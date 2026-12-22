@@ -52,7 +52,7 @@
     function scn(){ return S.CHAINS[st.id]; }
     var G = null, lastW = 0, lastH = 0, tour = null, flying = 0;
     var stage = document.createElement('div'); stage.className = 'csv';
-    var head = K.head({ purpose: 'Set up a calculation by cancelling units until only the one you want is left', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    var head = K.head({ purpose: 'Set up a calculation by canceling units until only the one you want is left', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'csv-scene';
     sceneBox.innerHTML = '<svg class="csv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="csv-bg"></g><g class="csv-mid"></g><g class="csv-top"></g></svg>' +
@@ -314,7 +314,7 @@
       var key = S.keyOrder(scn()), ex = S.chainState(scn(), scn().start.value, key);
       ref.innerHTML = '<p class="csv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
         '<h3 class="ls-title-l">Dimensional analysis</h3>' +
-        '<p>A conversion factor is a fraction worth 1: 10,777 BTU per 1 kWh is the same thing said two ways. Multiplying by it changes the units, not the amount. Put the unit you want to get rid of on the <b>bottom</b>, so it cancels the same unit on top; when only the goal unit is left, the number is the answer. Each cancelled pair is struck through in its own color.</p>' +
+        '<p>A conversion factor is a fraction worth 1: 10,777 BTU per 1 kWh is the same thing said two ways. Multiplying by it changes the units, not the amount. Put the unit you want to get rid of on the <b>bottom</b>, so it cancels the same unit on top; when only the goal unit is left, the number is the answer. Each canceled pair is struck through in its own color.</p>' +
         '<p><b>On the exam</b> the setup earns a point of its own: write every factor with its units and brackets, then the answer with its unit. For this situation:</p><p class="csv-mono">' + esc(nf(scn().start.value, 0) + ' ' + S.pretty(scn().start.unit) + key.map(function(k){ var f = faceOf(trayOf(k.id), k.flipped); return ' × (' + nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' / ' + nf(f[2], 4) + ' ' + S.pretty(f[3]) + ')'; }).join('') + ' = ' + nf(ex.value, ex.value >= 100 ? 0 : 3) + ' ' + ex.targetText) + '</p>' +
         '<p><b>Without a calculator.</b> Multiply the tops, multiply the bottoms, then divide once. Powers of ten move the decimal point: × 1,000 is three places right. Big numbers in words: 53.9 billion = 5.39 × 10¹⁰ = 53,900,000,000.</p>' +
         T.dataTable(['Situation', 'Factor', 'Where it comes from'], rows, 'Every factor card and its source') +

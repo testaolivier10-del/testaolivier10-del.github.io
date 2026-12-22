@@ -333,3 +333,25 @@ Teaching models and figures a person may want to check (each is said in the tool
 - Dose and response: the three chemicals stay invented; their curves now run to 240 mg/kg so Solvent Z's LD50
   (160) is inside the curve. The trout's mercury follows 0.5 × (1 − 0.7^age) ppm, a teaching curve.
 - Dose and response, food chain: factors 2, 3, 5 and 10 per step (the exam's simple rule); dots are exact place value.
+
+## Tools v2 lean group 3: Energy chain, Air pollution, Calculation studio (2026-12-22)
+Teaching models and figures a person may want to check (each is said in the tool's "?"):
+- Energy chain, lamp: incandescent 5% light (DOE says about 90% or more of its energy becomes heat), LED 33% (the same
+  light from about 9 W instead of 60 W). Real LED radiant efficiency varies (roughly 30% to 45%).
+- Energy chain, CO₂ by source: life cycle medians from IPCC AR5 WGIII Annex III (coal 820, gas 490, solar 48, hydro 24,
+  nuclear 12, wind 11 g CO₂-eq per kWh), applied to the kWh made (home use ÷ 0.95). AR5 is older; newer harmonized
+  medians (NREL 2021) are similar in order.
+- Energy chain, stage splits inside each plant are typical values chosen so the product matches the EIA heat rate
+  within half a point (unchanged from the old tool).
+- Air pollution, smog model: a one-box model fitted to the classic timing (NO with the morning rush, NO₂ an hour
+  later, ozone early afternoon); ppb values are illustrative. The "cut exhaust 30%" drill answer (ozone falls) is the
+  model's and the AP answer; real cities can be VOC-limited, where cutting NOx alone can raise ozone. The drill cuts
+  both NOx and VOCs to stay true.
+- Air pollution, EPA animal limits: snails and clams 6.0, bass, crayfish and mayflies 5.5, trout and salamanders 5.0,
+  perch 4.5, frogs 4.0 (EPA "Effects of acid rain" chart; its text gives frogs about 4 and mayflies 5.5). Lake response
+  to granite or limestone is illustrative.
+- Air pollution, particulate matter is not asked primary or secondary (it is both); lead's fix is unleaded gasoline
+  (historical U.S. phase-out).
+- Calculation studio, coal plant chain: 10,777 BTU per kWh (EIA 2024 table 8.1), about 19 million BTU per short ton of
+  coal for power and 2.0 tons of CO₂ per ton burned (both consistent with EIA's 1.14 lb coal and 2.31 lb CO₂ per kWh
+  within 2%). Coal rank changes both (subbituminous about 17, bituminous about 25 million BTU a ton).

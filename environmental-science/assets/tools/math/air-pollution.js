@@ -143,7 +143,7 @@
       if(f === 'which'){
         var why = { O3: 'Ozone forms from NO₂ only in sunlight and builds up through the morning, so it peaks in the early afternoon, hours after the rush.', NO: 'NO comes straight out of exhaust, so it peaks with the morning rush hour (a primary pollutant).', NO2: 'NO₂ is made in the air as NO is oxidized, so it peaks an hour or so after NO; sunlight then splits it to make ozone.' };
         var opts = [ask].concat(['NO', 'NO2', 'O3'].filter(function(k){ return k !== ask; })).map(function(k){ return [curve(k) + ' (peaks near ' + hrTxt(pk[k].hour) + ')', (k === ask ? '' : 'Not this one: ') + why[k]]; });
-        return choice('which', 'Which curve is ' + nameOf(ask) + '?', opts, '2.B');
+        return choice('o3', 'Which curve is ' + nameOf(ask) + '?', opts, '2.B');
       }
       if(f === 'when') return choice('when', 'About when does ozone peak on this day, and why then?', [
         ['Near ' + hrTxt(pk.O3.hour) + ': sunlight has been splitting NO₂ for hours, and VOCs keep NO from using the ozone up', 'Ozone is made in the air, so it lags the morning traffic and peaks after midday.'],
@@ -155,8 +155,8 @@
         ['Ozone, because the sun rises before the rush hour', 'Ozone needs NO₂ and hours of sunlight; it peaks in the afternoon.'],
         ['NO₂, because sunlight makes it from ozone', 'Sunlight splits NO₂ (making ozone); NO₂ comes from NO, so it peaks after NO.']], '2.B');
       if(f === 'kind'){
-        if(r() < 0.5){ var sec = r.pick(SECONDARY); return choice('kind', 'Which of these is a SECONDARY pollutant?', [sec].concat(M.shuffle(r, PRIMARY).slice(0, 3)), '1.A'); }
-        var pri = r.pick(PRIMARY); return choice('kind', 'Which of these is a PRIMARY pollutant?', [pri].concat(SECONDARY.map(function(x){ return [x[0], 'That one forms in the air, so it is secondary.']; })), '1.A');
+        if(r() < 0.5){ var sec = r.pick(SECONDARY); return choice('secondary', 'Which of these is a SECONDARY pollutant?', [sec].concat(M.shuffle(r, PRIMARY).slice(0, 3)), '1.A'); }
+        var pri = r.pick(PRIMARY); return choice('secondary', 'Which of these is a PRIMARY pollutant?', [pri].concat(SECONDARY.map(function(x){ return [x[0], 'That one forms in the air, so it is secondary.']; })), '1.A');
       }
       if(f === 'night') return choice('night', 'Why does ozone fall after sunset?', [
         ['No sunlight splits NO₂ to make more, and evening NO from traffic uses ozone up (NO + O₃ → NO₂ + O₂)', 'Without light ozone is only destroyed, not made.'],

@@ -45,13 +45,13 @@ export function recheck(p, c, w, errs) {
   if (!g) return bad('no givens on the problem');
   if (p.type === 'smog') {
     const d = model.smogDay({ cars: g.cars, sun: g.sun });
-    const wh = step(p, 'which'); if (!wh) return bad('no curve question');
+    const wh = step(p, 'o3'); if (!wh) return bad('no curve question');
     if (!right(wh).startsWith(`Curve ${g.order.indexOf(g.ask) + 1} `)) bad('curve key');
     if (Math.abs(g.peaks.O3 - d.peaks.O3.hour) > 1e-9) bad('peak given');
     if (!(d.peaks.NO.hour < d.peaks.NO2.hour && d.peaks.NO2.hour < d.peaks.O3.hour)) bad('peak order on a ' + g.sun + ' day');
     // the curve options name each peak at least half an hour apart once rounded
     const hrs = wh.options.map(o => /near (.+)\)/.exec(o)[1]); if (new Set(hrs).size !== hrs.length) bad('two curves peak at the same shown time');
-    const k = step(p, 'kind'); if (k && !(/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(right(k))) bad('primary or secondary key');
+    const k = step(p, 'secondary'); if (k && !(/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(right(k))) bad('primary or secondary key');
     if (k && k.options.filter((o, i) => i !== k.correct).some(o => (/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(o))) bad('a second right answer in the primary or secondary question');
     const f = step(p, 'first'); if (f && !/^NO,/.test(right(f))) bad('first key');
     const cs = step(p, 'cars'); if (cs && !(/^Falls/.test(right(cs)) && model.smogDay({ cars: M.round(g.cars * 0.7, 2), sun: g.sun }).peaks.O3.value < d.peaks.O3.value)) bad('fewer cars key');

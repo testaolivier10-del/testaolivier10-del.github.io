@@ -415,7 +415,8 @@
       EL.heat.innerHTML = hs.join('');
       // names under the stations; the efficiency joins once the packet has passed
       var nm = [], pass = Math.floor(p + 1e-6);
-      ST.forEach(function(S0, i){ var q = G.st[i], nmTxt = g.phone ? S0.short : S0.name, y = q[1] + (i === 0 ? s * 1.4 : s) + f.lab + 6;
+      var gap = g.phone ? 0 : (G.st.length > 1 ? G.st[1][0] - G.st[0][0] : 999);
+      ST.forEach(function(S0, i){ var q = G.st[i], nmTxt = g.phone || tw(S0.name, f.lab, 900) > gap - 10 ? S0.short : S0.name, y = q[1] + (i === 0 ? s * 1.4 : s) + f.lab + 6;
         nm.push(T_(q[0], y, nmTxt, 'ecv-stn' + (i <= pass ? ' is-on' : ''), 'middle', f.lab));
         if(S0.eff != null && i <= pass) nm.push(T_(q[0], y + f.lab + 9, Math.round(S0.eff * 1000) / 10 + '% kept', 'ecv-eff', 'middle', f.small)); });
       EL.names.innerHTML = nm.join('');

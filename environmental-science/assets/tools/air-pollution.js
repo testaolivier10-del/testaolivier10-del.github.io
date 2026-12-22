@@ -78,7 +78,7 @@
   /* ------------------------------------------------------------ explore (tools v2)
      docs/tools-v2-apenv-air-pollution-brief.md; kit assets/course/tool-kit2.js. Two tabs, one idea each:
        Smog day: a city in a valley from dawn to night. Drag the sun along its arc: the cars on the highway follow the
-         rush hours, and the air fills with the model's NO (grey), NO2 (brown) and ozone (violet), one dot for every
+         rush hours, and the air fills with the model's NO (gray), NO2 (brown) and ozone (violet), one dot for every
          2 ppb, up to the height the air mixes to; the day's curves run under the picture with the hour's cursor. A
          quiet knob on the road sets the traffic; a tap on the hilltop weather station puts a warm layer (an
          inversion) over the valley, which holds the dots under it.
@@ -415,7 +415,7 @@
       if(st.mode !== 'explore') return;
       stopTour(); if(force) hideCue(false);
       var steps = st.tab === 'smog' ? [
-        { id: 'sun', text: 'Drag the sun across the sky. Grey NO comes out with the morning rush; as the sun climbs, violet ozone builds and peaks after midday.', target: function(){ return sun.knob || sun.el; } },
+        { id: 'sun', text: 'Drag the sun across the sky. Gray NO comes out with the morning rush; as the sun climbs, violet ozone builds and peaks after midday.', target: function(){ return sun.knob || sun.el; } },
         { id: 'inv', text: 'Tap the weather station to put a warm layer over the valley: the air cannot rise through it, so everything stays low and builds up.', target: function(){ return invTap.el; } },
         { id: 'cars', text: 'This quiet knob on the road sets the traffic: fewer cars, less NO and less ozone.', target: function(){ return knobEl(traffic); } }]
         : [{ id: 'smoke', text: 'Drag the smoke to set the plant’s SO₂ and NOx: the rain’s pH falls on the ruler, and the lake follows.', target: function(){ return knobEl(smoke); } },
@@ -497,9 +497,9 @@
     if(g.kind === 'smog' || g.kind === 'inversion' || g.kind === 'pct') H = T.figSize(W, H, { max: 0.72 })[1];
     if(g.kind === 'smog'){
       var d = A.smogDay({ cars: g.cars, sun: g.sun == null ? 1 : g.sun }), labs = {}, sp = SP.filter(function(s){ return s.k !== 'VOC'; }), ask = p.given && p.given.ask || 'O3';
-      g.order.forEach(function(k, i){ labs[k] = st.which && k === ask ? ({ O3: 'O₃', NO: 'NO', NO2: 'NO₂' })[k] : st.first && k !== 'O3' && ask === 'O3' ? ({ NO: 'NO', NO2: 'NO₂' })[k] : 'Curve ' + (i + 1); });
+      g.order.forEach(function(k, i){ labs[k] = st.o3 && k === ask ? ({ O3: 'O₃', NO: 'NO', NO2: 'NO₂' })[k] : st.first && k !== 'O3' && ask === 'O3' ? ({ NO: 'NO', NO2: 'NO₂' })[k] : 'Curve ' + (i + 1); });
       var ordered = g.order.map(function(k){ return sp.filter(function(s){ return s.k === k; })[0]; });
-      inner = curves(0, 0, W, H, d, null, { labels: labs, species: ordered.map(function(s, i){ return st.which && s.k === ask ? s : { k: s.k, label: s.label, cls: 'ap-neutral ap-n' + i }; }) });
+      inner = curves(0, 0, W, H, d, null, { labels: labs, species: ordered.map(function(s, i){ return st.o3 && s.k === ask ? s : { k: s.k, label: s.label, cls: 'ap-neutral ap-n' + i }; }) });
       label = 'Three pollutant curves through a day, labeled curve 1, 2 and 3; they peak at ' + g.order.map(function(k, i){ return 'curve ' + (i + 1) + ' ' + A.clock(d.peaks[k].hour); }).join(', ') + '.';
     } else if(g.kind === 'inversion'){
       // the problem's own balloon readings, drawn as temperature against height; the warm layer is shaded once read
