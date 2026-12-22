@@ -126,3 +126,4 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | 2026-12-22 | AP Bio review (meiosis, operons) | 283,168 | 2,095,473 |
 | 2026-12-22 | APES group 2 fix round | 290,079 | 2,385,552 |
 | 2026-12-22 | APES group 2 content recheck | 211,772 | 2,597,324 |
+| 2026-12-22 | AP Bio fix round with deeper practice (resumed after a restart) | 355,058 | 2,952,382 |
