@@ -23,10 +23,10 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 | # | Course | Content | Status |
 |---|---|---|---|
 | 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | done, PR #277 merged 2026-12-20 |
-| 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | done 2026-12-20 (PR pending) |
-| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | done 2026-12-20 (PR pending) |
-| 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | |
-| 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | |
+| 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | done, PR #278 merged |
+| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | done, PR #279 |
+| 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | done 2026-12-21 |
+| 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | done 2026-12-21 |
 | 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | |
 | 7 | AP Environmental Science | 208 notes, 104 lessons, bank, 12 tools | |
 | 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | |
@@ -60,3 +60,11 @@ chi-square and Hardy-Weinberg value was reworked by hand and held up. 31 fixes (
 stems missing a fact so a second answer was defensible, a false count of constitutive lac mutations, an enhancer conclusion the
 table contradicted), 3 notes for the owner (a frameshift figure, Holstein milk heritability 0.30 vs 0.20, one FRQ check box).
 Log: docs/accuracy-reviews/genetics.md.
+
+### Rounds 4 and 5: AP Biology and AP Chemistry (2026-12-21)
+26 reviewers (11 Bio and 13 Chem slices of about 7 topics; one per course for FRQs and tools). Interrupted by the weekly usage
+limit on 2026-12-20 and resumed after the reset. AP Bio: 31 fixes (4 must: a membrane question with two defensible answers, the
+capillary rise limit, a design-question pH range), 1 note. AP Chem: 39 fixes (5 must: the zero-order law is on the current
+equations sheet, a wrong NO2 rate, sulfate called the conjugate base of a strong acid, an oxalic acid ionization claim, a
+self-ionization question with two answers); the multistep energy profile rule now has the same exception the ochem fix added.
+Logs: docs/accuracy-reviews/apbio.md, apchem.md.
