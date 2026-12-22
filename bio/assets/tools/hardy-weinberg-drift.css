@@ -1,0 +1,94 @@
+/* Hardy-Weinberg and the forces of evolution, tools v2 (bio/assets/tools/hardy-weinberg-drift.js;
+   docs/tools-v2-bio-hardy-weinberg-drift-brief.md). Loaded only by this page (bio/data/pages.json "kit2": true). One
+   colour per idea: the A allele umber (dark beetles, the p line, the p pills), the a allele sand (pale beetles),
+   migrants blue, selection (the bird) red, relatives purple. The beetles: AA dark, Aa dark with pale spots, aa pale
+   with a dark rim (pattern and colour, never colour alone). */
+.hd2,.hd2-pfig,.hd2-gfig{--hd-A:#5B3A24;--hd-A2:#3F2818;--hd-a:#EAD9AE;--hd-a2:#9C8456;--hd-spot:#F3E6C4;--hd-leg:#2B2118;
+  --hd-sea0:#7FC4DE;--hd-sea1:#3F8FB8;--hd-sand0:#F1DDA9;--hd-sand1:#D9BC7E;--hd-wet:#C9B07A;--hd-main:#9CB86A;--hd-paper:#FFFDF6;--hd-ink:#23303C;
+  --hd-minor:#E4E0D2;--hd-major:#C9C2AC;--hd-axis:#34424E;--hd-p:#5B3A24;--hd-rep:#8A9AA8;--hd-mig:#2F6FD6;--hd-sel:#C8302A;--hd-rel:#7B4FA8;--hd-hw:#2F6FD6;}
+:root[data-theme="dark"] .hd2,:root[data-theme="dark"] .hd2-pfig,:root[data-theme="dark"] .hd2-gfig{--hd-A:#4A2F1D;--hd-A2:#E2C9A6;--hd-a:#EBDCB5;--hd-a2:#A88F5C;--hd-spot:#F3E6C4;--hd-leg:#E9DFCC;
+  --hd-sea0:#1E4E66;--hd-sea1:#0F2D40;--hd-sand0:#8A7650;--hd-sand1:#6B5A3A;--hd-wet:#57482E;--hd-main:#4F6638;--hd-paper:#22262B;--hd-ink:#E8EDF2;
+  --hd-minor:#30353B;--hd-major:#4A515A;--hd-axis:#C9D3DC;--hd-p:#E8B98A;--hd-rep:#76838F;--hd-mig:#7DB0FF;--hd-sel:#F07A6E;--hd-rel:#B9A2EE;--hd-hw:#7DB0FF;}
+.hd2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.hd2[hidden]{display:none;} .hd2 [hidden]{display:none !important;}
+.hd2-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:18px;overflow:hidden;background:var(--hd-sea1);}
+.hd2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .hd2-scene{flex:none;height:min(62vw,540px);min-height:440px;} }
+@media (max-width:759px){ .hd2-scene{height:max(660px,min(172vw,720px));border-radius:14px;} .hd2{gap:8px;} }
+.hd2-sea0{stop-color:var(--hd-sea0);} .hd2-sea1{stop-color:var(--hd-sea1);}
+.hd2-sand0{stop-color:var(--hd-sand0);} .hd2-sand1{stop-color:var(--hd-sand1);}
+.hd2-wave{fill:none;stroke:#fff;stroke-width:1.6;opacity:.35;stroke-linecap:round;}
+.hd2-wet{fill:var(--hd-wet);opacity:.75;}
+.hd2-sand{stroke:color-mix(in srgb, #000 15%, var(--hd-sand1));stroke-width:1.2;transition:d .3s ease;}
+.hd2-mainland{fill:var(--hd-main);stroke:color-mix(in srgb, #000 20%, var(--hd-main));stroke-width:1.2;}
+.hd2-grass path{fill:none;stroke:#5E8F3A;stroke-width:2;stroke-linecap:round;}
+/* the beetles */
+.hd2-shell.is-AA{fill:var(--hd-A);stroke:#1E140C;stroke-width:.9;}
+.hd2-shell.is-aa{fill:var(--hd-a);stroke:var(--hd-a2);stroke-width:1.1;}
+:root[data-theme="dark"] .hd2-shell.is-AA{stroke:#E2C9A6;stroke-width:1;}
+.hd2-head{fill:#1E140C;} :root[data-theme="dark"] .hd2-head{fill:#E2C9A6;}
+.hd2-seam{fill:none;stroke:color-mix(in srgb, #000 45%, transparent);stroke-width:.7;}
+.hd2-spot{fill:var(--hd-spot);stroke:none;}
+.hd2-legs path{fill:none;stroke:var(--hd-leg);stroke-width:1.1;stroke-linecap:round;}
+.hd2-bg0,.hd2-bg1{will-change:opacity;}
+/* the words on the beach */
+.hd2-keybg{fill:var(--hd-paper);opacity:.92;stroke:color-mix(in srgb, var(--hd-ink) 18%, transparent);}
+.hd2-keyt{font-weight:800;fill:var(--hd-ink);}
+.hd2-sign rect{fill:var(--hd-paper);opacity:.94;stroke:color-mix(in srgb, var(--hd-ink) 18%, transparent);}
+.hd2-sign text{font-weight:800;fill:var(--hd-ink);}
+.hd2-sign.is-gen text{fill:var(--hd-p);} .hd2-sign.is-main text{fill:var(--hd-mig);}
+.hd2-bird .hd2-wing,.hd2-bird .hd2-birdb{fill:#3A3F46;stroke:#16191D;stroke-width:1;} .hd2-bird .hd2-beak{fill:#E0A11B;} .hd2-birdsh{fill:#000;opacity:.18;}
+:root[data-theme="dark"] .hd2-bird .hd2-wing,:root[data-theme="dark"] .hd2-bird .hd2-birdb{fill:#C9CED4;stroke:#F2F4F6;}
+.hd2-raft .hd2-log{fill:#9A6B3F;stroke:#5E3E1F;stroke-width:1;}
+.hd2-mig{opacity:.95;}
+.hd2-rel{stroke:var(--hd-rel);stroke-width:2.2;stroke-linecap:round;opacity:.9;}
+.hd2-relring{fill:color-mix(in srgb, var(--hd-rel) 12%, transparent);stroke:var(--hd-rel);stroke-width:1.6;}
+.hd2-fade{position:absolute;inset:0;pointer-events:none;background:var(--hd-sea1);opacity:0;}
+.hd2-fade.is-on{animation:hd2-fade .24s ease;}
+@keyframes hd2-fade{0%{opacity:0;}45%{opacity:.55;}100%{opacity:0;}}
+/* the field notebook */
+.hd2-booksh{fill:#000;opacity:.22;} .hd2-page{fill:var(--hd-paper);stroke:color-mix(in srgb, var(--hd-ink) 14%, transparent);}
+.hd2-btitle{font-weight:900;fill:var(--hd-ink);}
+.hd2-minor{stroke:var(--hd-minor);stroke-width:.8;} .hd2-major{stroke:var(--hd-major);stroke-width:1.1;}
+.hd2-axis{stroke:var(--hd-axis);stroke-width:1.8;}
+.hd2-tick{font-size:12px;font-weight:700;fill:var(--hd-ink);}
+.hd2-axn{font-size:12.5px;font-weight:800;fill:var(--hd-ink);} .hd2-axn.is-p{fill:var(--hd-p);}
+.hd2-rep{fill:none;stroke:var(--hd-rep);stroke-width:1.2;opacity:.55;stroke-linejoin:round;}
+.hd2-rep.is-mini{opacity:.7;}
+.hd2-end{fill:var(--hd-rep);}
+.hd2-p{fill:none;stroke:var(--hd-p);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;}
+.hd2-p.is-guess{stroke-width:1.8;opacity:.85;}
+.hd2-pdot{fill:var(--hd-p);stroke:var(--hd-paper);stroke-width:1.6;}
+.hd2-cur{stroke:var(--hd-ink);stroke-width:1;opacity:.45;}
+.hd2-plab{font-weight:900;fill:var(--hd-p);paint-order:stroke;stroke:var(--hd-paper);stroke-width:3px;stroke-linejoin:round;}
+.hd2-mainp{stroke:var(--hd-mig);stroke-width:1.6;opacity:.8;}
+.hd2-gbar.is-AA{fill:var(--hd-A);} .hd2-gbar.is-Aa{fill:color-mix(in srgb, var(--hd-A) 55%, var(--hd-a));} .hd2-gbar.is-aa{fill:var(--hd-a);stroke:var(--hd-a2);}
+:root[data-theme="dark"] .hd2-gbar.is-AA{fill:#8A5A35;}
+.hd2-gbar{transition:y .3s ease, height .3s ease;}
+.hd2-hw{stroke:var(--hd-hw);stroke-width:2.6;stroke-linecap:round;}
+.hd2-mt{font-size:12px;font-weight:800;fill:var(--hd-ink);} .hd2-mf{font-size:11px;font-weight:700;fill:var(--muted);}
+.hd2-cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:4px 0 10px;}
+.hd2-mini{width:100%;height:auto;background:var(--hd-paper);border-radius:8px;}
+/* controls on the picture */
+.hd2 .hd2-chip{position:absolute;z-index:2;min-height:34px;padding:0 12px;font-size:13px;}
+.hd2 .hd2-chip[aria-pressed="true"]{background:var(--hd-sel);color:#fff;}
+.hd2-time{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;flex:none;}
+.hd2-time .tk2-prog{flex:1 1 240px;min-width:0;}
+.hd2-time .tk2-play,.hd2-time .tk2-btn{flex:none;}
+.hd2-lines{flex:none;}
+.hd2 .tk2-cz.is-n{--cz:var(--hd-ink);--cz-ink:var(--hd-ink);}
+.hd2 .tk2-cz.is-chance{--cz:var(--hd-rep);--cz-ink:color-mix(in srgb, #000 35%, var(--hd-rep));}
+.hd2 .tk2-cz.is-p,.hd2 .tk2-cz.is-res{--cz:var(--hd-p);--cz-ink:var(--hd-p);}
+.hd2 .tk2-cz.is-sel{--cz:var(--hd-sel);--cz-ink:var(--hd-sel);}
+.hd2 .tk2-cz.is-mig{--cz:var(--hd-mig);--cz-ink:color-mix(in srgb, #000 25%, var(--hd-mig));}
+.hd2 .tk2-cz.is-rel{--cz:var(--hd-rel);--cz-ink:var(--hd-rel);}
+:root[data-theme="dark"] .hd2 .tk2-cz.is-chance,:root[data-theme="dark"] .hd2 .tk2-cz.is-mig{--cz-ink:var(--cz);}
+.hd2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+/* Test yourself: Guess N and Predict the population */
+.hd2-guess{gap:6px;}
+.hd2-gfig,.hd2-pfig{margin:0 auto;padding:6px 4px 2px;max-width:780px;}
+.hd2-gfig svg,.hd2-pfig svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}
+.hd2-ptag{font-weight:800;fill:var(--hd-ink);paint-order:stroke;stroke:var(--hd-paper);stroke-width:3px;stroke-linejoin:round;}
+.hd2-wtrack{fill:color-mix(in srgb, var(--hd-ink) 14%, transparent);} .hd2-wbar{fill:var(--hd-sel);}
+.hd2-gdock > .bt-buttons{margin-top:14px;}
+@media (prefers-reduced-motion:reduce){ .hd2-sand,.hd2-gbar{transition:none;} }

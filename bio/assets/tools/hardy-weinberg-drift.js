@@ -1,364 +1,619 @@
-/* Simulator: Hardy-Weinberg and genetic drift (Unit 7). The model is in
-   bio-tool-math.js (ApBioMath.popgen, seeded by ApBioMath.rng); the
-   defaults, population sizes, rates, scenarios, "How this model works"
-   box, questions and mini FRQ are data (bio/data/tools/
-   hardy-weinberg-drift.json). The student sets p, N, fitnesses, mutation,
-   migration, non-random mating and a bottleneck or founder event, runs
-   replicate populations from a visible, typeable seed, follows p in every
-   replicate, reads one generation's genotypes against Hardy-Weinberg with a
-   chi-square test, and records runs into a data table.
+/* Hardy-Weinberg and the forces of evolution, tools v2 (docs/tools-v2-bio-hardy-weinberg-drift-brief.md; the standard:
+   docs/tools-v2-standard.md), on the shared kit (assets/course/tool-kit2.js) through the course adapter
+   ApBioTools.studioKit2. The model is ApBioMath.popgen (bio-tool-math.js: Wright-Fisher sampling of N adults from a
+   seeded generator, then selection, mutation, migration and non-random mating, in that order); the sizes, the presets,
+   the questions and the mini FRQ are data (bio/data/tools/hardy-weinberg-drift.json; Explore's own words are its
+   "explore" block).
 
-   Job: see that small populations drift, at random, toward losing or fixing
-   an allele, and that Hardy-Weinberg holds only when nothing acts.
+   THE ONE IDEA: chance alone changes allele frequencies, and more so in small populations. Four tabs, one idea each:
+   "Drift" (the island's size), "Selection" (which beetles survive), "Gene flow" (migrants by raft), "Mating" (mating
+   between relatives changes genotypes, not p).
 
-   Tools upgrade (U-Bio-sims, lighter version): a gene-pool jar first in the
-   card, beside the trajectories on desktop: the chosen population's 2N
-   alleles as beads at the read generation (A solid, a striped; for a very
-   large population 100 beads in proportion). "Draw generations" plays the
-   read generation from 0 to the end, the beads re-drawn each generation with
-   p from ApBioMath.popgen. "Guess N": a hidden population size runs eight
-   replicate populations; the student picks N from the spread of the lines;
-   recorded as hardy-weinberg-drift:guess-n<N>:a. */
+   EXPLORE: a beach seen from above, with ground beetles drawn as beetles, one per adult up to 50 (then each beetle
+   stands for several, said on the picture): AA dark, Aa dark with pale spots, aa pale (pattern and colour). Beside it a
+   field notebook with p, the frequency of A, over 100 generations: ten islands run at once, faint, and the one on the
+   beach bold. THE MAIN CONTROL of each tab is on the picture: Drift, drag the shoreline (N from 4 to 1,000, or very
+   large); Selection, three handles, one per genotype, for its survival; Gene flow, the raft's load (the share of
+   migrants); Mating, the share of matings between relatives. A change redraws the whole run at once (cached per
+   setting); the time bar reads any generation and Watch it plays the generations, the beetles of each generation
+   replacing the last. Quiet: the starting p on the notebook's axis, New run (another seed), Storm and Founders on the
+   Drift tab, two preset chips on the Selection tab, the mainland's p on Gene flow. The cause line and every count are
+   read from the generation shown.
+   TEST YOURSELF, one dropdown: "Predict the population" (kind hwd in bio-skill-problems.js: selection, gene flow,
+   inbreeding, heterozygote advantage, founders, which force), "Guess N" (the old part, record ids
+   hardy-weinberg-drift:guess-n<N>:a, #guess) and the questions with the mini FRQ (unchanged).
+   "?": how the model works, this run's islands, the four population sizes side by side, the genotypes against
+   Hardy-Weinberg with chi-square for the generation shown, the seed.
+   One colour per idea: the A allele umber (dark beetles, the p line), the a allele sand (pale beetles), migrants
+   blue, the bird and selection red, relatives purple. Reduced motion: no crawling; each new generation is a short
+   cross fade. */
 (function(){
   'use strict';
   var SLUG = 'hardy-weinberg-drift';
   var T = window.ApBioTools, M = window.ApBioMath;
-  if(!T) return;
-  T.mount(SLUG, function(app, data){
-    var esc = T.esc, F = T.F, G = M.popgen;
-    var st = JSON.parse(JSON.stringify(data.defaults));
-    // pass 3 (2026-11-11): open at generation 0; the populations' fates appear as Draw generations plays them
-    st.readGen = 0; st.rep = 0;
-    var sim = null, runs = [], timer = null;
-    var GENO = ['AA', 'Aa', 'aa'];
+  if(!T || !M) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function n1(v){ return (+v).toFixed(1); }
+  function F2(v){ return T.F(v, 2); }
+  var MC = null, FAM = null;
+  function tw(t, fs, wt){ if(!MC) MC = document.createElement('canvas').getContext('2d'); if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 700) + ' ' + fs + 'px ' + FAM; return MC.measureText(String(t)).width; }
+  var GENO = ['AA', 'Aa', 'aa'];
+  /* a share as a percent, one decimal only where it is needed (37.5%, 25%) */
+  function pct(f){ var v = Math.round(f * 1000) / 10; return (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1)) + '%'; }
+  var GENS = 100, REPS = 10;
 
-    app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('How this model works', data.howItWorks) +
-      '<section class="bt-card hw-card" aria-labelledby="hw-h"><h2 id="hw-h">The model</h2>' +
-      '<div class="os-modes" role="group" aria-label="Mode"><button type="button" class="bt-btn" data-m="explore" aria-pressed="true">Explore</button><button type="button" class="bt-btn" data-m="guess" aria-pressed="false">Guess N</button></div>' +
-      '<p class="bt-first">Press Draw generations and watch chance change the allele mix.</p>' +
-      '<div class="hw-jarrow"><div class="bt-fig hw-jar"></div><div class="hw-jarside"><div class="os-play"><button type="button" class="btn-press sm" data-a="play">Draw generations</button><p class="os-clock hw-clock" aria-hidden="true"></p></div><p class="bt-small hw-jarnote"></p><div class="hw-mini"></div></div></div>' +
-      '<div class="os-chal hw-chal" hidden></div><div class="hw-gstage" hidden></div><div class="hw-cmp" hidden></div>' +
-      '<div class="hw-top"></div><div class="bt-controls hw-controls" data-primary="1"></div>' +
-      '<div class="bt-buttons"><button type="button" class="btn-press sm" data-a="new">Run with a new seed</button><button type="button" class="btn-press sm alt" data-a="record">Record this run</button>' +
-      '<button type="button" class="btn-press sm alt" data-a="series">Compare population sizes</button><button type="button" class="bt-btn" data-a="clear">Clear runs</button></div>' +
-      '<p class="bt-small bt-runnote" role="status" aria-live="polite"></p>' +
-      '<div class="bt-stage two bt-num"><div class="hw-pplot"><h3>Frequency of A in every population</h3><div class="hw-plot-p"></div><p class="bt-small hw-key"></p></div>' +
-      '<div class="hw-gplot"><h3 class="hw-gh">Genotypes against Hardy-Weinberg</h3><div class="hw-plot-g"></div><p class="bt-small">Bars: observed genotype frequencies. Squares: Hardy-Weinberg expectation (p², 2pq, q²) from the same generation\'s p.</p></div></div>' +
-      '<div class="bt-controls hw-read bt-num"></div>' +
-      '<dl class="bt-readout hw-readout"></dl><div class="hw-chi bt-num"></div><p class="bt-summary"></p>' +
-      '<details class="bt-data"><summary>Data tables: your runs, each population\'s fate, and p by generation</summary><div class="bt-tables"></div></details></section>' +
-      '<section class="bt-card" aria-labelledby="hw-q"><h2 id="hw-q">Questions about this model</h2><div class="bt-qs bio-qs"></div></section>');
-    var card = app.querySelector('.bt-card'), ctl = card.querySelector('.hw-controls'), readCtl = card.querySelector('.hw-read'), playEl = card.querySelector('.os-play');
-    var say = T.announcer(card.querySelector('.bt-summary'));
-    var note = function(t){ card.querySelector('.bt-runnote').textContent = t; };
-
-    card.querySelector('[data-a="new"]').addEventListener('click', function(){ st.seed = 1 + Math.floor(Math.random() * 99999); seedInput.value = String(st.seed); compute(); note('New seed ' + st.seed + '. Type it in the Seed box any time to repeat this run.'); });
-    card.querySelector('[data-a="record"]').addEventListener('click', function(){ record(cfg(), 'this run'); });
-    card.querySelector('[data-a="series"]').addEventListener('click', function(){
-      [10, 50, 200, 1000].forEach(function(n){ record(Object.assign(cfg(), { N: n }), 'series'); });
-      note('Recorded the current settings at N = 10, 50, 200 and 1000 (seed ' + st.seed + '). They are drawn side by side on the stage and listed in the data table of runs.');
-      compareFig();
-    });
-    card.querySelector('[data-a="clear"]').addEventListener('click', function(){ runs = []; note('Runs cleared.'); draw(true); });
-
-    /* --------------------------------------------------------- helpers */
-    function cfg(){ return { p0: st.p0, N: st.N, gens: st.gens, reps: st.reps, seed: st.seed, w: st.w.slice(), u: st.u, v: st.v, m: st.m, pm: st.pm, F: st.F, event: st.event ? Object.assign({}, st.event) : null }; }
-    function sizeText(n){ return n > 0 ? String(n) : 'very large (no drift)'; }
-    function eventText(e){ if(!e) return 'none'; return e.len === 1 && e.kind === 'founder' ? 'founder event at generation ' + e.gen + ' (' + e.size + ' founders)' : 'bottleneck at generation ' + e.gen + ': ' + e.size + ' adults for ' + e.len + ' generation' + (e.len === 1 ? '' : 's'); }
-    function forcesText(c){
-      var f = [];
-      if(c.w[0] !== 1 || c.w[1] !== 1 || c.w[2] !== 1) f.push('fitness ' + c.w.map(function(x){ return F(x, 2); }).join(', '));
-      if(c.u || c.v) f.push('mutation u = ' + c.u + ', v = ' + c.v);
-      if(c.m) f.push(Math.round(c.m * 100) + '% migrants with p = ' + F(c.pm, 2));
-      if(c.F) f.push('F = ' + F(c.F, 2));
-      if(c.event) f.push(eventText(c.event));
-      return f.length ? f.join('; ') : 'no selection, mutation, migration or inbreeding';
+  /* the beetle drawings (symbols): AA dark, Aa dark with pale spots, aa pale; legs and feelers in ink */
+  function beetleDefs(id){
+    function bug(k){
+      var body = k === 2 ? 'hd2-shell is-aa' : 'hd2-shell is-AA';
+      return '<symbol id="hd2-b' + k + '-' + id + '" viewBox="-12 -9 24 18" overflow="visible"><g class="hd2-legs"><path d="M-3 -3 l-3 -5 M0 -4 l0 -5 M3 -3 l3 -5 M-3 3 l-3 5 M0 4 l0 5 M3 3 l3 5"/><path d="M8.5 -1.5 l3 -3.5 M8.5 1.5 l3 3.5"/></g>' +
+        '<ellipse class="' + body + '" cx="-1" cy="0" rx="7.4" ry="5.2"/><ellipse class="' + body + ' is-pro" cx="6.2" cy="0" rx="2.7" ry="3.2"/><circle class="hd2-head" cx="9" cy="0" r="1.8"/>' +
+        '<path class="hd2-seam" d="M-8 0 H5.2"/>' + (k === 1 ? '<circle class="hd2-spot" cx="-4.5" cy="-2.2" r="1.35"/><circle class="hd2-spot" cx="-0.5" cy="2.4" r="1.35"/><circle class="hd2-spot" cx="2.4" cy="-2.3" r="1.2"/><circle class="hd2-spot" cx="-5" cy="2.5" r="1.1"/>' : '') + '</symbol>';
     }
-    function fateWord(f){ return { fixed: 'A fixed', lost: 'A lost', poly: 'both alleles present', extinct: 'died out' }[f]; }
-    function schedule(){ clearTimeout(timer); timer = setTimeout(compute, 250); }
-    function set(k){ return function(v){ st[k] = v; schedule(); }; }
+    return bug(0) + bug(1) + bug(2);
+  }
 
-    /* ------------------------------------------------------- controls */
-    var seedInput;
-    function controls(){
-      var top = card.querySelector('.hw-top');
-      top.innerHTML = '';
-      var pre = T.choiceSelect({ label: 'Start from a scenario', value: '', options: [{ value: '', label: 'Choose a scenario…' }].concat(data.presets.map(function(p){ return { value: p.id, label: p.label }; })),
-        onChange: function(v){
-          var p = data.presets.filter(function(x){ return x.id === v; })[0]; if(!p) return;
-          Object.keys(p.set).forEach(function(k){ st[k] = JSON.parse(JSON.stringify(p.set[k])); });
-          if(st.event && !st.event.kind) st.event.kind = 'bottleneck';
-          st.readGen = st.gens; st.rep = 0;
-          controls(); compute(true);
-          note('Scenario: ' + p.label + '.');
-        } });
-      top.appendChild(pre.el);
-      ctl.innerHTML = '';
-      var fs = function(legend, cls){ var f = document.createElement('fieldset'); f.className = 'bt-ctl hw-group' + (cls ? ' ' + cls : ''); f.innerHTML = '<legend>' + esc(legend) + '</legend>'; ctl.appendChild(f); return f; };
-      var pop = fs('Population');
-      pop.appendChild(T.slider({ label: 'Starting frequency of A (p)', min: 0, max: 1, step: 0.01, value: st.p0, onInput: set('p0') }).el);
-      pop.appendChild(T.choiceSelect({ label: 'Adults per generation (N)', value: st.N, options: data.sizes.map(function(n){ return { value: n, label: sizeText(n) }; }), onChange: function(v){ st.N = +v; schedule(); } }).el);
-      pop.appendChild(T.slider({ label: 'Generations', min: 10, max: 300, step: 10, value: st.gens, onInput: function(v){ var atEnd = st.readGen >= st.gens; st.gens = v; if(atEnd || st.readGen > v) st.readGen = v; schedule(); } }).el);
-      pop.appendChild(T.slider({ label: 'Replicate populations', min: 1, max: 20, step: 1, value: st.reps, onInput: function(v){ st.reps = v; if(st.rep >= v) st.rep = 0; schedule(); } }).el);
-      var sid = T.nid('hw-seed'), sd = document.createElement('div');
-      sd.className = 'bt-ctl hw-seed';
-      sd.innerHTML = '<label for="' + sid + '">Seed (the same seed and settings always give the same runs)</label><input type="number" id="' + sid + '" min="1" max="999999" step="1" inputmode="numeric" value="' + st.seed + '">';
-      seedInput = sd.querySelector('input');
-      seedInput.addEventListener('change', function(){ var v = Math.max(1, Math.min(999999, Math.round(+seedInput.value) || 1)); seedInput.value = String(v); st.seed = v; compute(); note('Seed set to ' + v + '.'); });
-      pop.appendChild(sd);
-      var sel = fs('Selection: fitness of each genotype');
-      GENO.forEach(function(g, i){ sel.appendChild(T.slider({ label: g + ' fitness', min: 0, max: 1, step: 0.05, value: st.w[i], onInput: function(v){ st.w[i] = v; schedule(); } }).el); });
-      var mut = fs('Mutation per allele per generation');
-      var rateOpts = data.rates.map(function(r){ return { value: r, label: r ? String(r) : 'none' }; });
-      mut.appendChild(T.choiceSelect({ label: 'A → a (u)', value: st.u, options: rateOpts, onChange: function(v){ st.u = +v; schedule(); } }).el);
-      mut.appendChild(T.choiceSelect({ label: 'a → A (v)', value: st.v, options: rateOpts, onChange: function(v){ st.v = +v; schedule(); } }).el);
-      var mig = fs('Migration (gene flow)');
-      mig.appendChild(T.slider({ label: 'Migrants\' share of the gene pool (m)', min: 0, max: 0.5, step: 0.01, value: st.m, onInput: set('m') }).el);
-      mig.appendChild(T.slider({ label: 'Frequency of A among migrants', min: 0, max: 1, step: 0.05, value: st.pm, onInput: set('pm') }).el);
-      var mat = fs('Mating');
-      mat.appendChild(T.slider({ label: 'Non-random mating: share of matings between relatives (F)', min: 0, max: 1, step: 0.05, value: st.F, onInput: set('F'), hint: '0 = random mating. F lowers heterozygotes to 2pq(1 − F) without changing p.' }).el);
-      var ev = fs('Bottleneck or founder event', 'hw-event');
-      ev.insertAdjacentHTML('beforeend', '<div class="bt-buttons"><button type="button" class="bt-btn" data-e="bottleneck">Add a bottleneck</button><button type="button" class="bt-btn" data-e="founder">Add a founder event</button>' + (st.event ? '<button type="button" class="bt-btn" data-e="none">Remove the event</button>' : '') + '</div>' +
-        '<p class="bt-small">' + (st.event ? 'Now: ' + esc(eventText(st.event)) + '.' : 'No event. A bottleneck shrinks the population for a while; a founder event starts a new population from a few individuals.') + '</p>');
-      ev.querySelectorAll('[data-e]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var k = b.getAttribute('data-e');
-          if(k === 'none') st.event = null;
-          else {
-            var g = st.event ? st.event.gen : Math.max(1, Math.round(st.gens * 0.3));
-            st.event = k === 'founder' ? { kind: 'founder', gen: g, size: st.event ? st.event.size : 5, len: 1 } : { kind: 'bottleneck', gen: g, size: st.event ? st.event.size : 5, len: st.event && st.event.kind === 'bottleneck' ? st.event.len : 3 };
-          }
-          controls(); compute(true);
-          note(st.event ? 'Added: ' + eventText(st.event) + '.' : 'Event removed.');
-          var again = ctl.querySelector('.hw-event [data-e="' + k + '"]') || ctl.querySelector('.hw-event [data-e]'); if(again) again.focus();
+  function boot(){
+    var K = window.LevlKit2;
+    T.mount(SLUG, function(app, data, ctx){
+      var esc = T.esc, G = M.popgen, EX = data.explore, SIZES = data.sizes;
+      app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('How this model works', data.howItWorks) +
+        '<section class="bt-card" aria-labelledby="hw-q"><h2 id="hw-q">Questions about this model</h2><div class="bt-qs bio-qs"></div></section>');
+      var TABS = ['drift', 'sel', 'flow', 'mate'];
+      function cfgOf(o){ return Object.assign({ p0: 0.5, N: 20, gens: GENS, reps: REPS, seed: 2026, w: [1, 1, 1], u: 0, v: 0, m: 0, pm: 0.5, F: 0, event: null }, o); }
+      var S = { tab: 'drift', mode: 'explore', took: false,
+        drift: { c: cfgOf({ N: 20 }), t: GENS }, sel: { c: cfgOf({ N: 500, w: [1, 1, 0.5] }), t: GENS },
+        flow: { c: cfgOf({ N: 20, m: 0.1, pm: 0.5 }), t: GENS }, mate: { c: cfgOf({ N: 0, F: 0.5, gens: 1, reps: 1 }), t: 0 } };
+      function TS(){ return S[S.tab]; }
+      var cache = {};
+      function sim(c){ var k = JSON.stringify(c); if(!cache[k]){ var keys = Object.keys(cache); if(keys.length > 60) delete cache[keys[0]]; cache[k] = G.simulate(c); } return cache[k]; }
+      function run(){ return sim(TS().c); }
+
+      /* ---------------------------------------------------- the stage */
+      var stage = document.createElement('div'); stage.className = 'hd2';
+      var tabs = K.tabs({ label: 'Which force', items: TABS.map(function(t){ return { value: t, label: EX.tabs[t], short: EX.tabsShort[t] }; }), value: 'drift',
+        onChange: function(v){ hideCue(true); setTab(v); } });
+      stage.appendChild(tabs.el);
+      var head = K.head({ purpose: EX.purpose.drift, how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+      stage.appendChild(head.el);
+      var scene = document.createElement('div'); scene.className = 'hd2-scene';
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'hd2-svg'); svg.setAttribute('role', 'img'); svg.setAttribute('data-ls-text', 'keep');
+      scene.appendChild(svg);
+      var fade = document.createElement('div'); fade.className = 'hd2-fade'; fade.setAttribute('aria-hidden', 'true'); scene.appendChild(fade);
+      stage.appendChild(scene);
+      var layer = K.layer(scene);
+      var timeRow = document.createElement('div'); timeRow.className = 'hd2-time';
+      var prog = K.progress({ label: 'Generation', min: 0, max: GENS, step: 1, value: GENS, big: true, valuetext: function(v){ return 'Generation ' + Math.round(v); },
+        onStart: function(){ hideCue(true); player.stop(); S.took = false; tourDid('time'); },
+        onInput: function(v){ setGen(v); } });
+      var player = K.player({ min: 0, max: GENS, speed: 10, labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again' },
+        get: function(){ return TS().t; }, set: function(v){ var g = Math.floor(v + 1e-9); if(g !== TS().t || v >= GENS) setGen(v >= GENS ? GENS : g, true); },
+        before: function(){ hideCue(true); S.took = false; tourDid('time'); toScene(); },
+        onEnd: function(){ S.took = true; setGen(GENS); } });
+      player.el.classList.add('is-sm');
+      var newRun = document.createElement('button'); newRun.type = 'button'; newRun.className = 'tk2-btn is-sm hd2-new'; newRun.textContent = 'New run';
+      newRun.setAttribute('aria-label', 'New run: the same settings with a new chance seed');
+      newRun.addEventListener('click', function(){ hideCue(true); var ts = TS(); ts.c = Object.assign({}, ts.c, { seed: 1 + Math.floor(Math.random() * 99999) }); changed(); say('A new run with seed ' + ts.c.seed + '.'); });
+      timeRow.appendChild(prog.el); timeRow.appendChild(player.el); timeRow.appendChild(newRun);
+      stage.appendChild(timeRow);
+      var cause = K.cause({ label: 'Why' });
+      var lines = document.createElement('div'); lines.className = 'hd2-lines'; lines.appendChild(cause.el); stage.appendChild(lines);
+      var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+      function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+      function toScene(){ var b = scene.getBoundingClientRect(), vh = window.innerHeight || 800; if(b.top >= 0 && b.bottom <= vh) return; try{ scene.scrollIntoView({ block: 'center', behavior: K.reduced() ? 'auto' : 'smooth' }); }catch(e){} }
+
+      /* ---------------------------------------------------- geometry */
+      var Gm = null;
+      function geometry(W, H){
+        var phone = W < 760, g = { W: W, H: H, phone: phone }, tab = S.tab;
+        if(!phone){ var bw = Math.round(W * 0.55); g.beach = { x: 0, y: 0, w: bw, h: H }; g.book = { x: bw + 12, y: 12, w: W - bw - 24, h: H - 24 }; }
+        else { var bh = Math.round(H * 0.54); g.beach = { x: 0, y: 0, w: W, h: bh }; g.book = { x: 8, y: bh + 10, w: W - 16, h: H - bh - 18 }; }
+        var B = g.beach;
+        // the island: its centre, its smallest and largest radius (x; y is 0.7 of it)
+        var mainW = tab === 'flow' ? Math.round(B.w * (phone ? 0.2 : 0.18)) : 0;
+        g.main = mainW ? { x: B.x, y: B.y, w: mainW, h: B.h } : null;
+        var left = B.x + mainW, room = B.w - mainW;
+        g.cx = left + room * (tab === 'flow' ? 0.58 : 0.5); g.cy = B.y + B.h * (tab === 'sel' ? 0.37 : 0.5);
+        g.rMax = Math.min(room * (tab === 'flow' ? 0.36 : 0.44), (B.h * (tab === 'sel' ? 0.25 : 0.4)) / 0.7);
+        g.rMin = Math.max(34, g.rMax * 0.22);
+        g.bs = phone ? 0.95 : 1.15;   // beetle scale
+        var bk = g.book; g.plot = { x: bk.x + 64, y: bk.y + 40, w: bk.w - 80, h: bk.h - 82 };
+        return g;
+      }
+      function radiusOf(i){ var f = i / (SIZES.length - 1); return Gm.rMin + (Gm.rMax - Gm.rMin) * Math.sqrt(f); }
+      function sizeIndex(N){ var i = SIZES.indexOf(N); return i < 0 ? 2 : i; }
+      function islandR(){ var c = TS().c; return S.tab === 'drift' ? radiusOf(sizeIndex(c.N)) : S.tab === 'flow' ? radiusOf(2) * 1.25 : Gm.rMax; }
+      function blob(cx, cy, r, ry, seed){
+        var d = '', n = 48;
+        for(var i = 0; i <= n; i++){ var a = i / n * Math.PI * 2, k = 1 + 0.06 * Math.sin(3 * a + seed) + 0.04 * Math.sin(5 * a + seed * 2.1) + 0.025 * Math.sin(9 * a + seed);
+          d += (i ? 'L' : 'M') + n1(cx + r * k * Math.cos(a)) + ' ' + n1(cy + ry * k * Math.sin(a)); }
+        return d + 'Z';
+      }
+
+      /* ---------------------------------------------------- drawing: the beach, the beetles, the notebook */
+      var bid = 'x', gBack, gBeetles, gBook, gFront, groups = [], gCur = 0, slots = null, slotKey = '';
+      function el(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs || {}) e.setAttribute(k, attrs[k]); return e; }
+      function drawStatic(){
+        var W = Math.max(300, Math.round(scene.clientWidth || 600)), H = Math.max(300, Math.round(scene.clientHeight || 480));
+        Gm = geometry(W, H);
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.innerHTML = '<defs>' + beetleDefs(bid) + '<radialGradient id="hd2-sea-' + bid + '" cx=".5" cy=".5" r=".75"><stop offset="0" class="hd2-sea0"/><stop offset="1" class="hd2-sea1"/></radialGradient>' +
+          '<radialGradient id="hd2-sand-' + bid + '" cx=".45" cy=".4" r=".7"><stop offset="0" class="hd2-sand0"/><stop offset="1" class="hd2-sand1"/></radialGradient></defs>' +
+          '<g class="hd2-back"></g><g class="hd2-bg0"></g><g class="hd2-bg1"></g><g class="hd2-front"></g><g class="hd2-book"></g>';
+        gBack = svg.querySelector('.hd2-back'); groups = [svg.querySelector('.hd2-bg0'), svg.querySelector('.hd2-bg1')]; gFront = svg.querySelector('.hd2-front'); gBook = svg.querySelector('.hd2-book');
+        groups.forEach(function(g){ g.style.opacity = 0; }); gCur = 0; shownGen = null; shownKey = '';
+        drawBeach(); controls(); paint(true);
+      }
+      function drawBeach(){
+        var B = Gm.beach, out = [], tab = S.tab, r = islandR(), ry = r * 0.7;
+        out.push('<rect class="hd2-sea" x="' + B.x + '" y="' + B.y + '" width="' + B.w + '" height="' + B.h + '" fill="url(#hd2-sea-' + bid + ')"/>');
+        for(var i = 0; i < 5; i++){ var yy = B.y + B.h * (0.12 + i * 0.2); out.push('<path class="hd2-wave" d="M' + n1(B.x + 14 + (i % 2) * 30) + ' ' + n1(yy) + ' q10 -5 20 0 t20 0"/>'); }
+        if(Gm.main){ var Mn = Gm.main; out.push('<path class="hd2-mainland" d="M' + Mn.x + ' ' + Mn.y + 'H' + n1(Mn.x + Mn.w * 0.8) + 'Q' + n1(Mn.x + Mn.w * 1.05) + ' ' + n1(Mn.y + Mn.h * 0.3) + ' ' + n1(Mn.x + Mn.w * 0.85) + ' ' + n1(Mn.y + Mn.h * 0.55) + 'T' + n1(Mn.x + Mn.w * 0.9) + ' ' + n1(Mn.y + Mn.h) + 'H' + Mn.x + 'Z"/>'); }
+        out.push('<path class="hd2-wet" d="' + blob(Gm.cx, Gm.cy, r + 9, ry + 7, 1.3) + '"/><path class="hd2-sand" fill="url(#hd2-sand-' + bid + ')" d="' + blob(Gm.cx, Gm.cy, r, ry, 1.3) + '"/>');
+        if(r > 70){ out.push('<g class="hd2-grass"><path d="M' + n1(Gm.cx - r * 0.55) + ' ' + n1(Gm.cy - ry * 0.45) + 'l-3 -8 M' + n1(Gm.cx - r * 0.55) + ' ' + n1(Gm.cy - ry * 0.45) + 'l1 -10 M' + n1(Gm.cx - r * 0.55) + ' ' + n1(Gm.cy - ry * 0.45) + 'l5 -7"/></g>'); }
+        gBack.innerHTML = out.join('');
+      }
+      /* places for up to 50 beetles inside the island (fixed per island size, so a new generation reshuffles who is where) */
+      function slotsFor(n){
+        var r = islandR(), key = [Gm.W, Gm.H, S.tab, n1(r), n].join('|');
+        if(slots && slotKey === key) return slots;
+        var R = M.rng(97), ry = r * 0.7, out = [], d0 = Math.min(26 * Gm.bs, Math.sqrt(Math.PI * r * 0.8 * ry * 0.8 / Math.max(n, 1)) * 0.92), tries = 0;
+        while(out.length < n && tries < 6000){
+          tries++;
+          var a = R() * Math.PI * 2, f = Math.sqrt(R()) * 0.8, x = Gm.cx + Math.cos(a) * r * f, y = Gm.cy + Math.sin(a) * ry * f, dmin = tries > 4000 ? d0 * 0.6 : d0;
+          if(Gm.main && x < Gm.main.x + Gm.main.w + 20) continue;
+          if(out.every(function(p){ return Math.hypot(p[0] - x, p[1] - y) >= dmin; })) out.push([x, y, R() * 360]);
+        }
+        slots = out; slotKey = key;
+        return out;
+      }
+      /* the genotype counts of the generation shown (each drawn beetle one adult up to 50, else apportioned to 50) */
+      function genCounts(t){
+        var r = run(), rep = r.reps[0], tt = Math.min(t, r.c.gens), g = rep.g[tt], n = rep.n[tt];
+        if(S.tab === 'mate'){ return { drawn: M.apportion(g, 100), real: null, n: 0, per: 0, share: g }; }
+        if(n > 0 && n <= 50) return { drawn: g.map(function(x){ return Math.round(x * n); }), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: 1 };
+        if(n > 0) return { drawn: M.apportion(g, 50), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: n / 50 };
+        return { drawn: M.apportion(g, 50), real: null, n: 0, per: 0 };
+      }
+      var shownGen = null, shownKey = '';
+      function drawBeetles(t, animate){
+        var gc = genCounts(t), list = [], total = gc.drawn[0] + gc.drawn[1] + gc.drawn[2], sl = slotsFor(total), R = M.rng(1000 + t * 7 + TS().c.seed % 997);
+        for(var k = 0; k < 3; k++) for(var j = 0; j < gc.drawn[k]; j++) list.push(k);
+        list = R.shuffle(list);
+        var key = S.tab + '|' + t + '|' + JSON.stringify(TS().c) + '|' + Gm.W;
+        if(key === shownKey) return gc;
+        shownKey = key;
+        var next = groups[1 - gCur], old = groups[gCur], s = Gm.bs * (total > 60 ? 0.8 : 1), out = [];
+        list.forEach(function(k, i){ var p = sl[i] || sl[i % sl.length], rot = (p[2] + t * 47 + i * 13) % 360, jx = (R() - 0.5) * 4, jy = (R() - 0.5) * 4;
+          out.push('<use class="hd2-b is-' + GENO[k] + '" data-g="' + k + '" href="#hd2-b' + k + '-' + bid + '" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(p[0] + jx) + ' ' + n1(p[1] + jy) + ') rotate(' + n1(rot) + ') scale(' + s + ')"/>'); });
+        next.innerHTML = out.join('');
+        next.setAttribute('data-gen', t);
+        var red = K.reduced();
+        if(animate && !red){
+          next.style.transition = 'none'; old.style.transition = 'none';
+          next.style.opacity = 0; next.style.transform = 'translate(0px, 5px)';
+          void next.getBoundingClientRect();
+          next.style.transition = 'opacity .16s ease, transform .2s ease'; old.style.transition = 'opacity .14s ease';
+          next.style.opacity = 1; next.style.transform = 'translate(0px, 0px)'; old.style.opacity = 0;
+          busyUntil = now() + 220;
+        } else {
+          next.style.transition = 'none'; old.style.transition = 'none'; next.style.opacity = 1; next.style.transform = ''; old.style.opacity = 0;
+          if(animate && red) crossfade();
+        }
+        old.setAttribute('data-gen', '');
+        gCur = 1 - gCur; shownGen = t;
+        return gc;
+      }
+      var busyUntil = 0;
+      function now(){ return (window.performance && performance.now()) || Date.now(); }
+      function crossfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+
+      /* the beach's words: the size, the key with counts, and per tab the bird, the raft, the relatives */
+      function drawFront(t, gc){
+        var out = [], B = Gm.beach, tab = S.tab, c = TS().c, fs = Gm.phone ? 12 : 12.5, r = islandR(), ry = r * 0.7;
+        // the genotype key: three beetles with their counts (adults), along the bottom of the beach
+        var kx = B.x + 12, ky = B.y + B.h - 16, real = gc.real || gc.drawn;
+        var keyW = 0, items = GENO.map(function(gn, k){ var txt = gn + ' ' + (gc.real ? real[k] : pct(gc.share[k])); return { gn: gn, k: k, txt: txt, w: 26 + tw(txt, fs, 800) + 12 }; });
+        items.forEach(function(it){ keyW += it.w; });
+        out.push('<rect class="hd2-keybg" x="' + n1(kx - 6) + '" y="' + n1(ky - 18) + '" width="' + n1(keyW + 6) + '" height="28" rx="14"/>');
+        items.forEach(function(it){ out.push('<use href="#hd2-b' + it.k + '-' + bid + '" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(kx + 10) + ' ' + n1(ky - 4) + ') scale(.82)"/><text class="hd2-keyt" x="' + n1(kx + 22) + '" y="' + n1(ky + 1) + '" style="font-size:' + fs + 'px">' + esc(it.txt) + '</text>'); kx += it.w; });
+        // the size sign (top left of the beach)
+        var sz = tab === 'mate' ? EX.mateSign : c.N > 0 ? ('N ' + gc.n + ' adults' + (gc.per > 1 ? ' · each beetle ' + Math.round(gc.per) : '')) : 'Very large · no drift';
+        if(tab !== 'mate' && c.event && gc.n !== c.N) sz = 'N ' + gc.n + ' (' + (c.event.len === 1 ? 'founders' : 'storm') + ')';
+        out.push(sign(B.x + (Gm.main ? Gm.main.w + 14 : 12), B.y + 12, sz, fs, 'is-n'));
+        // the generation sign (top right of the beach)
+        if(tab !== 'mate') out.push(sign(B.x + B.w - 12, B.y + 12, 'Gen ' + t + ' · p ' + F2(run().reps[0].p[Math.min(t, run().c.gens)]), fs, 'is-gen', true));
+        if(tab === 'sel'){ out.push(bird()); (Gm.wx || []).forEach(function(w, i){ out.push('<use href="#hd2-b' + i + '-' + bid + '" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(w[0] - 14) + ' ' + n1(w[1]) + ') rotate(-90) scale(1.5)"/>'); }); }
+        if(tab === 'flow') out.push(raft(t));
+        if(tab === 'mate') out.push(pairs());
+        gFront.innerHTML = out.join('');
+      }
+      function sign(x, y, txt, fs, cls, right){
+        var w = tw(txt, fs, 800) + 18, X = right ? x - w : x;
+        return '<g class="hd2-sign ' + cls + '"><rect x="' + n1(X) + '" y="' + n1(y) + '" width="' + n1(w) + '" height="' + (fs + 12) + '" rx="' + ((fs + 12) / 2) + '"/><text x="' + n1(X + w / 2) + '" y="' + n1(y + fs + 3) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(txt) + '</text></g>';
+      }
+      /* a hungry bird circling over the island (selection) */
+      function bird(){
+        var x = Gm.cx + islandR() * 0.62, y = Gm.cy - islandR() * 0.7 * 0.95, s = Gm.phone ? 0.85 : 1.1;
+        return '<g class="hd2-bird" transform="translate(' + n1(x) + ' ' + n1(y) + ') scale(' + s + ')"><ellipse class="hd2-birdsh" cx="6" cy="28" rx="16" ry="4"/><path class="hd2-wing" d="M-22 -4 Q-10 -16 0 -2 Q10 -16 22 -4 Q10 -8 0 4 Q-10 -8 -22 -4Z"/><ellipse class="hd2-birdb" cx="0" cy="0" rx="5" ry="9"/><path class="hd2-beak" d="M0 -9 l-2 -5 l4 0z"/></g>';
+      }
+      /* the raft from the mainland, its load the migrants of one generation (as a share of the island) */
+      function raft(t){
+        var c = TS().c, Mn = Gm.main, x0 = Mn.x + Mn.w + 8, x1 = Gm.cx - islandR() - 18, y = Gm.cy + islandR() * 0.7 * 0.15, f = S.raftF == null ? 1 : S.raftF;
+        var x = x0 + (x1 - x0) * f, nm = Math.round(c.m * 20), out = '<g class="hd2-raft" transform="translate(' + n1(x) + ' ' + n1(y) + ')"><rect class="hd2-log" x="-22" y="-12" width="44" height="7" rx="3.5"/><rect class="hd2-log" x="-22" y="-4" width="44" height="7" rx="3.5"/><rect class="hd2-log" x="-22" y="4" width="44" height="7" rx="3.5"/>';
+        for(var i = 0; i < Math.min(nm, 6); i++) out += '<use href="#hd2-b' + (i % 3 === 2 ? 2 : i % 3) + '-' + bid + '" class="hd2-mig" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(-15 + (i % 3) * 15) + ' ' + n1(i < 3 ? -6 : 6) + ') scale(.62)"/>';
+        out += '</g>';
+        // the mainland's own beetles, mixed by its p
+        var mp = M.apportion(G.zygotes(c.pm, 0), 9), list = []; for(var k = 0; k < 3; k++) for(var j = 0; j < mp[k]; j++) list.push(k);
+        var R = M.rng(5);
+        list.forEach(function(k, i){ out += '<use href="#hd2-b' + k + '-' + bid + '" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(Mn.x + 10 + (i % 3) * (Mn.w - 30) / 2 + 10) + ' ' + n1(Mn.y + Mn.h * (0.22 + Math.floor(i / 3) * 0.2)) + ') rotate(' + Math.round(R() * 360) + ') scale(' + Gm.bs * 0.9 + ')"/>'; });
+        out += sign(Mn.x + 6, Mn.y + 12, 'Mainland', Gm.phone ? 11.5 : 12, 'is-main');
+        return out;
+      }
+      /* mating between relatives: rings round the pairs that are related (F of the pairs) */
+      function pairs(){
+        var c = TS().c, g = groups[gCur], pts = [], out = '';
+        g.querySelectorAll('use').forEach(function(u){ var m = u.transform.baseVal.consolidate().matrix; pts.push([m.e, m.f]); });
+        var nPair = Math.floor(pts.length / 2), nRel = Math.round(nPair * c.F), used = {};
+        for(var i = 0, made = 0; i < pts.length && made < nRel; i++){
+          if(used[i]) continue;
+          var best = -1, bd = 1e9;
+          for(var j = 0; j < pts.length; j++){ if(j === i || used[j]) continue; var d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if(d < bd){ bd = d; best = j; } }
+          if(best < 0) break;
+          used[i] = used[best] = true; made++;
+          var a = pts[i], b = pts[best];
+          out += '<line class="hd2-rel" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/><ellipse class="hd2-relring" cx="' + n1((a[0] + b[0]) / 2) + '" cy="' + n1((a[1] + b[1]) / 2) + '" rx="' + n1(bd / 2 + 11) + '" ry="11" transform="rotate(' + n1(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI) + ' ' + n1((a[0] + b[0]) / 2) + ' ' + n1((a[1] + b[1]) / 2) + ')"/>';
+        }
+        return '<g class="hd2-rels">' + out + '</g>';
+      }
+      /* the field notebook: p over the generations, ten islands faint and island 1 bold, to the generation shown */
+      function drawBook(t){
+        var b = Gm.book, out = [], fs = Gm.phone ? 12 : 12.5, tab = S.tab;
+        out.push('<rect class="hd2-booksh" x="' + n1(b.x + 3) + '" y="' + n1(b.y + 4) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/><rect class="hd2-page" x="' + n1(b.x) + '" y="' + n1(b.y) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/>');
+        var px0 = Gm.plot.x, py0 = Gm.plot.y, pw = Gm.plot.w, ph = Gm.plot.h;
+        if(tab === 'mate') return mateBook(out, fs);
+        out.push('<text class="hd2-btitle" x="' + n1(b.x + 14) + '" y="' + n1(b.y + 24) + '" style="font-size:' + (fs + 1) + 'px">' + esc(EX.bookTitle) + '</text>');
+        for(var v = 0; v <= 1.0001; v += 0.1){ var y = py0 + ph * (1 - v), major = Math.abs(v * 10 % 5) < 1e-6 || Math.abs(v * 10 % 5 - 5) < 1e-6; out.push('<line class="hd2-' + (major ? 'major' : 'minor') + '" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(y) + '" y2="' + n1(y) + '"/>'); if(major) out.push('<text class="hd2-tick" x="' + n1(px0 - 16) + '" y="' + n1(y + 4) + '" text-anchor="end" style="font-size:' + fs + 'px">' + v.toFixed(1) + '</text>'); }
+        for(var gx = 0; gx <= GENS; gx += 10){ var X = px0 + pw * gx / GENS, maj = gx % 50 === 0; out.push('<line class="hd2-' + (maj ? 'major' : 'minor') + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '" x1="' + n1(X) + '" x2="' + n1(X) + '"/>'); if(maj) out.push('<text class="hd2-tick" x="' + n1(X) + '" y="' + n1(py0 + ph + 16) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + gx + '</text>'); }
+        out.push('<line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(py0 + ph) + '" y2="' + n1(py0 + ph) + '"/><line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0) + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '"/>');
+        out.push('<text class="hd2-axn" x="' + n1(px0 + pw / 2) + '" y="' + n1(b.y + b.h - 10) + '" text-anchor="middle" style="font-size:' + fs + 'px">Generation</text>');
+        out.push('<text class="hd2-axn is-p" transform="translate(' + n1(b.x + 15) + ' ' + n1(py0 + ph / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fs + 'px">p, frequency of A</text>');
+        var r = run(), tt = Math.min(t, r.c.gens), X0 = function(k){ return px0 + pw * k / GENS; }, Y0 = function(p){ return py0 + ph * (1 - p); };
+        if(tab === 'flow'){ var yp = Y0(r.c.pm); out.push('<line class="hd2-mainp" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(yp) + '" y2="' + n1(yp) + '"/>'); }
+        r.reps.forEach(function(rep, i){ if(i === 0) return; out.push('<path class="hd2-rep" d="' + linePath(rep.p, tt, X0, Y0) + '"/>'); var e = endMark(rep, tt); if(e) out.push('<circle class="hd2-end" cx="' + n1(X0(e.at)) + '" cy="' + n1(Y0(e.p)) + '" r="2.6"/>'); });
+        var r0 = r.reps[0];
+        out.push('<path class="hd2-p" d="' + linePath(r0.p, tt, X0, Y0) + '"/>');
+        // the generation shown: a cursor and island 1's p
+        var cx = X0(tt), cy = Y0(r0.p[tt]);
+        out.push('<line class="hd2-cur" x1="' + n1(cx) + '" x2="' + n1(cx) + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '"/><circle class="hd2-pdot" cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="4.5"/>');
+        var e0 = endMark(r0, tt), lbl = e0 ? (e0.p === 1 ? 'A fixed' : 'A lost') + ' at ' + e0.at : 'p ' + F2(r0.p[tt]);
+        var lw = tw(lbl, fs, 800), lx = cx + 8 + lw > px0 + pw ? cx - 8 - lw : cx + 8, ly = clamp(cy + (cy < py0 + 24 ? 18 : -9), py0 + 14, py0 + ph - 6);
+        out.push('<text class="hd2-plab" x="' + n1(lx) + '" y="' + n1(ly) + '" style="font-size:' + fs + 'px">' + esc(lbl) + '</text>');
+        gBook.innerHTML = out.join('');
+      }
+      function linePath(ps, tt, X, Y){ var d = ''; for(var k = 0; k <= tt; k++) d += (k ? 'L' : 'M') + n1(X(k)) + ' ' + n1(Y(ps[k])); return d; }
+      function endMark(rep, tt){ return rep.end != null && rep.end <= tt ? { at: rep.end, p: rep.p[rep.end] } : null; }
+      function mateBook(out, fs){
+        var b = Gm.book, c = TS().c, p = c.p0, z = genCounts(0).share, hw = G.zygotes(p, 0), P0 = Gm.plot;
+        out.push('<text class="hd2-btitle" x="' + n1(b.x + 14) + '" y="' + n1(b.y + 24) + '" style="font-size:' + (fs + 1) + 'px">' + esc(EX.mateTitle) + '</text>');
+        for(var v = 0; v <= 1.0001; v += 0.1){ var y = P0.y + P0.h * (1 - v), major = Math.round(v * 10) % 5 === 0; out.push('<line class="hd2-' + (major ? 'major' : 'minor') + '" x1="' + n1(P0.x) + '" x2="' + n1(P0.x + P0.w) + '" y1="' + n1(y) + '" y2="' + n1(y) + '"/>'); if(major) out.push('<text class="hd2-tick" x="' + n1(P0.x - 6) + '" y="' + n1(y + 4) + '" text-anchor="end" style="font-size:' + fs + 'px">' + Math.round(v * 100) + '%</text>'); }
+        out.push('<line class="hd2-axis" x1="' + n1(P0.x) + '" x2="' + n1(P0.x + P0.w) + '" y1="' + n1(P0.y + P0.h) + '" y2="' + n1(P0.y + P0.h) + '"/><line class="hd2-axis" x1="' + n1(P0.x) + '" x2="' + n1(P0.x) + '" y1="' + n1(P0.y) + '" y2="' + n1(P0.y + P0.h) + '"/>');
+        var bw = P0.w / 3 * 0.5;
+        GENO.forEach(function(gn, k){
+          var x = P0.x + P0.w * (k + 0.5) / 3, h = P0.h * z[k], yh = P0.y + P0.h * (1 - hw[k]);
+          out.push('<rect class="hd2-gbar is-' + gn + '" x="' + n1(x - bw / 2) + '" y="' + n1(P0.y + P0.h - h) + '" width="' + n1(bw) + '" height="' + n1(h) + '" rx="2"/>');
+          out.push('<line class="hd2-hw" x1="' + n1(x - bw / 2 - 6) + '" x2="' + n1(x + bw / 2 + 6) + '" y1="' + n1(yh) + '" y2="' + n1(yh) + '"/>');
+          out.push('<text class="hd2-tick" x="' + n1(x) + '" y="' + n1(P0.y + P0.h + 16) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + gn + ' ' + pct(z[k]) + '</text>');
         });
-      });
-      if(st.event){
-        ev.appendChild(T.slider({ label: 'Event starts at generation', min: 1, max: st.gens, step: 1, value: Math.min(st.event.gen, st.gens), onInput: function(v){ st.event.gen = v; schedule(); } }).el);
-        ev.appendChild(T.choiceSelect({ label: st.event.kind === 'founder' ? 'Number of founders' : 'Adults during the bottleneck', value: st.event.size, options: [2, 3, 5, 10, 20, 50].map(function(n){ return { value: n, label: String(n) }; }), onChange: function(v){ st.event.size = +v; schedule(); } }).el);
-        if(st.event.kind !== 'founder') ev.appendChild(T.slider({ label: 'Bottleneck lasts', min: 1, max: 20, step: 1, value: st.event.len, unit: 'generations', onInput: function(v){ st.event.len = v; schedule(); } }).el);
+        out.push('<text class="hd2-axn" x="' + n1(P0.x + P0.w / 2) + '" y="' + n1(b.y + b.h - 10) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(EX.mateKey) + '</text>');
+        out.push('<text class="hd2-axn is-p" transform="translate(' + n1(b.x + 15) + ' ' + n1(P0.y + P0.h / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fs + 'px">Share of beetles</text>');
+        gBook.innerHTML = out.join('');
       }
-      readControls();
-    }
-    function readControls(){
-      readCtl.innerHTML = '';
-      readCtl.appendChild(T.slider({ label: 'Read generation', min: 0, max: st.gens, step: 1, value: Math.min(st.readGen, st.gens), onInput: function(v){ st.readGen = v; draw(); } }).el);
-      var opts = []; for(var r = 0; r < st.reps; r++) opts.push({ value: r, label: 'Population ' + (r + 1) });
-      readCtl.appendChild(T.choiceSelect({ label: 'Population to read (drawn dashed)', value: st.rep, options: opts, onChange: function(v){ st.rep = +v; draw(); } }).el);
-    }
 
-    /* -------------------------------------------------------- running */
-    function compute(now){
-      if(typeof closeCompare === 'function') closeCompare();
-      var oldGens = sim ? sim.c.gens : null, oldReps = sim ? sim.c.reps : null;
-      if(st.readGen > st.gens) st.readGen = st.gens;
-      sim = G.simulate(cfg());
-      if(oldGens !== st.gens || oldReps !== st.reps) readControls();
-      draw(now !== false);
-    }
-    function record(c, how){
-      var s = G.simulate(c), mean = s.reps.reduce(function(a, r){ return a + r.p[c.gens]; }, 0) / s.reps.length;
-      runs.push({ n: runs.length + 1, c: c, f: s.fates, mean: mean });
-      T.event('apbio-sim-run', { tool: SLUG, n: 1 });
-      if(how !== 'series') note('Run ' + runs.length + ' recorded: N = ' + sizeText(c.N) + ', seed ' + c.seed + ', ' + c.gens + ' generations: A fixed in ' + s.fates.fixed + ', lost in ' + s.fates.lost + ', both present in ' + s.fates.poly + ' of ' + c.reps + '.');
-      draw(true);
-    }
+      /* ---------------------------------------------------- the controls on the picture */
+      var shore = null, wH = [], mH = null, fH = null, pH = null, pmH = null, chips = [];
+      function controls(){
+        [shore, mH, fH, pH, pmH].concat(wH).forEach(function(x){ if(x) x.el.remove(); }); wH = []; shore = mH = fH = pH = pmH = null;
+        chips.forEach(function(b){ b.remove(); }); chips = [];
+        var tab = S.tab, c = TS().c, k = layer.scale();
+        if(tab === 'drift'){
+          var y = Gm.cy, x0 = Gm.cx + Gm.rMin, x1 = Gm.cx + Gm.rMax;
+          shore = K.drag(layer, { key: 'apbio-hwd-shore', chip: false, label: 'Island size: adults per generation', min: 0, max: SIZES.length - 1, step: 1, value: sizeIndex(c.N), track: [x0, y, x1, y],
+            valuetext: function(v){ var n = SIZES[v]; return n ? n + ' adults per generation' : 'very large (no drift)'; }, tag: function(v){ var n = SIZES[v]; return n ? 'N ' + n : 'Very large'; }, tagSide: 'down',
+            onInput: function(v){ hideCue(true); tourDid('main'); S.took = false; setC({ N: SIZES[v] }); } });
+          shore.el.classList.add('hd2-shore');
+          placeShore();
+          chip('Storm', 'Storm: 5 adults for 2 generations, from generation 30', function(){ setC({ event: c2().event && c2().event.len === 2 ? null : { gen: 30, size: 5, len: 2 } }); }, function(){ var e = c2().event; return !!(e && e.len === 2); });
+          chip('Founders', 'Founders: 5 beetles start a new island at generation 30', function(){ setC({ event: c2().event && c2().event.len === 1 ? null : { gen: 30, size: 5, len: 1 } }); }, function(){ var e = c2().event; return !!(e && e.len === 1); });
+        }
+        if(tab === 'sel'){
+          var B = Gm.beach, gap = Math.min(150, B.w * 0.28), bx = Gm.cx - gap, yb = B.y + B.h - 52, ht = Math.min(84, B.h * 0.17);
+          Gm.wx = [];
+          GENO.forEach(function(gn, i){
+            var x = bx + i * gap; Gm.wx.push([x, yb, ht]);
+            wH.push(K.drag(layer, { key: i === 2 ? 'apbio-hwd-fit' : null, chip: false, label: gn + ' survival (fitness)', min: 0, max: 1, step: 0.05, value: c.w[i], track: [x + 10, yb, x + 10, yb - ht], quiet: i !== 2,
+              valuetext: function(v){ return gn + ' fitness ' + F2(v); }, tag: function(v){ return Gm.phone ? F2(v) : gn + ' ' + F2(v); }, tagSide: 'right',
+              onInput: function(v){ hideCue(true); tourDid('main'); S.took = false; var w = c2().w.slice(); w[i] = v; setC({ w: w }); } }));
+          });
+          chip('Lethal aa', 'Preset: aa leave no offspring (fitness 1, 1, 0)', function(){ setC({ w: [1, 1, 0], p0: 0.5 }); syncW(); }, function(){ var w = c2().w; return w[0] === 1 && w[1] === 1 && w[2] === 0; });
+          chip('Aa best', 'Preset: heterozygote advantage (fitness 0.8, 1, 0.6), starting at p 0.1', function(){ setC({ w: [0.8, 1, 0.6], p0: 0.1 }); syncW(); }, function(){ var w = c2().w; return w[0] === 0.8 && w[1] === 1 && w[2] === 0.6; });
+        }
+        if(tab === 'flow'){
+          var Mn = Gm.main, xa = Mn.x + Mn.w + 14, xb = Gm.cx - islandR() - 14, yy = Math.max(Gm.beach.y + 72, Gm.cy - islandR() * 0.7 - 30);
+          mH = K.drag(layer, { key: 'apbio-hwd-raft', label: 'Migrants: share of the island gene pool each generation', min: 0, max: 0.5, step: 0.01, value: c.m, track: [xa, yy, Math.max(xa + 80, xb), yy],
+            valuetext: function(v){ return Math.round(v * 100) + ' percent migrants each generation'; }, tag: function(v){ return Math.round(v * 100) + '% migrants'; }, tagSide: 'down', chip: false,
+            onInput: function(v){ hideCue(true); tourDid('main'); S.took = false; setC({ m: v }); } });
+          pmH = K.drag(layer, { label: 'The mainland p', min: 0, max: 1, step: 0.05, value: c.pm, quiet: true, track: [Mn.x + Mn.w * 0.62, Mn.y + Mn.h - 70, Mn.x + Mn.w * 0.62, Mn.y + 70],
+            valuetext: function(v){ return 'mainland p ' + F2(v); }, tag: function(v){ return 'p ' + F2(v); }, tagSide: 'right', onInput: function(v){ hideCue(true); S.took = false; setC({ pm: v }); } });
+        }
+        if(tab === 'mate'){
+          var B2 = Gm.beach, yf = B2.y + B2.h - 50;
+          fH = K.drag(layer, { key: 'apbio-hwd-F', label: 'Share of matings between relatives (F)', min: 0, max: 1, step: 0.05, value: c.F, track: [B2.x + B2.w * 0.3, yf, B2.x + B2.w * 0.86, yf],
+            valuetext: function(v){ return 'F ' + F2(v) + ': ' + Math.round(v * 100) + ' percent of matings between relatives'; }, tag: function(v){ return 'F ' + F2(v); }, tagSide: 'up',
+            onInput: function(v){ hideCue(true); tourDid('main'); setC({ F: v }); } });
+        }
+        // the starting p, a quiet knob on the notebook's p axis at generation 0 (on Mating: the one p)
+        var P0 = Gm.plot;
+        pH = K.drag(layer, { label: tab === 'mate' ? 'p, the frequency of A' : 'Starting p, the frequency of A', min: 0.05, max: 0.95, step: 0.05, value: c.p0, quiet: true,
+          track: tab === 'mate' ? [Gm.beach.x + Gm.beach.w * 0.4, Gm.beach.y + 26, Gm.beach.x + Gm.beach.w * 0.86, Gm.beach.y + 26] : [P0.x, P0.y + P0.h * 0.95, P0.x, P0.y + P0.h * 0.05],
+          valuetext: function(v){ return 'p ' + F2(v); }, tag: tab === 'mate' ? function(v){ return 'p ' + F2(v); } : null, tagSide: 'down', onInput: function(v){ hideCue(true); S.took = false; setC({ p0: v }); } });
+        pH.el.classList.add('hd2-pknob');
+        paintChips();
+      }
+      function c2(){ return TS().c; }
+      function syncW(){ wH.forEach(function(h, i){ h.value(c2().w[i]); }); }
+      function placeShore(){ if(!shore) return; }
+      function chip(txt, aria, fn, on){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tk2-btn is-sm hd2-chip'; b.textContent = txt; b.setAttribute('aria-label', aria); b._on = on;
+        b.addEventListener('click', function(){ hideCue(true); S.took = false; fn(); paintChips(); });
+        layer.el.appendChild(b); chips.push(b);
+      }
+      function paintChips(){
+        var k = layer.scale(), B = Gm.beach, x = (B.x + B.w - 10) * k, y = (B.y + 46) * k;
+        chips.forEach(function(b){ b.setAttribute('aria-pressed', String(!!b._on())); b.style.top = y + 'px'; b.style.right = ((Gm.W - (B.x + B.w - 10)) * k) + 'px'; b.style.left = 'auto'; y += 40; });
+      }
 
-    /* --------------------------------------------------------- drawing */
-    function draw(now){
-      var c = sim.c, t = Math.min(st.readGen, c.gens), rep = sim.reps[Math.min(st.rep, sim.reps.length - 1)];
-      var g = rep.g[t], n = rep.n[t], p = rep.p[t], q = 1 - p, hw = [p * p, 2 * p * q, q * q];
-      var stepX = T.niceStep(c.gens, 6);
-      var curves = sim.reps.map(function(r, i){ return { points: r.p.map(function(v, k){ return [k, v]; }), cls: i === st.rep ? 's2' : 's1', dashed: i === st.rep }; });
-      var sel = curves.splice(Math.min(st.rep, curves.length - 1), 1); curves = curves.concat(sel);
-      var f = sim.fates, fateLine = 'A fixed in ' + f.fixed + ', lost in ' + f.lost + ', both alleles present in ' + f.poly + (f.extinct ? ', died out in ' + f.extinct : '') + ' of ' + c.reps + ' population' + (c.reps === 1 ? '' : 's') + ' at generation ' + c.gens;
-      var meanT = sim.reps.reduce(function(a, r){ return a + r.p[t]; }, 0) / sim.reps.length;
-      card.querySelector('.hw-plot-p').innerHTML = T.plot({ h: 300,
-        title: 'Line graph of the frequency of A (p) over ' + c.gens + ' generations in ' + c.reps + ' population' + (c.reps === 1 ? '' : 's') + ' of N = ' + sizeText(c.N) + ', seed ' + c.seed + ', starting at p = ' + F(c.p0, 2) + '; ' + forcesText(c) + '. Population ' + (st.rep + 1) + ' is dashed. ' + fateLine + '. At generation ' + t + ', marked by a vertical line, population ' + (st.rep + 1) + ' has p = ' + F(p, 3) + ' and the mean p of all populations is ' + F(meanT, 3) + '.',
-        x: { label: 'Generation', unit: '', min: 0, max: c.gens, step: stepX }, y: { label: 'Frequency of A (p)', unit: '', min: 0, max: 1, step: 0.2 },
-        curves: curves, vline: { x: t } });
-      card.querySelector('.hw-key').textContent = 'Each solid line is one population; population ' + (st.rep + 1) + ' is the dashed line. The vertical line marks generation ' + t + '.' + (c.event ? ' Event: ' + eventText(c.event) + '.' : '') + (c.N > 0 || c.event ? '' : ' With a very large population there is no drift, so every population follows the same line.');
-      card.querySelector('.hw-gh').textContent = 'Genotypes in generation ' + t + ', population ' + (st.rep + 1);
-      card.querySelector('.hw-plot-g').innerHTML = T.plot({ h: 300,
-        title: 'Bar graph of genotype frequencies in generation ' + t + ' of population ' + (st.rep + 1) + ', with Hardy-Weinberg expectations as squares: ' + GENO.map(function(x, i){ return x + ' observed ' + F(g[i], 3) + ', expected ' + F(hw[i], 3); }).join('; ') + '.',
-        x: { label: 'Genotype', unit: '', categories: GENO }, y: { label: 'Frequency', unit: '', min: 0, max: 1, step: 0.2 },
-        bars: GENO.map(function(x, i){ return { name: x, value: g[i], cls: 's1' }; }), points: GENO.map(function(x, i){ return { x: i, y: hw[i], cls: 's2', square: true }; }) });
-      var adults = n > 0 ? String(n) : (rep.extinct != null && t >= rep.extinct ? '0 (died out)' : 'very large');
-      var rows = [['Generation', String(t) + ' of ' + c.gens], ['Adults this generation', adults], ['p (A) / q (a)', F(p, 3) + ' / ' + F(q, 3)],
-        ['Observed AA / Aa / aa', g.map(function(x){ return F(x, 3); }).join(' / ')], ['Hardy-Weinberg p² / 2pq / q²', hw.map(function(x){ return F(x, 3); }).join(' / ')],
-        ['Mean p, all populations', F(meanT, 3)], ['Fates at generation ' + c.gens, f.fixed + ' fixed, ' + f.lost + ' lost, ' + f.poly + ' both' + (f.extinct ? ', ' + f.extinct + ' died out' : '')], ['Seed', String(c.seed)]];
-      card.querySelector('.hw-readout').innerHTML = rows.map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
-      var chiText = chiBlock(g, n, t);
-      say('Population ' + (st.rep + 1) + ', generation ' + t + ': p = ' + F(p, 3) + '; genotypes AA ' + F(g[0], 3) + ', Aa ' + F(g[1], 3) + ', aa ' + F(g[2], 3) + ' against Hardy-Weinberg ' + hw.map(function(x){ return F(x, 3); }).join(', ') + '. ' + chiText + ' ' + fateLine + '. Seed ' + c.seed + '.', now);
-      tables(c);
-      jar(c, rep, t, p);
-    }
-    /* --------------------------------------------------------- the jar */
-    var jarEl = card.querySelector('.hw-jar'), slots = null;
-    function jar(c, rep, t, p){
-      var n = rep.n[t], total = n > 0 ? 2 * n : 100, nA = Math.round(p * total), W = 220, H = 230, out = [];
-      if(!slots){ var g = M.rng(31337); slots = []; for(var i = 0; i < 400; i++) slots.push(g()); }
-      var cols = total > 200 ? 20 : total > 100 ? 16 : total > 40 ? 12 : total > 12 ? 8 : 6, r = Math.min(9, (W - 40) / cols / 2 - 0.5), rows = Math.ceil(total / cols);
-      // A big pool (N of 100 and up) gets smaller beads packed to fit the glass, every allele still drawn
-      // (tool review 2026-11: at N = 500 and 1000 the beads overflowed the lid).
-      var GW = W - 68, GH = 168;
-      if(rows * (2 * r + 1.5) > GH){
-        var d = Math.sqrt(GW * GH / total);
-        cols = Math.max(1, Math.floor(GW / d)); rows = Math.ceil(total / cols);
-        while(rows * d > GH){ d *= 0.97; cols = Math.max(1, Math.floor(GW / d)); rows = Math.ceil(total / cols); }
-        r = d / 2 - 0.25;
+      /* ---------------------------------------------------- changes */
+      function setC(o){ var ts = TS(); ts.c = Object.assign({}, ts.c, o); changed(); }
+      function changed(){
+        var ts = TS();
+        player.stop();
+        ts.t = S.tab === 'mate' ? 0 : GENS; prog.value(ts.t);
+        if(S.tab === 'drift' && shore){ slots = null; drawBeach(); }
+        paint(true); refHtml(); paintChips();
       }
-      var rowH = rows > 30 ? 2 * r + 0.5 : 2 * r + 1.5;
-      out.push('<defs><pattern id="hw-str" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hw-bead-a" width="4" height="4"/><rect class="hw-bead-st" width="1.6" height="4"/></pattern>' +
-        '<radialGradient id="hw-gloss" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>' +
-        '<linearGradient id="hw-glassg" x1="0" x2="1"><stop offset="0" class="hw-g0"/><stop offset=".18" class="hw-g1"/><stop offset=".82" class="hw-g1"/><stop offset="1" class="hw-g0"/></linearGradient></defs>');
-      // a mason jar: screw lid, threads, shoulder, glass with an edge tint
-      out.push('<path class="hw-glass" d="M36 32 v6 q-16 8 -16 26 v142 q0 18 18 18 h144 q18 0 18 -18 v-142 q0 -18 -16 -26 v-6z"/>');
-      out.push('<path class="hw-thread" d="M38 36 h144M38 40 h144"/><rect class="hw-lid" x="30" y="16" width="160" height="16" rx="4"/><path class="hw-lidline" d="M30 21 h160M30 27 h160"/>');
-      // order: shuffle positions by the seeded slots, so A and a mix; deterministic per generation
-      var idx = []; for(var k = 0; k < total; k++) idx.push(k);
-      var key = function(k){ return slots[(k * 7 + t * 13) % slots.length]; };
-      idx.sort(function(a, b){ return key(a) - key(b); });
-      var isA = {}; for(var j = 0; j < nA; j++) isA[idx[j]] = true;
-      for(var b = 0; b < total; b++){
-        var row = Math.floor(b / cols), col = b % cols, x = 34 + r + col * ((W - 68 - 2 * r) / Math.max(1, cols - 1)), y = 216 - r - row * rowH;
-        out.push('<circle class="hw-bead ' + (isA[b] ? 'A' : 'a') + (r < 3 ? ' sm' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '"' + (isA[b] || r < 3 ? '' : ' fill="url(#hw-str)"') + '/>' + (r > 3 ? '<circle class="hw-gl" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"/>' : ''));
+      function setGen(v, playing){ var ts = TS(); ts.t = clamp(Math.round(v), 0, GENS); prog.value(ts.t); paint(true, playing); }
+      function setTab(v){
+        player.stop(); S.tab = v; S.took = false; slots = null; shownKey = '';
+        head.purpose(EX.purpose[v]);
+        timeRow.hidden = v === 'mate';
+        prog.value(TS().t);
+        crossfade(); drawStatic(); refHtml();
       }
-      out.push('<path class="hw-shine" d="M30 70 V196 M40 62 V90"/>');
-      out.push('<text class="hw-jlab" x="110" y="10" text-anchor="middle">' + (n > 0 ? 2 * n + ' alleles (' + n + ' adults)' : 'very large: 100 beads in proportion') + '</text>');
-      var lab = 'Gene pool of population ' + (st.rep + 1) + ' at generation ' + t + ': ' + nA + ' A and ' + (total - nA) + ' a beads of ' + total + (n > 0 ? '' : ' (in proportion)') + ', p = ' + F(p, 3) + '.';
-      jarEl.innerHTML = '<svg class="hw-jarsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(lab) + '">' + out.join('') + '</svg>';
-      card.querySelector('.hw-clock').textContent = 'Generation ' + t + ' · p = ' + F(p, 2);
-      card.querySelector('.hw-jarnote').innerHTML = '<span class="hw-k A"></span> A ' + nA + ' &nbsp; <span class="hw-k a"></span> a ' + (total - nA) + '. ' + (n > 0 ? 'Each generation the next ' + 2 * n + ' alleles are drawn at random from this jar' + (forcesText(c).indexOf('no selection') === 0 ? '' : ' (after selection, mutation and migration change the odds)') + ': a small jar wobbles a lot.' : 'A very large population: chance evens out, so p changes only if something acts on it.');
-    }
-    var playT = 0;
-    function reducedM(){ try{ return window.LevlMotion ? window.LevlMotion.reduced() : matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
-    card.querySelector('[data-a="play"]').addEventListener('click', function(){
-      if(playT){ clearTimeout(playT); playT = 0; }
-      var gens = sim.c.gens, setGen = function(g){ st.readGen = g; var r = readCtl.querySelector('input[type=range]'); if(r){ r.value = String(g); r.dispatchEvent(new Event('input', { bubbles: true })); } else draw(false); };
-      if(reducedM()){ setGen(gens); return; }
-      var g = 0, stepMs = Math.max(30, Math.min(160, 6000 / gens));
-      var tick = function(){ setGen(g); if(g < gens){ g++; playT = setTimeout(tick, stepMs); } else playT = 0; };
-      tick();
-    });
-    function chiBlock(g, n, t){
-      var box = card.querySelector('.hw-chi');
-      if(!(n > 0)){
-        box.innerHTML = '<h3>Chi-square against Hardy-Weinberg</h3><p class="bt-small">A chi-square test needs counts of individuals. Choose a population size (N) to test a generation.</p>';
-        return 'No chi-square: the population is very large.';
-      }
-      var x = G.chi(g, n);
-      if(x.chi2 == null){
-        box.innerHTML = '<h3>Chi-square against Hardy-Weinberg, generation ' + t + '</h3><p class="bt-small">One allele is fixed, so every individual has the same genotype and Hardy-Weinberg expects exactly that: there is nothing to test.</p>';
-        return 'One allele is fixed, so there is no chi-square test.';
-      }
-      var dec = function(r){ return r ? 'the difference is significant: reject Hardy-Weinberg' : 'the difference is not significant: consistent with Hardy-Weinberg'; };
-      var same = x.reject1 === x.reject2;
-      var concl = 'χ² = ' + F(x.chi2, 2) + '. With 2 degrees of freedom (critical value ' + F(x.crit2, 2) + '), ' + dec(x.reject2) + '. With 1 degree of freedom (critical value ' + F(x.crit1, 2) + '), ' + dec(x.reject1) + '.' +
-        (same ? '' : ' The two rules disagree here, so say which one you used.') + (x.small ? ' At least one expected count is below 5, so the test is unreliable.' : '');
-      box.innerHTML = '<h3>Chi-square against Hardy-Weinberg, generation ' + t + '</h3>' +
-        T.dataTable(['Genotype', 'Observed (o)', 'Expected (e)', '(o − e)² / e'], GENO.map(function(k, i){ return [k, String(x.obs[i]), F(x.exp[i], 2), F(x.terms[i], 3)]; }).concat([['Total', String(x.n), F(x.n, 2), F(x.chi2, 3)]]),
-          'Observed and expected counts, population ' + (st.rep + 1) + ', p = ' + F(x.p, 4)) + '<p class="hw-concl">' + esc(concl) + '</p>';
-      return concl;
-    }
-    function tables(c){
-      var html = runs.length ? T.dataTable(['Run', 'N', 'Start p', 'Settings', 'Seed', 'Generations', 'A fixed', 'A lost', 'Both present', 'Mean final p'], runs.map(function(r){
-        return [String(r.n), esc(sizeText(r.c.N)), F(r.c.p0, 2), esc(forcesText(r.c)), String(r.c.seed), String(r.c.gens), String(r.f.fixed), String(r.f.lost), String(r.f.poly), F(r.mean, 3)];
-      }), 'Your recorded runs (' + runs.length + ')') : '<p class="bt-small">No recorded runs yet. Use Record this run or Compare population sizes.</p>';
-      html += T.dataTable(['Population', 'Final p', 'Fate', 'Generation fixed or lost'], sim.reps.map(function(r, i){
-        return [String(i + 1), F(r.p[c.gens], 3), esc(fateWord(r.fate)), r.end != null ? String(r.end) : '—'];
-      }), 'Each population at generation ' + c.gens + ' (seed ' + c.seed + ')');
-      var every = Math.max(1, T.niceStep(c.gens, 10)), rows = [];
-      for(var t = 0; t <= c.gens; t += every) rows.push([String(t)].concat(sim.reps.map(function(r){ return F(r.p[t], 3); })));
-      if((c.gens % every) !== 0) rows.push([String(c.gens)].concat(sim.reps.map(function(r){ return F(r.p[c.gens], 3); })));
-      html += T.dataTable(['Generation'].concat(sim.reps.map(function(r, i){ return 'Pop. ' + (i + 1); })), rows, 'Frequency of A (p) by generation');
-      card.querySelector('.bt-tables').innerHTML = html;
-    }
 
-    /* ------------------------------------- compare population sizes */
-    /* Tool review 2026-11: Compare used to write only a table. Now the four
-       sizes are drawn side by side on the stage, the same settings and seed,
-       one line per population, so the fan of lines narrows as N grows. */
-    var cmpEl = card.querySelector('.hw-cmp'), gstEl = card.querySelector('.hw-gstage');
-    function miniPlot(c, s2, title){
-      var W = 220, H = 170, L = 30, R = 10, Tp = 42, B = 22, pw = W - L - R, ph = H - Tp - B, out = [];
-      var X = function(k){ return L + pw * k / c.gens; }, Y = function(v){ return Tp + ph * (1 - v); };
-      out.push('<text class="hw-mt" x="8" y="16">' + esc(title) + '</text>');
-      [0, 0.5, 1].forEach(function(v){ out.push('<line class="hw-mg" x1="' + L + '" x2="' + (L + pw) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="hw-ma" x="' + (L - 4) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'); });
-      out.push('<text class="hw-ma" x="' + L + '" y="' + (H - 6) + '">0</text><text class="hw-ma" x="' + (L + pw) + '" y="' + (H - 6) + '" text-anchor="end">' + c.gens + ' gen.</text>');
-      s2.reps.forEach(function(r){ out.push('<polyline class="hw-ml" points="' + r.p.map(function(v, k){ return X(k).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ') + '"/>'); });
-      var f = s2.fates;
-      out.push('<text class="hw-mf" x="8" y="30">' + (f.fixed + f.lost) + ' of ' + c.reps + ' lost an allele</text>');
-      return '<svg class="hw-mini-plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title + ': p over ' + c.gens + ' generations in ' + c.reps + ' populations; final p ' + s2.reps.map(function(r){ return F(r.p[c.gens], 2); }).join(', ') + '; ' + (f.fixed + f.lost) + ' lost or fixed an allele.') + '">' + out.join('') + '</svg>';
-    }
-    function stageOf(){ var x = cmpEl.closest('.ls-stage') || cmpEl.parentNode; return x; }
-    function compareFig(){
-      var base = cfg(), cells = [10, 50, 200, 1000].map(function(n){ var c = Object.assign({}, base, { N: n }); return miniPlot(c, G.simulate(c), 'N = ' + n + ' adults'); });
-      cmpEl.innerHTML = '<div class="hw-cmphead"><p><b>Same start, same seed, four sizes.</b> Each line is one population. Small populations spread apart and lose alleles; big ones stay near p = ' + F(base.p0, 2) + '.</p><button type="button" class="bt-btn hw-cmpback">Back to the jar</button></div><div class="hw-cmpgrid">' + cells.join('') + '</div>';
-      cmpEl.hidden = false;
-      var stg = stageOf(); if(stg) stg.classList.add('hw-cmp-on');
-      cmpEl.querySelector('.hw-cmpback').addEventListener('click', closeCompare);
-    }
-    function closeCompare(){ if(cmpEl.hidden) return; cmpEl.hidden = true; var stg = stageOf(); if(stg) stg.classList.remove('hw-cmp-on'); }
-
-    /* ----------------------------------------------------- guess N */
-    var chal = card.querySelector('.hw-chal'), gN = 0, gSeed = 1 + Math.floor(Math.random() * 99999), saved = null, mode = 'explore';
-    var CHOICES = [10, 100, 1000];
-    function newGuess(){
-      var g = M.rng(gSeed + 7919 * gN); gN++;
-      var N = CHOICES[(gN + g.int(0, 2)) % 3], c, s2;
-      /* Only clear-cut draws: the spread of the 8 final p values (SD) for
-         N = 100 and N = 1000 overlaps in about 1-2% of draws, so redraw any
-         N = 100 set with SD under 0.15 or N = 1000 set with SD over 0.10
-         (N = 10 always has 5+ of 8 lost or fixed by generation 60). */
-      for(var tries = 0; tries < 50; tries++){
-        c = Object.assign(cfg(), { p0: 0.5, N: N, gens: 60, reps: 8, seed: g.int(1, 99999), w: [1, 1, 1], u: 0, v: 0, m: 0, F: 0, event: null });
-        s2 = G.simulate(c);
-        var ps = s2.reps.map(function(r){ return r.p[60]; }), mu = M.mean(ps), sdv = Math.sqrt(M.mean(ps.map(function(x){ return (x - mu) * (x - mu); })));
-        if(N === 10 || (N === 100 && sdv > 0.15) || (N === 1000 && sdv < 0.1)) break;
+      /* ---------------------------------------------------- paint: beetles, words, notebook, cause line (one generation) */
+      function paint(animate, playing){
+        if(!Gm) return;
+        var ts = TS(), t = S.tab === 'mate' ? 0 : ts.t;
+        if(S.tab === 'flow') S.raftF = playing ? 0.15 + 0.85 * ((now() / 600) % 1) : 1;
+        var gc = drawBeetles(t, animate);
+        drawFront(t, gc || genCounts(t)); drawBook(t); causeLine(t);
+        prog.name('Generation ' + t);
+        svg.setAttribute('aria-label', sceneWords(t));
       }
-      var curves = s2.reps.map(function(r){ return { points: r.p.map(function(v, k){ return [k, v]; }), cls: 's1' }; });
-      var id = 'hwg' + gN;
-      chal.innerHTML = '<p class="os-chal-q" tabindex="-1"><b>Guess N (' + gN + ').</b> Eight populations all started at p = 0.50, with no selection, mutation or migration: only chance acts. How many adults does each population have?</p>' +
-        '<p class="bt-small hw-gsee">The eight populations are drawn on the stage.</p>';
-      gstEl.innerHTML = '<p class="hw-gtitle"><b>Mystery population size.</b> Eight populations, each starting at p = 0.50. Only chance acts.</p><div class="hw-guessplot">' + T.plot({ h: 320, title: 'Line graph of p over 60 generations in 8 populations of a hidden size, all starting at 0.50. Final p values: ' + s2.reps.map(function(r){ return F(r.p[60], 2); }).join(', ') + '.', x: { label: 'Generation', unit: '', min: 0, max: 60, step: 10 }, y: { label: 'Frequency of A (p)', unit: '', min: 0, max: 1, step: 0.2 }, curves: curves }) + '</div>';
-      chal.innerHTML += '<fieldset class="os-ask"><legend>Each population has…</legend>' + CHOICES.map(function(n, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + n + '"><label for="' + id + i + '">' + n + ' adults</label></div>'; }).join('') + '</fieldset>' +
-        '<div class="bt-actions"><button type="button" class="btn-press sm hw-gcheck">Check</button></div><div class="os-chal-fb" role="status" aria-live="polite"></div>';
-      chal.querySelector('.hw-gcheck').addEventListener('click', function(){
-        var a = chal.querySelector('input:checked'), fb = chal.querySelector('.os-chal-fb');
+      function sceneWords(t){
+        var gc = genCounts(t), r = run(), p = r.reps[0].p[Math.min(t, r.c.gens)];
+        return EX.tabs[S.tab] + ': a beach with ' + (gc.drawn[0] + gc.drawn[1] + gc.drawn[2]) + ' beetles drawn (' + GENO.map(function(g, k){ return gc.drawn[k] + ' ' + g; }).join(', ') + ') at generation ' + t + ', p ' + F2(p) + '. A notebook beside it plots p over ' + GENS + ' generations for ' + r.reps.length + ' islands.';
+      }
+      /* the cause line: read from the generation shown */
+      function lostBy(t){ var r = run(); return r.reps.filter(function(rep){ return rep.end != null && rep.end <= t; }).length; }
+      function causeLine(t){
+        var ts = TS(), c = ts.c, r = run(), r0 = r.reps[0], tt = Math.min(t, r.c.gens), p = r0.p[tt], parts = [], tab = S.tab, lost = lostBy(tt);
+        if(tab === 'drift'){
+          if(c.N > 0){
+            var nNow = r0.n[tt] || c.N;
+            parts.push({ t: (c.event && r0.n[tt] !== c.N ? (c.event.len === 1 ? nNow + ' founders' : 'storm: ' + nNow + ' adults') : 'N ' + c.N), role: 'n' });
+            parts.push({ t: 2 * nNow + ' gene copies drawn', role: 'chance' });
+            parts.push(tt === 0 ? { t: 'all start at p ' + F2(c.p0), role: 'p' } : lost ? { t: lost + ' of ' + REPS + ' islands lost an allele', role: 'p' } : { t: 'p wanders', role: 'p' });
+            if(tt > 0 && !lost) parts.push({ t: 'p ' + F2(p) + ' now', role: 'res' });
+          } else parts.push({ t: 'Very large island', role: 'n' }, { t: 'chance evens out', role: 'chance' }, { t: 'p stays ' + F2(c.p0), role: 'p' });
+        } else if(tab === 'sel'){
+          var w = c.w, lo = Math.min.apply(null, w), hi = Math.max.apply(null, w), wi = w.indexOf(lo);
+          if(hi - lo < 1e-9) parts.push({ t: 'All survive alike', role: 'sel' }, { t: 'no selection', role: 'chance' }, { t: 'p ' + F2(p) + (tt ? ' by gen ' + tt : ''), role: 'p' });
+          else if(w[1] > w[0] && w[1] > w[2]) parts.push({ t: 'Aa survive best', role: 'sel' }, { t: 'both alleles kept', role: 'chance' }, { t: tt ? 'q ' + F2(1 - p) + ' by gen ' + tt : 'q starts ' + F2(1 - c.p0), role: 'p' });
+          else {
+            // who survives worst, and which allele that removes; the direction is read from the run itself
+            var lows = GENO.filter(function(gn, k){ return Math.abs(w[k] - lo) < 1e-9; }), set = lows.join(' and ');
+            var against = set === 'aa' || set === 'Aa and aa' ? 'a' : set === 'AA' || set === 'AA and Aa' ? 'A' : null;
+            parts.push({ t: set + ' survive ' + F2(lo), role: 'sel' }, { t: against ? 'fewer ' + against + ' copies passed on' : 'Aa removed: one allele wins', role: 'chance' });
+            var nm = against === 'A' ? 'p' : 'q', q0 = nm === 'q' ? 1 - r0.p[0] : r0.p[0], qt = nm === 'q' ? 1 - p : p;
+            parts.push(tt === 0 ? { t: nm + ' starts ' + F2(q0), role: 'p' } : { t: nm + ' ' + (qt < q0 - 0.005 ? 'falls' : qt > q0 + 0.005 ? 'rises' : 'holds') + ' to ' + F2(qt) + ' by gen ' + tt, role: 'p' });
+          }
+        } else if(tab === 'flow'){
+          if(c.m > 0) parts.push({ t: Math.round(c.m * 100) + '% migrants a generation', role: 'mig' }, { t: 'pulled toward ' + F2(c.pm), role: 'chance' });
+          else parts.push({ t: 'No migrants', role: 'mig' }, { t: 'drift alone', role: 'chance' });
+          parts.push(tt === 0 ? { t: 'all start at p ' + F2(c.p0), role: 'p' } : { t: lost + ' of ' + REPS + ' islands lost an allele', role: 'p' });
+        } else {
+          var dz = genCounts(0).share, hw = G.zygotes(c.p0, 0);
+          parts.push({ t: Math.round(c.F * 100) + '% of matings related', role: 'rel' }, { t: 'Aa ' + pct(dz[1]) + ', not ' + pct(hw[1]), role: 'chance' }, { t: 'p stays ' + F2(c.p0), role: 'p' });
+        }
+        if(S.took && tt === GENS && tab !== 'mate'){ cause.take(EX.takeaway[tab]); return; }
+        cause.set(parts);
+      }
+
+      /* ---------------------------------------------------- the cue and Show me how */
+      var cue = K.cue(layer, { key: 'apbio-hwd', text: EX.cue, side: 'below', at: function(){ return Gm ? [Gm.cx + radiusOf(sizeIndex(c2().N)), Gm.cy + 18] : [0, 0]; } });
+      function hideCue(used){ if(cue.active()) cue.hide(used); }
+      stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End|Enter| )/.test(e.key)) hideCue(true); }, true);
+      var tour = K.tour({ key: 'apbio-hwd', label: 'Show me how', steps: [
+        { id: 'main', text: EX.tour.main, target: function(){ var h = shore || wH[2] || mH || fH; return h ? h.el.querySelector('.tk2-knob') : scene; } },
+        { id: 'time', text: EX.tour.time, target: function(){ return S.tab === 'mate' ? scene : prog.input; } },
+        { id: 'new', text: EX.tour.newRun, target: function(){ return S.tab === 'mate' ? pH.el.querySelector('.tk2-knob') : newRun; } }] });
+      function tourDid(id){ if(tour.active()) tour.did(id); }
+      function startTour(){ hideCue(false); if(S.mode !== 'explore' && ctx.studio && ctx.studio.kit2) ctx.studio.kit2.go('explore'); setTimeout(function(){ tour.start(true); }, 60); }
+
+      /* ---------------------------------------------------- "?" */
+      var ref = document.createElement('div'); ref.className = 'ls-sec hd2-ref';
+      function refHtml(){
+        var ts = TS(), c = ts.c, r = run(), t = Math.min(ts.t, r.c.gens), r0 = r.reps[0], g = r0.g[t], n = r0.n[t], p = r0.p[t];
+        var html = '<p class="hd2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
+        html += '<h3 class="ls-title-l">This setting</h3><p class="bt-small">' + esc(settingWords(c)) + ' Seed ' + c.seed + ' (New run picks another).</p>';
+        if(S.tab !== 'mate'){
+          html += T.dataTable(['Island', 'p at generation ' + t, 'Fate by generation ' + GENS], r.reps.map(function(rep, i){ return [String(i + 1), F2(rep.p[t]), rep.fate === 'fixed' ? 'A fixed at ' + rep.end : rep.fate === 'lost' ? 'A lost at ' + rep.end : 'both alleles'];}), 'The ten islands of this run');
+          html += '<h3 class="ls-title-l">Four island sizes, the same start and seed</h3><div class="hd2-cmp">' + [10, 50, 200, 1000].map(function(N){ return miniPlot(Object.assign({}, c, { N: N, event: null }), 'N = ' + N); }).join('') + '</div>';
+        }
+        html += '<h3 class="ls-title-l">Genotypes against Hardy-Weinberg, generation ' + t + ', island 1</h3>' + chiBlock(g, n, p) + '<h3 class="ls-title-l">How this model works</h3>' + data.howItWorks + '<p class="bt-small">' + esc(EX.refNote) + '</p>';
+        ref.innerHTML = html;
+      }
+      function settingWords(c){
+        var f = [c.N > 0 ? c.N + ' adults per generation' : 'a very large population (no drift)', 'starting p ' + F2(c.p0)];
+        if(c.w[0] !== 1 || c.w[1] !== 1 || c.w[2] !== 1) f.push('fitness AA ' + F2(c.w[0]) + ', Aa ' + F2(c.w[1]) + ', aa ' + F2(c.w[2]));
+        if(c.m) f.push(Math.round(c.m * 100) + '% migrants each generation with p ' + F2(c.pm));
+        if(c.F) f.push('F ' + F2(c.F));
+        if(c.event) f.push(c.event.len === 1 ? c.event.size + ' founders at generation ' + c.event.gen : 'a storm leaves ' + c.event.size + ' adults for ' + c.event.len + ' generations from generation ' + c.event.gen);
+        return f.join('; ') + '.';
+      }
+      function miniPlot(c, title){
+        var s2 = sim(c), W = 220, H = 150, L = 30, R = 8, Tp = 34, B = 20, pw = W - L - R, ph = H - Tp - B, out = [];
+        var X = function(k){ return L + pw * k / c.gens; }, Y = function(v){ return Tp + ph * (1 - v); };
+        out.push('<text class="hd2-mt" x="6" y="14">' + esc(title) + '</text><text class="hd2-mf" x="6" y="28">' + (s2.fates.fixed + s2.fates.lost) + ' of ' + c.reps + ' lost an allele</text>');
+        [0, 0.5, 1].forEach(function(v){ out.push('<line class="hd2-major" x1="' + L + '" x2="' + (L + pw) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="hd2-tick" x="' + (L - 4) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'); });
+        s2.reps.forEach(function(r){ out.push('<path class="hd2-rep is-mini" d="' + r.p.map(function(v, k){ return (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('') + '"/>'); });
+        return '<svg class="hd2-mini" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title + ': ' + (s2.fates.fixed + s2.fates.lost) + ' of ' + c.reps + ' islands lost or fixed an allele in ' + c.gens + ' generations.') + '">' + out.join('') + '</svg>';
+      }
+      function chiBlock(g, n, p){
+        var hw = G.zygotes(p, 0), rows = GENO.map(function(k, i){ return [k, F2(g[i]), F2(hw[i])]; });
+        var html = T.dataTable(['Genotype', 'Observed', 'Hardy-Weinberg (p², 2pq, q²)'], rows, 'Genotype frequencies, p = ' + T.F(p, 3));
+        if(!(n > 0)) return html + '<p class="bt-small">A very large population: no chance, so the genotypes are exactly the frequencies the mating rule gives (with F above 0, fewer Aa than Hardy-Weinberg).</p>';
+        var x = G.chi(g, n);
+        if(x.chi2 == null) return html + '<p class="bt-small">One allele is fixed, so every beetle has the same genotype and there is nothing to test.</p>';
+        var dec = function(rj){ return rj ? 'significant: reject Hardy-Weinberg' : 'not significant: consistent with Hardy-Weinberg'; };
+        return html + '<p class="bt-small">χ² = ' + T.F(x.chi2, 2) + ' from ' + x.n + ' adults. With 2 degrees of freedom (critical value ' + T.F(x.crit2, 2) + ') the difference is ' + dec(x.reject2) + '; with 1 (critical value ' + T.F(x.crit1, 2) + '), ' + dec(x.reject1) + '.' + (x.reject1 === x.reject2 ? '' : ' The two rules disagree here, so say which one you used.') + (x.small ? ' At least one expected count is below 5, so the test is unreliable.' : '') + '</p>';
+      }
+      ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(ctx.studio) ctx.studio.close(); startTour(); });
+
+      /* ================================================ Test yourself: Guess N (the old part, same ids) */
+      var gq = { n: 0, seed: 1 + Math.floor(Math.random() * 99999), cur: null };
+      var gStage = document.createElement('div'); gStage.className = 'hd2 hd2-guess';
+      var gDock = document.createElement('div'); gDock.className = 'hd2-gdock';
+      var CHOICES = [10, 100, 1000];
+      function gNew(){
+        var R = M.rng(gq.seed + 7919 * gq.n); gq.n++;
+        var N = CHOICES[(gq.n + R.int(0, 2)) % 3], c, s2;
+        /* only clear-cut draws: the spread of the 8 final p values (SD) for N = 100 and N = 1000 overlaps in about 1 to 2
+           percent of draws, so redraw any N = 100 set with SD under 0.15 or N = 1000 set with SD over 0.10 */
+        for(var tries = 0; tries < 50; tries++){
+          c = cfgOf({ p0: 0.5, N: N, gens: 60, reps: 8, seed: R.int(1, 99999) });
+          s2 = G.simulate(c);
+          var ps = s2.reps.map(function(r){ return r.p[60]; }), mu = M.mean(ps), sdv = Math.sqrt(M.mean(ps.map(function(x){ return (x - mu) * (x - mu); })));
+          if(N === 10 || (N === 100 && sdv > 0.15) || (N === 1000 && sdv < 0.1)) break;
+        }
+        gq.cur = { N: N, s: s2, done: false };
+        gPaint();
+        if(ctx.studio){ ctx.studio.done(false, 'quiz'); ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread.' }, 'quiz'); }
+      }
+      function gPaint(){
+        var cu = gq.cur, W = Math.max(300, Math.min(760, (gStage.clientWidth || 640) - 8)), H = Math.round(clamp(W * 0.55, 230, 400)), L = 48, Tp = 18, B = 42, R = 14, pw = W - L - R, ph = H - Tp - B, out = [];
+        var X = function(k){ return L + pw * k / 60; }, Y = function(v){ return Tp + ph * (1 - v); };
+        out.push('<rect class="hd2-page" x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="10"/>');
+        for(var v = 0; v <= 1.0001; v += 0.1){ var maj = Math.round(v * 10) % 5 === 0; out.push('<line class="hd2-' + (maj ? 'major' : 'minor') + '" x1="' + L + '" x2="' + (L + pw) + '" y1="' + n1(Y(v)) + '" y2="' + n1(Y(v)) + '"/>' + (maj ? '<text class="hd2-tick" x="' + (L - 6) + '" y="' + n1(Y(v) + 4) + '" text-anchor="end">' + v.toFixed(1) + '</text>' : '')); }
+        for(var k = 0; k <= 60; k += 10) out.push('<line class="hd2-minor" y1="' + Tp + '" y2="' + (Tp + ph) + '" x1="' + n1(X(k)) + '" x2="' + n1(X(k)) + '"/><text class="hd2-tick" x="' + n1(X(k)) + '" y="' + (Tp + ph + 16) + '" text-anchor="middle">' + k + '</text>');
+        out.push('<line class="hd2-axis" x1="' + L + '" x2="' + (L + pw) + '" y1="' + (Tp + ph) + '" y2="' + (Tp + ph) + '"/><line class="hd2-axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (Tp + ph) + '"/>');
+        cu.s.reps.forEach(function(r){ out.push('<path class="hd2-p is-guess" d="' + r.p.map(function(p, i){ return (i ? 'L' : 'M') + n1(X(i)) + ' ' + n1(Y(p)); }).join('') + '"/>'); });
+        out.push('<text class="hd2-axn" x="' + n1(L + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">Generation</text><text class="hd2-axn is-p" transform="translate(14 ' + n1(Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">p, frequency of A</text>');
+        gStage.innerHTML = '<figure class="hd2-gfig"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('p over 60 generations in 8 islands of a hidden size, all starting at 0.50. Final p values: ' + cu.s.reps.map(function(r){ return F2(r.p[60]); }).join(', ') + '.') + '">' + out.join('') + '</svg><figcaption class="bt-small">Eight islands of the same hidden size, each starting at p = 0.50. No selection, migration or mutation: only chance acts.</figcaption></figure>';
+        var id = T.nid('hwg');
+        gDock.innerHTML = '<fieldset class="hd2-ask"><legend>Each island has…</legend>' + CHOICES.map(function(n, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + n + '"><label for="' + id + i + '">' + n + ' adults</label></div>'; }).join('') + '</fieldset>' +
+          '<div class="bt-buttons"><button type="button" class="btn-press sm" data-g="check">Check</button></div><div class="hd2-gfb" role="status" aria-live="polite"></div>';
+        gDock.querySelector('[data-g="check"]').addEventListener('click', gCheck);
+      }
+      function gCheck(){
+        var cu = gq.cur, a = gDock.querySelector('input:checked'), fb = gDock.querySelector('.hd2-gfb');
+        if(cu.done) return;
         if(!a){ fb.textContent = 'Pick a size first.'; return; }
-        chal.querySelectorAll('input,button').forEach(function(x){ x.disabled = true; });
-        var ok = +a.value === N, f = s2.fates;
-        var why = N === 10 ? 'With only 20 alleles a generation, chance swings p widely: ' + (f.fixed + f.lost) + ' of 8 populations already lost or fixed an allele.' : N === 100 ? 'With 200 alleles a generation the lines wander but most keep both alleles for 60 generations; they spread apart steadily.' : 'With 2,000 alleles a generation, chance mostly cancels out: the lines drift only a little from 0.50 and none lose an allele. Drift is weakest in large populations.';
-        fb.innerHTML = '<p><span class="bio-mark ' + (ok ? 'ok">Right' : 'no">Not quite') + '</span> N = ' + N + '. ' + esc(why) + '</p><div class="bt-actions"><button type="button" class="btn-press sm os-next">Next population</button>' + T.report(SLUG + ':guess-n' + N) + '</div>';
-        fb.querySelector('.os-next').addEventListener('click', function(){ newGuess(); chal.querySelector('.os-chal-q').focus(); });
+        cu.done = true;
+        gDock.querySelectorAll('input,button').forEach(function(x){ x.disabled = true; });
+        var ok = +a.value === cu.N, f = cu.s.fates, N = cu.N;
+        var why = N === 10 ? 'With only 20 gene copies a generation, chance swings p widely: ' + (f.fixed + f.lost) + ' of 8 islands already lost or fixed an allele.' : N === 100 ? 'With 200 gene copies a generation the lines wander, but most keep both alleles for 60 generations; they spread apart steadily.' : 'With 2,000 gene copies a generation, chance mostly cancels out: the lines stay close to 0.50 and none lose an allele. Drift is weakest in large populations.';
         T.record(SLUG, [{ id: SLUG + ':guess-n' + N + ':a', correct: ok, topic: data.topic, level: 'analyze', diff: 2, group: 'guess' }]);
-      });
-    }
-    function setMode(m){
-      if(m === mode) return; mode = m;
-      card.querySelectorAll('[data-m]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); });
-      var gq = m === 'guess';
-      chal.hidden = !gq; gstEl.hidden = !gq; closeCompare(); playEl.hidden = gq;
-      var prim = document.querySelector('.ls-root .ls-primary'); if(prim) prim.hidden = gq;
-      var stg = gstEl.closest('.ls-stage'); if(stg) stg.classList.toggle('hw-guess-on', gq);
-      ['.hw-jarrow', '.hw-top', '.hw-controls', '.bt-buttons', '.bt-runnote', '.bt-stage', '.hw-read', '.hw-readout', '.hw-chi', '.bt-summary', '.bt-data'].forEach(function(sel){ card.querySelectorAll(sel).forEach(function(el){ if(!chal.contains(el)) el.hidden = gq; }); });
-      if(gq) newGuess();
-    }
-    card.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-m')); }); });
+        T.event('apbio-tool-question', { tool: SLUG, correct: ok });
+        fb.innerHTML = '<p><span class="bio-mark ' + (ok ? 'ok">Right' : 'no">Not quite') + '</span> N = ' + N + '.</p>';
+        if(ctx.studio){
+          ctx.studio.task(null, 'quiz');
+          ctx.studio.done({ kicker: ok ? 'Right' : 'Not quite', tone: ok ? 'good' : 'bad', title: esc('Each island had ' + N + ' adults.'), text: esc(why) + (window.LevlReport ? ' ' + T.report(SLUG + ':guess-n' + N) : ''),
+            next: { label: 'Next population', onClick: function(){ gNew(); } }, links: [] }, 'quiz');
+        }
+      }
 
-    controls();
-    compute(true);
-    T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
-    if(data.frq) T.frq(app, data.frq, SLUG);
-    if(/^#guess/.test(location.hash)) setMode('guess');
-  }, {
-    // Tool Studio (docs/tools-calm.md; bio-tools.js studioSim)
-    studio: { sim: true, stage: ['.hw-jar'], stageAlso: ['.hw-mini', '.hw-gstage', '.hw-cmp'], why: ['.hw-jarnote'], live: '.bt-summary', views: [{ sel: '.hw-pplot', label: 'p over generations' }, { sel: '.hw-gplot', label: 'Genotypes' }],
-      dock: ['.os-chal', '.os-play', '@primary'], primarySel: '.hw-group:first-child > .bt-ctl:nth-of-type(-n+2)',
-      hint: { target: '.os-play .btn-press', text: 'Press Draw generations' },
-      caption: function(g){ if(guessOn()) return '<b>How big is each population?</b> The wider the lines spread, the stronger drift is.'; if(/^0 of/.test(g.ro(0))) return '<b>Generation 0:</b> every population starts at p = ' + T.esc(g.ro(2).split(' / ')[0]) + '. Press Draw generations.'; return '<b>Generation ' + T.esc(g.ro(0)) + ':</b> p = ' + T.esc(g.ro(2).split(' / ')[0]) + ' in population 1. Across all populations: ' + T.esc(g.ro(6)) + '.'; },
-      pills: function(g){ if(guessOn()) return []; return [{ k: 'p', html: g.ro(2).split(' / ')[0], tone: 'readout' }]; },
-      pillsR: function(g){ if(guessOn()) return []; return [{ html: 'Generation ' + g.ro(0), tone: 'ghost' }]; } } });
-  function guessOn(){ var gs = document.querySelector('.hw-gstage'); return !!(gs && !gs.hidden); }
+      /* ================================================ Test yourself: Predict the population (kind hwd), its picture */
+      function hwdStage(host, s){
+        var x = s.input, done = s.phase === 'checked', W = Math.max(300, Math.min(700, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 600) - 8)), H = W < 460 ? 200 : 220, out = [], fs = W < 460 ? 12 : 13;
+        out.push('<rect class="hd2-sea" x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="url(#hd2-sea-p)"/>');
+        var ask = x.ask, cy = H * 0.52;
+        function isl(cx, r, n, mix){ var o = '<path class="hd2-wet" d="' + blob(cx, cy, r + 7, r * 0.7 + 6, 2) + '"/><path class="hd2-sand" fill="url(#hd2-sand-p)" d="' + blob(cx, cy, r, r * 0.7, 2) + '"/>'; var R = M.rng(11), cnt = M.apportion(mix, n), list = []; for(var k = 0; k < 3; k++) for(var j = 0; j < cnt[k]; j++) list.push(k); list = R.shuffle(list);
+          list.forEach(function(k, i){ var a = i * 2.39996, f = Math.sqrt((i + 0.5) / n) * 0.78; o += '<use href="#hd2-b' + k + '-p" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(cx + Math.cos(a) * r * f) + ' ' + n1(cy + Math.sin(a) * r * 0.7 * f) + ') rotate(' + Math.round(R() * 360) + ')"/>'; }); return o; }
+        function tag(xx, yy, t2, anchor){ return '<text class="hd2-ptag" x="' + n1(xx) + '" y="' + n1(yy) + '" text-anchor="' + (anchor || 'middle') + '" style="font-size:' + fs + 'px">' + esc(t2) + '</text>'; }
+        if(ask === 'sel' || ask === 'het'){
+          var wv = ask === 'sel' ? x.wv : [1 - x.s, 1, 1 - x.t];
+          GENO.forEach(function(gn, k){ var cx = W * (0.2 + k * 0.3), bh = 70 * wv[k];
+            out.push('<use href="#hd2-b' + k + '-p" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(cx) + ' ' + n1(H * 0.3) + ') scale(2)"/>');
+            out.push('<rect class="hd2-wtrack" x="' + n1(cx - 30) + '" y="' + n1(H * 0.55) + '" width="60" height="14" rx="7"/><rect class="hd2-wbar" x="' + n1(cx - 30) + '" y="' + n1(H * 0.55) + '" width="' + n1(60 * wv[k]) + '" height="14" rx="7"/>');
+            out.push(tag(cx, H * 0.55 + 36, gn + ' fitness ' + F2(wv[k]))); });
+          if(done && ask === 'sel') out.push(tag(W / 2, H - 12, 'q goes from ' + F2(1 - x.p) + ' to ' + F2(s.sol.parts[0].answer)));
+          if(done && ask === 'het') out.push(tag(W / 2, H - 12, 'settles at q = ' + T.F(s.sol.parts[0].answer, 3)));
+        } else if(ask === 'flow'){
+          out.push('<path class="hd2-mainland" d="M0 0H' + n1(W * 0.2) + 'Q' + n1(W * 0.26) + ' ' + n1(H * 0.5) + ' ' + n1(W * 0.2) + ' ' + H + 'H0Z"/>');
+          out.push(isl(W * 0.66, Math.min(90, W * 0.2), 14, G.zygotes(x.p, 0)));
+          out.push('<g class="hd2-raft" transform="translate(' + n1(W * 0.36) + ' ' + n1(cy) + ')"><rect class="hd2-log" x="-22" y="-12" width="44" height="7" rx="3.5"/><rect class="hd2-log" x="-22" y="-4" width="44" height="7" rx="3.5"/><rect class="hd2-log" x="-22" y="4" width="44" height="7" rx="3.5"/></g>');
+          out.push(tag(W * 0.1, 22, cap(x.source)), tag(W * 0.1, 40, 'p ' + F2(x.pm)), tag(W * 0.36, cy + 34, Math.round(x.m * 100) + '% migrants'), tag(W * 0.66, 22, 'p ' + F2(x.p) + (done ? ' → ' + T.F(s.sol.parts[1].answer, 3) + ' after ' + x.t + ' gen.' : '')));
+        } else if(ask === 'mate'){
+          out.push(isl(W * 0.5, Math.min(110, W * 0.26), 20, G.zygotes(x.p, x.F)));
+          out.push(tag(W / 2, 22, 'p ' + F2(x.p) + ', F ' + F2(x.F) + (done ? ': Aa ' + T.F(s.sol.parts[0].answer, 3) : '')));
+        } else if(ask === 'found'){
+          out.push(isl(W * 0.7, Math.min(80, W * 0.18), 10, G.zygotes(1 - x.q, 0)));
+          out.push('<g class="hd2-raft" transform="translate(' + n1(W * 0.28) + ' ' + n1(cy) + ')"><rect class="hd2-log" x="-30" y="-12" width="60" height="7" rx="3.5"/><rect class="hd2-log" x="-30" y="-4" width="60" height="7" rx="3.5"/><rect class="hd2-log" x="-30" y="4" width="60" height="7" rx="3.5"/></g>');
+          out.push(tag(W * 0.7, 22, 'Source: q ' + F2(x.q)), tag(W * 0.28, cy + 36, x.n + ' founders, ' + 2 * x.n + ' gene copies'));
+          if(done) out.push(tag(W / 2, H - 12, 'No a among them: chance ' + T.F(s.sol.parts[0].answer, 3)));
+        } else {
+          out.push(isl(W * 0.5, Math.min(110, W * 0.26), 18, [0.3, 0.45, 0.25]));
+          if(done) out.push(tag(W / 2, 22, s.sol.parts[0].options[s.sol.parts[0].correct]));
+        }
+        host.innerHTML = '<figure class="hd2-pfig"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(x.label) + '"><defs>' + beetleDefs('p') +
+          '<radialGradient id="hd2-sea-p" cx=".5" cy=".5" r=".75"><stop offset="0" class="hd2-sea0"/><stop offset="1" class="hd2-sea1"/></radialGradient><radialGradient id="hd2-sand-p" cx=".45" cy=".4" r=".7"><stop offset="0" class="hd2-sand0"/><stop offset="1" class="hd2-sand1"/></radialGradient></defs>' + out.join('') + '</svg></figure>';
+      }
+      function cap(s2){ return String(s2).charAt(0).toUpperCase() + String(s2).slice(1); }
+
+      /* ---------------------------------------------------- the two modes */
+      function shown(mode, part){
+        S.mode = mode;
+        if(mode !== 'explore'){ hideCue(false); player.stop(); if(tour.active()) tour.stop(); }
+        if(mode === 'quiz' && part === 'guess') setTimeout(function(){ if(!gq.cur) gNew(); else { gPaint(); if(!gq.cur.done && ctx.studio) ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread.' }, 'quiz'); } }, 30);
+        if(mode !== 'explore') return;
+        setTimeout(function(){ drawStatic(); if(!tour.active()) cue.show(); }, 30);
+      }
+      ctx.kit2 = { stage: stage, ref: ref, questionsLabel: 'Questions', practiceLabel: 'Predict the population',
+        parts: [{ value: 'practice', label: 'Predict the population', practice: true }, { value: 'guess', label: 'Guess N', dock: gDock, stage: gStage, task: { kicker: 'Guess N', title: 'How many adults does each island have?', todo: 'Read how far the lines spread.' } }],
+        onShow: function(m, p){ shown(m, p); } };
+      refHtml();
+      T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
+      if(data.frq) T.frq(app, data.frq, SLUG);
+      T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'hwd', stage: hwdStage, pickLabel: 'Predict the population', pickSub: '' });
+
+      // test hooks (scripts/tools-v2/bio-hardy-weinberg-drift-sweep.mjs reads the drawn state through them)
+      window.__hd = { S: S, G: function(){ return Gm; }, setTab: function(v){ setTab(v); }, setC: setC, setGen: function(v){ player.stop(); setGen(v); }, run: run, genCounts: genCounts, lostBy: lostBy, player: player, prog: prog, cause: cause,
+        drawnCounts: function(){ var g = groups[gCur], c = [0, 0, 0]; g.querySelectorAll('use').forEach(function(u){ c[+u.getAttribute('data-g')]++; }); return { counts: c, gen: g.getAttribute('data-gen') }; },
+        busy: function(){ return player.playing() || now() < busyUntil; } };
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ if(S.mode === 'explore' && scene.clientWidth){ drawStatic(); if(cue.active()) cue.place(); } }, 60); }).observe(scene); }
+      setTimeout(function(){ drawStatic(); }, 0);
+      document.addEventListener('visibilitychange', function(){ if(document.hidden) player.stop(); });
+    }, { studio: { kit2: function(ctx){ return ctx.kit2; } } });
+  }
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApBioBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var l2 = document.createElement('link'); l2.rel = 'stylesheet'; l2.href = (window.ApBioBase || '../') + 'assets/tools/hardy-weinberg-drift.css'; document.head.appendChild(l2);
+    var sc0 = document.createElement('script'); sc0.src = up + 'tool-kit2.js'; sc0.onload = boot; document.head.appendChild(sc0);
+  }
 })();
