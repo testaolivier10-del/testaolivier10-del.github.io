@@ -350,7 +350,7 @@
 
     /* ---------------------------------------------------------------- the controls */
     function clearControls(){ layer.el.querySelectorAll('.tk2-handle').forEach(function(e){ e.remove(); }); H_ = {}; }
-    function grabStart(){ hideCue(true); cause.take(null); mo.held = true; mo.hx = xNow(); if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+    function grabStart(){ hideCue(true); cause.take(null); mo.hx = xNow(); mo.held = true; mo.run = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } paint(); }
     function makeControls(){
       if(!kit) return;
       clearControls();
@@ -479,8 +479,11 @@
       var r = box.getBoundingClientRect(), sc = document.scrollingElement || document.documentElement, y0 = r.top + sc.scrollTop;
       return (window.innerHeight || 800) - Math.min(y0, 230) - lines.getBoundingClientRect().height - 26;
     }
+    var dragHold = false;
     function layout(){
       if(!box.isConnected || box.closest('[hidden]')) return;
+      // never rebuild under a finger: a drag that changes the cause line's height waits until the drag ends
+      if(Object.keys(H_).some(function(k){ return H_[k] && H_[k].dragging && H_[k].dragging(); })){ if(!dragHold){ dragHold = true; window.addEventListener('pointerup', function(){ dragHold = false; setTimeout(layout, 30); }, { once: true }); } return; }
       var r = box.getBoundingClientRect(); if(!r.width) return;
       W = Math.max(280, Math.round(r.width));
       var vw = window.innerWidth || W, ph = vw < 600 || W < 420, fitH = vw < 1000;

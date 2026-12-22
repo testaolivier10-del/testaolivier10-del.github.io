@@ -32,7 +32,7 @@ const agree = (o) => {
   const done = mo.run && mo.t - mo.t0 >= T - 1e-6;
   if (done && !labs.includes(T2 + ' s')) out.push('the stopwatch does not show the period ' + T2);
   if (mo.run && !done && !labs.includes(((mo.t - mo.t0)).toFixed(2) + ' s') && !labs.includes((Math.round((mo.t - mo.t0) * 100) / 100).toFixed(2) + ' s')) out.push('the stopwatch does not show the time since letting go');
-  if (!take && !ct.includes(T2 + ' s')) out.push('cause line ' + ct + ' (T ' + T2 + ')');
+  if (!take && !mo.held && !ct.includes(T2 + ' s')) out.push('cause line ' + ct + ' (T ' + T2 + ')');
   // the trace's spacing: crossings of the rest line one period apart on the tape
   const win = (hang ? g.tapeX1 - g.tapeX0 : g.tapeY1 - g.tapeY0) / g.ts;
   if (o && o.trace && mo.run && mo.t - mo.t0 > 2.2 * T && 1.15 * T < win) {
@@ -97,7 +97,7 @@ async function runFrames(w) {
     const kb = await page.locator('.ol2 .tk2-handle:not([hidden]):not(.is-quiet) .tk2-knob').boundingBox();
     await page.mouse.move(kb.x + kb.width / 2, kb.y + kb.height / 2); await page.mouse.down();
     for (let i = 0; i < 10; i++) { await page.mouse.move(kb.x + kb.width / 2 + i * 7, kb.y + kb.height / 2); (await page.evaluate(agree, {})).forEach(m => fails.push(`${w} frames ${tv} drag: ${m}`)); states++; checks++; }
-    await page.mouse.up();
+    await page.mouse.up(); await page.waitForTimeout(150);
     const t0 = Date.now(); while (Date.now() - t0 < 4500) { (await page.evaluate(agree, {})).forEach(m => fails.push(`${w} frames ${tv}: ${m}`)); states++; checks++; }
     (await page.evaluate(agree, { trace: true })).forEach(m => fails.push(`${w} frames ${tv} trace: ${m}`));
   }

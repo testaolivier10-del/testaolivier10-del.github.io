@@ -118,10 +118,10 @@ async function runFrames(w) {
   const { page, errs, ctx } = await S.open({ w, h: heightOf(w), path: PATH, ready: READY, cues: CUES });
   for (const obj of ['wood', 'ice', 'aluminum', 'ball']) {
     await X(page, `X.set({ obj: '${obj}', fl: 'water', hung: true }); X.set({ hook: 0.6 }); X.layout();`); await page.waitForTimeout(60);
-    await page.click('.ft2-go'); let n = 0;
-    while (n++ < 400 && await X(page, 'return !!X.sim();')) { (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames ${obj} falling: ${m}`)); states++; checks++; }
+    await page.click('.ft2-go'); let n = 0; const t0 = Date.now();
+    while (Date.now() - t0 < 9000 && await X(page, 'return !!X.sim();') && ++n) { (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames ${obj} falling: ${m}`)); states++; checks++; }
     (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames ${obj} settled: ${m}`));
-    checks++; if (n >= 400) fails.push(`${w} frames ${obj}: never came to rest`);
+    checks++; if (await X(page, 'return !!X.sim();')) fails.push(`${w} frames ${obj}: never came to rest`);
     await page.click('.ft2-go'); await page.waitForTimeout(60);
   }
   // a hand drag of the free object, and a fast hook drag
@@ -129,8 +129,8 @@ async function runFrames(w) {
   const k = await page.locator('.ft2 .tk2-handle:not([hidden]) .tk2-knob').boundingBox();
   await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2); await page.mouse.down();
   for (let i = 0; i < 16; i++) { await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2 + i * 9); (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames hand drag: ${m}`)); states++; checks++; }
-  await page.mouse.up(); let n2 = 0;
-  while (n2++ < 400 && await X(page, 'return !!X.sim();')) { (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames after the hand: ${m}`)); states++; checks++; }
+  await page.mouse.up(); const t1 = Date.now();
+  while (Date.now() - t1 < 9000 && await X(page, 'return !!X.sim();')) { (await page.evaluate(agree)).forEach(m => fails.push(`${w} frames after the hand: ${m}`)); states++; checks++; }
   checks++; if (errs.length) fails.push(`${w} frames: console ${errs.join('|')}`);
   await ctx.close();
 }
