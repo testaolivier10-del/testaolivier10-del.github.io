@@ -288,7 +288,8 @@
     function paintDose(){
       var P = G.pl, f = G.f, ch = chem(), d = st.dose, resp = curveAt(d), dead = Math.round(resp), L = LD[st.chem];
       // curves: the chosen one bold, the other two faint for comparison, each named at its right end
-      var cv = [];
+      var cv = [], chemChanged = E.chemDrawn !== st.chem;
+      if(chemChanged){ E.chemDrawn = st.chem;
       D.CHEMICALS.forEach(function(c){ if(c.id === st.chem) return; cv.push('<polyline class="drv-curve is-' + c.id + ' is-faint" points="' + c.points.map(function(q){ return r1(G.X(q[0])) + ',' + r1(G.Y(q[1])); }).join(' ') + '"/>'); });
       cv.push('<polyline class="drv-curve is-' + ch.id + '" points="' + ch.points.map(function(q){ return r1(G.X(q[0])) + ',' + r1(G.Y(q[1])); }).join(' ') + '"/>');
       ch.points.forEach(function(q){ cv.push('<circle class="drv-pt is-' + ch.id + '" cx="' + r1(G.X(q[0])) + '" cy="' + r1(G.Y(q[1])) + '" r="2.6"/>'); });
@@ -299,20 +300,20 @@
         if(c.id === st.chem) return;   // the chosen curve is named by its bottle and the cause line
         placed.push([lx, ly]);
         cv.push(T_(lx, ly, t, 'drv-cn is-' + c.id + ' is-faint', 'end', f.small)); });
-      E.curves.innerHTML = cv.join('');
+      E.curves.innerHTML = cv.join(''); }
       // the LD50: drawn once the knob has reached 50% on this curve
       var ldh = [];
       if(d >= L){ ldh.push('<path class="drv-guide" d="M' + P.L + ' ' + r1(G.Y(50)) + ' H' + r1(G.X(L)) + ' V' + P.B + '"/><circle class="drv-ld" cx="' + r1(G.X(L)) + '" cy="' + r1(G.Y(50)) + '" r="5"/>'); ldh.push(pill(G.X(L) + 8, G.Y(50) + 22, 'LD50 = ' + L + ' mg/kg', 'is-ld', f.small, 'start')); }
       E.ld.innerHTML = ldh.join('');
       // bottles
       var bo = [];
-      G.bottles.forEach(function(b, i){ var c = DCH[i], on = c.id === st.chem, nx = b.x + b.w / 2, bw = b.w * 0.42, bh = b.h * 0.62, by = b.y + b.h - 4 - bh;
+      if(chemChanged) G.bottles.forEach(function(b, i){ var c = DCH[i], on = c.id === st.chem, nx = b.x + b.w / 2, bw = b.w * 0.42, bh = b.h * 0.62, by = b.y + b.h - 4 - bh;
         bo.push('<g class="drv-bottle is-' + c.id + (on ? ' is-on' : '') + '"><rect class="drv-bt-g" x="' + r1(nx - bw / 2) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(bh) + '" rx="' + r1(bw * 0.22) + '"/><rect class="drv-bt-n" x="' + r1(nx - bw * 0.22) + '" y="' + r1(by - bh * 0.18) + '" width="' + r1(bw * 0.44) + '" height="' + r1(bh * 0.2) + '" rx="2"/><rect class="drv-bt-l" x="' + r1(nx - bw / 2 + 3) + '" y="' + r1(by + bh * 0.32) + '" width="' + r1(bw - 6) + '" height="' + r1(bh * 0.4) + '" rx="2"/>' +
           T_(nx, by + bh * 0.32 + bh * 0.2 + f.small * 0.36, c.short, 'drv-bt-t', 'middle', f.small) + T_(nx, b.y + f.small - 2, G.phone ? c.name.split(' ')[0] : c.name, 'drv-bt-name' + (on ? ' is-on' : ''), 'middle', f.small) + '</g>'); });
-      E.bot.innerHTML = bo.join('');
+      if(chemChanged) E.bot.innerHTML = bo.join('');
       // mice: the ones the curve says die at this dose lie still (by a fixed order of sensitivity)
       var n = 0;
-      E.m.forEach(function(m, i){ var down = ORDER[i] < dead; m.classList.toggle('is-down', down); if(down) n++; });
+      E.m.forEach(function(m, i){ var down = ORDER[i] < dead; if(m._d !== down){ m._d = down; m.classList.toggle('is-down', down); } if(down) n++; });
       G.deadDrawn = n;
       var cg = G.cage, pt = [];
       pt.push(pill(cg.x + cg.cell * 5, cg.y - 10 - (G.phone ? 12 : 14), n + ' of 100 died', 'drv-count', f.pill));
@@ -323,7 +324,6 @@
       if(st.take) cause.take('Lower LD50, more toxic: ' + nameOf(st.chem) + ' kills half the mice at ' + L + ' mg/kg' + (st.chem === 'x' ? '; Solvent Z needs 160.' : st.chem === 'z' ? '; Insecticide X needs only 40.' : '; Insecticide X needs only 40, Solvent Z 160.'));
       else cause.set([{ t: nameOf(st.chem) + ', ' + d + ' mg/kg', role: 'ch-' + st.chem }, { t: n + ' of 100 died', role: 'dead' }, { t: rel, role: 'ld' }]);
       live.textContent = cause.text();
-      knob.place();
     }
 
     /* ---------------------------------------------------- Food chain */

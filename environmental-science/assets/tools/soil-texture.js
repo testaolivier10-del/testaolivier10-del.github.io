@@ -216,7 +216,7 @@
   var PRESETS = [{ id: 'beach', name: 'Beach sand', pt: [92, 5, 3] }, { id: 'garden', name: 'Garden loam', pt: [40, 40, 20] }, { id: 'pottery', name: 'Pottery clay', pt: [20, 20, 60] }, { id: 'river', name: 'River silt', pt: [10, 82, 8] }];
   var DEPTHS = [{ id: 'O', d0: 0, d1: 6 }, { id: 'A', d0: 6, d1: 30 }, { id: 'E', d0: 30, d1: 50 }, { id: 'B', d0: 50, d1: 110 }, { id: 'C', d0: 110, d1: 160 }, { id: 'R', d0: 160, d1: 200 }];
   var HZ_SAY = { O: 'leaf litter and humus', A: 'topsoil, roots and worms', E: 'water leached it pale', B: 'clay and iron collect', C: 'broken parent rock', R: 'solid bedrock' };
-  var HZ_IN = { O: 'Leaf litter and humus', A: 'Humus mixed with minerals; most roots and worms', E: 'Pale and grey: water has leached out clay, iron and nutrients', B: 'Clay and iron leached from above collect here', C: 'Partly weathered parent rock', R: 'Solid bedrock' };
+  var HZ_IN = { O: 'Leaf litter and humus', A: 'Humus mixed with minerals; most roots and worms', E: 'Pale and gray: water has leached out clay, iron and nutrients', B: 'Clay and iron leached from above collect here', C: 'Partly weathered parent rock', R: 'Solid bedrock' };
 
   function explore(host, data){
     var K = window.LevlKit2, X = data.explore || {};
@@ -230,9 +230,10 @@
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'stv-scene';
-    sceneBox.innerHTML = '<svg class="stv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="stv-bg"></g><g class="stv-mid"></g><g class="stv-top"></g></svg><div class="stv-fade" aria-hidden="true"></div>';
+    // two svgs: the still scene, and the parts that change on their own layer, so a drag never repaints the scene
+    sceneBox.innerHTML = '<svg class="stv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="stv-bg"></g></svg><svg class="stv-svg stv-fg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="stv-mid"></g><g class="stv-top"></g></svg><div class="stv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.stv-bg'), gMid = svg.querySelector('.stv-mid'), gTop = svg.querySelector('.stv-top'), fade = sceneBox.querySelector('.stv-fade');
+    var svgFg = sceneBox.querySelector('.stv-fg'), svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.stv-bg'), gMid = sceneBox.querySelector('.stv-mid'), gTop = sceneBox.querySelector('.stv-top'), fade = sceneBox.querySelector('.stv-fade');
     var layer = K.layer(sceneBox);
     var lines = document.createElement('div'); lines.className = 'stv-lines';
     var cause = K.cause({ label: 'Why' });
@@ -488,24 +489,28 @@
     function grainCounts(p){ return { sand: Math.round(p[0] / 100 * 16), silt: Math.round(p[1] / 100 * 110), clay: Math.round(p[2] / 100 * 160) }; }
     function paintTexture(){
       var id = cls(), p = st.pt, P = G.xy(p[0], p[1], p[2]), C = G.col, L = G.lens, bk = G.bk, f = G.f;
-      E.hi.setAttribute('d', polyD(id));
-      // class names inside their regions; a name that does not fit its region (a phone) is left to the knob's tag
-      var nm = [];
-      Object.keys(S.POLYS).forEach(function(cid){
+      if(E.hiId !== id){ E.hiId = id; E.hi.setAttribute('d', polyD(id)); }
+      // class names inside their regions; a name that does not fit its region (a phone) is left to the knob's tag.
+      // What depends only on the layout is worked out once per layout (G.names); the knob, the cue and the pills move.
+      if(!G.names){ var TB = tickBoxes(); G.names = Object.keys(S.POLYS).map(function(cid){
         var c = LABP[cid], q = G.xy(c[0], c[1], c[2]), lines0 = wrapName(SHORT[cid]), fs = f.name, w0 = Math.max.apply(null, lines0.map(function(l){ return tw(l, fs, 800); })) + 4, h0 = lines0.length * fs * 1.1 + fs * 0.4;
         var fits = [[-w0 / 2, -h0 / 2], [w0 / 2, -h0 / 2], [-w0 / 2, h0 / 2], [w0 / 2, h0 / 2]].every(function(o){ var r = G.inv(q[0] + o[0], q[1] + o[1]); return S.classify.apply(null, snap(r)) === cid && r[0] >= -0.5 && r[1] >= -0.5 && r[2] >= -0.5; });
-        if(!fits) return;
-        if(Math.abs(q[0] - P[0]) < w0 / 2 + 18 && Math.abs(q[1] - P[1]) < h0 / 2 + 18) return;   // under the knob: its tag names it
-        if(underCue(q[0] - w0 / 2, q[1] - h0 / 2, q[0] + w0 / 2, q[1] + h0 / 2)) return;          // under the first visit cue
-        if(tickBoxes().some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); })) return;   // a side's tick number is there
-        if(pillBoxes(p).some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); })) return;   // a value pill is there
-        nm.push('<text class="stv-name' + (cid === id ? ' is-on' : '') + '" x="' + r1(q[0]) + '" y="' + r1(q[1] - (lines0.length - 1) * fs * 0.55 + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + lines0.map(function(l, i){ return '<tspan x="' + r1(q[0]) + '" dy="' + (i ? r1(fs * 1.1) : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>');
-      });
-      E.names.innerHTML = nm.join('');
+        var hitT = TB.some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); });
+        return { cid: cid, q: q, w0: w0, h0: h0, lines: lines0, fs: fs, ok: fits && !hitT }; }); }
+      var PB = pillBoxes(p), show = G.names.filter(function(n){
+        var q = n.q, w0 = n.w0, h0 = n.h0;
+        if(!n.ok) return false;
+        if(Math.abs(q[0] - P[0]) < w0 / 2 + 18 && Math.abs(q[1] - P[1]) < h0 / 2 + 18) return false;   // under the knob: its tag names it
+        if(underCue(q[0] - w0 / 2, q[1] - h0 / 2, q[0] + w0 / 2, q[1] + h0 / 2)) return false;          // under the first visit cue
+        return !PB.some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); });   // a value pill is there
+      }), nkey = show.map(function(n){ return n.cid; }).join(',') + '|' + id;
+      if(nkey !== E.nkey){ E.nkey = nkey;
+        E.names.innerHTML = show.map(function(n){ var q = n.q, fs = n.fs; return '<text class="stv-name' + (n.cid === id ? ' is-on' : '') + '" x="' + r1(q[0]) + '" y="' + r1(q[1] - (n.lines.length - 1) * fs * 0.55 + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + n.lines.map(function(l, i){ return '<tspan x="' + r1(q[0]) + '" dy="' + (i ? r1(fs * 1.1) : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>'; }).join(''); }
       // the three reading lines and their values where they meet the sides
       var toClay = G.xy(100 - p[2], 0, p[2]), toSilt = G.xy(0, p[1], 100 - p[1]), toSand = G.xy(p[0], 100 - p[0], 0), rf = f.small;
-      E.read.innerHTML = '<path class="stv-rl is-clay" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toClay[0]) + ' ' + r1(toClay[1]) + '"/><path class="stv-rl is-silt" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSilt[0]) + ' ' + r1(toSilt[1]) + '"/><path class="stv-rl is-sand" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSand[0]) + ' ' + r1(toSand[1]) + '"/>' +
-        pill(toClay[0] - 6, toClay[1], p[2] + '% clay', 'is-clay', rf, 'end') + pill(toSilt[0] + 6, toSilt[1], p[1] + '% silt', 'is-silt', rf, 'start') + pill(toSand[0], toSand[1] + rf + 26, p[0] + '% sand', 'is-sand', rf) + axisNames(p);
+      var rkey = p.join('/') + (cue.active() ? 'c' : '');
+      if(rkey !== E.rkey){ E.rkey = rkey; E.read.innerHTML = '<path class="stv-rl is-clay" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toClay[0]) + ' ' + r1(toClay[1]) + '"/><path class="stv-rl is-silt" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSilt[0]) + ' ' + r1(toSilt[1]) + '"/><path class="stv-rl is-sand" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSand[0]) + ' ' + r1(toSand[1]) + '"/>' +
+        pill(toClay[0] - 6, toClay[1], p[2] + '% clay', 'is-clay', rf, 'end') + pill(toSilt[0] + 6, toSilt[1], p[1] + '% silt', 'is-silt', rf, 'start') + pill(toSand[0], toSand[1] + rf + 26, p[0] + '% sand', 'is-sand', rf) + axisNames(p); }
       // the soil in the column, the grains in the lens
       E.soil.setAttribute('style', 'fill:' + mix(p));
       var n = grainCounts(p);
@@ -523,7 +528,6 @@
       if(st.take && run && run.ph >= 3) cause.take(takeaway(id));
       else cause.set([{ t: p[0] + '% sand, ' + p[1] + '% silt, ' + p[2] + '% clay', role: 'mix' }, { t: name, role: 'cls' }, { t: w, role: 'water' }]);
       live.textContent = cause.text();
-      knob.place();
     }
     /* the three axis names, each at the far end of its side from its value pill */
     function axisNames(p){
@@ -703,7 +707,7 @@
       lastW = W; lastH = H0;
       G = geo(W);
       sceneBox.style.height = G.H + 'px';
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H); svgFg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
       drawnTab = '';
       placeControls();
       paint();

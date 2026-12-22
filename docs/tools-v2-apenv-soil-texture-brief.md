@@ -61,4 +61,18 @@ a class table; new step e3.
 - The water column's speed is not to scale (sand 20 cm/hr, clay 0.06: 333 times); the rate is named.
 
 ## Checks (builder, 2026-12-21, all three tools)
-CHECKS_PLACEHOLDER
+- Sweeps `scripts/tools-v2/apenv-{soil-texture,dose-response,climate-change}-sweep.mjs` (runner
+  `apenv-lean-sweep-lib.mjs`), all ten widths, light and dark, one width per process, final round on the head commit:
+  Soil texture 48 states and 744 checks per width, Dose and response 52 and 728, Climate change 48 and 664; 0 failures
+  at every width (clipping, 4 px label gaps, text at least 11 px, taps act on what is drawn, each tool's agree probe of
+  picture against words and numbers, cause line at most two rows and one height on phones, screen fit, first visit
+  cue, Test yourself shows the drill, a real tap on a sample card, a bottle and the sea ice).
+- Perf (CPU x4, a drag through the main control): on a quiet machine Dose and response 390 p95 16.8 ms, 1440 p95
+  50 ms; Climate change 390 p95 33 ms, 1440 p95 50 ms; Soil texture 390 p95 33 ms. Soil texture at 1440 measured p95
+  66 to 100 ms while another agent's sweep shared the two cores (the integrated Population growth measured p95 150 ms
+  in the same minute), after these fixes: the moving parts on their own svg layer, class names worked out once per
+  layout, no forced knob placement per frame, grain fades 0.2 s. A quiet machine recheck is open.
+- `node --test scripts/test/apenv-*.test.mjs` 200 pass (depth test with floors on distinct problems and distinct
+  final answers for all 15 kinds); `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight` pass;
+  `check-legibility` on the three pages: no findings; `check-tool-use` with a local uncommitted copy of its list: the
+  three pages send tool-open, tool-touch, tool-mode and tool-use on the v2 frame, nothing under automation.

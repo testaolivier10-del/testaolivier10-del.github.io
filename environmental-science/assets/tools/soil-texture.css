@@ -118,7 +118,7 @@
 .stv-sp1{fill:rgba(255,255,255,.28);} .stv-sp2{fill:rgba(0,0,0,.18);}
 .stv-wall{fill:var(--stv-wall);}
 .stv-board{stroke:#8A6640;stroke-width:3;}
-.stv-paper{fill:var(--stv-paper);stroke:rgba(0,0,0,.12);stroke-width:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));}
+.stv-paper{fill:var(--stv-paper);stroke:rgba(0,0,0,.18);stroke-width:1.2;}
 .stv-pinh{fill:#C8402F;} .stv-pinl{fill:rgba(255,255,255,.7);}
 .stv-cls{opacity:.55;transition:opacity .2s;}
 :root[data-theme="dark"] .stv-cls{opacity:.5;}
@@ -154,7 +154,7 @@
 .stv-ring{fill:var(--stv-stand);}
 .stv-beaker{fill:rgba(255,255,255,.25);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
 .stv-bkw{fill:var(--stv-water);opacity:.75;}
-.stv-soil{transition:fill .25s;}
+.stv-soil{}
 .stv-wet{fill:#1F3F66;opacity:.26;} :root[data-theme="dark"] .stv-wet{fill:#0B1D33;opacity:.4;}
 .stv-pud{fill:var(--stv-water);opacity:.7;}
 .stv-glass{stroke:var(--ink);stroke-width:2;}
@@ -168,9 +168,9 @@
 .stv-lensbg{fill:#EFE6D6;} :root[data-theme="dark"] .stv-lensbg{fill:#3A3328;}
 .stv-lensrim{fill:none;stroke:#3C3F44;stroke-width:6;} :root[data-theme="dark"] .stv-lensrim{stroke:#B9BEC5;}
 .stv-lead{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4;}
-.stv-gsand{fill:var(--stv-sand);stroke:rgba(0,0,0,.25);stroke-width:1;transition:opacity .3s;}
-.stv-gs{fill:var(--stv-silt);transition:opacity .3s;}
-.stv-gc{fill:var(--stv-clay);transition:opacity .3s;}
+.stv-gsand{fill:var(--stv-sand);stroke:rgba(0,0,0,.25);stroke-width:1;transition:opacity .2s;}
+.stv-gs{fill:var(--stv-silt);transition:opacity .2s;}
+.stv-gc{fill:var(--stv-clay);transition:opacity .2s;}
 .stv-gsand.is-off,.stv-gs.is-off,.stv-gc.is-off{opacity:0;}
 .stv-svg .stv-cap{fill:var(--muted);font-weight:800;}
 /* horizons */
@@ -208,3 +208,4 @@
 .stv .tk2-cz.is-hz-O,.stv .tk2-cz.is-hz-A{--cz:#5A4030;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-E{--cz:#8F877B;--cz-ink:var(--ink);}
 .stv .tk2-cz.is-hz-B{--cz:#9A5A36;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-C{--cz:#8C8474;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-R{--cz:#646A70;--cz-ink:var(--ink);}
 @media (prefers-reduced-motion: reduce){ .stv-gsand,.stv-gs,.stv-gc,.stv-soil,.stv-can{transition:opacity .2s;} .stv-dripl.is-on{animation:none;} }
+.stv-fg{will-change:transform;pointer-events:none;}
