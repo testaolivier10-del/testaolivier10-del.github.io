@@ -24,7 +24,7 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 |---|---|---|---|
 | 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | done, PR #277 merged 2026-12-20 |
 | 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | done 2026-12-20 (PR pending) |
-| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | |
+| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | done 2026-12-20 (PR pending) |
 | 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | |
 | 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | |
 | 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | |
@@ -53,3 +53,10 @@ than ochem: 6 slices found nothing. 40 fixes (3 must: a cardiac output division 
 fibers, the predict tool's proximal tubule variable; the rest misleading or self-contradicting lines), 4 notes for the owner
 (osmosis mechanism, Marieb vs OpenStax nervous system divisions, apocrine secretion, one review link).
 Log: docs/accuracy-reviews/anp.md.
+
+### Round 3: Genetics (2026-12-20)
+10 reviewers (9 slices covering all 66 topics; the 36 written problems and the 8 tools). Every ratio, map distance, LOD score,
+chi-square and Hardy-Weinberg value was reworked by hand and held up. 31 fixes (6 must, all in gene regulation and epistasis:
+stems missing a fact so a second answer was defensible, a false count of constitutive lac mutations, an enhancer conclusion the
+table contradicted), 3 notes for the owner (a frameshift figure, Holstein milk heritability 0.30 vs 0.20, one FRQ check box).
+Log: docs/accuracy-reviews/genetics.md.
