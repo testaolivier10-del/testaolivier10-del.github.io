@@ -440,10 +440,128 @@
   }
   function genEfT(r, c){ var x = genEf(r, c); x.text = efText(x); return x; }
 
+  /* -------------------------------------------- 9. meiosis and nondisjunction (count the chromosomes; 2026-12-21)
+     Meiosis and nondisjunction simulator, Test yourself "Count the chromosomes"
+     (docs/tools-v2-bio-meiosis-nondisjunction-brief.md). One organism per context, with its diploid number n2
+     (sex chromosomes counted in, as karyotypes count them). Modes, picked at random per problem:
+       mi        one pair fails to separate in meiosis I: the n + 1 and n − 1 gametes, and how many are normal (0)
+       mii       one chromosome's sisters fail to separate in meiosis II in one cell: the cells after meiosis I (n),
+                 the n + 1 gamete, and how many are normal (2)
+       diagnose  four gametes' chromosome numbers: which division went wrong (or neither), and how many are abnormal
+       zygote    an n + 1, n − 1 or normal gamete meets a normal gamete: the zygote's number and its name
+       lineups   independent assortment alone: how many different gametes, 2ⁿ (contexts with lineups: true) */
+  var MEI_WHEN = ['Meiosis I: a pair of homologs stayed together', 'Meiosis II: a pair of sister chromatids stayed together', 'Neither: every pair separated'];
+  var MEI_ZYG = ['Trisomy: three copies of one chromosome', 'Monosomy: one copy of one chromosome', 'Neither: two copies of every chromosome'];
+  function meiShuffle(r, a, b){ return r.int(0, 1) ? [a, b] : [b, a]; }
+  function genMei(r, c){
+    var modes = c.modes || (c.lineups ? ['mi', 'mii', 'diagnose', 'zygote', 'lineups'] : ['mi', 'mii', 'diagnose', 'zygote']);
+    var mode = r.pick(modes), n2 = c.n2, n = n2 / 2, x = { kind: 'mei', mode: mode, org: c.organism, n2: n2, n: n };
+    if(mode === 'mi'){ x.where = 'I'; var cs = meiShuffle(r, n + 1, n - 1); x.cells = cs; x.gametes = [cs[0], cs[0], cs[1], cs[1]]; x.ask = { g0: 1, g1: 1, g2: 1, g3: 1, c0: 1, c1: 1 }; }
+    else if(mode === 'mii'){ x.where = 'II'; x.cell = r.int(0, 1); x.cells = [n, n]; var two = meiShuffle(r, n + 1, n - 1); x.gametes = x.cell ? [n, n, two[0], two[1]] : [two[0], two[1], n, n]; x.ask = { c0: 1, c1: 1, g0: 1, g1: 1, g2: 1, g3: 1 }; }
+    else if(mode === 'diagnose'){
+      x.where = r.pick(['I', 'I', 'II', 'II', 'none']);
+      if(x.where === 'I'){ x.cells = meiShuffle(r, n + 1, n - 1); x.gametes = [x.cells[0], x.cells[0], x.cells[1], x.cells[1]]; }
+      else if(x.where === 'II'){ x.cell = r.int(0, 1); x.cells = [n, n]; var t2 = meiShuffle(r, n + 1, n - 1); x.gametes = x.cell ? [n, n, t2[0], t2[1]] : [t2[0], t2[1], n, n]; }
+      else { x.cells = [n, n]; x.gametes = [n, n, n, n]; }
+      x.ask = { c0: 1, c1: 1 };
+    }
+    else if(mode === 'zygote'){ x.gam = r.pick([n + 1, n + 1, n - 1, n - 1, n]); }
+    return x;
+  }
+  function mei(x){
+    var n = x.n, n2 = x.n2, O = x.org, nm = function(v){ return v === n ? 'n' : v > n ? 'n + 1' : 'n − 1'; };
+    if(x.mode === 'mi') return { parts: [
+      help(num('plus', 'Chromosomes in each gamete that got both homologs of the pair', n + 1, 0, '', '6.A', { exact: true }), 'A gamete normally gets one chromosome of each pair: n = ' + n + '. This one got both copies of one pair: one more.', [slip(n2 + 1, 'That is a zygote with an extra chromosome (2n + 1). A gamete starts from n = ' + n + '.'), slip(n, 'That is a normal gamete. This one carries both copies of one pair.')]),
+      help(num('minus', 'Chromosomes in each gamete that got neither', n - 1, 0, '', '6.A', { exact: true }), 'The cell on the other side got no copy of that pair: one fewer than n = ' + n + '.', [slip(n2 - 1, 'That is a zygote missing a chromosome (2n − 1). A gamete starts from n = ' + n + '.'), slip(n, 'That is a normal gamete. This one lacks that pair.')]),
+      help(num('normal', 'How many of the four gametes have the normal number?', 0, 0, '', '6.A', { exact: true }), 'Both cells after meiosis I already have the wrong number, and meiosis II only splits sister chromatids.', [slip(2, 'Two normal gametes is the meiosis II pattern. After a meiosis I error both cells are already wrong.'), slip(4, 'The pair that stayed together leaves both cells with the wrong number.')])],
+      steps: ['A ' + O + ' cell has 2n = ' + n2 + ', so a normal gamete has n = ' + n + '.', 'In meiosis I the homologs of one pair stay together: one cell gets ' + (n + 1) + ' chromosomes, the other ' + (n - 1) + '.', 'Meiosis II splits sister chromatids, so each cell passes its number on to both of its gametes: <b>two gametes with ' + (n + 1) + ' and two with ' + (n - 1) + '</b>; <b>none</b> is normal.'] };
+    if(x.mode === 'mii') return { parts: [
+      help(num('cells', 'Chromosomes in each cell after meiosis I', n, 0, '', '6.A', { exact: true }), 'Meiosis I went normally: the homologs separated, one of each pair per cell.', [slip(n2, 'Meiosis I halves the chromosome number: each cell gets one of each pair.'), slip(n + 1, 'Meiosis I went normally here; the error comes in meiosis II.')]),
+      help(num('plus', 'Chromosomes in the gamete that got both sister chromatids', n + 1, 0, '', '6.A', { exact: true }), 'Each sister chromatid becomes a chromosome. This gamete got both of one chromosome\'s sisters: n + 1.', [slip(n2 + 1, 'That is a zygote (2n + 1). Start from n = ' + n + '.'), slip(n, 'That is the gamete count without the extra sister.')]),
+      help(num('normal', 'How many of the four gametes have the normal number?', 2, 0, '', '6.A', { exact: true }), 'Only the cell where the sisters stuck makes wrong gametes; the other cell divides normally.', [slip(0, 'No gametes normal is the meiosis I pattern. Here the other cell divides normally.'), slip(1, 'The cell that went wrong makes one n + 1 and one n − 1; the other cell makes two normal gametes.')])],
+      steps: ['A ' + O + ' cell has 2n = ' + n2 + '. Meiosis I is normal: two cells with n = ' + n + ' chromosomes, each still two chromatids.', 'In one cell the sisters of one chromosome stay together in meiosis II: that cell makes one gamete with <b>' + (n + 1) + '</b> and one with ' + (n - 1) + '.', 'The other cell divides normally: two gametes with ' + n + '. So <b>2 of the 4</b> gametes are normal.'] };
+    if(x.mode === 'diagnose'){
+      var w = x.where === 'I' ? 0 : x.where === 'II' ? 1 : 2, ab = x.where === 'I' ? 4 : x.where === 'II' ? 2 : 0, hi = Math.max.apply(null, x.gametes);
+      return { parts: [
+        help(choice('when', 'When did the error happen?', MEI_WHEN, w, '6.B'), 'Count the abnormal gametes: an error in meiosis I spoils both cells and so all four gametes; an error in meiosis II spoils one cell\'s two gametes; with every pair separating, all four have n = ' + n + '.'),
+        help(num('zyg', 'If the gamete with the most chromosomes fuses with a normal gamete, how many chromosomes does the zygote have?', hi + n, 0, '', '6.A', { exact: true }), 'Fertilization adds a normal gamete\'s n = ' + n + ' to the gamete\'s own number.', [slip(2 * hi, 'The other gamete is normal: add n = ' + n + ', not ' + hi + ' again.'), slip(n2, 'That is a normal zygote. Add ' + hi + ' and ' + n + '.')])],
+        steps: ['Normal gametes of a ' + O + ' have n = ' + n + ' (half of 2n = ' + n2 + ').', 'The four gametes have ' + x.gametes.join(', ') + ': ' + (ab ? ab + ' differ from ' + n : 'all are normal') + '.', x.where === 'I' ? 'All four are wrong in pairs (' + (n + 1) + ', ' + (n + 1) + ', ' + (n - 1) + ', ' + (n - 1) + '): <b>meiosis I</b>, where a pair of homologs stayed together and both cells got the wrong number.' : x.where === 'II' ? 'Two are normal and the other two are ' + (n + 1) + ' and ' + (n - 1) + ', from one cell: <b>meiosis II</b>, where one chromosome\'s sister chromatids stayed together in that cell.' : 'Every gamete has n = ' + n + ': <b>no error</b>.', 'The gamete with the most chromosomes has ' + hi + '; with a normal gamete: ' + hi + ' + ' + n + ' = <b>' + (hi + n) + '</b>' + (hi > n ? ' (2n + 1, a trisomy).' : ' (2n, normal).')] };
+    }
+    if(x.mode === 'zygote'){
+      var z = x.gam + n, nmI = x.gam > n ? 0 : x.gam < n ? 1 : 2;
+      return { parts: [
+        help(num('z', 'Chromosomes in the zygote', z, 0, '', '6.A', { exact: true }), 'Fertilization adds the two gametes together: ' + x.gam + ' + ' + n + '.', [slip(x.gam * 2, 'The other gamete is normal (n = ' + n + '): add ' + x.gam + ' and ' + n + '.'), slip(n2, 'That is a normal zygote. Add the two gametes: ' + x.gam + ' + ' + n + '.')]),
+        help(choice('name', 'The zygote has', MEI_ZYG, nmI, '6.B'), 'Compare with 2n = ' + n2 + ': one extra chromosome means three copies of one chromosome.')],
+        steps: ['The gamete has ' + x.gam + ' chromosomes (' + nm(x.gam) + '); the normal gamete has n = ' + n + '.', 'Zygote: ' + x.gam + ' + ' + n + ' = <b>' + z + '</b> chromosomes, against 2n = ' + n2 + '.', nmI === 0 ? 'One extra: three copies of one chromosome, a <b>trisomy</b> (2n + 1). In humans, trisomy 21 causes Down syndrome.' : nmI === 1 ? 'One missing: a single copy of one chromosome, a <b>monosomy</b> (2n − 1).' : 'Two copies of every chromosome: a normal zygote, <b>neither</b>.'] };
+    }
+    var lu = Math.pow(2, n);
+    return { parts: [
+      help(num('lu', 'Different gametes from independent assortment alone', lu, 0, '', '6.C', { exact: true }), 'Each of the n = ' + n + ' pairs lines up one of 2 ways at metaphase I, independently: multiply 2 by itself n times, 2ⁿ.', [slip(2 * n, 'That is 2 × n. Each pair doubles the number of combinations: 2 to the power n.'), slip(n * n, 'That is n². The number of combinations is 2 to the power n.'), slip(Math.pow(2, n2), 'You used 2n = ' + n2 + '. Each pair counts once: 2 to the power n = ' + n + '.')])],
+      steps: ['A ' + O + ' has 2n = ' + n2 + ', so n = ' + n + ' homologous pairs.', 'Each pair can face either way at metaphase I, independently of the others: 2 × 2 × … (' + n + ' times) = 2<sup>' + n + '</sup> = <b>' + big(lu) + '</b>.', 'Crossing over adds even more: it makes new combinations within a chromosome.'] };
+  }
+  function meiText(x){
+    var O = x.org, n2 = x.n2;
+    if(x.mode === 'mi') return '<p>A cell in a ' + O + ' (2n = ' + n2 + ') goes through meiosis. In meiosis I, the two homologs of one pair fail to separate and move to the same pole. Everything else goes normally.</p>';
+    if(x.mode === 'mii') return '<p>A cell in a ' + O + ' (2n = ' + n2 + ') goes through meiosis. Meiosis I is normal. In meiosis II, in one of the two cells, the sister chromatids of one chromosome fail to separate. The other cell divides normally.</p>';
+    if(x.mode === 'diagnose') return '<p>One cell from a ' + O + ' (2n = ' + n2 + ') made four gametes with these chromosome numbers: <b>' + x.gametes.join(', ') + '</b>.</p>';
+    if(x.mode === 'zygote') return '<p>In a ' + O + ' (2n = ' + n2 + '), a gamete with ' + x.gam + ' chromosomes fuses with a normal gamete at fertilization.</p>';
+    return '<p>A ' + O + ' has 2n = ' + n2 + '. Leave crossing over out: count only the ways the homologous pairs can line up at metaphase I.</p>';
+  }
+  function genMeiT(r, c){ var x = genMei(r, c); x.text = meiText(x); x.label = 'A ' + x.org + ' cell (2n = ' + x.n2 + ') and its gametes'; return x; }
+
+  /* -------------------------------------------- 10. lac and trp operons (predict the cell; 2026-12-21)
+     Operons simulator, Test yourself "Predict the cell" (docs/tools-v2-bio-operons-brief.md). A strain (one copy of
+     each part: lacI, the operator and lacZ, or trpR and the trp operator) in a medium; the answers come from
+     ApBioMath.operon.state with the tool's model (ctx.model). Context mode 'lac' or 'trp'. */
+  var OP_LAC_MEDIA = [{ id: 'gl', glucose: true, lactose: false, label: 'glucose and no lactose' }, { id: 'both', glucose: true, lactose: true, label: 'both glucose and lactose' }, { id: 'none', glucose: false, lactose: false, label: 'neither glucose nor lactose' }, { id: 'lac', glucose: false, lactose: true, label: 'lactose and no glucose' }];
+  var OP_TRP_MEDIA = [{ id: 'trp', trp: true, label: 'plenty of tryptophan' }, { id: 'notrp', trp: false, label: 'no tryptophan' }];
+  var OP_YN = ['Yes', 'No'];
+  var OP_MRNA3 = ['Almost none: only a rare leak', 'A little: RNA polymerase binds weakly without CAP', 'A lot'];
+  var OP_MRNA2 = ['Almost none: only a rare leak', 'A lot'];
+  var OP_ENZ = ['Yes', 'No, or only a trace'];
+  function opGeno(g, lac){
+    if(lac) return 'lacI' + (g.I === '+' ? '⁺' : g.I === '-' ? '⁻' : 'ˢ') + ' O' + (g.O === 'c' ? 'ᶜ' : '⁺') + ' lacZ' + (g.Z === '-' ? '⁻' : '⁺');
+    return 'trpR' + (g.R === '-' ? '⁻' : '⁺') + ' O' + (g.O === 'c' ? 'ᶜ' : '⁺');
+  }
+  function genOp(r, c){
+    var lac = c.mode !== 'trp', g, m, pool = [];
+    if(lac){ ['+', '-', 's'].forEach(function(I){ ['+', 'c'].forEach(function(O){ ['+', '-'].forEach(function(Z){ var nMut = (I !== '+') + (O !== '+') + (Z !== '+'); for(var w = 0; w < (nMut === 0 ? 3 : nMut === 1 ? 2 : 1); w++) pool.push({ I: I, O: O, Z: Z }); }); }); }); }
+    else { ['+', '-'].forEach(function(R){ ['+', 'c'].forEach(function(O){ var nMut = (R !== '+') + (O !== '+'); for(var w = 0; w < (nMut === 0 ? 3 : nMut === 1 ? 2 : 1); w++) pool.push({ R: R, O: O }); }); }); }
+    g = r.pick(pool); m = r.pick(lac ? OP_LAC_MEDIA : OP_TRP_MEDIA);
+    var x = { kind: 'op', mode: lac ? 'lac' : 'trp', geno: g, medium: m, model: c.model };
+    x.text = '<p>A strain of <i>E. coli</i> with the ' + (lac ? '<i>lac</i>' : '<i>trp</i>') + ' genotype <b>' + opGeno(g, lac) + '</b> has grown for an hour in a medium with <b>' + m.label + '</b>.</p>' +
+      '<p class="bt-small">' + (lac ? 'lacI⁻: no working repressor. lacIˢ: a super-repressor that cannot bind allolactose. Oᶜ: an operator no repressor can bind. lacZ⁻: no working β-galactosidase.' : 'trpR⁻: no repressor. Oᶜ: an operator no repressor can bind.') + '</p>';
+    x.label = 'The strain ' + opGeno(g, lac) + ' in ' + m.label;
+    return x;
+  }
+  function op(x){
+    var O = M.operon, p = x.model, lac = x.mode !== 'trp', g = x.geno, m = x.medium;
+    var s = O.state(p, lac ? { mode: 'lac', glucose: m.glucose, lactose: m.lactose, copies: [g] } : { mode: 'trp', trp: m.trp, copies: [g] }), k = s.copies[0];
+    var on = k.rep === 'bound' || k.rep === 'super';
+    var repWhy = { bound: lac ? 'There is no lactose, so no allolactose pulls the repressor off the operator.' : 'Tryptophan binds the repressor (as a corepressor), and the complex binds the operator.',
+      released: 'Allolactose (made from lactose) binds the repressor and changes its shape, so it lets go of the operator.',
+      super: 'The lacIˢ super-repressor cannot bind allolactose, so it stays on the operator whatever the medium.',
+      none: lac ? 'lacI⁻ makes no working repressor, so nothing can sit on the operator.' : 'trpR⁻ makes no repressor, so nothing can sit on the operator.',
+      cantbind: 'The Oᶜ operator has changed: no repressor can bind it.',
+      inactive: 'With no tryptophan the repressor is inactive: it cannot bind the operator.' }[k.rep];
+    var parts = [help(choice('rep', 'Is a repressor bound to the operator?', OP_YN, on ? 0 : 1, '6.B'), lac ? 'Ask three things: does lacI make a working repressor, does allolactose pull it off (lacIˢ ignores allolactose), and can the operator be bound (Oᶜ cannot)?' : 'Ask three things: does trpR make a repressor, is tryptophan there to activate it, and can the operator be bound (Oᶜ cannot)?')];
+    if(lac){
+      parts.push(help(choice('cap', 'Is CAP, with cAMP, bound beside the promoter?', OP_YN, s.cap ? 0 : 1, '6.B'), 'Glucose keeps cAMP low; CAP binds the DNA only with cAMP. The lac genes do not change this.'));
+      parts.push(help(choice('mrna', 'How much lac mRNA is made?', OP_MRNA3, k.rate === p.basal ? 0 : k.rate === p.noCap ? 1 : 2, '6.B'), 'A repressor on the operator blocks RNA polymerase (a rare leak gets past). With the operator free, CAP decides how often RNA polymerase starts.'));
+      parts.push(help(choice('enz', 'Is working β-galactosidase made at more than a trace?', OP_ENZ, k.enz >= p.noCap ? 0 : 1, '6.B'), 'β-galactosidase is made from the lacZ part of the mRNA: it needs both the mRNA and a working lacZ gene.'));
+    } else parts.push(help(choice('mrna', 'How much trp mRNA is made?', OP_MRNA2, k.rate === p.basal ? 0 : 1, '6.B'), 'A repressor on the operator blocks RNA polymerase; with the operator free the genes are read.'));
+    var steps = ['<b>Repressor:</b> ' + repWhy + (on ? ' It is on the operator.' : ' The operator is free.')];
+    if(lac) steps.push('<b>CAP:</b> ' + (s.cap ? 'no glucose, so cAMP is high and CAP–cAMP binds beside the promoter.' : 'glucose keeps cAMP low, so CAP stays off the DNA.'));
+    steps.push('<b>mRNA:</b> ' + (on ? 'RNA polymerase is blocked: almost none (a rare leak).' : lac ? (s.cap ? 'RNA polymerase starts often with CAP\'s help: a lot.' : 'without CAP, RNA polymerase starts rarely: a little.') : 'RNA polymerase reads the genes: a lot.'));
+    if(lac) steps.push('<b>β-galactosidase:</b> ' + (g.Z === '-' ? 'lacZ⁻ makes no working enzyme, whatever the mRNA.' : k.enz >= p.noCap ? 'made from the lacZ mRNA.' : 'only a trace, since almost no mRNA is made.'));
+    return { parts: parts, steps: steps, state: s };
+  }
+
+
   root.ApBioProblems = {
     F: F, fill: fill, tableHtml: tableHtml, CI_OVERLAP: CI_OVERLAP, CI_CONCLUDE: CI_CONCLUDE, CHI_DECIDE: CHI_DECIDE, TREND: TREND, DIRS: DIRS,
-    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef },
-    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT },
+    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef, mei: mei, op: op },
+    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT, mei: genMeiT, op: genOp },
     ciBorderline: ciBorderline
   };
 })(typeof window !== 'undefined' ? window : globalThis);
