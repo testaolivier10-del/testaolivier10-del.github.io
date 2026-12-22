@@ -396,26 +396,39 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   ranges such as stomata 50 to 500 per mm² on five plants) and error bars of 3 to 20% of the mean. They are plausible
   classroom values, not measured data, and the reference scale is checked for full credit, not for realism. Teacher:
   spot check a few tables per template (stomata counts by species and clear-zone diameters by antibiotic are the least
-  certain) and confirm the "±2 SE" wording on generated tables.
+  certain) and confirm the "±2 SE" wording on generated tables. Review fixes 2026-12-22: each seed has its own mass
+  range (bean 0.35 to 0.8 g, pea 0.15 to 0.35 g, sunflower 0.05 to 0.1 g) and each amylase its own optimum (saliva pH
+  6.6 to 7.0, fungal 4.8 to 5.4, barley 4.8 to 5.6); an error bar never goes below what the quantity can be (0; the
+  6 mm disc) or above 100%, so a reading of 0 at time 0 has ±0 and the reference scale starts at 0.
 - **graph-builder-v2-which-graph** (open, tools v2, 2026-12-22; contexts `gt-*`). Which graph? keys a line graph for
   means at set values of a continuous variable ("shows these data best"), as the authored sets do; a scatter plot is
-  accepted there by many rubrics (graph-line-vs-scatter) but is marked as not the best choice in this part. The
-  `gt-numbered-plots` context keys bars for field plots numbered 1 to 4 ("labels, not amounts"); confirm.
+  accepted there by many rubrics (graph-line-vs-scatter) but is marked as not the best choice in this part: since the
+  review fixes (2026-12-22) that pick gets "Not the best" with "Accepted by many rubrics ... a line graph shows more",
+  never a plain wrong. The `gt-numbered-plots` context keys bars for field plots numbered 1 to 4 ("labels, not
+  amounts"); confirm. Every scatter context now names which variable is to predict the other ("to see whether arm span
+  can be used to predict height"); `gt-nests` keys the female's body mass on x.
 - **hwd-v2-practice** (open, tools v2, 2026-12-22; kind `hwd`, `bio/data/tools/hardy-weinberg-drift.json` "practice").
   Predict the population: (a) one generation of selection uses the textbook recursion q′ = (pq·w_Aa + q²·w_aa) / w̄
   with random mating and no drift; (b) gene flow is the one-way island model p′ = (1 − m)p + m·p_m and its closed
-  form after t generations; (c) inbreeding uses AA = p²(1 − F) + pF, Aa = 2pq(1 − F), stated in the problem; (d)
-  heterozygote advantage q* = s / (s + t), stated in the problem, beyond the AP® exam; (e) founders: the chance that
+  form after t generations, drawn only where p′ moves and the exact answer differs from the linear slip by more than
+  twice the tolerance (review 2026-12-22); (c) inbreeding uses AA = p²(1 − F) + pF, Aa = 2pq(1 − F), stated in the
+  problem, with F defined as the chance an individual's two copies are identical by descent, marked beyond the AP®
+  exam; (d) heterozygote advantage q* = s / (s + t), stated in the problem, marked beyond the AP® exam; (e) founders: the chance that
   n diploid founders carry no copy of an allele of frequency q, (1 − q)^(2n), assuming independent copies (no
   relatives among the founders); the follow-up compares one copy in 2n with q only where the ratio is at least 2, at
-  most 0.5, or within 0.8 to 1.25 ("about the same"); (f) which force: sexual selection was left out on purpose
-  (some texts list it under non-random mating, others under natural selection). The organisms, fitness values and
+  most 0.5, or within 0.8 to 1.25 ("about the same"), not marked (the product rule on the founder effect, 7.3); (f)
+  which force: sexual selection was left out on purpose (some texts list it under non-random mating, others under
+  natural selection); since the review fixes, 18 scenes, each with its own second question (what follows in that
+  population), and `mate-geese` uses assortative mating (each goose pairs with its own color, equal young per pair)
+  as non-random mating. Guess N has four sizes (10, 30, 100, 1,000; each kept only when clear cut by how many of 8
+  islands lost an allele) and a second question, how many islands lost an allele. The organisms, fitness values and
   migration rates are invented for practice. Teacher: confirm (c) to (e) are worth keeping at this level.
 - **hwd-v2-explore** (open, tools v2, 2026-12-22). Explore draws one beetle per adult up to 50 and apportions to 50
   above that ("each beetle 10"); Selection runs at N = 500 (a little drift remains, so lines spread slightly); Gene
-  flow at N = 20; Mating at a very large population with the model's genotype shares (100 beetles drawn, apportioned).
-  The Mating picture rings pairs of nearby beetles as related pairs (F of the pairs); it shows the share, not who
-  actually mates with whom. The cause line on Selection names which allele's copies fall from the lowest fitness and
+  flow at N = 20; Inbreeding (F) at a very large population with the model's genotype shares (100 beetles drawn,
+  apportioned). Since the review fixes (2026-12-22) the picture rings round(100F) single beetles as "identical by
+  descent", all homozygous (AA and aa as p : q, the pF and qF of the formulas); no pairs are drawn, since F is not a
+  share of matings. The cause line on Selection names which allele's copies fall from the lowest fitness and
   reads the direction from the run. Mutation has no tab (too slow to see in 100 generations; in "?").
 - **lens-induction** (open, 6.6, `bio-cell-specialization-19`). The optic-cup transplant and filter result are the
   classic textbook account; lens induction actually involves several earlier signals, and transplant results differ by

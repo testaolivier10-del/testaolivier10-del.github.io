@@ -9,8 +9,8 @@ Hardy-Weinberg tool (its Punnett square of pea plants).
 
 ## The one idea
 **Chance alone changes allele frequencies, and more so in small populations.** CED 7.3 to 7.5. Four tabs, one idea
-each: "Drift" (the island's size), "Selection" (which beetles survive), "Gene flow" (migrants by raft), "Mating"
-(mating between relatives changes genotypes, not p).
+each: "Drift" (the island's size), "Selection" (which beetles survive), "Gene flow" (migrants by raft), "Inbreeding
+(F)" (inbreeding changes genotypes, not p; renamed from "Mating" in the review fixes).
 
 ## Research (rule 10)
 | Source | Seen how | What it does | What we took |
@@ -38,15 +38,16 @@ own picture and one control.
     over the island. Quiet chips: Lethal aa (1, 1, 0) and Aa best (0.8, 1, 0.6 from p 0.1).
   - Gene flow (island of 20): the raft's load, the share of migrants each generation (0 to 50%); the raft carries that
     many beetles; quiet: the mainland's p on the mainland. The notebook draws the mainland's p as a blue line.
-  - Mating (very large, no drift): the share of matings between relatives, F; related pairs ringed in purple; the
-    notebook shows genotype bars against the Hardy-Weinberg lines. Quiet: p on the beach.
+  - Inbreeding (F) (very large, no drift): F, the chance that a beetle's two copies are identical by descent; those
+    beetles ringed in purple (review fixes: not pairs, F is not a share of matings); the notebook shows genotype bars
+    against the Hardy-Weinberg lines. Quiet: p on the beach.
 - **Every tab:** the starting p as a quiet knob on the notebook's p axis at generation 0; the time bar (generation 0 to
   100) and Watch it (10 generations a second, each generation's beetles replacing the last, the lines drawn up to it);
   New run (same settings, new chance seed). A change redraws the whole run at once (cached per setting).
 - **Cause line:** "N 20 → 40 gene copies drawn → 9 of 10 islands lost an allele"; Selection "aa survive 0.50 → fewer a
   copies passed on → q falls to 0.08 by gen 100" (Aa best: "both alleles kept"); Gene flow "10% migrants
-  → pulled toward 0.50 → 0 of 10 islands lost an allele"; Mating "50% of matings related → Aa 25%, not 50% → p stays
-  0.50". Every number is read from the generation shown. Takeaways after Watch it (Drift, Selection, Gene flow).
+  → pulled toward 0.50 → 0 of 10 islands lost an allele"; Inbreeding "F 0.50 → Aa 25%, not 50% → p stays
+  0.50" (review fixes). Every number is read from the generation shown. Takeaways after Watch it (Drift, Selection, Gene flow).
 - **Cue:** "Drag the shore to change the island".
 - **Motion only while something happens:** Watch it; a fade and a short crawl as a generation replaces the last.
   Reduced motion: no crawl, a short cross fade.
@@ -120,3 +121,28 @@ recomputes each key by hand), 300 draws a context, distinct problems / distinct 
 - The fitness handles' tags on a phone show only the number (the beetle beside each names the genotype).
 - Selection at N 500 still drifts a little, so its ten lines are close but not one.
 - Guess N's picture is the lines alone (no islands drawn).
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/bio-lean3-review-2026-12-22.md`. This tool's share:
+- Must fix 5: the fourth tab and its control are "Inbreeding (F)", and F is "the chance that an individual's two copies
+  are identical by descent" in the purpose line, the knob's label, "?" (with why it is not a share of matings: half of
+  matings between first cousins gives F ≈ 0.03) and the practice text. The picture rings round(100F) single beetles,
+  "identical by descent", all homozygous (AA : aa as p : q); no pairs. Cause line "F 0.50 → Aa 25%, not 50% → p stays
+  0.50", and "Aa 50%, as Hardy-Weinberg" at F 0. The slip reads "Multiply 2pq by (1 − F)". Sweep: rings = round(nF),
+  no pairs, no "matings" in the cause line.
+- Must fix 4: `flowClear` keeps only gene flow draws where p′ − p, and the exact answer against the linear slip (and
+  against p′ and p), exceed twice the tolerance; hints name the problem's source (lake, crop field). Test: 2,000 draws.
+- Beyond the exam: heterozygote advantage and inbreeding problems open with a "Beyond the AP® exam" line; founders
+  stay unmarked (reviewer's call).
+- Which force: 18 scenes (drift in bottles, armored sticklebacks, a removed dam, snow geese pairing by color are new);
+  the cue phrases that stated the answer are gone; the second part is each scene's own question (what follows in that
+  population), options in a new order each draw. Validator: the key is the scene's authored answer, the scene does not
+  contain it, the answer moves.
+- Guess N: four sizes (10, 30, 100, 1,000), each kept only when clear cut (10: at least 7 of 8 islands lost an allele;
+  30: 2 to 6; 100: at most 1 with spread over 0.15; 1,000: none with spread under 0.10; about 90% of seeds pass), a dot
+  where each line ends (nudged apart), and a second question: how many of the 8 islands lost an allele (new record id
+  `hardy-weinberg-drift:guess-lost:a`). 20, 50, 200 or 500 were not added: not clear cut in 8 runs.
+- Should fixes 7 to 10: no "not 50%" at F 0; Selection says "a lost by chance at gen 94" once island 1's line ends;
+  the notebook label sits above or below the bold line; on a phone the F knob sits higher (key clear) and the p knob
+  starts right of the ring legend.
+- Checks: as Graph builder's (same commit); sweep at 390 and 1440, light and dark, 0 failures.

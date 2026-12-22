@@ -692,7 +692,7 @@
           add('points', !missing.length && !wrong.length && xi > -1 && yi > -1, missing.length ? 'Points: not placed yet: point' + (missing.length > 1 ? 's ' : ' ') + missing.join(', ') + '.' : wrong.length ? 'Points: ' + wrong.join('; ') + '. A point counts when it is within half a grid step.' : 'Points: every point is where the data put it.');
           if(dset.err){
             var ew = [];
-            dset.err.forEach(function(e, k){ var q = st.pts[k]; if(q.e == null || Math.abs(q.e - e) > ty) ew.push('point ' + (k + 1) + ' needs ±' + e + (q.e == null ? ' (none drawn)' : ' (you have ±' + q.e + ')')); });
+            dset.err.forEach(function(e, k){ var q = st.pts[k], qe = q.e == null && e === 0 ? 0 : q.e; /* a reading of 0 at its floor has no spread: no bar is right */ if(qe == null || Math.abs(qe - e) > ty) ew.push('point ' + (k + 1) + ' needs ±' + e + (q.e == null ? ' (none drawn)' : ' (you have ±' + q.e + ')')); });
             add('error-bars', !ew.length, ew.length ? 'Error bars: ' + ew.join('; ') + '. Each bar reaches 2 SE above and below its mean, as the table gives.' : 'Error bars: all ±2 SE bars are right.');
           }
           var right = out.filter(function(o){ return o.ok; }).length, all = right === out.length;

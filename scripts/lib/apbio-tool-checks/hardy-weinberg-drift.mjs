@@ -14,17 +14,18 @@
    distinct problems and distinct answers per kind; Explore's words block. */
 import { runtime, base, question, frq, topicOk } from './_shared.mjs';
 
-/* Floors (300 draws a context, 2026-12-22). force: five forces, so five answer sets. */
+/* Floors (300 draws a context, 2026-12-22). force: 18 scenes, each with its own second question in a new order. */
 export const FLOORS = {
-  problems: { sel: 200, flow: 250, mate: 180, het: 120, found: 120, force: 80 },
-  answers: { sel: 120, flow: 250, mate: 100, het: 30, found: 50, force: 5 }
+  problems: { sel: 200, flow: 250, mate: 180, het: 120, found: 120, force: 100 },
+  answers: { sel: 120, flow: 250, mate: 100, het: 30, found: 50, force: 15 }
 };
 const WHAT = { 'Genetic drift': 0, 'Natural selection': 1, 'Gene flow': 2, 'Non-random mating': 3, 'Mutation': 4 };
+/* every force has at least two scenes whose second part asks something different (2026-12-22) */
 /* Each draw's keys, recomputed by hand: one generation of selection from p², 2pq, q²; the island model; the
    inbreeding genotypes; q* = s / (s + t); (1 − q)^(2n). */
 export function checkPractice(data, n, map) {
   const { M, P } = runtime(), errs = [], seen = {}, ans = {}, near = (a, b, t) => Math.abs(a - b) <= t;
-  const ids = new Set();
+  const ids = new Set(), pos = {};
   for (const c of (data.practice && data.practice.contexts) || []) {
     if (!c.id || ids.has(c.id)) errs.push(`practice ${c.id}: missing or duplicate id`); ids.add(c.id);
     if (map !== undefined && !topicOk(c.topic, map)) errs.push(`practice ${c.id}: unknown topic`);
@@ -54,13 +55,20 @@ export function checkPractice(data, n, map) {
         if (cmp < 0) errs.push(`${w}: one copy in 2n against q is a borderline comparison (ratio ${r.toFixed(2)})`);
         else if (pt[1].correct !== cmp) errs.push(`${w}: the comparison key is wrong`);
       } else if (x.ask === 'force') {
+        // review 2026-12-22: the second part is the scene's own question; its key is the scene's authored answer, the
+        // scene's text must not contain it, and its place changes from draw to draw
+        const sc = c.scenes.find(z => z.id === x.sc), right = sc && P.fill(sc.what.options[sc.what.correct], x.vv || {});
         if (!(x.force in WHAT)) errs.push(`${w}: unknown force ${x.force}`);
-        else if (pt[0].options[pt[0].correct] !== x.force || pt[1].correct !== WHAT[x.force] || x.what !== WHAT[x.force]) errs.push(`${w}: the force and what it changes do not match`);
+        else if (pt[0].options[pt[0].correct] !== x.force || !sc || pt[1].options[pt[1].correct] !== right || pt[1].options.length !== sc.what.options.length) errs.push(`${w}: the force and what it changes do not match`);
+        if (right && x.text.toLowerCase().includes(right.toLowerCase())) errs.push(`${w}: the scene states the answer to its second part`);
+        if (/\{\w+\}/.test(pt[1].label + pt[1].options.join(' '))) errs.push(`${w}: a {placeholder} was left unfilled in the second part`);
+        (pos[x.sc] = pos[x.sc] || new Set()).add(pt[1].correct);
       } else errs.push(`${w}: unknown ask ${x.ask}`);
       (seen[x.ask] = seen[x.ask] || new Set()).add(x.text);
       (ans[x.ask] = ans[x.ask] || new Set()).add(JSON.stringify(key));
     }
   }
+  for (const k in pos) if (pos[k].size < 3) errs.push(`practice force ${k}: the second part's answer sits in only ${pos[k].size} places`);
   const count = {}, answers = {};
   for (const k in seen) { count[k] = seen[k].size; answers[k] = ans[k].size; }
   return { errs, count, answers };

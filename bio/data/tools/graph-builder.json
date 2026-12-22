@@ -904,13 +904,31 @@
    "ceil": 100,
    "variants": [
     {
-     "source": "Saliva"
+     "source": "Saliva",
+     "model": {
+      "at": [
+       6.6,
+       7.0
+      ]
+     }
     },
     {
-     "source": "Fungal"
+     "source": "Fungal",
+     "model": {
+      "at": [
+       4.8,
+       5.4
+      ]
+     }
     },
     {
-     "source": "Barley"
+     "source": "Barley",
+     "model": {
+      "at": [
+       4.8,
+       5.6
+      ]
+     }
     }
    ],
    "topic": "stats-plots"
@@ -1607,12 +1625,13 @@
     6
    ],
    "catWord": "antibiotics",
-   "topic": "stats-plots"
+   "topic": "stats-plots",
+   "floor": 6
   },
   {
    "id": "earthworms",
    "type": "bar",
-   "title": "Earthworms at four sites",
+   "title": "Earthworms at {rows} sites",
    "text": "Students counted earthworms in {n} quadrats of 1 m² at each site, after pouring mustard water to bring them up. The table gives the mean per square meter with ±2 SE.",
    "caption": "Mean number of earthworms per square meter",
    "columns": [
@@ -1746,7 +1765,7 @@
   {
    "id": "stomata",
    "type": "bar",
-   "title": "Stomata on five plants",
+   "title": "Stomata on {rows} plants",
    "text": "Students made nail varnish peels of the lower surface of leaves and counted stomata under a microscope, {n} leaves of each plant. The table gives the mean number per square millimeter with ±2 SE.",
    "caption": "Mean stomata per square millimeter, lower leaf surface",
    "columns": [
@@ -1862,10 +1881,39 @@
      "seed": "bean"
     },
     {
-     "seed": "pea"
+     "seed": "pea",
+     "xr": [
+      0.15,
+      0.35
+     ],
+     "model": {
+      "a": [
+       1,
+       3
+      ],
+      "b": [
+       18,
+       26
+      ]
+     }
     },
     {
-     "seed": "sunflower"
+     "seed": "sunflower",
+     "xr": [
+      0.05,
+      0.1
+     ],
+     "dx": 3,
+     "model": {
+      "a": [
+       1,
+       3
+      ],
+      "b": [
+       70,
+       110
+      ]
+     }
     }
    ],
    "topic": "stats-plots"
@@ -2769,7 +2817,7 @@
     "type": "scatter",
     "iv": "body mass",
     "dv": "resting heart rate",
-    "text": "A vet recorded the body mass and the resting heart rate of {n} healthy dogs, one measurement of each per dog.",
+    "text": "A vet recorded the body mass and the resting heart rate of {n} healthy dogs, one measurement of each per dog, to see whether heavier dogs have slower resting heart rates.",
     "counts": {
      "n": [
       10,
@@ -2784,7 +2832,7 @@
     "type": "scatter",
     "iv": "leaf area",
     "dv": "leaf dry mass",
-    "text": "Students measured the area of {n} leaves picked from one tree, then dried and weighed each leaf.",
+    "text": "Students measured the area of {n} leaves picked from one tree, then dried and weighed each leaf, to see whether larger leaves have more dry mass.",
     "counts": {
      "n": [
       10,
@@ -2799,7 +2847,7 @@
     "type": "scatter",
     "iv": "beak depth",
     "dv": "the hardest seed cracked",
-    "text": "Researchers measured the beak depth of {n} wild finches and the hardest seed each bird cracked in a feeding trial.",
+    "text": "Researchers measured the beak depth of {n} wild finches and the hardest seed each bird cracked in a feeding trial, to see whether deeper beaks crack harder seeds.",
     "counts": {
      "n": [
       10,
@@ -2814,7 +2862,7 @@
     "type": "scatter",
     "iv": "arm span",
     "dv": "height",
-    "text": "Students measured the arm span and the height of {n} classmates, to see whether one predicts the other.",
+    "text": "Students measured the arm span and the height of {n} classmates, to see whether arm span can be used to predict height.",
     "counts": {
      "n": [
       12,
@@ -2829,7 +2877,7 @@
     "type": "scatter",
     "iv": "body length",
     "dv": "body mass",
-    "text": "A fisheries team measured the length and the mass of {n} {fish} caught in one lake.",
+    "text": "A fisheries team measured the length and the mass of {n} {fish} caught in one lake, to see how mass increases with length.",
     "variants": [
      {
       "fish": "perch"
@@ -2855,7 +2903,7 @@
     "type": "scatter",
     "iv": "trunk diameter",
     "dv": "tree height",
-    "text": "Students measured the trunk diameter and the height of {n} trees in a forest plot.",
+    "text": "Students measured the trunk diameter and the height of {n} trees in a forest plot, to see whether trunk diameter can be used to predict a tree's height.",
     "counts": {
      "n": [
       10,
@@ -2870,7 +2918,7 @@
     "type": "scatter",
     "iv": "hind limb length",
     "dv": "sprint speed",
-    "text": "Biologists caught {n} anole lizards, measured each one's hind limb length, and timed its sprint speed on a racetrack.",
+    "text": "Biologists caught {n} anole lizards, measured each one's hind limb length, and timed its sprint speed on a racetrack, to see whether longer legs make faster sprinters.",
     "counts": {
      "n": [
       10,
@@ -2883,8 +2931,8 @@
     "id": "gt-nests",
     "topic": "stats-plots",
     "type": "scatter",
-    "iv": "clutch size",
-    "dv": "the female's body mass",
+    "iv": "the female's body mass",
+    "dv": "clutch size",
     "text": "Field workers weighed {n} female {bird} at their nests and counted the eggs in each nest, to see whether heavier females lay more eggs.",
     "variants": [
      {

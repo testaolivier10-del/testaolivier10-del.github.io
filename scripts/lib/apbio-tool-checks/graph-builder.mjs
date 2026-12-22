@@ -35,7 +35,11 @@ function checkSet(d, w, types, data, M, errs, map) {
   if (d.type !== 'bar' && !xNum) errs.push(`${w}: a ${d.type} graph needs a number x-axis variable`);
   if (d.rows.some(r => r.length !== d.columns.length)) errs.push(`${w}: every row has one value per column`);
   if (d.type === 'scatter' && d.err) errs.push(`${w}: a scatter plot of individuals has no error bars`);
-  if (d.err && (d.err.length !== d.rows.length || d.err.some(e => !(e > 0)))) errs.push(`${w}: one positive ±2 SE per row`);
+  if (d.err && (d.err.length !== d.rows.length || d.err.some(e => !(e >= 0)))) errs.push(`${w}: one ±2 SE (0 or more) per row`);
+  // review 2026-12-22 must fix 1: a bar never reaches below what the quantity can be (0; the 6 mm disc) or above 100%
+  if (d.err && d.floor != null && d.rows.some((r, k) => r[d.columns.findIndex(c => c.id === d.dv)] - d.err[k] < d.floor - 1e-9)) errs.push(`${w}: an error bar reaches below ${d.floor}`);
+  if (d.err && d.ceil != null && d.rows.some((r, k) => r[d.columns.findIndex(c => c.id === d.dv)] + d.err[k] > d.ceil + 1e-9)) errs.push(`${w}: an error bar reaches above ${d.ceil}`);
+  if (d.floor != null && d.type !== 'bar' && d.scale?.y && d.scale.y.min < d.floor - 1e-9) errs.push(`${w}: the reference scale starts below ${d.floor}, a value the data cannot take`);
   for (const c of d.columns) if (c.unit && (c.wrongUnits || []).includes(c.unit)) errs.push(`${w}: column ${c.id} lists its own unit as wrong`);
   if (/\{\w+\}/.test(JSON.stringify([d.title, d.text, d.caption, d.columns]))) errs.push(`${w}: a {placeholder} was left unfilled`);
   const ys = d.rows.map(r => r[yi]), all = ys.concat(d.err ? ys.map((v, k) => v + d.err[k]).concat(ys.map((v, k) => v - d.err[k])) : []);
@@ -98,7 +102,8 @@ export function checkTemplates(data, n, map) {
       let d;
       try { d = P.graphData(M.rng(s * 7919 + t.id.length), t); } catch (e) { errs.push(`template ${t.id}: ${e.message}`); break; }
       if (!d.scale.y || (d.type !== 'bar' && !d.scale.x)) { errs.push(`template ${t.id} draw ${s}: no full-credit scale found`); continue; }
-      const e = []; checkSet(d, `template ${t.id} draw ${s}`, types, data, M, e, map); errs.push(...e);
+      // the template's bounds travel with the table for checkSet: floor (0 for bars unless set) and ceiling
+      const e = []; checkSet({ ...d, floor: t.floor ?? (t.type === 'bar' ? 0 : null), ceil: t.ceil ?? null }, `template ${t.id} draw ${s}`, types, data, M, e, map); errs.push(...e);
       (seen[t.type] = seen[t.type] || new Set()).add(t.id + JSON.stringify(d.rows));
       (scales[t.type] = scales[t.type] || new Set()).add(JSON.stringify(d.scale) + d.columns[1].name);
     }
@@ -109,7 +114,7 @@ export function checkTemplates(data, n, map) {
 }
 /* Which graph?: every key recomputed from the context (the iv on the x-axis, the context's type, its reason). */
 export function checkGtype(data, n, map) {
-  const { M, P } = runtime(), errs = [], seen = {}, ans = {}, ids = new Set();
+  const { M, P } = runtime(), errs = [], seen = {}, ans = {}, ids = new Set(), pos = {};
   for (const c of (data.practice && data.practice.contexts) || []) {
     if (!c.id || ids.has(c.id)) errs.push(`Which graph? ${c.id}: missing or duplicate id`); ids.add(c.id);
     if (!topicOk(c.topic, map)) errs.push(`Which graph? ${c.id}: unknown topic`);
@@ -120,11 +125,15 @@ export function checkGtype(data, n, map) {
       const [px, pt, pw] = sol.parts;
       if (px.options[px.correct].toLowerCase() !== x.iv.toLowerCase()) errs.push(`Which graph? ${c.id}: the x-axis key is not the independent variable`);
       if (['line', 'bar', 'scatter'][pt.correct] !== c.type) errs.push(`Which graph? ${c.id}: the graph key is not the context's type`);
-      if (pw.correct !== TYPE_REASON[c.type]) errs.push(`Which graph? ${c.id}: the reason key does not fit the type`);
+      if (pw.options[pw.correct] !== data.justifications[TYPE_REASON[c.type]]) errs.push(`Which graph? ${c.id}: the reason key does not fit the type`);
+      for (const q of sol.parts) for (const sl of q.slips || []) if (sl.value === q.correct) errs.push(`Which graph? ${c.id}: a slip names the right option`);
+      (pos[c.type] = pos[c.type] || new Set()).add(pw.correct);
       (seen[c.type] = seen[c.type] || new Set()).add(x.text + '|' + x.order.join('|'));
       (ans[c.type] = ans[c.type] || new Set()).add(JSON.stringify([x.iv, x.dv, c.type]));
     }
   }
+  // the reason's place must not follow from the kind (review 2026-12-22 should fix 1): every place is used for every kind
+  for (const k in pos) if (pos[k].size < 4) errs.push(`Which graph? the reason for a ${k} graph sits in only ${pos[k].size} of the 4 places`);
   const count = {}, answers = {};
   for (const k in seen) { count[k] = seen[k].size; answers[k] = ans[k].size; }
   return { errs, count, answers };

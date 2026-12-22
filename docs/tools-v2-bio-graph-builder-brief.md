@@ -105,3 +105,21 @@ be redrawn as each kind of graph on the spot, and the cause line says what each 
   student's own graph paper, not the notebook.
 - On a phone with ten rows (Seeds) the table rows are 21 px and the y ticks label every other line.
 - Which graph? sketches a generic shape of the chosen kind, not the experiment's data.
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/bio-lean3-review-2026-12-22.md` (BLOCK, five must fixes). Graph builder's share:
+- Must fix 1: `gbErr` keeps every ±2 SE bar inside what the quantity can be (a template's `floor`, 0 for bars, 6 mm for
+  the antibiotic discs; its `ceil`, 100%); a reading at its floor gets ±0, so yeast, substrate and broth tables at time
+  or substrate 0 scale from 0, and a student's y-axis from 0 is full credit. The page takes "no bar drawn" as right
+  where the table gives ±0. Validator: no bar past the floor or ceiling; a line's reference scale never starts below
+  its floor. Test: 200 draws of every template, plus the review's three cases graded with an axis from 0.
+- Must fixes 2 and 3: `gt-nests` keys the female's body mass on x; all 31 contexts scanned: every scatter context
+  except seed mass (the seed is planted, so its mass comes first) now names its purpose ("to see whether arm span can
+  be used to predict height"; trees, leaves, dogs, fish, finches, lizards too). Line and bar contexts were clear.
+- Should fixes: the reasons in their own order (`whyOrder`; validator: each place used for each kind); each wrong pick
+  in each part gets its reason (choice slips, read by `bio-tools.js`); a scatter pick in a line context: "Not the best"
+  with "Accepted by many rubrics ... a line graph shows more" (keys stay "best graph", the reviewer's call); titles
+  with `{rows}`; seed mass by seed and the amylase optimum by source (variants may carry `model`, `xr`, `dx`);
+  `graphScale` may count in 0.005 (sunflower seeds).
+- Checks: apbio tests (all pass, 14 in `apbio-tools-lean3.test.mjs`), content check, `build-apbio --check`,
+  `check-site`, `check-weight`, `check-legibility` on both pages; sweep at 390 and 1440, light and dark, 0 failures.

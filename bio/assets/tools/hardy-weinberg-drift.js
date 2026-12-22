@@ -6,15 +6,15 @@
    "explore" block).
 
    THE ONE IDEA: chance alone changes allele frequencies, and more so in small populations. Four tabs, one idea each:
-   "Drift" (the island's size), "Selection" (which beetles survive), "Gene flow" (migrants by raft), "Mating" (mating
-   between relatives changes genotypes, not p).
+   "Drift" (the island's size), "Selection" (which beetles survive), "Gene flow" (migrants by raft), "Inbreeding (F)"
+   (inbreeding changes genotypes, not p; F is the chance that an individual's two copies are identical by descent).
 
    EXPLORE: a beach seen from above, with ground beetles drawn as beetles, one per adult up to 50 (then each beetle
    stands for several, said on the picture): AA dark, Aa dark with pale spots, aa pale (pattern and colour). Beside it a
    field notebook with p, the frequency of A, over 100 generations: ten islands run at once, faint, and the one on the
    beach bold. THE MAIN CONTROL of each tab is on the picture: Drift, drag the shoreline (N from 4 to 1,000, or very
    large); Selection, three handles, one per genotype, for its survival; Gene flow, the raft's load (the share of
-   migrants); Mating, the share of matings between relatives. A change redraws the whole run at once (cached per
+   migrants); Inbreeding, F (review 2026-12-22: F is not a share of matings). A change redraws the whole run at once (cached per
    setting); the time bar reads any generation and Watch it plays the generations, the beetles of each generation
    replacing the last. Quiet: the starting p on the notebook's axis, New run (another seed), Storm and Founders on the
    Drift tab, two preset chips on the Selection tab, the mainland's p on Gene flow. The cause line and every count are
@@ -226,8 +226,14 @@
         if(tab !== 'mate') out.push(sign(B.x + B.w - 12, B.y + 12, 'Gen ' + t + ' · p ' + F2(run().reps[0].p[Math.min(t, run().c.gens)]), fs, 'is-gen', true));
         if(tab === 'sel'){ out.push(bird()); (Gm.wx || []).forEach(function(w, i){ out.push('<use href="#hd2-b' + i + '-' + bid + '" x="-12" y="-9" width="24" height="18" transform="translate(' + n1(w[0] - 14) + ' ' + n1(w[1]) + ') rotate(-90) scale(1.5)"/>'); }); }
         if(tab === 'flow') out.push(raft(t));
-        if(tab === 'mate') out.push(pairs());
+        if(tab === 'mate'){ out.push(pairs()); if(c.F > 0) out.push(ringSign(fs)); }
         gFront.innerHTML = out.join('');
+      }
+      /* the rings' legend under the size sign: a ring, then "identical by descent" (its right edge also bounds the p knob) */
+      function ringBox(fs){ var B = Gm.beach; return { x: B.x + 12, y: B.y + 12 + fs + 18, w: tw(EX.mateRing, fs, 800) + 40, h: fs + 12 }; }
+      function ringSign(fs){
+        var b = ringBox(fs);
+        return '<g class="hd2-sign is-ring"><rect x="' + n1(b.x) + '" y="' + n1(b.y) + '" width="' + n1(b.w) + '" height="' + b.h + '" rx="' + (b.h / 2) + '"/><circle class="hd2-relring" cx="' + n1(b.x + 15) + '" cy="' + n1(b.y + b.h / 2) + '" r="6.5"/><text x="' + n1(b.x + 27) + '" y="' + n1(b.y + fs + 3) + '" style="font-size:' + fs + 'px">' + esc(EX.mateRing) + '</text></g>';
       }
       function sign(x, y, txt, fs, cls, right){
         var w = tw(txt, fs, 800) + 18, X = right ? x - w : x;
@@ -251,21 +257,21 @@
         out += sign(Mn.x + 6, Mn.y + 12, 'Mainland', Gm.phone ? 11.5 : 12, 'is-main');
         return out;
       }
-      /* mating between relatives: rings round the pairs that are related (F of the pairs) */
+      /* inbreeding: a ring round each beetle whose two copies of the gene are identical by descent (both copied from
+         one ancestor's copy). A share F of the beetles, so they are homozygous: AA with chance p, aa with chance q (the
+         pF and qF in AA = p²(1 − F) + pF and aa = q²(1 − F) + qF). Review 2026-12-22, must fix 5: F is that chance for
+         an individual, not a share of matings, so no pairs are drawn. */
       function pairs(){
-        var c = TS().c, g = groups[gCur], pts = [], out = '';
-        g.querySelectorAll('use').forEach(function(u){ var m = u.transform.baseVal.consolidate().matrix; pts.push([m.e, m.f]); });
-        var nPair = Math.floor(pts.length / 2), nRel = Math.round(nPair * c.F), used = {};
-        for(var i = 0, made = 0; i < pts.length && made < nRel; i++){
-          if(used[i]) continue;
-          var best = -1, bd = 1e9;
-          for(var j = 0; j < pts.length; j++){ if(j === i || used[j]) continue; var d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if(d < bd){ bd = d; best = j; } }
-          if(best < 0) break;
-          used[i] = used[best] = true; made++;
-          var a = pts[i], b = pts[best];
-          out += '<line class="hd2-rel" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/><ellipse class="hd2-relring" cx="' + n1((a[0] + b[0]) / 2) + '" cy="' + n1((a[1] + b[1]) / 2) + '" rx="' + n1(bd / 2 + 11) + '" ry="11" transform="rotate(' + n1(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI) + ' ' + n1((a[0] + b[0]) / 2) + ' ' + n1((a[1] + b[1]) / 2) + ')"/>';
-        }
+        var c = TS().c, g = groups[gCur], byG = [[], [], []], out = '';
+        g.querySelectorAll('use').forEach(function(u){ var k = +((u.getAttribute('href') || '').match(/hd2-b(\d)/) || [0, -1])[1], m = u.transform.baseVal.consolidate().matrix; if(byG[k]) byG[k].push([m.e, m.f]); });
+        var n = byG[0].length + byG[1].length + byG[2].length, ibd = ibdCounts(n, c.F, c.p0, byG);
+        [0, 2].forEach(function(k){ for(var i = 0; i < ibd[k]; i++){ var a = byG[k][i]; out += '<circle class="hd2-relring" cx="' + n1(a[0]) + '" cy="' + n1(a[1]) + '" r="' + n1(13 * Gm.bs + 2) + '"/>'; } });
         return '<g class="hd2-rels">' + out + '</g>';
+      }
+      /* how many of the n beetles drawn are identical by descent: round(nF), split AA : aa as p : q, never more than drawn */
+      function ibdCounts(n, Fv, p, byG){
+        var tot = Math.round(n * Fv), a = Math.min(byG[0].length, Math.round(tot * p)), b = Math.min(byG[2].length, tot - a);
+        return [a, 0, b];
       }
       /* the field notebook: p over the generations, ten islands faint and island 1 bold, to the generation shown */
       /* the notebook is built once per setting (grid, whole lines under a clip); a new generation only moves the
@@ -302,6 +308,12 @@
         bk.dot.setAttribute('cx', n1(cx)); bk.dot.setAttribute('cy', n1(cy));
         var e0 = endMark(r0, tt), lbl = e0 ? (e0.p === 1 ? 'A fixed' : 'A lost') + ' at ' + e0.at : 'p ' + F2(r0.p[tt]);
         var lw = tw(lbl, fs, 800), lx = cx + 8 + lw > px0 + pw ? cx - 8 - lw : cx + 8, ly = clamp(cy + (cy < py0 + 24 ? 18 : -9), py0 + 14, py0 + ph - 6);
+        // clear of island 1's own line (review 2026-12-22: at 390 the bold line ran through "p 0.88"): above the line's
+        // highest point under the label, or below its lowest, whichever fits
+        var k0 = Math.max(0, Math.floor((lx - px0) / pw * GENS) - 1), k1 = Math.min(tt, Math.ceil((lx + lw - px0) / pw * GENS) + 1);
+        if(k1 >= k0){ var hiP = -1, loP = 2; for(var kk = k0; kk <= k1; kk++){ hiP = Math.max(hiP, r0.p[kk]); loP = Math.min(loP, r0.p[kk]); }
+          var above = Y0(hiP) - 7, below = Y0(loP) + fs + 5;
+          if(above - fs >= py0 - 2) ly = above; else if(below <= py0 + ph - 2) ly = below; }
         bk.lab.setAttribute('x', n1(lx)); bk.lab.setAttribute('y', n1(ly)); if(bk.lab.textContent !== lbl) bk.lab.textContent = lbl;
       }
       function linePath(ps, tt, X, Y){ var d = ''; for(var k = 0; k <= tt; k++) d += (k ? 'L' : 'M') + n1(X(k)) + ' ' + n1(Y(ps[k])); return d; }
@@ -360,15 +372,16 @@
             valuetext: function(v){ return 'mainland p ' + F2(v); }, tag: function(v){ return 'p ' + F2(v); }, tagSide: 'right', onInput: function(v){ hideCue(true); S.took = false; setC({ pm: v }); } });
         }
         if(tab === 'mate'){
-          var B2 = Gm.beach, yf = B2.y + B2.h - 50;
-          fH = K.drag(layer, { key: 'apbio-hwd-F', label: 'Share of matings between relatives (F)', min: 0, max: 1, step: 0.05, value: c.F, track: [B2.x + B2.w * 0.3, yf, B2.x + B2.w * 0.86, yf],
-            valuetext: function(v){ return 'F ' + F2(v) + ': ' + Math.round(v * 100) + ' percent of matings between relatives'; }, tag: function(v){ return 'F ' + F2(v); }, tagSide: 'up',
+          // on a phone the knob sits higher, so its tag and the first-visit "Drag" pill clear the genotype key (review 2026-12-22)
+          var B2 = Gm.beach, yf = B2.y + B2.h - (Gm.phone ? 92 : 50);
+          fH = K.drag(layer, { key: 'apbio-hwd-F', label: 'Inbreeding (F): the chance that a beetle\'s two copies are identical by descent', min: 0, max: 1, step: 0.05, value: c.F, track: [B2.x + B2.w * 0.3, yf, B2.x + B2.w * 0.86, yf],
+            valuetext: function(v){ return 'Inbreeding F ' + F2(v) + ': each beetle\'s two copies are identical by descent with chance ' + F2(v); }, tag: function(v){ return 'F ' + F2(v); }, tagSide: 'up',
             onInput: function(v){ hideCue(true); tourDid('main'); setC({ F: v }); } });
         }
         // the starting p, a quiet knob on the notebook's p axis at generation 0 (on Mating: the one p)
         var P0 = Gm.plot;
         pH = K.drag(layer, { label: tab === 'mate' ? 'p, the frequency of A' : 'Starting p, the frequency of A', min: 0.05, max: 0.95, step: 0.05, value: c.p0, quiet: true,
-          track: tab === 'mate' ? [Gm.beach.x + Gm.beach.w * 0.4, Gm.beach.y + 26, Gm.beach.x + Gm.beach.w * 0.86, Gm.beach.y + 26] : [P0.x, P0.y + P0.h * 0.95, P0.x, P0.y + P0.h * 0.05],
+          track: tab === 'mate' ? [Math.max(Gm.beach.x + Gm.beach.w * 0.4, ringBox(Gm.phone ? 12 : 12.5).x + ringBox(Gm.phone ? 12 : 12.5).w + 34), Gm.beach.y + 26, Gm.beach.x + Gm.beach.w * 0.86, Gm.beach.y + 26] : [P0.x, P0.y + P0.h * 0.95, P0.x, P0.y + P0.h * 0.05],
           valuetext: function(v){ return 'p ' + F2(v); }, tag: tab === 'mate' ? function(v){ return 'p ' + F2(v); } : null, tagSide: 'down', onInput: function(v){ hideCue(true); S.took = false; setC({ p0: v }); } });
         pH.el.classList.add('hd2-pknob');
         paintChips();
@@ -445,7 +458,10 @@
             var against = set === 'aa' || set === 'Aa and aa' ? 'a' : set === 'AA' || set === 'AA and Aa' ? 'A' : null;
             parts.push({ t: set + ' survive ' + F2(lo), role: 'sel' }, { t: against ? 'fewer ' + against + ' copies passed on' : 'Aa removed: one allele wins', role: 'chance' });
             var nm = against === 'A' ? 'p' : 'q', q0 = nm === 'q' ? 1 - r0.p[0] : r0.p[0], qt = nm === 'q' ? 1 - p : p;
-            parts.push(tt === 0 ? { t: nm + ' starts ' + F2(q0), role: 'p' } : { t: nm + ' ' + (qt < q0 - 0.005 ? 'falls' : qt > q0 + 0.005 ? 'rises' : 'holds') + ' to ' + F2(qt) + ' by gen ' + tt, role: 'p' });
+            // review 2026-12-22: selection alone never takes the last copies (a rare recessive hides in Aa); once island 1's
+            // line has ended, the last copies went by chance, so say that instead of "falls to 0.00"
+            var e1 = endMark(r0, tt);
+            parts.push(tt === 0 ? { t: nm + ' starts ' + F2(q0), role: 'p' } : e1 ? { t: (e1.p === 1 ? 'a' : 'A') + ' lost by chance at gen ' + e1.at, role: 'p' } : { t: nm + ' ' + (qt < q0 - 0.005 ? 'falls' : qt > q0 + 0.005 ? 'rises' : 'holds') + ' to ' + F2(qt) + ' by gen ' + tt, role: 'p' });
           }
         } else if(tab === 'flow'){
           if(c.m > 0) parts.push({ t: Math.round(c.m * 100) + '% migrants', role: 'mig' }, { t: 'pulled toward ' + F2(c.pm), role: 'chance' });
@@ -453,7 +469,8 @@
           parts.push(tt === 0 ? { t: 'all start at p ' + F2(c.p0), role: 'p' } : { t: lost + ' of ' + REPS + ' islands lost an allele', role: 'p' });
         } else {
           var dz = genCounts(0).share, hw = G.zygotes(c.p0, 0);
-          parts.push({ t: Math.round(c.F * 100) + '% of matings related', role: 'rel' }, { t: 'Aa ' + pct(dz[1]) + ', not ' + pct(hw[1]), role: 'chance' }, { t: 'p stays ' + F2(c.p0), role: 'p' });
+          // review 2026-12-22: "F 0.50 → Aa 25%, not 50% → p stays 0.50"; at F 0 there is nothing to compare ("not 50%" dropped)
+          parts.push({ t: 'F ' + F2(c.F), role: 'rel' }, { t: c.F > 0 ? 'Aa ' + pct(dz[1]) + ', not ' + pct(hw[1]) : 'Aa ' + pct(dz[1]) + ', as Hardy-Weinberg', role: 'chance' }, { t: 'p stays ' + F2(c.p0), role: 'p' });
         }
         if(S.took && tt === GENS && tab !== 'mate'){ cause.take(EX.takeaway[tab]); return; }
         cause.set(parts);
@@ -515,21 +532,22 @@
       var gq = { n: 0, seed: 1 + Math.floor(Math.random() * 99999), cur: null };
       var gStage = document.createElement('div'); gStage.className = 'hd2 hd2-guess';
       var gDock = document.createElement('div'); gDock.className = 'hd2-gdock';
-      var CHOICES = [10, 100, 1000];
+      var CHOICES = [10, 30, 100, 1000];   // 30 added (review 2026-12-22, depth): clear cut by how many islands lost an allele
       function gNew(){
         var R = M.rng(gq.seed + 7919 * gq.n); gq.n++;
-        var N = CHOICES[(gq.n + R.int(0, 2)) % 3], c, s2;
-        /* only clear-cut draws: the spread of the 8 final p values (SD) for N = 100 and N = 1000 overlaps in about 1 to 2
-           percent of draws, so redraw any N = 100 set with SD under 0.15 or N = 1000 set with SD over 0.10 */
-        for(var tries = 0; tries < 50; tries++){
+        var N = CHOICES[(gq.n + R.int(0, 3)) % 4], c, s2;
+        /* only clear-cut draws (each holds in about 90% of runs, 400 seeds each, 2026-12-22): N = 10, at least 7 of 8
+           islands lost an allele by generation 60; N = 30, 2 to 6; N = 100, at most 1 with the final p spread (SD) over
+           0.15; N = 1000, none, with SD under 0.10. Any other draw is redrawn. */
+        for(var tries = 0; tries < 60; tries++){
           c = cfgOf({ p0: 0.5, N: N, gens: 60, reps: 8, seed: R.int(1, 99999) });
           s2 = G.simulate(c);
-          var ps = s2.reps.map(function(r){ return r.p[60]; }), mu = M.mean(ps), sdv = Math.sqrt(M.mean(ps.map(function(x){ return (x - mu) * (x - mu); })));
-          if(N === 10 || (N === 100 && sdv > 0.15) || (N === 1000 && sdv < 0.1)) break;
+          var ps = s2.reps.map(function(r){ return r.p[60]; }), mu = M.mean(ps), sdv = Math.sqrt(M.mean(ps.map(function(x){ return (x - mu) * (x - mu); }))), nl = s2.fates.fixed + s2.fates.lost;
+          if((N === 10 && nl >= 7) || (N === 30 && nl >= 2 && nl <= 6) || (N === 100 && nl <= 1 && sdv > 0.15) || (N === 1000 && nl === 0 && sdv < 0.1)) break;
         }
         gq.cur = { N: N, s: s2, done: false };
         gPaint();
-        if(ctx.studio){ ctx.studio.done(false, 'quiz'); ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread.' }, 'quiz'); }
+        if(ctx.studio){ ctx.studio.done(false, 'quiz'); ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread, then count the islands that lost an allele.' }, 'quiz'); }
       }
       function gPaint(){
         var cu = gq.cur, W = Math.max(300, Math.min(760, (gStage.clientWidth || 640) - 8)), H = Math.round(clamp(W * 0.55, 230, 400)), L = 48, Tp = 18, B = 42, R = 14, pw = W - L - R, ph = H - Tp - B, out = [];
@@ -539,27 +557,36 @@
         for(var k = 0; k <= 60; k += 10) out.push('<line class="hd2-minor" y1="' + Tp + '" y2="' + (Tp + ph) + '" x1="' + n1(X(k)) + '" x2="' + n1(X(k)) + '"/><text class="hd2-tick" x="' + n1(X(k)) + '" y="' + (Tp + ph + 16) + '" text-anchor="middle">' + k + '</text>');
         out.push('<line class="hd2-axis" x1="' + L + '" x2="' + (L + pw) + '" y1="' + (Tp + ph) + '" y2="' + (Tp + ph) + '"/><line class="hd2-axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (Tp + ph) + '"/>');
         cu.s.reps.forEach(function(r){ out.push('<path class="hd2-p is-guess" d="' + r.p.map(function(p, i){ return (i ? 'L' : 'M') + n1(X(i)) + ' ' + n1(Y(p)); }).join('') + '"/>'); });
+        // a dot where each line ends (an allele fixed or lost), nudged inward when two end at the same place, so they can be counted
+        var dots = [];
+        cu.s.reps.forEach(function(r){ if(r.end == null) return; var x = X(r.end), top = r.p[r.end] === 1, y = Y(top ? 1 : 0), k = 0; while(dots.some(function(d){ return Math.abs(d[0] - x) < 8 && Math.abs(d[1] - y) < 8; }) && k < 8){ y += top ? 8 : -8; k++; } dots.push([x, y]); out.push('<circle class="hd2-end is-guess" cx="' + n1(x) + '" cy="' + n1(y) + '" r="4"/>'); });
         out.push('<text class="hd2-axn" x="' + n1(L + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">Generation</text><text class="hd2-axn is-p" transform="translate(14 ' + n1(Tp + ph / 2) + ') rotate(-90)" text-anchor="middle">p, frequency of A</text>');
-        gStage.innerHTML = '<figure class="hd2-gfig"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('p over 60 generations in 8 islands of a hidden size, all starting at 0.50. Final p values: ' + cu.s.reps.map(function(r){ return F2(r.p[60]); }).join(', ') + '.') + '">' + out.join('') + '</svg><figcaption class="bt-small">Eight islands of the same hidden size, each starting at p = 0.50. No selection, migration or mutation: only chance acts.</figcaption></figure>';
+        gStage.innerHTML = '<figure class="hd2-gfig"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('p over 60 generations in 8 islands of a hidden size, all starting at 0.50. Final p values: ' + cu.s.reps.map(function(r){ return F2(r.p[60]); }).join(', ') + '.') + '">' + out.join('') + '</svg><figcaption class="bt-small">Eight islands of the same hidden size, each starting at p = 0.50. No selection, migration or mutation: only chance acts. A dot marks a line that reached 0 or 1.</figcaption></figure>';
         var id = T.nid('hwg');
+        /* a second question on the same run (review 2026-12-22, depth): read the fates off the graph, then explain them by N */
         gDock.innerHTML = '<fieldset class="hd2-ask"><legend>Each island has…</legend>' + CHOICES.map(function(n, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + n + '"><label for="' + id + i + '">' + n + ' adults</label></div>'; }).join('') + '</fieldset>' +
+          '<div class="hd2-lostq"><label for="' + id + 'L">How many of the 8 islands lost an allele (p reached 0 or 1) by generation 60?</label><input type="text" inputmode="numeric" id="' + id + 'L" class="hd2-lostin" autocomplete="off"></div>' +
           '<div class="bt-buttons"><button type="button" class="btn-press sm" data-g="check">Check</button></div><div class="hd2-gfb" role="status" aria-live="polite"></div>';
         gDock.querySelector('[data-g="check"]').addEventListener('click', gCheck);
       }
       function gCheck(){
         var cu = gq.cur, a = gDock.querySelector('input:checked'), fb = gDock.querySelector('.hd2-gfb');
         if(cu.done) return;
+        var li = gDock.querySelector('.hd2-lostin'), lv = li ? String(li.value).trim() : '';
         if(!a){ fb.textContent = 'Pick a size first.'; return; }
+        if(!/^\d+$/.test(lv)){ fb.textContent = 'Type how many islands lost an allele (0 to 8).'; return; }
         cu.done = true;
         gDock.querySelectorAll('input,button').forEach(function(x){ x.disabled = true; });
-        var ok = +a.value === cu.N, f = cu.s.fates, N = cu.N;
-        var why = N === 10 ? 'With only 20 gene copies a generation, chance swings p widely: ' + (f.fixed + f.lost) + ' of 8 islands already lost or fixed an allele.' : N === 100 ? 'With 200 gene copies a generation the lines wander, but most keep both alleles for 60 generations; they spread apart steadily.' : 'With 2,000 gene copies a generation, chance mostly cancels out: the lines stay close to 0.50 and none lose an allele. Drift is weakest in large populations.';
-        T.record(SLUG, [{ id: SLUG + ':guess-n' + N + ':a', correct: ok, topic: data.topic, level: 'analyze', diff: 2, group: 'guess' }]);
-        T.event('apbio-tool-question', { tool: SLUG, correct: ok });
-        fb.innerHTML = '<p><span class="bio-mark ' + (ok ? 'ok">Right' : 'no">Not quite') + '</span> N = ' + N + '.</p>';
+        var ok = +a.value === cu.N, f = cu.s.fates, N = cu.N, nl = f.fixed + f.lost, okL = +lv === nl;
+        var why = N === 10 ? 'With only 20 gene copies a generation, chance swings p widely: ' + (f.fixed + f.lost) + ' of 8 islands already lost or fixed an allele.' : N === 30 ? 'With 60 gene copies a generation the lines spread fast: some islands (' + (f.fixed + f.lost) + ' of 8 here) lost an allele within 60 generations, but not all.' : N === 100 ? 'With 200 gene copies a generation the lines wander, but most keep both alleles for 60 generations; they spread apart steadily.' : 'With 2,000 gene copies a generation, chance mostly cancels out: the lines stay close to 0.50 and none lose an allele. Drift is weakest in large populations.';
+        T.record(SLUG, [{ id: SLUG + ':guess-n' + N + ':a', correct: ok, topic: data.topic, level: 'analyze', diff: 2, group: 'guess' }, { id: SLUG + ':guess-lost:a', correct: okL, topic: data.topic, level: 'apply', diff: 1, group: 'guess' }]);
+        T.event('apbio-tool-question', { tool: SLUG, correct: ok && okL });
+        var lostWhy = (okL ? 'Right: ' : 'Count the dots: ') + nl + ' of 8 islands lost an allele by generation 60.';
+        fb.innerHTML = '<p><span class="bio-mark ' + (ok ? 'ok">Right' : 'no">Not quite') + '</span> N = ' + N + '.</p><p><span class="bio-mark ' + (okL ? 'ok">Right' : 'no">Not quite') + '</span> ' + esc(lostWhy) + '</p>';
         if(ctx.studio){
+          var both = ok && okL;
           ctx.studio.task(null, 'quiz');
-          ctx.studio.done({ kicker: ok ? 'Right' : 'Not quite', tone: ok ? 'good' : 'bad', title: esc('Each island had ' + N + ' adults.'), text: esc(why) + (window.LevlReport ? ' ' + T.report(SLUG + ':guess-n' + N) : ''),
+          ctx.studio.done({ kicker: both ? 'Right' : ok || okL ? 'One of two' : 'Not quite', tone: both ? 'good' : 'bad', title: esc('Each island had ' + N + ' adults; ' + nl + ' of 8 lost an allele.'), text: esc(why) + (window.LevlReport ? ' ' + T.report(SLUG + ':guess-n' + N) : ''),
             next: { label: 'Next population', onClick: function(){ gNew(); } }, links: [] }, 'quiz');
         }
       }
@@ -606,12 +633,12 @@
       function shown(mode, part){
         S.mode = mode;
         if(mode !== 'explore'){ hideCue(false); player.stop(); if(tour.active()) tour.stop(); }
-        if(mode === 'quiz' && part === 'guess') setTimeout(function(){ if(!gq.cur) gNew(); else { gPaint(); if(!gq.cur.done && ctx.studio) ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread.' }, 'quiz'); } }, 30);
+        if(mode === 'quiz' && part === 'guess') setTimeout(function(){ if(!gq.cur) gNew(); else { gPaint(); if(!gq.cur.done && ctx.studio) ctx.studio.task({ kicker: 'Population ' + gq.n, title: 'How many adults does each island have?', todo: 'Eight islands, all starting at p = 0.50, only chance acting. Read how far the lines spread, then count the islands that lost an allele.' }, 'quiz'); } }, 30);
         if(mode !== 'explore') return;
         setTimeout(function(){ drawStatic(); if(!tour.active()) cue.show(); }, 30);
       }
       ctx.kit2 = { stage: stage, ref: ref, questionsLabel: 'Questions', practiceLabel: 'Predict the population',
-        parts: [{ value: 'practice', label: 'Predict the population', practice: true }, { value: 'guess', label: 'Guess N', dock: gDock, stage: gStage, task: { kicker: 'Guess N', title: 'How many adults does each island have?', todo: 'Read how far the lines spread.' } }],
+        parts: [{ value: 'practice', label: 'Predict the population', practice: true }, { value: 'guess', label: 'Guess N', dock: gDock, stage: gStage, task: { kicker: 'Guess N', title: 'How many adults does each island have?', todo: 'Read how far the lines spread, then count the islands that lost an allele.' } }],
         onShow: function(m, p){ shown(m, p); } };
       refHtml();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
