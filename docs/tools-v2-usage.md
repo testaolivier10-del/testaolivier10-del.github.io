@@ -139,3 +139,4 @@ Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop l
 
 | Date | Agent (task) | Tokens | Batch 7 total |
 |---|---|---|---|
+| 2026-12-22 | AP Physics lean builder group 2 (fluids tank, collision lab, oscillator lab) | 670,557 | 670,557 |
