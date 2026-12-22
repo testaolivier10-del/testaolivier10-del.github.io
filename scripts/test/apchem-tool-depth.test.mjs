@@ -88,3 +88,53 @@ test('particle diagrams: a salt dissolves into its ions in the formula ratio, ne
     assert.doesNotMatch(key, /formula units|neutral/);
   }
 });
+
+/* Equilibrium and kinetics, and ICE tables (lean group 2, docs/tools-v2-chem-equilibrium-kinetics-brief.md and
+   docs/tools-v2-chem-ice-tables-brief.md): each kind's pool over 400 seeds, counted as distinct problems (the text and
+   the figure's numbers) and distinct final answers (every numeric key at three figures, with the keys of the choice
+   steps); then a test as a student meets it (ten problems in a row, skipping one seen in the last 30, as the drill's
+   no-repeat block does) keeps varied answers. */
+function kindPool(gen, contexts, kind, seeds) {
+  const probs = new Set(), finals = new Set(), list = [];
+  const pick = contexts.filter(c => (c.types || ['shift']).includes(kind));
+  for (let s = 1; s <= seeds; s++) {
+    const r = M.rng(s * 7919 + 3), c = r.pick(pick), p = gen(r, c, kind);
+    const fin = p.steps.filter(x => x.cell).map(x => M.fmt(x.cell.answer, 3)).join(',') + '|' + p.steps.filter(x => x.kind === 'choice').map(x => x.options[x.correct]).join('/');
+    const id = p.text.replace(/<[^>]+>/g, '') + JSON.stringify(p.fig || '');
+    probs.add(id); finals.add(fin); list.push({ id, fin });
+  }
+  return { probs: probs.size, finals: finals.size, list };
+}
+function aTest(list, minFinals) {
+  const recent = [], tests = [];
+  let cur = [];
+  for (const x of list) { if (recent.includes(x.id)) continue; recent.push(x.id); if (recent.length > 30) recent.shift(); cur.push(x); if (cur.length === 10) { tests.push(cur); cur = []; } }
+  assert.ok(tests.length >= 30, 'enough tests');
+  for (const t of tests) assert.ok(new Set(t.map(x => x.fin)).size >= minFinals, `a test of ten has ${new Set(t.map(x => x.fin)).size} different answers (floor ${minFinals})`);
+}
+test('equilibrium and kinetics: every kind has hundreds of problems and answers', () => {
+  const d = data('equilibrium-kinetics'), RX = Object.fromEntries(d.reactions.map(r => [r.id, r]));
+  const gen = (r, c) => M.eqk.generate(r, c, RX[c.reaction]);
+  const floor = { shift: [380, 200, 7], energy: [380, 380, 9], collide: [250, 250, 9] };
+  for (const [k, [fp, ff, ft]] of Object.entries(floor)) {
+    const p = kindPool(gen, d.contexts, k, 400);
+    assert.ok(p.probs >= fp, `${k}: ${p.probs} distinct problems (floor ${fp})`);
+    assert.ok(p.finals >= ff, `${k}: ${p.finals} distinct final answers (floor ${ff})`);
+    aTest(p.list, ft);
+  }
+  // every reaction and every stress of Predict the shift turns up
+  const seen = new Set();
+  for (let s = 1; s <= 3000; s++) { const r = M.rng(s), c = r.pick(d.contexts.filter(x => x.types[0] === 'shift')), p = gen(r, c); seen.add(c.id + ':' + p.stress); }
+  for (const c of d.contexts.filter(x => x.types[0] === 'shift')) for (const st of c.stresses) assert.ok(seen.has(c.id + ':' + st), `${c.id} ${st}`);
+});
+test('ICE tables: every kind has hundreds of problems and answers', () => {
+  const d = data('ice-table-drills');
+  const gen = (r, c, k) => M.ice.generate(r, c, k);
+  const floor = { findK: [380, 320, 9], smallx: [380, 350, 9], square: [350, 280, 9] };
+  for (const [k, [fp, ff, ft]] of Object.entries(floor)) {
+    const p = kindPool(gen, d.contexts, k, 400);
+    assert.ok(p.probs >= fp, `${k}: ${p.probs} distinct problems (floor ${fp})`);
+    assert.ok(p.finals >= ff, `${k}: ${p.finals} distinct final answers (floor ${ff})`);
+    aTest(p.list, ft);
+  }
+});

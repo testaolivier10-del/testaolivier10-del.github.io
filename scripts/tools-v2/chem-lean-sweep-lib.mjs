@@ -12,6 +12,7 @@
        parts and the cause line are on screen, and the card does not scroll inside;
      - on a first visit the cue is whole, inside the stage, and covers no text;
      - Test yourself (#quiz) shows the drill and not the Explore stage.
+   T.premium: unlock a Premium page for the run (routes assets/premium.js; nothing committed).
    Options: widths as the first argument (default all ten), --shots dir, --height H, --perf (frame times of the tool's
    perf action, CPU x4). Run one width per process. Exit code 1 on any failure. */
 import { createRequire } from 'node:module';
@@ -48,6 +49,8 @@ export async function run(T) {
     page.on('console', m => { if (m.type() === 'error' && !IGNORE.test(m.text())) errs.push(m.text()); });
     page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    // T.premium: a Premium tool is unlocked for the run only, by routing assets/premium.js (never committed)
+    if (T.premium) await page.route('**/assets/premium.js', async r => { const res = await r.fetch(); const body = (await res.text()).replace('function has(course) {', 'function has(course) { return true;'); await r.fulfill({ response: res, body }); });
     await page.addInitScript(([cue, theme, keys]) => { try { localStorage.setItem('nremt_theme', theme); if (!cue) keys.forEach(k => { localStorage.setItem('tk2c:' + k, '1'); localStorage.setItem('tk2h:' + k, '1'); }); } catch (e) {} }, [!!o.cue, o.theme || 'light', T.cueKeys]);
     await page.goto(BASE + T.page + (o.hash || ''), { waitUntil: 'load' });
     await page.addScriptTag({ content: T.agreeSrc });

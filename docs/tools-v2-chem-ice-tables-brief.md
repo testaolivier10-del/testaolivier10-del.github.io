@@ -202,3 +202,33 @@ AP Chem tests (99 pass), content check, build `--check`, `check-site`.
 - On a phone the molecules are smallish so that they never touch: at 390 an I atom is about 17 px across and an H atom
   about 9 px, N and O about 11 px.
 - Khan Academy's exercises were not opened (the search did not return them).
+
+## Lean group 2 depth pass (2026-12-21, branch `claude/tools-v2-chem-lean2`)
+Built with Equilibrium and kinetics (`docs/tools-v2-chem-equilibrium-kinetics-brief.md`) against the newer bar (the
+builder brief's Range, Depth and new user test). The tool already stood on the kit with its review passed, so this pass
+measures and records; it changes neither Explore nor the drill.
+- **Range:** Explore keeps two well chosen reactions (Δn = 0 with a colour that fades; Δn = 1 with a colour that grows),
+  enough for "how far"; practice is what must not run out.
+- **Depth, per kind** (`scripts/test/apchem-tool-depth.test.mjs`, 400 seeds each, problems counted by text, answers by
+  every numeric key at three figures): Find K (six reactions; moles or concentrations, a product sometimes present at the
+  start) 400 problems, at least 320 distinct answer sets; Small K and the 5% check (three reactions, the check passing or
+  failing) 400 and 350; Perfect square (HI at its measured K and the water-gas shift) 400 and 280. A test of ten in a row,
+  skipping any seen in the last 30 as the drill's no-repeat block does, has at least 9 different answer sets in every kind.
+  The pools are continuous (three-figure starting amounts), so each kind holds thousands of problems.
+- **One convention:** Explore and the drill both write C as −x / +2x from the coefficients, E as I + C, K without units,
+  and the 5% check as the change over the initial amount of the reactant with the largest percent; Explore's "?" states
+  the same rule.
+- **Open for a person:** `docs/apchem-needs-author.md` ice-drill-n2o4-small-k (the drill's N₂O₄ small K range needs a
+  temperature at which N₂O₄ is not a gas). Problem codes, record ids and `#quiz` unchanged.
+- **Checks:** with the group's list in the Equilibrium and kinetics brief ("Lean group 2 checks"); the ICE sweep
+  (`scripts/tools-v2/chem-ice-tables-sweep.mjs`) rerun at the ten widths, light and dark.
+
+## Review fixes (2026-12-22)
+- **Must fix 3** (`docs/tools-v2-reviews/chem-lean2-review-2026-12-22.md`): the drill's `dinitrogen-tetroxide` small K
+  range was physically wrong (it needed N₂O₄ below its freezing point). `Ksmall` is now [−2.85, −2.45] (K<sub>c</sub>
+  0.0014 to 0.0035, the Equilibrium and kinetics model's 280 to about 290 K); `Kfail` [−2.6, −1.9] unchanged. Ids, kinds,
+  problem codes and `#quiz` kept. The ICE depth test reran with the same floors (pass); test in
+  `scripts/test/apchem-tool-review-fixes-lean2.test.mjs`. needs-author ice-drill-n2o4-small-k closed; the general N₂O₄
+  concentration note stays open there.
+- **Checks:** with the Equilibrium and kinetics brief's "Review fixes (2026-12-22)"; ICE sweep at 390 and 1440, light
+  and dark.

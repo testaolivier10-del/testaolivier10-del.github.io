@@ -131,3 +131,6 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | 2026-12-22 | AP Chem lean builder group 2 (equilibrium and kinetics; ICE tables depth pass) | 602,569 | 3,791,898 |
 | 2026-12-22 | AP Chem group 2 review | 323,140 | 4,115,038 |
 | 2026-12-22 | AP Chem group 2 fix round (resumed after a restart) | 345,457 | 4,460,495 |
+| 2026-12-22 | AP Chem group 2 content recheck | 218,591 | 4,679,086 |
+
+Batch 6 ended 2026-12-22 at 4,679,086 counted (another group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics (plus the ICE tables depth pass and N2O4 fix). Live since release 5: no-repeat guard in every course drill, Chem radii. Done: 82 of 145 (76 live, 6 integrated on claude/tools-v2-all waiting for the owner's OK).
