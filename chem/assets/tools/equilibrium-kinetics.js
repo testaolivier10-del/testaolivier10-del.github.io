@@ -199,7 +199,8 @@
       function bounds(s){ var lo = -Infinity, hi = Infinity; s.rx.species.forEach(function(x, i){ if(x.nu < 0) hi = Math.min(hi, Math.floor(s.B[i] / -x.nu)); else lo = Math.max(lo, -Math.floor(s.B[i] / x.nu)); }); return [lo, hi]; }
       function drawnTarget(s){ var bd = bounds(s), k = clamp(Math.round(s.X), bd[0], bd[1]); return s.B.map(function(b, i){ return b + s.rx.species[i].nu * k; }); }
       function Kof(s){ return E.Kc(s.rx, s.T); }
-      function exactXe(s){ return M.solveExtent(s.rx.species, concOf(s.B, s.V, s.rx), Kof(s)) * s.V / s.rx.per; }
+      var xeKey = '', xeVal = 0;
+      function exactXe(s){ var k = s.rx.id + s.B.join(',') + '|' + s.V + '|' + s.T; if(k !== xeKey){ xeKey = k; xeVal = M.solveExtent(s.rx.species, concOf(s.B, s.V, s.rx), Kof(s)) * s.V / s.rx.per; } return xeVal; }
       function nearestStep(s){ var xe = exactXe(s), bd = bounds(s), a = clamp(Math.floor(xe), bd[0], bd[1]), b = clamp(Math.ceil(xe), bd[0], bd[1]); var q = function(k){ return Math.abs(Math.log(Qcounts(s, s.B.map(function(x, i){ return x + s.rx.species[i].nu * k; }), s.V) / Kof(s))); }; return q(a) <= q(b) ? a : b; }
       function Qcounts(s, n, V){ var sp = s.rx.species, c = concOf(n, V, s.rx); if(sp.some(function(x, i){ return x.nu < 0 && c[i] <= 0; })) return Infinity; if(sp.some(function(x, i){ return x.nu > 0 && c[i] <= 0; })) return 0; return E.Q(s.rx, c); }
       function advance(s, dt){
@@ -318,7 +319,7 @@
       function paintCanvas(tn){
         var dpr = Math.min(2, window.devicePixelRatio || 1);
         c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        c2d.clearRect(0, 0, G.W, G.H);
+        c2d.clearRect(G.vx0 - 40, 0, G.vw + 80, G.H);
         var b = box();
         c2d.save(); c2d.beginPath(); c2d.rect(G.vx0 + 2, b.y0 - 6, G.vw - 4, G.vy1 - b.y0 + 6); c2d.clip();
         P.forEach(function(m){
@@ -453,16 +454,19 @@
           h.push('<clipPath id="ek2c-tail"><rect x="' + g.e1x0 + '" y="' + (g.gy0 - 2) + '" width="' + (g.e1x1 - g.e1x0) + '" height="' + (g.gy1 - g.gy0 + 3) + '"/></clipPath><path class="ek2-mb" d=""/><g clip-path="url(#ek2c-tail)"><path class="ek2-tailfill" d=""/><path class="ek2-tail" d=""/></g><path class="ek2-ea is-0" d=""/><path class="ek2-ea is-c" d=""/>');
           h.push('<text class="ek2-eal is-0" font-size="' + g.f.tag + '"></text><text class="ek2-eal is-c" font-size="' + g.f.tag + '"></text><text class="ek2-mag" font-size="' + g.f.tag + '"></text><text class="ek2-tnow" font-size="' + g.f.tag + '"></text>');
         }
-        L.graph.innerHTML = h.join('');
+        L.graph.innerHTML = h.join(''); graphKey = '';
       }
       var E0 = [0, 24], E1 = [57, 75];
       function exA(v){ return lerp(G.e0x0 + 4, G.e0x1 - 6, (v - E0[0]) / (E0[1] - E0[0])); }
       function exB(v){ return lerp(G.e1x0 + 6, G.e1x1 - 4, (v - E1[0]) / (E1[1] - E1[0])); }
       function niceMax(v){ var e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
       var yMax = 0;
+      var graphKey = '';
       function paintGraph(){
         var g = G, s = cur();
         if(S.tab === 'shift'){
+          var gk = s.hist.length + '|' + (s.hist.length ? s.hist[s.hist.length - 1].join(',') : '') + '|' + s.marks.length + '|' + g.W;
+          if(gk === graphKey) return; graphKey = gk;
           var hs = s.hist, win = 30, tEnd = Math.max(win, s.t), t0 = tEnd - win, ks = keysOf(s.rx);
           var mx = 0; hs.forEach(function(r){ for(var i = 1; i < r.length; i++) mx = Math.max(mx, r[i]); });
           var want = niceMax(Math.max(0.05, mx * 1.15));
@@ -491,6 +495,7 @@
       function paintEnergy(){
         var g = G, s = cur(), Tn = s.T, rx = s.rx, Ea = rx.Ea, Eac = rx.Ea - rx.catDrop, catOn = s.catA > 0.5;
         if(!s.lens) s.lens = lensFor(s);
+        var ek = Tn + '|' + s.catA + '|' + s.lens + '|' + g.W; if(ek === graphKey) return; graphKey = ek;
         var yTop = 0.26, Y = function(v){ return g.gy1 - clamp(v / yTop, 0, 1) * (g.gy1 - g.gy0); }, Yt = function(v){ return g.gy1 - Math.min(v / yTop, 1.2) * (g.gy1 - g.gy0); };
         var p = [], tp = [], tf = [];
         for(var e = E0[0]; e <= E0[1] + 1e-9; e += 0.25) p.push((e === E0[0] ? 'M' : 'L') + f1(exA(e)) + ' ' + f1(Y(E.mb(Math.max(e, 1e-4), Tn))));
@@ -502,7 +507,7 @@
         q('.ek2-tail').setAttribute('d', tp.join(''));
         q('.ek2-tailfill').setAttribute('d', 'M' + f1(exB(EaNow)) + ' ' + g.gy1 + 'L' + fillPts.join('L') + 'L' + f1(exB(E1[1])) + ' ' + g.gy1 + 'Z');
         var ea0 = q('.ek2-ea.is-0'), eac = q('.ek2-ea.is-c'), l0 = q('.ek2-eal.is-0'), lc = q('.ek2-eal.is-c');
-        ea0.setAttribute('d', 'M' + f1(exB(Ea)) + ' ' + (g.gy0 + 6) + 'V' + g.gy1); ea0.classList.toggle('is-off', catOn);
+        ea0.setAttribute('d', 'M' + f1(exB(Ea)) + ' ' + (g.gy0 + 6) + 'V' + g.gy1); ea0.classList.toggle('is-off', catOn); l0.classList.toggle('is-off', catOn);
         var fs = g.f.tag;
         l0.setAttribute('x', f1(exB(Ea) + 5)); l0.setAttribute('y', f1(g.gy0 + fs)); l0.innerHTML = 'E<tspan class="ek2-sub" dy="0.28em">a</tspan><tspan dy="-0.28em"> ' + Ea + '</tspan>';
         eac.setAttribute('d', s.catA > 0 ? 'M' + f1(exB(EaNow)) + ' ' + (g.gy0 + 6 + fs * 1.6) + 'V' + g.gy1 : ''); eac.style.opacity = s.catA;
@@ -515,37 +520,39 @@
       /* ---------------------------------------------------- the live picture */
       var shown = { Q: null, K: null, d: null };
       var needleA = null, needleTo = 0;
+      function sa(el, k, v){ v = String(v); var c = el.__a || (el.__a = {}); if(c[k] !== v){ c[k] = v; el.setAttribute(k, v); } }
+      function ss(el, k, v){ v = String(v); var c = el.__s || (el.__s = {}); if(c[k] !== v){ c[k] = v; el.style[k] = v; } }
       function paintLive(){
         var g = G, s = cur(), rx = s.rx, py = pistonY(s.Vd), d = countsDrawn();
         // piston and rod
         var hy = py - (g.wide ? 54 : 46);
-        L.pplate.setAttribute('y', f1(py - 10)); L.rod.setAttribute('y', f1(hy)); L.rod.setAttribute('height', f1(py - 10 - hy)); L.phandle.setAttribute('y', f1(hy - 4));
+        sa(L.pplate, 'y', f1(py - 10)); sa(L.rod, 'y', f1(hy)); sa(L.rod, 'height', f1(py - 10 - hy)); sa(L.phandle, 'y', f1(hy - 4));
         // gas tint from the drawn molecules of the colored gas and the drawn volume
         var cv0 = COLORV[rx.id], cc = d[cv0.i] * rx.per / s.Vd;
-        L.gas.setAttribute('y', f1(py)); L.gas.setAttribute('height', f1(g.vy1 + 4 - py)); L.gas.setAttribute('class', 'ek2-gas ' + cv0.cls); L.gas.style.fillOpacity = clamp(cc / cv0.per * 0.5, 0, 0.6).toFixed(3);
+        sa(L.gas, 'y', f1(py)); sa(L.gas, 'height', f1(g.vy1 + 4 - py)); sa(L.gas, 'class', 'ek2-gas ' + cv0.cls); ss(L.gas, 'fillOpacity', clamp(cc / cv0.per * 0.5, 0, 0.6).toFixed(3));
         // thermometer, heater glow, ice and steam (or the furnace's coils)
         var ty = tY(s.T, rx), u = (s.T - rx.T[0]) / (rx.T[1] - rx.T[0]);
-        L.tcol.setAttribute('y', f1(ty)); L.tcol.setAttribute('height', f1(g.tBot - ty));
-        L.glow.style.opacity = clamp((u - 0.25) * 1.4, 0, 1).toFixed(2);
-        if(L.coil){ L.coil.style.opacity = clamp(0.25 + u, 0, 1).toFixed(2); if(L.furnin) L.furnin.style.fillOpacity = (0.25 + 0.55 * u).toFixed(2); }
+        sa(L.tcol, 'y', f1(ty)); sa(L.tcol, 'height', f1(g.tBot - ty));
+        ss(L.glow, 'opacity', clamp((u - 0.25) * 1.4, 0, 1).toFixed(2));
+        if(L.coil){ ss(L.coil, 'opacity', clamp(0.25 + u, 0, 1).toFixed(2)); if(L.furnin) ss(L.furnin, 'fillOpacity', (0.25 + 0.55 * u).toFixed(2)); }
         if(L.ice){ var ni = s.T <= 288 ? 3 : s.T <= 296 ? 1 : 0; if(L.ice.childNodes.length !== ni){ var ih = []; for(var i = 0; i < ni; i++){ var x = g.bathX0 + 20 + i * 22 + (i % 2) * 6; if(x > g.vx0 - 18 && x < g.vx1 + 4) x = g.vx1 + 8 + i * 14; ih.push('<rect class="ek2-cube" x="' + x + '" y="' + (g.bathY0 + 10 + (i % 2) * 4) + '" width="14" height="12" rx="3" transform="rotate(' + (i * 17 - 10) + ' ' + (x + 7) + ' ' + (g.bathY0 + 16) + ')"/>'); } L.ice.innerHTML = ih.join(''); } }
         if(L.steam){ var on = s.T >= 352; if(!!L.steam.childNodes.length !== on) L.steam.innerHTML = on ? '<path class="ek2-wisp" d="M' + (g.bathX0 + 30) + ' ' + (g.bathY0 + 4) + 'c-6 -10 6 -14 0 -26M' + (g.bathX1 - 26) + ' ' + (g.bathY0 + 4) + 'c6 -10 -6 -16 0 -28"/>' : ''; }
         // the catalyst gauze slides in (Rate tab)
         if(S.tab === 'rate' && L.gauze){
           var gw = g.vw * 0.46, gh = Math.min(42, (g.vy1 - py) * 0.3), gx = g.vx - gw / 2, gyIn = py + 18, gyOut = g.vTop - gh - 30, gy = lerp(gyOut, gyIn, ease(s.catA));
-          L.gauze.querySelector('.ek2-gwire').setAttribute('d', 'M' + f1(g.vx + gw / 2 - 6) + ' ' + f1(gy) + 'V' + f1(Math.min(gy, g.vTop) - 26) + 'H' + f1(g.vx1 + 26));
-          var mesh = L.gauze.querySelector('.ek2-gmesh'); mesh.setAttribute('x', f1(gx)); mesh.setAttribute('y', f1(gy)); mesh.setAttribute('width', f1(gw)); mesh.setAttribute('height', f1(gh));
+          sa(L.gauze.querySelector('.ek2-gwire'), 'd', 'M' + f1(g.vx + gw / 2 - 6) + ' ' + f1(gy) + 'V' + f1(Math.min(gy, g.vTop) - 26) + 'H' + f1(g.vx1 + 26));
+          var mesh = L.gauze.querySelector('.ek2-gmesh'); sa(mesh, 'x', f1(gx)); sa(mesh, 'y', f1(gy)); sa(mesh, 'width', f1(gw)); sa(mesh, 'height', f1(gh));
           var hp = []; for(var hx = 6; hx < gw; hx += 6) hp.push('M' + f1(gx + hx) + ' ' + f1(gy + 1) + 'v' + f1(gh - 2)); for(var hy2 = 6; hy2 < gh; hy2 += 6) hp.push('M' + f1(gx + 1) + ' ' + f1(gy + hy2) + 'h' + f1(gw - 2));
-          L.gauze.querySelector('.ek2-ghatch').setAttribute('d', hp.join(''));
-          L.gauze.style.display = s.catA > 0.001 || s.cat ? '' : 'none';
-        } else if(L.gauze) L.gauze.style.display = 'none';
+          sa(L.gauze.querySelector('.ek2-ghatch'), 'd', hp.join(''));
+          ss(L.gauze, 'display', s.catA > 0.001 || s.cat ? '' : 'none');
+        } else if(L.gauze) ss(L.gauze, 'display', 'none');
         // the dial: K's notch from the thermometer, Q's needle from the drawn molecules and the drawn volume
         if(S.tab === 'shift'){
           var Kn = Kof(s), Qn = Qcounts(s, d, s.Vd), ak = angOf(Kn), p1 = polar(ak, g.gr + 1), p2 = polar(ak, g.gr - 12), pl = polar(ak, g.gr + 5 + g.f.dial * 0.9);
-          L.knotch.setAttribute('d', 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + 'L' + f1(p2[0]) + ' ' + f1(p2[1]));
-          L.klab.setAttribute('x', f1(pl[0])); L.klab.setAttribute('y', f1(pl[1] + g.f.dial * 0.36));
+          sa(L.knotch, 'd', 'M' + f1(p1[0]) + ' ' + f1(p1[1]) + 'L' + f1(p2[0]) + ' ' + f1(p2[1]));
+          sa(L.klab, 'x', f1(pl[0])); sa(L.klab, 'y', f1(pl[1] + g.f.dial * 0.36));
           needleTo = angOf(Qn); if(needleA == null || K.reduced()) needleA = needleTo; else needleA = lerp(needleA, needleTo, 0.25);
-          L.needle.setAttribute('transform', 'translate(' + g.gx + ' ' + g.gy + ') rotate(' + f1(needleA * 180 / Math.PI) + ')');
+          sa(L.needle, 'transform', 'translate(' + g.gx + ' ' + g.gy + ') rotate(' + f1(needleA * 180 / Math.PI) + ')');
           shown.Q = Qn; shown.K = Kn;
         }
         shown.d = d;
@@ -578,7 +585,7 @@
           else parts = settledCut([{ t: Math.round(s.T) + ' K', role: 't' }, kp, cmp(), go()]);
         } else if(ch.type === 'V'){
           var dn = E.dn(rx), sq = s.V < ch.from;
-          if(dn === 0) parts = [{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: '2 molecules each side', role: 'q' }, { t: 'Q stays at K', role: 'eq' }, { t: 'no shift', role: 'eq' }];
+          if(dn === 0) parts = [{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: '2 molecules each side', role: 'q' }, { t: 'Q unchanged', role: 'eq' }, { t: 'no shift', role: 'eq' }];
           else parts = settledCut([{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: 'Q ' + (sq ? 'up' : 'down'), role: 'q' }, cmp(), go()]);
         } else {
           parts = settledCut([{ t: (ch.n > 0 ? '+' : '−') + Math.abs(ch.n) + ' ' + plainName(ch.k), role: 't' }, { t: 'Q ' + (ch.qUp ? 'up' : 'down'), role: 'q' }, cmp(), go()]);

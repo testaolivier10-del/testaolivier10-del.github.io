@@ -31,7 +31,7 @@ const agreeSrc = `window.__agree = function(){
         if ((sym === '≈ K' || sym === ', K') && near.k !== near.ne) out.push('says at equilibrium off the nearest step: ' + ct);
         if (sym === '≈ K' && Math.abs(Qd / Kd - 1) > 0.06) out.push('≈ for a Q more than 6% off K: ' + ct);
         n += 2; }
-      if (/at equilibrium/.test(ct) && !/Q stays/.test(ct)) { const near = X.near(); if (near.k !== near.ne) out.push('"at equilibrium" off the nearest step'); }
+      if (/at equilibrium/.test(ct) && !/Q unchanged/.test(ct)) { const near = X.near(); if (near.k !== near.ne) out.push('"at equilibrium" off the nearest step'); }
       if (/forward/.test(ct) && !(Qd < Kd)) out.push('forward but Q ≥ K'); if (/back:/.test(ct) && !(Qd > Kd)) out.push('back but Q ≤ K'); n += 2;
     }
     const d = X.drawn(), rx = X.rx(), ends = [...document.querySelectorAll('.ek2-end')].map(e => e.textContent);

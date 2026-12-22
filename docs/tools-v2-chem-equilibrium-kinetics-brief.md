@@ -44,7 +44,7 @@ readout, an energy histogram that fills as it is heated, a Q dial in the family 
   and end labels are the drawn concentrations every 0.1 s; each change leaves a faint mark.
 - **Cause line (Shift):** "365 K → endothermic: K up → Q 0.0501 < K 0.335 → forward: more NO₂", then "Q 0.291, K 0.335
   → nearest whole molecule" (≈ only within 6%); "squeezed to 0.50 L → Q up → Q 0.100 > K 0.0501 → back: more N₂O₄";
-  HI squeezed: "2 molecules each side → Q stays at K → no shift"; HI heated: "K 54.7 → 46.3 → shift under 1 molecule".
+  HI squeezed: "2 molecules each side → Q unchanged → no shift"; HI heated: "K 54.7 → 46.3 → shift under 1 molecule".
   Phones drop the last pill once settled (two rows at 360 px). Takeaway when settled: "Only temperature changes K;
   adding gas or squeezing changes Q, and the mixture reacts until Q = K."
 - **Cause line (Rate):** "330 K → past Eₐ: 2.9 × 10⁻¹⁰ → these can react"; dragged: "hotter: 360 K → past Eₐ ×6.9 →
