@@ -46,16 +46,17 @@ export function check(data, map) {
         break;
       }
       case 'buoyant': {
-        const side = Number((p.text.match(/A (\d+) cm cube/) || [])[1]) / 100;
-        bad(!close(ans('V'), side ** 3, 1e-9), 'displaced volume is not side³');
-        bad(!close(ans('Fb'), v.rhoF * side ** 3 * g, 1e-9), 'F_b is not ρ_fluid·V·g');
+        const cm = p.text.match(/An? (\d+) cm cube/), bx = p.text.match(/(\d+) cm × (\d+) cm × (\d+) cm/);
+        const V = cm ? (Number(cm[1]) / 100) ** 3 : bx ? bx.slice(1).reduce((a, b) => a * Number(b), 1) * 1e-6 : NaN;
+        bad(!close(ans('V'), V, 1e-9), 'displaced volume is not the block\'s volume');
+        bad(!close(ans('Fb'), v.rhoF * V * g, 1e-9), 'F_b is not ρ_fluid·V·g');
         bad(!(v.rhoO > v.rhoF) || step('cmp').correct !== 0, 'a sunk cube must have F_b < F_g');
         break;
       }
       case 'float': {
         bad(!(v.rhoO < v.rhoF), 'a floating object must be less dense than the fluid');
         bad(!close(ans('frac'), v.rhoO / v.rhoF, 1e-9), 'fraction is not ρ_obj / ρ_fluid');
-        const side = Number((p.text.match(/A (\d+) cm cube/) || [])[1]);
+        const side = Number((p.text.match(/An? (\d+) cm cube/) || [])[1]);
         bad(!close(ans('depth'), side * v.rhoO / v.rhoF, 1e-9), 'depth is not fraction × side');
         bad(step('why').correct !== 0, 'floating at rest means F_b = F_g');
         break;
@@ -96,6 +97,8 @@ export function check(data, map) {
         bad(!(h > 0), 'the hole must be under the surface');
         bad(!close(ans('h'), h, 1e-9), 'depth of the hole disagrees');
         bad(!close(ans('v'), Math.sqrt(2 * g * h), 1e-9), 'v is not √(2gh)');
+        bad(!close(ans('range'), Math.sqrt(2 * g * h) * Math.sqrt(2 * v.yHole / g), 1e-9), 'the landing distance is not v√(2y/g)');
+        bad(!(v.yHole > 0), 'the hole must be above the floor');
         break;
       }
       default: errs.push(`${w}: unknown type ${p.type}`);

@@ -104,3 +104,60 @@ test('fluids-tank: the validator catches planted mistakes', () => {
     assert.ok(check(data, map).some(e => /F_b is not/.test(e)));
   } finally { FT.generate = orig; }
 });
+
+/* Depth (tools v2, 2026-12-22): every kind of problem has its own deep pool. Over 3000 seeds, at least 300 different
+   problems and, where the last step is a number, at least 100 different final answers (to 4 significant figures).
+   And no "a 8", "a 11", "a 18" or "a 80" anywhere a student reads. */
+const AN_RE = /\b[Aa] (8|11|18|8\d)(\b|\.)/;
+function allText(p){ return [p.text, ...(p.solution || []), ...p.steps.map(x => [x.label, x.hint || '', ...(x.why || []), ...(((x.cell && x.cell.mistakes) || []).map(m => m.why)), ...(x.options || [])].join(' '))].join(' '); }
+test('fluids-tank: every kind has a deep pool of problems and of final answers', () => {
+  for (const c of data.contexts) for (const t of c.types) {
+    const probs = new Set(), finals = new Set();
+    for (let s = 1; s <= 3000; s++) {
+      const p = FT.generate(M.rng(s), c, t); probs.add(JSON.stringify(p.values) + '|' + p.text);
+      const nums = p.steps.filter(x => x.cell); if (nums.length) finals.add(Number(nums[nums.length - 1].cell.answer).toPrecision(4));
+      if (s <= 600) { const bad = allText(p).match(AN_RE); assert.ok(!bad, `${c.id}:${t} seed ${s}: "a" before a number said with a vowel: ${bad && bad[0]}`); }
+    }
+    assert.ok(probs.size >= 300, `${c.id}:${t} has only ${probs.size} different problems`);
+    if (finals.size) assert.ok(finals.size >= 100, `${c.id}:${t} has only ${finals.size} different final answers`);
+  }
+});
+
+
+/* Review fixes (2026-12-22, docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md). */
+const textOf = p => [p.text, ...(p.solution || []), ...p.steps.map(x => [x.label, x.hint || '', ...(x.why || []), ...(((x.cell && x.cell.mistakes) || []).map(m => m.why)), ...(x.options || [])].join(' '))].join(' ');
+test('fluids-tank: Buoyant force says block for a block and cube for a cube (must fix 3)', () => {
+  const c = data.contexts.find(x => x.types.includes('buoyant')); let blocks = 0, cubes = 0;
+  for (let s = 1; s <= 5000; s++) {
+    const p = FT.generate(M.rng(s), c, 'buoyant'), all = textOf(p);
+    assert.ok(!/, \(/.test(p.text), `seed ${s}: stray comma: ${p.text}`);
+    if (/solid block/.test(p.text)) { blocks++; assert.ok(!/cube/i.test(all), `seed ${s}: "cube" in a block problem`); assert.equal(p.steps.find(x => x.key === 'Fb').label, 'Buoyant force on the block'); }
+    else { cubes++; assert.ok(/cm cube/.test(p.text) && !/block/i.test(all), `seed ${s}: "block" in a cube problem`); }
+  }
+  assert.ok(blocks > 1000 && cubes > 1000);
+  const h = data.contexts.find(x => x.types.includes('hole'));
+  for (let s = 1; s <= 200; s++) { const p = FT.generate(M.rng(s), h, 'hole'); if (p.steps.some(x => x.key === 'range')) assert.ok(/where does the jet land/.test(p.text)); }
+});
+test('fluids-tank: the moving cause line says which way the object moves, not where the force points (must fix 5)', () => {
+  // wood in water let go above the surface; aluminum and the ball let go too; every frame of the fall and the bob
+  let downSlow = 0, upWhileFbLess = 0, downWhileFbMore = 0;
+  for (const [o, f, y0] of [['wood', 'water', -0.04], ['wood', 'salt', -0.12], ['ice', 'oil', -0.04], ['aluminum', 'water', -0.04], ['ball', 'salt', -0.04]]) {
+    const obj = FT.OBJECTS[o], rho = FT.FLUIDS[f].rho, Fg = FT.mass(obj) * g, sim = FT.sim(obj, rho, 0.5, y0);
+    for (let i = 0; i < 600 && !sim.state.still; i++) {
+      sim.step(1 / 60);
+      const v = sim.state.v, a = sim.acc(), Fb = rho * FT.submerged(obj, sim.state.y) * g, w = FT.motionWords(Fg, Fb, v, a);
+      assert.ok(!/sinks|rises|floats/.test(w.res), w.res);
+      if (Math.abs(v) >= 0.005) {
+        assert.ok(w.res.startsWith('moving ' + (v > 0 ? 'down' : 'up')), `${o}: v ${v} but "${w.res}"`);
+        assert.equal(/speeding up/.test(w.res), a * v > 0, `${o}: a ${a}, v ${v}: "${w.res}"`);
+        if (v > 0 && a < 0) downSlow++;
+        if (v < 0 && Fb < Fg) upWhileFbLess++;
+        if (v > 0 && Fb > Fg) downWhileFbMore++;
+      } else { const net = Fg - Fb; assert.ok(Math.abs(net) < 0.02 * Fg ? w.res === 'coming to rest' : w.res.endsWith(net > 0 ? 'down' : 'up'), w.res); }
+      assert.equal(w.cmp, Fb <= 1e-9 ? 'in the air: only its weight' : Fb > Fg ? 'buoyant force more than weight' : 'weight more than buoyant force');
+    }
+  }
+  assert.ok(downSlow && upWhileFbLess && downWhileFbMore, 'the bob covers the cases the old line got wrong');
+  const src = readFileSync(join(ROOT, 'physics', 'assets', 'tools', 'fluids-tank.js'), 'utf8');
+  assert.ok(/FT\.motionWords\(/.test(src) && !/up \? 'rises' : 'sinks'/.test(src), 'the page uses the model\'s words');
+});
