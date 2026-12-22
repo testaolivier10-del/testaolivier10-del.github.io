@@ -111,6 +111,8 @@ test('must fix 2: the page takes its direction words from the drawing, not from 
   assert.match(src, /E\.shiftWord\(k, ne\)/);
   assert.match(src, /E\.drawTarget\(/);
   assert.doesNotMatch(src, /at: k === ne && !EV\.length/);
+  // while the piston glides, a way is named only when the drawn Q and the final way agree
+  assert.match(src, /w = wq === w \? wq : 'wait'/);
   // a valve press that moves Q by less than one molecule says the way and "less than 1 molecule"
   assert.match(src, /by less than 1 molecule/);
 });

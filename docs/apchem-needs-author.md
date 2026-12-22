@@ -677,10 +677,18 @@ Tools v2 build, lean group 2 (`docs/tools-v2-chem-equilibrium-kinetics-brief.md`
 8. Old problem codes (`?seed=`) open a problem of the same tool, but not the same numbers (the generator now varies the
    temperature, amounts, the size of each change and the reaction).
 
-## ice-drill-n2o4-small-k: the N₂O₄ small K range in the ICE drill (open, 2026-12-21)
+## ice-drill-n2o4-small-k: the N₂O₄ small K range in the ICE drill (closed 2026-12-22)
 
 The drill's `dinitrogen-tetroxide` context (K<sub>c</sub>) asks small K problems with K<sub>c</sub> between 10⁻⁶·⁵ and
 10⁻⁴·² "at this temperature". With ΔH° = +57.2 kJ/mol, K<sub>c</sub> that small needs roughly −40 °C or colder, where
 N₂O₄ at 0.05 to 0.5 M is not a gas. The Explore flask and the Equilibrium and kinetics tool use the real constant
 (K<sub>p</sub> 0.146 at 25 °C). Options: keep (the problems name no temperature), or move the small K problems to
 another reaction. Unchanged in this round (the item ids and the kind stay); found during the lean group 2 depth check.
+
+Closed by the independent review (`docs/tools-v2-reviews/chem-lean2-review-2026-12-22.md`, must fix 3): physically
+wrong (K<sub>c</sub> 10⁻⁶·⁵ to 10⁻⁴·² needs about −64 to −24 °C; N₂O₄ freezes at −11 °C). `Ksmall` is now [−2.85, −2.45]
+(K<sub>c</sub> 0.0014 to 0.0035, the Explore model's 280 to about 290 K); ids and kinds kept, depth floors still met.
+
+Still open, not blocking (same review): N₂O₄ concentrations in general. Explore at 280 K holds 0.15 M N₂O₄ (about
+3.5 atm), above N₂O₄'s vapor pressure there, and the drill's 300 K mixtures at 0.1 M are similar. This is textbook
+practice (ideal gas mixtures); a person may want lower amounts or a note in "?".

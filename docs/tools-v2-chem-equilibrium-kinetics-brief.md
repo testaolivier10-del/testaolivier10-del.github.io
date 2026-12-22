@@ -1,7 +1,7 @@
 # Tools v2: AP® Chemistry Equilibrium and kinetics (brief and build notes)
 
-Status: built 2026-12-21 (lean process, branch `claude/tools-v2-chem-lean2`, with the ICE tables depth pass); waiting
-for the independent review (accuracy check included). Plan: `docs/tools-v2-plans/chem-equilibrium-kinetics.md`.
+Status: built 2026-12-21 (lean process, branch `claude/tools-v2-chem-lean2`, with the ICE tables depth pass); reviewed
+2026-12-22 (BLOCK, four must fixes); all must and should fixes made the same day (section "Review fixes (2026-12-22)"). Plan: `docs/tools-v2-plans/chem-equilibrium-kinetics.md`.
 Standard: `docs/tools-v2-standard.md`. Pattern: the lean group 1 tools (`docs/tools-v2-chem-titration-brief.md`) and
 their review (`docs/tools-v2-reviews/chem-lean1-review-2026-12-19.md`). Decisions made for the owner are also one line
 each in `docs/tools-v2-owner-log.md`; contested points in `docs/apchem-needs-author.md` (eqk-v2).
@@ -138,3 +138,48 @@ Three kinds, each generated (`ApChemMath.eqk.generate`), checked by the validato
   molecule"); more molecules would crowd the cylinder at 0.50 L on a phone.
 - The Rate tab's flashes are not to scale (said in "?").
 - In Test yourself on a phone the problem text sits below the step, as in every drill on the shared frame.
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/chem-lean2-review-2026-12-22.md`. Tests: `scripts/test/apchem-tool-review-fixes-lean2.test.mjs`.
+- **Must fix 1 (the drill's beaker counts against its printed Q).** `ApChemMath.eqk.beakerCounts` searches one particle
+  scale for every state shown (equilibrium, right after, the new equilibrium) so that Q from the counts (count × M per
+  particle) is within 10% of the Q printed, with at most 40 particles a state (the beaker's `max`, so it never scales the
+  counts down). Only then the caption says "One particle ≈ x M"; otherwise the beaker is titled "The mixture, not to
+  scale" and the caption says the particles show which gases are present, not how much. About 10% of problems are not
+  to scale (most N₂ + O₂ ⇌ 2NO, where K near 0.002 cannot be drawn with 40 particles, and some ×3 volume changes).
+  Test: 540 problems, every drawn state within 10%, the page's own count rule, at least 70% to scale.
+- **Must fix 2 (the cause line's direction).** The direction words come from the drawing: `eqk.shiftWord(drawn extent,
+  nearest step)`; "≈ K" / "nearest whole molecule" as soon as the drawing is at the nearest step (no wait for the last
+  flash). The drawing follows `eqk.drawTarget`: round(X), never past the nearest step in the way the mixture moves, and
+  the nearest step once X has reached the exact extent, so it moves one way only. Test: a simulated shift for every
+  extent from −7 to 7 (both nearest steps, three speeds) never reverses and ends "at". Sweep: the cause line read every
+  frame through HI +3 H₂ and −3 HI, N₂O₄ to 350 and 300 K, expand to 2.00 L and ±3 N₂O₄ shows one direction at most.
+- **Must fix 4 (named temperature).** K at the named temperature is stated as Q of the printed mixture (within 0.8% of
+  the model's K, which the validator still checks); a new temperature's K stays the model's. Test and validator: K = Q of
+  the printed numbers, and "Before: Q = K" and "Right after: Q is still" quote one number.
+- **Valve presses under one molecule.** When a valve or the piston moves Q but no whole reaction follows, the line says
+  the way and "by less than 1 molecule" ("+3 N₂O₄ → Q down → Q 0.0421 < K 0.0501 → forward by less than 1 molecule").
+- **Depth.** New stresses: argon at constant total pressure (`inertP`, every reaction; the vessel doubles, triples or
+  grows 1.5 times; a real shift when Δn ≠ 0, none when Δn = 0; rates as an expansion) and, for the Δn = 0 reactions
+  (HI, NO, WGS), heated and squeezed (`heatCompress`) or cooled and expanded (`coolExpand`): K moves, Q does not, rates
+  unambiguous (the Δn ≠ 0 reactions are left out: every one has heat and volume pulling opposite ways). "Calculate Q right
+  after" is asked whenever every concentration is scaled, Δn = 0 included (the answer is Q unchanged, worked out). Named
+  temperature heat or cool asks Q ÷ K with the new K printed in the step. Problems with only choice answers: HI 14%,
+  NO 30%, WGS 28% (were about 60%); every reaction at most 50% (CaCO₃ with its solids 49%). Floors in the new test
+  (argon at constant pressure at least 20 answer sets in 600; the Δn = 0 volume stresses at least 15; Q ÷ K at least 25,
+  HI heated 5 because its ratio is 1.01 to 1.06); the old depth floors still pass.
+- **Perf.** The canvas covers only the cylinder (it was scene wide: a full-size texture every frame), and the graph's
+  marks and end labels are moved instead of rebuilt (each rebuild made the studio re-measure the page). 1440, CPU ×4,
+  same session: see "Checks" below; Equilibrium and kinetics is now at or under titration.
+- **Piston glide.** While the piston still glides, the line names a way only when Q of the drawn mixture and the way
+  the mixture will go agree; otherwise "Q x · K y → squeezing" (the 390 sweep caught the drawn Q and the set volume
+  disagreeing mid glide).
+- **Should fixes.** The "?" sheet title is "How it works & data"; "ΔH° = −9.5 kJ/mol" no longer wraps (no-break spaces);
+  N₂O₄ concentrations in general noted in needs-author ice-drill-n2o4-small-k.
+- **Checks (2026-12-22).** `node --test scripts/test/apchem-*.test.mjs` 125 pass (8 new); `check-apchem-content --check`
+  0 failing; `build-apchem`, `build-apcalc`, `build-apmacro --check` clean; check-site OK; check-weight all 665 budgets
+  in range; check-legibility on both pages, nothing flagged. Sweeps at 390 and 1440, light and dark: Equilibrium and
+  kinetics 1,535 and 1,508 checks, 0 failures (with the new direction runs); ICE tables 382 checks each, 0 failures.
+  Perf, CPU ×4, three sessions, each beside titration: Equilibrium and kinetics 1440 median 16.7 to 33.3 ms, p95 50.0 to
+  66.7; titration 33.3 to 33.4, p95 83.3 to 116.6; 390 median 16.7 to 33.3, p95 33.5 to 66.6. The absolute 50 ms p95 at
+  1440 is met in one run of five here (the container is slower than 2026-12-19's; titration misses it too).

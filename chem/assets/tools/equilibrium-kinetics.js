@@ -575,7 +575,12 @@
       function qtxt(q){ return !isFinite(q) ? '∞' : M.fmt(q, 3); }
       // the drawn extent against the nearest whole-molecule step: 'at' as soon as the drawing is there (even while the
       // last event's flash runs), else the way it is moving; never a direction the mixture is not moving in
-      function verdict(s){ var k = drawnExtent(s), ne = nearestStep(s), w = E.shiftWord(k, ne); return { at: w === 'at', w: w, ne: ne, k: k }; }
+      // (while the piston still glides, the drawn volume is not the set one: the way is then Q of the drawn mixture
+      // against K, which the line prints, and never "at")
+      function verdict(s){ var k = drawnExtent(s), ne = nearestStep(s), w = E.shiftWord(k, ne);
+        // and if that differs from the way the mixture will go once the piston stops, no way is named yet: 'wait')
+        if(Math.abs(s.Vd - s.V) > 0.003){ var q = Qcounts(s, countsDrawn(), s.Vd), kk = Kof(s), wq = q < kk ? 'f' : 'r'; w = wq === w ? wq : 'wait'; }
+        return { at: w === 'at', w: w, ne: ne, k: k }; }
       function paintCause(){
         var s = cur(), rx = s.rx, ch = s.last, ks = keysOf(rx);
         if(cause.el.classList.contains('is-take') && S.lastTake === s) return;
@@ -584,8 +589,8 @@
         var prod = plainName(ks[ks.length - 1]), reac = rx.id === 'n2o4' ? 'N₂O₄' : 'H₂ and I₂';
         var close6 = Math.abs(Qn / Kn - 1) <= 0.06, nq = G.phone ? 2 : 3, qtxt = function(q){ return !isFinite(q) ? '∞' : M.fmt(q, nq); };
         var fwd = v.w === 'f';
-        var cmp = function(){ return v.at ? { t: 'Q ' + qtxt(Qn) + (close6 ? ' ≈ K ' : ', K ') + qtxt(Kn), role: 'eq' } : fwd ? { t: 'Q ' + qtxt(Qn) + ' < K ' + qtxt(Kn), role: 'q' } : { t: 'Q ' + qtxt(Qn) + ' > K ' + qtxt(Kn), role: 'q' }; };
-        var go = function(){ return v.at ? { t: close6 ? 'at equilibrium' : 'nearest whole molecule', role: 'eq' } : fwd ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
+        var cmp = function(){ return v.w === 'wait' ? { t: 'Q ' + qtxt(Qn) + ' · K ' + qtxt(Kn), role: 'q' } : v.at ? { t: 'Q ' + qtxt(Qn) + (close6 ? ' ≈ K ' : ', K ') + qtxt(Kn), role: 'eq' } : fwd ? { t: 'Q ' + qtxt(Qn) + ' < K ' + qtxt(Kn), role: 'q' } : { t: 'Q ' + qtxt(Qn) + ' > K ' + qtxt(Kn), role: 'q' }; };
+        var go = function(){ return v.w === 'wait' ? { t: s.Vd > s.V ? 'squeezing' : 'expanding', role: 'q' } : v.at ? { t: close6 ? 'at equilibrium' : 'nearest whole molecule', role: 'eq' } : fwd ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
         // a change that moves Q but not by a whole molecule's worth: the way it would go, and that it is under one molecule
         var under = function(){ return close6 ? { t: 'at equilibrium', role: 'eq' } : { t: (Qn < Kn ? 'forward' : 'back') + ' by less than 1 molecule', role: 'eq' }; };
         var cmpU = function(){ return close6 ? cmp() : { t: 'Q ' + qtxt(Qn) + (Qn < Kn ? ' < K ' : ' > K ') + qtxt(Kn), role: 'eq' }; };

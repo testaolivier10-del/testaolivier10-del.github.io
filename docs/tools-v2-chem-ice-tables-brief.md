@@ -222,3 +222,13 @@ measures and records; it changes neither Explore nor the drill.
   temperature at which N₂O₄ is not a gas). Problem codes, record ids and `#quiz` unchanged.
 - **Checks:** with the group's list in the Equilibrium and kinetics brief ("Lean group 2 checks"); the ICE sweep
   (`scripts/tools-v2/chem-ice-tables-sweep.mjs`) rerun at the ten widths, light and dark.
+
+## Review fixes (2026-12-22)
+- **Must fix 3** (`docs/tools-v2-reviews/chem-lean2-review-2026-12-22.md`): the drill's `dinitrogen-tetroxide` small K
+  range was physically wrong (it needed N₂O₄ below its freezing point). `Ksmall` is now [−2.85, −2.45] (K<sub>c</sub>
+  0.0014 to 0.0035, the Equilibrium and kinetics model's 280 to about 290 K); `Kfail` [−2.6, −1.9] unchanged. Ids, kinds,
+  problem codes and `#quiz` kept. The ICE depth test reran with the same floors (pass); test in
+  `scripts/test/apchem-tool-review-fixes-lean2.test.mjs`. needs-author ice-drill-n2o4-small-k closed; the general N₂O₄
+  concentration note stays open there.
+- **Checks:** with the Equilibrium and kinetics brief's "Review fixes (2026-12-22)"; ICE sweep at 390 and 1440, light
+  and dark.
