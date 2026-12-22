@@ -645,3 +645,50 @@ piston. Points for a person:
 5. Problem codes (`?seed=`) made before 2026-12-18 for the ions in water and acid kinds open different problems of the
    same kind now (the generators draw more choices).
 
+
+## eqk-v2: the Equilibrium and kinetics rebuild (open, 2026-12-21)
+
+Tools v2 build, lean group 2 (`docs/tools-v2-chem-equilibrium-kinetics-brief.md`). For the accuracy check:
+1. **Rate tab tail.** The energy graph is the Maxwell-Boltzmann distribution of molecular kinetic energy
+   (`ApChemMath.eqk.mb`), and the share past Ea is `mbAbove` (the area), as CED 5.5 frames it ("the area beyond the
+   activation energy"). Simple collision theory would use the collision energy along the line of centres
+   (share e^(−Ea/RT)); the two differ by a factor near √(Ea/RT) (about 5 here). The tool only quotes the molecular
+   share and its ratios, and never a rate factor. N₂O₄'s forward Ea (65 kJ/mol) and the catalyst's 6 kJ/mol drop stay
+   illustrative (the old data note). The tail is drawn magnified by a power of ten, rescaled when the knob is let go.
+2. **Whole molecules.** Shift draws 26 (N₂O₄) or 38 (HI) molecules at 0.008 M each. After a change the drawing settles
+   on the whole-molecule step nearest the exact equilibrium; when that step's Q is more than 6% from K the cause line
+   says "nearest whole molecule" instead of "≈ K" (for example N₂O₄ at 365 K: Q 0.291, K 0.335). For HI a 60 K change
+   moves K by about 15%, less than one molecule's worth: the cause line says so.
+3. **Predict the shift, drill only reactions.** ΔH° from NBS 1982 (see `sources.drill` in the data). These problems
+   name no temperature: the concentrations shown are at equilibrium and define K (K = Q of the shown mixture), so no
+   K is claimed for a temperature. N₂O₄ and HI keep the model's K at a named temperature (within 0.8% of the
+   three-figure mixture's Q).
+4. **Rates right after a change** use collision reasoning (more of a reactant: the forward rate rises at once, the
+   reverse rate has not changed yet), as AP® answers do; it assumes each rate depends on the concentrations of its own
+   reactants. CaCO₃ ⇌ CaO + CO₂ when squeezed: only the reverse rate rises (the forward reaction starts from a solid);
+   adding or removing a solid has no rate step at all (surface area would change the rates).
+5. **Fixed from the old drill:** squeezing or expanding H₂ + I₂ ⇌ 2 HI was keyed "Q changes; K stays the same"; with
+   Δn = 0 Q does not change, so it is now keyed "Neither Q nor K changes".
+6. **Energy diagrams** use a hypothetical X + Y → Z (and A + B → C through I) with levels in multiples of 5 kJ/mol.
+   In the two-step form the step with the larger activation energy is also the higher peak, so the two common
+   readings of "rate-determining step" agree.
+7. **Collision energies** use a hypothetical gas with a low Ea (6 to about 30 kJ/mol) so that 3% to 20% of 100 to 400
+   molecules reach it; the bars are the distribution's shares rounded to whole molecules (largest remainder).
+8. Old problem codes (`?seed=`) open a problem of the same tool, but not the same numbers (the generator now varies the
+   temperature, amounts, the size of each change and the reaction).
+
+## ice-drill-n2o4-small-k: the N₂O₄ small K range in the ICE drill (closed 2026-12-22)
+
+The drill's `dinitrogen-tetroxide` context (K<sub>c</sub>) asks small K problems with K<sub>c</sub> between 10⁻⁶·⁵ and
+10⁻⁴·² "at this temperature". With ΔH° = +57.2 kJ/mol, K<sub>c</sub> that small needs roughly −40 °C or colder, where
+N₂O₄ at 0.05 to 0.5 M is not a gas. The Explore flask and the Equilibrium and kinetics tool use the real constant
+(K<sub>p</sub> 0.146 at 25 °C). Options: keep (the problems name no temperature), or move the small K problems to
+another reaction. Unchanged in this round (the item ids and the kind stay); found during the lean group 2 depth check.
+
+Closed by the independent review (`docs/tools-v2-reviews/chem-lean2-review-2026-12-22.md`, must fix 3): physically
+wrong (K<sub>c</sub> 10⁻⁶·⁵ to 10⁻⁴·² needs about −64 to −24 °C; N₂O₄ freezes at −11 °C). `Ksmall` is now [−2.85, −2.45]
+(K<sub>c</sub> 0.0014 to 0.0035, the Explore model's 280 to about 290 K); ids and kinds kept, depth floors still met.
+
+Still open, not blocking (same review): N₂O₄ concentrations in general. Explore at 280 K holds 0.15 M N₂O₄ (about
+3.5 atm), above N₂O₄'s vapor pressure there, and the drill's 300 K mixtures at 0.1 M are similar. This is textbook
+practice (ideal gas mixtures); a person may want lower amounts or a note in "?".

@@ -48,10 +48,12 @@ test('climate-change: planted mistakes and confusions are caught', () => {
   p.steps.find(s => s.key === 'times').cell.answer = 10 * (p.given.ph0 - p.given.ph1);    // 10 × the drop
   recheck(p, ctx('oyster-farm'), 'planted', e1);
   assert.ok(e1.some(e => /times key/.test(e)));
-  const q = K.generate(M.rng(2), ctx('warming-ocean'), 'sealevel'), e2 = [];
-  const ice = q.steps.find(s => s.key === 'ice'); ice.correct = ice.options.findIndex(o => /Greenland/.test(o));
+  // a "would NOT raise sea level" form (two of the four forms), keyed to land ice
+  let qs = 2; while (!/NOT/.test(K.generate(M.rng(qs), ctx('warming-ocean'), 'sealevel').steps[2].label)) qs++;
+  const q = K.generate(M.rng(qs), ctx('warming-ocean'), 'sealevel'), e2 = [];
+  const ice = q.steps.find(s => s.key === 'ice'); ice.correct = ice.options.findIndex(o => /Greenland|Antarctic/.test(o));
   recheck(q, ctx('warming-ocean'), 'planted', e2);
-  assert.ok(e2.some(e => /sea ice/.test(e)));
+  assert.ok(e2.some(e => /floating ice/.test(e)));
   q.steps.find(s => s.key === 'cm').cell.numeric.answer /= 100;                          // left in meters
   const e3 = []; recheck(q, ctx('warming-ocean'), 'planted', e3);
   assert.ok(e3.some(e => /cm key/.test(e)));

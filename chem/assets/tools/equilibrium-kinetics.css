@@ -1,12 +1,126 @@
-/* Equilibrium and kinetics, the tool's own sheet (pass 3 cleanup, docs/tool-review/pass3/chem.md).
-   The graph chooser moved to Details, so on a wide stage the right column is
-   the gauge and the graph, the graph taking the rest of the height. */
-@media (min-width:1000px){
-  .ls-root .chem-ls-stage .ek-stage{grid-template-rows:auto minmax(0,1fr);}
-  .ls-root .chem-ls-stage .ek-stage .ek-vessel{grid-row:1 / span 2;}
-}
-/* In Details: the catalyst and the challenge side by side, then the graph chooser. */
-.ls-root .chem-ls-det .ek-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-.ls-root .chem-ls-det .ek-acts h3{flex:1 0 100%;margin:0;}
-.ls-root .chem-ls-det .ek-acts .bt-btn{flex:1 1 auto;}
-.ls-root .chem-ls-det .ek-tabs{margin-top:4px;}
+/* Equilibrium and kinetics, tools v2 (chem/assets/tools/equilibrium-kinetics.js;
+   docs/tools-v2-chem-equilibrium-kinetics-brief.md). Loaded only by this page (pages.json "kit2": true), after
+   chem-tools.css. One color per idea (Okabe-Ito, lighter in dark mode): temperature and the change blue, Q vermillion,
+   K bluish green, the direction purple, the catalyst yellow-orange; species keep their gas colors (NO₂ brown, I₂
+   violet). The lab wall and bench are the course's (ICE tables, titration). */
+.ek2{--ek-t:#0072B2;--ek-t-ink:#005A8C;--ek-q:#D55E00;--ek-q-ink:#A64700;--ek-k:#009E73;--ek-k-ink:#00704F;--ek-d:#7A4BA8;--ek-d-ink:#5E3787;--ek-c:#E69F00;--ek-c-ink:#8A5F00;
+  --wall0:#EEF3F7;--wall1:#E2EAF0;--grout:#D3DDE5;--bn0:#D9D2C5;--bn1:#C4BBA9;--bn-edge:#A99F8E;--glass:#8FA9BF;--gl0:rgba(255,255,255,.5);--gl1:rgba(214,230,242,.32);
+  --paper:#FFFDF7;--grid:#DCE6F2;--w0:rgba(120,180,225,.42);--w1:rgba(70,130,190,.55);--steel0:#8D99A6;--steel1:#D7DEE5;--plate:#5B6470;--violet:#8E4FB8;--brown:#9A4A16;
+  --furn:#6E5A4A;--furnin:#3A2418;--dial:#FFFFFF;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .ek2{--ek-t:#56B4E9;--ek-t-ink:#8CCBF2;--ek-q:#F08A4B;--ek-q-ink:#F6A878;--ek-k:#2FB88F;--ek-k-ink:#8BE3C8;--ek-d:#B48AE0;--ek-d-ink:#D2B6F0;--ek-c:#F0B840;--ek-c-ink:#F6D184;
+  --wall0:#1E2A36;--wall1:#18232E;--grout:#24323F;--bn0:#33302B;--bn1:#262420;--bn-edge:#4A453D;--glass:#7F97AD;--gl0:rgba(140,170,195,.14);--gl1:rgba(80,110,140,.08);
+  --paper:#2B323C;--grid:#364150;--w0:rgba(60,110,160,.40);--w1:rgba(40,80,130,.55);--steel0:#56616C;--steel1:#8E9AA6;--plate:#3E454E;--violet:#B07AD6;--brown:#C0703A;
+  --furn:#4A3E34;--furnin:#1E120C;--dial:#1E2833;}
+.ek2[hidden]{display:none;}
+.ek2 [hidden]{display:none !important;}
+.ek2-top{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;}
+.ek2 .tk2-tabs{margin:0;max-width:100%;}
+.ek2-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ek2-chips-l{font:800 13px var(--font-ui);color:var(--muted);}
+.ek2-chip{font:800 13px var(--font-ui);min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);background:var(--white);color:var(--ink);cursor:pointer;white-space:nowrap;}
+.ek2-chip[aria-pressed="true"]{background:var(--cink);color:var(--white);border-color:var(--cink);}
+:root[data-theme="dark"] .ek2-chip{background:transparent;} :root[data-theme="dark"] .ek2-chip[aria-pressed="true"]{background:var(--cink);color:#0B1A24;}
+.ek2-chip:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ek2-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);transition:opacity .17s ease;}
+.ek2-scene.is-fade{opacity:.15;}
+.ek2-back,.ek2-svg,.ek2-cv{position:absolute;left:0;top:0;display:block;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.ek2-cv,.ek2-svg{pointer-events:none;}
+@media (max-width:640px){ .ek2-scene{border-radius:14px;} .ek2{gap:8px;} }
+.ek2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.ek2-btns{display:flex;gap:8px;margin-left:auto;}
+.ek2-again{flex:none;min-height:40px;padding:0 14px;font-size:14px;background:var(--white);color:var(--cink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--cink) 45%, transparent);}
+:root[data-theme="dark"] .ek2-again{background:transparent;}
+/* cause line colors */
+.ek2 .tk2-cz.is-t{--cz:var(--ek-t);--cz-ink:var(--ek-t-ink);}
+.ek2 .tk2-cz.is-q{--cz:var(--ek-q);--cz-ink:var(--ek-q-ink);}
+.ek2 .tk2-cz.is-k,.ek2 .tk2-cz.is-eq{--cz:var(--ek-k);--cz-ink:var(--ek-k-ink);}
+.ek2 .tk2-cz.is-dir{--cz:var(--ek-d);--cz-ink:var(--ek-d-ink);}
+.ek2 .tk2-cz.is-share{--cz:var(--ek-q);--cz-ink:var(--ek-q-ink);}
+.ek2 .tk2-cz.is-cat{--cz:var(--ek-c);--cz-ink:var(--ek-c-ink);}
+.ek2 .tk2-drag .tk2-tag{background:var(--ek-t);}
+:root[data-theme="dark"] .ek2 .tk2-drag .tk2-tag{color:#0B1A24;}
+.ek2 .ek2-piston-k .tk2-tag{background:#5B6470;}
+/* wall, bench, sheet */
+.ek2-wall{fill:url(#ek2g-wall);} .ek2s-wall0{stop-color:var(--wall0);} .ek2s-wall1{stop-color:var(--wall1);}
+.ek2-grout{stroke:var(--grout);stroke-width:1;fill:none;}
+.ek2-bench{fill:url(#ek2g-bench);} .ek2s-bn0{stop-color:var(--bn0);} .ek2s-bn1{stop-color:var(--bn1);}
+.ek2-benchedge{stroke:var(--bn-edge);stroke-width:1.5;fill:none;}
+.ek2-sheet{fill:var(--paper);stroke:var(--grid);} .ek2-sheetsh{fill:#000;fill-opacity:.12;}
+/* bath, heater, furnace */
+.ek2-plate{fill:var(--plate);} .ek2-glowbar{fill:#FF6A2A;opacity:0;}
+.ek2-water{fill:url(#ek2g-water);} .ek2s-w0{stop-color:var(--w0);} .ek2s-w1{stop-color:var(--w1);}
+.ek2-bathglass{fill:none;stroke:var(--glass);stroke-width:2.4;stroke-linejoin:round;}
+.ek2-cube{fill:#fff;fill-opacity:.85;stroke:#9CC7E6;stroke-width:1.2;}
+.ek2-wisp{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:3;stroke-linecap:round;}
+:root[data-theme="dark"] .ek2-wisp{stroke-opacity:.35;}
+.ek2-furn{fill:var(--furn);} .ek2-furnin{fill:var(--furnin);} .ek2-furnfront{fill:var(--furn);}
+.ek2-coil{fill:none;stroke:#FF7A30;stroke-width:5;stroke-linecap:round;}
+/* the cylinder */
+.ek2-glassbody{fill:url(#ek2g-glass);} .ek2s-gl0{stop-color:var(--gl0);} .ek2s-gl1{stop-color:var(--gl1);}
+.ek2-glassrim{fill:none;stroke:var(--glass);stroke-width:2.6;stroke-linejoin:round;}
+.ek2-lip{stroke:var(--glass);stroke-width:3;stroke-linecap:round;}
+.ek2-shine{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:4;stroke-linecap:round;}
+:root[data-theme="dark"] .ek2-shine{stroke-opacity:.14;}
+.ek2-gas.is-brown{fill:var(--brown);} .ek2-gas.is-violet{fill:var(--violet);}
+.ek2-rod{fill:url(#ek2g-steel);} .ek2s-st0{stop-color:var(--steel0);} .ek2s-st1{stop-color:var(--steel1);}
+.ek2-pplate{fill:url(#ek2g-steel);stroke:var(--steel0);} .ek2-phandle{fill:#3E4650;}
+.ek2-gmesh{fill:#C9CED4;fill-opacity:.55;stroke:#8F99A3;stroke-width:1.4;} .ek2-ghatch{stroke:#8F99A3;stroke-width:1;fill:none;} .ek2-gwire{fill:none;stroke:#8F99A3;stroke-width:2;}
+/* thermometer */
+.ek2-ttube{fill:#fff;fill-opacity:.75;stroke:var(--glass);stroke-width:1.6;} :root[data-theme="dark"] .ek2-ttube{fill-opacity:.15;}
+.ek2-tbulb,.ek2-tcol{fill:#D62F2F;} .ek2-tticks{stroke:var(--ink);stroke-opacity:.5;stroke-width:1.3;}
+/* tanks and tubes */
+.ek2-tube,.ek2-gtube{fill:none;stroke:var(--glass);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.ek2-tank{fill:url(#ek2g-steel);stroke:var(--steel0);stroke-width:1.2;}
+.ek2-tankband.is-N2O4{fill:#56B4E9;} .ek2-tankband.is-NO2{fill:var(--brown);} .ek2-tankband.is-H2{fill:#C9D1D9;} .ek2-tankband.is-I2{fill:var(--violet);} .ek2-tankband.is-HI{fill:#CC79A7;}
+.ek2-valve{fill:#3E4650;}
+.ek2-tlab{font-weight:900;fill:#1C232B;paint-order:stroke;stroke:#E8EDF2;stroke-width:3px;}
+.ek2-sub{font-size:max(11px,.8em);}
+.ek2 .ek2-pill{border-radius:999px;font:900 13px var(--font-ui);}
+.ek2 .ek2-pill.is-off{opacity:.4;}
+.ek2 .ek2-catb{border-radius:10px;font:800 13px var(--font-ui);}
+/* dial */
+.ek2-dialrim{fill:#5B6470;} .ek2-dial{fill:var(--dial);stroke:var(--ink);stroke-opacity:.35;}
+.ek2-dtick{stroke:var(--ink);stroke-opacity:.6;stroke-width:1.4;} .ek2-dnum{font-weight:700;fill:var(--muted);}
+.ek2-knotch{stroke:var(--ek-k);stroke-width:4.5;stroke-linecap:round;}
+.ek2-klab{font-weight:900;fill:var(--ek-k-ink);paint-order:stroke;stroke:var(--wall0);stroke-width:3px;}
+.ek2-needle path{fill:var(--ek-q);} .ek2-needle circle{fill:var(--ink);}
+.ek2-qlab{font-weight:900;fill:var(--ek-q-ink);}
+/* graph */
+.ek2-axis{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.4;} .ek2-grid{stroke:var(--grid);stroke-width:1;}
+.ek2-brk{stroke:var(--ink);stroke-opacity:.6;stroke-width:1.6;}
+.ek2-axl{font-weight:800;fill:var(--muted);} .ek2-tick{font-weight:700;fill:var(--muted);}
+.ek2-mark{stroke:var(--ek-t);stroke-opacity:.35;stroke-width:1.2;}
+.ek2-line{fill:none;stroke-width:3;stroke-linejoin:round;}
+.ek2-line.is-n2o4,.ek2-end.is-n2o4{stroke:#2F8FCF;fill:#2F8FCF;} .ek2-line.is-no2,.ek2-end.is-no2{stroke:var(--brown);fill:var(--brown);}
+.ek2-line.is-h2,.ek2-end.is-h2{stroke:#6E7A86;fill:#6E7A86;} .ek2-line.is-i2,.ek2-end.is-i2{stroke:var(--violet);fill:var(--violet);} .ek2-line.is-hi,.ek2-end.is-hi{stroke:#B8558F;fill:#B8558F;}
+.ek2-end{font-weight:900;stroke:none !important;}
+.ek2-line{fill:none !important;}
+.ek2-mb,.ek2-tail{fill:none;stroke:var(--ink);stroke-width:2.4;} .ek2-tailfill{fill:var(--ek-q);fill-opacity:.32;}
+.ek2-ea{stroke:var(--ek-q);stroke-width:2.4;} .ek2-ea.is-off{stroke:var(--muted);stroke-opacity:.6;} .ek2-ea.is-c{stroke:var(--ek-c);}
+.ek2-eal{font-weight:900;fill:var(--ek-q-ink);} .ek2-eal.is-c{fill:var(--ek-c-ink);} .ek2-mag{font-weight:800;fill:var(--muted);} .ek2-tnow{font-weight:900;fill:var(--ek-t-ink);}
+.ek2-sup{font-size:max(11px,.75em);}
+/* "?" */
+.ek2-ref .ek2-list{padding-left:1.2em;} .ek2-howref{margin:0 0 6px;}
+/* Test yourself figures */
+.ek2-qfig{margin:0;} .ek2-qsvg{width:100%;min-height:200px;}
+.ls-drill-stage .ek2-qbeaker .pt-atom text,.ls-drill-stage .ek2-qbeaker .lb-disc text{display:none;}
+.ek2-epath{fill:none;stroke:var(--ink);stroke-width:2.6;} .ek2-ecat{fill:none;stroke:#E69F00;stroke-width:2.6;}
+.ek2-elab{font:800 12px var(--font-ui);fill:var(--ink);} .ek2-elab.is-cat{fill:#9A6A00;} .ek2-elab.is-step{fill:var(--muted);}
+:root[data-theme="dark"] .ek2-elab.is-cat{fill:#F0B840;}
+.ek2-bar{fill:#9DB4C8;} .ek2-bar.is-past{fill:#D55E00;} .ek2-bar.is-past2{fill:#E69F00;}
+.ek2-hea{stroke:#D55E00;stroke-width:2;} .ek2-hea.is-c{stroke:#E69F00;}
+.ek2-heal{font:800 12px var(--font-ui);fill:#A64700;} .ek2-heal.is-c{fill:#8A5F00;} .ek2-hn{font:800 11px var(--font-ui);fill:var(--ink);}
+:root[data-theme="dark"] .ek2-heal{fill:#F6A878;} :root[data-theme="dark"] .ek2-heal.is-c{fill:#F6D184;}
+@media (prefers-reduced-motion: reduce){ .ek2-scene{transition:none;} }
+/* the tank valves and the catalyst button: solid pills (they act; the kit's dashed tap outline would read as a ghost) */
+.ek2 .tk2-tap.ek2-pill,.ek2 .tk2-tap.ek2-catb{border:2px solid var(--cink);background:var(--white);color:var(--cink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18);}
+.ek2 .tk2-tap.ek2-pill:hover,.ek2 .tk2-tap.ek2-catb:hover{background:color-mix(in srgb, var(--cink) 10%, var(--white));}
+:root[data-theme="dark"] .ek2 .tk2-tap.ek2-pill,:root[data-theme="dark"] .ek2 .tk2-tap.ek2-catb{background:#1E2833;color:#CFE6F5;border-color:#8CCBF2;}
+.ek2 .tk2-tap.ek2-catb[aria-pressed="true"]{background:var(--ek-c);border-color:var(--ek-c);color:#1C1300;}
+.ek2 .tk2-tap.ek2-pill:disabled{cursor:default;}
+.ek2 .tk2-tap .tk2-badge{display:none;}
+.ls-drill-stage .ek2-qbeaker .lb-key,.ek2-qbeaker .lb-key{width:30px !important;height:30px !important;flex:none;}
+.ek2-qbeaker .lb-legend{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;}
+.ek2-qbeaker .lb-svg{max-width:300px;}
+.ek2-eal.is-0.is-off{fill:var(--muted);}

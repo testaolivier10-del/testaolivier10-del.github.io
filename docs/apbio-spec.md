@@ -469,6 +469,14 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
 
+43. (2026-12-21, `docs/tools-v2-bio-meiosis-nondisjunction-brief.md`, `docs/tools-v2-bio-operons-brief.md`) **Meiosis and
+   nondisjunction and Lac and trp operons rebuilt to tools v2** (lean process, branch `claude/tools-v2-bio-lean2`, waiting
+   for the independent review; not merged). `"kit2": true` for both in `pages.json`; both pages also load
+   `bio-skill-problems.js` (new kinds `mei` and `op`, checked in each tool's validator, `checkPractice`); Explore words in
+   an `explore` block and practice contexts in a `practice` block of each tool's data. Every old record id, `#make`,
+   `#mutant`, `#questions` and `#frq` kept. Contested points: `docs/apbio-needs-author.md` (meiosis-v2-picture,
+   meiosis-practice-karyotypes, operons-v2-picture).
+
 ## 4. Map format (Phase 0)
 
 `docs/apbio-dependency-map.json` (validated by `scripts/lib/apbio-map.mjs`, checked by

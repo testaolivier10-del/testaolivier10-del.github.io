@@ -171,3 +171,7 @@ Integrated in batch 3 (not yet live): ochem acid base and spectroscopy; AP Stats
 
 Live via PR #270 (owner OK in chat 2026-12-19): ochem acid base and spectroscopy; AP Stats distribution areas, probability trees, regression lab; AP Physics free body diagrams, projectile lab, energy bar charts; AP Calc rule drills, curve analyzer, related rates; AP Precalc unit circle, sinusoid builder, exp and log lab; AP Chem titration curve reader, periodic trends and PES, particle diagrams; arrow pusher, NREMT and Bio depth. 69 of 145 tools live.
 Open: Chem radius set differs from the notes and two questions (needs-author trends-explore item 5); tangent tracer label; shadow scene "tip =" label; unit circle repeat skipping (shared drill); ApChemMath.sig halves; HuG FRQ coach depth.
+
+## Release 5 (2026-12-21)
+
+Live via PR #280 (owner "do all that", 2026-12-21): AP Stats sampling lab, sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab; no-repeat guard in every course drill; Chem radii match the periodic trends tool (tin 163 pm metallic, bronze option reworded). 76 of 145 tools live.

@@ -120,3 +120,22 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | Date | Agent (task) | Tokens | Batch 6 total |
 |---|---|---|---|
 | 2026-12-21 | No-repeat guard in every course drill + Chem radius sync | 235,504 | 235,504 |
+| 2026-12-22 | APES lean builder group 2 (climate change, soil texture, dose response; resumed after restarts) | 654,687 | 890,191 |
+| 2026-12-22 | AP Bio lean builder (meiosis, operons; resumed after restarts, count as reported) | 611,998 | 1,502,189 |
+| 2026-12-22 | APES group 2 review | 310,116 | 1,812,305 |
+| 2026-12-22 | AP Bio review (meiosis, operons) | 283,168 | 2,095,473 |
+| 2026-12-22 | APES group 2 fix round | 290,079 | 2,385,552 |
+| 2026-12-22 | APES group 2 content recheck | 211,772 | 2,597,324 |
+| 2026-12-22 | AP Bio fix round with deeper practice (resumed after a restart) | 355,058 | 2,952,382 |
+| 2026-12-22 | AP Bio content recheck | 236,947 | 3,189,329 |
+| 2026-12-22 | AP Chem lean builder group 2 (equilibrium and kinetics; ICE tables depth pass) | 602,569 | 3,791,898 |
+| 2026-12-22 | AP Chem group 2 review | 323,140 | 4,115,038 |
+| 2026-12-22 | AP Chem group 2 fix round (resumed after a restart) | 345,457 | 4,460,495 |
+| 2026-12-22 | AP Chem group 2 content recheck | 218,591 | 4,679,086 |
+
+Batch 6 ended 2026-12-22 at 4,679,086 counted (another group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics (plus the ICE tables depth pass and N2O4 fix). Live since release 5: no-repeat guard in every course drill, Chem radii. Done: 82 of 145 (76 live, 6 integrated on claude/tools-v2-all waiting for the owner's OK).
+
+Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: AP Bio (graph builder, Hardy-Weinberg drift), AP Physics 1 (fluids tank, collision lab, oscillator lab); a third group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 7 total |
+|---|---|---|---|
