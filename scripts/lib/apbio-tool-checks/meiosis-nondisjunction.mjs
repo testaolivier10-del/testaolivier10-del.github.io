@@ -11,6 +11,39 @@
 import { runtime, base, question, frq } from './_shared.mjs';
 
 const SLUG = 'meiosis-nondisjunction';
+
+/* Count the chromosomes (practice depth, 2026-12-21): 300 problems per context drawn as the page draws them
+   (ApBioProblems kind "mei"); every key recomputed here from the givens (n = 2n / 2), never through the solver;
+   distinct problems and distinct answers per mode counted. */
+export function checkPractice(data, n = 300) {
+  const errs = [], count = {}, answers = {};
+  const { M, P } = runtime();
+  const pr = data.practice;
+  if (!pr) return { errs, count, answers };
+  if (!P.generate.mei || !P.solve.mei) return { errs: ['ApBioProblems has no "mei" kind'], count, answers };
+  const seen = {}, ans = {};
+  for (const c of pr.contexts || []) {
+    if (!c.id || !c.topic || !c.organism || !Number.isInteger(c.n2) || c.n2 % 2 || c.n2 < 4) { errs.push(`practice context ${c.id}: id, topic, organism and an even 2n`); continue; }
+    if (c.lineups && c.n2 / 2 > 24) errs.push(`practice context ${c.id}: lineups only where n is 24 or less`);
+    for (let s = 1; s <= n; s++) {
+      const r = M.rng(s * 7919 + c.id.length), x = P.generate.mei(r, c), sol = P.solve.mei(x), w = `practice ${c.id} seed ${s} (${x.mode})`, h = c.n2 / 2;
+      const key = k => { const p = sol.parts.find(q => q.key === k); return p ? (p.type === 'num' ? p.answer : p.correct) : undefined; };
+      if (!x.text || !sol.parts.length || !sol.steps.length) errs.push(`${w}: text, parts and steps are required`);
+      if (x.mode === 'mi') { if (key('plus') !== h + 1 || key('minus') !== h - 1 || key('normal') !== 0) errs.push(`${w}: keys`); if (x.gametes.filter(v => v === h).length !== 0) errs.push(`${w}: gametes`); }
+      else if (x.mode === 'mii') { if (key('cells') !== h || key('plus') !== h + 1 || key('normal') !== 2) errs.push(`${w}: keys`); if (x.gametes.filter(v => v === h).length !== 2) errs.push(`${w}: gametes`); }
+      else if (x.mode === 'diagnose') { const nn = x.gametes.filter(v => v === h).length, want = nn === 4 ? 2 : nn === 2 ? 1 : 0; if (key('when') !== want || key('zyg') !== Math.max(...x.gametes) + h) errs.push(`${w}: keys`); }
+      else if (x.mode === 'zygote') { if (key('z') !== x.gam + h || key('name') !== (x.gam > h ? 0 : x.gam < h ? 1 : 2)) errs.push(`${w}: keys`); }
+      else if (x.mode === 'lineups') { if (!c.lineups || key('lu') !== 2 ** h) errs.push(`${w}: key`); }
+      else errs.push(`${w}: unknown mode`);
+      for (const p of sol.parts) for (const sl of p.slips || []) if (p.type === 'num' && Math.abs(sl.value - p.answer) <= p.tol) errs.push(`${w}: a slip is graded right in ${p.key}`);
+      if (/ - |—/.test(x.text)) errs.push(`${w}: a dash used as punctuation`);
+      (seen[x.mode] = seen[x.mode] || new Set()).add(JSON.stringify([c.id, x.mode, x.gametes, x.cells, x.gam]));
+      (ans[x.mode] = ans[x.mode] || new Set()).add(JSON.stringify(sol.parts.map(p => p.type === 'num' ? p.answer : p.correct)));
+    }
+  }
+  for (const k in seen){ count[k] = seen[k].size; answers[k] = ans[k].size; }
+  return { errs, count, answers };
+}
 const grp = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 /* The rows a table's "check" spec gives (also used to write the tables). */
@@ -82,5 +115,8 @@ export function check(data, map) {
   const qn = (data.questions || []).find(q => q.id === `${SLUG}:cells:2`);
   if (qn && qn.numeric.answer !== 2 ** 4) errs.push(`${SLUG}:cells:2: answer ${qn.numeric.answer}, 2^4 = 16`);
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  const pr = checkPractice(data, 200);
+  errs.push(...pr.errs.slice(0, 20));
+  if (data.practice){ const floor = { mi: 30, mii: 60, diagnose: 100, zygote: 40, lineups: 12 }; for (const k in floor) if (!(pr.count[k] >= floor[k])) errs.push(`Count the chromosomes too thin in ${k}: ${pr.count[k]} problems (floor ${floor[k]})`); }
   return errs;
 }

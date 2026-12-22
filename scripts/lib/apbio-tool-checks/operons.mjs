@@ -10,6 +10,41 @@
    tables and the numeric answer is recomputed from the model. */
 import { runtime, base, question, frq } from './_shared.mjs';
 
+/* Predict the cell (practice depth, 2026-12-21): problems drawn as the page draws them (ApBioProblems kind "op");
+   every key recomputed here from the rules (not from ApBioMath.operon.state): the repressor is on the operator when
+   lacI (trpR) makes one, the operator is O⁺, and it is not pulled off (lac: lactose and not lacIˢ) or not activated
+   (trp: no tryptophan); CAP binds without glucose; mRNA basal when blocked, else full with CAP and low without
+   (trp: full); working enzyme only from lacZ⁺ at the low or full rate. */
+export function checkPractice(data, n = 400) {
+  const errs = [], count = {}, answers = {};
+  const { M, P } = runtime();
+  const pr = data.practice;
+  if (!pr) return { errs, count, answers };
+  if (!P.generate.op || !P.solve.op) return { errs: ['ApBioProblems has no "op" kind'], count, answers };
+  const seen = {}, ans = {};
+  for (const c0 of pr.contexts || []) {
+    if (!c0.id || !c0.topic || !['lac', 'trp'].includes(c0.mode)) { errs.push(`practice context ${c0.id}: id, topic and mode lac or trp`); continue; }
+    const c = { ...c0, model: data.model };
+    for (let s = 1; s <= n; s++) {
+      const r = M.rng(s * 7919 + c.id.length), x = P.generate.op(r, c), sol = P.solve.op(x), g = x.geno, m = x.medium, w = `practice ${c.id} seed ${s}`;
+      const key = k => (sol.parts.find(q => q.key === k) || {}).correct;
+      if (c.mode === 'lac') {
+        const rep = g.I !== '-' && g.O === '+' && !(m.lactose && g.I !== 's'), cap = !m.glucose, mr = rep ? 0 : cap ? 2 : 1, enz = g.Z === '+' && mr > 0;
+        if (key('rep') !== (rep ? 0 : 1) || key('cap') !== (cap ? 0 : 1) || key('mrna') !== mr || key('enz') !== (enz ? 0 : 1)) errs.push(`${w}: keys (${JSON.stringify(g)} ${m.id})`);
+      } else {
+        const rep = g.R !== '-' && g.O === '+' && m.trp;
+        if (key('rep') !== (rep ? 0 : 1) || key('mrna') !== (rep ? 0 : 1)) errs.push(`${w}: keys (${JSON.stringify(g)} ${m.id})`);
+      }
+      if (!x.text || !sol.steps.length) errs.push(`${w}: text and steps are required`);
+      if (/ - |—/.test(x.text)) errs.push(`${w}: a dash used as punctuation`);
+      (seen[c.mode] = seen[c.mode] || new Set()).add(JSON.stringify([g, m.id]));
+      (ans[c.mode] = ans[c.mode] || new Set()).add(JSON.stringify(sol.parts.map(p => p.correct)));
+    }
+  }
+  for (const k in seen){ count[k] = seen[k].size; answers[k] = ans[k].size; }
+  return { errs, count, answers };
+}
+
 const SLUG = 'operons';
 const WT_LAC = { I: '+', O: '+', Z: '+' }, WT_TRP = { R: '+', O: '+' };
 
@@ -85,5 +120,8 @@ export function check(data, map) {
     if (Math.abs(q3.numeric.answer - want) > 1e-9) errs.push(`${SLUG}:lac:3: answer ${q3.numeric.answer}, Table 2 gives ${want}`);
   }
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  const pr = checkPractice(data, 300);
+  errs.push(...pr.errs.slice(0, 20));
+  if (data.practice && !(pr.count.lac >= 48 && pr.count.trp >= 8)) errs.push(`Predict the cell must reach every strain in every medium: ${JSON.stringify(pr.count)}`);
   return errs;
 }

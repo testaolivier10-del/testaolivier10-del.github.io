@@ -92,7 +92,7 @@
       // a phone: the repressor gene on a short stretch near the top, the operon on its own row across the cell
       var ya = y0 + 56, yb = y0 + (y1 - y0) * 0.6, la = x0 + 18, lb = x1 - 14, w0 = (lb - la) * 0.34;
       var gene = segs[0]; g.seg[gene[0]] = { x: la, w: w0, y: ya, name: gene[1] };
-      var rest = segs.slice(2).map(function(s){ return s[0] === 'P' || s[0] === 'O' ? [s[0], s[1], s[2] * 1.55] : s[0] === 'cap' ? [s[0], s[1], s[2] * 1.2] : s; }), tot2 = 0; rest.forEach(function(s){ tot2 += s[2]; });
+      var rest = segs.slice(2).map(function(s){ return s[0] === 'P' ? [s[0], s[1], s[2] * (W < 380 ? 2.3 : 1.9)] : s[0] === 'O' ? [s[0], s[1], s[2] * (W < 380 ? 1.8 : 1.6)] : s[0] === 'cap' ? [s[0], s[1], s[2] * 1.8] : s; }), tot2 = 0; rest.forEach(function(s){ tot2 += s[2]; });
       var x2 = la; rest.forEach(function(s){ var w = (lb - la) * s[2] / tot2; g.seg[s[0]] = { x: x2, w: w, y: yb, name: s[1] }; x2 += w; });
       rows = [[la - 6, la + w0 + 40, ya], [la - 8, lb + 4, yb]];
       dnaY = yb;
@@ -102,7 +102,7 @@
     g.end = lac ? g.seg.A.x + g.seg.A.w : g.seg.A2.x + g.seg.A2.w;
     g.polW = phone ? 84 : 96; g.polH = phone ? 40 : 50;
     g.repW = phone ? 66 : 78; g.repH = phone ? 34 : 40;
-    g.start = Math.max(g.seg.P.x + g.seg.P.w * 0.35, g.seg.O.x + g.seg.O.w / 2 - g.repW / 2 - g.polW / 2 - 2, g.seg.cap ? g.seg.cap.x + g.seg.cap.w + g.polW * 0.5 - 6 : 0);
+    g.start = Math.max(g.seg.P.x + g.seg.P.w * (phone ? 0.2 : 0.35), g.seg.O.x + g.seg.O.w / 2 - g.repW / 2 - g.polW / 2 - 2, g.seg.cap ? g.seg.cap.x + g.seg.cap.w + g.polW * 0.5 - (phone ? 2 : 6) : 0);
     // the floating zone: above the DNA (mRNA) and below (the enzyme), away from the proteins
     g.zoneTop = [x0 + 18, y0 + (phone ? 96 : 22), x1 - 18, dnaY - (phone ? 70 : 84)];
     g.zoneBot = [x0 + 18, dnaY + 46, x1 - 18, y1 - (phone ? 66 : 54)];
@@ -158,7 +158,7 @@
         before: function(){ hideCue(true); S.took = false; tourDid('watch'); toScene(); if(!TS().fn) return false; },
         onEnd: function(){ S.took = true; say(EX.takeaway); } });
       player.el.classList.add('is-sm');
-      var mend = document.createElement('button'); mend.type = 'button'; mend.className = 'tk2-btn is-sm op2-mend'; mend.textContent = 'Normal genes'; mend.hidden = true;
+      var mend = document.createElement('button'); mend.type = 'button'; mend.className = 'tk2-btn is-sm op2-mend'; mend.textContent = 'Normal genes'; mend.hidden = true; mend.setAttribute('aria-label', 'Normal genes: mend every broken part');
       mend.addEventListener('click', function(){ change(function(ts){ ts.g = Object.assign({}, WT[S.tab]); }); say('All genes are normal again.'); });
       timeRow.appendChild(prog.el); timeRow.appendChild(player.el); sc.layer.el.appendChild(mend);
       stage.appendChild(timeRow);
@@ -214,7 +214,7 @@
         sc.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         var b = [];
         b.push('<rect class="op2-medium" x="0" y="0" width="' + W + '" height="' + (G.band + 18) + '" fill="url(#op2-med-' + ID + ')"/>');
-        b.push('<text class="op2-tag" x="14" y="22">medium</text>');
+        b.push('<text class="op2-tag" x="14" y="' + (G.band - 2) + '">medium</text>');
         // the cell envelope: outer membrane, wall, inner membrane, cytoplasm
         var rx = G.phone ? 30 : 44, cw = G.x1 - G.x0, ch = G.y1 - G.y0;
         b.push('<rect class="op2-outer" x="' + G.x0 + '" y="' + G.y0 + '" width="' + cw + '" height="' + ch + '" rx="' + rx + '"/>');
@@ -283,7 +283,7 @@
           b.setAttribute('aria-label', geneName(id, ts.g[f]) + ': tap to ' + (CYC[id][(CYC[id].indexOf(ts.g[f]) + 1) % CYC[id].length] === '+' ? 'mend it' : 'break it'));
         });
         mend.hidden = geno(ts.g, lac) === 'wild type';
-        (function(){ var k = sc.layer.scale(); mend.style.right = 24 * k + 'px'; mend.style.top = (G.y1 - (G.phone ? 104 : 56)) * k + 'px'; })();
+        (function(){ var k = sc.layer.scale(); mend.style.right = 'auto'; mend.style.left = Math.max(0, (G.x1 - 18) * k - (mend.offsetWidth || 130)) + 'px'; mend.style.top = (G.y1 - (G.phone ? 104 : 56)) * k + 'px'; })();
         player.el.hidden = !ts.fn; prog.name(clockName(ts.t));
         buildFloaters(); gaugeStatic();
       }
@@ -316,14 +316,14 @@
       }
       /* the gauge: a key of what is drawn and a bar of each count (ten steps, one per drawn ribbon or enzyme) */
       function gaugeStatic(){
-        var lac = isLac(), x = G.x0 + 22, y = G.y1 - (G.phone ? 50 : 40), fs = G.phone ? 11.5 : 12.5;
+        var lac = isLac(), x = G.x0 + 22, y = G.y1 - (G.phone ? 56 : 48), fs = G.phone ? 11.5 : 12.5;
         var en = lac ? 'β-galactosidase' : 'trp enzymes', w1 = tw('mRNA', fs, 800), w2 = tw(en, fs, 800), lw = Math.max(w1, w2) + 30, bw = G.phone ? 110 : 150;
         G.gauge = { x: x, y: y, lw: lw, bw: bw };
-        PT.gGauge.innerHTML = '<rect class="op2-gbg" x="' + n1(x - 10) + '" y="' + n1(y - 16) + '" width="' + n1(lw + bw + 26) + '" height="' + (G.phone ? 46 : 42) + '" rx="10"/>' +
+        PT.gGauge.innerHTML = '<rect class="op2-gbg" x="' + n1(x - 10) + '" y="' + n1(y - 16) + '" width="' + n1(lw + bw + 26) + '" height="' + (G.phone ? 52 : 50) + '" rx="10"/>' +
           '<path class="op2-rib is-key" d="M' + n1(x) + ' ' + n1(y - 4) + 'q4 -5 8 0t8 0"/><text class="op2-glab" x="' + n1(x + 22) + '" y="' + n1(y) + '" style="font-size:' + fs + 'px">mRNA</text>' +
-          '<g class="op2-enz is-key' + (lac ? '' : ' is-trp') + '" transform="translate(' + n1(x + 8) + ' ' + n1(y + 13) + ') scale(.62)"><circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/></g><text class="op2-glab" x="' + n1(x + 22) + '" y="' + n1(y + 18) + '" style="font-size:' + fs + 'px">' + en + '</text>' +
+          '<g class="op2-enz is-key' + (lac ? '' : ' is-trp') + '" transform="translate(' + n1(x + 8) + ' ' + n1(y + 18) + ') scale(.62)"><circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/></g><text class="op2-glab" x="' + n1(x + 22) + '" y="' + n1(y + 23) + '" style="font-size:' + fs + 'px">' + en + '</text>' +
           '<rect class="op2-gtrack" x="' + n1(x + lw) + '" y="' + n1(y - 9) + '" width="' + bw + '" height="9" rx="4.5"/><rect class="op2-gbar is-m" x="' + n1(x + lw) + '" y="' + n1(y - 9) + '" width="0" height="9" rx="4.5"/>' +
-          '<rect class="op2-gtrack" x="' + n1(x + lw) + '" y="' + n1(y + 9) + '" width="' + bw + '" height="9" rx="4.5"/><rect class="op2-gbar is-e" x="' + n1(x + lw) + '" y="' + n1(y + 9) + '" width="0" height="9" rx="4.5"/>';
+          '<rect class="op2-gtrack" x="' + n1(x + lw) + '" y="' + n1(y + 14) + '" width="' + bw + '" height="9" rx="4.5"/><rect class="op2-gbar is-e" x="' + n1(x + lw) + '" y="' + n1(y + 14) + '" width="0" height="9" rx="4.5"/>';
       }
 
       /* ---- one frame: every moving part from the state at the clock's minute (and real time for the motion) */
@@ -338,7 +338,7 @@
         var o = G.seg.O, p = G.seg.P, y = G.dnaY, lac = isLac();
         if(name === 'repOn') return [o.x + o.w / 2, y - G.r - G.repH * 0.36];
         if(name === 'repOff') return [o.x + o.w / 2 + (G.phone ? -o.w * 0.2 : -10), y - (G.phone ? 96 : 118)];
-        if(name === 'repNear') return [o.x + o.w / 2 + 6, y - G.r - G.repH * 0.36 - (G.phone ? 26 : 34)];
+        if(name === 'repNear') return [o.x + o.w / 2 + (G.phone ? 16 : 6), y - G.r - G.repH * 0.36 - (G.phone ? 44 : 34)];
         if(name === 'capOn') return [(lac && G.seg.cap.w ? G.seg.cap.x + G.seg.cap.w / 2 : p.x + 10), y - G.r - 12];
         if(name === 'capOff') return [(lac && G.seg.cap.w ? G.seg.cap.x : p.x) - (G.phone ? 4 : 30), y - (G.phone ? 70 : 92)];
         return [0, 0];
@@ -441,16 +441,16 @@
           if(g.I === '-') why = { t: 'No working repressor', role: 'rep' };
           else if(g.O === 'c') why = { t: 'Operator can\u2019t bind repressor', role: 'rep' };
           else if(g.I === 's') why = { t: 'Super-repressor ignores allolactose', role: 'rep' };
-          else why = med.lactose ? { t: 'Allolactose pulls repressor off', role: 'sugar' } : { t: 'No lactose: repressor on operator', role: 'rep' };
+          else why = med.lactose ? { t: 'Allolactose lifts repressor', role: 'sugar' } : { t: 'No lactose: repressor on operator', role: 'rep' };
           parts.push(why);
-          if(d.free) parts.push(med.glucose ? { t: 'Glucose: no CAP, weak start', role: 'cap' } : { t: 'CAP helps polymerase', role: 'cap' });
-          else parts.push({ t: 'Polymerase blocked', role: 'ink' });
+          if(!d.free) parts.push({ t: 'Polymerase blocked', role: 'ink' });
+          else if(g.Z !== '-') parts.push(med.glucose ? { t: 'Glucose: no CAP, weak start', role: 'cap' } : { t: 'CAP helps polymerase', role: 'cap' });
         } else {
           if(g.R === '-') why = { t: 'No repressor', role: 'rep' };
           else if(g.O === 'c') why = { t: 'Operator can\u2019t bind repressor', role: 'rep' };
           else why = med.trp ? { t: 'Tryptophan activates repressor', role: 'sugar' } : { t: 'No tryptophan: repressor inactive', role: 'rep' };
           parts.push(why);
-          parts.push(d.free ? { t: 'Polymerase reads the genes', role: 'ink' } : { t: 'Repressor blocks polymerase', role: 'ink' });
+          parts.push(d.free ? { t: 'Polymerase reads the genes', role: 'ink' } : { t: 'Polymerase blocked', role: 'ink' });
         }
         // the result, from the drawn counts and where they are heading
         var nr = d.rib, toward = tg.nr, enzN = lac ? 'enzyme' : 'enzymes', res;
@@ -458,8 +458,8 @@
         else if(nr < toward) res = { t: 'mRNA rising', role: 'mrna' };
         else if(nr > toward) res = { t: 'mRNA falling', role: 'mrna' };
         else res = { t: (toward >= 8 ? 'Lots of mRNA' : toward >= 1 ? 'A little mRNA' : 'Almost no mRNA'), role: 'mrna' };
+        if(lac && g.Z === '-' && d.free){ res = res ? { t: /rising|falling/.test(res.t) ? res.t + ', no enzyme' : 'mRNA but no enzyme', role: 'enz' } : { t: 'lacZ⁻: no working enzyme', role: 'enz' }; }
         if(res) parts.push(res);
-        if(lac && g.Z === '-' && d.free) parts.push({ t: 'lacZ⁻: no working enzyme', role: 'enz' });
         var key = JSON.stringify(parts);
         if(key !== lastKey){ cause.set(parts); lastKey = key; }
       }
