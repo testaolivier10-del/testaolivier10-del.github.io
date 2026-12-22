@@ -171,7 +171,7 @@
     x2: 'Solve e^x = u for the other positive u: x = ln u.',
     tx1: 'Find the reference angle, then use the quadrants where the function has this sign; keep angles in [0, 2π).',
     tx2: 'The other quadrant where the function has this sign gives the second solution.',
-    v: 'arcsin and arctan give angles in [−π/2, π/2]; arccos in [0, π].',
+    v: 'arcsin gives angles in [−π/2, π/2], arctan in (−π/2, π/2) and arccos in [0, π].',
     comp: 'Let θ be the inner angle; draw a right triangle from the given ratio and choose the sign from θ\'s quadrant.',
     k: 'Factor out what the identity needs: 2 sin x cos x = sin(2x).',
     n: 'Use the double-angle or Pythagorean identity on this part only.',

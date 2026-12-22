@@ -412,7 +412,7 @@ const figs = {};
   b.push(text(Q.sx(0.25), Q.sy(-0.42), 'r = 3 sin θ + cos(2θ), 0 ≤ θ ≤ π', { size: 15, bold: true, color: EMERALD, halo: true }));
   expect('frq area', 0.5 * simpson(t => f(t) ** 2, 0, PI), (5 * PI - 4) / 2);
   figs[id] = { w: W, h: H, svg: svg(id, W, H, 'The polar curve r = 3 sin θ + cos(2θ) for θ from 0 to π, with region R shaded',
-    'On a polar grid with circles of radius 1 and 2 and rays every π/6, the curve r = 3 sin θ + cos(2θ) is drawn for θ from 0 to π. It starts at (1, 0) on the positive x-axis, rises in a broad arch to a top a little above y = 2, and comes back down to (−1, 0) on the negative x-axis. The region R between the arch and the x-axis is shaded.', b) };
+    'On a polar grid with circles of radius 1 and 2 and rays every π/6, the curve r = 3 sin θ + cos(2θ) is drawn for θ from 0 to π. It starts at (1, 0) on the positive x-axis, rises in a broad arch to its top at (0, 2), and comes back down to (−1, 0) on the negative x-axis. The region R between the arch and the x-axis is shaded.', b) };
 }
 
 /* ---------------------------------------------------------- math-sequences */
@@ -516,7 +516,7 @@ const figs = {};
   b.push(`<circle cx="170" cy="400" r="4.5" fill="${VERM}"/>`);
   b.push(text(180, 405, 'partial sum Sₙ, the sum of the first n terms', { size: 13.5, color: VERM }));
   figs[id] = { w: W, h: H, svg: svg(id, W, H, 'What the nth term test can and cannot tell you',
-    'Two plots for n = 1 to 15, with blue bars for the terms and vermillion dots for the partial sums. Left: a sub n = n/(2n + 1); the bars level off near 1/2, not 0, and the partial sums climb by about 1/2 each step, past 7 by n = 15: the series diverges by the nth term test. Right: a sub n = 1/n; the bars shrink toward 0, yet the partial sums keep growing, past 3.3 by n = 15; terms approaching 0 do not settle the question, so the nth term test says nothing.', b) };
+    'Two plots for n = 1 to 15, with blue bars for the terms and vermillion dots for the partial sums. Left: a sub n = n/(2n + 1); the bars level off near 1/2, not 0, and the partial sums climb by about 1/2 each step, near 6.8 by n = 15: the series diverges by the nth term test. Right: a sub n = 1/n; the bars shrink toward 0, yet the partial sums keep growing, past 3.3 by n = 15; terms approaching 0 do not settle the question, so the nth term test says nothing.', b) };
 }
 
 /* ------------------------------------------------------------ integral-test */

@@ -271,7 +271,7 @@
       ], { practice: '2.B' }),
       numStep('t', 'Find $\\theta$ in $[0, 2\\pi)$.', t2, [
         [raw, '$\\tan^{-1}\\left(\\frac{y}{x}\\right) = ' + n(raw) + '$ is between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$, so it only gives the right angle in Quadrants I and IV. This point is in ' + QN[quadrant(x2, y2)] + ': ' + (quadrant(x2, y2) === 4 ? 'add $2\\pi$ to bring it into $[0, 2\\pi)$.' : 'add $\\pi$ to land on its ray.')],
-        [raw + TAU, '$\\tan^{-1}\\left(\\frac{y}{x}\\right) + 2\\pi$ is in the right range but on the wrong ray: this point is in ' + QN[quadrant(x2, y2)] + '. Add $\\pi$ instead.'],
+        [raw + TAU, raw < 0 ? '$\\tan^{-1}\\left(\\frac{y}{x}\\right) + 2\\pi$ is in the right range but on the wrong ray: this point is in ' + QN[quadrant(x2, y2)] + '. Add $\\pi$ instead.' : 'That angle is more than $2\\pi$, outside $[0, 2\\pi)$. This point is in ' + QN[quadrant(x2, y2)] + (quadrant(x2, y2) === 1 ? ', so $\\tan^{-1}\\left(\\frac{y}{x}\\right)$ itself is the angle.' : ': add $\\pi$ to $\\tan^{-1}\\left(\\frac{y}{x}\\right)$, not $2\\pi$.')],
         [k2 * 15, 'That is the angle in degrees. Give $\\theta$ in radians.'],
         [t2 - TAU, 'That angle points the right way but is negative. The question asks for $0 \\le \\theta < 2\\pi$: add $2\\pi$.'],
         [Math.atan2(x2, y2) < 0 ? Math.atan2(x2, y2) + TAU : Math.atan2(x2, y2), 'That angle has $x$ and $y$ swapped: $\\tan\\theta = \\frac{y}{x}$, not $\\frac{x}{y}$.']

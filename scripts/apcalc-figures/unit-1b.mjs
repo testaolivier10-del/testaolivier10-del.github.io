@@ -279,7 +279,7 @@ make('infinite-limits-two-cases', 780, 350, 'Infinite limits at a vertical asymp
 
 /* 1.15 End behavior and growth. */
 make('end-behavior-growth', 800, 380, 'Horizontal asymptotes and how fast functions grow',
-  'Left: the graph of f(x) = (2x² + x)/(x² + 1) for x from −10 to 10 with the dashed horizontal asymptote y = 2. The graph crosses the asymptote at x = 2 and then approaches it from above, so a graph may cross a horizontal asymptote. Right: ln x in green, x³ in blue and eˣ in crimson for x from 0 to 6. At first x³ is above eˣ, but eˣ passes it near x = 4.54 and stays ahead; ln x grows slowest.',
+  'Left: the graph of f(x) = (2x² + x)/(x² + 1) for x from −10 to 10 with the dashed horizontal asymptote y = 2. The graph crosses the asymptote at x = 2 and then approaches it from above, so a graph may cross a horizontal asymptote. Right: ln x in green, x³ in blue and eˣ in crimson for x from 0 to 6. For x between about 1.86 and 4.54, x³ is above eˣ, but eˣ passes it near x = 4.54 and stays ahead; ln x grows slowest.',
   ({ body, panel }) => {
     body.push(caption(200, 26, it('f') + '(' + it('x') + ') = (2' + it('x') + sup('2') + ' + ' + it('x') + ')/(' + it('x') + sup('2') + ' + 1)', C.crimson, 14.5));
     body.push(caption(610, 26, 'Which grows faster?', C.ink, 14.5));

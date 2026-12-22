@@ -20,7 +20,7 @@
 <p>Pharmacy wait times are strongly skewed right with mean $\mu = 5$ minutes and standard deviation $\sigma = 5$ minutes. <a class="figref" href="#fig-clt">The figure</a> shows simulated sample means for two sample sizes. Two patterns hold for any sample size n:</p>
 <ul>
 <li><b>Center:</b> $\mu_{\bar{x}} = \mu$. Sample means are centered at the population mean; they do not systematically run high or low.</li>
-<li><b>Spread:</b> $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$. Averaging more individuals cancels out more of the extreme values, so the means vary less.</li>
+<li><b>Spread:</b> $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$. Averaging more individuals cancels out more of the extreme values, so the means vary less. This formula needs independent observations: when sampling without replacement, the sample must be less than 10% of the population.</li>
 </ul>
 <p>For samples of 40 waits, $\sigma_{\bar{x}} = \frac{5}{\sqrt{40}} \approx 0.79$ minutes, much less than the 5-minute spread of single waits. Because of the square root, quadrupling the sample size halves the spread. The same ideas hold for $\hat{p}$: its sampling distribution is centered at p, and larger samples make it less variable. Unit 3 gives the formula for its spread.</p>
 
