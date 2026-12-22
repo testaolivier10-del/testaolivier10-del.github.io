@@ -96,4 +96,9 @@ the cause line's numbers; `--frames` checks every frame of a fall in each object
 8. The cause line says "weight" and "buoyant force" in words; the arrows keep F_g and F_b.
 
 ## Checks (2026-12-22)
-See the end of this file (filled in by the final sweep run).
+Sweep, all ten widths light and dark: 121 states and 1428 checks per width, 0 failures (the dark runs assert the
+page is dark). `--frames` at 390 and 1440: 2095 and 1575 frames (a fall of each object, a hand drag), 0 failures. Perf, CPU ×4 at 390 and 1440, a full drag of the main
+control: median frame 16.7 ms, p95 33.4 ms or less. `node --test scripts/test/apphys-*.test.mjs`: 171 pass; content
+check 0 failing; `build-apphys.mjs --check` clean; `check-site` and `check-weight` clean; `check-legibility` on the three
+pages: no findings; `check-tool-use` with a local copy of its list (the three pages added): one of each event per
+visit, frame v2, nothing under automation.

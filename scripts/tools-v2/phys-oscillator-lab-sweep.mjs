@@ -31,7 +31,7 @@ const agree = (o) => {
   const T2 = (Math.round(T * 100 + 1e-9) / 100).toFixed(2), labs = [...document.querySelectorAll('.ol2-labs text')].map(t => t.textContent);
   const done = mo.run && mo.t - mo.t0 >= T - 1e-6;
   if (done && !labs.includes(T2 + ' s')) out.push('the stopwatch does not show the period ' + T2);
-  if (mo.run && !done && !labs.includes(((mo.t - mo.t0)).toFixed(2) + ' s') && !labs.includes((Math.round((mo.t - mo.t0) * 100) / 100).toFixed(2) + ' s')) out.push('the stopwatch does not show the time since letting go');
+  if (mo.run && !done && !labs.includes(window.ApPhysMath.fixed(mo.t - mo.t0, 2) + ' s')) out.push('the stopwatch does not show the time since letting go: ' + window.ApPhysMath.fixed(mo.t - mo.t0, 2) + ' in ' + labs.join('|'));
   if (!take && !mo.held && !ct.includes(T2 + ' s')) out.push('cause line ' + ct + ' (T ' + T2 + ')');
   // the trace's spacing: crossings of the rest line one period apart on the tape
   const win = (hang ? g.tapeX1 - g.tapeX0 : g.tapeY1 - g.tapeY0) / g.ts;

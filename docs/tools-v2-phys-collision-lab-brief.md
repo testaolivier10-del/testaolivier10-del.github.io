@@ -93,4 +93,9 @@ printed impulse (2%), the cause line's numbers.
 6. Momentum or energy? gets 37 more situations of the same seven kinds (the original seven first, unchanged).
 
 ## Checks (2026-12-22)
-See the end of this file (filled in by the final sweep run).
+Sweep, all ten widths light and dark: 88 states and 1034 checks per width, 0 failures (the dark runs assert the
+page is dark). `--frames` at 390 and 1440: 5970 and 5936 frames (Watch it in each tab, an arrow drag), 0 failures. Perf, CPU ×4 at 390 and 1440, a full drag of the main
+control: median frame 16.7 ms, p95 33.4 ms or less. `node --test scripts/test/apphys-*.test.mjs`: 171 pass; content
+check 0 failing; `build-apphys.mjs --check` clean; `check-site` and `check-weight` clean; `check-legibility` on the three
+pages: no findings; `check-tool-use` with a local copy of its list (the three pages added): one of each event per
+visit, frame v2, nothing under automation.
