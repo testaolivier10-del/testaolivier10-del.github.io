@@ -4,7 +4,7 @@
  "topic": "math-percents",
  "intro": "<p>On the exam's calculation question, a reader gives one point for the setup and one for the answer with its unit. This studio grades both, the way they do. Start with the unit chain: snap conversion factors onto a number and watch the units cancel until only the one you want is left. Then test yourself on every calculation type the exam uses, each scenario new every time.</p>",
  "howItWorksTitle": "How the studio grades you",
- "howItWorks": "<p><b>The setup box</b> reads what you type as Bluebook would: numbers, + − × ÷ (type * and /), ^ for powers, brackets, and units after a number (<code>(150 - 120) / 120 * 100</code>, <code>5000 kWh * 0.9 kg CO2/kWh</code>). It checks the value, the brackets around a difference before you divide, the × 100 for a percent, and that your units cancel to the answer's unit. It never uses eval.</p><p><b>The answer box</b> takes the number (2.5 million, 2.5e6 and 2,500,000 all work) and its unit separately, so you see which point you earned. Feedback names the slip: forgot × 100, divided by the new value, the 10% rule applied once too often, the doubling time not added to the year, a factor of 1,000 from a prefix.</p><p><b>Every key</b> comes from the same calculation recipes as the course's questions (ApEnvCalc), recomputed by a checker on 300 problems per scenario. Significant figures are not graded (the readers do not grade them); answers within 1% are right. Scenarios use invented numbers in realistic ranges.</p>",
+ "howItWorks": "<p><b>The setup box</b> reads what you type as Bluebook would: numbers, + − × ÷ (type * and /), ^ for powers, brackets, and units after a number (<code>(150 - 120) / 120 * 100</code>, <code>5000 kWh * 1.05 kg CO2/kWh</code>). It checks the value, the brackets around a difference before you divide, the × 100 for a percent, and that your units cancel to the answer's unit. It never uses eval.</p><p><b>The answer box</b> takes the number (2.5 million, 2.5e6 and 2,500,000 all work) and its unit separately, so you see which point you earned. Feedback names the slip: forgot × 100, divided by the new value, the 10% rule applied once too often, the doubling time not added to the year, a factor of 1,000 from a prefix.</p><p><b>Every key</b> comes from the same calculation recipes as the course's questions (ApEnvCalc), recomputed by a checker on 300 problems per scenario. Significant figures are not graded (the readers do not grade them); answers within 1% are right. Scenarios use invented numbers in realistic ranges.</p>",
  "explore": {
   "chains": [
    "plant",
@@ -416,7 +416,7 @@
     80,
     640
    ],
-   "amountStep": 40,
+   "amountStep": 10,
    "tu": "years",
    "unit": "g",
    "units": [
@@ -439,7 +439,7 @@
     16,
     96
    ],
-   "amountStep": 8,
+   "amountStep": 2,
    "tu": "days",
    "unit": "mg/kg",
    "units": [
@@ -572,7 +572,7 @@
    "types": [
     "emissions"
    ],
-   "lead": "A coal-fired power plant generates {v} kWh of electricity in a day. It releases 0.9 kg of CO₂ per kWh.",
+   "lead": "A coal-fired power plant generates {v} kWh of electricity in a day. It releases 1.05 kg of CO₂ per kWh, the U.S. average for coal plants.",
    "ask": "Calculate the CO₂ it releases that day, in metric tons (1 metric ton = 1,000 kg).",
    "start": [
     2000000,
@@ -583,7 +583,7 @@
    "startTyped": "kWh",
    "factors": [
     [
-     0.9,
+     1.05,
      "kg CO2",
      1,
      "kWh",

@@ -95,7 +95,7 @@ export function check(data, map) {
   for (const id of (data.explore && data.explore.chains) || []) {
     const scn = model.CHAINS[id];
     if (!scn) { errs.push(`explore chain "${id}" is not in the model`); continue; }
-    const units = ['bulb', 'bulbs'], bind = { CO2: 1 }, want = Expr.unitDims(typed(scn.target).replace(/\s*CO2\b/g, ''), units);
+    const units = ['bulb', 'bulbs', 'coal'], bind = { CO2: 1 }, want = Expr.unitDims(typed(scn.target).replace(/\s*CO2\b/g, ''), units);
     for (let v = scn.start.min; v <= scn.start.max; v += scn.start.step) {
       const fs = model.keyFactors(scn);
       if (fs.length !== scn.tray.filter(t => !t.decoy).length) { errs.push(`chain ${id}: the key does not use every real factor`); break; }

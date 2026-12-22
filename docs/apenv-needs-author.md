@@ -333,3 +333,39 @@ Teaching models and figures a person may want to check (each is said in the tool
 - Dose and response: the three chemicals stay invented; their curves now run to 240 mg/kg so Solvent Z's LD50
   (160) is inside the curve. The trout's mercury follows 0.5 × (1 − 0.7^age) ppm, a teaching curve.
 - Dose and response, food chain: factors 2, 3, 5 and 10 per step (the exam's simple rule); dots are exact place value.
+
+## Tools v2 lean group 3: Energy chain, Air pollution, Calculation studio (2026-12-22)
+Teaching models and figures a person may want to check (each is said in the tool's "?"):
+- Energy chain, lamp: incandescent 5% light (DOE says about 90% or more of its energy becomes heat), LED 33% (the same
+  light from about 9 W instead of 60 W). Real LED radiant efficiency varies (roughly 30% to 45%).
+- Energy chain, CO₂ by source (changed 2026-12-23, review M1): coal and gas are counted AT THE PLANT, the U.S. fleet's
+  figure from EIA (2.31 and 0.96 lb per kWh = 1,048 and 435 g; EIA "How much carbon dioxide is produced per kWh",
+  2023, which follows the heat rates used for the chain). The AR5 life cycle medians shown before (coal 820, gas 490)
+  were for newer plants worldwide and sat below the U.S. stack figure in the same table, which cannot be. No U.S.
+  fleet life cycle value was picked (it was not justified from sources at hand), so the tab says "at the plant" for
+  coal and gas and "life cycle" for the others; a fossil life cycle value would only be higher (mining, drilling,
+  methane leaks), so the comparison never flatters them. Wind, nuclear, hydro and solar keep the IPCC AR5 WGIII Annex
+  III medians (11, 12, 24, 48 g CO₂-eq per kWh), applied to the kWh made (home use ÷ 0.95). OPEN: if the author
+  wants a true like-for-like life cycle tab, pick and cite a U.S. fleet life cycle value for coal and gas that is at
+  least 1,048 and 435 g (for example from NETL's life cycle studies) and set `life` in the model (the test
+  `apenv-tool-lean3-review` M1 then needs the at-plant and life values kept apart).
+- Energy chain, stage splits inside each plant are typical values chosen so the product matches the EIA heat rate
+  within half a point (unchanged from the old tool).
+- Air pollution, smog model: a one-box model fitted to the classic timing (NO with the morning rush, NO₂ an hour
+  later, ozone early afternoon); ppb values are illustrative. The "cut exhaust 30%" drill answer (ozone falls) is the
+  model's and the AP answer; real cities can be VOC-limited, where cutting NOx alone can raise ozone. The drill cuts
+  both NOx and VOCs to stay true.
+- Air pollution, EPA animal limits: snails and clams 6.0, bass, crayfish and mayflies 5.5, trout and salamanders 5.0,
+  perch 4.5, frogs 4.0 (EPA "Effects of acid rain" chart; its text gives frogs about 4 and mayflies 5.5). Lake response
+  to granite or limestone is illustrative.
+- Air pollution, particulate matter is not asked primary or secondary (it is both); lead's fix is unleaded gasoline
+  (historical U.S. phase-out).
+- Calculation studio, coal plant chain (changed 2026-12-23, review M1): 10,777 BTU per kWh (EIA 2024 table 8.1),
+  about 18.7 million BTU per short ton of coal for power (was 19) and 2.0 tons of CO₂ per ton burned (97 kg CO₂ per
+  million BTU, EIA's coal factor). Together 2.31 lb (1.05 kg) of CO₂ per kWh, the same figure as Energy chain and the
+  coal-plant drill (now 1.05 kg per kWh, was 0.9). Coal rank changes both (subbituminous about 17, bituminous about 25
+  million BTU a ton).
+- Air pollution, inversion soundings (2026-12-23, should fix 2): ground temperatures and times are set per city
+  (Salt Lake City and Denver winter mornings −10 to 0 °C; Los Angeles summer marine layer 14 to 20 °C; Mexico City
+  dry season mornings 2 to 8 °C; no-inversion soundings are breezy afternoons). Illustrative, chosen to be plausible.
+- Air pollution, smog drill rush hour now 7:00 to 8:30 (2026-12-23, should fix 15); the one-box model is unchanged.

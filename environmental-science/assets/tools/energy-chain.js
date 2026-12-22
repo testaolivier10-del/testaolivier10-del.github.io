@@ -2,22 +2,13 @@
    ONLY (builder T3). Mounts into #app with ApEnvTools.mount; the model is
    ApEnvMath.energyChain (environmental-science/assets/tools/math/energy-chain.js), the
    content environmental-science/data/tools/energy-chain.json (served filtered as
-   assets/tool-data/energy-chain.json).
+   assets/tool-data/energy-chain.json). The frame is ApEnvTools.modes (Explore, then
+   Test yourself) on the Tool Studio.
 
-   Explore, two views:
-     Follow the energy  100 units of energy from the resource to the outlet:
-                        a flow band (its width is the energy left) through
-                        the plant drawn as its machines standing in a row
-                        (fuel, boiler or reactor or rotor, turbine,
-                        generator, pylons, home), with each step's loss
-                        peeling off below it: waste heat, except the wind a
-                        rotor does not catch, which stays in the wind (Betz). Tap a stage
-                        (or Tab to it) for what it loses and why. Control: the
-                        source chips. Details: a month of a home's
-                        electricity traced back to its fuel and CO2.
-     Compare sources    bars across the six sources for one measure (life-
-                        cycle CO2, efficiency, capacity factor), with tags for
-                        dispatchable and intermittent.
+   Explore (tools v2, docs/tools-v2-apenv-energy-chain-brief.md; kit assets/course/tool-kit2.js): two tabs, Energy
+   flow (100 units of energy as a gold packet dragged through the drawn chain, the heat each step loses rising off it
+   to the same measure) and CO2 by source (the home's meter against six plants, CO2 stacked in bags: coal and gas at the plant, the others life cycle).
+   See explore() below.
    Test yourself: ApEnvTools.drill over the model's generate(), each problem
    with a figure from its own numbers. */
 (function(){
@@ -36,6 +27,7 @@
     T.modes(app, { slug: 'energy-chain',
       explore: function(host){ ex = explore(host, data); },
       quiz: function(host){ quiz(host, data); },
+      onShow: function(m){ if(ex) ex.shown(m); },
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
@@ -62,108 +54,8 @@
     home: function(x, y, s){ return '<g class="ech-ic ech-ic-home"><path class="ech-house" d="M' + n2(x - 15 * s) + ' ' + n2(y - 1 * s) + 'L' + n2(x) + ' ' + n2(y - 15 * s) + 'L' + n2(x + 15 * s) + ' ' + n2(y - 1 * s) + 'v' + n2(17 * s) + 'h-' + n2(30 * s) + 'z"/><rect class="ech-window" x="' + n2(x - 4 * s) + '" y="' + n2(y + 3 * s) + '" width="' + n2(8 * s) + '" height="' + n2(8 * s) + '"/></g>'; }
   };
 
-  /* The flow. Wide screens: stages left to right, waste heat dropping
-     below. Phones: stages top to bottom, waste heat peeling off to the
-     right. Drawn in abstract coordinates (a along the flow, c across it)
-     and mapped to x, y by P(). */
   var SHORT = { 'Steam turbine': 'Turbine', 'Gas and steam turbines': 'Turbines', 'Water turbine': 'Turbine', 'Rotor blades': 'Rotor', 'Solar cells': 'Cells', 'Power lines': 'Power lines', 'Your outlet': 'Your outlet' };
-  function flowSvg(W, H, id, sel, o){
-    o = o || {};
-    var c = E.chain(id, 100), S = E.SOURCES[id], n = c.stages.length + 2, out = [], vert = W < 560;
-    var A0, A1, mid, bandMax, cEnd;
-    if(vert){ A0 = 22; A1 = H - 30; bandMax = Math.min(W * 0.26, 100); mid = W * 0.5; cEnd = W - 34; }
-    var step0 = vert ? 0 : (W - 40) / n, isz = vert ? 0.66 : Math.max(0.9, Math.min(2.1, step0 / 50, (H - 300) / 150)), icy = 34 + 22 * isz, gY = icy + 22 * isz + 4;
-    if(!vert){ A0 = 20; A1 = W - 20; bandMax = Math.min(H * 0.24, 130); mid = gY + 54 + bandMax / 2; cEnd = H - 92; }
-    var step = (A1 - A0) / n;
-    // Wind the rotor does not catch stays in the wind (Betz), it is not heat (tool review 2026-11).
-    function lostCls(st){ return st.id === 'rotor' ? ' is-wind' : ''; }
-    // the plant itself, wide screens: each machine drawn standing on the ground, joined by its pipe, shaft or wire
-    if(!vert){
-      out.push('<rect class="ech-sky" x="' + n2(A0) + '" y="26" width="' + n2(A1 - A0) + '" height="' + n2(gY - 26) + '" rx="10"/><rect class="ech-ground" x="' + n2(A0) + '" y="' + n2(gY - 6) + '" width="' + n2(A1 - A0) + '" height="10" rx="3"/>');
-      for(var li = 0; li < n - 1; li++){ var la = A0 + step * (li + 0.5), lb = A0 + step * (li + 1.5); out.push('<line class="ech-link' + (li === 0 ? ' is-res' : li >= n - 3 ? ' is-wire' : '') + '" x1="' + n2(la + 18 * isz) + '" y1="' + n2(icy) + '" x2="' + n2(lb - 18 * isz) + '" y2="' + n2(icy) + '"/>'); }
-    }
-    function at(i){ return A0 + step * (i + 0.5); }
-    function P(a, cc){ return vert ? n2(cc) + ' ' + n2(a) : n2(a) + ' ' + n2(cc); }
-    function hOf(e){ return Math.max(2.5, bandMax * e / 100); }
-    function T2(a, cc, s, cls, anchor){ return vert ? txt(cc, a, s, cls, anchor) : txt(a, cc, s, cls, anchor); }
-    // the first piece: the resource
-    out.push('<path class="ech-band" d="M' + P(at(0), mid - hOf(100) / 2) + 'L' + P(at(1), mid - hOf(100) / 2) + 'L' + P(at(1), mid + hOf(100) / 2) + 'L' + P(at(0), mid + hOf(100) / 2) + 'Z"/>');
-    c.stages.forEach(function(s, i){
-      var xa = at(i + 1), xb = at(i + 2), xm = (xa + xb) / 2, h0 = hOf(s.ein), h1 = hOf(s.eout), w = hOf(s.waste);
-      if(s.waste > 0.05){
-        var y0 = mid - h0 / 2 + h1, wx = xa + Math.min(step * 0.42, 34), aw = Math.max(5, w * 0.6), tip = wx - w / 2;
-        out.push('<path class="ech-waste' + lostCls(s) + (sel === i ? ' is-sel' : '') + '" d="M' + P(xa, y0) + 'C' + P(xa + step * 0.3, y0) + ' ' + P(wx, y0 + 10) + ' ' + P(wx, Math.max(y0 + 12, cEnd - 10)) + 'L' + P(wx - w, Math.max(y0 + 12, cEnd - 10)) + 'C' + P(wx - w, y0 + w + 6) + ' ' + P(xa + step * 0.15, mid + h0 / 2) + ' ' + P(xa, mid + h0 / 2) + 'Z"/>');
-        out.push('<path class="ech-wastehead' + lostCls(s) + '" d="M' + P(tip - aw, cEnd - 10) + 'L' + P(tip + aw, cEnd - 10) + 'L' + P(tip, cEnd) + 'Z"/>');
-        out.push(vert ? txt(cEnd + 4, tip + 4, f0(s.waste), 'ech-t ech-wv' + lostCls(s), 'start') : txt(tip, cEnd + 14, f0(s.waste) + (s.id === 'rotor' ? ' left in the wind' : ''), 'ech-t ech-wv' + lostCls(s), 'middle'));
-      }
-      out.push('<path class="ech-band" d="M' + P(xa, mid - h0 / 2) + 'C' + P(xm, mid - h0 / 2) + ' ' + P(xm, mid - h1 / 2) + ' ' + P(xb, mid - h1 / 2) + 'L' + P(xb, mid + h1 / 2) + 'C' + P(xm, mid + h1 / 2) + ' ' + P(xm, mid - h0 / 2 + h1) + ' ' + P(xa, mid - h0 / 2 + h1) + 'Z"/>');
-    });
-    // every number is in units of energy out of the 100 the fuel holds (= % of the fuel's energy)
-    out.push(vert ? txt(W - 4, A0 + 2, id === 'wind' ? 'Lost' : 'Heat lost', 'ech-t ech-s ech-c-heat', 'end') + txt(W - 4, A0 + 16, '(units)', 'ech-t ech-s ech-c-heat', 'end') : txt(A0, cEnd + 14, id === 'wind' ? 'Lost (units of the 100)' : 'Waste heat (units of the 100)', 'ech-t ech-s ech-c-heat'));
-    // the stage labels and tap targets
-    var labels = [{ name: S.name, k: S.icon, e: 100 }].concat(c.stages.map(function(s){ return { name: s.name, k: s.id === 'grid' ? 'grid' : s.id, e: s.eout, eff: s.eff }; })).concat([{ name: 'Your outlet', k: 'home', e: c.delivered }]);
-    labels.forEach(function(l, i){
-      var a = at(i), isStage = i > 0 && i < n - 1, on = sel === i - 1 && isStage, g = '';
-      g += '<g class="ech-node' + (on ? ' is-sel' : '') + (isStage ? ' is-tap' : '') + '"' + (isStage ? ' data-i="' + (i - 1) + '" tabindex="' + (o.static ? '-1' : '0') + '" role="button" aria-pressed="' + on + '" aria-label="' + esc(l.name + ': ' + Math.round(l.eff * 100) + '% efficient. Show what it loses.') + '"' : '') + '>';
-      if(vert){
-        g += '<rect class="ech-hit" x="2" y="' + n2(a - step / 2 + 2) + '" width="' + n2(mid - bandMax / 2 - 6) + '" height="' + n2(step - 4) + '" rx="10"/>';
-        g += (ICON[l.k] || ICON.gen)(24, a, 0.66);
-        g += txt(48, a - (isStage ? 2 : -4), esc(SHORT[l.name] || l.name), 'ech-t ech-name');
-        // pass 2: a stage's efficiency shows when it is tapped (the drill shows them all)
-        if(isStage && (on || o.static)) g += txt(48, a + 14, Math.round(l.eff * 100) + '% efficient', 'ech-t ech-eff ech-s');
-      } else {
-        g += '<rect class="ech-hit" x="' + n2(a - step / 2 + 2) + '" y="8" width="' + n2(step - 4) + '" height="' + n2(mid + bandMax / 2 + 26) + '" rx="10"/>';
-        g += (ICON[l.k] || ICON.gen)(a, icy, isz);
-        g += txt(a, 18, esc(l.name), 'ech-t ech-name', 'middle');
-        // the efficiency sits under the ground line, clear of the band and its waste heat
-        if(isStage && (on || o.static)) g += txt(a, gY + 22, Math.round(l.eff * 100) + '% efficient', 'ech-t ech-eff ech-s', 'middle');
-      }
-      g += '</g>';
-      out.push(g);
-      // values never sit on a flow: on a phone inside the band itself, on a
-      // wide screen in one row above the widest part of the band
-      if(i === 0) out.push(vert ? txt(mid, (at(0) + at(1)) / 2 + 5, '100', 'ech-t ech-ev ech-on-band', 'middle') : txt((at(0) + at(1)) / 2, mid + 5, '100', 'ech-t ech-ev ech-on-band', 'middle'));
-      // pass 3: what reaches you is written at the band's end, by the outlet
-      else if(!vert){ if(i === n - 1) out.push(txt(a + 8, mid + 5, f1(l.e), 'ech-t ech-ev ech-end', 'start')); else if(on || o.static) out.push(txt(a, mid - bandMax / 2 - 8, f0(l.e), 'ech-t ech-ev', 'middle')); }
-      // phone: halfway to the next stage, inside the band when it is wide enough, else just left of it
-      else if(i === n - 1) out.push(txt(mid, a + 16, f1(l.e), 'ech-t ech-ev', 'middle'));   // pass 3: the same figure as the To you pill
-      else out.push(txt(mid - bandMax / 2 - 6, a + step / 2 + 5, f0(l.e), 'ech-t ech-ev', 'end'));
-    });
-    // where the 100 units end up (wide screens with room)
-    if(!vert && H - cEnd > 80 && o.static){   // pass 2: the waste numbers under the band already say where the 100 go (Numbers & setup has the table)
-      var by = cEnd + 50, bx = A0, bw = A1 - A0, x = bx, parts = [{ v: c.delivered, cls: 'ech-band', t: 'Reaches you ' + f0(c.delivered) }].concat(c.stages.filter(function(s){ return s.waste > 0.05; }).map(function(s){ return { v: s.waste, cls: 'ech-waste', t: (SHORT[s.name] || s.name) + (s.id === 'rotor' ? ': left in the wind ' : ' ') + f0(s.waste), sel: c.stages.indexOf(s) === sel, wind: s.id === 'rotor' }; }));
-      out.push(txt(bx, by - 8, 'Where the 100 units end up', 'ech-t ech-b'));
-      parts.forEach(function(p){ var ww = bw * p.v / 100; out.push('<rect class="' + p.cls + (p.wind ? ' is-wind' : '') + (p.sel ? ' is-sel' : '') + '" x="' + n2(x) + '" y="' + n2(by) + '" width="' + n2(Math.max(1, ww - 2)) + '" height="22" rx="4"/>'); if(ww > p.t.length * 6.6 + 8) out.push(txt(x + ww / 2, by + 15, p.t, 'ech-t ech-s ech-b ' + (p.cls === 'ech-band' ? 'ech-on-band' : 'ech-on-heat'), 'middle')); x += ww; });
-    }
-    return '<svg class="ech-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + esc('Energy chain for ' + S.name.toLowerCase() + ': of 100 units of energy, ' + c.stages.map(function(s){ return s.name.toLowerCase() + ' passes ' + f1(s.eout); }).join(', ') + '; ' + f1(c.delivered) + ' reach the outlet, ' + f1(100 - c.delivered) + (id === 'wind' ? ' do not (most of it stays in the wind that passes the blades, the rest is heat).' : ' leave as heat.')) + '" xmlns="http://www.w3.org/2000/svg">' + out.join('') + '</svg>';
-  }
 
-  var MEASURES = [
-    { id: 'life', label: 'CO₂ per kWh', unit: 'g CO₂-eq per kWh, life cycle (IPCC median)', get: function(S){ return S.life; }, max: 900, low: true },
-    { id: 'eff', label: 'Efficiency', unit: '% of the resource’s energy that reaches your outlet', get: function(S, id){ return E.chain(id, 100).total; }, max: 100 },
-    { id: 'cf', label: 'Capacity factor', unit: '% of the year at full output (EIA, recent U.S. average)', get: function(S){ return S.cf; }, max: 100 }
-  ];
-  function compareSvg(W, H, mid, sel){
-    var Mz = MEASURES.filter(function(m){ return m.id === mid; })[0], out = [], phone = W < 560;
-    var L = phone ? 112 : 130, R = W - (phone ? 46 : 70), top = 34, rowH = (H - top - 18) / E.ORDER.length;
-    out.push(txt(L, 18, esc(Mz.unit), 'ech-t ech-s ech-muted'));
-    [0, 0.25, 0.5, 0.75, 1].forEach(function(f){ var x = L + (R - L) * f; out.push('<line class="ech-gl" x1="' + n2(x) + '" x2="' + n2(x) + '" y1="' + top + '" y2="' + n2(H - 16) + '"/>'); });
-    E.ORDER.forEach(function(id, i){
-      var S = E.SOURCES[id], v = Mz.get(S, id), y = top + rowH * i, bh = Math.min(26, rowH * 0.5), w = (R - L) * v / Mz.max;
-      out.push('<g class="ech-row' + (id === sel ? ' is-sel' : '') + '">');
-      out.push((ICON[S.icon])(phone ? 14 : 20, y + rowH / 2, phone ? 0.45 : 0.6));
-      out.push(txt(phone ? 30 : 42, y + rowH / 2 + (phone ? 0 : 5), esc(phone ? ({ gas: 'Gas', solar: 'Solar' })[id] || S.name : S.name), 'ech-t ech-rown'));
-      if(phone) out.push(txt(30, y + rowH / 2 + 14, S.intermittent ? 'Intermittent' : 'On demand', 'ech-t ech-s ' + (S.intermittent ? 'ech-c-warn' : 'ech-muted')));
-      out.push('<rect class="ech-bar ech-bar-' + (S.co2 > 0 ? 'fossil' : 'clean') + '" x="' + L + '" y="' + n2(y + (rowH - bh) / 2) + '" width="' + n2(Math.max(2, w)) + '" height="' + n2(bh) + '" rx="4"/>');
-      out.push(txt(L + Math.max(2, w) + 6, y + rowH / 2 + 5, f0(v), 'ech-t ech-ev'));
-      var tags = (S.intermittent ? 'Intermittent' : 'On demand');
-      if(!phone) out.push(txt(R + 64, y + rowH / 2 + 5, tags, 'ech-t ech-s ' + (S.intermittent ? 'ech-c-warn' : 'ech-muted'), 'end'));
-      out.push('</g>');
-    });
-    return '<svg class="ech-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(Mz.label + ' by source: ' + E.ORDER.map(function(id){ return E.SOURCES[id].name + ' ' + f0(Mz.get(E.SOURCES[id], id)); }).join(', ') + '.') + '" xmlns="http://www.w3.org/2000/svg">' + out.join('') + '</svg>';
-  }
-
-  /* ======================================================= explore */
   var WHY = {
     boil: 'Burning coal heats water in the boiler’s tubes to high-pressure steam. Some heat escapes with the hot exhaust up the stack.',
     burn: 'Natural gas burns in the gas turbine’s combustor; almost all its chemical energy becomes heat in the hot gas.',
@@ -177,104 +69,552 @@
     cell: 'Solar cells turn about 20% of the sunlight that hits them into DC electricity; the rest is reflected or heats the panel.',
     inv: 'An inverter changes the panels’ direct current to the alternating current the grid uses.'
   };
+
+  /* ------------------------------------------------------------ explore (tools v2)
+     docs/tools-v2-apenv-energy-chain-brief.md; kit assets/course/tool-kit2.js. Two tabs, one idea each:
+       Energy flow: 100 units of energy as a gold packet on a track that runs through the drawn chain (the resource,
+         the plant's machines, the power lines, your outlet, a lamp). Drag the packet's knob along the track: at each
+         step it shrinks to what the step passes on, and what the step loses rises off it as heat, drawn to the same
+         measure (area per unit) as the packet. Tap a source on the picture's board to change the chain; tap the lamp
+         to swap an incandescent bulb for an LED.
+       CO2: the same electricity from six sources side by side. Drag the home's meter: each source's CO2 (coal and gas at the plant, the others life cycle)
+         for that much electricity is drawn as bags of 25 kg stacked over its plant (the clean ones small, never zero). */
+  var LAMPS = { inc: { name: 'Incandescent bulb', short: 'Incandescent', eff: 0.05 }, led: { name: 'LED bulb', short: 'LED', eff: 0.33 } };
+  var RES = { coal: 'Coal', gas: 'Natural gas', nuclear: 'Uranium', hydro: 'Water behind the dam', wind: 'Wind', solar: 'Sunlight' };
+  var RES_S = { coal: 'Coal', gas: 'Gas', nuclear: 'Uranium', hydro: 'Dam', wind: 'Wind', solar: 'Sunlight' };
+  var GROUP = { coal: 'Coal power plant', gas: 'Gas power plant', nuclear: 'Nuclear power plant', hydro: 'Hydro plant', wind: 'Wind turbine', solar: 'Solar farm' };
+  var SHORTN = { 'Steam turbine': 'Turbine', 'Gas and steam turbines': 'Turbines', 'Water turbine': 'Turbine', 'Rotor blades': 'Rotor', 'Solar cells': 'Cells', 'Power lines': 'Lines' };
+  var SRC_NAME = { coal: 'Coal', gas: 'Natural gas', nuclear: 'Nuclear', hydro: 'Hydro', wind: 'Wind', solar: 'Solar' };
+  var SRC_S = { coal: 'Coal', gas: 'Gas', nuclear: 'Nuclear', hydro: 'Hydro', wind: 'Wind', solar: 'Solar' };
+  var BAG = 25, KWH0 = 900;
+  function fmtE(x){ return x >= 9.95 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toFixed(1); }
+  function grp(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function kgTxt(x){ return x >= 9.95 ? grp(x) : (Math.round(x * 10) / 10).toFixed(1); }
+
   function explore(host, data){
-    var LS = null, nid = T.nid('ech'), touched = false;
-    var st = { view: 'flow', id: 'coal', sel: null, measure: 'life', kwh: 900 };
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem ech-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Energy chain explorer</h2>' +
-      '<div class="ech-fig"></div>' +
-      '<div class="ech-ctl">' +
-        '<div class="ech-views ls-seg" role="group" aria-label="View"><button type="button" class="ech-view" data-v="flow" aria-pressed="true">Energy flow</button><button type="button" class="ech-view" data-v="cmp" aria-pressed="false">Compare</button></div>' +
-        '<div class="ech-srcs"></div>' +
-        '<div class="ech-meas ech-chips" role="group" aria-label="Measure" hidden>' + MEASURES.map(function(m){ return '<button type="button" class="tchip ech-m" data-m="' + m.id + '" aria-pressed="false">' + esc(m.label) + '</button>'; }).join('') + '</div>' +
-      '</div>' +
-      '<div class="ech-say"></div>' +
-      T.moreHtml('<div class="ech-home"></div>', 'a home’s month of electricity') +
-      '<div class="ech-nums"></div><p class="sr-only ech-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.ech-live'));
-    var cue = T.cue('Pick a power source, then tap a step to see where its energy goes.');
-    $('.ech-ctl').insertBefore(cue.el, $('.ech-ctl').firstChild);
-    // Pass 3: the six power sources are one select (it was six chips).
-    var srcSel = T.choiceSelect({ label: 'Power source', options: E.ORDER.map(function(id){ return { value: id, label: E.SOURCES[id].name }; }), value: st.id, onChange: function(v){ st.id = v; st.sel = null; act(); draw(); say($('.ech-say .bt-say-h').textContent); } });
-    $('.ech-srcs').appendChild(srcSel.el);
-    var sK = T.slider({ label: 'Electricity used at home', min: 100, max: 2000, step: 100, value: st.kwh, unit: 'kWh', onInput: function(v){ st.kwh = v; words(); } });
-    $('.ech-home').appendChild(sK.el);
-    $('.ech-home').insertAdjacentHTML('beforeend', '<div class="ech-homeout"></div>');
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    function size(){ var rc = $('.ech-fig').getBoundingClientRect(), w = Math.round(rc.width) || 640, h = Math.round(rc.height) || 0; if(!h || h < 220) h = Math.round(Math.max(300, Math.min(480, w * 0.62))); return [Math.max(300, Math.min(1400, w)), Math.min(800, h)]; }
-    function draw(){
-      var wh = size();
-      $('.ech-fig').innerHTML = st.view === 'flow' ? flowSvg(wh[0], wh[1], st.id, st.sel) : compareSvg(wh[0], wh[1], st.measure, st.id);
-      words();
+    var K = window.LevlKit2, LS = null;
+    var st = { tab: 'flow', src: 'coal', v: 0, lamp: 'inc', kwh: KWH0, mode: 'explore', take: false };
+    try{ var q0 = new URLSearchParams(location.search); if(q0.get('ch') === 'co2' || q0.get('ch') === 'flow') st.tab = q0.get('ch'); if(E.SOURCES[q0.get('src')]) st.src = q0.get('src'); }catch(e){}
+    var G = null, lastW = 0, lastH = 0, tour = null, raf = 0, shownP = 0, EL = {};
+    var stage = document.createElement('div'); stage.className = 'ecv';
+    var tabs = K.tabs({ label: 'Energy chain', value: st.tab, big: true, items: [{ value: 'flow', label: 'Energy flow' }, { value: 'co2', label: 'CO₂ by source' }], onChange: function(v){ hideCue(false); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { flow: 'How much of a fuel’s energy reaches your outlet', co2: 'How much CO₂ the same electricity puts out by source' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'ecv-scene';
+    sceneBox.innerHTML = '<svg class="ecv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="ecv-bg"></g><g class="ecv-mid"></g><g class="ecv-top"></g></svg><div class="ecv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.ecv-bg'), gMid = svg.querySelector('.ecv-mid'), gTop = svg.querySelector('.ecv-top'), fade = sceneBox.querySelector('.ecv-fade');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'ecv-lines';
+    var cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'ecv-ref';
+
+    /* ---------------------------------------------------- the chain: stations with the energy after each */
+    function stations(){
+      var c = E.chain(st.src, 100), L = LAMPS[st.lamp], out = [{ id: 'res', name: RES[st.src], short: RES_S[st.src], e: 100, loss: 0, eff: null }];
+      c.stages.forEach(function(s){ out.push({ id: s.id, name: s.name, short: SHORTN[s.name] || s.name, e: s.eout, loss: s.waste, eff: s.eff, wind: s.id === 'rotor' }); });
+      var last = out[out.length - 1].e;
+      out.push({ id: 'out', name: 'Your outlet', short: 'Outlet', e: last, loss: 0, eff: null });
+      out.push({ id: 'lamp', name: L.name, short: L.short, e: last * L.eff, loss: last * (1 - L.eff), eff: L.eff });
+      return out;
     }
-    function words(){
-      var c = E.chain(st.id, 100), S = E.SOURCES[st.id], head, why, pills = [], right = [];
-      if(st.view === 'flow'){
-        var s = st.sel != null ? c.stages[st.sel] : null;
-        head = s ? s.name + ': ' + Math.round(s.eff * 100) + '% efficient. Of ' + f1(s.ein) + ' units in, ' + f1(s.eout) + ' go on and ' + f1(s.waste) + ' leave as ' + s.lost + '.' : S.name + ': of 100 units of energy, ' + f1(c.delivered) + ' reach your outlet. ' + (st.id === 'wind' ? 'Of the other ' + f1(100 - c.delivered) + ', ' + f1(c.stages[0].waste) + ' stay in the wind that passes the blades and ' + f1(100 - c.delivered - c.stages[0].waste) + ' leave as heat.' : 'The other ' + f1(100 - c.delivered) + ' leave as heat along the way.') + ' Tap a machine to see its share.';
-        pills = [{ k: 'To you', html: f1(c.total) + '%', tone: 'readout' }];
-        right = [{ k: 'CO₂', html: S.co2 ? T.F(S.co2, 2) + ' lb/kWh' : 'none at plant', tone: S.co2 ? 'warn' : 'good' }];
-        why = (s ? '<p><b>' + esc(s.name) + '.</b> ' + esc(WHY[s.id] || '') + '</p>' : '') +
-          '<p><b>Efficiencies multiply.</b> Each step passes on only its share of what it receives, so the whole chain is the product: ' + c.stages.map(function(x){ return T.F(x.eff, 3).replace(/0+$/, ''); }).join(' × ') + ' × 100 = ' + f1(c.total) + '%. The chain is always less efficient than its weakest step.</p>' +
-          '<p><b>Energy is not destroyed</b> (the first law of thermodynamics): every unit that does not reach you is still there, as low-temperature heat in the air and water. It is just too spread out to do useful work (the second law).</p>' +
-          (S.heatRate ? '<p><b>The heat rate.</b> U.S. ' + S.name.toLowerCase() + ' plants burn about ' + big(S.heatRate) + ' BTU of fuel for each kWh (EIA, 2024). One kWh is 3,412 BTU, so the plant is 3,412 ÷ ' + big(S.heatRate) + ' = ' + f1(E.heatRateEff(S.heatRate)) + '% efficient.</p>' : '') +
-          '<p><b>Trade-offs.</b> ' + ({ coal: 'Cheap, reliable and dispatchable, but the most CO₂ per kWh, plus SO₂, NOx, mercury and particulates; mining scars land (strip mining, mountaintop removal).', gas: 'About half the CO₂ of coal per kWh and quick to ramp up and down, but still a fossil fuel; methane leaks (a strong greenhouse gas) and fracking’s water use and contamination risks.', nuclear: 'No CO₂ or air pollution at the plant and runs over 90% of the time, but radioactive waste that stays dangerous for thousands of years, thermal pollution from its cooling water, high cost, and rare but serious accidents.', hydro: 'No fuel and very efficient, but dams flood land, block fish migration, trap sediment and change water temperature downstream.', wind: 'No fuel or emissions while running, but intermittent (only when the wind blows), and turbines can kill birds and bats.', solar: 'No fuel or emissions while running, but intermittent (no output at night), with mining for panel materials and large land areas for big farms.' })[st.id] + '</p>';
+    var ST = stations();
+    function N(){ return ST.length - 1; }
+    function passed(){ return Math.min(N(), Math.floor(st.v + 1e-6)); }
+    function eAt(p){ var k = Math.floor(p), f = p - k; if(k >= N()) return ST[N()].e; return ST[k].e + (ST[k + 1].e - ST[k].e) * f; }
+    function lossShown(i, p){ return ST[i].loss * Math.max(0, Math.min(1, p - (i - 1))); }
+
+    /* ---------------------------------------------------- geometry */
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 96 : 84;
+      if(phone) return clamp(window.innerHeight - lh - 40, 560, 680);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 26, 420, 800);
+    }
+    function geo(W){
+      var g = { W: W, phone: W <= 640, wide: W >= 900 }, avail = availH(g.phone);
+      g.f = g.phone ? { lab: 12, num: 13, small: 11.5, pill: 12.5 } : { lab: 13.5, num: 15, small: 12.5, pill: 14 };
+      // the source board: one row on the picture's top (two rows of three on a phone)
+      var bw = g.phone ? Math.floor((W - 24 - 2 * 6) / 3) : Math.min(108, Math.floor((W - 40 - 5 * 8) / 6)), bh = g.phone ? 40 : 52;
+      g.board = ['coal', 'gas', 'nuclear', 'hydro', 'wind', 'solar'].map(function(id, i){ var r = g.phone ? Math.floor(i / 3) : 0, c = g.phone ? i % 3 : i; return { id: id, x: (g.phone ? 12 : 20) + c * (bw + (g.phone ? 6 : 8)), y: 10 + r * (bh + 6), w: bw, h: bh }; });
+      g.boardB = g.board[g.board.length - 1].y + bh;
+      g.R0 = g.phone ? 24 : clamp(W * 0.032, 30, 52);
+      g.sIcon = g.phone ? 23 : clamp(W * 0.032, 30, 52);
+      g.rail = g.sIcon + 2 * g.f.lab + 40;                                         // the knob's track runs this far under the stations
+      g.heatUp = g.sIcon * 1.25 + 7 + g.R0 * 0.9 * 3 + 6 + g.f.small + 4;               // room above a station for its heat and number
+      var flowH = g.phone ? g.boardB + 8 + 2 * g.heatUp + 2 * g.rail + 26 + 40 : g.boardB + 12 + g.heatUp + g.rail + 74;
+      g.H = st.tab === 'flow' ? Math.round(g.phone ? flowH + 16 : Math.max(400, flowH)) : Math.round(g.phone ? Math.max(flowH, 520) : Math.max(420, Math.min(avail, 640)));
+      return g;
+    }
+    /* the track: stations in one row (two on a phone: the plant on top, then right to left the lines, outlet and lamp) */
+    function trackGeo(){
+      var g = G, n = ST.length, plantN = n - 3, W = g.W, H = g.H, pts = [], s = g.sIcon;
+      if(!g.phone){
+        var top = g.boardB + 12 + g.heatUp, y = top + Math.max(0, (H - top - g.rail - 74) * 0.5);
+        var x0 = 70 + s * 0.5, x1 = W - 70;
+        for(var i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / (n - 1), y]);
+        g.rowY = [y];
+        g.poly = pts.map(function(p, i){ return { x: p[0], y: p[1], t: i }; });
       } else {
-        var Mz = MEASURES.filter(function(m){ return m.id === st.measure; })[0];
-        head = ({ life: 'Over their whole life cycle, coal and natural gas release far more CO₂ per kWh than nuclear, wind, hydro or solar.', eff: 'Hydro turns the most of its resource into electricity; fossil and nuclear plants lose most of theirs as waste heat.', cf: 'Nuclear runs at full output over 90% of the year; wind and solar only when the wind blows or the sun shines.' })[st.measure];
-        pills = [{ k: 'Measure', html: esc(Mz.label), tone: 'readout' }];
-        why = '<p><b>CO₂ per kWh.</b> Life-cycle numbers include mining, building the plant and its fuel, not just the smokestack, which is why wind and solar are not zero. Fossil fuels are still about 10 to 75 times higher.</p>' +
-          '<p><b>Efficiency is not everything.</b> Solar panels turn only about 20% of sunlight into electricity, but sunlight is free and endless; coal is about 32% efficient and its fuel is burned for good.</p>' +
-          '<p><b>Capacity factor and dispatch.</b> A plant that can be turned up when demand rises (coal, gas, nuclear, hydro) is dispatchable. Wind and solar are intermittent, so a grid that relies on them needs storage (batteries, pumped hydro) or backup.</p>';
+        var y1 = g.boardB + 8 + g.heatUp, y2 = y1 + g.rail + 26 + g.heatUp;
+        var L = 40, R = W - 62;
+        for(var a = 0; a < plantN; a++) pts.push([L + (R - L) * a / Math.max(1, plantN - 1), y1]);
+        // the bottom row runs right to left: lines, outlet, lamp
+        [R, (L + R) / 2 + 10, L + 6].forEach(function(x){ pts.push([x, y2]); });
+        g.rowY = [y1, y2];
+        g.poly = [];
+        pts.forEach(function(p, i){
+          g.poly.push({ x: p[0], y: p[1], t: i });
+          if(i === plantN - 1){ g.poly.push({ x: W - 24, y: y1, t: i + 0.35 }); g.poly.push({ x: W - 24, y: y2, t: i + 0.65 }); }
+        });
       }
-      T.explain($('.ech-say'), '<b>' + esc(head) + '</b>', why);
-      // a month at home
-      var fuelE = E.need(st.id, st.kwh), lbCO2 = S.co2 ? M.Calc().evaluate({ fn: 'emissions', args: [st.kwh / E.LOSS, S.co2] }) : 0;
-      var fuelLine = S.fuelPer ? '<li>About <b>' + f0(st.kwh / E.LOSS * S.fuelPer.v) + ' ' + esc(S.fuelPer.unit) + '</b> burned (EIA: ' + S.fuelPer.v + ' per kWh generated)</li>' : '';
-      var ho = $('.ech-homeout');
-      if(ho) ho.innerHTML = '<ul class="ech-homelist"><li>The plant must make ' + big(f0(st.kwh / E.LOSS)) + ' kWh (5% is lost in the lines)</li><li>That takes <b>' + big(f0(fuelE)) + ' kWh</b> = <b>' + big(f0(fuelE * E.BTU_KWH / 1e6)) + ' million BTU</b> of ' + esc(S.fuel) + '</li>' + fuelLine + '<li>CO₂ at the plant: <b>' + (S.co2 ? big(f0(lbCO2)) + ' lb' : 'none') + '</b></li></ul>';
-      $('.ech-nums').innerHTML = '<h3 class="ls-title-l">Step by step (100 units in)</h3><table class="ls-tbl"><thead><tr><th scope="col">Step</th><th scope="col">Efficiency</th><th scope="col">Passes on</th><th scope="col">Lost</th></tr></thead><tbody>' +
-        c.stages.map(function(s){ return '<tr><th scope="row">' + esc(s.name) + '</th><td class="r">' + Math.round(s.eff * 1000) / 10 + '%</td><td class="r">' + f1(s.eout) + '</td><td class="r">' + f1(s.waste) + '</td></tr>'; }).join('') +
-        '<tr><th scope="row">Whole chain</th><td class="r">' + f1(c.total) + '%</td><td class="r">' + f1(c.delivered) + '</td><td class="r">' + f1(100 - c.delivered) + '</td></tr></tbody></table>' +
-        '<h3 class="ls-title-l">Units that come up</h3><table class="ls-tbl"><tbody><tr><th scope="row">1 kWh</th><td>3,412 BTU = 3.6 million J</td></tr><tr><th scope="row">1 W</th><td>1 J per second (power is a rate)</td></tr><tr><th scope="row">kW × hours</th><td>kWh (energy is an amount)</td></tr><tr><th scope="row">1 short ton</th><td>2,000 lb</td></tr><tr><th scope="row">1 metric ton</th><td>1,000 kg</td></tr></tbody></table>';
-      if(LS){ LS.caption('<b>' + esc(head) + '</b>', 'explore'); LS.pills(pills, 'left', 'explore'); LS.pills(right, 'right', 'explore'); }
-      sync();
+      g.st = pts;
     }
-    function sync(){
-      var root = LS ? LS.root : host;
-      if(srcSel.value() !== st.id) srcSel.set(st.id);
-      root.querySelectorAll('.ech-view').forEach(function(b){ var on = b.getAttribute('data-v') === st.view; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
-      root.querySelectorAll('.ech-m').forEach(function(b){ var on = b.getAttribute('data-m') === st.measure; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
-      var ms = root.querySelector('.ech-meas'), ss = root.querySelector('.ech-srcs');
-      if(ms) ms.hidden = st.view !== 'cmp';
-      if(ss) ss.hidden = st.view !== 'flow';
+    function along(v, dy){
+      var P = G.poly; if(v <= P[0].t) return [P[0].x, P[0].y + dy];
+      for(var i = 1; i < P.length; i++) if(v <= P[i].t + 1e-9){ var a = P[i - 1], b = P[i], f = (v - a.t) / ((b.t - a.t) || 1); return [a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f + dy]; }
+      var z = P[P.length - 1]; return [z.x, z.y + dy];
     }
-    function pick(i){ st.sel = st.sel === i ? null : i; act(); draw(); var n = $('.ech-node[data-i="' + st.sel + '"]'); if(n) n.focus(); say($('.ech-say .bt-say-h').textContent); }
-    function onClick(e){
-      var b = e.target.closest('.ech-src'); if(b){ st.id = b.getAttribute('data-id'); st.sel = null; act(); draw(); say($('.ech-say .bt-say-h').textContent); return; }
-      var v = e.target.closest('.ech-view'); if(v){ st.view = v.getAttribute('data-v'); act(); draw(); say($('.ech-say .bt-say-h').textContent); return; }
-      var m = e.target.closest('.ech-m'); if(m){ st.measure = m.getAttribute('data-m'); act(); draw(); say($('.ech-say .bt-say-h').textContent); return; }
-      var n = e.target.closest('.ech-node.is-tap'); if(n){ pick(+n.getAttribute('data-i')); }
+    function nearestT(x, y, dy){
+      var P = G.poly, best = null, bd = Infinity;
+      for(var i = 1; i < P.length; i++){
+        var a = P[i - 1], b = P[i], ax = a.x, ay = a.y + dy, bx = b.x, by = b.y + dy, dx = bx - ax, dyy = by - ay, L2 = dx * dx + dyy * dyy || 1;
+        var f = clamp(((x - ax) * dx + (y - ay) * dyy) / L2, 0, 1), px = ax + dx * f, py = ay + dyy * f, d = Math.hypot(x - px, y - py);
+        if(d < bd){ bd = d; best = a.t + (b.t - a.t) * f; }
+      }
+      return best;
     }
-    function onKey(e){ var n = e.target.closest && e.target.closest('.ech-node.is-tap'); if(n && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); pick(+n.getAttribute('data-i')); } }
-    host.addEventListener('click', onClick); host.addEventListener('keydown', onKey);
+
+    /* ---------------------------------------------------- helpers */
+    var NS = 'http://www.w3.org/2000/svg';
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; x0 = clamp(x0, 4, G.W - w - 4); return '<g class="ecv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function defsOnce(){
+      if(defs.childNodes.length) return;
+      defs.innerHTML =
+        '<linearGradient id="ecv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-sky0"/><stop offset="1" class="ecv-sky1"/></linearGradient>' +
+        '<radialGradient id="ecv-gold" cx="0.38" cy="0.34" r="0.7"><stop offset="0" class="ecv-gold0"/><stop offset="1" class="ecv-gold1"/></radialGradient>' +
+        '<radialGradient id="ecv-heat" cx="0.5" cy="0.6" r="0.6"><stop offset="0" class="ecv-heat0"/><stop offset="1" class="ecv-heat1"/></radialGradient>' +
+        '<radialGradient id="ecv-wind" cx="0.5" cy="0.5" r="0.6"><stop offset="0" class="ecv-wind0"/><stop offset="1" class="ecv-wind1"/></radialGradient>' +
+        '<linearGradient id="ecv-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-metal0"/><stop offset="1" class="ecv-metal1"/></linearGradient>' +
+        '<linearGradient id="ecv-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-water0"/><stop offset="1" class="ecv-water1"/></linearGradient>';
+    }
+
+    /* ---------------------------------------------------- drawn things (centered at x, y; s = half size) */
+    function art(id, x, y, s){
+      var o = [], q = function(v){ return r1(v); };
+      if(id === 'coal'){   // a coal car on rails, heaped with coal
+        o.push('<rect class="ecv-steel" x="' + q(x - s * 1.1) + '" y="' + q(y - s * 0.1) + '" width="' + q(s * 2.2) + '" height="' + q(s * 0.75) + '" rx="' + q(s * 0.08) + '"/>');
+        o.push('<path class="ecv-coal" d="M' + q(x - s * 1.05) + ' ' + q(y - s * 0.08) + ' Q' + q(x - s * 0.6) + ' ' + q(y - s * 0.75) + ' ' + q(x - s * 0.1) + ' ' + q(y - s * 0.55) + ' Q' + q(x + s * 0.35) + ' ' + q(y - s * 0.95) + ' ' + q(x + s * 1.05) + ' ' + q(y - s * 0.08) + ' Z"/>');
+        [-0.6, 0.6].forEach(function(d){ o.push('<circle class="ecv-wheel" cx="' + q(x + d * s) + '" cy="' + q(y + s * 0.72) + '" r="' + q(s * 0.2) + '"/>'); });
+        o.push('<line class="ecv-railline" x1="' + q(x - s * 1.4) + '" x2="' + q(x + s * 1.4) + '" y1="' + q(y + s * 0.93) + '" y2="' + q(y + s * 0.93) + '"/>');
+      } else if(id === 'gas'){   // a wellhead with a flow valve and a pipe
+        o.push('<rect class="ecv-ground2" x="' + q(x - s * 1.2) + '" y="' + q(y + s * 0.62) + '" width="' + q(s * 2.4) + '" height="' + q(s * 0.32) + '" rx="3"/>');
+        o.push('<rect class="ecv-pipe" x="' + q(x - s * 0.14) + '" y="' + q(y - s * 0.75) + '" width="' + q(s * 0.28) + '" height="' + q(s * 1.4) + '"/>');
+        o.push('<rect class="ecv-pipe" x="' + q(x - s * 0.5) + '" y="' + q(y - s * 0.3) + '" width="' + q(s * 1.0) + '" height="' + q(s * 0.22) + '" rx="2"/>');
+        o.push('<circle class="ecv-valve" cx="' + q(x) + '" cy="' + q(y - s * 0.82) + '" r="' + q(s * 0.32) + '"/><path class="ecv-valvex" d="M' + q(x - s * 0.22) + ' ' + q(y - s * 0.82) + 'h' + q(s * 0.44) + 'M' + q(x) + ' ' + q(y - s * 1.04) + 'v' + q(s * 0.44) + '"/>');
+        o.push('<rect class="ecv-pipe" x="' + q(x + s * 0.14) + '" y="' + q(y + s * 0.2) + '" width="' + q(s * 1.0) + '" height="' + q(s * 0.22) + '" rx="2"/>');
+      } else if(id === 'nuclear'){   // a fuel assembly: pellets in rods
+        for(var k = -2; k <= 2; k++){ o.push('<rect class="ecv-rod" x="' + q(x + k * s * 0.32 - s * 0.11) + '" y="' + q(y - s * 0.85) + '" width="' + q(s * 0.22) + '" height="' + q(s * 1.6) + '" rx="' + q(s * 0.1) + '"/>'); }
+        o.push('<rect class="ecv-steel" x="' + q(x - s * 0.85) + '" y="' + q(y - s * 0.95) + '" width="' + q(s * 1.7) + '" height="' + q(s * 0.16) + '" rx="2"/><rect class="ecv-steel" x="' + q(x - s * 0.85) + '" y="' + q(y + s * 0.72) + '" width="' + q(s * 1.7) + '" height="' + q(s * 0.16) + '" rx="2"/>');
+      } else if(id === 'hydro'){   // a reservoir behind a concrete dam
+        o.push('<path class="ecv-res" d="M' + q(x - s * 1.3) + ' ' + q(y - s * 0.4) + ' H' + q(x + s * 0.3) + ' V' + q(y + s * 0.85) + ' H' + q(x - s * 1.3) + ' Z"/>');
+        o.push('<path class="ecv-dam" d="M' + q(x + s * 0.25) + ' ' + q(y - s * 0.75) + ' H' + q(x + s * 0.55) + ' L' + q(x + s * 1.05) + ' ' + q(y + s * 0.85) + ' H' + q(x + s * 0.25) + ' Z"/>');
+        o.push('<path class="ecv-wavel" d="M' + q(x - s * 1.2) + ' ' + q(y - s * 0.22) + ' q' + q(s * 0.2) + ' ' + q(-s * 0.1) + ' ' + q(s * 0.4) + ' 0 t' + q(s * 0.4) + ' 0 t' + q(s * 0.4) + ' 0"/>');
+      } else if(id === 'wind'){   // moving air
+        [-0.45, 0, 0.45].forEach(function(d, i){ o.push('<path class="ecv-gust" d="M' + q(x - s * 1.1) + ' ' + q(y + d * s) + ' C' + q(x - s * 0.4) + ' ' + q(y + d * s - s * 0.2) + ' ' + q(x + s * 0.2) + ' ' + q(y + d * s + s * 0.2) + ' ' + q(x + s * (0.8 + i * 0.15)) + ' ' + q(y + d * s) + '"/>'); });
+      } else if(id === 'solar'){   // the sun
+        o.push('<circle class="ecv-sun" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.55) + '"/>');
+        for(var a = 0; a < 8; a++){ var an = a * Math.PI / 4; o.push('<line class="ecv-ray" x1="' + q(x + Math.cos(an) * s * 0.72) + '" y1="' + q(y + Math.sin(an) * s * 0.72) + '" x2="' + q(x + Math.cos(an) * s * 1.0) + '" y2="' + q(y + Math.sin(an) * s * 1.0) + '"/>'); }
+      } else if(id === 'boil' || id === 'burn'){   // a firebox with flames under boiler tubes
+        o.push('<rect class="ecv-mach" x="' + q(x - s * 0.8) + '" y="' + q(y - s * 0.9) + '" width="' + q(s * 1.6) + '" height="' + q(s * 1.8) + '" rx="' + q(s * 0.12) + '"/>');
+        o.push('<rect class="ecv-fire" x="' + q(x - s * 0.55) + '" y="' + q(y + s * 0.05) + '" width="' + q(s * 1.1) + '" height="' + q(s * 0.6) + '" rx="3"/>');
+        o.push('<path class="ecv-flame" d="M' + q(x - s * 0.35) + ' ' + q(y + s * 0.6) + ' q' + q(-s * 0.1) + ' ' + q(-s * 0.35) + ' ' + q(s * 0.12) + ' ' + q(-s * 0.5) + ' q' + q(0) + ' ' + q(s * 0.25) + ' ' + q(s * 0.18) + ' ' + q(s * 0.22) + ' q' + q(s * 0.05) + ' ' + q(-s * 0.3) + ' ' + q(s * 0.25) + ' ' + q(-s * 0.38) + ' q' + q(s * 0.15) + ' ' + q(s * 0.4) + ' ' + q(0) + ' ' + q(s * 0.66) + ' Z"/>');
+        for(var t = 0; t < 3; t++) o.push('<line class="ecv-tube" x1="' + q(x - s * 0.55) + '" x2="' + q(x + s * 0.55) + '" y1="' + q(y - s * 0.6 + t * s * 0.2) + '" y2="' + q(y - s * 0.6 + t * s * 0.2) + '"/>');
+      } else if(id === 'core'){   // a reactor vessel with rods
+        o.push('<path class="ecv-mach" d="M' + q(x - s * 0.7) + ' ' + q(y + s * 0.9) + ' V' + q(y - s * 0.3) + ' A' + q(s * 0.7) + ' ' + q(s * 0.7) + ' 0 0 1 ' + q(x + s * 0.7) + ' ' + q(y - s * 0.3) + ' V' + q(y + s * 0.9) + ' Z"/>');
+        [-0.35, 0, 0.35].forEach(function(d){ o.push('<rect class="ecv-glow" x="' + q(x + d * s - s * 0.08) + '" y="' + q(y - s * 0.2) + '" width="' + q(s * 0.16) + '" height="' + q(s * 0.9) + '" rx="2"/>'); });
+      } else if(id === 'turb'){   // a turbine wheel
+        o.push('<circle class="ecv-mach" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.88) + '"/>');
+        for(var b = 0; b < 10; b++){ var bn = b * Math.PI / 5; o.push('<path class="ecv-vane" d="M' + q(x + Math.cos(bn) * s * 0.18) + ' ' + q(y + Math.sin(bn) * s * 0.18) + ' Q' + q(x + Math.cos(bn + 0.45) * s * 0.55) + ' ' + q(y + Math.sin(bn + 0.45) * s * 0.55) + ' ' + q(x + Math.cos(bn + 0.2) * s * 0.78) + ' ' + q(y + Math.sin(bn + 0.2) * s * 0.78) + '"/>'); }
+        o.push('<circle class="ecv-hub" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.16) + '"/>');
+      } else if(id === 'gen'){   // a generator: a drum with coils and a bolt
+        o.push('<rect class="ecv-mach" x="' + q(x - s * 0.9) + '" y="' + q(y - s * 0.62) + '" width="' + q(s * 1.8) + '" height="' + q(s * 1.24) + '" rx="' + q(s * 0.5) + '"/>');
+        for(var c = -2; c <= 2; c++) o.push('<line class="ecv-coil" x1="' + q(x + c * s * 0.28) + '" x2="' + q(x + c * s * 0.28) + '" y1="' + q(y - s * 0.55) + '" y2="' + q(y + s * 0.55) + '"/>');
+        o.push('<path class="ecv-bolt" d="M' + q(x + s * 0.12) + ' ' + q(y - s * 0.45) + ' l' + q(-s * 0.36) + ' ' + q(s * 0.5) + ' h' + q(s * 0.24) + ' l' + q(-s * 0.12) + ' ' + q(s * 0.4) + ' l' + q(s * 0.36) + ' ' + q(-s * 0.5) + ' h' + q(-s * 0.24) + ' Z"/>');
+      } else if(id === 'pen'){   // the penstock pipe
+        o.push('<path class="ecv-penp" d="M' + q(x - s * 0.95) + ' ' + q(y - s * 0.7) + ' Q' + q(x - s * 0.1) + ' ' + q(y - s * 0.6) + ' ' + q(x + s * 0.1) + ' ' + q(y + s * 0.1) + ' L' + q(x + s * 0.95) + ' ' + q(y + s * 0.7) + '"/>');
+        o.push('<path class="ecv-penw" d="M' + q(x - s * 0.95) + ' ' + q(y - s * 0.7) + ' Q' + q(x - s * 0.1) + ' ' + q(y - s * 0.6) + ' ' + q(x + s * 0.1) + ' ' + q(y + s * 0.1) + ' L' + q(x + s * 0.95) + ' ' + q(y + s * 0.7) + '"/>');
+      } else if(id === 'rotor'){   // three blades on a tower
+        o.push('<path class="ecv-tower" d="M' + q(x - s * 0.08) + ' ' + q(y + s * 1.0) + ' L' + q(x - s * 0.04) + ' ' + q(y - s * 0.1) + ' H' + q(x + s * 0.04) + ' L' + q(x + s * 0.08) + ' ' + q(y + s * 1.0) + ' Z"/>');
+        for(var d = 0; d < 3; d++){ var dn = (d * 120 - 90) * Math.PI / 180; o.push('<path class="ecv-blade" d="M' + q(x) + ' ' + q(y - s * 0.1) + ' L' + q(x + Math.cos(dn) * s * 0.98) + ' ' + q(y - s * 0.1 + Math.sin(dn) * s * 0.98) + ' L' + q(x + Math.cos(dn + 0.3) * s * 0.3) + ' ' + q(y - s * 0.1 + Math.sin(dn + 0.3) * s * 0.3) + ' Z"/>'); }
+        o.push('<circle class="ecv-hub" cx="' + q(x) + '" cy="' + q(y - s * 0.1) + '" r="' + q(s * 0.12) + '"/>');
+      } else if(id === 'gear'){
+        o.push('<circle class="ecv-mach" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.6) + '"/>');
+        for(var e = 0; e < 10; e++){ var en = e * Math.PI / 5; o.push('<rect class="ecv-mach" x="' + q(x + Math.cos(en) * s * 0.7 - s * 0.12) + '" y="' + q(y + Math.sin(en) * s * 0.7 - s * 0.12) + '" width="' + q(s * 0.24) + '" height="' + q(s * 0.24) + '" rx="1"/>'); }
+        o.push('<circle class="ecv-hub" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.2) + '"/>');
+      } else if(id === 'cell'){   // a tilted panel
+        o.push('<path class="ecv-panel" d="M' + q(x - s * 1.0) + ' ' + q(y + s * 0.55) + ' L' + q(x - s * 0.55) + ' ' + q(y - s * 0.6) + ' H' + q(x + s * 0.95) + ' L' + q(x + s * 0.55) + ' ' + q(y + s * 0.55) + ' Z"/>');
+        for(var f = 1; f < 4; f++) o.push('<line class="ecv-pgrid" x1="' + q(x - s * 1.0 + f * s * 0.39) + '" y1="' + q(y + s * 0.55) + '" x2="' + q(x - s * 0.55 + f * s * 0.375) + '" y2="' + q(y - s * 0.6) + '"/>');
+        o.push('<line class="ecv-pgrid" x1="' + q(x - s * 0.78) + '" y1="' + q(y) + '" x2="' + q(x + s * 0.75) + '" y2="' + q(y) + '"/>');
+        o.push('<line class="ecv-steel-l" x1="' + q(x) + '" y1="' + q(y + s * 0.55) + '" x2="' + q(x) + '" y2="' + q(y + s * 0.95) + '"/>');
+      } else if(id === 'inv'){
+        o.push('<rect class="ecv-mach" x="' + q(x - s * 0.7) + '" y="' + q(y - s * 0.6) + '" width="' + q(s * 1.4) + '" height="' + q(s * 1.2) + '" rx="' + q(s * 0.14) + '"/><path class="ecv-sine" d="M' + q(x - s * 0.45) + ' ' + q(y) + ' q' + q(s * 0.22) + ' ' + q(-s * 0.45) + ' ' + q(s * 0.45) + ' 0 t' + q(s * 0.45) + ' 0"/>');
+      } else if(id === 'grid'){   // a pylon
+        o.push('<path class="ecv-pylon" d="M' + q(x - s * 0.55) + ' ' + q(y + s * 1.0) + ' L' + q(x - s * 0.12) + ' ' + q(y - s * 0.95) + ' H' + q(x + s * 0.12) + ' L' + q(x + s * 0.55) + ' ' + q(y + s * 1.0) + ' M' + q(x - s * 0.75) + ' ' + q(y - s * 0.6) + ' H' + q(x + s * 0.75) + ' M' + q(x - s * 0.55) + ' ' + q(y - s * 0.2) + ' H' + q(x + s * 0.55) + ' M' + q(x - s * 0.36) + ' ' + q(y + s * 0.3) + ' L' + q(x + s * 0.4) + ' ' + q(y - s * 0.2) + ' M' + q(x + s * 0.36) + ' ' + q(y + s * 0.3) + ' L' + q(x - s * 0.4) + ' ' + q(y - s * 0.2) + '"/>');
+      } else if(id === 'out'){   // a wall outlet
+        o.push('<rect class="ecv-plate" x="' + q(x - s * 0.45) + '" y="' + q(y - s * 0.6) + '" width="' + q(s * 0.9) + '" height="' + q(s * 1.2) + '" rx="' + q(s * 0.16) + '"/>');
+        [-0.25, 0.25].forEach(function(d){ o.push('<rect class="ecv-slot" x="' + q(x - s * 0.2) + '" y="' + q(y + d * s - s * 0.12) + '" width="' + q(s * 0.1) + '" height="' + q(s * 0.24) + '"/><rect class="ecv-slot" x="' + q(x + s * 0.1) + '" y="' + q(y + d * s - s * 0.12) + '" width="' + q(s * 0.1) + '" height="' + q(s * 0.24) + '"/>'); });
+      } else if(id === 'lamp'){   // a hanging bulb, lit by the light that reached it
+        o.push('<line class="ecv-cord" x1="' + q(x) + '" x2="' + q(x) + '" y1="' + q(y - s * 1.0) + '" y2="' + q(y - s * 0.55) + '"/>');
+        o.push('<rect class="ecv-cap" x="' + q(x - s * 0.18) + '" y="' + q(y - s * 0.6) + '" width="' + q(s * 0.36) + '" height="' + q(s * 0.24) + '" rx="2"/>');
+        o.push(st.lamp === 'led' ? '<path class="ecv-bulb is-led" d="M' + q(x - s * 0.4) + ' ' + q(y - s * 0.36) + ' H' + q(x + s * 0.4) + ' V' + q(y + s * 0.1) + ' A' + q(s * 0.4) + ' ' + q(s * 0.4) + ' 0 0 1 ' + q(x - s * 0.4) + ' ' + q(y + s * 0.1) + ' Z"/>' : '<circle class="ecv-bulb" cx="' + q(x) + '" cy="' + q(y) + '" r="' + q(s * 0.45) + '"/><path class="ecv-fil" d="M' + q(x - s * 0.18) + ' ' + q(y) + ' q' + q(s * 0.09) + ' ' + q(-s * 0.2) + ' ' + q(s * 0.18) + ' 0 t' + q(s * 0.18) + ' 0"/>');
+      }
+      return o.join('');
+    }
+    /* the small plant drawn for a source (the board and the CO2 tab) */
+    function plantArt(id, x, y, s){   // (x, y) = middle of its ground line; s = scale
+      var o = [], q = r1;
+      if(id === 'coal' || id === 'gas'){
+        o.push('<rect class="ecv-bld" x="' + q(x - s * 1.0) + '" y="' + q(y - s * 0.9) + '" width="' + q(s * 1.5) + '" height="' + q(s * 0.9) + '" rx="2"/>');
+        o.push('<rect class="ecv-stack' + (id === 'gas' ? ' is-gas' : '') + '" x="' + q(x + s * 0.6) + '" y="' + q(y - s * (id === 'coal' ? 2.0 : 1.4)) + '" width="' + q(s * 0.26) + '" height="' + q(s * (id === 'coal' ? 2.0 : 1.4)) + '"/>');
+        if(id === 'coal') o.push('<path class="ecv-coal" d="M' + q(x - s * 1.4) + ' ' + q(y) + ' Q' + q(x - s * 1.2) + ' ' + q(y - s * 0.45) + ' ' + q(x - s * 0.95) + ' ' + q(y) + ' Z"/>');
+        else o.push('<rect class="ecv-pipe" x="' + q(x - s * 1.5) + '" y="' + q(y - s * 0.3) + '" width="' + q(s * 0.55) + '" height="' + q(s * 0.14) + '"/>');
+        o.push('<rect class="ecv-win" x="' + q(x - s * 0.75) + '" y="' + q(y - s * 0.6) + '" width="' + q(s * 0.3) + '" height="' + q(s * 0.22) + '"/><rect class="ecv-win" x="' + q(x - s * 0.25) + '" y="' + q(y - s * 0.6) + '" width="' + q(s * 0.3) + '" height="' + q(s * 0.22) + '"/>');
+      } else if(id === 'nuclear'){
+        o.push('<path class="ecv-tower2" d="M' + q(x - s * 0.8) + ' ' + q(y) + ' Q' + q(x - s * 0.35) + ' ' + q(y - s * 0.9) + ' ' + q(x - s * 0.55) + ' ' + q(y - s * 1.7) + ' H' + q(x + s * 0.55) + ' Q' + q(x + s * 0.35) + ' ' + q(y - s * 0.9) + ' ' + q(x + s * 0.8) + ' ' + q(y) + ' Z"/>');
+        o.push('<path class="ecv-dome" d="M' + q(x + s * 0.75) + ' ' + q(y) + ' V' + q(y - s * 0.55) + ' A' + q(s * 0.4) + ' ' + q(s * 0.4) + ' 0 0 1 ' + q(x + s * 1.55) + ' ' + q(y - s * 0.55) + ' V' + q(y) + ' Z"/>');
+      } else if(id === 'hydro'){
+        o.push('<path class="ecv-res" d="M' + q(x - s * 1.5) + ' ' + q(y - s * 1.1) + ' H' + q(x - s * 0.1) + ' V' + q(y) + ' H' + q(x - s * 1.5) + ' Z"/>');
+        o.push('<path class="ecv-dam" d="M' + q(x - s * 0.15) + ' ' + q(y - s * 1.3) + ' H' + q(x + s * 0.15) + ' L' + q(x + s * 0.65) + ' ' + q(y) + ' H' + q(x - s * 0.15) + ' Z"/>');
+        o.push('<path class="ecv-river" d="M' + q(x + s * 0.65) + ' ' + q(y - s * 0.12) + ' H' + q(x + s * 1.5) + ' V' + q(y) + ' H' + q(x + s * 0.65) + ' Z"/>');
+      } else if(id === 'wind'){
+        o.push('<path class="ecv-tower" d="M' + q(x - s * 0.1) + ' ' + q(y) + ' L' + q(x - s * 0.05) + ' ' + q(y - s * 1.6) + ' H' + q(x + s * 0.05) + ' L' + q(x + s * 0.1) + ' ' + q(y) + ' Z"/>');
+        for(var d = 0; d < 3; d++){ var dn = (d * 120 - 90 + 15) * Math.PI / 180; o.push('<path class="ecv-blade" d="M' + q(x) + ' ' + q(y - s * 1.6) + ' L' + q(x + Math.cos(dn) * s * 0.95) + ' ' + q(y - s * 1.6 + Math.sin(dn) * s * 0.95) + ' L' + q(x + Math.cos(dn + 0.3) * s * 0.3) + ' ' + q(y - s * 1.6 + Math.sin(dn + 0.3) * s * 0.3) + ' Z"/>'); }
+      } else if(id === 'solar'){
+        [-0.75, 0.25].forEach(function(d){ o.push('<path class="ecv-panel" d="M' + q(x + d * s - s * 0.45) + ' ' + q(y - s * 0.12) + ' L' + q(x + d * s - s * 0.2) + ' ' + q(y - s * 0.75) + ' H' + q(x + d * s + s * 0.55) + ' L' + q(x + d * s + s * 0.3) + ' ' + q(y - s * 0.12) + ' Z"/>'); });
+      }
+      return o.join('');
+    }
+
+    /* ---------------------------------------------------- controls on the picture */
+    var knob = K.handle(layer, { key: 'apenv-ech-packet', label: 'Energy: drag it along the chain, from the resource to the lamp', value: st.v, min: 0, max: 8, step: 0.02,
+      at: function(v){ return G && G.poly ? along(v, G.rail) : [0, 0]; },
+      pick: function(x, y){ if(!G || !G.poly) return null; return clamp(nearestT(x, y, G.rail), 0, N()); },
+      dir: function(v){ if(!G || !G.poly) return 0; var a = along(Math.max(0, v - 0.05), 0), b = along(Math.min(N(), v + 0.05), 0); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; },
+      keys: function(v, k){ if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(N(), Math.floor(v + 1e-6) + 1); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(0, Math.ceil(v - 1e-6) - 1); if(k === 'Home') return 0; if(k === 'End') return N(); return null; },
+      valuetext: function(v){ var p = Math.min(N(), Math.floor(v + 1e-6)); return 'At ' + ST[p].name + ': ' + fmtE(ST[p].e) + ' of 100 units left'; },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ tourDid('drag'); st.v = v; st.take = false; go(); },
+      onEnd: function(){ if(passed() >= N()){ st.take = true; paint(); } } });
+    var srcTaps = ['coal', 'gas', 'nuclear', 'hydro', 'wind', 'solar'].map(function(id){ return K.tap(layer, { label: SRC_NAME[id] + ': follow its energy', box: [0, 0, 10, 10], pressed: id === st.src, chip: false,
+      onClick: function(){ hideCue(true); tourDid('src'); setSrc(id); } }); });
+    var lampTap = K.tap(layer, { label: 'Lamp: swap the incandescent bulb and the LED', box: [0, 0, 10, 10], chip: false,
+      onClick: function(){ hideCue(true); tourDid('lamp'); st.lamp = st.lamp === 'inc' ? 'led' : 'inc'; ST = stations(); st.take = false; xfade(); drawFlowStatic(); paint(); } });
+    var meter = K.drag(layer, { key: 'apenv-ech-meter', label: 'Electricity used at home in a month: drag the meter', min: 100, max: 2000, step: 50, value: st.kwh, chip: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return v + ' kWh a month'; }, tag: function(v){ return grp(v) + ' kWh'; }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); tourDid('meter'); st.kwh = v; st.take = false; paint(); },
+      onEnd: function(){ st.take = true; paint(); } });
+    var cue = K.cue(layer, { key: 'apenv-ech-packet', text: 'Drag the energy along', side: 'right', at: function(){ if(!G || !G.poly) return [0, 0]; if(st.tab === 'co2') return [G.mtrack[0] + 24, G.mtrack[1] - 40]; var p = along(st.v, G.rail); return [p[0] + 26, p[1]]; } });
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+
+    /* ---------------------------------------------------- tabs and sources */
+    function setTab(v){
+      stopAnim(); st.tab = v; st.take = false; hideCue(false);
+      head.purpose(PURPOSE[v]); urlSet();
+      xfade(); layoutNow(true); refHtml();
+    }
+    function setSrc(id){
+      if(id === st.src) return;
+      stopAnim(); st.src = id; ST = stations(); st.v = 0; shownP = 0; knob.value(0); knob.knob.setAttribute('aria-valuemax', String(N())); st.take = false;
+      srcTaps.forEach(function(t, i){ t.pressed(['coal', 'gas', 'nuclear', 'hydro', 'wind', 'solar'][i] === id); });
+      urlSet(); xfade(); layoutNow(true);
+    }
+    function urlSet(){ try{ var u = new URL(location.href); u.searchParams.set('ch', st.tab); u.searchParams.set('src', st.src); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){} }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function stopAnim(){ cancelAnimationFrame(raf); raf = 0; shownP = passed(); }
+
+    /* the packet eases from one station's energy to the next as it passes (about 0.3 s a step) */
+    function go(){
+      var want = passed();
+      if(K.reduced()){ if(shownP !== want){ shownP = want; xfade(); } paint(); return; }
+      if(Math.abs(shownP - want) < 1e-3){ shownP = want; paint(); return; }
+      if(raf) { paint(); return; }
+      var last = 0;
+      function step(ts){
+        if(!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+        var target = passed(), sp = Math.max(3.2, Math.abs(target - shownP) * 4);
+        if(shownP < target) shownP = Math.min(target, shownP + sp * dt); else shownP = Math.max(target, shownP - sp * dt);
+        paint();
+        if(Math.abs(shownP - target) < 1e-4){ shownP = target; raf = 0; paint(); return; }
+        raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    /* ---------------------------------------------------- Energy flow */
+    function drawFlowStatic(){
+      trackGeo();
+      var g = G, f = g.f, out = [], s = g.sIcon;
+      out.push('<rect x="0" y="0" width="' + g.W + '" height="' + g.H + '" fill="url(#ecv-sky)"/>');
+      // far hills, then a ground strip under each row of stations (the track runs in it)
+      out.push('<path class="ecv-hill" d="M0 ' + r1(g.H * 0.62) + ' Q' + r1(g.W * 0.25) + ' ' + r1(g.H * 0.5) + ' ' + r1(g.W * 0.5) + ' ' + r1(g.H * 0.6) + ' T' + g.W + ' ' + r1(g.H * 0.56) + ' V' + g.H + ' H0 Z"/>');
+      g.rowY.forEach(function(y){ var gy = y + s + 4; out.push('<rect class="ecv-ground" x="0" y="' + r1(gy) + '" width="' + g.W + '" height="' + r1(g.rail - s + 22) + '" rx="0"/>'); });
+      // the board of sources
+      out.push('<rect class="ecv-boardbg" x="' + (g.phone ? 6 : 12) + '" y="4" width="' + r1(g.board[g.phone ? 2 : 5].x + g.board[0].w - (g.phone ? 0 : 6) + (g.phone ? 6 : 0)) + '" height="' + r1(g.boardB + 2) + '" rx="12"/>');
+      g.board.forEach(function(b){ var on = b.id === st.src, cx = b.x + (g.phone ? 20 : b.w / 2), cy = b.y + (g.phone ? b.h / 2 + 8 : b.h * 0.5);
+        out.push('<g class="ecv-src' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/><g class="ecv-srcart">' + plantArt(b.id, g.phone ? b.x + 13 : cx, g.phone ? b.y + b.h - 9 : b.y + b.h - 22, g.phone ? 8 : 13) + '</g>' +
+          T_(g.phone ? b.x + 25 : cx, g.phone ? b.y + b.h / 2 + 4.5 : b.y + b.h - 6, g.phone ? SRC_S[b.id] : SRC_NAME[b.id], 'ecv-srcn' + (on ? ' is-on' : ''), g.phone ? 'start' : 'middle', f.small) + '</g>'); });
+      // the group frame behind the plant's machines (the power plant, the turbine, the farm)
+      var k = ST.length - 3;
+      if(k >= 2){ var a = g.st[1], b = g.st[k - 1], gx0 = a[0] - s * 1.25, gx1 = b[0] + s * 1.25, gy0 = a[1] - s * 1.25, gy1 = a[1] + s * 1.15;
+        out.push('<rect class="ecv-plant" x="' + r1(gx0) + '" y="' + r1(gy0) + '" width="' + r1(gx1 - gx0) + '" height="' + r1(gy1 - gy0) + '" rx="12"/>');
+        g.grpBox = [gx0, gy0, gx1, gy1]; }
+      // the house around the outlet and the lamp
+      var po = g.st[ST.length - 2], pl = g.st[ST.length - 1], hx0 = Math.min(po[0], pl[0]) - s * 1.25, hx1 = Math.max(po[0], pl[0]) + s * 1.1, hy0 = po[1] - s * 1.45, hy1 = po[1] + s + 6;
+      out.push('<path class="ecv-house" d="M' + r1(hx0) + ' ' + r1(hy1) + ' V' + r1(hy0) + ' L' + r1((hx0 + hx1) / 2) + ' ' + r1(hy0 - s * 0.9) + ' L' + r1(hx1) + ' ' + r1(hy0) + ' V' + r1(hy1) + ' Z"/>');
+      // the track the knob rides, with a thin line from track to stations
+      var rail = g.poly.map(function(p){ return r1(p.x) + ',' + r1(p.y + g.rail); }).join(' ');
+      out.push('<polyline class="ecv-rail" points="' + rail + '"/>');
+      // the wires between stations (the energy's way)
+      out.push('<polyline class="ecv-wire" points="' + g.poly.map(function(p){ return r1(p.x) + ',' + r1(p.y); }).join(' ') + '"/>');
+      gBg.innerHTML = out.join('');
+      // the machines and their names (names under each)
+      var mid = [];
+      ST.forEach(function(S0, i){ var p = g.st[i], id = i === 0 ? st.src : S0.id; mid.push('<g class="ecv-st" data-i="' + i + '">' + art(id, p[0], p[1], i === 0 ? s * 1.45 : s) + '</g>'); });
+      gMid.innerHTML = mid.join('');
+      EL.heat = mk('g', 'ecv-heats'); gMid.appendChild(EL.heat);
+      EL.names = mk('g', 'ecv-names'); gMid.appendChild(EL.names);
+      EL.pk = mk('g', 'ecv-pk'); gTop.innerHTML = ''; gTop.appendChild(EL.pk);
+      EL.light = mk('g', 'ecv-light'); gMid.insertBefore(EL.light, gMid.firstChild);
+      EL.heatN = []; EL.drawn = '';
+      lampTap.place([pl[0] - s * 0.9, pl[1] - s * 1.0, s * 1.8, s * 1.9]);
+      g.board.forEach(function(b, i){ srcTaps[i].place([b.x, b.y, b.w, b.h]); });
+    }
+    function heatSpot(i){ var p = G.st[i]; return [p[0], p[1] - G.sIcon * 1.25 - 7]; }
+    function paintFlow(){
+      var g = G, f = g.f, p = shownP, s = g.sIcon, n = N();
+      // heat (or the wind that passes) rising off each passed step: area per unit the same as the packet's
+      var hs = [];
+      for(var i = 1; i <= n; i++){
+        var L = lossShown(i, p); if(L <= 0.001) continue;
+        var r = g.R0 * Math.sqrt(L / 100), hp = heatSpot(i), cy = hp[1] - r, wind = ST[i].wind;
+        hs.push('<circle class="ecv-heat' + (wind ? ' is-wind' : '') + '" cx="' + r1(hp[0]) + '" cy="' + r1(cy) + '" r="' + r1(Math.max(1.2, r)) + '"/>');
+        if(!wind && r > 5) hs.push('<path class="ecv-wisp" d="M' + r1(hp[0] - r * 0.35) + ' ' + r1(cy - r * 0.9) + ' q' + r1(-r * 0.3) + ' ' + r1(-r * 0.5) + ' 0 ' + r1(-r * 1.0) + ' M' + r1(hp[0] + r * 0.3) + ' ' + r1(cy - r * 0.9) + ' q' + r1(r * 0.3) + ' ' + r1(-r * 0.5) + ' 0 ' + r1(-r * 1.0) + '"/>');
+        var ly = cy - r - (r > 5 ? r * 1.0 + 6 : 6);
+        hs.push(T_(hp[0], ly, fmtE(L) + (wind ? ' passes by' : ' heat'), 'ecv-heatn' + (wind ? ' is-wind' : ''), 'middle', f.small));
+      }
+      EL.heat.innerHTML = hs.join('');
+      // names under the stations; the efficiency joins once the packet has passed
+      var nm = [], pass = Math.floor(p + 1e-6);
+      var gap = g.phone ? 0 : (G.st.length > 1 ? G.st[1][0] - G.st[0][0] : 999);
+      ST.forEach(function(S0, i){ var q = G.st[i], nmTxt = g.phone || tw(S0.name, f.lab, 900) > gap - 10 ? S0.short : S0.name, y = q[1] + (i === 0 ? s * 1.4 : s) + f.lab + 6;
+        nm.push(T_(q[0], y, nmTxt, 'ecv-stn' + (i <= pass ? ' is-on' : ''), 'middle', f.lab));
+        if(S0.eff != null && i <= pass) nm.push(T_(q[0], y + f.lab + 9, Math.round(S0.eff * 1000) / 10 + '% kept', 'ecv-eff', 'middle', f.small)); });
+      EL.names.innerHTML = nm.join('');
+      // the packet on the wire, at the knob's place along the chain
+      var e = eAt(p), r = g.R0 * Math.sqrt(e / 100), at = along(st.v, 0), last = pass >= n;
+      var pk = '<circle class="ecv-packet' + (last ? ' is-light' : '') + '" cx="' + r1(at[0]) + '" cy="' + r1(at[1]) + '" r="' + r1(Math.max(2, r)) + '"/>';
+      var lab = fmtE(e) + (last ? ' light' : ''), lw = tw(lab, f.num, 900);
+      if(r * 2 > lw + 6 && !last) pk += T_(at[0], at[1] + f.num * 0.36, lab, 'ecv-pkn', 'middle', f.num);
+      else if(last) pk += g.phone ? T_(at[0] + Math.max(r, s * 0.9) + 8, at[1] + f.num * 0.36, lab, 'ecv-pkn is-out is-light', 'start', f.num) : T_(at[0] - Math.max(r, s * 0.9) - 8, at[1] + f.num * 0.36, lab, 'ecv-pkn is-out is-light', 'end', f.num);
+      else pk += T_(at[0] + r + 6, at[1] - Math.max(r, 8) - 4, lab, 'ecv-pkn is-out', 'start', f.num);
+      EL.pk.innerHTML = pk;
+      // light from the lamp, sized by what reached it
+      var lp = G.st[n], lit = pass >= n ? ST[n].e : 0, lr = lit > 0 ? g.R0 * Math.sqrt(lit / 100) : 0;
+      EL.light.innerHTML = lit > 0 ? '<circle class="ecv-glowc" cx="' + r1(lp[0]) + '" cy="' + r1(lp[1]) + '" r="' + r1(s * 0.5 + lr * 2.2) + '"/>' : '';
+      G.drawnE = e; G.drawnLoss = [];
+      for(var j = 1; j <= n; j++) G.drawnLoss[j] = lossShown(j, p);
+      // the cause line, from what is drawn at this frame
+      var parts = [{ t: g.phone ? RES_S[st.src] + ' 100' : '100 units of ' + RES[st.src].toLowerCase().replace('water behind the dam', 'falling water'), role: 'in' }];
+      for(var m = 1; m <= Math.min(n, Math.ceil(p - 1e-6)); m++){
+        if(ST[m].id === 'out') continue;
+        var shown = m <= Math.floor(p + 1e-6) ? ST[m].e : eAt(p);
+        parts.push({ t: m === n ? (g.phone ? 'light ' + fmtE(shown) : ST[m].name.replace(/^LED/, 'LED').replace(/^Incandescent/, 'incandescent') + ' ' + fmtE(shown) + ' light') : (g.phone ? ST[m].short : ST[m].name).toLowerCase() + ' ' + fmtE(shown), role: m === n ? 'light' : 'e' });
+      }
+      if(st.take && pass >= n) cause.take(SRC_NAME[st.src] + ': ' + fmtE(ST[n - 1].e) + ' of 100 units reach your outlet and ' + fmtE(ST[n].e) + ' become light. Each step keeps only part; ' + (st.src === 'wind' ? 'the rest passes the blades or leaves as heat.' : 'the rest leaves as heat.'));
+      else cause.set(parts.length > 1 ? parts : parts.concat([{ t: 'drag it into the ' + (ST[1].short || '').toLowerCase(), role: 'q' }]));
+      live.textContent = cause.text();
+    }
+
+    /* ---------------------------------------------------- CO2 by source */
+    var ORD6 = ['coal', 'gas', 'solar', 'hydro', 'nuclear', 'wind'];
+    function massOf(id, kwh){ return kwh / E.LOSS * E.co2Bag(id).g / 1000; }
+    function drawCo2Static(){
+      var g = G, f = g.f, out = [], W = g.W, H = g.H;
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ecv-sky)"/>');
+      var top = g.phone ? 104 : 96;
+      // the house and its meter along the top
+      var hs = g.phone ? 26 : 34, hx = g.phone ? 34 : 56, hy = top - 18;
+      out.push('<path class="ecv-house" d="M' + (hx - hs) + ' ' + hy + ' V' + (hy - hs * 1.1) + ' L' + hx + ' ' + (hy - hs * 1.9) + ' L' + (hx + hs) + ' ' + (hy - hs * 1.1) + ' V' + hy + ' Z"/><rect class="ecv-win" x="' + (hx - hs * 0.35) + '" y="' + r1(hy - hs * 0.9) + '" width="' + r1(hs * 0.7) + '" height="' + r1(hs * 0.5) + '"/>');
+      g.mtrack = [hx + hs + 30, hy - hs * 0.55, W - (g.phone ? 58 : 70), hy - hs * 0.55];
+      out.push('<line class="ecv-mline" x1="' + r1(g.mtrack[0]) + '" x2="' + r1(g.mtrack[2]) + '" y1="' + r1(g.mtrack[1]) + '" y2="' + r1(g.mtrack[1]) + '"/>');
+      [100, 500, 1000, 1500, 2000].forEach(function(v){ var x = g.mtrack[0] + (g.mtrack[2] - g.mtrack[0]) * (v - 100) / 1900; out.push('<line class="ecv-mtick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(g.mtrack[1] + 6) + '" y2="' + r1(g.mtrack[1] + 11) + '"/>' + T_(x, g.mtrack[1] + (g.phone ? 26 : 12) + f.small, grp(v), 'ecv-tk', 'middle', f.small)); });   // on a phone, below the knob (review should fix 14)
+      // six cells: the plant at the foot, its bags stacked above
+      var cols = g.phone ? 3 : 6, rows = g.phone ? 2 : 1, cw = (W - 16) / cols, ch = (H - top - 8) / rows;
+      g.cells = ORD6.map(function(id, i){ var c = i % cols, r = Math.floor(i / cols), x0 = 8 + c * cw, y0 = top + r * ch; return { id: id, x0: x0, y0: y0, w: cw, h: ch, gy: y0 + ch - (g.phone ? 34 : 40) }; });
+      var nameH = f.lab + f.pill + 22;
+      var pw = cw - (g.phone ? 14 : 30), ph = g.cells[0].gy - g.cells[0].y0 - nameH - (g.phone ? 44 : 84);
+      var maxBags = Math.ceil(massOf('coal', 2000) / BAG);
+      var b = Math.floor(Math.sqrt(pw * ph / (maxBags * 1.15)));
+      b = clamp(b, 8, g.phone ? 14 : 34);
+      while(b > 8 && Math.floor(pw / b) * Math.floor(ph / b) < maxBags) b--;
+      g.bag = b; g.bagCols = Math.floor(pw / b);
+      g.cells.forEach(function(c){
+        out.push('<rect class="ecv-ground" x="' + r1(c.x0) + '" y="' + r1(c.gy) + '" width="' + r1(c.w) + '" height="' + r1(c.y0 + c.h - c.gy) + '" rx="6"/>');
+        out.push(plantArt(c.id, c.x0 + c.w / 2, c.gy, g.phone ? 13 : clamp(c.w * 0.13, 18, 30)));
+        out.push(T_(c.x0 + c.w / 2, c.y0 + c.h - 8, SRC_NAME[c.id], 'ecv-celln', 'middle', f.lab));
+      });
+      gBg.innerHTML = out.join('');
+      gMid.innerHTML = ''; gTop.innerHTML = '';
+      EL.piles = ORD6.map(function(){ var e = mk('g', 'ecv-pile'); gMid.appendChild(e); return e; });
+      EL.bagN = ORD6.map(function(){ return 0; }); EL.bagFrac = ORD6.map(function(){ return -1; });
+      EL.lab = mk('g'); gTop.appendChild(EL.lab);
+      meter.place(g.mtrack);
+    }
+    function bagEl(x, y, b){
+      var gg = mk('g', 'ecv-bag'); gg.setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ')');
+      gg.innerHTML = '<path class="ecv-sack" d="M' + r1(b * 0.12) + ' ' + r1(b * 0.92) + ' Q0 ' + r1(b * 0.5) + ' ' + r1(b * 0.22) + ' ' + r1(b * 0.22) + ' H' + r1(b * 0.78) + ' Q' + r1(b) + ' ' + r1(b * 0.5) + ' ' + r1(b * 0.88) + ' ' + r1(b * 0.92) + ' Z"/><path class="ecv-tie" d="M' + r1(b * 0.36) + ' ' + r1(b * 0.2) + ' L' + r1(b * 0.5) + ' ' + r1(b * 0.06) + ' L' + r1(b * 0.64) + ' ' + r1(b * 0.2) + '"/>';
+      return gg;
+    }
+    function paintCo2(){
+      var g = G, f = g.f, b = g.bag, lab = [];
+      g.drawnKg = {};
+      g.cells.forEach(function(c, i){
+        var m = massOf(c.id, st.kwh), full = Math.floor(m / BAG + 1e-9), frac = m / BAG - full, pile = EL.piles[i];
+        var cols = g.bagCols, px0 = c.x0 + (c.w - cols * b) / 2, base = c.gy - (g.phone ? 42 : 76);
+        var place = function(k){ return [px0 + (k % cols) * b, base - (Math.floor(k / cols) + 1) * b]; };
+        // full bags: add or remove only what changed (one element per bag)
+        var have = EL.bagN[i];
+        while(have < full){ var at = place(have), e = bagEl(at[0], at[1], b); if(!K.reduced()) e.classList.add('is-new'); e.setAttribute('data-k', have); pile.appendChild(e); have++; }
+        while(have > full){ var lastB = pile.querySelector('.ecv-bag[data-k="' + (have - 1) + '"]:not(.is-gone)'); if(lastB){ if(K.reduced()) pile.removeChild(lastB); else { lastB.classList.add('is-gone'); (function(e){ setTimeout(function(){ if(e.parentNode) e.parentNode.removeChild(e); }, 240); })(lastB); } } have--; }
+        EL.bagN[i] = full;
+        // the last, part-full bag: an outline with its fill to the share
+        var pb = pile.querySelector('.ecv-part');
+        if(frac > 0.004){
+          var at2 = place(full);
+          if(!pb){ pb = mk('g', 'ecv-part'); pile.appendChild(pb); }
+          pb.setAttribute('transform', 'translate(' + r1(at2[0]) + ' ' + r1(at2[1]) + ')');
+          var fh = Math.max(1.5, b * 0.7 * frac);
+          pb.innerHTML = '<path class="ecv-sack is-empty" d="M' + r1(b * 0.12) + ' ' + r1(b * 0.92) + ' Q0 ' + r1(b * 0.5) + ' ' + r1(b * 0.22) + ' ' + r1(b * 0.22) + ' H' + r1(b * 0.78) + ' Q' + r1(b) + ' ' + r1(b * 0.5) + ' ' + r1(b * 0.88) + ' ' + r1(b * 0.92) + ' Z"/><rect class="ecv-sackfill" x="' + r1(b * 0.14) + '" y="' + r1(b * 0.92 - fh) + '" width="' + r1(b * 0.72) + '" height="' + r1(fh) + '" rx="1.5"/>';
+        } else if(pb) pile.removeChild(pb);
+        var drawn = (full + (frac > 0.004 ? frac : 0)) * BAG;
+        g.drawnKg[c.id] = drawn;
+        var count = full + (frac > 0.004 ? 1 : 0), topY = count ? base - (Math.floor((count - 1) / cols) + 1) * b : base;
+        var ly = topY - 8;
+        lab.push(pill(c.x0 + c.w / 2, ly - f.pill * 0.5, kgTxt(drawn) + ' kg', 'ecv-kg is-' + c.id, f.pill));
+      });
+      EL.lab.innerHTML = lab.join('');
+      var k = g.drawnKg;
+      var lo = Math.min(k.wind, k.nuclear, k.hydro, k.solar) / k.coal * 100, hi = Math.max(k.wind, k.nuclear, k.hydro, k.solar) / k.coal * 100;
+      if(st.take) cause.take('Natural gas puts out about ' + Math.round(k.gas / k.coal * 100) + '% of coal’s CO₂ at the plant: less than half, but not zero. Wind, nuclear, hydro and solar put out ' + Math.round(lo) + '% to ' + Math.round(hi) + '% of coal’s plant figure even over their whole life cycle.');
+      else cause.set([{ t: grp(st.kwh) + ' kWh at home', role: 'in' }, { t: grp(st.kwh / E.LOSS) + ' kWh made', role: 'e' }, { t: 'coal ' + kgTxt(k.coal) + ' kg, gas ' + kgTxt(k.gas) + ' kg CO₂ at the plant; wind ' + kgTxt(k.wind) + ' kg life cycle', role: 'coal' }]);
+      live.textContent = cause.text();
+    }
+
+    /* ---------------------------------------------------- paint and layout */
+    var drawnTab = '';
+    function paint(){
+      if(!G) return;
+      if(drawnTab !== st.tab){ drawnTab = st.tab; EL = {}; defsOnce(); if(st.tab === 'flow') drawFlowStatic(); else drawCo2Static(); }
+      knob.hide(st.tab !== 'flow'); lampTap.el.hidden = st.tab !== 'flow'; srcTaps.forEach(function(t){ t.el.hidden = st.tab !== 'flow'; });
+      meter.hide(st.tab !== 'co2');
+      if(st.tab === 'flow'){ paintFlow(); knob.place(); } else paintCo2();
+      if(cue.active()) cue.place();
+    }
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0;
+      stopAnim();
+      G = geo(W);
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawnTab = '';
+      paint();
+      if(cue.active()) cue.place();
+      if(tour && tour.active()) tour.place();
+    }
+
+    /* ---------------------------------------------------- Show me how */
+    function knobEl(c){ return c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = st.tab === 'flow' ? [
+        { id: 'drag', text: 'Drag the energy along the track: at each step the gold packet shrinks to what that step passes on, and the rest rises off as heat.', target: function(){ return knob.knob || knob.el; } },
+        { id: 'src', text: 'Tap a source on this board to follow its energy instead: wind, sun and water lose much less on the way.', target: function(){ return srcTaps[4].el; } },
+        { id: 'lamp', text: 'Tap the lamp to swap the incandescent bulb for an LED: more of what reaches it becomes light.', target: function(){ return lampTap.el; } }]
+        : [{ id: 'meter', text: 'Drag the meter: each source’s CO₂ for that much electricity stacks up in bags of 25 kg over its plant.', target: function(){ return knobEl(meter); } }];
+      tour = K.tour({ key: 'apenv-ech-' + st.tab, label: 'Show me how', steps: steps });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var rows = E.ORDER.map(function(id){ var S = E.SOURCES[id], c = E.chain(id, 100); return [esc(S.name), T.F(c.plant, 1) + '%', T.F(c.total, 1) + '%', S.co2 ? T.F(S.co2, 2) + ' lb' : 'none', (function(b){ return T.F(Math.round(b.g), 0) + ' g' + (b.basis === 'plant' ? ' (at the plant)' : ' (life cycle)'); })(E.co2Bag(id)), S.cf + '%', S.dispatch ? 'Yes' : 'No (intermittent)']; });
+      var steps = [];
+      Object.keys(WHY).forEach(function(k){ steps.push('<li><b>' + esc(WHYN[k]) + '.</b> ' + esc(WHY[k]) + '</li>'); });
+      ref.innerHTML = '<p class="ecv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-title-l">Each step keeps only part</h3>' +
+        '<p>Efficiency is the share of the energy a step is given that it passes on. In a chain they <b>multiply</b>: 0.88 × 0.37 × 0.98 × 0.95 = 0.30, so 30 of every 100 units of coal energy reach your outlet. The rest is not destroyed (the first law): it leaves as heat too spread out to use (the second law). A wind turbine’s rotor leaves part of the wind blowing past it instead; no turbine can catch more than 59% (the Betz limit).</p>' +
+        '<ul class="ecv-ul">' + steps.join('') + '</ul>' +
+        '<p>The lamp: an incandescent bulb turns about 5% of its electricity into light (about 90% or more becomes heat; DOE). An LED gives the same light from about 9 W instead of 60 W, so about 33% here.</p>' +
+        '<h3 class="ls-title-l">The six sources</h3>' +
+        T.dataTable(['Source', 'Plant efficiency', 'To your outlet', 'CO₂ at the plant per kWh', 'CO₂ in the bags per kWh', 'Capacity factor', 'Can follow demand'], rows, 'Efficiency, CO₂, capacity factor and dispatch by source') +
+        '<p><b>Capacity factor</b> is the share of the year a plant’s full output is actually made (EIA, recent U.S. averages). <b>Following demand</b>: coal, gas, nuclear and hydro can be run when needed (dispatchable); wind and solar make power only when the wind blows or the sun shines, so a grid built on them needs storage or backup.</p>' +
+        '<h3 class="ls-title-l">CO₂ by source</h3>' +
+        '<p>The bags hold the CO₂ for the electricity made to deliver what the home used: about 5% is lost in the power lines, so 900 kWh at home takes 947 kWh made. One bag holds 25 kg. <b>Coal and natural gas are counted at the plant</b> (what the U.S. fleet’s smokestacks put out: ' + T.F(E.SOURCES.coal.co2, 2) + ' lb = ' + grp(E.co2Bag('coal').g) + ' g of CO₂ per kWh for coal, ' + T.F(E.SOURCES.gas.co2, 2) + ' lb = ' + grp(E.co2Bag('gas').g) + ' g for gas; EIA). Mining the coal, drilling for the gas and leaks along the pipes would add more, so their whole life cycle is higher still. <b>Wind, nuclear, hydro and solar are counted over their whole life cycle</b> (mining, building, fuel and decommissioning included; IPCC AR5 medians), since they put out none at the plant. Even so, they stay at a few percent of coal. Natural gas is <b>lower carbon, not zero carbon</b>: less than half of coal’s CO₂ per kWh.</p>' +
+        '<p>Sources: EIA Electric Power Annual 2024, table 8.1 (heat rates: coal 10,777, natural gas 7,754, nuclear 10,443 BTU per kWh; 1 kWh = 3,412 BTU); EIA, CO₂ per kWh at the plant (2023); EIA, about 5% lost in transmission and distribution; IPCC AR5 WGIII Annex III (life cycle of wind, nuclear, hydro and solar); DOE (lighting).</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+
     function studio(pane, s){
       LS = s;
-      T.studioPane(pane, s, { task: { title: 'Follow energy from a power source to your home.' }, stage: [$('.ech-fig')], dock: [$('.ech-ctl')], why: [$('.ech-say')], details: [$('.ech-nums')] });
-      // The standard frame: the power source is the scenario dropdown on the stage (the Flow view's).
-      var pk = T.stagePick(s, srcSel.el, { label: 'Power source' });
-      host.removeEventListener('click', onClick); host.removeEventListener('keydown', onKey);
-      s.root.addEventListener('click', onClick); s.root.addEventListener('keydown', onKey);
-      draw();
-      if(s.mode() === 'explore'){
-        // The six sources became one select (pass 3): the hint points at it, the true first action.
-        s.hint({ target: pk ? pk.el : srcSel.el.querySelector('select'), text: 'Pick a source, then tap a step' });
-      }
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.ech-fig')); }
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore') cue.show();
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }
-    draw();
-    return { studio: studio };
+
+    window.__ecv = { G: function(){ return G; }, S: function(){ return st; }, ST: function(){ return ST; }, busy: function(){ return !!raf; }, shown: function(){ return shownP; }, mass: massOf,
+      set: function(o){ stopAnim(); if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.src && o.src !== st.src) setSrc(o.src);
+        if(o.lamp && o.lamp !== st.lamp){ st.lamp = o.lamp; ST = stations(); drawnTab = ''; }
+        if(o.v != null){ st.v = o.v; knob.value(o.v); shownP = passed(); }
+        if(o.kwh != null){ st.kwh = o.kwh; meter.value(o.kwh); }
+        st.take = !!o.take; paint(); },
+      drag: function(v){ st.v = v; knob.value(v); go(); } };
+    return {
+      studio: studio,
+      shown: function(m){
+        st.mode = m;
+        if(m === 'explore'){ setTimeout(function(){ layoutNow(true); }, 30); }
+        else { stopAnim(); stopTour(); hideCue(false); }
+      }
+    };
   }
+  var WHYN = { boil: 'Boiler', burn: 'Combustion', core: 'Reactor', turb: 'Turbine', gen: 'Generator', grid: 'Power lines', pen: 'Penstock', rotor: 'Rotor blades', gear: 'Gearbox', cell: 'Solar cells', inv: 'Inverter' };
 
   /* ================================================== test yourself */
   function quiz(host, data){
@@ -320,11 +660,11 @@
       o2.push((ICON[E.SOURCES[g.source].icon])(Wd - 40, 30, 0.7));
       svg = '<svg class="ech-svg" viewBox="0 0 ' + Wd + ' 190" role="img" aria-label="' + esc('A bar for the fuel energy, split into electricity and waste heat' + (eff != null ? ': ' + f0(eff) + '% electricity.' : '.')) + '">' + o2.join('') + '</svg>';
     } else if(g.kind === 'co2' || g.kind === 'power'){
-      var o3 = [], items = g.kind === 'co2' ? [['coal', 2.31], ['gas', 0.96], ['nuclear', 0], ['wind', 0]] : null;
+      var o3 = [], items = g.kind === 'co2' ? ['coal', 'gas', 'nuclear', 'wind'].map(function(id){ return [id, E.SOURCES[id].co2]; }) : null;
       if(items){
         o3.push(txt(20, 26, 'CO₂ at the plant, lb per kWh (EIA, 2023)', 'ech-t ech-b'));
         items.forEach(function(it, k){ var y = 50 + k * 36, w = (W - 190) * it[1] / 2.5; o3.push((ICON[E.SOURCES[it[0]].icon])(32, y + 10, 0.5)); o3.push(txt(56, y + 15, esc(E.SOURCES[it[0]].name), 'ech-t')); o3.push('<rect class="ech-bar ech-bar-' + (it[1] ? 'fossil' : 'clean') + (it[0] === g.source ? ' is-sel' : '') + '" x="150" y="' + y + '" width="' + n2(Math.max(2, w)) + '" height="20" rx="4"/>'); o3.push(txt(156 + Math.max(2, w), y + 15, it[1] ? T.F(it[1], 2) : '0 at the plant', 'ech-t ech-ev')); });
-        svg = '<svg class="ech-svg" viewBox="0 0 ' + W + ' 200" role="img" aria-label="CO2 per kWh: coal 2.31 lb, natural gas 0.96 lb, nuclear and wind 0 at the plant.">' + o3.join('') + '</svg>';
+        svg = '<svg class="ech-svg" viewBox="0 0 ' + W + ' 200" role="img" aria-label="CO2 per kWh: coal ' + T.F(E.SOURCES.coal.co2, 2) + ' lb, natural gas ' + T.F(E.SOURCES.gas.co2, 2) + ' lb, nuclear and wind 0 at the plant.">' + o3.join('') + '</svg>';
       } else {
         // a meter: power (the rate) times hours
         o3.push(txt(20, 28, big(g.w) + ' W for ' + g.h + ' h a day, ' + g.days + ' days', 'ech-t ech-b'));

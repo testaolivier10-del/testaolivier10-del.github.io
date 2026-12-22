@@ -87,3 +87,101 @@
 .ech-link.is-wire{stroke-width:2;}
 .ech-waste.is-wind,.ech-wastehead.is-wind{fill:#56B4E9;}
 .ech-wv.is-wind{fill:#1F6FA3;} :root[data-theme="dark"] .ech-wv.is-wind{fill:#8FCBF2;}
+
+/* ---------------------------------------------------------- Explore, tools v2 (docs/tools-v2-apenv-energy-chain-brief.md)
+   Roles: energy (the packet and the track) gold; heat vermillion; the wind a rotor lets pass sky blue; light pale
+   yellow; CO2 grey brown sacks; coal and gas warm, the clean sources green, in the cause line. Every value is also
+   written. */
+.ecv{display:flex;flex-direction:column;gap:10px;min-height:0;
+  --ecv-gold:#E0A100;--ecv-gold-ink:#8A5F00;--ecv-heat:#D55E00;--ecv-heat-ink:#A84A00;--ecv-wind:#56B4E9;--ecv-wind-ink:#1F6FA3;--ecv-light:#FFE27A;
+  --ecv-sky0:#CFE6F5;--ecv-sky1:#F2F8FC;--ecv-ground:#9DBB7A;--ecv-hill:#BFD6A6;--ecv-metal0:#E3E8EB;--ecv-metal1:#AAB5BB;--ecv-edge:#4F5D64;
+  --ecv-card:rgba(255,255,255,.95);--ecv-sack:#A8988A;--ecv-sack-e:#5E5045;--ecv-water:#4FA3D9;--ecv-concrete:#C9CCC8;--ecv-house:#F6EEDC;--ecv-roof:#B5552B;}
+:root[data-theme="dark"] .ecv{--ecv-gold:#F3C04F;--ecv-gold-ink:#F3C04F;--ecv-heat:#FF8A4C;--ecv-heat-ink:#FFA170;--ecv-wind:#7CC6F0;--ecv-wind-ink:#9AD3F4;--ecv-light:#FFE27A;
+  --ecv-sky0:#17324A;--ecv-sky1:#22405A;--ecv-ground:#3F5A33;--ecv-hill:#33492B;--ecv-metal0:#77838A;--ecv-metal1:#4D575D;--ecv-edge:#C3CDD2;
+  --ecv-card:rgba(20,32,46,.94);--ecv-sack:#8C7D70;--ecv-sack-e:#D3C6BA;--ecv-water:#3D88BC;--ecv-concrete:#80857F;--ecv-house:#3A3328;--ecv-roof:#C9764E;}
+.ecv [hidden]{display:none !important;}
+.ecv-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);touch-action:pan-y;}
+@media (max-width:640px){ .ecv-scene{border-radius:14px;} .ecv{gap:8px;} }
+.ecv-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.ecv-svg text{fill:var(--ink);font-weight:800;}
+.ecv-lines{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;flex:none;}
+.ecv-fade{position:absolute;inset:0;pointer-events:none;background:var(--surface2);opacity:0;}
+.ecv-fade.is-on{animation:ecv-fade .26s ease-out;}
+@keyframes ecv-fade{from{opacity:.65;}to{opacity:0;}}
+.ecv-sky0{stop-color:var(--ecv-sky0);} .ecv-sky1{stop-color:var(--ecv-sky1);}
+.ecv-gold0{stop-color:#FFE7A0;} .ecv-gold1{stop-color:var(--ecv-gold);}
+.ecv-heat0{stop-color:#FFB37A;} .ecv-heat1{stop-color:var(--ecv-heat);}
+.ecv-wind0{stop-color:#D6EEFA;} .ecv-wind1{stop-color:var(--ecv-wind);}
+.ecv-metal0{stop-color:var(--ecv-metal0);} .ecv-metal1{stop-color:var(--ecv-metal1);}
+.ecv-water0{stop-color:#8CC6EA;} .ecv-water1{stop-color:var(--ecv-water);}
+.ecv-hill{fill:var(--ecv-hill);opacity:.7;}
+.ecv-ground{fill:var(--ecv-ground);}
+.ecv-ground2{fill:#8C7A5A;}
+.ecv-boardbg{fill:var(--ecv-card);stroke:var(--line);stroke-width:1.2;}
+.ecv-src > rect{fill:transparent;stroke:var(--line);stroke-width:1.4;}
+.ecv-src.is-on > rect{fill:color-mix(in srgb, var(--ecv-gold) 18%, transparent);stroke:var(--ecv-gold-ink);stroke-width:2.6;}
+.ecv-svg .ecv-srcn{fill:var(--muted);font-weight:800;} .ecv-svg .ecv-srcn.is-on{fill:var(--ink);font-weight:900;}
+.ecv-plant{fill:color-mix(in srgb, var(--ecv-metal0) 55%, transparent);stroke:var(--ecv-edge);stroke-width:1.4;opacity:.9;}
+.ecv-house{fill:var(--ecv-house);stroke:var(--ecv-roof);stroke-width:2.4;stroke-linejoin:round;}
+.ecv-rail{fill:none;stroke:color-mix(in srgb, var(--ecv-gold-ink) 55%, transparent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.ecv-wire{fill:none;stroke:var(--ecv-gold);stroke-width:2.5;stroke-dasharray:1 7;stroke-linecap:round;opacity:.9;}
+/* machines */
+.ecv-mach{fill:url(#ecv-metal);stroke:var(--ecv-edge);stroke-width:1.6;}
+.ecv-steel{fill:#7D878C;stroke:var(--ecv-edge);stroke-width:1;} .ecv-steel-l{stroke:var(--ecv-edge);stroke-width:2;}
+.ecv-coal{fill:#2B2B2B;} :root[data-theme="dark"] .ecv-coal{fill:#111;stroke:#888;stroke-width:.8;}
+.ecv-wheel{fill:#3B4448;} .ecv-railline{stroke:var(--ecv-edge);stroke-width:2;}
+.ecv-pipe{fill:#C2A23A;stroke:#7A6420;stroke-width:1;} .ecv-valve{fill:#C8473B;stroke:#7A2A22;stroke-width:1;} .ecv-valvex{stroke:#fff;stroke-width:1.6;}
+.ecv-rod{fill:#9AA4C6;stroke:#4C567A;stroke-width:1;}
+.ecv-res,.ecv-river{fill:url(#ecv-water);} .ecv-dam{fill:var(--ecv-concrete);stroke:var(--ecv-edge);stroke-width:1.4;} .ecv-wavel{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;}
+.ecv-gust{fill:none;stroke:var(--ecv-wind);stroke-width:3;stroke-linecap:round;}
+.ecv-sun{fill:#FFD04A;stroke:#E0A100;stroke-width:1.5;} .ecv-ray{stroke:#E0A100;stroke-width:2.4;stroke-linecap:round;}
+.ecv-fire{fill:#4A2A1A;} .ecv-flame{fill:#F28C28;} .ecv-tube{stroke:var(--ecv-edge);stroke-width:2;}
+.ecv-glow{fill:#6FE0FF;opacity:.9;}
+.ecv-vane{fill:none;stroke:var(--ecv-edge);stroke-width:2;stroke-linecap:round;} .ecv-hub{fill:var(--ecv-edge);}
+.ecv-coil{stroke:#B8742A;stroke-width:2.4;} .ecv-bolt{fill:#F2C14E;stroke:#8A5A00;stroke-width:1;}
+.ecv-penp{fill:none;stroke:var(--ecv-edge);stroke-width:12;stroke-linecap:round;} .ecv-penw{fill:none;stroke:var(--ecv-water);stroke-width:7;stroke-linecap:round;}
+.ecv-tower{fill:#E9EEF1;stroke:var(--ecv-edge);stroke-width:1.2;} .ecv-blade{fill:#FAFCFD;stroke:var(--ecv-edge);stroke-width:1.2;}
+.ecv-panel{fill:#24476B;stroke:#13293F;stroke-width:1.2;} .ecv-pgrid{stroke:#8FB8E0;stroke-width:1;}
+.ecv-sine{fill:none;stroke:var(--ecv-gold);stroke-width:2.4;}
+.ecv-pylon{fill:none;stroke:var(--ecv-edge);stroke-width:2;stroke-linejoin:round;}
+.ecv-plate{fill:#FAFAF7;stroke:var(--ecv-edge);stroke-width:1.6;} .ecv-slot{fill:#3B4448;}
+.ecv-cord{stroke:var(--ecv-edge);stroke-width:1.6;} .ecv-cap{fill:#9AA3A8;stroke:var(--ecv-edge);stroke-width:1;}
+.ecv-bulb{fill:#FFF6D0;stroke:var(--ecv-edge);stroke-width:1.4;} .ecv-bulb.is-led{fill:#F4F8FF;} .ecv-fil{fill:none;stroke:#D08A00;stroke-width:1.4;}
+.ecv-glowc{fill:var(--ecv-light);opacity:.5;}
+.ecv-bld{fill:#D9D2C5;stroke:var(--ecv-edge);stroke-width:1.2;} .ecv-win{fill:#F2C14E;} .ecv-stack{fill:#9A8F84;stroke:var(--ecv-edge);stroke-width:1;} .ecv-stack.is-gas{fill:#B7B0A6;}
+.ecv-tower2{fill:#DCDDD8;stroke:var(--ecv-edge);stroke-width:1.2;} .ecv-dome{fill:#C9CCC8;stroke:var(--ecv-edge);stroke-width:1.2;}
+/* energy, heat and the wind that passes */
+.ecv-packet{fill:url(#ecv-gold);stroke:var(--ecv-gold-ink);stroke-width:2;} .ecv-packet.is-light{fill:var(--ecv-light);stroke:#C99A00;}
+.ecv-svg .ecv-pkn{fill:#3D2A00;font-weight:900;font-variant-numeric:tabular-nums;}
+.ecv-svg .ecv-pkn.is-out{fill:var(--ecv-gold-ink);paint-order:stroke;stroke:var(--ecv-card);stroke-width:3.5px;}
+.ecv-heat{fill:url(#ecv-heat);opacity:.92;} .ecv-heat.is-wind{fill:url(#ecv-wind);}
+.ecv-wisp{fill:none;stroke:var(--ecv-heat);stroke-width:2;stroke-linecap:round;opacity:.6;}
+.ecv-svg .ecv-heatn{fill:var(--ecv-heat-ink);font-weight:900;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--ecv-sky1);stroke-width:3.5px;}
+.ecv-svg .ecv-heatn.is-wind{fill:var(--ecv-wind-ink);}
+.ecv-svg .ecv-stn{fill:var(--muted);font-weight:800;paint-order:stroke;stroke:var(--ecv-ground);stroke-width:3px;} .ecv-svg .ecv-stn.is-on{fill:var(--ink);font-weight:900;}
+.ecv-svg .ecv-eff{fill:var(--ecv-gold-ink);font-weight:900;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--ecv-ground);stroke-width:3px;}
+:root[data-theme="dark"] .ecv-svg .ecv-eff{fill:#FFE39A;}
+/* CO2 */
+.ecv-mline{stroke:var(--line);stroke-width:5;stroke-linecap:round;} .ecv-mtick{stroke:var(--muted);stroke-width:1.4;}
+.ecv-svg .ecv-tk{fill:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;}
+.ecv-svg .ecv-celln{font-weight:900;}
+.ecv-sack{fill:var(--ecv-sack);stroke:var(--ecv-sack-e);stroke-width:1;} .ecv-sack.is-empty{fill:transparent;stroke-dasharray:none;} .ecv-sackfill{fill:var(--ecv-sack);}
+.ecv-tie{fill:none;stroke:var(--ecv-sack-e);stroke-width:1.2;}
+.ecv-bag{transition:opacity .22s;} .ecv-bag.is-new{animation:ecv-drop .28s ease-out;} .ecv-bag.is-gone{opacity:0;}
+@keyframes ecv-drop{from{opacity:0;transform:translateY(-10px);}to{opacity:1;}}
+.ecv-pill rect{fill:var(--ecv-card);stroke:var(--line);stroke-width:1.6;} .ecv-pill text{font-weight:900;}
+.ecv-pill.is-coal rect,.ecv-pill.is-gas rect{stroke:var(--ecv-heat);}
+.ecv .tk2-cause .is-in{--cz:color-mix(in srgb, var(--ecv-gold) 30%, transparent);--cz-ink:var(--ink);}
+.ecv .tk2-cause .is-e{--cz:color-mix(in srgb, var(--ecv-gold) 20%, transparent);--cz-ink:var(--ink);}
+.ecv .tk2-cause .is-light{--cz:color-mix(in srgb, var(--ecv-light) 55%, transparent);--cz-ink:var(--ink);}
+.ecv .tk2-cause .is-q{--cz:transparent;--cz-ink:var(--muted);}
+.ecv .tk2-cause .is-coal,.ecv .tk2-cause .is-gas{--cz:color-mix(in srgb, var(--ecv-heat) 20%, transparent);--cz-ink:var(--ink);}
+.ecv .tk2-cause .is-clean{--cz:color-mix(in srgb, #009E73 20%, transparent);--cz-ink:var(--ink);}
+.ecv-ul{margin:6px 0;padding-left:20px;}
+@media (prefers-reduced-motion: reduce){ .ecv-bag.is-new{animation:none;} .ecv-bag{transition:none;} }
+
+/* review fixes 2026-12-23: the board's small plants drawn with full-strength fills and a darker edge, so the coal and
+   gas tiles read like the others (they were faint: the tile's own rect rule also emptied their building rects) */
+.ecv-srcart .ecv-bld{fill:#BFB29E;stroke:#3E4A52;stroke-width:1.3;} .ecv-srcart .ecv-stack,.ecv-srcart .ecv-stack.is-gas{fill:#7E746A;stroke:#3E4A52;}
+.ecv-srcart .ecv-coal{fill:#2E2E2E;}
+:root[data-theme="dark"] .ecv-srcart .ecv-bld{fill:#9C907D;stroke:#E3E8EC;} :root[data-theme="dark"] .ecv-srcart .ecv-stack{fill:#B3A99E;stroke:#E3E8EC;}
