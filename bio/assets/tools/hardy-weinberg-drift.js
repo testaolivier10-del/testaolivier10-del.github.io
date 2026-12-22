@@ -118,7 +118,7 @@
         g.rMax = Math.min(room * (tab === 'flow' ? 0.36 : 0.44), (B.h * (tab === 'sel' ? 0.25 : 0.4)) / 0.7);
         g.rMin = Math.max(34, g.rMax * 0.22);
         g.bs = phone ? 0.95 : 1.15;   // beetle scale
-        var bk = g.book; g.plot = { x: bk.x + 64, y: bk.y + 40, w: bk.w - 80, h: bk.h - 82 };
+        var bk = g.book; g.plot = { x: bk.x + 64, y: bk.y + 48, w: bk.w - 80, h: bk.h - 48 - 48 };
         return g;
       }
       function radiusOf(i){ var f = i / (SIZES.length - 1); return Gm.rMin + (Gm.rMax - Gm.rMin) * Math.sqrt(f); }
@@ -172,9 +172,9 @@
       function genCounts(t){
         var r = run(), rep = r.reps[0], tt = Math.min(t, r.c.gens), g = rep.g[tt], n = rep.n[tt];
         if(S.tab === 'mate'){ return { drawn: M.apportion(g, 100), real: null, n: 0, per: 0, share: g }; }
-        if(n > 0 && n <= 50) return { drawn: g.map(function(x){ return Math.round(x * n); }), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: 1 };
-        if(n > 0) return { drawn: M.apportion(g, 50), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: n / 50 };
-        return { drawn: M.apportion(g, 50), real: null, n: 0, per: 0 };
+        if(n > 0 && n <= 50) return { drawn: g.map(function(x){ return Math.round(x * n); }), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: 1, share: g };
+        if(n > 0) return { drawn: M.apportion(g, 50), real: g.map(function(x){ return Math.round(x * n); }), n: n, per: n / 50, share: g };
+        return { drawn: M.apportion(g, 50), real: null, n: 0, per: 0, share: g };
       }
       var shownGen = null, shownKey = '';
       function drawBeetles(t, animate){
@@ -380,7 +380,10 @@
         var ts = TS();
         player.stop();
         ts.t = S.tab === 'mate' ? 0 : GENS; prog.value(ts.t);
-        if(S.tab === 'drift' && shore){ slots = null; drawBeach(); }
+        if(S.tab === 'drift' && shore){ slots = null; drawBeach(); shore.value(sizeIndex(ts.c.N)); }
+        if(S.tab === 'flow' && mH){ mH.value(ts.c.m); pmH.value(ts.c.pm); }
+        if(S.tab === 'mate' && fH) fH.value(ts.c.F);
+        if(pH) pH.value(ts.c.p0);
         paint(true); refHtml(); paintChips();
       }
       function setGen(v, playing){ var ts = TS(); ts.t = clamp(Math.round(v), 0, GENS); prog.value(ts.t); paint(true, playing); }

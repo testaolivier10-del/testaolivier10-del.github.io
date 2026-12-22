@@ -68,7 +68,7 @@
       var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
       function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
       restB.addEventListener('click', function(){ hideCue(true); tourDid('rest'); plotRest(); });
-      clearB.addEventListener('click', function(){ hideCue(true); S.landed[S.at] = []; S.fly = null; S.grow = {}; crossfade(); draw(); say('Graph cleared.'); });
+      clearB.addEventListener('click', function(){ hideCue(true); S.landed[S.at] = []; S.fly = null; S.grow = {}; crossfade(); paint(); say('Graph cleared.'); });
 
       /* ------------------------------------------------ geometry */
       var G = null;
@@ -81,7 +81,7 @@
           g.R = { x: mid + 12, y: pad, w: W - mid - 12 - pad, h: H - 2 * pad };
           g.spine = { x: mid, y: pad, h: H - 2 * pad, vert: true };
         } else {
-          var topH = Math.min(H * 0.5, 76 + (n + 1.5) * 27 + 46);
+          var topH = Math.min(H * 0.5, 76 + (n + 1.5) * (n > 7 ? 22 : 27) + 46);
           g.L = { x: pad, y: pad, w: W - 2 * pad, h: topH };
           g.R = { x: pad, y: pad + topH + 14, w: W - 2 * pad, h: H - topH - 14 - 2 * pad };
           g.spine = { y: pad + topH + 7, x: pad, w: W - 2 * pad, vert: false };
@@ -94,8 +94,9 @@
         var drawH = phone ? 0 : Math.min(110, L.h * 0.24);
         g.draw = phone ? { x: L.x + L.w - 86, y: L.y + 8, w: 78, h: 54 } : { x: L.x + 16, y: L.y + 40, w: L.w - 32, h: drawH };
         var top = phone ? L.y + 66 : L.y + 48 + drawH + 6;
-        var avail = L.y + L.h - 10 - top - 46, rowH = clamp(avail / (n + 1.5), 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
+        var avail = L.y + L.h - 10 - top - 46, rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
         g.rowH = rowH; g.headY = top; g.headH = rowH * 1.5;
+        fsT = Math.min(fsT, Math.max(11.5, (rowH - 5.5) / 1.25));
         var tx = L.x + 14, tw0 = L.w - 28, wts = err ? [0.4, 0.4, 0.2] : [0.5, 0.5];
         g.cols = []; var cx = tx; wts.forEach(function(w, i){ g.cols.push({ x: cx, w: tw0 * w, name: cols[i] }); cx += tw0 * w; });
         g.rows = d.rows.map(function(r, k){ return { x: tx - 4, y: top + g.headH + k * rowH, w: tw0 + 8, h: rowH }; });
@@ -111,7 +112,12 @@
         var plotTop = (asRow ? asY + bh : R.y + 34) + 20;
         g.plot = { x: R.x + (phone ? 56 : 64), y: plotTop, w: 0, h: 0 };
         g.plot.w = R.x + R.w - 16 - g.plot.x;
-        g.plot.h = R.y + R.h - (phone ? 50 : 54) - plotTop;
+        // under the plot: the tick labels (categories may take two lines), then the x-axis name
+        g.fsK = phone ? 11.5 : 12;
+        var xi0 = d.columns.findIndex(function(c){ return c.id === d.iv; }), lines = 1;
+        if(d.type === 'bar') d.rows.forEach(function(r){ lines = Math.max(lines, wrapText(String(r[xi0]), g.plot.w / n - 6, g.fsK).length); });
+        g.tickY = 25; g.nameY = g.tickY + (lines - 1) * (g.fsK + 2) + 24;
+        g.plot.h = R.y + R.h - g.nameY - 10 - plotTop;
         return g;
       }
       function xsc(){ var d = ds(); return d.type === 'bar' ? null : d.scale.x; }
@@ -156,22 +162,22 @@
         var sx = xsc();
         if(sx){ var mx = M.graph.minorStep(sx.interval); for(v = sx.min; v <= sx.max + 1e-9; v += mx){ var X = p.x + (v - sx.min) / (sx.max - sx.min) * p.w; out.push('<line class="gb2-minor" y1="' + n1(p.y) + '" y2="' + n1(p.y + p.h) + '" x1="' + n1(X) + '" x2="' + n1(X) + '"/>'); } }
         else { for(v = 0; v <= p.w + 0.1; v += p.w / (d.rows.length * 4)) out.push('<line class="gb2-minor" y1="' + n1(p.y) + '" y2="' + n1(p.y + p.h) + '" x1="' + n1(p.x + v) + '" x2="' + n1(p.x + v) + '"/>'); }
-        var fsK = G.phone ? 11.5 : 12;
-        for(v = sy.min; v <= sy.max + 1e-9; v += sy.interval){ out.push('<line class="gb2-major" x1="' + n1(p.x) + '" x2="' + n1(p.x + p.w) + '" y1="' + n1(py(v)) + '" y2="' + n1(py(v)) + '"/><text class="gb2-tick" x="' + n1(p.x - 6) + '" y="' + n1(py(v) + 4) + '" text-anchor="end" style="font-size:' + fsK + 'px">' + fmt(v) + '</text>'); }
+        var fsK = G.fsK, yEvery = p.h / ((sy.max - sy.min) / sy.interval) < fsK * 1.25 + 5 ? 2 : 1, iy = 0;
+        for(v = sy.min; v <= sy.max + 1e-9; v += sy.interval, iy++){ out.push('<line class="gb2-major" x1="' + n1(p.x) + '" x2="' + n1(p.x + p.w) + '" y1="' + n1(py(v)) + '" y2="' + n1(py(v)) + '"/>' + (iy % yEvery ? '' : '<text class="gb2-tick" x="' + n1(p.x - 6) + '" y="' + n1(py(v) + 4) + '" text-anchor="end" style="font-size:' + fsK + 'px">' + fmt(v) + '</text>')); }
         if(sx){
           // every tick label that fits: skip alternate ones when they would crowd
           var nT = Math.round((sx.max - sx.min) / sx.interval), wMax = 0;
           for(v = sx.min; v <= sx.max + 1e-9; v += sx.interval) wMax = Math.max(wMax, tw(fmt(v), fsK, 700));
           var every = wMax + 8 > p.w / nT ? 2 : 1, i2 = 0;
-          for(v = sx.min; v <= sx.max + 1e-9; v += sx.interval, i2++){ var X2 = p.x + (v - sx.min) / (sx.max - sx.min) * p.w; out.push('<line class="gb2-major" y1="' + n1(p.y) + '" y2="' + n1(p.y + p.h) + '" x1="' + n1(X2) + '" x2="' + n1(X2) + '"/>' + (i2 % every ? '' : '<text class="gb2-tick" x="' + n1(X2) + '" y="' + n1(p.y + p.h + 17) + '" text-anchor="middle" style="font-size:' + fsK + 'px">' + fmt(v) + '</text>')); }
+          for(v = sx.min; v <= sx.max + 1e-9; v += sx.interval, i2++){ var X2 = p.x + (v - sx.min) / (sx.max - sx.min) * p.w; out.push('<line class="gb2-major" y1="' + n1(p.y) + '" y2="' + n1(p.y + p.h) + '" x1="' + n1(X2) + '" x2="' + n1(X2) + '"/>' + (i2 % every ? '' : '<text class="gb2-tick" x="' + n1(X2) + '" y="' + n1(p.y + p.h + G.tickY) + '" text-anchor="middle" style="font-size:' + fsK + 'px">' + fmt(v) + '</text>')); }
         } else {
           var xi = colI(d.iv), wCat = p.w / d.rows.length;
-          d.rows.forEach(function(r, k2){ var lines2 = wrapText(String(r[xi]), wCat - 6, fsK); lines2.forEach(function(ln, j){ out.push('<text class="gb2-tick" x="' + n1(px(k2)) + '" y="' + n1(p.y + p.h + 16 + j * (fsK + 2)) + '" text-anchor="middle" style="font-size:' + fsK + 'px">' + esc(ln) + '</text>'); }); });
+          d.rows.forEach(function(r, k2){ var lines2 = wrapText(String(r[xi]), wCat - 6, fsK); lines2.forEach(function(ln, j){ out.push('<text class="gb2-tick" x="' + n1(px(k2)) + '" y="' + n1(p.y + p.h + G.tickY + j * (fsK + 2)) + '" text-anchor="middle" style="font-size:' + fsK + 'px">' + esc(ln) + '</text>'); }); });
         }
         var zero = sy.min <= 0 && sy.max >= 0 ? py(0) : p.y + p.h;
         out.push('<line class="gb2-axis" x1="' + n1(p.x) + '" x2="' + n1(p.x + p.w) + '" y1="' + n1(zero) + '" y2="' + n1(zero) + '"/><line class="gb2-axis" x1="' + n1(p.x) + '" x2="' + n1(p.x) + '" y1="' + n1(p.y) + '" y2="' + n1(p.y + p.h) + '"/>');
         var xName = lab(d.columns[colI(d.iv)]), yName = lab(d.columns[colI(d.dv)]);
-        out.push('<text class="gb2-axname is-x" x="' + n1(p.x + p.w / 2) + '" y="' + n1(G.R.y + G.R.h - 12) + '" text-anchor="middle" style="font-size:' + (G.phone ? 12.5 : 13) + 'px">' + esc(xName) + '</text>');
+        out.push('<text class="gb2-axname is-x" x="' + n1(p.x + p.w / 2) + '" y="' + n1(p.y + p.h + G.nameY) + '" text-anchor="middle" style="font-size:' + (G.phone ? 12.5 : 13) + 'px">' + esc(xName) + '</text>');
         out.push('<text class="gb2-axname is-y" transform="translate(' + n1(G.R.x + 18) + ' ' + n1(p.y + p.h / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + (G.phone ? 12.5 : 13) + 'px">' + esc(yName) + '</text>');
         if(d.err) out.push('<text class="gb2-key" x="' + n1(p.x + p.w - 4) + '" y="' + n1(p.y + 14) + '" text-anchor="end">Error bars: ±2 SE</text>');
         svg.innerHTML = out.join('') + '<g class="gb2-rowsg"></g><g class="gb2-plotg"></g><g class="gb2-flyg"></g>';
@@ -303,7 +309,7 @@
         if(t !== d.type){ parts.push({ t: EX.wrong[c.id][t], role: (d.alsoAccept || []).indexOf(t) > -1 ? 'meh' : 'bad' }); cause.set(parts); return; }
         parts.push({ t: EX.typeName[t], role: 'type' });
         var landed = L.filter(function(k){ return !S.grow[k] || now() - S.grow[k] > 380; }).length;
-        if(landed < n) parts.push({ t: landed + ' of ' + n + ' rows plotted', role: 'count' });
+        if(landed < n) parts.push({ t: landed + ' of ' + n + ' plotted', role: 'count' });
         else parts.push({ t: trend(), role: 'res' });
         if(landed === n && S.took){ cause.take(EX.takeaway); return; }
         cause.set(parts);
@@ -579,7 +585,7 @@
           for(v = ys.min; v <= ys.max + 1e-9; v += my) p.push('<line class="gb2-minor" x1="' + Lm + '" x2="' + (Lm + pw) + '" y1="' + sy(v).toFixed(1) + '" y2="' + sy(v).toFixed(1) + '"/>');
           if(!bar()) for(v = xs.min; v <= xs.max + 1e-9; v += mx) p.push('<line class="gb2-minor" y1="' + TOP + '" y2="' + (TOP + ph) + '" x1="' + sx(v).toFixed(1) + '" x2="' + sx(v).toFixed(1) + '"/>');
           for(v = ys.min; v <= ys.max + 1e-9; v += ys.interval) p.push('<line class="gb2-major" x1="' + Lm + '" x2="' + (Lm + pw) + '" y1="' + sy(v).toFixed(1) + '" y2="' + sy(v).toFixed(1) + '"/>' + (ghostY ? '' : '<text class="gb2-tick" x="' + (Lm - 6) + '" y="' + (sy(v) + 4).toFixed(1) + '" text-anchor="end">' + fmt(v) + '</text>'));
-          if(!bar()){ var nt = Math.round((xs.max - xs.min) / xs.interval), ev = nt > (nar ? 8 : 12) ? 2 : 1, i3 = 0; for(v = xs.min; v <= xs.max + 1e-9; v += xs.interval, i3++) p.push('<line class="gb2-major" y1="' + TOP + '" y2="' + (TOP + ph) + '" x1="' + sx(v).toFixed(1) + '" x2="' + sx(v).toFixed(1) + '"/>' + (ghostX || i3 % ev ? '' : '<text class="gb2-tick" x="' + sx(v).toFixed(1) + '" y="' + (TOP + ph + 17) + '" text-anchor="middle">' + fmt(v) + '</text>')); }
+          if(!bar()){ var nt = Math.round((xs.max - xs.min) / xs.interval), ev = nt > (nar ? 8 : 12) ? 2 : 1, i3 = 0; for(v = xs.min; v <= xs.max + 1e-9; v += xs.interval, i3++) p.push('<line class="gb2-major" y1="' + TOP + '" y2="' + (TOP + ph) + '" x1="' + sx(v).toFixed(1) + '" x2="' + sx(v).toFixed(1) + '"/>' + (ghostX || i3 % ev ? '' : '<text class="gb2-tick" x="' + sx(v).toFixed(1) + '" y="' + (TOP + ph + 20) + '" text-anchor="middle">' + fmt(v) + '</text>')); }
           else { var xi = colIndex(st.x || dset.iv); dset.rows.forEach(function(r, k){ p.push('<text class="gb2-tick" x="' + sx(k).toFixed(1) + '" y="' + (TOP + ph + 17) + '" text-anchor="middle">' + esc(r[xi]) + '</text>'); }); }
           var zeroY = ys.min <= 0 && ys.max >= 0 ? sy(0) : TOP + ph;
           p.push('<line class="gb2-axis" x1="' + Lm + '" x2="' + (Lm + pw) + '" y1="' + zeroY.toFixed(1) + '" y2="' + zeroY.toFixed(1) + '"/><line class="gb2-axis" x1="' + Lm + '" x2="' + Lm + '" y1="' + TOP + '" y2="' + (TOP + ph) + '"/>');
@@ -707,7 +713,7 @@
       /* =============================================== Test yourself: Which graph? (kind gtype) */
       function gtStage(host, s){
         var x = s.input, a = s.answers || {}, done = s.phase === 'checked', sol = s.sol;
-        var W = Math.max(300, Math.min(760, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 560) - 8)), H = Math.round(clamp(W * 0.56, 250, 420));
+        var W = Math.max(300, Math.min(760, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 560) - 20)), H = Math.round(clamp(W * 0.56, 250, 420));
         var xi = done ? sol.parts[0].correct : a.x, ti = done ? sol.parts[1].correct : a.type;
         var xName = xi == null ? 'x-axis' : x.order[xi], yName = xi == null ? 'y-axis' : x.order[1 - xi], kind = ti == null ? null : ['line', 'bar', 'scatter'][ti];
         var L = 60, T0 = 16, pw = W - L - 18, ph = H - T0 - 52, out = [];

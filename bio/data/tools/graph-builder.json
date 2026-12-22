@@ -2595,7 +2595,7 @@
     "type": "bar",
     "iv": "the site",
     "dv": "the number of earthworms per square meter",
-    "text": "Students counted earthworms in {n} quadrats at each of {k} sites: {list}. The mean per square meter at each site will be graphed.",
+    "text": "Students counted earthworms in {n} quadrats at each of {listN} sites: {list}. The mean per square meter at each site will be graphed.",
     "lists": {
      "list": {
       "n": [
@@ -2682,12 +2682,8 @@
     "type": "bar",
     "iv": "the strain",
     "dv": "the mean colony diameter",
-    "text": "{k} strains of yeast (a wild type and {m} mutants) were grown on plates, and the mean colony diameter after three days was measured on {n} plates each.",
+    "text": "A wild-type yeast strain and {m} mutant strains were grown on plates, and the mean colony diameter after three days was measured on {n} plates of each strain.",
     "counts": {
-     "k": [
-      3,
-      5
-     ],
      "m": [
       2,
       4
@@ -2696,11 +2692,7 @@
       3,
       6
      ]
-    },
-    "sameCount": [
-     "k",
-     "m"
-    ]
+    }
    },
    {
     "id": "gt-diets",
@@ -2943,9 +2935,9 @@
    }
   ],
   "kindWord": {
-   "continuous": "a number scale they set",
+   "continuous": "a scale they set",
    "categories": "separate groups",
-   "measured": "both measured on each seed"
+   "measured": "both measured"
   },
   "typeName": {
    "line": "line graph",
@@ -2959,16 +2951,16 @@
   },
   "wrong": {
    "catalase-temperature": {
-    "bar": "bars hide the trend between temperatures",
-    "scatter": "dots accepted, a line shows the trend"
+    "bar": "bars hide the trend",
+    "scatter": "dots pass; a line shows more"
    },
    "fertilizer": {
-    "line": "a line invents values between groups",
+    "line": "a line invents in-between values",
     "scatter": "groups are not a number scale"
    },
    "seed-mass": {
-    "line": "joining seeds draws a path that means nothing",
-    "bar": "each seed is not a group"
+    "line": "joined seeds mean nothing",
+    "bar": "a seed is not a group"
    }
   },
   "up": "heavier seeds, taller seedlings",
