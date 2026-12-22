@@ -81,7 +81,7 @@
           g.R = { x: mid + 12, y: pad, w: W - mid - 12 - pad, h: H - 2 * pad };
           g.spine = { x: mid, y: pad, h: H - 2 * pad, vert: true };
         } else {
-          var topH = Math.min(H * 0.5, 76 + (n + 1.5) * (n > 7 ? 22 : 27) + 46);
+          var topH = Math.min(H * 0.5, 76 + (n + 1.5) * (n > 7 ? 22 : 27) + 58);
           g.L = { x: pad, y: pad, w: W - 2 * pad, h: topH };
           g.R = { x: pad, y: pad + topH + 14, w: W - 2 * pad, h: H - topH - 14 - 2 * pad };
           g.spine = { y: pad + topH + 7, x: pad, w: W - 2 * pad, vert: false };
@@ -95,7 +95,7 @@
         g.draw = phone ? { x: L.x + L.w - 86, y: L.y + 8, w: 78, h: 54 } : { x: L.x + 16, y: L.y + 40, w: L.w - 32, h: drawH };
         var top = phone ? L.y + 66 : L.y + 48 + drawH + 6;
         var tx = L.x + 14, tw0 = L.w - 28, wts = err ? [0.4, 0.4, 0.2] : [0.5, 0.5];
-        var avail = L.y + L.h - 10 - top - 46 - (phone ? 10 : 0), rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
+        var avail = L.y + L.h - 10 - top - 58 - (phone ? 10 : 0), rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 58: room under the rows for the first visit cue
         var hl = 1; cols.forEach(function(cn, i){ hl = Math.max(hl, wrapText(cn, tw0 * wts[i] - 6, fsH).length); });
         g.rowH = rowH; g.headY = top; g.headH = Math.max(rowH * 1.5, hl * (fsH * 1.25 + 6) + 4); g.headLH = fsH * 1.25 + 6;
         fsT = Math.min(fsT, Math.max(11.5, (rowH - 6) / 1.35));

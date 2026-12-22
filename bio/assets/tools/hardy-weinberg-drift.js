@@ -356,7 +356,7 @@
           mH = K.drag(layer, { key: 'apbio-hwd-raft', label: 'Migrants: share of the island gene pool each generation', min: 0, max: 0.5, step: 0.01, value: c.m, track: [xa, yy, Math.max(xa + 80, xb), yy],
             valuetext: function(v){ return Math.round(v * 100) + ' percent migrants each generation'; }, tag: function(v){ return Math.round(v * 100) + '% migrants'; }, tagSide: 'down', chip: false,
             onInput: function(v){ hideCue(true); tourDid('main'); S.took = false; setC({ m: v }); } });
-          pmH = K.drag(layer, { label: 'The mainland p', min: 0, max: 1, step: 0.05, value: c.pm, quiet: true, track: [Mn.x + Mn.w * 0.62, Mn.y + Mn.h - 70, Mn.x + Mn.w * 0.62, Mn.y + 70],
+          pmH = K.drag(layer, { label: 'The mainland p', min: 0, max: 1, step: 0.05, value: c.pm, quiet: true, track: [Mn.x + Mn.w * 0.62, Mn.y + Mn.h - 60, Mn.x + Mn.w * 0.62, Mn.y + Mn.h * 0.5],
             valuetext: function(v){ return 'mainland p ' + F2(v); }, tag: function(v){ return 'p ' + F2(v); }, tagSide: 'right', onInput: function(v){ hideCue(true); S.took = false; setC({ pm: v }); } });
         }
         if(tab === 'mate'){
@@ -460,7 +460,8 @@
       }
 
       /* ---------------------------------------------------- the cue and Show me how */
-      var cue = K.cue(layer, { key: 'apbio-hwd', text: EX.cue, side: 'left', at: function(){ return Gm ? [Gm.cx + radiusOf(sizeIndex(c2().N)) - 18, Gm.cy] : [0, 0]; } });
+      var cueBelow = (window.innerWidth || 1024) < 800;   // a phone: below the knob (room to slide sideways); wider: left of it, over the island, clear of the notebook
+      var cue = K.cue(layer, { key: 'apbio-hwd', text: EX.cue, side: cueBelow ? 'below' : 'left', at: function(){ return Gm ? (cueBelow ? [Gm.cx + radiusOf(sizeIndex(c2().N)), Gm.cy + 18] : [Gm.cx + radiusOf(sizeIndex(c2().N)) - 18, Gm.cy]) : [0, 0]; } });
       function hideCue(used){ if(cue.active()) cue.hide(used); }
       stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End|Enter| )/.test(e.key)) hideCue(true); }, true);
       var tour = K.tour({ key: 'apbio-hwd', label: 'Show me how', steps: [
