@@ -14,7 +14,7 @@ import { runtime } from './_shared.mjs';
 export const TYPES = ['smog', 'inversion', 'ph', 'reduce', 'pct'];
 const step = (p, k) => p.steps.find(s => s.key === k);
 const right = s => String(s.options[s.correct]).replace(/<[^>]+>/g, ' ');
-const FIX = { NOx: /catalytic converter/i, SO2: /scrubber/i, PM: /precipitator/i, VOC: /vapor recovery/i, CO: /catalytic converter/i };
+const FIX = { NOx: /catalytic converter/i, SO2: /scrubber/i, PM: /precipitator/i, VOC: /vapor recovery/i, CO: /catalytic converter/i, Pb: /unleaded/i };
 
 export function science(model) {
   const errs = [], bad = m => errs.push(`model: ${m}`);
@@ -35,32 +35,73 @@ export function science(model) {
   return errs;
 }
 
+/* The lowest pH each animal lives in (EPA, "Effects of Acid Rain: Surface Waters"; EPA's text gives frogs about 4 and
+   mayflies 5.5), typed here by hand so the animal key is checked outside the model. */
+const EPA_PH = { Snails: 6.0, Clams: 6.0, Bass: 5.5, Crayfish: 5.5, Mayfly: 5.5, Trout: 5.0, Salamanders: 5.0, Perch: 4.5, Frogs: 4.0 };
+const FIXED = { NOx: /^Nitrogen oxides/, SO2: /^Sulfur dioxide/, PM: /^Particulate/, VOC: /^Volatile/, CO: /^Carbon monoxide/, Pb: /^Lead/ };
 export function recheck(p, c, w, errs) {
   const { Calc, Expr, model, M } = runtime('air-pollution');
   const g = p.given, bad = m => errs.push(`${w}: ${m}`);
   if (!g) return bad('no givens on the problem');
   if (p.type === 'smog') {
-    const d = model.smogDay({ cars: g.cars }), o3 = `Curve ${g.order.indexOf('O3') + 1}`;
-    if (!right(step(p, 'o3')).startsWith(o3)) bad('ozone curve key');
+    const d = model.smogDay({ cars: g.cars, sun: g.sun });
+    const wh = step(p, 'which'); if (!wh) return bad('no curve question');
+    if (!right(wh).startsWith(`Curve ${g.order.indexOf(g.ask) + 1} `)) bad('curve key');
     if (Math.abs(g.peaks.O3 - d.peaks.O3.hour) > 1e-9) bad('peak given');
-    if (!/^NO,/.test(right(step(p, 'first')))) bad('first key');
-    if (!/^Ozone/.test(right(step(p, 'secondary')))) bad('secondary key');
+    if (!(d.peaks.NO.hour < d.peaks.NO2.hour && d.peaks.NO2.hour < d.peaks.O3.hour)) bad('peak order on a ' + g.sun + ' day');
+    // the curve options name each peak at least half an hour apart once rounded
+    const hrs = wh.options.map(o => /near (.+)\)/.exec(o)[1]); if (new Set(hrs).size !== hrs.length) bad('two curves peak at the same shown time');
+    const k = step(p, 'kind'); if (k && !(/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(right(k))) bad('primary or secondary key');
+    if (k && k.options.filter((o, i) => i !== k.correct).some(o => (/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(o))) bad('a second right answer in the primary or secondary question');
+    const f = step(p, 'first'); if (f && !/^NO,/.test(right(f))) bad('first key');
+    const cs = step(p, 'cars'); if (cs && !(/^Falls/.test(right(cs)) && model.smogDay({ cars: M.round(g.cars * 0.7, 2), sun: g.sun }).peaks.O3.value < d.peaks.O3.value)) bad('fewer cars key');
+    const cl = step(p, 'cloud'); if (cl && !(/^Much lower/.test(right(cl)) && model.smogDay({ cars: g.cars, sun: 0.3 }).peaks.O3.value < d.peaks.O3.value * 0.7)) bad('cloud key');
   } else if (p.type === 'inversion') {
-    if (!/^A layer of warm air sitting on top of cooler/.test(right(step(p, 'what')))) bad('inversion definition key');
+    const L = step(p, 'layer'), rows = /<tbody>([\s\S]*)<\/tbody>/.exec(p.text)[1].match(/<tr><td>(\d+) m<\/td><td>([−\-\d.]+) °C<\/td><\/tr>/g).map(r => { const m = /(\d+) m<\/td><td>([−\-\d.]+)/.exec(r); return [+m[1], +m[2].replace('−', '-')]; }).sort((a, b) => a[0] - b[0]);
+    // read the table as a student would: the rows where the next row up is warmer
+    const warm = rows.filter((r, i) => i < rows.length - 1 && rows[i + 1][1] > r[1] + 1e-9);
+    if (g.on) {
+      const lo = warm[0][0], hi = warm[warm.length - 1][0] + 100;
+      if (lo !== g.base || hi !== g.top) bad(`the table warms from ${lo} to ${hi}, the givens say ${g.base} to ${g.top}`);
+      if (!right(L).startsWith(`From ${lo} m to ${hi} m`)) bad('layer key');
+    } else {
+      if (warm.length) bad('a normal profile warms somewhere');
+      if (!/^No/.test(right(L))) bad('no inversion key');
+    }
+    const wt = step(p, 'what'); if (wt && !/^A layer of warm air sitting on top of cooler/.test(right(wt))) bad('inversion definition key');
   } else if (p.type === 'ph') {
     const t = Calc.evaluate({ fn: 'pow', args: [10, g.b - g.a] });
     if (!close(step(p, 'times').cell.answer, t, 1e-9)) bad('times key');
     const r = Expr.evaluate(step(p, 'setup').cell.setup.answer, {}, []);
     if (!r.ok || !close(r.value, t, 1e-9)) bad('setup value');
-    if (!/^Sulfur dioxide and nitrogen oxides/.test(right(step(p, 'cause')))) bad('cause key');
-    if (!(g.a < 5.6)) bad('the acid rain must be below 5.6');
-    if (!(g.b <= 5.6)) bad('the comparison rain cannot be cleaner than unpolluted rain (pH 5.6)');
+    const cs = step(p, 'cause'); if (cs && !/^Sulfur dioxide and nitrogen oxides/.test(right(cs))) bad('cause key');
+    const an = step(p, 'animal');
+    if (an) {
+      if (!g.lake) bad('an animal question on rain');
+      if (!(EPA_PH[right(an)] < g.a)) bad(`${right(an)} cannot live at pH ${g.a}`);
+      an.options.forEach((o, i) => { if (i !== an.correct && !(EPA_PH[o] > g.a)) bad(`${o} could also live at pH ${g.a}`); });
+    }
+    if (!(g.a < 5.6)) bad('the acid water must be below 5.6');
+    if (!g.lake && !(g.b <= 5.6)) bad('the comparison rain cannot be cleaner than unpolluted rain (pH 5.6)');
+    if (g.lake && !(g.b >= 6 && g.b <= 7.2)) bad('a healthy lake starts between pH 6 and 7');
     if (M.diagnoseSetup(step(p, 'setup').cell, String(t)).ok) bad('a bare number is accepted as the setup');
   } else if (p.type === 'reduce') {
-    if (!FIX[g.id].test(right(step(p, 'fix')))) bad(`fix key for ${g.id}`);
     const fx = step(p, 'fix');
-    if (fx.options.filter((o, i) => i !== fx.correct && FIX[g.id].test(o)).length) bad(`a wrong option for ${g.id} names the right fix`);
-    if (!/^Primary/.test(right(step(p, 'kind')))) bad('kind key');
+    if (g.back) {
+      if (!FIXED[g.id].test(right(fx))) bad(`pollutant key for the ${g.id} fix`);
+      if (/\b(NOx|SO₂|sulfur|nitrogen|particulate|VOC|carbon monoxide|lead)\b/i.test(p.text.replace(/<[^>]+>/g, ''))) bad('the fix-first text names a pollutant');
+    } else {
+      if (!FIX[g.id].test(right(fx))) bad(`fix key for ${g.id}`);
+      if (fx.options.filter((o, i) => i !== fx.correct && FIX[g.id].test(o)).length) bad(`a wrong option for ${g.id} names the right fix`);
+    }
+    // a catalytic converter cuts CO, NOx and VOCs; a scrubber also catches particulates: never two right fixes
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const ids = fx.options.map(o => Object.keys(model.POLL).find(k => cap(model.POLL[k].fix) === o) || Object.keys(FIXED).find(k => FIXED[k].test(o)));
+    if (ids.some(x => !x)) bad('an option names no known fix or pollutant');
+    const cat = ['NOx', 'CO', 'VOC'];
+    if (cat.includes(g.id) && ids.filter(k => cat.includes(k)).length > 1) bad('two catalytic-converter pollutants offered together');
+    if ((g.id === 'PM' || g.id === 'SO2') && ids.includes('PM') && ids.includes('SO2')) bad('scrubbers and particulates offered together');
+    const k = step(p, 'kind'); if (g.id === 'PM' ? k : !/^Primary/.test(right(k))) bad('kind key');
     const acid = g.id === 'NOx' || g.id === 'SO2';
     if (!(acid ? /^Yes/ : /^No/).test(right(step(p, 'acid')))) bad('acid key');
   } else if (p.type === 'pct') {
@@ -68,6 +109,8 @@ export function recheck(p, c, w, errs) {
     if (!close(step(p, 'pct').cell.numeric.answer, pc)) bad('percent key');
     const r = Expr.evaluate(step(p, 'setup').cell.setup.answer, {}, []);
     if (!r.ok || !close(r.value, pc)) bad('setup value');
+    if (!/^The Clean Air Act/.test(right(step(p, 'why')))) bad('law key');
+    if (!(g.to < g.from)) bad('a drop must drop');
   } else bad(`unknown type ${p.type}`);
 }
 

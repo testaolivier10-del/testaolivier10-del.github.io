@@ -2,8 +2,8 @@
    One color per pollutant everywhere (Okabe-Ito, colorblind safe, each curve
    also labeled): NO blue, NO2 brown-orange, O3 olive (the course accent),
    VOCs purple. Light and dark from tokens. */
-.ap-svg,.ap-qfig{--ap-no:#0072B2;--ap-no2:#C2571A;--ap-o3:var(--cink);--ap-voc:#9B5FB5;--ap-mtn:#6F7F73;--ap-bldg:#4A5560;--ap-road:#3C4248;--ap-lid:rgba(240,110,40,.32);}
-:root[data-theme="dark"] .ap-svg,:root[data-theme="dark"] .ap-qfig{--ap-no:#6CB8EC;--ap-no2:#F09A5E;--ap-voc:#C99BE0;--ap-mtn:#3E4A43;--ap-bldg:#2B323A;--ap-road:#1E2328;--ap-lid:rgba(240,140,80,.30);}
+.ap-svg,.ap-qfig{--ap-no:#7C828A;--ap-no2:#A0522D;--ap-o3:#7B4FD6;--ap-voc:#9B5FB5;--ap-mtn:#6F7F73;--ap-bldg:#4A5560;--ap-road:#3C4248;--ap-lid:rgba(240,110,40,.32);}
+:root[data-theme="dark"] .ap-svg,:root[data-theme="dark"] .ap-qfig{--ap-no:#B3B9C1;--ap-no2:#E08E5C;--ap-o3:#B89BFF;--ap-voc:#C99BE0;--ap-mtn:#3E4A43;--ap-bldg:#2B323A;--ap-road:#1E2328;--ap-lid:rgba(240,140,80,.30);}
 .ap-card{display:grid;gap:14px;}
 .ap-fig{position:relative;min-height:320px;height:min(70vh,580px);}
 .ls-root .ap-fig{flex:1 1 auto;height:auto;min-height:290px;}
@@ -101,3 +101,81 @@
 .ls-root .ap-fig .ap-svg{cursor:ew-resize;}
 .ap-trym{stroke:var(--bad-text);stroke-width:2.5;stroke-dasharray:5 3;}
 .ap-try-t{fill:var(--bad-text);}
+
+/* ---------------------------------------------------------- Explore, tools v2 (docs/tools-v2-apenv-air-pollution-brief.md)
+   One color per gas everywhere (the dots, the pills, the curves, the cause line): NO grey, NO2 brown, ozone violet
+   (not the climate change tool's stratospheric ozone color). The warm layer orange. Acid rain: drops and the lake
+   tinted by pH (orange acid to blue neutral, the same scale as the drills); the ruler names clean rain 5.6. */
+.apv{display:flex;flex-direction:column;gap:10px;min-height:0;
+  --apv-no:#7C828A;--apv-no2:#A0522D;--apv-o3:#7B4FD6;--apv-warm:#E58A3A;--apv-card:rgba(255,255,255,.95);--apv-hill:#8DAF6E;--apv-hill2:#A9C38D;
+  --apv-bld:#B9C2C9;--apv-road:#5D646B;--apv-soil:#B59E7C;--apv-rain:#2F7FC1;--apv-lake:#2F7FC1;--apv-skyd:#DCEAF3;}
+:root[data-theme="dark"] .apv{--apv-no:#B3B9C1;--apv-no2:#E08E5C;--apv-o3:#B89BFF;--apv-warm:#F3A55E;--apv-card:rgba(20,32,46,.94);--apv-hill:#46633A;--apv-hill2:#3A5530;
+  --apv-bld:#56616B;--apv-road:#2C3238;--apv-soil:#5E5140;--apv-rain:#6CB8EC;--apv-lake:#3D88BC;--apv-skyd:#1B2F42;}
+.apv [hidden]{display:none !important;}
+.apv-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);touch-action:pan-y;}
+@media (max-width:640px){ .apv-scene{border-radius:14px;} .apv{gap:8px;} }
+.apv-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.apv-svg text{fill:var(--ink);font-weight:800;}
+.apv-lines{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;flex:none;}
+.apv-fade{position:absolute;inset:0;pointer-events:none;background:var(--surface2);opacity:0;}
+.apv-fade.is-on{animation:apv-fade .26s ease-out;}
+@keyframes apv-fade{from{opacity:.65;}to{opacity:0;}}
+.apv-sky{transition:fill .25s;}
+.apv-hill{fill:var(--apv-hill);} .apv-bld{fill:var(--apv-bld);stroke:rgba(0,0,0,.18);stroke-width:1;} .apv-win{fill:#F2D27A;opacity:.7;}
+.apv-road{fill:var(--apv-road);} .apv-lane{stroke:#F2D27A;stroke-width:2;stroke-dasharray:10 10;} .apv-soil{fill:var(--apv-soil);}
+.apv-mast{stroke:var(--ink);stroke-width:2;} .apv-wsbox{fill:#fff;stroke:var(--ink);stroke-width:1.6;} .apv-thermo{stroke:var(--apv-warm);stroke-width:2.2;stroke-linecap:round;}
+.apv-svg .apv-wsn{fill:var(--ink);font-weight:900;paint-order:stroke;stroke:var(--apv-hill);stroke-width:3px;} .apv-svg .apv-wsn.is-on{fill:var(--apv-warm);}
+.apv-strip{fill:var(--apv-card);stroke:var(--line);stroke-width:1.2;}
+.apv-grid{stroke:var(--line);stroke-width:1;}
+.apv-svg .apv-tk{fill:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;}
+.apv-svg .apv-stt{fill:var(--ink);font-weight:900;}
+.apv-curve{fill:none;stroke-width:2.6;stroke-linejoin:round;}
+.apv-curve.is-NO{stroke:var(--apv-no);} .apv-curve.is-NO2{stroke:var(--apv-no2);} .apv-curve.is-O3{stroke:var(--apv-o3);stroke-width:3.2;}
+.apv-d.is-NO{fill:var(--apv-no);} .apv-d.is-NO2{fill:var(--apv-no2);} .apv-d.is-O3{fill:var(--apv-o3);}
+.apv-dots .apv-d{opacity:.85;stroke:rgba(255,255,255,.65);stroke-width:.8;}
+.apv-cdot{stroke:var(--apv-card);stroke-width:1.6;}
+.apv-svg .apv-leg{font-weight:900;} .apv-svg .apv-leg.is-NO{fill:var(--apv-no);} .apv-svg .apv-leg.is-NO2{fill:var(--apv-no2);} .apv-svg .apv-leg.is-O3{fill:var(--apv-o3);}
+:root[data-theme="dark"] .apv-svg .apv-leg.is-NO{fill:var(--apv-no);}
+.apv-cursor{stroke:var(--ink);stroke-width:1.6;}
+.apv-sun{fill:#FFD04A;stroke:#E0A100;stroke-width:2;transition:opacity .2s;} .apv-sun.is-down{opacity:.35;}
+.apv-lidband{opacity:.9;} .apv-lid0{stop-color:var(--apv-warm);stop-opacity:.2;} .apv-lid1{stop-color:var(--apv-warm);stop-opacity:.75;} .apv-lidline{stroke:var(--apv-warm);stroke-width:2.5;}
+.apv-svg .apv-lidn{fill:var(--apv-warm);font-weight:900;paint-order:stroke;stroke:var(--apv-card);stroke-width:3px;}
+.apv-cb.is-0{fill:#C8473B;} .apv-cb.is-1{fill:#3A78C2;} .apv-cb.is-2{fill:#E4E4E4;stroke:#666;stroke-width:.6;} .apv-cw{fill:#BFE0F5;}
+.apv-pill rect{fill:var(--apv-card);stroke:var(--line);stroke-width:1.6;} .apv-pill text{font-weight:900;}
+.apv-pill.is-NO rect{stroke:var(--apv-no);} .apv-pill.is-NO2 rect{stroke:var(--apv-no2);} .apv-pill.is-O3 rect{stroke:var(--apv-o3);stroke-width:2.2;}
+.apv-pill.is-rain rect,.apv-pill.is-lake rect{stroke:var(--apv-rain);}
+.apv .tk2-cause .is-NO{--cz:color-mix(in srgb, var(--apv-no) 22%, transparent);--cz-ink:var(--ink);}
+.apv .tk2-cause .is-NO2{--cz:color-mix(in srgb, var(--apv-no2) 22%, transparent);--cz-ink:var(--ink);}
+.apv .tk2-cause .is-O3{--cz:color-mix(in srgb, var(--apv-o3) 22%, transparent);--cz-ink:var(--ink);}
+.apv .tk2-cause .is-q{--cz:transparent;--cz-ink:var(--ink);}
+.apv .tk2-cause .is-rain,.apv .tk2-cause .is-lake{--cz:color-mix(in srgb, var(--apv-rain) 20%, transparent);--cz-ink:var(--ink);}
+.apv .tk2-cause .is-an{--cz:color-mix(in srgb, #D55E00 18%, transparent);--cz-ink:var(--ink);}
+/* acid rain */
+.apv-skyd{fill:var(--apv-skyd);}
+.apv-pbld{fill:#C9C1B4;stroke:var(--ink);stroke-width:1.4;} .apv-pstack{fill:#9A8F84;stroke:var(--ink);stroke-width:1.2;}
+.apv-svg .apv-plantn{fill:var(--ink);font-weight:900;paint-order:stroke;stroke:var(--apv-hill);stroke-width:3px;}
+.apv-smoke{fill:#8F8A84;opacity:.45;}
+.apv-cloud{fill:#E8ECEF;stroke:#A6B0B8;stroke-width:1.4;} :root[data-theme="dark"] .apv-cloud{fill:#5A6670;stroke:#8C98A2;}
+.apv-drop{stroke:none;transition:fill .2s;}
+.apv-lakew{stroke:#2A5F86;stroke-width:1.6;transition:fill .25s;}
+.apv-rock{stroke:var(--ink);stroke-width:1.2;} .apv-rock.is-lime{fill:#E4DCC6;} .apv-rock.is-granite{fill:#C7B3B0;}
+:root[data-theme="dark"] .apv-rock.is-lime{fill:#7C7563;} :root[data-theme="dark"] .apv-rock.is-granite{fill:#6E5E5C;}
+.apv-strata{stroke:#B8AD92;stroke-width:1.6;} .apv-speck.is-0{fill:#3B3B3B;} .apv-speck.is-1{fill:#F4EFEA;} .apv-speck.is-2{fill:#B86B5E;}
+.apv-svg .apv-rockn{font-weight:900;fill:var(--ink);paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:3px;}
+:root[data-theme="dark"] .apv-svg .apv-rockn{stroke:rgba(0,0,0,.55);}
+.apv-ruler{fill:url(#apv-ruler);fill:var(--apv-card);stroke:var(--line);stroke-width:1.4;} .apv-rtick{stroke:var(--muted);stroke-width:1.4;}
+.apv-clean{stroke:var(--apv-rain);stroke-width:2.4;}
+.apv-svg .apv-cleann{fill:var(--apv-rain);font-weight:900;}
+.apv-rmark{stroke:var(--ink);stroke-width:1.2;transition:transform .2s;}
+.apv-an{transition:opacity .35s,transform .35s;} .apv-an.is-gone{opacity:.16;}
+.apv-svg .apv-ann{fill:#fff;font-weight:900;paint-order:stroke;stroke:rgba(10,40,70,.75);stroke-width:3px;}
+.apv-an.is-gone .apv-ann{fill:#fff;}
+.apv-fish{stroke:#2B3A42;stroke-width:1;} .apv-fish.is-bass{fill:#6E8F4E;} .apv-fish.is-trout{fill:#C9A27A;} .apv-fish.is-perch{fill:#D9C04A;}
+.apv-bars{stroke:#4A3A10;stroke-width:1.6;} .apv-spots{stroke:#3A2A1A;stroke-width:2;stroke-linecap:round;}
+.apv-eye{fill:#1B2A26;}
+.apv-snailb{fill:#C9B08A;stroke:#5E4A2E;stroke-width:1;} .apv-shell{fill:#B8874E;stroke:#5E4A2E;stroke-width:1;} .apv-spiral{fill:none;stroke:#5E4A2E;stroke-width:1.2;}
+.apv-cray{fill:#B84A3A;stroke:#5E2018;stroke-width:1.2;}
+.apv-may{fill:#C9B47A;stroke:#5E4A2E;stroke-width:1.2;}
+.apv-sal{fill:#E0883A;stroke:#5E3018;stroke-width:1;}
+.apv-frog{fill:#5FA048;stroke:#2E5A22;stroke-width:1;}
+@media (prefers-reduced-motion: reduce){ .apv-an,.apv-sky,.apv-drop,.apv-lakew{transition:none;} }
