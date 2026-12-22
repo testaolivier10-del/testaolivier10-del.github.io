@@ -120,3 +120,4 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | Date | Agent (task) | Tokens | Batch 6 total |
 |---|---|---|---|
 | 2026-12-21 | No-repeat guard in every course drill + Chem radius sync | 235,504 | 235,504 |
+| 2026-12-22 | APES lean builder group 2 (climate change, soil texture, dose response; resumed after restarts) | 654,687 | 890,191 |
