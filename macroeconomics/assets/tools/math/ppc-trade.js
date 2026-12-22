@@ -282,7 +282,7 @@
       num('ocB', 'In ' + b.name + ', the opportunity cost of 1 unit of ' + X + ' (in ' + Y + ')', ocB, [
         { value: calc('opportunityCost', b.hy, b.hx), why: 'Upside down. With hours per unit, one unit of ' + X + ' costs ' + b.hx + ' ÷ ' + b.hy + ' units of ' + Y + '.' }
       ], { practice: '3.A' }),
-      choice('ca', 'Which country has the comparative advantage in ' + X + '?', [ca.name, other.name, 'Whichever country needs fewer hours to make ' + X], [
+      choice('ca', 'Which country has the comparative advantage in ' + X + '?', [ca.name, other.name, 'Neither: input data show only who has the absolute advantage'], [
         'Right: ' + ca.name + ' gives up fewer units of ' + Y + ' for each unit of ' + X + ' (' + n(Math.min(ocA, ocB)) + ' against ' + n(Math.max(ocA, ocB)) + ').',
         other.name + ' gives up more ' + Y + ' (' + amt(Math.max(ocA, ocB), Y) + ') for each unit of ' + X + '.',
         'Fewer hours is absolute advantage. Comparative advantage compares opportunity costs: hours for ' + X + ' ÷ hours for ' + Y + '.'

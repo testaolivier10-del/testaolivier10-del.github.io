@@ -30,8 +30,8 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 | 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | done 2026-12-21 |
 | 7 | AP Environmental Science | 208 notes, 104 lessons, bank, 12 tools | done 2026-12-21 |
 | 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | done 2026-12-21 |
-| 9 | AP Human Geography | 142 notes, 71 lessons, bank, 8 tools (stale facts: `docs/aphug-research/accuracy-risks.md`) | |
-| 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | |
+| 9 | AP Human Geography | 142 notes, 71 lessons, bank, 8 tools (stale facts: `docs/aphug-research/accuracy-risks.md`) | done 2026-12-21 |
+| 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | done 2026-12-21 |
 | 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | |
 | 12 | AP Calculus AB, BC, Precalculus | 468 notes, 278 lessons, banks, 26 tools | |
 | 13 | NREMT | 40 notes, 80 lessons, scenarios, skills (bank done 2026-11-10: `docs/nremt-reviews/bank-audit-2026-11.md`) | |
@@ -76,3 +76,11 @@ meat, NOAA's 2026 Relative ONI; lightning makes nitrate; questions with two defe
 coal efficiency), 5 notes. Psych 12 fixes (an operant schedule stem that described the wrong schedule, AAQ point count, twin
 concordance), 4 notes. Lead fixes from the notes: two physics and two chem figures were invalid SVG and could not display; three
 APES figure descriptions corrected. Logs: docs/accuracy-reviews/apphys.md, apenv.md, appsych.md.
+
+### Rounds 9 and 10: AP Human Geography, AP Macroeconomics, AP Microeconomics (2026-12-21)
+26 reviewers (a slicing bug had dropped HuG's seven urban topics; caught and fixed before launch). HuG 32 fixes (Chicago River
+direction, a false farm-output claim, scale wording, EEZ distance, a pyramid description), 6 notes (HDI 2026 report needs a table
+refresh and one item rewrite, refugee definition, a diffusion map). Macro 12 fixes (questions with two defensible answers in GDP
+limits, multipliers order, policy mix, curve shifts), 3 notes (a Phillips drill disagreeing with Graph Studio). Micro 14 fixes (a
+monopoly question where two outputs tie for profit, a rent ceiling question, deadweight loss wording). Logs: aphug.md, apmacro.md,
+apmicro.md. Lesson for the lead: run each course's content check with --check before pushing (CI runs it strict).

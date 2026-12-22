@@ -343,7 +343,7 @@
           lump ? 'A fixed cost moves ATC (and AFC) only: MC and AVC do not depend on fixed cost.' : 'A per-unit cost changes the cost of every unit: MC, AVC and ATC all shift ' + dir + ' by the amount per unit.'),
         num('atc', 'After the change, what is average total cost at ' + O.q[k] + ' ' + f.what + '?', newAtc, [
           { value: t.atc[k], why: 'That is ATC before the change. Add the change to total cost first, then divide by Q.' },
-          lump ? { value: ev('add', t.atc[k], ch.up * amt), why: 'A fixed cost is spread over every unit: ATC changes by the fee ÷ Q, not by the whole fee.' } : { value: ev('add', t.atc[k], ch.up * amt * O.q[k]), why: 'The per-unit cost adds ' + m0(amt) + ' to the cost of each unit, so ATC changes by ' + m0(amt) + ', not by ' + m0(amt) + ' × Q.' }
+          lump ? { value: ev('add', t.atc[k], ch.up * amt), why: 'A fixed cost is spread over every unit: ATC changes by the fee ÷ Q, not by the whole fee.' } : { value: ev('add', t.atc[k], ch.up * amt * O.q[k]), why: 'The per-unit cost changes the cost of each unit by ' + m0(amt) + ', so ATC changes by ' + m0(amt) + ', not by ' + m0(amt) + ' × Q.' }
         ], 2, '2.B', { unit: 'dollars' })
       ],
       solution: [
