@@ -1,5 +1,38 @@
 # Score card (end of every session)
 
+## v5, design B "split board" (owner approved canvas 2026-12-20, live)
+Canvas: https://claude.ai/artifact/5vysTinE5WKhEbcXLLiceB (board B). Same `LevlStudy.end(o)` API, so every course
+and mode picks it up; styles are `.cx-v5` / `.cx5-*` in `assets/course/study.css` (the v3 and v4 card styles left).
+- Navy panel, left: kind and course, the big score (counts up), the handwritten line, the level bar with the XP this
+  session earned (study.js adds up `levl:xp` events since the last card; an "+N XP" chip is the fallback), small
+  pills (time only on a timed run, estimate, unanswered, the course's chips; never XP or streak), and "Badge earned"
+  only when `o.badges` has one. Streak is not on the card (owner 2026-12-20).
+- White side: "What changed": mastery for the topics in the set (`LevlStudy.topics` rows; before is what this device
+  last showed, `levl_mast_seen_v1`, after is the row's `mastery`; a ghost bar shows the old value) and a
+  "Path stop done" chip when `assets/path-run.js` just finished a stop (`window.LevlPathDone`; the old navy
+  `.pr-done` bar is skipped or removed when a card is drawn). Then "You missed N" with each miss one tap from You
+  said / Answer / why / lesson. A page whose `o.next` is not from `topics()` still shows it under "Where you lost
+  points".
+- Footer: Back to course (the course folder's index), one quiet link (the step or `also[0]`), Retry misses (outline)
+  and the one next step (navy): Next stop on a path stop, else `o.stepHtml` (LevlNextStep) or `o.step`.
+- Kept: the invite line, extras, more, "See all N questions", the daily limit card, the signed-out save line
+  (account.js looks for `.cx-endp3 .cx-endp-card`, which the white side carries) and the share button.
+- Under 5 questions: no mastery section.
+
+### Same everywhere (owner 2026-12-20, second pass)
+- Footer words never change: Back to course, Practice again (quiet link; the main button when there is no other next
+  step), Retry N missed, and the main button: "Next: <stop name>" after a path stop (`queue` in `<course>_path_sum_v1`,
+  written by `assets/course/path.js` saveSum and read by `assets/path-run.js`; "Next stop" if unknown), else the
+  course's recommendation. A course's "Another set like this" becomes Practice again; other `also` links are gone.
+  Practice again calls the page's own again handler when it has one, else reloads the same address (a path stop's
+  address without `ps`).
+- Misses carry question numbers ("Q4"): study.js records the order of `LevlPremium.noteAnswer` ids each session.
+- Missed and Flagged tabs: every course's flag sends `levl:flag` { course, id, on, stem } (shared `flags.js`,
+  `ochem/assets/flags.js`, NREMT `toggleFlag`); questions flagged during the session list under Flagged.
+- Badge earned: after the card draws, study.js lazy-loads `profile-badges` and `class/class-model` (LevlLazy) and
+  works out the course's badges as Profile does; any not in `levl_badges_seen_v1` shows as "Badge earned · <name>".
+  A study page's first visit records the badges already earned, so old badges never show as new.
+
 ## v4 (owner approved canvas 2026-11-14, live)
 Canvas: https://claude.ai/artifact/PEmVSWMZnqfaLpSSYXQPP9. Same `LevlStudy.end(o)` API; every course and mode picks it up.
 Every card answers: how did I do, what did I get wrong, what next, where did the points go. Nothing else.

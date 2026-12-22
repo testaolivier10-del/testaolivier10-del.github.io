@@ -393,6 +393,7 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     kit**, `"kit2": true` (still free). Three tabs, each three bands on one scale: a tank of tickets (or a jar of
     marbles), the tray of one sample, the pile of statistics with the normal model after 100. Drill unchanged, nine new
     populations and 45 new contexts for depth.
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
 
 ## 9. Open items for the owner
 

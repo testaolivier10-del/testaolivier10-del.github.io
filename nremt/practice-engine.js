@@ -1169,7 +1169,10 @@ function toggleFlag(qIdx){
   const flagged = new Set(loadFlagged());
   if(flagged.has(qIdx)) flagged.delete(qIdx); else flagged.add(qIdx);
   saveFlagged(Array.from(flagged));
-  return flagged.has(qIdx);
+  const on = flagged.has(qIdx);
+  // levl:flag, the event every course's flag sends, so the score card can list this session's flags.
+  try{ const q = QUESTIONS[qIdx]; document.dispatchEvent(new CustomEvent('levl:flag', { detail: { course: 'nremt', id: q && q.id != null ? q.id : qIdx, on, stem: q ? (q.question || q.q || q.stem || '') : '' } })); }catch(e){}
+  return on;
 }
 
 function refreshIntroState(){

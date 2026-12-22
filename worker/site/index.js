@@ -36,6 +36,15 @@ export async function posthogProxy(request, url, fetchImpl = fetch) {
   });
 }
 
+/* The free unit test pages (/<course>/unit-tests/<unit>.html) were removed in every AP® course (owner
+   2026-12-20); a unit test is taken in Practice (pick the unit) or as the timed unit test in Exams. Their old
+   addresses go to that unit's practice, permanently. The file name was the unit id. */
+const UNIT_TEST = /^\/(bio|calculus|calculus-bc|chem|environmental-science|human-geography|macroeconomics|microeconomics|physics|precalculus|psychology|statistics)\/unit-tests\/([a-z0-9-]+)\.html$/;
+export function unitTestRedirect(pathname) {
+  const m = UNIT_TEST.exec(pathname);
+  return m ? `/${m[1]}/practice.html?unit=${m[2]}` : null;
+}
+
 async function asset(env, request, pathname) {
   const url = new URL(request.url);
   url.pathname = pathname;
@@ -49,6 +58,8 @@ export default {
     const p = url.pathname;
     if (p === '/ingest' || p.startsWith('/ingest/')) return posthogProxy(request, url);
     if (request.method === 'GET' || request.method === 'HEAD') {
+      const ut = unitTestRedirect(p);
+      if (ut) return Response.redirect(url.origin + ut, 301);
       if (p.endsWith('/')) {
         const r = await asset(env, request, p + 'index.html');
         if (r) return r;

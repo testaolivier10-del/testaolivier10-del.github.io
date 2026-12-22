@@ -467,6 +467,8 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
    a tree (the old record ids) and the questions (ids unchanged; the stimulus now reads the drawings left to right).
    Still Premium. Open point: needs-author `tree-explore-v2`.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 4. Map format (Phase 0)
 
 `docs/apbio-dependency-map.json` (validated by `scripts/lib/apbio-map.mjs`, checked by

@@ -256,6 +256,8 @@ student draws in the page (the AI grader hook only when its eval passes).
    is still open on phones, two rebuild candidates for the owner: indicators lab, multiplier lab). No economics
    errors found; one open point in needs-author `tool-audit-2026-11`.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 13: yellow-green accent `#355A0A`, the AD-AS cover and icon, headline "every graph,

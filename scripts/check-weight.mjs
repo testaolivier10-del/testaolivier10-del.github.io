@@ -265,7 +265,11 @@ const SHELL_BUDGETS = [
      (premium.js quota().open and the day's counted ids); measured 362.6. */
   /* 362.8 -> 363.3 for registering Genetics (docs/genetics-spec.md, Phase 0), the sixteenth course, hidden: its row in
      each course list, its Premium entry and its two color rules. Measured 363.2 KB. */
-  ['site', 363.3],
+  /* 363.3 -> 364.2 (owner 2026-12-19, docs/premium-flow-2026-12.md): 3 days of Premium for a new account (premium.js
+     startTrial and its one-line note), the simpler limit card with its invite line and styles; measured 364.0 KB. */
+  /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
+     today); measured 364.6 KB. */
+  ['site', 364.8],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -316,7 +320,14 @@ const SHELL_BUDGETS = [
      course and runs flagged questions in place; measured 58.0 KB. */
   /* 58.1 -> 58.6 (owner 2026-12-13): NREMT and Org Chem path stops run themselves (path.js liteUrl and its chapter
      to topic-area map, practice-panel.js starting path-run in lite mode); measured 58.3 KB. */
-  ['assets/course', 58.6],
+  /* 58.6 -> 59.3 (owner 2026-12-19, docs/premium-flow-2026-12.md): the invite box in every score card (study.js
+     inviteBox and .cx-inv) and the limit card at the end of a session; measured 59.1 KB. */
+  /* 59.3 -> 61.2 (score card v5, design B, owner 2026-12-20, docs/score-card.md): the split board (level bar,
+     mastery before and after, path stop chip) in study.js and study.css, after dropping the v3 and v4 card styles;
+     measured 60.8 KB. */
+  /* 61.2 -> 63.6 (same card, owner 2026-12-20 second pass): question numbers, the Missed and Flagged tabs, the
+     badge check, one footer wording, and the path's queue of stops for "Next: <stop>"; measured 63.3 KB. */
+  ['assets/course', 63.6],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */

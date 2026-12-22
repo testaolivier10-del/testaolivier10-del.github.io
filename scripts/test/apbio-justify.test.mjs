@@ -26,17 +26,10 @@ test('the checker refuses purpose wording and a missing task verb', () => {
   assert.ok(e.some(x => /purpose/.test(x)));
 });
 
-test('served data: published prompts only, the first few free; unit tests reuse bank items', () => {
+test('served data: published prompts only, the first few free', () => {
   const j = JSON.parse(readFileSync('bio/assets/justify.json', 'utf8'));
   assert.equal(j.prompts.filter(p => p.free).length, Math.min(FREE_JUSTIFY, j.prompts.length));
   assert.ok(j.prompts.every(p => C.published.has(p.unit)));
-  const bank = new Set(Object.values(C.questions).flatMap(q => q.items.map(i => i.id)));
-  for (const u of map.chapters.filter(c => c.part === 'course' && C.published.has(c.id))) {
-    const html = readFileSync(`bio/unit-tests/${u.id}.html`, 'utf8');
-    const data = JSON.parse(html.match(/<script type="application\/json" id="bio-page-data">([\s\S]*?)<\/script>/)[1]);
-    assert.equal(data.check.length, 12, u.id);
-    for (const q of data.check) assert.ok(bank.has(q.id), q.id);
-    assert.doesNotMatch(html, /noindex/);
-  }
+  assert.equal(existsSync('bio/unit-tests'), false, 'no free unit test pages (owner 2026-12-20)');
   assert.ok(existsSync('bio/justify.html'));
 });

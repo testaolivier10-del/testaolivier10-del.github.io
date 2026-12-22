@@ -251,6 +251,8 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     (topic `logarithmic-expressions`) and `equations` (topic `exp-log-equations`); inverse and rules pools widened.
     Premium as before.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 8), the free tier (decision 6) and free trainers (section 6), now live.

@@ -33,7 +33,7 @@ function build(published, data = FIX) {
 test('a published unit builds every page kind, math rendered and plots drawn, and the course rules pass', () => {
   const { root, files, html } = build('unit-3');
   const rel = files.map(f => f.slice(root.length + 1));
-  for (const p of ['index.html', 'learn.html', 'glossary.html', 'units/unit-3.html', 'unit-sheets/unit-3.html', `lessons/${T}.html`, `notes/${T}.html`, 'practice.html', 'exams.html', 'frq.html', 'justify.html', 'formula-sheet.html', 'unit-tests/unit-3.html', 'assets/bank/unit-3.json', 'assets/bank/unit-3-why.json', 'assets/bank/index.json', 'assets/env-curriculum.js']) assert.ok(rel.includes(`${D}/${p}`), p);
+  for (const p of ['index.html', 'learn.html', 'glossary.html', 'units/unit-3.html', 'unit-sheets/unit-3.html', `lessons/${T}.html`, `notes/${T}.html`, 'practice.html', 'exams.html', 'frq.html', 'justify.html', 'formula-sheet.html', 'assets/bank/unit-3.json', 'assets/bank/unit-3-why.json', 'assets/bank/index.json', 'assets/env-curriculum.js']) assert.ok(rel.includes(`${D}/${p}`), p);
   assert.ok(!rel.includes(`${D}/score-calculator.html`), 'no score calculator');
   assert.ok(rel.every(r => !hasApToken(r.slice(D.length + 1))), 'no "ap" token in a served path');
   const fails = [];
@@ -49,7 +49,7 @@ test('a published unit builds every page kind, math rendered and plots drawn, an
   assert.doesNotMatch(lesson.replace(/<script[\s\S]*?<\/script>/g, ''), /\$[^<]*\\(frac|times)/);
   // Stimuli: a labeled data table; the pyramid drawn from its numbers.
   assert.match(lesson, /class="env-stim"[^>]*><p class="env-stim-k">Data<\/p>[\s\S]*?<table/);
-  assert.match(readFileSync(join(root, `${D}/unit-tests/unit-3.html`), 'utf8'), /<svg class="env-plot"[^>]*role="img" aria-label="Placeholder population pyramid/);
+  assert.match(readFileSync(join(root, `${D}/assets/bank/unit-3.json`), 'utf8'), /<svg class=\\"env-plot\\"[^>]*role=\\"img\\" aria-label=\\"Placeholder population pyramid/);
   // The question engine loads the parser, math, calculator and grader before it.
   const srcs = [...lesson.matchAll(/<script src="([^"]+)"/g)].map(m => m[1].replace(/^.*assets\//, ''));
   const at = f => srcs.indexOf(f);

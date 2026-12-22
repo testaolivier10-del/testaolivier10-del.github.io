@@ -82,9 +82,13 @@
     if(!course || !P || !P.quota) return false;
     try{ var q = P.quota(course); return isFinite(q.limit) && q.left <= 0; }catch(e){ return false; }
   }
+  /* At the daily limit the score card ends with the same daily limit card a student meets on the practice page
+     (owner 2026-12-19: one card, "Keep going"), not the older summary card. */
   function premiumAtLimit(course, source){
     var P = window.LevlPremium;
-    return atLimit(course) && P && P.card ? P.card(course, source || 'summary') : '';
+    if(!atLimit(course) || !P) return '';
+    if(P.gate) return P.gate(course, 'daily-limit', source || 'summary');
+    return P.card ? P.card(course, source || 'summary') : '';
   }
   /* Score card v3 (owner approved mockup, 2026-11-07; docs/score-card.md). One layout for every course and mode:
      a course-colour band (kind of session, big result, right/missed bar, a few chips, one handwritten line that
@@ -107,7 +111,7 @@
     else if(cor != null && typeof cor !== 'object'){ ans = String(cor); you = pick == null || typeof pick === 'object' ? '' : String(pick); }
     var why = q.why && (q.why.correct || (typeof q.why === 'string' ? q.why : '')) || q.explanation || q.rationale || '';
     var yw = q.why && q.why.options && typeof pick === 'number' ? q.why.options[pick] : '';
-    return { stem: q.q || q.stem || q.prompt || q.question || '', you: you, ans: ans, why: why, youWhy: yw, href: href || '' };
+    return { id: q.id != null ? String(q.id) : '', stem: q.q || q.stem || q.prompt || q.question || '', you: you, ans: ans, why: why, youWhy: yw, href: href || '' };
   }
   /* A question's own markup kept for one summary line: math (MathML, KaTeX) stays as it rendered in the
      question; pictures, tables and block wrappers that would not fit one line are dropped or made inline. */
@@ -119,18 +123,65 @@
     [].forEach.call(d.querySelectorAll('a'), function(x){ var sp = document.createElement('span'); while(x.firstChild) sp.appendChild(x.firstChild); x.replaceWith(sp); });
     return d.innerHTML.trim();
   }
-  function missedHtml(list, title){
-    list = (list || []).filter(Boolean);
-    if(!list.length) return '';
+  /* Question numbers on the card ("Q4"): the order this session's answers reached LevlPremium.noteAnswer, which
+     every course calls with the question id. Reset after each card. */
+  var ORDER = [];
+  function qnum(id){ var i = id ? ORDER.indexOf(String(id)) : -1; return i > -1 ? i + 1 : 0; }
+  function hookAnswers(){
+    var LP = window.LevlPremium;
+    if(!LP || !LP.noteAnswer || LP.__cx5) return !!(LP && LP.__cx5);
+    var orig = LP.noteAnswer;
+    LP.noteAnswer = function(course, correct, qid){
+      try{ if(qid != null && ORDER.indexOf(String(qid)) < 0) ORDER.push(String(qid)); }catch(e){}
+      return orig.apply(this, arguments);
+    };
+    LP.__cx5 = 1; return true;
+  }
+  if(!hookAnswers()){ document.addEventListener('DOMContentLoaded', hookAnswers); window.addEventListener('load', hookAnswers); }
+  /* Questions flagged during this session (owner 2026-12-20: a Flagged tab beside Missed). Every course's flag
+     button sends levl:flag { course, id, on, stem? }; the stem comes from the event or from the question card. */
+  var SESSION_FLAGS = {}, FLAG_ORDER = [];
+  document.addEventListener('levl:flag', function(e){
+    try{
+      var d = e.detail || {}, id = String(d.id);
+      if(!d.on){ delete SESSION_FLAGS[id]; FLAG_ORDER = FLAG_ORDER.filter(function(x){ return x !== id; }); return; }
+      var stem = d.stem || '';
+      if(!stem){
+        var b = document.querySelector('.cx-flag[data-flag-id="' + id.replace(/"/g, '') + '"]'), card = b && b.parentNode;
+        var st = card && card.querySelector('.cx-q-stem');
+        if(st){ var c = st.cloneNode(true); [].forEach.call(c.querySelectorAll('[class$="-q-n"]'), function(x){ x.remove(); }); stem = c.innerHTML; }
+      }
+      SESSION_FLAGS[id] = { id: id, stem: stem };
+      if(FLAG_ORDER.indexOf(id) < 0) FLAG_ORDER.push(id);
+    }catch(x){}
+  });
+  function qtag(id, flag){
+    var n = qnum(id);
+    if(n) return '<span class="cx5-qn' + (flag ? ' is-flag' : '') + '">Q' + n + '</span>';
+    return flag ? '<span class="cx5-qn is-flag" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18h2v-7h11l-2-4 2-4H7V3z"/></svg></span>'
+      : '<span class="cx-mq-x" aria-hidden="true">&#x2715;</span>';
+  }
+  function missedHtml(list, flagged){
+    list = (list || []).filter(Boolean); flagged = (flagged || []).filter(function(f){ return f && f.stem; });
+    if(!list.length && !flagged.length) return '';
     var row = function(m, i){
       var pair = m.ans ? '<p class="cx-mq-pair">' + (m.you ? '<span class="cx-mq-you"><b>You said</b>' + lineHtml(m.you) + '</span>' : '') +
         '<span class="cx-mq-ans"><b>Answer</b>' + lineHtml(m.ans) + '</span></p>' : '';
-      return '<details class="cx-mq"' + (i >= 3 ? ' hidden data-more' : '') + '><summary><span class="cx-mq-x" aria-hidden="true">&#x2715;</span><span class="cx-mq-q"><span class="cx-mq-stem">' + lineHtml(m.stem) + '</span></span><span class="cx-mq-ch" aria-hidden="true">&rsaquo;</span></summary>' +
+      return '<details class="cx-mq"' + (i >= 3 ? ' hidden data-more' : '') + '><summary>' + qtag(m.id) + '<span class="cx-mq-q"><span class="cx-mq-stem">' + lineHtml(m.stem) + '</span></span><span class="cx-mq-ch" aria-hidden="true">&rsaquo;</span></summary>' +
         '<div class="cx-mq-body">' + pair + (m.why ? '<div class="cx-mq-why">' + m.why + '</div>' : '') +
           (m.href ? '<p><a href="' + esc(m.href) + '">Open the lesson</a></p>' : (!m.why && !m.ans ? '<p class="cx-small">The explanation is in the answer list below.</p>' : '')) + '</div></details>';
     };
-    return '<div class="cx-missed"><p class="cx-card-k">' + esc(title || ('You missed ' + list.length)) + '</p>' + list.map(row).join('') +
-      (list.length > 3 ? '<button type="button" class="cx-mq-more" data-act="moremiss">Show all ' + list.length + '</button>' : '') + '</div>';
+    var frow = function(f){ return '<div class="cx-mq cx5-frow">' + qtag(f.id, true) + '<span class="cx-mq-q"><span class="cx-mq-stem">' + lineHtml(f.stem) + '</span></span></div>'; };
+    var mPane = list.map(row).join('') + (list.length > 3 ? '<button type="button" class="cx-mq-more" data-act="moremiss">Show all ' + list.length + '</button>' : '');
+    var fPane = flagged.map(frow).join('');
+    var head;
+    if(list.length && flagged.length){
+      head = '<div class="cx5-tabs" role="tablist"><button type="button" role="tab" class="cx5-tab is-on" aria-selected="true" data-act="tabmiss">Missed ' + list.length + '</button>' +
+        '<button type="button" role="tab" class="cx5-tab" aria-selected="false" data-act="tabflag">Flagged ' + flagged.length + '</button></div>';
+    } else head = '<div class="cx5-tabs"><span class="cx5-tab is-on">' + (list.length ? 'Missed ' + list.length : 'Flagged ' + flagged.length) + '</span></div>';
+    return '<div class="cx-missed">' + head +
+      (list.length ? '<div class="cx5-pane" data-pane="miss">' + mPane + '</div>' : '') +
+      (flagged.length ? '<div class="cx5-pane" data-pane="flag"' + (list.length ? ' hidden' : '') + '>' + fPane + '</div>' : '') + '</div>';
   }
   /* The handwritten line names something the rest of the card does not already say: the weak spot when a
      breakdown found one, otherwise an honest word on the score. */
@@ -152,6 +203,46 @@
      how did I do (band: score, one handwritten line, bar, one meta line), what did I get wrong (one line per miss,
      tap for your answer, the answer and why), what next (one main button, one alternative), where did the points
      go (only the areas missed), and every question one tap away. XP, path, badges and "vs last time" are gone. */
+  /* Score card v5, design B "split board" (owner approved 2026-12-20; docs/score-card.md). A navy panel on the left
+     says how it went (kind and course, the big score, one handwritten line, the level bar with the XP this session
+     earned, time on a timed run, and a badge only when one was earned); the white side says what changed (mastery
+     for the topics in this set, before and after, and "Path stop done" when a path stop just finished) and what
+     was missed, each miss one tap from your answer, the answer and why; a footer holds Back to course, one quiet
+     link, Retry misses and the one next step. Streak is not on the card (owner 2026-12-20). */
+  function courseHome(o){
+    if(o.home) return o.home;
+    var seg = (location.pathname.split('/')[1] || '');
+    return seg && !/\.html?$/.test(seg) ? '/' + seg + '/' : '/';
+  }
+  /* Practice again with nothing from the page to call: the same address runs the same settings again; a path stop's
+     address without its stop (ps) runs the same topics as ordinary practice. */
+  function againHref(PD){
+    try{
+      var u = new URL(location.href);
+      if(PD || u.searchParams.get('ps')){ ['ps', 'pt', 'kind'].forEach(function(k){ u.searchParams.delete(k); }); }
+      u.hash = ''; return u.pathname + u.search;
+    }catch(e){ return location.pathname + location.search; }
+  }
+  function masteryHtml(rows){
+    if(!rows || !rows.length) return '';
+    var col = function(v){ return v >= 70 ? '#0B7268' : v >= 50 ? '#F2B233' : '#E0685A'; };
+    return '<div class="cx5-mast">' + rows.map(function(r){
+      var has = r.after != null, a = has ? r.after : Math.round(100 * r.c / r.n), b = r.before;
+      var up = b == null || a >= b, delta;
+      if(!has) delta = r.c + '/' + r.n + ' right';
+      else if(b == null || b === a) delta = a + '%';
+      else delta = (up ? '\u25B2 ' : '\u25BC ') + b + '% \u2192 ' + a + '%';
+      var name = r.href ? '<a href="' + esc(r.href) + '">' + esc(r.name) + '</a>' : esc(r.name);
+      var ghost = b != null && b !== a ? '<i class="cx5-ghost" style="width:' + Math.max(a, b) + '%;background:' + col(a) + '"></i>' : '';
+      return '<div class="cx5-mrow"><div class="cx5-mtop"><span class="cx5-mname">' + name + '</span><span class="cx5-mdelta ' + (b != null && b !== a ? (up ? 'is-up' : 'is-down') : '') + '">' + delta + '</span></div>' +
+        '<span class="cx5-mbar" aria-hidden="true">' + ghost + '<i class="cx5-mfill" style="--w:' + a + '%;background:' + col(a) + '"></i></span></div>';
+    }).join('') + '</div>';
+  }
+  var ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  var ICON_CLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB0CC" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ICON_BADGE = '<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 8v18l-14 8-14-8V11z" fill="#FFD23F"/><path d="M14 20l4 4 8-8" stroke="#0B1A33" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  var ICON_ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var SPARKS = '<svg class="cx5-sk" width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="120" cy="30" r="5" fill="#2EE6D6"/><circle cx="160" cy="74" r="3" fill="#FFD23F"/><circle cx="84" cy="14" r="3" fill="#F08A7C"/><circle cx="172" cy="22" r="4" fill="#fff" opacity=".5"/><path d="M140 46l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFD23F"/></svg>';
   function end(o){
     lastTotal = +(o && o.total) || 0;
     var right = o.right || 0, total = o.total || 0, skip = o.skipped || 0, miss_ = Math.max(0, total - right - skip);
@@ -159,56 +250,114 @@
     // Finished sessions, for the tracking plan's funnels and the "Was anything confusing?" survey (docs/tracking-plan.md).
     try { if(window.LevlAnalytics && window.LevlAnalytics.ph) window.LevlAnalytics.ph('session-end', { kind: String(kind).slice(0, 32), answered: total - skip, of: total, pct: pct, timed: !!o.timed }); } catch(e){ /* never break the card */ }
     if(o.title == null){ var cn = document.querySelector('.site-header__course-full'); o.title = cn ? cn.textContent : ''; }
-    var meta = [];
-    if(o.estimate) meta.push(esc(o.estimate.label || 'Estimated score') + ' <b>' + esc(o.estimate.value) + '</b>' + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
-    if(o.timed) meta.push(esc(o.timed.used + (o.timed.limit ? ' of ' + o.timed.limit : '')));
-    if(skip) meta.push(skip + ' unanswered');
-    (o.chips || []).forEach(function(c){ var t = stripTags(c); if(t && !/\bXP\b/.test(t)) meta.push(c); });
-    if(o.sub) meta.push(o.sub);
-    meta = meta.slice(0, 3);
     var hand = handLine(o, pct);
-    var bar = total ? '<span class="cx-bar" role="img" aria-label="' + right + ' right, ' + miss_ + ' missed' + (skip ? ', ' + skip + ' unanswered' : '') + '"><i class="ok" style="--w:' + (right / total * 100) + '%"></i><i class="no" style="--w:' + (miss_ / total * 100) + '%"></i>' + (skip ? '<i class="sk" style="--w:' + (skip / total * 100) + '%"></i>' : '') + '</span>' : '';
-    // One main button and one alternative: fixing the misses leads when there are any.
-    var lead = o.retry && miss_ > 0, step = o.step ? { href: o.step.href, act: o.step.act, label: capLabel(o.step.label) } : null;
-    var acts;
-    if(o.stepHtml){
-      var sh = capLabel(o.stepHtml);
-      // The next step (filled in by assets/next-step.js) sits beside Retry as the alternative: its button only.
-      acts = '<div class="cx-endp-acts cx-acts-step' + (lead ? ' is-alt' : '') + '">' + (lead ? ctl('btn-press', o.retry) + sh : sh + (o.retry ? ctl('btn-outline', o.retry) : '')) + '</div>';
-    } else {
-      var main = lead ? o.retry : step, alt = lead ? step : o.retry;
-      if(!main && !alt && o.also && o.also[0]) main = o.also[0];
-      else if(!alt && o.also && o.also[0]) alt = o.also[0];
-      acts = '<div class="cx-endp-acts">' + (main ? ctl('btn-press', main) : '') + (alt ? ctl('btn-outline', alt) : '') + '</div>';
-    }
+    // XP this session: what the course awarded since the last card (levl:xp events), else an "+N XP" chip.
+    var gained = SESSION_XP;
+    (o.chips || []).concat(o.extras ? [o.extras] : []).forEach(function(c){ var m = /\+\s*([\d,]+)\s*XP/.exec(stripTags(c)); if(m && !gained) gained = +m[1].replace(/,/g, ''); });
+    SESSION_XP = 0;
+    var lvl = '';
+    try{
+      var HP = window.HubProgress, L = HP && HP.levelInfo ? HP.levelInfo() : null;
+      if(L){
+        var now = Math.min(100, 100 * L.into / L.span), was = Math.max(0, 100 * (L.into - gained) / L.span);
+        lvl = '<div class="cx5-lvl"><div class="cx5-lvl-t"><span>Level ' + L.level + '</span>' + (gained ? '<b>+' + gained + ' XP</b>' : '') + '</div>' +
+          '<span class="cx5-lvl-bar" aria-hidden="true"><i class="cx5-lvl-was" style="width:' + was.toFixed(1) + '%"></i><i class="cx5-lvl-now" style="--w:' + now.toFixed(1) + '%"></i></span>' +
+          '<small>' + L.into.toLocaleString('en-US') + ' of ' + L.span.toLocaleString('en-US') + ' to level ' + (L.level + 1) + '</small></div>';
+      }
+    }catch(e){ lvl = ''; }
+    // Small pills: time on a timed run, an estimate, unanswered, the course's own chips (never XP or streak).
+    var pills = [];
+    if(o.timed) pills.push(ICON_CLOCK + '<span class="cx5-pk">Time</span>' + esc(o.timed.used + (o.timed.limit ? ' of ' + o.timed.limit : '')));
+    if(o.estimate) pills.push('<span class="cx5-pk">' + esc(o.estimate.label || 'Estimated score') + '</span>' + esc(o.estimate.value) + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
+    if(skip) pills.push(skip + ' unanswered');
+    (o.chips || []).forEach(function(c){ var t = stripTags(c); if(t && !/\bXP\b|streak/i.test(t)) pills.push(c); });
+    if(o.sub) pills.push(o.sub);
+    pills = pills.slice(0, 3);
+    var badge = (o.badges || []).filter(Boolean)[0] || '';
+    LAST_COURSE = o.course || (document.body && document.body.getAttribute('data-course')) || '';
+    var left = '<div class="cx5-left">' + SPARKS +
+      '<p class="cx5-kick"><span>' + esc(kind) + '</span>' + (o.title ? '<b>' + esc(o.title) + '</b>' : '') + '</p>' +
+      '<div class="cx-endp-score" tabindex="-1"><span class="cx-big" data-n="' + right + '">' + right + '<small> / ' + total + '</small></span>' +
+        (hand ? '<span class="cx-hand">' + esc(hand) + '</span>' : '') + '</div>' +
+      lvl +
+      (pills.length ? '<div class="cx5-pills">' + pills.map(function(p){ return '<span class="cx5-pill">' + p + '</span>'; }).join('') + '</div>' : '') +
+      (badge ? '<span class="cx5-badge">' + ICON_BADGE + '<span><b>Badge earned</b> &middot; ' + esc(stripTags(badge)) + '</span></span>' : '') +
+    '</div>';
+    // A path stop that just finished (assets/path-run.js): a chip here and the next stop as the main button.
+    var PD = window.LevlPathDone || null;
+    if(PD){ window.LevlPathDone = null; [].forEach.call(document.querySelectorAll('.pr-done'), function(x){ x.remove(); }); }
+    var flagged = (o.flagged || FLAG_ORDER.map(function(id){ return SESSION_FLAGS[id]; })).filter(Boolean);
+    SESSION_FLAGS = {}; FLAG_ORDER = [];
+    var rows = !short && o.next && o.next === LAST_TOPICS_HTML ? LAST_ROWS : null;
+    var mast = rows ? masteryHtml(rows) : '';
+    var head = (mast || PD) ? '<div class="cx5-head"><h2>What changed</h2>' + (PD ? '<span class="cx5-chip">' + ICON_CHECK + (PD.imp ? 'Practice done' : 'Path stop done') + '</span>' : '') + '</div>' : '';
+    var right_ = '<div class="cx5-right cx-endp-card">' + head + mast + missedHtml(o.missed, flagged) +
+      (!rows && !short && o.next ? '<h2 class="cx5-h2">Where you lost points</h2>' + o.next : '') + '</div>';
+    // Footer, the same words in every course and mode (owner 2026-12-20): Back to course and Practice again on the
+    // left; Retry N missed and the one next step on the right. The next step is "Next: <stop>" after a path stop,
+    // else the course's recommendation (LevlNextStep or o.step); with none, Practice again becomes the main button.
+    var isAgain = function(x){ return x && (x.act === 'again' || /\b(another|again)\b/i.test(stripTags(x.label || ''))); };
+    var step = o.step && !isAgain(o.step) ? { href: o.step.href, act: o.step.act, label: capLabel(o.step.label) } : null;
+    var againSrc = isAgain(o.step) ? o.step : (o.also || []).filter(isAgain)[0];
+    var again = againSrc ? { act: againSrc.act, href: againSrc.href, label: 'Practice again' } : { href: againHref(PD), label: 'Practice again' };
+    var go = function(x, lbl){ return x.href ? '<a class="cx5-go" href="' + esc(x.href) + '">' + lbl + ICON_ARROW + '</a>' : '<button type="button" class="cx5-go" data-act="' + esc(x.act) + '">' + lbl + ICON_ARROW + '</button>'; };
+    var main = '';
+    if(PD) main = go({ href: PD.home + (PD.imp ? '' : '#next') }, PD.imp ? 'Back to path' : PD.next ? 'Next: ' + esc(PD.next) : 'Next stop');
+    else if(o.stepHtml) main = '<span class="cx5-step">' + capLabel(o.stepHtml) + '</span>';
+    else if(step) main = go(step, step.label);
+    var retryN = o.retry ? ((/(\d[\d,]*)/.exec(stripTags(o.retry.label || '')) || [])[1] || String(miss_)) : '';
+    var retry = o.retry && miss_ > 0 ? ctl('cx5-alt', { act: o.retry.act, href: o.retry.href, label: 'Retry ' + retryN + ' missed' }) : '';
+    var foot = '<div class="cx5-foot"><a class="cx5-link" href="' + esc(courseHome(o)) + '">Back to course</a>' +
+      (main ? ctl('cx5-link', again) : '') + '<span class="cx5-sp"></span>' + retry + (main || go(again, 'Practice again')) + '</div>';
     var kept = o.kept ? '<details class="cx-all"><summary>See all ' + (total ? total + ' ' : '') + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
       String(o.kept).replace(/<h2 class="cx-endp-h">[\s\S]*?<\/h2>/, '') + '</details>' : '';
-    var html = '<section class="cx-endp cx-endp3 cx-v4' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
-      '<div class="cx-band">' +
-        '<p class="cx-kick">' + esc(kind) + '<i></i>' + esc(o.title || '') + '</p>' +
-        '<div class="cx-endp-score" tabindex="-1"><span class="cx-big" data-n="' + right + '">' + right + '<small>/' + total + '</small></span>' +
-          (hand ? '<span class="cx-hand">' + esc(hand) + '</span>' : '') + '</div>' +
-        bar + (meta.length ? '<p class="cx-meta">' + meta.join(' &middot; ') + '</p>' : '') +
-      '</div>' +
-      '<div class="cx-endp-card">' + missedHtml(o.missed, o.missedTitle) + acts + (o.extras || '') + '</div>' +
-      (short || !o.next ? '' : '<h2 class="cx-endp-h">Where you lost points</h2>' + o.next) +
-      (o.more || '') + kept + premiumAtLimit(o.course) +
+    var limitHtml = premiumAtLimit(o.course);   // the limit card carries its own invite line: one invite per screen
+    var html = '<section class="cx-endp cx-endp3 cx-v5' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
+      '<div class="cx5-card"><div class="cx5-cols">' + left + right_ + '</div>' + foot + '</div>' +
+      (o.extras ? '<div class="cx5-extras">' + o.extras + '</div>' : '') +
+      (short || limitHtml ? '' : inviteBox()) +
+      (o.more || '') + kept + limitHtml +
     '</section>';
-    WEAK = null;
+    WEAK = null; LAST_ROWS = null; LAST_TOPICS_HTML = null; ORDER = [];
     return html;
+  }
+  /* XP the course awards during a session (assets/hub-progress.js emits levl:xp), and a badge or level reached. */
+  var SESSION_XP = 0;
+  document.addEventListener('levl:xp', function(e){ try{ SESSION_XP += +(e.detail && e.detail.gained) || 0; }catch(x){} });
+  /* The invite, quiet in every real score card (owner 2026-12-19; docs/premium-flow-2026-12.md): one short line that
+     leads with what the student gets. A tap opens assets/invite.js offer(), which says the whole deal once
+     (premium.js delegates [data-invite]; wire() covers pages without premium.js). */
+  function inviteBox(){
+    return '<div class="cx-inv"><div class="cx-inv-t"><b>Studying with someone?</b><small>Invite them and get a free week of Premium.</small></div>' +
+      '<button type="button" class="cx-inv-btn" data-invite="score-card">Invite</button></div>';
   }
   /* The breakdown (owner 2026-11-14): only the areas with a miss, worst first, each with Study; the rest named in
      one line. Row: { name, href, c, n, mastery, links: [{ label, href }] }. Empty when nothing was missed. */
   var WEAK = null;
+  var LAST_ROWS = null, LAST_TOPICS_HTML = null, SEEN_KEY = 'levl_mast_seen_v1';
   function topics(rows){
     rows = rows.filter(function(r){ return r && r.n; });
+    // Mastery before and after for the card's "What changed" (owner 2026-12-20): before is what this device last
+    // showed for the topic (levl_mast_seen_v1), after is the course's mastery now; values 0-1 or 0-100.
+    try{
+      var ck = (document.body && document.body.getAttribute('data-course')) || location.pathname.split('/')[1] || '';
+      var seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {};
+      LAST_ROWS = rows.map(function(r){
+        var m = r.mastery == null || isNaN(+r.mastery) ? null : +r.mastery, k = ck + '|' + r.name;
+        var after = m == null ? null : Math.max(0, Math.min(100, Math.round(m <= 1 ? m * 100 : m)));
+        var before = seen[k] == null ? null : seen[k];
+        if(after != null) seen[k] = after;
+        return { name: r.name, href: (r.links && r.links[0] && r.links[0].href) || r.href || '', c: r.c, n: r.n, after: after, before: before };
+      }).sort(function(a, b){ return (b.n - b.c) - (a.n - a.c); }).slice(0, 6);
+      localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+    }catch(e){ LAST_ROWS = null; }
     var lost = rows.filter(function(r){ return r.c < r.n; }).sort(function(a, b){ return (b.n - b.c) - (a.n - a.c) || a.c / a.n - b.c / b.n; });
     var fine = rows.filter(function(r){ return r.c >= r.n; });
     WEAK = lost.length && rows.length > 1 && (lost.length === 1 || (lost[0].n - lost[0].c) > (lost[1].n - lost[1].c)) ? lost[0].name : null;
-    if(!lost.length) return '';
+    if(!lost.length) return (LAST_TOPICS_HTML = LAST_ROWS && LAST_ROWS.length ? ' ' : '');
     var names = fine.map(function(r){ return '<b>' + esc(r.name) + '</b>'; });
     var okLine = names.length ? '<p class="cx-lost-ok">All right in ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + '.</p>' : '';
-    return '<div class="cx-lost" role="list">' + lost.map(function(r){
+    return LAST_TOPICS_HTML = '<div class="cx-lost" role="list">' + lost.map(function(r){
       var go = (r.links && r.links[0] && r.links[0].href) || r.href;
       return '<div class="cx-lost-r" role="listitem"><span class="cx-lost-n">' + esc(r.name) + '</span><span class="cx-lost-c">' + r.c + '/' + r.n + '</span>' +
         (go ? '<a class="cx-lost-go" href="' + esc(go) + '">Study<span class="sr-only">: ' + esc(r.name) + '</span></a>' : '<span></span>') + '</div>';
@@ -222,6 +371,11 @@
     [].forEach.call(root.querySelectorAll('.cx-endp [data-act]'), function(b){
       var act = b.getAttribute('data-act'), fn = handlers[act];
       if(act === 'moremiss') fn = function(){ [].forEach.call(root.querySelectorAll('.cx-mq[data-more]'), function(d){ d.hidden = false; }); b.remove(); };
+      if(act === 'tabmiss' || act === 'tabflag') fn = function(){
+        var box = b.closest('.cx-missed'), on = act === 'tabmiss' ? 'miss' : 'flag';
+        [].forEach.call(box.querySelectorAll('.cx5-tab'), function(t){ var sel = t === b; t.classList.toggle('is-on', sel); t.setAttribute('aria-selected', sel ? 'true' : 'false'); });
+        [].forEach.call(box.querySelectorAll('.cx5-pane'), function(p){ p.hidden = p.getAttribute('data-pane') !== on; });
+      };
       if(fn) b.addEventListener('click', fn);
     });
     // The score counts up and the bar fills (under a second), unless the student asked for less motion.
@@ -237,10 +391,54 @@
         node.nodeValue = '0'; requestAnimationFrame(step);
       }
     }
+    if(!window.__levlPremiumMounted) [].forEach.call(root.querySelectorAll('.cx-endp [data-invite]'), function(b){
+      b.addEventListener('click', function(){ if(window.LevlLazy) window.LevlLazy('invite', function(I){ if(I.offer) I.offer(null, b.getAttribute('data-invite')); }); });
+    });
     var h = root.querySelector('.cx-endp-score');
     if(h){ try{ h.focus({ preventScroll: true }); }catch(e){ h.focus(); } }
     remind(root);
+    badgeCheck(root);
   }
+  /* "Badge earned" only when one really was (owner 2026-12-20): the course's badges are worked out the way the
+     Profile page does (assets/profile-badges.js with the course records and milestones) and compared with the ones
+     this device already knew (levl_badges_seen_v1). The first card in a course only records what is there. */
+  var BADGE_KEY = 'levl_badges_seen_v1', LAST_COURSE = '';
+  function badgeCheck(root){
+    var card = root ? root.querySelector('.cx-v5') : null, course = LAST_COURSE, HP = window.HubProgress, L = window.LevlLazy;
+    if(!course || !HP || !L || (root && (!card || card.querySelector('.cx5-badge')))) return;
+    var get = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+    L('profile-badges', function(LB){ L('class/class-model', function(CM){
+      var run = function(ms){
+        try{
+          var st = HP.streak() || {}, part = CM.raw(course, get);
+          var list = LB.forCourse(course, LB.stats(course, part, st.days || {}), ms || [], { longest: st.longest, level: HP.level() });
+          var have = list.filter(function(b){ return b.earned; });
+          var seen = JSON.parse(get(BADGE_KEY) || '{}') || {}, prev = seen[course];
+          seen[course] = have.map(function(b){ return b.id; });
+          try{ localStorage.setItem(BADGE_KEY, JSON.stringify(seen)); }catch(e){}
+          if(!prev) return;
+          var fresh = have.filter(function(b){ return prev.indexOf(b.id) < 0; });
+          if(!fresh.length || !card || !card.isConnected) return;
+          var name = fresh[0].label + (fresh.length > 1 ? ' and ' + (fresh.length - 1) + ' more' : '');
+          var left = card.querySelector('.cx5-left');
+          if(left) left.insertAdjacentHTML('beforeend', '<span class="cx5-badge is-new">' + ICON_BADGE + '<span><b>Badge earned</b> &middot; ' + esc(name) + '</span></span>');
+        }catch(e){ /* never break the card */ }
+      };
+      L('milestones', function(LM){
+        if(LM && LM.COURSES && LM.COURSES[course] && LM.ensure) LM.ensure(course).then(function(){ var ms = []; try{ ms = LM.list(course) || []; }catch(e){} run(ms); }, function(){ run([]); });
+        else run([]);
+      });
+    }); });
+  }
+  /* The first visit to a study page in a course records which badges are already earned, so the first card can
+     name one earned during that session. */
+  window.addEventListener('load', function(){
+    try{
+      var ck = document.body && document.body.getAttribute('data-course');
+      if(!ck || (JSON.parse(localStorage.getItem(BADGE_KEY) || '{}') || {})[ck]) return;
+      setTimeout(function(){ if(!LAST_COURSE){ LAST_COURSE = ck; badgeCheck(null); LAST_COURSE = ''; } }, 2500);
+    }catch(e){}
+  });
   /* Every score card offers study reminders (assets/reminders.js decides; docs/reminders.md). 8+ is a real session. */
   var lastTotal = 0;
   function remind(root){

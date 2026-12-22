@@ -644,8 +644,10 @@
   /* ---- header chips --------------------------------------------------- */
 
   var FLAME_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-      '<path d="M12 2c1 4-3 5-3 9a3 3 0 006 0c1.5 1 2 3 2 4.5A5.5 5.5 0 0111.5 21 6 6 0 016 15c0-5 4-6 4-9 0-1.5-.5-2.5-1-3.5C10.5 2 11 2 12 2z" fill="currentColor"/>' +
+    // Two-tone flame (owner 2026-12-19, design B): grey until the student studies today (.is-cold).
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="fl-o" d="M12 1.6c.5 2.7 2.3 4.4 4 6.3 1.7 1.9 3.3 4 3.3 7a7.3 7.3 0 01-14.6 0c0-2.7 1.2-4.6 2.8-6.1.1 1.6.8 2.7 2 3.2C9.2 8 10.3 4.5 12 1.6z"/>' +
+      '<path class="fl-i" d="M12.3 11.4c1.7 1.6 3.1 3.1 3.1 5.1a3.4 3.4 0 01-6.8 0c0-1.4.6-2.4 1.6-3.1.2.8.7 1.4 1.4 1.6-.2-1.3 0-2.4.7-3.6z"/>' +
     '</svg>';
 
   // NREMT builds its whole header in nav.js and already provides these slots.
@@ -674,7 +676,7 @@
 
     var wrap = document.createElement('div');
     wrap.className = 'nav-right';
-    var streakEl = chip('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span>');
+    var streakEl = chip('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span><em class="ns-d">days</em>');
     streakEl.hidden = true;
     wrap.appendChild(streakEl);
     wrap.appendChild(chip('level-badge', 'levelBadge', 'Your level', 'L1'));
@@ -707,7 +709,11 @@
       chip.hidden = s.current < 1;
       var count = document.getElementById('navStreakCount');
       if(count) count.textContent = s.current;
-      var title = s.current + '-day study streak, across every subject';
+      var unit = chip.querySelector('.ns-d');
+      if(unit) unit.textContent = s.current === 1 ? 'day' : 'days';
+      // The flame stays grey until the student studies today (owner 2026-12-19).
+      chip.classList.toggle('is-cold', !(s.todayCount > 0));
+      var title = s.current + '-day study streak, across every subject' + (s.todayCount > 0 ? '' : '. Study today to keep it');
       // Say it on the chip, not just in a settings panel nobody opens: the
       // whole point of a freeze is knowing you have one before you need it.
       if(s.freezePending) title += '. Yesterday is being held open by a streak freeze — study today to keep the run.';

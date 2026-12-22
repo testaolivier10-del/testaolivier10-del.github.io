@@ -36,6 +36,8 @@ chem/                                   the course, at levlprep.com/chem/
     pages.json published.json descriptions.json
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No path under `chem/` contains the token "ap", "apchem" or "apbio". Storage keys, analytics names
 and the registry key are `apchem`; browser globals start `ApChem`; question ids start `chem-`;
 CSS classes start `chem-`. URLs name the course by its folder, `chem` (site search `?course=chem`,

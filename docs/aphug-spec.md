@@ -306,6 +306,8 @@ key, the slip named; FRQs self-scored with one rubric line per point, the verb's
   box moved to Test yourself as "Write a part yourself" (`write` drill type). Open points: needs-author
   `frq-coach-ladder`.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 11: teal accent `#094953`, the clay cover with an Earth and a migration path, the

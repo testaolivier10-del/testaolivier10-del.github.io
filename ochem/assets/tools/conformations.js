@@ -132,7 +132,7 @@
     return 0.31 * aOf(x) * aOf(y);
   }
 
-  /* front[i] sits at theta + i·120; back[j] sits at j·120. At an eclipsed
+  /* front[i] sits at i·120; back[j] sits at j·120 + theta (the back carbon turns, as in the drawing). At an eclipsed
      angle each front group is on top of exactly one back group; at a staggered
      one each is 60° from two of them and 180° from the third. */
   function computeEnergies(front, back){
@@ -142,7 +142,7 @@
       var total = 0;
       for(var i=0;i<3;i++){
         for(var j=0;j<3;j++){
-          var d = Math.abs(((theta + i*120) - (j*120)) % 360);
+          var d = Math.abs(((j*120 + theta) - (i*120)) % 360);
           if(d > 180) d = 360 - d;
           if(d < 1)        total += eclipseCost(front[i], back[j]);
           else if(d < 61)  total += gaucheCost(front[i], back[j]);

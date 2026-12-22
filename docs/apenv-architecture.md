@@ -35,6 +35,8 @@ environmental-science/                  the course, at levlprep.com/environmenta
   data/                                 THE SOURCE: everything authored lives here
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No served path contains the token "ap". Storage keys `apenv_progress_v1`, `apenv_prefs_v1`,
 `apenv_flashcards_v1`, `apenv_flagged_v1`, `apenv_frq_drafts_v1`, `apenv_cram_v1`, `apenv_exam_date`; globals
 `ApEnv*`; question ids `env-`; CSS classes `env-`. Pass id `env-2027`.

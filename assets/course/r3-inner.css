@@ -42,12 +42,7 @@ body:has(.r3-inner) > [data-crumb]{display:none}
 .r3-inner .r3-chips span[aria-current]{background:var(--accent);color:var(--white)}
 :root[data-theme="dark"] .r3-inner .r3-chips span[aria-current]{color:#0B1A33}
 
-/* unit test questions: each set (and each single question) is a white card */
-.r3-unit-test .r3-col > [data-set="check"]{display:grid;gap:18px}
-.r3-unit-test .r3-col > [data-set="check"] > *{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin:0;box-shadow:0 24px 50px -36px rgba(11,26,51,.45)}
-
 /* ---- the free unit tests row (AP® exams pages) ---- */
-.r3-inner .r3-units{margin:52px 0 10px}
 .r3-inner .r3-unit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .r3-inner .r3-unit{padding:16px 18px}
 .r3-inner .r3-unit .cmeta{margin:0 0 4px}
@@ -60,7 +55,6 @@ body:has(.r3-inner) > [data-crumb]{display:none}
 }
 @media (max-width:860px){
   .r3-inner .r3-body{margin-top:-30px}
-  .r3-unit-test .r3-col > [data-set="check"] > *{padding:18px}
 }
 @media (max-width:560px){
   .r3-inner .r3-unit-grid{grid-template-columns:1fr}
@@ -117,8 +111,6 @@ body:has(.r3-inner) > [data-crumb]{display:none}
 .r3-inner > #quizScreen,.r3-inner > #resultsScreen,.r3-inner > #flashcardScreen{max-width:1180px;margin:0 auto;padding:28px clamp(18px,3.5vw,48px) 60px;box-sizing:border-box}
 .r3-exams:has(.bio-app-mount[data-view]:not([data-view="setup"])) > .band,
 .r3-exams:has([id$="app"][data-view]:not([data-view="setup"])) > .band{display:none}
-.r3-exams:has(.bio-app-mount[data-view]:not([data-view="setup"])) .r3-units,
-.r3-exams:has([id$="app"][data-view]:not([data-view="setup"])) .r3-units{display:none}
 .r3-exams:has(.bio-app-mount[data-view]:not([data-view="setup"])) .r3-body,
 .r3-exams:has([id$="app"][data-view]:not([data-view="setup"])) .r3-body{margin-top:24px}
 
@@ -260,7 +252,4 @@ body:has(.r3-exams > #quizScreen[style*="grid"]) .r3-focusbar{display:block;posi
 .r3-dashboard .r3-db-two:has(> .r3-db-side:not(:has(> :not(:empty)))){grid-template-columns:1fr}
 .r3-dashboard .r3-db-lead:has(> .r3-db-side:not(:has(> :not(:empty)))){grid-template-columns:1fr}
 
-.r3-units-line{margin:18px 0 0;font:600 16px/1.7 var(--font-ui);color:var(--muted)}
-.r3-units-line b{color:var(--ink)}
-.r3-units-line a{color:var(--accent-text,var(--accent));font-weight:800}
 .r3-exams .r3-record-row:has(> :only-child){grid-template-columns:1fr}

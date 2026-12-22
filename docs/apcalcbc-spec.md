@@ -219,6 +219,8 @@ slip is named). FRQs self-scored with one rubric line per point and full-credit 
     ln N + γ (1/n) or ln(ln n) + C (1/(n ln n), C fitted at 10⁶) dashed as a guide, so a slow divergence is seen to
     keep climbing and a convergent series to stay at its sum. Up to 40 the bars view is unchanged.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams. The hand-picked list, calculus-bc/data/unit-tests.json, and its loader and checker are gone with them.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 7), the free tier (decision 6) and the free trainer `series-lab` (section 6), now

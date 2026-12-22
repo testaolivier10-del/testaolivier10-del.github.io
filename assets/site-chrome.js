@@ -87,8 +87,10 @@
   };
 
   var FLAME_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-      '<path d="M12 2c1 4-3 5-3 9a3 3 0 006 0c1.5 1 2 3 2 4.5A5.5 5.5 0 0111.5 21 6 6 0 016 15c0-5 4-6 4-9 0-1.5-.5-2.5-1-3.5C10.5 2 11 2 12 2z" fill="currentColor"/>' +
+    // Two-tone flame (owner 2026-12-19, design B): grey until the student studies today (.is-cold).
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path class="fl-o" d="M12 1.6c.5 2.7 2.3 4.4 4 6.3 1.7 1.9 3.3 4 3.3 7a7.3 7.3 0 01-14.6 0c0-2.7 1.2-4.6 2.8-6.1.1 1.6.8 2.7 2 3.2C9.2 8 10.3 4.5 12 1.6z"/>' +
+      '<path class="fl-i" d="M12.3 11.4c1.7 1.6 3.1 3.1 3.1 5.1a3.4 3.4 0 01-6.8 0c0-1.4.6-2.4 1.6-3.1.2.8.7 1.4 1.4 1.6-.2-1.3 0-2.4.7-3.6z"/>' +
     '</svg>';
 
   /* Two speaker glyphs for the correct-answer chime's mute switch: waves on when
@@ -373,7 +375,7 @@
     learn: 'learn', 'study-notes': 'learn', notes: 'learn', lessons: 'learn', units: 'learn', 'unit-sheets': 'learn',
     glossary: 'learn', videos: 'learn', mnemonics: 'learn',
     practice: 'practice', review: 'practice', flashcards: 'practice', exams: 'practice', 'exam-day': 'practice',
-    frq: 'practice', justify: 'practice', cram: 'home', 'unit-tests': 'practice', session: 'practice', mixed: 'practice',
+    frq: 'practice', justify: 'practice', cram: 'home', session: 'practice', mixed: 'practice',
     tools: 'tools', dashboard: 'progress', mastery: 'progress', progress: 'progress', 'study-plan': 'progress'
   };
   function tabOf(name){ return Object.prototype.hasOwnProperty.call(TAB_OF, name) ? TAB_OF[name] : ''; }
@@ -468,7 +470,7 @@
         '</span>' +
         '<div class="nav-right">' +
           '<a href="' + searchUrl(o.courseKey) + '" class="theme-toggle search-toggle" id="searchToggle" aria-label="Search' + (o.courseKey ? '' : ' all courses') + '" title="Search (press /)">' + SEARCH_ICON + '<span class="sb-l">Search</span><kbd class="sb-k">/</kbd></a>' +
-          link('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span>', true) +
+          link('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span><em class="ns-d">days</em>', true) +
           link('level-badge', 'levelBadge', 'Your level', 'L1', true) +
           '<button type="button" class="theme-toggle chrome-more" id="chromeMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="chromeMenu" aria-label="Account and settings" title="Account and settings">' + DOTS_ICON + '</button>' +
           '<div class="chrome-menu" id="chromeMenu">' +
@@ -1052,7 +1054,7 @@
      of the shell every page pays for, and lets a results screen hook them in
      with one line. Each module loads once; callers queue until it lands, and
      a module that fails to load (offline, blocked) simply never calls back. */
-  var LAZY = { share: 'LevlShare', milestones: 'LevlMilestones', 'next-step': 'LevlNext', 'cross-course': 'LevlCross', 'heard-from': 'LevlHeardFrom', 'analytics-page': 'LevlAnalyticsPage', invite: 'LevlInvite', 'class/class-student': 'LevlClassStudent' };
+  var LAZY = { share: 'LevlShare', milestones: 'LevlMilestones', 'next-step': 'LevlNext', 'cross-course': 'LevlCross', 'heard-from': 'LevlHeardFrom', 'analytics-page': 'LevlAnalyticsPage', invite: 'LevlInvite', 'class/class-student': 'LevlClassStudent', 'profile-badges': 'LevlBadges', 'class/class-model': 'LevlClassModel' };
   var lazyWait = {};
   function lazy(name, cb){
     var g = LAZY[name];

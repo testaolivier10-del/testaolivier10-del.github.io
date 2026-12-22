@@ -36,6 +36,8 @@ statistics/                             the course, at levlprep.com/statistics/
   data/                                 THE SOURCE: everything authored lives here
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No served path contains the token "ap". Storage keys `apstat_progress_v1`, `apstat_flashcards_v1`,
 `apstat_prefs_v1`, `apstat_frq_drafts_v1`, `apstat_cram_v1`, `apstat_exam_date`; globals `ApStat`; question
 ids `stat-`; CSS classes `stat-`. Pass id `stat-2027`.

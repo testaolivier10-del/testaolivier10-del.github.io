@@ -771,7 +771,7 @@
   });
   var acy = type({ id: 'acetylide', label: 'Acetylide + RX', group: 'Alkenes and alkynes',
     goal: 'Deprotonate the terminal alkyne, then let the acetylide do SN2 on the alkyl halide.',
-    hints: [[ 'A terminal alkyne’s C–H is acidic enough for NH₂⁻ (pKa about 25).', 'NH₂⁻ lone pair to the alkyne H; the C–H bond’s pair stays on carbon.' ],
+    hints: [[ 'A terminal alkyne’s C–H (pKa about 25) is acidic enough for NH₂⁻ to take.', 'NH₂⁻ lone pair to the alkyne H; the C–H bond’s pair stays on carbon.' ],
             [ 'The acetylide is a strong carbon nucleophile.', 'Its lone pair to the carbon holding the halogen; that C–X bond breaks onto X (SN2).' ]],
     take: 'Deprotonate, then the acetylide does SN2: a new C–C bond.',
     long: 'NH₂⁻ takes the proton of a terminal alkyne (pKa about 25; NH₃ is about 38), which gives an acetylide ion. Its lone pair on carbon then attacks a methyl or primary alkyl halide (benzylic and allylic ones too) by SN2: a new carbon–carbon bond, so a longer alkyne. A secondary or tertiary halide would give E2 instead.' });
@@ -903,7 +903,7 @@
     hints: [[ 'The carbonyl carbon is δ+; the nucleophile’s pair goes there.', 'Nucleophile’s pair to the carbonyl carbon; the C=O π bond moves onto oxygen.' ],
             [ 'The alkoxide O⁻ is a strong base.', 'O⁻ lone pair takes the H of the acid; that H–A bond’s pair stays on A.' ]],
     take: 'Nucleophile adds to C, π goes to O; then O⁻ takes H⁺.',
-    long: 'The carbonyl carbon is electron poor. A strong nucleophile’s pair makes a new bond to it while the C=O π bond’s pair moves onto oxygen, which gives a tetrahedral alkoxide; an acid then protonates it to the alcohol. Here H⁻ stands for NaBH₄ or LiAlH₄, and CH₃⁻, CH₃CH₂⁻ and C₆H₅⁻ for Grignard reagents (the metal is left out); cyanide is protonated by HCN. The water or acid after LiAlH₄, a Grignard reagent or an acetylide is added in a second step (it would destroy them); it is drawn from the start only to show where the proton comes from. An aldehyde gives a secondary alcohol, a ketone a tertiary one.' });
+    long: 'The carbonyl carbon is electron poor. A strong nucleophile’s pair makes a new bond to it while the C=O π bond’s pair moves onto oxygen, which gives a tetrahedral alkoxide; an acid then protonates it to the alcohol. Here H⁻ stands for NaBH₄ or LiAlH₄, and CH₃⁻, CH₃CH₂⁻ and C₆H₅⁻ for Grignard reagents (the metal is left out); cyanide is protonated by HCN. The water or acid after LiAlH₄, a Grignard reagent or an acetylide is added in a second step (it would destroy them); it is drawn from the start only to show where the proton comes from. With a carbon nucleophile, formaldehyde gives a primary alcohol, another aldehyde a secondary one and a ketone a tertiary one. With H⁻, an aldehyde gives a primary alcohol and a ketone a secondary one.' });
   var CADD_LEG = [];
   ['HCHO', 'CH3CHO', 'acetone', 'propanal'].forEach(function(k){ CADD_LEG.push([k, 'H⁻']); CADD_LEG.push([k, 'CH₃⁻']); });
   ['CH3CHO', 'acetone', 'HCHO'].forEach(function(k){ CADD_LEG.push([k, 'CN⁻']); });

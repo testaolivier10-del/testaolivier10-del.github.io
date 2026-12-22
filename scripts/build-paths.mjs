@@ -157,8 +157,6 @@ function buildAp(c) {
   const words = wordsFromConcepts(concepts);
   const lesson = (id) => page(c.dir, `lessons/${id}.html`) || (c.key === 'apcalcbc' && has(`calculus/lessons/${id}.html`) ? `../calculus/lessons/${id}.html` : 0);
   const notes = (id) => page(c.dir, `notes/${id}.html`) || (c.key === 'apcalcbc' && has(`calculus/notes/${id}.html`) ? `../calculus/notes/${id}.html` : 0);
-  const tests = {};
-  units.forEach((u) => { const p = page(c.dir, `unit-tests/${u.id}.html`); if (p) tests[u.id] = p; });
   const ex = examDefaults[c.key];
   return {
     kind: 'ap', exam: ex ? { date: ex.date, label: ex.label.replace(/ \(.*\)$/, '') } : { date: null, label: 'AP® exam' },
@@ -168,7 +166,7 @@ function buildAp(c) {
       f: free.includes(u.id) || u.part === 'skills' ? 1 : 0 })),
     topics: topics.map((t) => ({ id: t.id, n: t.ced || '', t: t.title, u: uIdx[t.unit], f: t.free ? 1 : 0,
       l: lesson(t.id), o: notes(t.id), p: pre[t.id] || [], s: words[t.id] || [] })),
-    tests,
+    tests: {}, // no premade unit test pages (owner 2026-12-20): unit tests are in Practice and Exams
   };
 }
 

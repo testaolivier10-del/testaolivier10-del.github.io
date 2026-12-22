@@ -1,7 +1,7 @@
 /* Invite friends (docs/invites.md).
 
    A friend who opens a link with r=<code> and makes a free account within 3
-   days gets 3 days of Premium in the course the link pointed at. When that
+   days gets 7 days of Premium in the course the link pointed at (3 until 2026-12-19). When that
    friend has answered 20 questions, the person who shared it gets 7 days of
    Premium in the same course, at most 8 times a year. The database decides
    all of it (scripts/sql/migrations/2026-10m-referrals.sql); this file only
@@ -13,8 +13,9 @@
                    and loads this file when a signed-in visitor has invite work
      premium.js    noteAnswer() hands each answer here while a claim is open
      settings.html "Invite friends" panel, filled by render()
-     account.js    promptToSave() offers maybeCard() after a good session when
-                   it has nothing of its own to say
+     study.js      the invite box in every score card; premium.js the line on the
+                   daily limit card; a tap on either opens offer() (2026-12-19; the
+                   old pop-up after a good session is gone)
 
    Loaded lazily: LevlLazy('invite', function(I){ ... }). It needs LevlShare,
    which it loads itself. Pure parts (cardEligible, statusText) are pinned by
@@ -50,7 +51,7 @@
   var CHECKED_KEY = 'levlprep_invite_checked_v1';
   var DAY = 86400000;
   var CODE_RE = /^[a-z2-9]{8}$/;
-  var GIFT_DAYS = 3, REWARD_DAYS = 7, NEED = 20, CAP = 8;
+  var GIFT_DAYS = 7, REWARD_DAYS = 7, NEED = 20, CAP = 8;
 
   function readJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
   function writeJson(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ /* private mode */ } }
@@ -156,28 +157,26 @@
     return true;
   }
 
+  /* The full deal, said once, on the sheet that opens after the student taps an invite (owner 2026-12-19:
+     the lines on the score card and the limit card stay short and lead with what the student gets). */
   function cardCopy(signedIn){
     return {
-      title: 'Studying with anyone?',
-      sub: 'Send them your link. They get ' + GIFT_DAYS + ' days of Premium free, and you get ' + REWARD_DAYS +
-        ' days once they’ve answered ' + NEED + ' questions' + (signedIn ? '.' : ' (free account to collect).')
+      title: 'Get a free week of Premium',
+      sub: 'Send a friend your link. You get ' + REWARD_DAYS + ' days once they’ve answered ' + NEED +
+        ' questions, and they get ' + GIFT_DAYS + ' days of Premium free' + (signedIn ? '.' : ' (free account to collect).')
     };
   }
 
-  function maybeCard(ctx){
-    if(document.getElementById('savePrompt') || document.getElementById('invitePrompt') || document.getElementById('levlHeard')) return false;
-    var state = readJson(PROMPT_KEY) || {};
-    var now = Date.now();
-    if(!cardEligible(ctx, state, now)) return false;
-    state.last = now;
-    state.shown = (state.shown || 0) + 1;
-    writeJson(PROMPT_KEY, state);
-    var course = courseOfPath(location.pathname);
+  /* Opened by a tap on an invite line ([data-invite] on the score card and the limit card; premium.js delegates). */
+  function offer(course, from){
+    if(document.getElementById('invitePrompt')) return;
+    course = course || courseOfPath(location.pathname);
     var copy = cardCopy(!!user());
     var el = document.createElement('div');
     el.id = 'invitePrompt';
     el.className = 'levl-prompt';
-    el.setAttribute('role', 'status');
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', copy.title);
     el.innerHTML =
       '<div class="levl-prompt__text"><b>' + esc(copy.title) + '</b><small>' + esc(copy.sub) + '</small></div>' +
       '<div class="levl-prompt__actions">' +
@@ -186,28 +185,13 @@
       '</div>';
     document.body.appendChild(el);
     requestAnimationFrame(function(){ el.classList.add('show'); });
-    event('invite-card', { course: course || 'site' });
-
-    var settled = false;
+    event('invite-open-sheet', { from: from || 'card', course: course || 'site' });
     function close(){
-      settled = true;
       el.classList.remove('show');
       setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 350);
     }
-    document.getElementById('invitePromptYes').addEventListener('click', function(){
-      close();
-      shareLink(course, 'card');
-    });
-    document.getElementById('invitePromptNo').addEventListener('click', function(){
-      var s = readJson(PROMPT_KEY) || {};
-      s.dismissed = (s.dismissed || 0) + 1;
-      writeJson(PROMPT_KEY, s);
-      event('invite-card-dismissed', {});
-      close();
-    });
-    // Like the save prompt: never in the way, gone on its own.
-    setTimeout(function(){ if(!settled) close(); }, 15000);
-    return true;
+    document.getElementById('invitePromptYes').addEventListener('click', function(){ close(); shareLink(course, from || 'card'); });
+    document.getElementById('invitePromptNo').addEventListener('click', close);
   }
 
   function shareLink(course, from){
@@ -241,7 +225,7 @@
       '<div class="levl-prompt__text"><b>A friend sent you ' + GIFT_DAYS + ' days of Premium</b>' +
       '<small>Make a free account in the next 3 days to unlock it' + (inv.course ? ' in ' + esc(courseName(inv.course)) : '') + '.</small></div>' +
       '<div class="levl-prompt__actions">' +
-        '<button type="button" class="levl-prompt__yes" id="invitePromptYes">Get my 3 days</button>' +
+        '<button type="button" class="levl-prompt__yes" id="invitePromptYes">Get my ' + GIFT_DAYS + ' days</button>' +
         '<button type="button" class="levl-prompt__no" id="invitePromptNo">Later</button>' +
       '</div>';
     document.body.appendChild(el);
@@ -307,10 +291,10 @@
   window.LevlInvite = {
     onUser: onUser,
     answer: answer,
-    maybeCard: maybeCard,
     landing: landing,
     render: render,
     shareLink: shareLink,
+    offer: offer,
     // Pure, for scripts/test/invite.test.mjs.
     cardEligible: cardEligible,
     cardCopy: cardCopy,

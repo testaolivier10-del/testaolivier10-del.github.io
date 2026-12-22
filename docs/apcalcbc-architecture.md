@@ -130,6 +130,8 @@ unit weights from the BC map: 5-10% gives 2-5 of 42, 10-15% 4-7, 15-20% 6-9).
   or numeric, no calculator, no lesson check or practice-exam item, sets together in order, two thirds of the
   unit's topics).
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams. The hand-picked list, calculus-bc/data/unit-tests.json, and its loader and checker are gone with them.
+
 ### No score calculator, no readiness band
 
 `PROFILES.bc.scoreCalculator` and `band` are false: no `score-calculator.html`, no "Estimate your score"

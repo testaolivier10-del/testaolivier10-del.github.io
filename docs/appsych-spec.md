@@ -271,6 +271,8 @@ with one rubric line per point and full-credit samples.
 17. (2026-11-23, tools v2) **The neuron rebuilt on the tools v2 kit** (`docs/tools-v2-neuron-brief.md`): four Explore
     tabs (Threshold with excitatory and inhibitory input, Refractory period, Myelin, Synapse) through the brain map's
     adapter `ApPsychTools.kit2`; the drills, record ids and links unchanged; decisions in `docs/tools-v2-owner-log.md`.
+
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
    
 
 ## 9. Open items for the owner

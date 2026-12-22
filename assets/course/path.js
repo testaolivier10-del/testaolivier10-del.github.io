@@ -852,7 +852,9 @@
   function saveSum(){
     try{ var n = nowStop(), done = T.filter(function(t){ return isF(t.id); }).length;
       localStorage.setItem(KEY + '_path_sum_v1', JSON.stringify({ pct: T.length ? Math.round(100 * done / T.length) : 0,
-        next: n ? (n.kind === 'topic' ? BY[n.id].t : n.title) : '', href: n ? stopUrl(n) || '' : '', at: Date.now() }));
+        next: n ? (n.kind === 'topic' ? BY[n.id].t : n.title) : '', href: n ? stopUrl(n) || '' : '', at: Date.now(),
+        // The stops still to do, in order, so a finished path stop's score card can name the next one (owner 2026-12-20).
+        queue: stops().filter(function(s){ return s.state !== 'done'; }).slice(0, 12).map(function(s){ return { id: s.id, t: s.kind === 'topic' ? (BY[s.id] ? BY[s.id].t : '') : s.title }; }) }));
     }catch(e){}
   }
   function renderAll(){ readProgress(); ACC = null; MAS = null; renderHome(); renderEnd(); renderBook(); saveSum(); }

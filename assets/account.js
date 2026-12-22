@@ -2277,11 +2277,9 @@
   function promptToSave(reason, ctx){
     if(!mayPrompt()){
       // No save prompt this time (signed in, or asked too recently): the
-      // one-time "how did you find LevlPrep?" question can use the moment,
-      // and failing that, the invite card (assets/invite.js) if it was a good
-      // session.
-      if(window.LevlAnalytics && window.LevlAnalytics.askSource && window.LevlAnalytics.askSource()) return false;
-      runInvite(function(I){ I.maybeCard(ctx); });
+      // one-time "how did you find LevlPrep?" question can use the moment.
+      // The invite lives in the score card itself now (owner 2026-12-19), not in a pop-up.
+      if(window.LevlAnalytics && window.LevlAnalytics.askSource) window.LevlAnalytics.askSource();
       return false;
     }
 
@@ -2293,9 +2291,9 @@
     st.stake = { streak: stake.streak, level: stake.level };
     writePromptState(st);
 
-    // On a score card the offer is one quiet line inside the card, never a box over its buttons (score card v4,
+    // On a score card the offer is one quiet line inside the card, never a box over its buttons (score card v4 and v5,
     // owner 2026-11-14).
-    var card = document.querySelector('.cx-v4 .cx-endp-card');
+    var card = document.querySelector('.cx-endp3 .cx-endp-card');
     if(card && !card.querySelector('.cx-save')){
       var line = document.createElement('p');
       line.className = 'cx-save';

@@ -49,6 +49,9 @@
 
     function doneBar(){
       if(doc.querySelector('.pr-done') || !rec || !rec.end) return;
+      // The score card shows "Path stop done" and the Next stop button itself (card v5, owner 2026-12-20);
+      // the bar only shows where no card was drawn.
+      if(doc.querySelector('.cx-v5')) return;
       var box = doc.createElement('div'); box.className = 'pr-done'; box.setAttribute('role', 'status');
       box.innerHTML = '<span class="ck" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
         '<div><h2>' + (imp ? 'Practice done' : 'Stop done') + '</h2><p>' + esc(title) + ' &middot; ' + total() + ' of ' + total() + ' answered. Your mastery is updated.</p></div>' +
@@ -59,9 +62,16 @@
     function before(html){ var at = o.engine || main; at.insertAdjacentHTML('beforebegin', html); }
     function finishStop(){
       rec.end = Date.now(); save();
+      // The next stop's name for the card's "Next: <stop>" (assets/course/path.js saveSum keeps the stops to do).
+      var nx = '';
+      try{ var sum = read(CK + '_path_sum_v1', null), qu = (sum && sum.queue) || [], at = -1;
+        qu.forEach(function(x, i){ if(at < 0 && String(x.id) === String(stop)) at = i; });
+        var cand = at > -1 ? qu[at + 1] : (qu[0] && String(qu[0].id) !== String(stop) ? qu[0] : null);
+        nx = cand && cand.t ? cand.t : ''; }catch(e){}
+      W.LevlPathDone = { title: title, home: home, imp: !!imp, next: nx };
       var pk = CK + '_path_v1', S = read(pk, null);
       if(S && S.v === 1 && !imp){ S.done = S.done || {}; S.done[stop] = 1; write(pk, S); }
-      paint(); doneBar();
+      paint(); setTimeout(doneBar, 0);
     }
 
     /* Count this stop's answers as the course records them (assets/premium.js noteAnswer, every course). */
@@ -77,7 +87,7 @@
     if(o.engine) new MutationObserver(function(){
       var v = o.engine.getAttribute('data-view'), note = doc.querySelector('.pr-note');
       if(note && v === 'summary') note.remove();
-      if(v === 'summary') doneBar();
+      if(v === 'summary') setTimeout(doneBar, 0);
     }).observe(o.engine, { attributes: true, attributeFilter: ['data-view'] });
 
     function fail(t){

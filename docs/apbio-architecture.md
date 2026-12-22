@@ -213,6 +213,9 @@ whose prompt says graph, plot or construct gets the blank grid on paper.
 
 - `unit-tests/<unit>.html` (`scripts/lib/apbio-entry.mjs`): 12 bank items per published unit, the
   same choice every build; page data in `#bio-page-data`, graded by `pages/sample.js`.
+
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 - `data/justify/<unit>.json`: `{ about, prompts: [{ id: "u<N>-<words>", unit, topic, practice
   ("6.E"), skill (a `JUSTIFY_SKILLS` key: mechanism, data, design, prediction, argument, models,
   stats), title, context (HTML; a table in `<div class="table-wrap" ...>` with `class="bio-data"`),
