@@ -881,7 +881,7 @@
     var whySlips = wo.map(function(k, i){ return i === wc ? null : k === 3 ? slip(i, 'Error bars can go on bar graphs and line graphs alike; they never decide the kind of graph.') : slip(i, 'That is the reason for ' + reasonOf[k] + ', which these data do not call for.'); });
     var parts = [
       help(choice('x', 'Which variable goes on the x-axis?', x.order.map(cap), xi, '4.A'), x.type === 'scatter' ? 'On a scatter plot, put the variable that explains or predicts the other on the x-axis.' : 'The independent variable (what the investigators chose or changed) goes on the x-axis.',
-        [slip(1 - xi, x.type === 'scatter' ? 'The text says what is to be explained or predicted: ' + x.dv + '. The variable that explains or predicts it, ' + x.iv + ', goes on the x-axis.' : cap(x.dv) + ' is what was measured, the dependent variable: it goes on the y-axis.')]),
+        [slip(1 - xi, x.type === 'scatter' ? 'The variable to be explained or predicted is ' + x.dv + '. The variable that explains or predicts it, ' + x.iv + ', goes on the x-axis.' : cap(x.dv) + ' is what was measured, the dependent variable: it goes on the y-axis.')]),
       help(choice('type', 'Which kind of graph shows these data best?', GB_TYPES, ti, '4.A'), 'Ask what the x variable is: a number scale the investigators set (line), separate groups (bar), or a value measured on each individual (scatter).', typeSlip),
       help(choice('why', 'Why does that kind fit?', wo.map(function(k){ return GB_WHY[k]; }), wc, '4.A'), 'The kind of variable on the x-axis decides the graph, not the error bars.', whySlips)
     ];
