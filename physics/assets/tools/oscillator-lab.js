@@ -113,8 +113,8 @@
       var g = { W: W, H: H, ph: phone() }, hang = st.tab === 'spring' && st.spring.hang;
       g.top = Math.round(bar.getBoundingClientRect().height / (layer.scale() || 1)) + 16;
       if(st.tab === 'spring' && !hang){
-        g.ty = g.top + (H - g.top) * (g.ph ? 0.28 : 0.30);          // the track's top
         g.ppm = Math.min((W - (g.ph ? 24 : 80)) / 0.80, 1000);
+        g.ty = g.top + Math.max((H - g.top) * (g.ph ? 0.28 : 0.30), Math.min(46, Math.max(30, 0.09 * g.ppm)) + 88);   // the track's top: room above for the blocks and the knob
         g.wall = Math.max(10, (W - 0.80 * g.ppm) / 2);              // the wall's face
         g.eq = g.wall + 0.42 * g.ppm;                               // where the cart's middle sits at rest
         g.cw = 0.16 * g.ppm; g.ch = Math.min(46, Math.max(30, 0.09 * g.ppm));
@@ -127,9 +127,9 @@
         g.cw = 0.11 * g.ppm; g.ch = Math.max(26, 0.07 * g.ppm);
       } else {
         g.clampY = g.top + 8; var tapeH = g.ph ? 120 : 150;
-        g.ppm = Math.min((H - g.clampY - tapeH - 28) / 2.05, 260);
-        g.px = W / 2; g.tapeY1 = H - 8; g.ts = (g.tapeY1 - (g.clampY + 2.0 * g.ppm + 40)) / 3.2;
-        g.tapeY0 = g.clampY + st.pend.L * g.ppm + 40;   // the paper runs just under the bob
+        g.ppm = Math.min((H - g.clampY - tapeH - 62) / 2.05, 260);
+        g.px = W / 2; g.tapeY1 = H - 8; g.ts = (g.tapeY1 - (g.clampY + 2.0 * g.ppm + 74)) / 3.2;
+        g.tapeY0 = g.clampY + st.pend.L * g.ppm + 74;   // the paper runs just under the bob
         g.tapeX0 = g.px - Math.max(0.6 * g.ppm, 90); g.tapeX1 = g.px + Math.max(0.6 * g.ppm, 90);
       }
       return g;
@@ -267,7 +267,11 @@
       if(!last || last.t !== mo.t || Math.abs(last.p - p) > 0.05){ if(last && last.t === mo.t) last.p = p; else mo.pts.push({ t: mo.t, p: p }); }
       var maxAge = tapeLen() / g.ts + 0.1;
       while(mo.pts.length > 2 && mo.t - mo.pts[1].t > maxAge) mo.pts.shift();
-      trace.setAttribute('points', mo.pts.map(function(q){ var a = tapeXY(q); return n1(clampTape(a)[0]) + ',' + n1(clampTape(a)[1]); }).join(' '));
+      // the oldest point may lie past the tape's end: cut the line exactly at the edge
+      var xy = mo.pts.map(tapeXY), hz = st.tab === 'spring' && st.spring.hang, edge = hz ? g.tapeX0 : g.tapeY1, k2 = hz ? 0 : 1;
+      if(xy.length > 1){ var p0 = xy[0], p1 = xy[1], past = hz ? p0[0] < edge : p0[1] > edge;
+        if(past){ var f = (edge - p1[k2]) / (p0[k2] - p1[k2]); xy[0] = hz ? [edge, p1[1] + (p0[1] - p1[1]) * f] : [p1[0] + (p0[0] - p1[0]) * f, edge]; } }
+      trace.setAttribute('points', xy.map(function(a){ return n1(a[0]) + ',' + n1(a[1]); }).join(' '));
       // time lines every 0.5 s of tape time
       var lines2 = '', step = 0.5, k0 = Math.ceil((mo.t - maxAge) / step);
       for(var k = k0; k * step <= mo.t + 1e-9; k++){ var age = mo.t - k * step, d = age * g.ts; if(d < 0 || d > tapeLen()) continue;
@@ -279,7 +283,6 @@
       gGrid.innerHTML = lines2;
       drawn.pen = pen; drawn.pts = mo.pts;
     }
-    function clampTape(a){ var g = G; if(st.tab === 'spring' && st.spring.hang) return [Math.max(g.tapeX0, a[0]), a[1]]; return [a[0], Math.min(g.tapeY1, a[1])]; }
     function swAt(){
       var g = G, hang = st.tab === 'spring' && st.spring.hang;
       if(st.tab === 'spring' && !hang) return W - g.tapeX1 > 110 ? [g.tapeX1 + 58, g.tapeY0 + 110] : g.tapeX0 > 110 ? [g.tapeX0 - 58, g.tapeY0 + 60] : [38, g.top + 34];
@@ -357,14 +360,14 @@
       var hang = st.tab === 'spring' && st.spring.hang, amax = ampMax();
       if(st.tab === 'spring'){
         H_.x = K.handle(layer, { key: 'apphys-ol-cart', chip: false, label: (hang ? 'The mass: drag it up or down and let go' : 'The cart: drag it left or right and let go') + '; it swings from where you let go', value: 0, min: -amax, max: amax, step: 0.01,
-          at: function(){ var x = xNow(); return hang ? [G.mx + G.cw / 2 + 22, yEq() + x * G.ppm] : [G.eq + x * G.ppm, G.ty - G.ch / 2 - 4]; },
+          at: function(){ var x = xNow(); return hang ? [G.mx + G.cw / 2 + 22, yEq() + x * G.ppm] : [G.eq + x * G.ppm, G.ty - G.ch - Math.round((st.spring.m - 0.25) / 0.25) * 10 - 22]; },
           pick: function(px, py){ var v = hang ? (py - yEq()) / G.ppm : (px - G.eq) / G.ppm; return clamp(Math.round(v * 100) / 100, -amax, amax); }, dir: function(){ return hang ? 90 : 0; },
           keys: function(v, key, shift){ var d = shift ? 0.05 : 0.01, x = mo.held ? mo.hx : mo.run ? mo.A : 0; if(key === (hang ? 'ArrowDown' : 'ArrowRight')) return clamp(Math.round((x + d) * 100) / 100, -amax, amax); if(key === (hang ? 'ArrowUp' : 'ArrowLeft')) return clamp(Math.round((x - d) * 100) / 100, -amax, amax); return undefined; },
           valuetext: function(){ return mo.held ? 'held ' + S2(Math.abs(mo.hx)) + ' meters from rest' : mo.run ? 'swinging ' + S2(Math.abs(mo.A)) + ' meters each way; period ' + S2(T2()) + ' seconds' : 'at rest'; },
           onStart: function(){ grabStart(); tourDid('pull'); }, onInput: function(v){ mo.held = true; mo.hx = v; paint(); }, onEnd: function(){ var a = mo.hx; mo.held = false; if(Math.abs(a) < 0.005){ mo.run = false; mo.A = 0; paint(); return; } release(a); setPrevA(a); } });
       } else {
         H_.x = K.handle(layer, { key: 'apphys-ol-bob', chip: false, label: 'The bob: drag it to the side and let go (up to 15 degrees)', value: 0, min: -15, max: 15, step: 1,
-          at: function(){ var a = xNow() * Math.PI / 180, L = st.pend.L * G.ppm; return [G.px + L * Math.sin(a), G.clampY + L * Math.cos(a)]; },
+          at: function(){ var a = xNow() * Math.PI / 180, L = st.pend.L * G.ppm + (st.pend.bob === 'heavy' ? 15 : 9) + 24; return [G.px + L * Math.sin(a), G.clampY + L * Math.cos(a)]; },
           pick: function(px, py){ var a = Math.atan2(px - G.px, Math.max(10, py - G.clampY)) * 180 / Math.PI; return clamp(Math.round(a), -15, 15); }, dir: function(){ return 0; },
           keys: function(v, key, shift){ var d = shift ? 5 : 1, x = mo.held ? mo.hx : mo.run ? mo.A : 0; if(key === 'ArrowRight') return clamp(Math.round(x + d), -15, 15); if(key === 'ArrowLeft') return clamp(Math.round(x - d), -15, 15); return undefined; },
           valuetext: function(){ return mo.held ? 'held ' + Math.round(Math.abs(mo.hx)) + ' degrees to the side' : mo.run ? 'swinging ' + Math.round(Math.abs(mo.A)) + ' degrees each way; period ' + S2(T2()) + ' seconds' : 'hanging straight down'; },
@@ -372,10 +375,11 @@
         H_.L = K.handle(layer, { key: null, quiet: true, chip: false, label: 'Length of the string: drag up or down on the ruler', value: st.pend.L, min: 0.5, max: 2.0, step: 0.05,
           at: function(v){ return [G.px - Math.max(0.62 * G.ppm, 70) - 18, G.clampY + v * G.ppm]; }, pick: function(px, py){ return clamp(Math.round((py - G.clampY) / G.ppm * 20) / 20, 0.5, 2.0); }, dir: function(){ return 90; },
           valuetext: function(v){ return 'length ' + S2(v) + ' meters; period ' + S2(T2()) + ' seconds'; },
-          onStart: function(){ hideCue(true); cause.take(null); tourDid('len'); prevT(); }, onInput: function(v){ st.pend.L = Math.round(v * 20) / 20; G.tapeY0 = G.clampY + st.pend.L * G.ppm + 40; paper.setAttribute('y', n1(G.tapeY0 - 6)); paper.setAttribute('height', n1(G.tapeY1 - G.tapeY0 + 6)); restart(); }, onEnd: function(){ say(cause.text()); } });
+          onStart: function(){ hideCue(true); cause.take(null); tourDid('len'); prevT(); }, onInput: function(v){ st.pend.L = Math.round(v * 20) / 20; tapeUnderBob(); restart(); }, onEnd: function(){ say(cause.text()); } });
       }
       placeControls();
     }
+    function tapeUnderBob(){ if(st.tab !== 'pend' || !G) return; G.tapeY0 = G.clampY + st.pend.L * G.ppm + 74; paper.setAttribute('y', n1(G.tapeY0 - 6)); paper.setAttribute('height', n1(G.tapeY1 - G.tapeY0 + 6)); }
     /* a setting changed: the period changes; it swings again from the same amplitude (a fresh release) */
     var prevSet = null;
     function prevT(){ prevSet = { T: T2(), tab: st.tab }; }
@@ -517,7 +521,7 @@
       setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 30);
     }
     stage.__ol = { st: st, mo: mo, geo: function(){ return G; }, drawn: function(){ return drawn; }, period: period, T2: T2, xNow: xNow, layout: layout, penAt: penAt, tapeXY: tapeXY,
-      release: function(a){ release(a); paint(); }, set: function(o){ prevT(); Object.assign(st[st.tab], o); if(head) head.purpose(purpose()); if('hang' in o || 'm' in o){ built = ''; var keep = { run: mo.run, A: mo.A }; layout(); if(keep.run) release(keep.A); } else { buildBar(); makeControls(); restart(); } },
+      release: function(a){ release(a); paint(); }, set: function(o){ prevT(); Object.assign(st[st.tab], o); if(head) head.purpose(purpose()); if('hang' in o || 'm' in o){ built = ''; var keep = { run: mo.run, A: mo.A }; layout(); if(keep.run) release(keep.A); } else { tapeUnderBob(); buildBar(); makeControls(); restart(); } },
       advance: function(dt){ mo.t += dt; paint(); } };
     stage.setAttribute('data-tab', 'spring');
     return {

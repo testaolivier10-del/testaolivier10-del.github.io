@@ -456,7 +456,7 @@
       var placed = [], out = '';
       list.forEach(function(q){
         if(!q) return;
-        var wd = measure(q.s, q.cls) + 4, ht = 17;
+        var wd = measure(q.s, q.cls) + 4, ht = /tspan/.test(q.s) ? 21 : 18;
         var x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
         x = Math.max(4, Math.min(G.W - wd - 4, x));
         var tries = q.fixed ? [0] : [0, 17, -17, 34, -34], ok = null;
@@ -556,7 +556,7 @@
         b.hung && s.T2 > 0 ? { s: 'scale', x: g.cx + h / 2 + 10, y: cy - s.T2 * fs * 0.6, cls: 'is-sc', avoid: av } : null,
         s.N2 > 0 ? { s: 'floor ' + N2(s.N2) + ' N', x: g.cx + h / 2 + 10, y: cy - s.N2 * fs * 0.6, cls: 'is-n', avoid: av } : null,
         s.held && Math.abs(s.H2) > 0.004 ? { s: 'hand ' + N2(Math.abs(s.H2)) + ' N ' + (s.H2 > 0 ? 'up' : 'down'), x: g.cx + h / 2 + 10, y: cy + (s.H2 > 0 ? -1 : 1) * Math.abs(s.H2) * fs * 0.6, cls: 'is-hand', avoid: av } : null,
-        { s: (b.hung ? N2(reading) : '0.00') + ' N', x: g.cx + sw / 2 + 8, y: (sbTop + Math.min(sbTop + sbH, hookY)) / 2 + 4, cls: 'is-sc is-big', avoid: av },
+        b.hung ? { s: N2(reading) + ' N', x: g.cx + sw / 2 + 8, y: (sbTop + Math.min(sbTop + sbH, hookY)) / 2 + 4, cls: 'is-sc is-big', avoid: av } : null,
         rise >= 0.05 ? { s: 'water rose ' + M.fixed(rise, 1) + ' cm', x: x1 + 16, y: Math.min(ySurf, yStart) - 6, cls: 'is-rise', avoid: av } : { s: 'water level', x: x1 + 16, y: yStart + 4, cls: 'is-rise', avoid: av }
       ]);
       title.textContent = OBJ_SHORT[o.key] + ' in ' + FT.FLUIDS[fl].name.toLowerCase() + ': ' + s.pct + ' percent under the surface. Weight ' + N2(s.Fg2) + ' newtons, buoyant force ' + N2(s.Fb2) + ' newtons' + (b.hung ? (s.slack ? '; the string is slack.' : '; the spring scale reads ' + N2(s.T2) + ' newtons.') : '.');

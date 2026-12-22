@@ -35,8 +35,9 @@ const agree = (o) => {
   if (!take && !mo.held && !ct.includes(T2 + ' s')) out.push('cause line ' + ct + ' (T ' + T2 + ')');
   // the trace's spacing: crossings of the rest line one period apart on the tape
   const win = (hang ? g.tapeX1 - g.tapeX0 : g.tapeY1 - g.tapeY0) / g.ts;
-  if (o && o.trace && mo.run && mo.t - mo.t0 > 2.2 * T && 1.15 * T < win) {
+  if (o && o.trace && mo.run && mo.t - mo.t0 > 2.2 * T && 2.1 * T < win) {
     const pts = document.querySelector('.ol2-trace').getAttribute('points').trim().split(/\s+/).map(p => p.split(',').map(Number));
+    pts.shift();   // the first point is cut at the tape's end
     const rest = hang ? (+document.querySelector('.ol2-mid').getAttribute('y1')) : (+document.querySelector('.ol2-mid').getAttribute('x1'));
     const ax = hang ? 1 : 0, tx = hang ? 0 : 1, cr = [];
     for (let i = 1; i < pts.length; i++) { const a = pts[i - 1][ax] - rest, b = pts[i][ax] - rest; if (a > 0 && b <= 0 && pts[i][tx] !== pts[i - 1][tx]) cr.push(pts[i - 1][tx] + (pts[i][tx] - pts[i - 1][tx]) * a / (a - b)); }

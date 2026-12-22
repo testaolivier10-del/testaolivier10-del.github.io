@@ -287,6 +287,16 @@ Owner to confirm (needs-author `tools-premium`).
     many textbooks call this "isolated" and use "closed" for no exchange of matter; students are told to state
     the condition. No other page defines either word.
 
+21. (2026-12-22, tools v2) **Fluids tank, Collision lab and Oscillator lab rebuilt to the tools v2 standard.**
+    `"kit2": true` on all three. Fluids tank: tabs Buoyancy (a spring scale lowers the object; the water rises by the
+    volume pushed aside; Let go), Pressure (probe and a jet), Flow (a squeezed pipe with dye). Collision lab: Collide
+    (velocity arrows as handles, a before and after ledger of momentum arrows, three bumpers), Explode, Impulse (the
+    pulse's area). Oscillator lab: Spring (track or hanging) and Pendulum, each drawing on a paper tape with a
+    stopwatch. Test yourself keeps every kind and record id; deeper pools (300 problems and 100 final answers per kind
+    at least); one new step id `fluids-tank:flow:range`. Briefs: `docs/tools-v2-phys-fluids-tank-brief.md`,
+    `docs/tools-v2-phys-collision-lab-brief.md`, `docs/tools-v2-phys-oscillator-lab-brief.md`; open points:
+    `docs/apphys-needs-author.md` "fluids-tank-v2", "collision-lab-v2", "oscillator-lab-v2".
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function
