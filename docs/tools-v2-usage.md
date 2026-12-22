@@ -129,3 +129,4 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | 2026-12-22 | AP Bio fix round with deeper practice (resumed after a restart) | 355,058 | 2,952,382 |
 | 2026-12-22 | AP Bio content recheck | 236,947 | 3,189,329 |
 | 2026-12-22 | AP Chem lean builder group 2 (equilibrium and kinetics; ICE tables depth pass) | 602,569 | 3,791,898 |
+| 2026-12-22 | AP Chem group 2 review | 323,140 | 4,115,038 |
