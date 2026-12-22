@@ -134,3 +134,8 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | 2026-12-22 | AP Chem group 2 content recheck | 218,591 | 4,679,086 |
 
 Batch 6 ended 2026-12-22 at 4,679,086 counted (another group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics (plus the ICE tables depth pass and N2O4 fix). Live since release 5: no-repeat guard in every course drill, Chem radii. Done: 82 of 145 (76 live, 6 integrated on claude/tools-v2-all waiting for the owner's OK).
+
+Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: AP Bio (graph builder, Hardy-Weinberg drift), AP Physics 1 (fluids tank, collision lab, oscillator lab); a third group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 7 total |
+|---|---|---|---|
