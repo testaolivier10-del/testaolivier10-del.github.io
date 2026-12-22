@@ -116,5 +116,25 @@ Three kinds, each generated (`ApChemMath.eqk.generate`), checked by the validato
   (routes `assets/premium.js` for the run only; additive).
 - No shared kit or studio file changed; the no-repeat block in `chem-tools.js` untouched.
 
-## Checks run
-See the ICE tables brief's "Lean group 2 checks" (one list for both tools): `docs/tools-v2-chem-ice-tables-brief.md`.
+## Lean group 2 checks (2026-12-21, both tools)
+- Sweep `scripts/tools-v2/chem-equilibrium-kinetics-sweep.mjs`, one width per process at 360, 390, 430, 600, 768, 820,
+  1024, 1280, 1440 and 1920, light and dark (the dark run asserts the page is dark), each at its screen height: 17 states
+  per theme plus the first visit, screen fit, the real drags (thermometer with every frame checked, piston, a valve) and
+  leaving mid shift, and `#quiz`: 1,216 to 1,514 checks a width, 0 failures. ICE tables sweep
+  (`chem-ice-tables-sweep.mjs`) at the same ten widths: 22 states, 382 checks each, 0 failures.
+- Perf (CPU ×4, `--perf`: heat, add gas, the Rate tab, heat): 390 median 16.7 ms, p95 49.9; 1440 median 33.4, p95 66.7.
+  The machine was shared (the titration tool, 50 ms p95 at 1440 on 2026-12-19, measured 66.7 in the same session):
+  re-time 1440 on a quiet machine.
+- `node --test scripts/test/apchem-*.test.mjs`: 117 pass (the depth floors for both tools in
+  `apchem-tool-depth.test.mjs`); `check-apchem-content --check` 0 failing (the rewritten validator: 300 seeds per
+  context, 13 contexts); `build-apchem`, `build-apcalc`, `build-apmacro --check` clean; check-site OK; check-weight all
+  665 budgets in range; check-legibility on both pages (4 renders, nothing flagged); check-tool-use with a local,
+  uncommitted copy of its list holding both pages: tool-open, tool-touch(explore), tool-mode(quiz), tool-use each,
+  frame v2, nothing sent under automation.
+- Not done: no real phone, no screen reader pass, no independent review yet.
+
+## What I am not happy with
+- Whole molecules make the settled Q visibly off K for N₂O₄ when hot or cold (the cause line says "nearest whole
+  molecule"); more molecules would crowd the cylinder at 0.50 L on a phone.
+- The Rate tab's flashes are not to scale (said in "?").
+- In Test yourself on a phone the problem text sits below the step, as in every drill on the shared frame.
