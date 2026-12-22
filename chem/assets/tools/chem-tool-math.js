@@ -1878,55 +1878,288 @@
     compress: 'The volume is halved (the gases are compressed)', expand: 'The volume is doubled',
     catalyst: 'A catalyst is added'
   };
-  function generate(r, ctx, rx){
-    var T = rx.T[2], c0 = equilibrium(rx, rx.start, T), stress = r.pick(ctx.stresses), sp = rx.species;
-    var name = function(sign){ for(var i = 0; i < sp.length; i++) if(sign * sp[i].nu > 0) return sp[i].html; return ''; };
-    var a = apply(rx, stress, c0, T, 1), g = dn(rx), endo = rx.dH > 0;
-    var text = STRESS[stress] + (stress === 'addR' || stress === 'removeR' ? ' (' + name(-1) + ')' : stress === 'addP' || stress === 'removeP' ? ' (' + name(1) + ')' : '') + '.';
-    var q0 = Qc(rx, c0), K0 = Kc(rx, T);
-    // Step 1: what changes, Q or K?
-    var what = stress === 'heat' || stress === 'cool' ? 0 : stress === 'catalyst' ? 2 : 1;
-    var s1 = { key: 'qk', kind: 'choice', label: 'Right after the change, what is different?', practice: '6.D', fixed: true,
-      options: ['K changes; Q has not changed yet', 'Q changes; K stays the same', 'Neither Q nor K changes'], correct: what,
-      why: ['Only a temperature change changes K.', 'Amounts and volume change the concentrations, so Q; K depends only on temperature.', 'A catalyst speeds up both directions equally; it changes neither Q nor K.'] };
-    var dirIdx = a.dir === 'f' ? 0 : a.dir === 'r' ? 1 : 2;
-    var reason = stress === 'heat' ? (endo ? 'The forward reaction is endothermic (ΔH° = +' + rx.dH + ' kJ/mol), so heating raises K above Q: Q < K.' : 'The forward reaction is exothermic (ΔH° = ' + M.fmt(rx.dH, 2).replace('-', '−') + ' kJ/mol), so heating lowers K below Q: Q > K.')
-      : stress === 'cool' ? (endo ? 'The forward reaction is endothermic, so cooling lowers K below Q: Q > K.' : 'The forward reaction is exothermic, so cooling raises K above Q: Q < K.')
-      : stress === 'addR' || stress === 'removeP' ? 'That makes Q smaller than K (Q < K).'
-      : stress === 'addP' || stress === 'removeR' ? 'That makes Q larger than K (Q > K).'
-      : stress === 'compress' ? (g === 0 ? 'Both sides have the same number of gas particles (Δn = 0), so every concentration doubles and Q does not change: Q = K.' : 'Δn(gas) = ' + (g > 0 ? '+' : '') + g + ', so doubling every concentration multiplies Q by 2' + (Math.abs(g) > 1 ? M.sup(Math.abs(g)) : '') + (g > 0 ? ': Q > K, and the mixture shifts toward fewer gas particles (reactants).' : ': Q < K.'))
-      : stress === 'expand' ? (g === 0 ? 'Δn = 0, so halving every concentration leaves Q unchanged: Q = K.' : 'Δn(gas) = ' + (g > 0 ? '+' : '') + g + ', so halving every concentration ' + (g > 0 ? 'lowers Q: Q < K, toward more gas particles (products).' : 'raises Q: Q > K.'))
-      : 'Q and K are unchanged, so the mixture stays at equilibrium; it would only reach it sooner.';
-    var s2 = { key: 'dir', kind: 'choice', label: 'Which way does the mixture shift to reach equilibrium again?', practice: '6.D', fixed: true,
-      options: ['Forward, toward products', 'In reverse, toward reactants', 'No shift'], correct: dirIdx,
-      why: [dirIdx === 0 ? 'Right. ' + reason : 'Not forward. ' + reason, dirIdx === 1 ? 'Right. ' + reason : 'Not in reverse. ' + reason, dirIdx === 2 ? 'Right. ' + reason : 'It does shift. ' + reason] };
-    var rB = rates(rx, c0, T, false), rA = rates(rx, a.c, a.T, stress === 'catalyst');
-    var fUp = rA.f > rB.f * 1.0001, rUp = rA.r > rB.r * 1.0001;
-    var rateIdx = stress === 'catalyst' || stress === 'heat' || stress === 'compress' ? 0 : stress === 'cool' || stress === 'expand' ? 1 : (fUp && !rUp ? 2 : !fUp && rUp ? 3 : (rA.f < rB.f ? 4 : 5));
-    var opts = ['Both rates increase', 'Both rates decrease', 'Only the forward rate increases at first', 'Only the reverse rate increases at first', 'Only the forward rate decreases at first', 'Only the reverse rate decreases at first'];
-    var rateWhy = {
-      heat: 'Heating raises the share of collisions with at least Ea, so both directions speed up (the endothermic direction more).',
-      cool: 'Fewer collisions have at least Ea, so both directions slow down.',
-      catalyst: 'The catalyst lowers Ea for both directions by the same amount, so both rates rise by the same factor.',
-      compress: 'Every concentration rises, so collisions are more frequent in both directions.',
-      expand: 'Every concentration falls, so collisions are less frequent in both directions.',
-      addR: 'More reactant particles collide more often: the forward rate jumps; the reverse rate has not changed yet.',
-      removeR: 'Fewer reactant particles: the forward rate drops at once.',
-      addP: 'More product particles: the reverse rate jumps at once.',
-      removeP: 'Fewer product particles: the reverse rate drops at once.'
-    }[stress];
-    // Keep the four options that include the key.
-    var pool = [0, 1].concat(rateIdx > 1 ? [rateIdx] : [2]).concat([rateIdx === 3 ? 2 : 3]).filter(function(x, i, l){ return l.indexOf(x) === i; });
-    while(pool.length < 4){ var cand = [4, 5, 2, 3].filter(function(x){ return pool.indexOf(x) < 0; })[0]; pool.push(cand); }
-    var s3 = { key: 'rate', kind: 'choice', label: 'Right after the change, what happens to the forward and reverse rates?', practice: '4.A', fixed: true,
-      options: pool.map(function(i){ return opts[i]; }), correct: pool.indexOf(rateIdx),
-      why: pool.map(function(i){ return (i === rateIdx ? 'Right. ' : 'Not this. ') + rateWhy; }) };
-    var steps = [s1, s2, s3];
-    steps.forEach(function(s){ s.options = s.options.slice(); });
-    return { kind: 'eqk', ctx: ctx.id, topic: ctx.topic, reaction: rx.id, stress: stress, T: T, c0: c0, after: a, dir: a.dir,
-      text: '<p class="bt-eq">' + M.eqHtml(sp.map(function(s){ return { html: s.html, nu: s.nu, phase: 'g' }; })) + ' &nbsp; ΔH° = ' + (rx.dH > 0 ? '+' : '−') + Math.abs(rx.dH) + ' kJ/mol.</p><p>At equilibrium at ' + T + ' K: ' + text.charAt(0).toLowerCase() + text.slice(1) + '</p>',
-      steps: steps,
-      solution: ['Before: Q = K = ' + M.fmt(K0, 3) + '.', 'After: ' + (what === 0 ? 'K = ' + M.fmt(a.K, 3) + ', Q still ' + M.fmt(q0, 3) : what === 1 ? 'Q = ' + M.fmt(a.Q, 3) + ', K still ' + M.fmt(K0, 3) : 'Q = K = ' + M.fmt(K0, 3)) + '. ' + reason, rateWhy] };
+
+  /* ---------------------------------------------------------------- Test yourself (tools v2)
+     docs/tools-v2-chem-equilibrium-kinetics-brief.md. Three kinds of problem, each generated so it does not run out:
+       shift    a stress on a mixture at equilibrium: what changes (Q or K), Q right after (when Q changes), the
+                direction, and the forward and reverse rates right after. Contexts name a reaction of the data file;
+                the two Explore reactions (n2o4, hi) are at a named temperature with the model's K, the others at
+                "a constant temperature" with K = Q of the concentrations shown (so no K is claimed for a temperature).
+       energy   a reaction energy diagram drawn to scale: Ea forward, ΔH, Ea reverse and the catalyzed path; or a
+                two-step mechanism with its rate-determining step (CED 5.6, 5.10, 5.11).
+       collide  Maxwell-Boltzmann histograms of N molecules (whole counts): how many have at least Ea at two
+                temperatures, or with Ea lowered by a catalyst, the ratio and why (CED 5.5; no Arrhenius equation).
+     Every problem is { kind, type, ctx, topic, text, steps, solution, fig }: fig is what the page draws. */
+  var RATE_OPTS = ['Both rates increase', 'Both rates decrease', 'Only the forward rate increases at first', 'Only the reverse rate increases at first',
+    'Only the forward rate decreases at first', 'Only the reverse rate decreases at first', 'Neither rate changes'];
+  var QK_OPTS = ['K changes; Q has not changed yet', 'Q changes; K stays the same', 'Neither Q nor K changes'];
+  var DIR_OPTS = ['Forward, toward products', 'In reverse, toward reactants', 'No shift'];
+  function gasOf(s){ return s.phase !== 's' && s.phase !== 'l'; }
+  function dnGas(sp){ return sp.reduce(function(n, s){ return n + (gasOf(s) ? s.nu : 0); }, 0); }
+  function sideGas(sp, sign){ return sp.some(function(s){ return gasOf(s) && sign * s.nu > 0; }); }
+  function spName(s){ return s.html + (s.phase ? '(' + s.phase + ')' : ''); }
+  function dHtext(dH){ return (dH > 0 ? '+' : '−') + String(Math.abs(dH)) + ' kJ/mol'; }
+  function signed(n){ return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
+  function factorWord(f){ return f === 2 ? 'halved' : f === 3 ? 'reduced to one third' : f === 1.5 ? 'reduced to two thirds of what it was' : f === 0.5 ? 'doubled' : f === 1 / 3 ? 'tripled' : 'changed'; }
+  /* The extent where Q = K (bisection on ln Q), with a finite bound where a side holds only solids. */
+  function extentTo(sp, c, K){
+    var lo = -1e3, hi = 1e3, lk = Math.log(K);
+    sp.forEach(function(s, i){ if(!gasOf(s)) return; if(s.nu < 0) hi = Math.min(hi, c[i] / -s.nu); else lo = Math.max(lo, -c[i] / s.nu); });
+    for(var k = 0; k < 200; k++){
+      var mid = (lo + hi) / 2, lq = 0, bad = 0;
+      sp.forEach(function(s, i){ if(!gasOf(s)) return; var v = c[i] + s.nu * mid; if(v <= 0) bad += s.nu < 0 ? 1 : -1; else lq += s.nu * Math.log(v); });
+      if(bad > 0 || (bad === 0 && lq > lk)) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
   }
-  M.eqk = { dn: dn, Kp: Kp, Kc: Kc, Q: Qc, Ea: Ea, kf: kf, rates: rates, step: step, equilibrium: equilibrium, mb: mb, mbAbove: mbAbove, erfc: erfc, apply: apply, STRESS: STRESS, generate: generate };
+  function genShift(r, ctx, rx){
+    var sp = rx.species, named = !!ctx.namedT, g = dnGas(sp), gi = [], K, T = null, c0;
+    sp.forEach(function(s, i){ if(gasOf(s)) gi.push(i); });
+    if(named){
+      var Ts = []; for(var t = ctx.T[0]; t <= ctx.T[1] + 1e-9; t += ctx.T[2]) Ts.push(t);
+      T = r.pick(Ts);
+      var s0 = 0.6 + 1.2 * r(), start = rx.start.map(function(c){ return c * s0; });
+      c0 = equilibrium(rx, start, T).map(function(c, i){ return gasOf(sp[i]) ? M.sig(c, 3) : 0; });
+      K = Kc(rx, T);
+    } else {
+      c0 = sp.map(function(s, i){ var lo = (ctx.c[i] || ctx.c[0])[0], hi = (ctx.c[i] || ctx.c[0])[1]; return gasOf(s) ? M.sig(lo + r() * (hi - lo), 3) : 0; });
+      K = M.Q(sp, c0);
+    }
+    if(c0.some(function(c, i){ return gasOf(sp[i]) && !(c > 0); })) return null;
+    var q0 = M.Q(sp, c0);
+    if(named && Math.abs(q0 / K - 1) > 0.008) return null;   // the three-figure mixture reads within 0.8% of K
+    var stress = r.pick(ctx.stresses), c2 = c0.slice(), dT = 0, f = 1, who = -1, solid = -1, sentence = '';
+    var reacG = gi.filter(function(i){ return sp[i].nu < 0; }), prodG = gi.filter(function(i){ return sp[i].nu > 0; });
+    var nm = function(i){ return sp[i].html; }, br = function(i){ return '[' + sp[i].html + ']'; };
+    if(stress === 'heat' || stress === 'cool'){
+      dT = r.pick(named ? [10, 15, 20, 25, 30] : [10, 15, 20, 25, 30, 40, 50]);
+      sentence = named ? 'The vessel is ' + (stress === 'heat' ? 'heated' : 'cooled') + ' from ' + T + ' K to ' + (T + (stress === 'heat' ? dT : -dT)) + ' K at constant volume.'
+        : 'The vessel is ' + (stress === 'heat' ? 'heated' : 'cooled') + ' by ' + dT + ' K at constant volume.';
+    } else if(/^(add|remove)[RP]$/.test(stress)){
+      var pool = /R$/.test(stress) ? reacG : prodG;
+      if(!pool.length) return null;
+      who = r.pick(pool);
+      var add = /^add/.test(stress);
+      c2[who] = M.sig(c0[who] * (add ? 1.4 + 0.9 * r() : 0.3 + 0.4 * r()), 3);
+      if(c2[who] === c0[who]) return null;
+      sentence = (add ? 'More ' + nm(who) + ' is injected' : 'Some ' + nm(who) + ' is removed') + ' at constant volume and temperature: ' + br(who) + ' ' + (add ? 'rises' : 'falls') + ' at once from ' + M.fmt(c0[who], 3) + ' M to ' + M.fmt(c2[who], 3) + ' M.';
+    } else if(stress === 'compress' || stress === 'expand'){
+      f = stress === 'compress' ? r.pick([2, 3, 1.5]) : r.pick([0.5, 1 / 3]);
+      c2 = c0.map(function(c, i){ return gasOf(sp[i]) ? c * f : 0; });
+      sentence = 'At constant temperature, the volume of the vessel is ' + factorWord(f) + '.';
+    } else if(stress === 'inert'){
+      sentence = 'Argon, which does not react, is added at constant volume and temperature.';
+    } else if(stress === 'catalyst'){
+      sentence = 'A catalyst for this reaction is added at constant temperature.';
+    } else if(stress === 'addSolid' || stress === 'removeSolid'){
+      var sol = []; sp.forEach(function(s, i){ if(!gasOf(s)) sol.push(i); });
+      solid = r.pick(sol);
+      sentence = stress === 'addSolid' ? 'More ' + spName(sp[solid]) + ' is added at constant temperature.' : 'Some ' + spName(sp[solid]) + ' is removed at constant temperature (some of it remains).';
+    }
+    var K2 = K;
+    if(named && dT) K2 = Kc(rx, T + (stress === 'heat' ? dT : -dT));
+    var q2 = M.Q(sp, c2), qChanges = /^(add|remove)[RP]$/.test(stress) || ((stress === 'compress' || stress === 'expand') && g !== 0);
+    var what = dT ? 0 : qChanges ? 1 : 2, endo = rx.dH > 0;
+    var dir = dT ? ((stress === 'heat') === endo ? 'f' : 'r') : qChanges ? (q2 < q0 ? 'f' : 'r') : 'none';
+    var dirIdx = dir === 'f' ? 0 : dir === 'r' ? 1 : 2;
+    var Kname = 'K<sub>c</sub>', Ks = M.fmt(K, 3), q2s = M.fmt(q2, 3);
+    var fstr = f === 0.5 ? '½' : f === 1 / 3 ? '⅓' : String(f);
+    var fpow = function(){ return fstr + (g === 1 ? '' : '<sup>' + signed(g) + '</sup>') + (g === 1 ? '' : ' = ' + M.fmt(Math.pow(f, g), 3)); };
+    var reason;
+    if(dT){
+      reason = 'The forward reaction is ' + (endo ? 'endothermic' : 'exothermic') + ' (ΔH° = ' + dHtext(rx.dH) + '), so ' + (stress === 'heat' ? 'heating' : 'cooling') + ' ' + ((stress === 'heat') === endo ? 'raises K' : 'lowers K') +
+        (named ? ' (from ' + Ks + ' to ' + M.fmt(K2, 3) + ')' : '') + '. Q has not changed yet, so Q ' + (dir === 'f' ? '<' : '>') + ' K and the net reaction runs ' + (dir === 'f' ? 'forward, toward products' : 'in reverse, toward reactants') + ', until Q = K.';
+    } else if(/^(add|remove)[RP]$/.test(stress)){
+      reason = (/^add/.test(stress) ? 'Raising ' : 'Lowering ') + br(who) + ' makes Q = ' + q2s + (dir === 'f' ? ' less than ' : ' greater than ') + 'K = ' + Ks + ', so the net reaction runs ' + (dir === 'f' ? 'forward, toward products' : 'in reverse, toward reactants') + ' until Q = K.';
+    } else if(stress === 'compress' || stress === 'expand'){
+      reason = g === 0 ? 'Both sides have the same number of moles of gas (Δn = 0), so ' + (f > 1 ? 'multiplying' : 'dividing') + ' every concentration by the same factor leaves Q equal to K: no shift.'
+        : 'Every gas concentration is multiplied by ' + fstr + ' and Δn(gas) = ' + signed(g) + ', so Q is multiplied by ' + fpow() + ': Q = ' + q2s + (dir === 'f' ? ' < ' : ' > ') + 'K = ' + Ks + '. The net reaction runs ' + (dir === 'f' ? 'forward' : 'in reverse') + ', toward the side with ' + (f > 1 ? 'fewer' : 'more') + ' moles of gas (' + (dir === 'f' ? 'products' : 'reactants') + ').';
+    } else if(stress === 'inert'){
+      reason = 'Argon at constant volume changes no concentration in the K expression, so Q stays equal to K: no shift.';
+    } else if(stress === 'catalyst'){
+      reason = 'A catalyst speeds the forward and reverse reactions by the same factor; it changes neither Q nor K, so there is no shift (equilibrium is only reached sooner).';
+    } else {
+      reason = 'A pure solid is left out of Q and K (its concentration does not change), so ' + (stress === 'addSolid' ? 'adding' : 'removing some') + ' ' + spName(sp[solid]) + ' leaves Q equal to K: no shift, as long as some of each solid remains.';
+    }
+    var steps = [];
+    steps.push({ key: 'qk', kind: 'choice', label: 'Right after the change, what is different?', practice: '6.D', fixed: true, options: QK_OPTS.slice(), correct: what,
+      why: [what === 0 ? 'Right: only a temperature change changes K.' : 'Not this: only a temperature change changes K, and the temperature did not change.',
+        what === 1 ? 'Right: the change moved a concentration in the K expression, so Q changed; K depends only on temperature.' : what === 0 ? 'Not this: heating or cooling at constant volume does not change the concentrations, so Q is the same right after; K changes.' : 'Not this: ' + (stress === 'catalyst' ? 'a catalyst changes no concentration.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q.' : /Solid$/.test(stress) ? 'a pure solid is not in Q.' : 'with Δn = 0 the factor cancels in Q.'),
+        what === 2 ? 'Right: ' + (stress === 'catalyst' ? 'a catalyst changes neither Q nor K.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q, and the temperature is the same.' : /Solid$/.test(stress) ? 'a pure solid is not in Q or K, and the temperature is the same.' : 'with Δn = 0 the volume factor cancels in Q, and the temperature is the same.') : 'Not this: ' + (what === 0 ? 'the temperature changed, so K changed.' : 'a concentration in the K expression changed, so Q changed.')] });
+    if(what === 1){
+      var qm = [{ value: q0, why: 'That is Q before the change (equal to K). Use the concentrations right after the change.' }, { value: 1 / q2, why: 'That is the expression upside down: products over reactants.' },
+        { value: M.Qflat(sp, c2), why: 'Raise each concentration to its coefficient in the balanced equation.' }];
+      if(who > -1){ var cw = c0.slice(); cw[who] = Math.abs(c2[who] - c0[who]); qm.push({ value: M.Q(sp, cw), why: 'Use the new total ' + br(who) + ' (' + M.fmt(c2[who], 3) + ' M), not the change.' }); }
+      if(f !== 1){ gi.forEach(function(i){ var cw2 = c0.slice(); cw2[i] = c0[i] * f; qm.push({ value: M.Q(sp, cw2), why: 'Changing the volume changes every gas concentration by the same factor, not only ' + br(i) + '.' }); });
+        qm.push({ value: M.Q(sp, c0.map(function(c, i){ return gasOf(sp[i]) ? c / f : 0; })), why: 'A smaller volume raises each concentration; a larger one lowers it. The factor goes the other way.' }); }
+      steps.push({ key: 'qnew', kind: 'num', label: 'Calculate Q right after the change', hint: 'Q = ' + M.exprHtml(sp, false) + ', with the concentrations right after the change' + (f !== 1 ? ' (each gas concentration × ' + fstr + ')' : '') + '.', cell: M.cell(q2, 0.02, qm), unit: '', practice: '5.F' });
+    }
+    steps.push({ key: 'dir', kind: 'choice', label: 'Which way does the mixture shift to reach equilibrium again?', practice: '6.D', fixed: true, options: DIR_OPTS.slice(), correct: dirIdx,
+      why: [dirIdx === 0 ? 'Right. ' + reason : 'Not forward. ' + reason, dirIdx === 1 ? 'Right. ' + reason : 'Not in reverse. ' + reason, dirIdx === 2 ? 'Right. ' + reason : 'It does shift. ' + reason] });
+    var rateKey = null, rateWhy = '';
+    if(!/Solid$/.test(stress)){
+      var fwdG = sideGas(sp, -1), revG = sideGas(sp, 1);
+      if(stress === 'heat'){ rateKey = 0; rateWhy = 'Heating raises the share of collisions with at least the activation energy in both directions, so both rates increase (the ' + (endo ? 'forward, endothermic' : 'reverse, endothermic') + ' direction more).'; }
+      else if(stress === 'cool'){ rateKey = 1; rateWhy = 'Cooling lowers the share of collisions with at least the activation energy in both directions, so both rates decrease.'; }
+      else if(stress === 'catalyst'){ rateKey = 0; rateWhy = 'The catalyst gives a path with a lower activation energy for both directions, so both rates increase by the same factor.'; }
+      else if(stress === 'inert'){ rateKey = 6; rateWhy = 'At constant volume argon changes no concentration of a reacting gas, so neither rate changes.'; }
+      else if(stress === 'compress'){ rateKey = fwdG && revG ? 0 : fwdG ? 2 : 3; rateWhy = 'Every gas concentration rises, so collisions are more frequent in each direction whose reactants include a gas' + (fwdG && revG ? ': both rates increase.' : fwdG ? '; the reverse reaction starts from solids only, so only the forward rate increases.' : '; the forward reaction starts from a solid only, so only the reverse rate increases.'); }
+      else if(stress === 'expand'){ rateKey = fwdG && revG ? 1 : fwdG ? 4 : 5; rateWhy = 'Every gas concentration falls, so collisions are less frequent in each direction whose reactants include a gas' + (fwdG && revG ? ': both rates decrease.' : fwdG ? '; the reverse reaction starts from solids only, so only the forward rate decreases.' : '; the forward reaction starts from a solid only, so only the reverse rate decreases.'); }
+      else if(stress === 'addR'){ rateKey = 2; rateWhy = 'More ' + nm(who) + ' collides more often, so the forward rate rises at once; the products have not changed yet, so the reverse rate has not.'; }
+      else if(stress === 'removeR'){ rateKey = 4; rateWhy = 'Less ' + nm(who) + ' means fewer forward collisions, so the forward rate drops at once; the reverse rate has not changed yet.'; }
+      else if(stress === 'addP'){ rateKey = 3; rateWhy = 'More ' + nm(who) + ' collides more often, so the reverse rate rises at once; the reactants have not changed yet, so the forward rate has not.'; }
+      else if(stress === 'removeP'){ rateKey = 5; rateWhy = 'Less ' + nm(who) + ' means fewer reverse collisions, so the reverse rate drops at once; the forward rate has not changed yet.'; }
+      var prefer = { 0: [0, 1, 2, 3], 1: [1, 0, 4, 5], 2: [2, 0, 3, 4], 3: [3, 0, 2, 5], 4: [4, 1, 5, 2], 5: [5, 1, 4, 3], 6: [6, 0, 1, 2] }[rateKey];
+      if(stress === 'catalyst') prefer = [0, 2, 6, 3];
+      if(stress === 'inert') prefer = [6, 0, 1, 3];
+      var pool2 = prefer.slice().sort(function(a, b){ return a - b; });
+      steps.push({ key: 'rate', kind: 'choice', label: 'Right after the change, what happens to the forward and reverse rates?', practice: '4.A', fixed: true,
+        options: pool2.map(function(i){ return RATE_OPTS[i]; }), correct: pool2.indexOf(rateKey),
+        why: pool2.map(function(i){ return (i === rateKey ? 'Right. ' : 'Not this. ') + rateWhy; }) });
+    }
+    var eq = M.eqHtml(sp.map(function(s){ return { html: s.html, nu: s.nu, phase: s.phase || 'g' }; }));
+    var amounts = gi.map(function(i){ return br(i) + ' = ' + M.fmt(c0[i], 3) + ' M'; });
+    var solids = sp.filter(function(s){ return !gasOf(s); }).map(function(s){ return s.html; });
+    var text = '<p class="bt-eq">' + eq + ' &nbsp; ΔH° = ' + dHtext(rx.dH) + '</p><p>' + (solids.length ? 'Solid ' + M.list(solids) + ' and gaseous ' : 'A mixture of ') + M.list(gi.map(nm)) + (solids.length ? ' are' : ' is') + ' at equilibrium in a sealed vessel ' + (named ? 'at ' + T + ' K' : 'at a constant temperature') + ': ' + M.list(amounts) + ' (' + Kname + ' = ' + Ks + '). ' + sentence + '</p>';
+    var newEq = null;
+    if(what !== 0 || named){
+      var Kt = what === 0 ? K2 : K;
+      newEq = what === 2 ? c2.slice() : M.at(sp, c2, extentTo(sp, c2, Kt)).map(function(c, i){ return gasOf(sp[i]) ? c : 0; });
+    }
+    var sol = ['Before: Q = ' + Kname + ' = ' + Ks + (named ? ' at ' + T + ' K' : '') + '.'];
+    if(what === 0) sol.push('Right after: Q is still ' + M.fmt(q0, 3) + '; K ' + ((stress === 'heat') === endo ? 'rises' : 'falls') + (named ? ' to ' + M.fmt(K2, 3) + ' at ' + (T + (stress === 'heat' ? dT : -dT)) + ' K' : '') + '.');
+    else if(what === 1) sol.push('Right after: Q = ' + M.exprHtml(sp, false) + ' = ' + q2s + '; K is still ' + Ks + '.');
+    else sol.push('Right after: Q and K are both still ' + Ks + '.');
+    sol.push(reason);
+    if(rateWhy) sol.push(rateWhy);
+    return { kind: 'eqk', type: 'shift', ctx: ctx.id, topic: ctx.topic, reaction: rx.id, stress: stress, T: T, dT: dT, f: f, who: who, solid: solid,
+      c0: c0, K: K, after: { c: c2, Q: q2, K: K2, T: named && dT ? T + (stress === 'heat' ? dT : -dT) : T, dir: dir }, dir: dir, what: what, newEq: newEq,
+      text: text, steps: steps, solution: sol,
+      fig: { kind: 'shift', species: sp.map(function(s){ return { html: s.html, nu: s.nu, phase: s.phase || 'g', draw: s.draw || null }; }), c0: c0, c2: c2, newEq: newEq, K: K, K2: K2, q2: q2, dir: dir, what: what } };
+  }
+
+  /* energy: a reaction energy diagram drawn to scale (kJ/mol, multiples of 5) */
+  var CAT_OPTS = ['It lowers the activation energy of the forward and the reverse reaction by the same amount; ΔH and K do not change.',
+    'It lowers the activation energy of the forward reaction only, so the equilibrium shifts toward products.',
+    'It makes ΔH more negative, so more product forms at equilibrium.',
+    'It gives the reactant molecules more kinetic energy, so more of them reach the same activation energy.'];
+  var CAT_WHY = ['Right: a catalyst opens a path with a lower peak, and the same lower peak serves both directions; the reactant and product energies, and so ΔH and K, stay the same.',
+    'Not this: the same lower peak serves both directions, so both activation energies fall by the same amount and the equilibrium does not move.',
+    'Not this: the reactants and products sit at the same energies with or without the catalyst, so ΔH is unchanged.',
+    'Not this: a catalyst does not heat the molecules; it lowers the barrier, so more of the molecules already present have enough energy.'];
+  function genEnergy(r, ctx){
+    var five = function(a, b){ return 5 * r.int(a, b); };
+    if(ctx.steps === 2){
+      var R0 = five(4, 24), I0 = R0 + five(-6, 10), P0 = R0 + five(-20, 16);
+      if(I0 < 5 || P0 < 5) return null;
+      var first = r() < 0.5;   // which step is rate-determining
+      var eaBig = five(14, 30), eaSmall = five(4, Math.floor(eaBig / 5) - 4);
+      var ea1 = first ? eaBig : eaSmall, ea2 = first ? eaSmall : eaBig, T1 = R0 + ea1, T2 = I0 + ea2;
+      // The larger Ea is also the higher peak (both readings agree), and each peak clears both of its neighbours.
+      if(first ? !(T1 > T2 + 10) : !(T2 > T1 + 10)) return null;
+      if(T1 < Math.max(R0, I0) + 15 || T2 < Math.max(I0, P0) + 15) return null;
+      var dH2 = P0 - R0, labels = ['A + B', 'I', 'C'];
+      var steps2 = [
+        { key: 'ea1', kind: 'num', label: 'Activation energy of step 1', hint: 'From the reactants up to the first peak.', unit: 'kJ/mol', practice: '5.F',
+          cell: M.cell(ea1, 0, [{ value: T1, why: 'That is the energy of the first peak. Subtract the energy of the reactants.' }, { value: T1 - I0, why: 'That is the barrier from the intermediate back over the first peak. Step 1 starts at the reactants.' }], 0.5) },
+        { key: 'ea2', kind: 'num', label: 'Activation energy of step 2', hint: 'From the intermediate up to the second peak.', unit: 'kJ/mol', practice: '5.F',
+          cell: M.cell(ea2, 0, [{ value: T2 - R0, why: 'Step 2 starts at the intermediate, not at the reactants.' }, { value: T2, why: 'That is the energy of the second peak. Subtract the energy of the intermediate.' }, { value: T2 - P0, why: 'That is the barrier back from the products. Step 2 starts at the intermediate.' }], 0.5) },
+        { key: 'rds', kind: 'choice', label: 'Which step is the rate-determining (slowest) step?', practice: '6.D', fixed: true, options: ['Step 1', 'Step 2'], correct: first ? 0 : 1,
+          why: [first ? 'Right: step 1 has the larger activation energy (' + ea1 + ' against ' + ea2 + ' kJ/mol), so fewer collisions have enough energy for it: it is the slowest step.' : 'Not step 1: its activation energy (' + ea1 + ' kJ/mol) is smaller than step 2\'s (' + ea2 + ' kJ/mol).',
+            first ? 'Not step 2: its activation energy (' + ea2 + ' kJ/mol) is smaller than step 1\'s (' + ea1 + ' kJ/mol).' : 'Right: step 2 has the larger activation energy (' + ea2 + ' against ' + ea1 + ' kJ/mol), so fewer collisions have enough energy for it: it is the slowest step.'] },
+        { key: 'dH', kind: 'num', label: 'ΔH of the overall reaction', hint: 'Energy of the products minus energy of the reactants (negative if the products are lower).', unit: 'kJ/mol', practice: '5.F',
+          cell: M.cell(dH2, 0, [{ value: -dH2, why: 'Wrong sign: ΔH = products − reactants, ' + (dH2 < 0 ? 'negative because the products are lower (exothermic).' : 'positive because the products are higher (endothermic).') }, { value: I0 - R0, why: 'That is the change to the intermediate. The overall ΔH ends at the products.' }], 0.5) }
+      ];
+      return { kind: 'eqk', type: 'energy', ctx: ctx.id, topic: ctx.topic, text: '<p>The reaction A + B → C happens in two steps through the intermediate I. The diagram shows its energy (kJ/mol) as the reaction proceeds.</p>',
+        steps: steps2, fig: { kind: 'energy2', R: R0, I: I0, P: P0, T1: T1, T2: T2, labels: labels },
+        solution: ['Step 1: E<sub>a</sub> = ' + T1 + ' − ' + R0 + ' = ' + ea1 + ' kJ/mol. Step 2: E<sub>a</sub> = ' + T2 + ' − ' + I0 + ' = ' + ea2 + ' kJ/mol.', 'The step with the larger activation energy, step ' + (first ? 1 : 2) + ', is the slowest, so it determines the rate.', 'ΔH = ' + P0 + ' − ' + R0 + ' = ' + signed(dH2) + ' kJ/mol (' + (dH2 < 0 ? 'exothermic' : 'endothermic') + ').'] };
+    }
+    var R = five(2, 30), endo = r() < 0.5, d = five(2, 24) * (endo ? 1 : -1), P = R + d;
+    if(P < 5) return null;
+    var eaF = five(Math.max(3, Math.ceil((Math.max(d, 0) + 20) / 5)), 40), Tp = R + eaF;
+    if(Tp - Math.max(R, P) < 20) return null;
+    var cMax = Math.floor((Tp - Math.max(R, P) - 10) / 5);
+    if(cMax < 2) return null;
+    var c = five(2, Math.min(cMax, 14)), Tc = Tp - c, eaR = Tp - P, askRev = r() < 0.5;
+    var catAns = askRev ? Tc - P : Tc - R;
+    var steps = [
+      { key: 'eaF', kind: 'num', label: 'Activation energy of the forward reaction (no catalyst)', hint: 'From the reactants up to the peak.', unit: 'kJ/mol', practice: '5.F',
+        cell: M.cell(eaF, 0, [{ value: Tp, why: 'That is the energy of the peak. Subtract the energy of the reactants.' }, { value: eaR, why: 'That is the barrier from the products: the reverse reaction. The forward reaction starts at the reactants.' }], 0.5) },
+      { key: 'dH', kind: 'num', label: 'ΔH of the reaction', hint: 'Energy of the products minus energy of the reactants (negative if the products are lower).', unit: 'kJ/mol', practice: '5.F',
+        cell: M.cell(d, 0, [{ value: -d, why: 'Wrong sign: ΔH = products − reactants, ' + (d < 0 ? 'negative because the products are lower (exothermic).' : 'positive because the products are higher (endothermic).') }, { value: eaF, why: 'That is the activation energy. ΔH compares the products with the reactants, ignoring the peak.' }], 0.5) },
+      { key: 'eaR', kind: 'num', label: 'Activation energy of the reverse reaction (no catalyst)', hint: 'From the products up to the same peak: E<sub>a, reverse</sub> = E<sub>a, forward</sub> − ΔH.', unit: 'kJ/mol', practice: '5.F',
+        cell: M.cell(eaR, 0, [{ value: eaF, why: 'That is the forward barrier. The reverse reaction climbs the same peak from the products.' }, { value: eaF + d, why: 'Sign slip: E<sub>a, reverse</sub> = E<sub>a, forward</sub> − ΔH, not + ΔH.' }, { value: Tp, why: 'That is the energy of the peak. Subtract the energy of the products.' }], 0.5) },
+      { key: 'eaCat', kind: 'num', label: 'Activation energy of the ' + (askRev ? 'reverse' : 'forward') + ' reaction with the catalyst', hint: 'The catalyzed path has the lower peak (' + Tc + ' kJ/mol).', unit: 'kJ/mol', practice: '5.F',
+        cell: M.cell(catAns, 0, [{ value: askRev ? eaR : eaF, why: 'That is the barrier without the catalyst. Use the lower, catalyzed peak.' }, { value: c, why: 'That is how much the catalyst lowers the peak, not the new activation energy.' }, { value: askRev ? Tc - R : Tc - P, why: 'That is the other direction. The ' + (askRev ? 'reverse reaction starts at the products.' : 'forward reaction starts at the reactants.') }], 0.5) },
+      { key: 'catWhat', kind: 'choice', label: 'What does the catalyst do?', practice: '6.D', options: CAT_OPTS.slice(), correct: 0, why: CAT_WHY.slice() }
+    ];
+    return { kind: 'eqk', type: 'energy', ctx: ctx.id, topic: ctx.topic, text: '<p>The diagram shows the energy (kJ/mol) of the one-step reaction X + Y → Z as it proceeds, without a catalyst and with one (the lower path).</p>',
+      steps: steps, fig: { kind: 'energy', R: R, P: P, T: Tp, Tc: Tc, labels: ['X + Y', 'Z'] },
+      solution: ['E<sub>a, forward</sub> = ' + Tp + ' − ' + R + ' = ' + eaF + ' kJ/mol.', 'ΔH = ' + P + ' − ' + R + ' = ' + signed(d) + ' kJ/mol (' + (d < 0 ? 'exothermic' : 'endothermic') + ').', 'E<sub>a, reverse</sub> = ' + Tp + ' − ' + P + ' = ' + eaR + ' kJ/mol (= E<sub>a, forward</sub> − ΔH).',
+        'With the catalyst the peak is ' + Tc + ' kJ/mol: E<sub>a, ' + (askRev ? 'reverse' : 'forward') + '</sub> = ' + Tc + ' − ' + (askRev ? P : R) + ' = ' + catAns + ' kJ/mol. Both directions drop by ' + c + ' kJ/mol; ΔH and K do not change.'] };
+  }
+
+  /* collide: whole-molecule Maxwell-Boltzmann histograms (bins of w kJ/mol; the counts are the distribution's
+     shares of N, rounded by largest remainder so they add up to N) */
+  function histogram(N, T, w, nb){
+    var F = function(e){ return 1 - mbAbove(e, T); }, p = [], cum = 0;
+    for(var i = 0; i < nb; i++){ var hi = i === nb - 1 ? 1 : F((i + 1) * w), q = hi - cum; p.push(q); cum = hi; }
+    var raw = p.map(function(q){ return q * N; }), n = raw.map(Math.floor), left = N - n.reduce(function(a, b){ return a + b; }, 0);
+    raw.map(function(v, i){ return { i: i, f: v - Math.floor(v) }; }).sort(function(a, b){ return b.f - a.f || a.i - b.i; }).slice(0, left).forEach(function(o){ n[o.i]++; });
+    return n;
+  }
+  function above(n, w, Ea){ var k = Math.round(Ea / w); return n.slice(k).reduce(function(a, b){ return a + b; }, 0); }
+  var WHY_HEAT = ['At the higher temperature a larger share of the molecules have at least E<sub>a</sub>, so a larger share of the collisions can react.',
+    'Heating lowers the activation energy, so more molecules can get over it.',
+    'Collisions are more frequent at the higher temperature, and that alone explains the whole increase.',
+    'Every molecule has more energy at the higher temperature, so every collision now reacts.'];
+  var WHY_HEAT_E = ['Right: the histogram spreads to higher energies, so more molecules reach E<sub>a</sub>; the barrier itself is the same.',
+    'Not this: E<sub>a</sub> is the same line in both histograms. What changed is how many molecules reach it.',
+    'Not this: collisions are a little more frequent, but the large increase comes from the larger share with at least E<sub>a</sub> (count them).',
+    'Not this: most molecules still have less than E<sub>a</sub>; only the bars past the line can react.'];
+  var WHY_CAT = ['The catalyst lowers E<sub>a</sub>, so more of the same molecules have at least the activation energy; their energies do not change.',
+    'The catalyst gives the molecules more kinetic energy, so the histogram moves to higher energies.',
+    'The catalyst raises the temperature of the gas.',
+    'The catalyst makes every collision react, whatever its energy.'];
+  var WHY_CAT_E = ['Right: the histogram is the same; only the line moves left, so more bars are past it.',
+    'Not this: the histogram is unchanged at the same temperature; the catalyst moves the E<sub>a</sub> line, not the molecules.',
+    'Not this: the temperature is the same, so the histogram is the same.',
+    'Not this: collisions with less than the lowered E<sub>a</sub> still do not react; count the bars left of the new line.'];
+  function genCollide(r, ctx){
+    var cat = ctx.variant === 'catalyst', w = 2, N = r.pick([100, 150, 200, 250, 300, 400]), T1 = 10 * r.int(20, 40), T2 = cat ? T1 : T1 + 10 * r.int(5, 20);
+    var ks = [];
+    for(var k = 3; k < 40; k++){ var s = mbAbove(k * w, T1); if(s >= 0.03 && s <= 0.2) ks.push(k); }
+    if(!ks.length) return null;
+    var Ea = r.pick(ks) * w, Ea2 = cat ? Ea - w * r.int(1, 3) : Ea;
+    if(Ea2 < 2 * w) return null;
+    var nb = 4; while(N * mbAbove(nb * w, T2) > 0.3) nb++;
+    var h1 = histogram(N, T1, w, nb), h2 = cat ? h1 : histogram(N, T2, w, nb);
+    var n1 = above(h1, w, Ea), n2 = above(h2, w, Ea2);
+    if(n1 < 2 || n2 <= n1) return null;
+    var ratio = n2 / n1, lab2 = cat ? 'with the catalyst (E<sub>a</sub> = ' + Ea2 + ' kJ/mol)' : 'at ' + T2 + ' K';
+    var steps = [
+      { key: 'n1', kind: 'num', label: 'How many of the ' + N + ' molecules have at least E<sub>a</sub> ' + (cat ? 'without the catalyst (' + Ea + ' kJ/mol)' : 'at ' + T1 + ' K') + '?', hint: 'Add the bars at or past the E<sub>a</sub> line' + (cat ? ' (no catalyst)' : ' in the ' + T1 + ' K histogram') + '.', d: 0, unit: 'molecules', practice: '5.B',
+        cell: M.cell(n1, 0, [{ value: N - n1, why: 'Those are the molecules below E<sub>a</sub>. Count the bars at or past the line.' }].concat(cat ? [{ value: n2, why: 'That uses the catalyzed line. Without the catalyst, count from ' + Ea + ' kJ/mol.' }] : [{ value: n2, why: 'That is the ' + T2 + ' K histogram. Use the ' + T1 + ' K one.' }]), 0.5) },
+      { key: 'n2', kind: 'num', label: 'How many have at least E<sub>a</sub> ' + lab2 + '?', hint: cat ? 'Same histogram; count from the catalyzed line.' : 'Add the bars at or past the line in the ' + T2 + ' K histogram.', d: 0, unit: 'molecules', practice: '5.B',
+        cell: M.cell(n2, 0, [{ value: N - n2, why: 'Those are the molecules below E<sub>a</sub>. Count the bars at or past the line.' }, { value: n1, why: cat ? 'That is the count past the old line. The catalyzed line sits further left.' : 'That is the ' + T1 + ' K count.' }], 0.5) },
+      { key: 'ratio', kind: 'num', label: 'How many times as many molecules can react ' + (cat ? 'with the catalyst' : 'at ' + T2 + ' K') + '?', hint: 'Divide the second count by the first.', unit: '', practice: '5.F',
+        cell: M.cell(ratio, 0.03, [{ value: n1 / n2, why: 'That is the ratio upside down: ' + (cat ? 'with the catalyst' : 'the hotter count') + ' ÷ the first count.' }, { value: n2 - n1, why: 'That is how many more molecules, not how many times as many.' }]) },
+      { key: 'why', kind: 'choice', label: cat ? 'Why does the catalyst speed up the reaction?' : 'Why is the reaction faster at ' + T2 + ' K?', practice: '6.D', options: (cat ? WHY_CAT : WHY_HEAT).slice(), correct: 0, why: (cat ? WHY_CAT_E : WHY_HEAT_E).slice() }
+    ];
+    var gasText = cat ? 'A gas at ' + T1 + ' K reacts on collision only with at least E<sub>a</sub> = ' + Ea + ' kJ/mol. A catalyst opens a path with E<sub>a</sub> = ' + Ea2 + ' kJ/mol.' : 'A gas reacts on collision only with at least E<sub>a</sub> = ' + Ea + ' kJ/mol. The histograms show the kinetic energies of the same ' + N + ' molecules at ' + T1 + ' K and at ' + T2 + ' K.';
+    return { kind: 'eqk', type: 'collide', ctx: ctx.id, topic: ctx.topic, text: '<p>' + gasText + ' Each bar counts the molecules with energies in a ' + w + ' kJ/mol range.</p>', steps: steps,
+      fig: { kind: 'collide', cat: cat, N: N, w: w, T1: T1, T2: T2, Ea: Ea, Ea2: Ea2, h1: h1, h2: h2, n1: n1, n2: n2 },
+      solution: [(cat ? 'Without the catalyst, ' : 'At ' + T1 + ' K, ') + n1 + ' of ' + N + ' molecules have at least ' + Ea + ' kJ/mol.', (cat ? 'With it, ' + n2 + ' have at least ' + Ea2 + ' kJ/mol.' : 'At ' + T2 + ' K, ' + n2 + ' of the same ' + N + ' do.'), n2 + ' ÷ ' + n1 + ' = ' + M.fmt(ratio, 3) + ' times as many can react.', (cat ? WHY_CAT : WHY_HEAT)[0]] };
+  }
+  /* generate(r, ctx, rx): one problem of the context's kind (rx: the context's reaction, for shift). Old drill links
+     open a context with no kind: shift. */
+  function generate(r, ctx, rx){
+    var kind = (ctx.types && ctx.types[0]) || 'shift';
+    for(var t = 0; t < 200; t++){
+      var p = kind === 'energy' ? genEnergy(r, ctx) : kind === 'collide' ? genCollide(r, ctx) : genShift(r, ctx, rx);
+      if(p) return p;
+    }
+    throw new Error('eqk: no problem for ' + ctx.id);
+  }
+  M.eqk = { dn: dn, Kp: Kp, Kc: Kc, Q: Qc, Ea: Ea, kf: kf, rates: rates, step: step, equilibrium: equilibrium, mb: mb, mbAbove: mbAbove, erfc: erfc, apply: apply, STRESS: STRESS, generate: generate, histogram: histogram, above: above, dnGas: dnGas, RATE_OPTS: RATE_OPTS };
 })();
