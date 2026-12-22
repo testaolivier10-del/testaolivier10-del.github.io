@@ -370,3 +370,19 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 .tm-also{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tm-also-d{display:inline-flex;align-items:center;gap:6px;font-weight:800;margin:0 0 6px 28px}
 .tm-prev{width:100%;margin-top:8px}
 .tm-rg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px}
+
+/* Student circles (owner 2026-12-22): who picked each answer, who needs you, who is in each score band. */
+.tm-dots{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.tm-dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;position:relative;background:#B8481B;color:#fff;font:900 12px/1 var(--font-ui)}
+.tm-dot.ok{background:#1F7A49}
+.lvt-opt .tm-dots,.lvt-urow .tm-dots{grid-column:2/3;margin:-1px 0 6px}
+.lvt-urow .tm-dots{margin:-8px 0 2px}
+.tm-live-o .tm-dots{grid-column:2/-1}.tm-live-o .tm-dot{width:16px;height:16px;background:#E5BC72}.tm-live-o .tm-dot.ok{background:#7FD3A8}
+@media (max-width:640px){.tm-live-o.is-rev .tm-dots{grid-row:3}}
+/* The way out of the sample class, where the class switcher is. */
+.tw-exit{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);padding:9px 14px 9px 10px;border:1.5px solid #CFD6E0;border-radius:999px;background:#fff;white-space:nowrap;text-decoration:none}
+.tw-exit svg{width:14px;height:14px}.tw-exit:hover{background:#F2F5F9}
+:root[data-theme="dark"] .tw-exit{background:var(--white);border-color:#3A4A63}:root[data-theme="dark"] .tw-exit:hover{background:var(--surface2)}
+.tw-work .tw-tabs{scroll-margin-top:calc(var(--site-header-h,65px) + 66px)}
+/* Phones: the question gets the full width, its tags sit under it (they used to squeeze it to a letter a line). */
+@media (max-width:640px){.tm-q>summary{grid-template-columns:minmax(0,1fr);gap:8px}}

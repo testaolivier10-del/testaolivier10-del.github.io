@@ -1,8 +1,11 @@
 /* Class Premium (docs/teacher-classes.md): a teacher pays once and the class has Premium for its course.
 
    Price (owner 2026-11-11, research in the Project doc "LevlPrep class pricing research"): $5 a student for the
-   school year, at least 10 students, and never more than $99 for a class. From 20 students up the price is the
-   $99 cap and the class gets every seat a class checkout sells (40). Bigger classes use the quote form.
+   school year and never more than $99 for a class. From 20 students up the price is the $99 cap and the class gets
+   every seat a class checkout sells (40). Bigger classes use the quote form.
+   Minimum (owner 2026-12-22): 5 students ($25, was 10 and $50), and a class can buy only once 5 students have joined
+   it. The minimum is there so a student cannot pose as a class to get Premium cheaper, so the Worker counts the
+   students itself and never takes the page's word for it.
 
    POST /class/premium/checkout  the owner or a co-teacher of the class, with a session. One Polar product
      ("class" in POLAR_PRODUCTS) with the price set here for this checkout, so nobody can pick their own.
@@ -10,13 +13,13 @@
      metadata says kind "class" comes here. A paid order becomes one row in class_premium; my_premium() then
      counts every covered member, so the site, the vault and the free limits follow with no other change. */
 import { sb, timedFetch } from './store.js';
-import { clsUser, clsTeachClass, clsRpc, clsUuid, clsBody } from './class-common.js';
+import { clsUser, clsTeachClass, clsMembers, clsRows, clsRpc, clsUuid, clsBody } from './class-common.js';
 import { productMap, COURSE_NAMES } from './premium.js';
 import { umamiServerEvent, isOwnerEmail } from './umami.js';
 import { sendClassEndingEmail } from './email.js';
 import { siteUrl } from './config.js';
 
-export const CLASS_PRICE = { perSeatCents: 500, minSeats: 10, capCents: 9900, maxSeats: 40 };
+export const CLASS_PRICE = { perSeatCents: 500, minSeats: 5, minJoined: 5, capCents: 9900, maxSeats: 40 };
 /* The school year every class pass covers: the end of June 30, 2027 in Hawaii, like the AP® passes. */
 export const CLASS_UNTIL = '2027-06-30T23:59:59-10:00';
 
@@ -28,6 +31,13 @@ export function classPrice(students) {
   const billed = Math.max(n, CLASS_PRICE.minSeats);
   const cents = Math.min(billed * CLASS_PRICE.perSeatCents, CLASS_PRICE.capCents);
   return { seats: cents >= CLASS_PRICE.capCents ? CLASS_PRICE.maxSeats : billed, cents };
+}
+
+/* Students who joined with the class code: not the owner, not a co-teacher. */
+export async function classJoined(env, cls) {
+  const [members, co] = await Promise.all([clsMembers(env, cls.id), clsRows(env, `class_coteachers?select=user_id&class_id=eq.${cls.id}`)]);
+  const staff = new Set([cls.teacher_id, ...co.map((c) => c.user_id)]);
+  return new Set(members.map((m) => m.student_id).filter((id) => id && !staff.has(id))).size;
 }
 
 export function classOnSale(now = Date.now()) { return now < Date.parse(CLASS_UNTIL); }
@@ -70,6 +80,14 @@ export async function classPremiumCheckout(request, env, now = Date.now()) {
   const teach = await clsTeachClass(env, user.id, body.classId);
   if (!teach) return { status: 403, body: { error: 'Only a teacher of this class can buy Class Premium for it.' } };
   if (teach.cls.archived) return { status: 409, body: { error: 'This class is archived. Unarchive it first.' } };
+  let joined;
+  try { joined = await classJoined(env, teach.cls); } catch (err) {
+    console.log('class checkout: could not count students', String(err));
+    return { status: 502, body: { error: 'Couldn’t check your class. Nothing was charged. Try again.' } };
+  }
+  if (joined < CLASS_PRICE.minJoined) {
+    return { status: 409, body: { error: `Class Premium opens once ${CLASS_PRICE.minJoined} students have joined. ${joined} so far.`, joined } };
+  }
 
   const req = {
     products: [productId],

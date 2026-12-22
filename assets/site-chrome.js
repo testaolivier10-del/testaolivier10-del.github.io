@@ -474,7 +474,7 @@
           link('level-badge', 'levelBadge', 'Your level', 'L1', true) +
           '<button type="button" class="theme-toggle chrome-more" id="chromeMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="chromeMenu" aria-label="Account and settings" title="Account and settings">' + DOTS_ICON + '</button>' +
           '<div class="chrome-menu" id="chromeMenu">' +
-            (/^\/teach\//.test(location.pathname) ? '' : '<a class="nav-teach" href="/teach/">For teachers</a>') +
+            (/^\/teach\/(index\.html)?$/.test(location.pathname) ? '<a class="nav-teach" href="/">For students</a>' : /^\/teach\//.test(location.pathname) ? '' : '<a class="nav-teach" href="/teach/">For teachers</a>') +
             '<span id="accountSlot"></span>' +
             '<button type="button" class="theme-toggle chrome-set-btn" id="settingsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="settingsMenu" aria-label="Settings: dark mode and sound" title="Settings">' + DOTS_ICON + '</button>' +
             '<div class="chrome-settings" id="settingsMenu" role="group" aria-label="Settings">' +
