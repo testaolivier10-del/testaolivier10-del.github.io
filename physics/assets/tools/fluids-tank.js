@@ -296,8 +296,9 @@
          the local speed (A₁v₁ = A₂v₂), gauges read the pressure (Bernoulli). Quiet: the speed in the wide part.
      Every number, word and arrow is computed from what is drawn; force numbers are rounded to 0.01 N first and
      every sum is made of the rounded numbers, so what is printed always adds up. g = 9.8 m/s², ideal fluids. */
-  var PURPOSE = { buoy: 'Lower the block into the water: when does it float?', press: 'Move the probe down: how does pressure grow?', flow: 'Squeeze the pipe: what happens to the water?' };
+  var PURPOSE = { buoy: 'Lower it into the liquid: when does it float?', press: 'Move the probe down: how does pressure grow?', flow: 'Squeeze the pipe: what happens to the water?' };
   var CUE = { buoy: 'Drag down', press: 'Drag down', flow: 'Drag to squeeze it' };
+  var LIQ = { water: 'water', salt: 'salt water', oil: 'oil' };   // the liquid's name on the picture (review 2026-12-22)
   var OBJ_ORDER = ['wood', 'ice', 'aluminum', 'ball'], OBJ_SHORT = { wood: 'Wood block', ice: 'Ice cube', aluminum: 'Aluminum block', ball: 'Hollow ball' };
   var FL_ORDER = ['water', 'oil', 'salt'];
   var TANK = { w: 0.40, d: 0.25, h: 0.32, H0: 0.22, s: 0.04 };   // buoyancy tank (m): inside width, front to back, wall height, water at the start; string length
@@ -557,7 +558,7 @@
         s.N2 > 0 ? { s: 'floor ' + N2(s.N2) + ' N', x: g.cx + h / 2 + 10, y: cy - s.N2 * fs * 0.6, cls: 'is-n', avoid: av } : null,
         s.held && Math.abs(s.H2) > 0.004 ? { s: 'hand ' + N2(Math.abs(s.H2)) + ' N ' + (s.H2 > 0 ? 'up' : 'down'), x: g.cx + h / 2 + 10, y: cy + (s.H2 > 0 ? -1 : 1) * Math.abs(s.H2) * fs * 0.6, cls: 'is-hand', avoid: av } : null,
         b.hung ? { s: N2(reading) + ' N', x: g.cx + sw / 2 + 8, y: (sbTop + Math.min(sbTop + sbH, hookY)) / 2 + 4, cls: 'is-sc is-big', avoid: av } : null,
-        rise >= 0.05 ? { s: 'water rose ' + M.fixed(rise, 1) + ' cm', x: x1 + 16, y: Math.min(ySurf, yStart) - 6, cls: 'is-rise', avoid: av } : { s: 'water level', x: x1 + 16, y: yStart + 4, cls: 'is-rise', avoid: av }
+        rise >= 0.05 ? { s: LIQ[fl] + ' rose ' + M.fixed(rise, 1) + ' cm', x: x1 + 16, y: Math.min(ySurf, yStart) - 6, cls: 'is-rise', avoid: av } : { s: LIQ[fl] + ' level', x: x1 + 16, y: yStart + 4, cls: 'is-rise', avoid: av }
       ]);
       title.textContent = OBJ_SHORT[o.key] + ' in ' + FT.FLUIDS[fl].name.toLowerCase() + ': ' + s.pct + ' percent under the surface. Weight ' + N2(s.Fg2) + ' newtons, buoyant force ' + N2(s.Fb2) + ' newtons' + (b.hung ? (s.slack ? '; the string is slack.' : '; the spring scale reads ' + N2(s.T2) + ' newtons.') : '.');
     }
@@ -572,7 +573,9 @@
       out += '<rect class="ft2-tbase" x="' + n1(x0 - 8) + '" y="' + n1(yF) + '" width="' + n1(x1 - x0 + 16) + '" height="6" rx="2"/>';
       out += tank(x0, x1, yRim, yF, ySurf, fl, null);
       // depth ruler on the left wall, every 0.2 m
-      for(var d = 0; d <= PT.H + 1e-9; d += 0.2){ var yy = ySurf + d * ppm; out += '<line class="ft2-rule" x1="' + n1(x0) + '" x2="' + n1(x0 + (Math.round(d * 10) % 4 === 0 ? 12 : 7)) + '" y1="' + n1(yy) + '" y2="' + n1(yy) + '"/>'; }
+      // depth ruler on the left wall: a tick every 0.1 m, a long one with its number every 0.5 m (review 2026-12-22)
+      var rule = [];
+      for(var di = 0; di <= Math.round(PT.H * 10); di++){ var yy = ySurf + di / 10 * ppm, big = di % 5 === 0; out += '<line class="ft2-rule" x1="' + n1(x0) + '" x2="' + n1(x0 + (big ? 12 : 6)) + '" y1="' + n1(yy) + '" y2="' + n1(yy) + '"/>'; if(big && di) rule.push({ s: M.fixed(di / 10, 1) + ' m', x: x0 - 11, y: yy + 4, anchor: 'end', cls: 'is-rule', fixed: true }); }
       // the probe on a rod, its dial above the tank
       var px = x0 + PT.w * ppm * 0.58, py = ySurf + p.d * ppm, dr = g.dr, dcx = px, dcy = yRim - dr - 8;
       out += '<line class="ft2-rod" x1="' + n1(px) + '" x2="' + n1(px) + '" y1="' + n1(dcy + dr) + '" y2="' + n1(py - 6) + '"/><circle class="ft2-probe" cx="' + n1(px) + '" cy="' + n1(py) + '" r="6"/>';
@@ -592,13 +595,13 @@
       drawn = { p: p, py: py, ySurf: ySurf, hy: hy, landX: landX, x1: x1 };
       var av = knobBoxes();
       av.push({ x: dcx - dr - 2, y: dcy - dr - 2, w: 2 * dr + 4, h: 2 * dr + 4 }, { x: px - 8, y: py - 8, w: 16, h: 16 });
-      gL.innerHTML = labelsFit([
+      gL.innerHTML = labelsFit(rule.concat([
         g.ph ? null : { s: p.d === 0 ? 'at the surface' : M.fixed(p.d, 2) + ' m deep', x: px - 30, y: py + 5, anchor: 'end', cls: 'is-depth', avoid: av },
         { s: 'gauge ' + M.fixed(p.gauge, 1) + ' kPa', x: dcx + dr + 8, y: dcy - 2, cls: 'is-p is-big', avoid: av },
         { s: 'v ' + N2(p.v) + ' m/s', x: x1 + 10, y: hy - 18, cls: 'is-v', avoid: av },
         { s: N2(p.range) + ' m out', x: landX, y: g.gy - 8, anchor: 'middle', cls: 'is-v', avoid: av },
         { s: 'hole ' + M.fixed(p.h, 2) + ' m deep', x: x1 + 10, y: hy + 18, cls: 'is-depth', avoid: av }
-      ]);
+      ]));
       title.textContent = 'A tank of ' + FT.FLUIDS[fl].name.toLowerCase() + ' ' + M.fixed(PT.H, 2) + ' meters deep. The probe at ' + M.fixed(p.d, 2) + ' meters reads a gauge pressure of ' + M.fixed(p.gauge, 1) + ' kilopascals. A hole ' + M.fixed(p.h, 2) + ' meters below the surface squirts at ' + N2(p.v) + ' meters per second and lands ' + N2(p.range) + ' meters out.';
     }
 
@@ -658,6 +661,10 @@
     function hookRange(){
       var o = obj(), h = FT.height(o), lo = h + TANK.s + 0.005, fs = floatState();
       if(fs) lo = Math.max(lo, fs.zb + h + 0.003);
+      // the hook (and the spring scale above it) stays above the liquid even with the object all the way under: a scale
+      // under the liquid would feel its own buoyant force (review 2026-12-22). The string is long enough that the object
+      // is still all under there.
+      lo = Math.max(lo, TANK.H0 + FT.volume(o) / AREA + 0.012);
       return [Math.ceil(lo * 1000) / 1000, Math.round((TANK.H0 + 0.05 + h + TANK.s) * 1000) / 1000];
     }
     function makeControls(){
@@ -669,7 +676,7 @@
         H_.hook = K.handle(layer, { key: 'apphys-ft-hook', chip: false, label: 'Spring scale hook: drag down to lower the object into the liquid, up to lift it out', value: st.buoy.hook, min: rg[0], max: rg[1], step: 0.001,
           at: function(v){ return [G.cx, Zb(v) + 4]; }, pick: function(x, y){ var r = hookRange(); return clamp(Math.round((G.floor - y + 4) / G.ppm * 1000) / 1000, r[0], r[1]); }, dir: function(){ return 90; },
           keys: function(v, key, shift){ var r = hookRange(), d = shift ? 0.02 : 0.005; if(key === 'ArrowDown') return clamp(Math.round((v - d) * 1000) / 1000, r[0], r[1]); if(key === 'ArrowUp') return clamp(Math.round((v + d) * 1000) / 1000, r[0], r[1]); return undefined; },
-          valuetext: function(){ var s = buoyState(); return s.pct + ' percent under; scale reads ' + N2(s.T2) + ' newtons' + (s.slack ? '; string slack, it floats' : ''); },
+          valuetext: function(){ var s = buoyState(), up = (s.zb - s.Hs) * 100; return (s.pct <= 0 && up > 0 ? 'bottom ' + M.fixed(up, 1) + ' centimeters above the ' + LIQ[st.buoy.fl] + '; ' : '') + s.pct + ' percent under; scale reads ' + N2(s.T2) + ' newtons' + (s.slack ? '; string slack, it floats' : ''); },
           onStart: function(){ hideCue(true); tourDid('hook'); cause.take(null); }, onInput: function(v){ st.buoy.hook = v; paint(); }, onEnd: function(){ sayState(); } });
         H_.hand = K.handle(layer, { key: null, chip: false, label: 'The object: drag it up or down to hold it there with your hand; let go to release it', value: 0.1, min: 0, max: 0.40, step: 0.001,
           at: function(){ var s = buoyState(); return [G.cx + s.h * G.ppm / 2 + 30, Zb(s.zb) - s.h * G.ppm / 2]; },
@@ -785,8 +792,9 @@
         } else if(s.held){
           parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: Math.abs(s.H2) < 0.005 ? 'balances the ' + fg : (s.H2 > 0 ? 'hand holds up ' : 'hand pushes down ') + N2(Math.abs(s.H2)) + ' N', role: 'hand' }];
         } else if(s.moving){
-          var up = s.Fb > FT.mass(obj()) * GR;
-          pre = 'Moving:'; parts = [{ t: up ? 'buoyant force more than weight' : 'weight more than buoyant force', role: up ? 'fb' : 'fg' }, { t: up ? 'rises' : 'sinks', role: 'res' }];
+          // the forces set the acceleration, not the direction: the line says which way it moves and whether it speeds up
+          var mw = FT.motionWords(FT.mass(obj()) * GR, s.Fb, sim.state.v, sim.acc());
+          parts = [{ t: mw.cmp, role: mw.cmpRole }, { t: mw.res, role: 'res' }];
         } else if(s.onFloor){
           parts = [{ t: 'all under: ' + fb, role: 'fb' }, { t: 'less than ' + fg, role: 'fg' }, { t: 'floor pushes ' + N2(s.N2) + ' N', role: 'res' }];
         } else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: '= ' + fg, role: 'fg' }, { t: s.pct >= 100 ? 'hovers' : 'floats', role: 'res' }];
@@ -837,7 +845,7 @@
       cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
       var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel) || stage.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
       tours.buoy = K.tour({ key: 'apphys-ft-buoy', label: 'Show me how', steps: [
-        { id: 'hook', text: 'Drag the hook down: the deeper the block, the more water it pushes aside and the less the scale reads.', target: function(){ return kr('.tk2-handle:not([hidden]):not(.is-quiet) .tk2-knob'); } },
+        { id: 'hook', text: 'Drag the hook down: the deeper the object, the more liquid it pushes aside and the less the scale reads.', target: function(){ return kr('.tk2-handle:not([hidden]):not(.is-quiet) .tk2-knob'); } },
         { id: 'go', text: 'Let go: it floats where it has pushed aside its own weight of water.', target: function(){ return goB.getBoundingClientRect(); } },
         { id: 'pick', text: 'Try another object or liquid.', target: function(){ return picks.getBoundingClientRect(); } }] });
       tours.press = K.tour({ key: 'apphys-ft-press', label: 'Show me how', steps: [

@@ -197,14 +197,32 @@
       out += '<path class="ol2-arm" d="M' + n1(cx + g.cw / 2 - 4) + ' ' + n1(g.ty - g.ch * 0.4) + 'h8v' + n1(g.ch * 0.4 + 10) + 'H' + n1(cx) + 'V' + n1(g.tapeY0 - 4) + '"/><path class="ol2-pen" d="M' + n1(cx - 4) + ' ' + n1(g.tapeY0 - 12) + 'h8l-4 12z"/>';
       // the tape's roll at the top, rollers
       out += '<rect class="ol2-roll" x="' + n1(g.tapeX0 - 6) + '" y="' + n1(g.tapeY0 - 12) + '" width="' + n1(g.tapeX1 - g.tapeX0 + 12) + '" height="8" rx="4"/>';
-      gW.innerHTML = out;
-      drawn = { x: x, cx: cx };
+      var em = energyMeter();
+      gW.innerHTML = out + em.svg;
+      drawn = { x: x, cx: cx, energy: em.f };
       var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg, .tk2-cue');
       gL.innerHTML = labelsFit([
         { s: 'rest position', x: g.eq, y: g.tapeY1 - 8, anchor: 'middle', cls: 'is-eq', avoid: av },
         { s: kOf() + ' N/m', x: (g.wall + bx) / 2, y: sy - g.ch * 0.5 - 6, anchor: 'middle', cls: 'is-k', avoid: av }
-      ].concat(tapeLabels(av)));
+      ].concat(tapeLabels(av), em.labels));
       title.textContent = 'A ' + S2(s.m) + ' kilogram cart on a ' + kOf() + ' newton per meter spring, ' + (mo.run ? 'oscillating with amplitude ' + S2(mo.A) + ' meters' : mo.held ? 'held ' + S2(Math.abs(x)) + ' meters from rest' : 'at rest') + '. Period ' + S2(T2()) + ' seconds.';
+    }
+    /* The energy meter (Track; review 2026-12-22 suggestion): two bars left of the tape, the cart's kinetic energy K and
+       the spring's potential energy U as shares of the total ½kA², from the same motion the cart is drawn with
+       (x = A cos φ, v = −Aω sin φ: U/E = cos²φ, K/E = sin²φ). No numbers, so nothing to disagree with the cause line. */
+    function energyMeter(){
+      var g = G, fK = 0, fU = 0;
+      if(mo.run){ var ph = TAU2 * (mo.t - mo.t0) / period(); fK = Math.pow(Math.sin(ph), 2); fU = 1 - fK; }
+      else if(mo.held && Math.abs(mo.hx) > 1e-6) fU = 1;
+      var cx = g.tapeX0 > 150 ? g.tapeX0 - 60 : g.tapeX0 / 2, bw = 14, bh = Math.min(90, (g.tapeY1 - g.tapeY0) * 0.35), y0 = g.tapeY0 + 44, out = '';
+      [[cx - 11, fK, 'is-K'], [cx + 11, fU, 'is-U']].forEach(function(b){
+        out += '<rect class="ol2-eb" x="' + n1(b[0] - bw / 2) + '" y="' + n1(y0) + '" width="' + bw + '" height="' + n1(bh) + '" rx="2"/>';
+        if(b[1] > 0.004) out += '<rect class="ol2-ef ' + b[2] + '" x="' + n1(b[0] - bw / 2) + '" y="' + n1(y0 + bh * (1 - b[1])) + '" width="' + bw + '" height="' + n1(bh * b[1]) + '" rx="2"/>';
+      });
+      return { f: { K: fK, U: fU }, svg: '<g class="ol2-em">' + out + '</g>', labels: [
+        { s: 'energy', x: cx, y: y0 - 8, anchor: 'middle', cls: 'is-mut', fixed: true },
+        { s: 'K', x: cx - 11, y: y0 + bh + 16, anchor: 'middle', cls: 'is-K', fixed: true },
+        { s: 'U', x: cx + 11, y: y0 + bh + 16, anchor: 'middle', cls: 'is-U', fixed: true }] };
     }
     function paintHang(x){
       var g = G, s = st.spring, ye = yEq(), cy = ye + x * g.ppm, out = '';
@@ -222,7 +240,10 @@
       var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg, .tk2-cue');
       av.push({ x: g.mx - g.cw / 2 - 2, y: cy - g.ch / 2 - 2, w: g.cw + 4, h: g.ch + 4 });
       gL.innerHTML = labelsFit([
-        { s: 'rest position', x: g.mx + g.cw + 6, y: ye + 4, cls: 'is-eq', avoid: av },
+        // near rest the knob sits on the line's right end, so the label goes just above it (review 2026-12-22: it was
+        // missing until the mass was pulled)
+        W - (g.mx + g.cw / 2 + 46) > 96 ? { s: 'rest position', x: g.mx + g.cw / 2 + 46, y: ye + 4, cls: 'is-eq', avoid: av }
+          : Math.abs(cy - ye) < g.ch + 24 ? { s: 'rest position', x: g.mx + 16, y: Math.min(ye, cy) - g.ch / 2 - 14, cls: 'is-eq', avoid: av } : { s: 'rest position', x: g.mx + g.cw + 6, y: ye + 4, cls: 'is-eq', avoid: av },
         { s: kOf() + ' N/m', x: g.mx + 16, y: (g.beam + cy) / 2 - 20, cls: 'is-k', avoid: av }
       ].concat(tapeLabels(av)));
       title.textContent = 'A ' + S2(s.m) + ' kilogram mass hanging from a ' + kOf() + ' newton per meter spring, ' + (mo.run ? 'oscillating with amplitude ' + S2(mo.A) + ' meters' : 'at rest') + '. Period ' + S2(T2()) + ' seconds.';
@@ -286,7 +307,8 @@
     function swAt(){
       var g = G, hang = st.tab === 'spring' && st.spring.hang;
       if(st.tab === 'spring' && !hang) return W - g.tapeX1 > 110 ? [g.tapeX1 + 58, g.tapeY0 + 110] : g.tapeX0 > 110 ? [g.tapeX0 - 58, g.tapeY0 + 60] : [38, g.top + 34];
-      if(hang){ var py0 = +paper.getAttribute('y'); return py0 - g.top > 110 ? [44, py0 - 52] : [44, H - 50]; }
+      // hanging: by the pen's end of the tape, next to the spring and the mass (review 2026-12-22)
+      if(hang){ var py0 = +paper.getAttribute('y'), pyb = py0 + +paper.getAttribute('height'); return py0 - g.top > 110 ? [g.tapeX1 - 44, py0 - 52] : H - pyb > 110 ? [g.tapeX1 - 44, pyb + 50] : [g.tapeX1 - 44, H - 50]; }
       return W - g.tapeX1 > 110 ? [g.tapeX1 + 58, g.tapeY0 + 60] : [W - 40, g.clampY + 50];
     }
     function tapeLabels(av){
@@ -447,6 +469,7 @@
       '<li>Spring: T = 2π√(m/k), the same for any amplitude. The cart is 0.25 kg and each brass block adds 0.25 kg; the soft spring is 20 N/m, the stiff one 80 N/m. No friction, so it keeps swinging. Hanging: the spring first stretches mg/k to a new rest position; it oscillates about that with the same period.</li>' +
       '<li>Pendulum: T = 2π√(L/g), the same for any bob. g is 9.8 m/s² on Earth, 1.62 on the Moon and 3.71 on Mars. The picture uses the small angle model of the equation sheet (x = A cos(2πt/T)); at 15° a real pendulum’s period is about 0.4% longer, so the angle stops at 15°.</li>' +
       '<li>The motion is x = A cos(2πt/T) from the moment you let go: the speed is largest at the rest position and the acceleration is largest at the ends (Test yourself asks this), and the energy goes back and forth between kinetic and potential (Test yourself: Energy at a point).</li>' +
+      '<li>The energy meter (Track): the cart’s kinetic energy K and the spring’s potential energy U = ½kx², each as a share of the total ½kA². At the ends it is all U; passing the rest position it is all K; the two always add up to the same total.</li>' +
       '<li>The stopwatch shows the period once one full swing is done.</li></ul>' +
       '<h3 class="ls-title-l">Keys</h3><p class="bt-small">On the cart (or the bob): each arrow key pulls it a step farther (Shift: bigger steps) and lets it go from there. The length: up and down.</p>' +
       (data.howItWorks ? '<h3 class="ls-title-l">' + T.esc(data.howItWorksTitle || 'How it works') + '</h3><div class="ol2-howit">' + data.howItWorks + '</div>' : '');
@@ -457,12 +480,18 @@
     function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
     var tourDid = function(id){ if(tour) tour.did(id); };
     if(kit){
-      ['spring', 'pend'].forEach(function(k){
-        cues[k] = K.cue(layer, { key: 'apphys-ol-' + k, text: CUE[k], side: 'above', at: function(){
+      // above the knob; on a phone the Spring tab's cue sits to the knob's right, clear of the choice pills above it
+      // (review 2026-12-22)
+      var cueAt = function(side){ return function(){
           var h2 = H_.x; if(!h2 || !G) return [0, 0];
           var r = h2.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
+          if(side === 'right') return [(r.right - b.left) / s - 20, (r.top + r.height / 2 - b.top) / s];
           return [(r.left + r.width / 2 - b.left) / s, (r.top - b.top) / s - 4];
-        } });
+        }; };
+      ['spring', 'pend'].forEach(function(k){
+        var dk = K.cue(layer, { key: 'apphys-ol-' + k, text: CUE[k], side: 'above', at: cueAt('above') }),
+          ph = k === 'spring' ? K.cue(layer, { key: 'apphys-ol-' + k, text: 'Drag, let go', side: 'right', at: cueAt('right') }) : dk;
+        cues[k] = { show: function(){ return (phone() ? ph : dk).show(); }, hide: function(u){ if(dk.active()) dk.hide(u); if(ph.active()) ph.hide(u); }, place: function(){ (dk.active() ? dk : ph).place(); }, active: function(){ return dk.active() || ph.active(); } };
       });
       cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
       var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel) || stage.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };

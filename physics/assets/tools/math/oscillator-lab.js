@@ -31,6 +31,16 @@
   var M = window.ApPhysMath;
   if(!M) return;
   var f = M.fmt;
+  /* A given value printed with every figure it has (at least 2): 1.25 → "1.25", 0.20 → "0.20", 0.9375 → "0.9375",
+     so a worked line computed from the printed values gives the printed result (review 2026-12-22, must fix 1). */
+  function fg(x){ for(var n = 2; n < 6; n++) if(Math.abs(M.sig(x, n) - x) <= 1e-9 * Math.abs(x)) return f(x, n); return f(x, 6); }
+  /* 1/T from the printed T (3 figures), and a − b from the printed a and b: the worked lines hold as written. */
+  function inv3(T){ return f(1 / M.sig(T, 3), 3); }
+  function sub3(a, b){
+    var as = f(a, 3), bs = f(b, 3), dec = function(t){ var i = t.indexOf('.'); return i < 0 ? 0 : t.length - i - 1; };
+    var v = Number(as) - Number(bs);
+    return { v: v, t: v.toFixed(Math.max(dec(as), dec(bs))) };
+  }
   var TAU = 2 * Math.PI;
 
   function isPend(sys){ return sys.type === 'pendulum'; }
@@ -116,7 +126,7 @@
           choice('amp', 'If the cart were pulled twice as far before release, the period would', ['stay the same', 'double', 'halve', 'grow by √2'], 0,
             ['Right. In SHM the period does not depend on the amplitude: twice as far, but the force is twice as big, so it moves twice as fast.', 'The restoring force also doubles, so the cart covers the longer path faster. T = 2π√(m/k) has no A in it.', 'T = 2π√(m/k) has no amplitude in it.', 'T = 2π√(m/k) has no amplitude in it.'], '2.D', true)
         ],
-        solution: ['T = 2π√(m/k) = 2π√(' + f(m, 2) + ' / ' + f(k, 2) + ') = ' + f(T, 3) + ' s.', 'f = 1/T = ' + f(1 / T, 3) + ' Hz.', 'The amplitude (' + f(A, 2) + ' m) does not enter: the period of SHM is independent of amplitude.'] };
+        solution: ['T = 2π√(m/k) = 2π√(' + f(m, 2) + ' / ' + f(k, 2) + ') = ' + f(T, 3) + ' s.', 'f = 1/T = 1/' + f(T, 3) + ' = ' + inv3(T) + ' Hz.', 'The amplitude (' + f(A, 2) + ' m) does not enter: the period of SHM is independent of amplitude.'] };
     }
     var P = r.pick(ctx.planets ? PLANETS.filter(function(p){ return ctx.planets.indexOf(p.name) > -1; }) : PLANETS);
     var gg = P.name === 'Earth' ? g : P.g;
@@ -135,7 +145,7 @@
         choice('mass', 'A bob with twice the mass on the same string would have a period that is', ['the same', 'twice as long', '√2 times as long', 'half as long'], 0,
           ['Right. Gravity\'s pull and the bob\'s inertia both grow with m, so m cancels: T = 2π√(ℓ/g).', 'Mass cancels for a pendulum (it is the spring\'s period that grows with m).', 'That is how a spring responds to mass. For a pendulum, m cancels.', 'Mass cancels for a pendulum.'], '2.D', true)
       ],
-      solution: ['T = 2π√(ℓ/g) = 2π√(' + f(L, 2) + ' / ' + gg + ') = ' + f(T2, 3) + ' s (small angle, so the pendulum is close to SHM).', 'f = 1/T = ' + f(1 / T2, 3) + ' Hz.', 'The mass cancels: twice the mass, twice the gravitational force, twice the inertia.'] };
+      solution: ['T = 2π√(ℓ/g) = 2π√(' + f(L, 2) + ' / ' + gg + ') = ' + f(T2, 3) + ' s (small angle, so the pendulum is close to SHM).', 'f = 1/T = 1/' + f(T2, 3) + ' = ' + inv3(T2) + ' Hz.', 'The mass cancels: twice the mass, twice the gravitational force, twice the inertia.'] };
   }
 
   /* change: functional dependence. */
@@ -145,10 +155,12 @@
   function genChange(r, ctx){
     var which = r.pick(['m', 'k', 'L', 'g', 'A', 'mp']), k = r.pick(FACTORS);
     var sys = which === 'L' || which === 'g' || which === 'mp' ? 'pendulum' : 'spring';
-    var thing = { m: 'the mass on the spring', k: 'the spring constant', L: 'the pendulum\'s length', g: 'the gravitational field (another planet)', A: 'the spring\'s amplitude', mp: 'the pendulum bob\'s mass' }[which];
+    var thing = { m: 'the mass on the spring', k: 'the spring constant', L: 'the pendulum\'s length', g: 'the gravitational field strength g', A: 'the amplitude of the oscillation', mp: 'the pendulum bob\'s mass' }[which];
     var ratio = which === 'm' || which === 'L' ? Math.sqrt(k) : which === 'k' || which === 'g' ? 1 / Math.sqrt(k) : 1;
-    var T0 = r.pick([0.30, 0.35, 0.40, 0.45, 0.75, 1.3, 2.8, 0.50, 0.60, 0.70, 0.80, 0.90, 1.0, 1.1, 1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.5, 3.0]);
-    var text = '<p>A ' + (sys === 'spring' ? 'mass on a spring' : 'simple pendulum (small swings)') + ' has a period of ' + f(T0, 2) + ' s. Then ' + thing + ' is made ' + ftxt(k) + ' as ' + (k < 1 ? 'large as before' : 'large') + ', and nothing else changes.</p>';
+    // A pendulum's period is at least 0.60 s (a string of 9 cm or more on Earth), so no 2 cm strings (review 2026-12-22).
+    var T0 = r.pick([0.30, 0.35, 0.40, 0.45, 0.75, 1.3, 2.8, 0.50, 0.60, 0.70, 0.80, 0.90, 1.0, 1.1, 1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.5, 3.0].filter(function(t){ return sys === 'spring' || t >= 0.6; }));
+    var asLarge = ftxt(k) + ' as ' + (k < 1 ? 'large as before' : 'large');
+    var text = '<p>A ' + (sys === 'spring' ? 'mass on a spring' : 'simple pendulum (small swings)') + ' has a period of ' + f(T0, 2) + ' s. Then ' + (which === 'g' ? 'the pendulum is taken to another planet, where the gravitational field strength g is ' + asLarge : thing + ' is made ' + asLarge) + ', and nothing else changes.</p>';
     // Options: ×√k, ×1/√k, ×k, ×1 (written as fractions for k = 1/4).
     var sk = Math.sqrt(k), inv = Math.round(1 / sk), opts = k < 1 ? ['×1/' + inv, '×' + inv, '×1/' + Math.round(1 / k), '×1 (no change)'] : ['×' + sk, '×1/' + sk, '×' + k, '×1 (no change)'];
     var right = ratio === 1 ? 3 : Math.abs(ratio - sk) < 1e-9 ? 0 : 1;
@@ -160,16 +172,18 @@
       ratio === 1 ? 'Right. ' + rule + ' has no ' + (which === 'A' ? 'amplitude' : 'mass') + ' in it.' : 'It does change: ' + thing + ' is in ' + rule + '.'
     ];
     var T1 = T0 * ratio;
+    // The factor as printed: 2, 3, 0.50, 0.25 exactly, and 1/3 as a fraction (0.33 × 0.60 would not give 0.200).
+    var rtxt = Math.abs(ratio * 3 - 1) < 1e-9 ? '1/3' : fg(M.sig(ratio, 6));
     return { type: 'change', text: text, values: { which: which, k: k, T0: T0, sys: sys }, fig: { kind: sys === 'spring' ? 'spring' : 'pendulum', A: 0.05, ang: 6 },
       steps: [
         choice('factor', 'By what factor does the period change?', opts, right, why, '2.D', true),
         num('T', 'The new period', T1, 's', { practice: '2.D', mistakes: ratio === 1 ? [{ value: T0 * k, why: 'The period does not depend on ' + thing + '.' }, { value: T0 * Math.sqrt(k), why: 'The period does not depend on ' + thing + '.' }] : [
-          { value: T0 * k, why: 'The period changes with the square root: × ' + f(ratio, 2) + ', not × ' + ftxt(k) + '.' },
+          { value: T0 * k, why: 'The period changes with the square root: × ' + rtxt + ', not × ' + ktxt(k) + '.' },
           { value: T0 / ratio, why: 'The other way round: ' + rule + '.' }] }),
         num('f', 'The new frequency', 1 / T1, 'Hz', { practice: '2.B', mistakes: [{ value: T1, why: 'That is the period. f = 1/T.' }] })
       ],
-      solution: [rule + '. ' + (ratio === 1 ? 'There is no ' + (which === 'A' ? 'amplitude' : 'bob mass') + ' in it, so the period is unchanged.' : 'Making ' + thing + ' ' + ftxt(k) + ' as large multiplies T by ' + (which === 'm' || which === 'L' ? '√' : '1/√') + '(' + ktxt(k) + ') = ' + f(ratio, 2) + '.'),
-        'New period ' + f(T0, 2) + ' × ' + f(ratio, 2) + ' = ' + f(T1, 3) + ' s; frequency 1/T = ' + f(1 / T1, 3) + ' Hz.'] };
+      solution: [rule + '. ' + (ratio === 1 ? 'There is no ' + (which === 'A' ? 'amplitude' : 'bob mass') + ' in it, so the period is unchanged.' : 'Making ' + thing + ' ' + ftxt(k) + ' as large multiplies T by ' + (which === 'm' || which === 'L' ? '√' : '1/√') + '(' + ktxt(k) + ') = ' + rtxt + '.'),
+        'New period ' + f(T0, 2) + ' × ' + rtxt + ' = ' + f(T1, 3) + ' s; frequency 1/T = 1/' + f(T1, 3) + ' = ' + inv3(T1) + ' Hz.'] };
   }
 
   /* points: where speed and acceleration are largest, with values. */
@@ -196,7 +210,7 @@
   function genEnergy(r, ctx){
     var m = r.pick([0.20, 0.50, 0.80, 1.0, 1.5]), k = r.pick([20, 40, 50, 80, 120, 200]), A = r.pick([0.050, 0.080, 0.10, 0.15, 0.20]);
     var frac = r.pick([0.25, 0.4, 0.5, 0.6, 0.75]), x = M.sig(A * frac, 2);
-    var E = 0.5 * k * A * A, U = 0.5 * k * x * x, K = E - U, v = Math.sqrt(2 * K / m);
+    var E = 0.5 * k * A * A, U = 0.5 * k * x * x, K = E - U, v = Math.sqrt(2 * K / m), Kp = sub3(E, U);
     var text = '<p>A ' + f(m, 2) + ' kg glider on an air track is attached to a spring (k = ' + f(k, 2) + ' N/m). It oscillates with an amplitude of ' + f(A, 2) + ' m. Consider the moment it passes x = ' + f(x, 2) + ' m from equilibrium.</p>';
     return { type: 'energy', text: text, values: { m: m, k: k, A: A, x: x }, fig: { kind: 'spring', A: A, x: x },
       steps: [
@@ -212,7 +226,7 @@
           { value: Math.sqrt(K / m), why: 'K = ½ m v², so v = √(2K/m).' },
           { value: A * Math.sqrt(k / m), why: 'That is the greatest speed, at x = 0. Here part of the energy is still in the spring.' }] })
       ],
-      solution: ['E = ½ k A² = ½ × ' + f(k, 2) + ' × ' + f(A, 2) + '² = ' + f(E, 3) + ' J; it stays the same all through the motion.', 'U = ½ k x² = ' + f(U, 3) + ' J at x = ' + f(x, 2) + ' m.', 'K = E − U = ' + f(K, 3) + ' J, so v = √(2K/m) = ' + f(v, 3) + ' m/s.'] };
+      solution: ['E = ½ k A² = ½ × ' + f(k, 2) + ' × ' + f(A, 2) + '² = ' + f(E, 3) + ' J; it stays the same all through the motion.', 'U = ½ k x² = ' + f(U, 3) + ' J at x = ' + f(x, 2) + ' m.', 'K = E − U = ' + f(E, 3) + ' − ' + f(U, 3) + ' = ' + Kp.t + ' J, so v = √(2K/m) = √(2 × ' + Kp.t + ' / ' + f(m, 2) + ') = ' + f(Math.sqrt(2 * Kp.v / m), 3) + ' m/s.'] };
   }
 
   /* graph: read an x-t graph. */
@@ -224,7 +238,7 @@
     // A moment to ask about: a quarter, half or three quarters of a period.
     var q = r.pick([1, 2, 3]), tq = q * T / 4, xq = A * Math.cos(TAU * tq / T + phase);
     var where = Math.abs(xq) < A * 0.01 ? 0 : xq > 0 ? 1 : 2;
-    var text = '<p>The graph shows the position of a ' + f(m, 2) + ' kg object on a spring as a function of time (positive is to the right).</p>';
+    var text = '<p>The graph shows the position of a ' + fg(m) + ' kg object on a spring as a function of time (positive is to the right).</p>';
     var opts = ['At equilibrium, moving at its greatest speed', 'At the right end, momentarily at rest', 'At the left end, momentarily at rest'];
     return { type: 'graph', text: text, values: { A: A, T: T, start: start, m: m, q: q }, fig: { kind: 'xt', A: A, T: T, phase: phase, mark: tq },
       steps: [
@@ -233,7 +247,7 @@
         num('k', 'The spring constant', k, 'N/m', { practice: '2.A', rel: 0.025, hint: 'T = 2π√(m/k), solved for k.', mistakes: [
           { value: m * TAU / T, why: 'Square it: k = 4π² m / T².' },
           { value: m * T * T / (4 * Math.PI * Math.PI), why: 'Upside down: k = 4π² m / T².' }] }),
-        choice('at', 'At t = ' + f(tq, 3) + ' s (the marked time), where is the object?', opts, where,
+        choice('at', 'At t = ' + fg(tq) + ' s (the marked time), where is the object?', opts, where,
           [where === 0 ? 'Right. The graph crosses x = 0 there, and its slope (the velocity) is steepest.' : 'At that time x is at a peak or trough, not at 0.',
            where === 1 ? 'Right. x is at its largest positive value, and the graph is flat there: v = 0.' : 'Read the value of x at the mark.',
            where === 2 ? 'Right. x is at its most negative value, and the graph is flat there: v = 0.' : 'Read the value of x at the mark.'], '1.C', true),
@@ -241,7 +255,7 @@
           { value: A / T, why: 'v_max = A ω = 2π A / T: include the 2π.' },
           { value: A * TAU / T * TAU / T, why: 'That is the greatest acceleration, A ω².' }] })
       ],
-      solution: ['Amplitude: the height of a peak above x = 0, ' + f(A, 2) + ' m. Period: one full repeat, ' + f(T, 2) + ' s.', 'k = 4π² m / T² = 4π² × ' + f(m, 2) + ' / ' + f(T, 2) + '² = ' + f(k, 3) + ' N/m.', 'At t = ' + f(tq, 3) + ' s the object is ' + ['at x = 0, where the slope of x-t (its velocity) is steepest', 'at x = +A, where the slope is zero', 'at x = −A, where the slope is zero'][where] + '.', 'v_max = 2π A / T = ' + f(vmax, 3) + ' m/s.'] };
+      solution: ['Amplitude: the height of a peak above x = 0, ' + fg(A) + ' m. Period: one full repeat, ' + fg(T) + ' s.', 'k = 4π² m / T² = 4π² × ' + fg(m) + ' / ' + fg(T) + '² = ' + f(k, 3) + ' N/m.', 'At t = ' + fg(tq) + ' s the object is ' + ['at x = 0, where the slope of x-t (its velocity) is steepest', 'at x = +A, where the slope is zero', 'at x = −A, where the slope is zero'][where] + '.', 'v_max = 2π A / T = 2π × ' + fg(A) + ' / ' + fg(T) + ' = ' + f(vmax, 3) + ' m/s.'] };
   }
 
   var GEN = { period: genPeriod, change: genChange, points: genPoints, energy: genEnergy, graph: genGraph };

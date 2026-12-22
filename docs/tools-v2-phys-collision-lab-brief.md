@@ -99,3 +99,30 @@ control: median frame 16.7 ms, p95 33.4 ms or less. `node --test scripts/test/ap
 check 0 failing; `build-apphys.mjs --check` clean; `check-site` and `check-weight` clean; `check-legibility` on the three
 pages: no findings; `check-tool-use` with a local copy of its list (the three pages added): one of each event per
 visit, frame v2, nothing under automation.
+
+## Review fixes (2026-12-22)
+
+Review: `docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md` (BLOCK; this tool had must fixes 2 and 4).
+
+- **Must fix 2, Momentum or energy?** A situation can carry its own explanation (a third field in CHOOSE). The carts
+  pushed apart by a spring name the spring's stored elastic energy; the cannon (now "at rest") the gunpowder's chemical
+  energy; the firework the explosive's chemical energy; the rocket stage the energy of the separation; the nucleus the
+  nuclear energy released. "muscles" stays only where a person pushes. Keys unchanged.
+- **Must fix 4, Explode takeaway.** From the model's `explodeTake(mA, mB)`: equal masses "leave at the same speed";
+  unequal ones "the lighter one moves faster".
+- **Pre-existing should fixes.** Impulse: a setup is drawn again until the cart's change in speed and its final speed
+  are 4 m/s or less (depth over 3000 seeds now 745 problems / 338 final answers). Is KE conserved?: the momenta before
+  and after print the same to 3 figures, an elastic collision prints the same K before and after, and "K went down by
+  K₀ − K₁ = ΔK" is the printed K before minus the printed K after (also in sticky and one final; one final's elastic
+  cases print the same K).
+- **Should fixes.** A "total" tag at the tip of each row's thin arrow (or "total 0" at the zero line), placed clear of
+  the ledger's arrows. Impulse: "k 200 N/m" over the groove's middle, "softer" and "stiffer" under its ends, clear of
+  the knob. The Collide takeaway says "became thermal energy (and sound)", the phrase Test yourself uses. Phone: the
+  Collide cue sits above the knob, off glider A.
+- **Tests** (`scripts/test/apphys-tool-collision-lab.test.mjs`): every CHOOSE situation and 4000 seeds of choose name
+  the right source and keep "muscles" to people; `explodeTake` for equal and unequal masses and the page using it;
+  over 4000 seeds the KE, sticky and one final worked lines hold as printed and impulse speeds stay at 4 m/s or less.
+
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 179 pass; `check-apphys-content` 0 failing;
+`build-apphys --check`, `check-site` and `check-weight` clean; `check-legibility` on the three pages clean; the
+sweeps at 390 and 1440, light and dark, 0 failures.

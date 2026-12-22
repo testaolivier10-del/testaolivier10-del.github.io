@@ -189,7 +189,8 @@ Tools v2 rebuild (`docs/tools-v2-phys-collision-lab-brief.md`, 2026-12-22). For 
   only says rubber gives back part of the push. Fine?
 - The Impulse graph plots the size of the bumper's force on the glider ("to the left" in its axis title); the impulse
   is printed as a size with "left", and the momentum goes +p to −p. Clear enough, or plot it below the axis?
-- The kinetic energy lost is said to go into "heat and sound" in the bumpers. Fine?
+- The kinetic energy lost is said to become "thermal energy (and sound)" in the bumpers, the phrase Test yourself uses
+  (reviewer 2026-12-22 asked for one phrase in both). Fine?
 
 ## oscillator-lab-v2: the rebuilt oscillator lab (open, review)
 

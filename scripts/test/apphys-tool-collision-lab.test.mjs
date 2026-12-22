@@ -136,3 +136,53 @@ test('collision-lab: momentum bar charts have many different answers', () => {
     assert.ok(ans.size >= 40, `${c.id}: only ${ans.size} different bar charts`);
   }
 });
+
+/* Review fixes (2026-12-22, docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md). */
+const PERSON = /skater|astronaut|skateboarder|person|goalie|child/i;
+const SOURCE = [[/spring released/i, /spring's stored elastic energy/], [/cannon/i, /gunpowder's chemical energy/], [/firework/i, /chemical energy of the explosive/],
+  [/rocket stage/i, /energy of the separation/], [/nucleus/i, /nuclear energy/]];
+test('collision-lab: Momentum or energy? names the energy source of each situation (must fix 2)', () => {
+  for (const c of C.CHOOSE) {
+    if (/muscles/.test(c.w)) assert.ok(PERSON.test(c.t), `muscles named for: ${c.t}`);
+    for (const [sit, src] of SOURCE) if (sit.test(c.t)) assert.ok(src.test(c.w), `${c.t} → ${c.w}`);
+  }
+  const seen = new Set();
+  for (let s = 1; s <= 4000; s++) {
+    const p = C.generate(M.rng(s), ctx, 'choose');
+    for (const st of p.steps.filter(x => /^q\d/.test(x.key))) {
+      seen.add(st.label);
+      st.why.forEach(w => { if (/muscles/.test(w)) assert.ok(PERSON.test(st.label), `seed ${s}: muscles named for: ${st.label}`); });
+      for (const [sit, src] of SOURCE) if (sit.test(st.label)) assert.ok(st.why.every(w => src.test(w)), `seed ${s}: ${st.label}`);
+    }
+  }
+  assert.equal(seen.size, C.CHOOSE.length, 'every situation is drawn');
+});
+test('collision-lab: Explode takeaway: equal masses leave at the same speed (must fix 4)', () => {
+  for (const m of [0.25, 0.5, 1, 1.5]) { const t = C.explodeTake(m, m); assert.ok(/same speed/.test(t) && !/lighter/.test(t), t); }
+  assert.ok(/lighter one moves faster/.test(C.explodeTake(0.5, 1)));
+  assert.ok(/lighter one moves faster/.test(C.explodeTake(1, 0.5)));
+  const src = readFileSync(new URL('../../physics/assets/tools/collision-lab.js', import.meta.url), 'utf8');
+  assert.ok(/C\.explodeTake\(st\.explode\.mA, st\.explode\.mB\)/.test(src) && !/the lighter one moves faster/.test(src), 'the page uses the model\'s takeaway');
+});
+test('collision-lab: printed momenta and energies agree as written; impulse speeds stay those of a lab cart', () => {
+  const dec = t => (t.split('.')[1] || '').length, n = t => Number(t.replace('−', '-'));
+  const diffOK = (a, b, d) => (n(a) - n(b)).toFixed(Math.max(dec(a), dec(b))) === d.replace('−', '-');
+  for (let s = 1; s <= 4000; s++) {
+    let p = C.generate(M.rng(s), ctx, 'ke'), sol = p.solution.join(' ');
+    const mo = sol.match(/Momentum: ([−\d.]+) kg·m\/s before, ([−\d.]+) kg·m\/s after: conserved/);
+    assert.ok(mo && mo[1] === mo[2], `seed ${s}: ${mo && mo[0]}`);
+    const K = sol.match(/K before = .* = ([\d.]+) J \(.*K after = ([\d.]+) J\. (They agree|K went down by ([\d.]+) − ([\d.]+) = ([\d.]+) J)/);
+    assert.ok(K, `seed ${s}: ${sol}`);
+    if (K[3] === 'They agree') assert.equal(K[1], K[2], `seed ${s}: elastic but ${K[1]} and ${K[2]}`);
+    else { assert.equal(K[4], K[1]); assert.equal(K[5], K[2]); assert.ok(diffOK(K[4], K[5], K[6]), `seed ${s}: ${K[0]}`); }
+    p = C.generate(M.rng(s), ctx, 'sticky'); sol = p.solution.join(' ');
+    const S = sol.match(/K before = ([\d.]+) J; K after = .* = ([\d.]+) J\. ([\d.]+) − ([\d.]+) = ([\d.]+) J became/);
+    if (!/× 10/.test(sol)) assert.ok(S && S[1] === S[3] && S[2] === S[4] && diffOK(S[3], S[4], S[5]), `seed ${s}: ${sol}`);
+    p = C.generate(M.rng(s), ctx, 'onefinal'); sol = p.solution.join(' ');
+    const O = sol.match(/K before ([\d.]+) J, K after ([\d.]+) J: (the same|less)/);
+    assert.ok(O, `seed ${s}: ${sol}`); if (O[3] === 'the same') assert.equal(O[1], O[2], `seed ${s}: ${O[0]}`);
+    p = C.generate(M.rng(s), ctx, 'impulse');
+    const v = p.values, J = v.shape === 'tri' ? 0.5 * v.Fm * v.dt : v.shape === 'rect' ? v.Fm * v.dt : v.Fm * v.dt * 0.75;
+    assert.ok(J / v.m <= 4 + 1e-9 && Math.abs(v.v0 + v.dir * J / v.m) <= 4 + 1e-9, `seed ${s}: Δv ${J / v.m}, v_f ${v.v0 + v.dir * J / v.m}`);
+  }
+});

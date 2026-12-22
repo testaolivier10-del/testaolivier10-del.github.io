@@ -296,6 +296,11 @@ Owner to confirm (needs-author `tools-premium`).
     at least); one new step id `fluids-tank:flow:range`. Briefs: `docs/tools-v2-phys-fluids-tank-brief.md`,
     `docs/tools-v2-phys-collision-lab-brief.md`, `docs/tools-v2-phys-oscillator-lab-brief.md`; open points:
     `docs/apphys-needs-author.md` "fluids-tank-v2", "collision-lab-v2", "oscillator-lab-v2".
+    Review the same day (`docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md`, BLOCK) and fixes: worked lines hold as
+    printed (oscillator graph T = 1.25 s; collision momenta and K drops), each Momentum or energy? situation names its
+    own energy source, block or cube words in Buoyant force, the Explode takeaway for equal masses, the fluids moving
+    cause line from the motion (not the force), impulse speeds of a lab cart, and the should fixes; a K/U meter on the
+    Track spring. Each brief's "Review fixes (2026-12-22)" section has the list.
 
 ## 8. Open items for the owner
 

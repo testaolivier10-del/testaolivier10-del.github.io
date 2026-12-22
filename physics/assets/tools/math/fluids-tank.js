@@ -106,7 +106,21 @@
       s.v = 0; s.still = true;
       return s;
     }
-    return { state: s, step: step, end: end, height: hgt };
+    return { state: s, step: step, end: end, height: hgt, acc: function(){ return acc(s.y, s.v); } };
+  }
+
+  /* The cause line while a let-go object moves (review 2026-12-22, must fix 5). The forces set the acceleration, not
+     the direction of motion, so the line says which way the object moves (v, + down) and whether it speeds up or slows
+     down (a·v), from the simulation itself; the comparison of weight and buoyant force is printed beside it. When the
+     object slows while the weight-buoyancy difference points along its motion, it is the water's drag that slows it.
+     "sinks" and "floats" are kept for where it ends (settle). Returns { cmp, cmpRole, res }. */
+  function motionWords(Fg, Fb, v, a){
+    var cmp = Fb <= 1e-9 ? 'in the air: only its weight' : Fb > Fg ? 'buoyant force more than weight' : Fb < Fg ? 'weight more than buoyant force' : 'buoyant force equals weight';
+    var role = Fb > Fg ? 'fb' : 'fg';
+    if(Math.abs(v) < 0.005) return { cmp: cmp, cmpRole: role, res: 'at rest for an instant, about to move ' + (a > 0 ? 'down' : 'up') };
+    var dir = v > 0 ? 'down' : 'up', speeding = a * v > 0;
+    var along = v > 0 ? Fg > Fb : Fb > Fg;
+    return { cmp: cmp, cmpRole: role, res: 'moving ' + dir + ', ' + (speeding ? 'speeding up' : along ? 'the water\'s drag slows it' : 'slowing down') };
   }
 
   /* A spring scale lowers o until its bottom is hookDepth below the surface
@@ -183,14 +197,14 @@
       var fl = fluidOf(r, ctx), mat = r.pick(MATS.filter(function(x){ return x.rho > 1100; })), cube = r() < 0.4;
       var side = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15]), a = r.pick([4, 5, 6, 8, 10, 12, 15]), b = r.pick([3, 4, 5, 6, 8, 10]), c = r.pick([2, 3, 4, 5]);
       var V = cube ? Math.pow(side / 100, 3) : a * b * c * 1e-6, Fb = fl.rho * V * G, Fg = mat.rho * V * G, cm3 = cube ? side * side * side : a * b * c;
-      var what = cube ? aN(side, true) + ' ' + side + ' cm cube of ' + mat.name : 'A solid block of ' + mat.name + ', ' + a + ' cm × ' + b + ' cm × ' + c + ' cm,';
+      var what = cube ? aN(side, true) + ' ' + side + ' cm cube of ' + mat.name : 'A solid block of ' + mat.name + ', ' + a + ' cm × ' + b + ' cm × ' + c + ' cm';
       return {
         values: { V: V, rhoF: fl.rho, rhoO: mat.rho, Fb: Fb },
         text: '<p>' + what + ' (ρ = ' + mat.rho + ' kg/m³) rests fully under ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³). ' + gTxt + '</p><p>What is the buoyant force on the ' + (cube ? 'cube' : 'block') + '?</p>',
         steps: [
           num('V', 'Volume of fluid the ' + (cube ? 'cube' : 'block') + ' displaces', V, 'm³', { hint: cube ? 'Fully submerged: V_displaced = V_cube = side³, in meters.' : 'Fully submerged: V_displaced = V_block = length × width × height, in meters.', mistakes: [{ value: cm3, why: cube ? 'That is cm³. Convert the side to meters first: ' + side + ' cm = ' + (side / 100) + ' m.' : 'That is cm³. Convert each side to meters first (1 cm = 0.01 m), or divide the cm³ by 10⁶.' }] }),
-          num('Fb', 'Buoyant force on the cube', Fb, 'N', { hint: 'F_b = ρ_fluid · V_displaced · g.', mistakes: [
-            { value: Fg, why: 'You used the cube\'s density. The buoyant force is the weight of the displaced FLUID: use ρ of the ' + fl.name.toLowerCase() + '.' },
+          num('Fb', 'Buoyant force on the ' + (cube ? 'cube' : 'block'), Fb, 'N', { hint: 'F_b = ρ_fluid · V_displaced · g.', mistakes: [
+            { value: Fg, why: 'You used the ' + (cube ? 'cube' : 'block') + '\'s density. The buoyant force is the weight of the displaced FLUID: use ρ of the ' + fl.name.toLowerCase() + '.' },
             { value: fl.rho * V, why: 'That is the mass of the displaced fluid (kg). Multiply by g to get its weight, which is the buoyant force.' },
             { value: Fg - Fb, why: 'That is the weight minus the buoyant force (what a spring scale would read). The buoyant force alone is ρ_fluid·V·g.' }] }),
           choice('cmp', 'Compared with the ' + (cube ? 'cube' : 'block') + '\'s weight, the buoyant force is', ['smaller', 'equal', 'larger'], 0,
@@ -297,7 +311,7 @@
       var H = M.round(0.60 + 0.15 * r.int(0, 16), 2), yh = M.round(0.05 * r.int(1, Math.floor((H - 0.15) / 0.05 + 1e-9)), 2), res = hole(H, yh);
       return {
         values: { H: H, yHole: yh, h: res.h, v: res.v, range: res.range },
-        text: '<p>A wide open tank holds water to a height of ' + f3(H) + ' m. A small hole is ' + f3(yh) + ' m above the floor. The water level drops so slowly that it barely moves. ' + gTxt + '</p><p>How fast does the water leave the hole?</p>',
+        text: '<p>A wide open tank holds water to a height of ' + f3(H) + ' m. A small hole is ' + f3(yh) + ' m above the floor. The water level drops so slowly that it barely moves. ' + gTxt + '</p><p>How fast does the water leave the hole, and where does the jet land?</p>',
         steps: [
           num('h', 'Depth of the hole below the surface', res.h, 'm', { mistakes: [{ value: yh, why: 'That is the height of the hole above the floor. The water falls from the SURFACE: h = ' + f3(H) + ' − ' + f3(yh) + '.' }] }),
           num('v', 'Speed of the water leaving the hole', res.v, 'm/s', { hint: 'Energy per unit volume: ρgh = ½ρv², so v = √(2gh).', mistakes: [{ value: Math.sqrt(G * res.h), why: 'Missing the 2: ½ρv² = ρgh gives v² = 2gh.' }, { value: Math.sqrt(2 * G * yh), why: 'Use the depth below the surface, not the height above the floor.' }] }),
@@ -331,7 +345,7 @@
 
   M.register('fluidsTank', {
     FLUIDS: FLUIDS, OBJECTS: OBJECTS, HOVER: HOVER, TYPES: TYPES, MATS: MATS,
-    volume: volume, mass: mass, height: height, submerged: submerged, depthFor: depthFor, settle: settle, forces: forces, sim: sim,
+    volume: volume, mass: mass, height: height, submerged: submerged, depthFor: depthFor, settle: settle, forces: forces, sim: sim, motionWords: motionWords,
     scale: scale, pressure: pressure, pipe: pipe, hole: hole, generate: generate, subs: subs
   });
 })();

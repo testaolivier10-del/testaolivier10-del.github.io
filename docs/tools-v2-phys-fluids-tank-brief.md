@@ -102,3 +102,30 @@ control: median frame 16.7 ms, p95 33.4 ms or less. `node --test scripts/test/ap
 check 0 failing; `build-apphys.mjs --check` clean; `check-site` and `check-weight` clean; `check-legibility` on the three
 pages: no findings; `check-tool-use` with a local copy of its list (the three pages added): one of each event per
 visit, frame v2, nothing under automation.
+
+## Review fixes (2026-12-22)
+
+Review: `docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md` (BLOCK; this tool had must fixes 3 and 5).
+
+- **Must fix 3, Buoyant force.** The step label and the mistake's why say "block" for a block and "cube" for a cube;
+  the stray comma before "(ρ = …)" is gone.
+- **Must fix 5, the moving cause line.** The forces set the acceleration, not the direction of motion. The model's
+  `motionWords(Fg, Fb, v, a)` gives the comparison ("weight more than buoyant force", "buoyant force more than
+  weight", or "in the air: only its weight") and what the object does, from the simulation's own v and a: "moving down,
+  speeding up", "moving up, slowing down", "moving down, the water's drag slows it" (when the weight-buoyancy difference
+  points along the motion), "at rest for an instant, about to move up". "sinks" and "floats" are kept for where it ends.
+  The sim now exposes `acc()`.
+- **Should fixes.** The picture names the liquid ("oil rose 0.3 cm", "salt water level"); the purpose is "Lower it
+  into the liquid: when does it float?"; the tour says "the deeper the object". The hook stops 1.2 cm above the liquid
+  as it stands with the object all under, so the spring scale is always in air; the string is long enough that the
+  object is still all under there, and the F_g arrow no longer reaches the bench. The hook knob's screen reader text
+  gives the object's height above the liquid while it is in the air. Hole in a tank asks "and where does the jet
+  land?". The pressure ruler has a tick every 0.1 m and "0.5 m", "1.0 m", "1.5 m" left of the wall.
+- **Tests** (`scripts/test/apphys-tool-fluids-tank.test.mjs`): 5000 seeds of Buoyant force (block or cube words, no
+  stray comma), Hole in a tank's stem; every frame of five let-go runs (wood above water and salt water, ice in oil,
+  aluminum, the ball) checks the moving words against v and a·v, covering the cases the old line got wrong, and the
+  page uses `motionWords`.
+
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 179 pass; `check-apphys-content` 0 failing;
+`build-apphys --check`, `check-site` and `check-weight` clean; `check-legibility` on the three pages clean; the
+sweeps at 390 and 1440, light and dark, 0 failures.

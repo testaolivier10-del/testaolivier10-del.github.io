@@ -283,7 +283,13 @@
     }
     function ledLabels(av){
       var d = drawn.led, g = G; if(!d) return [];
-      var L = d.L, out = [];
+      var L = d.L, out = [], tags = [];
+      // the thin arrow is named on the picture: a small "total" tag at its tip, clear of every ledger arrow (review 2026-12-22)
+      var bar = function(x0, len, y, hh){ return { x: Math.min(x0, x0 + len) - 2, y: y - hh, w: Math.abs(len) + 4, h: 2 * hh }; }, arrs = (av || []).slice();
+      [[d.y1, L.pA, L.pB, L.tot], [d.y2, L.pA2, L.pB2, L.tot2]].forEach(function(row){ var y = row[0] - 6;
+        arrs.push(bar(d.zx, row[1] * d.ps, y - 4, 5), bar(d.zx + row[1] * d.ps, row[2] * d.ps, y + 3, 5), bar(d.zx, row[3] * d.ps, y + 12, 4)); });
+      [[d.y1, L.tot], [d.y2, L.tot2]].forEach(function(row){ var y = row[0] - 6 + 12, tip = d.zx + row[1] * d.ps, zero = Math.abs(row[1] * d.ps) < 2;
+        tags.push({ s: zero ? 'total 0' : 'total', x: zero ? d.zx + 6 : tip + (row[1] > 0 ? 8 : -8), y: y + 5, anchor: zero || row[1] > 0 ? 'start' : 'end', cls: 'is-ptot is-tag', avoid: arrs }); });
       [[d.y1, L.pA, L.pB, L.tot, 'before', L.Kb], [d.y2, L.pA2, L.pB2, L.tot2, 'after', L.Ka]].forEach(function(row, i){
         if(g.ph){
           out.push({ s: row[4], x: g.x0 + 8, y: row[0] - 17, cls: 'is-row', fixed: true });
@@ -295,7 +301,7 @@
         out.push({ s: 'p ' + sgn3(row[3]) + ' kg·m/s', x: g.x0 + 8, y: row[0] + 14, cls: 'is-ptot', fixed: true });
         out.push({ s: 'K ' + P3(row[5]) + ' J', x: W - g.x0 - 8, y: row[0] + 2, anchor: 'end', cls: 'is-k', fixed: true });
       });
-      return out;
+      return out.concat(tags);
     }
     function paintTrack(r){
       var g = G, t = st.f * r.T, q = r.at(t), c = st[st.tab], kind = st.tab === 'explode' ? 'spring' : BUMP.filter(function(b){ return b.v === st.collide.e; })[0].k;
@@ -374,8 +380,10 @@
         { s: 'peak ' + M.fixed(peak, 1) + ' N', x: d.Xt(dt / 2) + 12, y: d.Yf(peak) + 18, cls: 'is-peak', avoid: av },
         { s: 'v ' + S2(q.v1) + ' m/s', x: X(q.x1) + (q.v1 >= 0 ? -6 : 6), y: g.ay - 12, anchor: q.v1 >= 0 ? 'end' : 'start', cls: 'is-va', avoid: av },
         { s: S2(r.m1) + ' kg', x: X(q.x1), y: g.ty + (g.ph ? 30 : 38), anchor: 'middle', cls: 'is-m', avoid: av },
-        { s: 'softer', x: kt[0] - 14, y: kt[2] + 4, anchor: 'end', cls: 'is-kk', avoid: av },
-        { s: 'stiffer: ' + st.impulse.k + ' N/m', x: kt[1] + 16, y: kt[2] - 16, anchor: 'end', cls: 'is-kk', avoid: av }
+        // the end words stay at the ends of the groove (below it, clear of the knob) and the value is its own label
+        { s: 'softer', x: kt[0] - 6, y: kt[2] + 35, anchor: 'start', cls: 'is-kk', fixed: true },
+        { s: 'stiffer', x: kt[1] + 6, y: kt[2] + 35, anchor: 'end', cls: 'is-kk', fixed: true },
+        { s: 'k ' + st.impulse.k + ' N/m', x: (kt[0] + kt[1]) / 2, y: kt[2] - 16, anchor: 'middle', cls: 'is-kk', avoid: av }
       ]);
       title.textContent = 'Glider A, ' + S2(r.m1) + ' kilograms at ' + S2(r.v1i) + ' meters per second, bounces off a spring bumper of stiffness ' + st.impulse.k + ' newtons per meter. Contact lasts ' + M.fixed(dt, 3) + ' seconds with a peak force of ' + M.fixed(peak, 1) + ' newtons; the area under the force against time graph is ' + P3(J) + ' newton seconds, the change in momentum.';
     }
@@ -479,8 +487,8 @@
     function watchEnded(){
       watchB.textContent = 'Watch it'; watchB.disabled = false;
       var L = ledger(), tk;
-      if(st.tab === 'collide') tk = !L.hits ? 'They never meet: B moves away as fast as A or faster.' : st.collide.e === 1 ? 'Momentum is kept, and with spring bumpers kinetic energy is kept too.' : 'Momentum is kept; ' + P3(L.lost) + ' J of kinetic energy went into the ' + (st.collide.e === 0 ? 'Velcro' : 'rubber') + ' as heat and sound.';
-      else if(st.tab === 'explode') tk = 'The total stays zero: the gliders get equal and opposite momenta; the lighter one moves faster.';
+      if(st.tab === 'collide') tk = !L.hits ? 'They never meet: B moves away as fast as A or faster.' : st.collide.e === 1 ? 'Momentum is kept, and with spring bumpers kinetic energy is kept too.' : 'Momentum is kept; ' + P3(L.lost) + ' J of kinetic energy became thermal energy (and sound) in the ' + (st.collide.e === 0 ? 'Velcro' : 'rubber') + '.';
+      else if(st.tab === 'explode') tk = C.explodeTake(st.explode.mA, st.explode.mB);
       else tk = 'A stiffer bumper: a shorter, harder push, but the same area, so the same change in momentum.';
       if(kit) cause.take(tk); say(tk);
     }
@@ -532,7 +540,7 @@
     function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
     var tourDid = function(id){ if(tour) tour.did(id); };
     if(kit){
-      var SIDE = { collide: ['above', 'below'], explode: ['above', 'above'], impulse: ['below', 'below'] }, cueAt = function(k, side){ return function(){
+      var SIDE = { collide: ['above', 'above'], explode: ['above', 'above'], impulse: ['below', 'below'] }, cueAt = function(k, side){ return function(){
           var h2 = H_[k === 'collide' ? 'vA' : k === 'explode' ? 'x' : 'k']; if(!h2 || !G || h2.el.hidden) return [0, 0];
           var r = h2.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
           if(side === 'below') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 4];

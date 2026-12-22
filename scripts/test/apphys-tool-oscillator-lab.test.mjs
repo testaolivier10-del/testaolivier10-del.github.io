@@ -97,3 +97,56 @@ test('oscillator-lab: every kind has a deep pool of problems and of final answer
   }
 });
 
+
+/* Review fixes (2026-12-22, docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md, must fix 1). Every worked line
+   computed from the printed values gives the printed result: over 5000 seeds of Read an x-t graph (T = 1.25 s printed
+   as 1.25, not 1.3) and of What changes the period. And pendulums of the drill are at least 0.60 s. */
+const num_ = t => Number(String(t).replace('−', '-'));
+const graphCtx = data.contexts.find(c => c.types.includes('graph')), changeCtx = data.contexts.find(c => c.types.includes('change'));
+test('oscillator-lab: Read an x-t graph prints the period and every given value as used (must fix 1)', () => {
+  let n125 = 0;
+  for (let s = 1; s <= 5000; s++) {
+    const p = model.generate(M.rng(s), graphCtx, 'graph'), v = p.values, sol = p.solution.join(' ');
+    const T = sol.match(/one full repeat, ([\d.]+) s/), K = sol.match(/k = 4π² m \/ T² = 4π² × ([\d.]+) \/ ([\d.]+)² = ([\d.]+) N\/m/);
+    const V = sol.match(/v_max = 2π A \/ T = 2π × ([\d.]+) \/ ([\d.]+) = ([\d.]+) m\/s/), A = sol.match(/above x = 0, ([\d.]+) m/);
+    assert.ok(T && K && V && A, `seed ${s}: a worked line is missing`);
+    assert.equal(num_(T[1]), v.T, `seed ${s}: period printed ${T[1]} for ${v.T}`);
+    assert.equal(num_(A[1]), v.A, `seed ${s}: amplitude printed ${A[1]} for ${v.A}`);
+    assert.equal(num_(K[2]), v.T); assert.equal(num_(K[1]), v.m);
+    assert.equal(M.fmt(4 * Math.PI ** 2 * num_(K[1]) / num_(K[2]) ** 2, 3), K[3], `seed ${s}: k line does not hold as written`);
+    assert.equal(M.fmt(TAU * num_(V[1]) / num_(V[2]), 3), V[3], `seed ${s}: v_max line does not hold as written`);
+    const at = p.steps.find(x => x.key === 'at').label.match(/At t = ([\d.]+) s/);
+    assert.ok(Math.abs(num_(at[1]) - v.q * v.T / 4) < 1e-12, `seed ${s}: the marked time ${at[1]} is not ${v.q * v.T / 4}`);
+    if (v.T === 1.25) n125++;
+  }
+  assert.ok(n125 > 100, 'T = 1.25 s is drawn');
+});
+test('oscillator-lab: What changes the period holds as written; pendulums at least 0.60 s; plain wording', () => {
+  for (let s = 1; s <= 5000; s++) {
+    const p = model.generate(M.rng(s), changeCtx, 'change'), v = p.values, sol = p.solution.join(' ');
+    const L = sol.match(/New period ([\d.]+) × (1\/3|[\d.]+) = ([\d.]+) s; frequency 1\/T = 1\/([\d.]+) = ([\d.]+) Hz/);
+    assert.ok(L, `seed ${s}: no new period line: ${sol}`);
+    const r = L[2] === '1/3' ? 1 / 3 : num_(L[2]);
+    assert.equal(M.fmt(num_(L[1]) * r, 3), L[3], `seed ${s}: ${L[0]}`);
+    assert.equal(L[4], L[3]);
+    assert.equal(M.fmt(1 / num_(L[4]), 3), L[5], `seed ${s}: frequency from the printed period`);
+    if (v.sys === 'pendulum') assert.ok(v.T0 >= 0.6, `seed ${s}: pendulum T0 ${v.T0} s`);
+    assert.ok(!/spring's amplitude|gravitational field \(another planet\)/.test(p.text), `seed ${s}: ${p.text}`);
+  }
+});
+test('oscillator-lab: Period and Energy at a point: 1/T and E − U are worked from the printed numbers', () => {
+  const dec = t => (t.split('.')[1] || '').length;
+  const eCtx = data.contexts.find(c => c.types.includes('energy')), pCtx = data.contexts.find(c => c.types.includes('period'));
+  for (let s = 1; s <= 3000; s++) {
+    let sol = model.generate(M.rng(s), eCtx, 'energy').solution.join(' ');
+    const E = sol.match(/K = E − U = ([\d.]+) − ([\d.]+) = ([\d.]+) J, so v = √\(2K\/m\) = √\(2 × ([\d.]+) \/ ([\d.]+)\) = ([\d.]+)/);
+    assert.ok(E, `seed ${s}: ${sol}`);
+    assert.equal((num_(E[1]) - num_(E[2])).toFixed(Math.max(dec(E[1]), dec(E[2]))), E[3], `seed ${s}: ${E[0]}`);
+    assert.equal(E[3], E[4]);
+    assert.equal(M.fmt(Math.sqrt(2 * num_(E[4]) / num_(E[5])), 3), E[6], `seed ${s}: ${E[0]}`);
+    sol = model.generate(M.rng(s), pCtx, 'period').solution.join(' ');
+    const F = sol.match(/= ([\d.]+) s.*f = 1\/T = 1\/([\d.]+) = ([\d.]+) Hz/);
+    assert.ok(F && F[1] === F[2], `seed ${s}: ${sol}`);
+    assert.equal(M.fmt(1 / num_(F[2]), 3), F[3], `seed ${s}: ${F[0]}`);
+  }
+});

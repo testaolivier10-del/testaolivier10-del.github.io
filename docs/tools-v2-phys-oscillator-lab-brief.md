@@ -91,3 +91,32 @@ control: median frame 16.7 ms, p95 33.4 ms or less. `node --test scripts/test/ap
 check 0 failing; `build-apphys.mjs --check` clean; `check-site` and `check-weight` clean; `check-legibility` on the three
 pages: no findings; `check-tool-use` with a local copy of its list (the three pages added): one of each event per
 visit, frame v2, nothing under automation.
+
+## Review fixes (2026-12-22)
+
+Review: `docs/tools-v2-reviews/phys-lean2-review-2026-12-22.md` (BLOCK, five must fixes; this tool had must fix 1).
+
+- **Must fix 1, Read an x-t graph.** Given values print every figure they have (`fg`: 1.25 s stays 1.25, 0.20 stays
+  0.20), so "k = 4π² × 0.60 / 1.25² = 15.2 N/m" holds as written; the marked time prints exactly (0.9375 s), and the
+  v_max line shows 2π × A / T. The same rule now runs through the other kinds: f = 1/T is worked from the printed T
+  ("1/0.700 = 1.43 Hz"), K = E − U from the printed E and U and v from that K, and the factor 1/3 prints as a fraction
+  (0.33 × 0.60 would not give 0.200). Keys are unchanged (the exact values, within the cells' tolerance).
+- **Should fixes.** "the amplitude of the oscillation"; g changes by taking the pendulum to another planet "where the
+  gravitational field strength g is one ninth as large as before"; pendulum periods in What changes the period are
+  0.60 s or more (no 2 cm strings). Phone: the Spring cue sits to the knob's right ("Drag, let go"), clear of the
+  choice pills. Hanging: the stopwatch sits by the pen's end of the tape, next to the spring and the mass, and "rest
+  position" is shown at rest (right of the knob where there is room, just above the mass on a phone).
+- **Suggestion taken: an energy meter** on the Track spring, left of the tape: two bars, K and U as shares of ½kA²,
+  from the drawn motion (U/E = cos²φ, K/E = sin²φ), no numbers. All U at the ends, all K passing the rest position.
+  Not on the hanging spring or the pendulum (their potential energy includes gravity; a two-bar meter would blur it).
+  "?" says what it shows.
+- **Tests** (`scripts/test/apphys-tool-oscillator-lab.test.mjs`): over 5000 seeds the graph kind's period, amplitude,
+  k line, v_max line and marked time hold as printed (T = 1.25 s drawn over 100 times); What changes the period's new
+  period and frequency lines hold, pendulums are 0.60 s or more and the old wording is gone; over 3000 seeds Period's
+  1/T and Energy's E − U and v lines hold.
+- Seen, not fixed (pre-existing, not in the review): after some changes during a run the tape's oldest segment can
+  run a short way past the tape's bottom edge for a frame.
+
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 179 pass; `check-apphys-content` 0 failing;
+`build-apphys --check`, `check-site` and `check-weight` clean; `check-legibility` on the three pages clean; the
+sweeps at 390 and 1440, light and dark, 0 failures.
