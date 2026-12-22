@@ -2914,5 +2914,66 @@
     "ind": "female bird"
    }
   ]
+ },
+ "explore": {
+  "about": "Explore's own words (tools v2 2026-12-22, docs/tools-v2-bio-graph-builder-brief.md): three of the authored data sets, one per kind of x variable; the cause line's pills; what each wrong kind of graph misleads.",
+  "purpose": "See how the x variable decides the kind of graph.",
+  "cue": "Drag a row onto the graph",
+  "sets": [
+   {
+    "id": "catalase-temperature",
+    "label": "Catalase and temperature",
+    "short": "Temperature",
+    "kind": "continuous",
+    "art": "bath"
+   },
+   {
+    "id": "fertilizer",
+    "label": "Bean plants and fertilizers",
+    "short": "Fertilizer",
+    "kind": "categories",
+    "art": "pots"
+   },
+   {
+    "id": "seed-mass",
+    "label": "Seed mass and seedling height",
+    "short": "Seeds",
+    "kind": "measured",
+    "art": "balance"
+   }
+  ],
+  "kindWord": {
+   "continuous": "a number scale they set",
+   "categories": "separate groups",
+   "measured": "both measured on each seed"
+  },
+  "typeName": {
+   "line": "line graph",
+   "bar": "bar graph",
+   "scatter": "scatter plot"
+  },
+  "asShort": {
+   "line": "Line",
+   "bar": "Bars",
+   "scatter": "Dots"
+  },
+  "wrong": {
+   "catalase-temperature": {
+    "bar": "bars hide the trend between temperatures",
+    "scatter": "dots accepted, a line shows the trend"
+   },
+   "fertilizer": {
+    "line": "a line invents values between groups",
+    "scatter": "groups are not a number scale"
+   },
+   "seed-mass": {
+    "line": "joining seeds draws a path that means nothing",
+    "bar": "each seed is not a group"
+   }
+  },
+  "up": "heavier seeds, taller seedlings",
+  "down": "heavier seeds, shorter seedlings",
+  "takeaway": "A number scale you set gets a line, separate groups get bars, and two values measured on each individual stay as dots.",
+  "refNote": "In Test yourself, Plot the data asks you to build the whole graph yourself (type, reason, axes, labels, scale, points and error bars) for these data sets and new ones; Which graph? asks only the kind, for a new experiment every time."
  }
 }
