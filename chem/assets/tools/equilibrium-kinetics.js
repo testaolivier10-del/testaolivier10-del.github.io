@@ -251,7 +251,7 @@
       function drawnExtent(s){ var d = countsDrawn(); return (d[0] - s.B[0]) / s.rx.species[0].nu; }
       var lastLaunch = 0;
       function syncEvents(tn){
-        var s = cur(), target = Math.round(clamp(s.X, bounds(s)[0], bounds(s)[1])), pend = EV.reduce(function(a, e){ return a + (e.formed ? 0 : e.dir); }, 0);
+        var s = cur(), bd = bounds(s), target = clamp(E.drawTarget(clamp(s.X, bd[0], bd[1]), exactXe(s), nearestStep(s)), bd[0], bd[1]), pend = EV.reduce(function(a, e){ return a + (e.formed ? 0 : e.dir); }, 0);
         var k = drawnExtent(s) + pend;
         if(k !== target && tn - lastLaunch > (K.reduced() ? 0 : 110)){ if(launch(target > k ? 1 : -1)) lastLaunch = tn; }
       }
@@ -318,8 +318,9 @@
       }
       function paintCanvas(tn){
         var dpr = Math.min(2, window.devicePixelRatio || 1);
-        c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        c2d.clearRect(G.vx0 - 40, 0, G.vw + 80, G.H);
+        var cr = G.cvR;
+        c2d.setTransform(dpr, 0, 0, dpr, -cr[0] * dpr, -cr[1] * dpr);
+        c2d.clearRect(cr[0], cr[1], cr[2], cr[3]);
         var b = box();
         c2d.save(); c2d.beginPath(); c2d.rect(G.vx0 + 2, b.y0 - 6, G.vw - 4, G.vy1 - b.y0 + 6); c2d.clip();
         P.forEach(function(m){
@@ -439,7 +440,11 @@
           h.push('<path class="ek2-axis" d="M' + g.gx0 + ' ' + g.gy0 + 'V' + g.gy1 + 'H' + g.gx1 + '"/>');
           h.push('<text class="ek2-axl" x="' + g.gx0 + '" y="' + (g.gy0 - 12) + '" font-size="' + g.f.lab + '">Concentration (M)</text>');
           h.push('<text class="ek2-axl" x="' + ((g.gx0 + g.gx1) / 2) + '" y="' + (g.gy1 + g.f.tick + 22) + '" text-anchor="middle" font-size="' + g.f.lab + '">Time</text>');
-          h.push('<g class="ek2-gy"></g><g class="ek2-marks"></g>' + keysOf(s.rx).map(function(k){ return '<polyline class="ek2-line is-' + SPC[k] + '" points=""/>'; }).join('') + '<g class="ek2-ends"></g>');
+          // the marks and end labels are made once and then moved (attributes and text only): adding and removing
+          // elements every tenth of a second made the page re-measure itself (perf, review 2026-12-22)
+          var mk = []; for(var mi = 0; mi < 20; mi++) mk.push('<path class="ek2-mark" d=""/>');
+          h.push('<g class="ek2-gy"></g><g class="ek2-marks">' + mk.join('') + '</g>' + keysOf(s.rx).map(function(k){ return '<polyline class="ek2-line is-' + SPC[k] + '" points=""/>'; }).join('') +
+            '<g class="ek2-ends">' + keysOf(s.rx).map(function(k){ return '<text class="ek2-end is-' + SPC[k] + '" data-k="' + k + '" x="' + (g.gx1 + 6) + '" y="-99" font-size="' + g.f.tag + '">' + svgChem(plainName(k)) + ' <tspan class="ek2-endv">0</tspan></text>'; }).join('') + '</g>');
         } else {
           // Energy distribution: the bulk on the left, an axis break, the tail past Ea magnified on the right
           var mid = g.gx0 + (g.gx1 - g.gx0) * 0.52;
@@ -454,7 +459,7 @@
           h.push('<clipPath id="ek2c-tail"><rect x="' + g.e1x0 + '" y="' + (g.gy0 - 2) + '" width="' + (g.e1x1 - g.e1x0) + '" height="' + (g.gy1 - g.gy0 + 3) + '"/></clipPath><path class="ek2-mb" d=""/><g clip-path="url(#ek2c-tail)"><path class="ek2-tailfill" d=""/><path class="ek2-tail" d=""/></g><path class="ek2-ea is-0" d=""/><path class="ek2-ea is-c" d=""/>');
           h.push('<text class="ek2-eal is-0" font-size="' + g.f.tag + '"></text><text class="ek2-eal is-c" font-size="' + g.f.tag + '"></text><text class="ek2-mag" font-size="' + g.f.tag + '"></text><text class="ek2-tnow" font-size="' + g.f.tag + '"></text>');
         }
-        L.graph.innerHTML = h.join(''); graphKey = '';
+        L.graph.innerHTML = h.join(''); graphKey = ''; L.ends = null; L.marks = null;
       }
       var E0 = [0, 24], E1 = [57, 75];
       function exA(v){ return lerp(G.e0x0 + 4, G.e0x1 - 6, (v - E0[0]) / (E0[1] - E0[0])); }
@@ -486,8 +491,11 @@
           for(var i = 1; i < ends.length; i++) if(ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap;
           var over = ends.length ? ends[ends.length - 1].y - (g.gy1 + 2) : 0; if(over > 0) ends.forEach(function(e){ e.y -= over; });
           for(i = ends.length - 2; i >= 0; i--) if(ends[i + 1].y - ends[i].y < gap) ends[i].y = ends[i + 1].y - gap;
-          L.graph.querySelector('.ek2-ends').innerHTML = ends.map(function(e){ return '<text class="ek2-end is-' + SPC[e.k] + '" x="' + (g.gx1 + 6) + '" y="' + f1(e.y + fs * 0.36) + '" font-size="' + fs + '">' + svgChem(plainName(e.k)) + ' ' + M.fmt(e.v, 2) + '</text>'; }).join('');
-          L.graph.querySelector('.ek2-marks').innerHTML = s.marks.filter(function(t){ return t >= t0; }).map(function(t){ return '<path class="ek2-mark" d="M' + f1(X(t)) + ' ' + g.gy0 + 'V' + g.gy1 + '"/>'; }).join('');
+          if(!L.ends) L.ends = Array.prototype.slice.call(L.graph.querySelectorAll('.ek2-end'));
+          ends.forEach(function(e){ var el = L.ends.filter(function(x){ return x.getAttribute('data-k') === e.k; })[0]; if(!el) return; sa(el, 'y', f1(e.y + fs * 0.36)); var tv = el.querySelector('.ek2-endv'), v = M.fmt(e.v, 2); if(tv.firstChild.nodeValue !== v) tv.firstChild.nodeValue = v; });
+          if(!L.marks) L.marks = Array.prototype.slice.call(L.graph.querySelectorAll('.ek2-mark'));
+          var mv = s.marks.filter(function(t){ return t >= t0; });
+          L.marks.forEach(function(el, j){ sa(el, 'd', j < mv.length ? 'M' + f1(X(mv[j])) + ' ' + g.gy0 + 'V' + g.gy1 : ''); });
         } else paintEnergy();
       }
       // the energy graph: shapes from ApChemMath.eqk.mb; the tail's factor fixed while dragging, rescaled on release
@@ -565,7 +573,9 @@
       /* ---------------------------------------------------- the cause line */
       var takeT = null;
       function qtxt(q){ return !isFinite(q) ? '∞' : M.fmt(q, 3); }
-      function verdict(s){ var d = countsDrawn(), k = drawnExtent(s), ne = nearestStep(s); return { at: k === ne && !EV.length, ne: ne, k: k }; }
+      // the drawn extent against the nearest whole-molecule step: 'at' as soon as the drawing is there (even while the
+      // last event's flash runs), else the way it is moving; never a direction the mixture is not moving in
+      function verdict(s){ var k = drawnExtent(s), ne = nearestStep(s), w = E.shiftWord(k, ne); return { at: w === 'at', w: w, ne: ne, k: k }; }
       function paintCause(){
         var s = cur(), rx = s.rx, ch = s.last, ks = keysOf(rx);
         if(cause.el.classList.contains('is-take') && S.lastTake === s) return;
@@ -573,10 +583,15 @@
         var Kn = shown.K, Qn = shown.Q, v = verdict(s), endo = rx.dH > 0;
         var prod = plainName(ks[ks.length - 1]), reac = rx.id === 'n2o4' ? 'N₂O₄' : 'H₂ and I₂';
         var close6 = Math.abs(Qn / Kn - 1) <= 0.06, nq = G.phone ? 2 : 3, qtxt = function(q){ return !isFinite(q) ? '∞' : M.fmt(q, nq); };
-        var cmp = function(){ return v.at ? { t: 'Q ' + qtxt(Qn) + (close6 ? ' ≈ K ' : ', K ') + qtxt(Kn), role: 'eq' } : Qn < Kn ? { t: 'Q ' + qtxt(Qn) + ' < K ' + qtxt(Kn), role: 'q' } : { t: 'Q ' + qtxt(Qn) + ' > K ' + qtxt(Kn), role: 'q' }; };
-        var go = function(){ return v.at ? { t: close6 ? 'at equilibrium' : 'nearest whole molecule', role: 'eq' } : Qn < Kn ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
+        var fwd = v.w === 'f';
+        var cmp = function(){ return v.at ? { t: 'Q ' + qtxt(Qn) + (close6 ? ' ≈ K ' : ', K ') + qtxt(Kn), role: 'eq' } : fwd ? { t: 'Q ' + qtxt(Qn) + ' < K ' + qtxt(Kn), role: 'q' } : { t: 'Q ' + qtxt(Qn) + ' > K ' + qtxt(Kn), role: 'q' }; };
+        var go = function(){ return v.at ? { t: close6 ? 'at equilibrium' : 'nearest whole molecule', role: 'eq' } : fwd ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
+        // a change that moves Q but not by a whole molecule's worth: the way it would go, and that it is under one molecule
+        var under = function(){ return close6 ? { t: 'at equilibrium', role: 'eq' } : { t: (Qn < Kn ? 'forward' : 'back') + ' by less than 1 molecule', role: 'eq' }; };
+        var cmpU = function(){ return close6 ? cmp() : { t: 'Q ' + qtxt(Qn) + (Qn < Kn ? ' < K ' : ' > K ') + qtxt(Kn), role: 'eq' }; };
         var parts;
         var settledCut = function(p){ return v.at && G.phone ? [p[0], p[1], cmp()] : p; };
+        var underCut = function(p){ return G.phone ? [p[0], p[1], p[3]] : p; };
         if(!ch){ parts = [{ t: Math.round(s.T) + ' K, ' + fx(s.Vd, 2) + ' L', role: 't' }, cmp(), go()]; }
         else if(ch.type === 'T'){
           var up = s.T > ch.from, Kup = up === endo, moved = v.k !== ch.k0;
@@ -586,9 +601,11 @@
         } else if(ch.type === 'V'){
           var dn = E.dn(rx), sq = s.V < ch.from;
           if(dn === 0) parts = [{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: '2 molecules each side', role: 'q' }, { t: 'Q unchanged', role: 'eq' }, { t: 'no shift', role: 'eq' }];
+          else if(v.at && v.k === ch.k0 && Math.abs(s.Vd - s.V) < 0.003) parts = underCut([{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: 'Q ' + (sq ? 'up' : 'down'), role: 'q' }, cmpU(), under()]);
           else parts = settledCut([{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: 'Q ' + (sq ? 'up' : 'down'), role: 'q' }, cmp(), go()]);
         } else {
-          parts = settledCut([{ t: (ch.n > 0 ? '+' : '−') + Math.abs(ch.n) + ' ' + plainName(ch.k), role: 't' }, { t: 'Q ' + (ch.qUp ? 'up' : 'down'), role: 'q' }, cmp(), go()]);
+          var gasT = { t: (ch.n > 0 ? '+' : '−') + Math.abs(ch.n) + ' ' + plainName(ch.k), role: 't' }, qT = { t: 'Q ' + (ch.qUp ? 'up' : 'down'), role: 'q' };
+          parts = v.at && v.k === ch.k0 ? underCut([gasT, qT, cmpU(), under()]) : settledCut([gasT, qT, cmp(), go()]);
         }
         setCause(parts);
       }
@@ -718,7 +735,11 @@
         G.ms = clamp(G.vw / 210, 0.52, 0.9);
         sceneBox.style.height = G.H + 'px';
         var dpr = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = Math.round(W * dpr); cv.height = Math.round(G.H * dpr); cv.style.width = W + 'px'; cv.style.height = G.H + 'px';
+        // the canvas covers only the cylinder (the molecules never leave it): a scene-wide canvas cost a full-size
+        // texture upload every frame (perf, review 2026-12-22)
+        var cx0 = Math.max(0, Math.floor(G.vx0 - 4)), cx1 = Math.min(W, Math.ceil(G.vx1 + 4)), cy0 = Math.max(0, Math.floor(G.vTop - 24)), cy1 = Math.min(G.H, Math.ceil(G.vy1 + 12));
+        G.cvR = [cx0, cy0, cx1 - cx0, cy1 - cy0];
+        cv.width = Math.round(G.cvR[2] * dpr); cv.height = Math.round(G.cvR[3] * dpr); cv.style.width = G.cvR[2] + 'px'; cv.style.height = G.cvR[3] + 'px'; cv.style.left = cx0 + 'px'; cv.style.top = cy0 + 'px';
         sceneBox.classList.toggle('is-narrow', !G.wide);
         readColors(); drawBack(); drawFront(); makeControls();
         if(old && P.length){ var sx = (G.vx1 - G.vx0) / (old.vx1 - old.vx0); P.forEach(function(m){ m.x = G.vx0 + (m.x - old.vx0) * sx; m.y = G.vy1 - (old.vy1 - m.y) * (G.hMax / old.hMax); m.r = radiusOf(m.key) * G.ms; }); separate(1); }
@@ -804,6 +825,7 @@
   }
 
   /* ================================================== the drill (Test yourself) */
+  var BK_MAX = 40;   // particles the drill's beaker may hold in one state (ApChemMath.eqk.beakerCounts)
   function quiz(app, data, M){
     var E = M.eqk, beaker = null;
     var RX = {}; data.reactions.forEach(function(r){ RX[r.id] = r; });
@@ -821,14 +843,19 @@
         if(f.kind === 'shift'){
           host.innerHTML = '<figure class="cd-fig ek2-qfig"><div class="ek2-qbeaker"></div><figcaption class="bt-small ek2-qcap"></figcaption></figure>';
           var gi = []; f.species.forEach(function(s, i){ if(s.phase === 'g') gi.push(i); });
-          var mx = Math.max.apply(null, gi.map(function(i){ return Math.max(f.c0[i], f.c2[i], f.newEq ? f.newEq[i] : 0); })), per = mx / 9;
+          // the counts: one scale for every state shown, chosen so Q from the counts is within 10% of the Q printed
+          // (ApChemMath.eqk.beakerCounts); when none fits, the beaker is captioned "not to scale" (review 2026-12-22)
+          var shownS = [{ c: f.c0, Q: f.K }, { c: f.c2, Q: f.q2 }]; if(f.newEq && f.what !== 2) shownS.push({ c: f.newEq, Q: f.what === 0 ? f.K2 : f.K });
+          var bk = E.beakerCounts(f.species, shownS, BK_MAX, 0.1), toScale = !!bk;
+          var mx = Math.max.apply(null, gi.map(function(i){ return Math.max(f.c0[i], f.c2[i], f.newEq ? f.newEq[i] : 0); })), per = bk ? bk.per : mx / 9;
           var cnt = function(c){ var o = {}; gi.forEach(function(i){ o['s' + i] = Math.max(c[i] > 0 ? 1 : 0, Math.round(c[i] / per)); }); return o; };
-          beaker = window.ApChemBeaker.mount(host.querySelector('.ek2-qbeaker'), { species: gi.map(function(i){ var s = f.species[i]; return { key: 's' + i, label: plainChem(s.html), name: plainChem(s.html), mol: s.draw || undefined, tone: i + 1 }; }), readout: 'qk', title: 'The mixture', max: 30, seed: 5, vessel: 'gas' });
+          beaker = window.ApChemBeaker.mount(host.querySelector('.ek2-qbeaker'), { species: gi.map(function(i){ var s = f.species[i]; return { key: 's' + i, label: plainChem(s.html), name: plainChem(s.html), mol: s.draw || undefined, tone: i + 1 }; }), readout: 'qk', title: toScale ? 'The mixture' : 'The mixture, not to scale', max: BK_MAX, seed: 5, vessel: 'gas' });
           beaker.update({ counts: cnt(f.c0), Q: f.K, K: f.K });
           var solids = f.species.filter(function(s){ return s.phase === 's'; }).map(function(s){ return plainChem(s.html); });
           var cap = host.querySelector('.ek2-qcap');
-          cap.textContent = 'At equilibrium: Q = K. One particle ≈ ' + M.fmt(per, 2) + ' M' + (solids.length ? '; solid ' + solids.join(' and ') + ' not drawn (not in Q)' : '') + '. The change is shown after your answer on the direction.';
-          api.fig = { f: f, cnt: cnt, cap: cap, per: per, solids: solids };
+          var scaleTxt = toScale ? 'One particle ≈ ' + M.fmt(per, 2) + ' M' : 'Not to scale: these amounts cannot be drawn with a few particles, so the particles show which gases are present, not how much';
+          cap.textContent = 'At equilibrium: Q = K. ' + scaleTxt + (solids.length ? '; solid ' + solids.join(' and ') + ' not drawn (not in Q)' : '') + '. The change is shown after your answer on the direction.';
+          api.fig = { f: f, cnt: cnt, cap: cap, per: per, solids: solids, toScale: toScale };
         } else {
           host.innerHTML = '<figure class="cd-fig ek2-qfig"><div class="ek2-qsvg"></div></figure>';
           var box = host.querySelector('.ek2-qsvg');
@@ -840,9 +867,9 @@
         if(s.key !== 'dir' || !api.fig || !beaker) return;
         var F = api.fig, f = F.f;
         if(f.what === 0 && !f.newEq){ F.cap.textContent = (f.dir === 'f' ? 'K rises above Q: the mixture shifts toward products.' : 'K falls below Q: the mixture shifts toward reactants.') + ' No temperature is named, so the new amounts are not drawn.'; return; }
-        beaker.update({ counts: F.cnt(f.c2), Q: f.what === 1 ? f.q2 : f.K, K: f.what === 0 ? f.K2 : f.K });
+        beaker.update({ counts: F.cnt(f.c2), Q: f.q2, K: f.what === 0 ? f.K2 : f.K });
         F.cap.textContent = f.what === 2 ? 'Right after: nothing in Q or K changed, so the mixture stays as it is.' : f.what === 0 ? 'Right after: K moved, Q has not.' : 'Right after: Q = ' + M.fmt(f.q2, 3) + ', K = ' + M.fmt(f.K, 3) + '.';
-        if(f.what !== 2 && f.newEq) setTimeout(function(){ if(!beaker) return; beaker.update({ counts: F.cnt(f.newEq), Q: f.what === 0 ? f.K2 : f.K, K: f.what === 0 ? f.K2 : f.K }); F.cap.textContent = 'New equilibrium: the mixture shifted ' + (f.dir === 'f' ? 'forward' : 'in reverse') + ' until Q = K. One particle ≈ ' + M.fmt(F.per, 2) + ' M.'; }, K2r() ? 0 : 1400);
+        if(f.what !== 2 && f.newEq) setTimeout(function(){ if(!beaker) return; beaker.update({ counts: F.cnt(f.newEq), Q: f.what === 0 ? f.K2 : f.K, K: f.what === 0 ? f.K2 : f.K }); F.cap.textContent = 'New equilibrium: the mixture shifted ' + (f.dir === 'f' ? 'forward' : 'in reverse') + ' until Q = K. ' + (F.toScale ? 'One particle ≈ ' + M.fmt(F.per, 2) + ' M.' : 'Not to scale.'); }, K2r() ? 0 : 1400);
       },
       textOnStage: true, studioCaption: 'Answer one step at a time.'
     });

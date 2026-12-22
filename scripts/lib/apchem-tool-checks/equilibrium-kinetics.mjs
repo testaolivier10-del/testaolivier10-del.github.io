@@ -95,26 +95,36 @@ export function check(data, map) {
     if (p.type !== 'shift') errs.push(`${w}: type ${p.type}`);
     // the shown concentrations (three figures) are the problem: K is Q of them, or the model's K at the named T
     const q0 = Qof(sp, p.c0);
-    if (c.namedT) { if (!close(q0, E.Kc(rx, p.T), 0.0085)) errs.push(`${w}: the shown mixture is not at equilibrium at ${p.T} K (Q ${q0}, K ${E.Kc(rx, p.T)})`); }
+    if (c.namedT) { if (!close(q0, E.Kc(rx, p.T), 0.0085)) errs.push(`${w}: the shown mixture is not at equilibrium at ${p.T} K (Q ${q0}, K ${E.Kc(rx, p.T)})`);
+      if (!close(p.K, q0, 1e-12)) errs.push(`${w}: the stated K ${p.K} is not Q of the printed mixture ${q0}`); }
     else if (!close(q0, p.K, 1e-9)) errs.push(`${w}: K is not Q of the shown concentrations`);
     const shownC = [...p.text.matchAll(/\[([^\]]+)\] = ([0-9.]+(?: × 10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?) M/g)];
     // independent recomputation of the state right after
     let c2 = p.c0.slice();
     if (/^(add|remove)[RP]$/.test(st)) { const m = p.text.match(/from ([0-9.]+) M to ([0-9.]+) M/); if (!m) errs.push(`${w}: the amount change is not stated`); else { if (Math.abs(+m[1] - p.c0[p.who]) > 1e-9) errs.push(`${w}: "from" is not the shown amount`); c2[p.who] = +m[2]; }
       const side = /R$/.test(st) ? -1 : 1; if (!(sp[p.who].nu * side > 0) || !gas(sp[p.who])) errs.push(`${w}: ${st} changed ${sp[p.who].html}`); }
-    if (st === 'compress' || st === 'expand') { const f = /halved/.test(p.text) ? 2 : /one third/.test(p.text) ? 3 : /two thirds/.test(p.text) ? 1.5 : /doubled/.test(p.text) ? 0.5 : /tripled/.test(p.text) ? 1 / 3 : NaN; if (!(f > 0)) errs.push(`${w}: volume factor not stated`); c2 = p.c0.map((x, i) => (gas(sp[i]) ? x * f : 0)); }
-    const Q2 = Qof(sp, c2), heat = st === 'heat' || st === 'cool';
-    const qChanges = /^(add|remove)[RP]$/.test(st) || ((st === 'compress' || st === 'expand') && dn !== 0);
+    const combo = st === 'heatCompress' || st === 'coolExpand', volSt = st === 'compress' || st === 'expand' || st === 'inertP';
+    if (combo && dn !== 0) errs.push(`${w}: ${st} offered with Δn ${dn}`);
+    if (volSt || combo) { const f = /halved/.test(p.text) ? 2 : /one third/.test(p.text) ? 3 : /two thirds/.test(p.text) ? 1.5 : /doubled/.test(p.text) ? 0.5 : /tripled/.test(p.text) ? 1 / 3 : /1\.5 times/.test(p.text) ? 2 / 3 : NaN; if (!(f > 0)) errs.push(`${w}: volume factor not stated`); c2 = p.c0.map((x, i) => (gas(sp[i]) ? x * f : 0));
+      if ((st === 'compress' || st === 'heatCompress') !== f > 1) errs.push(`${w}: ${st} with factor ${f}`);
+      if (st === 'inertP' && !/constant total pressure/.test(p.text)) errs.push(`${w}: argon at constant pressure not stated`); }
+    const hot = st === 'heat' || st === 'heatCompress', heat = hot || st === 'cool' || st === 'coolExpand';
+    const Q2 = Qof(sp, c2);
+    const qChanges = /^(add|remove)[RP]$/.test(st) || (volSt && dn !== 0);
     const what = heat ? 0 : qChanges ? 1 : 2;
     if (step('qk').correct !== what) errs.push(`${w}: what changes keyed wrong for ${st} (Δn ${dn})`);
     const qn = step('qnew');
-    if (qChanges !== !!qn) errs.push(`${w}: a Q step only when Q changes`);
+    if ((qChanges || volSt || combo) !== !!qn) errs.push(`${w}: a Q step when Q changes or every concentration is scaled`);
     if (qn && !close(qn.cell.answer, Q2, 1e-9)) errs.push(`${w}: Q after ${qn.cell.answer} vs ${Q2}`);
-    const dir = heat ? (((st === 'heat') === (rx.dH > 0)) ? 0 : 1) : qChanges ? (Q2 < q0 ? 0 : 1) : 2;
+    const dir = heat ? ((hot === (rx.dH > 0)) ? 0 : 1) : qChanges ? (Q2 < q0 ? 0 : 1) : 2;
     if (step('dir').correct !== dir) errs.push(`${w}: ${st} keyed ${step('dir').options[step('dir').correct]}, recomputed ${['forward', 'reverse', 'none'][dir]}`);
     // Le Chatelier as stated in the book, independently of Q and K:
     const amt = { addR: 0, removeP: 0, addP: 1, removeR: 1 };
-    const lc = heat ? (((st === 'heat') === (rx.dH > 0)) ? 0 : 1) : st in amt ? amt[st] : st === 'compress' ? (dn === 0 ? 2 : dn > 0 ? 1 : 0) : st === 'expand' ? (dn === 0 ? 2 : dn > 0 ? 0 : 1) : 2;
+    const lc = heat ? ((hot === (rx.dH > 0)) ? 0 : 1) : st in amt ? amt[st] : st === 'compress' ? (dn === 0 ? 2 : dn > 0 ? 1 : 0) : (st === 'expand' || st === 'inertP') ? (dn === 0 ? 2 : dn > 0 ? 0 : 1) : 2;
+    // named temperature, heated or cooled: Q ÷ K with the new K printed in the step
+    const rt = step('ratio');
+    if (c.namedT && heat) { const K2 = E.Kc(rx, p.after.T); if (!rt) errs.push(`${w}: no Q ÷ K step`); else { if (!close(rt.cell.answer, Q2 / K2, 1e-9)) errs.push(`${w}: Q ÷ K ${rt.cell.answer} vs ${Q2 / K2}`); if (!rt.label.includes(M.fmt(K2, 3))) errs.push(`${w}: the new K is not printed`); if ((rt.cell.answer < 1) !== (dir === 0)) errs.push(`${w}: Q ÷ K disagrees with the direction`); } }
+    else if (rt) errs.push(`${w}: a Q ÷ K step without a named temperature change`);
     if (lc !== dir) errs.push(`${w}: ${st}: Q-vs-K and Le Chatelier disagree`);
     // the "why" of the direction names the right comparison and its numbers
     const dw = step('dir').why[dir];
@@ -126,7 +136,7 @@ export function check(data, map) {
     if (/Solid$/.test(st)) { if (rs) errs.push(`${w}: no rate step for a solid`); }
     else {
       const fG = sp.some(s => gas(s) && s.nu < 0), rG = sp.some(s => gas(s) && s.nu > 0);
-      const want = { heat: 0, cool: 1, catalyst: 0, inert: 6, addR: 2, removeR: 4, addP: 3, removeP: 5, compress: fG && rG ? 0 : fG ? 2 : 3, expand: fG && rG ? 1 : fG ? 4 : 5 }[st];
+      const want = { heat: 0, cool: 1, heatCompress: 0, coolExpand: 1, catalyst: 0, inert: 6, addR: 2, removeR: 4, addP: 3, removeP: 5, compress: fG && rG ? 0 : fG ? 2 : 3, expand: fG && rG ? 1 : fG ? 4 : 5, inertP: fG && rG ? 1 : fG ? 4 : 5 }[st];
       const key = rs && rs.options[rs.correct];
       if (key !== E.RATE_OPTS[want]) errs.push(`${w}: rate after ${st} keyed "${key}", want "${E.RATE_OPTS[want]}"`);
     }

@@ -10,8 +10,8 @@
   "mb": "Maxwell-Boltzmann distribution of molecular kinetic energies in a gas: f(E) = 2 (E/π)^½ (RT)^(−3/2) e^(−E/RT); the share at or above Ea is erfc(√x) + 2√(x/π) e^(−x), x = Ea/RT.",
   "drill": "Drill reactions (Predict the shift): ΔH° from the standard enthalpies of formation of the NBS Tables of Chemical Thermodynamic Properties (J. Phys. Chem. Ref. Data 11, suppl. 2, 1982; as in the CRC Handbook), in kJ/mol: NH3(g) −46.11, so N2 + 3 H2 ⇌ 2 NH3 −92.22; SO2(g) −296.83 and SO3(g) −395.72, so 2 SO2 + O2 ⇌ 2 SO3 −197.78; PCl3(g) −287.0 and PCl5(g) −374.9, so PCl5 ⇌ PCl3 + Cl2 +87.9; NO(g) +90.25, so N2 + O2 ⇌ 2 NO +180.50; CO(g) −110.53, H2O(g) −241.82, CO2(g) −393.51, so CO + H2O ⇌ CO2 + H2 −41.16; CaCO3(s, calcite) −1206.92 and CaO(s) −635.09, so CaCO3 ⇌ CaO + CO2 +178.32; CH3OH(g) −200.66, so CO + 2 H2 ⇌ CH3OH −90.13. These problems name no temperature: the concentrations shown define K (K = Q of the mixture at equilibrium), so no K is claimed for a temperature. The energy diagrams (X + Y → Z; A + B → C through I) and the collision-energy gas are hypothetical, with numbers chosen for the problem; the histograms are the Maxwell-Boltzmann distribution of kinetic energy at the stated temperature, rounded to whole molecules."
  },
- "intro": "<p>Three kinds of problem, new numbers every time. <b>Predict the shift</b>: a mixture at equilibrium is heated, squeezed, or given more or less of a gas (or argon, a catalyst, a solid); say what changes, Q or K, calculate Q right after when it changes, the direction of the shift and what happens to the two rates. <b>Energy diagrams and catalysts</b>: read activation energies and ΔH off a diagram drawn to scale, with a catalyst or a two-step mechanism. <b>Collision energies</b>: count the molecules with enough energy in two histograms, at two temperatures or with a catalyst.</p>",
- "howItWorks": "<p class=\"bt-eq\">Q &lt; K: net forward. Q &gt; K: net reverse. Q = K: equilibrium (both reactions still run, at equal rates).</p><ul><li><b>Amounts and volume</b> change Q, not K. Changing the volume multiplies every gas concentration by the same factor, so Q changes only when the two sides have different numbers of moles of gas (Δn ≠ 0); the mixture then shifts toward fewer moles of gas when compressed. Argon at constant volume and a pure solid change neither Q nor K.</li><li><b>Temperature</b> changes K. For an endothermic reaction K rises with temperature; for an exothermic one it falls. Temperature also changes how fast both directions run.</li><li><b>A catalyst</b> lowers the activation energy of both directions by the same amount: equilibrium is reached sooner, at the same position. K, Q and ΔH do not change.</li><li><b>Energy diagrams</b>: E<sub>a, forward</sub> = peak − reactants; ΔH = products − reactants; E<sub>a, reverse</sub> = peak − products = E<sub>a, forward</sub> − ΔH. In a mechanism, the step with the largest activation energy is the slowest.</li><li><b>Collision energies</b>: only molecules with at least E<sub>a</sub> can react. Heating spreads the energies so more reach E<sub>a</sub>; a catalyst moves E<sub>a</sub> down instead.</li></ul><p>Each step is checked when you answer it; a wrong number gets feedback on the exact slip (a sign, the wrong peak, Q upside down). Numbers are graded to about 2% (energies and counts exactly).</p>",
+ "intro": "<p>Three kinds of problem, new numbers every time. <b>Predict the shift</b>: a mixture at equilibrium is heated, squeezed, or given more or less of a gas (or argon at constant volume or pressure, a catalyst, a solid; or heated and squeezed at once); say what changes, Q or K, calculate Q right after when it changes, the direction of the shift and what happens to the two rates. <b>Energy diagrams and catalysts</b>: read activation energies and ΔH off a diagram drawn to scale, with a catalyst or a two-step mechanism. <b>Collision energies</b>: count the molecules with enough energy in two histograms, at two temperatures or with a catalyst.</p>",
+ "howItWorks": "<p class=\"bt-eq\">Q &lt; K: net forward. Q &gt; K: net reverse. Q = K: equilibrium (both reactions still run, at equal rates).</p><ul><li><b>Amounts and volume</b> change Q, not K. Changing the volume multiplies every gas concentration by the same factor, so Q changes only when the two sides have different numbers of moles of gas (Δn ≠ 0); the mixture then shifts toward fewer moles of gas when compressed. Argon at constant volume and a pure solid change neither Q nor K; argon at constant pressure makes the vessel bigger, which dilutes every gas, like an expansion.</li><li><b>Temperature</b> changes K. For an endothermic reaction K rises with temperature; for an exothermic one it falls. Temperature also changes how fast both directions run.</li><li><b>A catalyst</b> lowers the activation energy of both directions by the same amount: equilibrium is reached sooner, at the same position. K, Q and ΔH do not change.</li><li><b>Energy diagrams</b>: E<sub>a, forward</sub> = peak − reactants; ΔH = products − reactants; E<sub>a, reverse</sub> = peak − products = E<sub>a, forward</sub> − ΔH. In a mechanism, the step with the largest activation energy is the slowest.</li><li><b>Collision energies</b>: only molecules with at least E<sub>a</sub> can react. Heating spreads the energies so more reach E<sub>a</sub>; a catalyst moves E<sub>a</sub> down instead.</li></ul><p>Each step is checked when you answer it; a wrong number gets feedback on the exact slip (a sign, the wrong peak, Q upside down). Numbers are graded to about 2% (energies and counts exactly).</p>",
  "partTopics": {
   "rate": "collision-model",
   "cat": "catalysis",
@@ -357,7 +357,8 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP"
    ],
    "kind": "n2o4-stress"
   },
@@ -384,7 +385,10 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP",
+    "heatCompress",
+    "coolExpand"
    ],
    "kind": "hi-stress"
   },
@@ -419,7 +423,8 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP"
    ]
   },
   {
@@ -453,7 +458,8 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP"
    ]
   },
   {
@@ -487,7 +493,8 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP"
    ]
   },
   {
@@ -521,7 +528,10 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP",
+    "heatCompress",
+    "coolExpand"
    ]
   },
   {
@@ -547,7 +557,10 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP",
+    "heatCompress",
+    "coolExpand"
    ]
   },
   {
@@ -579,6 +592,7 @@
     "compress",
     "expand",
     "inert",
+    "inertP",
     "addSolid",
     "removeSolid"
    ]
@@ -614,7 +628,8 @@
     "compress",
     "expand",
     "catalyst",
-    "inert"
+    "inert",
+    "inertP"
    ]
   },
   {

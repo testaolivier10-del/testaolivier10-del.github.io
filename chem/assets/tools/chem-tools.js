@@ -873,7 +873,7 @@
     main.classList.add('ls-host');
     // the second tab, named for what is in it ("?" and the menu open it)
     var detT = ({ 'buffer-drills': 'Numbers & setup', 'ice-table-drills': 'Setup', 'particle-diagrams': 'How each view works',
-        'q-vs-k': 'Particles & setup', 'periodic-trends-pes': 'How it works & data', 'equilibrium-kinetics': 'Numbers & reaction', 'titration-curve-reader': 'How it works & data', 'units-sig-figs': 'Setup & gas law' })[slug] || 'Numbers & setup';
+        'q-vs-k': 'Particles & setup', 'periodic-trends-pes': 'How it works & data', 'equilibrium-kinetics': 'How it works & data', 'titration-curve-reader': 'How it works & data', 'units-sig-figs': 'Setup & gas law' })[slug] || 'Numbers & setup';
     var s = window.LevlStudio.mount({
       title: h1 ? h1.textContent : slug, course: 'AP® Chemistry', back: base() + 'tools.html', home: base(), slug: 'apchem-' + slug,
       host: app,

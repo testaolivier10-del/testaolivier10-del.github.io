@@ -10,7 +10,8 @@
    gas tint from the drawn colored molecules; Rate: the cause line's share or factor from the shaded areas (mbAbove),
    the tail's printed power of ten the lens in use, the gauze in only with the catalyst. After the states: a real drag of
    the thermometer with every frame checked (dial and cause line against the drawn state), a real piston drag, a tank
-   tap adds three, and leaving for Test yourself mid shift stops the stage. */
+   tap adds three, the cause line's direction never reverses within one change (HI +3 H₂ and −3 HI, N₂O₄ to 350 and
+   300 K, expand to 2.00 L, ±3 N₂O₄; review 2026-12-22), and leaving for Test yourself mid shift stops the stage. */
 import { run } from './chem-lean-sweep-lib.mjs';
 const agreeSrc = `window.__agree = function(){
   const X = window.__ek2, s = X.state(), out = []; let n = 0; const q = sel => document.querySelector(sel);
@@ -79,6 +80,24 @@ async function after(page, o) {
   const d1 = await page.evaluate(() => window.__ek2.drawn()); if (d1[0] - d0[0] !== 3) out.push('the +3 N₂O₄ valve added ' + (d1[0] - d0[0]));
   await page.waitForTimeout(1500);
   const fr = await page.evaluate(() => { window.__fr.on = false; return window.__fr; }); n += fr.n; fr.bad.slice(0, 10).forEach(m => out.push('drag ' + m));
+  // the direction never reverses within one change (review 2026-12-22, must fix 2): the cause line read every frame
+  const dirRun = async (label, go, ms) => {
+    await page.evaluate(code => { window.__dr = { seen: [], on: true }; (new Function(code))(); const loop = () => { const D = window.__dr; if (!D.on) return; const t = document.querySelector('.ek2 .tk2-cause').innerText; const w = /forward/.test(t) ? 'f' : /back/.test(t) ? 'r' : ''; if (w && D.seen[D.seen.length - 1] !== w) D.seen.push(w); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }, go);
+    await page.waitForTimeout(ms); n++;
+    const seen = await page.evaluate(() => { window.__dr.on = false; return window.__dr.seen; });
+    if (seen.length > 1) out.push(label + ': the direction reversed within one change (' + seen.join(' then ') + ')');
+  };
+  await page.evaluate(() => { window.__ek2.reaction(1); }); await page.waitForTimeout(500);
+  await page.evaluate(() => window.__ek2.startOver()); await page.waitForTimeout(500);
+  await dirRun('HI +3 H₂', `window.__ek2.add('H2', 3);`, 3200);
+  await dirRun('HI −3 HI', `window.__ek2.add('HI', -3);`, 3200);
+  await page.evaluate(() => window.__ek2.reaction(0)); await page.waitForTimeout(500);
+  await page.evaluate(() => window.__ek2.startOver()); await page.waitForTimeout(500);
+  await dirRun('N₂O₄ to 350 K', `window.__ek2.setT(350);`, 3200);
+  await dirRun('N₂O₄ to 300 K', `window.__ek2.setT(300);`, 5800);
+  await dirRun('expand to 2.00 L', `window.__ek2.setV(2.0);`, 3800);
+  await dirRun('+3 N₂O₄', `window.__ek2.add('N2O4', 3);`, 3000);
+  await dirRun('−3 N₂O₄', `window.__ek2.add('N2O4', -3);`, 3000);
   await page.evaluate(() => window.__ek2.setT(285)); await page.waitForTimeout(200);
   await page.click('.ls-modes [data-v="quiz"], [role="tab"]:has-text("Test yourself"), button:has-text("Test yourself")').catch(() => {});
   await page.waitForTimeout(600); n++;

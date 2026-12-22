@@ -1900,7 +1900,7 @@
   function spName(s){ return s.html + (s.phase ? '(' + s.phase + ')' : ''); }
   function dHtext(dH){ return (dH > 0 ? '+' : '−') + String(Math.abs(dH)) + ' kJ/mol'; }
   function signed(n){ return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
-  function factorWord(f){ return f === 2 ? 'halved' : f === 3 ? 'reduced to one third' : f === 1.5 ? 'reduced to two thirds of what it was' : f === 0.5 ? 'doubled' : f === 1 / 3 ? 'tripled' : 'changed'; }
+  function factorWord(f){ return f === 2 ? 'halved' : f === 3 ? 'reduced to one third' : f === 1.5 ? 'reduced to two thirds of what it was' : f === 0.5 ? 'doubled' : f === 1 / 3 ? 'tripled' : f === 2 / 3 ? 'increased to 1.5 times what it was' : 'changed'; }
   /* The extent where Q = K (bisection on ln Q), with a finite bound where a side holds only solids. */
   function extentTo(sp, c, K){
     var lo = -1e3, hi = 1e3, lk = Math.log(K);
@@ -1928,13 +1928,19 @@
     if(c0.some(function(c, i){ return gasOf(sp[i]) && !(c > 0); })) return null;
     var q0 = M.Q(sp, c0);
     if(named && Math.abs(q0 / K - 1) > 0.008) return null;   // the three-figure mixture reads within 0.8% of K
+    // K at the named temperature is stated as Q of the printed mixture (review 2026-12-22, must fix 4), so every Q a
+    // student works from the printed numbers agrees with it; a new temperature's K stays the model's (van 't Hoff).
+    if(named) K = q0;
     var stress = r.pick(ctx.stresses), c2 = c0.slice(), dT = 0, f = 1, who = -1, solid = -1, sentence = '';
+    // heat or cool alone, or with a volume change for Δn = 0 reactions (heatCompress, coolExpand: K moves, Q does not)
+    var combo = stress === 'heatCompress' || stress === 'coolExpand', hot = stress === 'heat' || stress === 'heatCompress', isT = hot || stress === 'cool' || stress === 'coolExpand';
+    if(combo && g !== 0) return null;
     var reacG = gi.filter(function(i){ return sp[i].nu < 0; }), prodG = gi.filter(function(i){ return sp[i].nu > 0; });
     var nm = function(i){ return sp[i].html; }, br = function(i){ return '[' + sp[i].html + ']'; };
-    if(stress === 'heat' || stress === 'cool'){
+    if(isT){
       dT = r.pick(named ? [10, 15, 20, 25, 30] : [10, 15, 20, 25, 30, 40, 50]);
-      sentence = named ? 'The vessel is ' + (stress === 'heat' ? 'heated' : 'cooled') + ' from ' + T + ' K to ' + (T + (stress === 'heat' ? dT : -dT)) + ' K at constant volume.'
-        : 'The vessel is ' + (stress === 'heat' ? 'heated' : 'cooled') + ' by ' + dT + ' K at constant volume.';
+      if(combo){ f = hot ? r.pick([2, 3, 1.5]) : r.pick([0.5, 1 / 3]); c2 = c0.map(function(c, i){ return gasOf(sp[i]) ? c * f : 0; }); }
+      sentence = 'The vessel is ' + (hot ? 'heated' : 'cooled') + (named ? ' from ' + T + ' K to ' + (T + (hot ? dT : -dT)) + ' K' : ' by ' + dT + ' K') + (combo ? ', and its volume is ' + factorWord(f) + '.' : ' at constant volume.');
     } else if(/^(add|remove)[RP]$/.test(stress)){
       var pool = /R$/.test(stress) ? reacG : prodG;
       if(!pool.length) return null;
@@ -1947,6 +1953,10 @@
       f = stress === 'compress' ? r.pick([2, 3, 1.5]) : r.pick([0.5, 1 / 3]);
       c2 = c0.map(function(c, i){ return gasOf(sp[i]) ? c * f : 0; });
       sentence = 'At constant temperature, the volume of the vessel is ' + factorWord(f) + '.';
+    } else if(stress === 'inertP'){
+      f = r.pick([0.5, 1 / 3, 2 / 3]);
+      c2 = c0.map(function(c, i){ return gasOf(sp[i]) ? c * f : 0; });
+      sentence = 'Argon, which does not react, is added at constant total pressure and temperature, so the vessel expands: its volume is ' + factorWord(f) + '.';
     } else if(stress === 'inert'){
       sentence = 'Argon, which does not react, is added at constant volume and temperature.';
     } else if(stress === 'catalyst'){
@@ -1957,23 +1967,24 @@
       sentence = stress === 'addSolid' ? 'More ' + spName(sp[solid]) + ' is added at constant temperature.' : 'Some ' + spName(sp[solid]) + ' is removed at constant temperature (some of it remains).';
     }
     var K2 = K;
-    if(named && dT) K2 = Kc(rx, T + (stress === 'heat' ? dT : -dT));
-    var q2 = M.Q(sp, c2), qChanges = /^(add|remove)[RP]$/.test(stress) || ((stress === 'compress' || stress === 'expand') && g !== 0);
+    if(named && dT) K2 = Kc(rx, T + (hot ? dT : -dT));
+    var volCh = stress === 'compress' || stress === 'expand' || stress === 'inertP';
+    var q2 = M.Q(sp, c2), qChanges = /^(add|remove)[RP]$/.test(stress) || (volCh && g !== 0);
     var what = dT ? 0 : qChanges ? 1 : 2, endo = rx.dH > 0;
-    var dir = dT ? ((stress === 'heat') === endo ? 'f' : 'r') : qChanges ? (q2 < q0 ? 'f' : 'r') : 'none';
+    var dir = dT ? (hot === endo ? 'f' : 'r') : qChanges ? (q2 < q0 ? 'f' : 'r') : 'none';
     var dirIdx = dir === 'f' ? 0 : dir === 'r' ? 1 : 2;
     var Kname = 'K<sub>c</sub>', Ks = M.fmt(K, 3), q2s = M.fmt(q2, 3);
     var fstr = f === 0.5 ? '½' : f === 1 / 3 ? '⅓' : String(f);
     var fpow = function(){ return fstr + (g === 1 ? '' : '<sup>' + signed(g) + '</sup>') + (g === 1 ? '' : ' = ' + M.fmt(Math.pow(f, g), 3)); };
     var reason;
     if(dT){
-      reason = 'The forward reaction is ' + (endo ? 'endothermic' : 'exothermic') + ' (ΔH° = ' + dHtext(rx.dH) + '), so ' + (stress === 'heat' ? 'heating' : 'cooling') + ' ' + ((stress === 'heat') === endo ? 'raises K' : 'lowers K') +
-        (named ? ' (from ' + Ks + ' to ' + M.fmt(K2, 3) + ')' : '') + '. Q has not changed yet, so Q ' + (dir === 'f' ? '<' : '>') + ' K and the net reaction runs ' + (dir === 'f' ? 'forward, toward products' : 'in reverse, toward reactants') + ', until Q = K.';
+      reason = 'The forward reaction is ' + (endo ? 'endothermic' : 'exothermic') + ' (ΔH° = ' + dHtext(rx.dH) + '), so ' + (hot ? 'heating' : 'cooling') + ' ' + (hot === endo ? 'raises K' : 'lowers K') +
+        (named ? ' (from ' + Ks + ' to ' + M.fmt(K2, 3) + ')' : '') + '.' + (combo ? ' The volume change multiplies every concentration by ' + fstr + ', but both sides have the same number of moles of gas (Δn = 0), so Q is unchanged.' : '') + ' Q has not changed, so Q ' + (dir === 'f' ? '<' : '>') + ' K and the net reaction runs ' + (dir === 'f' ? 'forward, toward products' : 'in reverse, toward reactants') + ', until Q = K.';
     } else if(/^(add|remove)[RP]$/.test(stress)){
       reason = (/^add/.test(stress) ? 'Raising ' : 'Lowering ') + br(who) + ' makes Q = ' + q2s + (dir === 'f' ? ' less than ' : ' greater than ') + 'K = ' + Ks + ', so the net reaction runs ' + (dir === 'f' ? 'forward, toward products' : 'in reverse, toward reactants') + ' until Q = K.';
-    } else if(stress === 'compress' || stress === 'expand'){
-      reason = g === 0 ? 'Both sides have the same number of moles of gas (Δn = 0), so ' + (f > 1 ? 'multiplying' : 'dividing') + ' every concentration by the same factor leaves Q equal to K: no shift.'
-        : 'Every gas concentration is multiplied by ' + fstr + ' and Δn(gas) = ' + signed(g) + ', so Q is multiplied by ' + fpow() + ': Q = ' + q2s + (dir === 'f' ? ' < ' : ' > ') + 'K = ' + Ks + '. The net reaction runs ' + (dir === 'f' ? 'forward' : 'in reverse') + ', toward the side with ' + (f > 1 ? 'fewer' : 'more') + ' moles of gas (' + (dir === 'f' ? 'products' : 'reactants') + ').';
+    } else if(volCh){
+      reason = (stress === 'inertP' ? 'At constant total pressure the argon makes the vessel bigger, so the reacting gases are diluted. ' : '') + (g === 0 ? 'Both sides have the same number of moles of gas (Δn = 0), so ' + (f > 1 ? 'multiplying' : 'dividing') + ' every concentration by the same factor leaves Q equal to K: no shift.'
+        : 'Every gas concentration is multiplied by ' + fstr + ' and Δn(gas) = ' + signed(g) + ', so Q is multiplied by ' + fpow() + ': Q = ' + q2s + (dir === 'f' ? ' < ' : ' > ') + 'K = ' + Ks + '. The net reaction runs ' + (dir === 'f' ? 'forward' : 'in reverse') + ', toward the side with ' + (f > 1 ? 'fewer' : 'more') + ' moles of gas (' + (dir === 'f' ? 'products' : 'reactants') + ').');
     } else if(stress === 'inert'){
       reason = 'Argon at constant volume changes no concentration in the K expression, so Q stays equal to K: no shift.';
     } else if(stress === 'catalyst'){
@@ -1983,10 +1994,13 @@
     }
     var steps = [];
     steps.push({ key: 'qk', kind: 'choice', label: 'Right after the change, what is different?', practice: '6.D', fixed: true, options: QK_OPTS.slice(), correct: what,
-      why: [what === 0 ? 'Right: only a temperature change changes K.' : 'Not this: only a temperature change changes K, and the temperature did not change.',
-        what === 1 ? 'Right: the change moved a concentration in the K expression, so Q changed; K depends only on temperature.' : what === 0 ? 'Not this: heating or cooling at constant volume does not change the concentrations, so Q is the same right after; K changes.' : 'Not this: ' + (stress === 'catalyst' ? 'a catalyst changes no concentration.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q.' : /Solid$/.test(stress) ? 'a pure solid is not in Q.' : 'with Δn = 0 the factor cancels in Q.'),
-        what === 2 ? 'Right: ' + (stress === 'catalyst' ? 'a catalyst changes neither Q nor K.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q, and the temperature is the same.' : /Solid$/.test(stress) ? 'a pure solid is not in Q or K, and the temperature is the same.' : 'with Δn = 0 the volume factor cancels in Q, and the temperature is the same.') : 'Not this: ' + (what === 0 ? 'the temperature changed, so K changed.' : 'a concentration in the K expression changed, so Q changed.')] });
-    if(what === 1){
+      why: [what === 0 ? 'Right: only a temperature change changes K.' + (combo ? ' The volume change moves every concentration, but with Δn = 0 the factor cancels in Q.' : '') : 'Not this: only a temperature change changes K, and the temperature did not change.',
+        what === 1 ? 'Right: the change moved a concentration in the K expression, so Q changed; K depends only on temperature.' : what === 0 ? (combo ? 'Not this: the concentrations change, but with Δn = 0 the volume factor cancels in Q, so Q is the same right after; the temperature changed, so K changes.' : 'Not this: heating or cooling at constant volume does not change the concentrations, so Q is the same right after; K changes.') : 'Not this: ' + (stress === 'catalyst' ? 'a catalyst changes no concentration.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q.' : /Solid$/.test(stress) ? 'a pure solid is not in Q.' : stress === 'inertP' ? 'the argon dilutes every gas by the same factor, and with Δn = 0 the factor cancels in Q.' : 'with Δn = 0 the factor cancels in Q.'),
+        what === 2 ? 'Right: ' + (stress === 'catalyst' ? 'a catalyst changes neither Q nor K.' : stress === 'inert' ? 'argon at constant volume changes no concentration in Q, and the temperature is the same.' : /Solid$/.test(stress) ? 'a pure solid is not in Q or K, and the temperature is the same.' : stress === 'inertP' ? 'the argon dilutes every gas by the same factor; with Δn = 0 the factor cancels in Q, and the temperature is the same.' : 'with Δn = 0 the volume factor cancels in Q, and the temperature is the same.') : 'Not this: ' + (what === 0 ? 'the temperature changed, so K changed.' : 'a concentration in the K expression changed, so Q changed.')] });
+    // named temperature, heated or cooled: the new K is given, and Q ÷ K says how far and which way (review 2026-12-22)
+    var ratioStep = named && dT ? { key: 'ratio', kind: 'num', label: 'At ' + (T + (hot ? dT : -dT)) + ' K, ' + Kname + ' = ' + M.fmt(K2, 3) + '. Calculate Q ÷ K right after the change.', hint: 'Q right after is the Q of the mixture right after the change; K is the new value.',
+      cell: M.cell(q2 / K2, 0.02, [{ value: K2 / q2, why: 'That is K ÷ Q, upside down.' }, { value: 1, why: 'Q no longer equals K: K moved with the temperature and Q did not.' }, { value: q2 / K, why: 'Use K at the new temperature, not the old one.' }]), unit: '', practice: '5.F' } : null;
+    if(what === 1 || f !== 1){
       var qm = [{ value: q0, why: 'That is Q before the change (equal to K). Use the concentrations right after the change.' }, { value: 1 / q2, why: 'That is the expression upside down: products over reactants.' },
         { value: M.Qflat(sp, c2), why: 'Raise each concentration to its coefficient in the balanced equation.' }];
       if(who > -1){ var cw = c0.slice(); cw[who] = Math.abs(c2[who] - c0[who]); qm.push({ value: M.Q(sp, cw), why: 'Use the new total ' + br(who) + ' (' + M.fmt(c2[who], 3) + ' M), not the change.' }); }
@@ -1994,17 +2008,20 @@
         qm.push({ value: M.Q(sp, c0.map(function(c, i){ return gasOf(sp[i]) ? c / f : 0; })), why: 'A smaller volume raises each concentration; a larger one lowers it. The factor goes the other way.' }); }
       steps.push({ key: 'qnew', kind: 'num', label: 'Calculate Q right after the change', hint: 'Q = ' + M.exprHtml(sp, false) + ', with the concentrations right after the change' + (f !== 1 ? ' (each gas concentration × ' + fstr + ')' : '') + '.', cell: M.cell(q2, 0.02, qm), unit: '', practice: '5.F' });
     }
+    if(ratioStep) steps.push(ratioStep);
     steps.push({ key: 'dir', kind: 'choice', label: 'Which way does the mixture shift to reach equilibrium again?', practice: '6.D', fixed: true, options: DIR_OPTS.slice(), correct: dirIdx,
       why: [dirIdx === 0 ? 'Right. ' + reason : 'Not forward. ' + reason, dirIdx === 1 ? 'Right. ' + reason : 'Not in reverse. ' + reason, dirIdx === 2 ? 'Right. ' + reason : 'It does shift. ' + reason] });
     var rateKey = null, rateWhy = '';
     if(!/Solid$/.test(stress)){
       var fwdG = sideGas(sp, -1), revG = sideGas(sp, 1);
-      if(stress === 'heat'){ rateKey = 0; rateWhy = 'Heating raises the share of collisions with at least the activation energy in both directions, so both rates increase (the ' + (endo ? 'forward, endothermic' : 'reverse, endothermic') + ' direction more).'; }
+      if(stress === 'heatCompress'){ rateKey = 0; rateWhy = 'Heating raises the share of collisions with at least the activation energy, and the smaller volume makes collisions more frequent, so both rates increase.'; }
+      else if(stress === 'coolExpand'){ rateKey = 1; rateWhy = 'Cooling lowers the share of collisions with at least the activation energy, and the larger volume makes collisions less frequent, so both rates decrease.'; }
+      else if(stress === 'heat'){ rateKey = 0; rateWhy = 'Heating raises the share of collisions with at least the activation energy in both directions, so both rates increase (the ' + (endo ? 'forward, endothermic' : 'reverse, endothermic') + ' direction more).'; }
       else if(stress === 'cool'){ rateKey = 1; rateWhy = 'Cooling lowers the share of collisions with at least the activation energy in both directions, so both rates decrease.'; }
       else if(stress === 'catalyst'){ rateKey = 0; rateWhy = 'The catalyst gives a path with a lower activation energy for both directions, so both rates increase by the same factor.'; }
       else if(stress === 'inert'){ rateKey = 6; rateWhy = 'At constant volume argon changes no concentration of a reacting gas, so neither rate changes.'; }
       else if(stress === 'compress'){ rateKey = fwdG && revG ? 0 : fwdG ? 2 : 3; rateWhy = 'Every gas concentration rises, so collisions are more frequent in each direction whose reactants include a gas' + (fwdG && revG ? ': both rates increase.' : fwdG ? '; the reverse reaction starts from solids only, so only the forward rate increases.' : '; the forward reaction starts from a solid only, so only the reverse rate increases.'); }
-      else if(stress === 'expand'){ rateKey = fwdG && revG ? 1 : fwdG ? 4 : 5; rateWhy = 'Every gas concentration falls, so collisions are less frequent in each direction whose reactants include a gas' + (fwdG && revG ? ': both rates decrease.' : fwdG ? '; the reverse reaction starts from solids only, so only the forward rate decreases.' : '; the forward reaction starts from a solid only, so only the reverse rate decreases.'); }
+      else if(stress === 'expand' || stress === 'inertP'){ rateKey = fwdG && revG ? 1 : fwdG ? 4 : 5; rateWhy = (stress === 'inertP' ? 'At constant pressure the argon makes the vessel bigger: e' : 'E') + 'very reacting gas concentration falls, so collisions are less frequent in each direction whose reactants include a gas' + (fwdG && revG ? ': both rates decrease.' : fwdG ? '; the reverse reaction starts from solids only, so only the forward rate decreases.' : '; the forward reaction starts from a solid only, so only the reverse rate decreases.'); }
       else if(stress === 'addR'){ rateKey = 2; rateWhy = 'More ' + nm(who) + ' collides more often, so the forward rate rises at once; the products have not changed yet, so the reverse rate has not.'; }
       else if(stress === 'removeR'){ rateKey = 4; rateWhy = 'Less ' + nm(who) + ' means fewer forward collisions, so the forward rate drops at once; the reverse rate has not changed yet.'; }
       else if(stress === 'addP'){ rateKey = 3; rateWhy = 'More ' + nm(who) + ' collides more often, so the reverse rate rises at once; the reactants have not changed yet, so the forward rate has not.'; }
@@ -2020,20 +2037,20 @@
     var eq = M.eqHtml(sp.map(function(s){ return { html: s.html, nu: s.nu, phase: s.phase || 'g' }; }));
     var amounts = gi.map(function(i){ return br(i) + ' = ' + M.fmt(c0[i], 3) + ' M'; });
     var solids = sp.filter(function(s){ return !gasOf(s); }).map(function(s){ return s.html; });
-    var text = '<p class="bt-eq">' + eq + ' &nbsp; ΔH° = ' + dHtext(rx.dH) + '</p><p>' + (solids.length ? 'Solid ' + M.list(solids) + ' and gaseous ' : 'A mixture of ') + M.list(gi.map(nm)) + (solids.length ? ' are' : ' is') + ' at equilibrium in a sealed vessel ' + (named ? 'at ' + T + ' K' : 'at a constant temperature') + ': ' + M.list(amounts) + ' (' + Kname + ' = ' + Ks + '). ' + sentence + '</p>';
+    var text = '<p class="bt-eq">' + eq + ' &nbsp; ΔH°&nbsp;=&nbsp;' + dHtext(rx.dH).replace(' ', '&nbsp;') + '</p><p>' + (solids.length ? 'Solid ' + M.list(solids) + ' and gaseous ' : 'A mixture of ') + M.list(gi.map(nm)) + (solids.length ? ' are' : ' is') + ' at equilibrium in a sealed vessel ' + (named ? 'at ' + T + ' K' : 'at a constant temperature') + ': ' + M.list(amounts) + ' (' + Kname + ' = ' + Ks + '). ' + sentence + '</p>';
     var newEq = null;
     if(what !== 0 || named){
       var Kt = what === 0 ? K2 : K;
       newEq = what === 2 ? c2.slice() : M.at(sp, c2, extentTo(sp, c2, Kt)).map(function(c, i){ return gasOf(sp[i]) ? c : 0; });
     }
     var sol = ['Before: Q = ' + Kname + ' = ' + Ks + (named ? ' at ' + T + ' K' : '') + '.'];
-    if(what === 0) sol.push('Right after: Q is still ' + M.fmt(q0, 3) + '; K ' + ((stress === 'heat') === endo ? 'rises' : 'falls') + (named ? ' to ' + M.fmt(K2, 3) + ' at ' + (T + (stress === 'heat' ? dT : -dT)) + ' K' : '') + '.');
+    if(what === 0) sol.push('Right after: Q is still ' + M.fmt(q2, 3) + '; K ' + (hot === endo ? 'rises' : 'falls') + (named ? ' to ' + M.fmt(K2, 3) + ' at ' + (T + (hot ? dT : -dT)) + ' K, so Q ÷ K = ' + M.fmt(q2 / K2, 3) : '') + '.');
     else if(what === 1) sol.push('Right after: Q = ' + M.exprHtml(sp, false) + ' = ' + q2s + '; K is still ' + Ks + '.');
-    else sol.push('Right after: Q and K are both still ' + Ks + '.');
+    else sol.push(f !== 1 ? 'Right after: Q = ' + M.exprHtml(sp, false) + ' = ' + q2s + ' (Δn = 0, the volume factor cancels); K is still ' + Ks + '.' : 'Right after: Q and K are both still ' + Ks + '.');
     sol.push(reason);
     if(rateWhy) sol.push(rateWhy);
     return { kind: 'eqk', type: 'shift', ctx: ctx.id, topic: ctx.topic, reaction: rx.id, stress: stress, T: T, dT: dT, f: f, who: who, solid: solid,
-      c0: c0, K: K, after: { c: c2, Q: q2, K: K2, T: named && dT ? T + (stress === 'heat' ? dT : -dT) : T, dir: dir }, dir: dir, what: what, newEq: newEq,
+      c0: c0, K: K, after: { c: c2, Q: q2, K: K2, T: named && dT ? T + (hot ? dT : -dT) : T, dir: dir }, dir: dir, what: what, newEq: newEq,
       text: text, steps: steps, solution: sol,
       fig: { kind: 'shift', species: sp.map(function(s){ return { html: s.html, nu: s.nu, phase: s.phase || 'g', draw: s.draw || null }; }), c0: c0, c2: c2, newEq: newEq, K: K, K2: K2, q2: q2, dir: dir, what: what } };
   }
@@ -2153,6 +2170,44 @@
   }
   /* generate(r, ctx, rx): one problem of the context's kind (rx: the context's reaction, for shift). Old drill links
      open a context with no kind: shift. */
+  /* Explore, Shift: the drawn molecules follow the exact extent X one whole reaction at a time (review 2026-12-22,
+     must fix 2). drawTarget: the whole-reaction count to draw now: round(X), never past the nearest step ne in the
+     direction the mixture moves (toward xe), and ne itself once X has reached xe. So the drawing moves one way only
+     and stops at ne. shiftWord: what the cause line may say for drawn extent k: 'at' once k is ne, else the way to
+     ne ('f' forward, 'r' reverse), which is the way Q compares with K (Q is monotone in k and ne is nearest K). */
+  function drawTarget(X, xe, ne){
+    if(Math.abs(X - xe) < 0.02) return ne;
+    var t = Math.round(X);
+    return xe >= 0 ? Math.min(t, Math.max(ne, 0)) : Math.max(t, Math.min(ne, 0));
+  }
+  function shiftWord(k, ne){ return k === ne ? 'at' : k < ne ? 'f' : 'r'; }
+  /* Particle counts for the drill's live beaker (review 2026-12-22, must fix 1). One particle stands for `per` M; the
+     scale is searched so that Q worked from the counts (count × per) is within `tol` of the Q printed at every state
+     shown, with at most `max` particles in any state (the beaker scales larger totals down, which would break the
+     ratios). states: [{ c: [concentrations], Q: printed Q }]. Returns { per, counts: [one object per state], err }, or
+     null when no scale works: the page then captions the beaker "not to scale" and states no M per particle. */
+  function beakerCounts(sp, states, max, tol){
+    max = max || 30; tol = tol == null ? 0.1 : tol;
+    var gi = []; sp.forEach(function(s, i){ if(gasOf(s)) gi.push(i); });
+    var mx = 0; states.forEach(function(st){ gi.forEach(function(i){ mx = Math.max(mx, st.c[i] || 0); }); });
+    if(!(mx > 0)) return null;
+    var best = null;
+    for(var m = 1.5; m <= max; m += 0.01){
+      var per = mx / m, worst = 0, big = 0, ok = true, out = [];
+      for(var k = 0; k < states.length && ok; k++){
+        var st = states[k], n = sp.map(function(s, i){ return gasOf(s) ? Math.max(st.c[i] > 0 ? 1 : 0, Math.round(st.c[i] / per)) : 0; });
+        var tot = gi.reduce(function(t, i){ return t + n[i]; }, 0);
+        if(tot > max){ ok = false; m = max + 1; break; }
+        var q = M.Q(sp, n.map(function(x){ return x * per; })), e = Math.abs(q / st.Q - 1);
+        if(!isFinite(e) || e > tol){ ok = false; break; }
+        worst = Math.max(worst, e); big = Math.max(big, tot); out.push(n);
+      }
+      if(!ok) continue;
+      var score = worst + 0.003 * big;
+      if(!best || score < best.score) best = { per: per, counts: out, err: worst, score: score };
+    }
+    return best ? { per: best.per, counts: best.counts, err: best.err } : null;
+  }
   function generate(r, ctx, rx){
     var kind = (ctx.types && ctx.types[0]) || 'shift';
     for(var t = 0; t < 200; t++){
@@ -2161,5 +2216,5 @@
     }
     throw new Error('eqk: no problem for ' + ctx.id);
   }
-  M.eqk = { dn: dn, Kp: Kp, Kc: Kc, Q: Qc, Ea: Ea, kf: kf, rates: rates, step: step, equilibrium: equilibrium, mb: mb, mbAbove: mbAbove, erfc: erfc, apply: apply, STRESS: STRESS, generate: generate, histogram: histogram, above: above, dnGas: dnGas, RATE_OPTS: RATE_OPTS };
+  M.eqk = { dn: dn, Kp: Kp, Kc: Kc, Q: Qc, Ea: Ea, kf: kf, rates: rates, step: step, equilibrium: equilibrium, mb: mb, mbAbove: mbAbove, erfc: erfc, apply: apply, STRESS: STRESS, generate: generate, histogram: histogram, above: above, dnGas: dnGas, RATE_OPTS: RATE_OPTS, beakerCounts: beakerCounts, drawTarget: drawTarget, shiftWord: shiftWord };
 })();
