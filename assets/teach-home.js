@@ -61,7 +61,7 @@
         var y = t0 + r * r0; line(y); put(need[r], P, y + (r0 - s) / 2, 'bad');
         el('lb', P + s + 16, y + r0 / 2 - 21, W - 2 * P - s - 16, [['span', x[0], 'font-size:18px;font-weight:900'], ['small', x[1]]]);
       });
-      var y1 = t0 + 3 * r0, per = ph ? 8 : Math.min(15, Math.floor((W - 2 * P) / (s + 3))), k1 = 0;
+      var y1 = t0 + 3 * r0, per = Math.min(ph ? 8 : 15, Math.floor((W - 2 * P) / (s + 3))), k1 = 0;
       line(y1); el('lb', P, y1 + 16, 200, [['small', 'Everyone else']]);
       NAMES.forEach(function(_, i){ if(need.indexOf(i) !== -1) return; put(i, P + (k1 % per) * (s + 3), y1 + 44 + Math.floor(k1 / per) * (s + g), 'dim'); k1++; });
     } else {
