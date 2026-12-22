@@ -199,7 +199,7 @@
     var K0 = energy(m1, m2, v1, v2), K1 = energy(m1, m2, a1, a2), cons = Math.abs(K1 - K0) <= 0.01 * K0;
     // The drop in K is the printed K before minus the printed K after.
     var k0s = fmt(K0, 3), k1s = fmt(K1, 3), drop = drop3(K0, K1);
-    var text = '<p>' + cartText(m1, v1, m2, v2) + ' After they collide, cart A moves at ' + F(a1, 3) + ' m/s and cart B at ' + F(a2, 3) + ' m/s.</p>' + DIR;
+    var text = '<p>' + cartText(m1, v1, m2, v2) + ' After they collide, cart A moves at ' + fmt(a1, 3) + ' m/s and cart B at ' + fmt(a2, 3) + ' m/s.</p>' + DIR;
     var steps = [
       num({ key: 'K0', label: 'What is the total kinetic energy before the collision?', unit: 'J', answer: K0, abs: 0.0005, mistakes: [
         { value: 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2 * (v2 ? 1 : 0) - (v2 ? m2 * v2 * v2 : 0), why: 'Kinetic energy is never negative, even for a cart moving left: v² is positive.' },

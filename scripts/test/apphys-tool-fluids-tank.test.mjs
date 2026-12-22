@@ -153,7 +153,7 @@ test('fluids-tank: the moving cause line says which way the object moves, not wh
         if (v > 0 && a < 0) downSlow++;
         if (v < 0 && Fb < Fg) upWhileFbLess++;
         if (v > 0 && Fb > Fg) downWhileFbMore++;
-      } else assert.ok(w.res.endsWith(a > 0 ? 'down' : 'up'), w.res);
+      } else { const net = Fg - Fb; assert.ok(Math.abs(net) < 0.02 * Fg ? w.res === 'coming to rest' : w.res.endsWith(net > 0 ? 'down' : 'up'), w.res); }
       assert.equal(w.cmp, Fb <= 1e-9 ? 'in the air: only its weight' : Fb > Fg ? 'buoyant force more than weight' : 'weight more than buoyant force');
     }
   }

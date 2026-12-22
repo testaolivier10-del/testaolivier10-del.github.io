@@ -114,13 +114,15 @@
      down (a·v), from the simulation itself; the comparison of weight and buoyant force is printed beside it. When the
      object slows while the weight-buoyancy difference points along its motion, it is the water's drag that slows it.
      "sinks" and "floats" are kept for where it ends (settle). Returns { cmp, cmpRole, res }. */
-  function motionWords(Fg, Fb, v, a){
+  function motionWords(Fg, Fb, v, a, liq){
+    var drag = 'the ' + (liq || 'water') + '\'s drag';
     var cmp = Fb <= 1e-9 ? 'in the air: only its weight' : Fb > Fg ? 'buoyant force more than weight' : Fb < Fg ? 'weight more than buoyant force' : 'buoyant force equals weight';
     var role = Fb > Fg ? 'fb' : 'fg';
-    if(Math.abs(v) < 0.005) return { cmp: cmp, cmpRole: role, res: 'at rest for an instant, about to move ' + (a > 0 ? 'down' : 'up') };
+    // near rest the acceleration is mostly drag, so the next move is read from the net of weight and buoyant force (recheck 2026-12-22)
+    if(Math.abs(v) < 0.005){ var net = Fg - Fb; return { cmp: cmp, cmpRole: role, res: Math.abs(net) < 0.02 * Math.max(Fg, 1e-9) ? 'coming to rest' : 'at rest for an instant, about to move ' + (net > 0 ? 'down' : 'up') }; }
     var dir = v > 0 ? 'down' : 'up', speeding = a * v > 0;
     var along = v > 0 ? Fg > Fb : Fb > Fg;
-    return { cmp: cmp, cmpRole: role, res: 'moving ' + dir + ', ' + (speeding ? 'speeding up' : along ? 'the water\'s drag slows it' : 'slowing down') };
+    return { cmp: cmp, cmpRole: role, res: 'moving ' + dir + ', ' + (speeding ? 'speeding up' : along ? drag + ' slows it' : 'slowing down') };
   }
 
   /* A spring scale lowers o until its bottom is hookDepth below the surface
@@ -213,7 +215,7 @@
               'A larger buoyant force would push the ' + (cube ? 'cube' : 'block') + ' up to the surface. With ρ_object > ρ_fluid, the displaced fluid weighs less than the ' + (cube ? 'cube' : 'block') + '.'], '2.C')
         ],
         solution: ['Fully submerged, so V_displaced = ' + (cube ? '(' + (side / 100) + ' m)³' : a / 100 + ' m × ' + b / 100 + ' m × ' + c / 100 + ' m') + ' = ' + f3(V) + ' m³.', 'F_b = ρ_fluid·V·g = ' + fl.rho + ' × ' + f3(V) + ' × 9.8 = ' + f3(Fb) + ' N (the density of the ' + (cube ? 'cube' : 'block') + ' does not enter).',
-          'F_g = ρ_object·V·g = ' + f3(Fg) + ' N, larger, so the ' + (cube ? 'cube' : 'block') + ' sinks and the floor pushes up with ' + f3(Fg - Fb) + ' N.']
+          'F_g = ρ_object·V·g = ' + f3(Fg) + ' N, larger, so the ' + (cube ? 'cube' : 'block') + ' sinks and the floor pushes up with ' + f3(Fg) + ' − ' + f3(Fb) + ' ≈ ' + f3(Fg - Fb) + ' N.']
       };
     },
     /* 8.3: floating: the fraction under the surface. */

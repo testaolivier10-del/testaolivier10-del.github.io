@@ -793,7 +793,7 @@
           parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: Math.abs(s.H2) < 0.005 ? 'balances the ' + fg : (s.H2 > 0 ? 'hand holds up ' : 'hand pushes down ') + N2(Math.abs(s.H2)) + ' N', role: 'hand' }];
         } else if(s.moving){
           // the forces set the acceleration, not the direction: the line says which way it moves and whether it speeds up
-          var mw = FT.motionWords(FT.mass(obj()) * GR, s.Fb, sim.state.v, sim.acc());
+          var mw = FT.motionWords(FT.mass(obj()) * GR, s.Fb, sim.state.v, sim.acc(), LIQ[st.buoy.fl]);
           parts = [{ t: mw.cmp, role: mw.cmpRole }, { t: mw.res, role: 'res' }];
         } else if(s.onFloor){
           parts = [{ t: 'all under: ' + fb, role: 'fb' }, { t: 'less than ' + fg, role: 'fg' }, { t: 'floor pushes ' + N2(s.N2) + ' N', role: 'res' }];
