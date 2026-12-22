@@ -105,3 +105,31 @@ to one pole, and every gamete's sign is counted from the chromatids drawn in it.
   the side panel says so, but a cold user may need the "?" line.
 - Count the chromosomes' figure is a schematic tree of cells with numbers, not drawn chromosomes (2n up to 78).
 - The sweep checks the Explore stage closely; Make this gamete's own stage is checked for presence and text size only.
+
+## Review fixes (2026-12-22)
+
+Review: `docs/tools-v2-reviews/bio-lean2-review-2026-12-22.md` (BLOCK, four must fixes, 14 should fixes; this tool's
+share below, the rest in the operons brief).
+- Must fix 1: `refHtml()` runs in `tap()` and in the replay's end callback, so "?" names the stuck pair or sisters and
+  shows gametes 3, 3, 4, 2 and zygotes 6, 6, 7, 5 right after the tap (both tabs). Test: `apbio-tools-lean2.test.mjs`.
+- Must fix 2: `mSay` writes into the visible `.mei2-mfb` line (a live region already), so "One error at a time …" and
+  every tap confirmation are seen. The screen reader only `mLive` is gone.
+- Should fixes: the dropdown reads "Count the chromosomes" (shared `skillTool` gets `pickLabel` / `pickSub`, an option
+  only this tool and operons pass); exact counts keep their off-by-one slips (`helpN`: drops only a slip the grader
+  accepts; other kinds keep the old rule), with new slips (1 normal gamete after a meiosis I error, 3 after meiosis II);
+  "an onion plant" (`art()`); the zygote hint names trisomy, monosomy and neither; "?" no longer mentions M / P labels
+  or a crossing over switch; the action row has room above it at 390.
+- Depth (owner: every kind deep). New kinds in `genMei` (`bio-skill-problems.js`), old modes, ids and step keys kept:
+  `stage` (chromosomes and chromatids in a named cell at metaphase II or a gamete, after a meiosis I or II error; the
+  cell is ringed and every number hidden), `origin` (the n + 1 gamete holds homologs or identical sisters: which
+  division, its partner gamete, how many normal), `sex` and `sexinv` (contexts with `xy: true`, the nine mammals: X
+  and Y nondisjunction in either parent; the inverse XXY / XYY / XXX question with where the chromosomes came from),
+  `named` (human: trisomy 21, 18, 13), `luinv`, `lumat`, `luzyg`. `diagnose` now says at most one error happened.
+  The validator recomputes every new key through its own token model of one pair through meiosis (`tokMeiosis`), and
+  for `sexinv` checks that exactly one parent and division can make the stated child. Contested points:
+  `meiosis-practice-sex-chromosomes`, `meiosis-practice-stage-counts` in `docs/apbio-needs-author.md`.
+- Pool sizes (300 draws a context; distinct problems / distinct answer sets): mi 40 / 17, mii 80 / 17, diagnose
+  139 / 51, zygote 60 / 51, lineups 15 / 13, stage 308 / 53, origin 522 / 34, sex 95 / 32, sexinv 45 / 32, named 6 / 2,
+  luinv 15 / 13, lumat 15 / 13, luzyg 9 / 8. Floors on both in `FLOORS` (validator), enforced by the content check.
+- Verified: apbio tests (85 pass), content check, `build-apbio --check`, `check-site`, `check-weight`,
+  `check-legibility` on both pages, meiosis sweep at 390 and 1440 light and dark (76 states, 0 failures).

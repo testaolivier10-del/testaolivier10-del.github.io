@@ -106,3 +106,31 @@ and CAP move, polymerase runs or stops, and the mRNA and enzyme counts follow th
 - Predict the cell has only 56 situations (the model's whole space); repeats come sooner in the trp kind.
 - lacZ⁻ cells still "see" allolactose (model simplification, logged as operons-v2-picture).
 - Which mutant?'s flasks are small on a phone; the table in the side panel carries the numbers.
+
+## Review fixes (2026-12-22)
+
+Review: `docs/tools-v2-reviews/bio-lean2-review-2026-12-22.md`.
+- Must fix 3: `whyOf` uses `why.OcToo` / `why.trpOcToo` ("the operator could not be bound by a repressor either")
+  when the strain makes no repressor; Oᶜ alone keeps its old line. Test: `apbio-tools-lean2.test.mjs`.
+- Must fix 4: every lacZ⁻ Predict the cell problem states "As in most textbook problems, assume lactose still gives
+  allolactose in this strain (real lacZ⁻ cells need a lab inducer such as IPTG …)", and the Which mutant? caption adds
+  `why.Zassume` when a lacZ⁻ strain is the answer or an option. The validator fails a lacZ⁻ problem without it.
+- Should fixes: dropdown reads "Predict the cell" (shared `pickLabel` option); `genOp` paragraphs balanced; "Going
+  further" no longer names a mode that is gone; at 390 the promoter and operator are wider (polymerase 82 wide) so RNA
+  polymerase and the repressor no longer overlap, and Normal genes sits above the gauge; dark DNA parts brighter with a
+  stronger edge; cause line "mRNA but no new enzyme"; the clock's words change every minute (only the bar is
+  throttled); the Which mutant? fieldset keeps its bottom border above Check; "CAP site" named under its stretch on
+  wide screens (too narrow on a phone).
+- Depth (owner: every kind deep). Three new contexts, old ids (`op-lac`, `op-lac2`, `op-trp`) and step keys kept:
+  `op-lac-time` and `op-trp-time` (ask `time`: wild-type cells settled, then lactose added, moved from glucose to
+  lactose, lactose taken away, glucose added; trp taken away or added; at 1, 2, 4, 10, 20, 40 or 80 min: is the
+  repressor on, how far mRNA and enzyme have moved, and for a fall the percent left with no new synthesis) and
+  `op-lac-cap` (ask `cap`: crp⁻ or cya⁻ with lacI⁺ or ⁻ and lacZ⁺ or ⁻, cAMP added in some media without glucose).
+  `ApBioMath.operon.state` gets optional `crp`, `cya`, `camp` fields (no change without them). Graded tryptophan levels
+  were not added: the model is on or off and leaves attenuation out (`operons-trp-levels`). The validator recomputes
+  every key from its own rules and an Euler integration of the time course, and fails a time that sits near a class
+  border. Contested points: `operons-practice-cap-mutants`, `operons-practice-time-course`, `operons-trp-levels`.
+- Pool sizes (300 draws a context; distinct problems / answer sets): lac 48 / 6, trp 8 / 2 (the whole single copy
+  space), lac time 28 / 17, trp time 14 / 10, lac CAP mutants 46 / 6. Floors on both in the validator's `FLOORS`.
+- Verified: apbio tests, content check, `build-apbio --check`, `check-site`, `check-weight`, `check-legibility`,
+  operons sweep at 390 and 1440 light and dark (68 states, 0 failures).
