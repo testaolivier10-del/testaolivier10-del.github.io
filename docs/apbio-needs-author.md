@@ -310,6 +310,17 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   also tries the other arrangements); one nondisjunction at a time; no sex chromosomes; every
   chromatid counts as equal DNA. So with crossing over the model's gamete count (4<sup>n</sup>
   over all line-ups) is far below real meiosis. The box states each rule. Confirm acceptable.
+- **meiosis-v2-picture** (open, 2026-12-21; tools v2 rebuild, `docs/tools-v2-bio-meiosis-nondisjunction-brief.md`).
+  The Explore picture leaves crossing over out (it is described and counted in "?") and draws a meiosis I error as the
+  stuck pair dragged whole to one pole with both kinetochores on that pole's fibers. Real meiosis I errors more often
+  come from homologs that lost their chiasmata or premature separation of sister chromatids; the textbook depiction
+  is kept. The meiosis II spindle is drawn at right angles to the meiosis I spindle (as in many cells) and the four
+  gametes as equal cells (true of sperm; in oocytes meiosis is unequal and makes polar bodies). Confirm acceptable.
+- **meiosis-practice-karyotypes** (open, 2026-12-21; Count the chromosomes). The practice organisms' diploid numbers:
+  yellow fever mosquito 6, fruit fly 8, thale cress 10, roundworm (C. elegans hermaphrodite) 12, garden pea 14, onion 16,
+  corn 20, rice 24, tomato 24, pig 38, cat 38, mouse 40, rabbit 44, human 46, chimpanzee 48, zebrafish 50, cow 60, horse
+  64, dog 78, chicken 78 (standard reference values; chicken counts its microchromosomes). Problems treat 2n as an even
+  count of homologous pairs including the sex chromosomes, and ask about a nondisjunction of any one pair.
 
 - **trisomy21-origin-numbers** (open, 5.2; Unit 5 authoring). `meiosis-genetic-diversity-s1` uses approximate
   rates of trisomy 21 births by maternal age (6, 8, 11, 26, 91, 333 per 10,000 at 20-45, rounded from the
@@ -345,6 +356,12 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   and is the larger effect in some studies. For your exam: the cAMP-CAP explanation is the one expected; items avoid
   keying anything that inducer exclusion would contradict. The lac and trp operons are used by name although the 2025
   framework reportedly no longer names them (see map-enrichment); every item describes the operon in its stimulus.
+- **operons-v2-picture** (open, 2026-12-21; tools v2 rebuild, `docs/tools-v2-bio-operons-brief.md`). The Explore
+  picture moves the repressor and CAP within the first minute and a half after a change and then follows the model's
+  mRNA and enzyme time course (each drawn ribbon or enzyme stands for 10 units, so the basal leak of 1 draws nothing).
+  Lactose turns into allolactose at once (also in lacZ⁻ cells, which in reality need a lab inducer); glucose acts only
+  through cAMP and CAP. "Which mutant?" uses a trp super-repressor (binds the operator with or without tryptophan) as a
+  distractor only; such trpR mutants exist but the model does not hold them. Confirm acceptable.
 - **lens-induction** (open, 6.6, `bio-cell-specialization-19`). The optic-cup transplant and filter result are the
   classic textbook account; lens induction actually involves several earlier signals, and transplant results differ by
   species. Kept as a simplified example of induction by a diffusing signal.
