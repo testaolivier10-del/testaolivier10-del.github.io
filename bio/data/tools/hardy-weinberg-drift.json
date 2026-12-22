@@ -642,5 +642,367 @@
         "sample": "<p>The bottlenecked population will most likely have less genetic variation. With only 5 adults (10 alleles) for two generations, drift changes p a lot by chance and can lose one allele entirely. When the population grows back to 1,000, it carries the survivors' allele frequencies, and an allele that was lost does not return without mutation or migration. The population that stayed at 1,000 keeps p near 0.5 and both alleles.</p>"
       }
     ]
+  },
+  "practice": {
+    "about": "Predict the population (tools v2 2026-12-22): kind hwd in bio-skill-problems.js, every number from ApBioMath.popgen. ask: sel (one generation of selection against a phenotype), flow (gene flow, one and t generations), mate (non-random mating, F), het (heterozygote advantage, q* = s / (s + t)), found (founders carrying no copy, (1 − q)^(2n)), force (which force, and what it changes).",
+    "contexts": [
+      {
+        "id": "hwd-sel",
+        "topic": "natural-selection",
+        "ask": "sel",
+        "variants": [
+          {
+            "say": "Ground beetles live on a beach where {what}.",
+            "rec": "birds pick off pale beetles on the dark sand",
+            "dom": "birds pick off dark beetles on the pale sand",
+            "allele": "pale",
+            "plural": "beetles",
+            "recWord": "pale and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Deer mice live on a lava field where {what}.",
+            "rec": "owls catch light mice on the black rock",
+            "dom": "owls catch dark mice on the pale sand at its edge",
+            "allele": "light fur",
+            "plural": "mice",
+            "recWord": "light and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Moths rest on tree bark where {what}.",
+            "rec": "birds find light moths on the sooty bark",
+            "dom": "birds find dark moths on the pale, lichen-covered bark",
+            "allele": "light wing",
+            "plural": "moths",
+            "recWord": "light and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Snails live on a forest floor where {what}.",
+            "rec": "thrushes find pale snails on the dark leaf litter",
+            "dom": "thrushes find dark snails on the pale grass",
+            "allele": "pale shell",
+            "plural": "snails",
+            "recWord": "pale and easy to see",
+            "domWord": "dark and easy to see"
+          }
+        ]
+      },
+      {
+        "id": "hwd-flow",
+        "topic": "population-genetics",
+        "ask": "flow",
+        "variants": [
+          {
+            "say": "Lizards on a small island are joined each generation by a few lizards that drift over on logs from the mainland.",
+            "place": "island population",
+            "source": "mainland"
+          },
+          {
+            "say": "A wild sunflower population near a farm receives pollen from the crop field every year.",
+            "place": "wild population",
+            "source": "crop field"
+          },
+          {
+            "say": "An island pack of wolves is joined each generation by wolves that cross the winter ice from the mainland.",
+            "place": "island pack",
+            "source": "mainland"
+          },
+          {
+            "say": "A pond population of frogs is joined each spring by frogs from a large lake nearby.",
+            "place": "pond population",
+            "source": "lake"
+          }
+        ]
+      },
+      {
+        "id": "hwd-mate",
+        "topic": "hardy-weinberg",
+        "ask": "mate",
+        "variants": [
+          {
+            "say": "A population of pea plants often self-pollinates."
+          },
+          {
+            "say": "In a captive herd of gazelles, many matings are between relatives."
+          },
+          {
+            "say": "A small population of island birds often mates with close relatives."
+          },
+          {
+            "say": "A weed reproduces partly by self-fertilizing."
+          }
+        ]
+      },
+      {
+        "id": "hwd-het",
+        "topic": "natural-selection",
+        "ask": "het",
+        "variants": [
+          {
+            "say": "In a population of land snails, heterozygotes survive the cold and the heat best."
+          },
+          {
+            "say": "In a population of field mice, heterozygotes resist a common parasite best."
+          },
+          {
+            "say": "In a population of a grass on old mine soil, heterozygotes grow best."
+          },
+          {
+            "say": "In a population of fruit flies in a lab, heterozygotes leave the most offspring."
+          }
+        ]
+      },
+      {
+        "id": "hwd-found",
+        "topic": "population-genetics",
+        "ask": "found",
+        "variants": [
+          {
+            "say": "A storm carries {n} ground beetles to an empty island, where they found a new population."
+          },
+          {
+            "say": "A flood carries {n} seeds of a riverbank plant to a new sandbar, where they found a new population."
+          },
+          {
+            "say": "{n} finches blown off course found a new population on a distant island."
+          },
+          {
+            "say": "A boat carries {n} mice to a small island, where they found a new population."
+          }
+        ]
+      },
+      {
+        "id": "hwd-force",
+        "topic": "population-genetics",
+        "ask": "force",
+        "scenes": [
+          {
+            "id": "drift-wander",
+            "force": "Genetic drift",
+            "what": 0,
+            "text": "A population of {N} {org} lives on a small island. Over 40 generations the frequency of a neutral allele, one with no effect on survival or reproduction, wanders from 0.50 to 0.{p2}, with no migrants and no new mutations.",
+            "fill": [
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "snails"
+              },
+              {
+                "org": "mice"
+              }
+            ],
+            "nums": {
+              "N": [
+                12,
+                40
+              ],
+              "p2": [
+                10,
+                30
+              ]
+            }
+          },
+          {
+            "id": "drift-storm",
+            "force": "Genetic drift",
+            "what": 0,
+            "text": "A storm kills all but {k} of the {org} on an island, at random: who survived had nothing to do with their genes. Among the survivors one allele is now much rarer than before.",
+            "fill": [
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "birds"
+              }
+            ],
+            "nums": {
+              "k": [
+                4,
+                12
+              ]
+            }
+          },
+          {
+            "id": "drift-founder",
+            "force": "Genetic drift",
+            "what": 0,
+            "text": "{k} {org} blown to a new island start a colony. An allele that is rare on the mainland happens to be common among them, and it stays common in the colony.",
+            "fill": [
+              {
+                "org": "finches"
+              },
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              }
+            ],
+            "nums": {
+              "k": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "sel-color",
+            "force": "Natural selection",
+            "what": 1,
+            "text": "On dark lava rock, owls catch pale {org} more often than dark ones. Over {g} generations the allele for dark color rises from 0.3 to 0.8.",
+            "fill": [
+              {
+                "org": "mice"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "beetles"
+              }
+            ],
+            "nums": {
+              "g": [
+                15,
+                40
+              ]
+            }
+          },
+          {
+            "id": "sel-antibiotic",
+            "force": "Natural selection",
+            "what": 1,
+            "text": "A population of bacteria, a few of which already carry a resistance allele, is treated with an antibiotic for {g} days. The resistant cells survive and divide; the others die.",
+            "nums": {
+              "g": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "sel-drought",
+            "force": "Natural selection",
+            "what": 1,
+            "text": "After a drought, only the finches with deep beaks can crack the large, hard seeds that are left, and they raise most of the next generation's young."
+          },
+          {
+            "id": "flow-pollen",
+            "force": "Gene flow",
+            "what": 2,
+            "text": "Every year pollen blows from a field of crop {crop} into a wild population nearby, and at one gene the wild plants become more like the crop.",
+            "fill": [
+              {
+                "crop": "sunflowers"
+              },
+              {
+                "crop": "squash"
+              },
+              {
+                "crop": "rice"
+              }
+            ]
+          },
+          {
+            "id": "flow-wolves",
+            "force": "Gene flow",
+            "what": 2,
+            "text": "Each winter about {k} wolves cross the ice from the mainland and join an island pack, which had been losing alleles the mainland still has.",
+            "nums": {
+              "k": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "id": "flow-fish",
+            "force": "Gene flow",
+            "what": 2,
+            "text": "Hatchery {fish} released into a river breed with the wild fish there, and the wild population's allele frequencies move toward the hatchery stock's.",
+            "fill": [
+              {
+                "fish": "salmon"
+              },
+              {
+                "fish": "trout"
+              }
+            ]
+          },
+          {
+            "id": "mate-self",
+            "force": "Non-random mating",
+            "what": 3,
+            "text": "A population of {plant} mostly self-pollinates. Over {g} generations the share of heterozygous plants falls while the frequency of each allele stays the same.",
+            "fill": [
+              {
+                "plant": "pea plants"
+              },
+              {
+                "plant": "wheat"
+              },
+              {
+                "plant": "a weed"
+              }
+            ],
+            "nums": {
+              "g": [
+                3,
+                8
+              ]
+            }
+          },
+          {
+            "id": "mate-relatives",
+            "force": "Non-random mating",
+            "what": 3,
+            "text": "In a captive herd of {org}, most matings are between relatives. More young are homozygous for recessive alleles, but the allele frequencies have not changed.",
+            "fill": [
+              {
+                "org": "gazelles"
+              },
+              {
+                "org": "wolves"
+              },
+              {
+                "org": "cheetahs"
+              }
+            ]
+          },
+          {
+            "id": "mut-new",
+            "force": "Mutation",
+            "what": 4,
+            "text": "A copying error in a germ cell of one {org} changes one base in a gene, making an allele that no individual in the population had before.",
+            "fill": [
+              {
+                "org": "mouse"
+              },
+              {
+                "org": "fruit fly"
+              },
+              {
+                "org": "bird"
+              }
+            ]
+          },
+          {
+            "id": "mut-virus",
+            "force": "Mutation",
+            "what": 4,
+            "text": "In a virus population, a change in one base of the gene for a surface protein creates a version of the gene never seen before in that population."
+          }
+        ]
+      }
+    ]
   }
 }
