@@ -5,20 +5,9 @@
    assets/tool-data/dose-response.json). The frame is ApEnvTools.modes
    (Explore, then Test yourself) on the Tool Studio.
 
-   Explore, three scenes (the Scene switch):
-     Dose        100 test mice beside the dose-response curve. Drag along the
-                 curve (or the Dose slider): the mice that die at that dose
-                 turn grey, the readout gives the percent, and the threshold
-                 (no effect) and the LD50 (half died) are marked with their
-                 guides. Pick one of three invented chemicals; "Compare all
-                 three" draws every curve: lower LD50, more toxic.
-     Food chain  biomagnification: water, zooplankton, small fish, large
-                 fish, fish-eating bird, each with its concentration in ppm
-                 (dots and a log-scale bar), "× factor" on every arrow.
-     One fish    bioaccumulation: one fish over its life, intake faster than
-                 excretion, its tissue concentration rising with age.
-   The two words are kept apart by scene and by color: biomagnification
-   (across trophic levels) and bioaccumulation (one organism, over time).
+   Explore (tools v2, docs/tools-v2-apenv-dose-response-brief.md; kit assets/course/tool-kit2.js): three tabs, Dose
+   (a cage of 100 mice beside the curves on a clipboard), Food chain (water to osprey in a lake) and One fish (one
+   trout over its life), kept apart on purpose. See explore() below.
    Test yourself: ApEnvTools.drill over the model's generate(), with a stage
    figure from the problem's own numbers that reveals a value only after its
    step is answered. */
@@ -101,307 +90,499 @@
     T.modes(app, { slug: 'dose-response',
       explore: function(host){ ex = explore(host, data); },
       quiz: function(host){ quiz(host, data); },
+      onShow: function(m){ if(ex) ex.shown(m); },
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
-  /* The first-run tip sits just above its target; an empty slot is opened
-     there while the tip shows, so it never covers another control. */
-  function hintSlot(s, target, text, before){
-    if(!target) return;
-    var slot = document.createElement('div');
-    slot.className = 'env-tipslot'; slot.setAttribute('aria-hidden', 'true');
-    (before || target).parentNode.insertBefore(slot, before || target);
-    var h = s.hint({ target: target, text: text });
-    if(!h){ slot.remove(); return; }
-    var EV = ['pointerdown', 'keydown', 'input', 'change'];
-    function done(e){ if(e && e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; slot.remove(); EV.forEach(function(t){ s.root.removeEventListener(t, done, true); }); if(h.place) h.place(); }
-    EV.forEach(function(t){ s.root.addEventListener(t, done, true); });
-    if(h.place) h.place();
-  }
+  /* ------------------------------------------------------------ explore (tools v2)
+     docs/tools-v2-apenv-dose-response-brief.md; kit assets/course/tool-kit2.js. Three tabs, one idea each, kept apart on
+     purpose (the exam's trap: bioaccumulation and biomagnification are different):
+       Dose: a lab bench with a cage of 100 mice and three bottles, the dose-response curves on a clipboard; drag the
+         dose along the chosen curve: the mice that the curve says die at that dose lie still and turn grey (the count
+         is read off the drawn mice), the LD50 is marked once the knob passes 50%.
+       Food chain: a lake in cross section, water to osprey; drag up the chain: at each step the predator eats many of
+         the prey (drawn swimming in) and their chemical adds up in its body. The dots are exact place value (a small
+         dot = the water's level, then 10, 100, 1,000 and 10,000 times it), so 625 is 6 + 2 + 5 dots.
+       One fish: a single trout; drag its age: it takes in mercury faster than it gets rid of it, so the dots in its
+         body pile up year by year while the water stays the same. */
+  var DCH = [{ id: 'x', name: 'Insecticide X', short: 'X' }, { id: 'y', name: 'Herbicide Y', short: 'Y' }, { id: 'z', name: 'Solvent Z', short: 'Z' }];
+  var FACTORS = [2, 3, 5, 10];
+  var UNITS = [1, 10, 100, 1000, 10000];
+  var FISH_MAX = 0.5, FISH_DOT = 0.02, AGE_MAX = 12;
+  function placeDigits(n){ var out = [], u = UNITS.length - 1; n = Math.round(n); for(; u >= 0; u--){ var k = Math.floor(n / UNITS[u]); n -= k * UNITS[u]; for(var i = 0; i < k; i++) out.push(u); } return out; }
 
-  /* ------------------------------------------------------------ explore */
   function explore(host, data){
-    var E = data.explore || {}, view = 'dose', chem = 0, dose = 20, all = false, factor = 10, age = 4, c0 = E.c0 || 0.00002;
-    var FACT = E.factors || [2, 5, 10, 20], touched = false, LS = null, nid = T.nid('dr');
-    var CH = D.CHEMICALS, LD = CH.map(function(c){ return D.ld50(c.points); }), TH = CH.map(function(c){ return D.threshold(c.points); });
-    var MAXD = CH[0].points[CH[0].points.length - 1][0];
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem dr-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Dose and response</h2>' +
-      '<div class="dr-fig"><svg class="dr-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '<div class="dr-ctl">' +
-        '<div class="ls-seg dr-views" role="group" aria-label="Scene">' + VIEWS.map(function(x){ return '<button type="button" data-v="' + x.v + '" aria-pressed="false">' + x.label + '</button>'; }).join('') + '</div>' +
-        '<div class="dr-grp dr-grp-dose"><div class="ls-seg dr-chems" role="group" aria-label="Chemical">' + CH.map(function(c, i){ return '<button type="button" data-c="' + i + '" aria-pressed="false">' + esc(c.name.split(' ')[0]) + ' ' + esc(c.name.split(' ')[1]) + '</button>'; }).join('') + '</div></div>' +
-        '<div class="dr-grp dr-grp-chain"></div><div class="dr-grp dr-grp-fish"></div>' +
-      '</div>' +
-      '<div class="dr-say"></div>' +
-      T.moreHtml('<label class="bt-radio dr-opt"><input type="checkbox" class="dr-all"> Compare all three chemicals on one graph</label><p class="bt-small">The three chemicals are invented for practice.</p>', 'compare chemicals') +
-      '<div class="dr-nums"></div><p class="sr-only dr-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.dr-live'));
-    var cue = T.cue('Drag along the curve: find the dose where half the mice die.');
-    $('.dr-ctl').insertBefore(cue.el, $('.dr-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var svg = $('.dr-svg');
-    var sDose = T.slider({ label: 'Dose', min: 0, max: MAXD, step: 1, value: dose, unit: 'mg/kg', onInput: function(v){ act(); dose = v; draw(); words(); say(doseLine()); } });
-    $('.dr-grp-dose').appendChild(sDose.el);
-    var sF = T.slider({ label: 'Concentration factor per step up', min: 0, max: FACT.length - 1, step: 1, value: FACT.indexOf(factor) > -1 ? FACT.indexOf(factor) : 0, onInput: function(v){ act(); factor = FACT[v]; draw(); words(); say(chainLine()); } });
-    relabel(sF, function(v){ return '× ' + FACT[v]; });
-    factor = FACT[+sF.input.value];
-    $('.dr-grp-chain').appendChild(sF.el);
-    var sA = T.slider({ label: 'Age of the fish', min: 0, max: 12, step: 1, value: age, unit: 'years', onInput: function(v){ act(); age = v; draw(); words(); say(fishLine()); } });
-    $('.dr-grp-fish').appendChild(sA.el);
-    function relabel(s, fn){
-      var out = s.el.querySelector('output'), inp = s.input;
-      function show(){ out.textContent = fn(+inp.value); inp.setAttribute('aria-valuetext', fn(+inp.value)); }
-      inp.addEventListener('input', show); s.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', show); });
-      var set0 = s.set; s.set = function(v, fire){ set0(v, fire); show(); }; show();
+    var K = window.LevlKit2, EX = data.explore || {};
+    var st = { tab: 'dose', chem: 'x', dose: 30, lv: 0, fi: 3, age: 0, mode: 'explore', take: false, seenLD: {} };
+    var LS = null, G = null, lastW = 0, lastH = 0, tour = null, raf = 0, anim = null;
+    var C0 = EX.c0 || 0.00002;
+    try{ var q0 = new URLSearchParams(location.search).get('ch'); if(q0 === 'dose' || q0 === 'chain' || q0 === 'fish') st.tab = q0; }catch(e){}
+    var stage = document.createElement('div'); stage.className = 'drv';
+    var tabs = K.tabs({ label: 'Dose and response', value: st.tab, big: true, items: [{ value: 'dose', label: 'Dose' }, { value: 'chain', label: 'Food chain' }, { value: 'fish', label: 'One fish' }], onChange: function(v){ hideCue(false); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { dose: 'How the dose decides how many in a test group die', chain: 'How a lasting chemical concentrates up a food chain', fish: 'How one animal builds up a chemical over its life' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'drv-scene';
+    sceneBox.innerHTML = '<svg class="drv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="drv-bg"></g><g class="drv-mid"></g><g class="drv-top"></g></svg><div class="drv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.drv-bg'), gMid = svg.querySelector('.drv-mid'), gTop = svg.querySelector('.drv-top'), fade = sceneBox.querySelector('.drv-fade');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'drv-lines';
+    var cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'drv-ref';
+
+    function chem(){ return D.CHEMICALS.filter(function(c){ return c.id === st.chem; })[0]; }
+    function nameOf(id){ return DCH.filter(function(c){ return c.id === id; })[0].name; }
+    var LD = {}; D.CHEMICALS.forEach(function(c){ LD[c.id] = D.ld50(c.points); });
+    var DMAX = D.CHEMICALS[0].points[D.CHEMICALS[0].points.length - 1][0];
+
+    /* ---------------------------------------------------- geometry */
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 96 : 84;
+      if(phone) return clamp(window.innerHeight - lh - 40, 500, 640);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 26, 400, 820);
     }
-    function onClick(e){
-      var b = e.target.closest('.dr-views button');
-      if(b){ setView(b.getAttribute('data-v')); return; }
-      var c = e.target.closest('.dr-chems button');
-      if(c){ act(); chem = +c.getAttribute('data-c'); sync(); draw(); words(); say(CH[chem].name + '. LD50 ' + LD[chem] + ' mg/kg. ' + doseLine()); }
-    }
-    host.addEventListener('click', onClick);
-    $('.dr-all').addEventListener('change', function(e){ act(); all = e.target.checked; draw(); words(); });
-    function setView(v){ if(v === view) return; act(); view = v; sync(); draw(); words(); say(v === 'dose' ? doseLine() : v === 'chain' ? chainLine() : fishLine()); }
-    function sync(){
-      var root = LS ? LS.root : host;
-      root.querySelectorAll('.dr-views button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
-      root.querySelectorAll('.dr-chems button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-c') === chem)); });
-      ['dose', 'chain', 'fish'].forEach(function(k){ var el = $('.dr-grp-' + k); if(el) el.hidden = k !== view; });
-      var o = $('.dr-opt'); if(o) o.hidden = view !== 'dose';
-      if(LS && LS.setupRow) LS.setupRow.setup(view === 'dose' ? (all ? 'All three chemicals' : CH[chem].name) : view === 'chain' ? 'Water ' + ppm(c0) : 'Lake trout');
+    function geo(W){
+      var g = { W: W, phone: W <= 640, wide: W >= 900 }, H = availH(g.phone);
+      g.H = H; g.f = g.phone ? { lab: 12, num: 13, small: 11.5, pill: 12.5 } : { lab: 13.5, num: 15, small: 12.5, pill: 14 };
+      // Dose: the bench (bottles and cage) and the clipboard
+      if(g.wide){ g.bench = { x: 0, y: 0, w: Math.round(W * 0.48), h: H }; g.clip = { x: g.bench.w, y: 0, w: W - g.bench.w, h: H }; }
+      else { var ch = Math.round(H * 0.5); g.clip = { x: 0, y: 0, w: W, h: ch }; g.bench = { x: 0, y: ch, w: W, h: H - ch }; }
+      var Cb = g.clip, pad = g.phone ? 14 : 22;
+      g.board = { x: Cb.x + pad, y: Cb.y + pad + 6, w: Cb.w - 2 * pad, h: Cb.h - 2 * pad - 6 };
+      var Bd = g.board;
+      g.pl = { L: Bd.x + (g.phone ? 44 : 58), R: Bd.x + Bd.w - (g.phone ? 14 : 22), T: Bd.y + (g.phone ? 46 : 58), B: Bd.y + Bd.h - (g.phone ? 40 : 48) };
+      var P = g.pl;
+      g.X = function(d){ return P.L + (P.R - P.L) * d / DMAX; };
+      g.Y = function(v){ return P.B - (P.B - P.T) * v / 100; };
+      // the bench: three bottles on a shelf, the cage under them
+      var Bn = g.bench, shelfH = g.phone ? 74 : 104;
+      g.shelf = { x: Bn.x + 10, y: Bn.y + (g.wide ? 18 : 8), w: Bn.w - 20, h: shelfH };
+      var cy0 = g.shelf.y + shelfH + (g.phone ? 8 : 18), cyb = Bn.y + Bn.h - (g.phone ? 10 : 22);
+      var cell = Math.min((Bn.w - (g.phone ? 24 : 60)) / 10, (cyb - cy0 - 28) / 10);
+      g.cage = { x: Bn.x + (Bn.w - cell * 10) / 2, y: cy0 + 24, cell: cell };
+      g.bottles = DCH.map(function(c, i){ var bw = Math.min(g.phone ? 74 : 96, (g.shelf.w - 20) / 3 - 10), gx = g.shelf.x + (g.shelf.w - 3 * bw - 2 * 16) / 2 + i * (bw + 16); return { x: gx, y: g.shelf.y + 4, w: bw, h: shelfH - 8 }; });
+      // Food chain: water to osprey up a diagonal of the lake
+      g.sky = Math.round(H * (g.phone ? 0.2 : 0.24));
+      var x0 = W * (g.phone ? 0.13 : 0.1), x1 = W * (g.phone ? 0.84 : 0.86), y0 = H * 0.8, y1 = g.sky * 0.62;
+      g.lvXY = [0, 1, 2, 3, 4].map(function(i){ var t = i / 4; return [x0 + (x1 - x0) * t, i === 4 ? y1 : y0 + (H * 0.36 - y0) * (i / 3)]; });
+      g.lvR = g.phone ? [22, 22, 30, 44, 42] : [28, 28, 40, 64, 60];
+      // the climb knob rides a line under the chain (water to under the osprey); names and numbers sit above each one
+      var off = g.phone ? 46 : 64, yl = function(k){ return y0 + (H * 0.36 - y0) * (k / 3); };
+      g.chainTrack = [x0, yl(0) + off, x1, yl(4) + off];
+      // the dot key and the factor knob sit in the lake's empty lower right corner (the chain climbs from the lower left)
+      g.keyAt = [W - (g.phone ? 10 : 18), H - (g.phone ? 112 : 104)];
+      g.ftrack = [W - (g.phone ? 170 : 240), H - (g.phone ? 30 : 34), W - (g.phone ? 36 : 50), H - (g.phone ? 30 : 34)];
+      // One fish
+      g.fish = { x: W * (g.wide ? 0.42 : 0.46), y: g.sky + (H - g.sky) * 0.44 };
+      g.atrack = [W * 0.12, H - (g.phone ? 28 : 34), W * (g.wide ? 0.7 : 0.88), H - (g.phone ? 28 : 34)];
+      return g;
     }
 
-    /* ------------------------------------------------- numbers and words */
-    function resp(i, d){ return D.responseAt(CH[i].points, d == null ? dose : d); }
-    function doseLine(){ var r = resp(chem); return CH[chem].name + ' at ' + dose + ' mg/kg: ' + Math.round(r) + ' of 100 mice die' + (dose <= TH[chem] ? ' (at or below the threshold, no effect seen).' : Math.abs(dose - LD[chem]) < 0.5 ? ', the LD50.' : '.'); }
-    function levels(){ return D.chainLevels(c0, factor); }
-    function chainLine(){ var L = levels(); return 'Factor ' + factor + ' per step. ' + D.CHAIN.map(function(c, i){ return c.name + ' ' + ppm(L[i]); }).join(', ') + '.'; }
-    var CMAX = 1.2;
-    function fishC(a){ return D.accumulate(CMAX, a); }
-    function fishLine(){ return 'A ' + age + '-year-old trout holds ' + F(fishC(age), 2) + ' ppm mercury in its tissue.'; }
-    function words(){
-      var head, sub = '', why;
-      if(view === 'dose'){
-        var r = resp(chem);
-        head = dose + ' mg/kg: ' + Math.round(r) + '% of the mice die.';
-        sub = dose <= TH[chem] ? 'At or below the threshold (' + TH[chem] + ' mg/kg): no effect seen.' : Math.abs(dose - LD[chem]) < 0.5 ? 'This is the LD50: the dose that kills half the test population.' : r < 50 ? 'Keep going: the LD50 is where the curve crosses 50%.' : 'Past the LD50 (' + LD[chem] + ' mg/kg): most of the test population dies.';
-        if(all) sub += ' Lowest LD50, most toxic: ' + CH[0].name + '.';
-        why = doseWhy();
-      } else if(view === 'chain'){
-        var L = levels();
-        head = 'Biomagnification: ' + ppm(L[0]) + ' in the water becomes ' + ppm(L[4]) + ' in the bird.';
-        sub = 'That is ' + big(Math.round(L[4] / L[0])) + ' times the water, a factor of ' + factor + ' at each of 4 steps (' + factor + '^4).';
-        why = chainWhy();
-      } else {
-        head = 'Bioaccumulation: at ' + age + ' years this trout holds ' + F(fishC(age), 2) + ' ppm.';
-        sub = 'It takes in mercury faster than it gets rid of it, so the amount in one fish rises with age.';
-        why = fishWhy();
-      }
-      T.explain($('.dr-say'), '<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), why);
-      nums();
-      if(LS){
-        LS.caption('<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), 'explore');
-        // pass 2: every number a pill repeated is already on the picture (mice header, curve point, chain labels) or the slider
-        LS.pills([], 'left', 'explore'); LS.pills([], 'right', 'explore');
-      }
-    }
-    function doseWhy(){
-      return '<p><b>The dose-response curve.</b> A toxicity test gives groups of animals increasing doses (mg of chemical per kg of body mass) and records the percent that respond. Here the response is death.</p>' +
-        '<p><b>Threshold.</b> Below some dose there is no observed effect: the flat start of the curve. For ' + esc(CH[chem].name) + ' that is ' + TH[chem] + ' mg/kg.</p>' +
-        '<p><b>LD50</b> is the dose that kills 50% of the test population: across from 50% on the y-axis to the curve, then down. ' + esc(CH[chem].name) + ': ' + LD[chem] + ' mg/kg. <b>A lower LD50 means a more toxic chemical</b>, because less of it kills half the animals. Of the three, ' + esc(CH[0].name) + ' (' + LD[0] + ' mg/kg) is the most toxic.</p>' +
-        '<p><b>Per kg.</b> Doses are per kg of body mass, so a small animal or a child is harmed by a smaller total amount: multiply by body mass for the whole dose.</p>';
-    }
-    function chainWhy(){
-      return '<p><b>Why concentrations rise.</b> Persistent, fat-soluble chemicals (DDT, mercury, PCBs) are stored in fat instead of being excreted. Each predator eats many prey and keeps nearly all of their chemical, while most of the prey\'s mass is used for energy (the 10% rule).</p>' +
-        '<p><b>Count the steps.</b> With a factor of ' + factor + ' per step, 4 steps from water to bird multiply by ' + factor + '^4 = ' + big(Math.pow(factor, 4)) + '. Top predators carry the most: DDT thinned the eggshells of ospreys, eagles and pelicans.</p>' +
-        '<p><b>Keep the words apart.</b> <span class="dr-k-mag">Biomagnification</span>: the increase from one trophic level to the next. <span class="dr-k-acc">Bioaccumulation</span>: the build-up in one organism over its life (the One fish scene).</p>';
-    }
-    function fishWhy(){
-      return '<p><b>Bioaccumulation</b> happens inside one organism: every day it takes in a little of a persistent chemical with its food and water, and gets rid of it more slowly, so the amount in its tissue rises with age.</p>' +
-        '<p><b>Why it matters.</b> Older, larger fish carry more mercury, so fish advisories tell people (especially pregnant women and children) to eat fewer large, long-lived fish such as tuna and swordfish.</p>' +
-        '<p><b>Not the same as biomagnification</b>, which compares different trophic levels (the Food chain scene).</p>';
-    }
-    function nums(){
-      var box = $('.dr-nums'), h = '';
-      if(view === 'dose'){
-        var show = all ? [0, 1, 2] : [chem];
-        h = '<h3 class="ls-title-l">Test results: percent of the test population that died</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dose-response test results"><table class="ls-tbl"><caption class="sr-only">Percent responding at each dose</caption><thead><tr><th scope="col">Dose (mg/kg)</th>' + show.map(function(i){ return '<th scope="col">' + esc(CH[i].name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          CH[0].points.map(function(p, k){ return '<tr><th scope="row">' + p[0] + '</th>' + show.map(function(i){ return '<td class="r">' + CH[i].points[k][1] + '%</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-          '<p class="bt-small">' + show.map(function(i){ return esc(CH[i].name) + ': threshold ' + TH[i] + ' mg/kg, LD50 ' + LD[i] + ' mg/kg'; }).join('; ') + '. Invented data for practice.</p>';
-      } else if(view === 'chain'){
-        var L = levels();
-        h = '<h3 class="ls-title-l">Concentration at each trophic level</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Concentrations up the food chain"><table class="ls-tbl"><caption class="sr-only">ppm at each level</caption><thead><tr><th scope="col">Level</th><th scope="col">Setup</th><th scope="col">ppm</th></tr></thead><tbody>' +
-          D.CHAIN.map(function(c, i){ return '<tr><th scope="row">' + esc(c.name) + '</th><td>' + D.dec(c0) + ' × ' + factor + '^' + i + '</td><td class="r">' + D.dec(L[i]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      } else {
-        h = '<h3 class="ls-title-l">Mercury in one trout, by age</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Mercury by age"><table class="ls-tbl"><caption class="sr-only">ppm by age</caption><thead><tr><th scope="col">Age (years)</th><th scope="col">ppm in tissue</th></tr></thead><tbody>' +
-          [0, 1, 2, 4, 6, 8, 10, 12].map(function(a){ return '<tr' + (a === age ? ' class="hl"' : '') + '><th scope="row">' + a + '</th><td class="r">' + F(fishC(a), 2) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="bt-small">An explanatory curve (intake faster than excretion, leveling off), not data from a real lake.</p>';
-      }
-      box.innerHTML = h;
+    /* ---------------------------------------------------- helpers */
+    var NS = 'http://www.w3.org/2000/svg';
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; x0 = clamp(x0, 4, G.W - w - 4); return '<g class="drv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function hash(i, s){ var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
+    function grp(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function defsOnce(){
+      if(defs.childNodes.length) return;
+      defs.innerHTML =
+        '<linearGradient id="drv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="drv-sky0"/><stop offset="1" class="drv-sky1"/></linearGradient>' +
+        '<linearGradient id="drv-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="drv-lake0"/><stop offset="1" class="drv-lake1"/></linearGradient>' +
+        '<linearGradient id="drv-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="drv-wood0"/><stop offset="1" class="drv-wood1"/></linearGradient>' +
+        // a mouse (side view, facing right, about 22 x 12, feet at 0)
+        '<g id="drv-mouse"><path class="drv-m-tail" d="M-8 -4 C-13 -3 -14 -8 -18 -7"/><ellipse class="drv-m-b" cx="0" cy="-4.5" rx="8.5" ry="4.6"/><circle class="drv-m-b" cx="8" cy="-6" r="3.4"/><circle class="drv-m-ear" cx="6.8" cy="-9" r="2.1"/><circle class="drv-m-e" cx="9.6" cy="-6.6" r="0.75"/><path class="drv-m-l" d="M-4 -0.5 L-4.5 0.6 M3 -0.5 L3.4 0.6"/></g>' +
+        '<g id="drv-zoo"><ellipse class="drv-zoo-b" cx="0" cy="0" rx="7" ry="10"/><path class="drv-zoo-a" d="M-5 -7 q-12 -6 -14 -14 M5 -7 q12 -6 14 -14 M-4 8 l-4 8 M4 8 l4 8"/><circle class="drv-eye" cx="0" cy="-5" r="1.8"/></g>' +
+        '<g id="drv-minnow"><path class="drv-mn-b" d="M-14 0 Q-2 -9 12 0 Q-2 9 -14 0 Z M-14 0 L-22 -6 L-22 6 Z"/><circle class="drv-eye" cx="7" cy="-1.6" r="1.4"/></g>' +
+        '<g id="drv-trout"><path class="drv-tr-b" d="M-46 0 C-30 -17 10 -21 40 -6 C46 -3 48 2 40 6 C10 21 -30 17 -46 0 Z"/><path class="drv-tr-t" d="M-44 0 L-62 -15 L-58 0 L-62 15 Z"/><path class="drv-tr-f" d="M-6 -15 L4 -24 L12 -14 Z M-4 14 L6 21 L10 13 Z"/><path class="drv-tr-s" d="M-30 1 C-12 6 18 6 38 1"/><circle class="drv-eye" cx="33" cy="-3" r="2.4"/></g>' +
+        '<g id="drv-osprey"><path class="drv-os-w" d="M-6 -4 C-24 -30 -52 -30 -66 -18 C-46 -18 -28 -10 -12 4 Z M6 -4 C24 -30 52 -30 66 -18 C46 -18 28 -10 12 4 Z"/><ellipse class="drv-os-b" cx="0" cy="2" rx="10" ry="16"/><circle class="drv-os-h" cx="0" cy="-14" r="7.5"/><path class="drv-os-k" d="M-1 -10 L0 -4 L2 -10 Z"/><path class="drv-os-m" d="M-7 -15 L7 -15"/><path class="drv-os-tl" d="M-6 16 L0 26 L6 16 Z"/></g>';
     }
 
-    /* ---------------------------------------------------- the picture */
-    function size(){ var rc = $('.dr-fig').getBoundingClientRect(); return [Math.max(300, Math.min(1500, Math.round(rc.width) || 640)), Math.max(320, Math.min(1000, Math.round(rc.height) || 480))]; }
-    var GEO = null;
-    function draw(){
-      var wh = size(), Wd = wh[0], H = wh[1];
-      svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + H); svg.setAttribute('width', Wd); svg.setAttribute('height', H);
-      var out = view === 'dose' ? doseScene(Wd, H) : view === 'chain' ? chainScene(Wd, H) : fishScene(Wd, H);
-      svg.innerHTML = out.svg; svg.setAttribute('aria-label', out.label);
-      svg.classList.toggle('is-drag', view === 'dose');
+    /* ---------------------------------------------------- controls on the picture */
+    var LEVEL_NAMES = ['Water', 'Zooplankton', 'Small fish', 'Trout', 'Osprey'];
+    function curveAt(d){ return D.responseAt(chem().points, d); }
+    var knob = K.handle(layer, { key: 'apenv-dose-knob', label: 'Dose: drag along the dose-response curve (mg per kg of body mass)', value: st.dose, min: 0, max: DMAX, step: 5,
+      at: function(v){ return G ? [G.X(v), G.Y(curveAt(v))] : [0, 0]; },
+      pick: function(x){ if(!G) return null; return clamp(Math.round((x - G.pl.L) / (G.pl.R - G.pl.L) * DMAX / 5) * 5, 0, DMAX); },
+      dir: function(v){ if(!G) return 0; var a = [G.X(Math.max(0, v - 5)), G.Y(curveAt(Math.max(0, v - 5)))], b = [G.X(Math.min(DMAX, v + 5)), G.Y(curveAt(Math.min(DMAX, v + 5)))]; return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; },
+      valuetext: function(v){ return v + ' mg/kg: ' + Math.round(curveAt(v)) + ' of 100 mice die'; },
+      tag: function(v){ return v + ' mg/kg'; }, tagSide: function(v){ return curveAt(v) > 70 ? 'down' : 'up'; },
+      bounds: function(){ return G ? [G.board.x, G.board.y, G.board.x + G.board.w, G.board.y + G.board.h] : null; },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ tourDid('dose'); st.dose = v; st.take = false; paint(); },
+      onEnd: function(){ if(st.dose >= LD[st.chem]){ st.seenLD[st.chem] = true; st.take = true; paint(); } } });
+    var bottleTaps = DCH.map(function(c){ return K.tap(layer, { label: c.name + ': test this chemical (invented for practice)', box: [0, 0, 10, 10], pressed: c.id === st.chem, chip: false,
+      onClick: function(){ hideCue(true); tourDid('bottle'); st.chem = c.id; st.take = false; bottleTaps.forEach(function(t, i){ t.pressed(DCH[i].id === c.id); }); knob.value(st.dose); paint(); } }); });
+    var climb = K.drag(layer, { key: 'apenv-dose-chain', label: 'Up the food chain: drag from the water to the osprey', min: 0, max: 4, step: 1, value: st.lv, chip: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return LEVEL_NAMES[Math.round(v)] + ': ' + grp(Math.pow(FACTORS[st.fi], Math.round(v))) + ' times the water'; },
+      tag: function(v){ return LEVEL_NAMES[Math.round(v)]; }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); tourDid('climb'); stepTo(Math.round(v)); } });
+    var fKnob = K.drag(layer, { label: 'How many times the concentration grows at each step up', min: 0, max: FACTORS.length - 1, step: 1, value: st.fi, quiet: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return 'times ' + FACTORS[Math.round(v)] + ' each step'; }, tag: function(v){ return '×' + FACTORS[Math.round(v)] + ' each step'; }, tagSide: 'left',
+      onInput: function(v){ hideCue(true); st.fi = Math.round(v); stopAnim(); st.take = false; paint(); } });
+    var ageKnob = K.drag(layer, { key: 'apenv-dose-age', label: 'The trout\'s age: drag it older', min: 0, max: AGE_MAX, step: 1, value: st.age, chip: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return Math.round(v) + ' years old: ' + fishC(v).toFixed(2) + ' ppm of mercury'; }, tag: function(v){ return 'Age ' + Math.round(v); }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); tourDid('age'); var a = Math.round(v), was = st.age; st.age = a; st.take = false; if(a > was) eat(a - was); paint(); },
+      onEnd: function(){ if(st.age >= AGE_MAX){ st.take = true; paint(); } } });
+    var cue = K.cue(layer, { key: 'apenv-dose-knob', text: 'Drag the dose', side: 'below', at: function(){ return G ? cueAt() : [0, 0]; } });
+    function cueAt(){ if(st.tab === 'dose') return [G.X(st.dose), G.Y(curveAt(st.dose)) + 30]; if(st.tab === 'chain') return [G.chainTrack[0] + 20, G.chainTrack[1] - 44]; return [G.atrack[0] + 20, G.atrack[1] - 44]; }
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      stopAll(); st.tab = v; st.take = false; hideCue(false);
+      head.purpose(PURPOSE[v]);
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      xfade(); layoutNow(true); refHtml();
     }
-    var ORDER = M.shuffle(M.rng(23), Array.apply(null, Array(100)).map(function(_, i){ return i; }));
-    function doseScene(Wd, H){
-      var phone = Wd < 640, g = [];
-      // On a phone the 100 mice sit 10 to a row beside a key, about twice the old size (tool-audit: mice 12 px).
-      var gridBox = phone ? { x: 8, y: 8, w: Wd - 16, h: Math.round(H * 0.46) } : { x: 16, y: 16, w: Math.round(Wd * 0.34), h: H - 32 };
-      var plot = phone ? { x0: 46, x1: Wd - 14, y0: gridBox.y + gridBox.h + 40, y1: H - 64 } : { x0: gridBox.x + gridBox.w + 64, x1: Wd - 20, y0: 44, y1: H - 64 };
-      // the mice
-      var cols = 10, rows = 100 / cols, cw = gridBox.w / cols, chh = (gridBox.h - 26 - (phone ? 0 : 22)) / rows, sz = Math.min(cw, chh);
-      var deadN = Math.round(resp(chem));
-      g.push('<text class="dr-h" x="' + gridBox.x + '" y="' + (gridBox.y + 12) + '">100 test mice, ' + dose + ' mg/kg</text><text class="dr-h dr-c-bad" x="' + (gridBox.x + gridBox.w) + '" y="' + (gridBox.y + 12) + '" text-anchor="end">' + deadN + ' died</text>');
-      var gx = gridBox.x + (gridBox.w - cols * sz) / 2, gy = gridBox.y + 22 + (gridBox.h - 26 - (phone ? 0 : 22) - rows * sz) / 2;
-      // a key, so dead and alive differ by shape and word, not only by colour
-      var kx = phone ? gx + cols * sz + 8 : gridBox.x + 4, ky = phone ? gy + sz * 1.2 : gy + rows * sz + 16, ks = phone ? Math.max(14, sz * 0.86) : sz * 0.7;
-      if(phone && gx > 70){ kx = gridBox.x + 2; gx = gridBox.x + gridBox.w - cols * sz; }
-      g.push(mouse(kx + ks * 0.6, ky, ks, false) + '<text class="dr-key" x="' + (kx + ks * 1.4) + '" y="' + (ky + 4) + '">alive</text>' +
-        mouse(kx + ks * 0.6, ky + ks * 1.6, ks, true) + '<text class="dr-key" x="' + (kx + ks * 1.4) + '" y="' + (ky + ks * 1.6 + 4) + '">died</text>');
-      for(var k = 0; k < 100; k++){
-        var c = k % cols, rr = Math.floor(k / cols), dead = ORDER.indexOf(k) < deadN;
-        g.push(mouse(gx + (c + 0.5) * sz, gy + (rr + 0.55) * sz, sz * 0.86, dead));
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function stopAll(){ stopAnim(); }
+    function stopAnim(){ cancelAnimationFrame(raf); raf = 0; if(anim && anim.done) anim.done(); anim = null; }
+
+    /* ---------------------------------------------------- Dose */
+    var ORDER = (function(){ var a = []; for(var i = 0; i < 100; i++) a.push(i); a.sort(function(p, q){ return hash(p, 41) - hash(q, 41); }); var rank = []; a.forEach(function(m, k){ rank[m] = k; }); return rank; })();
+    function drawDoseStatic(){
+      var B = G.bench, Cb = G.clip, Bd = G.board, P = G.pl, f = G.f, out = [];
+      out.push('<rect x="0" y="0" width="' + G.W + '" height="' + G.H + '" class="drv-wall"/>');
+      // the bench top under everything on the left
+      out.push('<rect class="drv-bench" x="' + B.x + '" y="' + r1(B.y + B.h - (G.phone ? 8 : 16)) + '" width="' + B.w + '" height="' + (G.phone ? 8 : 16) + '"/>');
+      // the shelf
+      var S0 = G.shelf; out.push('<rect class="drv-shelf" x="' + r1(S0.x) + '" y="' + r1(S0.y + S0.h - 6) + '" width="' + r1(S0.w) + '" height="7" rx="2"/>');
+      // the cage: a tray with bars
+      var cg = G.cage, cw = cg.cell * 10;
+      out.push('<rect class="drv-tray" x="' + r1(cg.x - 8) + '" y="' + r1(cg.y - 10) + '" width="' + r1(cw + 16) + '" height="' + r1(cw + 18) + '" rx="8"/>');
+      out.push('<rect class="drv-bedding" x="' + r1(cg.x - 4) + '" y="' + r1(cg.y - 6) + '" width="' + r1(cw + 8) + '" height="' + r1(cw + 10) + '" rx="6"/>');
+      // the clipboard
+      out.push('<rect class="drv-clipb" x="' + r1(Bd.x - 6) + '" y="' + r1(Bd.y - 6) + '" width="' + r1(Bd.w + 12) + '" height="' + r1(Bd.h + 12) + '" rx="10"/><rect class="drv-paper" x="' + r1(Bd.x) + '" y="' + r1(Bd.y) + '" width="' + r1(Bd.w) + '" height="' + r1(Bd.h) + '" rx="4"/>');
+      out.push('<rect class="drv-clip" x="' + r1(Bd.x + Bd.w / 2 - 34) + '" y="' + r1(Bd.y - 12) + '" width="68" height="18" rx="5"/>');
+      // the plot: grid, ticks, axis names
+      [0, 25, 50, 75, 100].forEach(function(v){ out.push('<line class="drv-grid' + (v === 50 ? ' is-50' : '') + '" x1="' + P.L + '" x2="' + P.R + '" y1="' + r1(G.Y(v)) + '" y2="' + r1(G.Y(v)) + '"/>' + T_(P.L - 7, G.Y(v) + 4, v + '%', 'drv-tk', 'end', f.small)); });
+      for(var d = 0; d <= DMAX; d += G.phone ? 60 : 40){ out.push('<line class="drv-tick" x1="' + r1(G.X(d)) + '" x2="' + r1(G.X(d)) + '" y1="' + P.B + '" y2="' + (P.B + 4) + '"/>' + T_(G.X(d), P.B + f.small + 5, String(d), 'drv-tk', 'middle', f.small)); }
+      out.push('<line class="drv-axis" x1="' + P.L + '" x2="' + P.R + '" y1="' + P.B + '" y2="' + P.B + '"/><line class="drv-axis" x1="' + P.L + '" x2="' + P.L + '" y1="' + P.T + '" y2="' + P.B + '"/>');
+      out.push(T_(P.L - (G.phone ? 34 : 44), P.T - 14, 'Mice that died (of 100)', 'drv-axl', 'start', f.small));
+      out.push(T_((P.L + P.R) / 2, P.B + f.small * 2 + 12, 'Dose (mg per kg of body mass)', 'drv-axl', 'middle', f.small));
+      gBg.innerHTML = out.join('');
+      gMid.innerHTML = ''; gTop.innerHTML = '';
+      E.curves = mk('g'); gMid.appendChild(E.curves);
+      E.ld = mk('g'); gMid.appendChild(E.ld);
+      E.bot = mk('g'); gMid.appendChild(E.bot);
+      // 100 mice, one element each; a mouse that dies only changes its class
+      E.mice = mk('g', 'drv-mice'); gMid.appendChild(E.mice);
+      var s = cg.cell / 19;
+      E.m = [];
+      for(var i = 0; i < 100; i++){ var row = Math.floor(i / 10), col = i % 10, mx = cg.x + (col + 0.5) * cg.cell + (hash(i, 3) - 0.5) * cg.cell * 0.18, my = cg.y + (row + 0.72) * cg.cell;
+        var g = mk('g', 'drv-mo', { transform: 'translate(' + r1(mx) + ' ' + r1(my) + ') scale(' + (hash(i, 5) < 0.5 ? -s : s).toFixed(3) + ' ' + s.toFixed(3) + ')' });
+        var inner = mk('use', 'drv-mu'); inner.setAttribute('href', '#drv-mouse'); g.appendChild(inner); E.mice.appendChild(g); E.m.push(g); }
+      E.pills = mk('g'); gTop.appendChild(E.pills);
+    }
+    var E = {};
+    function paintDose(){
+      var P = G.pl, f = G.f, ch = chem(), d = st.dose, resp = curveAt(d), dead = Math.round(resp), L = LD[st.chem];
+      // curves: the chosen one bold, the other two faint for comparison, each named at its right end
+      var cv = [];
+      D.CHEMICALS.forEach(function(c){ if(c.id === st.chem) return; cv.push('<polyline class="drv-curve is-' + c.id + ' is-faint" points="' + c.points.map(function(q){ return r1(G.X(q[0])) + ',' + r1(G.Y(q[1])); }).join(' ') + '"/>'); });
+      cv.push('<polyline class="drv-curve is-' + ch.id + '" points="' + ch.points.map(function(q){ return r1(G.X(q[0])) + ',' + r1(G.Y(q[1])); }).join(' ') + '"/>');
+      ch.points.forEach(function(q){ cv.push('<circle class="drv-pt is-' + ch.id + '" cx="' + r1(G.X(q[0])) + '" cy="' + r1(G.Y(q[1])) + '" r="2.6"/>'); });
+      // curve names: at the 50% crossing, beside the line
+      var placed = [];
+      D.CHEMICALS.forEach(function(c){ var x = G.X(LD[c.id]), y = G.Y(50), t = c.id === st.chem ? nameOf(c.id) : nameOf(c.id).split(' ')[1];
+        var ly = c.id === 'x' ? y - 22 : c.id === 'y' ? y - 22 : y - 22, lx = x - 8;
+        if(c.id === st.chem) return;   // the chosen curve is named by its bottle and the cause line
+        placed.push([lx, ly]);
+        cv.push(T_(lx, ly, t, 'drv-cn is-' + c.id + ' is-faint', 'end', f.small)); });
+      E.curves.innerHTML = cv.join('');
+      // the LD50: drawn once the knob has reached 50% on this curve
+      var ldh = [];
+      if(d >= L){ ldh.push('<path class="drv-guide" d="M' + P.L + ' ' + r1(G.Y(50)) + ' H' + r1(G.X(L)) + ' V' + P.B + '"/><circle class="drv-ld" cx="' + r1(G.X(L)) + '" cy="' + r1(G.Y(50)) + '" r="5"/>'); ldh.push(pill(G.X(L) + 8, G.Y(50) + 22, 'LD50 = ' + L + ' mg/kg', 'is-ld', f.small, 'start')); }
+      E.ld.innerHTML = ldh.join('');
+      // bottles
+      var bo = [];
+      G.bottles.forEach(function(b, i){ var c = DCH[i], on = c.id === st.chem, nx = b.x + b.w / 2, bw = b.w * 0.42, bh = b.h * 0.62, by = b.y + b.h - 4 - bh;
+        bo.push('<g class="drv-bottle is-' + c.id + (on ? ' is-on' : '') + '"><rect class="drv-bt-g" x="' + r1(nx - bw / 2) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(bh) + '" rx="' + r1(bw * 0.22) + '"/><rect class="drv-bt-n" x="' + r1(nx - bw * 0.22) + '" y="' + r1(by - bh * 0.18) + '" width="' + r1(bw * 0.44) + '" height="' + r1(bh * 0.2) + '" rx="2"/><rect class="drv-bt-l" x="' + r1(nx - bw / 2 + 3) + '" y="' + r1(by + bh * 0.32) + '" width="' + r1(bw - 6) + '" height="' + r1(bh * 0.4) + '" rx="2"/>' +
+          T_(nx, by + bh * 0.32 + bh * 0.2 + f.small * 0.36, c.short, 'drv-bt-t', 'middle', f.small) + T_(nx, b.y + f.small - 2, G.phone ? c.name.split(' ')[0] : c.name, 'drv-bt-name' + (on ? ' is-on' : ''), 'middle', f.small) + '</g>'); });
+      E.bot.innerHTML = bo.join('');
+      // mice: the ones the curve says die at this dose lie still (by a fixed order of sensitivity)
+      var n = 0;
+      E.m.forEach(function(m, i){ var down = ORDER[i] < dead; m.classList.toggle('is-down', down); if(down) n++; });
+      G.deadDrawn = n;
+      var cg = G.cage, pt = [];
+      pt.push(pill(cg.x + cg.cell * 5, cg.y - 10 - (G.phone ? 12 : 14), n + ' of 100 died', 'drv-count', f.pill));
+      if(dead === 0) pt.push(pill(G.X(d) + 6, G.Y(0) - 18, d === 0 ? 'No dose' : 'No deaths yet', 'is-quiet', f.small, 'start'));
+      E.pills.innerHTML = pt.join('');
+      // cause line (from the drawn mice)
+      var rel = d < L ? 'below its LD50 (' + L + ')' : d === L ? 'at its LD50' : 'above its LD50 (' + L + ')';
+      if(st.take) cause.take('Lower LD50, more toxic: ' + nameOf(st.chem) + ' kills half the mice at ' + L + ' mg/kg' + (st.chem === 'x' ? '; Solvent Z needs 160.' : st.chem === 'z' ? '; Insecticide X needs only 40.' : '; Insecticide X needs only 40, Solvent Z 160.'));
+      else cause.set([{ t: nameOf(st.chem) + ', ' + d + ' mg/kg', role: 'ch-' + st.chem }, { t: n + ' of 100 died', role: 'dead' }, { t: rel, role: 'ld' }]);
+      live.textContent = cause.text();
+      knob.place();
+    }
+
+    /* ---------------------------------------------------- Food chain */
+    function lvC(k){ return C0 * Math.pow(FACTORS[st.fi], k); }
+    function ppmTxt(v){ return D.dec(v) + ' ppm'; }
+    function drawChainStatic(){
+      var W = G.W, H = G.H, sk = G.sky, out = [];
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + (sk + 2) + '" fill="url(#drv-sky)"/>');
+      out.push('<path class="drv-hills" d="M0 ' + r1(sk) + ' C' + r1(W * 0.2) + ' ' + r1(sk - 30) + ' ' + r1(W * 0.45) + ' ' + r1(sk - 12) + ' ' + r1(W * 0.6) + ' ' + r1(sk - 26) + ' C' + r1(W * 0.75) + ' ' + r1(sk - 38) + ' ' + r1(W * 0.9) + ' ' + r1(sk - 18) + ' ' + W + ' ' + r1(sk - 24) + ' V' + r1(sk + 2) + ' H0Z"/>');
+      out.push('<rect x="0" y="' + r1(sk) + '" width="' + W + '" height="' + r1(H - sk) + '" fill="url(#drv-lake)"/>');
+      out.push('<path class="drv-bed" d="M0 ' + r1(H - 12) + ' C' + r1(W * 0.3) + ' ' + r1(H - 22) + ' ' + r1(W * 0.6) + ' ' + r1(H - 8) + ' ' + W + ' ' + r1(H - 16) + ' V' + H + ' H0Z"/>');
+      for(var w = 0; w < 10; w++){ var wx = hash(w, 3) * W, wy = sk + 10 + hash(w, 5) * 18; out.push('<path class="drv-wave" d="M' + r1(wx) + ' ' + r1(wy) + ' q6 -3 12 0 t12 0"/>'); }
+      for(var p = 0; p < 7; p++){ var px = hash(p, 8) * W; out.push('<path class="drv-weed" d="M' + r1(px) + ' ' + r1(H - 12) + ' q-6 -24 2 -44 q6 -14 0 -30"/>'); }
+      gBg.innerHTML = out.join('');
+      gMid.innerHTML = ''; gTop.innerHTML = '';
+      E.links = mk('g'); gMid.appendChild(E.links);
+      E.orgs = mk('g'); gMid.appendChild(E.orgs);
+      E.prey = mk('g'); gMid.appendChild(E.prey);
+      E.dots = mk('g'); gMid.appendChild(E.dots);
+      E.pills = mk('g'); gTop.appendChild(E.pills);
+      E.key = mk('g'); gTop.appendChild(E.key);
+    }
+    var DOT_R = [2.3, 3.6, 5.2, 7, 9];
+    /* place-value dots for n units inside an ellipse (cx, cy, rx, ry), biggest first, never overlapping */
+    function dotsIn(n, cx, cy, rx, ry, seed){
+      var ds = placeDigits(n), out = [], cand = [];
+      for(var i = 0; i < 260; i++){ var a = hash(i, seed) * Math.PI * 2, rr = Math.sqrt(hash(i, seed + 1)); cand.push([cx + Math.cos(a) * rr * rx, cy + Math.sin(a) * rr * ry, rr]); }
+      cand.sort(function(p, q){ return p[2] - q[2]; });
+      ds.forEach(function(u){ var r = DOT_R[u];
+        for(var j = 0; j < cand.length; j++){ var c = cand[j], ex = (c[0] - cx) / Math.max(1, rx - r), ey = (c[1] - cy) / Math.max(1, ry - r); if(ex * ex + ey * ey > 1) continue;
+          if(out.every(function(o){ return Math.hypot(o[0] - c[0], o[1] - c[1]) >= o[2] + r + 1; })){ out.push([c[0], c[1], r, u]); return; } }
+        out.push([cx, cy, r, u]); });
+      return out;
+    }
+    function orgSvg(i, x, y, r, reached){
+      var cls = 'drv-org' + (reached ? '' : ' is-ahead'), s;
+      if(i === 0) return '<g class="' + cls + '"><circle class="drv-sample" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '"/></g>';
+      if(i === 1){ s = r / 14; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-zoo"/></g>'; }
+      if(i === 2){ s = r / 18; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-minnow"/></g>'; }
+      if(i === 3){ s = r / 50; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-trout"/></g>'; }
+      s = r / 56; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-osprey"/></g>';
+    }
+    /* where an organism's dots go (its body) */
+    function bodyOf(i){ var p = G.lvXY[i], r = G.lvR[i]; if(i === 0) return [p[0], p[1], r * 0.8, r * 0.8]; if(i === 1) return [p[0], p[1], r * 0.42, r * 0.62]; if(i === 2) return [p[0] - r * 0.12, p[1], r * 0.52, r * 0.28]; if(i === 3) return [p[0] - r * 0.1, p[1], r * 0.62, r * 0.24]; return [p[0], p[1] + r * 0.06, r * 0.17, r * 0.26]; }
+    var shownLv = 0;
+    var TOPS = [1.05, 1.95, 0.7, 0.62, 0.66];   // how far above its centre each drawn organism reaches, in units of its size
+    function paintChain(){
+      var f = G.f, F = FACTORS[st.fi], k = st.lv, lv = anim && anim.kind === 'eat' ? anim.from : shownLv;
+      var o = [], links = [];
+      for(var i = 0; i < 5; i++){ var p = G.lvXY[i]; o.push(orgSvg(i, p[0], p[1], G.lvR[i], i <= lv)); if(i < 4){ var q = G.lvXY[i + 1]; links.push('<path class="drv-link' + (i < lv ? ' is-on' : '') + '" d="M' + r1(p[0] + G.lvR[i] * 0.7) + ' ' + r1(p[1] - G.lvR[i] * 0.4) + ' L' + r1(q[0] - G.lvR[i + 1] * 0.8) + ' ' + r1(q[1] + G.lvR[i + 1] * 0.3) + '"/>'); } }
+      E.orgs.innerHTML = o.join(''); E.links.innerHTML = links.join('');
+      // the dots: only in what has been reached
+      var dots = [], counts = [];
+      for(i = 0; i <= lv; i++){ var b = bodyOf(i), n = Math.round(Math.pow(F, i)), ds = dotsIn(n, b[0], b[1], b[2], b[3], 7 + i * 13); counts.push(ds.reduce(function(a, d){ return a + UNITS[d[3]]; }, 0)); ds.forEach(function(d){ dots.push('<circle class="drv-dot u' + d[3] + '" cx="' + r1(d[0]) + '" cy="' + r1(d[1]) + '" r="' + d[2] + '"/>'); }); }
+      E.dots.innerHTML = dots.join('');
+      G.dotUnits = counts;
+      // names and numbers under each reached organism; "?" ahead
+      var pl = [];
+      for(i = 0; i < 5; i++){ var p2 = G.lvXY[i], r = G.lvR[i], above = p2[1] - r * TOPS[i];
+        var times = Math.round(Math.pow(F, i)), t1 = LEVEL_NAMES[i], t2 = i <= lv ? (i === 0 ? ppmTxt(C0) : '×' + grp(times) + ' · ' + ppmTxt(lvC(i))) : '?';
+        if(G.phone && i <= lv && i > 0) t2 = '×' + grp(times);
+        pl.push(pill(p2[0], above - (f.small + 11) / 2 - 4, t2, i <= lv ? 'drv-conc' : 'is-quiet', f.small));
+        pl.push(T_(p2[0], above - (f.small + 11) - 10, t1, 'drv-oname' + (i <= lv ? '' : ' is-ahead'), 'middle', f.small)); }
+      E.pills.innerHTML = pl.join('');
+      // the dot key (lower right): one row, or two on a phone
+      var ky = [], maxU = placeDigits(Math.pow(F, 4)).reduce(function(a, u){ return Math.max(a, u); }, 0), used = [];
+      for(var u = 0; u <= maxU; u++) used.push(u);
+      var item = function(u){ var lt = u ? grp(UNITS[u]) + '×' : '1×'; return { u: u, t: lt, w: DOT_R[u] * 2 + 4 + tw(lt, f.small, 800) + 10 }; };
+      var its = used.map(item), head0 = G.phone ? 'Dots:' : 'Dots, times the water:', hw = tw(head0, f.small, 800) + 10;
+      var rowsK = [], cur = [], cw0 = hw, maxW = G.phone ? 220 : 9999;
+      its.forEach(function(it){ if(cw0 + it.w > maxW && cur.length){ rowsK.push(cur); cur = []; cw0 = 0; } cur.push(it); cw0 += it.w; });
+      rowsK.push(cur);
+      var rh = f.small + 12, kw = Math.max.apply(null, rowsK.map(function(r, i){ return r.reduce(function(a, it){ return a + it.w; }, i ? 0 : hw); })) + 12, kh = rh * rowsK.length + 4;
+      var kx = G.keyAt[0] - kw, kyy = G.keyAt[1] - kh;
+      ky.push('<rect class="drv-keybox" x="' + r1(kx) + '" y="' + r1(kyy) + '" width="' + r1(kw) + '" height="' + r1(kh) + '" rx="8"/>');
+      rowsK.forEach(function(r, ri){ var cx = kx + 8, cy = kyy + 2 + ri * rh + rh / 2;
+        if(!ri){ ky.push(T_(cx, cy + f.small * 0.36, head0, 'drv-keyt', 'start', f.small)); cx += hw; }
+        r.forEach(function(it){ ky.push('<circle class="drv-dot u' + it.u + '" cx="' + r1(cx + DOT_R[it.u]) + '" cy="' + r1(cy) + '" r="' + DOT_R[it.u] + '"/>'); cx += DOT_R[it.u] * 2 + 4; ky.push(T_(cx, cy + f.small * 0.36, it.t, 'drv-keyt', 'start', f.small)); cx += it.w - DOT_R[it.u] * 2 - 4; }); });
+      E.key.innerHTML = ky.join('');
+      G.keyBox = [kx, kyy, kx + kw, kyy + kh];
+      // cause line (from the drawn dots)
+      var kk = lv, drawnTimes = counts[kk] || 1;
+      if(st.take) cause.take('Biomagnification: each predator eats many prey, so a chemical it cannot get rid of becomes more concentrated at every step up.');
+      else if(kk === 0) cause.set([{ t: 'Water: ' + ppmTxt(C0), role: 'n' }, { t: 'Drag up the chain', role: 'n' }]);
+      else cause.set([{ t: '×' + F + ' each step', role: 'f' }, { t: kk + (kk === 1 ? ' step' : ' steps') + ' up', role: 'n' }, { t: LEVEL_NAMES[kk] + ': ' + grp(drawnTimes) + ' times the water', role: 'dot' }]);
+      live.textContent = cause.text();
+    }
+    /* a step up: F copies of the prey swim into the predator, then its dots appear */
+    function stepTo(k){
+      st.take = false;
+      if(k <= shownLv){ stopAnim(); shownLv = k; st.lv = k; paint(); return; }
+      st.lv = k;
+      if(K.reduced()){ stopAnim(); shownLv = k; xfade(); if(k === 4) st.take = true; paint(); return; }
+      stopAnim(); shownLv = k - 1; runEat(k);
+    }
+    function runEat(k){
+      var F = FACTORS[st.fi], from = G.lvXY[k - 1], to = G.lvXY[k], rr = G.lvR[k - 1], n = Math.min(F, 10), els = [];
+      E.prey.innerHTML = '';
+      for(var i = 0; i < n; i++){ var a = (i / n) * Math.PI * 2, sx = from[0] + Math.cos(a) * rr * 1.2, sy = from[1] + Math.sin(a) * rr * 0.9, g = mk('g', 'drv-preyc'); g.innerHTML = k - 1 === 0 ? '<circle class="drv-sample is-sm" r="5"/>' : orgSvg(k - 1, 0, 0, G.lvR[k - 1] * 0.45, true); E.prey.appendChild(g); els.push([g, sx, sy]); }
+      anim = { kind: 'eat', from: k - 1, t: 0, last: 0, done: function(){ E.prey.innerHTML = ''; } };
+      paint();
+      var mouth = [to[0] + (k === 4 ? 0 : G.lvR[k] * 0.4), to[1] + (k === 4 ? -G.lvR[k] * 0.2 : 0)];
+      function step(ts){
+        if(!anim) return;
+        if(!anim.last) anim.last = ts; anim.t += Math.min(0.05, (ts - anim.last) / 1000); anim.last = ts;
+        var u = Math.min(1, anim.t / 0.9), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        els.forEach(function(p, j){ var dl = j * 0.02, uu = clamp((u - dl) / (1 - dl), 0, 1), x = p[1] + (mouth[0] - p[1]) * uu, y = p[2] + (mouth[1] - p[2]) * uu; p[0].setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ') scale(' + (1 - 0.6 * uu).toFixed(2) + ')'); p[0].style.opacity = String(1 - Math.max(0, uu - 0.8) * 5); });
+        void e;
+        if(u >= 1){ anim = null; raf = 0; E.prey.innerHTML = ''; shownLv = k; if(st.lv > k){ shownLv = k; runEat(k + 1); return; } if(k === 4) st.take = true; paint(); return; }
+        raf = requestAnimationFrame(step);
       }
-      // the curve(s)
-      var X = function(d){ return plot.x0 + d / MAXD * (plot.x1 - plot.x0); }, Y = function(v){ return plot.y1 - v / 100 * (plot.y1 - plot.y0); };
-      GEO = { X: X, plot: plot };
-      [0, 25, 50, 75, 100].forEach(function(v){ g.push('<line class="dr-grid" x1="' + plot.x0 + '" x2="' + plot.x1 + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="dr-tk" x="' + (plot.x0 - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '%</text>'); });
-      for(var d = 0; d <= MAXD; d += (phone ? 40 : 20)) g.push('<text class="dr-tk" x="' + X(d).toFixed(1) + '" y="' + (plot.y1 + 16) + '" text-anchor="middle">' + d + '</text>');
-      // threshold band
-      var th = TH[chem];
-      g.push('<rect class="dr-thband" x="' + plot.x0 + '" y="' + plot.y0 + '" width="' + (X(th) - plot.x0).toFixed(1) + '" height="' + (plot.y1 - plot.y0) + '"/><text class="dr-tk dr-c-good" x="' + (plot.x0 + 4) + '" y="' + (plot.y0 + 14) + '">' + (X(th) - plot.x0 > 60 ? 'no effect' : '') + '</text>');
-      var show = all ? [0, 1, 2] : [chem];
-      show.forEach(function(i){
-        var pts = CH[i].points;
-        g.push('<polyline class="dr-curve dr-' + CH[i].cls + (i === chem ? ' is-sel' : '') + '" points="' + pts.map(function(p){ return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>');
-        pts.forEach(function(p){ g.push('<circle class="dr-pt dr-' + CH[i].cls + '" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (i === chem ? 3.4 : 2.6) + '"/>'); });
-        if(all){ var lx = X(LD[i]); g.push('<line class="dr-ldl dr-' + CH[i].cls + '" x1="' + lx.toFixed(1) + '" x2="' + lx.toFixed(1) + '" y1="' + Y(50).toFixed(1) + '" y2="' + plot.y1 + '"/>'); }
-      });
-      // LD50 guides for the chosen chemical; labels placed clear of the curves and each other
-      var L = LD[chem], lx = X(L), ly = Y(50), Lo = layout(Wd, H), INP = { x0: plot.x0 + 2, y0: plot.y0 - 2, x1: plot.x1, y1: plot.y1 - 6 };
-      show.forEach(function(i){ Lo.line(CH[i].points.map(function(p){ return [X(p[0]), Y(p[1])]; }), 3); });
-      Lo.line([[plot.x0, ly], [lx, ly], [lx, plot.y1]], 1);
-      g.push('<path class="dr-guide" d="M' + plot.x0 + ' ' + ly.toFixed(1) + ' H' + lx.toFixed(1) + ' V' + plot.y1 + '"/>');
-      g.push('<circle class="dr-ld" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="6"/>');
-      g.push('<path class="dr-thmark" d="M' + X(th).toFixed(1) + ' ' + (plot.y1 - 10) + ' V' + (plot.y1 + 2) + '"/>');
-      var dx = X(dose), dy = Y(resp(chem));
-      g.push('<line class="dr-now" x1="' + dx.toFixed(1) + '" x2="' + dx.toFixed(1) + '" y1="' + plot.y0 + '" y2="' + plot.y1 + '"/><circle class="dr-now-pt" cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="7"/>');
-      Lo.rect(lx - 8, ly - 8, lx + 8, ly + 8); Lo.rect(dx - 9, dy - 9, dx + 9, dy + 9); Lo.rect(plot.x0 - 40, plot.y1 + 2, plot.x1 + 10, plot.y1 + 40);
-      var rt = Math.round(resp(chem)) + '%', right = dx > (plot.x0 + plot.x1) / 2;
-      var rp = Lo.place(rt, 16, 900, [[dx + (right ? -12 : 12), dy - 10, right ? 'end' : 'start'], [dx + (right ? 12 : -12), dy - 10, right ? 'start' : 'end'], [dx + (right ? -12 : 12), dy + 22, right ? 'end' : 'start'], [dx + (right ? 12 : -12), dy + 22, right ? 'start' : 'end'], [dx, dy - 16, 'middle'], [dx, dy + 28, 'middle']].concat(grid(steps(plot.x0 + 20, plot.x1 - 4, 16), steps(plot.y0 + 16, plot.y1 - 4, 10), [dx, dy], 'middle')), { within: INP });
-      var lp = Lo.place('LD50 = ' + L + ' mg/kg', 13.5, 900, [[lx + 10, ly + 18, 'start'], [lx + 10, ly + 34, 'start'], [lx - 10, ly - 10, 'end'], [lx + 10, ly + 50, 'start'], [lx - 10, ly - 26, 'end']].concat(grid(steps(plot.x0 + 10, plot.x1 - 4, 16), steps(ly - 60, ly + 80, 12), [lx, ly], 'start')), { within: INP });
-      var tt = 'threshold ' + th, tx = X(th);
-      var tp = Lo.place(tt, 12.5, 800, [[tx, plot.y1 - 14, 'middle'], [tx + 4, plot.y1 - 14, 'start'], [tx + 4, plot.y1 - 30, 'start'], [tx - 4, plot.y1 - 30, 'end'], [tx + 4, plot.y1 - 46, 'start']].concat(grid(steps(plot.x0 + 4, plot.x1 - 4, 16), steps(plot.y1 - 14, plot.y1 - 120, 8), [tx, plot.y1 - 14], 'start')), { within: INP });
-      g.push(bgr(tp, 'dr-lbg') + '<text class="dr-lab dr-c-good" ' + at(tp) + '>' + tt + '</text>');
-      g.push(bgr(lp, 'dr-lbg') + '<text class="dr-tag" ' + at(lp) + '>LD50 = ' + L + ' mg/kg</text>');
-      g.push('<text class="dr-read" ' + at(rp) + '>' + rt + '</text>');
-      if(all) show.forEach(function(i){ if(i === chem) return; var x2 = X(LD[i]), y2 = Y(50), t = CH[i].name.split(' ')[1] + ' ' + LD[i];
-        var q = Lo.place(t, 12.5, 800, [[x2 + 6, y2 + 16, 'start'], [x2 + 6, y2 + 32, 'start'], [x2 + 6, y2 + 48, 'start'], [x2 - 6, y2 + 16, 'end'], [x2 + 6, y2 + 64, 'start']].concat(grid(steps(plot.x0 + 10, plot.x1 - 4, 16), steps(y2, plot.y1 - 4, 10), [x2, y2], 'start')), { within: INP });
-        g.push(bgr(q, 'dr-lbg') + '<text class="dr-lab dr-c-' + CH[i].cls + '" ' + at(q) + '>' + t + '</text>'); });
-      svg.setAttribute('data-clash', String(Lo.clash())); svg.setAttribute('data-miss', Lo.misses().join(' | '));
-      g.push('<line class="dr-axis" x1="' + plot.x0 + '" x2="' + plot.x1 + '" y1="' + plot.y1 + '" y2="' + plot.y1 + '"/><line class="dr-axis" x1="' + plot.x0 + '" x2="' + plot.x0 + '" y1="' + plot.y0 + '" y2="' + plot.y1 + '"/>');
-      if(!phone) g.push('<text class="dr-axl" transform="translate(' + (plot.x0 - 40) + ' ' + ((plot.y0 + plot.y1) / 2).toFixed(1) + ') rotate(-90)" text-anchor="middle">Died (% of the test mice)</text>');
-      g.push('<text class="dr-axl" x="' + plot.x0 + '" y="' + (plot.y0 - 12) + '">Percent of test population that died</text><text class="dr-axl" x="' + ((plot.x0 + plot.x1) / 2) + '" y="' + (plot.y1 + 34) + '" text-anchor="middle">Dose (mg per kg of body mass)</text>');
-      var label = 'Dose-response curve for ' + CH[chem].name + ' (invented data): threshold ' + th + ' mg/kg, LD50 ' + L + ' mg/kg. At ' + dose + ' mg/kg, ' + deadN + ' of 100 mice died.' + (all ? ' All three curves: LD50 ' + CH.map(function(c, i){ return c.name + ' ' + LD[i]; }).join(', ') + ' mg/kg.' : '');
-      return { svg: g.join(''), label: label };
+      raf = requestAnimationFrame(step);
     }
-    function mouse(cx, cy, s, dead){
-      var k = s / 20;
-      // a dead mouse lies on its back with an X for its eye
-      return '<g class="dr-mouse' + (dead ? ' is-dead' : '') + '" transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + k.toFixed(3) + ')' + (dead ? ' rotate(180)' : '') + '"><path class="dr-tail" d="M-7 2 q-5 1 -4 -5"/><ellipse cx="0" cy="2" rx="7.5" ry="5"/><circle cx="6.5" cy="-1.5" r="3.6"/><circle class="dr-ear" cx="5" cy="-4.6" r="2.1"/>' +
-        (dead ? '<path class="dr-x" d="M6.2 -3.2 l2.4 2.4 m0 -2.4 l-2.4 2.4"/><path class="dr-legs" d="M-4 7 v3 M3 7 v3"/>' : '<circle class="dr-eye" cx="8" cy="-2" r=".9"/>') + '</g>';
+
+    /* ---------------------------------------------------- One fish */
+    function fishC(a){ return D.accumulate(FISH_MAX, a); }
+    function fishScale(s){ return Math.min(G.W * (G.phone ? 0.0042 : 0.0028), (G.H - G.sky) * 0.0075) * s; }
+    function drawFishStatic(){
+      drawChainStatic();
+      E.fishg = mk('g'); gMid.insertBefore(E.fishg, E.dots);
     }
-    function chainScene(Wd, H){
-      var phone = Wd < 640, g = [], L = levels(), n = 5, pad = phone ? 8 : 24, colW = (Wd - 2 * pad) / n;
-      var artY = phone ? 60 : 80, artH = phone ? Math.min(90, H * 0.22) : Math.min(140, H * 0.28), barTop = artY + artH + (phone ? 64 : 70), barBot = H - (phone ? 46 : 54);
-      g.push('<text class="dr-h dr-c-mag" x="' + pad + '" y="22">Biomagnification: across trophic levels</text><text class="dr-tk" x="' + pad + '" y="40">Each step up: × ' + factor + '</text>');
-      var lo = -5, hi = 1, LY = function(v){ var l = Math.log10(v); return barBot - (l - lo) / (hi - lo) * (barBot - barTop); };
-      [-5, -4, -3, -2, -1, 0, 1].forEach(function(e){ g.push('<line class="dr-grid" x1="' + pad + '" x2="' + (Wd - pad) + '" y1="' + LY(Math.pow(10, e)).toFixed(1) + '" y2="' + LY(Math.pow(10, e)).toFixed(1) + '"/>'); if(!phone || Math.abs(e) % 2 === 1) g.push('<text class="dr-tk" x="' + (pad + 2) + '" y="' + (LY(Math.pow(10, e)) - 3).toFixed(1) + '">' + D.dec(Math.pow(10, e)) + '</text>'); });
-      D.CHAIN.forEach(function(c, i){
-        var cx = pad + colW * (i + 0.5);
-        g.push(art(c.k, cx, artY + artH / 2, Math.min(colW * (c.k === 'large' || c.k === 'bird' ? 0.56 : 0.7), artH), L[i]));
-        g.push('<text class="dr-name" x="' + cx.toFixed(1) + '" y="' + (artY + artH + 18) + '" text-anchor="middle">' + esc(phone ? ({ 'Fish-eating bird': 'Bird', 'Zooplankton': 'Zooplankton', 'Small fish': 'Small fish', 'Large fish': 'Large fish', 'Water': 'Water' })[c.name] : c.name) + '</text>');
-        g.push('<text class="dr-val" x="' + cx.toFixed(1) + '" y="' + (artY + artH + (phone ? 36 : 38)) + '" text-anchor="middle">' + D.dec(L[i]) + (phone ? '' : ' ppm') + '</text>');
-        var bw = Math.min(46, colW * 0.42), by = LY(L[i]);
-        g.push('<rect class="dr-bar dr-lv' + i + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (barBot - by).toFixed(1) + '" rx="4"/>');
-        if(i < n - 1){ var ax = cx + colW * 0.5; g.push('<path class="dr-arrow" d="M' + (ax - 12).toFixed(1) + ' ' + (artY + artH / 2) + ' h24 m-6 -5 l6 5 l-6 5"/><text class="dr-x" x="' + ax.toFixed(1) + '" y="' + (artY + artH / 2 - 10) + '" text-anchor="middle">×' + factor + '</text>'); }
-      });
-      g.push('<line class="dr-axis" x1="' + pad + '" x2="' + (Wd - pad) + '" y1="' + barBot + '" y2="' + barBot + '"/><text class="dr-axl" x="' + (Wd / 2) + '" y="' + (barBot + 22) + '" text-anchor="middle">' + (phone ? 'ppm (log scale)' : 'ppm, each gridline 10 times the one below (log scale)') + '</text>');
-      return { svg: g.join(''), label: 'Food chain from water to a fish-eating bird. ' + chainLine() };
+    function paintFish(){
+      var f = G.f, a = st.age, c = fishC(a), n = Math.round(c / FISH_DOT), s = 0.6 + 0.6 * a / AGE_MAX, fx = G.fish.x, fy = G.fish.y, sc = fishScale(s);
+      E.fishg.innerHTML = '<g transform="translate(' + r1(fx) + ' ' + r1(fy) + ') scale(' + sc.toFixed(3) + ')"><use href="#drv-trout"/></g>';
+      E.orgs.innerHTML = ''; E.links.innerHTML = '';
+      // mercury dots in its body: 1 dot = 0.02 ppm
+      var rx = 30 * sc, ry = 10 * sc, ds = [];
+      for(var i = 0; i < 260 && ds.length < n; i++){ var x = fx - 6 * sc + (hash(i, 31) * 2 - 1) * rx, y = fy + (hash(i, 32) * 2 - 1) * ry, ex = (x - fx + 6 * sc) / rx, ey = (y - fy) / ry; if(ex * ex + ey * ey > 1) continue; if(ds.some(function(d){ return Math.hypot(d[0] - x, d[1] - y) < 6.5; })) continue; ds.push([x, y]); }
+      E.dots.innerHTML = ds.map(function(d){ return '<circle class="drv-dot is-hg" cx="' + r1(d[0]) + '" cy="' + r1(d[1]) + '" r="2.6"/>'; }).join('');
+      G.fishDots = ds.length;
+      var pl = [];
+      pl.push(pill(fx, fy - 26 * sc - 14, 'In the fish: ' + (ds.length * FISH_DOT).toFixed(2) + ' ppm', 'drv-conc', f.pill));
+      pl.push(pill(G.W * (G.phone ? 0.5 : 0.82), G.sky + 30, 'Water: ' + ppmTxt(C0) + ', every year', 'is-water', f.small));
+      pl.push(T_(G.phone ? 10 : 16, (G.phone ? 14 : 18) + f.small + 2, 'One fish, over time', 'drv-ftitle', 'start', f.lab));
+      pl.push(T_(G.phone ? 10 : 16, (G.phone ? 14 : 18) + f.small + f.lab + 8, '1 dot = 0.02 ppm of mercury', 'drv-keys', 'start', f.small));
+      E.pills.innerHTML = pl.join('');
+      E.key.innerHTML = '';
+      var drawn = ds.length * FISH_DOT;
+      if(st.take) cause.take('Bioaccumulation: one living thing builds up a chemical over its life, because it takes it in faster than it gets rid of it. (Biomagnification is the rise from one level of a food chain to the next.)');
+      else if(a === 0) cause.set([{ t: 'A young trout', role: 'n' }, { t: 'Drag its age', role: 'n' }]);
+      else cause.set([{ t: a + (a === 1 ? ' year old' : ' years old'), role: 'n' }, { t: 'takes in more than it gets rid of', role: 'f' }, { t: drawn.toFixed(2) + ' ppm in the fish', role: 'dot' }]);
+      live.textContent = cause.text();
     }
-    function dots(cx, cy, r, v){ var n = Math.max(1, Math.min(24, Math.round((Math.log10(v) + 5.3) * 4))), out = '', rr = M.rng(31); for(var i = 0; i < n; i++){ var a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * r; out += '<circle class="dr-tox" cx="' + (cx + Math.cos(a) * d).toFixed(1) + '" cy="' + (cy + Math.sin(a) * d * 0.6).toFixed(1) + '" r="1.8"/>'; } return out; }
-    function art(k, cx, cy, s, v){
-      var u = s / 100, t = 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + u.toFixed(3) + ')';
-      if(k === 'water') return '<g transform="' + t + '"><path class="dr-drop" d="M0 -42 C18 -14 30 2 30 16 a30 30 0 0 1 -60 0 C-30 2 -18 -14 0 -42 Z"/></g>' + dots(cx, cy + 6 * u, 16 * u, v);
-      if(k === 'plankton') return '<g transform="' + t + '" class="dr-zoo"><ellipse cx="0" cy="0" rx="16" ry="24"/><path d="M-14 -16 q-26 -14 -30 -30 M14 -16 q26 -14 30 -30 M-10 20 l-8 16 M10 20 l8 16 M0 24 l0 18"/><circle class="dr-eye" cx="0" cy="-12" r="4"/></g>' + dots(cx, cy, 10 * u, v);
-      if(k === 'small') return '<g transform="' + t + ' scale(0.7)" class="dr-fish"><path d="M-40 0 Q-6 -26 36 0 Q-6 26 -40 0 Z M-40 0 L-62 -18 L-62 18 Z"/><circle class="dr-eye" cx="22" cy="-5" r="4"/></g>' + dots(cx, cy, 18 * u, v);
-      if(k === 'large') return '<g transform="' + t + '" class="dr-fish is-big"><path d="M-44 0 Q-6 -30 44 0 Q-6 30 -44 0 Z M-44 0 L-68 -22 L-68 22 Z M-6 -20 l12 -16 l10 14"/><circle class="dr-eye" cx="28" cy="-6" r="4.5"/></g>' + dots(cx, cy, 24 * u, v);
-      return '<g transform="' + t + '" class="dr-bird"><path d="M-36 6 Q-6 -16 26 -2 L44 -8 L34 4 Q10 24 -26 18 Z"/><path class="dr-wing" d="M-14 0 Q-2 -40 22 -44 Q8 -20 6 2 Z"/><path class="dr-beak" d="M44 -8 L58 -4 L42 -2 Z"/><circle class="dr-eye" cx="36" cy="-6" r="3"/></g>' + dots(cx, cy + 4 * u, 22 * u, v);
+    function eat(steps){
+      if(K.reduced() || !E.prey) return;
+      stopAnim();
+      var n = Math.min(4, steps + 1), els = [], fx = G.fish.x, fy = G.fish.y, sc = fishScale(0.6 + 0.6 * st.age / AGE_MAX);
+      E.prey.innerHTML = '';
+      for(var i = 0; i < n; i++){ var g = mk('g', 'drv-preyc'); g.innerHTML = '<g transform="scale(' + (G.phone ? 0.9 : 1.2) + ')"><use href="#drv-minnow" transform="scale(-1 1)"/></g>'; E.prey.appendChild(g); els.push([g, fx + 40 * sc + 60 + i * 26, fy - 30 + hash(i, st.age) * 60]); }
+      var mouth = [fx + 40 * sc, fy - 2 * sc];
+      anim = { kind: 'fish', t: 0, last: 0, done: function(){ E.prey.innerHTML = ''; } };
+      function step(ts){
+        if(!anim) return;
+        if(!anim.last) anim.last = ts; anim.t += Math.min(0.05, (ts - anim.last) / 1000); anim.last = ts;
+        var u = Math.min(1, anim.t / 0.7);
+        els.forEach(function(p){ var x = p[1] + (mouth[0] - p[1]) * u, y = p[2] + (mouth[1] - p[2]) * u; p[0].setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ')'); p[0].style.opacity = String(1 - Math.max(0, u - 0.75) * 4); });
+        if(u >= 1){ anim = null; raf = 0; E.prey.innerHTML = ''; return; }
+        raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
     }
-    function fishScene(Wd, H){
-      var phone = Wd < 640, g = [], pad = phone ? 10 : 24;
-      var top = phone ? Math.round(H * 0.36) : 40, artW = phone ? Wd - 2 * pad : Math.round(Wd * 0.4);
-      var plot = phone ? { x0: 46, x1: Wd - 14, y0: top + 40, y1: H - 64 } : { x0: pad + artW + 70, x1: Wd - 20, y0: 60, y1: H - 64 };
-      g.push('<text class="dr-h dr-c-acc" x="' + pad + '" y="22">Bioaccumulation: one organism, over time</text>');
-      // the fish, growing with age, with intake and excretion arrows
-      var cy = phone ? top / 2 + 14 : H * 0.42, cx = pad + artW * (phone ? 0.45 : 0.42), sc = 0.55 + 0.45 * Math.min(1, age / 12), u = Math.min(artW / 190, (phone ? top : H) / 150) * sc;
-      g.push('<g class="dr-fish is-big" transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + u.toFixed(3) + ')"><path d="M-60 0 Q-8 -40 60 0 Q-8 40 -60 0 Z M-60 0 L-92 -30 L-92 30 Z M-8 -27 l16 -20 l14 18"/><circle class="dr-eye" cx="38" cy="-8" r="6"/></g>');
-      g.push(dots(cx, cy, 44 * u, Math.max(1e-5, fishC(age) / 50)));
-      var nose = cx + 60 * u, tail = cx - 92 * u;
-      g.push('<path class="dr-in" d="M' + (nose + 40).toFixed(1) + ' ' + cy.toFixed(1) + ' H' + (nose + 6).toFixed(1) + ' m7 -6 l-7 6 l7 6"/><text class="dr-lab dr-c-acc" x="' + (nose + 44).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '">' + (phone ? 'food in' : 'mercury in with food') + '</text>');
-      g.push('<path class="dr-out" d="M' + (tail - 4).toFixed(1) + ' ' + (cy + 18).toFixed(1) + ' h-18 m5 -4 l-5 4 l5 4"/><text class="dr-tk" x="' + Math.max(pad, tail - 22).toFixed(1) + '" y="' + (cy + 38).toFixed(1) + '">' + (phone ? 'out, slowly' : 'excreted slowly') + '</text>');
-      g.push('<text class="dr-name" x="' + cx.toFixed(1) + '" y="' + (cy + 54 * u + 22).toFixed(1) + '" text-anchor="middle">Lake trout, ' + age + ' year' + (age === 1 ? '' : 's') + ' old</text>');
-      // the curve
-      var X = function(a){ return plot.x0 + a / 12 * (plot.x1 - plot.x0); }, Y = function(v){ return plot.y1 - v / 1.4 * (plot.y1 - plot.y0); };
-      [0, 0.4, 0.8, 1.2].forEach(function(v){ g.push('<line class="dr-grid" x1="' + plot.x0 + '" x2="' + plot.x1 + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="dr-tk" x="' + (plot.x0 - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '</text>'); });
-      for(var a = 0; a <= 12; a += 2) g.push('<text class="dr-tk" x="' + X(a).toFixed(1) + '" y="' + (plot.y1 + 16) + '" text-anchor="middle">' + a + '</text>');
-      var pts = []; for(var t = 0; t <= 12.001; t += 0.25) pts.push(X(t).toFixed(1) + ',' + Y(fishC(t)).toFixed(1));
-      g.push('<polyline class="dr-acc" points="' + pts.join(' ') + '"/>');
-      var ax = X(age), ay = Y(fishC(age)), LoF = layout(Wd, H), rt = F(fishC(age), 2) + ' ppm', IN = { x0: plot.x0 + 2, y0: plot.y0, x1: plot.x1, y1: plot.y1 - 8 };
-      LoF.line(pts.map(function(q){ return q.split(',').map(Number); }), 3); LoF.rect(ax - 9, ay - 9, ax + 9, ay + 9); LoF.rect(plot.x0 - 30, plot.y1, plot.x1 + 10, plot.y1 + 40);
-      g.push('<line class="dr-now" x1="' + ax.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y1="' + plot.y0 + '" y2="' + plot.y1 + '"/><circle class="dr-now-pt is-acc" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="7"/>');
-      var rp = LoF.place(rt, 16, 900, [[ax + 12, ay + 24, 'start'], [ax - 12, ay + 24, 'end'], [ax + 12, ay - 12, 'start'], [ax - 12, ay - 12, 'end'], [ax, ay + 32, 'middle']].concat(grid(steps(plot.x0 + 30, plot.x1 - 4, 14), steps(plot.y0 + 16, plot.y1 - 10, 14), [ax, ay], 'start')), { within: IN });
-      g.push('<text class="dr-read" ' + at(rp) + '>' + rt + '</text>');
-      g.push('<line class="dr-axis" x1="' + plot.x0 + '" x2="' + plot.x1 + '" y1="' + plot.y1 + '" y2="' + plot.y1 + '"/><line class="dr-axis" x1="' + plot.x0 + '" x2="' + plot.x0 + '" y1="' + plot.y0 + '" y2="' + plot.y1 + '"/>');
-      g.push('<text class="dr-axl" x="' + plot.x0 + '" y="' + (plot.y0 - 12) + '">Mercury in its tissue (ppm)</text><text class="dr-axl" x="' + ((plot.x0 + plot.x1) / 2) + '" y="' + (plot.y1 + 34) + '" text-anchor="middle">Age of the fish (years)</text>');
-      return { svg: g.join(''), label: 'One lake trout at ' + age + ' years old, with mercury taken in faster than it is excreted. ' + fishLine() + ' The curve rises with age and levels off.' };
+
+    /* ---------------------------------------------------- paint and layout */
+    var drawnTab = '';
+    function paint(){
+      if(!G) return;
+      if(drawnTab !== st.tab){ drawnTab = st.tab; E = {}; defsOnce(); if(st.tab === 'dose') drawDoseStatic(); else if(st.tab === 'chain') drawChainStatic(); else drawFishStatic(); }
+      knob.hide(st.tab !== 'dose'); bottleTaps.forEach(function(t){ t.el.hidden = st.tab !== 'dose'; });
+      climb.hide(st.tab !== 'chain'); fKnob.hide(st.tab !== 'chain'); ageKnob.hide(st.tab !== 'fish');
+      if(st.tab === 'dose') paintDose(); else if(st.tab === 'chain') paintChain(); else paintFish();
+      if(cue.active()) cue.place();
     }
-    // drag along the dose curve
-    var dragging = false;
-    function setFrom(e){
-      if(!GEO || view !== 'dose') return false;
-      var rc = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (e.clientX - rc.left) * vb.width / rc.width, y = (e.clientY - rc.top) * vb.height / rc.height;
-      if(y < GEO.plot.y0 - 20 || y > GEO.plot.y1 + 30 || x < GEO.plot.x0 - 20) return false;
-      var d = Math.round(Math.max(0, Math.min(MAXD, (x - GEO.plot.x0) / (GEO.plot.x1 - GEO.plot.x0) * MAXD)));
-      if(d !== dose){ dose = d; sDose.set(d); draw(); words(); }
-      return true;
+    function placeControls(){
+      G.bottles.forEach(function(b, i){ bottleTaps[i].place([b.x, b.y, b.w, b.h]); });
+      climb.place(G.chainTrack); fKnob.place(G.ftrack); ageKnob.place(G.atrack);
+      knob.place();
     }
-    svg.addEventListener('pointerdown', function(e){ if(setFrom(e)){ act(); dragging = true; try{ svg.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); } });
-    svg.addEventListener('pointermove', function(e){ if(dragging) setFrom(e); });
-    function up(){ if(dragging){ dragging = false; say(doseLine()); } }
-    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0;
+      stopAnim(); shownLv = st.lv;
+      G = geo(W);
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawnTab = '';
+      placeControls();
+      paint();
+      if(cue.active()) cue.place();
+      if(tour && tour.active()) tour.place();
+    }
+
+    /* ---------------------------------------------------- Show me how */
+    function knobEl(c){ return c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = st.tab === 'dose' ? [
+        { id: 'dose', text: 'Drag the dose along the curve: the mice that would die at that dose lie still. Past 50%, the LD50 is marked.', target: function(){ return knob.knob || knob.el; } },
+        { id: 'bottle', text: 'Tap another bottle to test another chemical (all three are invented for practice). Lower LD50, more toxic.', target: function(){ return bottleTaps[2].el; } }]
+        : st.tab === 'chain' ? [
+        { id: 'climb', text: 'Drag up the chain: each animal eats many of the one below, and their chemical adds up in it.', target: function(){ return knobEl(climb); } },
+        { id: 'factor', text: 'This knob sets how many times the level grows at each step.', target: function(){ return knobEl(fKnob); } }]
+        : [{ id: 'age', text: 'Drag the trout older: the mercury dots pile up in its body while the water stays the same.', target: function(){ return knobEl(ageKnob); } }];
+      tour = K.tour({ key: 'apenv-dose-' + st.tab, label: 'Show me how', steps: steps });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var rows = D.CHEMICALS.map(function(c){ return [esc(c.name), esc(c.use), LD[c.id] + ' mg/kg', D.threshold(c.points) + ' mg/kg']; });
+      ref.innerHTML = '<p class="drv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-title-l">Dose and LD50</h3>' +
+        '<p>A dose is measured in mg of the chemical per kg of body mass, so one number works for animals of any size. The <b>LD50</b> is the dose that kills half of a test population; a <b>lower LD50 means more toxic</b>. It describes a group, not one animal: at the LD50 half of the test animals survived. The <b>threshold</b> is the highest dose with no effect seen. The curve is read with straight lines between the measured points, as the exam expects.</p>' +
+        T.dataTable(['Chemical (invented for practice)', 'Use', 'LD50', 'Threshold'], rows, 'The three test chemicals on the clipboard') +
+        '<p>The mice that lie still at a dose are those the curve gives for it, in a fixed order of sensitivity.</p>' +
+        '<h3 class="ls-title-l">Biomagnification and bioaccumulation</h3>' +
+        '<p><b>Biomagnification</b>: up a food chain, each predator eats many prey and keeps the chemical they held, so a persistent, fat soluble chemical (DDT, PCBs) or methylmercury becomes more concentrated at each trophic level. The screen multiplies by the same factor at each step, the simple rule exam questions use; real factors vary by chemical and species. The water starts at ' + ppmTxt(C0) + '. The dots are exact place value: a small dot is the water\'s level, the larger ones 10, 100, 1,000 and 10,000 times it.</p>' +
+        '<p><b>Bioaccumulation</b>: in one living thing, the chemical builds up over its life because it takes it in faster than it gets rid of it. The trout follows a teaching curve, ' + FISH_MAX + ' × (1 − 0.7^age) ppm, rising toward a limit; real mercury levels in fish depend on the species, its food and the water.</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
 
     function studio(pane, s){
       LS = s;
-      var sp = T.studioPane(pane, s, { task: { title: 'Read a dose-response curve.' }, stage: [$('.dr-fig')], dock: [$('.dr-ctl')], primary: [sDose.el, sF.el, sA.el], setup: 'Showing', moreLabel: 'Compare chemicals', why: [$('.dr-say')], details: [$('.dr-nums')] });
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      LS.setupRow = sp;
-      sync(); draw(); words();
-      if(s.mode() === 'explore') s.hint({ target: sDose.input, text: 'Start here: raise the dose, or drag along the curve' });
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.dr-fig')); }
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore' && st.tab === 'dose') cue.show();
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }
-    sync(); draw(); words();
-    return { studio: studio };
+
+    window.__drv = { G: function(){ return G; }, S: function(){ return st; }, busy: function(){ return !!raf; }, curveAt: curveAt, LD: LD, shown: function(){ return shownLv; },
+      set: function(o){ stopAll(); if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.chem){ st.chem = o.chem; bottleTaps.forEach(function(t, i){ t.pressed(DCH[i].id === o.chem); }); }
+        if(o.dose != null){ st.dose = o.dose; knob.value(o.dose); }
+        if(o.fi != null){ st.fi = o.fi; fKnob.value(o.fi); }
+        if(o.lv != null){ st.lv = o.lv; shownLv = o.lv; climb.value(o.lv); }
+        if(o.age != null){ st.age = o.age; ageKnob.value(o.age); }
+        st.take = !!o.take; paint(); },
+      step: function(k){ climb.value(k); stepTo(k); } };
+    return {
+      studio: studio,
+      shown: function(m){
+        st.mode = m;
+        if(m === 'explore'){ setTimeout(function(){ layoutNow(true); }, 30); }
+        else { stopAnim(); shownLv = st.lv; stopTour(); hideCue(false); }
+      }
+    };
   }
 
   /* ------------------------------------------------------ test yourself */

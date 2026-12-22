@@ -74,9 +74,9 @@
   }
 
   var CHEMICALS = [
-    { id: 'x', name: 'Insecticide X', use: 'kills crop insects', points: curve(40, 4, 10, 16), cls: 'a' },
-    { id: 'y', name: 'Herbicide Y', use: 'kills weeds', points: curve(100, 5, 10, 16), cls: 'b' },
-    { id: 'z', name: 'Solvent Z', use: 'cleans metal parts', points: curve(160, 6, 10, 16), cls: 'c' }
+    { id: 'x', name: 'Insecticide X', use: 'kills crop insects', points: curve(40, 4, 10, 24), cls: 'a' },
+    { id: 'y', name: 'Herbicide Y', use: 'kills weeds', points: curve(100, 5, 10, 24), cls: 'b' },
+    { id: 'z', name: 'Solvent Z', use: 'cleans metal parts', points: curve(160, 6, 10, 24), cls: 'c' }
   ];
 
   var CHAIN = [
