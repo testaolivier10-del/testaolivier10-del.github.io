@@ -34,7 +34,9 @@
        questions(host, items, stimuli, slug)  ApBioQuestions, recorded here
        frq(host, frq, slug)                   rubric self-score + sample answer
      Skills problems:
-       skillTool(app, data, { slug, kind, decorate, chart, stage })  practice
+       skillTool(app, data, { slug, kind, decorate, chart, stage, pickLabel?, pickSub? })  practice (pickLabel / pickSub:
+                                                                   the stage dropdown's words for new problems; default
+                                                                   "New numbers" / "Practice")
          (seeded) and authored problems; auto-checked parts; worked solution
          after Check. stage(host, state) draws above the problem text, inside
          the problem card, on every new problem, every typed answer and after
@@ -627,7 +629,7 @@
     // The standard frame's scenario picker (studioPractice puts it on the stage): new numbers, or a problem of the
     // worked set. The radios above stay (in Details) and follow it.
     area.lsPick = {
-      groups: [contexts.length ? { label: 'Practice', items: [{ value: 'practice', label: 'New numbers', sub: 'Practice' }] } : null,
+      groups: [contexts.length ? { label: 'Practice', items: [{ value: 'practice', label: o.pickLabel || 'New numbers', sub: o.pickSub || 'Practice' }] } : null,
         problems.length ? { label: 'Worked set', items: problems.map(function(pr, i){ return { value: 'set:' + i, label: 'Worked problem ' + (i + 1), sub: (i + 1) + ' of ' + problems.length }; }) } : null].filter(Boolean),
       value: function(){ return mode === 'set' ? 'set:' + at : 'practice'; },
       onChange: function(v){

@@ -580,7 +580,8 @@
   /* A rule-based model of two bacterial operons, with a time course after
      the inputs change. p (the tool data's "model"): { basal, full, noCap,
      trpOn, mHalf, eDouble, tStart, tEnd, dt }. A condition c:
-       lac: { mode: 'lac', glucose, lactose, copies: [{ I: '+'|'-'|'s', O: '+'|'c', Z: '+'|'-' }] }
+       lac: { mode: 'lac', glucose, lactose, copies: [{ I: '+'|'-'|'s', O: '+'|'c', Z: '+'|'-' }],
+              crp?: '-' (no CAP), cya?: '-' (no cAMP made), camp?: true (cAMP added to the medium) }
        trp: { mode: 'trp', trp, copies: [{ R: '+'|'-', O: '+'|'c' }] }
      One copy is a normal (haploid) cell; two copies (chromosome + F′) is the
      "going further" merodiploid. Rules (also in the tool's "How this model
@@ -605,9 +606,12 @@
   function opState(p, c){
     var copies = c.copies || [], lac = c.mode !== 'trp', res = { mode: lac ? 'lac' : 'trp', copies: [], m: 0, e: 0 };
     if(lac){
-      var cap = !c.glucose, ind = !!c.lactose;
+      // CAP–cAMP: cAMP is high without glucose (adenylyl cyclase, the cya gene) or when cAMP is added to the medium;
+      // CAP itself is the crp gene. c.cya / c.crp '-' and c.camp are optional (practice only, 2026-12-22): without
+      // them this is the old rule, cap = no glucose.
+      var camp = c.cya === '-' ? !!c.camp : (!c.glucose || !!c.camp), cap = camp && c.crp !== '-', ind = !!c.lactose;
       var hasS = copies.some(function(k){ return k.I === 's'; }), hasWT = copies.some(function(k){ return k.I === '+'; });
-      res.cAMP = cap ? 'high' : 'low'; res.cap = cap; res.inducer = ind; res.repressor = hasS ? 'super' : hasWT ? 'normal' : 'none';
+      res.cAMP = camp ? 'high' : 'low'; res.cap = cap; res.inducer = ind; res.repressor = hasS ? 'super' : hasWT ? 'normal' : 'none';
       copies.forEach(function(k){
         var rep;
         if(!hasS && !hasWT) rep = 'none';

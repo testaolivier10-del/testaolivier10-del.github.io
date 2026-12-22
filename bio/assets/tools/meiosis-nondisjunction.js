@@ -494,7 +494,8 @@
         tourDid('tap');
         var a = S.tab === 'I' ? 3 : 6;
         toScene();
-        sc.play(a, 8, S.tab === 'I' ? 1.5 : 1.25, function(){ words(); say(cause.text()); });
+        sc.play(a, 8, S.tab === 'I' ? 1.5 : 1.25, function(){ words(); refHtml(); say(cause.text()); });
+        refHtml();   // "?" follows the tap at once (review 2026-12-22, must fix 1)
         if(how === 'key'){ var b = sc.button(h); if(b) setTimeout(function(){ try{ b.focus({ preventScroll: true }); }catch(e){} }, 30); }
         words();
       }
@@ -588,8 +589,9 @@
       mPlay.addEventListener('click', function(){ mScene.play(Math.min(mScene.t(), 3), 8, 1.6); });
       mTime.appendChild(mPlay);
       mStage.appendChild(mTime);
-      var mLive = document.createElement('p'); mLive.className = 'tk2-sr'; mLive.setAttribute('aria-live', 'polite'); mStage.appendChild(mLive);
-      function mSay(tx){ mLive.textContent = ''; setTimeout(function(){ mLive.textContent = tx; }, 40); }
+      // What a tap did (or why it was refused) goes to the visible feedback line, which is also the live region
+      // (review 2026-12-22, must fix 2: it was screen reader only).
+      function mSay(tx){ var fb = mDock.querySelector('.mei2-mfb'); if(!fb) return; fb.innerHTML = ''; setTimeout(function(){ fb.innerHTML = '<p class="mei2-say">' + esc(tx) + '</p>'; }, 40); }
       var mDock = document.createElement('div'); mDock.className = 'mei2-dock';
       mDock.innerHTML = '<div class="mei2-target"></div><p class="bt-small mei2-mhow">' + esc(EX.makeHow) + '</p>' +
         '<div class="bt-buttons"><button type="button" class="btn-press sm" data-m="check">Check my gametes</button><button type="button" class="bt-btn" data-m="show">Show me a way</button><button type="button" class="bt-btn" data-m="reset">Undo my changes</button></div><div class="mei2-mfb" role="status" aria-live="polite"></div>';
@@ -676,7 +678,7 @@
       refHtml(); words();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
       if(data.frq) T.frq(app, data.frq, SLUG);
-      if(prac) T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'mei', stage: meiStage });
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'mei', stage: meiStage, pickLabel: 'Count the chromosomes', pickSub: 'A new problem every time' });
 
       /* The practice problem's picture: one parent cell, the two cells after meiosis I and the four gametes, each with
          its chromosome number; the division that went wrong carries the amber clamp; the asked numbers are "?" until
@@ -691,12 +693,13 @@
         out.push('<path class="mp-ln" d="M' + (W / 2) + ' ' + (yP + rP) + 'L' + xc[0] + ' ' + (yC - rC) + 'M' + (W / 2) + ' ' + (yP + rP) + 'L' + xc[1] + ' ' + (yC - rC) + 'M' + xc[0] + ' ' + (yC + rC) + 'L' + xs[0] + ' ' + (yG - rG) + 'M' + xc[0] + ' ' + (yC + rC) + 'L' + xs[1] + ' ' + (yG - rG) + 'M' + xc[1] + ' ' + (yC + rC) + 'L' + xs[2] + ' ' + (yG - rG) + 'M' + xc[1] + ' ' + (yC + rC) + 'L' + xs[3] + ' ' + (yG - rG) + '"/>');
         out.push('<g class="mp-cell"><circle cx="' + (W / 2) + '" cy="' + yP + '" r="' + rP + '"/><text x="' + (W / 2) + '" y="' + (yP + 6) + '" text-anchor="middle" style="font-size:' + (fs + 2) + 'px">' + x.n2 + '</text></g>');
         out.push('<text class="mp-k" x="' + (W / 2 + rP + 8) + '" y="' + (yP + 5) + '" style="font-size:' + (fs - 2) + 'px">2n</text>');
-        c1.forEach(function(v, i){ out.push('<g class="mp-cell' + (v !== n ? ' is-bad' : '') + '"><circle cx="' + xc[i] + '" cy="' + yC + '" r="' + rC + '"/><text x="' + xc[i] + '" y="' + (yC + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + val(v, 'c' + i) + '</text></g>'); });
-        g.forEach(function(v, i){ var bad = v !== n && (done || !ask['g' + i]); out.push('<g class="mp-cell' + (bad ? ' is-bad' : '') + '"><circle cx="' + xs[i] + '" cy="' + yG + '" r="' + rG + '"/><text x="' + xs[i] + '" y="' + (yG + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + val(v, 'g' + i) + '</text></g>'); });
+        var hideErr = /^(diagnose|origin|stage)$/.test(x.mode);
+        c1.forEach(function(v, i){ out.push('<g class="mp-cell' + (v !== n && (done || !ask['c' + i]) ? ' is-bad' : '') + (x.focus === 'c' + i ? ' is-focus' : '') + '"><circle cx="' + xc[i] + '" cy="' + yC + '" r="' + rC + '"/><text x="' + xc[i] + '" y="' + (yC + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + val(v, 'c' + i) + '</text></g>'); });
+        g.forEach(function(v, i){ var bad = v !== n && (done || !ask['g' + i]); out.push('<g class="mp-cell' + (bad ? ' is-bad' : '') + (x.focus === 'g' + i ? ' is-focus' : '') + '"><circle cx="' + xs[i] + '" cy="' + yG + '" r="' + rG + '"/><text x="' + xs[i] + '" y="' + (yG + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + val(v, 'g' + i) + '</text></g>'); });
         var lab = function(y, t){ return '<text class="mp-k" x="4" y="' + y + '" style="font-size:' + (fs - 3) + 'px">' + t + '</text>'; };
         out.push(lab(yC - rC - 14, 'meiosis I'), lab(yG - rG - 14, 'meiosis II'));
-        if(x.where === 'I' && (done || x.mode !== 'diagnose')) out.push('<g class="mp-err"><rect x="' + (W / 2 - 34) + '" y="' + (yP + rP + 6) + '" width="68" height="22" rx="11"/><text x="' + (W / 2) + '" y="' + (yP + rP + 21) + '" text-anchor="middle">stuck</text></g>');
-        if(x.where === 'II' && (done || x.mode !== 'diagnose')){ var xe = xc[x.cell || 0]; out.push('<g class="mp-err"><rect x="' + (xe - 34) + '" y="' + (yC + rC + 6) + '" width="68" height="22" rx="11"/><text x="' + xe + '" y="' + (yC + rC + 21) + '" text-anchor="middle">stuck</text></g>'); }
+        if(x.where === 'I' && (done || !hideErr || x.mode === 'stage')) out.push('<g class="mp-err"><rect x="' + (W / 2 - 34) + '" y="' + (yP + rP + 6) + '" width="68" height="22" rx="11"/><text x="' + (W / 2) + '" y="' + (yP + rP + 21) + '" text-anchor="middle">stuck</text></g>');
+        if(x.where === 'II' && (done || !hideErr || x.mode === 'stage')){ var xe = xc[x.cell || 0]; out.push('<g class="mp-err"><rect x="' + (xe - 34) + '" y="' + (yC + rC + 6) + '" width="68" height="22" rx="11"/><text x="' + xe + '" y="' + (yC + rC + 21) + '" text-anchor="middle">stuck</text></g>'); }
         if(x.mode === 'zygote'){
           // the fertilization: the gamete meets a normal one
           H += 0; out = [];
@@ -707,10 +710,24 @@
           out.push('<text class="mp-k" x="' + gx + '" y="' + (y0 + r0 + 20) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">gamete</text><text class="mp-k" x="' + nx + '" y="' + (y0 + r0 + 20) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">normal gamete</text><text class="mp-k" x="' + zx + '" y="' + (y0 + r0 + 26) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">zygote</text>');
           H = y0 + r0 + 40;
         }
-        if(x.mode === 'lineups'){
+        if(x.focus) out.push('<text class="mp-k" x="' + (W - 4) + '" y="' + (top + 12) + '" text-anchor="end" style="font-size:' + (fs - 3) + 'px">ringed: the cell asked about</text>');
+        // fertilization with sex chromosomes or a named trisomy (review fixes 2026-12-22): gamete + gamete = zygote
+        if(/^(sex|sexinv|named)$/.test(x.mode)){
+          out = [];
+          var fa = x.parent === 'father', inv = x.mode === 'sexinv', nmd = x.mode === 'named';
+          var L = nmd ? ['?', String(n), done ? String(x.n2 + 1) : '?'] : inv ? ['?', '?', x.kary] : [x.gam === 'O' ? 'O' : x.gam, x.other, done ? x.kary : '?'];
+          var LL = nmd ? ['gamete with the extra copy', 'normal gamete', 'child'] : inv ? ['gamete with the error', 'normal gamete', 'child'] : [fa ? 'sperm' : 'egg', 'normal ' + (fa ? 'egg' : 'sperm'), 'zygote'];
+          var gx2 = W * 0.2, nx2 = W * 0.5, zx2 = W * 0.8, y2 = 60, r2 = ph ? 30 : 36;
+          [[gx2, L[0], true], [nx2, L[1], false], [zx2, L[2], done || inv]].forEach(function(q, i){ out.push('<g class="mp-cell' + (i === 2 ? ' is-z' : '') + (q[2] && (i !== 1) ? ' is-bad' : '') + '"><circle cx="' + q[0] + '" cy="' + y2 + '" r="' + (i === 2 ? r2 + 6 : r2) + '"/><text x="' + q[0] + '" y="' + (y2 + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(q[1]) + '</text></g><text class="mp-k" x="' + q[0] + '" y="' + (y2 + r2 + (i === 2 ? 26 : 20)) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">' + esc(LL[i]) + '</text>'); });
+          out.push('<text class="mp-op" x="' + ((gx2 + nx2) / 2) + '" y="' + (y2 + 8) + '" text-anchor="middle">+</text><text class="mp-op" x="' + ((nx2 + zx2) / 2) + '" y="' + (y2 + 8) + '" text-anchor="middle">\u2192</text>');
+          out.push('<text class="mp-k" x="' + (W / 2) + '" y="' + (y2 + r2 + 50) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">' + (nmd ? 'chromosome numbers' : 'sex chromosomes (O: none)') + '</text>');
+          H = y2 + r2 + 62;
+        }
+        if(/^(lineups|luinv|lumat|luzyg)$/.test(x.mode)){
+          var hideN = x.mode === 'luinv' && !done;
           out = []; var pairs = Math.min(n, 6), cw = (W - 20) / pairs, y1 = 40;
           for(var p = 0; p < pairs; p++){ var cx = 10 + cw * (p + 0.5); out.push('<path class="mp-ch is-m" d="M' + (cx - 7) + ' ' + (y1 - 18) + 'V' + (y1 + 18) + '"/><path class="mp-ch is-p" d="M' + (cx + 7) + ' ' + (y1 - 18) + 'V' + (y1 + 18) + '"/><text class="mp-k" x="' + cx + '" y="' + (y1 + 40) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">2 ways</text>'); }
-          out.push('<text class="mp-k" x="' + (W / 2) + '" y="' + (y1 + 66) + '" text-anchor="middle" style="font-size:' + (fs - 1) + 'px">' + (n > 6 ? 'pairs 1 to 6 of ' + n + ' shown; ' : '') + n + ' pairs, each lines up 2 ways' + (done ? ': 2' + sup(n) + ' = ' + big(Math.pow(2, n)) : '') + '</text>');
+          out.push('<text class="mp-k" x="' + (W / 2) + '" y="' + (y1 + 66) + '" text-anchor="middle" style="font-size:' + (fs - 1) + 'px">' + (hideN ? 'how many pairs give ' + big(Math.pow(2, n)) + ' kinds?' : (n > 6 ? 'pairs 1 to 6 of ' + n + ' shown; ' : '') + n + ' pairs, each lines up 2 ways' + (done ? ': 2' + sup(n) + ' = ' + big(Math.pow(2, n)) : '')) + '</text>');
           H = y1 + 80;
         }
         host.innerHTML = '<figure class="mp"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(x.label || 'The cell and its gametes, with chromosome numbers') + '">' + out.join('') + '</svg></figure>';

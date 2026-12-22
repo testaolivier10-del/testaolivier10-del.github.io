@@ -99,3 +99,7 @@
 :root[data-theme="dark"] .mp-cell.is-bad circle{fill:#4A3A1C;stroke:#F0B63C;}
 :root[data-theme="dark"] .mp-ch.is-m{stroke:#F0824A;} :root[data-theme="dark"] .mp-ch.is-p{stroke:#56B4E9;}
 @media (prefers-reduced-motion:reduce){ .mei2-fade.is-on{animation-duration:.24s;} }
+/* review fixes 2026-12-22: the cell a stage problem asks about, ringed; what a Make this gamete tap did, visible */
+.mp-cell.is-focus circle{stroke:#0072B2;stroke-width:5;stroke-dasharray:7 4;}
+:root[data-theme="dark"] .mp-cell.is-focus circle{stroke:#56B4E9;}
+.mei2-mfb .mei2-say{font-weight:650;}

@@ -154,7 +154,7 @@
         onStart: function(){ hideCue(true); player.stop(); S.took = false; tourDid('time'); },
         onInput: function(v){ TS().t = v; prog.name(clockName(v)); } });
       var player = K.player({ min: 0, max: TMAX, speed: 16, labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again' },
-        get: function(){ return TS().t; }, set: function(v){ TS().t = v; var tn = now(); if(v >= TMAX || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(Math.round(v)); prog.name(clockName(v)); } },
+        get: function(){ return TS().t; }, set: function(v){ TS().t = v; var tn = now(), mi = Math.round(v); if(mi !== S.progMin){ S.progMin = mi; prog.name(clockName(v)); } if(v >= TMAX || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(mi); prog.name(clockName(v)); } },   // the clock's words follow every minute; the bar is throttled (review 2026-12-22)
         before: function(){ hideCue(true); S.took = false; tourDid('watch'); toScene(); if(!TS().fn) return false; },
         onEnd: function(){ S.took = true; prog.value(TMAX); prog.name(clockName(TMAX)); say(EX.takeaway); } });
       player.el.classList.add('is-sm');
@@ -462,7 +462,7 @@
         else if(nr < toward) res = { t: 'mRNA rising', role: 'mrna' };
         else if(nr > toward) res = { t: 'mRNA falling', role: 'mrna' };
         else res = { t: (toward >= 8 ? 'Lots of mRNA' : toward >= 1 ? 'A little mRNA' : 'Almost no mRNA'), role: 'mrna' };
-        if(lac && g.Z === '-' && d.free){ res = res ? { t: /rising|falling/.test(res.t) ? res.t + ', no enzyme' : 'mRNA but no enzyme', role: 'enz' } : { t: 'lacZ⁻: no working enzyme', role: 'enz' }; }
+        if(lac && g.Z === '-' && d.free){ res = res ? { t: /rising|falling/.test(res.t) ? res.t + ', no new enzyme' : 'mRNA but no new enzyme', role: 'enz' } : { t: 'lacZ⁻: no new working enzyme', role: 'enz' }; }
         if(res) parts.push(res);
         var key = JSON.stringify(parts);
         if(key !== lastKey){ cause.set(parts); lastKey = key; }
@@ -554,7 +554,7 @@
           out.push('<text class="opw-lab" x="' + n1(mx) + '" y="' + n1(y + fh + 20) + '" text-anchor="middle">' + lab + '</text>' + (lab2 ? '<text class="opw-lab" x="' + n1(mx) + '" y="' + n1(y + fh + 37) + '" text-anchor="middle">' + lab2 + '</text>' : '') + '</g>');
         });
         wStage.innerHTML = '<figure class="opw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('Strain X in each medium: ' + c.media.map(function(m){ var v = lvl(lac, c.g, m); return m.label + ', mRNA ' + T.F(v.m, 0) + (lac ? ', β-galactosidase ' + T.F(v.e, 0) : ''); }).join('; ')) + '">' + out.join('') + '</svg>' +
-          '<figcaption class="bt-small">Strain X after hours in each medium. Each wavy line is 10 units of mRNA' + (lac ? ', each cluster 10 units of β-galactosidase' : '') + ' (a fully on wild type: 10 lines).</figcaption></figure>';
+          '<figcaption class="bt-small">Strain X after hours in each medium. Each wavy line is 10 units of mRNA' + (lac ? ', each cluster 10 units of β-galactosidase' : '') + ' (a fully on wild type: 10 lines).' + (lac && (c.g.Z === '-' || c.opts.some(function(o){ return o.Z === '-'; })) ? ' ' + esc(EX.why.Zassume) : '') + '</figcaption></figure>';
         var id = T.nid('opw');
         wDock.innerHTML = T.dataTable(['Medium', (lac ? 'lac' : 'trp') + ' mRNA'].concat(lac ? ['β-galactosidase'] : []), c.media.map(function(m){ var v = lvl(lac, c.g, m); return [esc(m.label), T.F(v.m, 0)].concat(lac ? [T.F(v.e, 0)] : []); }), 'Strain X (relative units)') +
           '<fieldset class="op2-ask"><legend>Strain X is</legend>' + c.opts.map(function(g, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + i + '"><label for="' + id + i + '">' + esc(nameOf(lac, g)) + '</label></div>'; }).join('') + '</fieldset>' +
@@ -579,9 +579,10 @@
         }
       }
       function whyOf(lac, g){
-        if(!lac) return g.R === '-' ? EX.why.trpR + (g.O === 'c' ? ' ' + EX.why.trpOc : '') : g.O === 'c' ? EX.why.trpOc : EX.why.trpWt;
+        // a strain with no repressor and an Oᶜ operator: the Oᶜ line must not say a repressor is made (review 2026-12-22)
+        if(!lac) return g.R === '-' ? EX.why.trpR + (g.O === 'c' ? ' ' + EX.why.trpOcToo : '') : g.O === 'c' ? EX.why.trpOc : EX.why.trpWt;
         var a = [];
-        if(g.I === '-') a.push(EX.why.Iminus); if(g.I === 's') a.push(g.O === 'c' ? EX.why.IsOc : EX.why.Is); if(g.O === 'c' && g.I !== 's') a.push(EX.why.Oc); if(g.Z === '-') a.push(EX.why.Z);
+        if(g.I === '-') a.push(EX.why.Iminus); if(g.I === 's') a.push(g.O === 'c' ? EX.why.IsOc : EX.why.Is); if(g.O === 'c' && g.I === '+') a.push(EX.why.Oc); if(g.O === 'c' && g.I === '-') a.push(EX.why.OcToo); if(g.Z === '-') a.push(EX.why.Z);
         return a.length ? a.join(' ') : EX.why.wt;
       }
       function whyNot(lac, g, c){
@@ -606,7 +607,7 @@
       refHtml();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
       if(data.frq) T.frq(app, data.frq, SLUG);
-      if(prac) T.skillTool(app, { contexts: data.practice.contexts.map(function(c){ return Object.assign({ model: P }, c); }) }, { slug: SLUG, kind: 'op', stage: opStage });
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts.map(function(c){ return Object.assign({ model: P }, c); }) }, { slug: SLUG, kind: 'op', stage: opStage, pickLabel: 'Predict the cell', pickSub: 'A new problem every time' });
 
       /* The practice problem's picture: the strain's DNA (the broken parts marked), the medium's molecules, and once the
          problem is finished, where the repressor and CAP sit and how much mRNA the cell makes. */
@@ -627,12 +628,15 @@
         var kinds = lac ? [m.lactose ? 'lac' : null, m.glucose ? 'glu' : null].filter(Boolean) : [m.trp ? 'trp' : null].filter(Boolean);
         var mx = W - 20; out.push('<text class="op2-tag" x="' + n1(W - 16) + '" y="26" text-anchor="end">medium: ' + esc(m.label) + '</text>');
         kinds.forEach(function(kd, j){ for(var q = 0; q < 3; q++) out.push('<path class="op2-mol is-' + kd + '" style="opacity:1" transform="translate(' + n1(mx - 30 - q * 26 - j * 90) + ' 48)" d="' + molD(kd, 5) + '"/>'); });
+        // review fixes 2026-12-22: a time problem names the minutes after the change; a crp⁻ or cya⁻ strain names what it lacks
+        var foot = x.ask === 'time' ? x.t + ' min after the change' : g.crp === '-' ? 'crp⁻: no CAP is made' : g.cya === '-' ? 'cya⁻: no cAMP is made' + (m.camp ? ' (cAMP added)' : '') : '';
+        if(foot) out.push('<text class="op2-tag" x="16" y="' + (H - 14) + '">' + esc(foot) + '</text>');
         if(done){
           var sol = stt.sol, s = sol.state, k = s.copies[0], on = k.rep === 'bound' || k.rep === 'super', o = segs.O;
           if(k.rep !== 'none'){ var rx = o.x + o.w / 2, ry = on ? y - r - 14 : y - 64; out.push('<g class="op2-rep' + (lac ? '' : ' is-trp') + '" transform="translate(' + n1(rx) + ' ' + n1(ry) + ')"><ellipse class="op2-repb" rx="30" ry="15"/><text class="op2-ptx is-rep" text-anchor="middle" y="4">repressor</text></g>'); }
-          if(lac){ var cxp = segs.cap.w ? segs.cap.x + segs.cap.w / 2 : segs.P.x + 6; out.push('<g class="op2-cap" transform="translate(' + n1(s.cap ? cxp : cxp - 20) + ' ' + n1(s.cap ? y - r - 12 : y - 70) + ')"><ellipse class="op2-capb" rx="16" ry="12"/><text class="op2-ptx" text-anchor="middle" y="4">CAP</text></g>'); }
-          var nrb = Math.round(k.rate / 10); for(var a = 0; a < nrb; a++) out.push('<path class="op2-rib" d="M' + n1(segs.P.x + 20 + a * 26) + ' ' + n1(y + 46) + 'q4 -6 8 0t8 0t8 0"/>');
-          out.push('<text class="op2-tag" x="' + n1(segs.P.x + 10) + '" y="' + n1(y + 72) + '">' + (nrb ? (nrb >= 8 ? 'a lot of mRNA' : 'a little mRNA') : 'almost no mRNA') + '</text>');
+          if(lac && g.crp !== '-'){ var cxp = segs.cap.w ? segs.cap.x + segs.cap.w / 2 : segs.P.x + 6; out.push('<g class="op2-cap" transform="translate(' + n1(s.cap ? cxp : cxp - 20) + ' ' + n1(s.cap ? y - r - 12 : y - 70) + ')"><ellipse class="op2-capb" rx="16" ry="12"/><text class="op2-ptx" text-anchor="middle" y="4">CAP</text></g>'); }
+          var nrb = Math.round((x.ask === 'time' ? sol.at.m : k.rate) / 10); for(var a = 0; a < nrb; a++) out.push('<path class="op2-rib" d="M' + n1(segs.P.x + 20 + a * 26) + ' ' + n1(y + 46) + 'q4 -6 8 0t8 0t8 0"/>');
+          out.push('<text class="op2-tag" x="' + n1(segs.P.x + 10) + '" y="' + n1(y + 72) + '">' + (nrb ? (nrb >= 8 ? 'a lot of mRNA' : 'a little mRNA') : 'almost no mRNA') + (x.ask === 'time' ? (nrb ? ' now' : ' now') + ', enzyme ' + Math.round(sol.at.e) + ' (of 100)' : '') + '</text>');
         }
         host.innerHTML = '<figure class="opp"><svg class="op2-svg is-still" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(x.label) + '">' + out.join('') + '</svg></figure>';
       }
