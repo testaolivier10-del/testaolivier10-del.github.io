@@ -35,4 +35,4 @@ Part of the sitewide accuracy pass (docs/accuracy-pass-2026-12.md). Independent 
 
 ### Fixed by the lead (from the notes above)
 - `physics/figures/elevator-apparent-weight.svg` and `pulley-block-forces.svg` were invalid XML (a raw "<" in the "F_N < F_g" and "F_T < mg" labels), so browsers could not show them. Escaped in `scripts/apphys-figures/unit-2.mjs` line 427 and `units-5-6.mjs` line 313, figures rebuilt. A sweep of every course's figures found two more (AP Chem, logged there).
-- "The AP course" in motion-representations notes given its ® (site rule).
+- "The AP course" in motion-representations notes reworded to "AP® Physics 1" (site trademark rules).
