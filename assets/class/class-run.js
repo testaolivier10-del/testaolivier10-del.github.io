@@ -669,15 +669,14 @@
         var pool;
         if(a.kind === 'review'){
           var miss = {}; (ad.core.missed ? ad.core.missed() : []).forEach(function(id){ miss[id] = 1; });
-          pool = ad.take(ad.order(ad.blocks.filter(function(b){ return inScope(b) && b.items.some(function(q){ return miss[q.id]; }); })), s.count || 25);
+          pool = ad.take(ad.order(ad.blocks.filter(function(b){ return inScope(b) && b.items.some(function(q){ return miss[q.id]; }); })), s.count || 25, function(q){ return miss[q.id]; });
         } else if(a.kind === 'mastery') pool = ad.order(ad.blocks.filter(inScope));
         else if(run.ctl.pick.length){
           pool = pickBlocks(ad.blocks, run.ctl.pick);
           // A pool (controls.draw): this student's own random handful, the same on every reload and device.
           if(run.ctl.draw && run.ctl.draw < run.ctl.pick.length){
-            var u = A() && A().user && A().user(), mixed = sameOrder(pool, a.id + ':' + (u && u.id || 'me')), took = [], nq = 0;
-            for(var pi = 0; pi < mixed.length && nq < run.ctl.draw; pi++){ took.push(mixed[pi]); nq += mixed[pi].items.length; }
-            pool = took;
+            var u = A() && A().user && A().user(), mixed = sameOrder(pool, a.id + ':' + (u && u.id || 'me'));
+            pool = ad.take(mixed, run.ctl.draw);
           }
         }
         else if(run.ctl.same) pool = ad.take(sameOrder(ad.blocks.filter(inScope), a.id), s.count || 10);

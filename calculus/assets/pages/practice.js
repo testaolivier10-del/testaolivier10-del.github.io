@@ -9,9 +9,9 @@
    (loadWhy, inside ApCalcQuestions).
 
    A STEP is one standalone question or one whole stimulus set: a set is
-   always served whole, its items in authored order under one panel, never
+   served with its items in authored order under one panel, never
    split or shuffled (spec decision 6). A filter picks items; any set holding
-   a picked item comes in whole.
+   a picked item comes in, cut only where the number picked runs out (take).
 
    Modes: build a set (the filters), my weakest topics, questions I missed, flagged questions
    (retried until right, three tries at most). Deep links: ?unit=, ?topic=,
@@ -150,11 +150,19 @@
     while(out.length < ordered.length) order.forEach(function(t){ if(lanes[t].length) out.push(lanes[t].shift()); });
     return out;
   }
-  /* Whole steps until the count is reached (a set may take it a little over). */
-  function take(ordered, count){
+  /* Steps until exactly the count: every question of a set counts as one, so the last set gives only as many as fit
+     (owner 2026-12-22). They keep their order; the ones pick asked for (due, missed) go before the rest of the set. */
+  function take(ordered, count, pick){
     if(!count) return ordered;
     var out = [], n = 0;
-    for(var i = 0; i < ordered.length && n < count; i++){ out.push(ordered[i]); n += ordered[i].items.length; }
+    for(var i = 0; i < ordered.length && n < count; i++){
+      var b = ordered[i], left = count - n;
+      if(b.items.length > left){
+        var want = pick ? b.items.filter(pick) : [], keep = want.concat(b.items.filter(function(q){ return want.indexOf(q) < 0; })).slice(0, left);
+        b = Object.assign({}, b, { items: b.items.filter(function(q){ return keep.indexOf(q) > -1; }) });
+      }
+      out.push(b); n += b.items.length;
+    }
     return out;
   }
 
@@ -248,7 +256,7 @@
     if(!n) return 'No questions match yet. Loosen a filter.';
     var sets = pool.filter(function(b){ return b.stimulus; }).length;
     var k = state.count ? Math.min(state.count, n) : n;
-    return (state.count && state.count < n ? 'About ' : 'All ') + plural(k, 'question') + ' of ' + n + ' that match' + (sets ? ' (' + plural(sets, 'stimulus set') + ' among them, each kept whole)' : '') + '.';
+    return (state.count && state.count < n ? '' : 'All ') + plural(k, 'question') + ' of ' + n + ' that match' + (sets ? ' (' + plural(sets, 'stimulus set') + ' among them)' : '') + '.';
   }
 
   function renderSetup(){
@@ -540,13 +548,13 @@
     run: function(o){
       var steps = goSteps(o);
       if(!steps.length) return false;
-      var picked = take(o.order ? o.order(steps) : pickOrder(steps, true), o.count);
+      var picked = take(o.order ? o.order(steps) : pickOrder(steps, true), o.count, o.pick);
       GO = { label: o.label, defer: !!o.defer, kept: document.createDocumentFragment(), again: function(){ hookApi.run(o); } };
       CLS = null;
       start(o.mode === 'missed' ? 'missed' : 'build', 0, picked);
       return true;
     },
-    print: function(o){ worksheet(o.btn, { picked: take(pickOrder(goSteps(o), true), o.count), key: o.key, label: o.label, gate: o.gate }); },
+    print: function(o){ worksheet(o.btn, { picked: take(pickOrder(goSteps(o), true), o.count, o.pick), key: o.key, label: o.label, gate: o.gate }); },
     setup: function(){ renderSetup(); }
   };
   function publishHook(){
