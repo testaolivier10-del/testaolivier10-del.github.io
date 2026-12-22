@@ -1,0 +1,64 @@
+# Tools v2: AP® Environmental Science Soil texture (brief and build notes)
+
+Status: built 2026-12-21 (lean process, branch `claude/tools-v2-apenv-lean2`, with Climate change and Dose and
+response); waiting for the independent review. Plan: `docs/tools-v2-plans/apenv-soil-texture.md`. Premium; this page
+now opts in to the kit (`"kit2": true` in `environmental-science/data/pages.json`, fixture resynced), as do Climate
+change and Dose and response. Decisions also in `docs/tools-v2-owner-log.md`; contested points in
+`docs/apenv-needs-author.md`.
+
+## The one idea
+A soil's mix of sand, silt and clay names it and decides how water moves through it (Texture); soil forms in layers
+from the top down (Horizons).
+
+## Research (rule 10)
+Lean process: the plan's research stands (USDA NRCS texture calculator: official classes, typed input; the Soil
+Texture Wizard: reading lines parallel to each side; the jar and percolation classroom demos: a column of soil with
+water). Improved: drag the point instead of typing, and the same water poured on the soil each time.
+
+## Navigation map
+| Screen | What is on it | Each control: where it leads | Way back |
+| --- | --- | --- | --- |
+| Explore, Texture (opens here; `?ch=texture`) | Tabs, purpose line, Show me how; a cork board with the USDA triangle pinned to it (12 classes in soft earth colours, their names where they fit), the knob with the class name as its tag, three dashed reading lines with "n% clay", "n% silt", "n% sand"; four sample cards (Beach sand, Garden loam, Pottery clay, River silt); a garden with a glass column of that soil on a stand, a watering can, a beaker, a magnifier "Seen up close" on the grains | the knob: whole percents read off the drawn point, always adding to 100 (arrow keys: left and right trade sand and silt, up and down clay; Home, End the corners); let go: the same water is poured, soaks in at the class's speed (sped up, rate named), the column keeps what it can and the rest drips into the beaker (pills "Keeps n%", "n% drained" once the pour ends), then the takeaway; a sample card: the point jumps there and pours | |
+| Explore, Horizons (`?ch=horizons`) | A road cut through a wooded hillside: O, A, E, B, C, R drawn as what they are (litter, dark topsoil with roots and worms, a pale leached band, reddish subsoil, broken rock, cracked bedrock), a ruler in cm, the corer | drag the corer down (0 to 200 cm): the horizon it is in is outlined, its letter appears on the ruler side, a card names it with what is in it; at the bottom the takeaway | |
+| Test yourself | the drill, 6 kinds, unchanged in kind | as before | "Explore" (top bar) |
+| "?" | Show me how; reading the triangle, particle sizes, porosity and permeability, the class table (water enters, pore space, water held), horizons and where E is missing | | close or Esc |
+
+## The design (Explore)
+- Class polygons and names come from the model's USDA rules (`POLYS`, `classify`), the same the drill keys.
+- Water: water held after draining is the class mean of Rawls, Brakensiek and Saxton (1982) (`S.TABLE`); the pour is
+  30% of the column's volume; kept = min(pour, held), the wet front reaches pour ÷ held of the column, the rest
+  drains. Speeds from the class's typical rate (`INFIL`) on a log scale, sped up.
+- Magnifier: up to 16 sand grains (by area), 110 silt particles and 160 clay flakes, shown in proportion to the
+  percents (one element each, made once; only their visibility changes).
+- Words come from the class table, never from the animation; result pills wait for the pour to end; a fast drag
+  across classes empties the column at once.
+
+## Pool sizes (`scripts/test/apenv-tool-depth.test.mjs`)
+| Kind | Distinct problems | Floor | Distinct final answers | Floor |
+| --- | --- | --- | --- | --- |
+| Read the triangle | 370 | 300 | all 12 classes | 12 |
+| The missing percent | 670 | 500 | 75 | 60 |
+| Porosity and permeability | 1,197 | 800 | 656 keyed samples | 500 |
+| Soil horizons | 441 | 350 | 30 ordered pairs | 30 |
+| Erosion and conservation | 1,182 | 800 | 227 (new step e3) | 180 |
+| Percolation test | 463 | 350 | 245 | 200 |
+New: porosity step p1 compares two or three generated samples (drainage, water held, or pore space, keyed only with a
+clear margin in the class table; porosity only sand or loamy sand against a fine class); each horizon has four clues;
+six more erosion questions and step `e3` (years until the topsoil is gone, cm to mm). Context ids and step keys kept
+(`soil-texture:<context>:<step>`); `e3` is a new record id.
+
+## Moved out of Explore (nothing dropped)
+- The three sliders that moved each other: removed (typed percents stay in Test yourself).
+- The property bars: the pour (kept, drained, speed) and the class table in "?".
+- Tap a horizon in a column: the corer in the road cut.
+
+## Decisions made for the owner
+1. One control on the triangle; sample cards on the board. 2. The pour replaces the bars. 3. Porosity p1 generated from
+a class table; new step e3.
+
+## Weak spots
+- Sand and loamy sand names do not fit their slivers on most widths; the knob's tag names them.
+- The water column's speed is not to scale (sand 20 cm/hr, clay 0.06: 333 times); the rate is named.
+
+## Checks (builder, 2026-12-21, all three tools)
+CHECKS_PLACEHOLDER

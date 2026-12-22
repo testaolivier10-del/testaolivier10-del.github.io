@@ -377,7 +377,7 @@
       for(var t = 0; t <= 6; t += 1){ var yy = Th.y1 - (Th.y1 - Th.y0) * t / 6; out.push('<line class="ccv-tt" x1="' + r1(Th.x - 9) + '" x2="' + r1(Th.x - 15) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + (t % 2 === 0 ? T_(Th.x - 18, yy + 4, (t ? '+' : '') + t, 'ccv-tk', 'end', G.f.small) : '')); }
       out.push(T_(Th.x, Th.y0 - 18, '°C', 'ccv-tk', 'middle', G.f.small));
       // the plume's track ticks (named years)
-      var P = G.plume; TICKS_CO2.forEach(function(tk){ var f = (tk[0] - 280) / 920, x = P[0] + (P[2] - P[0]) * f, y = P[1] + (P[3] - P[1]) * f; out.push('<circle class="ccv-tick" cx="' + r1(x) + '" cy="' + r1(y) + '" r="3"/>' + T_(x - 12, y + 4, tk[1], 'ccv-tickl', 'end', G.f.small)); });
+      var P = G.plume; TICKS_CO2.forEach(function(tk){ var f = (tk[0] - 280) / 920, x = P[0] + (P[2] - P[0]) * f, y = P[1] + (P[3] - P[1]) * f; out.push('<circle class="ccv-tick" cx="' + r1(x) + '" cy="' + r1(y) + '" r="3"/>' + (TICKS_CO2.indexOf(tk) % 2 ? T_(x + 10, y + G.f.small + 8, tk[1], 'ccv-tickl', 'start', G.f.small) : T_(x - 12, y + 4, tk[1], 'ccv-tickl', 'end', G.f.small))); });   // alternate sides, so close ticks never touch
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
       E.smoke = mk('g', 'ccv-smoke'); gMid.appendChild(E.smoke);
@@ -573,7 +573,7 @@
       again.hidden = st.tab !== 'sea' || (!st.ice && !st.gl);
       if(st.take) cause.take(st.gl ? 'Ice on land adds new water to the sea; floating ice already pushes aside its own weight of water, so melting it barely changes sea level.' : 'Floating ice already pushes aside its own weight of water: melting it barely changes sea level. Ice on land is different.');
       else if(st.last === 'ice') cause.set([{ t: 'Floating sea ice melts', role: 'ice' }, { t: 'it was already floating', role: 'n' }, { t: 'sea level +0 m', role: 'sea' }]);
-      else if(st.last === 'gl') cause.set([{ t: 'Greenland\'s ice melts', role: 'land' }, { t: 'new water runs into the sea', role: 'n' }, { t: 'sea level +' + fx(risen, 1) + ' m', role: 'sea' }]);
+      else if(st.last === 'gl') cause.set([{ t: 'Greenland\'s ice melts', role: 'land' }, { t: 'adds new water', role: 'n' }, { t: 'sea level +' + fx(risen, 1) + ' m', role: 'sea' }]);
       else if(st.last === 'warm') cause.set([{ t: 'Water ' + fx(dr.dT, 1) + ' °C warmer', role: 'warm' }, { t: 'it expands', role: 'n' }, { t: 'sea level +' + fx(risen, 2) + ' m', role: 'sea' }]);
       else cause.set([{ t: 'Tap an ice to melt it', role: 'n' }, { t: 'watch the ruler', role: 'sea' }]);
       live.textContent = cause.text();

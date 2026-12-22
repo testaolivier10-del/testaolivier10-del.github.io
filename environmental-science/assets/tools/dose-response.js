@@ -169,7 +169,7 @@
       g.bottles = DCH.map(function(c, i){ var bw = Math.min(g.phone ? 74 : 96, (g.shelf.w - 20) / 3 - 10), gx = g.shelf.x + (g.shelf.w - 3 * bw - 2 * 16) / 2 + i * (bw + 16); return { x: gx, y: g.shelf.y + 4, w: bw, h: shelfH - 8 }; });
       // Food chain: water to osprey up a diagonal of the lake
       g.sky = Math.round(H * (g.phone ? 0.2 : 0.24));
-      var x0 = W * (g.phone ? 0.13 : 0.1), x1 = W * (g.phone ? 0.84 : 0.86), y0 = H * 0.8, y1 = g.sky * 0.62;
+      var x0 = W * (g.phone ? 0.13 : 0.1), x1 = W * (g.phone ? 0.84 : 0.86), y0 = H * 0.8, fs0 = g.phone ? 11.5 : 12.5, y1 = Math.min(g.sky - 8, Math.max(g.sky * 0.62, (g.phone ? 42 : 60) * 0.66 + 2 * (fs0 + 11) + 16));   // room above the osprey for its name and number
       g.lvXY = [0, 1, 2, 3, 4].map(function(i){ var t = i / 4; return [x0 + (x1 - x0) * t, i === 4 ? y1 : y0 + (H * 0.36 - y0) * (i / 3)]; });
       g.lvR = g.phone ? [22, 22, 30, 44, 42] : [28, 28, 40, 64, 60];
       // the climb knob rides a line under the chain (water to under the osprey); names and numbers sit above each one
@@ -385,6 +385,10 @@
       for(i = 0; i < 5; i++){ var p2 = G.lvXY[i], r = G.lvR[i], above = p2[1] - r * TOPS[i];
         var times = Math.round(Math.pow(F, i)), t1 = LEVEL_NAMES[i], t2 = i <= lv ? (i === 0 ? ppmTxt(C0) : '×' + grp(times) + ' · ' + ppmTxt(lvC(i))) : '?';
         if(G.phone && i <= lv && i > 0) t2 = '×' + grp(times);
+        if(above - (f.small + 11) - 10 - f.small < 4){   // no room above (the osprey on a short stage): name and number at its left
+          var lx = p2[0] - r * 1.2;
+          pl.push(pill(lx, p2[1] + 8, t2, i <= lv ? 'drv-conc' : 'is-quiet', f.small, 'end'));
+          pl.push(T_(lx - 4, p2[1] - (f.small + 11) / 2 - 2, t1, 'drv-oname' + (i <= lv ? '' : ' is-ahead'), 'end', f.small)); continue; }
         pl.push(pill(p2[0], above - (f.small + 11) / 2 - 4, t2, i <= lv ? 'drv-conc' : 'is-quiet', f.small));
         pl.push(T_(p2[0], above - (f.small + 11) - 10, t1, 'drv-oname' + (i <= lv ? '' : ' is-ahead'), 'middle', f.small)); }
       E.pills.innerHTML = pl.join('');

@@ -492,11 +492,13 @@
       // class names inside their regions; a name that does not fit its region (a phone) is left to the knob's tag
       var nm = [];
       Object.keys(S.POLYS).forEach(function(cid){
-        var c = LABP[cid], q = G.xy(c[0], c[1], c[2]), lines0 = wrapName(SHORT[cid]), fs = f.name, w0 = Math.max.apply(null, lines0.map(function(l){ return tw(l, fs, 800); })), h0 = lines0.length * fs * 1.1;
+        var c = LABP[cid], q = G.xy(c[0], c[1], c[2]), lines0 = wrapName(SHORT[cid]), fs = f.name, w0 = Math.max.apply(null, lines0.map(function(l){ return tw(l, fs, 800); })) + 4, h0 = lines0.length * fs * 1.1 + fs * 0.4;
         var fits = [[-w0 / 2, -h0 / 2], [w0 / 2, -h0 / 2], [-w0 / 2, h0 / 2], [w0 / 2, h0 / 2]].every(function(o){ var r = G.inv(q[0] + o[0], q[1] + o[1]); return S.classify.apply(null, snap(r)) === cid && r[0] >= -0.5 && r[1] >= -0.5 && r[2] >= -0.5; });
         if(!fits) return;
         if(Math.abs(q[0] - P[0]) < w0 / 2 + 18 && Math.abs(q[1] - P[1]) < h0 / 2 + 18) return;   // under the knob: its tag names it
         if(underCue(q[0] - w0 / 2, q[1] - h0 / 2, q[0] + w0 / 2, q[1] + h0 / 2)) return;          // under the first visit cue
+        if(tickBoxes().some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); })) return;   // a side's tick number is there
+        if(pillBoxes(p).some(function(b){ return !(q[0] + w0 / 2 + 4 < b[0] || q[0] - w0 / 2 - 4 > b[2] || q[1] + h0 / 2 + 4 < b[1] || q[1] - h0 / 2 - 4 > b[3]); })) return;   // a value pill is there
         nm.push('<text class="stv-name' + (cid === id ? ' is-on' : '') + '" x="' + r1(q[0]) + '" y="' + r1(q[1] - (lines0.length - 1) * fs * 0.55 + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + lines0.map(function(l, i){ return '<tspan x="' + r1(q[0]) + '" dy="' + (i ? r1(fs * 1.1) : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>');
       });
       E.names.innerHTML = nm.join('');
@@ -540,6 +542,21 @@
       return '<text class="stv-ax is-clay" transform="translate(' + r1(cm[0] - off * 0.866) + ' ' + r1(cm[1] - off * 0.5) + ') rotate(-60)" text-anchor="middle" style="font-size:' + af + 'px">Clay % →</text>' +
         '<text class="stv-ax is-silt" transform="translate(' + r1(sm[0] + off * 0.866) + ' ' + r1(sm[1] - off * 0.5) + ') rotate(60)" text-anchor="middle" style="font-size:' + af + 'px">← Silt %</text>' +
         T_(bm[0], bm[1] + tf + af + 20, '← Sand %', 'stv-ax is-sand', 'middle', af) + tk.join('');
+    }
+    /* the clay and silt tick numbers' boxes (outside the two upper sides) */
+    function tickBoxes(){
+      var tf = G.f.small, out = [];
+      for(var k = 20; k < 100; k += 20){ var a = G.xy(100 - k, 0, k), b = G.xy(0, k, 100 - k), w = tw(String(k), tf, 800);
+        out.push([a[0] - 7 - w, a[1] - tf, a[0] - 7, a[1] + 4], [b[0] + 7, b[1] - tf, b[0] + 7 + w, b[1] + 4]); }
+      return out;
+    }
+    /* the three value pills' boxes (as pill() places them, kept inside the stage) */
+    function pillBoxes(p){
+      var rf = G.f.small, h = rf + 11, out = [];
+      [[G.xy(100 - p[2], 0, p[2]), p[2] + '% clay', 'end', -6, 0], [G.xy(0, p[1], 100 - p[1]), p[1] + '% silt', 'start', 6, 0], [G.xy(p[0], 100 - p[0], 0), p[0] + '% sand', 'middle', 0, rf + 26]].forEach(function(q){
+        var w = tw(q[1], rf, 900) + 16, x = q[0][0] + q[3], x0 = q[2] === 'end' ? x - w : q[2] === 'start' ? x : x - w / 2; x0 = clamp(x0, 4, G.W - w - 4);
+        out.push([x0, q[0][1] + q[4] - h / 2, x0 + w, q[0][1] + q[4] + h / 2]); });
+      return out;
     }
     /* the first visit cue's box (picture units): a name or tick under it waits until the cue goes */
     function underCue(x0, y0, x1, y1){
