@@ -74,13 +74,17 @@
   var CHAINS = {
     plant: { id: 'plant', label: 'Power plant', scene: 'plant',
       title: 'A coal power plant',
-      ask: 'How many metric tons of CO₂ does it release?',
+      ask: 'How many tons of CO₂ does it release?',
       start: { min: 1000000, max: 10000000, step: 500000, value: 5000000, unit: 'kWh', what: 'electricity generated in a year' },
-      target: 'tonne CO2',
+      target: 'ton CO2',
+      // EIA: heat rate 10,777 BTU of coal per kWh (Electric Power Annual 2024, table 8.1); coal for power holds about
+      // 19 million BTU per short ton, and burning a ton releases about 2.0 tons of CO2 (both give EIA's 1.14 lb of coal
+      // and 2.31 lb of CO2 per kWh, to within 2%)
       tray: [
-        { id: 'ef', f: [0.9, 'kg CO2', 1, 'kWh'], flip: true, note: 'The plant releases 0.9 kg of CO₂ for each kWh.' },
-        { id: 't', f: [1, 'tonne CO2', 1000, 'kg CO2'], flip: true, note: 'One metric ton is 1,000 kg.' },
-        { id: 'btu', f: [3412, 'BTU', 1, 'kWh'], decoy: true, note: '1 kWh is 3,412 BTU. True, but it does not lead to CO₂.' }
+        { id: 'hr', f: [10777, 'BTU', 1, 'kWh'], flip: true, note: 'The plant burns 10,777 BTU of coal for each kWh it makes (its heat rate).' },
+        { id: 'coal', f: [1, 'ton coal', 19000000, 'BTU'], flip: false, note: 'A ton of coal holds about 19 million BTU.' },
+        { id: 'co2', f: [2.0, 'ton CO2', 1, 'ton coal'], flip: true, note: 'Burning a ton of coal releases about 2.0 tons of CO₂.' },
+        { id: 'btu', f: [3412, 'BTU', 1, 'kWh'], decoy: true, note: 'A kWh of electricity holds 3,412 BTU, true, but the plant burns 10,777 BTU of coal to make it: use the heat rate.' }
       ] },
     car: { id: 'car', label: 'Commute', scene: 'car',
       title: 'A commuter car',
@@ -114,7 +118,7 @@
         { id: 'k', f: [1, 'kW', 1000, 'W'], flip: true, note: '1 kW is 1,000 W.' }
       ] }
   };
-  var PRETTY = { 'kg CO2': 'kg CO₂', 'tonne CO2': 'metric ton CO₂', 'm2': 'm²', 'km2': 'km²', 'mi/yr': 'mi/yr', 'kW*h': 'kWh', 'kW*h/yr': 'kWh/yr', 'gal/day': 'gal/day', 'L/yr': 'L/yr', 'kg CO2/yr': 'kg CO₂/yr' };
+  var PRETTY = { 'kg CO2': 'kg CO₂', 'tonne CO2': 'metric ton CO₂', 'ton CO2': 'ton CO₂', 'ton coal': 'ton coal', 'm2': 'm²', 'km2': 'km²', 'mi/yr': 'mi/yr', 'kW*h': 'kWh', 'kW*h/yr': 'kWh/yr', 'gal/day': 'gal/day', 'L/yr': 'L/yr', 'kg CO2/yr': 'kg CO₂/yr' };
   function pretty(u){ return PRETTY[u] || String(u).replace(/CO2/g, 'CO₂'); }
   // Setup spelling of a token (ApEnvExpr reads tonne, kg CO2, bulbs ...).
   var TYPED = { 'tonne CO2': 'tonne CO2', bulb: 'bulbs' };
@@ -132,7 +136,7 @@
   function unitText(ts){
     var top = [], bot = [];
     ts.forEach(function(t){ (t.s > 0 ? top : bot).push(t.u); });
-    var join = function(a){ var s = a.join('·'); return s === 'kW·h' ? 'kWh' : s.replace('kW·h', 'kWh'); };
+    var join = function(a){ var s = a.join('·'); return s === 'kW·h' || s === 'h·kW' ? 'kWh' : s.replace('kW·h', 'kWh').replace('h·kW', 'kWh'); };
     return (top.length ? pretty(join(top)) : '1') + (bot.length ? '/' + pretty(join(bot)) : '');
   }
   /* The chain as the student built it: start, then tiles in order. Units
@@ -566,7 +570,7 @@
 
   /* Biomagnification: concentration × factor^steps */
   GEN.biomag = function(r, c){
-    var c0 = pick(r, c.c0), f = pick(r, c.factor || [10]), n = between(r, [2, Math.min(4, c.chain.length - 1)], 1);
+    var c0 = M.round(pick(r, c.c0) * pick(r, [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]), 12), f = pick(r, c.factor || [10]), n = between(r, [2, Math.min(4, c.chain.length - 1)], 1);
     var ans = calc('biomagnify', [c0, f, n]);
     var text = '<p>' + c.lead.replace('{c0}', nf(c0, 6)) + ' At each step up the food chain the concentration is about ' + f + ' times higher.</p><p>Food chain: ' + c.chain.join(' → ') + '. <b>Estimate the concentration in the ' + c.chain[n] + '.</b></p>';
     var steps = [
@@ -587,8 +591,9 @@
   /* Total fertility rate from age-specific rates */
   var BANDS = ['15–19', '20–24', '25–29', '30–34', '35–39', '40–44', '45–49'];
   GEN.tfr = function(r, c){
-    var shape = c.shape || [0.25, 1, 1.1, 0.85, 0.5, 0.15, 0.03], level = between(r, c.level, 5);
-    var asfr = shape.map(function(s){ return Math.max(1, Math.round(s * level / 5) * 5); });
+    // three shapes of a fertility schedule (early, middle, late peak) and a little spread per age group
+    var shape = c.shape || pick(r, [[0.25, 1, 1.1, 0.85, 0.5, 0.15, 0.03], [0.45, 1.15, 1, 0.7, 0.4, 0.12, 0.02], [0.12, 0.7, 1.1, 1.05, 0.65, 0.2, 0.04]]), level = between(r, c.level, 5);
+    var asfr = shape.map(function(s){ return Math.max(1, Math.round(s * level / 5 + (r() - 0.5) * 1.6) * 5); });
     var t = calc('tfr', [asfr, 5]), above = calc('aboveReplacement', [t]);
     var text = '<p>' + c.lead + ' The table gives births per 1,000 women in each 5-year age group (invented data for practice).</p>' +
       '<table class="env-data cs-tbl"><caption>Births per 1,000 women per year</caption><thead><tr><th scope="col">Age</th>' + BANDS.map(function(b){ return '<td>' + b + '</td>'; }).join('') + '</tr></thead><tbody><tr><th scope="row">Rate</th>' + asfr.map(function(v){ return '<td>' + v + '</td>'; }).join('') + '</tr></tbody></table>' +

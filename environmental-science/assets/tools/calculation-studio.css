@@ -213,3 +213,92 @@
    (tool-studio.css lists .is-wrong after .is-right at the same weight). */
 .ls-root .cd-step.is-right.is-right input[type=text]{box-shadow:inset 0 0 0 2px var(--good-text);border-color:var(--good-text);}
 .cs-fig-svg .cs-cap{font:800 13.5px var(--font-ui);fill:var(--ink);}
+
+/* ---------------------------------------------------------- Explore, tools v2 (docs/tools-v2-apenv-calculation-studio-brief.md)
+   The clipboard holds the chain (HTML, so cards wrap and are real buttons); the picture beside it (above it on a
+   phone) is the situation. Each cancelled pair keeps its own color (p1 to p5) on the board and nowhere else; the
+   start is ink, what the chain has reached so far is the course color, the goal green once reached. */
+.csv{display:flex;flex-direction:column;gap:10px;min-height:0;--csv-card:rgba(255,255,255,.97);--csv-paper:#FFFDF7;--csv-wall:#EEF1F2;--csv-wood:#9C7449;
+  --csv-p1:#0072B2;--csv-p2:#D55E00;--csv-p3:#009E73;--csv-p4:#CC79A7;--csv-p5:#8A6D00;--csv-ok:#1F7A4A;}
+:root[data-theme="dark"] .csv{--csv-card:rgba(24,36,50,.97);--csv-paper:#232A31;--csv-wall:#1E2A33;--csv-wood:#6E5438;
+  --csv-p1:#6CB8EC;--csv-p2:#FF9A5C;--csv-p3:#4FD1AA;--csv-p4:#E7A6CB;--csv-p5:#F3C04F;--csv-ok:#6FD094;}
+.csv [hidden]{display:none !important;}
+.csv-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);touch-action:pan-y;}
+@media (max-width:640px){ .csv-scene{border-radius:14px;} .csv{gap:8px;} }
+.csv-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.csv-svg text{fill:var(--ink);font-weight:800;}
+.csv-fade{position:absolute;inset:0;pointer-events:none;background:var(--surface2);opacity:0;z-index:4;}
+.csv-fade.is-on{animation:csv-fade .26s ease-out;}
+@keyframes csv-fade{from{opacity:.65;}to{opacity:0;}}
+.csv-lines{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;flex:none;}
+.csv-acts{display:flex;gap:6px;}
+.csv-acts button:disabled{opacity:.45;}
+/* the scene */
+.csv-sky{fill:#D7EAF6;} :root[data-theme="dark"] .csv-sky{fill:#1B3047;}
+.csv-ground{fill:#9DBB7A;} :root[data-theme="dark"] .csv-ground{fill:#3F5A33;}
+.csv-wall{fill:var(--csv-wall);} .csv-clipb{fill:var(--csv-wood);} .csv-paper{fill:var(--csv-paper);stroke:var(--line);stroke-width:1;} .csv-clip{fill:#7D8790;}
+.csv-sb rect{fill:var(--csv-card);stroke:var(--line);stroke-width:1.4;} .csv-sb.is-on rect{stroke:var(--cink);stroke-width:2.6;}
+.csv-svg .csv-sbn{fill:var(--muted);font-weight:800;} .csv-svg .csv-sbn.is-on{fill:var(--ink);font-weight:900;}
+.csv-bld{fill:#D9D2C5;stroke:#4F5D64;stroke-width:1.4;} .csv-stack{fill:#9A8F84;stroke:#4F5D64;stroke-width:1.2;} .csv-win{fill:#F2C14E;}
+.csv-meterb{fill:#F7F7F2;stroke:#4F5D64;stroke-width:1.6;} .csv-post{stroke:#6E5A38;stroke-width:3;}
+.csv-svg .csv-metern{font-weight:900;fill:#1B2A26;font-variant-numeric:tabular-nums;}
+.csv-rail{stroke:#4F5D64;stroke-width:3;}
+.csv-hopper{fill:#7D878C;stroke:#3B4448;stroke-width:1;} .csv-coal{fill:#2B2B2B;}
+.csv-cloud{fill:#9A948E;opacity:.55;transition:r .3s;}
+.csv-road{fill:#5D646B;} .csv-lane{stroke:#F2D27A;stroke-width:2;stroke-dasharray:12 12;}
+.csv-car path:first-child{fill:#C8473B;stroke:#5E2018;stroke-width:1.4;} .csv-tire{fill:#2B2B2B;} .csv-glass{fill:#BFE0F5;}
+.csv-can{fill:#D0402F;stroke:#6E1A12;stroke-width:1;}
+.csv-house{fill:#F6EEDC;stroke:#B5552B;stroke-width:2.4;stroke-linejoin:round;} :root[data-theme="dark"] .csv-house{fill:#3A3328;}
+.csv-plantg{fill:none;stroke:#3E7A3A;stroke-width:3;stroke-linecap:round;}
+.csv-tank{fill:rgba(255,255,255,.4);stroke:#4F5D64;stroke-width:2;} .csv-tankw{fill:#4FA3D9;transition:height .3s,y .3s;}
+.csv-room{fill:#EDE6D6;} :root[data-theme="dark"] .csv-room{fill:#2E2A24;} .csv-ceil{fill:#CFC6B4;}
+.csv-cord{stroke:#6B6B6B;stroke-width:1.2;} .csv-bulb{fill:#E8E8E0;stroke:#6B6B6B;stroke-width:1;transition:fill .3s;} .csv-bulb.is-lit{fill:#FFE27A;}
+.csv-pill rect{fill:var(--csv-card);stroke:var(--cink);stroke-width:1.6;} .csv-pill text{font-weight:900;}
+/* the board on the clipboard */
+.csv-board{position:absolute;z-index:3;display:flex;flex-direction:column;gap:10px;overflow:auto;font-family:var(--font-ui);}
+.csv-ask{margin:0;font:700 15px/1.4 var(--font-ui);color:var(--ink);}
+.csv-goal{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:var(--ctint);font-weight:900;}
+.csv-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;min-height:72px;padding:10px;border-radius:12px;background:var(--csv-card);border:1.5px solid var(--line);}
+.csv-link{display:inline-flex;align-items:center;position:relative;}
+.csv-frac{display:inline-grid;grid-template-rows:auto 2px auto;justify-items:center;align-items:center;gap:3px;padding:6px 10px;border-radius:9px;background:var(--surface);border:1.5px solid var(--line);font:800 14px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap;}
+.csv-bar{width:100%;height:2px;background:var(--ink);}
+.csv-one{color:var(--muted);}
+.csv-n{font-variant-numeric:tabular-nums;}
+.csv-u{position:relative;}
+.csv-u.is-x{color:var(--muted);}
+.csv-u.is-x::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2.5px;border-radius:2px;background:var(--csv-px,var(--ink));animation:csv-strike .35s ease-out;transform-origin:left;}
+.csv-u.is-x.p1{--csv-px:var(--csv-p1);} .csv-u.is-x.p2{--csv-px:var(--csv-p2);} .csv-u.is-x.p3{--csv-px:var(--csv-p3);} .csv-u.is-x.p4{--csv-px:var(--csv-p4);} .csv-u.is-x.p5{--csv-px:var(--csv-p5);}
+@keyframes csv-strike{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.csv-times,.csv-eq{font:900 18px/1 var(--font-ui);color:var(--muted);}
+.csv-start .csv-frac{border-color:var(--ink);}
+.csv-pl{all:unset;cursor:pointer;border-radius:10px;}
+.csv-pl:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.csv-placed .csv-frac{border-color:var(--cink);box-shadow:0 2px 0 var(--line);}
+.csv-placed.is-tilt .csv-frac{transform:rotate(-6deg);border-style:solid;}
+.csv-placed.is-tilt .csv-u:not(.is-x){font-weight:900;}
+.csv-placed.is-extra .csv-frac{opacity:.7;}
+.csv-placed.is-landed .csv-frac{animation:csv-land .25s ease-out;}
+.csv-placed.is-turning .csv-frac{animation:csv-turn .35s ease-in-out;}
+@keyframes csv-land{from{transform:scale(1.08);}to{transform:scale(1);}}
+@keyframes csv-turn{0%{transform:rotateX(0);}50%{transform:rotateX(90deg);}100%{transform:rotateX(0);}}
+.csv-rm{all:unset;position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);font:900 13px/1 var(--font-ui);color:var(--muted);cursor:pointer;}
+.csv-rm:focus-visible{outline:3px solid var(--cink);}
+.csv-res{padding:6px 10px;border-radius:9px;background:var(--ctint);font:900 15px/1.2 var(--font-ui);color:var(--ink);font-variant-numeric:tabular-nums;}
+.csv-res-u{margin-left:.3em;}
+.csv-res.is-done{background:color-mix(in srgb, var(--csv-ok) 18%, transparent);box-shadow:inset 0 0 0 2px var(--csv-ok);}
+.csv-deckh{margin:0;font:800 13px/1.3 var(--font-ui);color:var(--muted);}
+.csv-deck{display:flex;flex-wrap:wrap;gap:8px;}
+.csv-card{all:unset;cursor:pointer;border-radius:10px;transition:transform .15s;}
+.csv-card .csv-frac{background:var(--csv-card);border-color:var(--ink);border-style:dashed;}
+.csv-card:hover .csv-frac{transform:translateY(-2px);}
+.csv-card:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.csv-empty{margin:0;font:700 13px/1.3 var(--font-ui);color:var(--muted);}
+.csv-ghost{position:absolute;z-index:5;pointer-events:none;transition:transform .3s cubic-bezier(.3,.7,.3,1),width .3s,height .3s;}
+.csv-ghost .csv-frac{background:var(--csv-card);border-color:var(--cink);box-shadow:0 6px 18px rgba(0,0,0,.2);}
+.csv-board.is-phone .csv-ask{font-size:14px;} .csv-board.is-phone .csv-frac{font-size:13px;padding:5px 8px;}
+.csv-mono{font:700 14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;}
+.csv .tk2-cause .is-start{--cz:transparent;--cz-ink:var(--ink);}
+.csv .tk2-cause .is-step,.csv .tk2-cause .is-now{--cz:var(--ctint);--cz-ink:var(--ink);}
+.csv .tk2-cause .is-done{--cz:color-mix(in srgb, var(--csv-ok) 22%, transparent);--cz-ink:var(--ink);}
+.csv .tk2-cause .is-q{--cz:transparent;--cz-ink:var(--muted);}
+@media (prefers-reduced-motion: reduce){ .csv-u.is-x::after,.csv-placed.is-landed .csv-frac,.csv-placed.is-turning .csv-frac{animation:none;} .csv-ghost{transition:none;} }

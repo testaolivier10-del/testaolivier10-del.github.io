@@ -124,13 +124,16 @@ test('calculation-studio: the unit chain cancels units in pairs and flags a fact
   const scn = S.CHAINS.plant, key = S.keyOrder(scn);
   const done = S.chainState(scn, 5000000, key);
   assert.ok(done.done);
-  assert.equal(done.value, 4500);
-  assert.equal(done.leftText, 'metric ton CO₂');
+  // lean group 3: the plant burns coal by its heat rate (EIA), 19 million BTU a ton, 2.0 tons of CO2 a ton of coal
+  assert.ok(Math.abs(done.value - 5000000 * 10777 / 19000000 * 2) < 1e-6);
+  assert.equal(done.leftText, 'ton CO₂');
+  // and lands within 2% of EIA's 2.31 lb of CO2 per kWh (2,000 lb a short ton)
+  assert.ok(Math.abs(done.value / (5000000 * 2.31 / 2000) - 1) < 0.02);
   const pairs = done.rows.flatMap(r => r.top.concat(r.bot)).filter(c => c.pair).map(c => c.pair);
   assert.deepEqual([...new Set(pairs)].length * 2, pairs.length, 'every cancelled unit has exactly one partner');
   // The tray shows the emission factor upside down; placed as shown it does not cancel kWh.
-  const wrong = S.chainState(scn, 5000000, [{ id: 'ef', flipped: true }]);
-  assert.ok(!wrong.done && wrong.wrongWay.includes('ef'));
+  const wrong = S.chainState(scn, 5000000, [{ id: 'hr', flipped: true }]);
+  assert.ok(!wrong.done && wrong.wrongWay.includes('hr'));
   const decoy = S.chainState(scn, 5000000, [{ id: 'btu', flipped: false }]);
   assert.deepEqual(JSON.parse(JSON.stringify(decoy.decoys)), ['btu']);
   // Every chain's key is ApEnvCalc arithmetic and reaches its goal unit.

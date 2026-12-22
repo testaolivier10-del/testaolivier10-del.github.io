@@ -3,18 +3,13 @@
    the model is ApEnvMath.calculationStudio
    (environmental-science/assets/tools/math/calculation-studio.js), the content
    environmental-science/data/tools/calculation-studio.json (served filtered as
-   assets/tool-data/calculation-studio.json).
+   assets/tool-data/calculation-studio.json). The frame is ApEnvTools.modes
+   (Explore, then Test yourself) on the Tool Studio.
 
-   Explore, "the unit chain": an illustrated scenario (a power plant, a car, a
-   home's water, a school's lights) and its start number. The student taps
-   conversion factors from the tray onto the chain; each lands as a fraction,
-   and every unit that cancels is struck through in the colour of its pair,
-   the way a reader wants to see it on paper. A factor can be turned over (tap
-   it); a true-but-useless factor (the decoy) is flagged. The running value is
-   ApEnvCalc arithmetic; when only the goal unit is left the answer appears
-   with its unit, and Why shows the setup exactly as it would be typed on the
-   exam. Details: the start number (a slider), the typed setup and the answer
-   written three ways (commas, scale word, power of ten).
+   Explore (tools v2, docs/tools-v2-apenv-calculation-studio-brief.md; kit assets/course/tool-kit2.js): the unit
+   chain on a clipboard beside the real situation (a coal plant, a commuter car, a house's water, a school's lights);
+   factor cards fly onto the chain and the units they cancel strike through in their pair's color, while the
+   picture shows the quantity reached so far. See explore() below.
 
    Test yourself: ApEnvTools.drill over the model's generate(): every
    calculation type of spec section 7, each a typed setup (brackets, × 100,
@@ -28,8 +23,6 @@
   if(!T || !M || !M.calculationStudio) return;
   var S = M.calculationStudio, esc = T.esc, nf = S.nf;
   var NS = 'http://www.w3.org/2000/svg';
-  var app0 = document.getElementById('app');
-  if(app0 && !app0.getAttribute('data-details-title')) app0.setAttribute('data-details-title', 'Numbers & types');
   function tex(t){ return X ? X.render(t) : esc(t); }
   function phone(){ return (window.innerWidth || 1280) <= 640; }
 
@@ -38,207 +31,324 @@
     T.modes(app, { slug: 'calculation-studio',
       explore: function(host){ ex = explore(host, data); },
       quiz: function(host){ quiz(host, data); },
+      onShow: function(m){ if(ex) ex.shown(m); },
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
-  /* ---------------------------------------------------------- scenes */
-  /* Flat illustrations, drawn in the course palette (tokens, so dark mode
-     follows). Decorative: the ask beside them says what they show. */
-  var SCENE = {
-    plant: '<rect class="cs-sky" x="0" y="0" width="200" height="120" rx="14"/>' +
-      '<circle class="cs-sun" cx="168" cy="26" r="11"/>' +
-      '<path class="cs-smoke" d="M58 30c-8-4-6-14 3-15 2-9 15-9 18-1 9-2 14 8 7 13 4 6-3 12-10 9-5 6-15 3-18-6z"/>' +
-      '<path class="cs-smoke is-2" d="M86 18c-6-3-4-11 3-11 2-7 12-6 13 0 7-1 10 6 5 10 2 5-3 9-8 7-4 4-11 2-13-6z"/>' +
-      '<rect class="cs-stack" x="62" y="40" width="12" height="52"/><rect class="cs-stack" x="88" y="30" width="12" height="62"/>' +
-      '<rect class="cs-band" x="62" y="46" width="12" height="5"/><rect class="cs-band" x="88" y="36" width="12" height="5"/>' +
-      '<rect class="cs-bldg" x="30" y="70" width="90" height="34" rx="2"/><rect class="cs-win" x="40" y="80" width="12" height="9"/><rect class="cs-win" x="58" y="80" width="12" height="9"/><rect class="cs-win" x="76" y="80" width="12" height="9"/><rect class="cs-win" x="94" y="80" width="12" height="9"/>' +
-      '<path class="cs-coal" d="M14 104l10-12 9 5 8-7 9 14z"/>' +
-      '<path class="cs-tower" d="M150 104l9-56h4l9 56M153 84h16M156 64h10M146 50h30M150 58h22"/>' +
-      '<path class="cs-wire" d="M120 76q15 6 30-26M176 50q10 2 24 10"/>' +
-      '<rect class="cs-ground" x="0" y="104" width="200" height="16" rx="0"/>',
-    car: '<rect class="cs-sky" x="0" y="0" width="200" height="120" rx="14"/>' +
-      '<circle class="cs-sun" cx="30" cy="26" r="11"/>' +
-      '<path class="cs-hill" d="M0 92q50-34 100-8t100-14v34H0z"/>' +
-      '<rect class="cs-road" x="0" y="92" width="200" height="28"/><path class="cs-lane" d="M8 106h22M48 106h22M88 106h22M128 106h22M168 106h22"/>' +
-      '<path class="cs-car" d="M54 92v-14q0-5 5-6l14-3 12-12q4-3 9-3h28q6 0 9 4l10 12 16 3q5 1 5 6v13z"/>' +
-      '<path class="cs-glass" d="M90 70l9-9h12v9zM115 61h11q3 0 5 3l5 6h-21z"/>' +
-      '<circle class="cs-tire" cx="78" cy="93" r="10"/><circle class="cs-hub" cx="78" cy="93" r="4"/><circle class="cs-tire" cx="140" cy="93" r="10"/><circle class="cs-hub" cx="140" cy="93" r="4"/>' +
-      '<path class="cs-smoke" d="M42 86c-6 1-10-4-7-8-4-4 1-10 6-8 3-4 10-2 9 3 5 1 5 8 0 9 1 4-5 7-8 4z"/>' +
-      '<path class="cs-smoke is-2" d="M22 80c-4 1-7-2-5-5-3-3 1-7 4-5 2-3 7-1 6 2 4 1 3 6 0 6 0 3-3 4-5 2z"/>',
-    home: '<rect class="cs-sky" x="0" y="0" width="200" height="120" rx="14"/>' +
-      '<rect class="cs-ground" x="0" y="100" width="200" height="20"/>' +
-      '<path class="cs-roof" d="M40 58l46-32 46 32z"/><rect class="cs-bldg is-home" x="50" y="56" width="72" height="44"/>' +
-      '<rect class="cs-door" x="78" y="74" width="16" height="26" rx="2"/><rect class="cs-win" x="58" y="66" width="13" height="12"/><rect class="cs-win" x="101" y="66" width="13" height="12"/>' +
-      '<path class="cs-pipe" d="M122 86h26v-24h8"/><path class="cs-tap" d="M152 56h12v8h-4v4h-4v-4h-4z"/>' +
-      '<path class="cs-drop" d="M158 74q-5 8 0 11 5-3 0-11z"/><path class="cs-drop is-2" d="M158 89q-4 6 0 8 4-2 0-8z"/>' +
-      '<path class="cs-bucket" d="M146 98l3-8h18l3 8z"/>' +
-      '<circle class="cs-tree" cx="20" cy="74" r="14"/><rect class="cs-trunk" x="18" y="84" width="4" height="16"/>',
-    bulbs: '<rect class="cs-sky is-night" x="0" y="0" width="200" height="120" rx="14"/>' +
-      '<path class="cs-ceiling" d="M10 14h180"/>' +
-      [30, 70, 110, 150].map(function(x){ return '<path class="cs-cord" d="M' + (x + 10) + ' 14v20"/><circle class="cs-glow" cx="' + (x + 10) + '" cy="50" r="22"/><path class="cs-bulb" d="M' + (x + 3) + ' 46a7 7 0 1 1 14 0q0 5-3 8v4h-8v-4q-3-3-3-8z"/><rect class="cs-base" x="' + (x + 6) + '" y="58" width="8" height="5" rx="1"/>'; }).join('') +
-      '<rect class="cs-desk" x="20" y="92" width="160" height="7" rx="2"/><path class="cs-leg" d="M30 99v14M170 99v14"/>'
-  };
-  function sceneSvg(id, title){
-    return '<svg class="cs-scene-svg" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><title>' + esc(title) + '</title>' + (SCENE[id] || '') + '</svg>';
-  }
-
-  /* ----------------------------------------------------- explore: chain */
+  /* ------------------------------------------------------------ explore (tools v2)
+     docs/tools-v2-apenv-calculation-studio-brief.md; kit assets/course/tool-kit2.js. One screen: the real situation
+     drawn (a coal plant, a commuter car, a house's water, a school's lights) beside a clipboard that holds the chain.
+     Tap a factor card in the deck: it flies onto the chain, and every unit it cancels is struck through in the color
+     of its pair as it lands; the picture shows the quantity the chain has reached so far (the coal on the train, the
+     CO2 cloud, the gas cans, the tank). A card that cancels nothing lands tilted with its unit still standing (no red,
+     no cross: Explore grades nothing); tap a placed card to turn it over, × to take it off. A quiet knob on the
+     starting thing sets the start number; four scene buttons on the picture switch the situation. */
+  var SCN_ICON = { plant: 'Power plant', car: 'Commute', home: 'Water', bulbs: 'Lighting' }, SCN_S = { plant: 'Plant', car: 'Car', home: 'Water', bulbs: 'Lights' };
   function explore(host, data){
+    var K = window.LevlKit2, LS = null;
     var ids = ((data.explore && data.explore.chains) || Object.keys(S.CHAINS)).filter(function(id){ return S.CHAINS[id]; });
-    var scn = S.CHAINS[ids[0]], start = scn.start.value, placed = [], LS = null, touched = false, nid = T.nid('cs'), lastDone = false;
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem cs-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">The unit chain</h2>' +
-      '<div class="cs-stage">' +
-        '<div class="cs-head"><div class="cs-scene"></div><div class="cs-ask"></div></div>' +
-        '<div class="cs-chain" role="group" aria-label="Your chain of factors"></div>' +
-        '<div class="cs-meter" aria-hidden="true"></div>' +
-        '<div class="cs-trayw"><p class="cs-tray-h" id="' + nid + '-th">Factors: tap one to add it, tap it on the chain to turn it over</p><div class="cs-tray" role="group" aria-labelledby="' + nid + '-th"></div></div>' +
-      '</div>' +
-      '<div class="cs-ctl">' +
-        '<div class="cs-scns ls-scroll" role="group" aria-label="Scenario">' + ids.map(function(id){ return '<button type="button" class="tchip cs-scn" data-id="' + id + '" aria-pressed="false">' + esc(S.CHAINS[id].label) + '</button>'; }).join('') + '</div>' +
-        '<div class="cs-acts ls-act"><button type="button" class="bt-btn cs-undo">Undo</button><button type="button" class="bt-btn cs-clear">Start over</button></div>' +
-      '</div>' +
-      '<div class="cs-say"></div>' +
-      T.moreHtml('<div class="cs-start"></div>', 'the start number') +
-      '<div class="cs-nums"></div><p class="sr-only cs-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.cs-live'));
-    // '20 bulbs', not '20 bulb': a counted thing takes its plural; a rate (kWh, mi/yr) does not
-    function startUnit(){ var u = S.pretty(scn.start.unit); return /^[a-z]+$/.test(u) && start !== 1 ? u + 's' : u; }
-    var cue = T.cue('Tap the factor that cancels the start unit. Units that cancel are struck through.');
-    $('.cs-ctl').insertBefore(cue.el, $('.cs-ctl').firstChild);
-    // Keyboard: Delete or Backspace on a placed factor removes it.
-    host.addEventListener('keydown', onKey);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var sl = null;
-    function makeSlider(){
-      var box = $('.cs-start'); box.innerHTML = '';
-      sl = T.slider({ label: 'Start: ' + scn.start.what + ' (' + S.pretty(scn.start.unit) + ')', min: scn.start.min, max: scn.start.max, step: scn.start.step, value: start, decimals: 0,
-        onInput: function(v){ start = v; act(); draw(); } });
-      box.appendChild(sl.el);
+    var st = { id: ids[0], start: S.CHAINS[ids[0]].start.value, placed: [], mode: 'explore', take: false, last: null };
+    try{ var q0 = new URLSearchParams(location.search).get('scene'); if(S.CHAINS[q0] && ids.indexOf(q0) > -1){ st.id = q0; st.start = S.CHAINS[q0].start.value; } }catch(e){}
+    function scn(){ return S.CHAINS[st.id]; }
+    var G = null, lastW = 0, lastH = 0, tour = null, flying = 0;
+    var stage = document.createElement('div'); stage.className = 'csv';
+    var head = K.head({ purpose: 'Set up a calculation by cancelling units until only the one you want is left', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'csv-scene';
+    sceneBox.innerHTML = '<svg class="csv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="csv-bg"></g><g class="csv-mid"></g><g class="csv-top"></g></svg>' +
+      '<div class="csv-board" role="group" aria-label="The chain of factors"><p class="csv-ask"></p><div class="csv-chain" role="list"></div><p class="csv-deckh" id="csv-deckh">Factor cards: tap one to add it to the chain</p><div class="csv-deck" role="group" aria-labelledby="csv-deckh"></div></div>' +
+      '<div class="csv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.csv-bg'), gMid = svg.querySelector('.csv-mid'), gTop = svg.querySelector('.csv-top'), fade = sceneBox.querySelector('.csv-fade');
+    var board = sceneBox.querySelector('.csv-board'), chainEl = sceneBox.querySelector('.csv-chain'), deckEl = sceneBox.querySelector('.csv-deck'), askEl = sceneBox.querySelector('.csv-ask');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'csv-lines';
+    var acts = document.createElement('div'); acts.className = 'csv-acts';
+    acts.innerHTML = '<button type="button" class="tk2-btn is-sm csv-undo">Undo</button><button type="button" class="tk2-btn is-sm csv-clear">Start over</button>';
+    var cause = K.cause({ label: 'Why' });
+    lines.appendChild(acts); lines.appendChild(cause.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'csv-ref';
+
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function T_(x, y, s0, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s0) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; x0 = clamp(x0, 4, G.sw - w - 4); return '<g class="csv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function hash(i, s0){ var x = Math.sin(i * 127.1 + s0 * 311.7) * 43758.5453; return x - Math.floor(x); }
+    /* A value as a student would say it: thousands commas, scale words from a million up, at most 4 figures. */
+    function say(x){ var a = Math.abs(x); if(a >= 1e6){ var w = S.words(+x.toPrecision(3)); if(w.words) return w.words; } return nf(+x.toPrecision(a >= 1000 ? 6 : 4), a >= 100 ? 0 : a >= 10 ? 1 : 2); }
+    function startTxt(){ var u = S.pretty(scn().start.unit); return nf(st.start, 0) + ' ' + (/^[a-z]+$/.test(u) && st.start !== 1 ? u + 's' : u); }
+    function trayOf(id){ return scn().tray.filter(function(t){ return t.id === id; })[0]; }
+    function faceOf(tr, flipped){ return flipped ? [tr.f[2], tr.f[3], tr.f[0], tr.f[1]] : tr.f; }
+
+    /* the running value after each placed card, and the units left there (for the picture and the cause line) */
+    function runs(){
+      var out = [], sc = scn();
+      for(var k = 0; k <= st.placed.length; k++){ var s0 = S.chainState(sc, st.start, st.placed.slice(0, k)); out.push({ value: s0.value, left: s0.left, text: s0.leftText, done: s0.done }); }
+      return out;
     }
-    function trayOf(id){ return scn.tray.filter(function(t){ return t.id === id; })[0]; }
-    function frac(top, bot, o){
-      o = o || {};
-      return '<span class="cs-frac' + (o.cls ? ' ' + o.cls : '') + '"><span class="cs-num">' + top + '</span><span class="cs-bar"></span><span class="cs-den">' + (bot || '<span class="cs-one">1</span>') + '</span></span>';
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 100 : 84;
+      if(phone) return 250;
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 26, 420, 700);
     }
-    function uSpan(cells){
-      return cells.map(function(c){ return '<span class="cs-u' + (c.pair ? ' is-x p' + ((c.pair - 1) % 5 + 1) : '') + '">' + esc(S.pretty(c.u)) + '</span>'; }).join(' ');
+    function geo(W){
+      var g = { W: W, phone: W <= 640 };
+      g.f = g.phone ? { lab: 12, num: 13, small: 11.5, pill: 12.5 } : { lab: 13.5, num: 15, small: 12.5, pill: 14 };
+      if(g.phone){ g.sw = W; g.sh = availH(true); g.bx = 0; g.by = g.sh; g.bw = W; }
+      else { g.sw = Math.round(W * 0.54); g.sh = availH(false); g.bx = g.sw; g.by = 0; g.bw = W - g.sw; }
+      g.H = g.sh;
+      // the scene buttons: a strip of four on the picture's top
+      var n = ids.length, bw = g.phone ? Math.floor((g.sw - 16 - (n - 1) * 6) / n) : Math.min(118, Math.floor((g.sw - 24 - (n - 1) * 8) / n)), bh = g.phone ? 34 : 40;
+      g.btn = ids.map(function(id, i){ return { id: id, x: (g.phone ? 8 : 12) + i * (bw + (g.phone ? 6 : 8)), y: 8, w: bw, h: bh }; });
+      g.top = 8 + bh + 8;
+      return g;
     }
-    function fnum(v){ return '<span class="cs-n">' + esc(nf(v, 4)) + '</span>'; }
-    function setTray(){
-      var tray = $('.cs-tray');
-      tray.innerHTML = scn.tray.map(function(t){
-        var used = placed.some(function(p){ return p.id === t.id; }), f = t.flip ? [t.f[2], t.f[3], t.f[0], t.f[1]] : t.f;
-        return '<button type="button" class="cs-tile" data-id="' + t.id + '"' + (used ? ' disabled aria-disabled="true"' : '') + ' aria-label="Add ' + esc(nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' per ' + nf(f[2], 4) + ' ' + S.pretty(f[3])) + (used ? ' (on the chain)' : '') + '">' +
-          frac(fnum(f[0]) + ' ' + esc(S.pretty(f[1])), fnum(f[2]) + ' ' + esc(S.pretty(f[3]))) + '</button>';
-      }).join('');
+
+    /* ---------------------------------------------------- controls on the picture */
+    var startKnob = K.drag(layer, { label: 'The start number: drag it', min: 0, max: 1, step: 1, value: 0, quiet: true, track: [0, 0, 1, 0],
+      valuetext: function(){ return startTxt(); }, tag: function(){ return startTxt(); }, tagSide: 'down',
+      onInput: function(v){ hideCue(true); tourDid('start'); var sc = scn(); st.start = clamp(sc.start.min + Math.round(v) * sc.start.step, sc.start.min, sc.start.max); st.take = false; paint(); } });
+    var scnTaps = ids.map(function(id){ return K.tap(layer, { label: S.CHAINS[id].title + ': switch to this situation', box: [0, 0, 10, 10], pressed: id === st.id, chip: false,
+      onClick: function(){ hideCue(true); tourDid('scene'); setScene(id); } }); });
+    function knobRange(){ var sc = scn(); var n = Math.round((sc.start.max - sc.start.min) / sc.start.step); startKnob.input.max = String(n); startKnob.input.setAttribute('aria-valuemax', String(n)); startKnob.value(Math.round((st.start - sc.start.min) / sc.start.step)); }
+    var cue = K.cue(layer, { key: 'apenv-cs-card', text: 'Tap a card', side: 'up', at: function(){ var b = deckEl.querySelector('.csv-card'); if(!b || !G) return [0, 0]; var r = b.getBoundingClientRect(), o = sceneBox.getBoundingClientRect(), k = layer.scale() || 1; return [(r.left - o.left + r.width / 2) / k, (r.top - o.top) / k]; } });
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+
+    function setScene(id){
+      if(id === st.id) return;
+      st.id = id; st.start = scn().start.value; st.placed = []; st.take = false; st.last = null;
+      scnTaps.forEach(function(t, i){ t.pressed(ids[i] === id); });
+      try{ var u = new URL(location.href); u.searchParams.set('scene', id); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      knobRange(); xfade(); layoutNow(true);
     }
-    function draw(){
-      var st = S.chainState(scn, start, placed), rows = st.rows;
-      $('.cs-scene').innerHTML = sceneSvg(scn.scene, scn.title);
-      $('.cs-ask').innerHTML = '<p class="cs-title">' + esc(scn.title) + '</p><p class="cs-q">' + esc(scn.ask) + '</p><p class="cs-goal"><span class="cs-k">Goal</span> ' + esc(st.targetText) + '</p>';
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+
+    /* ---------------------------------------------------- the board (HTML on the clipboard) */
+    function frac(top, bot){ return '<span class="csv-frac"><span class="csv-num">' + top + '</span><span class="csv-bar"></span><span class="csv-den">' + (bot || '<span class="csv-one">1</span>') + '</span></span>'; }
+    function uSpan(cells){ return cells.map(function(c){ return '<span class="csv-u' + (c.pair ? ' is-x p' + ((c.pair - 1) % 5 + 1) : '') + '">' + esc(S.pretty(c.u)) + '</span>'; }).join(' '); }
+    function numS(v){ return '<span class="csv-n">' + esc(nf(v, 4)) + '</span>'; }
+    function drawBoard(fly){
+      var sc = scn(), s0 = S.chainState(sc, st.start, st.placed), rows = s0.rows;
+      askEl.innerHTML = '<b>' + esc(sc.title) + '.</b> ' + esc(sc.ask) + ' <span class="csv-goal">Goal: ' + esc(s0.targetText) + '</span>';
       var parts = [];
-      parts.push('<span class="cs-link cs-startc" role="listitem" aria-label="Start: ' + esc(nf(start, 0) + ' ' + startUnit()) + '">' + frac(fnum(start) + ' ' + uSpan(rows[0].top), rows[0].bot.length ? uSpan(rows[0].bot) : '') + '</span>');
+      parts.push('<span class="csv-link csv-start" role="listitem" aria-label="Start: ' + esc(startTxt()) + '">' + frac(numS(st.start) + ' ' + uSpan(rows[0].top), rows[0].bot.length ? uSpan(rows[0].bot) : '') + '</span>');
       rows.slice(1).forEach(function(r, k){
-        var tr = trayOf(r.id), f = r.flipped ? [tr.f[2], tr.f[3], tr.f[0], tr.f[1]] : tr.f;
-        var cls = st.wrongWay.indexOf(r.id) > -1 ? 'is-wrong' : r.decoy ? 'is-decoy' : '';
-        parts.push('<span class="cs-times" aria-hidden="true">×</span>');
-        parts.push('<span class="cs-link cs-placed ' + cls + '" role="listitem"><button type="button" class="cs-pl" data-k="' + k + '" aria-label="Turn over (Delete removes it): ' + esc(nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' per ' + nf(f[2], 4) + ' ' + S.pretty(f[3])) + (cls === 'is-wrong' ? ', upside down' : cls === 'is-decoy' ? ', not needed' : '') + '">' +
-          frac(fnum(f[0]) + ' ' + uSpan(r.top), fnum(f[2]) + ' ' + uSpan(r.bot)) + '<span class="cs-flipi" aria-hidden="true">⇅</span></button>' +
-          '<button type="button" class="cs-rm" data-k="' + k + '" aria-label="Remove this factor">×</button></span>');
+        var tr = trayOf(r.id), f = faceOf(tr, r.flipped), wrong = s0.wrongWay.indexOf(r.id) > -1, dec = r.decoy;
+        parts.push('<span class="csv-times" aria-hidden="true">×</span>');
+        parts.push('<span class="csv-link csv-placed' + (wrong ? ' is-tilt' : '') + (dec ? ' is-extra' : '') + (fly && k === rows.length - 2 ? ' is-landing' : '') + '" role="listitem" data-k="' + k + '"><button type="button" class="csv-pl" data-k="' + k + '" aria-label="Turn this card over (Delete removes it): ' + esc(nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' per ' + nf(f[2], 4) + ' ' + S.pretty(f[3])) + (wrong ? '; its units do not cancel this way up' : dec ? '; true, but not needed' : '') + '">' +
+          frac(numS(f[0]) + ' ' + uSpan(r.top), numS(f[2]) + ' ' + uSpan(r.bot)) + '</button><button type="button" class="csv-rm" data-k="' + k + '" aria-label="Take this card off the chain">×</button></span>');
       });
-      parts.push('<span class="cs-eq" aria-hidden="true">=</span>');
-      parts.push('<span class="cs-link cs-res' + (st.done ? ' is-done' : '') + '" role="listitem" aria-label="Result: ' + esc(nf(st.value, 4) + ' ' + st.leftText) + '"><span class="cs-res-v">' + esc(nf(st.value, st.value >= 100 ? 0 : 3)) + '</span><span class="cs-res-u">' + esc(st.leftText === '1' ? '' : st.leftText) + '</span></span>');
-      var ch = $('.cs-chain'); ch.setAttribute('role', 'list'); ch.innerHTML = parts.join('');
-      // The meter: what is left against the goal.
-      var extra = st.left.filter(function(l){ return !st.target.some(function(g){ return g.u === l.u && g.s === l.s; }); });
-      var need = st.target.filter(function(g){ return !st.left.some(function(l){ return g.u === l.u && g.s === l.s; }); });
-      $('.cs-meter').innerHTML = st.done ? '<span class="cs-ok">✓ Only the goal unit is left.</span>' : '<span class="cs-k">Still to cancel</span> <span class="cs-left">' + esc(extra.map(function(e){ return S.pretty(e.u); }).join(', ') || '·') + '</span>';
-      setTray();
-      ['.cs-scn'].forEach(function(){ (LS ? LS.root : host).querySelectorAll('.cs-scn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === scn.id)); }); });
-      // Undo and Start over appear once a factor is on the chain (a greyed
-      // Undo on landing looked broken; tool-audit)
-      $('.cs-undo').disabled = !placed.length; $('.cs-clear').disabled = !placed.length;
-      $('.cs-acts').hidden = !placed.length;
-      words(st, extra, need);
-      if(st.done && !lastDone && touched) T.event('apenv-tool-run', { tool: 'calculation-studio', chain: scn.id });
-      lastDone = st.done;
+      parts.push('<span class="csv-eq" aria-hidden="true">=</span>');
+      parts.push('<span class="csv-link csv-res' + (s0.done ? ' is-done' : '') + '" role="listitem" aria-label="So far: ' + esc(say(s0.value) + ' ' + s0.leftText) + '"><span class="csv-res-v">' + esc(say(s0.value)) + '</span> <span class="csv-res-u">' + esc(s0.leftText === '1' ? '' : s0.leftText) + '</span></span>');
+      chainEl.innerHTML = parts.join('');
+      deckEl.innerHTML = sc.tray.map(function(t){
+        var used = st.placed.some(function(p){ return p.id === t.id; }), f = faceOf(t, t.flip);
+        return '<button type="button" class="csv-card" data-id="' + t.id + '"' + (used ? ' hidden' : '') + ' aria-label="Add the card ' + esc(nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' per ' + nf(f[2], 4) + ' ' + S.pretty(f[3])) + '">' + frac(numS(f[0]) + ' ' + esc(S.pretty(f[1])), numS(f[2]) + ' ' + esc(S.pretty(f[3]))) + '</button>';
+      }).join('');
+      if(!deckEl.querySelector('.csv-card:not([hidden])')) deckEl.insertAdjacentHTML('beforeend', '<p class="csv-empty">Every card is on the chain.</p>');
+      acts.querySelector('.csv-undo').disabled = !st.placed.length; acts.querySelector('.csv-clear').disabled = !st.placed.length;
+      return s0;
     }
-    function words(st, extra, need){
-      var head, tone = 'warn', last = placed.length ? placed[placed.length - 1] : null, ltr = last && trayOf(last.id);
-      var cancelled = []; st.rows.forEach(function(r){ r.top.concat(r.bot).forEach(function(c){ if(c.pair && cancelled.indexOf(c.u) < 0) cancelled.push(c.u); }); });
-      if(!placed.length) head = 'Start with ' + nf(start, 0) + ' ' + startUnit() + '. Tap the factor whose bottom unit cancels ' + S.pretty(S.tokens(scn.start.unit, 1)[0].u) + '.';
-      else if(st.wrongWay.length && last && st.wrongWay.indexOf(last.id) > -1) head = 'Upside down: ' + S.pretty(S.tokens(last.flipped ? ltr.f[1] : ltr.f[3], 1)[0].u) + ' did not cancel. Tap the factor to turn it over.';
-      else if(st.wrongWay.length) head = 'A factor is upside down (outlined). Tap it to turn it over so its units cancel.';
-      else if(st.decoys.length) head = 'True but not needed: ' + trayOf(st.decoys[0]).note + ' Remove it with ×.';
-      else if(st.done){ head = 'Done. Every unit but ' + st.targetText + ' cancels: ' + nf(st.value, 4) + ' ' + st.targetText + '.'; tone = 'good'; }
-      else head = (cancelled.length ? 'Good: ' + S.pretty(cancelled[cancelled.length - 1]) + ' canceled. ' : '') + 'Now cancel ' + extra.map(function(e){ return S.pretty(e.u); }).join(' and ') + '.';
-      var why = whyHtml(st);
-      T.explain($('.cs-say'), '<b>' + esc(head) + '</b>', why);
-      nums(st);
-      say(head + ' Chain: ' + chainText(st) + '.');
-      if(LS){
-        LS.caption('<b>' + esc(head) + '</b>', 'explore');
-        // Never an ellipsis on a unit: short symbols (t for metric ton), and while units are
-        // still to cancel the left pill counts them (the stage lists them in full).
-        var short = function(t){ return t.replace(/metric ton/g, 't'); };
-        // pass 2: what is still to cancel is written under the chain, so the pill appears only with the answer
-        LS.pills(st.done ? [{ k: 'Left', html: esc(short(st.leftText)), tone: 'good' }] : [], 'left', 'explore');
-        LS.pills([{ k: 'Goal', html: esc(short(st.targetText)), tone: 'readout' }], 'right', 'explore');
+    function fly(fromRect, id){
+      if(K.reduced() || !fromRect){ return; }
+      var land = chainEl.querySelector('.csv-placed.is-landing'); if(!land) return;
+      var to = land.getBoundingClientRect(), box = sceneBox.getBoundingClientRect();
+      var ghost = document.createElement('div'); ghost.className = 'csv-ghost'; ghost.innerHTML = deckEl.querySelector('.csv-card[data-id="' + id + '"]') ? deckEl.querySelector('.csv-card[data-id="' + id + '"]').innerHTML : land.querySelector('.csv-pl').innerHTML;
+      ghost.style.left = (fromRect.left - box.left) + 'px'; ghost.style.top = (fromRect.top - box.top) + 'px'; ghost.style.width = fromRect.width + 'px'; ghost.style.height = fromRect.height + 'px';
+      sceneBox.appendChild(ghost); land.style.visibility = 'hidden'; flying++;
+      requestAnimationFrame(function(){ ghost.style.transform = 'translate(' + (to.left - fromRect.left) + 'px,' + (to.top - fromRect.top) + 'px)'; ghost.style.width = to.width + 'px'; ghost.style.height = to.height + 'px'; });
+      setTimeout(function(){ if(ghost.parentNode) ghost.parentNode.removeChild(ghost); land.style.visibility = ''; land.classList.add('is-landed'); flying = Math.max(0, flying - 1); }, 330);
+    }
+
+    /* ---------------------------------------------------- the picture */
+    function drawScene(R){
+      var g = G, f = g.f, W = g.sw, H = g.sh, sc = scn(), out = [], id = sc.scene, gy = H - (g.phone ? 34 : 54);
+      out.push('<rect class="csv-sky" x="0" y="0" width="' + W + '" height="' + gy + '"/><rect class="csv-ground" x="0" y="' + gy + '" width="' + W + '" height="' + (H - gy) + '"/>');
+      if(!g.phone) out.push('<rect class="csv-wall" x="' + g.bx + '" y="0" width="' + g.bw + '" height="' + g.H + '"/><rect class="csv-clipb" x="' + (g.bx + 10) + '" y="10" width="' + (g.bw - 20) + '" height="' + (g.H - 20) + '" rx="14"/><rect class="csv-paper" x="' + (g.bx + 18) + '" y="22" width="' + (g.bw - 36) + '" height="' + (g.H - 40) + '" rx="6"/><rect class="csv-clip" x="' + r1(g.bx + g.bw / 2 - 40) + '" y="4" width="80" height="22" rx="6"/>');
+      else if(g.H - g.sh > 14) out.push('<rect class="csv-wall" x="0" y="' + g.sh + '" width="' + g.W + '" height="' + (g.H - g.sh) + '"/><rect class="csv-paper" x="6" y="' + (g.sh + 6) + '" width="' + (g.W - 12) + '" height="' + (g.H - g.sh - 12) + '" rx="10"/>');
+      // the scene buttons
+      g.btn.forEach(function(b){ var on = b.id === st.id; out.push('<g class="csv-sb' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/>' + T_(b.x + (g.phone ? b.w / 2 - 11 : b.w / 2 - 10), b.y + b.h / 2 + 4.5, g.phone ? SCN_S[b.id] : SCN_ICON[b.id], 'csv-sbn' + (on ? ' is-on' : ''), 'middle', f.small) + '</g>'); });
+      var a = g.top, mid = (a + gy) / 2, s = clamp(Math.min(W / 440, (gy - a) / 190), 0.8, 2.2);
+      g.gy = gy; g.s = s;
+      var mlab = { plant: 'Electric meter', car: 'Miles a year', home: 'Water meter' }[id] || '', mw = Math.max(68 * s, tw(mlab, f.small, 800) + 18);
+      if(id === 'plant'){
+        var px = W * 0.7, bw = 120 * s, bh = 70 * s;
+        out.push('<rect class="csv-bld" x="' + r1(px - bw / 2) + '" y="' + r1(gy - bh) + '" width="' + r1(bw) + '" height="' + r1(bh) + '" rx="3"/><rect class="csv-stack" x="' + r1(px + bw * 0.28) + '" y="' + r1(gy - bh - 90 * s) + '" width="' + r1(16 * s) + '" height="' + r1(90 * s) + '"/>');
+        for(var i = 0; i < 3; i++) out.push('<rect class="csv-win" x="' + r1(px - bw / 2 + 14 * s + i * 26 * s) + '" y="' + r1(gy - bh + 16 * s) + '" width="' + r1(16 * s) + '" height="' + r1(14 * s) + '"/>');
+        // the meter on the fence (the start)
+        g.meter = [W * 0.2, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/><line class="csv-post" x1="' + r1(g.meter[0]) + '" x2="' + r1(g.meter[0]) + '" y1="' + r1(g.meter[1] + 14 * s) + '" y2="' + gy + '"/>');
+        out.push('<line class="csv-rail" x1="0" x2="' + r1(px - bw / 2 - 8) + '" y1="' + r1(gy - 4) + '" y2="' + r1(gy - 4) + '"/>');
+        g.stackTop = [px + bw * 0.28 + 8 * s, gy - bh - 90 * s]; g.train = [W * 0.04, gy - 4, Math.min(W * 0.46, px - bw / 2 - 16)];
+      } else if(id === 'car'){
+        out.push('<rect class="csv-road" x="0" y="' + r1(gy - 6) + '" width="' + W + '" height="' + r1(H - gy + 6) + '"/><line class="csv-lane" x1="0" x2="' + W + '" y1="' + r1(gy + (H - gy) / 2) + '" y2="' + r1(gy + (H - gy) / 2) + '"/>');
+        var cx = W * 0.5, cw = Math.min(150 * s, W * 0.36);
+        out.push('<g class="csv-car"><path d="M' + r1(cx - cw / 2) + ' ' + r1(gy - 14 * s) + ' q0 -24 ' + r1(24 * s) + ' ' + r1(-26 * s) + ' l' + r1(20 * s) + ' ' + r1(-22 * s) + ' h' + r1(60 * s) + ' l' + r1(22 * s) + ' ' + r1(22 * s) + ' q' + r1(24 * s) + ' 2 ' + r1(24 * s) + ' ' + r1(26 * s) + ' Z"/><circle cx="' + r1(cx - cw * 0.3) + '" cy="' + r1(gy - 12 * s) + '" r="' + r1(13 * s) + '" class="csv-tire"/><circle cx="' + r1(cx + cw * 0.3) + '" cy="' + r1(gy - 12 * s) + '" r="' + r1(13 * s) + '" class="csv-tire"/><path class="csv-glass" d="M' + r1(cx - cw / 2 + 30 * s) + ' ' + r1(gy - 44 * s) + ' l' + r1(16 * s) + ' ' + r1(-17 * s) + ' h' + r1(52 * s) + ' l' + r1(16 * s) + ' ' + r1(17 * s) + ' Z"/></g>');
+        g.meter = [W - mw / 2 - 10, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/><line class="csv-post" x1="' + r1(g.meter[0]) + '" x2="' + r1(g.meter[0]) + '" y1="' + r1(g.meter[1] + 14 * s) + '" y2="' + r1(gy - 6) + '"/>');
+        g.pipe = [cx - cw / 2 - 4, gy - 16 * s]; g.cans = [cx + cw / 2 + 10, gy - 8];
+      } else if(id === 'home'){
+        var hx = W * 0.36, hw = 130 * s, hh = 80 * s;
+        out.push('<path class="csv-house" d="M' + r1(hx - hw / 2) + ' ' + gy + ' V' + r1(gy - hh) + ' L' + r1(hx) + ' ' + r1(gy - hh - 46 * s) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy - hh) + ' V' + gy + ' Z"/><rect class="csv-win" x="' + r1(hx - 20 * s) + '" y="' + r1(gy - hh + 20 * s) + '" width="' + r1(40 * s) + '" height="' + r1(26 * s) + '"/>');
+        for(var k2 = 0; k2 < 5; k2++) out.push('<path class="csv-plantg" d="M' + r1(hx + hw / 2 + 14 + k2 * 12 * s) + ' ' + gy + ' q-4 ' + r1(-16 * s) + ' 2 ' + r1(-24 * s) + '"/>');
+        g.meter = [Math.max(mw / 2 + 6, hx - hw / 2 - 40 * s), gy - 26 * s]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 18 * s) + '" width="' + r1(mw) + '" height="' + r1(30 * s) + '" rx="6"/>');
+        g.tank = [W * 0.82, gy];
+      } else {
+        // a classroom ceiling with its bulbs
+        out.push('<rect class="csv-room" x="0" y="' + r1(a) + '" width="' + W + '" height="' + r1(gy - a) + '"/><rect class="csv-ceil" x="0" y="' + r1(a) + '" width="' + W + '" height="' + r1(18 * s) + '"/>');
+        g.bulbArea = [16, a + 18 * s, W - 16]; g.meter = [W * 0.82, gy - 40 * s];
+        out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - 38 * s) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(76 * s) + '" height="' + r1(36 * s) + '" rx="6"/>');
       }
+      gBg.innerHTML = out.join('');
+      startKnob.place(id === 'bulbs' ? [24, gy - 52, W * 0.6, gy - 52] : [g.meter[0] - 40 * s, g.meter[1] + 34 * s, g.meter[0] + 90 * s, g.meter[1] + 34 * s]);
+      g.btn.forEach(function(b, i){ scnTaps[i].place([b.x, b.y, b.w, b.h]); });
     }
-    function chainText(st){
-      return nf(start, 0) + ' ' + startUnit() + st.rows.slice(1).map(function(r){ var tr = trayOf(r.id), f = r.flipped ? [tr.f[2], tr.f[3], tr.f[0], tr.f[1]] : tr.f; return ' times ' + nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' per ' + nf(f[2], 4) + ' ' + S.pretty(f[3]); }).join('') + ' equals ' + nf(st.value, 4) + ' ' + st.leftText;
+    /* what the chain has reached, drawn (the start, and every quantity a card has turned it into) */
+    function paintScene(R){
+      var g = G, f = g.f, sc = scn(), id = sc.scene, s = g.s, out = [], seen = {};
+      R.forEach(function(r, k){ seen[r.text] = r.value; });
+      var meterTxt = id === 'plant' ? 'Electric meter' : id === 'car' ? 'Miles a year' : id === 'home' ? 'Water meter' : '';
+      if(id !== 'bulbs') out.push(T_(g.meter[0], g.meter[1] + 2 * s, meterTxt, 'csv-metern', 'middle', f.small));
+      var pills = [];
+      if(id === 'plant'){
+        var coal = seen['ton coal'], co2 = seen['ton CO₂'];
+        if(coal != null){ var n = Math.min(4, Math.max(1, Math.ceil(coal / 1500))), carW = (g.train[2] - g.train[0]) / 4; for(var c = 0; c < n; c++){ var x = g.train[0] + c * carW, hh = 6 + 22 * s * Math.min(1, coal / 1500 - c); out.push('<rect class="csv-hopper" x="' + r1(x + 4) + '" y="' + r1(g.train[1] - 22 * s) + '" width="' + r1(carW - 8) + '" height="' + r1(18 * s) + '" rx="2"/><path class="csv-coal" d="M' + r1(x + 6) + ' ' + r1(g.train[1] - 22 * s) + ' Q' + r1(x + carW / 2) + ' ' + r1(g.train[1] - 22 * s - hh) + ' ' + r1(x + carW - 6) + ' ' + r1(g.train[1] - 22 * s) + ' Z"/>'); }
+          pills.push([g.train[0] + 4, g.train[1] - 26 * s - f.pill - 16, say(coal) + ' tons of coal', 'is-coal', 'start']); }
+        if(co2 != null){ var rr = 14 + 48 * s * Math.sqrt(co2 / 11400); out.push('<circle class="csv-cloud" cx="' + r1(g.stackTop[0] + rr * 0.6) + '" cy="' + r1(g.stackTop[1] - rr * 0.8) + '" r="' + r1(rr) + '"/>'); pills.push([g.sw - 8, g.top + f.pill + 6, say(co2) + ' tons CO₂', 'is-co2', 'end']); }
+      } else if(id === 'car'){
+        var gal = seen['gal/yr'], kg = seen['kg CO₂/yr'];
+        if(gal != null){ var nc = Math.max(1, Math.round(gal / 100)), cols = 4; for(var j = 0; j < nc; j++){ var cx = g.cans[0] + (j % cols) * 14 * s, cy = g.cans[1] - (Math.floor(j / cols) + 1) * 16 * s; out.push('<rect class="csv-can" x="' + r1(cx) + '" y="' + r1(cy) + '" width="' + r1(11 * s) + '" height="' + r1(14 * s) + '" rx="2"/>'); }
+          pills.push([g.cans[0] - 6, g.cans[1] - (Math.ceil(nc / 4) + 1) * 16 * s - 10, say(gal) + ' gal/yr (1 can = 100 gal)', 'is-gal', 'middle']); }
+        if(kg != null){ var r2 = 12 + 40 * s * Math.sqrt(kg / 7200); out.push('<circle class="csv-cloud" cx="' + r1(g.pipe[0] - r2 * 0.7) + '" cy="' + r1(g.pipe[1] - r2 * 0.9) + '" r="' + r1(r2) + '"/>'); pills.push([8, g.top + f.pill + 6, say(kg) + ' kg CO₂/yr', 'is-co2', 'start']); }
+      } else if(id === 'home'){
+        var lday = seen['L/day'], lyr = seen['L/yr'];
+        if(lday != null) pills.push([g.meter[0], g.meter[1] - 30 * s, say(lday) + ' L/day', 'is-water', 'middle']);
+        if(lyr != null){ var th = (g.gy - g.top - 40) * Math.min(1, lyr / 830000), tw2 = 60 * s; out.push('<rect class="csv-tank" x="' + r1(g.tank[0] - tw2 / 2) + '" y="' + r1(g.top + 30) + '" width="' + r1(tw2) + '" height="' + r1(g.gy - g.top - 30) + '" rx="6"/><rect class="csv-tankw" x="' + r1(g.tank[0] - tw2 / 2 + 3) + '" y="' + r1(g.gy - th) + '" width="' + r1(tw2 - 6) + '" height="' + r1(th) + '" rx="4"/>'); pills.push([g.tank[0], g.top + 18, say(lyr) + ' L/yr', 'is-water', 'end']); }
+      } else {
+        var nb = st.start, cols2 = Math.ceil(Math.sqrt(nb * 3)), rows2 = Math.ceil(nb / cols2), ax = g.bulbArea, sp = (ax[2] - ax[0]) / cols2, lit = seen['W'] != null || st.placed.length && R.slice(1).some(function(r){ return /W/.test(r.text); });
+        for(var b = 0; b < nb; b++){ var bx = ax[0] + sp * (b % cols2 + 0.5), by = ax[1] + 10 + Math.floor(b / cols2) * 22 * s; out.push('<line class="csv-cord" x1="' + r1(bx) + '" x2="' + r1(bx) + '" y1="' + r1(by - 10) + '" y2="' + r1(by - 3) + '"/><circle class="csv-bulb' + (lit ? ' is-lit' : '') + '" cx="' + r1(bx) + '" cy="' + r1(by + 2) + '" r="' + r1(5 * s) + '"/>'); }
+        var kwh = seen['kWh/yr'];
+        out.push(T_(g.meter[0], g.meter[1] + 2 * s, kwh != null ? say(kwh) + ' kWh/yr' : 'kWh meter', 'csv-metern', 'middle', f.small));
+      }
+      pills.forEach(function(p){ out.push(pill(p[0], p[1], p[2], p[3], f.pill, p[4])); });
+      gMid.innerHTML = out.join('');
     }
-    /* The setup as a reader sees it written out: each factor in brackets, units after every number. */
-    function setupHtml(st){
-      var f = st.rows.slice(1).map(function(r){ var tr = trayOf(r.id), x = r.flipped ? [tr.f[2], tr.f[3], tr.f[0], tr.f[1]] : tr.f; return ' × (' + nf(x[0], 4) + ' ' + S.pretty(x[1]) + ' / ' + nf(x[2], 4) + ' ' + S.pretty(x[3]) + ')'; }).join('');
-      return '<p class="cs-mono">' + esc(nf(start, 0) + ' ' + startUnit() + f) + '</p><p class="bt-small">Typed in the answer box: <code>' + esc(st.setup) + '</code></p>';
+
+    /* ---------------------------------------------------- paint and layout */
+    function paint(flyFrom, flyId){
+      if(!G) return;
+      var s0 = drawBoard(!!flyFrom), R = runs();
+      // a phone's board has its natural height: the picture grows to hold it
+      if(G.phone){ var bh = board.offsetHeight + 16; if(Math.abs(G.H - (G.sh + bh)) > 1){ G.H = G.sh + bh; sceneBox.style.height = G.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); drawScene(R); } }
+      paintScene(R);
+      if(flyFrom) fly(flyFrom, flyId);
+      words(s0, R);
+      if(cue.active()) cue.place();
     }
-    function whyHtml(st){
-      var key = S.keyOrder(scn), p = [];
-      p.push('<p><b>Dimensional analysis.</b> A conversion factor is a fraction worth 1: ' + esc('0.9 kg CO₂ per 1 kWh') + ' is the same amount on top and bottom, said two ways. Multiplying by it changes the units, not the amount. Put the unit you want to get rid of on the <b>bottom</b>, so it cancels the same unit on top.</p>');
-      p.push('<p><b>Read the struck units.</b> Each canceled pair has its own color. When the only unit left is the goal (' + esc(st.targetText) + '), the number is the answer.</p>');
-      if(st.done) p.push('<p><b>On the exam, write it like this</b> (the setup point):</p>' + setupHtml(st) + '<p>Then the answer with its unit (the second point): <b>' + esc(nf(st.value, 4) + ' ' + st.targetText) + '</b>.</p>');
-      else p.push('<p><b>One way to finish:</b> ' + key.map(function(k){ var tr = trayOf(k.id); return esc(S.pretty(k.flipped ? tr.f[3] : tr.f[1])) + ' over ' + esc(S.pretty(k.flipped ? tr.f[1] : tr.f[3])); }).join(', then ') + '. Any order works if every unit cancels.</p>');
-      p.push('<p><b>Without a calculator.</b> Multiply the tops, multiply the bottoms, then divide once. Powers of ten move the decimal point: × 1,000 is three places right, ÷ 1,000 three places left.</p>');
-      return p.join('');
+    function words(s0, R){
+      var sc = scn(), last = st.placed.length ? st.placed[st.placed.length - 1] : null, parts = [];
+      parts.push({ t: startTxt(), role: 'start' });
+      R.slice(1).forEach(function(r, k){ parts.push({ t: say(r.value) + ' ' + (r.text === '1' ? '' : r.text), role: k === R.length - 2 ? (r.done ? 'done' : 'now') : 'step' }); });
+      // a phone keeps the start and the latest value when a note follows (two rows at most)
+      var note = st.placed.length && ((last && s0.wrongWay.indexOf(last.id) > -1) || (s0.decoys.length && last && s0.decoys.indexOf(last.id) > -1));
+      if(G.phone && parts.length > (note ? 2 : 3)) parts = [parts[0], parts[parts.length - 1]];
+      if(st.take && s0.done) cause.take('Only ' + s0.targetText + ' is left: the setup is done. On the exam, write each factor with its units, then the answer with its unit.');
+      else if(!st.placed.length) cause.set([{ t: startTxt(), role: 'start' }, { t: 'tap the card that cancels ' + S.pretty(S.tokens(sc.start.unit, 1)[0].u), role: 'q' }]);
+      else if(last && s0.wrongWay.indexOf(last.id) > -1) cause.set(parts.concat([{ t: 'that card did not cancel: tap it to turn it over', role: 'q' }]));
+      else if(s0.decoys.length && last && s0.decoys.indexOf(last.id) > -1) cause.set(parts.concat([{ t: 'true, but not needed: take it off with ×', role: 'q' }]));
+      else cause.set(parts);
+      live.textContent = cause.text();
+      G.drawn = { value: s0.value, left: s0.leftText, done: s0.done };
     }
-    function nums(st){
-      var w = S.words(st.value), box = $('.cs-nums');
-      box.innerHTML = '<h3 class="ls-title-l">The setup, typed</h3><p class="cs-mono">' + esc(st.setup) + '</p>' +
-        '<h3 class="ls-title-l">The result three ways</h3><dl class="cs-three"><div><dt>Commas</dt><dd>' + esc(w.comma) + '</dd></div>' + (w.words ? '<div><dt>Scale word</dt><dd>' + esc(w.words) + '</dd></div>' : '') + '<div><dt>Power of ten</dt><dd>' + esc(w.sci) + '</dd></div></dl>' +
-        '<p class="bt-small">Unit: ' + esc(st.leftText) + (st.done ? '' : ' (not the goal yet)') + '.</p>';
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0;
+      G = geo(W);
+      board.classList.toggle('is-phone', G.phone);
+      board.style.left = G.phone ? '8px' : (G.bx + 26) + 'px'; board.style.top = G.phone ? (G.sh + 10) + 'px' : '34px'; board.style.width = G.phone ? (W - 16) + 'px' : (G.bw - 52) + 'px';
+      board.style.maxHeight = G.phone ? '' : (G.H - 56) + 'px';
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawScene(runs());
+      paint();
+      if(tour && tour.active()) tour.place();
     }
+
+    /* ---------------------------------------------------- the board's buttons */
     function onClick(e){
-      var b = e.target.closest('button'); if(!b || b.disabled) return;
-      if(b.classList.contains('cs-scn')){ var nx = S.CHAINS[b.getAttribute('data-id')]; if(nx && nx !== scn){ scn = nx; start = scn.start.value; placed = []; act(); makeSlider(); draw(); } return; }
-      // A factor lands the way the tray shows it (the way the problem states it); the student turns it over.
-      if(b.classList.contains('cs-tile')){ var id = b.getAttribute('data-id'), tr = trayOf(id); placed.push({ id: id, flipped: !!tr.flip }); act(); draw(); focusAfter(); return; }
-      if(b.classList.contains('cs-pl')){ var k = +b.getAttribute('data-k'); placed[k].flipped = !placed[k].flipped; act(); draw(); var again = (LS ? LS.root : host).querySelector('.cs-pl[data-k="' + k + '"]'); if(again) again.focus(); return; }
-      if(b.classList.contains('cs-rm')){ placed.splice(+b.getAttribute('data-k'), 1); act(); draw(); focusAfter(); return; }
-      if(b.classList.contains('cs-undo')){ placed.pop(); act(); draw(); return; }
-      if(b.classList.contains('cs-clear')){ placed = []; act(); draw(); return; }
+      var b = e.target.closest('button'); if(!b || b.disabled || !board.contains(b) && !acts.contains(b)) return;
+      hideCue(true); st.take = false;
+      if(b.classList.contains('csv-card')){ var id = b.getAttribute('data-id'), tr = trayOf(id), from = b.getBoundingClientRect(); st.placed.push({ id: id, flipped: !!tr.flip }); st.last = id; tourDid('card'); paint(from, id); afterChange(); focusAfter(); return; }
+      if(b.classList.contains('csv-pl')){ var k = +b.getAttribute('data-k'); st.placed[k].flipped = !st.placed[k].flipped; tourDid('flip'); paint(); var again = chainEl.querySelector('.csv-pl[data-k="' + k + '"]'); if(again){ again.parentNode.classList.add('is-turning'); again.focus(); } afterChange(); return; }
+      if(b.classList.contains('csv-rm')){ st.placed.splice(+b.getAttribute('data-k'), 1); paint(); afterChange(); focusAfter(); return; }
+      if(b.classList.contains('csv-undo')){ st.placed.pop(); paint(); afterChange(); return; }
+      if(b.classList.contains('csv-clear')){ st.placed = []; paint(); afterChange(); return; }
     }
-    function onKey(e){
-      var b = e.target.closest && e.target.closest('.cs-pl');
-      if(b && (e.key === 'Delete' || e.key === 'Backspace')){ e.preventDefault(); placed.splice(+b.getAttribute('data-k'), 1); act(); draw(); focusAfter(true); }
+    function afterChange(){ var s0 = S.chainState(scn(), st.start, st.placed); if(s0.done && !s0.decoys.length){ st.take = true; words(s0, runs()); T.event && T.event('apenv-tool-run', { tool: 'calculation-studio', chain: st.id }); } }
+    function onKey(e){ var b = e.target.closest && e.target.closest('.csv-pl'); if(b && (e.key === 'Delete' || e.key === 'Backspace')){ e.preventDefault(); st.placed.splice(+b.getAttribute('data-k'), 1); paint(); focusAfter(true); } }
+    function focusAfter(force){ var t = deckEl.querySelector('.csv-card:not([hidden])'); if(t && (force || !document.activeElement || document.activeElement === document.body || document.activeElement.hidden)) t.focus(); }
+    board.addEventListener('click', onClick); acts.addEventListener('click', onClick); board.addEventListener('keydown', onKey);
+
+    /* ---------------------------------------------------- Show me how */
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      tour = K.tour({ key: 'apenv-cs', label: 'Show me how', steps: [
+        { id: 'card', text: 'Tap a factor card. It joins the chain, and each unit it cancels is struck through in its pair’s color.', target: function(){ return deckEl.querySelector('.csv-card:not([hidden])') || deckEl; } },
+        { id: 'flip', text: 'A card the wrong way up cancels nothing and stays tilted: tap it on the chain to turn it over.', target: function(){ return chainEl.querySelector('.csv-pl') || chainEl; } },
+        { id: 'start', text: 'This quiet knob changes the start number; the picture and the chain follow.', target: function(){ return startKnob.el.querySelector('.tk2-knob') || startKnob.el; } },
+        { id: 'scene', text: 'These buttons switch the situation: a car, a house’s water, a school’s lights.', target: function(){ return scnTaps[1].el; } }] });
+      if(force) tour.start(true);
     }
-    function focusAfter(force){ var t = (LS ? LS.root : host).querySelector('.cs-tile:not([disabled])'); if(t && (force || !document.activeElement || document.activeElement === document.body || document.activeElement.disabled)) t.focus(); }
-    host.addEventListener('click', onClick);
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var rows = []; ids.forEach(function(id){ S.CHAINS[id].tray.forEach(function(t){ rows.push([esc(S.CHAINS[id].label), esc(nf(t.f[0], 4) + ' ' + S.pretty(t.f[1]) + ' per ' + nf(t.f[2], 4) + ' ' + S.pretty(t.f[3])), esc(t.note)]); }); });
+      var key = S.keyOrder(scn()), ex = S.chainState(scn(), scn().start.value, key);
+      ref.innerHTML = '<p class="csv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-title-l">Dimensional analysis</h3>' +
+        '<p>A conversion factor is a fraction worth 1: 10,777 BTU per 1 kWh is the same thing said two ways. Multiplying by it changes the units, not the amount. Put the unit you want to get rid of on the <b>bottom</b>, so it cancels the same unit on top; when only the goal unit is left, the number is the answer. Each cancelled pair is struck through in its own color.</p>' +
+        '<p><b>On the exam</b> the setup earns a point of its own: write every factor with its units and brackets, then the answer with its unit. For this situation:</p><p class="csv-mono">' + esc(nf(scn().start.value, 0) + ' ' + S.pretty(scn().start.unit) + key.map(function(k){ var f = faceOf(trayOf(k.id), k.flipped); return ' × (' + nf(f[0], 4) + ' ' + S.pretty(f[1]) + ' / ' + nf(f[2], 4) + ' ' + S.pretty(f[3]) + ')'; }).join('') + ' = ' + nf(ex.value, ex.value >= 100 ? 0 : 3) + ' ' + ex.targetText) + '</p>' +
+        '<p><b>Without a calculator.</b> Multiply the tops, multiply the bottoms, then divide once. Powers of ten move the decimal point: × 1,000 is three places right. Big numbers in words: 53.9 billion = 5.39 × 10¹⁰ = 53,900,000,000.</p>' +
+        T.dataTable(['Situation', 'Factor', 'Where it comes from'], rows, 'Every factor card and its source') +
+        '<p>Sources: EIA Electric Power Annual 2024, table 8.1 (heat rate 10,777 BTU per kWh for coal); EIA (coal for power about 19 million BTU per short ton; 2.31 lb of CO₂ and 1.14 lb of coal per kWh, so about 2.0 tons of CO₂ per ton of coal); EIA (8.9 kg of CO₂ per gallon of gasoline); 1 gallon = 3.785 L; 1 kW = 1,000 W.</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+
     function studio(pane, s){
       LS = s;
-      T.studioPane(pane, s, { task: { title: 'Cancel units to set up a calculation.' }, stage: [$('.cs-stage')], dock: [$('.cs-ctl')], why: [$('.cs-say')], details: [$('.cs-nums')] });
-      // The standard frame: the scenarios are one dropdown on the stage.
-      T.stagePick(s, $('.cs-scns'), { label: 'Scenario' });
-      host.removeEventListener('click', onClick); host.removeEventListener('keydown', onKey);
-      s.root.addEventListener('click', onClick); s.root.addEventListener('keydown', onKey);
-      draw();
-      // The hint sits on the chain (above the tray, never over it): "tap a factor below".
-      if(s.mode() === 'explore') s.hint({ target: s.root.querySelector('.cs-chain'), text: 'Start here: tap a factor below', inside: true });
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      knobRange(); layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore') cue.show();
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }
-    makeSlider(); draw();
-    return { studio: studio };
+
+    window.__csv = { G: function(){ return G; }, S: function(){ return st; }, busy: function(){ return flying > 0; }, runs: runs,
+      set: function(o){ if(o.id && o.id !== st.id) setScene(o.id); if(o.start != null){ st.start = o.start; knobRange(); } if(o.placed) st.placed = o.placed.map(function(p){ return { id: p.id, flipped: !!p.flipped }; }); st.take = !!o.take; paint(); if(o.take) afterChange(); },
+      key: function(){ return S.keyOrder(scn()); } };
+    return {
+      studio: studio,
+      shown: function(m){
+        st.mode = m;
+        if(m === 'explore'){ setTimeout(function(){ layoutNow(true); }, 30); }
+        else { stopTour(); hideCue(false); }
+      }
+    };
   }
 
   /* ------------------------------------------------------ test yourself */
