@@ -88,7 +88,7 @@
         onStart: function(){ hideCue(true); player.stop(); S.took = false; tourDid('time'); },
         onInput: function(v){ setGen(v); } });
       var player = K.player({ min: 0, max: GENS, speed: 10, labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again' },
-        get: function(){ return TS().t; }, set: function(v){ var g = Math.floor(v + 1e-9); if(g !== TS().t || v >= GENS) setGen(v >= GENS ? GENS : g, true); },
+        get: function(){ var ts = TS(); return ts.tf != null && Math.floor(ts.tf + 1e-9) === ts.t ? ts.tf : ts.t; }, set: function(v){ var ts = TS(), g = Math.floor(v + 1e-9); ts.tf = v; if(g !== ts.t || v >= GENS) setGen(v >= GENS ? GENS : g, true); },
         before: function(){ hideCue(true); S.took = false; tourDid('time'); toScene(); },
         onEnd: function(){ S.took = true; setGen(GENS); } });
       player.el.classList.add('is-sm');
@@ -142,7 +142,7 @@
           '<radialGradient id="hd2-sand-' + bid + '" cx=".45" cy=".4" r=".7"><stop offset="0" class="hd2-sand0"/><stop offset="1" class="hd2-sand1"/></radialGradient></defs>' +
           '<g class="hd2-back"></g><g class="hd2-bg0"></g><g class="hd2-bg1"></g><g class="hd2-front"></g><g class="hd2-book"></g>';
         gBack = svg.querySelector('.hd2-back'); groups = [svg.querySelector('.hd2-bg0'), svg.querySelector('.hd2-bg1')]; gFront = svg.querySelector('.hd2-front'); gBook = svg.querySelector('.hd2-book');
-        groups.forEach(function(g){ g.style.opacity = 0; }); gCur = 0; shownGen = null; shownKey = '';
+        groups.forEach(function(g){ g.style.opacity = 0; }); gCur = 0; shownGen = null; shownKey = ''; bookKey = '';
         drawBeach(); controls(); paint(true);
       }
       function drawBeach(){
@@ -268,29 +268,41 @@
         return '<g class="hd2-rels">' + out + '</g>';
       }
       /* the field notebook: p over the generations, ten islands faint and island 1 bold, to the generation shown */
+      /* the notebook is built once per setting (grid, whole lines under a clip); a new generation only moves the
+         clip's edge, the cursor, island 1's dot and its label (perf: Watch it redraws ten times a second) */
+      var bookKey = '', bk = null;
       function drawBook(t){
         var b = Gm.book, out = [], fs = Gm.phone ? 12 : 12.5, tab = S.tab;
-        out.push('<rect class="hd2-booksh" x="' + n1(b.x + 3) + '" y="' + n1(b.y + 4) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/><rect class="hd2-page" x="' + n1(b.x) + '" y="' + n1(b.y) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/>');
         var px0 = Gm.plot.x, py0 = Gm.plot.y, pw = Gm.plot.w, ph = Gm.plot.h;
-        if(tab === 'mate') return mateBook(out, fs);
-        out.push('<text class="hd2-btitle" x="' + n1(b.x + 14) + '" y="' + n1(b.y + 24) + '" style="font-size:' + (fs + 1) + 'px">' + esc(EX.bookTitle) + '</text>');
-        for(var v = 0; v <= 1.0001; v += 0.1){ var y = py0 + ph * (1 - v), major = Math.abs(v * 10 % 5) < 1e-6 || Math.abs(v * 10 % 5 - 5) < 1e-6; out.push('<line class="hd2-' + (major ? 'major' : 'minor') + '" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(y) + '" y2="' + n1(y) + '"/>'); if(major) out.push('<text class="hd2-tick" x="' + n1(px0 - 16) + '" y="' + n1(y + 4) + '" text-anchor="end" style="font-size:' + fs + 'px">' + v.toFixed(1) + '</text>'); }
-        for(var gx = 0; gx <= GENS; gx += 10){ var X = px0 + pw * gx / GENS, maj = gx % 50 === 0; out.push('<line class="hd2-' + (maj ? 'major' : 'minor') + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '" x1="' + n1(X) + '" x2="' + n1(X) + '"/>'); if(maj) out.push('<text class="hd2-tick" x="' + n1(X) + '" y="' + n1(py0 + ph + 16) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + gx + '</text>'); }
-        out.push('<line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(py0 + ph) + '" y2="' + n1(py0 + ph) + '"/><line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0) + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '"/>');
-        out.push('<text class="hd2-axn" x="' + n1(px0 + pw / 2) + '" y="' + n1(b.y + b.h - 10) + '" text-anchor="middle" style="font-size:' + fs + 'px">Generation</text>');
-        out.push('<text class="hd2-axn is-p" transform="translate(' + n1(b.x + 15) + ' ' + n1(py0 + ph / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fs + 'px">p, frequency of A</text>');
+        if(tab === 'mate'){ bookKey = ''; out.push('<rect class="hd2-booksh" x="' + n1(b.x + 3) + '" y="' + n1(b.y + 4) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/><rect class="hd2-page" x="' + n1(b.x) + '" y="' + n1(b.y) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/>'); return mateBook(out, fs); }
         var r = run(), tt = Math.min(t, r.c.gens), X0 = function(k){ return px0 + pw * k / GENS; }, Y0 = function(p){ return py0 + ph * (1 - p); };
-        if(tab === 'flow'){ var yp = Y0(r.c.pm); out.push('<line class="hd2-mainp" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(yp) + '" y2="' + n1(yp) + '"/>'); }
-        r.reps.forEach(function(rep, i){ if(i === 0) return; out.push('<path class="hd2-rep" d="' + linePath(rep.p, tt, X0, Y0) + '"/>'); var e = endMark(rep, tt); if(e) out.push('<circle class="hd2-end" cx="' + n1(X0(e.at)) + '" cy="' + n1(Y0(e.p)) + '" r="2.6"/>'); });
-        var r0 = r.reps[0];
-        out.push('<path class="hd2-p" d="' + linePath(r0.p, tt, X0, Y0) + '"/>');
-        // the generation shown: a cursor and island 1's p
-        var cx = X0(tt), cy = Y0(r0.p[tt]);
-        out.push('<line class="hd2-cur" x1="' + n1(cx) + '" x2="' + n1(cx) + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '"/><circle class="hd2-pdot" cx="' + n1(cx) + '" cy="' + n1(cy) + '" r="4.5"/>');
+        var key = [tab, JSON.stringify(r.c), Gm.W, Gm.H].join('|');
+        if(key !== bookKey || !gBook.querySelector('.hd2-clipr')){
+          bookKey = key;
+          out.push('<rect class="hd2-booksh" x="' + n1(b.x + 3) + '" y="' + n1(b.y + 4) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/><rect class="hd2-page" x="' + n1(b.x) + '" y="' + n1(b.y) + '" width="' + n1(b.w) + '" height="' + n1(b.h) + '" rx="10"/>');
+          out.push('<text class="hd2-btitle" x="' + n1(b.x + 14) + '" y="' + n1(b.y + 24) + '" style="font-size:' + (fs + 1) + 'px">' + esc(EX.bookTitle) + '</text>');
+          for(var v = 0; v <= 1.0001; v += 0.1){ var y = py0 + ph * (1 - v), major = Math.abs(v * 10 % 5) < 1e-6 || Math.abs(v * 10 % 5 - 5) < 1e-6; out.push('<line class="hd2-' + (major ? 'major' : 'minor') + '" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(y) + '" y2="' + n1(y) + '"/>'); if(major) out.push('<text class="hd2-tick" x="' + n1(px0 - 16) + '" y="' + n1(y + 4) + '" text-anchor="end" style="font-size:' + fs + 'px">' + v.toFixed(1) + '</text>'); }
+          for(var gx = 0; gx <= GENS; gx += 10){ var X = px0 + pw * gx / GENS, maj = gx % 50 === 0; out.push('<line class="hd2-' + (maj ? 'major' : 'minor') + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '" x1="' + n1(X) + '" x2="' + n1(X) + '"/>'); if(maj) out.push('<text class="hd2-tick" x="' + n1(X) + '" y="' + n1(py0 + ph + 16) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + gx + '</text>'); }
+          out.push('<line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(py0 + ph) + '" y2="' + n1(py0 + ph) + '"/><line class="hd2-axis" x1="' + n1(px0) + '" x2="' + n1(px0) + '" y1="' + n1(py0) + '" y2="' + n1(py0 + ph) + '"/>');
+          out.push('<text class="hd2-axn" x="' + n1(px0 + pw / 2) + '" y="' + n1(b.y + b.h - 10) + '" text-anchor="middle" style="font-size:' + fs + 'px">Generation</text>');
+          out.push('<text class="hd2-axn is-p" transform="translate(' + n1(b.x + 15) + ' ' + n1(py0 + ph / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + fs + 'px">p, frequency of A</text>');
+          if(tab === 'flow'){ var yp = Y0(r.c.pm); out.push('<line class="hd2-mainp" x1="' + n1(px0) + '" x2="' + n1(px0 + pw) + '" y1="' + n1(yp) + '" y2="' + n1(yp) + '"/>'); }
+          var cid = 'hd2-clip-' + bid;
+          out.push('<clipPath id="' + cid + '"><rect class="hd2-clipr" x="' + n1(px0 - 6) + '" y="' + n1(py0 - 6) + '" width="0" height="' + n1(ph + 12) + '"/></clipPath><g clip-path="url(#' + cid + ')">');
+          r.reps.forEach(function(rep, i){ if(i === 0) return; out.push('<path class="hd2-rep" d="' + linePath(rep.p, r.c.gens, X0, Y0) + '"/>'); if(rep.end != null) out.push('<circle class="hd2-end" cx="' + n1(X0(rep.end)) + '" cy="' + n1(Y0(rep.p[rep.end])) + '" r="2.6"/>'); });
+          out.push('<path class="hd2-p" d="' + linePath(r.reps[0].p, r.c.gens, X0, Y0) + '"/></g>');
+          out.push('<line class="hd2-cur"/><circle class="hd2-pdot" r="4.5"/><text class="hd2-plab" style="font-size:' + fs + 'px"></text>');
+          gBook.innerHTML = out.join('');
+          bk = { clip: gBook.querySelector('.hd2-clipr'), cur: gBook.querySelector('.hd2-cur'), dot: gBook.querySelector('.hd2-pdot'), lab: gBook.querySelector('.hd2-plab') };
+        }
+        // the generation shown: the lines up to it, a cursor and island 1's p
+        var r0 = r.reps[0], cx = X0(tt), cy = Y0(r0.p[tt]);
+        bk.clip.setAttribute('width', n1(cx - px0 + 6 + (tt >= r.c.gens ? 6 : 0.5)));
+        bk.cur.setAttribute('x1', n1(cx)); bk.cur.setAttribute('x2', n1(cx)); bk.cur.setAttribute('y1', n1(py0)); bk.cur.setAttribute('y2', n1(py0 + ph));
+        bk.dot.setAttribute('cx', n1(cx)); bk.dot.setAttribute('cy', n1(cy));
         var e0 = endMark(r0, tt), lbl = e0 ? (e0.p === 1 ? 'A fixed' : 'A lost') + ' at ' + e0.at : 'p ' + F2(r0.p[tt]);
         var lw = tw(lbl, fs, 800), lx = cx + 8 + lw > px0 + pw ? cx - 8 - lw : cx + 8, ly = clamp(cy + (cy < py0 + 24 ? 18 : -9), py0 + 14, py0 + ph - 6);
-        out.push('<text class="hd2-plab" x="' + n1(lx) + '" y="' + n1(ly) + '" style="font-size:' + fs + 'px">' + esc(lbl) + '</text>');
-        gBook.innerHTML = out.join('');
+        bk.lab.setAttribute('x', n1(lx)); bk.lab.setAttribute('y', n1(ly)); if(bk.lab.textContent !== lbl) bk.lab.textContent = lbl;
       }
       function linePath(ps, tt, X, Y){ var d = ''; for(var k = 0; k <= tt; k++) d += (k ? 'L' : 'M') + n1(X(k)) + ' ' + n1(Y(ps[k])); return d; }
       function endMark(rep, tt){ return rep.end != null && rep.end <= tt ? { at: rep.end, p: rep.p[rep.end] } : null; }
@@ -386,7 +398,9 @@
         if(pH) pH.value(ts.c.p0);
         paint(true); refHtml(); paintChips();
       }
-      function setGen(v, playing){ var ts = TS(); ts.t = clamp(Math.round(v), 0, GENS); prog.value(ts.t); paint(true, playing); }
+      function setGen(v, playing){ var ts = TS(); ts.t = clamp(Math.round(v), 0, GENS); if(!playing) ts.tf = null; prog.value(ts.t); paint(true, playing); if(!playing) refSoon(); }
+      var refT = 0;
+      function refSoon(){ clearTimeout(refT); refT = setTimeout(refHtml, 150); }   // "?" follows the generation shown (review lesson: help sheets follow the current state)
       function setTab(v){
         player.stop(); S.tab = v; S.took = false; slots = null; shownKey = '';
         head.purpose(EX.purpose[v]);
@@ -434,7 +448,7 @@
             parts.push(tt === 0 ? { t: nm + ' starts ' + F2(q0), role: 'p' } : { t: nm + ' ' + (qt < q0 - 0.005 ? 'falls' : qt > q0 + 0.005 ? 'rises' : 'holds') + ' to ' + F2(qt) + ' by gen ' + tt, role: 'p' });
           }
         } else if(tab === 'flow'){
-          if(c.m > 0) parts.push({ t: Math.round(c.m * 100) + '% migrants a generation', role: 'mig' }, { t: 'pulled toward ' + F2(c.pm), role: 'chance' });
+          if(c.m > 0) parts.push({ t: Math.round(c.m * 100) + '% migrants', role: 'mig' }, { t: 'pulled toward ' + F2(c.pm), role: 'chance' });
           else parts.push({ t: 'No migrants', role: 'mig' }, { t: 'drift alone', role: 'chance' });
           parts.push(tt === 0 ? { t: 'all start at p ' + F2(c.p0), role: 'p' } : { t: lost + ' of ' + REPS + ' islands lost an allele', role: 'p' });
         } else {

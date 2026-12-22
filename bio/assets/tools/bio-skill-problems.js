@@ -967,7 +967,7 @@
       var qs = q3(x.s / (x.s + x.t));
       parts = [help(num('q', 'Frequency of a where the population settles (q*)', qs, 3, '', '5.A'), 'q* = s / (s + t): s is how much AA falls short of Aa, t how much aa falls short.',
           [slip(q3(x.t / (x.s + x.t)), 'That is p*, the frequency of A. The allele whose homozygote is fitter ends up more common.'), slip(q3(1 - x.t), 'That is aa\'s fitness, not an allele frequency.')]),
-        help(choice('keep', 'What happens to the two alleles over many generations?', ['Both stay in the population', 'A replaces a', 'a replaces A'], 0, '6.C'), 'Each allele is favoured when it is rare, because it then sits mostly in heterozygotes.')];
+        help(choice('keep', 'What happens to the two alleles over many generations?', ['Both stay in the population', 'A replaces a', 'a replaces A'], 0, '6.C'), 'Each allele is favored when it is rare, because it then sits mostly in heterozygotes.')];
       steps = ['<b>Shortfalls:</b> s = 1 − ' + F(1 - x.s, 2) + ' = ' + F(x.s, 2) + ' for AA, t = 1 − ' + F(1 - x.t, 2) + ' = ' + F(x.t, 2) + ' for aa.',
         '<b>Balance:</b> q* = ' + F(x.s, 2) + ' / (' + F(x.s, 2) + ' + ' + F(x.t, 2) + ') = <b>' + F(qs, 3) + '</b>. Heterozygotes are fittest, so both alleles stay (a balanced polymorphism).'];
       return { parts: parts, steps: steps };

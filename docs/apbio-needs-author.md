@@ -388,6 +388,35 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   attenuation (the second, graded trp control) is beyond the course and left out. Graded levels were not added; trp
   depth comes from the time course questions instead. A graded model (repressor occupancy against tryptophan, plus
   attenuation) would need an author's numbers.
+- **graph-builder-v2-generated-tables** (open, tools v2, 2026-12-22; `bio/data/tools/graph-builder.json` "templates",
+  `graphData` in `bio/assets/tools/bio-skill-problems.js`). Plot the data now makes a new table every time from 23
+  experiment templates (9 line, 7 bar, 7 scatter). The numbers come from simple shapes with parameter ranges and a
+  little noise (a temperature peak between 32 and 45 °C, a saturating substrate curve, a straight sucrose line crossing
+  zero, logistic broth growth, a cube's percent reached falling with size, power-law fish mass, category means in set
+  ranges such as stomata 50 to 500 per mm² on five plants) and error bars of 3 to 20% of the mean. They are plausible
+  classroom values, not measured data, and the reference scale is checked for full credit, not for realism. Teacher:
+  spot check a few tables per template (stomata counts by species and clear-zone diameters by antibiotic are the least
+  certain) and confirm the "±2 SE" wording on generated tables.
+- **graph-builder-v2-which-graph** (open, tools v2, 2026-12-22; contexts `gt-*`). Which graph? keys a line graph for
+  means at set values of a continuous variable ("shows these data best"), as the authored sets do; a scatter plot is
+  accepted there by many rubrics (graph-line-vs-scatter) but is marked as not the best choice in this part. The
+  `gt-numbered-plots` context keys bars for field plots numbered 1 to 4 ("labels, not amounts"); confirm.
+- **hwd-v2-practice** (open, tools v2, 2026-12-22; kind `hwd`, `bio/data/tools/hardy-weinberg-drift.json` "practice").
+  Predict the population: (a) one generation of selection uses the textbook recursion q′ = (pq·w_Aa + q²·w_aa) / w̄
+  with random mating and no drift; (b) gene flow is the one-way island model p′ = (1 − m)p + m·p_m and its closed
+  form after t generations; (c) inbreeding uses AA = p²(1 − F) + pF, Aa = 2pq(1 − F), stated in the problem; (d)
+  heterozygote advantage q* = s / (s + t), stated in the problem, beyond the AP® exam; (e) founders: the chance that
+  n diploid founders carry no copy of an allele of frequency q, (1 − q)^(2n), assuming independent copies (no
+  relatives among the founders); the follow-up compares one copy in 2n with q only where the ratio is at least 2, at
+  most 0.5, or within 0.8 to 1.25 ("about the same"); (f) which force: sexual selection was left out on purpose
+  (some texts list it under non-random mating, others under natural selection). The organisms, fitness values and
+  migration rates are invented for practice. Teacher: confirm (c) to (e) are worth keeping at this level.
+- **hwd-v2-explore** (open, tools v2, 2026-12-22). Explore draws one beetle per adult up to 50 and apportions to 50
+  above that ("each beetle 10"); Selection runs at N = 500 (a little drift remains, so lines spread slightly); Gene
+  flow at N = 20; Mating at a very large population with the model's genotype shares (100 beetles drawn, apportioned).
+  The Mating picture rings pairs of nearby beetles as related pairs (F of the pairs); it shows the share, not who
+  actually mates with whom. The cause line on Selection names which allele's copies fall from the lowest fitness and
+  reads the direction from the run. Mutation has no tab (too slow to see in 100 generations; in "?").
 - **lens-induction** (open, 6.6, `bio-cell-specialization-19`). The optic-cup transplant and filter result are the
   classic textbook account; lens induction actually involves several earlier signals, and transplant results differ by
   species. Kept as a simplified example of induction by a diffusing signal.

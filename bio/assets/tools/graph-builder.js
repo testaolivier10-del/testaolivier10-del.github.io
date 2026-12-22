@@ -94,10 +94,11 @@
         var drawH = phone ? 0 : Math.min(110, L.h * 0.24);
         g.draw = phone ? { x: L.x + L.w - 86, y: L.y + 8, w: 78, h: 54 } : { x: L.x + 16, y: L.y + 40, w: L.w - 32, h: drawH };
         var top = phone ? L.y + 66 : L.y + 48 + drawH + 6;
-        var avail = L.y + L.h - 10 - top - 46, rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
-        g.rowH = rowH; g.headY = top; g.headH = rowH * 1.5;
-        fsT = Math.min(fsT, Math.max(11.5, (rowH - 5.5) / 1.25));
         var tx = L.x + 14, tw0 = L.w - 28, wts = err ? [0.4, 0.4, 0.2] : [0.5, 0.5];
+        var avail = L.y + L.h - 10 - top - 46 - (phone ? 10 : 0), rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
+        var hl = 1; cols.forEach(function(cn, i){ hl = Math.max(hl, wrapText(cn, tw0 * wts[i] - 6, fsH).length); });
+        g.rowH = rowH; g.headY = top; g.headH = Math.max(rowH * 1.5, hl * (fsH * 1.25 + 4) + 4); g.headLH = fsH * 1.25 + 4;
+        fsT = Math.min(fsT, Math.max(11.5, (rowH - 6) / 1.35));
         g.cols = []; var cx = tx; wts.forEach(function(w, i){ g.cols.push({ x: cx, w: tw0 * w, name: cols[i] }); cx += tw0 * w; });
         g.rows = d.rows.map(function(r, k){ return { x: tx - 4, y: top + g.headH + k * rowH, w: tw0 + 8, h: rowH }; });
         g.fsT = fsT; g.fsH = fsH;
@@ -150,7 +151,7 @@
         out.push(setupArt(cur().art, G.draw));
         G.cols.forEach(function(c, i){
           var cls = 'gb2-th' + (i === 0 ? ' is-x' : i === 1 ? ' is-y' : ' is-e');
-          wrapText(c.name, c.w - 6, G.fsH).forEach(function(ln, j, all){ out.push('<text class="' + cls + '" x="' + n1(c.x + 4) + '" y="' + n1(G.headY + G.headH / 2 + (j - (all.length - 1) / 2) * (G.fsH + 2) + 4) + '" style="font-size:' + G.fsH + 'px">' + esc(ln) + '</text>'); });
+          wrapText(c.name, c.w - 6, G.fsH).forEach(function(ln, j, all){ out.push('<text class="' + cls + '" x="' + n1(c.x + 4) + '" y="' + n1(G.headY + G.headH / 2 + (j - (all.length - 1) / 2) * G.headLH + 4) + '" style="font-size:' + G.fsH + 'px">' + esc(ln) + '</text>'); });
         });
         out.push('<line class="gb2-thline" x1="' + n1(L.x + 12) + '" x2="' + n1(L.x + L.w - 12) + '" y1="' + n1(G.headY + G.headH - 1) + '" y2="' + n1(G.headY + G.headH - 1) + '"/>');
         // the graph page: caption, grid, axes, ticks, axis names
@@ -346,8 +347,12 @@
         b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
       }
       /* a row let go off the graph floats back to the table */
+      var dropNote = document.createElement('p'); dropNote.className = 'gb2-drop'; dropNote.hidden = true; dropNote.setAttribute('aria-hidden', 'true'); layer.el.appendChild(dropNote);
+      var dropT = 0;
+      function note(t){ var k = layer.scale(), R = G.R; dropNote.textContent = t; dropNote.style.left = ((R.x + R.w / 2) * k) + 'px'; dropNote.style.top = ((R.y + 40) * k) + 'px'; dropNote.hidden = false; clearTimeout(dropT); dropT = setTimeout(function(){ dropNote.hidden = true; }, 2200); }
       function back(i, q){
         var rr = G.rows[i];
+        note(EX.dropHere);
         if(K.reduced()){ paint(); say('Row ' + (i + 1) + ' went back to the table. Drop it on the graph paper.'); return; }
         S.fly = { k: i, x0: q[0], y0: q[1], x1: rr.x + rr.w / 2, y1: rr.y + rr.h / 2, t0: now(), dur: 320, back: true };
         kick(); say('Drop the row on the graph paper to plot it.');
@@ -698,7 +703,7 @@
             ctx.studio.task(null, 'quiz');
             ctx.studio.done({ kicker: all ? 'Solved' : 'Checked', tone: all ? 'good' : 'bad', title: esc(right + ' of ' + out.length + ' criteria met.'), text: all ? 'This graph earns full credit.' : 'What to fix is in the full explanation.',
               next: { label: 'Next data set', onClick: nextSet },
-              links: [{ label: 'Full explanation', open: 'why' }, { label: all ? 'Review your graph' : 'Fix your graph', onClick: function(){ ctx.studio.done(false, 'quiz'); ctx.studio.task(task(), 'quiz'); } }] }, 'quiz');
+              links: [{ label: 'Full explanation', open: 'why' }, { label: all ? 'Review your graph' : 'Fix your graph', onClick: function(){ ctx.studio.done(false, 'quiz'); ctx.studio.task(task(), 'quiz'); } }].concat(lessonLink(dset.topic)) }, 'quiz');
           }
         }
         function nextSet(){
@@ -737,6 +742,8 @@
         else if(kind) out.push('<text class="gb2-key" x="' + n1(L + pw - 6) + '" y="' + (T0 + 16) + '" text-anchor="end">' + esc('Your choice: ' + ['line graph', 'bar graph', 'scatter plot'][ti]) + '</text>');
         host.innerHTML = '<figure class="gb2-gt"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('Graph paper: ' + (xi == null ? 'no x variable chosen yet' : cap1(xName) + ' on the x-axis') + (kind ? ', sketched as a ' + ['line graph', 'bar graph', 'scatter plot'][ti] : '') + '.') + '">' + out.join('') + '</svg></figure>';
       }
+      /* the course's lesson for a topic, when it is built (as the Keep going strip links it) */
+      function lessonLink(topic){ var c = window.ApBioCurriculum, t = c && c.topics ? c.topics.filter(function(x){ return x.id === topic; })[0] : null; return t && t.built ? [{ label: 'Read the lesson: ' + t.title, href: (window.ApBioBase || '../') + 'lessons/' + topic + '.html' }] : []; }
       function cap1(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
       function fit(t, w, fs){ if(tw(t, fs, 800) <= w) return t; while(t.length > 4 && tw(t + '…', fs, 800) > w) t = t.slice(0, -1); return t + '…'; }
 
