@@ -233,12 +233,12 @@
         for(var i = EV.length - 1; i >= 0; i--){
           var e = EV[i], u = clamp((tn - e.t0) / e.dur, 0, 1);
           if(!e.formed){
-            e.ins.forEach(function(m){ m.x = lerp(m.fx, e.cx, ease(Math.min(1, u * 2))); m.y = lerp(m.fy, e.cy, ease(Math.min(1, u * 2))); });
+            var bb = box(); e.cy = clamp(e.cy, bb.y0 + 10, bb.y1 - 10); e.ins.forEach(function(m){ m.x = lerp(m.fx, e.cx, ease(Math.min(1, u * 2))); m.y = clamp(lerp(m.fy, e.cy, ease(Math.min(1, u * 2))), bb.y0 + m.r * 0.8, bb.y1 - m.r * 0.8); });
             if(u >= 0.5){
               e.formed = true;
               e.ins.forEach(function(m){ m.st = 'gone'; });
               var b = box();
-              e.outs = e.outKeys.map(function(k, j){ var n = newMol(k, e.cx + (j - (e.outKeys.length - 1) / 2) * 12 * G.ms, e.cy); if(e.outKeys.length > 1){ var d = j ? 1 : -1; n.vx = Math.abs(n.vx) * d + d * 0.05 * G.vw; } n.x = clamp(n.x, b.x0 + n.r, b.x1 - n.r); return n; });
+              e.outs = e.outKeys.map(function(k, j){ var n = newMol(k, e.cx + (j - (e.outKeys.length - 1) / 2) * 12 * G.ms, e.cy); if(e.outKeys.length > 1){ var d = j ? 1 : -1; n.vx = Math.abs(n.vx) * d + d * 0.05 * G.vw; } n.x = clamp(n.x, b.x0 + n.r * 0.8, b.x1 - n.r * 0.8); n.y = clamp(n.y, b.y0 + n.r * 0.8, b.y1 - n.r * 0.8); return n; });
               e.outs.forEach(function(n){ P.push(n); });
               FL.push({ x: e.cx, y: e.cy, t0: tn });
             }
@@ -312,6 +312,8 @@
           var ma = MASS[a.key], mc = MASS[c.key], na = (va * (ma - mc) + 2 * mc * vc) / (ma + mc), nc = (vc * (mc - ma) + 2 * ma * va) / (ma + mc);
           a.vx += (na - va) * nx; a.vy += (na - va) * ny; c.vx += (nc - vc) * nx; c.vy += (nc - vc) * ny;
         }
+        // walls last: nothing ends a frame outside the gas
+        P.forEach(function(m){ if(m.st !== 'whole') return; m.x = clamp(m.x, b.x0 + m.r * 0.8, b.x1 - m.r * 0.8); m.y = clamp(m.y, b.y0 + m.r * 0.8, Math.max(b.y0 + m.r * 0.8, b.y1 - m.r * 0.8)); });
       }
       function paintCanvas(tn){
         var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -397,7 +399,7 @@
           for(var e = Math.ceil(DR[0]); e <= DR[1]; e++){ if(g.gr < 56 && (e - Math.ceil(DR[0])) % 2) { var ab = angOf(Math.pow(10, e)), q1 = polar(ab, g.gr - 2), q2 = polar(ab, g.gr - 7); dt.push('<path class="ek2-dtick" d="M' + f1(q1[0]) + ' ' + f1(q1[1]) + 'L' + f1(q2[0]) + ' ' + f1(q2[1]) + '"/>'); continue; } var aa = angOf(Math.pow(10, e)), p1 = polar(aa, g.gr - 2), p2 = polar(aa, g.gr - 9), p3 = polar(aa, g.gr - 9 - g.f.dial * 1.1); dt.push('<path class="ek2-dtick" d="M' + f1(p1[0]) + ' ' + f1(p1[1]) + 'L' + f1(p2[0]) + ' ' + f1(p2[1]) + '"/><text class="ek2-dnum" x="' + f1(p3[0]) + '" y="' + f1(p3[1] + g.f.dial * 0.36) + '" text-anchor="middle" font-size="' + g.f.dial + '">' + decText(e) + '</text>'); }
           h.push(dt.join(''));
           h.push('<path class="ek2-knotch" d=""/><text class="ek2-klab" x="0" y="0" text-anchor="middle" font-size="' + (g.f.dial + 1) + '">K</text>');
-          h.push('<g class="ek2-needle"><path d="M-3 0L0 ' + (-(g.gr - 12)) + 'L3 0Z"/><circle r="4.5"/></g><text class="ek2-qlab" x="' + g.gx + '" y="' + (g.gy + g.gr * 0.5 + 4) + '" text-anchor="middle" font-size="' + (g.f.dial + 1) + '">Q</text>');
+          h.push('<g class="ek2-needle"><path d="M-3 0L0 ' + (-(g.gr - 12)) + 'L3 0Z"/><circle r="4.5"/></g><text class="ek2-qlab" x="' + g.gx + '" y="' + (g.gy + g.gr - 10) + '" text-anchor="middle" font-size="' + (g.f.dial + 1) + '">Q</text>');
         } else {
           L.tanks = null;
           // the catalyst holder beside the cylinder
@@ -437,7 +439,7 @@
           g.e0x0 = g.gx0; g.e0x1 = mid - 14; g.e1x0 = mid + 14; g.e1x1 = g.gx1 + 50;
           h.push('<path class="ek2-axis" d="M' + g.gx0 + ' ' + g.gy0 + 'V' + g.gy1 + 'H' + g.e0x1 + 'M' + g.e1x0 + ' ' + g.gy1 + 'H' + g.e1x1 + '"/><path class="ek2-brk" d="M' + (g.e0x1 - 4) + ' ' + (g.gy1 + 6) + 'l8 -12M' + (g.e1x0 - 4) + ' ' + (g.gy1 + 6) + 'l8 -12"/>');
           h.push('<text class="ek2-axl" x="' + g.gx0 + '" y="' + (g.gy0 - 12) + '" font-size="' + g.f.lab + '">Molecules</text>');
-          h.push('<text class="ek2-axl" x="' + ((g.gx0 + g.e1x1) / 2) + '" y="' + (g.gy1 + g.f.tick + 22) + '" text-anchor="middle" font-size="' + g.f.lab + '">Energy (kJ/mol)</text>');
+          h.push('<text class="ek2-axl" x="' + ((g.gx0 + g.e1x1) / 2) + '" y="' + (g.gy1 + g.f.tick + 28) + '" text-anchor="middle" font-size="' + g.f.lab + '">Energy (kJ/mol)</text>');
           var tk = [];
           [0, 10, 20].forEach(function(v){ var x = exA(v); tk.push('<text class="ek2-tick" x="' + f1(x) + '" y="' + (g.gy1 + g.f.tick + 6) + '" text-anchor="middle" font-size="' + g.f.tick + '">' + v + '</text>'); });
           [60, 70].forEach(function(v){ var x = exB(v); tk.push('<text class="ek2-tick" x="' + f1(x) + '" y="' + (g.gy1 + g.f.tick + 6) + '" text-anchor="middle" font-size="' + g.f.tick + '">' + v + '</text>'); });
@@ -470,7 +472,7 @@
             var last = hs[hs.length - 1]; if(last) ends.push({ k: k, y: Y(last[i + 1]), v: last[i + 1] });
           });
           // end labels, pushed apart so none is closer than 4 px
-          var fs = g.f.tag, gap = fs + 5; ends.sort(function(a, b){ return a.y - b.y; });
+          var fs = g.f.tag, gap = Math.round(fs * 1.6 + 6); ends.sort(function(a, b){ return a.y - b.y; });
           for(var i = 1; i < ends.length; i++) if(ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap;
           var over = ends.length ? ends[ends.length - 1].y - (g.gy1 + 2) : 0; if(over > 0) ends.forEach(function(e){ e.y -= over; });
           for(i = ends.length - 2; i >= 0; i--) if(ends[i + 1].y - ends[i].y < gap) ends[i].y = ends[i + 1].y - gap;
@@ -556,22 +558,23 @@
         if(S.tab === 'rate'){ paintRateCause(s); return; }
         var Kn = shown.K, Qn = shown.Q, v = verdict(s), endo = rx.dH > 0;
         var prod = plainName(ks[ks.length - 1]), reac = rx.id === 'n2o4' ? 'N₂O₄' : 'H₂ and I₂';
-        var close6 = Math.abs(Qn / Kn - 1) <= 0.06;
+        var close6 = Math.abs(Qn / Kn - 1) <= 0.06, nq = G.phone ? 2 : 3, qtxt = function(q){ return !isFinite(q) ? '∞' : M.fmt(q, nq); };
         var cmp = function(){ return v.at ? { t: 'Q ' + qtxt(Qn) + (close6 ? ' ≈ K ' : ', K ') + qtxt(Kn), role: 'eq' } : Qn < Kn ? { t: 'Q ' + qtxt(Qn) + ' < K ' + qtxt(Kn), role: 'q' } : { t: 'Q ' + qtxt(Qn) + ' > K ' + qtxt(Kn), role: 'q' }; };
-        var go = function(){ return v.at ? { t: close6 ? 'at equilibrium' : 'as close as whole molecules get', role: 'eq' } : Qn < Kn ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
+        var go = function(){ return v.at ? { t: close6 ? 'at equilibrium' : 'nearest whole molecule', role: 'eq' } : Qn < Kn ? { t: 'forward: more ' + prod, role: 'dir' } : { t: 'back: more ' + (rx.id === 'n2o4' ? 'N₂O₄' : 'H₂, I₂'), role: 'dir' }; };
         var parts;
+        var settledCut = function(p){ return v.at && G.phone ? [p[0], p[1], cmp()] : p; };
         if(!ch){ parts = [{ t: Math.round(s.T) + ' K, ' + fx(s.Vd, 2) + ' L', role: 't' }, cmp(), go()]; }
         else if(ch.type === 'T'){
           var up = s.T > ch.from, Kup = up === endo, moved = v.k !== ch.k0;
           var kp = { t: (endo ? 'endothermic' : 'exothermic') + ': K ' + (Kup ? 'up' : 'down'), role: 'k' };
           if(v.at && !moved) parts = [{ t: Math.round(s.T) + ' K', role: 't' }, kp, { t: 'K ' + qtxt(ch.K0) + ' → ' + qtxt(Kn), role: 'k' }, { t: 'shift under 1 molecule', role: 'eq' }];
-          else parts = [{ t: Math.round(s.T) + ' K', role: 't' }, kp, cmp(), go()];
+          else parts = settledCut([{ t: Math.round(s.T) + ' K', role: 't' }, kp, cmp(), go()]);
         } else if(ch.type === 'V'){
           var dn = E.dn(rx), sq = s.V < ch.from;
           if(dn === 0) parts = [{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: '2 molecules each side', role: 'q' }, { t: 'Q stays at K', role: 'eq' }, { t: 'no shift', role: 'eq' }];
-          else parts = [{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: 'Q ' + (sq ? 'up' : 'down'), role: 'q' }, cmp(), go()];
+          else parts = settledCut([{ t: (sq ? 'squeezed' : 'expanded') + ' to ' + fx(s.Vd, 2) + ' L', role: 't' }, { t: 'Q ' + (sq ? 'up' : 'down'), role: 'q' }, cmp(), go()]);
         } else {
-          parts = [{ t: (ch.n > 0 ? '+' : '−') + Math.abs(ch.n) + ' ' + plainName(ch.k), role: 't' }, { t: 'Q ' + (ch.qUp ? 'up' : 'down'), role: 'q' }, cmp(), go()];
+          parts = settledCut([{ t: (ch.n > 0 ? '+' : '−') + Math.abs(ch.n) + ' ' + plainName(ch.k), role: 't' }, { t: 'Q ' + (ch.qUp ? 'up' : 'down'), role: 'q' }, cmp(), go()]);
         }
         setCause(parts);
       }
@@ -606,7 +609,7 @@
       /* ---------------------------------------------------- controls on the picture */
       var thermo = null, piston = null, taps = [], catTap = null;
       function makeControls(){
-        layer.el.innerHTML = '';
+        Array.prototype.slice.call(layer.el.children).forEach(function(c){ if(!c.classList.contains('tk2-cue')) c.remove(); });
         var s = cur(), rx = s.rx;
         thermo = K.drag(layer, { key: 'apchem-ek-thermo', label: 'Temperature', min: rx.T[0], max: rx.T[1], step: rx.Tstep, value: s.T, track: [G.tx, tY(rx.T[0], rx), G.tx, tY(rx.T[1], rx)],
           valuetext: function(v){ return Math.round(v) + ' K'; }, tag: function(v){ return Math.round(v) + ' K'; }, tagSide: 'right', chip: false,
@@ -663,7 +666,7 @@
         enableTaps(); paintLive(); kick();
       }
       function toggleCat(){ var s = cur(); s.cat = !s.cat; noteChange(s, { type: 'cat' }); s.lens = lensFor(s); catTap.pressed(s.cat); catLabel(); paintLive(); kick(); }
-      function snapEvents(){ var tn = now() + 1e6; EV.forEach(function(e){ e.t0 = -1e9; }); stepEvents(tn); EV = []; }
+      function snapEvents(){ EV.forEach(function(e){ e.t0 = -1e9; }); stepEvents(now()); EV = []; FL = []; }
 
       /* ---------------------------------------------------- tabs, reactions, start over */
       function setTab(v){
@@ -698,7 +701,7 @@
         if(!W || (!force && W === lastW && G)){ if(cue.active()) cue.place(); return; }
         var old = G; lastW = W;
         G = geo(W);
-        G.ms = clamp(G.vw / 175, 0.56, 0.95);
+        G.ms = clamp(G.vw / 210, 0.52, 0.9);
         sceneBox.style.height = G.H + 'px';
         var dpr = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.round(W * dpr); cv.height = Math.round(G.H * dpr); cv.style.width = W + 'px'; cv.style.height = G.H + 'px';
@@ -774,7 +777,7 @@
       else window.addEventListener('resize', function(){ layoutNow(); });
       // for the sweep and the frames check (scripts/tools-v2/chem-equilibrium-kinetics-sweep.mjs): the drawn state
       window.__ek2 = {
-        G: function(){ return G; }, busy: function(){ var s = cur(); return EV.length > 0 || (S.tab === 'shift' && (!verdict(s).at || Math.abs(s.Vd - s.V) > 0.003)) || (S.tab === 'rate' && Math.abs(s.catA - (s.cat ? 1 : 0)) > 0.001); },
+        G: function(){ return G; }, busy: function(){ var s = cur(); return EV.length > 0 || (S.tab === 'shift' && needleA != null && Math.abs(needleA - needleTo) > 0.01) || (S.tab === 'shift' && (!verdict(s).at || Math.abs(s.Vd - s.V) > 0.003)) || (S.tab === 'rate' && Math.abs(s.catA - (s.cat ? 1 : 0)) > 0.001); },
         state: function(){ var s = cur(); return { tab: S.tab, rx: s.rx.id, T: s.T, V: s.V, Vd: s.Vd, cat: s.cat, catA: s.catA, B: s.B.slice(), X: s.X, lens: s.lens, last: s.last && s.last.type }; },
         drawn: countsDrawn, shown: function(){ return { Q: shown.Q, K: shown.K, d: shown.d && shown.d.slice() }; },
         Q: function(){ var s = cur(); return Qcounts(s, countsDrawn(), s.Vd); }, K: function(){ return Kof(cur()); }, near: function(){ var s = cur(); return { k: drawnExtent(s), ne: nearestStep(s), xe: exactXe(s) }; },
