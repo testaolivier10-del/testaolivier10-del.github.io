@@ -334,7 +334,7 @@ Phase 0 follow-up review (2026-09-23):
 7. The 60% apply/analyze rule: "Atoms, ions and chemical bonds" and "Carbohydrates, lipids, proteins and nucleic acids" are retagged mixed; the other six chemistry and physics primer topics stay physiology and keep the rule (section 9).
 8. Precapillary sphincters: teach arterioles as the control of flow into capillary beds, say discrete sphincters are unsettled in humans, and add a "For your exam" note. Pending instructor review (docs/anp-needs-author.md).
 9. Calcitonin: teach PTH and calcitriol as the main calcium regulators and calcitonin as minor in adults; the calcium loop keeps it, labeled minor, with a "For your exam" note. Pending instructor review.
-10. Apocrine sweat glands: keep the standard name, say it is historical (they secrete mainly by exocytosis), use the mammary gland as the apocrine example, and add a "For your exam" note. Pending instructor review.
+10. Apocrine sweat glands: keep the standard name, say it comes from an older idea (they secrete at least partly by exocytosis; softened by the owner 2026-12-22), use the mammary gland as the apocrine example, and add a "For your exam" note. Pending instructor review.
 11. OpenStax coverage: rerun against the live OpenStax A&P 2e table of contents (all 169 sections' learning objectives and all 28 chapters' key terms) and the fixes applied to the dependency map.
 12. TEAS areas: confirmed by the project owner from ATI's official TEAS 7 content outline as 12 areas with 18 scored A&P questions. One question per area, with the remaining 6 rotating (section 11). Only the area names are used; the outline is not copied into the repo or the site.
 13. Review stops: after Phase 0, the only review stop is after the Phase 1 pilot. The OpenStax coverage recheck and Phases 2 and 3 run without stopping; every judgment call is logged here with its reasoning, contested science goes to docs/anp-needs-author.md, and each finished chapter gets a short summary without waiting for a reply. Early stops only for site breakage, rewriting already-reviewed work, or an undecidable course-wide choice (section 18).
@@ -380,7 +380,7 @@ Phase 1 build decisions (2026-09-23):
 46. Figure labels are also covered when their printed name uses a later term, even if the label's concept is earlier or unmapped (for example "postsynaptic neuron" on a synapse figure in Chemical signaling). The generator runs the page check on each label name (extends decision 30).
 47. Calculators in the pilot: flow and resistance, the radius rule, stroke volume and ejection fraction, pulse pressure, MAP, organ flow, cardiac output, net filtration pressure and total peripheral resistance. The acid–base (blood gas) calculator comes with the acid–base disorders topic, outside the pilot.
 48. A figure label may be marked "cover": true in its labels file when the label printed on the OpenStax figure is wrong or misleading (first case: Figure 3.17 prints "Plasma membrane" on the peroxisome's own membrane). It is covered on every page and never asked in the lab practical, and the caption explains it.
-49. Osmosis is taught as bulk flow of water through membrane pores, driven by the lower water pressure the held-back solute creates on the concentrated side; "water follows solute" is the working rule, and "water diffuses down its own concentration gradient" appears only in a "For your exam" note (docs/anp-needs-author.md, osmosis-mechanism).
+49. Osmosis is taught as the textbooks teach it (owner, 2026-12-22, replacing the Phase 1 bulk-flow wording): the net diffusion of water across a selectively permeable membrane, from lower to higher solute concentration; "water follows solute" is the working rule. The pressure-driven pore flow view appears only as a short Going further note (physicists describe the mechanism that way; same direction). docs/anp-needs-author.md, osmosis-mechanism.
 50. The ordering check also matches the regular plural of every term ("keratins", "salivary glands", "muscle cells"), unless the map already lists it; before this, a plural slipped past. The map alias "colloid" (thyroid) becomes "thyroid colloid", because "colloid" is also the general chemistry word taught in Water and solutions.
 
 Owner review of the Phase 1 pilot (2026-09-23): pilot approved and merged to main.
@@ -574,3 +574,9 @@ Site audit follow-up (2026-10-02, workstream W6):
     both. The shared viewer gained opt in hooks (fade, selectFly, fadeOthers, poster, settling, project of a piece, frame
     with a side); the NREMT body map does not use them. Item ids, scoring, recording and deep links unchanged; new
     `#body/<region>` and `#cards`. Open points in docs/anp-needs-author.md ("3D anatomy, tools v2 regions").
+106. (2026-12-22) **Owner accuracy points** (docs/accuracy-pass-2026-12-owner.md, anp). Osmosis taught as the
+    textbooks do (decision 49). Apocrine sweat glands release "at least partly" by exocytosis (decision 10).
+    Nervous system divisions keep Marieb's scheme (somatic and autonomic are parts of the motor division), with a
+    For your exam note in `nervous-system-organization` that OpenStax and Tortora give both a sensory part.
+    The connective-tissue prereq on blood plasma keeps its `plasma-membrane` review link (that topic defines plasma
+    as the ECF that travels in blood vessels; a later topic cannot be a review link); its why now says so.

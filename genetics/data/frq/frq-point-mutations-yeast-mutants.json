@@ -46,7 +46,7 @@
   {
    "label": "b",
    "points": 2,
-   "prompt": "Mutant <i>e7</i> makes a protein of 5 amino acids. Write the protein. Is the mRNA shorter than normal when it is transcribed? Explain.",
+   "prompt": "Mutant <i>e7</i> makes a protein of 5 amino acids. Write the protein, and give the number of the codon that became the stop. Is the mRNA shorter than normal when it is transcribed? Explain.",
    "rubric": [
     {
      "point": "Met-Asn-Gly-Gln-Phe, so the stop is in codon 6.",
@@ -66,17 +66,17 @@
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "sub",
+      "fn": "add",
       "args": [
-       6,
+       5,
        1
       ]
      },
      "tol": 0,
      "mistakes": [
       {
-       "value": 6,
-       "why": "Codon 6 is the stop codon, and it adds no amino acid to the protein."
+       "value": 5,
+       "why": "5 is the number of amino acids. Codons 1 to 5 each add one, so the stop is the next codon."
       }
      ]
     }

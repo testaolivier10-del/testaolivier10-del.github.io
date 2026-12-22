@@ -212,10 +212,10 @@ Everything else stays open for a pass that can read the sources.
   ahead" was doubtful; Kerala's income is above India's average). OPEN: cite state data with a year if kept.
 - South Sudan "low income" FY27 and the FY27 thresholds: verified through accuracy-risks.md section 1 (World Bank
   FY27 document, no country moved down).
-- HDI values in `development-measures-s1` and the lesson hook (Iceland 0.972, Norway and Switzerland 0.970, US 0.938,
-  South Sudan 0.388; UNDP 2025 report, 2023 data): match accuracy-risks.md section 1 (UNDP data center). DEADLINE:
-  UNDP announces the 2026 HDR for release on 1 December 2026 (hdr.undp.org "2026 Human Development Report to be
-  released on 1 December"); swap s1, the hook and the notes sentence to the 2026 report then, or keep the 2025 label.
+- HDI values in `development-measures-s1`, the lesson hook and the notes: DONE 2026-12-22, all on the UNDP Human
+  Development Report 2026 (2025 data): Iceland 0.975, Norway 0.973, Switzerland 0.971, United States 0.940 (rank 18),
+  South Sudan 0.410, read in the HDR26 Statistical Annex HDI table (hdr.undp.org). Item hug-development-measures-2
+  got a new stem (Norway and Switzerland 0.002 apart; same key: compare ranks within one edition).
 - "About 6% earned the point" (trade hook): framework.md section 6, 2025 set 2 Q2C CR report. Verified there.
 - FRQ originality (frq-development-table-one vs 2023 set 2 Q2; frq-industrial-cluster-two vs 2023 set 1 Q3): OPEN.
   The released PDFs (apcentral ap23-frq-human-geography-set-1.pdf and set-2.pdf) could not be read. From the CR

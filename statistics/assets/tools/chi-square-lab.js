@@ -920,10 +920,10 @@
       // The method with this problem's own numbers.
       method: function(s, p){
         var d = p.data, f = p.fig;
-        var two = d && d.design === 'twoprop', gof = d && d.design === 'gof';
-        var CH = { test: 'Ask how the data were collected: one sample and one variable against a claim is goodness of fit; one sample classified on two variables is independence; separate samples or groups compared on one variable is homogeneity; a one sided claim about two proportions needs a z test.',
-          hyp: tx(two ? '$H_0$ is "no difference": the two population proportions are equal.' : gof ? '$H_0$ is the claimed distribution for the population.' : '$H_0$ is the "nothing going on" claim: no association (independence) or the same distribution in every group (homogeneity).'),
-          cond: two ? 'For two proportions, count the successes and the failures in each group: every one of the four counts must be at least 10.' : gof ? 'The expected counts come from the claim: sample size times each claimed proportion. Every one must be at least 5.' : 'The condition is about expected counts, the small numbers in each cell: every one must be at least 5.',
+        var two = d && d.design === 'twoprop';
+        var CH = { test: 'Ask how the data were collected: one sample classified on two variables is independence; separate samples or groups compared on one variable is homogeneity; a one sided claim about two proportions needs a z test.',
+          hyp: tx(two ? '$H_0$ is "no difference": the two population proportions are equal.' : '$H_0$ is the "nothing going on" claim: no association (independence) or the same distribution in every group (homogeneity).'),
+          cond: two ? tx('The test assumes $H_0$, so use the pooled proportion $p_c = \\frac{x_1 + x_2}{n_1 + n_2}$ (total successes over both samples): $n_1 p_c$, $n_1(1 - p_c)$, $n_2 p_c$ and $n_2(1 - p_c)$ must each be at least 10.') : 'The condition is about expected counts, the small numbers in each cell: every one must be at least 5.',
           decide: 'Reject $H_0$ only when the p-value is less than α.', conclude: tx('Use evidence language ("convincing evidence"), state $H_a$ in context, and talk about the population, not the sample.') };
         if(CH[s.key]) return s.key === 'decide' ? tx(CH.decide) : CH[s.key];
         if(!d || !d.obs || f.i < 0) return null;
