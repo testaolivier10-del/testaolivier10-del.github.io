@@ -165,7 +165,7 @@ FIG.push((() => {
   b += P('M 160 116 Q 90 170 100 246', { stroke: INK, w: 2, arrow: 'ink' }) + T(70, 180, '1 bite', { anchor: 'middle', size: 12.5, weight: 'bold' });
   b += P('M 192 290 L 246 290', { stroke: INK, w: 2, arrow: 'ink' }) + T(219, 280, '2', { anchor: 'middle', size: 12.5, weight: 'bold' });
   b += P('M 340 246 Q 360 170 285 118', { stroke: INK, w: 2, arrow: 'ink' }) + T(372, 180, '3 sick', { anchor: 'middle', size: 12.5, weight: 'bold' });
-  b += TL(220, 346, 'Malaria, West Nile virus and Zika virus\nall spread this way, through mosquito bites.', { anchor: 'middle', size: 12.5, lh: 16 });
+  b += TL(220, 346, 'Malaria and Zika virus spread this way,\nthrough mosquito bites.', { anchor: 'middle', size: 12.5, lh: 16 });
   // latitude panel
   const x0 = 470, x1 = 700;
   b += T((x0 + x1) / 2, 30, 'Warmer climate, wider range', { anchor: 'middle', weight: 'bold', size: 15 });
@@ -178,7 +178,7 @@ FIG.push((() => {
   b += L(x0 + 170, 168, x0 + 170, 116, { stroke: VERM, w: 2, arrow: 'verm' }) + L(x0 + 170, 292, x0 + 170, 344, { stroke: VERM, w: 2, arrow: 'verm' });
   b += TL((x0 + x1) / 2, 376, 'Milder winters let the vector\nsurvive farther from the equator.', { anchor: 'middle', size: 12.5, lh: 16 });
   return svg(id, W, H, 'How a mosquito spreads a pathogen, and how a warmer climate widens its range',
-    'Left: a cycle of three boxes. 1: a mosquito bites an infected person and picks up the pathogen. 2: the mosquito carries it. 3: it bites a healthy person, who gets sick and can infect the next mosquito. Malaria, West Nile virus and Zika virus spread this way. Right: climate bands from the equator outward. The mosquito range today covers the tropics; a dashed outline shows it stretching into subtropical and temperate bands as winters get milder.', b);
+    'Left: a cycle of three boxes. 1: a mosquito bites an infected person and picks up the pathogen. 2: the mosquito carries it. 3: it bites a healthy person, who gets sick and can infect the next mosquito. Malaria and Zika spread this way. (West Nile virus mostly cycles between mosquitoes and birds; people are dead-end hosts.) Right: climate bands from the equator outward. The mosquito range today covers the tropics; a dashed outline shows it stretching into subtropical and temperate bands as winters get milder.', b);
 })());
 
 // 9.1 the chlorine cycle that destroys ozone

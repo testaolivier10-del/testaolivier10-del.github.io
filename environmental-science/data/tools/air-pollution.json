@@ -20,7 +20,8 @@
     { "id": "trend", "topic": "reducing-air-pollutants", "types": ["pct"],
       "series": [
         { "what": "Sulfur dioxide from U.S. power plants in EPA's Acid Rain and Cross-State programs", "unit": "million tons", "from": 11.85, "to": 0.65, "y0": 1995, "y1": 2023, "source": "EPA Power Sector Programs progress report" },
-        { "what": "Nitrogen oxides from U.S. power plants in EPA's Acid Rain and Cross-State programs", "unit": "million tons", "from": 6.44, "to": 0.64, "y0": 1990, "y1": 2023, "source": "EPA Power Sector Programs progress report" },
+        { "what": "Nitrogen oxides from U.S. power plants in EPA's Acid Rain and Cross-State programs", "unit": "million tons", "from": 6.44, "to": 0.64, "y0": 1990, "y1": 2023, "source": "EPA Power Sector Programs progress report",
+          "law": [["The Clean Air Act (its 1990 amendments cut NOx from power plants with low-NOx burners and, later, emission caps)", "Power plants had to install low-NOx burners and controls such as selective catalytic reduction, so NOx fell far below its 1990 level."], ["The Montreal Protocol", "That treaty phased out CFCs to protect the ozone layer."], ["The Clean Water Act", "That law regulates discharges into water."]] },
         { "what": "A county's yearly NOx emissions (invented data for practice)", "unit": "thousand tons", "from": 48, "to": 30, "y0": 2005, "y1": 2020, "source": "invented data for practice",
           "law": [["The Clean Air Act, whose standards required catalytic converters on cars and low-NOx burners at power plants", "Tighter vehicle and power-plant standards under the Clean Air Act cut NOx."], ["The Montreal Protocol", "That treaty phased out CFCs to protect the ozone layer."], ["The Safe Drinking Water Act", "That law regulates public drinking water."]] }
       ] }
