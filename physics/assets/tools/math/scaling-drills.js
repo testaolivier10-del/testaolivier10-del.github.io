@@ -90,7 +90,28 @@
     fa: { topic: 'fluid-pressure', html: 'F / A (F in N, A in m²)', q: 'pressure' },
     rhovg: { topic: 'buoyancy', html: 'ρVg (ρ in kg/m³, V in m³, g in m/s²)', q: 'force' },
     av: { topic: 'fluid-flow', html: 'Av (A in m², v in m/s)', q: 'flow' },
-    sqrt2gh: { topic: 'fluid-flow', html: '√(2gh) (g in m/s², h in m)', q: 'speed' }
+    sqrt2gh: { topic: 'fluid-flow', html: '√(2gh) (g in m/s², h in m)', q: 'speed' },
+    vt: { topic: 'math-units', html: 'v × t (v in m/s, t in s)', q: 'length' },
+    ah: { topic: 'math-units', html: 'A × h (A in m², h in m)', q: 'volume' },
+    at: { topic: 'motion-representations', html: 'at (a in m/s², t in s)', q: 'speed' },
+    v2a: { topic: 'motion-representations', html: 'v² / (2a) (v in m/s, a in m/s²)', q: 'length' },
+    mg: { topic: 'second-law', html: 'mg (m in kg, g in m/s²)', q: 'force' },
+    fm: { topic: 'second-law', html: 'F / m (F in N, m in kg)', q: 'accel' },
+    mgk: { topic: 'spring-forces', html: 'mg / k (m in kg, g in m/s², k in N/m)', q: 'length' },
+    kxm: { topic: 'spring-forces', html: 'kx / m (k in N/m, x in m, m in kg)', q: 'accel' },
+    mv2r: { topic: 'circular-motion', html: 'mv² / r (m in kg, v in m/s, r in m)', q: 'force' },
+    fd: { topic: 'kinetic-energy', html: 'Fd (F in N, d in m)', q: 'energy' },
+    sqrt2km: { topic: 'kinetic-energy', html: '√(2K / m) (K in J, m in kg)', q: 'speed' },
+    pt: { topic: 'power', html: 'PΔt (P in W, Δt in s)', q: 'energy' },
+    pv: { topic: 'power', html: 'P / v (P in W, v in m/s)', q: 'force' },
+    pm: { topic: 'linear-momentum', html: 'p / m (p in kg·m/s, m in kg)', q: 'speed' },
+    ftm: { topic: 'impulse', html: 'FΔt / m (F in N, Δt in s, m in kg)', q: 'speed' },
+    jt: { topic: 'impulse', html: 'J / Δt (J in N·s, Δt in s)', q: 'force' },
+    iw2: { topic: 'rotational-kinetic-energy', html: '½Iω² (I in kg·m², ω in rad/s)', q: 'energy' },
+    pa: { topic: 'fluid-pressure', html: 'PA (P in Pa, A in m²)', q: 'force' },
+    mrho: { topic: 'buoyancy', html: 'm / ρ (m in kg, ρ in kg/m³)', q: 'volume' },
+    rhov: { topic: 'buoyancy', html: 'ρV (ρ in kg/m³, V in m³)', q: 'mass' },
+    vdt: { topic: 'fluid-flow', html: 'V / Δt (V in m³, Δt in s)', q: 'flow' }
   };
   var CONV = {
     kmh: { topic: 'math-units', from: 'km/h', to: 'm/s', k: 1 / 3.6, vals: [18, 36, 54, 72, 90, 108, 120], what: 'a car\'s speed', how: '1 km/h = 1000 m / 3600 s, so divide by 3.6', wrong: [{ k: 3.6, why: 'Divide by 3.6, do not multiply: a meter per second is the bigger unit, so the number in m/s is smaller.' }, { k: 1000, why: 'Converting km to m is only half of it: an hour is also 3600 s. Divide by 3.6 overall.' }] },
@@ -127,12 +148,12 @@
     if(p === -0.5) return '1/√' + s;
     return s + '^' + p;
   }
-  var KS = { 1: [2, 3, 4, 5, 0.5, 0.25], 2: [2, 3, 4, 0.5, 10], 3: [2, 3, 0.5], 0.5: [4, 9, 16, 0.25, 2], '-1': [2, 3, 4, 0.5, 0.25], '-2': [2, 3, 4, 0.5, 10], '-0.5': [4, 9, 0.25, 16], 0: [2, 3, 4, 0.5] };
+  var KS = { 1: [2, 3, 4, 5, 6, 8, 10, 1.5, 0.5, 0.25, 0.2], 2: [2, 3, 4, 5, 10, 1.5, 0.5, 0.25], 3: [2, 3, 4, 1.5, 0.5], 0.5: [4, 9, 16, 25, 100, 2, 0.25], '-1': [2, 3, 4, 5, 8, 10, 0.5, 0.25], '-2': [2, 3, 4, 5, 10, 1.5, 0.5], '-0.5': [4, 9, 16, 25, 100, 0.25], 0: [2, 3, 4, 10, 0.5] };
   function kWord(k, name){
-    var w = { 2: 'doubled', 3: 'tripled', 0.5: 'halved', 0.25: 'cut to one quarter' }[k];
+    var w = { 2: 'doubled', 3: 'tripled', 0.5: 'halved', 0.25: 'cut to one quarter', 0.2: 'cut to one fifth' }[k];
     return w ? 'the ' + name + ' is ' + w : 'the ' + name + ' is made ' + k + ' times as large';
   }
-  function kTxt(k){ return k === 0.5 ? '½' : k === 0.25 ? '¼' : String(k); }
+  function kTxt(k){ return k === 0.5 ? '½' : k === 0.25 ? '¼' : k === 0.2 ? '⅕' : String(k); }
 
   /* ------------------------------------------------------- the drill */
   var TYPES = ['factor', 'combo', 'units', 'convert'];
@@ -205,7 +226,9 @@
       };
     },
     units: function(r, ctx){
-      var key = r.pick(ctx.exprs), e = EXPR[key], q = QTY[e.q], d = q.d;
+      // half the problems use this topic's own expressions, half review the topics before it (the pool, review 2026-12-23)
+      var own = ctx.exprs.filter(function(k){ return EXPR[k].topic === ctx.topic; }), rest = ctx.exprs.filter(function(k){ return EXPR[k].topic !== ctx.topic; });
+      var key = own.length && rest.length ? r.pick(r() < 0.5 ? own : rest) : r.pick(ctx.exprs), e = EXPR[key], q = QTY[e.q], d = q.d;
       // distractors: the same expression with one exponent off by one (unique, not the key)
       var cand = [], seen = {}; seen[d.join()] = 1;
       [[0, 1], [2, 1], [0, -1], [2, -1], [1, 1], [1, -1]].forEach(function(c){ var x = d.slice(); x[c[0]] += c[1]; if(!seen[x.join()] && !(x[0] === 0 && x[1] === 0 && x[2] === 0)){ seen[x.join()] = 1; cand.push(x); } });

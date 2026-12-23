@@ -21,7 +21,7 @@ const TARGET = {
   ramp: (m) => 2 * m, pendulum: (m) => 4 * Math.PI ** 2 / m, spring: (m) => g / m, atwood: (m) => g / m,
   pulley: (m, P) => m * g * P.r ** 2, buoyancy: (m, P) => -m / (g * Math.PI * (P.D / 200) ** 2),
 };
-const TRUE = { ramp: P => P.a, pendulum: () => g, spring: P => P.k, atwood: P => P.Mt, pulley: P => P.I, buoyancy: P => P.rho };
+const TRUE = { ramp: P => P.a, pendulum: P => P.g, spring: P => P.k, atwood: P => P.Mt, pulley: P => P.I, buoyancy: P => P.rho };
 function lsq(pts) {
   const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
   let sxy = 0, sxx = 0, syy = 0;
@@ -40,7 +40,7 @@ function errorEffect(exp, id, P, xs, truth) {
     case 'ramp:cal': pts = T(x => [x, truth(x) * 1.03]); break;
     case 'ramp:angle': pts = T(x => [x, truth(x)]); break;
     case 'pendulum:top': pts = T(x => [x - 0.02, truth(x)]); break;
-    case 'pendulum:big': pts = T(x => [x, 2 * Math.PI * Math.sqrt(x / g) * (1 + (Math.PI / 4) ** 2 / 16 + 11 * (Math.PI / 4) ** 4 / 3072)]); break;
+    case 'pendulum:big': pts = T(x => [x, 2 * Math.PI * Math.sqrt(x / P.g) * (1 + (Math.PI / 4) ** 2 / 16 + 11 * (Math.PI / 4) ** 4 / 3072)]); break;
     case 'pendulum:nine': pts = T(x => [x, truth(x) * 0.9]); break;
     case 'spring:mark': pts = T(x => [x, truth(x) - 0.02]); break;
     case 'spring:limit': pts = T(x => [x, truth(x) * (x > 0.2 ? 1.15 : 1)]); break;
@@ -54,6 +54,26 @@ function errorEffect(exp, id, P, xs, truth) {
     case 'buoyancy:zero': pts = T(x => [x, truth(x) + 0.2]); break;
     case 'buoyancy:diam': pts = T(x => [x, truth(x)]); Pd = { ...P, D: P.D * 0.9 }; break;
     case 'buoyancy:rise': pts = T(x => [x, P.m * g - P.rho * g * Math.PI * (P.D / 200) ** 2 * x * 1.08]); break;
+    case 'ramp:clock': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'ramp:short': pts = T(x => [x, truth(x) * 0.96]); break;
+    case 'ramp:heavy': pts = T(x => [x, truth(x)]); break;
+    case 'pendulum:eleven': pts = T(x => [x, truth(x) * 1.1]); break;
+    case 'pendulum:mass': pts = T(x => [x, truth(x)]); break;
+    case 'pendulum:stretch': pts = T(x => [x * 0.97, truth(x)]); break;
+    case 'spring:hanger': pts = T(x => [x - 0.05, truth(x)]); break;
+    case 'spring:bal': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'spring:cheap': pts = T(x => [x, truth(x) * 1.02]); break;
+    case 'atwood:bal': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'atwood:det2': pts = T(x => [x, truth(x) * 1.04]); break;
+    // The real physics: the student moves slotted masses from the cart to the hanger, so the cart carries M_total − m
+    // and the downhill pull on it, (M_total − m)g sin 2°, shrinks as m grows. Not a constant offset.
+    case 'atwood:tilt': { const s2 = Math.sin(2 * Math.PI / 180); pts = T(x => [x, (x * g + (P.Mt - x) * g * s2) / P.Mt]); break; }
+    case 'pulley:small': pts = T(x => [x, truth(x)]); Pd = { ...P, r: P.r * 0.9 }; break;
+    case 'pulley:bal': pts = T(x => [x * 1.03, truth(x)]); break;
+    case 'pulley:higher': pts = T(x => [x, truth(x)]); break;
+    case 'buoyancy:diamL': pts = T(x => [x, truth(x)]); Pd = { ...P, D: P.D * 1.1 }; break;
+    case 'buoyancy:scale': pts = T(x => [x, truth(x) * 1.03]); break;
+    case 'buoyancy:mark': pts = T(x => [x - 0.01, truth(x)]); break;
     default: return null;
   }
   const v = TARGET[exp](lsq(pts).m, Pd), d = (v - base) / Math.abs(base);
@@ -81,7 +101,9 @@ export function check(data, map) {
   sweep(data, errs, (r, c) => model.generate(r, c), (p, c, w) => {
     const bad = (cond, msg) => { if (cond) errs.push(`${w}: ${msg}`); };
     const v = p.values, exp = c.exp, step = k => p.steps.find(s => s.key === k), lin = LIN[exp];
-    bad(!/g = 9\.8 m\/s²/.test(p.text), 'the text must state g = 9.8 m/s²');
+    // the pendulum finds g itself (it varies with where the lab is): its text names the place and gives no g
+    if (exp === 'pendulum') bad(/g = \d/.test(p.text) || !/The lab is/.test(p.text), 'the pendulum text must name where the lab is and not give g');
+    else bad(!/g = 9\.8 m\/s²/.test(p.text), 'the text must state g = 9.8 m/s²');
     bad(!/\?\s*<\/p>\s*$/.test(p.text), 'the text must end with the question');
     bad(v.rows.length < 6, 'fewer than 6 data points');
     const pts = v.rows.map(([x, y]) => [lin[0](x), lin[1](y)]), f = lsq(pts);
