@@ -76,3 +76,26 @@ key is the longest option 21% of the time.
 
 ## Checks (2026-12-22)
 See the report section at the end of `docs/tools-v2-appsych-development-brief.md` (one run for the three tools).
+
+## Review fixes (2026-12-23)
+
+From `docs/tools-v2-reviews/psych1-review-2026-12-23.md` (verdict BLOCK).
+- M2, the classical model: the drops on trial n are measured as the tone starts, so they come from the association
+  before trial n (`classical()` returns `pre`; `cr = 12 x pre`). Trial 1 brings 0 drops, the first tone-alone trial
+  shows the end-of-acquisition level, the first tone after a rest the recovered level. The tube, the record point and
+  the CS label all use that value (`roleV`); with no tone yet or after a rest the tube reads "No tone yet". The drill
+  record has no reading noise on a never-paired tone; `recordOk` now also demands trial 1 = 0 and a first tone-alone
+  trial at or above the last pairing (0 of 1,500 records fail; a noise-free record is the fallback). The drill text says
+  the drops were counted "as the tone sounded, before any food". "?" gives the drops on the tone after 8 pairings.
+- M3: the phases moved into the model (`segments()`); a tone alone before any pairing is "pre", not extinction, and no
+  phase is named for it. Cause line "Tone alone: Trial 1: a neutral tone, no drops yet, pair it with food first". The
+  record's "Squares: food given" shows only once a food square is drawn. Sweep state `c-tone-first` and a legend check.
+- Should fix 1: "without" in the recovery follow-up ("After weeks of the boss's ringtone without being yelled at...").
+- Should fix 2: "1 drop" singular in the cause line and the spoken summary.
+- Should fix 9: each wrong schedule's why names its error: the same dimension with the wrong fixed or variable
+  requirement, the right requirement on the wrong dimension, or both.
+- Should fix 10: with negative reinforcement keyed, Positive punishment's why says something unpleasant is added and
+  the behavior goes down, while here something is removed and the behavior goes up. The candy story ends "the parent
+  gives in more and more often".
+- Tests: `conditioning-lab M2` (pre-trial values, every drill record's shape) and `conditioning-lab M3` (segments, the
+  legend and the neutral-tone cause line in the page). Sweep at 390 and 1440, light and dark: 112 states, 0 failures.

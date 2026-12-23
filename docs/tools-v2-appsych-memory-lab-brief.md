@@ -81,3 +81,23 @@ Distractors were lengthened so the key is the longest option 15% of the time (te
 
 ## Checks (2026-12-22)
 See the report section at the end of `docs/tools-v2-appsych-development-brief.md` (one run for the three tools).
+
+## Review fixes (2026-12-23)
+
+From `docs/tools-v2-reviews/psych1-review-2026-12-23.md` (verdict BLOCK).
+- M1, forgetting plan question: the distractor "Listening to a recording of the notes once, on day 29" is gone (the
+  tool's own model gives it 86% on day 30, more than every keyed plan). In its place: "Reading the notes aloud twice in
+  a row on day 0, then putting them away" (massed, not retrieval). Each plan now carries the review days the Explore
+  model gives it (`FIX_DAYS`, `NOFIX[i][2]`); a test checks every keyed plan beats every distractor on day 30 by more
+  than 10 points and that no distractor reviews in the last week (`memory-lab M1` in the tool test).
+- Should fix 4: each review adds a small lasting 2 points (`BUMP`) to the level the memory settles at, so cramming
+  helps a little, far less than spacing. Day 30: no review 20%, three crammed on day 1 26%, one review on day 2 22%,
+  days 1, 3 and 7 46%, days 2, 6 and 14 70%. "?" reads these from the model. The day 2 distractor's why now says the
+  gain is mostly gone by day 30.
+- Should fix 3: the shape why reads "One day cost n points; the 16 days from day 14 to day 30 cost only m".
+- Should fix 5: after recall, the student's dots stay on the student's own condition's curve when the timer swaps the
+  bold class curve (the "(you)" tag and the dots now agree).
+- Should fix 13: `docs/appsych-needs-author.md` psych-lean1-v2 now gives the model's day-30 numbers (it said about 70%).
+- Checks: the four appsych tests for these tools and the depth test pass (31 tests), the appsych content check, check-site,
+  check-weight and check-legibility on the three pages pass; the sweep at 390 and 1440, light and dark, 88 states, 0
+  failures.

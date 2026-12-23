@@ -240,21 +240,11 @@
 
     /* ================================================================ 1 classical */
     function crs(list){ return CL.classical(list).cr; }
-    function segs(list){
-      // phases from the trial kinds: pairs = acquisition; tone alone after pairs = extinction; the first tone after a
-      // rest that followed extinction = spontaneous recovery
-      var out = [], cur = null, n = 0, lastKind = null, afterRest = false, hadExt = false;
-      list.forEach(function(t){
-        if(t === 'rest'){ afterRest = true; cur = null; return; }
-        n++;
-        var ph = t === 'pair' ? 'acq' : (afterRest && hadExt) ? 'rec' : 'ext';
-        if(t === 'tone' && ph === 'ext') hadExt = true;
-        if(ph === 'rec' && cur && cur.ph === 'rec') ph = 'ext';
-        if(!cur || cur.ph !== ph){ cur = { ph: ph, a: n, b: n }; out.push(cur); } else cur.b = n;
-        afterRest = false; lastKind = t;
-      });
-      return out;
-    }
+    /* The tone's role uses the same value as the drops in the tube: during or after a tone, the association before
+       that trial (review fix M2); with no tone yet or after a rest, what the next tone would bring. */
+    function roleV(list){ var pre = CL.classical(list).pre; return pre.length ? pre[pre.length - 1] : 0; }
+    function dropsWord(d){ return d === 1 ? '1 drop' : d + ' drops'; }
+    function segs(list){ return CL.segments(list); }
     function drawStaticCC(){
       var g = G, k = g.k, out = [];
       out.push('<rect class="cl2-wall" x="0" y="0" width="' + g.W + '" height="' + r1(g.table) + '"/>');
@@ -299,7 +289,7 @@
       if(ring && !K.reduced()) for(var i = 0; i < 3; i++){ var f = (tA * 1.6 + i * 0.33) % 1; out.push('<path class="cl2-ring" style="opacity:' + (1 - f).toFixed(2) + '" d="M' + r1(sp[0] + (26 + f * 40) * k) + ' ' + r1(sp[1] - (18 + f * 26) * k) + ' Q' + r1(sp[0] + (36 + f * 50) * k) + ' ' + r1(sp[1]) + ' ' + r1(sp[0] + (26 + f * 40) * k) + ' ' + r1(sp[1] + (18 + f * 26) * k) + '"/>'); }
       else if(ring) out.push('<path class="cl2-ring" d="M' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] - 24 * k) + ' Q' + r1(sp[0] + 46 * k) + ' ' + r1(sp[1]) + ' ' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] + 24 * k) + '"/>');
       // the tone's role: neutral until learned (V >= 0.25), then CS
-      var V = CL.classical(shownList).v, vNow = V[V.length - 1] || 0, learned = vNow >= 0.25;
+      var vNow = roleV(list), learned = vNow >= CL.CS_AT;
       out.push(pill(sp[0] + 4 * k, Math.max(18, sp[1] - 52 * k), learned ? 'Tone: CS' : 'Tone: neutral', learned ? 'is-cs' : 'is-ns', g.ph ? 12 : 13).svg);
       out.push(tx(sp[0] + 4 * k, sp[1] + 54 * k, 'Tone alone', 'cl2-act', 'middle'));
       // the dish: food arrives at 0.7 s on a pairing
@@ -318,7 +308,7 @@
       for(var m = 1; m < 13; m += 2){ var yy = T.y1 - (T.y1 - T.y0 - 6) * m / 13; out.push('<line class="cl2-tick2" x1="' + r1(T.x + T.w / 2 - 6) + '" y1="' + r1(yy) + '" x2="' + r1(T.x + T.w / 2) + '" y2="' + r1(yy) + '"/>'); }
       if(a && (kind === 'pair' || kind === 'tone') && tA > 0.3 && tA < 1.1 && lastCR > 0){ var ph = (tA * 3) % 1; out.push('<circle class="cl2-drop" cx="' + r1(T.x) + '" cy="' + r1(g.mouth[1] + (T.y0 - g.mouth[1]) * ph) + '" r="' + r1(3.4 * k + 1) + '"/>'); }
       out.push('<path class="cl2-tubel" d="M' + r1(g.mouth[0] - 18 * k) + ' ' + r1(g.mouth[1] + 4 * k) + ' Q' + r1(T.x + 4) + ' ' + r1(g.mouth[1] + 10 * k) + ' ' + r1(T.x) + ' ' + r1(T.y0) + '"/>');
-      var dl = drops === 1 ? '1 drop' : drops + ' drops';
+      var noTone = !list.length || list[list.length - 1] === 'rest', dl = noTone ? 'No tone yet' : dropsWord(drops);
       out.push(pill(T.x, g.table + (g.ph ? 16 : 20), (drops ? 'CR: ' : '') + dl, drops ? 'is-cs is-solid' : 'is-ns', g.ph ? 12 : 13, 'middle').svg);
       if(eat) out.push(pill(g.mouth[0] + 26 * k, g.mouth[1] + 30 * k, 'Drool: UCR', 'is-ucs', g.ph ? 12 : 13, 'start').svg);
       // the record: each trial's drops at the tone, food marked under the axis, rests as a night band, phases named
@@ -327,13 +317,13 @@
       full.forEach(function(t, j){ if(t === 'rest'){ restX.push(i2 + 0.5); return; } i2++; pts.push([i2, Math.round(crShown[j]), t]); });
       restX.forEach(function(rx){ var x = recX(rx, n) + (R.x1 - R.x0) / n / 2; out.push('<rect class="cl2-restband" x="' + r1(x - 6) + '" y="' + r1(R.y0) + '" width="12" height="' + r1(R.y1 - R.y0) + '" rx="4"/><path class="cl2-moon2" d="M' + r1(x) + ' ' + r1(R.y0 + 4) + ' a6 6 0 1 0 5 9 a5 5 0 1 1 -5 -9z"/>'); });
       var sg = segs(full);
-      sg.forEach(function(s){ var x0 = recX(s.a, n) - 6, x1 = recX(s.b, n) + 6, nm = { acq: 'Acquisition', ext: 'Extinction', rec: g.ph ? 'Recovery' : 'Spontaneous recovery' }[s.ph], fw = tw(nm, 12, 800);
+      sg.filter(function(s){ return s.ph !== 'pre'; }).forEach(function(s){ var x0 = recX(s.a, n) - 6, x1 = recX(s.b, n) + 6, nm = { acq: 'Acquisition', ext: 'Extinction', rec: g.ph ? 'Recovery' : 'Spontaneous recovery' }[s.ph], fw = tw(nm, 12, 800);
         out.push('<line class="cl2-seg is-' + s.ph + '" x1="' + r1(x0) + '" y1="' + r1(R.y0 - 4) + '" x2="' + r1(x1) + '" y2="' + r1(R.y0 - 4) + '"/>');
         if(fw + 6 < x1 - x0 + 12) out.push(tx((x0 + x1) / 2, R.y0 + 10, nm, 'cl2-segt is-' + s.ph, 'middle')); });
       if(pts.length > 1) out.push('<path class="cl2-recl" d="' + pts.map(function(p, j){ var brk = j && restX.some(function(rx){ return rx > pts[j - 1][0] && rx < p[0]; }); return (j && !brk ? 'L' : 'M') + r1(recX(p[0], n)) + ' ' + r1(recY(p[1])); }).join('') + '"/>');
       pts.forEach(function(p){ out.push('<circle class="cl2-recp' + (p[2] === 'pair' ? ' is-pair' : '') + '" cx="' + r1(recX(p[0], n)) + '" cy="' + r1(recY(p[1])) + '" r="' + (g.ph ? 4.5 : 5.5) + '"/>'); if(p[2] === 'pair') out.push('<rect class="cl2-foodtick" x="' + r1(recX(p[0], n) - 3) + '" y="' + r1(R.y1 + 4) + '" width="6" height="6" rx="1.5"/>'); });
-      if(pts.length) out.push(tx(R.x1, R.y1 + (g.ph ? 28 : 46), 'Squares: food given', 'cl2-tick', 'end'));
-      else out.push(tx((R.x0 + R.x1) / 2, (R.y0 + R.y1) / 2 + 5, 'Each trial adds a point here.', 'cl2-note', 'middle'));
+      if(pts.some(function(p){ return p[2] === 'pair'; })) out.push(tx(R.x1, R.y1 + (g.ph ? 28 : 46), 'Squares: food given', 'cl2-tick', 'end'));
+      else if(!pts.length) out.push(tx((R.x0 + R.x1) / 2, (R.y0 + R.y1) / 2 + 5, 'Each trial adds a point here.', 'cl2-note', 'middle'));
       if(n > 0 && !g.ph) for(var q = 5; q <= n; q += 5) out.push(tx(recX(q, n), R.y1 + 24, String(q), 'cl2-tick', 'middle'));
       gDyn.innerHTML = out.join('');
       sceneBox.setAttribute('aria-label', 'A dog in a harness, a speaker, a food dish and a tube that counts drops of saliva. ' + pts.length + ' trials so far' + (pts.length ? '; the last brought ' + pts[pts.length - 1][1] + ' drops.' : '.'));
@@ -352,14 +342,16 @@
       var d = Math.round(cr[cr.length - 1]);
       if(last === 'rest') return cause.set([{ t: 'A day of rest', role: 'ink' }, { t: 'now try the tone alone', role: 'cs' }]);
       var sg = segs(list), ph = sg[sg.length - 1].ph;
-      if(ph === 'acq') return cause.set([{ t: 'Trial ' + n + ': tone + food', role: 'ucs' }, { t: 'tone now brings ' + d + ' drops', role: 'cs' }], 'Acquisition:');
-      if(ph === 'rec') return cause.set([{ t: 'Rest, then tone alone', role: 'ink' }, { t: d + ' drops: back, but weaker', role: 'cs' }], 'Spontaneous recovery:');
-      cause.set([{ t: 'Trial ' + n + ': tone alone', role: 'ns' }, { t: 'down to ' + d + ' drops', role: 'cs' }], 'Extinction:');
+      if(ph === 'pre') return cause.set([{ t: 'Trial ' + n + ': a neutral tone', role: 'ns' }, { t: 'no drops yet', role: 'ns' }, { t: 'pair it with food first', role: 'ink' }], 'Tone alone:');
+      if(ph === 'acq') return cause.set([{ t: 'Trial ' + n + ': tone + food', role: 'ucs' }, { t: 'the tone brought ' + dropsWord(d), role: 'cs' }], 'Acquisition:');
+      if(ph === 'rec') return cause.set([{ t: 'Rest, then tone alone', role: 'ink' }, { t: dropsWord(d) + ': back, but weaker', role: 'cs' }], 'Spontaneous recovery:');
+      cause.set([{ t: 'Trial ' + n + ': tone alone', role: 'ns' }, { t: 'down to ' + dropsWord(d), role: 'cs' }], 'Extinction:');
     }
     function takeCC(){
       var sg = segs(C.trials), ph = sg.length ? sg[sg.length - 1].ph : null;
       if(ph === 'rec') return 'After rest the response comes back, weaker: spontaneous recovery.';
       if(ph === 'ext') return 'Without food the tone loses its pull: extinction.';
+      if(ph === 'pre') return 'A tone never paired with food is neutral: it brings no saliva.';
       return 'Paired with food, the tone alone now brings saliva: it is a CS.';
     }
     function trial(kind, quick){
@@ -381,7 +373,7 @@
       })(t0);
     }
     function finishTrial(){ cancelAnimationFrame(C.raf); C.anim = null; paintCC(); }
-    function sayTrial(){ var list = C.trials, cr = crs(list), last = list[list.length - 1]; say(last === 'rest' ? 'A day of rest.' : (last === 'pair' ? 'Tone and food. ' : 'Tone alone. ') + 'The tone brought ' + Math.round(cr[cr.length - 1]) + ' drops. ' + cause.text()); }
+    function sayTrial(){ var list = C.trials, cr = crs(list), last = list[list.length - 1]; say(last === 'rest' ? 'A day of rest.' : (last === 'pair' ? 'Tone and food. ' : 'Tone alone. ') + 'The tone brought ' + dropsWord(Math.round(cr[cr.length - 1])) + '. ' + cause.text()); }
     function autoTo(v){
       C.autoAt = v;
       var want = Math.floor(v + 1e-9);
@@ -627,7 +619,7 @@
 
     /* ================================================================ "?" */
     var ref = document.createElement('div'); ref.className = 'ls-sec cl2-ref';
-    var cl8 = Math.round(CL.classical(rep('pair', 8)).cr[7]);
+    var cl8 = Math.round(CL.classical(rep('pair', 8).concat(['tone'])).cr[8]);
     ref.innerHTML = '<p class="cl2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
       '<h3 class="ls-title-l">Classical conditioning</h3>' +
       '<p>Food in the mouth makes a dog salivate with no learning: the food is the <b>unconditioned stimulus (UCS)</b> and the salivating the <b>unconditioned response (UCR)</b>. A tone means nothing at first (a <b>neutral stimulus</b>). Sounded just before the food again and again, the tone becomes a <b>conditioned stimulus (CS)</b>: alone, it now brings salivation, the <b>conditioned response (CR)</b>. Learning it is <b>acquisition</b>; the tone alone again and again makes the CR fade (<b>extinction</b>); after a rest the CR comes back, weaker (<b>spontaneous recovery</b>), so extinction suppresses the learning instead of erasing it. Responding to a similar tone is <b>generalization</b>; responding only to the trained one is <b>discrimination</b>.</p>' +

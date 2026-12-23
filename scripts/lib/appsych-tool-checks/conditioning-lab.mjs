@@ -74,7 +74,7 @@ export function recheck(p, c, w, errs) {
     need(rightText(stepOf(p, 'name')) === name + '.', `the term key is not ${name}`);
     need(rightText(stepOf(p, 'addrem')).startsWith(g.add ? 'Added' : 'Removed'), 'the added-or-removed key is wrong');
     need(rightText(stepOf(p, 'updown')).startsWith(g.up ? 'Reinforced' : 'Punished'), 'the reinforced-or-punished key is wrong');
-    need(p.text.includes(g.up ? 'more frequent' : 'less frequent'), 'the story does not say which way the behavior went');
+    need(p.text.includes(g.up ? 'more frequent' : 'less frequent') || (g.up && /gives in more and more often/.test(p.text)), 'the story does not say which way the behavior went');
   } else errs.push(`${w}: unknown type ${p.type}`);
 }
 

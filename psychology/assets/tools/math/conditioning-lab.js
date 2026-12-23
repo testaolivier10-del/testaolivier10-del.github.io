@@ -57,17 +57,40 @@
      share of the peak, showed FEWER drops after a rest that followed only a
      few tone-alone trials). The recovered level is the ceiling for the next
      rest, so each later recovery is smaller; two rests in a row count once. */
+  /* The drops on a trial are measured as the tone starts, before any food, so they come from the association
+     BEFORE that trial's update: 0 on the first pairing, the end-of-acquisition level on the first tone-alone
+     trial, the recovered level on the first tone after a rest (review fix M2, 2026-12-23). pre[i] is that value;
+     v[i] is the association after trial i. On a rest, cr and pre give what the next tone would bring. */
   function classical(trials){
-    var V = 0, peak = 0, rested = false, v = [], cr = [];
+    var V = 0, peak = 0, rested = false, v = [], cr = [], pre = [];
     (trials || []).forEach(function(t){
+      var V0 = V;
       if(t === 'pair'){ V = V + RATE * (1 - V); if(V > peak) peak = V; rested = false; }
       else if(t === 'tone'){ V = V + RATE * (0 - V); rested = false; }
-      else if(t === 'rest'){ if(!rested && V < peak){ V = V + RECOVER * (peak - V); peak = V; } rested = true; }
-      v.push(V); cr.push(MAXCR * V);
+      else if(t === 'rest'){ if(!rested && V < peak){ V = V + RECOVER * (peak - V); peak = V; } rested = true; V0 = V; }
+      v.push(V); pre.push(V0); cr.push(MAXCR * V0);
     });
-    return { v: v, cr: cr };
+    return { v: v, cr: cr, pre: pre };
   }
-
+  var CS_AT = 0.25;
+  /* The phases of a run of trials, as Explore names them: pairings are acquisition; a tone alone after pairings is
+     extinction; the first tone after a rest that followed extinction is spontaneous recovery; a tone alone before
+     any pairing is 'pre' (a neutral tone, no phase; review M3). [{ ph, a, b }] with trials numbered without rests. */
+  function segments(list){
+    var out = [], cur = null, n = 0, lastKind = null, afterRest = false, hadExt = false, hadPair = false;
+    list.forEach(function(t){
+      if(t === 'rest'){ afterRest = true; cur = null; return; }
+      n++;
+      if(t === 'pair') hadPair = true;
+      var ph = t === 'pair' ? 'acq' : !hadPair ? 'pre' : (afterRest && hadExt) ? 'rec' : 'ext';
+      if(t === 'tone' && ph === 'ext') hadExt = true;
+      if(ph === 'rec' && cur && cur.ph === 'rec') ph = 'ext';
+      if(!cur || cur.ph !== ph){ cur = { ph: ph, a: n, b: n }; out.push(cur); } else cur.b = n;
+      afterRest = false; lastKind = t;
+    });
+    void lastKind;
+    return out;
+  }
   /* --------------------------------------------------- operant model */
   var SCHEDULES = [
     { k: 'fr', name: 'Fixed-ratio', short: 'FR 30', fixed: true, ratio: 30, how: 'a reward after every 30th press', shape: 'Steady runs of pressing with a short pause after each reward (stair steps)' },
@@ -163,7 +186,7 @@
     { b: 'practices piano every day', c: 'the music teacher adds a gold star to the chart', add: true, up: true, who: '{w}' },
     { b: 'checks email during a meeting', c: 'the manager adds an extra report to the week', add: true, up: false, who: 'An employee' },
     { b: 'cries in the grocery store', c: 'a parent hands over candy', add: true, up: true, who: 'A child' },
-    { b: 'hands over candy to a crying child', c: 'the crying stops', add: false, up: true, who: 'A parent' },
+    { b: 'hands over candy to a crying child', c: 'the crying stops', add: false, up: true, who: 'A parent', after: 'the parent gives in more and more often' },
     { b: 'presses the snooze button', c: 'the blaring alarm goes quiet', add: false, up: true, who: '{w}' },
     { b: 'breaks curfew again', c: 'the weekend sleepover is canceled', add: false, up: false, who: '{w}' },
     { b: 'chews on the couch', c: 'the owner sprays a bitter taste on it', add: true, up: false, who: 'A puppy' },
@@ -230,7 +253,7 @@
         gen: 'Later, ' + w + ' notices the same reaction to ' + sc.sim + ', which was never paired with ' + sc.ucs + '.',
         dis: 'Later, ' + sc.sim + ' brings no reaction at all, while ' + sc.cs + ' still does.',
         ext: 'Then, for weeks, ' + sc.cs + ' keeps coming without ' + sc.ucs + ', and the reaction to it grows weaker and weaker until it stops.',
-        rec: 'After weeks of ' + sc.cs + ' with no ' + sc.ucs + ', the reaction had stopped. After a long break, ' + sc.cs + ' brings back a weaker version of it.'
+        rec: 'After weeks of ' + sc.cs + ' without ' + sc.ucs + ', the reaction had stopped. After a long break, ' + sc.cs + ' brings back a weaker version of it.'
       }[proc];
       text += '<p>' + next + '</p>';
       steps.push(choice('after', 'Which process does the last part of the story show?', [[PROC[proc].name + '.', PROC[proc].why]].concat(['gen', 'dis', 'ext', 'rec'].filter(function(x){ return x !== proc; }).map(function(x){ return [PROC[x].name + '.', PROC[x].why.replace(/\.$/, '') + '; that is not what happens here.']; }))));
@@ -254,16 +277,20 @@
     for(var j = 0; j < nE; j++) trials.push('tone');
     trials.push('rest');
     for(var k = 0; k < nR; k++) trials.push('tone');
-    var cr = classical(trials).cr.map(function(v){ return Math.max(0, Math.round(v + (r() - 0.5) * 1.2)); });
+    // a little reading noise, none on a tone that has never been paired (it brings no drops at all)
+    var cr = classical(trials).cr.map(function(v){ return v === 0 ? 0 : Math.max(0, Math.round(v + (r() - 0.5) * 1.2)); });
     return { trials: trials, cr: cr, nA: nA, nE: nE, nR: nR };
   }
   function recordOk(rec){
     var v = rec.cr.filter(function(x, i){ return rec.trials[i] !== 'rest'; }), endA = v[rec.nA - 1], endE = v[rec.nA + rec.nE - 1], back = v[rec.nA + rec.nE];
-    return endA > v[0] && endE < endA / 2 && back > endE && back < endA;
+    // trial 1 comes before any pairing (0 drops); the first tone-alone trial is at least the last pairing's level
+    var firstE = v[rec.nA];
+    return v[0] === 0 && endA > v[0] && firstE >= endA && endE < firstE / 2 && back > endE && back < firstE;
   }
   function genPhases(r, c){
     var rec, stim = r.pick(STIMS);
-    for(var g = 0; g < 60; g++){ rec = record(r, c); if(recordOk(rec)) break; }
+    for(var g = 0; g < 200; g++){ rec = record(r, c); if(recordOk(rec)) break; }
+    if(!recordOk(rec)) rec.cr = classical(rec.trials).cr.map(function(v){ return Math.round(v); });
     var tr = rec.trials, cr = rec.cr;
     // Trials are numbered without the rest (the rest is a day off between sessions).
     var pts = [], num_ = 0, restAt = 0;
@@ -279,7 +306,7 @@
       ext: 'The ' + stim[0] + ' comes with no food, so the CR weakens trial by trial.',
       rec: 'After a rest, the extinguished CR comes back, weaker than before: the association was suppressed, not erased.'
     };
-    var text = '<p>' + c.lead.replace(/hears a tone/, stim[2]) + ' The graph shows the drops of saliva the dog produced when ' + stim[1] + ' on each trial. On trials 1 to ' + rec.nA + ' the ' + stim[0] + ' was followed by food; on trials ' + (rec.nA + 1) + ' to ' + (rec.nA + rec.nE) + ' it came alone. The dog then rested for a day, and the ' + stim[0] + ' came alone again on trials ' + (restAt + 1) + ' to ' + (restAt + rec.nR) + ' (invented data for practice).</p>';
+    var text = '<p>' + c.lead.replace(/hears a tone/, stim[2]) + ' The graph shows the drops of saliva the dog produced on each trial as ' + stim[1] + ', before any food. On trials 1 to ' + rec.nA + ' the ' + stim[0] + ' was followed by food; on trials ' + (rec.nA + 1) + ' to ' + (rec.nA + rec.nE) + ' it came alone. The dog then rested for a day, and the ' + stim[0] + ' came alone again on trials ' + (restAt + 1) + ' to ' + (restAt + rec.nR) + ' (invented data for practice).</p>';
     var phaseOpts = [[NAMES3[which] + '.', WHYS[which]]].concat(['acq', 'ext', 'rec'].filter(function(k){ return k !== which; }).map(function(k){
       return [NAMES3[k] + '.', k === 'rec' ? 'Spontaneous recovery is the return of the CR after a rest. On trial ' + ask[0] + ' ' + (which === 'acq' ? 'the ' + stim[0] + ' is still being paired with food.' : 'no rest has come yet.') :
         k === 'ext' ? (which === 'rec' ? 'Extinction is the fading during the ' + stim[0] + '-alone trials before the rest. Trial ' + ask[0] + ' is the first after the rest.' : 'On trial ' + ask[0] + ' the ' + stim[0] + ' is still followed by food, so the response is being learned, not extinguished.') :
@@ -339,6 +366,13 @@
     };
     var SHAPES = { fr: 'Stair steps: fast runs of responses with a short pause after each reward.', vr: 'The steepest line of all, steady and fast, with almost no pauses.', fi: 'Scallops: slow just after each reward, then faster as the time nears.', vi: 'A slow, steady line with no pauses and no bursts after a reward.' };
     var key = sc.ratio ? 'responses' : 'time';
+    // each wrong schedule's why names exactly what is wrong: the dimension, the fixed or variable requirement, or both
+    function schedSlip(s){
+      var dim = !!s.ratio === !!sc.ratio, fix = s.fixed === sc.fixed, req = sc.fixed ? 'the same every time' : 'changes unpredictably';
+      if(dim) return 'Right that it is a ' + (sc.ratio ? 'ratio' : 'interval') + ' schedule, but ' + s.name.toLowerCase() + ' means the requirement ' + (s.fixed ? 'is the same every time' : 'changes unpredictably') + '. Here it is ' + req + '.';
+      if(fix) return 'Right that the requirement is ' + (sc.fixed ? 'fixed' : 'variable') + ', but ' + s.name.toLowerCase() + ' rewards ' + (s.ratio ? 'a number of responses' : 'the first response after some time') + '. Here the reward depends on ' + (sc.ratio ? 'the number of responses' : 'the time that has passed') + '.';
+      return s.name + ' is wrong on both counts: here the reward depends on ' + (sc.ratio ? 'the number of responses' : 'the time that has passed') + ', and the requirement is ' + req + '.';
+    }
     // the extinction question: this schedule against another one where the answer is clear
     var cmp = sc.fixed ? r.pick([['cont', false], [sc.ratio ? 'vr' : 'vi', false]]) : r.pick([['cont', true], [sc.ratio ? 'fr' : 'fi', true]]);
     var otherName = cmp[0] === 'cont' ? 'continuous reinforcement (a reward after every single response)' : schedOf(cmp[0]).name.toLowerCase();
@@ -354,7 +388,7 @@
         ['Neither: the behavior stops the very moment the rewards stop coming.', 'Extinction takes time; how long depends on the schedule.']]);
     var steps = [
       choice('sched', 'Which reinforcement schedule is this?', [[sc.name + '.', 'The reward depends on ' + (sc.ratio ? 'the number of responses' : 'the time that has passed') + ', and that ' + (sc.fixed ? 'number is set' : 'number changes unpredictably') + '. ' + WRONG[k]]].concat(
-        SCHEDULES.filter(function(s){ return s.k !== k; }).map(function(s){ return [s.name + '.', (s.ratio ? 'Ratio' : 'Interval') + ' schedules depend on ' + (s.ratio ? 'how many responses' : 'how much time') + '; here the reward depends on ' + key + ', ' + (sc.fixed ? 'and the requirement is fixed.' : 'and the requirement keeps changing.')]; }))),
+        SCHEDULES.filter(function(s){ return s.k !== k; }).map(function(s){ return [s.name + '.', schedSlip(s)]; }))),
       choice('shape', 'Which cumulative record would this behavior make?', [[SHAPES[k], sc.shape + '.']].concat(SCHEDULES.filter(function(s){ return s.k !== k; }).map(function(s){ return [SHAPES[s.k], 'That is the ' + s.name.toLowerCase() + ' record.']; }))),
       resist
     ];
@@ -370,7 +404,7 @@
 
   function genOperant(r, c){
     var o = r.pick(c.items ? OPERANT.filter(function(x, i){ return c.items.indexOf(i) > -1; }) : OPERANT), name = OP_NAMES[o.add + ',' + o.up], w = r.pick(NAMES), who = fill(o.who, w);
-    var text = '<p>' + who + ' ' + o.b + ', and ' + o.c + '. Over the following weeks, the behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent.</p>';
+    var text = '<p>' + who + ' ' + o.b + ', and ' + o.c + '. Over the following weeks, ' + (o.after || 'the behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent') + '.</p>';
     var all = ['Positive reinforcement', 'Negative reinforcement', 'Positive punishment', 'Negative punishment'];
     var WHY = {
       'Positive reinforcement': 'Something pleasant is added, and the behavior increases.',
@@ -380,6 +414,7 @@
     };
     function slip(x){
       if(x === 'Negative reinforcement' && /punishment/.test(name)) return 'Negative reinforcement increases a behavior (something unpleasant is taken away). Here the behavior decreases, so this is punishment.';
+      if(x === 'Positive punishment' && name === 'Negative reinforcement') return 'Positive punishment adds something unpleasant, and the behavior goes down. Here something is taken away (' + o.c + '), and the behavior goes up.';
       if(/punishment/.test(x) && name === 'Negative reinforcement') return 'Negative does not mean bad: it means something is removed. Removing something unpleasant makes the behavior more frequent, so this is reinforcement, not punishment.';
       if(/Positive/.test(x) !== /Positive/.test(name)) return 'Positive means something is added; negative means something is removed. Here ' + o.c + ': something is ' + (o.add ? 'added' : 'removed') + '.';
       return 'Reinforcement increases a behavior; punishment decreases it. Here the behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent.';
@@ -406,7 +441,7 @@
 
   var GEN = { labels: genLabels, phases: genPhases, schedule: genSchedule, operant: genOperant };
   M.register('conditioningLab', {
-    RATE: RATE, MAXCR: MAXCR, RECOVER: RECOVER, classical: classical, SCHEDULES: SCHEDULES, schedOf: schedOf, session: session, cumulative: cumulative,
+    RATE: RATE, MAXCR: MAXCR, RECOVER: RECOVER, CS_AT: CS_AT, classical: classical, segments: segments, recordOk: recordOk, record: record, SCHEDULES: SCHEDULES, schedOf: schedOf, session: session, cumulative: cumulative,
     SCENARIOS: SCENARIOS, OPERANT: OPERANT, OP_NAMES: OP_NAMES, SCHED_STORIES: SCHED_STORIES, SCHED_T: SCHED_T, NAMES: NAMES, STIMS: STIMS, fill: fill,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){

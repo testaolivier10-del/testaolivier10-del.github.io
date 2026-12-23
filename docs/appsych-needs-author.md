@@ -247,7 +247,7 @@ From the tools v2 rebuilds (`docs/tools-v2-appsych-memory-lab-brief.md`, `-condi
 `-development-brief.md`), for the accuracy reviewer:
 
 - **Memory lab, forgetting card.** The fact card's ink opacity is the model's percent kept (20% floor), so the ink never
-  fully disappears. The model's numbers (no review 20%, days 1, 3 and 7 about 70% on day 30) are illustrative; "?" says so.
+  fully disappears. The model's numbers on day 30 (no review 20%, three reviews crammed on day 1 26%, days 1, 3 and 7 46%; each review adds a small lasting 2 points, review fix 2026-12-23) are illustrative; "?" says so.
 - **Memory lab, plans.** "Explaining it from memory to a friend on days 1, 4 and 10" and "Writing out what you remember
   on days 1, 6 and 20, then checking" are keyed as spaced retrieval practice, like flashcard self-testing. Fair?
 - **Memory lab, serial position lists of 12 and 15.** Primacy is still positions 1 to 3 and recency the last three.

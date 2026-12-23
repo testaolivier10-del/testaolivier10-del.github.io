@@ -43,6 +43,25 @@ test('conditioning lab: every kind has its pool', () => floors('conditioning-lab
 test('development: every kind has its pool', () => floors('development', [
   ['piaget', 600, 9], ['erikson', 500, 8], ['attachment', 900, 16], ['parenting', 750, 16], ['adolescence', 450, 8], ['adultcog', 650, 4], ['methods', 900, 600]
 ]));
+/* Review fix M5 (2026-12-23): the floors above count names and ages too, so for the category kinds this counts the
+   distinct stories (the template behind the text) that 1,200 seeds reach, per category: at least 4 scenes for each
+   Erikson stage, 8 study descriptions for each design, and the thin kinds widened (should fix 12). */
+function stories(slug, type, cat) {
+  const { M, model } = runtime(slug), d = data(slug), by = {};
+  for (const c of d.contexts.filter(c => (c.types || []).includes(type))) for (let s = 1; s <= 1200; s++) {
+    const g = model.generate(M.rng(s), c, type).given;
+    (by[g[cat]] = by[g[cat]] || new Set()).add(g.tpl);
+  }
+  return by;
+}
+test('development: category kinds count stories, not names', () => {
+  for (const [type, cat, per, total] of [['erikson', 'stage', 4, 40], ['methods', 'design', 8, 20], ['piaget', 'concept', 2, 24], ['adolescence', 'concept', 2, 18], ['adultcog', 'concept', 3, 14]]) {
+    const by = stories('development', type, cat), all = Object.values(by).reduce((n, x) => n + x.size, 0);
+    if (process.env.DEPTH_LOG) console.log(`development ${type}: ${all} stories; fewest per ${cat} ${Math.min(...Object.values(by).map(x => x.size))}`);
+    for (const [k, v] of Object.entries(by)) assert.ok(v.size >= per, `development ${type}: ${k} has ${v.size} stories (floor ${per})`);
+    assert.ok(all >= total, `development ${type}: ${all} stories (floor ${total})`);
+  }
+});
 /* The key is not given away by its length (authoring guide: the longest option at most 40% of the time, over every
    choice step with three or more options). */
 test('the right option is not usually the longest one', () => {

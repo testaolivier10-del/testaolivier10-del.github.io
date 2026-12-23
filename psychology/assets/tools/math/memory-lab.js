@@ -91,15 +91,17 @@
      forgetting (spaced) strengthens the memory far more than one right after
      the last (massed). The shape follows Ebbinghaus (1885) and the spacing
      effect; the numbers are illustrative, and the page says so. */
-  var S0 = 1.2, GAIN = 4, FLOOR = 20;
-  function rawR(dt, s){ return FLOOR + (100 - FLOOR) * Math.exp(-dt / s); }
+  /* Each review also adds a small lasting gain (BUMP points to the level the memory settles at), so even reviews
+     crammed together help a little, just far less than the same reviews spread out (review fix 2026-12-23). */
+  var S0 = 1.2, GAIN = 4, FLOOR = 20, BUMP = 2;
+  function rawR(dt, s, fl){ fl = fl == null ? FLOOR : fl; return fl + (100 - fl) * Math.exp(-dt / s); }
   function stateAt(reviews, t){
     var rs = (reviews || []).filter(function(d){ return d <= t; }).slice().sort(function(a, b){ return a - b; });
-    var last = 0, s = S0;
-    rs.forEach(function(d){ var R = rawR(d - last, s); s = s * (1 + GAIN * (1 - R / 100)); last = d; });
-    return { last: last, s: s };
+    var last = 0, s = S0, fl = FLOOR;
+    rs.forEach(function(d){ var R = rawR(d - last, s, fl); s = s * (1 + GAIN * (1 - R / 100)); fl += BUMP; last = d; });
+    return { last: last, s: s, fl: fl };
   }
-  function retention(reviews, t){ var st = stateAt(reviews, t); return rawR(t - st.last, st.s); }
+  function retention(reviews, t){ var st = stateAt(reviews, t); return rawR(t - st.last, st.s, st.fl); }
   function curve(reviews, days){
     var out = [];
     for(var i = 0; i <= days * 10; i++){ var t = i / 10; out.push([t, retention(reviews, t)]); }
@@ -303,12 +305,15 @@
      less); the plan question picks its right answer and three distractors from small pools, so the keyed plan
      changes from problem to problem. */
   var FIXES = ['Testing yourself on it on days 1, 3 and 7.', 'Quizzing yourself with flashcards on days 2, 5 and 12.', 'Explaining it from memory to a friend on days 1, 4 and 10.', 'Writing out what you remember on days 1, 6 and 20, then checking.'];
-  var NOFIX = [['Rereading the whole thing three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.'],
-    ['Studying it once, for twice as long, on the evening of day 0.', 'More time in one session is still massed practice.'],
-    ['Rereading it once on day 2, then never looking at it again.', 'One review helps a little, but several spaced reviews help far more, and testing yourself beats rereading.'],
-    ['Highlighting the key lines in three different colors on day 0.', 'Highlighting is not retrieval, and it all happens before any forgetting.'],
-    ['Copying all of the notes out neatly, twice, on day 0.', 'Copying is a passive review, massed on one day.'],
-    ['Listening to a recording of the notes once, on day 29.', 'One review the day before the test helps for a day, but most of the material was already gone by then.']];
+  /* Each plan with the review days the Explore model would give it, so a test can check that every keyed plan beats
+     every distractor in the tool's own model on day 30 (review M1: a review on day 29 did not, so it is gone). */
+  var FIX_DAYS = [[1, 3, 7], [2, 5, 12], [1, 4, 10], [1, 6, 20]];
+  var NOFIX = [['Rereading the whole thing three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.', [0, 0, 0]],
+    ['Studying it once, for twice as long, on the evening of day 0.', 'More time in one session is still massed practice.', [0]],
+    ['Rereading it once on day 2, then never looking at it again.', 'One review helps for a few days, but by day 30 little of that gain is left; several spaced reviews help far more, and testing yourself beats rereading.', [2]],
+    ['Highlighting the key lines in three different colors on day 0.', 'Highlighting is not retrieval, and it all happens before any forgetting.', [0]],
+    ['Copying all of the notes out neatly, twice, on day 0.', 'Copying is a passive review, massed on one day.', [0, 0]],
+    ['Reading the notes aloud twice in a row on day 0, then putting them away.', 'Both readings come before any forgetting, so this is massed practice, and reading aloud is not retrieval.', [0, 0]]];
   function genForgetting(r, c){
     // Percent retained, a power-law decay (the shape of Ebbinghaus's
     // curve) with a little noise: whole numbers, always falling.
@@ -326,7 +331,7 @@
       num('drop1', 'How many percentage points were lost between day 0 and day 1?', d1, 0, { hint: 'Day 0 percent minus day 1 percent.', mistakes: [{ value: pts[1][1], why: 'That is the percent still remembered on day 1. The question asks how much was lost.' }] }),
       num('drop2', 'How many percentage points were lost between day ' + dA + ' and day ' + dB + '?', d2, 0, { hint: 'Day ' + dA + ' percent minus day ' + dB + ' percent.', mistakes: [{ value: pts[late[1]][1], why: 'That is the percent still remembered on day ' + dB + '. Subtract it from day ' + dA + '.' }] }),
       choice('shape', 'What do the two drops show about forgetting?', [
-        ['Most forgetting happens soon after learning, then it levels off.', 'One day cost ' + n0(d1) + ' points, ' + span + ' days later on only ' + n0(d2) + ': the shape Ebbinghaus first measured.'],
+        ['Most forgetting happens soon after learning, then it levels off.', 'One day cost ' + n0(d1) + ' points; the ' + span + ' days from day ' + dA + ' to day ' + dB + ' cost only ' + n0(d2) + ': the shape Ebbinghaus first measured.'],
         ['Forgetting happens at a steady rate, the same loss every single day.', 'A steady rate would make the loss grow with the time passed. Compare ' + n0(d1) + ' points in one day with ' + n0(d2) + ' in ' + span + '.'],
         ['Most forgetting happens weeks later, long after the first few days.', 'The biggest loss is in the first day.'],
         ['Everything is lost after a week, and nothing at all is left after that.', 'Some material is still remembered on day 30 (' + pts[5][1] + '%).']
@@ -345,7 +350,7 @@
   var GEN = { serial: genSerial, spacing: genSpacing, interference: genInterference, forgetting: genForgetting };
   M.register('memoryLab', {
     WORDS: WORDS, list: list, recallP: recallP, simulate: simulate, score: score, norm: norm, shapeOk: shapeOk,
-    retention: retention, curve: curve, FLOOR: FLOOR, FIXES: FIXES, FILLERS: FILLERS, PRESETS: PRESETS, SCENES: SCENES, DAYS: DAYS, S0: S0, GAIN: GAIN,
+    retention: retention, curve: curve, FLOOR: FLOOR, FIXES: FIXES, FIX_DAYS: FIX_DAYS, NOFIX: NOFIX, BUMP: BUMP, FILLERS: FILLERS, PRESETS: PRESETS, SCENES: SCENES, DAYS: DAYS, S0: S0, GAIN: GAIN,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);

@@ -440,7 +440,7 @@
   var PURPOSE = { think: 'See how a person reasons at each age.', stages: 'See the social question each age brings.', attach: 'See how a toddler greets a returning parent.', parent: 'See how warmth and rules make a style.' };
   var PHASES = ['with', 'away', 'back'];
   // Piaget's stages as textbooks print the ages (the model's bands end where the next begins)
-  var RANGE = { sensorimotor: '0 to 2', preoperational: '2 to 7', concrete: '7 to 11', formal: '12 and up' };
+  var RANGE = {}; D.PIAGET.forEach(function(p){ RANGE[p.id] = p.range; });
   var WITH = { secure: ['smile', 'play', 1, 0, 1], avoidant: ['neutral', 'play', 1, 0, 1], anxious: ['worried', 'stand', 0, 1, 0], disorganized: ['worried', 'freeze', 0, 1, 0] };
   var WITH_NOTE = { secure: 'Plays, checking back with the parent', avoidant: 'Plays alone, seldom checks on the parent', anxious: 'Stays close, explores little', disorganized: 'Confused: comes near, then pulls away' };
 
@@ -886,7 +886,8 @@
   function designFig(g, W, H, phone, st){
     var out = [], cols = 3, cw = (W - 24) / cols, base = H - 40, shown = !!st.method;
     out.push('<rect x="4" y="4" width="' + (W - 8) + '" height="' + (H - 8) + '" rx="14" class="dv-room"/>');
-    var ages = [20, 40, 60];
+    var ages = g.ages || [20, 40, 60];
+    function ageLab(a){ return a < 2 ? Math.round(a * 12) + ' months' : 'age ' + a; }
     for(var i = 0; i < cols; i++){
       var cx = 12 + cw * (i + 0.5);
       out.push('<text class="dv-ptitle" x="' + cx + '" y="28" text-anchor="middle">' + (g.design === 'cross' ? 'Group ' + (i + 1) : 'Testing ' + (i + 1)) + '</text>');
@@ -894,8 +895,8 @@
         var a = ages[i], hgt = Math.min(H * 0.55, 130), x = cx + (g.design === 'cross' ? (k - 1) * hgt * 0.42 : 0);
         out.push(person({ x: x, y: base, h: hgt * (g.design === 'cross' ? 0.82 : 1), age: a, skin: SKIN[(i + k) % 4], hair: ['#3B2A20', '#1E1A16', '#6B4A2E'][(i + k) % 3], hairStyle: k === 1 ? 'long' : a >= 60 ? 'bald' : 'short', gray: a >= 55, glasses: a >= 45, shirt: g.design === 'cross' ? ['var(--dv-shirt)', 'var(--dv-shirt2)', 'var(--dv-kid)'][(i + k) % 3] : 'var(--dv-shirt)', face: 'smile' }));
       }
-      if(shown) out.push('<text class="dv-tick" x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle">age ' + ages[i] + (g.design === 'cross' ? ' (different people)' : ' (same person)') + '</text>');
-      else out.push('<text class="dv-tick" x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle">age ' + ages[i] + '</text>');
+      if(shown) out.push('<text class="dv-tick" x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle">' + ageLab(ages[i]) + (g.design === 'cross' ? ' (different people)' : ' (same person)') + '</text>');
+      else out.push('<text class="dv-tick" x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle">' + ageLab(ages[i]) + '</text>');
     }
     if(g.design === 'long' && shown) out.push('<path class="dv-arrow" d="M' + (12 + cw * 0.75) + ' ' + (base - 30) + ' H' + (12 + cw * 2.25) + '"/>');
     return out.join('');

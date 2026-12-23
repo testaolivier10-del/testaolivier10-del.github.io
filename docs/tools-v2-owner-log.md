@@ -1344,3 +1344,13 @@ in each tool's brief.
 | 2026-12-22 | Psych Development | Four tabs; the aging mind joins Thinking past 20 as two bars; relationships and body-and-roles lanes leave Explore (tabs, "?", drills) | Lean build | brief |
 | 2026-12-22 | Psych Development | Strange situation as one room played by the door, four pattern chips; Piaget's ranges as textbooks print them; object permanence from 9 months | Lean build | brief |
 | 2026-12-22 | Psych Development | Drill depth: phrasing variants per attachment pattern, 15 parenting homes (was 7), claim banks (4 right, 5 wrong) | Lean build | brief |
+
+| 2026-12-23 | Psych Memory lab | Review fix M1: day 29 distractor dropped (the model made it the best plan); every plan carries its model days and a test keeps keyed plans above distractors | Review fix | brief |
+| 2026-12-23 | Psych Memory lab | Each review adds a lasting 2 points, so cramming gives 26% on day 30 against 20% for none and 46% for days 1, 3 and 7 (was exactly 20%) | Review fix | brief |
+| 2026-12-23 | Psych Memory lab | After recall the student's dots stay on the student's own condition's curve | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Review fix M2: drops on trial n from the association before trial n; tube, record and CS label share it; "No tone yet" with no tone | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Review fix M3: a never-paired tone alone is not extinction (no phase named, "no drops yet"); food legend only with food | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Schedule whys name the exact error (dimension, fixed or variable, or both); candy story says the parent gives in more often | Review fix | brief |
+| 2026-12-23 | Psych Development | Review fix M4: no twin-concept distractor (egocentrism and theory of mind) on the stories where both are defensible | Review fix | brief |
+| 2026-12-23 | Psych Development | Review fix M5: five Erikson scenes a stage with both resolutions; ten study descriptions a design; depth test counts stories | Review fix | brief |
+| 2026-12-23 | Psych Development | Study data as "a sample of scores", drawn by group with the usual direction; the design figure shows each study's ages | Review fix | brief |

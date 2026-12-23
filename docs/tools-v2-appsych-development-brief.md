@@ -49,13 +49,13 @@ pill, the road with 11 ticks and the knob with its tag.
 ## Pool sizes (`scripts/test/appsych-tool-depth.test.mjs`, 1,200 seeds a context)
 | Kind | Distinct problems | Floor | Distinct answer sets | Floor |
 | --- | --- | --- | --- | --- |
-| Piaget's stages | 813 | 600 | 9 | 9 |
-| Erikson's stages | 714 | 500 | 8 | 8 |
+| Piaget's stages | 942 | 600 | 9 | 9 |
+| Erikson's stages | 1,061 | 500 | 8 | 8 |
 | Attachment | 1,169 | 900 | 16 | 16 |
 | Parenting styles | 822 | 750 | 16 | 16 |
-| Adolescence to adulthood | 610 | 450 | 8 | 8 |
-| The aging mind | 885 | 650 | 4 | 4 |
-| Studying age | 1,200 | 900 | 822 | 600 |
+| Adolescence to adulthood | 825 | 450 | 10 | 8 |
+| The aging mind | 1,069 | 650 | 4 | 4 |
+| Studying age | 1,200 | 900 | 914 | 600 |
 Was (by story text) 660, 593, 603, 513, 547, 786 and 1,000, with one keyed claim for attachment and for parenting.
 Now: three phrasings for each pattern's play, leaving and reunion; 15 parenting homes (was 7); the claim step draws one
 of four accurate claims and three of five wrong ones (each names its error). Classification answers are the course's
@@ -93,3 +93,25 @@ longest option 25% of the time.
   `check-weight --check` all within; `check-site` OK; `check-legibility` on the three pages clean; `check-tool-use` with
   a local copy of its list: the three tools report one of each event, nothing under automation.
 - Not done: no real student test; the independent review and accuracy check are next.
+
+## Review fixes (2026-12-23)
+
+From `docs/tools-v2-reviews/psych1-review-2026-12-23.md` (verdict BLOCK).
+- M4: an egocentrism story never offers Theory of mind and a false-belief failure never offers Egocentrism (each such
+  template carries its own distractors: conservation, object permanence, scaffolding or pretend play). The cookie and
+  crayon box stories (passes at 4.5 to 6) keep Egocentrism. The validator and `development M4` check every seed.
+- M5: Erikson has five scenes a stage (40, both resolutions among them: mistrust, shame, guilt, inferiority, role
+  confusion, isolation, stagnation, despair) and Studying age ten study descriptions a design (20: vocabulary, reaction
+  time, memory span, grip strength, new puzzles, sleep, false belief, picture naming, reading speed, friends, first
+  words, peer worry, conservation, couples, volunteering, word recall). The depth test now also counts stories (the
+  template behind the text) per category: Erikson at least 4 a stage, 40 in all; Studying age 8 a design, 20 in all;
+  Piaget 25, adolescence 18, the aging mind 14 (should fix 12). `development M5` checks the counts and that 1,200 seeds
+  reach every template.
+- Should fix 11: "A sample of scores for ..."; each group draws around its own usual mean (reaction time falls through
+  childhood and rises in later adulthood, vocabulary grows), and the design figure draws each study's own three ages
+  (18 months, 2 and 3 for first words, for example), so the picture agrees with the text.
+- Should fix 6: one set of Piaget ranges (`PIAGET[i].range`: 0 to 2, 2 to 7, 7 to 11, 12 and up) for Explore's pill and
+  the drill's whys ("about ages 12 and up"); "is 10 years old".
+- Should fix 7: "busies herself with a puzzle"; "turns away and stays with the toys".
+- Should fix 8: "Not this one. No." is now "Not this one." (a leading "No." or "Yes." is dropped).
+- Sweep at 390 and 1440, light and dark: 176 states, 0 failures.

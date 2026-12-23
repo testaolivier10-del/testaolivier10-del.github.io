@@ -293,7 +293,7 @@
         for(var j = 0; j < N; j++){ if(j > n + 1e-9) break; d += (j ? 'L' : 'M') + r1(pts[j][0]) + ' ' + r1(pts[j][1]); }
         var jf = Math.floor(n), fr = n - jf; if(fr > 0 && jf + 1 < N) d += 'L' + r1(pts[jf][0] + (pts[jf + 1][0] - pts[jf][0]) * fr) + ' ' + r1(pts[jf][1] + (pts[jf + 1][1] - pts[jf][1]) * fr);
         out.push('<path class="ml2-curve is-' + cd + (bold ? ' is-bold' : '') + '" d="' + d + '"/>');
-        if(bold && f >= 1) pts.forEach(function(q, i){ out.push('<circle class="ml2-dot' + (L.hits[i] ? ' is-hit' : '') + '" cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + (L.hits[i] ? 6 : 4.5) + '"/>'); });
+        if(cd === L.cond && f >= 1) pts.forEach(function(q, i){ out.push('<circle class="ml2-dot' + (L.hits[i] ? ' is-hit' : '') + '" cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="' + (L.hits[i] ? 6 : 4.5) + '"/>'); });
       });
       if(f >= 1){
         // the curve names, at the right end, clear of each other

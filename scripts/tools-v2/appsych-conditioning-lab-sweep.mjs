@@ -21,10 +21,13 @@ const agreeSrc = `window.__agree = function(){
       const G = X.G(), R = G.rec, y = +pts[pts.length - 1].getAttribute('cy'), want = R.y1 - (R.y1 - R.y0) * last / 12;
       if (Math.abs(y - want) > 0.6) out.push('last point at ' + y + ' for ' + last + ' drops');
       const tube = [...document.querySelectorAll('.cl2-pill text')].map(t => t.textContent).filter(t => /drops?$/.test(t))[0];
+      if (!s.trials.includes('pair') && /Extinction/.test(cz)) out.push('a never-paired tone called extinction');
+      const legend = [...document.querySelectorAll('.cl2 text')].some(t => t.textContent === 'Squares: food given');
+      if (legend !== s.trials.includes('pair')) out.push('food legend ' + (legend ? 'shown with no food given' : 'missing'));
       if (tube !== (last ? 'CR: ' : '') + (last === 1 ? '1 drop' : last + ' drops')) out.push('tube pill ' + tube + ' for ' + last);
-      if (!take && !/rest/i.test(cz) && !cz.includes(last + ' drops')) out.push('cause line ' + cz);
+      if (!take && !/rest/i.test(cz) && !cz.includes(last === 1 ? '1 drop' : last + ' drops') && !(last === 0 && /no drops yet/.test(cz))) out.push('cause line ' + cz);
     }
-    const V = X.CL.classical(s.trials).v, v = V[V.length - 1] || 0, role = [...document.querySelectorAll('.cl2-pill text')].map(t => t.textContent).filter(t => /^Tone:/.test(t))[0];
+    const P = X.CL.classical(s.trials).pre, v = P[P.length - 1] || 0, role = [...document.querySelectorAll('.cl2-pill text')].map(t => t.textContent).filter(t => /^Tone:/.test(t))[0];
     if (role !== (v >= 0.25 ? 'Tone: CS' : 'Tone: neutral')) out.push('tone role ' + role + ' at V ' + v.toFixed(2));
   } else if (s.tab === 'op') {
     const bold = document.querySelector('.cl2-rec:not(.is-old)'); if (!bold || !bold.classList.contains('is-' + s.k)) out.push('bold record is not ' + s.k);
@@ -46,7 +49,7 @@ const agreeSrc = `window.__agree = function(){
 const T = (o, label, extra) => Object.assign({ label, go: `window.__cl2.set(${JSON.stringify(o)});` }, extra || {});
 const P = n => Array(n).fill('pair'), A = n => Array(n).fill('tone');
 const states = [
-  T({ tab: 'cc', trials: [] }, 'c-empty'), T({ trials: P(1) }, 'c-1'), T({ trials: P(3) }, 'c-3'), T({ trials: P(8) }, 'c-8'),
+  T({ tab: 'cc', trials: [] }, 'c-empty'), T({ trials: ['tone'] }, 'c-tone-first'), T({ trials: P(1) }, 'c-1'), T({ trials: P(3) }, 'c-3'), T({ trials: P(8) }, 'c-8'),
   T({ trials: P(8).concat(A(4)) }, 'c-ext4'), T({ trials: P(8).concat(A(8)) }, 'c-ext8'), T({ trials: P(8).concat(A(8), ['rest']) }, 'c-rest'),
   T({ trials: P(8).concat(A(8), ['rest'], A(3)) }, 'c-recov'), T({ trials: P(20).concat(A(20)) }, 'c-full'),
   T({ trials: P(6).concat(['rest', 'rest'], A(2)) }, 'c-rest-twice'),
