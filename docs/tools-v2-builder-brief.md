@@ -183,3 +183,5 @@ Open or fetch the best existing tools for this job and say what they do better, 
 `/home/claude/review-<tool>/REVIEW.md`: PASS or BLOCK, must fix, should fix, things to remove (never suggest
 adding panels, text or controls). Each item: what you saw, the shot, the rule, the smallest fix. Stop your
 servers. Report the verdict and the must fix list.
+
+Shared machine (2026-12-23): never pkill browsers or node globally; other agents run checks at the same time. Stop only processes you started, by their own id.
