@@ -633,13 +633,13 @@
   }
   var PROJS = {
     mercator: { name: 'Mercator', short: 'Mercator', f: function(lon, lat){ var p = Math.max(-84, Math.min(84, lat)) * D2R; return [lon * D2R, Math.log(Math.tan(Math.PI / 4 + p / 2))]; },
-      keeps: 'Shape and compass direction, not area', area: 'Grows toward the poles', shape: 'True (small areas)', distance: 'Wrong away from the equator', direction: 'True compass lines' },
+      keeps: 'Shape and compass direction, not area', area: 'Grows toward poles', shape: 'True', distance: 'Wrong', direction: 'True' },
     robinson: { name: 'Robinson', short: 'Robinson', f: robinson,
       keeps: 'Nothing exactly: each is a little off', area: 'A little off', shape: 'A little off', distance: 'A little off', direction: 'A little off' },
     peters: { name: 'Gall-Peters', short: 'Gall-Peters', f: function(lon, lat){ return [lon * D2R / Math.SQRT2, Math.SQRT2 * Math.sin(lat * D2R)]; },
       keeps: 'True area, but shapes are stretched', area: 'True', shape: 'Stretched', distance: 'Wrong', direction: 'Wrong' },
     azimuthal: { name: 'Polar azimuthal', short: 'Polar', f: function(lon, lat){ var r = (90 - lat) * D2R, l = lon * D2R; return [r * Math.sin(l), -r * Math.cos(l)]; },
-      keeps: 'Distance and direction from the center', area: 'Grows away from the pole', shape: 'Stretched far from the pole', distance: 'True from the pole only', direction: 'True from the pole only' }
+      keeps: 'Distance and direction from the center', area: 'Grows to the rim', shape: 'Stretched at rim', distance: 'True from pole', direction: 'True from pole' }
   };
   var PROJ_ORDER = ['mercator', 'robinson', 'peters', 'azimuthal'];
   function project(pid, lon, lat){ return PROJS[pid].f(lon, lat); }
