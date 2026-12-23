@@ -580,3 +580,22 @@ Site audit follow-up (2026-10-02, workstream W6):
     For your exam note in `nervous-system-organization` that OpenStax and Tortora give both a sensory part.
     The connective-tissue prereq on blood plasma keeps its `plasma-membrane` review link (that topic defines plasma
     as the ECF that travels in blood vessels; a later topic cannot be a review link); its why now says so.
+107. (2026-12-23) **Calculators on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-calculators-brief.md).
+    Explore is eight drawn formulas, one per tab, every number on the part it measures: cardiac output (a ventricle
+    ejecting its stroke volume, one minute in 1 L bottles with a stripe per beat), oxygen use by the Fick principle
+    (blood in 100 mL lots giving up oxygen in a muscle), mean arterial pressure (a monitor wave drawn with exactly the one
+    third average), minute and alveolar ventilation (each breath split into dead space and fresh air), renal clearance
+    (the creatinine in a minute of urine and the plasma it came from), BMI and blood volume (70 mL/kg), plasma
+    osmolality (every particle drawn) and dose by weight (a made-up order and vial that name no drug). Test yourself:
+    eight generated kinds drawn on the same pictures with the unknown as "?" (new items calculators:x-<kind>:drill) and
+    the whole decision 47/86/95 tool as "All 89 calculators", its Calculate and Practice unchanged (items
+    calculators:<id>:practice). Section 8.6 still describes the calculators; the acid-base interpreter, flow and
+    filtration stay in All 89 calculators. Open points in docs/anp-needs-author.md (cx-*).
+108. (2026-12-23) **Word root builder on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-word-roots-brief.md).
+    Explore: On the body (27 places drawn on a person in anatomical position, `body` in data/tools/word-roots.json with
+    curated term lists, checked by the validator) and Any word (families of real terms sharing a part). Parts snap onto a
+    word strip from a tray that lights only parts leading to a bank term, so every finished word is a real course term;
+    each part's meaning shows under it, then the literal and real meaning, and the organ acts out the ending. Test
+    yourself: five generated kinds (a prefix's, a root's or an ending's meaning in a real term, a term's meaning, the
+    body place its root names; new items word-roots:<term>:part, :meaning, :body) and the section 8.7 tool unchanged
+    (Decode, Build, Part bank; items word-roots:<term>:decode and :build). Open points in docs/anp-needs-author.md (wr-*).

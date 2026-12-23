@@ -138,7 +138,7 @@
           '<span class="wr2-tile is-' + p.type + '">' + esc(label(id)) + '</span><span class="wr2-pm">' + esc(p.meaning) + '</span></button>';
       }).join('') : '<span class="wr2-empty">' + esc(typeof o.emptyText === 'function' ? o.emptyText() : (o.emptyText || 'Tap a part to start a word')) + '</span>');
       if(t){
-        // the word as the bank spells it, each part in its colour, linking vowels plain
+        // the word as the bank spells it, each part in its color, linking vowels plain
         spell.innerHTML = '<b class="wr2-term">' + t.segs.map(function(s){ var ty = s[1] ? B.type(s[1]) : ''; return ty ? '<span class="is-' + ty + '">' + esc(s[0]) + '</span>' : '<span class="wr2-link">' + esc(s[0]) + '</span>'; }).join('') + '</b>';
         mean.innerHTML = '<span class="wr2-lit">Literally: ' + esc(t.literal) + '.</span> <span class="wr2-real">Means: ' + esc(t.meaning) + '.</span>';
       } else {
@@ -305,7 +305,7 @@
       emptyText: function(){ return cur === 'any' ? 'Tap a part in the tray to start a word' : 'Tap a body part to start a word'; },
       onChange: function(t, placed, ord){ paintCause(t, ord); paintBody(t); },
       onPlace: function(){ hideCue(true); if(tour && tour.active()) tour.did('part'); },
-      onRefuse: function(id){ say(B.form(id) + ' makes no real word with the parts on the strip. Try a part that is not greyed.'); }
+      onRefuse: function(id){ say(B.form(id) + ' makes no real word with the parts on the strip. Try a part that is not grayed.'); }
     });
     view.side.insertBefore(deal, view.side.firstChild);
     deal.hidden = true;
@@ -313,7 +313,7 @@
     function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); }
     function paintCause(t, ord){
       if(!ord.length){ cause.classList.remove('is-take'); cause.innerHTML = '<span class="tk2-cz is-ink">' + esc(cur === 'body' ? 'Tap a place on the body' : 'Tap a part in the tray') + '</span>'; return; }
-      // the parts in their colours (their meanings are under them on the strip), then the word they make
+      // the parts in their colors (their meanings are under them on the strip), then the word they make
       var h = ord.map(function(id, i){ var p = B.parts[id]; return (i ? '<span class="tk2-cz-a" aria-hidden="true">+</span>' : '') + '<span class="tk2-cz is-' + p.type + '">' + esc(B.form(id)) + '</span>'; }).join('');
       if(t) h += '<span class="tk2-cz-a" aria-hidden="true">\u2192</span><span class="tk2-cz is-term">' + esc(t.term) + '</span>';
       cause.classList.remove('is-take'); cause.innerHTML = h;

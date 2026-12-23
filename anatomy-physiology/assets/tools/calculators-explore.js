@@ -62,7 +62,7 @@
     return pts;
   }
 
-  /* A label on the picture: a white pill with coloured text (the idea's colour). Pills are sized from the text
+  /* A label on the picture: a white pill with colored text (the idea's color). Pills are sized from the text
      (estimated per character; the sweep measures the real boxes). */
   function labSvg(id, cls){ return '<g class="cx-lab ' + (cls || '') + '" data-r="' + id + '"><rect rx="7"/><text/></g>'; }
   function lab(E, g, text, x, y, anchor, opt){
@@ -150,14 +150,14 @@
   /* ------------------------------------------------------------------ 1. Heart: cardiac output */
   (function(){
     var ESV = 50;   // mL left in the ventricle after each beat (drawn; stroke volume is what leaves)
-    var LVC = [350, 268], LVROT = -24;   // the left ventricle's cavity centre and tilt toward the apex
+    var LVC = [350, 268], LVROT = -24;   // the left ventricle's cavity center and tilt toward the apex
     // the cavity: a rounded cone (base up, toward the valves) whose AREA grows with the volume in it
     function cavity(vol){
       var k = Math.sqrt(vol / 120), cx = LVC[0], cy = LVC[1], w = 38 * k, h = 96 * k, top = cy - 52 * k;
       return 'M' + f1(cx - w) + ',' + f1(top) + 'C' + f1(cx - w * 1.08) + ',' + f1(top + h * 0.6) + ' ' + f1(cx - w * 0.4) + ',' + f1(top + h) + ' ' + f1(cx) + ',' + f1(top + h) +
         'C' + f1(cx + w * 0.4) + ',' + f1(top + h) + ' ' + f1(cx + w * 1.08) + ',' + f1(top + h * 0.6) + ' ' + f1(cx + w) + ',' + f1(top) + 'Q' + f1(cx) + ',' + f1(top - 16 * k) + ' ' + f1(cx - w) + ',' + f1(top) + 'Z';
     }
-    // the aorta's centre line: up from the ventricle's outflow, over the arch, down behind the heart to the body
+    // the aorta's center line: up from the ventricle's outflow, over the arch, down behind the heart to the body
     var AORTA = [[340, 168], [334, 118], [340, 76], [372, 48], [424, 44], [470, 62], [496, 100], [506, 150], [508, 214]];
     function along(u){ var n = AORTA.length - 1, f = clamp(u, 0, 1) * n, i = Math.min(n - 1, Math.floor(f)), t = f - i; return [lerp(AORTA[i][0], AORTA[i + 1][0], t), lerp(AORTA[i][1], AORTA[i + 1][1], t)]; }
     function stripX(hr){ return 70 + (hr - 40) / 160 * 460; }
@@ -497,7 +497,7 @@
         }
         var cx = 40 + ((E.still ? 25 : t) % 30) / 30 * 520;
         sa(R.cur, 'd', 'M' + f1(cx) + ',392V430');
-        // one minute in bottles: each breath its dead space (grey, stays in the airways) then its fresh air (blue)
+        // one minute in bottles: each breath its dead space (gray, stays in the airways) then its fresh air (blue)
         var geo = bottles(E), segs = [];
         for(var b = 0; b < d.rr; b++){ segs.push({ v: d.vd / 1000, cls: 'd' }); segs.push({ v: d.fresh / 1000, cls: 'f', stripe: true }); }
         var pth = bottlesPaths(geo, mask.VE || mask.VA ? [] : segs);
@@ -524,7 +524,7 @@
         return 'Each breath\u2019s first 150 mL only fills the airways (dead space); the rest reaches the alveoli.';
       },
       say: function(v, d){ return d.tv + ' milliliters times ' + d.rr + ' breaths: ' + fmt(d.ve, 2) + ' liters a minute moved, ' + fmt(d.va, 2) + ' liters reach the alveoli.'; },
-      note: 'Minute ventilation = tidal volume (the air in one breath) × breathing rate. Each breath\u2019s first 150 mL (an adult\u2019s anatomical dead space, the conducting airways) fills the airways and never reaches the alveoli, so alveolar ventilation = (tidal volume − 150 mL) × rate. In the bottles each breath is grey (its dead space) then blue (its fresh air reaching the alveoli); one stripe per breath. At rest: 500 mL × 12 = 6 L/min moved, 350 mL × 12 = 4.2 L/min to the alveoli.'
+      note: 'Minute ventilation = tidal volume (the air in one breath) × breathing rate. Each breath\u2019s first 150 mL (an adult\u2019s anatomical dead space, the conducting airways) fills the airways and never reaches the alveoli, so alveolar ventilation = (tidal volume − 150 mL) × rate. In the bottles each breath is gray (its dead space) then blue (its fresh air reaching the alveoli); one stripe per breath. At rest: 500 mL × 12 = 6 L/min moved, 350 mL × 12 = 4.2 L/min to the alveoli.'
     });
   })();
 
@@ -1091,16 +1091,17 @@
   var KINDS = [
     { id: 'cardiac-output', scene: 'heart', name: 'Cardiac output', topic: 'cardiac-output', core: ['homeostasis'], level: 'apply',
       gen: function(r){
-        var hr = pickR(r, 48, 180, 1), sv = pickR(r, 40, 120, 1), ml = hr * sv, v = Math.floor(r() * 3), who = v3(r, ['A resting adult', 'A runner', 'A patient on a monitor', 'A teenager', 'An older adult', 'A man recovering from surgery', 'A woman during a stress test']);
-        if(v === 0) return { v: v, text: who + '\u2019s heart beats ' + hr + ' times a minute, and each beat ejects ' + sv + ' mL. What is the cardiac output?', vals: { HR: hr, SV: sv }, mask: { CO: 1 },
+        var hr = pickR(r, 48, 180, 1), sv = pickR(r, 40, 120, 1), ml = hr * sv, v = Math.floor(r() * 3),
+          heart = v3(r, ['A resting adult\u2019s heart', 'A runner\u2019s heart', 'A teenager\u2019s heart', 'An older adult\u2019s heart', 'The heart of a patient on a monitor', 'The heart of a man recovering from surgery', 'The heart of a woman during a stress test']);
+        if(v === 0) return { v: v, text: heart + ' beats ' + hr + ' times a minute, and each beat ejects ' + sv + ' mL. What is the cardiac output?', vals: { HR: hr, SV: sv }, mask: { CO: 1 },
           ans: ml / 1000, dp: 2, unit: 'L/min', alt: L_.mlmin,
           hints: ['Cardiac output = heart rate × stroke volume.', 'Multiply ' + hr + ' beats/min × ' + sv + ' mL/beat; the beats cancel, leaving mL/min. Then divide by 1,000 for liters.'],
           steps: ['CO = HR × SV', 'CO = ' + hr + ' beats/min × ' + sv + ' mL/beat = ' + comma(ml) + ' mL/min', comma(ml) + ' mL/min ÷ 1,000 = <b>' + fmt(ml / 1000, 2) + ' L/min</b>'] };
-        if(v === 1) return { v: v, text: who + '\u2019s heart pumps ' + comma(ml) + ' mL of blood each minute at a heart rate of ' + hr + ' beats/min. What is the stroke volume?', vals: { HR: hr, SV: sv }, mask: { SV: 1 },
+        if(v === 1) return { v: v, text: heart + ' pumps ' + comma(ml) + ' mL of blood each minute at a heart rate of ' + hr + ' beats/min. What is the stroke volume?', vals: { HR: hr, SV: sv }, mask: { SV: 1 },
           ans: sv, dp: 0, unit: 'mL', alt: [['ml/beat', 1], ['ml per beat', 1]],
           hints: ['Cardiac output = heart rate × stroke volume, so stroke volume = cardiac output ÷ heart rate.', 'Divide ' + comma(ml) + ' mL/min by ' + hr + ' beats/min.'],
           steps: ['SV = CO ÷ HR', 'SV = ' + comma(ml) + ' mL/min ÷ ' + hr + ' beats/min', '= <b>' + sv + ' mL</b> each beat'] };
-        return { v: v, text: 'An echocardiogram shows a stroke volume of ' + sv + ' mL, and ' + who.charAt(0).toLowerCase() + who.slice(1) + '\u2019s cardiac output is ' + comma(ml) + ' mL/min. What is the heart rate?', vals: { HR: hr, SV: sv }, mask: { HR: 1 },
+        return { v: v, text: 'An echocardiogram shows a stroke volume of ' + sv + ' mL, and ' + heart.charAt(0).toLowerCase() + heart.slice(1) + ' pumps ' + comma(ml) + ' mL/min. What is the heart rate?', vals: { HR: hr, SV: sv }, mask: { HR: 1 },
           ans: hr, dp: 0, unit: 'beats/min', alt: [['bpm', 1], ['beats per minute', 1], ['/min', 1]],
           hints: ['Heart rate = cardiac output ÷ stroke volume.', 'Divide ' + comma(ml) + ' mL/min by ' + sv + ' mL/beat.'],
           steps: ['HR = CO ÷ SV', 'HR = ' + comma(ml) + ' mL/min ÷ ' + sv + ' mL/beat', '= <b>' + hr + ' beats/min</b>'] };

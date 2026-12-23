@@ -56,7 +56,7 @@ for (const ws of WIDTHS) {
       for (let round = 0; round < 6; round++) {
         const lit = [...st.querySelectorAll('.wr2-tb:not([aria-disabled="true"]):not(.is-used)')];
         if (!lit.length) break;
-        lit[round % lit.length].click(); await wait(60);
+        lit[round % lit.length].click(); await wait(450);
         const term = st.querySelector('.wr2-term');
         if (term) { seen.push(term.textContent); break; }
       }

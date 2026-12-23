@@ -2207,3 +2207,40 @@ data/tools/anatomy-3d.json), written from its reviewed `where`.
   and the pulmonary veins blue on some branches; textbooks often draw the pulmonary arteries blue (they carry
   deoxygenated blood). The tool did not change the October colours; a reviewer may want them swapped.
 
+
+## Calculators, tools v2 (2026-12-23): items for review
+Brief: `docs/tools-v2-anp-calculators-brief.md`. Formulas and constants are the course's own; these are the choices the
+pictures and the new practice problems make.
+- **cx-fick** (decided, for review). The Oxygen use screen and one Test yourself variant name the Fick principle
+  (VO₂ = CO × (CaO₂ − CvO₂)); the course notes use the numbers (250 mL/min, 5 L/min, 20 and 15 mL per 100 mL) without the
+  name. Explore holds arterial O₂ at 20 mL/100 mL; problems use 17 to 21.
+- **cx-map-shape** (decided, for review). The monitor's wave is drawn so its time average is exactly DBP + ⅓ PP (the
+  two shaded areas equal). "?" says the one third rule fits a resting heart and that at fast rates the mean moves toward
+  the halfway point. Is that sentence right for the course's level?
+- **cx-blood-volume** (decided, for review). Blood ≈ 70 mL per kg of total weight (the course's figure); "?" says it runs
+  high with a lot of body fat. Some texts give about 65 mL/kg for women; not used.
+- **cx-dose** (open). Dosage by weight is not an A&P topic. The Doses screen and its practice kind use a made-up order
+  and vial that name no drug, kg = lb ÷ 2.2 in problems (2.20462 on the scale). Keep it here, move it to NREMT, or drop it?
+- **cx-clearance-knobs** (decided, for review). Explore moves urine creatinine and urine flow independently at a fixed
+  plasma creatinine of 1.0 mg/dL; a real kidney at steady state keeps U × V = GFR × P (plus a little secretion), so a
+  higher U at the same V means more plasma was cleared. "?" explains the calculation as a measurement. Misleading?
+- **cx-heart** (decided, for review). The ventricle keeps 50 mL after each beat (end-systolic volume fixed); the
+  stroke volume knob changes how much fills. Heart rate and stroke volume are independent knobs; above 150 beats/min the
+  takeaway says stroke volume usually falls.
+- **cx-osm-particles** (decided, for review). One drawn particle = 5 mOsm/kg; sodium drawn with an equal number of anions
+  ("each Na⁺ comes with an anion, mostly Cl⁻ and HCO₃⁻"), the reason the formula doubles sodium.
+
+## Word roots, tools v2 (2026-12-23): items for review
+Brief: `docs/tools-v2-anp-word-roots-brief.md`. Every meaning shown is the bank's; the new content is the body places.
+- **wr-body-places** (decided, for review). 27 places on the body (`body` in `data/tools/word-roots.json`) with curated
+  term lists. Left out on purpose: gastrulation (stomach), cholecystitis, blastocyst, polycystic and cystic (bladder),
+  adrenergic, adrenocorticotropic, mesonephric and paramesonephric (kidneys), myocardium, myocardial, cardiomyocyte,
+  myenteric and myometrium (muscle; the heart terms are at the heart), ectoderm, mesoderm and endoderm (skin). Adrenal is
+  kept at the kidneys ("toward the kidney"). Please read the lists.
+- **wr-tissue-spots** (decided, for review). Roots that name a tissue anywhere (derm/o, my/o, oste/o, arthr/o, ven/o and
+  arteri/o and angi/o) are placed at one example spot each: forearm skin, thigh muscle, shin bone, knee, forearm vein.
+- **wr-ending-pictures** (decided, for review). What an ending does to the organ: -itis red and throbbing, -megaly 1.3
+  times larger, -ectomy lifted out and faded, -tomy an incision, -ostomy an opening, -scopy a scope, -algia pain marks,
+  -oma a lump (the bank's meaning is "a mass or swelling", not always cancer), -gram a trace.
+- **wr-terms-on-body** (decided, for review). Glossopharyngeal is offered at the throat; nasolacrimal at the eye and the
+  nose; epigastric and hypogastric (regions named from the stomach) at the stomach.
