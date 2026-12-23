@@ -87,6 +87,9 @@
      available for them, are used. The dealt question has the shape the rest of this model always used (sources,
      links keyed "0" to "2"), so score(), written() and generate() work unchanged; generate() returns it as p.built.
      The refused "summary" claim is written from a dealt source ("Source 2 kept adults awake for 24 hours."). */
+  /* Two concepts count as different only if they are not twins: a concept's "twin" (data) is a second name for nearly
+     the same idea (the testing effect and retrieval practice), which a reader may count as the same concept. */
+  function differ(x, y){ return x.id !== y.id && x.twin !== y.id && y.twin !== x.id; }
   function dealtOk(ctx, srcs){
     var claims = ctx.claims.filter(function(c){ return c.defensible; });
     return claims.some(function(cl){
@@ -94,7 +97,7 @@
       if(sup.length < 2) return false;
       for(var i = 0; i < sup.length; i++) for(var j = 0; j < sup.length; j++) if(i !== j){
         var fb = ctx.concepts.filter(function(c){ return c.links && c.links[srcs[sup[i]].id]; }), fc = ctx.concepts.filter(function(c){ return c.links && c.links[srcs[sup[j]].id]; });
-        if(fb.some(function(x){ return fc.some(function(y){ return y.id !== x.id; }); })) return true;
+        if(fb.some(function(x){ return fc.some(function(y){ return differ(x, y); }); })) return true;
       }
       return false;
     });
@@ -112,7 +115,7 @@
     out.sources = srcs; out.dealt = srcs.map(function(s){ return s.id; });
     out.concepts = ctx.concepts.map(function(cn){ var c2 = {}; for(var k in cn) c2[k] = cn[k]; c2.links = {}; for(var id in cn.links) if(pos[id] != null) c2.links[pos[id]] = cn.links[id]; return c2; });
     var sk = Math.floor(r() * 3);
-    out.claims = ctx.claims.map(function(cl){ if(!cl.summaryOf) return cl; var c2 = {}; for(var k in cl) c2[k] = cl[k]; c2.text = 'Source ' + (sk + 1) + ' ' + srcs[sk].did + '.'; return c2; });
+    out.claims = ctx.claims.map(function(cl){ if(!cl.summaryOf) return cl; var c2 = {}; for(var k in cl) c2[k] = cl[k]; c2.text = 'In Source ' + (sk + 1) + ', the researchers ' + srcs[sk].did + '.'; return c2; });
     return out;
   }
 
@@ -141,6 +144,8 @@
     var c = conceptOf(ctx, cid);
     if(!c || !c.links || !c.links[String(e.src)]) return { pt: 1, why: (c ? cap(c.name) : 'That concept') + ' does not explain Source ' + (e.src + 1) + '\'s result. ' + (c && c.off ? c.off : 'Pick a concept that fits this finding.'), bad: 'nofit' };
     if(other && other === cid) return { pt: 1, why: 'You used ' + c.name + ' in B(ii). C(ii) needs a different concept; reusing it caps the part at 1 point.', bad: 'reuse' };
+    var oc = other ? conceptOf(ctx, other) : null;
+    if(oc && !differ(oc, c)) return { pt: 1, why: cap(c.name) + ' and ' + oc.name + ' (your B(ii) concept) name nearly the same idea, so a reader may count it as the same concept. Use a clearly different one for C(ii).', bad: 'reuse' };
     return { pt: 2, why: 'Evidence, then ' + c.name + ', then the link to the claim: ' + c.links[String(e.src)] };
   }
   /* With no claim that earns A, the scoring guidelines (2026) let the
@@ -201,7 +206,7 @@
   function supporting(ctx, id){ var out = []; ctx.sources.forEach(function(s, k){ if(s.supports.indexOf(id) > -1) out.push(k); }); return out; }
   function fits(ctx, k){ return ctx.concepts.filter(function(c){ return c.links && c.links[String(k)]; }); }
   function drillClaims(ctx){ return ctx.claims.filter(function(c){ if(!c.defensible) return false; var sup = supporting(ctx, c.id); if(sup.length < 2) return false;
-    return sup.some(function(b){ return sup.some(function(cc){ return b !== cc && fits(ctx, b).some(function(x){ return fits(ctx, cc).some(function(y){ return y.id !== x.id; }); }); }); }); }); }
+    return sup.some(function(b){ return sup.some(function(cc){ return b !== cc && fits(ctx, b).some(function(x){ return fits(ctx, cc).some(function(y){ return differ(x, y); }); }); }); }); }); }
   /* Draw the claim, the B and C sources and the two concepts; the C concept
      differs from the B concept, so C(ii) can earn both points. */
   function plan(r, ctx){
@@ -211,7 +216,7 @@
       if(i === j) continue;
       var b = sup[i], c = sup[j], bcs = M.shuffle(r, fits(ctx, b));
       for(var k = 0; k < bcs.length; k++){
-        var cOk = fits(ctx, c).filter(function(x){ return x.id !== bcs[k].id; });
+        var cOk = fits(ctx, c).filter(function(x){ return differ(x, bcs[k]); });
         if(cOk.length) return { claim: cl, b: b, c: c, bc: bcs[k], cc: r.pick(cOk) };
       }
     }
@@ -226,7 +231,11 @@
   function stepEv(r, ctx, nums, pl, which){
     var k = which === 'b' ? pl.b : pl.c, other = which === 'b' ? pl.c : pl.b, key = which === 'b' ? 'evB' : 'evC', P = which === 'b' ? 'B(i)' : 'C(i)';
     var opts = [opt(evidence(ctx, nums, k, true), 'Right: a specific result, cited, from a source that supports the claim' + (which === 'c' ? ', and not the source used in B(i).' : '.'), true)];
-    opts.push(opt(evidence(ctx, nums, k, false), 'The right result, but uncited. Uncited evidence loses the point: add "(Source ' + (k + 1) + ')" or "According to Source ' + (k + 1) + '".'));
+    /* The wrong-citation option (the right result credited to another dealt source) is as long as the key, so the
+       key is not given away by length; the uncited one still comes up a third of the time. */
+    var wrongK = ctx.sources.map(function(s, i){ return i; }).filter(function(i){ return i !== k && i !== other; })[0];
+    if(wrongK != null && r() < 2 / 3) opts.push(opt('According to Source ' + (wrongK + 1) + ', ' + fill(ctx.sources[k].ev, ctx.sources[k], nums[k]) + '.', 'The right result, credited to the wrong source: it comes from Source ' + (k + 1) + ', not Source ' + (wrongK + 1) + '. A citation has to name the source the result is in.'));
+    else opts.push(opt(evidence(ctx, nums, k, false), 'The right result, but uncited. Uncited evidence loses the point: add "(Source ' + (k + 1) + ')" or "According to Source ' + (k + 1) + '".'));
     opts.push(opt('According to Source ' + (k + 1) + ', ' + low(ctx.sources[k].detail), 'This is a method or participant detail, not a result. Evidence is what the study found.'));
     if(which === 'c') opts.push(opt(evidence(ctx, nums, other, true), 'You used Source ' + (other + 1) + ' in B(i). C(i) needs evidence from a different source.'));
     else {
@@ -260,12 +269,12 @@
     var ev = which === 'b' ? 'Source ' + (pl.b + 1) : 'Source ' + (pl.c + 1);
     return choice(r, key, '<b>Part ' + P + '.</b> Which psychology concept explains the evidence from ' + ev + '?', opts, '1.A', 'Not a research or statistics word, and not the question\'s own topic.');
   }
-  function stepLink(r, ctx, pl, which){
+  function stepLink(r, ctx, nums, pl, which){
     var k = which === 'b' ? pl.b : pl.c, c = which === 'b' ? pl.bc : pl.cc, key = which === 'b' ? 'linkB' : 'linkC', P = which === 'b' ? 'B(ii)' : 'C(ii)';
     var opts = [opt(cap(c.links[String(k)]), 'Right: evidence, then the concept applied to it, then the link to the claim. Both points.', true),
       opt(cap(c.def), 'A definition dropped in earns nothing. Apply the concept to this evidence and say how it supports the claim.'),
       opt('This shows ' + c.name + '.', 'The concept is named but not linked: say how it explains the result and why that supports the claim.'),
-      opt(cap(pl.claim.generic || 'This shows the claim is true for everyone.'), 'Generic: no psychology concept and no link to the specific result.')];
+      opt(evidence(ctx, nums, k, true), 'This repeats the evidence. Reasoning has to apply ' + c.name + ' to it and say why that supports the claim.')];
     return choice(r, key, 'Finish ' + P + ': which reasoning earns both points?', opts, '4.B', 'Evidence, then concept, then link.');
   }
   function generate(r, ctx, type){
@@ -280,9 +289,9 @@
       if(readable.length){ var rk = readable[0]; steps.push(stepRead(ctx, nums, rk)); sol.push('Source ' + (rk + 1) + ': ' + M.fixed(nums[rk].means[ctx.sources[rk].hi], nums[rk].dec) + ' − ' + M.fixed(nums[rk].means[ctx.sources[rk].lo], nums[rk].dec) + ' = ' + M.fixed(nums[rk].diff, nums[rk].dec) + '.'); }
     }
     if(type !== 'reasoning'){ steps.push(stepEv(r, ctx, nums, pl, 'b')); sol.push('<b>B(i).</b> ' + evidence(ctx, nums, pl.b, true)); }
-    if(type !== 'evidence'){ steps.push(stepConcept(r, ctx, pl, 'b')); steps.push(stepLink(r, ctx, pl, 'b')); sol.push('<b>B(ii).</b> ' + cap(pl.bc.links[String(pl.b)])); }
+    if(type !== 'evidence'){ steps.push(stepConcept(r, ctx, pl, 'b')); steps.push(stepLink(r, ctx, nums, pl, 'b')); sol.push('<b>B(ii).</b> ' + cap(pl.bc.links[String(pl.b)])); }
     if(type !== 'reasoning'){ steps.push(stepEv(r, ctx, nums, pl, 'c')); sol.push('<b>C(i).</b> ' + evidence(ctx, nums, pl.c, true)); }
-    if(type !== 'evidence'){ steps.push(stepConcept(r, ctx, pl, 'c')); steps.push(stepLink(r, ctx, pl, 'c')); sol.push('<b>C(ii).</b> ' + cap(pl.cc.links[String(pl.c)])); }
+    if(type !== 'evidence'){ steps.push(stepConcept(r, ctx, pl, 'c')); steps.push(stepLink(r, ctx, nums, pl, 'c')); sol.push('<b>C(ii).</b> ' + cap(pl.cc.links[String(pl.c)])); }
     var text = '<p><b>' + ctx.question + '</b></p>' + (type === 'reasoning'
       ? '<p>Your claim: ' + pl.claim.text + '</p><p>B(i): ' + evidence(ctx, nums, pl.b, true) + '</p><p>C(i): ' + evidence(ctx, nums, pl.c, true) + '</p>'
       : '<p>Read the three sources, then build the answer part by part.</p>');

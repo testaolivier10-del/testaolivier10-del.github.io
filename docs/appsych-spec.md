@@ -276,6 +276,13 @@ with one rubric line per point and full-credit samples.
     Explore tabs with the controls on the picture, drills deepened (pool floors in `scripts/test/appsych-tool-depth.test.mjs`;
     new step keys `recency`, `fall` and `after`; old keys and record ids kept), decisions in `docs/tools-v2-owner-log.md`,
     open points in needs-author `psych-lean1-v2`. Waiting for the independent review on `claude/tools-v2-psych1`.
+19. (2026-12-23, tools v2) **Sensation, Article studio and Evidence builder rebuilt on the kit** (lean process, one
+    builder; briefs `docs/tools-v2-appsych-sensation-brief.md`, `-article-studio-brief.md`, `-evidence-builder-brief.md`):
+    Sensation in seven tabs (the Perceive tab moved to Test yourself; new drill kinds `vision` and `hearing`), Article
+    studio in three (with a study factory in its data), Evidence builder as one desk (pools of five sources dealt three;
+    twin concepts count as one idea). Pool floors in `scripts/test/appsych-tool-depth2.test.mjs`; old kinds and record
+    ids kept; decisions in `docs/tools-v2-owner-log.md`; open points in needs-author `psych-lean2-v2`. Waiting for the
+    independent review on `claude/tools-v2-psych2`.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
    

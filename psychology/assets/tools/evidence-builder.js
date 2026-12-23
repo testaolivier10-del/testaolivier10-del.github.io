@@ -73,8 +73,16 @@
   function miniGraph(s, nm){
     var W = (window.innerWidth || 1280) <= 699 ? 300 : 220, H = 64, L = 6, R = W - 6, top = 18, bot = H - 15, out = [];
     if(nm.kind === 'means'){
-      var max = s.max || T.niceMax(Math.max.apply(null, nm.means) * 1.15), n = s.groups.length, slot = (R - L) / n, bw = Math.min(46, slot * 0.5);
-      nm.means.forEach(function(m, i){ var x = L + slot * i + slot / 2, y = bot - (bot - top) * m / max; out.push('<rect class="eb2-bar is-g' + Math.min(i, 1) + '" x="' + r1(x - bw / 2) + '" y="' + r1(y) + '" width="' + r1(bw) + '" height="' + r1(bot - y) + '" rx="2"/><text class="eb2-gv" x="' + r1(x) + '" y="' + r1(y - 4) + '" text-anchor="middle">' + M.fixed(m, nm.dec) + '</text><text class="eb2-gl" x="' + r1(x) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(s.groups[i].label) + '</text>'); });
+      var n = s.groups.length, slot = (R - L) / n;
+      /* a group name wider than its slot goes on two lines (the graph grows a 22 px row), never under its neighbor's */
+      var lines = s.groups.map(function(g){ var t = String(g.label); if(wd(t, 11.5) <= slot - 8) return [t];
+        var w = t.split(' '), best = null; for(var c = 1; c < w.length; c++){ var a = w.slice(0, c).join(' '), b = w.slice(c).join(' '), m = Math.max(wd(a, 11.5), wd(b, 11.5)); if(!best || m < best.m) best = { a: a, b: b, m: m }; }
+        return best ? [fit(best.a, 11.5, slot - 8), fit(best.b, 11.5, slot - 8)] : [fit(t, 11.5, slot - 8)]; });
+      var two = lines.some(function(l){ return l.length > 1; }); if(two){ H += 22; }
+      var max = s.max || T.niceMax(Math.max.apply(null, nm.means) * 1.15), bw = Math.min(46, slot * 0.5);
+      nm.means.forEach(function(m, i){ var x = L + slot * i + slot / 2, y = bot - (bot - top) * m / max, ly = bot + 11;
+        out.push('<rect class="eb2-bar is-g' + Math.min(i, 1) + '" x="' + r1(x - bw / 2) + '" y="' + r1(y) + '" width="' + r1(bw) + '" height="' + r1(bot - y) + '" rx="2"/><text class="eb2-gv" x="' + r1(x) + '" y="' + r1(y - 4) + '" text-anchor="middle">' + M.fixed(m, nm.dec) + '</text>' +
+          lines[i].map(function(t, j){ return '<text class="eb2-gl" x="' + r1(x) + '" y="' + (ly + 22 * j) + '" text-anchor="middle">' + esc(t) + '</text>'; }).join('')); });
     } else {
       var X = s.x, Y = s.y; nm.points.forEach(function(q){ out.push('<circle class="eb2-pt" cx="' + r1(L + (R - L) * (q[0] - X.range[0]) / (X.range[1] - X.range[0])) + '" cy="' + r1(bot - (bot - top) * (q[1] - Y.range[0]) / (Y.range[1] - Y.range[0])) + '" r="2.4"/>'); });
     }
@@ -132,7 +140,7 @@
       if(!cid) return { tight: false, t: 'Loose: drop a concept on the link' };
       var s = sc(), part = which === 'b' ? 'Bii' : 'Cii', bad = s.bad[part];
       if(!bad && s[part] === 2) return { tight: true, t: 'Tight: the concept explains this finding' };
-      return { tight: false, t: { restricted: 'Loose: a research word or the topic, not a concept', nofit: 'Loose: this concept does not explain the finding', reuse: 'Loose: the same concept as the first link', noconcept: 'Loose: no concept' }[bad] || 'Loose: fix the evidence first' };
+      return { tight: false, t: { restricted: 'Loose: a research word or the topic, not a concept', nofit: 'Loose: this concept does not explain the finding', reuse: 'Loose: the same idea as the first link', noconcept: 'Loose: no concept' }[bad] || 'Loose: fix the evidence first' };
     }
     function srcCard(k){
       var s = Q.ctx.sources[k], nm = Q.nums[k], used = (Q.b && Q.b.src === k) || (Q.c && Q.c.src === k);

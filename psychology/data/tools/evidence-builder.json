@@ -5,7 +5,7 @@
  "about": "Evidence Builder (docs/appsych-spec.md sections 3.2 and 6; builder T1). Each context is one evidence-based question with three invented sources; the model (psychology/assets/tools/math/evidence-builder.js) draws the sources' numbers from ApPsychStats, scores a built answer on the 7-point rubric and builds the drills. Every source is invented for practice (decision 4) and says so on the page.",
  "intro": "<p>The evidence-based question (EBQ) gives you three sources and asks for a claim, two pieces of evidence from two different sources, and reasoning that links each one to the claim with a psychology concept. It is worth 7 points and, on the 2025 exam, students scored lower on it than on the article analysis question.</p><p>Build an answer from the pieces: pick a claim, pick each piece of evidence (and whether you cite it), pick the concept that explains it. The score updates as you build, and every lost point names the slip.</p>",
  "howItWorksTitle": "How the builder scores",
- "howItWorks": "<p>The sources are invented for practice, written in the layout the exam uses, and their numbers are computed with the course's statistics code each time you open a question, so the graphs and the results always agree.</p><p>The score follows the 2025 and 2026 scoring guidelines, in our own words: A (1 point) a defensible claim, not a topic, a question or an oversimplified statement; B(i) and C(i) (1 point each) a specific result, cited, that supports the claim, from two different sources; B(ii) and C(ii) (2 points each) one point for linking the evidence to the claim and the second for a psychology concept that explains it. A research or statistics word, or the question's own topic, never counts as the concept, and C(ii) needs a different concept from B(ii). If the claim misses, A scores 0 but B and C can still score: the scoring guidelines let your evidence and reasoning set up the claim you meant.</p><p>The builder checks your choices exactly; the box for writing your own reasoning only gives hints (a citation, a concept, a restricted term) and never a score.</p>",
+ "howItWorks": "<p>Explore is a desk: the claim card at the top, three source cards with their graphs, and a board with two evidence slots and a cup of concepts. Drag a source’s finding onto a slot (or tap it, then tap the slot), then a concept onto its string: the string pulls tight when the evidence, the concept and the claim connect, and goes slack with the reason when they do not. Each question has a pool of five invented sources; every new question deals three of them, so the same question gives a new set to read.</p><p>The score follows the 2025 and 2026 scoring guidelines, in our own words: A (1 point) a defensible claim, not a topic, a question or an oversimplified statement; B(i) and C(i) (1 point each) a specific result, cited, that supports the claim, from two different sources; B(ii) and C(ii) (2 points each) one point for linking the evidence to the claim and the second for a psychology concept that explains it. A research or statistics word, or the question’s own topic, never counts as the concept, and C(ii) needs a clearly different concept from B(ii) (two names for nearly the same idea, such as the testing effect and retrieval practice, count as one). If the claim misses, A scores 0 but B and C can still score: the scoring guidelines let your evidence and reasoning set up the claim you meant.</p><p>The sources’ numbers are computed with the course’s statistics code, so the graphs and the results always agree.</p>",
  "partTopics": {
   "read": "stats-descriptive",
   "evB": "research-methods",
@@ -33,19 +33,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Social support and stress.",
+     "text": "How support from friends and family relates to the stress people feel.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "Do friends really lower stress?",
+     "text": "Do friends and family really lower the stress that a person feels?",
      "why": "A question is not a claim. Answer it: say what the sources show."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "Anyone with friends never feels stressed.",
+     "text": "Anyone who has friends and family nearby will never feel stressed by anything at all.",
      "why": "Oversimplified: no source shows that stress disappears, and none studied everyone. Make a claim the sources can defend."
     },
     {
@@ -64,7 +64,8 @@
       "s0": "a speech arouses the sympathetic nervous system and speeds the heart, and a smaller rise with a friend present means less arousal, so support reduced the body's stress response.",
       "s4": "waiting for a shock arouses the sympathetic nervous system, which makes the skin sweat, and a smaller rise with a partner’s hand means less arousal, so support reduced the body’s stress response."
      },
-     "off": "It describes the body's arousal, and this source measured ratings or friendships, not the body."
+     "off": "It describes the body's arousal, and this source measured ratings or friendships, not the body.",
+     "twin": "fff"
     },
     {
      "id": "fff",
@@ -74,7 +75,8 @@
       "s0": "the speech set off a fight-flight-freeze response, and its heart-rate surge was smaller with a friend present, so support softened the stress response.",
       "s4": "the threat of a shock sets off a fight-flight-freeze response, and the smaller sweating rise with a partner’s hand shows that support softened it."
      },
-     "off": "It is the body's reaction to a threat, and this source did not measure the body."
+     "off": "It is the body's reaction to a threat, and this source did not measure the body.",
+     "twin": "sympathetic"
     },
     {
      "id": "emotion-focused",
@@ -359,19 +361,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Sleep and the mind.",
+     "text": "How sleep, memory and attention relate to each other in daily life.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "How much sleep do people need?",
+     "text": "How many hours of sleep do teenagers and adults need each night?",
      "why": "A question is not a claim, and this one is not what the prompt asks."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "One night without sleep ruins a person's memory for good.",
+     "text": "One night without sleep ruins a person's memory and attention for the rest of their life.",
      "why": "Oversimplified: the sources tested days, not a lifetime. Make a claim the sources can defend."
     },
     {
@@ -390,7 +392,8 @@
       "s0": "by consolidation theory, sleep strengthens new memories, so students who slept after learning held on to more word pairs than those kept awake.",
       "s3": "consolidation theory says sleep helps the brain store what was just practiced, so the nappers kept the typing sequence better, showing that missing sleep harms memory."
      },
-     "off": "Consolidation is about storing new memories after learning, and this source did not test new learning."
+     "off": "Consolidation is about storing new memories after learning, and this source did not test new learning.",
+     "twin": "memory-consolidation"
     },
     {
      "id": "memory-consolidation",
@@ -400,7 +403,8 @@
       "s0": "staying awake disrupted memory consolidation, so the word pairs were less stable and fewer were recalled two days later.",
       "s3": "the nap gave the brain time for memory consolidation, storing the practiced sequence, so the nappers made fewer errors and missing that sleep harms memory."
      },
-     "off": "This source did not test whether new memories were stored."
+     "off": "This source did not test whether new memories were stored.",
+     "twin": "consolidation-theory"
     },
     {
      "id": "restoration",
@@ -679,19 +683,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Rewards and how they affect people.",
+     "text": "Rewards, prizes and payments, and how they affect what people do.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "Should schools pay students for good grades?",
+     "text": "Should schools pay students money for earning good grades in class?",
      "why": "A question is not a claim, and this one goes beyond the prompt."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "Rewards always increase motivation.",
+     "text": "Rewards always increase motivation, for every person and for every kind of task.",
      "why": "Oversimplified, and Source 1 contradicts it. Make a claim all your evidence can defend."
     },
     {
@@ -1012,19 +1016,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Study habits and memory.",
+     "text": "Study habits such as rereading, quizzing and spacing, and memory.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "Should students stop rereading their notes?",
+     "text": "Should students stop rereading their notes before a big test?",
      "why": "A question is not a claim. Answer the prompt: say which ways of studying help."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "Testing yourself makes you remember everything forever.",
+     "text": "Testing yourself even once makes you remember everything you studied forever.",
      "why": "Oversimplified: no source shows perfect or permanent memory. Make a claim the sources can defend."
     },
     {
@@ -1178,11 +1182,11 @@
      "lo": 1,
      "base": [
       4.2,
-      5.0
+      5
      ],
      "gap": [
       1.2,
-      2.0
+      2
      ],
      "dec": 1,
      "axis": "Mean new problems solved (of 10)",
@@ -1238,7 +1242,8 @@
       "s3": "explaining from memory is a test of what was learned, the testing effect, so those students did better two days later, showing retrieval helps learning last."
      },
      "off": "This source compared schedules of study, not retrieving versus rereading.",
-     "def": "The testing effect is better memory for information that has been retrieved, as on a quiz, than for information only reread."
+     "def": "The testing effect is better memory for information that has been retrieved, as on a quiz, than for information only reread.",
+     "twin": "retrieval"
     },
     {
      "id": "retrieval",
@@ -1249,7 +1254,8 @@
       "s3": "explaining the lesson aloud without notes is retrieval practice, and it led to more problems solved later, so retrieving helps memory last."
      },
      "off": "This source changed when practice happened, not whether students recalled from memory.",
-     "def": "Retrieval practice is studying by recalling information from memory."
+     "def": "Retrieval practice is studying by recalling information from memory.",
+     "twin": "testing"
     },
     {
      "id": "spacing",
@@ -1259,7 +1265,8 @@
       "s4": "spreading the same two hours of practice over a week led to fewer mistakes later, the spacing effect, so spread-out practice helps learning last."
      },
      "off": "Everyone in this source studied in a single session, so spacing was not compared.",
-     "def": "The spacing effect is better long-term memory when study is spread out over time than when it is crammed."
+     "def": "The spacing effect is better long-term memory when study is spread out over time than when it is crammed.",
+     "twin": "distributed"
     },
     {
      "id": "distributed",
@@ -1269,7 +1276,8 @@
       "s4": "four sessions over a week are distributed practice, and those beginners made fewer mistakes, so spreading practice out helps skills last."
      },
      "off": "This source did not spread study across sessions; it compared what students did in one session.",
-     "def": "Distributed practice is practice spread across several sessions rather than packed into one."
+     "def": "Distributed practice is practice spread across several sessions rather than packed into one.",
+     "twin": "spacing"
     },
     {
      "id": "elaborative",
@@ -1335,19 +1343,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Performance and other people.",
+     "text": "How the presence of other people relates to how well people perform.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "Do people like having an audience?",
+     "text": "Do people like having an audience watch them while they work?",
      "why": "A question is not a claim. Answer the prompt: say how others change performance."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "People always do better when others are around.",
+     "text": "People always do better at every task, easy or hard, whenever others are around.",
      "why": "Oversimplified: some sources show worse performance with others. Make a claim the sources can defend."
     },
     {
@@ -1651,19 +1659,19 @@
     {
      "id": "topic",
      "defensible": false,
-     "text": "Children and role models.",
+     "text": "Children, role models and the behaviors they see on screens.",
      "why": "This names the topic but takes no position. A claim is a statement the sources can support."
     },
     {
      "id": "question",
      "defensible": false,
-     "text": "Should children be allowed to watch TV?",
+     "text": "Should children be allowed to watch TV shows and videos at home?",
      "why": "A question is not a claim. Answer the prompt: say whether watching others changes behavior."
     },
     {
      "id": "always",
      "defensible": false,
-     "text": "Children copy everything they see.",
+     "text": "Children copy every single thing they see other people do, good or bad.",
      "why": "Oversimplified: no source shows children copying everything. Make a claim the sources can defend."
     },
     {
@@ -1740,12 +1748,12 @@
      "hi": 0,
      "lo": 1,
      "base": [
-      2.0,
+      2,
       2.8
      ],
      "gap": [
       1.2,
-      2.0
+      2
      ],
      "dec": 1,
      "axis": "Mean stickers given away (of 10)",
@@ -1878,7 +1886,8 @@
       "s4": "watching a peer climb taught the children what was possible, observational learning, which changed how they approached their own climb."
      },
      "off": "This source does not show learning from watching.",
-     "def": "Observational learning is learning by watching others."
+     "def": "Observational learning is learning by watching others.",
+     "twin": "modeling"
     },
     {
      "id": "modeling",
@@ -1891,7 +1900,8 @@
       "s4": "a same-age camper reaching the top was modeling the climb, and the watchers felt more able to do the same, so watching others changed behavior."
      },
      "off": "No one in this source was imitating someone they watched.",
-     "def": "Modeling is the process of observing and imitating a specific behavior."
+     "def": "Modeling is the process of observing and imitating a specific behavior.",
+     "twin": "observational"
     },
     {
      "id": "vicarious",

@@ -316,7 +316,7 @@
     var dv = ctx.dv;
     var opts = [
       opt(cap(dv.what), 'Right: this is what the researchers counted or scored for ' + dv.name + '.', true),
-      opt(cap(dv.vague), 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
+      opt(cap(dv.vague) + ', as the participants experienced it during the study', 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
       opt(cap(ctx.ivWhat), ctx.method === 'experiment' ? 'That is the independent variable, the one the researchers manipulated. Part B asks how the outcome, ' + dv.name + ', was measured.' : 'That is how the other variable, ' + ctx.iv + ', was measured. This part asks about ' + dv.name + '.'),
       opt(cap(dv.near), 'The summary never measured this. Use the measure the Method describes.')
     ];
@@ -351,21 +351,21 @@
     if(st.kind === 'r'){
       var rr = '<i>r</i> = ' + rtxt(st.r2), dirW = st.dir > 0 ? ctx.y.up : ctx.y.down, other = st.dir > 0 ? ctx.y.down : ctx.y.up;
       if(st.dir !== 0){
-        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' causes participants to ' + dirW + '.', 'A correlation cannot show cause: a third variable or the reverse direction could explain it. Say what r shows: how the two variables go together.'));
-        opts.push(opt(rr + ' shows that participants who ' + ctx.x.more + ' tended to ' + other + '.', 'The direction is reversed. A ' + (st.dir > 0 ? 'positive' : 'negative') + ' r means the two rise ' + (st.dir > 0 ? 'together' : 'and fall in opposite directions') + '.'));
-        opts.push(opt(rr + ' means ' + M.fixed(Math.abs(st.r2) * 100, 0) + '% of the participants ' + dirW.replace(/^tended to /, '') + '.', 'r is not a percent of people. It runs from −1 to 1 and gives the direction and strength of a relationship.'));
+        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' causes participants to ' + dirW + ', because the two moved together in this sample.', 'A correlation cannot show cause: a third variable or the reverse direction could explain it. Say what r shows: how the two variables go together.'));
+        opts.push(opt(rr + ' is ' + st.describe + ': participants who ' + ctx.x.more + ' tended to ' + other + '. A correlation does not show that one causes the other.', 'The direction is reversed. A ' + (st.dir > 0 ? 'positive' : 'negative') + ' r means the two rise ' + (st.dir > 0 ? 'together' : 'and fall in opposite directions') + '.'));
+        opts.push(opt(rr + ' means that ' + M.fixed(Math.abs(st.r2) * 100, 0) + '% of the participants in this study ' + dirW.replace(/^tended to /, '') + ', and the rest did not.', 'r is not a percent of people. It runs from −1 to 1 and gives the direction and strength of a relationship.'));
       } else {
-        opts.push(opt(rr + ' shows a strong relationship between ' + ctx.x.name + ' and ' + ctx.y.name + '.', 'An r this close to 0 is little or no correlation. Strength is how far r is from 0.'));
-        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' has no effect on anything.', 'Too far: the study looked at ' + ctx.y.name + ' only, and a correlational study cannot test effects. Say what r shows for these two variables.'));
-        opts.push(opt('The correlation coefficient is a number between −1 and 1.', 'That defines r in general. The point is for what r shows in this study.'));
+        opts.push(opt(rr + ' shows a strong relationship between ' + ctx.x.name + ' and ' + ctx.y.name + ' in these participants, so the two go together closely.', 'An r this close to 0 is little or no correlation. Strength is how far r is from 0.'));
+        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' has no effect on anything, so changing it would never change how people do.', 'Too far: the study looked at ' + ctx.y.name + ' only, and a correlational study cannot test effects. Say what r shows for these two variables.'));
+        opts.push(opt('The correlation coefficient is a number between −1 and 1 that tells how two variables go together in a set of data.', 'That defines r in general. The point is for what r shows in this study.'));
       }
     } else {
       var H = ctx.groups[st.higher].name, otherI = st.higher === st.hi ? st.lo : st.hi, Lw = ctx.groups[otherI].name;
       var mH = fx(st.means[st.higher], st.dec), mL = fx(st.means[otherI], st.dec);
-      opts.push(opt(cap(Lw) + ' ' + ctx.dv.more + ' on average (' + mL + ') than ' + H + ' (' + mH + ').', 'The direction is reversed: ' + H + ' had the higher mean. Read the Results again.'));
-      opts.push(opt('The mean of ' + H + ' was ' + mH + ' and the mean of ' + Lw + ' was ' + mL + '.', 'This restates the numbers. Part C needs what they show: which group was higher, and whether the difference is likely due to chance.'));
-      if(st.sig) opts.push(opt('Statistically significant means the difference is large and important.', 'Significance is not size. It means the difference is unlikely to be due to chance alone; and the answer must be about these groups.'));
-      else opts.push(opt(cap(H) + ' ' + ctx.dv.more + ', so ' + ctx.groups[st.higher].short + ' made a real difference.', 'Not statistically significant means the difference could plausibly be due to chance, so it is not evidence of a real difference.'));
+      opts.push(opt(cap(Lw) + ' ' + ctx.dv.more + ' on average (' + mL + ') than ' + H + ' (' + mH + '). ' + (st.sig ? 'The difference is statistically significant, so it is unlikely to be due to chance alone.' : 'The difference is not statistically significant, so it could plausibly be due to chance.'), 'The direction is reversed: ' + H + ' had the higher mean. Read the Results again.'));
+      opts.push(opt('The mean of ' + H + ' was ' + mH + ' and the mean of ' + Lw + ' was ' + mL + ', the average scores of the two groups in this study.', 'This restates the numbers. Part C needs what they show: which group was higher, and whether the difference is likely due to chance.'));
+      if(st.sig) opts.push(opt('Statistically significant means the difference between ' + H + ' and ' + Lw + ' is large and important, so the groups differ by a lot.', 'Significance is not size. It means the difference is unlikely to be due to chance alone; and the answer must be about these groups.'));
+      else opts.push(opt(cap(H) + ' ' + ctx.dv.more + ' on average (' + mH + ' against ' + mL + '), so ' + ctx.groups[st.higher].short + ' made a real difference for these participants.', 'Not statistically significant means the difference could plausibly be due to chance, so it is not evidence of a real difference.'));
     }
     return choice(r, st.kind === 'r' ? 'rstat' : 'stat', '<b>Part C.</b> Explain what the result' + (st.kind === 'r' ? ' (<i>r</i>)' : '') + ' shows for these participants.', opts, st.kind === 'r' ? '3.A' : '3.C', st.kind === 'r' ? 'Sign gives the direction; distance from 0 gives the strength.' : 'Which group was higher, and was the difference statistically significant?');
   }
@@ -392,8 +392,8 @@
     var other = g.key === 'no' ? 'yes' : 'no';
     var opts = [opt(VERDICT[g.key] + ': ' + g.because, 'Right: it names the population and argues from who the participants were.', true),
       opt(VERDICT[other] + ': ' + g.because, 'The trait you cite points the other way. Match the verdict to the participants\' characteristics.'),
-      opt(g.key === 'yes' ? 'No: only ' + P.n + ' people took part, too few to generalize.' : 'Yes: ' + P.n + ' participants is a large enough sample to generalize.', 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
-      opt((g.key === 'no' ? 'Partly' : 'No') + ': ' + ctx.flaw, 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
+      opt(g.key === 'yes' ? 'No: only ' + P.n + ' people took part, which is too few to say anything about ' + g.pop + ' as a whole.' : 'Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
+      opt((g.key === 'no' ? 'Partly' : 'No') + ': ' + ctx.flaw.replace(/\.$/, '') + ', so the result may not hold for ' + g.pop + '.', 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
     return { step: choice(r, 'gen', '<b>Part E.</b> Could the results generalize to ' + g.pop + '? Support your answer with the participants\' characteristics.', opts, '2.A', 'Read the Participants: age, place, culture, recruitment.'), g: g };
   }
   function stepArgue(r, ctx, st){
