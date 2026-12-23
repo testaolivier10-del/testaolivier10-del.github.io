@@ -116,12 +116,12 @@
     var kExp = K.drag(layer, { key: 'apmacro-ilx-pe', label: 'Expected inflation when the loan was signed: 0% to 8%', min: 0, max: 8, step: 0.5, value: 3, track: [0, 0, 1, 0], quiet: true,
       valuetext: function(v){ return 'Expected inflation ' + n(v, 1) + '%'; }, tag: function(v){ return 'Expected ' + n(v, 1) + '%'; }, tagSide: 'up',
       onInput: function(v){ hideCue(true); st.pe = v; paint(); } });
-    var CUES = {}; ['gdp', 'prices', 'real', 'jobs', 'rates'].forEach(function(t){ CUES[t] = K.cue(layer, { key: 'apmacro-ilx-' + t, text: { gdp: 'Tap a tag', prices: 'Drag the year', real: 'Drag the year', jobs: 'Pick what happens', rates: 'Drag the rate' }[t], side: t === 'jobs' ? 'right' : 'right', at: function(){ return cueAt(); } }); });
+    var CUES = {}; ['gdp', 'prices', 'real', 'jobs', 'rates'].forEach(function(t){ CUES[t] = K.cue(layer, { key: 'apmacro-ilx-' + t, text: { gdp: 'Tap a tag', prices: 'Drag the year', real: 'Drag the year', jobs: 'Pick what happens', rates: 'Drag the rate' }[t], side: t === 'prices' || t === 'real' ? 'left' : 'right', at: function(){ return cueAt(); } }); });
     var cue = { active: function(){ return CUES[st.tab].active(); }, show: function(){ CUES[st.tab].show(); }, place: function(){ CUES[st.tab].place(); }, hide: function(u){ Object.keys(CUES).forEach(function(k){ if(CUES[k].active()) CUES[k].hide(u); }); } };
     function cueAt(){
       if(!Gm) return [0, 0];
-      if(st.tab === 'gdp' && Gm.cards && Gm.cards[0]){ var c = Gm.cards[0]; return [c.x + c.w + 8, c.y + c.h / 2]; }
-      if((st.tab === 'prices' || st.tab === 'real') && Gm.cal) return [Gm.cal.x0 + (Gm.cal.x1 - Gm.cal.x0) * (st.tab === 'prices' ? st.y : st.ry) / 4 + 24, Gm.cal.y + 22];
+      if(st.tab === 'gdp' && Gm.cards && Gm.cards[0]){ var c = Gm.cards[0]; return [c.x + 30, Gm.cueY]; }
+      if((st.tab === 'prices' || st.tab === 'real') && Gm.cal) return [Gm.cal.x0 + (Gm.cal.x1 - Gm.cal.x0) * (st.tab === 'prices' ? st.y : st.ry) / 4 - 24, Gm.cal.y + 26];
       if(st.tab === 'rates' && Gm.ru) { var p = rulerPt(st.i, 'i'); return [p[0] + 28, p[1] + 20]; }
       if(st.tab === 'jobs') return [Gm.phone ? 220 : 300, 28];
       return [0, 0];
@@ -175,8 +175,8 @@
     function paintGdp(){
       var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', econ = st.econ;
       // the street: the tags in rows
-      var cols = ph ? 3 : W < 900 ? 4 : 5, rows = Math.ceil(econ.length / cols), cw = (W - 24 - (cols - 1) * 10) / cols, ch = ph ? 46 : 50, top = 56;
-      var streetH = rows * (ch + 12) + 34;
+      var cols = ph ? 2 : W < 900 ? 4 : 5, rows = Math.ceil(econ.length / cols), cw = (W - 24 - (cols - 1) * 10) / cols, ch = ph ? 50 : 54, top = 56;
+      var streetH = rows * (ch + 12) + 60; g.cueY = top + rows * (ch + 12) + 22;
       bg += '<rect class="ilx-sky" x="8" y="' + top + '" width="' + f1(W - 16) + '" height="' + f1(streetH) + '" rx="12"/>';
       bg += '<rect class="ilx-road" x="8" y="' + f1(top + streetH - 18) + '" width="' + f1(W - 16) + '" height="18"/>';
       for(var b = 0; b < Math.floor((W - 16) / 70); b++){ var bx = 14 + b * 70, bh = 30 + ((b * 29) % 4) * 10; bg += '<rect class="ilx-bld is-' + (b % 3) + '" x="' + bx + '" y="' + f1(top + streetH - 18 - bh) + '" width="56" height="' + bh + '" rx="2"/>'; }
@@ -212,9 +212,9 @@
         var x = c.x, y = c.y;
         if(flying){ var J = g.jars[jarOf(t)], tt = st.fly.t, e = tt < 0.5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2, tx1 = J.x + J.w / 2 - c.w / 2, ty1 = J.y0 + 6; x = c.x + (tx1 - c.x) * e; y = c.y + (ty1 - c.y) * e - Math.sin(Math.PI * e) * 40; }
         o += '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(c.w) + '" height="' + f1(c.h) + '" rx="8"/><circle class="ilx-hole" cx="' + f1(x + 10) + '" cy="' + f1(y + c.h / 2) + '" r="3"/>';
-        var nm = SHORT[t.id] || t.id, fs = ph ? 11.5 : 12.5; while(fs > 11 && tw(nm, fs, 800) > c.w - 24) fs -= 0.5;
-        var nmT = nm; while(tw(nmT, fs, 800) > c.w - 24 && nmT.length > 4) nmT = nmT.slice(0, -2) + '…';
-        o += tx(x + 18, y + c.h / 2 - 3, nmT, 'ilx-tn', 'start', fs) + tx(x + 18, y + c.h / 2 + 14, '$' + t.amt + 'B' + (done ? ' → ' + (t.cat === 'none' ? 'not in GDP' : t.cat === 'CM' ? 'C and −M' : t.cat === 'IM' ? 'I and −M' : t.cat) : ''), 'ilx-ta' + (done && t.cat === 'none' ? ' is-out' : ''), 'start', 11.5);
+        var nm = SHORT[t.id] || t.id, fs = ph ? 11.5 : 12.5; while(fs > 11 && tw(nm, fs, 800) > c.w - 52) fs -= 0.5;
+        var nmT = nm; while(tw(nmT, fs, 800) > c.w - 52 && nmT.length > 4) nmT = nmT.slice(0, -2) + '…';
+        o += tx(x + 18, y + 20, nmT, 'ilx-tn', 'start', fs) + tx(x + 18, y + c.h - 10, '$' + t.amt + 'B' + (done ? ' → ' + (t.cat === 'none' ? 'not in GDP' : t.cat === 'CM' ? 'C and −M' : t.cat === 'IM' ? 'I and −M' : t.cat) : ''), 'ilx-ta' + (done && t.cat === 'none' ? ' is-out' : ''), 'start', 11.5);
         o += '</g>';
         if(flying) flyOut = o; else bg += o;
       });
@@ -251,7 +251,7 @@
     function ticket(x, y, w){ return '<path class="ilx-tk" d="M' + f1(x) + ' ' + f1(y) + 'h' + f1(w) + 'v' + f1(w * 0.18) + 'a' + f1(w * 0.12) + ' ' + f1(w * 0.12) + ' 0 0 0 0 ' + f1(w * 0.24) + 'v' + f1(w * 0.18) + 'h' + f1(-w) + 'v' + f1(-w * 0.18) + 'a' + f1(w * 0.12) + ' ' + f1(w * 0.12) + ' 0 0 0 0 ' + f1(-w * 0.24) + 'Z"/>'; }
     function can(x, y, w){ return '<g class="ilx-can"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w * 1.25) + '" rx="3"/><rect class="ilx-can-s" x="' + f1(x + w * 0.62) + '" y="' + f1(y - w * 0.22) + '" width="' + f1(w * 0.22) + '" height="' + f1(w * 0.26) + '"/></g>'; }
     function receipt(x, y, w, title, lines, total, foot, cls, f){
-      var lh = f + 7, h = 30 + lines.length * lh + 34 + (foot ? lh : 0), o = '', t = '';
+      var lh = f + 10, h = 30 + lines.length * lh + 34 + (foot ? lh : 0), o = '', t = '';
       o += '<path class="ilx-rc ' + (cls || '') + '" d="M' + f1(x) + ' ' + f1(y) + 'h' + f1(w) + 'v' + f1(h) + 'l-8 6l-8 -6l-8 6l-8 -6l-8 6l-8 -6' + (function(){ var s = '', k = 0, left = w - 48; while(left > 8){ s += (k % 2 ? 'l-8 6' : 'l-8 -6'); left -= 8; k++; } return s; })() + 'L' + f1(x) + ' ' + f1(y + h) + 'Z"/>';
       t += tx(x + 12, y + 20, title, 'ilx-rh', 'start', f);
       lines.forEach(function(l, i){ t += tx(x + 12, y + 30 + (i + 1) * lh - 4, l[0], 'ilx-rl', 'start', f - 0.5) + tx(x + w - 12, y + 30 + (i + 1) * lh - 4, l[1], 'ilx-rl', 'end', f - 0.5); });
@@ -276,7 +276,7 @@
       for(var m = 0; m < 4; m++) bg += can(gx3 + m * (cnW + 6), base - cnW * 1.25, cnW);
       // the price tags, this year's
       [[gx, B[0]], [gx2, B[1]], [gx3, B[2]]].forEach(function(pr, j){ var label = B[j].q + ' ' + (j === 2 ? 'gal gas' : B[j].name.toLowerCase().replace('movie ', '')), price = money(B[j].p[yi], 1) + (j === 2 ? '/gal' : ' each');
-        fg += tx(pr[0], top + 22, label, 'ilx-gn', 'start', ph ? 11.5 : f) + tx(pr[0], top + 22 + f + 6, price, 'ilx-gp', 'start', ph ? 11.5 : f); });
+        fg += tx(pr[0], top + 22, label, 'ilx-gn', 'start', ph ? 11.5 : f) + tx(pr[0], top + 22 + f + 9, price, 'ilx-gp', 'start', ph ? 11.5 : f); });
       fg += tx(gx3, base + 26, '4 cans × 5 gal', 'ilx-note', 'start', 11.5);
       // the receipts: the base year's and this year's, the same quantities
       var rw = ph ? (W - 28) / 2 : Math.min(260, (W - cw - 50) / 2), rx = ph ? 8 : cw + 24, ry = ph ? top + ch + 14 : top;
@@ -321,7 +321,7 @@
       fg += tx(18, top + 20, n(G2[0].q[yi]) + ' loaves (crates of 100)', 'ilx-gn', 'start', ph ? 11.5 : f) + tx(bx0, top + 20 + (ph ? f + 6 : 0), nb + ' bikes', 'ilx-gn', 'start', ph ? 11.5 : f);
       fg += tx(18, top + yh - 8, 'Made in ' + yr, 'ilx-note', 'start', 11.5);
       // the two price boards
-      var bw = ph ? W - 16 : Math.min(420, W - yw - 40), bxx = ph ? 8 : yw + 24, by = ph ? top + yh + 14 : top, lh = f + 8;
+      var bw = ph ? W - 16 : Math.min(420, W - yw - 40), bxx = ph ? 8 : yw + 24, by = ph ? top + yh + 14 : top, lh = f + 10;
       function board(y, title, t, cls, total){
         var o = '<rect class="ilx-board ' + cls + '" x="' + f1(bxx) + '" y="' + f1(y) + '" width="' + f1(bw) + '" height="' + f1(3 * lh + 22) + '" rx="10"/>', s = '';
         s += tx(bxx + 12, y + 18, title, 'ilx-bh ' + cls, 'start', f);
@@ -383,11 +383,11 @@
       var eH = ph ? 150 : 210, s = ph ? 15 : 18;
       out.E = { x: 20, y: top + 40, w: ph ? lfW - 24 : lfW * 0.56 - 16, h: eH, s: s };
       var ux = ph ? 20 : 20 + lfW * 0.56, uw = ph ? lfW - 24 : lfW * 0.44 - 20, uy = ph ? top + 40 + eH + 40 : top + 40;
-      ['uF', 'uS', 'uC'].forEach(function(k, i){ out[k] = { x: ux + 10, y: uy + 24 + i * (ph ? 42 : 66), w: uw - 20, h: ph ? 30 : 46, s: s, line: true }; });
-      var nx = ph ? 20 : lfW + 32, ny = ph ? uy + 3 * 42 + 50 : top + 40, nw = nW - 24;
+      ['uF', 'uS', 'uC'].forEach(function(k, i){ out[k] = { x: ux + 10, y: uy + 32 + i * (ph ? 44 : 66), w: uw - 20, h: ph ? 30 : 46, s: s, line: true }; });
+      var nx = ph ? 20 : lfW + 32, ny = ph ? uy + 3 * 44 + 64 : top + 40, nw = nW - 24;
       ['nRet', 'nStu', 'nOth', 'nDis'].forEach(function(k, i){ out[k] = { x: nx + 8, y: ny + 22 + i * (ph ? 40 : 52), w: nw - 16, h: ph ? 28 : 40, s: s * 0.9, line: true }; });
       out.lf = { x0: 12, x1: 12 + lfW, y: top + 18 }; out.nb = { x: nx - 4, y: ny - 16, w: nw, h: (ph ? 4 * 40 : 4 * 52) + 26 };
-      out.ub = { x: ux, y: uy, w: uw, h: (ph ? 3 * 42 : 3 * 66) + 10 }; out.eb = { x: 12, y: top + 30, w: (ph ? lfW - 8 : lfW * 0.56 - 4), h: eH + 20 };
+      out.ub = { x: ux, y: uy, w: uw, h: (ph ? 3 * 44 : 3 * 66) + 18 }; out.eb = { x: 12, y: top + 30, w: (ph ? lfW - 8 : lfW * 0.56 - 4), h: eH + 20 };
       out.bottom = ph ? ny + 4 * 40 + 40 : top + 40 + Math.max(eH, 3 * 66 + 30, 4 * 52 + 26) + 40;
       return out;
     }
@@ -447,26 +447,26 @@
       // the bank counter: the lender behind it, the borrowing family in front, the loan card between
       var sw = ph ? W - 16 : W * 0.5, sh = ph ? 230 : clamp(g.H0 - 150, 280, 380);
       bg += '<rect class="ilx-bankwall" x="8" y="' + top + '" width="' + f1(sw) + '" height="' + f1(sh) + '" rx="12"/>';
-      var ctr = top + sh * 0.6, L = sh * 0.36;
+      var ctr = top + sh * 0.6, L = sh * (ph ? 0.26 : 0.36);
       // the teller's window: the lender behind the counter, the family in front of it
       bg += '<rect class="ilx-window" x="' + f1(8 + sw * 0.06) + '" y="' + f1(ctr - L * 1.25) + '" width="' + f1(sw * 0.28) + '" height="' + f1(L * 1.25) + '" rx="6"/>';
       bg += figure(8 + sw * 0.2, ctr, L, 'is-e');
       bg += '<rect class="ilx-counter" x="8" y="' + f1(ctr) + '" width="' + f1(sw) + '" height="' + f1(top + sh - ctr) + '"/>';
       bg += figure(8 + sw * 0.62, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.75, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.86, top + sh - 6, L * 0.62, 'is-n');
       fg += tx(8 + sw * 0.2, ctr + 18, 'Lender', 'ilx-gn', 'middle', f) + tx(8 + sw * 0.74, ctr + 18, 'Borrowers', 'ilx-gn', 'middle', f);
-      var cw = Math.min(210, sw * 0.5), cx = 8 + sw * 0.62 - cw / 2, cy = top + 12, ch4 = 4 * (f + 7) + 14;
+      var cw = Math.min(210, sw * 0.5), cx = ph ? 8 + sw - cw - 10 : 8 + sw * 0.62 - cw / 2, cy = top + 12, ch4 = 5 * (f + 10) + 14;
       bg += '<rect class="ilx-card" x="' + f1(cx) + '" y="' + f1(cy) + '" width="' + f1(cw) + '" height="' + f1(ch4) + '" rx="8"/>';
-      fg += tx(cx + 10, cy + 20, 'One-year loan', 'ilx-rh', 'start', f) + tx(cx + 10, cy + 20 + (f + 7), 'Nominal rate ' + n(i, 1) + '%', 'ilx-rl is-i', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 2 * (f + 7), 'Expected inflation ' + n(pe, 1) + '%', 'ilx-rl is-pe', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 3 * (f + 7), 'Planned real rate ' + n(R.planned, 1) + '%', 'ilx-rl', 'start', f - 0.5);
+      fg += tx(cx + 10, cy + 20, 'One-year loan', 'ilx-rh', 'start', f) + tx(cx + 10, cy + 20 + (f + 10), 'Nominal rate ' + n(i, 1) + '%', 'ilx-rl is-i', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 2 * (f + 10), 'Expected inflation ' + n(pe, 1) + '%', 'ilx-rl is-pe', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 3 * (f + 10), 'Planned real rate ' + n(R.planned, 1) + '%', 'ilx-rl', 'start', f - 0.5);
       // who gains: a coin over the one the surprise favours
       var gainW = R.gain === 'borrower' ? 'Borrowers gain' : R.gain === 'lender' ? 'Lender gains' : 'No one gains';
-      if(R.gain !== 'neither'){ var gx = R.gain === 'borrower' ? 8 + sw * 0.685 : 8 + sw * 0.2, gy = R.gain === 'borrower' ? top + sh - 6 - L * 1.3 - 14 : ctr - L * 1.3 - 14; bg += '<circle class="ilx-coin is-0" cx="' + f1(gx) + '" cy="' + f1(gy) + '" r="10"/><text class="ilx-cs" x="' + f1(gx) + '" y="' + f1(gy + 4) + '" text-anchor="middle" style="font-size:11.5px">$</text>'; }
-      fg += tx(cx + cw / 2, cy + ch4 + 20, gainW, 'ilx-gain is-' + R.gain, 'middle', f);
+      if(R.gain !== 'neither'){ var gx = R.gain === 'borrower' ? 8 + sw * 0.95 - 12 : 8 + sw * 0.2, gy = R.gain === 'borrower' ? top + sh - L * 0.75 : ctr - L * 1.3 - 14; bg += '<circle class="ilx-coin is-0" cx="' + f1(gx) + '" cy="' + f1(gy) + '" r="10"/><text class="ilx-cs" x="' + f1(gx) + '" y="' + f1(gy + 4) + '" text-anchor="middle" style="font-size:11.5px">$</text>'; }
+      fg += tx(cx + 10, cy + 20 + 4 * (f + 10), gainW, 'ilx-gain is-' + R.gain, 'start', f);
       // the percent ruler: nominal up from 0, inflation down from its tip, the real rate is what is left
       var rx0 = ph ? 50 : 8 + sw + 70, rx1 = ph ? W - 50 : W - 40, ry0 = ph ? top + sh + 40 : top + 20, ry1 = ph ? ry0 + 250 : top + sh + 80;
-      g.ru = { y0: ry0, y1: ry1, top: 12, bot: -4, xi: rx0 + (rx1 - rx0) * 0.22, xp: rx0 + (rx1 - rx0) * 0.5, xr: rx0 + (rx1 - rx0) * 0.78 };
+      g.ru = { y0: ry0, y1: ry1, top: 12, bot: -10, xi: rx0 + (rx1 - rx0) * 0.22, xp: rx0 + (rx1 - rx0) * 0.5, xr: rx0 + (rx1 - rx0) * 0.78 };
       var R0 = g.ru;
       bg += '<rect class="ilx-rulerbg" x="' + f1(rx0 - 34) + '" y="' + f1(ry0 - 10) + '" width="' + f1(rx1 - rx0 + 44) + '" height="' + f1(ry1 - ry0 + 20) + '" rx="10"/>';
-      for(var v = -4; v <= 12; v += 2){ var yy = rY(v); bg += '<path class="ilx-grid' + (v === 0 ? ' is-zero' : '') + '" d="M' + f1(rx0) + ' ' + f1(yy) + 'H' + f1(rx1) + '"/>'; fg += tx(rx0 - 8, yy + 4, (v < 0 ? '−' : '') + Math.abs(v) + '%', 'ilx-tk', 'end', 11.5); }
+      for(var v = -10; v <= 12; v += 2){ var yy = rY(v); bg += '<path class="ilx-grid' + (v === 0 ? ' is-zero' : '') + '" d="M' + f1(rx0) + ' ' + f1(yy) + 'H' + f1(rx1) + '"/>'; fg += tx(rx0 - 8, yy + 4, (v < 0 ? '−' : '') + Math.abs(v) + '%', 'ilx-tk', 'end', 11.5); }
       function arrow(x, a, b, cls){ var y0 = rY(a), y1 = rY(b), up = y1 < y0, hd = Math.min(10, Math.abs(y1 - y0)); return Math.abs(y1 - y0) < 0.5 ? '' : '<path class="ilx-ar ' + cls + '" d="M' + f1(x) + ' ' + f1(y0) + 'V' + f1(y1 + (up ? hd : -hd)) + '"/><path class="ilx-ah ' + cls + '" d="M' + f1(x - 7) + ' ' + f1(y1 + (up ? hd : -hd)) + 'L' + f1(x) + ' ' + f1(y1) + 'L' + f1(x + 7) + ' ' + f1(y1 + (up ? hd : -hd)) + 'Z"/>'; }
       bg += arrow(R0.xi, 0, i, 'is-i') + arrow(R0.xp, i, i - pi, 'is-pi') + arrow(R0.xr, 0, real, 'is-r');
       bg += '<path class="ilx-dash" d="M' + f1(R0.xi) + ' ' + f1(rY(i)) + 'H' + f1(R0.xp) + 'M' + f1(R0.xp) + ' ' + f1(rY(real)) + 'H' + f1(R0.xr) + '"/>';

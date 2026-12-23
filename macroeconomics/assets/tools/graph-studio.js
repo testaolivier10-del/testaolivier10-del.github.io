@@ -95,7 +95,7 @@
     var gSel = gPick.querySelector('select'), sSel = sPick.querySelector('select');
     var resetB = el('button', 'gsx-btn gsx-reset'); resetB.type = 'button'; resetB.textContent = 'Start over';
     var vSw = el('div', 'gsx-vsw'); vSw.setAttribute('role', 'group'); vSw.setAttribute('aria-label', 'Which graph to show');
-    var pracB = el('button', 'gsx-btn gsx-prac'); pracB.type = 'button'; pracB.textContent = 'Practise drawing it';
+    var pracB = el('button', 'gsx-btn gsx-prac'); pracB.type = 'button'; pracB.textContent = 'Practice drawing it';
     [gPick, sPick, resetB, vSw, pracB].forEach(function(x){ layer.el.appendChild(x); });
     var lines = el('div', 'gsx-lines');
     var cause0 = K.cause({ label: 'What happens' }), lastCause = '';
@@ -323,7 +323,7 @@
         bg += gd.svg;
         for(var b = 0; b < 3; b++) bg += person(sx + sw + 22 * s + b * 16 * s, ground, 7 * s, b);
         bg += tree(cx0 + room * 0.95, 60 * s);
-        lab(sx + sw / 2, top - 6, cap(good));
+        lab(sx + sw / 2, top + 14 * s + 15, cap(good));
         signs.push(['Price', dy('price'), 'is-y'], [ph ? cnt + ' sold' : 'Sold: ' + cnt + ' bags', dy('quantity'), 'is-x']);
       } else if(gid === 'adas'){
         var lit = Math.round(2.4 * q), nb = ph ? 4 : 6, bw = Math.min(room / nb - 8, 52 * s), total = 0, per2 = Math.ceil(26 / nb);
@@ -353,7 +353,7 @@
         var cr = bk + bkw + 26 * s, crh = Math.min(avail * 0.95, 96 * s);
         bg += '<path class="gsx-crane" d="M' + f1(cr) + ' ' + f1(ground) + 'V' + f1(ground - crh) + 'H' + f1(cr + 54 * s) + 'M' + f1(cr) + ' ' + f1(ground - crh + 8) + 'L' + f1(cr + 16) + ' ' + f1(ground - crh) + 'M' + f1(cr + 48 * s) + ' ' + f1(ground - crh) + 'V' + f1(ground - crh * 0.55) + '"/>';
         bg += building(cr + 10 * s, ground, 46 * s, crh * 0.42, 'is-1', 2, 2, 0);
-        lab(cx0 + 26 * s, ground + 15, 'Savers'); lab(bk + bkw / 2, ground - bkh - 6, 'Lent'); lab(cr + 30 * s, ground + 15, 'Borrowers');
+        lab(cx0 + 26 * s, ground + 15, 'Savers'); lab(bk + bkw / 2, ground - bkh + 16, 'Lent'); lab(cr + 30 * s, ground + 15, 'Borrowers');
         signs.push(['Real interest rate', dy('real interest rate'), 'is-y'], [ph ? n4 + ' lent' : 'Lent: ' + n4 + ' coins', dy('quantity of loanable funds'), 'is-x']);
       } else if(gid === 'phillips'){
         var pp = ptAt(st.dpt) || eqPh(), un = Math.max(0, Math.round(2 * pp[0])), e0p = G.eq(spec, {}) || [5, 5];
@@ -381,7 +381,7 @@
         var hw = (isl - 40) / 2;
         bg += grid(nx, ix + 16, ix + 16 + hw, ground - 2, 11 * z, 3, function(x, y, w){ return '<rect class="gsx-gx" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w) + '" rx="2"/>'; }).svg;
         bg += grid(ny, ix + 24 + hw, ix + 24 + 2 * hw, ground - 2, 11 * z, 3, function(x, y, w){ return '<circle class="gsx-gy" cx="' + f1(x + w / 2) + '" cy="' + f1(y + w / 2) + '" r="' + f1(w / 2) + '"/>'; }).svg;
-        lab(ix + 16 + hw / 2, ground + 15, nx + ' ' + (nmz.x || 'Good A').toLowerCase()); lab(ix + 24 + hw * 1.5, ground + 15, ny + ' ' + (nmz.y || 'Good B').toLowerCase());
+        var wx = (nmz.x || 'Good A').toLowerCase(), wy = (nmz.y || 'Good B').toLowerCase(); if(ph){ wx = wx.split(' ')[0]; wy = wy.split(' ')[0]; } lab(ix + 16, ground + 15, nx + ' ' + wx, 'start'); lab(ix + 24 + 2 * hw, ground + 15, ny + ' ' + wy, 'end');
         signs.push([rg === 'on' ? 'On the curve' : rg === 'inside' ? 'Inside' : 'Outside', null, 'is-' + rg], [ph ? (rg === 'outside' ? 'Out of reach' : rg === 'on' ? 'Efficient' : 'Idle resources') : cap(REGION[rg]), null, 'is-' + rg]);
       }
       // the signs on the right, stacked, never over the drawing
