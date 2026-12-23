@@ -774,21 +774,21 @@
       case 'factory': case 'heavy': case 'transition': if(t === 'transition' && r() < 0.5) return house(x, y, s * 0.8, 'x-old', j); return '<path class="x-fac" d="M' + f1(x - s) + ' ' + f1(y + s * 0.6) + 'v' + f1(-s * 0.9) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 0.4) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 0.4) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 1.3) + 'z"/>' + (t === 'heavy' || r() < 0.3 ? '<rect class="x-chim" x="' + f1(x + s * 0.5) + '" y="' + f1(y - s * 1.3) + '" width="' + f1(s * 0.3) + '" height="' + f1(s * 1.2) + '"/>' : '');
       case 'working': return house(x, y, s * 0.62, 'x-small', j) + house(x + s * 0.8, y + s * 0.5, s * 0.62, 'x-small', j);
       case 'middle': return house(x, y, s * 0.85, 'x-mid', j);
-      case 'commuter': return r() < 0.55 ? house(x, y, s * 0.9, 'x-mid', j) : tree(x, y, s * 0.7);
-      case 'rich': return r() < 0.5 ? house(x, y, s * 1.15, 'x-big', j) + '<rect class="x-pool" x="' + f1(x + s * 0.7) + '" y="' + f1(y - s * 0.2) + '" width="' + f1(s * 0.5) + '" height="' + f1(s * 0.35) + '" rx="1"/>' : tree(x, y, s * 0.75);
+      case 'commuter': return r() < 0.55 ? house(x, y, s * 0.9, 'x-mid', j) : xtree(x, y, s * 0.7);
+      case 'rich': return r() < 0.5 ? house(x, y, s * 1.15, 'x-big', j) + '<rect class="x-pool" x="' + f1(x + s * 0.7) + '" y="' + f1(y - s * 0.2) + '" width="' + f1(s * 0.5) + '" height="' + f1(s * 0.35) + '" rx="1"/>' : xtree(x, y, s * 0.75);
       case 'squatter': return '<path class="x-tin" d="M' + f1(x - s * 0.5 + j()) + ' ' + f1(y - s * 0.3) + 'h' + f1(s * 0.8) + 'l' + f1(s * 0.15) + ' ' + f1(s * 0.6) + 'h' + f1(-s * 0.9) + 'z"/><path class="x-tin2" d="M' + f1(x + s * 0.3) + ' ' + f1(y + s * 0.1 + j()) + 'h' + f1(s * 0.6) + 'v' + f1(s * 0.5) + 'h' + f1(-s * 0.6) + 'z"/>';
       case 'market': case 'stalls': return '<rect class="x-stall" x="' + f1(x - s * 0.5) + '" y="' + f1(y - s * 0.35) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/><rect class="x-stall2" x="' + f1(x + s * 0.2) + '" y="' + f1(y) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/>';
       case 'port': return r() < 0.5 ? '<rect class="x-crate" x="' + f1(x - s * 0.6) + '" y="' + f1(y - s * 0.3) + '" width="' + f1(s * 1.2) + '" height="' + f1(s * 0.5) + '"/>' : '<rect class="x-shed" x="' + f1(x - s * 0.8) + '" y="' + f1(y - s * 0.5) + '" width="' + f1(s * 1.5) + '" height="' + f1(s) + '"/>';
       case 'town': return house(x, y, s * 0.8, 'x-mid', j);
       case 'dairy': return r() < 0.5 ? '<rect class="x-plot" x="' + f1(x - s * 0.7) + '" y="' + f1(y - s * 0.4) + '" width="' + f1(s * 1.2) + '" height="' + f1(s * 0.8) + '"/>' : cow(x, y, s * 0.55);
-      case 'forest': return tree(x + j(), y + j(), s * 0.9) + tree(x + s * 0.6, y + s * 0.5, s * 0.75);
+      case 'forest': return xtree(x + j(), y + j(), s * 0.9) + xtree(x + s * 0.6, y + s * 0.5, s * 0.75);
       case 'grain': case 'fields': return '<path class="x-row" d="M' + f1(x - s) + ' ' + f1(y - s * 0.3) + 'h' + f1(s * 1.8) + 'M' + f1(x - s) + ' ' + f1(y + s * 0.2) + 'h' + f1(s * 1.8) + '"/>';
       case 'ranch': return r() < 0.35 ? cow(x + j(), y + j(), s * 0.6) : '<path class="x-grass" d="M' + f1(x) + ' ' + f1(y) + 'l' + f1(-s * 0.25) + ' ' + f1(-s * 0.5) + 'M' + f1(x) + ' ' + f1(y) + 'l' + f1(s * 0.25) + ' ' + f1(-s * 0.5) + '"/>';
     }
     return '';
   }
   function house(x, y, s, cls, j){ var dx = j(), dy = j(); return '<rect class="x-h ' + cls + '" x="' + f1(x - s / 2 + dx) + '" y="' + f1(y - s / 2 + dy) + '" width="' + f1(s) + '" height="' + f1(s * 0.8) + '"/><path class="x-roof" d="M' + f1(x - s / 2 + dx) + ' ' + f1(y - s / 2 + dy) + 'L' + f1(x + s / 2 + dx) + ' ' + f1(y + s * 0.3 + dy) + '"/>'; }
-  function tree(x, y, s){ return '<circle class="x-tree" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(s * 0.55) + '"/>'; }
+  function xtree(x, y, s){ return '<circle class="x-tree" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(s * 0.55) + '"/>'; }
   function cow(x, y, s){ return '<ellipse class="x-cow" cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(s * 0.9) + '" ry="' + f1(s * 0.5) + '"/><circle class="x-cowh" cx="' + f1(x + s * 0.85) + '" cy="' + f1(y - s * 0.2) + '" r="' + f1(s * 0.3) + '"/>'; }
 
   /* Read the map: an invented city (or plain) drawn by the model, turned and resized for each problem; A marks one
@@ -796,7 +796,7 @@
   var READ_Q = { 'von-thunen': 'This invented farming region around one market town is drawn as the von Thünen model expects. What does the model expect at A?' };
   function readStep(r, ctx){
     var id = ctx.id, rot = SZ[id].wedges || SZ[id].patches ? r.pick([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]) : 0, widths = null;
-    if(SZ[id].rings && !SZ[id].core && !SZ[id].wedges && !SZ[id].patches){ var base = SZ[id].rings.map(function(z){ return z[0]; }).concat([1]); widths = base.map(function(v, i){ return i === 0 || i === base.length - 1 ? v : r1(v + (r() - 0.5) * 0.06); }); }
+    if(SZ[id].rings && !SZ[id].core && !SZ[id].wedges && !SZ[id].patches){ var base = SZ[id].rings.map(function(z){ return z[0]; }).concat([1]); widths = base.map(function(v, i){ return i === 0 || i === base.length - 1 ? v : r2(v + (r() - 0.5) * 0.06); }); }
     var p = { rot: rot, widths: widths }, Z = zones(id, p).filter(function(z){ return z.name && z.name !== 'CBD' && z.name !== 'Market town'; });
     var names = []; Z.forEach(function(z){ if(names.indexOf(z.name) < 0) names.push(z.name); });
     var want, pt = null, tries = 0;
@@ -805,8 +805,8 @@
     function spotFor(want){ var pt = null, tries = 0;
     // a spot well inside the zone: the same zone a little way off in every direction (patches: near their middle)
     var zw = Z.filter(function(z){ return z.name === want; }), zp = zw[Math.floor(r() * zw.length)];
-    if(zp.kind === 'patch') pt = [r1(zp.x + (r() - 0.5) * zp.r * 0.5), r1(zp.y + (r() - 0.5) * zp.r * 0.5)];
-    while(!pt && tries++ < 600){ var a = r() * 2 * Math.PI, d = Math.sqrt(r()) * 0.93, x = r1(d * Math.cos(a)), y = r1(d * Math.sin(a)), z = zoneAt(id, p, x, y); if(z && z.name === want){
+    if(zp.kind === 'patch') pt = [r2(zp.x + (r() - 0.5) * zp.r * 0.5), r2(zp.y + (r() - 0.5) * zp.r * 0.5)];
+    while(!pt && tries++ < 600){ var a = r() * 2 * Math.PI, d = Math.sqrt(r()) * 0.93, x = r2(d * Math.cos(a)), y = r2(d * Math.sin(a)), z = zoneAt(id, p, x, y); if(z && z.name === want){
         var ok = [[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]].every(function(q){ var w = zoneAt(id, p, x + q[0], y + q[1]); return w && w.name === want; }); if(ok) pt = [x, y]; } }
     if(pt && (!zoneAt(id, p, pt[0], pt[1]) || zoneAt(id, p, pt[0], pt[1]).name !== want)) pt = null;
     return pt; }
@@ -814,9 +814,9 @@
     var why = function(n){ return WHY_ZONE[id] && WHY_ZONE[id][n] || n + ' is elsewhere on this drawing.'; };
     var step = choiceFrom({ t: want, why: why(want) }, others.map(function(n){ return { t: n, why: 'Not at A. ' + why(n) }; }), { key: 'apply', fig: 'read', practice: '2.B', level: 'apply',
       label: '<b>Read the map.</b> ' + (READ_Q[id] || 'This invented city is drawn as the ' + ctx.name.replace(/ model$/, '') + ' model expects, turned to fit its site. What does the model expect at A?') });
-    return { fig: { kind: 'scene', id: id, rot: rot, widths: widths, seed: 3 + Math.floor(r() * 9), mark: [r1(pt[0]), r1(pt[1])] }, steps: [step], say: want + ' at A' };
+    return { fig: { kind: 'scene', id: id, rot: rot, widths: widths, seed: 3 + Math.floor(r() * 9), mark: [r2(pt[0]), r2(pt[1])] }, steps: [step], say: want + ' at A' };
   }
-  function r1(v){ return Math.round(v * 100) / 100; }
+  function r2(v){ return Math.round(v * 100) / 100; }
   // why each zone sits where it does (said when it is the answer, or when it is picked by mistake)
   var WHY_ZONE = {
     'von-thunen': { 'Market gardening and dairying': 'Vegetables and milk spoil fast and are heavy to cart, so they are grown in the ring next to the market.', 'Forest (wood and fuel)': 'Wood is heavy and needed in town every day, so in von Thünen’s day the forest ring came second.', 'Grain and field crops': 'Grain keeps well and is lighter for its value than wood, so it grows in the third ring.', 'Livestock ranching': 'Animals walk to market, so grazing takes the cheap, far land in the outer ring.' },

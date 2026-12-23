@@ -523,9 +523,9 @@
     var steps3 = [
       choice('which', name(gapId) + ' has ' + vals[gapId] + '%. Which class does it belong to on this legend?', [
         ['None: the legend skips 20% to 24%, so it fits no class.', 'Right. The classes must meet: there is no class for 20% to 24%.'],
-        ['0% to 19%', vals[gapId] + '% is more than 19%.'],
-        ['25% to 49%', vals[gapId] + '% is less than 25%.'],
-        ['50% to 100%', 'That class starts at 50%.']
+        ['0% to 19%, the lowest class on the legend', vals[gapId] + '% is more than 19%.'],
+        ['25% to 49%, the class just above the gap in the legend', vals[gapId] + '% is less than 25%.'],
+        ['50% to 100%, the highest of the three classes on the legend', 'That class starts at 50%.']
       ], { fixed: true }),
       choice('fix', 'Which change fixes the legend?', [
         ['Make the classes meet with no gap, such as 0% to 19%, 20% to 49%, 50% to 100%.', 'Right. Every value then fits exactly one class.'],
