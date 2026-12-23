@@ -54,6 +54,24 @@ function errorEffect(exp, id, P, xs, truth) {
     case 'buoyancy:zero': pts = T(x => [x, truth(x) + 0.2]); break;
     case 'buoyancy:diam': pts = T(x => [x, truth(x)]); Pd = { ...P, D: P.D * 0.9 }; break;
     case 'buoyancy:rise': pts = T(x => [x, P.m * g - P.rho * g * Math.PI * (P.D / 200) ** 2 * x * 1.08]); break;
+    case 'ramp:clock': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'ramp:short': pts = T(x => [x, truth(x) * 0.96]); break;
+    case 'ramp:heavy': pts = T(x => [x, truth(x)]); break;
+    case 'pendulum:eleven': pts = T(x => [x, truth(x) * 1.1]); break;
+    case 'pendulum:mass': pts = T(x => [x, truth(x)]); break;
+    case 'pendulum:stretch': pts = T(x => [x * 0.97, truth(x)]); break;
+    case 'spring:hanger': pts = T(x => [x - 0.05, truth(x)]); break;
+    case 'spring:bal': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'spring:cheap': pts = T(x => [x, truth(x) * 1.02]); break;
+    case 'atwood:bal': pts = T(x => [x * 1.02, truth(x)]); break;
+    case 'atwood:det2': pts = T(x => [x, truth(x) * 1.04]); break;
+    case 'atwood:tilt': pts = T(x => [x, truth(x) + 0.1]); break;
+    case 'pulley:small': pts = T(x => [x, truth(x)]); Pd = { ...P, r: P.r * 0.9 }; break;
+    case 'pulley:bal': pts = T(x => [x * 1.03, truth(x)]); break;
+    case 'pulley:higher': pts = T(x => [x, truth(x)]); break;
+    case 'buoyancy:diamL': pts = T(x => [x, truth(x)]); Pd = { ...P, D: P.D * 1.1 }; break;
+    case 'buoyancy:scale': pts = T(x => [x, truth(x) * 1.03]); break;
+    case 'buoyancy:mark': pts = T(x => [x - 0.01, truth(x)]); break;
     default: return null;
   }
   const v = TARGET[exp](lsq(pts).m, Pd), d = (v - base) / Math.abs(base);

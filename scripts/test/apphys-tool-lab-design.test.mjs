@@ -89,3 +89,74 @@ test('lab-design: the validator catches planted mistakes', () => {
     assert.ok(check(data, map).some(x => /target/.test(x)));
   } finally { LD.generate = orig; }
 });
+
+/* ---------------------------------------------------------------- tools v2 depth (docs/tools-v2-builder-brief.md,
+   "Depth, not just breadth"): every kind of problem draws from a deep pool on its own (floors on different problems and
+   different final answers over 3000 seeds), and no choice key is given away by being the only longest option. */
+function v2Pool(gen, ctxs, kindOf, N = 3000) {
+  const by = {};
+  for (let i = 1; i <= N; i++) for (const c of ctxs) for (const t of (kindOf(c))) {
+    const p = gen(V2M.rng(i * 7919 + 13), c, t), k = p.type || c.id, last = p.steps[p.steps.length - 1];
+    const b = by[k] || (by[k] = { probs: new Set(), ans: new Set(), long: {}, pos: {} });
+    b.probs.add(p.text + JSON.stringify(p.values));
+    b.ans.add(String(last.cell ? V2M.sig(last.cell.answer, 4) : last.options[last.correct]));
+    for (const s of p.steps) if (s.kind === 'choice') {
+      const L = s.options.map(o => String(o).replace(/<[^>]+>/g, '').length), mx = Math.max(...L), x = b.long[s.key] || (b.long[s.key] = [0, 0]);
+      x[1]++; if (L.filter(v => v === mx).length === 1 && L[s.correct] === mx) x[0]++;
+      if (s.fixed) (b.pos[s.key] || (b.pos[s.key] = new Set())).add(s.correct);
+    }
+  }
+  return by;
+}
+
+const { M: V2M, model: V2 } = runtime('lab-design');
+const V2D = JSON.parse(readFileSync(new URL('../../physics/data/tools/lab-design.json', import.meta.url), 'utf8'));
+const V2POOL = v2Pool((r, c) => V2.generate(r, c), V2D.contexts, () => [undefined]);
+
+test('tools v2: every experiment draws from a deep pool (3000 seeds)', () => {
+  for (const c of V2D.contexts) {
+    const b = V2POOL[c.exp]; assert.ok(b, c.exp);
+    assert.ok(b.probs.size >= 2500, `${c.exp}: ${b.probs.size} different problems`);
+    assert.equal(b.ans.size, 3, `${c.exp}: the slip question keys all three effects`);
+    const ex = V2.EXPS[c.exp]; assert.ok(ex.errors.length >= 6, `${c.exp}: ${ex.errors.length} slips`);
+    assert.deepEqual([...new Set(ex.errors.map(e => e.effect))].sort(), [0, 1, 2], `${c.exp}: slips of all three effects`);
+    // the quantity from the slope differs from problem to problem (the data scatter as real data do)
+    const q = new Set(); for (let i = 1; i <= 600; i++) q.add(V2M.sig(V2.generate(V2M.rng(i * 31 + 7), c).values.target, 4));
+    assert.ok(q.size >= 300, `${c.exp}: ${q.size} different results from the slope (of 600)`);
+  }
+});
+
+test('tools v2 Explore bench: readings scatter like real data, the straight pairs give back the hidden value, every slip moves the result the way it says', () => {
+  const B = V2.bench;
+  for (const [id, b] of Object.entries(B.BENCH)) {
+    const r = V2M.rng(17), xs = B.spread(b, 8);
+    // two readings at one setting differ by a few ms, and always print to 1 ms
+    const a = B.reading(b, xs[3], r), c2 = B.reading(b, xs[3], r);
+    assert.ok(Math.abs(a - c2) < 0.02, `${id}: repeat readings ${a} and ${c2}`);
+    assert.equal(Math.round(a * 1000) / 1000, a);
+    const rows = xs.map(x => [x, B.reading(b, x, r)]);
+    for (const key of Object.keys(b.lines)) {
+      const [xid, yid] = key.split('|'), xi = b.xs.findIndex(o => o.id === xid), yi = b.ys.findIndex(o => o.id === yid);
+      const A = B.analyse(b, rows, xi, yi);
+      assert.ok(A.fit.r2 > 0.999, `${id} ${key}: straight (r² ${A.fit.r2})`);
+      assert.ok(Math.abs(A.q - b.truth(b.P)) / b.truth(b.P) < 0.03, `${id} ${key}: ${A.q} for ${b.truth(b.P)}`);
+    }
+    // a curved pair is never called a line
+    for (let xi = 0; xi < b.xs.length; xi++) for (let yi = 0; yi < b.ys.length; yi++) if (!B.lineOf(b, xi, yi)) assert.equal(B.analyse(b, rows, xi, yi).fit, null);
+    const k0 = Object.keys(b.lines)[0].split('|'), xi0 = b.xs.findIndex(o => o.id === k0[0]), yi0 = b.ys.findIndex(o => o.id === k0[1]);
+    const base = B.analyse(b, rows, xi0, yi0).q;
+    for (const mk of b.mistakes) {
+      const q = B.withMistake(b, rows, mk, xi0, yi0).q, d = (q - base) / base;
+      const got = Math.abs(d) < 0.002 ? 'same' : d > 0 ? 'larger' : 'smaller';
+      assert.equal(got, mk.effect, `${id} ${mk.id}: ${base} → ${q}`);
+      assert.ok(mk.chip.split(' ').length <= 3, `${id} ${mk.id}: chip "${mk.chip}" is 1 to 3 words`);
+    }
+  }
+});
+
+test('tools v2: no choice key is the only longest option most of the time, and a fixed order never pins the key', () => {
+  for (const [k, b] of Object.entries(V2POOL)) {
+    for (const [s, x] of Object.entries(b.long)) assert.ok(x[0] / x[1] <= 0.5, `${k} ${s}: the key is the only longest option in ${x[0]} of ${x[1]}`);
+    for (const [s, set] of Object.entries(b.pos)) assert.ok(set.size > 1, `${k} ${s}: a fixed order always keys the same position`);
+  }
+});

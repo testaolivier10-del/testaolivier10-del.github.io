@@ -28,6 +28,8 @@ const DIMS = {
   halfmv2: [2, 1, -2], mgh: [2, 1, -2], kx: [1, 1, -2], halfkx2: [2, 1, -2], fv: [2, 1, -3], wt: [2, 1, -3], mv: [1, 1, -1],
   ft: [1, 1, -1], mr2: [2, 1, 0], pend: [0, 0, 1], springT: [0, 0, 1], rhogh: [-1, 1, -2], fa: [-1, 1, -2], rhovg: [1, 1, -2],
   av: [3, 0, -1], sqrt2gh: [1, 0, -1],
+  // added with the tools v2 depth pass (docs/tools-v2-phys-scaling-drills-brief.md), each worked out by hand
+  vt: [1,  0,  0], ah: [3,  0,  0], at: [1,  0,  -1], v2a: [1,  0,  0], mg: [1,  1,  -2], fm: [1,  0,  -2], mgk: [1,  0,  0], kxm: [1,  0,  -2], mv2r: [1,  1,  -2], fd: [2,  1,  -2], sqrt2km: [1,  0,  -1], pt: [2,  1,  -2], pv: [1,  1,  -2], pm: [1,  0,  -1], ftm: [1,  0,  -1], jt: [1,  1,  -2], iw2: [2,  1,  -2], pa: [1,  1,  -2], mrho: [3,  0,  0], rhov: [0,  1,  0], vdt: [3,  0,  -1],
 };
 // Conversion -> factor (value in the SI unit = value × factor).
 const K = { kmh: 1000 / 3600, g: 1e-3, cm: 1e-2, mm: 1e-3, cm2: 1e-4, cm3: 1e-6, gcm3: 1e3, min: 60, L: 1e-3, kN: 1e3 };

@@ -18,7 +18,9 @@
     "dt",
     "dvdt",
     "rho",
-    "lw"
+    "lw",
+    "vt",
+    "ah"
    ],
    "convs": [
     "kmh",
@@ -61,7 +63,9 @@
     "vat"
    ],
    "exprs": [
-    "halfat2"
+    "halfat2",
+    "at",
+    "v2a"
    ]
   },
   {
@@ -88,7 +92,9 @@
     "newton"
    ],
    "exprs": [
-    "ma"
+    "ma",
+    "mg",
+    "fm"
    ]
   },
   {
@@ -115,7 +121,9 @@
     "spring"
    ],
    "exprs": [
-    "kx"
+    "kx",
+    "mgk",
+    "kxm"
    ]
   },
   {
@@ -130,7 +138,8 @@
     "centripetal"
    ],
    "exprs": [
-    "v2r"
+    "v2r",
+    "mv2r"
    ]
   },
   {
@@ -145,7 +154,9 @@
     "ke"
    ],
    "exprs": [
-    "halfmv2"
+    "halfmv2",
+    "fd",
+    "sqrt2km"
    ]
   },
   {
@@ -178,7 +189,9 @@
    ],
    "exprs": [
     "fv",
-    "wt"
+    "wt",
+    "pt",
+    "pv"
    ]
   },
   {
@@ -193,7 +206,8 @@
     "momentum"
    ],
    "exprs": [
-    "mv"
+    "mv",
+    "pm"
    ]
   },
   {
@@ -207,7 +221,9 @@
     "impulse"
    ],
    "exprs": [
-    "ft"
+    "ft",
+    "ftm",
+    "jt"
    ]
   },
   {
@@ -241,10 +257,14 @@
    "topic": "rotational-kinetic-energy",
    "types": [
     "factor",
-    "combo"
+    "combo",
+    "units"
    ],
    "relations": [
     "rotke"
+   ],
+   "exprs": [
+    "iw2"
    ]
   },
   {
@@ -299,7 +319,8 @@
    ],
    "exprs": [
     "rhogh",
-    "fa"
+    "fa",
+    "pa"
    ]
   },
   {
@@ -314,7 +335,9 @@
     "buoyant"
    ],
    "exprs": [
-    "rhovg"
+    "rhovg",
+    "mrho",
+    "rhov"
    ]
   },
   {
@@ -330,7 +353,8 @@
    ],
    "exprs": [
     "av",
-    "sqrt2gh"
+    "sqrt2gh",
+    "vdt"
    ]
   }
  ]

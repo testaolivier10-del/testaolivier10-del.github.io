@@ -49,7 +49,7 @@ export function check(data, map) {
       const b = BETA[v.ask], vb = Math.sqrt(2 * g * v.h / (1 + b));
       // Check against energy directly: m g h = ½ m v² + ½ (b m r²)(v/r)².
       if (!close(v.m * g * v.h, 0.5 * v.m * vb ** 2 + 0.5 * b * v.m * vb ** 2, 1e-9)) errs.push(`${w}: energy does not balance`);
-      eq('v', vb); eq('frac', b / (1 + b));
+      eq('v', vb); eq('frac', b / (1 + b)); eq('Kr', b / (1 + b) * v.m * g * v.h);
       const order = [...v.pick].sort((x, y) => BETA[x] - BETA[y]);
       if (key('first') !== v.pick.indexOf(order[0])) errs.push(`${w}: the winner is wrong`);
       if (key('last') !== v.pick.indexOf(order[2])) errs.push(`${w}: the last is wrong`);

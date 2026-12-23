@@ -76,11 +76,14 @@
       errors: [
         { id: 'zero', text: 'The motion detector\'s zero was set wrong, so every distance reads 5 cm too large.', effect: 2, why: 'Adding 5 cm to every x moves the whole line up: the intercept changes, the slope does not, so a is unchanged.' },
         { id: 'cal', text: 'The detector was calibrated wrong and reads every distance 3% too large.', effect: 0, why: 'Every x is 3% too large, so every Δx and the slope are 3% too large, and a = 2 × slope comes out too large.' },
-        { id: 'angle', text: 'The ramp was steeper than the student wrote down.', effect: 2, why: 'The angle is not used to get a from the graph. The measured motion is the real one, so the a from the slope is still right.' }
+        { id: 'angle', text: 'The ramp was steeper than the student wrote down.', effect: 2, why: 'The angle is not used to get a from the graph. The measured motion is the real one, so the a from the slope is still right.' },
+        { id: 'clock', text: 'The detector\'s clock reads every time 2% too large.', effect: 1, why: 'Every t is 2% too large, so every t² is 4% too large: the slope of x against t² is smaller and a = 2 × slope comes out too small.' },
+        { id: 'short', text: 'The detector reads every distance 4% too small.', effect: 1, why: 'Every x is 4% too small, so every Δx and the slope are 4% too small, and a = 2 × slope comes out too small.' },
+        { id: 'heavy', text: 'A heavier cart was used on the same ramp.', effect: 2, why: 'Down a low friction ramp the acceleration does not depend on the mass, and the graph measures the real motion: a from the slope is the same.' }
       ]
     },
     pendulum: {
-      id: 'pendulum', name: 'Pendulum', topic: 'shm-period',
+      id: 'pendulum', name: 'Pendulum', topic: 'shm-period', ivShort: 'length of the string',
       wrongInst: [['scale','stopwatch'],['meterstick','balance'],['stopwatch','meterstick']], control: 'mass of the bob',
       setup: 'A small bob hangs on a light string from a clamp. The student sets the length, releases the bob from 10° and times 10 full swings with a stopwatch.',
       iv: { sym: 'L', name: 'length of the string (to the bob\'s center)', unit: 'm', min: 0.20, max: 1.20, step: 0.05, inst: 'meterstick', d: 2 },
@@ -109,7 +112,10 @@
       errors: [
         { id: 'top', text: 'Every length was measured to the top of the bob instead of its center, so each L is short by the bob\'s radius.', effect: 2, why: 'The same amount is missing from every L: the line shifts sideways, its slope does not change, so g is unchanged.' },
         { id: 'big', text: 'The bob was released from 45° instead of a small angle.', effect: 1, why: 'At a large angle each period is about 4% longer, so every T² is about 8% larger: the slope is larger and g = 4π²/slope comes out smaller.' },
-        { id: 'nine', text: 'The student counted only 9 swings each time but still divided the time by 10.', effect: 0, why: 'Every T is 10% too small, so every T² is 19% too small: the slope is smaller and g = 4π²/slope comes out larger.' }
+        { id: 'nine', text: 'The student counted only 9 swings each time but still divided the time by 10.', effect: 0, why: 'Every T is 10% too small, so every T² is 19% too small: the slope is smaller and g = 4π²/slope comes out larger.' },
+        { id: 'eleven', text: 'The student counted 11 swings each time but still divided the time by 10.', effect: 1, why: 'Every T is 10% too large, so every T² is 21% too large: the slope is larger and g = 4π²/slope comes out smaller.' },
+        { id: 'mass', text: 'A heavier bob of the same size was used for every trial.', effect: 2, why: 'A pendulum\'s period does not depend on the bob\'s mass, so the data and the slope do not change: g is unchanged.' },
+        { id: 'stretch', text: 'An old cloth tape that had stretched was used, so every length reads 3% too small.', effect: 1, why: 'Every L is 3% too small, so the slope T²/L is 3% too large and g = 4π²/slope comes out too small.' }
       ]
     },
     spring: {
@@ -136,12 +142,15 @@
       errors: [
         { id: 'mark', text: 'Each stretch was measured from a mark 2 cm below the spring\'s unstretched end, so every x is 2 cm too small.', effect: 2, why: 'Taking the same 2 cm off every x moves the line down: the slope is the same, so k is unchanged.' },
         { id: 'limit', text: 'The largest masses stretched the spring past its elastic limit, so it stretched more than it should have.', effect: 1, why: 'Those stretches are too large, which pulls the slope up: g/slope gives a smaller k.' },
-        { id: 'read', text: 'The meterstick was read at an angle, and every stretch read 5% too large.', effect: 1, why: 'Every x is 5% too large, so the slope (g/k) is 5% too large and k = g/slope is too small.' }
+        { id: 'read', text: 'The meterstick was read at an angle, and every stretch read 5% too large.', effect: 1, why: 'Every x is 5% too large, so the slope (g/k) is 5% too large and k = g/slope is too small.' },
+        { id: 'hanger', text: 'The hanger\'s own 50 g was left out of every value of m.', effect: 2, why: 'The same 50 g is missing from every m: the line shifts sideways and its slope does not change, so k is unchanged.' },
+        { id: 'bal', text: 'The balance reads every mass 2% too large.', effect: 0, why: 'Every m is 2% too large, so the slope x/m is 2% too small and k = g/slope comes out too large.' },
+        { id: 'cheap', text: 'The meterstick\'s marks are printed 2% too close together, so every stretch reads 2% too large.', effect: 1, why: 'Every x is 2% too large, so the slope g/k is too large and k = g/slope comes out too small.' }
       ]
     },
     atwood: {
       id: 'atwood', name: 'Cart and hanging mass', topic: 'second-law',
-      wrongInst: [['balance','scale'],['detector','balance'],['stopwatch','detector']], control: 'total mass of the cart and the hanging mass',
+      wrongInst: [['balance','scale'],['detector','balance'],['stopwatch','detector']], control: 'the track and the pulley',
       setup: 'A low-friction cart on a level track is pulled by a string over a pulley to a hanging mass. To keep the total mass of the system the same, the student moves slotted masses from the cart to the hanger, and reads the acceleration from a motion detector.',
       iv: { sym: 'm', name: 'hanging mass', unit: 'kg', min: 0.010, max: 0.080, step: 0.010, inst: 'balance', d: 3 },
       dv: { sym: 'a', name: 'acceleration of the cart', unit: 'm/s²', inst: 'detector', res: 0.001, d: 3 },
@@ -163,7 +172,10 @@
       errors: [
         { id: 'fric', text: 'There was a small, constant friction force on the cart.', effect: 2, why: 'Friction subtracts the same force at every m: mg − f = M_total·a. The line moves down (a negative intercept), the slope g/M_total does not change, so M_total is unchanged.' },
         { id: 'det', text: 'The motion detector read every acceleration 3% too small.', effect: 0, why: 'Every a is 3% too small, so the slope g/M_total is too small and M_total = g/slope comes out too large.' },
-        { id: 'hanger', text: 'The student forgot to include the hanger\'s own mass in each value of m.', effect: 2, why: 'The same hanger mass is missing from every m: the line shifts sideways and its slope is unchanged, so M_total is unchanged.' }
+        { id: 'hanger', text: 'The student forgot to include the hanger\'s own mass in each value of m.', effect: 2, why: 'The same hanger mass is missing from every m: the line shifts sideways and its slope is unchanged, so M_total is unchanged.' },
+        { id: 'bal', text: 'The balance reads every hanging mass 2% too large.', effect: 0, why: 'Every m is 2% too large, so the slope a/m is 2% too small and M_total = g/slope comes out too large.' },
+        { id: 'det2', text: 'The motion detector read every acceleration 4% too large.', effect: 1, why: 'Every a is 4% too large, so the slope g/M_total is too large and M_total = g/slope comes out too small.' },
+        { id: 'tilt', text: 'The track tilted slightly downhill toward the pulley.', effect: 2, why: 'The tilt adds the same push along the track at every m: the line moves up (an intercept) but its slope does not change, so M_total is unchanged.' }
       ]
     },
     pulley: {
@@ -179,7 +191,8 @@
         { id: 'a-m', y: 'a', x: 'm', X: function(x){ return x; }, Y: function(y){ return y; }, xl: 'm', xu: 'kg', yl: 'a', yu: 'm/s²', linear: false },
         { id: 'inva-invm', y: '1/a', x: '1/m', X: function(x){ return 1 / x; }, Y: function(y){ return 1 / y; }, xl: '1/m', xu: '1/kg', yl: '1/a', yu: 's²/m', linear: true },
         { id: 'a-invm', y: 'a', x: '1/m', X: function(x){ return 1 / x; }, Y: function(y){ return y; }, xl: '1/m', xu: '1/kg', yl: 'a', yu: 'm/s²', linear: false },
-        { id: 'inva-m', y: '1/a', x: 'm', X: function(x){ return x; }, Y: function(y){ return 1 / y; }, xl: 'm', xu: 'kg', yl: '1/a', yu: 's²/m', linear: false }
+        { id: 'inva-m', y: '1/a', x: 'm', X: function(x){ return x; }, Y: function(y){ return 1 / y; }, xl: 'm', xu: 'kg', yl: '1/a', yu: 's²/m', linear: false },
+        { id: 'inva2-invm', y: '1/a²', x: '1/m', X: function(x){ return 1 / x; }, Y: function(y){ return 1 / (y * y); }, xl: '1/m', xu: '1/kg', yl: '1/a²', yu: 's⁴/m²', linear: false }
       ],
       slopeUnit: 'kg·s²/m',
       best: 'inva-invm',
@@ -190,11 +203,14 @@
       errors: [
         { id: 'rim', text: 'The student used the radius of the wheel\'s rim instead of the smaller spool the string is wound on.', effect: 0, why: 'I = slope × g × r² uses r squared, so a radius that is too large makes I too large (the slope itself is fine).' },
         { id: 'det', text: 'The motion detector read every acceleration 2% too large.', effect: 1, why: 'Every 1/a is 2% too small, so the slope is too small and I = slope × g × r² comes out too small.' },
-        { id: 'axle', text: 'The axle had a little friction, which the student ignored.', effect: 0, why: 'Friction makes every a smaller, and most so for the light masses (large 1/m), so 1/a climbs faster with 1/m: the slope is too large, and so is I.' }
+        { id: 'axle', text: 'The axle had a little friction, which the student ignored.', effect: 0, why: 'Friction makes every a smaller, and most so for the light masses (large 1/m), so 1/a climbs faster with 1/m: the slope is too large, and so is I.' },
+        { id: 'small', text: 'The student used a spool radius 10% smaller than the real one.', effect: 1, why: 'I = slope × g × r² uses r squared, so a radius that is too small makes I too small.' },
+        { id: 'bal', text: 'The balance reads every hanging mass 3% too large.', effect: 0, why: 'Every 1/m is 3% too small, so 1/a climbs faster per recorded 1/m: the slope is larger and I = slope × g × r² comes out too large.' },
+        { id: 'higher', text: 'The whole apparatus was set up on a higher table.', effect: 2, why: 'The height of the table changes nothing about the motion or the readings, so I is unchanged.' }
       ]
     },
     buoyancy: {
-      id: 'buoyancy', name: 'Buoyancy with a spring scale', topic: 'buoyancy',
+      id: 'buoyancy', ivShort: 'depth in the liquid', name: 'Buoyancy with a spring scale', topic: 'buoyancy',
       wrongInst: [['meterstick','balance'],['scale','meterstick'],['stopwatch','scale']], control: 'mass of the cylinder',
       setup: 'A metal cylinder 10 cm tall hangs from a spring scale. The student lowers it into a wide container of liquid in steps, measuring with a meterstick how deep its bottom is below the liquid\'s surface, and reads the scale.',
       iv: { sym: 'd', name: 'depth of the cylinder\'s bottom', unit: 'm', min: 0.010, max: 0.090, step: 0.010, inst: 'meterstick', d: 3 },
@@ -217,7 +233,10 @@
       errors: [
         { id: 'zero', text: 'The spring scale was not zeroed and reads every force 0.20 N too high.', effect: 2, why: 'Adding 0.20 N to every reading moves the line up; the slope does not change, so ρ is unchanged.' },
         { id: 'diam', text: 'The cylinder\'s diameter was measured too small.', effect: 0, why: 'ρ = −slope/(gA): an area that is too small makes ρ too large.' },
-        { id: 'rise', text: 'The liquid level rose as the cylinder went in, but d was measured from where the surface was before.', effect: 0, why: 'The real depth under the surface is a little more than each recorded d, so F drops faster per recorded meter: the slope is steeper and ρ comes out too large.' }
+        { id: 'rise', text: 'The liquid level rose as the cylinder went in, but d was measured from where the surface was before.', effect: 0, why: 'The real depth under the surface is a little more than each recorded d, so F drops faster per recorded meter: the slope is steeper and ρ comes out too large.' },
+        { id: 'diamL', text: 'The cylinder\'s diameter was measured too large.', effect: 1, why: 'ρ = −slope/(gA): an area that is too large makes ρ too small.' },
+        { id: 'scale', text: 'The spring scale reads every force 3% too large.', effect: 0, why: 'Every F is 3% too large, so the slope is 3% steeper and ρ = −slope/(gA) comes out too large.' },
+        { id: 'mark', text: 'Every depth was measured from a mark 1 cm above the cylinder\'s bottom.', effect: 2, why: 'The same 1 cm is missing from every d: the line shifts sideways and its slope does not change, so ρ is unchanged.' }
       ]
     }
   };
@@ -262,11 +281,12 @@
     var best = plotOf(exp, exp.best), lin = linearize(exp, exp.best, rows), F = fit(lin);
     var target = derive(exp, P, F.m, F.b);
     var others = exp.plots.filter(function(p){ return !p.linear; });
+    while(others.length > 3) others.splice(Math.floor(r() * others.length), 1);
     var plotOpts = [best].concat(others).map(plotLabel);
     var law = sym(exp.law);
     var plotWhy = [best].concat(others).map(function(p, i){ return i === 0 ? 'Right. The model: ' + law + '. Plotted as ' + plotLabel(best) + ' it reads y = (slope)·x + (intercept), a straight line.' : 'The model is ' + law + '. Plotted as ' + plotLabel(p) + ' it is a curve, not a line, so its slope does not stand for one quantity.'; });
     var ivWrong = [exp.dv.name, exp.target.name, exp.control];
-    var ivOpts = [exp.iv.name].concat(ivWrong);
+    var ivOpts = [exp.ivShort || exp.iv.name].concat(ivWrong);
     var ivWhy = ['Right: the student sets the ' + exp.iv.name + ' and then measures the ' + exp.dv.name + ', which responds.', 'The ' + exp.dv.name + ' is what responds: it is the dependent variable, measured after the setting is chosen.', 'The ' + exp.target.name + ' is not set or measured directly: it comes out of the slope.', 'That is held constant (a control), not changed from trial to trial.'];
     var ip = instPair(exp), err = r.pick(exp.errors);
     var slopeUnit = exp.slopeUnit;
@@ -300,8 +320,97 @@
     return p;
   }
 
+
+  /* ------------------------------------------------------- the Explore bench (tools v2)
+     docs/tools-v2-phys-lab-design-brief.md. Three timed experiments a student runs on the drawn bench, each read by a
+     photogate (1 ms), so every reading is a time the picture then plays back:
+       pendulum  set the length L (meter stick), measure the period T; T = 2π√(L/g), released from 8°
+       ramp      set the release distance d along a 5° track, measure the time t to the photogate at the bottom;
+                 d = ½at² with a low friction cart, a = 0.97 g sin 5°
+       spring    set the hanging mass m (50 g slots on a 50 g hanger), measure the period T; T = 2π√((m + m_s/3)/k),
+                 so a real spring's own mass puts an intercept on T² against m without changing its slope
+     A reading is real data: the setting is read off a scale (the true value scatters by the scale's error, 1.5 mm
+     or 1 g), the time scatters by the release and the gate (2 ms), and it is rounded to the photogate's 1 ms.
+     Axis choices per bench: xs (from the setting) and ys (from the time); a pair in lines is a straight line through
+     the physics, with what its slope means and the quantity it gives. mistakes: what a slip does to the recorded
+     numbers (rec(x, y) -> [x, y]) and, by the physics, to the quantity found from the slope (effect). */
+  var BENCH = {
+    pendulum: {
+      id: 'pendulum', name: 'Pendulum', set: { sym: 'L', name: 'length', unit: 'm', min: 0.20, max: 1.20, step: 0.05, d: 2, inst: 'meter stick', sd: 0.0015 },
+      meas: { sym: 'T', name: 'period', unit: 's', inst: 'photogate', d: 3 }, keep: 'the bob and the 8° release',
+      P: { g: G, th: 8 },
+      time: function(P, x){ return pendT(x, P.th); },
+      xs: [{ id: 'L', l: 'L', u: 'm', f: function(x){ return x; } }, { id: 'sqrtL', l: '√L', u: 'm^½', f: Math.sqrt }, { id: 'L2', l: 'L²', u: 'm²', f: function(x){ return x * x; } }],
+      ys: [{ id: 'T', l: 'T', u: 's', f: function(y){ return y; } }, { id: 'T2', l: 'T²', u: 's²', f: function(y){ return y * y; } }],
+      lines: {
+        'L|T2': { means: '4π²/g', su: 's²/m', q: 'g', qn: 'g', qu: 'm/s²', from: function(m){ return 4 * PI * PI / m; }, how: 'g = 4π²/slope' },
+        'sqrtL|T': { means: '2π/√g', su: 's/m^½', q: 'g', qn: 'g', qu: 'm/s²', from: function(m){ return 4 * PI * PI / (m * m); }, how: 'g = (2π/slope)²' }
+      },
+      truth: function(P){ return P.g; },
+      mistakes: [
+        { id: 'top', chip: 'To the top', say: 'Every length was measured to the top of the bob, 2 cm short of its center.', rec: function(x, y){ return [x - 0.02, y]; }, effect: 'same' },
+        { id: 'swing', chip: 'Big swing', say: 'The bob was released from 45° instead of 8°: each swing takes longer.', rec: function(x, y, P){ return [x, y * pendT(x, 45) / pendT(x, P.th)]; }, effect: 'smaller' },
+        { id: 'tape', chip: 'Tape 5% long', say: 'The tape measure reads every length 5% too long.', rec: function(x, y){ return [x * 1.05, y]; }, effect: 'larger' }
+      ]
+    },
+    ramp: {
+      id: 'ramp', name: 'Cart on a ramp', set: { sym: 'd', name: 'distance to the gate', unit: 'm', min: 0.20, max: 1.00, step: 0.05, d: 2, inst: 'meter stick', sd: 0.0015 },
+      meas: { sym: 't', name: 'time to the gate', unit: 's', inst: 'photogate', d: 3 }, keep: 'the ramp’s tilt and the cart',
+      P: { th: 5, a: 0.97 * G * Math.sin(5 * PI / 180) },
+      time: function(P, x){ return Math.sqrt(2 * x / P.a); },
+      xs: [{ id: 'd', l: 'd', u: 'm', f: function(x){ return x; } }, { id: 'sqrtd', l: '√d', u: 'm^½', f: Math.sqrt }, { id: 'd2', l: 'd²', u: 'm²', f: function(x){ return x * x; } }],
+      ys: [{ id: 't', l: 't', u: 's', f: function(y){ return y; } }, { id: 't2', l: 't²', u: 's²', f: function(y){ return y * y; } }],
+      lines: {
+        'd|t2': { means: '2/a', su: 's²/m', q: 'a', qn: 'acceleration a', qu: 'm/s²', from: function(m){ return 2 / m; }, how: 'a = 2/slope' },
+        'sqrtd|t': { means: '√(2/a)', su: 's/m^½', q: 'a', qn: 'acceleration a', qu: 'm/s²', from: function(m){ return 2 / (m * m); }, how: 'a = 2/slope²' }
+      },
+      truth: function(P){ return P.a; },
+      mistakes: [
+        { id: 'front', chip: 'From the front', say: 'Every distance was measured from the cart’s front, 5 cm short of where the gate sees it.', rec: function(x, y){ return [x - 0.05, y]; }, effect: 'same' },
+        { id: 'clock', chip: 'Timer 3% slow', say: 'The timer runs 3% slow, so every time reads 3% too short.', rec: function(x, y){ return [x, y * 0.97]; }, effect: 'larger' },
+        { id: 'tape', chip: 'Tape 5% short', say: 'The tape measure reads every distance 5% too short.', rec: function(x, y){ return [x * 0.95, y]; }, effect: 'smaller' }
+      ]
+    },
+    spring: {
+      id: 'spring', name: 'Mass on a spring', set: { sym: 'm', name: 'hanging mass', unit: 'kg', min: 0.10, max: 0.45, step: 0.05, d: 2, inst: 'balance', sd: 0.001 },
+      meas: { sym: 'T', name: 'period', unit: 's', inst: 'photogate', d: 3 }, keep: 'the spring',
+      P: { k: 20, ms: 0.030 },
+      time: function(P, x){ return 2 * PI * Math.sqrt((x + P.ms / 3) / P.k); },
+      xs: [{ id: 'm', l: 'm', u: 'kg', f: function(x){ return x; } }, { id: 'sqrtm', l: '√m', u: 'kg^½', f: Math.sqrt }, { id: 'm2', l: 'm²', u: 'kg²', f: function(x){ return x * x; } }],
+      ys: [{ id: 'T', l: 'T', u: 's', f: function(y){ return y; } }, { id: 'T2', l: 'T²', u: 's²', f: function(y){ return y * y; } }],
+      lines: {
+        'm|T2': { means: '4π²/k', su: 's²/kg', q: 'k', qn: 'spring constant k', qu: 'N/m', from: function(m){ return 4 * PI * PI / m; }, how: 'k = 4π²/slope' }
+      },
+      truth: function(P){ return P.k; },
+      mistakes: [
+        { id: 'hanger', chip: 'No hanger', say: 'The 50 g hanger was left out of every mass.', rec: function(x, y){ return [x - 0.05, y]; }, effect: 'same' },
+        { id: 'scale', chip: 'Balance 10% high', say: 'The balance reads every mass 10% too high.', rec: function(x, y){ return [x * 1.1, y]; }, effect: 'larger' },
+        { id: 'two', chip: 'Two bounces', say: 'The timer was set to time two full bounces, not one.', rec: function(x, y){ return [x, 2 * y]; }, effect: 'smaller' }
+      ]
+    }
+  };
+  /* One reading at the setting x (what the student set and recorded): the true setting scatters by the scale's
+     error, the time by the release and the gate; rounded to the photogate's 1 ms. */
+  function reading(b, x, r){ var xt = x + b.set.sd * gauss(r), t = b.time(b.P, xt) + 0.002 * gauss(r); return Math.round(t * 1000) / 1000; }
+  function lineOf(b, xi, yi){ return b.lines[b.xs[xi].id + '|' + b.ys[yi].id] || null; }
+  /* the plotted points for readings [[x, t], ...] on the axes chosen, and the fit when they make a straight line */
+  function plotted(b, rows, xi, yi){ var X = b.xs[xi].f, Y = b.ys[yi].f; return rows.map(function(rw){ return [X(rw[0]), Y(rw[1])]; }); }
+  function analyse(b, rows, xi, yi){
+    var ln = lineOf(b, xi, yi), pts = plotted(b, rows, xi, yi);
+    if(!ln || pts.length < 3) return { line: ln, pts: pts, fit: null };
+    var f = fit(pts); return { line: ln, pts: pts, fit: f, slope: f.m, q: ln.from(f.m) };
+  }
+  /* Spread settings for "Take 6" and the Mistakes data: n settings from min to max on the scale's steps. */
+  function spread(b, n){ var s = b.set, out = []; for(var i = 0; i < n; i++){ var x = s.min + (s.max - s.min) * i / (n - 1); out.push(M.round(Math.round(x / s.step) * s.step, 6)); } return out; }
+  /* The quantity from a slip's data: the same physical readings, recorded wrong, analysed on the straight line. */
+  function withMistake(b, rows, mk, xi, yi){
+    var rec = rows.map(function(rw){ return mk.rec(rw[0], rw[1], b.P); });
+    return analyse(b, rec, xi, yi);
+  }
+  var bench = { BENCH: BENCH, reading: reading, lineOf: lineOf, plotted: plotted, analyse: analyse, spread: spread, withMistake: withMistake };
+
   M.register('labDesign', {
     EXPS: EXPS, INSTRUMENTS: INSTRUMENTS, gauss: gauss, fit: fit, settings: settings, measure: measure, plotOf: plotOf,
-    linearize: linearize, derive: derive, dataset: dataset, pendT: pendT, plotLabel: plotLabel, sym: sym, generate: generate, an: an, MEASURES: MEASURES
+    linearize: linearize, derive: derive, dataset: dataset, pendT: pendT, plotLabel: plotLabel, sym: sym, generate: generate, an: an, MEASURES: MEASURES, bench: bench
   });
 })();
