@@ -161,7 +161,9 @@
       teaches: 'Functional group interconversion, reagents, synthesis',
       topic: ['functional-group-interconversion', 'multistep-synthesis', 'retrosynthesis'],
       terms: ['functional-group-interconversion', 'retrosynthesis', 'synthon'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-ochem-reagent-roadmap-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, the shadows, the cause line colours
     },
     {
       slug: 'synthesis',
@@ -172,7 +174,9 @@
       teaches: 'Multistep synthesis, retrosynthesis',
       topic: ['multistep-synthesis', 'retrosynthesis', 'functional-group-interconversion'],
       terms: ['multistep-synthesis', 'retrosynthesis', 'disconnection', 'functional-group-interconversion'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-ochem-synthesis-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, the shadows, the cause line colours
     }
   ];
 
