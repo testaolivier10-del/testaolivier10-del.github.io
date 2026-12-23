@@ -144,7 +144,7 @@
       'monetary:policy-rate': up('policy rate down', 'policy rate up', d), 'monetary:rates': up('loan rates down', 'loan rates up', d),
       'monetary:money': up('money supply up', 'money supply down', d), 'monetary:rate': up('interest rate down', 'interest rate up', d),
       'fiscal:policy': ch.variant === 'tax' ? up('taxes cut', 'taxes raised', d) : ch.variant === 'transfer' ? up('transfers up', 'transfers down', d) : up('purchases up', 'purchases down', d),
-      'fiscal:income': up('disposable income and consumption up', 'disposable income and consumption down', d),
+      'fiscal:income': up('income and consumption up', 'income and consumption down', d),
       'open:rates': ch.variant === 'abroad' ? up('rates abroad up', 'rates abroad down', d) : up('home rates up', 'home rates down', d),
       'open:capital': (ch.variant === 'abroad' ? d < 0 : d > 0) ? 'capital flows in' : 'capital flows out',
       'open:demand': up('demand for the ' + cur + ' up', 'demand for the ' + cur + ' down', d), 'open:supply': up('supply of the ' + cur + ' up', 'supply of the ' + cur + ' down', d),
@@ -311,22 +311,25 @@
     function linkIdx(id){ for(var i = 0; i < CH.links.length; i++) if(CH.links[i].id === id) return i; return -1; }
     function idGraph(r, r0, r1n, show, dirLabel){
       var s = r.w / IDK.W, X = function(v){ return r.x + (IDK.L + v / 10 * IDK.PW) * s; }, Y = function(v){ return r.y + (IDK.T + (10 - v) / 10 * IDK.PH) * s; };
-      var fs = 12 * s, o = '<g class="pcx-id ek-graph">';
+      var fs = Math.max(11.5, 12 * s), fsub = Math.max(11, 10 * s), o = '<g class="pcx-id ek-graph">';
       o += '<path class="mac-gr-axis" d="M' + r1(X(0)) + ' ' + r1(Y(10)) + 'V' + r1(Y(0)) + 'H' + r1(X(10)) + '" style="stroke-width:' + r1(1.6 * s) + '"/>';
-      o += '<text class="mac-gr-alabel" x="' + r1(X(10)) + '" y="' + r1(Y(0) + 31 * s) + '" text-anchor="end" style="font-size:' + r1(fs) + 'px">Quantity of investment</text>';
+      o += '<text class="mac-gr-alabel" x="' + r1(X(10)) + '" y="' + r1(Y(0) + 40 * s) + '" text-anchor="end" style="font-size:' + r1(fs) + 'px">Quantity of investment</text>';
       o += '<text class="mac-gr-alabel" transform="translate(' + r1(X(0) - 34 * s) + ' ' + r1(Y(10)) + ') rotate(-90)" text-anchor="end" style="font-size:' + r1(fs) + 'px">Real interest rate</text>';
       o += '<path class="mac-gr-curve pcx-idc" d="M' + r1(X(1.5)) + ' ' + r1(Y(8.5)) + 'L' + r1(X(9)) + ' ' + r1(Y(1)) + '" style="stroke-width:' + r1(2.8 * s) + '"/>';
       o += '<text class="mac-gr-clabel ek-c-ID" x="' + r1(X(9) + 4 * s) + '" y="' + r1(Y(1) - 6 * s) + '" style="font-size:' + r1(14 * s) + 'px">ID</text>';
       var p0 = [10 - r0, r0], p1 = [10 - r1n, r1n], moved = Math.abs(r1n - r0) > 0.004;
       function guide(p, cls){ return '<path class="mac-gr-guide ' + cls + '" d="M' + r1(X(0)) + ' ' + r1(Y(p[1])) + 'H' + r1(X(p[0])) + 'V' + r1(Y(0)) + '" style="stroke-width:' + r1(1.1 * s) + '"/>'; }
       o += guide(p0, 'is-old') + '<circle class="mac-gr-eq is-old" cx="' + r1(X(p0[0])) + '" cy="' + r1(Y(p0[1])) + '" r="' + r1(4 * s) + '"/>';
-      var sub = function(t, n2, cls, x, y, anc){ return '<text class="mac-gr-mark ' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" style="font-size:' + r1(12 * s) + 'px">' + t + '<tspan class="mac-gr-sub" dy="3" style="font-size:' + r1(10 * s) + 'px">' + n2 + '</tspan></text>'; };
+      var sub = function(t, n2, cls, x, y, anc){ return '<text class="mac-gr-mark ' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" style="font-size:' + r1(fs) + 'px">' + t + '<tspan class="mac-gr-sub" dy="3" style="font-size:' + r1(fsub) + 'px">' + n2 + '</tspan></text>'; };
+      // r1 and r2 keep 4 px apart: a small change spreads them about their middle (the guides keep the true levels)
+      var yr0 = Y(p0[1]) + 4 * s, yr1 = Y(p1[1]) + 4 * s, needR = 21 * s + 4;
+      if(moved && Math.abs(yr1 - yr0) < needR){ var midR = (yr0 + yr1) / 2, sgR = yr1 > yr0 ? 1 : -1; yr0 = midR - sgR * needR / 2; yr1 = midR + sgR * needR / 2; }
       if(show){
-        o += sub('r', moved ? '1' : '', 'is-old', X(0) - 4 * s, Y(p0[1]) + (moved && r1n < r0 ? -2 : 4) * s, 'end') + sub('I', moved ? '1' : '', 'is-old', X(p0[0]) + (moved ? (p1[0] > p0[0] ? -2 : 2) * s : 0), Y(0) + 13 * s, moved ? (p1[0] > p0[0] ? 'end' : 'start') : 'middle');
+        o += sub('r', moved ? '1' : '', 'is-old', X(0) - 4 * s, yr0, 'end') + sub('I', moved ? '1' : '', 'is-old', X(p0[0]) + (moved ? (p1[0] > p0[0] ? -2 : 2) * s : 0), Y(0) + 13 * s, moved ? (p1[0] > p0[0] ? 'end' : 'start') : 'middle');
       }
       if(moved){
         o += guide(p1, '') + '<circle class="mac-gr-eq" cx="' + r1(X(p1[0])) + '" cy="' + r1(Y(p1[1])) + '" r="' + r1(6 * s) + '"/>';
-        if(show) o += sub('r', '2', '', X(0) - 4 * s, Y(p1[1]) + (r1n < r0 ? 5 : -2) * s, 'end') + sub('I', '2', '', X(p1[0]) + (p1[0] > p0[0] ? 2 : -2) * s, Y(0) + 13 * s, p1[0] > p0[0] ? 'start' : 'end');
+        if(show) o += sub('r', '2', '', X(0) - 4 * s, yr1, 'end') + sub('I', '2', '', X(p1[0]) + (p1[0] > p0[0] ? 2 : -2) * s, Y(0) + 13 * s, p1[0] > p0[0] ? 'start' : 'end');
       }
       return o + '</g>';
     }
@@ -381,6 +384,8 @@
       if(!st.d){ cause.set([{ t: CH.title.replace(/^(A |An )/, ''), role: 'pol' }, { t: 'push the lever', role: 'muted' }]); live.textContent = 'Push the lever to start the chain.'; return; }
       var n = Math.floor(t + 0.02), parts = [];
       for(var i = 0; i <= Math.min(n, CH.links.length - 1); i++) parts.push({ t: shortOf(CH, CH.links[i]), role: roleOf(CH.links[i].id) });
+      // a phone keeps the line to two rows: the first link, then the newest two (every link is in "?" and read out)
+      if(Gm && Gm.phone && parts.length > 3) parts = [parts[0], { t: '…', role: 'muted' }].concat(parts.slice(-2));
       cause.set(parts);
       live.textContent = 'Link ' + (n + 1) + ': ' + CH.links[Math.min(n, CH.links.length - 1)].say;
       svg.setAttribute('aria-label', CH.title + ': ' + cause.text());

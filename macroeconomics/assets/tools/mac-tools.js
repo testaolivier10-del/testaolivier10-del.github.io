@@ -989,7 +989,15 @@
       while((m = lre.exec(str))) labs.push({ all: m[0], kind: m[1], cls: m[2], x: +m[3], y: +m[4], anc: m[5], body: m[6] });
       function boxOf(k, y){ var main = k.body.replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(k.body) || [0, ''])[1], w = main.length * (k.kind === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x0 = k.anc === 'end' ? k.x - w : k.anc === 'middle' ? k.x - w / 2 : k.x; return [x0, y - 14, x0 + w, y + 7]; }
       function near(a, b){ return a[0] < b[2] + gapU && b[0] < a[2] + gapU && a[1] < b[3] + gapU && b[1] < a[3] + gapU; }
-      var placed = labs.filter(function(k){ return k.kind === 'plabel'; }).map(function(k){ return boxOf(k, k.y); });
+      // the point labels: the current one stays; an old one (E1) within 4 px of it moves aside
+      var placed = [];
+      labs.filter(function(k){ return k.kind === 'plabel'; }).sort(function(a, b){ return (/is-old/.test(a.cls) ? 1 : 0) - (/is-old/.test(b.cls) ? 1 : 0); }).forEach(function(k){
+        var tries = [[0, 0], [0, 14], [0, -14], [-14, 0], [14, 0], [-14, 14], [-14, -14], [14, 14], [14, -14], [0, 26], [0, -26]], ok = null, kx = k.x;
+        for(var t = 0; t < tries.length && ok == null; t++){ var y = k.y + tries[t][1], k2 = { body: k.body, kind: k.kind, anc: k.anc, x: k.x + tries[t][0] }, bx = boxOf(k2, y); if(!placed.some(function(p){ return near(p, bx); })){ ok = y; kx = k2.x; } }
+        if(ok == null){ ok = k.y; kx = k.x; }
+        placed.push(boxOf({ body: k.body, kind: k.kind, anc: k.anc, x: kx }, ok));
+        if(ok !== k.y || kx !== k.x) str = str.replace(k.all, '<text class="mac-gr-' + k.kind + k.cls + '" x="' + kx + '" y="' + ok.toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>');
+      });
       labs.filter(function(k){ return k.kind === 'clabel'; }).sort(function(a, b){ return a.y - b.y; }).forEach(function(k){
         // a line down or up first, then sideways (dx), the nearest clear spot wins
         var tries = [[0, 0], [0, 13], [0, -13], [0, 26], [0, -26], [0, 39], [0, -39], [-24, 0], [24, 0], [-24, 13], [24, 13], [-24, -13], [24, -13], [-48, 0], [48, 0]], ok = null, kx = k.x;
@@ -998,6 +1006,9 @@
         placed.push(boxOf({ body: k.body, kind: k.kind, anc: k.anc, x: kx }, ok));
         if(ok !== k.y || kx !== k.x) str = str.replace(k.all, '<text class="mac-gr-' + k.kind + k.cls + '" x="' + kx + '" y="' + ok.toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>');
       });
+      // the y axis title: further left when a wide mark (XR2) would sit within 4 px of it
+      var wideY = ys.some(function(k){ return k.body.replace(/<[^>]+>/g, '').length >= 3; });
+      if(wideY) str = str.replace(/<text class="mac-gr-alabel" transform="translate\(([\d.]+) ([\d.]+)\) rotate\(-90\)"/, function(m0, tx0, ty0){ return '<text class="mac-gr-alabel" transform="translate(' + (+tx0 - 7) + ' ' + ty0 + ') rotate(-90)"'; });
       // the x axis title: down a line when it would sit within 4 px of a mark under the axis (u_N under "Unemployment rate")
       var ax = /<text class="mac-gr-alabel" x="([\d.]+)" y="([\d.]+)" text-anchor="end">([^<]*)<\/text>/.exec(str);
       if(ax){ var tw0 = ax[3].length * 7.2, left = +ax[1] - tw0; if(xs.some(function(k){ var kx = k.nx != null ? k.nx : k.x; return kx + 16 > left - gapU; })) str = str.replace(ax[0], '<text class="mac-gr-alabel" x="' + ax[1] + '" y="' + (+ax[2] + 9).toFixed(1) + '" text-anchor="end">' + ax[3] + '</text>'); }

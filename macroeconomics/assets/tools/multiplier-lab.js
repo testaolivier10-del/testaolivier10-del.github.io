@@ -269,7 +269,7 @@
       before: function(){ hideCue(true); tourDid('play'); if(st.tab === 'money') st.money.t = 0; else st.t = 0; return true; }, labels: { play: 'Watch the rounds', again: 'Watch again' } });
     player.el.classList.add('is-sm', 'mlx-play'); layer.el.appendChild(player.el);
     // the cue sits in the sky above the first stack's amount, clear of every number and label
-    var cueR = K.cue(layer, { key: 'apmacro-mlx', text: 'Drag the split: the MPC', side: 'right', at: function(){ return Gm && Gm.n1 ? [Gm.n1.x - 14, Gm.n1.top - (Gm.phone ? 30 : 36)] : [0, 0]; } });
+    var cueR = K.cue(layer, { key: 'apmacro-mlx', text: 'Drag the split: the MPC', side: 'right', at: function(){ return Gm && Gm.n1 ? [Gm.n1.x - 14, Gm.n1.top - 44] : [0, 0]; } });
     // wide: right of the lever's knob; a phone: under the numbers in the right column (the knob's tag is on its left)
     var cueG = K.cue(layer, { key: 'apmacro-mlx-gap', text: 'Pull the lever', side: 'right', at: function(){ if(!Gm || !Gm.lev) return [0, 0]; if(Gm.phone) return [Gm.lev.x + 100, Gm.cap.y1 - 12]; return [Gm.lev.x + 28, Gm.lev.y1 - (Gm.lev.y1 - Gm.lev.y0) * st.gap.v / Gm.lev.max]; } });
     var cueM = K.cue(layer, { key: 'apmacro-mlx-money', text: 'Drag the vault line', side: 'right', at: function(){ return Gm && Gm.v1 ? [Gm.v1.x + Gm.v1.w + 10, Gm.v1.line] : [0, 0]; } });
@@ -348,7 +348,9 @@
           var fs = g.f;
           if(tw(lab, fs) > slot - 4){ lab = money(sign * r.inc); }
           o += tx(cx, yb - hInc - 7, lab, 'mlx-amt' + (sign < 0 ? ' is-neg' : '') + (isIncome ? ' is-income' : ''), 'middle', fs);
-          o += tx(cx, gy + 17, isIncome ? (sign < 0 ? 'Tax rise' : 'Tax cut') : 'Round ' + (i + 1 - firstSpend), 'mlx-rn', 'middle', fs - 0.5);
+          // "Round" is written on the first two; the rest carry the number alone (an axis, not a label each)
+          var rn = i + 1 - firstSpend;
+          o += tx(cx, gy + 17, isIncome ? (sign < 0 ? 'Tax rise' : 'Tax cut') : (rn <= 2 || !g.phone ? 'Round ' + rn : String(rn)), 'mlx-rn', 'middle', fs - 0.5);
         }
         if(!isIncome) drawn += r.inc;
       }
@@ -383,7 +385,7 @@
       // the banner: the drawn rounds plus the rest equal the printed total
       var fsb = g.phone ? 12 : 14.5, by = g.banner.y, bx0 = S.x0 + 4, bx1 = S.x1 - 4, txt;
       if(!settled) txt = 'Each round: ' + (kind === 'T' ? 'MPC × the income before' : 'MPC × the round before');
-      else if(kind === 'BB') txt = 'Purchases add ' + money(line.gT) + 'B, the tax rise takes ' + money(-line.tT) + 'B: real GDP +' + money(total) + 'B (multiplier 1)';
+      else if(kind === 'BB') txt = g.phone ? '+' + money(line.gT) + 'B − ' + money(-line.tT) + 'B = +' + money(total) + 'B' : 'Purchases add ' + money(line.gT) + 'B, the tax rise takes ' + money(-line.tT) + 'B: real GDP +' + money(total) + 'B (multiplier 1)';
       else if(showT < g.N) txt = 'New spending so far: ' + money(m2(roundsSum(kind, st.mpc, amt, Math.floor(showT) + 1))) + 'B';
       else { var dS = m2(roundsSum(kind, st.mpc, amt, g.N)), rest = m2(m2(total) - dS);
         txt = (g.phone ? 'Shown ' : 'Rounds shown ') + money(dS) + ' + later ' + money(rest) + ' = ' + money(total) + 'B'; }
@@ -400,7 +402,8 @@
       segChange.style.left = '10px'; segChange.style.top = g.ctl.y + 'px';
       if(g.phone){ segAmt.style.left = '10px'; segAmt.style.top = (g.ctl.y + 50) + 'px'; segAmt.style.right = ''; }
       else { segAmt.style.left = ''; segAmt.style.right = '10px'; segAmt.style.top = g.ctl.y + 'px'; }
-      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y0 + 8) + 'px';
+      // Play sits over the short stacks at the street's far end, clear of the first stack's cue
+      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y0 + (S.y1 - S.y0) * (kind === 'BB' ? 0.05 : 0.38)) + 'px';
       // the cause line from what is drawn
       if(!settled) cause.set([{ t: 'MPC ' + n(m2(mpc)), role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
       else if(kind === 'BB') cause.set([{ t: 'Purchases +' + money(amt) + 'B', role: 'g' }, { t: '× ' + n(m2(k)) + ' = +' + money(line.gT) + 'B', role: 'g' }, { t: 'taxes +' + money(amt) + 'B × ' + n(m2(kt)) + ' = −' + money(-line.tT) + 'B', role: 't' }, { t: 'net +' + money(amt) + 'B', role: 'out' }]);
@@ -425,7 +428,7 @@
       if(!(settled && v > 0)) over += '<circle class="mlx-now" cx="' + f1(m.X(e[0])) + '" cy="' + f1(m.Y(e[1])) + '" r="' + f1(5.5 * m.s) + '"/>';
       // the gap still open (or the overshoot), shaded between the drawn crossing and LRAS
       if(Math.abs(e[0] - yf) > 0.004){ var a = Math.min(e[0], yf), b = Math.max(e[0], yf), rec2 = e[0] < yf; over += '<rect class="mlx-gap is-' + (rec2 ? 'rec' : 'inf') + '" x="' + f1(m.X(a)) + '" y="' + f1(m.Y(10)) + '" width="' + f1(m.X(b) - m.X(a)) + '" height="' + f1(m.Y(0) - m.Y(10)) + '"/>'; }
-      over += '<text class="mac-gr-mark mlx-yf" x="' + f1(m.X(5)) + '" y="' + f1(m.Y(0) + 26 * m.s) + '" text-anchor="middle" style="font-size:' + f1(12 * m.s) + 'px">Y<tspan dy="3" style="font-size:' + f1(10 * m.s) + 'px">F</tspan></text>';
+      over += '<text class="mac-gr-mark mlx-yf" x="' + f1(m.X(5)) + '" y="' + f1(m.Y(0) + 38 * m.s) + '" text-anchor="middle" style="font-size:' + f1(Math.max(11.5, 12 * m.s)) + 'px">Y<tspan dy="3" style="font-size:' + f1(Math.max(11, 10 * m.s)) + 'px">F</tspan></text>';
       // the Capitol and its lever, and the gap meter, in the left panel
       var C = g.cap, bg = '<rect class="mlx-sky" x="' + f1(C.x0) + '" y="' + f1(C.y0) + '" width="' + f1(C.x1 - C.x0) + '" height="' + f1(C.y1 - C.y0) + '" rx="12"/>';
       var cw = g.phone ? 104 : Math.min((C.x1 - C.x0) * 0.52, 300), cx = C.x0 + (g.phone ? 8 : 24), cy1 = C.y1 - (g.phone ? 10 : 24), chh = g.phone ? 92 : Math.min((C.y1 - C.y0) * 0.5, 250);
@@ -438,12 +441,12 @@
       var mx0 = g.phone ? lx + 34 : C.x0 + 20, mx1 = C.x1 - (g.phone ? 8 : 16), my = g.phone ? C.y0 + 30 : C.y0 + 96, fsm = g.f;
       var fr = clamp(dY / G0.size, 0, 1.6), mw = mx1 - mx0, wGoal = mw / 1.6;
       bg += '<rect class="mlx-meter" x="' + f1(mx0) + '" y="' + f1(my) + '" width="' + f1(mw) + '" height="14" rx="7"/><rect class="mlx-meter-f' + (fr > 1.0001 ? ' is-over' : '') + '" x="' + f1(mx0) + '" y="' + f1(my) + '" width="' + f1(wGoal * fr) + '" height="14" rx="7"/><path class="mlx-goal" d="M' + f1(mx0 + wGoal) + ' ' + f1(my - 6) + 'v26"/>';
-      var meterTxt = !v ? 'Gap: ' + money(G0.size) + 'B' : closed ? 'Gap closed' : left > 0 ? 'Gap left: ' + money(left) + 'B' : 'Past full employment by ' + money(-left) + 'B';
+      var meterTxt = !v ? 'Gap: ' + money(G0.size) + 'B' : closed ? 'Gap closed' : left > 0 ? 'Gap left: ' + money(left) + 'B' : (g.phone ? 'Past by ' : 'Past full employment by ') + money(-left) + 'B';
       bg += tx(mx0, my - 8, meterTxt, 'mlx-mt' + (closed ? ' is-ok' : left < 0 ? ' is-over' : ''), 'start', fsm);
-      bg += tx(clamp(mx0 + wGoal, mx0 + tw('full employment', fsm - 1) / 2, mx1 - tw('full employment', fsm - 1) / 2), my + 30, 'full employment', 'mlx-tick', 'middle', fsm - 1);
+      bg += tx(clamp(mx0 + wGoal, mx0 + tw('full employment', fsm) / 2, mx1 - tw('full employment', fsm) / 2), my + 31, 'full employment', 'mlx-tick', 'middle', fsm);
       // the numbers on the Capitol's steps: the multiplier and the change needed
       var lines2 = g.phone ? [(G0.tool === 'G' ? 'Multiplier ' : 'Tax multiplier −') + n(m2(mult)), 'Need ' + money(G0.size) + ' ÷ ' + n(m2(mult)) + ' = ' + money(need) + 'B'] : [(G0.tool === 'G' ? 'Spending' : 'Tax') + ' multiplier ' + (G0.tool === 'T' ? '−' : '') + n(m2(mult)), 'Needed: ' + money(G0.size) + ' ÷ ' + n(m2(mult)) + ' = ' + money(need) + 'B'];
-      lines2.forEach(function(t, i){ var yy = g.phone ? my + 50 + i * (fsm + 6) : cy1 - chh - 46 - (1 - i) * (fsm + 8); bg += tx(g.phone ? mx0 : cx, yy, t, i ? 'mlx-need' : 'mlx-mult', 'start', fsm); });
+      lines2.forEach(function(t, i){ var yy = g.phone ? my + 52 + i * (fsm + 10) : cy1 - chh - 46 - (1 - i) * (fsm + 12); bg += tx(g.phone ? mx0 : cx, yy, t, i ? 'mlx-need' : 'mlx-mult', 'start', fsm); });
       gBg.innerHTML = bg; gFg.innerHTML = fg + over;
       // controls
       segKind.style.left = '10px'; segKind.style.top = g.ctl.y + 'px'; segKind.style.right = '';
@@ -506,7 +509,7 @@
       segScn.style.left = '10px'; segScn.style.top = g.ctl.y + 'px';
       player.el.style.left = (S.x0 + 8) + 'px'; player.el.style.right = ''; player.el.style.top = (S.y0 + 8) + 'px';
       if(!settled) cause.set([{ t: 'Reserve ratio ' + n(m2(rr * 100)) + '%', role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
-      else cause.set([{ t: SCNS.filter(function(s){ return s.value === M0.scn; })[0].label + ' ' + money(M0.X, 0) + 'M', role: 'g' }, { t: 'excess reserves ' + money(m.ex, 0) + 'M', role: 'mpc' }, { t: '× ' + n(m.mm), role: 'mpc' }, { t: 'money supply ' + (m.dm < 0 ? '' : '+') + money(Math.round(m.dm), 0) + 'M at most', role: 'out' }]);
+      else { var sc0 = SCNS.filter(function(s){ return s.value === M0.scn; })[0]; cause.set([{ t: (g.phone ? sc0.short : sc0.label) + ' ' + money(M0.X, 0) + 'M', role: 'g' }, { t: (g.phone ? 'excess ' : 'excess reserves ') + money(m.ex, 0) + 'M × ' + n(m.mm), role: 'mpc' }, { t: (g.phone ? 'money ' : 'money supply ') + (m.dm < 0 ? '' : '+') + money(Math.round(m.dm), 0) + 'M' + (g.phone ? '' : ' at most'), role: 'out' }]); }
       live.textContent = cause.text();
       svg.setAttribute('aria-label', 'Money creation: ' + cause.text());
     }
