@@ -249,6 +249,9 @@
   var THEORY_NEAR = { trichromatic: ['opponent', 'cones', 'rods'], opponent: ['trichromatic', 'rods', 'cones'], rods: ['cones', 'trichromatic', 'opponent'], cones: ['rods', 'trichromatic', 'opponent'],
     place: ['frequency', 'gate', 'trichromatic'], frequency: ['place', 'gate', 'opponent'], phantom: ['gate', 'place', 'opponent'], gate: ['phantom', 'frequency', 'place'] };
   var VISION = ['trichromatic', 'opponent', 'rods', 'cones'], HEARING = ['place', 'frequency'];
+  /* The drill draws its figure only for the original scenes (the figure is that scene's picture); a newer scene is
+     read from its text, so a picture never shows a different scene from the one described. */
+  var ORIG_DEPTH = ['road', 'trees', 'hills', 'field', 'mountains', 'vr', 'finger'], ORIG_GESTALT = ['kanizsa', 'vase', 'pairs', 'rows'];
   /* ----------------------------------------------------------- drills */
   var SK = { outcome: '1.A', rate: '3.B', criterion: '1.A', jnd: '3.B', notice: '1.A', thresh: '3.A', what: '1.A', color: '1.A', theory: '1.A', kind: '1.A', cue: '1.A', law: '1.A', mono: '1.A', other: '1.A', where: '1.A' };
   function step(key, label, o){ var s = { key: key, label: label, practice: SK[key] || '1.A' }; for(var k in o) s[k] = o[k]; return s; }
@@ -381,7 +384,7 @@
       ])
     ];
     return { ctx: c.id, topic: c.topic, type: 'afterimage', text: text, steps: steps, solution: ['Staring tires the ' + col + ' side of the ' + col + '-' + opp + ' opponent cells. On white, the ' + opp + ' side wins for a moment: a ' + (col === 'black' ? 'light' : opp) + ' afterimage of the ' + shape + '.', 'The two theories work together: trichromatic at the cones, opponent-process further along the visual pathway.'],
-      given: { color: col, shape: shape }, figure: { kind: 'after', color: col } };
+      given: { color: col, shape: shape }, figure: { kind: 'after', color: col, shape: shape } };
   }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -427,7 +430,7 @@
       ])
     ];
     return { ctx: c.id, topic: c.topic, type: 'depth', text: '<p>' + (c.lead ? c.lead + ' ' : '') + sc.text + '</p>', steps: steps, solution: [D.name + ' (' + D.kind + '): ' + D.look],
-      given: { scene: sc.id, cue: cue }, figure: { kind: 'depth', cue: cue } };
+      given: { scene: sc.id, cue: cue }, figure: ORIG_DEPTH.indexOf(sc.id) > -1 ? { kind: 'depth', cue: cue } : null };
   }
   function genGestalt(r, c){
     var sc = r.pick(GESTALT_SCENES), law = sc.law, Gs = GESTALT[law];
@@ -439,7 +442,7 @@
       ['The brain judges how far away an object is.', 'That is what depth cues do; Gestalt principles group parts into wholes.']
     ]));
     return { ctx: c.id, topic: c.topic, type: 'gestalt', text: '<p>' + (c.lead ? c.lead + ' ' : '') + sc.text + '</p>', steps: steps, solution: [Gs.name + ': ' + Gs.look],
-      given: { scene: sc.id, law: law }, figure: { kind: 'gestalt', law: law } };
+      given: { scene: sc.id, law: law }, figure: ORIG_GESTALT.indexOf(sc.id) > -1 ? { kind: 'gestalt', law: law } : null };
   }
 
   /* Vision and hearing (depth pass, 2026-12-23): the theory or cell a scene shows, then where it acts (vision) or the
