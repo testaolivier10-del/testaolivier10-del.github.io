@@ -90,13 +90,15 @@ export function recheckProblem(p, c, Graph) {
       const lo = Math.min(oA, oB), hi = Math.max(oA, oB);
       if (opt0('exp') !== ca.name) errs.push(`exporter keyed ${opt0('exp')}, want ${ca.name}`);
       if (!(v.good > lo && v.good < hi)) errs.push(`the keyed terms ${v.good} are not strictly between ${lo} and ${hi}`);
-      if (!(v.below < lo) || !(v.above > hi)) errs.push('a distractor lies between the opportunity costs');
+      if (!(v.wrong || []).length || v.wrong.some(w => w > lo && w < hi)) errs.push('a distractor lies between the opportunity costs');
       if (!opt0('tot').includes(`for ${n2(v.good)} `)) errs.push(`terms keyed "${opt0('tot')}"`);
       const xr = v.xer === A.name ? A : B;
-      if (!close(ans('get'), v.q * v.good, 1e-9)) errs.push(`the exporter gets ${ans('get')}, want ${v.q * v.good}`);
-      // its own PPC at x - q leaves q × its own cost of the other good; trade gives q × the terms, more
-      if (!close(xr.y - lo * (xr.x - v.q), v.q * lo, 1e-9) || !(v.q * v.good > v.q * lo)) errs.push('the consumption point is not outside the PPC');
-      if (!/^(Outside|Beyond)/.test(opt0('beyond'))) errs.push(`the gains step keyed "${opt0('beyond')}"`);
+      if (!close(ans('get'), v.q * v.tt, 1e-9)) errs.push(`the exporter gets ${ans('get')}, want ${v.q * v.tt}`);
+      // its own PPC at x - q leaves q × its own cost of the other good; trade gives q × the terms: more (outside), the
+      // same (on, terms at its own cost) or fewer (inside, terms below it); review S5
+      const where = v.tt > lo + 1e-9 ? 'out' : v.tt < lo - 1e-9 ? 'in' : 'on';
+      if (!close(xr.y - lo * (xr.x - v.q), v.q * lo, 1e-9) || where !== v.where || (where === 'out' && !close(v.tt, v.good, 1e-12))) errs.push('the consumption point is not where the gains step says');
+      if (!({ out: /^(Outside|Beyond)/, on: /^On its/, in: /^Inside/ })[where].test(opt0('beyond'))) errs.push(`the gains step keyed "${opt0('beyond')}" for a point ${where}`);
     }
   }
   if (p.type === 'input') {

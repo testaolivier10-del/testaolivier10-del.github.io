@@ -289,12 +289,13 @@
     var LINKWHY = [
       'the ' + (tight ? 'higher' : 'lower') + ' policy rate carries to other interest rates, so they ' + R,
       (tight ? 'higher' : 'lower') + ' interest rates make borrowing ' + (tight ? 'costlier, so investment falls' : 'cheaper, so investment rises'),
-      'monetary policy works through spending: it shifts AD ' + (tight ? 'left' : 'right') + ', not SRAS',
-      'in the short run a shift in AD changes real output as well as the price level: both ' + (tight ? 'fall' : 'rise')
+      // links 2 and 3 have two wrong forms; each gets its own why (review S1)
+      function(b){ return /^SRAS/.test(b) ? 'monetary policy works through spending: it shifts AD ' + (tight ? 'left' : 'right') + ', not SRAS' : (tight ? 'less' : 'more') + ' investment is ' + (tight ? 'less' : 'more') + ' spending, so AD shifts ' + (tight ? 'left, not right' : 'right, not left'); },
+      function(b){ return /stays the same/.test(b) ? 'in the short run a shift in AD changes real output as well as the price level: both ' + (tight ? 'fall' : 'rise') : 'AD shifted ' + (tight ? 'left' : 'right') + ', so real output and the price level ' + (tight ? 'fall, not rise' : 'rise, not fall'); }
     ];
-    var d = chainOpts(r, links, function(bad){
+    var d = chainOpts(r, links, function(bad, pick){
       if(!bad.length) return 'Each link in order: the policy rate and other interest rates ' + R + ', interest-sensitive spending ' + (tight ? 'falls' : 'rises') + ', AD shifts ' + (tight ? 'left' : 'right') + ', and real output and the price level ' + (tight ? 'fall; unemployment rises' : 'rise; unemployment falls') + '.';
-      return 'Not quite: ' + bad.map(function(i){ return LINKWHY[i]; }).join('; and ') + '.';
+      return 'Not quite: ' + bad.map(function(i){ var w = LINKWHY[i]; return typeof w === 'function' ? w(pick[i].bad) : w; }).join('; and ') + '.';
     });
     return choice(key || 'chain', 'What follows in the economy?', d, practice || '3.B');
   }
@@ -325,11 +326,16 @@
       : (tight ? 'raises the discount rate, and banks repay $' + X + ' billion of reserves they had borrowed' : 'lowers the discount rate, and banks borrow $' + X + ' billion more reserves');
     var most = X / rr;
     return { line: 'The required reserve ratio is ' + rrPct(rr) + '. The central bank ' + verb + '.', act: verb, rr: rr, X: X,
-      step: numStep('amount', 'By how much can the money supply ' + (tight ? 'fall' : 'rise') + ', at most (in billions of dollars)?', most, [
+      // a sale or a repayment leaves banks short of required reserves; it gives them no excess (review M4)
+      step: numStep('amount', 'By how much can the money supply ' + (tight ? 'fall' : 'rise') + ', at most (in billions of dollars)?', most, tight ? [
+        { value: X, why: 'That is the reserves banks lose. With deposits unchanged they are now $' + X + ' billion short of required reserves, and the banking system closes the gap by cutting deposits: ' + X + ' × (1 ÷ ' + rr + ').' },
+        { value: X * rr, why: 'You multiplied by the reserve ratio. Multiply the lost reserves by the money multiplier, 1 ÷ ' + rr + '.' },
+        { value: X * (1 / rr - 1), why: 'Deposits did not change here (banks paid in reserves), so the whole $' + X + ' billion is a shortfall of reserves: ' + X + ' × ' + M.fmt(1 / rr, 3) + '.' }] : [
         { value: X, why: 'That is the change in reserves, all of it excess reserves. The banking system multiplies it: ' + X + ' × (1 ÷ ' + rr + ').' },
         { value: X * rr, why: 'You multiplied by the reserve ratio. Multiply the excess reserves by the money multiplier, 1 ÷ ' + rr + '.' },
-        { value: X * (1 / rr - 1), why: 'Deposits did not change here (the bank paid or was paid in reserves), so all $' + X + ' billion is excess reserves: ' + X + ' × ' + M.fmt(1 / rr, 3) + '.' }], { hint: 'Excess reserves × money multiplier (1 ÷ ratio).', d: 2, unit: 'billion dollars' }),
-      sol: 'All $' + X + ' billion is excess reserves, so the money supply can ' + (tight ? 'fall' : 'rise') + ' by up to ' + X + ' × ' + M.fmt(1 / rr, 3) + ' = ' + bil(most) + '.' };
+        { value: X * (1 / rr - 1), why: 'Deposits did not change here (banks were paid in reserves), so all $' + X + ' billion is excess reserves: ' + X + ' × ' + M.fmt(1 / rr, 3) + '.' }], { hint: tight ? 'Lost reserves × money multiplier (1 ÷ ratio).' : 'Excess reserves × money multiplier (1 ÷ ratio).', d: 2, unit: 'billion dollars' }),
+      sol: tight ? 'Banks lose $' + X + ' billion of reserves with deposits unchanged, a shortfall the banking system closes by cutting deposits by up to ' + X + ' × ' + M.fmt(1 / rr, 3) + ' = ' + bil(most) + '.'
+        : 'All $' + X + ' billion is excess reserves, so the money supply can rise by up to ' + X + ' × ' + M.fmt(1 / rr, 3) + ' = ' + bil(most) + '.' };
   }
 
   function genTool(r, c){
@@ -440,21 +446,26 @@
       { value: pc, why: 'That is the ratio as a percent. The money multiplier is 1 divided by the ratio as a decimal: 1 / ' + rr + '.' }
     ], 1e-9);
     var mx = M.cell(n.max, 1e-3, [
-      { value: x, why: 'That is the change in excess reserves, what this one bank can ' + (sell ? 'no longer lend' : 'lend') + '. The banking system multiplies it: excess reserves times the money multiplier.' },
-      { value: E('mul', [x, rr]), why: 'You multiplied by the reserve ratio. Multiply the excess reserves by the money multiplier (1 / ratio).' },
-      { value: E('mul', [E('sub', [1, rr]), n.max]), why: 'All $' + x + ' million is excess reserves here: the bank ' + (sell ? 'paid' : 'was paid') + ' in reserves, so its deposits, and its required reserves, did not change.' }
+      { value: x, why: sell ? 'That is the reserves this bank lost, the shortfall it must make up by cutting loans. The banking system multiplies it: lost reserves times the money multiplier.' : 'That is the change in excess reserves, what this one bank can lend. The banking system multiplies it: excess reserves times the money multiplier.' },
+      { value: E('mul', [x, rr]), why: 'You multiplied by the reserve ratio. Multiply the ' + (sell ? 'lost' : 'excess') + ' reserves by the money multiplier (1 / ratio).' },
+      { value: E('mul', [E('sub', [1, rr]), n.max]), why: sell ? 'The whole $' + x + ' million is a shortfall here: the bank paid in reserves, so its deposits, and its required reserves, did not change.' : 'All $' + x + ' million is excess reserves here: the bank was paid in reserves, so its deposits, and its required reserves, did not change.' }
     ], 1e-9);
     var steps = [
       { key: 'mm', kind: 'num', label: 'What is the money multiplier?', cell: mm, d: 0, practice: '3.C', hint: 'Money multiplier = 1 / required reserve ratio (as a decimal).' },
-      { key: 'max', kind: 'num', label: 'By how much can the money supply ' + (sell ? 'fall' : 'grow') + ', at most?', cell: mx, unit: 'million dollars', d: 0, practice: '3.C', hint: 'Excess reserves times the money multiplier.' },
-      choice('most', 'Why is that a maximum, not an exact amount?', deal(r,
+      { key: 'max', kind: 'num', label: 'By how much can the money supply ' + (sell ? 'fall' : 'grow') + ', at most?', cell: mx, unit: 'million dollars', d: 0, practice: '3.C', hint: sell ? 'Lost reserves times the money multiplier.' : 'Excess reserves times the money multiplier.' },
+      // a sale has its own wording (review S2): excess reserves banks already hold can absorb the loss
+      choice('most', 'Why is that a maximum, not an exact amount?', sell ? deal(r,
+        { t: ['Banks holding excess reserves can cover the loss from them instead of cutting loans, so deposits fall by less.', 'Banks with spare excess reserves need not call in loans: they can use those reserves to cover the loss.', 'Some banks hold excess reserves that absorb the loss, so they cut lending by less.'], why: 'The most assumes banks hold no excess reserves, so every lost dollar must be made up by cutting loans and deposits. Banks that already hold excess reserves can absorb the loss, so the money supply falls by less.' },
+        [{ t: ['The required reserve ratio falls on its own as the money supply shrinks, so later banks keep less.', 'The required reserve ratio drops with every round of lost deposits, so later banks may keep a smaller share.', 'The required reserve ratio falls each round, so later banks keep less.'], why: 'The central bank sets the ratio; it does not change because deposits fall.' },
+         { t: ['The central bank hands back part of the reserves after each round, so the fall stops early.', 'Each round, the central bank returns a share of the reserves it took, so the chain of cuts stops early.', 'The central bank gives back some of the reserves after each round.'], why: 'Nothing is given back: what softens the fall is excess reserves banks already hold.' },
+         { t: ['Interest rates fall as lending shrinks, and lower rates make the money multiplier itself smaller each round.', 'The money multiplier shrinks round by round, because each lost loan pushes the reserve ratio a little lower.'], why: 'The multiplier is 1 ÷ the required ratio, set by the central bank. What softens the fall is excess reserves banks already hold.' }], 3) : deal(r,
         { t: ['Banks may keep excess reserves and people may hold cash, so less is lent and deposited again.', 'Leaks: banks can keep excess reserves and borrowers can hold cash instead of depositing it.', 'Some banks keep excess reserves and some borrowers hold the money as cash, so less comes back to be lent again.'], why: 'The multiplier assumes every bank lends every excess dollar and every dollar comes back as a deposit. Leaks (excess reserves kept, cash held) make the real change smaller.' },
         [{ t: ['The required reserve ratio rises on its own as the money supply grows, so each later bank lends less.', 'The required reserve ratio climbs with every round of deposits, so later banks must keep a larger share.', 'The required reserve ratio rises each round, so later banks must keep more.'], why: 'The central bank sets the ratio; it does not change because deposits grow.' },
          { t: ['The central bank takes back part of the new reserves after each round of lending, so fewer are left.', 'Each round, the central bank claws back a share of the reserves it supplied, so the chain of loans stops early.', 'The central bank takes back some of the new reserves after each round.'], why: 'Nothing is taken back: the leaks are reserves banks choose to keep and cash people choose to hold.' },
          { t: ['Interest rates rise as lending grows, and higher rates make the money multiplier itself smaller each round.', 'The money multiplier shrinks round by round, because each new loan pushes the reserve ratio a little higher.'], why: 'The multiplier is 1 ÷ the required ratio, set by the central bank. What makes the actual change smaller is reserves kept and cash held.' }], 3), '1.D')
     ];
-    var sol = ['Money multiplier = 1 / ' + rr + ' = ' + M.fmt(n.mm, 3) + '.', 'All $' + x + ' million is ' + (sell ? 'a loss of' : 'new') + ' excess reserves, so the money supply can ' + (sell ? 'fall' : 'grow') + ' by up to ' + x + ' × ' + M.fmt(n.mm, 3) + ' = $' + money(n.max) + ' million.',
-      'It is a maximum: excess reserves banks keep and cash people hold make the real change smaller. (This reasoning is the limited-reserves framework.)'];
+    var sol = ['Money multiplier = 1 / ' + rr + ' = ' + M.fmt(n.mm, 3) + '.', sell ? 'The bank loses $' + x + ' million of reserves with deposits unchanged, a shortfall the banking system closes by cutting deposits by up to ' + x + ' × ' + M.fmt(n.mm, 3) + ' = $' + money(n.max) + ' million.' : 'All $' + x + ' million is new excess reserves, so the money supply can grow by up to ' + x + ' × ' + M.fmt(n.mm, 3) + ' = $' + money(n.max) + ' million.',
+      sell ? 'It is a maximum: excess reserves banks already hold can absorb the loss, so the real fall is smaller. (This reasoning is the limited-reserves framework.)' : 'It is a maximum: excess reserves banks keep and cash people hold make the real change smaller. (This reasoning is the limited-reserves framework.)'];
     return { ctx: c.id, topic: c.topic, type: 'multiplier', text: text, steps: steps, solution: sol, given: { x: x, rr: rr, sell: sell }, recipes: n.recipes, figure: { kind: 'bank', x: x, rr: rr, sell: sell } };
   }
 

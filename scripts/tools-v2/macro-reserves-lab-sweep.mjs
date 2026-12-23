@@ -24,9 +24,11 @@ const agreeSrc = `window.__agree = function(){
       const ban = txt('.rlx-banner text').join(' ');
       if (!ban.includes(bn(now.R)) || !ban.includes(bn(now.M))) out.push('banner ' + ban + ' for ' + bn(now.R) + ' and ' + bn(now.M));
       if (Math.abs(now.M - now.R / L.rr) > 1e-6) out.push('money supply is not reserves ÷ ratio');
-      const bars = document.querySelectorAll('.rlx-bar').length, notes = document.querySelectorAll('.rlx-note').length;
-      if (bars !== Math.round(now.R / 10)) out.push(bars + ' bars for ' + now.R);
-      if (notes !== Math.round(now.M / 10)) out.push(notes + ' notes for ' + now.M);
+      // whole bars and notes, and a half one for $5 billion (review S11)
+      const cnt = c => document.querySelectorAll(c).length - document.querySelectorAll(c + '.is-half').length / 2, half = v => Math.round(v * 2) / 2;
+      const bars = cnt('.rlx-bar'), notes = cnt('.rlx-note');
+      if (bars !== half(now.R / 10)) out.push(bars + ' bars for ' + now.R);
+      if (notes !== half(now.M / 10)) out.push(notes + ' notes for ' + now.M);
     }
   }
   return { out, n: 5 };
@@ -45,6 +47,8 @@ const states = [
   T({ l: { bonds: -30, base: { bonds: 0, disc: 3.5, rr: 0.1 }, last: 'bonds' } }, 'l-sell'),
   T({ l: { bonds: 0, disc: 2.5, base: { bonds: 0, disc: 3.5, rr: 0.1 }, last: 'disc' } }, 'l-discount-down'),
   T({ l: { bonds: 0, disc: 3.5, rr: 0.25, base: { bonds: 0, disc: 3.5, rr: 0.1 }, last: 'rr' } }, 'l-rr-up'),
+  T({ l: { bonds: 15, disc: 3.5, rr: 0.2, base: { bonds: 0, disc: 3.5, rr: 0.2 }, last: 'bonds' } }, 'l-half-up'),
+  T({ l: { bonds: -15, disc: 3.5, rr: 0.1, base: { bonds: 0, disc: 3.5, rr: 0.1 }, last: 'bonds' } }, 'l-half-down'),
   T({ l: { bonds: 30, disc: 2.5, rr: 0.1, base: { bonds: 30, disc: 2.5, rr: 0.2 }, last: 'rr' } }, 'l-most'),
   T({ tab: 'ample', a: { iorb: 3, R: 7 } }, 'back-ample')
 ];

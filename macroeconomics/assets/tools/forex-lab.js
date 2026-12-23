@@ -34,16 +34,19 @@
   var BASE = 1.2, KR = 0.1;
   function priceVal(y){ return BASE * Math.exp(KR * (y - 5)); }          // lums per val at height y of the val market
   function r2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
-  // exports and imports at a rate, other things equal (crates; 10 at the start): a dearer val sells fewer Valdor goods abroad
-  function exportsAt(p){ return Math.round(10 * Math.pow(BASE / p, 1.6)); }
-  function importsAt(p){ return Math.round(10 * Math.pow(p / BASE, 1.6)); }
+  // exports and imports at a rate (crates; 10 at the start): a dearer val sells fewer Valdor goods abroad. m is a change
+  // that starts in trade itself (review M1): +1 is 30% more bought at any rate, -1 30% less, so the ship the change acts
+  // on moves its way first and the rate then trims (or adds to) it.
+  var TR = 0.3;
+  function exportsAt(p, m){ return Math.round(10 * (1 + TR * (m || 0)) * Math.pow(BASE / p, 1.6)); }
+  function importsAt(p, m){ return Math.round(10 * (1 + TR * (m || 0)) * Math.pow(p / BASE, 1.6)); }
   var EVENTS = [
-    { id: 'tour', g: 'Tastes', label: 'Lumar tourists flock to Valdor', short: 'Tourists to Valdor', d: 1, s: 0, why: 'they pay in vals: demand for vals right' },
-    { id: 'taste-h', g: 'Tastes', label: 'Valdor shoppers want Lumar goods', short: 'Valdor wants Lumar goods', d: 0, s: 1, why: 'they sell vals for lums: supply of vals right' },
-    { id: 'inc-f', g: 'Incomes', label: 'Incomes rise in Lumar', short: 'Lumar incomes up', d: 1, s: 0, why: 'Lumar buys more Valdor goods: demand for vals right' },
-    { id: 'inc-h', g: 'Incomes', label: 'Incomes rise in Valdor', short: 'Valdor incomes up', d: 0, s: 1, why: 'Valdor buys more imports: supply of vals right' },
-    { id: 'price-h', g: 'Prices', label: 'Prices rise faster in Valdor', short: 'Valdor prices up faster', d: -1, s: 1, why: 'Lumar buys fewer Valdor goods (demand for vals left) and Valdor buys more Lumar goods (supply of vals right)' },
-    { id: 'price-f', g: 'Prices', label: 'Prices rise faster in Lumar', short: 'Lumar prices up faster', d: 1, s: -1, why: 'Lumar buys more Valdor goods (demand for vals right) and Valdor buys fewer Lumar goods (supply of vals left)' },
+    { id: 'tour', g: 'Tastes', label: 'Lumar tourists flock to Valdor', short: 'Tourists to Valdor', d: 1, s: 0, tr: { ex: 1, im: 0 }, tw: 'Lumar tourists buy more Valdor services', why: 'they pay in vals: demand for vals right' },
+    { id: 'taste-h', g: 'Tastes', label: 'Valdor shoppers want Lumar goods', short: 'Valdor wants Lumar goods', d: 0, s: 1, tr: { ex: 0, im: 1 }, tw: 'Valdor shoppers buy more Lumar goods', why: 'they sell vals for lums: supply of vals right' },
+    { id: 'inc-f', g: 'Incomes', label: 'Incomes rise in Lumar', short: 'Lumar incomes up', d: 1, s: 0, tr: { ex: 1, im: 0 }, tw: 'Lumar buys more Valdor goods', why: 'Lumar buys more Valdor goods: demand for vals right' },
+    { id: 'inc-h', g: 'Incomes', label: 'Incomes rise in Valdor', short: 'Valdor incomes up', d: 0, s: 1, tr: { ex: 0, im: 1 }, tw: 'Valdor buys more imports', why: 'Valdor buys more imports: supply of vals right' },
+    { id: 'price-h', g: 'Prices', label: 'Prices rise faster in Valdor', short: 'Valdor prices up faster', d: -1, s: 1, tr: { ex: -1, im: 1 }, tw: 'Lumar buys fewer of the pricier Valdor goods and Valdor buys more Lumar goods', why: 'Lumar buys fewer Valdor goods (demand for vals left) and Valdor buys more Lumar goods (supply of vals right)' },
+    { id: 'price-f', g: 'Prices', label: 'Prices rise faster in Lumar', short: 'Lumar prices up faster', d: 1, s: -1, tr: { ex: 1, im: -1 }, tw: 'Lumar buys more of the cheaper Valdor goods and Valdor buys fewer Lumar goods', why: 'Lumar buys more Valdor goods (demand for vals right) and Valdor buys fewer Lumar goods (supply of vals left)' },
     { id: 'rate-h', g: 'Interest rates', label: 'Real interest rates rise in Valdor', short: 'Valdor rates up', d: 1, s: 0, flow: 1, why: 'Lumar savers buy Valdor bonds: capital flows into Valdor, demand for vals right' },
     { id: 'rate-f', g: 'Interest rates', label: 'Real interest rates rise in Lumar', short: 'Lumar rates up', d: 0, s: 1, flow: -1, why: 'Valdor savers buy Lumar bonds: capital flows out of Valdor, supply of vals right' }
   ];
@@ -52,9 +55,9 @@
     var K = window.LevlKit2, E = T.econ;
     if(!K) return { stage: host, shown: function(){} };
     var items = [{ value: 'market', label: 'Currency market', short: 'Market' }, { value: 'bop', label: 'Balance of payments', short: 'Payments' }];
-    var st = { tab: 'market', mode: 'explore', d: 0, s: 0, sd: 0, ss: 0, b: { d: 0, s: 0 }, ev: null, view: 'val', r: 3, sr: 3, rb: 3 };
+    var st = { tab: 'market', mode: 'explore', d: 0, s: 0, sd: 0, ss: 0, b: { d: 0, s: 0 }, ev: null, view: 'val', r: 3, sr: 3, rb: 3, tr: { ex: 0, im: 0 }, step: 0 };
     try{ var q0 = new URLSearchParams(location.search).get('ch'); if(items.some(function(i){ return i.value === q0; })) st.tab = q0; }catch(e){}
-    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0, dragging = false;
+    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0, dragging = false, tmr = 0;
     var stage = document.createElement('div'); stage.className = 'fxx';
     var tabs = K.tabs({ label: 'Forex lab', value: st.tab, big: true, items: items, onChange: function(v){ setTab(v); } });
     stage.appendChild(tabs.el);
@@ -68,7 +71,7 @@
     var layer = K.layer(sceneBox);
     // the quiet picker of what changes, on the picture
     var evSel = document.createElement('label'); evSel.className = 'fxx-ev';
-    evSel.innerHTML = '<span class="fxx-ev-l">What changes?</span><select aria-label="What changes? Pick an event to see the shift it causes"><option value="">Pick one</option>' +
+    evSel.innerHTML = '<span class="fxx-ev-l">What changes?</span><select aria-label="What changes? Pick an event to see the shift it causes"><option value="">Pick a change</option>' +
       ['Interest rates', 'Incomes', 'Prices', 'Tastes'].map(function(gr){ return '<optgroup label="' + gr + '">' + EVENTS.filter(function(e){ return e.g === gr; }).map(function(e){ return '<option value="' + e.id + '">' + esc(e.label) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>';
     layer.el.appendChild(evSel);
     var sel = evSel.querySelector('select');
@@ -128,18 +131,30 @@
       valuetext: function(v){ return 'Valdor’s real interest rate ' + v.toFixed(1) + '%, Lumar’s 3%'; }, tag: function(v){ return 'Valdor ' + v.toFixed(1) + '%'; }, tagSide: 'up',
       onInput: function(v){ hideCue(true); tourDid('rate'); if(!st.rIn){ st.rb = st.r; st.rIn = true; } st.r = v; ease(); }, onEnd: function(){ st.rIn = false; paint(); } });
     function rateNow(){ var y = 5 + (st.sd - st.ss) / 2; return priceVal(y); }
-    function setCurve(k, v){ hideCue(true); tourDid('drag'); st[k] = v; st['s' + k] = v; st.ev = null; sel.value = ''; paint(); }
-    function startDrag(){ dragging = true; cancelAnimationFrame(raf); raf = 0; st.b = { d: st.d, s: st.s }; st.ev = null; sel.value = ''; }
+    function noEv(){ clearTimeout(tmr); tmr = 0; st.ev = null; st.tr = { ex: 0, im: 0 }; st.step = 0; sel.value = ''; }
+    function setCurve(k, v){ hideCue(true); tourDid('drag'); st[k] = v; st['s' + k] = v; noEv(); paint(); }
+    function startDrag(){ dragging = true; cancelAnimationFrame(raf); raf = 0; if(st.step === 1){ st.sd = st.d; st.ss = st.s; } st.b = { d: st.d, s: st.s }; noEv(); }
     function endDrag(){ dragging = false; st.d = Math.round(st.d); st.s = Math.round(st.s); paint(); ease(); }
-    function apply(id){
+    /* step: 1 holds a trade event at its first step, 2 shows both steps at once; left out, a trade event plays step 1,
+       then the curves move (step 2) after a pause (straight to step 2 with reduced motion) */
+    function apply(id, step){
       var e = EVENTS.filter(function(x){ return x.id === id; })[0];
       hideCue(true); tourDid('event');
-      if(!e){ return; }
+      clearTimeout(tmr); tmr = 0;
+      if(!e){ noEv(); return; }
       // an event starts from the beginning, so its shift is the only one drawn
-      st.b = { d: 0, s: 0 }; st.sd = st.d = 0; st.ss = st.s = 0; st.ev = e.id; st.d = e.d; st.s = e.s; xfade(); ease();
+      st.b = { d: 0, s: 0 }; st.sd = st.d = 0; st.ss = st.s = 0; st.ev = e.id;
+      st.tr = e.tr ? { ex: e.tr.ex, im: e.tr.im } : { ex: 0, im: 0 }; st.step = e.tr ? 2 : 0;
+      // a change that starts in trade: step 1, the ship it acts on moves its way at the old rate; step 2, the rate's effect
+      if(e.tr && (step === 1 || (!step && !K.reduced()))){
+        st.step = 1; xfade(); paint();
+        if(step !== 1) tmr = setTimeout(function(){ tmr = 0; if(st.ev === e.id && st.step === 1){ st.step = 2; st.d = e.d; st.s = e.s; paint(); ease(); } }, 1500);
+        return;
+      }
+      st.d = e.d; st.s = e.s; xfade(); ease();
     }
     sel.addEventListener('change', function(){ apply(sel.value); });
-    resetB.addEventListener('click', function(){ hideCue(true); st.ev = null; sel.value = ''; if(st.tab === 'bop'){ st.rb = st.r; st.r = 3; kR.value(3); } else { st.b = { d: st.d, s: st.s }; st.d = 0; st.s = 0; } ease(); });
+    resetB.addEventListener('click', function(){ hideCue(true); noEv(); if(st.tab === 'bop'){ st.rb = st.r; st.r = 3; kR.value(3); } else { st.b = { d: st.d, s: st.s }; st.d = 0; st.s = 0; } ease(); });
     vSw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.view = b.getAttribute('data-v'); [].forEach.call(vSw.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); }); xfade(); paint(); });
 
     var cueM = K.cue(layer, { key: 'apmacro-fxx', text: 'Drag a curve', side: 'right', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(E.xAt('down', st.sd, 7.6)) + 24, m.Y(7.6) + 26]; } });
@@ -180,15 +195,28 @@
     }
     function house(x, y1, w, h, k){ var c = ['is-a', 'is-b', 'is-c'][k % 3]; return '<g class="fxx-house ' + c + '"><rect x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '"/><path d="M' + f1(x - 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h - w * 0.45) + 'L' + f1(x + w + 2) + ' ' + f1(y1 - h) + 'Z"/></g>'; }
     /* a ship heading right (dir 1) or left (-1) with n crates on deck; returns svg and its deck box */
-    function ship(cx, yw, len, n, dir, cls){
-      var o = '<g class="fxx-ship ' + cls + '">', hh = len * 0.16, x0 = cx - len / 2, x1 = cx + len / 2;
+    /* the crates' story when a change starts in trade (review M1): n0 at the start, n1 after the change itself at the old
+       rate, n2 after the rate moved. Kinds: plain, 'e' added by the change, 'r' added by the rate, and outlines (not
+       crates) for those 'ge' the change took off and 'gr' the rate took off. */
+    function crateKinds(n0, n1, n2){
+      var a = [], gh = [], i;
+      for(i = 0; i < Math.min(n0, n1); i++) a.push('');
+      for(i = n0; i < n1; i++) a.push('e');
+      for(i = n1; i < n0; i++) gh.push('ge');
+      for(i = n2; i < n1; i++){ a.pop(); gh.push('gr'); }
+      for(i = n1; i < n2; i++) a.push('r');
+      return a.concat(gh);
+    }
+    function ship(cx, yw, len, kinds, dir, cls){
+      var n = kinds.length, o = '<g class="fxx-ship ' + cls + '">', hh = len * 0.16, x0 = cx - len / 2, x1 = cx + len / 2;
       var bow = dir > 0 ? x1 : x0, stern = dir > 0 ? x0 : x1;
       o += '<path class="fxx-hull" d="M' + f1(stern) + ' ' + f1(yw - hh) + 'L' + f1(bow + dir * hh * 0.9) + ' ' + f1(yw - hh) + 'L' + f1(bow - dir * hh * 0.2) + ' ' + f1(yw) + 'L' + f1(stern + dir * hh * 0.3) + ' ' + f1(yw) + 'Z"/>';
       var per = Math.max(1, Math.floor((len * 0.78) / 13)), cs = Math.min(11, (len * 0.78) / per - 1.6);
-      for(var i = 0; i < n; i++){ var r = Math.floor(i / per), c = i % per, xx = (dir > 0 ? x0 + 4 : x1 - 4 - (per) * (cs + 1.6)) + c * (cs + 1.6); o += '<rect class="fxx-crate" x="' + f1(xx) + '" y="' + f1(yw - hh - (r + 1) * (cs + 1.4)) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="1.2"/>'; }
+      for(var i = 0; i < n; i++){ var r = Math.floor(i / per), c = i % per, xx = (dir > 0 ? x0 + 4 : x1 - 4 - (per) * (cs + 1.6)) + c * (cs + 1.6); var kd = kinds[i]; o += '<rect class="' + (kd.charAt(0) === 'g' ? 'fxx-ghost is-' + kd.charAt(1) : 'fxx-crate' + (kd ? ' is-' + kd : '')) + '" x="' + f1(xx) + '" y="' + f1(yw - hh - (r + 1) * (cs + 1.4)) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="1.2"/>'; }
       return o + '</g>';
     }
-    function harbour(S, p, flow, g){
+    function harbour(S, p, flow, g, tr){
+      tr = tr || { ex: 0, im: 0 };
       var o = '', W = S.x1 - S.x0, Hs = S.y1 - S.y0, ph = g.phone, f = g.f;
       var sea = S.y0 + Hs * 0.36, shore = Math.min(W * 0.24, ph ? 92 : 300);
       o += '<rect class="fxx-sky" x="' + f1(S.x0) + '" y="' + f1(S.y0) + '" width="' + f1(W) + '" height="' + f1(Hs) + '" rx="12"/>';
@@ -209,7 +237,8 @@
         var n = clamp(Math.round(Math.abs(flow)), 1, 8);
         o += '<path class="fxx-flow" d="M' + f1(a) + ' ' + f1(y0) + 'Q' + f1((a + b) / 2) + ' ' + f1(top - 20) + ' ' + f1(b) + ' ' + f1(y0) + '" marker-end="url(#fxx-ah)"/>';
         for(var i = 0; i < n; i++){ var tt = (i + 1) / (n + 1), qx = (1 - tt) * (1 - tt) * a + 2 * (1 - tt) * tt * (a + b) / 2 + tt * tt * b, qy = (1 - tt) * (1 - tt) * y0 + 2 * (1 - tt) * tt * (top - 20) + tt * tt * y0; o += '<rect class="fxx-cash" x="' + f1(qx - 8) + '" y="' + f1(qy - 5) + '" width="16" height="10" rx="2"/>'; }
-        t += tx(b + (flow > 0 ? bw * 0.5 + 10 : -bw * 0.5 - 10), y0 - bh * 0.15 - 30, (flow > 0 ? 'Capital into Valdor' : 'Capital out of Valdor'), 'fxx-lab is-cap', flow > 0 ? 'start' : 'end', ph ? 11.5 : f);
+        // the label inside the picture, on Valdor's shore under its name (review S9)
+        t += tx(S.x0 + 10 + bw / 2, sea + 22 + f + 8 + (ph ? 0 : 21), flow > 0 ? 'Capital in' : 'Capital out', 'fxx-lab is-cap', 'middle', ph ? 11.5 : f);
       }
       // the exchange board on the pier in the middle: one rate is 1 ÷ the other
       var bx = (S.x0 + S.x1) / 2, bdw = ph ? 150 : 210, lh = f + 12, bdy = S.y0 + 6;
@@ -218,9 +247,11 @@
       t += tx(bx, bdy + 6 + 0.74 * lh, '1 val = ' + r2(p) + ' lums', 'fxx-bv is-v', 'middle', f) + tx(bx, bdy + 6 + 1.74 * lh, '1 lum = ' + r2(1 / p) + ' vals', 'fxx-bv is-l', 'middle', f);
       // the ships: Valdor's exports sail right, Lumar's (Valdor's imports) sail left, crates drawn by the rate
       var len = Math.min((W - 2 * shore) * 0.42, ph ? 92 : 190), lane1 = sea + (S.y1 - sea) * 0.42, lane2 = sea + (S.y1 - sea) * 0.86;
-      var ex = exportsAt(p), im = importsAt(p);
+      var ex = exportsAt(p, tr.ex), im = importsAt(p, tr.im);
+      var kEx = function(n){ var a = []; for(var i = 0; i < n; i++) a.push(''); return a; };
+      var ksE = tr.ex ? crateKinds(10, exportsAt(BASE, tr.ex), ex) : kEx(ex), ksI = tr.im ? crateKinds(10, importsAt(BASE, tr.im), im) : kEx(im);
       var cxa = S.x0 + shore + 30 + len / 2, cxb = S.x1 - shore - 30 - len / 2;
-      o += ship(cxa, lane1, len, ex, 1, 'is-v') + ship(cxb, lane2, len, im, -1, 'is-l');
+      o += ship(cxa, lane1, len, ksE, 1, 'is-v') + ship(cxb, lane2, len, ksI, -1, 'is-l');
       t += tx(cxa + len / 2 + 12, lane1 - 4, ph ? 'Exports ' + ex : 'Valdor exports: ' + ex + ' crates', 'fxx-lab is-v', 'start', ph ? 11.5 : f);
       t += tx(cxb - len / 2 - 12, lane2 - 4, ph ? 'Imports ' + im : 'Valdor imports: ' + im + ' crates', 'fxx-lab is-l', 'end', ph ? 11.5 : f);
       g.crates = { ex: ex, im: im };
@@ -230,7 +261,7 @@
     /* ---------------------------------------------------- Currency market */
     function paintMarket(){
       var g = Gm, set = settled(), b = st.b, y = 5 + (st.sd - st.ss) / 2, p = priceVal(y), ev = EVENTS.filter(function(e){ return e.id === st.ev; })[0];
-      var hb = harbour(g.scene, p, ev && ev.flow ? ev.flow * 5 * Math.min(1, Math.abs(st.sd - b.d) + Math.abs(st.ss - b.s)) : 0, g);
+      var hb = harbour(g.scene, p, ev && ev.flow ? ev.flow * 5 * Math.min(1, Math.abs(st.sd - b.d) + Math.abs(st.ss - b.s)) : 0, g, st.tr);
       setH(gBg, hb.bg);
       var specV = { kind: 'forex', names: { currency: 'val', other: 'lum' }, start: { D: b.d, S: b.s } }, shV = { D: st.sd - b.d, S: st.ss - b.s };
       var specL = { kind: 'forex', names: { currency: 'lum', other: 'val' }, start: { D: b.s, S: b.d } }, shL = { D: st.ss - b.s, S: st.sd - b.d };
@@ -248,19 +279,36 @@
       if(!g.two){ vSw.style.left = '50%'; vSw.style.transform = 'translateX(-50%)'; vSw.style.top = g.sw.y + 'px'; }
       // the cause line, from the drawn crossing
       var dDir = shV.D, sDir = shV.S, v0 = priceVal(5 + (b.d - b.s) / 2), up = p > v0 + 1e-4, dn = p < v0 - 1e-4, ph = g.phone;
-      var pv = { t: (up ? 'val ↑ ' : dn ? 'val ↓ ' : 'val ') + '1 = ' + r2(p) + ' lums', role: 'a', say: 'the val ' + (up ? 'appreciates' : dn ? 'depreciates' : 'stays') + ': 1 val buys ' + r2(p) + ' lums' };
-      var pl = { t: (up ? 'lum ↓ ' : dn ? 'lum ↑ ' : 'lum ') + '1 = ' + r2(1 / p) + ' vals', role: 'b', say: 'the lum ' + (up ? 'depreciates' : dn ? 'appreciates' : 'stays') + ': 1 lum buys ' + r2(1 / p) + ' vals' };
-      if(!set) cause.set([{ t: ev ? ev.short : 'Curves moving', role: 'muted' }, { t: 'moving…', role: 'muted' }]);
+      var pv = { t: (up ? 'val ↑: ' : dn ? 'val ↓: ' : '') + '1 val = ' + r2(p) + ' lums', role: 'a', say: 'the val ' + (up ? 'appreciates' : dn ? 'depreciates' : 'stays') + ': 1 val buys ' + r2(p) + ' lums' };
+      var pl = { t: (up ? 'lum ↓: ' : dn ? 'lum ↑: ' : '') + '1 lum = ' + r2(1 / p) + ' vals', role: 'b', say: 'the lum ' + (up ? 'depreciates' : dn ? 'appreciates' : 'stays') + ': 1 lum buys ' + r2(1 / p) + ' vals' };
+      // a change that starts in trade (review M1): step 1, its own effect on the ships at the old rate; step 2, the rate's
+      var trd = ev && ev.tr, n1 = trd ? { ex: exportsAt(BASE, ev.tr.ex), im: importsAt(BASE, ev.tr.im) } : null, cr = g.crates;
+      var arrow = function(a, z){ return a + ' → ' + z; };
+      var s1l = trd ? [ev.tr.ex ? 'exports ' + arrow(10, n1.ex) : '', ev.tr.im ? 'imports ' + arrow(10, n1.im) : ''].filter(Boolean).join(', ') : '';
+      var s1 = trd ? { t: '1 · ' + s1l, role: 'ev',
+        say: 'step 1, the change itself at the old rate: ' + ev.tw + ', so Valdor ' + [ev.tr.ex ? 'exports go from 10 to ' + n1.ex + ' crates' : '', ev.tr.im ? 'imports go from 10 to ' + n1.im + ' crates' : ''].filter(Boolean).join(' and ') } : null;
+      if(trd && st.step === 1){
+        cause.set([{ t: ev.short, role: 'ev' }, s1, { t: ph ? 'then the rate' : 'next: the exchange rate', role: 'muted' }]);
+        cause.take('Step 1, the change itself at the old rate: ' + ev.tw + ': ' + s1l + ' crates. Step 2 is next: the exchange rate moves.');
+      }
+      else if(!set) cause.set(trd ? [{ t: ev.short, role: 'muted' }, s1, { t: 'moving…', role: 'muted' }] : [{ t: ev ? ev.short : 'Curves moving', role: 'muted' }, { t: 'moving…', role: 'muted' }]);
       else if(!moved) cause.set([pv, pl, { t: ph ? 'drag D or S' : 'drag a curve, or pick a change', role: 'muted' }]);
       else {
         var parts = [];
         if(ev) parts.push({ t: ev.short, role: 'ev' });
+        if(trd) parts.push(s1);
         if(Math.abs(dDir) > 1e-6) parts.push({ t: (ph ? 'D ' : 'demand for vals ') + (dDir > 0 ? 'right' : 'left'), role: 'a', say: 'demand for vals ' + (dDir > 0 ? 'right' : 'left') });
         if(Math.abs(sDir) > 1e-6) parts.push({ t: (ph ? 'S ' : 'supply of vals ') + (sDir > 0 ? 'right' : 'left'), role: 'b', say: 'supply of vals ' + (sDir > 0 ? 'right' : 'left') });
         parts.push(pv, pl);
-        if(up || dn) parts.push({ t: ph ? 'NX ' + (up ? '↓' : '↑') : 'Valdor net exports ' + (up ? 'down' : 'up'), role: 'nx', say: 'Valdor’s net exports ' + (up ? 'fall' : 'rise') + ': its goods cost ' + (up ? 'more' : 'less') + ' abroad' });
+        var vw = up ? 'dearer' : 'cheaper', s2t = 'exports ' + arrow(n1 ? n1.ex : 10, cr.ex) + ', imports ' + arrow(n1 ? n1.im : 10, cr.im);
+        if(trd && (up || dn)) parts.push({ t: '2 · ' + (ph ? '' : vw + ' val: ') + s2t, role: 'nx', say: 'step 2, the ' + vw + ' val: Valdor ' + s2t.replace(/→/g, 'to') + ' crates' });
+        else if(up || dn) parts.push({ t: ph ? 'NX ' + (up ? '↓' : '↑') : 'Valdor net exports ' + (up ? 'down' : 'up'), role: 'nx', say: 'Valdor’s net exports ' + (up ? 'fall' : 'rise') + ': its goods cost ' + (up ? 'more' : 'less') + ' abroad' });
         cause.set(parts);
-        if(up || dn) cause.take('One currency’s rise is the other’s fall: 1 lum = 1 ÷ ' + r2(p) + ' = ' + r2(1 / p) + ' vals. ' + (ev ? cap(ev.why) + '.' : 'A ' + (up ? 'dearer val makes Valdor’s goods cost more abroad.' : 'cheaper val makes Valdor’s goods cost less abroad.')));
+        if(trd && (up || dn)){
+          var cv = [Math.abs(dDir) > 1e-6 ? 'demand for vals ' + (dDir > 0 ? 'right' : 'left') : '', Math.abs(sDir) > 1e-6 ? 'supply of vals ' + (sDir > 0 ? 'right' : 'left') : ''].filter(Boolean).join(' and ');
+          cause.take('Step 1, at the old rate: ' + ev.tw + ': ' + s1l + '. Step 2: ' + cv + ', so the val ' + (up ? 'rises' : 'falls') + ' to ' + r2(p) + ' lums (1 lum = 1 ÷ ' + r2(p) + ' = ' + r2(1 / p) + ' vals). The ' + vw + ' val makes Valdor’s goods cost ' + (up ? 'more' : 'less') + ' abroad: ' + s2t + '.');
+        }
+        else if(up || dn) cause.take('One currency’s rise is the other’s fall: 1 lum = 1 ÷ ' + r2(p) + ' = ' + r2(1 / p) + ' vals. ' + (ev ? cap(ev.why) + '.' : 'A ' + (up ? 'dearer val makes Valdor’s goods cost more abroad.' : 'cheaper val makes Valdor’s goods cost less abroad.')));
         else cause.take('The two shifts pulled the price opposite ways and canceled out: the rate is back at ' + r2(p) + ' lums per val.');
       }
       sayAll('Currency market: ' + cause.text() + '. Valdor exports ' + g.crates.ex + ' crates, imports ' + g.crates.im + '.');
@@ -302,7 +350,7 @@
       else if(!up && !dn) cause.set([{ t: 'Valdor 3% = Lumar 3%', role: 'ev' }, { t: 'no net capital flow', role: 'muted' }, { t: ph ? 'drag the rate' : 'drag Valdor’s rate', role: 'muted' }]);
       else {
         cause.set([{ t: 'Valdor ' + st.r.toFixed(1) + '% vs Lumar 3%', role: 'ev' }, { t: 'capital ' + (up ? 'in ' : 'out ') + Math.abs(Math.round(fa)) + 'B', role: 'fa', say: 'financial capital flows ' + (up ? 'in' : 'out') + ', ' + Math.abs(Math.round(fa)) + ' billion vals' },
-          { t: (up ? 'val ↑ ' : 'val ↓ ') + '1 = ' + r2(p) + ' lums', role: 'a' }, { t: 'current account ' + (ca < 0 ? '−' : '+') + Math.abs(Math.round(ca)) + 'B', role: 'ca', say: 'net exports, the current account, ' + (ca < 0 ? 'down ' : 'up ') + Math.abs(Math.round(ca)) + ' billion vals' }]);
+          { t: (up ? 'val ↑: ' : 'val ↓: ') + '1 val = ' + r2(p) + ' lums', role: 'a' }, { t: 'current account ' + (ca < 0 ? '−' : '+') + Math.abs(Math.round(ca)) + 'B', role: 'ca', say: 'net exports, the current account, ' + (ca < 0 ? 'down ' : 'up ') + Math.abs(Math.round(ca)) + ' billion vals' }]);
         cause.take(up ? 'Capital flowing in raises demand for vals; the dearer val cuts net exports by as much: the current account mirrors the financial account.' : 'Capital flowing out sells vals; the cheaper val raises net exports by as much: the two accounts still sum to zero.');
       }
       sayAll('Balance of payments: ' + cause.text());
@@ -334,7 +382,7 @@
       var steps = st.tab === 'market' ? [
         { id: 'drag', text: 'Drag the demand for vals: Lumar buyers of Valdor goods, services and bonds pay in vals. The price of the val is in lums per val.', target: function(){ return knobEl(kDv); } },
         { id: 'event', text: 'Or pick what changes: interest rates, incomes, prices or tastes, at home or abroad. Each moves one curve (prices move both).', target: function(){ return evSel; } },
-        { id: 'mirror', text: 'Watch the mirror: more demand for vals is more supply of lums. The board shows one rate is 1 ÷ the other, and the ships carry what the rate does to trade.', target: function(){ return Gm && Gm.two ? (function(){ var b = sceneBox.getBoundingClientRect(), r = Gm.gl; return { left: b.left + r.x, top: b.top + r.y, right: b.left + r.x + r.w, bottom: b.top + r.y + r.w * 0.94, width: r.w, height: r.w * 0.94 }; })() : vSw; } }]
+        { id: 'mirror', text: 'Watch the mirror: more demand for vals is more supply of lums. The board shows one rate is 1 ÷ the other, and the ships carry the trade: a change in trade moves its ship first, then the rate adds its effect.', target: function(){ return Gm && Gm.two ? (function(){ var b = sceneBox.getBoundingClientRect(), r = Gm.gl; return { left: b.left + r.x, top: b.top + r.y, right: b.left + r.x + r.w, bottom: b.top + r.y + r.w * 0.94, width: r.w, height: r.w * 0.94 }; })() : vSw; } }]
         : [{ id: 'rate', text: 'Drag Valdor’s real interest rate above or below Lumar’s 3%: savers send capital where it earns more.', target: function(){ return knobEl(kR); } },
            { id: 'led', text: 'The financial account counts capital flowing in; the current account counts net exports. They always sum to zero.', target: function(){ var b = sceneBox.getBoundingClientRect(), L = Gm.led; return { left: b.left + L.x0, top: b.top + L.y0, right: b.left + L.x1, bottom: b.top + L.y0 + 200, width: L.x1 - L.x0, height: 200 }; } }];
       tour = K.tour({ key: 'apmacro-fxx-' + st.tab, label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
@@ -347,7 +395,7 @@
       ref.innerHTML = '<p class="fxx-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
         '<h3 class="ls-h">The axis, the right way round</h3><p>In the market for vals the vertical axis is the price of the val in lums per val; the horizontal axis is the quantity of vals. In the mirror market for lums it is vals per lum. Writing the ratio upside down loses the graph point. One price is 1 ÷ the other, so when the val appreciates the lum depreciates.</p>' +
         '<h3 class="ls-h">Who demands and who supplies</h3><ul><li><b>Demand for vals</b>: people in Lumar buying Valdor’s goods, services and assets (they pay in vals). It rises with Lumar’s incomes, a taste for Valdor goods, tourists, a higher real interest rate in Valdor, and prices rising faster in Lumar.</li><li><b>Supply of vals</b>: people in Valdor buying Lumar’s goods, services and assets (they sell vals for lums). It rises with Valdor’s incomes, a taste for Lumar goods, a higher real interest rate in Lumar, and prices rising faster in Valdor.</li><li>A change in relative prices or real interest rates can be shown on either curve; the exam accepts demand one way or supply the other. "Prices rise faster" here moves both.</li></ul>' +
-        '<h3 class="ls-h">Trade and capital</h3><p>An appreciation makes a country’s goods dearer abroad and imports cheaper, so its net exports fall (AD shifts left); a depreciation does the reverse. The ships show the effect of the rate alone, other things equal (10 crates each way at the start). Financial capital flows toward the higher real interest rate.</p>' +
+        '<h3 class="ls-h">Trade and capital</h3><p>An appreciation makes a country’s goods dearer abroad and imports cheaper, so its net exports fall (AD shifts left); a depreciation does the reverse. The ships carry the trade (10 crates each way at the start). When a change starts in trade itself (tastes, incomes, tourists, prices), its ship moves first, at the old rate (step 1, the crates it adds are lighter, the ones it takes off are outlines); then the rate moves and trims or adds to that (step 2): Lumar’s higher incomes still leave Valdor exporting more than at the start. For a change in interest rates, or a curve you drag, the ships show the rate’s effect alone, other things equal. Financial capital flows toward the higher real interest rate.</p>' +
         '<h3 class="ls-h">The balance of payments</h3><p>The <b>current account</b> counts trade in goods and services, income from abroad and transfers; the <b>financial account</b> counts buying and selling assets (bonds, shares, factories). With the capital account near zero, current account + financial account = 0: a country that takes in capital (a financial account inflow) runs a current account deficit of the same size. The lab’s numbers are teaching values: 20 billion vals of capital for each point of difference in real interest rates.</p>' +
         '<p class="ls-sub">Valdor, Lumar and their currencies are invented, as in every graded question. The drills use their own countries.</p>';
     }
@@ -363,10 +411,10 @@
       if(onScreen){ setTimeout(function(){ layoutNow(true); cueNow().show(); }, 40); }
       else { cancelAnimationFrame(raf); raf = 0; dragging = false; st.rIn = false; snap(); stopTour(); hideCue(false); }
     }
-    window.__fxx = { G: function(){ return Gm; }, S: function(){ return st; }, busy: function(){ return !!raf; }, priceVal: priceVal, exportsAt: exportsAt, importsAt: importsAt, EVENTS: EVENTS,
+    window.__fxx = { G: function(){ return Gm; }, S: function(){ return st; }, busy: function(){ return !!raf || !!tmr; }, priceVal: priceVal, exportsAt: exportsAt, importsAt: importsAt, EVENTS: EVENTS,
       set: function(o){ cancelAnimationFrame(raf); raf = 0; dragging = false; if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
-        if(o.ev !== undefined){ sel.value = o.ev || ''; if(o.ev) apply(o.ev); }
-        if(o.d !== undefined || o.s !== undefined){ st.ev = null; sel.value = ''; st.b = o.base || { d: st.d, s: st.s }; if(o.d !== undefined) st.d = o.d; if(o.s !== undefined) st.s = o.s; }
+        if(o.ev !== undefined){ sel.value = o.ev || ''; if(o.ev) apply(o.ev, o.step || 2); else noEv(); }
+        if(o.d !== undefined || o.s !== undefined){ noEv(); st.b = o.base || { d: st.d, s: st.s }; if(o.d !== undefined) st.d = o.d; if(o.s !== undefined) st.s = o.s; }
         if(o.view){ st.view = o.view; [].forEach.call(vSw.children, function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === o.view)); }); }
         if(o.r !== undefined){ st.rb = o.rb !== undefined ? o.rb : st.r; st.r = o.r; }
         snap(); layoutNow(true); } };

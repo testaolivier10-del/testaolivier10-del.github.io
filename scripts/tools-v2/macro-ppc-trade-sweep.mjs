@@ -37,7 +37,7 @@ const states = [
   T({ a: { view: 'input' } }, 'a-hours'), T({ a: { A: { x: 60, y: 60 }, B: { x: 10, y: 20 }, view: 'output', last: 'A' } }, 'a-both-abs'),
   T({ a: { A: { x: 20, y: 20 }, B: { x: 30, y: 30 }, last: 'B' } }, 'a-same-cost'), T({ a: { A: { x: 10, y: 60 }, B: { x: 60, y: 10 }, view: 'input', last: 'B' } }, 'a-extreme'),
   T({ tab: 'trade', t: { sc: 0, on: false, t: 0.75 } }, 't-alone'), T({ t: { on: true, t: 0.75 } }, 't-trade'), T({ t: { on: true, t: 0.4 } }, 't-below'), T({ t: { on: true, t: 1.4 } }, 't-above'),
-  T({ t: { sc: 1, on: true, t: 0.7 } }, 't-cars'), T({ t: { sc: 2, on: true, t: 0.6 } }, 't-tea'), T({ t: { sc: 2, on: true, t: 1.6 } }, 't-tea-top'),
+  T({ t: { sc: 1, on: true, t: 0.7 } }, 't-cars'), T({ t: { sc: 2, on: true, t: 0.6 } }, 't-tea'), T({ t: { sc: 2, on: true, t: 1.6 } }, 't-tea-top'), T({ t: { sc: 0, on: true, t: 0.15 } }, 't-left-end'),
   T({ tab: 'ppc', p: { shape: 'bowed', ev: null, prevEv: null, kr: 4, idle: 0, last: null } }, 'back-ppc')
 ];
 const fitNeed = `return { 'main knob': [...document.querySelectorAll('.ptx .tk2-handle:not([hidden]) .tk2-knob, .ptx .tk2-drag:not([hidden]) .tk2-knob')][0], 'picture': document.querySelector('.ptx-svg') };`;

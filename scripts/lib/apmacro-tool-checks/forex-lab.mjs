@@ -70,7 +70,11 @@ export function recheck(p, ctx, w) {
   }
   if (p.type === 'nx') {
     const v = a.value, stronger = v > 0;
-    if (!p.text.includes(stronger ? 'appreciates' : 'depreciates')) errs.push(`${w}: text and key disagree`);
+    // the change is a capital-flow cause (review S6): its own push on the currency gives the value
+    const c = CAUSE[p.shock];
+    if (!c || SET_OF[p.shock] !== 'policy') errs.push(`${w}: net exports change "${p.shock}" is not a capital-flow change`);
+    else if ((c[0] === 'D' ? c[1] : -c[1]) !== v) errs.push(`${w}: the change ${p.shock} moves the ${X} against the key`);
+    if (pick('value') !== `The ${X} ${stronger ? 'appreciates' : 'depreciates'} against the ${Y}`) errs.push(`${w}: value keyed "${pick('value')}"`);
     if (!pick('exports').startsWith(stronger ? 'They cost more, so its exports fall' : 'They cost less, so its exports rise')) errs.push(`${w}: exports keyed "${pick('exports')}"`);
     if (pick('imports') !== (stronger ? 'Imports rise' : 'Imports fall')) errs.push(`${w}: imports keyed "${pick('imports')}"`);
     if (!new RegExp(stronger ? '^Net exports fall(, so| and) AD shifts left$' : '^Net exports rise(, so| and) AD shifts right$').test(pick('nxad'))) errs.push(`${w}: net exports keyed "${pick('nxad')}"`);
@@ -101,6 +105,11 @@ export function recheck(p, ctx, w) {
     if ((SET_OF[p.shock] || 'goods') !== (ctx.set || 'goods')) errs.push(`${w}: change ${p.shock} is not in the context's set ${ctx.set}`);
     const m = `${curve === 'D' ? 'Supply of' : 'Demand for'} ${plural(Y)} shifts ${word(dir)}`;
     if (pick('mirror') !== m) errs.push(`${w}: mirror keyed "${pick('mirror')}", expected "${m}"`);
+    // relative price levels: the two-curve answer (the other side pushing the same way) is accepted too (review M2)
+    if (/^prices-/.test(p.shock)) {
+      const both = { [curve]: dir, [curve === 'D' ? 'S' : 'D']: -dir };
+      if (!Grade.graph(g, { shifts: both, eq: Graph.eq(g, both), labels: {}, point: null }).correct) errs.push(`${w}: the two-curve answer for relative prices is graded wrong`);
+    }
     if (!close(step('inverse').cell.answer, 1 / a.p2, 1e-6) || (a.p2 > a.p1) !== up) errs.push(`${w}: the mirror price is not 1 ÷ ${a.p2}, or the rate moves against the shift`);
   } else if (p.type === 'flows') {
     if (curve !== 'D') errs.push(`${w}: a home real-rate change is keyed on foreign buying (demand)`);

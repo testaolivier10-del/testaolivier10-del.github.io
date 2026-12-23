@@ -686,11 +686,15 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
 - **Forex lab, Explore's invented pair.** Valdor (the val) and Lumar (the lum), searched in `macroeconomics/data` and the
   tool models first; the rate is a teaching curve (1 val = 1.20 lums at the start, 1.20 × e^(0.1 × (height − 5))), so the
   board's two rates are exact inverses at every frame.
-- **Forex lab, the ships.** Exports and imports are drawn as the effect of the rate alone, other things equal (10 crates
-  each way at the start, × (1.20 ÷ rate)^1.6). When the change itself starts in trade (tastes, incomes, tourists), the
-  first effect on exports or imports is not drawn; the cause line ends at the currency and the price abroad. "?" says so.
+- **Forex lab, the ships.** Exports and imports start at 10 crates each way and follow the rate: × (1.20 ÷ rate)^1.6
+  for exports, its inverse for imports. When the change itself starts in trade (tastes, incomes, tourists, prices), it
+  plays in two labeled steps (owner log 2026-12-23, review M1): first the ship it acts on moves its way at the old rate
+  (30% more or less: Lumar's higher incomes take Valdor's exports from 10 to 13), then the rate's effect trims or adds to
+  that (13 → 12, imports 10 → 11). The appreciation trims the rise; it does not reverse it. Interest rate changes and
+  curve drags show the rate's effect alone, other things equal. The 30% and the 1.6 are teaching values.
 - **Forex lab, relative prices move both curves in Explore** ("prices rise faster in Valdor": demand for vals left and
-  supply right); the drills' shift kind names the actor (one curve), as before (`t4-one-curve-forex`).
+  supply right). The drills' shift kind names the actor and keys that one curve (`t4-one-curve-forex`), and since review
+  M2 also accepts both curves (the other side pushing the same way); the mirror step names whose change it asks about.
 - **Forex lab, balance of payments.** Current account + capital account + financial account = 0, the financial account
   counted as net inflows (positive when foreigners buy more of its assets); the capital account is set at zero. Explore:
   20 billion vals of capital per point of real-rate difference, and the current account falls by as much. The drill's

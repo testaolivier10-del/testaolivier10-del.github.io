@@ -194,6 +194,9 @@
     spec.slips[mirror(sh.curve)] = sh.curve === 'D'
       ? 'Here the change is in what ' + z.F.people + ' buy from ' + z.H.place + ': they pay with ' + pl(z.X) + ', so it is the demand for ' + pl(z.X) + '.'
       : 'Here the change is in what ' + z.H.people + ' buy from ' + z.F.place + ': they sell ' + pl(z.X) + ' to pay, so it is the supply of ' + pl(z.X) + '.';
+    // Relative price levels move both sides of the market (Explore's "Prices rise faster" moves both curves): the named
+    // buyers' curve alone is the key, and that curve with the other side's push the same way is accepted too (review M2).
+    if(sh.also) spec.key.alt = [[{ curve: sh.curve, dir: sh.dir > 0 ? 'right' : 'left' }, { curve: mirror(sh.curve), dir: sh.dir > 0 ? 'left' : 'right' }]];
     return spec;
   }
 
@@ -245,7 +248,7 @@
       steps: [
         graphStep('graph', 'Shift the curve this change moves in the market for ' + pl(X) + ', then put E2 where the curves cross now.', spec, '4.C', sh.l(z.H, z.F, X, Y)),
         choice('value', 'What happens to the value of the ' + X + '?', vc.opts, vc.correct, vc.why, '3.A'),
-        choice('mirror', 'In the market for ' + pl(Y) + ', which curve shifts?', mo.map(function(o){ return curveText(o[0], o[1], Y); }), mC, mWhy, '3.B'),
+        choice('mirror', sh.also ? 'Take ' + (sh.curve === 'D' ? z.F.people + ' buying fewer ' + z.H.adj : z.H.people + ' buying fewer ' + z.F.adj) + ' goods. In the market for ' + pl(Y) + ', which curve does that shift?' : 'In the market for ' + pl(Y) + ', which curve shifts?', mo.map(function(o){ return curveText(o[0], o[1], Y); }), mC, mWhy, '3.B'),
         invStep
       ],
       solution: [
@@ -296,7 +299,9 @@
 
   /* ------------------------------------------------------ type: nx */
   function genNx(r, ctx){
-    var z = setup(r), X = z.X, Y = z.Y, v = r() < 0.5 ? 1 : -1, H = z.H, F = z.F;
+    // The change has a cause (review S6): a capital-flow change (real rates, monetary policy, government borrowing), so the
+    // student works out the direction first and trade moves only through the exchange rate.
+    var z = setup(r), X = z.X, Y = z.Y, H = z.H, F = z.F, sh = r.pick(SHOCKS.filter(function(s){ return s.set === 'policy'; })), v = value(sh.curve, sh.dir), vc = valueChoice(z, v);
     var pp = rateMove(r, z, v), A = r.pick(z.amounts), before = A * pp[0], after = A * pp[1];
     var ex = deal(r,
       { t: v > 0 ? 'They cost more, so its exports fall' : 'They cost less, so its exports rise', why: v > 0 ? 'Right: each ' + X + ' now costs buyers more ' + pl(Y) + ', so ' + H.adj + ' goods are pricier abroad and exports fall.' : 'Right: each ' + X + ' now costs buyers fewer ' + pl(Y) + ', so ' + H.adj + ' goods are cheaper abroad and exports rise.' },
@@ -313,21 +318,23 @@
       cell: M.cell(after, 0.005, [{ value: before, why: 'That is the price at the old rate. Use the new one: ' + A + ' × ' + pp[1] + '.' }, { value: A / pp[1], why: 'Dividing flips the ratio. The rate is ' + pl(Y) + ' per ' + X + ', so multiply: ' + A + ' × ' + pp[1] + '.' }]), unit: pl(Y), practice: '2.B', level: 'apply', d: 2 };
     return {
       type: 'nx', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>The ' + X + ' <b>' + (v > 0 ? 'appreciates' : 'depreciates') + '</b> against the ' + Y + '. Think about trade between ' + H.place + ' and ' + F.place + ', other things equal.</p>',
+      text: '<p><b>' + sh.t(H, F, X, Y) + '</b> Think about trade between ' + H.place + ' and ' + F.place + ', other things equal.</p>',
       figure: null,
       steps: [
+        choice('value', 'What happens to the value of the ' + X + '?', vc.opts, vc.correct, vc.why, '3.A'),
         price,
         dchoice('exports', 'So what happens to the price of ' + H.adj + ' goods for buyers in ' + F.place + ', and to exports?', ex, '3.A'),
         dchoice('imports', 'What happens to imports into ' + H.place + ' from ' + F.place + '?', im, '3.A'),
         dchoice('nxad', 'So what happens to ' + poss(H.place) + ' net exports and aggregate demand?', nx, '3.B')
       ],
       solution: [
+        sh.l(H, F, X, Y) + ' The ' + X + (v > 0 ? ' appreciates.' : ' depreciates.'),
         A + ' ' + pl(X) + ' × ' + pp[1] + ' = ' + M.fmt(after, 4) + ' ' + pl(Y) + ' (it was ' + M.fmt(before, 4) + ').',
         'A ' + (v > 0 ? 'stronger' : 'weaker') + ' ' + X + ' makes ' + H.adj + ' goods ' + (v > 0 ? 'pricier' : 'cheaper') + ' abroad: exports ' + (v > 0 ? 'fall' : 'rise') + '.',
         'It makes ' + F.adj + ' goods ' + (v > 0 ? 'cheaper' : 'pricier') + ' for ' + H.people + ': imports ' + (v > 0 ? 'rise' : 'fall') + '.',
         'Net exports ' + (v > 0 ? 'fall, so AD shifts left' : 'rise, so AD shifts right') + '.'
       ],
-      answer: { value: v, X: X, Y: Y, A: A, p1: pp[0], p2: pp[1], abroad: after }
+      answer: { value: v, X: X, Y: Y, A: A, p1: pp[0], p2: pp[1], abroad: after }, shock: sh.id
     };
   }
 

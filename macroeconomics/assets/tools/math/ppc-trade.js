@@ -34,6 +34,13 @@
     return (x < 0 && Number(s) ? '−' : '') + s;
   }
 
+  // count and mass nouns (review S4): fewer shirts, less cheese; one shirt, one potato, one unit of cheese
+  var MASS = /^(wheat|bread|cheese|rice|corn|coffee|fish|cloth|tea|lumber|wine)$/i;
+  function fewer(g){ return MASS.test(g) ? 'less' : 'fewer'; }
+  function one(g){ return MASS.test(g) ? 'one unit of ' + g : 'one ' + g.replace(/(potato|tomato)es$/i, '$1').replace(/s$/, ''); }
+  function howMany(g){ return MASS.test(g) ? 'how much ' + g + ' is' : 'how many ' + g + ' are'; }
+  function verb(g, plural, single){ return MASS.test(g) ? single : plural; }
+
   var TYPES = ['ppc-point', 'ppc-oc', 'output', 'input', 'terms'];
   var TITLE = { 'ppc-point': 'Points and shifts on a PPC', 'ppc-oc': 'Opportunity cost from a PPC table', output: 'Comparative advantage from output', input: 'Comparative advantage from inputs', terms: 'Terms of trade that help both' };
 
@@ -154,7 +161,7 @@
     { m: 'out', s: function(){ return 'Many new workers join the labor force.'; } },
     { m: 'in', s: function(){ return 'A severe flood destroys many factories and much farmland.'; } },
     { m: 'inside', s: function(){ return 'A recession leaves many workers unemployed and factories idle.'; } },
-    { m: 'along', s: function(g){ return 'The country chooses to make more ' + g[0].toLowerCase() + ' and less ' + g[1].toLowerCase() + '.'; } },
+    { m: 'along', s: function(g){ return 'The country chooses to make more ' + g[0].toLowerCase() + ' and ' + fewer(g[1]) + ' ' + g[1].toLowerCase() + '.'; } },
     { m: 'out', s: function(){ return 'The country builds many new factories and machines.'; } },
     { m: 'out', s: function(){ return 'Schools train workers in better skills, so each worker can make more.'; } },
     { m: 'in', s: function(){ return 'A war destroys roads, ports and power plants.'; } },
@@ -164,7 +171,9 @@
     { m: 'along', s: function(g){ return 'The country moves workers from making ' + g[1].toLowerCase() + ' to making ' + g[0].toLowerCase() + '.'; } }
   ];
   function genPoint(r){
-    var g = r.pick(PAIRS), region = r.pick(['on', 'inside', 'outside']), th = r.pick([25, 35, 45, 55, 65]) * Math.PI / 180;
+    // the curve's "PPC" label sits just outside it at 45 degrees, so a point on or outside the curve keeps away from there
+    // (review S16: the X mark ran into the label)
+    var g = r.pick(PAIRS), region = r.pick(['on', 'inside', 'outside']), th = r.pick(region === 'inside' ? [25, 35, 45, 55, 65] : [22, 28, 34, 58, 64, 70]) * Math.PI / 180;
     var rad = region === 'on' ? R0 : region === 'inside' ? r.pick([3.5, 4, 4.5]) : r.pick([8.5, 9]);
     var pt = [M.round(rad * Math.cos(th), 2), M.round(rad * Math.sin(th), 2)];
     var spec = { kind: 'ppc', names: { x: g[0], y: g[1] }, do: ['point'], pointLabel: 'X' };
@@ -180,7 +189,7 @@
         [{ t: ['The opportunity cost of ' + g[0].toLowerCase() + ' is the same at every point on the curve', 'Each unit of ' + g[0].toLowerCase() + ' costs the same amount of ' + g[1].toLowerCase()], why: 'A constant opportunity cost gives a straight-line PPC, not a bowed one.' },
          { t: ['The economy has unemployed resources, so it could make more of both goods', 'Some of its workers and machines sit idle'], why: 'Unemployment puts the economy inside the curve; it does not change the curve\'s shape.' },
          { t: ['Technology improves over time, so the economy can make more of both goods', 'Better technology keeps raising what it can make'], why: 'Better technology shifts the curve out; the bowed shape comes from increasing opportunity cost.' },
-         { t: ['Each extra unit of ' + g[0].toLowerCase() + ' costs less ' + g[1].toLowerCase() + ' than the last', 'The opportunity cost of ' + g[0].toLowerCase() + ' falls as more of it is made'], why: 'A falling opportunity cost would bow the curve in toward the origin. Bowed out means rising cost.' }], 3);
+         { t: ['Each extra unit of ' + g[0].toLowerCase() + ' costs ' + fewer(g[1]) + ' ' + g[1].toLowerCase() + ' than the last', 'The opportunity cost of ' + g[0].toLowerCase() + ' falls as more of it is made'], why: 'A falling opportunity cost would bow the curve in toward the origin. Bowed out means rising cost.' }], 3);
         return choice('shape', 'Why is this PPC bowed out from the origin?', d.opts, d.why, { practice: '1.A' }); })()
     ];
     return { type: 'ppc-point', fig: { graph: spec, point: pt }, values: { region: region, point: pt, move: sc.m, goods: g }, text: '<p>The graph shows an economy\'s production possibilities curve for ' + g[0].toLowerCase() + ' and ' + g[1].toLowerCase() + ', with its current output at point X.</p>', steps: steps,
@@ -206,12 +215,12 @@
       points: xs.map(function(x, k){ return { at: [x, ys[k]], cls: 's1', label: L[k] }; }) };
     var shape = b === 0 ? 'same' : 'up';
     var steps = [
-      num('gave', 'Moving from point ' + L[i] + ' to point ' + L[i + 1] + ', how many ' + y0 + ' are given up?', gave, [
-        { value: ys[i + 1], why: 'That is how many ' + y0 + ' are left at ' + L[i + 1] + '. The cost is the drop: ' + ys[i] + ' − ' + ys[i + 1] + '.' },
+      num('gave', 'Moving from point ' + L[i] + ' to point ' + L[i + 1] + ', ' + howMany(y0) + ' given up?', gave, [
+        { value: ys[i + 1], why: 'That is ' + howMany(y0) + ' left at ' + L[i + 1] + '. The cost is the drop: ' + ys[i] + ' − ' + ys[i + 1] + '.' },
         { value: gained, why: 'That is how many more ' + x0 + ' you get. The cost is what you give up: ' + y0 + '.' }
       ], { unit: y0, practice: '3.A' }),
       num('per', 'The opportunity cost of one more unit of ' + x0 + ' between ' + L[i] + ' and ' + L[i + 1] + ' (in ' + y0 + ')', per, [
-        { value: calc('opportunityCost', gained, gave), why: 'That is upside down: it is the cost of one ' + y0.replace(/s$/, '') + ' in ' + x0 + '. For one unit of ' + x0 + ', divide the ' + y0 + ' given up by the ' + x0 + ' gained.' },
+        { value: calc('opportunityCost', gained, gave), why: 'That is upside down: it is the cost of ' + one(y0) + ' in ' + x0 + '. For one unit of ' + x0 + ', divide the ' + y0 + ' given up by the ' + x0 + ' gained.' },
         { value: gave, why: 'That is the cost of all ' + gained + ' extra ' + x0 + '. Divide by ' + gained + ' for one unit.' }
       ], { hint: 'Given up ÷ gained', practice: '3.A' }),
       (function(){ var up = shape === 'up', RISE = { t: ['It rises: the PPC is bowed out', 'It rises, so the curve bows out from the origin'] }, SAME = { t: ['It stays the same: the PPC is a straight line', 'It is constant: a straight-line PPC'] }, FALL = { t: ['It falls: the PPC bows in toward the origin', 'It falls, so the curve bows in'] };
@@ -223,7 +232,7 @@
     ];
     return { type: 'ppc-oc', fig: { html: fig, plot: plot }, values: { xs: xs, ys: ys, i: i, gave: gave, gained: gained, per: per, shape: shape, goods: g }, text: '<p>The table lists five points on a country\'s production possibilities curve.</p>', steps: steps,
       solution: [
-        'From ' + L[i] + ' to ' + L[i + 1] + ': ' + x0 + ' rise from ' + xs[i] + ' to ' + xs[i + 1] + ' and ' + y0 + ' fall from ' + ys[i] + ' to ' + ys[i + 1] + ': <b>' + gave + ' ' + y0 + '</b> given up.',
+        'From ' + L[i] + ' to ' + L[i + 1] + ': ' + x0 + ' rise from ' + xs[i] + ' to ' + xs[i + 1] + ' and ' + y0 + ' ' + verb(y0, 'fall', 'falls') + ' from ' + ys[i] + ' to ' + ys[i + 1] + ': <b>' + gave + ' ' + y0 + '</b> given up.',
         'Per unit: ' + gave + ' ÷ ' + gained + ' = <b>' + n(per) + ' ' + y0 + '</b> for each extra unit of ' + x0 + '.',
         shape === 'up' ? 'The amounts given up per step (' + incs.join(', ') + ') rise: increasing opportunity cost, a bowed-out PPC.' : 'The amount given up per step is always ' + incs[0] + ': constant opportunity cost, a straight-line PPC.'
       ] };
@@ -332,38 +341,55 @@
     var c = countries(r), X = c.goods[0].toLowerCase(), Y = c.goods[1].toLowerCase();
     var ocA = calc('opportunityCost', c.A.y, c.A.x), ocB = calc('opportunityCost', c.B.y, c.B.x);
     var lo = Math.min(ocA, ocB), hi = Math.max(ocA, ocB), xer = ocA < ocB ? c.A : c.B, yer = xer === c.A ? c.B : c.A;
-    var mid = calc('div', calc('add', lo, hi), 2), good = M.round(mid, 2);
+    // the keyed terms: a quarter, half or three quarters of the way across the band (review M3: no fixed place)
+    var mid = calc('div', calc('add', lo, hi), 2), good = M.round(calc('add', lo, calc('mul', calc('sub', hi, lo), r.pick([0.25, 0.5, 0.5, 0.75]))), 2);
+    if(!(good > lo && good < hi) || n(good) === n(lo) || n(good) === n(hi)) good = M.round(mid, 2);
     if(!(good > lo && good < hi)) good = mid;
-    var below = M.round(calc('mul', lo, 0.5), 2), above = M.round(calc('mul', hi, 1.5), 2);
+    // the three wrong terms: k at or below the lower cost and 3 − k at or above the higher one, k from 0 to 3, so the
+    // key's rank among the four numbers is spread out (review M3); each side's pool holds its edge and two beyond it
+    var poolLo = [lo, M.round(calc('mul', lo, 0.5), 2), M.round(calc('mul', lo, 0.75), 2)].filter(function(v, i, a){ return v > 0 && v <= lo && a.map(function(x){ return n(x); }).indexOf(n(v)) === i; });
+    var poolHi = [hi, M.round(calc('mul', hi, 1.5), 2), M.round(calc('mul', hi, 2), 2)];
+    var kLo = Math.min(r.int(0, 3), poolLo.length), wrong = M.shuffle(r, poolLo).slice(0, kLo).concat(M.shuffle(r, poolHi).slice(0, 3 - kLo));
+    var below = Math.min.apply(null, wrong), above = Math.max.apply(null, wrong);
     var t = function(v){ return '1 ' + X.replace(/s$/, '') + ' for ' + n(v) + ' ' + Y; };
+    var totWhy = function(v){
+      if(v === lo) return 'At exactly ' + n(lo) + ', ' + xer.name + ' gains nothing: it gets the same as it could make itself. Both gain only strictly between ' + n(lo) + ' and ' + n(hi) + '.';
+      if(v === hi) return 'At exactly ' + n(hi) + ', ' + yer.name + ' gains nothing: it pays what making ' + X + ' itself would cost. Both gain only strictly between ' + n(lo) + ' and ' + n(hi) + '.';
+      if(v < lo) return 'Below ' + n(lo) + ', ' + xer.name + ' would get ' + fewer(Y) + ' ' + Y + ' than it gives up making ' + X + ': it loses. Terms must lie between the two opportunity costs.';
+      return 'Above ' + n(hi) + ', ' + yer.name + ' would pay more ' + Y + ' than it would give up making ' + X + ' itself: it loses.';
+    };
     var steps = [
       choice('exp', 'Which country should export ' + X + '?', [xer.name, yer.name], [
         'Right: ' + xer.name + ' makes ' + X + ' at the lower opportunity cost (' + amt(lo, Y) + ' per unit, against ' + n(hi) + ').',
         yer.name + ' gives up more ' + Y + ' for each unit of ' + X + ' (' + amt(hi, Y) + '), so it should export ' + Y + ' instead.'
       ], { practice: '2.B' }),
-      choice('tot', 'Which terms of trade make both countries better off?', [t(good), t(below), t(above), t(lo)], [
-        'Right: ' + n(good) + ' is between the two opportunity costs, ' + n(lo) + ' and ' + n(hi) + '. ' + xer.name + ' gets more ' + Y + ' than it could make itself, and ' + yer.name + ' pays fewer units of ' + Y + ' than making ' + X + ' would cost it.',
-        'Below ' + n(lo) + ', ' + xer.name + ' would get fewer ' + Y + ' than it gives up making ' + X + ': it loses. Terms must lie between the two opportunity costs.',
-        'Above ' + n(hi) + ', ' + yer.name + ' would pay more ' + Y + ' than it would give up making ' + X + ' itself: it loses.',
-        'At exactly ' + n(lo) + ', ' + xer.name + ' gains nothing: it gets the same as it could make itself. Both gain only strictly between ' + n(lo) + ' and ' + n(hi) + '.'
-      ], { practice: '1.D', level: 'analyze' })
+      choice('tot', 'Which terms of trade make both countries better off?', [t(good)].concat(wrong.map(t)), [
+        'Right: ' + n(good) + ' is between the two opportunity costs, ' + n(lo) + ' and ' + n(hi) + '. ' + xer.name + ' gets more ' + Y + ' than it could make itself, and ' + yer.name + ' pays fewer units of ' + Y + ' than making ' + X + ' would cost it.'
+      ].concat(wrong.map(totWhy)), { practice: '1.D', level: 'analyze' })
     ];
     // gains from trade: what the exporter gets for q units at the keyed terms, and where that puts it against its own PPC
     var qs = [2, 4, 5, 6, 8, 10, 12, 15, 20].filter(function(q){ return q <= xer.x / 2 && q * hi <= yer.y; }), q = qs.length ? r.pick(qs) : 1;
-    var got = calc('mul', q, good), own = calc('mul', q, lo), xs1 = xer.x - q;
-    steps.push(num('get', 'Suppose they trade at ' + t(good) + '. ' + xer.name + ' makes only ' + X + ' (' + xer.x + ') and trades ' + q + ' of them. How many ' + Y + ' does it get?', got, [
-      { value: calc('div', q, good), why: 'Dividing flips the terms. Each unit of ' + X + ' brings ' + n(good) + ' ' + Y + ', so multiply: ' + q + ' × ' + n(good) + '.' },
-      { value: own, why: 'That is what ' + q + ' units of ' + X + ' cost ' + xer.name + ' at home (' + q + ' × ' + n(lo) + '). The trade pays ' + n(good) + ' each.' }], { unit: Y, practice: '3.A' }));
-    var bey = deal(r, { t: ['Outside its own PPC: more than it could make alone', 'Beyond its PPC, out of reach without trade'], why: 'Right: alone, keeping ' + xs1 + ' ' + X + ' would leave room for only ' + n(own) + ' ' + Y + ' (' + q + ' × ' + n(lo) + '). Trade gives ' + n(got) + ', so the point lies outside its PPC: the gain from trade.' },
-      [{ t: ['On its own PPC: the same as it could make alone', 'On its PPC, no better than without trade'], why: 'It would be on its PPC only if the terms equaled its own opportunity cost, ' + n(lo) + '. At ' + n(good) + ' it gets more.' },
-       { t: ['Inside its own PPC: it is worse off than before', 'Inside its PPC, a loss from trade'], why: 'Inside would mean terms below its own cost of ' + n(lo) + '. At ' + n(good) + ' it gains.' }]);
+    // the gains step is asked at the keyed terms most of the time, and sometimes at the exporter's own cost (on its PPC)
+    // or at terms below it (inside), so its answer varies (review S5)
+    var where = r.pick(['out', 'out', 'out', 'on', 'in']), tt = where === 'out' ? good : where === 'on' ? lo : M.round(calc('mul', lo, 0.5), 2);
+    if(where === 'in' && !(tt > 0 && tt < lo)){ where = 'out'; tt = good; }
+    var got = calc('mul', q, tt), own = calc('mul', q, lo), xs1 = xer.x - q;
+    steps.push(num('get', 'Suppose they trade at ' + t(tt) + '. ' + xer.name + ' makes only ' + X + ' (' + xer.x + ') and trades ' + q + (MASS.test(X) ? ' units of it' : ' of them') + '. ' + (MASS.test(Y) ? 'How much ' : 'How many ') + Y + ' does it get?', got, [
+      { value: calc('div', q, tt), why: 'Dividing flips the terms. Each unit of ' + X + ' brings ' + n(tt) + ' ' + Y + ', so multiply: ' + q + ' × ' + n(tt) + '.' }].filter(function(m){ return Math.abs(m.value - got) > 1e-9; }).concat(where === 'on' ? [] : [
+      { value: own, why: 'That is what ' + q + ' units of ' + X + ' cost ' + xer.name + ' at home (' + q + ' × ' + n(lo) + '). The trade pays ' + n(tt) + ' each.' }]), { unit: Y, practice: '3.A' }));
+    var B_OUT = { t: ['Outside its own PPC: more than it could make alone', 'Beyond its PPC, out of reach without trade'] }, B_ON = { t: ['On its own PPC: the same as it could make alone', 'On its PPC, no better than without trade'] }, B_IN = { t: ['Inside its own PPC: it is worse off than before', 'Inside its PPC, a loss from trade'] };
+    var alone = 'Alone, keeping ' + xs1 + ' ' + X + ' leaves room for ' + n(own) + ' ' + Y + ' (' + q + ' × ' + n(lo) + '); trade gives ' + n(got) + '. ';
+    B_OUT.why = where === 'out' ? 'Right: ' + alone + 'More than it could make, so the point lies outside its PPC: the gain from trade.' : 'Outside would need terms above its own cost of ' + n(lo) + '. ' + alone;
+    B_ON.why = where === 'on' ? 'Right: ' + alone + 'The same, because the terms equal its own opportunity cost: the point is on its PPC, and trade gains it nothing.' : 'It would be on its PPC only if the terms equaled its own opportunity cost, ' + n(lo) + '. ' + alone;
+    B_IN.why = where === 'in' ? 'Right: ' + alone + 'Fewer, because the terms are below its own cost of ' + n(lo) + ': the point is inside its PPC, a loss from trade.' : 'Inside would mean terms below its own cost of ' + n(lo) + '. ' + alone;
+    var bk = { out: B_OUT, on: B_ON, 'in': B_IN }[where], bey = deal(r, bk, [B_OUT, B_ON, B_IN].filter(function(b){ return b !== bk; }));
     steps.push(choice('beyond', xer.name + ' now has ' + xs1 + ' ' + X + ' and ' + n(got) + ' ' + Y + '. Where is that compared with its own PPC?', bey.opts, bey.why, { practice: '4.B', level: 'analyze' }));
-    return { type: 'terms', fig: { html: outTable(c), plot: outPlot(c) }, values: { c: c, lo: lo, hi: hi, good: good, below: below, above: above, xer: xer.name, q: q, got: got, own: own }, text: '<p>' + c.A.name + ' and ' + c.B.name + ' can make ' + X + ' or ' + Y + '. The table shows the most each could make of one good with all its resources.</p>', steps: steps,
+    return { type: 'terms', fig: { html: outTable(c), plot: outPlot(c) }, values: { c: c, lo: lo, hi: hi, good: good, below: below, above: above, wrong: wrong, xer: xer.name, q: q, got: got, own: own, tt: tt, where: where }, text: '<p>' + c.A.name + ' and ' + c.B.name + ' can make ' + X + ' or ' + Y + '. The table shows the most each could make of one good with all its resources.</p>', steps: steps,
       solution: [
         'Opportunity cost of 1 ' + X.replace(/s$/, '') + ': ' + c.A.name + ' ' + c.A.y + ' ÷ ' + c.A.x + ' = ' + amt(ocA, Y) + '; ' + c.B.name + ' ' + c.B.y + ' ÷ ' + c.B.x + ' = ' + amt(ocB, Y) + '.',
         '<b>' + xer.name + '</b> exports ' + X + ' (lower cost); ' + yer.name + ' exports ' + Y + '.',
         'Both gain when the price of 1 ' + X.replace(/s$/, '') + ' is <b>between ' + n(lo) + ' and ' + n(hi) + ' ' + Y + '</b>, such as ' + n(good) + '.',
-        q + ' ' + X + ' × ' + n(good) + ' = <b>' + n(got) + ' ' + Y + '</b>, more than the ' + n(own) + ' it could make alone with ' + xs1 + ' ' + X + ' left: a point outside its PPC.'
+        q + ' ' + X + ' × ' + n(tt) + ' = <b>' + n(got) + ' ' + Y + '</b>, ' + (where === 'out' ? 'more than the ' + n(own) + ' it could make alone with ' + xs1 + ' ' + X + ' left: a point outside its PPC.' : where === 'on' ? 'the same ' + n(own) + ' it could make alone with ' + xs1 + ' ' + X + ' left: a point on its PPC (terms at its own cost gain it nothing).' : 'fewer than the ' + n(own) + ' it could make alone with ' + xs1 + ' ' + X + ' left: a point inside its PPC (terms below its own cost).')
       ] };
   }
 

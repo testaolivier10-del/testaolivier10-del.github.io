@@ -195,11 +195,14 @@
       return o + '</g>';
     }
     /* a vault of gold bars: n bars in rows of `per`; returns svg and the top of the pile */
-    function vault(x, yb, w, n, per, bh, cls){
-      var o = '<g class="rlx-vault ' + (cls || '') + '">', bw = (w - 6) / per, rows = Math.ceil(n / per);
-      for(var i = 0; i < n; i++){ var rI = Math.floor(i / per), cI = i % per; o += '<rect class="rlx-bar" x="' + f1(x + 3 + cI * bw + 0.8) + '" y="' + f1(yb - 3 - (rI + 1) * bh) + '" width="' + f1(bw - 1.6) + '" height="' + f1(bh - 1.4) + '" rx="1.5"/>'; }
+    /* half: one more bar of half the width on top, for half a bar's worth (review S11: $105 billion is 10½ bars) */
+    function vault(x, yb, w, n, per, bh, cls, half){
+      var o = '<g class="rlx-vault ' + (cls || '') + '">', bw = (w - 6) / per, rows = Math.ceil((n + (half ? 1 : 0)) / per);
+      for(var i = 0; i < n + (half ? 1 : 0); i++){ var rI = Math.floor(i / per), cI = i % per, hf = i === n; o += '<rect class="rlx-bar' + (hf ? ' is-half' : '') + '" x="' + f1(x + 3 + cI * bw + 0.8) + '" y="' + f1(yb - 3 - (rI + 1) * bh) + '" width="' + f1(hf ? (bw - 1.6) / 2 : bw - 1.6) + '" height="' + f1(bh - 1.4) + '" rx="1.5"/>'; }
       return { svg: o + '</g>', top: yb - 3 - rows * bh };
     }
+    // a count to the nearest half: [whole ones, 1 if a half is left]
+    function halves(v){ var q = Math.round(v * 2) / 2, w = Math.floor(q); return [w, q > w ? 1 : 0]; }
 
     /* ---------------------------------------------------- Ample reserves */
     function paintAmple(){
@@ -282,7 +285,7 @@
       // the bond desk: bonds the central bank holds pile up as it buys
       var dk = { x0: fx + 6, x1: fx + fw - 6, y: gy + (ph ? 34 : 44) }; g.desk = dk;
       bg += '<rect class="rlx-desk" x="' + f1(fx - 4) + '" y="' + f1(dk.y - 10) + '" width="' + f1(fw + 8) + '" height="20" rx="4"/>';
-      fg += tx(fx + fw / 2, dk.y + (ph ? 26 : 30), 'Bond desk', 'rlx-name', 'middle', f);
+      fg += tx(fx + fw / 2, dk.y + (ph ? 40 : 46), 'Bond desk', 'rlx-name', 'middle', f);   // clear of the knob (review S10)
       var nBonds = 6 + Math.round(L.bonds / 5); for(var k = 0; k < nBonds; k++) bg += '<rect class="rlx-bond" x="' + f1(fx + fw * 0.62) + '" y="' + f1(dk.y - 13 - (k + 1) * 3.2) + '" width="' + f1(Math.min(34, fw * 0.3)) + '" height="2.4" rx="1"/>';
       kB.place([dk.x0, dk.y, dk.x1, dk.y]); kB.value(L.bonds);
       // the two signs: discount window and reserve requirement, each a slot with its knob
@@ -298,21 +301,24 @@
       kD.value(L.disc); kQ.value(Math.round(L.rr * 100));
       // the banks: a vault of reserves (one bar per $10 billion) and the deposits it supports (one note per $10 billion)
       var b0 = sx0 + 2 * sgw + gap + (ph ? 8 : 30), b1 = S.x1 - (ph ? 4 : 14), nb = 3, slot = (b1 - b0) / nb, bkw = Math.min(slot * 0.84, ph ? 50 : 110), bkh = ph ? 46 : Math.min(100, gy - top - 20);
-      var vTop = gy + 8, vBot = S.y1 - (ph ? 26 : 34), barsN = Math.round(Rd / 10), notesN = Math.round(Md / 10);
+      var vTop = gy + 8, vBot = S.y1 - (ph ? 26 : 34), hB = halves(Rd / 10), hN = halves(Md / 10), barsN = hB[0], notesN = hN[0];
       var bh = Math.min(ph ? 8 : 12, (vBot - vTop - 6) / 5), nh = Math.min(3, (vBot - vTop - 6) / Math.ceil(140 / nb));
       var drawnB = 0, drawnN = 0;
       for(var i = 0; i < nb; i++){
         var cx = b0 + slot * (i + 0.5), nB = Math.floor(barsN / nb) + (i < barsN % nb ? 1 : 0), nN = Math.floor(notesN / nb) + (i < notesN % nb ? 1 : 0);
+        var halfB = hB[1] && i === barsN % nb, halfN = hN[1] && i === notesN % nb;
         bg += bankBld(cx - bkw / 2, gy, bkw, Math.max(30, bkh));
         var vw = Math.min(slot * 0.9, ph ? 54 : 110), hw = vw * 0.42;
         bg += '<rect class="rlx-vbox" x="' + f1(cx - vw / 2) + '" y="' + f1(vTop) + '" width="' + f1(vw) + '" height="' + f1(vBot - vTop) + '" rx="5"/>';
-        fg += vault(cx - vw / 2, vBot, hw, nB, 1, bh).svg; drawnB += nB;
+        fg += vault(cx - vw / 2, vBot, hw, nB, 1, bh, '', halfB).svg; drawnB += nB + (halfB ? 0.5 : 0);
         var nx = cx - vw / 2 + hw + 4, nw = vw - hw - 8;
-        for(var q = 0; q < nN; q++) fg += '<rect class="rlx-note" x="' + f1(nx) + '" y="' + f1(vBot - 3 - (q + 1) * nh) + '" width="' + f1(nw) + '" height="' + f1(Math.max(1, nh - 0.8)) + '"/>';
-        drawnN += nN;
+        for(var q = 0; q < nN + (halfN ? 1 : 0); q++) fg += '<rect class="rlx-note' + (q === nN ? ' is-half' : '') + '" x="' + f1(nx) + '" y="' + f1(vBot - 3 - (q + 1) * nh) + '" width="' + f1(q === nN ? nw / 2 : nw) + '" height="' + f1(Math.max(1, nh - 0.8)) + '"/>';
+        drawnN += nN + (halfN ? 0.5 : 0);
       }
       g.bars = drawnB; g.notes = drawnN;
-      fg += tx(ph ? (S.x0 + S.x1) / 2 : (b0 + b1) / 2, S.y1 - (ph ? 7 : 12), ph ? 'Reserves ' + bn(Rd) + ' · money ' + bn(Md) : 'Gold: reserves ' + bn(Rd) + '  ·  green: deposits, the money supply ' + bn(Md) + '  ($10B each)', 'rlx-res', 'middle', f);
+      // the caption stays inside the picture (review S10): centred under the banks when it fits, else pulled in
+      var capT = ph ? 'Reserves ' + bn(Rd) + ' · money ' + bn(Md) : 'Gold: reserves ' + bn(Rd) + '  ·  green: deposits, the money supply ' + bn(Md) + '  ($10B each)', capW = tw(capT, f, 800);
+      fg += tx(clamp(ph ? (S.x0 + S.x1) / 2 : (b0 + b1) / 2, S.x0 + 8 + capW / 2, S.x1 - 8 - capW / 2), S.y1 - (ph ? 7 : 12), capT, 'rlx-res', 'middle', f);
       setH(gBg, bg);
       // the money market: the money supply is reserves ÷ the required ratio
       var spec = { kind: 'money', start: { MS: base.x - 5 } }, sh = { MS: L.sx - base.x }, moved = Math.abs(sh.MS) > 1e-6, st2 = { shifts: sh };

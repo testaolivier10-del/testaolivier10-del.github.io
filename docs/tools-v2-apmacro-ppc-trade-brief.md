@@ -106,6 +106,20 @@ the only longest option 100% (points) and 52% (table): now dealt in several word
   16.8, 16.8, 33.4. Each picture is three layers (scene, words, graph) rebuilt only when their markup changes; a drag on a
   graph moves the curve with the finger.
 
+## Review fixes (2026-12-23)
+Review `docs/tools-v2-reviews/macro2-review-2026-12-23.md` (BLOCK). Fixed:
+- M3: the terms-of-trade options are dealt so the key's rank varies: the key sits a quarter, half or three quarters of
+  the way across the band, and the three wrong terms are k at or below the lower cost and 3 − k at or above the higher
+  (each side's edge and two beyond it), k from 0 to 3. Over 1,500 seeds each rank is about 25%; depth test: no rank over
+  40%, every wrong term outside the band or on its edge.
+- S5: the gains step is asked at the keyed terms (beyond the PPC, 60%), at the exporter's own cost (on it, 20%) or at
+  terms below it (inside, 20%).
+- S4: count and mass nouns ("fewer shirts", "less cheese", "one potato", "how much cheese is given up", "cheese falls").
+- S12: the PPC tab opens with its resting cause line. S13: the phone's terms ruler is inset so the knob and its tag stay
+  whole at either end, and the exporter's consumption label moves clear of "makes" (new sweep state at 0.15). S14: the
+  island caption sits inside the island. S15: "Brio 1 wheat = 1 cloth". S16: a drill point on or outside the curve keeps
+  away from 45 degrees, where the "PPC" label is.
+
 ## Not done, and what I am not happy with
 - The island's workers are simple figures; they glide between places but do not walk.
 - The trade tab's shipments are words, not ships.

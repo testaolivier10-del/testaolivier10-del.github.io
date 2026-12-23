@@ -102,6 +102,21 @@ chance level).
 ## Checks run (2026-12-23)
 See `docs/tools-v2-apmacro-ppc-trade-brief.md` "Checks run for the group".
 
+## Review fixes (2026-12-23)
+Review `docs/tools-v2-reviews/macro2-review-2026-12-23.md` (BLOCK). Fixed:
+- M4: a sale of bonds or a repayment of discount loans is a loss of reserves, never "excess reserves". The limited drills'
+  number step (mistake lines, hint, worked line) and the multiplier kind's sale say "Banks lose $X billion of reserves
+  with deposits unchanged, a shortfall the banking system closes by cutting deposits by up to X × (1 ÷ ratio)".
+  Purchases and borrowing keep the excess-reserves wording. Depth test: no "excess reserves" on any fall in reserves.
+- S1: the chain's why is written per wrong link: "AD shifts the wrong way" and "SRAS shifts" have their own lines, and so
+  do "output and prices the wrong way" and "output stays the same".
+- S2: "Why is that a maximum" on a sale has its own options (banks holding excess reserves can absorb the loss, so
+  deposits fall by less), with distractors in the same direction.
+- S10: the limited caption is pulled inside the picture when it does not fit under the banks; "Bond desk" sits below
+  the knob.
+- S11: half a bar (and half a note) for $5 billion: $105 billion is 10½ bars. The sweep counts halves; two new states
+  (bonds ±$15 billion).
+
 ## Not done, and what I am not happy with
 - The buildings are schematic; the bars are counted, not animated from the desk to the vaults.
 - No real phone, screen reader or student test.

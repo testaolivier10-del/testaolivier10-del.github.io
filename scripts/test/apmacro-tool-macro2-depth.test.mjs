@@ -101,11 +101,84 @@ test('forex-lab balance of payments: the current account adds up and the financi
   assert.deepEqual([...accounts].sort(), ['ca-1', 'ca1', 'fa-1', 'fa1']);
 });
 
-test('ppc-trade gains from trade: the exporter gets q × the terms, beyond its own PPC', () => {
-  const D = dataOf('ppc-trade'), { M, model } = runtime('ppc-trade'), c = D.contexts.find(x => x.id === 'trade');
-  for (let i = 0; i < 500; i++) {
-    const p = model.generate(M.rng(1000 + i * 7919), c, 'terms'), v = p.values;
-    assert.ok(Math.abs(p.steps.find(s => s.key === 'get').cell.answer - v.q * v.good) < 1e-9);
-    assert.ok(v.q * v.good > v.q * v.lo, 'consumption is beyond the PPC');
+test('ppc-trade gains from trade: the exporter gets q × the terms, and the point is beyond, on or inside its PPC as keyed', () => {
+  const D = dataOf('ppc-trade'), { M, model } = runtime('ppc-trade'), c = D.contexts.find(x => x.id === 'trade'), seen = {};
+  for (let i = 0; i < 1500; i++) {
+    const p = model.generate(M.rng(1000 + i * 7919), c, 'terms'), v = p.values, b = p.steps.find(s => s.key === 'beyond');
+    assert.ok(Math.abs(p.steps.find(s => s.key === 'get').cell.answer - v.q * v.tt) < 1e-9);
+    const where = v.tt > v.lo + 1e-9 ? 'out' : v.tt < v.lo - 1e-9 ? 'in' : 'on';
+    assert.match(plain(b.options[b.correct]), { out: /^(Outside|Beyond)/, on: /^On its/, in: /^Inside/ }[where]);
+    seen[where] = (seen[where] || 0) + 1;
   }
+  // review S5: the answer varies, beyond the PPC most often
+  for (const w of ['out', 'on', 'in']) assert.ok(seen[w] >= 150, `the gains step keys "${w}" ${seen[w] || 0} times in 1,500`);
+  assert.ok(seen.out / 1500 <= 0.7, `"beyond" is the key ${Math.round(100 * seen.out / 1500)}% of the time`);
+});
+
+/* Review M3: among the four numbers of "Which terms of trade make both better off?", the key's rank (smallest first)
+   varies, no rank more than 40% of the time, and every wrong term is outside the band (or on its edge). */
+test('ppc-trade terms of trade: the key is not found by its rank among the numbers', () => {
+  const D = dataOf('ppc-trade'), { M, model } = runtime('ppc-trade'), c = D.contexts.find(x => x.id === 'trade'), rank = {};
+  for (let i = 0; i < N; i++) {
+    const p = model.generate(M.rng(1000 + i * 7919), c, 'terms'), v = p.values, s = p.steps.find(x => x.key === 'tot');
+    const nums = s.options.map(o => Number(plain(o).match(/for ([\d.]+) /)[1])), k = nums[s.correct];
+    assert.ok(k > v.lo && k < v.hi, 'the key is inside the band');
+    nums.forEach((x, j) => { if (j !== s.correct) assert.ok(x <= v.lo || x >= v.hi, `wrong term ${x} inside (${v.lo}, ${v.hi})`); });
+    assert.equal(new Set(nums).size, 4, 'four different numbers');
+    const r = nums.filter(x => x < k).length; rank[r] = (rank[r] || 0) + 1;
+  }
+  for (const [r, cnt] of Object.entries(rank)) assert.ok(cnt / N <= 0.4, `the key is number ${+r + 1} of 4 by size ${Math.round(100 * cnt / N)}% of the time`);
+  assert.ok(Object.keys(rank).length >= 3, 'the key takes at least three ranks');
+});
+
+/* Review M2: a relative price-level change moves both sides of the market (Explore's "Prices rise faster" moves both
+   curves), so the two-curve answer is graded right as well as the named buyers' one curve; the other curve alone, or
+   the right curve the wrong way, is still wrong. */
+test('forex-lab price levels: the two-curve answer is accepted', () => {
+  const D = dataOf('forex-lab'), { M, model, Grade, Graph } = runtime('forex-lab'), c = D.contexts.find(x => x.id === 'shifts');
+  const g = (spec, sh) => Grade.graph(spec, { shifts: sh, eq: Graph.eq(spec, sh), labels: {}, point: null }).correct;
+  const seen = new Set();
+  for (let i = 0; i < N && seen.size < 2 * 60; i++) {
+    const p = model.generate(M.rng(1000 + i * 7919), c, 'shift');
+    if (!/^prices-/.test(p.shock)) continue;
+    const spec = p.steps[0].spec, { curve, dir } = p.answer, other = curve === 'D' ? 'S' : 'D';
+    assert.ok(g(spec, { [curve]: dir }), `${p.shock}: the one-curve key`);
+    assert.ok(g(spec, { [curve]: dir, [other]: -dir }), `${p.shock}: both curves (${curve} ${dir}, ${other} ${-dir}) graded wrong`);
+    assert.ok(!g(spec, { [other]: dir }), `${p.shock}: the other curve the wrong way is graded right`);
+    assert.ok(!g(spec, { [curve]: -dir }), `${p.shock}: the wrong direction is graded right`);
+    assert.ok(!g(spec, { [curve]: dir, [other]: dir }), `${p.shock}: two shifts that pull apart are graded right`);
+    seen.add(p.shock + i);
+  }
+  assert.ok(seen.size >= 40, `${seen.size} price-level problems checked`);
+});
+
+/* Review S6: net exports start from a cause (a capital-flow change), so the student works out the direction first. */
+test('forex-lab net exports: at least 40 different stems, each from a capital-flow cause', () => {
+  const D = dataOf('forex-lab'), { M, model } = runtime('forex-lab'), c = D.contexts.find(x => x.id === 'netexports');
+  const stems = new Set(), causes = new Set();
+  for (let i = 0; i < N; i++) {
+    const p = model.generate(M.rng(1000 + i * 7919), c, 'nx');
+    stems.add(plain(p.text)); causes.add(p.shock);
+    assert.doesNotMatch(plain(p.text), /appreciates|depreciates/, 'the stem does not give the direction');
+    assert.equal(p.steps[0].key, 'value', 'the value of the currency is asked first');
+  }
+  assert.ok(stems.size >= 40, `${stems.size} stems`);
+  assert.ok(causes.size >= 8, `${causes.size} causes`);
+});
+
+/* Review M4: a sale of bonds or a repayment of discount loans (and the multiplier kind's sale) leaves banks short of
+   required reserves; no worked line, hint or mistake text calls the loss "excess reserves". */
+test('reserves-lab: a fall in reserves is never called excess reserves', () => {
+  const D = dataOf('reserves-lab'), { M, model } = runtime('reserves-lab');
+  let n = 0;
+  for (const c of D.contexts) for (const t of c.types) for (let i = 0; i < 600; i++) {
+    const p = model.generate(M.rng(1000 + i * 7919), c, t), g = p.given || {};
+    const fall = t === 'multiplier' ? g.sell : g.fw === 'limited' && g.stance > 0 && (g.tool === 'omo' || g.tool === 'discount');
+    if (!fall) continue;
+    n++;
+    const s = p.steps.find(x => x.key === 'amount' || x.key === 'max');
+    const words = [s.label, s.hint || '', ...((s.cell && s.cell.mistakes) || []).map(m => m.why), ...p.solution.filter(l => !/^It is a maximum/.test(plain(l)))].map(plain);
+    for (const w of words) assert.doesNotMatch(w, /excess reserves/i, `${c.id}/${t}: "${w}"`);
+  }
+  assert.ok(n >= 300, `${n} falls checked`);
 });

@@ -89,6 +89,24 @@ steps (imports, flow, net exports) are shuffled now; keys are never the only lon
 - Validator `scripts/lib/apmacro-tool-checks/forex-lab.mjs`: the new changes in its own table, bop recomputed by hand.
 - Sweep `scripts/tools-v2/macro-forex-lab-sweep.mjs` (18 states; after them a real drag of demand one step).
 
+## Review fixes (2026-12-23)
+Review `docs/tools-v2-reviews/macro2-review-2026-12-23.md` (BLOCK). Fixed:
+- M1 (owner log row): a change that starts in trade (tourists, tastes, incomes, prices) plays in two labeled steps.
+  Step 1, at the old rate, the ship it acts on moves its way (Lumar's higher incomes: Valdor exports 10 → 13; the crates
+  it adds are lighter, those it takes off are dashed outlines). Step 2, after a pause, the curves move and the rate
+  trims or adds to that (13 → 12, imports 10 → 11; the rate's lost crates are outlines). The takeaway names both steps
+  with the counts on the ships; reduced motion shows both at once. Every trade event ends with its ship still its own
+  way (inc-f, tour 12; taste-h, inc-h 12; price-h exports 8, imports 11; price-f exports 11, imports 8). Interest rate
+  events and curve drags show the rate's effect alone, as before. Model: 10 × (1 ± 0.3) × (1.20 ÷ rate)^±1.6. The sweep
+  checks both steps of all six events: crates the change's way and the cause line's counts.
+- M2: the shift kind accepts both curves for a relative price-level change (the named buyers' curve and the other side
+  pushing the same way, `key.alt`); the mirror step then names whose change it asks about. Validator and depth test.
+- S6: net exports start from a cause, one of the ten capital-flow changes (real rates, monetary policy, government
+  borrowing), with "What happens to the value of the X?" first: 80 distinct stems (floor 40 in the depth test). Trade
+  causes are left out, so exports move only through the rate.
+- S7: the cause pills read "1 val = 1.20 lums" and "val ↑: 1 val = 1.26 lums", as the board does.
+- S8: the phone menu reads "Pick a change". S9: "Capital in" / "Capital out" sits on Valdor's shore, inside the picture.
+
 ## Not done, and what I am not happy with
 - The ships do not sail; the notes do not travel (they are drawn along their arc).
 - The exchange rate's numbers are a teaching curve (1.20 × e^(0.1 × height − 0.5)).

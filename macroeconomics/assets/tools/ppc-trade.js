@@ -53,7 +53,7 @@
     if(!K) return { stage: host, shown: function(){} };
     var items = [{ value: 'ppc', label: 'The PPC', short: 'PPC' }, { value: 'adv', label: 'Who has the advantage', short: 'Advantage' }, { value: 'trade', label: 'Gains from trade', short: 'Trade' }];
     var st = { tab: 'ppc', mode: 'explore',
-      p: { shape: 'bowed', ev: null, prevEv: null, kr: 4, idle: 0, skr: 4, sidle: 0, out: false, last: null, bkr: 4, bidle: 0 },
+      p: { shape: 'bowed', ev: null, prevEv: null, kr: 4, idle: 0, skr: 4, sidle: 0, out: false, last: null, bkr: 4, bidle: 0, g: 1 },
       a: { A: { x: 40, y: 20 }, B: { x: 30, y: 30 }, view: 'output', last: null },
       t: { sc: 0, on: false, t: 0.75, son: 0, sT: 0.75 } };
     try{ var q0 = new URLSearchParams(location.search).get('ch'); if(items.some(function(i){ return i.value === q0; })) st.tab = q0; }catch(e){}
@@ -115,7 +115,7 @@
         if(ph){ g.ctl = { y: 6 }; var gw3 = Math.min(W - 76, 340); g.plot = { x: 58, y: 66, w: gw3, h: Math.round(gw3 * 0.72) }; g.card = { x0: 8, x1: W - 8, y0: g.plot.y + g.plot.h + 46 }; g.card.y1 = g.card.y0 + 236; H = g.card.y1 + 8; }
         else { g.ctl = { y: 6 }; var gw4 = Math.min(W * 0.46, (H - 120) * 1.3, 600); g.plot = { x: 70, y: 66, w: gw4, h: Math.min(H - 120, gw4 * 0.78) }; g.card = { x0: g.plot.x + gw4 + 50, x1: W - 12, y0: 60 }; g.card.y1 = Math.max(g.card.y0 + 270, g.plot.y + g.plot.h + 40); H = Math.max(H, g.card.y1 + 10, g.plot.y + g.plot.h + 46); }
       } else {
-        if(ph){ g.ctl = { y: 6 }; var gw5 = Math.min(W - 76, 330), gh = Math.round(gw5 * 0.42); g.plots = [{ x: 58, y: 120, w: gw5, h: gh }, { x: 58, y: 120 + gh + 124, w: gw5, h: gh }]; g.ruler = { x0: 46, x1: W - 46, y: 120 + 2 * gh + 124 + 66 }; H = g.ruler.y + 62; }
+        if(ph){ g.ctl = { y: 6 }; var gw5 = Math.min(W - 76, 330), gh = Math.round(gw5 * 0.42); g.plots = [{ x: 58, y: 120, w: gw5, h: gh }, { x: 58, y: 120 + gh + 124, w: gw5, h: gh }]; g.ruler = { x0: 84, x1: W - 84, y: 120 + 2 * gh + 124 + 66 }; H = g.ruler.y + 62; }
         else { g.ctl = { y: 6 }; var gw6 = Math.min((W - 200) / 2, 460), gh2 = Math.min(H - 220, gw6 * 0.66); g.plots = [{ x: 72, y: 78, w: gw6, h: gh2 }, { x: W - gw6 - 40, y: 78, w: gw6, h: gh2 }]; g.ruler = { x0: Math.max(80, W * 0.18), x1: W - Math.max(80, W * 0.18), y: 78 + gh2 + 88 }; H = Math.max(H, g.ruler.y + 58); }
       }
       g.H = H;
@@ -247,12 +247,12 @@
       }
       // what the island makes: one pizza per 5 pizzas, one robot per 5 robots (wide screens, where there is room)
       if(!ph){
-        var py0 = S.y1 - 58, nPz = Math.round(pizzas / 5), nRb = Math.round(robots / 5), sp = Math.min(14, (bw + 30) / Math.max(1, 20)), o2 = '';
+        var py0 = S.y1 - 74, nPz = Math.round(pizzas / 5), nRb = Math.round(robots / 5), sp = Math.min(14, (bw + 30) / Math.max(1, 20)), o2 = '';
         for(var a1 = 0; a1 < nPz; a1++) o2 += '<circle class="ptx-pz" cx="' + f1(kx + 8 + (a1 % 20) * sp) + '" cy="' + f1(py0 - Math.floor(a1 / 20) * 13) + '" r="5.6"/>';
         for(var a2 = 0; a2 < nRb; a2++) o2 += '<rect class="ptx-rb2" x="' + f1(fx + 2 + (a2 % 20) * sp) + '" y="' + f1(py0 - 6 - Math.floor(a2 / 20) * 13) + '" width="10" height="11" rx="2"/>';
         bg += o2; fg += tx(kx, py0 + 22, 'Made: ' + pizzas + ' pizzas', 'ptx-made is-p', 'start', 12) + tx(fx, py0 + 22, 'Made: ' + robots + ' robots', 'ptx-made is-r', 'start', 12);
         g.piles = { pz: nPz, rb: nRb };
-        fg += tx((S.x0 + S.x1) / 2, S.y1 - 14, 'Each worker makes ' + nn(c.r) + ' robots, or the pizzas under their feet (one pizza drawn per 5)', 'ptx-cap', 'middle', 12);
+        fg += tx((S.x0 + S.x1) / 2, S.y1 - 25, 'Each worker makes ' + nn(c.r) + ' robots, or the pizzas under their feet (one pizza drawn per 5)', 'ptx-cap', 'middle', 12);
       }
       // the graph: the PPC from the workers (bowed: each segment is one worker; its slope is that worker's opportunity cost)
       var o = f.svg, xmax = c.N * c.r;
@@ -339,7 +339,7 @@
       kEnd.forEach(function(k, i){ k.place(); k.value(st.a[ENDS[i][0]][ENDS[i][1]]); });
       segView.style.left = ph ? '10px' : ''; segView.style.right = ph ? '' : '12px'; segView.style.top = g.ctl.y + 'px';
       if(same) cause.set([{ t: 'Both: 1 ' + w0 + ' = ' + nn(cs.aw) + ' ' + c0, role: 'oc' }, { t: 'same cost', role: 'muted' }, { t: 'no gain from trade', role: 'muted' }]);
-      else cause.set([{ t: 'Avalon 1 ' + w0 + ' = ' + nn(cs.aw) + ' ' + c0, role: 'A' }, { t: 'Brio ' + nn(cs.bw), role: 'B', say: 'Brio 1 ' + w0 + ' = ' + nn(cs.bw) + ' ' + c0 }, { t: caW + ': ' + w0 + ', ' + caC + ': ' + c0, role: 'ca', say: 'comparative advantage: ' + caW + ' in ' + w0 + ', ' + caC + ' in ' + c0 }]);
+      else cause.set([{ t: 'Avalon 1 ' + w0 + ' = ' + nn(cs.aw) + ' ' + c0, role: 'A' }, { t: 'Brio 1 ' + w0 + ' = ' + nn(cs.bw) + ' ' + c0, role: 'B', say: 'Brio 1 ' + w0 + ' = ' + nn(cs.bw) + ' ' + c0 }, { t: caW + ': ' + w0 + ', ' + caC + ': ' + c0, role: 'ca', say: 'comparative advantage: ' + caW + ' in ' + w0 + ', ' + caC + ' in ' + c0 }]);
       var dom = (A.x > B.x && A.y > B.y) ? 'Avalon' : (B.x > A.x && B.y > A.y) ? 'Brio' : null;
       if(!same && st.a.last) cause.take(dom ? dom + ' makes more of both (absolute advantage in both), yet each country still has a comparative advantage: the lower opportunity cost.' : 'Comparative advantage goes to the lower opportunity cost; the flatter PPC (in ' + w0 + ' across) gives up less ' + c0 + ' for each ' + w0 + '.');
       sayAll('Who has the advantage: ' + cause.text());
@@ -370,6 +370,9 @@
         var cl = on > 0.98 ? 'consumes ' + nn(cn[0]) + ', ' + nn(cn[1]) + (Math.abs(gain) > 0.01 ? ' (' + (gain > 0 ? '+' : '−') + nn(Math.abs(gain)) + ' ' + Y + ')' : '') : 'makes and consumes ' + nn(cn[0]) + ', ' + nn(cn[1]);
         var cw2 = tw(cl, 12), cxl = clamp(f.X(cn[0]) + (f.X(cn[0]) > r.x + r.w * 0.55 ? -10 - cw2 : 10), r.x + 4, g.W - 8 - cw2);
         var cly = f.Y(cn[1]) - 12; if(cly < r.y + 18) cly = f.Y(cn[1]) + 22;
+        // clear of the "makes" label when the two points sit close (terms at the ruler's ends; review S13)
+        if(on > 0.98 && on > 0.02){ var mx0 = xer ? f.X(pr[0]) - 8 - tw('makes', 12) : f.X(pr[0]) + 10, mx1 = mx0 + tw('makes', 12), mky = f.Y(pr[1]) + (xer ? -10 : 16);
+          if(Math.abs(cly - mky) < 17 && cxl < mx1 + 4 && cxl + cw2 > mx0 - 4) cly = mky - 22 >= r.y + 6 ? mky - 22 : mky + 22; }
         o += tx(cxl, cly, cl, 'ptx-cv' + (on > 0.98 && gain < -0.01 ? ' is-loss' : ''), 'start', 12);
         g['gain' + k] = on > 0.98 ? gain : 0;
       });
