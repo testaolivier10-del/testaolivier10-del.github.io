@@ -1,54 +1,22 @@
-/* Evidence Builder trainer page (docs/appsych-spec.md sections 3.2 and 6). OWNED BY THIS
-   TOOL ONLY (builder T1). Mounts into #app with ApPsychTools; the model is
-   ApPsychMath.evidenceBuilder (psychology/assets/tools/math/evidence-builder.js), the
-   content psychology/data/tools/evidence-builder.json (served filtered as
-   assets/tool-data/evidence-builder.json). The frame is ApPsychTools.modes
-   (Explore, then Test yourself) on the Tool Studio.
+/* Evidence builder trainer page, tools v2 (docs/tools-v2-appsych-evidence-builder-brief.md; standard
+   docs/tools-v2-standard.md). OWNED BY THIS TOOL ONLY. Mounts into #app with ApPsychTools.kit2 (psy-tools.js): Explore
+   is this tool's own desk on the shared kit (assets/course/tool-kit2.js), full width; Test yourself is the step drill
+   (record ids evidence-builder:<context>:<step>, ?seed= and #quiz; each problem deals three of the question's five
+   sources, p.built). The model is ApPsychMath.evidenceBuilder; the content psychology/data/tools/evidence-builder.json.
 
-   Explore: the stage is the question and its three sources (a tab per
-   source, each laid out as the exam lays it out, with a graph drawn from the
-   model's numbers). The dock is the answer, built from pieces, one part at a
-   time (A claim, B(i) evidence, B(ii) concept, C(i), C(ii)): choose a claim;
-   choose a source, a result or a method detail, and whether to cite it;
-   choose the concept (research words and the question's own topic are on
-   the list, and refused). Every choice is scored at once on the 7-point
-   rubric (ApPsychMath.evidenceBuilder.score), the score sits on the stage,
-   the source used lights its sentence, and a lost point names the slip the
-   2025 Chief Reader Reports describe. Details holds the answer as written,
-   the rubric line by line, and a box to write it yourself with the live
-   hints of ApPsychGrade.flags (cite, concept, restricted; hints, never a score).
-   Test yourself: ApPsychTools.drill over the model's generate(); the three
-   sources are the stage, and the source a step needs is marked. */
+   Explore, one screen (the EBQ): a desk with the question and three sources (title, a small graph, the finding as a
+   card), the claim pinned on a board, two evidence slots and a cup of concept cards. Drag a finding onto a slot (or
+   press it, then the slot), then a concept card onto the slot's link. A string runs from the source to the slot: pulled
+   tight when the evidence is strong (a cited result that backs the claim) and the concept explains it, slack otherwise,
+   with the reason in words under each piece (no source named, a method detail, the same source twice, a research word
+   or the topic as the concept, the same concept twice). The answer a reader would see writes itself in the slots.
+   Nothing is scored here: the words describe each piece. */
 (function(){
   'use strict';
   var T = window.ApPsychTools, M = window.ApPsychMath;
   if(!T || !M || !M.evidenceBuilder || M.evidenceBuilder.stub) return;
   var E = M.evidenceBuilder, esc = T.esc;
-  var PART = {}; E.PARTS.forEach(function(p){ PART[p.k] = p; });
   var STEP_SRC = { evB: 'b', conB: 'b', linkB: 'b', evC: 'c', conC: 'c', linkC: 'c' };
-  var ASK = {
-    A: { verb: 'Propose', ask: 'a defensible claim that answers the question.', rule: 'A statement that takes a position the sources can back. Not a topic, not a question, not a summary of one source, and not so absolute that the sources cannot defend it.',
-      slips: ['A topic sentence or a restated question.', 'An oversimplified or absolute claim.', 'A bare summary of a source.'] },
-    Bi: { verb: 'Support', ask: 'the claim with evidence from one source, cited.', rule: 'One specific, accurate result (what the study found) that is consistent with the claim, with its source named: "(Source 2)" or "According to Source 2". Exact numbers are not required if the direction is right.',
-      slips: ['No citation: uncited evidence loses the point.', 'A method or participant detail instead of a result.', 'A result that does not support the claim.'] },
-    Bii: { verb: 'Explain', ask: 'how the evidence supports the claim, using a psychology concept.', rule: '1 point for linking the evidence to the claim; the second for applying a psychological perspective, theory, concept or research finding to it. Evidence, then concept, then link.',
-      slips: ['No psychology concept (1 point at most).', 'A definition dropped in without applying it.', 'A research or statistics word, or the question\'s own topic, as the concept.'] },
-    Ci: { verb: 'Support', ask: 'the claim with evidence from a different source, cited.', rule: 'As B(i), but from a different source than B(i).',
-      slips: ['Reusing the B(i) source.', 'No citation.', 'A method detail instead of a result.'] },
-    Cii: { verb: 'Explain', ask: 'how this evidence supports the claim, using a different concept.', rule: 'As B(ii), with a different psychology concept from the one in B(ii). Reusing it caps the part at 1 point.',
-      slips: ['The same concept as B(ii) (the lowest-scoring part in 2025).', 'No concept, or a restricted term.', 'Naming a concept without linking it.'] }
-  };
-
-  T.mount('evidence-builder', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'evidence-builder', labels: ['Explore', 'Test yourself'],
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
-
-  /* The first-run tip sits in an empty slot opened just above its target, so it
-     never covers the dock heading or another control; the slot goes on the first action. */
   function cap(t){ t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); }
   function phone(){ return (window.innerWidth || 1280) <= 640; }
 
@@ -95,152 +63,214 @@
       '<section class="eb-sec"><h4>Results</h4><p><span class="eb-res">' + E.result(ctx, nums, k) + '</span></p><figure class="eb-figure">' + graphSvg(s, nums[k], o && o.phone) + '</figure></section></article>';
   }
 
-  /* ------------------------------------------------------------ explore */
-  function explore(host, data){
-    var ctxs = data.contexts || [], ctx = ctxs[0], seed = 21, nums = E.sources(ctx, M.rng(seed)), src = 0, part = 'A', touched = false, LS = null, nid = T.nid('eb');
-    var b = blank();
-    function blank(){ return { claim: null, b: { src: null, what: 'result', cite: false }, bc: null, c: { src: null, what: 'result', cite: false }, cc: null }; }
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem eb-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Evidence builder</h2>' +
-      '<div class="eb-fig"></div>' +
-      '<div class="eb-ctl">' +
-        '<div class="eb-parts" role="group" aria-label="EBQ part"></div>' +
-        '<div class="eb-pcard"></div>' +
-      '</div>' +
-      '<div class="eb-say"></div>' +
-      T.moreHtml('<div class="eb-pick"></div><div class="bt-buttons"><button type="button" class="bt-btn eb-new">New numbers</button><button type="button" class="bt-btn eb-clear">Start the answer over</button></div>', 'choose a question') +
-      '<div class="eb-nums"></div><p class="sr-only eb-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.eb-live'));
-    var cue = T.cue('Pick a claim, then back it with evidence from two sources.');
-    $('.eb-ctl').insertBefore(cue.el, $('.eb-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var pick = T.choiceSelect({ label: 'Question', options: ctxs.map(function(c){ return { value: c.id, label: c.title }; }), value: ctx.id, onChange: function(v){ act(); ctx = ctxs.filter(function(c){ return c.id === v; })[0] || ctxs[0]; nums = E.sources(ctx, M.rng(seed)); b = blank(); part = 'A'; src = 0; drawAll(); say('Question: ' + ctx.question); } });
-    $('.eb-pick').appendChild(pick.el);
-    function sc(){ return E.score(ctx, nums, b); }
-    function onClick(e){
-      var t = e.target.closest('button, input');
-      if(!t || !(LS ? LS.root : host).contains(t)) return;
-      if(t.classList.contains('eb-pbtn')){ act(); part = t.getAttribute('data-part'); var ev = evOf(part); if(ev && ev.src != null) src = ev.src; drawAll(); say('Part ' + PART[part].label + ', ' + PART[part].name.toLowerCase() + '.'); return; }
-      if(t.classList.contains('eb-tab')){ act(); src = +t.getAttribute('data-src'); drawStage(); return; }
-      if(t.classList.contains('eb-claim')){ act(); b.claim = t.getAttribute('data-v'); update('claim'); return; }
-      if(t.classList.contains('eb-s')){ act(); evOf(part).src = +t.getAttribute('data-v'); src = evOf(part).src; update('src'); return; }
-      if(t.classList.contains('eb-w')){ act(); evOf(part).what = t.getAttribute('data-v'); update('what'); return; }
-      if(t.classList.contains('eb-cite')){ act(); evOf(part).cite = t.checked; update('cite'); return; }
-      if(t.classList.contains('eb-con')){ act(); b[part === 'Bii' ? 'bc' : 'cc'] = t.getAttribute('data-v'); update('con'); return; }
-      if(t.classList.contains('eb-next')){ act(); var i = E.PARTS.map(function(p){ return p.k; }).indexOf(part); part = E.PARTS[(i + 1) % E.PARTS.length].k; var e2 = evOf(part); if(e2 && e2.src != null) src = e2.src; drawAll(); var f = $('.eb-pcard button, .eb-pcard input'); if(f) f.focus(); return; }
-      if(t.classList.contains('eb-new')){ act(); seed = 21 + Math.floor(Math.random() * 9000); nums = E.sources(ctx, M.rng(seed)); drawAll(); say('New numbers for the three sources.'); return; }
-      if(t.classList.contains('eb-clear')){ act(); b = blank(); part = 'A'; drawAll(); say('Answer cleared.'); }
+  /* ================================================================ tools v2 Explore */
+  function r1(x){ return Math.round(x * 10) / 10; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  var MEAS = null;
+  function tw(t, size){ try{ if(!MEAS) MEAS = document.createElement('canvas').getContext('2d'); MEAS.font = '700 ' + size + 'px ' + ((getComputedStyle(document.body).getPropertyValue('--font-ui') || '').trim() || 'sans-serif'); return MEAS.measureText(String(t)).width; }catch(e){ return String(t).length * size * 0.56; } }
+  function wd(t, size){ return Math.max(tw(t, size), String(t).length * size * 0.56); }
+  function fit(t, size, w){ t = String(t); if(wd(t, size) <= w) return t; while(t.length > 3 && wd(t + '…', size) > w) t = t.slice(0, -1); return t.replace(/\s+$/, '') + '…'; }
+  function miniGraph(s, nm){
+    var W = (window.innerWidth || 1280) <= 699 ? 300 : 220, H = 64, L = 6, R = W - 6, top = 18, bot = H - 15, out = [];
+    if(nm.kind === 'means'){
+      var max = s.max || T.niceMax(Math.max.apply(null, nm.means) * 1.15), n = s.groups.length, slot = (R - L) / n, bw = Math.min(46, slot * 0.5);
+      nm.means.forEach(function(m, i){ var x = L + slot * i + slot / 2, y = bot - (bot - top) * m / max; out.push('<rect class="eb2-bar is-g' + Math.min(i, 1) + '" x="' + r1(x - bw / 2) + '" y="' + r1(y) + '" width="' + r1(bw) + '" height="' + r1(bot - y) + '" rx="2"/><text class="eb2-gv" x="' + r1(x) + '" y="' + r1(y - 4) + '" text-anchor="middle">' + M.fixed(m, nm.dec) + '</text><text class="eb2-gl" x="' + r1(x) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(s.groups[i].label) + '</text>'); });
+    } else {
+      var X = s.x, Y = s.y; nm.points.forEach(function(q){ out.push('<circle class="eb2-pt" cx="' + r1(L + (R - L) * (q[0] - X.range[0]) / (X.range[1] - X.range[0])) + '" cy="' + r1(bot - (bot - top) * (q[1] - Y.range[0]) / (Y.range[1] - Y.range[0])) + '" r="2.4"/>'); });
     }
-    host.addEventListener('click', onClick);
-    function evOf(k){ return k === 'Bi' || k === 'Bii' ? b.b : k === 'Ci' || k === 'Cii' ? b.c : null; }
-    function update(what){
-      drawStage(); drawParts(); drawCard(); words(); nums2();
-      var s = sc(), pk = part;
-      say('Part ' + PART[pk].label + ': ' + s[pk] + ' of ' + PART[pk].pts + '. ' + s.notes[pk] + ' Score ' + s.total + ' of 7.');
-    }
-    var seenSrc = {}, lastSrc = null, seenCtx = null;
-    function drawStage(){
-      var fig = $('.eb-fig'), ev = evOf(part), s = sc(), used = {};
-      if(seenCtx !== ctx.id){ seenSrc = {}; lastSrc = null; seenCtx = ctx.id; }
-      if(lastSrc != null && lastSrc !== src) seenSrc[lastSrc] = true;
-      lastSrc = src;
-      if(b.b.src != null) used[b.b.src] = (used[b.b.src] || []).concat('B');
-      if(b.c.src != null) used[b.c.src] = (used[b.c.src] || []).concat('C');
-      fig.innerHTML = '<div class="eb-q"><p class="eb-qk">Question</p><p class="eb-qt">' + esc(ctx.question) + '</p>' + (b.claim ? '<p class="eb-claimline"><span class="eb-ck">Your claim</span> ' + esc(E.claimOf(ctx, b.claim).text) + '</p>' : '') + '</div>' +
-        '<div class="ls-seg eb-tabs" role="group" aria-label="Sources">' + ctx.sources.map(function(x, k){ return '<button type="button" class="eb-tab" data-src="' + k + '" aria-pressed="' + (k === src) + '">Source ' + (k + 1) + (used[k] ? used[k].map(function(x){ return '<span class="eb-used" aria-label="used in ' + x + '">' + x + '</span>'; }).join('') : '') + '</button>'; }).join('') + '</div>' +
-        sourceHtml(ctx, nums, src, { phone: phone(), fold: !!seenSrc[src], open: !!(ev && ev.src === src && ev.what === 'detail') });
-      if(ev && ev.src === src){ var el = fig.querySelector(ev.what === 'detail' ? '.eb-det' : '.eb-res'); if(el) el.classList.add('is-on', ev.what === 'detail' || s.bad[part === 'Bi' || part === 'Bii' ? 'Bi' : 'Ci'] ? 'is-bad' : 'is-good'); }
-      if(LS) LS.pills([{ html: 'Score ' + s.total + ' / 7', tone: s.total === 7 ? 'good' : s.total ? 'accent' : 'ghost' }], 'left', 'explore');
-    }
-    function drawParts(){
-      var s = sc();
-      $('.eb-parts').innerHTML = E.PARTS.map(function(p){
-        var got = s[p.k], st = got === p.pts ? 'is-full' : got ? 'is-part' : '';
-        return '<button type="button" class="eb-pbtn ' + st + '" data-part="' + p.k + '" aria-pressed="' + (p.k === part) + '" aria-label="Part ' + p.label + ', ' + p.name.toLowerCase() + ', ' + got + ' of ' + p.pts + '"><span class="eb-pl">' + p.label + '</span><span class="eb-pp">' + got + '/' + p.pts + '</span></button>';
-      }).join('');
-    }
-    function chip(cls, v, label, on, extra){ return '<button type="button" class="eb-chip ' + cls + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '"' + (extra || '') + '>' + label + '</button>'; }
-    function drawCard(){
-      var a = ASK[part], P = PART[part], s = sc(), el = $('.eb-pcard'), body = '';
-      if(part === 'A') body = '<div class="eb-chips eb-col" role="group" aria-label="Claims">' + ctx.claims.map(function(c){ return chip('eb-claim', c.id, esc(c.text), b.claim === c.id); }).join('') + '</div>';
-      else if(part === 'Bi' || part === 'Ci'){
-        var ev = evOf(part);
-        body = '<p class="eb-lbl">From</p><div class="eb-chips" role="group" aria-label="Source">' + [0, 1, 2].map(function(k){ return chip('eb-s', k, 'Source ' + (k + 1), ev.src === k); }).join('') + '</div>' +
-          '<p class="eb-lbl">Use its</p><div class="eb-chips" role="group" aria-label="What to use">' + chip('eb-w', 'result', 'Result', ev.what === 'result') + chip('eb-w', 'detail', 'Method detail', ev.what === 'detail') + '</div>' +
-          '<label class="bt-radio eb-citerow"><input type="checkbox" class="eb-cite"' + (ev.cite ? ' checked' : '') + '> Cite it: "According to Source ' + (ev.src != null ? ev.src + 1 : 'n') + ', ..."</label>';
-      } else {
-        var ev2 = evOf(part), list = ctx.concepts.map(function(c){ return { id: c.id, name: c.name }; }).concat(ctx.restricted.map(function(r){ return { id: r.id, name: r.name }; }));
-        list.sort(function(x, y){ return x.name.replace(/^the /, '').localeCompare(y.name.replace(/^the /, '')); });
-        var cur = b[part === 'Bii' ? 'bc' : 'cc'];
-        body = (ev2.src == null ? '<p class="bt-small">First choose the evidence in ' + (part === 'Bii' ? 'B(i)' : 'C(i)') + '.</p>' : '<p class="eb-lbl">Explain Source ' + (ev2.src + 1) + '\'s result with</p>') +
-          '<div class="eb-chips" role="group" aria-label="Psychology concept">' + list.map(function(c){ return chip('eb-con', c.id, esc(cap(c.name)), cur === c.id); }).join('') + chip('eb-con eb-none', E.NONE, 'Link it to the claim, no concept', cur === E.NONE) + '</div>';
-      }
-      var got = s[part], note = s.notes[part], tone = got === P.pts ? 'ok' : 'no';
-      var touchedPart = part === 'A' ? !!b.claim : part === 'Bi' ? b.b.src != null : part === 'Ci' ? b.c.src != null : !!b[part === 'Bii' ? 'bc' : 'cc'] || evOf(part).src != null;
-      el.innerHTML = '<p class="eb-ph"><span class="eb-plk">Part ' + P.label + '</span> ' + esc(P.name) + ' <span class="eb-pts">' + P.pts + (P.pts > 1 ? ' points' : ' point') + '</span></p>' +
-        '<p class="eb-ask"><b>' + a.verb + '</b> ' + a.ask + '</p>' + body +
-        (touchedPart ? '<p class="eb-fb is-' + tone + '"><span class="psy-mark ' + tone + '">' + got + ' of ' + P.pts + '</span> ' + esc(note) + '</p>' : '') +
-        '<div class="eb-act"><button type="button" class="bt-btn eb-next">Next part</button></div>';
-    }
-    function words(){
-      var a = ASK[part], s = sc();
-      var head = '<b>Part ' + PART[part].label + ' (' + PART[part].pts + (PART[part].pts > 1 ? ' points' : ' point') + '):</b> ' + esc(a.verb.toLowerCase()) + ' ' + esc(a.ask);
-      var why = '<p>' + esc(a.rule) + '</p><p class="eb-why-k">What the readers saw students miss</p><ul>' + a.slips.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<p class="eb-why-k">Reader advice</p><p>Read all three sources and note each result before you write. For each reasoning part: the evidence, then the concept, then the link to the claim.</p>';
-      T.explain($('.eb-say'), head, why);
-      if(LS){
-        LS.caption(s.total === 7 ? '<b>Every point earned.</b> Try another claim or question.' : '<b>Part ' + PART[part].label + ', ' + esc(PART[part].name.toLowerCase()) + '.</b> ' + esc(s.notes[part]), 'explore');
-        finished(s.total === 7);
-        if(LS.why) LS.why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      }
-    }
-    function nums2(){
-      var s = sc(), w = E.written(ctx, nums, b);
-      var rows = E.PARTS.map(function(p){ return '<tr><th scope="row">' + p.label + '</th><td>' + (w[p.k] ? esc(w[p.k]) : '<span class="bt-small">Not built yet.</span>') + '</td><td class="eb-n">' + s[p.k] + ' / ' + p.pts + '</td></tr>'; }).join('');
-      $('.eb-nums').innerHTML = '<h3 class="ls-title-l">Your answer, as a reader sees it</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Your answer"><table class="ls-tbl eb-ans"><thead><tr><th scope="col">Part</th><th scope="col">What you wrote</th><th scope="col">Points</th></tr></thead><tbody>' + rows + '<tr><th scope="row">Total</th><td></td><td class="eb-n"><b>' + s.total + ' / 7</b></td></tr></tbody></table></div>' +
-        '<h3 class="ls-title-l">Write it yourself</h3><p class="bt-small">Hints only, never a score: a citation, a concept, a restricted term.</p><label class="sr-only" for="' + nid + '-w">Your reasoning</label><textarea id="' + nid + '-w" class="eb-write" rows="4" placeholder="According to Source 1, ... This is ... because ..."></textarea><ul class="eb-flags" aria-live="polite"></ul>';
-      var ta = $('.eb-write');
-      ta.addEventListener('input', function(){ flags(ta.value); });
-    }
-    function flags(text){
-      var G = window.ApPsychGrade, ul = $('.eb-flags');
-      if(!G || !ul) return;
-      if(!text.trim()){ ul.innerHTML = ''; return; }
-      var W = { write: { cite: true, concept: ctx.concepts.map(function(c){ return c.name.replace(/^the /, ''); }), restricted: ctx.restricted.map(function(r){ return r.name.replace(/^the /, ''); }), mechanism: true } };
-      ul.innerHTML = G.flags(W, text).map(function(f){ return '<li class="' + (f.ok ? 'is-ok' : 'is-no') + '"><span class="psy-mark ' + (f.ok ? 'ok' : 'no') + '">' + ({ cite: 'Citation', concept: 'Concept', restricted: 'Restricted', mechanism: 'Link' }[f.rule] || f.rule) + '</span> ' + (f.ok ? ({ cite: 'A source is cited.', concept: 'A psychology concept is named.', mechanism: 'The link is stated.' }[f.rule] || 'OK') : esc(f.hint)) + '</li>'; }).join('');
-    }
-    /* The standard frame's finished card, once per answer that earns all 7 points (docs/tools-frame-2026-11.md):
-       the next question, your answer as a reader sees it, and the answer itself to keep working on. */
-    var doneFor = '';
-    function finished(full){
-      if(!LS || !T.isStd(LS)) return;
-      var key = ctx.id + ':' + seed;
-      if(!full){ LS.done(false, 'explore'); return; }
-      if(doneFor === key) return;
-      doneFor = key;
-      var i = ctxs.indexOf(ctx), nx = ctxs[(i + 1) % ctxs.length];
-      LS.done({ kicker: 'All 7 points', title: 'Every point earned.', text: 'A claim, evidence from two different sources, and each piece explained with a different psychology concept and linked back to the claim.',
-        next: ctxs.length > 1 ? { label: 'Next question', onClick: function(){ LS.done(false, 'explore'); pick.set(nx.id); pick.select.dispatchEvent(new Event('change', { bubbles: true })); } } : null,
-        links: [{ label: 'Your answer, as a reader sees it', onClick: function(){ LS.done(false, 'explore'); LS.open('details'); } }, { label: 'Keep working on this answer', onClick: function(){ LS.done(false, 'explore'); } }] }, 'explore');
-    }
-    function drawAll(){ drawStage(); drawParts(); drawCard(); words(); nums2(); }
-    function studio(pane, s){
-      LS = s;
-      var sp = T.studioPane(pane, s, { task: { title: 'Back a claim with evidence from two sources.' }, stage: [$('.eb-fig')], dock: [$('.eb-ctl')], setup: T.isStd(s) ? 'Settings' : 'Question', moreLabel: T.isStd(s) ? 'New numbers, start over' : 'Choose a question', why: [$('.eb-say')], details: [$('.eb-nums')] });
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      LS.setupRow = sp;
-      // The standard frame: the questions are the scenario dropdown on the stage.
-      var std = !!T.stagePick(s, pick.el, { label: 'Question' });
-      sp.setup(std ? 'New numbers, or start the answer over' : ctx.title);
-      drawAll();
-      if(s.mode() === 'explore') ApPsychTools.hintSlot(s, s.root.querySelector('.eb-claim') || s.root.querySelector('.eb-parts'), 'Start here: pick a claim', { cls: 'eb-tipslot' });
-      var w = window.innerWidth, t = null;
-      window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ if((window.innerWidth <= 640) !== (w <= 640)){ w = window.innerWidth; drawStage(); } }, 120); });
-    }
-    drawAll();
-    return { studio: studio };
+    out.push('<line class="eb2-gax" x1="' + L + '" y1="' + bot + '" x2="' + R + '" y2="' + bot + '"/>');
+    return '<svg class="eb2-mini" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px" aria-hidden="true">' + out.join('') + '</svg>';
   }
+  function explore2(app, data, ctx0, K){
+    var st = { mode: 'explore' };
+    var Q = { qi: 0, ctx: null, nums: null, claim: null, b: null, c: null, bc: null, cc: null, held: null, seed: 7 };
+    var contexts = data.contexts || [];
+    function deal(i, seed){ var c = contexts[i], r = M.rng(seed); Q.qi = i; Q.seed = seed; Q.ctx = E.deal(c, r); Q.nums = E.sources(Q.ctx, r); Q.claim = E.drillClaims(Q.ctx)[0].id; Q.b = Q.c = null; Q.bc = Q.cc = null; Q.held = null; }
+    deal(0, 7);
+
+    var stage = document.createElement('div'); stage.className = 'eb2';
+    var head = K.head({ purpose: 'See what turns a source’s finding into strong evidence.', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    stage.appendChild(head.el);
+    var desk = document.createElement('div'); desk.className = 'eb2-desk'; desk.setAttribute('data-ls-allchips', '');
+    desk.innerHTML = '<svg class="eb2-strings" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div class="eb2-top"></div><div class="eb2-srcs" role="group" aria-label="The three sources"></div><div class="eb2-board"></div>';
+    stage.appendChild(desk);
+    var strings = desk.querySelector('.eb2-strings'), left = desk.querySelector('.eb2-srcs'), board = desk.querySelector('.eb2-board'), top = desk.querySelector('.eb2-top');
+    var layer = K.layer(desk);
+    var lines = document.createElement('div'); lines.className = 'eb2-lines';
+    var cause = K.cause({ label: 'Why' }); lines.appendChild(cause.el);
+    var side = document.createElement('div'); side.className = 'eb2-side'; lines.appendChild(side);
+    var slot0 = document.createElement('div'); slot0.className = 'eb2-lslot'; stage.appendChild(slot0); slot0.appendChild(lines);
+    /* On a phone the desk is taller than the screen: while it is in view and the cause line's own place is below the screen,
+       the cause line floats at the bottom of the screen (its place keeps its height, so nothing jumps). */
+    function floatLines(){
+      var ph = (window.innerWidth || 1280) <= 640, on = false;
+      if(ph && st.mode === 'explore' && !stage.hidden && stage.offsetParent !== null){ var d = desk.getBoundingClientRect(), p = slot0.getBoundingClientRect(); on = d.top < window.innerHeight - 80 && p.bottom > window.innerHeight + 2; }
+      if(on !== lines.classList.contains('is-float')){ slot0.style.minHeight = on ? lines.offsetHeight + 'px' : ''; lines.classList.toggle('is-float', on); }
+    }
+    window.addEventListener('scroll', floatLines, { passive: true }); window.addEventListener('resize', floatLines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
+    function sbtn(text, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'tk2-btn eb2-small'; b.textContent = text; b.addEventListener('click', fn); side.appendChild(b); return b; }
+    var clearB = sbtn('Start over', function(){ hideCue(true); Q.b = Q.c = null; Q.bc = Q.cc = null; Q.held = null; render(); say('Cleared.'); });
+    var newB = sbtn('New question', function(){ hideCue(true); deal((Q.qi + 1) % contexts.length, 1 + Math.floor(Math.random() * 99999)); render(); say('New question: ' + Q.ctx.question); });
+
+    /* ---------------------------------------------------------------- the pieces */
+    function claimObj(){ return E.claimOf(Q.ctx, Q.claim); }
+    function sc(){ return E.score(Q.ctx, Q.nums, { claim: Q.claim, b: Q.b, bc: Q.bc, c: Q.c, cc: Q.cc }); }
+    function wr(){ return E.written(Q.ctx, Q.nums, { claim: Q.claim, b: Q.b || {}, bc: Q.bc, c: Q.c || {}, cc: Q.cc }); }
+    function claimsOffered(){ var good = E.drillClaims(Q.ctx).map(function(c){ return c.id; }), bad = Q.ctx.claims.filter(function(c){ return !c.defensible && !c.summaryOf; }).slice(0, 2).map(function(c){ return c.id; }); return good.concat(bad); }
+    function conceptsOffered(){ var cs = Q.ctx.concepts.map(function(c){ return { id: c.id, name: c.name }; }); var rr = Q.ctx.restricted.filter(function(x){ return x.kind === 'topic'; }).slice(0, 1).concat(Q.ctx.restricted.filter(function(x){ return x.kind === 'research'; }).slice(0, 1)); return cs.concat(rr.map(function(x){ return { id: x.id, name: x.name, restricted: true }; })); }
+    /* what a placed piece is, in words: strong or weak, and why (read from the rubric scorer, never a score) */
+    function evState(which){
+      var e = Q[which]; if(!e) return null;
+      var s = sc(), bad = s.bad[which === 'b' ? 'Bi' : 'Ci'];
+      if(!bad) return { strong: true, t: 'Strong: a cited result that backs the claim' };
+      return { strong: false, t: { uncited: 'Weak: no source named', detail: 'Weak: a method detail, not a result', against: 'Weak: this finding does not back the claim', same: 'Weak: the same source as the first', noclaim: 'Weak: the claim takes no side yet' }[bad] || 'Weak' };
+    }
+    function linkState(which){
+      var e = Q[which], cid = Q[which + 'c']; if(!e) return null;
+      if(!cid) return { tight: false, t: 'Loose: drop a concept on the link' };
+      var s = sc(), part = which === 'b' ? 'Bii' : 'Cii', bad = s.bad[part];
+      if(!bad && s[part] === 2) return { tight: true, t: 'Tight: the concept explains this finding' };
+      return { tight: false, t: { restricted: 'Loose: a research word or the topic, not a concept', nofit: 'Loose: this concept does not explain the finding', reuse: 'Loose: the same concept as the first link', noconcept: 'Loose: no concept' }[bad] || 'Loose: fix the evidence first' };
+    }
+    function srcCard(k){
+      var s = Q.ctx.sources[k], nm = Q.nums[k], used = (Q.b && Q.b.src === k) || (Q.c && Q.c.src === k);
+      var ev = E.evidence(Q.ctx, Q.nums, k, false).replace(/\.$/, '');
+      return '<article class="eb2-src' + (used ? ' is-used' : '') + '" data-src="' + k + '"><p class="eb2-kick">Source ' + (k + 1) + '</p><h3 class="eb2-stitle">' + esc(s.title) + '</h3>' + miniGraph(s, nm) +
+        '<button type="button" class="eb2-find' + (Q.held === k ? ' is-held' : '') + '" data-src="' + k + '" aria-pressed="' + (Q.held === k) + '" aria-label="Finding from Source ' + (k + 1) + ': ' + esc(ev) + '. Drag it, or press it and then an evidence slot."><span class="eb2-grip" aria-hidden="true"></span>' + esc(cap(ev)) + '</button></article>';
+    }
+    function slotHtml(which){
+      var e = Q[which], cid = Q[which + 'c'], ev = evState(which), ln = linkState(which), w = wr(), n = which === 'b' ? 1 : 2, cn = cid ? E.nameOf(Q.ctx, cid) || (cid === E.NONE ? 'no concept' : '') : '';
+      var out = '<section class="eb2-slot' + (e ? ' is-full' : '') + (ev && ev.strong ? ' is-strong' : ev ? ' is-weak' : '') + '" data-slot="' + which + '" aria-label="Evidence ' + n + '">';
+      out += '<button type="button" class="eb2-drop" data-drop="' + which + '">' + (e ? '<span class="eb2-ev">' + esc(w[which === 'b' ? 'Bi' : 'Ci']) + '</span>' : '<span class="eb2-empty">Evidence ' + n + ': drop a finding here</span>') + '</button>';
+      if(e) out += '<div class="eb2-row"><button type="button" class="eb2-cite" data-cite="' + which + '" aria-pressed="' + !!e.cite + '">' + (e.cite ? 'Source named' : 'No source named') + '</button><span class="eb2-st ' + (ev.strong ? 'is-strong' : 'is-weak') + '">' + esc(ev.t) + '</span></div>';
+      if(e) out += '<button type="button" class="eb2-link" data-link="' + which + '">' + (cid ? '<span class="eb2-cn">' + esc(cap(cn)) + '</span><span class="eb2-why">' + esc(w[which === 'b' ? 'Bii' : 'Cii']) + '</span>' : '<span class="eb2-empty">Link: drop a concept here</span>') + '</button><span class="eb2-st ' + (ln.tight ? 'is-strong' : 'is-weak') + '">' + esc(ln.t) + '</span>';
+      return out + '</section>';
+    }
+    function render(){
+      var c = Q.ctx, cl = claimObj();
+      left.innerHTML = [0, 1, 2].map(srcCard).join('');
+      var offered = claimsOffered(), ci = offered.indexOf(Q.claim);
+      top.innerHTML = '<div class="eb2-claim' + (cl.defensible ? '' : ' is-weak') + '"><p class="eb2-qt"><span class="eb2-kick">Question</span> ' + esc(c.question) + '</p><p class="eb2-ct"><span class="eb2-kick">Your claim</span> ' + esc(cl.text) + '</p><div class="eb2-row"><button type="button" class="eb2-small2" data-claim="1">Try another claim (' + (ci + 1) + ' of ' + offered.length + ')</button>' +
+        (cl.defensible ? '<span class="eb2-st is-strong">Takes a side the sources can back</span>' : '<span class="eb2-st is-weak">' + esc(cl.why.split('. ')[0].replace(/\.$/, '')) + '</span>') + '</div></div>';
+      board.innerHTML = '<div class="eb2-slots">' + slotHtml('b') + slotHtml('c') + '</div>' +
+        '<div class="eb2-cup" role="group" aria-label="Concept cards"><p class="eb2-kick">Concepts: drag one onto a link</p>' + conceptsOffered().map(function(x){ return '<button type="button" class="eb2-con' + (x.restricted ? ' is-res' : '') + (Q.held === 'c:' + x.id ? ' is-held' : '') + '" data-con="' + esc(x.id) + '" aria-pressed="' + (Q.held === 'c:' + x.id) + '">' + esc(cap(x.name)) + '</button>'; }).join('') + '</div>';
+      requestAnimationFrame(function(){ drawStrings(); floatLines(); });
+      causeNow(); placeCue();
+    }
+    /* strings from a used source to its slot: pulled tight when the evidence is strong and the link is tight, slack otherwise */
+    function drawStrings(){
+      var R = desk.getBoundingClientRect(); if(!R.width) return;
+      strings.setAttribute('viewBox', '0 0 ' + Math.round(R.width) + ' ' + Math.round(R.height)); strings.setAttribute('width', Math.round(R.width)); strings.setAttribute('height', Math.round(R.height));
+      var out = [];
+      ['b', 'c'].forEach(function(which){
+        var e = Q[which]; if(!e) return;
+        var a = desk.querySelector('.eb2-src[data-src="' + e.src + '"]'), b = desk.querySelector('.eb2-slot[data-slot="' + which + '"]'); if(!a || !b) return;
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), sr = desk.querySelector('.eb2-srcs').getBoundingClientRect();
+        var x1 = clamp(ra.left + ra.width / 2, sr.left + 10, sr.right - 10) - R.left, y1 = ra.bottom - R.top, x2 = rb.left + rb.width / 2 - R.left, y2 = rb.top - R.top;
+        var ev = evState(which), ln = linkState(which), tight = ev.strong && ln.tight, sag = tight ? 0 : Math.min(46, Math.abs(y2 - y1) * 0.5 + 16);
+        out.push('<path class="eb2-str' + (tight ? ' is-tight' : ' is-slack') + '" d="M' + r1(x1) + ' ' + r1(y1) + ' Q' + r1((x1 + x2) / 2 + (tight ? 0 : sag)) + ' ' + r1((y1 + y2) / 2 + (tight ? 0 : sag)) + ' ' + r1(x2) + ' ' + r1(y2) + '"/><circle class="eb2-pin" cx="' + r1(x1) + '" cy="' + r1(y1) + '" r="5"/><circle class="eb2-pin" cx="' + r1(x2) + '" cy="' + r1(y2) + '" r="5"/>');
+      });
+      strings.innerHTML = out.join('');
+    }
+    function causeNow(){
+      var cl = claimObj();
+      if(!cl.defensible) return cause.set([{ t: 'A claim must take a side', role: 'weak' }, { t: 'try another claim', role: 'ink' }]);
+      var which = Q.c ? 'c' : Q.b ? 'b' : null;
+      if(!which) return cause.set([{ t: 'Drag a finding', role: 'you' }, { t: 'onto Evidence 1', role: 'ink' }]);
+      var e = Q[which], ev = evState(which), ln = linkState(which), cn = Q[which + 'c'] ? E.nameOf(Q.ctx, Q[which + 'c']) : '';
+      var ph = (window.innerWidth || 1280) <= 640;
+      var parts = [{ t: 'Source ' + (e.src + 1) + (ph ? '' : '’s finding'), role: ev.strong ? 'ok' : 'weak' }];
+      parts.push(cn && ln.tight ? { t: ph ? 'a concept that fits' : 'explained by ' + cn, role: 'ok' } : { t: cn ? (ph ? 'concept does not fit' : cn + ': does not explain it') : 'no concept yet', role: 'weak' });
+      parts.push({ t: ev.strong && ln.tight ? 'supports the claim' : 'weak support', role: ev.strong && ln.tight ? 'ok' : 'ink' });
+      if(Q.b && Q.c && evState('b').strong && evState('c').strong && linkState('b').tight && linkState('c').tight) return cause.take('Two sources, two concepts, each linked to the claim: the shape of a full answer.');
+      cause.set(parts);
+    }
+
+    /* ---------------------------------------------------------------- moving pieces: drag, or tap then tap */
+    function place(target, held){
+      if(held == null) return false;
+      var isCon = typeof held === 'string' && held.indexOf('c:') === 0;
+      if(!isCon && target.drop){ Q[target.drop] = { src: held, what: 'result', cite: true }; if(Q[target.drop + 'c'] && !E.conceptOf(Q.ctx, Q[target.drop + 'c']) && !E.isRestricted(Q.ctx, Q[target.drop + 'c'])) Q[target.drop + 'c'] = null; return true; }
+      if(isCon && target.link && Q[target.link]){ Q[target.link + 'c'] = held.slice(2); return true; }
+      return false;
+    }
+    function targetAt(x, y){ var el = document.elementFromPoint(x, y); if(!el) return null; var d = el.closest('[data-drop]'), l = el.closest('[data-link]'), s = el.closest('.eb2-slot'); if(d) return { drop: d.getAttribute('data-drop') }; if(l) return { link: l.getAttribute('data-link') }; if(s) return Q[s.getAttribute('data-slot')] ? { link: s.getAttribute('data-slot'), drop2: s.getAttribute('data-slot') } : { drop: s.getAttribute('data-slot') }; return null; }
+    var drag = null;
+    desk.addEventListener('pointerdown', function(e){
+      var f = e.target.closest('.eb2-find, .eb2-con'); if(!f || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      hideCue(true);
+      drag = { el: f, held: f.classList.contains('eb2-find') ? +f.getAttribute('data-src') : 'c:' + f.getAttribute('data-con'), x: e.clientX, y: e.clientY, moved: false, id: e.pointerId, ghost: null };
+    });
+    window.addEventListener('pointermove', function(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      if(!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+      if(!drag.moved){ drag.moved = true; drag.ghost = drag.el.cloneNode(true); drag.ghost.className += ' eb2-ghost'; drag.ghost.removeAttribute('data-src'); drag.ghost.removeAttribute('data-con'); drag.ghost.style.width = drag.el.offsetWidth + 'px'; document.body.appendChild(drag.ghost); desk.classList.add('is-dragging'); try{ drag.el.setPointerCapture(e.pointerId); }catch(x){} }
+      e.preventDefault();
+      drag.ghost.style.left = (e.clientX - drag.ghost.offsetWidth / 2) + 'px'; drag.ghost.style.top = (e.clientY - 18) + 'px';
+      drag.ghost.style.visibility = 'hidden'; var t = targetAt(e.clientX, e.clientY); drag.ghost.style.visibility = '';
+      desk.querySelectorAll('.is-over').forEach(function(x){ x.classList.remove('is-over'); });
+      if(t){ var el = t.drop ? desk.querySelector('[data-drop="' + t.drop + '"]') : desk.querySelector('[data-link="' + t.link + '"]'); if(el) el.classList.add('is-over'); }
+    }, { passive: false });
+    function endDrag(e){
+      if(!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null; desk.classList.remove('is-dragging');
+      if(d.ghost){ d.ghost.remove(); var t = targetAt(e.clientX, e.clientY); if(t && place(t, d.held)){ Q.held = null; tourDid(typeof d.held === 'number' ? 'find' : 'con'); render(); sayNow(); } else render(); d.el._skipClick = true; }
+    }
+    window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
+    desk.addEventListener('click', function(e){
+      var f = e.target.closest('.eb2-find, .eb2-con, [data-drop], [data-link], [data-cite], [data-claim]'); if(!f) return;
+      if(f._skipClick){ f._skipClick = false; return; }
+      hideCue(true);
+      if(f.matches('[data-claim]')){ var o = claimsOffered(); Q.claim = o[(o.indexOf(Q.claim) + 1) % o.length]; render(); sayNow(); return; }
+      if(f.matches('[data-cite]')){ var w = f.getAttribute('data-cite'); Q[w].cite = !Q[w].cite; render(); sayNow(); return; }
+      if(f.classList.contains('eb2-find')){ var k = +f.getAttribute('data-src'); Q.held = Q.held === k ? null : k; render(); say(Q.held == null ? 'Put down.' : 'Picked up Source ' + (k + 1) + '’s finding. Now press an evidence slot.'); refocus('.eb2-find[data-src="' + k + '"]'); return; }
+      if(f.classList.contains('eb2-con')){ var id = 'c:' + f.getAttribute('data-con'); Q.held = Q.held === id ? null : id; render(); say(Q.held == null ? 'Put down.' : 'Picked up a concept card. Now press a link.'); refocus('.eb2-con[data-con="' + f.getAttribute('data-con') + '"]'); return; }
+      if(f.matches('[data-drop]')){ var t = { drop: f.getAttribute('data-drop') }; if(place(t, Q.held)){ Q.held = null; tourDid('find'); render(); sayNow(); refocus('[data-drop="' + t.drop + '"]'); } else if(Q.held == null) say('Pick up a finding first: press one on a source.'); return; }
+      if(f.matches('[data-link]')){ var t2 = { link: f.getAttribute('data-link') }; if(place(t2, Q.held)){ Q.held = null; tourDid('con'); render(); sayNow(); refocus('[data-link="' + t2.link + '"]'); } else if(Q.held == null) say('Pick up a concept card first.'); return; }
+    });
+    function refocus(sel){ var el = desk.querySelector(sel); if(el) try{ el.focus({ preventScroll: true }); }catch(e){} }
+    function sayNow(){ var p = []; ['b', 'c'].forEach(function(w, i){ var ev = evState(w), ln = linkState(w); if(ev) p.push('Evidence ' + (i + 1) + ': ' + ev.t + '. ' + ln.t + '.'); }); say(p.join(' ') || 'Nothing placed yet.'); }
+
+    /* ---------------------------------------------------------------- cue, tour, modes */
+    var cue = K.cue(layer, { key: 'appsych-eb-desk', text: 'Drag a finding to Evidence 1', at: function(){ var a = desk.querySelector('.eb2-src'), R = desk.getBoundingClientRect(); if(!a) return [0, 0]; var r = a.getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.bottom - R.top - 26]; }, side: 'below' });
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+    function placeCue(){ if(cue.active()) cue.place(); }
+    var tour = K.tour({ key: 'appsych-eb-desk', label: 'Show me how', steps: [
+      { id: 'find', text: 'Drag a finding from a source onto Evidence 1 (or press it, then the slot).', target: function(){ return desk.querySelector('.eb2-find'); } },
+      { id: 'con', text: 'Then drag a concept card onto the link: the string pulls tight when the concept explains the finding.', target: function(){ return desk.querySelector('.eb2-cup'); } },
+      { id: 'cite', text: 'Strong evidence names its source; a second piece needs a different source and a different concept.', target: function(){ return desk.querySelector('.eb2-slot'); } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(id){ if(tour.active()) tour.did(id); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.start(true); }
+    var ref = document.createElement('div'); ref.className = 'ls-sec eb2-ref'; ref.innerHTML = refHtml();
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(ctx0.studio && ctx0.studio.close) try{ ctx0.studio.close(); }catch(x){} if(st.mode !== 'explore' && ctx0.go) ctx0.go('explore'); setTimeout(startTour, 60); });
+    function shown(mode){ st.mode = mode; floatLines(); if(mode !== 'explore'){ hideCue(false); if(tour.active()) tour.stop(); return; } setTimeout(function(){ render(); if(!cue.active()) cue.show(); }, 40); }
+    var wasPh = (window.innerWidth || 1280) <= 699;
+    if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ var ph = (window.innerWidth || 1280) <= 699; if(ph !== wasPh){ wasPh = ph; render(); } else { drawStrings(); placeCue(); } }, 60); }).observe(desk); }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ drawStrings(); placeCue(); });
+    render();
+    window.__eb2 = { S: function(){ return { qi: Q.qi, claim: Q.claim, b: Q.b, c: Q.c, bc: Q.bc, cc: Q.cc, held: Q.held, dealt: Q.ctx.dealt }; }, G: function(){ return desk.getBoundingClientRect().width ? { W: desk.clientWidth } : null; },
+      busy: function(){ return false; }, E: E, ctx: function(){ return Q.ctx; }, nums: function(){ return Q.nums; }, evState: evState, linkState: linkState, written: wr,
+      set: function(o){ if(o.q != null) deal(o.q, o.seed || 7); if(o.claim) Q.claim = o.claim; if(o.b !== undefined) Q.b = o.b; if(o.c !== undefined) Q.c = o.c; if(o.bc !== undefined) Q.bc = o.bc; if(o.cc !== undefined) Q.cc = o.cc; if(o.held !== undefined) Q.held = o.held; render(); } };
+    return { stage: stage, ref: ref, shown: shown };
+  }
+  function refHtml(){
+    return '<p class="eb2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this desk, step by step.</p>' +
+      '<h3 class="ls-title-l">The evidence-based question (EBQ)</h3><p>The EBQ gives three sources on one question and asks for a <b>claim</b> (a position the sources can back), then two pieces of <b>evidence</b>, each a specific result from a different source with the source named, and <b>reasoning</b> for each: the evidence, a psychology concept applied to it, and the link to the claim. The second piece needs a different source and a different concept.</p>' +
+      '<h3 class="ls-title-l">Strong and weak uses</h3><p><b>Strong evidence</b> is a result (what the study found), cited (“According to Source 2” or “(Source 2)”), that backs the claim. <b>Weak uses</b>: no source named, a method or participant detail instead of a result, a result that does not back the claim, or the same source twice. A <b>tight link</b> applies a concept that explains that finding; a <b>loose link</b> has no concept, a concept that does not fit, the same concept twice, or a <b>restricted term</b>: research and statistics words (random assignment, correlation) and the question’s own topic never earn the concept point.</p>' +
+      '<p class="bt-small">The strings and words on the desk describe each piece; they are not a score. Test yourself builds the answer part by part and scores it the way the readers do. Each question draws three of its five invented sources, in a new order, every time.</p>' +
+      '<p class="bt-small">Sources: the AP® Psychology course framework and the 2025 and 2026 scoring guidelines for the evidence-based question; OpenStax Psychology 2e for each concept.</p>' +
+      '<p class="ml-notes">Notes for this topic: <a href="../notes/research-methods.html">Research methods</a></p>';
+  }
+  T.mount('evidence-builder', function(app, data){
+    var ctx = { studio: null, go: null }, ex = null;
+    var md = T.kit2(app, { slug: 'evidence-builder',
+      explore: function(host){ ex = explore2(app, data, ctx, window.LevlKit2); host.appendChild(ex.stage); host.appendChild(ex.ref); return { stage: ex.stage, ref: ex.ref, shown: function(m){ ex.shown(m); }, ready: function(s){ ctx.studio = s; } }; },
+      quiz: function(host){ quiz(host, data); } });
+    ctx.go = function(m){ md.show(m, true); };
+  });
 
   /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
@@ -250,9 +280,9 @@
       types: E.TYPES.map(function(t){ return { value: t, label: E.TYPE_LABEL[t] }; }),
       typeLabel: 'Parts to practice',
       newLabel: 'New question',
-      title: function(p){ return E.TYPE_LABEL[p.type] + ': ' + byId[p.ctx].title; },
+      title: function(p){ return E.TYPE_LABEL[p.type] + ': ' + (p.built || byId[p.ctx]).title; },
       extra: function(el, p, api){
-        var ctx = byId[p.ctx];
+        var ctx = p.built || byId[p.ctx];
         el.innerHTML = '<div class="eb-drill"><div class="eb-q"><p class="eb-qk">Question</p><p class="eb-qt">' + esc(ctx.question) + '</p></div>' + ctx.sources.map(function(s, k){ return sourceHtml(ctx, p.nums, k, { phone: phone() }); }).join('') + '</div>';
         api.box = el.querySelector('.eb-drill');
         mark(api, 0);
