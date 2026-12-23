@@ -1,6 +1,6 @@
 /* The teacher home's one picture (teach/index.html, docs/two-homes.md): a class of 18 regroups as you open each view.
    Everything shown is the sample class's own (assets/class/teach-demo.js): its students, what each one picked on this
-   question, who needs help and the score bands. scripts/test/teach-home.test.mjs keeps the two equal. */
+   question, who needs help and the predicted scores. scripts/test/teach-home.test.mjs keeps the two equal. */
 (function(){
   'use strict';
   var NAMES = ['Dev L.', 'Nora C.', 'Theo B.', 'Rosa G.', 'Marcus O.', 'Sam T.', 'Priya K.', 'Kai S.', 'Ava M.', 'Jordan P.', 'Leo W.', 'Eli H.', 'Mia R.', 'Omar F.', 'Grace Y.', 'Lucas D.', 'Zoe N.', 'Ben A.'];
@@ -8,13 +8,13 @@
     options: ['Pure water in an open beaker', 'A 0.2 mol/L sucrose solution in an open beaker', 'The cytoplasm of a firm plant cell', 'A 0.2 mol/L salt solution in an open beaker'], correct: 0 };
   // What each student picked, in NAMES order: as homework, then asked again live in class.
   var PICKS = { a: '003003313303133321', b: '000000000300003301' };
-  var BANDS = [['2 to 3', 'bad', 'Grace Y.,Lucas D.,Zoe N.,Ben A.'], ['3 to 4', 'mid', 'Jordan P.,Leo W.,Eli H.,Mia R.,Omar F.'],
-    ['4 to 5', 'good', 'Dev L.,Nora C.,Theo B.,Rosa G.,Marcus O.,Sam T.,Priya K.,Kai S.,Ava M.']];
+  var BANDS = [['2', 'bad', 'Grace Y.,Lucas D.,Zoe N.,Ben A.'], ['3', 'mid', 'Jordan P.,Leo W.,Eli H.,Mia R.,Omar F.'],
+    ['4', 'good', 'Dev L.,Nora C.,Theo B.,Rosa G.,Marcus O.,Sam T.,Priya K.,Kai S.,Ava M.']];
   var NEED = [['Lucas D.', '1 assignment missing, 4% in this unit'], ['Priya K.', '1 assignment missing'], ['Jordan P.', 'Hasn’t started this unit']];
   var SAY = { a: 'grouped by the answer each one picked: 5 are right, 9 picked the salt solution',
     b: 'answering the question again live, names hidden: 14 are right, 3 still pick the salt solution',
     c: 'with three who need attention today: Lucas, Priya and Jordan',
-    d: 'by AP® Exam score estimate: 4 at 2 to 3, 5 at 3 to 4, 9 at 4 to 5' };
+    d: 'by AP® Exam score estimate: 4 students at a 2, 5 at a 3, 9 at a 4' };
   if(typeof module === 'object' && module.exports){ module.exports = { NAMES: NAMES, Q: Q, PICKS: PICKS, BANDS: BANDS, NEED: NEED }; return; }
 
   var sg = document.getElementById('sg'); if(!sg) return;

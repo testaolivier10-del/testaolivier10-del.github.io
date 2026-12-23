@@ -153,7 +153,7 @@ window.LevlTeachGrading = function(T){
     }
     if(ui.mode === 'student' && !F.w[ui.cur]){ var L = ui.list === 'done' ? graded() : todo(); ui.cur = L.length ? L[0].id : null; }
     var sw = function(k, text){ return '<label class="gx-sw"><input type="checkbox" data-gxt="' + k + '"' + (ui[k] ? ' checked' : '') + '><i></i>' + text + '</label>'; };
-    T.render(T.frame(T.sband({ crumbs: T.crumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Grading']]), issue: T.issue(), title: 'Grading', lede: esc(a.title) + ' &middot; ' + (t ? t + ' to grade' : Object.keys(F.w).length ? 'all graded' : 'nothing turned in yet') }) +
+    T.render(T.frame(T.sband({ crumbs: T.crumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Grading']]), title: 'Grading', lede: esc(a.title) + ' &middot; ' + (t ? t + ' to grade' : Object.keys(F.w).length ? 'all graded' : 'nothing turned in yet') }) +
       T.body('<div id="gxApp"><div class="tm-toolbar gx-tb"><div class="tm-views">' + [['student', 'By student'], ['part', 'By question']].map(function(m){ return '<button type="button" class="pp-chip" data-gx="mode" data-v="' + m[0] + '" aria-pressed="' + (ui.mode === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div><div class="gx-r">' +
         sw('hide', 'Hide names') + (aiOn ? sw('ai', 'AI suggestions') : '') + postButton(a.n.topost) + '</div></div>' + (ui.mode === 'part' ? byPart() : byStudent()) + '</div>') + '<div style="height:60px"></div>', T.S.rep.class.course), 'work');
     var det = $('.gx-stim');
@@ -236,7 +236,7 @@ window.LevlTeachGrading = function(T){
     var a = assignment(id);
     if(!a || a.kind !== 'frq'){ location.hash = '#work'; return; }
     var at = location.hash;
-    T.render(T.frame(T.sband({ crumbs: T.crumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Grading']]), issue: T.issue(), title: 'Grading', lede: esc(a.title) }) + T.body('<div class="d5-card gx-main"><p class="gx-none">Loading the answers&hellip;</p></div>') + '<div style="height:50vh"></div>', T.S.rep.class.course), 'work');
+    T.render(T.frame(T.sband({ crumbs: T.crumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Grading']]), title: 'Grading', lede: esc(a.title) }) + T.body('<div class="d5-card gx-main"><p class="gx-none">Loading the answers&hellip;</p></div>') + '<div style="height:50vh"></div>', T.S.rep.class.course), 'work');
     load(a).then(function(){
       if(location.hash !== at) return;
       var ui = F.ui, w = student && F.w[student];

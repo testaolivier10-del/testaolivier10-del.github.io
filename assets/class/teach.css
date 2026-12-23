@@ -230,7 +230,6 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 .tm-side-n{margin:12px 2px 0;font-size:13.5px;color:var(--muted)}
 .pp-side{position:sticky;top:calc(var(--site-header-h,112px) + 14px);align-self:start}
 /* Student page */
-.tm-stack{display:grid;gap:18px}.tm-stack .lv-grid2{margin:0}.tm-stack .d5-card{margin:0}
 .tm-for{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:28px}
 .tm-for>div+div{border-left:1px solid var(--line-soft);padding-left:28px}
 .tm-for .lvi{margin:0;padding:0;border:0;box-shadow:none;background:none}
@@ -386,3 +385,120 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 .tw-work .tw-tabs{scroll-margin-top:calc(var(--site-header-h,65px) + 66px)}
 /* Phones: the question gets the full width, its tags sit under it (they used to squeeze it to a letter a line). */
 @media (max-width:640px){.tm-q>summary{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* Teacher pages, tidied (owner 2026-12-22, mockup https://claude.ai/artifact/DYWn1KfaAwMVgf8Xwd98kb). Same look, same colours. Only what was crowded, repeated or out of line changes. */
+/* Header: still the course colour. The repeated kicker line goes, the buttons sit at the right, text lines up with the cards. */
+.t-app .r3-inner .band.tm-sb .hwrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding-top:22px;padding-bottom:78px}
+.t-app .r3-inner .band.tm-sb .deck{font-size:clamp(30px,3.4vw,40px);margin:4px 0}
+.t-app .r3-inner .band .tm-ctas{margin:0;justify-content:flex-end}
+.t-app .tm-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.t-app .tw-code{border:0;padding:8px 14px}.t-app .tw-code .k{text-transform:none;letter-spacing:0;font-size:13.5px}
+.t-app .tw-code .tm-link{font-size:14px}
+@media (min-width:901px){.t-app .r3-inner .band.tm-sb .hwrap,.t-app .lvt-demo .hwrap{padding-left:44px;padding-right:44px}}
+.t-app .lvt-demo .hwrap{padding-top:7px;padding-bottom:7px}.t-app .lvt-demo p,.t-app .lvt-demo .btn-chan{font-size:14px}
+/* View buttons sit fully inside the header, not half in and half out */
+.t-app .r3-inner:has(.tm-toolbar) .band.tm-sb .hwrap{padding-bottom:104px}
+.t-app .r3-inner:has(.tm-toolbar) .tm-body{margin-top:-84px}
+.t-app .tm-toolbar{align-items:center;margin-bottom:16px}.t-app .tm-toolbar .tm-views{margin:0}
+.t-app .tm-toolbar .lp-btn{min-height:40px}
+.t-app .tw-home{max-width:none}
+.t-app .d5 .d5-card,.t-app .d5-card,.t-app .pp-card{box-shadow:0 1px 2px rgba(11,26,51,.05),0 8px 20px -12px rgba(11,26,51,.14)}
+.t-app .d5-lead{font-size:19px}
+/* Folds: closed, they say what is inside */
+.t-app .tm-fd{border-top:1px solid var(--line-soft)}
+.t-app .tm-fd>summary{list-style:none;cursor:pointer;display:flex;gap:4px 14px;align-items:baseline;padding:15px 0;font:700 14px/1.4 var(--font-ui);color:var(--muted)}
+.t-app .tm-fd>summary::-webkit-details-marker{display:none}
+.t-app .tm-fd>summary b{font:900 16px var(--font-ui);color:var(--ink);white-space:nowrap}
+.t-app .tm-fd>summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-app .tm-fd>summary::after{content:"";flex:none;align-self:center;width:8px;height:8px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(45deg);margin:-4px 4px 0 0}
+.t-app .tm-fd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.t-app .tm-fd[open]>summary span{visibility:hidden}
+/* Tables: same colours, sentence case headings, names underline on hover */
+.t-app .tw-t th{text-transform:none;letter-spacing:0;font:800 13px/1.3 var(--font-ui)}
+.t-app .tw-t td{padding-top:12px;padding-bottom:12px}.t-app .tw-t tbody tr:last-child td{border-bottom:0}
+.t-app .tw-t tbody tr:hover td{background:var(--surface2)}
+.t-app .tw-t td a,.t-app .lvt-gb a{text-decoration:none!important}.t-app .tw-t td a:hover,.t-app .lvt-gb a:hover{text-decoration:underline!important}
+.t-app .tw-t .tw-bar{width:34%}
+.t-app .tw-t:not(.tw-stu) .tw-bar.tw-n .lv-bar{display:inline-flex;width:calc(100% - 84px);vertical-align:middle;margin-right:12px}
+.t-app .tw-n>a{font-weight:800;white-space:nowrap;font-size:14px}
+.t-app .tw-hr{display:flex;align-items:center;gap:18px}.t-app .tw-hr>a:first-child{font:800 14.5px var(--font-ui)}
+.t-app .tw-key{margin-top:14px}.t-app .tw-key+.tm-fd{margin-top:14px}
+.t-app .tw-need .tx span{font-size:13.5px}
+/* One assignment: the bar and its buttons are one card */
+.t-app .tw-sum .tm-acts{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line-soft)}
+/* Questions: the tags line up in columns, the topic is said once, no card inside the card */
+.t-app .tw-work .lvt-list{border:0!important;border-radius:0;box-shadow:none!important}
+.t-app .tm-one .lv-kick{display:none}.t-app .lvt-list .lv-kick{text-transform:none;letter-spacing:0;font:800 13px var(--font-ui)}
+.t-app .tw-work .tm-q>summary{padding:15px 6px}
+@media (min-width:901px){.t-app .tm-qt{display:grid;grid-template-columns:92px 86px 62px 74px;max-width:none;gap:6px;justify-content:start}
+.t-app .tm-qt .lv-tag{text-align:center;justify-content:center;padding-left:0;padding-right:0;grid-row:1}
+.t-app .tm-qt .lv-tag:first-child{grid-column:1}.t-app .tm-qt .lv-tag:nth-child(2){grid-column:2}.t-app .tm-qt .tm-fl{grid-column:3}.t-app .tm-qt .tm-pick{grid-column:4}}
+/* Grading: each part's points share one box */
+.t-app .gx-part{padding:24px 0}.t-app .gx-two{gap:18px}
+.t-app .gx-pts{gap:0;border:1.5px solid var(--gxl,var(--line));border-radius:13px;overflow:hidden}
+.t-app .gx-pts>.gx-pt,.t-app .gx-pts .gx-pt{border:0;border-radius:0}.t-app .gx-pts>*+*{border-top:1px solid var(--line-soft)!important}
+/* Gradebook and mastery: every score keeps its colour. Cells with no score yet lose their grey box. */
+.t-app .gx-book thead th,.t-app #lvtSkillGrid thead th{background:var(--white)}
+.t-app .lvt-c.e:not(.gx-mi):not(.gx-tgc){background:none}
+.t-app .gx-book thead th a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.t-app .gx-avg td,.t-app .gx-avg th{border-top:2px solid var(--line)}
+/* Numbers: one card with dividers */
+.t-app .lvt-stats{display:flex;gap:0;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(11,26,51,.05),0 8px 20px -12px rgba(11,26,51,.14);padding:16px 0}
+.t-app .lvt-stat{flex:1;background:none;border:0;border-radius:0;padding:0 22px;box-shadow:none}.t-app .lvt-stat+.lvt-stat{border-left:1px solid var(--line-soft)}
+.t-app .lvt-stat b{font-size:25px}
+/* One student */
+.t-app .tm-stabs{margin:4px 0 18px}.t-app .tm-stabs button{font-size:15.5px}.t-app [role=tabpanel] .lv-grid2{margin:0;align-items:start}
+/* Assign: what and when are open, the rest folds and says what it is set to */
+.t-app .pp-lab{text-transform:none;letter-spacing:0;font:800 14px var(--font-ui);color:var(--ink)}
+.t-app .pp-sum-k,.t-app .tm-btitle span{text-transform:none!important;letter-spacing:0!important}
+.t-app .pp-set>.tm-fd:last-child{border-bottom:1px solid var(--line-soft)}
+.t-app .tm-fd .pp-grp{padding:6px 0 0;border:0}.t-app .tm-wide{grid-column:1/-1;margin:0 0 14px}
+/* Settings: one list, with the unit you are on still in green */
+.t-app .lvt-order{gap:0!important;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.t-app .lvt-ou{border:0;border-radius:0;padding:7px 14px}.t-app .lvt-ou+.lvt-ou{border-top:1px solid var(--line-soft)}
+.t-app .lvt-ou .lp-btn{min-width:122px}
+.t-app .tm-sidew{min-width:0}.t-app .tm-sidew .tm-note{font-size:13px;margin:12px 4px 0}
+/* Your questions: Edit and Delete at the right edge */
+.t-app .lvt-list>.lvt-qi:not(.tm-qi){grid-template-columns:minmax(0,1fr) auto}
+/* Department */
+.t-app .d5-sec{margin-top:30px}.t-app .d5-q h2{font-size:24px}
+@media (max-width:900px){
+  .t-app .r3-inner .band.tm-sb .hwrap{grid-template-columns:minmax(0,1fr);gap:14px}.t-app .r3-inner .band .tm-ctas,.t-app .tm-right{justify-content:flex-start}
+  .t-app .r3-inner:has(.tm-toolbar) .band.tm-sb .hwrap{padding-bottom:78px}.t-app .r3-inner:has(.tm-toolbar) .tm-body{margin-top:-58px}
+}
+@media (max-width:700px){
+  .t-app .tw-t td.tw-bar{width:auto}.t-app .tw-t:not(.tw-stu) td.tw-bar.tw-n{display:flex!important;align-items:center;flex-basis:100%}.t-app .tw-t:not(.tw-stu) td.tw-bar.tw-n .lv-bar{flex:1;width:auto}.t-app .tw-t td.tw-bar.tw-n::before{display:none}
+  .t-app .tm-fd>summary{flex-wrap:wrap}.t-app .tm-fd>summary b{flex:1}.t-app .tm-fd>summary span{order:3;flex-basis:100%;white-space:normal}
+  .t-app .lvt-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.t-app .lvt-stat:nth-child(odd){border-left:0}
+  .t-app .tw-h{flex-wrap:wrap}.t-app .tw-h h2,.t-app .tw-hr a{white-space:nowrap}
+  .t-app .tm-set .tm-side{display:flex;overflow-x:auto}.t-app .tm-set .tm-sidebtn{flex:none}
+  .t-app .lvt-ou{grid-template-columns:auto minmax(0,1fr) auto!important;gap:2px 10px}.t-app .lvt-ou .mv{grid-row:1/3}.t-app .lvt-ou>span:nth-child(2){grid-column:2/4}.t-app .lvt-ou .lv-tag{justify-self:start}.t-app .lvt-ou .lp-btn{min-width:0}
+  .t-app .lvt-list>.lvt-qi:not(.tm-qi){grid-template-columns:minmax(0,1fr);gap:10px}
+}
+.t-app .tw-sum{margin-bottom:16px!important}
+.t-app .tm-qs .stem,.t-app .tm-q .stem{-webkit-line-clamp:3}
+.t-app .pp-form{padding-bottom:26px}
+.t-app .pp-set .tm-fd>summary{flex-wrap:wrap}.t-app .pp-set .tm-fd>summary b{flex:1}.t-app .pp-set .tm-fd>summary span{order:3;flex:0 0 100%;white-space:normal;padding-right:30px}
+.t-app .pp-set .tm-fd[open]>summary span{display:none}
+.t-app .lvt-demo .btn-chan{padding-left:0;padding-right:0}
+.t-app .gx-book thead th button{text-decoration:none}.t-app .gx-book thead th button:hover{text-decoration:underline}
+.t-app .lvt-urow+.tm-fd{margin-top:14px}
+.t-app .tm-ctas button{border:0}
+@media (max-width:700px){
+  .t-app .tw-t td{padding-top:0;padding-bottom:0}
+  .t-app .tm-toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}.t-app .tm-toolbar>*,.t-app .tm-toolbar .tm-views,.t-app .tm-toolbar .gx-r{flex:none;flex-wrap:nowrap}
+  .t-app .tm-qt{justify-content:flex-start;max-width:none}
+}
+/* Predicted scores: 1 to 5, a bar and plain names */
+.t-app .tm-sc{margin-top:14px}
+.t-app .tm-sc>div{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line-soft)}
+.t-app .tm-sc>div:first-child{border-top:0}
+.t-app .tm-sc b{font:900 21px/1 var(--display);color:var(--ink)}.t-app .tm-sc span{font:900 16px var(--font-ui);text-align:right;color:var(--ink)}
+.t-app .tm-sc .bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}.t-app .tm-sc .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.t-app .tm-sc .s1 i,.t-app .tm-sc .s2 i{background:#D9694F}.t-app .tm-sc .s3 i{background:var(--amber,#E0A526)}
+.t-app .tm-sc .no b,.t-app .tm-sc .no span{color:var(--muted)}
+.t-app .tm-sc p{grid-column:2/4;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:3px 14px}
+.t-app .tm-sc a{font:700 14px/1.5 var(--font-ui);color:var(--muted);text-decoration:none}.t-app .tm-sc a:hover{color:var(--ink);text-decoration:underline}
+@media (min-width:901px){.t-app .tm-sidew{position:sticky;top:calc(var(--site-header-h,112px) + 14px)}.t-app .tm-sidew .tm-side{position:static}}
+:root[data-theme="dark"].t-app .tw-code{background:var(--white)}:root[data-theme="dark"].t-app :is(.tw-need,.tm-stabs,.tw-tabs){border-color:var(--line-soft)}
+:root[data-theme="dark"].t-app .lp-btn:is(.tm-line,.tm-mline){background:var(--white);color:var(--ink);border-color:var(--line)}:root[data-theme="dark"].t-app .lp-btn:is(.tm-line,.tm-mline):hover{background:var(--surface2)}
+:root[data-theme="dark"].t-app .tm-bhint{background:rgba(217,165,75,.14);color:#E5BC72}

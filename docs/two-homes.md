@@ -27,7 +27,7 @@ Project doc `claude/levlprep-two-homes-2026-12-22.md`. Replaces the page in `doc
 - The picture is the sample class's own data (`scripts/test/teach-home.test.mjs` keeps them equal).
 
 ## Classes
-- Circles with initials: who picked each answer (`whoDots`), who needs you, who is in each score band. On the live board
+- Circles with initials: who picked each answer (`whoDots`), who needs you, who is at each predicted score (teacher home only; the app lists plain names). On the live board
   the circles carry no names, since the whole class sees it.
 - The sample class opens on the question the teacher home shows (`#a/a8/questions/<id>`), and "Exit sample class" sits
   where the class switcher is, on every page; it returns to the same place on the teacher home.
