@@ -204,7 +204,7 @@ Queue (groups by course; tick when integrated):
 - [ ] macro3: apmacro-indicators-lab, apmacro-graph-studio
 - [ ] micro3: apmicro-game-lab, apmicro-graph-studio
 - [x] chem3: chem-buffer-drills — already done: buffer-drills is the AP Chem Buffers page (rebuilt, integrated 2026-11-24); the queue listed it twice. A new calculation page (`buffer-calculations`, branch claude/tools-v2-chem3, 516c2320b) was built by mistake; parked, not integrated, offered to the owner as an optional extra
-- [ ] ochem3: ochem-reagent-roadmap, ochem-synthesis
+- [x] ochem3: ochem-reagent-roadmap, ochem-synthesis
 - [ ] anp2: anp-calculators, anp-word-roots
 - [ ] nremt3: nremt-formulary, nremt-reference-cards
 Macro and micro groups never run at the same time (shared econ code, byte-identical builds).
