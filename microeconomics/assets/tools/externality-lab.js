@@ -126,7 +126,8 @@
       at: function(){ if(!Gm) return null; var m = mapP(), o = sub(), q = QE[st.tab]; return [m.X(q), m.Y((st.tab === 'neg' ? pC(q) : pB(q)) + o.se)]; },
       pick: function(x, y){ var m = mapP(), q = QE[st.tab]; return clamp(Math.round((m.gy(y) - (st.tab === 'neg' ? pC(q) : pB(q))) * 4) / 4, 1, 5); }, dir: vert,
       valuetext: function(v){ return (st.tab === 'neg' ? 'External cost ' : 'External benefit ') + c2(v) + ' a unit'; },
-      tag: function(v){ return (st.tab === 'neg' ? 'Harm ' : 'Benefit ') + c2(v); }, tagSide: function(){ return 'left'; }, bounds: bnd,
+      // on a phone the tag crowded the market point; there the cause line gives the harm or benefit (review fix)
+      tag: function(v){ return Gm && Gm.phone ? '' : (st.tab === 'neg' ? 'Harm ' : 'Benefit ') + c2(v); }, tagSide: function(){ return 'left'; }, bounds: bnd,
       onStart: function(){ st.drag = true; }, onInput: function(v){ hideCue(true); tourDid('e'); var o = sub(); o.e = o.se = v; paint(); }, onEnd: function(){ st.drag = false; paint(); } });
     // public goods: the number of lights along the street, and the marginal cost of a light (quiet, on its line)
     var kN = K.drag(layer, { key: 'apmicro-xlx-n', label: 'Streetlights: drag to put up more or fewer', min: 0, max: 5, step: 1, value: 1, track: [0, 0, 1, 0],
@@ -220,6 +221,8 @@
       // the market point (where the moved private curve meets the other) and the efficient one (E*)
       var mk = [r.qm, neg ? pB(r.qm) : pC(r.qm)];
       g += line(m, r.qm, 0, r.qm, mk[1], 'xlx-guide') + line(m, r.qe, 0, r.qe, r.pe, 'xlx-guide');
+      // review fix: the guides are kept clear of the labels placed after them (Q_SUB's line crossed "D + subsidy")
+      B.push([m.X(r.qm) - 2, m.Y(mk[1]), m.X(r.qm) + 2, m.Y(0)], [m.X(r.qe) - 2, m.Y(r.pe), m.X(r.qe) + 2, m.Y(0)]);
       g += '<circle class="xlx-eff" cx="' + D.r1(m.X(r.qe)) + '" cy="' + D.r1(m.Y(r.pe)) + '" r="6.5"/><circle class="xlx-mkt" cx="' + D.r1(m.X(mk[0])) + '" cy="' + D.r1(m.Y(mk[1])) + '" r="5.5"/>';
       B.push([m.X(r.qe) - 8, m.Y(r.pe) - 8, m.X(r.qe) + 8, m.Y(r.pe) + 8], [m.X(mk[0]) - 7, m.Y(mk[1]) - 7, m.X(mk[0]) + 7, m.Y(mk[1]) + 7]);
       var xm = [];
@@ -227,6 +230,10 @@
       else xm.push({ v: r.qm, t: 'Q', sub: t > 0.004 ? (neg ? 'TAX' : 'SUB') : 'M', cls: 'is-mkt' }, { v: r.qe, t: 'Q', sub: '*', cls: 'is-eff' });
       var ax = axesLast(m, B, ticks, xm, neg ? (ph ? 'Tons' : 'Tons of paper a day') : (ph ? 'Shots' : 'Flu shots'), 'Price and cost');
       g = ax.pre + g;
+      // the two points' labels first, so they sit beside their points and the curve labels keep clear of them
+      g += D.place([[m.X(r.qe) + 10, m.Y(r.pe) - 9, 'start'], [m.X(r.qe) - 10, m.Y(r.pe) - 9, 'end'], [m.X(r.qe) + 10, m.Y(r.pe) + 19, 'start'], [m.X(r.qe) - 10, m.Y(r.pe) + 19, 'end']], 'E*', { cls: 'xlx-l2 is-eff', fs: 13.5, w: 900 }, B, lim);
+      if(Math.abs(r.qm - r.qe) > 0.6) g += D.place([[m.X(mk[0]) + 10, m.Y(mk[1]) + 18, 'start'], [m.X(mk[0]) - 10, m.Y(mk[1]) + 18, 'end'], [m.X(mk[0]) + 10, m.Y(mk[1]) - 9, 'start'], [m.X(mk[0]) - 10, m.Y(mk[1]) - 9, 'end']], 'Market', { cls: 'xlx-l2 is-mkt', fs: 12.5 }, B, lim);
+      g += ymarks(m, [{ v: mk[1], t: c2(mk[1]), cls: 'is-mkt' }].concat(Math.abs(r.pe - mk[1]) > 0.05 ? [{ v: r.pe, t: c2(r.pe), cls: 'is-eff' }] : []), B) + xmarks(m, xm, B);
       // labels: the curves (the social one named; the moved one named with its policy, both names when they meet)
       if(neg){
         g += lab(m, B, ph ? 'D = MSB' : 'D = MPB = MSB', dF, 'xlx-l is-d', lim, [92, 86, 80, 72, 64]);
@@ -239,9 +246,6 @@
         if(same && t > 0.004) g += lab(m, B, 'MSB = D + subsidy', socF, 'xlx-l is-soc', lim, [70, 62, 54, 46, 36]);
         else { g += lab(m, B, 'MSB', socF, 'xlx-l is-soc', lim, [76, 68, 60, 52, 44]); if(t > 0.004) g += lab(m, B, 'D + subsidy', movF, 'xlx-l is-mov', lim, [64, 56, 48, 40, 30, 22]); }
       }
-      g += D.place([[m.X(r.qe) + 10, m.Y(r.pe) - 9, 'start'], [m.X(r.qe) - 10, m.Y(r.pe) - 9, 'end'], [m.X(r.qe) + 10, m.Y(r.pe) + 19, 'start'], [m.X(r.qe) - 10, m.Y(r.pe) + 19, 'end']], 'E*', { cls: 'xlx-l2 is-eff', fs: 13.5, w: 900 }, B, lim);
-      if(Math.abs(r.qm - r.qe) > 0.6) g += D.place([[m.X(mk[0]) + 10, m.Y(mk[1]) + 18, 'start'], [m.X(mk[0]) - 10, m.Y(mk[1]) + 18, 'end'], [m.X(mk[0]) + 10, m.Y(mk[1]) - 9, 'start'], [m.X(mk[0]) - 10, m.Y(mk[1]) - 9, 'end']], 'Market', { cls: 'xlx-l2 is-mkt', fs: 12.5 }, B, lim);
-      g += ymarks(m, [{ v: mk[1], t: c2(mk[1]), cls: 'is-mkt' }].concat(Math.abs(r.pe - mk[1]) > 0.05 ? [{ v: r.pe, t: c2(r.pe), cls: 'is-eff' }] : []), B) + xmarks(m, xm, B);
       if(r.poly){
         var c = [(r.poly[0][0] + r.poly[1][0] + r.poly[2][0]) / 3, (r.poly[0][1] + r.poly[1][1] + r.poly[2][1]) / 3], cx = m.X(c[0]), cy = m.Y(c[1]), xs = r.poly.map(function(p){ return m.X(p[0]); }), x1 = Math.max.apply(null, xs), x0 = Math.min.apply(null, xs);
         var tl = D.place([[x1 + 10, cy + 4, 'start'], [x0 - 10, cy + 4, 'end'], [cx, m.Y(Math.max(r.poly[0][1], r.poly[1][1], r.poly[2][1])) - 10, 'middle'], [cx, m.Y(Math.min(r.poly[0][1], r.poly[1][1], r.poly[2][1])) + 18, 'middle']], 'DWL ' + d0(r.dwl), { cls: 'xlx-l2 is-dwl', fs: 13, w: 900 }, B, lim);
@@ -302,7 +306,8 @@
       s += D.text(cx0 + cw / 2, cy0 + ch * 0.5 - 2, (ph ? 'Pay ' : 'You pay ') + c2(pay), { cls: 'xlx-st is-mov', anchor: 'middle', fs: ph ? 11 : 12, w: 900 }, B);
       var fs = ph ? 11 : 12.5;
       s += D.text(C.x0 + 10, C.y0 + 17, ph ? 'A town of 100: each a shot' : 'A town of 100 people: each figure is one shot', { cls: 'xlx-st', fs: fs, w: 900 }, B);
-      s += D.text(C.x0 + 10, C.y0 + 41, n + (ph ? ' shots; ' : ' with a shot; ') + prot + (ph ? ' ringed' : ' more, ringed, shielded by neighbors'), { cls: 'xlx-st is-mkt', fs: fs, w: 800 }, B);
+      // review fix: no count of the ringed (it read as a measured herd effect); the ring is a picture of the external benefit
+      s += D.text(C.x0 + 10, C.y0 + 41, n + (ph ? ' shots; ringed: helped' : ' with a shot; ringed: helped by neighbors’ shots'), { cls: 'xlx-st is-mkt', fs: fs, w: 800 }, B);
       return { s: s, prot: prot };
     }
     function streetScene(R, B){
@@ -330,13 +335,15 @@
     function pubGraph(R, B){
       var m = mapP(), g = '', lim = limOf(m), ph = Gm.phone, ticks = [1, 2, 3, 4, 5], bw = Math.min(0.62, 0.7) * (m.X(1) - m.X(0));
       reserve(m, B, []);
+      // the MC line, drawn later, is kept clear of the bar labels (review fix: "$38" sat on MC at $40)
+      B.push([m.X(0), m.Y(R.mc) - 2, m.X(5.6), m.Y(R.mc) + 2]);
       g += D.axes(m, { xt: ticks, yt: [0, 20, 40, 60, 80], fy: function(v){ return '$' + v; }, yTitle: ph ? 'Dollars' : 'Dollars a light' }, B);
       if(!st.pub.alone){
         R.rows.forEach(function(r, i){
           var x = m.X(r.u) - bw / 2, y = 0, cur = r.u === R.n;
           r.mbs.forEach(function(v, j){ g += '<rect class="xlx-mb is-p' + j + '" x="' + D.r1(x) + '" y="' + D.r1(m.Y(y + v)) + '" width="' + D.r1(bw) + '" height="' + D.r1(m.Y(y) - m.Y(y + v)) + '"/>'; y += v; });
           if(cur) g += '<rect class="xlx-cur" x="' + D.r1(x - 3) + '" y="' + D.r1(m.Y(r.sum) - 3) + '" width="' + D.r1(bw + 6) + '" height="' + D.r1(m.Y(0) - m.Y(r.sum) + 3) + '" rx="3"/>';
-          if(!ph || cur) g += D.place([[m.X(r.u), m.Y(r.sum) - 8, 'middle'], [m.X(r.u), m.Y(r.sum) - 24, 'middle']], d0(r.sum), { cls: 'xlx-l2' + (r.sum >= R.mc ? ' is-eff' : ' is-dwl'), fs: 12.5, w: 900 }, B, lim);
+          if(!ph || cur) g += D.place([[m.X(r.u), m.Y(r.sum) - 8, 'middle'], [m.X(r.u), m.Y(r.sum) - 24, 'middle'], [m.X(r.u), m.Y(r.sum) - 40, 'middle']], d0(r.sum), { cls: 'xlx-l2' + (r.sum >= R.mc ? ' is-eff' : ' is-dwl'), fs: 12.5, w: 900 }, B, lim);
         });
         // the stairs of MSB over the bars
         var d = ''; R.rows.forEach(function(r, i){ d += (i ? 'L' : 'M') + D.r1(m.X(r.u - 0.5)) + ' ' + D.r1(m.Y(r.sum)) + 'H' + D.r1(m.X(r.u + 0.5)); });

@@ -98,6 +98,8 @@
   function c2(v){ return (v < -0.004 ? '−$' : '$') + Math.abs(v).toFixed(2); }
   function d0(v){ return (v < -0.5 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'); }
   function n0(v){ return String(Math.round(v)); }
+  // a phone's fair sign: two decimals (9.50), or a whole number from 10 up when it is one (14), with no "$" for room
+  function tag2(v){ return v >= 9.995 && Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2); }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   var NAME = { cs: 'CS', ps: 'PS', dwl: 'DWL', rev: 'Revenue', cost: 'Subsidy cost', gain: 'Gain from trade', rent: 'Quota holders' };
   var LONG = { cs: 'Consumer surplus', ps: 'Producer surplus', dwl: 'Deadweight loss', rev: 'Tax revenue', cost: 'Subsidy cost', gain: 'Gain from trade', rent: 'Quota holders’ gain' };
@@ -187,7 +189,9 @@
       at: function(){ if(!Gm) return null; var m = mapP(); return [m.X(93), m.Y(st.tr.sw)]; },
       pick: function(x, y){ var m = mapP(); return clamp(Math.round(m.gy(y) * 4) / 4, 1.5, 9); }, dir: vert,
       valuetext: function(v){ var r = solve(trO({ sw: v })); return 'World price ' + c2(v) + (r.exp ? ': exports ' + n0(r.exports) : ': imports ' + n0(r.imports)) + ' bottles'; },
-      tag: function(v){ return 'World ' + c2(v); }, tagSide: function(){ return 'up'; }, bounds: bnd,
+      // review fix M3: on a phone with a tariff or a quota the domestic price line sits just above the world line, so the
+      // tag goes beside the knob, on the green world line, not above it
+      tag: function(v){ return 'World ' + c2(v); }, tagSide: function(){ return Gm && Gm.phone && st.tab === 'trade' && st.tr.mode !== 'free' && solve(trO()).pdom > st.tr.sw + 0.05 ? 'left' : 'up'; }, bounds: bnd,
       onStart: function(){ st.drag = true; }, onInput: function(v){ hideCue(true); tourDid('w'); st.tr.w = st.tr.sw = v; paint(); }, onEnd: function(){ st.drag = false; paint(); } });
     var kF = K.handle(layer, { key: 'apmicro-slx-f', label: 'The tariff per bottle: drag it up or down; arrow keys move it 25 cents', value: 1, min: 0, max: 3, step: 0.25, quiet: true,
       at: function(){ if(!Gm) return null; var m = mapP(); return [m.X(6), m.Y(Math.min(PE, st.tr.sw + st.tr.sf))]; },
@@ -392,7 +396,8 @@
         if(bs === 'is-short') s += '<path class="slx-x" d="M' + D.r1(cx + ph0 * 0.2) + ' ' + D.r1(yb - ph0 * 0.62) + 'l7 7m0 -7l-7 7"/>';
         var sy = yb - ph0 - 4;
         if(!gone){ s += '<g class="slx-sign"><rect x="' + D.r1(cx - cw / 2 + 2) + '" y="' + D.r1(sy - 15) + '" width="' + D.r1(cw - 4) + '" height="15" rx="3"/></g>';
-        s += D.text(cx, sy - 3.6, ph ? '$' + wtp.toFixed(wtp >= 9.95 ? 0 : 1) : c2(wtp), { cls: 'slx-signt' + (bs === 'is-out' ? ' is-out' : ''), anchor: 'middle', fs: 11, w: 800 }); }
+        // two decimals on a phone too (review: "$9.5" read as a misprint); the narrow sign drops the "$", as a price tag does
+        s += D.text(cx, sy - 3.6, ph ? tag2(wtp) : c2(wtp), { cls: 'slx-signt' + (bs === 'is-out' ? ' is-out' : ''), anchor: 'middle', fs: 11, w: 800 }); }
         if(i < served){ var hb = Math.max(0, (wtp - pb) * kpx); if(hb > 0.5) s += '<rect class="slx-bar is-cs" x="' + D.r1(cx - cw * 0.2) + '" y="' + D.r1(sy - 18 - hb) + '" width="' + D.r1(cw * 0.4) + '" height="' + D.r1(hb) + '" rx="1.5"/>'; }
         // sellers: a stand; selling (a crate out front and a gold bar), unsold crates (a surplus), or closed (cost above the price)
         var ss = i < sellDom ? 'is-sell' : i < willS ? 'is-unsold' : 'is-closed', sw0 = Math.min(cw - 6, ph ? 28 : 40), sh0 = ph0 * 0.9;
@@ -400,7 +405,7 @@
         if(ss !== 'is-closed') s += crate(cx, ys, Math.min(cw * 0.5, 18), ss === 'is-unsold' ? 'is-unsold' : '');
         var ty = ys - sh0 - 4;
         s += '<g class="slx-sign is-cost"><rect x="' + D.r1(cx - cw / 2 + 2) + '" y="' + D.r1(ty - 15) + '" width="' + D.r1(cw - 4) + '" height="15" rx="3"/></g>';
-        s += D.text(cx, ty - 3.6, ph ? '$' + cost.toFixed(1) : c2(cost), { cls: 'slx-signt' + (ss === 'is-closed' ? ' is-out' : ''), anchor: 'middle', fs: 11, w: 800 });
+        s += D.text(cx, ty - 3.6, ph ? tag2(cost) : c2(cost), { cls: 'slx-signt' + (ss === 'is-closed' ? ' is-out' : ''), anchor: 'middle', fs: 11, w: 800 });
         if(i < sellDom){ var hs = Math.max(0, (psl - cost) * kpx); if(hs > 0.5) s += '<rect class="slx-bar is-ps" x="' + D.r1(cx - cw * 0.2) + '" y="' + D.r1(ty - 18 - hs) + '" width="' + D.r1(cw * 0.4) + '" height="' + D.r1(hs) + '" rx="1.5"/>'; }
       }
       // the right side: the tax collector's jar or the subsidy's purse; the dock with imported (or exported) crates
@@ -520,7 +525,7 @@
     function refHtml(){
       ref.innerHTML = '<p class="slx-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
         '<h3 class="ls-h">Consumer and producer surplus</h3><p>Each buyer in the fair stands for 10 bottles and holds a sign with the most they would pay; in that order they are the demand curve. A buyer’s surplus is what they would pay minus the price (the blue bar); added up over everyone who buys it is consumer surplus, the area under demand and above the price, out to the quantity sold. Each stand’s sign is what a bottle costs it; in that order they are supply. Producer surplus is the price sellers get minus that cost (the gold bars), the area above supply and below the price.</p>' +
-        '<h3 class="ls-h">Price ceilings and floors</h3><p>A ceiling binds only below the equilibrium price ($5.00 here) and a floor only above it. A binding ceiling: sellers offer less and buyers want more, a shortage (buyers with empty hands); only the quantity supplied is sold. A binding floor: a surplus (unsold crates); only the quantity demanded is sold. Either way some trades worth more to buyers than they cost no longer happen: the deadweight loss, the triangle between demand and supply from the quantity sold out to 50. Part of the surplus also moves from one side to the other.</p>' +
+        '<h3 class="ls-h">Price ceilings and floors</h3><p>A ceiling binds only below the equilibrium price ($5.00 here) and a floor only above it. A binding ceiling: sellers offer less and buyers want more, a shortage (buyers with empty hands); only the quantity supplied is sold. A binding floor: a surplus (unsold crates); only the quantity demanded is sold. Either way some trades worth more to buyers than they cost no longer happen: the deadweight loss, the triangle between demand and supply from the quantity sold out to 50. Part of the surplus also moves from one side to the other. Under a binding ceiling, consumer surplus is counted as if the few bottles go to the buyers who value them most, as the exam counts it; if they went to others, buyers would gain less.</p>' +
         '<h3 class="ls-h">Taxes and subsidies</h3><p>A tax of t on each bottle moves supply up by t (S + tax). Buyers pay the price on demand at the new quantity; sellers keep that price minus the tax. Tax revenue is the tax times the quantity after the tax: the rectangle between the two prices. The deadweight loss is the triangle out to 50. The side that is less elastic (steeper) pays more of the tax: make demand steeper and buyers’ share grows. A subsidy moves supply down: more is sold, buyers pay less and sellers get more; its cost is the whole rectangle between the two prices out to the new, larger quantity (hatched, it covers part of both surpluses), and the deadweight loss is the triangle beyond 50, where a bottle costs more to make than it is worth to buyers.</p>' +
         '<h3 class="ls-h">Trade, tariffs and quotas</h3><p>At a world price below $5.00 buyers buy at the world price; home sellers supply only what they can at that price, and the rest is imported. Consumer surplus grows by more than producer surplus shrinks: the gain from trade is the hatched triangle. A tariff raises the price at home by the tariff: imports fall, the government collects the tariff on the imports left, and two triangles are lost (units now made at home at a cost above the world price, and purchases buyers give up). A quota does the same by a limit on imports: the price rises until imports equal the quota, and the rectangle goes to whoever holds the licenses to import. Above $5.00 the country exports instead.</p>' +
         '<h3 class="ls-h">The numbers</h3><p>Teaching values for an invented street fair: demand P = 10 − 0.10Q at the start (the steepness knob turns it about the market point, from P = 7 − 0.04Q to P = 15 − 0.20Q), supply P = 1 + 0.08Q, so 50 bottles sell at $5.00 with consumer surplus $125 and producer surplus $100. Every area on the graph is worked out from its corners, so the number on it is its size. In the fair, each buyer and each stand is 10 bottles (the counts are the quantities rounded to tens), and each bar is drawn for the buyer’s or seller’s middle bottle.</p>' +

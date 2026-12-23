@@ -47,8 +47,8 @@ export function recheck(p, c, w, errs) {
     if (at === 'efficient') need(!Grade.graph(pt.spec, { shifts: {}, eq: null, point: [5, 5], labels: {}, line: null, shade: [] }).correct, 'the market point is graded right as efficient');
     need(step(p, 'type').correct === EXTS.indexOf(c.ext), 'the type key');
     const cmp = step(p, 'compare'), ck = cmp.options[cmp.correct];
-    need(ck.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves out/.test(ck), 'the comparison key');
-    need(cmp.options.filter((x, i) => i !== cmp.correct).every(x => !(x.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves out/.test(x))), 'a second option reads as the key');
+    need(ck.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves? out/.test(ck), 'the comparison key');
+    need(cmp.options.filter((x, i) => i !== cmp.correct).every(x => !(x.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves? out/.test(x))), 'a second option reads as the key');
     need(!cmp.fixed && !step(p, 'type').fixed, 'a choice step is fixed (its key would sit at one place)');
   } else if (p.type === 'dwl') {
     need(close(step(p, 'size').cell.answer, dwl), `DWL key, own ${dwl}`);
@@ -57,10 +57,13 @@ export function recheck(p, c, w, errs) {
     const big = c.ext.startsWith('neg') && c.ext.endsWith('prod') || c.ext === 'neg-cons' ? 'ext-cost' : 'ext-benefit';
     need(!Grade.graph(sp, { shifts: {}, eq: null, point: null, labels: {}, line: null, shade: R[big] || [] }).correct, 'the whole external cost or benefit is graded right');
     const pt = step(p, 'point'), pk = pt.options[pt.correct];
-    need(/^(Its tip is at|It starts at) the efficient /.test(pk) && pk.includes(`efficient ${Qe} `) && pk.includes(`market ${Qm} `), 'the direction key');
+    const ext$ = '$' + String(+(ext).toFixed(4)).replace(/\.?0+$/, m => m.includes('.') ? '' : m), tipEff = /^(Its tip is at|It narrows to a point at|Tip at) the efficient /;
+    need(tipEff.test(pk) && pk.includes(`efficient ${Qe} `) && pk.includes(`market ${Qm} `), 'the direction key');
+    need(pt.options.filter(x => tipEff.test(x)).length === 2 && pt.options.every(x => x.includes(`efficient ${Qe} `) && x.includes(`market ${Qm} `)), 'the direction options are not a two-by-two naming both quantities');
+    need(new RegExp('\\' + ext$.replace('.', '\\.') + ' tall').test(pk) && pt.options.filter(x => x.includes(ext$ + ' tall')).length === 2, `the height key is not the external amount ${ext$}`);
   } else if (p.type === 'fix') {
     const pol = step(p, 'policy');
-    need(pol.options[pol.correct] === o.policy && !pol.fixed, 'the policy key (shuffled)');
+    need(pol.correct === EXTS.indexOf(c.ext) && new RegExp(o.policy.includes('tax') ? '\\btax\\b' : '\\bsubsidy\\b').test(pol.options[pol.correct]) && pol.options[pol.correct].includes(o.policy.split(' ').pop()) && !pol.fixed, 'the policy key (shuffled)');
     need(close(step(p, 'amount').cell.answer, ext), 'the per-unit amount equals the external cost or benefit');
     const k = step(p, 'shift').spec.key.shifts[0];
     need(k.curve === o.curve && k.dir === o.dir, 'the shift key');

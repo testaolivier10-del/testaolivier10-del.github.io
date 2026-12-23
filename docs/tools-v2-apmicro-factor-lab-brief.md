@@ -101,3 +101,27 @@ key alone is longest or shortest.
 - On a phone Wage taker is a tall stack (bakery, market, bakery graph); it fits a 390 × 844 screen from the scene down.
 - The bakery's upper wall is plain on a desktop.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/micro2-review-2026-12-23.md` (must fix M1 and should fixes). Decisions are rows in
+`docs/tools-v2-owner-log.md`.
+- **M1, least cost.** Five options: labor and capital each named twice, once with the rule (more output per dollar)
+  and once with a reason that is not the rule (the larger marginal product, or the lower price when the marginal
+  products are equal), plus "neither"; about one problem in six has equal per-dollar figures. Stem: "Pick the
+  statement that is right, reason and all." The validator checks each input is named in exactly two options, one with
+  the rule, and the key gives the rule for the right input. (Replaces the "fourth option always about the other
+  input" rule above, which let the input named once find the key 69%.)
+- **Option patterns** (depth test, `scripts/lib/apmicro-tool-checks/_patterns.mjs`, 40%): the firm step's options no
+  longer say "hires more" (beside "the wage falls" it told the key from options whose directions matched); the chain's
+  MRP wording no longer contains "MP"; wordings picked by `balanceWords` (even length ranks).
+- **Chain feedback** says "how much a worker produces", not "makes".
+- **Monopsony on a phone.** The minimum wage knob has no tag (it covered the hire point); the line's "Minimum" label
+  and the cause line give the value.
+- **Depth.** About 1 in 5 monopsony problems adds a minimum wage between the monopsony and the competitive wage: hire
+  with it (MFC is the flat minimum wage up to those who will work for it), the wage bill, and why employment rises (a
+  two-by-two of rises or falls by the MFC reason or "labor costs more"). These replace the wage and graph steps. The
+  validator recomputes the hiring with its own table.
+
+Pools now (1,500 seeds; floors unchanged): hire 1,499 / 540; least cost 1,494 / 192; derived demand 1,193 / 306;
+monopsony 1,411 / 948 (minimum wage alone 312 / 308, floor 250 / 240). Checks: see the Surplus lab brief's "Review
+fixes"; sweeps 44 states, 734 checks, 0 failures at 390 and 1440, light and dark.

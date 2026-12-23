@@ -102,6 +102,37 @@ The surplus and tariff answer sets are smaller because the engine's graph is in 
 ## Not done, and what I am not happy with
 - The phone graph is crowded on Trade with a tariff or quota (five areas and three lines); the line names move to the
   knobs' tags on a phone.
-- The fair's counts round to tens (a shortage of 34 shows 3 empty-handed buyers); the cause line gives the exact number.
+- The fair's counts round to tens (a shortage of 34 shows 4 empty-handed buyers: 7 buyers want one, 3 stands sell); the cause line gives the exact number.
 - p95 frame time at 390 is right at the 50 ms bar on this shared machine.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/micro2-review-2026-12-23.md` (BLOCK; two must fixes here, M2 and M3, and the should
+fixes). Decisions are rows in `docs/tools-v2-owner-log.md`.
+- **M2, Who pays a tax.** Five options: buyers and sellers each named twice (the elasticity reason, or who sends the
+  tax or which price is posted) plus "evenly" (equally elastic here, or "whatever the elasticities"); the stem asks for
+  the statement right "reason and all". The validator checks each side is named twice and only the key gives the
+  elasticity reason for its side.
+- **M3, Trade on a phone.** With a tariff or quota the world price tag sits beside its knob, on the green line (it was
+  above the knob, on the domestic price line).
+- **Option patterns.** Every choice step faces `scripts/lib/apmicro-tool-checks/_patterns.mjs` in the depth test
+  (subject named once or twice, verdict counts, majority and minority, each length rank, only longest or shortest,
+  number rank) at 40%. Wordings are picked by `balanceWords` so the key's length rank is spread evenly (the price
+  control key sat second longest 73%). The subsidy key no longer shares "buyers" and "more" with one distractor only.
+- **Ceiling step.** The curve trap reads as a shift ("because demand increased", "the demand curve shifted to the
+  right", "the ceiling made demand increase and shift right"), not "demand has risen above supply".
+- **"?"** now says the surplus under a binding ceiling assumes the bottles go to the buyers who value them most.
+- **Fair signs on a phone** show two decimals without "$" (9.50; 14 from 10 up): "$9.50" did not fit the sign.
+- **Depth.** Free trade deals exports about 2 in 5 times (exports, the gain shaded and computed, who gains); Tariffs
+  deals an import quota about 2 in 5 times, as a table of straight-line schedules (the engine's tariff graph labels the
+  higher price "P(W + t)"): the price at home where imports equal the quota, the quota rent (licenses given free to
+  importers), the two triangles, and who gets the rectangle. The validator recomputes both in closed form.
+- **Docs.** The fair shows 4 empty-handed buyers for a shortage of 34 (7 want one, 3 stands sell), here and in
+  `docs/apmicro-needs-author.md`.
+
+Pools now (1,500 seeds; floors unchanged): surplus 1,174 / 100; ceilings and floors 1,500 / 400; taxes 1,270 / 267; who
+pays 1,500 / 191; subsidies 1,498 / 401; free trade 1,500 / 264 (exports alone 626 / 132, floor 500 / 100); tariffs
+1,466 / 593 (quotas alone 626 / 521, floor 500 / 400).
+Checks: `node --test` on the three tool tests (17 pass) and the depth test (3 pass); the apmicro content check (0
+failing); build-apmicro and build-apmacro `--check`; check-site; check-weight; check-legibility on the three pages; the
+sweeps at 390 and 1440, light and dark (56 states, 1,016 checks, 0 failures each).

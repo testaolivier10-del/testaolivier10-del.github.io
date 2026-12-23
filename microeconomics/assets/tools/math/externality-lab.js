@@ -74,7 +74,7 @@
      (its own data `variants`, all the same kind of externality), the graph step's dollars (pk) and units (qk) range
      widely, and the gap is 1 to 3 steps, so a kind deals hundreds of different problems and answers. Every choice
      step is shuffled by the drill (none is fixed), its options are a balanced two-by-two (each wrong idea appears in
-     two options, so no option is told by the words it shares) and come in wordings of different lengths, re-picked
+     two options, so no option is told by the words it shares) and come in wordings of different lengths, picked
      when the key alone is the longest or the shortest. */
   var TYPES = ['quantity', 'dwl', 'fix', 'public'];
   function money(v){ return '$' + M.fmt(v, 4); }
@@ -93,36 +93,73 @@
     var K = KINDS[ctx.ext];
     return '<p>' + ctx.story + ' Each ' + ctx.one + ' ' + (K.cost ? 'imposes an external cost' : 'gives an external benefit') + ' of ' + money(v.ext) + (K.cost ? ' on ' : ' to ') + ctx.who + '. Without any policy, the market sells ' + v.Qm + ' ' + ctx.unit + '.</p>';
   }
-  /* Options with wordings: each option is [[wording, ...], why]; pick one wording each, and when the key alone is
-     the longest or the shortest, pick again (up to six times, each time with a chance of keeping it). */
-  function words(r, opts, correct){
-    var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; }, pick;
-    for(var t = 0; t < 7; t++){
-      pick = opts.map(function(o){ return r.pick(o[0]); });
-      var ls = pick.map(L), k = ls[correct], mx = Math.max.apply(null, ls), mn = Math.min.apply(null, ls);
-      var alone = (k === mx && ls.filter(function(x){ return x === mx; }).length === 1) || (k === mn && ls.filter(function(x){ return x === mn; }).length === 1);
-      if(!alone || r() < 0.25) break;
-    }
-    return { options: pick, why: opts.map(function(o){ return o[1]; }), correct: correct };
+  /* Options with wordings (tools v2 depth pass): each option is [[wording, ...], why]; one wording is picked for each
+     by balanceWords below. The drill shuffles the options (no step is fixed). */
+  /* Review fix (docs/tools-v2-reviews/micro2-review-2026-12-23.md): the wordings are picked so that the key's place,
+     when the options are sorted by length, is spread evenly: a target place is drawn at random and a combination of
+     wordings that puts the key there, untied, is chosen (every combination is tried, or 512 drawn at random when there are more; with none, the nearest place).
+     So neither the longest, the shortest nor any middle place finds the key more often than chance. */
+  function balanceWords(r, opts, correct){
+    var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; };
+    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; }), n = W.length, combos = [], idx = W.map(function(){ return 0; });
+    var all = W.reduce(function(a, w){ return a * w.length; }, 1);
+    if(all <= 512) for(;;){
+      combos.push(idx.slice());
+      var j = n - 1; while(j >= 0 && ++idx[j] >= W[j].length){ idx[j] = 0; j--; }
+      if(j < 0) break;
+    } else for(var t = 0; t < 512; t++) combos.push(W.map(function(w){ return r.int(0, w.length - 1); }));
+    // and the key does not alone share the most or the fewest parts (split at the connectors) with the other options
+    var cut = /\s*(?:,\s*)?\b(?:because|since)\b\s*|,\s*(?:as|which|so|and)\b\s*|\s*:\s*|\s*;\s*|\s+\u2192\s+|\s+and\s+(?:so\s+)?/i;
+    var parts = function(t){ return String(t).replace(/<[^>]+>/g, '').split(cut).map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean); };
+    var target = r.int(0, n - 1), best = [], bestD = 1e9;
+    combos.forEach(function(c){
+      var ls = c.map(function(w, i){ return L(W[i][w]); }), k = ls[correct];
+      var above = ls.filter(function(x){ return x > k; }).length, tie = ls.filter(function(x){ return x === k; }).length > 1;
+      var P = c.map(function(w, i){ return parts(W[i][w]); }), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
+      var hi = Math.max.apply(null, sc), lo = Math.min.apply(null, sc), alone = hi > lo && ((sc[correct] === hi && sc.filter(function(x){ return x === hi; }).length === 1) || (sc[correct] === lo && sc.filter(function(x){ return x === lo; }).length === 1));
+      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (tie ? 1 : 0);
+      if(d < bestD){ bestD = d; best = [c]; } else if(d === bestD) best.push(c);
+    });
+    var ch = r.pick(best);
+    return ch.map(function(w, i){ return W[i][w]; });
   }
+  function words(r, opts, correct){
+    return { options: balanceWords(r, opts, correct), why: opts.map(function(o){ return o[1]; }), correct: correct };
+  }
+
   var TYPE_OPTS = ['neg-prod', 'pos-prod', 'pos-cons', 'neg-cons'];
+  // The kind and policy options in wordings of different lengths (review fix: each context keys the same option, so
+  // one wording each kept the key at one length rank).
+  function typeWords(r, correct){
+    return balanceWords(r, TYPE_OPTS.map(function(t){ var nm = KINDS[t].name.split(' '); return [[cap(KINDS[t].name), 'A ' + KINDS[t].name, 'A ' + nm[0] + ' externality in ' + nm[1]]]; }), correct);
+  }
+  var POLICY_W = {
+    'neg-prod': ['A per-unit tax on producers', 'A tax on producers for each unit', 'A per-unit tax collected from producers'],
+    'pos-prod': ['A per-unit subsidy to producers', 'A subsidy to producers for each unit', 'A per-unit subsidy paid to producers'],
+    'pos-cons': ['A per-unit subsidy to consumers', 'A subsidy to consumers for each unit', 'A per-unit subsidy paid to consumers'],
+    'neg-cons': ['A per-unit tax on consumers', 'A tax on consumers for each unit', 'A per-unit tax collected from consumers']
+  };
   function genQuantity(r, ctx0){
     var ctx = variant(r, ctx0), n = pickNum(r, ctx), v = nums(ctx, ctx.ext, n), K = KINDS[ctx.ext], askMarket = r() < 0.4;
     var who = ctx.who, cb = K.cost ? 'cost' : 'benefit';
     // compare: a two-by-two of (more, less) and (the reason buyers and sellers leave it out, or a wrong reason)
     var more = K.more, wantMore = more;
+    // every option names buyers and sellers (review fix: the key alone did, so "the option naming them" found it)
+    var M2 = function(d){ return 'The market makes ' + d + ' than is efficient'; }, B = cb + ' to ' + who;
+    var IGN = function(d){ return [M2(d) + ' because buyers and sellers ignore the ' + B, M2(d) + ', since buyers and sellers leave out the ' + B, M2(d) + ' because the deal between buyers and sellers ignores the ' + B]; },
+      INC = function(d){ return [M2(d) + ' because the price buyers and sellers agree on includes the ' + B, M2(d) + ', since buyers and sellers already count the ' + B, M2(d) + ' because the price between buyers and sellers includes the ' + B]; };
     var cmp = words(r, [
-      [['The market makes ' + (wantMore ? 'more' : 'less') + ' than is efficient because buyers and sellers ignore the ' + cb + ' to ' + who, 'The market makes ' + (wantMore ? 'more' : 'less') + ' than is efficient, since the deal leaves out the ' + cb + ' to ' + who],
+      [IGN(wantMore ? 'more' : 'less'),
         'Right: buyers and sellers ignore the ' + cb + ' to ' + who + ', so they trade ' + (more ? 'too much' : 'too little') + ' (' + v.Qm + ' against an efficient ' + v.Qe + ').'],
-      [['The market makes ' + (wantMore ? 'less' : 'more') + ' than is efficient because buyers and sellers ignore the ' + cb + ' to ' + who, 'The market makes ' + (wantMore ? 'less' : 'more') + ' than is efficient, since the deal leaves out the ' + cb + ' to ' + who],
+      [IGN(wantMore ? 'less' : 'more'),
         'Backwards: leaving out an external ' + cb + ' makes the market trade ' + (more ? 'too much' : 'too little') + ', not ' + (more ? 'too little' : 'too much') + '.'],
-      [['The market makes ' + (wantMore ? 'more' : 'less') + ' than is efficient because the price already includes the ' + cb + ' to ' + who, 'The market makes ' + (wantMore ? 'more' : 'less') + ' than is efficient, since the price already counts the ' + cb + ' to ' + who],
+      [INC(wantMore ? 'more' : 'less'),
         'The direction is right, but the reason is not: the price does not include the ' + cb + ' to ' + who + '. That is why the market quantity misses the efficient one.'],
-      [['The market makes ' + (wantMore ? 'less' : 'more') + ' than is efficient because the price already includes the ' + cb + ' to ' + who, 'The market makes ' + (wantMore ? 'less' : 'more') + ' than is efficient, since the price already counts the ' + cb + ' to ' + who],
+      [INC(wantMore ? 'less' : 'more'),
         'Two slips: the price leaves the ' + cb + ' to ' + who + ' out, and leaving it out makes the market trade ' + (more ? 'too much' : 'too little') + '.']
     ], 0);
     var steps = [
-      { key: 'type', kind: 'choice', practice: '1.B', label: 'What kind of externality is this?', options: TYPE_OPTS.map(function(t){ return cap(KINDS[t].name); }), correct: TYPE_OPTS.indexOf(ctx.ext),
+      { key: 'type', kind: 'choice', practice: '1.B', label: 'What kind of externality is this?', options: typeWords(r, TYPE_OPTS.indexOf(ctx.ext)), correct: TYPE_OPTS.indexOf(ctx.ext),
         why: TYPE_OPTS.map(function(t){ var k = KINDS[t]; return (t === ctx.ext ? 'Right: ' : 'Not this one: ') + 'a ' + k.name + ' means ' + (k.curve === 'S' ? 'producing' : 'using') + ' the good ' + (k.cost ? 'harms' : 'helps') + ' others, so ' + k.social + ' lies ' + (k.social === 'MSC' ? (k.cost ? 'above' : 'below') + ' supply (MPC)' : (k.cost ? 'below' : 'above') + ' demand (MPB)') + '.'; }) },
       { key: 'point', kind: 'graph', practice: '4.A', label: askMarket ? 'Place the point that shows the market outcome.' : 'Place the point that shows the socially efficient outcome.', spec: { kind: 'externality', ext: { type: ctx.ext, gap: n.gap }, do: ['point'], key: { point: { at: askMarket ? 'market' : 'efficient' } }, pointLabel: askMarket ? 'M' : 'E*' },
         explain: askMarket ? 'The market ignores the externality: it settles where D (MPB) meets S (MPC).' : 'Efficient: where ' + (K.social === 'MSB' ? 'MSB meets S (MPC = MSC)' : 'D (MPB = MSB) meets MSC') + '.' },
@@ -133,16 +170,19 @@
   }
   function genDwl(r, ctx0){
     var ctx = variant(r, ctx0), n = pickNum(r, ctx), v = nums(ctx, ctx.ext, n), K = KINDS[ctx.ext], dq = Math.abs(v.Qm - v.Qe), u = ' ' + ctx.unit;
-    // which way it points: a two-by-two of (tip at the efficient or the market quantity) and (widens to the other quantity or back to zero)
+    /* which way it points and how tall it is: a two-by-two of (tip at the efficient or the market quantity) and (its
+       height at the wide end: the external cost or benefit per unit, or half of it). Every option names both
+       quantities and one height (review fix: the old "back to zero" options named one quantity, so "the two options
+       naming both quantities" held the key). */
+    var full = money(v.ext), half = money(v.ext / 2);
+    function tip(a, qa, b, qb, h){ return ['Its tip is at the ' + a + ' ' + qa + u + ', and at the ' + b + ' ' + qb + u + ' it is ' + h + ' tall',
+      'It narrows to a point at the ' + a + ' ' + qa + u + ' and is ' + h + ' tall at the ' + b + ' ' + qb + u,
+      'Tip at the ' + a + ' ' + qa + u + '; ' + h + ' tall at the ' + b + ' ' + qb + u]; }
     var dir = words(r, [
-      [['Its tip is at the efficient ' + v.Qe + u + ' and it widens out to the market ' + v.Qm + u, 'It starts at the efficient ' + v.Qe + u + ' and grows wider out to the market ' + v.Qm + u],
-        'Right: the social and private curves meet at the efficient quantity, and the gap between them widens out to the market quantity, where it is ' + money(v.ext) + ' a unit.'],
-      [['Its tip is at the market ' + v.Qm + u + ' and it widens out to the efficient ' + v.Qe + u, 'It starts at the market ' + v.Qm + u + ' and grows wider out to the efficient ' + v.Qe + u],
-        'The curves that bound it cross at the efficient quantity: that is where the tip is, and it is widest at the market quantity.'],
-      [['Its tip is at the efficient ' + v.Qe + u + ' and it widens back to zero', 'It starts at the efficient ' + v.Qe + u + ' and grows wider back to zero ' + ctx.unit],
-        'The tip is right, but the loss covers only the units between the two quantities, not every unit from zero.'],
-      [['Its tip is at the market ' + v.Qm + u + ' and it widens back to zero', 'It starts at the market ' + v.Qm + u + ' and grows wider back to zero ' + ctx.unit],
-        'Units below both quantities are traded and worth it to society. The loss lies between the market and efficient quantities, with its tip at the efficient one.']
+      [tip('efficient', v.Qe, 'market', v.Qm, full), 'Right: the social and private curves meet at the efficient quantity, and the gap between them widens out to the market quantity, where it is the whole ' + full + ' a unit.'],
+      [tip('market', v.Qm, 'efficient', v.Qe, full), 'The curves that bound it cross at the efficient quantity: that is where the tip is, and it is widest (' + full + ') at the market quantity.'],
+      [tip('efficient', v.Qe, 'market', v.Qm, half), 'The tip is right, but at the market quantity the gap between the curves is the whole external ' + (K.cost ? 'cost' : 'benefit') + ', ' + full + ': the one half belongs in the area, not the height.'],
+      [tip('market', v.Qm, 'efficient', v.Qe, half), 'Two slips: the tip is at the efficient quantity, where the curves cross, and the height at the wide end is the whole ' + full + ', not half of it.']
     ], 0);
     var steps = [
       { key: 'shade', kind: 'graph', practice: '4.A', label: 'Shade the deadweight loss.', spec: { kind: 'externality', ext: { type: ctx.ext, gap: n.gap }, do: ['shade'], key: { shade: 'dwl' }, slips: { 'ext-cost': 'That is the whole external cost at the market quantity. The deadweight loss is only the triangle between the market and efficient quantities.', 'ext-benefit': 'That is the whole external benefit at the market quantity. The deadweight loss is only the triangle between the market and efficient quantities.' } },
@@ -151,7 +191,7 @@
         { value: dq * v.ext, why: 'That is the rectangle. A triangle is half of base times height: ½ × ' + dq + ' × ' + money(v.ext) + '.' },
         { value: E('triangle', [v.Qm, v.ext]), why: 'The base is the gap between the market and efficient quantities (' + dq + '), not the whole market quantity.' },
         { value: v.Qm * v.ext, why: 'That is the external ' + (K.cost ? 'cost' : 'benefit') + ' of every unit sold. The deadweight loss covers only the units between the two quantities, and it is a triangle.' }].filter(function(m){ return Math.abs(m.value - v.dwl) > 1e-9; })) },
-      { key: 'point', kind: 'choice', practice: '2.B', level: 'analyze', label: 'Which way does the deadweight loss triangle point?', options: dir.options, why: dir.why, correct: dir.correct }
+      { key: 'point', kind: 'choice', practice: '2.B', level: 'analyze', label: 'Which describes the deadweight loss triangle?', options: dir.options, why: dir.why, correct: dir.correct }
     ];
     // The graph has no tick numbers, so the efficient quantity is stated (the market one is in the story).
     return { type: 'dwl', ctx: ctx.id, topic: ctx.topic, given: n, nums: v, text: story(ctx, n, v).replace(/<\/p>$/, ' The efficient quantity is ' + v.Qe + ' ' + ctx.unit + '.</p>'), steps: steps,
@@ -159,7 +199,7 @@
   }
   function genFix(r, ctx0){
     var ctx = variant(r, ctx0), n = pickNum(r, ctx), v = nums(ctx, ctx.ext, n), K = KINDS[ctx.ext], pol = TYPE_OPTS.map(function(t){ return KINDS[t].policy; });
-    var opts = ['A per-unit tax on producers', 'A per-unit subsidy to producers', 'A per-unit subsidy to consumers', 'A per-unit tax on consumers'];
+    var opts = balanceWords(r, TYPE_OPTS.map(function(t){ return [POLICY_W[t]]; }), TYPE_OPTS.indexOf(ctx.ext));
     var amountM = [{ value: v.Pm, why: 'That is the market price. The corrective tax or subsidy equals the external ' + (K.cost ? 'cost' : 'benefit') + ' per unit.' }, { value: v.dwl, why: 'That is the deadweight loss. The corrective amount is the external ' + (K.cost ? 'cost' : 'benefit') + ' per unit, the vertical gap between the curves.' }, { value: v.ext / 2, why: 'Use the whole vertical gap between the private and social curves.' }]
       .filter(function(m, i, a){ return Math.abs(m.value - v.ext) > 1e-9 && a.findIndex(function(y){ return Math.abs(y.value - m.value) < 1e-9; }) === i; });
     var steps = [

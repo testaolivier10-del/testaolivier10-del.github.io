@@ -130,7 +130,9 @@
       pick: function(x, y){ var m = mapP(), v = Math.round(m.gy(y) * 2) / 2; return v < 3 ? 0 : clamp(v, 3, 26); }, dir: vert,
       keys: function(v, key){ var d = key === 'ArrowUp' || key === 'ArrowRight' ? 0.5 : key === 'ArrowDown' || key === 'ArrowLeft' ? -0.5 : 0; if(!d) return undefined; var n = v + d; if(v === 0 && d > 0) n = 10; if(n < 10) n = 0; return clamp(n, 0, 26); },
       valuetext: function(v){ var r = mono(v); return (v ? 'Minimum wage ' + c2(v) : 'No minimum wage') + ': the mill hires ' + n1(r.L) + ' at ' + c2(r.W); },
-      tag: function(v){ return v ? 'Minimum ' + c2(v) : 'No minimum'; }, tagSide: function(){ return 'left'; }, bounds: bnd,
+      // review fix: on a phone the tag beside the knob covered the hire point (MRP = the minimum); there the line's own
+      // "Minimum" label and the cause line give the value
+      tag: function(v){ return Gm && Gm.phone ? '' : v ? 'Minimum ' + c2(v) : 'No minimum'; }, tagSide: function(){ return 'left'; }, bounds: bnd,
       onStart: function(){ st.drag = true; }, onInput: function(v){ hideCue(true); tourDid('m'); st.mono.w = st.mono.sw = v; paint(); }, onEnd: function(){ st.drag = false; paint(); } });
     // the car wash's mix: workers 0, 2, 4, 6, 8 (machines 5 to 1) along the budget bar in the scene
     var kL = K.drag(layer, { key: 'apmicro-flx-l', label: 'The mix: drag toward more workers or more machines (the budget stays $200 an hour)', min: 0, max: 8, step: 2, value: 2, track: [0, 0, 1, 0],

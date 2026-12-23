@@ -48,8 +48,8 @@ export function recheck(p, c, w, errs) {
       const o = Graph.outcome(sh.spec, Graph.keyOffsets(sh.spec));
       need(o && o.wage === (g.up ? 'up' : 'down'), 'the wage outcome is wrong');
       const fm = step(p, 'firm'), fk = fm.options[fm.correct];
-      need(fk.includes(g.up ? 'fewer' : 'more') && /(rises|goes up)/.test(fk) === g.up && /along/.test(fk), 'the firm key is wrong');
-      need(fm.options.filter(o => o.includes(g.up ? 'fewer' : 'more') && /(rises|goes up)/.test(o) === g.up && /along/.test(o)).length === 1, 'a second option reads as the key');
+      need(/(rises|goes up)/.test(fk) === g.up && /along/.test(fk), 'the firm key is wrong');
+      need(fm.options.filter(o => /(rises|goes up)/.test(o) === g.up && /along/.test(o)).length === 1, 'a second option reads as the key');
     }
     // An untouched graph and the wrong curve are graded wrong.
     const wrong = { shifts: { [key.curve === 'MRP' ? 'SL' : 'DL']: 1 }, eq: null, point: null, labels: {}, line: null, shade: [] };
@@ -59,8 +59,20 @@ export function recheck(p, c, w, errs) {
     need(close(step(p, 'mfc').cell.answer, t[g.k - 1].mfc), 'MFC key');
     need(t[g.k - 1].mfc > t[g.k - 1].w, 'MFC is not above the wage');
     need(step(p, 'hire').cell.answer === h, `hire key, own ${h}`);
-    need(close(step(p, 'wage').cell.answer, t[h - 1].w), 'wage key (from supply)');
     need(comp > h, 'the competitive market does not hire more');
+    if (p.variant === 'minwage') {
+      // with a minimum wage: MFC is the minimum wage for every worker willing to work at it; hire while MRP >= MFC
+      const t1 = monoTable(g.m, g.mw), h1 = hires(mrp, t1.map(r => r.mfc));
+      need(g.mw > t[h - 1].w && g.mw <= g.m.a + g.m.b * comp, 'the minimum wage is not between the monopsony and the competitive wage');
+      need(step(p, 'hiremw').cell.answer === h1 && h1 > h, `minimum wage hire key ${step(p, 'hiremw').cell.answer}, own ${h1}`);
+      need(t1[h1 - 1].w <= g.mw, 'the minimum wage hire is more than will work at the minimum wage');
+      need(close(step(p, 'billmw').cell.answer, g.mw * h1), 'minimum wage bill key');
+      const ef = step(p, 'effect'), ek = ef.options[ef.correct];
+      need(/^(Employment rises|More workers are hired|It hires more workers)/.test(ek) && /(just the minimum wage|flat minimum wage|drops to the minimum wage)/.test(ek), 'the minimum wage effect key');
+      need(!step(p, 'graph') && !step(p, 'wage'), 'a minimum wage problem still has the graph or wage step');
+      return;
+    }
+    need(close(step(p, 'wage').cell.answer, t[h - 1].w), 'wage key (from supply)');
     const gs = step(p, 'graph').spec;
     if (gs.do[0] === 'point') {
       const pt = Graph.named(gs, {}, 'hire'), mf = Graph.named(gs, {}, 'mrp=mfc');
@@ -72,8 +84,13 @@ export function recheck(p, c, w, errs) {
     need(close(step(p, 'labor').cell.answer, a) && close(step(p, 'capital').cell.answer, b), 'MP per dollar keys');
     const want = Math.abs(a - b) < 1e-9 ? 2 : a > b ? 0 : 1;
     need(ch.correct === want, 'the next-dollar key');
-    need(new Set(ch.options).size === 4, 'two options read the same');
-    if (want < 2) { const nm = want ? 'capital' : 'labor', says = o => new RegExp('(into|more) ' + nm + '\\b').test(o); need(ch.options.filter(says).length === 1, 'two options put the next dollar into the key’s input'); }
+    need(new Set(ch.options).size === 5, 'the least-cost step does not deal five different options');
+    // review fix M1: each input named in exactly two options, once with the per-dollar rule; only the key gives the
+    // rule for the right input (or "neither" when the two are equal)
+    const names = n => o => new RegExp('(into|on|more|to) ' + n + '\\b').test(o), rule = o => /per dollar|each dollar/.test(o) && !/^(Neither|Keep this mix)/.test(o);
+    for (const n of ['labor', 'capital']) need(ch.options.filter(names(n)).length === 2 && ch.options.filter(o => names(n)(o) && rule(o)).length === 1, `${n} is not named in exactly two options, one with the rule`);
+    const k = ch.options[ch.correct];
+    need(want === 2 ? /^(Neither|Keep this mix)/.test(k) : names(want ? 'capital' : 'labor')(k) && rule(k), 'the next-dollar key does not give the rule for the right input');
   }
 }
 

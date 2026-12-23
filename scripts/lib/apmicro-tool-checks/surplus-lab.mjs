@@ -34,8 +34,15 @@ function expected(p) {
   }
   if (p.type === 'tax') { const t = v.amount, q = (k.c - k.f - t) / (2 * k.s); E.rev = t * q; E.dwl = tri(k.qe - q, t); E.burden = k.pDq(q) - k.pe; }
   if (p.type === 'subsidy') { const t = v.amount, q = (k.c - k.f + t) / (2 * k.s); E.cost = t * q; E.dwl = tri(q - k.qe, t); }
-  if (p.type === 'trade') { const w = v.at, im = k.qD(w) - k.qS(w); E.imports = im; E.gain = tri(im, k.pe - w); }
-  if (p.type === 'tariff') {
+  if (p.type === 'trade' && p.variant !== 'exports') { const w = v.at, im = k.qD(w) - k.qS(w); E.imports = im; E.gain = tri(im, k.pe - w); }
+  if (p.type === 'trade' && p.variant === 'exports') { const w = v.at, ex = k.qS(w) - k.qD(w); if (!(w > k.pe && ex > 0)) E._bad = 'an export problem whose world price is not above the domestic price'; E.exports = ex; E.gain = tri(ex, w - k.pe); }
+  if (p.type === 'tariff' && p.variant === 'quota') {
+    // the quota: the price at home is where quantity demanded minus home supply equals the quota (closed form)
+    const w = v.at, Q = p.answer.quota, pq = (k.c + k.f - k.s * Q) / 2;
+    E.price = pq; E.rent = (pq - w) * Q; E.dwl = tri(k.qS(pq) - k.qS(w), pq - w) + tri(k.qD(w) - k.qD(pq), pq - w);
+    if (!(pq > w && pq < k.pe)) E._bad = 'the quota price is not between the world price and the no-trade price';
+    E._quota = { pq, Q };
+  } else if (p.type === 'tariff') {
     const w = v.at, t = v.amount, pt = w + t;
     E.imports = k.qD(pt) - k.qS(pt); E.rev = t * E.imports; E.dwl = tri(k.qS(pt) - k.qS(w), t) + tri(k.qD(w) - k.qD(pt), t);
   }
@@ -65,16 +72,31 @@ export function recheck(p, ctx, w) {
     if (!s) { errs.push(`${w}: no step ${k}`); continue; }
     if (!close(s.cell.answer, x, 1e-6, 1e-6)) errs.push(`${w}: step ${k} keyed ${s.cell.answer}, by hand ${x}`);
   }
+  if (E._bad) errs.push(`${w}: ${E._bad}`);
   const pick = k => { const s = step(k); return s ? s.options[s.correct] : ''; };
+  // the quota: the table shows the row where the gap is the quota, and the rectangle goes to the license holders
+  if (E._quota) {
+    const rowRe = new RegExp('<th scope="row">\\$' + String(E._quota.pq).replace('.', '\\.') + '[^<]*</th><td>([\\d,.]+)</td><td>([\\d,.]+)</td>');
+    const mt = (p.table || '').match(rowRe), num = x => +x.replace(/,/g, '');
+    if (!mt || !close(num(mt[1]) - num(mt[2]), E._quota.Q, 1e-6, 1e-6)) errs.push(`${w}: the quota table has no row at the quota price with a gap equal to the quota`);
+    if (!/license/.test(pick('rent-who'))) errs.push(`${w}: the quota rent is not keyed to the license holders`);
+  }
+  if (p.type === 'trade' && p.variant === 'exports' && !/^(Domestic producers gain more|Consumers lose surplus and producers gain more)/.test(pick('who'))) errs.push(`${w}: exports: the surplus key is not "producers gain more than consumers lose"`);
   // the kind key reads the quantities (never a curve said to move); only one option does, for the right side
-  const reads = (o, kind) => kind === 'shortage' ? /^A shortage, (as quantity demanded is greater than quantity supplied|since buyers want more units than sellers offer)$/.test(o) : /^A surplus, (as quantity supplied is greater than quantity demanded|since sellers offer more units than buyers want)$/.test(o);
+  const reads = (o, kind) => kind === 'shortage' ? /^A shortage, (as quantity demanded is greater than quantity supplied|since buyers want more units than sellers offer|as buyers want more than sellers offer)$/.test(o) : /^A surplus, (as quantity supplied is greater than quantity demanded|as sellers offer more than buyers want|since sellers offer more units than buyers want)$/.test(o);
   if (E._kind && !reads(pick('kind'), E._kind)) errs.push(`${w}: kind keyed "${pick('kind')}", expected a ${E._kind}`);
-  if (E._kind && step('kind').options.filter(o => o.startsWith(E._kind === 'shortage' ? 'A shortage' : 'A surplus') && !/shifted|has risen/.test(o)).length !== 1) errs.push(`${w}: a second option reads as the kind key`);
-  // who bears more: the key names the side; no other option names that side (a right side for a wrong reason)
+  if (E._kind && step('kind').options.filter(o => o.startsWith(E._kind === 'shortage' ? 'A shortage' : 'A surplus') && !/shift|increase/.test(o)).length !== 1) errs.push(`${w}: a second option reads as the kind key`);
+  // who bears more: the key names the side with the elasticity reason; the side is named in exactly two options
+  // (review fix M2: once with the elasticity reason, once with a reason that does not decide the burden), and only
+  // the key gives the elasticity reason for that side
   if (E._who) {
     const kw = pick('who'), side = E._who === 'evenly' ? /^(They split it evenly|Buyers and sellers bear the same share)/ : new RegExp('^' + E._who + ',');
-    if (!side.test(kw)) errs.push(`${w}: incidence keyed "${kw}", expected ${E._who}`);
-    if (E._who !== 'evenly' && step('who').options.filter(o => side.test(o)).length !== 1) errs.push(`${w}: two options name ${E._who}`);
+    const elastic = /elastic|responds less/;
+    if (!side.test(kw) || !elastic.test(kw)) errs.push(`${w}: incidence keyed "${kw}", expected ${E._who} for its elasticity`);
+    const opts = step('who').options;
+    if (opts.length !== 5) errs.push(`${w}: the incidence step deals ${opts.length} options, not 5`);
+    for (const sd of ['Buyers,', 'Sellers,']) if (opts.filter(o => o.startsWith(sd)).length !== 2) errs.push(`${w}: ${sd} is not named in exactly two options`);
+    if (opts.filter(o => side.test(o) && elastic.test(o)).length !== 1) errs.push(`${w}: a second option gives the key's side and reason`);
   }
   for (const s of p.steps.filter(x => x.kind === 'graph')) {
     const sp = s.spec;

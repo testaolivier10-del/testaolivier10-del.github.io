@@ -31,7 +31,7 @@ Straight lines in dollars and units, one model per tab, drawn with `ApMicroTools
 - **Public goods.** Three neighbors and a street at night: drag the number of lights (0 to 5) along the road; the graph
   stacks each light's three benefits (Ana's, Ben's, Cy's) into its MSB against MC (a quiet knob on the MC line); Each
   alone draws the three benefit steps separately and says how many each would buy.
-- Cause line, Pollution: "Tax $1.50 < $3.00 → quantity 43 > 35 → DWL $14"; at the fix "Tax $3.00 = harm → quantity
+- Cause line, Pollution: "Tax $1.50 < $3.00 → quantity 43 > 35 → DWL $6"; at the fix "Tax $3.00 = harm → quantity
   35 = efficient → no deadweight loss".
 
 ### What is on screen (counted at 1440 and 390)
@@ -98,3 +98,24 @@ sets are kinds whose answers are ideas (the kind, which point, which way) or the
 - On a phone the deadweight loss label can sit away from its triangle (with a leader).
 - p95 frame times are right at the 50 ms bar on this shared machine.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/micro2-review-2026-12-23.md` (should fixes here). Decisions are rows in
+`docs/tools-v2-owner-log.md`.
+- **Vaccines count.** The scene no longer counts the ringed ("58 with a shot; ringed: helped by neighbors' shots");
+  the ring stays as a picture of the external benefit (a person ringed when two of four grid neighbors have a shot).
+- **Labels.** The two points' labels and the price marks are placed before the curve labels, and the quantity guides
+  are kept clear, so "D + subsidy" is no longer crossed by Q_SUB; on a phone the benefit (or harm) knob has no tag
+  (the cause line gives it), which cleared the market point; on Public goods the bar labels keep clear of the MC line
+  (the "$38" bar label sat on MC at $40).
+- **Option patterns** (the depth test, `scripts/lib/apmicro-tool-checks/_patterns.mjs`, 40%): the kind and policy
+  steps come in three wordings each (the key's length rank was fixed per context, 50%); the comparison names buyers
+  and sellers in every option (the key alone did: 44%); the deadweight-loss step is now "Which describes the
+  deadweight loss triangle?", a two-by-two of where the tip is by its height at the wide end (the whole external
+  amount or half), every option naming both quantities (the "back to zero" options named one, so "the two naming
+  both" held the key).
+- **Docs.** The cause line example reads DWL $6 (½ × 7.5 × $1.50).
+
+Pools now (1,500 seeds; floors unchanged): quantity 1,498 to 1,499 problems, 90 to 108 answer sets; deadweight loss
+1,482 problems, 1,063 to 1,179; fix 1,482 to 1,486 and 90; public goods 1,500 and 592. Checks: see the Surplus lab
+brief's "Review fixes"; sweeps 48 states, 810 checks, 0 failures at 390 and 1440, light and dark.
