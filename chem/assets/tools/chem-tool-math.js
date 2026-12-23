@@ -2218,3 +2218,329 @@
   }
   M.eqk = { dn: dn, Kp: Kp, Kc: Kc, Q: Qc, Ea: Ea, kf: kf, rates: rates, step: step, equilibrium: equilibrium, mb: mb, mbAbove: mbAbove, erfc: erfc, apply: apply, STRESS: STRESS, generate: generate, histogram: histogram, above: above, dnGas: dnGas, RATE_OPTS: RATE_OPTS, beakerCounts: beakerCounts, drawTarget: drawTarget, shiftWord: shiftWord };
 })();
+
+/* ===================================================================
+   Buffer calculations (tools v2, docs/tools-v2-chem-buffer-drills-brief.md; the page chem/tools/buffer-calculations.html,
+   data chem/data/tools/buffer-calculations.json). Pure, like the blocks above: the validator
+   (scripts/lib/apchem-tool-checks/buffer-calculations.mjs) and the depth test run exactly this code.
+   ApChemMath.bufcalc:
+     pair(ctx)            the conjugate pair of a context: { isB, Ka, pKa, pK2 (pKa as written, two decimals), HA, A,
+                          name, kText (the K the problem gives), pKb }
+     method(o)            the pH the exam's method gives for o = { Ka, nHA, nA, exOH, exH, V (L) } (moles after the
+                          reaction): Henderson-Hasselbalch with pKa as written while both forms are there in a ratio from
+                          1 : 10 to 10 : 1 (outside it, the exact pH, as ApChemMath.bufferMeter), a weak acid or
+                          weak base alone, or the strong acid or base left over; with the exact pH (charge balance) for
+                          comparison. { pH, how, exact, ratio }
+     react(o)             moles after strong acid or base reacts: o = { nHA, nA, add (mol; + base, − acid) } ->
+                          { nHA, nA, exOH, exH, used }
+     generate(r, ctx, type, pool)   five kinds: hh (pH from the amounts, or the ratio for a pH, or Ka from a measured
+                          pH), add (strong acid or base added: moles first), capacity (held or exceeded), half (the
+                          half-equivalence point of a titration curve), choose (pick a buffer by pKa and mix it).
+   Numeric cells accept the key within two units in its last written digit, widened by the gap to the same answer
+   worked from pKa as written (two decimals), so a student who rounds honestly is never marked wrong. */
+(function(){
+  'use strict';
+  var M = window.ApChemMath, Kw = M.C.Kw;
+  function minus(s){ return String(s).replace(/^-/, '−'); }
+  function F(x, d){ return minus(M.fixed(x, d)); }
+  function fmt(x, n){ return M.fmt(x, n); }
+  function sg(x, n){ return M.sig(x, n || 3); }
+  function between(r, a, b, n){ return sg(a + r() * (b - a), n || 3); }
+  // two units in the third significant figure of x (the sig fig rule's tolerance for a three-figure answer)
+  function two(x, n){ if(!x) return 1e-12; var e = Math.floor(Math.log10(Math.abs(x)) + 1e-12); return 2 * Math.pow(10, e - ((n || 3) - 1)); }
+  function numCell(ans, alt, ms, n){ var t = two(ans, n); return M.cell(ans, 0, ms || [], Math.max(t, alt == null ? 0 : Math.abs(alt - ans) + t / 2)); }
+  function phCell(ans, alt, ms){ return M.cell(ans, 0, ms || [], Math.max(0.02, alt == null ? 0 : Math.abs(alt - ans) + 0.01)); }
+  function relCell(ans, alt, ms, rel){ return M.cell(ans, Math.max(rel, alt == null ? 0 : Math.abs(alt - ans) / Math.abs(ans) + 0.005), ms || []); }
+
+  var PAIRS = {};
+  function pair(ctx){
+    if(PAIRS[ctx.id]) return PAIRS[ctx.id];
+    var isB = !!ctx.base, a = ctx.acid || {}, b = ctx.base || {};
+    var Ka = isB ? Kw / b.Kb : a.Ka, pKa = -Math.log10(Ka);
+    var p = { id: ctx.id, isB: isB, Ka: Ka, pKa: pKa, pK2: M.round(pKa, 2), HA: isB ? b.BH : a.HA, A: isB ? b.B : a.A, name: isB ? b.name : a.name,
+      pKb: isB ? -Math.log10(b.Kb) : null, K: isB ? b.Kb : a.Ka, Kname: isB ? 'K<sub>b</sub>' : 'K<sub>a</sub>', Kof: isB ? b.B : a.HA,
+      saltA: (isB ? null : a.salt) || null, saltHA: (isB ? b.salt : null) || null };
+    p.kText = p.Kname + ' of ' + p.Kof + ' = ' + fmt(p.K, 2);
+    p.pkaHint = isB ? 'pK<sub>a</sub> of ' + p.HA + ' = 14.00 − pK<sub>b</sub> of ' + p.A + '.' : 'pK<sub>a</sub> = −log K<sub>a</sub>.';
+    PAIRS[ctx.id] = p;
+    return p;
+  }
+  function react(o){
+    var r = { nHA: o.nHA, nA: o.nA, exOH: 0, exH: 0, used: 0 }, n = o.add || 0, eps = 1e-12 * (o.nHA + o.nA + Math.abs(n) + 1);
+    if(n >= 0){ r.used = Math.min(n, o.nHA); r.nHA -= r.used; r.nA += r.used; r.exOH = n - r.used; }
+    else { r.used = Math.min(-n, o.nA); r.nA -= r.used; r.nHA += r.used; r.exH = -n - r.used; }
+    ['nHA', 'nA', 'exOH', 'exH'].forEach(function(k){ if(Math.abs(r[k]) < eps) r[k] = 0; });
+    return r;
+  }
+  function method(o){
+    var s = M.bufferState({ Ka: o.Ka, nHA: o.nHA, nA: o.nA, V: o.V, b: (o.exOH || 0) - (o.exH || 0) });
+    var out = { exact: s.pH, ratio: o.nHA > 0 ? o.nA / o.nHA : Infinity };
+    if(o.exOH > 0){ out.how = 'excess-base'; out.pH = 14 + Math.log10(o.exOH / o.V); }
+    else if(o.exH > 0){ out.how = 'excess-acid'; out.pH = -Math.log10(o.exH / o.V); }
+    else if(o.nHA > 0 && o.nA > 0){ var q = o.nA / o.nHA; out.how = q >= 0.1 - 1e-12 && q <= 10 + 1e-12 ? 'hh' : 'hh-edge'; out.pH = out.how === 'hh' ? M.round(-Math.log10(o.Ka), 2) + Math.log10(q) : s.pH; }
+    else if(o.nA > 0){ out.how = 'weak-base'; out.pH = 14 - M.weakAcid(o.nA / o.V, Kw / o.Ka).pH; }
+    else if(o.nHA > 0){ out.how = 'weak-acid'; out.pH = M.weakAcid(o.nHA / o.V, o.Ka).pH; }
+    else { out.how = 'water'; out.pH = 7; }
+    return out;
+  }
+  // Henderson-Hasselbalch is the exam's method and within 0.02 of the exact pH here (charge balance with water)
+  function hhOk(Ka, nA, nHA, V){
+    var q = nA / nHA; if(!(q >= 0.1 && q <= 10)) return false;
+    var s = M.bufferState({ Ka: Ka, nHA: nHA, nA: nA, V: V, b: 0 });
+    return Math.abs(s.pH - (-Math.log10(Ka) + Math.log10(q))) <= 0.02;
+  }
+  function lead(p){ return '<p>' + p.name + ' buffer: ' + p.kText + ' at 25 °C.</p>'; }
+  function pkaStep(p){
+    var ms = p.isB ? [{ value: p.pKb, why: 'That is pK<sub>b</sub> of ' + p.A + '. Henderson-Hasselbalch needs pK<sub>a</sub> of the conjugate acid ' + p.HA + ': 14.00 − pK<sub>b</sub>.' }, { value: -Math.log(p.Ka), why: 'pK<sub>a</sub> uses the base-10 log, not ln.' }]
+      : [{ value: -Math.log(p.Ka), why: 'pK<sub>a</sub> uses the base-10 log, not ln.' }, { value: Math.log10(p.Ka), why: 'The sign: pK<sub>a</sub> = −log K<sub>a</sub>, a positive number here.' }];
+    return { key: 'pKa', kind: 'num', label: 'pK<sub>a</sub> of ' + p.HA, hint: p.pkaHint, d: 2, practice: '5.F', cell: phCell(p.pKa, p.pK2, ms) };
+  }
+  function phMistakes(p, q){
+    var ms = [{ value: p.pKa + Math.log(q), why: 'Henderson-Hasselbalch uses log (base 10), not ln.' },
+      { value: p.pKa - Math.log10(q), why: 'The ratio is upside down: base over acid, [' + p.A + '] / [' + p.HA + '].' }];
+    if(p.isB) ms.push({ value: p.pKb + Math.log10(q), why: 'You used pK<sub>b</sub>. For a weak-base buffer use pK<sub>a</sub> of ' + p.HA + ' = 14.00 − pK<sub>b</sub>.' });
+    return ms;
+  }
+  function out(ctx, type, variant, topic, text, steps, sol, v){ return { kind: 'bufcalc', type: type, variant: variant, ctx: ctx.id, topic: topic, text: text, steps: steps, solution: sol, values: v }; }
+  var TOPIC = { hh: 'henderson-hasselbalch', add: 'buffer-properties', capacity: 'buffer-limits', half: 'acid-base-titrations', choose: 'henderson-hasselbalch' };
+  var VOLS = [50.0, 100.0, 150.0, 200.0, 250.0, 500.0];
+  var ACIDS = [['HCl', 'H₃O⁺'], ['HNO₃', 'H₃O⁺']], BASES = [['NaOH', 'OH⁻'], ['KOH', 'OH⁻']];
+
+  /* ---- hh: pH from the amounts (concentrations, moles, a mixture), the ratio for a target pH, Ka from a measured pH */
+  function hhTry(r, ctx, p){
+    var v = r.pick(['conc', 'conc', 'mol', 'mix', 'mix', 'target', 'ka']), steps = [], sol = [], text;
+    if(v === 'conc'){
+      var cH = between(r, 0.0500, 0.500), cA = between(r, 0.0500, 0.500), q = cA / cH;
+      if(Math.abs(Math.log10(q)) < 0.08 || !hhOk(p.Ka, cA, cH, 1)) return null;
+      var pH = p.pKa + Math.log10(q);
+      text = lead(p) + '<p>A buffer is ' + fmt(cH, 3) + ' M ' + p.HA + ' and ' + fmt(cA, 3) + ' M ' + p.A + '. Find its pH.</p>';
+      steps.push(pkaStep(p), { key: 'pH', kind: 'num', label: 'pH of the buffer', hint: 'pH = pK<sub>a</sub> + log([' + p.A + '] / [' + p.HA + ']).', d: 2, practice: '5.F', cell: phCell(pH, p.pK2 + Math.log10(q), phMistakes(p, q)) });
+      sol.push('pK<sub>a</sub> = ' + (p.isB ? '14.00 − ' + F(p.pKb, 2) : '−log(' + fmt(p.Ka, 2) + ')') + ' = ' + F(p.pKa, 2) + '.');
+      sol.push('pH = ' + F(p.pKa, 2) + ' + log(' + fmt(cA, 3) + ' / ' + fmt(cH, 3) + ') = ' + F(p.pKa, 2) + ' + (' + F(Math.log10(q), 3) + ') = ' + F(pH, 2) + '.');
+      return out(ctx, 'hh', v, TOPIC.hh, text, steps, sol, { pH: pH, cA: cA, cH: cH, ratio: q, final: pH });
+    }
+    if(v === 'mol'){
+      var VmL = r.pick(VOLS), nH = between(r, 0.0100, 0.200), nA = between(r, 0.0100, 0.200), q2 = nA / nH;
+      if(Math.abs(Math.log10(q2)) < 0.08 || !hhOk(p.Ka, nA, nH, VmL / 1000)) return null;
+      var pH2 = p.pKa + Math.log10(q2);
+      text = lead(p) + '<p>' + F(VmL, 1) + ' mL of a buffer holds ' + fmt(nH, 3) + ' mol ' + p.HA + ' and ' + fmt(nA, 3) + ' mol ' + p.A + '. Find its pH.</p>';
+      steps.push(pkaStep(p));
+      steps.push({ key: 'ratio', kind: 'num', label: 'The ratio [' + p.A + '] / [' + p.HA + ']', hint: 'Both are in the same volume, so the ratio of moles is the ratio of concentrations.', practice: '5.F',
+        cell: numCell(q2, null, [{ value: 1 / q2, why: 'Upside down: the base form goes on top, ' + p.A + ' over ' + p.HA + '.' }]) });
+      steps.push({ key: 'pH', kind: 'num', label: 'pH of the buffer', hint: 'pH = pK<sub>a</sub> + log(ratio).', d: 2, practice: '5.F', cell: phCell(pH2, p.pK2 + Math.log10(q2), phMistakes(p, q2)) });
+      sol.push('pK<sub>a</sub> = ' + F(p.pKa, 2) + '.');
+      sol.push('Ratio = ' + fmt(nA, 3) + ' mol / ' + fmt(nH, 3) + ' mol = ' + fmt(q2, 3) + ' (the volume cancels).');
+      sol.push('pH = ' + F(p.pKa, 2) + ' + log(' + fmt(q2, 3) + ') = ' + F(pH2, 2) + '.');
+      return out(ctx, 'hh', v, TOPIC.hh, text, steps, sol, { pH: pH2, nA: nA, nH: nH, ratio: q2, final: pH2 });
+    }
+    if(v === 'mix'){
+      var V1 = r.pick([25.0, 50.0, 75.0, 100.0, 150.0]), V2 = r.pick([25.0, 50.0, 75.0, 100.0, 150.0]), c1 = between(r, 0.100, 0.500), c2 = between(r, 0.100, 0.500);
+      if(V1 === V2) return null;
+      var n1 = c1 * V1 / 1000, n2 = c2 * V2 / 1000, q3 = n2 / n1, Vt = (V1 + V2) / 1000;
+      if(Math.abs(Math.log10(q3)) < 0.08 || !hhOk(p.Ka, n2, n1, Vt) || Math.abs(Math.log10(c2 / c1) - Math.log10(q3)) < 0.05) return null;
+      var pH3 = p.pKa + Math.log10(q3), sHA = p.saltHA ? p.saltHA + ' (' + p.HA + ')' : p.HA, sA = p.saltA ? p.saltA + ' (' + p.A + ')' : p.A;
+      text = lead(p) + '<p>You mix ' + F(V1, 1) + ' mL of ' + fmt(c1, 3) + ' M ' + sHA + ' with ' + F(V2, 1) + ' mL of ' + fmt(c2, 3) + ' M ' + sA + '. Find the pH of the buffer.</p>';
+      steps.push({ key: 'nHA', kind: 'num', label: 'Moles of ' + p.HA, unit: 'mol', hint: 'Moles = M × L.', practice: '5.F', cell: numCell(n1, null, [{ value: c1, why: 'That is the concentration. Moles = M × L: ' + fmt(c1, 3) + ' M × ' + fmt(V1 / 1000, 3) + ' L.' }, { value: c1 * V1, why: 'Change mL to L first: ' + fmt(V1, 3) + ' mL = ' + fmt(V1 / 1000, 3) + ' L.' }]) });
+      steps.push({ key: 'nA', kind: 'num', label: 'Moles of ' + p.A, unit: 'mol', hint: 'Moles = M × L.', practice: '5.F', cell: numCell(n2, null, [{ value: c2, why: 'That is the concentration. Moles = M × L.' }, { value: c2 * V2, why: 'Change mL to L first.' }]) });
+      var ms3 = phMistakes(p, q3); ms3.push({ value: p.pKa + Math.log10(c2 / c1), why: 'Those are the concentrations before mixing. The two volumes differ, so use moles (or the new concentrations).' });
+      steps.push({ key: 'pH', kind: 'num', label: 'pH of the buffer', hint: 'pH = pK<sub>a</sub> + log(mol ' + p.A + ' / mol ' + p.HA + '). pK<sub>a</sub> first: ' + p.pkaHint, d: 2, practice: '5.F', cell: phCell(pH3, p.pK2 + Math.log10(q3), ms3) });
+      sol.push(p.HA + ': ' + fmt(c1, 3) + ' M × ' + fmt(V1 / 1000, 3) + ' L = ' + fmt(n1, 3) + ' mol. ' + p.A + ': ' + fmt(c2, 3) + ' M × ' + fmt(V2 / 1000, 3) + ' L = ' + fmt(n2, 3) + ' mol.');
+      sol.push('pK<sub>a</sub> = ' + F(p.pKa, 2) + '; pH = ' + F(p.pKa, 2) + ' + log(' + fmt(n2, 3) + ' / ' + fmt(n1, 3) + ') = ' + F(pH3, 2) + '. Both share the mixed volume, so it cancels.');
+      return out(ctx, 'hh', v, TOPIC.hh, text, steps, sol, { pH: pH3, nA: n2, nH: n1, ratio: q3, final: pH3 });
+    }
+    if(v === 'target'){
+      var off = (r() < 0.5 ? -1 : 1) * (0.12 + 0.82 * r()), target = M.round(p.pKa + off, 2), rat = Math.pow(10, target - p.pKa);
+      if(Math.abs(target - p.pKa) < 0.1) return null;
+      text = lead(p) + '<p>You need a buffer at pH ' + F(target, 2) + ' made from ' + p.HA + ' and ' + p.A + '. What ratio [' + p.A + '] / [' + p.HA + '] do you need?</p>';
+      steps.push(pkaStep(p));
+      steps.push({ key: 'ratio', kind: 'num', label: 'Ratio [' + p.A + '] / [' + p.HA + ']', hint: 'log(ratio) = pH − pK<sub>a</sub>; then ratio = 10<sup>(pH − pK<sub>a</sub>)</sup>.', practice: '5.F',
+        cell: relCell(rat, Math.pow(10, target - p.pK2), [{ value: 1 / rat, why: 'Upside down: that is [' + p.HA + '] / [' + p.A + ']. A pH ' + (target > p.pKa ? 'above' : 'below') + ' pK<sub>a</sub> needs ' + (target > p.pKa ? 'more base than acid' : 'more acid than base') + '.' },
+          { value: Math.exp(target - p.pKa), why: 'Undo a base-10 log with 10<sup>x</sup>, not e<sup>x</sup>.' }, { value: target - p.pKa, why: 'That is log(ratio). Raise 10 to that power.' }], 0.03) });
+      sol.push('pK<sub>a</sub> = ' + F(p.pKa, 2) + '.');
+      sol.push('log(ratio) = ' + F(target, 2) + ' − ' + F(p.pKa, 2) + ' = ' + F(target - p.pKa, 2) + ', so the ratio = 10<sup>' + F(target - p.pKa, 2) + '</sup> = ' + fmt(rat, 2) + ' (' + (rat > 1 ? 'more ' + p.A + ' than ' + p.HA : 'more ' + p.HA + ' than ' + p.A) + ').');
+      return out(ctx, 'hh', v, TOPIC.hh, text, steps, sol, { target: target, ratio: rat, final: rat });
+    }
+    // ka: a measured pH gives pKa, then K
+    var cH4 = between(r, 0.0500, 0.400), cA4 = between(r, 0.0500, 0.400), q4 = cA4 / cH4;
+    if(Math.abs(Math.log10(q4)) < 0.08 || !hhOk(p.Ka, cA4, cH4, 1)) return null;
+    var meas = M.round(p.pKa + Math.log10(q4), 2), pk4 = meas - Math.log10(q4), K4 = p.isB ? Math.pow(10, -(14 - pk4)) : Math.pow(10, -pk4);
+    text = '<p>A buffer is ' + fmt(cH4, 3) + ' M ' + p.HA + ' and ' + fmt(cA4, 3) + ' M ' + p.A + ' at 25 °C. Its pH is measured: ' + F(meas, 2) + '. Find ' + (p.isB ? 'K<sub>b</sub> of ' + p.A : 'K<sub>a</sub> of ' + p.HA) + '.</p>';
+    steps.push({ key: 'pKa', kind: 'num', label: 'pK<sub>a</sub> of ' + p.HA, hint: 'Rearrange: pK<sub>a</sub> = pH − log([' + p.A + '] / [' + p.HA + ']).', d: 2, practice: '5.F',
+      cell: phCell(pk4, null, [{ value: meas + Math.log10(q4), why: 'Subtract the log term: pK<sub>a</sub> = pH − log(ratio).' }, { value: meas - Math.log(q4), why: 'Use log (base 10), not ln.' }]) });
+    steps.push({ key: 'K', kind: 'num', label: p.isB ? 'K<sub>b</sub> of ' + p.A : 'K<sub>a</sub> of ' + p.HA, hint: p.isB ? 'pK<sub>b</sub> = 14.00 − pK<sub>a</sub>; K<sub>b</sub> = 10<sup>−pK<sub>b</sub></sup>.' : 'K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>.', practice: '5.F',
+      cell: relCell(K4, p.isB ? Math.pow(10, -(14 - M.round(pk4, 2))) : Math.pow(10, -M.round(pk4, 2)), p.isB ? [{ value: Math.pow(10, -pk4), why: 'That is K<sub>a</sub> of ' + p.HA + '. K<sub>b</sub> of ' + p.A + ' = K<sub>w</sub> / K<sub>a</sub>.' }] : [{ value: Math.pow(10, pk4), why: 'K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>: the exponent is negative.' }], 0.03) });
+    sol.push('pK<sub>a</sub> = ' + F(meas, 2) + ' − log(' + fmt(cA4, 3) + ' / ' + fmt(cH4, 3) + ') = ' + F(meas, 2) + ' − (' + F(Math.log10(q4), 3) + ') = ' + F(pk4, 2) + '.');
+    sol.push(p.isB ? 'pK<sub>b</sub> = 14.00 − ' + F(pk4, 2) + ' = ' + F(14 - pk4, 2) + ', so K<sub>b</sub> = 10<sup>−' + F(14 - pk4, 2) + '</sup> = ' + fmt(K4, 2) + '.' : 'K<sub>a</sub> = 10<sup>−' + F(pk4, 2) + '</sup> = ' + fmt(K4, 2) + '.');
+    return out(ctx, 'hh', v, TOPIC.hh, text, steps, sol, { meas: meas, K: K4, cA: cA4, cH: cH4, final: K4 });
+  }
+
+  /* ---- the buffer and the strong acid or base added (shared by add and capacity) */
+  function bufferGiven(r, p, lo, hi){
+    var VmL = r.pick(VOLS), asConc = r() < 0.5, c1, c2, nH, nA;
+    if(asConc){ c1 = between(r, lo, hi); c2 = between(r, lo, hi); nH = c1 * VmL / 1000; nA = c2 * VmL / 1000; }
+    else { nH = between(r, lo * VmL / 1000, hi * VmL / 1000); nA = between(r, lo * VmL / 1000, hi * VmL / 1000); c1 = nH / (VmL / 1000); c2 = nA / (VmL / 1000); }
+    var desc = asConc ? F(VmL, 1) + ' mL of a buffer that is ' + fmt(c1, 3) + ' M ' + p.HA + ' and ' + fmt(c2, 3) + ' M ' + p.A
+      : F(VmL, 1) + ' mL of a buffer holding ' + fmt(nH, 3) + ' mol ' + p.HA + ' and ' + fmt(nA, 3) + ' mol ' + p.A;
+    return { VmL: VmL, asConc: asConc, cH: c1, cA: c2, nH: nH, nA: nA, desc: desc };
+  }
+  function tableFig(p, B, who, ion, added, after, ex){ return { kind: 'table', HA: p.HA, A: p.A, ion: ion, who: who, base: ion === 'OH⁻', before: [B.nH, added, B.nA], after: after, excess: ex || 0 }; }
+
+  /* ---- add: moles first, then the new ratio */
+  function addTry(r, ctx, p){
+    var B = bufferGiven(r, p, 0.100, 0.500), acid = r() < 0.5, s = r.pick(acid ? ACIDS : BASES), who = s[0], ion = s[1];
+    var cap = acid ? B.nA : B.nH, asSol = r() < 0.5, n, Vadd = 0, Cadd = 0;
+    if(asSol){ Cadd = r.pick([0.500, 1.00, 2.00]); Vadd = between(r, 0.15 * cap / Cadd * 1000, 0.7 * cap / Cadd * 1000); n = Cadd * Vadd / 1000; }
+    else n = between(r, 0.15 * cap, 0.7 * cap, 2);
+    var R = react({ nHA: B.nH, nA: B.nA, add: acid ? -n : n }), Vt = (B.VmL + Vadd) / 1000;
+    if(!(R.nHA > 0 && R.nA > 0) || !hhOk(p.Ka, B.nA, B.nH, B.VmL / 1000) || !hhOk(p.Ka, R.nA, R.nHA, Vt)) return null;
+    var q0 = B.nA / B.nH, q1 = R.nA / R.nHA, pH0 = p.pKa + Math.log10(q0), pH1 = p.pKa + Math.log10(q1);
+    if(Math.abs(pH1 - pH0) < 0.05) return null;
+    var wA = acid ? B.nA + n : B.nA - n, wH = acid ? B.nH - n : B.nH + n;
+    if(!(wA > 0 && wH > 0)) return null;
+    var steps = [], sol = [];
+    var text = lead(p) + '<p>' + B.desc + '. You add ' + (asSol ? fmt(Vadd, 3) + ' mL of ' + fmt(Cadd, 3) + ' M ' + who : fmt(n, 2) + ' mol of ' + who + ' (no volume change)') + '. Find the new pH.</p>';
+    if(asSol) steps.push({ key: 'nAdd', kind: 'num', label: 'Moles of ' + ion + ' added', unit: 'mol', hint: 'Moles = M × L.', practice: '5.F',
+      cell: numCell(n, null, [{ value: Cadd * Vadd, why: 'Change mL to L first: ' + fmt(Vadd, 3) + ' mL = ' + fmt(Vadd / 1000, 3) + ' L.' }, { value: Cadd, why: 'That is the concentration. Moles = M × L.' }]) });
+    var nAh = 'Start: ' + (B.asConc ? fmt(B.cA, 3) + ' M × ' + fmt(B.VmL / 1000, 3) + ' L = ' : '') + fmt(B.nA, 3) + ' mol ' + p.A + '. ' + (acid ? ion + ' reacts with the base form: ' + p.A + ' + H₃O⁺ → ' + p.HA + (p.isB ? '' : ' + H₂O') + '.' : 'OH⁻ reacts with the acid form: ' + p.HA + ' + OH⁻ → ' + p.A + ' + H₂O.');
+    steps.push({ key: 'nA', kind: 'num', label: 'Moles of ' + p.A + ' after the reaction (the After row)', unit: 'mol', hint: nAh, practice: '5.F',
+      cell: numCell(R.nA, null, [{ value: wA, why: acid ? 'Added acid uses up the base form, so ' + p.A + ' goes down.' : 'Added base turns ' + p.HA + ' into ' + p.A + ', so ' + p.A + ' goes up.' },
+        { value: B.nA, why: 'Do the stoichiometry first: the strong ' + (acid ? 'acid' : 'base') + ' reacts completely with the buffer.' }, { value: B.cA, why: 'That is a concentration. Moles = M × L.' }]) });
+    steps.push({ key: 'nHA', kind: 'num', label: 'Moles of ' + p.HA + ' after the reaction', unit: 'mol', hint: 'Start: ' + fmt(B.nH, 3) + ' mol ' + p.HA + '. It changes by the same amount the other way.', practice: '5.F',
+      cell: numCell(R.nHA, null, [{ value: wH, why: acid ? 'The reaction makes ' + p.HA + ', so it goes up.' : 'OH⁻ uses up ' + p.HA + ', so it goes down.' }, { value: B.nH, why: 'Do the stoichiometry first: the strong ' + (acid ? 'acid' : 'base') + ' reacts completely.' }]) });
+    var ms = phMistakes(p, q1); ms.push({ value: p.pKa + Math.log10(wA / wH), why: 'The changes went the wrong way: added ' + (acid ? 'acid lowers' : 'base raises') + ' the pH.' }, { value: pH0, why: 'That is the pH before the addition.' });
+    steps.push({ key: 'pH', kind: 'num', label: 'The new pH', hint: 'Henderson-Hasselbalch with the moles in the After row: the volume cancels in the ratio.', d: 2, practice: '5.F', cell: phCell(pH1, p.pK2 + Math.log10(q1), ms) });
+    if(asSol) sol.push(ion + ' added: ' + fmt(Cadd, 3) + ' M × ' + fmt(Vadd / 1000, 3) + ' L = ' + fmt(n, 3) + ' mol.');
+    sol.push((acid ? p.A + ' + H₃O⁺ → ' + p.HA : p.HA + ' + OH⁻ → ' + p.A + ' + H₂O') + ': all ' + fmt(n, 3) + ' mol reacts (Change row).');
+    sol.push('After: ' + p.A + ' ' + fmt(B.nA, 3) + ' ' + (acid ? '−' : '+') + ' ' + fmt(n, 3) + ' = ' + fmt(R.nA, 3) + ' mol; ' + p.HA + ' ' + fmt(B.nH, 3) + ' ' + (acid ? '+' : '−') + ' ' + fmt(n, 3) + ' = ' + fmt(R.nHA, 3) + ' mol.');
+    sol.push('pH = ' + F(p.pKa, 2) + ' + log(' + fmt(R.nA, 3) + ' / ' + fmt(R.nHA, 3) + ') = ' + F(pH1, 2) + ' (it was ' + F(pH0, 2) + ').');
+    return out(ctx, 'add', asSol ? 'solution' : 'moles', TOPIC.add, text, steps, sol,
+      { pH0: pH0, pH: pH1, n: n, acid: acid, nA: R.nA, nH: R.nHA, B: B, Vadd: Vadd, Cadd: Cadd, final: pH1, fig: tableFig(p, B, who, ion, n, [R.nHA, 0, R.nA]) });
+  }
+
+  /* ---- capacity: is it exceeded? moles first, then the leftover strong acid or base sets the pH */
+  function capTry(r, ctx, p){
+    var B = bufferGiven(r, p, 0.0500, 0.300), acid = r() < 0.5, s = r.pick(acid ? ACIDS : BASES), who = s[0], ion = s[1];
+    var cap = acid ? B.nA : B.nH, held = r() < 0.5, f = held ? 0.55 + 0.33 * r() : 1.12 + 0.6 * r();
+    var Cadd = r.pick([0.500, 1.00, 2.00, 3.00]), Vadd = sg(f * cap / Cadd * 1000, 3), n = Cadd * Vadd / 1000;
+    if(held ? n > 0.9 * cap : n < 1.1 * cap) return null;
+    var R = react({ nHA: B.nH, nA: B.nA, add: acid ? -n : n }), Vt = (B.VmL + Vadd) / 1000;
+    if(!hhOk(p.Ka, B.nA, B.nH, B.VmL / 1000)) return null;
+    var m = method({ Ka: p.Ka, nHA: R.nHA, nA: R.nA, exOH: R.exOH, exH: R.exH, V: Vt }), left = R.exOH || R.exH;
+    if(held && (m.how !== 'hh' || !hhOk(p.Ka, R.nA, R.nHA, Vt))) return null;
+    if(!held && (Math.abs(m.pH - m.exact) > 0.02 || left / Vt < 0.002)) return null;
+    var pHx = held ? p.pKa + Math.log10(R.nA / R.nHA) : m.pH, steps = [], sol = [], form = acid ? p.A : p.HA;
+    var text = lead(p) + '<p>' + B.desc + '. You add ' + fmt(Vadd, 3) + ' mL of ' + fmt(Cadd, 3) + ' M ' + who + '. Find the pH after the addition.</p>';
+    steps.push({ key: 'cap', kind: 'num', label: 'The most ' + ion + ' this buffer can neutralize (its capacity for ' + (acid ? 'acid' : 'base') + ')', unit: 'mol', practice: '5.F',
+      hint: 'Added ' + (acid ? 'H₃O⁺ reacts with ' + p.A : 'OH⁻ reacts with ' + p.HA) + ' until that form runs out.',
+      cell: numCell(cap, null, [{ value: acid ? B.nH : B.nA, why: 'Added ' + (acid ? 'acid reacts with the base form, ' + p.A : 'base reacts with the acid form, ' + p.HA) + ', so ' + form + ' sets the limit.' }, { value: acid ? B.cA : B.cH, why: 'That is a concentration. Moles = M × L.' }]) });
+    steps.push({ key: 'left', kind: 'num', label: 'Moles of ' + ion + ' left over after the reaction (type 0 if none)', unit: 'mol', practice: '5.F',
+      hint: 'Added: ' + fmt(Cadd, 3) + ' M × ' + fmt(Vadd / 1000, 3) + ' L. Whatever the buffer cannot take stays as ' + ion + '.',
+      cell: M.cell(left, 0, held ? [{ value: cap - n, why: 'That is the ' + form + ' still left. The buffer took all the ' + ion + ', so none is left over.' }] : [{ value: n, why: 'Part of it reacted: subtract the ' + fmt(cap, 3) + ' mol of ' + form + ' that took it.' }, { value: 0, why: 'More was added than the buffer can take: ' + fmt(n, 3) + ' mol is more than ' + fmt(cap, 3) + ' mol of ' + form + '.' }], two(held ? cap : left)) });
+    var ms;
+    if(held){ ms = phMistakes(p, R.nA / R.nHA); ms.push({ value: p.pKa + Math.log10(B.nA / B.nH), why: 'That is the pH before the addition.' }); }
+    else {
+      var cOld = left / (B.VmL / 1000), base = !!R.exOH;
+      ms = [{ value: base ? 14 + Math.log10(cOld) : -Math.log10(cOld), why: 'Use the total volume after mixing: ' + F(B.VmL, 1) + ' + ' + fmt(Vadd, 3) + ' mL.' },
+        { value: base ? -Math.log10(left / Vt) : 14 + Math.log10(left / Vt), why: base ? 'That is pOH. pH = 14.00 − pOH.' : 'That is pOH, not pH. The leftover H₃O⁺ gives the pH directly.' },
+        { value: base ? 14 + Math.log10(n / Vt) : -Math.log10(n / Vt), why: 'Only the leftover ' + ion + ' sets the pH, not all that was added.' },
+        { value: p.pKa + 1 * (base ? 1 : -1), why: 'Henderson-Hasselbalch needs both forms; one is gone, so the leftover strong ' + (base ? 'base' : 'acid') + ' sets the pH.' }];
+    }
+    steps.push({ key: 'pH', kind: 'num', label: 'The pH after the addition', hint: held ? 'Both forms are left: Henderson-Hasselbalch with the moles after.' : 'One form is gone: the leftover ' + ion + ' in the total volume sets the pH.', d: 2, practice: '5.F',
+      cell: phCell(pHx, held ? p.pK2 + Math.log10(R.nA / R.nHA) : null, ms) });
+    sol.push('Capacity for ' + (acid ? 'acid' : 'base') + ': the moles of ' + form + ' = ' + fmt(cap, 3) + ' mol.');
+    sol.push(ion + ' added: ' + fmt(Cadd, 3) + ' M × ' + fmt(Vadd / 1000, 3) + ' L = ' + fmt(n, 3) + ' mol, ' + (held ? 'less than the capacity: it all reacts and ' + fmt(cap - n, 3) + ' mol ' + form + ' is left.' : 'more than the capacity: ' + fmt(n, 3) + ' − ' + fmt(cap, 3) + ' = ' + fmt(left, 3) + ' mol ' + ion + ' is left over.'));
+    if(held) sol.push('pH = ' + F(p.pKa, 2) + ' + log(' + fmt(R.nA, 3) + ' / ' + fmt(R.nHA, 3) + ') = ' + F(pHx, 2) + '.');
+    else sol.push('[' + ion + '] = ' + fmt(left, 3) + ' mol / ' + fmt(Vt, 3) + ' L = ' + fmt(left / Vt, 3) + ' M, so ' + (R.exOH ? 'pOH = ' + F(-Math.log10(left / Vt), 2) + ' and pH = ' + F(pHx, 2) : 'pH = ' + F(pHx, 2)) + '. The buffer is used up: its pH jumped.');
+    return out(ctx, 'capacity', held ? 'held' : 'exceeded', TOPIC.capacity, text, steps, sol,
+      { held: held, n: n, cap: cap, left: left, pH: pHx, exact: m.exact, acid: acid, B: B, Vadd: Vadd, Cadd: Cadd, final: pHx, fig: tableFig(p, B, who, ion, n, [R.nHA, left, R.nA], left) });
+  }
+
+  /* ---- half: the half-equivalence point of a titration curve */
+  function sysOf(p, Va, Ca, Ct){ return p.isB ? { kind: 'wb', Va: Va, Ca: Ca, Ct: Ct, Kb: Kw / p.Ka } : { kind: 'wa', Va: Va, Ca: Ca, Ct: Ct, Ka: [p.Ka] }; }
+  function halfTry(r, ctx, p){
+    var Va = r.pick([20.0, 25.0, 30.0, 40.0, 50.0]), Ca = between(r, 0.0500, 0.200), Ct = r.pick([0.100, 0.150, 0.200, 0.250]);
+    var Veq = Ca * Va / Ct;
+    if(Veq < 8 || Veq > 40) return null;
+    var sys = sysOf(p, Va, Ca, Ct), tit = p.isB ? 'HCl' : 'NaOH', half = Veq / 2, phHalf = M.titration.pH(sys, half);
+    if(Math.abs(phHalf - p.pKa) > 0.03) return null;
+    var read = r() < 0.5, steps = [], sol = [], vmax = Math.ceil(Veq * 1.6 / 5) * 5, text, rows = null;
+    text = '<p>' + fmt(Va, 3) + ' mL of ' + fmt(Ca, 3) + ' M ' + (p.isB ? p.A : p.HA) + ' is titrated with ' + fmt(Ct, 3) + ' M ' + tit + ' at 25 °C. The curve is drawn below.' + (read ? '' : ' ' + p.kText + '.') + '</p>';
+    steps.push({ key: 'veq', kind: 'num', label: 'Volume of ' + tit + ' at the equivalence point', unit: 'mL', hint: 'Moles of ' + tit + ' = moles of ' + (p.isB ? 'base' : 'acid') + ': V = M<sub>a</sub> × V<sub>a</sub> / M<sub>t</sub>.', practice: '5.F',
+      cell: numCell(Veq, null, [{ value: Ct * Va / Ca, why: 'Upside down: V = ' + fmt(Ca, 3) + ' M × ' + fmt(Va, 3) + ' mL ÷ ' + fmt(Ct, 3) + ' M.' }, { value: half, why: 'That is the half-equivalence volume; the equivalence point needs all of it.' }]) });
+    steps.push({ key: 'vhalf', kind: 'num', label: 'Volume of ' + tit + ' at the half-equivalence point', unit: 'mL', hint: 'Half of the equivalence volume: half the ' + (p.isB ? 'base' : 'acid') + ' has been converted.', practice: '5.D',
+      cell: numCell(half, sg(Veq, 3) / 2, [{ value: Veq, why: 'That is the equivalence point. Halfway there, half the ' + (p.isB ? p.A : p.HA) + ' has reacted.' }, { value: Veq * 2, why: 'Half the equivalence volume, not twice it.' }]) });
+    var vals;
+    if(read){
+      // a table of meter readings, the half-equivalence volume among them (the pH as the curve gives it, two decimals)
+      var vs = [0, M.round(Veq * (0.2 + 0.1 * r()), 2), M.round(half, 2), M.round(Veq * (0.75 + 0.1 * r()), 2), M.round(Veq, 2), M.round(Veq * (1.2 + 0.15 * r()), 2)];
+      rows = vs.map(function(v){ return [v, M.round(M.titration.pH(sys, v), 2)]; });
+      var phRead = rows[2][1], pkRead = phRead, Kread = p.isB ? Math.pow(10, -(14 - pkRead)) : Math.pow(10, -pkRead);
+      text += '<p>pH meter readings: ' + rows.map(function(x){ return F(x[0], 2) + ' mL, pH ' + F(x[1], 2); }).join('; ') + '.</p>';
+      steps.push({ key: 'pka', kind: 'num', label: 'pK<sub>a</sub> of ' + p.HA + ', read from the curve', hint: 'At the half-equivalence point [' + p.HA + '] = [' + p.A + '], so pH = pK<sub>a</sub>.', d: 2, practice: '5.D',
+        cell: phCell(pkRead, null, [{ value: rows[4][1], why: 'That is the pH at the equivalence point. pH = pK<sub>a</sub> at the half-equivalence point.' }, { value: 14 - pkRead, why: 'That is pK<sub>b</sub>. The pH at half-equivalence is pK<sub>a</sub> of ' + p.HA + '.' }, { value: rows[0][1], why: 'That is the pH before any titrant: no ' + p.A + ' yet.' }]) });
+      steps.push({ key: 'K', kind: 'num', label: p.isB ? 'K<sub>b</sub> of ' + p.A : 'K<sub>a</sub> of ' + p.HA, hint: p.isB ? 'pK<sub>b</sub> = 14.00 − pK<sub>a</sub>; K<sub>b</sub> = 10<sup>−pK<sub>b</sub></sup>.' : 'K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>.', practice: '5.F',
+        cell: relCell(Kread, null, p.isB ? [{ value: Math.pow(10, -pkRead), why: 'That is K<sub>a</sub> of ' + p.HA + '. K<sub>b</sub> = K<sub>w</sub> / K<sub>a</sub>.' }] : [{ value: Math.pow(10, -rows[4][1]), why: 'Read the pH at the half-equivalence point, not at the equivalence point.' }], 0.03) });
+      vals = { read: true, rows: rows, pk: pkRead, K: Kread, final: Kread };
+      sol.push('Equivalence: ' + fmt(Ca, 3) + ' M × ' + fmt(Va, 3) + ' mL ÷ ' + fmt(Ct, 3) + ' M = ' + fmt(Veq, 3) + ' mL; half of it is ' + fmt(half, 3) + ' mL.');
+      sol.push('The reading at ' + F(rows[2][0], 2) + ' mL is pH ' + F(pkRead, 2) + ': there [' + p.HA + '] = [' + p.A + '], so pK<sub>a</sub> = ' + F(pkRead, 2) + '.');
+      sol.push(p.isB ? 'K<sub>b</sub> of ' + p.A + ' = 10<sup>−(14.00 − ' + F(pkRead, 2) + ')</sup> = ' + fmt(Kread, 2) + '.' : 'K<sub>a</sub> = 10<sup>−' + F(pkRead, 2) + '</sup> = ' + fmt(Kread, 2) + '.');
+    } else {
+      steps.push({ key: 'phhalf', kind: 'num', label: 'pH at the half-equivalence point', hint: 'Half the ' + (p.isB ? 'base' : 'acid') + ' converted: [' + p.HA + '] = [' + p.A + '], so pH = pK<sub>a</sub> of ' + p.HA + '. ' + p.pkaHint, d: 2, practice: '5.F',
+        cell: phCell(p.pKa, p.pK2, (p.isB ? [{ value: p.pKb, why: 'That is pK<sub>b</sub>. The pH at half-equivalence is pK<sub>a</sub> of ' + p.HA + ' = 14.00 − pK<sub>b</sub>.' }] : [{ value: Math.log10(p.Ka), why: 'pK<sub>a</sub> = −log K<sub>a</sub>: a positive number.' }]).concat([{ value: -Math.log(p.Ka), why: 'Use log (base 10), not ln.' }, { value: M.titration.pH(sys, Veq), why: 'That is the pH at the equivalence point.' }])) });
+      // then the pH at another volume in the buffer region: the ratio from the volumes (moles of titrant used)
+      var fx = r() < 0.5 ? 0.12 + 0.3 * r() : 0.58 + 0.3 * r(), Vx = sg(Veq * fx, 3), qx = p.isB ? (Veq - Vx) / Vx : Vx / (Veq - Vx), phx = p.pKa + Math.log10(qx);
+      if(Math.abs(Vx - half) < 0.06 * Veq || !(qx >= 0.1 && qx <= 10) || Math.abs(M.titration.pH(sys, Vx) - phx) > 0.02) return null;
+      steps.push({ key: 'phx', kind: 'num', label: 'pH after ' + fmt(Vx, 3) + ' mL of ' + tit, hint: 'Moles of ' + tit + ' added turn that much ' + (p.isB ? p.A + ' into ' + p.HA : p.HA + ' into ' + p.A) + '; the volumes are in proportion to the moles, so ratio = ' + (p.isB ? '(V<sub>eq</sub> − V) / V' : 'V / (V<sub>eq</sub> − V)') + '.', d: 2, practice: '5.F',
+        cell: phCell(phx, (function(){ var Ve = sg(Veq, 3), q2 = p.isB ? (Ve - Vx) / Vx : Vx / (Ve - Vx), a1 = p.pK2 + Math.log10(qx), a2 = p.pK2 + Math.log10(q2); return Math.abs(a2 - phx) > Math.abs(a1 - phx) ? a2 : a1; })(), [{ value: p.pKa - Math.log10(qx), why: 'The ratio is upside down: ' + p.A + ' over ' + p.HA + '. ' + (p.isB ? 'Each mL of HCl turns ' + p.A + ' into ' + p.HA + '.' : 'Each mL of NaOH turns ' + p.HA + ' into ' + p.A + '.') }, { value: p.pKa, why: 'That is the pH at the half-equivalence point; at ' + fmt(Vx, 3) + ' mL the two forms are not equal.' }, { value: p.pKa + Math.log(qx), why: 'Use log (base 10), not ln.' }]) });
+      vals = { read: false, pk: p.pKa, Vx: Vx, phx: phx, final: phx };
+      sol.push('Equivalence: ' + fmt(Ca, 3) + ' M × ' + fmt(Va, 3) + ' mL ÷ ' + fmt(Ct, 3) + ' M = ' + fmt(Veq, 3) + ' mL; half of it is ' + fmt(half, 3) + ' mL.');
+      sol.push('At ' + fmt(half, 3) + ' mL half the ' + (p.isB ? p.A : p.HA) + ' has become ' + (p.isB ? p.HA : p.A) + ', so [' + p.HA + '] = [' + p.A + '] and pH = pK<sub>a</sub> = ' + (p.isB ? '14.00 − ' + F(p.pKb, 2) + ' = ' : '−log(' + fmt(p.Ka, 2) + ') = ') + F(p.pKa, 2) + '.');
+      sol.push('At ' + fmt(Vx, 3) + ' mL: ratio [' + p.A + '] / [' + p.HA + '] = ' + (p.isB ? '(' + fmt(Veq, 3) + ' − ' + fmt(Vx, 3) + ') / ' + fmt(Vx, 3) : fmt(Vx, 3) + ' / (' + fmt(Veq, 3) + ' − ' + fmt(Vx, 3) + ')') + ' = ' + fmt(qx, 3) + ', so pH = ' + F(p.pKa, 2) + ' + log(' + fmt(qx, 3) + ') = ' + F(phx, 2) + '.');
+    }
+    vals.Veq = Veq; vals.half = half; vals.Va = Va; vals.Ca = Ca; vals.Ct = Ct;
+    vals.fig = { kind: 'curve', sys: sys, vmax: vmax, Veq: Veq, half: half, tit: tit, rows: rows, isB: p.isB, HA: p.HA, A: p.A };
+    return out(ctx, 'half', read ? 'read' : 'given', TOPIC.half, text, steps, sol, vals);
+  }
+
+  /* ---- choose: the buffer whose pKa is nearest the target, then the ratio and the mix */
+  function pairLabel(p){ return p.HA + ' / ' + p.A; }
+  function chooseTry(r, ctx, p, pool){
+    var off = (r() < 0.5 ? -1 : 1) * (0.06 + 0.8 * r()), target = M.round(p.pKa + off, 2), gap = Math.abs(target - p.pKa);
+    if(target < 2.5 || target > 11.5) return null;
+    var others = pool.map(pair).filter(function(q){ return q.id !== p.id && Math.abs(q.pKa - target) >= gap + 0.5; });
+    if(others.length < 3) return null;
+    var picked;
+    var sh = others.slice(); for(var i = sh.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = sh[i]; sh[i] = sh[j]; sh[j] = t; }
+    picked = sh.slice(0, 3);
+    var cands = [p].concat(picked);
+    // the order the table lists them in: by name (never by pKa, so the table's order gives nothing away)
+    var list = cands.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; });
+    var rat = Math.pow(10, target - p.pKa), VA = 100 * rat / (1 + rat), steps = [], sol = [];
+    var text = '<p>You need 100.0 mL of a buffer at pH ' + F(target, 2) + '. On the shelf: 0.100 M solutions of each form of these pairs (25 °C):</p><ul class="bc-list">' +
+      list.map(function(q){ return '<li>' + q.name + ': ' + q.kText + '</li>'; }).join('') + '</ul><p>Pick the best pair, then mix its two 0.100 M solutions.</p>';
+    steps.push({ key: 'pick', kind: 'choice', label: 'Which pair makes the best buffer at pH ' + F(target, 2) + '?', options: cands.map(pairLabel), correct: 0, practice: '6.F',
+      why: cands.map(function(q, k){ var pk = F(q.pKa, 2); return k === 0 ? 'Its pK<sub>a</sub> (' + pk + ') is nearest the target, so the ratio it needs is closest to 1: the most capacity both ways.'
+        : 'Its pK<sub>a</sub> is ' + pk + (q.isB ? ' (14.00 − pK<sub>b</sub>)' : '') + ', ' + F(Math.abs(q.pKa - target), 2) + ' from the target' + (Math.abs(q.pKa - target) > 1 ? ': outside its useful range, pK<sub>a</sub> ± 1.' : ': it would work, but less well than a pair with pK<sub>a</sub> nearer ' + F(target, 2) + '.'); }) });
+    var pk = pkaStep(p); pk.label = 'pK<sub>a</sub> of ' + p.HA + ' (the pair you picked)';
+    steps.push(pk);
+    steps.push({ key: 'ratio', kind: 'num', label: 'Ratio [' + p.A + '] / [' + p.HA + '] for pH ' + F(target, 2), hint: 'ratio = 10<sup>(pH − pK<sub>a</sub>)</sup>.', practice: '5.F',
+      cell: relCell(rat, Math.pow(10, target - p.pK2), [{ value: 1 / rat, why: 'Upside down: base form over acid form.' }, { value: Math.exp(target - p.pKa), why: 'Undo a base-10 log with 10<sup>x</sup>, not e<sup>x</sup>.' }, { value: target - p.pKa, why: 'That is log(ratio). Raise 10 to that power.' }], 0.03) });
+    var VA2 = 100 * Math.pow(10, target - p.pK2) / (1 + Math.pow(10, target - p.pK2));
+    steps.push({ key: 'vol', kind: 'num', label: 'mL of 0.100 M ' + p.A + ' in the 100.0 mL (the rest is 0.100 M ' + p.HA + ')', unit: 'mL', hint: 'Same concentrations, so the volumes are in the ratio: V(' + p.A + ') = 100.0 mL × ratio / (1 + ratio).', practice: '5.F',
+      cell: numCell(VA, VA2, [{ value: 100 - VA, why: 'That is the volume of ' + p.HA + '. The base form takes ratio / (1 + ratio) of the total.' }, { value: 100 * rat, why: 'The two volumes add to 100.0 mL: V(' + p.A + ') = 100.0 × ratio / (1 + ratio).' }, { value: 50, why: 'Equal volumes give pH = pK<sub>a</sub>, not pH ' + F(target, 2) + '.' }]) });
+    sol.push('pK<sub>a</sub> values: ' + cands.slice().sort(function(a, b){ return a.pKa - b.pKa; }).map(function(q){ return q.HA + ' ' + F(q.pKa, 2); }).join(', ') + '. Nearest ' + F(target, 2) + ': ' + p.HA + ' / ' + p.A + '.');
+    sol.push('Ratio = 10<sup>(' + F(target, 2) + ' − ' + F(p.pKa, 2) + ')</sup> = ' + fmt(rat, 3) + '.');
+    sol.push('V(' + p.A + ') = 100.0 mL × ' + fmt(rat, 3) + ' / ' + fmt(1 + rat, 3) + ' = ' + fmt(VA, 3) + ' mL, and ' + fmt(100 - VA, 3) + ' mL of ' + p.HA + '.');
+    return out(ctx, 'choose', 'pick', TOPIC.choose, text, steps, sol, { target: target, ratio: rat, VA: VA, cands: cands.map(function(q){ return q.id; }), final: VA,
+      fig: { kind: 'ruler', target: target, cands: cands.map(function(q){ return { id: q.id, HA: q.HA, A: q.A, pKa: q.pKa }; }) } });
+  }
+
+  function generate(r, ctx, type, pool){
+    var types = ctx.types || ['hh', 'add', 'capacity', 'half', 'choose'];
+    type = type && types.indexOf(type) > -1 ? type : r.pick(types);
+    var p = pair(ctx), fn = { hh: hhTry, add: addTry, capacity: capTry, half: halfTry, choose: chooseTry }[type];
+    for(var t = 0; t < 300; t++){ var x = fn(r, ctx, p, pool || [ctx]); if(x) return x; }
+    throw new Error('bufcalc: no problem for ' + ctx.id + ' ' + type);
+  }
+  M.bufcalc = { pair: pair, react: react, method: method, hhOk: hhOk, generate: generate, two: two, sysOf: sysOf };
+})();
