@@ -622,3 +622,57 @@ each is meant to break exactly one assumption. Please check the facts, the dates
   among the richest by the 2000s; Albania almost cut off from world trade in the 1980s, foreign loans banned.
 Map reader: Saudi Arabia and Somalia left out of the projections drill (their outlines measure about 10% and 24%
 under their true areas). Explore's travel time lines are invented and drawn as closed loops around the capital.
+
+## hug-lean3-v2: Borders lab and City lab, tools v2 (2026-12-23)
+
+Written from memory on a shared machine, no live source opened. Each point is used in Explore, "?" or a Test yourself
+key; please check it.
+- **Boundary types**: consequent taught as a kind of subsequent (course wording); a superimposed line is never paired
+  with antecedent (the course's "forced on an existing cultural landscape"), though some texts call colonial lines over
+  thinly settled desert superimposed. Forms: geometric, physical, cultural. Explore's histories and every generated
+  story carry at most one extra origin type, so the "other type" key stays single.
+- **Real boundaries in "?"** (never keyed): the 49th parallel (1818, 1846; geometric and antecedent), the Pyrenees
+  (crest since the Treaty of the Pyrenees, 1659; physical), the inner German border (1945 to 1990; relict), the
+  Chad and Libya line (Britain and France, 1899; geometric and superimposed), Punjab 1947 (superimposed and
+  consequent), Hadrian's Wall (from about AD 122; relict).
+- **Boundary dispute types** (definitional, locational, operational, allocational) are keyed in Test yourself. They come
+  from the textbook tradition (de Blij); please confirm the course uses them, or say to keep them out of keys.
+  Real cases (keyed only to the type, worded with no verdict, and no real country ever shown a verdict as a wrong
+  option): El Chamizal (the Rio Grande moved in floods of the 1860s; settled by a treaty in 1963; locational); Ethiopia's
+  dam on the Blue Nile (building began 2011; Ethiopia, Egypt and Sudan negotiated on and off; talks broke down in late
+  2023 with no agreement; the dam was inaugurated in 2025; allocational). Updated 2026-12-23 after the review. The real
+  cases' near misses name the place and the date but no country.
+- **State shapes, "often classed as"** (a Test yourself step): compact Poland, Uruguay, Zimbabwe; elongated Chile,
+  Norway, Malawi, Viet Nam; prorupted Thailand, Namibia, Afghanistan, the Democratic Republic of the Congo; perforated
+  South Africa (Lesotho, said in the explanation only); fragmented Indonesia, the Philippines, Malaysia. Distractors are always another shape's
+  example; check none is also classed as the key's shape (Italy is left out for that reason).
+- **Forces**: centripetal consequences from CED 4.10 (better transportation and communication, cultural cohesion,
+  greater equality, ethnonationalism, defined as "a strong sense of national identity tied to a shared ethnicity");
+  cohesion and ethnonationalism are never offered together. Devolution factors from CED 4.8; ethnic cleansing is named
+  in "?" but kept out of the invented scenes on purpose (decide whether a scene should key it).
+- **Governance**: sovereignty, unitary, federal, devolution, supranationalism; sovereignty scenes are independence with
+  UN admission or recognition, so no second term fits. Since 2026-12-23, 40 scenes and a second step "who holds this
+  power": a unitary state's elected provincial councils are keyed "Regional government" for tasks they run as the
+  ministries direct; since the recheck the questions ask who carries the task out, as the ministries direct, and the note
+  says the national government can overrule them.
+- **Sea zones**: UNCLOS limits 12, 24, 200 nm; oil cases avoid 200 to 350 nm (a continental shelf claim may reach 350);
+  "Innocent passage" in the territorial sea against "Freedom of navigation" beyond it; customs enforcement keyed in the
+  territorial sea and the contiguous zone. Explore's narrow sea: Country B 320 nm away, both EEZs from 120 to 200 nm,
+  the halfway line at 160.
+- **City lab Explore numbers** are invented: three eras of travel cost (1, 0.5, 0.4 of the streetcar city's), the edge
+  10, 20, 25 km, center densities 24,000, 15,000, 13,000 per km² on a negative exponential gradient (Clark's form).
+  Alonso (1964) named for urban bid rent in "?".
+- **Census tracts**: "in the United States, usually about 1,200 to 8,000 people" (Census Bureau guidance, from memory).
+- **Real urban examples** ("?" and four Test yourself cases, dated): Portland, Oregon's urban growth boundary (1979);
+  Curitiba's bus rapid transit (1974); Medellín's first Metrocable line (2004); Dharavi, Mumbai (grew from the late 1800s
+  into one of Asia's largest informal settlements); Levittown, New York (from 1947, on Long Island potato fields); US
+  urban renewal: cities used the Housing Act of 1949 to clear neighborhoods and, from 1956, the Federal-Aid Highway Act
+  paid for highways through many of them, moving out many families, many of them Black families (corrected 2026-12-23:
+  highways came mostly with the 1956 act); Dharavi now also says many homes share public toilets and many residents have
+  no legal title to their land, and the Mission District that new restaurants and shops opened; the Mission
+  District of San Francisco in the 2010s (rents rose fast; many long-time residents, many of them Latino families, and
+  small businesses moved out).
+- **City model zones** (Test yourself "where would you expect"): the Latin American zone of maturity as "older,
+  well-built homes in the ring just past the downtown" and owner-built homes in the outer ring; the Southeast Asian
+  merchant zones "near the port, with no single strong downtown". Smart growth policies include buying farmland's
+  building rights (purchase of development rights).
