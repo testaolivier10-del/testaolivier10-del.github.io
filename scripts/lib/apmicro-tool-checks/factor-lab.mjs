@@ -39,14 +39,17 @@ export function recheck(p, c, w, errs) {
       need(key.curve === 'MRP' && key.dir === (g.up ? 'right' : 'left'), 'a product price change shifts MRP the same way');
       need((g.P1 > g.P) === g.up, 'the new price does not move with demand');
       need(close(step(p, 'newmrp').cell.answer, g.mp * g.P1), 'new MRP key');
-      const r = step(p, 'chain').options[0];
-      need(/MRP/.test(r) && /price/.test(r) && /labor demand/.test(r), 'the keyed chain misses a link');
-      need(step(p, 'chain').options.slice(1).every(o => !/MRP/.test(o)), 'a distractor also names MRP');
+      const ch = step(p, 'chain'), full = o => /MRP/.test(o) && /price/.test(o) && /(labor demand|demand for labor)/.test(o);
+      need(full(ch.options[ch.correct]), 'the keyed chain misses a link');
+      need(ch.options.filter(full).length === 1, 'a distractor also has every link');
+      need(!ch.fixed, 'the chain step is fixed');
     } else {
       need(key.curve === 'SL' && key.dir === (g.up ? 'left' : 'right'), 'a change in workers shifts labor supply');
       const o = Graph.outcome(sh.spec, Graph.keyOffsets(sh.spec));
       need(o && o.wage === (g.up ? 'up' : 'down'), 'the wage outcome is wrong');
-      need(step(p, 'firm').options[0].includes(g.up ? 'fewer' : 'more'), 'the firm key is wrong');
+      const fm = step(p, 'firm'), fk = fm.options[fm.correct];
+      need(fk.includes(g.up ? 'fewer' : 'more') && /(rises|goes up)/.test(fk) === g.up && /along/.test(fk), 'the firm key is wrong');
+      need(fm.options.filter(o => o.includes(g.up ? 'fewer' : 'more') && /(rises|goes up)/.test(o) === g.up && /along/.test(o)).length === 1, 'a second option reads as the key');
     }
     // An untouched graph and the wrong curve are graded wrong.
     const wrong = { shifts: { [key.curve === 'MRP' ? 'SL' : 'DL']: 1 }, eq: null, point: null, labels: {}, line: null, shade: [] };
@@ -70,6 +73,7 @@ export function recheck(p, c, w, errs) {
     const want = Math.abs(a - b) < 1e-9 ? 2 : a > b ? 0 : 1;
     need(ch.correct === want, 'the next-dollar key');
     need(new Set(ch.options).size === 4, 'two options read the same');
+    if (want < 2) { const nm = want ? 'capital' : 'labor', says = o => new RegExp('(into|more) ' + nm + '\\b').test(o); need(ch.options.filter(says).length === 1, 'two options put the next dollar into the key’s input'); }
   }
 }
 

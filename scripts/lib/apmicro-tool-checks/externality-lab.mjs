@@ -46,17 +46,21 @@ export function recheck(p, c, w, errs) {
     need(got && close(got[0], want[0], 0, 1e-6), `the ${at} point's quantity`);
     if (at === 'efficient') need(!Grade.graph(pt.spec, { shifts: {}, eq: null, point: [5, 5], labels: {}, line: null, shade: [] }).correct, 'the market point is graded right as efficient');
     need(step(p, 'type').correct === EXTS.indexOf(c.ext), 'the type key');
-    need(step(p, 'compare').options[0].includes(o.over ? 'more' : 'less') && step(p, 'compare').options[0].includes(String(Qe)), 'the comparison key');
+    const cmp = step(p, 'compare'), ck = cmp.options[cmp.correct];
+    need(ck.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves out/.test(ck), 'the comparison key');
+    need(cmp.options.filter((x, i) => i !== cmp.correct).every(x => !(x.startsWith('The market makes ' + (o.over ? 'more' : 'less')) && /ignore|leaves out/.test(x))), 'a second option reads as the key');
+    need(!cmp.fixed && !step(p, 'type').fixed, 'a choice step is fixed (its key would sit at one place)');
   } else if (p.type === 'dwl') {
     need(close(step(p, 'size').cell.answer, dwl), `DWL key, own ${dwl}`);
     const sp = step(p, 'shade').spec, R = Graph.areas(sp).regions;
     need(R.dwl && R.dwl.length === 1, 'the deadweight loss is not one triangle');
     const big = c.ext.startsWith('neg') && c.ext.endsWith('prod') || c.ext === 'neg-cons' ? 'ext-cost' : 'ext-benefit';
     need(!Grade.graph(sp, { shifts: {}, eq: null, point: null, labels: {}, line: null, shade: R[big] || [] }).correct, 'the whole external cost or benefit is graded right');
-    need(step(p, 'point').options[0].startsWith(`Its tip is at the efficient quantity, ${Qe}`), 'the direction key');
+    const pt = step(p, 'point'), pk = pt.options[pt.correct];
+    need(/^(Its tip is at|It starts at) the efficient /.test(pk) && pk.includes(`efficient ${Qe} `) && pk.includes(`market ${Qm} `), 'the direction key');
   } else if (p.type === 'fix') {
     const pol = step(p, 'policy');
-    need(pol.options[pol.correct] === o.policy, 'the policy key');
+    need(pol.options[pol.correct] === o.policy && !pol.fixed, 'the policy key (shuffled)');
     need(close(step(p, 'amount').cell.answer, ext), 'the per-unit amount equals the external cost or benefit');
     const k = step(p, 'shift').spec.key.shifts[0];
     need(k.curve === o.curve && k.dir === o.dir, 'the shift key');

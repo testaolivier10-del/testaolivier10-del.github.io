@@ -67,6 +67,21 @@
   var TYPES = ['hire', 'derived', 'monopsony', 'leastcost'];
   function money(v){ return '$' + M.fmt(v, 4); }
   function cell(a, mistakes){ return M.cell(a, 0.001, mistakes, 0.005); }
+  /* Options with wordings (tools v2 depth pass, docs/tools-v2-apmicro-factor-lab-brief.md): each option is
+     [[wording, ...], why]; one wording is picked for each, and when the key alone is the longest or the shortest the
+     wordings are picked again (up to six times, each time with a chance of keeping them). The drill shuffles the
+     options (no step is fixed). */
+  function words(r, opts, correct){
+    var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; }, pick;
+    for(var t = 0; t < 7; t++){
+      pick = opts.map(function(o){ return r.pick(o[0]); });
+      var ls = pick.map(L), k = ls[correct], mx = Math.max.apply(null, ls), mn = Math.min.apply(null, ls);
+      var alone = (k === mx && ls.filter(function(x){ return x === mx; }).length === 1) || (k === mn && ls.filter(function(x){ return x === mn; }).length === 1);
+      if(!alone || r() < 0.25) break;
+    }
+    return { options: pick, why: opts.map(function(o){ return o[1]; }), correct: correct };
+  }
+  function cross(A, B){ var o = []; A.forEach(function(x){ B.forEach(function(y){ o.push(x + y); }); }); return o; }
   function concave(r, n){
     for(var t = 0; t < 200; t++){
       var mp = [], v = r.int(12, 20);
@@ -80,7 +95,7 @@
       rows.map(function(r){ return '<tr>' + r.map(function(v, i){ return i ? '<td>' + v + '</td>' : '<th scope="row">' + v + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
   function genHire(r, ctx){
-    var tp = concave(r, 7), P = r.pick([2, 3, 4, 5, 6]), rows = rowsOf(tp, P), mrps = rows.map(function(x){ return x.mrp; });
+    var tp = concave(r, 7), P = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 12]), rows = rowsOf(tp, P), mrps = rows.map(function(x){ return x.mrp; });
     var at = r.int(2, 5), W = mrps[at] - r.pick([0, P, 0]);
     if(E('hireCount', [mrps, W]) >= mrps.length) W = mrps[at];
     var hire = E('hireCount', [mrps, W]), k = r.int(2, 6), mp = rows[k - 1].mp, mrpK = rows[k - 1].mrp;
@@ -116,12 +131,19 @@
         explain: 'MRP = MP × P, so a ' + (up ? 'higher' : 'lower') + ' price shifts MRP ' + w[2] + '.' });
       steps.push({ key: 'newmrp', kind: 'num', practice: '3.A', label: 'Worker ' + k + ' has a marginal product of ' + mp + ' ' + ctx.unit + '. What is that worker’s MRP at the new price?', cell: cell(mrp1, [{ value: E('mrp', [mp, P]), why: 'That is MRP at the old price. Use the new price: ' + mp + ' × ' + money(P1) + '.' }, { value: tp[k] * P1, why: 'That uses total product. MRP is the marginal product times the price.' }]), unit: 'dollars' });
       var good = 'Product demand ' + w[0] + ' → product price ' + w[0] + ' → MRP (MP × P) ' + w[0] + ' → the firm’s labor demand shifts ' + w[2] + ' → it hires ' + w[3] + ' workers at the same wage.';
-      var opts = [good,
-        'Product demand ' + w[0] + ' → the firm hires ' + w[3] + ' workers.',
-        'Product demand ' + w[0] + ' → product price ' + w[0] + ' → the wage ' + w[0] + ' → the firm hires ' + CHAIN[up ? 'down' : 'up'][3] + ' workers.',
-        'Product demand ' + w[0] + ' → labor supply shifts ' + w[2] + ' → the firm hires ' + w[3] + ' workers.'];
-      steps.push({ key: 'chain', kind: 'choice', practice: '2.C', level: 'analyze', label: 'Which explanation earns the derived-demand point?', options: opts, correct: 0,
-        why: ['Right: every link, with MRP between the product price and labor demand.', 'Too short: readers want the links, product price and MRP, between product demand and hiring.', 'The firm takes the wage from a large market: the wage does not change, its MRP does.', 'The product market moves the firm’s labor demand (MRP), not labor supply.'] });
+      // a two-by-two: the middle link (MRP, the right one, or marginal product) by the curve it moves (labor demand,
+      // the right one, or labor supply); the start and the end are the same in all four, so only the links decide
+      var head = 'Product demand ' + w[0] + ' → product price ' + w[0] + ' → ', tail = ' → it hires ' + w[3] + ' workers at the same wage';
+      var MRPW = ['MRP (MP × P) ' + w[0], 'each worker’s MRP ' + w[0]], MPW = ['each worker’s MP ' + w[0], 'marginal product (MP) ' + w[0]];
+      var LDW = [' → the firm’s labor demand shifts ' + w[2], ' → its demand for labor shifts ' + w[2]], LSW = [' → the labor supply it faces shifts ' + w[2], ' → the supply of labor shifts ' + w[2]];
+      function chain(A, B){ return cross(A, B).map(function(x){ return head + x + tail; }); }
+      var ch = words(r, [
+        [chain(MRPW, LDW), 'Right: every link, with MRP between the product price and labor demand.'],
+        [chain(MPW, LDW), 'The price does not change how much a worker makes: MP stays the same; MRP = MP × P is what rises or falls.'],
+        [chain(MRPW, LSW), 'MRP is the firm’s demand for labor: a change in it moves labor demand, not the supply of workers.'],
+        [chain(MPW, LSW), 'Two slips: marginal product does not change with the price (MRP does), and MRP is labor demand, not labor supply.']
+      ], 0);
+      steps.push({ key: 'chain', kind: 'choice', practice: '2.C', level: 'analyze', label: 'Which explanation earns the derived-demand point?', options: ch.options, why: ch.why, correct: ch.correct });
       sol = ['Labor demand is derived from product demand: MRP = MP × P.', 'Worker ' + k + ': ' + mp + ' × ' + money(P1) + ' = ' + money(mrp1) + '.', good];
     } else {
       var sup = up ? 'Many workers move away from the area, so the supply of workers falls' : 'Many new workers move into the area, so the supply of workers rises';
@@ -130,16 +152,22 @@
         key: { shifts: [{ curve: 'SL', dir: up ? 'left' : 'right' }], because: 'a change in the number of workers', outcome: { wage: up ? 'up' : 'down', 'quantity of labor': up ? 'down' : 'up' } },
         slips: { DL: 'The number of workers changed, not the demand for them: shift labor supply.', MRP: 'The firm’s MRP has not changed; the wage it takes from the market has.' } },
         explain: 'Labor supply shifts ' + (up ? 'left' : 'right') + ', so the market wage ' + (up ? 'rises' : 'falls') + '.' });
-      steps.push({ key: 'firm', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What happens at ' + ctx.firm + '?', correct: 0,
-        options: ['The wage ' + (up ? 'rises' : 'falls') + ', so it hires ' + (up ? 'fewer' : 'more') + ' workers, moving along its MRP curve.', 'The wage ' + (up ? 'rises' : 'falls') + ' and its MRP curve shifts ' + (up ? 'left' : 'right') + '.', 'Nothing: the firm is a wage taker, so its hiring stays the same.', 'The wage ' + (up ? 'falls' : 'rises') + ', so it hires ' + (up ? 'more' : 'fewer') + ' workers.'],
-        why: ['Right: the firm hires where MRP equals the new wage, a move along MRP.', 'MRP depends on MP and the product price, neither of which changed: the firm moves along it.', 'A wage taker still responds to the wage it takes: it hires where MRP equals the new wage.', 'Fewer workers to hire push the wage up, not down (and the reverse).'] });
+      var WD = up ? ['The wage rises', 'The market wage goes up'] : ['The wage falls', 'The market wage goes down'], WB = up ? ['The wage falls', 'The market wage goes down'] : ['The wage rises', 'The market wage goes up'];
+      var ALONG = [' and it hires ' + (up ? 'fewer' : 'more') + ' workers, a move along its MRP curve', ' and it hires ' + (up ? 'fewer' : 'more') + ' workers along the same MRP curve'], SHIFT = [' and its MRP curve shifts ' + (up ? 'left' : 'right') + ' as it hires ' + (up ? 'fewer' : 'more'), ' and its demand for labor (MRP) shifts ' + (up ? 'left' : 'right')];
+      var fm = words(r, [
+        [cross(WD, ALONG), 'Right: the firm takes the new wage and hires where MRP equals it, a move along MRP.'],
+        [cross(WD, SHIFT), 'MRP depends on MP and the product price, neither of which changed: the firm moves along its MRP curve.'],
+        [cross(WB, ALONG), 'Fewer workers to hire push the wage up, and more push it down: the wage moves the other way.'],
+        [cross(WB, SHIFT), 'Two slips: the wage moves the other way, and MRP (MP × P) has not changed, so it does not shift.']
+      ], 0);
+      steps.push({ key: 'firm', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What happens at ' + ctx.firm + '?', options: fm.options, why: fm.why, correct: fm.correct });
       sol = ['Labor supply shifts ' + (up ? 'left' : 'right') + ': the market wage ' + (up ? 'rises' : 'falls') + ' and market employment ' + (up ? 'falls' : 'rises') + '.', 'The firm takes the new wage and hires where MRP equals it: ' + (up ? 'fewer' : 'more') + ' workers, a move along its MRP curve.'];
     }
     return { type: 'derived', ctx: ctx.id, topic: ctx.topic, given: { price: price, up: up, P: P, P1: P1, k: k, mp: mp }, text: text, steps: steps, solution: sol };
   }
   function genMono(r, ctx){
     for(var t = 0; t < 400; t++){
-      var m = { a: r.pick([4, 6, 8, 10]), b: r.pick([1, 2, 3]), c: 10 * r.int(4, 8), d: r.pick([2, 3, 4, 5]), n: 8 };
+      var m = { a: r.pick([2, 4, 5, 6, 8, 10, 12, 14]), b: r.pick([1, 2, 3, 4]), c: 5 * r.int(6, 20), d: r.pick([1, 2, 3, 4, 5, 6]), n: 8 };
       var res = monopsony(0, m);
       if(res.hire < 2 || res.hire > 6 || res.comp <= res.hire || res.comp >= m.n || m.c - m.d * 8 <= 0) continue;
       var rows = res.rows, k = r.int(2, 6), mf = rows[k - 1].mfc, form = r() < 0.5 ? 'point' : 'shade';
@@ -167,10 +195,19 @@
     do { b = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4]); } while(r() < 0.25 ? false : b === a);
     var mpl = a * w, mpk = b * rr, lp = function(k){ return C().evaluate({ fn: 'leastCost', args: [mpl, w, mpk, rr], pick: k }); }, lc = { labor: lp('labor'), capital: lp('capital'), gap: lp('gap') }, gap = lc.gap;
     var pick = Math.abs(gap) < 1e-9 ? 2 : gap > 0 ? 0 : 1;
+    if(pick === 2 && mpl === mpk) return genLeast(r, ctx);
     var big = mpl > mpk ? 0 : mpk > mpl ? 1 : -1, cheap = w < rr ? 0 : 1;
-    var opts = ['Spend the next dollar on labor: it adds more output per dollar.', 'Spend the next dollar on capital: it adds more output per dollar.', 'Neither: output per dollar is equal, so this mix is the least-cost combination.',
-      big > -1 && big !== pick ? 'Spend it on ' + (big ? 'capital' : 'labor') + ', since its marginal product is larger.' : 'Spend it on ' + (cheap ? 'capital' : 'labor') + ', since it has the lower price per unit.'];
+    var LAB = ['Hire more labor because it adds more output per dollar', 'Put the next dollar into labor because it adds more per dollar'],
+      CAP = ['Rent more capital because it adds more output per dollar', 'Put the next dollar into capital because it adds more per dollar'],
+      EQ = ['Neither, because output per dollar is already the same for both', 'Keep this mix because the two add the same output per dollar'];
+    // the fourth option never names the key's input (review lesson: a right action for a wrong reason is defensible):
+    // it puts the dollar into the other input, for a reason that is true of that input but is not the rule
+    var oth = pick === 0 ? 1 : pick === 1 ? 0 : (mpl > mpk ? 0 : 1), oName = oth ? 'capital' : 'labor', oMp = oth ? mpk : mpl, kMp = oth ? mpl : mpk, oPr = oth ? rr : w, kPr = oth ? w : rr;
+    var fourth = oMp > kMp ? ['Put the next dollar into ' + oName + ' because its marginal product is larger', 'Use more ' + oName + ' because its marginal product is the larger one']
+      : oPr < kPr ? ['Put the next dollar into ' + oName + ' because its price per unit is lower', 'Use more ' + oName + ' because it is the cheaper input per unit']
+      : ['Split the next dollar evenly between labor and capital', 'Spend half of the next dollar on each of the two inputs'];
     var why = [0, 1, 2, 3].map(function(i){ return (i === pick ? 'Right: ' : '') + 'MP per dollar: labor ' + M.fmt(lc.labor, 3) + ' (' + mpl + ' \u00f7 ' + w + '), capital ' + M.fmt(lc.capital, 3) + ' (' + mpk + ' \u00f7 ' + rr + ').' + (i === 3 ? ' Compare output per dollar, not marginal product or price alone.' : ''); });
+    var lw = words(r, [[LAB, why[0]], [CAP, why[1]], [EQ, why[2]], [fourth, why[3]]], pick), opts = lw.options;
     return { type: 'leastcost', ctx: ctx.id, topic: ctx.topic, given: { mpl: mpl, w: w, mpk: mpk, r: rr },
       text: '<p>' + ctx.firm + ' uses workers and machines. The last worker hired adds ' + mpl + ' ' + ctx.unit + ' and costs ' + money(w) + ' an hour; the last machine adds ' + mpk + ' ' + ctx.unit + ' and rents for ' + money(rr) + ' an hour.</p>',
       steps: [

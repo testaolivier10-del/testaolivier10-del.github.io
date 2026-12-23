@@ -66,8 +66,16 @@ export function recheck(p, ctx, w) {
     if (!close(s.cell.answer, x, 1e-6, 1e-6)) errs.push(`${w}: step ${k} keyed ${s.cell.answer}, by hand ${x}`);
   }
   const pick = k => { const s = step(k); return s ? s.options[s.correct] : ''; };
-  if (E._kind && pick('kind') !== (E._kind === 'shortage' ? 'A shortage: quantity demanded is greater than quantity supplied' : 'A surplus: quantity supplied is greater than quantity demanded')) errs.push(`${w}: kind keyed "${pick('kind')}", expected a ${E._kind}`);
-  if (E._who && !pick('who').includes(E._who)) errs.push(`${w}: incidence keyed "${pick('who')}", expected ${E._who}`);
+  // the kind key reads the quantities (never a curve said to move); only one option does, for the right side
+  const reads = (o, kind) => kind === 'shortage' ? /^A shortage, (as quantity demanded is greater than quantity supplied|since buyers want more units than sellers offer)$/.test(o) : /^A surplus, (as quantity supplied is greater than quantity demanded|since sellers offer more units than buyers want)$/.test(o);
+  if (E._kind && !reads(pick('kind'), E._kind)) errs.push(`${w}: kind keyed "${pick('kind')}", expected a ${E._kind}`);
+  if (E._kind && step('kind').options.filter(o => o.startsWith(E._kind === 'shortage' ? 'A shortage' : 'A surplus') && !/shifted|has risen/.test(o)).length !== 1) errs.push(`${w}: a second option reads as the kind key`);
+  // who bears more: the key names the side; no other option names that side (a right side for a wrong reason)
+  if (E._who) {
+    const kw = pick('who'), side = E._who === 'evenly' ? /^(They split it evenly|Buyers and sellers bear the same share)/ : new RegExp('^' + E._who + ',');
+    if (!side.test(kw)) errs.push(`${w}: incidence keyed "${kw}", expected ${E._who}`);
+    if (E._who !== 'evenly' && step('who').options.filter(o => side.test(o)).length !== 1) errs.push(`${w}: two options name ${E._who}`);
+  }
   for (const s of p.steps.filter(x => x.kind === 'graph')) {
     const sp = s.spec;
     if (!p.figure || JSON.stringify(p.figure.spec.policy) !== JSON.stringify(sp.policy) || JSON.stringify(p.figure.spec.start) !== JSON.stringify(sp.start)) errs.push(`${w}: shade step ${s.key} grades a different graph from the one drawn`);
