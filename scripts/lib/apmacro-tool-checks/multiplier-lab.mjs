@@ -82,7 +82,7 @@ export function recheckProblem(p, c) {
     const rec = v.y < v.yf, size = Math.abs(v.yf - v.y), m = v.tool === 'G' ? K(v.mpc) : KT(v.mpc);
     if (rec !== (v.kind === 'recessionary')) errs.push(`real GDP ${v.y} vs ${v.yf}: the gap is ${rec ? 'recessionary' : 'inflationary'}, not ${v.kind}`);
     if (!opt0('kind').startsWith(rec ? 'Recessionary: ' : 'Inflationary: ') || !opt0('kind').includes(`$${size.toLocaleString('en-US')} billion ${rec ? 'below' : 'above'}`)) errs.push(`gap kind keyed "${opt0('kind')}"`);
-    const dir = v.tool === 'G' ? (rec ? 'Increase' : 'Decrease') : (rec ? 'Cut' : 'Raise');
+    const dir = v.tool === 'G' ? (rec ? 'Increase' : 'Decrease') : (rec ? 'Lower' : 'Raise');
     if (!opt0('dir').startsWith(dir)) errs.push(`direction keyed "${opt0('dir')}", want ${dir}`);
     if (!close(ans('m'), Math.abs(m), 1e-9)) errs.push(`multiplier ${ans('m')}, want ${Math.abs(m)}`);
     if (!close(ans('size'), size / Math.abs(m), 1e-9)) errs.push(`policy change ${ans('size')}, want ${size / Math.abs(m)} (the gap divided)`);
