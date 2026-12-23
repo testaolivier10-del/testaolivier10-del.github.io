@@ -179,3 +179,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | phys3 recheck | 211,933 | 8,005,566 |
 | 2026-12-23 | pcalc2 review | 331,198 | 8,336,764 |
 | 2026-12-23 | bio4 fix round | 375,428 | 8,712,192 |
+| 2026-12-23 | pcalc2 fix round | 345,630 | 9,057,822 |
