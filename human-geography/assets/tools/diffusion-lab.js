@@ -1,24 +1,11 @@
-/* Diffusion lab page (docs/aphug-spec.md section 6). OWNED BY THIS TOOL ONLY
-   (builder T4). Mounts into #app with ApHugTools; the model is
-   ApHugMath.diffusionLab (human-geography/assets/tools/math/diffusion-lab.js),
-   the content human-geography/data/tools/diffusion-lab.json (served filtered as
-   assets/tool-data/diffusion-lab.json). The frame is ApHugTools.modes
-   (Explore, then Test yourself) on the Tool Studio.
-
-   Explore: Country A (an invented country) and its 36 places, drawn at the
-   page's own pixel size so every word stays legible at 360 px. Two scenes:
-     Diffusion  a trait spreads from a hearth in steps: relocation,
-                contagious, hierarchical, stimulus, or a real mix; Play
-                animates the steps, the Step slider scrubs them
-     Migration  push and pull, an intervening obstacle, an intervening
-                opportunity, step migration, chain migration, and
-                Ravenstein's laws, each as an animated sequence of moves
-   Words on the map are short tags (Hearth, From, To, 1, 2, 3); everything
-   else is in the caption, the legend under the map and Why.
-   Test yourself: ApHugTools.drill over the model's generate(): read a map
-   (hearth, type, relocation or expansion, a real case), mixed types,
-   migration factors, kinds of migration, and Ravenstein from an invented
-   survey; every wrong answer names the slip. */
+/* Diffusion lab page (docs/aphug-spec.md section 6; tools v2: docs/tools-v2-aphug-diffusion-lab-brief.md).
+   Mounts into #app with ApHugTools.kit2 (the course's adapter for the shared kit); the model is
+   ApHugMath.diffusionLab (human-geography/assets/tools/math/diffusion-lab.js), the content
+   human-geography/data/tools/diffusion-lab.json (served filtered as assets/tool-data/diffusion-lab.json).
+   EXPLORE: see explore() below (Diffusion and Migration, on Country A, an invented country).
+   TEST YOURSELF: ApHugTools.drill over the model's generate() (kinds diffusion, mixed, migration, kinds, ravenstein;
+   record ids diffusion-lab:<context>:<step>): read diffusion maps (hearth, kind, a real case), mixed maps, push and
+   pull and obstacles, kinds of migration, and Ravenstein from an invented survey; every wrong answer names the slip. */
 (function(){
   'use strict';
   var T = window.ApHugTools, M = window.ApHugMath;
@@ -126,225 +113,403 @@
     return out.join('');
   }
 
-  /* -------------------------------------------------- migration scenes */
+  /* -------------------------------------------------- places (Test yourself figures) */
   var C = D.CENTER;
   function at(id){ var p = D.BY[id]; return [p.x, p.y]; }
-  var SCENES = {
-    pushpull: { label: 'Push and pull', last: 3,
-      cap: ['Kofi lives in a village in the Western Uplands. The sawmill there closed: a push factor.', 'In the capital, factories are hiring at good pay: a pull factor.', 'Kofi weighs the push and the pull, and moves to the capital.'],
-      draw: function(F, u, f){ var o = [], A = F.P(at('v9')[0], at('v9')[1]), B = F.P(at('cap')[0], at('cap')[1]);
-        o.push(tag(A, 'Push', 'is-push', 'below'), tag(A, 'From', 'is-place', 'above'));
-        if(u >= 2) o.push(tag(B, 'Pull', 'is-pull', 'below'), tag(B, 'To', 'is-place', 'above'));
-        if(u >= 3 || f) o.push(arrow(F, at('v9'), at('cap'), { w: 3.2, frac: u >= 3 ? 1 : f, cls: 'is-move', bend: 22 }));
-        return o; } },
-    obstacle: { label: 'Intervening obstacle', last: 3,
-      cap: ['Ana in the Northern Hills wants to move to the South Coast for work.', 'Between them rise mountains whose only road closes all winter: an intervening obstacle.', 'Some movers turn back; others wait for spring. The obstacle slows the flow or stops it.'],
-      draw: function(F, u, f){ var o = [], A = F.P(at('n1')[0], at('n1')[1]), B = F.P(at('n4')[0], at('n4')[1]);
-        o.push(tag(A, 'From', 'is-place', 'above'), tag(B, 'To', 'is-place', 'below'));
-        if(u >= 2) o.push(mountains(F, 330, 160), tag(F.P(330, 172), 'Obstacle', 'is-obst', 'below'));
-        if(u >= 3 || f){ o.push(arrow(F, at('n1'), [316, 150], { w: 3, frac: u >= 3 ? 1 : f, cls: 'is-move', gap1: 4, bend: 12 }));
-          if(u >= 3) o.push(arrow(F, [306, 158], at('n1'), { w: 2, cls: 'is-back', dashed: true, gap0: 6, bend: 12 })); }
-        return o; } },
-    opportunity: { label: 'Intervening opportunity', last: 3,
-      cap: ['Yusuf leaves a village in the Lake District, heading for the South Coast.', 'On the way, a new port in the Eastern Plains is hiring: an intervening opportunity.', 'Yusuf takes the job and stays. He never reaches the South Coast.'],
-      draw: function(F, u, f){ var o = [], A = F.P(at('v4')[0], at('v4')[1]), B = F.P(at('v16')[0], at('v16')[1]), Mid = F.P(at('t3')[0], at('t3')[1]);
-        o.push(tag(A, 'From', 'is-place', 'above'), tag(B, 'Heading for', 'is-place', 'below'));
-        if(u >= 2) o.push(tag(Mid, 'Jobs', 'is-opp', 'right'));
-        if(u >= 3 || f) o.push(arrow(F, at('v4'), at('t3'), { w: 3, frac: u >= 3 ? 1 : f, cls: 'is-move', bend: -16 }));
-        if(u < 3) o.push(arrow(F, at('t3'), at('v16'), { w: 2, dashed: true, cls: 'is-plan', bend: -10 }));
-        return o; } },
-    step: { label: 'Step migration', last: 3,
-      cap: ['Mei leaves a village in the Southern Forest for a nearby town.', 'Two years later she moves on to a larger city.', 'Then she moves to the capital: a move in steps, village to town to city.'],
-      draw: function(F, u, f){ var o = [], path = ['v13', 't6', 't5', 'cap'];
-        for(var i = 0; i < 3; i++) if(u > i || (u === i && f)) o.push(arrow(F, at(path[i]), at(path[i + 1]), { w: 3, frac: u > i ? 1 : f, cls: 'is-move', bend: i % 2 ? -10 : 10 }));
-        o.push(tag(F.P(at('v13')[0], at('v13')[1]), 'Village', 'is-place', 'below'));
-        if(u >= 1) o.push(tag(F.P(at('t6')[0], at('t6')[1]), 'Town', 'is-place', 'right'));
-        if(u >= 2) o.push(tag(F.P(at('t5')[0], at('t5')[1]), 'City', 'is-place', 'left'));
-        if(u >= 3) o.push(tag(F.P(at('cap')[0], at('cap')[1]), 'Capital', 'is-place', 'above'));
-        return o; } },
-    chain: { label: 'Chain migration', last: 3,
-      cap: ['Ravi moves from a village in the Western Uplands to a large city in the Lake District.', 'He sends news and money home; his sister and her husband follow him.', 'Now cousins and neighbors from the same village join them: chain migration.'],
-      draw: function(F, u, f){ var o = [], A = at('v7'), B = at('n2'), nPeople = [0, 1, 3, 7][u] || 0;
-        o.push(tag(F.P(A[0], A[1]), 'From', 'is-place', 'below'), tag(F.P(B[0], B[1]), 'To', 'is-place', 'above'));
-        for(var i = 0; i < Math.min(u, 3); i++) o.push(arrow(F, A, B, { w: 1.6 + i * 1.4, bend: 18 + i * 22, cls: 'is-move' }));
-        if(u < 3 && f) o.push(arrow(F, A, B, { w: 1.6 + u * 1.4, bend: 18 + u * 22, frac: f, cls: 'is-move' }));
-        var pB = F.P(B[0], B[1]);
-        for(var j = 0; j < nPeople; j++){ var col = j % 4, row = Math.floor(j / 4); o.push('<circle class="dl-person" cx="' + n1(pB[0] + 16 + col * 9) + '" cy="' + n1(pB[1] + 12 + row * 9) + '" r="3.4"/>'); }
-        return o; } },
-    ravenstein: { label: 'Ravenstein\'s laws', last: 3,
-      cap: ['Most moves from the Western Uplands are short: to nearby towns (thick arrows).', 'Fewer people move far, and most who do head for big centers of trade and industry.', 'Each flow has a smaller counterflow back (dashed arrows).'],
-      draw: function(F, u, f){ var o = [], O = C.west;
-        var near = ['t5', 'v8', 'v21'], far = ['cap', 'n2'];
-        near.forEach(function(id, i){ o.push(arrow(F, O, at(id), { w: 5.5, bend: i % 2 ? 6 : -6, frac: u >= 1 ? 1 : f, cls: 'is-move', gap0: 6 })); });
-        if(u >= 2 || (u === 1 && f)) far.forEach(function(id, i){ o.push(arrow(F, O, at(id), { w: 2, bend: i ? -30 : 24, frac: u >= 2 ? 1 : f, cls: 'is-move', gap0: 6 })); });
-        if(u >= 3 || (u === 2 && f)){ o.push(arrow(F, at('cap'), O, { w: 1.4, bend: 24, dashed: true, cls: 'is-back', frac: u >= 3 ? 1 : f, gap1: 8 })); o.push(arrow(F, at('t5'), O, { w: 1.4, bend: 14, dashed: true, cls: 'is-back', frac: u >= 3 ? 1 : f, gap1: 8 })); }
-        o.push(tag(F.P(O[0], O[1]), 'From', 'is-place', 'left'));
-        return o; } }
-  };
-  var SCENE_IDS = ['pushpull', 'obstacle', 'opportunity', 'step', 'chain', 'ravenstein'];
-  function sceneSvg(W, H, id, u, f){
-    var F = fit(W, H), sc = SCENES[id], out = [country(F)];
-    D.PLACES.slice().sort(function(a, b){ return b.rank - a.rank; }).forEach(function(pl){ out.push(dot(F, pl, 'dl-quiet')); });
-    return out.concat(sc.draw(F, u, f)).join('');
-  }
 
-  /* ---------------------------------------------------------- the words */
-  var KIND_KEYS = ['relocation', 'contagious', 'hierarchical', 'stimulus', 'mixed'];
-  var KIND_LABEL = { relocation: 'Relocation', contagious: 'Contagious', hierarchical: 'Hierarchical', stimulus: 'Stimulus', mixed: 'A real mix' };
-  var DEMO = { relocation: { hearth: 'v9', dest: ['n2', 'n4'] }, contagious: { hearth: 'v13' }, hierarchical: { hearth: 'cap' }, stimulus: { hearth: 'v5' }, mixed: { hearth: 'cap' } };
-  var STEP_CAP = {
-    relocation: ['A family in a village in the Western Uplands has the trait: the hearth.', 'Some of them move to two far cities and take it with them. The places between never get it.'],
-    contagious: ['A village in the Southern Forest is the hearth.', 'The nearest places pick it up first, whatever their size.', 'It ripples outward, place by place.', 'Distance slows it: the far corners get it last, or not yet.'],
-    hierarchical: ['It starts in the capital.', 'Next, every large city has it, however far away.', 'Then the towns.', 'Last, the villages, even the ones right next to the capital.'],
-    stimulus: ['It starts in a village in the Eastern Plains.', 'Neighbors like the idea but change it to fit their own ways (diamonds).', 'Each new place takes the idea, not the exact trait.', 'The idea spread; the trait itself did not.'],
-    mixed: ['It starts in the capital.', 'It jumps to every large city at once: hierarchical.', 'Then it spreads to the places near each city: contagious.', 'Real diffusion mixes types: hierarchical between cities, contagious around them.']
-  };
-  var WHY = {
-    relocation: '<p><b>Relocation diffusion</b> happens when people who move carry a trait with them to a new place. The places they pass through do not get it. ' + D.REAL.relocation + '</p>',
-    contagious: '<p><b>Contagious diffusion</b> is a kind of expansion diffusion: the trait spreads from place to nearby place, and the hearth keeps it. Contact falls with distance (distance decay), so the nearest places go first. Example: ' + D.REAL.contagious.charAt(0).toLowerCase() + D.REAL.contagious.slice(1) + '</p>',
-    hierarchical: '<p><b>Hierarchical diffusion</b> is a kind of expansion diffusion that moves from the largest or best-connected places, or people with the most power, down to smaller ones. It skips places in between. Example: ' + D.REAL.hierarchical.charAt(0).toLowerCase() + D.REAL.hierarchical.slice(1) + '</p>',
-    stimulus: '<p><b>Stimulus diffusion</b> is a kind of expansion diffusion where the idea behind a trait spreads but people change the trait itself. ' + D.REAL.stimulus + '</p>',
-    mixed: '<p><b>Real diffusion mixes types.</b> A new idea often reaches the biggest cities first (hierarchical), then spreads to the places around each one (contagious). A trait carried by migrants (relocation) can then spread outward from where they settled (expansion).</p>'
-  };
-  var LIMITS = '<p><b>Relocation or expansion?</b> In relocation, the trait moves with people. In expansion (contagious, hierarchical, stimulus), it spreads outward while the hearth keeps it. A trait can travel both ways at once.</p>';
-  var MWHY = {
-    pushpull: '<p><b>Push factors</b> are reasons to leave a place; <b>pull factors</b> are reasons to move to a new one. Each can be economic (jobs, pay), political (laws, conflict, rights), environmental (drought, floods, climate) or cultural (language, religion, family ties). Most moves have both.</p>',
-    obstacle: '<p>An <b>intervening obstacle</b> is something between the origin and the destination that makes the move harder: mountains, a closed road, a border, a high fare, a visa rule. It can slow the flow, stop it or turn people back.</p>',
-    opportunity: '<p>An <b>intervening opportunity</b> is a chance on the way, such as a job or land, that makes a migrant stop short of the place they set out for. It is one reason most moves are short.</p>',
-    step: '<p><b>Step migration</b> is a move in stages, often from a village to a town to a city. Each step is short, which fits Ravenstein\'s observation that migration proceeds step by step.</p>',
-    chain: '<p><b>Chain migration</b> is moving to a place because relatives or people from your home moved there first. They send news, money and help, so others follow. It is why many cities have neighborhoods of people from the same region.</p>',
-    ravenstein: '<p><b>Ravenstein\'s laws of migration</b> (1885 and 1889, from British census data): most migrants move only a short distance; migration often happens in steps; long-distance migrants usually head for big centers of trade and industry; each flow produces a smaller counterflow; and women migrated more within their own country, while men more often went abroad. Many still fit, but long-distance and international moves are far more common now than in the 1880s.</p>'
-  };
+  /* ============================================================ EXPLORE (tools v2)
+     docs/tools-v2-aphug-diffusion-lab-brief.md; kit assets/course/tool-kit2.js. Two tabs, one idea each:
+       Diffusion: Country A (invented) with its 36 places sized by population; a trait starts at a hearth. Tap one of
+         the four carriers drawn beside the map (movers with a truck: relocation; neighbors over a fence: contagious;
+         a plane between big cities: hierarchical; a changed recipe card: stimulus) and drag the time bar (or press
+         Play): places light up in that pattern, a wave for contagious, hops down the sizes for hierarchical, a far
+         city while the places between stay dark for relocation, changed (diamond) versions for stimulus.
+       Migration: one family's road from a dry farming village in the Western Uplands to a port city on the South
+         Coast. Drag the family: the push factors at home, an obstacle (a mountain pass) on the way, the pull factors
+         at the city. Tap the town on the road to give it new jobs (an intervening opportunity: they stay there);
+         Step migration makes them live in the town first; Chain migration puts relatives in the city already.
+     Every word on the picture and in the cause line is read from what is drawn at that moment. */
+  var KIND_IDS = ['relocation', 'contagious', 'hierarchical', 'stimulus'];
+  var CARRIER = { relocation: 'Movers', contagious: 'Neighbors', hierarchical: 'Big cities first', stimulus: 'Changed recipe' };
+  // the family's road (Country A's pixels): home village, the town, the mountain pass, a town by the coast, the port city
+  var ROUTE = [[74, 236], [140, 246], [205, 238], [248, 252], [290, 262], [330, 296], [385, 318], [430, 310], [478, 292]];
+  var TOWN_AT = 2, PASS_AT = 4;
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 
-  /* ---------------------------------------------------------- mount */
   T.mount('diffusion-lab', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'diffusion-lab',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+    T.kit2(app, { slug: 'diffusion-lab',
+      explore: function(host){ return explore(host, data); },
+      quiz: function(host){ quiz(host, data); } });
   });
-  function chips(cls, label, items){
-    return '<div class="dl-row ' + cls + '" role="group" aria-label="' + esc(label) + '"><p class="dl-lbl" aria-hidden="true">' + esc(label) + '</p><div class="dl-chips">' + items.map(function(x){ return '<button type="button" class="tchip" data-k="' + x[0] + '" aria-pressed="false">' + esc(x[1]) + '</button>'; }).join('') + '</div></div>';
-  }
 
-  /* ------------------------------------------------------------ explore */
   function explore(host, data){
-    var scene = 'diffusion', kind = 'hierarchical', mig = 'pushpull', upto = 1, frac = 0, timer = null, LS = null, nid = T.nid('dl'), touched = false;
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem dl-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Diffusion and migration on a map</h2>' +
-      '<div class="dl-fig"><div class="dl-pic"><svg class="dl-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="dl-leg"></div></div>' +
-      '<div class="dl-ctl">' + chips('dl-scene', 'Show', [['diffusion', 'Diffusion'], ['migration', 'Migration']]) +
-        // Type and migration idea are selects (pass 3, judge b: chip walls).
-        '<div class="dl-grp dl-grp-diffusion"><div class="dl-kindslot"></div></div>' +
-        '<div class="dl-grp dl-grp-migration"><div class="dl-migslot"></div></div>' +
-        '<div class="dl-play"><div class="dl-stepslot"></div><button type="button" class="btn-press sm dl-go">Play</button></div>' +
-      '</div>' +
-      '<div class="dl-say"></div>' +
-      '<div class="dl-more"></div><p class="sr-only dl-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.dl-live'));
-    var cue = T.cue('Pick a type, then press Play and watch where the trait goes next.');
-    $('.dl-ctl').insertBefore(cue.el, $('.dl-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    function pickTo(fn){ return function(v){ act(); stop(); fn(v); upto = 1; setMax(); sync(); draw(); words(); say(capLine()); }; }
-    var sKind = T.choiceSelect({ label: 'Type of diffusion', options: KIND_KEYS.map(function(k){ return { value: k, label: KIND_LABEL[k] }; }), value: kind, onChange: pickTo(function(v){ kind = v; }) });
-    $('.dl-kindslot').appendChild(sKind.el);
-    var sMig = T.choiceSelect({ label: 'Migration idea', options: SCENE_IDS.map(function(k){ return { value: k, label: SCENES[k].label }; }), value: mig, onChange: pickTo(function(v){ mig = v; }) });
-    $('.dl-migslot').appendChild(sMig.el);
-    var sStep = T.slider({ label: 'Step', min: 1, max: 4, step: 1, value: 1, onInput: function(v){ act(); stop(); if(v > last()){ v = last(); sStep.set(v); } upto = v; frac = 0; draw(); words(); say(capLine()); } });
-    $('.dl-stepslot').appendChild(sStep.el);
-    function last(){ return scene === 'diffusion' ? spreadNow().last : SCENES[mig].last; }
-    function spreadNow(){ var d = DEMO[kind]; return D.spread(kind, d.hearth, d.dest); }
-    function setMax(){ var mx = last(); sStep.input.max = String(mx); if(upto > mx) upto = mx; sStep.set(upto); }
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } frac = 0; var b = $('.dl-go'); if(b) b.textContent = upto >= last() ? 'Replay' : 'Play'; }
-    function play(){
-      act();
-      if(timer){ stop(); draw(); return; }
-      if(T.reduced()){ upto = last(); sStep.set(upto); draw(); words(); say(capLine()); return; }
-      if(upto >= last()) upto = 1;
-      var t0 = Date.now(), per = 1100;
-      $('.dl-go').textContent = 'Pause';
-      sStep.set(upto); draw(); words();
-      timer = setInterval(function(){
-        var t = (Date.now() - t0) / per;
-        if(t >= 1){
-          t0 = Date.now(); frac = 0;
-          if(upto >= last()){ stop(); draw(); words(); return; }
-          upto++; sStep.set(upto); words(); say(capLine());
-        } else frac = upto < last() ? t : 0;
-        draw();
-      }, 60);
-    }
-    $('.dl-go').addEventListener('click', play);
-    function onClick(e){
-      var b = e.target.closest('.dl-row button'); if(!b || !(LS ? LS.root : host).contains(b)) return;
-      var row = b.closest('.dl-row'), k = b.getAttribute('data-k');
-      act(); stop();
-      if(row.classList.contains('dl-scene')) scene = k;
-      else if(row.classList.contains('dl-kind')) kind = k;
-      else if(row.classList.contains('dl-mig')) mig = k;
-      upto = 1; setMax(); sync(); draw(); words(); say(capLine());
-    }
-    host.addEventListener('click', onClick);
-    function sync(){
-      var root = LS ? LS.root : host, on = { 'dl-scene': scene };
-      sKind.set(kind); sMig.set(mig);
-      Object.keys(on).forEach(function(cls){ root.querySelectorAll('.' + cls + ' button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === on[cls])); }); });
-      ['diffusion', 'migration'].forEach(function(k){ var el = $('.dl-grp-' + k); if(el) el.hidden = k !== scene; });
-      var b = $('.dl-go'); if(b && !timer) b.textContent = upto >= last() ? 'Replay' : 'Play';
-    }
-    function size(){ var f = $('.dl-pic'), r = f ? f.getBoundingClientRect() : { width: 600, height: 420 }; return { W: Math.max(300, Math.round(r.width) || 600), H: Math.max(240, Math.round(r.height) || 420) }; }
-    ONBASE.push(function(){ draw(); });
-    function draw(){
-      var z = size(), svg = $('.dl-svg'), html, label;
-      if(scene === 'diffusion'){
-        var sp = spreadNow();
-        html = spreadSvg(z.W, z.H, sp, upto, { labelHearth: true, moving: kind === 'relocation' && upto === 1 ? frac : 0 });
-        label = 'Map of Country A: ' + KIND_LABEL[kind].toLowerCase() + ' diffusion at step ' + upto + ' of ' + sp.last + '. ' + capLine();
-        $('.dl-leg').innerHTML = stepLegend(sp.last, { changed: kind === 'stimulus', arrows: kind === 'relocation' });
+    var K = window.LevlKit2;
+    if(!K) return { stage: host, shown: function(){} };
+    var st = { tab: 'spread', kind: 'contagious', t: 1, u: 0, opp: false, step: false, chain: false, mode: 'explore', take: false };
+    try{ var q0 = new URLSearchParams(location.search).get('ch'); if(q0 === 'spread' || q0 === 'move') st.tab = q0; }catch(e){}
+    var G = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, shownU = st.u, EL = {};
+    var stage = document.createElement('div'); stage.className = 'dlx';
+    var tabs = K.tabs({ label: 'Diffusion lab', value: st.tab, big: true, items: [{ value: 'spread', label: 'Diffusion' }, { value: 'move', label: 'Migration' }], onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { spread: 'Who carries a trait decides where it spreads', move: 'Push, pull and what lies on the way decide where people go' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'dlx-scene';
+    sceneBox.innerHTML = '<svg class="dlx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diffusion lab picture" data-ls-text="keep"><defs><clipPath id="dlx-clip"></clipPath></defs><g class="dlx-bg"></g><g class="dlx-mid"></g><g class="dlx-top"></g></svg><div class="dlx-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), clipP = svg.querySelector('#dlx-clip'), gBg = svg.querySelector('.dlx-bg'), gMid = svg.querySelector('.dlx-mid'), gTop = svg.querySelector('.dlx-top'), fade = sceneBox.querySelector('.dlx-fade');
+    var layer = K.layer(sceneBox);
+    var carriersEl = document.createElement('div'); carriersEl.className = 'dlx-carriers'; carriersEl.setAttribute('role', 'group'); carriersEl.setAttribute('aria-label', 'Who carries the trait');
+    KIND_IDS.forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.className = 'dlx-car'; b.setAttribute('data-k', k); b.setAttribute('aria-label', D.KINDS[k].name + ': ' + CARRIER[k]); carriersEl.appendChild(b); });
+    layer.el.appendChild(carriersEl);
+    var togEl = document.createElement('div'); togEl.className = 'dlx-togs'; togEl.setAttribute('role', 'group'); togEl.setAttribute('aria-label', 'Kinds of moves');
+    togEl.innerHTML = '<button type="button" data-t="step" aria-pressed="false">Step migration</button><button type="button" data-t="chain" aria-pressed="false">Chain migration</button>';
+    layer.el.appendChild(togEl);
+    var lines = document.createElement('div'); lines.className = 'dlx-lines';
+    var prog = K.progress({ label: 'Time: the steps of the spread', min: 1, max: 4, step: 0.01, value: st.t, big: true,
+      valuetext: function(v){ return 'Step ' + Math.floor(v + 1e-6) + ' of 4'; },
+      onStart: function(){ player.stop(); hideCue(true); }, onInput: function(v){ tourDid('time'); st.t = v; st.take = false; paint(); } });
+    var player = K.player({ min: 1, max: 4, speed: 0.9, labels: { play: 'Play', again: 'Play again' },
+      get: function(){ return st.t; }, set: function(v){ st.t = Math.round(v * 100) / 100; prog.value(st.t); st.take = false; paint(); },
+      before: function(){ hideCue(true); tourDid('time'); if(st.t >= 3.99){ st.t = 1; prog.value(1); } return true; },
+      onEnd: function(){ st.take = true; paint(); } });
+    player.el.classList.add('is-sm');
+    /* Keyboard (review 2026-12-23, should fix 8): an arrow press moves a quarter step (the input's own step is 0.01 for
+       smooth dragging, which took 300 presses); PageUp and PageDown move a whole step. Home, End and Play stay as they are. */
+    prog.input.addEventListener('keydown', function(e){
+      var d = { ArrowRight: 0.25, ArrowUp: 0.25, ArrowLeft: -0.25, ArrowDown: -0.25, PageUp: 1, PageDown: -1 }[e.key];
+      if(!d) return;
+      e.preventDefault(); player.stop();
+      var v = Math.abs(d) === 1 ? (d > 0 ? Math.floor(st.t + 1e-6) + 1 : Math.ceil(st.t - 1e-6) - 1) : Math.round((st.t + d) * 4) / 4;
+      v = Math.max(1, Math.min(4, v)); prog.value(v); tourDid('time'); st.t = v; st.take = false; paint();
+    });
+    var timeRow = document.createElement('div'); timeRow.className = 'dlx-time'; timeRow.appendChild(player.el); timeRow.appendChild(prog.el);
+    var cause = K.cause({ label: 'What happens' });
+    lines.appendChild(timeRow); lines.appendChild(cause.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var ref = document.createElement('div'); ref.className = 'ls-sec dlx-ref';
+    var NS = 'http://www.w3.org/2000/svg';
+    function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function T_(x, y, t, cls, anchor, size){ return '<text x="' + n1(x) + '" y="' + n1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(t) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, fs, cls, boxes){ var w = tw(t, fs, 900) + 14, h = fs + 10, x0 = clamp(x - w / 2, 4, G.W - w - 4), y0 = clamp(y - h / 2, 4, G.H - h - 4); var b = [x0, y0, x0 + w, y0 + h]; if(boxes) boxes.push(b); return '<g class="dlx-pill ' + (cls || '') + '"><rect x="' + n1(x0) + '" y="' + n1(y0) + '" width="' + n1(w) + '" height="' + n1(h) + '" rx="' + n1(h / 2) + '"/>' + T_(x0 + w / 2, y0 + h / 2 + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function free(b, boxes){ return boxes.every(function(o){ return b[2] + 4 <= o[0] || o[2] + 4 <= b[0] || b[3] + 4 <= o[1] || o[3] + 4 <= b[1]; }); }
+
+    function availH(phone){ var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 120; if(phone) return clamp(window.innerHeight - lh - 30, 480, 620); return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 26, 420, 720); }
+    function geo(W){
+      var g = { W: W, phone: W <= 640 }, H = availH(g.phone), wide = W >= 820;
+      g.f = g.phone ? { lab: 12, small: 11.5, pill: 12 } : { lab: 13.5, small: 12.5, pill: 13 };
+      if(st.tab === 'spread'){
+        // the map, with the four carriers in a column at its right (wide) or a row under it
+        if(wide){ g.map = { x: 12, y: 12, w: W - 24 - 190, h: H - 24 }; g.cars = { x: W - 196, y: 20, w: 182, h: (H - 40) / 4, col: true }; }
+        else { var mh = Math.min((W - 20) * 350 / 510, H - 120); g.map = { x: 10, y: 10, w: W - 20, h: mh }; g.cars = { x: 10, y: mh + 18, w: (W - 20) / 4, h: g.phone ? 84 : 96, col: false }; H = g.cars.y + g.cars.h + 10; }
       } else {
-        html = sceneSvg(z.W, z.H, mig, upto, frac);
-        label = 'Map of Country A: ' + SCENES[mig].label + ', step ' + upto + ' of ' + SCENES[mig].last + '. ' + capLine();
-        $('.dl-leg').innerHTML = '<ul class="dl-legend" aria-label="Legend"><li><span class="dl-sw dl-ln" aria-hidden="true"></span>A move (thicker: more people)</li>' + (mig === 'ravenstein' || mig === 'obstacle' ? '<li><span class="dl-sw dl-ln is-dashed" aria-hidden="true"></span>Back the other way</li>' : '') + (mig === 'opportunity' ? '<li><span class="dl-sw dl-ln is-dashed" aria-hidden="true"></span>The trip planned</li>' : '') + '<li class="dl-sizes"><span class="dl-sz r1 is-q" aria-hidden="true"></span>Capital <span class="dl-sz r2 is-q" aria-hidden="true"></span>Large city <span class="dl-sz r3 is-q" aria-hidden="true"></span>Town <span class="dl-sz r4 is-q" aria-hidden="true"></span>Village</li></ul>';
+        var top = g.phone ? 56 : 52;
+        g.map = { x: 10, y: top, w: W - 20, h: Math.min(H - top - 12, (W - 20) * 370 / 520) };
+        H = g.map.y + g.map.h + 12;
       }
-      svg.setAttribute('viewBox', '0 0 ' + z.W + ' ' + z.H);
-      svg.innerHTML = html;
-      svg.setAttribute('aria-label', label);
+      g.H = H;
+      var mp = g.map, k = Math.min(mp.w / 520, mp.h / 360);
+      g.k = k; g.ox = mp.x + (mp.w - 520 * k) / 2 - 44 * k; g.oy = mp.y + (mp.h - 360 * k) / 2 - 16 * k;
+      g.P = function(x, y){ return [g.ox + x * k, g.oy + y * k]; };
+      return g;
     }
-    function capLine(){ return scene === 'diffusion' ? STEP_CAP[kind][Math.min(upto, STEP_CAP[kind].length) - 1] : SCENES[mig].cap[upto - 1]; }
-    function words(){
-      var head = scene === 'diffusion' ? KIND_LABEL[kind] + (kind === 'mixed' ? ': hierarchical, then contagious.' : ' diffusion.') : SCENES[mig].label + '.';
-      var why = scene === 'diffusion' ? WHY[kind] + LIMITS : MWHY[mig];
-      T.explain($('.dl-say'), '<b>' + esc(head) + '</b> ' + esc(capLine()), why);
-      more();
-      if(LS){ LS.caption('<b>' + esc(head) + '</b> ' + esc(capLine()), 'explore'); LS.pills([{ k: 'Step', html: upto + ' of ' + last(), tone: 'readout' }], 'left', 'explore'); LS.pills([], 'right', 'explore'); }
+
+    /* ---------------------------------------------------- controls */
+    // the family on the road: u from 0 (home) to 1 (the port city), along the route's length
+    var RL = null;
+    function routeLen(){ if(RL) return RL; var acc = [0]; for(var i = 1; i < ROUTE.length; i++) acc.push(acc[i - 1] + Math.hypot(ROUTE[i][0] - ROUTE[i - 1][0], ROUTE[i][1] - ROUTE[i - 1][1])); return (RL = acc); }
+    function uAt(i){ var a = routeLen(); return a[i] / a[a.length - 1]; }
+    function ptAt(u){ var a = routeLen(), L = a[a.length - 1] * clamp(u, 0, 1); for(var i = 1; i < a.length; i++) if(L <= a[i] + 1e-9){ var f = (L - a[i - 1]) / (a[i] - a[i - 1] || 1); return [ROUTE[i - 1][0] + (ROUTE[i][0] - ROUTE[i - 1][0]) * f, ROUTE[i - 1][1] + (ROUTE[i][1] - ROUTE[i - 1][1]) * f]; } return ROUTE[ROUTE.length - 1]; }
+    function maxU(){ return st.opp ? uAt(TOWN_AT) : 1; }
+    var fam = K.handle(layer, { key: 'aphug-dl-family', label: 'The family: drag them along the road from their village to the city', value: st.u, min: 0, max: 1, step: 0.005,
+      at: function(v){ if(!G) return [0, 0]; var p = ptAt(v); return G.P(p[0], p[1]); },
+      pick: function(x, y){ if(!G) return null; var best = 0, bd = Infinity; for(var v = 0; v <= 1.0001; v += 0.005){ var p = ptAt(v), q = G.P(p[0], p[1]), d = Math.hypot(q[0] - x, q[1] - y); if(d < bd){ bd = d; best = v; } } return clamp(Math.round(best * 200) / 200, 0, maxU()); },
+      dir: function(v){ var a = ptAt(Math.max(0, v - 0.01)), b = ptAt(Math.min(1, v + 0.01)); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; },
+      valuetext: function(v){ return placeWord(v); },
+      bounds: function(){ return G ? [0, 0, G.W, G.H] : null; }, chip: false,
+      onStart: function(){ hideCue(true); }, onInput: function(v){ tourDid('family'); v = Math.min(v, maxU()); if(v !== fam.value()) fam.value(v); st.u = v; st.take = false; ease(); },
+      onEnd: function(){ if(st.u >= maxU() - 0.001){ st.take = true; paint(); } } });
+    var oppTap = K.tap(layer, { label: 'The town on the road: give it new jobs (an intervening opportunity), or take them away', box: [0, 0, 10, 10], pressed: st.opp, chip: false,
+      onClick: function(){ hideCue(true); tourDid('opp'); st.opp = !st.opp; oppTap.pressed(st.opp); if(st.opp && st.u > maxU()){ st.u = maxU(); fam.value(st.u); } st.take = false; xfade(); ease(); } });
+    carriersEl.addEventListener('click', function(e){ var b = e.target.closest('.dlx-car'); if(!b) return; hideCue(true); tourDid('carrier'); player.stop(); st.kind = b.getAttribute('data-k'); st.t = 1; prog.value(1); st.take = false; xfade(); drawnK = ''; paint(); });
+    togEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('togs'); var k = b.getAttribute('data-t'); st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); st.take = false; xfade(); paint(); });
+    // beside the carriers' column on wide screens, above the row of carriers on narrow ones
+    var cueS = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'left', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x - 6, c.y + c.h * 0.5]; } });
+    var cueSU = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'up', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x + c.w * 1.9, c.y - 4]; } });
+    var cueM = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Drag the family', side: 'right', at: function(){ if(!G) return [0, 0]; var p = ptAt(st.u), q = G.P(p[0], p[1]); return [q[0] + 26, q[1]]; } });
+    var CUES = [cueS, cueSU, cueM];
+    var cue = { active: function(){ return CUES.some(function(c){ return c.active(); }); }, place: function(){ CUES.forEach(function(c){ if(c.active()) c.place(); }); },
+      show: function(){ return (st.tab === 'move' ? cueM : G && G.cars && !G.cars.col ? cueSU : cueS).show(); }, hide: function(u){ CUES.forEach(function(c){ if(c.active()) c.hide(u); }); } };
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+    function setTab(v){
+      player.stop(); cancelAnimationFrame(raf); raf = 0; shownU = st.u; var had = cue.active(); hideCue(false);
+      st.tab = v; st.take = false; head.purpose(PURPOSE[v]);
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      xfade(); layoutNow(true); refHtml(); if(had) cue.show();
     }
-    function more(){
-      var el = $('.dl-more'); if(!el) return;
-      el.innerHTML = '<h3 class="ls-title-l">The types, side by side</h3>' + T.dataTable(['Type', 'How it spreads', 'A real case'], D.ORDER.map(function(k){ return [D.KINDS[k].name, D.KINDS[k].def, D.REAL[k]]; }), 'Diffusion types (CED 3.4)') +
-        '<h3 class="ls-title-l">Kinds of migration</h3>' + T.dataTable(['Kind', 'What it means'], Object.keys(D.MKINDS).map(function(k){ return [D.MKINDS[k].name + (D.MKINDS[k].forced ? ' (forced)' : ' (voluntary)'), D.MKINDS[k].def]; }), 'Forced and voluntary migration (CED 2.11)') +
-        '<p class="bt-small">Country A and every person in the scenes are invented. The real cases are the usual textbook examples.</p>';
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function ease(){
+      if(K.reduced() || st.tab !== 'move'){ shownU = st.u; paint(); return; }
+      if(raf) return;
+      var last = 0;
+      function stp(ts){ if(!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts; var d = st.u - shownU, sp = Math.max(0.5 * dt, Math.abs(d) * 12 * dt); shownU = Math.abs(d) <= sp ? st.u : shownU + Math.sign(d) * sp; paint(); if(shownU !== st.u) raf = requestAnimationFrame(stp); else { raf = 0; paint(); } }
+      raf = requestAnimationFrame(stp);
     }
-    function studio(pane, s){
-      LS = s;
-      var sp = T.studioPane(pane, s, { stage: [$('.dl-fig')], dock: [$('.dl-ctl')], why: [$('.dl-say')], details: [$('.dl-more')] });
-      // Standard frame: the scene is the stage's picker, and the one line on what to do follows it.
-      if(sp.std){
-        sp.chips($('.dl-scene'), { label: 'Show', attr: 'data-k', sel: '.tchip' });
-        var TODO = { diffusion: $('.bt-cue-t') ? $('.bt-cue-t').innerHTML : '', migration: 'Pick a migration idea, then press Play and watch who moves.' };
-        var td = function(){ sp.todo(TODO[scene] || TODO.diffusion); };
-        s.root.addEventListener('click', function(){ setTimeout(td, 0); }, true);
-        td();
-      }
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      sync(); draw(); words();
-      if(s.mode() === 'explore') T.hintSlot(s, $('.dl-go'), 'Start here: press Play', { cls: 'dl-tipslot' });
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.dl-pic')); }
+
+    /* ---------------------------------------------------- the map (both tabs) */
+    function countryG(){
+      var g = G, o = '';
+      if(BASE && BASE.scenery){
+        var SC = BASE.scenery, land = BASE.features.map(function(f){ return '<path d="' + f.d + '"/>'; }).join('');
+        clipP.innerHTML = '<g transform="translate(' + n1(g.ox) + ' ' + n1(g.oy) + ') scale(' + g.k.toFixed(5) + ')">' + land + '</g>';
+        o = '<g transform="translate(' + n1(g.ox) + ' ' + n1(g.oy) + ') scale(' + g.k.toFixed(5) + ')"><path class="dlx-sea" d="' + SC.sea + '"/>' + (SC.borders || []).map(function(d){ return '<path class="dlx-nbr" d="' + d + '"/>'; }).join('') +
+          '<g class="dlx-prov">' + land + '</g>' + (SC.rivers || []).map(function(d){ return '<path class="dlx-river" d="' + d + '"/>'; }).join('') + (SC.lake ? '<path class="dlx-lake" d="' + SC.lake + '"/>' : '') +
+          (SC.hills || []).map(function(p){ return '<path class="dlx-hill" d="M' + (p[0] - 10) + ' ' + (p[1] + 5) + 'L' + p[0] + ' ' + (p[1] - 7) + 'L' + (p[0] + 10) + ' ' + (p[1] + 5) + '"/>'; }).join('') + '</g>';
+      } else o = Object.keys(D.POLY).map(function(id){ return '<path class="dlx-prov1" d="M' + D.POLY[id].map(function(q){ var p = g.P(q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'Z"/>'; }).join('');
+      return o;
     }
-    setMax(); sync(); draw(); words();
-    if(!T.studioOf(host) && window.ResizeObserver){ var t2 = null; new ResizeObserver(function(){ clearTimeout(t2); t2 = setTimeout(draw, 60); }).observe($('.dl-pic')); }
-    return { studio: studio };
+    // roads: each place to its nearest larger place (the network the trait and the people travel on)
+    var PARENT = null;
+    function parents(){
+      if(PARENT) return PARENT; PARENT = {};
+      D.PLACES.forEach(function(p){ if(p.rank === 1) return; var best = null, bd = Infinity; D.PLACES.forEach(function(q){ if(q.rank < p.rank){ var d = Math.hypot(p.x - q.x, p.y - q.y); if(d < bd){ bd = d; best = q.id; } } }); PARENT[p.id] = best; });
+      return PARENT;
+    }
+    function placeR(p){ return ({ 1: 8, 2: 6.5, 3: 5, 4: 3.6 })[p.rank] * clamp(G.k * 1.15, 0.85, 1.3); }
+
+    /* ---------------------------------------------------- Diffusion */
+    var drawnK = '';
+    var DEMO = { relocation: { hearth: 'v9', dest: ['n2', 'n4'] }, contagious: { hearth: 'v13' }, hierarchical: { hearth: 'cap' }, stimulus: { hearth: 'v5' } };
+    function spreadNow(){ var d = DEMO[st.kind]; return D.spread(st.kind, d.hearth, d.dest); }
+    function lit(s, t){ return clamp((t - s + 0.7) / 0.7, 0, 1); }
+    function drawSpreadStatic(){
+      var g = G, f = g.f, o = [];
+      gBg.innerHTML = '<rect class="dlx-paper" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>' + countryG();
+      var par = parents(), roads = [];
+      D.PLACES.forEach(function(p){ var q = par[p.id] && D.BY[par[p.id]]; if(q){ var a = g.P(p.x, p.y), b = g.P(q.x, q.y); roads.push('<path class="dlx-road r' + p.rank + '" d="M' + n1(a[0]) + ' ' + n1(a[1]) + 'L' + n1(b[0]) + ' ' + n1(b[1]) + '"/>'); } });
+      gBg.insertAdjacentHTML('beforeend', roads.join(''));
+      gMid.innerHTML = ''; gTop.innerHTML = ''; EL = {};
+      EL.wave = mk('g', 'dlx-wavegrp', { 'clip-path': 'url(#dlx-clip)' }); gMid.appendChild(EL.wave);
+      EL.links = mk('g', 'dlx-links'); gMid.appendChild(EL.links);
+      EL.places = {};
+      D.PLACES.slice().sort(function(a, b){ return b.rank - a.rank; }).forEach(function(p){
+        var c = g.P(p.x, p.y), r = placeR(p), e = mk('g', 'dlx-pl r' + p.rank);
+        e.innerHTML = '<circle class="dlx-off" cx="' + n1(c[0]) + '" cy="' + n1(c[1]) + '" r="' + n1(r) + '"/>' +
+          '<circle class="dlx-on" cx="' + n1(c[0]) + '" cy="' + n1(c[1]) + '" r="' + n1(r) + '"/>' +
+          '<path class="dlx-chg" d="M' + n1(c[0]) + ' ' + n1(c[1] - r * 1.4) + 'L' + n1(c[0] + r * 1.4) + ' ' + n1(c[1]) + 'L' + n1(c[0]) + ' ' + n1(c[1] + r * 1.4) + 'L' + n1(c[0] - r * 1.4) + ' ' + n1(c[1]) + 'Z"/>';
+        gMid.appendChild(e); EL.places[p.id] = e;
+      });
+      EL.mover = mk('g', 'dlx-mover'); gMid.appendChild(EL.mover);
+      EL.labs = mk('g'); gTop.appendChild(EL.labs);
+      // the four carriers
+      var C0 = g.cars, cards = [];
+      KIND_IDS.forEach(function(k, i){
+        var x = C0.col ? C0.x : C0.x + C0.w * i, y = C0.col ? C0.y + C0.h * i : C0.y, w = C0.col ? C0.w : C0.w - 6, h = C0.h - 8;
+        cards.push('<g class="dlx-card is-' + k + '" data-k="' + k + '"><rect class="dlx-cardbg" x="' + n1(x) + '" y="' + n1(y) + '" width="' + n1(w) + '" height="' + n1(h) + '" rx="12"/>' + carrierArt(k, x + w / 2, y + h * 0.42, Math.min(w * 0.42, h * 0.36)) +
+          T_(x + w / 2, y + h - 10, D.KINDS[k].short, 'dlx-cardl', 'middle', f.small) + '</g>');
+        var bt = carriersEl.children[i], kk = layer.scale(); bt.style.left = n1(x * kk) + 'px'; bt.style.top = n1(y * kk) + 'px'; bt.style.width = n1(w * kk) + 'px'; bt.style.height = n1(h * kk) + 'px';
+      });
+      EL.cards = mk('g'); EL.cards.innerHTML = cards.join(''); gBg.appendChild(EL.cards);
+    }
+    // the carriers, drawn: movers with a truck, two neighbors over a fence, a plane, a recipe card with a change
+    function carrierArt(k, cx, cy, s){
+      var o = '<g class="dlx-art">';
+      if(k === 'relocation') o += '<rect class="a-truck" x="' + n1(cx - s) + '" y="' + n1(cy - s * 0.45) + '" width="' + n1(s * 1.25) + '" height="' + n1(s * 0.75) + '" rx="3"/><path class="a-cab" d="M' + n1(cx + s * 0.3) + ' ' + n1(cy + s * 0.3) + 'V' + n1(cy - s * 0.2) + 'H' + n1(cx + s * 0.75) + 'L' + n1(cx + s) + ' ' + n1(cy + s * 0.05) + 'V' + n1(cy + s * 0.3) + 'Z"/><circle class="a-wheel" cx="' + n1(cx - s * 0.6) + '" cy="' + n1(cy + s * 0.36) + '" r="' + n1(s * 0.16) + '"/><circle class="a-wheel" cx="' + n1(cx + s * 0.6) + '" cy="' + n1(cy + s * 0.36) + '" r="' + n1(s * 0.16) + '"/><rect class="a-box" x="' + n1(cx - s * 0.8) + '" y="' + n1(cy - s * 0.75) + '" width="' + n1(s * 0.4) + '" height="' + n1(s * 0.3) + '"/><rect class="a-box" x="' + n1(cx - s * 0.32) + '" y="' + n1(cy - s * 0.7) + '" width="' + n1(s * 0.34) + '" height="' + n1(s * 0.25) + '"/>';
+      else if(k === 'contagious') o += person(cx - s * 0.6, cy, s * 0.5, 'a-p1') + person(cx + s * 0.6, cy, s * 0.5, 'a-p2') + '<path class="a-fence" d="M' + n1(cx - s * 0.25) + ' ' + n1(cy + s * 0.45) + 'V' + n1(cy - s * 0.05) + 'M' + n1(cx) + ' ' + n1(cy + s * 0.45) + 'V' + n1(cy - s * 0.12) + 'M' + n1(cx + s * 0.25) + ' ' + n1(cy + s * 0.45) + 'V' + n1(cy - s * 0.05) + 'M' + n1(cx - s * 0.35) + ' ' + n1(cy + s * 0.1) + 'H' + n1(cx + s * 0.35) + 'M' + n1(cx - s * 0.35) + ' ' + n1(cy + s * 0.32) + 'H' + n1(cx + s * 0.35) + '"/><path class="a-talk" d="M' + n1(cx - s * 0.3) + ' ' + n1(cy - s * 0.55) + 'q' + n1(s * 0.3) + ' ' + n1(-s * 0.25) + ' ' + n1(s * 0.6) + ' 0"/>';
+      else if(k === 'hierarchical') o += '<path class="a-plane" d="M' + n1(cx - s) + ' ' + n1(cy + s * 0.05) + 'L' + n1(cx + s * 0.75) + ' ' + n1(cy - s * 0.05) + 'Q' + n1(cx + s) + ' ' + n1(cy) + ' ' + n1(cx + s * 0.75) + ' ' + n1(cy + s * 0.12) + 'L' + n1(cx - s) + ' ' + n1(cy + s * 0.2) + 'Z M' + n1(cx - s * 0.05) + ' ' + n1(cy) + 'L' + n1(cx - s * 0.4) + ' ' + n1(cy - s * 0.6) + 'L' + n1(cx - s * 0.15) + ' ' + n1(cy - s * 0.6) + 'L' + n1(cx + s * 0.3) + ' ' + n1(cy) + 'Z M' + n1(cx - s * 0.05) + ' ' + n1(cy + s * 0.15) + 'L' + n1(cx - s * 0.4) + ' ' + n1(cy + s * 0.7) + 'L' + n1(cx - s * 0.15) + ' ' + n1(cy + s * 0.7) + 'L' + n1(cx + s * 0.3) + ' ' + n1(cy + s * 0.15) + 'Z"/><path class="a-hop" d="M' + n1(cx - s * 1.05) + ' ' + n1(cy + s * 0.75) + 'Q' + n1(cx) + ' ' + n1(cy - s * 1.1) + ' ' + n1(cx + s * 1.05) + ' ' + n1(cy + s * 0.75) + '"/>';
+      else o += '<rect class="a-card" x="' + n1(cx - s * 0.75) + '" y="' + n1(cy - s * 0.6) + '" width="' + n1(s * 1.5) + '" height="' + n1(s * 1.15) + '" rx="3"/><path class="a-lines" d="M' + n1(cx - s * 0.55) + ' ' + n1(cy - s * 0.3) + 'H' + n1(cx + s * 0.45) + 'M' + n1(cx - s * 0.55) + ' ' + n1(cy - s * 0.05) + 'H' + n1(cx + s * 0.2) + 'M' + n1(cx - s * 0.55) + ' ' + n1(cy + s * 0.2) + 'H' + n1(cx + s * 0.35) + '"/><path class="a-cross" d="M' + n1(cx - s * 0.6) + ' ' + n1(cy - s * 0.12) + 'L' + n1(cx + s * 0.3) + ' ' + n1(cy + s * 0.02) + '"/><path class="a-pen" d="M' + n1(cx + s * 0.45) + ' ' + n1(cy + s * 0.55) + 'L' + n1(cx + s * 0.95) + ' ' + n1(cy - s * 0.25) + '"/>';
+      return o + '</g>';
+    }
+    function person(x, y, s, cls){ return '<circle class="' + cls + '" cx="' + n1(x) + '" cy="' + n1(y - s * 0.55) + '" r="' + n1(s * 0.3) + '"/><path class="' + cls + '" d="M' + n1(x - s * 0.45) + ' ' + n1(y + s * 0.9) + 'Q' + n1(x - s * 0.45) + ' ' + n1(y - s * 0.15) + ' ' + n1(x) + ' ' + n1(y - s * 0.15) + 'Q' + n1(x + s * 0.45) + ' ' + n1(y - s * 0.15) + ' ' + n1(x + s * 0.45) + ' ' + n1(y + s * 0.9) + 'Z"/>'; }
+    function paintSpread(){
+      var g = G, f = g.f, sp = spreadNow(), t = st.t, kind = st.kind, par = parents();
+      if(drawnK !== kind){ drawnK = kind; [].forEach.call(EL.cards.children, function(c){ c.classList.toggle('is-sel', c.getAttribute('data-k') === kind); }); [].forEach.call(carriersEl.children, function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === kind)); }); }
+      var n = 0, H0 = D.BY[sp.hearth];
+      D.PLACES.forEach(function(p){ var s = sp.steps[p.id], e = EL.places[p.id], a = s ? lit(s, t) : 0, ch = !!sp.changed[p.id];
+        var key = (Math.round(a * 50) / 50) + '|' + ch + '|' + (s || 0);
+        if(e._k !== key){ e._k = key; e.querySelector('.dlx-on').style.opacity = ch ? 0 : a.toFixed(2); e.querySelector('.dlx-chg').style.opacity = ch ? a.toFixed(2) : 0; e.classList.toggle('is-lit', a >= 0.5); e.setAttribute('data-s', s && a >= 0.5 ? String(s) : ''); }
+        if(a >= 0.5) n++; });
+      // how it travels: a wave (contagious, stimulus), hops down the sizes (hierarchical), movers on a long arrow (relocation)
+      var hc = g.P(H0.x, H0.y), wave = '', links = [], mover = '';
+      if(kind === 'contagious' || kind === 'stimulus'){ var R = Math.max(0, (t - 1)) * 100 * g.k; wave = '<circle class="dlx-wave' + (kind === 'stimulus' ? ' is-stim' : '') + '" cx="' + n1(hc[0]) + '" cy="' + n1(hc[1]) + '" r="' + n1(Math.max(1, R)) + '"/>'; }
+      if(kind === 'hierarchical'){ D.PLACES.forEach(function(p){ var s = sp.steps[p.id]; if(!s || s === 1) return; var a = lit(s, t); if(a <= 0) return; var from = p.rank === 2 ? H0 : D.BY[par[p.id]] || H0, A0 = g.P(from.x, from.y), B0 = g.P(p.x, p.y), ex = A0[0] + (B0[0] - A0[0]) * a, ey = A0[1] + (B0[1] - A0[1]) * a; links.push('<path class="dlx-hopl r' + p.rank + '" d="M' + n1(A0[0]) + ' ' + n1(A0[1]) + 'L' + n1(ex) + ' ' + n1(ey) + '"/>'); }); }
+      if(kind === 'relocation'){ var mf = clamp(t - 1, 0, 1); sp.arrows.forEach(function(ar, i){ var A1 = g.P(D.BY[ar[0]].x, D.BY[ar[0]].y), B1 = g.P(D.BY[ar[1]].x, D.BY[ar[1]].y), bend = i % 2 ? -40 : 40, mx = (A1[0] + B1[0]) / 2, my = (A1[1] + B1[1]) / 2, dx = B1[0] - A1[0], dy = B1[1] - A1[1], L = Math.hypot(dx, dy) || 1, cx = mx - dy / L * bend, cy = my + dx / L * bend;
+          var q = function(tt){ return [(1 - tt) * (1 - tt) * A1[0] + 2 * (1 - tt) * tt * cx + tt * tt * B1[0], (1 - tt) * (1 - tt) * A1[1] + 2 * (1 - tt) * tt * cy + tt * tt * B1[1]]; }, pts = []; for(var j = 0; j <= 20; j++) pts.push(q(mf * j / 20));
+          links.push('<path class="dlx-movel" d="M' + pts.map(function(p0){ return n1(p0[0]) + ' ' + n1(p0[1]); }).join(' L') + '"/>');
+          if(mf > 0 && mf < 1){ var tp = q(mf); mover += '<g class="dlx-truck" transform="translate(' + n1(tp[0]) + ' ' + n1(tp[1]) + ')"><rect x="-9" y="-7" width="12" height="9" rx="1.5"/><path d="M3 2V-4H7L9 -1V2Z"/><circle cx="-5" cy="3" r="2.2"/><circle cx="5" cy="3" r="2.2"/></g>'; } }); }
+      EL.wave.innerHTML = wave; EL.links.innerHTML = links.join(''); EL.mover.innerHTML = mover;
+      // labels: the hearth, and (relocation) the far cities the movers reached
+      var boxes = [], lb = [];
+      lb.push(pill(hc[0], hc[1] + (H0.y > 300 ? -22 : 24), 'Hearth', f.pill, 'is-hearth', boxes));
+      if(kind === 'relocation' && t >= 2) sp.arrows.forEach(function(ar){ var b = D.BY[ar[1]], c = g.P(b.x, b.y), bb = [c[0] - 40, c[1] + 14, c[0] + 40, c[1] + 38]; if(free(bb, boxes)) lb.push(pill(c[0], c[1] + 26, 'Movers settle', f.pill, 'is-move', boxes)); });
+      EL.labs.innerHTML = lb.join('');
+      G.drawn = { n: n, t: t, kind: kind };
+      var k = Math.floor(t + 1e-6), parts;
+      var what = { relocation: ['the hearth: one village', 'movers carry it far away', 'the places between skip it', 'the places between skip it'],
+        contagious: ['the hearth', 'the nearest places first', 'then their neighbors', 'still spreading outward'],
+        hierarchical: ['it starts in the capital', 'every big city next', 'then the towns', 'villages last, even nearby ones'],
+        stimulus: ['the hearth', 'neighbors change the idea', 'each place makes its own version', 'the idea spread, changed'] }[kind][Math.min(3, k - 1)];
+      if(g.phone) what = { 'villages last, even nearby ones': 'villages last', 'each place makes its own version': 'own versions', 'neighbors change the idea': 'changed by neighbors', 'the places between skip it': 'places between skipped', 'movers carry it far away': 'movers carry it far' }[what] || what;
+      if(kind === 'relocation' && t < 2 && t > 1.05) what = 'movers on the road';
+      parts = [{ t: D.KINDS[kind].short, role: kind }, { t: 'Step ' + k + ': ' + what, role: 'step' }, { t: n + ' of ' + D.PLACES.length + ' places', role: 'count' }];
+      if(st.take) cause.take({ relocation: 'Relocation: people carried it to far cities; the places in between never got it.', contagious: 'Contagious creeps from neighbor to neighbor, whatever the size of the place.', hierarchical: 'Hierarchical jumps between the biggest places first, then down the sizes.', stimulus: 'Stimulus: the idea spread outward, but each place changed it to fit.' }[kind]);
+      else cause.set(parts);
+      live.textContent = cause.text();
+      svg.setAttribute('aria-label', 'Map of Country A, an invented country: ' + D.KINDS[kind].name.toLowerCase() + ' at step ' + k + ', ' + n + ' of ' + D.PLACES.length + ' places have the trait.');
+      prog.name('Step ' + k + ' of 4');
+    }
+
+    /* ---------------------------------------------------- Migration */
+    function placeWord(u){ var o = st.opp && u >= uAt(TOWN_AT) - 0.003, town = Math.abs(u - uAt(TOWN_AT)) < 0.03, pass = Math.abs(u - uAt(PASS_AT)) < 0.05;
+      return u <= 0.02 ? 'at home in the village' : u >= 0.995 ? 'in the port city' : o ? 'staying in the town for its new jobs' : town ? 'in the town on the road' : pass ? 'crossing the mountain pass' : 'on the road'; }
+    function drawMoveStatic(){
+      var g = G, f = g.f;
+      gBg.innerHTML = '<rect class="dlx-paper" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>' + countryG();
+      gMid.innerHTML = ''; gTop.innerHTML = ''; EL = {};
+      // places, quiet
+      var pl = []; D.PLACES.forEach(function(p){ var c = g.P(p.x, p.y); pl.push('<circle class="dlx-q r' + p.rank + '" cx="' + n1(c[0]) + '" cy="' + n1(c[1]) + '" r="' + n1(placeR(p) * 0.8) + '"/>'); });
+      gBg.insertAdjacentHTML('beforeend', pl.join(''));
+      // the road
+      EL.road = mk('path', 'dlx-route'); gMid.appendChild(EL.road);
+      EL.roadDone = mk('path', 'dlx-routed'); gMid.appendChild(EL.roadDone);
+      // the mountain pass
+      var mp = g.P(ROUTE[PASS_AT][0], ROUTE[PASS_AT][1]), m = [];
+      for(var i = -3; i <= 3; i++){ var x = mp[0] + i * 12 * g.k * 1.4, y = mp[1] + Math.abs(i) * 4 - 4, s = (16 - Math.abs(i) * 2) * clamp(g.k, 0.7, 1.4); m.push('<path class="dlx-mtn" d="M' + n1(x - s * 0.8) + ' ' + n1(y + s * 0.5) + 'L' + n1(x) + ' ' + n1(y - s * 0.6) + 'L' + n1(x + s * 0.8) + ' ' + n1(y + s * 0.5) + 'Z"/><path class="dlx-snow" d="M' + n1(x - s * 0.25) + ' ' + n1(y - s * 0.25) + 'L' + n1(x) + ' ' + n1(y - s * 0.6) + 'L' + n1(x + s * 0.25) + ' ' + n1(y - s * 0.25) + 'Z"/>'); }
+      gMid.insertAdjacentHTML('beforeend', m.join(''));
+      // home: a dry field and a closed shop; the town; the port city with a factory, a university and the harbor
+      var hm = g.P(ROUTE[0][0], ROUTE[0][1]), tn = g.P(ROUTE[TOWN_AT][0], ROUTE[TOWN_AT][1]), ct = g.P(ROUTE[ROUTE.length - 1][0], ROUTE[ROUTE.length - 1][1]), z = clamp(g.k * 1.1, 0.75, 1.5);
+      var a = [];
+      a.push('<g class="dlx-home"><rect class="dlx-field" x="' + n1(hm[0] - 18 * z) + '" y="' + n1(hm[1] + 8 * z) + '" width="' + n1(34 * z) + '" height="' + n1(14 * z) + '" rx="2"/><path class="dlx-crack" d="M' + n1(hm[0] - 14 * z) + ' ' + n1(hm[1] + 14 * z) + 'l6 4 5 -5 6 6 6 -4"/><path class="dlx-hut" d="M' + n1(hm[0] - 9 * z) + ' ' + n1(hm[1] + 2 * z) + 'l9 -10 9 10Z"/></g>');
+      EL.town = mk('g', 'dlx-town'); gMid.appendChild(EL.town);
+      a.push('<g class="dlx-city"><rect class="dlx-fac" x="' + n1(ct[0] - 26 * z) + '" y="' + n1(ct[1] - 16 * z) + '" width="' + n1(20 * z) + '" height="' + n1(14 * z) + '"/><rect class="dlx-fac" x="' + n1(ct[0] - 12 * z) + '" y="' + n1(ct[1] - 26 * z) + '" width="' + n1(4 * z) + '" height="' + n1(12 * z) + '"/><path class="dlx-uni" d="M' + n1(ct[0] + 2 * z) + ' ' + n1(ct[1] - 4 * z) + 'h' + n1(22 * z) + 'v-' + n1(10 * z) + 'l-' + n1(11 * z) + ' -' + n1(7 * z) + 'l-' + n1(11 * z) + ' ' + n1(7 * z) + 'z"/><circle class="dlx-cityc" cx="' + n1(ct[0]) + '" cy="' + n1(ct[1]) + '" r="' + n1(7 * z) + '"/></g>');
+      gMid.insertAdjacentHTML('beforeend', a.join(''));
+      EL.kin = mk('g', 'dlx-kin'); gMid.appendChild(EL.kin);
+      EL.stay = mk('g', 'dlx-stay'); gMid.appendChild(EL.stay);
+      EL.fam = mk('g', 'dlx-fam'); gMid.appendChild(EL.fam);
+      EL.tags = mk('g'); gTop.appendChild(EL.tags);
+      EL.tn = tn; EL.ct = ct; EL.hm = hm; EL.mp = mp; EL.z = z;
+      oppTap.place([tn[0] - 20 * z, tn[1] - 52 * z, 40 * z, 30 * z]);
+      var kk = layer.scale(); togEl.style.left = n1(12 * kk) + 'px'; togEl.style.top = n1(10 * kk) + 'px';
+    }
+    function paintMove(){
+      var g = G, f = g.f, u = shownU, z = EL.z, tn = EL.tn, ct = EL.ct, hm = EL.hm, mp = EL.mp;
+      var full = [], done = [], mx = maxU();
+      for(var v = 0; v <= 1.0001; v += 0.01){ var p = ptAt(v), q = g.P(p[0], p[1]); full.push(n1(q[0]) + ' ' + n1(q[1])); if(v <= u + 1e-6) done.push(n1(q[0]) + ' ' + n1(q[1])); }
+      EL.road.setAttribute('d', 'M' + full.join(' L')); EL.road.classList.toggle('is-cut', st.opp);
+      EL.roadDone.setAttribute('d', done.length > 1 ? 'M' + done.join(' L') : '');
+      // the town: new jobs (a factory sign) when the opportunity is on; a home where they lived for step migration
+      EL.town.innerHTML = '<rect class="dlx-tb" x="' + n1(tn[0] - 12 * z) + '" y="' + n1(tn[1] - 12 * z) + '" width="' + n1(10 * z) + '" height="' + n1(10 * z) + '"/><rect class="dlx-tb" x="' + n1(tn[0] + 1 * z) + '" y="' + n1(tn[1] - 16 * z) + '" width="' + n1(11 * z) + '" height="' + n1(14 * z) + '"/>' +
+        (st.opp ? '<rect class="dlx-jobs" x="' + n1(tn[0] - 14 * z) + '" y="' + n1(tn[1] - 30 * z) + '" width="' + n1(28 * z) + '" height="' + n1(12 * z) + '" rx="3"/><path class="dlx-jobsk" d="M' + n1(tn[0] - 8 * z) + ' ' + n1(tn[1] - 24 * z) + 'h' + n1(16 * z) + '"/>' : '');
+      var pastTown = u >= uAt(TOWN_AT) - 0.003;
+      EL.stay.innerHTML = st.step && pastTown && !st.opp ? '<path class="dlx-stayh" d="M' + n1(tn[0] - 7 * z) + ' ' + n1(tn[1] + 14 * z) + 'v-7 l7 -6 7 6 v7z"/>' : '';
+      // relatives already in the city (chain migration)
+      var kin = ''; if(st.chain) for(var i = 0; i < 4; i++) kin += figure1(ct[0] - 16 * z + i * 9 * z, ct[1] + 16 * z, 6 * z, 'dlx-kinp');
+      EL.kin.innerHTML = kin;
+      var fp = g.P(ptAt(u)[0], ptAt(u)[1]), fz = clamp(g.k * 1.2, 0.85, 1.4);
+      EL.fam.innerHTML = figure1(fp[0] - 9 * fz, fp[1] - 26 * fz, 9 * fz, 'dlx-famp') + figure1(fp[0] + 2 * fz, fp[1] - 27 * fz, 9.5 * fz, 'dlx-famp is-b') + figure1(fp[0] + 11 * fz, fp[1] - 23 * fz, 6 * fz, 'dlx-famp is-c') + '<rect class="dlx-bundle" x="' + n1(fp[0] - 20 * fz) + '" y="' + n1(fp[1] - 29 * fz) + '" width="' + n1(7 * fz) + '" height="' + n1(6 * fz) + '" rx="1.5"/>';
+      // tags: push at home, pull at the city, the obstacle, the opportunity, step and chain (kept apart)
+      var boxes = [], tg = [], fam0 = g.P(ptAt(u)[0], ptAt(u)[1]);
+      function put(x, y, t, cls, alts){ var tries = [[x, y]].concat(alts || []); for(var j = 0; j < tries.length; j++){ var w = tw(t, f.pill, 900) + 14, h = f.pill + 10, b = [clamp(tries[j][0] - w / 2, 4, g.W - w - 4), clamp(tries[j][1] - h / 2, 4, g.H - h - 4)]; b = [b[0], b[1], b[0] + w, b[1] + h]; if(free(b, boxes)){ tg.push(pill(tries[j][0], tries[j][1], t, f.pill, cls, boxes)); return true; } } return false; }
+      put(mp[0], mp[1] + 32 * z, 'Obstacle: mountain pass', 'is-obst', [[mp[0] + 20, mp[1] + 54 * z], [mp[0], mp[1] - 36 * z], [mp[0] + 30, mp[1] - 58 * z]]);
+      put(hm[0], hm[1] + 40 * z, 'Push: drought', 'is-push', [[hm[0], hm[1] - 38 * z], [hm[0], hm[1] + 64 * z], [hm[0] + 20, hm[1] - 60 * z]]);
+      put(ct[0], ct[1] - 44 * z, 'Pull: jobs, a university', 'is-pull', [[ct[0] - 40, ct[1] - 48 * z], [ct[0], ct[1] + 44 * z], [ct[0] - 30, ct[1] - 70 * z]]);
+      if(st.opp) put(tn[0], tn[1] - 66 * z, 'Opportunity: new jobs', 'is-opp', [[tn[0], tn[1] + 32 * z], [tn[0], tn[1] + 56 * z], [tn[0] + 40, tn[1] - 88 * z], [tn[0] - 20, tn[1] + 78 * z]]);
+      else if(st.step && pastTown) put(tn[0], tn[1] + 32 * z, 'Lived here 2 years', 'is-step', [[tn[0], tn[1] - 40 * z]]);
+      // the town tap says what it does (review 2026-12-23, should fix 9), until the jobs are on
+      if(!st.opp) put(tn[0], tn[1] - 66 * z, 'Tap: new jobs here', 'is-opp is-hint', [[tn[0], tn[1] + 32 * z], [tn[0] + 40, tn[1] - 88 * z]]);
+      if(st.chain) put(ct[0], ct[1] + 40 * z, 'Relatives already here', 'is-chain', [[ct[0] - 50, ct[1] + 40 * z], [ct[0] - 60, ct[1] + 64 * z], [ct[0] - 40, ct[1] - 92 * z], [ct[0] - 110, ct[1] + 20 * z], [ct[0] - 80, ct[1] + 86 * z]]);
+      EL.tags.innerHTML = tg.join('');
+      G.drawn = { u: u, where: placeWord(u), tags: tg.length };
+      var w = placeWord(u), parts;
+      var atTown = Math.abs(u - uAt(TOWN_AT)) < 0.03, onPass = Math.abs(u - uAt(PASS_AT)) < 0.05;
+      if(u <= 0.02) parts = [{ t: 'Push: drought, few jobs', role: 'push' }, { t: 'pull: jobs in the city', role: 'pull' }, { t: 'they decide to move', role: 'q' }];
+      else if(st.opp && u >= uAt(TOWN_AT) - 0.003) parts = [{ t: 'Push: drought', role: 'push' }, { t: 'intervening opportunity: jobs in the town', role: 'opp' }, { t: 'they stay', role: 'q' }];
+      else if(atTown && st.step) parts = [{ t: 'Step migration', role: 'step' }, { t: 'village → town first', role: 'q' }, { t: 'then on to the city', role: 'pull' }];
+      else if(onPass) parts = [{ t: 'Intervening obstacle', role: 'obst' }, { t: 'the mountain pass costs time and money', role: 'q' }];
+      else if(u >= 0.995) parts = [{ t: g.phone ? 'Pull: jobs, a university' : 'Pull: factory jobs, a university', role: 'pull' }].concat(st.chain ? [{ t: g.phone ? 'chain: relatives here' : 'chain migration: relatives already here', role: 'chain' }] : []).concat(st.step ? [{ t: g.phone ? 'step: via the town' : 'step migration: via the town', role: 'step' }] : []).concat(st.chain || st.step ? [] : [{ t: 'they arrive', role: 'q' }]);
+      else parts = [{ t: 'Push: drought', role: 'push' }, { t: 'on the road', role: 'q' }, { t: 'pull: the city', role: 'pull' }];
+      if(st.take) cause.take(st.opp ? 'An intervening opportunity: jobs on the way can stop a move short of where people meant to go.' : 'Push factors at home and pull factors at the city set the move; obstacles on the way slow it or stop it.');
+      else cause.set(parts);
+      live.textContent = cause.text();
+      svg.setAttribute('aria-label', 'Map of Country A, an invented country: a family ' + w + ' on the road from a dry village to a port city' + (st.opp ? '; the town on the road has new jobs' : '') + (st.chain ? '; relatives already live in the city' : '') + '.');
+    }
+    function figure1(x, y, s, cls){ return '<circle class="' + cls + '" cx="' + n1(x) + '" cy="' + n1(y - s * 0.7) + '" r="' + n1(s * 0.35) + '"/><path class="' + cls + '" d="M' + n1(x - s * 0.45) + ' ' + n1(y + s * 0.5) + 'Q' + n1(x - s * 0.45) + ' ' + n1(y - s * 0.3) + ' ' + n1(x) + ' ' + n1(y - s * 0.3) + 'Q' + n1(x + s * 0.45) + ' ' + n1(y - s * 0.3) + ' ' + n1(x + s * 0.45) + ' ' + n1(y + s * 0.5) + 'Z"/>'; }
+
+    /* ---------------------------------------------------- paint and layout */
+    var drawnTab = '';
+    function paint(){
+      if(!G) return;
+      var sp = st.tab === 'spread', key = st.tab + '|' + G.W + 'x' + G.H + '|' + !!BASE;
+      carriersEl.hidden = !sp; timeRow.hidden = !sp; fam.hide(sp); oppTap.el.hidden = sp; togEl.hidden = sp;
+      if(drawnTab !== key){ drawnTab = key; drawnK = ''; if(sp) drawSpreadStatic(); else drawMoveStatic(); }
+      if(sp) paintSpread(); else { paintMove(); fam.place(); }
+      if(cue.active()) cue.place();
+    }
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0; G = geo(W);
+      sceneBox.style.height = G.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawnTab = ''; paint();
+      if(cue.active()) cue.place(); if(tour && tour.active()) tour.place();
+    }
+    ONBASE.push(function(){ if(G){ drawnTab = ''; paint(); } });
+
+    /* ---------------------------------------------------- Show me how */
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = st.tab === 'spread' ? [
+        { id: 'carrier', text: 'Tap a carrier: movers with a truck, neighbors talking, a plane between big cities, or a changed recipe.', target: function(){ return carriersEl.children[0]; } },
+        { id: 'time', text: 'Drag the time bar, or press Play, to watch places take up the trait step by step.', target: function(){ return prog.el; } }]
+        : [{ id: 'family', text: 'Drag the family along the road: push factors at home, an obstacle on the way, pull factors at the city.', target: function(){ return fam.knob || fam.el; } },
+           { id: 'opp', text: 'Tap the town on the road to give it new jobs: an intervening opportunity can stop the move there.', target: function(){ return oppTap.el; } },
+           { id: 'togs', text: 'Step migration: they live in the town first. Chain migration: relatives already wait in the city.', target: function(){ return togEl; } }];
+      tour = K.tour({ key: 'aphug-dl-' + st.tab, label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      ref.innerHTML = '<p class="dlx-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-h">Kinds of diffusion</h3>' +
+        T.dataTable(['Kind', 'What it is', 'The pattern on a map', 'A real case'], KIND_IDS.map(function(k){ return [D.KINDS[k].name, D.KINDS[k].def, D.KINDS[k].clue, D.REAL[k]]; }), 'Relocation and the three kinds of expansion diffusion') +
+        '<p>Relocation diffusion moves a trait with people who move; the place they left can lose it. Expansion diffusion keeps the trait at the hearth while it spreads: contagious, hierarchical and stimulus are kinds of expansion. Real diffusion often mixes kinds (hierarchical between cities, then contagious around each one); Test yourself has mixed maps. A spread from small places up to big ones is sometimes called reverse hierarchical diffusion.</p>' +
+        '<h3 class="ls-h">Why people move</h3>' +
+        '<p><b>Push factors</b> drive people away from a place (drought, few jobs, conflict); <b>pull factors</b> draw them to a place (jobs, schools, safety, family). An <b>intervening obstacle</b> makes a move harder (mountains, a closed border, the cost of travel); an <b>intervening opportunity</b> is a reason to stop on the way, such as jobs in a town before the planned destination. <b>Step migration</b> moves in stages (village, town, city); <b>chain migration</b> follows relatives or neighbors who moved before.</p>' +
+        '<p><b>Forced migration</b> is moving because of threat or force; <b>voluntary migration</b> is a choice. A <b>refugee</b> has fled across an international border because of persecution or conflict; an <b>asylum seeker</b> has asked for protection in another country and waits for a decision; an <b>internally displaced person</b> was forced to move but stayed inside their own country.</p>' +
+        '<h3 class="ls-h">Ravenstein’s laws of migration (1885 and 1889)</h3>' +
+        '<p>Most migrants move a short distance; those who move far usually head for large centers of trade and industry; each migration flow produces a counterflow; most migration is from rural to urban areas; and Ravenstein found that women migrated more than men over short distances, men more over long ones. Test yourself practices them with an invented survey.</p>' +
+        '<p class="ls-sub">Country A, its places and the family are invented. Ideas: Lee (1966), push, pull and intervening obstacles; Stouffer (1940), intervening opportunities.</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+    refHtml();
+
+    var rz = 0;
+    function resized(){ clearTimeout(rz); rz = setTimeout(function(){ if(onScreen) layoutNow(); }, 60); }
+    window.addEventListener('resize', resized);
+    if(window.ResizeObserver) new ResizeObserver(resized).observe(sceneBox);
+    sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
+    function shownFn(m){
+      st.mode = m; onScreen = m === 'explore';
+      if(onScreen){ setTimeout(function(){ layoutNow(true); cue.show(); }, 40); startTour(false); }
+      else { player.stop(); cancelAnimationFrame(raf); raf = 0; shownU = st.u; stopTour(); hideCue(false); }
+    }
+    window.__dlx = { G: function(){ return G; }, S: function(){ return st; }, busy: function(){ return !!raf || player.playing(); }, shownU: function(){ return shownU; }, base: function(){ return !!BASE; },
+      set: function(o){ player.stop(); cancelAnimationFrame(raf); raf = 0; if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.kind){ st.kind = o.kind; drawnK = ''; }
+        if(o.t != null){ st.t = o.t; prog.value(o.t); }
+        ['opp', 'step', 'chain'].forEach(function(k){ if(o[k] != null){ st[k] = o[k]; if(k === 'opp') oppTap.pressed(o[k]); else togEl.querySelector('[data-t="' + k + '"]').setAttribute('aria-pressed', String(o[k])); } });
+        if(o.u != null){ st.u = Math.min(o.u, maxU()); shownU = st.u; fam.value(st.u); }
+        st.take = !!o.take; paint(); },
+      walk: function(u){ st.u = Math.min(u, maxU()); fam.value(st.u); ease(); }, spread: spreadNow, lit: lit, uAt: uAt, ptAt: ptAt, TOWN_AT: TOWN_AT, PASS_AT: PASS_AT };
+    return { stage: stage, ref: ref, shown: shownFn, ready: function(s){ LS = s; setTimeout(function(){ layoutNow(true); }, 30); } };
   }
 
   /* ------------------------------------------------------ test yourself */

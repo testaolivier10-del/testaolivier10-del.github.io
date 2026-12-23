@@ -132,6 +132,56 @@
     };
   }
 
+  /* ------------------------------------------- Explore's road (review 2026-12-23, M3 and should fix 14) */
+  /* The birth and death rate curves Explore draws along the road, s = 0.5 to 5.5 (monotone cubic through teaching
+     points). The stage on the road is read from the ROUNDED rates the pills print, by the drill's own rule
+     (ApHugCalc.transitionStage), so the tag, the RNI sign and the drill never disagree. The points put each change of
+     stage near a band edge (1.5, 2.5, 3.5, 4.5); the curves cross at 4.5, so stage 4 always has RNI >= 0 and stage 5
+     has RNI < 0. EDGES are where the stage actually changes, and the bands are drawn there. */
+  var CURVE = [[0.5, 41, 39], [1, 40.5, 36.5], [1.5, 40, 20], [2, 38, 14], [2.5, 30, 10.5], [3, 22, 8.5], [3.5, 13.5, 8.5], [4, 11, 9], [4.5, 9.5, 9.5], [5, 8, 11], [5.5, 7.6, 11.6]];
+  function mono(k){
+    var X = CURVE.map(function(p){ return p[0]; }), Y = CURVE.map(function(p){ return p[k]; }), n = X.length, d = [], m = [];
+    for(var i = 0; i < n - 1; i++) d.push((Y[i + 1] - Y[i]) / (X[i + 1] - X[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for(var j = 1; j < n - 1; j++) m[j] = d[j - 1] * d[j] <= 0 ? 0 : (d[j - 1] + d[j]) / 2;
+    for(var q = 0; q < n - 1; q++){ if(d[q] === 0){ m[q] = m[q + 1] = 0; continue; } var a = m[q] / d[q], b = m[q + 1] / d[q], h = a * a + b * b; if(h > 9){ var t = 3 / Math.sqrt(h); m[q] = t * a * d[q]; m[q + 1] = t * b * d[q]; } }
+    return function(x){
+      var i = 0; while(i < n - 2 && x > X[i + 1]) i++;
+      var hh = X[i + 1] - X[i], t = Math.max(0, Math.min(1, (x - X[i]) / hh)), t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * Y[i] + (t3 - 2 * t2 + t) * hh * m[i] + (-2 * t3 + 3 * t2) * Y[i + 1] + (t3 - t2) * hh * m[i + 1];
+    };
+  }
+  var BIRTH = mono(1), DEATH = mono(2);
+  function rateAt(s){ return { cbr: BIRTH(s), cdr: DEATH(s) }; }
+  /* What the pills and the cause line print at road position s: whole rates, the RNI from them, the doubling time and
+     the stage those printed rates are consistent with. */
+  function roadAt(s){
+    var b = Math.round(BIRTH(s)), d = Math.round(DEATH(s)), rn = (b - d) / 10;
+    return { b: b, d: d, rni: rn, dbl: rn > 0.05 ? Math.round(70 / rn) : null, stage: stageOf(b, d) };
+  }
+  var EDGES = (function(){
+    var e = [0.5], prev = 1;
+    for(var i = 0; i <= 2500; i++){ var s = 0.5 + 5 * i / 2500, k = stageOf(Math.round(BIRTH(s)), Math.round(DEATH(s))); if(k !== prev){ e.push(+s.toFixed(3)); prev = k; } }
+    e.push(5.5);
+    return e;
+  })();
+  /* Whole percents that add to 100 (largest remainder), for the three brackets (review should fix 7). */
+  function pct100(xs){
+    var tot = xs.reduce(function(a, b){ return a + b; }, 0) || 1, raw = xs.map(function(x){ return x / tot * 100; }), out = raw.map(Math.floor);
+    var left = 100 - out.reduce(function(a, b){ return a + b; }, 0), ord = raw.map(function(x, i){ return [x - Math.floor(x), i]; }).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; });
+    for(var k = 0; k < left; k++) out[ord[k % ord.length][1]]++;
+    return out;
+  }
+  /* Generations: what a ten-year generation aged lo to lo + 9 means for the town (review M4). Once the band reaches 65
+     its people start to retire. */
+  function genNeed(lo, kind){
+    var hi = lo + 9, boom = kind !== 'notch';
+    if(lo >= 65) return { life: 'old', text: boom ? 'more care needed' : 'less care needed' };
+    if(hi >= 65) return { life: 'old', text: boom ? 'many retiring: more pensions and care' : 'fewer retiring: less pension and care cost' };
+    if(lo >= 15) return { life: 'work', text: boom ? 'more jobs needed' : 'fewer new workers' };
+    return { life: 'young', text: boom ? 'more schools needed' : 'school places to spare' };
+  }
+
   /* ----------------------------------------------------------- drills */
   // Skill ids from the CED (docs/aphug-ced-map.json, practices).
   var SK = { cbr: '3.A', cdr: '3.A', rni: '3.A', dbl: '3.C', nmr: '3.A', total: '3.A', youth: '3.A', elderly: '3.A', ratio: '3.A', migrate: '3.C', needs: '3.E', stage: '2.E', cause: '1.B', shape: '3.B', future: '3.E', read: '3.B', born: '3.C', cause2: '2.B' };
@@ -200,10 +250,11 @@
       num('nmr', 'Growth rate with migration, as a percent', gr, 1, [{ value: R, why: 'That is the RNI. Add the net migration rate before you divide by 10.' }, { value: (cbr - cdr - nmr) / 10, why: 'Net migration is ' + (up ? 'added' : 'negative, so it lowers growth') + ': growth = (CBR − CDR + net migration) ÷ 10.' }, { value: cbr - cdr + nmr, why: 'That is per 1,000. Divide by 10 for a percent.' }],
         { unit: '%', hint: 'Growth (%) = (CBR − CDR + net migration rate) ÷ 10.' }),
       choice('migrate', 'Which statement is accurate for ' + name + '?', [
-        ['The population grows ' + (up ? 'faster' : 'more slowly') + ' than its RNI alone shows, because of migration.', 'Right. The RNI is ' + nf(R, 1) + '%; with migration the population grows ' + nf(gr, 1) + '% a year.'],
-        ['Migration changes the RNI to ' + nf(gr, 1) + '%.', 'The RNI counts births and deaths only. Migration changes the growth rate, not the RNI.'],
-        ['Migration has no effect on how fast the population grows.', 'People moving ' + (up ? 'in add to' : 'out take away from') + ' the population, so the growth rate changes.'],
-        ['The doubling time is now 70 ÷ ' + (cbr - cdr + nmr) + '.', 'The rule of 70 divides by a percent, not by a rate per 1,000.']
+        // four statements of about the same length, so the key is not picked out by its length (review 2026-12-23)
+        ['The population grows ' + (up ? 'faster than its RNI alone shows, because people moving in add to it.' : 'more slowly than its RNI alone shows, as people moving out take away from it.'), 'Right. The RNI is ' + nf(R, 1) + '%; with migration the population grows ' + nf(gr, 1) + '% a year.'],
+        ['Migration changes the rate of natural increase itself, so the RNI becomes ' + nf(gr, 1) + '% a year.', 'The RNI counts births and deaths only. Migration changes the growth rate, not the RNI.'],
+        ['Migration has no effect on how fast the population grows, because only births and deaths count.', 'People moving ' + (up ? 'in add to' : 'out take away from') + ' the population, so the growth rate changes.'],
+        ['The doubling time with migration is now 70 ÷ ' + (cbr - cdr + nmr) + ' years, using the rate per 1,000.', 'The rule of 70 divides by a percent, not by a rate per 1,000.']
       ])
     ];
     var sol = ['RNI = (' + cbr + ' − ' + cdr + ') ÷ 10 = ' + nf(R, 1) + '% a year.', 'Doubling time ≈ 70 ÷ ' + nf(R, 1) + ' = ' + nf(T2) + ' years from natural increase alone.',
@@ -224,16 +275,17 @@
         { unit: 'per 100', hint: '(under 15 + 65 and over) ÷ (15 to 64) × 100.' }),
       num('youth', 'Youth dependency ratio', dep.youth, 0, [{ value: 100 * y / pop, why: 'Divide by the working-age group, not the whole population.' }, { value: dep.elderly, why: 'That is the older group. Use the people under 15.' }], { unit: 'per 100', hint: 'under 15 ÷ (15 to 64) × 100.' }),
       num('elderly', 'Elderly dependency ratio', dep.elderly, 0, [{ value: 100 * o / pop, why: 'Divide by the working-age group, not the whole population.' }, { value: dep.youth, why: 'That is the children. Use the people 65 and over.' }], { unit: 'per 100', hint: '65 and over ÷ (15 to 64) × 100.' }),
+      // four statements of about the same length (review 2026-12-23: the key was always the longest)
       choice('needs', 'What does this age structure mean for ' + name + '?', young ? [
-        [nd.schools, 'Right. Most dependents here are children (youth ratio ' + nf(dep.youth) + ' against elderly ' + nf(dep.elderly) + ').'],
-        ['The main cost is pensions and elder care for a large older group.', 'The elderly ratio is only ' + nf(dep.elderly) + '. Most dependents are children.'],
-        ['The workforce will shrink as few young people reach working age.', 'The large under-15 group will reach working age soon: the workforce will grow.'],
-        ['A dependency ratio this high means the population is shrinking.', 'A high youth ratio goes with growth, not decline.']
+        [(100 * y / pop >= 30 ? 'Most dependents are children, so more schools, teachers and child care are needed.' : 'Most dependents are children, so school places matter more than pensions for now.'), 'Right. Most dependents here are children (youth ratio ' + nf(dep.youth) + ' against elderly ' + nf(dep.elderly) + ').'],
+        ['The main cost is pensions and elder care for a large and growing older group.', 'The elderly ratio is only ' + nf(dep.elderly) + '. Most dependents are children.'],
+        ['The workforce will shrink, because few young people will reach working age soon.', 'The large under-15 group will reach working age soon: the workforce will grow.'],
+        ['A dependency ratio this high means the population must already be shrinking fast.', 'A high youth ratio goes with growth, not decline.']
       ] : [
-        [nd.care, 'Right. The elderly ratio (' + nf(dep.elderly) + ') is high next to the youth ratio (' + nf(dep.youth) + ').'],
-        ['Many new schools are needed for a fast-growing number of children.', 'The youth ratio is ' + nf(dep.youth) + ': children are not the main group of dependents.'],
-        ['Many more young people will start work than will retire.', 'The young groups are small, so fewer people start work than retire.'],
-        ['A dependency ratio this high means the birth rate is very high.', 'Here the dependents are mostly older people, which goes with a low birth rate.']
+        [(100 * o / pop >= 18 ? 'Most dependents are older people, so pensions and elder care will cost more.' : 'The older share is growing, so pension and elder care costs will start to rise.'), 'Right. The elderly ratio (' + nf(dep.elderly) + ') is high next to the youth ratio (' + nf(dep.youth) + ').'],
+        ['Many new schools are needed, as the number of young children is growing fast.', 'The youth ratio is ' + nf(dep.youth) + ': children are not the main group of dependents.'],
+        ['Many more young people will start work each year than will retire from their jobs.', 'The young groups are small, so fewer people start work than retire.'],
+        ['A dependency ratio this high means that the birth rate must be very high.', 'Here the dependents are mostly older people, which goes with a low birth rate.']
       ])
     ];
     var sol = ['Working age: ' + nf(w) + ' million. Dependents: ' + nf(y) + ' + ' + nf(o) + ' = ' + nf(y + o) + ' million.',
@@ -254,33 +306,38 @@
     if(st === 5) cdr = Math.max(cdr, cbr + 2);
     var text = '<p>' + name + ' (invented) has a crude birth rate of ' + cbr + ' and a crude death rate of ' + cdr + ' per 1,000 people a year. The dots show them on the demographic transition model.</p>';
     var order = [1, 2, 3, 4, 5];
+    // the rate of natural increase first (a number from the rates, so the problem's final answers differ), then the stage
+    var R0 = rni(cbr, cdr);
     var steps = [
+      num('rni', 'Rate of natural increase (RNI), as a percent', R0, 1, [{ value: cbr - cdr, why: 'That is natural increase per 1,000 people. A percent is per 100, so divide by 10.' }, { value: (cbr + cdr) / 10, why: 'Subtract the death rate from the birth rate; do not add them.' }, { value: (cdr - cbr) / 10, why: 'Birth rate minus death rate, in that order: births add people, deaths take them away.' }],
+        { unit: '%', hint: 'RNI (%) = (CBR − CDR) ÷ 10.' }),
       choice('stage', 'These rates are consistent with which stage of the demographic transition model?', order.map(function(k){ return [STAGES[k].name + ': ' + STAGES[k].tag, (k === st ? 'Right. ' : 'Not this one. ') + STAGES[k].what + (k === st ? '' : ' A birth rate of ' + cbr + ' and a death rate of ' + cdr + ' do not fit it.')]; }), { fixed: true, correct: st - 1 }),
+      // four causes of about the same length in each set (review 2026-12-23: the key was the longest 81% of the time)
       choice('cause', st === 1 ? 'What would move ' + name + ' toward stage 2?' : st === 2 ? 'What would move ' + name + ' toward stage 3?' : st === 3 ? 'What would move ' + name + ' toward stage 4?' : st === 4 ? 'What could move ' + name + ' toward stage 5?' : 'Why are deaths higher than births in ' + name + '?', st === 1 ? [
         ['Clean water, a steadier food supply and vaccines lower the death rate.', 'Right. In the model, deaths fall first while births stay high, so growth speeds up.'],
-        ['More girls finish school and family planning spreads, lowering the birth rate.', 'That drives the later move from stage 2 to stage 3.'],
-        ['A large older population raises the death rate.', 'That fits the end of the model (stage 5), not its start.'],
-        ['More people emigrate.', 'The model is built from birth and death rates; migration is left out of it.']
+        ['More girls finish school and family planning spreads, lowering births.', 'That drives the later move from stage 2 to stage 3.'],
+        ['A large older population raises the death rate above the birth rate.', 'That fits the end of the model (stage 5), not its start.'],
+        ['More people emigrate to cities abroad, so the population stops growing.', 'The model is built from birth and death rates; migration is left out of it.']
       ] : st === 2 ? [
-        ['Urbanization, schooling and paid work for women, and family planning lower the birth rate.', 'Right. Smaller families become the norm, so births fall toward the low death rate.'],
-        ['Clean water and vaccines lower the death rate.', 'That already happened: it is what started stage 2.'],
-        ['The birth rate rises as farms need more workers.', 'In the model the birth rate falls in stage 3; it does not rise.'],
-        ['Deaths rise above births.', 'That is stage 5, at the far end of the model.']
+        ['Urbanization, schooling and paid work for women, and family planning, lower births.', 'Right. Smaller families become the norm, so births fall toward the low death rate.'],
+        ['Clean water, sanitation and vaccines lower the death rate for the very first time.', 'That already happened: it is what started stage 2.'],
+        ['The birth rate rises because farm families need more children to work their land.', 'In the model the birth rate falls in stage 3; it does not rise.'],
+        ['Deaths rise above births as the population ages and the death rate climbs again.', 'That is stage 5, at the far end of the model.']
       ] : st === 3 ? [
-        ['Children cost more to raise, people marry later and fertility falls close to the death rate.', 'Right. Both rates end up low and close together.'],
-        ['Clean water and vaccines lower the death rate for the first time.', 'That is the start of stage 2.'],
-        ['The death rate rises sharply from disease.', 'Stage 4 has a low death rate.'],
-        ['Families grow larger as incomes rise.', 'In the model, higher incomes go with smaller families.']
+        ['Children cost more to raise, people marry later and fertility falls close to deaths.', 'Right. Both rates end up low and close together.'],
+        ['Clean water and vaccines lower the death rate for the first time, so growth speeds up.', 'That is the start of stage 2.'],
+        ['The death rate rises sharply as disease spreads, closing the gap with the birth rate.', 'Stage 4 has a low death rate.'],
+        ['Families grow larger as incomes rise, so the birth rate climbs back toward its old level.', 'In the model, higher incomes go with smaller families.']
       ] : st === 4 ? [
-        ['Decades of very low fertility leave fewer parents, while a large older group raises the death rate.', 'Right. Deaths can then pass births: natural decrease.'],
-        ['The birth rate rises back above 30 per 1,000.', 'That would move the country away from stage 5, not toward it.'],
-        ['Vaccines lower the death rate for the first time.', 'That is the start of stage 2.'],
-        ['Immigration raises the RNI.', 'The RNI counts births and deaths only; migration does not change it.']
+        ['Decades of low fertility leave fewer parents, while a large older group raises deaths.', 'Right. Deaths can then pass births: natural decrease.'],
+        ['The birth rate rises back above 30 per 1,000 as families choose to have more children.', 'That would move the country away from stage 5, not toward it.'],
+        ['Vaccines and clean water lower the death rate for the first time, so deaths fall further.', 'That is the start of stage 2.'],
+        ['Immigration raises the rate of natural increase, because newcomers count as births.', 'The RNI counts births and deaths only; migrants are not births, so migration does not change it.']
       ] : [
         ['Fertility has been low for decades, so there are few young parents and many older people.', 'Right. A large older population raises the death rate while births stay low.'],
-        ['The death rate is high because there is no clean water or medicine.', 'That describes stage 1. Here the birth rate is the very low one.'],
-        ['Many people are emigrating.', 'Births and deaths alone give these rates; migration is not part of them.'],
-        ['Families are having more children than before.', 'Then the birth rate would rise above the death rate.']
+        ['The death rate is high because there is no clean water, steady food supply or medicine.', 'That describes stage 1. Here the birth rate is the very low one.'],
+        ['Many people are emigrating, and those who leave are counted among the deaths each year.', 'Emigrants are not deaths: births and deaths alone give these rates, and migration is not part of them.'],
+        ['Families are having more children than before, so the older share of the people grows.', 'More children would raise the birth rate above the death rate, not below it.']
       ])
     ];
     var R = rni(cbr, cdr);
@@ -299,19 +356,19 @@
       choice('shape', 'What shape is this pyramid?', order.map(function(k){ var S = SHAPES[k]; return [S.name + ': ' + S.look + '.', (k === sh ? 'Right. ' : 'Not this one. Compare the bottom three bars with the bars for ages 25 to 39. ') + 'It means ' + S.means + '.']; }), { fixed: true, correct: order.indexOf(sh) }),
       choice('future', 'What will ' + name + ' most likely need in the next 20 years?', sh === 'expansive' ? [
         ['More schools now, then many new jobs as the large young groups reach working age.', 'Right. ' + nd.schools],
-        ['Mainly pensions and elder care.', 'Only ' + nf(b.old, 0) + '% are 65 or over; the large groups are children.'],
-        ['Fewer schools, because each class is smaller than the last.', 'The base is wide: each class is larger than the last.'],
-        ['Immigration to replace a shrinking workforce.', 'The workforce here will grow as the children grow up.']
+        ['Mainly pensions and elder care, because a large share of the people is already old.', 'Only ' + nf(b.old, 0) + '% are 65 or over; the large groups are children.'],
+        ['Fewer schools, because each class of children is smaller than the class before it.', 'The base is wide: each class is larger than the last.'],
+        ['Immigration to replace a workforce that shrinks as few young people start work.', 'The workforce here will grow as the children grow up.']
       ] : sh === 'constrictive' ? [
         ['More elder care and pensions, with fewer young workers to pay for them.', 'Right. ' + nd.care],
-        ['Many new schools for a fast-growing number of children.', 'The base is narrow: there are fewer children each year.'],
-        ['Many new jobs for a flood of young workers.', 'The young groups are small, so fewer people start work than retire.'],
-        ['Nothing will change, because the shape is stable.', 'A base narrower than the middle means the population will age and shrink.']
+        ['Many new schools, because the number of children grows faster every year.', 'The base is narrow: there are fewer children each year.'],
+        ['Many new jobs for a flood of young workers reaching working age each year.', 'The young groups are small, so fewer people start work than retire.'],
+        ['Nothing much will change, because the shape of this pyramid is stable.', 'A base narrower than the middle means the population will age and shrink.']
       ] : [
         ['About the same number of school places, with the older share slowly rising.', 'Right. Each young group is about as large as the last, while people live long.'],
-        ['Many more schools for a fast-growing number of children.', 'The base is about as wide as the groups above it.'],
-        ['Rapid decline as most people are over 65.', 'Only ' + nf(b.old, 0) + '% are 65 or over.'],
-        ['A doubling of the workforce within 10 years.', 'That needs a much wider base.']
+        ['Many more schools, because the number of children grows faster every year.', 'The base is about as wide as the groups above it.'],
+        ['A rapid decline in population, because most of the people are already over 65.', 'Only ' + nf(b.old, 0) + '% are 65 or over.'],
+        ['A doubling of the workforce within 10 years as huge young groups start work.', 'That needs a much wider base.']
       ])
     ];
     var sol = ['Under 15: ' + nf(b.young, 1) + '%; 15 to 64: ' + nf(b.work, 1) + '%; 65 and over: ' + nf(b.old, 1) + '%.', SHAPES[sh].name + ' pyramid: ' + SHAPES[sh].look + '. It shows ' + SHAPES[sh].means + '.',
@@ -327,7 +384,9 @@
     var pyr = pyramid(between(r, [1.7, 2.2], 0.1), between(r, [74, 80], 1));
     var lo = kind === 'men' ? 4 : between(r, [4, 9], 1), hi = lo + 1; // two 5-year groups: a ten-year cohort
     var male = pyr.male.slice(), female = pyr.female.slice(), kf = kind === 'boom' ? 1.45 : kind === 'notch' ? 0.62 : 1;
-    if(kind === 'men'){ for(var i = 4; i <= 8; i++) male[i] = M.round(male[i] * 1.9, 2); }
+    // labor migration: the male bars at 20 to 44 scaled by 1.25 to 2.35, so the sex ratio runs from about 130 to 250
+    var km = kind === 'men' ? between(r, [1.25, 2.35], 0.05) : 1;
+    if(kind === 'men'){ for(var i = 4; i <= 8; i++) male[i] = M.round(male[i] * km, 2); }
     else for(var j = lo; j <= hi; j++){ male[j] = M.round(male[j] * kf, 2); female[j] = M.round(female[j] * kf, 2); }
     var P = { groups: pyr.groups, male: male, female: female };
     var ageLo = lo * 5, ageHi = hi * 5 + 4, born0 = year - ageHi, born1 = year - ageLo;
@@ -337,7 +396,7 @@
       var gi = 5, popK = between(r, [2, 6], 1) * 1000, mN = Math.round(male[gi] / (male[gi] + female[gi]) * popK), fN = popK - mN, sr = calc('sexRatio', [mN, fN]);
       text += '<p>In the 25-29 group there are ' + nf(mN) + ' thousand males and ' + nf(fN) + ' thousand females.</p>';
       steps.push(choice('read', 'What stands out in this pyramid?', [
-        ['Far more males than females at working ages, 20 to 44.', 'Right. The male bars from 20 to 44 are much longer than the female bars.'],
+        ['Many more males than females at working ages, 20 to 44.', 'Right. The male bars from 20 to 44 are clearly longer than the female bars.'],
         ['A baby boom: one ten-year group is larger than those on either side, for both sexes.', 'A boom makes both sides wider. Here only the male side is wider.'],
         ['A notch: one ten-year group is smaller on both sides.', 'No group is smaller on both sides here.'],
         ['A very wide base from a high birth rate.', 'The base is about as wide as the groups above it.']
@@ -345,12 +404,12 @@
       steps.push(num('ratio', 'Sex ratio of the 25-29 group (males per 100 females)', sr, 0, [{ value: 100 * fN / mN, why: 'That is females per 100 males. Put males on top.' }, { value: mN / fN, why: 'Multiply by 100: the sex ratio is males per 100 females.' }], { unit: 'per 100', hint: 'males ÷ females × 100.' }));
       steps.push(choice('cause2', 'Which process best explains this pattern?', [
         ['Labor migration: many men moved to ' + name + ' for work, for example in construction.', 'Right. Migrants who come for jobs are often young adult men, which swells the male side at working ages.'],
-        ['A baby boom about 30 years before ' + year + '.', 'A boom adds both boys and girls, so both sides would widen.'],
-        ['A war that killed many young men.', 'That would make the male side shorter, not longer.'],
-        ['A high birth rate.', 'Births add children at the base, not adults at ages 20 to 44.']
+        ['A baby boom about 30 years before ' + year + ', when far more babies were born than usual.', 'A boom adds both boys and girls, so both sides would widen.'],
+        ['A war that killed many young men, leaving the working ages with fewer people.', 'That would make the male side shorter, not longer.'],
+        ['A high birth rate in recent years, with many more babies born each year than before.', 'Births add children at the base, not adults at ages 20 to 44.']
       ]));
-      sol = ['The male bars at ages 20 to 44 are much longer than the female bars: far more working-age men than women.', 'Sex ratio = ' + nf(mN) + ' ÷ ' + nf(fN) + ' × 100 ≈ ' + nf(sr) + ' males per 100 females (about 105 at birth is typical).', 'Young adult men moving in for work produce this shape. Their families may stay in the home country.'];
-      return { text: text, steps: steps, solution: sol, figure: { kind: 'pyramid', spec: pyrSpec(P, { label: 'Population pyramid of ' + name + ' (invented) with far more males than females at ages 20 to 44' }) }, given: { kind: kind, mN: mN, fN: fN, year: year } };
+      sol = ['The male bars at ages 20 to 44 are clearly longer than the female bars: many more working-age men than women.', 'Sex ratio = ' + nf(mN) + ' ÷ ' + nf(fN) + ' × 100 ≈ ' + nf(sr) + ' males per 100 females (about 105 at birth is typical).', 'Young adult men moving in for work produce this shape. Their families may stay in the home country.'];
+      return { text: text, steps: steps, solution: sol, figure: { kind: 'pyramid', spec: pyrSpec(P, { label: 'Population pyramid of ' + name + ' (invented) with many more males than females at ages 20 to 44' }) }, given: { kind: kind, mN: mN, fN: fN, year: year, km: km } };
     }
     var boom = kind === 'boom', grp = P.groups[lo] + ' and ' + P.groups[hi];
     steps.push(choice('read', 'What stands out in this pyramid?', boom ? [
@@ -372,15 +431,15 @@
       ['In ' + year + ', the year of the pyramid.', 'A pyramid shows the past: each group was born age years before ' + year + '.']
     ]));
     steps.push(choice('cause2', boom ? 'Which event best fits a bulge like this?' : 'Which event best fits a notch like this?', boom ? [
-      ['Births rose for about ten years, for example after a war ended or as a large group of parents had children.', 'Right. A baby boom leaves a larger cohort that moves up the pyramid as it ages.'],
-      ['A war or epidemic killed many people of those ages.', 'That would make a notch, not a bulge.'],
-      ['Emigration of young adults.', 'People leaving would shrink those groups.'],
-      ['A policy that limited births.', 'Fewer births would make a notch.']
+      ['Births rose for about ten years, for example after a war ended and couples had children.', 'Right. A baby boom leaves a larger cohort that moves up the pyramid as it ages.'],
+      ['A war or an epidemic killed many people of those ages while they were still young.', 'That would make a notch, not a bulge.'],
+      ['Young adults of those ages left in large numbers to find work in other countries.', 'People leaving would shrink those groups.'],
+      ['A policy limited births for about ten years, so fewer babies were born in those years.', 'Fewer births would make a notch.']
     ] : [
-      ['Births fell for about ten years, for example during a war, famine or crisis, or under a policy that limited births.', 'Right. Fewer births leave a smaller cohort that moves up the pyramid as it ages.'],
-      ['A baby boom.', 'A boom makes a bulge, not a notch.'],
-      ['Immigration of young adults.', 'People arriving would add to those groups, not shrink them.'],
-      ['A rising life expectancy.', 'Longer lives widen the top of the pyramid, not one middle cohort.']
+      ['Births fell for about ten years, for example in a war or famine, or under a birth limit.', 'Right. Fewer births leave a smaller cohort that moves up the pyramid as it ages.'],
+      ['A baby boom, when far more babies than usual were born for about ten years in a row.', 'A boom makes a bulge, not a notch.'],
+      ['Young adults of those ages moved into the country in large numbers to find work.', 'People arriving would add to those groups, not shrink them.'],
+      ['A rising life expectancy, as people of every age now live longer than they did before.', 'Longer lives widen the top of the pyramid, not one middle cohort.']
     ]));
     sol = ['The ' + grp + ' groups are ' + (boom ? 'larger' : 'smaller') + ' than those on either side, for both sexes: a ' + (boom ? 'bulge' : 'notch') + '.',
       'Aged ' + ageLo + ' to ' + ageHi + ' in ' + year + ', they were born about ' + born0 + ' to ' + born1 + '.',
@@ -401,6 +460,7 @@
     TYPES: TYPES, GROUPS: GROUPS, STAGES: STAGES, SHAPES: SHAPES, SHAPE_K: SHAPE_K, STAGE_RANGES: STAGE_RANGES, GAPS: GAPS,
     survival: survival, nrr: nrr, pyramid: pyramid, broad: broad, shape: shape, baseRatio: baseRatio, stageOf: stageOf,
     rni: rni, doubling: doubling, dependency: dependency, needs: needs, pyrSpec: pyrSpec, nf: nf,
+    CURVE: CURVE, rateAt: rateAt, roadAt: roadAt, EDGES: EDGES, pct100: pct100, genNeed: genNeed,
     generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);

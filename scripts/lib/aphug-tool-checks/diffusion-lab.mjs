@@ -75,9 +75,13 @@ export function recheck(p, c, w, errs) {
       need(right(stepOf(p, 'example')) === model.REAL[k], 'the real-case key is not the same type');
     } else {
       const P = model.BY;
-      need(model.PLACES.every(x => x.rank > 2 || x.id === g.hearth || sp.steps[x.id] === 2), 'not every large city is at Step 2');
+      const rel = (sp.arrows || []).length > 0;
+      if (rel) need(sp.arrows.every(a => a[0] === g.hearth && sp.steps[a[1]] === 2) && Object.keys(sp.steps).filter(id => sp.steps[id] === 2).length === sp.arrows.length && sp.arrows.every(a => model.dist(g.hearth, a[1]) >= 260), 'relocation mix: Step 2 only at the far cities the arrows reach');
+      else need(model.PLACES.every(x => x.rank > 2 || x.id === g.hearth || sp.steps[x.id] === 2), 'not every large city is at Step 2');
+      need(g.mix === (rel ? 'rc' : 'hc'), 'the mix recorded does not match the map');
       for (const id of Object.keys(sp.steps)) if (sp.steps[id] > 2) need(Object.keys(sp.steps).some(o => sp.steps[o] < sp.steps[id] && Math.hypot(P[o].x - P[id].x, P[o].y - P[id].y) <= model.R_NEAR), `${id} at Step ${sp.steps[id]} is near no earlier place`);
-      need(right(stepOf(p, 'mix')) === 'Hierarchical first, then contagious', 'mix key is wrong');
+      need(right(stepOf(p, 'mix')) === (rel ? 'Relocation first, then contagious' : 'Hierarchical first, then contagious'), 'mix key is wrong');
+      need(right(stepOf(p, 'why')).startsWith(rel ? 'People who moved' : 'They are the largest'), 'Step 2 reason key is wrong');
     }
   } else if (p.type === 'migration') {
     const items = text.match(/Invented case\.[\s\S]*/)[0];
@@ -99,7 +103,7 @@ export function recheck(p, c, w, errs) {
     need(fs.every(f => f.role !== 'pull' || f.at === p.figure.to), 'the pull factor is not at the destination');
     void items;
   } else if (p.type === 'kinds') {
-    const sc = model.MSCENES.find(s => text.includes(s.t.split('{')[0].trim()) && new RegExp(s.t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-z]\}/g, '.+?')).test(text));
+    const sc = model.MSCENES.find(s => new RegExp(s.t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-z]\}/g, '.+?')).test(text));
     need(sc && sc.k === g.kind, 'the scene does not match its kind');
     if (!sc) return;
     const K = model.MKINDS[sc.k];
@@ -107,8 +111,13 @@ export function recheck(p, c, w, errs) {
     need(right(stepOf(p, 'kind')) === K.name, `kind key "${right(stepOf(p, 'kind'))}" is not ${K.name}`);
     // Clues the definitions rest on.
     if (sc.k === 'idp') need(/inside Country A|same country/.test(text), 'an IDP scene must say the person stayed in the country');
-    if (sc.k === 'refugee') need(/crossed the border/.test(text) && /recognized/.test(text), 'a refugee scene must cross a border and be recognized');
-    if (sc.k === 'asylum') need(/not yet decided/.test(text), 'an asylum scene must be undecided');
+    if (sc.k === 'refugee') need(/across the border|crossed the border|across the sea|fled to Country [BC]/.test(text) && /recognized|granted .*refugee status|registered them as refugees|gave .*refugee status/.test(text), 'a refugee scene must cross a border and be recognized');
+    if (sc.k === 'asylum') need(/not yet decided|waiting for|is reviewed|hearing is next year/.test(text) && /Country B/.test(text), 'an asylum scene must cross a border and be undecided');
+    if (sc.k === 'step') need(/then|first/.test(text), 'a step scene names the stages');
+    if (sc.k === 'transhumance') need(!/Eastern Plains|South Coast|Lake District|Capital Region|Central Valley|Southern Forest/.test(text), 'transhumance in a lowland province');
+    // no second right kind among the options (review 2026-12-23, M5)
+    for (const k of model.EXCLUDE[sc.k] || []) need(!stepOf(p, 'kind').options.includes(model.MKINDS[k].name), `${K.name} with ${model.MKINDS[k].name} among the options`);
+    need(g.scene === model.MSCENES.indexOf(sc), 'the scene index');
   } else if (p.type === 'ravenstein') {
     const s = p.steps[0], v = g.v;
     let want;

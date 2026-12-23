@@ -81,3 +81,83 @@
 :root[data-theme="dark"] .dl-river{stroke:#3F7FB0;}
 :root[data-theme="dark"] .dl-lake{fill:#1F4160;stroke:#3F7FB0;}
 .dl-legend .dl-steps{gap:3px;} .dl-legend .dl-steps .dl-sw:last-of-type{margin-right:4px;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-aphug-diffusion-lab-brief.md)
+   .dlx-*: the kit2 stage. One color per idea: the trait gold (a changed version teal diamonds), movers and their
+   route blue, push orange, pull green, the obstacle brown, the opportunity purple, step and chain gray-blue. */
+.dlx{--dl-paper:#F4F0E6;--dl-ink:#22201C;--dl-card:#FFFDF7;--dl-land:#EDE4CC;--dl-sea:#A9CFE6;--dl-river:#6FA9D2;--dl-line:rgba(60,52,40,.42);
+  --dl-trait:#E0A100;--dl-chg:#13897A;--dl-move:#1F63B5;--dl-push:#C2541B;--dl-pull:#2E8B57;--dl-obst:#8A6A3A;--dl-opp:#7B4BB8;--dl-step:#4F6D8A;--dl-off:#B9B0A0;
+  display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .dlx{--dl-paper:#1D2224;--dl-ink:#ECE8DE;--dl-card:#262B2D;--dl-land:#3A3528;--dl-sea:#1F4660;--dl-river:#4F8DBA;--dl-line:rgba(230,222,205,.36);
+  --dl-trait:#F2C14E;--dl-chg:#5FD0BE;--dl-move:#8DB8F0;--dl-push:#F29A5C;--dl-pull:#6FCF97;--dl-obst:#C9A878;--dl-opp:#C4A3EE;--dl-step:#9DB4CC;--dl-off:#6E685C;}
+.dlx-scene{position:relative;flex:none;width:100%;min-height:420px;border-radius:14px;overflow:hidden;background:var(--dl-paper);color:var(--dl-ink);}
+.dlx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.dlx-svg text{font-family:var(--font-ui);font-weight:800;fill:var(--dl-ink);}
+.dlx-fade{position:absolute;inset:0;pointer-events:none;background:var(--dl-paper);opacity:0;}
+.dlx-fade.is-on{animation:dlx-fade .3s ease-out;}
+@keyframes dlx-fade{from{opacity:.8}to{opacity:0}}
+.dlx-paper{fill:var(--dl-paper);}
+.dlx-sea{fill:var(--dl-sea);}
+.dlx-nbr{fill:none;stroke:var(--dl-line);stroke-width:1.2;vector-effect:non-scaling-stroke;}
+.dlx-prov path,.dlx-prov1{fill:var(--dl-land);stroke:var(--dl-line);stroke-width:1;vector-effect:non-scaling-stroke;}
+.dlx-river{fill:none;stroke:var(--dl-river);stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8;}
+.dlx-lake{fill:var(--dl-sea);}
+.dlx-hill{fill:none;stroke:var(--dl-obst);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.5;}
+.dlx-road{fill:none;stroke:color-mix(in srgb,var(--dl-ink) 22%,transparent);stroke-width:1.2;} .dlx-road.r2{stroke-width:2.2;} .dlx-road.r3{stroke-width:1.6;}
+.dlx-off{fill:var(--dl-card);stroke:var(--dl-off);stroke-width:1.6;}
+.dlx-on{fill:var(--dl-trait);stroke:color-mix(in srgb,var(--dl-trait) 55%,#000);stroke-width:1.4;opacity:0;}
+.dlx-chg{fill:var(--dl-chg);stroke:color-mix(in srgb,var(--dl-chg) 55%,#000);stroke-width:1.2;opacity:0;}
+.dlx-wave{fill:color-mix(in srgb,var(--dl-trait) 20%,transparent);stroke:var(--dl-trait);stroke-width:2;}
+.dlx-wave.is-stim{fill:color-mix(in srgb,var(--dl-chg) 16%,transparent);stroke:var(--dl-chg);}
+.dlx-hopl{fill:none;stroke:var(--dl-trait);stroke-width:2.2;stroke-linecap:round;} .dlx-hopl.r3{stroke-width:1.6;} .dlx-hopl.r4{stroke-width:1.1;}
+.dlx-movel{fill:none;stroke:var(--dl-move);stroke-width:3;stroke-linecap:round;}
+.dlx-truck rect,.dlx-truck path{fill:var(--dl-move);} .dlx-truck circle{fill:var(--dl-ink);}
+.dlx-cardbg{fill:var(--dl-card);stroke:color-mix(in srgb,var(--dl-ink) 20%,transparent);stroke-width:1.5;}
+.dlx-card.is-sel .dlx-cardbg{stroke:var(--dl-trait);stroke-width:3.5;fill:color-mix(in srgb,var(--dl-trait) 14%,var(--dl-card));}
+.dlx-cardl{font-weight:900 !important;}
+.dlx-art *{stroke:color-mix(in srgb,var(--dl-ink) 60%,transparent);stroke-width:1.2;stroke-linejoin:round;}
+.dlx-art .a-truck,.dlx-art .a-cab{fill:var(--dl-move);} .dlx-art .a-wheel{fill:var(--dl-ink);} .dlx-art .a-box{fill:#C9A46A;}
+.dlx-art .a-p1{fill:var(--dl-trait);} .dlx-art .a-p2{fill:#C98B5B;} .dlx-art .a-fence{fill:none;stroke:#8A6A3A;stroke-width:2;} .dlx-art .a-talk{fill:none;stroke-dasharray:none;stroke-width:1.6;}
+.dlx-art .a-plane{fill:#9DB0C4;} .dlx-art .a-hop{fill:none;stroke:var(--dl-trait);stroke-width:2;}
+.dlx-art .a-card{fill:#FFF6DC;} .dlx-art .a-lines{fill:none;} .dlx-art .a-cross{fill:none;stroke:#C0392B;stroke-width:2;} .dlx-art .a-pen{fill:none;stroke:var(--dl-chg);stroke-width:3;stroke-linecap:round;}
+.dlx-carriers{position:absolute;inset:0;pointer-events:none;}
+.dlx-car{position:absolute;pointer-events:auto;border:0;background:transparent;border-radius:12px;cursor:pointer;padding:0;}
+.dlx-car:focus-visible,.dlx-togs button:focus-visible{outline:3px solid var(--dl-move);outline-offset:2px;}
+.dlx-carriers[hidden],.dlx-togs[hidden],.dlx-time[hidden]{display:none;}
+.dlx-pill rect{fill:var(--dl-card);stroke-width:2;stroke:var(--dl-ink);stroke-opacity:.5;} .dlx-pill text{font-weight:900 !important;}
+.dlx-pill.is-hearth rect{stroke:var(--dl-trait);stroke-opacity:1;} .dlx-pill.is-move rect{stroke:var(--dl-move);stroke-opacity:1;}
+.dlx-pill.is-push rect{stroke:var(--dl-push);stroke-opacity:1;} .dlx-pill.is-pull rect{stroke:var(--dl-pull);stroke-opacity:1;}
+.dlx-pill.is-obst rect{stroke:var(--dl-obst);stroke-opacity:1;} .dlx-pill.is-opp rect{stroke:var(--dl-opp);stroke-opacity:1;}
+.dlx-pill.is-hint rect{stroke-dasharray:4 3;} .dlx-pill.is-hint text{font-weight:600;}
+.dlx-pill.is-step rect,.dlx-pill.is-chain rect{stroke:var(--dl-step);stroke-opacity:1;}
+.dlx-time{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.dlx-time .tk2-prog{flex:1 1 220px;}
+.dlx-q{fill:var(--dl-card);stroke:var(--dl-off);stroke-width:1.2;}
+.dlx-route{fill:none;stroke:color-mix(in srgb,var(--dl-move) 45%,transparent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+.dlx-route.is-cut{stroke:color-mix(in srgb,var(--dl-ink) 20%,transparent);}
+.dlx-routed{fill:none;stroke:var(--dl-move);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.dlx-mtn{fill:#9C8466;stroke:color-mix(in srgb,#9C8466 60%,#000);stroke-width:1;} .dlx-snow{fill:#F4F1EA;}
+:root[data-theme="dark"] .dlx-mtn{fill:#7A6650;}
+.dlx-field{fill:#D9C08A;stroke:#A88B50;} .dlx-crack{fill:none;stroke:#8A6A3A;stroke-width:1.4;} .dlx-hut{fill:#C9A46A;stroke:#7A5A30;}
+:root[data-theme="dark"] .dlx-field{fill:#7A6A44;}
+.dlx-tb{fill:#D9B48A;stroke:color-mix(in srgb,var(--dl-ink) 40%,transparent);} :root[data-theme="dark"] .dlx-tb{fill:#8E7458;}
+.dlx-jobs{fill:var(--dl-opp);} .dlx-jobsk{stroke:var(--dl-card);stroke-width:2;}
+.dlx-stayh{fill:var(--dl-step);stroke:var(--dl-card);stroke-width:1;}
+.dlx-fac{fill:#A9A39A;stroke:color-mix(in srgb,var(--dl-ink) 40%,transparent);} .dlx-uni{fill:#E9DCC0;stroke:color-mix(in srgb,var(--dl-ink) 45%,transparent);}
+:root[data-theme="dark"] .dlx-fac{fill:#6E6A63;} :root[data-theme="dark"] .dlx-uni{fill:#8E8470;}
+.dlx-cityc{fill:var(--dl-ink);stroke:var(--dl-card);stroke-width:1.5;}
+.dlx-kinp{fill:var(--dl-step);}
+.dlx-famp{fill:var(--dl-move);stroke:var(--dl-card);stroke-width:1;} .dlx-famp.is-b{fill:color-mix(in srgb,var(--dl-move) 70%,var(--dl-ink));} .dlx-famp.is-c{fill:var(--dl-trait);} .dlx-bundle{fill:#C9A46A;stroke:#7A5A30;}
+.dlx-togs{position:absolute;display:flex;gap:6px;flex-wrap:wrap;}
+.dlx-togs button{min-height:34px;padding:0 12px;border:1.5px solid color-mix(in srgb,var(--dl-ink) 25%,transparent);border-radius:999px;background:var(--dl-card);color:var(--dl-ink);font:800 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap;}
+.dlx-togs button[aria-pressed="true"]{background:var(--dl-step);border-color:var(--dl-step);color:#fff;}
+:root[data-theme="dark"] .dlx-togs button[aria-pressed="true"]{color:#111;}
+@media (max-width:640px){ .dlx-togs button{font-size:12.5px;padding:0 10px;} }
+.dlx .tk2-cause .is-relocation,.dlx .tk2-cause .is-contagious,.dlx .tk2-cause .is-hierarchical{--cz:var(--dl-trait);--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-stimulus{--cz:var(--dl-chg);--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-step{--cz:var(--dl-step);--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-count,.dlx .tk2-cause .is-q{--cz:transparent;--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-push{--cz:var(--dl-push);--cz-ink:var(--ink);} .dlx .tk2-cause .is-pull{--cz:var(--dl-pull);--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-obst{--cz:var(--dl-obst);--cz-ink:var(--ink);} .dlx .tk2-cause .is-opp{--cz:var(--dl-opp);--cz-ink:var(--ink);}
+.dlx .tk2-cause .is-chain{--cz:var(--dl-step);--cz-ink:var(--ink);}
+.dlx-ref .ls-h{margin-top:14px;}
