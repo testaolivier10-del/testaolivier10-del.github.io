@@ -477,6 +477,14 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
    `#mutant`, `#questions` and `#frq` kept. Contested points: `docs/apbio-needs-author.md` (meiosis-v2-picture,
    meiosis-practice-karyotypes, operons-v2-picture).
 
+44. (2026-12-23, `docs/tools-v2-bio-cell-cycle-checkpoints-brief.md`, `docs/tools-v2-bio-signal-transduction-amplification-brief.md`)
+   **Cell cycle checkpoints and Signal transduction and amplification rebuilt to tools v2** (lean process, branch
+   `claude/tools-v2-bio4`, waiting for the independent review; not merged). `"kit2": true` for both in `pages.json`; both
+   pages load `bio-skill-problems.js` (new kinds `cc` and `sig`, keys recomputed in each tool's validator,
+   `checkPractice`, with depth floors); Explore words in an `explore` block and practice contexts in a `practice` block.
+   Every old record id (`cell-cycle-checkpoints:find-<case>:a`, the questions), `#find`, `#questions` and `#frq` kept.
+   Contested points: `docs/apbio-needs-author.md`, heading bio-lean4-v2.
+
 ## 4. Map format (Phase 0)
 
 `docs/apbio-dependency-map.json` (validated by `scripts/lib/apbio-map.mjs`, checked by

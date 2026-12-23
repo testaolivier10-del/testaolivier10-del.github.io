@@ -667,7 +667,6 @@
             T.dataTable(['DNA per cell (units)', 'Share of cells'], data.histBins.map(function(b, i){ return [esc(b), T.F(100 * n72.hist[i] / n72.N, 1) + '%']; }), EX.ref.histCap) +
             '<p class="bt-small">' + EX.ref.scale + '</p>';
         }
-        html += '<h3 class="ls-title-l">How the model works</h3>' + data.howItWorks;
         ref.innerHTML = html;
       }
       function settingName(){

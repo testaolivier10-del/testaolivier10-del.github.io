@@ -430,6 +430,59 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   descent", all homozygous (AA and aa as p : q, the pF and qF of the formulas); no pairs are drawn, since F is not a
   share of matings. The cause line on Selection names which allele's copies fall from the lowest fitness and
   reads the direction from the run. Mutation has no tab (too slow to see in 100 generations; in "?").
+
+### bio-lean4-v2 (tools v2, 2026-12-23: Cell cycle checkpoints, Signal transduction and amplification)
+
+- **cc-v2-cyclin-model** (open; `bio/tools/cell-cycle-checkpoints.html`, Cyclins tab). The cyclin curves are a teaching
+  model, not data: cyclin E rises from 4 h and peaks at the G1/S boundary (9 h), cyclin A rises through S and is broken
+  down early in M, cyclin B rises from late S to a peak at G2/M and is destroyed once every chromosome is attached. The
+  cell holds 4 CDK2 (shared by cyclins E and A, which never add up to more than 4) and 4 CDK1 (cyclin B); a gate opens
+  when its 4 CDKs carry their cyclin. Cyclin D, CDK inhibitors, Cdc25 and Wee1 (the switch-like activation of
+  cyclin B–CDK1) are left out; "CDK always there" is a simplification (CDK levels change little). Confirm it does not
+  mislead at AP level.
+- **cc-v2-dish-picture** (open). The dish's sectors are sized to hold the drawn cells (G1 150°, S 100°, G2 60°, M 50°),
+  not by hours; each phase name carries its hours. One drawn cell is 100 cells of ApBioMath.cellCycle, apportioned by
+  largest remainder; held cells sit at their gate with an amber ring. With a spindle poison and damage, the held cells
+  in M are split into damaged and undamaged in proportion. Without p53 the G1 gate is drawn broken and the G2 gate shut,
+  since the model still holds damaged cells at G2 for a while (half leave each hour).
+- **cc-v2-practice-time** (open; Predict the cells, ask `time`). Time in a stage = share of cells × cycle length assumes
+  cells divide at random times (the usual AP method; in a growing population young cells are over-represented, so the
+  estimate for late stages runs a little high). Cycle lengths used: root tips 16 to 24 h, human cells 20 to 28 h,
+  hamster ovary 12 to 16 h, mouse fibroblasts 16 to 20 h.
+- **cc-v2-practice-dna** (open; ask `dna`). G1 DNA amounts are rounded values close to published 2C values (human 6.4 pg,
+  mouse 6.0, dog 5.8, cat 5.8, chicken 2.5, African clawed frog 6.3, fruit fly 0.36, onion 33.5, maize 5.5, pea 9.1,
+  tomato 2.0, rice 0.86); the problem states the amount it uses. Chromosomes are counted as centromeres (anaphase twice
+  2n); chromatids are not asked for a cell halfway through S or in anaphase.
+- **cc-v2-practice-arrest** (open; ask `arrest`). Keys by rule: no growth factor and a CDK2 blocker stop cells in G0/G1
+  (2 units, cyclin B–CDK1 low); a CDK1 blocker at the G2 checkpoint (4 units, low); a spindle poison (colchicine,
+  nocodazole, vinblastine) and a cyclin B that cannot be broken down in mitosis (4 units, high; a non-degradable cyclin B
+  actually lets sisters separate and blocks exit later, so the option says only "Stuck in mitosis"); Rb lost, Ras stuck on
+  or too much cyclin D keep dividing without growth factor; DNA damage with p53: damaged cells rarely divide and die by
+  apoptosis if not repaired; without p53 they often divide. Losing Rb also weakens the p53 G1 hold in real cells (the
+  model keeps it).
+- **cc-v2-practice-gene** (open; ask `gene`). A gain in a proto-oncogene (Ras, Myc, cyclin D, CDK4, HER2) pushes toward
+  cancer with one copy; a loss in a tumor suppressor (p53, Rb, p21, p16) needs both copies (two hits); the opposite
+  changes do not push toward dividing. Real exceptions: some tumor suppressors act with one copy lost
+  (haploinsufficiency) and some p53 mutants block the normal copy (dominant negative).
+- **sig-v2-scales** (open; `bio/tools/signal-transduction-amplification.html`). Each row draws molecules at a fixed scale
+  (receptor 100, adenylyl cyclase 500, G protein 2,000, cAMP 100,000 or 1,000,000 for a run that would not fit, PKA 1,000,
+  phosphorylase kinase 10,000, glycogen phosphorylase 100,000, glucose 200,000 a second). The "× N" between rows is the
+  count of a row over the row above, shown only where an enzyme multiplies the signal and hidden after a washout. At rest
+  the model's basal counts draw as zero. Epinephrine in the blood is drawn as up to 16 molecules (16L / (L + 20)), a
+  picture, not a count.
+- **sig-v2-practice-drugs** (open; Follow the signal, asks `drug` and `off`). Keys come from ApBioMath.signal: higher
+  when the second dish's count is at least 1.4 times the first, lower at 0.7 or less, about the same between 0.92 and 1.08;
+  ratios in between are never asked. Agents: a receptor antagonist; cholera toxin and a mutant G protein that cannot
+  break down GTP (locked on); a mutant G protein that cannot pick up GTP (locked off, applied to the stimulatory G
+  protein); IBMX and a phosphodiesterase inhibitor; H-89 and a PKA inhibitor. Off: the share of glucose release's rise
+  left after washout (more than half, a twentieth to half, under a twentieth; values near 0.5 and 0.05 never asked), and
+  what switches each step off in a normal cell (epinephrine leaving the receptor, GTP hydrolysis, phosphodiesterase,
+  phosphatases for both kinases). Confirm cholera toxin acting on liver cells is acceptable as a lab thought experiment.
+- **sig-v2-practice-amp** (open; ask `amp`). The amplification sums use stated per-step numbers (each receptor switches
+  on 10 to 100 G proteins, each cyclase makes 50 to 1,000 cAMP a second, a rod's rhodopsin switches on 100 to 500
+  transducins a second, each phosphodiesterase there breaks 400 to 2,000 cGMP a second); G protein to adenylyl cyclase
+  and transducin to phosphodiesterase are one to one. Realistic orders of magnitude; the problem states every number.
+
 - **lens-induction** (open, 6.6, `bio-cell-specialization-19`). The optic-cup transplant and filter result are the
   classic textbook account; lens induction actually involves several earlier signals, and transplant results differ by
   species. Kept as a simplified example of induction by a diffusing signal.

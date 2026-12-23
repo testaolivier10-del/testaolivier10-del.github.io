@@ -398,7 +398,7 @@
           T.plot({ title: EX.ref.plot, x: { label: 'Time', unit: 's', min: 0, max: 300, step: 60 }, y: { label: 'Glucose released', unit: 'million per s', min: 0, max: 4, step: 1 }, curves: [{ points: sim.t.filter(function(_, i){ return i % 5 === 0; }).map(function(tt, k){ return [tt, sim.rate[k * 5] / 1e6]; }), cls: 's1' }] }) +
           '<h3 class="ls-title-l">' + esc(EX.ref.doseTitle) + '</h3>' +
           T.dataTable(['Epinephrine (nM)', 'Bound receptors', 'cAMP', 'Glucose per second'], [0, 1, 10, 100].map(function(L){ var s2 = simOf({ L: L, tOff: 1e9, gprotein: 'normal', antagonist: false, pde: false, pka: false }), b = Sg.at(s2, 300); return [String(L), fmt(b.R), fmt(b.cAMP), fmt(b.rate)]; }), EX.ref.doseCap) +
-          '<p class="bt-small">' + EX.ref.note + '</p><h3 class="ls-title-l">How the model works</h3>' + data.howItWorks;
+          '<p class="bt-small">' + EX.ref.note + '</p>';
         ref.innerHTML = html;
       }
       function settingName(){
