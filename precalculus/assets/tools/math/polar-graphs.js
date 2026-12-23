@@ -316,20 +316,20 @@
       ], { practice: '2.A' }));
       sol.push('$n = ' + spec.n + '$ is ' + (spec.n % 2 ? 'odd' : 'even') + ', so the graph is a rose with ' + P + ' petals.', 'The greatest $|r|$ is $|' + spec.a + '| = ' + Math.abs(spec.a) + '$, at the tip of each petal.');
     } else if(spec.fam === 'limacon'){
-      var A = Math.abs(spec.a), B = Math.abs(spec.b), sh = A < B ? 'A limaçon with an inner loop' : A === B ? 'A cardioid' : 'A limaçon without an inner loop';
-      var shWhy = A < B ? 'Right: $|a| = ' + A + ' < |b| = ' + B + '$, so $r$ is negative for some $\\theta$ and those points draw the inner loop.' : A === B ? 'Right: $|a| = |b| = ' + A + '$, so $r$ reaches $0$ at one angle only: the cusp of a cardioid.' : 'Right: $|a| = ' + A + ' > |b| = ' + B + '$, so $r$ is never $0$ and there is no loop.';
+      var A = Math.abs(spec.a), B = Math.abs(spec.b), sh = A < B ? 'A limaçon with an inner loop' : A === B ? 'A cardioid' : 'A limaçon that never passes through the pole';
+      var shWhy = A < B ? 'Right: $|a| = ' + A + ' < |b| = ' + B + '$, so $r$ is negative for some $\\theta$ and those points draw the inner loop.' : A === B ? 'Right: $|a| = |b| = ' + A + '$, so $r$ reaches $0$ at one angle only: the cusp of a cardioid.' : 'Right: $|a| = ' + A + ' > |b| = ' + B + '$, so $r$ is never $0$: the graph never passes through the pole (no loop, no cusp).';
       steps.push(choice('shape', 'What does the graph look like?', distinct([
         [sh, shWhy],
         ['A limaçon with an inner loop', 'An inner loop needs $r < 0$ for some $\\theta$, that is $|a| < |b|$. Here $|a| = ' + A + '$ and $|b| = ' + B + '$.'],
         ['A cardioid', 'A cardioid needs $|a| = |b|$. Here $|a| = ' + A + '$ and $|b| = ' + B + '$.'],
-        ['A limaçon without an inner loop', 'Without a loop $r$ never reaches $0$: that needs $|a| > |b|$. Here $|a| = ' + A + '$ and $|b| = ' + B + '$.'],
+        ['A limaçon that never passes through the pole', 'Never through the pole means $r$ is never $0$: that needs $|a| > |b|$. Here $|a| = ' + A + '$ and $|b| = ' + B + '$.'],
         ['A rose with 2 petals', 'A rose is $r = a\\cos(n\\theta)$ with no constant term. This one has the constant ' + spec.a + ': a limaçon.']
       ]).slice(0, 4), '3.A'));
       steps.push(numStep('max', 'What is the greatest distance from the origin to a point on the graph?', A + B, [
         [A, 'That is $r$ where the trig part is $0$. The greatest $|r|$ is $|a| + |b|$.']
       ].concat(spec.b < 0 ? [[spec.a + spec.b, 'That is $r$ where $\\' + tg + '\\theta = 1$. With $b < 0$ the greatest $|r|$ comes where $\\' + tg + '\\theta = -1$: $r = ' + spec.a + ' + ' + B + ' = ' + (A + B) + '$.']] : [])
         .concat(A !== B ? [[Math.abs(A - B), 'That is $\\left||a| - |b|\\right|$, the value of $|r|$ where the trig part works against $a$. The greatest is $|a| + |b|$.']] : []), { practice: '2.A' }));
-      sol.push('$|a| = ' + A + '$ and $|b| = ' + B + '$: ' + (A < B ? '$|a| < |b|$, a limaçon with an inner loop.' : A === B ? 'equal, a cardioid.' : '$|a| > |b|$, a limaçon without an inner loop.'), 'The greatest $|r|$ is $|a| + |b| = ' + (A + B) + '$, where $\\' + tg + '\\theta = ' + (spec.b < 0 ? '-1' : '1') + '$.');
+      sol.push('$|a| = ' + A + '$ and $|b| = ' + B + '$: ' + (A < B ? '$|a| < |b|$, a limaçon with an inner loop.' : A === B ? 'equal, a cardioid.' : '$|a| > |b|$, so $r$ is never $0$: a limaçon that never passes through the pole.'), 'The greatest $|r|$ is $|a| + |b| = ' + (A + B) + '$, where $\\' + tg + '\\theta = ' + (spec.b < 0 ? '-1' : '1') + '$.');
     } else {
       var D = Math.abs(spec.a), cen = tg === 'cos' ? '(' + n(spec.a / 2) + ', 0)' : '(0, ' + n(spec.a / 2) + ')';
       steps.push(choice('shape', 'What does the graph look like?', distinct([
@@ -348,15 +348,17 @@
   /* The curves the rates drill uses: every break at a multiple of π/12. */
   var RATE_SPECS = [];
   [1, 2, 3, 4, 5, 6].forEach(function(a){ [2, 3, 4, 5].forEach(function(nn){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'rose', a: a, n: nn, trig: tg }); }); }); });
-  [[1, 2], [2, 4], [2, 2], [3, 3], [3, 2], [4, 2], [1, -2], [2, -2], [3, -1], [1, 1], [1, 3], [2, 3], [3, 4], [4, 4], [5, 2], [5, 3], [1, -3], [2, -3], [3, -3], [4, -1], [4, -3], [5, -4]].forEach(function(ab){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'limacon', a: ab[0], b: ab[1], trig: tg }); }); });
+  [[1, 2], [2, 4], [2, 2], [3, 3], [3, 2], [4, 2], [1, -2], [2, -2], [3, -1], [1, 1], [1, 3], [2, 3], [3, 4], [4, 4], [5, 2], [5, 3], [1, -3], [2, -3], [3, -3], [4, -1], [4, -3], [5, -4], [5, 1], [6, 1], [6, 4], [1, 4], [2, 5], [3, 5], [4, 5], [5, 5], [6, 6], [2, 1], [6, -5], [3, -5]].forEach(function(ab){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'limacon', a: ab[0], b: ab[1], trig: tg }); }); });
   /* Intervals [k1, k2]·π/12 inside one piece (r keeps its sign, r keeps
-     rising or keeps falling), at least π/6 wide, r exact at both ends. */
+     rising or keeps falling), at least π/6 wide, r exact and not 0 at both ends. */
   function rateIntervals(spec){
     var c = curve(spec), ps = pieces(c), out = [];
     ps.forEach(function(pc){
       var lo = Math.ceil(pc.a / (PI / 12) - 1e-9), hi = Math.floor(pc.b / (PI / 12) + 1e-9);
       for(var k1 = lo; k1 <= hi; k1++) for(var k2 = k1 + 2; k2 <= Math.min(hi, k1 + 8); k2++){
         if(!rExact(spec, k1) || !rExact(spec, k2)) continue;
+        // review S6: no end where r = 0, so "r > 0 (or r < 0) on the interval" holds at both ends too
+        if(Math.abs(eVal(rExact(spec, k1))) < 1e-9 || Math.abs(eVal(rExact(spec, k2))) < 1e-9) continue;
         out.push({ k1: k1, k2: k2, piece: pc });
       }
     });

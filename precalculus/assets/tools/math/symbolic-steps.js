@@ -12,6 +12,8 @@
    A single-term answer is asked for by its inside: "the expression is
    ln(B); type B", so the form is a single term by construction and B is
    graded by value on the problem's domain (ApPrecalcExpr, domain-aware).
+   Except a single sine, cosine or tangent: there the student types the whole
+   function (form 'trig'), so cos(π/12 − x) counts as cos(x − π/12).
 
      KINDS, TITLE, generate(rng, ctx, type) -> problem
        problem.values  the parameters (the validator rebuilds every key from them)
@@ -351,46 +353,78 @@
     return { text: 'Solve $' + eqT + '$ for $0 \\le x < 2\\pi$.', steps: steps, solution: sol,
       values: { f: f, form: form, a: a, b: b, c: c, k1: k1, k2: k2, roots: roots.map(function(R){ return R.v; }), sols: X, eq: eqT } };
   };
-  /* 3.12: a single sine, cosine or tangent (sum and difference, double angle, Pythagorean), with the angle ax. */
+  /* 3.12: a single sine, cosine or tangent (sum and difference, double angle, Pythagorean), with the angle ax.
+     The last step asks for the whole function, cos(A), not its inside A: it is graded by value against the key's
+     function (form 'trig'), so every equal single function is right (cos(π/12 − x) = cos(x − π/12) as cosine is
+     even; sin(π − A) = sin A; tan(A + π) = tan A). Review fix M2, 2026-12-23. */
   var IDS = ['sum-sin', 'dif-sin', 'sum-cos', 'dif-cos', 'dbl-sin', 'dbl-cos', 'tan-dbl', 'tan-pyth'];
   function axT(a){ return a === 1 ? 'x' : a + 'x'; }
   function axP(a){ return a === 1 ? ' x' : '(' + a + 'x)'; }
+  var ONE = { type: 'trig' };
+  function fnStep(fn, inner, dom, mis, label){
+    var c = ex(fn + '(' + inner + ')', ['x'], dom, mis.map(function(m){ return { expr: fn + '(' + m.expr + ')', why: m.why }; }));
+    c.cell.expr.form = ONE;
+    return step(c, 'A', label, '2.A');
+  }
   GEN['trig-id'] = function(r){
-    var id = r.pick(IDS), K = r.pick([3, 4, 6, 8, 12]), C = r.pick([2, 4, 6, 8, 10]), a = r.pick([1, 1, 2, 3]), dv = r.pick([0, 1, 2]), steps = [], sol = [], text, dom = [-1.2 / a, 1.2 / a];
+    var id = r.pick(IDS), K = r.pick([3, 4, 6, 8, 12]), C = r.pick([2, 4, 6, 8, 10]), a = r.pick([1, 1, 2, 3]), dv = r.pick([0, 1, 2]), m = r.pick([1, 2, 3, 4]), steps = [], sol = [], text, dom = [-1.2 / a, 1.2 / a];
     var Ka = 'pi/' + K, KT = '\\frac{\\pi}{' + K + '}', A = axT(a), S = '\\sin' + axP(a), Co = '\\cos' + axP(a);
+    var typeIt = function(fn, eg){ return ' Type the whole ' + fn + ', like ' + eg + '.'; };
+    if(id !== 'tan-dbl' && id !== 'tan-pyth') m = 1;
     if(/^(sum|dif)-/.test(id)){
       var sn = id.slice(4), plus = id.slice(0, 3) === 'sum', inner = A + (plus ? '+' : '-') + Ka;
       text = sn === 'sin' ? S + '\\cos' + KT + (plus ? ' + ' : ' - ') + Co + '\\sin' + KT : Co + '\\cos' + KT + (plus ? ' - ' : ' + ') + S + '\\sin' + KT;
-      var mis = [{ expr: A + (plus ? '-' : '+') + Ka, why: sn === 'cos' ? '$\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$: a MINUS between the terms means a PLUS inside.' : '$\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$: the sign inside matches the sign between the terms.' }];
+      var mis = [{ expr: A + (plus ? '-' : '+') + Ka, why: sn === 'cos' ? '$\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$: the sign inside is the opposite of the sign between the terms.' : '$\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$: the sign inside matches the sign between the terms.' }];
       if(a !== 1) mis.push({ expr: 'x' + (plus ? '+' : '-') + Ka, why: 'The angle is $' + A + '$: keep it whole inside the identity.' });
-      steps.push(step(ex(inner, ['x'], [-2, 2], mis), 'A', 'Match it to one identity and write it as a single ' + (sn === 'sin' ? 'sine' : 'cosine') + ': $\\' + sn + '(A)$. Type $A$.', '2.A', { lhs: 'A =' }));
+      steps.push(fnStep(sn, inner, [-2, 2], mis, 'Match it to one identity and write it as a single ' + (sn === 'sin' ? 'sine' : 'cosine') + ', $\\' + sn + '(A)$.' + typeIt(sn === 'sin' ? 'sine' : 'cosine', sn + '(2x+pi/5)')));
       sol.push((sn === 'sin' ? '$\\sin(a ' + (plus ? '+' : '-') + ' b) = \\sin a\\cos b ' + (plus ? '+' : '-') + ' \\cos a\\sin b$' : '$\\cos(a ' + (plus ? '+' : '-') + ' b) = \\cos a\\cos b ' + (plus ? '-' : '+') + ' \\sin a\\sin b$') + ' with $a = ' + A + '$ and $b = ' + KT + '$.',
-        'So the expression is $\\' + sn + '\\left(' + A + ' ' + (plus ? '+' : '-') + ' ' + KT + '\\right)$.');
+        'So the expression is $\\' + sn + '\\left(' + A + ' ' + (plus ? '+' : '-') + ' ' + KT + '\\right)$' + (sn === 'cos' && !plus ? ', which is also $\\cos\\left(' + KT + ' - ' + A + '\\right)$ since cosine is even.' : '.'));
       text = 'Rewrite $' + text + '$ as a single ' + (sn === 'sin' ? 'sine' : 'cosine') + '.';
     } else if(id === 'dbl-sin'){
       text = 'Rewrite $' + C + S + Co + '$ as a multiple of a single sine.';
       steps.push(step(num(C / 2, [{ value: C, why: '$2\\sin\\theta\\cos\\theta = \\sin(2\\theta)$ uses up a factor 2: $' + C + S + Co + ' = ' + (C / 2) + '(2' + S + Co + ')$.' }], 0), 'k', 'Write it as $k\\sin(A)$. What is $k$?', '2.A'));
-      steps.push(step(ex(2 * a + 'x', ['x'], [-2, 2], [{ expr: A, why: 'The double-angle identity doubles the angle: $2\\sin\\theta\\cos\\theta = \\sin(2\\theta)$ with $\\theta = ' + A + '$.' }, { expr: '(' + A + ')^2', why: 'Double the angle: $' + (2 * a) + 'x$, not a square.' }]), 'A', 'And $A$?', '2.A', { lhs: 'A =' }));
+      steps.push(fnStep('sin', 2 * a + 'x', [-2, 2], [{ expr: A, why: 'The double-angle identity doubles the angle: $2\\sin\\theta\\cos\\theta = \\sin(2\\theta)$ with $\\theta = ' + A + '$.' }, { expr: '(' + A + ')^2', why: 'Double the angle: $' + (2 * a) + 'x$, not a square.' }], 'And the single sine $\\sin(A)$?' + typeIt('sine', 'sin(5x)')));
       sol.push('$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$ with $\\theta = ' + A + '$, so $' + C + S + Co + ' = ' + (C / 2 === 1 ? '' : C / 2) + '\\sin(' + (2 * a) + 'x)$.');
     } else if(id === 'dbl-cos'){
       var forms = [Co.replace('\\cos', '\\cos^2') + ' - ' + S.replace('\\sin', '\\sin^2'), '1 - 2' + S.replace('\\sin', '\\sin^2'), '2' + Co.replace('\\cos', '\\cos^2') + ' - 1'], ft = forms[dv];
       text = 'Rewrite $' + ft + '$ as a single cosine.';
-      steps.push(step(ex(2 * a + 'x', ['x'], [-2, 2], [{ expr: A, why: 'Each double-angle form of cosine doubles the angle: $' + ['\\cos^2\\theta - \\sin^2\\theta', '1 - 2\\sin^2\\theta', '2\\cos^2\\theta - 1'][dv] + ' = \\cos(2\\theta)$ with $\\theta = ' + A + '$.' }, { expr: '(' + A + ')^2', why: 'Double the angle: $' + (2 * a) + 'x$, not a square.' }]), 'A', 'Match it to a double-angle identity: it equals $\\cos(A)$. Type $A$.', '2.A', { lhs: 'A =' }));
+      steps.push(fnStep('cos', 2 * a + 'x', [-2, 2], [{ expr: A, why: 'Each double-angle form of cosine doubles the angle: $' + ['\\cos^2\\theta - \\sin^2\\theta', '1 - 2\\sin^2\\theta', '2\\cos^2\\theta - 1'][dv] + ' = \\cos(2\\theta)$ with $\\theta = ' + A + '$.' }, { expr: '(' + A + ')^2', why: 'Double the angle: $' + (2 * a) + 'x$, not a square.' }], 'Match it to a double-angle identity: it equals a single cosine, $\\cos(A)$.' + typeIt('cosine', 'cos(5x)')));
       sol.push('$' + ['\\cos^2\\theta - \\sin^2\\theta', '1 - 2\\sin^2\\theta', '2\\cos^2\\theta - 1'][dv] + ' = \\cos(2\\theta)$ with $\\theta = ' + A + '$, so the expression is $\\cos(' + (2 * a) + 'x)$.');
-    } else if(id === 'tan-dbl'){
-      var A2 = axP(2 * a);
-      text = 'Rewrite $\\frac{\\sin' + A2 + '}{1 + \\cos' + A2 + '}$ as a single tangent.';
-      steps.push(step(ex('2sin(' + A + ')cos(' + A + ')', ['x'], dom, [{ expr: '2sin(' + A + ')', why: '$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$, not $2\\sin\\theta$.' }]), 'n', 'Double angle on top: $\\sin' + A2 + ' = $', '2.A', { lhs: '\\sin' + A2 + ' =' }));
-      steps.push(step(ex('2cos(' + A + ')^2', ['x'], dom, [{ expr: '1+2cos(' + A + ')', why: '$\\cos(2\\theta) = 2\\cos^2\\theta - 1$, so $1 + \\cos(2\\theta) = 2\\cos^2\\theta$.' }, { expr: '2cos(' + A + ')^2 - 1', why: 'That is $\\cos(2\\theta)$ alone; add the 1.' }]), 'd', 'Double angle below: $1 + \\cos' + A2 + ' = $', '2.A', { lhs: '1 + \\cos' + A2 + ' =' }));
-      steps.push(step(ex(A, ['x'], dom, [{ expr: 2 * a + 'x', why: 'After canceling, $\\frac{2\\sin\\theta\\cos\\theta}{2\\cos^2\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$ with $\\theta = ' + A + '$: the angle is halved back.' }]), 'A', 'So the expression is $\\tan(A)$. Type $A$.', '2.A', { lhs: 'A =' }));
-      sol.push('With $\\theta = ' + A + '$: $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$ and $1 + \\cos(2\\theta) = 1 + (2\\cos^2\\theta - 1) = 2\\cos^2\\theta$.', '$\\frac{2\\sin\\theta\\cos\\theta}{2\\cos^2\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta = \\tan' + axP(a) + '$, where $\\cos\\theta \\ne 0$.');
     } else {
-      text = 'Rewrite $\\frac{1 - ' + Co.replace('\\cos', '\\cos^2') + '}{' + S + Co + '}$ as a single tangent.';
-      steps.push(step(ex('sin(' + A + ')^2', ['x'], dom, [{ expr: 'cos(' + A + ')^2', why: '$\\sin^2\\theta + \\cos^2\\theta = 1$, so $1 - \\cos^2\\theta = \\sin^2\\theta$.' }, { expr: '1-cos(' + A + ')', why: '$1 - \\cos^2\\theta$ is not $1 - \\cos\\theta$: use $\\sin^2\\theta + \\cos^2\\theta = 1$.' }]), 'n', 'Pythagorean identity on top: $1 - ' + Co.replace('\\cos', '\\cos^2') + ' = $', '2.A', { lhs: '1 - ' + Co.replace('\\cos', '\\cos^2') + ' =' }));
-      steps.push(step(ex(A, ['x'], dom, [{ expr: 2 * a + 'x', why: '$\\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$: the angle stays $' + A + '$.' }]), 'A', 'So the expression is $\\tan(A)$. Type $A$.', '2.A', { lhs: 'A =' }));
-      sol.push('$1 - \\cos^2\\theta = \\sin^2\\theta$ (Pythagorean identity), with $\\theta = ' + A + '$.', '$\\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan' + axP(a) + '$, where $\\sin\\theta\\cos\\theta \\ne 0$.');
+      // tan-dbl and tan-pyth: two forms each (dv), a factor m in front (review fix S5: more distinct problems)
+      var two = dv === 1, mT = m === 1 ? '' : String(m), mS = m === 1 ? '' : m + '*', A2 = axP(2 * a), tanWhy = [], nStep, dStep;
+      var Co2 = Co.replace('\\cos', '\\cos^2'), S2 = S.replace('\\sin', '\\sin^2');
+      if(id === 'tan-dbl'){
+        if(!two){
+          text = 'Rewrite $\\frac{' + mT + '\\sin' + A2 + '}{1 + \\cos' + A2 + '}$ as ' + (m === 1 ? 'a single tangent' : 'a multiple of a single tangent') + '.';
+          nStep = step(ex(mS + '2sin(' + A + ')cos(' + A + ')', ['x'], dom, [{ expr: mS + '2sin(' + A + ')', why: '$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$, not $2\\sin\\theta$.' }]), 'n', 'Double angle on top: $' + mT + '\\sin' + A2 + ' = $', '2.A', { lhs: mT + '\\sin' + A2 + ' =' });
+          dStep = step(ex('2cos(' + A + ')^2', ['x'], dom, [{ expr: '1+2cos(' + A + ')', why: '$\\cos(2\\theta) = 2\\cos^2\\theta - 1$, so $1 + \\cos(2\\theta) = 2\\cos^2\\theta$.' }, { expr: '2cos(' + A + ')^2 - 1', why: 'That is $\\cos(2\\theta)$ alone; add the 1.' }]), 'd', 'Double angle below: $1 + \\cos' + A2 + ' = $', '2.A', { lhs: '1 + \\cos' + A2 + ' =' });
+          sol.push('With $\\theta = ' + A + '$: $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$ and $1 + \\cos(2\\theta) = 1 + (2\\cos^2\\theta - 1) = 2\\cos^2\\theta$.', '$\\frac{' + (m === 1 ? '' : mT + '\\cdot ') + '2\\sin\\theta\\cos\\theta}{2\\cos^2\\theta} = ' + mT + '\\frac{\\sin\\theta}{\\cos\\theta} = ' + mT + '\\tan' + axP(a) + '$, where $\\cos\\theta \\ne 0$.');
+        } else {
+          text = 'Rewrite $\\frac{' + mT + (m === 1 ? '' : '(') + '1 - \\cos' + A2 + (m === 1 ? '' : ')') + '}{\\sin' + A2 + '}$ as ' + (m === 1 ? 'a single tangent' : 'a multiple of a single tangent') + '.';
+          nStep = step(ex(mS + '2sin(' + A + ')^2', ['x'], dom, [{ expr: mS + '2cos(' + A + ')^2', why: '$2\\cos^2\\theta$ is $1 + \\cos(2\\theta)$. Use the form with sine: $1 - \\cos(2\\theta) = 1 - (1 - 2\\sin^2\\theta) = 2\\sin^2\\theta$.' }, { expr: mS + '(1-2sin(' + A + ')^2)', why: 'That is $\\cos(2\\theta)$ itself; subtract it from 1.' }]), 'n', 'Double angle on top: $' + mT + (m === 1 ? '' : '(') + '1 - \\cos' + A2 + (m === 1 ? '' : ')') + ' = $', '2.A', { lhs: mT + (m === 1 ? '' : '(') + '1 - \\cos' + A2 + (m === 1 ? '' : ')') + ' =' });
+          dStep = step(ex('2sin(' + A + ')cos(' + A + ')', ['x'], dom, [{ expr: '2sin(' + A + ')', why: '$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$, not $2\\sin\\theta$.' }]), 'd', 'Double angle below: $\\sin' + A2 + ' = $', '2.A', { lhs: '\\sin' + A2 + ' =' });
+          sol.push('With $\\theta = ' + A + '$: $1 - \\cos(2\\theta) = 1 - (1 - 2\\sin^2\\theta) = 2\\sin^2\\theta$ and $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$.', '$\\frac{' + (m === 1 ? '' : mT + '\\cdot ') + '2\\sin^2\\theta}{2\\sin\\theta\\cos\\theta} = ' + mT + '\\frac{\\sin\\theta}{\\cos\\theta} = ' + mT + '\\tan' + axP(a) + '$, where $\\sin\\theta\\cos\\theta \\ne 0$.');
+        }
+        tanWhy = [{ expr: 2 * a + 'x', why: 'After canceling, the fraction is $\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$ with $\\theta = ' + A + '$: the angle is halved back.' }];
+      } else {
+        if(!two){
+          text = 'Rewrite $\\frac{' + mT + (m === 1 ? '' : '(') + '1 - ' + Co2 + (m === 1 ? '' : ')') + '}{' + S + Co + '}$ as ' + (m === 1 ? 'a single tangent' : 'a multiple of a single tangent') + '.';
+          nStep = step(ex(mS + 'sin(' + A + ')^2', ['x'], dom, [{ expr: mS + 'cos(' + A + ')^2', why: '$\\sin^2\\theta + \\cos^2\\theta = 1$, so $1 - \\cos^2\\theta = \\sin^2\\theta$.' }, { expr: mS + '(1-cos(' + A + '))', why: '$1 - \\cos^2\\theta$ is not $1 - \\cos\\theta$: use $\\sin^2\\theta + \\cos^2\\theta = 1$.' }]), 'n', 'Pythagorean identity on top: $' + mT + (m === 1 ? '' : '(') + '1 - ' + Co2 + (m === 1 ? '' : ')') + ' = $', '2.A', { lhs: mT + (m === 1 ? '' : '(') + '1 - ' + Co2 + (m === 1 ? '' : ')') + ' =' });
+          sol.push('$1 - \\cos^2\\theta = \\sin^2\\theta$ (Pythagorean identity), with $\\theta = ' + A + '$.', '$\\frac{' + mT + '\\sin^2\\theta}{\\sin\\theta\\cos\\theta} = ' + mT + '\\frac{\\sin\\theta}{\\cos\\theta} = ' + mT + '\\tan' + axP(a) + '$, where $\\sin\\theta\\cos\\theta \\ne 0$.');
+        } else {
+          text = 'Rewrite $\\frac{' + mT + S + Co + '}{1 - ' + S2 + '}$ as ' + (m === 1 ? 'a single tangent' : 'a multiple of a single tangent') + '.';
+          dStep = step(ex('cos(' + A + ')^2', ['x'], dom, [{ expr: 'sin(' + A + ')^2', why: '$\\sin^2\\theta + \\cos^2\\theta = 1$, so $1 - \\sin^2\\theta = \\cos^2\\theta$.' }, { expr: '1-sin(' + A + ')', why: '$1 - \\sin^2\\theta$ is not $1 - \\sin\\theta$: use $\\sin^2\\theta + \\cos^2\\theta = 1$.' }]), 'd', 'Pythagorean identity below: $1 - ' + S2 + ' = $', '2.A', { lhs: '1 - ' + S2 + ' =' });
+          sol.push('$1 - \\sin^2\\theta = \\cos^2\\theta$ (Pythagorean identity), with $\\theta = ' + A + '$.', '$\\frac{' + mT + '\\sin\\theta\\cos\\theta}{\\cos^2\\theta} = ' + mT + '\\frac{\\sin\\theta}{\\cos\\theta} = ' + mT + '\\tan' + axP(a) + '$, where $\\cos\\theta \\ne 0$.');
+        }
+        tanWhy = [{ expr: 2 * a + 'x', why: 'After canceling, the fraction is $\\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$: the angle stays $' + A + '$.' }];
+      }
+      if(nStep) steps.push(nStep);
+      if(dStep) steps.push(dStep);
+      if(m !== 1) steps.push(step(num(m, id === 'tan-dbl' ? [{ value: 2 * m, why: 'The 2s from the identities cancel: only the factor $' + m + '$ in front is left.' }] : [], 0), 'k', 'Write it as $k\\tan(A)$. What is $k$?', '2.A'));
+      steps.push(fnStep('tan', A, dom, tanWhy, (m === 1 ? 'So the expression is a single tangent, $\\tan(A)$.' : 'And the single tangent $\\tan(A)$?') + typeIt('tangent', 'tan(5x)')));
     }
-    return { text: text, steps: steps, solution: sol, values: { id: id, K: K, C: C, a: a, dv: dv } };
+    return { text: text, steps: steps, solution: sol, values: { id: id, K: K, C: C, a: a, dv: dv, m: m } };
   };
 
   var KINDS = ['single-power', 'single-log', 'exp-eq', 'log-eq', 'quad-ex', 'inv-trig', 'trig-eq', 'trig-factor', 'trig-id'];

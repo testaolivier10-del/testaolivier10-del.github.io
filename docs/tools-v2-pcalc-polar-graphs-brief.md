@@ -64,7 +64,7 @@ negative r has somewhere to go).
 | --- | --- | --- | --- |
 | convert | r, θ (exact angles), sign of r, both directions | 180 | 120 |
 | graph | curve family, a, b, n, cos or sin, the angle | 1672 | 344 |
-| rates (68 curves, was 30) | roses a 1 to 6, n 2 to 5; 22 limaçons; intervals inside one piece with exact r | 1951 | 166 (limaçons share differences) |
+| rates (80 curves, was 30; 68 before the 2026-12-23 review) | roses a 1 to 6, n 2 to 5; 38 limaçons; intervals inside one piece with exact r, never r = 0 at an end | 1880 (in 4000) | 168 (limaçons share differences) |
 
 One misprint fixed on the way: a limaçon slip printed "3 − 1 sin θ".
 
@@ -89,3 +89,21 @@ angles, your own curve, 4 curves on 5 intervals; Sweep played to its takeaway), 
 - On a phone the graph of r against θ is short (about 170 px) under the board.
 - The arm is a plain bar; the pen is a small nib, not a drawn pen.
 - Only the 390 and 1440 sweeps were run; no real phone, no screen reader pass.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/pcalc2-review-2026-12-23.md` (BLOCK on M1 here and M2 in Symbolic steps).
+
+- **M1, cardioid option.** "A limaçon without an inner loop" was also true of a cardioid. The third limaçon option is
+  now "A limaçon that never passes through the pole" (true only for |a| > |b|), in all three limaçon cases so the option
+  set stays the same; its why, the right answer's why and the solution say the same. Validator updated. Node test
+  "polar-graphs M1": every limaçon's four options judged by an independent reading of r (inner loop iff r < 0 somewhere,
+  cardioid iff min |r| = 0 with r ≥ 0, never through the pole iff min |r| > 0): exactly one true, and it is the key.
+- **S6, an interval ending where r = 0.** `rateIntervals` drops any interval with r = 0 at an end, so "r > 0 and r is
+  increasing on the interval" holds on the closed interval. That cut the rates answer sets to 118, so 16 limaçons were
+  added (80 curves, 168 answer sets in 4000 seeds). The same test checks, by a dense scan of each closed interval, that
+  exactly one reason option is true.
+- **Scan of every choice step** (convert quadrant, graph shape for roses, limaçons and circles, rates reason and
+  distance): no other option is also true.
+- Checks: `apprecalc-tool-polar-graphs` 7 tests pass; sweep at 390 and 1440, light and dark: 356 states, 5676
+  checks, 0 failures (two passed on a second look).

@@ -101,10 +101,38 @@ test('rate-of-change v2: depth, clean forms, both questions kept apart', () => {
   }
   assert.deepEqual(bad.slice(0, 10), []);
   assert.ok(longest.right / longest.n < 0.5, `the right option is the single longest in ${longest.right} of ${longest.n} choices`);
+  // review S2 (2026-12-23): per step, under every way of counting (the markup, the text, the spoken text), the key of
+  // aroc `means` and estimate `ou` is the only longest option at most half the time, and never the only shortest
+  const spoken = o => { const m = /<span class="sr-only">([\s\S]*?)<\/span>/.exec(o); return m ? m[1] : o.replace(/<[^>]+>/g, ''); };
+  for (const [kind, key] of [['aroc', 'means'], ['estimate', 'ou']]) for (const len of [o => o.length, o => o.replace(/<[^>]+>/g, '').length, o => spoken(o).length]) {
+    let n = 0, lo = 0, sh = 0;
+    for (let i = 1; i <= 2000; i++) {
+      const s = g2(kind, i).steps.find(t => t.key === key), L = s.options.map(len), mx = Math.max(...L), mn = Math.min(...L);
+      n++; if (L[s.correct] === mx && L.filter(l => l === mx).length === 1) lo++; if (L[s.correct] === mn && L.filter(l => l === mn).length === 1) sh++;
+    }
+    assert.ok(lo / n <= 0.5, `${kind} ${key}: the key is the only longest in ${lo} of ${n}`);
+    assert.ok(sh / n <= 0.5, `${kind} ${key}: the key is the only shortest in ${sh} of ${n}`);
+  }
   // the both step: its key matches the table's signs and trend
   for (let i = 1; i <= 300; i++) {
     const p = g2('concavity', i), b = p.steps.find(s => s.key === 'both'), v = p.values, right = b.options[b.correct];
     assert.ok(b && right.includes(v.inc ? 'is increasing and' : 'is decreasing and') && right.includes('rate of change of') && right.includes(v.trend === 'up' ? 'is increasing.' : 'is decreasing.'), `seed ${i}`);
     assert.equal(new Set(b.options).size, 4);
+  }
+});
+
+/* Review scan (2026-12-23): no second defensible option. An average rate of 0 would make "a total change of 0" true,
+   so it never happens; in `ou` and `conc` only the key carries the right verdict (a right verdict with a wrong reason
+   could be defended). */
+test('rate-of-change: only the key carries the right verdict; no average rate of 0', () => {
+  const sp = o => { const m = /<span class="sr-only">([\s\S]*?)<\/span>/.exec(o); return m ? m[1] : o.replace(/<[^>]+>/g, ''); };
+  for (let i = 1; i <= 2000; i++) {
+    const a = model.generate(M.rng(i), { id: 'aroc', topic: 't', kind: 'aroc' });
+    assert.ok(Math.abs(a.values.m) > 1e-9, `seed ${i}: an average rate of 0`);
+    const e = model.generate(M.rng(i), { id: 'estimate', topic: 't', kind: 'estimate' }), ou = e.steps.find(s => s.key === 'ou');
+    const verdict = o => sp(o).split(':')[0];
+    assert.equal(ou.options.filter(o => verdict(o) === verdict(ou.options[ou.correct])).length, 1, `estimate seed ${i}: ${ou.options.map(sp).join(' | ')}`);
+    const c = model.generate(M.rng(i), { id: 'concavity', topic: 't', kind: 'concavity' }), cc = c.steps.find(s => s.key === 'conc');
+    assert.equal(cc.options.filter(o => verdict(o) === verdict(cc.options[cc.correct])).length, 1, `concavity seed ${i}: ${cc.options.map(sp).join(' | ')}`);
   }
 });

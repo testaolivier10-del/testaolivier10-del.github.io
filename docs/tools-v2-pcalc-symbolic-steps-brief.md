@@ -72,8 +72,8 @@ sides of every line of work drawn, so the solutions are crossings that a move ke
 | quad-ex (generated now; was 10) | base e, 2 or 3; roots −5 to 9; 0, 1 or 2 solutions | 543 | 243 |
 | inv-trig | function, value, inner and outer, 8 triangles (was 4) | 1313 | 475 |
 | trig-eq (generated now; was 16) | sin, cos, tan; every special value; f(x) or f(2x); A f + B = C forms | 652 | 46 (the solution sets the unit circle allows) |
-| trig-factor (new, topic `trig-identities`) | sin or cos; two roots of the quadratic (one outside [−1, 1] a quarter of the time); plain, split, Pythagorean or double-angle form | 435 | 60 |
-| trig-id (deepened; was 54) | 8 identities, angle ax, π/K for 5 K, three cos(2θ) forms | 1681 | 54 |
+| trig-factor (new, topic `trig-identities`) | sin or cos; two roots of the quadratic (one outside [−1, 1] a quarter of the time); plain, split, Pythagorean or double-angle form | 435 parameter sets, 321 distinct statements | 60 |
+| trig-id (deepened; was 54) | 8 identities, angle ax, π/K for 5 K, three cos(2θ) forms; tan-dbl and tan-pyth two forms each and a factor 1 to 4 (2026-12-23) | 132 distinct statements (was 90; the old 1681 counted unused parameters) | 126 |
 
 Counts of solutions vary (never always the same number): log-eq 1 or 2, quad-ex 0 to 2, trig-eq 1, 2 or 4, trig-factor
 1 to 4. The validator (`scripts/lib/apprecalc-tool-checks/symbolic-steps.mjs`) rebuilds every key from the parameters
@@ -108,3 +108,28 @@ the check ends on the original's solutions; every rewrite's takeaway agrees with
 - A typed rewrite's takeaway is generic ("equal on (0, 4)…") and only on the window shown.
 - Tab 2's notebook is one column on a phone; with six lines the graph sits lower on the page.
 - Only the 390 and 1440 sweeps were run (lean process brief for this batch); no real phone, no screen reader pass.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/pcalc2-review-2026-12-23.md` (BLOCK on M2 here and M1 in Polar graphs).
+
+- **M2, cos(A) or cos(−A).** The `trig-id` last step now asks for the whole single function ("Type the whole cosine,
+  like cos(2x + pi/5)"), keyed `cos(x-pi/12)` with form `trig` (one trig function, no trig inside), so the grader
+  compares cos(A) against cos(key) by value: cos(π/12 − x) is right, as are sin(π − A) for a sine and tan(A + π) for a
+  tangent; the slips are wrapped in the same function and stay wrong; typing the original back is refused by its form.
+  Done in the tool's model only (the shared drill and `pcalc-expr.js` are untouched). An equal single sine typed for "a
+  single cosine" is accepted too (it is equal and a single function; logged). Validator: the last step is a single
+  function of the right name typed whole, k times it equals the original, and no slip is graded right. Node tests
+  "symbolic-steps M2" (3000 problems) and a planted wrong key.
+- **S1.** The cosine slip's why: "the sign inside is the opposite of the sign between the terms".
+- **S3.** Two or more lost rings share one tag ("lost x = 0, x = π"); the ring at x = 0 sat on the window's edge and
+  its own tag found no room.
+- **S4.** "x ≈ −1.646, x ≈ 3.646 are not solutions" (and "are extraneous: not solutions of the original").
+- **S5.** Depth table corrected (distinct statements, not parameter sets); tan-dbl gains (1 − cos 2θ)/sin 2θ, tan-pyth
+  gains sin θ cos θ/(1 − sin²θ), both a factor 1 to 4 in front with a k step (24 statements each, was 3).
+- **S8.** The phone picker is 244 px wide at most, so "log₂ x + log₂(x − 2) = 3" shows whole.
+- **S9.** A trig equation picked in Solve after another equation kept the 0 to 6 ticks: the trig flag was set only at
+  layout, now on every frame, so the axis reads 0, π/2, π, 3π/2, 2π with the pins.
+- Scan of every choice step (single-log domain is the only one): no option is also true.
+- Checks: `apprecalc-tool-symbolic-steps` 10 tests pass; sweep at 390 and 1440, light and dark: 404 states, 6448
+  checks, 0 failures (one passed on a second look).

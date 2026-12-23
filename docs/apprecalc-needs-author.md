@@ -489,7 +489,10 @@ calculus words are used.
 Open points from the lean batch 2 rebuild (briefs `docs/tools-v2-pcalc-symbolic-steps-brief.md`,
 `docs/tools-v2-pcalc-rate-of-change-brief.md`, `docs/tools-v2-pcalc-polar-graphs-brief.md`).
 
-### rate-of-a-rate-wording: "increasing at an increasing rate" (open)
+### rate-of-a-rate-wording: "increasing at an increasing rate" (closed 2026-12-23: split wording kept)
+
+Closed by the lead after the review (`docs/tools-v2-reviews/pcalc2-review-2026-12-23.md`): the merged phrase came from
+the lead's prompt, not the owner, and this guide refuses it; the tool keeps the split wording.
 
 The owner's bar for Rate of change names "increasing or decreasing at an increasing rate". This guide and the content
 check refuse the merged phrase (calculus wording), so the tool says the two halves apart: "h is increasing and its rate

@@ -203,7 +203,8 @@
         for(var t2 = 0; t2 <= 4; t2++){ var yy = ry0 - (ry0 - ry1) * t2 / 4; o.push('<line class="rc2-ruler" x1="' + (rx - 5) + '" y1="' + r1(yy) + '" x2="' + (rx + 5) + '" y2="' + r1(yy) + '"/>'); }
         var by = ry0 - (ry0 - ry1) * u;
         o.push('<circle class="rc2-ball" cx="' + r1(rx + 26) + '" cy="' + r1(by) + '" r="9"/><path class="rc2-ballhi" d="M' + r1(rx + 21) + ' ' + r1(by - 3) + 'a6 6 0 0 1 6 -5"/>');
-        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' m', 'is-a', [[rx + 42, by, 'start'], [rx + 42, by + 22, 'start'], [rx + 42, by - 22, 'start'], [cx, bot - 2, 'middle'], [cx, top + 4, 'middle'], [cx, by + 24, 'middle'], [cx, by - 24, 'middle']], true, 6, R, 12]);
+        BOX.push([rx + 15, by - 11, rx + 37, by + 11]);   // review S8: the tag never covers the ball (a narrow card at 390)
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' m', 'is-a', [[rx + 42, by, 'start'], [rx + 42, by + 22, 'start'], [rx + 42, by - 22, 'start'], [rx + 26, by - 30, 'middle'], [R[0] + 6, by - 30, 'start'], [R[0] + 6, by + 30, 'start'], [cx, bot - 2, 'middle'], [cx, top + 4, 'middle'], [cx, by + 24, 'middle'], [cx, by - 24, 'middle']], true, 6, R, 12]);
       } else if(k === 'cubic'){
         var ww = Math.min(w - 30, 140), wx = cx - ww / 2;
         o.push('<rect class="rc2-wall" x="' + r1(wx - 10) + '" y="' + r1(top) + '" width="10" height="' + r1(ih) + '"/><rect class="rc2-wall" x="' + r1(wx + ww) + '" y="' + r1(top) + '" width="10" height="' + r1(ih) + '"/><rect class="rc2-wall" x="' + r1(wx - 10) + '" y="' + r1(bot) + '" width="' + r1(ww + 20) + '" height="6"/>');

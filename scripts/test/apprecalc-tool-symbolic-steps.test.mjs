@@ -144,3 +144,38 @@ test('symbolic-steps v2: a choice key is not the single longest or shortest opti
   }
   assert.ok(long / n < 0.5 && short / n < 0.5, `longest ${long}, shortest ${short} of ${n}`);
 });
+
+/* Review fix M2 (docs/tools-v2-reviews/pcalc2-review-2026-12-23.md): a single cosine is graded as cos(A) against
+   cos(key), so A or −A is right (cosine is even); a single sine takes π − A, a single tangent A + π. The slip with
+   the wrong sign inside is still wrong, and the original expression typed back is refused by its form. */
+test('symbolic-steps M2: cos(A) or cos(−A) both right; equal single functions right; slips and the original wrong', () => {
+  const G = runtime('symbolic-steps').Expr;
+  const seen = { 'dif-cos': 0, 'sum-cos': 0, 'dbl-cos': 0, 'sum-sin': 0, tan: 0 };
+  for (let i = 1; i <= 3000; i++) {
+    const p = gen('trig-id', i), V = p.values, A = step(p, 'A'), key = A.cell.expr.answer;
+    const inner = /^\w+\((.*)\)$/.exec(key)[1], fn = /^(\w+)\(/.exec(key)[1];
+    assert.ok(G.grade(A.cell, key).correct, `seed ${i}: the key ${key} is not graded right`);
+    if (fn === 'cos') {
+      assert.ok(G.grade(A.cell, `cos(-(${inner}))`).correct, `seed ${i}: cos(−A) for ${key} is graded wrong`);
+      if (V.id === 'dif-cos') {
+        assert.ok(G.grade(A.cell, `cos(pi/${V.K} - ${V.a === 1 ? '' : V.a}x)`).correct, `seed ${i}: π/K − ax is graded wrong`);
+        assert.ok(!G.grade(A.cell, `cos(${V.a === 1 ? '' : V.a}x + pi/${V.K})`).correct, `seed ${i}: the wrong sign inside is graded right`);
+      }
+      seen[V.id]++;
+    }
+    if (V.id === 'sum-sin') { assert.ok(G.grade(A.cell, `sin(pi - (${inner}))`).correct); seen['sum-sin']++; }
+    if (fn === 'tan') { assert.ok(G.grade(A.cell, `tan(${inner} + pi)`).correct); seen.tan++; }
+    for (const m of A.cell.expr.mistakes || []) assert.ok(!G.grade(A.cell, m.expr).correct, `seed ${i}: the slip ${m.expr} is graded right`);
+    // typing the original back is equal in value but not a single function
+    if (V.id === 'dif-cos') { const a = V.a === 1 ? '' : V.a; assert.ok(!G.grade(A.cell, `cos(${a}x)cos(pi/${V.K}) + sin(${a}x)sin(pi/${V.K})`).correct); }
+  }
+  for (const k in seen) assert.ok(seen[k] > 30, `${k}: only ${seen[k]} problems`);
+});
+
+test('symbolic-steps M2: the validator catches a single function key that is not equal to the original', () => {
+  const real = model.generate, map = loadMap(), d = data();
+  try {
+    model.generate = (r, c, t) => { const p = real(r, c, t); if (p.type === 'trig-id') { const A = step(p, 'A'); A.cell.expr.answer = A.cell.expr.answer.replace(/\)$/, '+1)'); } return p; };
+    assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'trig-id') }, map).some(e => /k times the single function/.test(e)));
+  } finally { model.generate = real; }
+});

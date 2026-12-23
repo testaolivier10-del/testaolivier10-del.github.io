@@ -143,6 +143,8 @@
     var S = r.pick(STORIES), c = [r.pick([-3, -2, -1, 1, 2, 3]), r.int(-8, 12), r.int(5, 30)];
     if(r() < 0.35) c = [r.pick([1, -1]), r.int(-3, 3), r.int(-6, 10), r.int(10, 40)];
     var a = r.int(0, 3), b = a + r.int(2, 4), low = Infinity;
+    // scan: an average rate of 0 makes "a total change of 0" true too, so move b on until the rate is not 0
+    while(aroc(function(x){ return peval(c, x); }, a, b) === 0) b++;
     for(var t = 0; t <= b + 1; t++) low = Math.min(low, peval(c, t));
     if(low < 5) c[c.length - 1] += 5 - low;
     var f = function(x){ return peval(c, x); }, m = aroc(f, a, b);
@@ -158,7 +160,7 @@
         [-m, 'Subtract in the same order on top and bottom: $' + F + '(' + b + ') - ' + F + '(' + a + ')$ over $' + b + ' - ' + a + '$.']
       ], { unit: S.rate, practice: '1.A' }),
       choice('means', 'Which statement interprets this value?', distinct([
-        ['From $' + S.x + ' = ' + a + '$ to $' + S.x + ' = ' + b + '$, $' + F + '$ changes by an average of $' + nt(m) + '$ ' + S.rate + '.', 'Right: an average rate of change is the change in the output per unit of input, over the whole interval. It is the slope of the secant line through $(' + a + ', ' + F + '(' + a + '))$ and $(' + b + ', ' + F + '(' + b + '))$.'],
+        [(r() < 0.42 ? 'From $' + S.x + ' = ' + a + '$ to $' + S.x + ' = ' + b + '$, $' + F + '$ changes by an average of $' + nt(m) + '$ ' + S.rate + '.' : 'On average, $' + F + '$ changes by $' + nt(m) + '$ ' + S.rate + ' on $' + I + '$.'), 'Right: an average rate of change is the change in the output per unit of input, over the whole interval. It is the slope of the secant line through $(' + a + ', ' + F + '(' + a + '))$ and $(' + b + ', ' + F + '(' + b + '))$.'],
         ['At the moment $' + S.x + ' = ' + b + '$, $' + F + '$ is changing by exactly $' + nt(m) + '$ ' + S.rate + '.', 'An average rate describes the whole interval $' + I + '$, not one moment. The rate at one input can differ from the average.'],
         ['$' + F + '(' + b + ') = ' + nt(m) + '$ ' + S.yu + '.', 'That reads the rate as an output value. $' + F + '(' + b + ') = ' + n(f(b)) + '$; the rate is the change per unit of input.'],
         ['From $' + S.x + ' = ' + a + '$ to $' + S.x + ' = ' + b + '$, $' + F + '$ changes by a total of $' + nt(m) + '$ ' + S.yu + '.', 'The total change is $' + F + '(' + b + ') - ' + F + '(' + a + ') = ' + n(f(b) - f(a)) + '$. The rate divides it by the ' + (b - a) + ' units of input.']
@@ -192,7 +194,10 @@
       choice('ou', 'Is the estimate an overestimate or an underestimate of $' + F + '(' + n(x0) + ')$?', [
         [(up ? 'An overestimate' : 'An underestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph of $' + F + '$ lies ' + rel + ' the secant line.', 'Right: the reason names the concavity on the interval and where the graph is compared with the secant line.'],
         [(up ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph of $' + F + '$ lies ' + (up ? 'above' : 'below') + ' the secant line.', 'Check the picture of a ' + (up ? 'bowl (concave up): the curve sags below' : 'hill (concave down): the curve bulges above') + ' the chord joining two of its points.'],
-        [(inc ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on $[' + p + ', ' + q + ']$, so its values ' + (inc ? 'rise past' : 'fall below') + ' the secant line.', 'Whether $' + F + '$ goes up or down does not decide it. Compare the curve with the secant line: that is concavity.'],
+        // the direction slip; when its verdict would be the right one, it says the wrong verdict with a false picture
+        // (review scan 2026-12-23: no option with the right verdict but a wrong reason)
+        inc === !up ? [(up ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on $[' + p + ', ' + q + ']$, so ' + (r() < 0.5 ? 'the secant line lies ' : 'the secant line stays ') + (up ? 'below' : 'above') + ' the graph of $' + F + '$.', 'Whether $' + F + '$ goes up or down does not decide it. Here the ' + conc + ' graph lies ' + rel + ' the secant line.'] :
+        [(inc ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on $[' + p + ', ' + q + ']$, so ' + (r() < 0.5 ? 'its values ' + (inc ? 'rise past' : 'fall below') : 'the values of $' + F + '$ keep ' + (inc ? 'rising past' : 'falling below')) + ' the secant line.', 'Whether $' + F + '$ goes up or down does not decide it. Compare the curve with the secant line: that is concavity.'],
         ['Neither: a secant line through two points of the graph gives the exact value of $' + F + '$.', 'A secant line meets the curve only at its two ends here; in between, the ' + conc + ' graph lies ' + rel + ' it.']
       ], '3.C')
     ];
@@ -220,7 +225,10 @@
       choice('conc', 'What do the rates over these equal intervals say about the graph of $' + F + '$ on $[' + xs[0] + ', ' + xs[4] + ']$?', [
         [tr === 'up' ? 'Concave up: the average rates of change increase from each interval to the next.' : 'Concave down: the average rates of change decrease from each interval to the next.', 'Right: over equal intervals, rates that ' + (tr === 'up' ? 'increase mean concave up' : 'decrease mean concave down') + ' (' + rr.map(nt).join(', ') + ').'],
         [tr === 'up' ? 'Concave down: the average rates of change decrease from each interval to the next.' : 'Concave up: the average rates of change increase from each interval to the next.', 'List the four rates in order: ' + rr.map(nt).join(', ') + '. Do they go up or down?'],
-        [(inc ? 'Concave up' : 'Concave down') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on every one of these intervals.', 'That is about $' + F + '$ going up or down. Concavity is about how the rate of change changes.'],
+        // the direction slip; when its verdict would be the right one, a false statement about the table instead
+        inc === (tr === 'up') ? (inc ? ['Concave down: the values of $' + F + '$ rise by smaller and smaller amounts.', 'Read the table again: the values of $' + F + '$ rise by more each step (rates ' + rr.map(nt).join(', ') + '), so the graph is concave up.']
+          : ['Concave up: the values of $' + F + '$ drop by smaller and smaller amounts.', 'Read the table again: the values of $' + F + '$ drop by more each step (rates ' + rr.map(nt).join(', ') + '), so the graph is concave down.'])
+          : [(inc ? 'Concave up' : 'Concave down') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on every one of these intervals.', 'That is about $' + F + '$ going up or down. Concavity is about how the rate of change changes.'],
         ['Neither: the input values are equally spaced, so the graph cannot bend.', 'Equal spacing is what lets you compare the rates; it does not decide the concavity.']
       ], '3.C'),
       choice('both', 'Which describes $' + F + '$ on $[' + xs[0] + ', ' + xs[4] + ']$?', [[inc, tr === 'up'], [inc, tr !== 'up'], [!inc, tr === 'up'], [!inc, tr !== 'up']].map(function(o, i){
@@ -243,7 +251,7 @@
     var steps = [
       numStep('r1', 'The average rate of change on $[' + x0 + ', ' + (x0 + w) + ']$.', rr[0], [[f(x0 + w) - f(x0), 'Divide by the length of the interval, $' + w + '$.']], { practice: '1.A' }),
       numStep('r2', 'The average rate of change on $[' + (x0 + w) + ', ' + (x0 + 2 * w) + ']$.', rr[1], [[f(x0 + 2 * w) - f(x0 + w), 'Divide by the length of the interval, $' + w + '$.']], { practice: '1.A' }),
-      numStep('dd', 'Find the later rate minus the earlier one: by how much does the average rate of change change from one interval to the next?', dd, [[-dd, 'Subtract the earlier rate from the later one: $' + nt(rr[1]) + ' - (' + nt(rr[0]) + ')$.'], [2 * a, 'That is the change for intervals of length 1. Here each interval has length ' + w + '.']], { practice: '2.A' }),
+      numStep('dd', 'Find the later rate minus the earlier one: by how much does the average rate of change change from one interval to the next?', dd, [[-dd, 'Subtract the earlier rate from the later one: $' + nt(rr[1]) + (rr[0] < 0 ? ' - (' + nt(rr[0]) + ')' : ' - ' + nt(rr[0])) + '$.'], [2 * a, 'That is the change for intervals of length 1. Here each interval has length ' + w + '.']], { practice: '2.A' }),
       choice('why', 'Which is true for every quadratic function over consecutive equal intervals?', [
         ['The rates change by the same amount each time: a linear pattern.', 'Right: for $a' + S.x + '^2 + b' + S.x + ' + c$ and intervals of length $w$, each rate is $2aw$ more than the one before (here $2(' + a + ')(' + w + ') = ' + nt(dd) + '$).'],
         ['The rates over equal intervals are all equal to one another.', 'Equal rates over equal intervals describe a linear function.'],

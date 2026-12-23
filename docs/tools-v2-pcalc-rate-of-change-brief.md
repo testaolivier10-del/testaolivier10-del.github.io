@@ -96,3 +96,22 @@ down and mixed intervals), first visit, "?" and #quiz; at 390 and 1440, light an
 - The situations are small drawings, not flagship scenes; the ball's building is decoration.
 - On very flat curves (tea late on) the ramps lie almost on the curve and are hard to tell apart.
 - Only the 390 and 1440 sweeps were run; no real phone, no screen reader pass.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/pcalc2-review-2026-12-23.md`. The split rate wording stays ("h is increasing and its rate
+of change is decreasing"), as the course guide says.
+
+- **S2, key length.** `means`: the key is "From x = a to x = b, h changes by an average of …" 42% of the time and "On
+  average, h changes by … on [a, b]" otherwise; `ou`: the direction slip has a longer form half the time. By every count
+  (markup, text, spoken text) the key is the only longest 40% (`means`) and 38% (`ou`) of the time (2000
+  seeds), never the only shortest; the length test now checks both steps that way.
+- **S7.** "11 − 9", not "11 − (9)": brackets only around a negative rate.
+- **S8.** At 390 the ball card's tag no longer covers the ball: the ball is an obstacle, with tag places above it.
+- **Scan for second true options.** An average rate of 0 (2% of `aroc`) made "a total change of 0" true too: b moves on
+  until the rate is not 0. In `ou` and `conc` the direction slip ("increasing, so an underestimate"; "Concave up: h is
+  increasing") carried the right verdict with a wrong reason when the two agreed: it now says the wrong verdict with a
+  false picture ("the secant line lies below the graph"; "the values rise by smaller and smaller amounts"). Node test
+  "only the key carries the right verdict".
+- Checks: `apprecalc-tool-rate-of-change` 6 tests pass; sweep at 390 and 1440, light and dark: 388 states, 6184
+  checks, 0 failures.

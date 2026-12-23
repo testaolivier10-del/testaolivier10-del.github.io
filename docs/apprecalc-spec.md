@@ -268,6 +268,14 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     lighter where r < 0, rings at r = 0); Average rate of r. The drill's r < 0 parts are a lighter solid tone, not
     dashed; the rates pool is wider (68 curves). Eight Explore curves and your own in "?". Premium as before.
 
+27. (2026-12-23, tools v2 lean batch 2, review fixes; `docs/tools-v2-reviews/pcalc2-review-2026-12-23.md`) **A single
+    sine, cosine or tangent is typed whole** (Symbolic steps `trig-id`): the last step asks for `cos(x - pi/12)`, not
+    its inside, graded by value with form `trig`, so cos(π/12 − x), sin(π − A) and tan(A + π) are right; tan-dbl and
+    tan-pyth have two forms and a factor in front (132 distinct statements in 3000 seeds, was 90). Polar graphs' third
+    limaçon option is "A limaçon that never passes through the pole" (a cardioid is a limaçon without an inner loop);
+    rates intervals never end where r = 0. Rate of change: no average rate of 0, and in `ou` and `conc` only the key
+    carries the right verdict. Rate-of-a-rate wording stays split, as the course guide says.
+
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
 
 ## 9. Open items for the owner

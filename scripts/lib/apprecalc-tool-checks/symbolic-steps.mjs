@@ -124,16 +124,28 @@ export function check(data, map) {
       if ((S.x1 && !close(A('x1'), roots[0], 0, 1e-3)) || (S.x2 && !close(A('x2'), roots[roots.length - 1], 0, 1e-3))) errs.push(`${w}: the solutions are wrong`);
       for (const k of ['x1', 'x2']) if (S[k] && !close(g(A(k)), 0, 0, 1e-9)) errs.push(`${w}: ${k} does not solve the equation`);
     } else if (p.type === 'trig-id') {
-      const { id, K, C, a, dv } = V, s = Math.sin, co = Math.cos, t = Math.PI / K, xs = pts(-1.2 / a, 1.2 / a);
+      // the last step is the whole single function (review fix M2): its key equals the original over the window
+      const { id, K, C, a, dv } = V, m = V.m || 1, s = Math.sin, co = Math.cos, t = Math.PI / K, xs = pts(-1.2 / a, 1.2 / a), two = dv === 1;
       const orig = { 'sum-sin': x => s(a * x) * co(t) + co(a * x) * s(t), 'dif-sin': x => s(a * x) * co(t) - co(a * x) * s(t), 'sum-cos': x => co(a * x) * co(t) - s(a * x) * s(t), 'dif-cos': x => co(a * x) * co(t) + s(a * x) * s(t),
-        'dbl-sin': x => C * s(a * x) * co(a * x), 'dbl-cos': [x => co(a * x) ** 2 - s(a * x) ** 2, x => 1 - 2 * s(a * x) ** 2, x => 2 * co(a * x) ** 2 - 1][dv], 'tan-dbl': x => s(2 * a * x) / (1 + co(2 * a * x)), 'tan-pyth': x => (1 - co(a * x) ** 2) / (s(a * x) * co(a * x)) }[id];
-      if (id === 'dbl-sin') same(x => A('k') * s(key('A')(x)), orig, xs, 'k sin(A)');
-      else if (id.startsWith('tan')) {
-        same(x => Math.tan(key('A')(x)), orig, xs, 'the single tangent');
-        if (S.n && id === 'tan-dbl') same(key('n'), x => s(2 * a * x), xs, 'sin(2θ)');
-        if (S.d) same(key('d'), x => 1 + co(2 * a * x), xs, '1 + cos(2θ)');
-        if (S.n && id === 'tan-pyth') same(key('n'), x => 1 - co(a * x) ** 2, xs, '1 - cos²θ');
-      } else same(x => (/cos/.test(id) ? co : s)(key('A')(x)), orig, xs, 'the single ' + (/cos/.test(id) ? 'cosine' : 'sine'));
+        'dbl-sin': x => C * s(a * x) * co(a * x), 'dbl-cos': [x => co(a * x) ** 2 - s(a * x) ** 2, x => 1 - 2 * s(a * x) ** 2, x => 2 * co(a * x) ** 2 - 1][dv],
+        'tan-dbl': two ? x => m * (1 - co(2 * a * x)) / s(2 * a * x) : x => m * s(2 * a * x) / (1 + co(2 * a * x)),
+        'tan-pyth': two ? x => m * s(a * x) * co(a * x) / (1 - s(a * x) ** 2) : x => m * (1 - co(a * x) ** 2) / (s(a * x) * co(a * x)) }[id];
+      const fnName = /^(\w+)\(/.exec(S.A.cell.expr.answer), want = id.startsWith('tan') ? 'tan' : id === 'dbl-sin' || id.endsWith('sin') ? 'sin' : 'cos';
+      if (!fnName || fnName[1] !== want || !S.A.cell.expr.form || S.A.cell.expr.form.type !== 'trig') errs.push(`${w}: the last step is not a single ${want} typed whole`);
+      const k = S.k ? A('k') : 1;
+      same(x => k * key('A')(x), orig, xs, 'k times the single function');
+      if (id === 'tan-dbl') {
+        if (S.n) same(key('n'), two ? x => m * (1 - co(2 * a * x)) : x => m * s(2 * a * x), xs, 'the top');
+        if (S.d) same(key('d'), two ? x => s(2 * a * x) : x => 1 + co(2 * a * x), xs, 'the bottom');
+      }
+      if (id === 'tan-pyth') {
+        if (S.n) same(key('n'), x => m * (1 - co(a * x) ** 2), xs, 'the top');
+        if (S.d) same(key('d'), x => 1 - s(a * x) ** 2, xs, 'the bottom');
+      }
+      // no slip is itself a right answer
+      for (const st of p.steps) if (st.cell && st.cell.expr) for (const mi of st.cell.expr.mistakes || []) {
+        const g = Expr.grade(st.cell, mi.expr); if (g.correct) errs.push(`${w}: the slip ${mi.expr} is graded right`);
+      }
     } else errs.push(`${w}: unknown kind ${p.type}`);
   };
   sweep(data, errs, (r, c, t) => model.generate(r, c, t), recheck);

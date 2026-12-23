@@ -210,6 +210,7 @@
     }
     function frame(yr){
       var w = winOf(), g = G;
+      g.trig = S.tab === 'solve' && !!eq().trig;   // review S9: a new equation from the picker keeps π ticks on a trig window
       g.x = w; g.y = yr;
       g.sx = function(v){ return g.L + (v - w[0]) / (w[1] - w[0]) * (g.R - g.L); };
       g.ix = function(p){ return w[0] + (p - g.L) / (g.R - g.L) * (w[1] - w[0]); };
@@ -407,7 +408,7 @@
       var lost = sols.filter(function(s){ return !cr.some(function(x){ return near(s, x); }); });
       var rej = (L.reject || []).map(function(q){ return q[0]; });
       var lostT = lost.length ? 'lost ' + lost.map(function(x){ return xEq(x, trig); }).join(', ') : '';
-      if(extra.length) return { t: extra.map(function(x){ return xEq(x, trig); }).join(', ') + (L.ok ? ' is extraneous: not a solution of the original' : (extra.length > 1 ? ' are' : ' is') + ' not a solution') + (lostT ? '; ' + lostT : ''), bad: true, extra: extra, lost: lost };
+      if(extra.length) return { t: extra.map(function(x){ return xEq(x, trig); }).join(', ') + (L.ok ? (extra.length > 1 ? ' are extraneous: not solutions of the original' : ' is extraneous: not a solution of the original') : (extra.length > 1 ? ' are not solutions' : ' is not a solution')) + (lostT ? '; ' + lostT : ''), bad: true, extra: extra, lost: lost };
       if(lost.length) return { t: lostT, bad: true, extra: extra, lost: lost };
       if(rej.length) return { t: rej.map(function(x){ return xEq(x, trig); }).join(', ') + ' rejected', bad: false, extra: [], lost: [] };
       return { t: cr.length ? 'same solutions' : 'no solution', bad: false, extra: [], lost: [] };
@@ -447,6 +448,9 @@
       });
       st.lost.forEach(function(x){ var X = g.sx(x); o.push('<circle class="ss2-lost" cx="' + r1(X) + '" cy="' + r1(ay) + '" r="7"/>'); BOX.push([X - 8, ay - 8, X + 8, ay + 8]); pinsAt.push([X, ay, x, 'lost']); });
       (A.line.reject || []).forEach(function(q){ var X = g.sx(q[0]); o.push('<path class="ss2-x" d="M' + r1(X - 6) + ' ' + r1(ay - 6) + 'L' + r1(X + 6) + ' ' + r1(ay + 6) + 'M' + r1(X + 6) + ' ' + r1(ay - 6) + 'L' + r1(X - 6) + ' ' + r1(ay + 6) + '"/>'); BOX.push([X - 8, ay - 8, X + 8, ay + 8]); pinsAt.push([X, ay, q[0], 'rej']); });
+      // review S3: two or more lost rings share one tag ("lost x = 0, x = π"), placed near any of them or along the top
+      var lostPins = pinsAt.filter(function(p){ return p[3] === 'lost'; }), lostC = [];
+      if(lostPins.length > 1) pinsAt = pinsAt.filter(function(p){ return p[3] !== 'lost'; });
       pinsAt.forEach(function(p){
         var s = xEq(p[2], trig).replace(/^x = /, 'x = '), cls = p[3] === true ? 'is-bad' : p[3] === 'lost' ? 'is-lost' : p[3] === 'rej' ? 'is-bad' : 'is-good';
         if(p[3] === 'lost') s = 'lost ' + s; else if(p[3] === 'rej') s = s + ' rejected'; else if(p[3] === true) s = s + (curLine().ok ? ': extraneous' : ': not a solution');
@@ -454,6 +458,12 @@
         var y1 = below ? ay + 22 : ay - 20, y2 = below ? ay - 20 : ay + 22;
         L.push([s, cls, [[p[0], y1, 'middle'], [p[0], y2, 'middle'], [p[0] - 8, y1, 'start'], [p[0] + 8, y1, 'end'], [p[0] - 8, y2, 'start'], [p[0] + 8, y2, 'end'], [p[0] + 10, (below ? ay + 22 : ay - 20) + 24, 'start'], [p[0] - 10, (below ? ay + 22 : ay - 20) + 24, 'end'], [p[0], up ? p[1] + 22 : p[1] - 20, 'middle'], [p[0], g.T + 16 + 26 * (L.length % 3), 'middle']], true, 3]);
       });
+      if(lostPins.length > 1){
+        lostPins.forEach(function(p){ lostC.push([p[0] + 10, ay + 22, 'start'], [p[0] - 10, ay + 22, 'end'], [p[0] + 10, ay - 20, 'start'], [p[0] - 10, ay - 20, 'end'], [p[0], ay + 46, 'middle'], [p[0], ay - 44, 'middle']); });
+        var mx = (lostPins[0][0] + lostPins[lostPins.length - 1][0]) / 2;
+        [0, 1, 2].forEach(function(k){ lostC.push([mx, g.T + 16 + 26 * k, 'middle'], [mx, g.B - 14 - 26 * k, 'middle']); });
+        L.push(['lost ' + lostPins.map(function(p){ return xEq(p[2], trig); }).join(', '), 'is-lost', lostC, true, 3]);
+      }
       if(cands.length) L.push(['left side', 'is-a is-name', cands, false, 1]);
       A.R.forEach(function(r, k){
         var rr = runs(A.xs, r, null), cc = [];
@@ -637,7 +647,7 @@
     n: 'Use the double-angle or Pythagorean identity on this part only.',
     d: 'cos(2x) = 2cos²x − 1.',
     // A trig rewrite's last step: the identity it matches (the power and log rules above do not apply).
-    idA: 'Match the expression to one identity: sin(a ± b) = sin a cos b ± cos a sin b, cos(a + b) = cos a cos b − sin a sin b, or a double-angle identity.'
+    idA: 'Match the expression to one identity: sin(a ± b) = sin a cos b ± cos a sin b, cos(a ± b) = cos a cos b ∓ sin a sin b, or a double-angle identity. Type the whole function, such as cos(x − pi/12).'
   };
   function quiz(host, data){
     var cur = null;

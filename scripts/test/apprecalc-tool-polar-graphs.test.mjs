@@ -123,3 +123,41 @@ test('polar-graphs v2: depth, clean forms and the Explore curves', () => {
     for (let i = 0; i < 2000; i++) { const a = i / 2000 * 2 * Math.PI, b = (i + 1) / 2000 * 2 * Math.PI; if (C.f(a) * C.f(b) < 0) assert.ok(C.breaks.some(x => x > a - 1e-9 && x < b + 1e-9), `${id}: a zero of r near ${a.toFixed(3)} is not a break`); }
   }
 });
+
+/* Review fixes M1 and S6 (docs/tools-v2-reviews/pcalc2-review-2026-12-23.md). M1: a cardioid is a limaçon without an
+   inner loop, so that option was also true; every limaçon shape option is now judged by an independent reading of r
+   (an inner loop iff r < 0 somewhere, a cardioid iff min |r| = 0 and r ≥ 0, "never passes through the pole" iff
+   min |r| > 0), and exactly one option is true. S6: no rates interval has r = 0 at an end, so "r > 0 on the interval"
+   holds on the closed interval, and exactly one reason option is true by a dense scan. */
+test('polar-graphs M1: one true shape option for every limaçon (cardioids included); S6: one true reason on the closed interval', () => {
+  const truth = (opt, f) => {
+    let mn = Infinity, neg = false; for (let i = 0; i <= 20000; i++) { const y = f(2 * PI * i / 20000); mn = Math.min(mn, Math.abs(y)); if (y < -1e-9) neg = true; }
+    if (/inner loop/.test(opt)) return neg;
+    if (/cardioid/.test(opt)) return !neg && mn < 1e-6;
+    if (/never passes through the pole/.test(opt)) return !neg && mn > 1e-6;   // r < 0 somewhere means r crosses 0
+    if (/rose/.test(opt)) return false;
+    throw new Error('unread option ' + opt);
+  };
+  let card = 0, lim = 0;
+  for (let i = 1; i <= 3000; i++) {
+    const p = model.generate(M.rng(i), { id: 'graph', topic: 't', kind: 'graph' }), v = p.values;
+    if (v.spec.fam !== 'limacon') continue;
+    const s = p.steps.find(t => t.key === 'shape'), f = rOf(v.spec), opts = s.options.map(plain);
+    assert.ok(!opts.some(o => /without an inner loop/.test(o)), `seed ${i}: the old wording is back`);
+    const T = opts.map(o => truth(o, f));
+    assert.equal(T.filter(Boolean).length, 1, `seed ${i}: ${opts.filter((o, j) => T[j]).join(' | ')} are all true`);
+    assert.ok(T[s.correct], `seed ${i}: the key is not the true option`);
+    lim++; if (/cardioid/.test(opts[s.correct])) card++;
+  }
+  assert.ok(card > 20 && lim > 200, `cardioids ${card}, limaçons ${lim}`);
+  for (let i = 1; i <= 3000; i++) {
+    const p = model.generate(M.rng(i), { id: 'rates', topic: 't', kind: 'rates' }), v = p.values, f = rOf(v.spec), t1 = v.k1 * PI / 12, t2 = v.k2 * PI / 12;
+    assert.ok(Math.abs(f(t1)) > 1e-9 && Math.abs(f(t2)) > 1e-9, `seed ${i}: r = 0 at an end of the interval`);
+    let pos = true, negv = true, up = true, down = true, prev = f(t1);
+    for (let j = 0; j <= 400; j++) { const t = t1 + (t2 - t1) * j / 400, y = f(t); if (!(y > 0)) pos = false; if (!(y < 0)) negv = false; if (j) { if (y < prev - 1e-12) up = false; if (y > prev + 1e-12) down = false; } prev = y; }
+    const s = p.steps.find(t => t.key === 'reason'), opts = s.options.map(plain);
+    const T = opts.map(o => (/r\s*(>|&gt;)\s*0/.test(o) ? pos : negv) && (/is increasing/.test(o) ? up : down));
+    assert.equal(T.filter(Boolean).length, 1, `seed ${i}: ${opts.join(' | ')}`);
+    assert.ok(T[s.correct], `seed ${i}: the key is not the true reason`);
+  }
+});

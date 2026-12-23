@@ -50,7 +50,7 @@ function check(T) {
     const L = T.LN(), pins = document.querySelectorAll('.ss2-pin');
     if (pins.length !== L.cr.length) out.push(pins.length + ' pins for ' + L.cr.length + ' crossings');
     const stt = T.status();
-    if (!take && stt.extra.length && !/extraneous|not a solution/.test(ct)) out.push('an extra crossing, but the cause line does not say so');
+    if (!take && stt.extra.length && !/extraneous|not a solution|not solutions/.test(ct)) out.push('an extra crossing, but the cause line does not say so');
     if (!take && stt.lost.length && !/lost/.test(ct)) out.push('a lost solution, but the cause line does not say so');
     if (document.querySelectorAll('.ss2-lost').length !== stt.lost.length) out.push('lost rings do not match');
     const fin = document.querySelector('.ss2-ln.is-final') && !document.querySelector('.ss2-ln.is-bad');
