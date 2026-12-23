@@ -648,9 +648,9 @@
   function quiz(host, data){
     T.drill(host, data, { slug: 'elasticity-lab', noun: 'drill',
       generate: function(r, ctx, type){ return E.generate(r, ctx, type); },
-      types: [{ value: 'coef', label: 'Elasticity from two points' }, { value: 'trtest', label: 'The total revenue test' }, { value: 'range', label: 'Elastic and inelastic ranges' }, { value: 'income', label: 'Income elasticity' }, { value: 'cross', label: 'Cross-price elasticity' }],
+      types: [{ value: 'coef', label: 'Elasticity from two points' }, { value: 'trtest', label: 'The total revenue test' }, { value: 'range', label: 'Elastic and inelastic ranges' }, { value: 'income', label: 'Income elasticity' }, { value: 'cross', label: 'Cross-price elasticity' }, { value: 'determinants', label: 'What makes demand elastic' }, { value: 'incidence', label: 'Tax incidence' }],
       typeLabel: 'Kind of problem',
-      title: function(p){ return { coef: 'Elasticity from two points', trtest: 'The total revenue test', range: 'Along a demand curve', income: 'Income elasticity', cross: 'Cross-price elasticity' }[p.type] || 'Practice problem'; },
+      title: function(p){ return { coef: 'Elasticity from two points', trtest: 'The total revenue test', range: 'Along a demand curve', income: 'Income elasticity', cross: 'Cross-price elasticity', determinants: 'What makes demand elastic', incidence: 'Who pays a tax' }[p.type] || 'Practice problem'; },
       extra: function(el, p, api){
         var f = document.createElement('figure');
         f.className = 'cd-fig el-qfig';
@@ -671,6 +671,7 @@
           spreadLater(f);
         }
         if(p.table) f.insertAdjacentHTML('beforeend', T.wrapTables(p.table));
+        if(p.figure && p.figure.table) f.insertAdjacentHTML('beforeend', T.wrapTables(p.figure.table));
         if(p.type === 'income' || p.type === 'cross'){
           var inc = p.type === 'income', good = (p.text.match(/<b>([^<]+)<\/b>/g) || []).map(function(x){ return x.replace(/<\/?b>/g, ''); });
           var tbl = '<table class="ls-tbl el-tbl"><caption>' + (inc ? 'Income and quantity demanded at the same price' : 'The other good’s price and quantity demanded') + ' (invented data)</caption><thead><tr><th scope="col"></th><th scope="col">' + (inc ? 'Income' : 'Price of ' + esc(good[0] || 'the other good')) + '</th><th scope="col">Quantity demanded' + (inc ? '' : ' of ' + esc(good[good.length - 1] || 'this good')) + '</th></tr></thead><tbody>' +

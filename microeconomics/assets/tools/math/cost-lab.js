@@ -231,11 +231,18 @@
   function genMin(r, ctx){
     var f = r.pick(FIRMS), O = outputTable(r), t = O.t, ra = O.minAvc, rt = O.minAtc;
     var rows = O.q.map(function(q, i){ return [String(q), m0(O.tc[i]), i ? money(t.avc[i]) : '', i ? money(t.atc[i]) : '', i ? money(t.mc[i]) : '']; });
-    var opts = ['MC is below ATC, so each extra unit pulls the average down', 'MC is above ATC, so each extra unit pulls the average down', 'MC equals ATC at every output up to the minimum', 'AFC is rising, so ATC falls'];
-    var why = ['Right: when the marginal unit costs less than the average, it pulls the average down; once MC is above ATC, it pulls the average up. So MC crosses ATC at its minimum.',
-      'A marginal unit that costs more than the average pulls the average up, not down.',
-      'MC and ATC are equal only at one output: the bottom of ATC.',
-      'AFC falls as output rises (the fixed cost is spread over more units).'];
+    // the why step asks about either average, before or after its lowest point (tools v2 depth pass); each
+    // option names the comparison of MC with that average, so only the true one is defensible
+    var av = r.pick(['ATC', 'AVC']), before = r() < 0.5, other = av === 'ATC' ? 'AVC' : 'ATC';
+    var opts = [
+      'MC is ' + (before ? 'below' : 'above') + ' ' + av + ', so each extra unit pulls the average ' + (before ? 'down' : 'up'),
+      'MC is ' + (before ? 'above' : 'below') + ' ' + av + ', so each extra unit pulls the average ' + (before ? 'up' : 'down'),
+      'MC and ' + av + ' are equal at every output ' + (before ? 'up to' : 'past') + ' the lowest point',
+      before ? (av === 'ATC' ? 'AFC is rising, so ATC falls' : 'AFC is falling, so AVC falls') : (av === 'ATC' ? 'AFC is rising, so ATC rises' : 'AFC is rising, so AVC rises')];
+    var why = ['Right: when the marginal unit costs ' + (before ? 'less' : 'more') + ' than the average, it pulls the average ' + (before ? 'down' : 'up') + '. So MC crosses ' + av + ' at its minimum.',
+      'True of a marginal unit that costs ' + (before ? 'more' : 'less') + ' than the average, but then ' + av + ' would ' + (before ? 'rise' : 'fall') + ', not ' + (before ? 'fall' : 'rise') + '. Here MC is ' + (before ? 'below' : 'above') + ' ' + av + '.',
+      'MC and ' + av + ' are equal only at one output: the bottom of ' + av + '.',
+      av === 'ATC' ? 'AFC falls as output rises (the fixed cost is spread over more units); it never rises.' : 'AVC does not include fixed cost, so AFC does not move it; MC against AVC does.'];
     var spec = GSPEC({ do: ['point'], key: { point: { at: 'min-atc' } } });
     return {
       type: 'min', ctx: ctx.id, topic: ctx.topic,
@@ -244,7 +251,7 @@
       steps: [
         num('qavc', 'At what output is average variable cost lowest?', O.q[ra], [{ value: O.q[minRow(t.mc)], why: 'That is where marginal cost is lowest. AVC keeps falling as long as MC is below it, so its minimum comes later.' }, { value: O.q[rt], why: 'That is where ATC is lowest. AVC bottoms out first: ATC still falls a while longer as fixed cost spreads.' }], 0, '2.A', { unit: 'units' }),
         num('qatc', 'At what output is average total cost lowest?', O.q[rt], [{ value: O.q[ra], why: 'That is the minimum of AVC. ATC bottoms out at a larger output, because AFC keeps falling.' }, { value: O.q[minRow(t.mc)], why: 'That is the minimum of MC. ATC is lowest where MC rises through it.' }], 0, '2.A', { unit: 'units' }),
-        choice('why', 'Up to its lowest point, why does ATC fall?', opts, 0, why, '1.B'),
+        choice('why', (before ? 'Up to its lowest point, why does ' + av + ' fall?' : 'Past its lowest point, why does ' + av + ' rise?'), opts, 0, why, '1.B'),
         graphStep('graph', 'On the firm’s cost curves, tap the point where marginal cost crosses average total cost.', spec, '4.A',
           'MC crosses ATC at the lowest point of ATC (and AVC at the lowest point of AVC): that is where the average stops falling and starts rising.')
       ],

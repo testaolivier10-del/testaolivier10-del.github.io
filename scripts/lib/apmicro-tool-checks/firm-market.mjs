@@ -89,16 +89,19 @@ export function recheck(p, ctx, w) {
     const s2 = step('graph2').spec, R = Graph.areas(s2).regions;
     graded(Graph, Grade, s2, w, errs, { 'consumer surplus': { shade: R.cs }, 'deadweight loss': { shade: R.dwl }, 'total revenue': { shade: R.tr } });
   } else if (p.type === 'monocomp') {
-    const s1 = step('graph').spec, R = Graph.areas(s1).regions;
-    graded(Graph, Grade, s1, w, errs, { 'consumer surplus': { shade: R.cs }, 'total revenue': { shade: R.tr } });
-    const s2 = step('graph2').spec;
-    if (JSON.stringify(s2.key.shifts) !== JSON.stringify([{ curve: 'D', dir: 'left' }])) errs.push(`${w}: entry keyed ${JSON.stringify(s2.key.shifts)}`);
-    graded(Graph, Grade, s2, w, errs, { 'ATC moved': { shifts: { ATC: 1 } }, 'demand right': { shifts: { D: 1 } } });
+    // tools v2: the firm starts with a profit (entry, demand left) or a loss (exit, demand right)
+    const prof = a.profit !== false;
+    if (prof) { const s1 = step('graph').spec, R = Graph.areas(s1).regions; graded(Graph, Grade, s1, w, errs, { 'consumer surplus': { shade: R.cs }, 'total revenue': { shade: R.tr } }); }
+    else if (!step('now') || step('now').correct !== 0 || !/^(A loss|An economic loss)/.test(step('now').options[0])) errs.push(`${w}: the loss case does not key a loss`);
+    const s2 = step('graph2').spec, dWay = prof ? 'left' : 'right';
+    if (JSON.stringify(s2.key.shifts) !== JSON.stringify([{ curve: 'D', dir: dWay }])) errs.push(`${w}: entry or exit keyed ${JSON.stringify(s2.key.shifts)}`);
+    if (step('entry').correct !== (prof ? 0 : 1)) errs.push(`${w}: entry step keyed ${step('entry').correct}`);
+    graded(Graph, Grade, s2, w, errs, { 'ATC moved': { shifts: { ATC: 1 } }, 'demand the wrong way': { shifts: { D: prof ? 1 : -1 } } });
     // the long run really is zero profit with excess capacity, on the engine's own long-run graph
     const L = { kind: 'monocomp', run: 'long' }, pm = Graph.named(L, {}, 'profit-max'), atc = Graph.y(Graph.find(Graph.curves(L, {}), 'ATC'), pm[0]), mn = Graph.named(L, {}, 'min-atc');
     if (Math.abs(pm[1] - atc) > 0.05) errs.push(`${w}: the long-run graph is not at zero profit`);
     if (!(pm[0] < mn[0])) errs.push(`${w}: no excess capacity on the long-run graph`);
-    for (const [k, v] of Object.entries({ entry: 0, lr: 0, cap: 0 })) if (step(k).correct !== v) errs.push(`${w}: ${k} keyed wrong`);
+    for (const [k, v] of Object.entries({ lr: 0, cap: 0 })) if (step(k).correct !== v) errs.push(`${w}: ${k} keyed wrong`);
   } else errs.push(`${w}: unknown type ${p.type}`);
   return errs;
 }
