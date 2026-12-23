@@ -238,3 +238,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | micro2 review | 307,706 | 28,211,681 |
 | 2026-12-23 | ochem3 final check (resumed; 435,620 cumulative, delta logged) | 23,514 | 28,235,195 |
 | 2026-12-23 | anp2 fix round | 407,089 | 28,642,284 |
+| 2026-12-23 | micro2 fix round | 391,210 | 29,033,494 |
