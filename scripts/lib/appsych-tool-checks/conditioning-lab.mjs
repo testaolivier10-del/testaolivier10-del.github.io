@@ -44,22 +44,31 @@ export function recheck(p, c, w, errs) {
     need(!!sc, 'unknown scenario');
     for (const k of g.order) need(rightText(stepOf(p, k)) === cap(sc[k]) + '.', `the ${k} key is not "${sc[k]}"`);
     need(new Set(['ucs', 'ucr', 'cs', 'cr'].map(k => sc[k])).size === 4, 'two labels read the same');
+    need(p.text.includes(model.fill(sc.story, g.who)), 'the story is not the scenario\'s');
+    const af = stepOf(p, 'after');
+    need(!!af === !!g.proc, 'the follow-up step and its process disagree');
+    if (af) need(rightText(af) === { gen: 'Generalization.', dis: 'Discrimination.', ext: 'Extinction.', rec: 'Spontaneous recovery.' }[g.proc], `the after key is not ${g.proc}`);
   } else if (p.type === 'phases') {
     const pt = g.pts.find(q => q[0] === g.ask), kind = g.kinds[g.ask - 1];
     need(pt && close(stepOf(p, 'read').cell.answer, pt[1], 0, 1e-9), 'the read key is not the plotted value');
     const want = g.ask <= g.nA ? 'Acquisition.' : g.ask === g.restAt + 1 ? 'Spontaneous recovery.' : g.ask <= g.nA + g.nE ? 'Extinction.' : null;
     need(want && rightText(stepOf(p, 'phase')) === want, `the phase key is not ${want}`);
     need(kind === (g.ask <= g.nA ? 'pair' : 'tone'), 'the trial kinds disagree with the phases');
-    const last4 = g.pts.slice(g.nA - 4, g.nA).map(q => q[1]);
-    need(close(stepOf(p, 'mean').cell.answer, E('mean', last4)), 'the mean key is wrong');
+    const [lo, hi] = g.block, blk = g.pts.filter(q => q[0] >= lo && q[0] <= hi).map(q => q[1]);
+    need(hi - lo === 3 && ((hi === g.nA) || (lo === g.nA + 1)), 'the block is not the last four acquisition or first four extinction trials');
+    need(close(stepOf(p, 'mean').cell.answer, E('mean', blk)), 'the mean key is wrong');
     const v = g.pts.map(q => q[1]), endA = v[g.nA - 1], endE = v[g.nA + g.nE - 1], rec = v[g.restAt];
     need(endA > v[0] && endE < endA / 2 && rec > endE && rec < endA, `the record does not show acquisition, extinction and recovery (${v.join(',')})`);
     need(/suppressed the response/.test(rightText(stepOf(p, 'recov'))), 'the recovery key is wrong');
   } else if (p.type === 'schedule') {
-    const sc = model.schedOf(g.k), story = p.text.replace(/<[^>]+>/g, '');
-    need(model.SCHED_STORIES[g.k].includes(story), 'the story is not one of this schedule\'s');
+    const sc = model.schedOf(g.k), story = p.text.replace(/<[^>]+>/g, ''), tpl = model.SCHED_T[g.k][g.tpl];
+    need(tpl && story === model.fill(tpl[0], g.who).replace(/\{n\}/g, String(g.n)) && tpl[1].includes(g.n), 'the story is not one of this schedule\'s');
     need(rightText(stepOf(p, 'sched')) === sc.name + '.', `the schedule key is not ${sc.name}`);
-    need(/variable schedule/i.test(rightText(stepOf(p, 'resist'))), 'the extinction key is not a variable schedule');
+    // partial beats continuous; variable beats fixed (the comparison is always one of these)
+    const other = g.cmp === 'cont' ? null : model.schedOf(g.cmp);
+    const wins = g.cmp === 'cont' ? true : !sc.fixed && other.fixed ? true : sc.fixed && !other.fixed ? false : null;
+    need(wins !== null && wins === g.thisWins, 'the extinction comparison has no clear answer');
+    need(rightText(stepOf(p, 'resist')).startsWith(wins ? sc.name : (other ? other.name : 'x')), 'the extinction key is not the more resistant schedule');
   } else if (p.type === 'operant') {
     const name = (g.add ? 'Positive' : 'Negative') + ' ' + (g.up ? 'reinforcement' : 'punishment');
     need(rightText(stepOf(p, 'name')) === name + '.', `the term key is not ${name}`);

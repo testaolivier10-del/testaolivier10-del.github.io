@@ -107,33 +107,82 @@
   }
 
   /* ---------------------------------------------------------- stories */
+  /* Classical conditioning stories: the UCS triggers the UCR with no learning; the CS was neutral until it came
+     just before the UCS. {w} is the person (a name from NAMES, so the same scene comes with different people); sim
+     is a stimulus like the CS (for generalization and discrimination). */
+  var NAMES = ['Ana', 'Marco', 'Priya', 'Theo', 'Grace', 'Diego', 'Mei', 'Omar', 'Lucia', 'Sam', 'Aisha', 'Noah', 'Hana', 'Mateo', 'Jada', 'Kofi',
+    'Elena', 'Ines', 'Ravi', 'Zoe', 'Tariq', 'Leah', 'Bo', 'Nia'];
   var SCENARIOS = [
-    { k: 'dentist', who: 'Ana', ucs: 'the drill touching a nerve', ucr: 'flinching in pain', cs: 'the whine of the dentist’s drill', cr: 'flinching at the whine', story: 'Every time the dentist’s drill touched a nerve, Ana flinched in pain. The drill always whined first. Now Ana flinches as soon as she hears the whine, before anything touches her tooth.' },
-    { k: 'taste', who: 'Marco', ucs: 'the stomach virus', ucr: 'nausea from the virus', cs: 'the taste of the mango smoothie', cr: 'nausea at the taste of mango smoothie', story: 'Marco drank a mango smoothie an hour before a stomach virus made him sick to his stomach. He knows the virus caused it, but now the taste of a mango smoothie makes him nauseous.' },
-    { k: 'alarm', who: 'Priya', ucs: 'the loud fire alarm', ucr: 'jumping and a racing heart', cs: 'the click the speaker makes', cr: 'a racing heart at the click', story: 'In Priya’s dorm the fire alarm speaker clicks just before the blaring alarm goes off during drills, and the blare makes her jump. Now her heart races when she hears the click, even if no alarm follows.' },
-    { k: 'cat', who: 'Theo', ucs: 'the taste of the canned food', ucr: 'salivating at the food', cs: 'the whir of the can opener', cr: 'salivating at the whir', story: 'Theo’s cat gets canned food every evening, and the food in its mouth makes it salivate. The can opener always whirs just before. Now the cat licks its lips and salivates at the whir of the can opener, even when Theo is opening beans.' },
-    { k: 'perfume', who: 'Grace', ucs: 'a hug from her grandmother', ucr: 'feeling warm and calm', cs: 'the smell of her grandmother’s perfume', cr: 'feeling calm at that smell', story: 'Grace’s grandmother always wore the same perfume and hugged her tightly whenever they met, which made Grace feel warm and calm. Years later, a stranger walks by wearing that perfume and Grace suddenly feels calm.' },
-    { k: 'ringtone', who: 'Diego', ucs: 'being yelled at by his boss', ucr: 'anxiety from the yelling', cs: 'his boss’s ringtone', cr: 'anxiety at the ringtone', story: 'Diego’s boss often called to yell at him, which made him anxious. His phone played a special ringtone for her calls. Now Diego feels anxious whenever he hears that ringtone, even on someone else’s phone.' }
+    { k: 'dentist', ucs: 'the drill touching a nerve', ucr: 'flinching in pain', cs: 'the whine of the dentist’s drill', cr: 'flinching at the whine', sim: 'the whine of a coffee grinder', story: 'Every time the dentist’s drill touched a nerve, {w} flinched in pain. The drill always whined first. Now {w} flinches as soon as the whine starts, before anything touches the tooth.' },
+    { k: 'taste', ucs: 'the stomach virus', ucr: 'nausea from the virus', cs: 'the taste of the mango smoothie', cr: 'nausea at the taste of mango smoothie', sim: 'the taste of a peach smoothie', story: '{w} drank a mango smoothie an hour before a stomach virus made {w} sick. {w} knows the virus caused it, but now the taste of a mango smoothie brings on nausea.' },
+    { k: 'alarm', ucs: 'the loud fire alarm', ucr: 'jumping and a racing heart', cs: 'the click the speaker makes', cr: 'a racing heart at the click', sim: 'the click of a pen', story: 'In {w}’s dorm the fire alarm speaker clicks just before the blaring alarm goes off during drills, and the blare makes {w} jump. Now {w}’s heart races at the click, even when no alarm follows.' },
+    { k: 'cat', ucs: 'the taste of the canned food', ucr: 'salivating at the food', cs: 'the whir of the can opener', cr: 'salivating at the whir', sim: 'the whir of a blender', story: '{w}’s cat gets canned food every evening, and the food in its mouth makes it salivate. The can opener always whirs just before. Now the cat salivates at the whir of the can opener, even when {w} is opening beans.' },
+    { k: 'perfume', ucs: 'a hug from a grandparent', ucr: 'feeling warm and calm', cs: 'the smell of the grandparent’s perfume', cr: 'feeling calm at that smell', sim: 'a perfume with a similar smell', story: '{w}’s grandparent always wore the same perfume and hugged {w} tightly at every visit, which made {w} feel warm and calm. Years later a stranger walks by wearing that perfume and {w} suddenly feels calm.' },
+    { k: 'ringtone', ucs: 'being yelled at by the boss', ucr: 'anxiety from the yelling', cs: 'the boss’s ringtone', cr: 'anxiety at the ringtone', sim: 'a ringtone with a similar tune', story: '{w}’s boss often called to yell, which made {w} anxious. The phone played a special ringtone for her calls. Now {w} feels anxious at that ringtone, even on someone else’s phone.' },
+    { k: 'thunder', ucs: 'the loud crack of thunder', ucr: 'startling at the noise', cs: 'the flash of lightning', cr: 'startling at the flash', sim: 'a camera flash', story: 'During summer storms the crack of thunder always made {w}’s dog startle, and a flash of lightning always came just before it. Now the dog startles at the flash itself, before any sound.' },
+    { k: 'shot', ucs: 'the sting of the needle', ucr: 'crying in pain', cs: 'the sight of a white coat', cr: 'crying at a white coat', sim: 'a pharmacist’s white jacket', story: 'At every checkup, a doctor in a white coat gave baby {w} a shot, and the sting made {w} cry. Now {w} starts crying as soon as anyone in a white coat walks in.' },
+    { k: 'lunchbell', ucs: 'the taste of lunch', ucr: 'salivating at the food', cs: 'the 11:30 bell', cr: 'salivating at the bell', sim: 'the bell between morning classes', story: 'At {w}’s school the 11:30 bell rings right before lunch, and the food makes {w}’s mouth water. Now {w}’s mouth waters when the 11:30 bell rings, even on a day {w} skips lunch.' },
+    { k: 'coffee', ucs: 'the caffeine in the coffee', ucr: 'feeling alert from the caffeine', cs: 'the smell of coffee brewing', cr: 'feeling alert at the smell', sim: 'the smell of roasted nuts', story: 'Every morning {w} brews coffee, and the caffeine makes {w} alert. Lately {w} feels more awake as soon as the smell of brewing coffee fills the kitchen, before taking a sip.' },
+    { k: 'balloon', ucs: 'the loud pop of a balloon', ucr: 'jumping and crying at the bang', cs: 'the sight of a balloon', cr: 'crying at the sight of a balloon', sim: 'a big beach ball', story: 'At a birthday party, balloons kept popping near toddler {w}, and each bang made {w} jump and cry. Now {w} cries at the sight of a balloon, even one that is not popping.' },
+    { k: 'microwave', ucs: 'the taste of warm food', ucr: 'salivating at the food', cs: 'the microwave’s beep', cr: 'salivating at the beep', sim: 'the oven’s beep', story: '{w} warms the dog’s dinner in the microwave, and the food makes the dog salivate. The microwave always beeps first. Now the dog salivates at the beep, even when {w} heats up soup.' },
+    { k: 'carsick', ucs: 'the car’s winding motion', ucr: 'nausea from the motion', cs: 'the pine smell of the air freshener', cr: 'nausea at the pine smell', sim: 'the smell of a pine candle', story: 'On a long, winding drive, the motion made {w} carsick. The car had a pine air freshener. Now the pine smell alone makes {w} feel queasy, even in a parked car.' },
+    { k: 'icecream', ucs: 'the taste of ice cream', ucr: 'salivating at the taste', cs: 'the ice cream truck’s song', cr: 'salivating at the song', sim: 'a music box playing a similar tune', story: 'All summer, {w} bought ice cream whenever the truck came by playing its song, and the taste made {w}’s mouth water. Now {w}’s mouth waters at the first notes of the song.' },
+    { k: 'chemo', ucs: 'the chemotherapy drug', ucr: 'nausea from the drug', cs: 'the smell of the clinic’s waiting room', cr: 'nausea at the clinic smell', sim: 'the smell of a doctor’s office', story: 'During treatment, the chemotherapy drug made {w} nauseous each time. Every session started in the same waiting room. Now the smell of that waiting room makes {w} nauseous before any drug is given.' },
+    { k: 'fireworks', ucs: 'the boom of the firework', ucr: 'flinching at the boom', cs: 'the rising whistle', cr: 'flinching at the whistle', sim: 'a teakettle’s whistle', story: 'At a fireworks show, each firework whistled as it rose and then exploded with a boom that made {w} flinch. By the end of the show {w} flinches at the whistle, before the boom.' },
+    { k: 'lemon', ucs: 'lemon juice on the tongue', ucr: 'salivating at the sour taste', cs: 'the sound of a knife slicing a lemon', cr: 'salivating at the slicing sound', sim: 'the sound of a knife slicing an apple', story: '{w} tastes a slice of lemon every time a recipe needs one, and the sour juice makes {w}’s mouth water. Now just hearing the knife slice a lemon makes {w}’s mouth water.' },
+    { k: 'garage', ucs: 'being petted by its owner', ucr: 'excitement at the petting', cs: 'the rumble of the garage door', cr: 'excitement at the rumble', sim: 'the rumble of a passing truck', story: 'When {w} comes home from work, the first thing {w} does is pet the dog, which gets the dog excited. The garage door always rumbles first. Now the dog gets excited at the rumble of the garage door.' },
+    { k: 'eyeblink', ucs: 'a puff of air on the eye', ucr: 'blinking at the puff', cs: 'a soft tone', cr: 'blinking at the tone', sim: 'a slightly higher tone', story: 'In a lab study, {w} heard a soft tone and, half a second later, felt a puff of air on the eye, which made {w} blink. After many pairings, {w} blinks at the tone, before the puff.' },
+    { k: 'coaster', ucs: 'the sudden drop', ucr: 'a lurching stomach', cs: 'the clacking of the chain lift', cr: 'a lurching stomach at the clacking', sim: 'the clacking of a train on its tracks', story: 'Every ride on {w}’s favorite roller coaster starts with the clacking of the chain lift, then a sudden drop that makes {w}’s stomach lurch. Now {w}’s stomach lurches at the clacking alone, even in a video.' },
+    { k: 'treats', ucs: 'the taste of a treat', ucr: 'salivating at the treat', cs: 'the crinkle of the treat bag', cr: 'salivating at the crinkle', sim: 'the crinkle of a chip bag', story: '{w} gives the dog a treat after every walk, and the treat makes the dog salivate. The treat bag crinkles as it opens. Now the dog salivates at the crinkle.' },
+    { k: 'turbulence', ucs: 'the plane’s sudden bumps', ucr: 'gripping the armrest in fear', cs: 'the seatbelt chime', cr: 'gripping the armrest at the chime', sim: 'a doorbell’s chime', story: 'On a stormy flight, the seatbelt sign chimed each time, just before the plane bounced in turbulence, and {w} gripped the armrest in fear. On the next flight, {w} grips the armrest at the chime, in smooth air.' },
+    { k: 'flash', ucs: 'the bright camera flash', ucr: 'blinking at the flash', cs: 'the photographer saying “cheese”', cr: 'blinking at “cheese”', sim: 'someone saying “cheers”', story: 'At picture day, the photographer said “cheese” right before each bright flash, and the flash made {w} blink. Now {w} blinks as soon as the photographer says “cheese”.' },
+    { k: 'aquarium', ucs: 'the food flakes in the water', ucr: 'darting up to eat', cs: 'the tank light switching on', cr: 'darting up when the light switches on', sim: 'the room light switching on', story: '{w} feeds the fish each morning right after switching on the tank light, and the fish dart up to eat the flakes. Now the fish dart to the surface as soon as the tank light switches on.' }
   ];
-  /* Operant consequences: [behavior, consequence, added or removed, up or down]. */
+  /* Operant consequences: who does what, what follows (added or removed), and which way the behavior goes. */
   var OPERANT = [
     { b: 'buckles the seatbelt', c: 'the car’s beeping stops', add: false, up: true, who: 'A driver' },
-    { b: 'cleans her room', c: 'her parents give her extra screen time', add: true, up: true, who: 'Maya' },
-    { b: 'texts during class', c: 'the teacher takes his phone for the day', add: false, up: false, who: 'Jordan' },
-    { b: 'talks back', c: 'he is given extra chores', add: true, up: false, who: 'Eli' },
-    { b: 'takes an aspirin for a headache', c: 'the headache goes away', add: false, up: true, who: 'Sam' },
-    { b: 'finishes homework early', c: 'her mother stops reminding her to do it', add: false, up: true, who: 'Lena' },
-    { b: 'touches the hot stove', c: 'he gets a painful burn', add: true, up: false, who: 'A toddler' },
-    { b: 'comes home after curfew', c: 'her parents take away her car keys for a week', add: false, up: false, who: 'Rina' },
-    { b: 'answers a question in class', c: 'the teacher praises him', add: true, up: true, who: 'Malik' },
-    { b: 'leaves a dirty dish on the table', c: 'a roommate leaves an angry note', add: true, up: false, who: 'Chris' }
+    { b: 'cleans the room', c: 'the parents give extra screen time', add: true, up: true, who: '{w}' },
+    { b: 'texts during class', c: 'the teacher takes the phone for the day', add: false, up: false, who: '{w}' },
+    { b: 'talks back', c: 'extra chores are assigned', add: true, up: false, who: '{w}' },
+    { b: 'takes an aspirin for a headache', c: 'the headache goes away', add: false, up: true, who: '{w}' },
+    { b: 'finishes homework early', c: 'the reminders to do it stop', add: false, up: true, who: '{w}' },
+    { b: 'touches the hot stove', c: 'a painful burn follows', add: true, up: false, who: 'A toddler' },
+    { b: 'comes home after curfew', c: 'the car keys are taken away for a week', add: false, up: false, who: '{w}' },
+    { b: 'answers a question in class', c: 'the teacher praises the answer', add: true, up: true, who: '{w}' },
+    { b: 'leaves a dirty dish on the table', c: 'a roommate leaves an angry note', add: true, up: false, who: '{w}' },
+    { b: 'puts on sunscreen', c: 'the painful sunburns stop', add: false, up: true, who: '{w}' },
+    { b: 'shares toys with a sibling', c: 'a parent gives a sticker', add: true, up: true, who: '{w}' },
+    { b: 'speeds on the highway', c: 'a fine arrives in the mail', add: true, up: false, who: 'A driver' },
+    { b: 'hits a classmate', c: 'recess is taken away', add: false, up: false, who: '{w}' },
+    { b: 'turns in a paper on time', c: 'the late penalty is waived', add: false, up: true, who: '{w}' },
+    { b: 'pulls on the leash', c: 'the walk stops until the dog sits', add: false, up: false, who: 'A dog' },
+    { b: 'sits on command', c: 'the trainer gives a treat', add: true, up: true, who: 'A puppy' },
+    { b: 'wears noise-canceling headphones on the bus', c: 'the loud chatter fades away', add: false, up: true, who: '{w}' },
+    { b: 'swears at the dinner table', c: 'the dessert is taken away', add: false, up: false, who: '{w}' },
+    { b: 'jaywalks', c: 'a police officer gives a ticket', add: true, up: false, who: '{w}' },
+    { b: 'practices piano every day', c: 'the music teacher adds a gold star to the chart', add: true, up: true, who: '{w}' },
+    { b: 'checks email during a meeting', c: 'the manager adds an extra report to the week', add: true, up: false, who: 'An employee' },
+    { b: 'cries in the grocery store', c: 'a parent hands over candy', add: true, up: true, who: 'A child' },
+    { b: 'hands over candy to a crying child', c: 'the crying stops', add: false, up: true, who: 'A parent' },
+    { b: 'presses the snooze button', c: 'the blaring alarm goes quiet', add: false, up: true, who: '{w}' },
+    { b: 'breaks curfew again', c: 'the weekend sleepover is canceled', add: false, up: false, who: '{w}' },
+    { b: 'chews on the couch', c: 'the owner sprays a bitter taste on it', add: true, up: false, who: 'A puppy' },
+    { b: 'shows up to practice early', c: 'the coach stops making the player run laps', add: false, up: true, who: '{w}' },
+    { b: 'forgets to feed the fish', c: 'the allowance is cut that week', add: false, up: false, who: '{w}' },
+    { b: 'helps a neighbor carry groceries', c: 'the neighbor bakes cookies as thanks', add: true, up: true, who: '{w}' },
+    { b: 'leaves the lights on', c: 'a parent adds a chore', add: true, up: false, who: '{w}' },
+    { b: 'takes the stairs instead of the crowded elevator', c: 'the cramped, stuffy ride is avoided', add: false, up: true, who: '{w}' },
+    { b: 'interrupts the teacher', c: 'the student loses a seat with friends', add: false, up: false, who: '{w}' },
+    { b: 'logs a workout', c: 'the fitness app awards a badge', add: true, up: true, who: '{w}' },
+    { b: 'scratches at the door', c: 'the owner scolds loudly', add: true, up: false, who: 'A cat' },
+    { b: 'cleans up after dinner', c: 'the nagging from a parent stops', add: false, up: true, who: '{w}' }
   ];
   var OP_NAMES = { 'true,true': 'Positive reinforcement', 'false,true': 'Negative reinforcement', 'true,false': 'Positive punishment', 'false,false': 'Negative punishment' };
 
   /* ----------------------------------------------------------- drills */
   // Practice skills: 1.A apply a concept to a scenario; 3.A read a graph;
   // 3.B calculate central tendency.
-  var SK = { ucs: '1.A', ucr: '1.A', cs: '1.A', cr: '1.A', read: '3.A', phase: '1.A', mean: '3.B', recov: '1.A', sched: '1.A', shape: '3.A', resist: '1.A', addrem: '1.A', updown: '1.A', name: '1.A' };
+  var SK = { after: '1.A', ucs: '1.A', ucr: '1.A', cs: '1.A', cr: '1.A', read: '3.A', phase: '1.A', mean: '3.B', recov: '1.A', sched: '1.A', shape: '3.A', resist: '1.A', addrem: '1.A', updown: '1.A', name: '1.A' };
   function step(key, label, o){ var s = { key: key, label: label, practice: SK[key] || '1.A' }; for(var k in o) s[k] = o[k]; return s; }
   function num(key, label, answer, d, o){
     o = o || {};
@@ -146,10 +195,17 @@
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function f1(x){ return M.minus(M.fixed(x, 1)); }
 
+  function fill(t, w){ return t.replace(/\{w\}/g, w); }
+  var PROC = {
+    gen: { name: 'Generalization', why: 'A stimulus similar to the CS now brings the response too.' },
+    dis: { name: 'Discrimination', why: 'The response comes to the CS but not to a similar stimulus that was never paired with the UCS.' },
+    ext: { name: 'Extinction', why: 'The CS keeps coming without the UCS, so the CR fades.' },
+    rec: { name: 'Spontaneous recovery', why: 'After a pause, the extinguished CR comes back, weaker.' }
+  };
   function genLabels(r, c){
-    var pool = c.scenes ? SCENARIOS.filter(function(s){ return c.scenes.indexOf(s.k) > -1; }) : SCENARIOS, sc = r.pick(pool);
+    var pool = c.scenes ? SCENARIOS.filter(function(s){ return c.scenes.indexOf(s.k) > -1; }) : SCENARIOS, sc = r.pick(pool), w = r.pick(NAMES);
     var all = { ucs: sc.ucs, ucr: sc.ucr, cs: sc.cs, cr: sc.cr };
-    var NAMES = { ucs: 'unconditioned stimulus (UCS)', ucr: 'unconditioned response (UCR)', cs: 'conditioned stimulus (CS)', cr: 'conditioned response (CR)' };
+    var NAMES4 = { ucs: 'unconditioned stimulus (UCS)', ucr: 'unconditioned response (UCR)', cs: 'conditioned stimulus (CS)', cr: 'conditioned response (CR)' };
     var WHY = {
       ucs: 'The UCS triggers the response with no learning: ' + sc.ucs + '.',
       ucr: 'The UCR is the unlearned response to the UCS: ' + sc.ucr + '.',
@@ -158,82 +214,122 @@
     };
     function ask(key, q){
       var opts = [[cap(all[key]) + '.', WHY[key]]];
-      ['ucs', 'ucr', 'cs', 'cr'].filter(function(k){ return k !== key; }).forEach(function(k){ opts.push([cap(all[k]) + '.', 'That is the ' + NAMES[k] + '. ' + WHY[k]]); });
+      ['ucs', 'ucr', 'cs', 'cr'].filter(function(k){ return k !== key; }).forEach(function(k){ opts.push([cap(all[k]) + '.', 'That is the ' + NAMES4[k] + '. ' + WHY[k]]); });
       return choice(key, q, opts);
     }
     var order = M.shuffle(r, ['ucs', 'cs', 'cr']).concat(r() < 0.5 ? ['ucr'] : []);
     var Q = { ucs: 'What is the unconditioned stimulus (UCS)?', ucr: 'What is the unconditioned response (UCR)?', cs: 'What is the conditioned stimulus (CS)?', cr: 'What is the conditioned response (CR)?' };
-    var text = '<p>' + sc.story + '</p>';
+    var text = '<p>' + fill(sc.story, w) + '</p>';
     var steps = order.map(function(k){ return ask(k, Q[k]); });
+    // Half the time, one more step: what happens next (generalization, discrimination, extinction or recovery).
+    var proc = null;
+    if(r() < 0.5){
+      proc = r.pick(['gen', 'dis', 'ext', 'rec']);
+      var crBare = sc.cr.replace(/ at .*$/, '');
+      var next = {
+        gen: 'Later, ' + w + ' notices the same reaction to ' + sc.sim + ', which was never paired with ' + sc.ucs + '.',
+        dis: 'Later, ' + sc.sim + ' brings no reaction at all, while ' + sc.cs + ' still does.',
+        ext: 'Then, for weeks, ' + sc.cs + ' keeps coming without ' + sc.ucs + ', and the reaction to it grows weaker and weaker until it stops.',
+        rec: 'After weeks of ' + sc.cs + ' with no ' + sc.ucs + ', the reaction had stopped. After a long break, ' + sc.cs + ' brings back a weaker version of it.'
+      }[proc];
+      text += '<p>' + next + '</p>';
+      steps.push(choice('after', 'Which process does the last part of the story show?', [[PROC[proc].name + '.', PROC[proc].why]].concat(['gen', 'dis', 'ext', 'rec'].filter(function(x){ return x !== proc; }).map(function(x){ return [PROC[x].name + '.', PROC[x].why.replace(/\.$/, '') + '; that is not what happens here.']; }))));
+      void crBare;
+    }
     var sol = [
       'UCS: ' + sc.ucs + ' (no learning needed). UCR: ' + sc.ucr + '.',
       'CS: ' + sc.cs + ' (neutral until it was paired with the UCS). CR: ' + sc.cr + '.',
-      'The UCR and CR are the same kind of response: what differs is what triggers it, the UCS (unlearned) or the CS (learned).'
+      'The UCR and CR are the same kind of response: what differs is what triggers it, the UCS (unlearned) or the CS (learned).' + (proc ? ' The last part shows ' + PROC[proc].name.toLowerCase() + '.' : '')
     ];
-    return { ctx: c.id, topic: c.topic, type: 'labels', text: text, steps: steps, solution: sol, given: { scene: sc.k, order: order },
+    return { ctx: c.id, topic: c.topic, type: 'labels', text: text, steps: steps, solution: sol, given: { scene: sc.k, order: order, who: w, proc: proc },
       figure: { kind: 'labels', scene: sc.k } };
   }
 
-  /* A classical record: acquisition, extinction, a rest, then tone-alone again. */
+  /* A classical record: acquisition (6 to 12 pairings), extinction (6 to 12 tone-alone trials), a rest, then 2 to 4
+     tone-alone trials. The stimulus is a tone, a bell, a light or a metronome. */
+  var STIMS = [['tone', 'the tone sounded', 'hears a tone'], ['bell', 'the bell rang', 'hears a bell'], ['light', 'the light came on', 'sees a light come on'], ['metronome', 'the metronome ticked', 'hears a metronome tick']];
   function record(r, c){
-    var nA = r.pick([8, 10]), nE = r.pick([8, 10]), trials = [];
+    var nA = r.int(6, 12), nE = r.int(6, 12), nR = r.int(2, 4), trials = [];
     for(var i = 0; i < nA; i++) trials.push('pair');
     for(var j = 0; j < nE; j++) trials.push('tone');
     trials.push('rest');
-    for(var k = 0; k < 3; k++) trials.push('tone');
+    for(var k = 0; k < nR; k++) trials.push('tone');
     var cr = classical(trials).cr.map(function(v){ return Math.max(0, Math.round(v + (r() - 0.5) * 1.2)); });
-    return { trials: trials, cr: cr, nA: nA, nE: nE };
+    return { trials: trials, cr: cr, nA: nA, nE: nE, nR: nR };
+  }
+  function recordOk(rec){
+    var v = rec.cr.filter(function(x, i){ return rec.trials[i] !== 'rest'; }), endA = v[rec.nA - 1], endE = v[rec.nA + rec.nE - 1], back = v[rec.nA + rec.nE];
+    return endA > v[0] && endE < endA / 2 && back > endE && back < endA;
   }
   function genPhases(r, c){
-    var rec = record(r, c), tr = rec.trials, cr = rec.cr;
+    var rec, stim = r.pick(STIMS);
+    for(var g = 0; g < 60; g++){ rec = record(r, c); if(recordOk(rec)) break; }
+    var tr = rec.trials, cr = rec.cr;
     // Trials are numbered without the rest (the rest is a day off between sessions).
     var pts = [], num_ = 0, restAt = 0;
     tr.forEach(function(t, i){ if(t === 'rest'){ restAt = num_; return; } num_++; pts.push([num_, cr[i], t]); });
-    var block = pts.slice(0, 4).map(function(q){ return q[1]; }), lastA = pts.slice(rec.nA - 4, rec.nA).map(function(q){ return q[1]; });
-    var which = r.pick(['acq', 'ext', 'rec']), ask = which === 'acq' ? pts[2] : which === 'ext' ? pts[rec.nA + 3] : pts[restAt];
-    var NAMES = { acq: 'Acquisition', ext: 'Extinction', rec: 'Spontaneous recovery' };
+    var which = r.pick(['acq', 'ext', 'rec']);
+    var ask = which === 'acq' ? pts[r.int(1, rec.nA - 2)] : which === 'ext' ? pts[rec.nA + r.int(1, rec.nE - 2)] : pts[restAt];
+    // the block for the mean: the last four acquisition trials or the first four extinction trials
+    var blockKind = r() < 0.5 ? 'lastA' : 'firstE', b0 = blockKind === 'lastA' ? rec.nA - 4 : rec.nA, block = pts.slice(b0, b0 + 4).map(function(q){ return q[1]; });
+    var other = (blockKind === 'lastA' ? pts.slice(0, 4) : pts.slice(rec.nA - 4, rec.nA)).map(function(q){ return q[1]; });
+    var NAMES3 = { acq: 'Acquisition', ext: 'Extinction', rec: 'Spontaneous recovery' };
     var WHYS = {
-      acq: 'The tone is being paired with food, and the CR grows trial by trial.',
-      ext: 'The tone comes with no food, so the CR weakens trial by trial.',
+      acq: 'The ' + stim[0] + ' is being paired with food, and the CR grows trial by trial.',
+      ext: 'The ' + stim[0] + ' comes with no food, so the CR weakens trial by trial.',
       rec: 'After a rest, the extinguished CR comes back, weaker than before: the association was suppressed, not erased.'
     };
-    var text = '<p>' + c.lead + ' The graph shows the drops of saliva the dog produced when the tone sounded on each trial. On trials 1 to ' + rec.nA + ' the tone was followed by food; on trials ' + (rec.nA + 1) + ' to ' + (rec.nA + rec.nE) + ' the tone sounded alone. The dog then rested for a day, and the tone sounded alone again on trials ' + (restAt + 1) + ' to ' + (restAt + 3) + ' (invented data for practice).</p>';
-    var phaseOpts = [[NAMES[which] + '.', WHYS[which]]].concat(['acq', 'ext', 'rec'].filter(function(k){ return k !== which; }).map(function(k){
-      return [NAMES[k] + '.', k === 'rec' ? 'Spontaneous recovery is the return of the CR after a rest. On trial ' + ask[0] + ' ' + (which === 'acq' ? 'the tone is still being paired with food.' : 'no rest has come yet.') :
-        k === 'ext' ? (which === 'rec' ? 'Extinction is the fading during tone-alone trials before the rest. Trial ' + ask[0] + ' is the first after the rest.' : 'On trial ' + ask[0] + ' the tone is still followed by food, so the response is being learned, not extinguished.') :
-        'Acquisition is learning while the tone is paired with food. On trial ' + ask[0] + ' no food follows the tone.'];
-    })).concat([['Generalization.', 'Generalization is responding to a stimulus similar to the CS. Here it is the same tone throughout.']]);
-    var mean = E('mean', [lastA]);
+    var text = '<p>' + c.lead.replace(/hears a tone/, stim[2]) + ' The graph shows the drops of saliva the dog produced when ' + stim[1] + ' on each trial. On trials 1 to ' + rec.nA + ' the ' + stim[0] + ' was followed by food; on trials ' + (rec.nA + 1) + ' to ' + (rec.nA + rec.nE) + ' it came alone. The dog then rested for a day, and the ' + stim[0] + ' came alone again on trials ' + (restAt + 1) + ' to ' + (restAt + rec.nR) + ' (invented data for practice).</p>';
+    var phaseOpts = [[NAMES3[which] + '.', WHYS[which]]].concat(['acq', 'ext', 'rec'].filter(function(k){ return k !== which; }).map(function(k){
+      return [NAMES3[k] + '.', k === 'rec' ? 'Spontaneous recovery is the return of the CR after a rest. On trial ' + ask[0] + ' ' + (which === 'acq' ? 'the ' + stim[0] + ' is still being paired with food.' : 'no rest has come yet.') :
+        k === 'ext' ? (which === 'rec' ? 'Extinction is the fading during the ' + stim[0] + '-alone trials before the rest. Trial ' + ask[0] + ' is the first after the rest.' : 'On trial ' + ask[0] + ' the ' + stim[0] + ' is still followed by food, so the response is being learned, not extinguished.') :
+        'Acquisition is learning while the ' + stim[0] + ' is paired with food. On trial ' + ask[0] + ' no food follows the ' + stim[0] + '.'];
+    })).concat([['Generalization.', 'Generalization is responding to a stimulus similar to the CS. Here it is the same ' + stim[0] + ' throughout.']]);
+    var mean = E('mean', [block]), lo = b0 + 1, hi = b0 + 4;
+    var blockName = blockKind === 'lastA' ? 'the last four acquisition trials (' + lo + ' to ' + hi + ')' : 'the first four extinction trials (' + lo + ' to ' + hi + ')';
     var steps = [
       num('read', 'How many drops did the dog produce on trial ' + ask[0] + '?', ask[1], 0, { hint: 'Find trial ' + ask[0] + ' on the x-axis and read up.' }),
       choice('phase', 'Which part of classical conditioning does trial ' + ask[0] + ' show?', phaseOpts),
-      num('mean', 'What is the mean number of drops on the last four acquisition trials (' + (rec.nA - 3) + ' to ' + rec.nA + ')?', mean, 2, { hint: 'Add the four values and divide by 4.', mistakes: [
-        { value: E('sum', [lastA]), why: 'That is the sum. Divide by 4.' }, { value: E('mean', [block]), why: 'That is trials 1 to 4. The question asks for trials ' + (rec.nA - 3) + ' to ' + rec.nA + '.' }] }),
+      num('mean', 'What is the mean number of drops on ' + blockName + '?', mean, 2, { hint: 'Add the four values and divide by 4.', mistakes: [
+        { value: E('sum', [block]), why: 'That is the sum. Divide by 4.' }, { value: E('mean', [other]), why: 'That is a different block of trials. The question asks for trials ' + lo + ' to ' + hi + '.' }].filter(function(m){ return Math.abs(m.value - mean) > 0.01; }) }),
       choice('recov', 'What does the jump after the rest show?', [
         ['Extinction suppressed the response but did not erase the learning.', 'Spontaneous recovery: after a pause the CR returns, weaker, so the association was still there.'],
-        ['The dog learned the association again from scratch.', 'No food was given after the rest, so nothing new was paired. The old learning came back.'],
-        ['Extinction erased the learning completely.', 'If it had been erased, the CR could not come back without new pairings.'],
-        ['The tone became an unconditioned stimulus.', 'The tone is still a learned (conditioned) stimulus; it never triggers salivation without learning.']
+        ['The dog relearned the whole association from scratch during the rest.', 'No food was given after the rest, so nothing new was paired. The old learning came back.'],
+        ['Extinction had erased the learning, so the response was a new one.', 'If it had been erased, the CR could not come back without new pairings.'],
+        ['The ' + stim[0] + ' had turned into an unconditioned stimulus for saliva.', 'The ' + stim[0] + ' is still a learned (conditioned) stimulus; it never triggers salivation without learning.']
       ])
     ];
     var sol = [
-      'Trial ' + ask[0] + ': ' + ask[1] + ' drops, during ' + NAMES[which].toLowerCase() + '.',
-      'Last four acquisition trials: (' + lastA.join(' + ') + ') ÷ 4 = ' + String(M.round(mean, 2)) + ' drops.',
+      'Trial ' + ask[0] + ': ' + ask[1] + ' drops, during ' + NAMES3[which].toLowerCase() + '.',
+      'Trials ' + lo + ' to ' + hi + ': (' + block.join(' + ') + ') ÷ 4 = ' + String(M.round(mean, 2)) + ' drops.',
       'After the rest the CR returns but is weaker than at the end of acquisition: spontaneous recovery, so extinction is new learning that suppresses the CR, not forgetting.'
     ];
     return { ctx: c.id, topic: c.topic, type: 'phases', text: text, steps: steps, solution: sol,
-      given: { pts: pts.map(function(q){ return [q[0], q[1]]; }), kinds: pts.map(function(q){ return q[2]; }), nA: rec.nA, nE: rec.nE, restAt: restAt, ask: ask[0], which: which },
-      figure: { kind: 'phases', pts: pts.map(function(q){ return [q[0], q[1]]; }), nA: rec.nA, nE: rec.nE, restAt: restAt } };
+      given: { pts: pts.map(function(q){ return [q[0], q[1]]; }), kinds: pts.map(function(q){ return q[2]; }), nA: rec.nA, nE: rec.nE, nR: rec.nR, restAt: restAt, ask: ask[0], which: which, block: [lo, hi], stim: stim[0] },
+      figure: { kind: 'phases', pts: pts.map(function(q){ return [q[0], q[1]]; }), nA: rec.nA, nE: rec.nE, restAt: restAt, stim: stim[0] } };
   }
 
-  var SCHED_STORIES = {
-    fr: ['A factory worker is paid $5 for every 20 shirts she finishes.', 'A coffee shop stamps a card and gives a free drink after every 10th purchase.', 'A student earns a sticker for every 5 math problems completed.'],
-    vr: ['A gambler plays a slot machine that pays out after an unpredictable number of plays.', 'A salesperson closes a sale on some calls but never knows which call will work.', 'A child begs for candy at the store; sometimes the parent gives in after one request, sometimes after many.'],
-    fi: ['A patient can press a button for pain medication, but the pump only delivers a dose for the first press after each 15-minute lockout.', 'Mail is delivered at noon every day; checking the mailbox finds new mail only on the first check after noon, and Jae checks more and more often as noon nears.', 'A website posts new grades every Monday at 9 a.m.; refreshing the page shows new grades only the first time after each posting, and a student refreshes more and more as Monday morning nears.'],
-    vi: ['A fisher casts a line; a fish bites after varying stretches of time.', 'A student checks a social media app for new messages that arrive at unpredictable times.', 'A caller keeps redialing a busy help line; the line frees up after unpredictable stretches of time, and only the first call after it frees gets through.']
+  /* Schedule stories as templates: [text with {n} and {w}, the numbers {n} can take]. */
+  var SCHED_T = {
+    fr: [['A factory worker is paid $5 for every {n} shirts finished.', [10, 15, 20, 25, 30]], ['A coffee shop stamps a card and gives a free drink after every {n}th purchase.', [6, 8, 10, 12]],
+      ['{w} earns a sticker for every {n} math problems completed.', [3, 4, 5, 6, 8]], ['A berry picker is paid $2 for every {n} baskets filled.', [2, 3, 4, 5]],
+      ['A video game gives {w} a new level after every {n} wins.', [3, 4, 5, 10]], ['A tutor lets {w} take a break after every {n} flashcards answered.', [10, 20, 25]]],
+    vr: [['A gambler plays a slot machine that pays out after an unpredictable number of plays, about one in {n} on average.', [10, 20, 50]], ['A salesperson closes a sale on some calls but never knows which call will work; about one call in {n} works.', [5, 8, 10, 12]],
+      ['A child begs for candy at the store; sometimes the parent gives in after one request, sometimes after {n} or more.', [5, 8, 10]], ['{w} buys scratch-off tickets that win on an unpredictable ticket, about one in {n}.', [4, 5, 10]],
+      ['A fisher casts into a crowded stream where a fish bites after an unpredictable number of casts, about {n} on average.', [6, 8, 12]], ['{w} opens loot boxes in a game; a rare item comes after an unpredictable number of boxes, about one in {n}.', [10, 20, 25]]],
+    fi: [['A patient can press a button for pain medication, but the pump gives a dose only for the first press after each {n}-minute lockout.', [10, 15, 20, 30]], ['Mail is delivered at noon every day; checking the mailbox finds new mail only on the first check after noon, and {w} checks more and more often as noon nears.', [0]],
+      ['A website posts new grades every Monday at 9 a.m.; refreshing shows new grades only the first time after each posting, and {w} refreshes more and more as Monday morning nears.', [0]], ['A lab rat’s lever gives a pellet for the first press after each {n} seconds have passed, however many times it presses before.', [30, 60, 90, 120]],
+      ['{w}’s teacher checks homework every Friday; studying pays off only before that check, and {w} studies more and more as Friday nears.', [0]], ['A bakery puts out fresh bread every {n} minutes; only the first customer to ask after each batch gets a warm loaf.', [20, 30, 45, 60]]],
+    vi: [['A fisher casts a line in a quiet lake; a fish bites after varying stretches of time, about every {n} minutes on average.', [10, 15, 20]], ['{w} checks a social media app for new messages that arrive at unpredictable times.', [0]],
+      ['A caller keeps redialing a busy help line; the line frees up after unpredictable stretches of time, and only the first call after it frees gets through.', [0]], ['A birdwatcher scans a pond; a rare heron shows up at unpredictable times, about every {n} minutes on average.', [20, 30, 45]],
+      ['A lab rat’s lever gives a pellet for the first press after a varying time, {n} seconds on average.', [30, 60, 90]], ['{w} refreshes a ticket site where seats are released at unpredictable times through the day.', [0]]]
   };
+  var SCHED_STORIES = {};
+  Object.keys(SCHED_T).forEach(function(k){ SCHED_STORIES[k] = SCHED_T[k].map(function(t){ return t[0]; }); });
+  /* Resistance to extinction: variable over fixed, any partial schedule over continuous reinforcement. */
   function genSchedule(r, c){
-    var k = r.pick(c.schedules || ['fr', 'vr', 'fi', 'vi']), sc = schedOf(k), story = r.pick(SCHED_STORIES[k]);
+    var k = r.pick(c.schedules || ['fr', 'vr', 'fi', 'vi']), sc = schedOf(k), tpl = r.pick(SCHED_T[k]), w = r.pick(NAMES), n = r.pick(tpl[1]);
+    var story = fill(tpl[0], w).replace(/\{n\}/g, String(n));
     var text = '<p>' + story + '</p>';
     var WRONG = {
       fr: 'Fixed-ratio means a reward after a set number of responses.',
@@ -241,31 +337,40 @@
       fi: 'Fixed-interval means the first response after a set time is rewarded.',
       vi: 'Variable-interval means the first response after an unpredictable time is rewarded.'
     };
-    var SHAPES = { fr: 'Stair steps: fast runs with a pause after each reward.', vr: 'The steepest, steady line with almost no pauses.', fi: 'Scallops: slow after each reward, speeding up as the time nears.', vi: 'A slow, steady line with no pauses.' };
+    var SHAPES = { fr: 'Stair steps: fast runs of responses with a short pause after each reward.', vr: 'The steepest line of all, steady and fast, with almost no pauses.', fi: 'Scallops: slow just after each reward, then faster as the time nears.', vi: 'A slow, steady line with no pauses and no bursts after a reward.' };
     var key = sc.ratio ? 'responses' : 'time';
+    // the extinction question: this schedule against another one where the answer is clear
+    var cmp = sc.fixed ? r.pick([['cont', false], [sc.ratio ? 'vr' : 'vi', false]]) : r.pick([['cont', true], [sc.ratio ? 'fr' : 'fi', true]]);
+    var otherName = cmp[0] === 'cont' ? 'continuous reinforcement (a reward after every single response)' : schedOf(cmp[0]).name.toLowerCase();
+    var thisWins = cmp[0] === 'cont' ? true : cmp[1];
+    var resist = choice('resist', 'Which would keep this behavior going longer once the rewards stop completely: ' + sc.name.toLowerCase() + ' or ' + otherName + '?', thisWins ? [
+        [sc.name + ', because ' + (cmp[0] === 'cont' ? 'unrewarded responses were already normal.' : 'the next reward could always be the next try.'), cmp[0] === 'cont' ? 'Partial reinforcement resists extinction better than continuous reinforcement: the first unrewarded responses are nothing new.' : 'Variable schedules resist extinction better than fixed ones: the learner cannot tell when the next reward is due.'],
+        [cap(otherName.replace(/ \(.*\)$/, '')) + ', because ' + (cmp[0] === 'cont' ? 'every single response had been rewarded.' : 'the learner knows exactly when to respond.'), cmp[0] === 'cont' ? 'Continuous reinforcement is learned fastest but extinguished fastest: the very first unrewarded response is noticed.' : 'Predictable rewards make their absence easy to notice, so fixed schedules extinguish faster than variable ones.'],
+        ['Both last exactly as long, because the rewards stopped in both of them.', 'Schedules differ a lot in resistance to extinction.'],
+        ['Neither: the behavior stops the very moment the rewards stop coming.', 'Extinction takes time; how long depends on the schedule.']] : [
+        [cap(otherName.replace(/ \(.*\)$/, '')) + ', because the next reward could always be the next try.', 'Variable schedules resist extinction better than fixed ones: the learner cannot tell when the next reward is due.'],
+        [sc.name + ', because the learner knows exactly when to respond.', 'Predictable rewards make their absence easy to notice, so a fixed schedule extinguishes faster than a variable one.'],
+        ['Both last exactly as long, because the rewards stopped in both of them.', 'Schedules differ a lot in resistance to extinction.'],
+        ['Neither: the behavior stops the very moment the rewards stop coming.', 'Extinction takes time; how long depends on the schedule.']]);
     var steps = [
       choice('sched', 'Which reinforcement schedule is this?', [[sc.name + '.', 'The reward depends on ' + (sc.ratio ? 'the number of responses' : 'the time that has passed') + ', and that ' + (sc.fixed ? 'number is set' : 'number changes unpredictably') + '. ' + WRONG[k]]].concat(
         SCHEDULES.filter(function(s){ return s.k !== k; }).map(function(s){ return [s.name + '.', (s.ratio ? 'Ratio' : 'Interval') + ' schedules depend on ' + (s.ratio ? 'how many responses' : 'how much time') + '; here the reward depends on ' + key + ', ' + (sc.fixed ? 'and the requirement is fixed.' : 'and the requirement keeps changing.')]; }))),
       choice('shape', 'Which cumulative record would this behavior make?', [[SHAPES[k], sc.shape + '.']].concat(SCHEDULES.filter(function(s){ return s.k !== k; }).map(function(s){ return [SHAPES[s.k], 'That is the ' + s.name.toLowerCase() + ' record.']; }))),
-      choice('resist', 'If the rewards stopped completely, which schedule would keep this kind of behavior going longest?', [
-        ['A variable schedule, because the learner cannot tell when a reward is coming.', 'Partial, unpredictable reinforcement (especially variable-ratio) is the most resistant to extinction: a long run without reward is normal.'],
-        ['Continuous reinforcement, because every response was rewarded.', 'Continuous reinforcement is learned fastest but extinguished fastest: the very first unrewarded response is noticed.'],
-        ['A fixed schedule, because the learner knows exactly when to respond.', 'Predictable rewards make their absence easy to notice, so fixed schedules extinguish faster than variable ones.'],
-        ['None: every schedule extinguishes at the same rate.', 'Schedules differ a lot in resistance to extinction; variable schedules last longest.']
-      ])
+      resist
     ];
+    var winner = thisWins ? sc.name : cap(otherName.replace(/ \(.*\)$/, ''));
     var sol = [
       'The reward depends on ' + key + ' (a ' + (sc.ratio ? 'ratio' : 'interval') + ' schedule), and the requirement is ' + (sc.fixed ? 'fixed' : 'variable') + ': ' + sc.name.toLowerCase() + '.',
       'Its record: ' + SHAPES[k].charAt(0).toLowerCase() + SHAPES[k].slice(1),
-      'Variable schedules, variable-ratio most of all, resist extinction best.'
+      'Once rewards stop, ' + winner.toLowerCase() + ' lasts longer: partial beats continuous, and variable beats fixed.'
     ];
-    return { ctx: c.id, topic: c.topic, type: 'schedule', text: text, steps: steps, solution: sol, given: { k: k },
+    return { ctx: c.id, topic: c.topic, type: 'schedule', text: text, steps: steps, solution: sol, given: { k: k, tpl: SCHED_T[k].indexOf(tpl), n: n, who: w, cmp: cmp[0], thisWins: thisWins },
       figure: { kind: 'schedule', k: k } };
   }
 
   function genOperant(r, c){
-    var o = r.pick(c.items ? OPERANT.filter(function(x, i){ return c.items.indexOf(i) > -1; }) : OPERANT), name = OP_NAMES[o.add + ',' + o.up];
-    var text = '<p>' + o.who + ' ' + o.b + ', and ' + o.c + '. After this happens a few times, the behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent.</p>';
+    var o = r.pick(c.items ? OPERANT.filter(function(x, i){ return c.items.indexOf(i) > -1; }) : OPERANT), name = OP_NAMES[o.add + ',' + o.up], w = r.pick(NAMES), who = fill(o.who, w);
+    var text = '<p>' + who + ' ' + o.b + ', and ' + o.c + '. Over the following weeks, the behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent.</p>';
     var all = ['Positive reinforcement', 'Negative reinforcement', 'Positive punishment', 'Negative punishment'];
     var WHY = {
       'Positive reinforcement': 'Something pleasant is added, and the behavior increases.',
@@ -281,8 +386,8 @@
     }
     var steps = [
       choice('addrem', 'Is something added or removed after the behavior?', [
-        [o.add ? 'Added: ' + o.c + '.' : 'Removed: ' + o.c + '.', o.add ? 'Positive means added.' : 'Negative means removed.'],
-        [o.add ? 'Removed.' : 'Added.', 'Look at what happens: ' + o.c + '. Something is ' + (o.add ? 'added' : 'taken away') + '.']
+        [o.add ? 'Added: something new follows the behavior.' : 'Removed: something is taken away after it.', (o.add ? 'Positive means added. ' : 'Negative means removed. ') + 'Here ' + o.c + '.'],
+        [o.add ? 'Removed: something is taken away after it.' : 'Added: something new follows the behavior.', 'Look at what happens: ' + o.c + '. Something is ' + (o.add ? 'added' : 'taken away') + '.']
       ]),
       choice('updown', 'Is the behavior being reinforced or punished?', [
         [o.up ? 'Reinforced, because it becomes more frequent.' : 'Punished, because it becomes less frequent.', o.up ? 'Reinforcement always increases a behavior, whether something is added or removed.' : 'Punishment always decreases a behavior, whether something is added or removed.'],
@@ -295,14 +400,14 @@
       'The behavior becomes ' + (o.up ? 'more' : 'less') + ' frequent, so it is ' + (o.up ? 'reinforcement' : 'punishment') + '.',
       name + '.' + (name === 'Negative reinforcement' ? ' Negative reinforcement is not punishment: it increases a behavior.' : '')
     ];
-    return { ctx: c.id, topic: c.topic, type: 'operant', text: text, steps: steps, solution: sol, given: { add: o.add, up: o.up, name: name },
-      figure: { kind: 'operant', add: o.add, up: o.up, b: o.b, c: o.c, who: o.who } };
+    return { ctx: c.id, topic: c.topic, type: 'operant', text: text, steps: steps, solution: sol, given: { add: o.add, up: o.up, name: name, item: OPERANT.indexOf(o), who: who },
+      figure: { kind: 'operant', add: o.add, up: o.up, b: o.b, c: o.c, who: who } };
   }
 
   var GEN = { labels: genLabels, phases: genPhases, schedule: genSchedule, operant: genOperant };
   M.register('conditioningLab', {
     RATE: RATE, MAXCR: MAXCR, RECOVER: RECOVER, classical: classical, SCHEDULES: SCHEDULES, schedOf: schedOf, session: session, cumulative: cumulative,
-    SCENARIOS: SCENARIOS, OPERANT: OPERANT, OP_NAMES: OP_NAMES, SCHED_STORIES: SCHED_STORIES,
+    SCENARIOS: SCENARIOS, OPERANT: OPERANT, OP_NAMES: OP_NAMES, SCHED_STORIES: SCHED_STORIES, SCHED_T: SCHED_T, NAMES: NAMES, STIMS: STIMS, fill: fill,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);

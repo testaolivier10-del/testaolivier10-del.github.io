@@ -200,13 +200,13 @@
       choice('recency', 'Which part of the immediate-recall curve shows the recency effect?', [
         ['Positions ' + a3 + ', recalled more than the middle of the list.', 'The last words are still in short-term memory when recall starts.'],
         ['Positions 1 to 3, recalled more than the middle of the list.', 'High recall at the start of the list is the primacy effect. Recency is the end.'],
-        ['Positions ' + mids + ', recalled least.', 'The middle is the low point between the two effects, not an effect of its own.'],
-        ['Every position equally: the curve is flat.', 'The curve is U-shaped: the beginning and the end beat the middle.']]) :
+        ['Positions ' + mids + ', the low point between the start and the end of the list.', 'The middle is the low point between the two effects, not an effect of its own.'],
+        ['Every position about equally: the curve stays flat from start to end.', 'The curve is U-shaped: the beginning and the end beat the middle.']]) :
       choice('primacy', 'Which part of the immediate-recall curve shows the primacy effect?', [
         ['Positions 1 to 3, recalled more than the middle of the list.', 'The first words get the most rehearsal, so more of them reach long-term memory.'],
         ['Positions ' + a3 + ', recalled more than the middle of the list.', 'High recall at the end of the list is the recency effect. Primacy is the beginning.'],
-        ['Positions ' + mids + ', recalled least.', 'The middle is the low point between the two effects, not an effect of its own.'],
-        ['Every position equally: the curve is flat.', 'The curve is U-shaped: the beginning and the end beat the middle.']]);
+        ['Positions ' + mids + ', the low point between the start and the end of the list.', 'The middle is the low point between the two effects, not an effect of its own.'],
+        ['Every position about equally: the curve stays flat from start to end.', 'The curve is U-shaped: the beginning and the end beat the middle.']]);
     var lp = (n - 2) + ', ' + (n - 1) + ' and ' + n;
     var steps = [first,
       num('lastmean', 'What is the mean percent recalled for positions ' + lp + ' in the immediate group?', mean3, 1, { unit: '%', hint: 'Add the three percents and divide by 3.', mistakes: [
@@ -215,10 +215,10 @@
     if(r() < 0.5) steps.push(num('fall', 'By how many percentage points did the mean of positions ' + lp + ' fall in the delayed group?', E('sub', [mean3, dmean]), 1, { hint: 'Immediate mean minus delayed mean, for those three positions.', mistakes: [
       { value: dmean, why: 'That is the delayed group’s mean. Subtract it from the immediate mean.' }, { value: E('sub', [E('sum', [last3]), E('sum', [dlast])]), why: 'That is the difference of the sums. Use the means: divide each sum by 3 first.' }] }));
     steps.push(choice('delay', 'What did ' + fill[1] + ' do to the last positions, and why?', [
-        ['It removed the recency effect: the last words were held in short-term memory, and the task displaced them.', 'The filler task fills short-term memory, so the end of the list loses its advantage, while the beginning (already in long-term memory) keeps it.'],
-        ['It removed the primacy effect: the task erased long-term memory.', 'Look at positions 1 to 3: they stay high after the delay. The first words were already in long-term memory.'],
-        ['Nothing: the delayed curve has the same shape as the immediate one.', 'Compare positions ' + a3 + ': they fall from about ' + n0(mean3) + '% to about ' + n0(dmean) + '%.'],
-        ['It caused proactive interference from the numbers in the task.', 'The task fills short-term memory; the loss is at the end of the list only, which is the recency effect disappearing.']
+        ['It removed the recency effect: the task pushed the last words out of short-term memory.', 'The filler task fills short-term memory, so the end of the list loses its advantage, while the beginning (already in long-term memory) keeps it.'],
+        ['It removed the primacy effect: the task erased the first words from long-term memory.', 'Look at positions 1 to 3: they stay high after the delay. The first words were already in long-term memory.'],
+        ['Nothing changed: the delayed curve has the same U shape as the immediate curve.', 'Compare positions ' + a3 + ': they fall from about ' + n0(mean3) + '% to about ' + n0(dmean) + '%.'],
+        ['It caused proactive interference: the numbers in the task blocked every word of the list.', 'The task fills short-term memory; the loss is at the end of the list only, which is the recency effect disappearing.']
       ]));
     var sol = [
       'Primacy: positions 1 to 3 (' + imm.slice(0, 3).join('%, ') + '%) beat the middle; recency: positions ' + a3 + '.',
@@ -248,9 +248,9 @@
     var steps = [
       choice('iv', 'What is the independent variable?', [
         ['Whether study time was massed in one session or spread over ' + c.sessions + ' days.', 'That is what the researcher changed between the randomly assigned groups.'],
-        ['The test score a week later.', 'The score is what was measured: the dependent variable.'],
-        ['The ' + c.minutes + ' minutes of study.', 'Total time was kept the same in both groups (a controlled variable), so it cannot explain a difference.'],
-        ['The ' + c.material + '.', 'Both groups studied the same material: it was controlled, not manipulated.']
+        ['The score each volunteer earned on the test given a week later.', 'The score is what was measured: the dependent variable.'],
+        ['The ' + c.minutes + ' minutes of study time that both groups were given in total.', 'Total time was kept the same in both groups (a controlled variable), so it cannot explain a difference.'],
+        ['The ' + c.material + ' that every volunteer in both groups studied.', 'Both groups studied the same material: it was controlled, not manipulated.']
       ]),
       num('spaced', 'What is the mean score of the spaced group?', ss, 1, { hint: 'Add the ' + n + ' scores and divide by ' + n + '.', mistakes: [
         { value: E('sum', [spaced]), why: 'That is the sum. Divide by ' + n + '.' }, { value: E('median', [spaced]), why: 'That is the median. The mean is the sum divided by ' + n + '.' }] }),
@@ -258,8 +258,8 @@
         { value: E('sum', [massed]), why: 'That is the sum. Divide by ' + n + '.' }, { value: E('median', [massed]), why: 'That is the median. The mean is the sum divided by ' + n + '.' }] }),
       choice('concl', 'Which conclusion do these results support?', [
         ['Spreading study over several days improved test scores: the spacing effect.', 'The spaced group scored higher on average (' + f1(ss) + ' vs ' + f1(ms) + '), and random assignment lets the researchers attribute the difference to the schedule.'],
-        ['Cramming works better because the material is fresh.', 'The massed group scored lower a week later (' + f1(ms) + ' vs ' + f1(ss) + ').'],
-        ['Studying longer improves memory.', 'Both groups studied for the same ' + c.minutes + ' minutes. Only the schedule differed.'],
+        ['Cramming works better because the material is fresh in memory at the test.', 'The massed group scored lower a week later (' + f1(ms) + ' vs ' + f1(ss) + ').'],
+        ['Studying for a longer time is what improved the volunteers’ memory.', 'Both groups studied for the same ' + c.minutes + ' minutes. Only the schedule differed.'],
         ['The results apply to every student because the groups were randomly assigned.', 'Random assignment supports cause, not generalizing. Whether the result holds for other people depends on who the volunteers were (age, school, culture), not on how the groups were formed or how many there were.']
       ])
     ];
@@ -303,12 +303,12 @@
      less); the plan question picks its right answer and three distractors from small pools, so the keyed plan
      changes from problem to problem. */
   var FIXES = ['Testing yourself on it on days 1, 3 and 7.', 'Quizzing yourself with flashcards on days 2, 5 and 12.', 'Explaining it from memory to a friend on days 1, 4 and 10.', 'Writing out what you remember on days 1, 6 and 20, then checking.'];
-  var NOFIX = [['Rereading it three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.'],
-    ['Studying it once for longer on day 0.', 'More time in one session is still massed practice.'],
-    ['Rereading it once on day 2, then never again.', 'One review helps a little, but several spaced reviews help far more, and testing yourself beats rereading.'],
-    ['Highlighting the key lines in three colors on day 0.', 'Highlighting is not retrieval, and it all happens before any forgetting.'],
-    ['Copying the notes out neatly twice on day 0.', 'Copying is a passive review, massed on one day.'],
-    ['Listening to a recording of the notes on day 29.', 'One review the day before the test helps for a day, but most of the material was already gone by then.']];
+  var NOFIX = [['Rereading the whole thing three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.'],
+    ['Studying it once, for twice as long, on the evening of day 0.', 'More time in one session is still massed practice.'],
+    ['Rereading it once on day 2, then never looking at it again.', 'One review helps a little, but several spaced reviews help far more, and testing yourself beats rereading.'],
+    ['Highlighting the key lines in three different colors on day 0.', 'Highlighting is not retrieval, and it all happens before any forgetting.'],
+    ['Copying all of the notes out neatly, twice, on day 0.', 'Copying is a passive review, massed on one day.'],
+    ['Listening to a recording of the notes once, on day 29.', 'One review the day before the test helps for a day, but most of the material was already gone by then.']];
   function genForgetting(r, c){
     // Percent retained, a power-law decay (the shape of Ebbinghaus's
     // curve) with a little noise: whole numbers, always falling.
@@ -327,9 +327,9 @@
       num('drop2', 'How many percentage points were lost between day ' + dA + ' and day ' + dB + '?', d2, 0, { hint: 'Day ' + dA + ' percent minus day ' + dB + ' percent.', mistakes: [{ value: pts[late[1]][1], why: 'That is the percent still remembered on day ' + dB + '. Subtract it from day ' + dA + '.' }] }),
       choice('shape', 'What do the two drops show about forgetting?', [
         ['Most forgetting happens soon after learning, then it levels off.', 'One day cost ' + n0(d1) + ' points, ' + span + ' days later on only ' + n0(d2) + ': the shape Ebbinghaus first measured.'],
-        ['Forgetting happens at a steady rate.', 'A steady rate would make the loss grow with the time passed. Compare ' + n0(d1) + ' points in one day with ' + n0(d2) + ' in ' + span + '.'],
-        ['Most forgetting happens weeks later.', 'The biggest loss is in the first day.'],
-        ['Memories are lost completely after a week.', 'Some material is still remembered on day 30 (' + pts[5][1] + '%).']
+        ['Forgetting happens at a steady rate, the same loss every single day.', 'A steady rate would make the loss grow with the time passed. Compare ' + n0(d1) + ' points in one day with ' + n0(d2) + ' in ' + span + '.'],
+        ['Most forgetting happens weeks later, long after the first few days.', 'The biggest loss is in the first day.'],
+        ['Everything is lost after a week, and nothing at all is left after that.', 'Some material is still remembered on day 30 (' + pts[5][1] + '%).']
       ]),
       choice('fix', 'Which plan would most likely keep more of the material by day 30?', fixes)
     ];
