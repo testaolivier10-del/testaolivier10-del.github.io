@@ -1439,12 +1439,13 @@ setInterval(maybeShowStudyReminder, 15*60*1000);
 })();
 
 // Refreshing in the middle of a practice set stays on the same question (owner 2026-12-23, docs/open-work.md).
-// A timed exam keeps its card: resuming starts its clock again. Teacher assignments and path stops have their own way back.
+// A timed exam keeps its card: resuming starts its clock again. A path stop goes back through its own address.
 (function(){
   const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if(!nav || nav.type !== 'reload' || location.search) return;
   const state = loadExamState();
-  if(!state || state.withTimer || state.path || state.mode === 'full' || state.mode === 'cat') return;
+  if(!state || state.withTimer || state.mode === 'full' || state.mode === 'cat') return;
+  if(state.path){ resumeAttempt(state); return; }
   if(runnerFileFor(state.mode) === RUNNER_PAGE + '.html') beginQuiz(false, state);
 })();
 // Leaving saves the moment of leaving, so a paused exam clock is right to the second.
@@ -1975,6 +1976,11 @@ function beginQuiz(withTimer, resumeState){
     checked = Array.isArray(resumeState.checked) ? resumeState.checked : [];
     recorded = Array.isArray(resumeState.recorded) ? resumeState.recorded : [];
     startTime = resumeState.startTime;
+    // The timer the Practice panel put over this set comes back with it, once the panel is there.
+    if(resumeState.setClock){
+      const back = () => { if(window.LevlSetClock) window.LevlSetClock.start(resumeState.setClock); };
+      if(window.LevlSetClock) back(); else window.addEventListener('load', back, { once: true });
+    }
     if(resumeState.adaptiveState){
       adaptiveState = {
         length: resumeState.adaptiveState.length,

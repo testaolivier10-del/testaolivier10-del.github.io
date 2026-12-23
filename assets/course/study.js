@@ -351,7 +351,7 @@
     var retry = o.retry && miss_ > 0 ? ctl('cx5-alt', { act: o.retry.act, href: o.retry.href, label: 'Retry ' + retryN + ' missed' }) : '';
     var foot = '<div class="cx5-foot"><a class="cx5-link" href="' + esc(courseHome(o)) + '">Back to course</a>' +
       (main ? ctl('cx5-link', again) : '') + '<span class="cx5-sp"></span>' + retry + (main || go(again, 'Practice again')) + '</div>';
-    var kept = o.kept ? '<details class="cx-all"><summary>See all ' + (total ? total + ' ' : '') + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
+    var kept = o.kept ? '<details class="cx-all"><summary>See ' + (o.keptN && o.keptN < total ? 'the last ' + o.keptN + ' ' : 'all ' + (total ? total + ' ' : '')) + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
       String(o.kept).replace(/<h2 class="cx-endp-h">[\s\S]*?<\/h2>/, '') + '</details>' : '';
     var limitHtml = premiumAtLimit(o.course);   // the limit card carries its own invite line: one invite per screen
     var html = '<section class="cx-endp cx-endp3 cx-v5' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
