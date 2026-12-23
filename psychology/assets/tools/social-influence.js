@@ -178,17 +178,18 @@
   function r1(v){ return Math.round(v * 10) / 10; }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t){ return a + (b - a) * t; }
+  function tlines(x, y, ls, cls, anchor, fs, gap){ gap = gap || Math.round(fs * 1.35); return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + ' font-size="' + fs + '">' + ls.map(function(l, i){ return '<tspan x="' + r1(x) + '"' + (i ? ' dy="' + gap + '"' : '') + '>' + esc(l) + '</tspan>'; }).join('') + '</text>'; }
   function txt(x, y, s, cls, anchor, fs, extra){ return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (fs ? ' font-size="' + fs + '"' : '') + (extra || '') + '>' + esc(s) + '</text>'; }
   function pill(x, y, s, cls, fs, anchor){
     fs = fs || 13; var w = Math.ceil(textW(s, fs, 800)) + 18, h = fs + 12, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
     return { svg: '<g class="si2-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' + txt(x0 + w / 2, y + fs * 0.36, s, '', 'middle', fs) + '</g>', w: w, h: h, x0: x0 };
   }
   /* A thought cloud with one to three lines, its tail of two small circles toward (tx, ty). */
-  function thought(x, y, lines, cls, fs, tx, ty, op){
-    fs = fs || 13; var w = Math.max.apply(null, lines.map(function(l){ return textW(l, fs, 800); })) + 26, h = lines.length * (fs + 4) + 16;
+  function thought(x, y, ls, cls, fs, tx, ty, op){
+    fs = fs || 13; var w = Math.max.apply(null, ls.map(function(l){ return textW(l, fs, 800); })) + 26, h = ls.length * (fs + 6) + 12;
     var o = '<g class="si2-think ' + (cls || '') + '"' + (op != null && op < 1 ? ' opacity="' + r1(op * 100) / 100 + '"' : '') + '><rect x="' + r1(x - w / 2) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(Math.min(h / 2, 18)) + '"/>';
     if(tx != null){ var mx = lerp(x, tx, 0.45), my = lerp(y + h / 2, ty, 0.45); o += '<circle cx="' + r1(mx) + '" cy="' + r1(my) + '" r="5"/><circle cx="' + r1(lerp(x, tx, 0.75)) + '" cy="' + r1(lerp(y + h / 2, ty, 0.75)) + '" r="3"/>'; }
-    lines.forEach(function(l, i){ o += txt(x, y - h / 2 + 8 + fs + i * (fs + 4) - 2, l, '', 'middle', fs); });
+    o += tlines(x, y - h / 2 + 6 + fs, ls, '', 'middle', fs, fs + 6);
     return o + '</g>';
   }
   /* a sign under a tap target: its text sits left of the kit's hand badge */
@@ -294,7 +295,9 @@
     /* ---- controls (each tab: one main knob on the picture, quiet settings beside it) */
     function L(){ return G && G.L ? G.L : null; }
     function trackAt(v, n){ var l = L(); if(!l || !l.tr) return [0, 0]; return [lerp(l.tr[0], l.tr[2], v / n), lerp(l.tr[1], l.tr[3], v / n)]; }
-    function trackPick(x, n, pts){ var l = L(); if(!l || !l.tr) return null; if(pts){ var best = 0; pts.forEach(function(px, i){ if(Math.abs(px - x) < Math.abs(pts[best] - x)) best = i; }); return best; } return Math.round(clamp((x - l.tr[0]) / (l.tr[2] - l.tr[0]), 0, 1) * n); }
+    function trackPick(x, n, pts){ if(pts){ var best = 0; pts.forEach(function(px, i){ if(Math.abs(px - x) < Math.abs(pts[best] - x)) best = i; }); return best; } var l = L(); if(!l || !l.tr) return null; return Math.round(clamp((x - l.tr[0]) / (l.tr[2] - l.tr[0]), 0, 1) * n); }
+    /* several lines as one svg text (tspans), so a block of lines reads as one label */
+
     function sceneBounds(){ return G ? [G.S.x + 4, G.S.y + 4, G.S.x + G.S.w - 4, G.S.y + G.S.h - 2] : [0, 0, 1, 1]; }
     function H(o){ return K.handle(layer, Object.assign({ dir: function(){ return 0; }, chip: false, bounds: sceneBounds, onStart: function(){ used(o.tour || o.key); } }, o)); }
     var hCf = H({ key: 'appsych-si-cf', tour: 'cf', label: 'People who answer before you', value: st.cf.i, min: 0, max: 6, step: 1,
@@ -433,7 +436,7 @@
       o.push(txt(sx(8), floor - 8, 'You', 'si2-you', 'middle', 13));
       if(ally > 0.5 && c > 0.5) o.push(txt(sx(0), floor - 8, 'Ally', 'si2-ally', 'middle', 13));
       if(SIZES[st.cf.i] > 8 && c > 7.9) o.push(txt(sx(4.5), floor - 8, '8 of 10 to 15 shown', 'si2-note', 'middle', 12));
-      G.L = { tr: [sx(0), ty + 2, sx(7), ty + 2], ally: ph ? [S.x + 8, S.y + S.h - 40, 92, 34] : [S.x + 12, S.y + 12, 118, 38] };
+      G.L = { tr: [sx(0), ty + 2, sx(7), ty + 2], ally: ph ? [S.x + S.w - 100, S.y + S.h - 40, 92, 34] : [S.x + 12, S.y + 12, 118, 38] };
       o.push(sign(G.L.ally, 'Ally: ' + (st.cf.ally ? 'on' : 'off'), st.cf.ally));
       return o.join('');
     }
@@ -441,9 +444,9 @@
       var B = G.B, p = cfPct(st.cf.i, st.cf.ally), o = [boardBg(B, 'Answers that went along', p == null ? '' : st.cf.ally && SIZES[st.cf.i] >= 3 ? 'Asch (1952)' : 'Asch (1951, 1956)')];
       var tall = !G.ph, box = tall ? { x: B.x + 14, y: B.y + 78, w: B.w - 28, h: B.h - 128 } : { x: B.x + 14, y: B.y + 46, w: B.w - 28, h: B.h - 86 };
       var lab = p == null ? '' : pubPct(Dr.cfBar, p);
-      o.push(txt(B.x + 16, B.y + 52, (SIZE_SAY[st.cf.i] === 'no one' ? 'Judging alone' : SIZE_SAY[st.cf.i] + ' first') + (st.cf.ally ? ', one ally' : ''), 'si2-bsub', 'start', 13));
-      o.push(bar(Object.assign(box, { v: Dr.cfBar, max: 40, ticks: [0, 10, 20, 30, 40], label: lab, cls: 'is-res' })));
-      if(p == null && Dr.cfBar < 0.5) o.push(txt(B.x + B.w / 2, B.y + B.h / 2, 'Not run: Asch tested', 'si2-notrun', 'middle', 13) + txt(B.x + B.w / 2, B.y + B.h / 2 + 18, 'an ally with a larger group', 'si2-notrun', 'middle', 13));
+      o.push(txt(B.x + 16, B.y + 57, (SIZE_SAY[st.cf.i] === 'no one' ? 'Judging alone' : SIZE_SAY[st.cf.i] + ' first') + (st.cf.ally ? ', one ally' : ''), 'si2-bsub', 'start', 13));
+      if(p != null || Dr.cfBar > 0.5) o.push(bar(Object.assign(box, { v: Dr.cfBar, max: 40, ticks: [0, 10, 20, 30, 40], label: lab, cls: 'is-res' })));
+      if(p == null && Dr.cfBar < 0.5) o.push(tlines(B.x + B.w / 2, B.y + B.h / 2, ['Not run: Asch tested', 'an ally with a larger group'], 'si2-notrun', 'middle', 13));
       return o.join('');
     }
     function dWhy(){
@@ -483,7 +486,7 @@
       var py = G.ph ? B.y + 124 : B.y + 176, pl = pill(B.x + B.w / 2, py, name, clear && pv ? 'is-none' : clear ? 'is-norm' : 'is-info', 15);
       o.push(pl.svg);
       var why = clear ? (pv ? ['Out of sight, you write', 'what you see.'] : ['You go along to fit in,', 'not because you agree.']) : ['You go along because you', 'think the group is right.'];
-      why.forEach(function(l, i){ o.push(txt(B.x + B.w / 2, py + 34 + i * 18, l, 'si2-bsub', 'middle', 13)); });
+      o.push(tlines(B.x + B.w / 2, py + 34, why, 'si2-bsub', 'middle', 13));
       return o.join('');
     }
     function dObey(){
@@ -496,7 +499,7 @@
       var lx = [S.x + S.w * 0.9, wallX + S.w * 0.08, wallX - S.w * 0.12, gx + gw + hh * 0.28];
       var pf = Dr.obP, i0 = Math.floor(clamp(pf, 0, 2.999)), lxNow = lerp(lx[i0], lx[i0 + 1], pf - i0);
       if(a !== 2) o.push(person({ x: gx + gw * 0.12, y: floor - hh * 0.02, h: hh * 1.04, age: 31, skin: SKIN[0], hair: '#2A1C14', shirt: 'var(--si-coat)', pose: 'stand', facing: 1, face: 'neutral', glasses: true }));
-      if(a === 3){ [0, 1].forEach(function(k){ o.push(person({ x: gx + gw * (0.5 + k * 0.3), y: floor - hh * 0.02, h: hh * 0.98, age: 40, skin: CREW[k + 2].skin, hair: CREW[k + 2].hair, shirt: SHIRTS[k + 1], pose: 'cross', facing: 1, face: 'angry' })); }); o.push(txt(gx + gw * 0.65, floor - hh * 1.06, '"We won\'t go on."', 'si2-bad', 'middle', 13)); }
+      if(a === 3){ [0, 1].forEach(function(k){ o.push(person({ x: gx + gw * (0.5 + k * 0.3), y: floor - hh * 0.02, h: hh * 0.98, age: 40, skin: CREW[k + 2].skin, hair: CREW[k + 2].hair, shirt: SHIRTS[k + 1], pose: 'cross', facing: 1, face: 'angry' })); }); o.push(txt(gx + gw * 0.6, floor - hh * 1.32, '"We won\'t go on."', 'si2-bad', 'middle', 13)); }
       o.push('<rect x="' + r1(gx) + '" y="' + r1(gy) + '" width="' + r1(gw) + '" height="' + r1(gh) + '" rx="4" class="si-gen"/><rect x="' + r1(gx + gw * 0.08) + '" y="' + r1(gy + gh) + '" width="' + r1(gw * 0.84) + '" height="' + r1(floor - gy - gh) + '" class="si-genstand"/>');
       for(var s = 0; s < 30; s++){ var swx = gx + 6 + (gw - 12) * (s + 0.5) / 30; o.push('<rect x="' + r1(swx - 1.6) + '" y="' + r1(gy + gh * 0.5) + '" width="3.2" height="' + r1(gh * 0.3) + '" rx="1" class="si-sw' + (s >= 27 ? ' is-xxx' : s >= 20 ? ' is-danger' : '') + '"/>'); }
       o.push(txt(gx + 6, gy + gh * 0.36 + 3, '15 V', 'si2-gl', 'start', 11) + txt(gx + gw - 6, gy + gh * 0.36 + 3, '450 V', 'si2-gl', 'end', 11));
@@ -505,8 +508,8 @@
       // the learner, an actor (never drawn in pain beyond a worried face)
       o.push(person({ x: lxNow, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: pf < 0.5 ? 'neutral' : 'worried' }));
       if(pf > 2.6) o.push('<rect x="' + r1(lxNow - hh * 0.46) + '" y="' + r1(floor - hh * 0.5) + '" width="' + r1(hh * 0.22) + '" height="' + r1(hh * 0.045) + '" rx="2" class="si-plate"/>');
-      o.push(txtIn(lxNow, floor - hh * 1.06 - (pf < 1.5 ? 16 : 0), 'Learner (an actor)', 'si2-note', 12, S.x, S.x + S.w));
-      if(pf < 1.5) o.push(txtIn(lxNow, floor - hh * 1.06, pf < 0.5 ? 'pounds on the wall' : 'protests aloud', 'si2-bad', 12, S.x, S.x + S.w));
+      var lw = textW('Learner (an actor)', 12, 800) / 2 + 4, lxl = clamp(lxNow, S.x + lw, S.x + S.w - lw);
+      o.push(tlines(lxl, floor - hh * 1.06 - (pf < 1.5 ? 17 : 0), ['Learner (an actor)'].concat(pf < 1.5 ? [pf < 0.5 ? 'pounds on the wall' : 'protests aloud'] : []), 'si2-note', 'middle', 12, 17));
       if(pf >= 0.5 && pf < 1.5) o.push('<path class="si-wave" d="M' + r1(wallX - 6) + ' ' + r1(floor - hh * 0.7) + ' q-8 10 0 20 M' + r1(wallX - 14) + ' ' + r1(floor - hh * 0.74) + ' q-10 14 0 28"/>');
       // the experimenter, or a telephone
       if(a === 2) o.push('<g class="si-phone"><rect x="' + r1(gx + gw * 0.7) + '" y="' + r1(gy - hh * 0.1) + '" width="' + r1(hh * 0.16) + '" height="' + r1(hh * 0.1) + '" rx="3"/><path d="M' + r1(gx + gw * 0.7) + ' ' + r1(gy - hh * 0.11) + ' q' + r1(hh * 0.08) + ' ' + r1(-hh * 0.06) + ' ' + r1(hh * 0.16) + ' 0"/></g>' + txt(gx + gw * 0.78, gy - hh * 0.2, 'orders by phone', 'si2-note', 'middle', 12));
@@ -521,7 +524,7 @@
       for(var i = 0; i < 40; i++){ var c = i % cols, r = Math.floor(i / cols), x = gx + cw * (c + 0.5), y = gy + chh * (r + 1); o.push('<g class="si2-man' + (v != null && i < n ? ' is-on' : '') + '"' + (v == null ? ' opacity="' + r1((0.35 + 0.65 * run) * 100) / 100 + '"' : '') + '><circle cx="' + r1(x) + '" cy="' + r1(y - hh * 0.78) + '" r="' + r1(hh * 0.17) + '"/><path d="M' + r1(x - hh * 0.22) + ' ' + r1(y) + ' Q' + r1(x - hh * 0.22) + ' ' + r1(y - hh * 0.56) + ' ' + r1(x) + ' ' + r1(y - hh * 0.56) + ' Q' + r1(x + hh * 0.22) + ' ' + r1(y - hh * 0.56) + ' ' + r1(x + hh * 0.22) + ' ' + r1(y) + ' Z"/></g>'); }
       var ty = gy + chh * rows + (G.ph ? 26 : 34);
       if(v != null) o.push(txt(B.x + B.w / 2, ty, n + ' of 40' + (Math.abs(Dr.obBar - v) < 0.05 ? ' (' + (v % 1 ? v.toFixed(1) : v) + '%)' : ''), 'si2-val', 'middle', 20));
-      else if(run < 0.5){ o.push(txt(B.x + B.w / 2, ty - 6, 'Milgram did not run this pairing.', 'si2-notrun', 'middle', 13)); o.push(txt(B.x + B.w / 2, ty + 12, 'He ran these orders with the learner', 'si2-notrun', 'middle', 12) + txt(B.x + B.w / 2, ty + 28, 'heard protesting through the wall.', 'si2-notrun', 'middle', 12)); }
+      else if(run < 0.5){ o.push(tlines(B.x + B.w / 2, ty - 6, ['Milgram did not run this pairing.', 'He ran these orders with the learner', 'heard protesting through the wall.'], 'si2-notrun', 'middle', 13)); }
       return o.join('');
     }
     function dBy(){
@@ -532,7 +535,7 @@
         var x = bx(i), me = i === 0, vic = i === nB - 1, lit = me || vic ? 1 : clamp(c - (i - 1), 0, 1);
         o.push('<rect x="' + r1(x + 3) + '" y="' + r1(btop) + '" width="' + r1(bw - 6) + '" height="' + r1(floor - btop) + '" rx="6" class="si2-booth' + (me ? ' is-me' : '') + (vic ? ' is-vic' : '') + '" opacity="' + r1((0.35 + 0.65 * lit) * 100) / 100 + '"/>');
         o.push('<g class="si-intercom" opacity="' + r1((0.3 + 0.7 * lit) * 100) / 100 + '"><rect x="' + r1(x + bw / 2 - 9) + '" y="' + r1(btop + 8) + '" width="18" height="12" rx="3"/></g>');
-        if(vic){ o.push(txt(x + bw / 2, btop + 44, 'Recorded', 'si2-bad', 'middle', 12) + txt(x + bw / 2, btop + 60, 'voice:', 'si2-bad', 'middle', 12) + txt(x + bw / 2, btop + 76, '"seizure"', 'si2-bad', 'middle', 12)); o.push('<path class="si-wave" d="M' + r1(x + bw / 2 - 8) + ' ' + r1(btop + 96) + ' q-6 8 0 16 M' + r1(x + bw / 2 + 8) + ' ' + r1(btop + 96) + ' q6 8 0 16"/>'); continue; }
+        if(vic){ o.push(tlines(x + bw / 2, btop + 44, ['Recorded', 'voice:', '"seizure"'], 'si2-bad', 'middle', 12)); o.push('<path class="si-wave" d="M' + r1(x + bw / 2 - 8) + ' ' + r1(btop + 96) + ' q-6 8 0 16 M' + r1(x + bw / 2 + 8) + ' ' + r1(btop + 96) + ' q6 8 0 16"/>'); continue; }
         if(lit <= 0.02) continue;
         var cc = me ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[(i + 3) % 8];
         o.push('<g opacity="' + r1(lit * 100) / 100 + '">' + person({ x: x + bw / 2, y: floor, h: hh, age: 20, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: me ? 'var(--cink)' : SHIRTS[i % 4], pose: 'sit', face: 'worried', facing: 1, prop: function(p){ return '<path d="M' + r1(p.hx - p.R * 1.05) + ' ' + r1(p.shY - p.R * 1.5) + ' q' + r1(p.R * 1.05) + ' ' + r1(-p.R * 1.6) + ' ' + r1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }) + '</g>');
@@ -582,7 +585,7 @@
     }
     function bAud(){
       var B = G.B, o = [boardBg(B, 'Shots made', 'Michaels and colleagues (1982)')], f = D.FACIL[st.au.good ? 'good' : 'poor'];
-      o.push(txt(B.x + 16, B.y + 52, (st.au.good ? 'Good player' : 'Weaker player') + (st.au.w ? ', 4 watching' : ', no one watching'), 'si2-bsub', 'start', 13));
+      o.push(txt(B.x + 16, B.y + 57, (st.au.good ? 'Good player' : 'Weaker player') + (st.au.w ? ', 4 watching' : ', no one watching'), 'si2-bsub', 'start', 13));
       var box = G.ph ? { x: B.x + 14, y: B.y + 50, w: B.w - 28, h: B.h - 90 } : { x: B.x + 14, y: B.y + 80, w: B.w - 28, h: B.h - 130 };
       o.push(bar(Object.assign(box, { v: Dr.auBar, max: 100, ticks: [0, 25, 50, 75, 100], label: Math.round(Dr.auBar) + '%', cls: 'is-res', mark: st.au.w ? { v: f[0], text: 'alone ' + f[0] + '%' } : null })));
       return o.join('');
@@ -600,14 +603,14 @@
       // your sound: arcs whose reach is your effort
       var mx = px(0), my = floor - hh * 1.02, reach = hh * 0.42 * eff + hh * 0.06;
       for(var k = 1; k <= 3; k++){ var rr = reach * k / 3; o.push('<path class="si2-sound" d="M' + r1(mx - rr * 0.8) + ' ' + r1(my - rr * 0.35) + ' Q' + r1(mx) + ' ' + r1(my - rr * 1.25) + ' ' + r1(mx + rr * 0.8) + ' ' + r1(my - rr * 0.35) + '"/>'); }
-      o.push(txt(S.x + 14, S.y + 24, 'Blindfolds and headphones on:', 'si2-note', 'start', 12) + txt(S.x + 14, S.y + 40, c < 0.05 ? 'you shout alone' : 'you believe the others shout too', 'si2-note', 'start', 12));
+      o.push(tlines(S.x + 14, S.y + 24, ['Blindfolds and headphones on:', c < 0.05 ? 'you shout alone' : 'you believe the others shout too'], 'si2-note', 'start', 12, 17));
       o.push(txt(px(0), floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
       G.L = { bx: [0, 1, 5].map(function(k){ return px(k) + sp * 0.42; }), by: floor + (S.y + S.h - floor) * 0.34 };
       return o.join('');
     }
     function bTeam(){
       var B = G.B, o = [boardBg(B, 'Your effort, compared with alone', 'Latané, Williams and Harkins (1979)')];
-      o.push(txt(B.x + 16, B.y + 52, st.tm.k ? 'Group of ' + TEAM_N[st.tm.k] + ' (you believe)' : 'Shouting alone', 'si2-bsub', 'start', 13));
+      o.push(txt(B.x + 16, B.y + 57, st.tm.k ? 'Group of ' + TEAM_N[st.tm.k] + ' (you believe)' : 'Shouting alone', 'si2-bsub', 'start', 13));
       var box = G.ph ? { x: B.x + 14, y: B.y + 50, w: B.w - 28, h: B.h - 90 } : { x: B.x + 14, y: B.y + 80, w: B.w - 28, h: B.h - 130 };
       o.push(bar(Object.assign(box, { v: Dr.tmBar, max: 100, ticks: [0, 25, 50, 75, 100], label: Math.round(Dr.tmBar) + '%', cls: 'is-res' })));
       return o.join('');
@@ -624,7 +627,7 @@
       // markers on the ruler, stacked so none overlap
       var placed = [];
       ops.forEach(function(v, i){ var x = lerp(rx0, rx1, v / 10), lvl = 0; while(placed.some(function(p){ return p.l === lvl && Math.abs(p.x - x) < mk * 2.1; })) lvl++; placed.push({ x: x, l: lvl }); o.push('<circle class="si2-op" cx="' + r1(x) + '" cy="' + r1(ry - 16 - lvl * (mk * 2 + 2)) + '" r="' + r1(mk) + '" style="fill:' + SHIRTS[i % 4] + '"/>'); });
-      if(mix < 0.5){ var av = avg(ops), ax = lerp(rx0, rx1, av / 10); o.push('<path class="si2-avg" d="M' + r1(ax) + ' ' + r1(ry + 8) + ' l-9 16 h18 Z"/>' + txt(ax, ry + 50, 'Average ' + av.toFixed(1), 'si2-avgtx', 'middle', 13)); var a0 = lerp(rx0, rx1, avg(D.DECIDE.like.start) / 10); if(t > 0.02) o.push('<line class="si2-before" x1="' + r1(a0) + '" x2="' + r1(a0) + '" y1="' + r1(ry + 8) + '" y2="' + r1(ry + 20) + '"/>'); }
+      if(mix < 0.5){ var av = avg(ops), ax = lerp(rx0, rx1, av / 10); o.push('<path class="si2-avg" d="M' + r1(ax) + ' ' + r1(ry + 8) + ' l-9 16 h18 Z"/>' + txt(ax, ry + 58, 'Average ' + av.toFixed(1), 'si2-avgtx', 'middle', 13)); var a0 = lerp(rx0, rx1, avg(D.DECIDE.like.start) / 10); if(t > 0.02) o.push('<line class="si2-before" x1="' + r1(a0) + '" x2="' + r1(a0) + '" y1="' + r1(ry + 8) + '" y2="' + r1(ry + 20) + '"/>'); }
       var list = [];
       for(var i = 0; i < seats; i++) list.push({ x: x0 + slot * (i + 0.5), c: CREW[(i + 2) % 8], shirt: SHIRTS[i % 4], face: mix > 0.5 && D.DECIDE.harmony.doubts.indexOf(i) > -1 ? 'worried' : 'neutral' });
       seatPeople(o, null, ty, hh, list);
@@ -641,7 +644,7 @@
         var a0 = avg(D.DECIDE.like.start), a1 = avg(dcOpinions(t, 0));
         o.push(txt(B.x + 16, y, 'Average at the start: ' + a0.toFixed(1), 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 26, 'Average now: ' + a1.toFixed(1), 'si2-bsub', 'start', 14));
         var pl = pill(B.x + B.w / 2, y + 70, t > 0.4 ? 'Group polarization' : 'Still talking', t > 0.4 ? 'is-norm' : 'is-none', 15); o.push(pl.svg);
-        o.push(txt(B.x + B.w / 2, y + 106, 'Same direction,', 'si2-bsub', 'middle', 13) + txt(B.x + B.w / 2, y + 124, 'more extreme.', 'si2-bsub', 'middle', 13));
+        o.push(tlines(B.x + B.w / 2, y + 106, ['Same direction,', 'more extreme.'], 'si2-bsub', 'middle', 13));
       } else {
         var ys = yesCount(dcOpinions(t, 1));
         o.push(txt(B.x + 16, y, 'Saying yes in public: ' + ys + ' of 6', 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 26, 'Doubts kept quiet: ' + (t > 0.1 ? 2 : 0), 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 52, 'Other plans weighed: none', 'si2-bsub', 'start', 14));
@@ -661,7 +664,7 @@
       o.push(car(bX, roadY + S.h * 0.14, cw, 'is-behind', 1));
       o.push(car(aX, roadY + S.h * 0.02, cw, 'is-cut', 1));
       o.push('<path class="si2-swerve" d="M' + r1(aX - cw * 0.9) + ' ' + r1(roadY + S.h * 0.15) + ' Q' + r1(aX - cw * 0.6) + ' ' + r1(roadY + S.h * 0.14) + ' ' + r1(aX - cw * 0.55) + ' ' + r1(roadY + S.h * 0.04) + '"/>');
-      if(kn > 0.02) o.push('<g opacity="' + r1(kn * 100) / 100 + '"><rect class="si2-note-card" x="' + r1(aX - cw * 0.46) + '" y="' + r1(roadY - S.h * 0.24) + '" width="' + r1(cw * 0.92) + '" height="40" rx="6"/>' + txt(aX, roadY - S.h * 0.24 + 17, 'A sick child in back,', 'si2-note', 'middle', 12) + txt(aX, roadY - S.h * 0.24 + 32, 'rushing to the hospital', 'si2-note', 'middle', 12) + '</g>');
+      if(kn > 0.02 && v < 0.5) o.push('<g opacity="' + r1(kn * (1 - 2 * v) * 100) / 100 + '"><rect class="si2-note-card" x="' + r1(aX - cw * 0.46) + '" y="' + r1(roadY - S.h * 0.24) + '" width="' + r1(cw * 0.92) + '" height="40" rx="6"/>' + tlines(aX, roadY - S.h * 0.24 + 17, ['A sick child in back,', 'rushing to the hospital'], 'si2-note', 'middle', 12, 16) + '</g>');
       var thY = S.y + S.h * (ph ? 0.3 : 0.34), fs = ph ? 12 : 13;
       // the observer's thought (the driver behind), and the actor's (the driver who cut in)
       var obsL = kn > 0.5 ? ['Oh, an emergency.', 'Anyone might do that.'] : ['What a selfish jerk!'];
@@ -674,14 +677,14 @@
       return o.join('');
     }
     function bAttr(){
-      var B = G.B, o = [boardBg(B, 'What gets the blame', '', true)], tilt = Dr.atTilt, cx = B.x + B.w / 2, cy = B.y + (G.ph ? 96 : 120), arm = Math.min(B.w * 0.36, 120), ang = tilt * 0.32;
+      var B = G.B, o = [boardBg(B, 'What gets the blame', '', true)], tilt = Dr.atTilt, cx = B.x + B.w / 2, cy = B.y + (G.ph ? 96 : 120), arm = Math.min(B.w * 0.36, 120), ang = tilt * (G.ph ? 0.24 : 0.32);
       o.push('<path class="si2-stand" d="M' + r1(cx) + ' ' + r1(cy) + ' L' + r1(cx - 18) + ' ' + r1(cy + 60) + ' L' + r1(cx + 18) + ' ' + r1(cy + 60) + ' Z"/>');
       var lx = cx - arm * Math.cos(ang), ly = cy + arm * Math.sin(ang), rx = cx + arm * Math.cos(ang), ry = cy - arm * Math.sin(ang);
       o.push('<line class="si2-beam" x1="' + r1(lx) + '" y1="' + r1(ly) + '" x2="' + r1(rx) + '" y2="' + r1(ry) + '"/>');
-      [[lx, ly, 'Character', 'is-disp'], [rx, ry, 'Situation', 'is-sit']].forEach(function(p){ o.push('<path class="si2-pan ' + p[3] + '" d="M' + r1(p[0] - 30) + ' ' + r1(p[1] + 18) + ' Q' + r1(p[0]) + ' ' + r1(p[1] + 34) + ' ' + r1(p[0] + 30) + ' ' + r1(p[1] + 18) + ' Z"/><line class="si2-str" x1="' + r1(p[0]) + '" y1="' + r1(p[1]) + '" x2="' + r1(p[0]) + '" y2="' + r1(p[1] + 18) + '"/>' + txt(p[0], p[1] + 54, p[2], 'si2-bsub', 'middle', 13)); });
-      var name = st.at.v ? 'Actor-observer bias' : st.at.know ? 'Situation weighed too' : 'Fundamental attribution error', py = cy + (G.ph ? 96 : 112);
+      [[lx, ly, 'Character', 'is-disp'], [rx, ry, 'Situation', 'is-sit']].forEach(function(p){ o.push('<path class="si2-pan ' + p[3] + '" d="M' + r1(p[0] - 30) + ' ' + r1(p[1] + 18) + ' Q' + r1(p[0]) + ' ' + r1(p[1] + 34) + ' ' + r1(p[0] + 30) + ' ' + r1(p[1] + 18) + ' Z"/><line class="si2-str" x1="' + r1(p[0]) + '" y1="' + r1(p[1]) + '" x2="' + r1(p[0]) + '" y2="' + r1(p[1] + 18) + '"/>' + txt(p[0], p[1] - 12, p[2], 'si2-bsub', 'middle', 13)); });
+      var name = st.at.v ? 'Actor-observer bias' : st.at.know ? 'Situation weighed too' : 'Fundamental attribution error', py = cy + (G.ph ? 80 : 112);
       o.push(pill(cx, py, name, st.at.v ? 'is-info' : st.at.know ? 'is-none' : 'is-norm', G.ph ? 13 : 14).svg);
-      if(st.at.v && !G.ph) o.push(txt(cx, py + 30, 'The same act, two explanations.', 'si2-bsub', 'middle', 13));
+      if(st.at.v && !G.ph) o.push(txt(cx, py + 34, 'The same act, two explanations.', 'si2-bsub', 'middle', 13));
       return o.join('');
     }
     function dPegs(){
@@ -693,7 +696,7 @@
       o.push('<rect class="si-table" x="' + r1(pbx - 10) + '" y="' + r1(pby + pbw * 0.36) + '" width="' + r1(pbw + 20) + '" height="10" rx="3"/><rect class="si2-pegb" x="' + r1(pbx) + '" y="' + r1(pby) + '" width="' + r1(pbw) + '" height="' + r1(pbw * 0.36) + '" rx="4"/>');
       for(var r = 0; r < 3; r++) for(var c = 0; c < 8; c++) o.push('<rect class="si2-peg" x="' + r1(pbx + 8 + c * (pbw - 16) / 8) + '" y="' + r1(pby + 6 + r * pbw * 0.1) + '" width="' + r1(pbw * 0.05) + '" height="' + r1(pbw * 0.05) + '" transform="rotate(' + ((r + c) % 2 ? 45 : 0) + ' ' + r1(pbx + 8 + c * (pbw - 16) / 8 + pbw * 0.025) + ' ' + r1(pby + 6 + r * pbw * 0.1 + pbw * 0.025) + ')"/>');
       o.push(person({ x: tx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'sit', facing: 1, face: 'neutral' }));
-      o.push(txt(pbx + pbw / 2, pby - 10, 'An hour of turning pegs', 'si2-note', 'middle', 12));
+      o.push(txt(pbx + pbw / 2, pby + pbw * 0.36 + 30, 'An hour of turning pegs', 'si2-note', 'middle', 12));
       // then: telling the next student it was fun (or not)
       var sx = S.x + S.w * 0.7, lie = clamp(pay, 0, 1);
       o.push(person({ x: sx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'stand', facing: 1, face: 'worried', prop: kNow > 0 ? function(p){ return '<rect class="si2-bill" x="' + r1(p.far[0] - p.HH * 1.0) + '" y="' + r1(p.far[1] - p.HH * 0.25) + '" width="' + r1(p.HH * 0.95) + '" height="' + r1(p.HH * 0.48) + '" rx="2"/>' + txt(p.far[0] - p.HH * 1.12, p.far[1] + p.HH * 0.1, kNow === 1 ? '$1' : '$20', 'si2-money', 'end', 15); } : null }));
@@ -717,7 +720,7 @@
       o.push(txt(B.x + 30, gy, 'Tension from the lie (the idea)', 'si2-bsub', 'start', 13));
       o.push('<rect class="si2-track" x="' + r1(B.x + 30) + '" y="' + r1(gy + 10) + '" width="' + r1(gw) + '" height="14" rx="7"/><rect class="si2-bar is-bad" x="' + r1(B.x + 30) + '" y="' + r1(gy + 10) + '" width="' + r1(gw * ten) + '" height="14" rx="7"/>');
       var why = c === 'none' ? 'No lie, nothing to explain.' : c === 'one' ? '$1 does not explain the lie,' : '$20 explains the lie,', why2 = c === 'one' ? 'so the view of the task shifts.' : c === 'twenty' ? 'so the view stays put.' : '';
-      o.push(txt(B.x + 30, gy + 46, why, 'si2-bsub', 'start', 13)); if(why2) o.push(txt(B.x + 30, gy + 64, why2, 'si2-bsub', 'start', 13));
+      o.push(tlines(B.x + 30, gy + 46, why2 ? [why, why2] : [why], 'si2-bsub', 'start', 13));
       return o.join('');
     }
     function dTV(){
@@ -732,7 +735,7 @@
       var ax = tvx + tvw * 0.52, aw = tvw * 0.4, ay = tvy + 18, ah = tvh - 36;
       o.push('<rect class="si2-argp" x="' + r1(ax) + '" y="' + r1(ay) + '" width="' + r1(aw) + '" height="' + r1(ah) + '" rx="4"/>');
       if(strong){ [0.35, 0.55, 0.8].forEach(function(f, i){ var bwd = aw / 5; o.push('<rect class="si2-argbar" x="' + r1(ax + bwd * (0.7 + i * 1.4)) + '" y="' + r1(ay + ah - 8 - (ah - 30) * f) + '" width="' + r1(bwd) + '" height="' + r1((ah - 30) * f) + '"/>'); }); o.push(txt(ax + aw / 2, ay + 16, 'Tested', 'si2-adtx', 'middle', 12)); }
-      else o.push(txt(ax + aw / 2, ay + ah / 2 - 4, 'Just', 'si2-adtx', 'middle', 13) + txt(ax + aw / 2, ay + ah / 2 + 13, 'great!', 'si2-adtx', 'middle', 13));
+      else o.push(tlines(ax + aw / 2, ay + ah / 2 - 4, ['Just', 'great!'], 'si2-adtx', 'middle', 13, 18));
       // the viewer on the couch, and what they take in
       var cx = S.x + S.w * 0.2, hh = Math.min(S.h * 0.44, S.w * 0.24);
       o.push('<rect class="si2-couch" x="' + r1(cx - hh * 0.5) + '" y="' + r1(floor - hh * 0.42) + '" width="' + r1(hh * 1.1) + '" height="' + r1(hh * 0.42) + '" rx="10"/>');
@@ -741,7 +744,7 @@
       o.push(thought(cx + hh * 0.2, floor - hh * 1.32, think, route === 'central' ? 'is-sit' : 'is-norm', ph ? 12 : 13, cx + hh * 0.05, floor - hh * 0.92));
       o.push(txt(cx, floor + (S.y + S.h - floor) * 0.72, 'You, watching', 'si2-you', 'middle', 13));
       G.L = { tr: [S.x + S.w * 0.1, floor + (S.y + S.h - floor) * 0.3, S.x + S.w * 0.9, floor + (S.y + S.h - floor) * 0.3], arg: [tvx, tvy + tvh + 10, tvw * 0.48, 34], star: [tvx + tvw * 0.52, tvy + tvh + 10, tvw * 0.48, 34] };
-      if(ph){ G.L.arg = [tvx, tvy + tvh + 8, tvw * 0.49, 32]; G.L.star = [tvx + tvw * 0.51, tvy + tvh + 8, tvw * 0.49, 32]; }
+      if(ph){ G.L.arg = [tvx, tvy + tvh + 8, tvw, 30]; G.L.star = [tvx, tvy + tvh + 44, tvw, 30]; }
       [['arg', st.ps.strong ? 'Strong reasons' : 'Weak reasons'], ['star', st.ps.famous ? 'Famous star' : 'Unknown actor']].forEach(function(q){ o.push(sign(G.L[q[0]], q[1], false, ph ? 12 : 13)); });
       void care;
       return o.join('');
@@ -755,7 +758,7 @@
       o.push('<circle class="si2-dot" cx="' + r1(X(clamp(v, -3, 3))) + '" cy="' + r1(y) + '" r="10"/>');
       var py = y + (G.ph ? 60 : 74); o.push(pill(B.x + B.w / 2, py, route === 'central' ? 'Central route' : 'Peripheral route', route === 'central' ? 'is-sit' : 'is-norm', 15).svg);
       var l1 = route === 'central' ? 'The reasons decide.' : 'The famous face decides.', l2 = route === 'central' ? 'The change lasts.' : 'The change fades fast.';
-      o.push(txt(B.x + B.w / 2, py + 34, l1, 'si2-bsub', 'middle', 13) + txt(B.x + B.w / 2, py + 52, l2, 'si2-bsub', 'middle', 13));
+      o.push(tlines(B.x + B.w / 2, py + 34, [l1, l2], 'si2-bsub', 'middle', 13));
       return o.join('');
     }
     var DRAW = { conform: [dConform, bConform], why: [dWhy, bWhy], obey: [dObey, bObey], bystand: [dBy, bBy], audience: [dAud, bAud], team: [dTeam, bTeam], decide: [dDecide, bDecide], attrib: [dAttr, bAttr], dissonance: [dPegs, bDs], persuade: [dTV, bTV] };
