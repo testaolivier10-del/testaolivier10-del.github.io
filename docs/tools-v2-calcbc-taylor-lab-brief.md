@@ -92,3 +92,30 @@ See `docs/tools-v2-calcbc-euler-logistic-brief.md` "Checks".
 
 - At small n the band in tab 2 can be thinner than a pixel; the gauge and the numbers carry it.
 - The rail and ruler are styled strokes on graph paper, not a drawn workshop.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc2-review-2026-12-23.md` (BLOCK). The three must fixes:
+
+1. **Test yourself crashed on arctan.** The page figure's function table lacked `atan`; added. New browser test in
+   `scripts/test/apcalcbc-tool-taylor-lab.test.mjs` draws the figure of 400 seeds of every context (every step marked
+   done) and fails on any throw or page error; it checks that every function was drawn (sin, cos, e⁻ˣ, arctan,
+   ln(1 + x), eˣ at a point; eˣ, ln, sin, cos in Lagrange). It fails on the old page.
+2. **Lagrange parity.** Chosen: never draw sin with odd n or cos with even n (sin: n = 2 or 4; cos: n = 3 or 5). There the
+   next Taylor term is not 0, so f^(n+1) gives the sharp bound, "which derivative" has one answer, and "not guaranteed"
+   is honest (the true error is within a few percent of the bound, and ε sits about 0.6 decades away). To keep depth the
+   trig points widened (0.4, 0.6, 1.2 added). The validator now rejects a named-function problem whose f^(n+1)(c) is 0;
+   the new node test checks 3,000 seeds and that a planted cos P₂ is caught.
+3. **Coefficient cells.** "Coefficient of xᵏ" and f^(m)(0) cells (known and built) grade with three decimal places but
+   never more than 5% of the size (`cellC`), so 0 is never accepted for a nonzero coefficient (1/3840 needs 0.00026 or the
+   fraction); the shown answer uses enough places to stay inside that tolerance, and the hint asks for the fraction when
+   the coefficient is under 0.01. The node test checks 4,000 seeds: 0 is never right, the rounded key always is.
+
+Should fixes:
+- **Keys that move.** Taylor at a point: about one in four is eˣ at a positive x, where every term is positive, so the key
+  is the Lagrange bound (M = e^x on [0, x]); options name the sign pattern at x ("the signs alternate" against "the terms
+  keep one sign"). Alternating series: the "why" step also asks where S_N lies (S − S_N has the sign of the first term
+  left out), so the key is "… S_N is above S" or "… below S".
+- **Wording.** "Its value P₄(1) = 0.375 approximates e⁻¹" (no "e⁻¹ ≈ 0.375"); e¹ prints as e.
+- **Fair choices** pooled per context, 40% (as in Series lab): Lagrange tolerance and the "which bound" options evened.
+- Checks as in the Series lab brief; Taylor sweep 282 states, 0 problems in each theme.

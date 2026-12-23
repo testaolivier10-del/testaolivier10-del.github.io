@@ -61,20 +61,25 @@
     alt: { name: 'The alternating series test', short: 'Alternating series' },
     ratio: { name: 'The ratio test', short: 'Ratio' }
   };
-  var TNAME = { nth: 'The $n$th term test', integral: 'The integral test', direct: 'The direct comparison test', limit: 'The limit comparison test', alt: 'The alternating series test', ratio: 'The ratio test' };
+  /* The six tests as options: each name with what it looks at, all the same visible length (37 characters), so the
+     keyed test is never given away as the longest or the shortest option (review 2026-12-23). */
+  var TNAME = { nth: 'The $n$th term test: does $a_n$ tend to 0?', integral: 'The integral test: is $\\int f(x)\\,dx$ finite?', direct: 'The direct comparison test: $a_n$ vs. $b_n$', limit: 'The limit comparison test: $\\lim \\frac{a_n}{b_n} > 0$?', alt: 'The alternating series test: $+$ then $-$', ratio: 'The ratio test: the limit of $\\left|\\frac{a_{n+1}}{a_n}\\right|$' };
 
   /* ---------------------------------------------------------- explore */
   var LN2 = Math.log(2);
   function V(v, why){ return [v, why]; }
   var NA_POS = V('na', 'The terms change sign, and this test needs positive terms.');
   var NA_ALT = V('na', 'The terms are all positive: the series does not alternate.');
+  /* A series that is itself the benchmark (1/2^n, 1/n^2, 1/n): comparing it with itself is circular, so the comparison
+     tests do not apply; its own fact settles it (review 2026-12-23, tv2-bc2-series-direct-self). */
+  function SELF(fact){ return V('na', 'This series is the benchmark itself: with $b_n = a_n$ the comparison only repeats the fact it would need, that a ' + fact + ' behaves as it does. Use that fact directly; the comparison tests are for series that are not already a benchmark.'); }
   var GALLERY = [
     { id: 'geo', chip: '1/2ⁿ', tex: '\\sum_{n=1}^{\\infty} \\frac{1}{2^n}', a: function(n){ return Math.pow(0.5, n); }, n0: 1, sum: 1, sumTex: '1', verdict: 'abs', best: 'ratio', known: 'A geometric series with ratio $r = \\frac{1}{2}$: it converges because $|r| < 1$, to $\\frac{\\text{first term}}{1 - r} = \\frac{1/2}{1 - 1/2} = 1$.',
-      board: { nth: V('inc', '$\\lim a_n = 0$: the nth term test decides nothing when the limit is 0.'), integral: V('works', '$f(x) = 2^{-x}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} 2^{-x}\\,dx$ converges.'), direct: V('works', 'It is itself geometric; compared with itself it converges.'), limit: V('works', 'With $b_n = \\frac{1}{2^n}$ the limit is 1, and $\\sum b_n$ is geometric with $|r| < 1$.'), alt: NA_ALT, ratio: V('works', '$\\lim \\frac{a_{n+1}}{a_n} = \\frac{1}{2} < 1$: it converges.') } },
+      board: { nth: V('inc', '$\\lim a_n = 0$: the nth term test decides nothing when the limit is 0.'), integral: V('works', '$f(x) = 2^{-x}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} 2^{-x}\\,dx$ converges.'), direct: SELF('geometric series with $|r| < 1$'), limit: SELF('geometric series with $|r| < 1$'), alt: NA_ALT, ratio: V('works', '$\\lim \\frac{a_{n+1}}{a_n} = \\frac{1}{2} < 1$: it converges.') } },
     { id: 'p2', chip: '1/n²', tex: '\\sum_{n=1}^{\\infty} \\frac{1}{n^2}', a: function(n){ return 1 / (n * n); }, n0: 1, sum: Math.PI * Math.PI / 6, sumTex: '\\frac{\\pi^2}{6}', verdict: 'abs', best: 'integral', known: 'A p-series with $p = 2 > 1$: it converges. Its sum, $\\frac{\\pi^2}{6}$, is a famous result (Euler); the course never asks for it.',
-      board: { nth: V('inc', '$\\lim a_n = 0$: no conclusion.'), integral: V('works', '$f(x) = \\frac{1}{x^2}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} \\frac{dx}{x^2} = 1$ converges, so the series converges.'), direct: V('works', 'It is the p-series itself (p = 2 > 1), the benchmark the comparison tests compare with.'), limit: V('works', 'With $b_n = \\frac{1}{n^2}$ the limit is 1.'), alt: NA_ALT, ratio: V('inc', '$\\lim \\frac{a_{n+1}}{a_n} = \\lim \\frac{n^2}{(n+1)^2} = 1$: the ratio test decides nothing.') } },
+      board: { nth: V('inc', '$\\lim a_n = 0$: no conclusion.'), integral: V('works', '$f(x) = \\frac{1}{x^2}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} \\frac{dx}{x^2} = 1$ converges, so the series converges.'), direct: SELF('p-series with $p = 2 > 1$'), limit: SELF('p-series with $p = 2 > 1$'), alt: NA_ALT, ratio: V('inc', '$\\lim \\frac{a_{n+1}}{a_n} = \\lim \\frac{n^2}{(n+1)^2} = 1$: the ratio test decides nothing.') } },
     { id: 'harm', chip: '1/n', tex: '\\sum_{n=1}^{\\infty} \\frac{1}{n}', a: function(n){ return 1 / n; }, n0: 1, sum: null, verdict: 'div', best: 'integral', known: 'The harmonic series (a p-series with $p = 1$) diverges, even though its terms approach 0. The partial sums grow like $\\ln n$: slowly, but without bound.',
-      board: { nth: V('inc', '$\\lim a_n = 0$, so the nth term test decides nothing: terms that approach 0 are needed, not enough.'), integral: V('works', '$f(x) = \\frac{1}{x}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} \\frac{dx}{x} = \\lim_{b \\to \\infty} \\ln b$ diverges.'), direct: V('works', 'It is the p-series with p = 1, the benchmark divergent series.'), limit: V('works', 'With $b_n = \\frac{1}{n}$ the limit is 1.'), alt: NA_ALT, ratio: V('inc', '$\\lim \\frac{n}{n+1} = 1$: no conclusion.') } },
+      board: { nth: V('inc', '$\\lim a_n = 0$, so the nth term test decides nothing: terms that approach 0 are needed, not enough.'), integral: V('works', '$f(x) = \\frac{1}{x}$ is positive, continuous and decreasing, and $\\int_1^{\\infty} \\frac{dx}{x} = \\lim_{b \\to \\infty} \\ln b$ diverges.'), direct: SELF('harmonic series, a p-series with $p = 1$'), limit: SELF('harmonic series, a p-series with $p = 1$'), alt: NA_ALT, ratio: V('inc', '$\\lim \\frac{n}{n+1} = 1$: no conclusion.') } },
     { id: 'altharm', chip: '(−1)ⁿ⁺¹/n', tex: '\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n}', a: function(n){ return (n % 2 ? 1 : -1) / n; }, n0: 1, sum: LN2, sumTex: '\\ln 2', verdict: 'cond', best: 'alt', known: 'The alternating harmonic series converges (to $\\ln 2$), but only conditionally: the series of absolute values is the harmonic series, which diverges.',
       board: { nth: V('inc', '$\\lim a_n = 0$: no conclusion.'), integral: V('na', 'The terms change sign; the integral test needs positive terms.'), direct: NA_POS, limit: NA_POS, alt: V('works', '$|a_n| = \\frac{1}{n}$ decreases and approaches 0, so the series converges.'), ratio: V('inc', '$\\lim \\left|\\frac{a_{n+1}}{a_n}\\right| = 1$: no conclusion.') } },
     { id: 'leib', chip: '(−1)ⁿ/(2n+1)', tex: '\\sum_{n=0}^{\\infty} \\frac{(-1)^{n}}{2n+1}', a: function(n){ return (n % 2 ? -1 : 1) / (2 * n + 1); }, n0: 0, sum: Math.PI / 4, sumTex: '\\frac{\\pi}{4}', verdict: 'cond', best: 'alt', known: 'Leibniz\'s series for $\\frac{\\pi}{4}$ (the Maclaurin series of $\\arctan x$ at $x = 1$). It converges, conditionally, and very slowly.',
@@ -110,6 +115,7 @@
     nlogn: { lim: 0, ratioL: 1, geo: V('na', 'Not geometric: $\\frac{a_{n+1}}{a_n}$ changes with $n$.'), p: V('na', 'Not of the form $\\frac{1}{n^p}$: the $\\ln n$ puts it between $p = 1$ and every $p > 1$.'), f: function(x){ return 1 / (x * Math.log(x)); }, fTex: 'f(x) = \\frac{1}{x \\ln x}', I: Infinity, cmp: { b: function(n){ return 1 / n; }, tex: 'b_n = \\frac{1}{n}', rel: '≤' }, lc: { b: function(n){ return 1 / n; }, tex: 'b_n = \\frac{1}{n}', L: 0 } }
   };
   GALLERY.forEach(function(g){ var x = GX[g.id] || {}; for(var k in x) if(k === 'geo' || k === 'p') g.board[k] = x[k]; else g[k] = x[k]; });
+  GALLERY.forEach(function(g){ g.self = g.id === 'geo' || g.id === 'p2' || g.id === 'harm'; });
   function galleryById(id){ for(var i = 0; i < GALLERY.length; i++) if(GALLERY[i].id === id) return GALLERY[i]; return null; }
   function partial(a, n0, N){ var s = 0, out = []; for(var k = 0; k < N; k++){ s += a(n0 + k); out.push(s); } return out; }
   function geoSum(first, r, N){ return r === 1 ? first * N : first * (1 - Math.pow(r, N)) / (1 - r); }
@@ -242,7 +248,7 @@
       var half = k % 2 ? '\\frac{' + k + '}{2}' : cK(k / 2);
       anti = half + '\\ln(x^2 + ' + c + ')'; antiLo = half + '\\ln ' + (n0 * n0 + c);
       var rc = Number.isInteger(Math.sqrt(c)) ? String(Math.sqrt(c)) : '\\sqrt{' + c + '}';
-      decWhy = '$f\'(x) = \\frac{' + K + '(' + c + ' - x^2)}{(x^2 + ' + c + ')^2} \\le 0$ for $x \\ge ' + rc + '$, so from $x = ' + n0 + '$ on $f$ is positive and decreasing';
+      decWhy = '$f\'(x) = \\frac{' + (K ? K + '(' + c + ' - x^2)' : c + ' - x^2') + '}{(x^2 + ' + c + ')^2} \\le 0$ for $x \\ge ' + rc + '$, so from $x = ' + n0 + '$ on $f$ is positive and decreasing';
       noOpt = { html: 'It fails: $f$ increases at first, so it is not a decreasing function', why: '$f$ increases only for $x < ' + rc + '$, before the series starts at $n = ' + n0 + '$; from there on it decreases, and that is all the test needs.' };
     } else if(v === 2){
       var cc = r.int(1, 4); n0 = 1; P.c = cc; P.n0 = 1; conv = true;
@@ -287,7 +293,7 @@
       else out.push(choice(r, 'intd', H('Evaluate $\\int_{' + n0 + '}^{\\infty} ' + fx + '\\,dx$.'), [
         { code: 'div', html: 'It diverges: $\\lim_{b \\to \\infty} ' + anti.replace(/x/g, 'b') + '$ is infinite', why: 'Right: with $' + sub + '$ the antiderivative is $' + anti + '$, which grows without bound.' },
         { code: 'zero', html: 'It converges, because $f(x) \\to 0$ as $x \\to \\infty$', why: 'A limit of 0 does not make an improper integral converge: here the antiderivative $' + anti + '$ grows without bound.' },
-        { code: 'val', html: 'It converges: $\\lim_{b \\to \\infty} \\left[' + anti.replace(/x/g, 't') + '\\right]_{' + n0 + '}^{b} = ' + antiLo + '$', why: 'That is the antiderivative at the lower bound only. At the upper bound, $\\lim_{b \\to \\infty} ' + anti.replace(/x/g, 'b') + '$ is infinite.' }
+        { code: 'val', html: 'It converges: $\\lim_{b \\to \\infty} \\left[' + anti + '\\right]_{' + n0 + '}^{b} = ' + antiLo + '$', why: 'That is the antiderivative at the lower bound only. At the upper bound, $\\lim_{b \\to \\infty} ' + anti.replace(/x/g, 'b') + '$ is infinite.' }
       ], { practice: '1.E', level: 'apply' }, codes));
       return out;
     };
@@ -361,13 +367,13 @@
       wrong: { ratio: 'For a ratio of powers of $n$ the ratio $\\frac{a_{n+1}}{a_n}$ approaches 1: no conclusion.', nth: 'The terms approach 0, so the nth term test decides nothing.', alt: 'The terms are all positive: nothing alternates.' },
       mid: function(r, codes){ return [stepNum('L', H('With $b_n = ' + btex + '$, find $\\lim_{n \\to \\infty} \\frac{a_n}{b_n}$.'), cellX(L, mis), { d: 3, practice: '1.E', level: 'apply', hint: H('Multiply $a_n$ by $' + nq + '$, then divide top and bottom by the highest power of $n$.') })]; },
       concl: conv ? [
-        { code: 'conv', html: 'It converges: the limit is finite and positive, and $\\sum ' + btex + '$ converges ($p = ' + pt + ' > 1$)', why: 'Right. A finite positive limit means both series behave the same, and the p-series converges.' },
-        { code: 'convL', html: 'It converges to $' + tn(L) + '$', why: 'The limit compares the sizes of the terms; it is not the sum of the series.' },
+        { code: 'conv', html: 'It converges, as the p-series $\\sum ' + btex + '$ does', why: 'Right. A finite positive limit means both series behave the same, and the p-series converges.' },
+        { code: 'convL', html: 'It converges to $' + tn(L) + '$, the value of the limit', why: 'The limit compares the sizes of the terms; it is not the sum of the series.' },
         { code: 'inc', html: 'No conclusion: the limit is not 1', why: 'Any finite positive limit works; it does not need to be 1.' },
         { code: 'div', html: 'It diverges: the limit is positive', why: 'A positive limit means the two series do the same thing, and $\\sum ' + btex + '$ converges.' }
       ] : [
-        { code: 'div', html: 'It diverges: the limit is finite and positive, and $\\sum ' + btex + '$ diverges ($p = 1$)', why: 'Right. Both series behave the same, and the harmonic series diverges.' },
-        { code: 'convL', html: 'It converges to $' + tn(L) + '$', why: 'The limit compares the sizes of the terms; it is not a sum. And here the comparison series diverges.' },
+        { code: 'div', html: 'It diverges, as the p-series $\\sum ' + btex + '$ does', why: 'Right. Both series behave the same, and the harmonic series diverges.' },
+        { code: 'convL', html: 'It converges to $' + tn(L) + '$, the value of the limit', why: 'The limit compares the sizes of the terms; it is not a sum. And here the comparison series diverges.' },
         { code: 'conv', html: 'It converges, because $a_n \\to 0$', why: 'Terms approaching 0 are not enough: these behave like the harmonic series.' },
         { code: 'inc', html: 'No conclusion: the limit is not 1', why: 'Any finite positive limit works; it does not need to be 1.' }
       ],
@@ -379,13 +385,15 @@
   FAMS.alt = function(r){
     var v = r.int(0, 5), atex, btex, n0 = 1, prm, p, k, a, b, c, sgn = '(-1)^{n+1}', b0, decW;
     if(v === 0){ p = r.pick([1, 0.5, 1 / 3]); k = r.int(1, 6); var den = p === 1 ? 'n' : p === 0.5 ? '\\sqrt{n}' : '\\sqrt[3]{n}'; btex = '\\frac{' + k + '}{' + den + '}'; atex = '\\frac{' + (k === 1 ? '' : k) + sgn + '}{' + den + '}'; prm = { v: v, p: p, k: k }; b0 = function(n){ return k / Math.pow(n, p); }; decW = 'the denominator grows, so $|a_n|$ decreases'; }
-    else if(v === 1){ n0 = 2; sgn = '(-1)^n'; k = r.int(1, 4); btex = '\\frac{' + k + '}{\\ln n}'; atex = '\\frac{' + (k === 1 ? '' : k) + sgn + '}{\\ln n}'; prm = { v: v, k: k }; b0 = function(n){ return k / Math.log(n); }; decW = '$\\ln n$ grows, so $|a_n|$ decreases'; }
-    else if(v === 2){ k = r.int(1, 2); btex = '\\frac{n}{n^2 + ' + k + '}'; atex = '\\frac{' + sgn + ' n}{n^2 + ' + k + '}'; prm = { v: v, k: k }; b0 = function(n){ return n / (n * n + k); }; decW = 'for $n \\ge 1$, $\\frac{n}{n^2 + ' + k + '}$ decreases (its derivative $\\frac{' + k + ' - x^2}{(x^2 + ' + k + ')^2}$ is negative for $x > ' + (k === 1 ? '1' : '\\sqrt{2}') + '$, and the first terms do not increase)'; }
+    else if(v === 1){ n0 = 2; sgn = '(-1)^n'; k = r.int(1, 6); btex = '\\frac{' + k + '}{\\ln n}'; atex = '\\frac{' + (k === 1 ? '' : k) + sgn + '}{\\ln n}'; prm = { v: v, k: k }; b0 = function(n){ return k / Math.log(n); }; decW = '$\\ln n$ grows, so $|a_n|$ decreases'; }
+    else if(v === 2){ k = r.int(1, 9); n0 = k <= 2 ? 1 : Math.ceil(Math.sqrt(k) - 1e-9); btex = '\\frac{n}{n^2 + ' + k + '}'; atex = '\\frac{' + sgn + ' n}{n^2 + ' + k + '}'; prm = { v: v, k: k }; b0 = function(n){ return n / (n * n + k); };
+      var rk = Number.isInteger(Math.sqrt(k)) ? String(Math.sqrt(k)) : '\\sqrt{' + k + '}';
+      decW = 'for $n \\ge ' + n0 + '$, $\\frac{n}{n^2 + ' + k + '}$ decreases (its derivative $\\frac{' + k + ' - x^2}{(x^2 + ' + k + ')^2}$ is negative for $x > ' + rk + '$' + (n0 < Math.sqrt(k) ? ', and the first terms do not increase)' : ')'); }
     else if(v === 3){ sgn = '(-1)^n'; a = r.int(1, 6); b = r.int(1, 9); var dl = (a === 1 ? '' : a) + 'n + ' + b; btex = '\\frac{1}{' + dl + '}'; atex = '\\frac{' + sgn + '}{' + dl + '}'; prm = { v: v, a: a, b: b }; b0 = function(n){ return 1 / (a * n + b); }; decW = 'the denominator grows, so $|a_n|$ decreases'; }
     else if(v === 4){ c = r.int(1, 6); btex = '\\frac{1}{\\sqrt{n} + ' + c + '}'; atex = '\\frac{' + sgn + '}{\\sqrt{n} + ' + c + '}'; prm = { v: v, c: c }; b0 = function(n){ return 1 / (Math.sqrt(n) + c); }; decW = 'the denominator grows, so $|a_n|$ decreases'; }
-    else { n0 = 3; sgn = '(-1)^n'; btex = '\\frac{\\ln n}{n}'; atex = '\\frac{' + sgn + '\\ln n}{n}'; prm = { v: v }; b0 = function(n){ return Math.log(n) / n; }; decW = 'from $n = 3$ on, $\\frac{\\ln n}{n}$ decreases (its derivative $\\frac{1 - \\ln x}{x^2}$ is negative for $x > e$)'; }
+    else { n0 = 3; sgn = '(-1)^n'; k = r.int(1, 4); btex = '\\frac{' + (k === 1 ? '' : k) + '\\ln n}{n}'; atex = '\\frac{' + (k === 1 ? '' : k) + sgn + '\\ln n}{n}'; prm = { v: v, k: k }; b0 = function(n){ return k * Math.log(n) / n; }; decW = 'from $n = 3$ on, $' + btex + '$ decreases (its derivative $\\frac{' + (k === 1 ? '1 - \\ln x' : k + '(1 - \\ln x)') + '}{x^2}$ is negative for $x > e$)'; }
     var m = n0 + r.int(3, 9); prm.m = m;
-    var errV = b0(m + 1), absWhy = v === 0 ? (p === 1 ? 'a multiple of the harmonic series' : 'a multiple of a p-series with $p \\le 1$') : v === 1 ? 'larger than $\\frac{1}{n}$ term by term' : v === 5 ? 'at least $\\frac{1}{n}$ term by term' : 'comparable to $\\frac{1}{' + (v === 4 ? '\\sqrt{n}' : 'n') + '}$ by limit comparison';
+    var errV = b0(m + 1), absWhy = v === 0 ? (p === 1 ? (k === 1 ? 'the harmonic series' : 'a multiple of the harmonic series') : (k === 1 ? 'a p-series with $p \\le 1$' : 'a multiple of a p-series with $p \\le 1$')) : v === 1 ? 'larger than $\\frac{1}{n}$ term by term' : v === 5 ? 'at least $\\frac{1}{n}$ term by term' : 'comparable to $\\frac{1}{' + (v === 4 ? '\\sqrt{n}' : 'n') + '}$ by limit comparison';
     return { fam: 'alt', prm: prm, n0: n0, atex: atex, btex: btex, pos: false, alt: true, best: 'alt', verdict: 'cond',
       right: 'The signs alternate; check that $|a_n| = ' + btex + '$ decreases and approaches 0.',
       wrong: { ratio: '$\\lim \\left|\\frac{a_{n+1}}{a_n}\\right| = 1$ here: the ratio test decides nothing.', nth: 'The terms approach 0, so the nth term test decides nothing.', direct: 'The terms change sign, and the comparison tests need positive terms.', integral: 'The terms change sign, and the integral test needs positive terms.' },
@@ -397,25 +405,27 @@
       ], { practice: '3.B', level: 'analyze' }, codes)]; },
       concl: [
         { code: 'conv', html: 'It converges, by the alternating series test', why: 'Right. (Only conditionally: $\\sum ' + btex + '$ diverges, ' + absWhy + '.)' },
-        { code: 'abs', html: 'It converges absolutely', why: 'The alternating series test gives convergence, not absolute convergence. Here $\\sum ' + btex + '$ diverges (' + absWhy + '), so it converges only conditionally.' },
+        { code: 'abs', html: 'It converges absolutely, so the signs do not matter', why: 'The alternating series test gives convergence, not absolute convergence. Here $\\sum ' + btex + '$ diverges (' + absWhy + '), so it converges only conditionally.' },
         { code: 'div', html: 'It diverges, because $\\sum ' + btex + '$ diverges', why: 'A divergent series of absolute values does not make the alternating series diverge: the alternating series test shows it converges.' },
-        { code: 'conv0', html: 'It converges to 0', why: 'The terms approach 0; the sum is not 0. The test gives convergence, not the value.' }
+        { code: 'conv0', html: 'It converges to 0, the limit of its terms', why: 'The terms approach 0; the sum is not 0. The test gives convergence, not the value.' }
       ],
-      post: function(){ return [stepNum('err', H('The partial sum $S_{' + m + '} = \\sum_{n=' + n0 + '}^{' + m + '} a_n$ estimates the sum $S$. By the alternating series error bound, at most how far is $S_{' + m + '}$ from $S$?'),
+      post: function(){ return [stepNum('err', H('The sum of the terms from $n = ' + n0 + '$ to $n = ' + m + '$, $\\sum_{n=' + n0 + '}^{' + m + '} a_n$, estimates the sum $S$. By the alternating series error bound, at most how far is it from $S$?'),
         cellX(errV, [{ value: b0(m), why: H('That is $|a_{' + m + '}|$, the last term used. The bound is the first term left out, $|a_{' + (m + 1) + '}|$.') }, { value: b0(m + 2), why: H('The first term left out is $|a_{' + (m + 1) + '}|$, the very next one.') }]),
-        { d: 3, practice: '1.E', level: 'apply', hint: H('$|S - S_{' + m + '}| \\le |a_{' + (m + 1) + '}|$: put $n = ' + (m + 1) + '$ into $' + btex + '$. Exact or three decimal places.') })]; },
-      sol: ['The series alternates, with $|a_n| = ' + btex + '$.', decW.charAt(0).toUpperCase() + decW.slice(1) + ', and $\\lim_{n \\to \\infty} |a_n| = 0$.', 'By the alternating series test the series converges.', '$|S - S_{' + m + '}| \\le |a_{' + (m + 1) + '}| ' + (fracOf(errV) ? '= ' + tn(errV) : '\\approx ' + dn(errV)) + '$.']
+        { d: 3, practice: '1.E', level: 'apply', hint: H('$\\left|S - \\sum_{n=' + n0 + '}^{' + m + '} a_n\\right| \\le |a_{' + (m + 1) + '}|$: put $n = ' + (m + 1) + '$ into $' + btex + '$. Exact or three decimal places.') })]; },
+      sol: ['The series alternates, with $|a_n| = ' + btex + '$.', decW.charAt(0).toUpperCase() + decW.slice(1) + ', and $\\lim_{n \\to \\infty} |a_n| = 0$.', 'By the alternating series test the series converges.', '$\\left|S - \\sum_{n=' + n0 + '}^{' + m + '} a_n\\right| \\le |a_{' + (m + 1) + '}| ' + (fracOf(errV) ? '= ' + tn(errV) : '\\approx ' + dn(errV)) + '$.']
     };
   };
   /* The ratio test, seven shapes (factorials and powers); L < 1 converges, L > 1 diverges. */
   FAMS.ratio = function(r){
-    var v = r.int(0, 6), atex, L, prm, n0 = 1, c, k, d, a, mis = [], conv, how, fac = false;
+    // weighted so no fixed series is a large share of the draws (review 2026-12-23): n!/n^n is the only one-series shape
+    var v = r.pick([0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 4, 4, 5, 5, 6]), atex, L, prm, n0 = 1, c, k, d, a, mis = [], conv, how, fac = false;
     if(v === 0){ c = r.int(2, 9); k = r.int(1, 5); n0 = r.int(0, 1); fac = true; atex = '\\frac{' + (k === 1 ? '' : k + '\\cdot ') + c + '^n}{n!}'; L = 0; prm = { v: v, c: c, k: k }; how = '\\frac{a_{n+1}}{a_n} = \\frac{' + c + '^{n+1}}{(n+1)!} \\cdot \\frac{n!}{' + c + '^n} = \\frac{' + c + '}{n+1} \\to 0';
       mis.push({ value: c, why: H('Cancel the factorials too: $\\frac{n!}{(n+1)!} = \\frac{1}{n+1}$, which sends the ratio to 0.') }); if(k > 1) mis.push({ value: k, why: H('The constant ' + k + ' is in every term, so it cancels in the ratio.') }); }
     else if(v === 1){ k = r.int(1, 4); c = r.int(2, 9); atex = '\\frac{n' + (k > 1 ? '^' + k : '') + '}{' + c + '^n}'; L = 1 / c; prm = { v: v, k: k, c: c }; how = '\\frac{a_{n+1}}{a_n} = \\left(\\frac{n+1}{n}\\right)' + (k > 1 ? '^{' + k + '}' : '') + ' \\cdot \\frac{1}{' + c + '} \\to \\frac{1}{' + c + '}';
       mis.push({ value: c, why: H('Upside down: $\\frac{' + c + '^n}{' + c + '^{n+1}} = \\frac{1}{' + c + '}$.') }, { value: 1, why: H('$\\left(\\frac{n+1}{n}\\right)' + (k > 1 ? '^{' + k + '}' : '') + ' \\to 1$, but the powers of ' + c + ' leave $\\frac{1}{' + c + '}$.') }); }
-    else if(v === 2){ fac = true; atex = '\\frac{(n!)^2}{(2n)!}'; L = 0.25; prm = { v: v }; how = '\\frac{a_{n+1}}{a_n} = \\frac{(n+1)^2}{(2n+2)(2n+1)} \\to \\frac{1}{4}';
-      mis.push({ value: 0.5, why: H('$(2n+2)! = (2n+2)(2n+1)(2n)!$: two new factors, so the limit is $\\frac{n^2}{4n^2} = \\frac{1}{4}$.') }, { value: 1, why: H('Both $(n+1)^2$ and $(2n+2)(2n+1)$ grow like $n^2$, with leading coefficients 1 and 4.') }); }
+    else if(v === 2){ fac = true; c = r.pick([1, 1, 2, 3, 5, 6, 7]); var cn = c === 1 ? '' : c + '^n\\,'; atex = '\\frac{' + cn + '(n!)^2}{(2n)!}'; L = c / 4; prm = { v: v, c: c }; how = '\\frac{a_{n+1}}{a_n} = \\frac{' + (c === 1 ? '' : c) + '(n+1)^2}{(2n+2)(2n+1)} \\to \\frac{' + c + '}{4}';
+      mis.push({ value: c / 2, why: H('$(2n+2)! = (2n+2)(2n+1)(2n)!$: two new factors, so the limit is $\\frac{' + (c === 1 ? '' : c) + 'n^2}{4n^2} = ' + tn(c / 4) + '$.') }, { value: c, why: H('Both $(n+1)^2$ and $(2n+2)(2n+1)$ grow like $n^2$, with leading coefficients 1 and 4.') });
+      if(c > 1) mis.push({ value: 0.25, why: H('Keep the ' + c + ' from $\\frac{' + c + '^{n+1}}{' + c + '^n}$.') }); }
     else if(v === 3){ fac = true; atex = '\\frac{n!}{n^n}'; L = 1 / Math.E; prm = { v: v }; how = '\\frac{a_{n+1}}{a_n} = \\left(\\frac{n}{n+1}\\right)^n \\to \\frac{1}{e}';
       mis.push({ value: 1, why: H('$\\left(\\frac{n}{n+1}\\right)^n = \\frac{1}{(1 + 1/n)^n}$, and $(1 + \\frac{1}{n})^n \\to e$, so the limit is $\\frac{1}{e}$, not 1.') }, { value: Math.E, why: H('Upside down: the limit is $\\frac{1}{e}$.') }); }
     else if(v === 4){ c = r.int(2, 9); do { d = r.int(2, 9); } while(d === c || gcd(c, d) > 1); atex = '\\frac{' + c + '^n}{n^2 \\cdot ' + d + '^n}'; L = c / d; prm = { v: v, c: c, d: d }; how = '\\frac{a_{n+1}}{a_n} = \\frac{n^2}{(n+1)^2} \\cdot \\frac{' + c + '}{' + d + '} \\to \\frac{' + c + '}{' + d + '}';
@@ -430,20 +440,20 @@
     if(fac) wrong.integral = 'The factorial $n!$ is defined only at whole numbers: there is no continuous $f(x)$ to integrate.';
     else if(v === 4 && !conv) wrong.integral = 'For large $x$, $f(x) = \\frac{(' + c + '/' + d + ')^x}{x^2}$ increases, and the integral test needs a decreasing function.';
     if(v === 0 || v === 2) wrong.limit = 'No simple series has terms of the same size as these, so there is nothing natural to compare with.';
-    var Lt = v === 3 ? '\\frac{1}{e}' : v === 6 ? '\\frac{' + a + '}{e}' : tn(L);
+    var Lt = v === 2 ? tn(L) : v === 3 ? '\\frac{1}{e}' : v === 6 ? '\\frac{' + a + '}{e}' : tn(L);
     return { fam: 'ratio', prm: prm, n0: n0, atex: atex, pos: true, alt: false, best: 'ratio', verdict: conv ? 'abs' : 'div',
       right: 'Factorials and powers like $' + (fac ? 'n!' : c + '^n') + '$ simplify in $\\frac{a_{n+1}}{a_n}$: that is when the ratio test works.',
       wrong: wrong,
       mid: function(r, codes){ return [stepNum('L', H('Find $L = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$.'), cellX(L, mis), { d: 3, practice: '1.E', level: 'apply', hint: H('Write $\\frac{a_{n+1}}{a_n}$, cancel, then take the limit. Exact or three decimal places.') })]; },
       concl: conv ? [
-        { code: 'conv', html: 'It converges (absolutely), because $L = ' + Lt + ' < 1$', why: 'Right. The terms shrink at least as fast as a geometric series with ratio below 1.' },
-        { code: 'convL', html: 'It converges to $' + Lt + '$', why: '$L$ is the limit of the ratio of terms, not the sum.' },
+        { code: 'conv', html: 'It converges, because $L = ' + Lt + ' < 1$', why: 'Right. The terms shrink at least as fast as a geometric series with ratio below 1.' },
+        { code: 'convL', html: 'It converges to $' + Lt + '$, the value of $L$', why: '$L$ is the limit of the ratio of terms, not the sum.' },
         { code: 'div', html: 'It diverges, because $L ' + (L === 0 ? '= 0' : '< 1') + '$', why: 'The other way round: $L < 1$ means convergence, $L > 1$ divergence, $L = 1$ no conclusion.' },
-        { code: 'inc', html: 'No conclusion: the ratio test needs $L = 0$', why: 'Any $L < 1$ gives convergence.' }
+        { code: 'inc', html: 'No conclusion: the ratio test needs $L = 0$ to decide', why: 'Any $L < 1$ gives convergence.' }
       ] : [
         { code: 'div', html: 'It diverges, because $L = ' + Lt + ' > 1$', why: 'Right. The terms eventually grow, so they cannot approach 0.' },
-        { code: 'conv', html: 'It converges, because $L$ is finite', why: 'A finite $L$ is not enough: $L > 1$ means divergence.' },
-        { code: 'inc', html: 'No conclusion: $L \\ne 1$', why: 'It is $L = 1$ that decides nothing; $L > 1$ means divergence.' }
+        { code: 'conv', html: 'It converges, because $L$ is a finite number', why: 'A finite $L$ is not enough: $L > 1$ means divergence.' },
+        { code: 'inc', html: 'No conclusion: the ratio test needs $L < 1$', why: 'It is $L = 1$ that decides nothing; $L > 1$ means divergence.' }
       ],
       sol: ['$' + how + '$.', '$L = ' + Lt + (conv ? ' < 1$, so by the ratio test the series converges (absolutely).' : ' > 1$, so by the ratio test the series diverges.')]
     };
@@ -468,26 +478,49 @@
       chk: { fam: S.fam, prm: S.prm, n0: S.n0, best: S.best, verdict: S.verdict, wrong: dist }, codes: codes };
   }
 
-  /* ---------- partial: S_n is given */
+  /* ---------- partial: S_n is given. Two forms with a finite limit (an/(bn + c), k - m/(n + j)) and two that grow
+     without bound although a_n -> 0 (k ln(n + j), k sqrt(n)), so "So the series" is not always "converges"
+     (review 2026-12-23). */
+  function partialS(P){
+    return P.v === 0 ? function(n){ return P.a * n / (P.b * n + P.c); } : P.v === 1 ? function(n){ return P.k - P.m / (n + P.j); }
+      : P.v === 2 ? function(n){ return P.k * Math.log(n + P.j); } : function(n){ return P.k * Math.sqrt(n + (P.j || 0)); };
+  }
+  function nj(j){ return j > 0 ? 'n + ' + j : j < 0 ? 'n - ' + (-j) : 'n'; }
   function genPartial(r, ctx){
-    var v = r.int(0, 1), codes = {}, S, Stex, sum, prm;
-    if(v === 0){ var a = r.int(1, 12), b = r.int(1, 6), c = r.int(1, 9); S = function(n){ return a * n / (b * n + c); }; Stex = '\\frac{' + (a === 1 ? '' : a) + 'n}{' + (b === 1 ? '' : b) + 'n + ' + c + '}'; sum = a / b; prm = { v: v, a: a, b: b, c: c }; }
-    else { var k = r.int(1, 9), m = r.int(1, 9), j = r.int(0, 4); S = function(n){ return k - m / (n + j); }; Stex = k + ' - \\frac{' + m + '}{n' + (j ? ' + ' + j : '') + '}'; sum = k; prm = { v: v, k: k, m: m, j: j }; }
+    var v = r.pick([0, 0, 1, 1, 2, 3]), codes = {}, S, Stex, sum = null, prm, conv = v < 2;
+    if(v === 0){ var a = r.int(1, 12), b = r.int(1, 6), c = r.int(1, 9); Stex = '\\frac{' + (a === 1 ? '' : a) + 'n}{' + (b === 1 ? '' : b) + 'n + ' + c + '}'; sum = a / b; prm = { v: v, a: a, b: b, c: c }; }
+    else if(v === 1){ var k = r.int(1, 9), m = r.int(1, 9), j = r.int(0, 4); Stex = k + ' - \\frac{' + m + '}{n' + (j ? ' + ' + j : '') + '}'; sum = k; prm = { v: v, k: k, m: m, j: j }; }
+    else if(v === 2){ var k2 = r.int(1, 9), j2 = r.int(1, 6); Stex = (k2 === 1 ? '' : k2) + '\\ln(n + ' + j2 + ')'; prm = { v: v, k: k2, j: j2 }; }
+    else { var k3 = r.int(1, 9), j3 = r.int(0, 4); Stex = (k3 === 1 ? '' : k3) + '\\sqrt{n' + (j3 ? ' + ' + j3 : '') + '}'; prm = { v: v, k: k3, j: j3 }; }
+    S = partialS(prm);
     var a1 = S(1), a3 = S(3) - S(2);
+    // the exact a_3 where it is short: k ln(5/4), k(sqrt 3 - sqrt 2)
+    // S_n as an exact fraction [top, bottom] for the two finite forms, so a_3 = S_3 - S_2 prints exactly (7/475, not 0.015)
+    var SQ = v === 0 ? function(n){ return [prm.a * n, prm.b * n + prm.c]; } : function(n){ return [prm.k * (n + prm.j) - prm.m, n + prm.j]; };
+    function qT(q){ var g = gcd(q[0], q[1]), t = q[0] / g, b = q[1] / g; if(b < 0){ t = -t; b = -b; } return b === 1 ? String(t) : (t < 0 ? '-' : '') + '\\frac{' + Math.abs(t) + '}{' + b + '}'; }
+    function qP(q){ return q[0] * q[1] < 0 ? '\\left(' + qT(q) + '\\right)' : qT(q); }
+    var q3 = v < 2 ? SQ(3) : null, q2 = v < 2 ? SQ(2) : null, qa3 = v < 2 ? [q3[0] * q2[1] - q2[0] * q3[1], q3[1] * q2[1]] : null;
+    var a3T = v === 2 ? (prm.k === 1 ? '' : prm.k) + '\\ln\\frac{' + (3 + prm.j) + '}{' + (2 + prm.j) + '} \\approx ' + dn(a3) : v === 3 ? (prm.k === 1 ? '' : prm.k) + '(\\sqrt{' + (3 + prm.j) + '} - \\sqrt{' + (2 + prm.j) + '}) \\approx ' + dn(a3) : qT(q3) + ' - ' + qP(q2) + ' = ' + qT(qa3);
+    var a1T = v === 2 ? (prm.k === 1 ? '' : prm.k) + '\\ln ' + (1 + prm.j) + ' \\approx ' + dn(a1) : v === 3 && !Number.isInteger(Math.sqrt(1 + prm.j)) ? (prm.k === 1 ? '' : prm.k) + '\\sqrt{' + (1 + prm.j) + '} \\approx ' + dn(a1) : tn(a1);
     var steps = [
-      stepNum('a1', H('Find $a_1$, the first term.'), cellX(a1, [{ value: S(0) || NaN, why: H('$S_0$ is not a partial sum here: the first term is $a_1 = S_1$.') }]), { d: 3, hint: H('The sum of the first one term is the first term: $a_1 = S_1$.') }),
-      stepNum('a3', H('Find $a_3$, the third term.'), cellX(a3, [{ value: S(3), why: H('$S_3$ is the sum of the first three terms. The third term alone is $a_3 = S_3 - S_2$.') }, { value: S(3) - S(1), why: H('$S_3 - S_1 = a_2 + a_3$. Subtract $S_2$ instead.') }]), { d: 3, hint: H('$a_3 = S_3 - S_2$.') }),
-      stepNum('sum', H('Find $\\sum_{n=1}^{\\infty} a_n$.'), cellX(sum, [{ value: 0, why: H('The terms approach 0, but the sum is the limit of the partial sums: $\\lim_{n \\to \\infty} S_n$.') }, { value: a1, why: H('That is $S_1$. The sum is $\\lim_{n \\to \\infty} S_n$.') }]), { d: 3, practice: '1.E', hint: H('The sum is the limit of the partial sums.') }),
-      choice(r, 'concl', H('So the series:'), [
-        { code: 'conv', html: 'Converges, because $\\lim S_n = ' + tn(sum) + '$ is finite', why: 'Right: a series converges exactly when its partial sums approach a finite limit.' },
-        { code: 'div', html: 'Diverges, because $S_n$ keeps increasing', why: 'Increasing partial sums can still approach a limit, as these do.' },
-        { code: 'conv0', html: 'Converges, because $\\lim a_n = 0$', why: '$\\lim a_n = 0$ is needed but never enough (the harmonic series). The reason is that $\\lim S_n$ is finite.' }
-      ], { practice: '4.E', level: 'analyze' }, codes)
+      stepNum('a1', H('Find $a_1$, the first term.'), cellX(a1, [{ value: S(0) || NaN, why: H('$S_0$ is not a partial sum here: the first term is $a_1 = S_1$.') }]), { d: 3, hint: H('The sum of the first one term is the first term: $a_1 = S_1$.' + (v >= 2 ? ' Three decimal places.' : '')) }),
+      stepNum('a3', H('Find $a_3$, the third term.'), cellX(a3, [{ value: S(3), why: H('$S_3$ is the sum of the first three terms. The third term alone is $a_3 = S_3 - S_2$.') }, { value: S(3) - S(1), why: H('$S_3 - S_1 = a_2 + a_3$. Subtract $S_2$ instead.') }]), { d: 3, hint: H('$a_3 = S_3 - S_2$.' + (v >= 2 ? ' Three decimal places.' : '')) })
     ];
+    if(conv) steps.push(stepNum('sum', H('Find $\\sum_{n=1}^{\\infty} a_n$.'), cellX(sum, [{ value: 0, why: H('The terms approach 0, but the sum is the limit of the partial sums: $\\lim_{n \\to \\infty} S_n$.') }, { value: a1, why: H('That is $S_1$. The sum is $\\lim_{n \\to \\infty} S_n$.') }]), { d: 3, practice: '1.E', hint: H('The sum is the limit of the partial sums.') }));
+    else steps.push(stepNum('lim', H('Find $\\lim_{n \\to \\infty} a_n$, the limit of the terms.'), cellX(0, []), { d: 3, practice: '1.E', hint: H('$a_n = S_n - S_{n-1}$; ' + (v === 2 ? '$\\ln\\frac{n + ' + prm.j + '}{' + nj(prm.j - 1) + '}$' : '$\\sqrt{' + nj(prm.j) + '} - \\sqrt{' + nj(prm.j - 1) + '}$') + ' shrinks as $n$ grows.') }));
+    steps.push(choice(r, 'concl', H('So the series:'), conv ? [
+      { code: 'conv', html: 'Converges, because $\\lim S_n = ' + tn(sum) + '$ is finite', why: 'Right: a series converges exactly when its partial sums approach a finite limit.' },
+      { code: 'div', html: 'Diverges, because $S_n$ keeps increasing', why: 'Increasing partial sums can still approach a limit, as these do.' },
+      { code: 'conv0', html: 'Converges, because $\\lim a_n = 0$', why: '$\\lim a_n = 0$ is needed but never enough (the harmonic series). The reason is that $\\lim S_n$ is finite.' }
+    ] : [
+      { code: 'divS', html: 'Diverges, because $S_n$ grows without bound', why: 'Right: $' + Stex + '$ has no finite limit, so the series diverges, even though its terms approach 0.' },
+      { code: 'conv0', html: 'Converges, because $\\lim a_n = 0$', why: 'Terms that approach 0 are needed but never enough: here $S_n = ' + Stex + '$ grows without bound.' },
+      { code: 'convS', html: 'Converges: each new term is smaller', why: 'Shrinking terms are not enough (the harmonic series). The partial sums $' + Stex + '$ grow without bound.' }
+    ], { practice: '4.E', level: 'analyze' }, codes));
     return { ctx: ctx.id, topic: ctx.topic, type: 'partial',
       text: H('<p>The $n$th partial sum of the series $\\sum_{n=1}^{\\infty} a_n$ is $S_n = ' + Stex + '$, the sum of the first $n$ terms.</p>'),
       steps: steps,
-      solution: [H('$a_1 = S_1 = ' + tn(a1) + '$.'), H('$a_3 = S_3 - S_2 = ' + tn(S(3)) + ' - ' + pn(S(2)) + ' = ' + tn(a3) + '$.'), H('$\\sum a_n = \\lim_{n \\to \\infty} S_n = ' + tn(sum) + '$: the series converges to $' + tn(sum) + '$.')],
+      solution: [H('$a_1 = S_1 = ' + a1T + '$.'), H('$a_3 = S_3 - S_2 = ' + a3T + '$.'), H(conv ? '$\\sum a_n = \\lim_{n \\to \\infty} S_n = ' + tn(sum) + '$: the series converges to $' + tn(sum) + '$.' : 'The terms approach 0, but $\\lim_{n \\to \\infty} S_n = \\infty$: the series diverges.')],
       fig: { kind: 'partial', prm: prm, sum: sum }, chk: { fam: 'partial', prm: prm }, codes: codes };
   }
 
@@ -504,13 +537,13 @@
       stepNum('first', H('What is the first term (at $n = ' + n0 + '$)?'), cellX(first, n0 ? [{ value: A, why: H('The series starts at $n = ' + n0 + '$: put $n = ' + n0 + '$ into the term. ' + A + ' would be the term at $n = 0$.') }] : [{ value: A * rr, why: H('The series starts at $n = 0$, where $' + rt + '^0 = 1$: the first term is ' + A + '.') }]), { d: 3, hint: H('Put $n = ' + n0 + '$ into $' + atex + '$.') }),
       stepNum('s3', H('Find the partial sum $S_3$: the sum of the first three terms.'), cellX(S3, [{ value: S3 + first * rr * rr * rr, why: H('That adds four terms. $S_3$ is the first three: $n = ' + n0 + ', ' + (n0 + 1) + ', ' + (n0 + 2) + '$.') }, { value: first * (1 + rr), why: H('That is two terms. Add the third.') }]), { d: 3, practice: '1.E', hint: H('Add the first three terms.') }),
       choice(r, 'conv', H('Does the series converge?'), conv ? [
-        { code: 'yes', html: 'Yes: it is geometric with $|r| = ' + tn(Math.abs(rr)) + ' < 1$', why: 'Right: a geometric series converges exactly when $|r| < 1$.' },
-        { code: 'no', html: sg < 0 ? 'No: the ratio is negative, so the terms keep changing sign' : 'No: the terms are all positive, so the sums keep growing', why: sg < 0 ? 'A negative ratio is fine: only $|r|$ matters.' : 'Positive terms can add to a finite sum when they shrink fast enough; here $|r| < 1$.' },
-        { code: 'inc', html: 'It cannot be decided without a test', why: 'For a geometric series $|r|$ decides it: converges when $|r| < 1$.' }
+        { code: 'yes', html: 'Yes: it is geometric, and its ratio has $|r| = ' + tn(Math.abs(rr)) + ' < 1$', why: 'Right: a geometric series converges exactly when $|r| < 1$.' },
+        { code: 'no', html: sg < 0 ? 'No: the ratio is negative, so the signs keep flipping' : 'No: the terms are positive, so the sums keep growing', why: sg < 0 ? 'A negative ratio is fine: only $|r|$ matters.' : 'Positive terms can add to a finite sum when they shrink fast enough; here $|r| < 1$.' },
+        { code: 'inc', html: 'It cannot be decided without a convergence test', why: 'For a geometric series $|r|$ decides it: converges when $|r| < 1$.' }
       ] : [
-        { code: 'no', html: 'No: it is geometric with $|r| = ' + tn(Math.abs(rr)) + ' \\ge 1$', why: 'Right: with $|r| \\ge 1$ the terms do not approach 0.' },
-        { code: 'yes', html: 'Yes: it converges to $\\frac{\\text{first term}}{1 - r}$, as any geometric series does', why: 'The formula holds only when $|r| < 1$. Here $|r| \\ge 1$: the terms do not even approach 0.' },
-        { code: 'inc', html: 'It cannot be decided without a test', why: 'For a geometric series $|r|$ decides it: diverges when $|r| \\ge 1$.' }
+        { code: 'no', html: 'No: it is geometric, and its ratio has $|r| = ' + tn(Math.abs(rr)) + ' \\ge 1$', why: 'Right: with $|r| \\ge 1$ the terms do not approach 0.' },
+        { code: 'yes', html: 'Yes: to $\\frac{\\text{first term}}{1 - r}$, as every geometric series does', why: 'The formula holds only when $|r| < 1$. Here $|r| \\ge 1$: the terms do not even approach 0.' },
+        { code: 'inc', html: 'It cannot be decided without a convergence test', why: 'For a geometric series $|r|$ decides it: diverges when $|r| \\ge 1$.' }
       ], { practice: '4.E', level: 'analyze' }, codes)
     ];
     if(conv) steps.push(stepNum('sum', H('Find the sum of the series.'), cellX(sum, [{ value: A / (1 - rr), why: H('$\\frac{' + A + '}{1 - r}$ uses the term at $n = 0$, but the series starts at $n = ' + n0 + '$. Use its first term: $\\frac{' + tn(first) + '}{1 - r}$.') }, { value: first / (1 + rr), why: H('The formula is $\\frac{\\text{first term}}{1 - r}$, with $r = ' + tn(rr) + '$.') }, { value: first * rr / (1 - rr), why: H('The numerator is the first term itself, $' + tn(first) + '$.') }]), { d: 3, practice: '1.E', hint: H('$S = \\frac{\\text{first term}}{1 - r}$.') }));
@@ -557,22 +590,24 @@
     pickN(r, ABSD[dk], 3).forEach(function(k){ absList.push({ code: k, html: POOL[k].html, why: (NOTIT[k] || 'Not this one. ') + '$\\sum ' + B.btex + '$ is ' + B.absWhy + '.' }); });
     absList = absList.slice(0, 4);
     var s2 = B.absConv ? [
-      { code: 'conv-abs', html: 'Converges, because $\\sum |a_n|$ converges', why: 'Right: absolute convergence implies convergence.' },
-      { code: 'conv-ast', html: 'Its convergence cannot be known without the alternating series test', why: 'No test is needed: a series whose absolute values converge converges.' },
+      { code: 'conv-abs', html: 'Converges: $\\sum |a_n|$ converges, so $\\sum a_n$ does too', why: 'Right: absolute convergence implies convergence.' },
+      { code: 'conv-ast', html: 'Cannot be known without the alternating series test', why: 'No test is needed: a series whose absolute values converge converges.' },
       { code: 'div-nth', html: 'Diverges: the terms do not approach 0', why: 'The terms approach 0.' }
     ] : B.ast ? [
       { code: 'conv-ast', html: 'Converges, by the alternating series test', why: 'Right: $' + B.btex + '$ decreases and approaches 0.' },
-      { code: 'div-abs', html: 'Diverges, because $\\sum |a_n|$ diverges', why: 'A divergent series of absolute values says nothing about the alternating series; the alternating series test shows it converges.' },
+      { code: 'div-abs', html: 'Diverges, because the series $\\sum |a_n|$ diverges', why: 'A divergent series of absolute values says nothing about the alternating series; the alternating series test shows it converges.' },
       { code: 'div-nth', html: 'Diverges: the terms do not approach 0', why: 'They do approach 0.' }
     ] : [
       { code: 'div-nth', html: 'Diverges: the terms do not approach 0', why: 'Right: $|a_n| \\to 1$, so $a_n$ does not approach 0.' },
       { code: 'conv-ast', html: 'Converges, by the alternating series test', why: 'The test needs $|a_n| \\to 0$, and here $|a_n| \\to 1$.' },
       { code: 'div-abs', html: 'Diverges, because $\\sum |a_n|$ diverges', why: 'The conclusion is right but the reason is not: a divergent series of absolute values proves nothing. The nth term test does.' }
     ];
+    // the three verdicts with what each means, near one length (review 2026-12-23: "Diverges" alone was always the shortest)
+    var CLS = { abs: 'Absolutely convergent: $\\sum |a_n|$ converges', cond: 'Converges conditionally: but not $\\sum |a_n|$', div: 'Diverges: $\\sum a_n$ itself does not converge' };
     var s3 = [
-      { code: verdict, html: verdict === 'abs' ? 'Converges absolutely' : verdict === 'cond' ? 'Converges conditionally' : 'Diverges', why: 'Right.' },
-      { code: verdict === 'abs' ? 'cond' : 'abs', html: verdict === 'abs' ? 'Converges conditionally' : 'Converges absolutely', why: verdict === 'abs' ? 'Conditional means $\\sum a_n$ converges but $\\sum |a_n|$ diverges; here $\\sum |a_n|$ converges.' : 'Absolute means $\\sum |a_n|$ converges; here it diverges.' },
-      { code: verdict === 'div' ? 'cond' : 'div', html: verdict === 'div' ? 'Converges conditionally' : 'Diverges', why: verdict === 'div' ? 'Conditional convergence still needs $\\sum a_n$ to converge; it diverges here.' : 'It converges: see the step before.' }
+      { code: verdict, html: CLS[verdict], why: 'Right.' },
+      { code: verdict === 'abs' ? 'cond' : 'abs', html: CLS[verdict === 'abs' ? 'cond' : 'abs'], why: verdict === 'abs' ? 'Conditional means $\\sum a_n$ converges but $\\sum |a_n|$ diverges; here $\\sum |a_n|$ converges.' : 'Absolute means $\\sum |a_n|$ converges; here it diverges.' },
+      { code: verdict === 'div' ? 'cond' : 'div', html: CLS[verdict === 'div' ? 'cond' : 'div'], why: verdict === 'div' ? 'Conditional convergence still needs $\\sum a_n$ to converge; it diverges here.' : 'It converges: see the step before.' }
     ];
     var steps = [
       choice(r, 'absS', H('What does $\\sum |a_n| = \\sum ' + B.btex + '$ do?'), absList, { practice: '3.D', level: 'analyze' }, codes),
@@ -587,13 +622,14 @@
   }
 
   /* ---------- interval of convergence */
+  // all six the same visible length (44 characters), so no endpoint verdict is given away by its length (review 2026-12-23)
   var EP = {
     'conv-ast': 'It converges, by the alternating series test',
-    'conv-p': 'It converges: a p-series with $p > 1$ (absolutely)',
-    'div-harm': 'It diverges: the harmonic series',
-    'div-nth': 'It diverges: the terms do not approach 0',
-    'ratio': 'The ratio test decides it: the limit there is 1',
-    'div-p': 'It diverges: a p-series with $p \\le 1$'
+    'conv-p': 'It converges absolutely: a p-series with $p > 1$',
+    'div-harm': 'It diverges: it is the harmonic series ($p = 1$)',
+    'div-nth': 'It diverges: there, the terms do not go to 0',
+    'ratio': 'The ratio test decides it, with a limit of 1',
+    'div-p': 'It diverges: there it is a p-series with $p \\le 1$'
   };
   function endCode(alt, p){ // the series sum (+-1)^n / n^p at an endpoint
     if(p > 1) return 'conv-p';
@@ -614,7 +650,7 @@
       p = r.pick([-1, 0, 1, 1, 2, 0.5]); k = r.int(1, 5); inv = k > 1 && r() < 0.25; alt = r() < 0.35;
       Rr = inv ? 1 / k : k; Rtex = tn(Rr);
       var pt = p === -1 ? 'n' : p === 0 ? '' : p === 1 ? 'n' : p === 0.5 ? '\\sqrt{n}' : 'n^' + p;
-      var top = (alt ? '(-1)^n' : '') + (p === -1 ? 'n\\,' : '') + (inv ? k + '^n' : '') + X + '^n';
+      var top = (alt ? '(-1)^n' + (p === -1 ? '\\,' : '') : '') + (p === -1 ? 'n\\,' : '') + (inv ? k + '^n' : '') + X + '^n';
       var bot = (p > 0 ? pt : '') + (!inv && k > 1 ? (p > 0 ? '\\,' : '') + k + '^n' : '');
       atex = bot ? '\\frac{' + top + '}{' + bot + '}' : top; n0 = p > 0 ? 1 : 0; if(p === -1) n0 = 1;
       prm = { fam: fam, a: a, p: p, k: k, inv: inv, alt: alt };
@@ -719,8 +755,8 @@
       case 'integral': return [function(n){ return P.k / (n * Math.pow(Math.log(n), P.q)); }, function(n){ return P.k * n / (n * n + P.c); }, function(n){ return P.k / (n * n + P.c * P.c); }, function(n){ return P.k * Math.log(n) / (n * n); }, function(n){ return P.k * Math.log(n) / n; }][P.v || 0];
       case 'direct': return P.v === 2 ? function(n){ var t = Math[P.trig](n); return t * t / Math.pow(P.p, n); } : function(n){ return (P.k + Math[P.trig](n)) / Math.pow(n, P.p); };
       case 'limit': return [function(n){ return (P.a * n + P.b) / (P.c * n * n * n + P.d); }, function(n){ return (P.a * n * n + P.b) / (P.c * n * n * n + P.d); }, function(n){ return 1 / Math.sqrt(P.c * n * n + P.d); }, function(n){ return P.a * n / Math.sqrt(P.c * Math.pow(n, 5) + P.d); }][P.v];
-      case 'alt': return [function(n){ return (n % 2 ? 1 : -1) * P.k / Math.pow(n, P.p); }, function(n){ return (n % 2 ? -1 : 1) * P.k / Math.log(n); }, function(n){ return (n % 2 ? 1 : -1) * n / (n * n + P.k); }, function(n){ return (n % 2 ? -1 : 1) / (P.a * n + P.b); }, function(n){ return (n % 2 ? 1 : -1) / (Math.sqrt(n) + P.c); }, function(n){ return (n % 2 ? -1 : 1) * Math.log(n) / n; }][P.v];
-      case 'ratio': return [function(n){ return (P.k || 1) * Math.pow(P.c, n) / fact(n); }, function(n){ return Math.pow(n, P.k) / Math.pow(P.c, n); }, function(n){ return fact(n) * fact(n) / fact(2 * n); }, function(n){ return fact(n) / Math.pow(n, n); }, function(n){ return Math.pow(P.c / P.d, n) / (n * n); }, function(n){ return fact(2 * n) / (fact(n) * fact(n) * Math.pow(P.c, n)); }, function(n){ return Math.pow(P.a, n) * fact(n) / Math.pow(n, n); }][P.v];
+      case 'alt': return [function(n){ return (n % 2 ? 1 : -1) * P.k / Math.pow(n, P.p); }, function(n){ return (n % 2 ? -1 : 1) * P.k / Math.log(n); }, function(n){ return (n % 2 ? 1 : -1) * n / (n * n + P.k); }, function(n){ return (n % 2 ? -1 : 1) / (P.a * n + P.b); }, function(n){ return (n % 2 ? 1 : -1) / (Math.sqrt(n) + P.c); }, function(n){ return (n % 2 ? -1 : 1) * (P.k || 1) * Math.log(n) / n; }][P.v];
+      case 'ratio': return [function(n){ return (P.k || 1) * Math.pow(P.c, n) / fact(n); }, function(n){ return Math.pow(n, P.k) / Math.pow(P.c, n); }, function(n){ return Math.pow(P.c || 1, n) * fact(n) * fact(n) / fact(2 * n); }, function(n){ return fact(n) / Math.pow(n, n); }, function(n){ return Math.pow(P.c / P.d, n) / (n * n); }, function(n){ return fact(2 * n) / (fact(n) * fact(n) * Math.pow(P.c, n)); }, function(n){ return Math.pow(P.a, n) * fact(n) / Math.pow(n, n); }][P.v];
     }
     return null;
   }
@@ -734,6 +770,6 @@
 
   M.register('seriesLab', {
     TESTS: TESTS, GALLERY: GALLERY, POWER: POWER, galleryById: galleryById, powerById: powerById, partial: partial, powerAt: powerAt, geoSum: geoSum,
-    generate: generate, KINDS: Object.keys(GEN), FAMS: Object.keys(FAMS), FAM_TOPIC: FAM_TOPIC, termOf: termOf, fact: fact, tn: tn, dn: dn, dec: dec
+    generate: generate, partialS: partialS, KINDS: Object.keys(GEN), FAMS: Object.keys(FAMS), FAM_TOPIC: FAM_TOPIC, termOf: termOf, fact: fact, tn: tn, dn: dn, dec: dec
   });
 })(typeof window !== 'undefined' ? window : globalThis);

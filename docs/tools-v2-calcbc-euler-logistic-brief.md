@@ -99,3 +99,13 @@ reparses the equation), so it checks the new problems unchanged.
 
 - The river is a slope field on a blue board, not a drawn river with banks.
 - At 16 steps the legs are short; the table shows only the first three rows and the last.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc2-review-2026-12-23.md`. Should fixes, all done:
+- 16 steps print Δx = 0.09375 (and x to five places) in the cause line, the run label and the table, so every Δy in the
+  table reproduces from the printed dy/dx and Δx; the sweep now checks the printed Δx is the one worked with.
+- Euler solution with x = 0 in dy/dx = −xy + c prints "−(0) · (−2) + 2", not "−0 · (−2) + 2".
+- Logistic: "each fish drawn = 25"; "fastest at P = 500" sits under the arch of dP/dt or just under the zero line when the
+  curve would run through it (at 390 it did), else above as before.
+- Fair choices pooled per context, 40%: both contexts pass. Sweep 102 states, 0 problems in each theme.

@@ -68,13 +68,13 @@ New remembered pick: `apcalcbc_series-lab_pick` ({g, p, t}).
 
 | Context | Distinct problems before → now | Distinct final answers now | Floors |
 |---|---|---|---|
-| partial | 311 → 885 | 46 | 800 / 40 |
+| partial | 311 → 885 → 825 (review fixes: now two of six draws diverge) | 46 | 800 / 40 |
 | geometric | 747 | 383 | 700 / 350 |
 | nth term | 538 → 659 | 57 | 600 / 50 |
 | integral | 4 → 242 | 109 | 220 / 95 |
 | comparison | 613 | 20 (direct comparison has no typed step) | 550 / 18 |
-| alternating | 26 → 436 | 253 | 400 / 230 |
-| ratio | 37 → 159 | 50 | 150 / 45 |
+| alternating | 26 → 520 problems (96 distinct series; the old "436" counted each S_m as its own problem, from 84 series) | 253 | 400 / 230 |
+| ratio | 37 → 166 (review fixes: weighted shapes, cⁿ(n!)²/(2n)!) | 50 | 150 / 45 |
 | mixed | 551 → 875 | 267 | 780 / 240 |
 | absolute | 66 → 263 | 1 (three choice steps: the class is the answer) | 240 / 1 |
 | interval | 650 | 441 | 600 / 400 |
@@ -109,3 +109,36 @@ See `docs/tools-v2-calcbc-euler-logistic-brief.md` "Checks" (one run for the thr
 
 - Tab 2 is a chart, not an everyday scene: the terms as bars with each test's evidence drawn on them.
 - With few terms the right of the board is empty until the columns arrive (that is where they go).
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc2-review-2026-12-23.md` (BLOCK, three must fixes, all in Taylor lab). Series lab had
+only should fixes; all done:
+
+- **Fair choices per context.** The test now pools the place and length counts per context (`ctx.id`), by visible length
+  (entities decoded), and fails if the key is the only longest or the only shortest option more than 40% of the time.
+  Every context passes. To get there: the six test names carry what each test looks at and are all 37 visible characters
+  ("The ratio test: the limit of |aₙ₊₁/aₙ|", "The alternating series test: + then −", ...), so the keyed test is never
+  longest or shortest; the six endpoint verdicts are all 44 characters; the classification options carry their meaning
+  ("Absolutely convergent: Σ|aₙ| converges", "Converges conditionally: but not Σ|aₙ|", "Diverges: Σaₙ itself does not
+  converge"); the limit comparison, alternating, ratio, geometric and absolute conclusions were reworded to even lengths.
+- **Keys that move.** Partial sums: two of six draws are now Sₙ = k ln(n + j) or k√(n + j), which grow without bound
+  although aₙ → 0; the sum step becomes "find lim aₙ" (0) and "So the series" keys "diverges, because Sₙ grows without
+  bound". The exact a₃ prints as a fraction (7/475, not "= 0.015"). Keys still fixed by the context itself (the nth term
+  context always keys the nth term test; every alternating-context series converges conditionally) are left as they are.
+- **Depth evened.** Ratio: shapes weighted (n!/nⁿ, the only one-series shape, 1 in 15), and (n!)²/(2n)! became
+  cⁿ(n!)²/(2n)! with c = 1, 2, 3, 5, 6, 7 (L = c/4): top series 15.1% → 6.8%, top four 43% → 17.3%. Alternating: n/(n² + k)
+  for k = 1 to 9 (from n = ⌈√k⌉ when k > 2, so it decreases from the first n), k ln n/n with k = 1 to 4, k/ln n with
+  k = 1 to 6: 84 → 96 distinct series, top 16.7% → 5.2%.
+- **Wording and TeX.** The integral distractor writes its antiderivative in x ("[10√(ln x)]₃ᵇ"); f′(x) for kx/(x² + c)
+  drops the parentheses when k = 1; the interval TeX `(-1)^n\,n\,(x + 1)^n`; the alternating error step names the sum by
+  its range (Σ from n = 2 to 5) instead of "S₅", so S_N is always "the first N terms" (as the geometric and Taylor items use
+  it); "the harmonic series" (not "a multiple of") when k = 1. Power tab cause line: "ratio limit = 0 for every x" (eˣ)
+  and "ratio limit = ∞ for x ≠ 0" (n!xⁿ) instead of "0 = 0.00" and "∞ = ∞".
+- **series-direct-self** (tv2-bc2): 1/2ⁿ, 1/n² and 1/n compared with themselves are now "does not apply" for direct and
+  limit comparison, with the reason (the comparison only repeats the benchmark fact; use that fact). The chain reads
+  "bₙ = aₙ is the benchmark itself → does not apply". Limit comparison was changed too, for the same circularity.
+  1/√n against 1/n stays ✓.
+- Checks: `node --test scripts/test/apcalc*.test.mjs` 264 pass; `check-apcalcbc-content --tools` 0 failing;
+  `build-apcalc --check` and `build-apmacro --check` byte-identical; `check-site`, `check-weight` OK; `check-legibility` on
+  the three pages 0 problems; sweep 390 and 1440, light and dark: 428 states, 0 problems each.

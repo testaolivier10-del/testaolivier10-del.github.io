@@ -33,7 +33,7 @@
   T.mount('taylor-lab', function(app, data){
     var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
     var md = T.modes(app, { slug: 'taylor-lab', labels: ['Explore', 'Test yourself'],
-      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest) window.ApCalcBCTaylorLab = ex._t; },
+      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest){ window.ApCalcBCTaylorLab = ex._t; window.ApCalcBCTaylorFigure = figure; } },
       quiz: function(host){ quiz(host, data); },
       onShow: function(m){ if(ex) ex.shown(m); },
       studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
@@ -535,7 +535,7 @@
     if(g.kind === 'lag' && !g.f) return null; // a general f: nothing to draw
     if(g.kind === 'alt') return altFig(el, p);
     var curves, view, marks;
-    var fOf = { exp: Math.exp, sin: Math.sin, cos: Math.cos, ln: function(x){ return x > -1 ? Math.log(1 + x) : NaN; }, expneg: function(x){ return Math.exp(-x); } };
+    var fOf = { exp: Math.exp, sin: Math.sin, cos: Math.cos, atan: Math.atan, ln: function(x){ return x > -1 ? Math.log(1 + x) : NaN; }, expneg: function(x){ return Math.exp(-x); } };
     function polyF(cs, c){ return function(x){ var s = 0, q = 1; for(var k = 0; k < cs.length; k++){ s += cs[k] * q; q *= (x - c); } return s; }; }
     function setup(){
       if(g.kind === 'coef'){

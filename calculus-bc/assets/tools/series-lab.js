@@ -159,11 +159,11 @@
       case 'geo': return st === 'works' ? ['r = 1/2, |r| < 1', 'converges to 1'] : ['aₙ₊₁/aₙ changes', 'not geometric'];
       case 'p': return st === 'works' ? ({ p2: ['p = 2 > 1', 'converges'], harm: ['p = 1', 'diverges'], rootn: ['p = 1/2 ≤ 1', 'diverges'], altp2: ['Σ|aₙ| has p = 2 > 1', 'converges absolutely'] }[g.id]) : g.id === 'altharm' || g.id === 'leib' ? ['Σ|aₙ| like p = 1', 'not absolute'] : ['not of the form 1/nᵖ', 'does not apply'];
       case 'integral': return st === 'na' ? [g.id === 'nth' ? 'f increases' : g.altOK ? 'terms change sign' : 'n! has no f(x)', 'does not apply'] : [g.fTex ? '∫ f(x) dx ' + (isFinite(g.I) ? '= ' + nv(g.I, 3) : '= ∞') : '∫ f(x) dx', isFinite(g.I) ? 'converges' : 'diverges'];
-      case 'direct': if(st === 'na') return ['terms change sign', 'does not apply'];
+      case 'direct': if(st === 'na') return g.self ? ['bₙ = aₙ is the benchmark itself', 'does not apply'] : ['terms change sign', 'does not apply'];
         if(!g.cmp) return [b[0] === 'inc' ? 'nothing simple to compare' : 'compare', STAT[st]];
         var ct = PL.cmp[g.id].replace('bₙ = ', '');
         return st === 'works' ? ['aₙ ' + (g.cmp.rel === '=' ? '=' : g.cmp.rel) + ' ' + ct, 'Σbₙ ' + (div ? 'diverges' : 'converges'), end] : ['aₙ ≤ ' + ct, 'but Σbₙ diverges', 'no conclusion'];
-      case 'limit': if(st === 'na') return ['terms change sign', 'does not apply'];
+      case 'limit': if(st === 'na') return g.self ? ['bₙ = aₙ is the benchmark itself', 'does not apply'] : ['terms change sign', 'does not apply'];
         if(!g.lc) return ['nothing simple to compare', 'no conclusion'];
         return st === 'works' ? ['aₙ/bₙ → ' + g.lc.L, 'same as Σbₙ', end] : ['aₙ/bₙ → ' + g.lc.L, 'no conclusion'];
       case 'ratio': return g.ratioL < 1 ? ['L = ' + (g.ratioL === 0.5 ? '1/2' : g.ratioL) + ' < 1', 'converges'] : ['L = 1', 'no conclusion'];
@@ -495,7 +495,8 @@
         return o;
       }
       var P = pow(), x = snapX(st.x), A = S.powerAt(P, x, 16), xs = 'x = ' + xTxt(x), Lp = P.R === Infinity ? 0 : P.R === 0 ? (A.where === 'center' ? 0 : Infinity) : A.L, Lt = isFinite(Lp) ? nv(Lp, 2) : '∞';
-      var lim = { t: 'ratio limit ' + RT[P.id] + ' = ' + Lt, role: 'L', say: 'ratio limit = ' + Lt };
+      // e^x's series and n! x^n have no formula in x for the limit: say its value once (review 2026-12-23)
+      var lim = P.R === Infinity ? { t: 'ratio limit = 0 for every x', role: 'L', say: 'ratio limit = 0' } : P.R === 0 ? { t: 'ratio limit = ∞ for x ≠ 0', role: 'L', say: 'ratio limit = infinity' } : { t: 'ratio limit ' + RT[P.id] + ' = ' + Lt, role: 'L', say: 'ratio limit = ' + Lt };
       if(A.where === 'center') return [{ t: xs, role: 'x' }, { t: 'the center: every term after the first is 0', role: 'ev' }, { t: 'converges', role: 'st-works' }];
       if(A.where === 'lo' || A.where === 'hi'){ var inc = A.where === 'lo' ? P.loIn : P.hiIn; return [{ t: xs, role: 'x' }, { t: 'ratio limit = 1: test the endpoint alone', role: 'L' }, { t: inc ? 'converges: included' : 'diverges: left out', role: inc ? 'st-works' : 'st-na' }]; }
       return [{ t: xs, role: 'x' }, lim, { t: A.where === 'in' ? '< 1 → converges' : '> 1 → diverges', role: A.where === 'in' ? 'st-works' : 'st-na' }];
@@ -732,8 +733,8 @@
     var done = {}, mine = null, a, n0, N, sum = null, sumLabel = '', hideUntil = null;
     if(g.kind === 'geo'){ a = function(n){ return g.first * Math.pow(g.r, n); }; n0 = 0; N = Math.abs(g.r) >= 1 ? 8 : 14; sum = g.sum; sumLabel = g.sum != null ? 'S = ' + T.F(g.sum, 3) : ''; hideUntil = 'conv'; }
     else if(g.kind === 'partial'){
-      var Pp = g.prm, Sn = Pp.v === 0 ? function(n){ return Pp.a * n / (Pp.b * n + Pp.c); } : function(n){ return Pp.k - Pp.m / (n + Pp.j); };
-      a = function(n){ return n === 1 ? Sn(1) : Sn(n) - Sn(n - 1); }; n0 = 1; N = 16; sum = g.sum; sumLabel = 'lim S_n = ' + T.F(g.sum, 3); hideUntil = 'sum';
+      var Pp = g.prm, Sn = S.partialS(Pp);
+      a = function(n){ return n === 1 ? Sn(1) : Sn(n) - Sn(n - 1); }; n0 = 1; N = 16; sum = g.sum; sumLabel = g.sum != null ? 'lim S_n = ' + T.F(g.sum, 3) : ''; hideUntil = g.sum != null ? 'sum' : 'concl';
     } else { a = S.termOf(g); n0 = g.n0; N = 30; hideUntil = g.kind === 'abs' ? 'cls' : 'concl'; }
     var shown = g.kind === 'partial' || g.kind === 'geo';
     function draw(w, h){

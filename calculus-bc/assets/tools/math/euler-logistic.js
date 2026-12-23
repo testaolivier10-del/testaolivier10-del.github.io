@@ -122,7 +122,7 @@
     if(k === 1){
       var a1 = r.pick([1, 2, -1]), c1 = r.pick([1, -1, 2, 0]);
       return { s: a1 + '*x*y + ' + c1, tex: poly([[a1, 'xy'], [c1, '']]), f: function(x, y){ return a1 * x * y + c1; },
-        at: function(x, y){ return (a1 === 1 ? '' : a1 === -1 ? '-' : tn(a1) + ' \\cdot ') + pn(x) + ' \\cdot ' + pn(y) + (c1 ? (c1 < 0 ? ' - ' : ' + ') + tn(Math.abs(c1)) : ''); } };
+        at: function(x, y){ return (a1 === 1 ? '' : a1 === -1 ? '-' : tn(a1) + ' \\cdot ') + (a1 === -1 && x === 0 ? '(0)' : pn(x)) + ' \\cdot ' + pn(y) + (c1 ? (c1 < 0 ? ' - ' : ' + ') + tn(Math.abs(c1)) : ''); } };
     }
     if(k === 2){
       var b2 = r.pick([1, -1, 2]);

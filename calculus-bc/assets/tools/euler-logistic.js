@@ -109,6 +109,8 @@
   function nv(v, d){ var r = rnd(v, d == null ? 3 : d); if(r === 0) r = 0; return r.toFixed(d == null ? 3 : d).replace('-', '−'); }
   /* a value as printed: up to 4 decimals, trailing zeros dropped (Euler's values are exact decimals) */
   function dv(v){ var s = String(+(+v).toFixed(4)); return s.replace('-', '−'); }
+  // Δx and x exactly (16 steps make Δx = 0.09375): the Δy in the table is worked with this Δx (review 2026-12-23)
+  function dx5(v){ var s = String(+(+v).toFixed(5)); return s.replace('-', '−'); }
   function textW(s, px){ var c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = '800 ' + px + 'px Nunito, system-ui, sans-serif'; return c.measureText(s).width; }
   function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
@@ -266,7 +268,7 @@
       // knob boxes, then words
       boxes.push([stepX(st.si) - 18, G.trackY - 18, stepX(st.si) + 18, G.trackY + 18], [G.sx(st.x0) - 16, G.sy(st.y0) - 16, G.sx(st.x0) + 16, G.sy(st.y0) + 16]);
       statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]]); });
-      if(E.rrNow){ var q = E.rrNow; put('run', 'is-run', 'Δx = ' + dv(Rn.h), [[(q[0] + q[2]) / 2, Math.max(q[1], q[3]) + G.fs + 6], [(q[0] + q[2]) / 2, q[1] - 8], [(q[0] + q[2]) / 2, Math.min(q[1], q[3]) - 8], [q[2] + 8, q[1] + G.fs + 6, 'start']]); put('rise', 'is-rise', 'Δy = ' + dv(Rn.rows[0].dy), [[q[2] + 8, (q[1] + q[3]) / 2 + 4, 'start'], [q[2] - 8, (q[1] + q[3]) / 2 + 4, 'end']]); }
+      if(E.rrNow){ var q = E.rrNow; put('run', 'is-run', 'Δx = ' + dx5(Rn.h), [[(q[0] + q[2]) / 2, Math.max(q[1], q[3]) + G.fs + 6], [(q[0] + q[2]) / 2, q[1] - 8], [(q[0] + q[2]) / 2, Math.min(q[1], q[3]) - 8], [q[2] + 8, q[1] + G.fs + 6, 'start']]); put('rise', 'is-rise', 'Δy = ' + dv(Rn.rows[0].dy), [[q[2] + 8, (q[1] + q[3]) / 2 + 4, 'start'], [q[2] - 8, (q[1] + q[3]) / 2 + 4, 'end']]); }
       var lx = G.sx(Math.min(x1 - span() * 0.1, d.view.x[1])), ly = trueY(Math.min(x1 - span() * 0.1, d.view.x[1]));
       if(isFinite(ly)) put('leafn', 'is-leaf', 'true solution', [[lx, G.sy(ly) - 12], [lx, G.sy(ly) + G.fs + 10], [lx - 10, G.sy(ly) - 12, 'end']]);
       put('boatn', 'is-boat', 'Euler steps', [[G.sx(Rn.rows[Math.min(Rn.n, Math.max(1, Math.floor(prog)))].x) + 10, G.sy(Rn.rows[Math.min(Rn.n, Math.max(1, Math.floor(prog)))].y) + G.fs + 10, 'start'], [G.sx(st.x0) + 12, G.sy(st.y0) + G.fs + 12, 'start']]);
@@ -298,7 +300,7 @@
         var r = R.rows[i], vis = i < shown || (i === n && shown >= n && prog >= n);
         if(!vis){ y += rh; return; }
         var last = i === n;
-        cell(String(i), cx[0], y, 'is-i'); cell(dv(r.x), cx[1], y); cell(dv(r.y), cx[2], y, last ? 'is-end' : '');
+        cell(String(i), cx[0], y, 'is-i'); cell(dx5(r.x), cx[1], y); cell(dv(r.y), cx[2], y, last ? 'is-end' : '');
         if(!last){ cell(dv(r.m), cx[3], y); cell(dv(r.dy), cx[4], y); }
         y += rh;
       });
@@ -339,10 +341,18 @@
       for(var j = 0; j < n; j++){ var q = FISH[j], fx = pd.cx + q[0] * pd.rx * 0.92, fy = pd.cy + q[1] * pd.ry * 0.92; fh += '<path transform="translate(' + f1(fx) + ' ' + f1(fy) + ') scale(' + (q[2] * sc) + ' ' + sc + ')" d="M-9 0c4-5 11-5 14 0c-3 5-10 5-14 0zM5 0l6-4v8z"/>'; }
       E.fish.innerHTML = fh; E.fishN = n;
       boxes.push([G.tx(st.t) - 18, gP.b - 18, G.tx(st.t) + 18, gP.b + 18]);
-      put('fishkey', 'el2-axl', 'each fish = ' + per + ' fish', [[pd.cx, pd.cy + pd.ry + 26], [pd.cx, pd.cy - pd.ry - 10]]);
+      put('fishkey', 'el2-axl', 'each fish drawn = ' + per, [[pd.cx, pd.cy + pd.ry + 26], [pd.cx, pd.cy - pd.ry - 10]]);
       put('Ln', 'is-L', 'carrying capacity L = ' + Lg.L, [[gP.r - 4, G.Py(Lg.L) - 6, 'end'], [gP.r - 4, G.Py(Lg.L) + G.fs + 6, 'end']]);
       put('hn', 'is-h', 'L/2 = ' + Lg.L / 2, [[gP.r - 4, G.Py(Lg.L / 2) - 6, 'end'], [gP.r - 4, G.Py(Lg.L / 2) + G.fs + 6, 'end']]);
-      put('fast', 'is-h', 'fastest at P = ' + Lg.L / 2, [[G.Rx(Lg.L / 2) + 6, gR.t + 2 * G.fs + 8, 'start'], [G.Rx(Lg.L / 2) - 6, gR.t + 2 * G.fs + 8, 'end']]);
+      // under the arch of dP/dt, clear of the curve, where there is room (review 2026-12-23: at 390 the curve ran
+      // through the label); else above, as before
+      var fT = 'fastest at P = ' + Lg.L / 2, fw = textW(fT, G.fs) * 1.05 + 8, xh = G.Rx(Lg.L / 2), slope = G.Rx(1) - G.Rx(0), rateAt = function(x){ var q = (x - G.Rx(0)) / slope; return Lg.k * q * (1 - q / Lg.L); };
+      var yUnder = Math.max(G.Ry(rateAt(xh + 6 + fw)), G.Ry(rateAt(xh - 6 - fw))) + G.fs + 6, fc = [];
+      if(yUnder < G.Ry(0) - 4) fc.push([xh + 6, yUnder, 'start'], [xh - 6, yUnder, 'end']);
+      // or just under the zero line, where the curve is not (it dips below 0 only past L)
+      var yBelow = G.Ry(0) + G.fs + 3;
+      if(yBelow <= gR.b - 2 && xh + 6 + fw < G.Rx(Lg.L) - 4) fc.push([xh + 6, yBelow, 'start']);
+      put('fast', 'is-h', fT, fc.concat([[xh + 6, gR.t + 2 * G.fs + 8, 'start'], [xh - 6, gR.t + 2 * G.fs + 8, 'end']]));
       statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]]); });
       Ht.place();
       words();
@@ -362,7 +372,7 @@
     function partsNow(){
       if(st.tab === 'euler'){
         var R = run(st.si), V = verdict(R), done = st.prog >= R.n;
-        var out = [{ t: R.n + ' step' + (R.n > 1 ? 's' : '') + ', Δx = ' + dv(R.h), role: 'n' }];
+        var out = [{ t: R.n + ' step' + (R.n > 1 ? 's' : '') + ', Δx = ' + dx5(R.h), role: 'n' }];
         if(!done){ var k = Math.max(0, Math.min(R.n, Math.floor(st.prog))); out.push({ t: 'step ' + k + ': y = ' + dv(R.rows[k].y), role: 'boat' }); return out; }
         out.push({ t: 'y(' + dv(V.xEnd) + ') ≈ ' + dv(V.yE), role: 'boat', say: 'Euler gives ' + dv(V.yE) });
         if(!V.ok) return out;

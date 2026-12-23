@@ -75,11 +75,11 @@ function termOf(fam, P) {
       { s: altp, la: n => Math.log(n / (n * n + P.k)), f: null },
       { s: altm, la: n => -Math.log(P.a * n + P.b), f: null },
       { s: altp, la: n => -Math.log(Math.sqrt(n) + P.c), f: null },
-      { s: altm, la: n => Math.log(Math.log(n) / n), f: null }][P.v];
+      { s: altm, la: n => Math.log((P.k || 1) * Math.log(n) / n), f: null }][P.v];
     case 'ratio': return [
       { s: one, la: n => Math.log(P.k || 1) + n * Math.log(P.c) - lfact(n), f: null },
       { s: one, la: n => P.k * Math.log(n) - n * Math.log(P.c), f: x => x ** P.k / P.c ** x },
-      { s: one, la: n => 2 * lfact(n) - lfact(2 * n), f: null },
+      { s: one, la: n => n * Math.log(P.c || 1) + 2 * lfact(n) - lfact(2 * n), f: null },
       { s: one, la: n => lfact(n) - n * Math.log(n), f: null },
       { s: one, la: n => n * Math.log(P.c / P.d) - 2 * Math.log(n), f: x => (P.c / P.d) ** x / (x * x) },
       { s: one, la: n => lfact(2 * n) - 2 * lfact(n) - n * Math.log(P.c), f: null },
@@ -125,9 +125,13 @@ export function check(data, map) {
     for (const s of p.steps) if (s.kind === 'choice' && !(p.codes && Array.isArray(p.codes[s.key]) && p.codes[s.key].length === s.options.length)) bad(`step ${s.key} has no option codes`);
     const C = p.chk, P = C.prm;
     if (p.type === 'partial') {
-      const S = P.v === 0 ? n => P.a * n / (P.b * n + P.c) : n => P.k - P.m / (n + P.j);
-      num('a1', S(1)); num('a3', S(3) - S(2)); num('sum', S(1e9), 1e-6);
-      if (keyed('concl') !== 'conv') bad('the series converges (finite limit of S_n)');
+      const S = [n => P.a * n / (P.b * n + P.c), n => P.k - P.m / (n + P.j), n => P.k * Math.log(n + P.j), n => P.k * Math.sqrt(n + (P.j || 0))][P.v];
+      num('a1', S(1)); num('a3', S(3) - S(2));
+      // a finite limit of S_n (two far partial sums agree) or growth without bound
+      const conv = Math.abs(S(1e12) - S(1e9)) < 1e-6 * Math.max(1, Math.abs(S(1e9)));
+      if (conv) num('sum', S(1e12), 1e-6);
+      else { if (step('sum')) bad('a divergent series has a sum step'); num('lim', S(1e9) - S(1e9 - 1), 0, 1e-3); if (!(S(1e9) > 1e3 * S(1) || S(1e9) - S(1e6) > 1)) bad('S_n should grow without bound'); }
+      if (keyed('concl') !== (conv ? 'conv' : 'divS')) bad(`the series ${conv ? 'converges' : 'diverges'}, keyed ${keyed('concl')}`);
     }
     if (p.type === 'sum') {
       const t = n => P.A * P.r ** n;

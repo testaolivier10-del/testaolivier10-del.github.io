@@ -44,6 +44,11 @@
   function sci(v){ if(!isFinite(v)) return '?'; var a = Math.abs(v); if(a !== 0 && a < 0.001){ var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toFixed(2)) + ' \\times 10^{' + e + '}'; } return String(+v.toPrecision(3)); }
   function cellX(ans, mis){ return M.cell(ans, 0, mis || [], 0.0011); }
   function cellR(ans, mis){ return M.cell(ans, 0.006, mis || [], 0); }
+  /* A coefficient (or f^(m)(0)) cell: exact or three decimal places for an ordinary coefficient, but never more than 5% of
+     its size, so 0 is never accepted for a small nonzero coefficient such as 1/3840 (review 2026-12-23, must fix 3). */
+  // decimal places that keep a rounded coefficient within its 5% tolerance (3 for an ordinary one)
+  function dC(ans){ var a = Math.abs(ans); return a && a < 0.01 ? Math.min(8, 2 + Math.ceil(-Math.log10(a))) : 3; }
+  function cellC(ans, mis){ return ans === 0 ? M.cell(0, 0, mis || [], 0.0011) : M.cell(ans, 0, mis || [], Math.min(0.0011, 0.05 * Math.abs(ans))); }
   function shuffle(r, n){ var idx = []; for(var i = 0; i < n; i++) idx.push(i); for(i = n - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; } return idx; }
   function choice(r, key, label, list, o, codes){
     o = o || {};
@@ -256,9 +261,9 @@
       codes.howS = codes.how.map(function(cd){ return opts.filter(function(o){ return o.code === cd; })[0].s; });
     }
     var sl = (built ? F.slips(m) : knownSlips(F, m)).map(function(x){ return { value: x.value, why: H(x.why) }; });
-    steps.push(stepNum('co', H('The coefficient of $x^' + m + '$ in the Maclaurin series for $' + F.tex + '$'), cellX(am, sl), { d: 3, hint: H('Exact, like ' + (fracOf(am) && fracOf(am).d > 1 ? '-4/3' : '2') + ', or three decimal places.') }));
+    steps.push(stepNum('co', H('The coefficient of $x^' + m + '$ in the Maclaurin series for $' + F.tex + '$'), cellC(am, sl), { d: dC(am), hint: H(Math.abs(am) < 0.01 && am !== 0 ? 'Exact, as a fraction like 1/3840: this coefficient is too small for three decimal places.' : 'Exact, like ' + (fracOf(am) && fracOf(am).d > 1 ? '-4/3' : '2') + ', or three decimal places.') }));
     steps.push(stepExpr('Pn', H('Write the Taylor polynomial of degree ' + n + ' for $' + F.tex + '$ about $x = 0$.'), P.s, { vars: ['x'], domain: [-0.5, 0.5], mistakes: mistakes }, { lhs: 'P_' + n + '(x) =', hint: H('Term by term, up to $x^' + n + '$; a polynomial, so no "+ ...". Type fractions with /, as in x^3/6.') }));
-    steps.push(stepNum('dm', H('Find $f^{(' + m + ')}(0)$ for $f(x) = ' + F.tex + '$.'), cellX(am * fact(m), [{ value: am, why: H('That is the coefficient, $\\frac{f^{(' + m + ')}(0)}{' + m + '!}$: multiply by $' + m + '! = ' + fact(m) + '$.') }, { value: am * m, why: H('Multiply by $' + m + '! = ' + fact(m) + '$, not by ' + m + '.') }]), { d: 3, hint: H('The coefficient of $x^' + m + '$ is $\\frac{f^{(' + m + ')}(0)}{' + m + '!}$.') }));
+    steps.push(stepNum('dm', H('Find $f^{(' + m + ')}(0)$ for $f(x) = ' + F.tex + '$.'), cellC(am * fact(m), [{ value: am, why: H('That is the coefficient, $\\frac{f^{(' + m + ')}(0)}{' + m + '!}$: multiply by $' + m + '! = ' + fact(m) + '$.') }, { value: am * m, why: H('Multiply by $' + m + '! = ' + fact(m) + '$, not by ' + m + '.') }]), { d: dC(am * fact(m)), hint: H('The coefficient of $x^' + m + '$ is $\\frac{f^{(' + m + ')}(0)}{' + m + '!}$.') }));
     return { ctx: ctx.id, topic: ctx.topic, type: 'maclaurin',
       text: H('<p>Let $f(x) = ' + F.tex + '$. ' + (built ? 'Build its Maclaurin series from one you know.' : 'Use a Maclaurin series you know.') + '</p>'),
       steps: steps, solution: [H(F.how), H('$P_' + n + '(x) = ' + P.tex + '$.'), H('The coefficient of $x^' + m + '$ is $' + tn(am) + '$, so $f^{(' + m + ')}(0) = ' + m + '! \\cdot ' + (am < 0 ? '\\left(' + tn(am) + '\\right)' : tn(am)) + ' = ' + tn(am * fact(m)) + '$.')],
@@ -272,7 +277,9 @@
       mis = [{ value: 1, why: H('$e^t$ is increasing, so on $[0, ' + x1 + ']$ its largest value is at the right end, $e^{' + x1 + '}$, not $e^0$.') }]; }
     else if(v === 'ln'){ n = r.int(2, 4); x1 = r.pick([0.1, 0.2, 0.3, 0.4, 0.5]); Mx = fact(n); fTex = '\\ln(1 + x)'; fS = 'ln'; dTex = '\\frac{' + (n % 2 ? '-' : '') + fact(n) + '}{(1 + t)^{' + (n + 1) + '}}';
       mis = [{ value: fact(n) / Math.pow(1 + x1, n + 1), why: H('$\\frac{' + fact(n) + '}{(1 + t)^{' + (n + 1) + '}}$ decreases, so its largest value on $[0, ' + x1 + ']$ is at $t = 0$.') }, { value: fact(n - 1), why: H('Use the derivative of order $n + 1 = ' + (n + 1) + '$, not ' + n + '.') }]; }
-    else if(v === 'trig'){ n = r.int(2, 5); x1 = r.pick([0.1, 0.2, 0.3, 0.5, 0.8, 1, 1.5]); Mgiven = 1; fTex = r.pick(['\\sin x', '\\cos x']); fS = fTex === '\\sin x' ? 'sin' : 'cos'; }
+    /* sin with even n and cos with odd n only: there the next Taylor term is not 0, so f^(n+1) gives the sharp bound and
+       "not guaranteed" is honest. (sin with odd n has P_n = P_(n+1), and f^(n+2) would prove more: review 2026-12-23.) */
+    else if(v === 'trig'){ x1 = r.pick([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5]); Mgiven = 1; fTex = r.pick(['\\sin x', '\\cos x']); fS = fTex === '\\sin x' ? 'sin' : 'cos'; n = fS === 'sin' ? r.pick([2, 4]) : r.pick([3, 5]); }
     else { n = r.int(2, 4); c = r.int(1, 4); x1 = Math.round((c + r.pick([0.1, 0.2, 0.3, 0.4, 0.5, -0.1, -0.2, -0.3, -0.5])) * 10) / 10; Mgiven = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]); fTex = 'f(x)'; fS = null; }
     var h = Math.abs(x1 - c), bound = (Mgiven != null ? Mgiven : Mx) * Math.pow(h, n + 1) / fact(n + 1), Muse = Mgiven != null ? Mgiven : Mx;
     var eps = Math.pow(10, Math.round(Math.log10(bound) + (r() < 0.5 ? 0.6 : -0.6)));
@@ -290,9 +297,9 @@
       { value: Muse * Math.pow(h, n) / fact(n), why: H('Both go up by one: $\\frac{M}{(n+1)!}|x - c|^{n+1}$ with $n + 1 = ' + (n + 1) + '$.') },
       { value: Muse * Math.pow(h, n) / fact(n + 1), why: H('The power is $n + 1 = ' + (n + 1) + '$ too: $|' + x1 + ' - ' + c + '|^{' + (n + 1) + '}$.') }]), { practice: '1.E', level: 'apply', hint: H('$\\frac{M}{(n+1)!}|x - c|^{n+1}$; three significant figures, or scientific notation like 2.5e-5.') }));
     steps.push(choice(r, 'tol', H('Is $P_' + n + '(' + x1 + ')$ guaranteed to be within $' + sci(eps) + '$ of $f(' + x1 + ')$?'), good ? [
-      { code: 'yes', html: 'Yes: $|\\text{error}| \\le ' + sci(bound) + ' < ' + sci(eps) + '$', why: 'Right: the error is at most the bound, and the bound is below the tolerance.' },
-      { code: 'eq', html: 'Yes: the error equals $' + sci(bound) + '$', why: 'The bound is an upper limit on the error, not its value: say "at most".' },
-      { code: 'no', html: 'No: a bound that small cannot make it certain', why: 'A smaller bound is better: the error is at most $' + sci(bound) + '$, below the tolerance.' }
+      { code: 'yes', html: 'Yes: the error is at most $' + sci(bound) + '$, below $' + sci(eps) + '$', why: 'Right: the error is at most the bound, and the bound is below the tolerance.' },
+      { code: 'eq', html: 'Yes: the error is exactly $' + sci(bound) + '$, the bound', why: 'The bound is an upper limit on the error, not its value: say "at most".' },
+      { code: 'no', html: 'No: a bound that small cannot make it certain at all', why: 'A smaller bound is better: the error is at most $' + sci(bound) + '$, below the tolerance.' }
     ] : [
       { code: 'ng', html: 'Not guaranteed: the bound $' + sci(bound) + '$ is more than $' + sci(eps) + '$', why: 'Right: the bound does not show it. (The actual error may still be smaller; the bound cannot promise it.)' },
       { code: 'no', html: 'No: the error is $' + sci(bound) + '$, so it is more than $' + sci(eps) + '$', why: 'The bound is an upper limit, not the error: the actual error may well be smaller, but it is not guaranteed.' },
@@ -321,49 +328,67 @@
     if(!taylor){
       var id0 = r.pick(Object.keys(ALTF)), A = altFam(id0, ALTF[id0].pick(r)), id = A.id, N = r.int(3, 8), last = A.n0 + N - 1, B = A.b(last + 1);
       var k = r.pick(A.eps), eps = Math.pow(10, -k), Nmin = 1; while(A.b(A.n0 + Nmin) >= eps) Nmin++;
+      /* Why the bound applies, and on which side of S the partial sum lies: S - S_N has the sign of the first term left
+         out, so the key moves between "above" and "below" (review 2026-12-23: the "why" key never changed). */
+      var nOut = A.n0 + N, sgOut = A.sg === 'n' ? (nOut % 2 ? -1 : 1) : (nOut % 2 ? 1 : -1), side = sgOut > 0 ? 'below' : 'above', other = side === 'above' ? 'below' : 'above';
+      var sideWhy = 'The first term left out, $a_{' + nOut + '}$, is ' + (sgOut > 0 ? 'positive' : 'negative') + ', so $S$ is ' + (sgOut > 0 ? 'above' : 'below') + ' $S_{' + N + '}$: $S_{' + N + '}$ is ' + side + ' $S$.';
       var steps = [
-        choice(r, 'why', H('Why does the alternating series error bound apply?'), [
-          { code: 'ok', html: 'The terms alternate, and their sizes decrease to 0', why: 'Right: those are the alternating series test\'s conditions, and they make the bound hold.' },
-          { code: 'lim', html: 'The terms approach 0, so the error shrinks', why: 'Also needed: the signs alternate and the sizes decrease.' },
-          { code: 'conv', html: 'The series converges absolutely, so the error is small', why: 'The bound needs alternating signs with sizes decreasing to 0; absolute convergence is not what it uses.' },
-          { code: 'ratio', html: 'The ratio test limit is less than 1, so it converges', why: 'That shows convergence, not the size of the error. The bound needs alternating signs with sizes decreasing to 0.' }
+        choice(r, 'why', H('Why does the alternating series error bound apply, and where is $S_{' + N + '}$ compared with the sum $S$?'), [
+          { code: 'ok-' + side, html: 'The signs alternate and the sizes shrink to 0; $S_{' + N + '}$ is ' + side + ' $S$', why: 'Right: those are the alternating series test\'s conditions, and they make the bound hold. ' + sideWhy },
+          { code: 'ok-' + other, html: 'The signs alternate and the sizes shrink to 0; $S_{' + N + '}$ is ' + other + ' $S$', why: 'The reason is right, the side is not. ' + sideWhy },
+          { code: 'lim-' + side, html: 'All it needs is terms that approach 0; $S_{' + N + '}$ is ' + side + ' $S$', why: 'Also needed: the signs alternate and the sizes decrease. Terms approaching 0 alone bound nothing.' },
+          { code: 'ratio-' + side, html: 'The ratio test limit is below 1; $S_{' + N + '}$ is ' + side + ' $S$', why: 'That can show convergence, not the size of the error. The bound needs alternating signs with sizes decreasing to 0.' }
         ], { practice: '3.B', level: 'analyze' }, codes),
         stepNum('B', H('The sum of the first ' + N + ' terms, $S_{' + N + '}$, approximates the sum. Give the alternating series error bound.'), cellR(B, [{ value: A.b(last), why: H('That is the last term used. The bound is the first term left out, $|a_{' + (last + 1) + '}|$.') }, { value: A.b(last + 2), why: H('Use the first term left out, $|a_{' + (last + 1) + '}|$.') }]), { hint: H('The size of the first term left out; three significant figures or a fraction.') }),
         stepNum('N', H('How many terms are needed to guarantee an error less than $' + sci(eps) + '$?'), M.cell(Nmin, 0, [{ value: Nmin + 1, why: H('With ' + Nmin + ' terms the bound is $|a_{' + (A.n0 + Nmin) + '}| = ' + sci(A.b(A.n0 + Nmin)) + '$, already less than $' + sci(eps) + '$.') }, { value: Nmin - 1, why: H('With ' + (Nmin - 1) + ' terms the bound is $' + sci(A.b(A.n0 + Nmin - 1)) + '$, not yet less than $' + sci(eps) + '$.') }], 0.01), { d: 0, practice: '1.E', hint: H('Find the first term smaller than $' + sci(eps) + '$: the terms before it are the ones you add.') })
       ];
       return { ctx: ctx.id, topic: ctx.topic, type: 'altbound', text: H('<p>Consider the alternating series $\\sum_{n=' + A.n0 + '}^{\\infty} ' + A.tex + '$.</p>'), steps: steps,
-        solution: [H('The series alternates and $|a_n|$ decreases to 0, so $|S - S_N| \\le |a_{N+1}|$, the first term left out.'), H('With ' + N + ' terms (through $n = ' + last + '$): error $\\le ' + sci(B) + '$.'), H('The first term below $' + sci(eps) + '$ is $|a_{' + (A.n0 + Nmin) + '}|$, so ' + Nmin + ' terms are enough.')],
-        fig: { kind: 'alt', id: id, prm: A.prm, n0: A.n0, N: N, sum: A.sum, sumTex: A.sumTex }, chk: { v: 'series', id: id, prm: A.prm, n0: A.n0, sg: A.sg, N: N, eps: eps }, codes: codes };
+        solution: [H('The series alternates and $|a_n|$ decreases to 0, so $|S - S_N| \\le |a_{N+1}|$, the first term left out. ' + sideWhy), H('With ' + N + ' terms (through $n = ' + last + '$): error $\\le ' + sci(B) + '$.'), H('The first term below $' + sci(eps) + '$ is $|a_{' + (A.n0 + Nmin) + '}|$, so ' + Nmin + ' terms are enough.')],
+        fig: { kind: 'alt', id: id, prm: A.prm, n0: A.n0, N: N, sum: A.sum, sumTex: A.sumTex }, chk: { v: 'series', id: id, prm: A.prm, n0: A.n0, sg: A.sg, N: N, eps: eps, side: side }, codes: codes };
     }
-    // a Maclaurin polynomial at a point
-    var f = r.pick(['sin', 'cos', 'expneg', 'atan', 'ln']), x1, n, cs = [], next, skip, j;
+    /* a Maclaurin polynomial at a point. Mostly a series that alternates at x (the first nonzero term left out bounds the
+       error); about one in four is e^x at a positive x, where every term is positive, so the Lagrange bound is the natural
+       one (review 2026-12-23: the "which bound" key never changed). */
+    var f = r() < 0.25 ? 'exp' : r.pick(['sin', 'cos', 'expneg', 'atan', 'ln']), x1, n, cs = [], next, skip, j, lag = f === 'exp';
     x1 = f === 'atan' || f === 'ln' ? r.pick([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]) : r.pick([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]);
     if(f === 'sin'){ n = r.pick([3, 5, 7]); for(j = 0; j <= n + 2; j++) cs.push(j % 2 ? (j % 4 === 1 ? 1 : -1) / fact(j) : 0); next = n + 2; skip = n + 1; }
     else if(f === 'cos'){ n = r.pick([2, 4, 6]); for(j = 0; j <= n + 2; j++) cs.push(j % 2 ? 0 : (j % 4 === 0 ? 1 : -1) / fact(j)); next = n + 2; skip = n + 1; }
     else if(f === 'atan'){ n = r.pick([3, 5]); for(j = 0; j <= n + 2; j++) cs.push(j % 2 ? (j % 4 === 1 ? 1 : -1) / j : 0); next = n + 2; skip = n + 1; }
     else if(f === 'ln'){ n = r.pick([2, 3, 4]); cs.push(0); for(j = 1; j <= n + 2; j++) cs.push((j % 2 ? 1 : -1) / j); next = n + 1; skip = n; }
+    else if(f === 'exp'){ n = r.pick([2, 3, 4, 5]); for(j = 0; j <= n + 2; j++) cs.push(1 / fact(j)); next = n + 1; skip = n; }
     else { n = r.pick([2, 3, 4]); for(j = 0; j <= n + 2; j++) cs.push(Math.pow(-1, j) / fact(j)); next = n + 1; skip = n; }
     var xv = x1, Pv = 0; for(j = 0; j <= n; j++) Pv += cs[j] * Math.pow(xv, j);
-    var Bt = Math.abs(cs[next]) * Math.pow(xv, next), fT = f === 'sin' ? '\\sin x' : f === 'cos' ? '\\cos x' : f === 'atan' ? '\\arctan x' : f === 'ln' ? '\\ln(1 + x)' : 'e^{-x}', P = polyOf(cs.slice(0, n + 1), 0);
-    var fAt = f === 'expneg' ? 'e^{-' + xv + '}' : f === 'ln' ? '\\ln ' + (+(1 + xv).toFixed(4)) : fT.replace('x', '(' + xv + ')'), PvT = String(+Pv.toFixed(6));
+    var fT = f === 'sin' ? '\\sin x' : f === 'cos' ? '\\cos x' : f === 'atan' ? '\\arctan x' : f === 'ln' ? '\\ln(1 + x)' : f === 'exp' ? 'e^x' : 'e^{-x}', P = polyOf(cs.slice(0, n + 1), 0);
+    var eX = xv === 1 ? 'e' : 'e^{' + xv + '}';
+    var fAt = f === 'expneg' ? 'e^{-' + xv + '}' : f === 'exp' ? eX : f === 'ln' ? '\\ln ' + (+(1 + xv).toFixed(4)) : fT.replace('x', '(' + xv + ')'), PvT = String(+Pv.toFixed(6));
+    var Mx = Math.exp(xv), Bt = lag ? Mx * Math.pow(xv, n + 1) / fact(n + 1) : Math.abs(cs[next]) * Math.pow(xv, next);
     var zeroSkip = next !== skip, wrongB = zeroSkip ? Math.pow(xv, skip) / (f === 'atan' ? skip : fact(skip)) : Math.abs(cs[n]) * Math.pow(xv, n);
     var nextT = f === 'atan' || f === 'ln' ? '\\frac{' + xv + '^{' + next + '}}{' + next + '}' : '\\frac{' + xv + '^{' + next + '}}{' + next + '!}';
+    var lagT = '\\frac{' + eX + '}{' + (n + 1) + '!}' + (xv === 1 ? '' : '(' + xv + ')^{' + (n + 1) + '}');
+    var whyAlt = lag ? 'At $x = ' + xv + '$ every term $\\frac{x^k}{k!}$ is positive: nothing alternates, so the alternating bound does not apply.' : 'Right: the first term left out bounds the error.';
+    var whyLag = lag ? 'Right: the terms do not alternate, so use $\\frac{M}{(n+1)!}|x|^{n+1}$ with $M = \\max |f^{(' + (n + 1) + ')}(t)| = ' + eX + '$ on $[0, ' + xv + ']$.' : 'At $x = ' + xv + '$ the terms alternate in sign, and then the first term left out is the natural bound.';
     var steps2 = [
       choice(r, 'which', H('Which bound is the natural one for $|' + fAt + ' - P_' + n + '(' + xv + ')|$?'), [
-        { code: 'alt', html: 'The alternating series bound: at $x = ' + xv + '$ the terms alternate and shrink to 0', why: 'Right: the first term left out bounds the error.' },
-        { code: 'none', html: 'No bound applies: infinitely many terms are left out after $P_' + n + '$', why: 'An alternating series with sizes decreasing to 0 has its error bounded by the first term left out.' },
-        { code: 'geo', html: 'The geometric series formula: the terms shrink by a fixed factor each time', why: 'This is not geometric: the ratio of consecutive terms changes.' }
+        { code: lag ? 'lag' : 'alt', html: lag ? 'The Lagrange error bound: at $x = ' + xv + '$ the terms keep one sign' : 'The alternating series bound: at $x = ' + xv + '$ the signs alternate', why: lag ? whyLag : whyAlt },
+        { code: lag ? 'alt' : 'lag', html: lag ? 'The alternating series bound: at $x = ' + xv + '$ the signs alternate' : 'The Lagrange error bound: at $x = ' + xv + '$ the terms keep one sign', why: lag ? whyAlt : whyLag },
+        { code: 'none', html: 'No bound applies: infinitely many terms are left out of $P_' + n + '$', why: 'An error bound handles all the terms left out at once: ' + (lag ? 'the Lagrange bound does here.' : 'here the first term left out bounds them.') },
+        { code: 'geo', html: 'The geometric series formula: the terms shrink at one rate', why: 'This is not geometric: the ratio of consecutive terms changes.' }
       ], { practice: '3.B', level: 'analyze' }, codes),
-      stepNum('B', H('Give the alternating series error bound for $P_' + n + '(' + xv + ')$.'), cellR(Bt, [{ value: wrongB, why: H(!zeroSkip ? 'That is the last term used. The bound is the first term left out, $' + nextT + '$.' : 'The $x^{' + skip + '}$ term of $' + fT + '$ is 0, so it is not left out. The first nonzero term left out is $' + nextT + '$.') }].concat(f === 'atan' || f === 'ln' ? [{ value: Math.pow(xv, next) / fact(next), why: H('No factorial here: the coefficient of $x^{' + next + '}$ in $' + fT + '$ is $\\frac{1}{' + next + '}$ in size.') }] : [{ value: Math.pow(xv, next) / fact(next - 1), why: H('The factorial is $' + next + '! = ' + fact(next) + '$.') }])), { hint: H('The first nonzero term left out, at $x = ' + xv + '$. Three significant figures or scientific notation.') }),
+      lag ? stepNum('B', H('Give the Lagrange error bound for $P_' + n + '(' + xv + ')$, with $M = ' + eX + '$.'), cellR(Bt, [
+          { value: Math.pow(xv, n + 1) / fact(n + 1), why: H('That uses $M = 1$, the value of $e^t$ at $t = 0$. $e^t$ increases, so on $[0, ' + xv + ']$ its largest value is $' + eX + '$.') },
+          { value: Mx * Math.pow(xv, n) / fact(n), why: H('Both go up by one: $\\frac{M}{(n+1)!}|x|^{n+1}$ with $n + 1 = ' + (n + 1) + '$.') },
+          { value: Mx * Math.pow(xv, n + 1) / fact(n), why: H('Divide by $(n + 1)! = ' + fact(n + 1) + '$, not $' + n + '!$.') }]), { hint: H('$\\frac{M}{(n+1)!}|x - 0|^{n+1}$. Three significant figures or scientific notation.') })
+      : stepNum('B', H('Give the alternating series error bound for $P_' + n + '(' + xv + ')$.'), cellR(Bt, [{ value: wrongB, why: H(!zeroSkip ? 'That is the last term used. The bound is the first term left out, $' + nextT + '$.' : 'The $x^{' + skip + '}$ term of $' + fT + '$ is 0, so it is not left out. The first nonzero term left out is $' + nextT + '$.') }].concat(f === 'atan' || f === 'ln' ? [{ value: Math.pow(xv, next) / fact(next), why: H('No factorial here: the coefficient of $x^{' + next + '}$ in $' + fT + '$ is $\\frac{1}{' + next + '}$ in size.') }] : [{ value: Math.pow(xv, next) / fact(next - 1), why: H('The factorial is $' + next + '! = ' + fact(next) + '$.') }])), { hint: H('The first nonzero term left out, at $x = ' + xv + '$. Three significant figures or scientific notation.') }),
       choice(r, 'say', H('So:'), [
         { code: 'le', html: '$|' + fAt + ' - P_' + n + '(' + xv + ')| \\le ' + sci(Bt) + '$', why: 'Right: "at most", with the bound.' },
         { code: 'eq', html: '$|' + fAt + ' - P_' + n + '(' + xv + ')| = ' + sci(Bt) + '$', why: 'The bound is an upper limit on the error, not its value.' },
         { code: 'ge', html: '$|' + fAt + ' - P_' + n + '(' + xv + ')| \\ge ' + sci(Bt) + '$', why: 'The other way: the error is at most the bound.' }
       ], { practice: '4.E', level: 'analyze' }, codes)
     ];
-    return { ctx: ctx.id, topic: ctx.topic, type: 'altbound', text: H('<p>$P_' + n + '(x) = ' + P.tex + '$ is the Taylor polynomial of degree ' + n + ' for $' + fT + '$ about $x = 0$. It approximates $' + fAt + ' \\approx ' + PvT + '$.</p>'), steps: steps2,
-      solution: [H('At $x = ' + xv + '$ the Maclaurin series of $' + fT + '$ alternates, and its terms decrease in size to 0.'), H('The first nonzero term left out is $' + nextT + ' \\approx ' + sci(Bt) + '$.'), H('So $|' + fAt + ' - P_' + n + '(' + xv + ')| \\le ' + sci(Bt) + '$.')],
-      fig: { kind: 'talt', f: f, n: n, x1: xv, bound: Bt }, chk: { v: 'taylor', f: f, n: n, x1: xv }, codes: codes };
+    return { ctx: ctx.id, topic: ctx.topic, type: 'altbound', text: H('<p>$P_' + n + '(x) = ' + P.tex + '$ is the Taylor polynomial of degree ' + n + ' for $' + fT + '$ about $x = 0$. Its value $P_' + n + '(' + xv + ') = ' + PvT + '$ approximates $' + fAt + '$.</p>'), steps: steps2,
+      solution: lag ? [H('At $x = ' + xv + '$ every term of the series of $e^x$ is positive, so the Lagrange bound is the one to use.'), H('$|f^{(' + (n + 1) + ')}(t)| = e^t \\le ' + eX + '$ on $[0, ' + xv + ']$, so the bound is $' + lagT + ' \\approx ' + sci(Bt) + '$.'), H('So $|' + fAt + ' - P_' + n + '(' + xv + ')| \\le ' + sci(Bt) + '$.')]
+        : [H('At $x = ' + xv + '$ the Maclaurin series of $' + fT + '$ alternates, and its terms decrease in size to 0.'), H('The first nonzero term left out is $' + nextT + ' \\approx ' + sci(Bt) + '$.'), H('So $|' + fAt + ' - P_' + n + '(' + xv + ')| \\le ' + sci(Bt) + '$.')],
+      fig: { kind: 'talt', f: f, n: n, x1: xv, bound: Bt }, chk: { v: 'taylor', f: f, n: n, x1: xv, lag: lag }, codes: codes };
   }
 
   var GEN = { coef: genCoef, maclaurin: genMaclaurin, lagrange: genLagrange, altbound: genAlt };

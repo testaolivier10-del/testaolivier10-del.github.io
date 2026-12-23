@@ -128,9 +128,11 @@ test('series-lab: the shipped data passes its validator', () => {
    a floor on distinct problems (the text and every step's question) and on distinct final answers (the last typed
    answer) over 2,000 seeds; no string a student reads carries a TeX slip ("- -", "+ -", a 1 coefficient, a power 1,
    "= ≈", a bare value like NaN); no choice step offers two options that read the same, and the keyed option is not
-   given away by its place or by being the longest or the shortest more than half the time. */
+   given away by its place or by being the longest or the shortest more than half the time. Review fixes (2026-12-23):
+   the fair-choice counts are pooled per context (ctx.id), not per kind, by visible length (entities decoded), and the
+   key may be the only longest or the only shortest option at most 40% of the time. */
 const DEPTH_FLOORS = { partial: [800, 40], geometric: [700, 350], nth: [600, 50], integral: [220, 95], comparison: [550, 18], alternating: [400, 230], ratio: [150, 45], mixed: [780, 240], absolute: [240, 1], interval: [600, 400] };
-const strip = s => String(s).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const strip = s => String(s).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const texOf = s => { const o = []; String(s).replace(/<annotation[^>]*>([\s\S]*?)<\/annotation>/g, (m, t) => { o.push(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); }); return o; };
 const SLIPS = [[/[-−]\s*[-−]/, 'double minus'], [/\+\s*[-−]/, '+ -'], [/(^|[^\d.\w}])1\s*(?:[a-z](?![a-z])|\\ln|\\sin|\\cos|\\sqrt|\\arctan|\\left\()/, '1 coefficient'], [/e\^\{1\}|\^\{1\}(?![\d])|\^1(?![\d.\/])/, 'power 1'], [/=\s*≈|= \\approx/, '= ≈'], [/\\frac\{[^{}]*\}\{1\}/, 'over 1']];
 test('series-lab' + ': every context has depth in problems and in final answers', () => {
@@ -157,7 +159,7 @@ test('series-lab' + ': no TeX slips, no repeated options, keys not given away by
       strs.push(x.label, x.hint || '', ...(x.options || []), ...(x.why || []));
       if (x.cell) (x.cell.mistakes || []).forEach(m => strs.push(m.why || ''));
       if (x.kind === 'choice') {
-        const P = x.options.map(strip), L = P.map(q => q.length), k = ctx.kind + ':' + x.key, o = st[k] || (st[k] = { n: 0, long: 0, short: 0, pos: {} });
+        const P = x.options.map(strip), L = P.map(q => q.length), k = ctx.id + ':' + x.key, o = st[k] || (st[k] = { n: 0, long: 0, short: 0, pos: {} });
         assert.equal(new Set(P).size, P.length, `${ctx.id} seed ${s} step ${x.key}: two options read the same`);
         o.n++; o.pos[x.correct] = (o.pos[x.correct] || 0) + 1;
         const mx = Math.max(...L), mn = Math.min(...L);
@@ -171,8 +173,8 @@ test('series-lab' + ': no TeX slips, no repeated options, keys not given away by
     }
   }
   for (const [k, o] of Object.entries(st)) {
-    assert.ok(o.long / o.n <= 0.5, `${k}: the key is the longest option ${Math.round(100 * o.long / o.n)}% of the time`);
-    assert.ok(o.short / o.n <= 0.5, `${k}: the key is the shortest option ${Math.round(100 * o.short / o.n)}% of the time`);
+    assert.ok(o.long / o.n <= 0.4, `${k}: the key is the longest option ${Math.round(100 * o.long / o.n)}% of the time`);
+    assert.ok(o.short / o.n <= 0.4, `${k}: the key is the shortest option ${Math.round(100 * o.short / o.n)}% of the time`);
     const places = Object.keys(o.pos).length; assert.ok(places >= 2, `${k}: the key is always in one place`);
     for (const c of Object.values(o.pos)) assert.ok(c / o.n <= 0.6, `${k}: one place holds the key ${Math.round(100 * c / o.n)}% of the time`);
   }

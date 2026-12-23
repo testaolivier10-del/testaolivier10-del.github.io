@@ -202,6 +202,8 @@ Briefs: `docs/tools-v2-calcbc-{series-lab,taylor-lab,euler-logistic}-brief.md`. 
   "does not apply" for all three, since a p-series has positive terms.
 - **tv2-bc2-series-direct-self** (series lab, Which test): direct and limit comparison on a series that is itself the
   benchmark (1/2ⁿ, 1/n², 1/n) draw bₙ = aₙ and say "settles it", as the old board did ("compared with itself").
+  **Changed 2026-12-23 (review: circular):** both now say "does not apply", with the reason (use the benchmark fact
+  itself); 1/√n against 1/n stays "settles it".
 - **tv2-bc2-integral-start** (series lab, Test yourself, integral): kn/(n² + c) starts at n = ⌈√c⌉ so f decreases from the
   first n; ln n/n² starts at 2 or 3 (decreasing past √e), ln n/n at 3 or 4 (past e). The condition step's right option
   says "decreasing for x ≥ n₀" for that start.

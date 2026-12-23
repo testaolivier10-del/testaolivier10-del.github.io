@@ -92,6 +92,7 @@ const agree = (tool) => {
       if (st.u < 1 || st.prog < T.STEPS[st.si]) return out;
       const Rr = T.run(st.si), last = Rr.rows[Rr.n], V = T.verdict(Rr);
       const ep = pills.find(p => /^y\(/.test(p)); if (!ep || num(ep.split('≈').pop()) !== +last.y.toFixed(4)) out.push('Euler pill ' + ep + ' vs ' + last.y);
+      { const dp = pills.find(p => /Δx = /.test(p)); if (dp && Math.abs(num(dp.split('Δx = ')[1]) - Rr.h) > 1e-12) out.push('Δx printed ' + dp + ', worked with ' + Rr.h); }
       for (let i = 0; i < Rr.n; i++) { const a = Rr.rows[i], b = Rr.rows[i + 1]; if (Math.abs(rnd(a.y + a.dy, 4) - b.y) > 1e-9) out.push('row ' + (i + 1) + ' y is not y + Δy as printed'); if (Math.abs(rnd(a.m * Rr.h, 4) - a.dy) > 1e-9) out.push('Δy is not (dy/dx)Δx as printed'); }
       const gp = pills.find(p => / (below|above) true /.test(p)); if (gp) { const g2 = num(gp.split(' ')[0]), yT = num(gp.split('true ')[1]); if (Math.abs(g2 - rnd(Math.abs(yT - last.y), 3)) > 1e-9) out.push('gap ' + gp + ' not from the printed values'); if (Math.abs(yT - rnd(T.trueY(last.x), 3)) > 1e-9) out.push('true value ' + yT); if ((yT > last.y) !== / below /.test(gp)) out.push('below/above wrong'); }
       const legs = [...document.querySelectorAll('.el2-leg.is-new')], lg = legs[legs.length - 1]; if (lg && (Math.abs(+lg.getAttribute('x2') - G.sx(last.x)) > 0.2 || Math.abs(+lg.getAttribute('y2') - G.sy(last.y)) > 0.2)) out.push('the last leg does not end at the table\'s last row');

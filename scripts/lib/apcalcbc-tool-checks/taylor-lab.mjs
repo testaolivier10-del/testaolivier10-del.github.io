@@ -99,11 +99,16 @@ export function check(data, map) {
       let Mx = C.M;
       if (Mx == null) { Mx = 0; for (let i = 0; i <= 4000; i++) { const t = c + (x1 - c) * i / 4000; Mx = Math.max(Mx, Math.abs(F.d(n + 1, t))); } num('M', Mx, 1e-9); }
       else if (keyed('which') !== 'n1') bad('the Lagrange bound uses f^(n+1)');
+      // a named function whose next Taylor term is 0 (sin with odd n, cos with even n): P_n = P_(n+1), so f^(n+2) bounds
+      // the error too and "which derivative" has two answers; never drawn (review 2026-12-23, must fix 2)
+      if (F && Math.abs(F.d(n + 1, c)) < 1e-12) bad(`f^(${n + 1})(${c}) = 0: P_${n} = P_${n + 1}, a sharper bound exists`);
       if (F && C.M != null) { let mm = 0; for (let i = 0; i <= 4000; i++) mm = Math.max(mm, Math.abs(F.d(n + 1, c + (x1 - c) * i / 4000))); if (mm > C.M + 1e-12) bad(`the given bound ${C.M} is below max |f^(n+1)| = ${mm}`); }
       const B = Mx * Math.abs(x1 - c) ** (n + 1) / fact(n + 1);
       num('B', B, 1e-9, 0);
       if (F) { let P = 0; for (let k = 0; k <= n; k++) P += F.d(k, c) / fact(k) * (x1 - c) ** k; const err = Math.abs(F.f(x1) - P); if (err > B * (1 + 1e-9)) bad(`true error ${err} exceeds the bound ${B}`); }
       const want = B < C.eps ? 'yes' : 'ng';
+      // "not guaranteed" only where the true error could reach the tolerance as far as the next nonzero term shows
+      if (F && want === 'ng') { let k = n + 1; while (Math.abs(F.d(k, c)) < 1e-12) k++; if (k > n + 1) bad('not guaranteed keyed, yet a later term gives a sharper bound'); }
       if (keyed('tol') !== want) bad(`tolerance keyed ${keyed('tol')}, bound ${B} vs ${C.eps}`);
     }
     if (p.type === 'altbound' && C.v === 'series') {
@@ -117,9 +122,22 @@ export function check(data, map) {
       if (Math.abs(S - SN) > b(n0 + C.N) * (1 + 1e-9)) bad('the error is larger than the bound');
       let N = 1; while (b(n0 + N) >= C.eps) N++;
       num('N', N, 0, 0);
-      if (keyed('why') !== 'ok') bad('the conditions are alternating signs with sizes decreasing to 0');
+      // S - S_N has the sign of the first term left out
+      const side = sg(n0 + C.N) > 0 ? 'below' : 'above';
+      if (Math.sign(S - SN) !== sg(n0 + C.N)) bad('S - S_N does not have the sign of the first term left out');
+      if (keyed('why') !== 'ok-' + side) bad(`the conditions hold and S_N is ${side} S; keyed ${keyed('why')}`);
     }
-    if (p.type === 'altbound' && C.v === 'taylor') {
+    if (p.type === 'altbound' && C.v === 'taylor' && C.f === 'exp') {
+      // e^x at a positive x: every term positive, so the Lagrange bound with M = e^x
+      const { n, x1 } = C;
+      if (!(x1 > 0)) bad('e^x at a point that is not positive');
+      const B = Math.exp(x1) * x1 ** (n + 1) / fact(n + 1);
+      num('B', B, 1e-9, 0);
+      let P = 0; for (let k = 0; k <= n; k++) P += x1 ** k / fact(k);
+      if (Math.exp(x1) - P > B * (1 + 1e-9)) bad('true error exceeds the Lagrange bound');
+      if (keyed('which') !== 'lag' || keyed('say') !== 'le') bad('the terms are all positive: the Lagrange bound, and the error is at most it');
+    }
+    if (p.type === 'altbound' && C.v === 'taylor' && C.f !== 'exp') {
       const F = FN[C.f === 'ln' ? 'lnc' : C.f], { n, x1 } = C;
       const terms = []; for (let k = 0; k < n + 30; k++) terms.push((F.co ? F.co(k) : F.d(k, 0) / fact(k)) * x1 ** k);
       let next = n + 1; while (Math.abs(terms[next]) < 1e-15) next++;
