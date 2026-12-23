@@ -216,3 +216,82 @@ No disagreement was found apart from the label shown before a pick on the Method
   adaptation and habituation.
 - Per step, not overall: the key may be the unique longest option at most 40% of the time.
 - A structural check for Part E: the key's verdict must not be the only one of its kind.
+
+## Recheck (2026-12-23)
+
+Head 8e47ac12a. Content recheck with my own scripts (the models loaded through `runtime()`, not the builder's tests) and
+reading, plus a browser check (Chromium, 1440 and 390, Premium unlocked by a test-only copy of `premium.js`).
+
+### Verdict: BLOCK (M2 fails on new content; M1, M3, M4 pass)
+
+**M1. PASS.** 600 problems (300 adaptation, 300 vision): no option set holds a cell (Rods, Cones) beside a colour
+theory, no adaptation problem draws a vision scene, no step offers both Sensory adaptation and Habituation except the
+adaptation step itself, no duplicate options. Vision steps ask "Which receptor cells" (rods, cones, two cells of other
+senses) or "Which theory" (the other colour theory, two theories of other senses).
+
+**M3. PASS** on what was asked. 6,000 Part E problems: two Yes and two No every time (the key's verdict is never the
+odd one out); the key is the unique longest option 35.1% of the time. All 18 Part E problems I read have one right
+answer. Residual tell (should): the three distractors always use fixed stems ("N participants is a large enough
+sample", "..., so the result may not hold for X", "the participants were X themselves, so..." or "the participants
+were X, who differ from Y"), so the key is the only free-written option 100% of the time; a student who has seen a
+few can pick it without reading. Fix: two or three wordings for each stem. Also the flaw option doubles its clause
+when the flaw text already has one: "No: the lecture was recorded, so a live class may differ, so the result may not
+hold for adults in their 50s." (and "the test came only a week later, so the result may not hold for longer delays,
+so the result may not hold for..."). Fix: drop the tail when `ctx.flaw` contains ", so ".
+
+**M4. PASS.** Distinct problems over 5,000 seeds: hearing 175 (place 80 scenes, frequency 95), Gestalt 40 (10 a law),
+vision 60 (15 a key), depth 49 (7 a cue), adaptation 12 and habituation 12 scenes. Generated pitches: low 33 to 98 Hz,
+high 6,000 to 16,000 Hz (the 100 Hz in the low list is the written `bass` scene); no low scene mentions the base or a
+high pitch, no high scene mentions firing rate; a/an correct. Every new depth, Gestalt, adaptation, habituation,
+vision and hearing scene read: accurate, one answer each, no myths. One small fact (should): `HEAR_LOW` `hum`, "an
+electric transformer" at 50 or 60 Hz; transformer hum is mainly at twice the mains frequency (100 or 120 Hz). Fix:
+change the source to one that really sits at 50 to 60 Hz (for example "a ship's diesel engine").
+
+**Threshold data. PASS.** 6,000 problems: the 50% point (3rd, 4th or 5th column, or halfway between two columns)
+interpolates to the key every time, and the figure's threshold line `T` equals the key every time. Pre-existing nit:
+some percents cannot come from the stated trial count (21% of 50 trials, 8% of 40).
+
+**Kind picker. PASS.** In the browser, "Parts to practice" renders in both drills at 1440 and 390; each kind
+(Article studio: whole AAQ, A and B, C and F, D and E; Evidence builder: whole EBQ, A B(i) C(i), B(ii) C(ii)) gives a
+problem of that kind (title and step count checked). No console errors.
+
+**M2. The camper fix PASSES; M2 as a whole FAILS on the new questions.** `watching-others` s4 now measures height
+climbed and its links match. Every source's `measure` is one of its keyed claims' `measures` (script, all 12
+questions). But reading all 12 questions with what the drill actually offers (I listed every "does not support"
+source in B(i) and every "does not explain" concept in B(ii) over 1,500 seeds a type), these are offered as wrong yet
+are defensible, most with feedback that is false for that source:
+
+| Question | Step | Offered as wrong | Why it is right | Fix |
+| --- | --- | --- | --- | --- |
+| expect-perceive | B(i), claim `expect` | s4 (smudged went/want in a trip sentence), about 48% of those problems | same design as s1 (B/13), which is keyed to `expect`; the data's own top-down link for s4 says the sentence guided expectation | add `expect` to s4 `supports` |
+| expect-perceive | B(ii) on s4 | Perceptual set ("No one was set up to expect a particular stimulus") | a sentence context is the textbook perceptual set case | add a `set` link for s4 |
+| attention-notice | B(i), claim `miss` | s4 (more open tasks, fewer unexpected alerts noticed) | same logic as s1, which is keyed to `miss`; the selective-attention link for s4 says exactly this | add `miss` to s4 `supports` |
+| attention-notice | B(ii) on s1 | Selective attention (feedback: "measured how fast people found a change", false for s1) | phone call holds attention, billboards missed; s2 (phone walkers) is keyed to it | add a `selective` link for s1 |
+| attention-notice | B(ii) on s2 | Cognitive load (feedback: "did not add a second task", false: a phone call) | s1 (phone while driving) is keyed to it | add a `load` link for s2 (and s0: counting passes) |
+| attention-notice | B(ii) on s4 | Inattentional blindness (feedback: "searched for something they were told to look for", false) | unexpected alerts in plain view missed while attention is on tasks | add an `inattentional` link for s4 |
+| consequences | B(ii) on s1 | Law of effect (feedback: "compared reward schedules", false for s1) | tokens follow on-task behavior, which became more frequent; s0 and s4 are keyed to it | add an `effect` link for s1 |
+| stress-health | B(ii) on s1 and s4 | Endocrine system (feedback: "did not involve a stressor that would keep stress hormones high", false: a semester of hassles, burnout) | same reasoning as the keyed s0 link (stress hormones weaken immunity) | add `endocrine` links for s1 and s4 |
+| learned-fear | B(ii) on s3 | Conditioned response (feedback: "did not measure a response to a stimulus paired with something unpleasant", false: the tone was paired with shock, sweating measured) | the CR (sweating to the tone) weakened | add a `cr` link for s3 (s1's dislike is also a CR with the same false feedback: add s1 too) |
+| group-opinions | B(ii) on s3 | Informational social influence (feedback: "the right answer was clear", false: an opinion) | like-minded posts supply new arguments, the same logic as the keyed s2 link | add an `informational` link for s3 |
+
+Every fix is a data line in `psychology/data/tools/evidence-builder.json` (then rebuild the asset copy); after them
+each of these sources still has at least one non-fitting concept to offer, and the measure rule still holds.
+
+Borderline, not blocking (judge when fixing): `rewards-motivation` (pre-existing) offers Extrinsic motivation and
+Self-determination theory as wrong for s0 and s3, though the data's own s2 links use the same crowding-out and
+autonomy logic; `expect-perceive` offers s0 (a price label) as not backing `context`; `group-opinions` offers
+Informational social influence for s4 (towel card) and Social norm for s1 (Sherif's study is the classic norm
+formation case).
+
+Should (wording, new questions):
+- `stress-health` claim `heal` says "Ongoing stress", but s3 lowers short-term stress before surgery and measures days
+  to recover. Fix: "Stress can slow the body's healing and recovery."
+- `attention-notice` s1 inattentional link: "looked right at billboards but did not see them"; the source did not
+  track gaze. Fix: "failed to notice billboards in plain view".
+- `group-opinions` s3 confirmation link ends "so discussion among people who agree made opinions more extreme": the
+  source is correlational and about reading, not discussion. Fix: "...which fits reading agreeing views going with
+  more extreme opinions".
+
+Everything else in the six new questions read as accurate and AP fit: numbers match the classic studies where one is
+copied (Cohen cold study, caregiver wounds, towel cards, Asch, the clown on a unicycle, the gorilla), consent and
+debriefing are stated where needed, and the refused claims are clearly refused.
