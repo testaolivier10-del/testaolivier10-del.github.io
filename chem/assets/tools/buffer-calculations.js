@@ -76,10 +76,12 @@
       var head = K.head({ purpose: PURPOSE.ratio, how: { label: 'Show me how', onClick: function(){ startTour(); } } });
       stage.appendChild(head.el);
       var sceneBox = document.createElement('div'); sceneBox.className = 'bc2-scene'; sceneBox.id = T.nid('bc2');
-      sceneBox.innerHTML = '<svg class="bc2-back" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"></svg><svg class="bc2-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"></svg>';
+      sceneBox.innerHTML = '<svg class="bc2-back" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"></svg><svg class="bc2-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"></svg><svg class="bc2-mov" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"></svg>';
       stage.appendChild(sceneBox);
       tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', sceneBox.id); });
-      var back = sceneBox.querySelector('.bc2-back'), svg = sceneBox.querySelector('.bc2-svg'), layer = K.layer(sceneBox);
+      // three layers: the wall behind, the still picture (glass, liquid, sheet, ruler), the moving particles on their own
+      // layer (composited apart, so a frame repaints only them) with the glass rim over them
+      var back = sceneBox.querySelector('.bc2-back'), svg = sceneBox.querySelector('.bc2-svg'), mov = sceneBox.querySelector('.bc2-mov'), layer = K.layer(sceneBox);
       var lines = document.createElement('div'); lines.className = 'bc2-lines';
       var cause = K.cause({ label: 'Why' });
       var btns = document.createElement('div'); btns.className = 'bc2-btns';
@@ -88,7 +90,7 @@
       btns.appendChild(again); lines.appendChild(cause.el); lines.appendChild(btns); stage.appendChild(lines);
       var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
       var sayT = null;
-      function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 450); }
+      function say(t){ svg.setAttribute('aria-label', PURPOSE[S.tab] + ' ' + t); clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 450); }
 
       /* ---------------------------------------------------- measuring and the geometry (px; the svg's viewBox is its size) */
       var MC = document.createElement('canvas').getContext('2d'), FAM = null;
@@ -189,7 +191,11 @@
       }
       // f = 1: the acid form (with its H); 0: the base form. The badge is the charge of the form that has one.
       function paintP(q){
-        var f = q.f, isB = P().isB, el = q.el;
+        var f = q.f, el = q.el;
+        // only what changed (a frame touches the particles that move, never all of them)
+        if(q._pf === f && q._ph === !!q.hold && q._px === q.x) return;
+        q._pf = f; q._ph = !!q.hold; q._px = q.x;
+        var isB = P().isB;
         el.setAttribute('transform', 'translate(' + f1(q.x) + ' ' + f1(q.y) + ')');
         el.querySelector('.bc2-pa').style.opacity = f;
         el.querySelector('.bc2-pbb').style.opacity = 1 - f;
@@ -236,12 +242,12 @@
         snapEvents();
         G = geo(W);
         sceneBox.style.height = G.H + 'px';
-        [back, svg].forEach(function(s){ s.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); s.setAttribute('width', G.W); s.setAttribute('height', G.H); });
+        [back, svg, mov].forEach(function(s){ s.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); s.setAttribute('width', G.W); s.setAttribute('height', G.H); });
         back.innerHTML = backHtml();
-        svg.innerHTML = '';
+        svg.innerHTML = ''; mov.innerHTML = '';
         if(S.tab === 'choose') buildChoose(); else buildVessel();
         buildControls();
-        shown.key = '';
+        shown.key = ''; shown.lk = null;
         paintAll();
         if(cue.active()) cue.place();
       }
@@ -310,13 +316,13 @@
         var cs = cellsFor(g.pool, n.cells);
         CELLS = cs.cells; R = Math.max(7, Math.min(G.wide ? 21 : 17, cs.d * 0.36));
         pg = mk('g', 'bc2-parts'); ig = mk('g', 'bc2-ions'); fx = mk('g', 'bc2-fx');
-        svg.appendChild(pg); svg.appendChild(ig); svg.appendChild(fx);
+        mov.appendChild(pg); mov.appendChild(ig); mov.appendChild(fx);
         PT = []; HIST = []; EV = [];
         for(var i = 0; i < n.p; i++){ var c = CELLS[i], q = { i: i, x: c[0], y: c[1], cell: i, f: 0, el: null, rank: i }; q.el = particleEl(p); pg.appendChild(q.el); PT.push(q); }
         setForms(true);
         replayHistory();
-        if(g.bk) svg.insertAdjacentHTML('beforeend', '<g class="bc2-rim">' + glassRim(g.bk) + '</g>');
-        if(g.lens) svg.insertAdjacentHTML('beforeend', '<circle class="bc2-lensrim" cx="' + g.lens.cx + '" cy="' + g.lens.cy + '" r="' + g.lens.r + '"/>' + txt(g.lens.cx, g.lens.cy - g.lens.r - 9, 'bc2-lab', 'Inside the flask', 'middle'));
+        if(g.bk) mov.insertAdjacentHTML('beforeend', '<g class="bc2-rim">' + glassRim(g.bk) + '</g>');
+        if(g.lens) mov.insertAdjacentHTML('beforeend', '<circle class="bc2-lensrim" cx="' + g.lens.cx + '" cy="' + g.lens.cy + '" r="' + g.lens.r + '"/>' + txt(g.lens.cx, g.lens.cy - g.lens.r - 9, 'bc2-lab', 'Inside the flask', 'middle'));
         // the key: one particle of each form, with its formula, under or beside the vessel
         svg.insertAdjacentHTML('beforeend', keyHtml());
         if(g.sheet) svg.insertAdjacentHTML('beforeend', '<g class="bc2-sheet"></g>');
@@ -749,8 +755,8 @@
         var sh = svg.querySelector('.bc2-sheet');
         if(sh){ var html = S.tab === 'ratio' ? sheetRatio(c) : S.tab === 'moles' ? sheetMoles(c) : sheetHalf(c); var key = S.tab + ':' + JSON.stringify(c); if(key !== shown.key){ sh.innerHTML = html; shown.key = key; setCause(c); } }
         // the liquid rises by the millilitres added
-        if(S.tab === 'moles'){ var lv = G.full - Math.abs(c.k) / X.add.M * G.mlPx, lq = svg.querySelector('.bc2-liq'), lt = svg.querySelector('.bc2-liqtop'); if(lq){ lq.setAttribute('y', f1(lv)); lq.setAttribute('height', f1(G.bk.y1 - 2 - lv)); lt.setAttribute('d', 'M' + f1(G.bk.x0 + 2) + ' ' + f1(lv) + 'H' + f1(G.bk.x1 - 2)); } }
-        if(S.tab === 'half'){ var fl = G.flask, V = X.titr.Va + c.k * stepML(), frac = V / 100, ly = fl.y1 - 2 - frac * fl.h * 0.62; var fq = svg.querySelector('.bc2-fliq'); if(fq){ fq.setAttribute('y', f1(ly)); fq.setAttribute('height', f1(fl.y1 - ly)); } }
+        if(S.tab === 'moles' && shown.lk !== c.k){ shown.lk = c.k; var lv = G.full - Math.abs(c.k) / X.add.M * G.mlPx, lq = svg.querySelector('.bc2-liq'), lt = svg.querySelector('.bc2-liqtop'); if(lq){ lq.setAttribute('y', f1(lv)); lq.setAttribute('height', f1(G.bk.y1 - 2 - lv)); lt.setAttribute('d', 'M' + f1(G.bk.x0 + 2) + ' ' + f1(lv) + 'H' + f1(G.bk.x1 - 2)); } }
+        if(S.tab === 'half' && shown.lk !== c.k){ shown.lk = c.k; var fl = G.flask, V = X.titr.Va + c.k * stepML(), frac = V / 100, ly = fl.y1 - 2 - frac * fl.h * 0.62; var fq = svg.querySelector('.bc2-fliq'); if(fq){ fq.setAttribute('y', f1(ly)); fq.setAttribute('height', f1(fl.y1 - ly)); } }
       }
       function setCause(c){
         var p = P(), HA = plain(p.HA), A = plain(p.A), parts, lead = '';
@@ -975,15 +981,16 @@
     }
     // the pH scale with the target and, after the pick, each pair's pKa and useful range
     function rulerSvg(f, W, show){
-      var L = 22, Rm = 22, lo = 2, hi = 12, rows = show ? f.cands.length : 0, H = 64 + rows * 22;
-      var X = function(p){ return L + (p - lo) / (hi - lo) * (W - L - Rm); }, ay = 40 + rows * 22;
+      var L = 22, Rm = 22, lo = 2, hi = 12, rows = show ? f.cands.length : 0, H = 80 + rows * 22;
+      var X = function(p){ return L + (p - lo) / (hi - lo) * (W - L - Rm); }, ay = 56 + rows * 22;
       var cs = f.cands.slice().sort(function(a, b){ return a.pKa - b.pKa; });
       var g = ['<svg class="chem-svg bc2-qsvg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('pH scale from 2 to 12 with the target pH ' + T.F(f.target, 2) + (show ? '. Useful ranges: ' + cs.map(function(c){ return plain(c.HA) + ' pKa ' + T.F(c.pKa, 2); }).join(', ') + '.' : '.')) + '">'];
-      if(show) cs.forEach(function(c, i){ var y = 22 + i * 22, x0 = X(Math.max(lo, c.pKa - 1)), x1 = X(Math.min(hi, c.pKa + 1)), lit = Math.abs(c.pKa - f.target) <= 1;
-        g.push('<rect class="bc2-qband' + (lit ? ' is-lit' : '') + '" x="' + f1(x0) + '" y="' + (y - 6) + '" width="' + f1(x1 - x0) + '" height="8" rx="4"/><circle class="bc2-qpk" cx="' + f1(X(c.pKa)) + '" cy="' + (y - 2) + '" r="3.5"/><text class="tick" x="' + f1(Math.min(W - Rm - 2, x1 + 6)) + '" y="' + (y + 2) + '"' + (x1 + 60 > W - Rm ? ' text-anchor="end"' : '') + '>' + esc(plain(c.HA)) + ' ' + T.F(c.pKa, 2) + '</text>'); });
+      if(show) cs.forEach(function(c, i){ var y = 40 + i * 22, x0 = X(Math.max(lo, c.pKa - 1)), x1 = X(Math.min(hi, c.pKa + 1)), lit = Math.abs(c.pKa - f.target) <= 1;
+        g.push('<rect class="bc2-qband' + (lit ? ' is-lit' : '') + '" x="' + f1(x0) + '" y="' + (y - 6) + '" width="' + f1(x1 - x0) + '" height="8" rx="4"/><circle class="bc2-qpk" cx="' + f1(X(c.pKa)) + '" cy="' + (y - 2) + '" r="3.5"/>' + (x1 + 84 <= W - Rm ? '<text class="tick" x="' + f1(x1 + 6) + '" y="' + (y + 2) + '">' : '<text class="tick" x="' + f1(x0 - 6) + '" y="' + (y + 2) + '" text-anchor="end">') + esc(plain(c.HA)) + ' ' + T.F(c.pKa, 2) + '</text>'); });
       g.push('<line class="axis" x1="' + L + '" x2="' + (W - Rm) + '" y1="' + ay + '" y2="' + ay + '"/>');
       for(var p = lo; p <= hi; p++) g.push('<line class="axis" x1="' + f1(X(p)) + '" x2="' + f1(X(p)) + '" y1="' + (ay - 4) + '" y2="' + (ay + 4) + '"/><text class="tick" x="' + f1(X(p)) + '" y="' + (ay + 18) + '" text-anchor="middle">' + p + '</text>');
-      g.push('<path class="bc2-qtg" d="M' + f1(X(f.target)) + ' 6V' + (ay + 2) + '"/><text class="lbl" x="' + f1(X(f.target)) + '" y="' + (ay + 34 > H ? H - 2 : ay + 34) + '" text-anchor="middle"></text>');
+      var tx = X(f.target), right = tx > W - 140;
+      g.push('<path class="bc2-qtg" d="M' + f1(tx) + ' 4V' + (ay + 2) + '"/><text class="lbl" x="' + f1(right ? tx - 7 : tx + 7) + '" y="15"' + (right ? ' text-anchor="end"' : '') + '>target pH ' + T.F(f.target, 2) + '</text>');
       g.push('</svg>');
       return g.join('');
     }

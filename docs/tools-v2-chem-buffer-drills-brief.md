@@ -152,7 +152,35 @@ or the highest of the four often enough (not "always the middle one").
 
 ## Checks run (2026-12-23)
 
-See the end of this file (filled in when the round's checks finish).
+Run as the round's brief asked (2 cores: only these):
+- `node --test` on `scripts/test/apchem-buffer-calculations.test.mjs` (11 pass) and the AP® Chemistry tool tests
+  (`apchem-tools`, `apchem-tool-depth`, `apchem-tool-review-fixes`, `-lean2`): 48 pass in all.
+- `check-apchem-content` (0 failing, the new validator included), `build-apchem --check` (359 files).
+- `check-site`: OK (the page added to `sitemap.xml` and `scripts/sitemap-dates.json` by hand, with its real content hash,
+  so other pages' dates do not churn; `build-sitemap --check` lists all 2117 pages). `check-weight --check`: all 665
+  budgets in range.
+- `check-tool-use` with a local, uncommitted copy listing only this page: tool-open, tool-touch(explore),
+  tool-mode(quiz), tool-use; nothing sent under automation. `scripts/check-tool-use.mjs` is unchanged.
+- `check-legibility chem/tools/buffer-calculations.html`: nothing flagged (it renders the page as a visitor without
+  Premium sees it).
+- The sweep at 390 × 844 and 1440 × 900, light and dark (the dark run asserts the page is dark): 112 states and about
+  3,300 checks per width, 0 failures. States: Ratio at 2, 6, 11, 16, 20 for the three buffers; Moles first at −8 to +8
+  (5 mmol) and −13, −4, 10, 12 (ammonia, 10 mmol); Halfway at 0, 1, 5, 10, 19, 20, 21, 32 (acetic acid, ammonia) and HOCl
+  at 10 and 26; Choose at 3.2, 4.0, 5.0, 6.0 (no pair), 7.3, 9.0, 11.0; the Ratio takeaway; the first visit cue; the
+  screen fit; Test yourself. Checked at each: clipping, 4 px between texts, no text under 11 px (subscripts included),
+  tap targets, the agree probe (counts drawn = the sheet = the cause line; the After row = the drops landed; the dot on
+  the curve at the drawn volume; the marks only once reached; the best bottle and the cylinders' volumes give the target
+  within 0.006), the phone cause line two rows at one height, no sideways scroll, no console errors. After the states:
+  every frame of a fast run (Moles first +8 then back to −3, Halfway 24 then 6 with ammonia, Ratio 20 then 3) has the
+  table, the counts and the sheet equal to what is drawn (this found two bugs, fixed: an undo that re-picked the drop
+  already going back, and a particle freed while its H was still returning); a real pointer drag to +4 lands 4 drops;
+  leaving for Test yourself mid run lands every drop and stops; coming back agrees.
+- Perf (`--perf`, CPU × 4, Moles first 10 mmol, +13 then −13): 390 median 16.7 ms, p95 33.3 ms; 1440 median 16.7 ms, p95
+  33.4 ms. The particles have their own composited svg layer (the first build, all in one svg, had p95 66.7 ms at 1440).
+- Choose's balance (1200 problems): the key is the only longest option 23% and the only shortest 22% of the time; no
+  pair is the key in more than 29% of the problems it appears in.
+- Looked at by eye: every tab at 390 and 1440, light and dark; Test yourself's table, curve (with a wrong answer: "Not
+  yet" and the hint ladder show on screen, not only to a screen reader) and ruler figures.
 
 ## Not done, and what I am not happy with
 

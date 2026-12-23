@@ -2521,7 +2521,7 @@
     steps.push({ key: 'pick', kind: 'choice', label: 'Which pair makes the best buffer at pH ' + F(target, 2) + '?', options: cands.map(pairLabel), correct: 0, practice: '6.F',
       why: cands.map(function(q, k){ var pk = F(q.pKa, 2); return k === 0 ? 'Its pK<sub>a</sub> (' + pk + ') is nearest the target, so the ratio it needs is closest to 1: the most capacity both ways.'
         : 'Its pK<sub>a</sub> is ' + pk + (q.isB ? ' (14.00 − pK<sub>b</sub>)' : '') + ', ' + F(Math.abs(q.pKa - target), 2) + ' from the target' + (Math.abs(q.pKa - target) > 1 ? ': outside its useful range, pK<sub>a</sub> ± 1.' : ': it would work, but less well than a pair with pK<sub>a</sub> nearer ' + F(target, 2) + '.'); }) });
-    var pk = pkaStep(p); pk.label = 'pK<sub>a</sub> of ' + p.HA + ' (the pair you picked)';
+    var pk = pkaStep(p); pk.label = 'pK<sub>a</sub> of ' + p.HA + ' (the best pair)';
     steps.push(pk);
     steps.push({ key: 'ratio', kind: 'num', label: 'Ratio [' + p.A + '] / [' + p.HA + '] for pH ' + F(target, 2), hint: 'ratio = 10<sup>(pH − pK<sub>a</sub>)</sup>.', practice: '5.F',
       cell: relCell(rat, Math.pow(10, target - p.pK2), [{ value: 1 / rat, why: 'Upside down: base form over acid form.' }, { value: Math.exp(target - p.pKa), why: 'Undo a base-10 log with 10<sup>x</sup>, not e<sup>x</sup>.' }, { value: target - p.pKa, why: 'That is log(ratio). Raise 10 to that power.' }], 0.03) });
