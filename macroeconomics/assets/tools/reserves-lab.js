@@ -106,16 +106,16 @@
 
     /* ---------------------------------------------------- Ample: the knobs on the reserve market */
     function grect(){ return Gm ? Gm.graph : null; }
-    var kI = K.handle(layer, { key: 'apmacro-rlx-iorb', label: 'IORB rate: drag the flat part of reserve demand up or down (arrow keys move it 0.25 point)', value: 3, min: 1, max: 5, step: 0.25,
+    var kI = K.handle(layer, { key: 'apmacro-rlx-iorb', label: 'IORB rate: drag the flat part of reserve demand up or down (arrow keys move it 0.25 point)', value: 3, min: 1.5, max: 5, step: 0.25,
       at: function(v){ var r = grect(); if(!r) return null; var m = E.map(r); return [m.X(5.5), m.Y(v)]; },
-      pick: function(x, y){ var r = grect(); if(!r) return null; var m = E.map(r); return clamp(Math.round(m.gy(y) * 4) / 4, 1, 5); },
+      pick: function(x, y){ var r = grect(); if(!r) return null; var m = E.map(r); return clamp(Math.round(m.gy(y) * 4) / 4, 1.5, 5); },
       dir: function(){ return 90; }, tag: function(v){ return 'IORB ' + pc(v); }, tagSide: function(){ return 'up'; }, chipSide: function(){ return 'right'; },
       bounds: function(){ return Gm ? [0, 0, Gm.W, Gm.H] : null; },
       valuetext: function(v){ return 'IORB rate ' + pc(v) + '; policy rate ' + pc(rateAmple(v, st.a.R)); },
       onStart: function(){ startDrag('iorb'); }, onInput: function(v){ hideCue(true); tourDid('iorb'); st.a.iorb = v; st.a.last = 'iorb'; ease(); }, onEnd: function(){ endDrag(); } });
-    var kR = K.handle(layer, { key: 'apmacro-rlx-res', label: 'Reserves: drag reserve supply right (the central bank buys bonds) or left (it sells them); arrow keys move $0.1 trillion', value: 7, min: 1, max: 9, step: 0.25, quiet: true,
+    var kR = K.handle(layer, { key: 'apmacro-rlx-res', label: 'Reserves: drag reserve supply right (the central bank buys bonds) or left (it sells them); arrow keys move $0.1 trillion', value: 7, min: 1.5, max: 9, step: 0.25, quiet: true,
       at: function(v){ var r = grect(); if(!r) return null; var m = E.map(r); return [m.X(v), m.Y(2.1)]; },
-      pick: function(x){ var r = grect(); if(!r) return null; var m = E.map(r); return clamp(Math.round(m.gx(x) * 4) / 4, 1, 9); },
+      pick: function(x){ var r = grect(); if(!r) return null; var m = E.map(r); return clamp(Math.round(m.gx(x) * 4) / 4, 1.5, 9); },
       dir: function(){ return 0; }, tag: function(v){ return tril(v).replace(' trillion', 'T'); }, tagSide: function(){ return 'right'; },
       valuetext: function(v){ return 'Reserves ' + tril(v) + (v < 4 ? ': scarce, on the steep part of reserve demand' : ': ample, on the flat part') + '; policy rate ' + pc(rateAmple(st.a.iorb, v)); },
       onStart: function(){ startDrag('R'); }, onInput: function(v){ hideCue(true); tourDid('res'); st.a.R = v; st.a.last = 'R'; ease(); }, onEnd: function(){ endDrag(); } });
@@ -144,11 +144,12 @@
 
     var cueA = K.cue(layer, { key: 'apmacro-rlx', text: 'Drag IORB up or down', side: 'left', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(5.5) - 20, m.Y(st.a.si) + 46]; } });
     var cueL = K.cue(layer, { key: 'apmacro-rlx-l', text: 'Drag the bond desk', side: 'right', at: function(){ return Gm && Gm.desk ? [Gm.desk.x1 + 16, Gm.desk.y] : [0, 0]; } });
-    function cueNow(){ return st.tab === 'ample' ? cueA : cueL; }
-    function hideCue(u){ [cueA, cueL].forEach(function(c){ if(c.active()) c.hide(u); }); }
+    var cueAp = K.cue(layer, { key: 'apmacro-rlx', text: 'Drag IORB', side: 'left', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(5.5) - 20, m.Y(st.a.si) - 40]; } });
+    function cueNow(){ return st.tab === 'ample' ? (Gm && Gm.phone ? cueAp : cueA) : cueL; }
+    function hideCue(u){ [cueA, cueAp, cueL].forEach(function(c){ if(c.active()) c.hide(u); }); }
 
     function setTab(v){
-      cancelAnimationFrame(raf); raf = 0; var had = [cueA, cueL].some(function(c){ return c.active(); }); hideCue(false);
+      cancelAnimationFrame(raf); raf = 0; var had = [cueA, cueAp, cueL].some(function(c){ return c.active(); }); hideCue(false);
       st.tab = v; head.purpose(PURPOSE[v]); stopTour();
       try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
       xfade(); layoutNow(true); refHtml(); if(had) cueNow().show();
@@ -208,7 +209,7 @@
       bg += fedBld(fx, gy, fw, fh);
       bg += tx(fx + fw / 2, gy + 17, 'Central bank', 'rlx-name', 'middle', f);
       // the board: IORB (set by the bank) and the policy rate (where reserve supply meets reserve demand), read off the drawn curves
-      var bx = fx + fw + (g.phone ? 10 : 22), bw = Math.min(g.phone ? S.x1 - bx - 6 : 270, S.x1 - bx - 8), lh = f + 9, by = S.y0 + (g.phone ? 8 : 16);
+      var bx = fx + fw + (g.phone ? 10 : 22), bw = Math.min(g.phone ? S.x1 - bx - 6 : 270, S.x1 - bx - 8), lh = f + 12, by = S.y0 + (g.phone ? 8 : 16);
       var rows = [['IORB rate', pc(A.si)], ['Policy rate', pc(rate)], ['Bank loans', pc(rate + 3)]];
       bg += '<rect class="rlx-board" x="' + f1(bx) + '" y="' + f1(by) + '" width="' + f1(bw) + '" height="' + f1(rows.length * lh + 10) + '" rx="8"/>';
       rows.forEach(function(r, i){ var y = by + 6 + (i + 0.72) * lh; fg += tx(bx + 10, y, r[0], 'rlx-bl' + (i === 1 ? ' is-rate' : ''), 'start', f) + tx(bx + bw - 10, y, r[1], 'rlx-bv' + (i === 1 ? ' is-rate' : i === 0 ? ' is-iorb' : ''), 'end', f); });
@@ -224,8 +225,7 @@
         fg += vault(cx - vw / 2, vBot, vw, n, per, bh).svg; drawn += n;
       }
       g.bars = drawn;
-      fg += tx((b0 + b1) / 2, g.phone ? S.y1 - 8 : Math.min(S.y1 - 12, vBot + 24), (g.phone ? 'Reserves ' : 'Bank reserves ') + tril(A.sR) + (g.phone ? '' : ' (1 bar = $0.1 trillion)'), 'rlx-res', 'middle', f);
-      if(g.phone) fg += tx(fx + fw / 2, gy + 17 + f + 4, '1 bar = $0.1T', 'rlx-key', 'middle', 11);
+      fg += tx(g.phone ? (S.x0 + S.x1) / 2 : (b0 + b1) / 2, g.phone ? S.y1 - 8 : Math.min(S.y1 - 12, vBot + 24), (g.phone ? 'Reserves ' + tril(A.sR) + ' · 1 bar = $0.1T' : 'Bank reserves ' + tril(A.sR) + ' (1 bar = $0.1 trillion)'), 'rlx-res', 'middle', f);
       gBg.innerHTML = bg;
       // the reserve market: reserve demand flat at the IORB rate, reserve supply where the central bank put it
       var b = A.b, spec = { kind: 'reserves', start: { RD: b.iorb - 3, RS: b.R - 7 } }, sh = { RD: A.si - b.iorb, RS: A.sR - b.R };
@@ -236,7 +236,9 @@
       // the two worlds drawn under the curves: reserve demand is steep where reserves are scarce, flat where they are ample
       zone += '<rect class="rlx-zone is-scarce" x="' + f1(m.X(0)) + '" y="' + f1(m.Y(10)) + '" width="' + f1(m.X(4) - m.X(0)) + '" height="' + f1(m.Y(0) - m.Y(10)) + '"/>';
       zone += '<rect class="rlx-zone is-ample" x="' + f1(m.X(4)) + '" y="' + f1(m.Y(10)) + '" width="' + f1(m.X(10) - m.X(4)) + '" height="' + f1(m.Y(0) - m.Y(10)) + '"/>';
-      zone += tx(m.X(2), m.Y(0) - 8, 'Scarce', 'rlx-zt', 'middle', 12) + tx(m.X(7.6), m.Y(0) - 8, 'Ample', 'rlx-zt', 'middle', 12);
+      // each word where it is farthest from both drawn positions of reserve supply (and their labels)
+      function spot(a, z){ var best = a, bd = -1; for(var x = a; x <= z + 1e-9; x += 0.2){ var d = Math.min(Math.abs(x - A.sR), Math.abs(x - b.R)); if(d > bd){ bd = d; best = x; } } return best; }
+      zone += tx(m.X(spot(0.9, 3.1)), m.Y(0) - 14, 'Scarce', 'rlx-zt', 'middle', 12) + tx(m.X(spot(4.9, 9.1)), m.Y(0) - 14, 'Ample', 'rlx-zt', 'middle', 12);
       if(!(settled && moved)){ var yx = scarce ? rate : A.si; zone += ''; gsvg += '<circle class="rlx-now" cx="' + f1(m.X(A.sR)) + '" cy="' + f1(m.Y(yx)) + '" r="5"/>'; }
       gFg.innerHTML = fg + zone + gsvg;
       kI.place(); kR.place(); kI.value(A.iorb); kR.value(A.R);
@@ -284,8 +286,8 @@
       var sx0 = fx + fw + (ph ? 10 : 28), sgw = ph ? 50 : 84, gap = ph ? 6 : 16, sTop = top + (ph ? 34 : 34), sBot = gy - (ph ? 12 : 20);
       [['Discount', 'rate', kD, 2.5, 4.5, L.disc], ['Reserve', 'ratio', kQ, 10, 25, L.rr * 100]].forEach(function(sg, i){
         var x = sx0 + i * (sgw + gap), cxs = x + sgw / 2;
-        bg += '<rect class="rlx-sign" x="' + f1(x) + '" y="' + f1(sTop - 30) + '" width="' + f1(sgw) + '" height="' + f1(sBot - sTop + 44) + '" rx="7"/>';
-        fg += tx(cxs, sTop - 17, sg[0], 'rlx-sgn', 'middle', ph ? 11 : 12) + tx(cxs, sTop - 4, sg[1], 'rlx-sgn', 'middle', ph ? 11 : 12);
+        bg += '<rect class="rlx-sign" x="' + f1(x) + '" y="' + f1(sTop - 38) + '" width="' + f1(sgw) + '" height="' + f1(sBot - sTop + 52) + '" rx="7"/>';
+        fg += tx(cxs, sTop - 25, sg[0], 'rlx-sgn', 'middle', ph ? 11 : 12) + tx(cxs, sTop - 5, sg[1], 'rlx-sgn', 'middle', ph ? 11 : 12);
         bg += '<rect class="rlx-slot" x="' + f1(cxs - 3) + '" y="' + f1(sTop + 8) + '" width="6" height="' + f1(sBot - sTop - 8) + '" rx="3"/>';
         sg[2].place([cxs, sBot, cxs, sTop + 8], i === 0 ? 'left' : 'right');
       });
@@ -338,13 +340,13 @@
       var t = st.tab;
       kI.hide(t !== 'ample'); kR.hide(t !== 'ample'); kB.hide(t !== 'limited'); kD.hide(t !== 'limited'); kQ.hide(t !== 'limited');
       if(t === 'ample') paintAmple(); else paintLimited();
-      [cueA, cueL].forEach(function(c){ if(c.active()) c.place(); });
+      [cueA, cueAp, cueL].forEach(function(c){ if(c.active()) c.place(); });
     }
     function layoutNow(force){
       var W = Math.round(sceneBox.getBoundingClientRect().width);
       if(!W) return;
       var H0 = availH(W < 700);
-      if(!force && W === lastW && H0 === lastH && Gm){ [cueA, cueL].forEach(function(c){ if(c.active()) c.place(); }); return; }
+      if(!force && W === lastW && H0 === lastH && Gm){ [cueA, cueAp, cueL].forEach(function(c){ if(c.active()) c.place(); }); return; }
       lastW = W; lastH = H0; Gm = geo(W);
       sceneBox.style.height = Gm.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Gm.H);
       paint();

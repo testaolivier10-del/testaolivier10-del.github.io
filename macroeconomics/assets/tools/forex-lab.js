@@ -138,7 +138,7 @@
     resetB.addEventListener('click', function(){ hideCue(true); st.ev = null; sel.value = ''; if(st.tab === 'bop'){ st.rb = st.r; st.r = 3; kR.value(3); } else { st.b = { d: st.d, s: st.s }; st.d = 0; st.s = 0; } ease(); });
     vSw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.view = b.getAttribute('data-v'); [].forEach.call(vSw.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); }); xfade(); paint(); });
 
-    var cueM = K.cue(layer, { key: 'apmacro-fxx', text: 'Drag demand, or pick a change', side: 'right', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(E.xAt('down', st.sd, 7.6)) + 20, m.Y(7.6) + 44]; } });
+    var cueM = K.cue(layer, { key: 'apmacro-fxx', text: 'Drag a curve', side: 'right', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(E.xAt('down', st.sd, 7.6)) + 24, m.Y(7.6) + 26]; } });
     var cueB = K.cue(layer, { key: 'apmacro-fxx-b', text: 'Drag Valdor’s rate', side: 'right', at: function(){ return Gm && Gm.knob ? [Gm.knob.x0 + (Gm.knob.x1 - Gm.knob.x0) * (st.r - 1) / 4 + 22, Gm.knob.y + 26] : [0, 0]; } });
     function cueNow(){ return st.tab === 'market' ? cueM : cueB; }
     function hideCue(u){ [cueM, cueB].forEach(function(c){ if(c.active()) c.hide(u); }); }
@@ -196,11 +196,11 @@
       o += bank(S.x0 + 10, sea - 2, bw, bh, 'is-v') + bank(S.x1 - 10 - bw, sea - 2, bw, bh, 'is-l');
       for(var k = 0; k < (ph ? 1 : 3); k++){ var hw = ph ? 16 : 22; o += house(S.x0 + 22 + bw + k * (hw + 8), sea - 2, hw, ph ? 16 : 22, k) + house(S.x1 - 22 - bw - hw - k * (hw + 8), sea - 2, hw, ph ? 16 : 22, k + 1); }
       var t = '';
-      t += tx(S.x0 + 10 + bw / 2, sea + 18, 'Valdor', 'fxx-cn is-v', 'middle', f + 1);
-      t += tx(S.x1 - 10 - bw / 2, sea + 18, 'Lumar', 'fxx-cn is-l', 'middle', f + 1);
-      if(!ph){ t += tx(S.x0 + 10 + bw / 2, sea + 18 + f + 4, 'pays in vals', 'fxx-cs', 'middle', 11.5); t += tx(S.x1 - 10 - bw / 2, sea + 18 + f + 4, 'pays in lums', 'fxx-cs', 'middle', 11.5); }
+      t += tx(S.x0 + 10 + bw / 2, sea + 20, 'Valdor', 'fxx-cn is-v', 'middle', f + 1);
+      t += tx(S.x1 - 10 - bw / 2, sea + 20, 'Lumar', 'fxx-cn is-l', 'middle', f + 1);
+      if(!ph){ t += tx(S.x0 + 10 + bw / 2, sea + 22 + f + 8, 'pays in vals', 'fxx-cs', 'middle', 11.5); t += tx(S.x1 - 10 - bw / 2, sea + 22 + f + 8, 'pays in lums', 'fxx-cs', 'middle', 11.5); }
       // the exchange board on the pier in the middle: one rate is 1 ÷ the other
-      var bx = (S.x0 + S.x1) / 2, bdw = ph ? 150 : 210, lh = f + 8, bdy = S.y0 + 8;
+      var bx = (S.x0 + S.x1) / 2, bdw = ph ? 150 : 210, lh = f + 12, bdy = S.y0 + 6;
       o += '<rect class="fxx-board" x="' + f1(bx - bdw / 2) + '" y="' + f1(bdy) + '" width="' + f1(bdw) + '" height="' + f1(2 * lh + 10) + '" rx="8"/>';
       o += '<rect class="fxx-post" x="' + f1(bx - 3) + '" y="' + f1(bdy + 2 * lh + 10) + '" width="6" height="' + f1(Math.max(0, sea - bdy - 2 * lh - 10)) + '"/>';
       t += tx(bx, bdy + 6 + 0.74 * lh, '1 val = ' + r2(p) + ' lums', 'fxx-bv is-v', 'middle', f) + tx(bx, bdy + 6 + 1.74 * lh, '1 lum = ' + r2(1 / p) + ' vals', 'fxx-bv is-l', 'middle', f);
@@ -217,7 +217,7 @@
         var n = clamp(Math.round(Math.abs(flow)), 1, 8);
         o += '<path class="fxx-flow" d="M' + f1(a) + ' ' + f1(y0) + 'Q' + f1((a + b) / 2) + ' ' + f1(top - 20) + ' ' + f1(b) + ' ' + f1(y0) + '" marker-end="url(#fxx-ah)"/>';
         for(var i = 0; i < n; i++){ var tt = (i + 1) / (n + 1), qx = (1 - tt) * (1 - tt) * a + 2 * (1 - tt) * tt * (a + b) / 2 + tt * tt * b, qy = (1 - tt) * (1 - tt) * y0 + 2 * (1 - tt) * tt * (top - 20) + tt * tt * y0; o += '<rect class="fxx-cash" x="' + f1(qx - 8) + '" y="' + f1(qy - 5) + '" width="16" height="10" rx="2"/>'; }
-        t += tx((a + b) / 2 + (ph ? 0 : 0), Math.max(S.y0 + 2 * lh + 32, top - 6 + 22), (flow > 0 ? 'Capital into Valdor' : 'Capital out of Valdor'), 'fxx-lab is-cap', 'middle', ph ? 11.5 : f);
+        t += tx(b + (flow > 0 ? bw * 0.5 + 10 : -bw * 0.5 - 10), y0 - bh * 0.15 - 30, (flow > 0 ? 'Capital into Valdor' : 'Capital out of Valdor'), 'fxx-lab is-cap', flow > 0 ? 'start' : 'end', ph ? 11.5 : f);
       }
       g.crates = { ex: ex, im: im };
       return { bg: '<defs><marker id="fxx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fxx-ahead"/></marker></defs>' + o, fg: t };
@@ -276,12 +276,12 @@
       fg += tx(x3, k.y + 24, 'Lumar 3%', 'fxx-cs', 'middle', 11.5) + tx(k.x0 - 10, k.y + 4, '1%', 'fxx-cs', 'end', 11.5) + tx(k.x1 + 10, k.y + 4, '5%', 'fxx-cs', 'start', 11.5);
       kR.place([k.x0, k.y, k.x1, k.y]); kR.value(st.r);
       // the ledger: the financial account and the current account, drawn from a zero line; they sum to zero
-      var L = g.led, cx = (L.x0 + L.x1) / 2, half = (L.x1 - L.x0) / 2 - (ph ? 16 : 30), sc = half / 40, rowH = ph ? 66 : Math.min(84, (L.y1 - L.y0) / 3.2);
+      var L = g.led, cx = (L.x0 + L.x1) / 2, half = (L.x1 - L.x0) / 2 - (ph ? 44 : 60), sc = half / 40, rowH = ph ? 66 : Math.min(84, (L.y1 - L.y0) / 3.2);
       bg += '<rect class="fxx-led" x="' + f1(L.x0) + '" y="' + f1(L.y0) + '" width="' + f1(L.x1 - L.x0) + '" height="' + f1(rowH * 2 + (ph ? 62 : 70)) + '" rx="10"/>';
       fg += tx(L.x0 + 12, L.y0 + 20, 'Valdor’s balance of payments (billions of vals)', 'fxx-lh', 'start', f);
       var rows = [['Financial account', fa, fa > 0 ? 'capital flows in' : fa < 0 ? 'capital flows out' : 'no net flow', 'fa'], ['Current account', ca, ca < 0 ? 'net exports fall' : ca > 0 ? 'net exports rise' : 'no change', 'ca']];
       rows.forEach(function(r, i){
-        var yy = L.y0 + 34 + i * rowH, by = yy + (ph ? 22 : 24), w = Math.abs(r[1]) * sc, x = r[1] >= 0 ? cx : cx - w;
+        var yy = L.y0 + 34 + i * rowH, by = yy + (ph ? 30 : 32), w = Math.abs(r[1]) * sc, x = r[1] >= 0 ? cx : cx - w;
         fg += tx(L.x0 + 12, yy + 10, r[0] + ': ' + r[2], 'fxx-lr is-' + r[3], 'start', f);
         bg += '<rect class="fxx-bar is-' + r[3] + '" x="' + f1(x) + '" y="' + f1(by - 9) + '" width="' + f1(Math.max(0.5, w)) + '" height="18" rx="4"/>';
         var vtxt = (r[1] > 0 ? '+' : r[1] < 0 ? '−' : '') + Math.abs(Math.round(r[1])) ;
