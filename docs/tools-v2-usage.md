@@ -172,3 +172,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | calcbc1 recheck | 217,962 | 4,860,405 |
 | 2026-12-23 | phys3 builder (lab design, rotation, scaling) | 644,398 | 5,504,803 |
 | 2026-12-23 | phys3 review | 312,818 | 5,817,621 |
+| 2026-12-23 | bio4 builder (cell cycle, signal) | 647,313 | 6,464,934 |
