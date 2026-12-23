@@ -1,16 +1,15 @@
 /* Lab design (the Experimental Design and Analysis trainer; docs/apphys-spec.md
-   section 6). OWNED BY THIS TOOL ONLY. Job: plan a measurement, take noisy
-   data, find the graph that makes a straight line, and read what its slope
-   means.
+   section 6). OWNED BY THIS TOOL ONLY. Job: plan a measurement, take data that
+   scatter like real data, find the graph that makes a straight line, read what
+   its slope means, and see what a measuring slip does to the result.
 
-   Explore: a lab bench drawn for each experiment (cart on a ramp with a
-   motion detector, pendulum and stopwatch, spring with slotted masses, cart
-   and hanging mass, falling mass unwinding a pulley, cylinder on a spring
-   scale in a liquid). Take readings one at a time (each with its
-   instrument's seeded scatter, ApPhysMath.labDesign.measure), see them in a
-   table and on a graph, choose what to plot, get the least-squares line
-   (slope and intercept) and what the slope means. For the pendulum, vary the
-   bob's mass or the release angle instead and see what (does not) change.
+   Explore (tools v2, docs/tools-v2-phys-lab-design-brief.md): tabs Straighten
+   and Mistakes on the shared kit (explore2 below). A lab bench (pendulum, cart
+   on a ramp, mass on a spring) beside graph paper; the setting is dragged on
+   the picture, the photogate times each run, the point flies to the graph, the
+   axis names cycle what is plotted. The first version's six benches, data
+   table and pendulum mass and angle variables are in "?" and Test yourself
+   (the brief lists each); bench() and drillBench() still draw Test yourself.
 
    Test yourself: ApPhysTools.drill on ApPhysMath.labDesign.generate: the
    independent variable, the instruments, what to plot, the slope from the
@@ -486,6 +485,7 @@
       if(!meas || !meas.isConnected){ meas = document.createElementNS(NSV, 'text'); svg.appendChild(meas); meas.setAttribute('x', -999); meas.setAttribute('y', -999); }
       meas.setAttribute('class', 'ld2-l' + (cls ? ' ' + cls : '')); meas.innerHTML = s;
       var w = 0; try{ w = meas.getBBox().width; }catch(e){} if(!w) w = s.replace(/<[^>]+>/g, '').length * 7.4;
+      meas.textContent = '';   // the measurer sits off the picture: leave it empty
       mcache[key] = w; return w;
     }
     function boxesOf(sel){

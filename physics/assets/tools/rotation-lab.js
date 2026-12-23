@@ -1,17 +1,12 @@
 /* Rotation lab (Unit 6 trainer; docs/apphys-spec.md section 6). OWNED BY THIS
    TOOL ONLY. Model: ApPhysMath.rotationLab (tools/math/rotation-lab.js).
 
-   Explore has three scenes:
-   - Rolling race: up to four racers (hoop, solid disk, solid sphere, a block
-     that slides without friction) on parallel lanes of one ramp; each rolls
-     without slipping (its mark turns by s / r) with a = g sin θ / (1 + β),
-     and its bar splits m g h into K_trans, K_rot and the U still left.
-   - Spinning stool, seen from above: drag a dumbbell (or the slider) to pull
-     the arms in; L = I ω stays fixed, ω and K rise. Bars compare I, ω, L
-     and K with the arms-out values.
-   - Orbit: a satellite launched sideways at k × the circular speed; velocity
-     Verlet keeps E and L; live K, U, E columns, speed and distance, the
-     velocity and gravitational-force arrows to scale.
+   Explore (tools v2, docs/tools-v2-phys-rotation-lab-brief.md): tabs Spin it
+   up (a push on a wheel's rim: τ, I, α, ω and L drawn to their numbers), Skater
+   (L kept while the arms come in) and Rolling race (the same wheel against a
+   solid disk), on the shared kit (explore2 below). The first version's orbit
+   scene, hoop, sphere and sliding block racers and the stool are in Test
+   yourself; defs(), racerArt() and figure() still draw its figures.
    Test yourself: ApPhysTools.drill over the model's five problem kinds. */
 (function(){
   'use strict';
@@ -218,6 +213,7 @@
       if(!meas || !meas.isConnected){ meas = document.createElementNS(NSR, 'text'); svg.appendChild(meas); meas.setAttribute('x', -999); meas.setAttribute('y', -999); }
       meas.setAttribute('class', 'rl2-l' + (cls ? ' ' + cls : '')); meas.innerHTML = s;
       var w = 0; try{ w = meas.getBBox().width; }catch(e){} if(!w) w = s.replace(/<[^>]+>/g, '').length * 7.4;
+      meas.textContent = '';   // the measurer sits off the picture: leave it empty
       mcache[key] = w; return w;
     }
     function boxesOf(sel){

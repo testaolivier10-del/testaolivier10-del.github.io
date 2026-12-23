@@ -1383,3 +1383,19 @@ in each tool's brief.
 | 2026-12-23 | Psych Development | Review fix M5: five Erikson scenes a stage with both resolutions; ten study descriptions a design; depth test counts stories | Review fix | brief |
 | 2026-12-23 | Psych Development | Study data as "a sample of scores", drawn by group with the usual direction; the design figure shows each study's ages | Review fix | brief |
 | 2026-12-23 | AP Psych conditioning lab, development | Once paired to the CS level, the tone stays labeled CS through extinction and recovery; adult intelligence scenes offer crystallized, fluid and dementia (no Normal aging, a second right answer), daily-life scenes offer dementia, normal aging and crystallized; 'understaffed orphanage' replaces 'crowded care home' (recheck findings). |
+| 2026-12-23 | Phys Lab design | Explore keeps three benches (pendulum, cart on a ramp, spring); Atwood, pulley and buoyancy stay in Test yourself | Builder | brief |
+| 2026-12-23 | Phys Lab design | The spring bench times oscillations (T² against m, with the spring's own mass as a real intercept) instead of the static stretch | Builder | brief |
+| 2026-12-23 | Phys Lab design | Each reading is a timed run the picture plays back with the measured time; Take 6 runs six in a row | Builder | brief |
+| 2026-12-23 | Phys Lab design | The best fit line draws itself on a straight pair with 3 readings (no button); a curved pair says "the points curve" | Builder | brief |
+| 2026-12-23 | Phys Lab design | New Mistakes tab: three slips per bench slide the same readings and show what the slip does to the slope and the result | Builder | brief |
+| 2026-12-23 | Phys Lab design | The pendulum's mass and angle variables leave Explore ("?", the Big swing slip, Test yourself); the data table moves to "?" | Builder | brief |
+| 2026-12-23 | Phys Lab design | Test yourself: six slips per experiment (was three, each checked by simulation), a fifth graph for the pulley, shorter variable names (keys were the longest option) | Builder | brief |
+| 2026-12-23 | Phys Rotation lab | New first tab Spin it up: a push on a wheel's rim with τ, I, α (the ω against t slope), ω and L drawn to their numbers | Builder | brief |
+| 2026-12-23 | Phys Rotation lab | The spinning stool becomes a skater in Explore (the stool stays in Test yourself) | Builder | brief |
+| 2026-12-23 | Phys Rotation lab | The rolling race is your wheel (weights in or out) against a solid disk; hoop, sphere and sliding block stay in Test yourself | Builder | brief |
+| 2026-12-23 | Phys Rotation lab | The orbit scene leaves Explore; both orbit kinds stay in Test yourself | Builder | brief |
+| 2026-12-23 | Phys Rotation lab | Test yourself: wider pools, the race's rotational energy in joules as a new last step (id rotation-lab:rolling-race:Kr), two choices asked before the last number, option texts reworded so the key is not the longest, the orbit scaling choice shuffled | Builder | brief |
+| 2026-12-23 | Phys Scaling drills | Explore draws six relations (gravity, spring force, kinetic energy, centripetal acceleration, pendulum period, torque); momentum and power from the plan stay in Test yourself | Builder | brief |
+| 2026-12-23 | Phys Scaling drills | The result is a before and now strip in before sized units (the old Bars view's job) instead of arrows resized in each picture | Builder | brief |
+| 2026-12-23 | Phys Scaling drills | Factors snap to ×½, ×1, ×2, ×3, ×4 (×3 at most in Two changes, for the strip on a phone) | Builder | brief |
+| 2026-12-23 | Phys Scaling drills | Unit check gets 21 more expressions (44 in all, offered in five more contexts); factor problems use wider factor sets | Builder | brief |

@@ -272,3 +272,26 @@ Tools v2 rebuild (`docs/tools-v2-phys-energy-bar-charts-brief.md`, 2026-12-17). 
 - Test yourself now names a BMX rider and a scooter rider on a "frictionless track", and a city bus speeding up.
   Acceptable idealisations?
 - Thermal energy on the rough floor is shown as a tube with no temperature (the CED leaves heat out). Fine?
+
+## phys-lean3-v2: lab design, rotation lab and scaling drills rebuilt (open, review)
+
+Tools v2 rebuilds (`docs/tools-v2-phys-lab-design-brief.md`, `docs/tools-v2-phys-rotation-lab-brief.md`,
+`docs/tools-v2-phys-scaling-drills-brief.md`, 2026-12-23). For a physics teacher to confirm:
+- Lab design's pendulum is released from 8°, so g from the slope comes out about 0.2% low (the honest small angle
+  series, plus 2 ms timing scatter). Fine, or release from 5° so the bias disappears into the scatter?
+- The spring bench includes the spring's own mass (30 g, a third of it added to m), so T² against m has an intercept.
+  Real and worth seeing, or a distraction at this level?
+- Slips in Explore: "Big swing" (45°) makes each period about 4% longer; "Timer 3% slow"; "Balance 10% high";
+  "Two bounces". Are these the slips teachers see? Test yourself now has six per experiment (offsets, scale errors, a
+  heavier cart or bob, a tilted track, a higher table): each direction is checked by simulation in the validator.
+- Rotation lab's skater counts each arm as 3.0 kg at the hand and the body as 1.20 kg·m² (I from 1.44 to 5.04 kg·m²,
+  ω from about 3 to 10 rad/s). A fair model, or should the arms be rods from the shoulder?
+- Spin it up pushes along the rim for 1.0 s (a hand brushing a bike wheel) and shows L = τt. Is a steady tangential push
+  on a turning rim a clear enough picture, or use a string wound on the hub (Torque balance already does)?
+- The race: a light rim (0.50 kg) with four 0.375 kg weights gives β from 0.25 (weights at the axle, faster than a disk)
+  to 0.86 (18 cm out). The spokes are taken as massless. Fine?
+- Scaling drills' torque scene assumes the push at 90° to the wrench (τ = rF sin θ with sin θ = 1). Say so on the
+  picture, or is "?" enough?
+- New unit check expressions include ½Iω² with ω in rad/s (the radian treated as unitless) and J/Δt (impulse over a
+  time, a force). Fine at AP level?
+

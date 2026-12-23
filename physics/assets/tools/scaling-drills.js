@@ -1,19 +1,16 @@
 /* Scaling drills (skills tool, free; docs/apphys-spec.md section 6). OWNED BY
-   THIS TOOL ONLY. Job: see how one quantity scales when another is
-   multiplied, before computing it.
+   THIS TOOL ONLY. Job: how a quantity scales when another is multiplied, and
+   units that cancel.
 
-   Explore: pick a relation the student has reached (contexts unlock with
-   their topics), drag a factor slider for each variable, and watch a
-   before/after illustration drawn to one honest scale (tiles, garden beds,
-   pizzas, stacked boxes, pendulums on a beam swinging at their true period
-   ratio, hanging springs, cars with a braking strip, a cart from rest,
-   satellites, moons, planets, ledge drops with strobe images, a narrowing
-   pipe with tracers) and a pair of bars for every quantity, with the
-   factor written as a power ("× 3² = × 9").
+   Explore (tools v2, docs/tools-v2-phys-scaling-drills-brief.md): tabs One
+   change and Two changes on the shared kit (explore2 below). Six drawn
+   situations; the factor handle sits on the quantity in the picture and the
+   result is the before and now strip under it. The first version's 31
+   relations, its picture and bars views and its sliders are in Test yourself
+   and "?" (the brief lists each); pic() and bars() still draw Test yourself.
 
-   Test yourself: ApPhysTools.drill on ApPhysMath.scalingDrills.generate:
-   factor problems (how it depends, then the factor), two changes at once,
-   unit checks in kg, m and s, and SI conversions. */
+   Test yourself: ApPhysTools.drill over ApPhysMath.scalingDrills.generate:
+   one quantity scaled, two changes at once, unit checks, SI conversions. */
 (function(){
   'use strict';
   var T = window.ApPhysTools, M = window.ApPhysMath, S = window.ApPhysScene;
@@ -697,13 +694,13 @@
     var P = {
       gravity: {
         g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.5, xA = g.ph ? 52 : 120, d0 = (W - xA - (g.ph ? 40 : 80)) / 4.2; return { cy: cy, xA: xA, d0: d0, R0: Math.min(g.ph ? 22 : 34, (g.pb - g.top) * 0.16) }; },
-        at: function(i, k){ var q = this.g(), ra = q.R0 * Math.cbrt(k); return i === 0 ? [q.xA + q.d0 * k, q.cy] : [q.xA + ra * 0.72 + 14, q.cy - ra * 0.72 - 14]; },
+        at: function(i, k){ var q = this.g(), ra = q.R0 * Math.cbrt(k); return i === 0 ? [q.xA + q.d0 * k, q.cy - q.R0 - 24] : [q.xA + ra * 0.72 + 14, q.cy - ra * 0.72 - 14]; },
         draw: function(){ var q = this.g(), kr = kOf(0), km = kOf(1), xB = q.xA + q.d0 * kr, RA = q.R0 * Math.cbrt(km), out = '', labs = [];
           out += '<line x1="' + q.xA + '" x2="' + xB.toFixed(1) + '" y1="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" y2="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" class="sd2-dim is-dark"/><path d="M' + q.xA + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12M' + xB.toFixed(1) + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12" class="sd2-dim is-dark"/>';
           out += '<circle cx="' + q.xA + '" cy="' + q.cy.toFixed(1) + '" r="' + RA.toFixed(1) + '" fill="url(#sd2-moonA)"/><circle cx="' + xB.toFixed(1) + '" cy="' + q.cy.toFixed(1) + '" r="' + q.R0.toFixed(1) + '" fill="url(#sd2-moonB)"/>';
           labs.push({ s: 'r ×' + kTx(kr), x: (q.xA + xB) / 2, y: q.cy + q.R0 * 1.5 + 50, anchor: 'middle', cls: 'is-a is-dark' });
           if(st.tab === 'two') labs.push({ s: 'm₁ ×' + kTx(km), x: q.xA, y: q.cy + RA + 18, anchor: 'middle', cls: 'is-b is-dark' });
-          labs.push({ s: 'm₂', x: xB, y: q.cy - q.R0 - 10, anchor: 'middle', cls: 'is-dark' });
+          labs.push({ s: 'm₂', x: xB + q.R0 + 8, y: q.cy + 5, cls: 'is-dark' });
           return { out: out, labs: labs, obj: [xB, q.cy] }; }
       },
       spring: {
@@ -766,7 +763,7 @@
       },
       torque: {
         g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, bx = g.ph ? 40 : 90, r0 = (W - bx - (g.ph ? 40 : 90)) / 4.4; return { cy: cy, bx: bx, r0: r0, F0: Math.min(g.ph ? 22 : 30, ((g.pb - g.top) * 0.55 - 40) / 8) }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.bx + q.r0 * k, q.cy + 30] : [q.bx + q.r0 * kOf(0) + 30, q.cy - 8 - q.F0 * k * 2]; },
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.bx + q.r0 * k, q.cy + 30] : [q.bx + q.r0 * kOf(0), q.cy - 8 - q.F0 * k * 2 - 16]; },
         draw: function(){ var q = this.g(), kr = kOf(0), kF = kOf(1), xr = q.bx + q.r0 * kr, out = '', labs = [];
           // a long wrench from the bolt; the hand pushes up on it at r
           var Lw = q.r0 * 4.2;
@@ -810,6 +807,7 @@
       if(!meas || !meas.isConnected){ meas = document.createElementNS(NSS, 'text'); svg.appendChild(meas); meas.setAttribute('x', -999); meas.setAttribute('y', -999); }
       meas.setAttribute('class', 'sd2-l' + (cls ? ' ' + cls : '')); meas.innerHTML = s;
       var w = 0; try{ w = meas.getBBox().width; }catch(e){} if(!w) w = s.replace(/<[^>]+>/g, '').length * 7.4;
+      meas.textContent = '';   // the measurer sits off the picture: leave it empty
       mcache[key] = w; return w;
     }
     function boxesOf(sel){
@@ -893,6 +891,12 @@
       chips.style.left = 10 * k + 'px'; chips.style.top = 8 * k + 'px'; chips.style.maxWidth = (W - 20) * k + 'px';
       chips.querySelectorAll('.sd2-segb').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === st.rel)); });
     }
+    // a press on the drawn object itself (the moon, the bob, the hand) drags it, as the cue says
+    svg.addEventListener('pointerdown', function(e){
+      if(!HD[0] || !G4 || !drawn.obj || ['gravity', 'pendulum', 'torque'].indexOf(st.rel) < 0) return;
+      var b = svg.getBoundingClientRect(), k = b.width / W, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k;
+      if(Math.abs(x - drawn.obj[0]) < 30 && Math.abs(y - drawn.obj[1]) < 30){ e.preventDefault(); HD[0].grab(e); }
+    });
     chips.addEventListener('click', function(e){ var b = e.target.closest('.sd2-segb'); if(!b || b.getAttribute('data-v') === st.rel) return; hideCue(true); cause.take(null); st.rel = b.getAttribute('data-v'); built = ''; causeQ = ''; fade(); layout(); say(rx().chip + '. ' + cause.text()); setTimeout(function(){ if(cue && cue.show()) paint(); }, 60); });
 
     /* ------------------------------------------------------------ motion: only the pendulum swings */
