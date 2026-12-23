@@ -206,3 +206,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | macro1 recheck fixes (resumed; 424,240 cumulative, delta logged) | 17,499 | 17,445,961 |
 | 2026-12-23 | psych3 builder (social influence, stats lab) | 147,398 | 17,593,359 |
 | 2026-12-23 | pcalc3 fix round | 353,104 | 17,946,463 |
+| 2026-12-23 | pcalc3 recheck | 250,991 | 18,197,454 |
