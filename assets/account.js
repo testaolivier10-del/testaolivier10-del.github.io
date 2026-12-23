@@ -1136,13 +1136,11 @@
       signin: 'Sign in to attach your pass to your account. You’ll pay next.'
     },
     /* Joining a teacher's class (join.html). Google first: a school account is one tap, sends no email, and is
-       what Google Classroom matches students by (docs/teacher-classes.md). Otherwise a code by email, no password,
-       since some schools block Google sign-in for outside sites (2026-12-23). */
+       what Google Classroom matches students by (docs/teacher-classes.md). Else an emailed code. */
     'class': {
       checkout: 'Your school Google account is quickest. Blocked, or no account? Use any email and we’ll send you a code.'
     }
   };
-  // Buying and joining a class both open on Google or an emailed code, with the password form one tap away.
   function codeFirst(){ return authPurpose === 'checkout' || authPurpose === 'class'; }
   var lastFocused = null;        // restored when the modal closes
   var pendingEmail = '';         // address a confirmation mail just went to
@@ -1303,8 +1301,7 @@
       el.authToggleRow.hidden = !c.toggleBtn;
       el.authToggleText.textContent = c.toggleText;
       el.authToggleBtn.textContent = c.toggleBtn;
-      // Buying from the password form: the way back is the code, not a
-      // second password form.
+      // Buying or joining a class: the way back is the code.
       if(m === 'signin' && codeFirst()){
         el.authToggleText.textContent = 'No password?';
         el.authToggleBtn.textContent = 'Get a code by email';
