@@ -70,7 +70,7 @@
   function inside(bid, fid, pt){ var g = geom(bid, fid); if(pt[0] < g.box[0] || pt[0] > g.box[2] || pt[1] < g.box[1] || pt[1] > g.box[3]) return false; var n = 0; g.polys.forEach(function(p){ if(inRing(p, pt[0], pt[1])) n++; }); return n % 2 === 1; }
   /* Features that can carry a value: on the base itself (not grey context),
      not disputed. Markable: also big enough to hold a letter. */
-  function valued(bid){ return base(bid).features.filter(function(f){ return !f.context && !f.disputed; }); }
+  function valued(bid){ return base(bid).features.filter(function(f){ return !f.context && !f.disputed && !f.line && !f.station && !/^station-/.test(f.id); }); }
   function minArea(bid){ var b = base(bid); return b.invented ? 1000 : b.width >= 900 ? 180 : 900; }
   function markable(bid){ var m = minArea(bid); return valued(bid).filter(function(f){ return geom(bid, f.id).area >= m && f.c; }); }
   function nameOf(bid, fid){ var f = MAP().feature(base(bid), fid); return f ? f.name : fid; }
@@ -299,7 +299,9 @@
     { value: 'pattern', label: 'Name the pattern and the place' },
     { value: 'breaks', label: 'Spot a misleading map' },
     { value: 'limits', label: 'What the map cannot show' },
-    { value: 'isoline', label: 'Read an isoline map' }
+    { value: 'isoline', label: 'Read an isoline map' },
+    { value: 'projection', label: 'Projections and what they distort' },
+    { value: 'scale', label: 'Data at the right scale' }
   ];
   function mapFig(spec, key, o){ var f = { kind: 'map', spec: spec, key: key || [] }; for(var k in o || {}) f[k] = o[k]; return f; }
   function keyLine(key){ return key.length ? '<p class="hug-mr-keyline">' + key.map(function(k){ return '<b>' + k.mark + '</b> ' + k.name; }).join(' · ') + '</p>' : ''; }
@@ -383,8 +385,8 @@
         choice('top', 'Which marked place has the largest value?', opts, { fixed: true, correct: marks.indexOf(top) }),
         choice('area', 'On this map a circle’s AREA shows the value. One place has 4 times the value of another. How do their circles compare?', [
           ['Its circle has 4 times the area, so it is about twice as wide.', 'Right. Area grows with the square of the width: twice as wide is 4 times the area.'],
-          ['Its circle is 4 times as wide.', 'A circle 4 times as wide has 16 times the area: that would mean 16 times the value.'],
-          ['Its circle is the same size, because only the color changes.', 'On a graduated symbol map the size, not the color, shows the amount.'],
+          ['Its circle is 4 times as wide, because the width grows with the value.', 'A circle 4 times as wide has 16 times the area: that would mean 16 times the value.'],
+          ['Its circle is the same size, because only the color changes with value.', 'On a graduated symbol map the size, not the color, shows the amount.'],
           ['Its circle is half as wide.', 'A larger value means a larger circle.']
         ])
       ];
@@ -436,15 +438,15 @@
     var steps = [
       choice('pattern', 'Which statement best describes the pattern on this map?', [
         ['Values are highest in the ' + dir + ' of ' + P + ', for example in ' + nm(T[0]) + ' and ' + nm(T[1]) + ', and lowest in the ' + OPP[dir] + '.', 'Right. It says where (a direction and named places) and what (high and low), the way a full-credit answer does.'],
-        ['The values are clustered.', 'This names no place and no direction. Readers give no credit for “clustered” alone: say where.'],
-        ['Values are highest in the ' + OPP[dir] + ', for example in ' + nm(Lo[0]) + ' and ' + nm(Lo[1]) + '.', 'That reverses the legend: the lightest shades are the lowest values on this map.'],
-        ['Values are highest in the largest places, such as ' + big.name + '.', big.name + ' is in a lower class. A large area is not a high value: read the shade, not the size.']
+        ['The values are clustered in a few places, and most of ' + P + ' has low values all over.', 'This names no place and no direction. Readers give no credit for “clustered” alone: say where.'],
+        ['Values are highest in the ' + OPP[dir] + ' of ' + P + ', for example in ' + nm(Lo[0]) + ' and ' + nm(Lo[1]) + ', and lowest in the ' + dir + '.', 'That reverses the legend: the lightest shades are the lowest values on this map.'],
+        ['Values are highest in the largest places of ' + P + ', such as ' + big.name + ', and lowest in the smallest places, wherever they are on the map.', big.name + ' is in a lower class. A large area is not a high value: read the shade, not the size.']
       ]),
       choice('slip', 'Why would “the map shows a pattern of ' + v + '” earn no credit on the exam?', [
-        ['It names no place and does not say where values are high or low.', 'Right. A pattern answer names the place and says how the values change across it.'],
-        ['It is too long.', 'Length is not the problem; the missing place is.'],
-        ['It should give the exact value for every place.', 'A pattern answer needs where and what, not every value.'],
-        ['Maps cannot show patterns.', 'Thematic maps exist to show patterns; the answer must still name where.']
+        ['It names no place and does not say where the values are high or low.', 'Right. A pattern answer names the place and says how the values change across it.'],
+        ['It is too long: a pattern answer should be one word, such as clustered.', 'Length is not the problem; the missing place is.'],
+        ['It should list the exact value for every place, one by one.', 'A pattern answer needs where and what, not every value.'],
+        ['Maps cannot show patterns, so no pattern answer earns credit on the exam.', 'Thematic maps exist to show patterns; the answer must still name where.']
       ])
     ];
     var sol = ['Read the legend: darker means higher (' + V.classes[3] + ').', 'Find where the darkest shades sit: in the ' + dir + ' of ' + P + ', for example ' + nm(T[0]) + ' and ' + nm(T[1]) + '.', 'Say both ends: highest in the ' + dir + ', lowest in the ' + OPP[dir] + '. The data are invented: the pattern changes with every problem.'];
@@ -473,9 +475,9 @@
         choice('dense', 'Which province is the most crowded (people per km²)? Use the table.', opts.map(function(id){ var d = calc('arithmeticDensity', [people[id], land[id]]); return [name(id), id === maxD ? 'Right. ' + nf(people[id]) + ' ÷ ' + nf(land[id]) + ' km² ≈ ' + nf(d, 0) + ' people per km², the highest.' : id === maxT ? 'It has the most people (the darkest shade), but it is large: ' + nf(d, 0) + ' people per km². Divide by the land area.' : nf(d, 0) + ' people per km²: not the highest.']; }), { correct: 0 }),
         choice('why', 'Why does this choropleth mislead about where people are crowded?', [
           ['It shades totals, so large provinces look darkest; a choropleth should show a rate, such as people per km².', 'Right. Totals belong on a dot or graduated symbol map. A choropleth of totals makes big areas look high.'],
-          ['It uses too few colors.', 'Four classes are fine. The problem is that it maps totals, not a rate.'],
-          ['The provinces are drawn at the wrong scale.', 'The outlines are fine. The problem is the measure being shaded.'],
-          ['It should use one color for every province.', 'Then it would show nothing. Shade a rate instead of a total.']
+          ['It uses too few colors: four classes cannot show eight provinces, so each province needs its own shade.', 'Four classes are fine. The problem is that it maps totals, not a rate.'],
+          ['The provinces are drawn at the wrong map scale, so the large provinces look darker and more crowded than they are.', 'The outlines are fine. The problem is the measure being shaded.'],
+          ['It should use one color for every province, because people are spread evenly over Country A.', 'Then it would show nothing. Shade a rate instead of a total.']
         ])
       ];
       var tbl = { cols: ['Province', 'People', 'Land (km²)'], rows: ids.map(function(id){ return [name(id), nf(people[id]), nf(land[id])]; }) };
@@ -500,13 +502,13 @@
           [name(lo) + ' (' + vals[lo] + '%) and ' + name(hi) + ' (' + vals[hi] + '%)', 'Right. Both fall in the 10% to 89% class, so a gap of ' + (vals[hi] - vals[lo]) + ' points looks like no difference.'],
           [name(lo) + ' (' + vals[lo] + '%) and ' + name(mid2) + ' (' + vals[mid2] + '%)', 'They share a shade, but their values are closer than another pair in the same class.'],
           [name(lo) + ' (' + vals[lo] + '%) and ' + name(near) + ' (' + vals[near] + '%)', 'They are in different classes, so they have different shades.'],
-          ['No two provinces share a shade.', 'Several provinces share the middle shade: look at the legend.']
+          ['No two provinces share a shade: each class holds just one province.', 'Several provinces share the middle shade: look at the legend.']
         ]),
         choice('fix', 'Which change makes the map more honest?', [
           ['Use classes of about the same width, such as 0% to 24%, 25% to 49%, 50% to 74%, 75% to 100%.', 'Right. Even classes (or classes with about the same number of places) let real differences show.'],
-          ['Use only two classes.', 'Fewer classes hide even more of the differences.'],
-          ['Make the middle class wider.', 'It is already too wide: it hides most of the range.'],
-          ['Leave the classes and add a north arrow.', 'A north arrow does not fix uneven classes.']
+          ['Use only two classes, such as 0% to 49% and 50% to 100%, so the map is simpler.', 'Fewer classes hide even more of the differences.'],
+          ['Make the middle class wider still, such as 5% to 95%, so that more provinces share one shade.', 'It is already too wide: it hides most of the range.'],
+          ['Leave the classes as they are and add a north arrow and a scale bar.', 'A north arrow does not fix uneven classes.']
         ])
       ];
       return { text: '<p>A mapmaker shaded Country A by the share of homes with internet access (invented data for practice). The table gives each value.</p>', steps: steps2,
@@ -527,9 +529,9 @@
       ], { fixed: true }),
       choice('fix', 'Which change fixes the legend?', [
         ['Make the classes meet with no gap, such as 0% to 19%, 20% to 49%, 50% to 100%.', 'Right. Every value then fits exactly one class.'],
-        ['Shade ' + name(gapId) + ' like its neighbor.', 'That hides the problem; the legend still skips values.'],
-        ['Delete ' + name(gapId) + ' from the map.', 'Leaving a place out to fit the legend misleads the reader.'],
-        ['Add more provinces.', 'The gap is in the legend, not in the number of places.']
+        ['Shade ' + name(gapId) + ' like its neighbor, so every province gets a color.', 'That hides the problem; the legend still skips values.'],
+        ['Leave ' + name(gapId) + ' off the map, since it fits no class.', 'Leaving a place out to fit the legend misleads the reader.'],
+        ['Add more provinces to the map, so that the missing values in the legend get filled.', 'The gap is in the legend, not in the number of places.']
       ])
     ];
     steps3[0].correct = 0;
@@ -595,12 +597,214 @@
         ['Near ' + (fastA ? 'A' : 'B') + ', where the lines are closest together.', 'Right. Lines close together mean a big change over a short distance.'],
         ['Near ' + (fastA ? 'B' : 'A') + ', where the lines are farthest apart.', 'Lines far apart mean the value changes slowly there.'],
         ['It changes at the same rate everywhere.', 'The lines are not evenly spaced, so the rate of change is not the same.'],
-        ['Where the line labels are largest.', 'The labels give the values; the spacing of the lines gives the rate of change.']
+        ['Where the line labels show the largest numbers on the map.', 'The labels give the values; the spacing of the lines gives the rate of change.']
       ])
     ];
     return { text: '<p>The isoline map shows ' + lcT(IV.title) + ' across Country A (invented data for practice). Each line joins places with the same value.</p>', steps: steps,
       solution: ['A is between the lines labeled ' + ra[0] + ' and ' + ra[1] + ', so its value is in that range. The map cannot give the exact value between two lines.', 'The lines bunch together in the east: the value changes fastest there. Lines far apart mean slow change.'],
       figure: mapFig(spec, []), given: { xs: xs, vals: vals, A: A, B: Bp, iA: iA, iB: iB } };
+  };
+
+
+  /* ============================================== projections (tools v2, 2026-12-23)
+     docs/tools-v2-aphug-map-reader-brief.md. The world base is drawn in Equal Earth (its "projection" record:
+     px = (X - x0) k, py = (y1 - Y) k); the outlines are turned back into longitude and latitude once (the
+     inverse of Equal Earth, by Newton's method) and drawn again in four projections the course names:
+     Mercator, Robinson, Gall-Peters and a polar azimuthal equidistant map centered on the North Pole. Every
+     coordinate below is in "unit" space with y pointing up (radians of the unit sphere); fitBox() turns it
+     into picture pixels. Equal Earth keeps area, so a feature's true size is its area on the base itself. */
+  var D2R = Math.PI / 180, EE1 = 1.340264, EE2 = -0.081106, EE3 = 0.000893, EE4 = 0.003796, SQ3 = Math.sqrt(3);
+  function eeDen(t){ var t2 = t * t, t6 = t2 * t2 * t2; return EE1 + 3 * EE2 * t2 + t6 * (7 * EE3 + 9 * EE4 * t2); }
+  function eeY(t){ var t2 = t * t, t6 = t2 * t2 * t2; return t * (EE1 + EE2 * t2 + t6 * (EE3 + EE4 * t2)); }
+  function eeInverse(X, Y){
+    var t = Y / EE1;
+    for(var i = 0; i < 20; i++){ var d = (eeY(t) - Y) / eeDen(t); t -= d; if(Math.abs(d) < 1e-10) break; }
+    var lat = Math.asin(Math.max(-1, Math.min(1, 2 * Math.sin(t) / SQ3))), lon = 3 * X * eeDen(t) / (2 * SQ3 * Math.cos(t));
+    return [Math.max(-180, Math.min(180, lon / D2R)), lat / D2R];
+  }
+  function eeForward(lon, lat){ var t = Math.asin(SQ3 / 2 * Math.sin(lat * D2R)); return [2 * SQ3 * lon * D2R * Math.cos(t) / (3 * eeDen(t)), eeY(t)]; }
+  // Robinson's table (every 5 degrees of latitude): the length of a parallel and its distance from the equator.
+  var ROB_X = [1, 0.9986, 0.9954, 0.99, 0.9822, 0.973, 0.96, 0.9427, 0.9216, 0.8962, 0.8679, 0.835, 0.7986, 0.7597, 0.7186, 0.6732, 0.6213, 0.5722, 0.5322];
+  var ROB_Y = [0, 0.062, 0.124, 0.186, 0.248, 0.31, 0.372, 0.434, 0.4958, 0.5571, 0.6176, 0.6769, 0.7346, 0.7903, 0.8435, 0.8936, 0.9394, 0.9761, 1];
+  function robinson(lon, lat){
+    var a = Math.min(89.999, Math.abs(lat)) / 5, i = Math.floor(a), f = a - i;
+    var X = ROB_X[i] + (ROB_X[i + 1] - ROB_X[i]) * f, Y = ROB_Y[i] + (ROB_Y[i + 1] - ROB_Y[i]) * f;
+    return [0.8487 * X * lon * D2R, 1.3523 * Y * (lat < 0 ? -1 : 1)];
+  }
+  var PROJS = {
+    mercator: { name: 'Mercator', short: 'Mercator', f: function(lon, lat){ var p = Math.max(-84, Math.min(84, lat)) * D2R; return [lon * D2R, Math.log(Math.tan(Math.PI / 4 + p / 2))]; },
+      keeps: 'Shape and compass direction, not area', area: 'Grows toward the poles', shape: 'True (small areas)', distance: 'Wrong away from the equator', direction: 'True compass lines' },
+    robinson: { name: 'Robinson', short: 'Robinson', f: robinson,
+      keeps: 'Nothing exactly: each is a little off', area: 'A little off', shape: 'A little off', distance: 'A little off', direction: 'A little off' },
+    peters: { name: 'Gall-Peters', short: 'Gall-Peters', f: function(lon, lat){ return [lon * D2R / Math.SQRT2, Math.SQRT2 * Math.sin(lat * D2R)]; },
+      keeps: 'True area, but shapes are stretched', area: 'True', shape: 'Stretched', distance: 'Wrong', direction: 'Wrong' },
+    azimuthal: { name: 'Polar azimuthal', short: 'Polar', f: function(lon, lat){ var r = (90 - lat) * D2R, l = lon * D2R; return [r * Math.sin(l), -r * Math.cos(l)]; },
+      keeps: 'Distance and direction from the center', area: 'Grows away from the pole', shape: 'Stretched far from the pole', distance: 'True from the pole only', direction: 'True from the pole only' }
+  };
+  var PROJ_ORDER = ['mercator', 'robinson', 'peters', 'azimuthal'];
+  function project(pid, lon, lat){ return PROJS[pid].f(lon, lat); }
+  // The world's outlines in longitude and latitude, one list of rings per feature (once per base).
+  var LL = null;
+  function worldLL(){
+    if(LL) return LL;
+    var B = base('world'), P = B.projection;
+    LL = B.features.map(function(f){
+      var rings = [], cur = null;
+      String(f.d).replace(/([MLZ])\s*([-\d.]+)?[\s,]*([-\d.]+)?/g, function(m0, c, x, y){
+        if(c === 'Z'){ cur = null; return m0; }
+        var X = +x / P.k + P.x0, Y = P.y1 - (+y) / P.k, ll = eeInverse(X, Y);
+        if(c === 'M' || !cur){ cur = []; rings.push(cur); }
+        cur.push([M.round(ll[0], 3), M.round(ll[1], 3)]);
+        return m0;
+      });
+      return { id: f.id, name: f.name, r: f.r, rings: rings.filter(function(q){ return q.length > 2; }) };
+    });
+    return LL;
+  }
+  function llOf(fid){ var w = worldLL(); for(var i = 0; i < w.length; i++) if(w[i].id === fid) return w[i]; return null; }
+  function ringArea2(ring, pid){ var a = 0; for(var i = 0; i < ring.length; i++){ var p = pid ? project(pid, ring[i][0], ring[i][1]) : eeForward(ring[i][0], ring[i][1]), q0 = ring[(i + 1) % ring.length], q = pid ? project(pid, q0[0], q0[1]) : eeForward(q0[0], q0[1]); a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; }
+  /* The area a feature (or a list of features) is drawn with on a projection; with no projection, its area on
+     Equal Earth, which is proportional to its true area on the ground. */
+  function drawnArea(fids, pid){ return [].concat(fids).reduce(function(s, id){ var f = llOf(id); return s + (f ? f.rings.reduce(function(t, q){ return t + ringArea2(q, pid); }, 0) : 0); }, 0); }
+  var AFRICA = ['algeria', 'angola', 'benin', 'botswana', 'burkina-faso', 'burundi', 'cameroon', 'central-african-republic', 'chad', 'congo', 'cote-d-ivoire', 'democratic-republic-of-the-congo', 'djibouti', 'egypt', 'equatorial-guinea', 'eritrea', 'eswatini', 'ethiopia', 'gabon', 'gambia', 'ghana', 'guinea', 'guinea-bissau', 'kenya', 'lesotho', 'liberia', 'libya', 'madagascar', 'malawi', 'mali', 'mauritania', 'morocco', 'mozambique', 'namibia', 'niger', 'nigeria', 'rwanda', 'senegal', 'sierra-leone', 'somalia', 'somaliland', 'south-africa', 'south-sudan', 'sudan', 'tanzania', 'togo', 'tunisia', 'uganda', 'western-sahara', 'zambia', 'zimbabwe'];
+  // A small circle on the globe: every point radiusKm from its center (Earth's mean radius 6,371 km).
+  function circleLL(lat, lon, km, n){
+    var d = km / 6371, p1 = lat * D2R, l1 = lon * D2R, out = [];
+    for(var i = 0; i < (n || 36); i++){
+      var b = 2 * Math.PI * i / (n || 36), p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+      var l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+      out.push([l2 / D2R, p2 / D2R]);
+    }
+    return out;
+  }
+  // Equal ground circles (each 1,000 km across) on a grid of latitudes and longitudes, kept inside the base.
+  var TISSOT = []; [-40, -15, 15, 40, 62].forEach(function(lat){ [-150, -90, -30, 30, 90, 150].forEach(function(lon){ TISSOT.push([lat, lon]); }); });
+  function tissot(){ return TISSOT.map(function(c){ return { lat: c[0], lon: c[1], ring: circleLL(c[0], c[1], 500, 40) }; }); }
+  // The shortest route on the globe (a great circle), n points from a to b ([lat, lon] each).
+  function greatCircle(a, b, n){
+    var p1 = a[0] * D2R, l1 = a[1] * D2R, p2 = b[0] * D2R, l2 = b[1] * D2R;
+    var v1 = [Math.cos(p1) * Math.cos(l1), Math.cos(p1) * Math.sin(l1), Math.sin(p1)], v2 = [Math.cos(p2) * Math.cos(l2), Math.cos(p2) * Math.sin(l2), Math.sin(p2)];
+    var om = Math.acos(Math.max(-1, Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]))), out = [];
+    for(var i = 0; i <= n; i++){ var t = i / n, s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om), v = [s1 * v1[0] + s2 * v2[0], s1 * v1[1] + s2 * v2[1], s1 * v1[2] + s2 * v2[2]]; out.push([Math.atan2(v[1], v[0]) / D2R, Math.asin(v[2]) / D2R]); }
+    return { pts: out, km: Math.round(6371 * om) };
+  }
+  var ROUTE = { from: { name: 'London', at: [51.51, -0.13] }, to: { name: 'Los Angeles', at: [34.05, -118.24] } };
+  /* How much a drawn line bends: the farthest point from its chord, as a share of the chord's length. */
+  function bend(xy){ var a = xy[0], b = xy[xy.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, m = 0; xy.forEach(function(p){ m = Math.max(m, Math.abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / L); }); return m / L; }
+  /* The box of every outline on a projection (unit space), so a picture fits it. */
+  var BOXES = {};
+  function projBox(pid){
+    if(BOXES[pid]) return BOXES[pid];
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    worldLL().forEach(function(f){ f.rings.forEach(function(q){ q.forEach(function(p){ var x = project(pid, p[0], p[1]); b[0] = Math.min(b[0], x[0]); b[1] = Math.min(b[1], x[1]); b[2] = Math.max(b[2], x[0]); b[3] = Math.max(b[3], x[1]); }); }); });
+    return (BOXES[pid] = b);
+  }
+  // A frame: unit space -> picture pixels inside W x H with a margin (y flipped).
+  function fitBox(b, W, H, pad){ var k = Math.min((W - 2 * pad) / (b[2] - b[0]), (H - 2 * pad) / (b[3] - b[1])), ox = (W - (b[2] - b[0]) * k) / 2, oy = (H - (b[3] - b[1]) * k) / 2; return { k: k, P: function(p){ return [M.round(ox + (p[0] - b[0]) * k, 1), M.round(oy + (b[3] - p[1]) * k, 1)]; } }; }
+  function pathOf(pts, F, close){ return pts.length ? 'M' + pts.map(function(p){ var q = F.P(p); return q[0] + ' ' + q[1]; }).join('L') + (close ? 'Z' : '') : ''; }
+  function graticule(pid){
+    var out = [];
+    for(var lon = -180; lon <= 180; lon += 30){ var l = []; for(var lat = -58; lat <= 84; lat += 2) l.push(project(pid, lon, lat)); out.push(l); }
+    [-30, 0, 30, 60].forEach(function(lat){ var l = []; for(var lon2 = -180; lon2 <= 180; lon2 += 3) l.push(project(pid, lon2, lat)); out.push(l); });
+    return out;
+  }
+  /* The world on one projection as an svg (the drill figure; Explore draws its own so it can morph).
+     o.hi: { fid: 'a' | 'b' } features to shade; o.tissot, o.route. Words stay out of the picture. */
+  function worldSvg(pid, o){
+    o = o || {};
+    var W = 600, H = pid === 'azimuthal' ? 520 : pid === 'mercator' ? 470 : 330, F = fitBox(projBox(pid), W, H, 10), out = [];
+    out.push('<rect width="' + W + '" height="' + H + '" fill="#DCEAF2"/>');
+    out.push(graticule(pid).map(function(l){ return '<path d="' + pathOf(l, F) + '" fill="none" stroke="#9DB7C8" stroke-width="0.8"/>'; }).join(''));
+    worldLL().forEach(function(f){ var cls = o.hi && o.hi[f.id]; out.push('<path d="' + f.rings.map(function(q){ return pathOf(q.map(function(p){ return project(pid, p[0], p[1]); }), F, true); }).join('') + '" fill="' + (cls === 'a' ? '#C8553D' : cls === 'b' ? '#2E7D8C' : '#EFE8D8') + '" stroke="#7C7464" stroke-width="0.5"/>'); });
+    if(o.tissot) tissot().forEach(function(t){ out.push('<path d="' + pathOf(t.ring.map(function(p){ return project(pid, p[0], p[1]); }), F, true) + '" fill="#E3A33B" fill-opacity="0.55" stroke="#8A5A12" stroke-width="1"/>'); });
+    return '<svg class="hug-mr-proj" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc0(o.label || 'A world map') + '">' + out.join('') + '</svg>';
+  }
+  // "the United Kingdom" in a sentence (start: capital The).
+  var THE = { 'United Kingdom': 1, 'Democratic Republic of the Congo': 1, 'Bahamas': 1, 'Netherlands': 1, 'Philippines': 1, 'Central African Republic': 1, 'Dominican Republic': 1 };
+  function the(n, mid){ return THE[n] ? (mid ? 'the ' : 'The ') + n : n; }
+  function esc0(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* Pairs for "looks larger / is larger": a high-latitude country against a lower one. */
+  var HIGH = ['greenland', 'canada', 'russia', 'norway', 'sweden', 'finland', 'iceland', 'united-kingdom', 'kazakhstan', 'mongolia'];
+  var LOW = ['brazil', 'democratic-republic-of-the-congo', 'india', 'australia', 'mexico', 'indonesia', 'saudi-arabia', 'algeria', 'sudan', 'egypt', 'argentina', 'peru', 'nigeria', 'ethiopia', 'chad', 'niger', 'angola', 'mali', 'colombia', 'bolivia', 'venezuela', 'kenya', 'tanzania', 'madagascar', 'pakistan', 'iran', 'thailand', 'somalia'];
+  function ratio(a, b, pid){ return drawnArea(a, pid) / drawnArea(b, pid); }
+  function times(x){ return x >= 1.95 ? 'about ' + nf(Math.round(x * (x < 10 ? 2 : 1)) / (x < 10 ? 2 : 1), x < 10 ? 1 : 0) + ' times' : 'about ' + nf(Math.round(x * 10) / 10, 1) + ' times'; }
+  var KEEP_WHY = {
+    mercator: 'Mercator keeps shapes and compass directions true, so the circles stay round, but it stretches area more and more toward the poles: the circles grow.',
+    robinson: 'Robinson is a compromise: no circle is badly stretched or badly resized, and none stays exactly true.',
+    peters: 'Gall-Peters keeps area: every circle covers the same area on the map. To do that it stretches shapes, so the circles become ovals.',
+    azimuthal: 'A polar azimuthal equidistant map keeps distance and direction true from its center, the North Pole. Away from the pole, shapes and areas stretch.'
+  };
+  var LOOK = {
+    mercator: 'the circles stay round but grow larger toward the poles',
+    robinson: 'the circles are only a little bent and resized, and the edges curve',
+    peters: 'every circle covers the same area, but the circles are stretched into ovals',
+    azimuthal: 'the map is a disk centered on the North Pole, and the circles stretch toward its rim'
+  };
+  GEN.projection = function(r, c){
+    var pid = pick(r, c.projections || PROJ_ORDER), P = PROJS[pid], tries = 0, a, b, look, real;
+    do {
+      a = pick(r, HIGH); b = pick(r, LOW); look = ratio(a, b, pid); real = ratio(a, b);
+    } while(tries++ < 200 && !(Math.abs(Math.log(look)) > Math.log(1.25) && Math.abs(Math.log(real)) > Math.log(1.25)));
+    if(tries > 200) throw again('no clear pair on ' + pid);
+    var na = nameOf('world', a), nb = nameOf('world', b), bigLook = look > 1 ? na : nb, bigReal = real > 1 ? na : nb;
+    var hi = {}; hi[a] = 'a'; hi[b] = 'b';
+    var opts = PROJ_ORDER.map(function(q){ return [PROJS[q].name, q === pid ? 'Right. Here ' + LOOK[q] + '.' : 'Not this one. On ' + art(PROJS[q].name) + ' ' + PROJS[q].name.replace('Polar', 'polar') + ' map ' + LOOK[q] + '; on this map ' + LOOK[pid] + '.']; });
+    var keep = PROJ_ORDER.map(function(q){ return [PROJS[q].keeps, q === pid ? 'Right. ' + KEEP_WHY[q] : 'That describes ' + art(PROJS[q].name) + ' ' + PROJS[q].name.replace('Polar', 'polar') + ' map. ' + KEEP_WHY[pid]]; });
+    // "A is drawn about 3 times the size of B", always from the larger one.
+    var rel = function(x, verb){ var big = x > 1 ? na : nb, small = x > 1 ? nb : na, y = x > 1 ? x : 1 / x; return the(big) + ' ' + verb + ' ' + times(y) + ' the size of ' + the(small, true); };
+    var flip = bigLook !== bigReal ? ' This map makes ' + the(bigLook, true) + ' look larger: ' + (pid === 'azimuthal' ? 'it stretches area toward its rim.' : 'it stretches area toward the poles.') : '';
+    var steps = [
+      choice('which', 'Every orange circle covers the same area on the ground: a circle 1,000 km across. Which projection is this map drawn in?', opts, { fixed: true, correct: PROJ_ORDER.indexOf(pid) }),
+      choice('keep', 'What does this projection keep true?', keep, { fixed: true, correct: PROJ_ORDER.indexOf(pid) }),
+      choice('looks', 'On this map, which looks larger: ' + the(na, true) + ' (red) or ' + the(nb, true) + ' (blue)?', [[na, (look > 1 ? 'Right. ' : 'Look again: ') + rel(look, 'is drawn') + ' on this map.'], [nb, (look < 1 ? 'Right. ' : 'Look again: ') + rel(look, 'is drawn') + ' on this map.']], { fixed: true, correct: look > 1 ? 0 : 1 }),
+      choice('truth', 'Which is larger on the ground?', [[na, (real > 1 ? 'Right. ' : 'Not this one. ') + rel(real, 'is') + ' on the ground.' + (real > 1 ? '' : flip)], [nb, (real < 1 ? 'Right. ' : 'Not this one. ') + rel(real, 'is') + ' on the ground.' + (real < 1 ? '' : flip)]], { fixed: true, correct: real > 1 ? 0 : 1 })
+    ];
+    steps.forEach(function(s){ s.why = s.why.map(function(w){ return w.replace(/\s+$/, '').replace(/:\s*$/, '.'); }); });
+    return { text: '<p>A world map (Natural Earth outlines). Two countries are shaded: ' + na + ' in red and ' + nb + ' in blue.</p>', steps: steps,
+      solution: ['The circles show the projection: ' + LOOK[pid] + '. That is ' + art(P.name) + ' ' + P.name.replace('Polar', 'polar') + ' map.', KEEP_WHY[pid], 'On this map ' + rel(look, 'is drawn') + '. On the ground ' + rel(real, 'is') + '.' + (bigLook !== bigReal ? ' The map reverses which is larger.' : '')],
+      figure: { kind: 'svg', svg: worldSvg(pid, { hi: hi, tissot: true, label: 'A world map in one projection with equal ground circles; ' + na + ' shaded red and ' + nb + ' shaded blue' }), caption: 'Orange circles: each 1,000 km across on the ground. Base map: Natural Earth.' },
+      given: { proj: pid, a: a, b: b, look: M.round(look, 3), real: M.round(real, 3) } };
+  };
+
+  /* Data at the right scale: three maps of one invented measure (the world by country, Country A by province, an
+     invented city by neighborhood); the question names the units it needs. */
+  var SCALE_Q = {
+    world: { units: 'countries', unit: 'country', scale: 'global', base: 'world', q: ['Which countries have the highest values?', 'Across the world, country by country, where are the values highest?'] },
+    'country-a': { units: 'provinces of Country A', unit: 'province', scale: 'national', base: 'country-a', q: ['Which provinces of Country A have the highest values?', 'Within Country A, province by province, where are the values highest?'] },
+    metro: { units: 'neighborhoods of the city', unit: 'neighborhood', scale: 'local', base: 'metro', q: ['Which neighborhood of the city has the highest value?', 'Which neighborhoods of the city should get the program first?'] }
+  };
+  var SCALE_ORDER = ['world', 'country-a', 'metro'];
+  GEN.scale = function(r, c){
+    var V = pick(r, RATE_VARS), want = pick(r, SCALE_ORDER), order = SCALE_ORDER.slice().sort(function(){ return r() - 0.5; });
+    var maps = order.map(function(bid, i){
+      var dir = pick(r, ['north', 'south', 'east', 'west']), cls = trendClasses(r, bid, dir, 4, 0.3);
+      return { bid: bid, dir: dir, cls: cls, spec: { base: bid, render: 'choropleth', invented: true, classes: V.classes, values: cls, legendTitle: V.title + ' (invented)', noData: NO_DATA, label: 'Map ' + (i + 1) + ': ' + lcT(V.title) + ' (invented) by ' + SCALE_Q[bid].unit } };
+    });
+    var k = order.indexOf(want), S = SCALE_Q[want], m = maps[k], qtext = pick(r, S.q);
+    // the top place on the right map, against three others from it (one in each lower class where it can)
+    var units = want === 'world' ? markable(want) : valued(want), top = units.filter(function(f){ return m.cls[f.id] === 3; });
+    if(!top.length) throw again('no top class');
+    var key = pick(r, top), others = [2, 1, 0].map(function(cl){ var l = units.filter(function(f){ return m.cls[f.id] === cl; }); return l.length ? pick(r, l) : null; }).filter(Boolean).slice(0, 3);
+    if(others.length < 3) throw again('too few classes on ' + want);
+    var opts2 = [[key.name, 'Right. ' + key.name + ' is in the darkest class on Map ' + (k + 1) + ' (' + V.classes[3] + ').']].concat(others.map(function(f){ return [f.name, f.name + ' is in the class ' + lcT(V.classes[m.cls[f.id]]) + ' on Map ' + (k + 1) + '. Find the darkest ' + S.unit + '.']; }));
+    var mapOpts = maps.map(function(x, i){ return ['Map ' + (i + 1), i === k ? 'Right. Map ' + (i + 1) + ' is drawn by ' + SCALE_Q[x.bid].unit + ', the units the question asks about.' : 'Map ' + (i + 1) + ' is drawn by ' + SCALE_Q[x.bid].unit + '. The question asks about ' + S.units + '.']; });
+    var bigger = want === 'world' ? null : want === 'country-a' ? 'province' : 'neighborhood';
+    var infer = want === 'world' ? null : choice('infer', want === 'metro' ? 'Could the Country A map (by province) have answered the question instead?' : 'Could the world map (by country) have answered the question instead?', [
+      ['No: one value covers each whole ' + (want === 'metro' ? 'province' : 'country') + ' and hides the ' + bigger + 's in it', 'Right. A larger unit gives one value for everything inside it, so it cannot rank the ' + bigger + 's.'],
+      ['Yes: a ' + (want === 'metro' ? 'province' : 'country') + ' value is true of every ' + bigger + ' inside that unit', 'A value for a large unit is an average. The ' + bigger + 's inside it can be far above or below it.'],
+      ['Yes: any map of the same measure answers the same questions at every scale', 'The same measure at another scale answers other questions: the units decide what the map can show.'],
+      ['No: the larger map has a different legend from this one', 'The legend is the same here. The problem is the size of the units, not the legend.']
+    ]);
+    var steps = [
+      choice('which', 'All three maps show the same invented measure: ' + lcT(V.title) + '. Which map can answer this question? ' + qtext, mapOpts, { fixed: true, correct: k }),
+      choice('top', 'Read Map ' + (k + 1) + '. Which of these ' + S.unit + (S.unit === 'country' ? ' names' : 's') + ' is in the highest class?', opts2)
+    ];
+    if(infer) steps.push(infer);
+    return { text: '<p>Three maps of one invented measure, each drawn with different units. The question: <b>' + qtext + '</b></p>', steps: steps,
+      solution: ['The question asks about ' + S.units + ', so it needs a map at the ' + S.scale + ' scale: Map ' + (k + 1) + '.', 'On Map ' + (k + 1) + ', ' + key.name + ' is in the darkest class (' + V.classes[3] + ').', 'A map answers questions only at the scale of its units. Larger units hide the differences inside them.'],
+      figure: { kind: 'maps', specs: maps.map(function(x){ return x.spec; }) },
+      given: { want: want, order: order, top: key.id, vari: V.title } };
   };
 
   function generate(r, ctx, type){
@@ -616,12 +820,15 @@
     return p;
   }
   /* The bases a set of contexts needs (the page fetches them before a drill). */
-  function basesFor(contexts){ var s = { 'country-a': 1 }; (contexts || []).forEach(function(c){ (c.bases || []).forEach(function(b){ s[b] = 1; }); }); return Object.keys(s); }
+  function basesFor(contexts){ var s = { 'country-a': 1 }; (contexts || []).forEach(function(c){ if((c.types || []).indexOf('projection') > -1) s.world = 1; if((c.types || []).indexOf('scale') > -1){ s.world = 1; s.metro = 1; } }); (contexts || []).forEach(function(c){ (c.bases || []).forEach(function(b){ s[b] = 1; }); }); return Object.keys(s); }
 
   M.register('mapReader', {
     TYPES: TYPES, KINDS: KINDS, KIND_ORDER: KIND_ORDER, RATE_VARS: RATE_VARS, LETTERS: LETTERS, NO_DATA: NO_DATA,
     setBases: setBases, base: base, inside: inside, geom: geom, valued: valued, markable: markable, legibleMarks: legibleMarks,
     dataset: dataset, exploreSpec: exploreSpec, cartogram: cartogram, densityClass: densityClass, basesFor: basesFor, lineIndexAt: lineIndexAt, nf: nf,
+    PROJS: PROJS, PROJ_ORDER: PROJ_ORDER, project: project, worldLL: worldLL, projBox: projBox, fitBox: fitBox, drawnArea: drawnArea, AFRICA: AFRICA,
+    tissot: tissot, greatCircle: greatCircle, ROUTE: ROUTE, bend: bend, graticule: graticule, worldSvg: worldSvg, eeInverse: eeInverse, eeForward: eeForward,
+    SCALE_Q: SCALE_Q, trendClasses: trendClasses,
     generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);
