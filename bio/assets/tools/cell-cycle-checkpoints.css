@@ -1,0 +1,123 @@
+/* Cell cycle checkpoints, tools v2 (bio/assets/tools/cell-cycle-checkpoints.js; docs/tools-v2-bio-cell-cycle-checkpoints-brief.md).
+   Loaded only by this page (bio/data/pages.json "kit2": true). One colour per idea: G1 green, S blue, G2 violet, M amber
+   (the dish's sectors, the phase names and the cyclin that drives each step: E green, A blue, B amber); CDKs slate; damage
+   red with a jagged mark (never colour alone); p53 teal; growth factor gold; a broken protein red with its name changed. */
+.cc2{--cc-g1:#3F9A5A;--cc-s:#3C7DD0;--cc-g2:#7D5BC0;--cc-m:#D98A14;--cc-g1t:#E3F2E6;--cc-st:#E1ECFA;--cc-g2t:#ECE5F8;--cc-mt:#FBEBD2;--cc-g0t:#EFEAE0;
+  --cc-cell:#FFF8EC;--cc-mem:#B9906A;--cc-nuc:#8C6BB0;--cc-nucS:#5E86C8;--cc-cdk:#5D6B78;--cc-bad:#C8302A;--cc-p53:#14907F;--cc-gf:#D4A017;--cc-held:#E39B16;
+  --cc-a0:#FBF7EE;--cc-a1:#F1E8D8;--cc-glass:#C7D3DC;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .cc2{--cc-g1:#6CC487;--cc-s:#73A8EE;--cc-g2:#A88AE6;--cc-m:#F0AE45;--cc-g1t:#1F3526;--cc-st:#1C2C42;--cc-g2t:#2A2340;--cc-mt:#3A2C14;--cc-g0t:#2C2924;
+  --cc-cell:#3A342C;--cc-mem:#B8946E;--cc-nuc:#B596DC;--cc-nucS:#8DB0EA;--cc-cdk:#9AA8B5;--cc-bad:#F07A6E;--cc-p53:#3CC4B0;--cc-gf:#F0C64C;--cc-held:#F0B040;
+  --cc-a0:#2B2822;--cc-a1:#221F1A;--cc-glass:#4C5862;}
+.cc2[hidden]{display:none;} .cc2 [hidden]{display:none !important;}
+.cc2-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:18px;overflow:hidden;background:var(--cc-a1);}
+.cc2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .cc2-scene{flex:none;height:min(70vw,560px);min-height:460px;} }
+@media (max-width:640px){ .cc2-scene{height:max(540px,min(146vw,580px));border-radius:14px;} .cc2{gap:8px;} }
+.cc2-a0{stop-color:var(--cc-a0);} .cc2-a1{stop-color:var(--cc-a1);}
+/* the dish */
+.cc2-glass{fill:none;stroke:var(--cc-glass);stroke-width:6;}
+.cc2-rim{fill:none;stroke:color-mix(in srgb, var(--ink) 28%, transparent);stroke-width:1.4;}
+.cc2-sec{stroke:color-mix(in srgb, var(--ink) 16%, transparent);stroke-width:1;}
+.cc2-sec.is-G1{fill:var(--cc-g1t);} .cc2-sec.is-S{fill:var(--cc-st);} .cc2-sec.is-G2{fill:var(--cc-g2t);} .cc2-sec.is-M{fill:var(--cc-mt);}
+.cc2-g0{fill:var(--cc-g0t);stroke:color-mix(in srgb, var(--ink) 18%, transparent);stroke-width:1;}
+.cc2-ph{font-weight:900;} .cc2-ph.is-G1{fill:var(--cc-g1);} .cc2-ph.is-S{fill:var(--cc-s);} .cc2-ph.is-G2{fill:var(--cc-g2);} .cc2-ph.is-M{fill:var(--cc-m);}
+.cc2-hrs{font-weight:700;fill:var(--muted);}
+.cc2-tag{font-weight:700;fill:var(--muted);}
+.cc2-tag.is-g0{font-weight:800;}
+/* gates */
+.cc2-gbar{stroke:#56636E;stroke-width:6;stroke-linecap:round;fill:none;transition:d .3s ease;}
+.cc2-gpost{fill:#3E4A54;stroke:#fff;stroke-width:1.5;}
+.cc2-gate.is-open .cc2-gbar{stroke:var(--cc-g1);}
+.cc2-gate.is-broken .cc2-gbar{stroke:var(--cc-bad);}
+:root[data-theme="dark"] .cc2-gbar{stroke:#AEB9C3;} :root[data-theme="dark"] .cc2-gpost{fill:#C9D2DA;stroke:#1B1F23;}
+/* cells */
+.cc2-cell{fill:var(--cc-cell);stroke:var(--cc-mem);stroke-width:1.3;}
+.cc2-cell.is-G0{fill:color-mix(in srgb, var(--cc-cell) 80%, #8A8A8A);}
+.cc2-cell.is-M{stroke:var(--cc-m);stroke-width:1.6;}
+.cc2-cell.is-dead{fill:color-mix(in srgb, var(--cc-cell) 60%, #888);}
+.cc2-nuc{fill:color-mix(in srgb, var(--cc-nuc) 55%, var(--cc-cell));stroke:var(--cc-nuc);stroke-width:1;}
+.cc2-nuc.is-S{fill:color-mix(in srgb, var(--cc-nucS) 55%, var(--cc-cell));stroke:var(--cc-nucS);}
+.cc2-nuc.is-G2{fill:color-mix(in srgb, var(--cc-nuc) 75%, var(--cc-cell));}
+.cc2-copy{stroke:var(--cc-s);stroke-width:2.4;stroke-linecap:round;}
+.cc2-chr{stroke:var(--cc-nuc);stroke-width:2.2;stroke-linecap:round;fill:none;}
+.cc2-spin{stroke:color-mix(in srgb, var(--cc-m) 70%, transparent);stroke-width:1;fill:none;}
+.cc2-dmg{stroke:var(--cc-bad);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.cc2-held{fill:none;stroke:var(--cc-held);stroke-width:1.8;}
+.cc2-blebs circle,.cc2-bleb{fill:color-mix(in srgb, var(--cc-cell) 70%, #999);stroke:var(--cc-mem);stroke-width:1;}
+.cc2-c.is-dying .cc2-cell{fill:color-mix(in srgb, var(--cc-cell) 55%, #9A9A9A);}
+/* the cyclins tab: the riding cell, its CDKs and the graph */
+.cc2-cdkb{fill:var(--cc-cdk);stroke:color-mix(in srgb, #000 30%, var(--cc-cdk));stroke-width:.8;}
+.cc2-cyb{opacity:0;stroke:color-mix(in srgb, #000 30%, currentColor);stroke-width:.8;transition:opacity .2s ease;}
+.cc2-cdk.is-on .cc2-cyb{opacity:1;}
+.cc2-cdk.is-E{color:var(--cc-g1);} .cc2-cdk.is-A{color:var(--cc-s);} .cc2-cdk.is-B{color:var(--cc-m);}
+.cc2-cdk.is-E .cc2-cyb{fill:var(--cc-g1);} .cc2-cdk.is-A .cc2-cyb{fill:var(--cc-s);} .cc2-cdk.is-B .cc2-cyb{fill:var(--cc-m);}
+.cc2-blab{font-weight:800;fill:var(--ink);}
+.cc2-gpaper{fill:var(--white);fill-opacity:.92;stroke:color-mix(in srgb, var(--ink) 14%, transparent);}
+:root[data-theme="dark"] .cc2-gpaper{fill:#1B2024;}
+.cc2-gband{opacity:.55;} .cc2-gband.is-G1{fill:var(--cc-g1t);} .cc2-gband.is-S{fill:var(--cc-st);} .cc2-gband.is-G2{fill:var(--cc-g2t);} .cc2-gband.is-M{fill:var(--cc-mt);opacity:1;}
+.cc2-gph{font-weight:800;} .cc2-gph.is-G1{fill:var(--cc-g1);} .cc2-gph.is-S{fill:var(--cc-s);} .cc2-gph.is-G2{fill:var(--cc-g2);} .cc2-gph.is-M{fill:var(--cc-m);}
+.cc2-cyc{fill:none;stroke-width:3;stroke-linejoin:round;} .cc2-cyc.is-E{stroke:var(--cc-g1);} .cc2-cyc.is-A{stroke:var(--cc-s);} .cc2-cyc.is-B{stroke:var(--cc-m);}
+.cc2-cdkline{stroke:var(--cc-cdk);stroke-width:3;}
+.cc2-clab{font-weight:800;paint-order:stroke;stroke:var(--white);stroke-width:3px;stroke-linejoin:round;}
+:root[data-theme="dark"] .cc2-clab{stroke:#1B2024;}
+.cc2-clab.is-E{fill:var(--cc-g1);} .cc2-clab.is-A{fill:var(--cc-s);} .cc2-clab.is-B{fill:var(--cc-m);} .cc2-clab.is-cdk{fill:var(--cc-cdk);}
+.cc2-gcur{stroke:var(--ink);stroke-width:1.6;opacity:.7;}
+.cc2-gdot{stroke:#fff;stroke-width:1.5;} .cc2-gdot.is-E{fill:var(--cc-g1);} .cc2-gdot.is-A{fill:var(--cc-s);} .cc2-gdot.is-B{fill:var(--cc-m);}
+/* props: the lamp, the vial, the dropper and the proteins */
+.cc2-lampb{fill:#4A5560;} .cc2-bulb{fill:#B48CF0;}
+.cc2-lamp .cc2-plab{fill:#fff;}
+.cc2-ray{stroke:#A67CF0;stroke-width:2.5;stroke-linecap:round;}
+.cc2-vglass,.cc2-dglass{fill:color-mix(in srgb, #fff 70%, transparent);stroke:color-mix(in srgb, var(--ink) 45%, transparent);stroke-width:1.5;}
+:root[data-theme="dark"] .cc2-vglass,:root[data-theme="dark"] .cc2-dglass{fill:color-mix(in srgb, #fff 12%, transparent);}
+.cc2-vliq{fill:color-mix(in srgb, var(--cc-m) 55%, transparent);}
+.cc2-vial.is-in .cc2-vglass{stroke:var(--cc-m);stroke-width:2.4;}
+.cc2-dtip{fill:color-mix(in srgb, var(--ink) 45%, transparent);}
+.cc2-gfdot{fill:var(--cc-gf);stroke:color-mix(in srgb, #000 30%, var(--cc-gf));stroke-width:.8;}
+.cc2-dglass{fill:color-mix(in srgb, var(--cc-gf) 22%, transparent);}
+.cc2-prot ellipse,.cc2-prot circle{stroke:color-mix(in srgb, #000 30%, currentColor);stroke-width:1.2;}
+.cc2-prot.is-p53{color:var(--cc-p53);} .cc2-prot.is-p53 circle{fill:var(--cc-p53);}
+.cc2-prot.is-rb{color:#8A5A2B;} .cc2-prot.is-rb ellipse{fill:#B07A44;}
+.cc2-prot.is-ras,.cc2-prot.is-cycd{color:var(--cc-g1);} .cc2-prot.is-ras ellipse{fill:#5BB070;} .cc2-prot.is-cycd ellipse{fill:color-mix(in srgb, var(--cc-g1) 70%, #fff);}
+.cc2-prot.is-broken ellipse,.cc2-prot.is-broken circle{fill-opacity:.45;}
+.cc2-pbreak{fill:none;stroke:var(--cc-bad);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.cc2-plab{font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--cc-a1);stroke-width:3px;stroke-linejoin:round;}
+.cc2-plab.is-broken{fill:var(--cc-bad);} .cc2-plab.is-on{fill:var(--cc-m);} .cc2-plab.is-soft{fill:var(--muted);font-weight:700;}
+.cc2-lamp .cc2-plab{stroke:none;}
+.cc2-tap{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;cursor:pointer;}
+.cc2-tap:hover{background:color-mix(in srgb, var(--cc-bad) 8%, transparent);}
+.cc2-tap:focus-visible{outline:3px solid var(--focus, #2563EB);outline-offset:2px;}
+.cc2-mend{position:absolute;z-index:2;}
+/* the gauge */
+.cc2-gk{font-weight:700;fill:var(--muted);} .cc2-gv{font-weight:900;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.cc2-gnote{font-weight:700;fill:var(--muted);}
+.cc2-fade{position:absolute;inset:0;pointer-events:none;background:var(--cc-a1);opacity:0;}
+.cc2-fade.is-on{animation:cc2-fade .26s ease;}
+@keyframes cc2-fade{0%{opacity:0;}45%{opacity:.8;}100%{opacity:0;}}
+/* under the picture */
+.cc2-time{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;flex:none;}
+.cc2-time .tk2-prog{flex:1 1 240px;min-width:0;}
+.cc2-time .tk2-play,.cc2-time .tk2-btn{flex:none;}
+.cc2-lines{flex:none;}
+.cc2 .tk2-cz.is-E{--cz:var(--cc-g1);--cz-ink:color-mix(in srgb, #000 30%, var(--cc-g1));}
+.cc2 .tk2-cz.is-A{--cz:var(--cc-s);--cz-ink:color-mix(in srgb, #000 30%, var(--cc-s));}
+.cc2 .tk2-cz.is-B,.cc2 .tk2-cz.is-M{--cz:var(--cc-m);--cz-ink:color-mix(in srgb, #000 40%, var(--cc-m));}
+.cc2 .tk2-cz.is-cdk{--cz:var(--cc-cdk);--cz-ink:var(--cc-cdk);}
+.cc2 .tk2-cz.is-gate{--cz:#56636E;--cz-ink:#3E4A54;}
+.cc2 .tk2-cz.is-dmg,.cc2 .tk2-cz.is-bad{--cz:var(--cc-bad);--cz-ink:var(--cc-bad);}
+.cc2 .tk2-cz.is-p53{--cz:var(--cc-p53);--cz-ink:color-mix(in srgb, #000 30%, var(--cc-p53));}
+.cc2 .tk2-cz.is-gf{--cz:var(--cc-gf);--cz-ink:color-mix(in srgb, #000 45%, var(--cc-gf));}
+:root[data-theme="dark"] .cc2 .tk2-cz{--cz-ink:var(--cz);}
+:root[data-theme="dark"] .cc2 .tk2-cz.is-gate{--cz:#AEB9C3;}
+.cc2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+/* Test yourself: the mystery dish and the practice figure */
+.ccf,.ccp{margin:0 auto;padding:6px 4px 2px;max-width:640px;}
+.ccf svg,.ccp svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}
+.ccp-mark{fill:none;stroke:var(--brand, #2F6FD6);stroke-width:3;}
+.ccf,.ccp{--cc-g1:#3F9A5A;--cc-s:#3C7DD0;--cc-g2:#7D5BC0;--cc-m:#D98A14;--cc-g1t:#E3F2E6;--cc-st:#E1ECFA;--cc-g2t:#ECE5F8;--cc-mt:#FBEBD2;--cc-g0t:#EFEAE0;
+  --cc-cell:#FFF8EC;--cc-mem:#B9906A;--cc-nuc:#8C6BB0;--cc-nucS:#5E86C8;--cc-bad:#C8302A;--cc-held:#E39B16;--cc-a0:#FBF7EE;--cc-a1:#F1E8D8;--cc-glass:#C7D3DC;}
+:root[data-theme="dark"] .ccf,:root[data-theme="dark"] .ccp{--cc-g1:#6CC487;--cc-s:#73A8EE;--cc-g2:#A88AE6;--cc-m:#F0AE45;--cc-g1t:#1F3526;--cc-st:#1C2C42;--cc-g2t:#2A2340;--cc-mt:#3A2C14;--cc-g0t:#2C2924;
+  --cc-cell:#3A342C;--cc-mem:#B8946E;--cc-nuc:#B596DC;--cc-nucS:#8DB0EA;--cc-bad:#F07A6E;--cc-held:#F0B040;--cc-a0:#2B2822;--cc-a1:#221F1A;--cc-glass:#4C5862;}
+.cc2-ffb{margin:8px 0 0;font:700 15px/1.4 var(--font-ui);color:var(--ink);}
+.cc2-dock > .bt-buttons{margin-top:14px;}
+@media (prefers-reduced-motion:reduce){ .cc2-gbar,.cc2-cyb{transition:none;} }

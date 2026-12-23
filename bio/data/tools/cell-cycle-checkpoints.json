@@ -543,5 +543,201 @@
         "ask": "gene"
       }
     ]
+  },
+  "explore": {
+    "about": "Tools v2 Explore (docs/tools-v2-bio-cell-cycle-checkpoints-brief.md): the words on the picture, the cause line, the gauge, Find the broken checkpoint and the practice figure. Each drawn cell in the dish stands for 100 cells of the model.",
+    "tabs": {
+      "cyclins": "Cyclins",
+      "cyclinsShort": "Cyclins",
+      "damage": "DNA damage",
+      "damageShort": "Damage",
+      "growth": "Brakes and accelerators",
+      "growthShort": "Brakes"
+    },
+    "purpose": {
+      "cyclins": "See cyclins rise and fall to move a cell round its cycle.",
+      "damage": "See how p53 stops cells with damaged DNA from dividing.",
+      "growth": "See how a broken brake or stuck accelerator makes cells divide."
+    },
+    "cue": {
+      "cyclins": "Drag the cell round its cycle",
+      "damage": "Tap p53 to break it",
+      "growth": "Drag the growth factor"
+    },
+    "takeaway": {
+      "cyclins": "The CDKs are always there; cyclins rise and fall, and each full cyclin–CDK opens the next checkpoint.",
+      "damage": "p53 holds damaged cells at the checkpoints; without it, damaged cells divide and pass the damage on.",
+      "growth": "A broken brake (Rb) or a stuck accelerator (Ras, cyclin D) lets cells divide with no growth factor: a step toward cancer."
+    },
+    "words": {
+      "c": {
+        "eLow": "Cyclin E low",
+        "cdkOff": "CDKs idle",
+        "grows": "Cell grows in G1",
+        "eRise": "Cyclin E rising",
+        "eBinds": "Binds CDK2",
+        "g1Shut": "G1 checkpoint shut",
+        "eFull": "Cyclin E–CDK2 full",
+        "g1Open": "G1 checkpoint opens",
+        "sNext": "DNA copying next",
+        "aOn": "Cyclin A–CDK2",
+        "copying": "DNA being copied",
+        "dna": "{n} of 4 units",
+        "bRise": "Cyclin B rising",
+        "bBinds": "Binds CDK1",
+        "g2Shut": "G2 checkpoint shut",
+        "bFull": "Cyclin B–CDK1 full",
+        "g2Open": "G2 checkpoint opens",
+        "mNext": "Mitosis next",
+        "attach": "Chromosomes attach",
+        "spWait": "Spindle checkpoint waits",
+        "bKept": "Cyclin B kept",
+        "allOn": "All attached",
+        "bGone": "Cyclin B broken down",
+        "sisters": "Sisters separate",
+        "bZero": "No cyclin B",
+        "cdkOff2": "CDK1 idle",
+        "two": "Two G1 cells"
+      },
+      "d": {
+        "spin": "Spindle poison",
+        "noAttach": "No chromosome attached",
+        "stuck": "{n} cells stuck in M",
+        "noUv": "No UV",
+        "noDamage": "No DNA damage",
+        "grow": "{n} cells, all cycling",
+        "uv": "UV damages DNA",
+        "p53holds": "p53 holds damaged cells",
+        "p53lost": "p53 lost: damaged cells pass",
+        "damOf": "{d} of {n} cells damaged"
+      },
+      "g": {
+        "none": "No growth factor",
+        "rbHolds": "Rb holds E2F",
+        "some": "Some growth factor",
+        "someSo": "Some cells pass G1",
+        "full": "Growth factor",
+        "fullSo": "Cyclin D–CDK frees E2F",
+        "rest": "{n} cells resting in G0",
+        "grew": "{n} cells, still dividing",
+        "rb": "Rb lost: brake gone",
+        "rbSo": "E2F always free",
+        "ras": "Ras stuck on",
+        "rasSo": "Signal always on",
+        "cycd": "Too much cyclin D",
+        "cycdSo": "Rb switched off anyway"
+      }
+    },
+    "say": {
+      "p53on": "p53 works again.",
+      "p53off": "p53 broken: damaged cells are no longer held.",
+      "spinOn": "Spindle poison added: no spindle can form.",
+      "spinOff": "Spindle poison washed out.",
+      "rbOff": "Rb lost: the brake is gone.",
+      "rbOn": "Rb works again.",
+      "rasOn": "Ras stuck on: the accelerator is jammed.",
+      "rasOff": "Ras works normally again.",
+      "cycdOn": "Far too much cyclin D is made.",
+      "cycdOff": "Cyclin D back to normal.",
+      "mend": "Normal cells again."
+    },
+    "tapLabel": {
+      "p53": [
+        "p53, working: tap to break it",
+        "p53, lost: tap to mend it"
+      ],
+      "spindle": [
+        "Spindle poison: tap to add it",
+        "Spindle poison, in the dish: tap to wash it out"
+      ],
+      "rb": [
+        "Rb, the brake, working: tap to break it",
+        "Rb lost: tap to mend it"
+      ],
+      "ras": [
+        "Ras, an accelerator, working: tap to jam it on",
+        "Ras stuck on: tap to mend it"
+      ],
+      "cycd": [
+        "Cyclin D, an accelerator, normal: tap to make far too much",
+        "Too much cyclin D: tap to make it normal"
+      ]
+    },
+    "gauge": {
+      "cells": "Cells",
+      "dam": "Damaged DNA",
+      "died": "Died",
+      "g0": "Resting (G0)",
+      "note": "Each cell drawn is 100 cells."
+    },
+    "tour": {
+      "cell": "Drag the knob on the rim to move the cell round its cycle, or press Watch it. Watch the cyclins on the graph and in the cell.",
+      "tap": "On the DNA damage and the Brakes tabs, tap a protein (p53, Rb, Ras, cyclin D) to break it, or add the spindle poison.",
+      "time": "Drag the time bar to see the dish hour by hour after a change, or press Watch it."
+    },
+    "ref": {
+      "cycTitle": "Cyclins and CDKs in this teaching model",
+      "cyc": "The cell holds 4 CDK2 and 4 CDK1 all the time; only the cyclins come and go. Cyclin E rises late in G1 and fills the CDK2 just before the G1 checkpoint; cyclin A takes the CDK2 through S and G2; cyclin B builds up through G2 and fills the CDK1 at the G2 checkpoint, and is broken down once every chromosome is attached in mitosis. The curves are drawn to show the order and the rise and fall, not measured amounts. The dish sectors are sized to hold the cells, so the phases’ hours are written beside their names; the graph’s time axis is drawn to scale.",
+      "cycTable": "Cyclin–CDK complexes in the cell (of 4 CDK2 and 4 CDK1)",
+      "dishTitle": "The dish now",
+      "dishTable": "The model’s dish (each drawn cell is 100 of these)",
+      "plotTitle": "Number of cells over 72 hours",
+      "histTitle": "DNA per cell at {t} h",
+      "histCap": "Share of cells by DNA content (2 units in G1, 4 in G2 or M)",
+      "scale": "The picture draws one cell for every 100 cells of the model (rounded so the drawn cells add up); a cell with a red jagged mark has damaged DNA; held cells wait at their gate with an amber ring."
+    },
+    "find": {
+      "title": "Find the broken checkpoint",
+      "todo": "Read the dish and the table, then pick what is wrong with these cells.",
+      "legend": "What is wrong with these cells?",
+      "pick": "Pick an answer first.",
+      "caption": "A mystery dish {h} hours after plating 1,000 cells. Each cell drawn is 100 cells; red marks show damaged DNA.",
+      "aria": "A mystery dish {h} hours after plating, its cells drawn in each phase",
+      "tableCap": "The mystery dish at {h} h",
+      "clue": {
+        "gf": "Growth factor",
+        "uv": "DNA damage (UV)",
+        "cells": "Cells (from 1,000)",
+        "g0": "Resting in G0",
+        "m": "In mitosis",
+        "divdam": "Divisions by damaged cells",
+        "died": "Died by apoptosis"
+      },
+      "opts": {
+        "p53": "p53 is lost: damaged cells are not held",
+        "growth": "A G1 brake or accelerator is broken: cells pass G1 without enough growth factor",
+        "spindle": "A spindle poison: no cell can finish mitosis",
+        "normal": "Nothing is broken: every checkpoint is working"
+      },
+      "which": {
+        "rb": "Here Rb is lost.",
+        "ras": "Here Ras is stuck on.",
+        "cycd": "Here far too much cyclin D is made."
+      },
+      "why": {
+        "p53": "Without p53 the G1 checkpoint no longer holds cells with damaged DNA, the G2 hold does not last, and none die by apoptosis, so {dd}% of divisions are by damaged cells.",
+        "growth": "{which} The G1 checkpoint ignores the growth factor signal, so with only {gf}% growth factor almost no cells rest in G0 and the dish keeps growing: the start of a tumor.",
+        "spindle": "No checkpoint is broken: with no spindle no chromosome can attach, so the spindle checkpoint holds {m} cells in mitosis and none divide. Drugs that work this way are used to stop cancer cells.",
+        "normal": "Normal cells: damaged cells are held and repaired or removed, and cells without enough growth factor rest in G0."
+      }
+    },
+    "prac": {
+      "nogf": "no growth factor",
+      "gf": "plenty of growth factor",
+      "rb": "Rb lost",
+      "ras": "Ras stuck on",
+      "cycd": "too much cyclin D",
+      "spin": "spindle poison",
+      "cycb": "cyclin B cannot be broken down",
+      "cdk2": "CDK2 blocked",
+      "cdk1": "CDK1 blocked",
+      "dmg53": "DNA damage, p53 works",
+      "dmgno53": "DNA damage, p53 lost",
+      "on": "protein always on",
+      "amp": "extra copies",
+      "stop": "early stop codon",
+      "del": "gene deleted",
+      "dead": "protein cannot work"
+    }
   }
 }
