@@ -14,8 +14,8 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const TYPES = ['gdp-count', 'gdp-calc', 'cpi', 'real', 'unemp', 'utype'];
-export const TOPIC = { 'gdp-count': 'gdp-circular-flow', 'gdp-calc': 'gdp-circular-flow', cpi: 'price-indices-inflation', real: 'real-nominal-gdp', unemp: 'unemployment', utype: 'unemployment' };
+export const TYPES = ['gdp-count', 'gdp-calc', 'cpi', 'real', 'unemp', 'utype', 'natural', 'irate'];
+export const TOPIC = { 'gdp-count': 'gdp-circular-flow', 'gdp-calc': 'gdp-circular-flow', cpi: 'price-indices-inflation', real: 'real-nominal-gdp', unemp: 'unemployment', utype: 'unemployment', natural: 'unemployment', irate: 'nominal-real-rates' };
 // The answer sheet, written independently of the model's tags.
 export const SHEET = {
   fridge: 'C', haircut: 'C', rent: 'C', groceries: 'C', dentist: 'C',
@@ -26,13 +26,31 @@ export const SHEET = {
   socsec: 'none', ubenefit: 'none', stock: 'none', bond: 'none', usedcar: 'none', flour: 'none', cooking: 'none', mexico: 'none'
 };
 const LABEL = { C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'Net exports (X − M)', none: 'Not counted in this year\'s US GDP' };
+/* The answer sheet for who counts (tools v2 depth pass): each template's words, written here, not read from the model. */
 const UNEMP = [
-  [/quits her job to move|first job in her field|left a job he disliked/, 'frictional'],
-  [/printing is now done digitally|mines close for good|apps and kiosks/, 'structural'],
-  [/In a recession, car sales|During a downturn|spending falls across the economy/, 'cyclical'],
-  [/stops looking|not looking for work/, 'none']
+  [/quit a job as a .* to move to|just finished a degree in .* first job|job they disliked and is interviewing/, 'frictional'],
+  [/lost a job as a .* because .* skills .* does not have/, 'structural'],
+  [/^“In a recession, .* is laid off from a job at .* until spending recovers/, 'cyclical'],
+  [/stopped looking for work, believing no jobs|a retired .* not looking for work|full-time .* student who is not working and not looking|stays home to care for .* not looking for paid work/, 'out'],
+  [/hours a week at a .* but wants a full-time job|works full time as a .* below the skills/, 'employed']
 ];
-const UTYPE_LABEL = { frictional: 'Frictional', structural: 'Structural', cyclical: 'Cyclical', none: 'Not unemployed: out of the labor force' };
+const UTYPE_LABEL = { frictional: 'Frictional unemployment', structural: 'Structural unemployment', cyclical: 'Cyclical unemployment', out: 'Not unemployed: out of the labor force', employed: 'Not unemployed: employed' };
+/* The answer sheet for what counts in GDP (the step's transaction words -> where it goes), and the option words. */
+const GDPSHEET = [
+  [/A family buys a new .* made in .* this year|You pay a .* for |pays rent on an apartment|Households buy .* at the supermarket/, 'C'],
+  [/buys (three|five|six|ten) new .* built in the US this year|house that was built this year|sit unsold in its warehouse|builds a new (data center|warehouse|factory|hotel)/, 'I'],
+  [/pays the salaries of its|The state builds a new|The navy buys a new/, 'G'],
+  [/sells .* to a buyer in|A tourist from .* pays for a hotel stay|sells a new airplane to an airline in/, 'X'],
+  [/US households buy new .* made in|A US (hospital|factory|airline) buys new .* made in/, 'M'],
+  [/You buy a .* bought new .* years ago|A family buys a house built in \d{4} from its owner/, 'used'],
+  [/The government sends|gives a grandchild \$\d+ for a birthday/, 'transfer'],
+  [/You buy (shares|a government savings bond|a corporate bond)/, 'fin'],
+  [/buys (flour|steel|cheese|wood) to make the/, 'inter'],
+  [/for the family, and no one is paid for it/, 'home'],
+  [/A US-owned .* in .* makes .* sold in/, 'abroad']
+];
+const GDPLABEL = { C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'An export: adds to net exports', M: 'An import: in C or I, then subtracted as M',
+  used: 'Not counted: a used good', transfer: 'Not counted: a transfer payment', fin: 'Not counted: a financial transaction', inter: 'Not counted: an intermediate good', home: 'Not counted: unpaid work at home', abroad: 'Not counted: made in another country' };
 const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const pct = (a, b) => a / b * 100;
 const cells = html => [...String(html).matchAll(/<t[dh][^>]*>([^<]*)<\/t[dh]>/g)].map(m => m[1]);
@@ -46,6 +64,7 @@ export function exploreProblems(model, M) {
   }
   for (let i = 1; i <= 60; i++) {
     const items = model.economy(M.rng(i * 31 + 5)), s = model.totals(items);
+    for (const t of items) if (t.amt % 10) errs.push(`economy ${i}: ${t.id} is $${t.amt}B, not a whole number of $10B coins`);
     let C = 0, I = 0, G = 0, X = 0, Mi = 0;
     for (const t of items) { const c = SHEET[t.id]; if (c === 'C' || c === 'CM') C += t.amt; if (c === 'I' || c === 'IM') I += t.amt; if (c === 'G') G += t.amt; if (c === 'X') X += t.amt; if (c === 'CM' || c === 'IM') Mi += t.amt; }
     if (!close(s.gdp, C + I + G + X - Mi, 1e-12, 1e-9)) { errs.push(`economy ${i}: GDP ${s.gdp}, want ${C + I + G + X - Mi}`); break; }
@@ -77,6 +96,18 @@ export function exploreProblems(model, M) {
   };
   rateOk(model.JOBS0, 'start');
   const seq = ['recession', 'giveup', 'grads', 'automation', 'retire', 'recovery', 'hired', 'retrain', 'giveup'];
+  for (let b = 0; b < model.YEARS.length; b++) {
+    const E = model.realEcon(b), G2 = model.GOODS2;
+    model.YEARS.forEach((_, t) => {
+      const nom = G2.reduce((a, g) => a + g.q[t] * g.p[t], 0), real = G2.reduce((a, g) => a + g.q[t] * g.p[b], 0);
+      if (!close(E.nominal[t], nom, 1e-12)) errs.push(`goods economy: nominal GDP year ${t}`);
+      if (!close(E.real[t], real, 1e-12)) errs.push(`goods economy: real GDP year ${t} base ${b}`);
+      if (!close(E.deflator[t], nom / real * 100, 1e-9)) errs.push(`goods economy: deflator year ${t}`);
+    });
+    if (!close(E.deflator[b], 100, 1e-12)) errs.push('goods economy: the base year deflator is not 100');
+  }
+  { const E = model.realEcon(0); if (!E.gReal.some((g, t) => t && g < 0 && E.gNom[t] > 0)) errs.push('the goods economy should have a year when nominal GDP rose and real GDP fell'); }
+  { const R = model.realRate(6, 4, 2); if (R.real !== 2 || R.planned !== 4 || R.gain !== 'borrower') errs.push('realRate(6, 4, 2): real 2, planned 4, the borrower gains'); }
   let st = model.JOBS0;
   for (const id of seq) {
     const before = model.rates(st), out = model.jobEvent(st, id), after = model.rates(out.st);
@@ -93,16 +124,20 @@ export function recheckProblem(p, c, model) {
   const errs = [], v = p.values, step = k => p.steps.find(s => s.key === k), ans = k => step(k).cell.answer, opt0 = k => strip(step(k).options[0]);
   const all = [p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, ...(s.options || []), ...(s.why || [])])].map(strip).join(' ');
   if (c && c.topic !== TOPIC[p.type]) errs.push(`type ${p.type} belongs to topic ${TOPIC[p.type]}, the context says ${c.topic}`);
-  for (const s of p.steps) if (s.kind === 'choice' && s.correct !== 0) errs.push(`step ${s.key}: the key is not option 0`);
+  for (const s of p.steps) if (s.kind === 'choice' && !s.fixed && s.correct !== 0) errs.push(`step ${s.key}: the key is not option 0`);
   if (/\bPPI\b|producer price/i.test(all)) errs.push('the PPI is not calculated in this course (CED 2.4)');
   if (p.type === 'gdp-count') {
-    v.ids.forEach((id, i) => {
-      const s = p.steps[i], t = model.TX.find(x => x.id === id);
-      if (!t || !s.label.includes(t.text)) errs.push(`step ${s.key}: the transaction text is missing`);
-      const want = LABEL[SHEET[id]];
-      if (!want) errs.push(`step ${s.key}: ${id} is an import, not a single-category item`);
-      else if (strip(s.options[0]) !== want) errs.push(`step ${s.key}: ${id} keyed "${strip(s.options[0])}", want "${want}"`);
-      if (s.options.length !== 5) errs.push(`step ${s.key}: offer all five places`);
+    p.steps.forEach((s, i) => {
+      const hit = GDPSHEET.filter(([re]) => re.test(s.label));
+      if (hit.length !== 1) { errs.push(`step ${s.key}: ${hit.length} answer sheet rows match "${s.label}"`); return; }
+      const want = GDPLABEL[hit[0][1]];
+      if (strip(s.options[0]) !== want) errs.push(`step ${s.key}: keyed "${strip(s.options[0])}", the answer sheet says "${want}"`);
+      if (s.options.length !== 4) errs.push(`step ${s.key}: four options`);
+      const out = s.options.filter(o => /^Not counted/.test(strip(o))).length;
+      if (out !== 2) errs.push(`step ${s.key}: ${out} "not counted" options, not 2`);
+      if ((hit[0][1] === 'M' || hit[0][1] === 'abroad') && s.options.some(o => strip(o) === GDPLABEL.M) && s.options.some(o => strip(o) === GDPLABEL.abroad)) errs.push(`step ${s.key}: an import offered beside "made in another country" (two defensible answers)`);
+      if ((hit[0][1] === 'transfer' || hit[0][1] === 'fin') && s.options.some(o => strip(o) === GDPLABEL.transfer) && s.options.some(o => strip(o) === GDPLABEL.fin)) errs.push(`step ${s.key}: a transfer offered beside "a financial transaction" (two defensible answers)`);
+      if (new Set(s.options.map(strip)).size !== s.options.length) errs.push(`step ${s.key}: two options read the same`);
     });
   }
   if (p.type === 'gdp-calc') {
@@ -147,6 +182,24 @@ export function recheckProblem(p, c, model) {
       if (!hit) { errs.push(`step ${s.key}: a scenario not on the answer sheet`); continue; }
       if (strip(s.options[0]) !== UTYPE_LABEL[hit[1]]) errs.push(`step ${s.key}: keyed "${strip(s.options[0])}", the answer sheet says ${hit[1]}`);
     }
+  }
+  if (p.type === 'natural') {
+    const t = cells(p.fig.html), val = name => Number(String(t[t.indexOf(name) + 1]).replace('%', ''));
+    const F = val('Frictional unemployment rate'), S = val('Structural unemployment rate'), u = val('Actual unemployment rate');
+    if (!close(ans('nat'), F + S, 1e-9, 1e-9)) errs.push(`natural rate ${ans('nat')}, want ${F + S}`);
+    if (!close(ans('cyc'), u - F - S, 1e-9, 1e-9)) errs.push(`cyclical rate ${ans('cyc')}, want ${u - F - S}`);
+    const g = step('gap'), want = u - F - S > 1e-9 ? 0 : u - F - S < -1e-9 ? 2 : 1;
+    if (g.correct !== want) errs.push(`gap keyed ${g.correct}, want ${want}`);
+  }
+  if (p.type === 'irate') {
+    const num2 = re => { const m = re.exec(strip(p.text).replace(/−/g, '-')); return m ? Number(m[1]) : NaN; };
+    const pe = num2(/expects? inflation of (-?[\d.]+)%/), pi = num2(/inflation turns out to be (-?[\d.]+)%/);
+    let i = num2(/nominal interest rate of (-?[\d.]+)%/);
+    if (v.variant === 'set') { const rr = num2(/real return of (-?[\d.]+)%/); i = rr + pe; if (!close(ans('nom'), i, 1e-9, 1e-9)) errs.push(`nominal rate ${ans('nom')}, want ${i}`); }
+    else if (!close(ans('rexp'), i - pe, 1e-9, 1e-9)) errs.push(`expected real rate ${ans('rexp')}, want ${i - pe}`);
+    if (!close(ans('ract'), i - pi, 1e-9, 1e-9)) errs.push(`real rate earned ${ans('ract')}, want ${i - pi}`);
+    const w = step('who'), want = pi > pe + 1e-9 ? 0 : pi < pe - 1e-9 ? 1 : 2;
+    if (w.correct !== want) errs.push(`who gains keyed ${w.correct}, want ${want}`);
   }
   return errs;
 }
