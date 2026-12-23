@@ -208,7 +208,7 @@
       'A volunteer asks # to sign a small petition. A week later, the same group asks #o to volunteer every Saturday, and # agrees.',
       'A neighbor asks # to water a plant for one day. A month later, the neighbor asks #o to care for the whole garden for two weeks, and # agrees.',
       'A charity asks # to sign a short pledge card. A week later, it asks for a $50 donation, and # gives it.',
-      'A classmate borrows one page of #p notes, then later asks to borrow the whole notebook for the weekend, and # says yes.',
+      'A classmate borrows one page of #\'s notes, then later asks to borrow the whole notebook for the weekend, and #s says yes.',
       'A caller asks # two quick survey questions, then asks for a 30-minute interview, and # agrees.',
       'A friend asks # for a ride to the corner, then asks to be driven across town, and # agrees.',
       'A company asks # to answer one quick question about its app, then asks #o to sign up for a full year, and # signs up.',
@@ -235,7 +235,7 @@
       'A waiter leaves a small chocolate with the check. # leaves a bigger tip than usual.',
       'A neighbor brings # homemade cookies. A week later, # offers to carry the neighbor\'s groceries, feeling #s owes it.',
       'A person at the airport hands # a flower as a "gift," then asks for a donation. # gives some money.',
-      'A coworker covers #p shift on short notice. Later, # agrees to cover two of the coworker\'s shifts.',
+      'A coworker covers #\'s shift on short notice. Later, #s agrees to cover two of the coworker\'s shifts.',
       'A salesperson spends 20 minutes giving # free advice. # feels #s should buy something before leaving.',
       'A friend sends # a birthday present. # makes sure to send one back for the friend\'s birthday.',
       'A cousin helps # paint #p room for free. When the cousin asks for help with a move, # agrees at once.'
@@ -538,7 +538,7 @@
   var OBEY_DEF = {
     phone: 'The person giving the order leaves and gives it by phone instead.',
     peers: 'Two other people given the same order refuse, in front of #.',
-    peersObey: 'Unlike before, # sees two other people given the same order obey it at once.',
+    peersObey: 'This time, # sees two other people given the same order obey it at once.',
     office: 'The same order comes from a little-known firm in a run-down office building, not a famous, respected institution.'
   };
   var BY_DEF = {
@@ -582,20 +582,20 @@
       { clear: 'A poster on the wall shows how to tie in, step by step.', experts: 'The climbers nearby are the gym\'s instructors.' }
     ],
     obedience: [
-      { phone: 'The coach leaves and gives the order by phone instead.', peers: 'Two teammates given the same order stop running, in front of #.', peersObey: 'Unlike before, # sees two teammates given the same order keep running without a word.' },
-      { peers: 'Two other drivers told to move refuse, in front of #.', peersObey: 'Unlike before, # sees two other drivers told to move do it at once.' },
+      { phone: 'The coach leaves and gives the order by phone instead.', peers: 'Two teammates given the same order stop running, in front of #.', peersObey: 'This time, # sees two teammates given the same order keep running without a word.' },
+      { peers: 'Two other drivers told to move refuse, in front of #.', peersObey: 'This time, # sees two other drivers told to move do it at once.' },
       { phone: 'The manager leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', peersObey: 1, office: 'The same manager gives the order at a little-known firm in a run-down office building, not a famous company.' },
       { phone: 'The teacher gives the order in a phone call instead of in person.', peers: 'Two classmates given the same order refuse, in front of #.' },
       { peers: 'Two other patients told to skip breakfast eat anyway, in front of #.', office: 'The same doctor gives the order from a run-down clinic no one has heard of, not a well-known hospital.' },
       { phone: 'The supervisor leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', peersObey: 1 },
-      { peers: 'Two other passengers told the same thing keep typing, in front of #.', peersObey: 'Unlike before, # sees two other passengers close their laptops at once.' },
+      { peers: 'Two other passengers told the same thing keep typing, in front of #.', peersObey: 'This time, # sees two other passengers close their laptops at once.' },
       { peers: 'Two other recruits given the same order refuse, in front of #.', peersObey: 1 },
       { phone: 'The principal gives the order in a phone call instead of in person.', peers: 'Two other students told to take down their posters refuse, in front of #.' },
-      { peers: 'Two other swimmers ordered out stay in the pool, in front of #.', peersObey: 'Unlike before, # sees two other swimmers climb out at once.' },
+      { peers: 'Two other swimmers ordered out stay in the pool, in front of #.', peersObey: 'This time, # sees two other swimmers climb out at once.' },
       { phone: 'The camp director leaves and gives the order by phone instead.', peers: 'Two other campers told the same thing refuse, in front of #.', peersObey: 1 },
       { phone: 'The store manager leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', office: 'The same manager gives the order at a run-down shop no one has heard of, not a well-known store.' },
-      { peers: 'Two other visitors told to leave stay put, in front of #.', peersObey: 'Unlike before, # sees two other visitors leave at once.' },
-      { peers: 'Two other people told to step back stay where they are, in front of #.', peersObey: 'Unlike before, # sees two other people step back at once.' }
+      { peers: 'Two other visitors told to leave stay put, in front of #.', peersObey: 'This time, # sees two other visitors leave at once.' },
+      { peers: 'Two other people told to step back stay where they are, in front of #.', peersObey: 'This time, # sees two other people step back at once.' }
     ],
     diffusion: [
       { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 },
@@ -622,15 +622,15 @@
   /* ------------------------------------------------------------ research steps (pools, so the key is never one fixed sentence) */
   var CONF_STUDY = {
     right: [
-      ['A large 2023 replication in Switzerland found that about a third of answers still went along with the group.', 'Franzen and Mader (2023) found about 33%, close to Asch\'s rate.', 'replic'],
+      ['A large 2023 replication in Switzerland found that about a third of answers still went along.', 'Franzen and Mader (2023) found about 33%, close to Asch\'s rate.', 'replic'],
       ['A review of 133 line studies found that conformity was higher in more collectivist cultures.', 'Bond and Smith (1996) reviewed 133 studies from 17 countries.', 'culture'],
-      ['A review of line studies found that conformity in US samples had declined since the 1950s.', 'Bond and Smith (1996) found the US rate fell over the decades.', 'trend'],
-      ['In Asch\'s own studies, about one participant in four kept to the correct answer throughout.', 'Asch (1956): about a quarter never went along; about three quarters went along at least once.', 'resist'],
-      ['Answering privately instead of aloud lowered conformity, a sign of normative influence.', 'Deutsch and Gerard (1955) found less conformity when answers were private.', 'private']
+      ['A review of line studies found that conformity in US samples had declined steadily since the 1950s.', 'Bond and Smith (1996) found the US rate fell over the decades.', 'trend'],
+      ['In Asch\'s own studies, about one participant in four kept to the correct answer throughout the critical trials.', 'Asch (1956): about a quarter never went along; about three quarters went along at least once.', 'resist'],
+      ['Answering privately instead of aloud lowered conformity, a sign of normative influence at work.', 'Deutsch and Gerard (1955) found less conformity when answers were private.', 'private']
     ],
     wrongs: [
       ['A large 2023 replication in Switzerland found that about 5% of answers went along with the group, far below Asch\'s rate.', 'It found about 33%, close to Asch\'s rate (Franzen and Mader, 2023).', 'replic'],
-      ['Later line studies found that about 80% of answers on the critical trials went along with the wrong group.', 'About a third of answers went along, and about a quarter of people did not go along at all.', 'rate'],
+      ['Later line studies found that about 80% of answers on the critical trials went along with the wrong group.', 'About a third of answers went along, and about a quarter of people did not go along at all.', 'replic'],
       ['A review of 133 line studies found that conformity was higher in more individualist cultures.', 'It was higher in more collectivist cultures (Bond and Smith, 1996).', 'culture'],
       ['Conformity kept rising steadily as the group grew, up to groups of ten to fifteen people.', 'It leveled off after about three or four people.', 'size'],
       ['Later work traced the wrong answers to the participants\' poor eyesight rather than to the group.', 'People judging alone made errors on fewer than 1% of trials, so they could see the lines.', 'eyes'],
@@ -641,10 +641,10 @@
   var OBEY_STUDY = {
     right: [
       ['A partial replication that stopped at 150 volts found that 70% went past that point, close to Milgram\'s 82.5%.', 'Burger (2009) stopped at 150 volts for ethical reasons.', 'replic'],
-      ['Across 21 of Milgram\'s conditions, an average of about 43% went on to the last switch.', 'Haslam and colleagues (2014) pooled the conditions.', 'avg'],
-      ['When the experimenter gave orders by phone instead of in person, 22.5% went to the last switch.', 'Milgram (1974): against 65% with the experimenter in the room.', 'phone'],
+      ['Across 21 of Milgram\'s conditions, an average of about 43% of participants went on to the last switch.', 'Haslam and colleagues (2014) pooled the conditions.', 'avg'],
+      ['When the experimenter gave orders by phone instead of in person, 22.5% of participants went to the last switch.', 'Milgram (1974): against 65% with the experimenter in the room.', 'phone'],
       ['When two other "teachers" (actors) refused to go on, 10% of participants went to the last switch.', 'Milgram (1974): 4 of 40 men.', 'peers'],
-      ['With the learner in the same room instead of behind a wall, obedience to the end fell to 40%.', 'Milgram (1974): and to 30% when the teacher had to touch the learner.', 'room']
+      ['With the learner in the same room instead of behind a wall, obedience to the last switch fell to 40%.', 'Milgram (1974): and to 30% when the teacher had to touch the learner.', 'room']
     ],
     wrongs: [
       ['Across Milgram\'s many conditions, obedience to the last switch stayed above 85% in most of the ones he ran.', 'In the conditions shown here, 10% to 65% went to the end; across all of Milgram\'s conditions, from none to over 90%.', 'avg'],
@@ -669,7 +669,7 @@
       ['A review of more than 100 studies found the bystander effect is strongest when the danger is clear.', 'It is weaker when the danger is clear (Fischer and colleagues, 2011).', 'review'],
       ['In the intercom study, people who thought they were alone and people in groups reported the seizure about equally often.', 'Alone, 85% reported the seizure in time; with four others, 31% (Darley and Latané, 1968).', 'intercom'],
       ['In a smoke-filled room study, people waiting with calm strangers reported the smoke more often than people waiting alone.', 'Alone, 75% reported it; with calm strangers, far fewer did (Latané and Darley, 1968).', 'smoke'],
-      ['The bystander effect shows up in online settings and group chats but not in face-to-face emergencies.', 'The classic studies were in labs (the smoke-filled room was face to face), and the effect also shows in public footage.', 'online']
+      ['The bystander effect shows up in online settings and group chats but not in face-to-face emergencies.', 'The classic studies were in person (the smoke-filled room had people sitting together), and a review of more than 100 studies found the effect across many face-to-face settings (Fischer and colleagues, 2011).', 'online']
     ]
   };
   var FEST_STUDY = {
@@ -709,7 +709,7 @@
       type: 'conformity', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, n: n, change: ch.id, name: w.name },
       text: '<p>Invented scenario. ' + text + '</p>',
       steps: [conceptStep(r, 'concept', 'Which kind of influence explains what ' + w.name + ' does?', cls, cls === 'normative' ? 'informational' : 'normative', ['obedience', 'groupthink', 'polarization', 'diffusion', 'deindividuation', 'facilitation'], factOf(cls, w)),
-        dirStep('predict', 'Now this changes: ' + fill(ch.t, w, n, n2) + ' Compared with before, how likely is ' + w.name + ' to go along?', dir, whyDir),
+        dirStep('predict', 'Now this changes: ' + fill(ch.t, w, n, n2) + ' Compared with before, how likely is ' + w.name + (cls === 'informational' ? ' to rely on what the others do?' : ' to go along?'), dir, whyDir),
         studyStep(r, 'study', 'Asch\'s line studies are the classic test of conformity. What did research on them find?', CONF_STUDY)],
       solution: [CONCEPTS[cls].why + ' Here, ' + factOf(cls, w) + '.', whyDir, 'Asch\'s line studies: about a third of answers went along with a wrong majority of three or more; one ally cut that sharply.'],
       figure: { kind: 'conformity', n: n, partner: ch.id === 'partner', cls: cls }
@@ -726,7 +726,7 @@
       var whyDir = { phone: 'An authority who is not physically present gets less obedience: in Milgram\'s phone condition 22.5% went to the end, against 65% with the experimenter in the room.',
         peers: 'Seeing others refuse makes it easier to disobey: when two actors refused, 4 of 40 (10%) went to the end.',
         office: 'A less prestigious, less legitimate setting brings less obedience: when the same study ran in a run-down office building under a little-known firm\'s name, 47.5% went to the end, against 65% at Yale.',
-        peersObey: 'Seeing others obey makes going along feel expected and refusing feel harder; it is the reverse of Milgram\'s finding that two peers who refused cut obedience to 10%.' }[ch.id];
+        peersObey: 'Seeing others carry out an order makes going along feel normal and refusing feel harder, so obedience is likely to rise. No study ran this exact case, but Milgram found that peers pull hard both ways: when two peers refused, 10% went to the end, and when a peer pressed the switches while the participant only read the words, 92.5% did.' }[ch.id];
       steps.push(dirStep('predict', 'Now this changes: ' + fill(ch.t, w, n) + ' Compared with before, how likely is ' + w.name + ' to obey?', dir, whyDir));
       sol.push(whyDir);
     }
@@ -856,6 +856,13 @@
     reciprocity: 'Getting something first left # feeling #s owed something back.',
     halo: 'One appealing trait spread to #p judgment of traits #s had no evidence about.'
   };
+  /* door-in-the-face works partly through reciprocity, so on a door scene the reciprocity option says so (recheck) */
+  function doorNote(st, cls){
+    if(cls !== 'door') return st;
+    var i = st.options.indexOf(CONCEPTS.reciprocity.name);
+    if(i > -1) st.why[i] = st.why[i].replace(CONCEPTS.reciprocity.why, 'Door-in-the-face works partly through reciprocity (a smaller request feels like a concession to return), but the technique named for this pattern is door-in-the-face.');
+    return st;
+  }
   function genCompliance(r, ctx){
     var CL = ['foot', 'door', 'reciprocity', 'halo'], cls = r.pick(CL), sc = scene(r, cls), w = who(r);
     var fact = factOf(cls, w), used = [w.name];
@@ -867,7 +874,7 @@
     return {
       type: 'compliance', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls, same: cls + ':' + same, alt: opts.slice(1).map(function(o){ return o.c + ':' + o.i; }) },
       text: '<p>Invented scenario. ' + fill(sc.t, w, 0) + '</p>',
-      steps: [conceptStep(r, 'concept', 'Which concept explains this?', cls, null, CL, fact),
+      steps: [doorNote(conceptStep(r, 'concept', 'Which concept explains this?', cls, null, CL, fact), cls),
         choice('why', 'Which of these other invented situations shows the same concept?', shown, '1.A', 'analyze')],
       solution: [CONCEPTS[cls].why + ' Here, ' + fact + '.', fill(MECH[cls], w)],
       figure: { kind: 'compliance', cls: cls }

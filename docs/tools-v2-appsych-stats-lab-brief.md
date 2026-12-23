@@ -75,3 +75,8 @@ Review: `docs/tools-v2-reviews/psych3-review-2026-12-23.md`.
   test). Skew distractors lost their absolute words and the four shape labels are length-balanced.
 - Checks: sweeps at 390 and 1440, light and dark, 82 states, 1,434 checks, 0 failures; tests, content check,
   check-site, check-weight, check-legibility: clean.
+
+### Recheck fixes (2026-12-23)
+M5: the shoe-size Age third variable is keyed +1 (younger adults taller, bigger feet, better recall), in the
+reviewer's wording; study-scores uses motivation instead of prior knowledge. Test: Age runs positive, no negative
+third variable for shoe size. Checks as in the social influence brief.

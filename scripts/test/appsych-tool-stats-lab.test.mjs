@@ -180,3 +180,10 @@ test('no option\'s verdict, template or form picks out the key in any stats choi
     for (const [k, c] of Object.entries(odd)) assert.ok(c / n[k.split(' / ')[0]] <= 0.4, `${t} step ${k}: the key is the odd one out ${Math.round(100 * c / n[k.split(' / ')[0]])}% of the time`);
   }
 });
+
+test('recheck: the Age third variable for adults\' shoe size runs positive (younger adults taller and better at recall)', () => {
+  const age = ctx('shoe-memory').thirds.find(t => /^Age/.test(t[0]));
+  assert.ok(age && age[2] === 1 && /positive/.test(age[1]), 'Age is keyed +1');
+  assert.ok(!ctx('shoe-memory').thirds.some(t => t[2] === -1), 'no negative third variable for shoe size');
+  assert.ok(!JSON.stringify(ctx('study-scores')).includes('Prior knowledge') && /interest or motivation/.test(ctx('study-scores').rightWhy));
+});

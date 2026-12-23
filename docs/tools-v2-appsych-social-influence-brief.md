@@ -98,3 +98,11 @@ Review: `docs/tools-v2-reviews/psych3-review-2026-12-23.md` (BLOCK, M1 to M5). A
   tests and depth3: 105 pass; content check, check-site, check-weight, check-legibility: clean.
 - Open: the "two others obey at once" change (keyed more likely) is reasoned from Milgram's refusing-peer result, not a
   study of its own: `psych-lean3-v2` in `docs/appsych-needs-author.md`.
+
+### Recheck fixes (2026-12-23)
+Recheck (in the review file): M1 to M4 pass. Applied with its wording: N1 (informational predict label "rely on what
+the others do"), the `peersObey` feedback and "This time, # sees", N2 (online-bystander feedback); optional: the
+`replic` topic on the 80% distractor, research key lengths (unique shortest 5% conformity, 12% obedience, tested under
+30%), "#'s" first mentions, the door-in-the-face reciprocity note, the Zimbardo line with Le Texier (2019). New tests:
+N1, peersObey wording, research shortest rate and the replication pairing. Checks: 109 tests pass; content check,
+check-site clean; both sweeps at 390 and 1440, light and dark, 0 failures.

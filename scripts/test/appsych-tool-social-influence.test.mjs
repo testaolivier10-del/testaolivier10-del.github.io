@@ -217,3 +217,35 @@ test('Asch\'s ally is shown only from 6 people up', () => {
   assert.equal(D.aschPct(8, true), D.ASCH.partner);
   assert.equal(D.aschPct(16, true), D.ASCH.partner);
 });
+
+/* ---------------------------------------------------------------- recheck 2026-12-23 (N1, peersObey, research lengths) */
+test('N1: informational predict questions ask about relying on the others, never "go along"', () => {
+  let inf = 0;
+  for (let s = 1; s <= SEEDS; s++) {
+    const p = D.generate(M.rng(s), ctx('conformity'), 'conformity'), pr = p.steps.find(x => x.key === 'predict');
+    if (p.given.cls === 'informational') { inf++; assert.ok(!/go along/.test(pr.label) && /rely on what the others do\?$/.test(pr.label), `seed ${s}: ${pr.label}`); }
+    else assert.ok(/to go along\?$/.test(pr.label), `seed ${s}: normative label`);
+  }
+  assert.ok(inf > 500);
+});
+
+test('peersObey: "This time" wording, and feedback that does not claim Milgram ran the reverse', () => {
+  assert.ok(!/Unlike before/.test(JSON.stringify(D.FIT.obedience)));
+  for (let s = 1; s <= SEEDS; s++) {
+    const p = D.generate(M.rng(s), ctx('obedience'), 'obedience'); if (p.given.change !== 'peersObey') continue;
+    const pr = p.steps.find(x => x.key === 'predict');
+    assert.ok(/This time, \w+ sees/.test(pr.label) && /No study ran this exact case/.test(pr.why[pr.correct]) && !/reverse of Milgram/.test(pr.why.join(' ')), `seed ${s}`);
+  }
+});
+
+test('research steps: the key is the unique shortest option under 30% of the time, and the 80% distractor never sits beside the 2023 replication', () => {
+  for (const t of ['conformity', 'obedience', 'bystander', 'dissonance']) {
+    let n = 0, sh = 0;
+    for (let s = 1; s <= SEEDS; s++) {
+      const st = D.generate(M.rng(s), ctx(CTX[t]), t).steps.find(x => x.key === 'study'), L = st.options.map(o => o.length), k = L[st.correct];
+      n++; if (L.filter(x => x <= k).length === 1) sh++;
+      if (t === 'conformity' && /2023 replication/.test(st.options[st.correct])) assert.ok(!st.options.some(o => /about 80% of answers/.test(o)), `seed ${s}`);
+    }
+    assert.ok(sh / n < 0.3, `${t}: the key is the unique shortest ${Math.round(100 * sh / n)}% of the time`);
+  }
+});
