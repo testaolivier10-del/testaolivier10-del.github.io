@@ -73,7 +73,8 @@ test('reserves-lab: the money multiplier numbers come from ApMacroCalc and match
     assert.equal(p.steps[1].cell.answer, Calc.evaluate(p.recipes.max));
     assert.ok(Math.abs(p.steps[1].cell.answer - x / rr) < 1e-9);
     // The planted slips are named, never graded right.
-    assert.ok(!M.diagnose(p.steps[1].cell, x).ok && /excess reserves/.test(M.diagnose(p.steps[1].cell, x).why));
+    // a purchase names the new excess reserves; a sale the reserves lost (review M4: a loss is not excess reserves)
+    assert.ok(!M.diagnose(p.steps[1].cell, x).ok && (p.given.sell ? /reserves this bank lost/ : /excess reserves/).test(M.diagnose(p.steps[1].cell, x).why));
     assert.ok(!M.diagnose(p.steps[0].cell, rr).ok);
   }
 });

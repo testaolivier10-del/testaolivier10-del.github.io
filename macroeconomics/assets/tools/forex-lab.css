@@ -138,3 +138,64 @@
    explanation keeps it); on a wide stage the trade picture waits until something changes. */
 .fxl-who{display:none;}
 .fxl-fig.is-idle:not(.is-narrow) .fxl-so{display:none;}
+
+/* ============================================================ tools v2 Explore (forex-lab.js explore()) */
+/* One colour per idea: demand for vals and supply of lums (the same trades: Lumar buying from Valdor) in blue, supply
+   of vals and demand for lums (Valdor buying from Lumar) in rust; Valdor's side teal, Lumar's violet; capital in gold. */
+.fxx{--fxx-a:#0B67A6;--fxx-b:#A84400;--fxx-v:#0E7C7B;--fxx-l:#6B4FA0;--fxx-cap:#A57A12;--fxx-nx:#3F7F1E;display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .fxx{--fxx-a:#7CC0F0;--fxx-b:#F6A06A;--fxx-v:#4FC3BF;--fxx-l:#B9A2E8;--fxx-cap:#E2B84A;--fxx-nx:#8BCB63;}
+.fxx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.fxx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.fxx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.fxx-fade.is-on{animation:fxx-fade .32s ease-out;}
+@keyframes fxx-fade{from{opacity:.75;}to{opacity:0;}}
+.fxx-sky{fill:color-mix(in srgb, #8EC3E6 22%, var(--paper));} :root[data-theme="dark"] .fxx-sky{fill:#1B2A3A;}
+.fxx-sea{fill:color-mix(in srgb, #2E7DB5 34%, var(--paper));} :root[data-theme="dark"] .fxx-sea{fill:#17344A;}
+.fxx-land{stroke-width:1.3;} .fxx-land.is-v{fill:color-mix(in srgb, var(--fxx-v) 22%, #D9CDB4);stroke:#8C8273;} .fxx-land.is-l{fill:color-mix(in srgb, var(--fxx-l) 20%, #D9CDB4);stroke:#8C8273;}
+:root[data-theme="dark"] .fxx-land.is-v{fill:#2E3E3A;} :root[data-theme="dark"] .fxx-land.is-l{fill:#3A3446;}
+.fxx-bk{fill:#EDE7DC;stroke:#8C8273;stroke-width:1.2;} .fxx-bk-col{fill:#D6CDBD;} .fxx-bk-r{fill:#DCD3C3;stroke:#8C8273;stroke-width:1.2;}
+:root[data-theme="dark"] .fxx-bk{fill:#4A463F;stroke:#9A9080;} :root[data-theme="dark"] .fxx-bk-col{fill:#5E584E;} :root[data-theme="dark"] .fxx-bk-r{fill:#55504A;stroke:#9A9080;}
+.fxx-house rect,.fxx-house path{stroke:#8C6E4E;stroke-width:1;} .fxx-house.is-a rect{fill:#E9D8C2;} .fxx-house.is-b rect{fill:#D7E4EE;} .fxx-house.is-c rect{fill:#EBD7DC;} .fxx-house path{fill:#B5553E;}
+.fxx-hull{fill:#5B4B3A;stroke:#3A2F24;stroke-width:1;} :root[data-theme="dark"] .fxx-hull{fill:#8C7A64;}
+.fxx-ship.is-v .fxx-crate{fill:color-mix(in srgb, var(--fxx-v) 70%, #E9D8C2);stroke:#3A2F24;stroke-width:.6;}
+.fxx-ship.is-l .fxx-crate{fill:color-mix(in srgb, var(--fxx-l) 60%, #E9D8C2);stroke:#3A2F24;stroke-width:.6;}
+.fxx-ship.is-v .fxx-crate.is-e{fill:color-mix(in srgb, var(--fxx-v) 28%, #FFF8EC);stroke-width:1.3;} .fxx-ship.is-l .fxx-crate.is-e{fill:color-mix(in srgb, var(--fxx-l) 26%, #FFF8EC);stroke-width:1.3;}
+.fxx-ghost{fill:none;stroke:#3A2F24;stroke-width:1.1;stroke-dasharray:2.5 1.8;} :root[data-theme="dark"] .fxx-ghost{stroke:#E9DCC8;}
+.fxx-board{fill:#23313B;stroke:#4E6272;stroke-width:1.5;} .fxx-post{fill:#6E5436;}
+.fxx-bv{font-weight:900;font-variant-numeric:tabular-nums;} .fxx-bv.is-v{fill:#9FE6E3;} .fxx-bv.is-l{fill:#D7C8F7;}
+.fxx-cn{font-weight:900;paint-order:stroke;stroke:var(--paper);stroke-width:3px;} .fxx-cn.is-v{fill:var(--fxx-v);} .fxx-cn.is-l{fill:var(--fxx-l);}
+.fxx-cs,.fxx-note{fill:var(--muted);font-weight:800;paint-order:stroke;stroke:var(--paper);stroke-width:3px;}
+.fxx-lab{font-weight:800;paint-order:stroke;stroke:var(--paper);stroke-width:3px;font-variant-numeric:tabular-nums;} .fxx-lab.is-v{fill:var(--fxx-v);} .fxx-lab.is-l{fill:var(--fxx-l);} .fxx-lab.is-cap{fill:var(--fxx-cap);}
+.fxx-flow{fill:none;stroke:var(--fxx-cap);stroke-width:2.2;stroke-dasharray:none;} .fxx-ahead{fill:var(--fxx-cap);}
+.fxx-cash{fill:#9CC57A;stroke:#3F7F1E;stroke-width:1;}
+.fxx-track{fill:var(--line);} .fxx-tick{stroke:var(--fxx-l);stroke-width:3;stroke-linecap:round;}
+.fxx-led{fill:var(--white);stroke:var(--line);stroke-width:1.5;} .fxx-lh{fill:var(--ink);font-weight:900;}
+.fxx-lr{font-weight:800;} .fxx-lr.is-fa,.fxx-lv.is-fa{fill:var(--fxx-cap);} .fxx-lr.is-ca,.fxx-lv.is-ca{fill:var(--fxx-nx);}
+.fxx-lv{font-weight:900;font-variant-numeric:tabular-nums;}
+.fxx-bar.is-fa{fill:var(--fxx-cap);} .fxx-bar.is-ca{fill:var(--fxx-nx);}
+.fxx-zero{stroke:var(--ink);stroke-width:2;} .fxx-sum{fill:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;}
+.fxx-ev{position:absolute;display:flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.fxx-ev select{min-height:44px;max-width:280px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);}
+.fxx-ev select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.fxx-ev.is-ph .fxx-ev-l{display:none;} .fxx-ev.is-ph select{max-width:200px;font-size:12.5px;}
+.fxx-reset,.fxx-vsw button{position:relative;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13px var(--font-ui);cursor:pointer;white-space:nowrap;}
+.fxx-reset{position:absolute;}
+.fxx-vsw{position:absolute;display:flex;gap:6px;}
+.fxx-vsw button[aria-pressed="true"]{border-color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);background:var(--ctint);color:var(--cink);}
+.fxx-reset:focus-visible,.fxx-vsw button:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.fxx-vsw.is-ph button{padding:0 10px;font-size:12.5px;}
+.fxx .mac-graph-svg{font:700 12px var(--font-ui);overflow:visible;}
+.fxx .mac-gr-curve.is-old{stroke-dasharray:none;opacity:.42;stroke-width:2.2;}
+.fxx .fxx-gv .mac-gr-c[data-curve="D"] .mac-gr-curve,.fxx .fxx-gl .mac-gr-c[data-curve="S"] .mac-gr-curve{stroke:var(--fxx-a);}
+.fxx .fxx-gv .mac-gr-clabel.ek-c-D,.fxx .fxx-gl .mac-gr-clabel.ek-c-S{fill:var(--fxx-a);}
+.fxx .fxx-gv .mac-gr-c[data-curve="S"] .mac-gr-curve,.fxx .fxx-gl .mac-gr-c[data-curve="D"] .mac-gr-curve{stroke:var(--fxx-b);}
+.fxx .fxx-gv .mac-gr-clabel.ek-c-S,.fxx .fxx-gl .mac-gr-clabel.ek-c-D{fill:var(--fxx-b);}
+.fxx .mac-gr-clabel,.fxx .mac-gr-mark,.fxx .mac-gr-plabel,.fxx .mac-gr-alabel{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.fxx .mac-gr-grab{pointer-events:none;}
+.fxx .mac-gr-clabel{font-size:13px;} .fxx .mac-gr-clabel .mac-gr-sub{font-size:11px;}
+.fxx-mv .mac-gr-clabel{visibility:hidden;}
+.fxx .tk2-cz.is-a{--cz:var(--fxx-a);--cz-ink:var(--fxx-a);} .fxx .tk2-cz.is-b{--cz:var(--fxx-b);--cz-ink:var(--fxx-b);}
+.fxx .tk2-cz.is-ev{--cz:var(--fxx-v);--cz-ink:var(--fxx-v);} .fxx .tk2-cz.is-nx{--cz:var(--fxx-nx);--cz-ink:var(--fxx-nx);}
+.fxx .tk2-cz.is-fa{--cz:var(--fxx-cap);--cz-ink:var(--fxx-cap);} .fxx .tk2-cz.is-ca{--cz:var(--fxx-nx);--cz-ink:var(--fxx-nx);}
+.fxx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);}
+.fxx-lines{min-height:56px;}

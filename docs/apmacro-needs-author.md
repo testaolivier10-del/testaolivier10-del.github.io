@@ -664,3 +664,48 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   (review S5); Gaps in numbers ties cyclical unemployment to the output gap at 0.3 to 0.8 of the gap in percent (a
   teaching rule loosely after Okun's, review S8); the self-adjust drill asks for the long-run price level against the
   start (higher or lower after an AD shock, the same after an SRAS shock; review S10).
+
+## macro-lean2-v2: tools v2, Reserves lab, Forex lab, PPC and trade (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmacro-{reserves-lab,forex-lab,ppc-trade}-brief.md`).
+
+- **Reserves lab, the policy rate on the flat part.** Explore draws the policy rate equal to the IORB rate wherever
+  reserve supply sits in the flat part (the AP® graph). In practice the federal funds rate trades a little below IORB,
+  inside the target range, with the ON RRP rate as its floor; "?" says the ON RRP rate is set below IORB as the floor for
+  lenders that cannot earn IORB and the discount rate above it. The drills' new number step asks for the new IORB rate
+  that moves the policy rate by a given amount (point for point).
+- **Reserves lab, teaching values.** Reserves $0.4 trillion per graph unit (ample at $1.6 trillion and up); the steep part
+  rises 1.5 points per unit; a bank loan (prime) rate 3 points above the policy rate. Limited reserves: $90 billion of
+  non-borrowed reserves, $10 billion borrowed at a 3.5% discount rate and $5 billion more per half point lower; the money
+  supply drawn as reserves ÷ the required ratio (the simple model's most: no excess reserves, no cash held), so a bond
+  trade of $X moves it by X ÷ ratio, the same figure as the multiplier drill.
+- **Reserves lab, drill situations as numbers.** The stance is told by unemployment against its natural rate (below:
+  inflationary gap, contractionary; above: recessionary, expansionary) with inflation beside it; no named country.
+- **Reserves lab, ratios.** The drills now use 5%, 10%, 20% and 25% (multipliers 20, 10, 5, 4); the multiplier kind
+  includes open market sales (the money supply can fall by up to X ÷ ratio).
+- **Forex lab, Explore's invented pair.** Valdor (the val) and Lumar (the lum), searched in `macroeconomics/data` and the
+  tool models first; the rate is a teaching curve (1 val = 1.20 lums at the start, 1.20 × e^(0.1 × (height − 5))), so the
+  board's two rates are exact inverses at every frame.
+- **Forex lab, the ships.** Exports and imports start at 10 crates each way and follow the rate: × (1.20 ÷ rate)^1.6
+  for exports, its inverse for imports. When the change itself starts in trade (tastes, incomes, tourists, prices), it
+  plays in two labeled steps (owner log 2026-12-23, review M1): first the ship it acts on moves its way at the old rate
+  (30% more or less: Lumar's higher incomes take Valdor's exports from 10 to 13), then the rate's effect trims or adds to
+  that (13 → 12, imports 10 → 11). The appreciation trims the rise; it does not reverse it. Interest rate changes and
+  curve drags show the rate's effect alone, other things equal. The 30% and the 1.6 are teaching values.
+- **Forex lab, relative prices move both curves in Explore** ("prices rise faster in Valdor": demand for vals left and
+  supply right). The drills' shift kind names the actor and keys that one curve (`t4-one-curve-forex`), and since review
+  M2 also accepts both curves (the other side pushing the same way); the mirror step names whose change it asks about.
+- **Forex lab, balance of payments.** Current account + capital account + financial account = 0, the financial account
+  counted as net inflows (positive when foreigners buy more of its assets); the capital account is set at zero. Explore:
+  20 billion vals of capital per point of real-rate difference, and the current account falls by as much. The drill's
+  transactions: bonds, shares, a factory (direct investment), an office tower, a bank loan abroad in the financial account;
+  goods, tourism, shipping, royalties, interest and dividends (primary income), remittances and aid (transfers) in the
+  current account, each "money coming in" or "going out".
+- **PPC and trade, the island's workers.** The bowed PPC is ten line segments, one per worker (5 robots, or 4 to 18
+  pizzas each); its slope at each segment is that worker's opportunity cost, so the cost rises in steps rather than
+  smoothly. Better robot technology (6 robots a worker) pivots the curve out along the robot axis.
+- **PPC and trade, hours.** The input table uses 120 hours per country (hours per unit = 120 ÷ the most it can make), so
+  the output and input tables describe the same countries and give the same opportunity costs.
+- **PPC and trade, new drill steps.** Absolute advantage (more output, or fewer hours; "neither" when equal) and the gains
+  step (at the keyed terms the exporter gets q × the terms, more than the q × its own cost it could make alone, a point
+  outside its PPC).

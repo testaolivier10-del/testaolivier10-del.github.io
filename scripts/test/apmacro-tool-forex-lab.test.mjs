@@ -102,7 +102,7 @@ test('forex-lab: planted mistakes are caught by the recheck', () => {
   a.steps.find(s => s.key === 'inverse').cell.answer = a.answer.p2;
   assert.ok(recheck(a, ctxOf('axis'), 'planted').some(e => /inverse/.test(e)));
   const n = model.generate(M.rng(24), ctxOf('netexports'), 'nx');
-  n.steps[2].correct = (n.steps[2].correct + 1) % 4;
+  const nxs = n.steps.find(s => s.key === 'nxad'); nxs.correct = (nxs.correct + 1) % nxs.options.length;
   assert.ok(recheck(n, ctxOf('netexports'), 'planted').some(e => /net exports keyed/.test(e)));
   const f = model.generate(M.rng(25), ctxOf('flows'), 'flows');
   f.steps[0].correct = (f.steps[0].correct + 1) % 3;

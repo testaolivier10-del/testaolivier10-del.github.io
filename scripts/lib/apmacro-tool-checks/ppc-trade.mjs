@@ -19,7 +19,7 @@ import { runtime } from './_shared.mjs';
 export const TYPES = ['ppc-point', 'ppc-oc', 'output', 'input', 'terms'];
 export const TOPIC = { 'ppc-point': 'opportunity-cost-ppc', 'ppc-oc': 'opportunity-cost-ppc', output: 'comparative-advantage', input: 'comparative-advantage', terms: 'comparative-advantage' };
 const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const MOVES = [[/new technology|new workers join/i, 'out'], [/flood destroys/i, 'in'], [/recession leaves/i, 'inside'], [/chooses to make more/i, 'along']];
+const MOVES = [[/new technology|new workers join|new factories and machines|better skills/i, 'out'], [/flood destroys|war destroys|emigrate/i, 'in'], [/recession leaves|stand idle|strike shuts/i, 'inside'], [/chooses to make more|moves workers from/i, 'along']];
 const MOVE_LABEL = { out: 'The PPC shifts outward', in: 'The PPC shifts inward', inside: 'No shift: the economy moves to a point inside the PPC', along: 'No shift: the economy moves along its PPC' };
 const n2 = x => String(+x.toFixed(2));
 
@@ -73,7 +73,7 @@ export function recheckProblem(p, c, Graph) {
     if (!close(ans('per'), gave / gained, 1e-9)) errs.push(`per unit ${ans('per')}, want ${gave / gained}`);
     const inc = v.ys.slice(1).map((y, k) => v.ys[k] - y), same = inc.every(d => d === inc[0]), rising = inc.every((d, k) => !k || d > inc[k - 1]);
     if (!same && !rising) errs.push('the table is neither constant nor increasing cost');
-    if (!opt0('shape').startsWith(same ? 'It stays the same' : 'It rises')) errs.push(`shape keyed "${opt0('shape')}"`);
+    if (!(same ? /^It (stays the same|is constant)/ : /^It rises/).test(opt0('shape'))) errs.push(`shape keyed "${opt0('shape')}"`);
     if (v.ys[4] !== 0 || v.xs[0] !== 0) errs.push('the table should run from all of one good to all of the other');
   }
   if (p.type === 'output' || p.type === 'terms') {
@@ -84,18 +84,29 @@ export function recheckProblem(p, c, Graph) {
       if (!close(ans('ocA'), oA, 1e-9) || !close(ans('ocB'), oB, 1e-9)) errs.push(`opportunity costs ${ans('ocA')}, ${ans('ocB')}, want ${oA}, ${oB}`);
       if (opt0('ca') !== ca.name) errs.push(`comparative advantage keyed ${opt0('ca')}, want ${ca.name}`);
       if (opt0('spec') !== v.c.goods[1]) errs.push(`${other.name} should specialize in ${v.c.goods[1]}`);
+      const ab = A.x === B.x ? null : A.x > B.x ? A.name : B.name;
+      if (ab ? opt0('abs') !== ab : !opt0('abs').startsWith('Neither')) errs.push(`absolute advantage keyed ${opt0('abs')}`);
     } else {
       const lo = Math.min(oA, oB), hi = Math.max(oA, oB);
       if (opt0('exp') !== ca.name) errs.push(`exporter keyed ${opt0('exp')}, want ${ca.name}`);
       if (!(v.good > lo && v.good < hi)) errs.push(`the keyed terms ${v.good} are not strictly between ${lo} and ${hi}`);
-      if (!(v.below < lo) || !(v.above > hi)) errs.push('a distractor lies between the opportunity costs');
+      if (!(v.wrong || []).length || v.wrong.some(w => w > lo && w < hi)) errs.push('a distractor lies between the opportunity costs');
       if (!opt0('tot').includes(`for ${n2(v.good)} `)) errs.push(`terms keyed "${opt0('tot')}"`);
+      const xr = v.xer === A.name ? A : B;
+      if (!close(ans('get'), v.q * v.tt, 1e-9)) errs.push(`the exporter gets ${ans('get')}, want ${v.q * v.tt}`);
+      // its own PPC at x - q leaves q × its own cost of the other good; trade gives q × the terms: more (outside), the
+      // same (on, terms at its own cost) or fewer (inside, terms below it); review S5
+      const where = v.tt > lo + 1e-9 ? 'out' : v.tt < lo - 1e-9 ? 'in' : 'on';
+      if (!close(xr.y - lo * (xr.x - v.q), v.q * lo, 1e-9) || where !== v.where || (where === 'out' && !close(v.tt, v.good, 1e-12))) errs.push('the consumption point is not where the gains step says');
+      if (!({ out: /^(Outside|Beyond)/, on: /^On its/, in: /^Inside/ })[where].test(opt0('beyond'))) errs.push(`the gains step keyed "${opt0('beyond')}" for a point ${where}`);
     }
   }
   if (p.type === 'input') {
     const a = v.a, b = v.b, oA = a.hx / a.hy, oB = b.hx / b.hy;
     if (!close(ans('ocA'), oA, 1e-9) || !close(ans('ocB'), oB, 1e-9)) errs.push(`input opportunity costs ${ans('ocA')}, ${ans('ocB')}, want ${oA}, ${oB}`);
     const ca = oA < oB ? a : b;
+    const ab = a.hx === b.hx ? null : a.hx < b.hx ? a.name : b.name;
+    if (ab ? opt0('abs') !== ab : !opt0('abs').startsWith('Neither')) errs.push(`absolute advantage (hours) keyed ${opt0('abs')}`);
     if (opt0('ca') !== ca.name) errs.push(`comparative advantage keyed ${opt0('ca')}, want ${ca.name}`);
     const inv = step('ocA').cell.mistakes.find(m => close(m.value, a.hy / a.hx, 1e-9));
     if (Math.abs(oA - 1) > 0.05 && !inv) errs.push('the flipped (output-rule) ratio is not named as a slip');
