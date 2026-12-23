@@ -121,7 +121,37 @@
     { k: 'phone', what: 'phone numbers', old: 'the old number', nw: 'the new number', learnOld: 'had the same phone number for six years', learnNew: 'switched to a new phone number last month',
       askOld: 'Filling in a form that asks for the number the family had until last month', askNew: 'Giving a friend the current number' },
     { k: 'route', what: 'routes to school', old: 'the old route', nw: 'the new route', learnOld: 'walked one route to school for years', learnNew: 'moved this summer and learned a new route',
-      askOld: 'Visiting the old neighborhood and trying to walk the old route', askNew: 'Walking to school this fall' }
+      askOld: 'Visiting the old neighborhood and trying to walk the old route', askNew: 'Walking to school this fall' },
+    { k: 'wifi', what: 'Wi-Fi passwords', old: 'maple7', nw: 'harbor4', learnOld: 'typed the home Wi-Fi password maple7 for years', learnNew: 'learned the new password harbor4 after the router was replaced',
+      askOld: 'Helping a cousin connect to the old router at the cabin', askNew: 'Connecting a new laptop at home' },
+    { k: 'pin', what: 'bank card PINs', old: '4071', nw: '8352', learnOld: 'used the PIN 4071 on a debit card for three years', learnNew: 'got a new card this spring with the PIN 8352',
+      askOld: 'Using the old card, which still works until the end of the month', askNew: 'At a store with the new card' },
+    { k: 'lines', what: 'lines in two plays', old: 'the lines from last year’s play', nw: 'the lines from this year’s play', learnOld: 'memorized a part in last year’s school play', learnNew: 'memorized a part in this year’s play, in a scene much like the old one',
+      askOld: 'Performing last year’s scene at a reunion', askNew: 'At this year’s dress rehearsal' },
+    { k: 'chem', what: 'formulas for two classes', old: 'the chemistry formula', nw: 'the physics formula', learnOld: 'learned a formula for density in chemistry last term', learnNew: 'learned a similar-looking formula for pressure in physics this term',
+      askOld: 'On a chemistry review sheet', askNew: 'On a physics quiz' },
+    { k: 'address', what: 'home addresses', old: '118 Elm Street', nw: '42 Birch Lane', learnOld: 'lived at 118 Elm Street for eight years', learnNew: 'moved to 42 Birch Lane in the summer',
+      askOld: 'Filling in a form that asks where the family lived before', askNew: 'Telling a new friend where to pick them up' },
+    { k: 'email', what: 'email passwords', old: 'the old password', nw: 'the new password', learnOld: 'used one email password since middle school', learnNew: 'had to switch to a new password last week',
+      askOld: 'Logging in to an old account that still uses the first password', askNew: 'Logging in to email at school' },
+    { k: 'coach', what: 'two coaches’ plays', old: 'the old coach’s play call', nw: 'the new coach’s play call', learnOld: 'learned the old coach’s signal for a fast break', learnNew: 'learned a new coach’s signal for the same play this season',
+      askOld: 'At an alumni game run by the old coach', askNew: 'In this season’s first game' },
+    { k: 'piano', what: 'two piano pieces', old: 'the old piece', nw: 'the new piece', learnOld: 'practiced one piano piece for months', learnNew: 'started a new piece that opens with almost the same notes',
+      askOld: 'Playing the old piece for a grandparent', askNew: 'At this week’s lesson' },
+    { k: 'names', what: 'two classes’ names', old: 'last year’s students’ names', nw: 'this year’s students’ names', learnOld: 'learned the names of last year’s 30 students', learnNew: 'learned the names of this year’s 30 students',
+      askOld: 'Signing yearbooks for last year’s class', askNew: 'Taking attendance this week' },
+    { k: 'keyboard', what: 'two keyboard shortcuts', old: 'the old shortcut', nw: 'the new shortcut', learnOld: 'used one keyboard shortcut to save files for years', learnNew: 'switched to a new computer where a different shortcut saves files',
+      askOld: 'Back on the old computer', askNew: 'Working on the new computer' },
+    { k: 'german', what: 'words for “thank you”', old: 'gracias', nw: 'danke', learnOld: 'learned to say gracias in Spanish class years ago', learnNew: 'learned danke in German class this year',
+      askOld: 'On a Spanish speaking test', askNew: 'Thanking a host family in Germany' },
+    { k: 'bus', what: 'bus schedules', old: 'the 7:40 bus', nw: 'the 7:25 bus', learnOld: 'caught the 7:40 bus every morning last year', learnNew: 'has to catch the 7:25 bus since the schedule changed',
+      askOld: 'Telling a younger sibling, who rides last year’s route, when that bus came', askNew: 'Setting an alarm for school' },
+    { k: 'gate', what: 'gate codes', old: '3-1-9-9', nw: '6-0-2-4', learnOld: 'used the code 3-1-9-9 at the apartment gate for years', learnNew: 'was given the new gate code 6-0-2-4 this month',
+      askOld: 'Letting in a delivery driver at the old building', askNew: 'Coming home after practice' },
+    { k: 'dance', what: 'two dance routines', old: 'the old routine', nw: 'the new routine', learnOld: 'learned a dance routine for the spring show', learnNew: 'learned a new routine to the same song for the fall show',
+      askOld: 'Teaching the spring routine to a younger dancer', askNew: 'At the fall show' },
+    { k: 'plate', what: 'license plates', old: 'the old plate number', nw: 'the new plate number', learnOld: 'knew the family car’s license plate by heart', learnNew: 'memorized the new plate after the family bought a different car',
+      askOld: 'Filling in an insurance form about the old car', askNew: 'Registering the car for school parking' }
   ];
 
   /* ----------------------------------------------------------- drills */
@@ -129,7 +159,7 @@
   // scenario; 2.B experimental design; 3.A read a table or graph; 3.B
   // calculate and interpret central tendency.
   var SK = { primacy: '3.A', lastmean: '3.B', delay: '1.A', why: '1.A', iv: '2.B', spaced: '3.B', massed: '3.B', concl: '1.A',
-    which: '1.A', kind: '1.A', drop1: '3.B', drop2: '3.B', shape: '3.A', fix: '1.A' };
+    which: '1.A', kind: '1.A', drop1: '3.B', drop2: '3.B', shape: '3.A', fix: '1.A', recency: '3.A', fall: '3.B' };
   function step(key, label, o){ var s = { key: key, label: label, practice: SK[key] || '1.A' }; for(var k in o) s[k] = o[k]; return s; }
   function num(key, label, answer, d, o){
     o = o || {};
@@ -143,13 +173,19 @@
   function n0(x){ return String(Math.round(x)); }
 
   function pctOf(r, k, p){ var cnt = Math.max(0, Math.min(k, Math.round(k * p + (r() - 0.5) * k * 0.12))); return E('div', [E('mul', [cnt, 100]), k]); }
-  function mid(a){ return E('mean', [a.slice(3, 7)]); }
+  function mid(a){ return E('mean', [a.slice(3, a.length - 3)]); }
   function shapeOk(imm, del){
-    var f = function(a){ return E('mean', [a.slice(0, 3)]); }, l = function(a){ return E('mean', [a.slice(7)]); };
+    var n = imm.length, f = function(a){ return E('mean', [a.slice(0, 3)]); }, l = function(a){ return E('mean', [a.slice(n - 3)]); };
     return f(imm) >= mid(imm) + 15 && l(imm) >= mid(imm) + 20 && l(imm) - l(del) >= 25 && l(del) <= mid(del) + 8 && Math.abs(f(imm) - f(del)) <= 12 && imm[0] > mid(imm) && del[0] > mid(del);
   }
+  /* The serial position study: a list of 10, 12 or 15 words, a class of 20 to 50, one of four filler tasks for
+     the delayed group. The first step asks for primacy or for recency (both keyed by position); the numbers are
+     the mean of the last three (immediate), and sometimes how far the last three fell after the delay. */
+  var FILLERS = [['counted backward by threes for 30 seconds', 'counting backward'], ['counted backward by sevens for 30 seconds', 'counting backward'],
+    ['solved simple subtraction problems aloud for 30 seconds', 'the subtraction task'], ['read a list of numbers aloud for 30 seconds', 'reading numbers aloud']];
+  var PACES = ['one every two seconds', 'one every second and a half', 'one every three seconds'];
   function genSerial(r, c){
-    var n = 10, k = r.pick(c.groups || [20, 25, 50]), imm, del;
+    var n = r.pick([10, 10, 12, 15]), k = r.pick(c.groups || [20, 25, 40, 50]), fill = r.pick(FILLERS), pace = r.pick(PACES), imm, del;
     // Counts out of k from the model with a little noise, kept only when
     // the table shows the textbook shape (so the keys hold for every seed).
     for(var g = 0; g < 300; g++){
@@ -157,32 +193,40 @@
       del = M.repeat(n, function(i){ return pctOf(r, k, recallP(i + 1, n, true)); });
       if(shapeOk(imm, del)) break;
     }
-    var last3 = imm.slice(n - 3), mean3 = E('mean', [last3]), dlast = del.slice(n - 3);
-    var text = '<p>' + c.lead + ' Each of ' + k + ' participants heard ' + n + ' unrelated words, one every two seconds. One group wrote down every word they could remember at once; another group first counted backward by threes for 30 seconds. The graph gives the percent of participants who recalled the word in each position (invented data for practice).</p>';
-    var steps = [
+    var a3 = (n - 2) + ' to ' + n, last3 = imm.slice(n - 3), mean3 = E('mean', [last3]), dlast = del.slice(n - 3), dmean = E('mean', [dlast]), mids = '4 to ' + (n - 3);
+    var text = '<p>' + c.lead + ' Each of ' + k + ' participants heard ' + n + ' unrelated words, ' + pace + '. One group wrote down every word they could remember at once; the other group first ' + fill[0] + '. The graph gives the percent of participants who recalled the word in each position (invented data for practice).</p>';
+    var askRec = r() < 0.5;
+    var first = askRec ?
+      choice('recency', 'Which part of the immediate-recall curve shows the recency effect?', [
+        ['Positions ' + a3 + ', recalled more than the middle of the list.', 'The last words are still in short-term memory when recall starts.'],
+        ['Positions 1 to 3, recalled more than the middle of the list.', 'High recall at the start of the list is the primacy effect. Recency is the end.'],
+        ['Positions ' + mids + ', recalled least.', 'The middle is the low point between the two effects, not an effect of its own.'],
+        ['Every position equally: the curve is flat.', 'The curve is U-shaped: the beginning and the end beat the middle.']]) :
       choice('primacy', 'Which part of the immediate-recall curve shows the primacy effect?', [
         ['Positions 1 to 3, recalled more than the middle of the list.', 'The first words get the most rehearsal, so more of them reach long-term memory.'],
-        ['Positions 8 to 10, recalled more than the middle of the list.', 'High recall at the end of the list is the recency effect. Primacy is the beginning.'],
-        ['Positions 4 to 7, recalled least.', 'The middle is the low point between the two effects, not an effect of its own.'],
-        ['Every position equally: the curve is flat.', 'The curve is U-shaped: the beginning and the end beat the middle.']
-      ]),
-      num('lastmean', 'What is the mean percent recalled for positions 8, 9 and 10 in the immediate group?', mean3, 1, { unit: '%', hint: 'Add the three percents and divide by 3.', mistakes: [
+        ['Positions ' + a3 + ', recalled more than the middle of the list.', 'High recall at the end of the list is the recency effect. Primacy is the beginning.'],
+        ['Positions ' + mids + ', recalled least.', 'The middle is the low point between the two effects, not an effect of its own.'],
+        ['Every position equally: the curve is flat.', 'The curve is U-shaped: the beginning and the end beat the middle.']]);
+    var lp = (n - 2) + ', ' + (n - 1) + ' and ' + n;
+    var steps = [first,
+      num('lastmean', 'What is the mean percent recalled for positions ' + lp + ' in the immediate group?', mean3, 1, { unit: '%', hint: 'Add the three percents and divide by 3.', mistakes: [
         { value: E('sum', [last3]), why: 'That is the sum. Divide by 3, the number of positions.' },
-        { value: E('mean', [dlast]), why: 'That is the delayed group. The question asks for the immediate group.' }] }),
-      choice('delay', 'What did the 30-second counting task do to the last positions, and why?', [
-        ['It removed the recency effect: the last words were held in short-term memory, and counting displaced them.', 'The counting task fills short-term memory, so the end of the list loses its advantage, while the beginning (already in long-term memory) keeps it.'],
-        ['It removed the primacy effect: counting erased long-term memory.', 'Look at positions 1 to 3: they stay high after the delay. The first words were already in long-term memory.'],
-        ['Nothing: the delayed curve has the same shape.', 'Compare positions 8 to 10: they fall from about ' + n0(mean3) + '% to about ' + n0(E('mean', [dlast])) + '%.'],
-        ['It caused proactive interference from the numbers.', 'The task fills short-term memory; the loss is at the end of the list only, which is the recency effect disappearing.']
-      ])
-    ];
+        { value: dmean, why: 'That is the delayed group. The question asks for the immediate group.' }] })];
+    if(r() < 0.5) steps.push(num('fall', 'By how many percentage points did the mean of positions ' + lp + ' fall in the delayed group?', E('sub', [mean3, dmean]), 1, { hint: 'Immediate mean minus delayed mean, for those three positions.', mistakes: [
+      { value: dmean, why: 'That is the delayed group’s mean. Subtract it from the immediate mean.' }, { value: E('sub', [E('sum', [last3]), E('sum', [dlast])]), why: 'That is the difference of the sums. Use the means: divide each sum by 3 first.' }] }));
+    steps.push(choice('delay', 'What did ' + fill[1] + ' do to the last positions, and why?', [
+        ['It removed the recency effect: the last words were held in short-term memory, and the task displaced them.', 'The filler task fills short-term memory, so the end of the list loses its advantage, while the beginning (already in long-term memory) keeps it.'],
+        ['It removed the primacy effect: the task erased long-term memory.', 'Look at positions 1 to 3: they stay high after the delay. The first words were already in long-term memory.'],
+        ['Nothing: the delayed curve has the same shape as the immediate one.', 'Compare positions ' + a3 + ': they fall from about ' + n0(mean3) + '% to about ' + n0(dmean) + '%.'],
+        ['It caused proactive interference from the numbers in the task.', 'The task fills short-term memory; the loss is at the end of the list only, which is the recency effect disappearing.']
+      ]));
     var sol = [
-      'Primacy: positions 1 to 3 (' + imm.slice(0, 3).join('%, ') + '%) beat the middle; recency: positions 8 to 10.',
-      'Mean of positions 8 to 10, immediate group: (' + last3.join(' + ') + ') ÷ 3 = ' + f1(mean3) + '%.',
-      'After 30 seconds of counting, positions 8 to 10 fall to ' + dlast.join('%, ') + '%: the recency effect is gone, the primacy effect stays (the pattern Glanzer and Cunitz reported in 1966).'
+      'Primacy: positions 1 to 3 (' + imm.slice(0, 3).join('%, ') + '%) beat the middle; recency: positions ' + a3 + '.',
+      'Mean of positions ' + a3 + ', immediate group: (' + last3.join(' + ') + ') ÷ 3 = ' + f1(mean3) + '%; delayed group ' + f1(dmean) + '%.',
+      'After the 30-second task, positions ' + a3 + ' fall to ' + dlast.join('%, ') + '%: the recency effect is gone, the primacy effect stays (the pattern Glanzer and Cunitz reported in 1966).'
     ];
     return { ctx: c.id, topic: c.topic, type: 'serial', text: text, steps: steps, solution: sol,
-      given: { k: k, imm: imm, del: del }, figure: { kind: 'serial', imm: imm, del: del } };
+      given: { k: k, n: n, imm: imm, del: del }, figure: { kind: 'serial', imm: imm, del: del } };
   }
 
   function genSpacing(r, c){
@@ -229,14 +273,14 @@
   }
 
   function genInterference(r, c){
-    var sc = r.pick(c.scenes ? SCENES.filter(function(s){ return c.scenes.indexOf(s.k) > -1; }) : SCENES), who = r.pick(c.people || ['Jada', 'Marcus', 'Elena', 'Kofi']);
+    var sc = r.pick(c.scenes ? SCENES.filter(function(s){ return c.scenes.indexOf(s.k) > -1; }) : SCENES), who = r.pick((c.people || []).concat(['Jada', 'Marcus', 'Elena', 'Kofi', 'Ines', 'Theo', 'Priya', 'Diego', 'Mei', 'Omar', 'Lucia', 'Sam', 'Aisha', 'Noah', 'Hana', 'Mateo']).filter(function(x, i, a){ return a.indexOf(x) === i; }));
     var testOld = r() < 0.5, kind = testOld ? 'retroactive' : 'proactive';
     var target = testOld ? sc.old : sc.nw, intr = testOld ? sc.nw : sc.old;
     var text = '<p>' + who + ' ' + sc.learnOld + ', then ' + sc.learnNew + '. ' + (testOld ? sc.askOld : sc.askNew) + ', ' + who + ' keeps coming up with ' + intr + ' instead of ' + target + '.</p>';
     var steps = [
       choice('which', 'Which memory is ' + who + ' trying to retrieve?', [
-        [testOld ? 'The older one, learned first.' : 'The newer one, learned second.', 'Look at what ' + who + ' is asked for: ' + target + '.'],
-        [testOld ? 'The newer one, learned second.' : 'The older one, learned first.', 'That is the memory that gets in the way, not the one ' + who + ' wants.']
+        [testOld ? 'The older one, learned first: ' + target + '.' : 'The newer one, learned second: ' + target + '.', 'Look at what ' + who + ' is asked for: ' + target + '.'],
+        [testOld ? 'The newer one, learned second: ' + intr + '.' : 'The older one, learned first: ' + intr + '.', 'That is the memory that gets in the way, not the one ' + who + ' wants.']
       ]),
       choice('kind', 'Which kind of forgetting is this?', [
         [testOld ? 'Retroactive interference: new learning disrupts recall of older learning.' : 'Proactive interference: older learning disrupts recall of newer learning.', testOld ? 'The newer memory works backward in time on the older one: retro means backward.' : 'The older memory works forward in time on the newer one: pro means forward.'],
@@ -255,46 +299,53 @@
   }
 
   var DAYS = [0, 1, 2, 7, 14, 30];
+  /* The second drop is days 7 to 14 or days 14 to 30 (both span far more time than day 0 to day 1 and lose far
+     less); the plan question picks its right answer and three distractors from small pools, so the keyed plan
+     changes from problem to problem. */
+  var FIXES = ['Testing yourself on it on days 1, 3 and 7.', 'Quizzing yourself with flashcards on days 2, 5 and 12.', 'Explaining it from memory to a friend on days 1, 4 and 10.', 'Writing out what you remember on days 1, 6 and 20, then checking.'];
+  var NOFIX = [['Rereading it three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.'],
+    ['Studying it once for longer on day 0.', 'More time in one session is still massed practice.'],
+    ['Rereading it once on day 2, then never again.', 'One review helps a little, but several spaced reviews help far more, and testing yourself beats rereading.'],
+    ['Highlighting the key lines in three colors on day 0.', 'Highlighting is not retrieval, and it all happens before any forgetting.'],
+    ['Copying the notes out neatly twice on day 0.', 'Copying is a passive review, massed on one day.'],
+    ['Listening to a recording of the notes on day 29.', 'One review the day before the test helps for a day, but most of the material was already gone by then.']];
   function genForgetting(r, c){
     // Percent retained, a power-law decay (the shape of Ebbinghaus's
     // curve) with a little noise: whole numbers, always falling.
-    var a = r.pick(c.decay || [0.4, 0.45, 0.5]), pts = [], prev = 101;
+    var a = r.pick(c.decay || [0.35, 0.4, 0.45, 0.5, 0.55]), pts = [], prev = 101, late = r() < 0.5 ? [3, 4] : [4, 5];
     for(var g = 0; g < 100; g++){
       pts = []; prev = 101;
       DAYS.forEach(function(d){ var v = d === 0 ? 100 : Math.round(100 * Math.pow(1 + d, -a) + (r() - 0.5) * 4); v = Math.min(prev - 1, v); pts.push([d, v]); prev = v; });
-      if(pts[0][1] - pts[1][1] > 2 * (pts[3][1] - pts[4][1])) break;
+      if(pts[0][1] - pts[1][1] > 2 * (pts[late[0]][1] - pts[late[1]][1])) break;
     }
-    var d1 = E('sub', [pts[0][1], pts[1][1]]), d2 = E('sub', [pts[3][1], pts[4][1]]);
+    var dA = DAYS[late[0]], dB = DAYS[late[1]], span = dB - dA;
+    var d1 = E('sub', [pts[0][1], pts[1][1]]), d2 = E('sub', [pts[late[0]][1], pts[late[1]][1]]);
     var text = '<p>' + c.lead + ' The graph shows the percent of the material the group still remembered after each delay (invented data for practice).</p>';
+    var fixes = [[r.pick(FIXES), 'Spaced retrieval practice: each review after some forgetting makes the memory last longer (the spacing and testing effects).']].concat(M.shuffle(r, NOFIX).slice(0, 3));
     var steps = [
       num('drop1', 'How many percentage points were lost between day 0 and day 1?', d1, 0, { hint: 'Day 0 percent minus day 1 percent.', mistakes: [{ value: pts[1][1], why: 'That is the percent still remembered on day 1. The question asks how much was lost.' }] }),
-      num('drop2', 'How many percentage points were lost between day 7 and day 14?', d2, 0, { hint: 'Day 7 percent minus day 14 percent.', mistakes: [{ value: pts[4][1], why: 'That is the percent still remembered on day 14. Subtract it from day 7.' }] }),
+      num('drop2', 'How many percentage points were lost between day ' + dA + ' and day ' + dB + '?', d2, 0, { hint: 'Day ' + dA + ' percent minus day ' + dB + ' percent.', mistakes: [{ value: pts[late[1]][1], why: 'That is the percent still remembered on day ' + dB + '. Subtract it from day ' + dA + '.' }] }),
       choice('shape', 'What do the two drops show about forgetting?', [
-        ['Most forgetting happens soon after learning, then it levels off.', 'One day cost ' + n0(d1) + ' points, a whole week later only ' + n0(d2) + ': the shape Ebbinghaus first measured.'],
-        ['Forgetting happens at a steady rate.', 'A steady rate would make the two drops similar. Compare ' + n0(d1) + ' points in one day with ' + n0(d2) + ' in seven.'],
+        ['Most forgetting happens soon after learning, then it levels off.', 'One day cost ' + n0(d1) + ' points, ' + span + ' days later on only ' + n0(d2) + ': the shape Ebbinghaus first measured.'],
+        ['Forgetting happens at a steady rate.', 'A steady rate would make the loss grow with the time passed. Compare ' + n0(d1) + ' points in one day with ' + n0(d2) + ' in ' + span + '.'],
         ['Most forgetting happens weeks later.', 'The biggest loss is in the first day.'],
         ['Memories are lost completely after a week.', 'Some material is still remembered on day 30 (' + pts[5][1] + '%).']
       ]),
-      choice('fix', 'Which plan would most likely keep more of the material by day 30?', [
-        ['Testing yourself on it on days 1, 3 and 7.', 'Spaced retrieval practice: each review after some forgetting makes the memory last longer (the spacing and testing effects).'],
-        ['Rereading it three times in a row on day 0.', 'Massed rereading feels fluent but adds little: the reviews come before any forgetting.'],
-        ['Studying it once for longer on day 0.', 'More time in one session is still massed practice.'],
-        ['Rereading it once on day 2, then never again.', 'One review helps a little, but several spaced reviews help far more, and testing yourself beats rereading.']
-      ])
+      choice('fix', 'Which plan would most likely keep more of the material by day 30?', fixes)
     ];
     var sol = [
-      'Day 0 to day 1: ' + pts[0][1] + ' − ' + pts[1][1] + ' = ' + n0(d1) + ' points. Day 7 to day 14: ' + pts[3][1] + ' − ' + pts[4][1] + ' = ' + n0(d2) + ' points.',
+      'Day 0 to day 1: ' + pts[0][1] + ' − ' + pts[1][1] + ' = ' + n0(d1) + ' points. Day ' + dA + ' to day ' + dB + ': ' + pts[late[0]][1] + ' − ' + pts[late[1]][1] + ' = ' + n0(d2) + ' points.',
       'Forgetting is fast at first and then slows: the forgetting curve.',
-      'Spaced retrieval practice flattens it.'
+      'Spaced retrieval practice flattens it: ' + fixes[0][0].charAt(0).toLowerCase() + fixes[0][0].slice(1)
     ];
     return { ctx: c.id, topic: c.topic, type: 'forgetting', text: text, steps: steps, solution: sol,
-      given: { pts: pts }, figure: { kind: 'forget', pts: pts } };
+      given: { pts: pts, late: [dA, dB] }, figure: { kind: 'forget', pts: pts } };
   }
 
   var GEN = { serial: genSerial, spacing: genSpacing, interference: genInterference, forgetting: genForgetting };
   M.register('memoryLab', {
     WORDS: WORDS, list: list, recallP: recallP, simulate: simulate, score: score, norm: norm, shapeOk: shapeOk,
-    retention: retention, curve: curve, FLOOR: FLOOR, PRESETS: PRESETS, SCENES: SCENES, DAYS: DAYS, S0: S0, GAIN: GAIN,
+    retention: retention, curve: curve, FLOOR: FLOOR, FIXES: FIXES, FILLERS: FILLERS, PRESETS: PRESETS, SCENES: SCENES, DAYS: DAYS, S0: S0, GAIN: GAIN,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);

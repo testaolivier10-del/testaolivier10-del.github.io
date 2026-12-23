@@ -18,20 +18,31 @@
   "drop1": "forgetting",
   "drop2": "forgetting",
   "shape": "forgetting",
-  "fix": "forgetting"
+  "fix": "forgetting",
+  "recency": "encoding-memories",
+  "fall": "encoding-memories"
  },
  "contexts": [
   {
    "id": "word-list",
    "topic": "encoding-memories",
-   "types": ["serial"],
+   "types": [
+    "serial"
+   ],
    "lead": "In an invented memory experiment, a psychology class repeats a classic free-recall study.",
-   "groups": [20, 25, 30]
+   "groups": [
+    20,
+    25,
+    40,
+    50
+   ]
   },
   {
    "id": "vocab-study",
    "topic": "encoding-memories",
-   "types": ["spacing"],
+   "types": [
+    "spacing"
+   ],
    "lead": "In an invented experiment, a teacher tests two ways to study vocabulary.",
    "material": "40 vocabulary words",
    "minutes": 60,
@@ -41,7 +52,9 @@
   {
    "id": "anatomy-study",
    "topic": "encoding-memories",
-   "types": ["spacing"],
+   "types": [
+    "spacing"
+   ],
    "lead": "In an invented experiment, a researcher compares two study schedules for a set of anatomy terms.",
    "material": "30 anatomy terms",
    "minutes": 45,
@@ -51,21 +64,37 @@
   {
    "id": "two-memories",
    "topic": "forgetting",
-   "types": ["interference"],
-   "people": ["Jada", "Marcus", "Elena", "Kofi", "Ines"]
+   "types": [
+    "interference"
+   ],
+   "people": [
+    "Jada",
+    "Marcus",
+    "Elena",
+    "Kofi",
+    "Ines"
+   ]
   },
   {
    "id": "nonsense-syllables",
    "topic": "forgetting",
-   "types": ["forgetting"],
+   "types": [
+    "forgetting"
+   ],
    "lead": "In an invented study modeled on Ebbinghaus's method, a group learns a list of nonsense syllables until they can recite it once without error, then is retested after different delays."
   },
   {
    "id": "class-facts",
    "topic": "forgetting",
-   "types": ["forgetting"],
+   "types": [
+    "forgetting"
+   ],
    "lead": "In an invented study, students learn 50 facts from a history lesson and are tested on them after different delays, without studying in between.",
-   "decay": [0.35, 0.4, 0.45]
+   "decay": [
+    0.35,
+    0.4,
+    0.45
+   ]
   }
  ]
 }
