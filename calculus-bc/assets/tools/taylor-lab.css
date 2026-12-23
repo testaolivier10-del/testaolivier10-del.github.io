@@ -89,3 +89,57 @@
 /* Pass 3 (judge c): the error band is a light wash with a dashed edge, so f and P_n stay the picture. */
 .calc-plot .tl-bandp{fill-opacity:.08;stroke-opacity:.55;stroke-dasharray:4 3;}
 :root[data-theme="dark"] .calc-plot .tl-bandp{fill-opacity:.1;}
+
+/* ===================================================== tools v2 Explore (.tl2; docs/tools-v2-calcbc-taylor-lab-brief.md) */
+.tl2{--tl2-ink:#22303D;--tl2-tick:#2F3B47;--tl2-halo:rgba(255,255,255,.92);--tl2-paper:#FFFEFA;--tl2-grid:rgba(60,110,160,.13);--tl2-axis:rgba(40,50,60,.5);
+  --tl2-rail:#3E4C5C;--tl2-railhi:#C9D3DD;--tl2-w0:#F2C76B;--tl2-w1:#D99A2B;--tl2-ruler:#C9871A;--tl2-rulerk:#8A5A0E;--tl2-fit:rgba(16,160,100,.55);--tl2-fitk:#0B7A4E;
+  --tl2-c:#22303D;--tl2-err:#C81E1E;--tl2-band:rgba(234,120,20,.22);--tl2-bandk:#C2410C;--tl2-board:#F7F1E4;--tl2-boardk:rgba(120,95,50,.28);--tl2-tile:#FFFFFF;--tl2-tilek:#B9AED6;--tl2-tileb:#FFF6E3;--tl2-tilebk:#D99A2B;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .tl2{--tl2-ink:#E2EAF2;--tl2-tick:#D3DDE7;--tl2-halo:rgba(16,24,34,.92);--tl2-paper:#1C2733;--tl2-grid:rgba(160,200,240,.12);--tl2-axis:rgba(220,232,245,.5);
+  --tl2-rail:#AEBBCA;--tl2-railhi:#5C6B7B;--tl2-w0:#E8B85A;--tl2-w1:#C7891F;--tl2-ruler:#F0B44C;--tl2-rulerk:#FFD98A;--tl2-fit:rgba(90,220,160,.5);--tl2-fitk:#7FE3B6;
+  --tl2-c:#E2EAF2;--tl2-err:#FF8A80;--tl2-band:rgba(253,186,116,.22);--tl2-bandk:#FDBA74;--tl2-board:#232B36;--tl2-boardk:rgba(200,180,140,.22);--tl2-tile:#2A3442;--tl2-tilek:#6E64A0;--tl2-tileb:#3A3022;--tl2-tilebk:#E8B85A;}
+.tl2[hidden],.tl2 [hidden]{display:none !important;}
+.tl2 .tk2-head{gap:6px 12px;}
+.tl2-pick{display:inline-flex;align-items:center;gap:8px;flex:none;font:800 14px var(--font-ui);color:var(--muted);}
+.tl2-sel{min-height:38px;max-width:280px;padding:4px 30px 4px 10px;border:1.5px solid var(--line);border-radius:10px;background-color:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.tl2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.tl2-scene{position:relative;flex:1 1 auto;min-height:440px;border-radius:18px;overflow:hidden;background:var(--surface2);}
+.tl2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+@media (max-width:1023px){ .tl2-scene{flex:none;height:min(86vw,600px,calc(100svh - 240px));min-height:460px;} }
+@media (max-width:640px){ .tl2-scene{height:max(450px,min(120vw,560px,calc(100svh - 250px)));min-height:0;border-radius:14px;} .tl2{gap:8px;} .tl2-pick-k{display:none;} .tl2-sel{max-width:210px;font-size:13.5px;} }
+.tl2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.tl2-lines .tk2-play{margin-left:auto;}
+.tl2 .tk2-cz.is-n,.tl2 .tk2-cz.is-x,.tl2 .tk2-cz.is-f{--cz:var(--tl2-ink);--cz-ink:var(--tl2-ink);}
+.tl2 .tk2-cz.is-p,.tl2 .tk2-cz.is-op{--cz:var(--tl2-rulerk);--cz-ink:var(--tl2-rulerk);}
+.tl2 .tk2-cz.is-fit{--cz:var(--tl2-fitk);--cz-ink:var(--tl2-fitk);}
+.tl2 .tk2-cz.is-e{--cz:var(--tl2-err);--cz-ink:var(--tl2-err);}
+.tl2 .tk2-cz.is-b{--cz:var(--tl2-bandk);--cz-ink:var(--tl2-bandk);}
+@media (min-width:641px){ .tl2 .tk2-cause{min-height:52px;align-content:center;} }
+.tl2s-w0{stop-color:var(--tl2-w0);} .tl2s-w1{stop-color:var(--tl2-w1);}
+.tl2-paper{fill:var(--tl2-paper);stroke:rgba(80,70,50,.18);stroke-width:1;}
+.tl2-board{fill:var(--tl2-board);stroke:var(--tl2-boardk);stroke-width:1.2;}
+.tl2-grid line{stroke:var(--tl2-grid);stroke-width:1;} .tl2-axes line{stroke:var(--tl2-axis);stroke-width:1.4;}
+.tl2-groove{stroke:var(--tl2-boardk);stroke-width:8;stroke-linecap:round;}
+.tl2-rail0{fill:none;stroke:var(--tl2-rail);stroke-width:7;stroke-linejoin:round;stroke-linecap:round;}
+.tl2-rail1{fill:none;stroke:var(--tl2-railhi);stroke-width:2;stroke-linejoin:round;transform:translateY(-1.5px);}
+.tl2-ruler0{fill:none;stroke:var(--tl2-rulerk);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:.9;}
+.tl2-ruler1{fill:none;stroke:var(--tl2-w0);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;}
+.tl2-fit{fill:none;stroke:var(--tl2-fit);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;}
+.tl2-brk{fill:none;stroke:var(--tl2-fitk);stroke-width:3;stroke-linecap:round;}
+.tl2-band{fill:var(--tl2-band);stroke:var(--tl2-bandk);stroke-width:1.2;stroke-opacity:.6;}
+.tl2-gap{stroke:var(--tl2-err);stroke-width:4;stroke-linecap:round;}
+.tl2-bndx{fill:none;stroke:var(--tl2-bandk);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.tl2-gaugebox{fill:var(--tl2-paper);stroke:rgba(80,70,50,.2);stroke-width:1;}
+.tl2-gline{stroke:var(--tl2-tick);stroke-width:1.4;} .tl2-gtick{stroke:var(--tl2-tick);stroke-width:1;}
+.tl2-gbar.is-b{fill:var(--tl2-bandk);} .tl2-gbar.is-e{fill:var(--tl2-err);}
+.tl2-tile rect{fill:var(--tl2-tile);stroke:var(--tl2-tilek);stroke-width:1.4;} .tl2-tile.is-b rect{fill:var(--tl2-tileb);stroke:var(--tl2-tilebk);}
+.tl2-tile text{font:800 14px var(--font-ui);fill:var(--tl2-ink);} .tl2-tile.is-more text{font-size:18px;}
+.tl2-op{position:absolute;z-index:2;min-height:34px;padding:0 14px;border-radius:999px;border:2px solid var(--cink);background:var(--cink);color:#fff;font:800 14px var(--font-ui);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+:root[data-theme="dark"] .tl2-op{background:#D6BFF5;border-color:#D6BFF5;color:#1B1030;}
+.tl2-op:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+.tl2-svg .tl2-tick{font:700 12px var(--font-ui);fill:var(--tl2-tick);}
+.tl2-lab{font:800 13px var(--font-ui);paint-order:stroke;stroke:var(--tl2-halo);stroke-width:4px;stroke-linejoin:round;fill:var(--tl2-ink);}
+.tl2-svg .tl2-lab.tl2-tick{font-weight:700;} .tl2-svg .tl2-lab.tl2-axl{fill:var(--tl2-tick);font-style:italic;}
+.tl2-svg .tl2-lab.is-f{fill:var(--tl2-rail);} .tl2-svg .tl2-lab.is-p{fill:var(--tl2-rulerk);} .tl2-svg .tl2-lab.is-c{fill:var(--tl2-c);}
+.tl2-svg .tl2-lab.is-e{fill:var(--tl2-err);} .tl2-svg .tl2-lab.is-b{fill:var(--tl2-bandk);}
+.tl2-ref .tl2-howref{margin:0 0 10px;} .tl2-nums td.r{text-align:right;}
