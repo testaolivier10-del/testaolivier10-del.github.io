@@ -172,3 +172,77 @@ the recognition kind).
 ## Which must fixes touch content
 All seven (M1 to M7) are science content; the recheck should replay every Explore road and route-tab route, the
 three roadmap pools, the generated synthesis pool and the PhPr and C5yne families.
+
+## Recheck (2026-12-23)
+
+Head 0f7f38a1d. Verdict: **BLOCK stays, narrowly.** M3, M4, M6, M7 pass. M1, M2, M5 are fixed for what the review
+listed but each leaves one class of wrong chemistry on screen (below), and the new written content has four wrong
+rival notes. All small, exact fixes given.
+
+Checked by: reading every ROAD row (62 entries) and all 123 Which way items and all 104 Which order problems by
+hand; `roadEx` dumped for all 137 edges; every distinct route-tab step (414) and the first route the tab shows for
+every pair, both skeleton settings (1028); the Plan pool (349); Name the reagent and Name the product pools (148
+each); all 789 generated synthesis routes (all 63 five-step and 114 four-step read, 22 more sampled); a valence check
+of every drawn formula in both tools (1062); browser at 390 and 1440 (Chromium, Premium stubbed): every Explore road
+tapped with every "Reaction n of m" (121 roads, 177 cards screenshotted), 22 routes walked step by step, Which way,
+Which order, the bench on every skeleton. No console errors, no sideways scroll. Tests 30/30.
+
+### Must fixes
+- **M1 FAIL (one row).** All 121 roads now draw a start that takes the road and the right product. But
+  2-methoxy-2-methylpropane is written `(CH3)3COCH3`, which the builder reads as a carbonyl: it draws a six-bond
+  carbon with =O and no O–CH₃. Shown on alcohol-3 → ether (product) and ether → 3° halide (start), and in any route
+  through them. Fix: `f: 'CH3OC(CH3)3'` in both rows of `reagent-roadmap-examples.js` (lines 359, 364); checked, it
+  draws (CH₃)₃C–O–CH₃. It is the only formula of the 1062 that fails valence.
+- **M2 FAIL (the fallback).** Every step a real molecule takes is right (414 distinct steps read). But where no
+  molecule walks the whole route, the tab draws the last real molecule and then names a group it cannot give, so
+  the cause line reads "butane → Br₂, hν → 3° alkyl halide". 34 of the 1028 first-shown routes do this: butane →
+  3° halide (radical Br), but-1-ene / but-2-ene / pent-1-ene / styrene → 3° halide or 3° alcohol (HX, H₃O⁺) or a
+  ketone (O₃), 2-methylpropene → 2° alcohol (BH₃) or an aldehyde / acid (O₃), ethylbenzene → 3° halide, bromobenzene →
+  phenol (NaOH). Fix: in `routeMols`, when `best.steps.length < r.hops.length`, name every molecule of that route
+  by its group (or stop the drawn chain one molecule earlier and say "on a branched skeleton"), never a real
+  molecule followed by a step it cannot take.
+- **M3 PASS.** No generated route ends in `amn-acyl` (0 of 789); the route tab draws N-butylacetamide /
+  N-propylacetamide or the group.
+- **M4 PASS.** PhPr bench offers H₂, HBr, H₃O⁺, Hg(OAc)₂ only; no 1-phenylpropene hydroboration in any pool; the
+  Which way item keys 1-phenylpropan-2-ol.
+- **M5 FAIL (the tag).** `rxText` now leads with NH₃ everywhere (bench, Which order, pools, cards), and no route
+  dehydrates an N-substituted amide. But the map pill and the route cause line use `edgeTag`, built from the reagent
+  `amine` named "R′NH₂ or R′₂NH": acid → amine reads "Step 2 of 3: R′NH₂ or R′₂NH → butanamide" (same on
+  `est-amide`, and "NaBH₃CN, R′NH₂ …" on the two reductive aminations drawn with NH₃). Fix: rename that reagent in
+  `reagent-roadmap-data.js` line 271 to "NH₃, R′NH₂ or R′₂NH" (or have `edgeTag` use `e.rx[0]` for these four).
+- **M6 PASS.** The 1,4-diene takes only H₂, Pd/C; Birch routes left in Plan: → alkene, alkane, 2° halide (12), all real.
+- **M7 PASS.** Pentan-2-one and pentan-3-one both drawn. (The pentane and hexane benches start at the alkane, see N3,
+  so the bench never reaches pent-2-yne.)
+
+### Wrong items in the new content
+- Which way, four rival notes say "No reagent in this course gives it from …", which is false:
+  `mk-hx-2-methylbut-2-ene` (2-bromo-3-methylbutane), `mk-hx-1-methylcyclohexene` (1-bromo-2-methylcyclohexane),
+  `mk-hx-1-phenylpropene` ((2-bromopropyl)benzene): HBr, ROOR makes each. `zh-eto-2-bromobutane` (but-1-ene):
+  KOC(CH₃)₃ shifts it there (the course's own rx2-e2 note). Fix: rival reagent `'roor'` on the first three (with
+  a note that the course map draws ROOR only on terminal alkenes, or just the reagent), and `'tbuo'` with a note
+  "KOC(CH₃)₃ shifts the mixture toward it" on the fourth.
+- All other 119 Which way items, all 62 ROAD rows and all 104 Which order problems are correct: keys, isomers,
+  CIP flips (CN outranks ethyl, so (R)→(S) holds), meso/racemic, Zaitsev/Hofmann, epoxide sides, radical
+  selectivity, directors; both orders react in every Which order pair and the stated reason is right.
+
+### New findings outside M1–M7
+- **N1 (content, Plan a route keys).** arene → phenol and arene → ether are keyed "Br₂, FeBr₃ then NaOH, heat"
+  (SNAr on bromobenzene), against the SNAr road's own `sub` (needs an NO₂ ortho/para); the Synthesis Trainer bans it
+  on benzene. Fix: make `arx-snar` require a pattern only 1-bromo-4-nitrobenzene carries (`needs: ['ewg']`, and
+  `ar-halogenate` gives `['ar']`), so the router keys nitrate → reduce → diazotize → H₂O.
+- **N2 (bench).** The pentane and hexane skeletons open on pentane / hexane with "0 reagents work on it" and nothing
+  on the shelf (a dead end, and Br₂, hν does react). Fix: start C5yne and C6yne at the alkyne (`benchOf`
+  FAM_START order, or a `benchStart` on those families).
+- Minor: Which order labels a two-step reagent "1. 1. KMnO₄, HO⁻, heat 2. H₃O⁺"; at 390 product names clip
+  ("4-bromobenzenesulfo…"); the Amine card still cuts its formula at 1440 ("H₂, R₂NH, R"); the generated pool is
+  789, not 795.
+
+### The eight points of `ochem-lean3-v2`
+1. ROAD rows: all read, all right and the ones the course teaches, except the tert-butyl methyl ether formula (M1).
+2. Which way: named chain stereoisomers and the longer o/p keys are acceptable; the four rival notes above are not.
+3. Length filter: agree. 4. SN1/SN2 on the map: agree.
+5. Five-step routes: all 63 read, valid. 2-bromobutane → but-1-ene in five steps is the map's choice (no bulky-base
+   road on a 2° halide), consistent with its own note.
+6. Which order: para-only keys with ortho in the reason, and Br₂ in AcOH on acetanilide, are fair.
+7. Epoxide and diazonium as text: acceptable.
+8. Group-named routes: not acceptable as built (M2 above).
