@@ -230,3 +230,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | macro2 recheck | 256,981 | 24,777,109 |
 | 2026-12-23 | ochem3 review | 333,466 | 25,110,575 |
 | 2026-12-23 | anp2 builder (calculators, word roots) | 744,390 | 25,854,965 |
+| 2026-12-23 | anp2 review | 393,779 | 26,248,744 |
