@@ -107,8 +107,10 @@
   function sgn(z){ return (z > 0 ? '+' : z < 0 ? '−' : '') + String(Math.abs(M.round(z, 2))); }
   function ord(n){ n = Math.round(n); var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 
+  /* a context may list several [mean, SD] scales (tools v2 depth pass), so the same kind gives new numbers */
+  function scaleOf(q, c){ return { mean: q[0], sd: q[1], unitWord: (c.scale && c.scale.unitWord) || c.unitWord || 'points' }; }
   function genRule(r, c){
-    var sc = c.scale, k = r.pick(c.marks || [-2, -1, 1, 2]), x = E('fromZ', [k, sc.mean, sc.sd]);
+    var sc = c.scales ? scaleOf(r.pick(c.scales), c) : c.scale, k = r.pick(c.marks || [-3, -2, -1, 1, 2, 3]), x = E('fromZ', [k, sc.mean, sc.sd]);
     var z = E('z', [x, sc.mean, sc.sd]), below = E('percentileRule', [k]), mid = E('rulePct', [-Math.abs(k), Math.abs(k)]);
     var person = r.pick(c.people || ['Ava', 'Jordan', 'Mateo', 'Priya', 'Sam']);
     var text = '<p>' + c.lead + ' Scores are normally distributed with a mean of ' + sc.mean + ' and a standard deviation of ' + sc.sd + '. ' + person + ' scores ' + x + '.</p>';
@@ -144,7 +146,7 @@
     return parts.join(' + ');
   }
   function genBetween(r, c){
-    var sc = c.scale, pairs = [[-1, 1], [-2, 2], [0, 1], [-1, 0], [1, 2], [-2, -1], [0, 2], [-2, 1], [-1, 2]], pr = r.pick(c.betweens || pairs);
+    var sc = c.scales ? scaleOf(r.pick(c.scales), c) : c.scale, pairs = [[-1, 1], [-2, 2], [0, 1], [-1, 0], [1, 2], [-2, -1], [0, 2], [-2, 1], [-1, 2], [-3, 3], [2, 3], [-3, -2], [0, 3]], pr = r.pick(c.betweens || pairs);
     var a = E('fromZ', [pr[0], sc.mean, sc.sd]), b = E('fromZ', [pr[1], sc.mean, sc.sd]), pct = E('rulePct', [pr[0], pr[1]]);
     var za = E('z', [a, sc.mean, sc.sd]), zb = E('z', [b, sc.mean, sc.sd]);
     var text = '<p>' + c.lead + ' Scores are normally distributed with a mean of ' + sc.mean + ' and a standard deviation of ' + sc.sd + '.</p><p>What percent of test takers score between ' + a + ' and ' + b + '?</p>';

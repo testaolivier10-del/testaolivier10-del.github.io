@@ -154,7 +154,7 @@
     function rNow(){ var p = Dr.pts ? xsNow().map(function(x, i){ return [x, Dr.pts[i]]; }) : corrPts(st.r); return E('r', [p]); }
     function xsNow(){ return corrPts(st.r).map(function(p){ return p[0]; }); }
     function corrSay(v){ var r = v / 10; return 'r = ' + f2(r) + ': ' + S.describe(r) + '. It does not show that one variable causes the other.'; }
-    function thirdOf(){ return ['Age', 'Interest in the subject', 'Stress'][st.pair] || 'A third variable'; }
+    function thirdOf(){ return ['Interest in the subject', 'Stress', 'Age'][st.pair] || 'A third variable'; }
     function sigNow(diff){ return SL.sigStats(diff, NS[st.n], 10); }
     function pTxt(p){ return p < 0.001 ? 'p < .001' : 'p = ' + String(M.fixed(p, p < 0.01 ? 3 : 2)).replace(/^0/, ''); }
     function sigSay(v){ var s = sigNow(v / 2); return 'Difference ' + f1(v / 2) + ' points with ' + NS[st.n] + ' per group: ' + pTxt(s.p) + ', ' + (s.p < 0.05 ? 'statistically significant' : 'not statistically significant') + '; effect size d = ' + f2(s.d) + ' (' + SL.dWord(s.d) + ').'; }

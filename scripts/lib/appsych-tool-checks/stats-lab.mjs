@@ -29,7 +29,7 @@ export function recheck(p, c, w, errs) {
     const below = E('percentileRule', z);
     need(close(key('below'), below) && close(below, RULE_BELOW[z]), `below key ${key('below')} is not ${below} (rule ${RULE_BELOW[z]})`);
     need(rightText(stepOf(p, 'meaning')).includes(`${Math.round(below * 100) / 100}% of test takers scored lower`), 'the meaning key does not say the share below');
-    need(c.scale && g.mean === c.scale.mean && g.sd === c.scale.sd, 'mean or SD is not the context scale');
+    need((c.scales || [[c.scale.mean, c.scale.sd]]).some(q => q[0] === g.mean && q[1] === g.sd), 'mean or SD is not one of the context\'s scales');
   } else if (p.type === 'between') {
     const za = E('z', g.a, g.mean, g.sd), zb = E('z', g.b, g.mean, g.sd);
     need(close(key('za'), za, 1e-6, 1e-9) && close(key('zb'), zb, 1e-6, 1e-9), 'a z key is wrong');

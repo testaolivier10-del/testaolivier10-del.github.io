@@ -113,7 +113,7 @@
      Tokens: # the person's name, #s she/he, #o her/him, #p her/his, #self herself/himself, {n} and {n2} numbers.
      FACT[class] is one line true of every scene in that class; feedback uses it ("Here, ..."). */
   var FACT = {
-    normative: '# knew the right answer and went along only to fit in',
+    normative: '# went along to fit in or avoid standing out, while privately seeing it differently',
     informational: '# was unsure and went along believing the others knew better',
     obedience: 'someone with authority gave # a direct order',
     peer: 'no one gave an order: # simply matched what the people around #o were doing',

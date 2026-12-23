@@ -75,7 +75,7 @@ test('stats-lab: the drill feedback names the slips', () => {
   const o = SL.generate(M.rng(23), ctx('texts'), 'outlier');
   const nm = o.steps.find(s => s.key === 'newmean');
   assert.match(M.diagnose(nm.cell, E('div', E('sum', o.given.data.concat([o.given.out])), o.given.data.length)).why, /there are now/);
-  const s = SL.generate(M.rng(24), ctx('screens-sleep'), 'scatter');
+  let s = null; for (let k = 24; k < 400 && !(s && s.steps.find(x => x.key === 'cause').label === ctx('screens-sleep').claim); k++) s = SL.generate(M.rng(k), ctx('screens-sleep'), 'scatter');
   const r = s.steps.find(x => x.key === 'r');
   assert.ok(r.why.some((w, i) => i !== r.correct && /sign/.test(w)), 'the opposite-sign r is offered and its slip named');
   const cause = s.steps.find(x => x.key === 'cause');
@@ -108,4 +108,25 @@ test('stats-lab: the model\'s numbers are their ApPsychStats recipes', () => {
     assert.ok(Math.abs(r - t) < 0.25, `aim ${t} got ${r}`);
     assert.ok(pts.every(q => q[0] >= pair.xs[0] && q[0] <= pair.xs[1] && q[1] >= pair.ys[0] && q[1] <= pair.ys[1]));
   }
+});
+
+test('stats-lab: the tools v2 kinds (spread, skew, significance) are sound and caught when planted', () => {
+  const plant = (id, t, seed, f, re) => {
+    const p = SL.generate(M.rng(seed), ctx(id), t), e = [];
+    f(p); recheck(p, ctx(id), 'planted', e);
+    assert.ok(e.some(x => re.test(x)), `${id} ${t}: ${e.join('; ') || 'nothing caught'}`);
+  };
+  plant('two-classes', 'spread', 5, p => { p.steps.find(s => s.key === 'rangeA').cell.answer += 1; }, /range key/);
+  plant('two-classes', 'spread', 6, p => { const s = p.steps.find(x => x.key === 'sd'); s.correct = (s.correct + 1) % 4; }, /SD key/);
+  plant('reaction-times', 'skew', 7, p => { const s = p.steps.find(x => x.key === 'shape'); s.correct = (s.correct + 1) % 4; }, /shape key/);
+  plant('music-recall', 'signif', 8, p => { const s = p.steps.find(x => x.key === 'sig'); s.correct = (s.correct + 1) % 4; }, /significance key/);
+  plant('music-recall', 'signif', 9, p => { const s = p.steps.find(x => x.key === 'size'); s.correct = (s.correct + 1) % 4; }, /size key/);
+  // the science behind the keys
+  const st = SL.sigStats(4, 20, 10); assert.ok(Math.abs(st.se - 10 * Math.sqrt(0.1)) < 1e-12 && st.p > 0.05, 'a 4-point gap with 20 a group is not significant');
+  assert.ok(SL.sigStats(4, 80, 10).p < 0.05, 'the same gap with 80 a group is');
+  const r = SL.skewValues(1, 40, 50, 10, 5), l = SL.skewValues(-1, 40, 50, 10, 5), n0 = SL.skewValues(0, 40, 50, 10, 5);
+  assert.ok(E('mean', r) > E('median', r) && E('mean', l) < E('median', l) && Math.abs(E('mean', n0) - E('median', n0)) < 1, 'the tail pulls the mean');
+  for (const t of [-0.9, -0.3, 0, 0.6, 1]) assert.ok(Math.abs(E('r', SL.corrRaw(t, 20, 9, SL.PAIRS[0])) - t) < 1e-9, 'Explore\'s points have exactly the r they show');
+  const g = SL.sigGroups(40, 3); assert.ok(Math.abs(E('mean', g.a)) < 1e-9 && Math.abs(E('sd', g.a) - 1) < 1e-9, 'the groups are exact standard scores');
+  const tok = SL.tokens(200); assert.equal(tok.filter(z => z < 1).length, 168); assert.equal(tok.filter(z => z < 0).length, 100); assert.equal(tok.filter(z => z < -2).length, 5);
 });

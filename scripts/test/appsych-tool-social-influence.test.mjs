@@ -54,7 +54,10 @@ test('social-influence: planted mistakes are caught', () => {
     ['obedience', 'obedience', flip('study'), /study key/],
     ['bystanders', 'bystander', p => { p.steps.find(x => x.key === 'percent').cell.answer += 5; }, /percent key/],
     ['attribution', 'attribution', flip('concept'), /concept key/],
-    ['compliance', 'compliance', flip('concept'), /concept key/],
+    ['attribution', 'attribution', flip('kind'), /kind key/],
+    ['compliance', 'compliance', flip('why'), /mechanism key/],
+    ['dissonance', 'dissonance', flip('predict'), /dissonance prediction key/],
+    ['persuasion', 'persuasion', flip('last'), /lasting key/],
     ['groups', 'groups', p => { p.text = p.text.replace('Invented scenario. ', ''); }, /invented/]
   ];
   for (const [c, t, plant, re] of tries) {
@@ -63,9 +66,27 @@ test('social-influence: planted mistakes are caught', () => {
     recheck(p, ctx(c), 'planted', errs);
     assert.ok(errs.some(e => re.test(e)), `${t}: ${re} not caught (${errs.join('; ')})`);
   }
-  // A wrong published number in the model is caught by the frame check.
+  // a scene filed under its twin is caught by the cue check
+  const p = D.generate(M.rng(3), ctx('conformity'), 'conformity'), errs = [];
+  p.given.cls = p.given.cls === 'normative' ? 'informational' : 'normative';
+  recheck(p, ctx('conformity'), 'planted', errs);
+  assert.ok(errs.length, 'a misfiled scene is caught');
+  // a wrong published number in the model is caught by the frame check
   const saved = D.MILGRAM[0].pct; D.MILGRAM[0].pct = 75;
   try { assert.ok(check(data, loadMap()).some(e => /Milgram remote/.test(e))); } finally { D.MILGRAM[0].pct = saved; }
+  const f = D.FEST.rating.one; D.FEST.rating.one = 2;
+  try { assert.ok(check(data, loadMap()).some(e => /Festinger/.test(e))); } finally { D.FEST.rating.one = f; }
+});
+
+test('social-influence: each kind mixes look-alike concepts, and a pairing Milgram did not run is never drawn', () => {
+  for (const [t, c, want] of [['conformity', 'conformity', ['normative', 'informational']], ['obedience', 'obedience', ['obedience', 'peer', 'foot']], ['bystander', 'bystanders', ['diffusion', 'calm']],
+    ['groups', 'groups', ['facilEasy', 'facilHard', 'loafing', 'polarization', 'groupthink', 'deindividuation']], ['dissonance', 'dissonance', ['dissonance', 'confirmation', 'perseverance']], ['persuasion', 'persuasion', ['central', 'peripheral']]]) {
+    const seen = new Set(); for (let s = 1; s <= 400; s++) seen.add(D.generate(M.rng(s), ctx(c), t).given.cls);
+    assert.deepEqual([...seen].sort(), [...want].sort(), `${t} classes`);
+  }
+  assert.equal(D.milgramCond('touch', 'phone'), null);
+  assert.equal(D.milgramCond('voice', 'phone'), 'phone');
+  assert.equal(D.milgramCond('proximity', 'lab'), 'proximity');
 });
 
 test('social-influence: the model shows the published patterns', () => {
@@ -82,10 +103,11 @@ test('social-influence: the model shows the published patterns', () => {
 });
 
 test('social-influence: every classic study states its replication record; no em dashes', () => {
-  assert.match(D.CONF_STUDY.right, /Franzen and Mader, 2023/);
-  assert.match(D.OBEY_STUDY.right, /Burger, 2009/);
-  assert.match(D.BY_STUDY.right, /Philpot/);
+  assert.ok(D.CONF_STUDY.right.some(t => /Franzen and Mader, 2023/.test(t)));
+  assert.ok(D.OBEY_STUDY.right.some(t => /Burger, 2009/.test(t)));
+  assert.ok(D.BY_STUDY.right.some(t => /Philpot/.test(t)));
+  assert.ok(D.FEST_STUDY.right.some(t => /\$1/.test(t)));
   const src = readFileSync(join(ROOT, 'psychology', 'assets', 'tools', 'social-influence.js'), 'utf8') + readFileSync(join(ROOT, 'psychology', 'assets', 'tools', 'math', 'social-influence.js'), 'utf8');
-  for (const want of ['Franzen and Mader', 'Bond and Smith', 'Burger (2009)', 'Haslam and colleagues', 'Fischer and colleagues', 'Philpot and colleagues', 'Karau and Williams']) assert.ok(src.includes(want), `cites ${want}`);
+  for (const want of ['Franzen and Mader', 'Bond and Smith', 'Burger, 2009', 'Haslam and colleagues', 'Fischer and colleagues', 'Philpot and colleagues', 'Festinger and Carlsmith', 'Deutsch and Gerard']) assert.ok(src.includes(want), `cites ${want}`);
   assert.ok(!/—/.test(src), 'no em dash');
 });
