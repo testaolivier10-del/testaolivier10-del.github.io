@@ -91,12 +91,24 @@ it, only Advair: hold), activated charcoal (drowsy, drain cleaner, refuses, no o
    posed arms) and `nremt/assets/case-round.js` (a round of generated cases); the adapter `nremt-kit2.js` is unchanged.
 
 ## Checks (2026-12-23)
-See the reference cards brief for the shared list; formulary specific: `node --test scripts/test/nremt-formulary-gen.test.mjs`
-(6 tests, depth floors, defensible-choice exclusions, side effect distractors, the cards' values, every Explore finding's
-stamp agreeing with its cause line) pass; sweep `scripts/tools-v2/nremt-formulary-sweep.mjs` (every drug's opening, every
-finding, each drug given; agree probe: stamp, every monitor number, the caption's dose, the cause line's verdict, the
-chips) at 390 and 1440, light and dark: counts in the "Sweep" line below. Preview shots in
-`/mnt/user-data/outputs/nremt-formulary-v2/shots/`.
+- `node --test scripts/test/nremt-*.test.mjs`: 107 pass (the new `nremt-formulary-gen.test.mjs`: depth floors per kind,
+  four distinct choices, key never only longest or shortest more than 40%, the key never in the stem, ids rebuild, no
+  dash punctuation, the defensible-choice exclusions, side effect distractors, the cards' course values, every Explore
+  finding's stamp agreeing with its cause line).
+- NREMT content checks (`build-nremt-flashcards`, `-lessons`, `-notes-pages`, `-glossary`, `-notes-toc`, `-qmeta`,
+  `-sim-text`, all `--check`): up to date. `check-site`: OK. `check-weight --check`: within budget (`nremt/formulary-v2`
+  24.5 of 25.5 KB; page 12.6 of 13.2 KB). `check-legibility` on both pages: no findings (one line through the narrow
+  caption found and fixed).
+- Sweep `scripts/tools-v2/nremt-formulary-sweep.mjs` (92 states a width: every drug's opening, every finding, each drug
+  given; first visit cue; screen fit; Test yourself answer with visible feedback; agree probe: stamp, every monitor
+  number, the caption's dose, the cause line's verdict, the chips): 390 and 1440, light and dark, 1,488 checks each,
+  0 failures. Frames (`nremt-formulary-frames.mjs`): about 940 frames a width at 390 and 1440, the cause line's verdict
+  never before the stamp and the numbers, 0 failures.
+- `check-tool-use.mjs` with a local copy of its list: formulary and reference cards report frame v2 (tool-open,
+  tool-touch, tool-mode, tool-use; nothing under automation). The shared check, which I may not edit, still expects the
+  formulary's old frame and now fails on that one line: the integrator flips its sample to `v2` (or picks another
+  old-frame NREMT tool).
+- Preview: `/mnt/user-data/outputs/nremt-formulary-v2/index.html`; shots in `/mnt/user-data/outputs/nremt-formulary-v2/shots/`.
 
 ## What I am not happy with
 - The patient lies flat seen from above (the course's figure); a seated patient would read more naturally for chest

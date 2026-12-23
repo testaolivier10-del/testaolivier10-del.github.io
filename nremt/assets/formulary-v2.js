@@ -244,7 +244,7 @@
         var mid = rx + rw / 2;
         L.sc = Math.min(0.82, rw / 180); L.giveX = null; L.giveY = G.bot - 50;
         L.capY = L.giveY - 10 - fs * 3.5; L.capX = mid; L.capAnchor = 'middle';
-        L.devX = mid - 8; L.devY = L.capY - fs - 44 * L.sc;
+        L.devX = mid - 8; L.devY = L.capY - fs - 78 * L.sc;
         L.stX = rx + rw * 0.8; L.stY = L.devY + 6;
         L.tag = [mid, (my + mh + L.devY - 48 * L.sc) / 2]; L.tagAnchor = 'middle';
         L.px = 30; L.py = G.bot - 64;
@@ -340,7 +340,10 @@
         if(show){ tag.style.display = 'none'; if(tag0) tag0.style.display = 'none'; }
       }
       // the stamp and the numbers
-      stamp(x.give, anim);
+      // the stamp turns once the picture shows the finding (the numbers' 0.9 s count)
+      if(anim && !reduced() && shownVit && JSON.stringify(shownVit) !== JSON.stringify(x.vit)) later(900, function(){ stamp(x.give, true); });
+      else if(anim && !reduced() && stampNow != null) later(420, function(){ stamp(x.give, true); });
+      else stamp(x.give, anim);
       vitals(x.vit, anim);
       giveB.hidden = !x.give || !!St.effHold; giveB.textContent = St.given ? 'Take it back' : 'Give it';
       giveB.setAttribute('aria-label', St.given ? 'Take it back: show the patient before the drug' : 'Give it: put the drug in and watch the patient');
@@ -428,9 +431,8 @@
       // a different figure (the child) is a new picture: cross fade it in
       if(x.fig !== prevFig){ box.classList.add('is-swap'); draw(); later(320, function(){ box.classList.remove('is-swap'); }); }
       else paint(x, true);
-      // the words wait for the picture: the numbers' tween and the stamp's turn
-      cause.set([{ t: x.cause[0], role: id ? 'find' : 'base' }], '');
-      later(reduced() ? 0 : 900, function(){ setCause(false); if(user) say(causeText(x)); });
+      // the words wait for the picture: the numbers' tween and the stamp's turn (the old line stays until then)
+      later(reduced() ? 0 : 1120, function(){ setCause(false); if(user) say(causeText(x)); });
     }
     function causeText(x){ return x.cause.join(', ') + '.'; }
     function setCause(given){

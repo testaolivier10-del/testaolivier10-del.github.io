@@ -72,9 +72,13 @@ order, the GCS total, APGAR with no heart rate) and checks every table in `ref-g
 (`build-nremt-flashcards`, `-lessons`, `-notes-pages`, `-glossary`, `-notes-toc`, `-qmeta`, `-sim-text` with
 `--check`): all up to date. `check-site`: OK after one spelling fix. `check-weight --check`: within budget (new shells
 `nremt/formulary-v2` 24.5 of 25.5 KB, `nremt/ref-v2` 26.5 of 27.5, `nremt/kit2` 13.7 of 14.5; pages 12.6 and 11.7).
-Sweeps (`scripts/tools-v2/nremt-reference-cards-sweep.mjs`, the shared runner `nremt-lean-sweep-lib.mjs`) at 390 and
-1440, light and dark: counts in the status table and the report. Shots in
-`/mnt/user-data/outputs/nremt-reference-cards-v2/shots/`.
+`check-legibility` on both pages: no findings. Sweep (`scripts/tools-v2/nremt-reference-cards-sweep.mjs`, on the shared
+runner `nremt-lean-sweep-lib.mjs`; 74 states a width: every tab's landmark states, first visit cue, screen fit, Test
+yourself answer with visible feedback; the agree probe recomputes the ranges, totals, reading, burned total from the
+shaded regions, tag, count and oxygen range): 390 and 1440, light and dark, 1,112 checks each, 0 failures. The burned
+total counts with the regions' fade, and every cause line waits 0.48 s for the picture's fades. `check-tool-use.mjs`
+with a local list: frame v2 (see the formulary brief for the shared sample). Preview:
+`/mnt/user-data/outputs/nremt-reference-cards-v2/index.html`; shots in `/mnt/user-data/outputs/nremt-reference-cards-v2/shots/`.
 
 ## What I am not happy with
 - The drawn arms (GCS, stroke) are flat shapes beside the rendered body; they read, but they are not at the figure's

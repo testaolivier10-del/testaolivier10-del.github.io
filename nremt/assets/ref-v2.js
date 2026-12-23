@@ -185,9 +185,7 @@
         if(V_SAY[g.V]) h.push(bubble(F.P(M.hx + 70, M.mouthY - 10), V_SAY[g.V], 'is-pt', 'start'));
         // the total and its parts
         var t = g.E + g.V + g.M, band = R.gcsBand(t), tx = wide ? G.W - 20 : G.W - 10, ty = wide ? 40 : G.H * 0.58;
-        h.push('<g class="rc2-total"><text class="rc2-tot-n" x="' + f1(tx) + '" y="' + f1(ty + 22) + '" text-anchor="end" font-size="' + (wide ? 44 : 34) + '">' + t + '</text>' +
-          '<text class="rc2-tot-k" x="' + f1(tx) + '" y="' + f1(ty + (wide ? 48 : 42)) + '" text-anchor="end" font-size="' + f1(G.fs) + '">GCS: E' + g.E + ' V' + g.V + ' M' + g.M + '</text>' +
-          '<text class="rc2-tot-b rc2-b-' + (t <= 8 ? 'bad' : t < 15 ? 'warn' : 'good') + '" x="' + f1(tx) + '" y="' + f1(ty + (wide ? 70 : 62)) + '" text-anchor="end" font-size="' + f1(G.fs * 0.95) + '">' + (wide ? band : band.replace(/ \(.*\)$/, '')) + '</text></g>');
+        h.push(totalBlock(tx, ty, 'end', wide ? 44 : 34, [[String(t)], ['GCS: E' + g.E + ' V' + g.V + ' M' + g.M, 'rc2-tot-k'], [wide ? band : band.replace(/ \(.*\)$/, ''), 'rc2-tot-b rc2-b-' + (t <= 8 ? 'bad' : t < 15 ? 'warn' : 'good'), G.fs * 0.95]]));
         gOv.innerHTML = h.join('');
         // the three taps: on the eyes, beside the mouth, on the arm
         var pe = F.P(M.hx - M.r * 1.9, M.eyeY), pm = F.P(M.hx - M.r * 1.9, M.mouthY + M.r * 0.9), arm = pose.r[1], pa = F.P(arm[0] - 70, arm[1]);
@@ -210,9 +208,7 @@
         if(a[4] === 2) h.push(bubble(P(70, -170), 'Waaah!', 'is-pt', 'start'));
         else if(a[4] === 1) h.push(bubble(P(70, -170), 'eh… eh…', 'is-pt', 'start'));
         var t = a.reduce(function(x, y2){ return x + y2; }, 0), tx = G.W - 16, ty = wide ? 40 : 30;
-        h.push('<g class="rc2-total"><text class="rc2-tot-n" x="' + f1(tx) + '" y="' + f1(ty + 22) + '" text-anchor="end" font-size="' + (wide ? 44 : 34) + '">' + t + '</text>' +
-          '<text class="rc2-tot-k" x="' + f1(tx) + '" y="' + f1(ty + 46) + '" text-anchor="end" font-size="' + f1(G.fs) + '">APGAR out of 10</text>' +
-          '<text class="rc2-tot-b rc2-b-' + (t >= 7 ? 'good' : t >= 4 ? 'warn' : 'bad') + '" x="' + f1(tx) + '" y="' + f1(ty + 68) + '" text-anchor="end" font-size="' + f1(G.fs * 0.95) + '">' + (t >= 7 ? '7 to 10: reassuring' : t >= 4 ? '4 to 6: moderately abnormal' : '0 to 3: low') + '</text></g>');
+        h.push(totalBlock(tx, ty, 'end', wide ? 44 : 34, [[String(t)], ['APGAR out of 10', 'rc2-tot-k'], [t >= 7 ? '7 to 10: reassuring' : t >= 4 ? '4 to 6: moderately abnormal' : '0 to 3: low', 'rc2-tot-b rc2-b-' + (t >= 7 ? 'good' : t >= 4 ? 'warn' : 'bad'), G.fs * 0.95]]));
         gOv.innerHTML = h.join('');
         var names = ['Appearance', 'Pulse', 'Grimace', 'Activity', 'Respirations'], short = ['Color', 'Pulse', 'Grimace', 'Tone', 'Breathing'];
         var spots = wide ? [[-260, -120], [-260, 0], [-260, 120], [190, 60], [190, 170]] : [[-200, 250], [-60, 250], [80, 250], [-200, 310], [-60, 310]];
@@ -289,10 +285,8 @@
         tot = Math.round(tot * 100) / 100;
         var sum = ids.slice(0, 5).map(function(r){ return St.child ? r.child : r.adult; }).join(' + ') + (ids.length > 5 ? ' + (' + (ids.length - 5) + ' more)' : '');
         var tx = wide ? G.W / 2 : G.W / 2, ty = wide ? G.H * 0.42 : 26;
-        gOv.innerHTML = '<g class="rc2-total"><text class="rc2-tot-n" x="' + f1(tx) + '" y="' + f1(ty + (wide ? 22 : 14)) + '" text-anchor="middle" font-size="' + (wide ? 40 : 26) + '">' + tot + '%</text>' +
-          (wide ? '<text class="rc2-tot-k" x="' + f1(tx) + '" y="' + f1(ty + 46) + '" text-anchor="middle" font-size="' + f1(G.fs * 0.9) + '">burned</text>' : '') +
-          (ids.length ? '<text class="rc2-tot-k" x="' + f1(tx) + '" y="' + f1(wide ? ty + 70 : G.H - 70) + '" text-anchor="middle" font-size="' + f1(G.fs * 0.9) + '">' + esc(sum + (ids.length > 1 ? ' = ' + tot : '')) + '</text>' : '') +
-          (tot > 10 ? '<text class="rc2-tot-b rc2-b-bad" x="' + f1(tx) + '" y="' + f1(wide ? ty + 94 : G.H - 48) + '" text-anchor="middle" font-size="' + f1(G.fs * 0.9) + '">Over 10%</text>' : '') + '</g>';
+        if(wide) gOv.innerHTML = totalBlock(tx, ty, 'middle', 40, [[tot + '%'], ['burned', 'rc2-tot-k', G.fs * 0.9], [ids.length ? sum + (ids.length > 1 ? ' = ' + tot : '') : '', 'rc2-tot-k', G.fs * 0.9], [tot > 10 ? 'Over 10%' : '', 'rc2-tot-b rc2-b-bad', G.fs * 0.9]]);
+        else gOv.innerHTML = totalBlock(tx, ty - 8, 'middle', 26, [[tot + '%']]) + (ids.length ? totalBlock(tx, G.H - 92, 'middle', 1, [[''], [sum + (ids.length > 1 ? ' = ' + tot : ''), 'rc2-tot-k', G.fs * 0.9], [tot > 10 ? 'Over 10%' : '', 'rc2-tot-b rc2-b-bad', G.fs * 0.9]]) : '');
         St.regionTaps = tp;
         taps(tp.map(function(t){ var v = St.child ? t.r.child : t.r.adult; return { k: 'R' + t.r.id, label: String(v), x: t.x - 20, y: t.y - 16, pressed: !!St.burns[t.r.id], cls: 'is-reg' + (t.r.id === 'genitals' ? ' is-sm' : ''), aria: t.r.name + ', ' + v + ' percent' + (St.burns[t.r.id] ? ', burned' : '') + '. Tap to ' + (St.burns[t.r.id] ? 'clear.' : 'burn.') }; })
           .concat([{ k: 'age', label: St.child ? 'Child chart' : 'Adult chart', x: 10, y: wide ? 14 : 10, cls: 'is-switch', aria: (St.child ? 'Child chart. Tap for the adult chart.' : 'Adult chart. Tap for the child chart.') }]));
@@ -339,9 +333,7 @@
         var h = [];
         h.push(bubble(F.P(M.hx + 60, M.mouthY - 30), s.speech ? 'Yuh cahn tee… ol… dah…' : 'You can’t teach an old dog new tricks.', 'is-pt', 'start'));
         var n = s.face + s.arm + s.speech, tx = G.W - 16, ty = wide ? 40 : G.H * 0.72;
-        h.push('<g class="rc2-total"><text class="rc2-tot-n" x="' + f1(tx) + '" y="' + f1(ty + 22) + '" text-anchor="end" font-size="' + (wide ? 40 : 30) + '">' + n + ' of 3</text>' +
-          '<text class="rc2-tot-k" x="' + f1(tx) + '" y="' + f1(ty + 46) + '" text-anchor="end" font-size="' + f1(G.fs) + '">abnormal</text>' +
-          '<text class="rc2-tot-b rc2-b-' + (n ? 'bad' : 'good') + '" x="' + f1(tx) + '" y="' + f1(ty + 68) + '" text-anchor="end" font-size="' + f1(G.fs * 0.95) + '">' + (n ? 'Stroke likely: about 70%' : 'All three normal') + '</text></g>');
+        h.push(totalBlock(tx, ty, 'end', wide ? 40 : 30, [[n + ' of 3'], ['abnormal', 'rc2-tot-k'], [n ? 'Stroke likely: about 70%' : 'All three normal', 'rc2-tot-b rc2-b-' + (n ? 'bad' : 'good'), G.fs * 0.95]]));
         gOv.innerHTML = h.join('');
         var pf = F.P(M.hx - M.r * 1.8, M.mouthY), pa = F.P(118, 330);
         taps([{ k: 'face', label: 'Smile', x: Math.max(6, pf[0] - 80), y: pf[1] - 22, pressed: !!s.face, aria: 'Smile: ' + (s.face ? 'one side droops' : 'both sides move') + '. Tap to change.' },
@@ -379,10 +371,21 @@
     };
     var Fg = null;
 
+    /* the total on the picture: the big number, then up to three lines under it, spaced so no two touch */
+    function totalBlock(tx, ty, anchor, nfs, lines){
+      var h = '<g class="rc2-total">', y = ty + nfs * 0.78, prev = nfs;
+      lines.forEach(function(L, i){
+        if(i === 0){ h += '<text class="rc2-tot-n" x="' + f1(tx) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + f1(nfs) + '">' + esc(L[0]) + '</text>'; return; }
+        if(!L[0]) return;
+        var fs = L[2] || G.fs; y += prev * 0.36 + 6 + fs * 0.95; prev = fs;
+        h += '<text class="' + L[1] + '" x="' + f1(tx) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + f1(fs) + '">' + esc(L[0]) + '</text>';
+      });
+      return h + '</g>';
+    }
     /* ---- drawn pieces ---- */
     function bubble(pt, text, cls, anchor){
       var fs = G.fs * 0.95, w = measure(text, fs) + 20, x = anchor === 'end' ? pt[0] - w : pt[0], y = pt[1];
-      x = Math.max(6, Math.min(G.W - w - 6, x));
+      x = Math.max(6, Math.min(G.W - w - 6, x)); y = Math.max(fs * 1.2 + 6, Math.min(G.H - fs * 1.2 - 6, y));
       return '<g class="rc2-bub ' + cls + '"><rect x="' + f1(x) + '" y="' + f1(y - fs * 1.1) + '" width="' + f1(w) + '" height="' + f1(fs * 2.2) + '" rx="' + f1(fs) + '"/><text x="' + f1(x + 10) + '" y="' + f1(y + fs * 0.35) + '" font-size="' + f1(fs) + '">' + esc(text) + '</text></g>';
     }
     function arms(p, shirt, palms){
@@ -440,7 +443,7 @@
     /* ---- the cause line per tab ---- */
     function setCause(){
       var t = St.tab, P = [], pre = '';
-      if(t === 'vitals'){ var a = AGES[St.age], row = R.VITALS[R.rowOf(a.m)]; P = [{ t: a.t, role: 'age' }, { t: St.age < 6 ? 'smaller body, faster rates' : St.age < AGES.length - 1 ? 'rates slow as the child grows' : 'adult rates', role: 'why' }, { t: 'HR ' + row[2] + ' to ' + row[3] + ', RR ' + row[4] + ' to ' + row[5], role: 'val' }]; }
+      if(t === 'vitals'){ var a = AGES[St.age], row = R.VITALS[R.rowOf(a.m)]; var narrow = G && !G.wide; P = [{ t: a.t, role: 'age' }].concat(narrow ? [] : [{ t: St.age < 6 ? 'smaller body, faster rates' : St.age < AGES.length - 1 ? 'rates slow as the child grows' : 'adult rates', role: 'why' }]).concat([{ t: 'HR ' + row[2] + ' to ' + row[3] + ', RR ' + row[4] + ' to ' + row[5], role: 'val' }]); }
       if(t === 'gcs'){ var g = St.gcs, tt = g.E + g.V + g.M; P = [{ t: 'E' + g.E + ' + V' + g.V + ' + M' + g.M, role: 'val' }, { t: String(tt), role: 'tot' }, { t: R.gcsBand(tt), role: tt <= 8 ? 'bad' : tt < 15 ? 'warn' : 'good' }]; }
       if(t === 'apgar'){ var a2 = St.apgar, s2 = a2.reduce(function(x, y2){ return x + y2; }, 0); P = [{ t: a2.join(' + '), role: 'val' }, { t: s2 + ' of 10', role: 'tot' }, { t: a2[1] < 2 || a2[4] < 2 ? 'breathing or HR low: help it now' : s2 >= 7 ? 'reassuring' : 'needs help', role: s2 >= 7 && a2[1] === 2 && a2[4] === 2 ? 'good' : 'bad' }]; }
       if(t === 'pat'){ var p = St.pat, key = (p.A ? 'A' : '') + (p.B ? 'B' : '') + (p.C ? 'C' : ''); P = [{ t: key ? key.split('').map(function(x){ return { A: 'Appearance', B: 'Breathing', C: 'Skin' }[x]; }).join(' + ') : 'All three normal', role: 'val' }, { t: R.PAT[key], role: key.length >= 2 && key !== 'BC' ? 'bad' : key ? 'warn' : 'good' }]; }
@@ -449,7 +452,7 @@
         P = last ? [{ t: last.name + ' ' + (St.child ? last.child : last.adult) + '%', role: 'val' }, { t: 'Total ' + tot + '%', role: 'tot' }].concat(tot > 10 ? [{ t: 'over 10%: burn center if partial thickness', role: 'bad' }] : [])
           : [{ t: St.child ? 'Child chart' : 'Adult chart', role: 'val' }, { t: St.child ? 'head 18%, each leg 13.5%' : 'head 9%, each leg 18%', role: 'why' }, { t: 'Total ' + tot + '%', role: 'tot' }]; }
       if(t === 'start'){ var tg = startTag(St.start); P = [{ t: tg.why.charAt(0).toUpperCase() + tg.why.slice(1), role: 'val' }, { t: tg.word, role: 'tag-' + tg.key }]; }
-      if(t === 'stroke'){ var s4 = St.stroke, n = s4.face + s4.arm + s4.speech; P = [{ t: n ? ['Facial droop', 'Arm drift', 'Slurred speech'].filter(function(x, i){ return [s4.face, s4.arm, s4.speech][i]; }).join(' + ') : 'Smile, arms, speech normal', role: 'val' }, { t: n ? 'about 70% chance of stroke' : 'scale normal', role: n ? 'bad' : 'good' }, { t: n ? 'Note last known well' : 'Keep assessing', role: 'why' }]; }
+      if(t === 'stroke'){ var s4 = St.stroke, n = s4.face + s4.arm + s4.speech; var nw = G && !G.wide, names = nw ? ['Droop', 'Drift', 'Speech'] : ['Facial droop', 'Arm drift', 'Slurred speech']; P = [{ t: n ? names.filter(function(x, i){ return [s4.face, s4.arm, s4.speech][i]; }).join(' + ') : 'Smile, arms, speech normal', role: 'val' }, { t: n ? 'about 70% chance of stroke' : 'scale normal', role: n ? 'bad' : 'good' }].concat(nw ? [] : [{ t: n ? 'Note last known well' : 'Keep assessing', role: 'why' }]); }
       if(t === 'o2'){ var o2 = St.o2, d = R.O2[o2.dev], w = warnOf(o2); P = [{ t: d.name + ' ' + o2.flow + ' L/min', role: 'val' }, { t: o2.flow === 0 ? 'no flow' : R.o2pct(o2.dev, o2.flow), role: 'why' }, { t: w || (o2.flow === 0 ? 'turn it on' : 'in its range'), role: w || o2.flow === 0 ? 'warn' : 'good' }]; }
       cause.set(P, pre);
     }
@@ -467,7 +470,15 @@
       if(t === 'o2'){ St.o2.dev = k.slice(1); redraw(); }
       if(tour) tour.did('tap');
     }
-    function redraw(){ draw(); later(reduced() ? 0 : 220, function(){ setCause(); say(cause.text()); }); }
+    function redraw(){
+      var before = St.tab === 'burns' ? burnTotal() : null;
+      draw();
+      // burns: the total counts with the regions' 0.28 s fade, so the number on the picture is what is shaded
+      if(before != null && !reduced()){ var after = burnTotal(), t0 = performance.now(), n = gOv.querySelector('.rc2-tot-n'); if(n && after !== before){ busy++; (function step(now){ var p = Math.min(1, (now - t0) / 280); n.textContent = (Math.round((before + (after - before) * p) * 100) / 100) + '%'; if(p < 1) requestAnimationFrame(step); else busy--; })(t0); } }
+      // the words wait for the picture (the fades end by 0.45 s)
+      later(reduced() ? 0 : 480, function(){ setCause(); say(cause.text()); });
+    }
+    function burnTotal(){ var B = window.NremtBurns && window.NremtBurns.pure; if(!B) return 0; var t = 0; B.REGIONS.forEach(function(r){ if(St.burns[r.id]) t += St.child ? r.child : r.adult; }); return Math.round(t * 100) / 100; }
     function animArms(from, to){
       if(reduced() || !from || !to){ St.armNow = null; redraw(); return; }
       stopAll();
