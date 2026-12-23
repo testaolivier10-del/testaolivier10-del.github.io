@@ -201,7 +201,7 @@
     ];
     if(tool === 'T') sizeMist.push({ value: calc('gapChange', size, k), why: 'You divided by the spending multiplier. A tax change uses the tax multiplier, MPC ÷ MPS = ' + n(-kt) + ', so taxes must change by more than purchases would.' });
     else sizeMist.push({ value: calc('gapChange', size, calc('abs', kt)), why: 'You divided by the tax multiplier. Purchases use the spending multiplier, 1 ÷ MPS = ' + n(k) + '.' });
-    var dirs = tool === 'G' ? ['Increase government purchases', 'Decrease government purchases'] : ['Cut taxes', 'Raise taxes'];
+    var dirs = tool === 'G' ? ['Increase government purchases', 'Decrease government purchases'] : ['Lower taxes', 'Raise taxes'];
     if(!up) dirs.reverse();
     var steps = [
       // Recessionary and Inflationary are one length, so is "below" and "above": no option stands out by length.
