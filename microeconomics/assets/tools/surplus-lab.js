@@ -4,8 +4,8 @@
    start), supply P = 1 + 0.08Q, so 50 bottles sell at $5.00. Every area is a polygon in dollars and bottles; its
    number is that polygon's area, so the shading and the number are one thing. The fair above (or beside) the graph
    is the same market as people: ten buyers in order of what they would pay (each stands for 10 bottles, a sign with
-   their top price, a blue bar of their surplus over the price they pay, the colour of consumer surplus) and ten stands in order of
-   cost (a gold bar of the seller's surplus, the colour of producer surplus); the buyers and stands that trade are the graph's quantity in tens.
+   their top price, a blue bar of their surplus over the price they pay, the color of consumer surplus) and ten stands in order of
+   cost (a gold bar of the seller's surplus, the color of producer surplus); the buyers and stands that trade are the graph's quantity in tens.
 
    EXPLORE, three tabs, one stage:
      Price controls  drag the price line; a switch picks a ceiling or a floor. A binding ceiling (below $5) leaves a

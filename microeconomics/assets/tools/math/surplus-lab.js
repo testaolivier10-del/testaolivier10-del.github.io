@@ -263,7 +263,7 @@
       [ceil ? CSU : CSH, curveWhy + ' And it is a ' + (ceil ? 'shortage' : 'surplus') + ', not a ' + (ceil ? 'surplus' : 'shortage') + '.']
     ]);
     var steps = [
-      choice('kind', 'At the ' + word + ', what does the market have?', kindC.options, kindC.correct, kindC.why, '2.B'),
+      choice('kind', 'At the ' + word + ', what does the market have? Pick the statement that is right, reason and all.', kindC.options, kindC.correct, kindC.why, '2.B'),
       numStep('gap', 'How many units is the ' + (ceil ? 'shortage' : 'surplus') + '?', gapQ, [
         { value: Math.abs(k.qe - (ceil ? v.qs : v.qd)), why: 'Measure from quantity supplied to quantity demanded at the ' + word + ', not from the equilibrium quantity.' },
         { value: ceil ? v.qd : v.qs, why: 'That is one quantity. The ' + (ceil ? 'shortage' : 'surplus') + ' is the gap between quantity demanded and quantity supplied.' }

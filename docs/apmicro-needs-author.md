@@ -192,3 +192,42 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   changes use the starting values (the cards say which), as the drills label theirs.
 - **Elasticity lab, Tax incidence presets** label gasoline as inelastic demand and one cereal brand as elastic demand;
   the slopes are teaching values (steeper means less elastic at the same point).
+
+## micro-lean2-v2: tools v2, Surplus lab, Externality lab, Factor lab (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmicro-{surplus-lab,externality-lab,factor-lab}-brief.md`).
+
+- **Surplus lab, the fair's people.** Each buyer and each stand stands for 10 bottles; the buyer's sign is the demand
+  price of that block's middle bottle and the bar is that price minus the price paid. The counts are the quantities
+  rounded to tens, so a shortage of 34 bottles shows 3 empty-handed buyers. The areas and numbers on the graph are exact.
+- **Surplus lab, who gets the bottles under a ceiling.** The consumer surplus drawn under a binding ceiling assumes the
+  buyers who value the bottles most get them (the exam's convention). With random rationing it would be smaller.
+- **Surplus lab, the steepness knob** turns demand about the market point ($5, 50 bottles), so incidence changes with the
+  tax while the starting point does not. At its steepest, demand reaches zero before the tenth buyer, who is then not
+  drawn.
+- **Surplus lab, a quota** is drawn as the price at home rising until imports equal the quota, with the rectangle going
+  to the license holders (quota rent). Some courses call it a gain to foreign sellers when they hold the licenses; "?"
+  says "whoever holds the licenses to import".
+- **Surplus lab, the gain from trade** is drawn (hatched over consumer surplus) only in Free trade and with exports; with
+  a tariff or quota the screen shows the revenue or rent and the two lost triangles instead.
+- **Externality lab, protected neighbors.** On Vaccines a person without a shot is ringed as protected when at least
+  two of their four neighbors on the grid have one. It illustrates the external benefit; it is not a model of
+  disease spread, and no number is computed from it.
+- **Externality lab, the smoke** is a puff for every 5 tons and its size grows with the harm a ton; the harm to the town
+  shown is harm a ton × tons. The scene shows what the numbers mean, not a measured damage.
+- **Externality lab, Explore draws two of the four kinds** (a negative production externality, a positive consumption
+  one); the other two are practiced in Test yourself.
+- **Factor lab, the market for bakers** is drawn in tens of bakers with straight lines; the bakery is one of many
+  employers, so its loaf price (the quiet knob) moves its own MRP but not the town's demand for bakers. If every
+  bakery's price rose, market demand for bakers would shift too.
+- **Factor lab, the least-cost screen** uses a table whose outputs add (each worker and each machine adds a fixed
+  amount whatever the other input), a common teaching simplification; with $200 an hour, 4 workers and 3 machines wash
+  the most cars, where MP per dollar is 0.70 for both.
+- **Factor lab, the minimum wage** knob's first arrow-key step from none is $10 (below the monopsony wage of $14 a
+  minimum changes nothing), then 50 cents a step up to $26.
+- **Test yourself, choice wordings.** Several choice steps now use two-by-two option sets (for example "too much or too
+  little" by "the right reason or a wrong one"). A wrong option may state the right direction with a wrong reason, so
+  those stems ask for the statement that is right "reason and all" (or "in every part"); each such option's feedback
+  says which part is wrong. The least-cost step's fourth option never recommends the keyed
+  input, and the incidence step never offers the keyed side twice, so a right side for a wrong reason is not marked
+  wrong.

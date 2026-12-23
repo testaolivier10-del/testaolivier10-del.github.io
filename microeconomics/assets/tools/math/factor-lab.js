@@ -160,7 +160,7 @@
         [cross(WB, ALONG), 'Fewer workers to hire push the wage up, and more push it down: the wage moves the other way.'],
         [cross(WB, SHIFT), 'Two slips: the wage moves the other way, and MRP (MP × P) has not changed, so it does not shift.']
       ], 0);
-      steps.push({ key: 'firm', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What happens at ' + ctx.firm + '?', options: fm.options, why: fm.why, correct: fm.correct });
+      steps.push({ key: 'firm', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What happens at ' + ctx.firm + '? Pick the statement that is right in every part.', options: fm.options, why: fm.why, correct: fm.correct });
       sol = ['Labor supply shifts ' + (up ? 'left' : 'right') + ': the market wage ' + (up ? 'rises' : 'falls') + ' and market employment ' + (up ? 'falls' : 'rises') + '.', 'The firm takes the new wage and hires where MRP equals it: ' + (up ? 'fewer' : 'more') + ' workers, a move along its MRP curve.'];
     }
     return { type: 'derived', ctx: ctx.id, topic: ctx.topic, given: { price: price, up: up, P: P, P1: P1, k: k, mp: mp }, text: text, steps: steps, solution: sol };
