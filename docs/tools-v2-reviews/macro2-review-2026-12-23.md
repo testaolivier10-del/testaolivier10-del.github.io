@@ -213,3 +213,89 @@ practises. Net exports is the thin one (should fix 6).
 - 360, 768 and 1024 widths.
 - A full right-answer run to the finished card. My script's feedback reading was not reliable, and the frame is shared
   and enforced.
+
+## Recheck (2026-12-23)
+
+Head 373a82273. Independent recheck of the four must fixes with my own scripts and arithmetic, not the builder's tests or
+sweep. Explore was driven through the real "What changes?" menu in Chromium at 390 and 1440 (Premium stubbed true for the
+test only). Local only.
+
+### Verdict: PASS (all four must fixes), with one new should fix at 390
+
+**M1, Forex lab trade events: PASS.** For all six trade events at both widths I read the crates on each ship (plain,
+lighter, outline), the ship labels, the board and the cause line or takeaway at three moments: step 1 (0.5 s), mid-move
+(1.65 s) and settled (4 s).
+- Step 1 holds the old rate (1.20) and moves only the acted-on ship the event's way: tour and inc-f give exports
+  10 → 13; taste-h and inc-h give imports 10 → 13; price-h gives exports 7 (3 outlines) and imports 13; price-f gives
+  exports 13 and imports 7.
+- Step 2 is my own 10 × (1 ± 0.3) × (1.20 ÷ p)^±1.6 at the drawn rate, for example:
+  - tour and inc-f at 1.26: exports 12, imports 11.
+  - taste-h and inc-h at 1.14: exports 11, imports 12.
+  - price-h at 1.09: exports 8, imports 11.
+  - price-f at 1.33: exports 11, imports 8.
+- The crates, the labels and the takeaway's "exports 13 → 12, imports 10 → 11" agree at every moment. Mid-move, the
+  pills read "1 · exports 10 → 13 → moving…", which does not contradict the ships.
+- The economics is right. The acted-on side ends up its own way, and the net export signs are right:
+  - Foreign incomes, tourists and price-f raise Valdor's NX (+1, +1, +3).
+  - Home incomes, tastes and price-h lower it (−1, −1, −3).
+  - Relative prices are only partly offset by the nominal rate, which is the model's stated assumption.
+- No console errors.
+
+**M2, two-curve answer for relative prices: PASS.** I graded 100 price-level problems (prices-h and prices-f, out of 678
+shift problems) with ApMacroGrade against all 8 shift combinations, each with E2 at the drawn crossing:
+- Accepted: exactly the key curve, plus the pair with the other side pushing the same way.
+- Refused: the other six combinations.
+- Refused: the pair with E2 left at the old crossing.
+- The mirror step names its actor ("Take Korvanians buying fewer Selunan goods…"), so it has one answer. My own
+  derivation matched its key in 100 of 100.
+- The value step matched too.
+
+**M3, terms-of-trade key rank: PASS.** In 300 problems I recomputed both opportunity costs from the table.
+- Every key is strictly inside the band.
+- Every wrong term is at or below the lower cost, or at or above the higher one. 308 of the 900 wrong terms sit exactly
+  on an edge, and no wrong term benefits both countries.
+- The four options are always distinct.
+- The key's rank among the sorted options is 71 / 75 / 75 / 79.
+- Each why fits its value (below, at exactly, above).
+- `get` is q × terms in 300 of 300.
+- The `beyond` key matches where the terms sit: outside 180, on 65, inside 55.
+
+**M4, sales and repayments: PASS.** I read 1,126 falls (limited/shift, limited/tool and multiplier sales, 1,500 seeds
+each) and 518 more tight limited/tool problems.
+- No mistake line, hint, worked line or solution calls a fall "excess reserves".
+- Every worked line reads "Banks lose $X billion of reserves with deposits unchanged, a shortfall the banking system
+  closes by cutting deposits by up to X × (1 ÷ ratio)", and the key equals X ÷ ratio in every problem.
+- The hint reads "Lost reserves × money multiplier".
+- "Excess reserves" appears only in the new "why a maximum" wording for a sale (banks already holding excess reserves can
+  absorb the loss), which is right.
+
+**Net exports, 80 stems: right.** 4,000 problems gave 80 distinct stems from the ten capital-flow causes. I keyed each
+cause's direction myself: rate-h, rate-f-down, mp-h-tight, mp-f-easy and deficit-h appreciate the home currency; their
+opposites depreciate it. For every problem the following match my table:
+- value,
+- the rate move,
+- the price abroad (A × new rate),
+- exports, imports, and NX with AD.
+
+Each cause's link line is right: who buys which bonds, and which curve.
+
+**15 problems of each other changed kind.** I read reserves ample/tool, ample/shift, limited/shift and multiplier
+(chain whys per wrong link), forex policy/shift and flows, and PPC ppc-point, ppc-oc, output and input. The economics is
+right. Nits, not blocking:
+- "1 sels per kor", "1 kors" (forex inverse step, when a rate is exactly 1).
+- "the opportunity cost of bicycles as the economy makes more of it" (should be "them").
+- "1 unit of computers" (amt() for 1 with a count noun).
+
+### New should fix
+
+**Forex lab at 390: the 13th export crate sits on the exchange board.** At 390, inc-f, tour and price-f step 1 draw 13
+export crates in rows of 4. The 4th row (top y 317) runs into the board, whose bottom is at y 332:
+- The lighter crate covers the start of "1 lum = 0.83 vals".
+- At step 2, the outline for the crate the rate took off is drawn under the dark board and cannot be seen.
+
+1440 is fine: the ship is clear of the board.
+
+Fix in `ship()`: use at most three rows, with
+`per = Math.max(Math.floor((len * 0.78) / 13), Math.ceil(n / 3))`, then
+`cs = Math.min(11, (len * 0.78) / per - 1.6)`.
+13 crates then fit as 3 rows of 5.
