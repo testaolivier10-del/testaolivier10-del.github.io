@@ -27,7 +27,7 @@ const MIME = {
 const TOOLS = [
   { path: '/microeconomics/tools/game-lab.html', tool: 'apmicro/game-lab', frame: 'old' },
   { path: '/environmental-science/tools/water-pollution.html', tool: 'apenv/water-pollution', frame: 'v2', premium: true },
-  { path: '/nremt/formulary.html', tool: 'nremt/formulary', frame: 'old' },
+  { path: '/nremt/formulary.html', tool: 'nremt/formulary', frame: 'v2' },
 ];
 const FIELDS = { 'tool-open': ['tool', 'course', 'frame', 'locked'], 'tool-touch': ['tool', 'course', 'frame', 'mode'],
   'tool-mode': ['tool', 'course', 'frame', 'mode', 'row'], 'tool-use': ['tool', 'course', 'frame', 'touched', 'time', 'mode', 'locked', 'row'] };
