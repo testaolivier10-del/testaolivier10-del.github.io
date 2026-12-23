@@ -108,3 +108,12 @@
 @media(max-width:640px){
   html.lp-tucked .pt-fab{opacity:0;transform:translateY(16px);pointer-events:none;}
 }
+
+/* On a phone the button covered answers in a question (owner 2026-12-23): while one is on screen it is a small tab at
+   the top right, beside the count, and the choices get room under the question. */
+@media (max-width:640px){
+  body:has(#practiceSession:not([hidden])) .pt-fab,body:has([data-view="run"],[data-view="run2"],[data-view="session"]) .pt-fab{
+    top:calc(var(--site-header-h,60px) + 8px);bottom:auto;right:8px;width:40px;height:40px;font-size:18px;opacity:.92;}
+  .lesson-card .step-title{margin-bottom:16px;}
+  .lesson-card .choices + .actions,.lesson-card .actions{margin-top:16px;}
+}

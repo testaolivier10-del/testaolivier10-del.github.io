@@ -326,12 +326,13 @@
     while(stage.firstChild) GO.kept.appendChild(stage.firstChild);
   }
   var hookApi = {
+    order: function(steps){ return pickOrder(steps.map(function(b){ return b.items[0]; }), true).map(function(q){ return { items: [q] }; }); },
     run: function(o){
       var pool = bank.filter(o.pick);
       if(!pool.length) return false;
       var picked = o.order ? o.order(pool.map(function(q){ return { items: [q] }; })).map(function(b){ return b.items[0]; }) : pickOrder(pool, true);
       if(o.count) picked = picked.slice(0, o.count);
-      GO = { label: o.label, defer: !!o.defer, kept: document.createDocumentFragment(), again: function(){ hookApi.run(o); } };
+      GO = { label: o.label, defer: !!o.defer, kept: document.createDocumentFragment(), track: o.track || null, again: o.again || function(){ hookApi.run(o); } };
       start(o.mode === 'missed' ? 'missed' : 'go', 0, picked, true);
       return true;
     },
@@ -366,8 +367,9 @@
       mode: mode, label: mode !== 'retry' && GO && GO.label ? GO.label : modeLabel(mode), queue: qs, i: 0, results: [], firstTry: {},
       tries: {}, retryUntilRight: mode === 'missed' || mode === 'retry', finished: false
     };
+    if(GO && GO.track) GO.track.begin(session);
     view('session');
-    app.setAttribute('data-pp-total', qs.length);
+    app.setAttribute('data-pp-total', session.queue.length);
     app.classList.toggle('pp-defer', !!(GO && GO.defer));
     app.innerHTML = '<div class="cx-session anp-pr-session">' +
       '<div class="cx-sbar"><span class="cx-sbar-t">' + esc(session.label) + '</span>' +
@@ -411,6 +413,7 @@
     if(!(q.id in session.firstTry)){
       session.firstTry[q.id] = res.correct;
       session.results.push({ q: q, correct: res.correct, score: res.score, pick: res.pick });
+      if(GO && GO.track) GO.track.answer(q, res);
     }
     // Missed mode: a miss comes back at the end of this session (three tries
     // at most, so a session always ends).
@@ -434,6 +437,7 @@
   function finish(){
     if(!session || session.finished) return;
     session.finished = true;
+    if(GO && GO.track) GO.track.end();   // a set left before this comes back: assets/open-work.js
     if(GO && GO.defer){ goKeep(app.querySelector('.anp-pr-stage')); app.classList.remove('pp-defer'); }
     var res = session.results, right = res.filter(function(r){ return r.correct; }).length;
     if(res.length && Core) Core.event('anp-session-finish', { mode: session.mode === 'retry' ? 'missed' : session.mode, answered: res.length, correct: right });
@@ -478,6 +482,7 @@
       retry: stillWrong.length ? { act: 'retry', label: 'Retry ' + plural(stillWrong.length, 'miss', 'misses') } : null,
       stepHtml: window.LevlNextStep ? LevlNextStep('anp', { topics: topicOrder, also: [
         { label: 'Another set like this', act: function(){ if(GO && mode !== 'retry'){ GO.again(); return; } if(mode === 'retry' || !poolFor(mode).length) renderSetup(); else start(mode, count); } }] }) : '',
+      keptN: GO && GO.defer ? GO.kept.querySelectorAll('[data-qid]').length : 0,
       kept: GO && GO.defer ? '<h2 class="cx-endp-h">All ' + res.length + ' answers, with explanations</h2><div class="pp-kept"></div>' : ''
     }) + '</div>';
     if(GO && GO.defer){ var kept = app.querySelector('.pp-kept'); if(kept) kept.appendChild(GO.kept); GO.kept = document.createDocumentFragment(); }

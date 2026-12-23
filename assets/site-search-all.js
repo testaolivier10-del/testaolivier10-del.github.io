@@ -43,7 +43,7 @@
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {
-    return { key: c.key, label: c.searchLabel, name: c.name, base: c.dir + '/' };
+    return { key: c.key, label: c.searchLabel, name: c.name, base: c.dir + '/', aliases: c.aliases };
   });
 
   /* Glossary data per course, relative to the course folder. Every course

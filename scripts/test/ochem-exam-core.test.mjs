@@ -141,7 +141,7 @@ test('score: right, blanks, per chapter/topic/difficulty, weak topics worst firs
   assert.deepEqual(plain(s.weak).map((x) => x.key), ['b', 'a'], 'b at 0%, then a at 50%; c at 100% is not weak');
 });
 
-test('timeLeft: wall-clock deadline, no pause, untimed is infinite', () => {
+test('timeLeft: from the deadline, untimed is infinite (exams-page.js moves the deadline while the student is away)', () => {
   const X = boot().OchemExamCore;
   assert.equal(X.timeLeft({ deadline: 1000 }, 400), 600);
   assert.equal(X.timeLeft({ deadline: 1000 }, 5000), 0);

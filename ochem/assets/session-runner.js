@@ -226,7 +226,7 @@
           // the correct one in green alongside it, so the mistake is visible
           // rather than described.
           var arrows = [];
-          if(!correct) arrows.push({ from: response.from, to: response.to, color: 'var(--bad)' });
+          if(!correct && !response.idk) arrows.push({ from: response.from, to: response.to, color: 'var(--bad)' });
           arrows.push({ from: q.answer.from, to: q.answer.to, color: correct ? 'var(--good)' : 'var(--accent)' });
           var scene = cardEl.querySelector('.scene');
           scene.outerHTML = Mo.svg(q.molecule, { clickable: [], arrows: arrows });
@@ -285,6 +285,12 @@
           var btn = cardEl.querySelector('#drawSubmit');
           if(btn) btn.remove();
           if(!editor) return;
+          if(response.idk){
+            var need_ = (q.answer && q.answer.arrows) || [];
+            editor = Ed.mount(cardEl.querySelector('#drawHost'), { molecule: q.molecule, arrows: need_.slice(), maxArrows: need_.length, onChange: function(){} });
+            editor.markResult(need_.map(function(_, i){ return i; }), [], '');
+            return;
+          }
           /* Show the student's own arrows marked right and wrong rather than
              wiping them for a model answer — the point is to see which of the
              arrows THEY drew was the bad one. */
@@ -333,7 +339,9 @@
       }
 
       function rewire(submit){
-        cardEl.querySelector('#orderList').innerHTML = listHtml(false);
+        var ol = cardEl.querySelector('#orderList');
+        if(!ol) return;   // the card has moved on
+        ol.innerHTML = listHtml(false);
         cardEl.querySelectorAll('[data-mv]').forEach(function(b){
           b.addEventListener('click', function(){
             var pos = parseInt(b.getAttribute('data-pos'), 10);
@@ -541,12 +549,25 @@
       cardEl.innerHTML = headHtml(q, S.isCheck, conceptId) + r.html + '<div id="afterAnswer"></div>';
       wireChrome(q.id);
 
+      if(config.onState) config.onState(S);
       var answered = false;
       r.attach(function(response){
         if(answered) return;
         answered = true;
         handleAnswer(q, response, r, conceptId);
       });
+      // "I don't know": a miss with the explanation, instead of a guess (owner 2026-12-23).
+      var acts = cardEl.querySelector('.actions');
+      if(acts){
+        var dk = document.createElement('button');
+        dk.type = 'button'; dk.className = 'cx-idk'; dk.textContent = 'I don\u2019t know';
+        acts.appendChild(dk);
+        dk.addEventListener('click', function(){
+          if(answered) return;
+          answered = true; dk.remove();
+          handleAnswer(q, { idk: true, keys: [], arrows: [], order: [] }, r, conceptId);
+        });
+      }
     }
 
     /* Replay of an answered card — the live one (idx null, so the session's
@@ -593,6 +614,7 @@
 
     function handleAnswer(q, response, renderer, conceptId){
       var d = D.applyResult(q, response);
+      if(response.idk) d.idk = true;
       renderer.lock(response, d.correct);
       if(window.LevlSound) window.LevlSound.answer(d.correct);
 
@@ -632,7 +654,10 @@
       });
       S.liveAnswered = true;
 
-      document.getElementById('afterAnswer').innerHTML = feedbackHtml(q, d, check, false);
+      var after = document.getElementById('afterAnswer');
+      if(!after){ after = document.createElement('div'); after.id = 'afterAnswer'; cardEl.appendChild(after); }
+      after.innerHTML = feedbackHtml(q, d, check, false);
+      if(config.onState) config.onState(S);
       // Answered before the explanations file landed: redraw this card's
       // feedback when it does, if the card is still on screen.
       if(!d.why && !window.OchemPracticeWhyLoaded && window.OchemPracticeWhyLoad){
@@ -670,7 +695,7 @@
           '<p class="msg cx-explain">' + esc(d.why) + '</p></div>';
       } else {
         html += '<div class="diag cx-fb is-wrong"><p class="k cx-fb-head">' +
-          (d.precise ? 'Here is what went wrong.' : 'Not quite.') + '</p>' +
+          (d.idk ? 'Here is the answer.' : d.precise ? 'Here is what went wrong.' : 'Not quite.') + '</p>' +
           (d.whatYouDid ? '<div class="did">' + esc(d.whatYouDid) + '</div>' : '') +
           (d.diagnosis ? '<p class="msg">' + esc(d.diagnosis) + '</p>' : '') +
           (d.why ? '<p class="msg">' + esc(d.why) + '</p>' : '') +
@@ -864,7 +889,35 @@
       return S;
     }
 
-    return { start: start, state: function(){ return S; }, finish: finish };
+    /* An unfinished set put back on the question it was left on (owner 2026-12-23, docs/open-work.md). saved is what
+       snapshot() returned: every answer given, and the question on screen. False when none of it can be shown. */
+    function snapshot(){
+      return { index: S.index, correct: S.correct, asked: S.asked, askedIds: S.askedIds, conceptsTouched: S.conceptsTouched, meta: S.meta,
+        recent: [S.recentTopics, S.recentConcepts, S.recentKinds], check: S.isCheck ? 1 : 0, checkConcept: S.checkConcept,
+        cur: S.current && S.current.id, answered: S.liveAnswered ? 1 : 0, pending: S.pendingCheck ? S.pendingCheck.id : null,
+        history: S.history.map(function(h){ return { id: h.q.id, r: h.response, check: h.isCheck ? 1 : 0, c: h.conceptId, moved: h.d.moved }; }) };
+    }
+    function restore(saved, title){
+      var hist = saved.history.map(function(h){
+        var q = E.byId(h.id); if(!q) return null;
+        var d = D.diagnose(q, h.r); d.moved = h.moved; if(h.r && h.r.idk) d.idk = true;
+        return { q: q, response: h.r, d: d, check: null, isCheck: !!h.check, conceptId: h.c };
+      }), cur = saved.cur && E.byId(saved.cur);
+      if(!cur || hist.indexOf(null) > -1) return false;
+      S = { index: saved.index, correct: saved.correct, asked: saved.asked, askedIds: saved.askedIds, conceptsTouched: saved.conceptsTouched,
+        recentTopics: saved.recent[0], recentConcepts: saved.recent[1], recentKinds: saved.recent[2],
+        pendingCheck: saved.pending ? E.byId(saved.pending) : null, checkConcept: saved.checkConcept, isCheck: !!saved.check,
+        current: cur, history: hist, viewIndex: null, liveAnswered: !!saved.answered, meta: saved.meta || {} };
+      if(els.modeLabel) els.modeLabel.textContent = title || '';
+      if(saved.answered && hist.length){
+        hist[hist.length - 1].check = S.pendingCheck;
+        renderAnswered(hist[hist.length - 1], null); updateProgress();
+      } else if(!take(cur)) showLimit();
+      else renderQuestion(cur, { silent: true });
+      return true;
+    }
+
+    return { start: start, snapshot: snapshot, restore: restore, state: function(){ return S; }, finish: finish };
   }
 
   window.OchemSessionRunner = OchemSessionRunner;

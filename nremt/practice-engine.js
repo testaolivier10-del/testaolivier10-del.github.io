@@ -11,14 +11,12 @@
 // The address this page opened with: the Practice panel tidies it away (clean()) before a path stop starts.
 const START_QS = location.search;
 const RUNNER_PAGE = (document.body && document.body.getAttribute('data-runner')) || 'practice';
-// Which page owns each mode, so an attempt is resumed under the tab it was
-// started from.
-const RUNNER_HOME = { full: 'practice.html?m=exam', cat: 'practice.html?m=cat', spaced: 'practice.html' };
 // The drag-and-drop, options-table and build-list interactions (assets/tei-items.js)
 // and the adaptive exam's model (assets/cat.js, loaded by exams.html only).
 const TEI = window.NremtTei;
 const CAT = window.NremtCat || null;
-function runnerPageFor(m){ return RUNNER_HOME[m] || 'practice.html'; }
+// The page that runs each mode, so an attempt is resumed where it was started.
+function runnerFileFor(m){ return m === 'full' || m === 'cat' ? 'exams.html' : 'practice.html'; }
 /* Untimed practice and review use the layout every course shares (owner 2026-12-12, "nremt should share the same
    practice layout as the other courses"): one centered column with the set's name, the count and End session in a
    bar over the progress line, then the question numbers and the question. Timed and adaptive exams keep the side
@@ -593,9 +591,11 @@ const EXAM_STATE_KEY = 'nremt_inprogress_exam';
 function saveExamState(){
   const state = {
     mode, selectedDomain, activeIndices, current, answers, checked, recorded, startTime,
-    withTimer: $id('timerBar').style.display === 'block',
+    withTimer: $id('timerBar').style.display === 'block', savedAt: Date.now(),
   };
   if(sessionLabel) state.label = sessionLabel;
+  const setClock = window.LevlSetClock && window.LevlSetClock.get();
+  if(setClock) state.setClock = setClock;
   if(sessionPath) state.path = sessionPath;
   if(mode === 'adaptive' && adaptiveState){
     state.adaptiveState = {
@@ -617,6 +617,9 @@ function loadExamState(){
     // question they were never shown.
     const state = QID.readExamState(JSON.parse(raw));
     if(!state) return null;
+    // The clock stops while the student is away (owner 2026-12-23, as in every course): the time since the last
+    // save does not count.
+    if(state.withTimer && state.savedAt) state.startTime += Math.max(0, Date.now() - state.savedAt);
     // A timed exam whose 2-hour window has already elapsed can't meaningfully
     // resume — the clock would just immediately end it again.
     if(state.withTimer && Date.now() - state.startTime >= TIME_LIMIT_MS) return null;
@@ -1246,6 +1249,8 @@ function renderPremium(){
       const P = window.LevlPremium;
       html = (P && P.allowanceLine ? P.allowanceLine('nremt', 'The study notes stay open.') : '') +
         (left > 0 ? '' : G.gate('daily-limit', RUNNER_PAGE));
+      // On the Practice panel its own free line says this; the card shows once Start was tapped with none left.
+      if(document.getElementById('pp')) html = left > 0 || !limitTapped ? '' : G.gate('daily-limit', RUNNER_PAGE);
     }
     notice.innerHTML = html;
   }
@@ -1310,7 +1315,9 @@ function capLengthPickers(){
   });
 }
 // A start that was refused: the gate for it, on screen and in focus.
+let limitTapped = false;
 function blockWith(feature){
+  if(feature === 'daily-limit') limitTapped = true;
   refreshIntroState();
   let card = document.querySelector(`#introScreen [data-premium-feature="${feature}"]`);
   const notice = document.getElementById('premiumNotice');
@@ -1373,7 +1380,7 @@ function examStateSummary(state){
   let extra = '';
   if(state.withTimer){
     const remaining = Math.max(0, TIME_LIMIT_MS - (Date.now() - state.startTime));
-    extra = ` · ${formatDuration(remaining)} left`;
+    extra = ` · ${formatDuration(remaining)} left, paused`;
   }
   return `${label} in progress: question ${state.current+1} of ${totalLen}, ${answeredN} answered${extra}`;
 }
@@ -1388,7 +1395,7 @@ function renderResumeCard(){
 // An attempt resumes on the page it was started from, so a timed exam comes
 // back under Exams and a spaced session under Review, whichever page noticed it.
 function resumeAttempt(state){
-  const home = runnerPageFor(state.mode);
+  const home = runnerFileFor(state.mode);
   if(home !== RUNNER_PAGE + '.html'){
     location.href = home + '?resume=1';
     return;
@@ -1428,8 +1435,32 @@ setInterval(maybeShowStudyReminder, 15*60*1000);
   if(new URLSearchParams(location.search).get('resume') === null) return;
   history.replaceState(null, '', location.pathname);
   const state = loadExamState();
-  if(state && runnerPageFor(state.mode) === RUNNER_PAGE + '.html') beginQuiz(state.withTimer, state);
+  if(state && runnerFileFor(state.mode) === RUNNER_PAGE + '.html') beginQuiz(state.withTimer, state);
 })();
+
+// Refreshing in the middle of a practice set stays on the same question (owner 2026-12-23, docs/open-work.md).
+// A timed exam keeps its card: resuming starts its clock again. A path stop goes back through its own address.
+(function(){
+  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if(!nav || nav.type !== 'reload' || location.search) return;
+  const state = loadExamState();
+  if(!state || state.withTimer || state.mode === 'full' || state.mode === 'cat') return;
+  if(state.path){ resumeAttempt(state); return; }
+  if(runnerFileFor(state.mode) === RUNNER_PAGE + '.html') beginQuiz(false, state);
+})();
+// Leaving saves the moment of leaving, so a paused exam clock is right to the second.
+function saveOnLeave(){ if(quizScreen.style.display !== 'none' && quizScreen.style.display && activeIndices.length) saveExamState(); }
+window.addEventListener('pagehide', saveOnLeave);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') saveOnLeave(); });
+setInterval(saveOnLeave, 5000);
+// Tapping away in the middle of an exam asks first (owner 2026-12-23), as in the other courses.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if(!a || quizScreen.contains(a) || a.target === '_blank' || /^#/.test(a.getAttribute('href')) || e.ctrlKey || e.metaKey) return;
+  if((mode !== 'full' && mode !== 'cat') || !quizScreen.style.display || quizScreen.style.display === 'none') return;
+  saveOnLeave();
+  if(!confirm('Leave this exam? It is saved and the clock stops. Resume it from Exams, Practice or the course home.')){ e.preventDefault(); e.stopPropagation(); }
+}, true);
 
 // Lets the dashboard's per-domain "Practice" links (practice.html?domain=X) jump
 // straight into a 20-question drill on that domain, without the user having to
@@ -1945,6 +1976,11 @@ function beginQuiz(withTimer, resumeState){
     checked = Array.isArray(resumeState.checked) ? resumeState.checked : [];
     recorded = Array.isArray(resumeState.recorded) ? resumeState.recorded : [];
     startTime = resumeState.startTime;
+    // The timer the Practice panel put over this set comes back with it, once the panel is there.
+    if(resumeState.setClock){
+      const back = () => { if(window.LevlSetClock) window.LevlSetClock.start(resumeState.setClock); };
+      if(window.LevlSetClock) back(); else window.addEventListener('load', back, { once: true });
+    }
     if(resumeState.adaptiveState){
       adaptiveState = {
         length: resumeState.adaptiveState.length,
@@ -2743,7 +2779,7 @@ function renderEnd(o){
   const missed = [];
   activeIndices.forEach((qIdx, i) => {
     const q = QUESTIONS[qIdx];
-    if(isAnswered(q, answers[i]) && !isAnswerCorrect(q, answers[i])) missed.push({ q, qIdx, ans: answers[i], m: endMiss(q, answers[i], qIdx) });
+    if(isAnswered(q, answers[i]) && !isAnswerCorrect(q, answers[i])) missed.push({ q, qIdx, ans: answers[i], m: Object.assign(endMiss(q, answers[i], qIdx), { n: i + 1 }) });
   });
   const timed = mode === 'full' || mode === 'cat';
   let agg = {};

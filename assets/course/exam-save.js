@@ -148,10 +148,13 @@
       });
     }
 
-    /* The card above the setup, and Start held back while an exam is open. */
+    /* The card above the setup, and Start held back while an exam is open. exams.html?resume=1 (the course home and
+       Practice cards, assets/open-work.js) goes straight back in. */
+    var asked = new URLSearchParams(location.search).get('resume') === '1';
     function card(){
       var s = saved(), form = app.querySelector('form');
       if(!s || !form) return;
+      if(asked){ asked = false; setTimeout(resume, 0); }
       var n = Object.keys(s.res || {}).length, typing = s.section > 1 || (s.section === 0 && s.fpi !== undefined);
       var clocked = s.limit && s.section !== 0 && s.section < 2.5 && !(s.section === 2 && s.fi === undefined);
       form.insertAdjacentHTML('beforebegin', '<div class="cx-notice cx-resume" role="region" aria-label="Exam in progress"><p><b>' + esc(s.label) + '</b> is still open.<br><span class="' + o.px + '-small">' +
@@ -167,6 +170,15 @@
       var why = app.querySelector('.cx-start .cx-sum small');
       if(why) why.insertAdjacentHTML('beforebegin', '<small class="cx-resume-why">Finish or discard the exam in progress to start another.</small>');
     }
+
+    /* Tapping away in the middle of an exam asks first (owner 2026-12-23). */
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]'), run = o.run();
+      if(!a || app.contains(a) || a.target === '_blank' || /^#/.test(a.getAttribute('href')) || e.ctrlKey || e.metaKey) return;
+      if(!run || run.done || o.off() || !/^(run2?|score)$/.test(app.getAttribute('data-view'))) return;
+      save();
+      if(!window.confirm(kept ? 'Leave this exam? It is saved and the clock stops. Resume it from Exams, Practice or the course home.' : 'Leave this exam? You have not answered anything yet.')){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
 
     return { saved: saved, card: card, lock: lock, kept: function(){ return kept; } };
   };

@@ -530,3 +530,10 @@
 /* docs/design-pass-2026-12.md */
 @media (max-width:700px){.r3 .band:not(.short) .art{max-width:132px}}
 .r3 a.go,.lp-link,.pp-reset,.d5 .d5-tr-all,.site-header__course,.r3-crumb a{display:inline-block;padding-top:4px;padding-bottom:4px;margin-top:-4px;margin-bottom:-4px}
+
+/* A small phone (360 x 640) keeps the course home's Start above the bottom bar: no cover art or tagline (owner 2026-12-23). */
+@media (max-width:640px) and (max-height:700px){
+  .r3-home .band:not(.short) :is(.art,.hand){display:none}
+  .r3-home .band:not(.short) .hwrap{padding-top:18px;padding-bottom:100px}
+  .r3-home .band:not(.short) .issue{margin-bottom:10px}
+}

@@ -317,6 +317,11 @@ first-paint script's three keys (theme with auto, text size, motion) and the pra
 `docs/exam-resume.md` is the status file: the eleven AP® exam pages and A&P save the exam in progress
 (`assets/course/exam-save.js`) and offer it again; Organic Chemistry and NREMT have their own.
 
+## Coming back to unfinished work (2026-12-23)
+
+`docs/open-work.md` is the status file: saved practice sets, exam cards and the one clock rule, sets after the daily
+limit, "I don't know", Organic Chemistry's chapter mixing and the other student test fixes.
+
 ## Grading control for teachers (2026-12-12)
 
 `docs/grading-2026-12.md` is the status file: the six steps toward Canvas level grading control (points, completion,
