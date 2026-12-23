@@ -209,15 +209,19 @@
       h.el.style.setProperty('--cink', o.color);
       return h;
     }
+    function onPlaneR(p){ return !G || !G.X || (p[0] > G.X[0] + 0.3 && p[0] < G.X[1] - 0.3 && p[1] > G.Y[0] + 0.3 && p[1] < G.Y[1] - 0.3); }
     function onPlane(p){ return !G || !G.X || (p[0] >= Math.ceil(G.X[0] + 0.3) && p[0] <= Math.floor(G.X[1] - 0.3) && p[1] >= Math.ceil(G.Y[0] + 0.3) && p[1] <= Math.floor(G.Y[1] - 0.3)); }
-    var uK = pointKnob({ key: 'apprecalc-vectors-matrices-u', label: 'Tip of u: drag it; arrow keys move it one unit', color: 'var(--vm2-u)', x0: -14, x1: 14, y0: -8, y1: 8, st: 1, get: function(){ return S.u; }, set: function(p){ S.u = p; }, ok: function(p){ return (p[0] || p[1]) && onPlane(p); }, did: 'knob', vt: function(){ return 'u = ' + vT(S.u); } });
+    var uK = pointKnob({ key: 'apprecalc-vectors-matrices-u', label: 'Tip of u: drag it; arrow keys move it one unit', color: 'var(--vm2-u)', x0: -14, x1: 14, y0: -8, y1: 8, st: 1, get: function(){ return S.u; }, set: function(p){ S.u = p; }, ok: function(p){ return (p[0] || p[1]) && onPlane(p) && (S.vmode !== 'scale' || onPlaneR([S.k * p[0], S.k * p[1]])); }, did: 'knob', vt: function(){ return 'u = ' + vT(S.u); } });
     var vK = pointKnob({ quiet: false, chip: false, label: 'Tip of v: drag it; arrow keys move it one unit', color: 'var(--vm2-v)', x0: -14, x1: 14, y0: -8, y1: 8, st: 1, get: function(){ return S.v; }, set: function(p){ S.v = p; }, ok: function(p){ return (p[0] || p[1]) && onPlane(p); }, did: 'knob', vt: function(){ return 'v = ' + vT(S.v); } });
     var kK = K.handle(layer, { quiet: true, label: 'The scalar k: drag along the line of u (from −3 to 3)', value: S.k, min: -3, max: 3, step: 0.5,
       at: function(){ return G && G.sx ? [G.sx(S.k * S.u[0]), G.sy(S.k * S.u[1])] : null; }, dir: function(){ return -Math.atan2(S.u[1], S.u[0]) * 180 / PI; },
-      pick: function(x, y){ if(!G) return null; var px = G.ix(x), py = G.iy(y), uu = S.u[0] * S.u[0] + S.u[1] * S.u[1]; return Math.max(-3, Math.min(3, Math.round((px * S.u[0] + py * S.u[1]) / uu * 2) / 2)); },
-      tag: function(){ return 'k = ' + nn(S.k); }, tagSide: function(){ return 'down'; }, bounds: bnd, valuetext: function(){ return 'k = ' + nn(S.k) + '. ' + cause.text(); },
+      pick: function(x, y){ if(!G) return null; var px = G.ix(x), py = G.iy(y), uu = S.u[0] * S.u[0] + S.u[1] * S.u[1], k = Math.max(-3, Math.min(3, Math.round((px * S.u[0] + py * S.u[1]) / uu * 2) / 2)); while(Math.abs(k) > 0 && !onPlaneR([k * S.u[0], k * S.u[1]])) k -= Math.sign(k) * 0.5; return k; },
+      keys: function(v, key){ var k = S.k + (key === 'ArrowRight' || key === 'ArrowUp' ? 0.5 : key === 'ArrowLeft' || key === 'ArrowDown' ? -0.5 : NaN); if(!isFinite(k)) return null; k = Math.max(-3, Math.min(3, k)); return onPlaneR([k * S.u[0], k * S.u[1]]) ? k : null; },
+      tag: function(){ return 'k = ' + nn(S.k); }, tagSide: function(){ return kSide(); }, bounds: bnd, valuetext: function(){ return 'k = ' + nn(S.k) + '. ' + cause.text(); },
       onStart: function(){ hideCue(true); }, onInput: function(v){ S.k = v; S.took = false; placeAll(); draw(); } });
     kK.el.style.setProperty('--cink', 'var(--vm2-w)');
+    // the k tag goes on the side away from the tip of u (screen y grows downward)
+    function kSide(){ return S.u[1] * (1 - S.k) < 0 ? 'up' : 'down'; }
     // Moving point: the boat on its path (t), the start A and the point at t = 1 for the line
     var boatK = K.handle(layer, { key: 'apprecalc-vectors-matrices-boat', label: 'The boat: drag it along its path; arrow keys change t', value: S.t, min: 0, max: 4, step: 0.05,
       at: function(){ if(!G || !G.sx) return null; var P0 = path(); return [G.sx(P0.x(S.t)), G.sy(P0.y(S.t))]; },
@@ -230,8 +234,16 @@
     function snapT(t){ var P0 = path(), st = P0.pi ? PI / 24 : 0.05; return Math.max(P0.dom[0], Math.min(P0.dom[1], Math.round(t / st) * st)); }
     function tLab(t){ var P0 = path(); if(P0.pi){ var k = t / (PI / 12); if(Math.abs(k - Math.round(k)) < 1e-6){ k = Math.round(k); if(!k) return '0'; var g = gcdI(k, 12), a = k / g, b = 12 / g; return (a === 1 ? '' : a) + 'π' + (b === 1 ? '' : '/' + b); } return n3(t); } return n3(t); }
     var aK = pointKnob({ quiet: true, label: 'Start of the line, where t = 0: drag it', color: 'var(--vm2-ink)', x0: -6, x1: 6, y0: -5, y1: 5, st: 0.5, get: function(){ return S.A0; }, set: function(p){ S.A0 = p; }, vt: function(){ return 'start ' + '(' + nn(S.A0[0]) + ', ' + nn(S.A0[1]) + ')'; } });
-    var bK = pointKnob({ quiet: true, label: 'Where the boat is at t = 1 (start plus the velocity): drag it', color: 'var(--vm2-w)', x0: -6, x1: 6, y0: -5, y1: 5, st: 0.5,
-      get: function(){ return [S.A0[0] + S.d[0], S.A0[1] + S.d[1]]; }, set: function(p){ S.d = [p[0] - S.A0[0], p[1] - S.A0[1]]; }, ok: function(p){ return p[0] !== S.A0[0] || p[1] !== S.A0[1]; }, vt: function(){ return 'velocity ' + vT(S.d); } });
+    // the velocity: its arrow is drawn from the boat, and its tip is the knob (so it never sits on the boat)
+    var DL = grid2({ x0: -3, x1: 3, y0: -3, y1: 3, st: 0.5 });
+    var bK = K.handle(layer, { quiet: true, label: 'The velocity: drag the tip of the green arrow at the boat; arrow keys change it by half a unit', value: DL.of(S.d), min: 0, max: DL.max, step: 1,
+      at: function(){ if(!G || !G.sx) return null; var P0 = path(); return [G.sx(P0.x(S.t) + S.d[0]), G.sy(P0.y(S.t) + S.d[1])]; }, dir: function(){ return 0; },
+      pick: function(x, y){ if(!G) return null; var P0 = path(), d = snapP(G.ix(x) - P0.x(S.t), G.iy(y) - P0.y(S.t), 0.5, 3); return velOk(d) ? DL.of(d) : null; },
+      keys: function(v, k, sh){ var d = S.d.slice(), st = sh ? 1 : 0.5; if(k === 'ArrowRight') d[0] += st; else if(k === 'ArrowLeft') d[0] -= st; else if(k === 'ArrowUp') d[1] += st; else if(k === 'ArrowDown') d[1] -= st; else return null; d = [Math.max(-3, Math.min(3, d[0])), Math.max(-3, Math.min(3, d[1]))]; return velOk(d) ? DL.of(d) : null; },
+      bounds: bnd, valuetext: function(){ return 'velocity ' + vT(S.d) + '. ' + cause.text(); },
+      onStart: function(){ hideCue(true); if(player.playing()) player.stop(); }, onInput: function(v){ S.d = DL.at(v); S.took = false; placeAll(); draw(); } });
+    bK.el.style.setProperty('--cink', 'var(--vm2-w)');
+    function velOk(d){ if(!G || !G.k) return d[0] || d[1]; var P0 = path(), tip = [P0.x(S.t) + d[0], P0.y(S.t) + d[1]]; return Math.hypot(d[0], d[1]) * G.k >= 48 && tip[0] > G.X[0] + 0.2 && tip[0] < G.X[1] - 0.2 && tip[1] > G.Y[0] + 0.2 && tip[1] < G.Y[1] - 0.2; }
     // Matrix: the two column tips
     var c1K = pointKnob({ key: 'apprecalc-vectors-matrices-col', label: 'First column of A: where (1, 0) lands. Drag it; arrow keys move it half a unit', color: 'var(--vm2-u)', x0: -4, x1: 4, y0: -4, y1: 4, st: 0.5, ok: function(p){ return !G || !G.X || (Math.abs(p[0]) <= Math.max(3, G.X[1] - 0.2) && Math.abs(p[1]) <= Math.max(3, G.Y[1] - 0.4)); },
       get: function(){ return [S.M[0][0], S.M[1][0]]; }, set: function(p){ S.M[0][0] = p[0]; S.M[1][0] = p[1]; S.mid = 'own'; S.s = 1; S.undo = false; paintSel(); }, did: 'knob', vt: function(){ return 'first column ' + vT([S.M[0][0], S.M[1][0]]); } });
@@ -256,6 +268,7 @@
       if(!G) return;
       var on = KNOBS();
       [uK, vK, kK, boatK, aK, bK, c1K, c2K].forEach(function(k){ k.hide(on.indexOf(k) < 0); });
+      if(S.tab === 'move' && S.pid === 'line' && G.sx){ var P1 = path(), bx = G.sx(P1.x(S.t)) - G.sx(S.A0[0]), by = G.sy(P1.y(S.t)) - G.sy(S.A0[1]); if(Math.hypot(bx, by) < 48){ aK.hide(true); on = on.filter(function(k){ return k !== aK; }); } }
       on.forEach(function(k){ k.place(); });
       if(S.tab === 'move'){ var P0 = path(); boatK.knob.setAttribute('aria-valuemin', String(P0.dom[0])); boatK.knob.setAttribute('aria-valuemax', String(P0.dom[1])); }
       [dayK, pK, qK].forEach(function(k){ k.el.hidden = S.tab !== 'states'; });
@@ -368,8 +381,8 @@
       o.push('<g class="vm2-grid">' + lines.join('') + '</g>');
       if(labels === false) return;
       var ty = Math.max(g.box.y0 + 12, Math.min(g.box.y0 + g.box.h - 4, g.sy(0) + 15)), tx = Math.max(g.box.x0 + 16, Math.min(g.box.x0 + g.box.w - 2, g.sx(0) - 5));
-      for(x = Math.ceil(X[0] + 0.4); x <= X[1] - 0.4; x++) if(x && x % st === 0){ var s = mn(String(x)), bx = [g.sx(x) - textW(s, 11.5, 700) / 2 - 1, ty - 11, g.sx(x) + textW(s, 11.5, 700) / 2 + 1, ty + 2]; BOX.push(bx); lab0.push('<text x="' + r1(g.sx(x)) + '" y="' + r1(ty) + '" text-anchor="middle">' + s + '</text>'); }
-      for(y = Math.ceil(Y[0] + 0.4); y <= Y[1] - 0.4; y++) if(y && y % st === 0){ var s2 = mn(String(y)), by = [tx - textW(s2, 11.5, 700) - 1, g.sy(y) - 7, tx + 1, g.sy(y) + 6]; BOX.push(by); lab0.push('<text x="' + r1(tx) + '" y="' + r1(g.sy(y) + 4) + '" text-anchor="end">' + s2 + '</text>'); }
+      for(x = Math.ceil(X[0] + 0.4); x <= X[1] - 0.4; x++) if(x && x % st === 0){ var s = mn(String(x)), bx = [g.sx(x) - textW(s, 11.5, 700) / 2 - 2, ty - 12, g.sx(x) + textW(s, 11.5, 700) / 2 + 2, ty + 4]; if(hits(bx)) continue; BOX.push(bx); lab0.push('<text x="' + r1(g.sx(x)) + '" y="' + r1(ty) + '" text-anchor="middle">' + s + '</text>'); }
+      for(y = Math.ceil(Y[0] + 0.4); y <= Y[1] - 0.4; y++) if(y && y % st === 0){ var s2 = mn(String(y)), by = [tx - textW(s2, 11.5, 700) - 2, g.sy(y) - 8, tx + 2, g.sy(y) + 8]; if(hits(by)) continue; BOX.push(by); lab0.push('<text x="' + r1(tx) + '" y="' + r1(g.sy(y) + 4) + '" text-anchor="end">' + s2 + '</text>'); }
       o.push('<g class="vm2-tk">' + lab0.join('') + '</g>');
     }
 
@@ -435,11 +448,11 @@
     }
     function causeVec(){
       var u = S.u, v = S.v, m = S.vmode;
-      if(m === 'mag'){ var th = VM.angle(u); cause.set([{ t: 'u ' + vT(u), role: 'u' }, { t: '|u| = √(' + nn(u[0]) + '² + ' + nn(u[1]) + '²) ' + magT(u).replace(/^= /, '= ').replace('= √', '= √'), role: 'u', say: 'magnitude ' + magT(u) }, { t: 'direction θ ' + angT(th), role: 'ang' }]); return; }
+      if(m === 'mag'){ var th = VM.angle(u); cause.set([{ t: 'u ' + vT(u), role: 'u' }, { t: '|u| = √(' + pr(u[0]) + '² + ' + pr(u[1]) + '²) ' + magT(u).replace(/^= /, '= ').replace('= √', '= √'), role: 'u', say: 'magnitude ' + magT(u) }, { t: 'direction θ ' + angT(th), role: 'ang' }]); return; }
       if(m === 'add'){ var w = VM.add(u, v); cause.set([{ t: 'u ' + vT(u) + ' + v ' + vT(v), role: 'u' }, { t: 'add the x\'s and the y\'s', role: 'ink' }, { t: 'u + v = ' + vT(w), role: 'w' }]); return; }
       if(m === 'scale'){ var ku = VM.scale(S.k, u), k = S.k; cause.set([{ t: 'k = ' + nn(k), role: 'w' }, { t: 'each component × ' + nn(k), role: 'ink' }, { t: (k === 1 ? '' : k === -1 ? '−' : nn(k)) + 'u = ' + vT(ku), role: 'w' }, { t: k === 0 ? 'the zero vector' : (Math.abs(k) === 1 ? 'same length' : Math.abs(k) > 1 ? nn(Math.abs(k)) + ' times as long' : nn(Math.abs(k)) + ' as long') + (k < 0 ? ', opposite way' : ', same way'), role: 'w' }]); return; }
       var d = VM.dot(u, v);
-      cause.set([{ t: 'u · v = ' + nn(u[0]) + '(' + nn(v[0]) + ') + ' + nn(u[1]) + '(' + nn(v[1]) + ') = ' + nn(d), role: 'ink' }, { t: d > 0 ? 'positive: θ < π/2' : d < 0 ? 'negative: θ > π/2' : 'zero: perpendicular', role: 'ang' }, { t: 'u · v = shadow × |v|', role: 'sh' }]);
+      cause.set([{ t: 'u · v = ' + pr(u[0]) + '(' + nn(v[0]) + ') + ' + pr(u[1]) + '(' + nn(v[1]) + ') = ' + nn(d), role: 'ink' }, { t: d > 0 ? 'positive: θ < π/2' : d < 0 ? 'negative: θ > π/2' : 'zero: perpendicular', role: 'ang' }, { t: 'u · v = shadow × |v|', role: 'sh' }]);
     }
 
     /* ---------------------------------------------------- TAB 2: moving point */
@@ -513,8 +526,10 @@
       var Ai = VM.inverse(A);
       if(S.undo && Ai){ var t2 = 'A⁻¹ = [' + n3(Ai[0][0]) + ', ' + n3(Ai[0][1]) + '; ' + n3(Ai[1][0]) + ', ' + n3(Ai[1][1]) + ']'; L.push([t2, 'is-inv', [[x0 + cw + cw2 + 24, my, 'start'], [mx, my + h / 2 + 18, 'start']], false, 9]); }
     }
+    function pr(x){ return x < 0 ? '(' + nn(x) + ')' : nn(x); }
     function causeMat(){
-      var A = S.M, D = VM.det(A), parts = [{ t: 'columns ' + vT([A[0][0], A[1][0]]) + ' and ' + vT([A[0][1], A[1][1]]), role: 'u' }, { t: 'det A = ' + nn(A[0][0]) + '(' + nn(A[1][1]) + ') − ' + nn(A[0][1]) + '(' + nn(A[1][0]) + ') = ' + nn(D), role: 'ink' }];
+      var A = S.M, D = VM.det(A), parts = G && G.phone ? [] : [{ t: 'columns ' + vT([A[0][0], A[1][0]]) + ' and ' + vT([A[0][1], A[1][1]]), role: 'u' }];
+      parts.push({ t: 'det A = ' + pr(A[0][0]) + '(' + nn(A[1][1]) + ') − ' + pr(A[0][1]) + '(' + nn(A[1][0]) + ') = ' + nn(D), role: 'ink' });
       parts.push({ t: Math.abs(D) < 1e-12 ? 'squashed onto a line: no inverse' : 'areas × ' + n3(Math.abs(D)) + (D < 0 ? ', flipped' : ''), role: 'area' });
       if(S.undo && S.s < 0.5 && Math.abs(D) > 1e-12) parts.push({ t: 'A⁻¹ puts every point back', role: 'inv' });
       cause.set(parts);
@@ -573,7 +588,7 @@
       // the history: count at A each step, the steady state as a line
       var c = st.chart, N = S.x0[0] + S.x0[1], cx = function(d){ return c[0] + d / 12 * (c[2] - c[0]); }, cy = function(v){ return c[3] - v / N * (c[3] - c[1]); };
       o.push('<rect class="vm2-chart" x="' + r1(c[0]) + '" y="' + r1(c[1]) + '" width="' + r1(c[2] - c[0]) + '" height="' + r1(c[3] - c[1]) + '" rx="6"/>');
-      [0, N / 2, N].forEach(function(v){ o.push('<text class="vm2-tkt" x="' + r1(c[0] - 6) + '" y="' + r1(cy(v) + 4) + '" text-anchor="end">' + Math.round(v) + '</text>'); BOX.push([c[0] - 6 - textW(String(Math.round(v)), 11.5, 700), cy(v) - 8, c[0] - 5, cy(v) + 5]); });
+      [0, N / 2, N].forEach(function(v){ var tb = [c[0] - 8 - textW(String(Math.round(v)), 11.5, 700), cy(v) - 9, c[0] - 4, cy(v) + 6]; if(hits(tb)) return; o.push('<text class="vm2-tkt" x="' + r1(c[0] - 6) + '" y="' + r1(cy(v) + 4) + '" text-anchor="end">' + Math.round(v) + '</text>'); BOX.push(tb); });
       o.push('<line class="vm2-ss" x1="' + r1(c[0]) + '" y1="' + r1(cy(ss[0])) + '" x2="' + r1(c[2]) + '" y2="' + r1(cy(ss[0])) + '"/><line class="vm2-ss" x1="' + r1(c[0]) + '" y1="' + r1(cy(ss[1])) + '" x2="' + r1(c[2]) + '" y2="' + r1(cy(ss[1])) + '"/>');
       var pts = [], ptsB = [];
       for(var d = 0; d <= S.day; d++){ var xd = stateAt(d); pts.push(r1(cx(d)) + ' ' + r1(cy(xd[0]))); ptsB.push(r1(cx(d)) + ' ' + r1(cy(xd[1]))); }
@@ -590,12 +605,26 @@
       cause.set([{ t: cap(Tm.step) + ' ' + S.day, role: 'ink' }, { t: 'A: ' + n3(S.p) + '(' + n3(p[0]) + ') + ' + n3(S.q) + '(' + n3(p[1]) + ') = ' + n3(x[0]), role: 'u' }, { t: 'B: ' + n3(x[1]), role: 'v' }, { t: 'steady state ' + n3(a) + ' and ' + n3(N - a), role: 'ss' }]);
     }
 
+    function kBoxes(){
+      var out = [], g = G; if(!g) return out;
+      var add = function(x, y, tag, side){ out.push([x - 22, y - 22, x + 22, y + 22]); if(!tag) return; var tw = textW(tag, 13, 900) + 22, h = 24; if(side === 'down') out.push([x - tw / 2 - 2, y + 24, x + tw / 2 + 2, y + 26 + h]); else out.push([x - tw / 2 - 2, y - 26 - h, x + tw / 2 + 2, y - 24]); };
+      var P = function(p){ return [g.sx(p[0]), g.sy(p[1])]; };
+      if(S.tab === 'vec'){ var pu = P(S.u); add(pu[0], pu[1]); if(S.vmode === 'add' || S.vmode === 'dot'){ var pv = P(S.v); add(pv[0], pv[1]); } if(S.vmode === 'scale'){ var pk = P(VM.scale(S.k, S.u)); add(pk[0], pk[1], 'k = ' + nn(S.k), kSide()); } }
+      else if(S.tab === 'move'){ var P0 = path(), pb = P([P0.x(S.t), P0.y(S.t)]); add(pb[0], pb[1], 't = ' + tLab(S.t), 'up'); if(P0.line){ var pa = P(S.A0); if(Math.hypot(pa[0] - pb[0], pa[1] - pb[1]) >= 48) add(pa[0], pa[1]); var p1 = P([P0.x(S.t) + S.d[0], P0.y(S.t) + S.d[1]]); add(p1[0], p1[1]); } }
+      else if(S.tab === 'mat'){ var c1 = P([S.M[0][0], S.M[1][0]]), c2 = P([S.M[0][1], S.M[1][1]]); add(c1[0], c1[1]); add(c2[0], c2[1]); }
+      else if(S.tab === 'states' && g.st){ var t = g.st.dayTrack, dx = t[0] + (t[2] - t[0]) * S.day / 12; add(dx, t[1], cap(TRANS[S.tid].step) + ' ' + S.day, 'up');
+        var pt = g.st.pTrack, qt = g.st.qTrack, pv0 = (Math.round((1 - S.p) * 100) / 100 - 0.05) / 0.9, qv0 = (S.q - 0.05) / 0.9;
+        add(pt[0] + (pt[2] - pt[0]) * pv0, pt[1], 'A to B ' + n3(1 - S.p), 'up'); add(qt[0] + (qt[2] - qt[0]) * qv0, qt[1], 'B to A ' + n3(S.q), 'down'); }
+      return out;
+    }
     /* ---------------------------------------------------- draw */
     function draw(){
       if(!G) return;
       var o = [], L = [], lo = [];
       BOX = [];
-      KNOBS().forEach(function(k){ var r = k.knob.getBoundingClientRect(), SR = sceneEl.getBoundingClientRect(), kq = (SR.width / G.W) || 1; if(!r.width) return; BOX.push([(r.left - SR.left) / kq, (r.top - SR.top) / kq, (r.right - SR.left) / kq, (r.bottom - SR.top) / kq]); });
+      var SRb = sceneEl.getBoundingClientRect(), kqb = (SRb.width / G.W) || 1, boxOf = function(r, pad){ return [(r.left - SRb.left) / kqb - pad, (r.top - SRb.top) / kqb - pad, (r.right - SRb.left) / kqb + pad, (r.bottom - SRb.top) / kqb + pad]; };
+      // the knobs and their tags, from where the values put them (a rect read now can lag a frame behind)
+      kBoxes().forEach(function(b){ BOX.push(b); });
       [undoB, PLAY.move.el, PLAY.mat.el, PLAY.states.el].forEach(function(b){ if(b.hidden || !b.offsetWidth || !layer.el.contains(b)) return; var br = b.getBoundingClientRect(), SR3 = sceneEl.getBoundingClientRect(), k3 = (SR3.width / G.W) || 1; BOX.push([(br.left - SR3.left) / k3 - 3, (br.top - SR3.top) / k3 - 3, (br.right - SR3.left) / k3 + 3, (br.bottom - SR3.top) / k3 + 3]); });
       if(cue.active()){ var cq = layer.el.querySelector('.tk2-cue'); if(cq){ var R0 = cq.getBoundingClientRect(), SR2 = sceneEl.getBoundingClientRect(), k2 = (SR2.width / G.W) || 1; BOX.push([(R0.left - SR2.left) / k2 - 3, (R0.top - SR2.top) / k2 - 3, (R0.right - SR2.left) / k2 + 3, (R0.bottom - SR2.top) / k2 + 3]); } }
       if(S.tab === 'states'){ drawStates(o, L); }
@@ -709,6 +738,8 @@
           if(o.t != null) S.t = o.t;
           if(o.day != null){ S.day = o.day; dayK.value(o.day); }
           S.took = false; chrome(); layout();
+          // as the k knob does: k·u stays on the plane
+          if(S.tab === 'vec' && S.vmode === 'scale'){ while(Math.abs(S.k) > 0 && !onPlaneR([S.k * S.u[0], S.k * S.u[1]])) S.k -= Math.sign(S.k) * 0.5; kK.value(S.k); placeAll(); draw(); }
           if(S.tab === 'states' && S.day >= 12){ S.took = true; cause.take(TAKE.states); }
         } }
     };
@@ -834,7 +865,7 @@
       } else if(f.kind === 'markov'){
         var T0 = f.T, x0 = f.x0, x1 = VM.apply(T0, x0), x2 = VM.apply(T0, x1), Nn = f.N, ssA = Nn * T0[0][1] / (T0[1][0] + T0[0][1]), cols = [[x0, 'now', true], [x1, '1 step', done.a1 || done.b1], [x2, '2 steps', done.a2], [[ssA, Nn - ssA], 'long run', done.ss]];
         var bw = Math.min(46, (w - 60) / 10), gx0 = 40, base = h - 34, top0 = 20, sc = (base - top0) / Nn;
-        out.push('<line class="vm-ax" x1="' + gx0 + '" y1="' + base + '" x2="' + (w - 10) + '" y2="' + base + '" stroke="currentColor"/>');
+        out.push('<line class="vm-ax" x1="' + gx0 + '" y1="' + base + '" x2="' + (w - 10) + '" y2="' + base + '"/>');
         cols.forEach(function(c, i){ var cx0 = gx0 + 10 + i * (w - gx0 - 20) / 4; if(!c[2]) return; out.push('<rect class="vm-bar c-u" x="' + r1(cx0) + '" y="' + r1(base - c[0][0] * sc) + '" width="' + r1(bw) + '" height="' + r1(c[0][0] * sc) + '"/><rect class="vm-bar c-v" x="' + r1(cx0 + bw + 4) + '" y="' + r1(base - c[0][1] * sc) + '" width="' + r1(bw) + '" height="' + r1(c[0][1] * sc) + '"/><text class="vm-plab" x="' + r1(cx0 + bw) + '" y="' + (base + 18) + '" text-anchor="middle">' + c[1] + '</text><text class="vm-plab" x="' + r1(cx0 + bw / 2) + '" y="' + r1(base - c[0][0] * sc - 6) + '" text-anchor="middle">' + VM.n(c[0][0]) + '</text>'); });
         label = 'Bars for ' + f.names[0] + ' and ' + f.names[1] + ', filled in as you answer';
       } else {

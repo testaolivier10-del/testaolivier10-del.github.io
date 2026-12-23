@@ -504,9 +504,12 @@
       if(axisIn) o.push('<line class="pr2-axis" x1="' + r1(g.L) + '" y1="' + r1(y0) + '" x2="' + r1(g.R) + '" y2="' + r1(y0) + '"/>');
       if(X0 <= 0 && X1 >= 0) o.push('<line class="pr2-axis" x1="' + r1(g.sx(0)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.sx(0)) + '" y2="' + r1(g.B) + '"/>');
       var tkY = axisIn ? clamp(y0 + 15, g.T + 12, g.B - 3) : g.B - 4;
-      xs.forEach(function(v){ if(!v || Math.abs(v - X0) < 1e-9 || Math.abs(v - X1) < 1e-9) return; var s = mn(PR.n(v)), x = g.sx(v), bb = [x - textW(s, 11.5, 700) / 2 - 1, tkY - 11, x + textW(s, 11.5, 700) / 2 + 1, tkY + 2]; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(x) + '" y="' + r1(tkY) + '" text-anchor="middle">' + s + '</text>'); });
+      xs.forEach(function(v){ if(!v || Math.abs(v - X0) < 1e-9 || Math.abs(v - X1) < 1e-9) return; var s = mn(PR.n(v)), x = g.sx(v), bb = [x - textW(s, 11.5, 700) / 2 - 2, tkY - 12, x + textW(s, 11.5, 700) / 2 + 2, tkY + 4]; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(x) + '" y="' + r1(tkY) + '" text-anchor="middle">' + s + '</text>'); });
       var tkX = X0 <= 0 && X1 >= 0 ? clamp(g.sx(0) - 5, g.L + 22, g.R) : g.L - 4;
-      yt.forEach(function(v){ if(!v) return; var s = mn(PR.n(v)), y = g.sy(v) + 4; if(y < g.T + 6 || y > g.B - 2) return; var bb = [tkX - textW(s, 11.5, 700) - 1, y - 11, tkX + 1, y + 2]; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(tkX) + '" y="' + r1(y) + '" text-anchor="end">' + s + '</text>'); });
+      // the zoom knob's tag (Far ends) keeps the numbers under it hidden
+      var zt = S.tab === 'ends' ? (function(){ var zx = g.L + 24 + (g.R - g.L - 48) * S.zoom / 2, tw = textW('x to ±' + Math.round(Wz()), 13, 900) + 22; return [zx - tw / 2 - 6, g.railY - 56, zx + tw / 2 + 6, g.railY - 20]; })() : null;
+      var underTag = function(bb){ return zt && !(bb[2] <= zt[0] || zt[2] <= bb[0] || bb[3] <= zt[1] || zt[3] <= bb[1]); };
+      yt.forEach(function(v){ if(!v) return; var s = mn(PR.n(v)), y = g.sy(v) + 4; if(y < g.T + 6 || y > g.B - 2) return; var bb = [tkX - textW(s, 11.5, 700) - 2, y - 12, tkX + 2, y + 4]; if(underTag(bb)) return; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(tkX) + '" y="' + r1(y) + '" text-anchor="end">' + s + '</text>'); });
       o.push('<g clip-path="url(#' + id + '-clip)">');
       // asymptote lines: horizontal or slant (thin, solid), vertical poles in their factor's color
       if(R.rational && S.tab !== 'zeros'){
