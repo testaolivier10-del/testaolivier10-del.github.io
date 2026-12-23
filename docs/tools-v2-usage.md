@@ -186,3 +186,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | psych2 review | 352,003 | 10,177,166 |
 | 2026-12-23 | psych2 fix round | 435,468 | 10,612,634 |
 | 2026-12-23 | calcbc2 builder (series, Taylor, Euler) | 785,974 | 11,398,608 |
+| 2026-12-23 | hug2 builder (model studio, map reader) | 692,938 | 12,091,546 |
