@@ -71,6 +71,7 @@ export function check(data, map) {
   }
   for (const id of data.paths || []) if (!model.PATHS[id]) errs.push(`paths: unknown path "${id}"`);
   for (const id of data.matrices || []) if (!model.MATRICES[id]) errs.push(`matrices: unknown matrix "${id}"`);
+  for (const id of data.transitions || []) if (!['bikes', 'bikes2', 'plans'].includes(id)) errs.push(`transitions: unknown situation "${id}" (the page script holds bikes, bikes2, plans)`);
   if (!/Beyond the exam/.test(data.intro || '')) errs.push('intro: Unit 4 says it is beyond the exam (docs/apprecalc-spec.md decision 7)');
   for (const k of ['intro', 'howItWorks']) for (const re of CALC) if (re.test(strip(data[k] || ''))) errs.push(`${k}: calculus wording (${re})`);
   errs.push(...presetProblems(model));
