@@ -13,6 +13,7 @@
      Dissonance  the rating is Festinger and Carlsmith's for the payment.
    After the states: a real drag of the seats, a real tap on Ally, a real drag of the learner. */
 import { run } from './appsych-lean-sweep-lib.mjs';
+import { layoutSrc } from './appsych-lean3-layout.mjs';
 const agreeSrc = `window.__agree = function(){
   const A = window.__si2, s = A.S(), D = A.D, out = [];
   const T = sel => [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length).map(e => e.textContent.trim());
@@ -55,11 +56,12 @@ const agreeSrc = `window.__agree = function(){
   } else if (s.tab === 'persuade') {
     const name = s.ps.care >= 2 ? 'Central route' : 'Peripheral route'; if (!pills.includes(name)) out.push('route ' + pills.join('|'));
   }
-  return { out, n: 3 };
+  ${layoutSrc('.si2', '.si2-scene')}.forEach(m => out.push(m));
+  return { out, n: 6 };
 };`;
 const S = (o, label, extra) => Object.assign({ label, go: `window.__si2.set(${JSON.stringify(Object.assign({ now: true }, o))});` }, extra || {});
 const states = [
-  S({ tab: 'conform', cf: { i: 3, ally: false } }, 'cf-3'), S({ cf: { i: 0 } }, 'cf-0'), S({ cf: { i: 1 } }, 'cf-1'), S({ cf: { i: 2 } }, 'cf-2'), S({ cf: { i: 6 } }, 'cf-16'), S({ cf: { i: 5, ally: true } }, 'cf-ally'), S({ cf: { i: 1, ally: true } }, 'cf-ally-notrun'),
+  S({ tab: 'conform', cf: { i: 3, ally: false } }, 'cf-3'), S({ cf: { i: 0 } }, 'cf-0'), S({ cf: { i: 1 } }, 'cf-1'), S({ cf: { i: 2 } }, 'cf-2'), S({ cf: { i: 6 } }, 'cf-16'), S({ cf: { i: 5, ally: true } }, 'cf-ally'), S({ cf: { i: 1, ally: true } }, 'cf-ally-notrun'), S({ cf: { i: 4, ally: true } }, 'cf-ally-4'),
   S({ tab: 'why', why: { c: 3, priv: false } }, 'why-norm'), S({ why: { priv: true } }, 'why-private'), S({ why: { c: 0, priv: true } }, 'why-info-priv'), S({ why: { priv: false } }, 'why-info'),
   S({ tab: 'obey', ob: { p: 0, a: 0 } }, 'ob-wall'), S({ ob: { p: 1 } }, 'ob-voice'), S({ ob: { p: 2 } }, 'ob-room'), S({ ob: { p: 3 } }, 'ob-touch'), S({ ob: { p: 1, a: 2 } }, 'ob-phone'), S({ ob: { a: 1 } }, 'ob-office'), S({ ob: { a: 3 } }, 'ob-peers'), S({ ob: { p: 3, a: 3 } }, 'ob-notrun'),
   S({ tab: 'bystand', by: { k: 0 } }, 'by-0'), S({ by: { k: 1 } }, 'by-1'), S({ by: { k: 2 } }, 'by-4'),

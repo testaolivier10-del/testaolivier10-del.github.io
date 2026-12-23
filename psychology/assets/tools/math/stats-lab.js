@@ -291,7 +291,7 @@
     var steps = [
       choice('r', 'Which correlation coefficient best fits the scatterplot?', [['r = ' + g(target), rWhy(target)]].concat(others.map(function(v){ return ['r = ' + g(v), rSlip(v, target)]; }))),
       choice('words', 'Which description fits?', wordOpts(target)),
-      causeStep(r, c, sTr)
+      causeStep(r, c, sTr, target)
     ];
     var sol = [
       (target === 0 ? 'The points show no rising or falling pattern' : 'The points ' + (target > 0 ? 'rise' : 'fall') + ' to the right and lie ' + (Math.abs(target) >= 0.7 ? 'close to' : Math.abs(target) >= 0.4 ? 'loosely around' : 'far from') + ' a line') + ': r ≈ ' + g(target) + ' (computed from these exact points: r = ' + g(M.round(rr, 2)) + ').',
@@ -379,10 +379,15 @@
 
   /* --------------------------------------------- drills added for tools v2 */
   /* Correlation is not causation, asked three ways so the key is never one fixed sentence. */
-  function causeStep(r, c, sTr){
-    var v = r.pick(['claim', 'third', 'expt']);
-    if(v === 'third' && c.thirds && c.notThird){
-      var th = r.pick(c.thirds), all = M.shuffle(r, c.notThird), no = all.slice(0, 3);
+  /* The third-variable variant runs only when r is clearly nonzero (|r| of .3 or more), and only with a third
+     variable whose direction fits the sign: each entry of c.thirds is [text, why, dir], dir +1 when it raises both
+     variables, -1 when it raises one and lowers the other, 0 when its wording fits either sign (review M5). The
+     wrong options (c.notThird) are real variables of the people that touch one side only (review S12). */
+  function thirdsFor(c, target){ var sg = target > 0 ? 1 : -1; return Math.abs(target) < 0.3 ? [] : (c.thirds || []).filter(function(t){ return !t[2] || t[2] === sg; }); }
+  function causeStep(r, c, sTr, target){
+    var v = r.pick(['claim', 'third', 'expt']), fits = thirdsFor(c, target);
+    if(v === 'third' && fits.length && c.notThird){
+      var th = r.pick(fits), all = M.shuffle(r, c.notThird), no = all.slice(0, 3);
       if(r() < 0.8 && !no.some(function(x){ return x[0].length >= th[0].length; })){ var lg = all.filter(function(x){ return x[0].length >= th[0].length; })[0]; if(lg) no[2] = lg; }
       return choice('cause', 'Which could be a third variable that explains this correlation?', [[th[0], th[1]]].concat(no));
     }
@@ -433,7 +438,7 @@
     return { ctx: c.id, topic: c.topic, type: 'spread', text: text, steps: steps, solution: sol, given: { a: A, b: B, wideA: wideA, q: v, target: target },
       figure: { kind: 'dots2', a: A, b: B, names: [cap(gA), cap(gB)], unit: c.unit } };
   }
-  var SHAPE = { pos: 'Positively skewed, with a tail to the right', neg: 'Negatively skewed, with a tail to the left', sym: 'Roughly symmetric, with no long tail', bi: 'Bimodal, with two separate peaks' };
+  var SHAPE = { pos: 'Positively skewed, with a long tail to the right', neg: 'Negatively skewed, with a long tail to the left', sym: 'Roughly symmetric, with neither tail stretched out', bi: 'Bimodal, with two separate peaks and a dip between' };
   function genSkew(r, c){
     var shape = r.pick(c.shapes || ['pos', 'neg', 'sym']), n = r.pick([24, 30, 36]), d, st;
     for(var g = 0; g < 200; g++){
@@ -450,14 +455,14 @@
     var steps = [
       choice('shape', 'How is this distribution shaped?', [[SHAPE[shape], shape === 'sym' ? 'The two sides mirror each other; there is no long tail.' : 'A skew is named for its tail: the long, thin side points ' + (shape === 'pos' ? 'right' : 'left') + '.']].concat(['pos', 'neg', 'sym', 'bi'].filter(function(k){ return k !== shape; }).map(function(k){ return [SHAPE[k], k === 'bi' ? 'There is one peak, not two.' : k === 'sym' ? 'One side stretches into a long tail, so it is not symmetric.' : 'Look at which side has the long, thin tail: here it is the ' + (shape === 'pos' ? 'right' : shape === 'neg' ? 'left' : 'neither') + (shape === 'sym' ? ' side; the two sides match.' : ' side.')]; }))),
       choice('compare', 'Without computing, how do the mean and the median of these data compare?', [
-        ['The mean is ' + rel + ' the median', shape === 'sym' ? 'With no tail, the mean and the median sit together in the middle.' : 'The tail pulls the mean toward it; the median stays with the bulk of the scores.']].concat(['above', 'below', 'about the same as'].filter(function(x){ return x !== rel; }).map(function(x){ return ['The mean is ' + x + ' the median', shape === 'sym' ? 'With no long tail, nothing pulls the mean away from the median.' : 'The tail is on the ' + (shape === 'pos' ? 'right, so it pulls the mean up' : 'left, so it pulls the mean down') + '.']; })).concat([['The mean always equals the mode in any data set', 'The mean and the mode match only in a symmetric distribution with one peak.']]))
+        ['The mean is ' + rel + ' the median', shape === 'sym' ? 'With no tail, the mean and the median sit together in the middle.' : 'The tail pulls the mean toward it; the median stays with the bulk of the scores.']].concat(['above', 'below', 'about the same as'].filter(function(x){ return x !== rel; }).map(function(x){ return ['The mean is ' + x + ' the median', shape === 'sym' ? 'With no long tail, nothing pulls the mean away from the median.' : 'The tail is on the ' + (shape === 'pos' ? 'right, so it pulls the mean up' : 'left, so it pulls the mean down') + '.']; })).concat([['The median is pulled toward the tail, not the mean', 'The tail pulls the mean, not the median; the median stays with the bulk of the scores.']]))
     ];
     var rv = r.pick(['report', 'pulled']);
     if(shape !== 'sym') steps.push(choice('report', { report: 'Which measure of center should the researcher report for these data?', pulled: 'Which measure of center is pulled farthest toward the tail?', peak: 'Which measure of center sits at the tallest bar of the histogram?' }[rv], [
-      { report: ['The median, because the tail pulls the mean toward it', 'In a skewed distribution the median describes the typical score better.'], pulled: ['The mean, because it uses every score, even the extreme ones', 'Every extreme score in the tail pulls the mean toward it.'], peak: ['The mode, because it is the most common score', 'The tallest bar holds the most common score: the mode.'] }[rv]
-    ].concat({ report: [['The mean, because it always uses every score', 'Using every score is why the tail pulls the mean away from the typical score.'], ['The mode, because it is always the best measure', 'The mode marks the peak; for a skewed set the median is the usual report.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']],
-      pulled: [['The median, because it is the middle score in order', 'The median is the middle score; extreme scores barely move it.'], ['The mode, because it is the most common score', 'The mode stays at the peak, away from the tail.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']],
-      peak: [['The mean, because it balances all the scores', 'The tail pulls the mean away from the peak.'], ['The median, because it is the middle score in order', 'The median sits between the peak and the mean in a skewed set.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']] }[rv])));
+      { report: ['The median, because the tail pulls the mean toward it', 'In a skewed distribution the median describes the typical score better.'], pulled: ['The mean, because it takes in the extreme scores too', 'Each extreme score in the tail pulls the mean toward it.'], peak: ['The mode, because it is the most common score', 'The tallest bar holds the most common score: the mode.'] }[rv]
+    ].concat({ report: [['The mean, because it takes in the extreme scores too', 'Taking in the extreme scores is why the tail pulls the mean away from the typical score.'], ['The mode, because it is the usual measure to report', 'The mode marks the peak; for a skewed set the median is the usual report.'], ['The range, because it shows how far the scores stretch', 'The range is a measure of spread, not of center.']],
+      pulled: [['The median, because it is the middle score in order', 'The median is the middle score; extreme scores barely move it.'], ['The mode, because it is the most common score', 'The mode stays at the peak, away from the tail.'], ['The range, because it shows how far the scores stretch', 'The range is a measure of spread, not of center.']],
+      peak: [['The mean, because it balances all the scores', 'The tail pulls the mean away from the peak.'], ['The median, because it is the middle score in order', 'The median sits between the peak and the mean in a skewed set.'], ['The range, because it shows how far the scores stretch', 'The range is a measure of spread, not of center.']] }[rv])));
     var sol = [SHAPE[shape] + '.', 'The mean is ' + f(st.mean) + ' and the median is ' + f(st.median) + ': the mean is ' + rel + ' the median.', shape === 'sym' ? 'With roughly symmetric data the mean and median agree.' : 'In a skewed distribution, report the median.'];
     return { ctx: c.id, topic: c.topic, type: 'skew', text: text, steps: steps, solution: sol, given: { data: d, shape: shape, rv: rv }, figure: { kind: 'dots', data: d, unit: c.unit } };
   }
@@ -500,7 +505,7 @@
       ])
     ];
     var sizeKey = sig ? (big ? 1 : 0) : (big ? 3 : 2), so = steps[2];
-    so.correct = sizeKey; so.why = so.why.map(function(w, k){ return k === sizeKey ? w : 'Check both parts: ' + pTxt(st.p) + ' is ' + (sig ? 'below' : 'above') + ' .05, and d = ' + M.fixed(dd, 2).replace(/0$/, '') + ' is ' + (big ? 'large (0.8 or more)' : 'small (about 0.2)') + '.'; });
+    so.correct = sizeKey; so.why = so.why.map(function(w, k){ return k === sizeKey ? w : 'Check both parts: ' + pTxt(st.p) + ' is ' + (sig ? 'below' : 'above') + ' .05, and d = ' + M.fixed(dd, 2).replace(/0$/, '') + ' is ' + (big ? 'large (0.8 or more)' : 'small (under 0.5)') + '.'; });
     var sol = [pTxt(st.p) + (sig ? ' is below .05: statistically significant.' : ' is above .05: not statistically significant.'), pm[0], 'Effect size d = ' + M.fixed(dd, 2).replace(/0$/, '') + ' is ' + (big ? 'large' : 'small') + ': significance and size are different questions.'];
     return { ctx: c.id, topic: c.topic, type: 'signif', text: text, steps: steps, solution: sol, given: { n: n, d: dd, diff: diff, p: st.p, sig: sig, big: big, mA: mA, mB: mB } };
   }
@@ -508,7 +513,7 @@
   M.register('statsLab', {
     SCALES: SCALES, SETS: SETS, PAIRS: PAIRS, R_CHOICES: R_CHOICES,
     pdf: pdf, normalAt: normalAt, center: center, corrPoints: corrPoints, corrRaw: corrRaw, ruleSum: ruleSum, bandList: bandList, ord: ord,
-    skewValues: skewValues, tokens: tokens, zOf: zOf, sigGroups: sigGroups, sigStats: sigStats, modeInfo: modeInfo, dWord: dWord, SIG_P: SIG_P, SHAPE: SHAPE, P_MEAN: P_MEAN, SDQ: SDQ,
+    thirdsFor: thirdsFor, skewValues: skewValues, tokens: tokens, zOf: zOf, sigGroups: sigGroups, sigStats: sigStats, modeInfo: modeInfo, dWord: dWord, SIG_P: SIG_P, SHAPE: SHAPE, P_MEAN: P_MEAN, SDQ: SDQ,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);

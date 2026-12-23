@@ -27,11 +27,11 @@ const PUB = {
 };
 const NAME = { normative: 'Normative influence', informational: 'Informational influence', obedience: 'Obedience to authority', conformity: 'Conformity', diffusion: 'Diffusion of responsibility', facilitation: 'Social facilitation', loafing: 'Social loafing', deindividuation: 'Deindividuation', polarization: 'Group polarization', groupthink: 'Groupthink', fae: 'Fundamental attribution error', actorObserver: 'Actor-observer bias', selfServing: 'Self-serving bias', foot: 'Foot-in-the-door technique', door: 'Door-in-the-face technique', reciprocity: 'Reciprocity norm', halo: 'Halo effect', dissonance: 'Cognitive dissonance', confirmation: 'Confirmation bias', perseverance: 'Belief perseverance', central: 'Central route', peripheral: 'Peripheral route' };
 // class -> the concept it keys, and the family members that must never be offered beside it as a second answer
-const KEY = { normative: 'normative', informational: 'informational', obedience: 'obedience', peer: 'conformity', foot: 'foot', door: 'door', reciprocity: 'reciprocity', halo: 'halo', diffusion: 'diffusion', calm: 'informational', facilEasy: 'facilitation', facilHard: 'facilitation', loafing: 'loafing', polarization: 'polarization', groupthink: 'groupthink', deindividuation: 'deindividuation', fae: 'fae', actorObserver: 'actorObserver', selfServing: 'selfServing', dissonance: 'dissonance', confirmation: 'confirmation', perseverance: 'perseverance', central: 'central', peripheral: 'peripheral' };
+const KEY = { normative: 'normative', informational: 'informational', obedience: 'obedience', peer: 'conformity', foot: 'foot', door: 'door', reciprocity: 'reciprocity', halo: 'halo', diffusion: 'diffusion', calm: 'informational', facilEasy: 'facilitation', facilHard: 'facilitation', loafing: 'loafing', polarization: 'polarization', groupthink: 'groupthink', deindividuation: 'deindividuation', fae: 'fae', actorObserver: 'actorObserver', selfServing: 'selfServing', situational: 'fae', dissonance: 'dissonance', confirmation: 'confirmation', perseverance: 'perseverance', central: 'central', peripheral: 'peripheral' };
 const TWIN = { normative: 'informational', informational: 'normative', obedience: 'conformity', peer: 'obedience', diffusion: 'informational', calm: 'diffusion', facilEasy: 'loafing', facilHard: 'loafing', loafing: 'facilitation', polarization: 'groupthink', groupthink: 'polarization', confirmation: 'perseverance', perseverance: 'confirmation', central: 'peripheral', peripheral: 'central' };
 // never offered beside these classes (a second defensible answer)
 const NEVER = { normative: ['conformity'], informational: ['conformity'], peer: ['normative', 'informational'], peripheral: ['halo'], central: ['halo'], obedience: ['normative', 'informational'] };
-const BY_TYPE = { conformity: ['normative', 'informational'], obedience: ['obedience', 'peer', 'foot'], bystander: ['diffusion', 'calm'], groups: ['facilEasy', 'facilHard', 'loafing', 'polarization', 'groupthink', 'deindividuation'], attribution: ['fae', 'actorObserver', 'selfServing'], compliance: ['foot', 'door', 'reciprocity', 'halo'], dissonance: ['dissonance', 'confirmation', 'perseverance'], persuasion: ['central', 'peripheral'] };
+const BY_TYPE = { conformity: ['normative', 'informational'], obedience: ['obedience', 'peer', 'foot'], bystander: ['diffusion', 'calm'], groups: ['facilEasy', 'facilHard', 'loafing', 'polarization', 'groupthink', 'deindividuation'], attribution: ['fae', 'actorObserver', 'selfServing', 'situational'], compliance: ['foot', 'door', 'reciprocity', 'halo'], dissonance: ['dissonance', 'confirmation', 'perseverance'], persuasion: ['central', 'peripheral'] };
 /* Cues read from the scene text (this file's own reading, not the model's): a class must show its cue and not its
    twin's. */
 const CUE = {
@@ -71,9 +71,12 @@ export function recheck(p, c, w, errs) {
   const cs = stepOf(p, 'concept');
   if (cs) {
     const key = KEY[g.cls];
-    need(right(cs) === NAME[key], `concept key "${right(cs)}" should be "${NAME[key]}" for a ${g.cls} scene`);
-    if (TWIN[g.cls]) need(cs.options.includes(NAME[TWIN[g.cls]]), `the twin ${TWIN[g.cls]} is not offered`);
-    for (const k of NEVER[g.cls] || []) need(!cs.options.includes(NAME[k]), `${NAME[k]} is offered beside a ${g.cls} scene`);
+    // persuasion pairs each route with what drives it ("Central route: the strength of the arguments persuades")
+    const is = (o, k) => o === NAME[k] || (p.type === 'persuasion' && o.startsWith(NAME[k] + ':'));
+    const ROUTE_RIGHT = { central: /^Central route: the strength of the arguments/, peripheral: /^Peripheral route: surface cues/ };
+    need(is(right(cs), key) && (p.type !== 'persuasion' || ROUTE_RIGHT[key].test(right(cs))), `concept key "${right(cs)}" should be "${NAME[key]}" for a ${g.cls} scene`);
+    if (TWIN[g.cls]) need(cs.options.some(o => is(o, TWIN[g.cls])), `the twin ${TWIN[g.cls]} is not offered`);
+    for (const k of NEVER[g.cls] || []) need(!cs.options.some(o => is(o, k)), `${NAME[k]} is offered beside a ${g.cls} scene`);
     cs.why.forEach((x, i) => { if (i !== cs.correct) need(/ Here, [^.]+\.$/.test(x), 'a wrong concept\'s feedback does not end with the case\'s fact'); });
   }
   // cues and twins
@@ -94,8 +97,13 @@ export function recheck(p, c, w, errs) {
   if (g.cls === 'obedience') { has(CUE.authority, 'an authority'); has(/\b(tells|orders|told)\b/, 'an order'); }
   if (g.cls === 'fae') hasNot(/^When [A-Z][a-z]+ /, 'an own act compared');
   if (g.cls === 'actorObserver') hasNot(/\b(aces|wins|win|thrives|praise|beats|fast race|high essay)\b/, 'a success (self-serving)');
+  if (g.cls === 'situational') { has(/\b(decides|figures|guesses|says|wonders|puts it down|blames the topic)\b/, 'an explanation by the circumstances'); hasNot(/^When [A-Z][a-z]+ /, 'an own act compared'); }
   if (g.cls === 'selfServing') has(/\b(aces|wins|win|thrives|praise|beats|fast|high|right|offer|many tickets)\b/, 'a success');
-  // predictions from the published results
+  // predictions from the published results; the change must be one the scene lists (model FIT, review M3)
+  if (g.change && model.FIT[g.cls]) {
+    const fit = Object.keys(model.FIT[g.cls][+String(g.scene).split(':')[1]] || {}).map(k => ({ aloneMe: 'alone', moreCalm: 'more' }[k] || k));
+    need(fit.includes(g.change), `change ${g.change} is not in the list for scene ${g.scene}`);
+  }
   const pr = stepOf(p, 'predict');
   const want = (k, word) => need(right(stepOf(p, k)) === word, `${k} key "${right(stepOf(p, k))}" should be "${word}"`);
   if (p.type === 'conformity') {
@@ -104,14 +112,15 @@ export function recheck(p, c, w, errs) {
     need(!['private', 'smaller', 'larger', 'friends'].includes(g.change) || g.cls === 'normative', `${g.change} is a normative-only change`);
     need(!['clear', 'experts', 'harder'].includes(g.change) || g.cls === 'informational', `${g.change} is an informational-only change`);
     want('predict', dir);
-    need(model.CONF_STUDY.right.includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
+    need(model.CONF_STUDY.right.map(x => x[0]).includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
   } else if (p.type === 'obedience') {
     if (g.cls === 'obedience') {
       const base = (PUB.milgram.voice + PUB.milgram.remote) / 2;
-      const dir = g.change === 'uniform' ? 'More likely' : PUB.milgram[g.change] < base ? 'Less likely' : 'More likely';
+      need(g.change === 'peersObey' || PUB.milgram[g.change] != null, `unknown obedience change ${g.change}`);
+      const dir = g.change === 'peersObey' ? 'More likely' : PUB.milgram[g.change] < base ? 'Less likely' : 'More likely';
       want('predict', dir);
     } else need(!pr, 'a prediction about an order on a scene with no order');
-    need(model.OBEY_STUDY.right.includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
+    need(model.OBEY_STUDY.right.map(x => x[0]).includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
   } else if (p.type === 'bystander') {
     const dir = g.change === 'more' ? (PUB.darley[4][0] < PUB.darley[0][0] ? 'Less likely' : 'More likely') : 'More likely';
     need(g.change !== 'named' || g.cls === 'diffusion', 'naming one person only fits diffusion');
@@ -120,25 +129,36 @@ export function recheck(p, c, w, errs) {
     const pct = Stats.evaluate({ fn: 'mul', args: [{ fn: 'div', args: [g.helped, g.total] }, 100] });
     need(close(stepOf(p, 'percent').cell.answer, pct), `percent key ${stepOf(p, 'percent').cell.answer} is not ${pct}`);
     need(new RegExp(`\\b${g.total} times\\b`).test(text) && new RegExp(`in ${g.helped} of them`).test(text), 'the survey numbers are not printed as given');
-    need(model.BY_STUDY.right.includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
+    need(model.BY_STUDY.right.map(x => x[0]).includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
   } else if (p.type === 'groups') {
     if (g.cls === 'facilEasy') want('predict', (PUB.facil.good[1] > PUB.facil.good[0] ? 'Better' : 'Worse') + ' than alone');
     else if (g.cls === 'facilHard') want('predict', (PUB.facil.poor[1] > PUB.facil.poor[0] ? 'Better' : 'Worse') + ' than alone');
-    else if (g.cls === 'loafing') want('predict', (PUB.loaf[5] > PUB.loaf[0] ? 'Better' : 'Worse') + ' than alone');
+    else if (g.cls === 'loafing') want('predict', (PUB.loaf[5] > PUB.loaf[0] ? 'More' : 'Less') + ' effort than alone');
     else { const s = stepOf(p, 'which'); need(s && model.FIX[g.cls].includes(right(s)), 'the fix key is not a fix for this effect'); }
   } else if (p.type === 'attribution') {
-    const want0 = { fae: /^Dispositional/, actorObserver: /^Both: the situation for .* own act/, selfServing: /^Both: .* own ability for the success/ }[g.cls];
-    need(want0.test(right(stepOf(p, 'kind'))), `the kind key "${right(stepOf(p, 'kind'))}" is wrong for ${g.cls}`);
+    // the act asked about decides the kind: another person's act is blamed on character (fae, actor-observer) or on
+    // the circumstances (situational); one's own act and one's own failure on the circumstances; one's own success on ability
+    const sit = g.cls === 'situational' || g.ask === 'own' || g.ask === 'failure';
+    need({ fae: ['other'], situational: ['other'], actorObserver: ['own', 'other'], selfServing: ['success', 'failure'] }[g.cls].includes(g.ask), `asks about ${g.ask} for ${g.cls}`);
+    need((sit ? /^Situational/ : /^Dispositional/).test(right(stepOf(p, 'kind'))), `the kind key "${right(stepOf(p, 'kind'))}" is wrong for ${g.cls} (${g.ask})`);
   } else if (p.type === 'compliance') {
-    need(stepOf(p, 'why').correct === ['foot', 'door', 'reciprocity', 'halo'].indexOf(g.cls), 'the mechanism key does not match the technique');
+    // the "same concept" step: the key is a different scene of the same class; the others come from the other classes
+    const ws = stepOf(p, 'why'), fromBank = (o, c) => model.BANK[c].some(t => model.NAMES.some(([nm, sx]) => model.fill(t, { name: nm, pr: model.PRON[sx] }, 0) === o));
+    need(fromBank(right(ws), g.cls) && g.same !== g.scene, 'the mechanism key is not another scene of the same concept');
+    ws.options.forEach((o, i) => { if (i !== ws.correct) need(!fromBank(o, g.cls), 'a second scene of the same concept is offered as wrong'); });
   } else if (p.type === 'dissonance') {
     const k = right(stepOf(p, 'predict'));
     need(g.variant === 'pay' ? /^The one paid \$[125],/.test(k) : g.variant === 'effort' ? /hard tryout/.test(k) : /freely/.test(k), `the dissonance prediction key "${k}" is wrong for ${g.variant}`);
-    need(model.FEST_STUDY.right.includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
+    need(model.FEST_STUDY.right.map(x => x[0]).includes(right(stepOf(p, 'study'))), 'the study key is not a true finding');
   } else if (p.type === 'persuasion') {
-    need(right(stepOf(p, 'last')) === (g.cls === 'central' ? 'Long-lasting and hard to argue against' : 'Short-lived and easy to argue against'), 'the lasting key is wrong for the route');
+    need(right(stepOf(p, 'last')) === (g.cls === 'central' ? 'Long-lasting and resistant to counterarguments' : 'Short-lived and easily reversed by counterarguments'), 'the lasting key is wrong for the route');
+    const sh = model.SHIFT[g.cls][g.shiftI];
+    need(sh && sh[1] === g.shift, 'the change to motivation or ability is not one of the route\'s changes');
+    need(right(stepOf(p, 'shift')).startsWith('The ' + g.shift + ' route'), 'the shift key does not name the route the change leads to');
+    need(model.MSG[g.shift].some(m => m[0] === right(stepOf(p, 'message'))), 'the message key does not fit the route after the change');
+
   } else errs.push(`${w}: unknown type ${p.type}`);
-  for (const k of ['study']) { const s = stepOf(p, k); if (s) { const pool = { conformity: model.CONF_STUDY, obedience: model.OBEY_STUDY, bystander: model.BY_STUDY, dissonance: model.FEST_STUDY }[p.type]; s.options.forEach((o, i) => { if (i !== s.correct) need(!pool.right.includes(o), 'a true finding is offered as wrong'); }); } }
+  for (const k of ['study']) { const s = stepOf(p, k); if (s) { const pool = { conformity: model.CONF_STUDY, obedience: model.OBEY_STUDY, bystander: model.BY_STUDY, dissonance: model.FEST_STUDY }[p.type]; s.options.forEach((o, i) => { if (i !== s.correct) need(!pool.right.some(x => x[0] === o), 'a true finding is offered as wrong'); }); } }
 }
 
 export function check(data, map) {
@@ -151,7 +171,8 @@ export function check(data, map) {
     for (const k of ['intro', 'howItWorks']) if (/—/.test(data[k] || '')) errs.push(`${k}: an em dash`);
     for (const n of [0, 1, 2, 3, 4, 8, 16]) if (!close(model.aschPct(n, false), PUB.asch[n], 1e-9, 1e-9)) errs.push(`Asch at ${n}: model ${model.aschPct(n, false)}, published ${PUB.asch[n]}`);
     for (const [n, e] of Object.entries(PUB.asch.errors)) if (Math.abs(e / 12 * 100 - PUB.asch[n]) > 0.1) errs.push(`Asch at ${n}: ${PUB.asch[n]}% is not ${e} errors of 12`);
-    if (model.aschPct(3, true) !== PUB.asch.partner) errs.push('Asch partner value');
+    if (model.aschPct(8, true) !== PUB.asch.partner) errs.push('Asch partner value');
+    if (model.aschPct(4, true) != null) errs.push('Asch ally drawn below the majority it was tested with');
     for (const m of model.MILGRAM) { if (PUB.milgram[m.id] !== m.pct) errs.push(`Milgram ${m.id}: ${m.pct}, published ${PUB.milgram[m.id]}`); if (m.n !== 40 || !Number.isInteger(m.pct * 0.4)) errs.push(`Milgram ${m.id}: not a whole number of 40 men`); }
     // the conditions run together: all four places with the experimenter in the room; the variations only with the voice
     for (const pl of model.PLACES) for (const a of model.AUTH) { const cd = model.milgramCond(pl, a), ok = a === 'lab' ? cd === pl : pl === 'voice' ? cd === a : cd === null; if (!ok) errs.push(`Milgram ${pl} with ${a}: drawn as ${cd}`); }

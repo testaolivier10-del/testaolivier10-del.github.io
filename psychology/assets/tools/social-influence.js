@@ -193,7 +193,16 @@
     return o + '</g>';
   }
   /* a sign under a tap target: its text sits left of the kit's hand badge */
-  function sign(bb, t, on, fs){ return '<rect class="si2-sign' + (on ? ' is-on' : '') + '" x="' + r1(bb[0]) + '" y="' + r1(bb[1]) + '" width="' + r1(bb[2]) + '" height="' + r1(bb[3]) + '" rx="9"/>' + txt(bb[0] + (bb[2] - 26) / 2 + 2, bb[1] + bb[3] / 2 + 5, t, 'si2-signtx', 'middle', fs || 13); }
+  /* a drawn track for a knob that runs over open space: the line, one dot per stop and its name above */
+  function qtrack(tr, n, label){ return '<line class="si2-qtrack" x1="' + r1(tr[0]) + '" x2="' + r1(tr[2]) + '" y1="' + r1(tr[1]) + '" y2="' + r1(tr[1]) + '"/>' + M_range(n + 1).map(function(k){ return '<circle class="si2-qstop" cx="' + r1(tr[0] + (tr[2] - tr[0]) * k / n) + '" cy="' + r1(tr[1]) + '" r="3.5"/>'; }).join('') + txt(tr[0] - 6, tr[1] - 28, label, 'si2-note', 'start', 12); }
+  function M_range(n){ var a = []; for(var i = 0; i < n; i++) a.push(i); return a; }
+  /* The text is centered in the part left of the badge (the badge is 26 px at 5 px from the right edge, plus a
+     5 px gap), and shrinks down to 11 px if it would run under the badge (review S10). */
+  function sign(bb, t, on, fs){
+    fs = fs || 13; var room = bb[2] - 44, w = textW(t, fs, 800);
+    if(w > room) fs = Math.max(11, Math.floor(fs * room / w * 10) / 10);
+    return '<rect class="si2-sign' + (on ? ' is-on' : '') + '" x="' + r1(bb[0]) + '" y="' + r1(bb[1]) + '" width="' + r1(bb[2]) + '" height="' + r1(bb[3]) + '" rx="9"/>' + txt(bb[0] + 8 + room / 2, bb[1] + bb[3] / 2 + fs * 0.38, t, 'si2-signtx', 'middle', fs);
+  }
   /* a label kept inside [x0, x1] */
   function txtIn(x, y, s, cls, fs, x0, x1){ var w = textW(s, fs, 800) / 2 + 2; return txt(clamp(x, x0 + w, x1 - w), y, s, cls, 'middle', fs); }
   function boardBg(B, title, source, sketch){
@@ -336,7 +345,7 @@
     var tLike = K.tap(layer, { key: null, label: 'A like-minded group', box: [0, 0, 1, 1], pressed: true, onClick: function(){ used('mode'); setDcMode('like'); } });
     var tHarm = K.tap(layer, { key: null, label: 'A group that wants harmony', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('mode'); setDcMode('harmony'); } });
     var hAt = H({ key: 'appsych-si-at', tour: 'at', label: 'Whose view', value: st.at.v, min: 0, max: 1, step: 1,
-      at: function(v){ return trackAt(v, 1); }, pick: function(x){ return trackPick(x, 1); }, tag: function(v){ return v ? 'View: driver who cut in' : 'View: driver behind'; }, tagSide: function(){ return 'down'; },
+      at: function(v){ return trackAt(v, 1); }, pick: function(x){ return trackPick(x, 1); }, tag: function(v){ return v ? 'View: driver who cut in' : 'View: driver behind'; }, tagSide: function(){ return G && G.ph ? 'up' : 'down'; },
       valuetext: function(v){ return atSay(v, st.at.know); }, onInput: function(v){ st.at.v = v; tgAt(); say(atSay(v, st.at.know)); } });
     var tKnow = K.tap(layer, { key: null, label: 'Learn why the driver cut in', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('know'); st.at.know = !st.at.know; tKnow.pressed(st.at.know); tgAt(); say(atSay(st.at.v, st.at.know)); } });
     var hDs = H({ key: 'appsych-si-ds', tour: 'ds', label: 'Payment for telling the next student the task was fun', value: st.ds.k, min: 0, max: 2, step: 1,
@@ -349,11 +358,11 @@
     var tStar = K.tap(layer, { key: null, label: 'Speaker in the ad: famous or unknown', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('star'); st.ps.famous = !st.ps.famous; tStar.pressed(!st.ps.famous); tgPs(); say(psSayAt(st.ps.care)); } });
 
     /* ================================================================ targets per tab */
-    function cfValid(i, ally){ return !ally || SIZES[i] >= 3; }
+    function cfValid(i, ally){ return !ally || SIZES[i] >= D.ALLY_MIN; }
     function cfPct(i, ally){ return cfValid(i, ally) ? D.aschPct(SIZES[i], ally) : null; }
     function cfPctText(i, ally){ var p = cfPct(i, ally); return p == null ? 'not run' : pubPct(p, p); }
     function tgConform(){ var p = cfPct(st.cf.i, st.cf.ally); setT('cfN', Math.min(SIZES[st.cf.i], 8), 8); setT('cfBar', p == null ? 0 : p, 40); setT('cfAlly', st.cf.ally && SIZES[st.cf.i] >= 1 ? 1 : 0, 1); }
-    function cfSay(){ var p = cfPct(st.cf.i, st.cf.ally); return SIZE_SAY[st.cf.i] + ' answer wrong before you' + (st.cf.ally ? ', with one ally' : '') + ': ' + (p == null ? 'Asch did not run an ally with so few people.' : pubPct(p, p) + ' of answers went along.'); }
+    function cfSay(){ var p = cfPct(st.cf.i, st.cf.ally); return SIZE_SAY[st.cf.i] + ' answer wrong before you' + (st.cf.ally ? ', with one ally' : '') + ': ' + (p == null ? 'Asch tested the ally only with 6 or more people.' : SIZES[st.cf.i] ? pubPct(p, p) + ' of answers went along.' : pubPct(p, p) + ' of answers were wrong, judging alone.'); }
     function whyClear(c){ return c >= 2; }
     function whySay(c, priv){ return whyClear(c) ? (priv ? 'Writing in private, you write C: no one to fit in with, no conformity.' : 'You say B but believe C: normative influence.') : (priv ? 'Even in private you write B: you believe them. Informational influence.' : 'You say B and believe B: informational influence.'); }
     function tgWhy(){ setT('whyC', st.why.c / 3, 1); setT('whyPriv', st.why.priv ? 1 : 0, 1); setT('whyMode', whyClear(st.why.c) ? 1 : 0, 1); }
@@ -388,7 +397,7 @@
     function dsSay(){ var c = PAY[st.ds.k]; return PAY_TAG[st.ds.k] + ': the dull task was rated ' + fmtRate(D.FEST.rating[c]) + ' later.'; }
     function psRoute(care){ return care >= 2 ? 'central' : 'peripheral'; }
     function psMeter(care, strong, famous){ var P = D.PERSUADE[care >= 2 ? 'high' : 'low']; return (strong ? P.strong : P.weak) + (famous ? P.famousAdds : 0); }
-    function psSayAt(care){ var r = psRoute(care); return r === 'central' ? 'It matters to them: the central route, so the strength of the arguments decides.' : 'It hardly matters to them: the peripheral route, so a famous face sways them.'; }
+    function psSayAt(care){ var r = psRoute(care); return r === 'central' ? 'It matters to them: the central route, so the strength of the arguments decides' + (st.ps.strong ? '.' : ', and weak reasons fail.') : 'It hardly matters to them: the peripheral route, so surface cues decide' + (st.ps.famous ? ': the famous face sways them.' : ', and an unknown actor gives little to go on.'); }
     function tgPs(){ setT('psM', psMeter(st.ps.care, st.ps.strong, st.ps.famous), 6); setT('psCare', st.ps.care, 4); setT('psStrong', st.ps.strong ? 1 : 0, 1); setT('psStar', st.ps.famous ? 1 : 0, 1); }
     function tgAll(){ tgConform(); tgWhy(); tgObey(); tgBy(); tgAu(); tgTm(); Tg.dcT = Dr.dcT = st.dc.t / 12; SC.dcT = 1; setT('dcMix', st.dc.mode === 'harmony' ? 1 : 0, 1); tgAt(); tgDs(); tgPs(); }
 
@@ -435,24 +444,24 @@
       o.push(bubble(sx(8), by, '?', 'is-me', 14));
       o.push(txt(sx(8), floor - 8, 'You', 'si2-you', 'middle', 13));
       if(ally > 0.5 && c > 0.5) o.push(txt(sx(0), floor - 8, 'Ally', 'si2-ally', 'middle', 13));
-      if(SIZES[st.cf.i] > 8 && c > 7.9) o.push(txt(sx(4.5), floor - 8, '8 of 10 to 15 shown', 'si2-note', 'middle', 12));
-      G.L = { tr: [sx(0), ty + 2, sx(7), ty + 2], ally: ph ? [S.x + S.w - 100, S.y + S.h - 40, 92, 34] : [S.x + 12, S.y + 12, 118, 38] };
+      if(SIZES[st.cf.i] > 8 && c > 7.9) o.push(txt(sx(4.5), floor - (ph ? 4 : 8), '8 of 10 to 15 shown', 'si2-note', 'middle', 12));
+      G.L = { tr: [sx(0), ty + 2, sx(7), ty + 2], ally: ph ? [S.x + S.w / 2 - 59, ty + S.h * 0.062, 118, 32] : [S.x + 12, S.y + 12, 118, 38] };
       o.push(sign(G.L.ally, 'Ally: ' + (st.cf.ally ? 'on' : 'off'), st.cf.ally));
       return o.join('');
     }
     function bConform(){
-      var B = G.B, p = cfPct(st.cf.i, st.cf.ally), o = [boardBg(B, 'Answers that went along', p == null ? '' : st.cf.ally && SIZES[st.cf.i] >= 3 ? 'Asch (1952)' : 'Asch (1951, 1956)')];
+      var B = G.B, p = cfPct(st.cf.i, st.cf.ally), o = [boardBg(B, SIZES[st.cf.i] ? 'Answers that went along' : 'Wrong answers, judging alone', p == null ? '' : st.cf.ally && SIZES[st.cf.i] >= D.ALLY_MIN ? 'Asch (1952)' : 'Asch (1951, 1956)')];
       var tall = !G.ph, box = tall ? { x: B.x + 14, y: B.y + 78, w: B.w - 28, h: B.h - 128 } : { x: B.x + 14, y: B.y + 46, w: B.w - 28, h: B.h - 86 };
       var lab = p == null ? '' : pubPct(Dr.cfBar, p);
       o.push(txt(B.x + 16, B.y + 57, (SIZE_SAY[st.cf.i] === 'no one' ? 'Judging alone' : SIZE_SAY[st.cf.i] + ' first') + (st.cf.ally ? ', one ally' : ''), 'si2-bsub', 'start', 13));
       if(p != null || Dr.cfBar > 0.5) o.push(bar(Object.assign(box, { v: Dr.cfBar, max: 40, ticks: [0, 10, 20, 30, 40], label: lab, cls: 'is-res' })));
-      if(p == null && Dr.cfBar < 0.5) o.push(tlines(B.x + B.w / 2, B.y + B.h / 2, ['Not run: Asch tested', 'an ally with a larger group'], 'si2-notrun', 'middle', 13));
+      if(p == null && Dr.cfBar < 0.5) o.push(tlines(B.x + B.w / 2, B.y + B.h / 2, ['Not run: Asch tested the', 'ally with 6 or more people'], 'si2-notrun', 'middle', 13));
       return o.join('');
     }
     function dWhy(){
       var S = G.S, o = [], floor = S.y + S.h * 0.88, ph = G.ph, c = Dr.whyC, diff = lerp(0.03, 0.4, c), pv = Dr.whyPriv, mode = Dr.whyMode;
       o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
-      var cw = Math.min(S.w * (ph ? 0.4 : 0.3), 220), chh = Math.min(S.h * 0.3, 150), cx0 = S.x + S.w / 2 - cw - 7, cy = S.y + 12;
+      var cw = Math.min(S.w * (ph ? 0.4 : 0.3), 220), chh = Math.min(S.h * (ph ? 0.22 : 0.3), 150), cx0 = S.x + S.w / 2 - cw - 7, cy = S.y + 12;
       o.push(cards(cx0, cy, cw, chh, diff, true));
       var ty = S.y + S.h * 0.74, x0 = S.x + S.w * 0.04, x1 = S.x + S.w * 0.96, slot = (x1 - x0) / 4, hh = Math.min(S.h * 0.3, slot * 1.5);
       var sx = function(i){ return x0 + slot * (i + 0.5); }, list = [];
@@ -471,7 +480,7 @@
       o.push(thought(thx, thy, thinkL, mode > 0.5 ? 'is-norm' : 'is-info', ph ? 12 : 13, sx(3), by - 20));
       o.push(txt(sx(3), floor - 6, 'You', 'si2-you', 'middle', 13));
       G.L = { tr: [cx0 + 16, cy + chh + 16, cx0 + 2 * cw - 2, cy + chh + 16], priv: ph ? [S.x + 8, S.y + S.h - 40, 124, 34] : [S.x + 12, S.y + S.h - 50, 138, 38] };
-      if(ph) G.L.tr = [S.x + 40, cy + chh + 16, S.x + S.w - 40, cy + chh + 16];
+      if(ph) G.L.tr = [S.x + 34, cy + chh + 20, Math.min(S.x + S.w * 0.56, thx - 70), cy + chh + 20];
       o.push(sign(G.L.priv, st.why.priv ? 'In private' : 'Out loud', st.why.priv));
       return o.join('');
     }
@@ -508,13 +517,16 @@
       // the learner, an actor (never drawn in pain beyond a worried face)
       o.push(person({ x: lxNow, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: pf < 0.5 ? 'neutral' : 'worried' }));
       if(pf > 2.6) o.push('<rect x="' + r1(lxNow - hh * 0.46) + '" y="' + r1(floor - hh * 0.5) + '" width="' + r1(hh * 0.22) + '" height="' + r1(hh * 0.045) + '" rx="2" class="si-plate"/>');
-      var lw = textW('Learner (an actor)', 12, 800) / 2 + 4, lxl = clamp(lxNow, S.x + lw, S.x + S.w - lw);
-      o.push(tlines(lxl, floor - hh * 1.06 - (pf < 1.5 ? 17 : 0), ['Learner (an actor)'].concat(pf < 1.5 ? [pf < 0.5 ? 'pounds on the wall' : 'protests aloud'] : []), 'si2-note', 'middle', 12, 17));
+      // the learner's words: on a phone, behind the wall they are three short lines kept clear of the wall
+      var lls = pf < 1.5 ? (ph ? ['Learner', pf < 0.5 ? 'pounds on' : 'protests', pf < 0.5 ? 'the wall' : 'aloud'] : ['Learner (an actor)', pf < 0.5 ? 'pounds on the wall' : 'protests aloud']) : ['Learner (an actor)'];
+      var lw = Math.max.apply(null, lls.map(function(l){ return textW(l, 12, 800); })) / 2 + 4, lxl = clamp(lxNow, S.x + lw, S.x + S.w - lw);
+      if(pf < 1.5) lxl = Math.min(S.x + S.w - lw, Math.max(lxl, wallX + Math.max(8, S.w * 0.022) + 4 + lw));
+      o.push(tlines(lxl, floor - hh * 1.06 - (lls.length - 1) * 17, lls, 'si2-note', 'middle', 12, 17));
       if(pf >= 0.5 && pf < 1.5) o.push('<path class="si-wave" d="M' + r1(wallX - 6) + ' ' + r1(floor - hh * 0.7) + ' q-8 10 0 20 M' + r1(wallX - 14) + ' ' + r1(floor - hh * 0.74) + ' q-10 14 0 28"/>');
       // the experimenter, or a telephone
       if(a === 2) o.push('<g class="si-phone"><rect x="' + r1(gx + gw * 0.7) + '" y="' + r1(gy - hh * 0.1) + '" width="' + r1(hh * 0.16) + '" height="' + r1(hh * 0.1) + '" rx="3"/><path d="M' + r1(gx + gw * 0.7) + ' ' + r1(gy - hh * 0.11) + ' q' + r1(hh * 0.08) + ' ' + r1(-hh * 0.06) + ' ' + r1(hh * 0.16) + ' 0"/></g>' + txt(gx + gw * 0.78, gy - hh * 0.2, 'orders by phone', 'si2-note', 'middle', 12));
-      G.L = { lx: lx, ly: floor + (S.y + S.h - floor) * 0.42, at: [S.x + 26, S.y + 40, S.x + S.w * (ph ? 0.56 : 0.4), S.y + 40] };
-      var at0 = G.L.at; o.push('<line class="si2-qtrack" x1="' + r1(at0[0]) + '" x2="' + r1(at0[2]) + '" y1="' + r1(at0[1]) + '" y2="' + r1(at0[1]) + '"/>' + [0, 1, 2, 3].map(function(k){ return '<circle class="si2-qstop" cx="' + r1(lerp(at0[0], at0[2], k / 3)) + '" cy="' + r1(at0[1]) + '" r="3.5"/>'; }).join('') + txt(at0[0] - 6, at0[1] - 16, 'Who gives the orders:', 'si2-note', 'start', 12));
+      G.L = { lx: lx, ly: floor + (S.y + S.h - floor) * 0.42, at: [S.x + 26, S.y + 50, S.x + S.w * (ph ? 0.56 : 0.4), S.y + 50] };
+      var at0 = G.L.at; o.push('<line class="si2-qtrack" x1="' + r1(at0[0]) + '" x2="' + r1(at0[2]) + '" y1="' + r1(at0[1]) + '" y2="' + r1(at0[1]) + '"/>' + [0, 1, 2, 3].map(function(k){ return '<circle class="si2-qstop" cx="' + r1(lerp(at0[0], at0[2], k / 3)) + '" cy="' + r1(at0[1]) + '" r="3.5"/>'; }).join('') + txt(at0[0] - 6, at0[1] - 28, 'Who gives the orders:', 'si2-note', 'start', 12));
       void cond;
       return o.join('');
     }
@@ -547,7 +559,7 @@
       o.push('<circle class="si2-pie0" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" r="' + r1(pr) + '"/>' + (share >= 0.999 ? '<circle class="si2-pie" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" r="' + r1(pr) + '"/>' : '<path class="si2-pie" d="M' + r1(pcx) + ' ' + r1(pcy) + ' L' + r1(pcx) + ' ' + r1(pcy - pr) + ' A' + r1(pr) + ' ' + r1(pr) + ' 0 ' + (share > 0.5 ? 1 : 0) + ' 1 ' + r1(pcx + pr * Math.sin(2 * Math.PI * share)) + ' ' + r1(pcy - pr * Math.cos(2 * Math.PI * share)) + ' Z"/>'));
       var shareTx = Math.abs(c - Math.round(c)) < 0.02 ? (Math.round(c) === 0 ? 'Your share: all' : Math.round(c) === 1 ? 'Your share: half' : 'Your share: a fifth') : 'Your share';
       o.push(txt(Math.max(S.x + 8, pcx - bw / 2 + 4), btop - 22, shareTx, 'si2-share', 'start', 12));
-      o.push(txt(bx(0) + bw / 2, floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
+      o.push(txt(bx(0) + bw * (ph ? 0.34 : 0.5), floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
       G.L = { bx: BY_O.map(function(k){ return bx(1 + k) - 2; }), by: floor + (S.y + S.h - floor) * 0.36 };
       return o.join('');
     }
@@ -605,7 +617,7 @@
       for(var k = 1; k <= 3; k++){ var rr = reach * k / 3; o.push('<path class="si2-sound" d="M' + r1(mx - rr * 0.8) + ' ' + r1(my - rr * 0.35) + ' Q' + r1(mx) + ' ' + r1(my - rr * 1.25) + ' ' + r1(mx + rr * 0.8) + ' ' + r1(my - rr * 0.35) + '"/>'); }
       o.push(tlines(S.x + 14, S.y + 24, ['Blindfolds and headphones on:', c < 0.05 ? 'you shout alone' : 'you believe the others shout too'], 'si2-note', 'start', 12, 17));
       o.push(txt(px(0), floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
-      G.L = { bx: [0, 1, 5].map(function(k){ return px(k) + sp * 0.42; }), by: floor + (S.y + S.h - floor) * 0.34 };
+      G.L = { bx: [0, 1, 5].map(function(k){ return px(k) + sp * 0.42; }), by: ph ? S.y + 74 : floor + (S.y + S.h - floor) * 0.34 };
       return o.join('');
     }
     function bTeam(){
@@ -634,7 +646,7 @@
       o.push('<rect x="' + r1(x0) + '" y="' + r1(ty) + '" width="' + r1(x1 - x0) + '" height="' + r1(S.h * 0.04) + '" rx="4" class="si-table"/><rect x="' + r1(x0 + 6) + '" y="' + r1(ty + S.h * 0.04) + '" width="' + r1(x1 - x0 - 12) + '" height="' + r1(floor - ty - S.h * 0.04 + 3) + '" class="si-tablefront"/>');
       if(mix > 0.5){ var ld = D.DECIDE.harmony.leader; o.push(txt(x0 + slot * (ld + 0.5), ty + S.h * 0.04 + 17, 'Leader', 'si2-lead', 'middle', 12)); D.DECIDE.harmony.doubts.forEach(function(j){ o.push(thought(x0 + slot * (j + 0.5), ty - hh * (ph ? 0.92 : 1.0), ['Not sure…'], 'is-info', 12, x0 + slot * (j + 0.5), ty - hh * 0.7, clamp(t * 3, 0, 1))); }); }
       G.L = { tr: [S.x + S.w * 0.12, floor + (S.y + S.h - floor) * 0.36, S.x + S.w * 0.88, floor + (S.y + S.h - floor) * 0.36], like: ph ? [S.x + 8, S.y + 8, 120, 34] : [S.x + 12, S.y + 12, 140, 36], harm: ph ? [S.x + 136, S.y + 8, 140, 34] : [S.x + 160, S.y + 12, 170, 36] };
-      if(ph){ G.L.like = [S.x + 8, S.y + S.h * 0.36, 120, 34]; G.L.harm = [S.x + S.w - 148, S.y + S.h * 0.36, 140, 34]; }
+      if(ph){ G.L.like = [S.x + 8, S.y + S.h * 0.36, 134, 34]; G.L.harm = [S.x + S.w - 162, S.y + S.h * 0.36, 154, 34]; }
       [['like', 'Like-minded'], ['harm', 'Wants harmony']].forEach(function(q){ o.push(sign(G.L[q[0]], q[1], (q[0] === 'like') === (st.dc.mode === 'like'))); });
       return o.join('');
     }
@@ -670,9 +682,9 @@
       var obsL = kn > 0.5 ? ['Oh, an emergency.', 'Anyone might do that.'] : ['What a selfish jerk!'];
       o.push(thought(bX, thY, obsL, kn > 0.5 ? 'is-sit' : 'is-disp', fs, bX + cw * 0.05, roadY - S.h * 0.02, v > 0.5 ? 0.45 : 1));
       if(v > 0.02) o.push(thought(aX + (ph ? 0 : cw * 0.1), thY + (ph ? 44 : 0), ['I have to get my', 'kid to the hospital!'], 'is-sit', fs, aX, roadY - S.h * 0.12, v));
-      o.push(txt(bX, roadY + S.h * 0.27, 'Driver behind', 'si2-note', 'middle', 12) + txt(aX, roadY + S.h * 0.27, 'Driver who cut in', 'si2-note', 'middle', 12));
-      G.L = { tr: [bX, roadY + S.h * 0.31 - 2, aX, roadY + S.h * 0.31 - 2], know: ph ? [S.x + S.w - 130, S.y + 8, 122, 34] : [S.x + S.w - 150, S.y + 12, 138, 38] };
-      if(ph){ G.L.tr[1] = G.L.tr[3] = S.y + S.h - 22; }
+      var nmY = ph ? S.y + S.h - 8 : roadY + S.h * 0.225; o.push(txt(bX, nmY, 'Driver behind', 'si2-note', 'middle', 12) + txt(aX, nmY, 'Driver who cut in', 'si2-note', 'middle', 12));
+      G.L = { tr: [bX, roadY + S.h * 0.31 - 2, aX, roadY + S.h * 0.31 - 2], know: ph ? [S.x + S.w - 156, S.y + 8, 148, 34] : [S.x + S.w - 150, S.y + 12, 138, 38] };
+      if(ph){ G.L.tr[1] = G.L.tr[3] = S.y + S.h - 46; }
       o.push(sign(G.L.know, st.at.know ? 'Reason: shown' : 'Learn why', st.at.know));
       return o.join('');
     }
@@ -705,6 +717,8 @@
       if(lie > 0.02) o.push('<g opacity="' + r1(lie * 100) / 100 + '">' + bubble(sx + hh * 0.1, floor - hh * 1.08, '"It was really fun!"', 'is-me', ph ? 12 : 13) + '</g>');
       o.push(txt(tx, floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13) + txt(sx2 + hh * 0.08, floor + (S.y + S.h - floor) * 0.7, 'Next student', 'si2-note', 'middle', 12));
       G.L = { tr: [S.x + S.w * 0.2, floor + (S.y + S.h - floor) * 0.3, S.x + S.w * 0.8, floor + (S.y + S.h - floor) * 0.3] };
+      G.L.tr = [S.x + S.w * 0.16, S.y + 48, S.x + S.w * 0.84, S.y + 48];
+      o.push(qtrack(G.L.tr, 2, 'Payment for the lie:'));
       void lie;
       return o.join('');
     }
@@ -744,6 +758,8 @@
       o.push(thought(cx + hh * 0.2, floor - hh * 1.32, think, route === 'central' ? 'is-sit' : 'is-norm', ph ? 12 : 13, cx + hh * 0.05, floor - hh * 0.92));
       o.push(txt(cx, floor + (S.y + S.h - floor) * 0.72, 'You, watching', 'si2-you', 'middle', 13));
       G.L = { tr: [S.x + S.w * 0.1, floor + (S.y + S.h - floor) * 0.3, S.x + S.w * 0.9, floor + (S.y + S.h - floor) * 0.3], arg: [tvx, tvy + tvh + 10, tvw * 0.48, 34], star: [tvx + tvw * 0.52, tvy + tvh + 10, tvw * 0.48, 34] };
+      G.L.tr = [S.x + S.w * 0.07, S.y + 48, S.x + Math.min(S.w * 0.46, tvx - S.x - 40), S.y + 48];
+      o.push(qtrack(G.L.tr, 4, 'How much it matters to you:'));
       if(ph){ G.L.arg = [tvx, tvy + tvh + 8, tvw, 30]; G.L.star = [tvx, tvy + tvh + 44, tvw, 30]; }
       [['arg', st.ps.strong ? 'Strong reasons' : 'Weak reasons'], ['star', st.ps.famous ? 'Famous star' : 'Unknown actor']].forEach(function(q){ o.push(sign(G.L[q[0]], q[1], false, ph ? 12 : 13)); });
       void care;
@@ -757,7 +773,7 @@
       o.push(txt(x0, y + 26, 'Against', 'si2-tick', 'middle', 12) + txt(X(0), y + 26, 'Neutral', 'si2-tick', 'middle', 12) + txt(x1, y + 26, 'For it', 'si2-tick', 'middle', 12));
       o.push('<circle class="si2-dot" cx="' + r1(X(clamp(v, -3, 3))) + '" cy="' + r1(y) + '" r="10"/>');
       var py = y + (G.ph ? 60 : 74); o.push(pill(B.x + B.w / 2, py, route === 'central' ? 'Central route' : 'Peripheral route', route === 'central' ? 'is-sit' : 'is-norm', 15).svg);
-      var l1 = route === 'central' ? 'The reasons decide.' : 'The famous face decides.', l2 = route === 'central' ? 'The change lasts.' : 'The change fades fast.';
+      var l1 = route === 'central' ? (st.ps.strong ? 'The reasons decide.' : 'Weak reasons fail.') : (st.ps.famous ? 'The famous face decides.' : 'No cue to follow.'), l2 = route === 'central' ? (st.ps.strong ? 'The change lasts.' : 'Little change.') : (st.ps.famous ? 'The change fades fast.' : 'Little change.');
       o.push(tlines(B.x + B.w / 2, py + 34, [l1, l2], 'si2-bsub', 'middle', 13));
       return o.join('');
     }
@@ -804,7 +820,7 @@
     function causeNow(){
       if(taken && taken.tab === st.tab){ cause.take(taken.t); return; }
       switch(st.tab){
-        case 'conform': { var p = cfPct(st.cf.i, st.cf.ally), lab = p == null ? 'not run' : pubPct(Dr.cfBar, p) + ' went along'; return cause.set([{ t: SIZES[st.cf.i] ? SIZE_SAY[st.cf.i] + ' say B first' : 'Judging alone', role: SIZES[st.cf.i] ? 'bad' : 'ink' }].concat(st.cf.ally ? [{ t: 'an ally says C', role: 'good', join: '+' }] : []).concat([{ t: lab, role: 'res' }])); }
+        case 'conform': { var p = cfPct(st.cf.i, st.cf.ally), lab = p == null ? 'not run' : pubPct(Dr.cfBar, p) + (SIZES[st.cf.i] ? ' went along' : ' wrong answers'); return cause.set([{ t: SIZES[st.cf.i] ? SIZE_SAY[st.cf.i] + (SIZES[st.cf.i] === 1 ? ' says B first' : ' say B first') : 'Judging alone', role: SIZES[st.cf.i] ? 'bad' : 'ink' }].concat(st.cf.ally ? [{ t: 'an ally says C', role: 'good', join: '+' }] : []).concat([{ t: lab, role: 'res' }])); }
         case 'why': { var cl = whyClear(st.why.c); return cause.set([{ t: CLEAR_TAG[st.why.c], role: 'ink' }, { t: st.why.priv ? 'in private' : 'out loud', role: 'ink', join: '+' }, { t: cl ? (st.why.priv ? 'writes C: no conformity' : 'says B, believes C: normative') : 'believes B: informational', role: cl ? (st.why.priv ? 'good' : 'bad') : 'info' }]); }
         case 'obey': { var v = obPct(st.ob.p, st.ob.a), nn = Math.round(Dr.obBar * 0.4); return cause.set([{ t: PLACE_TAG[st.ob.p], role: 'ink' }, { t: AUTH_TAG[st.ob.a], role: 'bad', join: '+' }, { t: v == null ? 'not run by Milgram' : nn + ' of 40 obeyed to the end', role: 'res' }]); }
         case 'bystand': { var c = Math.round(Dr.byN); return cause.set([{ t: c ? c + (c === 1 ? ' other hears' : ' others hear') : 'Only you hear', role: 'ink' }, { t: c === 0 ? 'all yours to act' : c === 1 ? 'your share: half' : 'your share: a fifth', role: 'bad' }, { t: Math.round(Dr.byBar) + '% reported in time', role: 'res' }]); }
@@ -908,19 +924,20 @@
   }
   function refHtml(){
     var A = D.ASCH, d = D.DARLEY, f = D.FACIL, l = D.LOAF, F = D.FEST.rating;
+    function sgn(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }
     function row(c){ return '<tr><td>' + esc(c.name) + '</td><td>' + (c.pct % 1 ? c.pct.toFixed(1) : c.pct) + '% (' + Math.round(c.pct * 0.4) + ' of 40)</td></tr>'; }
     return '<p class="si2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
-      '<h3 class="ls-title-l">Conformity: Asch\'s line studies</h3><p>Students judged which of three lines matched a standard line. Everyone else at the table was working with the experimenter and, on 12 of 18 trials, gave the same wrong answer first. Answers that went along with the wrong majority: alone ' + A.sizes[0][1] + '%; with 1 person ' + A.sizes[1][1] + '%, 2 people ' + A.sizes[2][1] + '%, 3 people ' + A.sizes[3][1] + '%, 4 people ' + A.sizes[4][1] + '%, 8 people ' + A.sizes[5][1] + '%, 10 to 15 people ' + A.sizes[6][1] + '% (Asch, 1951, 1956). With one ally who answered right, ' + A.partner + '% (Asch, 1952; tested with a larger majority, so the tool shows it only from 3 people up). About three quarters went along at least once; about a quarter never did. Majorities of 5 to 7 and 9 were not run, so the tool has no stops there.</p>' +
+      '<h3 class="ls-title-l">Conformity: Asch\'s line studies</h3><p>Students judged which of three lines matched a standard line. Everyone else at the table was working with the experimenter and, on 12 of 18 trials, gave the same wrong answer first. Answers that went along with the wrong majority: alone ' + A.sizes[0][1] + '%; with 1 person ' + A.sizes[1][1] + '%, 2 people ' + A.sizes[2][1] + '%, 3 people ' + A.sizes[3][1] + '%, 4 people ' + A.sizes[4][1] + '%, 8 people ' + A.sizes[5][1] + '%, 10 to 15 people ' + A.sizes[6][1] + '% (Asch, 1951, 1956). With one ally who answered right, ' + A.partner + '% (Asch, 1952; tested with a majority of about six or more, so the tool shows it only from 6 people up). About three quarters went along at least once; about a quarter never did. Majorities of 5 to 7 and 9 were not run, so the tool has no stops there.</p>' +
       '<p>Later: a 2023 replication in Switzerland found about 33% (Franzen and Mader, 2023); a review of 133 studies found more conformity in collectivist cultures and less in later US studies (Bond and Smith, 1996).</p>' +
       '<h3 class="ls-title-l">Why go along: normative or informational</h3><p><b>Normative influence</b>: going along to fit in or avoid standing out, while privately disagreeing; it shrinks when answers are private (Deutsch and Gerard, 1955). <b>Informational influence</b>: going along because you believe the others know better, most when the situation is unclear; it stays even in private (Sherif\'s point of light that seems to move is the classic case). The Why tab is a sketch of this difference, not a study\'s numbers.</p>' +
       '<h3 class="ls-title-l">Obedience: Milgram</h3><p>Men aged 20 to 50 were told to give a "learner" (an actor who got no shocks) stronger shocks for each mistake, up to 450 V. Percent who went to the end, 40 men per condition:</p><table class="si2-tbl"><tbody>' + D.MILGRAM.map(row).join('') + '</tbody></table>' +
-      '<p class="bt-small">The phone, office and refusing-peer conditions were run with the learner heard protesting through the wall, so the tool shows those only with that learner place; any other pairing says "not run". Sources: Milgram (1963, 1974).</p><p><b>Ethics.</b> The studies used deception and caused real distress; participants were debriefed, but the studies led to stronger protections and would not be approved today as run. A partial replication that stopped at 150 V found 70% went past that point, against Milgram\'s 82.5% (Burger, 2009); across 21 conditions obedience averaged about 43% (Haslam and colleagues, 2014).</p>' +
+      '<p class="bt-small">The phone, office and refusing-peer conditions were run with the learner heard protesting through the wall, so the tool shows those only with that learner place; any other pairing says "not run". Sources: Milgram (1963, 1974).</p><p><b>Ethics.</b> The studies used deception and caused real distress; participants were debriefed, but the studies led to stronger protections and would not be approved today as run. A partial replication that stopped at 150 V found 70% went past that point, against Milgram\'s 82.5% (Burger, 2009); across 21 conditions obedience averaged about 43% (Haslam and colleagues, 2014).</p><p><b>A contested study, not drawn.</b> Zimbardo\'s Stanford prison study (1971) is often taught as proof that roles and situations turn people cruel. It is contested: the guards were coached on how to behave, it was never properly replicated, and a later prison study run for the BBC (Reicher and Haslam, 2006) found something different. The tool does not draw it.</p>' +
       '<h3 class="ls-title-l">Bystanders: Darley and Latané</h3><p>Students talked over an intercom and heard another student (a recording) have a seizure. Reported it before it ended: alone ' + d.beforeEnd[0] + '%, with 1 other listener ' + d.beforeEnd[1] + '%, with 4 others ' + d.beforeEnd[2] + '%; average time to report ' + d.seconds[0] + ', ' + d.seconds[1] + ' and ' + d.seconds[2] + ' seconds (Darley and Latané, 1968). This is <b>diffusion of responsibility</b>; the share of responsibility on your booth is the idea, not a measure. Later: the effect is weaker when the danger is clear (Fischer and colleagues, 2011), and in real public conflicts someone helped in about 9 of 10 cases (Philpot and colleagues, 2020).</p>' +
       '<h3 class="ls-title-l">Audience: social facilitation</h3><p>Pool players were watched by four people or not: good players went from ' + f.good[0] + '% to ' + f.good[1] + '% of shots made, weaker players from ' + f.poor[0] + '% to ' + f.poor[1] + '% (Michaels and colleagues, 1982). An audience raises arousal, which helps easy, practiced tasks and hurts hard or new ones.</p>' +
       '<h3 class="ls-title-l">Team effort: social loafing</h3><p>Blindfolded people with headphones shouted alone or in groups they believed shouted with them: each person\'s effort was ' + l.effort[1] + '% of shouting alone in a believed pair and ' + l.effort[2] + '% in a believed group of six (Latané, Williams and Harkins, 1979). When effort is pooled and no one is measured alone, people slack.</p>' +
       '<h3 class="ls-title-l">Group decisions: polarization and groupthink</h3><p><b>Group polarization</b>: a group whose members already lean one way leans further that way after discussing it. <b>Groupthink</b>: a close group wanting harmony silences doubts and stops weighing other options. The ruler is a sketch of the idea, not data.</p>' +
       '<h3 class="ls-title-l">Attribution</h3><p>The <b>fundamental attribution error</b>: explaining someone else\'s behavior by personality and underrating the situation. The <b>actor-observer bias</b>: explaining your own behavior by the situation and the same behavior in others by personality. The <b>self-serving bias</b> (credit for success, blame the situation for failure) is practiced in Test yourself. The balance is a sketch.</p>' +
-      '<h3 class="ls-title-l">Cognitive dissonance: Festinger and Carlsmith</h3><p>Students did an hour of dull tasks, then were paid $1 or $20 to tell the next student it was fun; a control group told no one. Later they rated how enjoyable the task was (−5 to +5): no lie ' + F.none + ', $1 ' + F.one + ', $20 ' + F.twenty + ' (Festinger and Carlsmith, 1959). $20 explained the lie; $1 did not, so the $1 group eased the tension by liking the task more. The tension bar is the idea, not a measure. Participants were deceived and debriefed.</p>' +
+      '<h3 class="ls-title-l">Cognitive dissonance: Festinger and Carlsmith</h3><p>Students did an hour of dull tasks, then were paid $1 or $20 to tell the next student it was fun; a control group told no one. Later they rated how enjoyable the task was (−5 to +5): no lie ' + sgn(F.none) + ', $1 ' + sgn(F.one) + ', $20 ' + sgn(F.twenty) + ' (Festinger and Carlsmith, 1959). $20 explained the lie; $1 did not, so the $1 group eased the tension by liking the task more. The tension bar is the idea, not a measure. Participants were deceived and debriefed.</p>' +
       '<h3 class="ls-title-l">Persuasion: two routes</h3><p>The <b>central route</b>: when a message matters to you and you can think about it, the quality of its arguments decides, and the change lasts. The <b>peripheral route</b>: when you are not thinking hard, surface cues (a famous or attractive speaker, music) decide, and the change fades. The attitude scale is a sketch.</p>' +
       '<p class="bt-small">The bars, counts and ratings are the published results named under each board; people in the scenes are illustrations. Practice: Test yourself has eight kinds of invented scenarios.</p>';
   }

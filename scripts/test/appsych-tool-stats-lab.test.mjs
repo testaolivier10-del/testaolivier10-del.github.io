@@ -130,3 +130,53 @@ test('stats-lab: the tools v2 kinds (spread, skew, significance) are sound and c
   const g = SL.sigGroups(40, 3); assert.ok(Math.abs(E('mean', g.a)) < 1e-9 && Math.abs(E('sd', g.a) - 1) < 1e-9, 'the groups are exact standard scores');
   const tok = SL.tokens(200); assert.equal(tok.filter(z => z < 1).length, 168); assert.equal(tok.filter(z => z < 0).length, 100); assert.equal(tok.filter(z => z < -2).length, 5);
 });
+
+/* ---------------------------------------------------------------- review 2026-12-23 (M5, S11, S12, S14) */
+test('M5: the third-variable step appears only when r is clearly nonzero, and its key fits the sign', () => {
+  let seen = 0;
+  for (const c of data.contexts.filter(c => (c.types || []).includes('scatter'))) for (let s = 1; s <= 3000; s++) {
+    const p = SL.generate(M.rng(s), c, 'scatter'), st = p.steps.find(x => x.key === 'cause');
+    if (!/third variable/.test(st.label)) continue;
+    seen++;
+    const t = p.given.target, key = st.options[st.correct], th = c.thirds.find(x => x[0] === key);
+    assert.ok(Math.abs(t) >= 0.3, `${c.id} seed ${s}: a third variable asked with r = ${t}`);
+    assert.ok(th, `${c.id} seed ${s}: the key is not one of the context's third variables`);
+    assert.ok(!th[2] || th[2] === Math.sign(t), `${c.id} seed ${s}: "${key}" runs the wrong way for r = ${t}`);
+    st.options.forEach((o, i) => { if (i !== st.correct) assert.ok(c.notThird.some(x => x[0] === o), `${c.id} seed ${s}: a distractor that is not a one-sided variable`); });
+  }
+  assert.ok(seen > 500, 'the variant is still asked');
+  // every third variable says its direction; adults' shoe size never leans on a mixed sample of children
+  for (const c of data.contexts.filter(c => c.thirds)) for (const t of c.thirds) assert.ok([-1, 0, 1].includes(t[2]), `${c.id}: "${t[0]}" has no direction`);
+  assert.ok(!JSON.stringify(ctx('shoe-memory').thirds).includes('children'), 'shoe-memory is an adult sample');
+});
+
+test('S12: the wrong third variables are variables of the people (no dot colors, fonts or printing days)', () => {
+  for (const c of data.contexts.filter(c => c.notThird)) for (const [o] of c.notThird) assert.ok(!/\b(dots?|font|printed|scatterplot|graph|axis|paper)\b/i.test(o), `${c.id}: "${o}"`);
+});
+
+test('S11: significance leads give n per group, and the size feedback says "under 0.5"', () => {
+  for (const c of data.contexts.filter(c => (c.types || []).includes('signif'))) {
+    assert.match(c.lead, /\{n\} per group/, c.id);
+    for (let s = 1; s <= 200; s++) { const p = SL.generate(M.rng(s), c, 'signif'); assert.ok(!/about 0\.2\)/.test(p.steps.find(x => x.key === 'size').why.join(' ')), `${c.id} seed ${s}`); }
+  }
+});
+
+test('S14: most skew contexts give more than one shape, so the story does not give the answer', () => {
+  const ctxs = data.contexts.filter(c => (c.types || []).includes('skew')), mixed = ctxs.filter(c => (c.shapes || []).length >= 2);
+  assert.ok(mixed.length >= 3, `${mixed.length} of ${ctxs.length} skew contexts mix shapes`);
+  for (const c of mixed) { const seen = new Set(); for (let s = 1; s <= 300; s++) seen.add(SL.generate(M.rng(s), c, 'skew').given.shape); assert.equal(seen.size, c.shapes.length, `${c.id} draws each of its shapes`); }
+});
+
+test('no option\'s verdict, template or form picks out the key in any stats choice step (odd one out at most 40%)', () => {
+  const ABS = /\b(every|never|always|no one|only|completely|exactly|entirely|fully|none|all|any)\b/i;
+  const feats = { 'first word': o => o.replace(/<[^>]+>/g, '').split(/[\s,:]+/)[0].toLowerCase(), 'absolute word': o => ABS.test(o), 'because': o => /\bbecause\b/i.test(o) };
+  const types = [...new Set(data.contexts.flatMap(c => c.types || []))];
+  for (const t of types) {
+    const odd = {}, n = {};
+    for (const c of data.contexts.filter(c => (c.types || []).includes(t))) for (let s = 1; s <= 300; s++) for (const st of SL.generate(M.rng(s), c, t).steps.filter(x => x.kind === 'choice')) {
+      n[st.key] = (n[st.key] || 0) + 1;
+      for (const [f, fn] of Object.entries(feats)) { const v = st.options.map(fn), o = v.filter((_, i) => i !== st.correct); if (o.length >= 2 && o.every(x => x === o[0]) && v[st.correct] !== o[0]) { const k = st.key + ' / ' + f; odd[k] = (odd[k] || 0) + 1; } }
+    }
+    for (const [k, c] of Object.entries(odd)) assert.ok(c / n[k.split(' / ')[0]] <= 0.4, `${t} step ${k}: the key is the odd one out ${Math.round(100 * c / n[k.split(' / ')[0]])}% of the time`);
+  }
+});

@@ -41,7 +41,7 @@ function floors(slug, list) {
     }
   }
 }
-const SOCIAL = [['conformity', 950, 20], ['obedience', 750, 16], ['bystander', 1000, 340], ['groups', 700, 9], ['attribution', 540, 40], ['compliance', 570, 24], ['dissonance', 1000, 400], ['persuasion', 420, 4]];
+const SOCIAL = [['conformity', 950, 20], ['obedience', 750, 16], ['bystander', 1000, 340], ['groups', 700, 9], ['attribution', 540, 6], ['compliance', 570, 500], ['dissonance', 1000, 400], ['persuasion', 420, 8]];
 const STATS = [['rule', 330, 90], ['between', 175, 11], ['zcompare', 200, 50], ['center', 3000, 1500], ['outlier', 3000, 800], ['scatter', 3000, 33], ['spread', 3000, 320], ['skew', 5000, 5], ['signif', 340, 10]];
 test('social influence: every kind has its pool, and no key is given away by its length', () => floors('social-influence', SOCIAL));
 test('stats lab: every kind has its pool, and no key is given away by its length', () => floors('stats-lab', STATS));

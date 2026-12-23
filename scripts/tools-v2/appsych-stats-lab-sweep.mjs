@@ -12,6 +12,7 @@
      Correlation  r on the board is Pearson's r of the drawn points.
      Significance the means of the drawn rows; the p value and verdict from the drawn difference and n. */
 import { run } from './appsych-lean-sweep-lib.mjs';
+import { layoutSrc } from './appsych-lean3-layout.mjs';
 const agreeSrc = `window.__agree = function(){
   const A = window.__sl2, s = A.S(), G = A.G(), out = [], SL = A.SL, St = window.ApPsychStats;
   const T = sel => [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length).map(e => e.textContent.trim());
@@ -64,7 +65,8 @@ const agreeSrc = `window.__agree = function(){
     if (document.querySelectorAll('.sl2-gd').length !== 2 * A.NS[s.n]) out.push('dots ' + document.querySelectorAll('.sl2-gd').length);
     if (!T('.sl2-gmtx').includes('Mean 50.0')) out.push('silence mean');
   }
-  return { out, n: 4 };
+  ${layoutSrc('.sl2', '.sl2-scene')}.forEach(m => out.push(m));
+  return { out, n: 7 };
 };`;
 const S = (o, label, extra) => Object.assign({ label, go: `window.__sl2.set(${JSON.stringify(Object.assign({ now: true }, o))});` }, extra || {});
 const states = [

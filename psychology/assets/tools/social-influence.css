@@ -67,6 +67,8 @@
 .si2 .tk2-tabs.is-big .tk2-tab-n{width:21px;height:21px;font-size:11.5px;}
 @media (max-width:1500px){ .si2 .tk2-tabs.is-big .tk2-tab{flex:1 1 18%;font-size:14px;} }
 @media (max-width:640px){ .si2 .tk2-tabs.is-big .tk2-tab{flex:1 1 18%;min-width:0;padding:0 4px;min-height:40px;} .si2 .tk2-tabs.is-big .tk2-tab-n{display:none;} }
+/* five tabs a row on a phone: the longest label ("Dissonance") must fit inside its pill (review S10) */
+@media (max-width:440px){ .si2 .tk2-tabs.is-big{gap:4px;row-gap:5px;} .si2 .tk2-tabs.is-big .tk2-tab{padding:0 2px;font-size:12.5px;letter-spacing:-.01em;} }
 .si2-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:var(--si2-k0);}
 .si2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
 @media (max-width:1023px){ .si2-scene{flex:none;height:min(66vw,560px);min-height:460px;} }

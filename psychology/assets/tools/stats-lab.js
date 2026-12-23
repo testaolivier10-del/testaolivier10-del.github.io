@@ -42,7 +42,13 @@
   function tlines(x, y, ls, cls, anchor, fs, gap){ gap = gap || Math.round(fs * 1.35); return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + ' font-size="' + fs + '">' + ls.map(function(l, i){ return '<tspan x="' + r1(x) + '"' + (i ? ' dy="' + gap + '"' : '') + '>' + esc(l) + '</tspan>'; }).join('') + '</text>'; }
   function txtIn(x, y, s, cls, fs, x0, x1, anchor){ var w = textW(s, fs, 800) / 2 + 2; return txt(clamp(x, x0 + w, x1 - w), y, s, cls, 'middle', fs); }
   function pill(x, y, s, cls, fs){ fs = fs || 13; var w = Math.ceil(textW(s, fs, 800)) + 18, h = fs + 12, x0 = x - w / 2; return '<g class="sl2-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' + txt(x, y + fs * 0.36, s, '', 'middle', fs) + '</g>'; }
-  function sign(bb, t, on, fs){ return '<rect class="sl2-sign' + (on ? ' is-on' : '') + '" x="' + r1(bb[0]) + '" y="' + r1(bb[1]) + '" width="' + r1(bb[2]) + '" height="' + r1(bb[3]) + '" rx="9"/>' + txt(bb[0] + (bb[2] - 26) / 2 + 2, bb[1] + bb[3] / 2 + 5, t, 'sl2-signtx', 'middle', fs || 13); }
+  /* a sign under a tap target: the text is centered in the part left of the kit's hand badge (26 px at 5 px from
+     the right edge, plus a 5 px gap) and shrinks down to 11 px rather than run under it (review S10) */
+  function sign(bb, t, on, fs){
+    fs = fs || 13; var room = bb[2] - 44, w = textW(t, fs, 800);
+    if(w > room) fs = Math.max(11, Math.floor(fs * room / w * 10) / 10);
+    return '<rect class="sl2-sign' + (on ? ' is-on' : '') + '" x="' + r1(bb[0]) + '" y="' + r1(bb[1]) + '" width="' + r1(bb[2]) + '" height="' + r1(bb[3]) + '" rx="9"/>' + txt(bb[0] + 8 + room / 2, bb[1] + bb[3] / 2 + fs * 0.38, t, 'sl2-signtx', 'middle', fs);
+  }
   function boardBg(B, title, foot){
     return '<rect class="sl2-board" x="' + r1(B.x) + '" y="' + r1(B.y) + '" width="' + r1(B.w) + '" height="' + r1(B.h) + '" rx="14"/><rect class="sl2-pin" x="' + r1(B.x + B.w / 2 - 22) + '" y="' + r1(B.y - 4) + '" width="44" height="9" rx="3"/>' +
       (title ? txt(B.x + 16, B.y + 30, title, 'sl2-bt', 'start', 15) : '') + (foot ? txt(B.x + 16, B.y + B.h - 14, foot, 'sl2-foot', 'start', 12) : '');
@@ -118,7 +124,7 @@
       tag: function(v){ return v < 4 ? 'Tail to the left' : v > 4 ? 'Tail to the right' : 'No tail'; }, tagSide: function(){ return 'down'; },
       valuetext: function(v){ return skSay(v); }, onStart: function(){ used('sk'); }, onInput: function(v){ st.sk = v; tgSkew(); say(skSay(v)); } });
     var hX = K.handle(layer, { key: 'appsych-sl-x', label: 'Your score', value: st.x, min: 0, max: 1000, step: 1, chip: false, dir: function(){ return 0; }, bounds: bounds,
-      at: function(v){ return G && G.P ? [G.P.X(v), G.P.y0 + 22] : [0, 0]; }, pick: function(x){ return G && G.P ? Math.round(clamp(G.P.V(x), SCL().min, SCL().max)) : null; },
+      at: function(v){ return G && G.P ? [G.P.X(v), G.P.y0 + 98] : [0, 0]; }, pick: function(x){ return G && G.P ? Math.round(clamp(G.P.V(x), SCL().min, SCL().max)) : null; },
       keys: function(v, k, sh){ return stepKey(v, k, sh, 1, SCL().sd, SCL().min, SCL().max); },
       tag: function(v){ return 'You: ' + v; }, tagSide: function(){ return 'down'; },
       valuetext: function(v){ return normSay(v); }, onStart: function(){ used('x'); }, onInput: function(v){ st.x = v; tgNorm(); say(normSay(v)); } });
@@ -128,7 +134,7 @@
       tag: function(v){ return 'r = ' + f1(v / 10); }, tagSide: function(){ return 'left'; },
       valuetext: function(v){ return corrSay(v); }, onStart: function(){ used('r'); }, onInput: function(v){ st.r = v; tgCorr(); say(corrSay(v)); } });
     var tPair = K.tap(layer, { key: null, label: 'Change the two variables', box: [0, 0, 1, 1], onClick: function(){ used('pair'); st.pair = (st.pair + 1) % SL.PAIRS.length; Tg.pts = Dr.pts = corrPts(st.r); paint(); say(corrSay(st.r)); } });
-    var tThird = K.tap(layer, { key: null, label: 'Show a third variable that could cause both', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('third'); st.third = !st.third; tThird.pressed(st.third); setT('third', st.third ? 1 : 0, 1); say(st.third ? thirdOf() + ' could raise or lower both, so the correlation alone cannot show cause.' : 'Third variable hidden.'); } });
+    var tThird = K.tap(layer, { key: null, label: 'Show a third variable that could cause both', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('third'); st.third = !st.third; tThird.pressed(st.third); setT('third', st.third ? 1 : 0, 1); say(st.third ? thirdSay() : 'Third variable hidden.'); } });
     var hD = K.handle(layer, { key: 'appsych-sl-d', label: 'Difference between the group means', value: st.diff, min: 0, max: 24, step: 1, chip: false, dir: function(){ return 0; }, bounds: bounds,
       at: function(v){ return G && G.L.sig ? [G.P.X(50 + v / 2), G.L.sig.my] : [0, 0]; }, pick: function(x){ return G && G.L.sig ? Math.round(clamp((G.P.V(x) - 50) * 2, 0, 24)) : null; },
       tag: function(v){ return 'Mean ' + f1(50 + v / 2); }, tagSide: function(){ return 'down'; },
@@ -154,7 +160,10 @@
     function rNow(){ var p = Dr.pts ? xsNow().map(function(x, i){ return [x, Dr.pts[i]]; }) : corrPts(st.r); return E('r', [p]); }
     function xsNow(){ return corrPts(st.r).map(function(p){ return p[0]; }); }
     function corrSay(v){ var r = v / 10; return 'r = ' + f2(r) + ': ' + S.describe(r) + '. It does not show that one variable causes the other.'; }
-    function thirdOf(){ return ['Interest in the subject', 'Stress', 'Age'][st.pair] || 'A third variable'; }
+    /* a third variable that fits the sign of r (review S9): one that raises both for a positive r, one that raises one
+       and lowers the other for a negative r; with r near 0 there is no pattern to explain */
+    function thirdOf(){ var r = st.r / 10; if(Math.abs(r) < 0.1) return null; var T = [['Interest in the subject', 'Test anxiety'], ['Free time', 'Stress'], ['Sex', 'Age']][st.pair]; return T ? T[r > 0 ? 0 : 1] : 'A third variable'; }
+    function thirdSay(){ var t = thirdOf(); return t ? t + ' could ' + (st.r > 0 ? 'raise both' : 'raise one and lower the other') + ', so the correlation alone cannot show cause.' : 'With r near 0 there is no pattern for a third variable to explain.'; }
     function sigNow(diff){ return SL.sigStats(diff, NS[st.n], 10); }
     function pTxt(p){ return p < 0.001 ? 'p < .001' : 'p = ' + String(M.fixed(p, p < 0.01 ? 3 : 2)).replace(/^0/, ''); }
     function sigSay(v){ var s = sigNow(v / 2); return 'Difference ' + f1(v / 2) + ' points with ' + NS[st.n] + ' per group: ' + pTxt(s.p) + ', ' + (s.p < 0.05 ? 'statistically significant' : 'not statistically significant') + '; effect size d = ' + f2(s.d) + ' (' + SL.dWord(s.d) + ').'; }
@@ -259,7 +268,7 @@
     function dNormal(){
       var S0 = G.S, o = [], ph = G.ph, b = SCL(), x = Dr.x;
       o.push('<rect class="sl2-gym" x="' + r1(S0.x) + '" y="' + r1(S0.y) + '" width="' + r1(S0.w) + '" height="' + r1(S0.h) + '" rx="14"/>');
-      var Pa = axis(S0.x + (ph ? 20 : 34), S0.x + S0.w - (ph ? 20 : 34), S0.y + S0.h * 0.68, b.mean - 3.5 * b.sd, b.mean + 3.5 * b.sd); G.P = Pa;
+      var Pa = axis(S0.x + (ph ? 20 : 34), S0.x + S0.w - (ph ? 20 : 34), S0.y + S0.h * (ph ? 0.63 : 0.66), b.mean - 3.5 * b.sd, b.mean + 3.5 * b.sd); G.P = Pa;
       o.push(txt(S0.x + 16, S0.y + 26, b.name + ': mean ' + b.mean + ', SD ' + b.sd, 'sl2-title', 'start', ph ? 13 : 14));
       // 200 people in columns a quarter SD wide
       var colW = (Pa.X(b.mean + b.sd / 4) - Pa.X(b.mean)), s = Math.min(colW * 0.95, 22), cols = {}, lit = 0;
@@ -270,6 +279,8 @@
       var BANDS = [[0, 1, '34%'], [1, 2, '13.5%'], [2, 3, '2.35%']];
       BANDS.forEach(function(bd){ [1, -1].forEach(function(sg){ var a = Pa.X(b.mean + sg * bd[0] * b.sd), c2 = Pa.X(b.mean + sg * bd[1] * b.sd); if(ph && bd[0] === 2) return; o.push(txt((a + c2) / 2, Pa.y0 + 24, bd[2], 'sl2-band', 'middle', ph && bd[0] === 1 ? 11 : 12)); }); });
       var yx = Pa.X(x);
+      // the knob's own track under the labels
+      o.push('<line class="sl2-qtrack" x1="' + r1(Pa.x0) + '" x2="' + r1(Pa.x1) + '" y1="' + r1(Pa.y0 + 98) + '" y2="' + r1(Pa.y0 + 98) + '"/>');
       o.push('<line class="sl2-you" x1="' + r1(yx) + '" x2="' + r1(yx) + '" y1="' + r1(Pa.y0 - S0.h * (ph ? 0.42 : 0.5)) + '" y2="' + r1(Pa.y0) + '"/>');
       var n = normAt(Math.round(x));
       if(!raf || Math.abs(x - st.x) < 0.01) o.push(txtIn(yx, Pa.y0 - S0.h * (ph ? 0.42 : 0.5) - 10, lit + ' of 200 score lower', 'sl2-lit', 13, S0.x, S0.x + S0.w));
@@ -293,15 +304,15 @@
       var gx = S0.x + S0.w - (ph ? 34 : 50), px0 = S0.x + (ph ? 62 : 66), px1 = gx - (ph ? 40 : 60), py0 = S0.y + S0.h - (ph ? 56 : 70), py1 = S0.y + (ph ? 70 : 64);
       var X = function(v){ return lerp(px0, px1, (v - pr.xs[0]) / (pr.xs[1] - pr.xs[0])); }, Y = function(v){ return lerp(py0, py1, (v - pr.ys[0]) / (pr.ys[1] - pr.ys[0])); };
       o.push('<rect class="sl2-plotbg" x="' + r1(px0) + '" y="' + r1(py1) + '" width="' + r1(px1 - px0) + '" height="' + r1(py0 - py1) + '"/>');
-      for(var k = 0; k <= 4; k++){ var gxx = lerp(px0, px1, k / 4), gyy = lerp(py0, py1, k / 4); o.push('<line class="sl2-gridl" x1="' + r1(gxx) + '" x2="' + r1(gxx) + '" y1="' + r1(py0) + '" y2="' + r1(py1) + '"/><line class="sl2-gridl" x1="' + r1(px0) + '" x2="' + r1(px1) + '" y1="' + r1(gyy) + '" y2="' + r1(gyy) + '"/>' + txt(gxx, py0 + 18, String(M.round(lerp(pr.xs[0], pr.xs[1], k / 4), pr.xd)), 'sl2-tick', 'middle', 12) + txt(px0 - 8, gyy + 4, String(M.round(lerp(pr.ys[0], pr.ys[1], k / 4), 1)), 'sl2-tick', 'end', 12)); }
-      o.push(txt((px0 + px1) / 2, py0 + 40, pr.x, 'sl2-axt', 'middle', 13) + txt(px0 - (ph ? 46 : 48), (py0 + py1) / 2, pr.y, 'sl2-axt', 'middle', 13, ' transform="rotate(-90 ' + r1(px0 - (ph ? 46 : 48)) + ' ' + r1((py0 + py1) / 2) + ')"'));
+      for(var k = 0; k <= 4; k++){ var gxx = lerp(px0, px1, k / 4), gyy = lerp(py0, py1, k / 4); o.push('<line class="sl2-gridl" x1="' + r1(gxx) + '" x2="' + r1(gxx) + '" y1="' + r1(py0) + '" y2="' + r1(py1) + '"/><line class="sl2-gridl" x1="' + r1(px0) + '" x2="' + r1(px1) + '" y1="' + r1(gyy) + '" y2="' + r1(gyy) + '"/>' + txt(gxx, py0 + 24, String(M.round(lerp(pr.xs[0], pr.xs[1], k / 4), pr.xd)), 'sl2-tick', 'middle', 12) + txt(px0 - 8, gyy + 4, String(M.round(lerp(pr.ys[0], pr.ys[1], k / 4), 1)), 'sl2-tick', 'end', 12)); }
+      o.push(txt((px0 + px1) / 2, py0 + 50, pr.x, 'sl2-axt', 'middle', 13) + txt(px0 - (ph ? 46 : 48), (py0 + py1) / 2, pr.y, 'sl2-axt', 'middle', 13, ' transform="rotate(-90 ' + r1(px0 - (ph ? 46 : 48)) + ' ' + r1((py0 + py1) / 2) + ')"'));
       xs.forEach(function(x, i){ var cx = X(x), cy = clamp(Y(ys[i]), py1 + 6, py0 - 6); o.push('<circle class="sl2-pt" cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + (ph ? 6 : 7.5) + '"/>'); });
       // the gauge for r
       var g1 = py0, g0 = py1; G.L.g = [gx, g1, g0];
       o.push('<line class="sl2-gauge" x1="' + r1(gx) + '" x2="' + r1(gx) + '" y1="' + r1(g0) + '" y2="' + r1(g1) + '"/>');
-      [-1, -0.5, 0, 0.5, 1].forEach(function(v){ var yy = lerp(g1, g0, (v + 1) / 2); o.push('<line class="sl2-tickl" x1="' + r1(gx + 6) + '" x2="' + r1(gx + 14) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + txt(gx + 16, yy + 4, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), 'sl2-tick', 'start', ph ? 11 : 12)); });
+      [-1, -0.5, 0, 0.5, 1].forEach(function(v){ var yy = lerp(g1, g0, (v + 1) / 2), ky = lerp(g1, g0, (st.r / 10 + 1) / 2); if(Math.abs(yy - ky) < 26) return; o.push('<line class="sl2-tickl" x1="' + r1(gx + 6) + '" x2="' + r1(gx + 14) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + txt(gx + 16, yy + 4, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), 'sl2-tick', 'start', ph ? 11 : 12)); });
       var third = Dr.third || 0;
-      if(third > 0.02){ var tx = (px0 + px1) / 2, ty = py1 + 24, lab = thirdOf() + '?'; o.push('<g opacity="' + r1(third * 100) / 100 + '"><rect class="sl2-third" x="' + r1(tx - textW(lab, 13, 800) / 2 - 12) + '" y="' + r1(ty - 16) + '" width="' + r1(textW(lab, 13, 800) + 24) + '" height="28" rx="14"/>' + txt(tx, ty + 3, lab, 'sl2-thirdtx', 'middle', 13) + '<path class="sl2-arrow" d="M' + r1(tx - 30) + ' ' + r1(ty + 12) + ' Q' + r1(px0 + 10) + ' ' + r1(ty + 40) + ' ' + r1(px0 + 4) + ' ' + r1((py0 + py1) / 2 - 30) + '"/><path class="sl2-arrow" d="M' + r1(tx) + ' ' + r1(ty + 12) + ' Q' + r1(tx + 10) + ' ' + r1(py0 - 40) + ' ' + r1(tx + 4) + ' ' + r1(py0 - 6) + '"/></g>'); }
+      if(third > 0.02){ var tx = (px0 + px1) / 2, ty = py1 + 24, t3 = thirdOf(), lab = t3 ? t3 + '?' : 'No pattern to explain'; o.push('<g opacity="' + r1(third * 100) / 100 + '"><rect class="sl2-third" x="' + r1(tx - textW(lab, 13, 800) / 2 - 12) + '" y="' + r1(ty - 16) + '" width="' + r1(textW(lab, 13, 800) + 24) + '" height="28" rx="14"/>' + txt(tx, ty + 3, lab, 'sl2-thirdtx', 'middle', 13) + (t3 ? '<path class="sl2-arrow" d="M' + r1(tx - 30) + ' ' + r1(ty + 12) + ' Q' + r1(px0 + 10) + ' ' + r1(ty + 40) + ' ' + r1(px0 + 4) + ' ' + r1((py0 + py1) / 2 - 30) + '"/><path class="sl2-arrow" d="M' + r1(tx) + ' ' + r1(ty + 12) + ' Q' + r1(tx + 10) + ' ' + r1(py0 - 40) + ' ' + r1(tx + 4) + ' ' + r1(py0 - 6) + '"/>' : '') + '</g>'); }
       G.L.pair = ph ? [S0.x + 8, S0.y + 8, 132, 34] : [S0.x + 12, S0.y + 12, 150, 36];
       G.L.third = ph ? [S0.x + S0.w - 168, S0.y + 8, 160, 34] : [S0.x + S0.w - 196, S0.y + 12, 182, 36];
       o.push(sign(G.L.pair, 'Change data') + sign(G.L.third, 'Third variable', st.third));
@@ -341,7 +352,7 @@
       [-12, -6, 0, 6, 12].forEach(function(v){ o.push('<line class="sl2-tickl" x1="' + r1(R.X(v)) + '" x2="' + r1(R.X(v)) + '" y1="' + r1(rY) + '" y2="' + r1(rY + 6) + '"/>' + txt(R.X(v), rY + 20, (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), 'sl2-tick', 'middle', 12)); });
       var dx = R.X(Math.min(12, diff)); o.push(flag(dx, rY, rY - 40, s.p < 0.05 ? 'is-sig' : 'is-non'));
       o.push(txtIn(dx, rY + 48, 'Our difference ' + f1(diff), 'sl2-diff', 12, S0.x, S0.x + S0.w));
-      G.L.n = ph ? [S0.x + S0.w - 150, S0.y + 34, 142, 34] : [S0.x + S0.w - 196, S0.y + 12, 182, 36];
+      G.L.n = ph ? [S0.x + S0.w - 204, S0.y + 34, 196, 34] : [S0.x + S0.w - 196, S0.y + 12, 182, 36];
       o.push(sign(G.L.n, 'People per group: ' + n));
       return o.join('');
     }

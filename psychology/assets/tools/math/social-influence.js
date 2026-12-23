@@ -49,8 +49,12 @@
     partner: 5.5,
     everOnce: 74
   };
+  /* Asch's ally was tested with a majority of about six or more, so the ally is drawn only from 6 people up
+     (review 2026-12-23); below that the board says "not run". */
+  var ALLY_MIN = 6;
   function aschPct(n, partner){
-    if(partner && n > 0) return ASCH.partner;
+    if(partner && n >= ALLY_MIN) return ASCH.partner;
+    if(partner && n > 0) return null;
     var z = ASCH.sizes;
     if(n <= 0) return z[0][1];
     for(var i = 1; i < z.length; i++) if(n <= z[i][0]){ var a = z[i - 1], b = z[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); }
@@ -132,6 +136,7 @@
     fae: '# judged someone else\'s behavior by personality and did not weigh the situation',
     actorObserver: '# explained the same behavior by the situation for #self and by personality for someone else',
     selfServing: '# took credit for a success and blamed a failure on the situation',
+    situational: '# weighed the other person\'s circumstances instead of blaming character',
     dissonance: '# acted against #p own attitude and then changed the attitude to fit the action',
     confirmation: '# paid attention to what fit #p belief and overlooked what did not',
     perseverance: '# kept a belief even after the evidence for it was shown to be false',
@@ -202,11 +207,11 @@
     foot: [
       'A volunteer asks # to sign a small petition. A week later, the same group asks #o to volunteer every Saturday, and # agrees.',
       'A neighbor asks # to water a plant for one day. A month later, the neighbor asks #o to care for the whole garden for two weeks, and # agrees.',
-      'A charity asks # to wear a small pin for a day. A week later, it asks for a $50 donation, and # gives it.',
+      'A charity asks # to sign a short pledge card. A week later, it asks for a $50 donation, and # gives it.',
       'A classmate borrows one page of #p notes, then later asks to borrow the whole notebook for the weekend, and # says yes.',
       'A caller asks # two quick survey questions, then asks for a 30-minute interview, and # agrees.',
       'A friend asks # for a ride to the corner, then asks to be driven across town, and # agrees.',
-      'A company gets # to try a free one-day trial, then asks #o to sign up for a full year, and # signs up.',
+      'A company asks # to answer one quick question about its app, then asks #o to sign up for a full year, and # signs up.',
       '# agrees to put a small "Drive safely" card in a window. Two weeks later, # agrees to put a large sign on the lawn too.',
       'A coworker asks # to cover a 10-minute break, then later asks #o to take a whole shift, and # agrees.',
       'A club asks # to like its page, then asks #o to help run its booth all day, and # agrees.'
@@ -225,7 +230,7 @@
     ],
     reciprocity: [
       'A store gives # a free sample of cheese. # then feels obliged to buy something.',
-      'A charity mails # a free notepad along with a request to donate. # feels # should send money.',
+      'A charity mails # a free notepad along with a request to donate. # feels #s should send money.',
       'A classmate spends an evening helping # study. Later, when the classmate asks for help moving, # feels #s must say yes.',
       'A waiter leaves a small chocolate with the check. # leaves a bigger tip than usual.',
       'A neighbor brings # homemade cookies. A week later, # offers to carry the neighbor\'s groceries, feeling #s owes it.',
@@ -243,7 +248,7 @@
       '# assumes a famous athlete must be wise about politics.',
       '# believes a friendly mechanic must also be the most skilled one in town.',
       'On a jury, # assumes an attractive defendant is less likely to be guilty.',
-      'Because a new classmate is funny, # assumes she must also be smart.',
+      'Because a new classmate is funny, # assumes the classmate must also be smart.',
       '# trusts a cereal brand more because the person on the box is good-looking.',
       '# assumes a confident speaker must also know a lot about the topic.'
     ],
@@ -266,13 +271,13 @@
     calm: [
       'Smoke begins to seep into a waiting room. # is unsure whether it is serious and glances at the {n} others, who keep filling out forms calmly, so # decides it must be nothing.',
       '# hears shouting from an apartment but cannot tell whether it is a fight or a loud TV. Seeing {n} neighbors on the stairs looking unconcerned, # decides it is not an emergency.',
-      'A man lies very still on a park bench. # is unsure whether he is ill or asleep, and since the {n} people nearby seem unbothered, # concludes he is just napping.',
+      'A man lies very still on a park bench. # is unsure whether the man is ill or asleep, and since the {n} people nearby seem unbothered, # concludes the man is just napping.',
       'A beeping alarm goes off in a lecture hall. # cannot tell whether it is real, and the {n} students nearby keep taking notes, so # stays seated.',
       'A loud bang outside a cafe could be fireworks or something worse. The {n} other customers keep chatting, so # decides it was fireworks.',
       '# sees a child shouting at an adult in a parking lot and cannot tell whether it is a tantrum or trouble. Seeing {n} other shoppers pay no attention, # assumes it is just a tantrum.',
       'Water drips from a ceiling light in a classroom. # wonders whether it is dangerous, but the {n} classmates seem calm, so # assumes it is fine.',
       '# catches a faint smell of gas in a hallway but is not sure. {n} neighbors walk by without reacting, so # decides #s must be imagining it.',
-      'A woman on a train sways and sits down on the floor. # cannot tell whether she is unwell or just tired; the {n} other riders look on calmly, so # decides she is fine.',
+      'A woman on a train sways and sits down on the floor. # cannot tell whether the woman is unwell or just tired; the {n} other riders look on calmly, so # decides the woman is fine.',
       'During a storm, a siren sounds that # does not recognize. The {n} other people in the store keep shopping, so # concludes it is not a warning that matters.'
     ],
     facilEasy: [
@@ -347,30 +352,30 @@
     ],
     fae: [
       'A driver cuts # off on the highway. # mutters, "What a selfish jerk."',
-      'A new coworker is quiet in her first meeting. # decides, "She must be shy," without thinking about her being new.',
+      'A new coworker is quiet in a first meeting. # decides, "That coworker must be shy," without thinking about the coworker being new.',
       'A waiter forgets #p order. # decides the waiter is lazy, without noticing the restaurant is packed and short-staffed.',
       'A classmate gives a dull speech on a topic the teacher assigned. # thinks, "He is just a boring person."',
-      'A cashier is short with # at the end of a twelve-hour shift. # concludes she is a rude person.',
+      'A cashier is short with # at the end of a twelve-hour shift. # concludes the cashier is a rude person.',
       'A player misses an easy shot in the rain. # yells that the player is useless.',
       '# sees a student trip on a wet staircase and thinks, "What a clumsy person."',
       'A new neighbor does not wave back while carrying heavy boxes. # decides the neighbor is unfriendly.',
-      'An actor plays a cruel villain on TV. # assumes she must be mean in real life.',
-      'A student falls asleep in an early class. # decides he is lazy, not knowing he works nights.',
-      'A support agent reads from a required script in a flat voice. # thinks she is cold and uncaring.',
+      'An actor plays a cruel villain on TV. # assumes the actor must be mean in real life.',
+      'A student falls asleep in an early class. # decides the student is lazy, not knowing the student works nights.',
+      'A support agent reads from a required script in a flat voice. # thinks the agent is cold and uncaring.',
       'A bus driver closes the door just as a runner arrives. # decides the driver is heartless, not knowing the bus is behind schedule.'
     ],
     actorObserver: [
       'When # skips a party, it is because #s had a long day. When a friend skips one, # decides the friend is antisocial.',
-      '# honks because the light turned green. When another driver honks, # thinks he is aggressive.',
-      '# chose a major because of a great teacher in high school. # thinks a roommate chose hers because she is ambitious.',
-      '# orders a big dessert because it has been a long day. When a stranger does the same, # thinks he has no self-control.',
+      '# honks because the light turned green. When another driver honks, # thinks that driver is aggressive.',
+      '# chose a major because of a great teacher in high school. # thinks a roommate chose a major only out of ambition.',
+      '# orders a big dessert because it has been a long day. When a stranger does the same, # thinks the stranger has no self-control.',
       '# talks loudly on the phone because the bus is noisy. When someone else does, # thinks that person is rude.',
-      '# was quiet in a meeting because #s was tired. When a coworker is quiet, # takes it as a sign he is shy.',
+      '# was quiet in a meeting because #s was tired. When a coworker is quiet, # takes it as a sign the coworker is shy.',
       '# runs a yellow light while rushing to pick up a sibling. When another driver does it, # thinks that driver is reckless.',
-      '# changes seats in class because of the glare. When a classmate changes seats, # decides she is picky.',
-      '# checks #p phone at dinner because of a family text. When a friend does, # decides the friend is hooked on her phone.',
+      '# changes seats in class because of the glare. When a classmate changes seats, # decides the classmate is picky.',
+      '# checks #p phone at dinner because of a family text. When a friend does, # decides the friend is hooked on the phone.',
       '# stays up late because of a deadline. # assumes a roommate who stays up late is just disorganized.',
-      '# snaps at a sibling because #s slept badly. When the sibling snaps back, # calls her mean.',
+      '# snaps at a sibling because #s slept badly. When the sibling snaps back, # calls the sibling mean.',
       '# wears sweatpants to class because #p jeans are in the wash. To #o, a classmate in sweatpants seems lazy.'
     ],
     selfServing: [
@@ -386,6 +391,20 @@
       '# wins a debate and credits #p preparation. After losing the next one, # blames unfair judges.',
       'When #p project gets praise, # says #s worked hard. When the next one is criticized, # says #p group let #o down.',
       '# guesses a quiz answer right and says #s knew it all along. After guessing wrong, # says the question was a trick.'
+    ],
+    situational: [
+      'A waiter forgets #p order. Looking around the packed restaurant, # decides the staff must be stretched thin tonight.',
+      'A classmate gives a dull speech. # remembers that the teacher assigned everyone the same dry topic, and blames the topic.',
+      'A new coworker is quiet in a first meeting. # figures that almost anyone would be quiet on day one.',
+      'A cashier is short with # near the end of a long, busy shift. # decides the shift must have been exhausting.',
+      'A driver cuts # off, then swerves into the hospital entrance. # guesses the driver was rushing to an emergency.',
+      'A player misses an easy shot on a field soaked by rain. # says the conditions made it hard for anyone.',
+      'A neighbor does not wave back while carrying heavy boxes. # figures the neighbor\'s hands were full.',
+      'A student falls asleep in an early class. # wonders whether the student works a night job and is worn out.',
+      'A bus driver closes the door just as a runner arrives. # notices the bus is running late and decides the driver has a schedule to keep.',
+      'A friend snaps at # during exam week. # puts it down to the stress of exams.',
+      'A teammate shows up late to practice. # hears about a crash on the highway and decides the traffic held the teammate up.',
+      'A support agent reads from a script in a flat voice. # figures the company requires the script.'
     ],
     dissonance: [
       '# spends a whole Saturday on a dull volunteer task for no pay. Afterward, # tells friends the work was actually very meaningful.',
@@ -404,10 +423,10 @@
     confirmation: [
       '# believes a full moon makes people act strangely, and remembers every odd night that had a full moon, but none of the ordinary ones.',
       'Sure that #p team\'s coach is great, # reads only the articles that praise the coach.',
-      '# thinks a new classmate is rude, and notices every time she does not say hello, but not the times she does.',
+      '# thinks a new classmate is rude, and notices every time the classmate does not say hello, but not the times the classmate does.',
       'Believing a supplement works, # searches online for "proof this supplement works" and stops at the first site that agrees.',
       '# is convinced that left-handed people are more creative, and keeps listing creative left-handers without checking right-handers.',
-      '# thinks #p sister is messy, and points out her untidy days while ignoring the tidy ones.',
+      '# thinks #p sister is messy, and points out the sister\'s untidy days while ignoring the tidy ones.',
       'Sure that a certain car brand breaks down often, # follows only the forums where owners complain.',
       '# believes #s is unlucky, and remembers every red light #s hits, but not the green ones.',
       'Expecting a teacher to grade harshly, # focuses on one low score and overlooks the many fair ones.',
@@ -442,7 +461,7 @@
     peripheral: [
       'Scrolling quickly, # decides #s likes a drink because a famous singer holds the can in the ad.',
       '# picks a toothpaste because its ad has upbeat music and smiling actors.',
-      '# agrees with a speaker mostly because he is good-looking and confident, without really listening to his points.',
+      '# agrees with a speaker mostly because the speaker is good-looking and confident, without really listening to the points made.',
       'Half-watching TV, # decides a phone must be great because the ad flashes "Number 1!" in big letters.',
       '# buys a snack because the package shows a cartoon character #s loved as a kid.',
       '# trusts a skin cream because the ad shows an actor wearing a lab coat.',
@@ -485,119 +504,215 @@
     if(!words){ words = ['more likely', 'less likely', 'about as likely']; dir = DIR_WORDS[dir] || dir; }
     return choice(key, label, words.map(function(w){ return { t: cap(w), ok: w === dir, why: w === dir ? whyRight : 'The research points the other way: ' + whyRight.charAt(0).toLowerCase() + whyRight.slice(1) }; }), '1.A', 'analyze');
   }
-  /* A research step: one true finding from the pool and three false ones; most of the time at least one false
-     one is as long as the true one, so the key is not given away by its length. */
+  /* A research step: one true finding from the pool and three false ones. Every entry is [text, feedback, topic].
+     The citation lives in the feedback, never in an option, and no option uses an absolute word ("every", "never",
+     "always", "only" and the like), so the key cannot be found by its form (review 2026-12-23, M1). A false finding
+     on the key's own topic (its mirror) is never shown beside it. Most of the time at least one false one is as long
+     as the true one, so the key is not given away by its length either. */
   function studyStep(r, key, label, st){
-    var t = r.pick(st.right), all = M.shuffle(r, st.wrongs), wr = all.slice(0, 3);
-    if(r() < 0.8 && !wr.some(function(w){ return w[0].length >= t.length; })){ var long = all.filter(function(w){ return w[0].length >= t.length; })[0]; if(long) wr[2] = long; }
-    return choice(key, label, [{ t: t, ok: true, why: 'That is what the research found.' }].concat(wr.map(function(w){ return { t: w[0], ok: false, why: w[1] }; })), '2.A', 'analyze');
+    var t = r.pick(st.right), all = M.shuffle(r, st.wrongs.filter(function(w){ return w[2] !== t[2]; })), wr = all.slice(0, 3);
+    if(r() < 0.8 && !wr.some(function(w){ return w[0].length >= t[0].length; })){ var long = all.filter(function(w){ return w[0].length >= t[0].length; })[0]; if(long) wr[2] = long; }
+    return choice(key, label, [{ t: t[0], ok: true, why: 'That is what the research found. ' + t[1] }].concat(wr.map(function(w){ return { t: w[0], ok: false, why: w[1] }; })), '2.A', 'analyze');
   }
-  function scene(r, cls){ var i = r.int(0, BANK[cls].length - 1); return { cls: cls, i: i, t: BANK[cls][i] }; }
+  /* A scene with the predict changes that fit it (FIT, below): scene(r, cls) -> { cls, i, t, fit }. */
+  function scene(r, cls){ var i = r.int(0, BANK[cls].length - 1); return { cls: cls, i: i, t: BANK[cls][i], fit: FIT[cls] ? FIT[cls][i] : null }; }
   function weighted(r, list){ var x = r(), a = 0; for(var i = 0; i < list.length; i++){ a += list[i][1]; if(x < a) return list[i][0]; } return list[list.length - 1][0]; }
   var AUD = ['while {n} coworkers watch', 'in front of {n} spectators', 'as {n} classmates look on', 'with {n} people watching closely', 'while {n} friends gather to watch'];
+  /* Pick one of the changes a scene lists; a text of 1 means the kind's default wording. */
+  function pickChange(r, sc, DEF){ var ids = Object.keys(sc.fit), id = r.pick(ids), t = sc.fit[id]; return { id: id, t: t === 1 ? DEF[id] : t }; }
+
+  /* ------------------------------------------------------------ the changes that fit each scene (review M3)
+     A predict step only draws a change from its scene's own list, so every change makes sense in the scene and
+     its key is right there: no uniform for an authority already in uniform, no "answers privately" where nobody
+     answers, no shouted "Help!" where there is no person in trouble. Indexes follow BANK[cls]. */
+  var CONF_DEF = {
+    partner: 'Before # answers, one of the others breaks from the group and says what # thinks.',
+    private: 'Everyone now answers privately, in writing, instead of in front of the others.',
+    smaller: 'Only one other person, not {n}, says this before #.',
+    larger: 'Instead of {n}, about {n2} people say this first, all agreeing.',
+    friends: 'The others are a group # badly wants to be accepted by.',
+    clear: 'The situation becomes clear, so # can easily see the right answer.',
+    experts: 'The others are known experts at exactly this kind of question.',
+    harder: 'The situation becomes even harder for # to judge.'
+  };
+  var OBEY_DEF = {
+    phone: 'The person giving the order leaves and gives it by phone instead.',
+    peers: 'Two other people given the same order refuse, in front of #.',
+    peersObey: 'Unlike before, # sees two other people given the same order obey it at once.',
+    office: 'The same order comes from a little-known firm in a run-down office building, not a famous, respected institution.'
+  };
+  var BY_DEF = {
+    alone: 'Only one person had been there to notice.',
+    more: 'Three times as many people had been there.',
+    named: 'Someone points at one onlooker and says, "You, in the red jacket, call for help."',
+    aloneMe: '# had been there alone, with no one else to watch.',
+    moreCalm: 'Three times as many people had been there, all just as calm.'
+  };
+  var FIT = {
+    normative: [
+      { partner: 'Before # votes, one of the others raises a hand for the right answer.', private: 'The poll is now taken privately, on paper, instead of by a show of hands.', smaller: 'Only one other student, not {n}, raises a hand for the wrong answer first.', larger: 'Instead of {n}, about {n2} students raise their hands for the wrong answer first.', friends: 1 },
+      { partner: 1, private: 1, smaller: 1, larger: 1 },
+      { partner: 'Before # speaks, one friend says the movie was boring.', smaller: 'Only one friend, not {n}, says the movie was great before # speaks.', larger: 'Instead of {n}, about {n2} friends say they loved it first.' },
+      { partner: 'One other player keeps wearing a different brand.', smaller: 'Only one other player, not all {n}, wears that brand.', larger: 'Instead of {n}, about {n2} players on the team wear that brand.' },
+      { partner: 'Before # chooses, one of the others picks the cola # thinks tastes better.', private: 'Everyone now marks a choice privately on a card.', smaller: 'Only one classmate, not {n}, picks that cola first.', larger: 'Instead of {n}, about {n2} classmates pick that cola first.', friends: 1 },
+      { partner: 'Before # answers, one teammate says Canberra.', private: 'Each teammate now writes an answer privately instead of saying it.', smaller: 'Only one teammate, not {n}, says Sydney first.' },
+      { partner: 'One coworker starts speaking up in meetings when disagreeing.', private: 'Ideas are now collected through an anonymous online form instead of in the meeting.' },
+      { partner: 'One of the friends does not laugh either.', smaller: 'Only one friend, not {n}, laughs at the joke.' },
+      { partner: 'Before # answers, one student gives the song a 5.', private: 'Ratings are now written privately on cards.', smaller: 'Only one student, not {n}, gives it a 9 before #.', larger: 'Instead of {n}, about {n2} students give it a 9 first.', friends: 1 },
+      { partner: 'Before # answers, one of the others says line C.', private: 'Everyone now writes the answer privately instead of saying it out loud.', smaller: 'Only one person, not {n}, says line A before #.', larger: 'Instead of {n}, about {n2} people say line A first.', friends: 1 },
+      { partner: 'Before # posts, one friend writes that the rule is unfair.', private: 'The class is asked about the rule in an anonymous poll instead of the group chat.', smaller: 'Only one friend, not {n}, praises the rule in the chat.', larger: 'Instead of {n}, about {n2} friends praise the rule in the chat.' },
+      { partner: 'Before # speaks, one relative says the dish is mild.', smaller: 'Only one relative, not {n}, says the dish is too spicy.' },
+      { partner: 'Before # answers, one classmate gives the answer # worked out.', private: 'Everyone now writes the answer privately instead of saying it.', smaller: 'Only one classmate, not {n}, gives the other answer first.', larger: 'Instead of {n}, about {n2} classmates give the other answer first.', friends: 1 },
+      { partner: 'One friend says the map shows the shorter trail is shorter.', smaller: 'Only one friend, not {n}, insists the shorter trail is longer.' }
+    ],
+    informational: [
+      { partner: 'One of the other hikers takes the right fork instead.', clear: 'The fog lifts, and the trail sign is easy to read.', experts: 'The other hikers are park rangers who know these trails.', harder: 'The fog gets even thicker, so # can barely see the trail.' },
+      { clear: 'An email from the boss spells out the dress code for the visit.' },
+      { clear: 'A card at each seat shows which fork to use first.', experts: 'The other guests are known experts on table manners in this country.' },
+      { partner: 'One of the others gives a very different estimate first.', experts: 'The others are known experts at judging distances in the dark.', harder: 'The light becomes even fainter and harder to judge.' },
+      { partner: 'One rider near # stays on the train.', clear: 'The announcement is repeated clearly on a screen.', harder: 'The next announcement is even harder to make out.' },
+      { partner: 'One of the others heads right instead.', clear: 'Lit exit signs point the way.' },
+      { partner: 'One classmate explains why they chose A instead.', clear: 'The teacher gives a hint that makes the answer easy to see.', experts: 'The classmates who chose B are the best in the class at this topic.', harder: 'The question is reworded so it is even harder to follow.' },
+      { clear: 'A trusted review site shows both restaurants\' ratings.', experts: 'The people waiting are local food critics.' },
+      { partner: 'One visitor nearby puts the camera away.', clear: 'A sign at the door says whether photos are allowed.', experts: 'The visitors taking pictures are museum staff.' },
+      { partner: 'One of the others chooses the right one first.', clear: 'The two shades are made very different, so the darker one is easy to see.', experts: 'The others are known experts at judging shades.', harder: 'The two shades are made even more alike.' },
+      { clear: 'A sign in the hall points to the lunchroom.' },
+      { clear: 'The menu prints the usual tip for the country.' },
+      { partner: 'One classmate picks a different answer first.', experts: 'The classmates who chose it are known history buffs.' },
+      { clear: 'A poster on the wall shows how to tie in, step by step.', experts: 'The climbers nearby are the gym\'s instructors.' }
+    ],
+    obedience: [
+      { phone: 'The coach leaves and gives the order by phone instead.', peers: 'Two teammates given the same order stop running, in front of #.', peersObey: 'Unlike before, # sees two teammates given the same order keep running without a word.' },
+      { peers: 'Two other drivers told to move refuse, in front of #.', peersObey: 'Unlike before, # sees two other drivers told to move do it at once.' },
+      { phone: 'The manager leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', peersObey: 1, office: 'The same manager gives the order at a little-known firm in a run-down office building, not a famous company.' },
+      { phone: 'The teacher gives the order in a phone call instead of in person.', peers: 'Two classmates given the same order refuse, in front of #.' },
+      { peers: 'Two other patients told to skip breakfast eat anyway, in front of #.', office: 'The same doctor gives the order from a run-down clinic no one has heard of, not a well-known hospital.' },
+      { phone: 'The supervisor leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', peersObey: 1 },
+      { peers: 'Two other passengers told the same thing keep typing, in front of #.', peersObey: 'Unlike before, # sees two other passengers close their laptops at once.' },
+      { peers: 'Two other recruits given the same order refuse, in front of #.', peersObey: 1 },
+      { phone: 'The principal gives the order in a phone call instead of in person.', peers: 'Two other students told to take down their posters refuse, in front of #.' },
+      { peers: 'Two other swimmers ordered out stay in the pool, in front of #.', peersObey: 'Unlike before, # sees two other swimmers climb out at once.' },
+      { phone: 'The camp director leaves and gives the order by phone instead.', peers: 'Two other campers told the same thing refuse, in front of #.', peersObey: 1 },
+      { phone: 'The store manager leaves and gives the order by phone instead.', peers: 'Two coworkers given the same order refuse, in front of #.', office: 'The same manager gives the order at a run-down shop no one has heard of, not a well-known store.' },
+      { peers: 'Two other visitors told to leave stay put, in front of #.', peersObey: 'Unlike before, # sees two other visitors leave at once.' },
+      { peers: 'Two other people told to step back stay where they are, in front of #.', peersObey: 'Unlike before, # sees two other people step back at once.' }
+    ],
+    diffusion: [
+      { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 },
+      { alone: 'The message had gone to only one friend.', more: 'The message had gone to a group three times as large.', named: 'The message had named one friend and asked that friend directly.' },
+      { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 'Someone points at one onlooker and says, "You, in the red cap, call for help."' },
+      { alone: 'Only one classmate had been on the call.', more: 'Three times as many classmates had been on the call.', named: 'Another student had said one classmate\'s name and asked that classmate to tell the teacher.' },
+      { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 }, { alone: 1, more: 1, named: 1 },
+      { alone: 'The post had gone to only one neighbor.', more: 'The post had gone to a group three times as large.', named: 'The post had named one neighbor and asked that neighbor to knock.' }
+    ],
+    calm: [
+      { aloneMe: 1, moreCalm: 1, clear: 'The smoke turns thick and black, and flames show under the door.' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The shouting had clearly been a cry of "Help, call the police!"' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The man had clearly called out, "Help, I can\'t breathe!"' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The alarm had been followed by an announcement: "This is not a drill. Leave the building now."' },
+      { aloneMe: 1, moreCalm: 1, clear: 'Someone runs in shouting that a car has crashed outside and people are hurt.' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The child had clearly shouted, "Help! I don\'t know this man!"' },
+      { aloneMe: 1, moreCalm: 1, clear: 'Sparks start to fly from the wet light.' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The smell of gas becomes strong and unmistakable.' },
+      { aloneMe: 1, moreCalm: 1, clear: 'The woman had clearly said, "Please help me, I feel faint."' },
+      { aloneMe: 1, moreCalm: 1, clear: 'An alert on everyone\'s phone says a tornado warning is in effect: take shelter now.' }
+    ]
+  };
 
   /* ------------------------------------------------------------ research steps (pools, so the key is never one fixed sentence) */
   var CONF_STUDY = {
     right: [
-      'A 2023 replication in Switzerland found about 33% of answers went along, close to Asch\'s rate (Franzen and Mader, 2023).',
-      'A review of 133 line studies found conformity was higher in more collectivist cultures (Bond and Smith, 1996).',
-      'The same review found that conformity in US line studies had declined since the 1950s (Bond and Smith, 1996).',
-      'In Asch\'s own studies, about a quarter of participants never went along with the group on any critical trial.',
-      'Answering privately instead of aloud lowered conformity, a sign of normative influence (Deutsch and Gerard, 1955).'
+      ['A large 2023 replication in Switzerland found that about a third of answers still went along with the group.', 'Franzen and Mader (2023) found about 33%, close to Asch\'s rate.', 'replic'],
+      ['A review of 133 line studies found that conformity was higher in more collectivist cultures.', 'Bond and Smith (1996) reviewed 133 studies from 17 countries.', 'culture'],
+      ['A review of line studies found that conformity in US samples had declined since the 1950s.', 'Bond and Smith (1996) found the US rate fell over the decades.', 'trend'],
+      ['In Asch\'s own studies, about one participant in four kept to the correct answer throughout.', 'Asch (1956): about a quarter never went along; about three quarters went along at least once.', 'resist'],
+      ['Answering privately instead of aloud lowered conformity, a sign of normative influence.', 'Deutsch and Gerard (1955) found less conformity when answers were private.', 'private']
     ],
     wrongs: [
-      ['No one has repeated Asch\'s line study since the 1950s, so whether the result still holds up today is unknown.', 'It has been repeated many times, including a large replication in 2023.'],
-      ['Later line studies found that people went along with a wrong group on nearly every one of the critical trials they saw.', 'About a third of answers went along; about a quarter of people never did.'],
-      ['A large review found that conformity on the line task was about the same in every culture that was studied.', 'A review of 133 studies found it was higher in more collectivist cultures.'],
-      ['Conformity kept rising with every single person added to the group, even well past fifteen people in later studies.', 'It leveled off after about three or four people.'],
-      ['Later work showed that the participants had poor eyesight, which is the real reason so many chose the wrong lines.', 'People judging alone made errors on fewer than 1% of trials, so they could see the lines.'],
-      ['Giving answers privately instead of aloud made conformity rise sharply in the later studies that tested it.', 'Private answers lowered conformity, because there was no one to stand out in front of.']
+      ['A large 2023 replication in Switzerland found that about 5% of answers went along with the group, far below Asch\'s rate.', 'It found about 33%, close to Asch\'s rate (Franzen and Mader, 2023).', 'replic'],
+      ['Later line studies found that about 80% of answers on the critical trials went along with the wrong group.', 'About a third of answers went along, and about a quarter of people did not go along at all.', 'rate'],
+      ['A review of 133 line studies found that conformity was higher in more individualist cultures.', 'It was higher in more collectivist cultures (Bond and Smith, 1996).', 'culture'],
+      ['Conformity kept rising steadily as the group grew, up to groups of ten to fifteen people.', 'It leveled off after about three or four people.', 'size'],
+      ['Later work traced the wrong answers to the participants\' poor eyesight rather than to the group.', 'People judging alone made errors on fewer than 1% of trials, so they could see the lines.', 'eyes'],
+      ['Answering privately instead of aloud raised conformity, a sign of informational influence.', 'Private answers lowered conformity: there was no one to stand out in front of (Deutsch and Gerard, 1955).', 'private'],
+      ['A review of line studies found that conformity in US samples had risen sharply since the 1950s.', 'It declined over the decades in US studies (Bond and Smith, 1996).', 'trend']
     ]
   };
   var OBEY_STUDY = {
     right: [
-      'A partial replication stopping at 150 volts found 70% went past that point, close to Milgram\'s 82.5% (Burger, 2009).',
-      'Across 21 of Milgram\'s conditions, an average of about 43% went on to the last switch (Haslam and colleagues, 2014).',
-      'When the experimenter gave orders by phone instead of in person, only 22.5% went to the last switch (Milgram, 1974).',
-      'When two other "teachers" (actors) refused to go on, only 10% of participants went to the last switch (Milgram, 1974).',
-      'With the learner in the same room instead of behind a wall, obedience to the end fell to 40% (Milgram, 1974).'
+      ['A partial replication that stopped at 150 volts found that 70% went past that point, close to Milgram\'s 82.5%.', 'Burger (2009) stopped at 150 volts for ethical reasons.', 'replic'],
+      ['Across 21 of Milgram\'s conditions, an average of about 43% went on to the last switch.', 'Haslam and colleagues (2014) pooled the conditions.', 'avg'],
+      ['When the experimenter gave orders by phone instead of in person, 22.5% went to the last switch.', 'Milgram (1974): against 65% with the experimenter in the room.', 'phone'],
+      ['When two other "teachers" (actors) refused to go on, 10% of participants went to the last switch.', 'Milgram (1974): 4 of 40 men.', 'peers'],
+      ['With the learner in the same room instead of behind a wall, obedience to the end fell to 40%.', 'Milgram (1974): and to 30% when the teacher had to touch the learner.', 'room']
     ],
     wrongs: [
-      ['In every one of Milgram\'s conditions, every single participant went all the way up to the very last switch on the board.', 'Rates ranged from 10% to 65% depending on the situation.'],
-      ['An ethics board today would approve the original study exactly as it was first run, with no changes of any kind at all.', 'Its deception and stress led to stronger research protections; full replications are not allowed.'],
-      ['Obedience to the end was about the same whether the experimenter stayed in the room or gave all the orders by phone.', 'By phone, obedience to the end fell to 22.5%.'],
-      ['Moving the learner into the same room as the teacher made participants more obedient to the experimenter, not less.', 'Obedience fell as the learner came closer: 40% in the same room, 30% with touch.'],
-      ['Later work found that only people with cruel personalities obeyed, so the situation itself made no real difference.', 'The same kinds of people obeyed far less when the situation changed, which is the point of the studies.']
+      ['Across Milgram\'s many conditions, obedience to the last switch stayed above 85% in most of the ones he ran.', 'In the conditions shown here, 10% to 65% went to the end; across all of Milgram\'s conditions, from none to over 90%.', 'avg'],
+      ['An ethics board today would likely approve the original study as it was first run, deception included.', 'Its deception and stress led to stronger research protections; a full replication is not allowed today.', 'ethics'],
+      ['Obedience to the end was about the same whether the experimenter stayed in the room or phoned in orders.', 'By phone, obedience to the end fell to 22.5% (Milgram, 1974).', 'phone'],
+      ['Moving the learner into the same room as the teacher raised obedience to the end to about 80%.', 'Obedience fell as the learner came closer: 40% in the same room, 30% with touch (Milgram, 1974).', 'room'],
+      ['Later work found that the participants\' personalities explained their obedience far better than the situation did.', 'The same kinds of people obeyed far less when the situation changed, which is the point of the studies.', 'person'],
+      ['A partial replication that stopped at 150 volts found that about 20% went past that point.', 'Burger (2009) found 70%, close to Milgram\'s comparable 82.5%.', 'replic']
     ]
   };
   var BY_STUDY = {
     right: [
-      'A review of more than 100 studies found the bystander effect is real but weaker when the danger is clear (Fischer and colleagues, 2011).',
-      'In camera footage of real public conflicts, at least one bystander helped in about 9 of 10 cases (Philpot and colleagues, 2020).',
-      'In the intercom study, 85% who thought they were alone reported the seizure in time, against 31% with four others.',
-      'In a smoke-filled room study, 75% of people waiting alone reported the smoke, far more than people with calm strangers.',
-      'The newspaper that first told the Kitty Genovese story later admitted it had exaggerated how many people saw the attack.'
+      ['A review of more than 100 studies found the bystander effect is real but weaker when the danger is clear.', 'Fischer and colleagues (2011) reviewed the studies.', 'review'],
+      ['In camera footage of real public conflicts, at least one bystander helped in about 9 of 10 cases.', 'Philpot and colleagues (2020) studied footage from three countries.', 'footage'],
+      ['In the intercom study, 85% who thought they were alone reported the seizure in time, against 31% with four others.', 'Darley and Latané (1968).', 'intercom'],
+      ['In a smoke-filled room study, 75% of people waiting alone reported the smoke, far more than people with calm strangers.', 'Latané and Darley (1968).', 'smoke'],
+      ['The newspaper that first told the Kitty Genovese story later admitted it had exaggerated how many people saw the attack.', 'The New York Times later called its count of 38 witnesses an exaggeration.', 'genovese']
     ],
     wrongs: [
-      ['Camera footage of real public fights in several countries shows that no bystander ever steps in to help the person in trouble.', 'In about 9 of 10 recorded conflicts at least one bystander helped.'],
-      ['The famous story that 38 neighbors watched the Kitty Genovese attack and did nothing at all has turned out to be fully accurate.', 'The newspaper that told it later said the number of witnesses was exaggerated.'],
-      ['Research shows that when more bystanders are present, the person in trouble always ends up getting no help from anyone.', 'Each person is less likely to act, but with many people someone may still help.'],
-      ['In the intercom study, people who thought they were alone and people in groups reported the seizure equally often.', 'Alone, 85% reported the seizure in time; with four others, 31%.'],
-      ['The bystander effect has only ever been found in online settings and group chats, never in face-to-face emergencies.', 'The classic studies were face to face, in labs, and later in public footage.']
+      ['In camera footage of real public conflicts, a bystander helped in about 1 of 10 cases.', 'In about 9 of 10 recorded conflicts at least one bystander helped (Philpot and colleagues, 2020).', 'footage'],
+      ['The story that 38 neighbors watched the Kitty Genovese attack and did nothing has since been confirmed as accurate.', 'The newspaper that told it later said the number of witnesses was exaggerated.', 'genovese'],
+      ['A review of more than 100 studies found the bystander effect is strongest when the danger is clear.', 'It is weaker when the danger is clear (Fischer and colleagues, 2011).', 'review'],
+      ['In the intercom study, people who thought they were alone and people in groups reported the seizure about equally often.', 'Alone, 85% reported the seizure in time; with four others, 31% (Darley and Latané, 1968).', 'intercom'],
+      ['In a smoke-filled room study, people waiting with calm strangers reported the smoke more often than people waiting alone.', 'Alone, 75% reported it; with calm strangers, far fewer did (Latané and Darley, 1968).', 'smoke'],
+      ['The bystander effect shows up in online settings and group chats but not in face-to-face emergencies.', 'The classic studies were in labs (the smoke-filled room was face to face), and the effect also shows in public footage.', 'online']
     ]
   };
   var FEST_STUDY = {
     right: [
-      'Students paid $1 to call a dull task fun later rated it as more enjoyable than students paid $20 did.',
-      'Students paid $20 had a good outside reason for calling the task fun, so they felt little need to change their view.',
-      'People who went through a harder initiation to join a group later liked the group more (Aronson and Mills, 1959).',
-      'After choosing between two similar items, people rated the one they chose higher than before choosing (Brehm, 1956).'
+      ['Students paid $1 to call a dull task fun later rated it as more enjoyable than students paid $20 did.', 'Festinger and Carlsmith (1959): +1.35 for $1 against −0.05 for $20.', 'pay'],
+      ['Students paid $20 had a good outside reason for calling the task fun, so they felt little need to change their view.', 'Festinger and Carlsmith (1959).', 'reason'],
+      ['People who went through a harder initiation to join a group later liked the group more.', 'Aronson and Mills (1959).', 'effort'],
+      ['After choosing between two similar items, people rated the one they chose higher than before choosing.', 'Brehm (1956).', 'choice']
     ],
     wrongs: [
-      ['Students paid $20 to call the dull task fun later changed their own opinion of the task the most of any group studied.', 'The $1 group changed most: $20 was a good enough reason for the lie.'],
-      ['Dissonance appears only when people are paid nothing at all, so any payment at all removes it completely.', 'A small payment still leaves the action unexplained; only a large one removes the need to change.'],
-      ['To ease dissonance, people always change their behavior and never change their attitudes or beliefs.', 'The classic finding is an attitude that changes to fit what was already done.'],
-      ['Studies found that easy entry into a group, with no effort required at all, makes people value that group the most.', 'A harder, more embarrassing initiation led to more liking for the group.'],
-      ['Actions people freely choose create less dissonance than the same actions when they are forced into them.', 'Choice increases dissonance: a forced action already has an outside reason.']
+      ['Students paid $20 to call the dull task fun later rated it as more enjoyable than students paid $1 did.', 'The $1 group rated it higher: $20 was a good enough reason for the lie (Festinger and Carlsmith, 1959).', 'pay'],
+      ['Students paid $1 had a good outside reason for calling the task fun, so they felt little need to change their view.', 'A dollar is a poor reason for a lie; the $20 group had the good outside reason.', 'reason'],
+      ['To ease dissonance, people usually change their behavior and rarely change their attitudes.', 'The classic finding is an attitude that changes to fit what was already done.', 'mode'],
+      ['People who went through an easier initiation to join a group later liked the group more.', 'A harder, more embarrassing initiation led to more liking (Aronson and Mills, 1959).', 'effort'],
+      ['After choosing between two similar items, people rated the one they turned down higher than before.', 'They rated the chosen item higher and the rejected one lower (Brehm, 1956).', 'choice'],
+      ['Actions people freely choose create less dissonance than the same actions when they are forced into them.', 'Choice increases dissonance: a forced action already has an outside reason.', 'freedom']
     ]
   };
 
   /* ------------------------------------------------------------ kinds */
   function genConformity(r, ctx){
     var cls = r() < 0.5 ? 'normative' : 'informational', sc = scene(r, cls), n = r.int(3, 6), w = who(r);
-    var CH = cls === 'normative'
-      ? [['partner', 'lower'], ['private', 'lower'], ['smaller', 'lower'], ['larger', 'about the same'], ['friends', 'higher']]
-      : [['partner', 'lower'], ['clear', 'lower'], ['experts', 'higher'], ['harder', 'higher']];
-    var ch = r.pick(CH), n2 = n + r.int(7, 9);
-    var chText = {
-      partner: 'One person in the group gives the correct answer first.',
-      private: 'Everyone writes the answer privately instead of saying it out loud.',
-      smaller: 'Only one other person, not {n}, answers before #.',
-      larger: 'Instead of {n}, about {n2} people go first and all agree.',
-      friends: 'The others are a group of friends # badly wants to be accepted by.',
-      clear: 'The situation becomes clear, so # can easily see the right answer.',
-      experts: 'The others are known experts at exactly this kind of question.',
-      harder: 'The situation becomes even harder for # to judge.'
-    }[ch[0]];
+    var ch = pickChange(r, sc, CONF_DEF), n2 = n + r.int(7, 9);
+    var dir = { partner: 'lower', private: 'lower', smaller: 'lower', larger: 'about the same', friends: 'higher', clear: 'lower', experts: 'higher', harder: 'higher' }[ch.id];
     var whyDir = {
-      partner: 'One ally breaks the group\'s agreement; in Asch\'s studies a single partner cut conformity to about a sixth of its usual level.',
+      partner: 'One person who breaks the group\'s agreement makes it easier to resist; in Asch\'s studies a single partner cut conformity to about a sixth of its usual level.',
       private: 'Answering in private removes the fear of standing out, so normative conformity drops.',
-      smaller: 'With only one other person giving the wrong answer, conformity is far lower: about 3% of answers went along with one person in Asch\'s studies, against about 33% with three.',
+      smaller: 'With only one other person, conformity is far lower: about 3% of answers went along with one person in Asch\'s studies, against about 33% with three.',
       larger: 'Beyond three or four people, adding more barely changes conformity: about 33% with three and about 31% with ten to fifteen in Asch\'s studies.',
       friends: 'A group whose approval matters more brings more pressure to fit in, so normative conformity rises.',
       clear: 'Informational influence depends on being unsure; once the answer is clear, there is less reason to rely on others.',
       experts: 'People rely more on others who seem to know better, so informational conformity rises with the others\' expertise.',
       harder: 'The less sure people are, the more they rely on others, so informational conformity rises.'
-    }[ch[0]];
+    }[ch.id];
     var text = fill(sc.t, w, n);
     return {
-      type: 'conformity', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, n: n, change: ch[0], name: w.name },
+      type: 'conformity', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, n: n, change: ch.id, name: w.name },
       text: '<p>Invented scenario. ' + text + '</p>',
       steps: [conceptStep(r, 'concept', 'Which kind of influence explains what ' + w.name + ' does?', cls, cls === 'normative' ? 'informational' : 'normative', ['obedience', 'groupthink', 'polarization', 'diffusion', 'deindividuation', 'facilitation'], factOf(cls, w)),
-        dirStep('predict', 'Now this changes: ' + fill(chText, w, n, n2) + ' Compared with before, how likely is ' + w.name + ' to go along?', ch[1], whyDir),
+        dirStep('predict', 'Now this changes: ' + fill(ch.t, w, n, n2) + ' Compared with before, how likely is ' + w.name + ' to go along?', dir, whyDir),
         studyStep(r, 'study', 'Asch\'s line studies are the classic test of conformity. What did research on them find?', CONF_STUDY)],
       solution: [CONCEPTS[cls].why + ' Here, ' + factOf(cls, w) + '.', whyDir, 'Asch\'s line studies: about a third of answers went along with a wrong majority of three or more; one ally cut that sharply.'],
-      figure: { kind: 'conformity', n: n, partner: ch[0] === 'partner', cls: cls }
+      figure: { kind: 'conformity', n: n, partner: ch.id === 'partner', cls: cls }
     };
   }
   function genObedience(r, ctx){
@@ -606,18 +721,21 @@
     var steps = [conceptStep(r, 'concept', 'Which concept best describes what ' + w.name + ' does?', key, key === 'obedience' ? 'conformity' : 'obedience', ['obedience', 'conformity', 'foot', 'facilitation', 'deindividuation', 'diffusion', 'reciprocity'].filter(function(k){ return k !== key; }), factOf(cls, w))];
     var sol = [CONCEPTS[key].why + ' Here, ' + factOf(cls, w) + '.'], ch = null;
     if(cls === 'obedience'){
-      ch = r.pick([['phone', 'lower'], ['peers', 'lower'], ['office', 'lower'], ['uniform', 'higher']]);
-      var chText = { phone: 'The person giving the order leaves and gives it by phone instead.', peers: 'Two other people given the same order refuse, in front of #.', office: 'The same order comes from someone with no clear authority, in a shabby back office.', uniform: 'The person giving the order wears an official uniform and badge.' }[ch[0]];
-      var whyDir = { phone: 'An authority who is not physically present gets less obedience: in Milgram\'s phone condition 22.5% went to the end, against about 63% with the experimenter in the room.', peers: 'Seeing others refuse makes it easier to disobey: when two actors refused, only 4 of 40 (10%) went to the end.', office: 'Less legitimate authority brings less obedience: away from Yale, in a run-down office, 47.5% went to the end against about 63% at Yale.', uniform: 'Signs of legitimate authority, such as a uniform, raise obedience.' }[ch[0]];
-      steps.push(dirStep('predict', 'Now this changes: ' + fill(chText, w, n) + ' Compared with before, how likely is ' + w.name + ' to obey?', ch[1], whyDir));
+      ch = pickChange(r, sc, OBEY_DEF);
+      var dir = ch.id === 'peersObey' ? 'higher' : 'lower';
+      var whyDir = { phone: 'An authority who is not physically present gets less obedience: in Milgram\'s phone condition 22.5% went to the end, against 65% with the experimenter in the room.',
+        peers: 'Seeing others refuse makes it easier to disobey: when two actors refused, 4 of 40 (10%) went to the end.',
+        office: 'A less prestigious, less legitimate setting brings less obedience: when the same study ran in a run-down office building under a little-known firm\'s name, 47.5% went to the end, against 65% at Yale.',
+        peersObey: 'Seeing others obey makes going along feel expected and refusing feel harder; it is the reverse of Milgram\'s finding that two peers who refused cut obedience to 10%.' }[ch.id];
+      steps.push(dirStep('predict', 'Now this changes: ' + fill(ch.t, w, n) + ' Compared with before, how likely is ' + w.name + ' to obey?', dir, whyDir));
       sol.push(whyDir);
     }
     steps.push(studyStep(r, 'study', 'Milgram\'s studies are the classic test of obedience. What did research on obedience find?', OBEY_STUDY));
-    sol.push('Milgram: about 65% obeyed to the end in the first study; less when the learner was closer, the authority less present or less legitimate, or peers refused.');
+    sol.push('Milgram: 65% obeyed to the end in the first study; less when the learner was closer, the authority less present or less legitimate, or peers refused.');
     return {
-      type: 'obedience', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, change: ch && ch[0], name: w.name },
+      type: 'obedience', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, change: ch && ch.id, name: w.name },
       text: '<p>Invented scenario. ' + fill(sc.t, w, n) + '</p>', steps: steps, solution: sol,
-      figure: { kind: 'obedience', cond: ch ? (ch[0] === 'uniform' ? 'voice' : ch[0]) : 'voice' }
+      figure: { kind: 'obedience', cond: ch ? (ch.id === 'peersObey' ? 'voice' : ch.id) : 'voice' }
     };
   }
   function genBystander(r, ctx){
@@ -625,22 +743,20 @@
     var key = cls === 'diffusion' ? 'diffusion' : 'informational';
     var total = r.pick([20, 25, 40, 50]), helped = r.int(Math.round(total * 0.15), Math.round(total * 0.45));
     var pct = S().evaluate({ fn: 'mul', args: [{ fn: 'div', args: [helped, total] }, 100] });
-    var cell = M.cell(pct, 0.005, [{ value: S().evaluate({ fn: 'div', args: [helped, total] }), why: 'That is the fraction. Multiply by 100 to get a percent.' }, { value: S().evaluate({ fn: 'sub', args: [100, pct] }), why: 'That is the percent of scenes in which no one helped.' }], 0.051);
-    var CH = cls === 'diffusion' ? [['alone', 'higher'], ['more', 'lower'], ['named', 'higher']] : [['alone', 'higher'], ['more', 'lower'], ['clear', 'higher']];
-    var ch = r.pick(CH);
-    var chText = { alone: 'Only one person had been there to notice.', more: 'Three times as many people had been there.', named: 'Someone points at one onlooker and says, "You, in the red jacket, call for help."', clear: 'The person in trouble had clearly shouted, "Help, I need an ambulance!"' }[ch[0]];
+    var cell = M.cell(pct, 0.005, [{ value: S().evaluate({ fn: 'div', args: [helped, total] }), why: 'That is the fraction. Multiply by 100 to get a percent.' }, { value: S().evaluate({ fn: 'sub', args: [100, pct] }), why: 'That is the percent of scenes in which no one stepped in.' }], 0.051);
+    var ch = pickChange(r, sc, BY_DEF), cid = ch.id === 'aloneMe' ? 'alone' : ch.id === 'moreCalm' ? 'more' : ch.id;
     var whyDir = {
       alone: 'Alone, a person cannot pass the job to anyone else: in the intercom study 85% of people who thought they were alone reported the seizure in time, against 31% who thought four others heard it.',
-      more: 'Each added onlooker spreads the job thinner, so each person is less likely to act.',
+      more: cls === 'calm' ? 'More calm faces make the situation look even less like an emergency, and spread the job thinner: in the smoke-filled room, people with calm strangers reported far less often than people alone.' : 'Each added onlooker spreads the job thinner, so each person is less likely to act.',
       named: 'Picking out one person by name puts the responsibility on that person, so that person is more likely to act.',
-      clear: 'A clear emergency removes the doubt that a calm crowd feeds on, so people are more likely to help; the bystander effect is weaker when the danger is clear.'
-    }[ch[0]];
+      clear: 'A clear emergency removes the doubt that a calm crowd feeds on, so people are more likely to act; the bystander effect is weaker when the danger is clear.'
+    }[cid];
     return {
-      type: 'bystander', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, n: n, total: total, helped: helped, change: ch[0] },
-      text: '<p>Invented scenario. ' + fill(sc.t, w, n) + '</p><p>Invented survey for practice: researchers staged a scene like this ' + total + ' times; someone helped within one minute in ' + helped + ' of them.</p>',
+      type: 'bystander', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, n: n, total: total, helped: helped, change: cid },
+      text: '<p>Invented scenario. ' + fill(sc.t, w, n) + '</p><p>Invented survey for practice: researchers staged a scene like this ' + total + ' times; in ' + helped + ' of them, someone stepped in (helped or reported it) within one minute.</p>',
       steps: [conceptStep(r, 'concept', 'Which concept best explains why no one acts?', key, key === 'diffusion' ? 'informational' : 'diffusion', ['loafing', 'fae', 'obedience', 'deindividuation'], factOf(cls, w)),
-        dirStep('predict', 'Suppose instead: ' + chText + ' Compared with the scene, how likely is a person there to help?', ch[1], whyDir),
-        { key: 'percent', kind: 'num', label: 'In the invented survey, in what percent of the scenes did someone help within one minute?', hint: 'Divide the scenes with help by all the scenes, then multiply by 100.', cell: cell, d: 1, unit: '%', practice: '3.B', level: 'apply' },
+        dirStep('predict', 'Suppose instead: ' + fill(ch.t, w, n) + ' Compared with the scene, how likely is a person there to step in?', cid === 'more' ? 'lower' : 'higher', whyDir),
+        { key: 'percent', kind: 'num', label: 'In the invented survey, in what percent of the scenes did someone step in within one minute?', hint: 'Divide the scenes where someone stepped in by all the scenes, then multiply by 100.', cell: cell, d: 1, unit: '%', practice: '3.B', level: 'apply' },
         studyStep(r, 'study', 'What did research on the bystander effect find?', BY_STUDY)],
       solution: [CONCEPTS[key].why + ' Here, ' + factOf(cls, w) + '.', whyDir, 'Percent = ' + helped + ' / ' + total + ' × 100 = ' + M.fixed(pct, 1) + '%.', 'In the intercom study, 85% alone and 31% with four others reported the seizure before it ended (Darley and Latané, 1968).'],
       figure: { kind: 'bystander', others: n > 4 ? 4 : n }
@@ -651,14 +767,24 @@
     groupthink: ['Have one member argue against the plan on purpose, and invite outside experts.', 'Ask the leader to hold back an opinion and invite every doubt before voting.'],
     deindividuation: ['Make people identifiable, for example with name tags, real names and no masks.', 'Use real names and visible faces, so that each person can be seen and known.']
   };
-  var BAD_FIX = [
-    ['Make the group much larger and let everyone stay completely anonymous.', 'Size and anonymity usually make these group effects stronger, not weaker.'],
-    ['Give the group less time to talk and more pressure to reach agreement fast.', 'Pressure to agree feeds these effects instead of easing them.'],
-    ['Let only the most confident member do the talking while the others listen.', 'Silencing other voices makes these effects worse.'],
-    ['Seat only close friends who already agree with one another strongly on the issue.', 'A group of like-minded friends is where these effects grow.'],
-    ['Have the leader announce a favorite choice at the very start of the meeting.', 'A leader\'s early choice adds pressure to go along.'],
-    ['Remind everyone, again and again, that the group must look united to all outsiders.', 'A push to look united silences doubts.']
-  ];
+  /* Wrong fixes, per effect, so each one is a fix someone might try for that setting (review S3). */
+  var BAD_FIX = {
+    talk: [
+      ['Make the group much larger and keep the vote anonymous until the end.', 'A bigger group of like-minded people does not bring in other views.'],
+      ['Give the group less time to talk and more pressure to reach agreement fast.', 'Pressure to agree feeds these effects instead of easing them.'],
+      ['Let the most confident member do the talking while the others listen.', 'Silencing other voices makes these effects worse.'],
+      ['Seat close friends who already agree with one another strongly on the issue.', 'A group of like-minded friends is where these effects grow.'],
+      ['Have the leader announce a favorite choice at the start of the meeting.', 'A leader\'s early choice adds pressure to go along.'],
+      ['Remind everyone, again and again, that the group must look united to outsiders.', 'A push to look united silences doubts.']
+    ],
+    deindividuation: [
+      ['Hand out matching masks or hoods, so that the people in the crowd look alike.', 'Matching disguises make people feel more anonymous, which feeds deindividuation.'],
+      ['Turn the lights down low, so that faces in the crowd are harder to make out.', 'Darkness adds to the sense of being anonymous.'],
+      ['Let people post under random usernames that change automatically each day.', 'Changing usernames make people harder to identify, not easier.'],
+      ['Make the crowd much bigger, so that each person is a smaller part of it.', 'A bigger crowd makes each person feel less noticed.'],
+      ['Remove the cameras and the staff, so that people in the crowd feel unwatched.', 'Feeling unwatched lowers self-awareness and restraint.']
+    ]
+  };
   function genGroups(r, ctx){
     var cls = weighted(r, [['facilEasy', 0.17], ['facilHard', 0.17], ['loafing', 0.18], ['polarization', 0.17], ['groupthink', 0.17], ['deindividuation', 0.14]]);
     var sc = scene(r, cls), w = who(r), n = r.int(3, 8), aud = r.int(0, AUD.length - 1);
@@ -668,15 +794,15 @@
     var pool = ['facilitation', 'loafing', 'deindividuation', 'polarization', 'groupthink', 'diffusion'];
     var fact = factOf(cls, w), steps, sol;
     if(key === 'facilitation' || key === 'loafing'){
-      var dir = cls === 'facilEasy' ? 'better than alone' : 'worse than alone';
       var whyDir = cls === 'facilEasy' ? 'An audience raises arousal, which helps on easy, well-practiced tasks: good pool players went from 71% to 80% of shots when four people watched (Michaels and colleagues, 1982).' :
         cls === 'facilHard' ? 'An audience raises arousal, which hurts on hard or new tasks: weaker pool players went from 36% to 25% of shots when four people watched (Michaels and colleagues, 1982).' :
         'When effort is pooled and no one is judged alone, each person tends to slack: people who believed five others were shouting with them shouted at 74% of their solo effort (Latané, Williams and Harkins, 1979).';
-      steps = [dirStep('predict', key === 'loafing' ? 'Compared with working alone, each person\'s effort will most likely be:' : 'Compared with doing it alone, ' + w.name + '\'s performance will most likely be:', dir, whyDir, ['better than alone', 'worse than alone', 'about the same']),
+      steps = [key === 'loafing' ? dirStep('predict', 'Compared with working alone, each person will most likely put in:', 'less effort than alone', whyDir, ['more effort than alone', 'less effort than alone', 'about the same effort'])
+        : dirStep('predict', 'Compared with doing it alone, ' + w.name + '\'s performance will most likely be:', cls === 'facilEasy' ? 'better than alone' : 'worse than alone', whyDir, ['better than alone', 'worse than alone', 'about the same']),
         conceptStep(r, 'concept', 'Which concept explains this?', key, twin, pool, fact)];
       sol = [whyDir, CONCEPTS[key].why + ' Here, ' + fact + '.'];
     } else {
-      var fx = r.pick(FIX[key]), bad = M.shuffle(r, BAD_FIX).slice(0, 3);
+      var fx = r.pick(FIX[key]), bad = M.shuffle(r, BAD_FIX[key === 'deindividuation' ? 'deindividuation' : 'talk']).slice(0, 3);
       steps = [conceptStep(r, 'concept', 'Which group effect is this?', key, twin, pool, fact),
         choice('which', 'Which change would most likely reduce it?', [{ t: fx, ok: true, why: { polarization: 'Polarization grows when like-minded people discuss; mixed views slow it.', groupthink: 'Inviting dissent and outside views breaks the pressure for harmony.', deindividuation: 'Deindividuation depends on feeling anonymous; being identifiable restores self-awareness.' }[key] }].concat(bad.map(function(b){ return { t: b[0], ok: false, why: b[1] }; })), '1.B', 'analyze')];
       sol = [CONCEPTS[key].why + ' Here, ' + fact + '.', 'To reduce it: ' + fx.charAt(0).toLowerCase() + fx.slice(1)];
@@ -687,47 +813,62 @@
       figure: { kind: 'groups', setting: key === 'loafing' ? 'pooled' : key === 'facilitation' ? 'watched' : key, task: cls === 'facilEasy' ? 'easy' : cls === 'facilHard' ? 'hard' : 'none', n: n }
     };
   }
+  /* Attribution (review S1): step 1 asks how one act is explained (whose act, or which outcome, varies), so the
+     key is dispositional or situational and never spells out the bias step 2 asks for. The situational class is
+     someone explaining another person's act by the circumstances: step 2 then asks which bias blaming the person's
+     character would have shown. */
   var ATTR_KIND = {
-    dispositional: 'Dispositional: it explains the act by the person\'s own character.',
-    situational: 'Situational: it explains the act by the circumstances the person was in.',
-    ao: 'Both: the situation for #\'s own act, character for the other person\'s.',
-    ss: 'Both: #\'s own ability for the success, the situation for the failure.'
+    dispositional: 'Dispositional: by the person\'s traits or ability',
+    situational: 'Situational: by the circumstances at that moment',
+    mixed: 'Both, given about equal weight',
+    none: 'Neither: # gives no reason for it'
   };
+  var ASK = { other: 'the other person\'s behavior', own: '#p own behavior', success: '#p success', failure: '#p failure' };
   function genAttribution(r, ctx){
-    var cls = r.pick(['fae', 'actorObserver', 'selfServing']), sc = scene(r, cls), w = who(r);
-    var kk = cls === 'fae' ? 'dispositional' : cls === 'actorObserver' ? 'ao' : 'ss';
+    var cls = weighted(r, [['fae', 0.2], ['actorObserver', 0.315], ['selfServing', 0.315], ['situational', 0.17]]), sc = scene(r, cls), w = who(r);
+    var ask = cls === 'fae' || cls === 'situational' ? 'other' : cls === 'actorObserver' ? (r() < 0.5 ? 'own' : 'other') : (r() < 0.5 ? 'success' : 'failure');
+    var kk = cls === 'situational' || ask === 'own' || ask === 'failure' ? 'situational' : 'dispositional';
     var kindWhy = {
-      dispositional: 'A dispositional attribution points to the person\'s traits.',
-      situational: 'A situational attribution points to the circumstances.',
-      ao: 'This pattern compares #\'s own act with someone else\'s same act.',
-      ss: 'This pattern compares #\'s own success with #p own failure.'
+      dispositional: 'A dispositional explanation points to the person\'s own traits, character or ability.',
+      situational: 'A situational explanation points to the circumstances.',
+      mixed: 'Here one explanation clearly wins out over the other.',
+      none: 'The scene does give an explanation.'
     };
-    var label = cls === 'fae' ? 'What kind of explanation does ' + w.name + ' give?' : 'What kind of explanation does ' + w.name + ' give in each case?';
-    var kindFact = { fae: 'Here, ' + w.name + ' explains only another person\'s act, by that person\'s character.', actorObserver: 'Here, ' + w.name + ' explains #p own act and another person\'s same act differently.', selfServing: 'Here, ' + w.name + ' explains #p own success and #p own failure differently.' }[cls];
+    var said = { other: { fae: 'blames the other person\'s character', actorObserver: 'blames the other person\'s character', situational: 'points to the other person\'s circumstances' }, own: { actorObserver: 'points to the circumstances' }, success: { selfServing: 'credits #p own ability or effort' }, failure: { selfServing: 'blames the circumstances' } }[ask][cls];
+    var kindFact = 'Here, # ' + said + '.';
+    var concept = cls === 'situational'
+      ? conceptStep(r, 'concept', 'Suppose ' + w.name + ' had blamed the other person\'s character instead. Which bias would that show?', 'fae', null, ['fae', 'actorObserver', 'selfServing', 'halo'], factOf('situational', w))
+      : conceptStep(r, 'concept', 'Which bias does this show?', cls, null, ['fae', 'actorObserver', 'selfServing', 'halo'], factOf(cls, w));
     return {
-      type: 'attribution', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls, kind: kk },
+      type: 'attribution', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls === 'situational' ? 'fae' : cls, kind: kk, ask: ask },
       text: '<p>Invented scenario. ' + fill(sc.t, w, 0) + '</p>',
-      steps: [choice('kind', label, ['dispositional', 'situational', 'ao', 'ss'].map(function(k){ return { t: fill(ATTR_KIND[k], w), ok: k === kk, why: fill(kindWhy[k] + ' ' + kindFact, w) }; })),
-        conceptStep(r, 'concept', 'Which bias does this show?', cls, null, ['fae', 'actorObserver', 'selfServing', 'halo'], factOf(cls, w))],
-      solution: [fill(ATTR_KIND[kk], w), CONCEPTS[cls].why + ' Here, ' + factOf(cls, w) + '.'],
-      figure: { kind: 'attribution', cls: cls }
+      steps: [choice('kind', fill('How does # explain ' + ASK[ask] + '?', w), ['dispositional', 'situational', 'mixed', 'none'].map(function(k){ return { t: fill(ATTR_KIND[k], w), ok: k === kk, why: fill(kindWhy[k] + ' ' + kindFact, w) }; })), concept],
+      solution: [fill(ATTR_KIND[kk] + '. ' + kindFact, w), (cls === 'situational' ? CONCEPTS.fae.why + ' Here, ' + factOf('situational', w) + ', so ' + w.name + ' avoided it.' : CONCEPTS[cls].why + ' Here, ' + factOf(cls, w) + '.')],
+      figure: { kind: 'attribution', cls: cls === 'situational' ? 'fae' : cls }
     };
   }
+  /* Compliance (review S4): step 2 asks which other situation shows the same concept, from a fresh scene of the
+     same class beside scenes of the other three, so it is a transfer question and not step 1 again. */
+  var THE = { foot: 'the foot-in-the-door technique', door: 'the door-in-the-face technique', reciprocity: 'the reciprocity norm', halo: 'the halo effect' };
   var MECH = {
     foot: 'Saying yes to the small request made #o see #self as a helper, so the bigger one felt consistent.',
     door: 'After refusing the big request, the smaller one looked reasonable, like a concession to return.',
     reciprocity: 'Getting something first left # feeling #s owed something back.',
     halo: 'One appealing trait spread to #p judgment of traits #s had no evidence about.'
   };
-  var THE = { foot: 'the foot-in-the-door technique', door: 'the door-in-the-face technique', reciprocity: 'the reciprocity norm', halo: 'the halo effect' };
   function genCompliance(r, ctx){
-    var cls = r.pick(['foot', 'door', 'reciprocity', 'halo']), sc = scene(r, cls), w = who(r);
-    var fact = factOf(cls, w);
+    var CL = ['foot', 'door', 'reciprocity', 'halo'], cls = r.pick(CL), sc = scene(r, cls), w = who(r);
+    var fact = factOf(cls, w), used = [w.name];
+    function other(){ var x = who(r); while(used.indexOf(x.name) > -1) x = who(r); used.push(x.name); return x; }
+    var alt = M.shuffle(r, CL.filter(function(k){ return k !== cls; }));
+    var same = r.int(0, BANK[cls].length - 2); if(same >= sc.i) same++;
+    var opts = [{ c: cls, i: same }].concat(alt.map(function(k){ return { c: k, i: r.int(0, BANK[k].length - 1) }; }));
+    var shown = opts.map(function(o){ var x = other(); return { t: fill(BANK[o.c][o.i], x, 0), ok: o.c === cls, why: o.c === cls ? 'This is ' + THE[cls] + ' too: ' + fill(FACT[o.c], x) + '.' : 'This is ' + THE[o.c] + ': ' + fill(FACT[o.c], x) + '. In the first scene, ' + fact + '.' }; });
     return {
-      type: 'compliance', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls },
+      type: 'compliance', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls, same: cls + ':' + same, alt: opts.slice(1).map(function(o){ return o.c + ':' + o.i; }) },
       text: '<p>Invented scenario. ' + fill(sc.t, w, 0) + '</p>',
-      steps: [conceptStep(r, 'concept', 'Which concept explains this?', cls, null, ['foot', 'door', 'reciprocity', 'halo'], fact),
-        choice('why', 'Why does it work?', ['foot', 'door', 'reciprocity', 'halo'].map(function(k){ return { t: fill(MECH[k], w), ok: k === cls, why: k === cls ? 'That is how ' + THE[cls] + ' works.' : 'That is how ' + THE[k] + ' works. Here, ' + fact + '.' }; }), '1.A', 'analyze')],
+      steps: [conceptStep(r, 'concept', 'Which concept explains this?', cls, null, CL, fact),
+        choice('why', 'Which of these other invented situations shows the same concept?', shown, '1.A', 'analyze')],
       solution: [CONCEPTS[cls].why + ' Here, ' + fact + '.', fill(MECH[cls], w)],
       figure: { kind: 'compliance', cls: cls }
     };
@@ -744,51 +885,85 @@
       pq = a.name + ' and ' + b.name + ' each do a dull task and then tell the next student it was fun. ' + a.name + ' is paid $' + pr[0] + '; ' + b.name + ' is paid $' + pr[1] + '. Who will later rate the task as more enjoyable?';
       po = [{ t: 'The one paid $' + pr[0] + ', who has no good outside reason', ok: true, why: 'A small payment does not explain the lie, so the attitude shifts to fit it: in Festinger and Carlsmith\'s study the $1 group rated the task at +1.35, the $20 group at −0.05.' },
         { t: 'The one paid $' + pr[1] + ', who has the bigger reward', ok: false, why: 'A big payment explains the lie, so there is little dissonance and little attitude change.' },
-        { t: 'Both rate it the same, because the task was the same', ok: false, why: 'The task was the same, but the reasons for the lie were not, and that changed the ratings.' },
-        { t: 'Neither, because paying people never changes attitudes', ok: false, why: 'Payment mattered: the smaller one led to more attitude change.' }];
+        { t: 'Both about the same, because the task was the same', ok: false, why: 'The task was the same, but the reasons for the lie were not, and that changed the ratings.' },
+        { t: 'Neither, since payment has little effect on attitudes', ok: false, why: 'Payment mattered: the smaller one led to more attitude change.' }];
     } else if(v === 'effort'){
       pq = a.name + ' and ' + b.name + ' join the same club. ' + a.name + ' had to pass a long, embarrassing tryout; ' + b.name + ' just signed up. Who will likely value the club more?';
       po = [{ t: a.name + ', who went through the hard tryout to get in', ok: true, why: 'Effort that might have been wasted creates dissonance, eased by valuing the group more (Aronson and Mills, 1959).' },
-        { t: b.name + ', who got in without any effort at all', ok: false, why: 'With no effort to justify, there is no dissonance to ease, so no extra liking.' },
-        { t: 'Both value it equally, since it is the same club', ok: false, why: 'The effort spent to join changed how much each valued it.' },
-        { t: 'Neither, because effort never changes how people feel', ok: false, why: 'Effort to join raised liking for the group in the classic study.' }];
+        { t: b.name + ', who got in with no effort at all', ok: false, why: 'With no effort to justify, there is no dissonance to ease, so no extra liking.' },
+        { t: 'Both about equally, since it is the same club', ok: false, why: 'The effort spent to join changed how much each valued it.' },
+        { t: 'Neither, since effort has little effect on liking', ok: false, why: 'Effort to join raised liking for the group in the classic study.' }];
     } else {
       pq = a.name + ' and ' + b.name + ' each write an essay for a view they disagree with. ' + a.name + ' was simply told to; ' + b.name + ' was asked and freely agreed. Whose own view will likely move more toward the essay?';
       po = [{ t: b.name + '\'s, because ' + b.pr.s + ' chose to write it freely', ok: true, why: 'A freely chosen act has no outside excuse, so dissonance is higher and the view shifts more.' },
         { t: a.name + '\'s, because ' + a.pr.s + ' was told to write it', ok: false, why: 'Being told to is an outside reason, so there is less dissonance to ease.' },
-        { t: 'Both move equally, since the essays were the same', ok: false, why: 'Choice made the difference: the free choice created more dissonance.' },
-        { t: 'Neither moves, because writing never changes views', ok: false, why: 'Writing for a view by choice moved writers\' own views in classic studies.' }];
+        { t: 'Both about equally, since the essays were the same', ok: false, why: 'Choice made the difference: the free choice created more dissonance.' },
+        { t: 'Neither, since writing has little effect on views', ok: false, why: 'Writing for a view by choice moved writers\' own views in classic studies.' }];
     }
     return {
       type: 'dissonance', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls, variant: v },
       text: '<p>Invented scenario. ' + fill(sc.t, w, 0) + '</p>',
-      steps: [conceptStep(r, 'concept', 'Which concept best explains what ' + w.name + ' does?', cls, twin, ['dissonance', 'confirmation', 'perseverance', 'selfServing', 'foot', 'fae', 'groupthink'].filter(function(k){ return k !== cls && k !== twin; }).concat([]), fact),
+      steps: [conceptStep(r, 'concept', 'Which concept best explains what ' + w.name + ' does?', cls, twin, ['dissonance', 'confirmation', 'perseverance', 'selfServing', 'foot', 'fae', 'groupthink'].filter(function(k){ return k !== cls && k !== twin; }), fact),
         choice('predict', 'A cognitive dissonance prediction. ' + pq, po, '1.A', 'analyze'),
         studyStep(r, 'study', 'What did research on cognitive dissonance find?', FEST_STUDY)],
       solution: [CONCEPTS[cls].why + ' Here, ' + fact + '.', po[0].why, 'Festinger and Carlsmith (1959): $1 for calling a dull task fun, rated +1.35 later; $20, −0.05; no lie, −0.45 (scale −5 to +5).'],
       figure: { kind: 'dissonance', cls: cls }
     };
   }
+  /* Persuasion (review S2): step 1 pairs each route with what drives it, so the two routes and their misreadings are
+     the choices; step 2 changes the person's motivation or ability to think (distraction, time, personal stakes)
+     and asks which route now decides, so its key does not follow from step 1; step 3 asks what would work in that
+     new situation; step 4 asks how long the change in the original scene lasts. */
+  var ROUTE_OPT = {
+    cA: 'Central route: the strength of the arguments persuades',
+    cB: 'Central route: who delivers the message persuades',
+    pA: 'Peripheral route: surface cues like the speaker persuade',
+    pB: 'Peripheral route: the strength of the arguments persuades'
+  };
+  var SHIFT = {
+    central: [
+      ['# now sees the same message while distracted by a loud phone call.', 'peripheral', 'Distraction takes away the ability to think the arguments through, so surface cues take over.'],
+      ['# now has only a few seconds to decide, with a line waiting behind.', 'peripheral', 'Time pressure takes away the chance to weigh the arguments, so surface cues take over.'],
+      ['The decision no longer affects # at all; it is for someone far away.', 'peripheral', 'With little at stake, the motivation to think hard drops, so surface cues take over.'],
+      ['The message is printed out, so # can reread it slowly at home.', 'central', 'More time and attention keep the person thinking about the arguments.'],
+      ['# learns the decision will cost #p own family real money.', 'central', 'Even more at stake keeps the person weighing the arguments.']
+    ],
+    peripheral: [
+      ['# learns the decision will directly affect #p own money or health.', 'central', 'Personal stakes raise the motivation to think, so the arguments start to matter.'],
+      ['# now has a quiet hour to look at the message closely, with nothing else to do.', 'central', 'Time and attention give the ability to think it through, so the arguments start to matter.'],
+      ['# is told a friend will ask #o to explain the choice tomorrow.', 'central', 'Having to justify a choice raises the motivation to think it through.'],
+      ['# now sees the message while also texting a friend.', 'peripheral', 'With attention split, surface cues still do the work.'],
+      ['The same message now flashes past even faster, between two songs.', 'peripheral', 'Even less time to think keeps surface cues in charge.']
+    ]
+  };
   var MSG = {
     central: [['Stronger evidence and clearer, well-tested reasons', 'With a person thinking it through, the quality of the arguments is what persuades.'], ['Better-supported arguments that use real facts', 'A person who cares and pays attention is moved by strong arguments.']],
     peripheral: [['A more famous, attractive and likable spokesperson', 'With a person not thinking hard, surface cues such as a likable or famous source do the persuading.'], ['Catchier music and a well-known, friendly face', 'A person paying little attention is swayed by cues like music and a familiar face.']]
   };
-  var BAD_MSG = [['Showing the message once, briefly, with no sound', 'A message the person barely notices persuades by neither route.'], ['Making the message harder to understand', 'A confusing message persuades less by either route.'], ['Removing both the reasons and the spokesperson', 'With nothing to think about and no cue to follow, there is nothing to persuade.']];
+  var BAD_MSG = [['Showing the message once, briefly, with the sound off', 'A message the person barely notices persuades by neither route.'], ['Making the message harder to understand', 'A confusing message persuades less by either route.'], ['Removing both the reasons and the spokesperson', 'With nothing to think about and no cue to follow, there is nothing to persuade.']];
   function genPersuasion(r, ctx){
-    var cls = r() < 0.5 ? 'central' : 'peripheral', sc = scene(r, cls), w = who(r), fact = factOf(cls, w), twin = cls === 'central' ? 'peripheral' : 'central';
-    var good = r.pick(MSG[cls]), other = r.pick(MSG[twin]), bad = M.shuffle(r, BAD_MSG).slice(0, 2);
+    var cls = r() < 0.5 ? 'central' : 'peripheral', sc = scene(r, cls), w = who(r), fact = factOf(cls, w);
+    var shI = r.int(0, SHIFT[cls].length - 1), sh = SHIFT[cls][shI], now = sh[1], twin = now === 'central' ? 'peripheral' : 'central';
+    var good = r.pick(MSG[now]), other = r.pick(MSG[twin]), bad = M.shuffle(r, BAD_MSG).slice(0, 2);
+    var routeKey = cls === 'central' ? 'cA' : 'pA';
+    var routeWhy = { cA: CONCEPTS.central.why, cB: 'The speaker is a surface cue, which belongs to the peripheral route.', pA: CONCEPTS.peripheral.why, pB: 'The strength of the arguments belongs to the central route.' };
     return {
-      type: 'persuasion', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls },
+      type: 'persuasion', ctx: ctx.id, topic: ctx.topic, given: { cls: cls, scene: cls + ':' + sc.i, concept: cls, shift: now, shiftI: shI },
       text: '<p>Invented scenario. ' + fill(sc.t, w, 0) + '</p>',
-      steps: [conceptStep(r, 'concept', 'Which route to persuasion is this?', cls, twin, ['foot', 'door', 'dissonance', 'reciprocity', 'groupthink'], fact),
-        choice('message', 'To persuade ' + w.name + ' in a situation like this, which change to the message would most likely work best?', [{ t: good[0], ok: true, why: good[1] }, { t: other[0], ok: false, why: fill('That works by the other route. Here, ' + FACT[cls] + '.', w) }].concat(bad.map(function(b){ return { t: b[0], ok: false, why: b[1] }; })), '1.A', 'analyze'),
-        choice('last', 'If ' + w.name + ' is persuaded this way, the new attitude is most likely to be:', [
-          { t: 'Long-lasting and hard to argue against', ok: cls === 'central', why: 'Attitudes changed by the central route are thought through, so they last and resist counterarguments.' },
-          { t: 'Short-lived and easy to argue against', ok: cls === 'peripheral', why: 'Attitudes changed by the peripheral route rest on surface cues, so they fade and reverse easily.' },
-          { t: 'Permanent, whatever comes later', ok: false, why: 'No attitude is fixed for good; even central-route changes can be argued with.' },
-          { t: 'Gone within a few seconds, every single time', ok: false, why: 'Even peripheral changes can last a while; they are just weaker than central ones.' }
+      steps: [choice('concept', 'Which route to persuasion is this, and what does the persuading?', ['cA', 'cB', 'pA', 'pB'].map(function(k){ return { t: ROUTE_OPT[k], ok: k === routeKey, why: routeWhy[k] + ' Here, ' + fact + '.' }; })),
+        choice('shift', 'Now this changes: ' + fill(sh[0], w) + ' Which route would most likely decide ' + w.name + '\'s view now?', [
+          { t: 'The central route, through the reasons', ok: now === 'central', why: sh[2] },
+          { t: 'The peripheral route, through the cues', ok: now === 'peripheral', why: sh[2] },
+          { t: 'Both routes, weighed about equally', ok: false, why: 'One route wins out, depending on motivation and ability to think. ' + sh[2] },
+          { t: 'Neither route, so no message could work', ok: false, why: 'A message can still persuade by one route or the other. ' + sh[2] }], '1.A', 'analyze'),
+        choice('message', 'In that new situation, which change to the message would most likely work best on ' + w.name + '?', [{ t: good[0], ok: true, why: good[1] }, { t: other[0], ok: false, why: 'That works by the other route. ' + sh[2] }].concat(bad.map(function(b){ return { t: b[0], ok: false, why: b[1] }; })), '1.A', 'analyze'),
+        choice('last', 'Back in the original scene: if ' + w.name + ' is persuaded that way, the new attitude is most likely to be:', [
+          { t: 'Long-lasting and resistant to counterarguments', ok: cls === 'central', why: 'Attitudes changed by the central route are thought through, so they last and resist counterarguments.' },
+          { t: 'Short-lived and easily reversed by counterarguments', ok: cls === 'peripheral', why: 'Attitudes changed by the peripheral route rest on surface cues, so they fade and reverse easily.' },
+          { t: 'Turned against the message within the hour', ok: false, why: 'Being persuaded moves the attitude toward the message, not away from it.' },
+          { t: 'No different from how it was before seeing the message', ok: false, why: fill('# was persuaded, so the attitude did change.', w) }
         ], '1.A', 'analyze')],
-      solution: [CONCEPTS[cls].why + ' Here, ' + fact + '.', good[1], cls === 'central' ? 'Central-route attitudes last longer and resist counterarguments.' : 'Peripheral-route attitudes are weaker and easier to reverse.'],
+      solution: [CONCEPTS[cls].why + ' Here, ' + fact + '.', sh[2], good[1], cls === 'central' ? 'Central-route attitudes last longer and resist counterarguments.' : 'Peripheral-route attitudes are weaker and easier to reverse.'],
       figure: { kind: 'persuasion', cls: cls }
     };
   }
@@ -803,7 +978,7 @@
 
   M.register('socialInfluence', {
     ASCH: ASCH, MILGRAM: MILGRAM, PLACES: PLACES, AUTH: AUTH, milgramCond: milgramCond, DARLEY: DARLEY, FACIL: FACIL, LOAF: LOAF, FEST: FEST, DECIDE: DECIDE, PERSUADE: PERSUADE,
-    CONCEPTS: CONCEPTS, FACT: FACT, BANK: BANK, AUD: AUD, CONF_STUDY: CONF_STUDY, OBEY_STUDY: OBEY_STUDY, BY_STUDY: BY_STUDY, FEST_STUDY: FEST_STUDY, MECH: MECH, FIX: FIX,
-    aschPct: aschPct, aschMeasured: aschMeasured, byId: byId, fill: fill, TYPES: TYPES, generate: generate
+    CONCEPTS: CONCEPTS, FACT: FACT, BANK: BANK, FIT: FIT, AUD: AUD, CONF_STUDY: CONF_STUDY, OBEY_STUDY: OBEY_STUDY, BY_STUDY: BY_STUDY, FEST_STUDY: FEST_STUDY, MECH: MECH, FIX: FIX,
+    aschPct: aschPct, aschMeasured: aschMeasured, ALLY_MIN: ALLY_MIN, byId: byId, fill: fill, NAMES: NAMES, PRON: PRON, SHIFT: SHIFT, MSG: MSG, TYPES: TYPES, generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);
