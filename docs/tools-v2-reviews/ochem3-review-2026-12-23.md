@@ -246,3 +246,28 @@ Which order, the bench on every skeleton. No console errors, no sideways scroll.
 6. Which order: para-only keys with ortho in the reason, and Br₂ in AcOH on acetanilide, are fair.
 7. Epoxide and diazonium as text: acceptable.
 8. Group-named routes: not acceptable as built (M2 above).
+
+## Final check (2026-12-23)
+
+Head b306d7404; only what changed was checked. **Verdict: PASS.** Tests pass; browser at 390 and 1440, no console
+errors, no sideways scroll.
+
+- **M1 PASS.** 2-methoxy-2-methylpropane is `CH3OC(CH3)3` in both rows and draws (CH₃)₃C–O–CH₃. The valence check
+  across both tools has no failures now (it covered 1062 formulas before the fix).
+- **M2 PASS.** Over all 1028 first-shown routes (both skeleton settings), none draws a real molecule followed by a
+  step it cannot take: 854 walk all the way, the rest are named by group from the start ("Ketone → H₂NNH₂ →
+  alkane → Br₂, hν → 3° alkyl halide").
+- **M5 PASS.** The `amine` reagent now reads "NH₃, R′NH₂ or R′₂NH" on acl-amide, est-amide and both reductive
+  aminations (map pills and route cause line: "NH₃, R′NH₂ or R… → butanamide").
+- **Which way PASS.** The three Markovnikov items now name HBr, ROOR for the anti-Markovnikov rival with a true note;
+  2-bromobutane names KOC(CH₃)₃ "shifts the mixture toward it".
+- **SNAr PASS.** arene → phenol keys nitrate → reduce → diazotize → H₃O⁺ (benzyne second), arene → ether the
+  same then Williamson; SNAr appears only on 1-bromo-4-nitrobenzene (`ewg`) or a group-named aryl halide.
+- **Benches PASS.** Pentane and hexane skeletons open on pent-2-yne and hex-3-yne with four reagents; HgSO₄ on
+  pent-2-yne draws both ketones.
+- **Which order PASS.** The eight new problems are right: isobutyryl chloride / AlCl₃ before Br₂ or Cl₂ gives
+  1-(3-halophenyl)-2-methylpropan-1-one, the halogen first gives the 4-isomer (FC acylation works on a halobenzene;
+  the acylium does not rearrange); 1-phenylpentan-1-one halogenated then Clemmensen gives 1-halo-3-pentylbenzene,
+  Clemmensen first gives 1-halo-4-pentylbenzene. Both orders react, one gives the target, names and reasons right.
+  The "1. 1." numbering is gone.
+- Minor, no recheck: the ketone pill for the haloform reads "I₂, NaOH, NaOH".
