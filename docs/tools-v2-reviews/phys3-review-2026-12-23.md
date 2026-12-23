@@ -172,3 +172,69 @@ Scaling drills
   - pendulum 69 (see the should fixes)
 
   Each experiment has six slips covering all three effects.
+
+## Recheck (2026-12-23)
+
+Branch at bfe8c849e. I used my own numeric code (my own force sums, least squares and base unit table), not the
+builder's tests, plus a browser on a local server (outside requests blocked, Premium routed in the browser only). No
+code was changed. `node --test` on the three tools' tests: 32 pass.
+
+**Verdict: PASS on all three must fixes.** Two new small problems are listed below. Neither blocks.
+
+1. **Must fix 1, Atwood tilt: PASS.**
+   - I simulated the experiment from forces: the hanger is m, the cart is M_total − m on a 2° slope toward the pulley,
+     and the settings run from 10 to 80 g. Fitting a against m gives M_total too large by 3.62% for every M_total from
+     0.50 to 1.2 kg. So the key "too large" and "about 4%" are both right, and the explanation's formula matches.
+   - The validator case now simulates the same physics.
+   - Every other Atwood slip, simulated the same way, matches its key. Friction constant: unchanged. Detector 3% low:
+     +3.1%. Hanger left out: unchanged. Balance 2% high: +2.0%. Detector 4% high: −3.8%.
+   - "Constant friction" is stated in the slip's own words, so friction that grows with the cart's load cannot be
+     argued.
+   - I read every other slip in all six experiments (pendulum, spring, ramp, pulley, buoyancy). None leaves a second
+     defensible answer.
+2. **Must fix 2, spring bench T against √m: PASS.**
+   - In the browser at 390, Take 6 gave readings 0.10 to 0.45 kg. The graph shows "k = 20.9 N/m, a little high" and
+     "T² against m gives 20.0". The title, the live text and the cause line give the same numbers.
+   - My refit of those same plotted readings: slope 1.37 s/√kg, so k = 20.9 N/m; slope of T² against m 1.97, so
+     k = 20.0 N/m. Without noise the values are 20.91 and 20.00.
+   - In 5000 noisy Take 6 runs, the √m value was always above the T² value (5th to 95th percentile: 20.5 to 21.3).
+     So "a little high" is right for Take 6.
+3. **Must fix 3, Two changes second knob: PASS.**
+   - On a first visit at 390, Gravity shows the second knob as a full knob with arrows, 32 px across. It sits on its
+     own purple four stop track, with the tag "m₁ ×1" at the knob. The cause line reads "r ×1 + m₁ ×1 → 1 × 1 → Fg ×1".
+   - After the first knob's drag, the cue "Now change m₁ too" points at the second knob.
+   - I dragged the second knob with the mouse to every stop, in the order ×3, ×½, ×2, ×1, in Gravity, Spring, Kinetic
+     energy and Pendulum. Each time it landed on the stop dragged to: the state, the tag and the product all matched.
+     Examples: Gravity r ×½, m₁ ×3 gives 4 × 3 = 12; Spring k ×½ gives ½; Kinetic energy m ×3 gives 3; Pendulum m ×3
+     gives T ×1.
+   - During a drag, the cause line names both changes. On release, the takeaway gives both factors and their product.
+   - No page errors.
+
+**New content.**
+- **Pendulum, 200 problems: all correct.**
+  - I refit T² against L from each table myself. The slope and g keys match to 1e-15. g from the fit is within 3.9% of
+    the hidden g.
+  - The plot key is T² against L. Each slip's key matches my own simulation, done at that problem's g.
+  - The planet values are right: Moon 1.62, Mars 3.71, Titan 1.35, Earth 9.8, and a probe from 2.0 to 14.0.
+  - No text states g or 9.8. No solution for a lab off Earth cites 9.8 or Earth.
+  - L is printed to 0.01 m and T to 0.001 s. The solution gives 3 significant figures. There are 118 distinct answers.
+  - One note, not a fix: about half the problems name Earth, the Moon, Mars or Titan. A student who knows that g can
+    type it in, and it is graded within 6% without the data. That is acceptable, because the unexplored planet (about
+    half) can only be done from the data.
+- **Unit check, 100 problems: all correct.**
+  - They cover 38 expressions across all 16 contexts. On my own base unit table, every key's units are right.
+  - Exactly one base unit option matches, and the quantity key is the only option with those units. No options repeat.
+  - Every expression in a context's pool comes from that topic or an earlier one.
+
+**New problems (small, no recheck needed):**
+- **Lab design, spring bench, T against √m, when a student chooses readings bunched at the heavy end.**
+  - Case: real readings in the browser at 0.35, 0.40 and 0.45 kg (0.841, 0.897, 0.954 s).
+  - Shown: "k = 19.4 N/m, a little high" beside "T² against m gives 19.5".
+  - Right: in this case 19.4 is lower than 19.5, so "a little high" contradicts the number next to it. It happens in
+    about 20 to 30% of three point sets near 0.35 to 0.45 kg, and never with Take 6.
+  - Fix, `physics/assets/tools/lab-design.js` `hiNote`:
+    `return A && A.fit && A.ref && A.ref.fit && A.q > A.ref.q ? A.ref : null;`
+- **Rotation lab, Skater, dark theme.**
+  - The new legs use `.rl2-leg{fill:#26323C}` with no dark override. On the dark rink (about rgb(22, 36, 59)) the
+    contrast is 1.19:1, so the legs almost vanish (checked at 390 and 1440). In light they are clear (11:1).
+  - Fix, `rotation-lab.css`: `:root[data-theme="dark"] .rl2-leg{fill:#8FA3B5;}`
