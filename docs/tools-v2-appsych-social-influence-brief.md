@@ -23,7 +23,7 @@ Nisbett (1971), Petty and Cacioppo (1986) for the sketches. Every study in "?" c
 ## Navigation map
 | Screen | What is on it | Each control: where it leads | Way back |
 | --- | --- | --- | --- |
-| Explore, Conformity (opens here; `#conform`) | Asch's line card, the table of people who answer before you, the student's chair, a thought bubble; the board with the published percent | Drag "People who answer before you" (0 to 6 steps, up to 15 people); tap "Ally: one person who answers right" (from 3 people up; below that the board says "not run"). The people's answers and the board follow | tabs |
+| Explore, Conformity (opens here; `#conform`) | Asch's line card, the table of people who answer before you, the student's chair, a thought bubble; the board with the published percent | Drag "People who answer before you" (0 to 6 steps, up to 15 people); tap "Ally: one person who answers right" (from 6 people up; below that the board says "not run"). The people's answers and the board follow | tabs |
 | Explore, Why go along (`#why`) | A student among peers, how clear the lines are; two bars (fit in, be right), labeled a sketch | Drag "How clear the lines are"; tap "Answer out loud or in private": private answers lower only the fit in bar, unclear lines raise the be right bar | tabs |
 | Explore, Obedience (`#obey`) | The lab, teacher, learner, experimenter; the board with the published percent who went to 450 V | Drag "Where the learner is" (silent behind the wall, heard protesting, same room, teacher must touch the learner); drag "Who gives the orders, and where" (Yale lab, run-down office, orders by phone, two peers refuse). Pairings not run say "not run" | tabs |
 | Explore, Bystanders (`#bystand`) | The intercom booths and the seizure; the board: percent who reported in time and mean seconds | Drag "Other students who can hear" (0, 1, 4) | tabs |
@@ -48,14 +48,14 @@ kinds kept; their scenes rewritten so each answer has 10 to 14 written scenes mi
 ## Pool sizes (`scripts/test/appsych-tool-depth3.test.mjs`, 1,200 seeds)
 | Kind | Distinct problems | Distinct answers | Floor in the test |
 | --- | --- | --- | --- |
-| conformity | 1,136 | 25 | 950 / 20 |
-| obedience | 882 | 20 | 750 / 16 |
+| conformity | 1,091 | 25 | 950 / 20 |
+| obedience | 792 | 20 | 750 / 16 |
 | bystander | 1,196 | 400 | 1,000 / 340 |
 | groups | 822 | 9 | 700 / 9 |
-| attribution | 641 | 49 | 540 / 40 |
-| compliance | 676 | 29 | 570 / 24 |
+| attribution | 865 | 6 | 540 / 6 |
+| compliance | 676 | 678 | 570 / 500 |
 | dissonance | 1,200 | 470 | 1,000 / 400 |
-| persuasion | 494 | 4 | 420 / 4 |
+| persuasion | 969 | 8 | 420 / 8 |
 No key is the unique longest or shortest option more than 35% of the time in any step (the test's cap is 40%).
 Concept keys come from case insensitive cue checks per class (with twin exclusions) in
 `scripts/lib/appsych-tool-checks/social-influence.mjs`; predictions are keyed from the published values.
@@ -76,3 +76,25 @@ check-tool-use (tool-open, touch, mode, use) and check-legibility on the page: c
 ## Not happy with
 Why go along, Group decisions, Attribution and Persuasion have no published numbers to draw, so they are sketches. The
 persuasion kind has 4 answers only (central, peripheral, lasting, short lived), deep in scenes but narrow in keys.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/psych3-review-2026-12-23.md` (BLOCK, M1 to M5). All five must fixes and S1 to S13 done:
+- M1: research options have no citation (it is in the feedback) and no absolute word, keys and distractors alike;
+  distractors are plausible wrong numbers or directions; the key's mirror is never shown beside it (fixes S5's give-away
+  too). Tests: citation and absolute rates equal within 10 points per pool and as shown; no verdict, first word,
+  citation, number, absolute or "because" picks out the key in any choice step (odd one out at most 40%).
+- M2: the obedience range feedback reads "10% to 65% here; from none to over 90% across all of Milgram's conditions".
+- M3: `FIT` gives each conformity, obedience and bystander scene its own list of changes, with scene wording where the
+  default would not fit; the uniform change is gone; the office change is the little-known firm in a run-down building
+  (S7). Test: every drawn change is in the scene's list (3,000 seeds per kind); the validator checks it too.
+- M4: `#s` fixed; test: no "Name word Name" over 3,000 seeds per kind and no bare name token after a verb in the bank.
+- S1 attribution (step 1 per act, situational class), S2 persuasion (route pairs, a motivation or ability change, the
+  message for the new situation), S3 per-effect wrong fixes and "More / Less effort than alone", S4 transfer step and a
+  small request in foot scene 6 (and a pledge card for the pin), S6 bystander feedback, S8 pronouns (test: no fixed
+  she or he beside the named person), S9 the persuasion board and cause line, "says", "wrong answers alone", S10 phone
+  layout with three new sweep checks (`scripts/tools-v2/appsych-lean3-layout.mjs`), S13 Zimbardo in "?" and signed
+  Festinger and Carlsmith ratings. Asch's ally from 6 people up.
+- Checks: sweeps at 390 and 1440, light and dark, 98 states, 1,650 checks, 0 failures; `node --test` on the appsych tool
+  tests and depth3: 105 pass; content check, check-site, check-weight, check-legibility: clean.
+- Open: the "two others obey at once" change (keyed more likely) is reasoned from Milgram's refusing-peer result, not a
+  study of its own: `psych-lean3-v2` in `docs/appsych-needs-author.md`.

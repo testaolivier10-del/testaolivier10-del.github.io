@@ -40,9 +40,9 @@ experiment that could test cause; rule and between use more scales and ±3 SD ma
 | zcompare | 240 | 60 | 200 / 50 |
 | center | 3,596 | 1,797 | 3,000 / 1,500 |
 | outlier | 3,600 | 946 | 3,000 / 800 |
-| scatter | 3,597 | 39 | 3,000 / 33 |
+| scatter | 3,597 | 35 | 3,000 / 33 |
 | spread | 3,600 | 384 | 3,000 / 320 |
-| skew | 5,890 | 5 | 5,000 / 5 |
+| skew | 5,839 | 5 | 5,000 / 5 |
 | signif | 408 | 12 | 340 / 10 |
 No key is the unique longest or shortest option more than 30% of the time (cap 40%).
 
@@ -60,3 +60,18 @@ failures. Tests, content check, check-site, check-weight, check-tool-use and che
 ## Not happy with
 The skew kind has 5 answers (shape and mean above, below or about the same as the median), deep in data but narrow in
 keys. Significance uses a normal approximation, not a t test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/psych3-review-2026-12-23.md`.
+- M5: the third-variable step appears only when abs(r) is .3 or more, with a third variable whose direction fits the
+  sign (`thirds` entries carry +1, -1 or 0; `thirdsFor`); shoe size and memory use sex (either sign) and age among
+  adults (negative), no mixed sample of children. Test over 3,000 seeds per context.
+- S9: Explore's third-variable tag fits the sign of r and reads "No pattern to explain" near 0.
+- S10: signs keep their words left of the hand badge ("People per group" box wider on a phone); the Normal curve knob
+  runs on its own track under the axis labels; the correlation gauge hides the label the knob covers and the x labels
+  sit clear of the knob's tag. Sweep checks added (`scripts/tools-v2/appsych-lean3-layout.mjs`).
+- S11: leads say "{n} per group"; small effects "under 0.5". S12: wrong third variables are variables of the people
+  that touch one side only (test). S14: the quiz and the office-ages contexts mix shapes (three of five contexts do;
+  test). Skew distractors lost their absolute words and the four shape labels are length-balanced.
+- Checks: sweeps at 390 and 1440, light and dark, 82 states, 1,434 checks, 0 failures; tests, content check,
+  check-site, check-weight, check-legibility: clean.

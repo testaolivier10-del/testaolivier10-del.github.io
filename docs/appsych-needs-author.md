@@ -343,3 +343,9 @@ accuracy reviewer:
 - **Stats lab, skew shapes.** The forty Explore scores and the drill histograms come from a smooth stretch of the
   normal curve (a teaching model); the drill keys a shape only when the mean and median differ by at least 15% of the
   spread (skewed) or by at most 4% (symmetric).
+
+- Review fixes (2026-12-23), for a person to confirm: (1) the obedience change "two others given the same order obey at
+  once" is keyed "More likely", reasoned from social proof and the reverse of Milgram's refusing-peer result (10%), not
+  from a study that ran it; (2) the shoe-size third variable "adult feet tend to grow a little with age, while memory
+  scores dip" (keyed for a negative r); (3) the Zimbardo line in "?" (guards coached, never properly replicated, the
+  BBC prison study by Reicher and Haslam, 2006, found something different); (4) Asch's ally shown from 6 people up.
