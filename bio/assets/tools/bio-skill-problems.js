@@ -1036,11 +1036,351 @@
     return { parts: parts, steps: steps };
   }
 
+  /* ------------------------------------------------ 13. cell cycle checkpoints (predict the cells, tools v2 2026-12-23) */
+  /* Kind cc (docs/tools-v2-bio-cell-cycle-checkpoints-brief.md). Four asks, every key from a rule that the validator
+     (scripts/lib/apbio-tool-checks/cell-cycle-checkpoints.mjs) recomputes on its own, never through this solver:
+       time    cells counted by stage (a squash under the microscope) or by phase (a DNA stain): the share of cells in a
+               stage, and the time spent in it (time = share × cycle length; cells dividing at random times);
+       dna     a named cell of an organism whose G1 (or G2) DNA is given: its DNA, chromosomes and chromatids;
+       arrest  a dish under a drug, a mutation, no growth factor or DNA damage: where the cells stop, their DNA, how
+               active cyclin B–CDK1 is, whether damaged cells divide and whether they die;
+       gene    a change in a cell cycle gene: accelerator or brake, whether it pushes toward cancer, one copy or both.
+     Every choice question has one fixed list of options, so the number and the length of the options never point to the
+     key; the key's place changes with the situation. */
+  var CC_TISS = [
+    { name: 'an onion root tip', T: [16, 18, 20, 24], how: 'micro' }, { name: 'a garlic root tip', T: [18, 20, 22], how: 'micro' },
+    { name: 'a broad bean root tip', T: [17, 19, 21], how: 'micro' }, { name: 'a hyacinth root tip', T: [20, 22, 24], how: 'micro' },
+    { name: 'human skin cells growing in a dish', T: [20, 22, 24, 26], how: 'flow' }, { name: 'hamster ovary cells growing in a dish', T: [12, 14, 16], how: 'flow' },
+    { name: 'mouse fibroblasts growing in a dish', T: [16, 18, 20], how: 'flow' }, { name: 'human bone marrow cells growing in a dish', T: [20, 24, 28], how: 'flow' }
+  ];
+  var CC_STAGE = [['prophase', 'a'], ['metaphase', 'b'], ['anaphase', 'c'], ['telophase', 'd']];
+  var CC_PHASE = [['G1', 'g'], ['S', 's'], ['G2 or M', 'm']];
+  var CC_ORG = [
+    { name: 'human', n2: 46, x: 6.4, d: 1 }, { name: 'mouse', n2: 40, x: 6.0, d: 1 }, { name: 'dog', n2: 78, x: 5.8, d: 1 },
+    { name: 'cat', n2: 38, x: 5.8, d: 1 }, { name: 'chicken', n2: 78, x: 2.5, d: 1 }, { name: 'African clawed frog', n2: 36, x: 6.3, d: 1 },
+    { name: 'fruit fly', n2: 8, x: 0.36, d: 2 }, { name: 'onion', n2: 16, x: 33.5, d: 1 }, { name: 'corn (maize)', n2: 20, x: 5.5, d: 1 },
+    { name: 'garden pea', n2: 14, x: 9.1, d: 1 }, { name: 'tomato', n2: 24, x: 2.0, d: 1 }, { name: 'rice', n2: 24, x: 0.86, d: 2 }
+  ];
+  // f: DNA as a multiple of a G1 cell's; chr: chromosomes as a multiple of 2n; cht: chromatids as a multiple of 2n (null: not asked)
+  var CC_STATE = [
+    { id: 'g0', say: 'a cell resting in G0', f: 1, chr: 1, cht: 1 },
+    { id: 'g1', say: 'a cell in G1', f: 1, chr: 1, cht: 1 },
+    { id: 'h1', say: 'a cell with damaged DNA held at the G1 checkpoint by p53', f: 1, chr: 1, cht: 1 },
+    { id: 'smid', say: 'a cell halfway through S phase', f: 1.5, chr: 1, cht: null },
+    { id: 'g2', say: 'a cell in G2', f: 2, chr: 1, cht: 2 },
+    { id: 'h2', say: 'a cell held at the G2 checkpoint', f: 2, chr: 1, cht: 2 },
+    { id: 'pro', say: 'a cell in prophase of mitosis', f: 2, chr: 1, cht: 2 },
+    { id: 'meta', say: 'a cell in metaphase of mitosis', f: 2, chr: 1, cht: 2 },
+    { id: 'spin', say: 'a cell stuck in mitosis by a drug that stops the spindle from forming', f: 2, chr: 1, cht: 2 },
+    { id: 'ana', say: 'a cell in anaphase of mitosis', f: 2, chr: 2, cht: null },
+    { id: 'dau', say: 'one of the two daughter cells just after cytokinesis', f: 1, chr: 1, cht: 1 }
+  ];
+  var CC_GIVEN = ['g1', 'g2', 'dau', 'h2'];
+  var CC_CELLS = ['human skin cells', 'mouse fibroblasts', 'human breast cells', 'rat liver cells', 'hamster ovary cells', 'human lung cells'];
+  var CC_Q = {
+    where: { label: 'After two days, where in the cell cycle are most of the cells?', options: ['Resting in G0 or held in G1', 'Held at the G2 checkpoint', 'Stuck in mitosis', 'Spread over the whole cycle: still dividing'],
+      hint: 'Find the step that cannot happen. Cells move on until they reach it and stop there; if nothing is blocked, they keep cycling.' },
+    dna: { label: 'How much DNA does a typical cell in the dish hold then? (A G1 cell holds 2 units.)', options: ['2 units, like a G1 cell', '4 units, like a G2 cell', 'Anywhere from 2 to 4 units: cells are in every phase'],
+      hint: 'DNA is copied in S phase: 2 units before it, 4 after it until the cell divides.' },
+    mpf: { label: 'How active is cyclin B–CDK1 (MPF) in most of these cells?', options: ['High', 'Low'],
+      hint: 'Cyclin B builds up in G2, cyclin B–CDK1 drives the cell into mitosis, and cyclin B is broken down at anaphase. A blocked CDK is not active even with its cyclin.' },
+    dmg: { label: 'Do cells with damaged DNA go on to divide?', options: ['Rarely: they are held until repaired, or they die', 'Often: nothing holds them back'],
+      hint: 'p53 is what holds a cell with damaged DNA at the G1 and G2 checkpoints.' },
+    apo: { label: 'What happens to a held cell that cannot repair its DNA?', options: ['It dies by apoptosis', 'It keeps cycling with the damage'],
+      hint: 'Apoptosis of a damaged cell is triggered through p53.' }
+  };
+  var CC_ARR = [
+    { id: 'nogf', say: 'grown for two days in a medium with no growth factor', k: { where: 0, dna: 0, mpf: 1 },
+      why: 'With no growth factor, cyclin D–CDK is not made, so Rb keeps holding E2F and the S phase genes stay off. Cells finish the cycle they are in, then stop in G1 or rest in G0.' },
+    { id: 'gf', say: 'grown for two days with plenty of growth factor and nothing wrong with them', k: { where: 3, dna: 2 },
+      why: 'Growth factor lets cyclin D–CDK switch Rb off at every G1 checkpoint, and no checkpoint has a reason to hold them, so the cells keep cycling.' },
+    { id: 'rb', say: 'grown for two days with no growth factor; both copies of their Rb gene carry a mutation that stops Rb from being made', k: { where: 3, dna: 2 },
+      why: 'With no Rb, nothing holds E2F, so the S phase genes are on with or without growth factor: a broken brake. The cells keep dividing.' },
+    { id: 'ras', say: 'grown for two days with no growth factor; one copy of their Ras gene carries a mutation that keeps Ras switched on', k: { where: 3, dna: 2 },
+      why: 'A Ras that stays on sends the growth signal with no growth factor at all: a stuck accelerator. Cyclin D is made, Rb is switched off and the cells keep dividing.' },
+    { id: 'cycd', say: 'grown for two days with no growth factor; their cyclin D gene has been copied many times, so they make far too much cyclin D', k: { where: 3, dna: 2 },
+      why: 'Too much cyclin D–CDK switches Rb off without any growth factor: a stuck accelerator. The cells keep dividing.' },
+    { id: 'spin', say: 'grown for two days with plenty of growth factor and {drug}, which stops spindle microtubules from forming', drugs: ['colchicine', 'nocodazole', 'vinblastine'], k: { where: 2, dna: 1, mpf: 0 },
+      why: 'With no spindle, no chromosome is attached, so the spindle checkpoint never lets anaphase start. Cyclin B is not broken down, so cyclin B–CDK1 stays active, and each cell keeps its 4 units of copied DNA.' },
+    { id: 'cycb', say: 'grown for two days with plenty of growth factor; they make a form of cyclin B that cannot be broken down', k: { where: 2, dna: 1, mpf: 0 },
+      why: 'A cell leaves mitosis only after cyclin B is broken down. If it cannot be, cyclin B–CDK1 stays active and the cell stays in mitosis, its DNA still in one cell (4 units).' },
+    { id: 'cdk2', say: 'grown for two days with plenty of growth factor and a drug that blocks CDK2, the kinase that pairs with cyclin E to start S phase', k: { where: 0, dna: 0, mpf: 1 },
+      why: 'Without active cyclin E–CDK2 no cell can start S phase. Cells that were already past G1 finish and divide, then stop in G1 with 2 units of DNA; cyclin B is broken down at each division, so cyclin B–CDK1 is low.' },
+    { id: 'cdk1', say: 'grown for two days with plenty of growth factor and a drug that blocks CDK1, the kinase that pairs with cyclin B', k: { where: 1, dna: 1, mpf: 1 },
+      why: 'Cyclin B–CDK1 is what starts mitosis. With CDK1 blocked, cells copy their DNA and stop at the G2 checkpoint with 4 units; cyclin B is there, but the complex is not active.' },
+    { id: 'dmg53', say: 'grown with plenty of growth factor and {hit}; their p53 works normally', hits: ['a little UV light every hour', 'a low dose of X-rays every few hours', 'a chemical that damages DNA'], k: { dmg: 0, apo: 0 },
+      why: 'p53 holds a damaged cell at the G1 and G2 checkpoints while the DNA is repaired, and triggers apoptosis if it cannot be repaired. Only damage that happens after the G2 checkpoint slips through.' },
+    { id: 'dmgno53', say: 'grown with plenty of growth factor and {hit}; both copies of their p53 gene carry a mutation that stops p53 from working', hits: ['a little UV light every hour', 'a low dose of X-rays every few hours', 'a chemical that damages DNA'], k: { dmg: 1, apo: 1 },
+      why: 'Without p53 the G1 checkpoint does not hold damaged cells, the G2 hold does not last, and no damaged cell is sent into apoptosis, so damaged cells divide and pass the damage to their daughters.' }
+  ];
+  var CC_GENE = [
+    { name: 'Ras', role: 0, job: 'a protein that passes the growth factor signal on inside the cell' },
+    { name: 'Myc', role: 0, job: 'a transcription factor that switches on genes for the cell cycle' },
+    { name: 'cyclin D', role: 0, job: 'the cyclin that pairs with CDK4 or CDK6 in G1 and switches Rb off' },
+    { name: 'CDK4', role: 0, job: 'a kinase that pairs with cyclin D in G1 and switches Rb off' },
+    { name: 'HER2', role: 0, job: 'a growth factor receptor in the plasma membrane' },
+    { name: 'p53', role: 1, job: 'a transcription factor that holds cells with damaged DNA at checkpoints and can trigger apoptosis' },
+    { name: 'Rb', role: 1, job: 'a protein that holds E2F, the transcription factor for the S phase genes, until cyclin D–CDK switches it off' },
+    { name: 'p21', role: 1, job: 'a protein that blocks cyclin–CDK complexes; p53 switches its gene on' },
+    { name: 'p16', role: 1, job: 'a protein that blocks CDK4 and CDK6' }
+  ];
+  var CC_CHG = [
+    { id: 'on', say: 'a mutation that leaves the protein switched on all the time', gain: true },
+    { id: 'amp', say: 'many extra copies of the gene, so the cell makes far more of the normal protein', gain: true },
+    { id: 'stop', say: 'a mutation that puts a stop codon early in the gene, so no working protein is made', gain: false },
+    { id: 'del', say: 'a deletion that removes the gene', gain: false },
+    { id: 'dead', say: 'a mutation that leaves the protein unable to do its job', gain: false }
+  ];
+  var CC_TISSUE = ['the colon lining', 'the breast', 'the lung', 'the skin', 'the bladder lining', 'the pancreas'];
+  var CC_GQ = {
+    role: ['A proto-oncogene: it is an accelerator', 'A tumor suppressor: it is a brake'],
+    push: ['Yes: it is like a stuck accelerator', 'Yes: it is like a broken brake', 'No: it makes the cell less likely to divide'],
+    copies: ['One copy is enough', 'Both copies must be changed']
+  };
+  /* The gene ask's keys, from the role and the change (the validator repeats this rule). */
+  function ccGeneKey(role, gain){ var push = role === 0 ? (gain ? 0 : 2) : (gain ? 2 : 1); return { role: role, push: push, copies: push === 2 ? null : (push === 0 ? 0 : 1) }; }
+  function ccSplit(total, fr){ var out = fr.map(function(f, i){ return i ? Math.max(1, Math.round(total * f)) : 0; }); out[0] = total - out[1] - out[2] - out[3]; return out; }
+  function genCc(r, c){
+    var x = { kind: 'cc', ask: c.ask };
+    if(c.ask === 'time'){
+      var t = r.pick(CC_TISS.filter(function(z){ return z.how === (c.how || z.how); })), T = r.pick(t.T), N = r.int(150, 600);
+      x.tissue = t.name; x.T = T; x.how = t.how; x.N = N;
+      if(t.how === 'micro'){
+        // prophase takes what is left after metaphase, anaphase and telophase; every stage has at least one cell
+        var Mi = Math.round(N * r.real(0.05, 0.14)), sp = ccSplit(Mi, [0, r.real(0.16, 0.24), r.real(0.07, 0.12), r.real(0.1, 0.18)]);
+        x.counts = { I: N - Mi, a: sp[0], b: sp[1], c: sp[2], d: sp[3] };
+        x.stage = r.int(0, 2) ? null : r.pick(CC_STAGE)[0];
+        x.text = '<p>A student squashed ' + t.name + ', stained it and counted <b>' + N + '</b> cells under the microscope (the table). In this tissue one cell cycle takes about <b>' + T + ' hours</b>.</p> <p>Assume the cells divide at random times, so the share of cells in a stage is the share of the cycle spent in it.</p>';
+        x.label = N + ' cells of ' + t.name + ', a ' + T + ' hour cycle';
+      } else {
+        var g = Math.round(N * r.real(0.4, 0.58)), s = Math.round(N * r.real(0.24, 0.38)), m = N - g - s;
+        if(m < Math.round(N * 0.08)){ s -= Math.round(N * 0.08) - m; m = N - g - s; }
+        x.counts = { g: g, s: s, m: m }; x.phase = r.pick(CC_PHASE)[0];
+        x.text = '<p>A DNA stain sorted <b>' + N + '</b> ' + t.name.replace(/ growing in a dish$/, '') + ' growing in a dish by how much DNA each held (the table): 2 units means G1, 2 to 4 units means S, and 4 units means G2 or M. One cell cycle takes about <b>' + T + ' hours</b>.</p> <p>Assume the cells divide at random times, so the share of cells in a phase is the share of the cycle spent in it.</p>';
+        x.label = N + ' ' + t.name.replace(/ growing in a dish$/, '') + ', a ' + T + ' hour cycle';
+      }
+      return x;
+    }
+    if(c.ask === 'dna'){
+      var o = r.pick(CC_ORG), gv = r.pick(CC_GIVEN), st = r.pick(CC_STATE.filter(function(z){ return z.id !== gv; })), G = CC_STATE.filter(function(z){ return z.id === gv; })[0];
+      x.org = o.name; x.n2 = o.n2; x.x = o.x; x.d = o.d; x.given = gv; x.state = st.id;
+      x.text = '<p>In the ' + o.name + ', 2n = <b>' + o.n2 + '</b>. ' + cap1(G.say) + ' holds <b>' + F(o.x * G.f, o.d) + ' pg</b> of DNA in its nucleus.</p> <p>Now think about <b>' + st.say + '</b>.</p>';
+      x.label = o.name + ': ' + st.say;
+      return x;
+    }
+    if(c.ask === 'arrest'){
+      var sc = r.pick(CC_ARR), cells = r.pick(CC_CELLS), ks = Object.keys(sc.k), say = sc.say;
+      if(sc.drugs) say = say.replace('{drug}', r.pick(sc.drugs)); if(sc.hits) say = say.replace('{hit}', r.pick(sc.hits));
+      if(ks.length > 2){ ks = r.shuffle(ks).slice(0, 2); ks.sort(function(a, b){ return Object.keys(CC_Q).indexOf(a) - Object.keys(CC_Q).indexOf(b); }); }
+      x.scen = sc.id; x.qs = ks; x.cells = cells;
+      x.text = '<p>Dishes of ' + cells + ' are ' + say + '.</p>';
+      x.label = cap1(cells) + ', ' + sc.id;
+      return x;
+    }
+    var gn = r.pick(CC_GENE), ch = r.pick(CC_CHG), ti = r.pick(CC_TISSUE);
+    x.ask = 'gene'; x.gene = gn.name; x.chg = ch.id;
+    x.text = '<p>A cell in ' + ti + ' has ' + ch.say + ' in one of its copies of the <b>' + gn.name + '</b> gene. Normally ' + gn.name + ' is ' + gn.job + '.</p>';
+    x.label = gn.name + ': ' + ch.say;
+    return x;
+  }
+  function cap1(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function cc(x){
+    if(x.ask === 'time'){
+      var N = x.N, T = x.T, ct = x.counts, parts, steps, table;
+      if(x.how === 'micro'){
+        var Mi = ct.a + ct.b + ct.c + ct.d, idx = 100 * Mi / N, minM = 60 * T * Mi / N;
+        table = tableHtml(['Stage', 'Cells'], [['Interphase', String(ct.I)], ['Prophase', String(ct.a)], ['Metaphase', String(ct.b)], ['Anaphase', String(ct.c)], ['Telophase', String(ct.d)], ['Total', String(N)]], 'Cells counted in ' + x.tissue);
+        parts = [help(num('index', 'What percent of the cells are in mitosis (the mitotic index)?', idx, 1, '%', '5.A', { rel: 0.003 }), 'Add the cells in the four stages of mitosis, divide by all ' + N + ' cells and multiply by 100.', [slip(100 * ct.I / N, 'That is the percent in interphase. Count the cells in prophase, metaphase, anaphase and telophase.'), slip(Mi, 'That is the number of cells in mitosis. Divide it by ' + N + ' and multiply by 100.'), slip(100 * ct.b / N, 'That is metaphase alone. Add all four stages of mitosis.')])];
+        if(x.stage){
+          var k = CC_STAGE.filter(function(z){ return z[0] === x.stage; })[0][1], n = ct[k], mins = 60 * T * n / N;
+          parts.push(help(num('stage', 'About how many minutes does a cell spend in ' + x.stage + '?', mins, 0, 'min', '5.A', { rel: 0.01 }), 'Time in ' + x.stage + ' = (cells in ' + x.stage + ' ÷ all cells) × the cycle length, ' + T + ' h = ' + (60 * T) + ' min.', [slip(T * n / N, 'That is in hours. Multiply by 60 for minutes.'), slip(60 * T * n / Mi, 'You divided by the cells in mitosis. Divide by all ' + N + ' cells.'), slip(minM, 'That is all of mitosis. Use only the ' + n + ' cells in ' + x.stage + '.')]));
+          steps = ['<b>Cells in mitosis:</b> ' + ct.a + ' + ' + ct.b + ' + ' + ct.c + ' + ' + ct.d + ' = ' + Mi + ', so the mitotic index is ' + Mi + ' ÷ ' + N + ' × 100 = <b>' + F(idx, 1) + '%</b>.',
+            '<b>Time in ' + x.stage + ':</b> ' + n + ' ÷ ' + N + ' of the cells are in ' + x.stage + ', so a cell spends that share of its ' + T + ' h (' + (60 * T) + ' min) cycle there: ' + n + ' ÷ ' + N + ' × ' + (60 * T) + ' = <b>' + F(mins, 0) + ' min</b>.'];
+        } else {
+          parts.push(help(num('mit', 'About how many minutes does a cell spend in mitosis?', minM, 0, 'min', '5.A', { rel: 0.01 }), 'Time in mitosis = (cells in mitosis ÷ all cells) × the cycle length, ' + T + ' h = ' + (60 * T) + ' min.', [slip(T * Mi / N, 'That is in hours. Multiply by 60 for minutes.'), slip(60 * T * ct.I / N, 'That is the time in interphase. Use the cells in mitosis.'), slip(idx * T, 'Use the share as a fraction (' + F(Mi / N, 3) + '), not a percent, and the cycle in minutes.')]));
+          steps = ['<b>Cells in mitosis:</b> ' + ct.a + ' + ' + ct.b + ' + ' + ct.c + ' + ' + ct.d + ' = ' + Mi + ', so the mitotic index is ' + Mi + ' ÷ ' + N + ' × 100 = <b>' + F(idx, 1) + '%</b>.',
+            '<b>Time in mitosis:</b> a cell spends ' + F(Mi / N, 3) + ' of its ' + T + ' h (' + (60 * T) + ' min) cycle in mitosis: ' + F(Mi / N, 3) + ' × ' + (60 * T) + ' = <b>' + F(minM, 0) + ' min</b>.'];
+        }
+        return { parts: parts, steps: steps, table: table };
+      }
+      var ph = CC_PHASE.filter(function(z){ return z[0] === x.phase; })[0], nP = ct[ph[1]], pct = 100 * nP / N, hrs = T * nP / N;
+      table = tableHtml(['DNA per cell', 'Phase', 'Cells'], [['2 units', 'G1', String(ct.g)], ['2 to 4 units', 'S', String(ct.s)], ['4 units', 'G2 or M', String(ct.m)], ['Total', '', String(N)]], 'Cells sorted by DNA content');
+      parts = [help(num('pct', 'What percent of the cells are in ' + x.phase + '?', pct, 1, '%', '5.A', { rel: 0.003 }), 'Cells in ' + x.phase + ' ÷ all ' + N + ' cells × 100.', [slip(nP, 'That is the number of cells. Divide it by ' + N + ' and multiply by 100.')]),
+        help(num('hrs', 'About how many hours does a cell spend in ' + x.phase + '?', hrs, 1, 'h', '5.A', { rel: 0.01 }), 'Time in ' + x.phase + ' = (cells in ' + x.phase + ' ÷ all cells) × ' + T + ' h.', [slip(60 * T * nP / N, 'That is in minutes. The question asks for hours.'), slip(pct * T, 'Use the share as a fraction (' + F(nP / N, 3) + '), not a percent.'), slip(T * (N - nP) / N, 'That is the time in the other phases.')])];
+      steps = ['<b>Share in ' + x.phase + ':</b> ' + nP + ' ÷ ' + N + ' = ' + F(nP / N, 3) + ', or <b>' + F(pct, 1) + '%</b>.',
+        '<b>Time in ' + x.phase + ':</b> ' + F(nP / N, 3) + ' × ' + T + ' h = <b>' + F(hrs, 1) + ' h</b>.'];
+      return { parts: parts, steps: steps, table: table };
+    }
+    if(x.ask === 'dna'){
+      var st = CC_STATE.filter(function(z){ return z.id === x.state; })[0], G = CC_STATE.filter(function(z){ return z.id === x.given; })[0], g1 = x.x, dna = g1 * st.f, chr = x.n2 * st.chr;
+      var pts = [help(num('dna', 'How much DNA does it hold?', dna, x.d, 'pg', '5.A', { rel: 0.004 }), 'A G1 cell holds ' + F(g1, x.d) + ' pg. DNA doubles in S phase and is shared between two cells at cytokinesis.', [slip(g1 * G.f === dna ? NaN : g1 * G.f, 'That is the amount in the cell you were given. Has DNA been copied, or shared out, since?'), slip(dna * 2, 'DNA doubles once, in S phase. Count from a G1 cell, ' + F(g1, x.d) + ' pg.'), slip(dna / 2, 'The DNA is not shared out until cytokinesis.')]),
+        helpN(num('chr', 'How many chromosomes does it have? (Count the centromeres.)', chr, 0, '', '5.A', { exact: true }), 'Copying DNA does not change the number of chromosomes: each becomes two sister chromatids joined at one centromere. Only at anaphase do the sisters separate into chromosomes of their own.', [slip(x.n2 * 2 === chr ? NaN : x.n2 * 2, 'Copied chromosomes are still one chromosome each until anaphase separates the sisters.'), slip(x.n2 / 2, 'That is n. A body cell is diploid: 2n = ' + x.n2 + '.'), slip(x.n2 === chr ? NaN : x.n2, 'In anaphase the sisters have separated: each is now a chromosome, so there are twice as many for a moment.')])];
+      if(st.cht != null) pts.push(helpN(num('cht', 'How many chromatids? (An unduplicated chromosome is one chromatid; a duplicated one is two sister chromatids.)', x.n2 * st.cht, 0, '', '5.A', { exact: true }), 'Before S phase each chromosome is one chromatid; after it each is two, until anaphase.', [slip(st.cht === 2 ? x.n2 : x.n2 * 2, st.cht === 2 ? 'The DNA has been copied, so each chromosome is two sister chromatids.' : 'This cell has not copied its DNA (or has just divided): one chromatid per chromosome.')]));
+      var where = { g0: 'G0 is before S, so the DNA is not copied', g1: 'G1 is before S, so the DNA is not copied', h1: 'a cell held at the G1 checkpoint has not entered S', smid: 'halfway through S, half of the DNA is copied', g2: 'G2 is after S, so all the DNA is copied', h2: 'a cell held at G2 has finished S', pro: 'prophase comes after S, before the cell divides', meta: 'metaphase comes after S, before the cell divides', spin: 'the cell copied its DNA in S and cannot divide', ana: 'in anaphase the copied DNA is still in one cell', dau: 'cytokinesis shares the copied DNA between two cells' }[st.id];
+      var stp = ['<b>From what you were given:</b> ' + G.say + ' holds ' + F(g1 * G.f, x.d) + ' pg, so a G1 cell holds ' + (G.f === 2 ? F(g1 * 2, x.d) + ' ÷ 2 = ' : '') + F(g1, x.d) + ' pg.',
+        '<b>DNA:</b> ' + where + ': ' + F(st.f, st.f === 1.5 ? 1 : 0) + ' × ' + F(g1, x.d) + ' = <b>' + F(dna, x.d) + ' pg</b>.',
+        '<b>Chromosomes:</b> ' + (st.chr === 2 ? 'in anaphase each sister chromatid has its own centromere, so there are 2 × ' + x.n2 + ' = <b>' + chr + '</b> for a moment.' : 'copying does not change the number of centromeres: <b>' + chr + '</b>.')];
+      if(st.cht != null) stp.push('<b>Chromatids:</b> ' + (st.cht === 2 ? 'two per chromosome: 2 × ' + x.n2 + ' = <b>' + (2 * x.n2) + '</b>.' : 'one per chromosome: <b>' + x.n2 + '</b>.'));
+      return { parts: pts, steps: stp };
+    }
+    if(x.ask === 'arrest'){
+      var sc = CC_ARR.filter(function(z){ return z.id === x.scen; })[0];
+      var ps = x.qs.map(function(q){ var Q = CC_Q[q]; return help(choice(q, Q.label, Q.options, sc.k[q], '6.B'), Q.hint); });
+      return { parts: ps, steps: ['<b>What happens:</b> ' + sc.why].concat(x.qs.map(function(q){ return '<b>' + CC_Q[q].label + '</b> ' + CC_Q[q].options[sc.k[q]] + '.'; })) };
+    }
+    var gn = CC_GENE.filter(function(z){ return z.name === x.gene; })[0], ch = CC_CHG.filter(function(z){ return z.id === x.chg; })[0], key = ccGeneKey(gn.role, ch.gain);
+    var gp = [help(choice('role', 'What kind of gene is the normal ' + gn.name + ' gene?', CC_GQ.role, key.role, '6.B'), 'An accelerator (proto-oncogene) helps a cell divide; a brake (tumor suppressor) stops it dividing or removes it.'),
+      help(choice('push', 'Does this change push the cell toward dividing out of control?', CC_GQ.push, key.push, '6.B'), 'Ask whether the change makes the protein do more or less of its job, then whether that job helps division or stops it.')];
+    if(key.copies != null) gp.push(help(choice('copies', 'How many of the cell\u2019s two copies of the gene must carry such a change before it loses control?', CC_GQ.copies, key.copies, '6.B'), 'A stuck accelerator works even if the other copy is normal. A brake still works while one normal copy is left.'));
+    var more = ch.gain ? 'The change gives more of the protein\u2019s activity.' : 'The change removes the protein\u2019s activity.';
+    var res = key.push === 0 ? 'More activity of an accelerator drives the cell to divide even without a growth signal: one changed copy is enough (dominant at the level of the cell).' : key.push === 1 ? 'Losing a brake removes a check on division, but the other normal copy still makes the brake: both copies must be lost (recessive at the level of the cell).' : (gn.role === 0 ? 'Less of an accelerator makes the cell less able to divide, not more.' : 'More of a brake holds the cell back even more.');
+    return { parts: gp, steps: ['<b>The gene:</b> ' + gn.name + ' is ' + gn.job + ', so it is ' + (gn.role === 0 ? 'an accelerator (a proto-oncogene).' : 'a brake (a tumor suppressor).'), '<b>The change:</b> ' + more + ' ' + res] };
+  }
+
+  /* ------------------------------------------------ 14. signal transduction (follow the signal, tools v2 2026-12-23) */
+  /* Kind sig (docs/tools-v2-bio-signal-transduction-amplification-brief.md). Three asks:
+       amp    a cascade's numbers per step (switches on, makes per second, for how long): how many at a step;
+              the key is the product, recomputed by the validator;
+       drug   liver cells given epinephrine with and without a drug or toxin: higher, about the same or lower, read from
+              ApBioMath.signal (the tool's own model); a quantity whose ratio sits near a class border is never asked;
+       off    epinephrine washed out after 120 s, with or without a drug: how far glucose release has fallen, from the
+              model, and what switches a named step off in a normal cell. */
+  var SIG_AMP = [
+    { id: 'epi', shape: 'top', hormone: 'epinephrine', cell: 'liver cell', rec: ['its receptor', 'their receptors'] },
+    { id: 'glu', shape: 'top', hormone: 'glucagon', cell: 'liver cell', rec: ['a glucagon receptor', 'glucagon receptors'] },
+    { id: 'fat', shape: 'top', hormone: 'epinephrine', cell: 'fat cell', rec: ['its receptor', 'their receptors'] },
+    { id: 'smell', shape: 'top', hormone: 'odor', cell: 'smell neuron in the nose', rec: ['an odorant receptor', 'odorant receptors'], g: 'G proteins (G olf)' },
+    { id: 'gly', shape: 'bottom' },
+    { id: 'eye', shape: 'eye' }
+  ];
+  var SIG_N = { r: [1, 1, 1, 2, 3, 4, 5], g: [10, 15, 20, 25, 30, 40, 50, 60, 80, 100], c: [50, 100, 150, 200, 250, 400, 500, 1000], s: [2, 3, 4, 5, 10, 15, 20],
+    a: [1, 2, 3, 5, 10], k1: [5, 10, 15, 20, 30], k2: [4, 5, 8, 10, 12, 20], k3: [10, 20, 25, 50, 100], t: [100, 150, 200, 250, 300, 500], h: [400, 500, 800, 1000, 2000] };
+  function genSigAmp(r, c){
+    var p = r.pick(SIG_AMP.filter(function(z){ return !c.shape || z.shape === c.shape; })), x = { kind: 'sig', ask: 'amp', path: p.id, shape: p.shape };
+    function pk(k){ return r.pick(SIG_N[k]); }
+    if(p.shape === 'top'){
+      x.n = { r: pk('r'), g: pk('g'), c: pk('c'), s: pk('s') };
+      x.text = '<p>In a ' + p.cell + ', <b>' + x.n.r + '</b> ' + p.hormone + ' molecule' + (x.n.r > 1 ? 's bind ' + p.rec[1] : ' binds ' + p.rec[0]) + '. While bound, each receptor switches on <b>' + x.n.g + '</b> ' + (p.g || 'G proteins') + '. Each active G protein switches on <b>one</b> adenylyl cyclase, and each active adenylyl cyclase makes <b>' + x.n.c + '</b> cAMP molecules per second for <b>' + x.n.s + ' seconds</b>.</p>';
+      x.label = (p.hormone === 'odor' ? 'An odor' : cap1(p.hormone)) + ' in a ' + p.cell;
+    } else if(p.shape === 'bottom'){
+      x.n = { a: pk('a'), k1: pk('k1'), k2: pk('k2'), k3: pk('k3'), s: pk('s') };
+      x.text = '<p>In a liver cell, cAMP has switched on <b>' + x.n.a + '</b> PKA molecule' + (x.n.a > 1 ? 's' : '') + '. Each active PKA switches on <b>' + x.n.k1 + '</b> phosphorylase kinase molecules, each of those switches on <b>' + x.n.k2 + '</b> glycogen phosphorylase molecules, and each glycogen phosphorylase releases <b>' + x.n.k3 + '</b> glucose units from glycogen per second.</p> <p>Count the glucose released over <b>' + x.n.s + ' seconds</b>.</p>';
+      x.label = 'From PKA to glucose';
+    } else {
+      x.n = { t: pk('t'), s: r.pick([0.5, 1, 2, 3]), h: pk('h') };
+      x.text = '<p>In a rod cell of the eye, one photon switches on one rhodopsin (a G protein-coupled receptor). The active rhodopsin switches on <b>' + x.n.t + '</b> transducin molecules (a G protein) per second for <b>' + F(x.n.s, x.n.s % 1 ? 1 : 0) + ' second' + (x.n.s === 1 ? '' : 's') + '</b>. Each active transducin switches on <b>one</b> phosphodiesterase, and each phosphodiesterase breaks down <b>' + x.n.h + '</b> cGMP molecules per second.</p>';
+      x.label = 'One photon in a rod cell';
+    }
+    return x;
+  }
+  /* the model's runs, one per setting (pure; a cache keeps the page and the validator quick) */
+  var SIG_CACHE = {};
+  function sigRun(p, L, agent, tOff){
+    var k = [L, agent || 'none', tOff == null ? 'x' : tOff].join('|');
+    if(!SIG_CACHE[k]) SIG_CACHE[k] = M.signal.simulate(p, { L: L, tOff: tOff == null ? 1e9 : tOff, gprotein: agent === 'on' ? 'on' : agent === 'off' ? 'off' : 'normal', antagonist: agent === 'antagonist', pde: agent === 'pde', pka: agent === 'pka' });
+    return SIG_CACHE[k];
+  }
+  var SIG_AGENTS = [
+    { type: 'antagonist', name: 'a receptor antagonist, a drug that binds the epinephrine receptor without switching it on' },
+    { type: 'on', name: 'cholera toxin, which stops the G protein from breaking down its GTP' },
+    { type: 'on', name: 'a mutant G protein that cannot break down its GTP', cells: true },
+    { type: 'off', name: 'a mutant G protein that cannot pick up GTP', cells: true },
+    { type: 'pde', name: 'IBMX, a drug that blocks phosphodiesterase' },
+    { type: 'pde', name: 'a phosphodiesterase inhibitor' },
+    { type: 'pka', name: 'H-89, a drug that blocks the active site of PKA' },
+    { type: 'pka', name: 'a PKA inhibitor' }
+  ];
+  var SIG_QTY = [['R', 'epinephrine receptors with epinephrine bound'], ['G', 'active G proteins'], ['cAMP', 'cAMP molecules'], ['PKA', 'active (free, unblocked) PKA'], ['rate', 'glucose released per second']];
+  var SIG_CMP = ['Higher', 'About the same', 'Lower'];
+  var SIG_DOSE = [1, 2, 5, 10, 20, 50, 100];
+  /* Higher (0) / about the same (1) / lower (2), or null when the ratio sits near a border (never asked). */
+  function sigClass(ratio){ if(!(ratio >= 0) || !isFinite(ratio)) return ratio === Infinity ? 0 : null; if(ratio >= 1.4) return 0; if(ratio <= 0.7) return 2; if(ratio >= 0.92 && ratio <= 1.08) return 1; return null; }
+  function sigCmp(p, L, agent, t, q){
+    var a = M.signal.at(sigRun(p, L, agent), t)[q], b = M.signal.at(sigRun(p, L, null), t)[q];
+    return { drug: a, norm: b, cls: sigClass(b > 0 ? a / b : (a > 0 ? Infinity : 1)) };
+  }
+  function genSigDrug(r, c){
+    var p = c.model;
+    for(var tries = 0; tries < 60; tries++){
+      var ag = r.pick(SIG_AGENTS), L = r.pick(SIG_DOSE), t = r.pick([30, 60, 120]);
+      var ok = SIG_QTY.filter(function(q){ return sigCmp(p, L, ag.type, t, q[0]).cls != null; });
+      if(ok.length < 2) continue;
+      var qs = r.shuffle(ok).slice(0, 2).sort(function(a, b){ return SIG_QTY.indexOf(a) - SIG_QTY.indexOf(b); });
+      return { kind: 'sig', ask: 'drug', agent: ag.type, agentName: ag.name, L: L, t: t, qs: qs.map(function(q){ return q[0]; }), model: p,
+        text: '<p>Two dishes of liver cells get <b>' + L + ' nM epinephrine</b> at time 0. ' + (ag.cells ? 'The cells in the second dish make <b>' + ag.name + '</b> in place of the normal one.' : 'The second dish also gets <b>' + ag.name + '</b> from the start.') + ' Compare the two dishes <b>' + t + ' s</b> later.</p>',
+        label: L + ' nM epinephrine with ' + ag.name.split(',')[0] + ', at ' + t + ' s' };
+    }
+    return genSigDrug(r, Object.assign({}, c, { model: p }));
+  }
+  var SIG_FALL = ['More than half of its rise is left', 'Between a twentieth and half of its rise is left', 'Less than a twentieth is left: about back to resting'];
+  var SIG_STEP = [['R', 'the receptor'], ['G', 'the active G protein'], ['cAMP', 'cAMP'], ['PhK', 'active phosphorylase kinase'], ['GP', 'active glycogen phosphorylase']];
+  var SIG_OFFBY = ['Epinephrine leaves the receptor', 'The G protein breaks down its GTP to GDP', 'Phosphodiesterase breaks cAMP down to AMP', 'Phosphatases remove the phosphate groups'];
+  var SIG_OFFKEY = { R: 0, G: 1, cAMP: 2, PhK: 3, GP: 3 };
+  /* the share of glucose release's rise above resting that is left at a time after washout at 120 s */
+  function sigLeft(p, L, agent, dt){
+    var run = sigRun(p, L, agent, 120), base = M.signal.basal(p), b0 = p.kGP * base.P, top = M.signal.at(run, 120).rate - b0, now = M.signal.at(run, 120 + dt).rate - b0;
+    return top > 0 ? now / top : 0;
+  }
+  function sigFallClass(f){ if(f > 0.6) return 0; if(f < 0.4 && f > 0.07) return 1; if(f < 0.035) return 2; return null; }
+  function genSigOff(r, c){
+    var p = c.model;
+    for(var tries = 0; tries < 80; tries++){
+      var agp = r.pick([null, null, 'pde', 'on', 'antagonist']), ag = agp ? r.pick(SIG_AGENTS.filter(function(z){ return z.type === agp; })) : null, L = r.pick(SIG_DOSE), dt = r.pick([10, 20, 30, 45, 60, 90, 120, 180]);
+      var f = sigLeft(p, L, agp, dt), cls = sigFallClass(f);
+      if(cls == null) continue;
+      var st = r.pick(SIG_STEP);
+      return { kind: 'sig', ask: 'off', agent: agp, agentName: ag ? ag.name : null, L: L, dt: dt, step: st[0], model: p,
+        text: '<p>Liver cells get <b>' + L + ' nM epinephrine</b> at time 0' + (ag ? ', together with <b>' + ag.name + '</b>,' : '') + ' and glucose release climbs. At <b>120 s</b> the epinephrine is washed away. Look at the cells <b>' + dt + ' s</b> after the washout.</p>',
+        label: L + ' nM epinephrine' + (ag ? ' with ' + ag.name.split(',')[0] : '') + ', ' + dt + ' s after washout' };
+    }
+    return genSigOff(r, c);
+  }
+  function genSig(r, c){ return c.ask === 'drug' ? genSigDrug(r, c) : c.ask === 'off' ? genSigOff(r, c) : genSigAmp(r, c); }
+  function fmtN(v){ return F(v, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function sig(x){
+    if(x.ask === 'amp'){
+      var n = x.n, parts, steps;
+      if(x.shape === 'top'){
+        var G = n.r * n.g, C = G * n.c * n.s;
+        parts = [help(num('g', 'How many G proteins are switched on?', G, 0, '', '5.A', { exact: true }), n.r + ' receptor' + (n.r > 1 ? 's' : '') + ' × ' + n.g + ' G proteins each.', [slip(n.r + n.g, 'Each receptor switches on ' + n.g + ': multiply, do not add.'), slip(n.g, 'That is for one receptor. There are ' + n.r + '.')]),
+          help(num('c', 'How many cAMP molecules are made?', C, 0, '', '5.A', { rel: 0.005 }), G + ' adenylyl cyclases (one per G protein) × ' + n.c + ' cAMP per second × ' + n.s + ' s.', [slip(G * n.c, 'That is cAMP made in one second. Multiply by ' + n.s + ' s.'), slip(n.g * n.c * n.s, 'That is from one receptor. There are ' + n.r + '.'), slip(n.c * n.s, 'That is from one adenylyl cyclase. There are ' + G + '.')])];
+        steps = ['<b>G proteins:</b> ' + n.r + ' × ' + n.g + ' = <b>' + fmtN(G) + '</b>. Binding a G protein to adenylyl cyclase is one to one, so ' + fmtN(G) + ' cyclases are switched on: that step passes the signal on without multiplying it.',
+          '<b>cAMP:</b> ' + fmtN(G) + ' × ' + n.c + ' per s × ' + n.s + ' s = <b>' + fmtN(C) + '</b>. Each enzyme makes many products, so this step multiplies the signal (amplification).'];
+      } else if(x.shape === 'bottom'){
+        var gp = n.a * n.k1 * n.k2, gl = gp * n.k3 * n.s;
+        parts = [help(num('gp', 'How many glycogen phosphorylase molecules are switched on?', gp, 0, '', '5.A', { exact: true }), n.a + ' PKA × ' + n.k1 + ' × ' + n.k2 + '.', [slip(n.a * n.k1, 'That is phosphorylase kinase. Each of those switches on ' + n.k2 + ' glycogen phosphorylase.'), slip(n.a + n.k1 + n.k2, 'Each step multiplies: do not add.')]),
+          help(num('glc', 'How many glucose units are released in ' + n.s + ' seconds?', gl, 0, '', '5.A', { rel: 0.005 }), gp + ' glycogen phosphorylase × ' + n.k3 + ' per second × ' + n.s + ' s.', [slip(gp * n.k3, 'That is in one second. Multiply by ' + n.s + ' s.'), slip(n.k1 * n.k2 * n.k3 * n.s, 'That is from one PKA. There ' + (n.a > 1 ? 'are ' + n.a : 'is 1') + '.')])];
+        steps = ['<b>Phosphorylase kinase:</b> ' + n.a + ' × ' + n.k1 + ' = ' + fmtN(n.a * n.k1) + '. <b>Glycogen phosphorylase:</b> ' + fmtN(n.a * n.k1) + ' × ' + n.k2 + ' = <b>' + fmtN(gp) + '</b>.',
+          '<b>Glucose:</b> ' + fmtN(gp) + ' × ' + n.k3 + ' per s × ' + n.s + ' s = <b>' + fmtN(gl) + '</b>. Every step is an enzyme switching on (or making) many of the next, so the numbers multiply.'];
+      } else {
+        var tr = n.t * n.s, cg = tr * n.h;
+        parts = [help(num('tr', 'How many transducin molecules are switched on?', tr, 0, '', '5.A', { exact: true }), n.t + ' per second × ' + F(n.s, n.s % 1 ? 1 : 0) + ' s.', [slip(n.t, 'That is in one second. Multiply by the time.')]),
+          help(num('cg', 'How many cGMP molecules are broken down each second?', cg, 0, '', '5.A', { rel: 0.005 }), tr + ' phosphodiesterases (one per transducin) × ' + n.h + ' cGMP per second.', [slip(n.t * n.h, 'That counts one second of transducin. Use all ' + tr + '.'), slip(cg * n.s, 'The question asks per second, after all ' + tr + ' are on.')])];
+        steps = ['<b>Transducin:</b> ' + n.t + ' × ' + F(n.s, n.s % 1 ? 1 : 0) + ' = <b>' + fmtN(tr) + '</b> from one photon.', '<b>cGMP broken down:</b> ' + fmtN(tr) + ' phosphodiesterases × ' + n.h + ' per s = <b>' + fmtN(cg) + '</b> per second. One photon, millions of molecules: that is amplification.'];
+      }
+      return { parts: parts, steps: steps };
+    }
+    var p = x.model;
+    if(x.ask === 'drug'){
+      var hint = { R: 'The receptor only "sees" epinephrine and anything competing with it for the same site.', G: 'A bound receptor switches G proteins on; a G protein switches itself off by breaking down its GTP.', cAMP: 'Active adenylyl cyclase makes cAMP; phosphodiesterase breaks it down.', PKA: 'cAMP frees PKA\u2019s active parts; a PKA inhibitor blocks those active parts.', rate: 'Glucose release follows the kinase cascade after PKA: phosphorylase kinase, then glycogen phosphorylase.' };
+      var ps = x.qs.map(function(q){ var Q = SIG_QTY.filter(function(z){ return z[0] === q; })[0], cm = sigCmp(p, x.L, x.agent, x.t, q); return help(choice(q, 'Number of ' + Q[1] + ' in the second dish, compared with the first', SIG_CMP, cm.cls, '6.B'), hint[q]); });
+      var act = { antagonist: 'The antagonist competes with epinephrine for the receptor, so fewer receptors have epinephrine bound and every step after it is weaker (a high dose of epinephrine can make up for it).', on: 'The G protein cannot switch itself off, so active G protein builds up and adenylyl cyclase keeps making cAMP.', off: 'The G protein cannot be switched on, so nothing after the receptor happens: no extra cAMP, PKA or glucose.', pde: 'cAMP is broken down far more slowly, so it builds up higher and so does everything it switches on.', pka: 'cAMP still frees PKA, but the inhibitor blocks PKA\u2019s active site, so the kinase cascade and glucose release stop at PKA.' }[x.agent];
+      return { parts: ps, steps: ['<b>What the drug does:</b> ' + act].concat(x.qs.map(function(q){ var Q = SIG_QTY.filter(function(z){ return z[0] === q; })[0], cm = sigCmp(p, x.L, x.agent, x.t, q); return '<b>Number of ' + Q[1] + ':</b> ' + fmtN(cm.drug) + ' in the second dish against ' + fmtN(cm.norm) + ' in the first (this tool\u2019s model): <b>' + SIG_CMP[cm.cls].toLowerCase() + '</b>.'; })) };
+    }
+    var f = sigLeft(p, x.L, x.agent, x.dt), cls = sigFallClass(f), st = SIG_STEP.filter(function(z){ return z[0] === x.step; })[0];
+    var why = x.agent === 'on' ? 'The G protein cannot break down its GTP, so it stays on after epinephrine has gone, cAMP stays high and glucose keeps pouring out.' : x.agent === 'pde' ? 'With phosphodiesterase blocked, cAMP lingers long after the G proteins have switched off, so the response fades slowly.' : x.agent === 'antagonist' ? 'The antagonist made the rise smaller, but once epinephrine is gone every step switches off as it does without the drug.' : 'Epinephrine leaves the receptors within seconds, G proteins switch off as they break down GTP, phosphodiesterase clears cAMP, and phosphatases switch the enzymes off.';
+    return { parts: [help(choice('left', 'Glucose release ' + x.dt + ' s after washout, compared with its rise above resting just before', SIG_FALL, cls, '6.B'), 'Each step switches off on its own clock: receptors in seconds, G proteins in about 4 s each, cAMP as phosphodiesterase breaks it down, the enzymes as phosphatases act. The last step lags the others.'),
+      help(choice('by', 'In a normal cell, what switches off ' + st[1] + ' once epinephrine is gone?', SIG_OFFBY, SIG_OFFKEY[x.step], '6.B'), 'Every switch in the pathway has its own off switch. Name the one for this molecule.')],
+      steps: ['<b>After washout:</b> ' + why + ' In this tool\u2019s model ' + F(100 * f, 0) + '% of the rise is left after ' + x.dt + ' s: <b>' + SIG_FALL[cls].charAt(0).toLowerCase() + SIG_FALL[cls].slice(1) + '</b>.', '<b>What switches off ' + st[1] + ':</b> ' + SIG_OFFBY[SIG_OFFKEY[x.step]] + '.'] };
+  }
+
+
   root.ApBioProblems = {
     F: F, fill: fill, tableHtml: tableHtml, CI_OVERLAP: CI_OVERLAP, CI_CONCLUDE: CI_CONCLUDE, CHI_DECIDE: CHI_DECIDE, TREND: TREND, DIRS: DIRS,
-    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef, mei: mei, op: op, gtype: gtype, hwd: hwd },
-    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT, mei: genMeiT, op: genOp, gtype: genGtype, hwd: genHwd },
+    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef, mei: mei, op: op, gtype: gtype, hwd: hwd, cc: cc, sig: sig },
+    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT, mei: genMeiT, op: genOp, gtype: genGtype, hwd: genHwd, cc: genCc, sig: genSig },
     graphData: graphData, graphScale: graphScale, GB_TYPES: GB_TYPES, GB_WHY: GB_WHY, HWD_FORCE: HWD_FORCE, HWD_WHAT: HWD_WHAT,
-    ciBorderline: ciBorderline
+    ciBorderline: ciBorderline, CC_Q: CC_Q, CC_GQ: CC_GQ, CC_ARR: CC_ARR, CC_GENE: CC_GENE, CC_CHG: CC_CHG, CC_STATE: CC_STATE, CC_ORG: CC_ORG, ccGeneKey: ccGeneKey,
+    SIG_CMP: SIG_CMP, SIG_FALL: SIG_FALL, SIG_OFFBY: SIG_OFFBY, SIG_OFFKEY: SIG_OFFKEY, SIG_QTY: SIG_QTY, sigRun: sigRun
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,7 +6,86 @@
    divide without growth factor, p53 lets few damaged cells divide while its
    loss lets many through, a spindle poison holds cells in M with 4 units of
    DNA, and every number in the stimulus tables is recomputed from the model. */
-import { runtime, base, question, frq } from './_shared.mjs';
+import { runtime, base, question, frq, topicOk } from './_shared.mjs';
+/* Tools v2 (2026-12-23, docs/tools-v2-bio-cell-cycle-checkpoints-brief.md): Predict the cells (kind cc), every context
+   drawn n times, every key recomputed here by its own rule (never through the page's solver), floors on distinct
+   problems and distinct answer sets per ask, the key's place spread over the options, and no problem text that states
+   its own answer. */
+export const FLOORS = {
+  problems: { time: 400, dna: 180, arrest: 80, gene: 150 },
+  answers: { time: 400, dna: 40, arrest: 10, gene: 4 }
+};
+// DNA as a multiple of G1, chromosomes as a multiple of 2n, chromatids as a multiple of 2n (null: not asked)
+const STATE = { g0: [1, 1, 1], g1: [1, 1, 1], h1: [1, 1, 1], smid: [1.5, 1, null], g2: [2, 1, 2], h2: [2, 1, 2], pro: [2, 1, 2], meta: [2, 1, 2], spin: [2, 1, 2], ana: [2, 2, null], dau: [1, 1, 1] };
+// where the cells stop, their DNA, cyclin B–CDK1, damaged cells dividing, apoptosis (option text, by scenario)
+const ARREST = {
+  nogf: { where: 'Resting in G0 or held in G1', dna: '2 units, like a G1 cell', mpf: 'Low' },
+  gf: { where: 'Spread over the whole cycle: still dividing', dna: 'Anywhere from 2 to 4 units: cells are in every phase' },
+  rb: { where: 'Spread over the whole cycle: still dividing', dna: 'Anywhere from 2 to 4 units: cells are in every phase' },
+  ras: { where: 'Spread over the whole cycle: still dividing', dna: 'Anywhere from 2 to 4 units: cells are in every phase' },
+  cycd: { where: 'Spread over the whole cycle: still dividing', dna: 'Anywhere from 2 to 4 units: cells are in every phase' },
+  spin: { where: 'Stuck in mitosis', dna: '4 units, like a G2 cell', mpf: 'High' },
+  cycb: { where: 'Stuck in mitosis', dna: '4 units, like a G2 cell', mpf: 'High' },
+  cdk2: { where: 'Resting in G0 or held in G1', dna: '2 units, like a G1 cell', mpf: 'Low' },
+  cdk1: { where: 'Held at the G2 checkpoint', dna: '4 units, like a G2 cell', mpf: 'Low' },
+  dmg53: { dmg: 'Rarely: they are held until repaired, or they die', apo: 'It dies by apoptosis' },
+  dmgno53: { dmg: 'Often: nothing holds them back', apo: 'It keeps cycling with the damage' }
+};
+const ACCEL = new Set(['Ras', 'Myc', 'cyclin D', 'CDK4', 'HER2']), GAIN = new Set(['on', 'amp']);
+export function checkPractice(data, n, map) {
+  const { M, P } = runtime(), errs = [], seen = {}, ans = {}, pos = {}, near = (a, b, t) => Math.abs(a - b) <= t;
+  const ids = new Set();
+  for (const c of (data.practice && data.practice.contexts) || []) {
+    if (!c.id || ids.has(c.id)) errs.push(`practice ${c.id}: missing or duplicate id`); ids.add(c.id);
+    if (map !== undefined && !topicOk(c.topic, map)) errs.push(`practice ${c.id}: unknown topic`);
+    for (let s = 1; s <= n; s++) {
+      const x = P.generate.cc(M.rng(s * 7919 + c.id.length * 31), c), sol = P.solve.cc(x), pt = sol.parts, w = `practice ${c.id} draw ${s}`;
+      if (/\{\w+\}|undefined|NaN/.test(x.text + pt.map(q => q.label).join(' '))) errs.push(`${w}: a placeholder, undefined or NaN in the text`);
+      const key = pt.map(q => q.type === 'num' ? q.answer : q.options[q.correct]);
+      if (x.ask === 'time') {
+        const N = x.N, ct = x.counts, T = x.T;
+        if (x.how === 'micro') {
+          const Mi = ct.a + ct.b + ct.c + ct.d;
+          if (ct.I + Mi !== N || [ct.a, ct.b, ct.c, ct.d].some(v => !(v >= 1))) errs.push(`${w}: the counts do not add up to ${N} or a stage is empty`);
+          if (!(Mi / N > 0.03 && Mi / N < 0.17)) errs.push(`${w}: a mitotic index of ${(100 * Mi / N).toFixed(1)}% is not plausible`);
+          if (!near(pt[0].answer, 100 * Mi / N, 1e-9)) errs.push(`${w}: mitotic index key`);
+          const k = { prophase: ct.a, metaphase: ct.b, anaphase: ct.c, telophase: ct.d }[x.stage];
+          const want = x.stage ? 60 * T * k / N : 60 * T * Mi / N;
+          if (!near(pt[1].answer, want, 1e-9)) errs.push(`${w}: minutes key ${pt[1].answer}, by hand ${want}`);
+        } else {
+          if (ct.g + ct.s + ct.m !== N || Math.min(ct.g, ct.s, ct.m) < 0.07 * N) errs.push(`${w}: the phase counts do not add up or one is too small`);
+          const k = { G1: ct.g, S: ct.s, 'G2 or M': ct.m }[x.phase];
+          if (!near(pt[0].answer, 100 * k / N, 1e-9) || !near(pt[1].answer, T * k / N, 1e-9)) errs.push(`${w}: phase keys`);
+        }
+      } else if (x.ask === 'dna') {
+        const st = STATE[x.state], gv = STATE[x.given];
+        if (!st || !gv) { errs.push(`${w}: unknown cell state`); continue; }
+        if (!x.text.includes(M.fixed(x.x * gv[0], x.d) + ' pg')) errs.push(`${w}: the given amount is not the given cell's (${x.given})`);
+        if (!near(pt[0].answer, x.x * st[0], 1e-9) || pt[1].answer !== x.n2 * st[1]) errs.push(`${w}: DNA or chromosome key`);
+        if ((st[2] == null) !== (pt.length === 2) || (st[2] != null && pt[2].answer !== x.n2 * st[2])) errs.push(`${w}: chromatid key`);
+        if (x.n2 % 2) errs.push(`${w}: 2n must be even`);
+      } else if (x.ask === 'arrest') {
+        const want = ARREST[x.scen];
+        if (!want) { errs.push(`${w}: unknown scenario ${x.scen}`); continue; }
+        pt.forEach(q => { if (q.options[q.correct] !== want[q.key]) errs.push(`${w}: ${q.key} keyed "${q.options[q.correct]}", the rule gives "${want[q.key]}"`); });
+        if (pt.length !== 2) errs.push(`${w}: an arrest problem asks two questions`);
+        pt.forEach(q => { if (x.text.toLowerCase().includes(q.options[q.correct].toLowerCase())) errs.push(`${w}: the situation states its answer`); });
+      } else if (x.ask === 'gene') {
+        const acc = ACCEL.has(x.gene), gain = GAIN.has(x.chg), push = acc ? (gain ? 0 : 2) : (gain ? 2 : 1);
+        if (pt[0].correct !== (acc ? 0 : 1) || pt[1].correct !== push) errs.push(`${w}: gene keys`);
+        if ((push === 2) !== (pt.length === 2) || (pt[2] && pt[2].correct !== (push === 0 ? 0 : 1))) errs.push(`${w}: copies key`);
+      } else errs.push(`${w}: unknown ask ${x.ask}`);
+      pt.forEach(q => { if (q.type === 'choice') (pos[x.ask + ':' + q.key] = pos[x.ask + ':' + q.key] || new Set()).add(q.correct); });
+      (seen[x.ask] = seen[x.ask] || new Set()).add(x.text + JSON.stringify(x.counts || '') + '|' + pt.map(q => q.label).join('|'));
+      (ans[x.ask] = ans[x.ask] || new Set()).add(JSON.stringify(pt.map((q, i) => [q.key, key[i]])));
+    }
+  }
+  for (const k in pos) if (pos[k].size < 2) errs.push(`practice ${k}: the key always sits in the same place`);
+  const count = {}, answers = {};
+  for (const k in seen) { count[k] = seen[k].size; answers[k] = ans[k].size; }
+  return { errs, count, answers };
+}
+
 
 const SLUG = 'cell-cycle-checkpoints';
 const NORMAL = { gf: 1, damage: 0, p53: true, rb: false, cycd: false, ras: false, spindle: false };
@@ -75,5 +154,16 @@ export function check(data, map) {
     if (q3.numeric.answer !== want) errs.push(`${SLUG}:dish:3: answer ${q3.numeric.answer}, Table 1 gives ${want}`);
   }
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  // tools v2: Predict the cells and Explore's words
+  const pr = checkPractice(data, 300, map);
+  errs.push(...pr.errs);
+  if (!data.practice) errs.push('no "practice" block (Predict the cells)');
+  else for (const k in FLOORS.problems) {
+    if (!(pr.count[k] >= FLOORS.problems[k])) errs.push(`Predict the cells too thin in ${k}: ${pr.count[k]} problems (floor ${FLOORS.problems[k]})`);
+    if (!(pr.answers[k] >= FLOORS.answers[k])) errs.push(`Predict the cells too thin in ${k}: ${pr.answers[k]} answer sets (floor ${FLOORS.answers[k]})`);
+  }
+  const EX = data.explore;
+  if (!EX) errs.push('no "explore" block');
+  else for (const k of ['cyclins', 'damage', 'growth']) if (!EX.purpose?.[k] || !EX.cue?.[k] || !EX.takeaway?.[k]) errs.push(`explore: tab ${k} needs a purpose line, a cue and a takeaway`);
   return errs;
 }
