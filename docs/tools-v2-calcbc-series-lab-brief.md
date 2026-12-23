@@ -33,10 +33,11 @@ no-repeat block untouched). AB's build stays byte-identical.
   The knob's index is 1 to 40 one term at a time, then 10², 10³, 10⁴, 10⁵, 10⁶ (a break mark in the groove), so the
   harmonic series climbs the same 2.30 for every ten times as many terms and Σ 1/(n ln n) is still under 4 at 10⁶. Sums
   out to 10⁶ terms by compensated addition, once per series. The y range follows the columns drawn and glides when it
-  grows. Cause line: "S₁₀ = 0.999 → settling at S = 1"; alternating: "S₁₂ = 0.653 → within a₁₃ = 0.0769 of S →
-  Σ\|aₙ\| = 3.10, climbing → conditionally"; past 40: "+2.30 for ×10 terms → no limit → diverges". Every number is read
+  grows. Cause line: "S₁₀ = 0.999 → settling at S = 1"; alternating: "S₁₂ = 0.653 → |S − S₁₂| ≤ 0.0769 →
+  Σ\|aₙ\| = 3.10 climbs → conditionally"; past 40: "+2.30 for ×10 terms → no limit → diverges". Every number is read
   from the arrays the columns are drawn from; the bound is \|a(N+1)\| to three significant figures and the sum sits
-  inside it (checked in the sweep).
+  inside it (checked in the sweep). A partial sum is never printed as the sum before it is reached (the round 1 review's
+  lesson): within 0.001 of S it reads "S₂₀ = 1 − 9.54 × 10⁻⁷", and once the computed gap is below 10⁻¹², "within 10⁻¹² of 1".
 - **Which test.** Fifteen bars from the first n. The chain is short ("Ratio test → L = 1/2 < 1 → converges"); the full
   reason (TeX) for all eight is in "?". Two boards were added to every series (geometric and p-series, owner's list),
   and two series (1/√n, a slow p-series; (−1)ⁿ⁺¹/n², absolutely convergent beside the alternating harmonic series).

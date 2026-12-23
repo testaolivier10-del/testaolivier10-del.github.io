@@ -41,12 +41,15 @@ const agree = (tool) => {
     if (st.tab === 'sums') {
       const g = T.gal(), Z = T.sumsOf(g), i = st.idx, N = T.idxToN(i);
       if (Math.abs(st.idxd - i) > 1e-6) return out;
-      const sp = num(pills[0].split('=').pop()); if (Math.abs(sp - rnd(Z.S[i], 3)) > 1e-9) out.push('S pill ' + pills[0] + ' vs ' + Z.S[i]);
+      const sv = pills[0].split(' = ').slice(1).join(' = '), gap = g.sum != null ? Z.S[i] - g.sum : 1;
+      if (/within 10⁻¹² of/.test(sv)) { if (Math.abs(gap) >= 1e-12) out.push('S pill ' + sv + ' but the gap is ' + gap); }
+      else if (/ [−+] /.test(sv)) { const m = /([−+]) ([\d.]+) × 10⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/.exec(sv), e = m ? +m[3].split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('') : 0, v = m ? +m[2] * Math.pow(10, -e) * (m[1] === '−' ? -1 : 1) : NaN; if (!(Math.abs(v - gap) <= Math.abs(gap) * 0.006) || Math.abs(gap) >= 1e-3) out.push('S pill ' + sv + ' vs gap ' + gap); }
+      else { const sp = num(sv); if (Math.abs(sp - rnd(Z.S[i], 3)) > 1e-9) out.push('S pill ' + pills[0] + ' vs ' + Z.S[i]); if (g.sum != null && Math.abs(gap) < 1e-3) out.push('S printed as a number within 0.001 of the sum'); }
       const cur = labs.find(e => /^S(?:[₀₁₂₃₄₅₆₇₈₉]+|\()/.test(e.textContent));
       if (cur && cur.textContent.split('=').pop().trim() !== pills[0].split('=').pop().trim()) out.push('S label ' + cur.textContent + ' vs pill ' + pills[0]);
       const cc = document.querySelector('.sl2-curcol'); if (cc) { const top = +cc.getAttribute('y') + 2, want = Math.min(G.gr.b - (Z.S[i] - st.yrd[0]) / (st.yrd[1] - st.yrd[0]) * (G.gr.b - G.gr.t), G.gr.b - (0 - st.yrd[0]) / (st.yrd[1] - st.yrd[0]) * (G.gr.b - G.gr.t)); if (Math.abs(top - want) > 1) out.push('current column top ' + top + ' not at S'); }
-      const bp = pills.find(p => /^within a/.test(p)); if (bp) { const b = Math.abs(g.a(g.n0 + N)); const v = num(bp.split('=').pop().replace('of S', '')); if (Math.abs(v - b) > 0.5 * Math.pow(10, Math.floor(Math.log10(b)) - 2) * 1.001 + 1e-12) out.push('bound ' + bp + ' vs ' + b); if (g.sum != null && Math.abs(g.sum - Z.S[i]) > b + 1e-12) out.push('the sum is outside the bound'); }
-      const ap = pills.find(p => /^Σ\|aₙ\| = /.test(p)); if (ap && Math.abs(num(ap.split('=')[1].split(',')[0]) - rnd(Z.A[i], 2)) > 1e-9) out.push('abs pill ' + ap + ' vs ' + Z.A[i]);
+      const bp = pills.find(p => /^\|S − S/.test(p)); if (bp) { const b = Math.abs(g.a(g.n0 + N)); const v = num(bp.split('≤').pop()); if (Math.abs(v - b) > 0.5 * Math.pow(10, Math.floor(Math.log10(b)) - 2) * 1.001 + 1e-12) out.push('bound ' + bp + ' vs ' + b); if (g.sum != null && Math.abs(g.sum - Z.S[i]) > b + 1e-12) out.push('the sum is outside the bound'); }
+      const ap = pills.find(p => /^Σ\|aₙ\| = /.test(p)); if (ap && Math.abs(num(ap.split('=')[1].split(' climbs')[0]) - rnd(Z.A[i], 2)) > 1e-9) out.push('abs pill ' + ap + ' vs ' + Z.A[i]);
       knob(T.Kn, G.xi(i), G.trackY, 'terms');
     } else if (st.tab === 'tests') {
       const g = T.gal(), b = g.board[st.test][0], last = pills[pills.length - 1];
@@ -88,9 +91,9 @@ const agree = (tool) => {
     if (st.tab === 'euler') {
       if (st.u < 1 || st.prog < T.STEPS[st.si]) return out;
       const Rr = T.run(st.si), last = Rr.rows[Rr.n], V = T.verdict(Rr);
-      const ep = pills.find(p => /^Euler y/.test(p)); if (!ep || num(ep.split('=').pop()) !== +last.y.toFixed(4)) out.push('Euler pill ' + ep + ' vs ' + last.y);
+      const ep = pills.find(p => /^y\(/.test(p)); if (!ep || num(ep.split('≈').pop()) !== +last.y.toFixed(4)) out.push('Euler pill ' + ep + ' vs ' + last.y);
       for (let i = 0; i < Rr.n; i++) { const a = Rr.rows[i], b = Rr.rows[i + 1]; if (Math.abs(rnd(a.y + a.dy, 4) - b.y) > 1e-9) out.push('row ' + (i + 1) + ' y is not y + Δy as printed'); if (Math.abs(rnd(a.m * Rr.h, 4) - a.dy) > 1e-9) out.push('Δy is not (dy/dx)Δx as printed'); }
-      const gp = pills.find(p => / (below|above) the true /.test(p)); if (gp) { const g2 = num(gp.split(' ')[0]), yT = num(gp.split('true ')[1]); if (Math.abs(g2 - rnd(Math.abs(yT - last.y), 3)) > 1e-9) out.push('gap ' + gp + ' not from the printed values'); if (Math.abs(yT - rnd(T.trueY(last.x), 3)) > 1e-9) out.push('true value ' + yT); if ((yT > last.y) !== / below /.test(gp)) out.push('below/above wrong'); }
+      const gp = pills.find(p => / (below|above) true /.test(p)); if (gp) { const g2 = num(gp.split(' ')[0]), yT = num(gp.split('true ')[1]); if (Math.abs(g2 - rnd(Math.abs(yT - last.y), 3)) > 1e-9) out.push('gap ' + gp + ' not from the printed values'); if (Math.abs(yT - rnd(T.trueY(last.x), 3)) > 1e-9) out.push('true value ' + yT); if ((yT > last.y) !== / below /.test(gp)) out.push('below/above wrong'); }
       const legs = [...document.querySelectorAll('.el2-leg.is-new')], lg = legs[legs.length - 1]; if (lg && (Math.abs(+lg.getAttribute('x2') - G.sx(last.x)) > 0.2 || Math.abs(+lg.getAttribute('y2') - G.sy(last.y)) > 0.2)) out.push('the last leg does not end at the table\'s last row');
       const end = [...document.querySelectorAll('.el2-tc.is-end')].pop(); if (end && num(end.textContent) !== +last.y.toFixed(4)) out.push('table end ' + end.textContent);
       knob(T.Ks, T.stepX(st.si), G.trackY, 'steps');

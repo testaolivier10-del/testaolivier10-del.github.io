@@ -27,10 +27,10 @@ that tool's own page script, so this tool draws its own current streaks in the s
   the next step from the rounded values, so every printed y is the printed y before it plus the printed Δy, and the legs
   are drawn from those numbers (the sweep checks both, and that the last leg ends at the last row). Up to 4 steps the
   table shows every row; 8 or 16: the first three, a gap, the last. A row appears when its leg is drawn.
-- **Cause line:** "4 steps of Δx = 0.375 → Euler y(1.5) = 4.6489 → 1.814 below the true 6.463 → concave up → under". The
+- **Cause line:** "4 steps, Δx = 0.375 → y(1.5) ≈ 4.6489 → 1.814 below true 6.463 → concave up → under". The
   true value is the exact solution (each gallery equation has one) to three places; the gap is worked from the two printed
   values. "concave up → under" (or down → over) only when d²y/dx² keeps one sign at every Euler point and along the true
-  solution; otherwise "an underestimate (concavity changes)" from the numbers.
+  solution; otherwise "under, concavity changes" (or over) from the numbers.
 - **Logistic:** P prints to the nearest whole number, dP/dt = kP(1 − P/L) from the printed P to one place, and the fish
   count is round(P/(L/40)) of the printed P. The words follow P: below L/2 "growth speeding up", within 1% of L/2 "fastest
   growth", above it "slowing toward L", within 1% of L "growth → 0", above L "falling toward L".
@@ -80,15 +80,20 @@ reparses the equation), so it checks the new problems unchanged.
 
 ## Checks (2026-12-23, the three tools of the round)
 
-- `node --test scripts/test/apcalc*.test.mjs`: see the report in the commit; the three tool tests now also hold the depth
+- `node --test scripts/test/apcalc*.test.mjs`: 260 tests, 0 failing. The three tool tests now also hold the depth
   floors, a TeX scan of every string a student reads (600 seeds a context) and the fair-choice rule (no two options read
   the same; the key not the longest or the shortest more than half the time, and in at least two places).
-- `node scripts/check-apcalcbc-content.mjs --tools`: 0 failing. `node scripts/build-apcalc.mjs --check` and
-  `node scripts/build-apmacro.mjs --check`: byte-identical. `node scripts/build-apcalcbc.mjs`: built.
-- `check-site`, `check-weight`, `check-tool-use` (a local copy of the list with the three pages: frame v2), `check-legibility`
-  on the three pages.
-- Sweep `scripts/tools-v2/calcbc-lean2-sweep.mjs` at 390 and 1440, light and dark: series lab 214 states, Taylor lab 141,
-  Euler and logistic 51 each run, 0 problems.
+- `check-apcalcbc-content --tools`: 0 failing. `build-apcalc --check` and `build-apmacro --check`: byte-identical.
+  `build-apcalcbc`: built. `check-site`: no broken references. `check-weight`: all budgets in range. `check-tool-use`
+  (a local copy of the list with the three pages): one of each event per visit, frame v2, nothing under automation.
+  `check-legibility` on the three pages: 3 files, 6 renders, 0 problems.
+- Sweep `scripts/tools-v2/calcbc-lean2-sweep.mjs` at 390 and 1440, light and dark (and `--frames`: every frame of each run
+  checked, the run stops when Test yourself opens): series lab 214 states, Taylor lab 141, Euler and logistic 51 per run,
+  0 problems in the final runs. It caught, and the build fixed: a 1/n! partial-sum loop that never ended, the alternating
+  bracket leaving the board, partial sums printed as the sum before reaching it, a label inside the table, three-row
+  cause lines on phones, a knob past the edge at t = T, the label and the pill showing different terms during a run.
+- JS time per redraw (60 programmatic moves, 1440): 4 to 7 ms median, 7 to 16 ms p95, under Polar lab's 8 / 27 on the
+  same machine; throttled frame timings on this shared machine (load about 3 on 2 cores) were too noisy to report.
 
 ## Weak spots
 

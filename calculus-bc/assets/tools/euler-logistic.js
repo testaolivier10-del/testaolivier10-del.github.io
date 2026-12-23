@@ -242,7 +242,7 @@
     function legsOf(R, prog){ var out = [], n = R.n; for(var i = 0; i < n; i++){ var a = R.rows[i], b = R.rows[i + 1], p = clamp(prog - i, 0, 1); if(p <= 0) break; out.push({ i: i, a: a, b: { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p }, full: p >= 1 }); } return out; }
     function drawEuler(){
       var g = G.gr, d = D(), Rn = run(st.si), Ro = run(st.siOld), u = st.u, prog = st.prog;
-      boxes = []; for(var k0 in LB) LB[k0].style.display = 'none';
+      boxes = [[G.tab.l, G.tab.t, G.tab.r, G.tab.b]]; for(var k0 in LB) LB[k0].style.display = 'none';
       // the leaf's path: the true solution from the start
       var ex = d.exact(st.x0, st.y0), lp = '', pen = false, x1 = st.x0 + span();
       for(var i = 0; i <= 240; i++){ var x = st.x0 + (x1 - st.x0) * i / 240, y = ex.fn(x); if(!isFinite(y)){ pen = false; continue; } lp += (pen ? 'L' : 'M') + f1(G.sx(x)) + ' ' + f1(G.sy(y)); pen = true; }
@@ -282,6 +282,10 @@
       var shown = Math.min(n, Math.floor(prog + 1e-9) + 1); if(u < 1) shown = 0;
       var idx = []; for(var i = 0; i <= n; i++) idx.push(i);
       if(n > 4) idx = [0, 1, 2, -1, n];
+      var key = [st.did, st.x0, st.y0, st.si, shown, prog >= n ? 1 : 0, G.W, G.H].join('|');
+      boxes.push([T.l, T.t, T.r, T.b]);
+      if(key === E.tableKey) return;
+      E.tableKey = key;
       var out = '', y = T.t + 22, x = T.l + 10, cx = [];
       var acc = x; cw.forEach(function(c){ cx.push(acc + c * (W - 20) / 2); acc += c * (W - 20); });
       out += '<line class="el2-trule" x1="' + (T.l + 8) + '" x2="' + (T.r - 8) + '" y1="' + (y + 6) + '" y2="' + (y + 6) + '"/>';
@@ -298,7 +302,6 @@
         if(!last){ cell(dv(r.m), cx[3], y); cell(dv(r.dy), cx[4], y); }
         y += rh;
       });
-      boxes.push([T.l, T.t, T.r, T.b]);
       E.table.innerHTML = out;
     }
 
@@ -359,12 +362,12 @@
     function partsNow(){
       if(st.tab === 'euler'){
         var R = run(st.si), V = verdict(R), done = st.prog >= R.n;
-        var out = [{ t: R.n + ' step' + (R.n > 1 ? 's' : '') + ' of Δx = ' + dv(R.h), role: 'n' }];
+        var out = [{ t: R.n + ' step' + (R.n > 1 ? 's' : '') + ', Δx = ' + dv(R.h), role: 'n' }];
         if(!done){ var k = Math.max(0, Math.min(R.n, Math.floor(st.prog))); out.push({ t: 'step ' + k + ': y = ' + dv(R.rows[k].y), role: 'boat' }); return out; }
-        out.push({ t: 'Euler y(' + dv(V.xEnd) + ') = ' + dv(V.yE), role: 'boat', say: 'Euler gives ' + dv(V.yE) });
+        out.push({ t: 'y(' + dv(V.xEnd) + ') ≈ ' + dv(V.yE), role: 'boat', say: 'Euler gives ' + dv(V.yE) });
         if(!V.ok) return out;
         var gap = Math.abs(rnd(V.yT - V.yE, 3)), under = V.yT > V.yE;
-        out.push({ t: nv(gap, 3) + ' ' + (under ? 'below' : 'above') + ' the true ' + nv(V.yT, 3), role: 'leaf' });
+        out.push({ t: nv(gap, 3) + ' ' + (under ? 'below' : 'above') + ' true ' + nv(V.yT, 3), role: 'leaf', say: nv(gap, 3) + ' ' + (under ? 'below' : 'above') + ' the true value ' + nv(V.yT, 3) });
         out.push({ t: V.up ? 'concave up → under' : V.dn ? 'concave down → over' : (under ? 'under' : 'over') + ', concavity changes', role: under ? 'under' : 'over' });
         return out;
       }

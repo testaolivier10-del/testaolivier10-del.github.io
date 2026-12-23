@@ -158,8 +158,10 @@
     function part(key, tag, cls, parent){ if(!E[key]) E[key] = sv(tag, { 'class': cls }, parent || gD); return E[key]; }
 
     /* ---------------------------------------------------- the model as drawn */
-    function Pn(c, n, x){ return TL.poly(F(), c, n, x); }
-    function drawnP(x){ var a = Pn(st.cd, st.nOld, x), b = Pn(st.cd, st.n, x); return st.u >= 1 ? b : a + (b - a) * st.u; }
+    /* P_n from cached coefficients (TL.coef once per function, center and degree; the same sum TL.poly makes) */
+    var coefCache = {}, coefN = 0;
+    function Pn(c, n, x){ var k = st.fid + '|' + c + '|' + n; if(!coefCache[k] && ++coefN > 300){ coefCache = {}; coefN = 1; } var cs = coefCache[k] || (coefCache[k] = TL.coef(F(), c, n)), s = 0, p = 1; for(var j = 0; j <= n; j++){ s += cs[j] * p; p *= (x - c); } return s; }
+    function drawnP(x){ var b = Pn(st.cd, st.n, x); if(st.u >= 1) return b; var a = Pn(st.cd, st.nOld, x); return a + (b - a) * st.u; }
     /* where P_n stays within TOL of f, walking out from the center on the drawn polynomial (the brackets) */
     function fitOf(c, n){
       var f = F(), v = f.view.x, h = (v[1] - v[0]) / 1200, a = c, b = c;
@@ -240,7 +242,7 @@
     function drawFit(){
       var gr = G.gr, f = F(), vx = f.view.x;
       boxes = []; for(var k0 in LB) LB[k0].style.display = 'none';
-      var pd = curveD(drawnP, vx[0], vx[1], 600);
+      var pd = curveD(drawnP, vx[0], vx[1], 420);
       at(E.ruler0, { d: pd }); at(E.ruler1, { d: pd });
       var cx = G.sx(st.cd), cy = G.sy(f.f(st.cd));
       boxes.push([cx - 18, cy - 18, cx + 18, cy + 18], [trackX(st.n) - 18, G.trackY - 18, trackX(st.n) + 18, G.trackY + 18]);
@@ -264,9 +266,18 @@
       words();
     }
     function drawErr(){
-      var gr = G.gr, f = F(), c = st.cd, n = st.n, x = st.xd, B = boundAt(c, n, x), lo = Math.min(c, x), hi = Math.max(c, x), N = 120, up = [], dn = [];
-      // the band: P_n(t) ± the bound at t, from the center to x (a true bound everywhere it is drawn)
-      for(var i = 0; i <= N; i++){ var t = lo + (hi - lo) * i / N, bt = B.kind === 'alt' && TL.altBound(f, c, n, t) ? TL.altBound(f, c, n, t).bound : TL.lagrange(f, c, n, t).bound, p = Pn(c, n, t), span = f.view.y[1] - f.view.y[0], bb = Math.min(bt, span * 3); up.push([G.sx(t), G.sy(p + bb)]); dn.push([G.sx(t), G.sy(p - bb)]); }
+      var gr = G.gr, f = F(), c = st.cd, n = st.n, x = st.xd, B = boundAt(c, n, x), lo = Math.min(c, x), hi = Math.max(c, x), N = B.kind === 'alt' ? 60 : 120, up = [], dn = [];
+      // the band: P_n(t) ± the bound at t, from the center to x (a true bound everywhere it is drawn). For arctan the
+      // largest |f^(n+1)| on [c, t] is a running maximum over samples walked out from c (as the model samples it), and
+      // the band ends on the printed bound at x.
+      var run = null, fn1 = TL.fact(n + 1);
+      if(B.kind === 'lag' && f.sampled){ run = []; var mx = 0; for(var j = 0; j <= N; j++){ var tj = c + (x - c) * j / N; mx = Math.max(mx, Math.abs(f.d(n + 1, tj))); run.push(mx); } }
+      for(var i = 0; i <= N; i++){
+        var t = lo + (hi - lo) * i / N, bt;
+        if(run){ var jj = x >= c ? i : N - i; bt = jj === N ? B.b : run[jj] * Math.pow(Math.abs(t - c), n + 1) / fn1; }
+        else bt = B.kind === 'alt' && TL.altBound(f, c, n, t) ? TL.altBound(f, c, n, t).bound : TL.lagrange(f, c, n, t).bound;
+        var p = Pn(c, n, t), span = f.view.y[1] - f.view.y[0], bb = Math.min(bt, span * 3); up.push([G.sx(t), G.sy(p + bb)]); dn.push([G.sx(t), G.sy(p - bb)]);
+      }
       at(E.band, { d: hi - lo > 1e-9 ? 'M' + up.map(function(q){ return f1(q[0]) + ' ' + f1(q[1]); }).join('L') + 'L' + dn.reverse().map(function(q){ return f1(q[0]) + ' ' + f1(q[1]); }).join('L') + 'Z' : '' });
       var X = G.sx(x), py = G.sy(Pn(c, n, x)), fy = G.sy(f.f(x)), by1 = G.sy(Pn(c, n, x) + B.b), by2 = G.sy(Pn(c, n, x) - B.b);
       at(E.gap, { d: 'M' + f1(X) + ' ' + f1(clamp(py, gr.t, gr.b)) + 'V' + f1(clamp(fy, gr.t, gr.b)) });

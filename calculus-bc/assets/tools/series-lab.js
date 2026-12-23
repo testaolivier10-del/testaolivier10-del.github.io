@@ -177,6 +177,17 @@
     sum: { geo: '1', p2: 'π²/6', altharm: 'ln 2', altp2: 'π²/12', leib: 'π/4', fact: 'e', ratio3: 'e³' },
     pf: { p1: 'f(x) = −ln(1 − (x − 3)/2)', p2: 'f(x) = 1/(1 − x)', p4: 'f(x) = ln(1 + x)', p5: 'f(x) = 1/(1 + x²/4)', p6: 'f(x) = eˣ' } };
   function sumTxt(g){ var t = PL.sum[g.id] || ''; return t + (t.length > 1 || /[πe]/.test(t) ? ' ≈ ' + nv(g.sum, 3) : ''); }
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function sci3(v){ var e = Math.floor(Math.log(v) / Math.LN10), m = Math.round(v / Math.pow(10, e) * 100) / 100; if(m >= 10){ m = 1; e++; } return m.toFixed(2) + ' × 10' + (e < 0 ? '⁻' : '') + String(Math.abs(e)).split('').map(function(c){ return SUP[+c]; }).join(''); }
+  /* A partial sum as printed: three places, but never printed as the sum before it is reached (review lesson, BC lean
+     round 1): within 0.001 of S it reads "S − 9.54 × 10⁻⁷" (or "+"), and past 10⁻¹² "within 10⁻¹² of S". */
+  function sVal(g, v){
+    if(g.sum == null) return nv(v, 3);
+    var gap = v - g.sum, a = Math.abs(gap), sym = PL.sum[g.id] || nv(g.sum, 3);
+    if(a >= 1e-3) return nv(v, 3);
+    if(a < 1e-12) return 'within 10⁻¹² of ' + sym;
+    return sym + (gap < 0 ? ' − ' : ' + ') + (a >= 1e-3 ? nv(a, 3) : sci3(a));
+  }
   function sumName(N){ return N <= 1000 ? 'S' + sub(N) : 'S(' + fmtN(N) + ')'; }
   var RT = { p1: '|x − 3|/2', p2: '|x|', p3: '|x|', p4: '|x|', p5: 'x²/4', p6: '0', p7: '∞' };
 
@@ -332,7 +343,7 @@
       if(gg.altOK && i0 <= NMAX_LIN){ var b = Math.abs(gg.a(gg.n0 + N)), bx = cx + cw / 2 + 5, b1 = sy(Sn0 + b), b2 = sy(Sn0 - b); bd = 'M' + f1(bx) + ' ' + f1(b1) + 'h5V' + f1(b2) + 'h-5'; E.bnd = { b: b, x: bx, y1: b1, y2: b2 }; } else E.bnd = null;
       at(E.brk2, { d: bd });
       if(E.bnd) boxes.push([E.bnd.x - 2, Math.min(E.bnd.y1, E.bnd.y2) - 2, E.bnd.x + 8, Math.max(E.bnd.y1, E.bnd.y2) + 2]);
-      var lab = sumName(N) + ' = ' + nv(Sn0, 3), ty = Math.min(sy(Sn0), y0) - 8;
+      var lab = sumName(N) + ' = ' + sVal(gg, Sn0), ty = Math.min(sy(Sn0), y0) - 8;
       put('cur', 'is-sum', lab, [[cx, ty], [cx - 8, ty, 'end'], [cx + 8, ty, 'start'], [cx, Math.max(sy(Sn0), y0) + G.fs + 8]]);
       if(E.bnd) put('bnd', 'is-bound', 'a' + sub(N + 1) + ' = ' + sg3(E.bnd.b), [[E.bnd.x + 12, (E.bnd.y1 + E.bnd.y2) / 2 + 4, 'start'], [E.bnd.x + 12, E.bnd.y2 + G.fs + 4, 'start'], [E.bnd.x - cw - 6, E.bnd.y1 - 6, 'end']]);
       if(hasS){ var sTxt = 'S = ' + sumTxt(gg), yS = sy(gg.sum); put('S', 'is-lim', sTxt, [[g.r - 4, yS - 7, 'end'], [g.r - 4, yS + G.fs + 6, 'end'], [g.l + 6, yS - 7, 'start'], [g.l + 6, yS + G.fs + 6, 'start']]); }
@@ -468,11 +479,11 @@
     }
     function partsNow(){
       if(st.tab === 'sums'){
-        var g = gal(), Z = sumsOf(g), i = Math.round(st.idxd), N = idxToN(i), Sn = Z.S[i], out = [{ t: sumName(N) + ' = ' + nv(Sn, 3), role: 'sum', say: 'S after ' + N + ' terms = ' + nv(Sn, 3) }];
+        var g = gal(), Z = sumsOf(g), i = Math.max(1, Math.floor(st.idxd + 1e-9)), N = idxToN(i), Sn = Z.S[i], out = [{ t: sumName(N) + ' = ' + sVal(g, Sn), role: 'sum', say: 'S after ' + N + ' terms = ' + sVal(g, Sn) }];
         if(g.sum != null){
-          if(g.altOK && i <= NMAX_LIN) out.push({ t: 'within a' + sub(N + 1) + ' = ' + sg3(Math.abs(g.a(g.n0 + N))) + ' of S', role: 'bound', say: 'within a sub ' + (N + 1) + ' = ' + sg3(Math.abs(g.a(g.n0 + N))) + ' of the sum' });
-          else out.push({ t: 'settling at S = ' + sumTxt(g), role: 'lim' });
-          if(g.abs) out.push(g.verdict === 'abs' ? { t: 'Σ|aₙ| settles too → absolutely', role: 'abs' } : { t: 'Σ|aₙ| = ' + nv(Z.A[i], 2) + ', climbing → conditionally', role: 'abs' });
+          if(g.altOK && i <= NMAX_LIN) out.push({ t: '|S − S' + sub(N) + '| ≤ ' + sg3(Math.abs(g.a(g.n0 + N))), role: 'bound', say: 'the sum is within a sub ' + (N + 1) + ' = ' + sg3(Math.abs(g.a(g.n0 + N))) + ' of S sub ' + N });
+          else out.push({ t: Math.abs(Sn - g.sum) < 1e-3 ? 'settling at S' : 'settling at S = ' + sumTxt(g), role: 'lim', say: 'settling at S = ' + sumTxt(g) });
+          if(g.abs) out.push(g.verdict === 'abs' ? { t: 'Σ|aₙ| settles → absolutely', role: 'abs', say: 'the sum of the absolute values settles too, so it converges absolutely' } : { t: 'Σ|aₙ| = ' + nv(Z.A[i], 2) + ' climbs → conditionally', role: 'abs', say: 'the sum of the absolute values, ' + nv(Z.A[i], 2) + ', keeps climbing, so it converges conditionally' });
         } else if(g.id === 'nth') out.push({ t: 'terms → 1, not 0', role: 'div' }, { t: 'never settles → diverges', role: 'div' });
         else if(i > NMAX_LIN){ var dS = Z.S[i] - Z.S[i - 1]; out.push({ t: '+' + nv(dS, 2) + ' for ×10 terms', role: 'div' }, { t: g.id === 'nlogn' ? 'slower and slower, still no limit → diverges' : 'no limit → diverges', role: 'div' }); }
         else out.push({ t: 'still climbing → diverges', role: 'div' });
@@ -498,7 +509,7 @@
 
     /* ---------------------------------------------------- controls */
     var Kn = K.drag(layer, { key: KEY, label: 'Terms added, N', min: 1, max: NIDX_MAX, step: 1, value: st.idx, track: [0, 0, 1, 0], hint: 'Drag', chip: false,
-      valuetext: function(v){ var i = Math.round(v), N = idxToN(i), Z = sumsOf(gal()); return N + ' terms: S = ' + nv(Z.S[i], 3); },
+      valuetext: function(v){ var i = Math.round(v), N = idxToN(i), Z = sumsOf(gal()); return N + ' terms: S = ' + sVal(gal(), Z.S[i]); },
       tag: function(v){ return 'N = ' + fmtN(idxToN(Math.round(v))); },
       onInput: function(v){ userActs(); tourDid('drag'); player.stop(); st.idx = Math.round(v); glide(); } });
     var Hx = K.handle(layer, { key: KEY + '-x', label: 'x on the number line', value: st.x, min: -9, max: 9, step: XSTEP, hint: 'Drag', chip: false,
@@ -524,14 +535,14 @@
       if(more) raf = requestAnimationFrame(tick); else lastT = 0;
     }
     function settleRange(now){ var r = rangeFor(Math.ceil(st.idxd - 1e-9)); if(!st.yr || r[0] !== st.yr[0] || r[1] !== st.yr[1]){ st.yr = r; if(now || !st.yrd || K.reduced()) st.yrd = r.slice(); } if(now) st.yrd = st.yr.slice(); }
-    function runSet(v){ st.idxd = clamp(v, 1, NIDX_MAX); st.idx = Math.round(st.idxd); Kn.value(st.idx); settleRange(false); if(!raf) raf = requestAnimationFrame(tick); }
+    function runSet(v){ st.idxd = clamp(v, 1, NIDX_MAX); st.idx = Math.floor(st.idxd + 1e-9); Kn.value(st.idx); settleRange(false); draw(); if(!raf) raf = requestAnimationFrame(tick); }
     function runStart(){ userActs(); tourDid('play'); if(st.idx >= NIDX_MAX){ st.idx = st.idxd = 1; Kn.value(1); settleRange(true); } if(window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); return true; }
     function takeaway(){
       var g = gal(), sTxt = g.sum != null ? sumTxt(g) : '';
       if(g.sum != null) return 'The partial sums settle on S = ' + sTxt + ': the series converges' + (g.abs ? (g.verdict === 'abs' ? ', and absolutely (Σ|aₙ| converges too).' : ', but only conditionally (Σ|aₙ| keeps climbing).') : '.');
       return g.id === 'nth' ? 'The terms approach 1, not 0, so the partial sums never settle: the series diverges.' : g.id === 'nlogn' ? 'Still under 4 after a million terms, yet no limit: the integral test shows the series diverges. A picture cannot prove convergence.' : 'The partial sums keep climbing without bound: the series diverges, even though its terms approach 0.';
     }
-    function runEnd(){ st.idx = Math.round(st.idxd); draw(); cause.take(takeaway()); say(cause.el.textContent); }
+    function runEnd(){ st.idx = st.idxd = NIDX_MAX; Kn.value(st.idx); draw(); cause.take(takeaway()); say(cause.el.textContent); }
 
     /* ---------------------------------------------------- tabs, picker, layout */
     function fillPick(){
@@ -596,7 +607,7 @@
     function refHtml(){
       var o = '<p class="sl2-howref"><button type="button" class="tk2-how">Show me how</button></p>';
       if(st.tab !== 'power'){
-        var g = gal(), Z = sumsOf(g), i = Math.round(st.idxd), N = idxToN(i);
+        var g = gal(), Z = sumsOf(g), i = Math.max(1, Math.floor(st.idxd + 1e-9)), N = idxToN(i);
         o += '<h3 class="ls-title-l">' + html('$' + g.tex + '$') + '</h3><p>' + html(g.known) + '</p>';
         o += '<h3 class="ls-h">The eight checks</h3><table class="sl2-board-t"><tbody>' + TESTS8.map(function(t){ var b = g.board[t[0]]; return '<tr><th scope="row">' + esc(TNAME8[t[0]]) + '</th><td><b>' + STAT[b[0]] + '.</b> ' + html(b[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
         o += '<h3 class="ls-h">The first terms and partial sums</h3><table class="sl2-nums"><thead><tr><th scope="col">n</th><th scope="col">aₙ</th><th scope="col">Sₙ</th></tr></thead><tbody>';
