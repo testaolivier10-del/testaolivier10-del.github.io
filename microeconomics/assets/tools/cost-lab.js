@@ -118,8 +118,8 @@
       valuetext: function(v){ return 'Flour $' + v.toFixed(2) + ' a loaf'; },
       onInput: function(v){ hideCue(true); tourDid('flour'); st.m = Math.round(v * 10) / 10; ease(); }, onEnd: function(){ paint(); } });
     var CUES = {
-      hire: K.cue(layer, { key: 'apmicro-clx', text: 'Drag to hire bakers', side: 'right', at: function(){ return Gm ? [Gm.track.x0 + (Gm.track.x1 - Gm.track.x0) * st.sL / LMAX + 24, Gm.track.y + (Gm.phone ? 4 : 2)] : [0, 0]; } }),
-      total: K.cue(layer, { key: 'apmicro-clx-total', text: 'Drag to hire bakers', side: 'right', at: function(){ return Gm ? [Gm.track.x0 + (Gm.track.x1 - Gm.track.x0) * st.sL / LMAX + 24, Gm.track.y + (Gm.phone ? 4 : 2)] : [0, 0]; } }),
+      hire: K.cue(layer, { key: 'apmicro-clx', text: 'Drag to hire bakers', side: 'right', at: function(){ return Gm ? (Gm.phone ? [Gm.plot.x + 12, Gm.plot.y + 8] : [Gm.track.x0 + (Gm.track.x1 - Gm.track.x0) * st.sL / LMAX + 24, Gm.track.y + 2]) : [0, 0]; } }),
+      total: K.cue(layer, { key: 'apmicro-clx-total', text: 'Drag to hire bakers', side: 'right', at: function(){ return Gm ? (Gm.phone ? [Gm.plot.x + Gm.plot.w * 0.08, Gm.plot.y + 8] : [Gm.track.x0 + (Gm.track.x1 - Gm.track.x0) * st.sL / LMAX + 24, Gm.track.y + 2]) : [0, 0]; } }),
       change: K.cue(layer, { key: 'apmicro-clx-change', text: 'Drag the rent', side: 'right', at: function(){ var r = Gm && Gm.rent; return r ? [r.x0 + (r.x1 - r.x0) * (st.sF - 50) / 250 + 24, r.y + 4] : [0, 0]; } })
     };
     function hideCue(u){ Object.keys(CUES).forEach(function(k){ if(CUES[k].active()) CUES[k].hide(u); }); }
@@ -230,7 +230,7 @@
     }
     function dot(M, q, v, cls, rr){ return v > M.d.y1 ? '' : '<circle class="clx-dot ' + cls + '" cx="' + D.r1(M.X(q)) + '" cy="' + D.r1(M.Y(v)) + '" r="' + (rr || 4) + '"/>'; }
     function paintUnit(M, R, n, B, rest){
-      var t = st.tab, g = '', cv = curvesFor(st.sF, st.sm, st.stop), upto = n ? R[n].q : 0, lim = [M.r.x + 2, M.r.y - 6, M.r.x + M.r.w + 60, M.r.y + M.r.h - 2];
+      var t = st.tab, g = '', cv = curvesFor(st.sF, st.sm, st.stop), upto = n ? R[n].q : 0, lim = [M.r.x + 2, M.r.y - 6, Math.min(Gm.W - 4, M.r.x + M.r.w + 60), M.r.y + M.r.h - 2];
       var yt = []; var stp = st.stop > 12 ? 4 : st.stop > 8 ? 2 : 1; for(var y = 0; y <= st.stop + 1e-9; y += stp) yt.push(y);
       g += D.axes(M, { xt: [0, 50, 100, 150, 200, 250], yt: yt, fy: function(v){ return '$' + v; }, xTitle: 'Loaves a day', yTitle: 'Cost per loaf' }, B);
       var changed = t === 'change' && (Math.abs(st.sF - F0) > 0.5 || st.sm > 0.004);
@@ -247,13 +247,13 @@
       // labels: the curves first, then the minimums
       var sub = changed ? '2' : '';
       g += lab(M, B, 'MC', sub, cv.mc, 'clx-l is-mc', lim) + lab(M, B, 'ATC', sub, cv.atc, 'clx-l is-atc', lim) + lab(M, B, 'AVC', sub, cv.avc, 'clx-l is-avc', lim) + lab(M, B, 'AFC', sub, cv.afc, 'clx-l is-afc', lim);
-      if(changed){ var c1 = curvesFor(F0, 0, st.stop); curveCache.k = ''; g += lab(M, B, 'ATC', '1', c1.atc, 'clx-l is-atc is-old', lim); if(Math.abs(st.sF - F0) > 0.5) g += lab(M, B, 'AFC', '1', c1.afc, 'clx-l is-afc is-old', lim); if(st.sm > 0.004){ g += lab(M, B, 'MC', '1', c1.mc, 'clx-l is-mc is-old', lim) + lab(M, B, 'AVC', '1', c1.avc, 'clx-l is-avc is-old', lim); } curvesFor(st.sF, st.sm, st.stop); }
       B.push([M.X(mv.q) - 7, M.Y(mv.v) - 7, M.X(mv.q) + 7, M.Y(mv.v) + 7], [M.X(ma.q) - 7, M.Y(ma.v) - 7, M.X(ma.q) + 7, M.Y(ma.v) + 7]);
-      function around(q, v){ var x = M.X(q), y = M.Y(v); return [[x, y + 24, 'middle'], [x - 10, y - 12, 'end'], [x, y - 14, 'middle'], [x + 10, y + 22, 'start'], [x - 10, y + 22, 'end'], [x, y + 38, 'middle'], [x - 10, y + 36, 'end'], [x, y - 28, 'middle'], [x + 12, y - 14, 'start']]; }
+      function around(q, v){ var x = M.X(q), y = M.Y(v); return [[x, y + 24, 'middle'], [x - 10, y - 12, 'end'], [x, y - 14, 'middle'], [x + 10, y + 22, 'start'], [x - 10, y + 22, 'end'], [x, y + 38, 'middle'], [x - 10, y + 36, 'end'], [x, y - 28, 'middle'], [x + 12, y - 14, 'start'], [x - 14, y - 30, 'end'], [x, y + 54, 'middle'], [x - 14, y + 52, 'end'], [x - 40, y + 30, 'end'], [x, y - 44, 'middle']]; }
       g += D.place(around(mv.q, mv.v), 'min AVC', { cls: 'clx-l2 is-avc', fs: 12 }, B, lim);
       g += D.place(around(ma.q, ma.v).slice(1).concat([around(ma.q, ma.v)[0]]), 'min ATC', { cls: 'clx-l2 is-atc', fs: 12 }, B, lim);
+      if(changed){ var c1 = curvesFor(F0, 0, st.stop); curveCache.k = ''; g += lab(M, B, 'ATC', '1', c1.atc, 'clx-l is-atc is-old', lim); if(Math.abs(st.sF - F0) > 0.5) g += lab(M, B, 'AFC', '1', c1.afc, 'clx-l is-afc is-old', lim); if(st.sm > 0.004){ g += lab(M, B, 'MC', '1', c1.mc, 'clx-l is-mc is-old', lim) + lab(M, B, 'AVC', '1', c1.avc, 'clx-l is-avc is-old', lim); } curvesFor(st.sF, st.sm, st.stop); }
       // the card: this row's numbers (Hire), or what moved (Change)
-      var c = Gm.card, cf = Gm.phone ? 12 : 13.5, lh = cf + (Gm.phone ? 5 : 8), x = c.x0 + 12, y0 = c.y0 + cf + 8, s = '<rect class="clx-card" x="' + D.r1(c.x0) + '" y="' + D.r1(c.y0) + '" width="' + D.r1(c.x1 - c.x0) + '" height="' + D.r1(c.y1 - c.y0) + '" rx="12"/>';
+      var c = Gm.card, cf = Gm.phone ? 12 : 13.5, lh = Math.round(cf * 1.42 + (Gm.phone ? 5 : 7)), x = c.x0 + 12, y0 = c.y0 + cf + 8, s = '<rect class="clx-card" x="' + D.r1(c.x0) + '" y="' + D.r1(c.y0) + '" width="' + D.r1(c.x1 - c.x0) + '" height="' + D.r1(c.y1 - c.y0) + '" rx="12"/>';
       if(t === 'hire'){
         if(!n) s += D.text(x, y0, 'No bakers yet: no loaves, so no cost per loaf.', { cls: 'clx-ct', fs: cf, w: 750 }) + D.text(x, y0 + lh, 'Rent ' + usd(st.sF, 0) + ' a day is paid anyway (fixed cost).', { cls: 'clx-ct', fs: cf, w: 700 });
         else {
@@ -293,7 +293,7 @@
       live.textContent = cause.text();
     }
     function paintTotal(M, R, n, B, rest){
-      var g = '', cv = curvesFor(st.sF, st.sm, st.stop), lim = [M.r.x + 2, M.r.y - 6, M.r.x + M.r.w + 60, M.r.y + M.r.h - 2], yt = [];
+      var g = '', cv = curvesFor(st.sF, st.sm, st.stop), lim = [M.r.x + 2, M.r.y - 6, Math.min(Gm.W - 4, M.r.x + M.r.w + 60), M.r.y + M.r.h - 2], yt = [];
       for(var y = 0; y <= st.stop + 1e-9; y += 200) yt.push(y);
       g += D.axes(M, { xt: [0, 50, 100, 150, 200, 250], yt: yt, fy: function(v){ return '$' + v; }, xTitle: 'Loaves a day', yTitle: 'Total cost a day' }, B);
       // TFC flat, TVC from zero, TC = TVC + TFC: the gap between TC and TVC is the rent at every output
@@ -305,11 +305,11 @@
         g += '<path class="clx-step" d="M' + D.r1(M.X(a.q)) + ' ' + D.r1(M.Y(a.tc)) + 'H' + D.r1(M.X(b.q)) + 'V' + D.r1(M.Y(b.tc)) + '"/>';
         B.push([M.X(a.q) - 4, M.Y(b.tc) - 4, M.X(b.q) + 4, M.Y(a.tc) + 4]);
         g += D.place([[(M.X(a.q) + M.X(b.q)) / 2, M.Y(a.tc) + 17, 'middle'], [M.X(b.q) + 8, M.Y(a.tc) + 16, 'start']], 'ΔQ ' + b.mp, { cls: 'clx-l2 is-mp', fs: 12 }, B, lim);
-        g += D.place([[M.X(b.q) + 8, (M.Y(a.tc) + M.Y(b.tc)) / 2 + 5, 'start'], [M.X(a.q) - 8, (M.Y(a.tc) + M.Y(b.tc)) / 2 + 5, 'end']], 'ΔTC $' + (b.tc - a.tc).toFixed(0), { cls: 'clx-l2 is-tc', fs: 12 }, B, lim);
+        g += D.place([[M.X(b.q) + 8, (M.Y(a.tc) + M.Y(b.tc)) / 2 + 5, 'start'], [M.X(a.q) - 8, (M.Y(a.tc) + M.Y(b.tc)) / 2 + 5, 'end'], [M.X(a.q) - 8, M.Y(b.tc) + 4, 'end'], [M.X(a.q) - 8, M.Y(a.tc) - 6, 'end'], [M.X(a.q) - 30, (M.Y(a.tc) + M.Y(b.tc)) / 2 + 22, 'end']], 'ΔTC $' + (b.tc - a.tc).toFixed(0), { cls: 'clx-l2 is-tc', fs: 12 }, B, lim);
       }
       var e = function(v){ return [[M.X(280) + 6, M.Y(v) + 5, 'start'], [M.X(272), M.Y(v) - 9, 'end'], [M.X(272), M.Y(v) + 18, 'end']]; };
       g += D.place(e(cv.tc[cv.tc.length - 1][1]), 'TC', { cls: 'clx-l is-tc', fs: 14 }, B, lim) + D.place(e(cv.tvc[cv.tvc.length - 1][1]), 'TVC', { cls: 'clx-l is-tvc', fs: 14 }, B, lim) + D.place(e(st.sF), 'TFC', { cls: 'clx-l is-tfc', fs: 14 }, B, lim);
-      var c = Gm.card, cf = Gm.phone ? 12 : 13.5, lh = cf + (Gm.phone ? 5 : 8), x = c.x0 + 12, y0 = c.y0 + cf + 8;
+      var c = Gm.card, cf = Gm.phone ? 12 : 13.5, lh = Math.round(cf * 1.42 + (Gm.phone ? 5 : 7)), x = c.x0 + 12, y0 = c.y0 + cf + 8;
       g += '<rect class="clx-card" x="' + D.r1(c.x0) + '" y="' + D.r1(c.y0) + '" width="' + D.r1(c.x1 - c.x0) + '" height="' + D.r1(c.y1 - c.y0) + '" rx="12"/>';
       var rN = R[n];
       g += D.text(x, y0, n + (n === 1 ? ' baker: ' : ' bakers: ') + rN.q + ' loaves a day', { cls: 'clx-ct', fs: cf, w: 800 });

@@ -1077,7 +1077,7 @@
        draw.pill(x, y, s, o, B) -> svg  a rounded tag (o.cls) centred at x, y, kept inside o.lim
      Text is never set under 11 px (the legibility floor). */
   var draw = (function(){
-    var MC = null, FAM = null, GAP = 4;
+    var MC = null, FAM = null, GAP = 6;
     function r1(v){ return Math.round(v * 10) / 10; }
     function tw(t, fs, wt){ if(!MC) MC = document.createElement('canvas').getContext('2d'); if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(String(t)).width; }
     function map(r, d){
@@ -1088,7 +1088,7 @@
     function box(x, y, s, o){
       o = o || {}; var fs = Math.max(11, o.fs || 13), w = tw(s, fs, o.w) + (o.sub ? tw(o.sub, Math.max(11, fs * 0.82), o.w) + 1 : 0), a = o.anchor || 'start';
       var x0 = a === 'end' ? x - w : a === 'middle' ? x - w / 2 : x;
-      return [x0, y - fs * 0.92, x0 + w, y + fs * 0.28 + (o.sub ? fs * 0.3 : 0)];
+      return [x0, y - fs * 1.02, x0 + w, y + fs * 0.36 + (o.sub ? fs * 0.3 : 0)];
     }
     function free(b, B, lim){
       if(lim && (b[0] < lim[0] || b[1] < lim[1] || b[2] > lim[2] || b[3] > lim[3])) return false;
@@ -1102,7 +1102,11 @@
     }
     function place(cands, s, o, B, lim){
       for(var i = 0; i < cands.length; i++){ var oo = Object.assign({}, o, cands[i][2] ? { anchor: cands[i][2] } : {}), b = box(cands[i][0], cands[i][1], s, oo); if(free(b, B, lim)) return text(cands[i][0], cands[i][1], s, oo, B); }
-      return o.must === false ? '' : text(cands[0][0], cands[0][1], s, Object.assign({}, o, cands[0][2] ? { anchor: cands[0][2] } : {}), B);
+      if(o.must === false) return '';
+      // none free: the nearest free spot around the first one (rings of 9 px, 16 ways), so a label never sits on another
+      var c0 = cands[0], o0 = Object.assign({}, o, c0[2] ? { anchor: c0[2] } : {});
+      for(var rr = 9; rr <= 108; rr += 9) for(var a = 0; a < 16; a++){ var x = c0[0] + rr * Math.cos(a * Math.PI / 8), y = c0[1] + rr * Math.sin(a * Math.PI / 8); if(free(box(x, y, s, o0), B, lim)) return text(x, y, s, o0, B); }
+      return text(c0[0], c0[1], s, o0, B);
     }
     function pill(x, y, s, o, B){
       o = o || {}; var fs = Math.max(11, o.fs || 13), w = tw(s, fs, o.w) + 14, h = fs + 9, lim = o.lim, x0 = x - w / 2;
@@ -1114,10 +1118,12 @@
     function axes(m, o, B){
       var r = m.r, s = '<path class="dw-axis" d="M' + r1(r.x) + ' ' + r1(r.y - 6) + 'V' + r1(r.y + r.h) + 'H' + r1(r.x + r.w + 6) + '"/>', fs = Math.max(11, o.fs || 12);
       (o.yt || []).forEach(function(v){ var y = m.Y(v); s += '<path class="dw-tick" d="M' + r1(r.x - 4) + ' ' + r1(y) + 'h4"/>' + text(r.x - 7, y + fs * 0.35, o.fy ? o.fy(v) : String(v), { cls: 'dw-num', anchor: 'end', fs: fs, w: 700 }, B); });
-      (o.xt || []).forEach(function(v){ var x = m.X(v); s += '<path class="dw-tick" d="M' + r1(x) + ' ' + r1(r.y + r.h) + 'v4"/>' + text(x, r.y + r.h + fs + 5, o.fx ? o.fx(v) : String(v), { cls: 'dw-num', anchor: 'middle', fs: fs, w: 700 }, B); });
+      // the 0 under the origin is left out when the price axis has its own $0 (they would touch)
+      var y0 = (o.yt || []).indexOf(m.d.y0) > -1;
+      (o.xt || []).forEach(function(v){ var x = m.X(v); s += '<path class="dw-tick" d="M' + r1(x) + ' ' + r1(r.y + r.h) + 'v4"/>' + (y0 && v === m.d.x0 ? '' : text(x, r.y + r.h + fs + 5, o.fx ? o.fx(v) : String(v), { cls: 'dw-num', anchor: 'middle', fs: fs, w: 700 }, B)); });
       var tf = Math.max(11, o.tfs || 13);
-      if(o.xTitle) s += text(r.x + r.w + 4, r.y + r.h + (o.xt && o.xt.length ? fs + tf + 10 : tf + 6), o.xTitle, { cls: 'dw-title', anchor: 'end', fs: tf }, B);
-      if(o.yTitle) s += text(r.x - (o.yIn ? -6 : 4), r.y - 12, o.yTitle, { cls: 'dw-title', anchor: o.yIn ? 'start' : 'start', fs: tf }, B);
+      if(o.xTitle) s += text(r.x + r.w + 4, r.y + r.h + (o.xt && o.xt.length ? fs + tf + 15 : tf + 6), o.xTitle, { cls: 'dw-title', anchor: 'end', fs: tf }, B);
+      if(o.yTitle) s += text(r.x - 4, r.y - 19, o.yTitle, { cls: 'dw-title', anchor: 'start', fs: tf }, B);
       return s;
     }
     return { tw: tw, map: map, axes: axes, path: path, text: text, box: box, free: free, place: place, pill: pill, r1: r1, reset: function(){ FAM = null; } };

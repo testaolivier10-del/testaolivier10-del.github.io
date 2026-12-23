@@ -190,8 +190,8 @@
         var pw = W - 70, ph = Math.min(pw * 0.86, 300);
         g.plot = { x: 52, y: top + 26, w: pw, h: ph };
         var y = g.plot.y + ph + 46;
-        if(t === 'price' || t === 'tax'){ g.card = { x0: 10, y0: y, x1: W - 10, y1: y + (t === 'tax' ? 92 : 78) }; y = g.card.y1 + 6; }
-        if(t === 'why' || t === 'shift'){ g.card = { x0: 10, y0: y, x1: W - 10, y1: y + 44 }; y = g.card.y1 + 4; }
+        if(t === 'price' || t === 'tax'){ g.card = { x0: 10, y0: y, x1: W - 10, y1: y + (t === 'tax' ? 102 : 88) }; y = g.card.y1 + 6; }
+        if(t === 'why' || t === 'shift'){ g.card = { x0: 10, y0: y, x1: W - 10, y1: y + 54 }; y = g.card.y1 + 4; }
         if(t === 'shift'){ g.track = { x0: 44, x1: W - 44, y: 186 }; }
         if(t === 'tax') g.pre = { x: 8, y: 6, w: W - 16 };
         g.H = y + 4;
@@ -202,7 +202,7 @@
       var gx0 = g.side.x1 + 70, gw = Math.min(W - gx0 - 30, (H - 80) * 1.25);
       g.plot = { x: gx0 + Math.max(0, (W - gx0 - 30 - gw) / 2), y: 34, w: gw, h: H - 34 - 56 };
       if(t === 'price') g.card = { x0: g.side.x0, y0: g.side.y1 - 120, x1: g.side.x1, y1: g.side.y1 };
-      if(t === 'tax'){ g.card = { x0: g.side.x0, y0: g.side.y0 + 6, x1: g.side.x1, y1: g.side.y0 + 150 }; g.pre = { x: g.side.x0, y: g.card.y1 + 14, w: sideW }; }
+      if(t === 'tax'){ g.card = { x0: g.side.x0, y0: g.side.y0 + 6, x1: g.side.x1, y1: g.side.y0 + 172 }; g.pre = { x: g.side.x0, y: g.card.y1 + 14, w: sideW }; }
       if(t === 'why' || t === 'shift') g.card = { x0: g.side.x0, y0: g.side.y1 - 70, x1: g.side.x1, y1: g.side.y1 };
       if(t === 'shift') g.track = { x0: g.side.x0 + 40, x1: g.side.x1 - 40, y: g.side.y0 + 196 };
       g.H = H;
@@ -348,7 +348,7 @@
       // the knobs' tags (A right of its knob; B right of its knob, or above it when B is the higher price)
       if(pb > pa) B.push([pB[0] - 14, pB[1] - 46, pB[0] + 14, pB[1]]); else B.push([pB[0], pB[1] - 12, pB[0] + 44, pB[1] + 12]);
       g += '<circle class="elx-pt is-a" cx="' + D.r1(pA[0]) + '" cy="' + D.r1(pA[1]) + '" r="6"/>';
-      var lim = [m.r.x + 2, m.r.y - 4, m.r.x + m.r.w + 30, m.r.y + m.r.h - 2];
+      var lim = [m.r.x + 2, m.r.y - 4, Math.min(Gm.W - 4, m.r.x + m.r.w + 30), m.r.y + m.r.h - 2];
       g += D.place([[m.X(4) + 8, m.Y(19.2) + 4, 'start'], [m.X(9) + 10, m.Y(17) - 6, 'start']], 'D', { cls: 'elx-l-d', fs: 15 }, B, lim);
       g += D.place([[m.X(50) + 10, m.Y(10) - 9, 'start'], [m.X(50) + 10, m.Y(10) + 18, 'start'], [m.X(50) - 10, m.Y(10) - 9, 'end']], 'unit elastic', { cls: 'elx-l-unit', fs: 12 }, B, lim);
       g += D.place([[m.X(18) + 10, m.Y(16.4) - 10, 'start'], [m.X(14) + 10, m.Y(17.2) - 10, 'start'], [m.X(26) + 10, m.Y(14.8) - 10, 'start']], 'elastic', { cls: 'elx-l-half', fs: 12, must: false }, B, lim);
@@ -366,7 +366,7 @@
       return { bg: bg, g: g, label: 'Demand for tickets: A at $' + Math.round(pa) + ', B at $' + Math.round(pb) + '. ' + (R.dp ? 'Midpoint elasticity ' + R.e.toFixed(2) + ', ' + cls3(R.e) + '; revenue ' + d0(R.tra) + ' to ' + d0(R.trb) + '.' : '') };
     }
     function calcCard(c, R, rest){
-      var fs = Gm.phone ? 12.5 : 14, lh = fs + (Gm.phone ? 4 : 7), x = c.x0 + 12, y = c.y0 + fs + 8, s = cardBox(c), L = [];
+      var fs = Gm.phone ? 12.5 : 14, lh = Math.round(fs * 1.42 + (Gm.phone ? 5 : 7)), x = c.x0 + 12, y = c.y0 + fs + 8, s = cardBox(c), L = [];
       if(!R.dp){ L = [['Midpoint method', 'elx-ch'], ['A and B are at the same price:', ''], ['move B to change it', '']]; }
       else {
         var aq = nq(R.aq), ap = c2(R.ap).replace('.00', '');
@@ -441,7 +441,7 @@
       // the drop in quantity: an arrow under the plot from 50 to the new quantity
       var ay = m.Y(0) - 12, ax1 = m.X(Math.max(0, q2));
       if(Math.abs(50 - q2) > 0.3) g += '<path class="elx-arrow" d="M' + D.r1(m.X(50)) + ' ' + D.r1(ay) + 'H' + D.r1(ax1 + 4) + '"/><path class="elx-arrowhead" d="M' + D.r1(ax1) + ' ' + D.r1(ay) + 'l7 -4.5v9z"/>';
-      var lim = [m.r.x + 2, m.r.y - 4, m.r.x + m.r.w + 30, m.r.y + m.r.h - 2];
+      var lim = [m.r.x + 2, m.r.y - 4, Math.min(Gm.W - 4, m.r.x + m.r.w + 30), m.r.y + m.r.h - 2];
       B.push([m.X(50) - 9, m.Y(10) - 9, m.X(50) + 9, m.Y(10) + 9]); B.push([ax1 - 9, m.Y(p2) - 9, ax1 + 9, m.Y(p2) + 9]);
       g += D.place([[m.X(0) + 8, m.Y(10) + 17, 'start'], [m.X(0) + 8, m.Y(10) - 6, 'start']], '$10', { cls: 'elx-l-p', fs: 12 }, B, lim);
       if(s > 0.5) g += D.place([[m.X(0) + 8, m.Y(p2) - 6, 'start'], [m.X(0) + 46, m.Y(p2) - 6, 'start']], '$11: +10%', { cls: 'elx-l-p', fs: 12 }, B, lim);
@@ -453,7 +453,7 @@
       var c = Gm.card, cf = Gm.phone ? 12.5 : 14;
       g += cardBox(c);
       var line1 = g0.name + ': |Ed| about ' + g0.e + ', ' + cls3(g0.e), line2 = g0.why.join(' · ');
-      if(rest){ g += D.text(c.x0 + 12, c.y0 + cf + 6, line1, { cls: 'elx-ct elx-ce', fs: cf, w: 850 }); g += D.text(c.x0 + 12, c.y0 + 2 * cf + 14, line2, { cls: 'elx-ct', fs: cf, w: 700 }); }
+      if(rest){ g += D.text(c.x0 + 12, c.y0 + cf + 6, line1, { cls: 'elx-ct elx-ce', fs: cf, w: 850 }); g += D.text(c.x0 + 12, c.y0 + cf + 6 + Math.round(cf * 1.42 + 6), line2, { cls: 'elx-ct', fs: cf, w: 700 }); }
       else g += D.text(c.x0 + 12, c.y0 + cf + 6, g0.name, { cls: 'elx-ct elx-ce', fs: cf, w: 850 });
       if(rest && s > 0.98){ cause.set([{ t: g0.short || g0.name, role: 'p' }, { t: g0.why[0], role: 'q' }, { t: 'price +10% → quantity −' + (Math.round(pctDrop * 10) / 10) + '%', role: 'e' }, { t: cls3(g0.e), role: g0.e > 1 ? 'gain' : 'lost' }]); live.textContent = cause.text(); cause.take(null); }
       else cause.set([{ t: 'Moving…', role: 'muted' }]);
@@ -474,12 +474,13 @@
       g += '<path class="elx-pline" d="M' + D.r1(m.X(0)) + ' ' + D.r1(m.Y(10)) + 'H' + D.r1(m.X(Math.max(50, q2))) + '"/>';
       if(Math.abs(dv) > 0.05) g += '<circle class="elx-pt is-a" cx="' + D.r1(m.X(50)) + '" cy="' + D.r1(m.Y(10)) + '" r="5"/>';
       g += '<circle class="elx-pt is-b" cx="' + D.r1(m.X(q2)) + '" cy="' + D.r1(m.Y(10)) + '" r="6"/>';
-      var lim = [m.r.x + 2, m.r.y - 4, m.r.x + m.r.w + 30, m.r.y + m.r.h - 2];
+      var lim = [m.r.x + 2, m.r.y - 4, Math.min(Gm.W - 4, m.r.x + m.r.w + 30), m.r.y + m.r.h - 2];
       B.push([m.X(50) - 8, m.Y(10) - 8, m.X(50) + 8, m.Y(10) + 8]); B.push([m.X(q2) - 9, m.Y(10) - 9, m.X(q2) + 9, m.Y(10) + 9]);
       var moved = Math.abs(dv) > 0.05 && rest;
-      var topQ = function(s){ return clamp(100 - 5 * 19 + s, 0, 100); };
-      g += D.place([[m.X(topQ(dq)) + 10, m.Y(19) + 4, 'start'], [m.X(topQ(dq)) - 8, m.Y(19) + 4, 'end']], 'D', { cls: 'elx-l-d', fs: 15, sub: moved ? '2' : '' }, B, lim);
-      if(moved) g += D.place([[m.X(topQ(0)) + (dq < 0 ? 10 : -8), m.Y(19) + 4, dq < 0 ? 'start' : 'end'], [m.X(topQ(0)) + (dq < 0 ? 10 : -8), m.Y(17.5) + 4, dq < 0 ? 'start' : 'end']], 'D', { cls: 'elx-l-d is-old', fs: 15, sub: '1' }, B, lim);
+      // a demand curve's name: spots along it from the top down, on the side away from the other curve
+      function dSpots(sh, away){ var out = []; [19, 17.5, 16, 14.5, 13, 4, 3, 2].forEach(function(p){ var q = clamp(100 - 5 * p + sh, 0, 100); out.push([m.X(q) + (away > 0 ? 10 : -10), m.Y(p) + 4, away > 0 ? 'start' : 'end']); out.push([m.X(q) + (away > 0 ? -10 : 10), m.Y(p) + 4, away > 0 ? 'end' : 'start']); }); return out; }
+      g += D.place(dSpots(dq, dq >= 0 ? 1 : -1), 'D', { cls: 'elx-l-d', fs: 15, sub: moved ? '2' : '' }, B, lim);
+      if(moved) g += D.place(dSpots(0, dq >= 0 ? -1 : 1), 'D', { cls: 'elx-l-d is-old', fs: 15, sub: '1' }, B, lim);
       g += D.place([[m.X(0) + 8, m.Y(10) - 7, 'start']], '$10', { cls: 'elx-l-p', fs: 12 }, B, lim);
       // the track's ends
       var T0 = Gm.track;
@@ -492,7 +493,7 @@
       var kindT = inc ? (pk.e < 0 ? 'inferior good' : pk.e > 1 ? 'luxury (normal)' : 'necessity (normal)') : pk.kind;
       var l1 = (inc ? 'Income' : pk.name + ' price') + ' ' + sg(Math.round(dv), 0) + '% → ' + (inc ? pk.name : 'coffee').toLowerCase() + ' ' + sg(pq) + '%';
       var l2 = (inc ? 'Income' : 'Cross-price') + ' elasticity ' + sg(ee) + ': ' + kindT;
-      if(rest && Math.abs(dv) > 0.05){ g += D.text(c.x0 + 12, c.y0 + cf + 6, l1, { cls: 'elx-ct', fs: cf, w: 750 }); g += D.text(c.x0 + 12, c.y0 + 2 * cf + 13, l2, { cls: 'elx-ct elx-ce', fs: cf, w: 850 }); }
+      if(rest && Math.abs(dv) > 0.05){ g += D.text(c.x0 + 12, c.y0 + cf + 6, l1, { cls: 'elx-ct', fs: cf, w: 750 }); g += D.text(c.x0 + 12, c.y0 + cf + 6 + Math.round(cf * 1.42 + 6), l2, { cls: 'elx-ct elx-ce', fs: cf, w: 850 }); }
       else g += D.text(c.x0 + 12, c.y0 + cf + 6, rest ? (inc ? 'Drag to change income' : 'Drag to change the price of ' + pk.name.toLowerCase()) : 'Moving…', { cls: 'elx-ct', fs: cf, w: 750 });
       if(!rest) cause.set([{ t: 'Moving…', role: 'muted' }]);
       else if(Math.abs(dv) < 0.05) { cause.set([{ t: inc ? pk.name + ': income unchanged' : pk.name + ': price unchanged', role: 'muted' }, { t: 'drag the knob', role: 'muted' }]); cause.take(null); }
@@ -519,12 +520,12 @@
       g += '<path class="elx-guide" d="M' + D.r1(m.X(0)) + ' ' + D.r1(m.Y(X.pb)) + 'H' + D.r1(m.X(X.q)) + 'V' + D.r1(m.Y(6)) + 'M' + D.r1(m.X(0)) + ' ' + D.r1(m.Y(X.ps)) + 'H' + D.r1(m.X(X.q)) + '"/>';
       g += '<path class="elx-s" d="' + line(0, 100, sF) + '"/><path class="elx-s is-tax" d="' + line(0, 100, stF) + '"/><path class="elx-d" d="' + line(0, 100, dF) + '"/>';
       g += '<circle class="elx-pt is-a" cx="' + D.r1(m.X(50)) + '" cy="' + D.r1(m.Y(10)) + '" r="4.5"/><circle class="elx-pt is-b" cx="' + D.r1(m.X(X.q)) + '" cy="' + D.r1(m.Y(X.pb)) + '" r="5.5"/><circle class="elx-pt is-s" cx="' + D.r1(m.X(X.q)) + '" cy="' + D.r1(m.Y(X.ps)) + '" r="5.5"/>';
-      var lim = [m.r.x - 60, m.r.y - 4, m.r.x + m.r.w + 30, m.r.y + m.r.h - 2];
+      var lim = [m.r.x - 60, m.r.y - 4, Math.min(Gm.W - 4, m.r.x + m.r.w + 30), m.r.y + m.r.h - 2];
       // knobs' spots kept clear of labels
       var kd = rotAt(true, st.skd), ks = rotAt(false, st.sks); B.push([kd[0] - 16, kd[1] - 16, kd[0] + 16, kd[1] + 16]); B.push([ks[0] - 16, ks[1] - 16, ks[0] + 16, ks[1] + 16]);
       B.push([m.X(X.q) - 8, m.Y(X.pb) - 8, m.X(X.q) + 8, m.Y(X.pb) + 8]); B.push([m.X(X.q) - 8, m.Y(X.ps) - 8, m.X(X.q) + 8, m.Y(X.ps) + 8]);
       // the price marks on the axis, spread so they never touch (a leader to the true height)
-      var marks = [{ t: c2(X.pb), y: m.Y(X.pb), cls: 'elx-l-buy' }, { t: '$10.00', y: m.Y(10), cls: 'elx-l-p' }, { t: c2(X.ps), y: m.Y(X.ps), cls: 'elx-l-sell' }], gap = 17;
+      var marks = [{ t: c2(X.pb), y: m.Y(X.pb), cls: 'elx-l-buy' }, { t: '$10.00', y: m.Y(10), cls: 'elx-l-p' }, { t: c2(X.ps), y: m.Y(X.ps), cls: 'elx-l-sell' }], gap = 21;
       marks[0].ny = Math.min(marks[0].y, marks[1].y - gap); marks[2].ny = Math.max(marks[2].y, marks[1].y + gap); marks[1].ny = marks[1].y;
       marks.forEach(function(k){ g += D.text(m.r.x - 7, k.ny + 4.5, k.t, { cls: 'elx-num ' + k.cls, anchor: 'end', fs: 12, w: 800 }, B); if(Math.abs(k.ny - k.y) > 1) g += '<path class="elx-lead" d="M' + D.r1(m.r.x - 6) + ' ' + D.r1(k.ny) + 'L' + D.r1(m.r.x) + ' ' + D.r1(k.y) + '"/>'; });
       var yD = function(q){ return m.Y(dF(q)); };
@@ -542,10 +543,11 @@
       g += cardBox(c);
       g += D.text(c.x0 + 12, c.y0 + cf + 4, 'Who pays the $2 tax on each unit', { cls: 'elx-ct elx-ch', fs: cf, w: 850 });
       g += '<rect class="elx-buy is-bar" x="' + D.r1(c.x0 + 12) + '" y="' + D.r1(by) + '" width="' + D.r1(buyW) + '" height="16" rx="3"/><rect class="elx-sell is-bar" x="' + D.r1(c.x0 + 12 + buyW) + '" y="' + D.r1(by) + '" width="' + D.r1(bw - buyW) + '" height="16" rx="3"/>';
+      var lh2 = Math.round(cf * 1.42 + 6);
       g += D.text(c.x0 + 12, by + 16 + cf + 6, 'Buyers ' + buyT + ' (' + Math.round(X.share * 100) + '%)', { cls: 'elx-ct elx-l-buy', fs: cf, w: 800 });
       g += D.text(c.x1 - 12, by + 16 + cf + 6, 'Sellers ' + sellT + ' (' + (100 - Math.round(X.share * 100)) + '%)', { cls: 'elx-ct elx-l-sell', fs: cf, w: 800, anchor: 'end' });
-      g += D.text(c.x0 + 12, by + 16 + 2 * cf + 14, 'Tax revenue ' + d0(X.rev) + ' · deadweight loss ' + d0(X.dwl), { cls: 'elx-ct', fs: cf, w: 700 });
-      if(!ph) g += D.text(c.x0 + 12, by + 16 + 3 * cf + 22, 'Quantity ' + nq(50) + ' → ' + nq(X.q), { cls: 'elx-ct', fs: cf, w: 700 });
+      g += D.text(c.x0 + 12, by + 16 + cf + 6 + lh2, 'Tax revenue ' + d0(X.rev) + ' · deadweight loss ' + d0(X.dwl), { cls: 'elx-ct', fs: cf, w: 700 });
+      if(!ph) g += D.text(c.x0 + 12, by + 16 + cf + 6 + 2 * lh2, 'Quantity ' + nq(50) + ' → ' + nq(X.q), { cls: 'elx-ct', fs: cf, w: 700 });
       if(!rest) cause.set([{ t: 'Moving…', role: 'muted' }]);
       else {
         var more = Math.abs(X.d - X.s) < 1e-9 ? 'equal' : X.d > X.s ? 'buyers' : 'sellers';
