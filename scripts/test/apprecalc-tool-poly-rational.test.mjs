@@ -77,9 +77,9 @@ test('poly-rational: same seed, same problem; the named slips', () => {
     assert.match(M.diagnose(z.steps[0].cell, z.values.h).why, /hole, not a zero/);
     const e = model.generate(M.rng(i), { id: 'end', topic: 't', kind: 'end' });
     if (/ - x\)/.test(e.text)) flip++;
+    // tools v2: no option says the end behavior in words (it would be a second true answer the grader marks wrong)
     const r = e.steps.find(s => s.key === 'right');
-    const wi = r.options.findIndex(o => /^As \$x\$/.test(o));
-    assert.match(plain(r.why[wi]), /limit notation/); words++;
+    assert.ok(r.options.every(o => /^\$\\lim_/.test(o)), 'every end option is in limit notation'); words++;
   }
   assert.ok(flip > 10, 'the (c - x) factor appears');
   assert.ok(words > 0);

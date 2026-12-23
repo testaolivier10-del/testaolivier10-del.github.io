@@ -218,22 +218,63 @@
     return head + ': ' + L + infTex(E.left) + '$ and ' + Rr + infTex(E.right) + '$.';
   }
 
+  /* ------------------------------------------------ turning points (Explore, tab 1; the rates drill) */
+  /* A polynomial's turning points, found from where its graph stops rising and starts falling (or back):
+     scanned on [lo, hi] and refined by bisection. Internal numerics only: no calculus word reaches the page. */
+  function turns(spec, lo, hi){
+    var R = analyze(spec); if(R.rational) return [];
+    var c = R.numC, d = []; for(var k = 1; k < c.length; k++) d.push(k * c[k]);
+    if(d.length < 2) return [];
+    var ev = function(x){ var v = 0; for(var i = d.length - 1; i >= 0; i--) v = v * x + d[i]; return v; }, f = fn(spec), out = [];
+    lo = lo == null ? -12 : lo; hi = hi == null ? 12 : hi;
+    var N = 2400, px = lo, pv = ev(lo);
+    for(var i = 1; i <= N; i++){
+      var x = lo + (hi - lo) * i / N, v = ev(x);
+      if(pv === 0 || (pv < 0) !== (v < 0)){
+        var a = px, b = x, fa = pv;
+        if(pv === 0){ a = b = px; }
+        else for(var j = 0; j < 60; j++){ var m = (a + b) / 2, fm = ev(m); if((fm < 0) === (fa < 0)){ a = m; fa = fm; } else b = m; }
+        var t = (a + b) / 2;
+        // a real turn: the graph's direction changes (a flat crossing such as x³ at 0 is not a turn)
+        var l = ev(t - 1e-4), rr = ev(t + 1e-4);
+        if((l < 0) !== (rr < 0) && !out.some(function(o){ return Math.abs(o.x - t) < 1e-6; })) out.push({ x: t, y: f(t), kind: l > 0 ? 'max' : 'min' });
+      }
+      px = x; pv = v;
+    }
+    return out;
+  }
+  /* Where a polynomial rises and falls on [lo, hi]: [{ a, b, dir: 1 | -1 }]. */
+  function incPieces(spec, lo, hi){
+    var T = turns(spec, lo - 1, hi + 1).filter(function(t){ return t.x > lo && t.x < hi; }), f = fn(spec), cuts = [lo].concat(T.map(function(t){ return t.x; }), [hi]), out = [];
+    for(var i = 0; i < cuts.length - 1; i++){
+      var a = cuts[i], b = cuts[i + 1], m = (a + b) / 2, h = Math.max(1e-4, (b - a) * 1e-3);
+      out.push({ a: a, b: b, dir: f(m + h) > f(m - h) ? 1 : f(m + h) < f(m - h) ? -1 : 0 });
+    }
+    return out;
+  }
+
   /* ------------------------------------------------ presets (Explore) */
   var PRESETS = {
     cubic: { name: 'Cubic, three zeros', spec: { a: 0.5, factors: [{ r: -3, m: 1, where: 'num' }, { r: 0, m: 1, where: 'num' }, { r: 2, m: 1, where: 'num' }] } },
     touch: { name: 'Repeated zero', spec: { a: 0.25, factors: [{ r: -3, m: 1, where: 'num' }, { r: 1, m: 2, where: 'num' }] } },
     quartic: { name: 'Quartic, a < 0', spec: { a: -0.1, factors: [{ r: -4, m: 1, where: 'num' }, { r: -1, m: 2, where: 'num' }, { r: 3, m: 1, where: 'num' }] } },
+    flat: { name: 'Triple zero', spec: { a: 0.1, factors: [{ r: -2, m: 3, where: 'num' }, { r: 3, m: 1, where: 'num' }] } },
+    quintic: { name: 'Five zeros, a < 0', spec: { a: -0.02, factors: [{ r: -4, m: 1, where: 'num' }, { r: -2, m: 1, where: 'num' }, { r: 1, m: 2, where: 'num' }, { r: 4, m: 1, where: 'num' }] } },
     asym: { name: 'Two asymptotes', spec: { a: 2, factors: [{ r: 1, m: 1, where: 'num' }, { r: -2, m: 1, where: 'den' }, { r: 3, m: 1, where: 'den' }] } },
     ha: { name: 'Horizontal asymptote', spec: { a: 2, factors: [{ r: -1, m: 1, where: 'num' }, { r: 2, m: 1, where: 'den' }] } },
     hole: { name: 'A hole', spec: { a: 1, factors: [{ r: 3, m: 1, where: 'num' }, { r: -2, m: 1, where: 'hole' }, { r: 1, m: 1, where: 'den' }] } },
     slant: { name: 'Slant asymptote', spec: { a: 0.5, factors: [{ r: -3, m: 1, where: 'num' }, { r: 3, m: 1, where: 'num' }, { r: 1, m: 1, where: 'den' }] } },
-    double: { name: 'Squared asymptote', spec: { a: 3, factors: [{ r: -2, m: 1, where: 'num' }, { r: 2, m: 2, where: 'den' }] } }
+    double: { name: 'Squared asymptote', spec: { a: 3, factors: [{ r: -2, m: 1, where: 'num' }, { r: 2, m: 2, where: 'den' }] } },
+    endZero: { name: 'Bottom degree higher', spec: { a: 4, factors: [{ r: -1, m: 1, where: 'num' }, { r: -3, m: 1, where: 'den' }, { r: 2, m: 1, where: 'den' }] } },
+    endEqual: { name: 'Equal degrees', spec: { a: 2, factors: [{ r: -1, m: 1, where: 'num' }, { r: 3, m: 1, where: 'num' }, { r: -2, m: 1, where: 'den' }, { r: 1, m: 1, where: 'den' }] } },
+    endGrow: { name: 'Top two degrees higher', spec: { a: 0.2, factors: [{ r: -3, m: 1, where: 'num' }, { r: 2, m: 1, where: 'num' }, { r: 4, m: 1, where: 'num' }, { r: -1, m: 1, where: 'den' }] } }
   };
-  var PRESET_ORDER = ['hole', 'cubic', 'touch', 'quartic', 'ha', 'asym', 'double', 'slant'];
+  var PRESET_ORDER = ['hole', 'cubic', 'touch', 'quartic', 'ha', 'asym', 'double', 'slant', 'flat', 'quintic', 'endZero', 'endEqual', 'endGrow'];
+  var TAB_OF = { cubic: 'zeros', touch: 'zeros', quartic: 'zeros', flat: 'zeros', quintic: 'zeros', hole: 'rational', asym: 'rational', double: 'rational', ha: 'rational', endZero: 'ends', endEqual: 'ends', slant: 'ends', endGrow: 'ends' };
 
   /* ------------------------------------------------ Test yourself */
-  var KINDS = ['zeros', 'end', 'ha', 'rzeros', 'va', 'hole'];
-  var TITLE = { zeros: 'Zeros and multiplicity', end: 'End behavior of a polynomial', ha: 'Horizontal asymptotes', rzeros: 'Zeros of a rational function', va: 'Vertical asymptotes', hole: 'Holes' };
+  var KINDS = ['zeros', 'rates', 'end', 'ha', 'slant', 'rzeros', 'va', 'hole'];
+  var TITLE = { zeros: 'Zeros and multiplicity', rates: 'Rates of change between zeros', end: 'End behavior of a polynomial', ha: 'Horizontal asymptotes', slant: 'Slant asymptotes', rzeros: 'Zeros of a rational function', va: 'Vertical asymptotes', hole: 'Holes' };
   // distinct integers in [lo, hi]
   function picks(r, k, lo, hi, avoid){
     var out = [], guard = 0; avoid = avoid || [];
@@ -245,7 +286,7 @@
   function num(answer, mistakes, d){ var c = M.cell(answer, 0, mistakes || [], A3.abs); return { kind: 'num', cell: c, d: d == null ? 0 : d }; }
   function step(o, key, label, practice, extra){ o.key = key; o.label = label; o.practice = practice; if(extra) for(var k in extra) o[k] = extra[k]; return o; }
   function choice(options, correct, why){ return { kind: 'choice', options: options, correct: correct, why: why }; }
-  // a choice with the correct option first in the authored list, the rest in a seeded order
+  // a choice with the correct option first in the authored list, the rest in a seeded order (the drill shuffles again)
   function choiceOf(r, right, wrongs){
     var all = [right].concat(wrongs), seen = {}, list = [];
     all.forEach(function(o){ if(!seen[o[0]]){ seen[o[0]] = 1; list.push(o); } });
@@ -260,85 +301,130 @@
     (holes || []).forEach(function(h){ f.push({ r: h, m: 1, where: 'hole' }); });
     return { a: a, factors: f };
   }
+  function par(v){ return v < 0 ? '(' + n(v) + ')' : n(v); }
 
   var GEN = {};
   /* 1.5: degree, the zero where the graph touches, how it passes another */
   GEN.zeros = function(r){
-    var xs = picks(r, 3, -4, 4), ms = shuffled(r, [2, r.pick([1, 3]), r.pick([1, 3])]), a = r.pick([1, 2, -1, -2]);
+    var xs = picks(r, 3, -4, 4), ms = shuffled(r, [2, r.pick([1, 3]), r.pick([1, 3])]), a = r.pick([1, 2, -1, -2, 3, -3]);
     var spec = specOf(a, xs.map(function(x, i){ return [x, ms[i]]; }), []);
     var R = analyze(spec), deg = R.degN, even = R.zeros.filter(function(z){ return !z.cross; })[0], odd = R.zeros.filter(function(z){ return z.cross; });
     var o = r.pick(odd);
-    var text = 'Let $' + tex(spec) + '$.';
+    var text = 'Let $' + tex(spec) + '$.', y0 = fn(spec)(0);
+    var LINE = 'It crosses the axis like a line.', FLAT = 'It crosses the axis and flattens there.', TOUCH = 'It touches and turns back.', SIDE = 'It flattens against the axis but stays on one side.';
     var steps = [
       step(num(deg, [{ value: 3, why: 'You counted the factors. The degree adds the multiplicities (the exponents): ' + ms.join(' + ') + '.' },
         { value: Math.max.apply(null, ms), why: 'That is the largest multiplicity. The degree is the sum of all the exponents.' }]), 'deg', 'What is the degree of $f$?', '2.A'),
       step(num(even.x, odd.map(function(z){ return { value: z.x, why: 'At $x = ' + n(z.x) + '$ the multiplicity is ' + z.m + ', odd, so the graph crosses there.' }; })
         .concat([{ value: -even.x, why: 'The factor $' + lin(even.x) + '$ is zero at $x = ' + n(even.x) + '$: the sign inside the factor is the opposite of the zero.' }])), 'touch',
         'At which zero does the graph touch the $x$-axis without crossing it?', '2.A', { hint: 'Type the $x$-value.' }),
-      step(choiceOf(r, o.m === 1 ? ['It crosses the axis like a line.', 'Right: multiplicity 1 is odd, and a single factor changes sign like a line.'] : ['It crosses the axis, flattening as it crosses.', 'Right: multiplicity 3 is odd (it crosses) and more than 1 (it flattens, like $y = x^3$).'],
-        [[o.m === 1 ? 'It crosses the axis, flattening as it crosses.' : 'It crosses the axis like a line.', o.m === 1 ? 'Flattening happens for multiplicity 3 or more; this zero has multiplicity 1.' : 'A line-like crossing is multiplicity 1; this zero has multiplicity 3, so the graph flattens.'],
-         ['It touches the axis and turns back.', 'Touching and turning back is an even multiplicity. Multiplicity ' + o.m + ' is odd, so the sign changes.']]), 'pass',
-        'How does the graph pass through $x = ' + n(o.x) + '$?', '2.A')
+      step(choiceOf(r, o.m === 1 ? [LINE, 'Right: multiplicity 1 is odd, and a single factor changes sign like a line.'] : [FLAT, 'Right: multiplicity 3 is odd (it crosses) and more than 1 (it flattens, like $y = x^3$).'],
+        [[o.m === 1 ? FLAT : LINE, o.m === 1 ? 'Flattening happens for multiplicity 3 or more; this zero has multiplicity 1.' : 'A line-like crossing is multiplicity 1; this zero has multiplicity 3, so the graph flattens.'],
+         [TOUCH, 'Touching and turning back is an even multiplicity. Multiplicity ' + o.m + ' is odd, so the sign changes.'],
+         [SIDE, 'Staying on one side is an even multiplicity. Multiplicity ' + o.m + ' is odd, so the graph crosses to the other side.']]), 'pass',
+        'How does the graph pass through $x = ' + n(o.x) + '$?', '2.A'),
+      step(num(y0, [{ value: y0 / a, why: 'Multiply by the constant in front, $' + n(a) + '$, too.' }, { value: -y0, why: 'Put $x = 0$ into each factor and keep its sign: $' + lin(xs[0]) + '$ becomes $' + n(-xs[0]) + '$.' }]), 'yint',
+        'Where does the graph cross the $y$-axis? Type $f(0)$.', '1.B')
     ];
-    var sol = ['The degree is the sum of the multiplicities: $' + ms.join(' + ') + ' = ' + deg + '$.', zeroText(even), zeroText(o)];
-    return { text: text, steps: steps, solution: sol, fig: spec, values: { deg: deg, touch: even.x, pass: o.x } };
+    var sol = ['The degree is the sum of the multiplicities: $' + ms.join(' + ') + ' = ' + deg + '$.', zeroText(even), zeroText(o),
+      '$f(0) = ' + n(a) + xs.map(function(x, i){ return '(' + n(-x) + ')' + (ms[i] > 1 ? '^{' + ms[i] + '}' : ''); }).join('') + ' = ' + n(y0) + '$.'];
+    return { text: text, steps: steps, solution: sol, fig: spec, values: { deg: deg, touch: even.x, pass: o.x, y0: y0 } };
+  };
+  /* 1.4: the average rate of change on an interval, and how f changes between two consecutive zeros */
+  GEN.rates = function(r){
+    var xs = picks(r, 3, -4, 4).sort(function(p, q){ return p - q; }), a = r.pick([1, -1, 2, -2]), sq = r() < 0.35 ? r.int(0, 2) : -1;
+    var spec = specOf(a, xs.map(function(x, i){ return [x, i === sq ? 2 : 1]; }), []), f = fn(spec), R = analyze(spec);
+    var p, q, guard = 0;
+    do { p = r.int(-4, 3); q = p + r.int(1, 3); } while((f(q) === f(p) || Math.abs(f(q) - f(p)) > 400) && guard++ < 60);
+    var dq = f(q) - f(p), rate = dq / (q - p), I = '[' + n(p) + ', ' + n(q) + ']';
+    var gi = r.int(0, 1), z1 = xs[gi], z2 = xs[gi + 1];
+    var t = z2 - z1 > 1 ? Math.round((z1 + z2) / 2 + (r() < 0.5 ? 0 : 0.4)) : (z1 + z2) / 2;
+    if(t <= z1 || t >= z2) t = (z1 + z2) / 2;
+    var ft = f(t), s = ft > 0 ? 1 : -1;
+    var OPT = function(sg, up){ return '$f(x) ' + (sg > 0 ? '>' : '<') + ' 0$ there, and $f$ ' + (up ? 'increases, then decreases.' : 'decreases, then increases.'); };
+    var test = '$f(' + n(t) + ') = ' + frac(ft) + '$';
+    var steps = [
+      step(num(rate, [{ value: dq, why: 'That is the change in $f$ alone. Divide by the change in $x$: $' + n(q) + ' - ' + par(p) + ' = ' + (q - p) + '$.' },
+        { value: (f(q) + f(p)) / (q - p), why: 'Subtract the values at the ends: $f(' + n(q) + ') - f(' + n(p) + ')$, then divide.' }], 3), 'avg',
+        'Find the average rate of change of $f$ on $' + I + '$.', '1.B', { hint: 'Exact, like 7/2, or three decimals.' }),
+      step(choiceOf(r, [OPT(s, s > 0), 'Right: ' + test + ', so $f$ has one sign between the zeros. Its graph leaves the $x$-axis at $x = ' + n(z1) + '$ and comes back at $x = ' + n(z2) + '$, so it ' + (s > 0 ? 'rises, then falls' : 'falls, then rises') + ': the rate of change of $f$ goes from ' + (s > 0 ? 'positive to negative' : 'negative to positive') + '.'],
+        [[OPT(s, s < 0), 'The sign is right (' + test + '), but a graph that is ' + (s > 0 ? 'above' : 'below') + ' the axis between two zeros has to ' + (s > 0 ? 'rise first and then come back down' : 'fall first and then come back up') + ' to reach 0 again.'],
+         [OPT(-s, true), 'Test a value between the zeros: ' + test + ', so $f(x) ' + (s > 0 ? '> 0' : '< 0') + '$ there.'],
+         [OPT(-s, false), 'Test a value between the zeros: ' + test + ', so $f(x) ' + (s > 0 ? '> 0' : '< 0') + '$ there.']]), 'between',
+        'Between the consecutive zeros $x = ' + n(z1) + '$ and $x = ' + n(z2) + '$, which describes $f$?', '2.A')
+    ];
+    var sol = ['$f(' + n(p) + ') = ' + n(f(p)) + '$ and $f(' + n(q) + ') = ' + n(f(q)) + '$, so the average rate of change of $f$ on $' + I + '$ is $\\frac{' + n(f(q)) + ' - ' + par(f(p)) + '}{' + n(q) + ' - ' + par(p) + '} = ' + frac(rate) + '$, the slope of the secant line through $(' + n(p) + ', ' + n(f(p)) + ')$ and $(' + n(q) + ', ' + n(f(q)) + ')$.',
+      'Between $x = ' + n(z1) + '$ and $x = ' + n(z2) + '$: ' + test + ', so $f(x) ' + (s > 0 ? '> 0' : '< 0') + '$ on the whole interval (the sign changes only at a zero). The graph ' + (s > 0 ? 'rises from 0 and falls back to 0' : 'falls from 0 and rises back to 0') + ', so it turns once there: $f$ ' + (s > 0 ? 'increases, then decreases' : 'decreases, then increases') + '.'];
+    return { text: 'Let $' + tex(spec) + '$.', steps: steps, solution: sol, fig: spec, values: { p: p, q: q, rate: rate, z1: z1, z2: z2, s: s, turns: turns(spec).length, deg: R.degN } };
   };
   /* 1.6: degree, the leading coefficient (watch a (c - x) factor), both limits */
   GEN.end = function(r){
-    var xs = picks(r, 3, -4, 4, [0]), ms = [r.pick([1, 2]), r.pick([1, 2]), 1], a = r.pick([1, 2, 3, -1, -2]), flip = r() < 0.6;
+    var nf = r.pick([2, 3, 3, 4]), xs = picks(r, nf, -5, 5, [0]), ms = xs.map(function(x, i){ return i === nf - 1 ? 1 : r.pick([1, 1, 2, 3]); }), a = r.pick([1, 2, 3, 4, -1, -2, -3, -4]), flip = r() < 0.5;
     // (c - x) = -(x - c): the leading coefficient changes sign
-    var parts = xs.map(function(x, i){ var m = ms[i], f = i === 2 && flip ? '(' + n(x) + ' - x)' : lin(x); return pw(f, m); });
-    var deg = ms[0] + ms[1] + ms[2], lead = a * (flip ? -1 : 1);
+    var last = nf - 1, parts = xs.map(function(x, i){ var m = ms[i], f = i === last && flip ? '(' + n(x) + ' - x)' : lin(x); return pw(f, m); });
+    var deg = ms.reduce(function(u, v){ return u + v; }, 0), lead = a * (flip ? -1 : 1);
     var spec = specOf(lead, xs.map(function(x, i){ return [x, ms[i]]; }), []);
     var R = analyze(spec);
     var text = 'Let $f(x) = ' + coefTex(a, parts.join('')) + '$.';
-    var li = function(at, s){ return '$' + limTex(at, infTex(s)) + '$'; };
-    var words = function(at, s){ return 'As $x$ ' + (at === '\\infty' ? 'gets large' : 'gets very negative') + ', $f(x)$ ' + (s > 0 ? 'gets large' : 'gets very negative') + '.'; };
+    var li = function(at, v){ return '$' + limTex(at, v) + '$'; };
     function endStep(key, at, s){
-      return step(choiceOf(r, [li(at, s), 'Right: degree ' + deg + (deg % 2 ? ' (odd)' : ' (even)') + ' with leading coefficient ' + n(lead) + '.'],
-        [[li(at, -s), 'The sign is flipped. ' + (flip ? 'The factor $(' + n(xs[2]) + ' - x)$ has $x$-coefficient $-1$, so it changes the sign of the leading term. ' : '') + 'Check the sign of the leading term $' + coefTex(lead, 'x^{' + deg + '}') + '$ for ' + (at === '\\infty' ? 'large positive' : 'large negative') + ' $x$.'],
-         [words(at, s), 'Right idea, but the exam wants limit notation: $' + limTex(at, infTex(s)) + '$.']]), key,
+      var wrongs = [[li(at, infTex(-s)), 'The sign is flipped. ' + (flip ? 'The factor $(' + n(xs[last]) + ' - x)$ has $x$-coefficient $-1$, so it changes the sign of the leading term. ' : '') + 'Check the sign of the leading term $' + coefTex(lead, 'x^{' + deg + '}') + '$ for ' + (at === '\\infty' ? 'large positive' : 'large negative') + ' $x$.'],
+        [li(at, '0'), 'A polynomial of degree 1 or more grows without bound at its ends: each end\'s limit is $\\infty$ or $-\\infty$, never a number.']];
+      wrongs.push([li(at, n(s * Math.abs(lead))), 'The leading coefficient decides the sign, not the value: $x^{' + deg + '}$ grows without bound, so the limit is $\\infty$ or $-\\infty$.']);
+      return step(choiceOf(r, [li(at, infTex(s)), 'Right: degree ' + deg + (deg % 2 ? ' (odd)' : ' (even)') + ' with leading coefficient ' + n(lead) + '.'], wrongs), key,
         'Which statement describes the end behavior as $x \\to ' + at + '$?', '3.A');
     }
     var steps = [
-      step(num(deg, [{ value: 3, why: 'You counted the factors. The degree adds the exponents: ' + ms.join(' + ') + '.' }]), 'deg', 'What is the degree of $f$?', '2.A'),
-      step(num(lead, [{ value: a, why: flip ? 'The factor $(' + n(xs[2]) + ' - x)$ contributes $-x$, so the leading coefficient is $' + n(a) + ' \\cdot (-1) = ' + n(lead) + '$.' : 'Recheck the constant in front.' },
+      step(num(deg, [{ value: nf, why: 'You counted the factors. The degree adds the exponents: ' + ms.join(' + ') + '.' }]), 'deg', 'What is the degree of $f$?', '2.A'),
+      step(num(lead, [{ value: a, why: flip ? 'The factor $(' + n(xs[last]) + ' - x)$ contributes $-x$, so the leading coefficient is $' + n(a) + ' \\cdot (-1) = ' + n(lead) + '$.' : 'Recheck the constant in front.' },
         { value: -lead, why: 'Check the sign: multiply the constant by the $x$-coefficient of each factor.' }]), 'lead', 'What is the leading coefficient of $f$ (the coefficient of $x^{' + deg + '}$)?', '2.A'),
       endStep('right', '\\infty', R.end.right > 0 ? 1 : -1),
       endStep('left', '-\\infty', R.end.left > 0 ? 1 : -1)
     ];
-    var sol = ['Degree: $' + ms.join(' + ') + ' = ' + deg + '$. Leading term: $' + coefTex(lead, 'x^{' + deg + '}') + '$' + (flip ? ' (the factor $(' + n(xs[2]) + ' - x)$ contributes $-x$).' : '.'), endText(R)];
+    var sol = ['Degree: $' + ms.join(' + ') + ' = ' + deg + '$. Leading term: $' + coefTex(lead, 'x^{' + deg + '}') + '$' + (flip ? ' (the factor $(' + n(xs[last]) + ' - x)$ contributes $-x$).' : '.'), endText(R)];
     return { text: text, steps: steps, solution: sol, fig: spec, values: { deg: deg, lead: lead } };
   };
   /* 1.7: compare degrees, the horizontal asymptote, the limit at infinity */
   GEN.ha = function(r){
-    var k = r.int(1, 3), nd = Math.max(0, k + r.pick([-1, 0, 1, 2])), b = r.pick([1, 2, 3, 4, 5, 6, -2, -3]), dd = r.pick([1, 2, 3]);
+    var rel = r.pick(['less', 'equal', 'greater']), k = rel === 'less' ? r.int(1, 3) : r.int(1, 2);
+    var nd = rel === 'less' ? r.int(0, k - 1) : rel === 'equal' ? k : k + r.int(1, 2);
+    var b = r.nonzero(-8, 8), dd = r.int(1, 5);
     var c = nd ? r.nonzero(-9, 9) : 0, e = r.nonzero(-9, 9);
     if(nd && c * dd === b * e) c = c > 0 ? c + 1 : c - 1;      // the slip c/e must differ from b/d
     var numC = [], denC = [], i;
     for(i = 0; i <= nd; i++) numC.push(0); numC[nd] = b; if(nd) numC[0] = c;
     for(i = 0; i <= k; i++) denC.push(0); denC[k] = dd; denC[0] = e;
     var text = 'Let $r(x) = \\frac{' + polyTex(numC) + '}{' + polyTex(denC) + '}$.';
-    var rel = nd < k ? 'less' : nd === k ? 'equal' : 'greater', lead = b / dd, ha = rel === 'less' ? 0 : rel === 'equal' ? lead : null;
+    var lead = b / dd, ha = rel === 'less' ? 0 : rel === 'equal' ? lead : null;
     var degs = 'The numerator has degree ' + nd + ' and the denominator degree ' + k + '.';
-    var REL = { less: 'The numerator\'s degree is less.', equal: 'The degrees are equal.', greater: 'The numerator\'s degree is greater.' };
+    var REL = { less: 'The numerator\'s degree is less.', equal: 'The two degrees are equal.', greater: 'The numerator\'s degree is greater.' };
     var cmp = step(choiceOf(r, [REL[rel], 'Right. ' + degs], ['less', 'equal', 'greater'].filter(function(x){ return x !== rel; }).map(function(x){ return [REL[x], degs + ' Compare the highest powers.']; })),
       'compare', 'Compare the degree of the numerator with the degree of the denominator.', '2.A');
     var haOpt = function(v){ return '$y = ' + frac(v) + '$'; };
-    var right = ha === null ? ['There is no horizontal asymptote.', 'Right: the numerator\'s degree is greater, so $|r(x)|$ grows without bound.']
+    var NONE = 'There is no horizontal asymptote.';
+    var right = ha === null ? [NONE, 'Right: the numerator\'s degree is greater, so $|r(x)|$ grows without bound.']
       : [haOpt(ha), rel === 'less' ? 'Right: the higher degree below sends $r(x)$ toward 0.' : 'Right: equal degrees, so the ratio of the leading coefficients, $\\frac{' + n(b) + '}{' + dd + '}$.'];
     var wr = [];
     if(ha !== 0) wr.push([haOpt(0), 'The asymptote is $y = 0$ only when the denominator has the higher degree.']);
     if(ha === null || ha === 0) wr.push([haOpt(lead), 'The ratio of the leading coefficients is the asymptote only when the degrees are equal.']);
     if(nd && ha !== c / e && lead !== c / e) wr.push([haOpt(c / e), 'That is the ratio of the constant terms, which matters near $x = 0$, not for large $x$. Use the leading terms.']);
-    if(ha !== null) wr.push(['There is no horizontal asymptote.', 'With the numerator\'s degree ' + (rel === 'less' ? 'lower' : 'equal') + ', $r(x)$ levels off, so there is one.']);
+    if(ha !== null) wr.push([NONE, 'With the numerator\'s degree ' + (rel === 'less' ? 'lower' : 'equal') + ', $r(x)$ levels off, so there is one.']);
+    if(wr.length < 3) wr.push([haOpt(-lead), 'Check the sign of the ratio of the leading coefficients, $\\frac{' + n(b) + '}{' + dd + '}$.']);
     var haStep = step(choiceOf(r, right, wr), 'ha', 'What is the horizontal asymptote of the graph of $r$?', '2.A');
-    var limVal = ha !== null ? frac(ha) : infTex(sgn(lead)), limRight = '$' + limTex('\\infty', limVal, 'r') + '$';
-    var lw = [[ha !== null ? '$r(x) \\approx ' + limVal + '$ for large $x$.' : 'As $x$ gets large, $r(x)$ ' + (lead > 0 ? 'gets large.' : 'gets very negative.'), 'Right idea, but the exam wants limit notation: ' + limRight + '.']];
-    if(ha !== null) lw.push(['$' + limTex('\\infty', '\\infty', 'r') + '$', 'With the numerator\'s degree ' + (rel === 'less' ? 'lower' : 'equal') + ', $r(x)$ levels off at its asymptote.']);
-    else {
-      lw.push(['$' + limTex('\\infty', frac(lead), 'r') + '$', 'Leveling off at the ratio of the leading coefficients needs equal degrees; here the top grows faster.']);
-      lw.push(['$' + limTex('\\infty', infTex(-sgn(lead)), 'r') + '$', 'Check the sign of the ratio of the leading terms, $\\frac{' + n(b) + '}{' + dd + '}$, for large positive $x$.']);
+    var L = function(v){ return '$' + limTex('\\infty', v, 'r') + '$'; };
+    var keyV = ha !== null ? frac(ha) : infTex(sgn(lead)), limRight = L(keyV), seenV = {}, lw = [];
+    seenV[keyV] = 1;
+    function addL(v, why){ if(seenV[v] || lw.length >= 3) return; seenV[v] = 1; lw.push([L(v), why]); }
+    var LEVEL = 'With the numerator\'s degree ' + (rel === 'less' ? 'lower' : 'equal') + ', $r(x)$ levels off at its horizontal asymptote $y = ' + (ha === null ? '' : frac(ha)) + '$: the limit is that number.';
+    if(ha === null){
+      addL(infTex(-sgn(lead)), 'Check the sign of the ratio of the leading terms, $\\frac{' + n(b) + '}{' + dd + '}$, for large positive $x$.');
+      addL(frac(lead), 'Leveling off at the ratio of the leading coefficients needs equal degrees; here the top grows faster.');
+      addL('0', 'The limit is 0 only when the denominator has the higher degree; here the numerator\'s is higher.');
+    } else {
+      addL(rel === 'less' ? frac(lead) : '0', rel === 'less' ? 'The ratio of the leading coefficients is the limit only when the degrees are equal; here the bottom grows faster.' : 'The limit is 0 only when the denominator has the higher degree; here the degrees are equal.');
+      addL(infTex(sgn(lead) || 1), LEVEL);
+      if(nd) addL(frac(c / e), 'That is the ratio of the constant terms, which matters near $x = 0$, not for large $x$.');
+      addL(infTex(-(sgn(lead) || 1)), LEVEL);
     }
     var limStep = step(choiceOf(r, [limRight, 'Right: this is the end behavior in limit notation.'], lw), 'lim', 'Which statement gives the end behavior as $x \\to \\infty$?', '3.A');
     var sol = ['Only the leading terms matter for large $x$: $\\frac{' + (nd && b === 1 ? '' : nd && b === -1 ? '-' : n(b)) + (nd ? (nd > 1 ? 'x^{' + nd + '}' : 'x') : '') + '}{' + (dd === 1 ? '' : n(dd)) + (k > 1 ? 'x^{' + k + '}' : 'x') + '}$, degree ' + nd + ' over degree ' + k + '.',
@@ -346,44 +432,86 @@
     var spec = { num: numC, den: denC };
     return { text: text, steps: [cmp, haStep, limStep], solution: sol, fig: null, poly: spec, values: { rel: rel, ha: ha, nd: nd, k: k, lead: lead } };
   };
-  /* 1.8: a zero, the sign on an interval, what happens at the canceled factor */
+  /* 1.11 (1.7.A.3): numerator one degree higher; the slant line by division, the vertical asymptote, both end limits */
+  GEN.slant = function(r){
+    var a = r.pick([1, 2, 3, -1, -2, -3]), p = r.int(-4, 4), b = r.int(-6, 6), c = r.int(-6, 6), guard = 0;
+    while(a * p * p + b * p + c === 0 && guard++ < 20) c = c + 1;
+    var m = a, k = b + a * p, rem = c + p * k;                       // a x² + b x + c = (x − p)(a x + k) + rem
+    var numC = [c, b, a], den = lin(p);
+    var text = 'Let $r(x) = \\frac{' + polyTex(numC) + '}{' + den.replace(/^\((.*)\)$/, '$1') + '}$.';
+    var line = function(mm, kk){ var t = (mm === 1 ? '' : mm === -1 ? '-' : String(mm)) + 'x'; return kk === 0 ? t : t + (kk > 0 ? ' + ' + kk : ' - ' + (-kk)); };
+    var lineTex = function(mm, kk){ return line(mm, kk); };
+    var mis = [], seen = {}; seen[m + '|' + k] = 1;
+    function addM(mm, kk, why){ var key = mm + '|' + kk; if(seen[key]) return; seen[key] = 1; mis.push({ expr: line(mm, kk), why: why }); }
+    addM(m, 0, 'That is only the first term of the quotient. Keep its constant too: the line is $y = ' + lineTex(m, k) + '$.');
+    addM(m, b - a * p, 'Dividing by $' + den + '$ uses $' + n(p) + '$ in synthetic division (the zero of the factor), not $' + n(-p) + '$.');
+    addM(m, b, 'That stops after the first step of the division. Bring down, multiply by $' + n(p) + '$ and add: the constant is $' + n(b) + ' + ' + par(a * p) + ' = ' + n(k) + '$.');
+    var cell = M.exprCell(line(m, k), { vars: ['x'], domain: [-5, 5], mistakes: mis });
+    var s1 = { kind: 'expr', cell: cell, lhs: 'y =', key: 'line', label: 'Divide the numerator by the denominator. The slant asymptote of the graph of $r$ is the line $y = $ ...', practice: '2.A', hint: 'Type the line, like 2x - 3.' };
+    var L = function(at, v){ return '$' + limTex(at, v, 'r') + '$'; };
+    function endStep(key, at, sgnEnd){
+      var vals = {}, wr = [];
+      vals[infTex(sgnEnd)] = 1;
+      var add = function(v, why){ if(vals[v]) return; vals[v] = 1; wr.push([L(at, v), why]); };
+      add(infTex(-sgnEnd), 'For large ' + (at === '\\infty' ? 'positive' : 'negative') + ' $x$ the graph hugs the line $y = ' + lineTex(m, k) + '$, which ' + (sgnEnd > 0 ? 'rises' : 'falls') + ' without bound there.');
+      add(n(sgnEnd * Math.abs(m)), 'A number would mean the graph levels off. It does not: the graph follows the slant line, which grows without bound.');
+      add('0', 'The limit is 0 only when the denominator has the higher degree; here the numerator\'s is higher by one.');
+      add(n(k), 'The line\'s constant is not where $r$ ends up: the graph follows the line, which grows without bound.');
+      return step(choiceOf(r, [L(at, infTex(sgnEnd)), 'Right: for large ' + (at === '\\infty' ? 'positive' : 'negative') + ' $x$, $r(x)$ is close to $' + lineTex(m, k) + '$, and that line ' + (sgnEnd > 0 ? 'rises' : 'falls') + ' without bound.'], wr.slice(0, 3)), key,
+        'Which statement describes the end behavior as $x \\to ' + at + '$?', '3.A');
+    }
+    var steps = [s1,
+      step(num(p, [{ value: -p, why: 'The factor $' + den + '$ is zero at $x = ' + n(p) + '$.' }, { value: m, why: 'That is the slope of the slant line. The vertical asymptote is where the denominator is 0.' }]), 'va', 'Where is the vertical asymptote? Type its $x$-value.', '2.A'),
+      endStep('right', '\\infty', sgn(m)), endStep('left', '-\\infty', -sgn(m))];
+    var sol = ['Divide: $' + polyTex(numC) + ' = ' + den + '(' + lineTex(m, k) + ')' + (rem > 0 ? ' + ' + rem : ' - ' + (-rem)) + '$, so $r(x) = ' + lineTex(m, k) + ' + \\frac{' + rem + '}{' + den.replace(/^\((.*)\)$/, '$1') + '}$.',
+      'As $x \\to \\pm\\infty$ the fraction $\\frac{' + rem + '}{' + den.replace(/^\((.*)\)$/, '$1') + '}$ goes to 0, so the graph approaches the slant asymptote $y = ' + lineTex(m, k) + '$.',
+      'The denominator is 0 at $x = ' + n(p) + '$ and the numerator is not, so $x = ' + n(p) + '$ is a vertical asymptote. The line ' + (m > 0 ? 'rises to the right and falls to the left' : 'falls to the right and rises to the left') + ': $' + limTex('\\infty', infTex(sgn(m)), 'r') + '$ and $' + limTex('-\\infty', infTex(-sgn(m)), 'r') + '$.'];
+    return { text: text, steps: steps, solution: sol, fig: null, poly: { num: numC, den: [-p, 1] }, values: { m: m, k: k, p: p, rem: rem } };
+  };
+  /* 1.8: a zero, a true sign statement, what happens at the canceled factor */
   GEN.rzeros = function(r){
-    var xs = picks(r, 3, -4, 4), z = xs[0], h = xs[1], p = xs[2], a = r.pick([1, 2, -1, 3]);
+    var xs = picks(r, 3, -4, 4), z = xs[0], h = xs[1], p = xs[2], a = r.pick([1, 2, -1, 3, -2]);
     var spec = specOf(a, [[z]], [[p]], [h]), R = analyze(spec);
     var text = 'Let $r(x) = ' + lead(a) + fracTex(z < h ? [lin(z), lin(h)] : [lin(h), lin(z)], h < p ? [lin(h), lin(p)] : [lin(p), lin(h)]) + '$.';
     var steps = [];
     steps.push(step(num(z, [{ value: h, why: 'At $x = ' + n(h) + '$ the denominator is 0 too, so $r$ is undefined there: that canceled factor makes a hole, not a zero.' },
       { value: p, why: '$x = ' + n(p) + '$ makes the denominator 0: a vertical asymptote, not a zero.' },
       { value: -z, why: 'The factor $' + lin(z) + '$ is zero at $x = ' + n(z) + '$: the sign inside the factor is the opposite.' }]), 'zero', 'What is the real zero of $r$?', '2.A', { hint: 'Type the $x$-value.' }));
-    var mid = R.signs[1], s = mid.s, iv = function(sg){ return '$(' + (isFinite(sg.a) ? n(sg.a) : '-\\infty') + ', ' + (isFinite(sg.b) ? n(sg.b) : '\\infty') + ')$'; };
-    var word = s > 0 ? 'positive' : 'negative';
-    steps.push(step(choiceOf(r, [iv(mid), 'Right: test any $x$ in it, for example $x = ' + n(mid.at) + '$, and every factor\'s sign gives $r(x) ' + (s > 0 ? '>' : '<') + ' 0$.'],
-      [[iv(R.signs[0]), 'Test a value in it: $r(' + n(R.signs[0].at) + ')$ has the other sign. The sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$ (a hole does not change it).'],
-       [iv(R.signs[2]), 'Test a value in it: $r(' + n(R.signs[2].at) + ')$ has the other sign. The sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$.']]), 'sign',
-      'On which interval is $r(x)$ ' + word + ' for every $x$ (apart from a hole)?', '2.A'));
-    steps.push(step(choiceOf(r, ['A hole: $r$ is undefined there, but the graph has no asymptote.', 'Right: the factor $' + lin(h) + '$ cancels, so the graph has a hole at $x = ' + n(h) + '$.'],
-      [['A vertical asymptote.', 'An asymptote needs the factor to stay in the denominator after canceling. $' + lin(h) + '$ cancels.'],
-       ['A zero of $r$.', 'A zero needs $r(' + n(h) + ') = 0$, but $r(' + n(h) + ')$ is undefined: the denominator is 0.']]), 'at', 'What does the graph of $r$ have at $x = ' + n(h) + '$?', '2.A'));
+    var iv = function(sg){ return '$(' + (isFinite(sg.a) ? n(sg.a) : '-\\infty') + ', ' + (isFinite(sg.b) ? n(sg.b) : '\\infty') + ')$'; };
+    var st = function(sg, s){ return '$r(x) ' + (s > 0 ? '>' : '<') + ' 0$ on ' + iv(sg); };
+    var ki = r.int(0, 2), K = R.signs[ki], val = function(sg){ return '$r(' + n(sg.at) + ') = ' + frac(simple(spec)(sg.at)) + '$'; };
+    var wrongs = [[st(K, -K.s), 'Test a value in it: ' + val(K) + ', so $r(x) ' + (K.s > 0 ? '> 0' : '< 0') + '$ there.']];
+    R.signs.forEach(function(sg, i){ if(i !== ki) wrongs.push([st(sg, -sg.s), 'Test a value in it: ' + val(sg) + '. The sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$; a hole does not change it.']); });
+    steps.push(step(choiceOf(r, [st(K, K.s), 'Right: test any $x$ in it, for example ' + val(K) + '; the sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$.'], wrongs), 'sign',
+      'Which statement about the sign of $r$ is true (apart from the hole)?', '2.A'));
+    steps.push(step(choiceOf(r, ['A hole (open circle)', 'Right: the factor $' + lin(h) + '$ cancels, so the graph has a hole at $x = ' + n(h) + '$: $r$ is undefined there but the graph has no asymptote.'],
+      [['A vertical asymptote', 'An asymptote needs the factor to stay in the denominator after canceling. $' + lin(h) + '$ cancels.'],
+       ['A zero (x-intercept)', 'A zero needs $r(' + n(h) + ') = 0$, but $r(' + n(h) + ')$ is undefined: the denominator is 0.']]), 'at', 'What does the graph of $r$ have at $x = ' + n(h) + '$?', '2.A'));
     var sol = ['Cancel $' + lin(h) + '$: $r(x) = ' + lead(a) + fracTex([lin(z)], [lin(p)]) + '$ for $x \\ne ' + n(h) + '$.', 'The only zero is $x = ' + n(z) + '$; $x = ' + n(h) + '$ is a hole and $x = ' + n(p) + '$ an asymptote.',
-      'Sign: $r(x) ' + (s > 0 ? '>' : '<') + ' 0$ on ' + iv(mid) + ', between the cut points.'];
-    return { text: text, steps: steps, solution: sol, fig: spec, values: { z: z, h: h, p: p, mid: s } };
+      'Sign: ' + R.signs.map(function(sg){ return st(sg, sg.s); }).join(', ') + ' (cut at the zero and the asymptote; a test value in each interval gives its sign).'];
+    return { text: text, steps: steps, solution: sol, fig: spec, values: { z: z, h: h, p: p, ki: ki, s: K.s } };
   };
   /* 1.9: where the asymptote is, then both one-sided limits */
   GEN.va = function(r){
-    var xs = picks(r, 2, -4, 4), z = xs[0], p = xs[1], k = r.pick([1, 1, 2]), a = r.pick([1, 2, 3, -1, -2]);
+    var xs = picks(r, 2, -5, 5), z = xs[0], p = xs[1], k = r.pick([1, 1, 2, 2, 3]), a = r.pick([1, 2, 3, 4, -1, -2, -3, -4]);
     var spec = specOf(a, [[z]], [[p, k]]), R = analyze(spec), v = R.vas[0];
     var text = 'Let $' + tex(spec, 'r') + '$.';
+    var top = a * (p - z);
     function side(key, sd, val){
-      var at = to(p, sd);
-      return step(choiceOf(r, ['$' + limTex(at, infTex(val), 'r') + '$', 'Right: for $x$ just ' + (sd === '-' ? 'left' : 'right') + ' of $' + n(p) + '$, the top is ' + (sgn(a * (p - z)) > 0 ? 'positive' : 'negative') + ' and $' + pw(lin(p), k) + '$ is ' + (k === 2 || sd === '+' ? 'positive' : 'negative') + ' and tiny.'],
-        [['$' + limTex(at, infTex(-val), 'r') + '$', 'The sign is flipped. For $x$ just ' + (sd === '-' ? 'left' : 'right') + ' of $' + n(p) + '$, find the sign of the top and of $' + pw(lin(p), k) + '$' + (k === 2 ? ' (a square is never negative)' : '') + '.'],
-         ['$' + limTex(at, '0', 'r') + '$', 'Near a vertical asymptote the outputs grow without bound: the limit is $\\infty$ or $-\\infty$, not 0.']]), key,
+      var at = to(p, sd), seen = {}, wr = [];
+      seen[infTex(val)] = 1;
+      var add = function(vv, why){ if(seen[vv]) return; seen[vv] = 1; wr.push(['$' + limTex(at, vv, 'r') + '$', why]); };
+      add(infTex(-val), 'The sign is flipped. For $x$ just ' + (sd === '-' ? 'left' : 'right') + ' of $' + n(p) + '$, find the sign of the top and of $' + pw(lin(p), k) + '$' + (k % 2 === 0 ? ' (an even power is never negative)' : '') + '.');
+      add('0', 'Near a vertical asymptote the outputs grow without bound: the limit is $\\infty$ or $-\\infty$, not 0.');
+      add(n(val * Math.abs(top)), 'A number would mean the outputs settle near it. Dividing by a denominator close to 0 makes them grow without bound: the limit is $\\infty$ or $-\\infty$.');
+      return step(choiceOf(r, ['$' + limTex(at, infTex(val), 'r') + '$', 'Right: for $x$ just ' + (sd === '-' ? 'left' : 'right') + ' of $' + n(p) + '$, the top is ' + (sgn(top) > 0 ? 'positive' : 'negative') + ' and $' + pw(lin(p), k) + '$ is ' + (k % 2 === 0 || sd === '+' ? 'positive' : 'negative') + ' and close to 0.'], wr.slice(0, 3)), key,
         'Which is true as $x \\to ' + at + '$?', '3.A');
     }
     var steps = [
       step(num(p, [{ value: z, why: '$x = ' + n(z) + '$ makes the numerator 0: that is a zero of $r$, not an asymptote.' }, { value: -p, why: 'The factor $' + lin(p) + '$ is zero at $x = ' + n(p) + '$.' }]), 'x',
         'Where is the vertical asymptote? Type its $x$-value.', '2.A'),
-      side('left', '-', v.left), side('right', '+', v.right)
+      side('left', '-', v.left), side('right', '+', v.right),
+      step(num(z, [{ value: p, why: '$x = ' + n(p) + '$ makes the denominator 0: that is the asymptote, where $r$ is undefined.' }, { value: -z, why: 'The factor $' + lin(z) + '$ is zero at $x = ' + n(z) + '$.' }]), 'zero', 'Where does the graph of $r$ cross the $x$-axis? Type the $x$-value.', '2.A')
     ];
     var sol = ['The denominator is 0 at $x = ' + n(p) + '$ and the numerator is not, so $x = ' + n(p) + '$ is a vertical asymptote.', vaText(v, 'r')];
     return { text: text, steps: steps, solution: sol, fig: spec, values: { p: p, left: v.left, right: v.right } };
@@ -419,6 +547,6 @@
   M.register('polyRational', {
     agg: agg, fn: fn, simple: simple, analyze: analyze, tex: tex, expanded: expanded, polyTex: polyTex, polyDiv: polyDiv, expand: expand,
     zeroText: zeroText, vaText: vaText, holeText: holeText, endText: endText, lin: lin, n: n, frac: frac, typed: typed, ratio: ratio, limTex: limTex, infTex: infTex,
-    clone: clone, PRESETS: PRESETS, PRESET_ORDER: PRESET_ORDER, KINDS: KINDS, TITLE: TITLE, GEN: GEN, generate: generate
+    clone: clone, PRESETS: PRESETS, PRESET_ORDER: PRESET_ORDER, TAB_OF: TAB_OF, turns: turns, incPieces: incPieces, KINDS: KINDS, TITLE: TITLE, GEN: GEN, generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);

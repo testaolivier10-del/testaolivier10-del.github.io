@@ -17,8 +17,10 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime, topicOk } from './_shared.mjs';
 
-const KINDS = ['param', 'prates', 'vectors', 'transform', 'inverse'];
+const KINDS = ['param', 'prates', 'line', 'vectors', 'direction', 'dotangle', 'transform', 'inverse', 'markov'];
 const strip = s => String(s).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/−/g, '-');
+// an option read through its TeX (each formula's annotation), its words kept: "\\det A = -9, so A has an inverse"
+const texOf = s => String(s).replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '').replace(/<math[\s\S]*?<annotation[^>]*>([\s\S]*?)<\/annotation>[\s\S]*?<\/math>/g, '$1').replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
 const CALC = [/\b(increasing|decreasing) at an? (increasing|decreasing) rate\b/i, /\bderivatives?\b/i, /\binstantaneous rate\b/i];
 const shoelace = pts => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 const times = (A, p) => [A[0][0] * p[0] + A[0][1] * p[1], A[1][0] * p[0] + A[1][1] * p[1]];
@@ -108,9 +110,46 @@ export function check(data, map) {
       const A = v.A, D = A[0][0] * A[1][1] - A[0][1] * A[1][0], area = shoelace([[0, 0], [1, 0], [1, 1], [0, 1]].map(pt => times(A, pt)));
       if (ans(p, 'det') !== D || !close(Math.abs(D), area, 1e-12, 1e-12)) errs.push(`${w}: det keyed ${ans(p, 'det')}, recomputed ${D}`);
       const x = solve(A, [1, 0]);
-      if (!x !== (opt0(p, 'inv').startsWith('No'))) errs.push(`${w}: invertible key "${opt0(p, 'inv')}", elimination ${x ? 'solves' : 'fails'}`);
+      // each option "det A = d, so A has (no) inverse" is true only with the true determinant and the verdict elimination gives
+      const tv = S(p, 'inv').options.map(o => { const m = /det A = (-?\d+)\$?, so \$?A\$? has (no inverse|an inverse)/.exec(texOf(o)); return m ? Number(m[1]) === D && (m[2] === 'an inverse') === !!x : null; });
+      if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[0]) errs.push(`${w}: invertible key "${opt0(p, 'inv')}" is not the only true option (elimination ${x ? 'solves' : 'fails'})`);
       if (x && !close(ans(p, 'i11'), x[0], 1e-12, 1e-12)) errs.push(`${w}: top-left of the inverse keyed ${ans(p, 'i11')}, elimination gives ${x[0]}`);
       if (!x && !/segment/.test(opt0(p, 'img'))) errs.push(`${w}: a singular matrix's image of the square is a segment`);
+    }
+    if (p.type === 'direction') {
+      if (v.variant === 'from') {
+        const [a, b] = v.v, m = Math.hypot(a, b);
+        let th = Math.atan2(b, a); if (th < 0) th += 2 * Math.PI;
+        if (!close(ans(p, 'mag'), m, 1e-12, 1e-12) || !close(ans(p, 'ang'), th, 1e-12, 1e-12)) errs.push(`${w}: magnitude or direction keyed ${ans(p, 'mag')}, ${ans(p, 'ang')}`);
+        if (!close(ans(p, 'same'), v.Mg * v.v[v.cy] / m, 1e-12, 1e-12)) errs.push(`${w}: the scaled component is wrong`);
+      } else {
+        const t = v.k * Math.PI / 12;
+        if (!close(ans(p, 'x'), v.mag * Math.cos(t), 1e-12, 1e-12) || !close(ans(p, 'y'), v.mag * Math.sin(t), 1e-12, 1e-12)) errs.push(`${w}: components keyed wrong`);
+        let tn = Math.atan2(-Math.sin(t), -Math.cos(t)); if (tn < 0) tn += 2 * Math.PI;
+        if (!close(ans(p, 'neg'), tn, 1e-9, 1e-9)) errs.push(`${w}: the direction of -v is wrong`);
+      }
+    }
+    if (p.type === 'dotangle') {
+      const [a, b] = v.u, [c, d] = v.v, dp = a * c + b * d, th = Math.acos(dp / (Math.hypot(a, b) * Math.hypot(c, d)));
+      if (ans(p, 'dot') !== dp || !close(ans(p, 'ang'), th, 1e-9, 1e-9) || !close(ans(p, 'proj'), dp / Math.hypot(c, d), 1e-12, 1e-12)) errs.push(`${w}: dot, angle or projection keyed wrong`);
+      // the sign statements judged from the angle itself: exactly one true, the key
+      const tv = S(p, 'sign').options.map(o => { const t = texOf(o); const sg = /> 0/.test(t) ? 1 : /= 0/.test(t) ? 0 : /< 0/.test(t) ? -1 : null; const less = /less than/.test(t), perp = /perpendicular/.test(t), more = /more than/.test(t);
+        if (sg === null) return null; return Math.sign(dp) === sg && (perp ? Math.abs(th - Math.PI / 2) < 1e-9 : less ? th < Math.PI / 2 - 1e-9 : more ? th > Math.PI / 2 + 1e-9 : false); });
+      if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[0]) errs.push(`${w}: the sign statement key is not the only true option`);
+    }
+    if (p.type === 'line') {
+      const [x1, y1] = v.A, [x2, y2] = v.B, a = x2 - x1, b = y2 - y1;
+      if (ans(p, 'a') !== a || ans(p, 'b') !== b) errs.push(`${w}: velocity keyed (${ans(p, 'a')}, ${ans(p, 'b')})`);
+      if (!close(ans(p, 'xt'), x1 + a * v.t0, 1e-12, 1e-12) || !close(ans(p, 'yt'), y1 + b * v.t0, 1e-12, 1e-12)) errs.push(`${w}: the point at t = ${v.t0} is wrong`);
+      if (!close(x1 + a * ans(p, 'ts'), v.X, 1e-12, 1e-12)) errs.push(`${w}: the time when x = ${v.X} is wrong`);
+    }
+    if (p.type === 'markov') {
+      // step the state forward by the matrix written in the text (columns are "from")
+      const T = p.fig.T, st = [v.A0, v.B0], one = times(T, st), two = times(T, one);
+      if (!close(ans(p, 'a1'), one[0], 1e-9, 1e-9) || !close(ans(p, 'b1'), one[1], 1e-9, 1e-9) || !close(ans(p, 'a2'), two[0], 1e-9, 1e-9)) errs.push(`${w}: the states after one and two steps are wrong`);
+      if (Math.abs(T[0][0] + T[1][0] - 1) > 1e-12 || Math.abs(T[0][1] + T[1][1] - 1) > 1e-12) errs.push(`${w}: a column of T does not add to 1`);
+      let x = st; for (let i = 0; i < 4000; i++) x = times(T, x);
+      if (!close(ans(p, 'ss'), x[0], 1e-6, 1e-6)) errs.push(`${w}: the steady state keyed ${ans(p, 'ss')}, stepping gives ${x[0]}`);
     }
   });
   return errs;

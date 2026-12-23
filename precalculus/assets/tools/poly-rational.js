@@ -1,26 +1,24 @@
 /* Polynomials and rationals (simulator, Unit 1, Premium; docs/apprecalc-spec.md section 6).
    OWNED BY THIS TOOL ONLY (builder T2, docs/apprecalc-briefs/t2.md). The model is
    ApPrecalcMath.polyRational (precalculus/assets/tools/math/poly-rational.js): every
-   number and sentence here comes from it; math text is ApPrecalcTex, curve
-   sampling ApPrecalcPlot.sample, the frame ApPrecalcTools.modes and drill on
-   the Tool Studio.
+   number and sentence here comes from it; math text is ApPrecalcTex.
 
-   Explore: the function is built from its factors. Each factor has a colour,
-   the same in the formula, on its pin on the x-axis, in the dock and in the
-   tables. Drag a pin (or use the arrow keys) to move the factor; tap a
-   factor in the dock to make it a zero, an asymptote or a hole and to set its
-   multiplicity. The stage shows the curve (broken at asymptotes), zeros that
-   cross or touch, vertical asymptotes with arrows for both one-sided limits,
-   holes as open circles, the horizontal or slant asymptote, and the sign
-   chart under the graph. The caption reads the chosen factor in words and
-   limit notation; Why lists every feature; Formulas & tables holds the
-   factored and expanded forms, the feature table and the sign chart.
+   EXPLORE (tools v2, docs/tools-v2-pcalc-poly-rational-brief.md), on the shared kit through ApPrecalcTools.studioKit2.
+   A sheet of graph paper with the formula card on it (each factor in its own color) and a wooden ruler under it on
+   which each factor is a pin. Three tabs:
+     1. Zeros and ends: drag a pin (its zero moves), tap it for multiplicity ×1, ×2 or ×3. The graph is blue where it
+        rises, orange where it falls, a ring at each turn; both ends in limit notation from the leading term ("Make a
+        negative" flips a).
+     2. Asymptotes and holes: tap a pin: Top (a zero), Bottom (a vertical asymptote with both one-sided limits) or Both
+        (a hole); the ruler is the sign strip.
+     3. Far ends: zoom the x-axis from ±6 to ±600 (knob or Zoom out): the horizontal or slant asymptote, or no line,
+        with both end limits.
+   "?" holds how the features are read from the factors and the keys.
 
-   Test yourself: ApPrecalcTools.drill over the model's six kinds (zeros and
-   multiplicity, polynomial end behavior, horizontal asymptotes, zeros of a
-   rational function, vertical asymptotes, holes). The figure builds as you
-   answer: each feature appears once its step is answered, the curve at the
-   end, and a wrong x-value is drawn dashed where you put it. */
+   TEST YOURSELF: ApPrecalcTools.drill over the model's kinds (zeros and multiplicity, rates between zeros, polynomial
+   end behavior, horizontal asymptotes, slant asymptotes, zeros of a rational function, vertical asymptotes, holes),
+   record ids poly-rational:<context>:<step>; ?seed= and #quiz. The figure builds as you answer: each feature appears
+   once its step is answered, and a wrong x-value is drawn where you put it. */
 (function(){
   'use strict';
   (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Formulas & tables'); })();
@@ -181,205 +179,574 @@
     return { now: function(){ last = ''; go(); } };
   }
 
-  T.mount('poly-rational', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'poly-rational',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } },
-      onShow: function(m){ if(m === 'explore' && ex) ex.redraw(); } });
-  });
+  /* ======================================================= EXPLORE (tools v2, docs/tools-v2-pcalc-poly-rational-brief.md) */
+  var uid2 = 0, PI = Math.PI;
+  function el(tag, c, h){ var e = document.createElement(tag); if(c) e.className = c; if(h != null) e.innerHTML = h; return e; }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function reducedNow(){ return !!(window.LevlKit2 && window.LevlKit2.reduced()); }
+  function n3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); return mn(s === '-0' ? '0' : s); }
+  // an exact value as text: an integer, a fraction (5/3) or, failing those, three decimals with ≈
+  function ex(v){ var r = PR.ratio(v); return r ? mn(r[1] === 1 ? String(r[0]) : r[0] + '/' + r[1]) : '≈ ' + n3(v); }
+  // a value printed the way the formula prints it: quarters as decimals (0.5), anything else exact (5/3)
+  function exs(v){ return Math.abs(v * 4 - Math.round(v * 4)) < 1e-9 ? mn(PR.n(v)) : ex(v).replace('≈ ', ''); }
+  function eqx(v){ var t = ex(v); return t.charAt(0) === '≈' ? t : '= ' + t; }
+  var SUP = { 1: '', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  function linT(r){ return mn(r === 0 ? 'x' : r > 0 ? '(x − ' + PR.n(r) + ')' : '(x + ' + PR.n(-r) + ')'); }
+  function facT(f, m){ var t = linT(f.r); return (m || f.m) > 1 ? t + SUP[m || f.m] : t; }
+  function leadT(a, d){ return (a === 1 ? '' : a === -1 ? '−' : mn(PR.n(a))) + (d === 0 ? (a === 1 || a === -1 ? mn(PR.n(a)) : '') : d === 1 ? 'x' : 'x' + SUP[d]); }
+  var TABS = { zeros: { label: 'Zeros and ends', short: 'Zeros' }, rational: { label: 'Asymptotes and holes', short: 'Holes' }, ends: { label: 'Far ends', short: 'Far ends' } };
+  var PURPOSE = { zeros: 'Multiplicity and the leading term shape the graph.', rational: 'On top, below or both: a zero, an asymptote, a hole.', ends: 'Far from 0, only the leading terms matter.' };
+  var TAKE = {
+    zeros: 'Odd multiplicity crosses, even touches and turns back; between two zeros the graph turns; the leading term sets both ends.',
+    rational: 'A factor on top makes a zero, one left below makes a vertical asymptote, and one on both lines cancels to a hole.',
+    ends: 'Far out only the leading terms count: bottom degree higher gives y = 0, equal degrees the ratio of the leading coefficients, one more on top a slant line.'
+  };
+  var CUE = { zeros: 'Drag a pin along the ruler', rational: 'Drag a pin along the ruler', ends: 'Drag the zoom knob' };
+  var COLORS = 5;
 
-  /* ============================================================ explore */
   function explore(host, data){
-    var presets = (data.presets || []).map(function(p){ return p.id; }).filter(function(id){ return PR.PRESETS[id]; });
-    if(!presets.length) presets = PR.PRESET_ORDER.slice();
-    var st = { spec: null, sel: 0, touched: false, next: 0 }, LS = null;
-    var cue = T.cue('Drag a colored pin along the x-axis, or tap a factor below to make it a zero, an asymptote or a hole.');
-    host.innerHTML =
-      '<section class="bt-problem pr-card" aria-label="Polynomial and rational function builder">' +
-        '<div class="pr-stage">' +
-          '<p class="pr-formula"></p>' +
-          '<div class="pr-plotwrap"><svg class="pr-svg" role="group" aria-roledescription="graph"><g class="pr-layer"></g></svg></div>' +
-          '<p class="pr-legend" aria-hidden="true"><span class="pr-lg pr-lg-z">zero pin</span><span class="pr-lg pr-lg-v">asymptote pin</span><span class="pr-lg pr-lg-h">hole pin</span><span class="pr-lg pr-lg-s">sign of f</span></p>' +
-        '</div>' +
-        '<div class="pr-ctl">' +
-          '<div class="pr-chips ls-scroll" role="group" aria-label="Factors"></div>' +
-          '<div class="pr-edit" role="group" aria-label="The chosen factor">' +
-            '<div class="pr-kind ls-seg" role="group" aria-label="Where the factor goes"><button type="button" class="bt-mode" data-k="num">Zero</button><button type="button" class="bt-mode" data-k="den">Asymptote</button><button type="button" class="bt-mode" data-k="hole">Hole</button></div>' +
-            '<div class="pr-mult" role="group" aria-label="Multiplicity"><button type="button" class="bt-step pr-m-" aria-label="Lower multiplicity">−</button><span class="pr-mv" aria-live="polite"></span><button type="button" class="bt-step pr-m+" aria-label="Raise multiplicity">+</button></div>' +
-            '<button type="button" class="bt-btn pr-del" aria-label="Remove this factor">Remove</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="pr-say"></div>' +
-        '<div class="pr-det"></div>' +
-        T.moreHtml('<div class="pr-presets" role="group" aria-label="Start from"></div><div class="pr-aslot"></div>') +
-        '<p class="sr-only pr-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.pr-card');
-    card.insertBefore(cue.el, card.querySelector('.pr-say'));
-    var svg = host.querySelector('.pr-svg'), layer = host.querySelector('.pr-layer'), wrap = host.querySelector('.pr-plotwrap'), chips = host.querySelector('.pr-chips');
-    var say = T.announcer(host.querySelector('.pr-live')), pins = [], G = null;
-    var aSl = T.slider({ label: 'Leading coefficient a', min: -3, max: 3, step: 0.25, value: 1, decimals: 2, onInput: function(v){ if(Math.abs(v) < 1e-9) v = v >= 0 ? 0.25 : -0.25; st.spec.a = v; touch(); draw(true); } });
-    host.querySelector('.pr-aslot').appendChild(aSl.el);
-    var presetsEl = host.querySelector('.pr-presets');
-    presetsEl.innerHTML = '<p class="bt-small">Start from</p>' + presets.map(function(id){ return '<button type="button" class="bt-btn pr-pre" data-id="' + id + '">' + esc(PR.PRESETS[id].name) + '</button>'; }).join('');
-    presetsEl.addEventListener('click', function(e){ var b = e.target.closest('.pr-pre'); if(b){ touch(); load(b.getAttribute('data-id')); say('Started from: ' + PR.PRESETS[b.getAttribute('data-id')].name + '.'); } });
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    function load(id){
-      st.spec = PR.clone(PR.PRESETS[id].spec); st.next = 0;
-      st.spec.factors.forEach(function(f){ f.c = st.next++; });
-      // pass 3: nothing chosen on open, so the Zero / Asymptote / Hole row appears only after a tap
-      st.sel = -1; aSl.set(st.spec.a);
-      presetsEl.querySelectorAll('.pr-pre').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === id)); });
-      buildPins(); draw(true);
+    var K = window.LevlKit2, id = 'pr' + (++uid2);
+    var pre = (data.presets || []).filter(function(p){ return PR.PRESETS[p.id] && TABS[p.tab]; });
+    var ids = { zeros: [], rational: [], ends: [] };
+    pre.forEach(function(p){ ids[p.tab].push(p.id); });
+    Object.keys(ids).forEach(function(t){ if(!ids[t].length) ids[t] = PR.PRESET_ORDER.filter(function(k){ return PR.TAB_OF[k] === t; }); });
+    var S = { tab: 'zeros', mode: 'explore', id: {}, spec: {}, cur: { zeros: 0, rational: 0 }, open: false, zoom: 0, drag: -1, seen: { zeros: {}, rational: {} }, took: false, next: {} };
+    var G = null, LS = null, BOX = [], Yfix = null, anim = null, Yanim = null;
+    function load(tab, pid){
+      S.id[tab] = pid; var sp = PR.clone(PR.PRESETS[pid].spec);
+      sp.factors.forEach(function(f, i){ f.c = i % COLORS; });
+      S.next[tab] = sp.factors.length; S.spec[tab] = sp; S.cur[tab] = 0;
     }
-    function sel(){ return st.spec.factors[st.sel]; }
-    function free(x, me){ return !st.spec.factors.some(function(f){ return f !== me && f.r === x; }); }
-    function snap(x){ return Math.max(-5.5, Math.min(5.5, Math.round(x * 2) / 2)); }
+    Object.keys(ids).forEach(function(t){ load(t, ids[t][0]); });
+    function spec(){ return S.spec[S.tab]; }
 
-    /* pins: one draggable handle per factor, on the x-axis */
-    var live = { x: XW, sx: function(v){ return G ? G.sx(v) : 0; }, sy: function(v){ return G ? G.sy(v) : 0; }, ix: function(p){ return G ? G.ix(p) : 0; }, iy: function(p){ return G ? G.iy(p) : 0; } };
-    function pinLabel(f){ return 'Factor ' + words(PR.lin(f.r)) + ', ' + KIND_WORD[f.where].toLowerCase() + (f.where !== 'hole' && f.m > 1 ? ' of multiplicity ' + f.m : '') + ': position on the x-axis'; }
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'pr2');
+    var tabs = K.tabs({ label: 'What the tool shows', items: ['zeros', 'rational', 'ends'].map(function(v){ return { value: v, label: TABS[v].label, short: TABS[v].short }; }), value: S.tab, onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var opt = el('div', 'pr2-opt'); head.el.insertBefore(opt, head.how);
+    stage.appendChild(head.el);
+    var sel = el('select', 'pr2-sel'); sel.setAttribute('aria-label', 'Start from');
+    var addB = el('button', 'pr2-add', 'Add a factor'); addB.type = 'button';
+    sel.addEventListener('change', function(){ hideCue(true); setPreset(sel.value); tourDid('opt'); });
+    addB.addEventListener('click', function(){ hideCue(true); addFactor(); });
+    function paintSel(){ sel.innerHTML = ids[S.tab].map(function(k){ return '<option value="' + k + '">' + esc(PR.PRESETS[k].name) + '</option>'; }).join(''); sel.value = S.id[S.tab]; }
+
+    var sceneEl = el('div', 'pr2-scene');
+    sceneEl.innerHTML = '<svg class="pr2-svg" role="img" aria-label="" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs><filter id="' + id + '-sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity=".16"/></filter><clipPath id="' + id + '-clip"><rect x="0" y="0" width="10" height="10"/></clipPath><linearGradient id="' + id + '-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pr2s-w0"/><stop offset="1" class="pr2s-w1"/></linearGradient></defs><g class="pr2-dyn"></g><g class="pr2-labs"></g></svg><div class="pr2-formula" aria-hidden="true"></div>';
+    stage.appendChild(sceneEl);
+    var svg = sceneEl.querySelector('svg'), gD = svg.querySelector('.pr2-dyn'), gL = svg.querySelector('.pr2-labs'), formEl = sceneEl.querySelector('.pr2-formula');
+    var layer = K.layer(sceneEl);
+    var lines = el('div', 'pr2-lines'), cause = K.cause({ label: 'What the change did' });
+    lines.appendChild(cause.el);
+    var acts = el('div', 'pr2-acts'); lines.appendChild(acts);
+    stage.appendChild(lines);
+    var live = el('p', 'sr-only'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
+    var leadB = el('button', 'pr2-lead'); leadB.type = 'button'; layer.el.appendChild(leadB);
+    leadB.addEventListener('click', function(){ hideCue(true); var sp = S.spec.zeros, old = PR.clone(sp); sp.a = -sp.a; S.cur.zeros = 'lead'; S.took = false; morph(old); tourDid('tap'); });
+
+    /* ---------------------------------------------------- Far ends: zoom */
+    function Wz(){ return 6 * Math.pow(10, S.zoom); }
+    var player = K.player({ min: 0, max: 2, speed: 0.55, hold: 0,
+      labels: { play: 'Zoom out', again: 'Zoom out again', pause: 'Pause', next: 'Zoom out', rest: 'Zoom out' },
+      get: function(){ return S.zoom; }, set: function(v){ S.zoom = v; S.took = false; zoomK.value(v); draw(); },
+      before: function(){ if(S.zoom >= 2 - 1e-9) S.zoom = 0; return true; },
+      onStart: function(){ hideCue(true); tourDid('knob'); },
+      onEnd: function(){ S.zoom = 2; zoomK.value(2); draw(); cause.take(TAKE.ends); say(TAKE.ends); } });
+    player.el.classList.add('is-sm', 'pr2-zoomplay'); layer.el.appendChild(player.el);
+    var zoomK = K.drag(layer, { key: 'apprecalc-poly-rational-zoom', label: 'Zoom out: how far the x-axis reaches, from 6 to 600 on each side', min: 0, max: 2, step: 0.05, value: 0, track: [0, 0, 10, 0],
+      valuetext: function(v){ return 'x from −' + Math.round(6 * Math.pow(10, v)) + ' to ' + Math.round(6 * Math.pow(10, v)); },
+      tag: function(v){ return 'x to ±' + Math.round(6 * Math.pow(10, v)); }, tagSide: 'up',
+      onInput: function(v){ if(player.playing()) player.stop(); S.zoom = v; S.took = false; hideCue(true); tourDid('knob'); draw(); if(v >= 2 - 1e-9){ cause.take(TAKE.ends); say(TAKE.ends); } } });
+
+    /* ---------------------------------------------------- geometry */
+    function geo(W, H){
+      var g = { W: W, H: H, phone: W < 560 };
+      g.paper = [8, 8, W - 8, H - 8];
+      var fh = formEl.offsetHeight || 44, fw = formEl.offsetWidth || 200;
+      g.fbox = [g.paper[0] + 10, g.paper[1] + 10, g.paper[0] + 10 + fw, g.paper[1] + 10 + fh];
+      g.railH = 46;
+      g.L = g.paper[0] + (g.phone ? 34 : 44); g.R = g.paper[2] - 14;
+      g.T = g.fbox[3] + (S.tab === 'zeros' ? 56 : 14); g.B = g.paper[3] - g.railH - 12;
+      g.railY = g.paper[3] - g.railH / 2 - 6;
+      g.X = S.tab === 'ends' ? [-Wz(), Wz()] : [-6, 6];
+      g.sx = function(x){ return g.L + (x - g.X[0]) / (g.X[1] - g.X[0]) * (g.R - g.L); };
+      g.ix = function(p){ return g.X[0] + (p - g.L) / (g.R - g.L) * (g.X[1] - g.X[0]); };
+      return g;
+    }
+    function yset(g, Y){ g.Y = Y; g.sy = function(y){ return g.T + (Y[1] - y) / (Y[1] - Y[0]) * (g.B - g.T); }; }
+    function niceTop(v){ var st = [3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400, 500, 800, 1000, 1500, 2000, 3000, 5000, 8000, 10000, 20000, 50000, 100000]; for(var i = 0; i < st.length; i++) if(v <= st[i]) return st[i]; return st[st.length - 1]; }
+    function yAuto(){
+      var sp = spec(), R = PR.analyze(sp), f = PR.simple(sp), X = G ? G.X : [-6, 6];
+      if(S.tab === 'ends' && R.end.kind === 'slant'){ var m = R.slant.m, b = R.slant.b, top = Math.max(Math.abs(m * X[1] + b), Math.abs(m * X[0] + b)) * 1.3; return [-niceTop(top), niceTop(top)]; }
+      var ys = [];
+      for(var i = 0; i <= 300; i++){
+        var x = X[0] + (X[1] - X[0]) * i / 300, near = R.vas.some(function(v){ return Math.abs(x - v.x) < (X[1] - X[0]) * 0.05; });
+        if(near) continue; var y = f(x); if(isFinite(y)) ys.push(Math.abs(y));
+      }
+      ys.sort(function(p, q){ return p - q; });
+      var top;
+      if(S.tab === 'zeros'){
+        var xs = sp.factors.map(function(q){ return q.r; }), a0 = Math.min.apply(null, xs) - 1.4, b0 = Math.max.apply(null, xs) + 1.4;
+        top = 0; for(var j = 0; j <= 200; j++){ var yy = Math.abs(f(a0 + (b0 - a0) * j / 200)); if(isFinite(yy)) top = Math.max(top, yy); }
+      } else top = ys.length ? ys[Math.floor(ys.length * (R.end.kind === 'grow' && S.tab === 'ends' ? 0.97 : 0.8))] : 3;
+      if(R.end.kind === 'ha' && R.rational) top = Math.max(top, Math.abs(R.end.ha) * 1.8);
+      R.holes.forEach(function(h){ top = Math.max(top, Math.abs(h.y) * 1.2); });
+      var T0 = niceTop(Math.max(top * 1.15, 3));
+      return [-T0, T0];
+    }
+
+    /* ---------------------------------------------------- the factor pins (one handle each, on the ruler under the paper) */
+    var pins = [];
+    function factorAt(i){ return spec().factors[i]; }
+    function kindWord(f){ return f.where === 'den' ? 'vertical asymptote' : f.where === 'hole' ? 'hole' : 'zero'; }
+    function pinLabel(f){ return 'Factor ' + facT(f, f.where === 'hole' ? 1 : f.m).replace(/[()]/g, '') + ': ' + kindWord(f) + (f.where !== 'hole' && f.m > 1 ? ' of multiplicity ' + f.m : '') + ' at x = ' + mn(PR.n(f.r)) + '. Drag along the x-axis; Enter opens its choices.'; }
+    function snap(x){ return clamp(Math.round(x * 2) / 2, -5.5, 5.5); }
+    function freeNear(x, me){
+      var fs = spec().factors, taken = function(v){ return fs.some(function(f){ return f !== me && f.r === v; }); };
+      if(!taken(x)) return x;
+      for(var d = 0.5; d <= 11; d += 0.5){ if(x + d <= 5.5 && !taken(x + d)) return x + d; if(x - d >= -5.5 && !taken(x - d)) return x - d; }
+      return me.r;
+    }
     function buildPins(){
-      pins.forEach(function(p){ if(p.h.el.parentNode) p.h.el.parentNode.removeChild(p.h.el); });
+      pins.forEach(function(p){ if(p.el.parentNode) p.el.parentNode.removeChild(p.el); });
       pins = [];
-      if(!G) return;
-      st.spec.factors.forEach(function(f, i){
-        var h = P.draggable(svg, live, { x: f.r, y: 0, axis: 'x', step: 0.5, label: pinLabel(f),
-          constrain: function(nx){ var v = snap(nx); return [free(v, f) ? v : f.r, 0]; },
-          onMove: function(nx){ if(nx !== f.r){ f.r = nx; touch(); st.sel = st.spec.factors.indexOf(f); draw(false); } },
-          onEnd: function(){ draw(true); } });
-        h.el.classList.add('pr-pin', cls(f), 'is-' + f.where);
-        h.el.addEventListener('focus', function(){ if(st.sel !== st.spec.factors.indexOf(f)){ st.sel = st.spec.factors.indexOf(f); draw(false); } });
-        pins.push({ f: f, h: h });
+      if(S.tab === 'ends') return;
+      spec().factors.forEach(function(f, i){
+        var t0 = 0, moved = false;
+        var h = K.handle(layer, { key: i === 0 ? 'apprecalc-poly-rational-pin' : null, chip: i === 0, label: pinLabel(f), value: f.r, min: -5.5, max: 5.5, step: 0.5,
+          at: function(){ return G ? [G.sx(f.r), G.railY] : null; }, dir: function(){ return 0; },
+          pick: function(x){ return G ? freeNear(snap(G.ix(x)), f) : null; },
+          keys: function(v, k, sh){ var s = sh ? 2 : 0.5; if(k === 'ArrowRight' || k === 'ArrowUp') return freeNear(clamp(f.r + s, -5.5, 5.5), f); if(k === 'ArrowLeft' || k === 'ArrowDown') return freeNear(clamp(f.r - s, -5.5, 5.5), f); if(k === 'Enter' || k === ' ') return null; return undefined; },
+          tag: function(){ return S.drag === spec().factors.indexOf(f) ? 'x = ' + mn(PR.n(f.r)) : ''; }, tagSide: function(){ return 'up'; }, bounds: function(){ return G ? [G.L - 20, 8, G.R + 20, G.H - 8] : null; },
+          valuetext: function(){ return pinLabel(f).replace(/\. Drag.*$/, '') + '. ' + cause.text(); },
+          onStart: function(){ t0 = now(); moved = false; hideCue(true); S.drag = spec().factors.indexOf(f); S.cur[S.tab] = S.drag; S.took = false; Yfix = G ? G.Y.slice() : null; },
+          onInput: function(v){ moved = true; f.r = v; S.cur[S.tab] = spec().factors.indexOf(f); tourDid('pin'); placeAll(); draw(); },
+          onEnd: function(){ var i0 = spec().factors.indexOf(f); S.drag = -1; var was = Yfix; Yfix = null; if(!moved && now() - t0 < 600){ openChooser(i0); } rescale(was); placeAll(); draw(); } });
+        h.el.style.setProperty('--cink', 'var(--pr2-c' + (f.c + 1) + ')');
+        h.el.classList.add('pr2-pin', 'is-' + f.where);
+        h.knob.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChooser(spec().factors.indexOf(f)); } if(e.key === 'Escape' && S.open){ e.preventDefault(); closeChooser(); } });
+        h.f = f; pins.push(h);
       });
     }
-    function placePins(){
-      pins.forEach(function(p){
-        p.h.set(p.f.r, 0, true);
-        p.h.el.setAttribute('aria-label', pinLabel(p.f));
-        p.h.el.setAttribute('aria-valuemin', '-5.5'); p.h.el.setAttribute('aria-valuemax', '5.5');
-        p.h.el.setAttribute('aria-valuetext', 'x = ' + p.f.r);
-        p.h.el.classList.toggle('is-sel', p.f === sel());
-        ['num', 'den', 'hole'].forEach(function(k){ p.h.el.classList.toggle('is-' + k, p.f.where === k); });
-      });
+    function placeAll(){
+      if(!G) return;
+      pins.forEach(function(h){ h.knob.setAttribute('aria-label', pinLabel(h.f)); h.value(h.f.r); h.place(); });
+      zoomK.el.hidden = S.tab !== 'ends';
+      if(S.tab === 'ends') zoomK.place([G.L + 24, G.railY, G.R - 24, G.railY]);
+      placeChooser();
+      // on the paper: "Flip the sign of a" under the formula card (Zeros and ends), Zoom out at the paper's top right (Far ends)
+      var k = layer.scale();
+      if(S.tab === 'zeros'){ leadB.style.left = (G.fbox[0] * k) + 'px'; leadB.style.top = ((G.fbox[1] + formEl.offsetHeight + 6) * k) + 'px'; }
+      if(S.tab === 'ends'){ player.el.style.left = ''; player.el.style.right = ((G.W - G.paper[2] + 10) * k) + 'px'; player.el.style.top = ((G.paper[1] + 10) * k) + 'px'; }
+    }
+    // after a drag the y scale settles to the new function (animated)
+    function rescale(was){
+      if(!G) return;
+      var to = yAuto();
+      if(!was || reducedNow() || (Math.abs(was[1] - to[1]) < 1e-9)) { G.Ylock = null; return; }
+      Yanim = { from: was, to: to, t0: now(), d: 260 }; tick();
     }
 
-    /* the dock */
-    function chipsHtml(){
-      return st.spec.factors.map(function(f, i){
-        var t = PR.lin(f.r); if(f.where !== 'hole' && f.m > 1) t = t + '^{' + f.m + '}';
-        var sub = f.where === 'hole' ? 'hole' : f.where === 'den' ? 'asymptote' : 'zero';
-        return '<button type="button" class="pr-chip ' + cls(f) + '" data-i="' + i + '" aria-pressed="' + (i === st.sel) + '" aria-label="' + esc(words(PR.lin(f.r)) + ', ' + sub + (f.where !== 'hole' && f.m > 1 ? ' of multiplicity ' + f.m : '')) + '">' +
-          '<span class="pr-chip-m" aria-hidden="true">' + tm(t) + '</span><span class="pr-chip-k" aria-hidden="true">' + sub + '</span></button>';
-      }).join('') + (st.spec.factors.length < MAXF ? '<button type="button" class="pr-chip pr-add" aria-label="Add a factor"><span class="pr-chip-m" aria-hidden="true">+</span><span class="pr-chip-k">factor</span></button>' : '');
+    /* ---------------------------------------------------- the chooser: tap a pin */
+    var ch = el('div', 'pr2-ch'); ch.setAttribute('role', 'group'); ch.hidden = true; layer.el.appendChild(ch);
+    function openChooser(i){ if(i < 0 || S.tab === 'ends') return; S.cur[S.tab] = i; S.open = true; S.took = false; tourDid('tap'); paintChooser(); placeChooser(); draw(); var b = ch.querySelector('button[aria-pressed="true"]') || ch.querySelector('button'); if(b) try{ b.focus({ preventScroll: true }); }catch(e){} }
+    function closeChooser(back){ if(!S.open) return; S.open = false; ch.hidden = true; draw(); if(back){ var h = pins[S.cur[S.tab]]; if(h) try{ h.knob.focus({ preventScroll: true }); }catch(e){} } }
+    function paintChooser(){
+      var f = factorAt(S.cur[S.tab]); if(!f){ ch.hidden = true; return; }
+      ch.setAttribute('aria-label', 'Choices for the factor ' + facT(f, 1));
+      var b = function(act, txt, on, dis, title){ return '<button type="button" data-act="' + act + '"' + (on != null ? ' aria-pressed="' + !!on + '"' : '') + (dis ? ' disabled' : '') + (title ? ' aria-label="' + esc(title) + '"' : '') + '>' + esc(txt) + '</button>'; };
+      var h = '';
+      if(S.tab === 'zeros') h = '<span class="pr2-ch-h">Multiplicity</span>' + [1, 2, 3].map(function(m){ return b('m' + m, '×' + m, f.m === m, false, 'Multiplicity ' + m); }).join('');
+      else {
+        h = '<span class="pr2-ch-h">Factor on</span>' + b('num', 'Top', f.where === 'num') + b('den', 'Bottom', f.where === 'den') + b('hole', 'Both', f.where === 'hole', false, 'Both: top and bottom');
+        if(f.where !== 'hole') h += '<span class="pr2-ch-gap"></span>' + [1, 2].map(function(m){ return b('m' + m, '×' + m, f.m === m, false, 'Power ' + m); }).join('');
+      }
+      h += '<span class="pr2-ch-gap"></span>' + b('del', 'Remove', null, spec().factors.length <= 1) + b('close', '✕', null, false, 'Close the choices');
+      ch.innerHTML = h; ch.hidden = false;
     }
-    chips.addEventListener('click', function(e){
-      var b = e.target.closest('.pr-chip'); if(!b) return; touch();
-      if(b.classList.contains('pr-add')){
-        var x = [0, 1, -1, 2, -2, 3, -3, 4, -4, 0.5, -0.5, 1.5, -1.5, 5, -5].filter(function(v){ return free(v); })[0];
-        if(x == null) return;
-        st.spec.factors.push({ r: x, m: 1, where: 'num', c: st.next++ }); st.sel = st.spec.factors.length - 1;
-        buildPins(); draw(true); say('Added the factor ' + words(PR.lin(x)) + ' as a zero.');
-        var nb = chips.querySelector('[data-i="' + st.sel + '"]'); if(nb) nb.focus();
+    function placeChooser(){
+      if(!S.open || !G || S.tab === 'ends'){ ch.hidden = true; return; }
+      var f = factorAt(S.cur[S.tab]); if(!f){ ch.hidden = true; return; }
+      ch.hidden = false;
+      var k = layer.scale(), w = ch.offsetWidth, hh = ch.offsetHeight, x = G.sx(f.r) * k - w / 2;
+      x = clamp(x, 8 * k, G.W * k - 8 * k - w);
+      ch.style.left = x + 'px'; ch.style.top = ((G.railY - 30) * k - hh) + 'px';
+    }
+    ch.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b || b.disabled) return;
+      var a = b.getAttribute('data-act'), i = S.cur[S.tab], f = factorAt(i), old = PR.clone(spec());
+      if(a === 'close'){ closeChooser(true); return; }
+      if(a === 'del'){ spec().factors.splice(i, 1); S.cur[S.tab] = 0; S.open = false; ch.hidden = true; buildPins(); morph(old); say('Factor removed. ' + cause.text()); return; }
+      if(/^m\d$/.test(a)){ f.m = +a.slice(1); if(S.tab === 'zeros') S.seen.zeros[f.m] = 1; }
+      else { f.where = a; if(a === 'hole') f.m = 1; S.seen.rational[a] = 1; }
+      S.took = false;
+      paintChooser(); placeChooser(); pins.forEach(function(h){ h.el.className = h.el.className.replace(/ is-(num|den|hole)/, ' is-' + h.f.where); });
+      morph(old); checkTake();
+      var fb = ch.querySelector('[data-act="' + a + '"]'); if(fb) try{ fb.focus({ preventScroll: true }); }catch(x){}
+      say(cause.text());
+    });
+    ch.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ e.preventDefault(); closeChooser(true); } });
+    sceneEl.addEventListener('pointerdown', function(e){ if(S.open && !e.target.closest('.pr2-ch') && !e.target.closest('.tk2-knob')) closeChooser(false); });
+    function addFactor(){
+      var sp = spec(); if(sp.factors.length >= 5) return;
+      var old = PR.clone(sp), x = freeNear(0, { r: NaN });
+      var f = { r: x, m: 1, where: S.tab === 'rational' ? (sp.factors.some(function(q){ return q.where === 'den'; }) ? 'num' : 'den') : 'num', c: (S.next[S.tab]++) % COLORS };
+      sp.factors.push(f); S.cur[S.tab] = sp.factors.length - 1; S.took = false;
+      buildPins(); placeAll(); morph(old); say('Added the factor ' + facT(f, 1) + '. ' + cause.text());
+    }
+    function setPreset(pid){
+      if(player.playing()) player.stop();
+      var old = PR.clone(spec()); load(S.tab, pid); S.open = false; S.took = false; ch.hidden = true;
+      buildPins(); paintSel(); layout(); morph(old);
+    }
+
+    /* ---------------------------------------------------- morph: the graph re-hangs when a factor changes */
+    function fBlend(){
+      var sp = spec(), f1 = PR.simple(sp);
+      if(!anim) return f1;
+      var s = clamp((now() - anim.t0) / anim.d, 0, 1), e = s < 0.5 ? 2 * s * s : 1 - Math.pow(-2 * s + 2, 2) / 2, f0 = anim.f0;
+      return function(x){ var a = f0(x), b = f1(x); if(!isFinite(a)) return b; if(!isFinite(b)) return b; return a + (b - a) * e; };
+    }
+    var raf = 0;
+    function tick(){
+      if(raf) return;
+      raf = requestAnimationFrame(function step(){
+        raf = 0; var t = now(), more = false;
+        if(anim && t - anim.t0 >= anim.d) anim = null; else if(anim) more = true;
+        if(Yanim && t - Yanim.t0 >= Yanim.d){ Yanim = null; } else if(Yanim) more = true;
+        draw();
+        if(more) raf = requestAnimationFrame(step);
+      });
+    }
+    function morph(old){
+      if(stage.hidden){ draw(); return; }
+      var was = G ? G.Y.slice() : null;
+      if(reducedNow() || !old){ anim = null; flash(); rescale(null); draw(); return; }
+      anim = { f0: PR.simple(old), vas0: PR.analyze(old).vas.map(function(v){ return v.x; }), t0: now(), d: 320 };
+      var to = yAuto(); if(was && Math.abs(was[1] - to[1]) > 1e-9) Yanim = { from: was, to: to, t0: now(), d: 320 };
+      tick();
+    }
+    function flash(){ svg.classList.remove('is-fade'); requestAnimationFrame(function(){ svg.classList.add('is-fade'); }); }
+
+    /* ---------------------------------------------------- labels (placed clear of each other, 4 px apart) */
+    var MC = null, MW = {};
+    function textW(s, fs, w){ fs = fs || 13; var key = fs + '|' + (w || 800) + '|' + s; if(MW[key]) return MW[key]; if(!MC){ try{ MC = document.createElement('canvas').getContext('2d'); }catch(e){} } var v = String(s).length * fs * 0.62;
+      if(MC){ MC.font = (w || 800) + ' ' + fs + 'px ' + (getComputedStyle(svg).fontFamily || 'sans-serif'); v = MC.measureText(String(s)).width; } return (MW[key] = v); }
+    function hits(b){ return BOX.some(function(c){ return !(b[2] + 5 <= c[0] || c[2] + 5 <= b[0] || b[3] + 5 <= c[1] || c[3] + 5 <= b[1]); }); }
+    function inside(b){ return b[0] >= G.paper[0] + 2 && b[1] >= G.paper[1] + 2 && b[2] <= G.paper[2] - 2 && b[3] <= G.paper[3] - 2; }
+    // s: a string, or { lim: 'x→2⁻', rest: ' f(x) = ∞' } for limit notation (lim with the approach written under it)
+    function lab(o, s, cls, cands, pill, fs){
+      fs = fs || 13;
+      var isLim = typeof s === 'object', sub = Math.max(11, Math.round(fs * 0.85));
+      var tw = isLim ? textW('lim', fs) + textW(s.lim, sub) + textW(s.rest, fs) + 2 : textW(s, fs);
+      var w = tw + (pill ? 18 : 6), h = pill ? (isLim ? 30 : 22) : (isLim ? 24 : 16);
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w : an === 'middle' ? c[0] - w / 2 : c[0], b = [x0, c[1] - h / 2, x0 + w, c[1] + h / 2];
+        if(!inside(b) || hits(b)) continue;
+        BOX.push(b);
+        var ty = c[1] + fs * 0.35 - (isLim ? 3 : 0), inner = isLim ? 'lim<tspan class="pr2-sub" dy="' + Math.round(sub * 0.55) + '" style="font-size:' + sub + 'px">' + esc(s.lim) + '</tspan><tspan dy="-' + Math.round(sub * 0.55) + '">' + esc(s.rest) + '</tspan>' : esc(s);
+        o.push('<g class="pr2-lab ' + cls + '">' + (pill ? '<rect x="' + r1(b[0]) + '" y="' + r1(b[1]) + '" width="' + r1(w) + '" height="' + h + '" rx="11"/>' : '') + '<text class="pr2-lt" x="' + r1(b[0] + (pill ? 9 : 3)) + '" y="' + r1(ty) + '" style="font-size:' + fs + 'px">' + inner + '</text></g>');
+        return b;
+      }
+      return null;
+    }
+    function limL(at, val, name){ return { lim: 'x→' + at, rest: ' ' + (name || 'f') + '(x) = ' + val }; }
+    function infT(s){ return s > 0 ? '∞' : '−∞'; }
+
+    /* ---------------------------------------------------- the formula card (HTML, factors in their colors) */
+    function piece(f, m){ var t = PR.lin(f.r); if(m > 1) t = (t === 'x' ? 'x' : t) + '^{' + m + '}'; return '<span class="pr2-fx pr2-c' + (f.c + 1) + (S.tab !== 'ends' && spec().factors.indexOf(f) === S.cur[S.tab] ? ' is-cur' : '') + '">' + tm(t) + '</span>'; }
+    function formulaHtml2(sp){
+      var top = [], bot = [], fs = (sp.factors || []).slice().sort(function(p, q){ return p.r - q.r; });
+      fs.forEach(function(f){ if(f.where === 'hole'){ top.push(piece(f, 1)); bot.push(piece(f, 1)); } else (f.where === 'den' ? bot : top).push(piece(f, f.m)); });
+      var a = sp.a, lead = a === 1 && (top.length || bot.length) ? '' : a === -1 && (top.length || bot.length) ? tm('-') : tm(PR.n(a));
+      var body = bot.length ? '<span class="pr2-frac"><span class="pr2-num">' + (top.join('') || tm('1')) + '</span><span class="pr2-den">' + bot.join('') + '</span></span>' : top.join('');
+      var R = PR.analyze(sp), note;
+      if(S.tab === 'zeros') note = 'leading term ' + leadT(R.numC[R.numC.length - 1], R.degN);
+      else note = 'top degree ' + R.degN + ', bottom degree ' + R.degD;
+      return '<span class="pr2-fl">' + tm('f(x) =') + ' ' + lead + body + '</span><span class="pr2-note">' + esc(note) + '</span>';
+    }
+
+    /* ---------------------------------------------------- draw */
+    function curvePath(f, a, b, n, g){
+      var pts = [], out = [], lo = g.Y[0] - (g.Y[1] - g.Y[0]) * 2, hi = g.Y[1] + (g.Y[1] - g.Y[0]) * 2;
+      for(var i = 0; i <= n; i++){
+        var x = a + (b - a) * i / n, y = f(x);
+        if(!isFinite(y)){ if(pts.length > 1) out.push('M' + pts.join('L')); pts = []; continue; }
+        pts.push(r1(g.sx(x)) + ' ' + r1(g.sy(clamp(y, lo, hi))));
+      }
+      if(pts.length > 1) out.push('M' + pts.join('L'));
+      return out.join('');
+    }
+    function segs(R, a, b){
+      var cut = R.vas.map(function(v){ return v.x; }).concat(anim ? anim.vas0 : []).filter(function(x){ return x > a && x < b; }).sort(function(p, q){ return p - q; });
+      var e = (b - a) * 1e-4, pts = [a].concat(cut, [b]), out = [];
+      for(var i = 0; i < pts.length - 1; i++) out.push([pts[i] + (i ? e : 0), pts[i + 1] - (i < pts.length - 2 ? e : 0)]);
+      return out;
+    }
+    function draw(){
+      if(!G) return;
+      var sp = spec(), R = PR.analyze(sp), f = fBlend(), o = [], L = [], lo = [];
+      var Y = Yanim ? (function(){ var s = clamp((now() - Yanim.t0) / Yanim.d, 0, 1); return [Yanim.from[0] + (Yanim.to[0] - Yanim.from[0]) * s, Yanim.from[1] + (Yanim.to[1] - Yanim.from[1]) * s]; })() : Yfix || yAuto();
+      yset(G, Y);
+      var fk = S.tab + '|' + PR.tex(sp) + '|' + S.cur[S.tab] + '|' + sp.a; if(formEl.getAttribute('data-k') !== fk){ formEl.innerHTML = formulaHtml2(sp); formEl.setAttribute('data-k', fk); }
+      var g = G, X0 = g.X[0], X1 = g.X[1], y0 = g.sy(0), axisIn = 0 >= Y[0] && 0 <= Y[1];
+      BOX = [[g.fbox[0] - 2, g.fbox[1] - 2, g.fbox[0] + formEl.offsetWidth + 2, g.fbox[1] + formEl.offsetHeight + 2]];
+      // the sheet of graph paper and its grid
+      o.push('<rect class="pr2-desk" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>');
+      o.push('<rect class="pr2-paper" x="' + r1(g.paper[0]) + '" y="' + r1(g.paper[1]) + '" width="' + r1(g.paper[2] - g.paper[0]) + '" height="' + r1(g.paper[3] - g.paper[1]) + '" rx="10" filter="url(#' + id + '-sh)"/>');
+      var xs = P.ticks(X0, X1, g.phone ? 6 : 12), yt = P.ticks(Y[0], Y[1], Math.max(4, Math.round((g.B - g.T) / 46)));
+      o.push('<g class="pr2-grid">' + xs.map(function(v){ return '<line x1="' + r1(g.sx(v)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.sx(v)) + '" y2="' + r1(g.B) + '"/>'; }).join('') + yt.map(function(v){ return '<line x1="' + r1(g.L) + '" y1="' + r1(g.sy(v)) + '" x2="' + r1(g.R) + '" y2="' + r1(g.sy(v)) + '"/>'; }).join('') + '</g>');
+      if(axisIn) o.push('<line class="pr2-axis" x1="' + r1(g.L) + '" y1="' + r1(y0) + '" x2="' + r1(g.R) + '" y2="' + r1(y0) + '"/>');
+      if(X0 <= 0 && X1 >= 0) o.push('<line class="pr2-axis" x1="' + r1(g.sx(0)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.sx(0)) + '" y2="' + r1(g.B) + '"/>');
+      var tkY = axisIn ? clamp(y0 + 15, g.T + 12, g.B - 3) : g.B - 4;
+      xs.forEach(function(v){ if(!v || Math.abs(v - X0) < 1e-9 || Math.abs(v - X1) < 1e-9) return; var s = mn(PR.n(v)), x = g.sx(v), bb = [x - textW(s, 11.5, 700) / 2 - 1, tkY - 11, x + textW(s, 11.5, 700) / 2 + 1, tkY + 2]; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(x) + '" y="' + r1(tkY) + '" text-anchor="middle">' + s + '</text>'); });
+      var tkX = X0 <= 0 && X1 >= 0 ? clamp(g.sx(0) - 5, g.L + 22, g.R) : g.L - 4;
+      yt.forEach(function(v){ if(!v) return; var s = mn(PR.n(v)), y = g.sy(v) + 4; if(y < g.T + 6 || y > g.B - 2) return; var bb = [tkX - textW(s, 11.5, 700) - 1, y - 11, tkX + 1, y + 2]; BOX.push(bb); o.push('<text class="pr2-tk" x="' + r1(tkX) + '" y="' + r1(y) + '" text-anchor="end">' + s + '</text>'); });
+      o.push('<g clip-path="url(#' + id + '-clip)">');
+      // asymptote lines: horizontal or slant (thin, solid), vertical poles in their factor's color
+      if(R.rational && S.tab !== 'zeros'){
+        if(R.end.kind === 'ha'){ var hy = g.sy(R.end.ha); o.push('<line class="pr2-ha" x1="' + r1(g.L) + '" y1="' + r1(hy) + '" x2="' + r1(g.R) + '" y2="' + r1(hy) + '"/>'); }
+        if(R.slant){ var sl = function(x){ return R.slant.m * x + R.slant.b; }; o.push('<line class="pr2-ha" x1="' + r1(g.sx(X0)) + '" y1="' + r1(g.sy(sl(X0))) + '" x2="' + r1(g.sx(X1)) + '" y2="' + r1(g.sy(sl(X1))) + '"/>'); }
+      }
+      var colorOf = function(x){ var hit = sp.factors.filter(function(q){ return q.r === x; })[0]; return hit ? 'pr2-c' + (hit.c + 1) : ''; };
+      R.vas.forEach(function(v){ if(v.x < X0 || v.x > X1) return; var px = g.sx(v.x); o.push('<line class="pr2-pole ' + colorOf(v.x) + '" x1="' + r1(px) + '" y1="' + r1(g.T) + '" x2="' + r1(px) + '" y2="' + r1(g.B) + '"/>'); });
+      // the curve: rising blue, falling orange (Zeros and ends); one ink elsewhere
+      var N = Math.max(240, Math.round((g.R - g.L) * 1.2));
+      if(S.tab === 'zeros' && !R.rational){
+        PR.incPieces(sp, X0, X1).forEach(function(pc){ o.push('<path class="pr2-curve ' + (pc.dir > 0 ? 'is-up' : pc.dir < 0 ? 'is-down' : '') + '" d="' + curvePath(f, pc.a, pc.b, Math.max(8, Math.round(N * (pc.b - pc.a) / (X1 - X0))), g) + '"/>'); });
+      } else segs(R, X0, X1).forEach(function(sg){ o.push('<path class="pr2-curve is-one" d="' + curvePath(f, sg[0], sg[1], Math.max(30, Math.round(N * (sg[1] - sg[0]) / (X1 - X0))), g) + '"/>'); });
+      o.push('</g>');
+      // zeros: a dot in the factor's color on the axis, holes: a ring
+      R.zeros.forEach(function(z){ if(z.x < X0 || z.x > X1 || !axisIn) return; var px = g.sx(z.x); o.push('<circle class="pr2-zero ' + colorOf(z.x) + '" cx="' + r1(px) + '" cy="' + r1(y0) + '" r="5.5"/>'); BOX.push([px - 7, y0 - 7, px + 7, y0 + 7]); });
+      R.holes.forEach(function(hl){ if(hl.x < X0 || hl.x > X1 || hl.y < Y[0] || hl.y > Y[1]) return; var hx = g.sx(hl.x), hy = g.sy(hl.y); o.push('<circle class="pr2-hole ' + colorOf(hl.x) + '" cx="' + r1(hx) + '" cy="' + r1(hy) + '" r="6"/>'); BOX.push([hx - 8, hy - 8, hx + 8, hy + 8]); });
+      // the ruler the pins ride on: plain wood, or the sign strip (Asymptotes and holes)
+      var rx0 = g.L, rx1 = g.R, ry0 = g.railY - 15, ry1 = g.railY + 15;
+      o.push('<rect class="pr2-rail" x="' + r1(rx0) + '" y="' + r1(ry0) + '" width="' + r1(rx1 - rx0) + '" height="' + r1(ry1 - ry0) + '" rx="8" fill="url(#' + id + '-wood)"/>');
+      if(S.tab === 'rational'){
+        R.signs.forEach(function(sg){ var a = Math.max(X0, sg.a), b = Math.min(X1, sg.b); if(b <= a) return; var x1 = g.sx(a), x2 = g.sx(b); o.push('<rect class="pr2-sg ' + (sg.s > 0 ? 'is-pos' : 'is-neg') + '" x="' + r1(x1 + 1) + '" y="' + r1(ry0 + 3) + '" width="' + r1(Math.max(1, x2 - x1 - 2)) + '" height="' + r1(ry1 - ry0 - 6) + '" rx="6"/>'); });
+      }
+      if(S.tab !== 'ends') for(var tx = -5; tx <= 5; tx++) o.push('<line class="pr2-rtk" x1="' + r1(g.sx(tx)) + '" y1="' + r1(ry1 - 6) + '" x2="' + r1(g.sx(tx)) + '" y2="' + r1(ry1 - 1) + '"/>');
+      // the current factor: a thin guide from its pin up to the axis while it is being dragged
+      if(S.drag > -1 && factorAt(S.drag)){ var gx = g.sx(factorAt(S.drag).r); o.push('<line class="pr2-guide ' + colorOf(factorAt(S.drag).r) + '" x1="' + r1(gx) + '" y1="' + r1(ry0) + '" x2="' + r1(gx) + '" y2="' + r1(axisIn ? y0 : g.B) + '"/>'); }
+      // keep labels off the knobs, the chooser and the cue
+      pins.forEach(function(h){ var x = g.sx(h.f.r); BOX.push([x - 20, g.railY - 20, x + 20, g.railY + 20]); });
+      [leadB, player.el].forEach(function(b){ if(b.hidden || !b.offsetWidth) return; var br = b.getBoundingClientRect(), SR3 = sceneEl.getBoundingClientRect(), k3 = (SR3.width / g.W) || 1; BOX.push([(br.left - SR3.left) / k3 - 3, (br.top - SR3.top) / k3 - 3, (br.right - SR3.left) / k3 + 3, (br.bottom - SR3.top) / k3 + 3]); });
+      if(S.tab === 'ends'){ var zx = G.L + 24 + (G.R - G.L - 48) * S.zoom / 2; BOX.push([zx - 22, g.railY - 50, zx + 60, g.railY + 22]); }
+      if(S.open && !ch.hidden){ var cr = ch.getBoundingClientRect(), SR = sceneEl.getBoundingClientRect(), kq = (SR.width / g.W) || 1; BOX.push([(cr.left - SR.left) / kq - 3, (cr.top - SR.top) / kq - 3, (cr.right - SR.left) / kq + 3, (cr.bottom - SR.top) / kq + 3]); }
+      if(cue.active()){ var cq = layer.el.querySelector('.tk2-cue'); if(cq){ var R0 = cq.getBoundingClientRect(), SR2 = sceneEl.getBoundingClientRect(), k2 = (SR2.width / g.W) || 1; BOX.push([(R0.left - SR2.left) / k2 - 3, (R0.top - SR2.top) / k2 - 3, (R0.right - SR2.left) / k2 + 3, (R0.bottom - SR2.top) / k2 + 3]); } }
+      if(S.tab === 'zeros') labelsZeros(o, L, sp, R, f);
+      else if(S.tab === 'rational') labelsRational(o, L, sp, R, f);
+      else labelsEnds(o, L, sp, R, f);
+      gD.innerHTML = o.join('');
+      L.sort(function(a, b){ return (b[4] || 0) - (a[4] || 0); }).forEach(function(l){ lab(lo, l[0], l[1], l[2], !!l[3], l[5]); });
+      gL.innerHTML = lo.join('');
+      causeNow(sp, R);
+      svg.setAttribute('aria-label', 'Graph of ' + words(PR.tex(sp)) + ' on graph paper. ' + cause.text());
+      var cp = svg.querySelector('#' + id + '-clip rect'); cp.setAttribute('x', r1(g.L)); cp.setAttribute('y', r1(g.T)); cp.setAttribute('width', r1(g.R - g.L)); cp.setAttribute('height', r1(g.B - g.T));
+    }
+    // where the curve leaves the paper at an end: [x, y] in pixels and whether it leaves at the top
+    function endExit(f, side){
+      var g = G, X0 = g.X[0], X1 = g.X[1], x = side > 0 ? X1 : X0, y = f(x);
+      if(isFinite(y) && y <= g.Y[1] && y >= g.Y[0]) return [g.sx(x), g.sy(y), null];
+      // walk inward to the edge
+      for(var i = 1; i <= 400; i++){ var xx = side > 0 ? X1 - (X1 - X0) * i / 400 : X0 + (X1 - X0) * i / 400, yy = f(xx); if(isFinite(yy) && yy <= g.Y[1] && yy >= g.Y[0]) return [g.sx(xx), yy > 0 ? g.T : g.B, yy > 0]; }
+      return [g.sx(x), g.T, true];
+    }
+    function labelsZeros(o, L, sp, R, f){
+      var g = G, cur = S.cur.zeros, y0 = g.sy(0);
+      R.zeros.forEach(function(z){
+        var fct = sp.factors.filter(function(q){ return q.r === z.x; })[0], isCur = fct && sp.factors.indexOf(fct) === cur, px = g.sx(z.x);
+        var t = '×' + z.m + (z.cross ? (z.m === 1 ? ' crosses' : ' crosses, flat') : ' touches');
+        var up = !(f(z.x - 0.3) > 0 && f(z.x + 0.3) > 0);   // a touch from above: the label goes under the axis
+        L.push([t, 'pr2-c' + (fct ? fct.c + 1 : 0) + (isCur ? ' is-cur' : ''), [[px, y0 + (up ? -27 : 30), 'middle'], [px, y0 + (up ? 30 : -27), 'middle'], [px + 12, y0 - 27, 'start'], [px - 12, y0 - 27, 'end'], [px + 12, y0 + 30, 'start'], [px - 12, y0 + 30, 'end'], [px, y0 + (up ? -52 : 54), 'middle']], isCur, isCur ? 6 : 3]);
+      });
+      PR.turns(sp, g.X[0], g.X[1]).forEach(function(t){
+        if(t.y < g.Y[0] || t.y > g.Y[1]) return; var px = g.sx(t.x), py = g.sy(t.y);
+        o.push('<circle class="pr2-turn" cx="' + r1(px) + '" cy="' + r1(py) + '" r="4.5"/>'); BOX.push([px - 6, py - 6, px + 6, py + 6]);
+        L.push(['turns', 'is-turn', [[px, py + (t.kind === 'max' ? -20 : 21), 'middle'], [px, py + (t.kind === 'max' ? 21 : -20), 'middle'], [px + 12, py + (t.kind === 'max' ? -16 : 16), 'start'], [px - 12, py + (t.kind === 'max' ? -16 : 16), 'end']], false, 1, 12]);
+      });
+      // both ends in limit notation, where the graph leaves the paper
+      [-1, 1].forEach(function(side){
+        var e = endExit(f, side), s = side > 0 ? R.end.right : R.end.left, at = side > 0 ? '∞' : '−∞', ex0 = e[0] + (side > 0 ? -12 : 12), an = side > 0 ? 'end' : 'start';
+        var yA = s > 0 ? g.T + 20 : g.B - 20, yB = s > 0 ? g.T + 52 : g.B - 52;
+        o.push(arrowHead(e[0], s > 0 ? g.T + 2 : g.B - 2, s > 0 ? -1 : 1, 'pr2-endar' + (cur === 'lead' ? ' is-cur' : '')));
+        L.push([limL(at, infT(s)), 'is-end' + (cur === 'lead' ? ' is-cur' : ''), [[ex0, yA, an], [ex0, yB, an], [side > 0 ? g.R - 8 : g.L + 8, yA, an], [side > 0 ? g.R - 8 : g.L + 8, yB, an], [(g.L + g.R) / 2 + side * (g.R - g.L) / 4, yA, 'middle']], cur === 'lead', cur === 'lead' ? 7 : 4]);
+      });
+    }
+    function arrowHead(x, y, dir, cls){ return '<path class="' + cls + '" d="M' + r1(x - 6) + ' ' + r1(y - dir * 9) + 'L' + r1(x) + ' ' + r1(y) + 'L' + r1(x + 6) + ' ' + r1(y - dir * 9) + '"/>'; }
+    function labelsRational(o, L, sp, R, f){
+      var g = G, cur = S.cur.rational, cf = factorAt(cur);
+      R.vas.forEach(function(v){
+        var fct = sp.factors.filter(function(q){ return q.r === v.x; })[0], isCur = fct === cf, px = g.sx(v.x), c = 'pr2-c' + (fct ? fct.c + 1 : 0);
+        [['l', v.left, -1], ['r', v.right, 1]].forEach(function(sd){ var x = px + sd[2] * 9; o.push(arrowHead(x, sd[1] > 0 ? g.T + 4 : g.B - 4, sd[1] > 0 ? -1 : 1, 'pr2-vaar ' + c)); });
+        L.push(['x = ' + mn(PR.n(v.x)), c + (isCur ? ' is-cur' : ''), [[px + 8, g.T + 14, 'start'], [px - 8, g.T + 14, 'end'], [px + 8, g.T + 34, 'start'], [px - 8, g.T + 34, 'end']], false, isCur ? 6 : 3]);
+        if(isCur){
+          var lt = v.left > 0 ? g.T + 58 : g.B - 30, rt = v.right > 0 ? g.T + 58 : g.B - 30;
+          L.push([limL(mn(PR.n(v.x)) + '⁻', infT(v.left)), c + ' is-cur', [[px - 14, lt, 'end'], [px - 14, lt + (v.left > 0 ? 32 : -32), 'end'], [px - 14, (g.T + g.B) / 2, 'end']], true, 7]);
+          L.push([limL(mn(PR.n(v.x)) + '⁺', infT(v.right)), c + ' is-cur', [[px + 14, rt, 'start'], [px + 14, rt + (v.right > 0 ? 32 : -32), 'start'], [px + 14, (g.T + g.B) / 2, 'start']], true, 7]);
+        }
+      });
+      R.holes.forEach(function(hl){
+        var fct = sp.factors.filter(function(q){ return q.r === hl.x; })[0], isCur = fct === cf, hx = g.sx(hl.x), hy = g.sy(hl.y);
+        L.push(['hole (' + mn(PR.n(hl.x)) + ', ' + ex(hl.y).replace('≈ ', '') + ')', 'pr2-c' + (fct ? fct.c + 1 : 0) + (isCur ? ' is-cur' : ''), [[hx + 12, hy - 22, 'start'], [hx - 12, hy - 22, 'end'], [hx + 12, hy + 24, 'start'], [hx - 12, hy + 24, 'end'], [hx, hy - 30, 'middle'], [hx, hy + 32, 'middle']], isCur, isCur ? 6 : 3]);
+      });
+      R.zeros.forEach(function(z){
+        var fct = sp.factors.filter(function(q){ return q.r === z.x; })[0], isCur = fct === cf, px = g.sx(z.x), y0 = g.sy(0);
+        L.push(['zero', 'pr2-c' + (fct ? fct.c + 1 : 0) + (isCur ? ' is-cur' : ''), [[px, y0 - 24, 'middle'], [px, y0 + 28, 'middle'], [px + 12, y0 - 22, 'start'], [px - 12, y0 - 22, 'end']], false, isCur ? 5 : 2]);
+      });
+      if(R.rational && R.end.kind === 'ha'){ var hy2 = g.sy(R.end.ha); L.push(['y = ' + exs(R.end.ha), 'is-ha', [[g.R - 8, hy2 - 13, 'end'], [g.R - 8, hy2 + 15, 'end'], [g.L + 30, hy2 - 13, 'start'], [g.L + 30, hy2 + 15, 'start']], false, 2]); }
+      if(R.slant){ L.push(['slant y = ' + slantT(R.slant), 'is-ha', [[g.R - 8, g.T + 14, 'end'], [g.L + 30, g.T + 14, 'start']], false, 2]); }
+      // the sign strip's own words
+      R.signs.forEach(function(sg){ var a = Math.max(g.X[0], sg.a), b = Math.min(g.X[1], sg.b); if(b - a < 0.6) return; var cx = g.sx((a + b) / 2); L.push([sg.s > 0 ? '+' : '−', 'is-sgn', [[cx, g.railY, 'middle']], false, 0, 14]); });
+    }
+    function slantT(sl){ var m = exs(sl.m), b = sl.b; return (m === '1' ? '' : m === '−1' ? '−' : (m.indexOf('/') > -1 ? '(' + m + ')' : m)) + 'x' + (Math.abs(b) < 1e-12 ? '' : b < 0 ? ' − ' + exs(-b) : ' + ' + exs(b)); }
+    function labelsEnds(o, L, sp, R, f){
+      var g = G, E = R.end;
+      [-1, 1].forEach(function(side){
+        var at = side > 0 ? '∞' : '−∞', v = E.kind === 'ha' ? exs(E.ha) : infT(side > 0 ? E.right : E.left), an = side > 0 ? 'end' : 'start', xx = side > 0 ? g.R - 10 : g.L + 10;
+        var yE = E.kind === 'ha' ? g.sy(E.ha) : endExit(f, side)[1];
+        var cands = E.kind === 'ha' ? [[xx, yE - 30, an], [xx, yE + 32, an], [xx, g.T + 18, an], [xx, g.B - 18, an]] : [[xx, (side > 0 ? E.right : E.left) > 0 ? g.T + 20 : g.B - 20, an], [xx, (side > 0 ? E.right : E.left) > 0 ? g.T + 54 : g.B - 54, an], [xx, (g.T + g.B) / 2, an]];
+        L.push([limL(at, v), 'is-end is-cur', cands, true, 7]);
+      });
+      if(E.kind === 'ha'){ var hy = g.sy(E.ha); L.push(['y = ' + exs(E.ha), 'is-ha', [[(g.L + g.R) / 2, hy - 13, 'middle'], [(g.L + g.R) / 2, hy + 15, 'middle'], [g.L + (g.R - g.L) * 0.3, hy - 13, 'middle']], false, 5]); }
+      if(R.slant){ var xm = g.X[1] * 0.35, ym = g.sy(R.slant.m * xm + R.slant.b); L.push(['slant y = ' + slantT(R.slant), 'is-ha', [[g.sx(xm) + 10, ym + (R.slant.m > 0 ? 18 : -16), 'start'], [g.sx(-xm) - 10, g.sy(-R.slant.m * xm + R.slant.b) + (R.slant.m > 0 ? -16 : 18), 'end'], [(g.L + g.R) / 2, g.T + 16, 'middle']], false, 5]); }
+      R.vas.forEach(function(v){ if(v.x < g.X[0] || v.x > g.X[1]) return; L.push(['x = ' + mn(PR.n(v.x)), 'pr2-c' + ((sp.factors.filter(function(q){ return q.r === v.x; })[0] || { c: -1 }).c + 1), [[g.sx(v.x) + 8, g.B - 14, 'start'], [g.sx(v.x) - 8, g.B - 14, 'end']], false, 1, 12]); });
+    }
+
+    /* ---------------------------------------------------- the cause line */
+    function role(f){ return 'f' + (f.c + 1); }
+    function causeNow(sp, R){
+      if(S.took) return;
+      if(S.tab === 'ends'){
+        var E = R.end, d = R.degN - R.degD, deg = { t: 'top degree ' + R.degN + ', bottom ' + R.degD, role: 'ink' };
+        if(E.kind === 'ha') cause.set([deg, { t: d === 0 ? 'equal degrees' : 'bottom higher', role: 'ink' }, { t: 'y = ' + exs(E.ha), role: 'ha', say: 'horizontal asymptote y = ' + ex(E.ha) }, { t: 'lim x→±∞ f(x) = ' + exs(E.ha), role: 'ha' }]);
+        else if(E.kind === 'slant') cause.set([deg, { t: 'one more on top', role: 'ink' }, { t: 'slant y = ' + slantT(R.slant), role: 'ha' }]);
+        else cause.set([deg, { t: d + ' more on top', role: 'ink' }, { t: 'no line fits', role: 'ha' }, { t: 'lim x→∞ f(x) = ' + infT(E.right), role: 'ha' }]);
         return;
       }
-      st.sel = +b.getAttribute('data-i'); draw(true);
-    });
-    var kindEl = host.querySelector('.pr-kind');
-    kindEl.addEventListener('click', function(e){
-      var b = e.target.closest('.bt-mode'); if(!b || !sel()) return; touch();
-      sel().where = b.getAttribute('data-k'); if(sel().where === 'hole') sel().m = 1;
-      draw(true);
-    });
-    host.querySelector('.pr-m-').addEventListener('click', function(){ var f = sel(); if(f && f.where !== 'hole' && f.m > 1){ f.m--; touch(); draw(true); } });
-    host.querySelector('.pr-m\\+').addEventListener('click', function(){ var f = sel(); if(f && f.where !== 'hole' && f.m < 3){ f.m++; touch(); draw(true); } });
-    host.querySelector('.pr-del').addEventListener('click', function(){
-      if(!sel()) return; touch(); var w = words(PR.lin(sel().r));
-      st.spec.factors.splice(st.sel, 1); st.sel = Math.max(0, Math.min(st.sel, st.spec.factors.length - 1));
-      buildPins(); draw(true); say('Removed the factor ' + w + '.');
-    });
-    function dock(){
-      var f = sel(), fc = chips.querySelector(':focus'), fi = fc ? fc.getAttribute('data-i') : null;
-      chips.innerHTML = chipsHtml();
-      if(fi != null){ var again = chips.querySelector('[data-i="' + fi + '"]'); if(again) again.focus(); }
-      var edit = $('.pr-edit');
-      edit.hidden = !f;
-      if(!f) return;
-      kindEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === f.where)); });
-      $('.pr-mv').innerHTML = f.where === 'hole' ? '<span class="bt-small">once each</span>' : '<b>×' + f.m + '</b><span class="sr-only"> multiplicity</span>';
-      $('.pr-m-').disabled = f.where === 'hole' || f.m <= 1; $('.pr-m\\+').disabled = f.where === 'hole' || f.m >= 3;
-      edit.className = 'pr-edit ' + cls(f);
+      var cur = S.cur[S.tab];
+      if(S.tab === 'zeros' && cur === 'lead'){
+        var lc = R.numC[R.numC.length - 1], n = R.degN;
+        cause.set([{ t: 'leading term ' + leadT(lc, n), role: 'ink' }, { t: 'degree ' + n + (n % 2 ? ' (odd)' : ' (even)') + ', a ' + (lc > 0 ? '> 0' : '< 0'), role: 'ink' }, { t: (R.end.left > 0 ? 'up' : 'down') + ' on the left, ' + (R.end.right > 0 ? 'up' : 'down') + ' on the right', role: 'end' }]);
+        return;
+      }
+      var f = factorAt(cur); if(!f){ cause.set([]); return; }
+      if(S.tab === 'zeros'){
+        cause.set([{ t: facT(f), role: role(f) }, { t: 'zero at x = ' + mn(PR.n(f.r)), role: role(f) }, { t: 'multiplicity ' + f.m + (f.m % 2 ? ': odd' : ': even'), role: f.m % 2 ? 'odd' : 'even' }, { t: f.m % 2 ? (f.m === 1 ? 'crosses' : 'crosses, flattening') : 'touches and turns back', role: f.m % 2 ? 'odd' : 'even' }]);
+        return;
+      }
+      var Rz = R, at = f.r;
+      if(f.where === 'hole'){ var hl = Rz.holes.filter(function(h){ return h.x === at; })[0]; cause.set([{ t: facT(f, 1) + ' on both lines', role: role(f) }, { t: 'cancels', role: 'hole' }, { t: hl ? 'hole at (' + mn(PR.n(at)) + ', ' + ex(hl.y).replace('≈ ', '') + ')' : 'hole at x = ' + mn(PR.n(at)), role: 'hole' }]); return; }
+      var va = Rz.vas.filter(function(v){ return v.x === at; })[0], z = Rz.zeros.filter(function(q){ return q.x === at; })[0], h2 = Rz.holes.filter(function(q){ return q.x === at; })[0];
+      var where = facT(f) + (f.where === 'den' ? ' below' : ' on top');
+      if(va) cause.set([{ t: where, role: role(f) }, { t: 'vertical asymptote x = ' + mn(PR.n(at)), role: 'va' }, { t: 'lim x→' + mn(PR.n(at)) + '⁻ f(x) = ' + infT(va.left), role: 'va' }, { t: 'lim x→' + mn(PR.n(at)) + '⁺ f(x) = ' + infT(va.right), role: 'va' }]);
+      else if(z) cause.set([{ t: where, role: role(f) }, { t: 'zero at x = ' + mn(PR.n(at)), role: 'zero' }, { t: z.cross ? 'crosses' : 'touches and turns back', role: 'zero' }]);
+      else if(h2) cause.set([{ t: where, role: role(f) }, { t: 'another factor cancels it', role: 'hole' }, { t: 'hole at (' + mn(PR.n(at)) + ', ' + ex(h2.y).replace('≈ ', '') + ')', role: 'hole' }]);
+      else cause.set([{ t: where, role: role(f) }]);
     }
-    function $(s){ return host.querySelector(s) || (LS ? LS.root.querySelector(s) : null); }
+    // the takeaway, once each multiplicity (or each place for a factor) has been chosen in the chooser
+    function checkTake(){
+      var seen = S.seen[S.tab]; if(!seen) return;
+      var all = S.tab === 'zeros' ? seen[1] && seen[2] && seen[3] : seen.num && seen.den && seen.hole;
+      if(all && !seen.done){ seen.done = 1; draw(); S.took = true; cause.take(TAKE[S.tab]); say(TAKE[S.tab]); }
+    }
 
-    /* words */
-    var lastCap = '';
-    function featureOf(f, R){
-      var z = R.zeros.filter(function(q){ return q.x === f.r; })[0], v = R.vas.filter(function(q){ return q.x === f.r; })[0], h = R.holes.filter(function(q){ return q.x === f.r; })[0];
-      return z ? PR.zeroText(z) : v ? PR.vaText(v) : h ? PR.holeText(h) : '';
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      if(v === S.tab) return;
+      if(player.playing()) player.stop();
+      hideCue(true); S.open = false; ch.hidden = true; anim = null; Yanim = null;
+      S.tab = v; S.took = false; chrome(); buildPins(); layout(); flash(); tourDid('tabs');
+      say(TABS[v].label + '. ' + cause.text());
     }
-    function words2(R){
-      var f = sel(), head = f ? featureOf(f, R) : st.sel < 0 ? '<b>Tap a factor</b> below, or drag its pin on the x-axis, to see what it does to the graph.' : PR.endText(R);
-      var items = [PR.endText(R)].concat(st.spec.factors.slice().sort(function(p, q){ return p.r - q.r; }).map(function(g){ return '<span class="pr-dot ' + cls(g) + '" aria-hidden="true"></span>' + featureOf(g, R); }));
-      if(R.slant) items.push('Slant asymptote $y = ' + PR.n(R.slant.m) + 'x ' + (R.slant.b < 0 ? '- ' + PR.n(-R.slant.b) : '+ ' + PR.n(R.slant.b)) + '$: the quotient when the numerator is divided by the denominator.');
-      var body = '<ol class="pr-feats">' + items.map(function(t){ return '<li>' + tx(t) + '</li>'; }).join('') + '</ol>' +
-        '<p class="pr-rule"><b>Asymptote or hole?</b> Cancel common factors first. A factor that cancels is a hole; a factor left in the denominator is a vertical asymptote, and each side needs its own one-sided limit.</p>' +
-        '<p class="pr-rule"><b>Cross or touch?</b> Odd multiplicity crosses the $x$-axis, even multiplicity touches it and turns back.</p>';
-      T.explain($('.pr-say'), tx(head), tx(body));
-      var pills = [{ k: 'degree', html: R.rational ? R.degN + ' over ' + R.degD : String(R.degN), tone: 'readout' }];
-      if(R.end.kind === 'ha') pills.push({ k: R.rational ? 'HA' : 'f', html: 'y = ' + mn(PR.typed(R.end.ha)), tone: 'readout' });
-      else pills.push({ k: 'ends', html: (R.end.left > 0 ? '↖' : '↙') + ' ' + (R.end.right > 0 ? '↗' : '↘'), tone: 'readout' });
-      // pass 2: two readouts on the picture; f(0) moved to Formulas & tables
-      if(LS){ if(head !== lastCap){ LS.caption(tx(head), 'explore'); lastCap = head; } LS.pills(pills, 'left', 'explore'); }
-      // Details
-      var A = PR.analyze(st.spec);
-      var rows = st.spec.factors.slice().sort(function(p, q){ return p.r - q.r; }).map(function(g){
-        var z = A.zeros.filter(function(q){ return q.x === g.r; })[0], v = A.vas.filter(function(q){ return q.x === g.r; })[0], h = A.holes.filter(function(q){ return q.x === g.r; })[0];
-        var what = z ? 'zero, ' + (z.cross ? 'crosses' : 'touches') : v ? 'vertical asymptote' : h ? 'hole at y = ' + mn(PR.typed(h.y)) : 'cancels';
-        var lims = v ? tm(PR.limTex(PR.n(v.x) + '^{-}', PR.infTex(v.left))) + '<br>' + tm(PR.limTex(PR.n(v.x) + '^{+}', PR.infTex(v.right))) : h ? tm(PR.limTex(PR.n(h.x), PR.frac(h.y))) : '';
-        return '<tr><td><span class="pr-dot ' + cls(g) + '" aria-hidden="true"></span>' + tm(PR.lin(g.r)) + '</td><td>' + (g.where === 'hole' ? 'top and bottom' : (g.where === 'den' ? 'bottom' : 'top') + (g.m > 1 ? ', ×' + g.m : '')) + '</td><td>' + esc(what) + '</td><td>' + lims + '</td></tr>';
-      }).join('');
-      var signRows = A.signs.map(function(sg){ return '<tr><td>' + tm('(' + (isFinite(sg.a) ? PR.n(sg.a) : '-\\infty') + ', ' + (isFinite(sg.b) ? PR.n(sg.b) : '\\infty') + ')') + '</td><td class="r">' + mn(PR.n(sg.at)) + '</td><td class="r">' + mn(M.fixed(PR.simple(st.spec)(sg.at), 3)) + '</td><td>' + (sg.s > 0 ? '+' : '−') + '</td></tr>'; }).join('');
-      $('.pr-det').innerHTML = '<h3 class="ls-title-l">The function</h3><p class="pr-dform">' + tm(PR.tex(st.spec), true) + '</p><p class="pr-dform">' + tm(PR.expanded(st.spec), true) + '</p>' +
-        (R.yint != null && isFinite(R.yint) ? '<p>y-intercept: ' + tm('f(0) = ' + PR.frac(R.yint)) + '</p>' : '') +
-        (rows ? '<h3 class="ls-title-l">Each factor</h3>' + T.wrapTables('<table class="ls-tbl pr-tbl"><caption class="sr-only">Each factor</caption><thead><tr><th scope="col">Factor</th><th scope="col">Where</th><th scope="col">Feature</th><th scope="col">Limits</th></tr></thead><tbody>' + rows + '</tbody></table>') : '') +
-        '<h3 class="ls-title-l">Sign chart</h3>' + T.wrapTables('<table class="ls-tbl"><caption class="sr-only">Sign chart</caption><thead><tr><th scope="col">Interval</th><th scope="col" class="r">Test x</th><th scope="col" class="r">f(test x)</th><th scope="col">Sign</th></tr></thead><tbody>' + signRows + '</tbody></table>') +
-        '<p class="bt-small">The sign can change only at a zero of odd multiplicity or an asymptote of odd power. A hole never changes it.</p>';
-      return head;
+    function chrome(){
+      head.purpose(PURPOSE[S.tab]); stage.setAttribute('data-tab', S.tab);
+      cueO.text = CUE[S.tab];
+      opt.innerHTML = ''; opt.appendChild(sel); paintSel();
+      if(S.tab !== 'ends'){ addB.textContent = S.tab === 'zeros' ? '+ Zero' : '+ Factor'; addB.setAttribute('aria-label', S.tab === 'zeros' ? 'Add a zero' : 'Add a factor'); opt.appendChild(addB); }
+      acts.innerHTML = '';
+      leadB.hidden = S.tab !== 'zeros'; player.el.hidden = S.tab !== 'ends';
+      paintLead();
     }
-    function draw(full){
-      var R = PR.analyze(st.spec);
-      var w = Math.max(260, Math.round(wrap.clientWidth || 600)), h = Math.max(220, Math.round(wrap.clientHeight || 380));
-      var first = !G;
-      G = layout(w, h, yRange(st.spec, R));
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      layer.innerHTML = scene(G, st.spec, R, { pins: true });
-      if(first || pins.length !== st.spec.factors.length) buildPins();
-      placePins();
-      svg.setAttribute('aria-label', 'Graph of ' + srText(st.spec, R));
-      $('.pr-formula').innerHTML = formulaHtml(st.spec);
-      dock();
-      var head = words2(R);
-      if(full){ var d = document.createElement('div'); d.innerHTML = tx(head); say(T.plainText(d)); }
+    function paintLead(){ var a = S.spec.zeros.a; leadB.textContent = a > 0 ? 'Make a negative' : 'Make a positive'; leadB.setAttribute('aria-label', 'The constant in front is ' + mn(PR.n(a)) + '. ' + leadB.textContent); }
+    var drawBase = draw;
+    draw = function(){ drawBase(); paintLead(); addB.disabled = spec().factors.length >= 5; };
+
+    /* ---------------------------------------------------- first visit: one cue; Show me how */
+    var cueO = { key: 'apprecalc-poly-rational', text: CUE[S.tab],
+      at: function(){ if(!G) return [0, 0]; if(S.tab === 'ends'){ return [Math.max(110, G.L + 24), G.railY - 22]; } var f = spec().factors[0]; return [clamp(G.sx(f.r), 110, G.W - 110), G.railY - 22]; },
+      side: 'above' }, cue = K.cue(layer, cueO);
+    function hideCue(u){ if(cue.active()){ cue.hide(u); if(G) draw(); } }
+    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
+    var tour = K.tour({ key: 'apprecalc-poly-rational', label: 'Show me how', steps: [
+      { id: 'pin', text: 'Drag a pin along the ruler: its factor\'s zero (or asymptote, or hole) moves with it, and the graph re-hangs.', target: function(){ return pins[0] ? pins[0].el.querySelector('.tk2-dot') : sceneEl; } },
+      { id: 'tap', text: 'Tap a pin for its choices: the multiplicity here; on the next tab, whether its factor is on top, below or both.', target: function(){ return pins[0] ? pins[0].el.querySelector('.tk2-dot') : sceneEl; } },
+      { id: 'tabs', text: 'The other tabs: asymptotes and holes, then zoom out to the far ends.', target: function(){ return tabs.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    /* ---------------------------------------------------- "?" */
+    var ref = el('div', 'pr2-ref');
+    function refHtml(){
+      ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
+        '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? tx(data.howItWorks) : '') +
+        '<h3>What you see</h3><ul><li><b>Zeros and ends.</b> Each pin on the ruler is a factor, in its own color in the formula. Its zero is the dot of the same color on the axis. Tap a pin for ×1, ×2 or ×3. The graph is blue where it rises and orange where it falls; a small ring marks each turn. The arrows and limits at the two ends follow the leading term in the formula card.</li>' +
+        '<li><b>Asymptotes and holes.</b> Tap a pin and choose Top (a zero), Bottom (a vertical asymptote, a colored line with an arrow on each side and both one-sided limits) or Both (it cancels: a ring, the hole). The ruler under the paper is the sign strip: blue where f(x) &gt; 0, orange where f(x) &lt; 0.</li>' +
+        '<li><b>Far ends.</b> Drag the zoom knob (or press Zoom out): the x-axis reaches from ±6 to ±600. Near-zero detail shrinks away and the graph lies along its horizontal or slant asymptote, or grows past every line.</li></ul>' +
+        '<h3>Keys</h3><ul><li>A pin: arrow keys move it by 0.5 (Shift: 2); Enter opens its choices, Escape closes them.</li><li>The zoom knob: arrow keys.</li></ul>';
     }
-    var fit = fitSvg(wrap, svg, function(){ G = null; draw(false); });
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'pcalc-ls-stage pr-ls-stage'; stage.appendChild(host.querySelector('.pr-stage')); s.add('stage', stage, o);
-      var dk = document.createElement('div'); dk.className = 'pcalc-ls-dock pr-ls-dock'; dk.appendChild(host.querySelector('.pr-ctl')); s.add('dock', dk, o);
-      var why = document.createElement('div'); why.className = 'ls-sec pcalc-ls-why pr-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.pr-say')); s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec pcalc-ls-det pr-ls-det'; det.appendChild(host.querySelector('.pr-det'));
-      var more = host.querySelector('details.bt-more'); if(more){ more.open = true; more.classList.add('pcalc-ls-more'); det.appendChild(more); }
-      s.add('details', det, o);
-      lastCap = ''; G = null; draw(false);
-      if(s.mode() === 'explore' && pins[0]) s.hint({ target: pins[0].h.el, text: 'Drag a pin along the x-axis', key: 'apprecalc-poly-rational-pin' });
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(LS) LS.close(); setTimeout(startTour, 60); });
+
+    /* ---------------------------------------------------- layout and boot */
+    var lastWH = '';
+    function layout(){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = sceneEl.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+      if(W < 40 || H < 40) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      formEl.innerHTML = formulaHtml2(spec()); formEl.removeAttribute('data-k');
+      G = geo(W, H); lastWH = W + 'x' + H;
+      yset(G, yAuto());
+      placeAll(); draw(); placeAll(); refHtml(); if(cue.active()) cue.place();
     }
-    load(presets[0]);
-    return { studio: studio, redraw: function(){ G = null; fit.now(); } };
+    if(window.ResizeObserver){ new ResizeObserver(function(){ var r = sceneEl.getBoundingClientRect(); if(Math.round(r.width) + 'x' + Math.round(r.height) === lastWH) return; layout(); }).observe(sceneEl); }
+    else window.addEventListener('resize', layout);
+    function boot(){
+      chrome(); buildPins(); layout();
+      setTimeout(function(){ layout(); if(S.mode === 'explore' && !tour.active()) cueShow(); }, 60);
+      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastWH = ''; MW = {}; layout(); }); }catch(e){}
+    }
+    function shown(m){
+      S.mode = m;
+      if(m !== 'explore'){ if(player.playing()) player.stop(); tour.stop(); hideCue(false); anim = null; Yanim = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } closeChooser(false); return; }
+      setTimeout(function(){ layout(); if(!tour.active()) cueShow(); }, 40);
+    }
+    return {
+      kit2: function(pane, s){ LS = s; boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, redraw: function(){ layout(); }, pause: function(){ if(player.playing()) player.stop(); },
+      // for the sweep only: window.ApPrecalcPolyRational is set only when a test sets window.LevlToolTest before load
+      _t: { S: S, G: function(){ return G; }, PR: PR, cause: cause, spec: spec,
+        set: function(o){
+          if(player.playing()) player.stop();
+          anim = null; Yanim = null;
+          if(o.tab && o.tab !== S.tab){ tabs.value(o.tab); setTab(o.tab); }
+          if(o.id){ load(S.tab, o.id); paintSel(); }
+          if(o.spec){ S.spec[S.tab] = o.spec; o.spec.factors.forEach(function(f, i){ if(f.c == null) f.c = i % COLORS; }); }
+          if(o.cur != null) S.cur[S.tab] = o.cur;
+          if(o.zoom != null){ S.zoom = o.zoom; zoomK.value(o.zoom); }
+          S.open = !!o.open; S.took = false; S.drag = -1;
+          buildPins(); layout();
+          if(S.open){ paintChooser(); placeChooser(); draw(); }
+          if(S.tab === 'ends' && S.zoom >= 2 - 1e-9){ S.took = true; cause.take(TAKE.ends); }
+        } }
+    };
   }
 
   /* ============================================================ test yourself */
@@ -396,13 +763,21 @@
   // Which features each kind's steps reveal on the figure, and which steps are x-values.
   var REVEAL = {
     zeros: { touch: ['zeros'], pass: ['curve', 'end', 'signs'] },
+    rates: { avg: ['zeros'], between: ['curve', 'end', 'signs'] },
+    slant: { line: ['end'], va: ['vas'], right: ['curve', 'zeros'], left: ['signs'] },
     end: { right: ['curve'], left: ['end', 'zeros', 'signs'] },
     ha: { ha: ['end'], lim: ['curve', 'vas', 'zeros', 'holes', 'signs'] },
     rzeros: { zero: ['zeros'], sign: ['signs', 'vas'], at: ['holes', 'curve', 'end'] },
-    va: { x: ['vas'], right: ['curve', 'zeros', 'end', 'signs'] },
+    va: { x: ['vas'], right: ['curve', 'end', 'signs'], zero: ['zeros'] },
     hole: { hx: [], hy: ['holes'], va: ['vas', 'curve', 'zeros', 'end', 'signs'] }
   };
   var XSTEP = { touch: 1, zero: 1, x: 1, hx: 1, va: 1 };
+  var METHOD2 = {
+    yint: 'Put x = 0 into every factor, keep each sign, and multiply by the constant in front.',
+    avg: 'Average rate of change on [p, q] = (f(q) − f(p)) / (q − p), the slope of the secant line.',
+    between: 'Test one x between the two zeros for the sign; a graph that leaves the axis and comes back must turn once in between.',
+    line: 'Divide the numerator by x − p (long or synthetic division). The quotient, without the remainder, is the slant line.'
+  };
   var METHOD = {
     deg: 'Add the exponents of every factor; a factor without an exponent counts 1.',
     touch: 'Find the factor with an even exponent. Its zero is where the graph touches and turns back.',
@@ -429,8 +804,8 @@
       title: function(p){ return p.title; },
       extra: function(el, p){ cur = figure(el, p); },
       onStep: function(s){ if(cur) cur.reveal(s.key); },
-      onTry: function(s, t){ if(!cur) return false; if(t.shown || t.ok) return false; if(XSTEP[s.key] && isFinite(t.value)){ cur.mark({ x: t.value }); return true; } if(s.key === 'hy' && isFinite(t.value)){ cur.mark({ y: t.value, at: cur.p.values.h }); return true; } return false; },
-      method: function(s){ return METHOD[s.key] || ''; }
+      onTry: function(s, t){ if(!cur) return false; if(t.shown || t.ok) return false; if((XSTEP[s.key] || (cur.p.type === 'slant' && s.key === 'va')) && isFinite(t.value)){ cur.mark({ x: t.value }); return true; } if(s.key === 'hy' && isFinite(t.value)){ cur.mark({ y: t.value, at: cur.p.values.h }); return true; } return false; },
+      method: function(s, p){ return (p && p.type === 'slant' && s.key === 'va') ? METHOD.x : (p && p.type === 'va' && s.key === 'zero') ? 'A zero makes the numerator 0 and the denominator not 0.' : METHOD2[s.key] || METHOD[s.key] || ''; }
     });
   }
   function figure(el, p){
@@ -468,13 +843,32 @@
     var nd = poly.num.length - 1, k = poly.den.length - 1, lead = poly.num[nd] / poly.den[k];
     var zs = M.roots(function(x){ return ev(poly.num, x); }, -6, 6, 600), ps = M.roots(function(x){ return ev(poly.den, x); }, -6, 6, 600);
     var vas = ps.map(function(x){ var l = f(x - 1e-6), r = f(x + 1e-6); return { x: x, left: l > 0 ? 1 : -1, right: r > 0 ? 1 : -1, k: 1 }; });
-    var end = nd < k ? { kind: 'ha', d: nd - k, ha: 0, left: 0, right: 0 } : nd === k ? { kind: 'ha', d: 0, ha: lead, left: lead, right: lead } : { kind: 'grow', left: (nd - k) % 2 ? -Math.sign(lead) : Math.sign(lead), right: Math.sign(lead) };
+    var end = nd < k ? { kind: 'ha', d: nd - k, ha: 0, left: 0, right: 0 } : nd === k ? { kind: 'ha', d: 0, ha: lead, left: lead, right: lead } : { kind: nd === k + 1 ? 'slant' : 'grow', left: (nd - k) % 2 ? -Math.sign(lead) : Math.sign(lead), right: Math.sign(lead) };
+    var slant = null; if(nd === k + 1){ var qd = PR.polyDiv(poly.num.slice(), poly.den.slice()); slant = { m: qd.q[1], b: qd.q[0] }; }
     var cuts = zs.concat(ps).sort(function(a, b){ return a - b; }), edges = [-Infinity].concat(cuts, [Infinity]), signs = [];
     for(var i = 0; i < edges.length - 1; i++){ var a = edges[i], b = edges[i + 1], at = !isFinite(a) && !isFinite(b) ? 0 : !isFinite(a) ? b - 1 : !isFinite(b) ? a + 1 : (a + b) / 2; signs.push({ a: a, b: b, s: f(at) > 0 ? 1 : -1, at: at }); }
-    var R = { zeros: zs.map(function(x){ return { x: x, m: 1, cross: true }; }), vas: vas, holes: [], end: end, slant: null, signs: signs, rational: true,
+    var R = { zeros: zs.map(function(x){ return { x: x, m: 1, cross: true }; }), vas: vas, holes: [], end: end, slant: slant, signs: signs, rational: true,
       // what PR.endText reads for the figure's spoken description: without these, a numerator of higher degree threw and the problem could not be finished
       degN: nd, degD: k, d: nd - k, numC: poly.num, denC: poly.den };
     // a stand-in spec that carries its own evaluation (fOf, sOf)
     return { analyze: true, R: R, spec: { a: 1, factors: [], _f: f } };
+  }
+  function boot(){
+    T.mount('poly-rational', function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      var md = T.modes(app, { slug: 'poly-rational',
+        explore: function(host){ ex = explore(host, data); if(window.LevlToolTest) window.ApPrecalcPolyRational = ex._t; },
+        quiz: function(host){ quiz(host, data); },
+        onShow: function(m){ if(ex) ex.shown(m); setTimeout(function(){ if(m === 'explore' && ex) ex.redraw(); }, 30); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      if(!kit || !T.studioOf(app)) ex.plain();
+      return md;
+    });
+  }
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApPrecalcBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
   }
 })();
