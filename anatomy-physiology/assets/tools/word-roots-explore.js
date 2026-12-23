@@ -41,6 +41,8 @@
     B.term = {}; DATA.terms.forEach(function(t){ B.term[t.id] = t; });
     B.body.forEach(function(pl){ pl.terms.forEach(function(id){ if(!B.placeOfTerm[id]) B.placeOfTerm[id] = pl; }); });
     B.type = function(id){ return B.parts[id] ? B.parts[id].type : 'root'; };
+    // the part as it is written (the first of its forms: de- for "de-down-", a- for "a-, an-")
+    B.form = function(id){ var p = B.parts[id]; return p ? String(p.form || p.id).split(',')[0].trim() : id; };
     return B;
   }
   // the multiset of a term's parts as a sorted key
@@ -109,8 +111,8 @@
   function Builder(B, host, o){
     var fam = [], placed = [], el = document.createElement('div'), lastDone = null;
     el.className = 'wr2-rack';
-    el.innerHTML = '<div class="wr2-word" aria-live="polite"><div class="wr2-strip" role="group" aria-label="The word you are building"></div><p class="wr2-spell"></p><p class="wr2-mean"></p></div>' +
-      '<div class="wr2-tray" role="group" aria-label="Word parts to add"></div>';
+    el.innerHTML = '<div class="wr2-word" aria-live="polite"><div class="wr2-strip" role="group" aria-label="The word you are building" data-ls-allchips></div><p class="wr2-spell"></p><p class="wr2-mean"></p></div>' +
+      '<div class="wr2-tray" role="group" aria-label="Word parts to add" data-ls-allchips></div>';
     host.appendChild(el);
     var strip = el.querySelector('.wr2-strip'), spell = el.querySelector('.wr2-spell'), mean = el.querySelector('.wr2-mean'), tray = el.querySelector('.wr2-tray');
     function partsOfFamily(){
@@ -126,14 +128,15 @@
       var p = placed.slice();
       return p.sort(function(a, b){ return TYPE_ORDER[B.type(a)] - TYPE_ORDER[B.type(b)]; });
     }
-    function tile(id, cls){ var p = B.parts[id]; return '<span class="wr2-tile is-' + p.type + (cls ? ' ' + cls : '') + '">' + esc(p.id) + '</span>'; }
+    // a part's label; two parts written alike in one family get a word of meaning to tell them apart
+    function label(id){ var f = B.form(id), twin = partsOfFamily().some(function(x){ return x !== id && B.form(x) === f; }); return twin ? f + ' (' + words(B.parts[id].meaning)[0] + ')' : f; }
     function paint(fly){
       var t = done(), ord = ordered();
       strip.innerHTML = (ord.length ? ord.map(function(id, i){
         var p = B.parts[id];
-        return (i ? '<span class="wr2-join" aria-hidden="true">+</span>' : '') + '<button type="button" class="wr2-placed is-' + p.type + '" data-id="' + esc(id) + '" aria-label="' + esc(p.id + ', ' + p.meaning + '. Tap to take it off.') + '">' +
-          '<span class="wr2-tile is-' + p.type + '">' + esc(p.id) + '</span><span class="wr2-pm">' + esc(p.meaning) + '</span></button>';
-      }).join('') : '<span class="wr2-empty">' + esc(o.emptyText || 'Tap a part to start a word') + '</span>');
+        return (i ? '<span class="wr2-join" aria-hidden="true">+</span>' : '') + '<button type="button" class="wr2-placed is-' + p.type + '" data-id="' + esc(id) + '" aria-label="' + esc(label(id) + ', ' + p.meaning + '. Tap to take it off.') + '">' +
+          '<span class="wr2-tile is-' + p.type + '">' + esc(label(id)) + '</span><span class="wr2-pm">' + esc(p.meaning) + '</span></button>';
+      }).join('') : '<span class="wr2-empty">' + esc(typeof o.emptyText === 'function' ? o.emptyText() : (o.emptyText || 'Tap a part to start a word')) + '</span>');
       if(t){
         // the word as the bank spells it, each part in its colour, linking vowels plain
         spell.innerHTML = '<b class="wr2-term">' + t.segs.map(function(s){ var ty = s[1] ? B.type(s[1]) : ''; return ty ? '<span class="is-' + ty + '">' + esc(s[0]) + '</span>' : '<span class="wr2-link">' + esc(s[0]) + '</span>'; }).join('') + '</b>';
@@ -149,7 +152,7 @@
         return '<div class="wr2-row"><span class="wr2-rowh">' + LBL[k] + '</span><div class="wr2-tiles">' + rows[k].map(function(id){
           var on = placed.indexOf(id) > -1, ok = !on && canAdd(id), p = B.parts[id];
           return '<button type="button" class="wr2-tb is-' + p.type + (on ? ' is-used' : '') + '" data-id="' + esc(id) + '"' + (ok ? '' : ' aria-disabled="true"') +
-            ' aria-label="' + esc(p.id + ', ' + p.meaning + (on ? ', on the word' : ok ? '' : ', makes no real word here')) + '">' + esc(p.id) + '</button>';
+            ' aria-label="' + esc(label(id) + ', ' + p.meaning + (on ? ', on the word' : ok ? '' : ', makes no real word here')) + '">' + esc(label(id)) + '</button>';
         }).join('') + '</div></div>';
       }).join('');
       if(fly) flyIn(fly);
@@ -196,22 +199,26 @@
     var bodyTerms = B.body.reduce(function(a, pl){ pl.terms.forEach(function(id){ if(a.indexOf(id) < 0) a.push(id); }); return a; }, []);
     /* three distractors: none sharing a content word with the key (so no second defensible answer), all different;
        one longer and one shorter than the key where the pool allows (so the key is not the only longest or shortest) */
-    function pick3(r, key, pool){
-      var c = shuffle(pool.filter(function(x){ return x !== key && !shares(x, key); }), r), out = [], seen = {};
+    /* strict (a part's meaning, a few words): no distractor shares a content word with the key or another option, so
+       synonyms (nephr/o and ren/o, -al and -ic) never sit together. Whole-term meanings are definitions of different
+       terms (unique in the bank), so there only exact repeats are kept out. */
+    function pick3(r, key, pool, loose){
+      var same = loose ? function(a, b){ return a.toLowerCase() === b.toLowerCase(); } : shares;
+      var c = shuffle(pool.filter(function(x){ return x !== key && !same(x, key); }), r), out = [], seen = {};
       seen[key.toLowerCase()] = 1;
-      function take(f){ for(var i = 0; i < c.length; i++){ var x = c[i]; if(seen[x.toLowerCase()] || !f(x) || out.some(function(y){ return shares(x, y); })) continue; seen[x.toLowerCase()] = 1; out.push(x); return true; } return false; }
+      function take(f){ for(var i = 0; i < c.length; i++){ var x = c[i]; if(seen[x.toLowerCase()] || !f(x) || out.some(function(y){ return same(x, y); })) continue; seen[x.toLowerCase()] = 1; out.push(x); return true; } return false; }
       take(function(x){ return x.length > key.length; });
       take(function(x){ return x.length < key.length; });
       while(out.length < 3 && take(function(){ return true; }));
       return out;
     }
-    function mc(r, key, pool){ var opts = shuffle([key].concat(pick3(r, key, pool)), r); return { options: opts, answer: opts.indexOf(key) }; }
+    function mc(r, key, pool, loose){ var opts = shuffle([key].concat(pick3(r, key, pool, loose)), r); return { options: opts, answer: opts.indexOf(key) }; }
     function partKind(ty, name){
       return { id: ty + '-meaning', name: name, pool: withType[ty], gen: function(r){
         var t = withType[ty][Math.floor(r() * withType[ty].length)], cand = t._parts.filter(function(id){ return B.type(id) === ty; }), id = cand[Math.floor(r() * cand.length)], p = B.parts[id];
         var q = mc(r, p.meaning, partsOfType[ty].map(function(x){ return x.meaning; }));
-        return { term: t, ask: id, text: 'In <b>' + esc(t.term) + '</b>, what does the ' + (ty === 'suffix' ? 'ending' : ty) + ' <b>' + esc(p.id) + '</b> mean?', options: q.options, answer: q.answer, rec: 'part',
-          why: esc(p.id) + ' means ' + esc(p.meaning) + ' (from ' + esc(p.from) + '). ' + esc(t.term) + ' literally means ' + esc(t.literal) + '.' };
+        return { term: t, ask: id, text: 'In <b>' + esc(t.term) + '</b>, what does the ' + (ty === 'suffix' ? 'ending' : ty) + ' <b>' + esc(B.form(id)) + '</b> mean?', options: q.options, answer: q.answer, rec: 'part',
+          why: esc(B.form(id)) + ' means ' + esc(p.meaning) + ' (from ' + esc(p.from) + '). ' + esc(t.term) + ' literally means ' + esc(t.literal) + '.' };
       } };
     }
     var KINDS = [
@@ -223,14 +230,14 @@
         // distractors: meanings of terms that share a part with this one where possible (plausible, still wrong)
         var near = []; t._parts.forEach(function(id){ (B.byPart[id] || []).forEach(function(x){ if(x !== t && near.indexOf(x) < 0) near.push(x); }); });
         var pool = (near.length >= 6 ? near : near.concat(shuffle(DATA.terms, r).slice(0, 40))).map(function(x){ return x.meaning; });
-        var q = mc(r, t.meaning, pool);
+        var q = mc(r, t.meaning, pool, true);
         return { term: t, text: 'What does <b>' + esc(t.term) + '</b> mean?', options: q.options, answer: q.answer, rec: 'meaning',
-          why: t._parts.map(function(id){ return esc(id) + ' = ' + esc(B.parts[id].meaning); }).join('; ') + '. Literally ' + esc(t.literal) + '.' };
+          why: t._parts.map(function(id){ return esc(B.form(id)) + ' = ' + esc(B.parts[id].meaning); }).join('; ') + '. Literally ' + esc(t.literal) + '.' };
       } },
       { id: 'body-place', name: 'Find it on the body', pool: bodyTerms, body: true, gen: function(r){
         var id = bodyTerms[Math.floor(r() * bodyTerms.length)], t = B.term[id], pl = B.placeOfTerm[id], root = t._parts.filter(function(x){ return pl.roots.indexOf(x) > -1; })[0];
         return { term: t, ask: root, place: pl.id, text: 'Tap the body part that the root in <b>' + esc(t.term) + '</b> names.', rec: 'body',
-          why: esc(root) + ' means ' + esc(B.parts[root].meaning) + ': the ' + esc(pl.name.toLowerCase()) + '. ' + esc(t.term) + ' means ' + esc(t.meaning) + '.' };
+          why: esc(B.form(root)) + ' means ' + esc(B.parts[root].meaning) + ': the ' + esc(pl.name.toLowerCase()) + '. ' + esc(t.term) + ' means ' + esc(t.meaning) + '.' };
       } }
     ];
     function gen(kind, seed, want){ var k = typeof kind === 'string' ? KINDS.filter(function(x){ return x.id === kind; })[0] : kind, p = k.gen(rng(seed), want); p.kind = k.id; p.seed = seed; p.key = p.term.id + '|' + (p.ask || ''); return p; }
@@ -249,6 +256,19 @@
     v.el = main; v.pic = main.querySelector('.wr2-pic'); v.side = main.querySelector('.wr2-side');
     v.svg = main.querySelector('.wr2-svg'); v.fx = main.querySelector('.wr2-fx');
     v.layer = v.pic ? K.layer(v.pic) : null;
+    /* the body fills the height there is (the strip and tray beside it on a wide screen, under it on a phone); its
+       box keeps the drawing's own shape, so the places sit on what they name */
+    v.fit = function(){
+      if(!v.pic || v.pic.hidden) return;
+      var w = main.clientWidth, phone = w < 640, avail = Math.max(300, (window.innerHeight || 800) - (o.chrome || (phone ? 380 : 330)));
+      var h = phone ? Math.min(avail, Math.round((window.innerHeight || 800) * 0.4)) : Math.min(640, avail), bw = Math.round(h * 380 / 640);
+      if(!phone && bw > w * 0.42){ bw = Math.round(w * 0.42); h = Math.round(bw * 640 / 380); }
+      v.pic.style.width = bw + 'px'; v.pic.style.height = h + 'px';
+      main.style.gridTemplateColumns = phone ? '1fr' : bw + 'px 1fr';
+      if(v.onFit) v.onFit();
+    };
+    if(window.ResizeObserver) new ResizeObserver(function(){ v.fit(); }).observe(main);
+    window.addEventListener('resize', function(){ v.fit(); });
     // the organ named by a finished word: light it and show the ending's meaning on it
     v.show = function(placeId, fxc){
       if(!v.svg) return;
@@ -282,10 +302,10 @@
     var cur = 'body', place = null, spots = null, cue = null, tour = null, dealSeed = 1;
     var deal = document.createElement('button'); deal.type = 'button'; deal.className = 'wr2-deal'; deal.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Deal new parts</span>';
     var builder = Builder(B, view.side, {
-      emptyText: 'Tap a body part to start a word',
+      emptyText: function(){ return cur === 'any' ? 'Tap a part in the tray to start a word' : 'Tap a body part to start a word'; },
       onChange: function(t, placed, ord){ paintCause(t, ord); paintBody(t); },
       onPlace: function(){ hideCue(true); if(tour && tour.active()) tour.did('part'); },
-      onRefuse: function(id){ say(B.parts[id].id + ' makes no real word with the parts on the strip. Try a part that is not greyed.'); }
+      onRefuse: function(id){ say(B.form(id) + ' makes no real word with the parts on the strip. Try a part that is not greyed.'); }
     });
     view.side.insertBefore(deal, view.side.firstChild);
     deal.hidden = true;
@@ -293,7 +313,8 @@
     function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); }
     function paintCause(t, ord){
       if(!ord.length){ cause.classList.remove('is-take'); cause.innerHTML = '<span class="tk2-cz is-ink">' + esc(cur === 'body' ? 'Tap a place on the body' : 'Tap a part in the tray') + '</span>'; return; }
-      var h = ord.map(function(id, i){ var p = B.parts[id]; return (i ? '<span class="tk2-cz-a" aria-hidden="true">+</span>' : '') + '<span class="tk2-cz is-' + p.type + '">' + esc(p.id) + ' = ' + esc(p.meaning.replace(/\s*\([^)]*\)/g, '')) + '</span>'; }).join('');
+      // the parts in their colours (their meanings are under them on the strip), then the word they make
+      var h = ord.map(function(id, i){ var p = B.parts[id]; return (i ? '<span class="tk2-cz-a" aria-hidden="true">+</span>' : '') + '<span class="tk2-cz is-' + p.type + '">' + esc(B.form(id)) + '</span>'; }).join('');
       if(t) h += '<span class="tk2-cz-a" aria-hidden="true">\u2192</span><span class="tk2-cz is-term">' + esc(t.term) + '</span>';
       cause.classList.remove('is-take'); cause.innerHTML = h;
       if(t) say(t.term + ': ' + t.meaning);
@@ -309,9 +330,10 @@
       var fam = pl.terms.map(function(id){ return B.term[id]; }).filter(Boolean);
       builder.family(fam, [pl.roots.filter(function(r){ return fam.some(function(t){ return t._parts.indexOf(r) > -1; }); })[0]]);
       hideCue(true); if(tour && tour.active()) tour.did('place');
-      say(pl.name + ': ' + pl.roots.map(function(r){ return r + ' means ' + B.parts[r].meaning; }).join('; ') + '. Now add a part from the tray.');
+      say(pl.name + ': ' + pl.roots.map(function(r){ return B.form(r) + ' means ' + B.parts[r].meaning; }).join('; ') + '. Now add a part from the tray.');
       if(how && how !== 'set') try{ history.replaceState(null, '', location.pathname + location.search + '#explore/body/' + pl.id); }catch(e){}
     }
+    view.onFit = function(){ if(spots) spots.place(); if(cue && cue.active()) cue.place(); };
     if(view.layer){
       spots = K.spots(view.layer, { key: 'anp-wr2-body', label: 'Places on the body', items: B.body.map(function(pl){ return { id: pl.id, name: pl.name, at: pl.at }; }),
         onPick: function(it, how){ if(!it) return; var pl = B.body.filter(function(x){ return x.id === it.id; })[0]; if(pl) pickPlace(pl, how); } });
@@ -320,16 +342,16 @@
        most 12 terms, so the tray stays short; each deal is a different family. */
     var fams = Object.keys(B.byPart).filter(function(id){ return B.byPart[id].length >= 4; });
     function dealFamily(seed){
-      var r = rng(seed), id = fams[Math.floor(r() * fams.length)], list = shuffle(B.byPart[id], r).slice(0, 8);
+      var r = rng(seed), id = fams[Math.floor(r() * fams.length)], list = shuffle(B.byPart[id], r).slice(0, 10);
       builder.family(list, []);
-      say('New parts: words built with ' + id + ' (' + B.parts[id].meaning + ').');
+      say('New parts: words built with ' + B.form(id) + ' (' + B.parts[id].meaning + ').');
     }
     deal.addEventListener('click', function(){ dealSeed++; dealFamily(dealSeed * 7919); });
     function setTab(v, user){
       cur = v; tabs.value(v);
       view.el.classList.toggle('is-any', v === 'any');
       deal.hidden = v !== 'any';
-      if(view.pic) view.pic.hidden = v === 'any';
+      if(view.pic){ view.pic.hidden = v === 'any'; if(v !== 'any') setTimeout(view.fit, 0); else view.el.style.gridTemplateColumns = '1fr'; }
       if(v === 'any'){ head.purpose('Snap parts together; the meaning builds with them'); dealFamily(dealSeed * 7919); view.show(null, null); if(spots) spots.pick(null); }
       else { head.purpose('Tap a body part, then add an ending'); if(place) pickPlace(place, 'set'); else { builder.family([], []); } }
       if(user) try{ history.replaceState(null, '', location.pathname + location.search + '#explore/' + v); }catch(e){}
@@ -338,7 +360,7 @@
     function makeCue(){
       if(!view.layer || cur !== 'body') return;
       var heart = B.body.filter(function(x){ return x.id === 'stomach'; })[0] || B.body[0];
-      cue = K.cue(view.layer, { key: 'anp-wr2', text: 'Tap the stomach', side: 'right', at: function(){ return [heart.at[0][0] + 14, heart.at[0][1]]; } });
+      cue = K.cue(view.layer, { key: 'anp-wr2', text: 'Tap the stomach', side: 'left', at: function(){ return [heart.at[0][0] + 14, heart.at[0][1]]; } });
       cue.show();
     }
     tour = K.tour({ key: 'anp-wr2', label: 'Show me how', steps: [
@@ -422,11 +444,12 @@
     var view = makeView(K, B, {});
     qstage.appendChild(view.el);
     real.add('stage', qstage, { mode: 'quiz' });
+    view.onFit = function(){ if(spots) spots.place(); };
     var spots = view.layer ? K.spots(view.layer, { key: 'anp-wr2-q', label: 'Places on the body', chip: false, items: B.body.map(function(pl){ return { id: pl.id, name: pl.name, at: pl.at }; }), onPick: function(){} }) : null;
     var strip = document.createElement('div'); strip.className = 'wr2-qstrip';
     view.side.appendChild(strip);
     var box = document.createElement('div'); box.className = 'wr2-qbox'; box.setAttribute('data-wr2-part', 'gen');
-    box.innerHTML = '<p class="wr2-qtext"></p><div class="wr2-opts" role="radiogroup"></div><p class="wr2-fb" role="status"></p>';
+    box.innerHTML = '<p class="wr2-qtext"></p><div class="wr2-opts" role="radiogroup" data-ls-answer data-ls-allchips></div><p class="wr2-fb" role="status"></p>';
     real.add('dock', box, { mode: 'quiz' });
     var why = document.createElement('div'); why.className = 'ls-sec wr2-why'; why.setAttribute('data-wr2-part', 'gen');
     real.add('why', why, { mode: 'quiz' });
@@ -437,7 +460,7 @@
     function stripHtml(t, ask, reveal){
       return '<div class="wr2-strip is-q">' + t._parts.map(function(id, i){
         var p = B.parts[id], hide = !reveal && (q.kind === 'term-meaning' || id === ask);
-        return (i ? '<span class="wr2-join" aria-hidden="true">+</span>' : '') + '<span class="wr2-placed is-' + p.type + (id === ask ? ' is-ask' : '') + '"><span class="wr2-tile is-' + p.type + '">' + esc(p.id) + '</span><span class="wr2-pm">' + (hide ? '?' : esc(p.meaning)) + '</span></span>';
+        return (i ? '<span class="wr2-join" aria-hidden="true">+</span>' : '') + '<span class="wr2-placed is-' + p.type + (id === ask ? ' is-ask' : '') + '"><span class="wr2-tile is-' + p.type + '">' + esc(B.form(id)) + '</span><span class="wr2-pm">' + (hide ? '?' : esc(p.meaning)) + '</span></span>';
       }).join('') + '</div><p class="wr2-spell"><b class="wr2-term">' + t.segs.map(function(s){ var ty = s[1] ? B.type(s[1]) : ''; return ty ? '<span class="is-' + ty + '">' + esc(s[0]) + '</span>' : '<span class="wr2-link">' + esc(s[0]) + '</span>'; }).join('') + '</b></p>';
     }
     function unseen(k){ var rec = recentOf(k.id), s = freshSeed(); for(var i = 0; i < 25; i++){ var p = M.gen(k, s); if(!rec.has(p.key)) return s; s = freshSeed(); } return s; }
@@ -454,7 +477,7 @@
       strip.innerHTML = stripHtml(q.term, q.ask, false);
       view.show(null, null);
       view.el.classList.toggle('is-nobody', !q.place && !B.placeOfTerm[q.term.id]);
-      if(view.pic) view.pic.hidden = !q.place && !B.placeOfTerm[q.term.id];
+      if(view.pic){ view.pic.hidden = !q.place && !B.placeOfTerm[q.term.id]; if(view.pic.hidden) view.el.style.gridTemplateColumns = '1fr'; else setTimeout(view.fit, 0); }
       if(spots){ spots.pick(null); spots.ask(q.place ? q.place : null, q.place ? function(ok, it){ answer(ok, it); } : null); spots.hide(!q.place); setTimeout(function(){ spots.place(); }, 30); }
       why.innerHTML = '';
       var G = P.by.gen;
