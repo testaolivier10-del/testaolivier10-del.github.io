@@ -78,11 +78,8 @@
   function dist(m){ return m >= 1000 ? S.km(m / 1000) + ' km' : S.grp(Math.round(m)) + ' m'; }
   /* Detail drawn at a scale: each layer's opacity from px per meter (k). One function, so the words that name the
      detail and the picture read the same number. */
-  function lod(k){
-    var ramp2 = function(x, a, b){ return clamp((x - a) / (b - a), 0, 1); };
-    return { house: ramp2(k, 0.19, 0.38), street: ramp2(k, 0.035, 0.075), patch: ramp2(k, 0.0011, 0.0021), homePx: 2050 * k };
-  }
-  function showsOf(L){ return L.house >= 0.5 ? 'each house shows' : L.street >= 0.5 ? 'streets and blocks show, not houses' : L.homePx >= 4 ? 'towns show as patches' : 'towns show only as dots'; }
+  function lod(k){ return S.lod(k); }
+  function showsOf(L){ return S.showsOf(L); }
 
   function explore(host, data, ready){
     var K = window.LevlKit2;
@@ -546,7 +543,8 @@
         '<p>A value for a large unit is an average of the places inside it. Country A’s national figure weights each province by its people, so a province far above or below it disappears into one number. Each province is still an average too: it hides its towns and neighborhoods. Geographers call the way the units change a pattern the modifiable areal unit problem.</p>' +
         '<h3 class="ls-h">Large and small map scale</h3>' +
         '<p>1:25,000 means 1 cm on the map stands for 25,000 cm (250 m) on the ground. The fraction 1/25,000 is larger than 1/5,000,000, so 1:25,000 is the <b>larger scale</b>: it shows a <b>small area in detail</b>. A small-scale map shows a large area with little detail. Many students swap the two: the words describe the fraction, not the area. “Large” and “small” compare maps; there is no single cutoff.</p>' +
-        T.dataTable(['Map scale', '1 cm on the map', 'A map 10 cm across shows'], lad.map(function(l){ return [S.ratio(l.denom), dist(l.kmPerCm * 1000), l.shows]; }), 'Map scale ladder') +
+        T.dataTable(['Map scale', '1 cm on the map', 'A map 10 cm across shows', 'Detail on this screen'], lad.map(function(l){ return [S.ratio(l.denom), dist(l.kmPerCm * 1000), l.shows, l.what]; }), 'Map scale ladder') +
+        '<p>A printed 1:25,000 map often shows single buildings. On a screen the same ratio draws a house only a few pixels wide, so Riverton shows streets and blocks there and each house only from about 1:13,000.</p>' +
         '<p class="ls-sub">On a screen the ratio assumes 1 cm = 37.8 pixels (a CSS centimeter); screens differ, which is why online maps show a scale bar instead of a ratio. Riverton, its towns and Country A are invented. The data are invented for practice. ' + esc(window.ApHugMap ? window.ApHugMap.BORDER_NOTE : '') + ' Base map: Natural Earth.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });

@@ -45,7 +45,7 @@ function contextProblems(c, errs) {
     const ch = c.chain || {};
     need(typeof ch.setup === 'string' && ch.setup.length > 60, 'chain.setup (the case, with a place and a date)');
     need(/\b(1[89]|20)\d\ds?\b/.test(ch.setup || ''), 'chain.setup dates the case (accuracy-risks.md rule 1)');
-    need(typeof ch.place === 'string' && ch.place.length > 2, 'chain.place (named in the map scale distractor)');
+    need(typeof ch.place === 'string' && ch.place.length > 2, 'chain.place (the place the case is about)');
     need(Array.isArray(ch.nodes) && ch.nodes.length >= 3, 'three or more nodes');
     need(Array.isArray(ch.steps) && ch.steps.length === (ch.nodes || []).length - 1, 'one step between each pair of neighboring nodes');
     for (const [k, n] of (ch.nodes || []).entries()) {
@@ -106,8 +106,13 @@ function recheck(p, c, w, errs) {
     const lk = stepOf(p, 'link');
     if (right(lk) !== want) bad('link key');
     if (new Set(lk.options).size !== 4) bad('four different link sentences');
-    // only the key reaches the effect through every step: no other option holds the last step
-    if (lk.options.filter(o => o.includes(ch.steps[j - 1])).length !== 1) bad('a wrong sentence also reaches the effect');
+    // only the key ends at the effect: no other sentence ends on the last step (the backward and swapped sentences
+    // hold it, but not at the end)
+    if (lk.options.filter(o => o.endsWith(ch.steps[j - 1] + '.')).length !== 1) bad('a wrong sentence also ends at the effect');
+    // no stock map scale sentence (review 2026-12-23, M2), and at most one short sentence
+    if (lk.options.some(o => /map scale/.test(o))) bad('a map scale sentence among the links');
+    const kl = right(lk).length;
+    if (lk.options.filter(o => o.length < 0.7 * kl).length > 1) bad('more than one short wrong link sentence');
   } else if (p.type === 'limit') {
     const q = c.questions.find(x => x.text === p.question), src = model.SOURCES.find(s => s.id === p.source), v = model.VARIABLES.find(x => x.id === p.variable);
     if (q && v && !p.text.includes(q.text.replace('{v}', v.short))) bad('the question as shown');
@@ -124,8 +129,13 @@ function recheck(p, c, w, errs) {
     if (!close(Calc.evaluate({ fn: 'mapToGround', args: [p.cm, p.denom] }), km)) bad('ApHugCalc.mapToGround disagrees');
     const larger = p.m1 < p.m2 ? 0 : 1;
     if (stepOf(p, 'larger').correct !== larger) bad('larger key');
-    const d = stepOf(p, 'detail'), wantsDetail = /streets/.test(d.label);
+    const d = stepOf(p, 'detail'), wantsDetail = /streets|more detail/.test(d.label);
     if (d.correct !== (wantsDetail ? larger : 1 - larger)) bad('detail key');
+    // streets only where Explore's own words show streets on the larger map and not on the other (review M1)
+    if (/streets/.test(d.label)) {
+      const lo = Math.min(p.m1, p.m2), hi = Math.max(p.m1, p.m2);
+      if (!/street|house/.test(model.showsAt(lo)) || /street|house/.test(model.showsAt(hi))) bad(`streets asked for 1:${lo} against 1:${hi}`);
+    }
   } else bad(`unknown type ${p.type}`);
   for (const s of p.steps) if (s.kind === 'choice') for (const x of [s.label, ...s.options, ...s.why]) if (EMDASH.test(x)) bad(`step ${s.key}: an em dash`);
 }

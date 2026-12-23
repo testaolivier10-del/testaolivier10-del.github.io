@@ -16,14 +16,17 @@ const agreeSrc = `window.__agree = function(){
   if (s.tab === 'trans') { const te = X.tfrE0(sh.s), pyr = A.pyramid(te.tfr, te.e0); M = pyr.male; F = pyr.female;
     const r = X.rates(sh.s), pills = [...document.querySelectorAll('.plx-pill text')].map(t => t.textContent);
     if (!pills.includes('Births ' + r.b + ' per 1,000') || !pills.includes('Deaths ' + r.d + ' per 1,000')) out.push('pills ' + pills.join('/') + ' for ' + r.b + '/' + r.d);
-    const band = Math.max(1, Math.min(5, Math.round(sh.s)));
+    const band = A.roadAt(sh.s).stage;
+    if (band !== window.ApHugCalc.transitionStage({ cbr: r.b, cdr: r.d }).stage) out.push('stage ' + band + ' for the printed rates ' + r.b + '/' + r.d);
+    if ((band === 5) !== (r.b < r.d)) out.push('stage ' + band + ' with RNI ' + (r.b - r.d) / 10);
     if (!s.take && !(cz.includes('Stage ' + band + ':') && cz.includes('RNI ' + A.nf((r.b - r.d) / 10, 1) + '%'))) out.push('cause line ' + cz);
     const now = document.querySelector('.plx-now'); if (Math.abs(+now.getAttribute('x1') - (G.ch.x0 + (G.ch.x1 - G.ch.x0) * (sh.s - 0.5) / 5)) > 0.2) out.push('the now line is off the knob');
   } else { const g = X.genRows(s.g0, sh.years, s.kind); M = g.male; F = g.female; on = g.on;
-    const lo = Math.max(0, Math.round(s.g0 * 5 + sh.years)); if (g.p < 17) { const lab = document.querySelector('.plx-age'); if (!lab || lab.textContent !== lo + ' to ' + (lo + 9)) out.push('age label ' + (lab && lab.textContent)); if (!s.take && !cz.includes('is ' + lo + ' to ' + (lo + 9))) out.push('cause line ' + cz); }
+    const lo = Math.max(0, Math.round(s.g0 * 5 + sh.years)); if (g.p < 17) { const lab = document.querySelector('.plx-age'); if (!lab || lab.textContent !== lo + ' to ' + (lo + 9)) out.push('age label ' + (lab && lab.textContent)); if (!s.take && !cz.includes('is ' + lo + ' to ' + (lo + 9))) out.push('cause line ' + cz); if (!s.take && !cz.includes(A.genNeed(lo, s.kind).text)) out.push('need ' + cz); }
   }
   for (let i = 0; i < 17; i++) { const wm = +rows[2 * i].getAttribute('width'), wf = +rows[2 * i + 1].getAttribute('width'); if (Math.abs(wm - M[i] * k) > 0.15 || Math.abs(wf - F[i] * k) > 0.15) out.push('row ' + i + ' drawn ' + wm + '/' + wf + ' for ' + (M[i] * k).toFixed(1) + '/' + (F[i] * k).toFixed(1)); }
-  const br = X.broadOf(M, F), shs = { young: br.young / br.all * 100, work: br.work / br.all * 100, old: br.old / br.all * 100 };
+  const br = X.broadOf(M, F), P = A.pct100([br.young, br.work, br.old]), shs = { young: P[0], work: P[1], old: P[2] };
+  if (P[0] + P[1] + P[2] !== 100) out.push('brackets add to ' + (P[0] + P[1] + P[2]));
   const bt = [...document.querySelectorAll('.plx-brk')].length; if (bt !== 3) out.push(bt + ' brackets');
   const labs = [...document.querySelectorAll('.plx-bl, .plx-bv')].map(t => t.textContent).join(' ');
   ['young', 'work', 'old'].forEach(kk => { if (!labs.includes(Math.round(shs[kk]) + '%')) out.push('bracket ' + kk + ' lacks ' + Math.round(shs[kk]) + '% in ' + labs); });
@@ -32,8 +35,8 @@ const agreeSrc = `window.__agree = function(){
 };`;
 const T = (o, label, extra) => Object.assign({ label, go: `window.__plx.set(${JSON.stringify(o)});` }, extra || {});
 const states = [
-  T({ tab: 'trans', s: 1 }, 't-1'), T({ s: 1.6 }, 't-16'), T({ s: 2 }, 't-2'), T({ s: 2.5 }, 't-25'), T({ s: 3 }, 't-3'), T({ s: 3.5 }, 't-35'), T({ s: 4 }, 't-4'), T({ s: 4.6 }, 't-46'), T({ s: 5.4, take: true }, 't-take'), T({ s: 0.6 }, 't-06'),
-  T({ tab: 'gen', years: 0, g0: 0, kind: 'boom' }, 'g-0'), T({ years: 10 }, 'g-10'), T({ years: 25 }, 'g-25'), T({ years: 45 }, 'g-45'), T({ years: 60, take: true }, 'g-60-take'),
+  T({ tab: 'trans', s: 1 }, 't-1'), T({ s: 1.6 }, 't-16'), T({ s: 2 }, 't-2'), T({ s: 2.5 }, 't-25'), T({ s: 3 }, 't-3'), T({ s: 3.5 }, 't-35'), T({ s: 4 }, 't-4'), T({ s: 4.45 }, 't-445'), T({ s: 4.5 }, 't-45'), T({ s: 4.6 }, 't-46'), T({ s: 5.4, take: true }, 't-take'), T({ s: 0.6 }, 't-06'),
+  T({ tab: 'gen', years: 0, g0: 0, kind: 'boom' }, 'g-0'), T({ years: 10 }, 'g-10'), T({ years: 25 }, 'g-25'), T({ years: 45 }, 'g-45'), T({ years: 58 }, 'g-58'), T({ years: 60 }, 'g-60'), T({ years: 60, take: true }, 'g-60-take'),
   T({ years: 0, g0: 5, kind: 'notch' }, 'g-notch-0'), T({ years: 30 }, 'g-notch-30'), T({ years: 60, g0: 12 }, 'g-gone'),
   T({ tab: 'trans', s: 2 }, 'back-trans')
 ];

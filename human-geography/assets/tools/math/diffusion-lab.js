@@ -244,7 +244,7 @@
   var MIX = [
     { id: 'hc', t: 'Hierarchical first, then contagious', ok: true, whyNot: 'Hierarchical would reach every large city at Step 2. Here only the cities where movers settled got it (the arrows), and the places near the hearth never did.' },
     { id: 'ch', t: 'Contagious first, then hierarchical', why: 'Look at Step 2: the large cities all got it at once, however far away. Jumping by size is hierarchical, and that came first.' },
-    { id: 'rc', t: 'Relocation first, then contagious', why: 'Relocation would put it only where movers settled. Here every large city got it at Step 2, then the places around each one.', whyHere: 'Right. At Step 2 it appeared only in one or two far cities, carried by people who moved there (the arrows); then it spread to the places around each of those cities.' },
+    { id: 'rc', t: 'Relocation first, then contagious', why: 'Relocation would put it only where movers settled. Here every large city got it at Step 2, then the places around each one.', whyHere: 'At Step 2 it appeared only in one or two far cities, carried by people who moved there (the arrows); then it spread to the places around each of those cities.' },
     { id: 'hs', t: 'Hierarchical first, then stimulus', why: 'Stimulus would show changed versions (diamonds). Every place here has the same trait; it spread outward from each city by distance.' }
   ];
   /* Two real mixes (2026-12-22, depth): hierarchical then contagious (the trait jumps to every large city, then
@@ -261,20 +261,23 @@
     }), '2.A', 'apply', true);
     var stepMix = choice('mix', 'Real diffusion often mixes types. Which mix does this map show?', MIX.map(function(x){ var ok = x.id === rightId;
       return opt(x.t, ok, ok ? (rel ? x.whyHere : 'At Step 2 every large city had it, wherever it was (hierarchical); then it spread to the places near each city (contagious).') : (x.id === 'hc' ? x.whyNot : x.id === 'rc' ? x.why : x.why)); }), '2.B', 'analyze', true);
+    // the same four reasons, of about the same length, for both maps (review 2026-12-23: the key was often the longest)
+    var WHY = { move: 'People who moved away from the hearth carried it with them', big: 'They are the largest, best-connected places in the country', near: 'They are the places nearest the hearth, reached by contact', change: 'People there changed the trait to suit their own local ways' };
     var stepWhy = choice('why', 'Why did the places that got it at Step 2 get it first?', rel ? [
-      opt('People who moved from the hearth carried it there', true, 'Relocation: the movers took the trait with them to the cities where they settled, skipping everything between.'),
-      opt('They are the largest, best-connected places in the country', false, 'Then every large city would have it at Step 2. Only the cities the movers reached do.'),
-      opt('They are the nearest places to the hearth', false, 'They are far from the hearth; the places next to it never got it.'),
-      opt('People there changed the trait to fit their own culture', false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
+      opt(WHY.move, true, 'Relocation: the movers took the trait with them to the cities where they settled, skipping everything between.'),
+      opt(WHY.big, false, 'Then every large city would have it at Step 2. Only the cities the movers reached do.'),
+      opt(WHY.near, false, 'They are far from the hearth; the places next to it never got it.'),
+      opt(WHY.change, false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
     ] : [
-      opt('They are the largest, best-connected places, so new things reach them first', true, 'Hierarchical: a trait jumps between the biggest, best-connected places before it reaches smaller ones.'),
-      opt('People who moved from the hearth carried it there', false, 'Movers would reach only the places they settled; here every large city has it at once.'),
-      opt('They are the nearest places to the hearth', false, 'Some of them are far away, while villages next to the hearth waited until Step 3 or 4.'),
-      opt('People there changed the trait to fit their own culture', false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
+      opt(WHY.big, true, 'Hierarchical: a trait jumps between the biggest, best-connected places before it reaches smaller ones, so new things reach them first.'),
+      opt(WHY.move, false, 'Movers would reach only the places they settled; here every large city has it at once.'),
+      opt(WHY.near, false, 'Some of them are far away, while villages next to the hearth waited until Step 3 or 4.'),
+      opt(WHY.change, false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
     ], '1.B', 'analyze');
     return {
       type: 'mixed', ctx: ctx.id, topic: ctx.topic, given: { hearth: hearth, letters: letters, near: near, mix: rightId, dest: dest },
-      text: '<p>Invented case on the map of Country A. ' + cap(trait.t) + ' spread through the country in ' + sp.last + ' steps. Each place is shaded by the step when it first had it' + (rel ? '; arrows show people moving.' : '.') + '</p>',
+      // the same words for both maps (review 2026-12-23, should fix 3): the map, not the text, tells the two apart
+      text: '<p>Invented case on the map of Country A. ' + cap(trait.t) + ' spread through the country in ' + sp.last + ' steps. Each place is shaded by the step when it first had it; arrows, if any, show people moving.</p>',
       steps: [stepHearth, stepMix, stepWhy],
       solution: ['The hearth is Place ' + hearthL + '.', rel ? 'Relocation first: at Step 2 it appeared only in the far cities where movers settled (the arrows). Then contagious: at Steps 3 and 4 it reached the places near those cities, while the places near the hearth never got it.' : 'Hierarchical first: every large city had it at Step 2, however far away. Then contagious: at Steps 3 and 4 it reached the places near each city.', 'Contagious spread follows contact, which falls with distance (distance decay): the places nearest each city got it next.'],
       figure: { kind: 'spread', spread: sp, letters: letters }
@@ -315,7 +318,8 @@
     opportunity: [
       { k: 'economic', t: 'On the way, {n} stops in {m}, where a new port is hiring, and stays there.' },
       { k: 'economic', t: 'Halfway, in {m}, {n} finds a job at a new mine and settles there.' },
-      { k: 'environmental', t: 'On the way, {n} finds good farmland with water in {m} and settles there.' }
+      // plainly environmental (review 2026-12-23, M6: "good farmland" read as economic too)
+      { k: 'environmental', t: 'On the way, {n} reaches {m}, where the rains have not failed and the wells are full, and settles there.' }
     ]
   };
   var ROLE = {
@@ -338,7 +342,7 @@
   ];
   // Province centers for the pictures (Country A's own centroids).
   var CENTER = { north: [172.8, 89.4], northeast: [385.2, 79.4], east: [478.7, 187.7], capital: [345.3, 200.5], west: [145.3, 216], central: [246.7, 160], south: [251.9, 302.4], coast: [431.7, 304.4] };
-  function fill(t, v){ return t.replace(/\{n\}/g, v.n).replace(/\{o\}/g, v.o).replace(/\{d\}/g, v.d).replace(/\{m\}/g, v.m); }
+  function fill(t, v){ return t.replace(/\{n\}/g, v.n).replace(/\{o\}/g, v.o).replace(/\{d\}/g, v.d).replace(/\{m\}/g, v.m).replace(/\{h\}/g, v.h || 'the hills'); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function roleStep(key, label, right){
     return choice(key, label, ['push', 'pull', 'obstacle', 'opportunity'].map(function(k){
@@ -386,22 +390,50 @@
     transhumance: { name: 'Transhumance', forced: false, def: 'Transhumance is herders moving their animals with the seasons, often between mountain pastures and valleys.' },
     rural: { name: 'Rural-to-urban migration', forced: false, def: 'Rural-to-urban migration is moving from the countryside to a city, usually within one country.' }
   };
+  /* Scenes (review 2026-12-23, should fix 2): four or more real situations per kind, not name swaps. {h} is a hill
+     province (transhumance, should fix 4). EXCLUDE: kinds never dealt as distractors for a scene of the other kind,
+     because the same story fits both (M5: village to town to capital is step migration AND rural-to-urban). */
   var MSCENES = [
     { k: 'refugee', t: 'Fighting reached {n}\'s town in {o}. {n} crossed the border into Country B, where the government recognized {n} as needing protection.' },
+    { k: 'refugee', t: 'Soldiers began arresting members of {n}\'s religious group in {o}. {n} escaped by boat across the sea to Country B, which granted {n} refugee status.' },
+    { k: 'refugee', t: 'When civil war closed {n}\'s school in {o}, the family walked across the border to a camp in Country B, where the United Nations refugee agency registered them as refugees.' },
+    { k: 'refugee', t: 'The new government in Country A persecutes {n}\'s ethnic group. {n} fled to Country C, where officials accepted {n}\'s claim and gave {n} refugee status.' },
     { k: 'asylum', t: 'After being jailed twice for joining a protest in {o}, {n} flew to Country B and asked for protection. A court there has not yet decided {n}\'s case.' },
+    { k: 'asylum', t: '{n}, a reporter from {o} who was threatened for writing about the army, landed at an airport in Country B and asked for asylum. {n} is waiting for an interview about the claim.' },
+    { k: 'asylum', t: 'After crossing the sea in a small boat, {n} reached the coast of Country B and applied for protection there. While the claim is reviewed, {n} lives in a reception center.' },
+    { k: 'asylum', t: 'Threatened for belonging to a banned party in Country A, {n} crossed into Country B on a visitor visa and then asked to stay for protection. The first hearing is next year.' },
     { k: 'idp', t: 'A dam burst and flooded {n}\'s village in {o}. {n} now lives in a camp in {d}, still inside Country A.' },
     { k: 'idp', t: 'Armed groups burned farms near {n}\'s home in {o}. {n}\'s family fled to a relative\'s house in {d}, in the same country.' },
+    { k: 'idp', t: 'An earthquake destroyed {n}\'s town in {o}. For a year {n} has lived in a tent camp in {d}, in the same country, and cannot go home yet.' },
+    { k: 'idp', t: 'A wildfire burned through {n}\'s village in {o}. With no home left, the family had to move into a school building in {d}, still inside Country A.' },
     { k: 'step', t: '{n} left a village in {o} for a town in the same province, then two years later moved on to the capital.' },
+    { k: 'step', t: '{n} grew up on a farm in {o}, worked for a few years in a market town nearby, then moved to a larger city in {d}, and finally to the capital.' },
+    { k: 'step', t: '{n} first moved from a small village in {o} to the provincial town, and five years later took a job in the capital.' },
+    { k: 'step', t: '{n} left a mountain village in {o} for the nearest town, then for a bigger city in {d}, saving money at each stage before moving on.' },
     { k: 'chain', t: '{n}\'s older brother moved to a city in Country B ten years ago. {n} followed him, and now two cousins plan to join them.' },
+    { k: 'chain', t: 'Twenty families from {n}\'s village in {o} have settled in the same neighborhood of a city in Country B. {n} moved there last year and stays with them while looking for work.' },
+    { k: 'chain', t: '{n}\'s aunt opened a restaurant in Country B fifteen years ago. She helped {n} get a visa to join her, and {n} now plans to bring a younger sister too.' },
+    { k: 'chain', t: 'After {n}\'s parents settled in a town in Country B, they helped {n}, and then {n}\'s grandparents, move there to live near them.' },
     { k: 'guest', t: '{n} signed a two-year contract to build roads in Country B. The work permit ends with the contract, and {n} plans to return to {o}.' },
-    { k: 'transhumance', t: 'Each summer, {n}\'s family drives its sheep up to the mountain pastures of {o}, and each autumn back down to the valley farms.' },
-    { k: 'rural', t: '{n} left the family farm in {o} to look for factory work in the capital city.' }
+    { k: 'guest', t: 'Each spring {n} travels from {o} to Country B on a seasonal work visa to pick strawberries, and must go home when the harvest ends in autumn.' },
+    { k: 'guest', t: '{n} took a three-year permit to work as a nurse in a hospital in Country B. The permit cannot be renewed, and {n} plans to return to {o} afterward.' },
+    { k: 'guest', t: 'A factory in Country B hired {n} from {o} on a one-year contract, with a work visa tied to that job. When the contract ends, {n} is expected to go home.' },
+    { k: 'transhumance', t: 'Each summer, {n}\'s family drives its sheep up to the mountain pastures of {h}, and each autumn back down to the valley farms.' },
+    { k: 'transhumance', t: 'Every spring {n} and other herders walk their goats from the lowland villages up into {h}, where the grass is fresh, and come back down before the snow.' },
+    { k: 'transhumance', t: 'When the dry season begins, {n}\'s family drives its cattle from the hill grazing down to the wet meadows by the river, and back up when the rains return.' },
+    { k: 'transhumance', t: 'Each June {n} takes the village\'s cows up to the high summer pastures of {h}, makes cheese there all summer and brings the herd down in September.' },
+    { k: 'rural', t: '{n} left the family farm in {o} to look for factory work in the capital city.' },
+    { k: 'rural', t: 'When the tea estate in {o} replaced its pickers with machines, {n} moved to the capital and found work on a building site.' },
+    { k: 'rural', t: '{n} sold the family\'s small rice farm in {o} and moved to a large city in {d} to drive a taxi.' },
+    { k: 'rural', t: 'After years of poor harvests on the family plot in {o}, {n} moved to the capital to study and work in a call center.' }
   ];
+  var EXCLUDE = { step: ['rural'], rural: ['step'] };
+  var HILLS = ['the Western Uplands', 'the Northern Hills'];
   function genKinds(r, ctx){
-    var rt = r.pick(ROUTES), n = r.pick(NAMES), v = { n: n, o: PROVINCE[rt.o], d: PROVINCE[rt.d], m: PROVINCE[rt.m] };
-    var sc = r.pick(MSCENES), K = MKINDS[sc.k];
-    var same = Object.keys(MKINDS).filter(function(k){ return k !== sc.k && MKINDS[k].forced === K.forced; });
-    var other = Object.keys(MKINDS).filter(function(k){ return MKINDS[k].forced !== K.forced; });
+    var rt = r.pick(ROUTES), n = r.pick(NAMES), v = { n: n, o: PROVINCE[rt.o], d: PROVINCE[rt.d], m: PROVINCE[rt.m], h: r.pick(HILLS) };
+    var sc = r.pick(MSCENES), K = MKINDS[sc.k], ex = EXCLUDE[sc.k] || [];
+    var same = Object.keys(MKINDS).filter(function(k){ return k !== sc.k && MKINDS[k].forced === K.forced && ex.indexOf(k) < 0; });
+    var other = Object.keys(MKINDS).filter(function(k){ return MKINDS[k].forced !== K.forced && ex.indexOf(k) < 0; });
     var opts = [sc.k].concat(pickN(r, same, 2), pickN(r, other, 1));
     var stepF = choice('forced', 'Is this forced or voluntary migration?', [
       opt('Forced migration', K.forced, K.forced ? 'The person had to leave to stay safe: that is forced migration.' : 'Nothing forced this move. The person chose it, for work, family or a way of life.'),
@@ -416,7 +448,7 @@
       return opt(MKINDS[k].name, k === sc.k, MKINDS[k].def + slip);
     }), '1.D', 'apply');
     return {
-      type: 'kinds', ctx: ctx.id, topic: ctx.topic, given: { kind: sc.k, options: opts },
+      type: 'kinds', ctx: ctx.id, topic: ctx.topic, given: { kind: sc.k, options: opts, scene: MSCENES.indexOf(sc) },
       text: '<p>Invented case. ' + esc(cap(fill(sc.t, v))) + '</p>',
       steps: [stepF, stepK],
       solution: [K.forced ? 'Forced: the person left because of danger or disaster.' : 'Voluntary: the person chose to move.', K.name + '. ' + K.def],
@@ -514,7 +546,7 @@
 
   M.register('diffusionLab', {
     PLACES: PLACES, BY: BY, POLY: POLY, PROVINCE: PROVINCE, CENTER: CENTER, RANK: RANK, KINDS: KINDS, ORDER: ORDER, SLIP: SLIP, REAL: REAL,
-    HEARTHS: HEARTHS, TRAITS: TRAITS, ROLE: ROLE, FACTORS: FACTORS, MKINDS: MKINDS, MSCENES: MSCENES, LAWS: LAWS, ROUTES: ROUTES, MIX: MIX,
+    HEARTHS: HEARTHS, TRAITS: TRAITS, ROLE: ROLE, FACTORS: FACTORS, MKINDS: MKINDS, MSCENES: MSCENES, EXCLUDE: EXCLUDE, LAWS: LAWS, ROUTES: ROUTES, MIX: MIX,
     R_CONTAGIOUS: R_CONTAGIOUS, R_NEAR: R_NEAR,
     dist: dist, inPoly: inPoly, provinceOf: provinceOf, spread: spread, farCities: farCities, fmtN: fmtN,
     TYPES: TYPES, generate: generate

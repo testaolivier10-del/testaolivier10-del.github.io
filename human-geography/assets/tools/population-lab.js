@@ -22,27 +22,15 @@
   });
 
   /* ------------------------------------------------- the transition chart (Test yourself figures and Explore's curves) */
-  var CURVE = [[0.5, 41, 39], [1, 40.5, 37], [2, 38, 15], [3, 22, 8], [4, 11, 9], [5, 8, 11], [5.5, 7.6, 11.6]];
-  function mono(k){
-    var X = CURVE.map(function(p){ return p[0]; }), Y = CURVE.map(function(p){ return p[k]; }), n = X.length, d = [], m = [];
-    for(var i = 0; i < n - 1; i++) d.push((Y[i + 1] - Y[i]) / (X[i + 1] - X[i]));
-    m[0] = d[0]; m[n - 1] = d[n - 2];
-    for(var j = 1; j < n - 1; j++) m[j] = d[j - 1] * d[j] <= 0 ? 0 : (d[j - 1] + d[j]) / 2;
-    for(var q = 0; q < n - 1; q++){ if(d[q] === 0){ m[q] = m[q + 1] = 0; continue; } var a = m[q] / d[q], b = m[q + 1] / d[q], h = a * a + b * b; if(h > 9){ var t = 3 / Math.sqrt(h); m[q] = t * a * d[q]; m[q + 1] = t * b * d[q]; } }
-    return function(x){
-      var i = 0; while(i < n - 2 && x > X[i + 1]) i++;
-      var hh = X[i + 1] - X[i], t = Math.max(0, Math.min(1, (x - X[i]) / hh)), t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * Y[i] + (t3 - 2 * t2 + t) * hh * m[i] + (-2 * t3 + 3 * t2) * Y[i + 1] + (t3 - t2) * hh * m[i + 1];
-    };
-  }
-  var BIRTH = mono(1), DEATH = mono(2);
-  function rateAt(s){ return { cbr: BIRTH(s), cdr: DEATH(s) }; }
+  // The curves, the stage at each road position and the band edges come from the model (review 2026-12-23, M3).
+  function rateAt(s){ return A.rateAt(s); }
+  function edgeX(x, st){ return [x(A.EDGES[st - 1]), x(A.EDGES[st])]; }
   function transSvg(o){
     var x0 = o.x0 || 0, W = o.w, H = o.H, ph = W < 380, L = x0 + (ph ? 28 : 36), R = x0 + W - (o.hide ? 84 : o.corner ? 46 : 8), top = o.top || 26, B = H - 40, mx = 45;
     var x = function(s){ return L + (R - L) * (s - 0.5) / 5; }, y = function(v){ return B - (B - top) * v / mx; };
     var out = [], b = [], d = [];
     for(var k = 0; k <= 100; k++){ var s = 0.5 + 5 * k / 100, rr = rateAt(s); b.push([x(s), y(rr.cbr)]); d.push([x(s), y(rr.cdr)]); }
-    [1, 2, 3, 4, 5].forEach(function(st){ var xa = x(st - 0.5), xb = x(st + 0.5); out.push('<rect class="hug-pl-band' + (st % 2 ? '' : ' is-alt') + (o.stage === st ? ' is-on' : '') + '" x="' + r1(xa) + '" y="' + top + '" width="' + r1(xb - xa) + '" height="' + r1(B - top) + '"/>' + tx((xa + xb) / 2, B + 16, String(st), 'hug-pl-stn' + (o.stage === st ? ' is-on' : ''), 'middle')); });
+    [1, 2, 3, 4, 5].forEach(function(st){ var xe = edgeX(x, st), xa = xe[0], xb = xe[1]; out.push('<rect class="hug-pl-band' + (st % 2 ? '' : ' is-alt') + (o.stage === st ? ' is-on' : '') + '" x="' + r1(xa) + '" y="' + top + '" width="' + r1(xb - xa) + '" height="' + r1(B - top) + '"/>' + tx((xa + xb) / 2, B + 16, String(st), 'hug-pl-stn' + (o.stage === st ? ' is-on' : ''), 'middle')); });
     out.push(tx((L + R) / 2, B + 34, 'stage of the model', 'hug-pl-axl', 'middle'));
     [0, 10, 20, 30, 40].forEach(function(v){ out.push('<line class="hug-pl-grid" x1="' + L + '" x2="' + R + '" y1="' + r1(y(v)) + '" y2="' + r1(y(v)) + '"/>' + tx(L - 5, y(v) + 4, String(v), 'hug-pl-tk', 'end')); });
     var pts = function(a){ return a.map(function(p){ return r1(p[0]) + ',' + r1(p[1]); }); };
@@ -65,7 +53,7 @@
   }
   function posOf(cbr, cdr, stage){
     var best = stage, bd = Infinity;
-    for(var s = Math.max(0.6, stage - 0.49); s <= Math.min(5.4, stage + 0.49); s += 0.02){ var r = rateAt(s), dd = Math.pow(r.cbr - cbr, 2) + Math.pow(r.cdr - cdr, 2); if(dd < bd){ bd = dd; best = s; } }
+    for(var s = Math.max(0.6, A.EDGES[stage - 1] + 0.01); s <= Math.min(5.4, A.EDGES[stage] - 0.01); s += 0.02){ var r = rateAt(s), dd = Math.pow(r.cbr - cbr, 2) + Math.pow(r.cdr - cdr, 2); if(dd < bd){ bd = dd; best = s; } }
     return best;
   }
   /* ============================================================ EXPLORE (tools v2)
@@ -80,7 +68,7 @@
   var UNIT = 0.5;                          // % of the people one drawn figure stands for
   var STG = A.STAGES;
   function tfrE0(s){ var k = Math.max(1, Math.min(4, Math.floor(s))), f = Math.max(0, Math.min(1, s - k)); return { tfr: STG[k].tfr + (STG[k + 1].tfr - STG[k].tfr) * f, e0: STG[k].e0 + (STG[k + 1].e0 - STG[k].e0) * f }; }
-  function bandOf(s){ return Math.max(1, Math.min(5, Math.round(s))); }
+  function bandOf(s){ return A.roadAt(s).stage; }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   var BASE = null;
   function base(){ return BASE || (BASE = A.pyramid(1.9, 78)); }
@@ -213,7 +201,7 @@
       }
       raf = requestAnimationFrame(stp);
     }
-    function rates(s){ var b = Math.round(rateAt(s).cbr), d = Math.round(rateAt(s).cdr), rn = (b - d) / 10; return { b: b, d: d, rni: rn, dbl: rn > 0.05 ? Math.round(70 / rn) : null }; }
+    function rates(s){ return A.roadAt(s); }
 
     /* ---------------------------------------------------- the people pyramid and the town (both tabs) */
     function patterns(){
@@ -248,14 +236,15 @@
       if(on){ for(var j = 0; j < 17; j++) if(on[j] > 0.02){ var yy = p.bot - (j + 1) * p.rowH; hi += '<rect class="plx-hiband' + (st.kind === 'notch' ? ' is-notch' : '') + '" x="' + r1(p.x0 + 4) + '" y="' + r1(yy) + '" width="' + r1(p.labX - p.x0 - 12) + '" height="' + r1(p.rowH) + '" style="opacity:' + Math.min(1, on[j]).toFixed(2) + '"/>'; } }
       EL.hi.innerHTML = hi;
       // the three age brackets with their shares (from the drawn figures)
-      var br = broadOf(m, fm), all = br.all, B = [['young', 0, 2, 'Under 15'], ['work', 3, 12, '15 to 64'], ['old', 13, 16, '65 and over']], o = [];
-      B.forEach(function(b){ var y0 = p.bot - (b[2] + 1) * p.rowH, y1 = p.bot - b[1] * p.rowH, x = p.labX, share = br[b[0]] / all * 100;
+      // whole percents that add to 100 (largest remainder); the town's buildings read the same printed percents
+      var br = broadOf(m, fm), all = br.all, B = [['young', 0, 2, 'Under 15'], ['work', 3, 12, '15 to 64'], ['old', 13, 16, '65 and over']], o = [], P = A.pct100([br.young, br.work, br.old]), PB = { young: P[0], work: P[1], old: P[2] };
+      B.forEach(function(b){ var y0 = p.bot - (b[2] + 1) * p.rowH, y1 = p.bot - b[1] * p.rowH, x = p.labX, share = PB[b[0]];
         o.push('<path class="plx-brk is-' + b[0] + '" d="M' + r1(x) + ' ' + r1(y0 + 2) + ' h-5 V' + r1(y1 - 2) + ' h5"/>');
         var mid = (y0 + y1) / 2, two = y1 - y0 >= f.small * 2 + 18;
         o.push(two ? T_(x + 4, mid - 6, b[3], 'plx-bl is-' + b[0], 'start', f.small) + T_(x + 4, mid + f.small + 9, Math.round(share) + '%', 'plx-bv is-' + b[0], 'start', f.small) : T_(x + 4, mid + f.small * 0.36, b[3] + ' ' + Math.round(share) + '%', 'plx-bl is-' + b[0], 'start', f.small));
       });
       EL.brk.innerHTML = o.join('');
-      return { young: br.young / all * 100, work: br.work / all * 100, old: br.old / all * 100 };
+      return { young: PB.young, work: PB.work, old: PB.old };
     }
     function drawTownStatic(){
       var g = G, t = g.town, f = g.f, o = [];
@@ -290,7 +279,7 @@
       var g = G, f = g.f, c = g.ch, o = [];
       gBg.innerHTML = '<rect class="plx-paper" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>';
       gMid.innerHTML = ''; gTop.innerHTML = ''; EL = {};
-      for(var k = 1; k <= 5; k++){ var xa = sx(k - 0.5), xb = sx(k + 0.5); o.push('<rect class="plx-band' + (k % 2 ? '' : ' is-alt') + '" x="' + r1(xa) + '" y="' + r1(c.y0) + '" width="' + r1(xb - xa) + '" height="' + r1(c.y1 - c.y0) + '"/>' + T_((xa + xb) / 2, c.y0 - 8, 'Stage ' + k, 'plx-stn', 'middle', f.small)); }
+      for(var k = 1; k <= 5; k++){ var xe = edgeX(sx, k), xa = xe[0], xb = xe[1]; o.push('<rect class="plx-band' + (k % 2 ? '' : ' is-alt') + '" x="' + r1(xa) + '" y="' + r1(c.y0) + '" width="' + r1(xb - xa) + '" height="' + r1(c.y1 - c.y0) + '"/>' + T_((xa + xb) / 2, c.y0 - 8, 'Stage ' + k, 'plx-stn', 'middle', f.small)); }
       [0, 20, 40].forEach(function(v){ o.push('<line class="plx-grid" x1="' + r1(c.x0) + '" x2="' + r1(c.x1) + '" y1="' + r1(ry(v)) + '" y2="' + r1(ry(v)) + '"/>' + T_(c.x0 - 5, ry(v) + 4, String(v), 'plx-tk', 'end', f.small)); });
       var b = [], d = [];
       for(var i = 0; i <= 120; i++){ var s = 0.5 + 5 * i / 120, rr = rateAt(s); b.push(r1(sx(s)) + ',' + r1(ry(rr.cbr))); d.push(r1(sx(s)) + ',' + r1(ry(rr.cdr))); }
@@ -347,15 +336,14 @@
       rowsBtn.style.left = r1(p.x0 * k) + 'px'; rowsBtn.style.top = r1(p.top * k) + 'px'; rowsBtn.style.width = r1((p.labX - p.x0 - 8) * k) + 'px'; rowsBtn.style.height = r1((p.bot - p.top) * k) + 'px';
       kindEl.style.left = r1((p.x0 + 2) * k) + 'px'; kindEl.style.top = r1(8 * k) + 'px';
     }
-    function lifeOf(lo){ return lo < 15 ? 'young' : lo < 65 ? 'work' : 'old'; }
     function paintGen(){
       var g = G, f = g.f, y = shown.years, rows = genRows(st.g0, y, st.kind), sh = paintPyr(rows.male, rows.female, rows.on), c = paintTown(sh);
-      var lo = Math.max(0, Math.round(st.g0 * 5 + y)), hi = lo + 9, life = lifeOf(lo), boom = st.kind === 'boom', gone = rows.p >= 17;
+      var lo = Math.max(0, Math.round(st.g0 * 5 + y)), hi = lo + 9, gn = A.genNeed(lo, st.kind), life = gn.life, boom = st.kind === 'boom', gone = rows.p >= 17;
       // the label on the marked rows (the generation's ages), placed beside the pyramid's left edge
       var p = g.pyr, ym = p.bot - (rows.p + 1) * p.rowH;
       EL.lab.innerHTML = gone ? '' : T_(p.x0 + 10, clamp(ym + f.small * 0.36, p.top + f.small, p.bot - 4), lo + ' to ' + hi, 'plx-age' + (boom ? '' : ' is-notch'), 'start', f.small);
       G.drawn = { years: y, lo: lo, life: life, shares: sh };
-      var need = { young: boom ? 'more schools needed' : 'school places to spare', work: boom ? 'more jobs needed' : 'fewer new workers', old: boom ? 'more care needed' : 'less care needed' }[life];
+      var need = gn.text;
       var parts = [{ t: (y ? '+' + Math.round(y) + ' years' : 'Today') + ': the ' + (boom ? 'boom' : 'notch') + ' is ' + lo + ' to ' + hi, role: 'cohort' }, { t: need, role: life }];
       if(gone) parts = [{ t: '+' + Math.round(y) + ' years', role: 'cohort' }, { t: 'the generation has passed the top', role: 'old' }];
       if(st.take) cause.take(boom ? 'A baby boom climbs one row every five years: first it crowds the schools, then the job market, then the care homes.' : 'A notch climbs too: years later there are fewer workers, and fewer parents, for that generation.');

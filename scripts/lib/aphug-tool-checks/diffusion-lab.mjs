@@ -103,7 +103,7 @@ export function recheck(p, c, w, errs) {
     need(fs.every(f => f.role !== 'pull' || f.at === p.figure.to), 'the pull factor is not at the destination');
     void items;
   } else if (p.type === 'kinds') {
-    const sc = model.MSCENES.find(s => text.includes(s.t.split('{')[0].trim()) && new RegExp(s.t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-z]\}/g, '.+?')).test(text));
+    const sc = model.MSCENES.find(s => new RegExp(s.t.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[a-z]\}/g, '.+?')).test(text));
     need(sc && sc.k === g.kind, 'the scene does not match its kind');
     if (!sc) return;
     const K = model.MKINDS[sc.k];
@@ -111,8 +111,13 @@ export function recheck(p, c, w, errs) {
     need(right(stepOf(p, 'kind')) === K.name, `kind key "${right(stepOf(p, 'kind'))}" is not ${K.name}`);
     // Clues the definitions rest on.
     if (sc.k === 'idp') need(/inside Country A|same country/.test(text), 'an IDP scene must say the person stayed in the country');
-    if (sc.k === 'refugee') need(/crossed the border/.test(text) && /recognized/.test(text), 'a refugee scene must cross a border and be recognized');
-    if (sc.k === 'asylum') need(/not yet decided/.test(text), 'an asylum scene must be undecided');
+    if (sc.k === 'refugee') need(/across the border|crossed the border|across the sea|fled to Country [BC]/.test(text) && /recognized|granted .*refugee status|registered them as refugees|gave .*refugee status/.test(text), 'a refugee scene must cross a border and be recognized');
+    if (sc.k === 'asylum') need(/not yet decided|waiting for|is reviewed|hearing is next year/.test(text) && /Country B/.test(text), 'an asylum scene must cross a border and be undecided');
+    if (sc.k === 'step') need(/then|first/.test(text), 'a step scene names the stages');
+    if (sc.k === 'transhumance') need(!/Eastern Plains|South Coast|Lake District|Capital Region|Central Valley|Southern Forest/.test(text), 'transhumance in a lowland province');
+    // no second right kind among the options (review 2026-12-23, M5)
+    for (const k of model.EXCLUDE[sc.k] || []) need(!stepOf(p, 'kind').options.includes(model.MKINDS[k].name), `${K.name} with ${model.MKINDS[k].name} among the options`);
+    need(g.scene === model.MSCENES.indexOf(sc), 'the scene index');
   } else if (p.type === 'ravenstein') {
     const s = p.steps[0], v = g.v;
     let want;

@@ -88,7 +88,7 @@
     { id: 'walk', name: 'Share of people who walk to work or school', short: 'walk to work or school', need: 'Which province should get new sidewalks first?' },
     { id: 'bike', name: 'Share of people who ride a bicycle each week', short: 'ride a bicycle each week', need: 'Which province should get new bike lanes first?' },
     { id: 'bus', name: 'Share of people who take a bus to work or school', short: 'take a bus to work or school', need: 'Which province should get new bus routes first?' },
-    { id: 'garden', name: 'Share of homes with a vegetable garden', short: 'grow vegetables at home', need: 'Which province should get new community gardens first?' },
+    { id: 'garden', name: 'Share of people with a vegetable garden at home', short: 'have a vegetable garden at home', need: 'Which province should get new community gardens first?' },
     { id: 'library', name: 'Share of people who used a public library this year', short: 'used a public library this year', need: 'Which province should get a new library first?' },
     { id: 'market', name: 'Share of people who shop at a weekly market', short: 'shop at a weekly market', need: 'Which province should get a new market hall first?' }
   ];
@@ -166,16 +166,26 @@
 
   /* ------------------------------------------------------------ map scale */
   var LADDER = [
-    { denom: 5000, shows: 'a few streets', what: 'every house and path' },
-    { denom: 25000, shows: 'a neighborhood', what: 'streets, parks and single buildings' },
-    { denom: 100000, shows: 'a city', what: 'main roads, rivers and districts' },
-    { denom: 1000000, shows: 'part of a country', what: 'towns, highways and lakes' },
-    { denom: 5000000, shows: 'a whole country', what: 'provinces and the largest cities' },
+    // what: the detail drawn on this screen (showsAt), so the "?" ladder and Explore use the same words
+    { denom: 5000, shows: 'a few streets', what: 'each house shows' },
+    { denom: 25000, shows: 'a neighborhood', what: 'streets and blocks show, not houses' },
+    { denom: 100000, shows: 'a city', what: 'towns show as patches' },
+    { denom: 1000000, shows: 'part of a country', what: 'towns show as patches' },
+    { denom: 5000000, shows: 'a whole country', what: 'towns show only as dots' },
     { denom: 100000000, shows: 'about half of the world', what: 'continents and countries only' }
   ];
   function ladder(){
     return LADDER.map(function(l){ var km = ev('mapToGround', [1, l.denom]); return { denom: l.denom, kmPerCm: km, across: ev('mul', [10, km]), shows: l.shows, what: l.what }; });
   }
+  /* What a map at 1:D shows, drawn on a screen at 1 cm = 37.8 CSS px (px per ground meter k = 3780 / D). One
+     function for Explore's picture and words and the drill's whys (review 2026-12-23, M1 and should fix 6). */
+  var CM_PX = 37.8;
+  function lod(k){
+    var ramp2 = function(x, a, b){ return Math.max(0, Math.min(1, (x - a) / (b - a))); };
+    return { house: ramp2(k, 0.19, 0.38), street: ramp2(k, 0.035, 0.075), patch: ramp2(k, 0.0011, 0.0021), homePx: 2050 * k };
+  }
+  function showsOf(L){ return L.house >= 0.5 ? 'each house shows' : L.street >= 0.5 ? 'streets and blocks show, not houses' : L.homePx >= 4 ? 'towns show as patches' : 'towns show only as dots'; }
+  function showsAt(d){ return showsOf(lod(CM_PX * 100 / d)); }
   function ratio(d){ return '1:' + grp(d); }
   function grp(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   // Kilometers as text: thousands grouped, at most two decimals, no trailing zeros.
@@ -196,9 +206,10 @@
   function scaleStep(key, label, right, slip, o){
     o = o || {};
     return choiceStep(key, label, SCALES.map(function(s){ return SCALE_NAME[s]; }), SCALES.indexOf(right), SCALES.map(function(s){
-      if(s === right) return o.right || 'Right: ' + (o.unitText || UNIT[right]) + ' is the ' + SCALE_WORD[right] + ' scale.';
+      var note = o.note ? ' ' + o.note : '';
+      if(s === right) return (o.right || 'Right: ' + (o.unitText ? 'this is about ' + o.unitText : 'each value describes ' + UNIT[right]) + ', so it is at the ' + SCALE_WORD[right] + ' scale.') + note;
       if(slip && s === slip.scale) return slip.why;
-      return (o.unitText ? 'This is about ' + o.unitText : 'Each value describes ' + UNIT[right]) + ', which is the ' + SCALE_WORD[right] + ' scale, not the ' + SCALE_WORD[s] + ' scale.';
+      return (o.unitText ? 'This is about ' + o.unitText : 'Each value describes ' + UNIT[right]) + ', so it is at the ' + SCALE_WORD[right] + ' scale, not the ' + SCALE_WORD[s] + ' scale.' + note;
     }), o.practice || '5.A', { fixed: true, hint: o.hint });
   }
 
@@ -276,11 +287,12 @@
       { value: ev('sub', [tp.value, nat]), why: 'That is the gap between the ' + tp.name + ' and the national figure. The question asks for the highest province minus the lowest province.' },
       { value: ev('sub', [nat, bp.value]), why: 'That is the gap between the national figure and the ' + bp.name + '. Use the highest province minus the lowest province.' }
     ];
+    // Four reasons of about the same length (within 5%), so the key is not picked out by its length.
     var hide = [
-      { t: 'The national figure averages every province, so it hides the gap between them.', w: 'Right. One number for the whole country is an average of its provinces (weighted by their populations), so the ' + tp.name + ' and the ' + bp.name + ' both disappear into ' + pct(nat) + '.' },
-      { t: 'The national figure leaves out the ' + tp.name + '.', w: 'Every province is counted in the national figure. It is an average, so it hides the ' + tp.name + '\'s high value rather than leaving it out.' },
-      { t: 'The national figure is drawn at a smaller map scale.', w: 'Map scale is how much a map shrinks the ground; it does not change a number. The national figure is an average of the provinces.' },
-      { t: 'The provinces are at the global scale.', w: 'Provinces are parts of one country: the local (subnational) scale, not the global scale.' }
+      { t: 'It averages all eight provinces, weighted by their people, so the ' + tp.name + '\'s high share is pulled toward the rest.', w: 'Right. One number for the whole country is an average of its provinces (weighted by their populations), so the ' + tp.name + ' and the ' + bp.name + ' both disappear into ' + pct(nat) + '.' },
+      { t: 'It leaves the ' + tp.name + ' out of the national count, so the figure describes only the other seven provinces of Country A.', w: 'Every province is counted in the national figure. It is an average, so it hides the ' + tp.name + '\'s high value rather than leaving it out.' },
+      { t: 'It comes from a map drawn at a smaller map scale than the province map, so the ' + tp.name + '\'s value was rounded down.', w: 'Map scale is how much a map shrinks the ground; it does not change a number. The national figure is an average of the provinces.' },
+      { t: 'It is global-scale data that describe the whole world, so none of Country A\'s eight provinces is part of that figure.', w: 'The national figure describes one country, Country A: the national scale, not the global scale. All eight provinces are part of it.' }
     ];
     var ask = r.pick(SCALES), qs = {}, qWhy = [];
     SCALES.forEach(function(s){ qs[s] = s === 'local' ? v.need : QUESTION_AT[s]; });
@@ -314,20 +326,36 @@
   function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
   function chainLink(ch, i, j){ return cap(ch.nodes[i].text) + ', so ' + ch.steps.slice(i, j).join(', so ') + '.'; }
   function pairs(ch){ var out = []; for(var i = 0; i < ch.nodes.length; i++) for(var j = i + 1; j < ch.nodes.length; j++) if(ch.nodes[i].scale !== ch.nodes[j].scale) out.push([i, j]); return out; }
+  /* The wrong sentences (review 2026-12-23, M2): two of them use the very same clauses as the key, so they are just as
+     long. The chain run backward (the same clauses, last first) and the right clauses with the last two swapped (so the
+     effect comes before its cause and the sentence ends on a middle step); for a pair one step apart, the cause joined
+     to a step from elsewhere in the chain. At most one short option: the chain cut before the effect, or the cause
+     with only its own reason. */
+  function chainOptions(ch, i, j){
+    var a = ch.nodes[i], b = ch.nodes[j], seq = ch.steps.slice(i, j), link = chainLink(ch, i, j);
+    var opts = [{ t: link, w: 'Right. It starts from ' + a.text + ', names every step between, and ends at ' + b.text + '.' }];
+    var back = seq.slice().reverse().concat([a.text]);
+    opts.push({ t: cap(back[0]) + ', so ' + back.slice(1).join(', so ') + '.', w: 'This uses the right steps but runs them backward: ' + a.text + ' comes first, and ' + b.text + ' follows from it.' });
+    if(seq.length >= 2){
+      var sw = seq.slice(); var n = sw.length; var t = sw[n - 1]; sw[n - 1] = sw[n - 2]; sw[n - 2] = t;
+      opts.push({ t: cap(a.text) + ', so ' + sw.join(', so ') + '.', w: 'The steps are right but two are in the wrong order: "' + seq[n - 2] + '" comes before "' + seq[n - 1] + '", so the sentence should end at ' + b.text + '.' });
+      opts.push({ t: chainLink(ch, i, j - 1), w: 'This is a true part of the chain, but it stops at ' + ch.nodes[j - 1].text + ' and never reaches ' + b.text + '.' });
+    } else {
+      var k = i + 1 < ch.steps.length ? i + 1 : i - 1;
+      opts.push({ t: cap(a.text) + ', so ' + ch.steps[k] + '.', w: k > i ? 'This jumps past the effect: "' + ch.steps[k] + '" comes after ' + b.text + ', so it never shows how ' + a.text + ' leads to ' + b.text + '.' : 'This names a step that comes before ' + a.text + ', so it never shows how ' + a.text + ' leads to ' + b.text + '.' });
+      opts.push({ t: cap(a.text) + ' because ' + a.why + '.', w: 'This only explains the cause. It never says how it leads to ' + b.text + ', so the link between the two scales is missing.' });
+    }
+    return opts;
+  }
   function chain(r, ctx){
     var ch = ctx.chain, pr = r.pick(pairs(ch)), i = pr[0], j = pr[1], a = ch.nodes[i], b = ch.nodes[j];
-    var link = chainLink(ch, i, j);
-    var opts = [{ t: link, w: 'Right. It starts from ' + a.text + ', names every step between, and ends at ' + b.text + '.' },
-      { t: cap(b.text) + ', so ' + a.text + '.', w: 'This runs the chain backward: ' + a.text + ' comes first, and ' + b.text + ' follows from it.' },
-      j - i >= 2 ? { t: chainLink(ch, i, j - 1), w: 'This is a true part of the chain, but it stops at ' + ch.nodes[j - 1].text + ' and never reaches ' + b.text + '.' }
-        : { t: cap(a.text) + ' because ' + a.why + '.', w: 'This only explains the cause. It never says how it leads to ' + b.text + ', so the link between the two scales is missing.' },
-      { t: 'Maps of ' + ch.place + ' are drawn at a larger map scale, so ' + b.text + '.', w: 'Map scale is the ratio between a map and the ground. It shows places in more or less detail; it causes nothing.' }];
+    var link = chainLink(ch, i, j), opts = chainOptions(ch, i, j);
     return {
       type: 'chain', ctx: ctx.id, topic: ctx.topic, pair: [i, j],
       text: '<p>' + ch.setup + '</p><p><b>Cause:</b> ' + a.text + '. <b>Effect:</b> ' + b.text + '.</p>',
       steps: [
-        scaleStep('from', 'At what scale is the cause, "' + a.text + '"?', a.scale, null, { unitText: a.unit, practice: '5.A' }),
-        scaleStep('to', 'At what scale is the effect, "' + b.text + '"?', b.scale, null, { unitText: b.unit, practice: '5.A' }),
+        scaleStep('from', 'At what scale is the cause, "' + a.text + '"?', a.scale, null, { unitText: a.unit, practice: '5.A', note: a.note }),
+        scaleStep('to', 'At what scale is the effect, "' + b.text + '"?', b.scale, null, { unitText: b.unit, practice: '5.A', note: b.note }),
         choiceStep('link', 'Which sentence explains how the ' + SCALE_WORD[a.scale] + ' cause leads to the ' + SCALE_WORD[b.scale] + ' effect?', opts.map(function(o){ return o.t; }), 0, opts.map(function(o){ return o.w; }), '5.B')
       ],
       solution: ['The cause, ' + a.text + ', is ' + SCALE_WORD[a.scale] + ': it is about ' + a.unit + '.', 'The effect, ' + b.text + ', is ' + SCALE_WORD[b.scale] + ': it is about ' + b.unit + '.', 'The link, with every step: ' + link]
@@ -357,10 +385,11 @@
     var coarse = SCALES.indexOf(src.scale) < SCALES.indexOf(q.scale), partial = src.cover < q.cover;
     return coarse !== partial ? (coarse ? 'coarse' : 'partial') : null;
   }
-  var LIMIT_COARSE = 'Each value in the source covers a bigger area than the question asks about, so it hides the differences inside that area.';
-  var LIMIT_FINE = 'The source covers only part of the area the question asks about, so it cannot speak for the whole of it.';
-  var LIMIT_MAP = 'The source\'s map scale is too small, so its numbers are less accurate.';
-  var LIMIT_NONE = 'The source is at the scale the question needs, so scale is not a limitation.';
+  // The four limitations are about the same length (within 5%), so the key is never the longest or shortest.
+  var LIMIT_COARSE = 'Each value in the source covers a bigger area than the question asks about, so it hides the differences inside each area.';
+  var LIMIT_FINE = 'The source covers only part of the area the question asks about, so it cannot speak for all of the area it asks about.';
+  var LIMIT_MAP = 'The source is drawn at too small a map scale, so each of its numbers is rounded and less exact than the question needs.';
+  var LIMIT_NONE = 'The source is already at the scale of analysis the question needs, so the scale of its data is no limitation here at all.';
   function limit(r, ctx){
     var q0 = r.pick(ctx.questions.filter(function(x){ return SOURCES.some(function(s){ return misfit(x, s); }); }));
     var src = r.pick(SOURCES.filter(function(s){ return misfit(q0, s); }));
@@ -405,11 +434,18 @@
       return i === larger ? 'Right. The smaller denominator (' + grp(me) + ') shrinks the ground less, so the map shows a smaller area in more detail: a larger scale.' :
         'A larger denominator (' + grp(me) + ') means each centimeter stands for more ground: a smaller-scale map that shows a bigger area with less detail.';
     });
-    var ask = r() < 0.5 ? 'detail' : 'area';
-    var dOpts = lw.slice(), dCorrect = ask === 'detail' ? larger : 1 - larger;
+    /* The third question (review 2026-12-23, M1): "streets of one town" only when Explore's own words show streets on
+       the larger-scale map and not on the other (1:50,000 or larger against 1:200,000 or smaller); otherwise which map
+       shows a smaller area in more detail, or which covers more ground. */
+    var lo = Math.min(m1, m2), hi = Math.max(m1, m2), streetsOk = /street|house/.test(showsAt(lo)) && !/street|house/.test(showsAt(hi));
+    var ask = r() < 0.5 ? (streetsOk ? 'streets' : 'detail') : 'area';
+    var dOpts = lw.slice(), dCorrect = ask === 'area' ? 1 - larger : larger;
     var dWhy = [0, 1].map(function(i){
-      return i === dCorrect ? (ask === 'detail' ? 'Right: the larger-scale map shows a small area in detail, such as the streets of one town.' : 'Right: the smaller-scale map covers more ground, such as a whole country, with less detail.') :
-        (ask === 'detail' ? 'This is the smaller-scale map: it covers more ground with less detail, so a town\'s streets would be too small to show.' : 'This is the larger-scale map: it shows a small area in detail, so it covers less ground.');
+      if(ask === 'streets') return i === dCorrect ? 'Right: at ' + ratio(lo) + ' ' + showsAt(lo) + ', while at ' + ratio(hi) + ' ' + showsAt(hi) + '.' :
+        'At ' + ratio(hi) + ' ' + showsAt(hi) + ': this smaller-scale map covers more ground, so a town\'s streets are too small to show.';
+      if(ask === 'detail') return i === dCorrect ? 'Right: the larger-scale map (' + ratio(lo) + ') shrinks the ground less, so it shows a smaller area in more detail.' :
+        'This is the smaller-scale map (' + ratio(hi) + '): it shrinks the ground more, so it shows a bigger area in less detail.';
+      return i === dCorrect ? 'Right: the smaller-scale map covers more ground, such as a whole country, with less detail.' : 'This is the larger-scale map: it shows a small area in detail, so it covers less ground.';
     });
     return {
       type: 'mapscale', ctx: ctx.id, topic: ctx.topic, denom: d, cm: cm, m1: m1, m2: m2,
@@ -417,7 +453,7 @@
       steps: [
         { kind: 'num', key: 'ground', label: 'How far apart are the towns on the ground, in kilometers?', unit: 'km', cell: M.cell(ans, 1e-3, mis, 1e-6), practice: '3.A', hint: 'Map cm × ' + grp(d) + ' gives ground cm; 100,000 cm make 1 km.' },
         choiceStep('larger', 'Map 1 is ' + ratio(m1) + ' and Map 2 is ' + ratio(m2) + '. Which is the larger-scale map?', lw, larger, why, '3.A', { fixed: true }),
-        choiceStep('detail', ask === 'detail' ? 'Which of the two maps could show the streets of one town?' : 'Which of the two maps covers more ground?', dOpts, dCorrect, dWhy, '3.A', { fixed: true })
+        choiceStep('detail', ask === 'streets' ? 'Which of the two maps could show the streets of one town?' : ask === 'detail' ? 'Which of the two maps shows a smaller area in more detail?' : 'Which of the two maps covers more ground?', dOpts, dCorrect, dWhy, '3.A', { fixed: true })
       ],
       solution: [
         cm + ' cm × ' + grp(d) + ' = ' + grp(cm * d) + ' cm on the ground; ÷ 100,000 = ' + km(ans) + ' km.',
@@ -443,6 +479,6 @@
     UNIT: UNIT, UNIT_SHORT: UNIT_SHORT, REGIONS: REGIONS, REGION_BASES: REGION_BASES, PROVINCES: PROVINCES, VARIABLES: VARIABLES,
     CLASSES: CLASSES, CASES: CASES, SOURCES: SOURCES, misfit: misfit, LIMIT: { coarse: LIMIT_COARSE, fine: LIMIT_FINE, map: LIMIT_MAP, none: LIMIT_NONE },
     classOf: classOf, pct: pct, grp: grp, km: km, ratio: ratio, dataset: dataset, nationalOf: nationalOf, views: views, regionalSpec: regionalSpec,
-    ladder: ladder, top: top, bottom: bottom, range: range, generate: generate, pairs: pairs, chainLink: chainLink
+    ladder: ladder, lod: lod, showsOf: showsOf, showsAt: showsAt, CM_PX: CM_PX, top: top, bottom: bottom, range: range, generate: generate, pairs: pairs, chainLink: chainLink
   });
 })(typeof window !== 'undefined' ? window : globalThis);

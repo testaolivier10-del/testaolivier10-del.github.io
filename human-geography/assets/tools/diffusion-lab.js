@@ -339,7 +339,7 @@
       G.drawn = { n: n, t: t, kind: kind };
       var k = Math.floor(t + 1e-6), parts;
       var what = { relocation: ['the hearth: one village', 'movers carry it far away', 'the places between skip it', 'the places between skip it'],
-        contagious: ['the hearth', 'the nearest places first', 'then their neighbors', 'the far corners last'],
+        contagious: ['the hearth', 'the nearest places first', 'then their neighbors', 'still spreading outward'],
         hierarchical: ['it starts in the capital', 'every big city next', 'then the towns', 'villages last, even nearby ones'],
         stimulus: ['the hearth', 'neighbors change the idea', 'each place makes its own version', 'the idea spread, changed'] }[kind][Math.min(3, k - 1)];
       if(g.phone) what = { 'villages last, even nearby ones': 'villages last', 'each place makes its own version': 'own versions', 'neighbors change the idea': 'changed by neighbors', 'the places between skip it': 'places between skipped', 'movers carry it far away': 'movers carry it far' }[what] || what;

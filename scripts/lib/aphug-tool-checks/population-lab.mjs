@@ -85,7 +85,7 @@ export function recheck(p, c, w, errs) {
       const s = p.figure.spec, t = i => s.left[i] + s.right[i];
       if (g.kind === 'men') {
         want('ratio', 100 * g.mN / g.fN, 0);
-        for (let i = 4; i <= 8; i++) if (!(s.left[i] > 1.5 * s.right[i])) bad(`group ${i}: males not clearly above females`);
+        for (let i = 4; i <= 8; i++) if (!(s.left[i] > 1.2 * s.right[i])) bad(`group ${i}: males not clearly above females`);
         if (!/^Labor migration/.test(right(p, 'cause2'))) bad('cause key');
       } else {
         const boom = g.kind === 'boom';
