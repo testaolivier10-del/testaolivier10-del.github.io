@@ -9,7 +9,7 @@
 import { frame, sweep } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const TYPES = ['dominant', 'nash', 'best', 'change'];
+export const TYPES = ['dominant', 'nash', 'best', 'change', 'sequential', 'cartel'];
 
 /* Own arithmetic: payoffs after a change, best responses, strict dominance, Nash, joint. */
 export function paysOf(spec) {
@@ -51,10 +51,9 @@ export function recheck(p, c, w, errs) {
     const pr = p.steps.find(x => x.key === 'proof');
     const who = s.players.findIndex(q => pr.label.includes(q.name));
     const d = domOf(P, who), r = right(pr);
-    // Both comparisons in the right answer, each with both numbers.
-    for (const o of [0, 1]) need(r.includes(`chooses ${s.players[1 - who].strategies[o]}`) && r.includes(String(own(P, who, 0, o))) && r.includes(String(own(P, who, 1, o))), `proof: comparison ${o} missing`);
-    need(d == null ? /no dominant strategy/.test(r) : r.includes(`dominant strategy is ${s.players[who].strategies[d]}`), 'proof: the conclusion is wrong');
-    need(pr.options.filter(o => /;/.test(o) && /chooses .*; if/.test(o)).length === 1, 'proof: more than one option gives both comparisons');
+    // Both comparisons in the right answer, each with both numbers, and the right conclusion.
+    for (const o of [0, 1]) need(r.includes(s.players[1 - who].strategies[o]) && r.includes(String(own(P, who, 0, o))) && r.includes(String(own(P, who, 1, o))), `proof: comparison ${o} missing`);
+    need(d == null ? /no dominant strategy|no strategy is dominant/.test(r) : (r.includes(`dominant strategy is ${s.players[who].strategies[d]}`) || r.includes(`${s.players[who].strategies[d]} is dominant`)), 'proof: the conclusion is wrong');
   }
   if (p.type === 'best') {
     const b = p.steps.find(x => x.key === 'best').spec.ask.best, g = p.steps.find(x => x.key === 'gain');
@@ -62,8 +61,37 @@ export function recheck(p, c, w, errs) {
     need(g.cell.answer === own(P, b.player, bb, b.given) - own(P, b.player, 1 - bb, b.given), 'gain: wrong answer');
   }
   if (p.type === 'nash') {
-    const j = jointOf(P), isN = nashOf(P).some(x => x[0] === j[0] && x[1] === j[1]), r = right(p.steps.find(x => x.key === 'stable'));
-    need(isN ? r.startsWith('Yes') : r.startsWith('No: at'), 'stable: the key does not match whether the joint cell is Nash');
+    const j = jointOf(P), n0 = s.players[0].name, n1 = s.players[1].name, r = right(p.steps.find(x => x.key === 'stable'));
+    const m0 = bestOf(P, 0, j[1]) !== j[0], m1 = bestOf(P, 1, j[0]) !== j[1];
+    const want = !m0 && !m1 ? /^Neither firm/ : m0 && m1 ? /^Both firms/ : m0 ? new RegExp('^Only ' + n0) : new RegExp('^Only ' + n1);
+    need(want.test(r), 'stable: the key does not say who gains by switching from the joint cell');
+  }
+  if (p.type === 'sequential') {
+    const L = p.leader, F = 1 - L, rep = [0, 1].map(a => (own(P, F, 0, a) > own(P, F, 1, a) ? 0 : 1));
+    for (const a of [0, 1]) need(own(P, F, 0, a) !== own(P, F, 1, a), 'sequential: the follower has a tie');
+    const v = [0, 1].map(a => own(P, L, a, rep[a])), pick = v[0] > v[1] ? 0 : 1, end = L === 0 ? [pick, rep[pick]] : [rep[pick], pick];
+    need(v[0] !== v[1], 'sequential: the leader has a tie');
+    const plan = right(p.steps.find(x => x.key === 'plan')), F_ = s.players[F], L_ = s.players[L];
+    need(plan === `${F_.name} answers ${L_.strategies[0]} with ${F_.strategies[rep[0]]} and ${L_.strategies[1]} with ${F_.strategies[rep[1]]}.`, 'sequential: the plan key is wrong');
+    const name = c2 => `(${s.players[0].strategies[c2[0]]}, ${s.players[1].strategies[c2[1]]})`;
+    need(right(p.steps.find(x => x.key === 'end')) === name(end), 'sequential: the end key is wrong');
+    const n = nashOf(P); need(n.length === 1, 'sequential: the simultaneous game has not one Nash equilibrium');
+    const vN = L === 0 ? P[n[0][0]][n[0][1]][0] : P[n[0][0]][n[0][1]][1], vE = L === 0 ? P[end[0]][end[1]][0] : P[end[0]][end[1]][1];
+    need(p.steps.find(x => x.key === 'edge').cell.answer === vE - vN, 'sequential: the edge is wrong');
+    need(vE >= vN, 'sequential: moving first cannot hurt the leader when the game has one Nash equilibrium');
+  }
+  if (p.type === 'cartel') {
+    const f = p.fine, Q = s.payoffs.map(r2 => r2.map(c2 => [c2[0], c2[1]]));
+    Q[0][1][0] -= f; Q[0][1][1] += f; Q[1][0][0] += f; Q[1][0][1] -= f;
+    const st = p.steps.find(x => x.key === 'nash').spec;
+    need(JSON.stringify(st.payoffs) === JSON.stringify(Q) && !st.change, 'cartel: the matrix step does not show the payoffs after the fine');
+    need(s.payoffs[0][0][0] === s.payoffs[0][0][1] && s.payoffs[0][1][0] === s.payoffs[1][0][1] && s.payoffs[1][1][0] === s.payoffs[1][1][1], 'cartel: the game is not symmetric');
+    const d = domOf(Q, 0), holds = d === 1;
+    need(d != null && domOf(Q, 1) === d, 'cartel: one strategy is not dominant for both');
+    need(holds === p.holds, 'cartel: holds disagrees with own arithmetic');
+    const n = nashOf(Q); need(n.length === 1 && n[0][0] === d && n[0][1] === d, 'cartel: the Nash equilibrium is not where both play the dominant strategy');
+    const r = right(p.steps.find(x => x.key === 'holds'));
+    need(r.includes(` ${Q[1][1][0]} by keeping it and ${Q[0][1][0]} by cheating`) && r.includes(` ${Q[1][0][0]} by keeping and ${Q[0][0][0]} by cheating`) && r.endsWith(holds ? 'the cartel holds.' : 'the cartel breaks down.'), 'cartel: the holds key is wrong');
   }
   if (p.type === 'change') {
     const ch = p.change, s1 = p.steps.find(x => x.key === 'nash').spec, P1 = paysOf(s1);
@@ -78,9 +106,10 @@ export function recheck(p, c, w, errs) {
     }
     const before = nashOf(P), after = nashOf(P1), r = right(p.steps.find(x => x.key === 'moved'));
     const name = c2 => `(${s.players[0].strategies[c2[0]]}, ${s.players[1].strategies[c2[1]]})`;
-    if (same(before, after)) need(r.includes('stays at ' + name(before[0])), 'moved: should say it stays');
-    else if (!after.length) need(/No cell/.test(r), 'moved: should say no equilibrium');
-    else need(after.every(a => r.includes(name(a))) && !r.includes('stays'), 'moved: the new equilibrium is not named');
+    const tail = r.split('after the policy')[1] || '';
+    if (same(before, after)) need(tail.includes('still ' + name(before[0])), 'moved: should say it stays');
+    else if (!after.length) need(/no cell is one/.test(tail), 'moved: should say no equilibrium');
+    else need(after.every(a => tail.includes(name(a))) && !tail.includes('still'), 'moved: the new equilibrium is not named');
   }
 }
 
