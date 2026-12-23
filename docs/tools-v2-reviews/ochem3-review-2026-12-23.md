@@ -1,0 +1,174 @@
+# Review: Reagent Roadmap v2 and Synthesis Trainer v2 (ochem3), 2026-12-23
+
+Branch `claude/tools-v2-ochem3` at d09053ce8. Lean review with an ochem accuracy check. Briefs:
+`docs/tools-v2-ochem-reagent-roadmap-brief.md`, `docs/tools-v2-ochem-synthesis-brief.md`.
+
+## Verdict: BLOCK
+
+The graph itself (`reagent-roadmap-data.js`, 28 groups, 137 expanded edges, 66 reagents) is sound: every road,
+reagent line, regio and stereo note and example was read and is correct at course level (notes below). What is
+wrong is the layer v2 adds on top of it: **the real molecules drawn on the roads**. Explore draws the wrong product
+on about a third of the roads, the route tab names impossible intermediates, and two problem families teach a
+false reaction. These are content errors on the main picture, so they block.
+
+Checked by: replaying every Explore road (121) and every route-tab route (496 keeping the skeleton, 577 without)
+through the tool's own `pickFam` / `inFam`; dumping all 380 generated questions (147 rx, 151 prod, 82 way); all 795
+generated synthesis routes (read all 58 five step and 112 four step ones, sampled the rest); all 362 Which order
+pairs; every single step the synthesis engine accepts (307); browser at 390 and 1440, light and dark (no console
+errors, no sideways scroll). `node --test scripts/test/ochem-roadmap-v2.test.mjs` 14/14 pass,
+`scripts/test/synthesis-trainer.test.mjs` 11/11 pass: the tests check that a molecule is drawn, not that it is the
+right one.
+
+## Must fix (all touch content, so all get the recheck)
+
+### M1. Explore, One step: the reaction card draws the wrong product (Reagent Roadmap)
+`tapRoad` takes the start molecule from `pickFam(group, all patterns)` with no regard to the edge's `needs`, and
+looks the product up on the SAME skeleton even when the road makes or breaks a C–C bond (`e.cc`) or joins a
+second molecule (`final`). Seen in the browser (390 and 1440, both themes) and in the replay:
+
+| Road tapped | Shown | Right |
+| --- | --- | --- |
+| alkene → 1° alcohol (BH₃·THF; H₂O₂, HO⁻) | but-2-ene → **butan-1-ol** | but-2-ene gives butan-2-ol; the road needs a terminal alkene (but-1-ene → butan-1-ol) |
+| alkene → 1° halide (HBr, ROOR) | but-2-ene → **1-bromobutane** | needs but-1-ene; but-2-ene gives 2-bromobutane |
+| alkyne → aldehyde (R₂BH) | but-2-yne → **butanal** | needs but-1-yne |
+| alkene → ketone (O₃; Me₂S) | but-2-ene → **butanone** | but-2-ene gives 2 CH₃CHO; a ketone needs 11/tri/tetra |
+| alkene → aldehyde (O₃) | but-2-ene → **butanal** | 2 acetaldehyde |
+| alkene → acid (O₃; H₂O₂) | but-2-ene → **butanoic acid** | 2 acetic acid |
+| alkene → 3° halide / 3° alcohol | but-2-ene → "3° alkyl halide" / "3° alcohol" | but-2-ene cannot; needs 2-methylpropene |
+| 1° halide → acid (Mg; CO₂) | 1-bromobutane → **butanoic acid** | pentanoic acid |
+| 1° halide → nitrile (NaCN) | 1-bromobutane → **butanenitrile** | pentanenitrile |
+| 1° halide → alkyne (acetylide) | 1-bromobutane → **but-2-yne** | hex-1-yne |
+| 1° halide → alkane (R′₂CuLi) | 1-bromobutane → **butane** | pentane |
+| 1°/2° halide → 2° alcohol (Mg; CH₃CHO) | → **butan-2-ol** | hexan-2-ol / 3-methylpentan-2-ol |
+| 3° halide → 3° alcohol (first edge is Mg; acetone) | tBuBr → **tert-butyl alcohol** | 2,3,3-trimethylbutan-2-ol |
+| aldehyde → 2° alcohol (EtMgBr) | butanal → **butan-2-ol** | hexan-3-ol |
+| aldehyde → alkene (Wittig) | butanal → **but-2-ene** | pent-1-ene |
+| ketone → ester (mCPBA) | butanone → **a butanoate ester** | ethyl acetate |
+| ketone → acid (haloform) | butanone → **butanoic acid** | propanoic acid |
+| acid chloride → ketone (R′₂CuLi) | butanoyl chloride → **butanone** | pentan-2-one |
+| nitrile → ketone (CH₃MgBr) | butanenitrile → **butanone** | pentan-2-one |
+| epoxide → 2° alcohol (first edge CH₃MgBr) | 2,3-dimethyloxirane → **butan-2-ol** | 3-methylbutan-2-ol |
+| 1°/2° alcohol → ester (CH₃COCl) | butan-1-ol → **a butanoate ester** | butyl acetate (the alcohol is the O-side) |
+| 3° alcohol → ester | tBuOH → **a 2-methylpropanoate ester** | tert-butyl acetate |
+| amine → amide (CH₃COCl) | butan-1-amine → **butanamide** | N-butylacetamide |
+| ether → 1°/3° halide | anisole → "1° / 3° alkyl halide" | anisole + HI gives phenol + CH₃I; not a 3° halide |
+
+Fix: in Explore pick the start molecule that satisfies the drawn edge's `needs` (try each family until
+`through(e, [m.p])` is non-empty), and for `cc` and `final` edges draw the edge's own `ex` (or a generic card),
+never a same-skeleton lookup. The 23 replayed road ids are in the table; replay all 121 after the fix.
+
+### M2. Explore, A route: intermediates named that the step cannot give (Reagent Roadmap)
+`routeWords` uses the start family with all patterns and never narrows to the drawn molecule's `p` (`molWalk`,
+which does narrow, is defined but never called). 155 route instances keeping the skeleton show a molecule the next
+step cannot act on (12 distinct cases), e.g. alkyne → 1° alcohol: "but-2-yne → Lindlar → but-2-ene → BH₃ →
+**butan-1-ol**"; alkene → 1° halide: "but-2-ene → HBr, ROOR → **1-bromobutane**"; ketone/alkyne → amide:
+"butan-2-amine → CH₃COCl → **butanamide**". Without "keeping the skeleton" the C–C steps add the M1 errors. Fix:
+walk the route with the molecule's own pattern (use `molWalk`, or the synthesis engine's `mk` narrowing), choose the
+family that can make every step, and fall back to group names only when none can.
+
+### M3. Amine acylation makes the wrong amide (both tools)
+`amn-acyl` (amine + R′COCl) looks up `amide` on the same skeleton, which is the 1° amide of that acid. So:
+- Synthesis Trainer: **37 of the 795 generated problems** end in it, e.g. "propane → … → propan-1-amine → CH₃COCl →
+  **propanamide**", "butanone → butan-2-amine → CH₃COCl → **butanamide**". Shown: propanamide; right:
+  N-propylacetamide (and N-(butan-2-yl)acetamide). This teaches that acylating RCH₂NH₂ gives RCONH₂.
+- Any Forward route can also "reach" such a target that way, since `isGoal` compares names.
+- Roadmap route tab: same (M2).
+Fix: give `amn-acyl` (and every `final` join step except where the family has the joined product, like acetanilide)
+no molecule on the family, so the generator drops those targets; or add the N-acyl products to the families.
+
+### M4. Hydroboration of 1-phenylpropene gives 1-phenylpropan-1-ol (both tools)
+PhPr family: `ene-hydroboration-2` on 1-phenylpropene looks up the only 2° alcohol on the skeleton,
+1-phenylpropan-1-ol. Right: BH₃ puts B on C2 (away from the ring), so 1-phenylpropan-2-ol. Shown in:
+- Roadmap "Which way does it go?": `wy:…1-phenylpropene…ene-hydroboration-2` keys **1-phenylpropan-1-ol**, the same
+  answer as acid hydration and oxymercuration in the two questions beside it, so the item teaches that
+  hydroboration is Markovnikov here. Also "Name the product" (`pr:` same spec).
+- Synthesis bench (PhPr skeleton) offers BH₃ on 1-phenylpropene and draws 1-phenylpropan-1-ol (checked in the
+  browser: three bottles, one flask).
+Fix: `ban: { 'ene-hydroboration-2': … }` on PhPr, or add 1-phenylpropan-2-ol with `via: ['ene-hydroboration-2']`.
+
+### M5. Acid chloride + R′₂NH drawn as the 1° amide (both tools)
+`acl-amide` is written "R′₂NH (2 equiv, or 1 equiv + pyridine)" (roadmap example: diethylamine), and the families
+draw the product as the 1° amide (propanamide, butanamide, benzamide). Shown in Roadmap Name the product and Name the
+reagent (`R′₂NH` → propanamide), and in the Synthesis Trainer's bench, Which order and Backward labels (only Forward
+adds "(with NH₃)" after the pick). The generated routes then dehydrate that amide with SOCl₂ to the nitrile, which a
+3° amide cannot do. Fix: show `P.with` / `SD.WITH` (NH₃) wherever `rxText(acl-amide)` is shown on a family molecule,
+in both tools; or write the edge as "NH₃ (or R′NH₂, R′₂NH)".
+
+### M6. Plan a route through the Birch reduction (Reagent Roadmap)
+53 of the 389 Plan a route problems (14%) can only be solved through `ar-birch` (benzene → "alkene", gives `12`,
+`tri`), every one of them keyed that way. Five of them are impossible: arene, nitroarene, aniline, diazonium and
+aryl halide → **alkyne** ("Birch, then Br₂, then excess NaNH₂": the alkyne would be cyclohexyne; the dibromide of
+a cyclohexadiene eliminates back toward benzene). "→ 3° halide" and "→ 3° alcohol" from an unsubstituted ring are
+also not possible. Content predates v2 but the pool is v2's and the review was asked to verify keys. Fix: give the
+Birch product its own pattern (`ring`) that `ene-alkyne` (and `ene-hx-3`, `ene-h3o-3`, `ene-oxy-3`) do not take,
+or bar Birch from Plan routes.
+
+### M7. Drawn structure does not match its name (both tools)
+C5yne family: "pentan-2-one and pentan-3-one (a mixture)" is drawn as pentan-2-one only (`CH3COCH2CH2CH3`).
+Shown in Roadmap Name the reagent / Name the product / Which way, and the synthesis bench (pent-2-yne + HgSO₄).
+Fix: draw both, or show text only for the mixture.
+
+## Should fix (no recheck)
+
+1. **"Which way does it go?" is mostly not a regio or stereo call.** Of 82, about 30 are (Markovnikov vs
+   anti-Markovnikov on propene, but-1-ene, 2-methylpropene, styrene; HgSO₄ vs R₂BH on terminal alkynes; Lindlar vs
+   Na/NH₃ on two alkynes); the rest are "which reagent gives what" (NaOH vs NaN₃ on 1-bromobutane, NaBH₄ vs
+   NaBH₃CN on ketones), a copy of Name the product. No syn vs anti question at all (no cis vs trans diol, no meso
+   vs racemate) although the brief and point 2 of `ochem-lean3-v2` claim it. Either rename the kind or build the
+   stereo calls the data already carries (cyclohexene: OsO₄ cis diol vs epoxide then H₃O⁺ trans diol; cis/trans
+   but-2-ene + OsO₄ meso vs racemic; Zaitsev vs Hofmann). Depth of true regio/stereo items: about 30 on 7 molecules.
+2. **Which order? is a recognition drill, not an ordering one.** All 362 pairs are "the second reagent does not
+   react with the start at all" (`elsewhere`); none is a real order trap (nitrate then reduce vs FC on aniline,
+   oxidize before or after a Grignard). Some reasons say "Not a reaction of alkyne in this course" for HBr/ROOR or
+   H₂O, H₂SO₄ on an alkyne, and "Not a reaction of amine" for HBr (it protonates it); word these as "the course has
+   no road for…". Point 6 of `ochem-lean3-v2`: agree with dropping the "reacts but not drawn" pairs, but the pool
+   then needs the real order problems added to earn its name.
+3. **C4 family loses alkene stereo:** Lindlar and Na/NH₃ on but-2-yne both draw plain "but-2-ene" (bench shows two
+   bottles to the same flask; Name the reagent "but-2-yne → but-2-ene: Na, NH₃" has a stereo-free key). Add cis/trans
+   with `via` as C5yne and C6yne do.
+4. **"N reagents" pills** ("3 reagents", "2 reagents") in One step show only the first reaction of the road;
+   oxymercuration and hydroboration to the 2° alcohol, LiAlH₄ on epoxides, Gabriel, Hofmann rearrangement and the
+   other second and third reactions are never drawn in Explore. Let the card step through them.
+5. Two identical ellipsized pills from Alkene ("HX (HCl, HBr, H…" twice, "O₃" twice) at 390 and 1440; at 390 the
+   "Br₂, Na…" pill sits under "Whole map". Long card names cut ("Carboxylic a…", "Aryl diazoni…", amine formula
+   "H₂, R₂NH, R") on the 1440 map.
+6. Synthesis bench: the cause line says "6 reagents work on it" while 10 do on propene, styrene and but-1-ene (9 on
+   but-2-ene, 2-methylpropene; 8 on cyclohexene); `slice(0, 6)` hides mCPBA, OsO₄, halohydrin and the alkyne road.
+   Say "6 of 10" with a way to the rest. At 390 the bottle labels clip ("1. BH₃·THI 2.…", "1. Hg(OAc H₂O…").
+7. `rx1-ether` example (tBuO⁻ K⁺ + CH₃CH₂Br → ether) contradicts the tBuOK reagent sheet ("eliminates even from 1°
+   halides") and `rx1-e2` (KOC(CH₃)₃ on a 1° halide → alkene). Use CH₃I as the example halide.
+8. Which order at 1440: the stage is two molecules over an empty dark panel; the step-1 molecule appears only
+   after the answer. Polish.
+
+## The six points of `ochem-lean3-v2`
+1. Example molecule per road: not acceptable as built (M1, M2). With needs-aware picking and the edge's own example
+   on C–C and join roads, yes.
+2. Third option in Which way: fine to keep; the bigger issue is should fix 1.
+3. Dropping two in three "stands out by length" items: agree; measured key-is-unique-longest/shortest share is as
+   stated. No position bias found (options shuffled; Which order 50/50).
+4. SN1/SN2/E1/E2 taught by the map's roads, the competition grid left to the Reaction Predictor and Arrow Pusher:
+   agree.
+5. Five step routes: read all 58 (and 112 four step). Valid apart from the `amn-acyl` endings (M3) and the
+   `acl-amide` reagent (M5); some are long detours forced by the families (2,3-dimethyloxirane → 1-bromobutane goes
+   through the Hofmann elimination), which is honest.
+6. See should fix 2.
+
+## Accuracy notes on the graph (no change needed)
+Read every edge: Markovnikov/anti-Markovnikov, syn hydroboration (1-methylcyclohexene → trans-2-methylcyclohexanol
+correct), mCPBA and halohydrin stereospecific, OsO₄ cis-but-2-ene → meso, epoxide opening anti, Lindlar cis, Na/NH₃
+trans, Zaitsev/Hofmann, SN2 inversion, SN1 racemization, BV migratory aptitude, haloform, DIBAL, LiAlH(OtBu)₃,
+Gilman, Grignard and pattern maps are right. Node traps and reagent sheet text are right except should fix 7.
+
+## New user test
+Both tabs, the "?" sheets, Test yourself and back are reachable; no dead ends found. Unclear: the "N reagents"
+pills (should fix 4) and the bench count (should fix 6). Phone map: off-frame road ends fade with arrows, the cue
+fallback and ring pills work; pill ellipsis per should fix 5.
+
+## Depth per kind (counted)
+Plan a route 389 (53 Birch-dependent, M6); Name the reagent 147; Name the product 151; Which way 82 (about 30 real
+regio/stereo calls); Synthesis Forward/Backward 795 generated + 36 curated (37 wrong, M3); Which order 362 (all of
+the recognition kind).
+
+## Which must fixes touch content
+All seven (M1 to M7) are science content; the recheck should replay every Explore road and route-tab route, the
+three roadmap pools, the generated synthesis pool and the PhPr and C5yne families.
