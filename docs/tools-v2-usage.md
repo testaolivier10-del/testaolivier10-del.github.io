@@ -234,3 +234,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | ochem3 fix round | 437,088 | 26,685,832 |
 | 2026-12-23 | micro2 builder (surplus, externality, factor) | 689,893 | 27,375,725 |
 | 2026-12-23 | ochem3 recheck | 412,106 | 27,787,831 |
+| 2026-12-23 | ochem3 recheck fixes (resumed; 553,232 cumulative, delta logged) | 116,144 | 27,903,975 |
