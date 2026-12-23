@@ -176,3 +176,23 @@ test('poly-rational v2: Explore presets by tab; turning points between consecuti
   const kinds = new Set(d.presets.filter(q => q.tab === 'ends').map(q => model.analyze(model.PRESETS[q.id].spec).end.kind + ':' + model.analyze(model.PRESETS[q.id].spec).d));
   assert.ok(kinds.size >= 4, 'the far-ends presets cover bottom higher, equal, one more and two more');
 });
+
+/* Review fixes (2026-12-23): the rzeros template tells are gone; a leading "y =" is accepted in the slant step. */
+test('poly-rational review fixes: rzeros names each interval once; the "at" key varies; the slant takes y = ...', () => {
+  const at = {};
+  for (let i = 1; i <= 600; i++) {
+    const p = g2('rzeros', i), sg = p.steps.find(s => s.key === 'sign'), a = p.steps.find(s => s.key === 'at');
+    const ivs = sg.options.map(o => (/on \$\(([^)]*)\)\$/.exec(o) || [])[1]);
+    assert.equal(sg.options.length, 4, `rzeros ${i}: four sign statements`);
+    assert.equal(new Set(ivs).size, 4, `rzeros ${i}: an interval is printed twice: ${ivs.join(' | ')}`);
+    const key = plainV2(a.options[a.correct]); at[key] = (at[key] || 0) + 1;
+  }
+  const keys = Object.keys(at);
+  assert.equal(keys.length, 3, 'the "at" step keys a hole, an asymptote and a zero: ' + JSON.stringify(at));
+  keys.forEach(k => assert.ok(at[k] / 600 < 0.5, `"${k}" is the key ${at[k]} times in 600`));
+  for (let i = 1; i <= 60; i++) {
+    const s = g2('slant', i).steps[0], ans = s.cell.expr.answer;
+    for (const t of ['y = ' + ans, 'y=' + ans, ' y =  ' + ans, ans]) assert.ok(M.diagnoseExpr(s.cell, t).ok, `slant ${i}: "${t}" is refused`);
+    assert.ok(!M.diagnoseExpr(s.cell, 'y = ' + ans + ' + 1').ok, `slant ${i}: a wrong line after y = is accepted`);
+  }
+});

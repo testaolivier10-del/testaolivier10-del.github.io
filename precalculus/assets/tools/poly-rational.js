@@ -7,8 +7,8 @@
    A sheet of graph paper with the formula card on it (each factor in its own color) and a wooden ruler under it on
    which each factor is a pin. Three tabs:
      1. Zeros and ends: drag a pin (its zero moves), tap it for multiplicity ×1, ×2 or ×3. The graph is blue where it
-        rises, orange where it falls, a ring at each turn; both ends in limit notation from the leading term ("Make a
-        negative" flips a).
+        rises, orange where it falls, a ring at each turn; both ends in limit notation from the leading term ("Make 0.5
+        negative" flips the number in front).
      2. Asymptotes and holes: tap a pin: Top (a zero), Bottom (a vertical asymptote with both one-sided limits) or Both
         (a hole); the ruler is the sign strip.
      3. Far ends: zoom the x-axis from ±6 to ±600 (knob or Zoom out): the horizontal or slant asymptote, or no line,
@@ -187,7 +187,7 @@
   function reducedNow(){ return !!(window.LevlKit2 && window.LevlKit2.reduced()); }
   function n3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); return mn(s === '-0' ? '0' : s); }
   // an exact value as text: an integer, a fraction (5/3) or, failing those, three decimals with ≈
-  function ex(v){ var r = PR.ratio(v); return r ? mn(r[1] === 1 ? String(r[0]) : r[0] + '/' + r[1]) : '≈ ' + n3(v); }
+  function ex(v){ var r = PR.ratio(v); return r ? mn(r[1] === 1 ? String(r[0]) : r[0] + '/' + r[1]) : '≈ ' + mn(M.fixed(v, 3)); }
   // a value printed the way the formula prints it: quarters as decimals (0.5), anything else exact (5/3)
   function exs(v){ return Math.abs(v * 4 - Math.round(v * 4)) < 1e-9 ? mn(PR.n(v)) : ex(v).replace('≈ ', ''); }
   function eqx(v){ var t = ex(v); return t.charAt(0) === '≈' ? t : '= ' + t; }
@@ -271,7 +271,10 @@
       g.fbox = [g.paper[0] + 10, g.paper[1] + 10, g.paper[0] + 10 + fw, g.paper[1] + 10 + fh];
       g.railH = 46;
       g.L = g.paper[0] + (g.phone ? 34 : 44); g.R = g.paper[2] - 14;
-      g.T = g.fbox[3] + (S.tab === 'zeros' ? 56 : 14); g.B = g.paper[3] - g.railH - 12;
+      // Far ends: Zoom out sits at the paper's top right unless the formula card reaches it; then under the card (as the
+      // sign button is in Zeros and ends)
+      g.zoomBelow = S.tab === 'ends' && g.fbox[2] + 10 + ((player && player.el.offsetWidth) || 132) + 10 > g.paper[2];
+      g.T = g.fbox[3] + (S.tab === 'zeros' || g.zoomBelow ? 56 : 14); g.B = g.paper[3] - g.railH - 12;
       g.railY = g.paper[3] - g.railH / 2 - 6;
       g.X = S.tab === 'ends' ? [-Wz(), Wz()] : [-6, 6];
       g.sx = function(x){ return g.L + (x - g.X[0]) / (g.X[1] - g.X[0]) * (g.R - g.L); };
@@ -320,7 +323,7 @@
       if(S.tab === 'ends') return;
       spec().factors.forEach(function(f, i){
         var t0 = 0, moved = false;
-        var h = K.handle(layer, { key: i === 0 ? 'apprecalc-poly-rational-pin' : null, chip: i === 0, label: pinLabel(f), value: f.r, min: -5.5, max: 5.5, step: 0.5,
+        var h = K.handle(layer, { key: i === 0 ? 'apprecalc-poly-rational-pin' : null, chip: false, label: pinLabel(f), value: f.r, min: -5.5, max: 5.5, step: 0.5,
           at: function(){ return G ? [G.sx(f.r), G.railY] : null; }, dir: function(){ return 0; },
           pick: function(x){ return G ? freeNear(snap(G.ix(x)), f) : null; },
           keys: function(v, k, sh){ var s = sh ? 2 : 0.5; if(k === 'ArrowRight' || k === 'ArrowUp') return freeNear(clamp(f.r + s, -5.5, 5.5), f); if(k === 'ArrowLeft' || k === 'ArrowDown') return freeNear(clamp(f.r - s, -5.5, 5.5), f); if(k === 'Enter' || k === ' ') return null; return undefined; },
@@ -341,10 +344,10 @@
       zoomK.el.hidden = S.tab !== 'ends';
       if(S.tab === 'ends') zoomK.place([G.L + 24, G.railY, G.R - 24, G.railY]);
       placeChooser();
-      // on the paper: "Flip the sign of a" under the formula card (Zeros and ends), Zoom out at the paper's top right (Far ends)
+      // on the paper: "Make 0.5 negative" (it names the number in front) under the formula card (Zeros and ends), Zoom out at the paper's top right (Far ends)
       var k = layer.scale();
       if(S.tab === 'zeros'){ leadB.style.left = (G.fbox[0] * k) + 'px'; leadB.style.top = ((G.fbox[1] + formEl.offsetHeight + 6) * k) + 'px'; }
-      if(S.tab === 'ends'){ player.el.style.left = ''; player.el.style.right = ((G.W - G.paper[2] + 10) * k) + 'px'; player.el.style.top = ((G.paper[1] + 10) * k) + 'px'; }
+      if(S.tab === 'ends'){ if(G.zoomBelow){ player.el.style.right = ''; player.el.style.left = (G.fbox[0] * k) + 'px'; player.el.style.top = ((G.fbox[1] + formEl.offsetHeight + 6) * k) + 'px'; } else { player.el.style.left = ''; player.el.style.right = ((G.W - G.paper[2] + 10) * k) + 'px'; player.el.style.top = ((G.paper[1] + 10) * k) + 'px'; } }
     }
     // after a drag the y scale settles to the new function (animated)
     function rescale(was){
@@ -355,7 +358,8 @@
     }
 
     /* ---------------------------------------------------- the chooser: tap a pin */
-    var ch = el('div', 'pr2-ch'); ch.setAttribute('role', 'group'); ch.hidden = true; layer.el.appendChild(ch);
+    // every choice shows (no "More"): the studio folds long chip rows unless told not to
+    var ch = el('div', 'pr2-ch'); ch.setAttribute('role', 'group'); ch.setAttribute('data-ls-allchips', ''); ch.hidden = true; layer.el.appendChild(ch);
     function openChooser(i){ if(i < 0 || S.tab === 'ends') return; S.cur[S.tab] = i; S.open = true; S.took = false; tourDid('tap'); paintChooser(); placeChooser(); draw(); var b = ch.querySelector('button[aria-pressed="true"]') || ch.querySelector('button'); if(b) try{ b.focus({ preventScroll: true }); }catch(e){} }
     function closeChooser(back){ if(!S.open) return; S.open = false; ch.hidden = true; draw(); if(back){ var h = pins[S.cur[S.tab]]; if(h) try{ h.knob.focus({ preventScroll: true }); }catch(e){} } }
     function paintChooser(){
@@ -548,7 +552,10 @@
       else if(S.tab === 'rational') labelsRational(o, L, sp, R, f);
       else labelsEnds(o, L, sp, R, f);
       gD.innerHTML = o.join('');
-      L.sort(function(a, b){ return (b[4] || 0) - (a[4] || 0); }).forEach(function(l){ lab(lo, l[0], l[1], l[2], !!l[3], l[5]); });
+      // l[6]: spots tried only after every label has had its own near spots (so a fallback never takes another's place)
+      var later = [];
+      L.sort(function(a, b){ return (b[4] || 0) - (a[4] || 0); }).forEach(function(l){ if(!lab(lo, l[0], l[1], l[2], !!l[3], l[5]) && l[6]) later.push(l); });
+      later.forEach(function(l){ lab(lo, l[0], l[1], l[6], !!l[3], l[5]); });
       gL.innerHTML = lo.join('');
       causeNow(sp, R);
       svg.setAttribute('aria-label', 'Graph of ' + words(PR.tex(sp)) + ' on graph paper. ' + cause.text());
@@ -575,13 +582,23 @@
         o.push('<circle class="pr2-turn" cx="' + r1(px) + '" cy="' + r1(py) + '" r="4.5"/>'); BOX.push([px - 6, py - 6, px + 6, py + 6]);
         L.push(['turns', 'is-turn', [[px, py + (t.kind === 'max' ? -20 : 21), 'middle'], [px, py + (t.kind === 'max' ? 21 : -20), 'middle'], [px + 12, py + (t.kind === 'max' ? -16 : 16), 'start'], [px - 12, py + (t.kind === 'max' ? -16 : 16), 'end']], false, 1, 12]);
       });
-      // both ends in limit notation, where the graph leaves the paper
+      // both ends in limit notation, where the graph leaves the paper; when both ends go the same way one label says it
+      // for both (lim x→±∞), so the two never fight for the same strip of a narrow paper
+      var same = R.end.left === R.end.right, both = { c: [], far: [] };
       [-1, 1].forEach(function(side){
         var e = endExit(f, side), s = side > 0 ? R.end.right : R.end.left, at = side > 0 ? '∞' : '−∞', ex0 = e[0] + (side > 0 ? -12 : 12), an = side > 0 ? 'end' : 'start';
         var yA = s > 0 ? g.T + 20 : g.B - 20, yB = s > 0 ? g.T + 52 : g.B - 52;
         o.push(arrowHead(e[0], s > 0 ? g.T + 2 : g.B - 2, s > 0 ? -1 : 1, 'pr2-endar' + (cur === 'lead' ? ' is-cur' : '')));
-        L.push([limL(at, infT(s)), 'is-end' + (cur === 'lead' ? ' is-cur' : ''), [[ex0, yA, an], [ex0, yB, an], [side > 0 ? g.R - 8 : g.L + 8, yA, an], [side > 0 ? g.R - 8 : g.L + 8, yB, an], [(g.L + g.R) / 2 + side * (g.R - g.L) / 4, yA, 'middle']], cur === 'lead', cur === 'lead' ? 7 : 4]);
+        // near where it leaves first, then further in (a phone's narrow paper often has the other end's label or the curve there)
+        var cs = [], qx = (g.L + g.R) / 2 + side * (g.R - g.L) / 4, edge = side > 0 ? g.R - 8 : g.L + 8;
+        var ys = [yA, yB, s > 0 ? g.T + 84 : g.B - 84, s > 0 ? g.T + 116 : g.B - 116], far = [];
+        ys.forEach(function(y){ cs.push([ex0, y, an], [edge, y, an], [qx, y, 'middle']); });
+        // the label reads on its own (it names its end), so the middle of the paper will do when its own side is full
+        ys.forEach(function(y){ far.push([(g.L + g.R) / 2, y, 'middle']); });
+        if(same){ both.c = side > 0 ? cs.concat(both.c) : both.c.concat(cs); both.far = far; return; }
+        L.push([limL(at, infT(s)), 'is-end' + (cur === 'lead' ? ' is-cur' : ''), cs, cur === 'lead', cur === 'lead' ? 7 : 4, undefined, far]);
       });
+      if(same) L.push([limL('±∞', infT(R.end.right)), 'is-end' + (cur === 'lead' ? ' is-cur' : ''), both.c, cur === 'lead', cur === 'lead' ? 7 : 4, undefined, both.far]);
     }
     function arrowHead(x, y, dir, cls){ return '<path class="' + cls + '" d="M' + r1(x - 6) + ' ' + r1(y - dir * 9) + 'L' + r1(x) + ' ' + r1(y) + 'L' + r1(x + 6) + ' ' + r1(y - dir * 9) + '"/>'; }
     function labelsRational(o, L, sp, R, f){
@@ -678,7 +695,8 @@
       leadB.hidden = S.tab !== 'zeros'; player.el.hidden = S.tab !== 'ends';
       paintLead();
     }
-    function paintLead(){ var a = S.spec.zeros.a; leadB.textContent = a > 0 ? 'Make a negative' : 'Make a positive'; leadB.setAttribute('aria-label', 'The constant in front is ' + mn(PR.n(a)) + '. ' + leadB.textContent); }
+    // the button names the number in front (the formula card shows 0.5, never "a"): "Make 0.5 negative"
+    function paintLead(){ var a = S.spec.zeros.a, t = 'Make ' + mn(PR.n(a)) + (a > 0 ? ' negative' : ' positive'); if(leadB.textContent !== t) leadB.textContent = t; leadB.setAttribute('aria-label', 'The number in front is ' + mn(PR.n(a)) + '. ' + t + ': flip the sign of every value.'); }
     var drawBase = draw;
     draw = function(){ drawBase(); paintLead(); addB.disabled = spec().factors.length >= 5; };
 

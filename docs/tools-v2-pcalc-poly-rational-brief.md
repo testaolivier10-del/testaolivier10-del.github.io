@@ -78,7 +78,7 @@ shape and the label at the zero), PhET Graphing Quadratics (labels on the point 
 | end | 2 to 4 factors, multiplicities 1 to 3, a ±1..4, a (c − x) factor half the time | 3857 | 72 | 2000 / 60 |
 | ha | the degree relation (a third each), coefficients b ±1..8 over d 1..5, constants | 3886 | 61 | 2000 / 50 |
 | slant (new, 1.11) | ax² + bx + c over (x − p), a ±1..3, b and c −6..6, p −4..4 | 3228 | 698 | 2000 / 500 |
-| rzeros | zero, hole, asymptote −4..4, a; which interval's statement is true | 2021 | 320 | 1500 / 250 |
+| rzeros | zero, hole, asymptote −4..4, a; which of four intervals' statements is true; at the hole, the asymptote or the zero | 3083 | 1354 | 1500 / 250 |
 | va | zero and asymptote −5..5, power 1 to 3, a ±1..4; new step: the zero | 1968 | 440 | 1500 / 350 |
 | hole | hole, zero, asymptote, a | 2021 | 1392 | 1500 / 1000 |
 
@@ -127,3 +127,32 @@ Checks line (run handed in, 2026-12-23): sweep at 390 and 1440, light and dark: 
 `check-tool-use` (local copy of the list) reports frame v2, one event of each kind, nothing under automation;
 `check-legibility` on the page clean. Every Test yourself kind opened in a browser at 1440 with a wrong answer: figure,
 feedback, no console errors.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/pcalc3-review-2026-12-23.md` (BLOCK, one must fix here, M4).
+
+- **M4, the sign button:** "Make a negative" read as the English article. It now names the number in front: "Make 0.5
+  negative", "Make −0.25 positive" (screen reader: "The number in front is 0.5 …"). Sweep check: the button's text is
+  "Make <a> negative|positive" for the a drawn, in every Zeros state.
+- **rzeros sign step (should 1):** the hole now cuts the line too, so there are four intervals and four statements,
+  each interval named once (one true, three false; the hole still does not change the sign, as the "why" says). Node
+  test: four distinct intervals in 600 problems; the validator refuses an interval printed twice.
+- **rzeros "at" step (should 2):** the x asked about is the hole, the asymptote or the zero at random, with a "why" for
+  each wrong pick in each case. Node test: all three keys appear and none is the key half the time; the validator
+  judges the key from the function at that x.
+- **Slant step (should 12):** a leading "y =" is read away when y is not a variable (in the model, which only this page
+  loads): "y = 2x + 1", "y=2x+1" are accepted, "y = 2x + 2" still refused. Node test on 60 problems.
+- **Chooser (should 8):** the choices never fold into "More (3)" (`data-ls-allchips`, the studio's own opt-out); on a
+  phone the heading hides and the buttons narrow so Holes' seven choices fit one row at 390. Sweep check: no More chip,
+  one row, both widths.
+- **390 layout (should 9):** Zoom out goes under the formula card when the card reaches it (Far ends, as the sign
+  button sits in Zeros and ends); when both ends go the same way one label says it for both, "lim x→±∞ f(x) = −∞", and
+  an end label that finds no room near its end tries the middle of the paper after every other label is placed (the
+  review's −0.25(x + 3)(x − 1)³ now shows both ends); the "Drag" chip under the first pin is gone (the first-visit cue
+  says it, and the chip was clipped under the ruler). Sweep check: both ends named in every Zeros state.
+- **Trailing zeros (should 11):** an approximation keeps its three places (≈ 1.120); exact values stay short (5/3, 0.5).
+
+Checks line (fix round, 2026-12-23): sweep at 390 and 1440, light and dark: 184 states, 2936 checks, 0 failures;
+`apprecalc-tool-poly-rational` 10 tests pass; `check-apprecalc-content` 0 failing; `build-apprecalc --check` and
+`build-apcalc --check` clean; `check-site` OK; `check-weight` within budget; `check-legibility` on the page clean.

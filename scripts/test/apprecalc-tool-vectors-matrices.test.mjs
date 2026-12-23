@@ -165,3 +165,21 @@ test('vectors-matrices v2: the transition situations settle where the moves bala
   }
   assert.deepEqual(data().transitions, ['bikes', 'bikes2', 'plans']);
 });
+
+/* Review fixes (2026-12-23): no option that is false for every pair (dotangle sign); direction angles are multiples of
+   π/6 or π/4 only (as the brief says); approximations keep three places in the solutions. */
+test('vectors-matrices review fixes: no always-false option, direction angles, three places', () => {
+  const seen = new Map();
+  for (let i = 1; i <= 2000; i++) {
+    const p = g2('dotangle', i), s = p.steps.find(x => x.key === 'sign');
+    s.options.forEach((o, j) => { const t = plainV2(o); if (!seen.has(t)) seen.set(t, 0); if (j === s.correct) seen.set(t, seen.get(t) + 1); });
+  }
+  for (const [t, n] of seen) assert.ok(n > 0, `"${t}" is never the key: it is false for every pair`);
+  const ks = new Set();
+  for (let i = 1; i <= 2000; i++) { const p = g2('direction', i); if (p.values.variant === 'to') { ks.add(p.values.k); assert.ok(p.values.k % 2 === 0 || p.values.k % 3 === 0, `direction ${i}: θ = ${p.values.k}π/12`); } }
+  assert.ok(ks.size >= 10, 'the angles still vary: ' + [...ks].join(', '));
+  for (let i = 1; i <= 400; i++) for (const k of ['dotangle', 'direction', 'line']) {
+    const p = g2(k, i);
+    for (const t of p.solution) { const m = /\\approx (-?\d+\.\d+)/g; let x; while ((x = m.exec(t))) assert.equal(x[1].split('.')[1].length, 3, `${k} ${i}: "${x[0]}" drops a trailing zero`); }
+  }
+});

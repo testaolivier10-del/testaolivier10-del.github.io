@@ -78,7 +78,7 @@ tab's convention.
 | prates | the same paths, [t₁, t₂] | 3805 | 132 | 2000 / 100 |
 | line (new, 4.4) | A in −5..5², the velocity, t₀ (incl. ½, 1.5, −2), the target x | 3982 | 3952 | 2000 / 2000 |
 | vectors | u, v, k | 3638 | 3128 | 2000 / 1500 |
-| direction (new, 4.8) | half from components (−9..9², the scaled vector's magnitude 2..10, x or y), half from |v| 2..12 and θ a multiple of π/6 or π/4 (and −v) | 1958 | 1919 | 1200 / 1000 |
+| direction (new, 4.8) | half from components (−9..9², the scaled vector's magnitude 2..10, x or y), half from |v| 2..12 and θ a multiple of π/6 or π/4 (and −v) | 1870 | 1831 | 1200 / 1000 |
 | dotangle (new, 4.8) | u, v in −5..5² (a quarter perpendicular), never parallel | 3138 | 1361 | 1800 / 900 |
 | transform | A, the point | 3908 | 2444 | 2000 / 1500 |
 | inverse | A (a quarter singular) | 1872 | 206 | 1200 / 150 |
@@ -125,3 +125,38 @@ failing; `build-apprecalc --check` and `build-apcalc --check` clean; `check-site
 140 characters); `check-weight` within budget; `check-tool-use` (local copy of the list) reports frame v2, one event of
 each kind, nothing under automation; `check-legibility` on the page clean. Every Test yourself kind opened in a browser
 at 390 with a wrong answer: figure, feedback, no console errors.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/pcalc3-review-2026-12-23.md` (BLOCK, must fixes M1 to M3 here).
+
+- **M1, the k knob:** on entering k·u, after u moves in another mode and on a resize, |k| comes down by halves until k·u
+  and its knob are on the paper (k = 1 always is, since u is). Sweep check: every lattice u the Size and direction tab
+  (and u · v) allows, with k = 3, −3 and 2, then k·u: the knob at k·u and on the paper, at 390 and 1440.
+- **M2, the racks:** one drawn icon stands for `per` of them, the smallest of 5, 10, 20, 25, 50, 100 … that lets the
+  larger total fit a rack (one scale for both racks), and the scale is printed ("one drawn bike = 20 bikes"). The chance
+  knobs moved up so their tags clear the count printed at the top of each rack; both counts always show. Sweep check:
+  icons = count / per within one icon in both racks, both counts present and equal to Tⁿx₀, the scale printed, at
+  every day and width.
+- **M3, the purpose line:** "start plus t times the velocity" only on the Line; the other paths read "Position at time
+  t is (x(t), y(t)); the legs show the change since t = 0." Sweep check on every path.
+- **|v| in u · v (should 5):** |v| is drawn beside v when there is room and is always in the cause line ("u · v = shadow
+  × |v|, |v| = √10 ≈ 3.162"). Sweep check: the value equals √(v₁² + v₂²).
+- **Transition matrix (should 6):** phone plans are drawn as phones; T is printed as a 2 × 2 matrix with brackets, its
+  columns (from A, from B) in the racks' colors, as tab 3 prints A. Sweep check: phones exactly for the phone plans, no
+  "T = [" line.
+- **Matrix tab (should 7):** a new matrix gets its own view (the range was read only on a resize, so Squash's (2, 4)
+  sat on the paper's edge); the area label tries nine spots on the tile, then beside it, then beside the printed
+  matrix. Sweep check: an area label in every state with the matrix fully carried.
+- **Direction angles (should 4):** the brief is kept and the code follows it: θ is a multiple of π/6 or π/4 (12 angles;
+  the odd multiples of π/12 needed the sum identities). The degree slip now asks for exact values a student knows.
+  Depth 1870 problems, 1831 answer sets (floors 1200 / 1000). Node test.
+- **dotangle sign step (should 3):** three statements (> 0, = 0 "exactly π/2", < 0), each true for some pair and exactly
+  one true here; the always-false fourth is gone. Node test: every option text is the key for some problem.
+- **k knob screen reader text (should 10):** "k = 2, so k·u = ⟨6, 4⟩", never another mode's cause line.
+- **Trailing zeros (should 11):** approximations keep three places in Explore and the solutions (≈ −1.240); an exact
+  decimal reads "=" (31/5 = 6.2). Node test on the solutions.
+
+Checks line (fix round, 2026-12-23): sweep at 390 and 1440, light and dark: 240 states, 3828 checks, 0 failures;
+`apprecalc-tool-vectors-matrices` 10 tests pass; `check-apprecalc-content` 0 failing; `build-apprecalc --check` and
+`build-apcalc --check` clean; `check-site` OK; `check-weight` within budget; `check-legibility` on the page clean.

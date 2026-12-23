@@ -47,7 +47,13 @@ function check(T) {
       else { const f = sp.factors[S.cur.zeros]; if (f && (!ct.includes('multiplicity ' + f.m) || !(f.m % 2 ? /crosses/.test(ct) : /touches and turns back/.test(ct)))) out.push('cause line does not match the factor: ' + ct); }
       // the end labels in limit notation
       const labs = [...document.querySelectorAll('.pr2-lab.is-end')].map(e => e.textContent.replace(/\s+/g, ''));
-      [['x→∞', R.end.right], ['x→−∞', R.end.left]].forEach(([at, s]) => { const l = labs.find(t => t.startsWith('lim' + at)); if (l && !l.endsWith('=' + (s > 0 ? '∞' : '−∞'))) out.push('end label wrong: ' + l); });
+      // both ends named (one lim x→±∞ label when they agree), each with the right sign
+      const lb = labs.find(t => t.startsWith('limx→±∞'));
+      if (lb) { if (R.end.left !== R.end.right || !lb.endsWith('=' + (R.end.right > 0 ? '∞' : '−∞'))) out.push('end label wrong: ' + lb); }
+      else [['x→∞', R.end.right], ['x→−∞', R.end.left]].forEach(([at, s]) => { const l = labs.find(t => t.startsWith('lim' + at + 'f')); if (!l) out.push('no end label for ' + at); else if (!l.endsWith('=' + (s > 0 ? '∞' : '−∞'))) out.push('end label wrong: ' + l); });
+      // the sign button names the number in front (M4)
+      const lead = document.querySelector('.pr2-lead').textContent, a = sp.a;
+      if (lead !== 'Make ' + String(+a).replace('-', '−') + (a > 0 ? ' negative' : ' positive')) out.push('sign button "' + lead + '" for a = ' + a);
     } else if (S.tab === 'rational') {
       const f = sp.factors[S.cur.rational], va = f && R.vas.find(v => v.x === f.r), h = f && R.holes.find(v => v.x === f.r);
       if (va && !(ct.includes('f(x) = ' + (va.left > 0 ? '∞' : '−∞')) && ct.includes('⁻') && ct.includes('vertical asymptote'))) out.push('asymptote cause line wrong: ' + ct);
@@ -76,4 +82,9 @@ await sweep({ page: '/precalculus/tools/poly-rational.html', root: '.pr2', scene
     await page.keyboard.press('Escape'); await page.waitForTimeout(60);
     count(); if (await page.evaluate(() => !document.querySelector('.pr2-ch').hidden)) fail('esc', ['Escape does not close the choices']);
     await run('after-tap', () => {}, null);
+    // the Holes chooser: every choice shown (no "More"), in one row
+    await page.evaluate(() => window.ApPrecalcPolyRational.set({ tab: 'rational', id: 'asym', cur: 1, open: true }));
+    await page.waitForTimeout(500);
+    const chs = await page.evaluate(() => { const c = document.querySelector('.pr2-ch'); return { more: !!c.querySelector('.ls-more-chip'), off: c.querySelectorAll('.ls-chip-off').length, rows: new Set([...c.querySelectorAll('button')].map(b => Math.round(b.getBoundingClientRect().top))).size }; });
+    count(); if (chs.more || chs.off || chs.rows !== 1) fail('chooser', ['the Holes choices fold or wrap: ' + JSON.stringify(chs)]);
   } });

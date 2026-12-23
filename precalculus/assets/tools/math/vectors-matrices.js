@@ -38,6 +38,8 @@
     var s = M.fixed(x, d == null ? 3 : d).replace(/0+$/, '').replace(/\.$/, '');
     return s === '-0' ? '0' : s;
   }
+  /* An approximation to three places, trailing zeros kept (≈ −1.240, as the three-decimal rule reads); a whole number as is. */
+  function na(x){ if(Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)); var s = M.fixed(x, 3); return /^-0\.0+$/.test(s) ? s.slice(1) : s; }
   function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = a % b; a = b; b = t; } return a || 1; }
   /* p/q in lowest terms as TeX (an integer as is). */
   function frac(p, q){ if(q < 0){ p = -p; q = -q; } var g = gcd(p, q); p /= g; q /= g; return q === 1 ? String(p) : (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}'; }
@@ -194,7 +196,7 @@
       numStep('dot', 'Find the dot product $\\mathbf{u} \\cdot \\mathbf{v}$.', d, [[u[0] * v[1] + u[1] * v[0], 'That pairs the first entry of one with the second of the other. Multiply matching entries: $u_1 v_1 + u_2 v_2$.'], [u[0] * v[0] - u[1] * v[1], 'Add the two products: $u_1 v_1 + u_2 v_2$.'], [u[0] * v[1] - u[1] * v[0], 'That is the determinant of the two vectors. The dot product is $u_1 v_1 + u_2 v_2$.']], { practice: '1.B' })
     ];
     var sol = ['$\\mathbf{w} = ' + kT + vTex(u) + ' + ' + vTex(v) + ' = ' + vTex(scale(k, u)) + ' + ' + vTex(v) + ' = ' + vTex(w) + '$.',
-      '$\\left\\| \\mathbf{w} \\right\\| = ' + sqSum(w) + ' = \\sqrt{' + m2 + '} = ' + rootTex(m2) + (Number.isInteger(Math.sqrt(m2)) ? '' : ' \\approx ' + n(Math.sqrt(m2))) + '$.',
+      '$\\left\\| \\mathbf{w} \\right\\| = ' + sqSum(w) + ' = \\sqrt{' + m2 + '} = ' + rootTex(m2) + (Number.isInteger(Math.sqrt(m2)) ? '' : ' \\approx ' + na(Math.sqrt(m2))) + '$.',
       '$\\mathbf{u} \\cdot \\mathbf{v} = (' + u[0] + ')(' + v[0] + ') + (' + u[1] + ')(' + v[1] + ') = ' + d + '$' + (d === 0 ? ': zero, so $\\mathbf{u}$ and $\\mathbf{v}$ are perpendicular.' : d > 0 ? ': positive, so the angle between them is less than $\\frac{\\pi}{2}$.' : ': negative, so the angle between them is more than $\\frac{\\pi}{2}$.')];
     return { text: text, steps: steps, solution: sol, fig: { kind: 'vectors', u: u, v: v, k: k, w: w }, values: { u: u, v: v, k: k, w: w } };
   };
@@ -266,7 +268,9 @@
   };
 
   /* 4.8: magnitude and direction angle from components, or components from magnitude and direction */
-  var NICE = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23];   // multiples of π/12 that are π/6 or π/4 multiples, no axes
+  // k in θ = kπ/12: the multiples of π/6 (k even) and of π/4 (k a multiple of 3), no axes; the odd multiples of π/12
+  // (5π/12 and the like) need the sum identities and are left out, as the brief says (review 2026-12-23)
+  var NICE = [2, 3, 4, 8, 9, 10, 14, 15, 16, 20, 21, 22];
   function piFrac(k, den){ var g = gcd(k, den), a = k / g, b = den / g; return (a === 1 ? '' : a) + '\\pi' + (b === 1 ? '' : '/' + b); }
   function piTex(k, den){ var g = gcd(k, den), a = k / g, b = den / g; return b === 1 ? (a === 1 ? '' : a) + '\\pi' : '\\frac{' + (a === 1 ? '' : a) + '\\pi}{' + b + '}'; }
   GEN.direction = function(r){
@@ -284,9 +288,9 @@
         numStep('ang', 'Find the direction angle $\\theta$ of $\\mathbf{v}$, with $0 \\le \\theta < 2\\pi$ (radians, measured counterclockwise from the positive $x$-axis).', th, angM, { practice: '1.B', hint: 'Radians: exact (like 3pi/4) or correct to three decimal places.', sign: 'The direction angle is measured counterclockwise from the positive $x$-axis and lies in $[0, 2\\pi)$.' }),
         numStep('same', 'Find the ' + 'xy'[cy] + '-component of the vector with magnitude $' + Mg + '$ in the same direction as $\\mathbf{v}$.', Mg * v[cy] / mg, [[Mg * v[cy] / m2, 'Divide by the magnitude $' + rootTex(m2) + '$, not by its square: $' + Mg + ' \\cdot \\frac{' + v[cy] + '}{' + rootTex(m2) + '}$.'], [Mg * v[cy], 'First make a unit vector: divide by $\\left\\| \\mathbf{v} \\right\\|$, then multiply by $' + Mg + '$.'], [v[cy] / mg, 'That is the unit vector. Multiply it by $' + Mg + '$.']], { practice: '1.B', hint: 'Exact (like 6/sqrt(5)) or correct to three decimal places.' })
       ];
-      var sol = ['$\\left\\| \\mathbf{v} \\right\\| = ' + sqSum(v) + ' = ' + rootTex(m2) + (Number.isInteger(mg) ? '' : ' \\approx ' + n(mg)) + '$.',
-        '$\\mathbf{v}$ points into ' + (v[0] && v[1] ? 'quadrant ' + ['I', 'II', 'III', 'IV'][q - 1] : 'an axis direction') + '. ' + (v[0] && v[1] ? '$\\tan^{-1}\\left(\\frac{' + v[1] + '}{' + v[0] + '}\\right) \\approx ' + n(raw) + '$, so ' + (q === 1 ? '$\\theta \\approx ' + n(th) + '$.' : q === 4 ? '$\\theta \\approx ' + n(raw) + ' + 2\\pi \\approx ' + n(th) + '$.' : '$\\theta \\approx ' + n(raw) + ' + \\pi \\approx ' + n(th) + '$.') : '$\\theta = ' + n(th) + '$.'),
-        'The unit vector is $\\frac{1}{' + rootTex(m2) + '}' + vTex(v) + '$; times $' + Mg + '$ its ' + 'xy'[cy] + '-component is $\\frac{' + Mg * v[cy] + '}{' + rootTex(m2) + '} ' + (Math.abs(Mg * v[cy] / mg - Math.round(Mg * v[cy] / mg)) < 1e-9 ? '= ' : '\\approx ') + n(Mg * v[cy] / mg) + '$.'];
+      var sol = ['$\\left\\| \\mathbf{v} \\right\\| = ' + sqSum(v) + ' = ' + rootTex(m2) + (Number.isInteger(mg) ? '' : ' \\approx ' + na(mg)) + '$.',
+        '$\\mathbf{v}$ points into ' + (v[0] && v[1] ? 'quadrant ' + ['I', 'II', 'III', 'IV'][q - 1] : 'an axis direction') + '. ' + (v[0] && v[1] ? '$\\tan^{-1}\\left(\\frac{' + v[1] + '}{' + v[0] + '}\\right) \\approx ' + na(raw) + '$, so ' + (q === 1 ? '$\\theta \\approx ' + na(th) + '$.' : q === 4 ? '$\\theta \\approx ' + na(raw) + ' + 2\\pi \\approx ' + na(th) + '$.' : '$\\theta \\approx ' + na(raw) + ' + \\pi \\approx ' + na(th) + '$.') : (th ? '$\\theta \\approx ' + na(th) + '$.' : '$\\theta = 0$.')),
+        'The unit vector is $\\frac{1}{' + rootTex(m2) + '}' + vTex(v) + '$; times $' + Mg + '$ its ' + 'xy'[cy] + '-component is $\\frac{' + Mg * v[cy] + '}{' + rootTex(m2) + '} ' + (Math.abs(Mg * v[cy] / mg - Math.round(Mg * v[cy] / mg)) < 1e-9 ? '= ' : '\\approx ') + na(Mg * v[cy] / mg) + '$.'];
       return { text: text, steps: steps, solution: sol, fig: { kind: 'vec1', v: v }, values: { v: v, mag: mg, th: th, Mg: Mg, cy: cy, variant: 'from' } };
     }
     var k = r.pick(NICE), mm = r.int(2, 12), t = k * PI / 12, x = mm * Math.cos(t), y = mm * Math.sin(t), kn = (k + 12) % 24;
@@ -298,7 +302,7 @@
       numStep('neg', 'Find the direction angle of $-\\mathbf{v}$, with $0 \\le \\theta < 2\\pi$.', kn * PI / 12, [[-t, 'The negative of a vector points the opposite way: add $\\pi$ (and stay in $[0, 2\\pi)$), do not change the sign of the angle.'], [t, 'That is the direction of $\\mathbf{v}$. $-\\mathbf{v}$ points the opposite way.'], [kn * 15, 'That is in degrees. Give it in radians.']], { practice: '1.B', hint: 'Radians: exact (like 7pi/6) or correct to three decimal places.' })
     ];
     var sol2 = ['$\\mathbf{v} = ' + mm + '\\left\\langle \\cos ' + piTex(k, 12) + ', \\sin ' + piTex(k, 12) + ' \\right\\rangle$.',
-      '$x = ' + mm + '\\cos ' + piTex(k, 12) + ' ' + (Math.abs(x - Math.round(x)) < 1e-9 ? '= ' : '\\approx ') + n(x) + '$ and $y = ' + mm + '\\sin ' + piTex(k, 12) + ' ' + (Math.abs(y - Math.round(y)) < 1e-9 ? '= ' : '\\approx ') + n(y) + '$.',
+      '$x = ' + mm + '\\cos ' + piTex(k, 12) + ' ' + (Math.abs(x - Math.round(x)) < 1e-9 ? '= ' : '\\approx ') + na(x) + '$ and $y = ' + mm + '\\sin ' + piTex(k, 12) + ' ' + (Math.abs(y - Math.round(y)) < 1e-9 ? '= ' : '\\approx ') + na(y) + '$.',
       '$-\\mathbf{v}$ points the opposite way: its direction angle is $' + piTex(k, 12) + (k < 12 ? ' + \\pi' : ' - \\pi') + ' = ' + piTex(kn, 12) + '$.'];
     return { text: text2, steps: steps2, solution: sol2, fig: { kind: 'vec1', v: [x, y], th: t }, values: { mag: mm, k: k, kn: kn, x: x, y: y, variant: 'to' } };
   };
@@ -312,11 +316,12 @@
     } while(((!u[0] && !u[1]) || (!v[0] && !v[1]) || u[0] * v[1] === u[1] * v[0] || Math.abs(v[0]) > 6 || Math.abs(v[1]) > 6) && guard++ < 200);
     var d = dot(u, v), mu = mag(u), mv = mag(v), th = Math.acos(Math.max(-1, Math.min(1, d / (mu * mv)))), pr = d / mv;
     var text = H('<p>Let $\\mathbf{u} = ' + vTex(u) + '$ and $\\mathbf{v} = ' + vTex(v) + '$.</p>');
+    // three statements, each true for some pair of vectors and exactly one true here (no option that is false for every
+    // pair, which a student could strike out without looking at u and v; review 2026-12-23)
     var sgnOpt = [
       ['$\\mathbf{u} \\cdot \\mathbf{v} > 0$: the angle between them is less than $\\frac{\\pi}{2}$', 'Right: a positive dot product means $\\cos\\theta > 0$, an angle less than $\\frac{\\pi}{2}$.', 'Here $\\mathbf{u} \\cdot \\mathbf{v} = ' + d + '$.'],
-      ['$\\mathbf{u} \\cdot \\mathbf{v} = 0$: the two vectors are perpendicular', 'Right: a zero dot product means $\\cos\\theta = 0$, a right angle.', 'Here $\\mathbf{u} \\cdot \\mathbf{v} = ' + d + '$, not 0.'],
-      ['$\\mathbf{u} \\cdot \\mathbf{v} < 0$: the angle between them is more than $\\frac{\\pi}{2}$', 'Right: a negative dot product means $\\cos\\theta < 0$, an angle more than $\\frac{\\pi}{2}$.', 'Here $\\mathbf{u} \\cdot \\mathbf{v} = ' + d + '$.'],
-      ['$\\mathbf{u} \\cdot \\mathbf{v} < 0$: the angle between them is less than $\\frac{\\pi}{2}$', '', 'A negative dot product means $\\cos\\theta < 0$: an angle more than $\\frac{\\pi}{2}$, not less.']
+      ['$\\mathbf{u} \\cdot \\mathbf{v} = 0$: the angle between them is exactly $\\frac{\\pi}{2}$', 'Right: a zero dot product means $\\cos\\theta = 0$, a right angle: the vectors are perpendicular.', 'Here $\\mathbf{u} \\cdot \\mathbf{v} = ' + d + '$, not 0.'],
+      ['$\\mathbf{u} \\cdot \\mathbf{v} < 0$: the angle between them is more than $\\frac{\\pi}{2}$', 'Right: a negative dot product means $\\cos\\theta < 0$, an angle more than $\\frac{\\pi}{2}$.', 'Here $\\mathbf{u} \\cdot \\mathbf{v} = ' + d + '$.']
     ];
     var ki = d > 0 ? 0 : d === 0 ? 1 : 2, list = [[sgnOpt[ki][0], sgnOpt[ki][1]]];
     sgnOpt.forEach(function(o, i){ if(i !== ki) list.push([o[0], o[2]]); });
@@ -327,8 +332,8 @@
       numStep('proj', 'The shadow of $\\mathbf{u}$ on the line of $\\mathbf{v}$ (its projection) has signed length $\\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\left\\| \\mathbf{v} \\right\\|}$, negative when it points against $\\mathbf{v}$. Find it.', pr, [[d / (mv * mv), 'That divides by $\\left\\| \\mathbf{v} \\right\\|^2$. The signed length divides by $\\left\\| \\mathbf{v} \\right\\|$ once.'], [d / mu, 'Divide by the length of the vector you project onto, $\\mathbf{v}$.'], [d, 'Divide the dot product by $\\left\\| \\mathbf{v} \\right\\|$.']], { practice: '1.B', hint: 'Exact (like 7/sqrt(5)) or correct to three decimal places.' })
     ];
     var sol = ['$\\mathbf{u} \\cdot \\mathbf{v} = (' + u[0] + ')(' + v[0] + ') + (' + u[1] + ')(' + v[1] + ') = ' + d + '$.',
-      '$\\cos\\theta = \\frac{' + d + '}{' + rootTex(u[0] * u[0] + u[1] * u[1]) + ' \\cdot ' + rootTex(v[0] * v[0] + v[1] * v[1]) + '}$, so $\\theta ' + (d === 0 ? '= \\frac{\\pi}{2}' : '\\approx ' + n(th)) + '$' + (d > 0 ? ', less than $\\frac{\\pi}{2}$.' : d < 0 ? ', more than $\\frac{\\pi}{2}$.' : ': perpendicular.'),
-      'Projection: $\\frac{' + d + '}{' + rootTex(v[0] * v[0] + v[1] * v[1]) + '}' + (d === 0 ? ' = 0' : ' \\approx ' + n(pr)) + '$. It is $\\left\\| \\mathbf{u} \\right\\| \\cos\\theta$, the part of $\\mathbf{u}$ along $\\mathbf{v}$, and $\\mathbf{u} \\cdot \\mathbf{v}$ is that length times $\\left\\| \\mathbf{v} \\right\\|$.'];
+      '$\\cos\\theta = \\frac{' + d + '}{' + rootTex(u[0] * u[0] + u[1] * u[1]) + ' \\cdot ' + rootTex(v[0] * v[0] + v[1] * v[1]) + '}$, so $\\theta ' + (d === 0 ? '= \\frac{\\pi}{2}' : '\\approx ' + na(th)) + '$' + (d > 0 ? ', less than $\\frac{\\pi}{2}$.' : d < 0 ? ', more than $\\frac{\\pi}{2}$.' : ': perpendicular.'),
+      'Projection: $\\frac{' + d + '}{' + rootTex(v[0] * v[0] + v[1] * v[1]) + '}' + (Math.abs(pr * 1000 - Math.round(pr * 1000)) < 1e-9 ? ' = ' + n(pr) : ' \\approx ' + na(pr)) + '$. It is $\\left\\| \\mathbf{u} \\right\\| \\cos\\theta$, the part of $\\mathbf{u}$ along $\\mathbf{v}$, and $\\mathbf{u} \\cdot \\mathbf{v}$ is that length times $\\left\\| \\mathbf{v} \\right\\|$.'];
     return { text: text, steps: steps, solution: sol, fig: { kind: 'dot', u: u, v: v }, values: { u: u, v: v, d: d, th: th, pr: pr } };
   };
   /* 4.4: a line traced at constant velocity: through A at t = 0 and B at t = 1 */
@@ -370,7 +375,7 @@
     ];
     var sol = ['$T\\left[ \\begin{matrix} ' + A0 + ' \\\\ ' + B0 + ' \\end{matrix} \\right]$: row 1 gives $' + chance(p) + '(' + A0 + ') + ' + chance(q) + '(' + B0 + ') = ' + n(A1) + '$ ' + at(C.a) + ', and $' + N + ' - ' + n(A1) + ' = ' + n(B1) + '$ ' + at(C.b) + ' (the total stays ' + N + ').',
       'One more ' + C.step + ': $' + chance(p) + '(' + n(A1) + ') + ' + chance(q) + '(' + n(B1) + ') = ' + n(A2) + '$ ' + at(C.a) + '.',
-      'Steady state: $' + chance(1 - p) + 'a = ' + chance(q) + 'b$ and $a + b = ' + N + '$, so $a = ' + N + ' \\cdot \\frac{' + chance(q) + '}{' + chance(1 - p) + ' + ' + chance(q) + '} ' + (Math.abs(ss - Math.round(ss)) < 1e-9 ? '= ' : '\\approx ') + n(ss) + '$.'];
+      'Steady state: $' + chance(1 - p) + 'a = ' + chance(q) + 'b$ and $a + b = ' + N + '$, so $a = ' + N + ' \\cdot \\frac{' + chance(q) + '}{' + chance(1 - p) + ' + ' + chance(q) + '} ' + (Math.abs(ss - Math.round(ss)) < 1e-9 ? '= ' : '\\approx ') + na(ss) + '$.'];
     return { text: text, steps: steps, solution: sol, fig: { kind: 'markov', T: T, x0: [A0, B0], N: N, names: [C.a, C.b] }, values: { p: p, q: q, A0: A0, B0: B0, N: N, A1: A1, A2: A2, ss: ss } };
   };
 

@@ -167,8 +167,12 @@ export function check(data, map) {
       };
       const tv = S.sign.options.map(truth);
       if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[S.sign.correct]) errs.push(`${w}: the sign key is wrong or not the only true statement`);
-      const h = p.values.h;
-      if (!/hole/.test(pick(S.at)) || Number.isFinite(evalSpec(spec, h)) || !Number.isFinite(near(spec, h, 1e-6))) errs.push(`${w}: the canceled factor is not a hole`);
+      // the "at" step asks at the hole, the asymptote or the zero: judge the key from the function itself
+      const q = p.values.q, at = pick(S.at), fq = evalSpec(spec, q), nq = near(spec, q, 1e-6);
+      const kind = Number.isFinite(fq) ? (fq === 0 ? 'zero' : 'none') : Math.abs(nq) > 1e4 ? 'va' : Number.isFinite(nq) ? 'hole' : 'none';
+      if (!({ hole: /hole/, va: /vertical asymptote/, zero: /zero/ }[kind] || /^$/).test(at)) errs.push(`${w}: at x = ${q} the graph has a ${kind}, the key says "${at}"`);
+      const ivs = S.sign.options.map(o => (/on \$\(([^)]*)\)\$/.exec(o) || [])[1]);
+      if (new Set(ivs).size !== ivs.length) errs.push(`${w}: an interval is printed twice in the sign step`);
     } else if (p.type === 'va') {
       const x0 = S.x.cell.answer, L = near(spec, x0, -1e-6), Rv = near(spec, x0, 1e-6);
       if (!(Math.abs(L) > 1e4 && Math.abs(Rv) > 1e4)) errs.push(`${w}: x = ${x0} is not a vertical asymptote`);

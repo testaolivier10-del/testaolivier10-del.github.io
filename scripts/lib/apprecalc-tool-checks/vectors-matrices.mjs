@@ -134,7 +134,7 @@ export function check(data, map) {
       const [a, b] = v.u, [c, d] = v.v, dp = a * c + b * d, th = Math.acos(dp / (Math.hypot(a, b) * Math.hypot(c, d)));
       if (ans(p, 'dot') !== dp || !close(ans(p, 'ang'), th, 1e-9, 1e-9) || !close(ans(p, 'proj'), dp / Math.hypot(c, d), 1e-12, 1e-12)) errs.push(`${w}: dot, angle or projection keyed wrong`);
       // the sign statements judged from the angle itself: exactly one true, the key
-      const tv = S(p, 'sign').options.map(o => { const t = texOf(o); const sg = /> 0/.test(t) ? 1 : /= 0/.test(t) ? 0 : /< 0/.test(t) ? -1 : null; const less = /less than/.test(t), perp = /perpendicular/.test(t), more = /more than/.test(t);
+      const tv = S(p, 'sign').options.map(o => { const t = texOf(o); const sg = /> 0/.test(t) ? 1 : /= 0/.test(t) ? 0 : /< 0/.test(t) ? -1 : null; const less = /less than/.test(t), perp = /perpendicular|exactly/.test(t), more = /more than/.test(t);
         if (sg === null) return null; return Math.sign(dp) === sg && (perp ? Math.abs(th - Math.PI / 2) < 1e-9 : less ? th < Math.PI / 2 - 1e-9 : more ? th > Math.PI / 2 + 1e-9 : false); });
       if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[0]) errs.push(`${w}: the sign statement key is not the only true option`);
     }

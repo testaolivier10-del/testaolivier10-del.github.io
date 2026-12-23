@@ -32,7 +32,15 @@ function check(T) {
     if (S.vmode === 'scale' && !take && !ct.includes(vT(VM.scale(S.k, S.u)))) out.push('scalar multiple wrong: ' + ct);
     if (S.vmode === 'dot' && !take) { const d = VM.dot(S.u, S.v); if (!ct.includes('= ' + String(d).replace('-', '−')) || !(d > 0 ? /positive/ : d < 0 ? /negative/ : /zero/).test(ct)) out.push('dot product words wrong: ' + ct); }
     if (S.vmode === 'mag' && !take) { const m = Math.hypot(S.u[0], S.u[1]); if (!ct.includes((+m.toFixed(3)).toString().slice(0, 4))) out.push('magnitude not in the cause line: ' + ct); }
+    if (S.vmode === 'scale') { const kn = [...document.querySelectorAll('.vm2 .tk2-handle:not([hidden]) .tk2-knob')].find(k => knobAt(k, G.sx(S.k * S.u[0]), G.sy(S.k * S.u[1]))), sc = document.querySelector('.vm2-scene').getBoundingClientRect();
+      if (!kn) out.push('no k knob at the tip of k·u'); else { const r = kn.getBoundingClientRect(); if (r.left < sc.left || r.right > sc.right || r.top < sc.top || r.bottom > sc.bottom) out.push('the k knob is outside the scene'); } }
+    // |v| shown (on the picture when there is room, always in the cause line) and equal to √(v₁² + v₂²)
+    if (S.vmode === 'dot') { const mv = Math.hypot(S.v[0], S.v[1]), lv = labs.find(t => t.startsWith('|v| ')), num = t => +((/([\d.]+)$/.exec(t) || [])[1]);
+      if (lv && Math.abs(num(lv) - mv) > 5e-4) out.push('|v| label ' + lv + ' but |v| = ' + mv);
+      if (!take && (!/\|v\| /.test(ct) || Math.abs(num(ct.split('|v| ').pop().trim()) - mv) > 5e-4)) out.push('|v| not in the cause line: ' + ct); }
   } else if (S.tab === 'move') {
+    const pur = document.querySelector('.vm2 .tk2-purpose').textContent;
+    if (/start plus t times the velocity/.test(pur) !== (S.pid === 'line')) out.push('purpose line "' + pur + '" on the ' + S.pid);
     const P = T.path(), x = P.x(S.t), y = P.y(S.t), b = document.querySelector('.vm2-boat'), m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(b.getAttribute('transform'));
     if (Math.hypot(+m[1] - G.sx(x), +m[2] - G.sy(y)) > 0.8) out.push('the boat is not at (x(t), y(t))');
     if (!take && !ct.includes('x = ' + String(+x.toFixed(3)).replace('-', '−'))) out.push('x(t) not in the cause line: ' + ct);
@@ -41,11 +49,21 @@ function check(T) {
     const want = [[0, 0], [1, 0], [1, 1], [0, 1]].map(p => VM.apply(B, p)).map(q => [G.sx(q[0]), G.sy(q[1])]);
     if (u.some((p, i) => Math.hypot(p[0] - want[i][0], p[1] - want[i][1]) > 0.8)) out.push('the unit square is not carried by the drawn matrix');
     const D = VM.det(B), al = labs.find(t => /^area/.test(t));
+    if (!al && S.s > 0.999) out.push('no area label');
     if (al) { if (Math.abs(D) < 1e-9 ? !/squashed/.test(al) : !al.startsWith('area ' + String(+Math.abs(D).toFixed(3)))) out.push('area label ' + al + ' but |det| = ' + Math.abs(D)); if (/flipped/.test(al) !== (D < -1e-9)) out.push('"flipped" wrong: ' + al); }
     if (S.s > 0.999 && !take) { const DA = VM.det(S.M); if (!ct.includes('= ' + String(+DA.toFixed(3)).replace('-', '−'))) out.push('det not in the cause line: ' + ct); }
   } else {
-    const x = T.stateAt(S.day), a = labs.find(t => /: [\d.]+$/.test(t) && /A/.test(t));
+    const x = T.stateAt(S.day), a = labs.find(t => /^(Station |Plan )?A: [\d.]+$/.test(t)), b = labs.find(t => /^(Station |Plan )?B: [\d.]+$/.test(t));
+    if (!a || !b) out.push('a rack count is missing: ' + labs.join(' | '));
     if (a && Math.abs(+a.split(': ')[1] - +x[0].toFixed(3)) > 1e-6) out.push('the count at A ' + a + ' is not T^n x0 = ' + x[0]);
+    if (b && Math.abs(+b.split(': ')[1] - +x[1].toFixed(3)) > 1e-6) out.push('the count at B ' + b + ' is not T^n x0 = ' + x[1]);
+    // the racks drawn to one scale: icons = count / per, within one icon, in both racks; the scale printed
+    const per = G.st.per, nA = document.querySelectorAll('.vm2-dyn .vm2-bike.is-u:not(.is-fly)').length, nB = document.querySelectorAll('.vm2-dyn .vm2-bike.is-v:not(.is-fly)').length;
+    if (Math.abs(nA - x[0] / per) > 1 || Math.abs(nB - x[1] / per) > 1) out.push(`racks hold ${nA} and ${nB} icons for ${x[0].toFixed(1)} and ${x[1].toFixed(1)} at ${per} each`);
+    const phones = document.querySelectorAll('.vm2-dyn .vm2-bike.is-phone').length;
+    if ((S.tid === 'plans') !== (phones > 0)) out.push('phone plans must be drawn as phones and bikes as bikes');
+    if (!labs.some(t => t === 'one drawn ' + (S.tid === 'plans' ? 'phone' : 'bike') + ' = ' + per + ' ' + (S.tid === 'plans' ? 'customers' : 'bikes'))) out.push('the icon scale is not printed');
+    if (/T = \[/.test(all)) out.push('T printed in a line');
   }
   return out;
 }
@@ -63,4 +81,21 @@ await sweep({ page: '/precalculus/tools/vectors-matrices.html', root: '.vm2', sc
     await page.click('.vm2-btn'); await page.waitForTimeout(900);
     count(); if (await page.evaluate(() => window.ApPrecalcVectorsMatrices.S.s > 0.01)) fail('undo', ['Undo with A⁻¹ does not carry the plane back']);
     await run('after-undo', () => {}, null);
+    // M1: for every u the Size and direction tab allows (and from u · v), entering k·u keeps k·u and its knob on the paper
+    const bad = await page.evaluate(() => {
+      const T = window.ApPrecalcVectorsMatrices, out = [], sc = () => document.querySelector('.vm2-scene').getBoundingClientRect();
+      for (const from of ['mag', 'dot']) for (const k of [3, -3, 2]) for (let x = -14; x <= 14; x++) for (let y = -8; y <= 8; y++) {
+        if (!x && !y) continue;
+        T.set({ tab: 'vec', vmode: from, u: [x, y], k });
+        const G = T.G(); if (!(x >= Math.ceil(G.X[0] + 0.3) && x <= Math.floor(G.X[1] - 0.3) && y >= Math.ceil(G.Y[0] + 0.3) && y <= Math.floor(G.Y[1] - 0.3))) continue;
+        document.querySelector('.vm2-seg button[data-m="scale"]').click();
+        // where the kit put the knob (its style, in layer pixels; a rect read now can lag behind a frame)
+        const S = T.S, R = sc(), s = R.width / G.W, kn = [...document.querySelectorAll('.vm2 .tk2-handle:not([hidden]) .tk2-knob')].find(e => /scalar/.test(e.getAttribute('aria-label')));
+        const at = kn ? [parseFloat(kn.style.left) / s, parseFloat(kn.style.top) / s] : null, want = [G.sx(S.k * S.u[0]), G.sy(S.k * S.u[1])];
+        if (!at || Math.hypot(at[0] - want[0], at[1] - want[1]) > 1 || at[0] < G.paper[0] || at[0] > G.paper[2] || at[1] < G.paper[1] || at[1] > G.paper[3]) out.push(`u ⟨${x}, ${y}⟩ from ${from}, k ${k}: knob at k = ${S.k} not on the paper`);
+        if (out.length > 5) return out;
+      }
+      return out;
+    });
+    count(); if (bad.length) fail('k knob', bad);
   } });

@@ -26,6 +26,15 @@
   'use strict';
   var M = G.ApPrecalcMath;
   if(!M) return;
+  /* The slant step prints "y =" before its box, but a student may type the whole line ("y = 2x + 1"): a leading "y ="
+     is read away when y is not one of the step's variables (only this tool's page loads this model). */
+  (function(){
+    if(M._prLhs) return; M._prLhs = true;
+    var cut = function(s, vars){ s = String(s == null ? '' : s); return (vars || ['x']).indexOf('y') < 0 ? s.replace(/^\s*y\s*=\s*(?=\S)/, '') : s; };
+    if(M.read){ var rd = M.read; M.read = function(s, o){ return rd.call(M, cut(s, o && o.vars), o); }; }
+    if(M.fn){ var fn0 = M.fn; M.fn = function(s, v){ return fn0.call(M, cut(s, v), v); }; }
+    if(M.diagnoseExpr){ var dg = M.diagnoseExpr; M.diagnoseExpr = function(c, t){ return dg.call(M, c, cut(t, c && c.expr && c.expr.vars)); }; }
+  })();
 
   function sgn(v){ return v > 0 ? 1 : v < 0 ? -1 : 0; }
   function clone(spec){ return { a: spec.a, factors: (spec.factors || []).map(function(f){ return { r: f.r, m: f.m || 1, where: f.where || 'num' }; }) }; }
@@ -479,17 +488,26 @@
       { value: -z, why: 'The factor $' + lin(z) + '$ is zero at $x = ' + n(z) + '$: the sign inside the factor is the opposite.' }]), 'zero', 'What is the real zero of $r$?', '2.A', { hint: 'Type the $x$-value.' }));
     var iv = function(sg){ return '$(' + (isFinite(sg.a) ? n(sg.a) : '-\\infty') + ', ' + (isFinite(sg.b) ? n(sg.b) : '\\infty') + ')$'; };
     var st = function(sg, s){ return '$r(x) ' + (s > 0 ? '>' : '<') + ' 0$ on ' + iv(sg); };
-    var ki = r.int(0, 2), K = R.signs[ki], val = function(sg){ return '$r(' + n(sg.at) + ') = ' + frac(simple(spec)(sg.at)) + '$'; };
-    var wrongs = [[st(K, -K.s), 'Test a value in it: ' + val(K) + ', so $r(x) ' + (K.s > 0 ? '> 0' : '< 0') + '$ there.']];
-    R.signs.forEach(function(sg, i){ if(i !== ki) wrongs.push([st(sg, -sg.s), 'Test a value in it: ' + val(sg) + '. The sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$; a hole does not change it.']); });
+    // four intervals: cut at the zero, the asymptote and the hole (the hole does not change the sign, but cutting there
+    // too means every interval is named once: one true statement, three false ones, no interval printed twice)
+    var fr = simple(spec), cuts = [z, h, p].sort(function(u, w){ return u - w; }), IV = [];
+    for(var i = 0; i < 4; i++){ var lo = i ? cuts[i - 1] : -Infinity, hi = i < 3 ? cuts[i] : Infinity, at = !isFinite(lo) ? hi - 1 : !isFinite(hi) ? lo + 1 : hi - lo >= 2 ? lo + 1 : (lo + hi) / 2; IV.push({ a: lo, b: hi, at: at, s: fr(at) > 0 ? 1 : -1 }); }
+    var ki = r.int(0, 3), K = IV[ki], val = function(sg){ return '$r(' + n(sg.at) + ') = ' + frac(fr(sg.at)) + '$'; };
+    var wrongs = [];
+    IV.forEach(function(sg, i){ if(i !== ki) wrongs.push([st(sg, -sg.s), 'Test a value in it: ' + val(sg) + '. The sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$; a hole does not change it.']); });
     steps.push(step(choiceOf(r, [st(K, K.s), 'Right: test any $x$ in it, for example ' + val(K) + '; the sign changes only at the zero $x = ' + n(z) + '$ and the asymptote $x = ' + n(p) + '$.'], wrongs), 'sign',
       'Which statement about the sign of $r$ is true (apart from the hole)?', '2.A'));
-    steps.push(step(choiceOf(r, ['A hole (open circle)', 'Right: the factor $' + lin(h) + '$ cancels, so the graph has a hole at $x = ' + n(h) + '$: $r$ is undefined there but the graph has no asymptote.'],
-      [['A vertical asymptote', 'An asymptote needs the factor to stay in the denominator after canceling. $' + lin(h) + '$ cancels.'],
-       ['A zero (x-intercept)', 'A zero needs $r(' + n(h) + ') = 0$, but $r(' + n(h) + ')$ is undefined: the denominator is 0.']]), 'at', 'What does the graph of $r$ have at $x = ' + n(h) + '$?', '2.A'));
+    // what the graph has at x = q: the hole, the asymptote or the zero, at random (the key is not always the hole)
+    var AT = r.pick(['hole', 'va', 'zero']), q = AT === 'hole' ? h : AT === 'va' ? p : z;
+    var atO = {
+      hole: ['A hole (open circle)', AT === 'hole' ? 'Right: the factor $' + lin(h) + '$ cancels, so the graph has a hole at $x = ' + n(h) + '$: $r$ is undefined there but the graph has no asymptote.' : 'A hole comes from a factor that cancels. $' + lin(q) + '$ is ' + (AT === 'va' ? 'only in the denominator' : 'only in the numerator') + ', so it does not cancel.'],
+      va: ['A vertical asymptote', AT === 'va' ? 'Right: $' + lin(p) + '$ stays in the denominator after canceling, so $r$ grows without bound near $x = ' + n(p) + '$.' : AT === 'hole' ? 'An asymptote needs the factor to stay in the denominator after canceling. $' + lin(h) + '$ cancels.' : 'An asymptote needs the denominator to be 0, and at $x = ' + n(z) + '$ it is not: $' + lin(z) + '$ is on top.'],
+      zero: ['A zero (x-intercept)', AT === 'zero' ? 'Right: $' + lin(z) + '$ is on top and does not cancel, so $r(' + n(z) + ') = 0$.' : 'A zero needs $r(' + n(q) + ') = 0$, but $r(' + n(q) + ')$ is undefined: the denominator is 0.']
+    };
+    steps.push(step(choiceOf(r, atO[AT], ['hole', 'va', 'zero'].filter(function(k){ return k !== AT; }).map(function(k){ return atO[k]; })), 'at', 'What does the graph of $r$ have at $x = ' + n(q) + '$?', '2.A'));
     var sol = ['Cancel $' + lin(h) + '$: $r(x) = ' + lead(a) + fracTex([lin(z)], [lin(p)]) + '$ for $x \\ne ' + n(h) + '$.', 'The only zero is $x = ' + n(z) + '$; $x = ' + n(h) + '$ is a hole and $x = ' + n(p) + '$ an asymptote.',
       'Sign: ' + R.signs.map(function(sg){ return st(sg, sg.s); }).join(', ') + ' (cut at the zero and the asymptote; a test value in each interval gives its sign).'];
-    return { text: text, steps: steps, solution: sol, fig: spec, values: { z: z, h: h, p: p, ki: ki, s: K.s } };
+    return { text: text, steps: steps, solution: sol, fig: spec, values: { z: z, h: h, p: p, ki: ki, s: K.s, at: AT, q: q } };
   };
   /* 1.9: where the asymptote is, then both one-sided limits */
   GEN.va = function(r){

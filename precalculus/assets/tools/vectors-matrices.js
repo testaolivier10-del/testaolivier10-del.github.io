@@ -102,16 +102,18 @@
   function mn(s){ return String(s).replace(/-/g, '−'); }
   function n3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); return mn(s === '-0' ? '0' : s); }
   function nn(v){ return mn(VM.n(v)); }
-  function eq3(v){ return (Math.abs(v - Math.round(v * 1000) / 1000) < 1e-9 ? '= ' : '≈ ') + n3(v); }
+  // an approximation keeps its three places (≈ −1.240); an exact value drops trailing zeros (= 0.5)
+  function ap3(v){ var s = M.fixed(v, 3); return mn(/^-0\.0+$/.test(s) ? s.slice(1) : s); }
+  function eq3(v){ return Math.abs(v - Math.round(v * 1000) / 1000) < 1e-9 ? '= ' + n3(v) : '≈ ' + ap3(v); }
   function vT(u){ return '⟨' + nn(u[0]) + ', ' + nn(u[1]) + '⟩'; }
   // √m simplified as text: 5, √13, 2√5
   function rootT(m){ m = Math.round(m); var out = 1, inn = m; for(var k = Math.floor(Math.sqrt(m)); k > 1; k--) if(inn % (k * k) === 0){ out *= k; inn /= k * k; } return inn === 1 ? String(out) : (out === 1 ? '' : out) + '√' + inn; }
-  function magT(u){ var m2 = u[0] * u[0] + u[1] * u[1], r = Math.sqrt(m2); if(Math.abs(m2 - Math.round(m2)) > 1e-9) return eq3(r); return Number.isInteger(r) ? '= ' + r : '= ' + rootT(m2) + ' ≈ ' + n3(r); }
+  function magT(u){ var m2 = u[0] * u[0] + u[1] * u[1], r = Math.sqrt(m2); if(Math.abs(m2 - Math.round(m2)) > 1e-9) return eq3(r); return Number.isInteger(r) ? '= ' + r : '= ' + rootT(m2) + ' ≈ ' + ap3(r); }
   // an angle in radians: an exact multiple of π/12 when it is one, else three decimals
-  function angT(t){ var k = t / (PI / 12); if(Math.abs(k - Math.round(k)) < 1e-7){ k = Math.round(k); if(!k) return '= 0'; var g = gcdI(k, 12), a = k / g, b = 12 / g; return '= ' + (a === 1 ? '' : a) + 'π' + (b === 1 ? '' : '/' + b); } return '≈ ' + n3(t); }
+  function angT(t){ var k = t / (PI / 12); if(Math.abs(k - Math.round(k)) < 1e-7){ k = Math.round(k); if(!k) return '= 0'; var g = gcdI(k, 12), a = k / g, b = 12 / g; return '= ' + (a === 1 ? '' : a) + 'π' + (b === 1 ? '' : '/' + b); } return '≈ ' + ap3(t); }
   function gcdI(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = a % b; a = b; b = t; } return a || 1; }
   var TABS = { vec: { label: 'Vectors', short: 'Vectors' }, move: { label: 'Moving point', short: 'Motion' }, mat: { label: 'A matrix moves the plane', short: 'Matrix' }, states: { label: 'Transition matrix', short: 'States' } };
-  var PURPOSE = { vec: 'A vector is an arrow: components, length and direction.', move: 'Position at time t: start plus t times the velocity.', mat: 'The columns are where (1, 0) and (0, 1) land.', states: 'Each step, the matrix moves shares between the states.' };
+  var PURPOSE = { vec: 'A vector is an arrow: components, length and direction.', move: 'Position at time t: start plus t times the velocity.', moveCurve: 'Position at time t is (x(t), y(t)); the legs show the change since t = 0.', mat: 'The columns are where (1, 0) and (0, 1) land.', states: 'Each step, the matrix moves shares between the states.' };
   var VMODES = { mag: 'Size and direction', add: 'u + v', scale: 'k·u', dot: 'u · v' };
   var CUE = { vec: 'Drag the tip of u', move: 'Drag the boat along its path', mat: 'Drag a column tip', states: 'Drag the day knob' };
   var TRANS = {
@@ -217,7 +219,7 @@
       at: function(){ return G && G.sx ? [G.sx(S.k * S.u[0]), G.sy(S.k * S.u[1])] : null; }, dir: function(){ return -Math.atan2(S.u[1], S.u[0]) * 180 / PI; },
       pick: function(x, y){ if(!G) return null; var px = G.ix(x), py = G.iy(y), uu = S.u[0] * S.u[0] + S.u[1] * S.u[1], k = Math.max(-3, Math.min(3, Math.round((px * S.u[0] + py * S.u[1]) / uu * 2) / 2)); while(Math.abs(k) > 0 && !onPlaneR([k * S.u[0], k * S.u[1]])) k -= Math.sign(k) * 0.5; return k; },
       keys: function(v, key){ var k = S.k + (key === 'ArrowRight' || key === 'ArrowUp' ? 0.5 : key === 'ArrowLeft' || key === 'ArrowDown' ? -0.5 : NaN); if(!isFinite(k)) return null; k = Math.max(-3, Math.min(3, k)); return onPlaneR([k * S.u[0], k * S.u[1]]) ? k : null; },
-      tag: function(){ return 'k = ' + nn(S.k); }, tagSide: function(){ return kSide(); }, bounds: bnd, valuetext: function(){ return 'k = ' + nn(S.k) + '. ' + cause.text(); },
+      tag: function(){ return 'k = ' + nn(S.k); }, tagSide: function(){ return kSide(); }, bounds: bnd, valuetext: function(){ var ku = VM.scale(S.k, S.u); return 'k = ' + nn(S.k) + ', so k·u = ' + vT(ku); },
       onStart: function(){ hideCue(true); }, onInput: function(v){ S.k = v; S.took = false; placeAll(); draw(); } });
     kK.el.style.setProperty('--cink', 'var(--vm2-w)');
     // the k tag goes on the side away from the tip of u (screen y grows downward)
@@ -264,8 +266,12 @@
       if(S.tab === 'mat') return [c1K, c2K];
       return [];
     };
+    // k·u and its knob stay on the paper: on entering k·u, after u moves elsewhere, or on a resize, |k| comes down by halves
+    // (k = 1 is always on the paper, since u is)
+    function clampK(){ if(!G || !G.X || S.tab !== 'vec' || S.vmode !== 'scale') return; var k0 = S.k; while(Math.abs(S.k) > 0 && !onPlaneR([S.k * S.u[0], S.k * S.u[1]])) S.k -= Math.sign(S.k) * 0.5; if(S.k !== k0) kK.value(S.k); }
     function placeAll(){
       if(!G) return;
+      clampK();
       var on = KNOBS();
       [uK, vK, kK, boatK, aK, bK, c1K, c2K].forEach(function(k){ k.hide(on.indexOf(k) < 0); });
       if(S.tab === 'move' && S.pid === 'line' && G.sx){ var P1 = path(), bx = G.sx(P1.x(S.t)) - G.sx(S.A0[0]), by = G.sy(P1.y(S.t)) - G.sy(S.A0[1]); if(Math.hypot(bx, by) < 48){ aK.hide(true); on = on.filter(function(k){ return k !== aK; }); } }
@@ -312,6 +318,7 @@
       if(player.playing()) player.stop();
       S.M = A.map(function(r){ return r.slice(); }); S.mid = key || 'own'; S.undo = false; S.took = false;
       paintSel();
+      lastWH = ''; layout();
       if(reducedNow()){ S.s = 1; flash(); placeAll(); draw(); return; }
       S.s = 0; animS(1, 700);
     }
@@ -441,6 +448,10 @@
       BOX.push([pu[0] - 20, pu[1] - 20, pu[0] + 20, pu[1] + 20], [pv[0] - 20, pv[1] - 20, pv[0] + 20, pv[1] + 20], [ps[0] - 5, ps[1] - 5, ps[0] + 5, ps[1] + 5]);
       L.push(['u ' + vT(u), 'is-u', around(pu[0], pu[1], pu[0] - po[0], pu[1] - po[1], 34), true, 8]);
       L.push(['v ' + vT(v), 'is-v', around(pv[0], pv[1], pv[0] - po[0], pv[1] - po[1], 34), true, 8]);
+      // |v| beside v (away from u first), so u · v = shadow × |v| can be checked on the picture
+      var vnx = -(pv[1] - po[1]), vny = pv[0] - po[0], vnl = Math.hypot(vnx, vny) || 1, vs = (pu[0] - po[0]) * vnx + (pu[1] - po[1]) * vny > 0 ? -1 : 1, vc = [];
+      [1, -1].forEach(function(sd){ [0.5, 0.7, 0.3, 0.85].forEach(function(f){ [22, 40].forEach(function(r){ vc.push([po[0] + (pv[0] - po[0]) * f + vnx / vnl * r * vs * sd, po[1] + (pv[1] - po[1]) * f + vny / vnl * r * vs * sd, 'middle']); }); }); });
+      L.push(['|v| ' + eq3(VM.mag(v)), 'is-v', vc, false, 7]);
       var am = (a0 + a1) / 2, lp2 = [po[0] + (ar2 + 18) * Math.cos(am), po[1] - (ar2 + 18) * Math.sin(am)];
       if(Math.abs(d0) > 0.05) L.push(['θ ' + angT(th2), 'is-ang', [[lp2[0], lp2[1], 'middle'], [lp2[0] + 14, lp2[1] + 12, 'start'], [lp2[0] - 14, lp2[1] - 12, 'end']], false, 7]);
       var sm = [(po[0] + ps[0]) / 2, (po[1] + ps[1]) / 2], dv = [lb[0] - la[0], lb[1] - la[1]], dl = Math.hypot(dv[0], dv[1]) || 1, nx2 = -dv[1] / dl, ny2 = dv[0] / dl, side = (pu[0] - ps[0]) * nx2 + (pu[1] - ps[1]) * ny2 > 0 ? -1 : 1;
@@ -452,7 +463,7 @@
       if(m === 'add'){ var w = VM.add(u, v); cause.set([{ t: 'u ' + vT(u) + ' + v ' + vT(v), role: 'u' }, { t: 'add the x\'s and the y\'s', role: 'ink' }, { t: 'u + v = ' + vT(w), role: 'w' }]); return; }
       if(m === 'scale'){ var ku = VM.scale(S.k, u), k = S.k; cause.set([{ t: 'k = ' + nn(k), role: 'w' }, { t: 'each component × ' + nn(k), role: 'ink' }, { t: (k === 1 ? '' : k === -1 ? '−' : nn(k)) + 'u = ' + vT(ku), role: 'w' }, { t: k === 0 ? 'the zero vector' : (Math.abs(k) === 1 ? 'same length' : Math.abs(k) > 1 ? nn(Math.abs(k)) + ' times as long' : nn(Math.abs(k)) + ' as long') + (k < 0 ? ', opposite way' : ', same way'), role: 'w' }]); return; }
       var d = VM.dot(u, v);
-      cause.set([{ t: 'u · v = ' + pr(u[0]) + '(' + nn(v[0]) + ') + ' + pr(u[1]) + '(' + nn(v[1]) + ') = ' + nn(d), role: 'ink' }, { t: d > 0 ? 'positive: θ < π/2' : d < 0 ? 'negative: θ > π/2' : 'zero: perpendicular', role: 'ang' }, { t: 'u · v = shadow × |v|', role: 'sh' }]);
+      cause.set([{ t: 'u · v = ' + pr(u[0]) + '(' + nn(v[0]) + ') + ' + pr(u[1]) + '(' + nn(v[1]) + ') = ' + nn(d), role: 'ink' }, { t: d > 0 ? 'positive: θ < π/2' : d < 0 ? 'negative: θ > π/2' : 'zero: perpendicular', role: 'ang' }, { t: 'u · v = shadow × |v|, |v| ' + magT(v), role: 'sh' }]);
     }
 
     /* ---------------------------------------------------- TAB 2: moving point */
@@ -515,7 +526,10 @@
         L.push([vT(c2), 'is-v', around(p2[0], p2[1], p2[0] - po[0], p2[1] - po[1] || -1, 32), true, 7]);
       }
       var aD = Math.abs(D), at = aD < 1e-9 ? 'area 0: squashed' : 'area ' + n3(aD) + (D < 0 ? ', flipped' : '');
-      L.push([at, 'is-area', [[ct[0], ct[1], 'middle'], [ct[0], ct[1] - 26, 'middle'], [ct[0], ct[1] + 26, 'middle'], [ct[0] + 40, ct[1], 'start'], [ct[0] - 40, ct[1], 'end']], true, 6]);
+      // on the tile first (its middle, then nearer each side), beside it, and last beside the matrix printed at the top
+      var inT = [[0.5, 0.5], [0.5, 0.25], [0.5, 0.75], [0.25, 0.5], [0.75, 0.5], [0.3, 0.3], [0.7, 0.7], [0.3, 0.7], [0.7, 0.3]].map(function(p){ var q = mp(p); return [q[0], q[1], 'middle']; });
+      var Am = S.M, fsA = g.phone ? 14 : 15, mRight = g.paper[0] + 16 + textW('A =', fsA) + 8 + Math.max(textW(nn(Am[0][0]), fsA), textW(nn(Am[1][0]), fsA)) + Math.max(textW(nn(Am[0][1]), fsA), textW(nn(Am[1][1]), fsA)) + 24 + 24;
+      L.push([at, 'is-area', inT.concat([[ct[0], ct[1] - 26, 'middle'], [ct[0], ct[1] + 26, 'middle'], [ct[0] + 40, ct[1], 'start'], [ct[0] - 40, ct[1], 'end'], [ct[0], ct[1] - 50, 'middle'], [ct[0], ct[1] + 50, 'middle'], [mRight, g.paper[1] + 30, 'start'], [g.paper[0] + 16, g.paper[1] + 70, 'start']]), true, 7.5]);
       // the matrix itself, columns in their colors, at the top of the paper
       var A = S.M, mx = g.paper[0] + 16, my = g.paper[1] + 30, fs = g.phone ? 14 : 15, cw = Math.max(textW(nn(A[0][0]), fs), textW(nn(A[1][0]), fs)) + 12, cw2 = Math.max(textW(nn(A[0][1]), fs), textW(nn(A[1][1]), fs)) + 12, wA = textW('A =', fs) + 8;
       var x0 = mx + wA, h = 38;
@@ -538,22 +552,29 @@
     /* ---------------------------------------------------- TAB 4: states (a transition matrix) */
     function geoStates(){
       var g = G, b = g.box, ph = g.phone, cx = (b.x0 + b.x0 + b.w) / 2, top = b.y0 + 54;
-      var rackW = Math.min(ph ? 120 : 190, b.w * 0.3), rackH = ph ? 110 : 150, gap = Math.max(ph ? 80 : 160, b.w - 2 * rackW - (ph ? 40 : 120));
+      var rackW = Math.min(ph ? 120 : 190, b.w * 0.3), rackH = ph ? 130 : 150, gap = Math.max(ph ? 80 : 160, b.w - 2 * rackW - (ph ? 40 : 120));
       var ax = cx - gap / 2 - rackW, bx = cx + gap / 2;
       var st = { A: [ax, top, ax + rackW, top + rackH], B: [bx, top, bx + rackW, top + rackH] };
-      var chartT = top + rackH + 62, chartB = b.y0 + b.h - 64;
+      var chartT = top + rackH + 84, chartB = b.y0 + b.h - 64;
       st.chart = [b.x0 + (ph ? 34 : 50), chartT, b.x0 + b.w - 16, chartB];
       st.dayTrack = [st.chart[0] + 10, b.y0 + b.h - 22, st.chart[2] - (ph ? 150 : 190), b.y0 + b.h - 22];
-      var midY = top + rackH / 2;
-      st.pTrack = [st.A[2] + 18, midY - 26, st.B[0] - 18, midY - 26];
-      st.qTrack = [st.A[2] + 18, midY + 26, st.B[0] - 18, midY + 26];
+      // the chance knobs sit high enough that the A to B tag clears the count printed at the top of each rack
+      st.pTrack = [st.A[2] + 18, top + 29, st.B[0] - 18, top + 29];
+      st.qTrack = [st.A[2] + 18, top + 81, st.B[0] - 18, top + 81];
+      // one drawn icon stands for `per` of them, chosen so the larger total fits a rack (both racks drawn to one scale)
+      var gr = rackGrid(st.A), N = S.x0[0] + S.x0[1];
+      st.per = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].filter(function(n){ return Math.round(N / n) <= gr.cap; })[0] || 1000;
       g.st = st;
     }
-    function bikesIn(box, n, cls, out, skip){
-      // a rack of drawn bikes: one bike for 10
-      var cols = Math.max(4, Math.floor((box[2] - box[0] - 16) / 18)), k = 0;
-      for(var i = 0; i < Math.round(n / 10); i++){ if(skip && skip(i)) continue; var c = k % cols, r = Math.floor(k / cols); k++; var x = box[0] + 12 + c * 18, y = box[3] - 14 - r * 14; if(y < box[1] + 36) break; out.push('<g class="vm2-bike ' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ')"><circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/></g>'); }
-      return k;
+    // a rack's grid of icon places: rows from the bottom up to 44 below its top (the count is printed above them)
+    function rackGrid(box){ var cols = Math.max(1, Math.floor((box[2] - box[0] - 16) / 18)), rows = Math.max(1, Math.floor((box[3] - box[1] - 58) / 14) + 1); return { cols: cols, rows: rows, cap: cols * rows }; }
+    // one icon: a bike, or a phone for the phone plans
+    function icon(x, y, cls){ var ph = TRANS[S.tid].things === 'customers'; return '<g class="vm2-bike ' + cls + (ph ? ' is-phone' : '') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ')">' + (ph ? '<rect x="-4.5" y="-10" width="9" height="15" rx="2"/><path d="M-2.5 -7.5 H2.5 V0.5 H-2.5Z"/><circle r="0.9" cx="0" cy="2.7"/>' : '<circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/>') + '</g>'; }
+    // a rack of drawn icons, one for every G.st.per; returns how many were drawn
+    function bikesIn(box, n, cls, out){
+      var gr = rackGrid(box), m = Math.min(gr.cap, Math.max(0, Math.round(n / G.st.per)));
+      for(var k = 0; k < m; k++){ var c = k % gr.cols, r = Math.floor(k / gr.cols); out.push(icon(box[0] + 12 + c * 18, box[3] - 14 - r * 14, cls)); }
+      return m;
     }
     function drawStates(o, L){
       geoStates();
@@ -564,27 +585,34 @@
       var fl = S.fly, out = [];
       if(fl){
         var e = Math.min(1, (now() - fl.t0) / fl.d), from = stateAt(fl.from), to = stateAt(fl.to), fwd = fl.to > fl.from, base = fwd ? from : to;
-        var mAB = Math.round(base[0] * (1 - S.p) / 10), mBA = Math.round(base[1] * S.q / 10), stayA = Math.round(base[0] / 10) - mAB, stayB = Math.round(base[1] / 10) - mBA;
+        var per = st.per, mAB = Math.round(base[0] * (1 - S.p) / per), mBA = Math.round(base[1] * S.q / per), stayA = Math.max(0, Math.round(base[0] / per) - mAB), stayB = Math.max(0, Math.round(base[1] / per) - mBA);
         var s = fwd ? e : 1 - e;
-        bikesIn(st.A, stayA * 10, 'is-u', out); bikesIn(st.B, stayB * 10, 'is-v', out);
+        bikesIn(st.A, stayA * per, 'is-u', out); bikesIn(st.B, stayB * per, 'is-v', out);
         var ca = [(st.A[0] + st.A[2]) / 2, (st.A[1] + st.A[3]) / 2], cb = [(st.B[0] + st.B[2]) / 2, (st.B[1] + st.B[3]) / 2];
-        for(var i = 0; i < mAB; i++){ var tt = Math.max(0, Math.min(1, s * 1.3 - i / Math.max(1, mAB) * 0.3)), xx = ca[0] + (cb[0] - ca[0]) * tt, yy = ca[1] - 30 - Math.sin(tt * PI) * 40 + (i % 3) * 6; out.push('<g class="vm2-bike is-u" transform="translate(' + r1(xx) + ' ' + r1(yy) + ')"><circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/></g>'); }
-        for(var j = 0; j < mBA; j++){ var t2 = Math.max(0, Math.min(1, s * 1.3 - j / Math.max(1, mBA) * 0.3)), x2 = cb[0] + (ca[0] - cb[0]) * t2, y2 = cb[1] + 30 + Math.sin(t2 * PI) * 40 - (j % 3) * 6; out.push('<g class="vm2-bike is-v" transform="translate(' + r1(x2) + ' ' + r1(y2) + ')"><circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/></g>'); }
+        for(var i = 0; i < mAB; i++){ var tt = Math.max(0, Math.min(1, s * 1.3 - i / Math.max(1, mAB) * 0.3)), xx = ca[0] + (cb[0] - ca[0]) * tt, yy = ca[1] - 30 - Math.sin(tt * PI) * 40 + (i % 3) * 6; out.push(icon(xx, yy, 'is-u is-fly')); }
+        for(var j = 0; j < mBA; j++){ var t2 = Math.max(0, Math.min(1, s * 1.3 - j / Math.max(1, mBA) * 0.3)), x2 = cb[0] + (ca[0] - cb[0]) * t2, y2 = cb[1] + 30 + Math.sin(t2 * PI) * 40 - (j % 3) * 6; out.push(icon(x2, y2, 'is-v is-fly')); }
       } else { bikesIn(st.A, x[0], 'is-u', out); bikesIn(st.B, x[1], 'is-v', out); }
       o.push(out.join(''));
       // the moving arrows between the racks and the loops of those that stay
-      var mid = (st.A[1] + st.A[3]) / 2;
-      o.push('<path class="vm2-flow is-ab" d="M' + r1(st.A[2] + 6) + ' ' + r1(mid - 40) + 'L' + r1(st.B[0] - 14) + ' ' + r1(mid - 40) + '"/><path class="vm2-flowh is-ab" d="M' + r1(st.B[0] - 6) + ' ' + r1(mid - 40) + 'l-10 -6v12z"/>');
-      o.push('<path class="vm2-flow is-ba" d="M' + r1(st.B[0] - 6) + ' ' + r1(mid + 40) + 'L' + r1(st.A[2] + 14) + ' ' + r1(mid + 40) + '"/><path class="vm2-flowh is-ba" d="M' + r1(st.A[2] + 6) + ' ' + r1(mid + 40) + 'l10 -6v12z"/>');
+      var ya = st.pTrack[1] - 14, yb = st.qTrack[1] + 14;
+      o.push('<path class="vm2-flow is-ab" d="M' + r1(st.A[2] + 6) + ' ' + r1(ya) + 'L' + r1(st.B[0] - 14) + ' ' + r1(ya) + '"/><path class="vm2-flowh is-ab" d="M' + r1(st.B[0] - 6) + ' ' + r1(ya) + 'l-10 -6v12z"/>');
+      o.push('<path class="vm2-flow is-ba" d="M' + r1(st.B[0] - 6) + ' ' + r1(yb) + 'L' + r1(st.A[2] + 14) + ' ' + r1(yb) + '"/><path class="vm2-flowh is-ba" d="M' + r1(st.A[2] + 6) + ' ' + r1(yb) + 'l10 -6v12z"/>');
       BOX.push([st.pTrack[0] - 22, st.pTrack[1] - 22, st.pTrack[2] + 22, st.pTrack[1] + 22], [st.qTrack[0] - 22, st.qTrack[1] - 22, st.qTrack[2] + 22, st.qTrack[1] + 22]);
       // names and counts, the stay chances
-      L.push([(g.phone ? Tm.a.replace(/^Station /, '') : Tm.a) + ': ' + n3(x[0]), 'is-u', [[(st.A[0] + st.A[2]) / 2, st.A[1] + 16, 'middle']], true, 9, g.phone ? 12 : 13]);
-      L.push([(g.phone ? Tm.b.replace(/^Station /, '') : Tm.b) + ': ' + n3(x[1]), 'is-v', [[(st.B[0] + st.B[2]) / 2, st.B[1] + 16, 'middle']], true, 9, g.phone ? 12 : 13]);
+      var shortN = function(s){ return s.replace(/^(Station|Plan) /, ''); };
+      L.push([(g.phone ? shortN(Tm.a) : Tm.a) + ': ' + n3(x[0]), 'is-u', [[(st.A[0] + st.A[2]) / 2, st.A[1] + 22, 'middle'], [(st.A[0] + st.A[2]) / 2, st.A[1] - 16, 'middle']], true, 11, g.phone ? 12 : 13]);
+      L.push([(g.phone ? shortN(Tm.b) : Tm.b) + ': ' + n3(x[1]), 'is-v', [[(st.B[0] + st.B[2]) / 2, st.B[1] + 22, 'middle'], [(st.B[0] + st.B[2]) / 2, st.B[1] - 16, 'middle']], true, 11, g.phone ? 12 : 13]);
+      // the scale of the icons, so the racks can be read against the counts
+      var one = Tm.things === 'customers' ? 'phone' : 'bike', key = 'one drawn ' + one + ' = ' + st.per + ' ' + Tm.things, bx0 = g.box.x0, bw = g.box.w;
+      L.push([key, 'is-ink', [[bx0 + bw / 2, g.box.y0 + 18, 'middle'], [bx0 + 8, g.box.y0 + 18, 'start'], [bx0 + bw - 8, g.box.y0 + 18, 'end'], [bx0 + bw / 2, st.chart[1] - 14, 'middle']], false, 10.5, 12]);
       L.push(['stay ' + n3(S.p), 'is-u', [[(st.A[0] + st.A[2]) / 2, st.A[3] + 16, 'middle']], false, 5, 12]);
       L.push(['stay ' + n3(1 - S.q), 'is-v', [[(st.B[0] + st.B[2]) / 2, st.B[3] + 16, 'middle']], false, 5, 12]);
-      // the matrix
-      var fs = g.phone ? 13 : 14, mt = 'T = [' + n3(S.p) + ', ' + n3(S.q) + '; ' + n3(1 - S.p) + ', ' + n3(1 - S.q) + ']';
-      L.push([mt, 'is-ink', [[(g.paper[0] + g.paper[2]) / 2, st.A[3] + 40, 'middle'], [(g.paper[0] + g.paper[2]) / 2, g.paper[1] + 22, 'middle']], false, 10, fs]);
+      // the matrix, printed as a 2 × 2 matrix: the first column (from A) blue, the second (from B) pink
+      var fs = g.phone ? 14 : 15, T2 = [[S.p, S.q], [1 - S.p, 1 - S.q]], cA = Math.max(textW(n3(T2[0][0]), fs), textW(n3(T2[1][0]), fs)) + 14, cB = Math.max(textW(n3(T2[0][1]), fs), textW(n3(T2[1][1]), fs)) + 14, wT = textW('T =', fs) + 8, mw = wT + cA + cB + 12, mh = 38;
+      var mx = (st.A[2] + st.B[0]) / 2 - mw / 2, my = st.A[3] + 48, x0 = mx + wT;
+      o.push('<text class="vm2-mtx" x="' + r1(mx) + '" y="' + r1(my + 5) + '" style="font-size:' + fs + 'px">T =</text><path class="vm2-brk" d="M' + r1(x0 + 6) + ' ' + r1(my - mh / 2) + 'h-6v' + mh + 'h6M' + r1(x0 + cA + cB + 6) + ' ' + r1(my - mh / 2) + 'h6v' + mh + 'h-6"/>');
+      [[0, 'is-u', x0 + 6 + cA / 2], [1, 'is-v', x0 + 6 + cA + cB / 2]].forEach(function(cc){ o.push('<text class="vm2-mtx ' + cc[1] + '" x="' + r1(cc[2]) + '" y="' + r1(my - 4) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + n3(T2[0][cc[0]]) + '</text><text class="vm2-mtx ' + cc[1] + '" x="' + r1(cc[2]) + '" y="' + r1(my + 14) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + n3(T2[1][cc[0]]) + '</text>'); });
+      BOX.push([mx - 4, my - mh / 2 - 4, x0 + cA + cB + 16, my + mh / 2 + 4]);
       // the history: count at A each step, the steady state as a line
       var c = st.chart, N = S.x0[0] + S.x0[1], cx = function(d){ return c[0] + d / 12 * (c[2] - c[0]); }, cy = function(v){ return c[3] - v / N * (c[3] - c[1]); };
       o.push('<rect class="vm2-chart" x="' + r1(c[0]) + '" y="' + r1(c[1]) + '" width="' + r1(c[2] - c[0]) + '" height="' + r1(c[3] - c[1]) + '" rx="6"/>');
@@ -642,7 +670,9 @@
     function flash(){ svg.classList.remove('is-fade'); requestAnimationFrame(function(){ svg.classList.add('is-fade'); }); }
 
     /* ---------------------------------------------------- tabs */
-    function setPath(k){ if(player.playing()) player.stop(); S.pid = k; S.t = Math.min(path().dom[1], k === 'line' ? 1 : path().pi ? PI / 2 : 1); S.took = false; layout(); flash(); }
+    // "start plus t times the velocity" is true only on the line (the other paths change velocity)
+    function purposeNow(){ return S.tab === 'move' && S.pid !== 'line' ? PURPOSE.moveCurve : PURPOSE[S.tab]; }
+    function setPath(k){ if(player.playing()) player.stop(); S.pid = k; S.t = Math.min(path().dom[1], k === 'line' ? 1 : path().pi ? PI / 2 : 1); S.took = false; head.purpose(purposeNow()); layout(); flash(); }
     function setTab(v){
       if(v === S.tab) return;
       if(player.playing()) player.stop();
@@ -652,7 +682,7 @@
       say(TABS[v].label + '. ' + cause.text());
     }
     function chrome(){
-      head.purpose(PURPOSE[S.tab]); stage.setAttribute('data-tab', S.tab);
+      head.purpose(purposeNow()); stage.setAttribute('data-tab', S.tab);
       cueO.text = CUE[S.tab];
       opt.innerHTML = '';
       if(S.tab === 'vec'){ opt.appendChild(seg); paintSeg(); } else { opt.appendChild(sel); paintSel(); }

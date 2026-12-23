@@ -185,3 +185,5 @@
 .pr2-lead{position:absolute;min-height:36px;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;box-shadow:0 2px 6px rgba(11,26,51,.12);}
 .tk2-play.pr2-zoomplay{position:absolute;}
 @media (max-width:640px){ .pr2-sel{max-width:160px;} }
+/* a phone: the chooser's choices in one row (no heading; the group is named for screen readers) */
+@media (max-width: 640px){ .pr2-ch{gap:3px;padding:5px;} .pr2-ch-h{display:none;} .pr2-ch-gap{width:0;} .pr2-ch button{min-width:34px;padding:0 6px;font-size:13px;} }
