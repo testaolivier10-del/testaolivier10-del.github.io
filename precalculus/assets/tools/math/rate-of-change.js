@@ -190,10 +190,10 @@
         [E.true, 'That is the value of $' + F + '$ itself. The question asks for the value on the secant line.']
       ], { unit: S.yu, practice: '2.B' }),
       choice('ou', 'Is the estimate an overestimate or an underestimate of $' + F + '(' + n(x0) + ')$?', [
-        [(up ? 'An overestimate' : 'An underestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph of $' + F + '$ lies ' + rel + ' the secant line there.', 'Right: the reason names the concavity on the interval and where the graph is compared with the secant line.'],
-        [(up ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph lies ' + (up ? 'above' : 'below') + ' the secant line.', 'Check the picture of a ' + (up ? 'bowl (concave up): the curve sags below' : 'hill (concave down): the curve bulges above') + ' the chord joining two of its points.'],
-        [(inc ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on $[' + p + ', ' + q + ']$.', 'Whether $' + F + '$ goes up or down does not decide it. Compare the curve with the secant line: that is concavity.'],
-        ['Neither: a secant line gives the exact value.', 'A secant line meets the curve only at its two ends here; in between, the ' + conc + ' graph lies ' + rel + ' it.']
+        [(up ? 'An overestimate' : 'An underestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph of $' + F + '$ lies ' + rel + ' the secant line.', 'Right: the reason names the concavity on the interval and where the graph is compared with the secant line.'],
+        [(up ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + conc + ' on $[' + p + ', ' + q + ']$, so the graph of $' + F + '$ lies ' + (up ? 'above' : 'below') + ' the secant line.', 'Check the picture of a ' + (up ? 'bowl (concave up): the curve sags below' : 'hill (concave down): the curve bulges above') + ' the chord joining two of its points.'],
+        [(inc ? 'An underestimate' : 'An overestimate') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on $[' + p + ', ' + q + ']$, so its values ' + (inc ? 'rise past' : 'fall below') + ' the secant line.', 'Whether $' + F + '$ goes up or down does not decide it. Compare the curve with the secant line: that is concavity.'],
+        ['Neither: a secant line through two points of the graph gives the exact value of $' + F + '$.', 'A secant line meets the curve only at its two ends here; in between, the ' + conc + ' graph lies ' + rel + ' it.']
       ], '3.C')
     ];
     var sol = ['The secant line has slope $\\frac{' + F + '(' + q + ') - ' + F + '(' + p + ')}{' + q + ' - ' + p + '} = \\frac{' + n(f(q)) + ' - ' + n(f(p)) + '}{' + (q - p) + '} = ' + nt(E.m) + '$.',
@@ -220,9 +220,15 @@
       choice('conc', 'What do the rates over these equal intervals say about the graph of $' + F + '$ on $[' + xs[0] + ', ' + xs[4] + ']$?', [
         [tr === 'up' ? 'Concave up: the average rates of change increase from each interval to the next.' : 'Concave down: the average rates of change decrease from each interval to the next.', 'Right: over equal intervals, rates that ' + (tr === 'up' ? 'increase mean concave up' : 'decrease mean concave down') + ' (' + rr.map(nt).join(', ') + ').'],
         [tr === 'up' ? 'Concave down: the average rates of change decrease from each interval to the next.' : 'Concave up: the average rates of change increase from each interval to the next.', 'List the four rates in order: ' + rr.map(nt).join(', ') + '. Do they go up or down?'],
-        [(inc ? 'Concave up' : 'Concave down') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + '.', 'That is about $' + F + '$ going up or down. Concavity is about how the rate of change changes.'],
-        ['Neither: the input values are equally spaced.', 'Equal spacing is what lets you compare the rates; it does not decide the concavity.']
-      ], '3.C')
+        [(inc ? 'Concave up' : 'Concave down') + ': $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ' on every one of these intervals.', 'That is about $' + F + '$ going up or down. Concavity is about how the rate of change changes.'],
+        ['Neither: the input values are equally spaced, so the graph cannot bend.', 'Equal spacing is what lets you compare the rates; it does not decide the concavity.']
+      ], '3.C'),
+      choice('both', 'Which describes $' + F + '$ on $[' + xs[0] + ', ' + xs[4] + ']$?', [[inc, tr === 'up'], [inc, tr !== 'up'], [!inc, tr === 'up'], [!inc, tr !== 'up']].map(function(o, i){
+        var t = '$' + F + '$ is ' + (o[0] ? 'increasing' : 'decreasing') + ' and the rate of change of $' + F + '$ is ' + (o[1] ? 'increasing' : 'decreasing') + '.';
+        return [t, i === 0 ? 'Right: the rates are all ' + (inc ? 'positive' : 'negative') + ' (so $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + ') and they ' + (tr === 'up' ? 'rise' : 'fall') + ' from each interval to the next (so its rate of change is ' + (tr === 'up' ? 'increasing' : 'decreasing') + ').'
+          : o[0] !== inc ? 'Look at the signs of the rates: they are all ' + (inc ? 'positive' : 'negative') + ', so $' + F + '$ is ' + (inc ? 'increasing' : 'decreasing') + '.'
+          : 'Look at how the rates change: ' + rr.map(nt).join(', ') + ' ' + (tr === 'up' ? 'rise' : 'fall') + ', so the rate of change is ' + (tr === 'up' ? 'increasing' : 'decreasing') + '.'];
+      }), '2.B')
     ];
     var sol = ['Over each interval of length $' + w + '$ the average rates of change are ' + rr.map(function(v){ return '$' + nt(v) + '$'; }).join(', ') + ' ' + S.rate + '.',
       'They ' + (tr === 'up' ? 'increase' : 'decrease') + ', so the rate of change of $' + F + '$ is ' + (tr === 'up' ? 'increasing' : 'decreasing') + ' and the graph of $' + F + '$ is concave ' + (tr === 'up' ? 'up' : 'down') + ' on $[' + xs[0] + ', ' + xs[4] + ']$.'];
@@ -239,10 +245,10 @@
       numStep('r2', 'The average rate of change on $[' + (x0 + w) + ', ' + (x0 + 2 * w) + ']$.', rr[1], [[f(x0 + 2 * w) - f(x0 + w), 'Divide by the length of the interval, $' + w + '$.']], { practice: '1.A' }),
       numStep('dd', 'Find the later rate minus the earlier one: by how much does the average rate of change change from one interval to the next?', dd, [[-dd, 'Subtract the earlier rate from the later one: $' + nt(rr[1]) + ' - (' + nt(rr[0]) + ')$.'], [2 * a, 'That is the change for intervals of length 1. Here each interval has length ' + w + '.']], { practice: '2.A' }),
       choice('why', 'Which is true for every quadratic function over consecutive equal intervals?', [
-        ['The average rates of change change by the same amount each time, so they form a linear pattern.', 'Right: for $a' + S.x + '^2 + b' + S.x + ' + c$ and intervals of length $w$, each rate is $2aw$ more than the one before (here $2(' + a + ')(' + w + ') = ' + nt(dd) + '$).'],
-        ['The average rates of change are all equal.', 'Equal rates over equal intervals describe a linear function.'],
-        ['The average rates of change grow by the same factor each time.', 'A constant ratio of outputs over equal intervals describes an exponential function.'],
-        ['The average rates of change are always increasing.', 'Only when $a > 0$ (concave up). Here $a = ' + a + '$' + (a < 0 ? ', so they decrease.' : '.')]
+        ['The rates change by the same amount each time: a linear pattern.', 'Right: for $a' + S.x + '^2 + b' + S.x + ' + c$ and intervals of length $w$, each rate is $2aw$ more than the one before (here $2(' + a + ')(' + w + ') = ' + nt(dd) + '$).'],
+        ['The rates over equal intervals are all equal to one another.', 'Equal rates over equal intervals describe a linear function.'],
+        ['The rates grow by the same factor each time: a geometric pattern.', 'A constant ratio of outputs over equal intervals describes an exponential function.'],
+        ['The rates are always increasing, whatever the sign of $a$.', 'Only when $a > 0$ (concave up). Here $a = ' + a + '$' + (a < 0 ? ', so they decrease.' : '.')]
       ], '3.A')
     ];
     var sol = ['$' + F + '(' + x0 + ') = ' + n(f(x0)) + '$, $' + F + '(' + (x0 + w) + ') = ' + n(f(x0 + w)) + '$, $' + F + '(' + (x0 + 2 * w) + ') = ' + n(f(x0 + 2 * w)) + '$, $' + F + '(' + (x0 + 3 * w) + ') = ' + n(f(x0 + 3 * w)) + '$.',

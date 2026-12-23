@@ -75,3 +75,36 @@ test('rate-of-change: the validator catches planted mistakes', () => {
   const f0 = model.FUNCS.ball.conc;
   try { model.FUNCS.ball.conc = () => 1; assert.ok(exploreProblems(model).some(e => /ball/.test(e))); } finally { model.FUNCS.ball.conc = f0; }
 });
+
+/* Tools v2 (docs/tools-v2-pcalc-rate-of-change-brief.md): depth per kind, clean forms, no calculus words, the new
+   "both" step (f increasing or decreasing, kept apart from its rate of change), keys not given away by length. */
+import { printProblems } from './apprecalc-tools-v2-print.mjs';
+test('rate-of-change v2: depth, clean forms, both questions kept apart', () => {
+  const { M: M2, model: R } = runtime('rate-of-change');
+  const g2 = (k, i) => R.generate(M2.rng(i), { id: k, topic: 't', kind: k });
+  const strs = p => [p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, s.hint || '', ...(s.options || []), ...(s.why || []), ...((s.cell && s.cell.mistakes) || []).map(m => m.why)])];
+  const bad = [], longest = { n: 0, right: 0 };
+  for (const kind of R.KINDS) {
+    const P = new Set(), A = new Set();
+    for (let i = 1; i <= 4000; i++) {
+      const p = g2(kind, i);
+      P.add(p.text); A.add(JSON.stringify(p.steps.map(s => s.kind === 'choice' ? s.options[s.correct] : +(+s.cell.answer).toFixed(6))));
+      if (i <= 600) {
+        bad.push(...printProblems(strs(p)).map(x => `${kind} ${i}: ${x}`));
+        const all = strs(p).join(' ').replace(/pcalc-trap[^<]*/g, '');
+        if (/derivative|instantaneous|at a (de|in)creasing rate/i.test(all)) bad.push(`${kind} ${i}: calculus wording`);
+        for (const s of p.steps.filter(s => s.kind === 'choice')) { const L = s.options.map(o => o.replace(/<[^>]+>/g, '').length), mx = Math.max(...L); if (L.filter(l => l === mx).length === 1) { longest.n++; if (L[s.correct] === mx) longest.right++; } }
+      }
+    }
+    assert.ok(P.size >= 1500, `${kind}: ${P.size} distinct problems`);
+    assert.ok(A.size >= ({ concavity: 400, quadratic: 200 }[kind] || 1000), `${kind}: ${A.size} distinct answer sets`);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+  assert.ok(longest.right / longest.n < 0.5, `the right option is the single longest in ${longest.right} of ${longest.n} choices`);
+  // the both step: its key matches the table's signs and trend
+  for (let i = 1; i <= 300; i++) {
+    const p = g2('concavity', i), b = p.steps.find(s => s.key === 'both'), v = p.values, right = b.options[b.correct];
+    assert.ok(b && right.includes(v.inc ? 'is increasing and' : 'is decreasing and') && right.includes('rate of change of') && right.includes(v.trend === 'up' ? 'is increasing.' : 'is decreasing.'), `seed ${i}`);
+    assert.equal(new Set(b.options).size, 4);
+  }
+});

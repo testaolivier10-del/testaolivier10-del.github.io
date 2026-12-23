@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { runtime } from '../lib/apprecalc-tool-checks/_shared.mjs';
 import { check, exploreProblems } from '../lib/apprecalc-tool-checks/symbolic-steps.mjs';
 import { loadMap, ROOT } from '../lib/apprecalc-build.mjs';
+import { printProblems } from './apprecalc-tools-v2-print.mjs';
 
 const { M, model } = runtime('symbolic-steps');
 const data = () => JSON.parse(readFileSync(join(ROOT, 'precalculus', 'data', 'tools', 'symbolic-steps.json'), 'utf8'));
@@ -76,13 +77,6 @@ test('symbolic-steps: a planted wrong key is caught', () => {
 /* Tools v2 (docs/tools-v2-pcalc-symbolic-steps-brief.md): depth per kind, clean exact forms, keys not given away,
    and the Explore data (every safe move keeps every solution; every tempting move changes them; the check ends on the
    original's solutions; each rewrite's takeaway agrees with the stretches compareForms finds). */
-export const PRINT_BAD = [[/=\s*\\approx|=\s*≈/, '"= ≈"'], [/(^|[^\d.\w}])1(x|u|\\sin|\\cos|\\tan|\\ln|\\log|e\^)/, '"1x"'], [/(^|[^\d.\w])-1(x|u|\\sin|\\cos|\\tan|\\ln|\\log)/, '"-1x"'],
-  [/[+-]\s+-\s?\d/, '"+ -" or "- -"'], [/\^\{1\}/, 'a power of 1'], [/[+-] 0(?![.\d])/, '"+ 0"'], [/(^|[^\d.])0(x|\\sin|\\cos)/, '"0x"'], [/NaN|undefined\$|Infinity/, 'NaN']];
-export function printProblems(strs) {
-  const out = [];
-  for (const s of strs) for (const [re, n] of PRINT_BAD) if (re.test(s)) out.push(`${n}: ${s.slice(0, 140)}`);
-  return out;
-}
 const allText = p => [p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, s.hint || '', ...(s.options || []), ...(s.why || []), ...((s.cell && s.cell.mistakes) || []).map(m => m.why), ...((s.cell && s.cell.expr && s.cell.expr.mistakes) || []).map(m => m.why)])];
 
 test('symbolic-steps v2: every kind has depth (distinct problems and answer sets in 6000 seeds)', () => {
@@ -138,4 +132,15 @@ test('symbolic-steps v2: Explore, every equation and every rewrite', () => {
     if (/only for/.test(R.take)) assert.ok(kinds.has('same') && kinds.size > 1, `${F.id} ${R.e}: "only for" without both`);
     assert.ok(R.p.length <= 22 && F.p.length <= 22, `${F.id}: a label is long`);
   }
+});
+
+test('symbolic-steps v2: a choice key is not the single longest or shortest option', () => {
+  const pl = o => o.replace(/\$|\\[a-z]+/g, '');
+  let n = 0, long = 0, short = 0;
+  for (let i = 1; i <= 600; i++) for (const s of gen('single-log', i).steps.filter(s => s.kind === 'choice')) {
+    const L = s.options.map(o => pl(o).length), mx = Math.max(...L), mnn = Math.min(...L); n++;
+    if (L[s.correct] === mx && L.filter(l => l === mx).length === 1) long++;
+    if (L[s.correct] === mnn && L.filter(l => l === mnn).length === 1) short++;
+  }
+  assert.ok(long / n < 0.5 && short / n < 0.5, `longest ${long}, shortest ${short} of ${n}`);
 });

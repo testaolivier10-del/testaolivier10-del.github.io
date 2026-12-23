@@ -101,6 +101,8 @@
     var right = ['$x > ' + Math.max(0, -d) + '$', 'Right: the original needs $x > 0$ and $x ' + (d < 0 ? '> ' + (-d) : '> ' + (-d)) + '$; the single log is defined on more, so the two are equal only where the original is defined.'];
     var wr = [['All real $x$', 'The original has $' + L.t + ' x$, so it needs $x > 0$.'], ['$x > ' + (-d) + '$ and $x \\ne 0$', 'That is where the single log is defined. The original also needs $' + L.t + ' x$ to be defined: $x > 0$' + (d < 0 ? ' and $x > ' + (-d) + '$' : '') + '.']];
     if(d < 0) wr.push(['$x > 0$', 'The original also has $' + L.t + inner + '$, so it needs $x > ' + (-d) + '$.']);
+    else wr.push(['$x > ' + (-d) + '$', 'That is where $' + L.t + inner + '$ is defined. The original also has $' + L.t + ' x$, so it needs $x > 0$.']);
+    wr.push(['$x \\ne 0$', 'That lets in negative $x$, where $' + L.t + ' x$ is undefined.']);
     var s3 = step(choiceOf(r, right, wr), 'dom', 'For which $x$ are the original expression and $' + L.t + '(B)$ equal?', '2.B');
     var sol = ['Power rule: $' + cT + L.t + ' x = ' + L.t + '(' + pwT + ')$.',
       'Product and quotient rules: $' + L.t + '(' + pwT + ') + ' + L.t + inner + ' ' + (sign > 0 ? '-' : '+') + ' ' + L.t + ' ' + k + ' = ' + L.t + (sign > 0 ? '\\left(\\frac{' + pwT + inner + '}{' + k + '}\\right)' : '(' + k + pwT + inner + ')') + '$.',
