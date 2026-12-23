@@ -483,8 +483,12 @@
         if(settled){
           var amtW = money(SB.banks[i].value, 0) + 'M';
           var top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M reserves' : (i === 0 && M0.scn === 'cash' ? 'Cash ' : neg ? 'Deposits ' : 'Deposit ') + amtW;
-          if(tw(top, g.f) > slot - 4) top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M' : amtW;
-          fg += tx(cx, vBot - hIn - 8, top, 'mlx-amt' + (neg ? ' is-neg' : ''), 'middle', g.f);
+          // a narrow street drops the word to fit; bank 1 then writes its word as a small line above the amount, so a phone
+          // still says what bank 1 holds (cash and reserves are not new money: recheck N1)
+          var short = tw(top, g.f) > slot - 4, b1w = i === 0 ? (SB.banks[0].kind === 'reserves' ? 'reserves' : SB.banks[0].kind === 'cash' ? 'cash' : 'deposit') : '';
+          if(short) top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M' : amtW;
+          if(short && b1w) fg += tx(cx, vBot - hIn - 17 - g.f, b1w + (SB.banks[0].isNew ? '' : ' *'), 'mlx-b1w' + (SB.banks[0].isNew ? '' : ' is-old'), 'middle', Math.max(11, g.f - 1));
+          fg += tx(cx, vBot - hIn - 8, top, 'mlx-amt' + (neg ? ' is-neg' : '') + (i === 0 && !SB.banks[0].isNew ? ' is-b1old' : ''), 'middle', g.f);
           fg += tx(cx, gy + 17, 'Bank ' + (i + 1), 'mlx-rn', 'middle', g.f - 0.5);
         }
       }
@@ -496,7 +500,7 @@
         // the sum of the new-money labels on screen (review M2): the last drawn bank's loan is still "later"
         txt = showT < NB ? 'New money so far: ' + money(SBn.shown, 0) + 'M' : (g.phone ? 'Shown ' : 'New money shown ') + money(SB.shown, 0) + ' + later ' + money(SB.later, 0) + ' = ' + money(SB.total, 0) + 'M'; }
       fg += pill((bx0 + bx1) / 2, by, txt, fsb, 'mlx-banner', bx0, bx1);
-      if(settled) fg += tx((bx0 + bx1) / 2, by + fsb + 14, 'Money multiplier 1 ÷ ' + n(M0.rr) + ' = ' + n(m.mm) + (M0.scn === 'buyPublic' ? '; the deposit itself is new money too' : M0.scn === 'cash' ? '; cash in the bank was already money' : ''), 'mlx-sub', 'middle', g.f);
+      if(settled) fg += tx((bx0 + bx1) / 2, by + fsb + 14, 'Money multiplier 1 ÷ ' + n(M0.rr) + ' = ' + n(m.mm) + (M0.scn === 'buyPublic' ? '; the deposit itself is new money too' : M0.scn === 'cash' ? (g.phone ? '; * cash was already money' : '; cash in the bank was already money') : (g.phone ? '; * reserves are not money' : '; bank 1’s reserves are not money')), 'mlx-sub', 'middle', g.f);
       gBg.innerHTML = bg; gFg.innerHTML = fg;
       var v1 = g.v1;
       if(v1){ kRr.hide(false); var vx = v1.x - 26; kRr.place([vx, v1.bot - v1.hIn * 0.1, vx, v1.bot - v1.hIn * 0.25], M0.scn === 'buyBank' || M0.scn === 'sellBank' ? 'up' : 'left'); kRr.value(Math.round(M0.rr * 100)); } else kRr.hide(true);

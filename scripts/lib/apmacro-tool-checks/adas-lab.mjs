@@ -30,6 +30,9 @@ const GROW = { technology: 1, capital: 1, education: 1, 'labor-up': 1, infrastru
   health: 1, 'retire-later': 1, automation: 1, broadband: 1, depletion: -1, decay: -1, schools: -1 };
 // Causes that are themselves wages or expected inflation: never in self-adjustment (review S5).
 const NO_SELF = ['wages-up', 'wages-down', 'expect-infl', 'expect-disinfl'];
+// Short-run causes a reader could argue also move LRAS: never a wrong option in "which other change shifts LRAS"
+// (capital through spending or rates, labor supply through taxes or wages; recheck N2).
+export const ARGUABLE = ['tax-cut', 'tax-up', 'gov-up', 'gov-down', 'rates-up', 'rates-down', 'expect-up', 'expect-down', 'subsidy', 'business-tax', 'regulation', 'wages-up', 'wages-down'];
 const crossing = (a, s) => [5 + (a + s) / 2, 5 + (a - s) / 2];
 const word = d => (d > 0 ? 'right' : 'left');
 
@@ -62,6 +65,7 @@ export function recheck(p, ctx, w) {
     if (!close(step('gap').cell.answer, gap)) errs.push(`${w}: gap ${step('gap').cell.answer} != ${gap}`);
     if (!close(step('cyclical').cell.answer, cyc, 1e-6, 1e-9)) errs.push(`${w}: cyclical ${step('cyclical').cell.answer} != ${cyc}`);
     if (Math.sign(gap) !== -Math.sign(cyc)) errs.push(`${w}: output and unemployment gaps disagree in sign`);
+    if (a.u < 2 - 1e-9) errs.push(`${w}: an actual unemployment rate of ${a.u}% (under 2%)`);
     const gpc = 100 * Math.abs(gap) / a.yf;
     if (Math.abs(cyc) < 0.3 * gpc - 1e-9 || Math.abs(cyc) > 0.8 * gpc + 1e-9) errs.push(`${w}: cyclical unemployment ${cyc} is not tied to the ${gpc.toFixed(1)}% output gap (0.3 to 0.8 of it)`);
     const rec = gap < 0;
@@ -86,6 +90,7 @@ export function recheck(p, ctx, w) {
       if (i === al.correct && !same) errs.push(`${w}: also keyed "${id}", not a growth cause ${word(d)}`);
       if (i !== al.correct && same) errs.push(`${w}: also option "${id}" is a second right answer`);
       if (GROW[id] == null && !CAUSE[id]) errs.push(`${w}: also option "${id}" is unknown`);
+      if (ARGUABLE.includes(id)) errs.push(`${w}: also option "${id}" is arguably a long-run shifter`);
     });
     if (pick('pl') !== `The price level ${d > 0 ? 'falls' : 'rises'}`) errs.push(`${w}: pl keyed "${pick('pl')}"`);
     return errs;

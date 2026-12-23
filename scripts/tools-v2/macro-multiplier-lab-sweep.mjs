@@ -38,6 +38,13 @@ const agreeSrc = `window.__agree = function(){
   } else {
     const M0 = s.money; if (M0.srr === M0.rr && M0.t >= 99) {
       const m = ML.money(M0.scn, M0.rr, M0.X, 12), mm = banner.match(/\\$[0-9,.]+/g) || [];
+      // recheck N1: bank 1's label (or the small word over it on a narrow street) says what bank 1 holds, and when it is
+      // not new money the line under the banner says so
+      const b1 = [...document.querySelectorAll('.mlx-amt, .mlx-b1w')].filter(t => Math.abs(+t.getAttribute('x') - +(document.querySelector('.mlx-amt') || t).getAttribute('x')) < 1).map(t => t.textContent).join(' ');
+      const word = M0.scn === 'cash' ? /cash/i : M0.scn === 'buyPublic' ? /deposit/i : /reserves/i;
+      if (!word.test(b1)) out.push('bank 1 reads "' + b1 + '" without its word');
+      const sub = [...document.querySelectorAll('.mlx-sub')].map(t => t.textContent).join(' ');
+      if (M0.scn !== 'buyPublic' && !/(already money|not money)/.test(sub)) out.push('nothing says bank 1 is not new money: ' + sub);
       if (mm.length !== 3) out.push('money banner ' + banner); else { const a = num(mm[0]), b = num(mm[1]), c = num(mm[2]); if (Math.abs(a + b - c) > 0.5) out.push('money banner does not add up: ' + banner); if (Math.abs(c - Math.abs(Math.round(m.dm))) > 0.5) out.push('money total ' + c + ' for ' + m.dm); }
     }
   }

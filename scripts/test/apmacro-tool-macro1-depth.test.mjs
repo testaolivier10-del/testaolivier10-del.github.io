@@ -123,3 +123,18 @@ test('multiplier-lab Money creation: the banner adds up from the new-money label
   assert.deepEqual([b.shown, b.later], [900 + 810 + 729 + 656, 9000 - 3095]);
 });
 
+test('adas-lab growth: "which other change also shifts LRAS" never offers an arguable long-run shifter (recheck N2)', async () => {
+  const { ARGUABLE } = await import('../lib/apmacro-tool-checks/adas-lab.mjs');
+  const { M, model } = runtime('adas-lab');
+  const D = JSON.parse(readFileSync(join(ROOT, 'macroeconomics', 'data', 'tools', 'adas-lab.json'), 'utf8'));
+  const ctx = D.contexts.find(c => c.types.includes('growth'));
+  const seen = new Set();
+  for (let i = 0; i < N; i++) {
+    const s = model.generate(M.rng(1000 + i * 7919), ctx, 'growth').steps.find(x => x.key === 'also');
+    s.ids.forEach(id => seen.add(id));
+    for (const id of s.ids) assert.ok(!ARGUABLE.includes(id), `seed ${i}: "${id}" offered`);
+  }
+  assert.ok(!seen.has('tax-cut') && !seen.has('tax-up'));
+  assert.ok(seen.size >= 20, `${seen.size} distinct options`);
+});
+

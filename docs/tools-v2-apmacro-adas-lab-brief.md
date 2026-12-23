@@ -150,3 +150,12 @@ Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md` (BLOCK; both must fi
   `--check`, check-site, check-weight, check-legibility on the three pages, and this sweep at 390 and 1440, light and
   dark (0 failures).
 
+### Recheck fixes (2026-12-23)
+- N2: "Personal income taxes are cut / rise" left the short-run AD wrong options of the growth "also" step (a
+  supply-side reader can argue a tax cut raises labor supply); five AD shifters stay each way. The validator's
+  `ARGUABLE` list (taxes, government spending, interest rates, business expectations, subsidies, per-unit taxes,
+  regulation, wages) fails any of them as an option, and the depth test checks 1,500 seeds.
+- N5: self-adjustment says "No further fiscal or monetary policy is used" (a fiscal cause no longer reads as a
+  contradiction).
+- N6: Gaps in numbers keeps the actual unemployment rate at 2% or more (the validator checks it).
+

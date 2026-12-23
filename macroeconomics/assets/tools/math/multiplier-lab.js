@@ -119,7 +119,7 @@
   }
   // A size step asks for the multiplier without its sign (review S6): a negative number there is the right
   // multiplier with its sign kept, so the why says what "size" means instead of calling the sign wrong.
-  function SIZE_SIGN(size){ return 'Size means the multiplier without its sign, so type ' + n(size) + '. (The tax multiplier itself is negative; the step that asks you to type its sign wants the minus.)'; }
+  function SIZE_SIGN(size, tool){ return 'Size means the multiplier without its sign, so type ' + n(size) + '.' + (tool === 'T' ? ' (The tax multiplier itself is negative; the step that asks you to type its sign wants the minus.)' : ''); }
   var MULT_SLIP = 'You multiplied the gap by the multiplier. Divide: the policy change times the multiplier must equal the gap, so the change is the gap ÷ the multiplier.';
 
   function mpcText(mpc, giveMps){
@@ -196,7 +196,7 @@
       num('m', 'The size of the multiplier for this change', size, [
         { value: other, why: cs.tool === 'G' ? 'That is the tax multiplier. A change in purchases, investment or exports is spent in full in the first round: use 1 ÷ MPS.' : 'That is the spending multiplier. A ' + tw + ' works through consumption, and only the MPC share is spent at first: use MPC ÷ MPS.' },
         { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' },
-        { value: -size, why: SIZE_SIGN(size) }
+        { value: -size, why: SIZE_SIGN(size, cs.tool) }
       ], { hint: cs.tool === 'G' ? 'Spending multiplier = 1 ÷ MPS' : 'Tax multiplier size = MPC ÷ MPS', practice: '3.A' }),
       num('dy', 'The largest change in real GDP (type a fall as a negative number)', dy, dyMist, { unit: 'billion dollars', practice: '3.C' })
     ];
@@ -237,6 +237,8 @@
     var text = '<p>Real GDP is ' + usd(y, 'billion') + ' and full-employment real GDP is ' + usd(yf, 'billion') + '. The MPC is ' + n(mpc) + '. The government will close the gap by changing ' + (tool === 'G' ? 'its purchases' : 'taxes') + ' alone.' + SIMPLE + '</p>';
     var sizeMist = [
       { value: calc('mul', size, mSize), why: MULT_SLIP },
+      // the size typed with a sign (recheck N3): the step before chose the direction
+      { value: -need, why: 'Size means the amount without its sign, so type ' + n(need) + '; the step before chose the direction.' },
       { value: size, why: 'That is the whole gap. The multiplier makes a smaller change enough: divide the gap by the multiplier.' }
     ];
     if(tool === 'T') sizeMist.push({ value: calc('gapChange', size, k), why: 'You divided by the spending multiplier. A tax change uses the tax multiplier, MPC ÷ MPS = ' + n(-kt) + ', so taxes must change by more than purchases would.' });
@@ -252,7 +254,7 @@
       num('m', 'The size of the ' + (tool === 'G' ? 'spending' : 'tax') + ' multiplier', mSize, [
         { value: tool === 'G' ? calc('abs', kt) : k, why: tool === 'G' ? 'That is the tax multiplier. Purchases use 1 ÷ MPS.' : 'That is the spending multiplier. Taxes use MPC ÷ MPS.' },
         { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' },
-        { value: -mSize, why: SIZE_SIGN(mSize) }
+        { value: -mSize, why: SIZE_SIGN(mSize, tool) }
       ], { hint: tool === 'G' ? 'Spending multiplier = 1 ÷ MPS' : 'Tax multiplier size = MPC ÷ MPS', practice: '3.A' }),
       num('size', 'How much should ' + (tool === 'G' ? 'purchases' : 'taxes') + ' change? (type the size, in billions)', need, sizeMist, { unit: 'billion dollars', hint: 'Change = gap ÷ multiplier', practice: '3.C', level: 'analyze' })
     ];

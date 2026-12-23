@@ -92,7 +92,8 @@
   /* The "which other change also shifts LRAS" step (growth): the wrong options are short-run shifters whose curve
      no reader disputes (no government spending, interest rates, investment or wages, any of which a reader could
      argue builds capital), so there is no second defensible answer. */
-  var SR_AD = { 1: ['confidence-up', 'tax-cut', 'transfers-up', 'abroad-up', 'wealth-up', 'currency-down'], '-1': ['confidence-down', 'tax-up', 'transfers-down', 'abroad-down', 'wealth-down', 'currency-up'] };
+  // No income tax change either: a supply-side reader can argue a lower tax rate raises labor supply (recheck N2).
+  var SR_AD = { 1: ['confidence-up', 'transfers-up', 'abroad-up', 'wealth-up', 'currency-down'], '-1': ['confidence-down', 'transfers-down', 'abroad-down', 'wealth-down', 'currency-up'] };
   var SR_AS = { 1: ['oil-down', 'harvest', 'inputs-down'], '-1': ['oil-up', 'drought', 'inputs-up', 'storm'] };
   // Self-adjustment and the Phillips long run leave out the causes that are themselves wages or expected inflation:
   // "unions agree on large raises ... then nominal wages fall" is right in the model but reads as a contradiction
@@ -218,7 +219,7 @@
     ];
     return {
       type: 'selfadjust', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>' + lead + ' Then: ' + txt + ' Now it is in ' + (rec ? 'a' : 'an') + ' <b>' + st.gap + ' gap</b>, as the graph shows. No fiscal or monetary policy is used.</p>',
+      text: '<p>' + lead + ' Then: ' + txt + ' Now it is in ' + (rec ? 'a' : 'an') + ' <b>' + st.gap + ' gap</b>, as the graph shows. No further fiscal or monetary policy is used.</p>',
       figure: { spec: spec },
       steps: [
         choice('wages', 'Over time, with no policy, what happens to nominal wages and other input prices?', wages, wC, wWhy, '2.B'),
@@ -244,7 +245,8 @@
     var yf = r.pick(YF), sign = r() < 0.5 ? -1 : 1;
     var fitsFor = function(du0){ return DY.filter(function(x){ var pc = 100 * x / yf; return pc * 0.3 <= du0 + 1e-9 && du0 <= pc * 0.8 + 1e-9; }); };
     var du = r.pick(DU.filter(function(x){ return fitsFor(x).length; })), d = r.pick(fitsFor(du));
-    var Y = yf + sign * d, un = r.pick(UN), u = M.round(un - sign * du, 2);
+    // the actual rate stays at 2% or more (recheck N6): a natural rate low enough for the cut is not drawn
+    var un = r.pick(UN.filter(function(x){ return sign < 0 || x - du >= 2 - 1e-9; })), Y = yf + sign * d, u = M.round(un - sign * du, 2);
     var gap = C().evaluate({ fn: 'sub', args: [Y, yf] }), cyc = C().evaluate({ fn: 'cyclicalRate', args: [u, un] });
     var rec = gap < 0;
     var spec = { kind: 'adas', start: { AD: rec ? -1 : 1 } };

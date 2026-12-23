@@ -111,7 +111,9 @@ Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md`.
   rr, X, count)` gives each drawn bank's label (rounded as drawn) and whether it is new money: every redeposited loan,
   and bank 1's deposit only when the Fed buys from the public (cash in a checking account and the Fed's reserves are
   not new money). "Shown" is the sum of those labels; the last drawn bank's loan, never labeled, is in "later". 390, Fed
-  buys, 10%: "+$1,000M reserves", "$1,000M", "$900M" now read "Shown $1,900 + later $8,100 = $10,000M". The page draws
+  buys, 10%: bank 1 reads "+$1,000M" with "reserves *" on a small line above it (muted: not new money), then "$1,000M",
+  "$900M", and the banner "Shown $1,900 + later $8,100 = $10,000M" with "* reserves are not money" on the line under
+  it (wide screens write "+$1,000M reserves" in one label). The page draws
   the labels from the same function. Test: the banner's sum is the sum of the new-money labels plus later, for every
   case, ratio, three amounts and one to five banks.
 - S6: the size steps (A change in spending or taxes, Close the output gap) answer a negative multiplier with "Size means
@@ -122,4 +124,16 @@ Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md`.
 - S12: on a phone the Close a gap cue sits left of the lever over the Capitol (a picture), and Money's says "Drag the
   line" with its arrow on the vault's right edge; both are whole inside the stage at 390 (same keys as the wide cues).
 - Checks: as in the AD-AS lab brief; this sweep at 390 and 1440, light and dark, 0 failures.
+
+### Recheck fixes (2026-12-23)
+Recheck: "Recheck (2026-12-23)" in the review file (M1 and M2 pass).
+- N1: where a narrow street drops bank 1's word to fit, the word ("cash", "reserves", "deposit") is a small line above
+  the amount; when bank 1 is not new money its amount and word are muted and marked "*", and the line under the banner
+  says "* cash was already money" or "* reserves are not money". The sweep checks at every width that bank 1 carries
+  its word and that the not-new-money note is there.
+- N3: Close the output gap's size step answers the size typed with a sign with "Size means the amount without its
+  sign…; the step before chose the direction."
+- N4: the size steps' sign why mentions the tax multiplier only on a tax step.
+- Checks: the apmacro tool tests and depth test (53 pass), content check, both builds `--check`, check-site, the three
+  sweeps at 390 and 1440, light and dark (0 failures).
 
