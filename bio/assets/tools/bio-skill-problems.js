@@ -1160,13 +1160,13 @@
         x.counts = { I: N - Mi, a: sp[0], b: sp[1], c: sp[2], d: sp[3] };
         x.stage = r.int(0, 2) ? null : r.pick(CC_STAGE)[0];
         x.text = '<p>A student squashed ' + t.name + ', stained it and counted <b>' + N + '</b> cells under the microscope (the table). In this tissue one cell cycle takes about <b>' + T + ' hours</b>.</p> <p>Assume the cells divide at random times, so the share of cells in a stage is the share of the cycle spent in it.</p>';
-        x.label = N + ' cells of ' + t.name + ', a ' + T + ' hour cycle';
+        x.label = N + ' cells of ' + t.name + (T === 18 ? ', an ' : ', a ') + T + ' hour cycle';
       } else {
         var g = Math.round(N * r.real(0.4, 0.58)), s = Math.round(N * r.real(0.24, 0.38)), m = N - g - s;
         if(m < Math.round(N * 0.08)){ s -= Math.round(N * 0.08) - m; m = N - g - s; }
         x.counts = { g: g, s: s, m: m }; x.phase = r.pick(CC_PHASE)[0];
         x.text = '<p>A DNA stain sorted <b>' + N + '</b> ' + t.name.replace(/ growing in a dish$/, '') + ' growing in a dish by how much DNA each held (the table): 2 units means G1, 2 to 4 units means S, and 4 units means G2 or M. One cell cycle takes about <b>' + T + ' hours</b>.</p> <p>Assume the cells divide at random times, so the share of cells in a phase is the share of the cycle spent in it.</p>';
-        x.label = N + ' ' + t.name.replace(/ growing in a dish$/, '') + ', a ' + T + ' hour cycle';
+        x.label = N + ' ' + t.name.replace(/ growing in a dish$/, '') + (T === 18 ? ', an ' : ', a ') + T + ' hour cycle';
       }
       return x;
     }
@@ -1376,7 +1376,7 @@
         var tr = n.t * n.s, cg = tr * n.h;
         parts = [help(num('tr', 'How many transducin molecules are switched on?', tr, 0, '', '5.A', { exact: true }), n.t + ' per second × ' + F(n.s, n.s % 1 ? 1 : 0) + ' s.', [slip(n.t, 'That is in one second. Multiply by the time.')]),
           help(num('cg', 'How many cGMP molecules are broken down each second?', cg, 0, '', '5.A', { rel: 0.005 }), tr + ' phosphodiesterases (one per transducin) × ' + n.h + ' cGMP per second.', [slip(n.t * n.h, 'That counts one second of transducin. Use all ' + tr + '.'), slip(cg * n.s, 'The question asks per second, after all ' + tr + ' are on.')])];
-        steps = ['<b>Transducin:</b> ' + n.t + ' × ' + F(n.s, n.s % 1 ? 1 : 0) + ' = <b>' + fmtN(tr) + '</b> from one photon.', '<b>cGMP broken down:</b> ' + fmtN(tr) + ' phosphodiesterases × ' + n.h + ' per s = <b>' + fmtN(cg) + '</b> per second. One photon, millions of molecules: that is amplification.'];
+        steps = ['<b>Transducin:</b> ' + n.t + ' × ' + F(n.s, n.s % 1 ? 1 : 0) + ' = <b>' + fmtN(tr) + '</b> from one photon.', '<b>cGMP broken down:</b> ' + fmtN(tr) + ' phosphodiesterases × ' + n.h + ' per s = <b>' + fmtN(cg) + '</b> per second. One photon, ' + fmtN(cg) + ' cGMP broken down each second: that is amplification.'];
       }
       return { parts: parts, steps: steps };
     }
