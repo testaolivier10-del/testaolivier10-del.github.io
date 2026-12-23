@@ -188,9 +188,9 @@ Queue (groups by course; tick when integrated):
 - [x] psych1: appsych-development, appsych-conditioning-lab, appsych-memory-lab
 - [x] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
 - [x] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
-- [ ] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
+- [x] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
 - [x] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
-- [ ] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs
+- [x] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs
 - [ ] psych2: appsych-article-studio, appsych-evidence-builder, appsych-sensation
 - [ ] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
 - [ ] hug2: aphug-model-studio, aphug-map-reader
