@@ -68,3 +68,79 @@
 .xl-qtbl .xl-qt td,.xl-qtbl .xl-qt th{text-align:right;padding:4px 10px;}
 .xl-qg{width:100%;}
 .xl-qg:empty{display:none;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-apmicro-externality-lab-brief.md)
+   One colour per idea: demand (MPB) the course ink, private supply (MPC) blue, the social curve (MSC or MSB) and the
+   harm or benefit to others orange, the moved private curve (S + tax, D + subsidy) purple, the market point and its
+   quantity grey-blue, the efficient point E* green, the deadweight loss red; the three neighbors' benefits three
+   tints of one family, the cost of a light dark red. */
+.xlx{--xlx-s:#0B67A6;--xlx-soc:#C0621B;--xlx-mov:#6A3FA0;--xlx-mkt:#3D5A75;--xlx-eff:#2F7D32;--xlx-dwl:#C2412D;--xlx-p0:#2F7FC1;--xlx-p1:#5AA0D8;--xlx-p2:#9CC6EA;--xlx-mc:#8E1F1F;}
+:root[data-theme="dark"] .xlx{--xlx-s:#8CC8F2;--xlx-soc:#F2A766;--xlx-mov:#C9A9F0;--xlx-mkt:#A9C3DA;--xlx-eff:#8BD48E;--xlx-dwl:#F2927F;--xlx-p0:#86C1F0;--xlx-p1:#5D93C4;--xlx-p2:#3B6A94;--xlx-mc:#F29A8A;}
+.xlx{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.xlx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.xlx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.xlx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.xlx-fade.is-on{animation:xlx-fade .32s ease-out;}
+@keyframes xlx-fade{from{opacity:.55;}to{opacity:0;}}
+.xlx .dw-axis{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.xlx .dw-tick,.xlx-tick{stroke:var(--ink);stroke-width:1.4;}
+.xlx .dw-num,.xlx .xlx-num{fill:var(--muted);font-variant-numeric:tabular-nums;}
+.xlx .dw-title{fill:var(--ink);font-weight:800;}
+.xlx text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.xlx-d{fill:none;stroke:var(--cink);stroke-width:3.2;stroke-linecap:round;}
+.xlx-s{fill:none;stroke:var(--xlx-s);stroke-width:3.2;stroke-linecap:round;}
+.xlx-soc{fill:none;stroke:var(--xlx-soc);stroke-width:3;stroke-linecap:round;}
+.xlx-mov{fill:none;stroke:var(--xlx-mov);stroke-width:2.6;stroke-linecap:round;}
+.xlx-dwl{fill:var(--xlx-dwl);fill-opacity:.42;stroke:var(--xlx-dwl);stroke-width:1;}
+.xlx-guide{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.6;}
+.xlx-lead{fill:none;stroke:var(--muted);stroke-width:1.1;}
+.xlx-eff{fill:var(--xlx-eff);stroke:var(--paper);stroke-width:2;} .xlx-mkt{fill:var(--xlx-mkt);stroke:var(--paper);stroke-width:2;}
+.xlx .xlx-l{font-weight:900;} .xlx .xlx-l.is-d{fill:var(--cink);} .xlx .xlx-l.is-s{fill:var(--xlx-s);} .xlx .xlx-l.is-soc{fill:var(--xlx-soc);} .xlx .xlx-l.is-mov{fill:var(--xlx-mov);} .xlx .xlx-l.is-mc{fill:var(--xlx-mc);}
+.xlx .xlx-l2{font-weight:800;} .xlx .xlx-l2.is-eff,.xlx .xlx-num.is-eff{fill:var(--xlx-eff);} .xlx .xlx-l2.is-mkt,.xlx .xlx-num.is-mkt{fill:var(--xlx-mkt);} .xlx .xlx-l2.is-dwl{fill:var(--xlx-dwl);}
+.xlx .xlx-l2.is-p0{fill:var(--xlx-p0);} .xlx .xlx-l2.is-p1{fill:var(--xlx-p1);} .xlx .xlx-l2.is-p2{fill:var(--xlx-p2);}
+:root:not([data-theme="dark"]) .xlx .xlx-l2.is-p2{fill:#4E86B8;}
+/* the scenes */
+.xlx-sky.is-day{fill:color-mix(in srgb, #8EC3E6 24%, var(--paper));stroke:var(--line);} :root[data-theme="dark"] .xlx-sky.is-day{fill:#1B2A3A;}
+.xlx-sky.is-night{fill:#1F2A44;stroke:var(--line);} :root[data-theme="dark"] .xlx-sky.is-night{fill:#121A2C;}
+.xlx-grass{fill:color-mix(in srgb, #7DB55A 40%, var(--paper));} :root[data-theme="dark"] .xlx-grass{fill:#2B3E24;}
+.xlx-river{fill:#7A8C6A;} :root[data-theme="dark"] .xlx-river{fill:#4A5A3E;}
+.xlx-mill{fill:#8C6E5A;stroke:#4E3B2E;stroke-width:1.2;} .xlx-roof{fill:#6B5242;} .xlx-chim{fill:#5A4A40;stroke:#2E241C;stroke-width:1;}
+.xlx-roll{fill:#F3EEE2;stroke:#8C7A5E;stroke-width:1.2;}
+.xlx-puff{fill:#7E7E80;fill-opacity:.55;} :root[data-theme="dark"] .xlx-puff{fill:#B8B8BC;fill-opacity:.45;}
+.xlx-house rect{fill:#E9D8C2;stroke:#8C6E4E;stroke-width:1;} .xlx-house path{fill:#B5503A;}
+:root[data-theme="dark"] .xlx-house rect{fill:#5A4A3A;stroke:#C3A27E;}
+.xlx .xlx-st{fill:var(--ink);font-weight:800;} .xlx .xlx-st.is-mkt{fill:var(--xlx-mkt);} .xlx .xlx-st.is-soc{fill:var(--xlx-soc);} .xlx .xlx-st.is-eff{fill:var(--xlx-eff);} .xlx .xlx-st.is-dwl{fill:var(--xlx-dwl);} .xlx .xlx-st.is-muted{fill:var(--muted);}
+.xlx .xlx-st.is-p0{fill:var(--xlx-p0);} .xlx .xlx-st.is-p1{fill:var(--xlx-p1);} .xlx .xlx-st.is-p2{fill:var(--xlx-p2);}
+.xlx-sky.is-night ~ text,.xlx .xlx-st.is-num{fill:#E8EEF6;stroke:#1F2A44;}
+.xlx-pp{fill:color-mix(in srgb, var(--ink) 38%, transparent);} .xlx-pp.is-shot{fill:var(--xlx-s);} .xlx-pp.is-prot{fill:var(--xlx-soc);}
+.xlx-halo{fill:var(--xlx-soc);fill-opacity:.16;stroke:var(--xlx-soc);stroke-width:1.2;}
+.xlx-clinic{fill:var(--white);stroke:var(--xlx-s);stroke-width:2;} .xlx-cross{fill:#C2412D;}
+.xlx-road{fill:#3A3F48;} .xlx-post{fill:none;stroke:#9AA3AE;stroke-width:3;stroke-linecap:round;}
+.xlx-lamp{fill:#4A505A;} .xlx-lamp.is-on{fill:#FFE38A;}
+.xlx-glow{fill:#FFE38A;fill-opacity:.35;} .xlx-pool{fill:#FFE38A;fill-opacity:.22;}
+.xlx-house.is-0 rect{fill:#CFE0F2;} .xlx-house.is-1 rect{fill:#E3ECF6;} .xlx-house.is-2 rect{fill:#F2F6FA;}
+:root[data-theme="dark"] .xlx-house.is-0 rect,:root[data-theme="dark"] .xlx-house.is-1 rect,:root[data-theme="dark"] .xlx-house.is-2 rect{fill:#3B4A5C;}
+.xlx-sky.is-night ~ text.xlx-st{stroke:#1F2A44;}
+/* the public goods graph */
+.xlx-mb{stroke:var(--paper);stroke-width:1;} .xlx-mb.is-p0{fill:var(--xlx-p0);} .xlx-mb.is-p1{fill:var(--xlx-p1);} .xlx-mb.is-p2{fill:var(--xlx-p2);}
+.xlx-cur{fill:none;stroke:var(--ink);stroke-width:2;}
+.xlx-msb{fill:none;stroke:var(--xlx-soc);stroke-width:2.6;}
+.xlx-mbl{fill:none;stroke-width:3;} .xlx-mbl.is-p0{stroke:var(--xlx-p0);} .xlx-mbl.is-p1{stroke:var(--xlx-p1);} .xlx-mbl.is-p2{stroke:var(--xlx-p2);}
+.xlx-mc{fill:none;stroke:var(--xlx-mc);stroke-width:2.6;}
+/* controls */
+.xlx-btn,.xlx-reset{position:absolute;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;}
+.xlx-reset{min-height:32px;padding:0 10px;color:var(--muted);font-size:12.5px;}
+.xlx-btn[aria-pressed="true"]{border-color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);background:var(--ctint);color:var(--cink);}
+.xlx-btn:focus-visible,.xlx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.xlx .tk2-cz.is-soc{--cz:var(--xlx-soc);--cz-ink:var(--xlx-soc);} .xlx .tk2-cz.is-mkt{--cz:var(--xlx-mkt);--cz-ink:var(--xlx-mkt);} .xlx .tk2-cz.is-eff{--cz:var(--xlx-eff);--cz-ink:var(--xlx-eff);}
+.xlx .tk2-cz.is-dwl{--cz:var(--xlx-dwl);--cz-ink:var(--xlx-dwl);} .xlx .tk2-cz.is-mov{--cz:var(--xlx-mov);--cz-ink:var(--xlx-mov);} .xlx .tk2-cz.is-mc{--cz:var(--xlx-mc);--cz-ink:var(--xlx-mc);}
+.xlx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);border-style:solid;}
+.xlx-lines{min-height:56px;}
+.xlx-howref{margin:0 0 .6em;}
+@media (prefers-reduced-motion: reduce){.xlx-fade.is-on{animation-duration:.2s;}}
+.xlx-s circle,.xlx-s path,.xlx-s rect,.xlx-s ellipse{stroke-width:0;}
+.xlx-s .xlx-house rect,.xlx-s .xlx-mill,.xlx-s .xlx-chim,.xlx-s .xlx-roll,.xlx-s .xlx-clinic,.xlx-s .xlx-post,.xlx-s .xlx-halo,.xlx-s .xlx-sky{stroke-width:1.2;}
+.xlx-s .xlx-post{stroke-width:4;} .xlx-s .xlx-clinic{stroke-width:2;}
+.xlx-croof{fill:#B5503A;} .xlx-door{fill:#5A6B7A;} .xlx-win{fill:#FFE38A;fill-opacity:.85;}
+.xlx .xlx-st.is-mov{fill:var(--xlx-mov);}
+.xlx .xlx-st.is-effN{fill:#9BE29E;stroke:#1F2A44;} .xlx .xlx-st.is-dwlN{fill:#FFB4A6;stroke:#1F2A44;}

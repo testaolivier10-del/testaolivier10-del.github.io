@@ -220,7 +220,7 @@
       cancelAnimationFrame(raf); raf = 0; hideCue(false);
       st.tab = v; head.purpose(PURPOSE[v]); stopTour(); snap();
       try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
-      xfade(); layoutNow(true); refHtml(); if(CUES[v].show() !== false) paint();
+      xfade(); layoutNow(true); refHtml(); if(CUES[v].show() !== false){ paint(); setTimeout(paint, 520); }
     }
     function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
     function snap(){ st.ctl.sp = st.ctl.p; st.tax.st = st.tax.t; st.tax.sb = st.tax.b; st.tr.sw = st.tr.w; st.tr.sf = st.tr.f; st.tr.sq = st.tr.q; }
@@ -442,7 +442,8 @@
       // the knobs' boxes: labels keep clear of them
       // the first-visit cue is a box the labels keep clear of (it never covers a label)
       var cq = sceneBox.querySelector('.tk2-cue'); if(cq && CUES[t].active()){ var qa = cq.getBoundingClientRect(), qb = sceneBox.getBoundingClientRect(); if(qa.width) B.push([qa.left - qb.left - 2, qa.top - qb.top - 2, qa.right - qb.left + 2, qa.bottom - qb.top + 2]); }
-      [kP, kT, kB, kW, kF, kQ].forEach(function(k){ if(!k.el.hidden && k.knob){ var a = k.knob.getBoundingClientRect(), b = sceneBox.getBoundingClientRect(); if(a.width) B.push([a.left - b.left - 3, a.top - b.top - 3, a.right - b.left + 3, a.bottom - b.top + 3]); } });
+      // the knobs and their tags are boxes the labels keep clear of
+      [kP, kT, kB, kW, kF, kQ].forEach(function(k){ if(k.el.hidden || !k.knob) return; var b = sceneBox.getBoundingClientRect(); [k.knob].concat([].slice.call(k.el.querySelectorAll('.tk2-tag'))).forEach(function(e){ var a = e.getBoundingClientRect(); if(a.width) B.push([a.left - b.left - 3, a.top - b.top - 3, a.right - b.left + 3, a.bottom - b.top + 3]); }); });
       var s = fair(r, B), g = graph(r, B);
       if(s !== lastS){ lastS = s; gS.innerHTML = s; } if(g !== lastG){ lastG = g; gG.innerHTML = g; }
       causeOf(r, rest);
@@ -535,7 +536,7 @@
     try{ new MutationObserver(function(){ D.reset(); lastS = lastG = null; paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }catch(e){}
     function shownFn(m){
       st.mode = m; onScreen = m === 'explore';
-      if(onScreen){ setTimeout(function(){ layoutNow(true); if(CUES[st.tab].show() !== false) paint(); }, 40); }
+      if(onScreen){ setTimeout(function(){ layoutNow(true); if(CUES[st.tab].show() !== false){ paint(); setTimeout(paint, 520); } }, 40); }
       else { cancelAnimationFrame(raf); raf = 0; snap(); st.drag = false; stopTour(); hideCue(false); }
     }
     window.__slx = { G: function(){ return Gm; }, S: function(){ return st; }, R: function(){ return lastR; }, busy: function(){ return !!raf; },

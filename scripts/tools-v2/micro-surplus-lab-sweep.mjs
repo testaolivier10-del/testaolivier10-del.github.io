@@ -64,7 +64,7 @@ async function after(page, o) {
   await o.settle(page);
   // each tab's first-visit cue: whole, inside the stage, covering no text
   for (const [tab, key] of [['tax', 'apmicro-slx-tax'], ['trade', 'apmicro-slx-trade'], ['ctl', 'apmicro-slx']]) {
-    await page.evaluate(([t, k]) => { localStorage.removeItem('tk2c:' + k); window.__slx.set({ tab: t === 'ctl' ? 'trade' : 'ctl' }); window.__slx.set({ tab: t, cmode: 'ceiling', p: 5, tmode: 'tax', t: 0, b: 0.1, rmode: 'free', w: 3, f: 1, q: 20 }); }, [tab, key]); await page.waitForTimeout(300);
+    await page.evaluate(([t, k]) => { localStorage.removeItem('tk2c:' + k); window.__slx.set({ tab: t === 'ctl' ? 'trade' : 'ctl' }); window.__slx.set({ tab: t, cmode: 'ceiling', p: 5, tmode: 'tax', t: 0, b: 0.1, rmode: 'free', w: 3, f: 1, q: 20 }); }, [tab, key]); await page.waitForTimeout(800);
     const bad = await page.evaluate(() => { const R = e => e.getBoundingClientRect(), q = [...document.querySelectorAll('.slx .tk2-cue')].filter(e => e.getClientRects().length)[0]; if (!q) return ['no cue'];
       const r = R(q), S = R(document.querySelector('.slx-scene')), o2 = [];
       if (r.left < S.left - 0.5 || r.right > S.right + 0.5 || r.top < S.top - 0.5 || r.bottom > S.bottom + 0.5) o2.push('cue clipped');
