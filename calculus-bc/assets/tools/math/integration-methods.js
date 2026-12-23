@@ -45,8 +45,10 @@
   function linT(p){ return p === 0 ? 'x' : p > 0 ? 'x − ' + p : 'x + ' + (-p); }
   function lin(p){ return p === 0 ? 'x' : p > 0 ? 'x - ' + p : 'x + ' + (-p); }
   /* A rational value as n/d when it is one with d up to 64 (1/8, not 0.125), else as a decimal. */
-  function ratStr(v){ for(var d = 1; d <= 64; d++){ var n = Math.round(v * d); if(Math.abs(v * d - n) < 1e-9) return d === 1 ? String(n) : n + '/' + d; } return String(cl(v)); }
+  function ratStr(v){ for(var d = 1; d <= 5000; d++){ var n = Math.round(v * d); if(Math.abs(v * d - n) < 1e-9) return d === 1 ? String(n) : n + '/' + d; } return String(cl(v)); }
   function cl(v){ return Math.abs(v) < 1e-12 ? 0 : +(+v).toPrecision(12); }
+  /* A rational value as TeX (\frac{8}{3}), found exactly with a denominator up to 5000. */
+  function ratTex(v){ for(var d = 1; d <= 5000; d++){ var n = Math.round(v * d); if(Math.abs(v * d - n) < 1e-9) return ftex(n, d); } return M.fixed(v, 3); }
 
   /* ------------------------------------------------------------- explore */
   var PARTS = [
@@ -137,48 +139,82 @@
       I: function(k){ var c = cyc[k - 1]; return cmul(c[1], Math.pow(a, k), c[0] + '(' + s + ')'); },
       Itex: function(k){ var c = cyc[k - 1]; return ctex(c[1], Math.pow(a, k), '\\' + c[0] + ' ' + (a === 1 ? 'x' : '(' + X + ')'), true); } };
   }
+  /* "x", "x + 2", "x - 3" (an expression string) and its TeX. */
+  function xm(m){ return m === 0 ? 'x' : m > 0 ? 'x + ' + m : 'x - ' + (-m); }
+  /* An exact value as TeX from rational terms [[n, d, symbolTeX], ...] ("\frac{2}{9}e^{3} + \frac{1}{9}", "\pi - 2").
+     Zero terms drop; a lone 0 prints "0". */
+  function exactTex(terms){
+    var out = '';
+    terms.forEach(function(t){
+      var f = fr(t[0], t[1]); if(!f.n) return;
+      var a = Math.abs(f.n), sym = t[2] || '', c = f.d === 1 ? (a === 1 && sym ? '' : String(a)) : '\\frac{' + a + '}{' + f.d + '}';
+      out += (out ? (f.n < 0 ? ' - ' : ' + ') : (f.n < 0 ? '-' : '')) + c + sym;
+    });
+    return out || '0';
+  }
+  /* Integration by parts, deepened (2026-12-22, owner's depth rule): u = x + m times e^(ax), sin(ax) or cos(ax)
+     (m from -3 to 3, a from 1 to 3 or -3 to -1 for e), or u = ln(kx) times x^n (n from 0 to 4, k 1 to 3). A third of the
+     problems also evaluate it between fixed bounds, with the exact value in the solution. */
   function genParts(r, ctx){
-    var useLn = r.int(0, 3) === 0, def = r.int(0, 1) === 1;
+    var useLn = r.int(0, 3) === 0, def = r.int(0, 2) === 0;
     var o;
     if(useLn){
-      var n = r.pick([0, 1, 2]), np = n + 1, xn = n === 0 ? '' : n === 1 ? 'x' : 'x^' + n;
-      o = { itex: (xn ? xn + '\\,' : '') + '\\ln x', integrand: (xn ? 'x^' + n + '*' : '') + 'ln(x)', domain: [0.3, 3],
-        uTex: '\\ln x', dvTex: (xn || '') + '\\,dx', duTex: '\\frac{1}{x}\\,dx',
+      var n = r.pick([0, 1, 2, 3, 4]), np = n + 1, k = def ? 1 : r.pick([1, 1, 2, 3]), xn = n === 0 ? '' : n === 1 ? 'x' : 'x^' + n;
+      var L = k === 1 ? 'ln(x)' : 'ln(' + k + 'x)', Lt = k === 1 ? '\\ln x' : '\\ln(' + k + 'x)';
+      o = { itex: (xn ? xn + '\\,' : '') + Lt, integrand: (xn ? 'x^' + n + '*' : '') + L, domain: [0.3, 3],
+        uTex: Lt, dvTex: (xn || '') + '\\,dx', duTex: '\\frac{1}{x}\\,dx',
         v: 'x^' + np + '/' + np, vtex: np === 1 ? 'x' : '\\frac{x^' + np + '}{' + np + '}',
         vMis: [{ expr: 'x^' + np, why: 'Divide by the new power: an antiderivative of x^' + n + ' is x^' + np + '/' + np + '.' }].concat(n ? [{ expr: n + '*x^' + (n - 1), why: 'That is the derivative of dv. v is an antiderivative of x^' + n + '.' }] : []),
-        ans: 'x^' + np + '*ln(x)/' + np + ' - x^' + np + '/' + (np * np), atex: ctex(1, np, 'x^{' + np + '}\\ln x', true).replace('x^{1}', 'x') + ctex(-1, np * np, 'x^{' + np + '}', false).replace('x^{1}', 'x'),
-        aMis: [{ expr: 'x^' + np + '*ln(x)/' + np + ' + x^' + np + '/' + (np * np), why: 'Sign: parts is uv minus the integral of v du.' },
-          { expr: 'x^' + np + '*ln(x)/' + np, why: 'That is only uv. Subtract the integral of v du = ∫ x^' + n + '/' + np + ' dx.' },
-          { expr: 'x^' + np + '/' + np + '*(x*ln(x) - x)', why: 'That multiplies two antiderivatives. Parts is uv − ∫v du, not ∫u·∫dv.' }],
-        uOpts: [['$u = \\ln x$, $dv = ' + (xn || '') + '\\,dx$', 'Right: the derivative of $\\ln x$ is $\\frac{1}{x}$, which cancels a power of $x$ in $v\\,du$.'],
-          [n ? '$u = ' + xn + '$, $dv = \\ln x\\,dx$' : '$u = 1$, $dv = \\ln x\\,dx$', 'Then $v$ would be an antiderivative of $\\ln x$, which is what parts is for. Let $u = \\ln x$ (LIATE: logs first).'],
-          ['$u = ' + (xn ? xn + '\\ln x' : '\\ln x') + '$, $dv = 1$', '$dv$ must include $dx$, and putting the whole integrand in $u$ leaves nothing to integrate.'],
-          ['$u = \\frac{1}{x}$, $dv = ' + (xn ? xn + '\\,' : '') + 'dx$', '$\\frac{1}{x}$ is not a factor of the integrand. Choose $u$ from what is there: $\\ln x$.']],
-        A: 1, B: Math.E, Fn: function(x){ return Math.pow(x, np) * Math.log(x) / np - Math.pow(x, np) / (np * np); }, Btex: 'e', Atex: '1', kind: 'ln', n: n };
+        ans: 'x^' + np + '*' + L + '/' + np + ' - x^' + np + '/' + (np * np), atex: ctex(1, np, 'x^{' + np + '}' + Lt, true).replace('x^{1}', 'x') + ctex(-1, np * np, 'x^{' + np + '}', false).replace('x^{1}', 'x'),
+        aMis: [{ expr: 'x^' + np + '*' + L + '/' + np + ' + x^' + np + '/' + (np * np), why: 'Sign: parts is uv minus the integral of v du.' },
+          { expr: 'x^' + np + '*' + L + '/' + np, why: 'That is only uv. Subtract the integral of v du = ∫ x^' + n + '/' + np + ' dx.' },
+          { expr: 'x^' + np + '/' + np + '*(x*' + L + ' - x)', why: 'That multiplies two antiderivatives. Parts is uv − ∫v du, not ∫u·∫dv.' }],
+        uOpts: [['$u = ' + Lt + '$, $dv = ' + (xn || '') + '\\,dx$', 'Right: the derivative of $' + Lt + '$ is $\\frac{1}{x}$, which cancels a power of $x$ in $v\\,du$.'],
+          [n ? '$u = ' + xn + '$, $dv = ' + Lt + '\\,dx$' : '$u = 1$, $dv = ' + Lt + '\\,dx$', 'Then $v$ would be an antiderivative of $' + Lt + '$, which is what parts is for. Let $u = ' + Lt + '$ (LIATE: logs first).'],
+          ['$u = ' + (xn ? xn + Lt : Lt) + '$, $dv = 1$', '$dv$ must include $dx$, and putting the whole integrand in $u$ leaves nothing to integrate.'],
+          ['$u = \\frac{1}{x}$, $dv = ' + (xn ? xn + '\\,' : '') + 'dx$', '$\\frac{1}{x}$ is not a factor of the integrand. Choose $u$ from what is there: $' + Lt + '$.']],
+        A: 1, B: Math.E, Btex: 'e', Atex: '1', kind: 'ln', n: n, k: k,
+        // ∫_1^e x^n ln x dx = n e^(n+1)/(n+1)^2 + 1/(n+1)^2
+        exactT: [[n, np * np, 'e^{' + np + '}', Math.exp(np)], [1, np * np, '', 1]] };
+      if(k === 1) o.Fn = function(x){ return Math.pow(x, np) * Math.log(x) / np - Math.pow(x, np) / (np * np); };
     } else {
-      var kind = r.pick(['e', 'e', 's', 'c']), a = def ? 1 : r.pick(kind === 'e' ? [1, 2, 3, -1, -2] : [1, 2, 3]), Fm = fam(kind, a);
-      o = { itex: 'x' + Fm.gtex, integrand: 'x*' + Fm.g, domain: [-2, 2], uTex: 'x', dvTex: Fm.gtex + '\\,dx', duTex: 'dx', v: Fm.I(1), vtex: Fm.Itex(1),
-        ans: '', atex: '', kind: kind, a: a, n: 1 };
-      // x·I1 − I2 (I2 is the antiderivative of I1)
-      o.ans = plus(times('x', Fm.I(1)), -1, Fm.I(2));
-      o.atex = 'x\\left(' + Fm.Itex(1) + '\\right) - \\left(' + Fm.Itex(2) + '\\right)';
+      var kind = r.pick(['e', 'e', 's', 'c']), a = r.pick(kind === 'e' ? [1, 2, 3, -1, -2, -3] : [1, 2, 3]), m = r.pick([0, 0, 1, 2, 3, -1, -2, -3]), Fm = fam(kind, a);
+      var U = xm(m), Ut = U.replace(' - ', ' - '), Upar = m === 0 ? 'x' : '(' + U + ')';
+      o = { itex: (m === 0 ? 'x' : '(' + Ut + ')') + Fm.gtex, integrand: Upar + '*' + Fm.g, domain: [-2, 2], uTex: Ut, dvTex: Fm.gtex + '\\,dx', duTex: 'dx', v: Fm.I(1), vtex: Fm.Itex(1),
+        ans: '', atex: '', kind: kind, a: a, n: 1, m: m };
+      // (x + m)·I1 − I2 (I2 is the antiderivative of I1)
+      o.ans = plus(times(Upar, Fm.I(1)), -1, Fm.I(2));
+      o.atex = (m === 0 ? 'x' : '(' + Ut + ')') + '\\left(' + Fm.Itex(1) + '\\right) - \\left(' + Fm.Itex(2) + '\\right)';
       var I1 = Fm.I(1);
       o.vMis = [];
       if(a !== 1 || kind !== 'e') o.vMis.push({ expr: kind === 'e' ? 'e^(' + istr(a) + ')' : (kind === 's' ? '-cos(' : 'sin(') + istr(a) + ')', why: 'Check by differentiating: the chain rule brings out a factor ' + a + ', so divide by ' + a + '.' });
       if(kind !== 'e') o.vMis.push({ expr: kind === 's' ? fstr(1, a) + '*cos(' + istr(a) + ')' : fstr(-1, a) + '*sin(' + istr(a) + ')', why: 'Sign: the derivative of cos is −sin, so an antiderivative of sin is −cos.' });
       o.vMis.push({ expr: kind === 'e' ? a + '*e^(' + istr(a) + ')' : (kind === 's' ? a + '*cos(' : -a + '*sin(') + istr(a) + ')', why: 'That is the derivative of the factor in dv. v is its antiderivative.' });
-      o.aMis = [{ expr: 'x*(' + I1 + ') + (' + Fm.I(2) + ')', why: 'Sign: parts is uv minus the integral of v du.' },
-        { expr: 'x*(' + I1 + ')', why: 'That is only uv. Subtract the integral of v du = ∫ v dx.' },
-        { expr: '(x^2/2)*(' + I1 + ')', why: 'That multiplies two antiderivatives. Parts is uv − ∫v du, not ∫u·∫dv.' }];
-      var gt = Fm.gtex;
-      o.uOpts = [['$u = x$, $dv = ' + gt + '\\,dx$', 'Right: $du = dx$, so $\\int v\\,du$ has no $x$ left in front: it is easier than the first.'],
-        ['$u = ' + gt + '$, $dv = x\\,dx$', 'Then $v = \\frac{x^2}{2}$ and the new integral has $x^2$ in it: harder than the first. Let $u$ be the power of $x$.'],
-        ['$u = x' + gt + '$, $dv = dx$', 'Then $du$ needs the product rule and $\\int v\\,du$ is harder. Split the integrand: $u = x$.'],
-        ['$u = 1$, $dv = x' + gt + '\\,dx$', 'Then $v$ is the integral you are trying to find. Let $u = x$.']];
-      if(kind === 'e'){ o.A = 0; o.B = 1; o.Btex = '1'; o.Atex = '0'; } else if(kind === 's'){ o.A = 0; o.B = Math.PI; o.Btex = '\\pi'; o.Atex = '0'; } else { o.A = 0; o.B = Math.PI / 2; o.Btex = '\\frac{\\pi}{2}'; o.Atex = '0'; }
+      o.aMis = [{ expr: Upar + '*(' + I1 + ') + (' + Fm.I(2) + ')', why: 'Sign: parts is uv minus the integral of v du.' },
+        { expr: Upar + '*(' + I1 + ')', why: 'That is only uv. Subtract the integral of v du = ∫ v dx.' },
+        { expr: '(x^2/2' + (m ? (m > 0 ? ' + ' : ' - ') + Math.abs(m) + '*x' : '') + ')*(' + I1 + ')', why: 'That multiplies two antiderivatives. Parts is uv − ∫v du, not ∫u·∫dv.' }];
+      var gt = Fm.gtex, Up = m === 0 ? 'x' : '(' + Ut + ')';
+      o.uOpts = [['$u = ' + Ut + '$, $dv = ' + gt + '\\,dx$', 'Right: $du = dx$, so $\\int v\\,du$ has no $x$ left in front: it is easier than the first.'],
+        ['$u = ' + gt + '$, $dv = ' + Up + '\\,dx$', 'Then $v$ has $x^2$ in it and the new integral is harder than the first. Let $u$ be the polynomial.'],
+        ['$u = ' + Up + gt + '$, $dv = dx$', 'Then $du$ needs the product rule and $\\int v\\,du$ is harder. Split the integrand: $u = ' + Ut + '$.'],
+        ['$u = 1$, $dv = ' + Up + gt + '\\,dx$', 'Then $v$ is the integral you are trying to find. Let $u = ' + Ut + '$.']];
+      if(kind === 'e'){
+        o.A = 0; o.B = 1; o.Btex = '1'; o.Atex = '0';
+        // F(1) − F(0) with F = (x + m)e^(ax)/a − e^(ax)/a²
+        o.exactT = [[(1 + m) * a - 1, a * a, 'e^{' + a + '}', Math.exp(a)], [1 - m * a, a * a, '', 1]];
+      } else if(kind === 's'){
+        o.A = 0; o.B = Math.PI; o.Btex = '\\pi'; o.Atex = '0';
+        // F = −(x + m)cos(ax)/a + sin(ax)/a²: F(π) − F(0) = (−1)^(a+1)(π + m)/a + m/a
+        var sg = a % 2 ? 1 : -1; o.exactT = [[sg, a, '\\pi', Math.PI], [m * (sg + 1), a, '', 1]];
+      } else {
+        o.A = 0; o.B = Math.PI / 2; o.Btex = '\\frac{\\pi}{2}'; o.Atex = '0';
+        // F = (x + m)sin(ax)/a + cos(ax)/a²: F(π/2) − F(0)
+        var sn = [0, 1, 0, -1][a % 4], cs = [1, 0, -1, 0][a % 4]; o.exactT = [[sn, 2 * a, '\\pi', Math.PI], [m * sn * a + cs - 1, a * a, '', 1]];
+      }
       o.Fn = M.fn(o.ans, ['x']);
     }
     var Fx = typeof o.Fn === 'function' ? o.Fn : M.fn(o.ans, ['x']);
+    if(o.exactT){ o.exact = exactTex(o.exactT); o.exactV = o.exactT.reduce(function(t, q){ return t + q[0] / q[1] * q[3]; }, 0); }
     var sh = shuffle(r, o.uOpts);
     var steps = [
       stepChoice('pu', H('Choose $u$ and $dv$'), sh.options, sh.correct, sh.why, { practice: '1.C', level: 'analyze', hint: H('Pick $u$ so that $du$ is simpler, and $dv$ so that you can integrate it.') }),
@@ -190,31 +226,30 @@
     var value = null;
     if(def){
       value = cl(Fx(o.B) - Fx(o.A));
-      var uvOnly = (o.kind === 'ln') ? Math.pow(o.B, o.n + 1) * Math.log(o.B) / (o.n + 1) : (function(){ var I1 = M.fn('x*(' + o.v + ')', ['x']); return I1(o.B) - I1(o.A); })();
+      var uvOnly = (o.kind === 'ln') ? Math.pow(o.B, o.n + 1) * Math.log(o.B) / (o.n + 1) : (function(){ var I1 = M.fn((o.m ? '(' + xm(o.m) + ')' : 'x') + '*(' + o.v + ')', ['x']); return I1(o.B) - I1(o.A); })();
       steps.push(stepNum('pd', H('$\\int_{' + o.Atex + '}^{' + o.Btex + '} ' + o.itex + '\\,dx$ (exact, or to three decimal places)'), val(value, [
         { value: Fx(o.B), why: H('Evaluate at both bounds: $F(' + o.Btex + ') - F(' + o.Atex + ')$.') },
         { value: uvOnly, why: 'That is only [uv] between the bounds. Subtract the integral of v du between the same bounds.' }]), { d: 3, practice: '1.E', level: 'apply' }));
-      sol.push(H('$\\int_{' + o.Atex + '}^{' + o.Btex + '} ' + o.itex + '\\,dx = \\left[' + o.atex + '\\right]_{' + o.Atex + '}^{' + o.Btex + '} \\approx ' + M.fixed(value, 3) + '$.'));
+      sol.push(H('$\\int_{' + o.Atex + '}^{' + o.Btex + '} ' + o.itex + '\\,dx = \\left[' + o.atex + '\\right]_{' + o.Atex + '}^{' + o.Btex + '} = ' + o.exact + (/^-?\d+$/.test(o.exact) ? '' : ' \\approx ' + M.fixed(value, 3)) + '$.'));
     }
     return { ctx: ctx.id, topic: ctx.topic, type: 'parts',
       text: H('<p>Use integration by parts, $\\int u\\,dv = uv - \\int v\\,du$, to find $\\int ' + o.itex + '\\,dx$' + (def ? ', then evaluate it from $x = ' + o.Atex + '$ to $x = ' + o.Btex + '$.' : '.') + '</p>'),
       steps: steps, solution: sol,
-      fig: { kind: 'parts', integrand: o.integrand, u: o.uTex, dv: o.dvTex, v: o.v, ans: o.ans, A: def ? o.A : null, B: def ? o.B : null, value: value } };
+      fig: { kind: 'parts', integrand: o.integrand, m: o.m || 0, k: o.k || 1, u: o.uTex, dv: o.dvTex, v: o.v, ans: o.ans, A: def ? o.A : null, B: def ? o.B : null, value: value, exact: def ? o.exact : null, exactV: def ? o.exactV : null } };
   }
 
   /* ------------------------------------------------------------ tabular */
-  /* x^2·I1 − 2x·I2 + 2·I3 with each coefficient reduced: x^2*e^(2x)/2 - x*e^(2x)/2 + e^(2x)/4. */
-  function tabAns(kind, a){
-    var cyc = kind === 's' ? [['cos', -1], ['sin', -1], ['cos', 1]] : kind === 'c' ? [['sin', 1], ['cos', -1], ['sin', -1]] : null, s = istr(a);
-    function g(k){ return cyc ? cyc[k - 1][0] + '(' + s + ')' : 'e^(' + s + ')'; }
-    function sg(k){ return cyc ? cyc[k - 1][1] : 1; }
-    var terms = [cmul(sg(1), a, 'x^2*' + g(1)), cmul(-2 * sg(2), a * a, 'x*' + g(2)), cmul(2 * sg(3), a * a * a, g(3))];
-    return terms.reduce(function(acc, t){ return acc ? acc + (t.charAt(0) === '-' ? ' - ' + t.slice(1) : ' + ' + t) : t; }, '');
-  }
+  /* The tabular method, deepened (2026-12-22): p(x) = x² + bx + c (b from -2 to 2, c from -3 to 3) times e^(ax),
+     sin(ax) or cos(ax). D column p, p' = 2x + b, 2, 0; the answer p·I1 − p'·I2 + 2·I3. */
+  function polyS(b, c){ var o = 'x^2'; if(b) o += (b < 0 ? ' - ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x'; if(c) o += (c < 0 ? ' - ' : ' + ') + Math.abs(c); return o; }
+  function linS(b){ return b ? '2x' + (b < 0 ? ' - ' : ' + ') + Math.abs(b) : '2x'; }
   function genTabular(r, ctx){
-    var kind = r.pick(['e', 'e', 's', 'c']), a = r.pick(kind === 'e' ? [1, 2, 3, -1] : [1, 2, 3]), Fm = fam(kind, a);
-    var ans = tabAns(kind, a);
-    var itex = 'x^2' + Fm.gtex;
+    var kind = r.pick(['e', 'e', 's', 'c']), a = r.pick(kind === 'e' ? [1, 2, 3, -1, -2] : [1, 2, 3]), Fm = fam(kind, a);
+    var b = r.pick([0, 0, 1, 2, -1, -2]), c = r.pick([0, 0, 1, 2, 3, -1, -2, -3]);
+    var Pq = polyS(b, c), Ps = Pq.replace(/(\d)x/g, '$1*x'), Dq = linS(b), Ds = Dq.replace(/(\d)x/g, '$1*x'), Pt = Pq, Dt = Dq, plain = !b && !c;
+    var Pw = plain ? 'x^2' : '(' + Ps + ')', Dw = b ? '(' + Ds + ')' : '2*x';
+    var ans = Pw + '*(' + Fm.I(1) + ') - ' + Dw + '*(' + Fm.I(2) + ') + 2*(' + Fm.I(3) + ')';
+    var itex = (plain ? 'x^2' : '\\left(' + Pt + '\\right)') + Fm.gtex;
     var I3 = Fm.I(3);
     var i3Mis = [];
     if(a !== 1) i3Mis.push({ expr: '(' + I3 + ')*' + (a * a), why: 'Each antiderivative divides by ' + a + ' again (the chain rule in reverse): the third one has 1/' + a + '³, not 1/' + a + '.' });
@@ -223,20 +258,20 @@
     var signs = [['$+,\\ -,\\ +$', 'Right: the signs alternate, starting with $+$.'], ['$+,\\ +,\\ +$', 'Each diagonal alternates in sign: $+$, $-$, $+$. All plus signs is the classic tabular slip.'],
       ['$-,\\ +,\\ -$', 'The first diagonal is $+$: it is $u\\,v$, the first term of parts.'], ['$+,\\ -,\\ -$', 'The signs alternate all the way down: $+$, $-$, $+$.']];
     var sh = shuffle(r, signs);
-    var aMis = [{ expr: 'x^2*(' + Fm.I(1) + ') + 2*x*(' + Fm.I(2) + ') + 2*(' + Fm.I(3) + ')', why: 'The signs alternate: +, −, +.' },
-      { expr: 'x^2*(' + Fm.I(1) + ') - 2*x*(' + Fm.I(2) + ') + (' + Fm.I(3) + ')', why: 'The last diagonal multiplies the D entry 2 by the third I entry: keep the 2.' },
-      { expr: 'x^2*(' + Fm.I(1) + ') - 2*x*(' + Fm.I(2) + ')', why: 'One diagonal is missing. Keep going until the D column reaches 0: three terms here.' }];
+    var aMis = [{ expr: Pw + '*(' + Fm.I(1) + ') + ' + Dw + '*(' + Fm.I(2) + ') + 2*(' + Fm.I(3) + ')', why: 'The signs alternate: +, −, +.' },
+      { expr: Pw + '*(' + Fm.I(1) + ') - ' + Dw + '*(' + Fm.I(2) + ') + (' + Fm.I(3) + ')', why: 'The last diagonal multiplies the D entry 2 by the third I entry: keep the 2.' },
+      { expr: Pw + '*(' + Fm.I(1) + ') - ' + Dw + '*(' + Fm.I(2) + ')', why: 'One diagonal is missing. Keep going until the D column reaches 0: three terms here.' }];
     return { ctx: ctx.id, topic: ctx.topic, type: 'tabular',
-      text: H('<p>Find $\\int ' + itex + '\\,dx$ with the tabular method: differentiate $x^2$ down the D column until it is 0, integrate $' + Fm.gtex + '$ down the I column, and add the diagonal products with alternating signs.</p>'),
+      text: H('<p>Find $\\int ' + itex + '\\,dx$ with the tabular method: differentiate $' + Pt + '$ down the D column until it is 0, integrate $' + Fm.gtex + '$ down the I column, and add the diagonal products with alternating signs.</p>'),
       steps: [
         stepExpr('ti', H('The third antiderivative of $' + Fm.gtex + '$ (the last entry of the I column, one row below the D entry $2$)'), I3, { vars: ['x'], domain: [-2, 2], mode: 'exact', mistakes: i3Mis }, { lhs: 'I_3 =', practice: '1.E', level: 'apply' }),
         stepChoice('ts', H('The signs on the three diagonal products'), sh.options, sh.correct, sh.why, { practice: '1.E', level: 'apply' }),
-        stepExpr('tr', H('$\\int ' + itex + '\\,dx =$'), ans, { vars: ['x'], domain: [-2, 2], mode: 'constant', mistakes: aMis }, { practice: '1.E', level: 'apply', hint: H('$x^2 \\cdot I_1 - 2x \\cdot I_2 + 2 \\cdot I_3 + C$.') })
+        stepExpr('tr', H('$\\int ' + itex + '\\,dx =$'), ans, { vars: ['x'], domain: [-2, 2], mode: 'constant', mistakes: aMis }, { practice: '1.E', level: 'apply', hint: H('$p(x) \\cdot I_1 - p\'(x) \\cdot I_2 + 2 \\cdot I_3 + C$, with $p(x) = ' + Pt + '$ and $p\'(x) = ' + Dt + '$.') })
       ],
-      solution: [H('D: $x^2,\\ 2x,\\ 2,\\ 0$. I: $' + Fm.gtex + ',\\ ' + Fm.Itex(1) + ',\\ ' + Fm.Itex(2) + ',\\ ' + Fm.Itex(3) + '$.'),
-        H('Diagonals: $+x^2\\left(' + Fm.Itex(1) + '\\right)$, $-2x\\left(' + Fm.Itex(2) + '\\right)$, $+2\\left(' + Fm.Itex(3) + '\\right)$.'),
+      solution: [H('D: $' + Pt + ',\\ ' + Dt + ',\\ 2,\\ 0$. I: $' + Fm.gtex + ',\\ ' + Fm.Itex(1) + ',\\ ' + Fm.Itex(2) + ',\\ ' + Fm.Itex(3) + '$.'),
+        H('Diagonals: $+\\left(' + Pt + '\\right)\\left(' + Fm.Itex(1) + '\\right)$, $-\\left(' + Dt + '\\right)\\left(' + Fm.Itex(2) + '\\right)$, $+2\\left(' + Fm.Itex(3) + '\\right)$.'),
         H('Add them and $+ C$: $\\int ' + itex + '\\,dx = ' + exprTexOf(ans) + ' + C$.')],
-      fig: { kind: 'tabular', integrand: 'x^2*' + Fm.g, D: ['x^2', '2x', '2', '0'], I: [Fm.gtex, Fm.Itex(1), Fm.Itex(2), Fm.Itex(3)], Is: [Fm.g, Fm.I(1), Fm.I(2), Fm.I(3)], ans: ans } };
+      fig: { kind: 'tabular', pb: b, pc: c, integrand: Pw + '*' + Fm.g, D: [Pt, Dt, '2', '0'], I: [Fm.gtex, Fm.Itex(1), Fm.Itex(2), Fm.Itex(3)], Is: [Fm.g, Fm.I(1), Fm.I(2), Fm.I(3)], ans: ans } };
   }
 
   /* ------------------------------------------------- partial fractions */
@@ -274,18 +309,18 @@
   }
 
   /* ------------------------------------------------------------ improper */
-  var POW = [[2, 1], [3, 1], [1, 1], [1, 2], [3, 2]];   // p = n/d
+  var POW = [[2, 1], [3, 1], [4, 1], [1, 1], [1, 2], [3, 2]];   // p = n/d
   function genImproper(r, ctx){
-    var form = r.pick(['inf', 'inf', 'exp', 'zero']), k = r.pick([1, 2, 3, 4, 6]);
+    var form = r.pick(['inf', 'inf', 'exp', 'zero']), k = r.pick([1, 2, 3, 4, 5, 6]);
     var o = {};
     if(form === 'exp'){
-      var cN = r.pick([1, 2, 3, 1]), cD = r.pick([1, 1, 2]), ce = fstr(cN, cD);
+      var cq = r.pick([[1, 1], [2, 1], [3, 1], [1, 2], [1, 3], [3, 2], [2, 3]]), cN = cq[0], cD = cq[1], ce = fstr(cN, cD);
       o = { a: 0, inf: true, ftex: ctex(k, 1, 'e^{-' + (cN === cD ? '' : ftex(cN, cD)) + 'x}', true), f: k + '*e^(-' + ce + '*x)',
         Fb: fstr(-k * cD, cN) + '*e^(-' + ce + '*b) + ' + fstr(k * cD, cN), conv: true, value: k * cD / cN, dom: [0.5, 6],
         Fbtex: '-' + ftex(k * cD, cN) + 'e^{-' + (cN === cD ? '' : ftex(cN, cD)) + 'b} + ' + ftex(k * cD, cN),
         mis: [{ expr: fstr(k * cD, cN) + '*e^(-' + ce + '*b) - ' + fstr(k * cD, cN), why: 'Sign: the antiderivative of e^(−cx) is −e^(−cx)/c.' }, { expr: k + '*e^(-' + ce + '*b) - ' + k, why: 'Divide by the constant in the exponent: ∫e^(−cx) dx = −e^(−cx)/c.' }] };
     } else {
-      var pw = r.pick(form === 'zero' ? [[1, 2], [1, 1], [2, 1], [1, 3]] : POW), pn = pw[0], pd = pw[1], p = pn / pd, a = form === 'zero' ? r.pick(pd === 2 ? [1, 4] : pd === 3 ? [1, 8] : [1, 2]) : r.pick(pd === 1 ? [1, 2] : [1, 4]);
+      var pw = r.pick(form === 'zero' ? [[1, 2], [1, 1], [2, 1], [1, 3], [2, 3]] : POW), pn = pw[0], pd = pw[1], p = pn / pd, a = form === 'zero' ? r.pick(pd === 2 ? [1, 4, 9] : pd === 3 ? [1, 8, 27] : [1, 2, 3, 4]) : r.pick(pd === 1 ? [1, 2, 3, 4, 5] : [1, 4, 9]);
       var e1 = fr(pd - pn, pd);   // 1 - p
       var ptex = pd === 1 ? (pn === 1 ? 'x' : 'x^{' + pn + '}') : pn === 1 && pd === 2 ? '\\sqrt{x}' : pn === 1 && pd === 3 ? '\\sqrt[3]{x}' : 'x^{' + ftex(pn, pd) + '}';
       o.ftex = '\\frac{' + k + '}{' + ptex + '}'; o.f = k + '*x^(-' + fstr(pn, pd) + ')'; o.a = a; o.inf = form !== 'zero';
@@ -327,7 +362,7 @@
     ];
     if(o.conv) steps.push(stepNum('iv', H('Its value (exact, or to three decimal places)'), val(o.value, [{ value: -o.value, why: 'Sign: upper bound minus lower bound.' }]), { d: 3, practice: '1.E', level: 'apply' }));
     var sol = [H('$' + I + ' = ' + lims + ' ' + o.ftex + '\\,dx$.'), H('The definite integral is a function of $b$: $' + plainB(o) + '$.'),
-      H(o.conv ? 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ the $b$ term goes to 0, so the integral converges to $' + M.fixed(o.value, 3).replace(/\.?0+$/, '') + '$.' : 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ it grows without bound, so the integral diverges.')];
+      H(o.conv ? 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ the $b$ term goes to 0, so the integral converges to $' + ratTex(o.value) + '$.' : 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ it grows without bound, so the integral diverges.')];
     return { ctx: ctx.id, topic: ctx.topic, type: 'improper',
       text: H('<p>Decide whether $' + I + '$ converges, and find its value if it does.</p>'),
       steps: steps, solution: sol,
@@ -344,8 +379,21 @@
     pf: 'A rational function whose denominator factors into distinct linear factors and whose numerator is not a multiple of the denominator\'s derivative: split it into partial fractions.',
     alg: 'Divide or expand first: it becomes a sum of powers of $x$ (and $\\frac{1}{x}$), each integrated by the basic rules.' };
   function pool(r){
-    var k = r.pick([1, 2, 3]), a = r.pick([2, 3]), c = r.pick([1, 4, 9]);
+    var k = r.pick([1, 2, 3, 4, 5]), a = r.pick([2, 3, 4, 5]), c = r.pick([1, 4, 9, 16, 25]), K = r.pick([2, 3, 4]), n = r.pick([1, 3]), cc = r.int(1, 5);
+    // a general partial fraction A/(x − p) + B/(x − q), its numerator never a multiple of the denominator's derivative
+    var gp, gq, gA, gB, gc, gd, guard = 0;
+    do { gp = r.int(-3, 3); gq = r.int(-3, 3); gA = r.pick([1, 2, 3, -1, -2]); gB = r.pick([1, 2, -1, -3]); gc = gA + gB; gd = -(gA * gq + gB * gp); guard++; }
+    while(guard < 100 && (gp >= gq || gc === 0 || gc * -(gp + gq) === 2 * gd));
+    var gnum = (gc === 1 ? '' : gc === -1 ? '-' : gc) + 'x' + (gd ? (gd < 0 ? ' - ' + (-gd) : ' + ' + gd) : ''), gnumS = gc + '*x' + (gd ? (gd < 0 ? ' - ' + (-gd) : ' + ' + gd) : '');
+    var gden = function(t){ return t === 0 ? 'x' : '(' + lin(t) + ')'; };
+    var xnT = n === 1 ? 'x' : 'x^' + n, np = n + 1;
     return [
+      { m: 'sub', tex: 'x^2(x^3 + ' + cc + ')^4', f: 'x^2*(x^3 + ' + cc + ')^4', F: '(x^3 + ' + cc + ')^5/15', inner: 'x^3 + ' + cc, ftex2: '\\frac{(x^3 + ' + cc + ')^5}{15}', dom: [-1.5, 1.5], noFrac: true },
+      { m: 'sub', tex: k + 'x\\sqrt{x^2 + ' + c + '}', f: k + '*x*sqrt(x^2 + ' + c + ')', F: fstr(k, 3) + '*(x^2 + ' + c + ')^(3/2)', inner: 'x^2 + ' + c, ftex2: ctex(k, 3, '(x^2 + ' + c + ')^{3/2}', true), dom: [-3, 3], noFrac: true, trap: 'parts' },
+      { m: 'parts', tex: 'x\\cos(' + K + 'x)', f: 'x*cos(' + K + '*x)', F: 'x*sin(' + K + '*x)/' + K + ' + cos(' + K + '*x)/' + (K * K), ftex2: '\\frac{x\\sin(' + K + 'x)}{' + K + '} + \\frac{\\cos(' + K + 'x)}{' + (K * K) + '}', dom: [-3, 3], trap: 'sub' },
+      { m: 'parts', tex: xnT + '\\ln x', f: (n === 1 ? 'x' : 'x^' + n) + '*ln(x)', F: 'x^' + np + '*ln(x)/' + np + ' - x^' + np + '/' + (np * np), ftex2: '\\frac{x^{' + np + '}}{' + np + '}\\ln x - \\frac{x^{' + np + '}}{' + (np * np) + '}', dom: [0.3, 3], trap: 'sub' },
+      { m: 'pf', tex: '\\frac{' + gnum + '}{' + gden(gp) + gden(gq) + '}', f: '(' + gnumS + ')/(' + (gp === 0 ? 'x' : '(' + lin(gp) + ')') + '*' + (gq === 0 ? 'x' : '(' + lin(gq) + ')') + ')', F: gA + '*ln(abs(' + lin(gp) + ')) + ' + gB + '*ln(abs(' + lin(gq) + '))', ftex2: ctex(gA, 1, '\\ln|' + lin(gp) + '|', true) + ctex(gB, 1, '\\ln|' + lin(gq) + '|', false), dom: [gp - 2.5, gq + 2.5], p: gp, q: gq, A: gA, B: gB, trap: 'sub' },
+      { m: 'alg', tex: '\\frac{x^3 + ' + cc + '}{x^2}', f: '(x^3 + ' + cc + ')/x^2', F: 'x^2/2 - ' + cc + '/x', ftex2: '\\frac{x^2}{2} - \\frac{' + cc + '}{x}', dom: [0.3, 3], terms: [[1, 1], [cc, -2]], trap: 'pf' },
       { m: 'sub', tex: 'xe^{x^2}', f: 'x*e^(x^2)', F: 'e^(x^2)/2', inner: 'x^2', outer: 'e^u', ftex2: '\\frac{1}{2}e^{x^2}', dom: [-1.5, 1.5] },
       { m: 'sub', tex: k + 'x\\cos(x^2)', f: k + '*x*cos(x^2)', F: fstr(k, 2) + '*sin(x^2)', inner: 'x^2', ftex2: ctex(k, 2, '\\sin(x^2)', true), dom: [-1.5, 1.5] },
       { m: 'sub', tex: '\\frac{x}{x^2 + ' + c + '}', f: 'x/(x^2 + ' + c + ')', F: 'ln(x^2 + ' + c + ')/2', inner: 'x^2 + ' + c, ftex2: '\\frac{1}{2}\\ln(x^2 + ' + c + ')', dom: [-3, 3], trap: 'pf' },
@@ -383,6 +431,7 @@
     var right = it.m;
     if(m === 'sub') return right === 'parts' ? 'Look for an inner function whose derivative is the other factor: there is none here. ' + (/ln/.test(it.f) ? 'Nothing pairs with the logarithm.' : 'The factor $x$ is not the derivative of anything inside.') : right === 'pf' ? 'The numerator is not a constant times the derivative of the denominator, so $u$ = the denominator does not work.' : 'No substitution is needed: simplify first.';
     if(m === 'parts') return right === 'sub' ? 'Parts would work harder than needed: the derivative of the inner function is already there, so substitute.' : right === 'pf' ? 'This is a rational function with linear factors below: split it, do not use parts.' : 'After dividing it is a sum of powers: no product to split.';
+    if(m === 'pf' && right === 'sub' && it.noFrac) return 'There is no fraction here to split: look for an inner function whose derivative is the other factor.';
     if(m === 'pf') return right === 'sub' ? (/x\^2 \+/.test(it.f) ? 'The denominator does not factor into linear factors over the reals' + (it.trap === 'pf' && /2\*x/.test(it.f) ? ', and its derivative is the numerator: substitute.' : '.') : 'There is no rational function with factored denominator here.') : right === 'parts' ? 'There is no rational function to split.' : 'Divide first: the numerator\'s degree is not lower than the denominator\'s, or the fraction simplifies.';
     return right === 'alg' ? '' : 'Algebra alone does not turn this into basic forms: ' + (right === 'sub' ? 'it needs a substitution.' : right === 'parts' ? 'it needs parts.' : 'it needs partial fractions.');
   }

@@ -34,6 +34,8 @@
     return s === '-0' ? '0' : s;
   }
   function f3(x){ var s = M.fixed(x, 3); return s === '-0.000' ? '0.000' : s; }
+  /* "= 1.500" for a value exact to three places, "\\approx 2.598" for one that is not (never "=" for a rounded value). */
+  function eqv(x){ return (Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? '= ' : '\\approx ') + f3(x); }
   function tx(s){ return M.toTex(M.parse(s, { vars: ['theta'] })); }
   function fn(s){ return M.fn(s, ['theta']); }
   function co(k, s){ return (k === 1 ? '' : k === -1 ? '-' : String(k)) + s; }
@@ -128,11 +130,13 @@
   function I(a, b, body, half){ return (half === false ? '' : '\\frac{1}{2}') + '\\int_{' + a + '}^{' + b + '} ' + body + '\\,d\\theta'; }
 
   /* r = f(θ) families for the coordinate kind, derivatives written out. */
+  /* Deepened 2026-12-22 (owner's depth rule): wider coefficients and a fifth family (a circle through the pole). */
   var RFAM = [
-    function(r){ var a = r.pick([1, 2, 3]), b = r.pick([1, 2, 3, 4]); return { r: a + ' + ' + co(b, 'cos(theta)'), dr: '-' + co(b, 'sin(theta)') }; },
-    function(r){ var a = r.pick([1, 2, 3]), b = r.pick([1, 2, 3, 4]); return { r: a + ' - ' + co(b, 'sin(theta)'), dr: '-' + co(b, 'cos(theta)') }; },
-    function(r){ var a = r.pick([2, 3, 4]), k = r.pick([2, 3]); return { r: a + 'sin(' + k + 'theta)', dr: (a * k) + 'cos(' + k + 'theta)' }; },
-    function(r){ var a = r.pick([2, 3, 4]), k = r.pick([2, 3]); return { r: a + 'cos(' + k + 'theta)', dr: '-' + (a * k) + 'sin(' + k + 'theta)' }; }
+    function(r){ var a = r.pick([1, 2, 3, 4]), b = r.pick([1, 2, 3, 4, 5]); return { r: a + ' + ' + co(b, 'cos(theta)'), dr: '-' + co(b, 'sin(theta)') }; },
+    function(r){ var a = r.pick([1, 2, 3, 4]), b = r.pick([1, 2, 3, 4, 5]); return { r: a + ' - ' + co(b, 'sin(theta)'), dr: '-' + co(b, 'cos(theta)') }; },
+    function(r){ var a = r.pick([2, 3, 4, 5]), k = r.pick([2, 3, 4]); return { r: a + 'sin(' + k + 'theta)', dr: (a * k) + 'cos(' + k + 'theta)' }; },
+    function(r){ var a = r.pick([2, 3, 4, 5]), k = r.pick([2, 3, 4]); return { r: a + 'cos(' + k + 'theta)', dr: '-' + (a * k) + 'sin(' + k + 'theta)' }; },
+    function(r){ var a = r.pick([1, 2, 3, 4]), b = r.pick([1, 2, 3]); return { r: a + 'cos(theta) + ' + co(b, 'sin(theta)'), dr: '-' + co(a, 'sin(theta)') + ' + ' + co(b, 'cos(theta)') }; }
   ];
   var ANG = [[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [7, 6], [5, 4], [4, 3], [5, 3], [7, 4], [11, 6]];
   var GEN = {};
@@ -164,7 +168,7 @@
         [-Math.cos(T.v) / Math.sin(T.v), 'That treats $r$ as a constant. Use the product rule on $y = r\\sin\\theta$ and $x = r\\cos\\theta$: each derivative has two terms.']
       ], { practice: '1.E' })
     ];
-    var sol = ['$r(' + th + ') = ' + f3(s.r) + '$, so $x = r\\cos\\theta \\approx ' + f3(s.x) + '$ (and $y = r\\sin\\theta \\approx ' + f3(s.y) + '$).', '$' + DR + ' = ' + tx(C.dr) + ' \\approx ' + f3(s.dr) + '$ at $\\theta = ' + th + '$.',
+    var sol = ['$r(' + th + ') ' + eqv(s.r) + '$, so $x = r\\cos\\theta \\approx ' + f3(s.x) + '$ (and $y = r\\sin\\theta \\approx ' + f3(s.y) + '$).', '$' + DR + ' = ' + tx(C.dr) + ' \\approx ' + f3(s.dr) + '$ at $\\theta = ' + th + '$.',
       '$r$ is ' + sgnWord(s.r) + ' and $' + DR + '$ is ' + sgnWord(s.dr) + ': the point moves ' + (away ? 'away from' : 'toward') + ' the origin.',
       '$\\frac{dy}{d\\theta} = ' + DR + '\\sin\\theta + r\\cos\\theta \\approx ' + f3(s.dy) + '$, $\\frac{dx}{d\\theta} = ' + DR + '\\cos\\theta - r\\sin\\theta \\approx ' + f3(s.dx) + '$, so $' + D + ' \\approx ' + f3(s.slope) + '$.'];
     return { text: text, steps: steps, solution: sol, fig: { curves: [{ r: C.r, a: 0, b: 2 * PI, cls: 'in' }], mark: { r: C.r, th: T.v }, label: 'The polar curve with the point at the given angle marked' },
@@ -172,7 +176,7 @@
   };
 
   GEN.area = function(r){
-    var fam = r.pick(['petal', 'petal', 'loop', 'calc']), steps, sol, text, A, given, lo, hi, fig;
+    var fam = r.pick(['petal', 'petal', 'loop', 'calc', 'spiral']), steps, sol, text, A, given, lo, hi, fig;
     var setupOpts = function(a, b, body){ return [
       ['$' + I(a, b, '\\left(' + body + '\\right)^2') + '$', 'Right: each thin slice is a sector of area $\\frac{1}{2}r^2\\,\\Delta\\theta$, and the integral adds them.'],
       ['$' + I(a, b, '\\left(' + body + '\\right)^2', false) + '$', 'The $\\frac{1}{2}$ is missing: a sector of angle $\\Delta\\theta$ has area $\\frac{1}{2}r^2\\,\\Delta\\theta$.'],
@@ -180,7 +184,7 @@
       ['$\\pi' + I(a, b, '\\left(' + body + '\\right)^2', false) + '$', 'That is the disk method for a volume. A polar area is $\\frac{1}{2}\\int r^2\\,d\\theta$.']
     ]; };
     if(fam === 'petal'){
-      var a = r.pick([2, 3, 4]), k = r.pick([2, 3]), sin = r() < 0.5;
+      var a = r.pick([2, 3, 4, 5, 6]), k = r.pick([2, 3, 4, 5]), sin = r() < 0.5;
       given = a + (sin ? 'sin(' : 'cos(') + k + 'theta)';
       var L = sin ? [piT(0, 1), piT(1, k)] : [piT(-1, 2 * k), piT(1, 2 * k)];
       lo = L[0].v; hi = L[1].v; A = PI * a * a / (4 * k);
@@ -213,7 +217,7 @@
       sol = ['$r = 0$ at $\\theta = ' + L[0].tex + '$ and $\\theta = ' + L[1].tex + '$, consecutive zeros: one petal.', 'Area $= ' + I(L[0].tex, L[1].tex, '(' + body + ')^2') + ' = ' + halfA2 + '\\int_{' + L[0].tex + '}^{' + L[1].tex + '} ' + (sin ? '\\sin^2(' : '\\cos^2(') + k + '\\theta)\\,d\\theta$.',
         'With $' + (sin ? '\\sin^2 u = \\frac{1 - \\cos 2u}{2}' : '\\cos^2 u = \\frac{1 + \\cos 2u}{2}') + '$, the area is $' + halfA2 + ' \\cdot \\frac{\\pi}{' + (2 * k) + '} = ' + petalTex + ' \\approx ' + f3(A) + '$.'];
     } else if(fam === 'loop'){
-      var a2 = r.pick([2, 3, 4]), b2 = r.pick([1, 2, 3].filter(function(q){ return q < a2; })), s2 = r() < 0.5;
+      var a2 = r.pick([2, 3, 4, 5, 6]), b2 = r.pick([1, 2, 3, 4, 5].filter(function(q){ return q < a2; })), s2 = r() < 0.5;
       given = a2 + ' + ' + co(b2, s2 ? 'sin(theta)' : 'cos(theta)');
       lo = 0; hi = 2 * PI; A = PI * (a2 * a2 + b2 * b2 / 2);
       var body2 = tx(given);
@@ -235,8 +239,25 @@
       ];
       sol = ['$r = ' + body2 + ' > 0$ for all $\\theta$, so one turn $0 \\le \\theta \\le 2\\pi$ traces the curve once.', 'Area $= ' + I('0', '2\\pi', '(' + body2 + ')^2') + ' = \\frac{1}{2}\\int_0^{2\\pi} \\left(' + (a2 * a2) + ' + ' + (2 * a2 * b2) + (s2 ? '\\sin' : '\\cos') + '\\theta + ' + co(b2 * b2, s2 ? '\\sin^2' : '\\cos^2') + '\\theta\\right)d\\theta$.',
         'The middle term integrates to $0$ over a full turn; $\\int_0^{2\\pi} ' + (s2 ? '\\sin^2' : '\\cos^2') + '\\theta\\,d\\theta = \\pi$. So the area is $\\frac{1}{2}(' + (2 * a2 * a2) + '\\pi + ' + co(b2 * b2, '\\pi') + ') \\approx ' + f3(A) + '$.'];
+    } else if(fam === 'spiral'){
+      // r = kθ from 0 to β: area ½∫ k²θ² dθ = k²β³/6, an exact multiple of π³
+      var kq = r.pick([[1, 2], [1, 1], [2, 1], [3, 1], [1, 3]]), bq = r.pick([[1, 2], [1, 1], [3, 2], [2, 1]]), Bs = piT(bq[0], bq[1]);
+      given = kq[1] === 1 ? co(kq[0], 'theta') : 'theta/' + kq[1];
+      lo = 0; hi = Bs.v; A = Math.pow(kq[0] / kq[1], 2) * Math.pow(hi, 3) / 6;
+      var bodyS = tx(given), num = kq[0] * kq[0] * bq[0] * bq[0] * bq[0], den = kq[1] * kq[1] * bq[1] * bq[1] * bq[1] * 6, gS = gcd(num, den);
+      var exS = (den / gS === 1 ? (num / gS === 1 ? '' : num / gS) + '\\pi^3' : '\\frac{' + (num / gS === 1 ? '' : num / gS) + '\\pi^3}{' + den / gS + '}');
+      text = H('<p>The spiral $r = ' + bodyS + '$ is traced from $\\theta = 0$ to $\\theta = ' + Bs.tex + '$. Find the area of the region swept by the segment from the pole to the curve.</p>');
+      steps = [
+        choice('setup', 'Which integral gives the area of the region?', setupOpts('0', Bs.tex, bodyS), '1.D'),
+        numStep('area', 'Find the area of the region.', A, [
+          [2 * A, 'That leaves out the $\\frac{1}{2}$.'],
+          [(kq[0] / kq[1]) * hi * hi / 4, 'That integrates $\\frac{1}{2}r$, not $\\frac{1}{2}r^2$.'],
+          [PI * 2 * A, 'That multiplies by $\\pi$ as in a volume. A polar area is $\\frac{1}{2}\\int r^2\\,d\\theta$.']
+        ], { hint: 'Exact (like pi^3/6) or to three decimal places.' })
+      ];
+      sol = ['Area $= ' + I('0', Bs.tex, '\\left(' + bodyS + '\\right)^2') + ' = \\frac{' + (kq[0] * kq[0] === 1 ? '' : kq[0] * kq[0]) + '}{' + (2 * kq[1] * kq[1]) + '}\\int_0^{' + Bs.tex + '} \\theta^2\\,d\\theta$.', 'Since $\\int_0^{\\beta} \\theta^2\\,d\\theta = \\frac{\\beta^3}{3}$, the area is $' + exS + ' \\approx ' + f3(A) + '$.'];
     } else {
-      var c3 = r.pick([1, 2]), bb = r.pick([[1, 2], [1, 1], [3, 4]]), Bt = piT(bb[0], bb[1]);
+      var c3 = r.pick([1, 2, 3]), bb = r.pick([[1, 2], [1, 1], [3, 4], [2, 3], [5, 6], [3, 2]]), Bt = piT(bb[0], bb[1]);
       given = 'theta + ' + co(c3, 'cos(theta)');
       lo = 0; hi = Bt.v;
       var fr = fn(given); A = M.integral(function(t){ var q = fr(t); return q * q / 2; }, lo, hi, 1e-12);
@@ -252,16 +273,41 @@
     return { text: text, steps: steps, solution: sol, fig: fig, values: { fam: fam, given: { r: given }, a: lo, b: hi, area: A } };
   };
 
-  /* Pairs that meet at tidy angles: outer R, inner r, the meeting angles. */
+  /* Pairs that meet at tidy angles: outer R, inner r, the limits, the smallest positive meeting angle, and the exact
+     area as rational multiples of 1, π and √3 ([one, pi, root3], each [n, d]). Deepened 2026-12-22: k up to 4, a
+     limaçon against its circle in four orientations (a from 1 to 5, b up to a), and a cardioid against a smaller or a
+     larger circle. */
+  function ex3(one, pi, r3){ return { one: one, pi: pi, r3: r3, v: one[0] / one[1] + pi[0] / pi[1] * PI + r3[0] / r3[1] * Math.sqrt(3) }; }
+  function ex3Tex(E){
+    var out = '';
+    [[E.pi, '\\pi'], [E.r3, '\\sqrt{3}'], [E.one, '']].forEach(function(t){
+      var n = t[0][0], d = t[0][1]; if(!n) return; var g = gcd(n, d); n /= g; d /= g; if(d < 0){ n = -n; d = -d; }
+      var a = Math.abs(n), sym = t[1], body = d === 1 ? (a === 1 && sym ? '' : a) + sym : '\\frac{' + (a === 1 && sym ? '' : a) + sym + '}{' + d + '}';
+      out += (out ? (n < 0 ? ' - ' : ' + ') : (n < 0 ? '-' : '')) + body;
+    });
+    return out || '0';
+  }
   var BFAM = [
-    function(r){ var k = r.pick([1, 2]); return { R: (3 * k) + 'cos(theta)', r: k === 1 ? '1 + cos(theta)' : k + ' + ' + k + 'cos(theta)', a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), exact: PI * k * k, cosv: 0.5 }; },
-    function(r){ var k = r.pick([1, 2]); return { R: (2 * k) + ' + ' + (2 * k) + 'cos(theta)', r: String(2 * k), a: piT(-1, 2), b: piT(1, 2), meet: piT(1, 2), exact: 8 * k * k + PI * k * k, cosv: 0 }; },
-    function(r){ var k = r.pick([1, 2, 3]); return { R: (2 * k) + 'sin(theta)', r: String(k), a: piT(1, 6), b: piT(5, 6), meet: piT(1, 6), exact: k * k * (PI / 3 + Math.sqrt(3) / 2), cosv: null }; },
-    function(r){ var k = r.pick([1, 2, 3]); return { R: (2 * k) + 'cos(theta)', r: String(k), a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), exact: k * k * (PI / 3 + Math.sqrt(3) / 2), cosv: 0.5 }; }
+    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (3 * k) + 'cos(theta)', r: k === 1 ? '1 + cos(theta)' : k + ' + ' + k + 'cos(theta)', a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), E: ex3([0, 1], [k * k, 1], [0, 1]), cosv: 0.5 }; },
+    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + ' + ' + (2 * k) + 'cos(theta)', r: String(2 * k), a: piT(-1, 2), b: piT(1, 2), meet: piT(1, 2), E: ex3([8 * k * k, 1], [k * k, 1], [0, 1]), cosv: 0 }; },
+    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + 'sin(theta)', r: String(k), a: piT(1, 6), b: piT(5, 6), meet: piT(1, 6), E: ex3([0, 1], [k * k, 3], [k * k, 2]), cosv: null }; },
+    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + 'cos(theta)', r: String(k), a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), E: ex3([0, 1], [k * k, 3], [k * k, 2]), cosv: 0.5 }; },
+    function(r){
+      // a limaçon a ± b cos θ or a ± b sin θ (b ≤ a) against the circle r = a: they meet where the trig term is 0
+      var a = r.int(1, 5), b = r.int(1, a), o = r.pick(['+c', '-c', '+s', '-s']), trig = o.charAt(1) === 'c' ? 'cos(theta)' : 'sin(theta)';
+      var L = { '+c': [piT(-1, 2), piT(1, 2), piT(1, 2)], '-c': [piT(1, 2), piT(3, 2), piT(1, 2)], '+s': [piT(0, 1), piT(1, 1), piT(1, 1)], '-s': [piT(1, 1), piT(2, 1), piT(1, 1)] }[o];
+      return { R: a + (o.charAt(0) === '+' ? ' + ' : ' - ') + co(b, trig), r: String(a), a: L[0], b: L[1], meet: L[2], E: ex3([2 * a * b, 1], [b * b, 4], [0, 1]), cosv: null };
+    },
+    function(r){
+      // the cardioid a + a cos θ against the circle r = a/2 (meeting at ±2π/3) or r = 3a/2 (at ±π/3), a even
+      var a = r.pick([2, 4, 6]), small = r() < 0.5, c = small ? a / 2 : 3 * a / 2, al = small ? piT(2, 3) : piT(1, 3);
+      return { R: a + ' + ' + a + 'cos(theta)', r: String(c), a: small ? piT(-2, 3) : piT(-1, 3), b: al, meet: al,
+        E: small ? ex3([0, 1], [5 * a * a, 6], [7 * a * a, 8]) : ex3([0, 1], [-a * a, 4], [9 * a * a, 8]), cosv: small ? -0.5 : 0.5 };
+    }
   ];
   GEN.between = function(r){
     var B = r.pick(BFAM)(r), Rf = fn(B.R), rf = fn(B.r), a = B.a, b = B.b, Rt = tx(B.R), rt = tx(B.r);
-    var A = B.exact, sq = M.integral(function(t){ var d = Rf(t) - rf(t); return d * d / 2; }, a.v, b.v, 1e-12);
+    var A = B.E.v, exT = ex3Tex(B.E), sq = M.integral(function(t){ var d = Rf(t) - rf(t); return d * d / 2; }, a.v, b.v, 1e-12);
     var outerOnly = M.integral(function(t){ var q = Rf(t); return q * q / 2; }, a.v, b.v, 1e-12);
     var text = H('<p>Let $S$ be the region inside the curve $r = ' + Rt + '$ and outside the curve $r = ' + rt + '$.</p>');
     var IS = function(body, half){ return I(a.tex, b.tex, body, half); };
@@ -283,10 +329,10 @@
         [-A, 'Outer minus inner: the area is positive.']
       ], { hint: 'Exact (like pi or 4pi/3 + 2sqrt(3)) or to three decimal places.' })
     ];
-    var sol = ['They meet where $' + Rt + ' = ' + rt + '$: $\\theta = ' + a.tex + '$ and $\\theta = ' + b.tex + '$. Between them $r = ' + Rt + '$ is the outer curve.', 'Area $= ' + IS('\\left[' + sq(Rt) + ' - ' + sq(rt) + '\\right]') + '$.', 'Evaluating (a double-angle identity for the squared trig term): area $\\approx ' + f3(A) + '$.'];
+    var sol = ['They meet where $' + Rt + ' = ' + rt + '$: $\\theta = ' + a.tex + '$ and $\\theta = ' + b.tex + '$. Between them $r = ' + Rt + '$ is the outer curve.', 'Area $= ' + IS('\\left[' + sq(Rt) + ' - ' + sq(rt) + '\\right]') + '$.', 'Evaluating (a double-angle identity for the squared trig term): area $= ' + exT + ' \\approx ' + f3(A) + '$.'];
     return { text: text, steps: steps, solution: sol,
       fig: { curves: [{ r: B.R, a: 0, b: 2 * PI, cls: 'out' }, { r: B.r, a: 0, b: 2 * PI, cls: 'in' }], region: { outer: B.R, inner: B.r, a: a.v, b: b.v }, label: 'Two polar curves with the region between them shaded' },
-      values: { given: { R: B.R, r: B.r }, a: a.v, b: b.v, meet: B.meet.v, area: A } };
+      values: { given: { R: B.R, r: B.r }, a: a.v, b: b.v, meet: B.meet.v, area: A, exact: exT } };
   };
 
   var TITLE = { coords: 'Polar points, rates and slopes', area: 'Area inside a polar curve', between: 'Area between two polar curves' };

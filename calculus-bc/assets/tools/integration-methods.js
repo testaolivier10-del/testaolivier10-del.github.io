@@ -718,8 +718,9 @@
     var g = p.fig, done = {};
     function draw(){
       var I = [g.I[0], g.I[1], g.I[2], done.ti ? g.I[3] : '?'];
-      el.innerHTML = '<figure class="cd-fig im-qtab">' + tabSvg(g.D, I, done.ts ? ['+', '−', '+'] : ['?', '?', '?'], 3, { label: 'Tabular table: D column x squared, 2x, 2, 0; I column ' + (done.ti ? 'complete' : 'with its last entry to find') }) +
-        (done.tr ? '<p class="im-eq">' + tex('\\int x^2' + g.I[0] + '\\,dx = x^2\\left(' + g.I[1] + '\\right) - 2x\\left(' + g.I[2] + '\\right) + 2\\left(' + g.I[3] + '\\right) + C') + '</p>' : '') + '</figure>';
+      var D0 = g.D[0] === 'x^2' ? 'x^2' : '\\left(' + g.D[0] + '\\right)', D1 = g.D[1] === '2x' ? '2x' : '\\left(' + g.D[1] + '\\right)';
+      el.innerHTML = '<figure class="cd-fig im-qtab">' + tabSvg(g.D, I, done.ts ? ['+', '−', '+'] : ['?', '?', '?'], 3, { label: 'Tabular table: D column ' + g.D.join(', ') + '; I column ' + (done.ti ? 'complete' : 'with its last entry to find') }) +
+        (done.tr ? '<p class="im-eq">' + tex('\\int ' + D0 + g.I[0] + '\\,dx = ' + D0 + '\\left(' + g.I[1] + '\\right) - ' + D1 + '\\left(' + g.I[2] + '\\right) + 2\\left(' + g.I[3] + '\\right) + C') + '</p>' : '') + '</figure>';
     }
     draw();
     return { after: function(s){ done[s.key] = true; draw(); } };

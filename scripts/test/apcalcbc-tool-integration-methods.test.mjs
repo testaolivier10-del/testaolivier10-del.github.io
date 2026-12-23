@@ -88,3 +88,35 @@ test('integration-methods: planted slips are caught', () => {
 test('integration-methods: the shipped data passes the validator (300 problems per kind)', () => {
   assert.deepEqual(check(data, map), []);
 });
+
+/* Depth (owner 2026-12-16 and the tools v2 build 2026-12-22): every kind of practice problem draws from a generated
+   pool, with a floor on distinct problems (the text and every step's question) and on distinct final answers (the
+   last typed answer) over 2,000 seeds. */
+test('integration-methods: every kind has depth in problems and in final answers', () => {
+  const D = runtime('integration-methods'), floors = { parts: [160, 150],tabular: [330, 330],partial: [680, 390],improper: [260, 150],choose: [155, 155] };
+  const dat = JSON.parse(readFileSync(join(ROOT, 'calculus-bc', 'data', 'tools', 'integration-methods.json'), 'utf8'));
+  for (const kind of D.model.KINDS) {
+    const ctx = dat.contexts.find(c => c.kind === kind), probs = new Set(), finals = new Set();
+    for (let s = 1; s <= 2000; s++) {
+      const p = D.model.generate(D.M.rng(s), ctx, kind);
+      probs.add(p.text + '|' + p.steps.map(x => x.label).join('|'));
+      const typed = p.steps.filter(x => x.kind !== 'choice'), last = typed[typed.length - 1];
+      finals.add(last.kind === 'expr' ? last.cell.expr.answer : String(Math.round(last.cell.answer * 1e6) / 1e6));
+    }
+    assert.ok(floors[kind], kind + ' has a floor');
+    assert.ok(probs.size >= floors[kind][0], kind + ': ' + probs.size + ' distinct problems, floor ' + floors[kind][0]);
+    assert.ok(finals.size >= floors[kind][1], kind + ': ' + finals.size + ' distinct final answers, floor ' + floors[kind][1]);
+  }
+});
+
+test('integration-methods: a definite parts value is printed exactly and equals the integral', () => {
+  let n = 0;
+  for (let s = 1; s <= 1500; s++) {
+    const p = I.generate(M.rng(s), data.contexts.find(c => c.kind === 'parts'), 'parts');
+    if (p.fig.A == null) continue;
+    n++;
+    assert.ok(Math.abs(p.fig.exactV - M.integral(M.fn(p.fig.integrand, ['x']), p.fig.A, p.fig.B, 1e-11)) < 1e-7, 'seed ' + s + ': ' + p.fig.exact);
+    assert.ok(!/=\s*\\approx|= ≈/.test(p.solution.join(' ')), 'seed ' + s + ': "= ≈" in the solution');
+  }
+  assert.ok(n > 300);
+});

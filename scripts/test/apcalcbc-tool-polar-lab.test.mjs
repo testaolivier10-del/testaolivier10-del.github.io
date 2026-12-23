@@ -80,3 +80,36 @@ test('polar-lab: a planted wrong key is caught', () => {
   try { const d = data(); assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'area') }, loadMap()).some(e => /area key/.test(e))); }
   finally { model.generate = real; }
 });
+
+/* Depth (owner 2026-12-16 and the tools v2 build 2026-12-22): every kind of practice problem draws from a generated
+   pool, with a floor on distinct problems (the text and every step's question) and on distinct final answers (the
+   last typed answer) over 2,000 seeds. */
+test('polar-lab: every kind has depth in problems and in final answers', () => {
+  const D = runtime('polar-lab'), floors = { coords: [500, 180],area: [95, 62],between: [70, 27] };
+  const dat = JSON.parse(readFileSync(join(ROOT, 'calculus-bc', 'data', 'tools', 'polar-lab.json'), 'utf8'));
+  for (const kind of D.model.KINDS) {
+    const ctx = dat.contexts.find(c => c.kind === kind), probs = new Set(), finals = new Set();
+    for (let s = 1; s <= 2000; s++) {
+      const p = D.model.generate(D.M.rng(s), ctx, kind);
+      probs.add(p.text + '|' + p.steps.map(x => x.label).join('|'));
+      const typed = p.steps.filter(x => x.kind !== 'choice'), last = typed[typed.length - 1];
+      finals.add(last.kind === 'expr' ? last.cell.expr.answer : String(Math.round(last.cell.answer * 1e6) / 1e6));
+    }
+    assert.ok(floors[kind], kind + ' has a floor');
+    assert.ok(probs.size >= floors[kind][0], kind + ': ' + probs.size + ' distinct problems, floor ' + floors[kind][0]);
+    assert.ok(finals.size >= floors[kind][1], kind + ': ' + finals.size + ' distinct final answers, floor ' + floors[kind][1]);
+  }
+});
+
+test('polar-lab: every area between two curves equals its exact value, and the region is the right one', () => {
+  const ctx = data().contexts.find(c => c.kind === 'between');
+  for (let s = 1; s <= 1500; s++) {
+    const p = model.generate(M.rng(s), ctx, 'between'), v = p.values, R = model.fn(v.given.R), r = model.fn(v.given.r);
+    assert.ok(Math.abs(M.integral(t => (R(t) ** 2 - r(t) ** 2) / 2, v.a, v.b, 1e-12) - v.area) < 1e-7, 'seed ' + s);
+    assert.ok(Math.abs(R(v.a) - r(v.a)) < 1e-9 && Math.abs(R(v.b) - r(v.b)) < 1e-9, 'seed ' + s + ': the limits are where they meet');
+    for (let i = 1; i < 40; i++) { const t = v.a + (v.b - v.a) * i / 40; assert.ok(R(t) >= r(t) - 1e-9 && r(t) >= 0, 'seed ' + s + ': R is outside r'); }
+    assert.ok(v.exact && v.exact !== '0', 'seed ' + s + ': exact value');
+  }
+  // the Explore regions' exact areas
+  for (const id of model.ORDER) for (const g of model.CURVES[id].regions) { const L = model.limits(g); assert.ok(Math.abs(model.area(model.CURVES[id], L[0].v, L[1].v) - g.exact) < 1e-8, id + ' ' + g.id); }
+});

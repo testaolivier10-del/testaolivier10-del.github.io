@@ -42,10 +42,11 @@ export function check(data, map) {
     if (p.type === 'parts') {
       const f = fx(F.integrand), dom = step('pr').cell.expr.domain;
       const e = antiOk(fx(step('pr').cell.expr.answer), f, dom[0], dom[1]); if (e) bad(`the antiderivative is wrong ${e}`);
-      // u is x or ln x (never the exponential or trig factor); v' = f / u
-      const lnU = /ln/.test(F.integrand), u = lnU ? Math.log : (x => x);
-      const opt = strip(step('pu').options[step('pu').correct]).replace(/\s/g, '');
-      if (!(lnU ? /^u=lnx,/ : /^u=x,/).test(opt)) bad(`u keyed "${opt}"`);
+      // u is x + m or ln(kx) (never the exponential or trig factor); v' = f / u
+      const lnU = /ln/.test(F.integrand), m = F.m || 0, k = F.k || 1, u = lnU ? (x => Math.log(k * x)) : (x => x + m);
+      const opt = strip(step('pu').options[step('pu').correct]).replace(/\s/g, '').replace(/−/g, '-');
+      const want = lnU ? (k === 1 ? 'u=lnx,' : 'u=ln(' + k + 'x),') : 'u=x' + (m ? (m > 0 ? '+' : '-') + Math.abs(m) : '') + ',';
+      if (!opt.startsWith(want)) bad(`u keyed "${opt}"`);
       const v = fx(step('pv').cell.expr.answer);
       for (const x of [dom[0] + 0.31, (dom[0] + dom[1]) / 2 + 0.17, dom[1] - 0.23]) if (!close(d1(v, x), f(x) / u(x), 1e-5, 1e-5)) bad(`v' is not dv at x = ${x}`);
       if (F.A != null) { const want = M.integral(f, F.A, F.B, 1e-10); if (!close(step('pd').cell.answer, want, 1e-6, 1e-6)) bad(`definite value keyed ${step('pd').cell.answer}, Simpson gives ${want}`); }
@@ -53,9 +54,9 @@ export function check(data, map) {
     }
     if (p.type === 'tabular') {
       const f = fx(F.integrand), e = antiOk(fx(step('tr').cell.expr.answer), f, -2, 2); if (e) bad(`the antiderivative is wrong ${e}`);
-      const I = F.Is.map(fx), g = x => f(x) / (x * x);
+      const I = F.Is.map(fx), pb = F.pb || 0, pc = F.pc || 0, g = x => f(x) / (x * x + pb * x + pc);
       for (const x of [-1.3, 0.4, 1.7]) {
-        if (!close(I[0](x), g(x), 1e-9, 1e-9)) bad('the I column does not start with the factor of x^2');
+        if (Math.abs(x * x + pb * x + pc) > 0.05 && !close(I[0](x), g(x), 1e-9, 1e-9)) bad('the I column does not start with the factor of p(x)');
         for (let k = 1; k <= 3; k++) if (!close(d1(I[k], x), I[k - 1](x), 1e-5, 1e-5)) bad(`I${k}' is not I${k - 1} at x = ${x}`);
       }
       const ti = fx(step('ti').cell.expr.answer);
@@ -81,7 +82,7 @@ export function check(data, map) {
         const sim = F.inf ? M.integral(f, F.a, b, 1e-10) : M.integral(f, b, F.a, 1e-10);
         if (!close(Fb(b), sim, 1e-5, 1e-6)) bad(`partial integral at b = ${b}: keyed ${Fb(b)}, Simpson ${sim}`);
       }
-      const far = F.inf ? [1e8, 1e10] : [1e-8, 1e-10], v1 = Fb(far[0]), v2 = Fb(far[1]);
+      const far = F.inf ? [1e14, 1e18] : [1e-14, 1e-18], v1 = Fb(far[0]), v2 = Fb(far[1]);
       const conv = Number.isFinite(v2) && Math.abs(v2 - v1) < 1e-2 && Math.abs(v2) < 1e6;
       if (conv !== F.conv) bad(`convergence keyed ${F.conv}, the limit gives ${conv} (${v1}, ${v2})`);
       const ic = strip(step('ic').options[step('ic').correct]);
