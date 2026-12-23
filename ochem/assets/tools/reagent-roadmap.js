@@ -441,7 +441,9 @@
   // The reagents of a step, short enough to ride an arrow ("PCC", "BH₃, H₂O₂").
   function edgeTag(e){
     var names = (e.keys || []).map(function(k){ var r = D.reagent(k); return r ? r.name : ''; }).filter(Boolean);
-    var t = names.length ? names.join(', ') : (e.rx[0] || '');
+    // split and de-duplicate parts, so keys I₂, NaOH + NaOH read "I₂, NaOH" (final check 2026-12-23)
+    var parts = []; names.join(', ').split(', ').forEach(function(p){ if(p && parts.indexOf(p) < 0) parts.push(p); });
+    var t = parts.length ? parts.join(', ') : (e.rx[0] || '');
     return t.length > 16 ? t.slice(0, 15) + '…' : t;
   }
 
