@@ -551,7 +551,7 @@
     }).map(function(d){
       var ns = through(d, set);
       return { e: d, prod: inFam(fam, d.to, ns, d, set) };
-    }).filter(function(x){ return !x.prod.generic; });
+    }).filter(function(x){ return !x.prod.generic && !/^an? /.test(x.prod.name); });
     var ns = through(e, set);
     return { fam: fam, mol: m, e: e, set: set, prod: inFam(fam, e.to, ns, e, set), others: others,
       id: spec.fam + ':' + spec.mi + ':' + spec.ei };
@@ -678,6 +678,9 @@
              (r === mn && lens.filter(function(l){ return l === mn; }).length === 1);
     }
     if(onlyExtreme(pick)){
+      /* The regio or stereo partner is always on the card. Where the two names leave the key the only longest
+         or only shortest option, one more product of the same molecule joins them so the shape of the word gives
+         nothing away; the rule still decides between the two that sit at the same level. */
       var extra = null;
       S0.others.forEach(function(x){
         if(extra || seen[x.prod.name] || sameRx(x.e, S0.e)) return;
