@@ -5,8 +5,8 @@
    A drawing board with a polar grid and an arm on a brass pivot beside graph paper with r against θ. Two tabs:
      1. Pen sweep: drag the angle knob round the board (or scrub along the graph): the arm turns to θ and the pen
         slides to r = f(θ) along it, to the far side of the pole when r < 0, inking the curve. Ink and graph share
-        colours: blue where r is increasing, orange where it is decreasing, lighter where r < 0; rings on the θ axis
-        where r = 0. The r segment stands in the same colour in both views. "Sweep" plays 0 to 2π, holding where r
+        colors: blue where r is increasing, orange where it is decreasing, lighter where r < 0; rings on the θ axis
+        where r = 0. The r segment stands in the same color in both views. "Sweep" plays 0 to 2π, holding where r
         turns or is 0, and ends on the takeaway.
      2. Average rate of r: θ₁ and θ₂ on the θ axis; the secant line on the graph with its slope, the part of the curve
         for [θ₁, θ₂] inked on the board.
@@ -343,7 +343,7 @@
       // board: the faint whole curve (where the pen will go), the inked trail so far
       o.push('<path class="pg2-faint" d="' + pathOf(polarMap, 0, TAU) + '"/>');
       piecesPath(o, polarMap, th);
-      // the arm: a ruler through the pivot along θ (both ways, since r can be negative), the r segment in its colour
+      // the arm: a ruler through the pivot along θ (both ways, since r can be negative), the r segment in its color
       var far = g.px(g.R + 0.15, th), back = g.px(-(g.R + 0.15), th);
       o.push('<line class="pg2-arm" x1="' + r1(back[0]) + '" y1="' + r1(back[1]) + '" x2="' + r1(far[0]) + '" y2="' + r1(far[1]) + '"/>');
       o.push('<line class="pg2-armdir" x1="' + r1(g.cx) + '" y1="' + r1(g.cy) + '" x2="' + r1(far[0]) + '" y2="' + r1(far[1]) + '"/>');
@@ -352,7 +352,7 @@
       // the pen: a nib at the point
       o.push('<g class="pg2-pen" transform="translate(' + r1(pen[0]) + ' ' + r1(pen[1]) + ')"><path class="pg2-nib" d="M0 0 L7 -16 L13 -13 Z"/><circle class="pg2-tip" r="4"/></g>');
       BOX.push([pen[0] - 9, pen[1] - 20, pen[0] + 16, pen[1] + 8], [g.cx - 9, g.cy - 9, g.cx + 9, g.cy + 9]);
-      // graph paper: the whole curve in its pieces' colours, the r segment at θ, zeros as rings on the axis
+      // graph paper: the whole curve in its pieces' colors, the r segment at θ, zeros as rings on the axis
       piecesPath(o, graphMap, TAU, ' clip-path="url(#' + id + '-gclip)"', 'pg2-gcurve');
       var X = g.tx(th), Y = g.ry(r), Y0 = g.ry(0);
       o.push('<line class="pg2-cur" x1="' + r1(X) + '" y1="' + r1(g.T) + '" x2="' + r1(X) + '" y2="' + r1(g.B) + '"/>');
@@ -360,7 +360,7 @@
       o.push('<circle class="pg2-gpt" cx="' + r1(X) + '" cy="' + r1(Y) + '" r="6"/>');
       BOX.push([X - 8, Y - 8, X + 8, Y + 8]);
       zeros().forEach(function(t){ var zx = g.tx(t); o.push('<circle class="pg2-zero" cx="' + r1(zx) + '" cy="' + r1(Y0) + '" r="5"/>'); BOX.push([zx - 6, Y0 - 6, zx + 6, Y0 + 6]); });
-      // labels: r at the pen and on the graph (most important), then the names of the colours where there is room
+      // labels: r at the pen and on the graph (most important), then the names of the colors where there is room
       var rl = 'r ' + eq3(r);
       var dirx = Math.cos(th) * (r < 0 ? -1 : 1), diry = -Math.sin(th) * (r < 0 ? -1 : 1);
       L.push([rl, 'is-r ' + cls(r < 0 ? -1 : 1, st.up ? 1 : st.down ? -1 : 0), [[pen[0] + dirx * 34, pen[1] + diry * 34, 'middle'], [pen[0] + 30, pen[1] - 22, 'start'], [pen[0] - 30, pen[1] - 22, 'end'], [pen[0] + 30, pen[1] + 22, 'start'], [pen[0] - 30, pen[1] + 22, 'end']], true, 5]);
@@ -370,9 +370,9 @@
       legend(o, L);
     }
     function legend(o, L){
-      // where the trail and the graph change colour: a key of 1 to 3 words on the paper's top edge
+      // where the trail and the graph change color: a key of 1 to 3 words on the paper's top edge
       var g = G, y = g.paper[1] + 16, items = [['r increasing', 'is-up'], ['r decreasing', 'is-down']], x = g.L + 26;
-      if(g.phone) return;     // on a phone the cause line names the colour of the current part
+      if(g.phone) return;     // on a phone the cause line names the color of the current part
       items.forEach(function(it){ var w = textW(it[0], 12) + 26; if(x + w > g.Rr - 30) return; o.push('<line class="pg2-key ' + it[1] + '" x1="' + r1(x) + '" y1="' + r1(y) + '" x2="' + r1(x + 16) + '" y2="' + r1(y) + '"/>'); L.push([it[0], 'is-keyt ' + it[1], [[x + 20, y, 'start']], false, 4, 12]); x += w + 12; });
     }
     function pathOf(map, a, b){ var pts = [], n = 360; for(var i = 0; i <= n; i++){ var t = a + (b - a) * i / n, p = map(t); pts.push(r1(p[0]) + ' ' + r1(p[1])); } return 'M' + pts.join('L'); }
@@ -477,7 +477,7 @@
       var sp = S.spec;
       ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
         '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? html(data.howItWorks) : '') +
-        '<h3>What you see</h3><ul><li><b>Pen sweep.</b> The arm turns to the angle θ; the pen slides along it to r = f(θ). When r &lt; 0 the pen is on the other side of the pole, along the opposite ray. The ink is blue where r is increasing and orange where r is decreasing, lighter where r &lt; 0, the same colours on the graph of r against θ. A ring on the θ axis marks r = 0: there the pen passes through the pole.</li>' +
+        '<h3>What you see</h3><ul><li><b>Pen sweep.</b> The arm turns to the angle θ; the pen slides along it to r = f(θ). When r &lt; 0 the pen is on the other side of the pole, along the opposite ray. The ink is blue where r is increasing and orange where r is decreasing, lighter where r &lt; 0, the same colors on the graph of r against θ. A ring on the θ axis marks r = 0: there the pen passes through the pole.</li>' +
         '<li><b>Moving away or toward.</b> The distance from the pole is |r|. It grows where r &gt; 0 and r is increasing, or r &lt; 0 and r is decreasing; it shrinks in the other two cases.</li>' +
         '<li><b>Average rate of r.</b> On [θ₁, θ₂], (r(θ₂) − r(θ₁)) / (θ₂ − θ₁), the slope of the secant line on the graph of r against θ; on the board, the part of the curve drawn as θ runs over the interval.</li></ul>' +
         '<h3>Your own curve</h3><form class="pg2-own"><label>Family <select name="fam"><option value="rose">rose: r = a·cos(nθ)</option><option value="limacon">limaçon: r = a + b·cos θ</option><option value="circle">circle: r = a·cos θ</option></select></label>' +

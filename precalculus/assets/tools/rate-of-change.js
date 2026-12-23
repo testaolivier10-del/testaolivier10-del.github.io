@@ -4,8 +4,8 @@
    EXPLORE (tools v2, docs/tools-v2-pcalc-rate-of-change-brief.md), on the shared kit through ApPrecalcTools.studioKit2.
    A situation (taxi, ball, water level, tea, bacteria, typing speed) is drawn on a card beside its graph, showing the
    value at the knob's input. Two tabs, one idea each:
-     1. Equal intervals: drag the start along the curve; 2 to 4 equal intervals follow, each a coloured secant ramp.
-        The slopes stand as bars of the same colours on their own card, with arrows for how each slope changes from
+     1. Equal intervals: drag the start along the curve; 2 to 4 equal intervals follow, each a colored secant ramp.
+        The slopes stand as bars of the same colors on their own card, with arrows for how each slope changes from
         the one before: rising slopes, the rate of change is increasing, concave up; falling, concave down. The cause
         line keeps "f is increasing" and "its rate of change is increasing" apart (precalculus wording).
      2. Estimate on a secant: drag the input between the two ends of a secant line (small knobs on the curve). The
@@ -49,7 +49,7 @@
     var STEP = { taxi: 0.25, ball: 0.1, cubic: 0.1, cooling: 0.25, growth: 0.25, learning: 0.25 };
     function st(){ return STEP[S.ctx] || 0.25; }
     function snap(v){ var s = st(); return Math.round(v / s) * s; }
-    function fitCtx(){ var f = F(); S.a = f.start; S.d = f.d; S.n = Math.min(f.nn, 4); var w = f.dom[1] - f.dom[0]; S.p = snap(f.dom[0] + w * 0.15); S.q = snap(f.dom[0] + w * 0.6); S.x0 = snap((S.p + S.q) / 2); clampAll(); }
+    function fitCtx(){ var f = F(); S.a = f.start; S.n = 3; S.d = Math.max(st(), snap((f.dom[1] - f.dom[0]) / 6)); /* room to drag the start */ var w = f.dom[1] - f.dom[0]; S.p = snap(f.dom[0] + w * 0.15); S.q = snap(f.dom[0] + w * 0.6); S.x0 = snap((S.p + S.q) / 2); clampAll(); }
     function clampAll(){ var f = F(); S.d = Math.max(st(), Math.min(S.d, (f.dom[1] - f.dom[0]) / S.n)); S.a = Math.max(f.dom[0], Math.min(S.a, f.dom[1] - S.n * S.d)); S.a = +snap(S.a).toFixed(4); S.d = +snap(S.d).toFixed(4); if(S.a + S.n * S.d > f.dom[1] + 1e-9) S.a = +(f.dom[1] - S.n * S.d).toFixed(4); S.p = Math.max(f.dom[0], Math.min(S.p, f.dom[1] - st())); S.q = Math.max(S.p + st(), Math.min(S.q, f.dom[1])); S.x0 = Math.max(S.p, Math.min(S.x0, S.q)); }
 
     /* ---------------------------------------------------- the stage */
@@ -246,7 +246,7 @@
     function trendOf(ms){ return RC.trend(ms, 1e-6); }
     function drawEqual(o, L){
       var g = G, f = F(), sc = secs(), ms = sc.map(function(s){ return s.m; }), shown = BARS || ms, tr = trendOf(ms);
-      // equal steps: stopwatch ticks on the axis, the secant ramps in their colours
+      // equal steps: stopwatch ticks on the axis, the secant ramps in their colors
       sc.forEach(function(s, i){
         var x0 = g.sx(s.a), x1 = g.sx(s.b), y0 = g.sy(s.fa), y1 = g.sy(s.fb);
         o.push('<rect class="rc2-band ' + COLS2[i] + '" x="' + r1(x0) + '" y="' + r1(g.T) + '" width="' + r1(x1 - x0) + '" height="' + r1(g.B - g.T) + '"/>');
@@ -384,7 +384,7 @@
       ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
         '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? html(data.howItWorks) : '') +
         '<h3>The intervals now</h3><table class="rc2-tbl"><thead><tr><th scope="col">Interval</th><th scope="col">Average rate of change</th></tr></thead><tbody>' + sc.map(function(s){ return '<tr><td>[' + xs(s.a) + ', ' + xs(s.b) + ']</td><td>' + n3(s.m) + ' ' + esc(f.rate) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<h3>What you see</h3><ul><li><b>Equal intervals.</b> Each coloured ramp is the secant line over one interval; its slope is the average rate of change there, drawn again as a bar in the same colour. The arrows between the bars show how the slope changes from one interval to the next: rising slopes mean the rate of change is increasing and the graph is concave up; falling slopes, concave down.</li>' +
+        '<h3>What you see</h3><ul><li><b>Equal intervals.</b> Each colored ramp is the secant line over one interval; its slope is the average rate of change there, drawn again as a bar in the same color. The arrows between the bars show how the slope changes from one interval to the next: rising slopes mean the rate of change is increasing and the graph is concave up; falling slopes, concave down.</li>' +
         '<li><b>Two separate questions.</b> Whether ' + esc(f.fn) + ' is increasing or decreasing is about the sign of the slopes. Whether its rate of change is increasing or decreasing is about how the slopes change. Any pair can happen: increasing with its rate of change decreasing (a ball rising and slowing), decreasing with its rate of change increasing (tea cooling more and more slowly).</li>' +
         '<li><b>Estimate on a secant.</b> The estimate is the point on the secant line at the input; the true value is on the curve. Concave up on the interval: the graph lies below the secant line, so the estimate is an overestimate. Concave down: an underestimate.</li></ul>' +
         '<h3>Keys</h3><ul><li>Every knob: arrow keys (Shift: bigger steps), Home and End.</li></ul>';

@@ -251,6 +251,23 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     (topic `logarithmic-expressions`) and `equations` (topic `exp-log-equations`); inverse and rules pools widened.
     Premium as before.
 
+24. (2026-12-22, tools v2 lean batch 2) **Symbolic steps rebuilt on the kit** (`docs/tools-v2-pcalc-symbolic-steps-brief.md`):
+    Same or not? (two ropes that braid where a rewrite equals the expression, a strip for equal / not equal / one
+    defined, a glass that reads both values) and Solve step by step (a notebook of moves, each naming its rule, whose
+    two sides are drawn so extraneous and lost solutions show). Test yourself gained `trig-factor` (topic
+    `trig-identities`); `log-eq`, `quad-ex`, `trig-eq` and `trig-id` are generated instead of picked from short lists.
+    Premium as before; every old record id kept.
+
+25. (2026-12-22, tools v2 lean batch 2) **Rate of change rebuilt on the kit** (`docs/tools-v2-pcalc-rate-of-change-brief.md`):
+    a drawn situation beside its graph; Equal intervals (secant ramps and slope bars with arrows for how each slope
+    changes) and Estimate on a secant. The concavity drill gained the step `both` (f increasing or decreasing, kept
+    apart from its rate of change increasing or decreasing). Free as before.
+
+26. (2026-12-22, tools v2 lean batch 2) **Polar graphs rebuilt on the kit** (`docs/tools-v2-pcalc-polar-graphs-brief.md`):
+    a pen on an arm over a drawing board, linked to the graph of r against θ (blue r increasing, orange decreasing,
+    lighter where r < 0, rings at r = 0); Average rate of r. The drill's r < 0 parts are a lighter solid tone, not
+    dashed; the rates pool is wider (68 curves). Eight Explore curves and your own in "?". Premium as before.
+
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
 
 ## 9. Open items for the owner

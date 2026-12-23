@@ -6,7 +6,7 @@
    Two tabs, one idea each:
      1. Same or not?: an expression (picker) and a rewrite (one of three, or typed). Two ropes on graph paper, green
         the expression, orange the rewrite; where they are equal they braid into one, where one is undefined its rope
-        ends in a knot. A strip under the axis is green (equal), red (not equal) or grey (only one defined), stretch by
+        ends in a knot. A strip under the axis is green (equal), red (not equal) or gray (only one defined), stretch by
         stretch, from the model's compareForms. The glass (the knob on the strip) reads both values at its x; once it
         has visited every stretch the cause line becomes the takeaway.
      2. Solve step by step: an equation (picker) in a notebook; each line's two sides are drawn as the two ropes, so
@@ -231,7 +231,7 @@
       o.push('<g class="ss2-grid">' + xt.map(function(v){ return '<line x1="' + r1(g.sx(v)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.sx(v)) + '" y2="' + r1(g.B) + '"/>'; }).join('') + yt.map(function(v){ return '<line x1="' + r1(g.L) + '" y1="' + r1(g.sy(v)) + '" x2="' + r1(g.R) + '" y2="' + r1(g.sy(v)) + '"/>'; }).join('') + '</g>');
       var ax = g.y[0] <= 0 && g.y[1] >= 0 ? g.sy(0) : g.B, ay = g.x[0] <= 0 && g.x[1] >= 0 ? g.sx(0) : g.L;
       g.ax = ax;
-      // the original's domain (tab 2): where either side is undefined, a grey band
+      // the original's domain (tab 2): where either side is undefined, a gray band
       if(S.tab === 'solve'){
         var E = eq(), fl = XP.fn(E.L), frs = E.R.map(function(e){ return XP.fn(e); }), run = null, bands = [];
         for(var i = 0; i <= 240; i++){ var x = g.x[0] + (g.x[1] - g.x[0]) * i / 240, ok = defd(fl(x)) && frs.every(function(f){ return defd(f(x)); }); if(!ok){ if(!run) run = [x, x]; else run[1] = x; } else if(run){ bands.push(run); run = null; } }
@@ -537,7 +537,7 @@
     function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
     var tour = K.tour({ key: 'apprecalc-symbolic-steps', label: 'Show me how', steps: [
       { id: 'tabs', text: 'Two ideas: whether a rewrite is really the same, and solving an equation one move at a time.', target: function(){ return tabs.el; } },
-      { id: 'glass', text: 'Same or not: drag the glass along the axis. The strip turns green where the two are equal, red where they differ, grey where only one is defined.', target: function(){ return S.tab === 'same' ? glass.el.querySelector('.tk2-dot') : book; } },
+      { id: 'glass', text: 'Same or not: drag the glass along the axis. The strip turns green where the two are equal, red where they differ, gray where only one is defined.', target: function(){ return S.tab === 'same' ? glass.el.querySelector('.tk2-dot') : book; } },
       { id: 'move', text: 'Solve: pick a move. A move that loses or adds a crossing changes the answer; Undo takes it back.', target: function(){ return S.tab === 'solve' ? (book.querySelector('.ss2-mvs') || book) : tabs.el; } }],
       onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
     function tourDid(x){ if(tour.active()) tour.did(x === 'opt' ? (S.tab === 'same' ? 'glass' : 'move') : x); }
@@ -548,7 +548,7 @@
     function refHtml(){
       ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
         '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? tx(data.howItWorks) : '') +
-        '<h3>What you see</h3><ul><li><b>Same or not?</b> Two ropes: green is the expression, orange the rewrite. Where they are equal they braid into one. The strip under the axis says, stretch by stretch: green equal, red not equal, grey only one defined. The glass reads both values at its x.</li>' +
+        '<h3>What you see</h3><ul><li><b>Same or not?</b> Two ropes: green is the expression, orange the rewrite. Where they are equal they braid into one. The strip under the axis says, stretch by stretch: green equal, red not equal, gray only one defined. The glass reads both values at its x.</li>' +
         '<li><b>Solve step by step.</b> Each line of your work is an equation; its left side is the green rope and its right side the orange one, so the crossings are its solutions. A move that keeps them is safe. A crossing that appears is a candidate that does not solve the original (extraneous); one that disappears is a lost solution. The last move checks every candidate in the original.</li></ul>' +
         '<h3>Rules used</h3><ul><li>Product rule: log a + log b = log(ab), for a, b &gt; 0. Power rule: c·log a = log(a<sup>c</sup>), for a &gt; 0.</li><li>log<sub>b</sub> M = c means M = b<sup>c</sup>. Equal powers of one base have equal exponents.</li><li>e<sup>x</sup> &gt; 0 for every x, so e<sup>x</sup> = −2 has no solution.</li><li>cos(2x) = 2cos²x − 1; sin(2x) = 2 sin x cos x; sin²x + cos²x = 1.</li><li>Dividing both sides by an expression that can be 0 (like sin x) loses the solutions where it is 0: move everything to one side and factor.</li></ul>' +
         '<h3>Typing a rewrite</h3><p>Type it as you would write it: 2ln(x), ln|x|, log_2(x), e^(x+2), sqrt(x^2), sin(x)^2, arcsin(x). Press Enter.</p>' +
