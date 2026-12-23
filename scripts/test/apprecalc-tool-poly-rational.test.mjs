@@ -196,3 +196,29 @@ test('poly-rational review fixes: rzeros names each interval once; the "at" key 
     assert.ok(!M.diagnoseExpr(s.cell, 'y = ' + ans + ' + 1').ok, `slant ${i}: a wrong line after y = is accepted`);
   }
 });
+
+/* Recheck (2026-12-23): an exact value is printed with "=", never "≈". For every "<expression> ≈ <number>" in the TeX of
+   the text, solutions, labels, options and whys of 3000 seeds per kind, the expression is evaluated (roots, fractions,
+   π, cos and sin) and must not be within 1e-9 of three places; every printed approximation shows three decimals. */
+test('recheck: no exact value printed with ≈ (3000 seeds per kind)', () => {
+  const { Expr: EX } = runtime('poly-rational');
+  const texToExpr = t => { let s = t, o; do { o = s; s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)'); } while (s !== o);
+    return s.replace(/\\cdot/g, '*').replace(/\\pi/g, 'pi').replace(/\\(cos|sin)\s*/g, '$1 ').replace(/\\left|\\right/g, '').replace(/[{}]/g, ''); };
+  const bad = []; let judged = 0;
+  for (const kind of model.KINDS) for (let i = 1; i <= 3000; i++) {
+    const p = g2(kind, i);
+    for (const t of allText(p)) {
+      const tex = [...String(t).matchAll(/<annotation[^>]*>([\s\S]*?)<\/annotation>/g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+      for (const x of tex) for (const m of x.matchAll(/([^=$]*?)\\approx\s*(-?\d+(?:\.\d+)?)/g)) {
+        const d = m[2].split('.')[1] || '';
+        if (d.length !== 3) bad.push(`${kind} ${i}: ≈ ${m[2]} (not three places)`);
+        const lhs = m[1].trim().replace(/^.*\\approx\s*/, '');
+        let v = NaN; try { const f = EX.fn(texToExpr(lhs), ['x']); v = f(0); } catch (e) {}
+        if (Number.isFinite(v)) { judged++; if (Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9) bad.push(`${kind} ${i}: ${lhs} ≈ ${m[2]} is exact`); }
+      }
+    }
+    if (bad.length > 8) break;
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(judged === 0 || judged > 200, 'expressions judged: ' + judged); // the poly drill prints no ≈ at all
+});

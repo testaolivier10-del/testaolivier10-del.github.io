@@ -64,6 +64,15 @@ function check(T) {
     if ((S.tid === 'plans') !== (phones > 0)) out.push('phone plans must be drawn as phones and bikes as bikes');
     if (!labs.some(t => t === 'one drawn ' + (S.tid === 'plans' ? 'phone' : 'bike') + ' = ' + per + ' ' + (S.tid === 'plans' ? 'customers' : 'bikes'))) out.push('the icon scale is not printed');
     if (/T = \[/.test(all)) out.push('T printed in a line');
+    // recheck: both steady-state lines named; phones countable (rows apart by more than an icon's height); the day
+    // knob's screen reader text names this situation's counts for this day
+    if (!labs.some(t => /^A settles at /.test(t)) || !labs.some(t => /^B settles at /.test(t))) out.push('a steady-state label is missing');
+    const ph = [...document.querySelectorAll('.vm2-dyn .vm2-bike.is-phone:not(.is-fly)')].map(e => e.getBoundingClientRect());
+    if (ph.length) { const hgt = Math.max(...ph.map(r => r.height)), ys = [...new Set(ph.map(r => Math.round(r.top)))].sort((p, q) => p - q), gaps = ys.slice(1).map((y, i) => y - ys[i]).filter(g => g > 1);
+      if (gaps.length && Math.min(...gaps) <= hgt) out.push(`phone rows ${Math.min(...gaps)} px apart, icons ${hgt.toFixed(1)} px tall`); }
+    const dk = [...document.querySelectorAll('.vm2 .tk2-knob, .vm2 input[type=range]')].find(e => /^Day/.test(e.getAttribute('aria-label') || ''));
+    const vt = dk ? dk.getAttribute('aria-valuetext') || '' : '';
+    if (!dk || !vt.includes(String(+x[0].toFixed(3))) || !new RegExp('^(Day|Month) ' + S.day + ':').test(vt)) out.push('day knob text "' + vt + '"');
   }
   return out;
 }

@@ -160,3 +160,17 @@ Review: `docs/tools-v2-reviews/pcalc3-review-2026-12-23.md` (BLOCK, must fixes M
 Checks line (fix round, 2026-12-23): sweep at 390 and 1440, light and dark: 240 states, 3828 checks, 0 failures;
 `apprecalc-tool-vectors-matrices` 10 tests pass; `check-apprecalc-content` 0 failing; `build-apprecalc --check` and
 `build-apcalc --check` clean; `check-site` OK; `check-weight` within budget; `check-legibility` on the page clean.
+
+### After the recheck (2026-12-23)
+
+- Exact values print with "=": the direction components, x and y, and the steady state use the three-place test
+  (−1.5, 4.5, 562.5), as the projection did. A node test in both tools evaluates the expression before every "≈" over
+  3000 seeds per kind and refuses any value within 1e-9 of three places (it caught the old code).
+- The same-direction component reduces its fraction when |v| is whole (36/5 = 7.2, not 72/10); "√61 = √61" prints once.
+- The day knob's screen reader text is its own ("Month 12: Plan A 661.592, Plan B 338.408"), right on opening the tab
+  and after a situation switch. Phones are 10.5 tall on rows 15 apart; both "settles at" labels have six spots each.
+  Sweep checks for all three.
+
+Checks line (after the recheck): sweeps at 390 and 1440, light and dark: vectors 240 states, 3828 checks, 0 failures;
+polynomials 184 states, 2936 checks, 0 failures; 77 apprecalc tool tests pass; content check 0 failing;
+`build-apprecalc --check`, `build-apcalc --check` clean; `check-site` OK.

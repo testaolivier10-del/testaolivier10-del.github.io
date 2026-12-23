@@ -253,7 +253,8 @@
       get: function(){ return [S.M[0][1], S.M[1][1]]; }, set: function(p){ S.M[0][1] = p[0]; S.M[1][1] = p[1]; S.mid = 'own'; S.s = 1; S.undo = false; paintSel(); }, did: 'knob', vt: function(){ return 'second column ' + vT([S.M[0][1], S.M[1][1]]); } });
     // States: the day, and the two moving chances
     var dayK = K.drag(layer, { key: 'apprecalc-vectors-matrices-day', label: 'Day: how many steps of the matrix', min: 0, max: 12, step: 1, value: 0, track: [0, 0, 10, 0],
-      valuetext: function(v){ return TRANS[S.tid].step + ' ' + v + '. ' + cause.text(); }, tag: function(v){ return cap(TRANS[S.tid].step) + ' ' + v; }, tagSide: 'up',
+      // its own words from the state (never the cause line, which can still be another tab's or situation's)
+      valuetext: function(v){ var Tm = TRANS[S.tid], x = stateAt(v); return cap(Tm.step) + ' ' + v + ': ' + Tm.a + ' ' + n3(x[0]) + ', ' + Tm.b + ' ' + n3(x[1]); }, tag: function(v){ return cap(TRANS[S.tid].step) + ' ' + v; }, tagSide: 'up',
       onInput: function(v){ if(player.playing()) player.stop(); goDay(v); tourDid('knob'); } });
     var pK = K.drag(layer, { quiet: true, label: 'Chance that one at A moves to B each step', min: 0.05, max: 0.95, step: 0.05, value: 0.2, track: [0, 0, 10, 0], tag: function(v){ return 'A to B ' + n3(v); }, tagSide: 'up',
       onInput: function(v){ S.p = Math.round((1 - v) * 100) / 100; S.took = false; draw(); } });
@@ -567,13 +568,15 @@
       g.st = st;
     }
     // a rack's grid of icon places: rows from the bottom up to 44 below its top (the count is printed above them)
-    function rackGrid(box){ var cols = Math.max(1, Math.floor((box[2] - box[0] - 16) / 18)), rows = Math.max(1, Math.floor((box[3] - box[1] - 58) / 14) + 1); return { cols: cols, rows: rows, cap: cols * rows }; }
+    // rows 14 apart for bikes (10 tall), 15 apart for phones (11 tall): a gap between rows so the icons can be counted
+    function rowP(){ return TRANS[S.tid].things === 'customers' ? 15 : 14; }
+    function rackGrid(box){ var cols = Math.max(1, Math.floor((box[2] - box[0] - 16) / 18)), rows = Math.max(1, Math.floor((box[3] - box[1] - 58) / rowP()) + 1); return { cols: cols, rows: rows, cap: cols * rows }; }
     // one icon: a bike, or a phone for the phone plans
-    function icon(x, y, cls){ var ph = TRANS[S.tid].things === 'customers'; return '<g class="vm2-bike ' + cls + (ph ? ' is-phone' : '') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ')">' + (ph ? '<rect x="-4.5" y="-10" width="9" height="15" rx="2"/><path d="M-2.5 -7.5 H2.5 V0.5 H-2.5Z"/><circle r="0.9" cx="0" cy="2.7"/>' : '<circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/>') + '</g>'; }
+    function icon(x, y, cls){ var ph = TRANS[S.tid].things === 'customers'; return '<g class="vm2-bike ' + cls + (ph ? ' is-phone' : '') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ')">' + (ph ? '<rect x="-4" y="-8" width="8" height="10.5" rx="1.8"/><path d="M-2.2 -6 H2.2 V-0.3 H-2.2Z"/><circle r="0.8" cx="0" cy="1"/>' : '<circle r="4.2" cx="-3"/><circle r="4.2" cx="6"/><path d="M-3 0 L1 -5 L6 0 M1 -5 L4 -6"/>') + '</g>'; }
     // a rack of drawn icons, one for every G.st.per; returns how many were drawn
     function bikesIn(box, n, cls, out){
       var gr = rackGrid(box), m = Math.min(gr.cap, Math.max(0, Math.round(n / G.st.per)));
-      for(var k = 0; k < m; k++){ var c = k % gr.cols, r = Math.floor(k / gr.cols); out.push(icon(box[0] + 12 + c * 18, box[3] - 14 - r * 14, cls)); }
+      for(var k = 0; k < m; k++){ var c = k % gr.cols, r = Math.floor(k / gr.cols); out.push(icon(box[0] + 12 + c * 18, box[3] - 14 - r * rowP(), cls)); }
       return m;
     }
     function drawStates(o, L){
@@ -623,8 +626,10 @@
       if(pts.length > 1){ o.push('<path class="vm2-hist is-u" d="M' + pts.join('L') + '"/><path class="vm2-hist is-v" d="M' + ptsB.join('L') + '"/>'); }
       for(d = 0; d <= S.day; d++){ var xe = stateAt(d); o.push('<circle class="vm2-hpt is-u" cx="' + r1(cx(d)) + '" cy="' + r1(cy(xe[0])) + '" r="3.5"/><circle class="vm2-hpt is-v" cx="' + r1(cx(d)) + '" cy="' + r1(cy(xe[1])) + '" r="3.5"/>'); }
       var upA = ss[0] >= ss[1];
-      L.push(['A settles at ' + n3(ss[0]), 'is-ss', [[c[2] - 6, cy(ss[0]) + (upA ? -12 : 14), 'end'], [c[0] + 8, cy(ss[0]) + (upA ? -12 : 14), 'start']], false, 6, 12]);
-      L.push(['B settles at ' + n3(ss[1]), 'is-ss', [[c[2] - 6, cy(ss[1]) + (upA ? 14 : -12), 'end'], [c[0] + 8, cy(ss[1]) + (upA ? 14 : -12), 'start']], false, 6, 12]);
+      var yA1 = cy(ss[0]) + (upA ? -12 : 14), yA2 = cy(ss[0]) + (upA ? 14 : -12), cmA = (c[0] + c[2]) / 2;
+      L.push(['A settles at ' + n3(ss[0]), 'is-ss', [[c[2] - 6, yA1, 'end'], [c[0] + 8, yA1, 'start'], [cmA, yA1, 'middle'], [c[2] - 6, yA2, 'end'], [c[0] + 8, yA2, 'start'], [cmA, yA2, 'middle']], false, 6, 12]);
+      var yB1 = cy(ss[1]) + (upA ? 14 : -12), yB2 = cy(ss[1]) + (upA ? -12 : 14), cm = (c[0] + c[2]) / 2;
+      L.push(['B settles at ' + n3(ss[1]), 'is-ss', [[c[2] - 6, yB1, 'end'], [c[0] + 8, yB1, 'start'], [cm, yB1, 'middle'], [c[2] - 6, yB2, 'end'], [c[0] + 8, yB2, 'start'], [cm, yB2, 'middle']], false, 6, 12]);
     }
     function causeStates(){
       var x = stateAt(S.day), Tm = TRANS[S.tid], N = S.x0[0] + S.x0[1], a = N * S.q / (1 - S.p + S.q);
