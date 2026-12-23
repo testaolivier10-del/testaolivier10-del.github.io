@@ -197,7 +197,7 @@ Queue (groups by course; tick when integrated):
 - [x] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
 - [x] pcalc3: pcalc-poly-rational, pcalc-vectors-matrices
 - [x] psych3: appsych-social-influence, appsych-stats-lab
-- [ ] hug3: aphug-borders-lab, aphug-city-lab
+- [x] hug3: aphug-borders-lab, aphug-city-lab
 - [x] micro1: apmicro-cost-lab, apmicro-firm-market, apmicro-elasticity-lab
 - [ ] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
 - [ ] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab

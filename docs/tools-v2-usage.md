@@ -221,3 +221,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | hug3 recheck | 222,356 | 22,187,242 |
 | 2026-12-23 | micro1 recheck | 241,135 | 22,428,377 |
 | 2026-12-23 | hug3 recheck fixes (resumed; 460,348 cumulative, delta logged) | 23,254 | 22,451,631 |
+| 2026-12-23 | hug3 overlap pass (resumed; 473,724 cumulative, delta logged) | 13,376 | 22,465,007 |
