@@ -338,7 +338,7 @@
      address. Recordings hide every typed field and the account button, and are off on pages with student names,
      account details or checkout. URLs keep only their path and the utm / ref / r parameters. */
   var PH_KEY = 'phc_kj6qUemB9mJAmPtpLF7TqAubBYksUsc5aTs2vXEg685x';
-  var PH_NO_RECORD = /^\/(account|join|profile|certificate|live|premium)(\.html|\/|$)|^\/teach(\/|\.html|$)|\/teachers\.html$/;
+  var PH_NO_RECORD = /^\/(account|settings|join|profile|certificate|live|premium)(\.html|\/|$)|^\/teach(\/|\.html|$)|\/teachers\.html$/;
   var phQueue = [];
   var phReady = false;
   var phMounted = false;

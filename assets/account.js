@@ -1136,12 +1136,14 @@
       signin: 'Sign in to attach your pass to your account. You’ll pay next.'
     },
     /* Joining a teacher's class (join.html). Google first: a school account is one tap, sends no email, and is
-       what Google Classroom matches students by (docs/teacher-classes.md). */
+       what Google Classroom matches students by (docs/teacher-classes.md). Otherwise a code by email, no password,
+       since some schools block Google sign-in for outside sites (2026-12-23). */
     'class': {
-      signup: 'Use your school Google account to join in one tap. No school Google account? Create an account with any email.',
-      signin: 'Use your school Google account to join in one tap. No school Google account? Sign in with any email.'
+      checkout: 'Your school Google account is quickest. Blocked, or no account? Use any email and we’ll send you a code.'
     }
   };
+  // Buying and joining a class both open on Google or an emailed code, with the password form one tap away.
+  function codeFirst(){ return authPurpose === 'checkout' || authPurpose === 'class'; }
   var lastFocused = null;        // restored when the modal closes
   var pendingEmail = '';         // address a confirmation mail just went to
 
@@ -1282,7 +1284,7 @@
     function setMode(m){
       authMode = m;
       var c = COPY[m];
-      el.authModalTitle.textContent = c.title;
+      el.authModalTitle.textContent = (m === 'checkout' && authPurpose === 'class') ? 'Sign in to join' : c.title;
       el.authModalSub.textContent = (PURPOSE_SUB[authPurpose] && PURPOSE_SUB[authPurpose][m]) || c.sub;
       el.authSubmitBtn.textContent = c.submit;
       el.authSubmitBtn.disabled = false;
@@ -1303,7 +1305,7 @@
       el.authToggleBtn.textContent = c.toggleBtn;
       // Buying from the password form: the way back is the code, not a
       // second password form.
-      if(m === 'signin' && authPurpose === 'checkout'){
+      if(m === 'signin' && codeFirst()){
         el.authToggleText.textContent = 'No password?';
         el.authToggleBtn.textContent = 'Get a code by email';
       }
@@ -1398,7 +1400,7 @@
     el.authToggleBtn.addEventListener('click', function(){
       if(authMode === 'code'){ sendCode(el.authEmail.value.trim(), true); return; }
       if(authMode === 'checkout') setMode('signin');
-      else if(authMode === 'signin') setMode(authPurpose === 'checkout' ? 'checkout' : 'signup');
+      else if(authMode === 'signin') setMode(codeFirst() ? 'checkout' : 'signup');
       else setMode('signin');
       el.authEmail.focus();
     });
