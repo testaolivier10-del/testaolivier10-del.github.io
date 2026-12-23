@@ -469,7 +469,7 @@
     /* ---------------------------------------------------- cue, tour */
     var touched = false;
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
-    var cueSide = 'right', cue = K.cue(layer, { key: KEY, text: 'Drag the sprinkler arm', side: 'right', at: function(){ if(!G) return [0, 0]; var c = Math.cos(st.thd), x = G.cx + G.ringR * c, y = G.cy - G.ringR * Math.sin(st.thd); return [x + (c < 0 ? 24 : -24), y]; } });
+    var cueSide = 'right', cueDy = 0, cue = K.cue(layer, { key: KEY, text: 'Drag the sprinkler arm', side: 'right', at: function(){ if(!G) return [0, 0]; var c = Math.cos(st.thd), x = G.cx + G.ringR * c, y = G.cy - G.ringR * Math.sin(st.thd); var dx = cueSide === 'right' ? 24 : cueSide === 'left' ? -24 : 0, dy = cueSide === 'below' ? 24 : cueSide === 'above' ? -24 : 0; return [x + dx, y + dy + (cueSide === 'right' || cueSide === 'left' ? cueDy : 0)]; } });
     function hideCue(u){ if(cue.active()) cue.hide(u); }
     function tourOf(tab){
       var steps = [{ id: 'drag', text: tab === 'sweep' ? 'Drag the knob on the ring: the arm turns to θ, the jet reaches r, and the lawn it has watered is the area so far.' : 'Drag the knob on the ring: the jet reaches the outer curve R, and only the strip outside the stone patio r gets watered.', target: function(){ return Ht.knob; } },
@@ -507,7 +507,21 @@
       ref.innerHTML = o;
       var bt = ref.querySelector('.tk2-how'); if(bt) bt.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
     }
-    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.key, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched && cue.show()){ var b = layer.el.querySelector('.tk2-cue'); if(b && Math.cos(st.thd) >= 0){ b.classList.remove('is-right'); b.classList.add('is-left'); } cue.place(); } }, 80); }
+    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.key, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched && cue.show()) placeCue(); }, 80); }
+    /* The cue goes on the side of the knob where it covers no word and stays inside the picture. */
+    function placeCue(){
+      var b = layer.el.querySelector('.tk2-cue'); if(!b) return;
+      b.style.transition = 'none';   // measured at once (the site's reduced-motion rule gives transitions 1e-5 s, so a rect read could lag)
+      var labs = [].slice.call(gT.querySelectorAll('text')).filter(function(t){ return t.style.display !== 'none'; }).map(function(t){ return t.getBoundingClientRect(); }), sc = scene.getBoundingClientRect();
+      var sides = Math.cos(st.thd) < 0 ? ['right', 'below', 'above', 'left'] : ['left', 'below', 'above', 'right'];
+      for(var i = 0; i < sides.length * 3; i++){
+        cueSide = sides[i % sides.length]; cueDy = [0, 14, -14][Math.floor(i / sides.length)]; b.className = 'tk2-cue is-' + cueSide; cue.place();
+        var r = b.getBoundingClientRect(), ok = r.left >= sc.left + 2 && r.right <= sc.right - 2 && r.top >= sc.top + 2 && r.bottom <= sc.bottom - 2 && !labs.some(function(l){ return !(l.right + 4 < r.left || r.right + 4 < l.left || l.bottom + 4 < r.top || r.bottom + 4 < l.top); });
+        if(ok){ b.style.transition = ''; return; }
+      }
+      b.style.transition = '';
+      cueSide = sides[0]; cueDy = 0; b.className = 'tk2-cue is-' + cueSide; cue.place();
+    }
     function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); tw = null; if(st.tab !== 'sweep'){ tabs.value('sweep'); setTab('sweep'); } fillPick(); load(ITEMS.sweep[0].key, true); pick.value = st.key; }
     function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.thd = st.th; tour.stop(); if(cue.active()) cue.hide(false); if(G) draw(); }
     function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }

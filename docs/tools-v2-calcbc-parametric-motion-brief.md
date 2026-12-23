@@ -84,7 +84,19 @@ conclusion. Solutions print "≈" for rounded values (were "= −2.598").
 
 ## Sweep results
 
-Filled in at hand-in (below).
+- Sweep, all ten widths, light and dark (one width per process): polar 67, parametric 83, integration 71 states a
+  width, 0 problems at hand-in. Fixed on the way: cue placement (polar's cue now picks the side of the knob where it
+  covers no word), cause pills shortened to two rows at 360, phone scene heights lowered so `--fit` passes at 375×667,
+  labels around the drone. `--fit` at the five screens: 0 for all three. `--frames` at 390 and 1440 (each tool's run in
+  every item, keys after it, leaving for Test yourself mid run): 0.
+- The sweep reads a knob's set position, not its rect: the site's reduced-motion rule gives every transition 1e-5 s,
+  so a rect read right after a change lags one frame (it looked like "label under a knob").
+- `node --test scripts/test/apcalc*.test.mjs scripts/test/apcalcbc*.test.mjs`: 247 pass (new: depth floors per kind for
+  the three tools, exact parts values, exact areas between curves). `check-apcalcbc-content --check --tools`: 0 failing.
+  `build-apcalc --check` (AB byte-identical), `build-apcalcbc --check`, `build-apmacro --check`: clean. `check-site`: OK.
+  `check-weight --check`: within budget. `check-legibility` on the three pages: 0 findings. `check-tool-use` with a
+  local copy of its list: the three pages send tool-open, tool-touch, tool-mode and tool-use as frame v2, nothing
+  under automation.
 
 ## Weak spots
 
