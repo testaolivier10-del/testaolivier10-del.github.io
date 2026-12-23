@@ -45,20 +45,22 @@ test('symbolic-steps: same seed, same problem; the named slips', () => {
     const l = gen('single-log', i), B = step(l, 'B');
     assert.match(M.diagnoseExpr(B.cell, B.cell.expr.mistakes[0].expr).why, /PRODUCT, not of a sum/);
     const q = gen('quad-ex', i), cnt = step(q, 'count');
-    if (q.values.u1 * q.values.u2 < 0) { seen.neg++; assert.match(M.diagnose(cnt.cell, 2).why, /no solution: \$e\^x > 0\$/); }
+    if (q.values.u1 * q.values.u2 < 0) { seen.neg++; assert.match(M.diagnose(cnt.cell, 2).why, /no solution: \$[^$]+ > 0\$/); }
     else seen.two++;
     const g = gen('log-eq', i);
-    assert.match(M.diagnose(step(g, 'x').cell, g.values.r2).why, /Reject it/);
+    if (g.values.form === 'sum') assert.match(M.diagnose(step(g, 'x').cell, g.values.x2).why, /Reject it/);
+    else assert.match(M.diagnose(step(g, 'count').cell, 1).why, /loses a solution/);
     const t = gen('trig-eq', i);
-    assert.match(M.diagnose(step(t, 'count').cell, 1).why, /second solution/);
+    if (step(t, 'count').cell.answer >= 2) assert.match(M.diagnose(step(t, 'count').cell, 1).why, /another angle|two full turns/);
     const v = gen('inv-trig', i);
     if (v.values.fn === 'arctan') { seen.tan++; const val = model.VAL[v.values.key].v; assert.match(M.diagnose(step(v, 'v').cell, 1 / Math.tan(val)).why || '', /INVERSE function/); }
     if (v.values.fn === 'arcsin' && v.values.ang < 0) assert.match(M.diagnose(step(v, 'v').cell, Math.PI - v.values.ang).why, /outside the range/);
   }
   assert.ok(seen.neg > 20 && seen.two > 20 && seen.tan > 10);
   // a typed exact answer is graded right: ln(3), 4pi/3
-  const q = gen('quad-ex', 1), x1 = step(q, 'x1');
-  assert.ok(M.diagnose(x1.cell, Math.log(Math.min(...[q.values.u1, q.values.u2].filter(u => u > 0)))).ok);
+  let si = 1; while (!step(gen('quad-ex', si), 'x1')) si++;
+  const q = gen('quad-ex', si), x1 = step(q, 'x1');
+  assert.ok(M.diagnose(x1.cell, Math.log(Math.min(...[q.values.u1, q.values.u2].filter(u => u > 0))) / (q.values.B === 'e' ? 1 : Math.log(q.values.B))).ok);
 });
 
 test('symbolic-steps: a planted wrong key is caught', () => {
@@ -69,4 +71,71 @@ test('symbolic-steps: a planted wrong key is caught', () => {
     model.generate = (r, c, t) => { const p = real(r, c, t); if (p.type === 'single-log') { const B = step(p, 'B'); B.cell.expr.answer = B.cell.expr.mistakes[0].expr; B.cell.expr.mistakes = []; } return p; };
     assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'single-log') }, map).some(e => /single log/.test(e)));
   } finally { model.generate = real; }
+});
+
+/* Tools v2 (docs/tools-v2-pcalc-symbolic-steps-brief.md): depth per kind, clean exact forms, keys not given away,
+   and the Explore data (every safe move keeps every solution; every tempting move changes them; the check ends on the
+   original's solutions; each rewrite's takeaway agrees with the stretches compareForms finds). */
+export const PRINT_BAD = [[/=\s*\\approx|=\s*≈/, '"= ≈"'], [/(^|[^\d.\w}])1(x|u|\\sin|\\cos|\\tan|\\ln|\\log|e\^)/, '"1x"'], [/(^|[^\d.\w])-1(x|u|\\sin|\\cos|\\tan|\\ln|\\log)/, '"-1x"'],
+  [/[+-]\s+-\s?\d/, '"+ -" or "- -"'], [/\^\{1\}/, 'a power of 1'], [/[+-] 0(?![.\d])/, '"+ 0"'], [/(^|[^\d.])0(x|\\sin|\\cos)/, '"0x"'], [/NaN|undefined\$|Infinity/, 'NaN']];
+export function printProblems(strs) {
+  const out = [];
+  for (const s of strs) for (const [re, n] of PRINT_BAD) if (re.test(s)) out.push(`${n}: ${s.slice(0, 140)}`);
+  return out;
+}
+const allText = p => [p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, s.hint || '', ...(s.options || []), ...(s.why || []), ...((s.cell && s.cell.mistakes) || []).map(m => m.why), ...((s.cell && s.cell.expr && s.cell.expr.mistakes) || []).map(m => m.why)])];
+
+test('symbolic-steps v2: every kind has depth (distinct problems and answer sets in 6000 seeds)', () => {
+  const FLOOR = { 'single-power': [600, 100], 'single-log': [280, 90], 'exp-eq': [600, 40], 'log-eq': [300, 120], 'quad-ex': [150, 100], 'inv-trig': [500, 60], 'trig-eq': [300, 40], 'trig-factor': [200, 40], 'trig-id': [250, 40] };
+  for (const kind of model.KINDS) {
+    const P = new Set(), A = new Set();
+    for (let i = 1; i <= 6000; i++) { const p = gen(kind, i); P.add(p.text + JSON.stringify(p.values)); A.add(JSON.stringify(p.steps.map(s => s.kind === 'expr' ? s.cell.expr.answer : s.kind === 'choice' ? s.options[s.correct] : +(+s.cell.answer).toFixed(6)))); }
+    const [fp, fa] = FLOOR[kind];
+    assert.ok(P.size >= fp, `${kind}: ${P.size} distinct problems, floor ${fp}`);
+    assert.ok(A.size >= fa, `${kind}: ${A.size} distinct answer sets, floor ${fa}`);
+  }
+});
+
+test('symbolic-steps v2: exact forms print cleanly and counts are not a giveaway', () => {
+  const bad = [], counts = {};
+  for (const kind of model.KINDS) for (let i = 1; i <= 800; i++) {
+    const p = gen(kind, i);
+    bad.push(...printProblems(allText(p)).map(x => `${kind} seed ${i}: ${x}`));
+    const c = p.steps.find(s => s.key === 'count'); if (c) (counts[kind] = counts[kind] || new Set()).add(c.cell.answer);
+  }
+  assert.deepEqual(bad.slice(0, 12), []);
+  for (const k of ['log-eq', 'quad-ex', 'trig-eq', 'trig-factor']) assert.ok(counts[k].size >= 2, `${k}: the number of solutions is always ${[...counts[k]]}`);
+  assert.ok(counts['trig-eq'].size >= 3 && counts['trig-factor'].size >= 3 && counts['quad-ex'].size === 3);
+});
+
+test('symbolic-steps v2: Explore, every equation and every rewrite', () => {
+  const near = (a, b) => Math.abs(a - b) < 1e-4;
+  const same = (A, B) => A.length === B.length && A.every((x, i) => near(x, B[i]));
+  for (const E of model.EQS) {
+    const orig = model.crossings(E.L, E.R, E.win);
+    assert.ok(orig.length >= 1, E.id);
+    let cur = orig;
+    E.stages.forEach((st, i) => {
+      assert.ok(st.some(m => m.ok), `${E.id} stage ${i}: no safe move`);
+      for (const m of st) {
+        const cr = model.crossings(m.L, m.R, E.win);
+        assert.ok(m.rule && m.rule.split(' ').length <= 3, `${E.id}: rule "${m.rule}" is not 1 to 3 words`);
+        if (m.ok) {
+          // a safe move never loses a solution of the original
+          assert.ok(orig.every(x => cr.some(y => near(x, y))), `${E.id} stage ${i} ${m.rule}: loses a solution`);
+          if (m.final) assert.ok(same(cr, orig), `${E.id}: the check does not end on the original's solutions`);
+          for (const [x] of m.reject || []) assert.ok(cur.some(y => near(x, y)) && !orig.some(y => near(x, y)), `${E.id}: rejects ${x}, not a candidate`);
+        } else assert.ok(!same(cr, orig) || m.rule === 'Keep both', `${E.id} stage ${i} ${m.rule}: a tempting move that changes nothing`);
+      }
+      cur = model.crossings(st.find(m => m.ok).L, st.find(m => m.ok).R, E.win);
+    });
+    assert.ok(E.stages[E.stages.length - 1].some(m => m.ok && m.final), `${E.id}: no final check`);
+  }
+  for (const F of model.FORMS) for (const R of F.rw) {
+    const c = model.compareForms(F.e, R.e, F.win), kinds = new Set(c.pieces.filter(p => p.b - p.a > (F.win[1] - F.win[0]) * 0.01).map(p => p.s));
+    assert.ok(c.ok, `${F.id} ${R.e}`);
+    if (/for every x/.test(R.take)) assert.ok(!kinds.has('diff') && !kinds.has('b'), `${F.id} ${R.e}: "for every x" but they differ`);
+    if (/only for/.test(R.take)) assert.ok(kinds.has('same') && kinds.size > 1, `${F.id} ${R.e}: "only for" without both`);
+    assert.ok(R.p.length <= 22 && F.p.length <= 22, `${F.id}: a label is long`);
+  }
 });
