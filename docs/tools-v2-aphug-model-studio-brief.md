@@ -173,3 +173,7 @@ Review: `docs/tools-v2-reviews/hug2-review-2026-12-23.md` (BLOCK, four must fixe
   clash repeat, the six floors with balanced key lengths, no key at a fixed position over 60%, the slip's wordings,
   Mercator flips). `aphug-tool-hug2.test.mjs` skips `READ_SKIP` zones.
 - Open: the new real cases are from memory (`hug-lean2-v3` in `docs/aphug-needs-author.md`); no live source opened.
+- Recheck (2026-12-23, `hug2-review` "Recheck"): M1 to M4 pass; its eight content replacements applied as worded (DTM
+  `numbers`, Abuja, the Japan and Sri Lanka whys, the diffusion generator's capital rule and grammar, Physical for the
+  49th parallel item and the plain boundary stem, Qatar, Rocinha, Bangkok, Dallas and Fort Worth), with node tests for
+  the capital rule and the single `numbers` key (`aphug-tool-hug2-review.test.mjs`).

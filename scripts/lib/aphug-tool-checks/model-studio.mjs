@@ -138,7 +138,7 @@ export function recheck(p, c, w, errs = []) {
   } else if (a.gen === 'diffusion') {
     const g = a.given, NB = runtime(SLUG).model.CA_NB, want = { hierarchical: 'Hierarchical', contagious: 'Contagious', relocation: 'Relocation', stimulus: 'Stimulus' }[g.type];
     if (pick(s1) !== want) push(`diffusion: keyed ${pick(s1)}, the case is ${g.type}`);
-    if (g.type === 'hierarchical') { if (!g.second.some(x => !NB[g.A].includes(x))) push('hierarchical: the second places are all next door, so it reads as contagious'); if (!NB[g.A].includes(g.last)) push('hierarchical: the last place must border the first (it was skipped)'); }
+    if (g.type === 'hierarchical') { if (!g.second.some(x => !NB[g.A].includes(x))) push('hierarchical: the second places are all next door, so it reads as contagious'); if (!NB[g.A].includes(g.last)) push('hierarchical: the last place must border the first (it was skipped)'); if (g.last === 'capital') push('hierarchical: the rural last place cannot be the Capital Region (the map draws the capital there)'); }
     if (g.type === 'contagious') { if (JSON.stringify([...g.ring].sort()) !== JSON.stringify([...NB[g.S]].sort())) push('contagious: the second ring must be the bordering provinces'); if (NB[g.S].includes(g.T) || g.T === g.S) push('contagious: the third place must lie beyond the ring'); }
     if (new Set(s1.options).size !== 4) push('diffusion: four different types');
     if (Map.check(a.fig.map, base(a.fig.map.base)).length) push('the diffusion map fails ApHugMap.check');

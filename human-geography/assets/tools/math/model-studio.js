@@ -701,9 +701,9 @@
       if(type === 'hierarchical'){
         var A, B, C, D, guard = 0;
         do { A = r.pick(['capital', 'coast', 'east']); var far = CA_IDS.filter(function(x){ return x !== A && CA_NB[A].indexOf(x) < 0; }), nb = CA_NB[A].slice();
-          B = r.pick(far); C = r.pick(CA_IDS.filter(function(x){ return x !== A && x !== B; })); D = r.pick(nb.filter(function(x){ return x !== B && x !== C; }) .concat([]) );
+          B = r.pick(far); C = r.pick(CA_IDS.filter(function(x){ return x !== A && x !== B; })); D = r.pick(nb.filter(function(x){ return x !== B && x !== C && x !== 'capital'; }));
         } while(guard++ < 50 && !D);
-        var trait = r.pick(['a new phone app', 'a coffee shop chain', 'a new clothing style', 'a streaming service', 'a bubble tea brand', 'electric scooter rentals', 'a new music style', 'a fitness club chain']);
+        var trait = r.pick(['a new phone app', 'a coffee shop chain', 'a new clothing style', 'a streaming service', 'a bubble tea brand', 'an electric scooter rental service', 'a new music style', 'a fitness club chain']);
         marks = [{ at: A, text: '1' }, { at: B, text: '2' }, { at: C, text: '2' }, { at: D, text: '3' }];
         q = 'On this invented map of Country A, ' + trait + ' appears first in the ' + N(A) + ' (1), where the largest city is, then in the ' + N(B) + ' and the ' + N(C) + ', where the next largest cities are (2), and only later in the rural ' + N(D) + ' (3), right next door to where it began. Which type of diffusion is this?';
         why = 'It jumps from the largest place to the next largest ones and reaches the rural ' + N(D) + ' last, though it borders the ' + N(A) + '.';
@@ -711,7 +711,7 @@
       } else if(type === 'contagious'){
         var S = r.pick(CA_IDS), ring = CA_NB[S].slice(), beyond = CA_IDS.filter(function(x){ return x !== S && ring.indexOf(x) < 0 && ring.some(function(n){ return CA_NB[n].indexOf(x) >= 0; }); });
         if(!beyond.length) beyond = CA_IDS.filter(function(x){ return x !== S && ring.indexOf(x) < 0; });
-        var Tt = r.pick(beyond), what = r.pick(['a flu', 'a crop disease', 'a new way to water fields, passed from farmer to farmer', 'a new slang word, passed from neighbor to neighbor', 'a dance craze shared at village fairs', 'a rumor about a coming drought']);
+        var Tt = r.pick(beyond), what = r.pick(['a flu', 'a crop disease', 'a new way to water fields, passed from farmer to farmer,', 'a new slang word, passed from neighbor to neighbor,', 'a dance craze shared at village fairs', 'a rumor about a coming drought']);
         marks = [{ at: S, text: '1' }].concat(ring.map(function(x){ return { at: x, text: '2' }; }), [{ at: Tt, text: '3' }]);
         q = 'On this invented map of Country A, ' + what + ' starts in the ' + N(S) + ' (1), spreads to every province that borders it (2), then to the ' + N(Tt) + ' beyond them (3). Which type of diffusion is this?';
         why = 'It spreads outward to neighboring places in turn, like a wave, whatever their size.';
@@ -771,7 +771,7 @@
       var yes = { antecedent: 'It was drawn before most people settled there.', geometric: 'It is a straight line along a parallel.', relict: 'It no longer works as a boundary, but parts of it can still be seen.', consequent: 'It was drawn to follow the divide between two language groups.', superimposed: 'An outside power drew it over a people who already lived there, splitting them.' };
       var others = Object.keys(TY).filter(function(t){ return t !== type && !fits[t] && !(type === 'relict' && t === 'superimposed'); });
       var wrong = M.shuffle(r, others).slice(0, 3).map(function(t){ return { t: TY[t], why: notWhy[t] }; });
-      var st1 = choiceFrom({ t: TY[type], why: yes[type] }, wrong, { key: 'apply', fig: 'build', practice: '1.D', level: 'apply', label: '<b>Apply it.</b> ' + text + ' Which type of boundary is it, by how it began?' });
+      var st1 = choiceFrom({ t: TY[type], why: yes[type] }, wrong, { key: 'apply', fig: 'build', practice: '1.D', level: 'apply', label: '<b>Apply it.</b> ' + text + ' Which type of boundary is it?' });
       return { fig: null, steps: [st1], gen: 'boundary', given: { type: type, a: a }, say: TY[type] };
     },
     /* Galactic city: where a new edge city grows in an invented metro with a beltway. */

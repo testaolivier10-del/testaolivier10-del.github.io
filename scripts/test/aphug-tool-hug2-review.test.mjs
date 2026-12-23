@@ -135,3 +135,26 @@ test('projections: at least half of Mercator problems are a pair Mercator flips;
   assert.ok(flip * 2 >= n, `${flip} of ${n} Mercator problems flip`);
   for (let s = 1; s <= 400; s++) { const g = model.generate(M.rng(s), c, 'projection').given; assert.ok(!['saudi-arabia', 'somalia'].includes(g.b), `seed ${s}: ${g.b}`); }
 });
+
+test('recheck: the diffusion generator never calls the Capital Region rural; the DTM "numbers" case has one key', () => {
+  const { M, model } = runtime('model-studio'), d = data('model-studio'), c = ctxOf(d, 'diffusion');
+  let n = 0;
+  for (let s = 1; s <= 1200; s++) {
+    const p = model.generate(M.rng(s), c, 'diffusion');
+    if (p.apply.gen !== 'diffusion') continue;
+    const st = p.steps.find(x => x.key === 'apply'), t = plain(st.label);
+    assert.ok(!/rural Capital Region/.test(t), `seed ${s}: the capital called rural`);
+    if (p.apply.given.type === 'hierarchical') { n++; assert.notEqual(p.apply.given.last, 'capital', `seed ${s}`); }
+    assert.ok(!/ (appears|starts) .* (appears|starts)/.test(t) && !/rentals appears/.test(t), `seed ${s}: grammar`);
+    assert.ok(!/to (farmer|neighbor) starts/.test(t), `seed ${s}: the comma after the trait`);
+  }
+  assert.ok(n > 50, `${n} hierarchical problems`);
+  // DTM "numbers": births stay above deaths, so it breaks only "deaths fall first", not "ends with low, even rates"
+  const D = ctxOf(d, 'dtm').fails, num = D.cases.find(x => x.id === 'numbers'), m = /from (\d+) to (\d+) per 1,000.*near (\d+)/.exec(num.text);
+  assert.ok(m, 'numbers text reads its rates');
+  assert.ok(+m[2] > +m[3], `the birth rate (${m[2]}) stays above the death rate (${m[3]})`);
+  assert.equal(num.breaks, 0);
+  // the authored 49th parallel item offers no type the line could also be
+  const b = ctxOf(d, 'boundaries').apply.pool.find(x => /49th parallel/.test(x.q));
+  assert.ok(!b.wrong.some(w => w.t === 'Superimposed'));
+});
