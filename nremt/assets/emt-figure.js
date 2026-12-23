@@ -60,18 +60,22 @@
     o = o || {};
     var f = fig(name); if(!f) return '';
     var kid = /child|infant/.test(name), M = measure(f, kid), url = FIGS.url(o.anat && f.anat ? { src: f.anat } : f), h = [];
-    h.push('<defs><clipPath id="ef-body-' + id + '"><path d="' + f.outline + '"/></clipPath></defs>');
-    h.push('<path class="ef-shadow" d="' + f.outline + '" transform="translate(10 14)" filter="url(#ef-blur)"/>');
+    // o.noArms: the arms are left out (the tool draws them in a pose): the body's own regions without armL and armR
+    var keep = o.noArms ? ['head', 'upper', 'lower', 'legL', 'legR', 'genitals'].map(function(k){ return f.regions[k] ? '<path d="' + f.regions[k] + '"/>' : ''; }).join('') : '';
+    h.push('<defs><clipPath id="ef-body-' + id + '"><path d="' + f.outline + '"/></clipPath>' + (o.noArms ? '<clipPath id="ef-trunk-' + id + '">' + keep + '</clipPath>' : '') + '</defs>');
+    var cl = o.noArms ? ' clip-path="url(#ef-trunk-' + id + ')"' : '';
+    h.push('<g' + cl + '><path class="ef-shadow" d="' + f.outline + '" transform="translate(10 14)" filter="url(#ef-blur)"/></g>');
     if(o.under) h.push(o.under);
-    h.push('<image href="' + url + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '" preserveAspectRatio="none"/>');
+    h.push('<image href="' + url + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '" preserveAspectRatio="none"' + cl + '/>');
     var c = [], shY = M.notch - (M.notch - M.chin) * 0.32, nw = M.neckR * 1.25, dip = M.notch + M.r * 0.12, waist = M.asis + M.r * 0.15, sl = M.notch + (M.armY - M.notch) * 0.55;
     if(o.top){
       c.push('<path class="ef-cl" fill="' + o.top + '" d="M-40 ' + f1(shY) + 'L' + f1(M.hx - nw) + ' ' + f1(shY) + 'Q' + f1(M.hx) + ' ' + f1(dip + M.r * 0.25) + ' ' + f1(M.hx + nw) + ' ' + f1(shY) +
         'L' + f1(f.w + 40) + ' ' + f1(shY) + 'L' + f1(f.w + 40) + ' ' + f1(sl) + 'L' + f1(M.torsoR) + ' ' + f1(sl) + 'L' + f1(M.torsoR) + ' ' + f1(waist) + 'L' + f1(M.torsoL) + ' ' + f1(waist) + 'L' + f1(M.torsoL) + ' ' + f1(sl) + 'L-40 ' + f1(sl) + 'Z"/>');
     }
     if(o.bot) c.push('<path class="ef-cl" fill="' + o.bot + '" d="M' + f1(M.legL - 8) + ' ' + f1(waist - M.r * 0.3) + 'L' + f1(M.legR + 8) + ' ' + f1(waist - M.r * 0.3) + 'L' + f1(M.legR + 8) + ' ' + f1(M.ankle) + 'L' + f1(M.legL - 8) + ' ' + f1(M.ankle) + 'Z"/>');
-    h.push('<g clip-path="url(#ef-body-' + id + ')">' + c.join('') + '<path class="ef-tint" d="' + f.outline + '"/>' +
+    h.push('<g clip-path="url(#ef-body-' + id + ')"><g' + cl + '>' + c.join('') + '</g>' + '<path class="ef-tint" d="' + f.outline + '"/>' +
       '<g class="ef-hives">' + hives(M) + '</g><g class="ef-mot">' + mottle(M) + '</g></g>');
+    if(o.arms) h.push(o.arms);
     if(o.hair) h.push(hair(M, o.hair[0], o.hair[1]));
     h.push(PD.face('ef-', M.hx, M.eyeY, M.r / 44.3, { half: true }));
     if(o.over) h.push(o.over);
