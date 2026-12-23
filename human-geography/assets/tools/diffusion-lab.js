@@ -228,7 +228,7 @@
     togEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('togs'); var k = b.getAttribute('data-t'); st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); st.take = false; xfade(); paint(); });
     // beside the carriers' column on wide screens, above the row of carriers on narrow ones
     var cueS = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'left', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x - 6, c.y + c.h * 0.5]; } });
-    var cueSU = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'up', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x + c.w * 3.5, c.y - 4]; } });
+    var cueSU = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'up', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x + c.w * 1.9, c.y - 4]; } });
     var cueM = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Drag the family', side: 'right', at: function(){ if(!G) return [0, 0]; var p = ptAt(st.u), q = G.P(p[0], p[1]); return [q[0] + 26, q[1]]; } });
     var CUES = [cueS, cueSU, cueM];
     var cue = { active: function(){ return CUES.some(function(c){ return c.active(); }); }, place: function(){ CUES.forEach(function(c){ if(c.active()) c.place(); }); },

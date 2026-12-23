@@ -90,7 +90,23 @@ third step asks why the first places got it, so no step has the same answer ever
 - Kept checks: `scripts/tools-v2/hug-diffusion-lab-sweep.mjs` (one width per process).
 
 ## Checks run
-CHECKS_DIF
+Shared for the group (2026-12-22, 2 core container, other agents running; one width per process):
+- `node --test scripts/test/aphug-*.test.mjs`: 163 pass (the new `aphug-tool-depth.test.mjs`; the build test's fixture
+  copy of `pages.json` carries `kit2` for the three pages). `check-aphug-content`: 0 failing. `build-aphug --check`,
+  `build-apcalc --check`, `build-apmacro --check`: clean. `tools-no-repeat`: pass (the adapter is unchanged).
+  `check-site`: no broken local references. `check-weight --check`: all 665 budgets within range.
+- `check-legibility` on the three pages (desktop and phone): nothing flagged.
+- `check-tool-use` with a local, uncommitted copy of its list (the three pages as frame v2): each sends tool-open,
+  tool-touch, tool-mode, tool-use; nothing under automation. The committed `scripts/check-tool-use.mjs` still uses
+  Scale lab as its old-frame sample and now fails ("frame v2; expected old"): the integrator moves that sample to a
+  HuG tool not yet rebuilt (Map reader, Borders lab or City lab). Not edited here (builder brief).
+- Reduced motion: the splits, the glides and the family's walk land at once with a short cross fade. Leaving for
+  Test yourself mid animation stops it; Explore comes back clean.
+- Sweep (`scripts/tools-v2/hug-diffusion-lab-sweep.mjs`, 36 states, light and dark, the 10 widths): 0 failures at every width (2,340 checks a width; 360 to 768 rerun after the phone cue moved over the carriers).
+  Every place lit exactly when the model reaches it, the counts and steps in the cause line, the tags on the journey;
+  a tap on each carrier, Play to the end, a real drag of the family along the road and a tap on the town.
+- Perf (CPU x4): 390 median 16.7 ms, p95 33.3 ms; 1440 median 16.7 ms, p95 33.3 ms.
+- Shots: `/mnt/user-data/outputs/hug-diffusion-lab-v2/shots/`; preview `/mnt/user-data/outputs/hug-diffusion-lab-v2/index.html`.
 
 ## Not done, and what I am not happy with
 - The hearth for each carrier is fixed (one per kind, as before); choosing a hearth is not in Explore.

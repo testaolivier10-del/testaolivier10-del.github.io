@@ -94,7 +94,26 @@ Every stage (1 to 5) and every shape is asked. Shape's answer is a category by n
 - Kept checks: `scripts/tools-v2/hug-population-lab-sweep.mjs` (one width per process).
 
 ## Checks run
-CHECKS_POP
+Shared for the group (2026-12-22, 2 core container, other agents running; one width per process):
+- `node --test scripts/test/aphug-*.test.mjs`: 163 pass (the new `aphug-tool-depth.test.mjs`; the build test's fixture
+  copy of `pages.json` carries `kit2` for the three pages). `check-aphug-content`: 0 failing. `build-aphug --check`,
+  `build-apcalc --check`, `build-apmacro --check`: clean. `tools-no-repeat`: pass (the adapter is unchanged).
+  `check-site`: no broken local references. `check-weight --check`: all 665 budgets within range.
+- `check-legibility` on the three pages (desktop and phone): nothing flagged.
+- `check-tool-use` with a local, uncommitted copy of its list (the three pages as frame v2): each sends tool-open,
+  tool-touch, tool-mode, tool-use; nothing under automation. The committed `scripts/check-tool-use.mjs` still uses
+  Scale lab as its old-frame sample and now fails ("frame v2; expected old"): the integrator moves that sample to a
+  HuG tool not yet rebuilt (Map reader, Borders lab or City lab). Not edited here (builder brief).
+- Reduced motion: the splits, the glides and the family's walk land at once with a short cross fade. Leaving for
+  Test yourself mid animation stops it; Explore comes back clean.
+- Sweep (`scripts/tools-v2/hug-population-lab-sweep.mjs`, 19 states, light and dark, the 10 widths): 0 failures at
+  every width (about 2,050 checks a width; the wide layout, chart and town left and the pyramid the full height right,
+  was rerun at 768 to 1920 after the change). Every row of figures, bracket and building count against the model at
+  each state; a real drag along the road, a tap on a row, a tap on Notch, a real drag of the years, and every frame of
+  a glide after a key jump.
+- Perf (CPU x4): 390 median 16.7 ms, p95 50.1 ms; 1440 median 16.8 ms, p95 50.0 ms (at the limit: the brackets and the
+  town redraw each frame).
+- Shots: `/mnt/user-data/outputs/hug-population-lab-v2/shots/`; preview `/mnt/user-data/outputs/hug-population-lab-v2/index.html`.
 
 ## Not done, and what I am not happy with
 - The figures are small on phones (7 px wide) to fit 20 to a side in stage 2; they read as people only up close.

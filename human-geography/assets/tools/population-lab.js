@@ -298,7 +298,8 @@
       // the legend row: what each line and the tint are
       var lx = c.x0, ly = 18, items = [['plx-cbr', 'Birth rate'], ['plx-cdr', 'Death rate'], ['plx-gapsw', 'Natural increase']];
       items.forEach(function(it){ o.push(it[0] === 'plx-gapsw' ? '<rect class="plx-gap" x="' + r1(lx) + '" y="' + r1(ly - 7) + '" width="18" height="12" rx="3"/>' : '<line class="' + it[0] + '" x1="' + r1(lx) + '" x2="' + r1(lx + 18) + '" y1="' + r1(ly - 1) + '" y2="' + r1(ly - 1) + '"/>'); o.push(T_(lx + 24, ly + 3, it[1], it[0] === 'plx-cbr' ? 'plx-cbrl' : it[0] === 'plx-cdr' ? 'plx-cdrl' : 'plx-tk', 'start', f.small)); lx += 24 + tw(it[1], f.small) + 18; });
-      o.push(T_(c.x1, ly + 3, g.phone ? '' : 'per 1,000 people a year', 'plx-tk', 'end', f.small));
+      // the unit, where the row has room for it (the pills say per 1,000 too)
+      if(!g.phone && lx + tw('per 1,000 people a year', f.small) + 8 <= c.x1) o.push(T_(c.x1, ly + 3, 'per 1,000 people a year', 'plx-tk', 'end', f.small));
       // the road through time: a farming village at stage 1 to a city at stage 5
       var R = g.road; o.push('<rect class="plx-road" x="' + r1(c.x0) + '" y="' + r1(g.knobY - 5) + '" width="' + r1(c.x1 - c.x0) + '" height="10" rx="5"/>');
       for(var k2 = 1; k2 <= 5; k2++) o.push(scenery(k2, sx(k2), g.knobY - 9, Math.min(48, (sx(1.5) - sx(0.5)) * 0.42)));

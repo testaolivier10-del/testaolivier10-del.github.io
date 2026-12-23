@@ -102,7 +102,26 @@ validator recomputes every key, refuses a second sentence that reaches the effec
 - Kept checks: `scripts/tools-v2/hug-scale-lab-sweep.mjs` on `hug-lean-sweep-lib.mjs` (one width per process).
 
 ## Checks run
-CHECKS_SCALE
+Shared for the group (2026-12-22, 2 core container, other agents running; one width per process):
+- `node --test scripts/test/aphug-*.test.mjs`: 163 pass (the new `aphug-tool-depth.test.mjs`; the build test's fixture
+  copy of `pages.json` carries `kit2` for the three pages). `check-aphug-content`: 0 failing. `build-aphug --check`,
+  `build-apcalc --check`, `build-apmacro --check`: clean. `tools-no-repeat`: pass (the adapter is unchanged).
+  `check-site`: no broken local references. `check-weight --check`: all 665 budgets within range.
+- `check-legibility` on the three pages (desktop and phone): nothing flagged.
+- `check-tool-use` with a local, uncommitted copy of its list (the three pages as frame v2): each sends tool-open,
+  tool-touch, tool-mode, tool-use; nothing under automation. The committed `scripts/check-tool-use.mjs` still uses
+  Scale lab as its old-frame sample and now fails ("frame v2; expected old"): the integrator moves that sample to a
+  HuG tool not yet rebuilt (Map reader, Borders lab or City lab). Not edited here (builder brief).
+- Reduced motion: the splits, the glides and the family's walk land at once with a short cross fade. Leaving for
+  Test yourself mid animation stops it; Explore comes back clean.
+- Sweep (`scripts/tools-v2/hug-scale-lab-sweep.mjs`, 16 states, light and dark, the 10 widths): 0 failures at every
+  width (about 750 checks a width; 360, 390, 430, 600, 1280, 1440, 1920 in the first run; 768, 820 and 1024 rerun after
+  the ratio card's line gap was widened and the dark ramp lightened). Includes a real drag of the units knob to Global,
+  a tap on "Regional", frames through a split (no labels until it ends, every dot in its drawn color) and a real drag
+  of the zoom knob.
+- Perf (CPU x4): 390 median 16.7 ms, p95 33.3 ms; 1440 median 16.7 ms, p95 33.4 ms.
+- Shots: `/mnt/user-data/outputs/hug-scale-lab-v2/shots/`; preview `/mnt/user-data/outputs/hug-scale-lab-v2/index.html`
+  (the base maps are fetched, so the preview opened from disk shows no maps).
 
 ## Not done, and what I am not happy with
 - The world map is small on phones (the world is wide); Country A takes the full width.
