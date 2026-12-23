@@ -770,10 +770,19 @@ a.mode-card .go{font:900 14px var(--font-ui);color:var(--accent-ink, var(--accen
 /* A timed exam on a phone (owner 2026-12-23): the time stays in sight under the exam bar, and the notes and keyboard
    cards are out of the way. */
 @media (max-width:900px){
-  #quizScreen:not(.nr-flat) :is(.r3-notes,.r3-kbd){display:none;}
-  #quizScreen:not(.nr-flat) .quiz-side{display:contents;}
-  #quizScreen:not(.nr-flat) #timerBar{order:-3;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nr-bar-h,56px));z-index:19;margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--white);box-shadow:var(--lift);}
-  #quizScreen:not(.nr-flat) .quiz-side > .progress-row{order:-2;}
-  #quizScreen:not(.nr-flat) .quiz-side > .progress-track{order:-1;margin-bottom:12px;}
-  #quizScreen:not(.nr-flat) .quiz-side > :is(.jump-row,.nav-row){order:3;margin-top:14px;}
+  .r3-focusbar-in{min-height:56px;padding-top:4px;padding-bottom:4px;box-sizing:border-box;gap:10px;}
+  .r3-fb-t small{display:none;}
+  .r3-fb-acts button,.r3-fb-t b{white-space:nowrap;}
+  .r3-fb-acts button{padding:9px 11px;font-size:13px;}
+  body .r3-exams > #quizScreen:not(.nr-flat) :is(.r3-notes,.r3-kbd){display:none;}
+  body .r3-exams > #quizScreen:not(.nr-flat) .quiz-side{display:contents;}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar{order:-3;position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:19;margin:0 0 10px;padding:8px 14px;border-radius:12px;align-items:center;justify-content:space-between;gap:12px;}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar[style*="block"]{display:flex !important;}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar .timer-row{display:block;margin:0;}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar .timer-row > span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar .time-remaining{font-size:24px;line-height:1.1;}
+  body .r3-exams > #quizScreen:not(.nr-flat) #timerBar .pace-line{margin:0;text-align:right;}
+  body .r3-exams > #quizScreen:not(.nr-flat) .quiz-side > .progress-row{order:-2;}
+  body .r3-exams > #quizScreen:not(.nr-flat) .quiz-side > .progress-track{order:-1;margin-bottom:12px;}
+  body .r3-exams > #quizScreen:not(.nr-flat) .quiz-side > :is(.jump-row,.nav-row){order:3;margin-top:14px;}
 }

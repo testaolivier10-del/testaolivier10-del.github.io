@@ -107,7 +107,7 @@
     if(!s || s.v !== 1) return null;
     if(course === 'ochem'){
       if(!s.ids || !s.ids.length) return null;
-      return { n: (s.choices || []).filter(function(c){ return c !== null; }).length, of: s.ids.length, left: s.deadline ? (typeof s.left === 'number' ? s.left : s.deadline - Date.now()) : 0 };
+      return { n: (s.choices || []).filter(function(c){ return c !== null; }).length, of: s.ids.length, left: s.deadline ? s.deadline - (s.savedAt || Date.now()) : 0 };
     }
     if(!s.qs || !s.fs || !(s.qs.length + s.fs.length)) return null;
     return { n: Object.keys(s.res || {}).length, of: s.section > 1 ? 0 : s.qs.length, left: s.limit && s.section !== 0 && s.section < 2.5 ? s.left : 0 };

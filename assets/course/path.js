@@ -893,7 +893,7 @@
     try{ k = D.exams && localStorage.getItem(KEY === 'nremt' ? 'nremt_inprogress_exam' : KEY + '_exam_run_v1'); }catch(e){}
     if(!h || !k) return;
     var s = document.createElement('script'); s.src = '/assets/open-work.js';
-    s.onload = function(){ window.LevlOpenWork.examCard(h, KEY, abs('')); }; document.head.appendChild(s);
+    s.onload = function(){ window.LevlOpenWork.examCard($('#lpSel') || h, KEY, abs('exams.html').replace('exams.html', '')); }; document.head.appendChild(s);
   }
   window.LevlPath = { course: KEY, open: function(){ if(D) openSetup(); } };
   fetch('/assets/path/' + KEY + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){

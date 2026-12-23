@@ -154,3 +154,21 @@ test('a lesson finished out of order counts as reached', () => {
   assert.equal(plan.maxTopicIndex, at[later.id]);
   assert.equal(E.makePlan('adaptive', {}).maxTopicIndex, at[later.id]);
 });
+
+/* "Every chapter" from the Practice panel (owner 2026-12-23): the one plan that leaves the frontier on purpose. */
+test('Every chapter: a first set takes at most two questions a chapter, across the course', () => {
+  for (const done of [0, 20]) {
+    const { E, b } = student(done);
+    const CU = b.window.OchemCurriculum;
+    const chapterOf = t => CU.MODULES.findIndex(m => m.topics.some(x => x.id === t));
+    for (let r = 0; r < 10; r++) {
+      const plan = E.spread(E.makePlan('adaptive', { count: 10 }));
+      assert.equal(plan.maxTopicIndex, undefined);
+      assert.equal(plan.first, done === 0);
+      const n = {};
+      serve(E, plan, 10).forEach(q => { const c = chapterOf(q.topic); n[c] = (n[c] || 0) + 1; });
+      assert.ok(Object.keys(n).length >= (done ? 4 : 5), `only ${Object.keys(n).length} chapters`);
+      assert.ok(Math.max(...Object.values(n)) <= (done ? 3 : 2), JSON.stringify(n));
+    }
+  }
+});

@@ -194,19 +194,27 @@
     var terms = tokenize(query), changed = false;
     if (!terms.length || !index.length) return '';
     var words = vocabulary(index), all = Object.keys(words);
-    var out = terms.map(function (t) {
+    var out = terms.map(function (t, k) {
       if (!/^[a-z]{4,}$/.test(t) || words[t]) return t;
-      var max = t.length < 6 ? 1 : 2, pick = '', score = Infinity;
+      var max = t.length < 6 ? 1 : 2, near = [];
       for (var i = 0; i < all.length; i++) {
         var w = all[i];
         if (w.indexOf(t) !== -1) return t; // part of a real word: the search already matches it
         var d = edits(t, w, max);
         if (d > max) continue;
         var s = d * 10 + (w[0] === t[0] ? 0 : 5) - Math.min(4, Math.log(words[w] + 1)) - (wordsOf.terms[w] ? 4 : 0);
-        if (s < score) { score = s; pick = w; }
+        near.push({ w: w, d: d, s: s });
       }
-      if (pick) changed = true;
-      return pick || t;
+      if (!near.length) return t;
+      changed = true;
+      near.sort(function (a, b) { return a.s - b.s; });
+      // Equally close words: the one that turns up most beside the rest of the search.
+      if (terms.length > 1) {
+        near = near.filter(function (x) { return x.d === near[0].d; }).slice(0, 5);
+        near.forEach(function (x) { x.n = rank(index, terms.map(function (o, i) { return i === k ? x.w : o; }).join(' '), { limit: 60 }).length; });
+        near.sort(function (a, b) { return b.n - a.n || a.s - b.s; });
+      }
+      return near[0].w;
     }).join(' ');
     return changed && rank(index, out, { limit: 1 }).length ? out : '';
   }
