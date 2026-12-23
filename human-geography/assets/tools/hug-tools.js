@@ -57,7 +57,7 @@
     "diffusion-lab": "Watch an idea spread and people move across Country A.",
     "frq-coach": "Practice writing what each task verb asks for.",
     "map-reader": "Read six kinds of maps and see what each one can hide.",
-    "model-studio": "See each model built one place at a time, then build it yourself.",
+    "model-studio": "See each model drawn, then a real place, then where it fails.",
     "population-lab": "Steer a country through the demographic transition.",
     "scale-lab": "See what changes with the scale of analysis, and what map scale means."
   },

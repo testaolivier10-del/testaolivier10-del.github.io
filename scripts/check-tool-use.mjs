@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The "was the tool used" events in a real browser (docs/analytics-plan.md, "Tool use"; the code is watchUse in
    assets/course/tool-studio.js). Three tools, one of each kind of mount:
-     - an old-frame course tool (AP Human Geography, Map reader, free; rebuilt last in the rollout, so tool branches never touch this list; Scale lab was the sample until its rebuild, 2026-12-23),
+     - an old-frame course tool (AP Human Geography, Borders lab, with Premium answered "yes" here only; Scale lab, then Map reader were the sample until their rebuilds, 2026-12-23),
      - the tools v2 flagship (AP Environmental Science, Water pollution, with Premium answered "yes" here only),
      - an NREMT tool (Formulary, rebuilt late in the rollout; the body map draws in 3D, too slow for a headless check), which is not in a tools/ folder.
    For each: a visitor opens it, presses on the stage several times, switches mode when the tool has modes, and
@@ -25,7 +25,7 @@ const MIME = {
   '.mp3': 'audio/mpeg', '.ico': 'image/x-icon',
 };
 const TOOLS = [
-  { path: '/human-geography/tools/map-reader.html', tool: 'aphug/map-reader', frame: 'old' },
+  { path: '/human-geography/tools/borders-lab.html', tool: 'aphug/borders-lab', frame: 'old', premium: true },
   { path: '/environmental-science/tools/water-pollution.html', tool: 'apenv/water-pollution', frame: 'v2', premium: true },
   { path: '/nremt/formulary.html', tool: 'nremt/formulary', frame: 'old' },
 ];

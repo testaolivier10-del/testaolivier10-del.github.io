@@ -526,3 +526,99 @@ opportunities, both named in "?"; the definitions of refugee, asylum seeker and 
 follow CED 2.11 in our words (please check against the CED). "?" mentions reverse hierarchical diffusion as a term
 some sources use (not drawn). The mixed drill now also draws relocation then contagious (movers carry the trait to
 one or two far cities, then it spreads around those, while the places by the hearth never get it).
+
+## hug-lean2-v2: Model studio cases and Map reader projections (tools v2, 2026-12-23)
+
+Model studio's "Where it fails" step and its Explore lens rest on real, dated cases written from memory (no live
+source was opened in this build). Each case is meant to break exactly one of the model's four assumptions; please
+check the facts and that no second assumption is also broken:
+- von Thünen: roses from Lake Naivasha, Kenya, flown to Dutch auctions (more than 6,000 km); the Explore real place is
+  Montevideo, Uruguay, from a 1973 study that found rough rings (E. Griffin, Geographical Review, from memory).
+- Burgess: Chicago and Lake Michigan (half rings); Los Angeles' many centers; Lima's edge settlements from the 1950s;
+  Detroit's car suburbs after 1950.
+- Hoyt: Chicago in the 1930s (wealthy along the lakeshore, industry along rail lines); Paris (wealthy center, poorer
+  suburbs at the edge, a common critique); Houston's several job centers.
+- Multiple nuclei: Los Angeles (downtown, port, Century City); Tysons, Virginia, as an edge city from the 1960s.
+- Latin American city: Mexico City's Paseo de la Reforma as the spine; Rio's Rocinha beside wealthy districts;
+  São Paulo's offices moving to Avenida Paulista and farther southwest.
+- African city: Johannesburg (grid CBD, mine belt, Soweto beyond the edge); Lagos' several business districts
+  (Lagos Island, Victoria Island, Ikeja); Kibera about 5 km from Nairobi's center.
+- Southeast Asian city: Jakarta (Kota and Glodok); Singapore's public housing and squatter areas cleared by the
+  1980s; Bangkok's offices along Sukhumvit Road.
+- Central place: the Noordoostpolder (Emmeloord and its villages; village shops closing as cars spread); the Swiss
+  Alps' valley towns.
+- Weber: smelting at Chuquicamata, Chile; chips shipped by air from Taiwan; US state tax breaks for car and battery
+  plants in the 2010s and 2020s.
+- Gravity: Toronto and Montreal (about 500 km); Seoul and Pyongyang (about 195 km, closed border); Vatican City (about
+  800 residents, millions of visitors).
+- Ravenstein: England's 1881 census; Syrians fleeing from 2011; Kerala to the Gulf since the 1970s; more than 700,000
+  Rohingya to Bangladesh in 2017.
+- Rostow: South Korea as a take-off example; Ghana and colonial trade ties (a critique, attributed); Bhutan's Gross
+  National Happiness; Qatar's oil and gas.
+- World system: Shanghai and rural Guizhou; North Korea's small trade; South Korea "often classed as" periphery in
+  the 1950s and core today (a critique that tiers change slowly is attributed to critics).
+- Demographic transition: Japan's deaths above births since the mid 2000s; Bangladesh's fertility from more than 6
+  to about 2 while mostly rural.
+- Epidemiologic transition: COVID-19 in 2020 and 2021; HIV/AIDS in Southern Africa; US county life expectancy gaps of
+  more than ten years; Japan's life expectancy about 84 (2023).
+Points of judgment: "Medicine, not daily life, decides the stage" and "Countries change tier only slowly" are
+assumptions as critics frame them, not as the authors wrote them; "Most people travel by foot, tram or train" is
+the Burgess model's period setting, used as an assumption. The cities in Explore and in "Read the map" are drawn as
+the model expects (not maps of the real places), and the real place is only named on the picture.
+
+Map reader: the projections are computed, not drawn by hand (Natural Earth outlines turned back from Equal Earth).
+Africa is about 14 times Greenland on the equal-area base (checked against 30.37 and 2.17 million km²); Mercator draws
+them about equal; Robinson uses its published table. The badges' words (Mercator keeps shape and compass direction,
+Gall-Peters keeps area, Robinson a compromise, the polar azimuthal equidistant map true distance and direction from
+the pole only) follow standard cartography texts; "Robinson keeps nothing exactly" is a simplification for students.
+The "data at the right scale" drill uses invented values on the world, Country A and the invented metro area.
+
+## hug-lean2-v3: Model studio review fixes (2026-12-23), new cases to check
+
+The review (`docs/tools-v2-reviews/hug2-review-2026-12-23.md`) asked for 8 "Where it fails" cases a model, two for each
+assumption, at least half real and dated. The new real cases below were written from memory (no live source opened);
+each is meant to break exactly one assumption. Please check the facts, the dates and that no second assumption breaks:
+- Changed by the review: Paris dropped from Hoyt (a sector city, not a fail; Houston is now the Explore fail);
+  "Medicine, not daily life, decides the stage" replaced (it reversed Omran's classical model) by "Getting richer moves
+  a country through the stages", and "Chronic diseases become the main killers" by "The change takes a century, as
+  in Western Europe" (pace, as the demographic transition's "England's pace"); "Infectious diseases fade and do not
+  return" reworded "Infections that fade do not come back". Lagos reworded (districts far apart). Japan "every year
+  since 2007"; Rohingya "from August 2017"; Kibera "a few km"; Singapore's squatters "cleared and rehoused by the end
+  of the 1980s"; South Korea "semi-periphery or core today (classifications differ)". Montevideo's study: Ernst
+  Griffin, "Testing the von Thünen theory in Uruguay", Geographical Review 63 (1973), per the reviewer's memory.
+- Demographic transition: Germany more deaths than births every year since 1972; South Korea's fertility about 6
+  (1960) to under 2 (mid 1980s); Kerala about 2 children per woman by about 1990, mostly rural, little industry.
+- Epidemiological: Japan's life expectancy about 52 (1947) to about 72 (1970); Sri Lanka about 70 by 1990 while
+  low-income; Costa Rica about 80 in 2019, close to the United States on a far lower income; US county gaps "in the
+  2010s".
+- Ravenstein: about 2 million Filipinos working abroad in 2022. (Rohingya now keys "economic reasons", since fleeing
+  violence breaks it; the counterflow wording was dropped.)
+- Von Thünen: frozen meat shipped from New Zealand to Britain from 1882; Egypt's farms in the Nile Valley and Delta
+  (2020s); the Randstad's farms near several big cities (2020s); Kenya's roses "since the 1990s".
+- Gravity: Lourdes (about 13,000 people, millions of visitors, 2010s); Manila call centers serving US customers since
+  the 2010s; Nicosia's dividing line closed to crossing until 2003; Seoul and Pyongyang "since 1953".
+- Central place: discount stores on rural US highways from the 1980s and main street closures; Sears, Roebuck's mail
+  order catalogs in the 1890s and early 1900s; most Australians in a few coastal cities (2020s); the Alps case now
+  dated by Christaller's 1933 book.
+- Burgess: Pittsburgh's rivers and hills (1800s); Dallas and Fort Worth, about 50 km apart, one metro since the 1950s;
+  immigrants settling first in suburbs of metros such as Atlanta and Washington, D.C., since the 1990s; Phoenix
+  growing after 1950 along roads and freeways.
+- Hoyt: Rocinha beside wealthy coastal districts (since the mid 1900s); most Singapore residents of many incomes in
+  public housing since the 1980s; Atlanta's offices spreading to Midtown, Buckhead and Perimeter Center since the 1980s.
+- Multiple nuclei: office work spread out by working from home in 2021 and 2022; HafenCity, Hamburg (from the 2000s)
+  facing the working port; La Défense built from 1958 outside Paris's city limits. The assumption now reads "The
+  business centers sit inside the city" (review should fix 12).
+- Latin American city: Santa Fe, Mexico City, on old sand mines and a dump, a business district from the 1990s;
+  Brasília (built 1956 to 1960) with satellite towns, not rings; São Paulo's offices "from the 1960s".
+- Southeast Asian city: Kuala Lumpur founded in 1857 as a tin mining town about 40 km inland; Manila's informal
+  settlers near the center (Tondo, 2010s); farmland around Bangkok built over, Suvarnabhumi Airport opened in 2006.
+- African city: Abuja, capital since 1991, planned around one central business district; Makoko in the Lagos Lagoon.
+- Weber: US scrap-based minimills such as Nucor's since the 1970s; Tesla's Nevada battery plant (2014) after more
+  than $1 billion in tax breaks; Taiwan's chips "since the 2000s".
+- Rostow: Andre Gunder Frank and dependency theory (1960s, attributed); Ghana's colonial rule until 1957 and cocoa
+  (attributed); Bhutan's constitution of 2008 and Gross National Happiness; Qatar since the 1990s; Botswana's
+  diamond-led growth from the 1970s.
+- World system: São Paulo state against the Northeast of Brazil (2010s); Singapore poor at independence in 1965 and
+  among the richest by the 2000s; Albania almost cut off from world trade in the 1980s, foreign loans banned.
+Map reader: Saudi Arabia and Somalia left out of the projections drill (their outlines measure about 10% and 24%
+under their true areas). Explore's travel time lines are invented and drawn as closed loops around the capital.
