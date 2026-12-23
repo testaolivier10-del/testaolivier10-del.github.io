@@ -249,3 +249,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | macro3 review (resumed after restart) | 278,422 | 31,651,736 |
 | 2026-12-23 | nremt3 fix round (resumed builder) | 719,222 | 32,370,958 |
 | 2026-12-23 | macro3 fix round (resumed builder) | 705,491 | 33,076,449 |
+| 2026-12-23 | macro3 recheck (resumed reviewer) | 305,751 | 33,382,200 |
