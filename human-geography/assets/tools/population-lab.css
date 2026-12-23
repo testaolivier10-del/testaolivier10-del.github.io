@@ -82,3 +82,76 @@
   .ls-root .ls-drill-stage .hug-pl-qfig .hug-plot{height:auto;width:100%;max-width:400px;}
   .ls-root .ls-drill-stage .hug-pl-qfig > svg{max-height:none;width:100%;}
 }
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-aphug-population-lab-brief.md)
+   .plx-*: the kit2 stage. One color per idea, everywhere: births blue, deaths red, natural increase the tint between
+   them; the three age groups (under 15 green, 15 to 64 blue, 65 and over purple) color the figures, the brackets
+   and the town's buildings (schools, workplaces, care homes); the marked generation gold (a notch gray). */
+.plx{--pl-paper:#F7F3EA;--pl-ink:#22201C;--pl-card:#FFFDF7;--pl-b:#1F63B5;--pl-d:#B3263E;--pl-gap:rgba(31,99,181,.16);
+  --pl-young:#2E8B57;--pl-work:#3A6FB0;--pl-old:#7B4BB8;--pl-mark:#E0A100;--pl-notch:#7A7468;--pl-band:rgba(60,52,40,.05);
+  --pl-sky:#E3EEF6;--pl-ground:#C9D9A8;--pl-road:#BFB4A0;--pl-bld:#E9E1D0;
+  display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .plx{--pl-paper:#1D2224;--pl-ink:#ECE8DE;--pl-card:#262B2D;--pl-b:#8DB8F0;--pl-d:#F08A9A;--pl-gap:rgba(141,184,240,.18);
+  --pl-young:#6FCF97;--pl-work:#8DB3E8;--pl-old:#C4A3EE;--pl-mark:#F2C14E;--pl-notch:#A8A296;--pl-band:rgba(230,222,205,.05);
+  --pl-sky:#1E2E3A;--pl-ground:#2F3E27;--pl-road:#4A4436;--pl-bld:#3A3A34;}
+.plx-scene{position:relative;flex:none;width:100%;min-height:440px;border-radius:14px;overflow:hidden;background:var(--pl-paper);color:var(--pl-ink);}
+.plx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.plx-svg text{font-family:var(--font-ui);font-weight:800;fill:var(--pl-ink);}
+.plx-fade{position:absolute;inset:0;pointer-events:none;background:var(--pl-paper);opacity:0;}
+.plx-fade.is-on{animation:plx-fade .3s ease-out;}
+@keyframes plx-fade{from{opacity:.8}to{opacity:0}}
+.plx-paper{fill:var(--pl-paper);}
+.plx-band{fill:var(--pl-band);} .plx-band.is-alt{fill:transparent;}
+.plx-grid{stroke:color-mix(in srgb,var(--pl-ink) 14%,transparent);stroke-width:1;}
+.plx-tk{fill:color-mix(in srgb,var(--pl-ink) 76%,transparent) !important;}
+.plx-stn{fill:color-mix(in srgb,var(--pl-ink) 80%,transparent) !important;}
+.plx-gap{fill:var(--pl-gap);}
+.plx-cbr{fill:none;stroke:var(--pl-b);stroke-width:3;stroke-linejoin:round;}
+.plx-cdr{fill:none;stroke:var(--pl-d);stroke-width:3;stroke-linejoin:round;}
+.plx-cbrl{fill:var(--pl-b) !important;} .plx-cdrl{fill:var(--pl-d) !important;}
+.plx-now{stroke:var(--pl-ink);stroke-width:1.5;stroke-opacity:.5;}
+.plx-dot{stroke:var(--pl-card);stroke-width:2;} .plx-dot.is-b{fill:var(--pl-b);} .plx-dot.is-d{fill:var(--pl-d);}
+.plx-pill rect{fill:var(--pl-card);stroke-width:2;} .plx-pill text{font-weight:900 !important;}
+.plx-pill.is-b rect{stroke:var(--pl-b);} .plx-pill.is-d rect{stroke:var(--pl-d);}
+.plx-road{fill:var(--pl-road);}
+.plx-scen *{stroke:color-mix(in srgb,var(--pl-ink) 45%,transparent);stroke-width:1;}
+.plx-hut{fill:#C9A46A;} .plx-house{fill:#D9B48A;} .plx-clinic{fill:#F4F1EA;} .plx-cross2{stroke:#C0392B !important;stroke-width:2.2 !important;fill:none;}
+.plx-fac{fill:#A9A39A;} .plx-tower{fill:#9DB0C4;}
+:root[data-theme="dark"] .plx-hut{fill:#8A7048;} :root[data-theme="dark"] .plx-house{fill:#8E7458;} :root[data-theme="dark"] .plx-clinic{fill:#C9C4B8;}
+:root[data-theme="dark"] .plx-fac{fill:#6E6A63;} :root[data-theme="dark"] .plx-tower{fill:#5B6C7E;}
+.plx-pyrbg{fill:var(--pl-card);fill-opacity:.7;stroke:color-mix(in srgb,var(--pl-ink) 12%,transparent);}
+.plx-axis{stroke:color-mix(in srgb,var(--pl-ink) 30%,transparent);stroke-width:1;}
+.plx-side{fill:color-mix(in srgb,var(--pl-ink) 80%,transparent) !important;}
+.plx-fig{stroke:none;} .plx-fig.is-young{fill:var(--pl-young);} .plx-fig.is-work{fill:var(--pl-work);} .plx-fig.is-old{fill:var(--pl-old);}
+.plx-hiband{fill:var(--pl-mark);fill-opacity:.26;} .plx-hiband.is-notch{fill:var(--pl-notch);fill-opacity:.24;}
+.plx-age{fill:color-mix(in srgb,var(--pl-mark) 60%,var(--pl-ink)) !important;font-weight:900 !important;} .plx-age.is-notch{fill:var(--pl-ink) !important;}
+.plx-brk{fill:none;stroke-width:2;} .plx-brk.is-young{stroke:var(--pl-young);} .plx-brk.is-work{stroke:var(--pl-work);} .plx-brk.is-old{stroke:var(--pl-old);}
+.plx-bl,.plx-bv{font-weight:900 !important;}
+.plx-bl.is-young,.plx-bv.is-young,.plx-tl.is-young{fill:color-mix(in srgb,var(--pl-young) 75%,var(--pl-ink)) !important;}
+.plx-bl.is-work,.plx-bv.is-work,.plx-tl.is-work{fill:color-mix(in srgb,var(--pl-work) 75%,var(--pl-ink)) !important;}
+.plx-bl.is-old,.plx-bv.is-old,.plx-tl.is-old{fill:color-mix(in srgb,var(--pl-old) 75%,var(--pl-ink)) !important;}
+.plx-sky{fill:var(--pl-sky);} .plx-sun{fill:#F2C14E;opacity:.85;} .plx-tree{fill:#5E9A5E;opacity:.7;} :root[data-theme="dark"] .plx-tree{fill:#3E6E3E;} .plx-ground{fill:var(--pl-ground);}
+.plx-b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .25s;}
+.plx-b.is-on{transform:scaleY(1);opacity:1;}
+@media (prefers-reduced-motion: reduce){ .plx-b{transition:opacity .2s;transform:none;} }
+.plx-bw{stroke:color-mix(in srgb,var(--pl-ink) 40%,transparent);stroke-width:1;}
+.plx-b.is-young .plx-bw{fill:color-mix(in srgb,var(--pl-young) 30%,var(--pl-bld));} .plx-b.is-young .plx-broof{fill:var(--pl-young);}
+.plx-b.is-work .plx-bw{fill:color-mix(in srgb,var(--pl-work) 30%,var(--pl-bld));}
+.plx-b.is-old .plx-bw{fill:color-mix(in srgb,var(--pl-old) 26%,var(--pl-bld));} .plx-b.is-old .plx-broof{fill:var(--pl-old);}
+.plx-win{fill:color-mix(in srgb,var(--pl-ink) 22%,transparent);} .plx-bell{fill:var(--pl-card);} .plx-cross{stroke:var(--pl-card);stroke-width:2;fill:none;}
+.plx-tl{font-weight:900 !important;}
+.plx-kind{position:absolute;display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--pl-card);border:1.5px solid color-mix(in srgb,var(--pl-ink) 22%,transparent);}
+.plx-kind button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--pl-ink);font:800 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap;}
+.plx-kind button[aria-pressed="true"]{background:var(--pl-mark);color:#1B1408;}
+.plx-kind[hidden],.plx-rows[hidden]{display:none;}
+.plx-rows{position:absolute;border:0;background:transparent;border-radius:10px;cursor:pointer;padding:0;}
+.plx-rows:focus-visible,.plx-kind button:focus-visible{outline:3px solid var(--pl-work);outline-offset:2px;}
+@media (max-width:640px){ .plx-kind button{font-size:12.5px;padding:0 10px;} }
+.plx .tk2-cause .is-stage{--cz:var(--pl-d);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-rni{--cz:var(--pl-b);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-dbl{--cz:var(--pl-b);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-cohort{--cz:var(--pl-mark);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-young{--cz:var(--pl-young);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-work{--cz:var(--pl-work);--cz-ink:var(--ink);}
+.plx .tk2-cause .is-old{--cz:var(--pl-old);--cz-ink:var(--ink);}
+.plx-ref .ls-h{margin-top:14px;}

@@ -87,7 +87,10 @@
   var VARIABLES = [
     { id: 'walk', name: 'Share of people who walk to work or school', short: 'walk to work or school', need: 'Which province should get new sidewalks first?' },
     { id: 'bike', name: 'Share of people who ride a bicycle each week', short: 'ride a bicycle each week', need: 'Which province should get new bike lanes first?' },
-    { id: 'bus', name: 'Share of people who take a bus to work or school', short: 'take a bus to work or school', need: 'Which province should get new bus routes first?' }
+    { id: 'bus', name: 'Share of people who take a bus to work or school', short: 'take a bus to work or school', need: 'Which province should get new bus routes first?' },
+    { id: 'garden', name: 'Share of homes with a vegetable garden', short: 'grow vegetables at home', need: 'Which province should get new community gardens first?' },
+    { id: 'library', name: 'Share of people who used a public library this year', short: 'used a public library this year', need: 'Which province should get a new library first?' },
+    { id: 'market', name: 'Share of people who shop at a weekly market', short: 'shop at a weekly market', need: 'Which province should get a new market hall first?' }
   ];
   var CLASSES = ['Under 25%', '25% to 49%', '50% to 74%', '75% or more'];
   function classOf(v){ return Math.max(0, Math.min(3, Math.floor(v / 25))); }
@@ -205,6 +208,7 @@
     { id: 'world-region', base: 'world', data: 'regional' },
     { id: 'world-one', base: 'world', data: 'global' },
     { id: 'region-country', base: 'region', data: 'national' },
+    { id: 'region-one', base: 'region', data: 'regional' },
     { id: 'a-province', base: 'country-a', data: 'local' },
     { id: 'a-one', base: 'country-a', data: 'national' }
   ];
@@ -224,6 +228,9 @@
     } else if(cs.id === 'region-country'){
       var c0 = r.int(0, 3);
       spec = { base: baseId, render: 'choropleth', invented: true, label: 'Map of ' + regionName + ' with each country shaded by its own value (invented data)', legendTitle: v.name + ' (percent)', classes: CLASSES, values: base ? byCountry(base, r, function(){ return c0; }, 2) : {} };
+    } else if(cs.id === 'region-one'){
+      var rv = r.int(12, 78); ds.regionValue = rv;
+      spec = { base: baseId, render: 'reference', invented: true, label: 'Map of ' + regionName + ' with one value for the whole region: ' + pct(rv) + ' (invented data)' };
     } else if(cs.id === 'a-province'){
       var pv = {}, mk = []; ds.provinces.forEach(function(p){ pv[p.id] = classOf(p.value); mk.push({ at: p.id, text: pct(p.value) }); });
       spec = { base: 'country-a', render: 'choropleth', invented: true, label: 'Country A with each of its eight provinces shaded by its own value (invented data)', legendTitle: v.name + ' (percent)', classes: CLASSES, values: pv, marks: mk };
@@ -234,7 +241,7 @@
     var data = cs.data, extentScale = EXTENT_SCALE[cs.base];
     var unitOpts = SCALES.map(function(s){ return UNIT[s]; });
     var unitWhy = SCALES.map(function(s){
-      if(s === data) return 'Right. ' + (data === 'global' ? 'There is one value, and it describes ' + UNIT.global + '.' : 'Each shaded area is ' + UNIT_SHORT[data] + ', so each value describes ' + UNIT_SHORT[data] + '.');
+      if(s === data) return 'Right. ' + (data === 'global' ? 'There is one value, and it describes ' + UNIT.global + '.' : cs.id === 'region-one' ? 'There is one value, and it describes the whole of ' + regionName + ', ' + UNIT_SHORT.regional + '.' : 'Each shaded area is ' + UNIT_SHORT[data] + ', so each value describes ' + UNIT_SHORT[data] + '.');
       if(s === extentScale) return 'That is the area the whole map covers (' + extentText + '). Look at what each shaded area is: ' + UNIT_SHORT[data] + '.';
       return 'Look at the shading and the legend again: each value is for ' + UNIT_SHORT[data] + ', not ' + UNIT_SHORT[s] + '.';
     });
@@ -243,14 +250,14 @@
       choiceStep('unit', 'What does each value on this map describe?', unitOpts, SCALES.indexOf(data), unitWhy, '5.A', { fixed: true }),
       scaleStep('scale', 'So what is the scale of analysis of these data?', data, slip, { right: 'Right: data for ' + UNIT_SHORT[data] + ' are at the ' + SCALE_WORD[data] + ' scale' + (slip ? ', even though the map shows ' + extentText + '.' : '.') })
     ];
-    var what = data === 'global' ? 'The map gives one value for the whole world: ' + pct(ds.world) + '.' : 'The map shows the ' + v.name.charAt(0).toLowerCase() + v.name.slice(1) + '.';
+    var what = data === 'global' ? 'The map gives one value for the whole world: ' + pct(ds.world) + '.' : cs.id === 'region-one' ? 'The map gives one value for the whole of ' + regionName + ': ' + pct(ds.regionValue) + ' of people ' + v.short + '.' : 'The map shows the ' + v.name.charAt(0).toLowerCase() + v.name.slice(1) + '.';
     return {
       type: 'identify', ctx: ctx.id, topic: ctx.topic, case: cs.id, data: data, baseId: baseId, extent: cs.base, map: spec,
       text: '<p><b>Invented data for practice.</b> ' + what + ' Read the legend first: what is one shaded area?</p>',
       steps: steps,
       solution: [
         'The map covers ' + extentText + '.',
-        data === 'global' ? 'There is one value, for the whole world.' : 'Each shaded area is ' + UNIT_SHORT[data] + ', so each value describes ' + UNIT_SHORT[data] + '.',
+        data === 'global' ? 'There is one value, for the whole world.' : cs.id === 'region-one' ? 'There is one value, for the whole of ' + regionName + '.' : 'Each shaded area is ' + UNIT_SHORT[data] + ', so each value describes ' + UNIT_SHORT[data] + '.',
         'The scale of analysis is the scale of the data: ' + SCALE_WORD[data] + '.' + (slip ? ' Not ' + SCALE_WORD[extentScale] + ': that is only the size of the map.' : '')
       ]
     };
@@ -299,19 +306,31 @@
     };
   }
 
-  /* chain: an authored link from one scale to another (data file contexts). */
+  /* chain: a real, dated case told as a chain of links across scales (data file: chain.nodes, each a step with its
+     scale and unit, and chain.steps, the clause that leads from one node to the next). A problem picks two nodes at
+     different scales: the scale of each, then the sentence that links them with every step between. Wrong
+     sentences: the chain run backward, a sentence that stops before the effect (or only explains the cause) and the
+     map scale mix-up. pairs(ch) lists every pair a context can ask. */
+  function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+  function chainLink(ch, i, j){ return cap(ch.nodes[i].text) + ', so ' + ch.steps.slice(i, j).join(', so ') + '.'; }
+  function pairs(ch){ var out = []; for(var i = 0; i < ch.nodes.length; i++) for(var j = i + 1; j < ch.nodes.length; j++) if(ch.nodes[i].scale !== ch.nodes[j].scale) out.push([i, j]); return out; }
   function chain(r, ctx){
-    var c = ctx.chain;
-    var opts = [{ t: c.link, w: 'Right. ' + c.linkWhy }].concat(c.wrong.map(function(x){ return { t: x.text, w: x.why }; }));
+    var ch = ctx.chain, pr = r.pick(pairs(ch)), i = pr[0], j = pr[1], a = ch.nodes[i], b = ch.nodes[j];
+    var link = chainLink(ch, i, j);
+    var opts = [{ t: link, w: 'Right. It starts from ' + a.text + ', names every step between, and ends at ' + b.text + '.' },
+      { t: cap(b.text) + ', so ' + a.text + '.', w: 'This runs the chain backward: ' + a.text + ' comes first, and ' + b.text + ' follows from it.' },
+      j - i >= 2 ? { t: chainLink(ch, i, j - 1), w: 'This is a true part of the chain, but it stops at ' + ch.nodes[j - 1].text + ' and never reaches ' + b.text + '.' }
+        : { t: cap(a.text) + ' because ' + a.why + '.', w: 'This only explains the cause. It never says how it leads to ' + b.text + ', so the link between the two scales is missing.' },
+      { t: 'Maps of ' + ch.place + ' are drawn at a larger map scale, so ' + b.text + '.', w: 'Map scale is the ratio between a map and the ground. It shows places in more or less detail; it causes nothing.' }];
     return {
-      type: 'chain', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>' + c.setup + '</p>',
+      type: 'chain', ctx: ctx.id, topic: ctx.topic, pair: [i, j],
+      text: '<p>' + ch.setup + '</p><p><b>Cause:</b> ' + a.text + '. <b>Effect:</b> ' + b.text + '.</p>',
       steps: [
-        scaleStep('from', 'At what scale is the cause, "' + c.cause.text + '"?', c.cause.scale, null, { unitText: c.cause.unit, practice: '5.A' }),
-        scaleStep('to', 'At what scale is the effect, "' + c.effect.text + '"?', c.effect.scale, null, { unitText: c.effect.unit, practice: '5.A' }),
-        choiceStep('link', 'Which sentence explains how the ' + SCALE_WORD[c.cause.scale] + ' cause leads to the ' + SCALE_WORD[c.effect.scale] + ' effect?', opts.map(function(o){ return o.t; }), 0, opts.map(function(o){ return o.w; }), '5.B')
+        scaleStep('from', 'At what scale is the cause, "' + a.text + '"?', a.scale, null, { unitText: a.unit, practice: '5.A' }),
+        scaleStep('to', 'At what scale is the effect, "' + b.text + '"?', b.scale, null, { unitText: b.unit, practice: '5.A' }),
+        choiceStep('link', 'Which sentence explains how the ' + SCALE_WORD[a.scale] + ' cause leads to the ' + SCALE_WORD[b.scale] + ' effect?', opts.map(function(o){ return o.t; }), 0, opts.map(function(o){ return o.w; }), '5.B')
       ],
-      solution: ['The cause, ' + c.cause.text + ', is ' + SCALE_WORD[c.cause.scale] + ': it is about ' + c.cause.unit + '.', 'The effect, ' + c.effect.text + ', is ' + SCALE_WORD[c.effect.scale] + ': it is about ' + c.effect.unit + '.', 'The link, with every step: ' + c.link]
+      solution: ['The cause, ' + a.text + ', is ' + SCALE_WORD[a.scale] + ': it is about ' + a.unit + '.', 'The effect, ' + b.text + ', is ' + SCALE_WORD[b.scale] + ': it is about ' + b.unit + '.', 'The link, with every step: ' + link]
     };
   }
 
@@ -324,7 +343,11 @@
     { id: 'world-map', text: 'a world map shaded country by country', scale: 'national', cover: 3, unit: 'one country' },
     { id: 'national', text: 'Country A\'s national census total', scale: 'national', cover: 1, unit: 'one country' },
     { id: 'province-map', text: 'a map of Country A shaded province by province', scale: 'local', cover: 1, unit: 'one province (part of a country)' },
-    { id: 'one-city', text: 'a household survey from one city in Country A', scale: 'local', cover: 0, unit: 'one city (part of a country)' }
+    { id: 'one-city', text: 'a household survey from one city in Country A', scale: 'local', cover: 0, unit: 'one city (part of a country)' },
+    { id: 'region-countries', text: 'a map of Country A\'s world region shaded country by country', scale: 'national', cover: 2, unit: 'one country' },
+    { id: 'neighbors-table', text: 'a table with one value for Country A and one for each of its four neighbors', scale: 'national', cover: 2, unit: 'one country' },
+    { id: 'region-one', text: 'one number for Country A\'s whole world region', scale: 'regional', cover: 2, unit: 'a world region (a group of countries)' },
+    { id: 'capital-map', text: 'a map of Country A\'s capital city shaded neighborhood by neighborhood', scale: 'local', cover: 0, unit: 'one neighborhood (part of a city)' }
   ];
   /* A source fits a question badly in exactly one way: its units are too big
      (coarse), or it covers too little ground (partial). Pairs with both or
@@ -339,18 +362,20 @@
   var LIMIT_MAP = 'The source\'s map scale is too small, so its numbers are less accurate.';
   var LIMIT_NONE = 'The source is at the scale the question needs, so scale is not a limitation.';
   function limit(r, ctx){
-    var q = r.pick(ctx.questions.filter(function(x){ return SOURCES.some(function(s){ return misfit(x, s); }); }));
-    var src = r.pick(SOURCES.filter(function(s){ return misfit(q, s); }));
+    var q0 = r.pick(ctx.questions.filter(function(x){ return SOURCES.some(function(s){ return misfit(x, s); }); }));
+    var src = r.pick(SOURCES.filter(function(s){ return misfit(q0, s); }));
+    // a question template names one of the invented variables ({v})
+    var v = r.pick(VARIABLES), q = { text: q0.text.replace('{v}', v.short), scale: q0.scale, unit: q0.unit, cover: q0.cover, tmpl: q0.text };
     var need = q.scale, have = src.scale, coarse = misfit(q, src) === 'coarse';
     var opts = [
       { t: coarse ? LIMIT_COARSE : LIMIT_FINE, w: 'Right. The question needs ' + SCALE_WORD[need] + ' data and the source is ' + SCALE_WORD[have] + ': ' + (coarse ? 'each of its values is too big a unit, so the differences the question is about are averaged away.' : 'it covers less ground than the question asks about, so it cannot stand for the whole.') },
       { t: coarse ? LIMIT_FINE : LIMIT_COARSE, w: coarse ? 'The source covers the whole area; the problem is that each value is for a unit bigger than the question asks about.' : 'The source\'s units are small enough; the problem is that it covers only part of the area the question asks about.' },
       { t: LIMIT_MAP, w: 'Map scale (the ratio) does not make a number more or less accurate. The limitation is the scale of analysis: the unit each value describes.' },
-      { t: LIMIT_NONE, w: coarse ? 'The question needs ' + SCALE_WORD[need] + ' data, but the source is ' + SCALE_WORD[have] + '.' : 'The source\'s units are small enough, but it covers only ' + (src.cover ? 'one country' : 'one city') + ', less ground than the question asks about.' }
+      { t: LIMIT_NONE, w: coarse ? 'The question needs ' + SCALE_WORD[need] + ' data, but the source is ' + SCALE_WORD[have] + '.' : 'The source\'s units are small enough, but it covers only ' + ['one city', 'one country', 'a few countries'][src.cover] + ', less ground than the question asks about.' }
     ];
     var srcUnit = src.unit;
     return {
-      type: 'limit', ctx: ctx.id, topic: ctx.topic, need: need, have: have, source: src.id,
+      type: 'limit', ctx: ctx.id, topic: ctx.topic, need: need, have: have, source: src.id, question: q.tmpl, variable: v.id,
       text: '<p>A planner asks: <b>' + q.text + '</b></p><p>The only source is ' + src.text + '.</p>',
       steps: [
         scaleStep('need', 'What scale of data does the question need?', need, null, { unitText: q.unit, practice: '5.A' }),
@@ -418,6 +443,6 @@
     UNIT: UNIT, UNIT_SHORT: UNIT_SHORT, REGIONS: REGIONS, REGION_BASES: REGION_BASES, PROVINCES: PROVINCES, VARIABLES: VARIABLES,
     CLASSES: CLASSES, CASES: CASES, SOURCES: SOURCES, misfit: misfit, LIMIT: { coarse: LIMIT_COARSE, fine: LIMIT_FINE, map: LIMIT_MAP, none: LIMIT_NONE },
     classOf: classOf, pct: pct, grp: grp, km: km, ratio: ratio, dataset: dataset, nationalOf: nationalOf, views: views, regionalSpec: regionalSpec,
-    ladder: ladder, top: top, bottom: bottom, range: range, generate: generate
+    ladder: ladder, top: top, bottom: bottom, range: range, generate: generate, pairs: pairs, chainLink: chainLink
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -80,12 +80,15 @@ test('scale-lab: the national figure weights provinces by people', () => {
 test('scale-lab: planted mistakes are caught', () => {
   const bad = JSON.parse(JSON.stringify(data));
   const ch = bad.contexts.find(c => c.id === 'chain-palm-oil');
-  ch.chain.effect.scale = 'global';
-  ch.chain.setup = ch.chain.setup.replace(/since the 1990s/, 'lately');
+  ch.chain.nodes.forEach(n => { n.scale = 'global'; });
+  ch.chain.setup = ch.chain.setup.replace(/Since the 1990s/, 'Lately').replace(/in the 2000s/, 'later').replace(/such as 2015/, 'like that');
+  const ch2 = bad.contexts.find(c => c.id === 'chain-aral');
+  ch2.chain.steps.pop();
   bad.contexts.find(c => c.id === 'limits').questions.push({ text: 'No question mark', scale: 'local', unit: 'x', cover: 0 });
   bad.intro += ' — ';
   const errs = check(bad, map);
-  assert.ok(errs.some(e => /different scales/.test(e)), 'cause and effect at one scale');
+  assert.ok(errs.some(e => /different scales/.test(e)), 'every node at one scale');
+  assert.ok(errs.some(e => /one step between/.test(e)), 'a missing step');
   assert.ok(errs.some(e => /dates the case/.test(e)), 'an undated case');
   assert.ok(errs.some(e => /ending in \?/.test(e)), 'a question without a question mark');
   assert.ok(errs.some(e => /em dash/.test(e)), 'an em dash');
@@ -94,4 +97,7 @@ test('scale-lab: planted mistakes are caught', () => {
   const orig = model.generate;
   model.generate = (r, c, t, b) => { const p = orig(r, c, t, b); if (p.type === 'mapscale') step(p, 'larger').correct = 1 - step(p, 'larger').correct; return p; };
   try { assert.ok(check(data, map).some(e => /larger key/.test(e))); } finally { model.generate = orig; }
+  // a chain whose key stops short is caught
+  model.generate = (r, c, t, b) => { const p = orig(r, c, t, b); if (p.type === 'chain') { const s = step(p, 'link'); s.correct = (s.correct + 2) % 4; } return p; };
+  try { assert.ok(check(data, map).some(e => /link key/.test(e))); } finally { model.generate = orig; }
 });
