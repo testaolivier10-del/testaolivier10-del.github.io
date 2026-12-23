@@ -71,6 +71,7 @@ export function recheck(p, c, w, errs) {
       // Well inside the band: one point either way keeps the stage.
       for (const [db, dd] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (stageHere(g.cbr + db, g.cdr + dd) !== st) bad(`rates ${g.cbr}/${g.cdr} sit on a stage boundary`);
       if (!right(p, 'stage').startsWith(`Stage ${st}:`)) bad(`stage key "${right(p, 'stage').slice(0, 12)}"`);
+      if (step(p, 'rni') && Math.abs(step(p, 'rni').cell.answer - (g.cbr - g.cdr) / 10) > 1e-9) bad(`stage rni key ${step(p, 'rni').cell.answer}`);
       if (step(p, 'stage').options.map(plain).map(x => x.slice(0, 7)).join() !== 'Stage 1,Stage 2,Stage 3,Stage 4,Stage 5') bad('stage options out of order');
       break;
     }

@@ -254,7 +254,11 @@
     if(st === 5) cdr = Math.max(cdr, cbr + 2);
     var text = '<p>' + name + ' (invented) has a crude birth rate of ' + cbr + ' and a crude death rate of ' + cdr + ' per 1,000 people a year. The dots show them on the demographic transition model.</p>';
     var order = [1, 2, 3, 4, 5];
+    // the rate of natural increase first (a number from the rates, so the problem's final answers differ), then the stage
+    var R0 = rni(cbr, cdr);
     var steps = [
+      num('rni', 'Rate of natural increase (RNI), as a percent', R0, 1, [{ value: cbr - cdr, why: 'That is natural increase per 1,000 people. A percent is per 100, so divide by 10.' }, { value: (cbr + cdr) / 10, why: 'Subtract the death rate from the birth rate; do not add them.' }, { value: (cdr - cbr) / 10, why: 'Birth rate minus death rate, in that order: births add people, deaths take them away.' }],
+        { unit: '%', hint: 'RNI (%) = (CBR − CDR) ÷ 10.' }),
       choice('stage', 'These rates are consistent with which stage of the demographic transition model?', order.map(function(k){ return [STAGES[k].name + ': ' + STAGES[k].tag, (k === st ? 'Right. ' : 'Not this one. ') + STAGES[k].what + (k === st ? '' : ' A birth rate of ' + cbr + ' and a death rate of ' + cdr + ' do not fit it.')]; }), { fixed: true, correct: st - 1 }),
       choice('cause', st === 1 ? 'What would move ' + name + ' toward stage 2?' : st === 2 ? 'What would move ' + name + ' toward stage 3?' : st === 3 ? 'What would move ' + name + ' toward stage 4?' : st === 4 ? 'What could move ' + name + ' toward stage 5?' : 'Why are deaths higher than births in ' + name + '?', st === 1 ? [
         ['Clean water, a steadier food supply and vaccines lower the death rate.', 'Right. In the model, deaths fall first while births stay high, so growth speeds up.'],
