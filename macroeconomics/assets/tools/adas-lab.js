@@ -157,12 +157,14 @@
     // One cue at a time, never on a label or a number: wide, a short one left of the AD knob's tag; on a phone, in
     // the town under the causes (Short run) or under the AD-AS graph (Phillips).
     function adKnobAt(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(E.xAt('down', cur().a, 7.7)), m.Y(7.7)]; }
-    var cueW = K.cue(layer, { key: 'apmacro-adx', text: 'Drag AD', side: 'left', at: function(){ var p = adKnobAt(); return [p[0] - 64, p[1]]; } });
-    var cueP = K.cue(layer, { key: 'apmacro-adx', text: 'Tap a cause, or drag AD', side: 'right', at: function(){ var t = Gm && Gm.town; return t ? [t.x0 + (t.x1 - t.x0) * 0.2, t.y0 + 52] : [0, 0]; } });
+    var cueW = K.cue(layer, { key: 'apmacro-adx', text: 'Tap a cause, or drag AD', side: 'right', at: function(){ var t = Gm && Gm.town; return t ? [t.x0 + 6, t.y0 + 22] : [0, 0]; } });
+    var cueWpc = K.cue(layer, { key: 'apmacro-adx', text: 'Drag AD or SRAS', side: 'right', at: function(){ var r = Gm && Gm.adas; return r ? [r.x + r.w * 0.55, r.y + r.w * 300 / 320 - 6] : [0, 0]; } });
+    var cueP = K.cue(layer, { key: 'apmacro-adx', text: 'Tap a cause, or drag AD', side: 'right', at: function(){ var t = Gm && Gm.town; return t ? [t.x0 + 4, t.y0 + 44] : [0, 0]; } });
     var cuePC = K.cue(layer, { key: 'apmacro-adx', text: 'Drag AD or SRAS above', side: 'right', at: function(){ var r = Gm && Gm.adas; return r ? [r.x + 12, r.y + r.w * 300 / 320 - 10] : [0, 0]; } });
-    var cueSR = { active: function(){ return cueW.active() || cueP.active() || cuePC.active(); }, place: function(){ [cueW, cueP, cuePC].forEach(function(c){ if(c.active()) c.place(); }); },
-      hide: function(u){ [cueW, cueP, cuePC].forEach(function(c){ if(c.active()) c.hide(u); }); },
-      show: function(){ return (st.tab === 'pc' ? (Gm && Gm.phone ? cuePC : cueW) : (Gm && Gm.phone ? cueP : cueW)).show(); } };
+    var CUES = [cueW, cueWpc, cueP, cuePC];
+    var cueSR = { active: function(){ return CUES.some(function(c){ return c.active(); }); }, place: function(){ CUES.forEach(function(c){ if(c.active()) c.place(); }); },
+      hide: function(u){ CUES.forEach(function(c){ if(c.active()) c.hide(u); }); },
+      show: function(){ return (st.tab === 'pc' ? (Gm && Gm.phone ? cuePC : cueWpc) : (Gm && Gm.phone ? cueP : cueW)).show(); } };
     var cueLR = K.cue(layer, { key: 'apmacro-adx-lr', text: 'Drag time forward', side: 'right', at: function(){ return Gm && Gm.time ? [Gm.time.x0 + (Gm.time.x1 - Gm.time.x0) * st.lr.t + 24, Gm.time.y] : [0, 0]; } });
     function cueNow(){ return st.tab === 'lr' ? cueLR : cueSR; }
     function hideCue(used){ if(cueSR.active()) cueSR.hide(used); if(cueLR.active()) cueLR.hide(used); }
@@ -178,7 +180,7 @@
       st.drag = false; var o = cur();
       // the exam shifts curves by whole steps: a released curve glides to the nearest one
       o.a = Math.round(o.a); o.s = Math.round(o.s); if(o === st) st.l = Math.round(st.l);
-      ease();
+      paint(); ease();
     }
     function applyCause(c){
       hideCue(true); tourDid('cause');
@@ -247,7 +249,7 @@
       // job centre (middle): the queue, one person per point of unemployment
       var jx0 = C.x0 + W * 0.5, jw = W * 0.19, jh = Math.min((gy - C.y0) * 0.36, 86 * k);
       o += '<rect class="adx-jobs" x="' + r1(jx0) + '" y="' + r1(gy - jh) + '" width="' + r1(jw) + '" height="' + r1(jh) + '" rx="3"/><rect class="adx-door" x="' + r1(jx0 + jw * 0.62) + '" y="' + r1(gy - jh * 0.55) + '" width="' + r1(jw * 0.24) + '" height="' + r1(jh * 0.55) + '"/>';
-      o += tx(jx0 + jw * 0.32, gy - jh + f + 3, 'Jobs', 'adx-sign', 'middle', f);
+      if(!ph) o += tx(jx0 + jw * 0.32, gy - jh + f + 3, 'Jobs', 'adx-sign', 'middle', f);
       var people = Math.round(n.u), pk = Math.min(1.8, k), pw = 8 * pk;
       for(var p = 0; p < people; p++){ var ppx = jx0 + jw * 0.62 - 4 - p * pw, ppy = gy + 1;
         if(ppx < jx0 - W * 0.1){ ppx = jx0 + jw * 0.62 - 4 - (p - Math.floor((jw * 0.62 + W * 0.1) / pw)) * pw; ppy = gy + 14 * pk; }
@@ -261,7 +263,10 @@
       var ws = P.map(function(p){ return tw(p[0], f) + 14; }), xs = P.map(function(p, j){ return p[2] - ws[j] / 2; });
       if(ph){ var gap = (W - 8 - ws[0] - ws[1] - ws[2]) / 2; xs = [C.x0 + 4, C.x0 + 4 + ws[0] + gap, C.x1 - 4 - ws[2]]; }
       else { xs[0] = clamp(xs[0], C.x0 + 4, C.x1); for(var j = 1; j < 3; j++) if(Math.abs(ys[j] - ys[j - 1]) < f + 10) xs[j] = Math.max(xs[j], xs[j - 1] + ws[j - 1] + 6); xs[2] = Math.min(xs[2], C.x1 - 4 - ws[2]); }
-      ys[0] = Math.max(ys[0], C.y0 + 15);
+      ys[0] = Math.max(ys[0], C.y0 + (ph ? 15 : 62));
+      // where the three signs would touch (a narrow town beside the graph), they flow in rows along the top
+      var hitP = false; for(var a1 = 0; a1 < 3; a1++) for(var b1 = a1 + 1; b1 < 3; b1++) if(xs[a1] < xs[b1] + ws[b1] + 6 && xs[b1] < xs[a1] + ws[a1] + 6 && Math.abs(ys[a1] - ys[b1]) < f + 14) hitP = true;
+      if(!ph && hitP){ var cx1 = C.x0 + 6, cy1 = C.y0 + 62; for(var q1 = 0; q1 < 3; q1++){ if(cx1 + ws[q1] > C.x1 - 6){ cx1 = C.x0 + 6; cy1 += f + 16; } xs[q1] = cx1; ys[q1] = cy1; cx1 += ws[q1] + 8; } }
       P.forEach(function(p, j){ var h = f + 9; o += '<g class="adx-pill ' + p[1] + '"><rect x="' + r1(xs[j]) + '" y="' + r1(ys[j] - h / 2) + '" width="' + r1(ws[j]) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + tx(xs[j] + ws[j] / 2, ys[j] + f * 0.36, p[0], '', 'middle', f) + '</g>'; });
       return o;
     }
@@ -282,11 +287,12 @@
         var stt = { shifts: sh, marks0: { x: Math.abs(st.sl) > 0.01 ? 'F1' : 'F' } };
         if(ok && moved && (st.a || st.s)) stt.eq = e;
         graphs += E.graph({ kind: 'adas' }, stt, Gm.graph, { label: 'AD-AS graph', cls: 'adx-g' + movCls(st) });
+        var lbx = E.boxes(graphs, Gm.graph);
         var m = E.map(Gm.graph);
         if(!(ok && moved && (st.a || st.s))) over += '<circle class="adx-now" cx="' + r1(m.X(e[0])) + '" cy="' + r1(m.Y(e[1])) + '" r="' + r1(5.5 * m.s) + '"/>';
         if(Math.abs(st.sl) > 0.01 && ok && Math.abs(e[0] - yf) > 0.3) over += '<text class="mac-gr-mark adx-yf2" x="' + r1(m.X(yf)) + '" y="' + r1(m.Y(0) + 26 * m.s) + '" text-anchor="middle" style="font-size:' + r1(12 * m.s) + 'px">Y<tspan dy="3" style="font-size:' + r1(10 * m.s) + 'px">F2</tspan></text>';
         var gapK = ok ? (e[0] < yf - 0.01 ? 'rec' : e[0] > yf + 0.01 ? 'inf' : '') : '';
-        if(gapK) over += gapBand(m, e[0], yf, gapK);
+        if(gapK) over += gapBand(m, e[0], yf, gapK, lbx);
         gTown.innerHTML = town(Gm.town, { x: e[0], n: n }, {});
         causeSR(e, yf, ok, gapK);
         label = 'Real GDP ' + money(n.gdp) + ' billion, price level ' + n.pl.toFixed(0) + ', unemployment ' + n.u.toFixed(1) + '%' + (gapK ? ', a ' + (gapK === 'rec' ? 'recessionary' : 'inflationary') + ' gap' : '');
@@ -298,10 +304,10 @@
         if(start || end) st2.eq = el;
         graphs += E.graph({ kind: 'adas' }, st2, Gm.graph, { label: 'AD-AS graph, the long run', cls: 'adx-g' + (start || end ? '' : ' adx-mv-SRAS') });
         var mm = E.map(Gm.graph);
-        if(!start) over += '<circle class="adx-e2" cx="' + r1(mm.X(e2[0])) + '" cy="' + r1(mm.Y(e2[1])) + '" r="' + r1(4.5 * mm.s) + '"/>' + (end ? '<text class="mac-gr-plabel adx-e2l" x="' + r1(mm.X(e2[0]) + (L0.a < 0 ? -13 : 13) * mm.s) + '" y="' + r1(mm.Y(e2[1]) + 4 * mm.s) + '" text-anchor="' + (L0.a < 0 ? 'end' : 'start') + '" style="font-size:' + r1(12 * mm.s) + 'px">E<tspan dy="3" style="font-size:' + r1(10 * mm.s) + 'px">2</tspan></text>' : '');
+        if(!start) over += '<circle class="adx-e2" cx="' + r1(mm.X(e2[0])) + '" cy="' + r1(mm.Y(e2[1])) + '" r="' + r1(4.5 * mm.s) + '"/>' + (end ? '<text class="mac-gr-plabel adx-e2l" x="' + r1(mm.X(e2[0]) + (L0.a < 0 ? -13 : 13) * mm.s) + '" y="' + r1(mm.Y(e2[1]) + (L0.a < 0 ? 14 : 16) * mm.s) + '" text-anchor="' + (L0.a < 0 ? 'end' : 'start') + '" style="font-size:' + r1(12 * mm.s) + 'px">E<tspan dy="3" style="font-size:' + r1(10 * mm.s) + 'px">2</tspan></text>' : '');
         if(!start && !end) over += '<circle class="adx-now" cx="' + r1(mm.X(el[0])) + '" cy="' + r1(mm.Y(el[1])) + '" r="' + r1(5.5 * mm.s) + '"/>';
         var gk = el[0] < 4.99 ? 'rec' : el[0] > 5.01 ? 'inf' : '';
-        if(start) over += gapBand(mm, el[0], 5, gk);
+        if(start) over += gapBand(mm, el[0], 5, gk, E.boxes(graphs, Gm.graph));
         var nn = nums(el[0], el[1], 5), wage = 20 - 0.8 * s;
         gTown.innerHTML = town(Gm.town, { x: el[0], n: nn }, { wage: wage });
         // the time track
@@ -333,13 +339,18 @@
     }
     // while a curve glides or is dragged its own label waits (it would land on another label between whole steps)
     function movCls(o){ var c = ''; if(st.drag || o.sa !== o.a) c += ' adx-mv-AD'; if(st.drag || o.ss !== o.s) c += ' adx-mv-SRAS'; if(o === st && (st.drag || st.sl !== st.l)) c += ' adx-mv-LRAS'; return c; }
-    function gapBand(m, x, yf, k){
+    function gapBand(m, x, yf, k, lbx){
       var a = Math.min(x, yf), b = Math.max(x, yf), y0 = m.Y(10), y1 = m.Y(0), wpx = m.X(b) - m.X(a), fs = 12 * m.s;
       // the label sits at the plot's top, left of LRAS (whose own label is right of its line at the top)
-      var t = k === 'rec' ? 'Recessionary gap' : 'Inflationary gap', w = tw(t, fs) + 12, cx = Math.min(m.X(a), m.X(yf)) - 6 * m.s - w / 2;
+      // the label sits at the plot's foot, centred on the band (the curves' labels are at the top and the right)
+      // the first place clear of every label the graph drew: the plot's foot under the band, then its top left of
+      // LRAS, then low on the left
+      var t = k === 'rec' ? 'Recessionary gap' : 'Inflationary gap', w = tw(t, fs) + 12, cands = [[(m.X(a) + m.X(b)) / 2, 0.7], [Math.min(m.X(a), m.X(yf)) - 6 * m.s - w / 2, 9.55], [m.X(0) + w / 2 + 6, 2.2], [m.X(0) + w / 2 + 6, 9.55]], cx = 0, gy0 = 0.7;
+      for(var ci = 0; ci < cands.length; ci++){ var c0 = clamp(cands[ci][0], m.X(0) + w / 2 + 4, m.X(10) - w / 2 - 4), yy = m.Y(cands[ci][1]), bx = [c0 - w / 2, yy - fs * 0.9, c0 + w / 2, yy + fs * 0.6];
+        if(!(lbx || []).some(function(q){ return q[0] < bx[2] + 5 && bx[0] < q[2] + 5 && q[1] < bx[3] + 5 && bx[1] < q[3] + 5; })){ cx = c0; gy0 = cands[ci][1]; break; } if(ci === 0){ cx = c0; gy0 = cands[0][1]; } }
       // the label sits in the plot's top band above the gap, clear of the curves' labels at the right edge
       return '<rect class="adx-gap is-' + k + '" x="' + r1(m.X(a)) + '" y="' + r1(y0) + '" width="' + r1(wpx) + '" height="' + r1(y1 - y0) + '"/>' +
-        '<g class="adx-gapl is-' + k + '"><rect x="' + r1(cx - w / 2) + '" y="' + r1(m.Y(9.55) - fs * 0.9) + '" width="' + r1(w) + '" height="' + r1(fs * 1.5) + '" rx="' + r1(fs * 0.75) + '"/>' + tx(cx, m.Y(9.55) + fs * 0.12, t, '', 'middle', r1(fs)) + '</g>';
+        '<g class="adx-gapl is-' + k + '"><rect x="' + r1(cx - w / 2) + '" y="' + r1(m.Y(gy0) - fs * 0.9) + '" width="' + r1(w) + '" height="' + r1(fs * 1.5) + '" rx="' + r1(fs * 0.75) + '"/>' + tx(cx, m.Y(gy0) + fs * 0.12, t, '', 'middle', r1(fs)) + '</g>';
     }
     function placeCtl(){
       var g = Gm, scale = 1;
@@ -358,23 +369,25 @@
     function causeSR(e, yf, ok, gapK){
       var c = CAUSES.filter(function(x){ return x.id === st.cause; })[0], parts = [];
       if(!ok){ cause.set([{ t: 'Moving…', role: 'muted' }]); return; }
-      if(!st.a && !st.s && !st.l){ cause.set([{ t: 'At full employment', role: 'lras' }, { t: 'drag a curve or tap a cause', role: 'muted' }]); cause.take(null); return; }
-      if(c) parts.push({ t: c.say, role: c.role });
-      if(st.l) parts.push({ t: 'LRAS ' + (st.l > 0 ? 'right' : 'left'), role: 'lras' });
-      if(st.a) parts.push({ t: 'AD ' + (st.a > 0 ? 'right' : 'left'), role: 'ad' });
-      if(st.s) parts.push({ t: 'SRAS ' + (st.s > 0 ? 'right' : 'left'), role: 'sras' });
+      if(!st.a && !st.s && !st.l){ cause.set([{ t: 'At full employment', role: 'lras' }, { t: 'drag a curve', role: 'muted' }]); cause.take(null); return; }
+      // a phone keeps the line to two rows: the pressed tile names the cause, and moved curves share one pill
+      var ph = Gm && Gm.phone, mvd = [];
+      if(c && !ph) parts.push({ t: c.say, role: c.role });
+      if(st.l) mvd.push({ t: 'LRAS ' + (st.l > 0 ? 'right' : 'left'), role: 'lras' });
+      if(st.a) mvd.push({ t: 'AD ' + (st.a > 0 ? 'right' : 'left'), role: 'ad' });
+      if(st.s) mvd.push({ t: 'SRAS ' + (st.s > 0 ? 'right' : 'left'), role: 'sras' });
+      if(ph && mvd.length > 1) parts.push({ t: mvd.map(function(p){ return p.t; }).join(', '), role: mvd[0].role }); else parts = parts.concat(mvd);
       var e0 = [5, 5], dy = e[0] - e0[0], dp = e[1] - e0[1];
-      parts.push({ t: 'real GDP ' + (Math.abs(dy) < 0.01 ? 'same' : dy > 0 ? 'up' : 'down') + ', price level ' + (Math.abs(dp) < 0.01 ? 'same' : dp > 0 ? 'up' : 'down'), role: 'out' });
-      parts.push({ t: gapK ? (gapK === 'rec' ? 'recessionary gap' : 'inflationary gap') : 'no gap: at full employment', role: gapK ? 'gap' : 'lras' });
+      parts.push({ t: 'real GDP ' + (Math.abs(dy) < 0.01 ? 'same' : dy > 0 ? 'up' : 'down') + ', ' + (ph ? 'PL ' : 'price level ') + (Math.abs(dp) < 0.01 ? 'same' : dp > 0 ? 'up' : 'down'), role: 'out' });
+      parts.push({ t: gapK ? (gapK === 'rec' ? 'recessionary gap' : 'inflationary gap') : 'no gap', role: gapK ? 'gap' : 'lras' });
       cause.set(parts);
       live.textContent = cause.text();
       cause.take(null);
     }
     function causeLR(L0, t, end, start, n, wage){
       var rec = L0.a < 0;
-      if(start){ cause.set([{ t: rec ? 'Recessionary gap' : 'Inflationary gap', role: 'gap' }, { t: 'unemployment ' + (rec ? 'above' : 'below') + ' the natural rate', role: 'out' }, { t: 'drag time forward', role: 'muted' }]); cause.take(null); return; }
-      var parts = [{ t: 'nominal wages ' + (rec ? 'fall' : 'rise') + ' to $' + wage.toFixed(2), role: 'wage' }, { t: 'SRAS shifts ' + (rec ? 'right' : 'left'), role: 'sras' }, { t: 'real GDP ' + money(n.gdp) + ' bn', role: 'out' }];
-      if(end) parts.push({ t: 'back at full employment', role: 'lras' });
+      if(start){ cause.set([{ t: rec ? 'Recessionary gap' : 'Inflationary gap', role: 'gap' }, { t: 'unemployment ' + (rec ? 'above' : 'below') + ' natural rate', role: 'out' }]); cause.take(null); return; }
+      var parts = [{ t: 'wages ' + (rec ? 'fall' : 'rise') + ' to $' + wage.toFixed(2), role: 'wage' }, { t: 'SRAS ' + (rec ? 'right' : 'left'), role: 'sras' }, { t: end ? 'back at full employment' : 'real GDP ' + money(n.gdp) + ' bn', role: end ? 'lras' : 'out' }];
       cause.set(parts);
       live.textContent = cause.text();
       if(end) cause.take('With no policy the economy returns to full employment on its own; only the price level changed (' + (rec ? 'lower' : 'higher') + ').');
@@ -383,8 +396,9 @@
       if(!ok){ cause.set([{ t: 'Moving…', role: 'muted' }]); return; }
       if(!o.a && !o.s){ cause.set([{ t: 'At point A', role: 'lras' }, { t: 'drag AD or SRAS', role: 'muted' }]); cause.take(null); return; }
       var parts = [];
-      if(o.a) parts.push({ t: 'AD ' + (o.a > 0 ? 'right' : 'left'), role: 'ad' }, { t: 'along SRPC: unemployment ' + (o.a > 0 ? 'down' : 'up') + ', inflation ' + (o.a > 0 ? 'up' : 'down'), role: 'out' });
-      if(o.s) parts.push({ t: 'SRAS ' + (o.s > 0 ? 'right' : 'left'), role: 'sras' }, { t: 'SRPC shifts ' + (o.s > 0 ? 'left' : 'right'), role: 'sras' });
+      if(o.a && o.s){ parts.push({ t: 'AD ' + (o.a > 0 ? 'right' : 'left') + ', SRAS ' + (o.s > 0 ? 'right' : 'left'), role: 'ad' }, { t: 'along SRPC', role: 'out' }, { t: 'SRPC shifts ' + (o.s > 0 ? 'left' : 'right'), role: 'sras' }); }
+      else if(o.a) parts.push({ t: 'AD ' + (o.a > 0 ? 'right' : 'left'), role: 'ad' }, { t: 'along SRPC: unemployment ' + (o.a > 0 ? 'down' : 'up') + ', inflation ' + (o.a > 0 ? 'up' : 'down'), role: 'out' });
+      else parts.push({ t: 'SRAS ' + (o.s > 0 ? 'right' : 'left'), role: 'sras' }, { t: 'SRPC shifts ' + (o.s > 0 ? 'left' : 'right'), role: 'sras' });
       cause.set(parts); live.textContent = cause.text();
       cause.take(null);
     }

@@ -969,7 +969,39 @@
       var str = G().svg(spec, state, { label: o.label });
       str = str.replace(/(<g class="mac-gr-c" data-curve="(\w+)">[\s\S]*?<\/g>)<text class="mac-gr-clabel /g, '$1<text class="mac-gr-clabel ek-c-$2 ')
         .replace(/<path class="mac-gr-curve is-old" d="([^"]*)"\/><text class="mac-gr-clabel is-old"/g, '<path class="mac-gr-curve is-old" d="$1"/><text class="mac-gr-clabel is-old ek-old"');
+      str = spread(str, r.w / B.W);
       return str.replace('<svg class="mac-graph-svg"', '<svg class="mac-graph-svg ek-graph' + (o.cls ? ' ' + o.cls : '') + '" x="' + r.x.toFixed(1) + '" y="' + r.y.toFixed(1) + '" width="' + r.w.toFixed(1) + '" height="' + h.toFixed(1) + '"');
+    }
+    /* The axis marks (PL1 and PL2, Y1 and Y2) of a shift of one step sit next to each other in the renderer; on a
+       tool's stage every label keeps 4 px from every other at any width, so two marks on one axis are moved apart
+       about their middle (the dashed guides still meet the axis at the true values), and an x axis title moves down
+       when a mark is under it. s: px per graph unit. Only econ.graph does this; the renderer is unchanged. */
+    function spread(str, s){
+      var B = G().BOX, gapU = 4 / s, re = /<text class="mac-gr-mark([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, marks = [];
+      while((m = re.exec(str))) marks.push({ all: m[0], cls: m[1], x: +m[2], y: +m[3], anc: m[4], body: m[5] });
+      var ys = marks.filter(function(k){ return k.anc === 'end' && Math.abs(k.x - (B.L - 4)) < 0.6; }).sort(function(a, b){ return a.y - b.y; });
+      for(var i = 1; i < ys.length; i++){ var need = 21 + gapU, d = ys[i].y - ys[i - 1].y; if(d < need){ var mv = (need - d) / 2; ys[i - 1].ny = (ys[i - 1].ny != null ? ys[i - 1].ny : ys[i - 1].y) - mv; ys[i].ny = ys[i].y + mv; } }
+      var xs = marks.filter(function(k){ return Math.abs(k.y - (B.T + B.PH + 13)) < 0.6; });
+      xs.forEach(function(k){ if(k.anc === 'end') k.nx = k.x - gapU / 2; else if(k.anc === 'start') k.nx = k.x + gapU / 2; });
+      marks.forEach(function(k){ if(k.ny == null && k.nx == null) return; str = str.replace(k.all, '<text class="mac-gr-mark' + k.cls + '" x="' + (k.nx != null ? k.nx : k.x).toFixed(1) + '" y="' + (k.ny != null ? k.ny : k.y).toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>'); });
+      // curve labels: one within 4 px of another label (SRAS2 under LRAS at the top) moves a line down or up
+      var lre = /<text class="mac-gr-(clabel|plabel)([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, labs = [];
+      while((m = lre.exec(str))) labs.push({ all: m[0], kind: m[1], cls: m[2], x: +m[3], y: +m[4], anc: m[5], body: m[6] });
+      function boxOf(k, y){ var main = k.body.replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(k.body) || [0, ''])[1], w = main.length * (k.kind === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x0 = k.anc === 'end' ? k.x - w : k.anc === 'middle' ? k.x - w / 2 : k.x; return [x0, y - 14, x0 + w, y + 7]; }
+      function near(a, b){ return a[0] < b[2] + gapU && b[0] < a[2] + gapU && a[1] < b[3] + gapU && b[1] < a[3] + gapU; }
+      var placed = labs.filter(function(k){ return k.kind === 'plabel'; }).map(function(k){ return boxOf(k, k.y); });
+      labs.filter(function(k){ return k.kind === 'clabel'; }).sort(function(a, b){ return a.y - b.y; }).forEach(function(k){
+        // a line down or up first, then sideways (dx), the nearest clear spot wins
+        var tries = [[0, 0], [0, 13], [0, -13], [0, 26], [0, -26], [0, 39], [0, -39], [-24, 0], [24, 0], [-24, 13], [24, 13], [-24, -13], [24, -13], [-48, 0], [48, 0]], ok = null, kx = k.x;
+        for(var t = 0; t < tries.length && ok == null; t++){ var y = k.y + tries[t][1], k2 = { body: k.body, kind: k.kind, anc: k.anc, x: k.x + tries[t][0] }; if(y < 16 || y > B.T + B.PH - 2) continue; var bx = boxOf(k2, y); if(bx[0] < 2 || bx[2] > B.W - 2) continue; if(!placed.some(function(p){ return near(p, bx); })){ ok = y; kx = k2.x; } }
+        if(ok == null){ ok = k.y; kx = k.x; }
+        placed.push(boxOf({ body: k.body, kind: k.kind, anc: k.anc, x: kx }, ok));
+        if(ok !== k.y || kx !== k.x) str = str.replace(k.all, '<text class="mac-gr-' + k.kind + k.cls + '" x="' + kx + '" y="' + ok.toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>');
+      });
+      // the x axis title: down a line when it would sit within 4 px of a mark under the axis (u_N under "Unemployment rate")
+      var ax = /<text class="mac-gr-alabel" x="([\d.]+)" y="([\d.]+)" text-anchor="end">([^<]*)<\/text>/.exec(str);
+      if(ax){ var tw0 = ax[3].length * 7.2, left = +ax[1] - tw0; if(xs.some(function(k){ var kx = k.nx != null ? k.nx : k.x; return kx + 16 > left - gapU; })) str = str.replace(ax[0], '<text class="mac-gr-alabel" x="' + ax[1] + '" y="' + (+ax[2] + 9).toFixed(1) + '" text-anchor="end">' + ax[3] + '</text>'); }
+      return str;
     }
     /* where a straight curve shifted by v sits at height lv (graph units) */
     function xAt(shape, v, lv){ return shape === 'down' ? 10 + v - lv : shape === 'up' ? lv + v : 5 + v; }
@@ -985,7 +1017,15 @@
         valuetext: o.valuetext, tag: o.tag, tagSide: o.tagSide || function(){ return 'up'; }, bounds: o.bounds, chipSide: o.chipSide,
         onStart: o.onStart, onInput: o.onInput, onEnd: o.onEnd });
     }
-    return { map: map, graph: graph, knob: knob, xAt: xAt };
+    /* boxes(str, r) -> [[x0, y0, x1, y1]] in stage px: where the labels of a graph econ.graph drew (curve labels,
+       point labels, axis marks) sit, estimated as spread() does, so a tool keeps its own words clear of them. */
+    function boxes(str, r){
+      var s = r.w / G().BOX.W, re = /<text class="mac-gr-(clabel|plabel|mark)[^"]*" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, out = [];
+      while((m = re.exec(str))){ var main = m[5].replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(m[5]) || [0, ''])[1], w = main.length * (m[1] === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x = +m[2], y = +m[3], x0 = m[4] === 'end' ? x - w : m[4] === 'middle' ? x - w / 2 : x;
+        out.push([r.x + x0 * s, r.y + (y - 14) * s, r.x + (x0 + w) * s, r.y + (y + 7) * s]); }
+      return out;
+    }
+    return { map: map, graph: graph, knob: knob, xAt: xAt, boxes: boxes };
   })();
   /* Motion off? (site toggle or the OS setting) */
   function reduced(){
