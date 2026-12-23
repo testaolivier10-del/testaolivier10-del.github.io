@@ -212,3 +212,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | hug3 builder (borders, city) | 681,329 | 19,232,506 |
 | 2026-12-23 | psych3 fix round | 458,760 | 19,691,266 |
 | 2026-12-23 | psych3 recheck | 236,344 | 19,927,610 |
+| 2026-12-23 | hug3 review | 307,418 | 20,235,028 |
