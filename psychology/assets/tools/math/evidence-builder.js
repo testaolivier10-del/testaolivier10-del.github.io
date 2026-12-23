@@ -79,6 +79,43 @@
     return cite ? 'According to Source ' + (k + 1) + ', ' + t + '.' : cap(t) + '.';
   }
 
+
+  /* ------------------------------------------------------------ dealing sources (tools v2 depth pass, 2026-12-23) */
+  /* A question carries a pool of five sources (data: pool, each with an id; concept links keyed by source id). Each
+     problem deals three of them in a random order as Sources 1 to 3, so the same question gives a new set to read
+     every time: only deals where some defensible claim is backed by two of the three, with two different concepts
+     available for them, are used. The dealt question has the shape the rest of this model always used (sources,
+     links keyed "0" to "2"), so score(), written() and generate() work unchanged; generate() returns it as p.built.
+     The refused "summary" claim is written from a dealt source ("Source 2 kept adults awake for 24 hours."). */
+  function dealtOk(ctx, srcs){
+    var claims = ctx.claims.filter(function(c){ return c.defensible; });
+    return claims.some(function(cl){
+      var sup = srcs.map(function(s, k){ return k; }).filter(function(k){ return srcs[k].supports.indexOf(cl.id) > -1; });
+      if(sup.length < 2) return false;
+      for(var i = 0; i < sup.length; i++) for(var j = 0; j < sup.length; j++) if(i !== j){
+        var fb = ctx.concepts.filter(function(c){ return c.links && c.links[srcs[sup[i]].id]; }), fc = ctx.concepts.filter(function(c){ return c.links && c.links[srcs[sup[j]].id]; });
+        if(fb.some(function(x){ return fc.some(function(y){ return y.id !== x.id; }); })) return true;
+      }
+      return false;
+    });
+  }
+  function deals(ctx){
+    var P = ctx.pool, out = [];
+    for(var a = 0; a < P.length; a++) for(var b = a + 1; b < P.length; b++) for(var c = b + 1; c < P.length; c++) if(dealtOk(ctx, [P[a], P[b], P[c]])) out.push([a, b, c]);
+    return out;
+  }
+  function deal(ctx, r){
+    if(!ctx.pool) return ctx;
+    var all = deals(ctx), pick = r.pick(all), srcs = M.shuffle(r, pick.map(function(i){ return ctx.pool[i]; }));
+    var pos = {}; srcs.forEach(function(s, k){ pos[s.id] = String(k); });
+    var out = {}; for(var key in ctx) if(key !== 'pool') out[key] = ctx[key];
+    out.sources = srcs; out.dealt = srcs.map(function(s){ return s.id; });
+    out.concepts = ctx.concepts.map(function(cn){ var c2 = {}; for(var k in cn) c2[k] = cn[k]; c2.links = {}; for(var id in cn.links) if(pos[id] != null) c2.links[pos[id]] = cn.links[id]; return c2; });
+    var sk = Math.floor(r() * 3);
+    out.claims = ctx.claims.map(function(cl){ if(!cl.summaryOf) return cl; var c2 = {}; for(var k in cl) c2[k] = cl[k]; c2.text = 'Source ' + (sk + 1) + ' ' + srcs[sk].did + '.'; return c2; });
+    return out;
+  }
+
   /* ------------------------------------------------------------ scoring */
   function claimOf(ctx, id){ return ctx.claims.filter(function(c){ return c.id === id; })[0] || null; }
   function conceptOf(ctx, id){ return ctx.concepts.filter(function(c){ return c.id === id; })[0] || null; }
@@ -163,13 +200,22 @@
   }
   function supporting(ctx, id){ var out = []; ctx.sources.forEach(function(s, k){ if(s.supports.indexOf(id) > -1) out.push(k); }); return out; }
   function fits(ctx, k){ return ctx.concepts.filter(function(c){ return c.links && c.links[String(k)]; }); }
-  function drillClaims(ctx){ return ctx.claims.filter(function(c){ return c.defensible && supporting(ctx, c.id).length >= 2; }); }
+  function drillClaims(ctx){ return ctx.claims.filter(function(c){ if(!c.defensible) return false; var sup = supporting(ctx, c.id); if(sup.length < 2) return false;
+    return sup.some(function(b){ return sup.some(function(cc){ return b !== cc && fits(ctx, b).some(function(x){ return fits(ctx, cc).some(function(y){ return y.id !== x.id; }); }); }); }); }); }
   /* Draw the claim, the B and C sources and the two concepts; the C concept
      differs from the B concept, so C(ii) can earn both points. */
   function plan(r, ctx){
-    var cl = r.pick(drillClaims(ctx)), sup = M.shuffle(r, supporting(ctx, cl.id)), b = sup[0], c = sup[1];
-    var bc = r.pick(fits(ctx, b)), cOk = fits(ctx, c).filter(function(x){ return x.id !== bc.id; });
-    return { claim: cl, b: b, c: c, bc: bc, cc: r.pick(cOk) };
+    // a claim, two of its sources and a concept for each, the two concepts different (C(ii) can then earn both points)
+    var cl = r.pick(drillClaims(ctx)), sup = M.shuffle(r, supporting(ctx, cl.id));
+    for(var i = 0; i < sup.length; i++) for(var j = 0; j < sup.length; j++){
+      if(i === j) continue;
+      var b = sup[i], c = sup[j], bcs = M.shuffle(r, fits(ctx, b));
+      for(var k = 0; k < bcs.length; k++){
+        var cOk = fits(ctx, c).filter(function(x){ return x.id !== bcs[k].id; });
+        if(cOk.length) return { claim: cl, b: b, c: c, bc: bcs[k], cc: r.pick(cOk) };
+      }
+    }
+    throw new Error('evidenceBuilder: no plan for claim ' + cl.id);
   }
   function stepClaim(r, ctx, cl){
     var others = ctx.claims.filter(function(c){ return !c.defensible; });
@@ -225,6 +271,8 @@
   function generate(r, ctx, type){
     type = type || 'full';
     if(TYPES.indexOf(type) < 0) throw new Error('evidenceBuilder: unknown type ' + type);
+    var built = ctx.pool ? deal(ctx, r) : null;
+    if(built) ctx = built;
     var nums = sources(ctx, r), pl = plan(r, ctx), steps = [], sol = [];
     if(type !== 'reasoning'){ steps.push(stepClaim(r, ctx, pl.claim)); sol.push('<b>A.</b> ' + pl.claim.text); }
     if(type === 'evidence'){
@@ -238,14 +286,14 @@
     var text = '<p><b>' + ctx.question + '</b></p>' + (type === 'reasoning'
       ? '<p>Your claim: ' + pl.claim.text + '</p><p>B(i): ' + evidence(ctx, nums, pl.b, true) + '</p><p>C(i): ' + evidence(ctx, nums, pl.c, true) + '</p>'
       : '<p>Read the three sources, then build the answer part by part.</p>');
-    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: sol, nums: nums,
-      given: { claim: pl.claim.id, b: pl.b, c: pl.c, bc: pl.bc.id, cc: pl.cc.id } };
+    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: sol, nums: nums, built: built || undefined,
+      given: { dealt: built ? built.dealt.join(',') : '', claim: pl.claim.id, b: pl.b, c: pl.c, bc: pl.bc.id, cc: pl.cc.id } };
   }
 
   M.register('evidenceBuilder', {
     TYPES: TYPES, TYPE_LABEL: TYPE_LABEL, PARTS: PARTS, NONE: NONE, rtxt: rtxt,
     sources: sources, result: result, evidence: evidence, score: score, written: written,
     claimOf: claimOf, conceptOf: conceptOf, restrictedOf: restrictedOf, isRestricted: isRestricted, nameOf: nameOf,
-    supporting: supporting, fits: fits, drillClaims: drillClaims, generate: generate
+    supporting: supporting, fits: fits, drillClaims: drillClaims, generate: generate, deal: deal, deals: deals
   });
 })(typeof window !== 'undefined' ? window : globalThis);

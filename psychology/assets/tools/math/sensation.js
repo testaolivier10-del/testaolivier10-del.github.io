@@ -61,6 +61,36 @@
   };
   function jnd(I, k){ return E({ fn: 'mul', args: [I, k] }); }
 
+
+  /* ------------------------------------------------ Explore models (tools v2, 2026-12-23) */
+  /* The three cone types' relative response to light of wavelength nm: bell curves at the usual peaks (S 420, M 534,
+     L 564 nm; Bowmaker and Dartnall, 1980), 0 to 1. A sketch with the right peaks and overlap, not measured curves. */
+  function cones(nm){
+    function g(mu, sd){ var z = (nm - mu) / sd; return Math.exp(-z * z / 2); }
+    return { S: g(420, 30), M: g(534, 45), L: g(564, 50) };
+  }
+  /* The two opponent channels for one wavelength, -1 to 1: rg > 0 red, < 0 green; by > 0 blue, < 0 yellow. Drawn
+     from where people see the unique hues (blue about 475 nm, green about 510, yellow about 575): the red-green channel
+     is 0 at unique blue and unique yellow, the blue-yellow channel 0 at unique green. A sketch of the outcome, not a
+     fitted model. */
+  function opponentOf(nm){
+    var rg, by = Math.tanh((510 - nm) / 32);
+    if(nm < 475) rg = 0.55 * Math.sin(Math.PI / 2 * Math.min(1, (475 - nm) / 70));
+    else if(nm <= 575) rg = -Math.sin(Math.PI * (nm - 475) / 100);
+    else rg = Math.sin(Math.PI / 2 * Math.min(1, (nm - 575) / 85));
+    return { rg: rg, by: by };
+  }
+  /* Where a tone bends the basilar membrane most: Greenwood's (1990) human map, f = 165.4 (10^(2.1 x) - 0.88), x the
+     fraction of the way from the apex. Returns the fraction of the way from the BASE (0 base, 1 apex). */
+  function membranePeak(f){ var x = Math.log(f / 165.4 + 0.88) / Math.LN10 / 2.1; return Math.max(0, Math.min(1, 1 - x)); }
+  /* How auditory nerve fibers can signal a tone's frequency: one fiber fires on every wave up to about 1,000 Hz;
+     fibers taking turns (the volley principle) keep pace up to about 4,000 Hz; above that the timing is lost and the
+     place on the membrane carries the pitch. */
+  function firing(f){ return f <= 1000 ? 'each' : f <= 4000 ? 'volley' : 'none'; }
+  /* Sensory adaptation: a receptor's firing rate t seconds after the stimulus last changed: from r0 down toward rInf
+     with time constant tau (a sketch; skin temperature receptors adapt over seconds to minutes). */
+  function adaptRate(t, r0, rInf, tau){ return rInf + (r0 - rInf) * Math.exp(-Math.max(0, t) / tau); }
+
   /* ------------------------------------------------ afterimages */
   var AFTER = { red: 'green', green: 'red', blue: 'yellow', yellow: 'blue', black: 'white', white: 'black' };
   var HEX = { red: '#D7263D', green: '#1B9E4B', blue: '#1F5FBF', yellow: '#F5C518', black: '#111111', white: '#FFFFFF' };
@@ -81,54 +111,146 @@
     proximity: { name: 'Proximity', look: 'Grouping things that are close together.' },
     similarity: { name: 'Similarity', look: 'Grouping things that look alike.' }
   };
-  /* Scenes the drills draw: each shows one cue or principle. */
+  /* Scenes the drills draw: each shows ONE cue or principle (tools v2 depth pass, 2026-12-23: at least four scenes
+     per cue, five per principle, so a student who keeps practising one kind keeps meeting new pictures). Every scene
+     was written so the other cues on offer do not fit it (no crowd photos that are also relative size, no crop rows
+     that are also texture). The first scene of each cue is the original one (its id kept). */
   var DEPTH_SCENES = [
     { id: 'road', cue: 'linear-perspective', text: 'A painting shows a straight road whose two edges come together at a point on the horizon.' },
+    { id: 'rails', cue: 'linear-perspective', text: 'A photo looks down a long, straight railroad track; the two rails seem to come closer together until they meet far away.' },
+    { id: 'hallway', cue: 'linear-perspective', text: 'In a drawing of a long school hallway, the lines where the walls meet the floor slant toward one point at the far end.' },
+    { id: 'bridge', cue: 'linear-perspective', text: 'A sketch of a long, straight bridge draws its two railings closer and closer together as the bridge stretches away.' },
+    { id: 'runway', cue: 'linear-perspective', text: 'A pilot’s photo of a runway shows its two straight edges drawing together toward the far end.' },
     { id: 'trees', cue: 'relative-size', text: 'A photo shows two oak trees of the same kind; one looks small and the other large, so the small one seems far away.' },
+    { id: 'cars', cue: 'relative-size', text: 'A street photo shows two cars of the same model; one takes up a tiny part of the picture, so it seems far down the street.' },
+    { id: 'adults', cue: 'relative-size', text: 'A painting shows two grown men, one drawn much smaller than the other; viewers see the small one as farther away, not as a tiny man.' },
+    { id: 'balloons', cue: 'relative-size', text: 'In a photo of identical hot-air balloons against a clear sky, the ones that look smallest seem the farthest away.' },
+    { id: 'gulls', cue: 'relative-size', text: 'Two seagulls of the same kind fly across a photo; the one with the much smaller image seems far behind the other.' },
     { id: 'hills', cue: 'interposition', text: 'In a drawing, a barn hides part of a silo, so the silo seems to be behind the barn.' },
+    { id: 'cards', cue: 'interposition', text: 'In a drawing, one playing card covers the corner of another, so the covered card looks farther back.' },
+    { id: 'cabin', cue: 'interposition', text: 'In a painting, a tall pine tree blocks part of a cabin, so the cabin seems to be behind the tree.' },
+    { id: 'teapot', cue: 'interposition', text: 'In a still-life painting, a teapot hides part of a cup, so the cup seems to sit behind the teapot.' },
+    { id: 'heads', cue: 'interposition', text: 'In a class photo, the front row’s heads hide parts of the back row, so the back row looks farther away.' },
     { id: 'field', cue: 'texture-gradient', text: 'A field of flowers looks coarse and detailed near the bottom of a photo and turns into a fine, dense blur toward the top.' },
+    { id: 'pebbles', cue: 'texture-gradient', text: 'A photo of a pebble beach shows large, separate stones at the bottom and a smooth, fine-grained surface near the top.' },
+    { id: 'bricks', cue: 'texture-gradient', text: 'A photo of a brick plaza shows big, clear bricks near the camera and tiny, tightly packed bricks farther off.' },
+    { id: 'lawn', cue: 'texture-gradient', text: 'Across a lawn, you can see single blades of grass near your feet, but far away the lawn looks like a smooth green carpet.' },
+    { id: 'ripples', cue: 'texture-gradient', text: 'A photo of a lake shows big, separate ripples near the shore and a fine, tightly packed ripple pattern far out.' },
     { id: 'mountains', cue: 'relative-clarity', text: 'On a hazy day, the mountains that look faint and bluish seem much farther away than the sharp, clear ones.' },
+    { id: 'fog', cue: 'relative-clarity', text: 'On a foggy morning, the trees at the far end of the park look blurry and pale, and they seem much farther away than the crisp trees nearby.' },
+    { id: 'skyline', cue: 'relative-clarity', text: 'From a hilltop, nearby houses look sharp, while the skyline in the distance looks hazy and faded, so it seems far off.' },
+    { id: 'painter', cue: 'relative-clarity', text: 'A landscape painter blurs and lightens the far hills so they look far behind the sharp, dark trees in front.' },
+    { id: 'clearday', cue: 'relative-clarity', text: 'On an unusually clear day, a far mountain looks sharp and detailed, and hikers judge it to be much closer than it is.' },
     { id: 'vr', cue: 'retinal-disparity', text: 'A virtual-reality headset shows each eye a slightly different picture of the same scene, and objects suddenly look three-dimensional.' },
-    { id: 'finger', cue: 'convergence', text: 'Bring a finger slowly toward your nose: your eyes cross more and more, and you can feel how close it is.' }
+    { id: 'movie3d', cue: 'retinal-disparity', text: 'At a 3D movie, the glasses send a slightly different image to each eye, and the picture seems to pop out of the screen.' },
+    { id: 'pencil', cue: 'retinal-disparity', text: 'Holding a pencil close, Mia looks at it with only her left eye, then only her right; it seems to jump sideways, and the jump is bigger the closer the pencil is.' },
+    { id: 'stereo', cue: 'retinal-disparity', text: 'An old stereoscope shows two nearly identical photos, one to each eye, and the scene looks deep and solid.' },
+    { id: 'robot', cue: 'retinal-disparity', text: 'A robot judges how close an object is by comparing how different the images from its two cameras, set a few inches apart, are.' },
+    { id: 'finger', cue: 'convergence', text: 'Bring a finger slowly toward your nose: your eyes cross more and more, and you can feel how close it is.' },
+    { id: 'bug', cue: 'convergence', text: 'Looking at a ladybug on the tip of his nose, Omar feels his eyes turn sharply inward, and he can tell the bug is very close.' },
+    { id: 'print', cue: 'convergence', text: 'As Ana brings a page of tiny print toward her face, her eyes turn inward more and more, a feeling her brain uses to judge the distance.' },
+    { id: 'catch', cue: 'convergence', text: 'As a ball is thrown straight at her face, a catcher’s eyes swing inward more and more, signaling how close it is.' },
+    { id: 'strain', cue: 'convergence', text: 'Your eye muscles work harder to turn both eyes inward toward a near object than toward a far one, and the brain reads that effort as distance.' }
   ];
   var GESTALT_SCENES = [
     { id: 'kanizsa', law: 'closure', text: 'Three black circles, each with a wedge cut out, are arranged so that you see a white triangle that is not actually drawn.' },
+    { id: 'gaps', law: 'closure', text: 'A circle is drawn with several small gaps in its outline, yet you see one complete circle.' },
+    { id: 'dashes', law: 'closure', text: 'A star made only of short, separate dashes still looks like one whole star.' },
+    { id: 'sign', law: 'closure', text: 'A shop sign has lost pieces of its letters, but you still read the word OPEN.' },
+    { id: 'face', law: 'closure', text: 'A few curved lines suggest the outline of a face, and you see the whole face though most of its edge is not drawn.' },
     { id: 'vase', law: 'figure-ground', text: 'In a famous picture you see either a white vase or two dark faces in profile, switching back and forth.' },
+    { id: 'moth', law: 'figure-ground', text: 'A gray moth resting on gray tree bark is hard to see until you pick it out from the bark around it.' },
+    { id: 'arrow', law: 'figure-ground', text: 'In a company logo, most people see only the letters until someone points out a white arrow formed by the empty space between two of them.' },
+    { id: 'trunks', law: 'figure-ground', text: 'A drawing shows two dark tree trunks, and the white space between them can also be seen as a face in profile.' },
+    { id: 'snow', law: 'figure-ground', text: 'A white rabbit in deep snow is nearly invisible until it moves and stands out from the snow behind it.' },
     { id: 'pairs', law: 'proximity', text: 'Eight dots are spaced so that they look like four pairs, because each two dots sit close together.' },
-    { id: 'rows', law: 'similarity', text: 'In a grid of evenly spaced dots, the rows alternate between filled and hollow dots, so you see rows rather than columns.' }
+    { id: 'desks', law: 'proximity', text: 'Twelve identical desks are pushed into three tight clusters, and you see three groups of four.' },
+    { id: 'gridrows', law: 'proximity', text: 'Identical dots sit much closer together side to side than up and down, so you see rows, not columns.' },
+    { id: 'words', law: 'proximity', text: 'You read “the cat sat” as three words, not nine letters, because the letters of each word sit close together with gaps between words.' },
+    { id: 'busstop', law: 'proximity', text: 'At a bus stop, five people stand close together and one stands far off; you see a group of five and one person alone.' },
+    { id: 'rows', law: 'similarity', text: 'In a grid of evenly spaced dots, the rows alternate between filled and hollow dots, so you see rows rather than columns.' },
+    { id: 'jerseys', law: 'similarity', text: 'Players are scattered all over a soccer field, but you group them into two teams by the color of their jerseys.' },
+    { id: 'shapes', law: 'similarity', text: 'An evenly spaced grid mixes circles and squares, one shape per column, so you see columns of circles and columns of squares.' },
+    { id: 'plus', law: 'similarity', text: 'In an evenly spaced block of X’s, a few O’s placed in the shape of a plus sign stand out as one shape.' },
+    { id: 'tulips', law: 'similarity', text: 'In a garden with red and yellow tulips planted at even spacing, the red ones seem to form a single wavy line.' }
   ];
+  /* Sensory adaptation (the receptors respond less: the sensation itself fades, even when you try to notice it) and
+     habituation (attention stops responding: the stimulus is still sensed when you listen for it). Each scene says
+     which, so the twin is never a second right answer. */
   var ADAPT = [
     { id: 'pool', kind: 'adapt', text: 'Maya jumps into a cool pool and gasps. Ten minutes later the water feels comfortable, though its temperature has not changed.' },
     { id: 'perfume', kind: 'adapt', text: 'Ben stops smelling his own cologne a few minutes after putting it on, but his friends still notice it.' },
     { id: 'watch', kind: 'adapt', text: 'Ana no longer feels her watch on her wrist after wearing it for a while.' },
-    { id: 'fridge', kind: 'habituate', text: 'A new hum from the refrigerator annoys Leo at first, but after a week he stops paying attention to it, though he can still hear it if he listens.' }
+    { id: 'bakery', kind: 'adapt', text: 'An hour into her shift, Rosa cannot smell the bread in the bakery even when she tries, though customers notice it the moment they walk in.' },
+    { id: 'bath', kind: 'adapt', text: 'The bath water feels very hot when Liam first gets in; a few minutes later it feels just warm, though a thermometer shows it has barely cooled.' },
+    { id: 'chips', kind: 'adapt', text: 'The first chips taste very salty to Kim, but after several, the salt seems much weaker, though every chip has the same amount.' },
+    { id: 'ring', kind: 'adapt', text: 'A new ring feels heavy on Tia’s finger the first morning; by afternoon she cannot feel it at all, even when she thinks about it.' },
+    { id: 'fridge', kind: 'habituate', text: 'A new hum from the refrigerator annoys Leo at first, but after a week he stops paying attention to it, though he can still hear it if he listens.' },
+    { id: 'clock', kind: 'habituate', text: 'A ticking clock bothers Ava her first night in a new room; a week later she no longer notices it, but she hears every tick when she listens for it.' },
+    { id: 'traffic', kind: 'habituate', text: 'After a month in a city apartment, Jon no longer reacts to the street traffic below, though he hears it clearly whenever he stops to listen.' },
+    { id: 'train', kind: 'habituate', text: 'People who live by the tracks stop reacting to passing trains, yet when a visitor asks about the noise, they hear the train clearly.' },
+    { id: 'fan', kind: 'habituate', text: 'Max stops noticing the whir of his laptop fan while he works, but he hears it right away when a friend asks what that noise is.' },
+    { id: 'drip', kind: 'habituate', text: 'Nia ignores a slowly dripping faucet after a few days, but the drip is easy to hear the moment she pays attention to it.' }
   ];
+  /* Theories of vision, hearing and pain: at least five scenes each (vision and hearing are their own kinds now).
+     Hearing scenes use pitches at which only one theory is the textbook answer: low pitches (under about 1,000 Hz,
+     where nerve firing can match the wave) for frequency theory, high pitches (above about 5,000 Hz) for place theory;
+     the middle range, where both work (with the volley principle), is left out. */
   var THEORY = [
     { id: 'rg-blind', key: 'trichromatic', text: 'Jamal cannot tell red from green apples. One of the three types of cones in his retinas does not work normally.' },
+    { id: 'pixels', key: 'trichromatic', text: 'Up close, a phone screen is made only of tiny red, green and blue dots, yet together they show every color Eva sees.' },
+    { id: 'spotlights', key: 'trichromatic', text: 'On a stage, red, green and blue spotlights overlap; where all three meet, the audience sees white.' },
+    { id: 'camera', key: 'trichromatic', text: 'A camera maker copies the eye by giving each pixel three sensors, one each for short, medium and long wavelengths of light.' },
+    { id: 'missing-s', key: 'trichromatic', text: 'Dev was born without working short-wavelength cones, so some colors that his friends tell apart easily look the same to him.' },
     { id: 'flag', key: 'opponent', text: 'After staring at a green, black and yellow flag, Priya looks at a white wall and sees a red, white and blue flag.' },
+    { id: 'red-dot', key: 'opponent', text: 'After staring at a red dot for 30 seconds, Ken looks at a white wall and sees a green dot.' },
+    { id: 'reddish-green', key: 'opponent', text: 'People can imagine a bluish green or a yellowish red, but nobody can picture a reddish green or a bluish yellow.' },
+    { id: 'negative', key: 'opponent', text: 'After staring at a photo negative of a face for 30 seconds, Zoe looks at a blank wall and briefly sees the face in its normal colors.' },
+    { id: 'pathway', key: 'opponent', text: 'Beyond the retina, a neuroscientist finds cells that fire faster to yellow light and slower to blue light.' },
     { id: 'night', key: 'rods', text: 'Walking outside on a moonless night, Sam can see shapes but no colors, and sees a faint star better by looking slightly to the side of it.' },
+    { id: 'theater', key: 'rods', text: 'Walking into a dark movie theater, Ali at first sees almost nothing; after several minutes he can make out the seats, but only in shades of gray.' },
+    { id: 'sidestar', key: 'rods', text: 'Stargazers learn to look a little to the side of a faint star, so its light falls away from the center of the retina, onto the cells that work in dim light.' },
+    { id: 'midnight', key: 'rods', text: 'In the garden at midnight, Rosa can see the shapes of the flowers but cannot tell the red roses from the yellow ones.' },
+    { id: 'dusk', key: 'rods', text: 'A patient with a rare retinal disease sees well in daylight but is nearly blind at dusk and at night.' },
     { id: 'detail', key: 'cones', text: 'Reading small print in bright light, Lena uses the center of her retina, packed with the cells that see fine detail and color.' },
+    { id: 'sign', key: 'cones', text: 'To read a street sign far away, Nate looks straight at it in daylight, so its image falls on the fovea, where the cells for sharp detail are packed.' },
+    { id: 'leaves', key: 'cones', text: 'At noon in bright sun, Ivy can tell apart dozens of shades of green in the leaves.' },
+    { id: 'jeweler', key: 'cones', text: 'Under a bright lamp, a jeweler looks straight at a ring to see tiny scratches and the exact color of its stone.' },
+    { id: 'paint', key: 'cones', text: 'Under the bright lights of a paint store, Leo can tell two blues apart that looked the same in his dim hallway.' },
     { id: 'high', key: 'place', text: 'A high-pitched whistle makes hair cells near the base of the cochlea vibrate most.' },
+    { id: 'tone8k', key: 'place', text: 'An 8,000 Hz tone makes the basilar membrane bend most at one spot near the base of the cochlea, and that spot tells the brain the pitch.' },
+    { id: 'factory', key: 'place', text: 'Years of loud factory noise damage the hair cells near the base of the cochlea, and the worker loses hearing only for high-pitched sounds.' },
+    { id: 'implant', key: 'place', text: 'A cochlear implant sends high-pitched sounds to electrodes near the base of the cochlea and lower ones to electrodes deeper inside.' },
+    { id: 'trill', key: 'place', text: 'A bird’s 10,000 Hz trill is heard because hair cells at one narrow spot near the base of the cochlea respond most strongly.' },
     { id: 'low', key: 'frequency', text: 'A very low hum makes the whole basilar membrane vibrate, and the auditory nerve fires at the same rate as the sound wave.' },
+    { id: 'bass', key: 'frequency', text: 'A 100 Hz bass note makes auditory nerve fibers fire about 100 times a second, in step with the sound wave.' },
+    { id: 'hum60', key: 'frequency', text: 'The 60 Hz hum of a refrigerator is signaled by nerve impulses that match the wave: about 60 bursts a second.' },
+    { id: 'tuba', key: 'frequency', text: 'When a tuba plays a low 50 Hz note, the whole basilar membrane vibrates, and the pitch is signaled by how fast the nerve fires.' },
+    { id: 'drum', key: 'frequency', text: 'A deep 80 Hz drumbeat makes the auditory nerve send about 80 impulses every second, one with each wave.' },
     { id: 'phantom', key: 'phantom', text: 'Months after his leg was amputated, Carlos still feels sharp pain in his missing foot.' },
-    { id: 'rub', key: 'gate', text: 'After bumping her elbow, Ruth rubs it hard, and the pain eases.' }
+    { id: 'itch', key: 'phantom', text: 'Years after losing her arm in an accident, Lena sometimes feels an itch on fingers that are no longer there.' },
+    { id: 'toes', key: 'phantom', text: 'After surgery removed his lower leg, Marco still feels his missing toes curling.' },
+    { id: 'rub', key: 'gate', text: 'After bumping her elbow, Ruth rubs it hard, and the pain eases.' },
+    { id: 'shake', key: 'gate', text: 'After shutting his finger in a door, Jae shakes his hand hard, and the throbbing feels weaker.' },
+    { id: 'shot', key: 'gate', text: 'A nurse firmly rubs the skin next to the spot while giving a shot, and the child feels less pain.' },
+    { id: 'tens', key: 'gate', text: 'A small device sends gentle tingling pulses to the skin over a sore back, and the pain eases.' }
   ];
   var THEORY_NAME = { trichromatic: 'Trichromatic theory', opponent: 'Opponent-process theory', rods: 'Rods', cones: 'Cones', place: 'Place theory', frequency: 'Frequency theory', phantom: 'Phantom limb sensation', gate: 'Gate-control theory' };
   var THEORY_WHY = {
-    trichromatic: 'Three kinds of cones (red, green and blue sensitive) combine to give every color; if one kind fails, some colors look alike.',
-    opponent: 'Cells are paired as red-green, blue-yellow and black-white; tiring one side by staring makes its opponent show up as an afterimage.',
+    trichromatic: 'Three kinds of cones (most sensitive to short, medium and long wavelengths) combine to give every color; if one kind fails, some colors look alike.',
+    opponent: 'Cells after the cones are paired as red-green, blue-yellow and black-white; tiring one side by staring makes its opponent show up as an afterimage.',
     rods: 'Rods work in dim light and see no color; there are more of them away from the center of the retina.',
     cones: 'Cones need bright light and give color and fine detail; they are packed in the fovea.',
     place: 'Different pitches make different places on the basilar membrane vibrate most: high pitches near the base.',
-    frequency: 'For low pitches, the nerve fires at the same rate as the sound wave (volley theory extends this to higher pitches).',
+    frequency: 'For low pitches, the nerve fires at the same rate as the sound wave (the volley principle extends this to higher pitches).',
     phantom: 'The brain still has a map of the missing limb and can produce sensations, including pain, from it.',
     gate: 'Signals from touch and rubbing can close a “gate” in the spinal cord, so fewer pain signals reach the brain.'
   };
   var THEORY_NEAR = { trichromatic: ['opponent', 'cones', 'rods'], opponent: ['trichromatic', 'rods', 'cones'], rods: ['cones', 'trichromatic', 'opponent'], cones: ['rods', 'trichromatic', 'opponent'],
     place: ['frequency', 'gate', 'trichromatic'], frequency: ['place', 'gate', 'opponent'], phantom: ['gate', 'place', 'opponent'], gate: ['phantom', 'frequency', 'place'] };
-
+  var VISION = ['trichromatic', 'opponent', 'rods', 'cones'], HEARING = ['place', 'frequency'];
   /* ----------------------------------------------------------- drills */
-  var SK = { outcome: '1.A', rate: '3.B', criterion: '1.A', jnd: '3.B', notice: '1.A', thresh: '3.A', what: '1.A', color: '1.A', theory: '1.A', kind: '1.A', cue: '1.A', law: '1.A', mono: '1.A', other: '1.A' };
+  var SK = { outcome: '1.A', rate: '3.B', criterion: '1.A', jnd: '3.B', notice: '1.A', thresh: '3.A', what: '1.A', color: '1.A', theory: '1.A', kind: '1.A', cue: '1.A', law: '1.A', mono: '1.A', other: '1.A', where: '1.A' };
   function step(key, label, o){ var s = { key: key, label: label, practice: SK[key] || '1.A' }; for(var k in o) s[k] = o[k]; return s; }
   function num(key, label, answer, d, o){
     o = o || {};
@@ -183,13 +305,14 @@
   }
 
   function genWeber(r, c){
-    var sense = r.pick(c.senses || ['weight']), W = WEBER[sense], base = r.pick(c.bases || [50, 100, 200, 250, 500]);
-    var I = sense === 'pitch' ? r.pick([200, 500, 1000, 2000]) : base, j = jnd(I, W.k);
-    var add = r.pick([E({ fn: 'mul', args: [j, 0.5] }), E({ fn: 'mul', args: [j, 1.5] }), E({ fn: 'mul', args: [j, 2] }), E({ fn: 'mul', args: [j, 0.4] })]);
+    var sense = r.pick(c.senses || ['weight']), W = WEBER[sense], base = r.pick(c.bases || [40, 50, 80, 100, 150, 200, 250, 300, 400, 500, 600, 800]);
+    var I = sense === 'pitch' ? r.pick([200, 400, 500, 800, 1000, 2000]) : base, j = jnd(I, W.k);
+    var add = r.pick([E({ fn: 'mul', args: [j, 0.5] }), E({ fn: 'mul', args: [j, 1.5] }), E({ fn: 'mul', args: [j, 2] }), E({ fn: 'mul', args: [j, 0.4] }), E({ fn: 'mul', args: [j, 0.75] }), E({ fn: 'mul', args: [j, 1.25] }), E({ fn: 'mul', args: [j, 3] })]);
     add = M.round(add, j < 2 ? 2 : 1);
     var noticed = add >= j - 1e-9;
     var unit = W.unit, what = sense === 'weight' ? 'a ' + I + ' ' + unit + ' weight' : sense === 'pitch' ? 'a ' + I + ' Hz tone' : I + ' ' + unit + ' of ' + W.name;
-    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + 'For ' + W.name + ', the Weber fraction is about ' + W.pct + '% (a textbook value; it varies between people). A participant starts with ' + what + '.</p>';
+    var who = r.pick(['A participant', 'Jordan', 'Mei', 'A volunteer', 'Rafael', 'Aisha', 'Tom', 'Lena']);
+    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + 'For ' + W.name + ', the Weber fraction is about ' + W.pct + '% (a textbook value; it varies between people). ' + who + ' starts with ' + what + '.</p>';
     var d = j < 1 ? 2 : 1;
     var steps = [
       num('jnd', 'By Weber’s law, what is the just noticeable difference for ' + what + '?', j, d, { unit: unit, abs: Math.pow(10, -d) * 0.6, hint: 'JND = Weber fraction × the starting stimulus: ' + W.pct + '% of ' + I + '.',
@@ -212,11 +335,11 @@
   }
 
   function genThreshold(r, c){
-    var T = r.pick(c.thresholds || [6, 8, 10, 12, 14]), step0 = r.pick([2, 4]), lvls = [];
+    var T = r.pick(c.thresholds || [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]), step0 = r.pick([1, 2, 3, 4, 5].filter(function(s){ return T - 3 * s >= 1; })), lvls = [];
     for(var i = -3; i <= 3; i++) lvls.push(T + i * step0);
     var slope = step0 * 0.55, pct = lvls.map(function(I){ return Math.round(detect(I, T, slope)); });
-    var what = r.pick(c.stimuli || [{ s: 'a faint tone', u: 'dB' }]);
-    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + 'A participant hears ' + what.s + ' at seven intensities, many times each, and says whether they detected it. The table gives the percent of trials detected (invented data).</p>' +
+    var what = r.pick(c.stimuli || [{ s: 'a faint tone', u: 'dB' }]), who = r.pick(['A participant', 'Jordan', 'Mei', 'A volunteer', 'Rafael', 'Aisha']), reps = r.pick([20, 40, 50, 100]);
+    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + who + ' is presented with ' + what.s + ' at seven intensities, ' + reps + ' times each, and says whether they detected it. The table gives the percent of trials detected (invented data).</p>' +
       '<table class="ls-tbl"><caption>Percent of trials detected</caption><thead><tr><th scope="col">Intensity (' + what.u + ')</th>' + lvls.map(function(I){ return '<th scope="col">' + I + '</th>'; }).join('') + '</tr></thead><tbody><tr><th scope="row">Detected</th>' + pct.map(function(p){ return '<td>' + p + '%</td>'; }).join('') + '</tr></tbody></table>';
     var steps = [
       num('thresh', 'What is the absolute threshold, in ' + what.u + '?', T, 0, { unit: what.u, abs: 0.5, hint: 'The intensity detected on half (50%) of the trials.',
@@ -232,12 +355,24 @@
       given: { levels: lvls, pct: pct, T: T }, figure: { kind: 'psycho', levels: lvls, pct: pct, unit: what.u } };
   }
 
-  var COLORS = ['red', 'green', 'blue', 'yellow'];
+  var COLORS = ['red', 'green', 'blue', 'yellow'], AFTER_COLORS = ['red', 'green', 'blue', 'yellow', 'black'];
+  /* Afterimage scenes (depth pass): a shape of one color on a white card, stared at, then a white surface. Nine
+     shapes, five colors (black's afterimage is a light patch: the black-white pair), eight people, four stare times and
+     four surfaces. */
+  var SHAPES = ['square', 'circle', 'star', 'heart', 'triangle', 'cross', 'arrow', 'diamond', 'letter A'];
+  var STARERS = ['Kiara', 'Mateo', 'Hana', 'Omar', 'Lucy', 'Andre', 'Priya', 'Sam'];
+  var SURFACES = ['a plain white page', 'a white wall', 'a blank white screen', 'the white ceiling'];
+  var OPTS = ['red', 'green', 'blue', 'yellow', 'white', 'black'];
   function genAfterimage(r, c){
-    var col = r.pick(c.colors || COLORS), opp = AFTER[col];
-    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + 'Kiara stares at a ' + col + ' square for 40 seconds, then looks at a plain white page.</p>';
+    var col = r.pick(c.colors || AFTER_COLORS), opp = AFTER[col], shape = r.pick(SHAPES), who = r.pick(STARERS), secs = r.pick([20, 30, 40, 60]), surf = r.pick(SURFACES);
+    var text = '<p>' + (c.lead ? c.lead + ' ' : '') + who + ' stares at the center of a ' + col + ' ' + shape + ' on a white card for ' + secs + ' seconds, then looks at ' + surf + '.</p>';
+    // three distractors: the stared color itself, then colors that are not its opponent (never white for a color,
+    // whose afterimage is a color; never black, which no afterimage on white is)
+    var dis = [col].concat(M.shuffle(r, OPTS.filter(function(k){ return k !== col && k !== opp && k !== 'black' && (col === 'black' || k !== 'white'); }))).slice(0, 3);
     var steps = [
-      choice('color', 'What color does she see in the afterimage?', [[cap(opp), 'Right. ' + cap(col) + ' and ' + opp + ' are an opponent pair: tiring the ' + col + ' side lets ' + opp + ' show.']].concat(COLORS.filter(function(k){ return k !== opp; }).slice(0, 3).map(function(k){ return [cap(k), k === col ? 'An afterimage is not the same color: it is the opponent color, ' + opp + '.' : cap(k) + ' is not ' + col + '’s opponent; the pairs are red-green and blue-yellow.']; }))),
+      choice('color', 'What does ' + who + ' see in the afterimage?', [[col === 'black' ? 'A white (light) ' + shape : 'A ' + opp + ' ' + shape, 'Right. ' + cap(col) + ' and ' + opp + ' are an opponent pair: tiring the ' + col + ' side lets ' + opp + ' show.']].concat(dis.map(function(k){
+        return ['A ' + k + ' ' + shape, k === col ? 'An afterimage is not the same color: it is the opponent color, ' + opp + '.' : k === 'white' ? 'A colored shape leaves a colored afterimage, its opponent: ' + opp + '.' : cap(k) + ' is not ' + col + '’s opponent; the pairs are red and green, blue and yellow, black and white.'];
+      }))),
       choice('theory', 'Which theory explains this afterimage?', [
         ['Opponent-process theory', 'Right. ' + THEORY_WHY.opponent],
         ['Trichromatic theory', 'Three cone types explain color mixing and most color blindness, but not why the afterimage is the opponent color.'],
@@ -245,8 +380,8 @@
         ['Gate-control theory', 'Gate-control theory is about pain.']
       ])
     ];
-    return { ctx: c.id, topic: c.topic, type: 'afterimage', text: text, steps: steps, solution: ['Staring tires the ' + col + ' side of the ' + col + '-' + opp + ' opponent cells. On white, the ' + opp + ' side wins for a moment: a ' + opp + ' afterimage.', 'The two theories work together: trichromatic at the cones, opponent-process further along the visual pathway.'],
-      given: { color: col }, figure: { kind: 'after', color: col } };
+    return { ctx: c.id, topic: c.topic, type: 'afterimage', text: text, steps: steps, solution: ['Staring tires the ' + col + ' side of the ' + col + '-' + opp + ' opponent cells. On white, the ' + opp + ' side wins for a moment: a ' + (col === 'black' ? 'light' : opp) + ' afterimage of the ' + shape + '.', 'The two theories work together: trichromatic at the cones, opponent-process further along the visual pathway.'],
+      given: { color: col, shape: shape }, figure: { kind: 'after', color: col } };
   }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -307,10 +442,43 @@
       given: { scene: sc.id, law: law }, figure: { kind: 'gestalt', law: law } };
   }
 
-  var GEN = { sdt: genSdt, weber: genWeber, threshold: genThreshold, afterimage: genAfterimage, adapt: genAdapt, depth: genDepth, gestalt: genGestalt };
+  /* Vision and hearing (depth pass, 2026-12-23): the theory or cell a scene shows, then where it acts (vision) or the
+     pitches it explains best (hearing). Distractors are the other three vision answers or the other hearing theory
+     plus two from other senses, so a twin is offered only where the scene rules it out. */
+  var WHERE = {
+    rods: ['They work in dim light and see no color.', 'They need bright light and see color.', 'They are cells in the cochlea.', 'They pair colors as opposites after the cones.'],
+    cones: ['They need bright light and give color and fine detail.', 'They work in dim light and see no color.', 'They are cells in the cochlea.', 'They pair colors as opposites after the cones.'],
+    trichromatic: ['In the cones of the retina: three kinds, each tuned to a range of wavelengths.', 'In cells after the cones, which pair colors as opposites.', 'In the rods, which work in dim light.', 'In the cochlea, at different places.'],
+    opponent: ['In cells after the cones, which pair colors as opposites.', 'In the cones of the retina: three kinds, each tuned to a range of wavelengths.', 'In the rods, which work in dim light.', 'In the cochlea, at different places.'],
+    place: ['High pitches', 'Low pitches', 'Every pitch equally', 'Only loudness, not pitch'],
+    frequency: ['Low pitches', 'High pitches', 'Every pitch equally', 'Only loudness, not pitch']
+  };
+  var WHERE_WHY = {
+    rods: ['Right. Rods are very sensitive and need little light, but they do not tell colors apart.', 'That describes cones.', 'Rods and cones are in the retina of the eye; the cochlea is in the ear.', 'That is the opponent-process stage, after the rods and cones.'],
+    cones: ['Right. Cones need bright light; they give color and sharp detail, and are packed in the fovea.', 'That describes rods.', 'Rods and cones are in the retina of the eye; the cochlea is in the ear.', 'That is the opponent-process stage, after the rods and cones.'],
+    trichromatic: ['Right. The three cone types (short, medium and long wavelengths) are where the trichromatic theory works.', 'That is where opponent-process theory works, after the cones.', 'Rods do not tell colors apart.', 'The cochlea is in the ear.'],
+    opponent: ['Right. Opponent cells (red against green, blue against yellow, black against white) sit after the cones, along the visual pathway.', 'That is the trichromatic stage, in the cones.', 'Rods do not tell colors apart.', 'The cochlea is in the ear.'],
+    place: ['Right. Place theory explains high pitches best: each one bends the membrane most at its own spot.', 'Low pitches are what frequency theory explains: the nerve fires with each wave.', 'Each theory explains some pitches best; place theory explains the high ones.', 'Both theories are about pitch.'],
+    frequency: ['Right. Frequency theory explains low pitches: the nerve can fire with each wave only when the waves are slow enough.', 'High pitches are what place theory explains: nerve cells cannot fire thousands of times a second.', 'Each theory explains some pitches best; frequency theory explains the low ones.', 'Both theories are about pitch.']
+  };
+  function genSense(r, c, keys, type){
+    var t = r.pick(THEORY.filter(function(x){ return keys.indexOf(x.key) > -1; }));
+    var near = type === 'vision' ? VISION.filter(function(k){ return k !== t.key; }) : HEARING.filter(function(k){ return k !== t.key; }).concat(r.pick([['trichromatic', 'gate'], ['opponent', 'gate'], ['rods', 'gate'], ['cones', 'phantom']]));
+    var label = type === 'vision' ? (t.key === 'rods' || t.key === 'cones' ? 'Which cells best explain this?' : 'Which theory of color vision best explains this?') : 'Which theory of pitch best explains this?';
+    var steps = [choice('theory', label, [[THEORY_NAME[t.key], 'Right. ' + THEORY_WHY[t.key]]].concat(near.map(function(k){ return [THEORY_NAME[k], THEORY_WHY[k] + ' That does not fit here.']; })))];
+    var w = WHERE[t.key], ww = WHERE_WHY[t.key];
+    steps.push(choice('where', type === 'hearing' ? 'Which pitches does ' + low(THEORY_NAME[t.key]) + ' explain best?' : (t.key === 'rods' || t.key === 'cones' ? 'What is true of ' + low(THEORY_NAME[t.key]) + '?' : 'Where in the visual system does ' + low(THEORY_NAME[t.key]) + ' work?'), w.map(function(x, i){ return [x, ww[i]]; })));
+    return { ctx: c.id, topic: c.topic, type: type, text: '<p>' + (c.lead ? c.lead + ' ' : '') + t.text + '</p>', steps: steps, solution: [THEORY_NAME[t.key] + ': ' + THEORY_WHY[t.key], ww[0].replace(/^Right\. /, '')],
+      given: { case: t.id, key: t.key }, figure: null };
+  }
+  function low(s){ return s.charAt(0).toLowerCase() + s.slice(1); }
+  function genVision(r, c){ return genSense(r, c, VISION, 'vision'); }
+  function genHearing(r, c){ return genSense(r, c, HEARING, 'hearing'); }
+
+  var GEN = { sdt: genSdt, weber: genWeber, threshold: genThreshold, afterimage: genAfterimage, adapt: genAdapt, depth: genDepth, gestalt: genGestalt, vision: genVision, hearing: genHearing };
   M.register('sensation', {
     sdt: sdt, pdf: pdf, detect: detect, WEBER: WEBER, jnd: jnd, AFTER: AFTER, HEX: HEX,
-    DEPTH: DEPTH, GESTALT: GESTALT, DEPTH_SCENES: DEPTH_SCENES, GESTALT_SCENES: GESTALT_SCENES, ADAPT: ADAPT, THEORY: THEORY, THEORY_NAME: THEORY_NAME, THEORY_WHY: THEORY_WHY,
+    DEPTH: DEPTH, GESTALT: GESTALT, DEPTH_SCENES: DEPTH_SCENES, GESTALT_SCENES: GESTALT_SCENES, ADAPT: ADAPT, THEORY: THEORY, THEORY_NAME: THEORY_NAME, THEORY_WHY: THEORY_WHY, VISION: VISION, HEARING: HEARING, AFTER_COLORS: AFTER_COLORS, SHAPES: SHAPES, cones: cones, opponentOf: opponentOf, firing: firing, membranePeak: membranePeak, adaptRate: adaptRate,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);

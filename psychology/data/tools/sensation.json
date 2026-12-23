@@ -9,18 +9,173 @@
   "cue": "perception",
   "mono": "perception",
   "law": "perception",
-  "other": "perception"
+  "other": "perception",
+  "where": "sensation"
  },
  "explore": {},
  "contexts": [
-  { "id": "radiology", "topic": "sensation", "types": ["sdt"], "lead": "A hospital studies how well its readers spot problems.", "settings": [{ "who": "a radiologist", "sig": "a small tumor on a scan", "yes": "reports a tumor" }, { "who": "an airport screener", "sig": "a knife in a bag on the X-ray", "yes": "flags the bag" }] },
-  { "id": "hearing-test", "topic": "sensation", "types": ["sdt", "threshold"], "lead": "In a hearing lab:", "settings": [{ "who": "a listener", "sig": "a faint tone in static", "yes": "presses the yes button" }], "stimuli": [{ "s": "a faint tone", "u": "dB" }] },
-  { "id": "lifeguard", "topic": "sensation", "types": ["sdt"], "lead": "A training study tests lifeguards.", "settings": [{ "who": "a lifeguard", "sig": "a swimmer in trouble", "yes": "blows the whistle" }] },
-  { "id": "weights", "topic": "sensation", "types": ["weber"], "lead": "In a classic psychophysics demonstration:", "senses": ["weight", "brightness", "loudness"], "bases": [50, 100, 200, 250, 500] },
-  { "id": "kitchen", "topic": "sensation", "types": ["weber"], "lead": "A food scientist tests taste:", "senses": ["salt"], "bases": [100, 200, 400, 500] },
-  { "id": "vision-lab", "topic": "sensation", "types": ["threshold", "afterimage"], "lead": "In a vision lab:", "stimuli": [{ "s": "a dim spot of light", "u": "units" }] },
-  { "id": "everyday-senses", "topic": "sensation", "types": ["adapt", "afterimage"], "lead": "" },
-  { "id": "depth-art", "topic": "perception", "types": ["depth"], "lead": "In an art class on drawing depth:" },
-  { "id": "gestalt-figures", "topic": "perception", "types": ["gestalt"], "lead": "A psychology textbook shows a figure." }
+  {
+   "id": "radiology",
+   "topic": "sensation",
+   "types": [
+    "sdt"
+   ],
+   "lead": "A hospital studies how well its readers spot problems.",
+   "settings": [
+    {
+     "who": "a radiologist",
+     "sig": "a small tumor on a scan",
+     "yes": "reports a tumor"
+    },
+    {
+     "who": "an airport screener",
+     "sig": "a knife in a bag on the X-ray",
+     "yes": "flags the bag"
+    }
+   ]
+  },
+  {
+   "id": "hearing-test",
+   "topic": "sensation",
+   "types": [
+    "sdt",
+    "threshold"
+   ],
+   "lead": "In a hearing lab:",
+   "settings": [
+    {
+     "who": "a listener",
+     "sig": "a faint tone in static",
+     "yes": "presses the yes button"
+    }
+   ],
+   "stimuli": [
+    {
+     "s": "a faint tone",
+     "u": "dB"
+    },
+    {
+     "s": "a soft click",
+     "u": "dB"
+    }
+   ]
+  },
+  {
+   "id": "lifeguard",
+   "topic": "sensation",
+   "types": [
+    "sdt"
+   ],
+   "lead": "A training study tests lifeguards.",
+   "settings": [
+    {
+     "who": "a lifeguard",
+     "sig": "a swimmer in trouble",
+     "yes": "blows the whistle"
+    }
+   ]
+  },
+  {
+   "id": "weights",
+   "topic": "sensation",
+   "types": [
+    "weber"
+   ],
+   "lead": "In a classic psychophysics demonstration:",
+   "senses": [
+    "weight",
+    "brightness",
+    "loudness"
+   ],
+   "bases": [
+    50,
+    100,
+    200,
+    250,
+    500
+   ]
+  },
+  {
+   "id": "kitchen",
+   "topic": "sensation",
+   "types": [
+    "weber"
+   ],
+   "lead": "A food scientist tests taste:",
+   "senses": [
+    "salt"
+   ],
+   "bases": [
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    800
+   ]
+  },
+  {
+   "id": "vision-lab",
+   "topic": "sensation",
+   "types": [
+    "threshold",
+    "afterimage"
+   ],
+   "lead": "In a vision lab:",
+   "stimuli": [
+    {
+     "s": "a dim spot of light",
+     "u": "units"
+    },
+    {
+     "s": "a faint flicker on a dark screen",
+     "u": "units"
+    }
+   ]
+  },
+  {
+   "id": "everyday-senses",
+   "topic": "sensation",
+   "types": [
+    "adapt",
+    "afterimage"
+   ],
+   "lead": ""
+  },
+  {
+   "id": "depth-art",
+   "topic": "perception",
+   "types": [
+    "depth"
+   ],
+   "lead": "In an art class on drawing depth:"
+  },
+  {
+   "id": "gestalt-figures",
+   "topic": "perception",
+   "types": [
+    "gestalt"
+   ],
+   "lead": "A psychology textbook shows a figure."
+  },
+  {
+   "id": "eye-clinic",
+   "topic": "sensation",
+   "types": [
+    "vision"
+   ],
+   "lead": ""
+  },
+  {
+   "id": "ear-lab",
+   "topic": "sensation",
+   "types": [
+    "hearing"
+   ],
+   "lead": ""
+  }
  ]
 }

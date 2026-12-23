@@ -18,14 +18,130 @@
    "title": "Other people and stress",
    "question": "Does support from other people reduce stress?",
    "claims": [
-    { "id": "reduce", "defensible": true, "text": "Support from other people can reduce how much stress a person feels.", "generic": "Friends are good for people, so they make life better." },
-    { "id": "body", "defensible": true, "text": "Having a friend nearby can calm the body's response to a stressful moment.", "generic": "Friends are nice to have around when things are hard." },
-    { "id": "topic", "defensible": false, "text": "Social support and stress.", "why": "This names the topic but takes no position. A claim is a statement the sources can support." },
-    { "id": "question", "defensible": false, "text": "Do friends really lower stress?", "why": "A question is not a claim. Answer it: say what the sources show." },
-    { "id": "always", "defensible": false, "text": "Anyone with friends never feels stressed.", "why": "Oversimplified: no source shows that stress disappears, and none studied everyone. Make a claim the sources can defend." },
-    { "id": "summary", "defensible": false, "text": "Source 3 assigned nursing students to study groups.", "why": "This summarizes a source's method. A claim answers the question in your own words." }
+    {
+     "id": "reduce",
+     "defensible": true,
+     "text": "Support from other people can reduce how much stress a person feels.",
+     "generic": "Friends are good for people, so they make life better."
+    },
+    {
+     "id": "body",
+     "defensible": true,
+     "text": "Having a friend nearby can calm the body's response to a stressful moment.",
+     "generic": "Friends are nice to have around when things are hard."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Social support and stress.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do friends really lower stress?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Anyone with friends never feels stressed.",
+     "why": "Oversimplified: no source shows that stress disappears, and none studied everyone. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
    ],
-   "sources": [
+   "concepts": [
+    {
+     "id": "sympathetic",
+     "name": "the sympathetic nervous system",
+     "def": "The sympathetic nervous system is the part of the autonomic nervous system that arouses the body.",
+     "links": {
+      "s0": "a speech arouses the sympathetic nervous system and speeds the heart, and a smaller rise with a friend present means less arousal, so support reduced the body's stress response.",
+      "s4": "waiting for a shock arouses the sympathetic nervous system, which makes the skin sweat, and a smaller rise with a partner’s hand means less arousal, so support reduced the body’s stress response."
+     },
+     "off": "It describes the body's arousal, and this source measured ratings or friendships, not the body."
+    },
+    {
+     "id": "fff",
+     "name": "the fight-flight-freeze response",
+     "def": "The fight-flight-freeze response is the body's automatic reaction to a threat.",
+     "links": {
+      "s0": "the speech set off a fight-flight-freeze response, and its heart-rate surge was smaller with a friend present, so support softened the stress response.",
+      "s4": "the threat of a shock sets off a fight-flight-freeze response, and the smaller sweating rise with a partner’s hand shows that support softened it."
+     },
+     "off": "It is the body's reaction to a threat, and this source did not measure the body."
+    },
+    {
+     "id": "emotion-focused",
+     "name": "emotion-focused coping",
+     "def": "Emotion-focused coping means managing the feelings a stressor causes.",
+     "links": {
+      "s1": "friends give students someone to share their feelings with, a form of emotion-focused coping, so students with more friends feel less daily stress.",
+      "s2": "a study group lets students talk through their worries together, a form of emotion-focused coping, so they felt less stressed.",
+      "s3": "a friend’s supportive texts let students share and soothe their worry before the quiz, a form of emotion-focused coping, so they felt less stressed.",
+      "s4": "holding a partner’s hand helps a person manage the fear of the coming shock, a form of emotion-focused coping, so support reduced the stress response."
+     },
+     "off": "Coping is about how a person handles a stressor over time; this source measured one moment in the body."
+    },
+    {
+     "id": "problem-focused",
+     "name": "problem-focused coping",
+     "def": "Problem-focused coping means acting on the stressor itself.",
+     "links": {
+      "s2": "the study group worked on the stressor itself, preparing for the exams, which is problem-focused coping, so the students felt less stressed.",
+      "s1": "close friends can help a student solve everyday problems directly, problem-focused coping, which fits the lower daily stress of students with more friends."
+     },
+     "off": "Problem-focused coping acts on the stressor, and nobody acted on the speech in this source."
+    },
+    {
+     "id": "tend",
+     "name": "the tend-and-befriend response",
+     "def": "The tend-and-befriend response is reaching out to others under stress.",
+     "links": {
+      "s0": "facing the threat of a speech with a close friend in the room is the tend-and-befriend response, turning to others under stress, and the smaller heart-rate rise with the friend present means that support calmed the body's stress response.",
+      "s4": "reaching for a partner under threat is the tend-and-befriend response, and it calmed the body’s reaction, so support reduced stress."
+     },
+     "off": "It describes turning to someone close during a threat to calm the stress response, and this source counted friendships or rated stress over days, not the reaction to one threat."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-stress",
+     "name": "stress",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-support",
+     "name": "social support",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research method term"
+    },
+    {
+     "id": "r-sig",
+     "name": "statistical significance",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
     {
      "title": "A speech, alone or with a friend",
      "kind": "means",
@@ -38,11 +154,32 @@
      "vague": "having a friend there made a difference.",
      "res": "Heart rate rose by a mean of {m0} beats per minute for participants who spoke alone and {m1} for those whose friend was present.",
      "ev": "participants who gave a speech with a friend present had a smaller rise in heart rate ({m1} beats per minute) than participants who were alone ({m0})",
-     "supports": ["reduce", "body"],
-     "groups": [{ "label": "Alone" }, { "label": "Friend present" }],
-     "hi": 0, "lo": 1,
-     "base": [8, 11], "gap": [5, 9], "dec": 0,
-     "axis": "Mean rise in heart rate (beats per minute)"
+     "supports": [
+      "reduce",
+      "body"
+     ],
+     "groups": [
+      {
+       "label": "Alone"
+      },
+      {
+       "label": "Friend present"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      8,
+      11
+     ],
+     "gap": [
+      5,
+      9
+     ],
+     "dec": 0,
+     "axis": "Mean rise in heart rate (beats per minute)",
+     "id": "s0",
+     "did": "had adults give a speech alone or with a friend"
     },
     {
      "title": "Friends on campus and daily stress",
@@ -56,10 +193,30 @@
      "vague": "friends were related to stress.",
      "res": "The correlation between the number of close friends on campus and the average daily stress rating was r = {r}.",
      "ev": "first-year students with more close friends on campus tended to rate their daily stress lower (r = {r})",
-     "supports": ["reduce"],
-     "x": { "name": "close friends on campus", "axis": "Close friends on campus", "range": [0, 10], "dec": 0 },
-     "y": { "name": "average daily stress", "axis": "Average daily stress (1 to 10)", "range": [1, 10], "dec": 1 },
-     "direction": -1
+     "supports": [
+      "reduce"
+     ],
+     "x": {
+      "name": "close friends on campus",
+      "axis": "Close friends on campus",
+      "range": [
+       0,
+       10
+      ],
+      "dec": 0
+     },
+     "y": {
+      "name": "average daily stress",
+      "axis": "Average daily stress (1 to 10)",
+      "range": [
+       1,
+       10
+      ],
+      "dec": 1
+     },
+     "direction": -1,
+     "id": "s1",
+     "did": "measured first-year students’ friendships and stress"
     },
     {
      "title": "Study groups in exam week",
@@ -73,37 +230,112 @@
      "vague": "the study groups changed how the week went.",
      "res": "Students who studied alone gave a mean stress rating of {m0}, and students in study groups gave a mean rating of {m1}.",
      "ev": "nursing students who met with a study group rated their exam-week stress lower ({m1}) than students who studied alone ({m0})",
-     "supports": ["reduce"],
-     "groups": [{ "label": "Studied alone" }, { "label": "Study group" }],
-     "hi": 0, "lo": 1,
-     "base": [4.6, 5.4], "gap": [1.4, 2.2], "dec": 1,
+     "supports": [
+      "reduce"
+     ],
+     "groups": [
+      {
+       "label": "Studied alone"
+      },
+      {
+       "label": "Study group"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4.6,
+      5.4
+     ],
+     "gap": [
+      1.4,
+      2.2
+     ],
+     "dec": 1,
      "max": 10,
-     "axis": "Mean stress rating (1 to 10)"
+     "axis": "Mean stress rating (1 to 10)",
+     "id": "s2",
+     "did": "assigned nursing students to study groups"
+    },
+    {
+     "id": "s3",
+     "title": "Texts from a friend before a quiz",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A few kind words may change how a hard moment feels.",
+     "participants": "Sixty-four university students (ages 18 to 23) in Minnesota who named a close friend.",
+     "n": 64,
+     "method": "Students were randomly assigned to get three supportive texts from their friend, or no texts, in the ten minutes before a hard timed quiz. Right before the quiz, each rated how stressed they felt from 1 (not at all) to 10 (extremely).",
+     "detail": "Sixty-four university students in Minnesota each named a close friend for the study.",
+     "vague": "the texts helped the students.",
+     "res": "Students with no texts rated their stress at a mean of {m0}, and students who got supportive texts rated it {m1}.",
+     "ev": "students who got supportive texts from a friend before a hard quiz rated their stress lower ({m1}) than students who got no texts ({m0})",
+     "supports": [
+      "reduce"
+     ],
+     "groups": [
+      {
+       "label": "No texts"
+      },
+      {
+       "label": "Supportive texts"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      5.6,
+      6.4
+     ],
+     "gap": [
+      1.4,
+      2.2
+     ],
+     "dec": 1,
+     "axis": "Mean stress rating (1 to 10)",
+     "did": "had friends send supportive texts before a quiz",
+     "max": 10
+    },
+    {
+     "id": "s4",
+     "title": "Holding a hand while waiting",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Touch from a partner may calm the body during a threat.",
+     "participants": "Forty-eight married adults (ages 25 to 55) in Virginia.",
+     "n": 48,
+     "method": "While waiting for a mild electric shock that might come at any moment, adults were randomly assigned to hold their partner’s hand or to wait alone. Sensors on the fingers measured the rise in skin sweating, a sign of the body’s arousal, on a 0 to 20 scale.",
+     "detail": "Forty-eight married adults in Virginia came to the lab with their partners.",
+     "vague": "holding hands made a difference.",
+     "res": "The rise in skin sweating was a mean of {m0} for adults waiting alone and {m1} for adults holding their partner’s hand.",
+     "ev": "adults holding their partner’s hand while waiting for a possible shock showed a smaller rise in skin sweating ({m1}) than adults waiting alone ({m0})",
+     "supports": [
+      "reduce",
+      "body"
+     ],
+     "groups": [
+      {
+       "label": "Alone"
+      },
+      {
+       "label": "Holding hands"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      9,
+      11
+     ],
+     "gap": [
+      3,
+      5
+     ],
+     "dec": 0,
+     "axis": "Mean rise in skin sweating (0 to 20)",
+     "did": "had adults hold a partner’s hand while waiting for a shock",
+     "max": 20
     }
-   ],
-   "concepts": [
-    { "id": "sympathetic", "name": "the sympathetic nervous system", "def": "The sympathetic nervous system is the part of the autonomic nervous system that arouses the body.",
-      "links": { "0": "a speech arouses the sympathetic nervous system and speeds the heart, and a smaller rise with a friend present means less arousal, so support reduced the body's stress response." },
-      "off": "It describes the body's arousal, and this source measured ratings or friendships, not the body." },
-    { "id": "fff", "name": "the fight-flight-freeze response", "def": "The fight-flight-freeze response is the body's automatic reaction to a threat.",
-      "links": { "0": "the speech set off a fight-flight-freeze response, and its heart-rate surge was smaller with a friend present, so support softened the stress response." },
-      "off": "It is the body's reaction to a threat, and this source did not measure the body." },
-    { "id": "emotion-focused", "name": "emotion-focused coping", "def": "Emotion-focused coping means managing the feelings a stressor causes.",
-      "links": { "1": "friends give students someone to share their feelings with, a form of emotion-focused coping, so students with more friends feel less daily stress.", "2": "a study group lets students talk through their worries together, a form of emotion-focused coping, so they felt less stressed." },
-      "off": "Coping is about how a person handles a stressor over time; this source measured one moment in the body." },
-    { "id": "problem-focused", "name": "problem-focused coping", "def": "Problem-focused coping means acting on the stressor itself.",
-      "links": { "2": "the study group worked on the stressor itself, preparing for the exams, which is problem-focused coping, so the students felt less stressed.", "1": "close friends can help a student solve everyday problems directly, problem-focused coping, which fits the lower daily stress of students with more friends." },
-      "off": "Problem-focused coping acts on the stressor, and nobody acted on the speech in this source." },
-    { "id": "tend", "name": "the tend-and-befriend response", "def": "The tend-and-befriend response is reaching out to others under stress.",
-      "links": { "0": "facing the threat of a speech with a close friend in the room is the tend-and-befriend response, turning to others under stress, and the smaller heart-rate rise with the friend present means that support calmed the body's stress response." },
-      "off": "It describes turning to someone close during a threat to calm the stress response, and this source counted friendships or rated stress over days, not the reaction to one threat." }
-   ],
-   "restricted": [
-    { "id": "r-stress", "name": "stress", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-support", "name": "social support", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-assign", "name": "random assignment", "kind": "research", "why": "is a research method term" },
-    { "id": "r-sig", "name": "statistical significance", "kind": "research", "why": "is a statistics term" },
-    { "id": "r-corr", "name": "correlation", "kind": "research", "why": "is a statistics term" }
    ]
   },
   {
@@ -112,14 +344,128 @@
    "title": "Sleep loss and thinking",
    "question": "Does losing sleep harm how well people think and remember?",
    "claims": [
-    { "id": "harm", "defensible": true, "text": "Losing sleep harms people's thinking, including memory and attention.", "generic": "Sleep is important, so everyone should get more of it." },
-    { "id": "memory", "defensible": true, "text": "Losing sleep makes it harder to hold on to and use information.", "generic": "Tired people are not at their best." },
-    { "id": "topic", "defensible": false, "text": "Sleep and the mind.", "why": "This names the topic but takes no position. A claim is a statement the sources can support." },
-    { "id": "question", "defensible": false, "text": "How much sleep do people need?", "why": "A question is not a claim, and this one is not what the prompt asks." },
-    { "id": "always", "defensible": false, "text": "One night without sleep ruins a person's memory for good.", "why": "Oversimplified: the sources tested days, not a lifetime. Make a claim the sources can defend." },
-    { "id": "summary", "defensible": false, "text": "Source 2 kept adults awake for 24 hours.", "why": "This summarizes a source's method. A claim answers the question in your own words." }
+    {
+     "id": "harm",
+     "defensible": true,
+     "text": "Losing sleep harms people's thinking, including memory and attention.",
+     "generic": "Sleep is important, so everyone should get more of it."
+    },
+    {
+     "id": "memory",
+     "defensible": true,
+     "text": "Losing sleep makes it harder to hold on to and use information.",
+     "generic": "Tired people are not at their best."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Sleep and the mind.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "How much sleep do people need?",
+     "why": "A question is not a claim, and this one is not what the prompt asks."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "One night without sleep ruins a person's memory for good.",
+     "why": "Oversimplified: the sources tested days, not a lifetime. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
    ],
-   "sources": [
+   "concepts": [
+    {
+     "id": "consolidation-theory",
+     "name": "consolidation theory",
+     "def": "Consolidation theory says that sleep helps store memories.",
+     "links": {
+      "s0": "by consolidation theory, sleep strengthens new memories, so students who slept after learning held on to more word pairs than those kept awake.",
+      "s3": "consolidation theory says sleep helps the brain store what was just practiced, so the nappers kept the typing sequence better, showing that missing sleep harms memory."
+     },
+     "off": "Consolidation is about storing new memories after learning, and this source did not test new learning."
+    },
+    {
+     "id": "memory-consolidation",
+     "name": "memory consolidation",
+     "def": "Memory consolidation is the process that makes a new memory stable.",
+     "links": {
+      "s0": "staying awake disrupted memory consolidation, so the word pairs were less stable and fewer were recalled two days later.",
+      "s3": "the nap gave the brain time for memory consolidation, storing the practiced sequence, so the nappers made fewer errors and missing that sleep harms memory."
+     },
+     "off": "This source did not test whether new memories were stored."
+    },
+    {
+     "id": "restoration",
+     "name": "restoration theory",
+     "def": "Restoration theory says sleep restores the body and brain.",
+     "links": {
+      "s1": "by restoration theory, sleep restores the brain; without it, adults' attention lapsed more often, so losing sleep harms thinking.",
+      "s2": "by restoration theory, sleep restores the brain each night, which fits teenagers with more sleep scoring higher on a working-memory test.",
+      "s4": "restoration theory says sleep lets the brain recover, and teens who slept less had more lapses, so losing sleep harms thinking."
+     },
+     "off": "Restoration is about recovery from being awake, and this source tested storing new information."
+    },
+    {
+     "id": "attention",
+     "name": "attention",
+     "def": "Attention is focusing awareness on part of what is around you.",
+     "links": {
+      "s1": "lapses are failures of attention, so more lapses after 24 hours awake show that sleep loss harms the ability to focus.",
+      "s4": "short sleep makes it harder to keep attention on the road, so tired teens had more lapses, showing that losing sleep harms thinking."
+     },
+     "off": "This source measured recall or a memory span, not focus over time."
+    },
+    {
+     "id": "working-memory",
+     "name": "working memory",
+     "def": "Working memory holds and works on information for a short time.",
+     "links": {
+      "s2": "repeating digits backward uses working memory, and teenagers who slept more held and used more digits, so sleep loss fits weaker working memory."
+     },
+     "off": "This source did not test holding and working on information in the moment."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-sleep",
+     "name": "sleep",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-dep",
+     "name": "sleep deprivation",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research method term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
     {
      "title": "Sleep after learning",
      "kind": "means",
@@ -132,12 +478,33 @@
      "vague": "sleep affected the students' memory.",
      "res": "Students who slept after learning recalled a mean of {m0} word pairs, and students kept awake recalled a mean of {m1}.",
      "ev": "students who slept after learning recalled more word pairs two days later ({m0}) than students kept awake that night ({m1})",
-     "supports": ["harm", "memory"],
-     "groups": [{ "label": "Slept" }, { "label": "Kept awake" }],
-     "hi": 0, "lo": 1,
-     "base": [14, 17], "gap": [3, 5], "dec": 1,
+     "supports": [
+      "harm",
+      "memory"
+     ],
+     "groups": [
+      {
+       "label": "Slept"
+      },
+      {
+       "label": "Kept awake"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      14,
+      17
+     ],
+     "gap": [
+      3,
+      5
+     ],
+     "dec": 1,
      "max": 30,
-     "axis": "Mean word pairs recalled (of 30)"
+     "axis": "Mean word pairs recalled (of 30)",
+     "id": "s0",
+     "did": "kept some students awake after they learned word pairs"
     },
     {
      "title": "A day without sleep",
@@ -151,11 +518,31 @@
      "vague": "the adults did worse on a task.",
      "res": "Adults kept awake for 24 hours had a mean of {m0} lapses, and adults who slept had a mean of {m1}.",
      "ev": "adults kept awake for 24 hours had more attention lapses on a 10-minute task ({m0}) than adults who had slept ({m1})",
-     "supports": ["harm"],
-     "groups": [{ "label": "Awake 24 h" }, { "label": "Slept" }],
-     "hi": 0, "lo": 1,
-     "base": [2, 4], "gap": [6, 10], "dec": 0,
-     "axis": "Mean lapses in 10 minutes"
+     "supports": [
+      "harm"
+     ],
+     "groups": [
+      {
+       "label": "Awake 24 h"
+      },
+      {
+       "label": "Slept"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      2,
+      4
+     ],
+     "gap": [
+      6,
+      10
+     ],
+     "dec": 0,
+     "axis": "Mean lapses in 10 minutes",
+     "id": "s1",
+     "did": "kept adults awake for 24 hours"
     },
     {
      "title": "School-night sleep and working memory",
@@ -169,35 +556,106 @@
      "vague": "sleep was linked to the test.",
      "res": "The correlation between average school-night sleep and working-memory score was r = {r}.",
      "ev": "high school students who slept more on school nights tended to score higher on a working-memory test (r = {r})",
-     "supports": ["harm", "memory"],
-     "x": { "name": "school-night sleep", "axis": "Average school-night sleep (hours)", "range": [5, 9.5], "dec": 1 },
-     "y": { "name": "working-memory score", "axis": "Working-memory score (0 to 12)", "range": [2, 12], "dec": 0 },
-     "direction": 1
+     "supports": [
+      "harm",
+      "memory"
+     ],
+     "x": {
+      "name": "school-night sleep",
+      "axis": "Average school-night sleep (hours)",
+      "range": [
+       5,
+       9.5
+      ],
+      "dec": 1
+     },
+     "y": {
+      "name": "working-memory score",
+      "axis": "Working-memory score (0 to 12)",
+      "range": [
+       2,
+       12
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "id": "s2",
+     "did": "measured high school students’ sleep and working memory"
+    },
+    {
+     "id": "s3",
+     "title": "A nap after practice",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Sleep soon after practice may help a new skill stick.",
+     "participants": "Forty-four adults (ages 20 to 35) in Seattle.",
+     "n": 44,
+     "method": "Adults practiced typing a five-key sequence as fast as they could, then were randomly assigned to take a 90-minute nap or to stay awake quietly. Two hours later, they typed the sequence again, and errors in 30 seconds were counted.",
+     "detail": "Forty-four adults in Seattle practiced a typing sequence in the lab.",
+     "vague": "the nap changed how well they typed.",
+     "res": "Adults who stayed awake made a mean of {m0} errors, and adults who napped made a mean of {m1}.",
+     "ev": "adults who napped after practicing a typing sequence made fewer errors two hours later ({m1}) than adults who stayed awake ({m0})",
+     "supports": [
+      "harm",
+      "memory"
+     ],
+     "groups": [
+      {
+       "label": "Stayed awake"
+      },
+      {
+       "label": "Napped"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4,
+      6
+     ],
+     "gap": [
+      2,
+      4
+     ],
+     "dec": 0,
+     "axis": "Mean errors in 30 seconds",
+     "did": "had some adults nap after practicing a typing sequence"
+    },
+    {
+     "id": "s4",
+     "title": "Sleep and teen drivers",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Tired drivers may miss what is happening on the road.",
+     "participants": "Fifty licensed high school drivers (ages 16 to 18) in Ohio.",
+     "n": 50,
+     "method": "For one week, each teen wore a sleep tracker. Then each drove a 20-minute route in a driving simulator, which counted lapses: moments when the driver was slow to react to a hazard.",
+     "detail": "Fifty licensed high school drivers in Ohio wore sleep trackers for a week.",
+     "vague": "tired teens drove worse.",
+     "res": "The correlation between hours of sleep a night and lapses in the simulator was r = {r}.",
+     "ev": "teen drivers who slept fewer hours a night tended to have more lapses in a driving simulator (r = {r})",
+     "supports": [
+      "harm"
+     ],
+     "x": {
+      "axis": "Sleep a night (hours)",
+      "range": [
+       5,
+       9.5
+      ],
+      "dec": 1
+     },
+     "y": {
+      "axis": "Lapses in the simulator",
+      "range": [
+       0,
+       14
+      ],
+      "dec": 0
+     },
+     "direction": -1,
+     "did": "measured teen drivers’ sleep and driving lapses"
     }
-   ],
-   "concepts": [
-    { "id": "consolidation-theory", "name": "consolidation theory", "def": "Consolidation theory says that sleep helps store memories.",
-      "links": { "0": "by consolidation theory, sleep strengthens new memories, so students who slept after learning held on to more word pairs than those kept awake." },
-      "off": "Consolidation is about storing new memories after learning, and this source did not test new learning." },
-    { "id": "memory-consolidation", "name": "memory consolidation", "def": "Memory consolidation is the process that makes a new memory stable.",
-      "links": { "0": "staying awake disrupted memory consolidation, so the word pairs were less stable and fewer were recalled two days later." },
-      "off": "This source did not test whether new memories were stored." },
-    { "id": "restoration", "name": "restoration theory", "def": "Restoration theory says sleep restores the body and brain.",
-      "links": { "1": "by restoration theory, sleep restores the brain; without it, adults' attention lapsed more often, so losing sleep harms thinking.", "2": "by restoration theory, sleep restores the brain each night, which fits teenagers with more sleep scoring higher on a working-memory test." },
-      "off": "Restoration is about recovery from being awake, and this source tested storing new information." },
-    { "id": "attention", "name": "attention", "def": "Attention is focusing awareness on part of what is around you.",
-      "links": { "1": "lapses are failures of attention, so more lapses after 24 hours awake show that sleep loss harms the ability to focus." },
-      "off": "This source measured recall or a memory span, not focus over time." },
-    { "id": "working-memory", "name": "working memory", "def": "Working memory holds and works on information for a short time.",
-      "links": { "2": "repeating digits backward uses working memory, and teenagers who slept more held and used more digits, so sleep loss fits weaker working memory." },
-      "off": "This source did not test holding and working on information in the moment." }
-   ],
-   "restricted": [
-    { "id": "r-sleep", "name": "sleep", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-dep", "name": "sleep deprivation", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-assign", "name": "random assignment", "kind": "research", "why": "is a research method term" },
-    { "id": "r-mean", "name": "the mean", "kind": "research", "why": "is a statistics term" },
-    { "id": "r-corr", "name": "correlation", "kind": "research", "why": "is a statistics term" }
    ]
   },
   {
@@ -206,14 +664,139 @@
    "title": "Rewards and motivation",
    "question": "Do rewards increase people's motivation to do a task?",
    "claims": [
-    { "id": "depends", "defensible": true, "text": "Whether a reward raises or lowers motivation depends on whether people already enjoy the task.", "generic": "Rewards are good sometimes and bad other times." },
-    { "id": "lower", "defensible": true, "text": "Rewards can lower people's motivation to do something they already enjoy.", "generic": "People should not be paid for things they like." },
-    { "id": "topic", "defensible": false, "text": "Rewards and how they affect people.", "why": "This names the topic but takes no position. A claim is a statement the sources can support." },
-    { "id": "question", "defensible": false, "text": "Should schools pay students for good grades?", "why": "A question is not a claim, and this one goes beyond the prompt." },
-    { "id": "always", "defensible": false, "text": "Rewards always increase motivation.", "why": "Oversimplified, and Source 1 contradicts it. Make a claim all your evidence can defend." },
-    { "id": "summary", "defensible": false, "text": "Source 2 paid adults to enter data.", "why": "This summarizes a source's method. A claim answers the question in your own words." }
+    {
+     "id": "depends",
+     "defensible": true,
+     "text": "Whether a reward raises or lowers motivation depends on whether people already enjoy the task.",
+     "generic": "Rewards are good sometimes and bad other times."
+    },
+    {
+     "id": "lower",
+     "defensible": true,
+     "text": "Rewards can lower people's motivation to do something they already enjoy.",
+     "generic": "People should not be paid for things they like."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Rewards and how they affect people.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Should schools pay students for good grades?",
+     "why": "A question is not a claim, and this one goes beyond the prompt."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Rewards always increase motivation.",
+     "why": "Oversimplified, and Source 1 contradicts it. Make a claim all your evidence can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
    ],
-   "sources": [
+   "concepts": [
+    {
+     "id": "overjustification",
+     "name": "the overjustification effect",
+     "def": "The overjustification effect is when a reward lowers interest in something a person already enjoyed.",
+     "links": {
+      "s0": "promising a reward for drawing, which the children already enjoyed, produced the overjustification effect: they drew less once the reward was gone, so a reward lowered their motivation.",
+      "s3": "children who already liked reading were given points for it, the overjustification effect, so once the points stopped they read less for fun."
+     },
+     "off": "It applies to rewarding a task people already enjoy, and this task was not one they enjoyed."
+    },
+    {
+     "id": "intrinsic",
+     "name": "intrinsic motivation",
+     "def": "Intrinsic motivation is the desire to do something for its own sake.",
+     "links": {
+      "s0": "the children drew for fun, which is intrinsic motivation; the reward undercut it, so they chose to draw less later.",
+      "s2": "students who study mainly for rewards have less intrinsic motivation, which fits their enjoying their major less.",
+      "s3": "points turned reading from something done for enjoyment into something done for prizes, weakening intrinsic motivation, so the children read less once the points ended."
+     },
+     "off": "Copying forms is not done for its own sake, so intrinsic motivation does not explain this result."
+    },
+    {
+     "id": "extrinsic",
+     "name": "extrinsic motivation",
+     "def": "Extrinsic motivation is the desire to do something for a reward.",
+     "links": {
+      "s1": "pay for each form is extrinsic motivation, and on a dull task it raised effort, so rewards increased motivation when the task was not enjoyed.",
+      "s2": "studying mainly for outside rewards such as grades or pay is extrinsic motivation, and students who did so tended to enjoy their major less, which fits rewards crowding out enjoyment of an activity.",
+      "s4": "pay for each bin is extrinsic motivation, and it raised output on a dull task, so rewards can raise motivation when the task is not enjoyed."
+     },
+     "off": "This result shows enjoyment falling, which extrinsic motivation alone does not explain."
+    },
+    {
+     "id": "incentive",
+     "name": "incentive theory",
+     "def": "Incentive theory says that people are pulled toward behaviors by rewards.",
+     "links": {
+      "s1": "by incentive theory, the 5 cents per form pulled adults toward completing more forms, so a reward increased motivation for a dull task.",
+      "s4": "pay per bin pulled the workers toward more sorting, as incentive theory says rewards pull behavior, so rewards raised motivation for a dull task."
+     },
+     "off": "Here the reward did not pull behavior up."
+    },
+    {
+     "id": "posreinf",
+     "name": "positive reinforcement",
+     "def": "Positive reinforcement is adding something pleasant after a behavior so it happens more often.",
+     "links": {
+      "s1": "each completed form was followed by pay, positive reinforcement, so completing forms happened more often.",
+      "s4": "each sorted bin was followed by pay, positive reinforcement, so sorting increased, showing rewards can raise motivation for a dull task."
+     },
+     "off": "Here a reward was followed by less of the behavior, the opposite of reinforcement."
+    },
+    {
+     "id": "sdt",
+     "name": "self-determination theory",
+     "def": "Self-determination theory says people need autonomy, competence and relatedness.",
+     "links": {
+      "s2": "by self-determination theory, studying for outside rewards leaves students feeling less in control (autonomy), which fits their enjoying their major less."
+     },
+     "off": "This source did not measure the needs the theory names."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-motivation",
+     "name": "motivation",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-reward",
+     "name": "rewards",
+     "kind": "topic",
+     "why": "is the question's own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research method term"
+    },
+    {
+     "id": "r-sig",
+     "name": "statistical significance",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
     {
      "title": "Drawing for a reward",
      "kind": "means",
@@ -226,11 +809,32 @@
      "vague": "the reward changed the children's drawing.",
      "res": "During free play, children who had expected no reward drew for a mean of {m0} minutes, and children who had expected a reward drew for {m1} minutes.",
      "ev": "children who had been promised a reward for drawing later chose to draw less in free play ({m1} minutes) than children promised nothing ({m0} minutes)",
-     "supports": ["depends", "lower"],
-     "groups": [{ "label": "No reward" }, { "label": "Reward promised" }],
-     "hi": 0, "lo": 1,
-     "base": [7, 10], "gap": [5, 8], "dec": 1,
-     "axis": "Mean minutes drawing in free play"
+     "supports": [
+      "depends",
+      "lower"
+     ],
+     "groups": [
+      {
+       "label": "No reward"
+      },
+      {
+       "label": "Reward promised"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      7,
+      10
+     ],
+     "gap": [
+      5,
+      8
+     ],
+     "dec": 1,
+     "axis": "Mean minutes drawing in free play",
+     "id": "s0",
+     "did": "promised some children a reward for drawing"
     },
     {
      "title": "Pay for a dull task",
@@ -244,11 +848,31 @@
      "vague": "pay changed how the adults worked.",
      "res": "Adults paid per form completed a mean of {m0} forms, and adults paid a flat fee completed a mean of {m1}.",
      "ev": "adults paid for every form they completed finished more forms in an hour ({m0}) than adults paid a flat fee ({m1})",
-     "supports": ["depends"],
-     "groups": [{ "label": "Paid per form" }, { "label": "Flat fee" }],
-     "hi": 0, "lo": 1,
-     "base": [38, 46], "gap": [9, 15], "dec": 0,
-     "axis": "Mean forms completed in one hour"
+     "supports": [
+      "depends"
+     ],
+     "groups": [
+      {
+       "label": "Paid per form"
+      },
+      {
+       "label": "Flat fee"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      38,
+      46
+     ],
+     "gap": [
+      9,
+      15
+     ],
+     "dec": 0,
+     "axis": "Mean forms completed in one hour",
+     "id": "s1",
+     "did": "paid adults to enter data"
     },
     {
      "title": "Why students study",
@@ -262,38 +886,1070 @@
      "vague": "rewards and enjoyment were connected.",
      "res": "The correlation between studying for outside rewards and enjoying the major was r = {r}.",
      "ev": "college students who said they study mainly for outside rewards tended to enjoy their major less (r = {r})",
-     "supports": ["depends", "lower"],
-     "x": { "name": "studying for outside rewards", "axis": "Studies for outside rewards (1 to 7)", "range": [1, 7], "dec": 1 },
-     "y": { "name": "enjoyment of the major", "axis": "Enjoys the major (1 to 7)", "range": [1, 7], "dec": 1 },
-     "direction": -1
+     "supports": [
+      "depends",
+      "lower"
+     ],
+     "x": {
+      "name": "studying for outside rewards",
+      "axis": "Studies for outside rewards (1 to 7)",
+      "range": [
+       1,
+       7
+      ],
+      "dec": 1
+     },
+     "y": {
+      "name": "enjoyment of the major",
+      "axis": "Enjoys the major (1 to 7)",
+      "range": [
+       1,
+       7
+      ],
+      "dec": 1
+     },
+     "direction": -1,
+     "id": "s2",
+     "did": "asked college students why they study"
+    },
+    {
+     "id": "s3",
+     "title": "Points for reading",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A reading prize may change why children pick up a book.",
+     "participants": "Seventy-two children (ages 8 to 10) at two schools in Kansas who said they liked reading.",
+     "n": 72,
+     "method": "Children were randomly assigned to earn points toward prizes for every book they read for four weeks, or to read with no points. In the month after the points ended, a librarian counted how many books each child chose to read for fun.",
+     "detail": "Seventy-two children in Kansas who said they liked reading took part.",
+     "vague": "the points changed the children’s reading.",
+     "res": "In the month after, children who had earned no points read a mean of {m0} books for fun, and children who had earned points read {m1}.",
+     "ev": "children who had earned points for reading chose fewer books to read for fun after the points ended ({m1}) than children who had never earned points ({m0})",
+     "supports": [
+      "depends",
+      "lower"
+     ],
+     "groups": [
+      {
+       "label": "No points"
+      },
+      {
+       "label": "Earned points"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4,
+      5
+     ],
+     "gap": [
+      1.2,
+      2.2
+     ],
+     "dec": 1,
+     "axis": "Mean books read for fun in the month after",
+     "did": "gave some children points for reading books"
+    },
+    {
+     "id": "s4",
+     "title": "Pay for sorting parts",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Pay tied to output may matter most for work people do not enjoy.",
+     "participants": "Forty adult warehouse workers (ages 22 to 58) in Memphis.",
+     "n": 40,
+     "method": "For one week, workers sorting small parts into bins (a task most rated as boring) were randomly assigned to be paid per bin sorted or paid by the hour. The number of bins each worker sorted in a shift was recorded.",
+     "detail": "Forty adult warehouse workers in Memphis sorted small parts for the study.",
+     "vague": "the pay changed the work.",
+     "res": "Workers paid per bin sorted a mean of {m0} bins a shift, and workers paid by the hour sorted {m1}.",
+     "ev": "warehouse workers paid per bin sorted more bins a shift ({m0}) than workers paid by the hour ({m1})",
+     "supports": [
+      "depends"
+     ],
+     "groups": [
+      {
+       "label": "Paid per bin"
+      },
+      {
+       "label": "Paid by the hour"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      38,
+      44
+     ],
+     "gap": [
+      8,
+      14
+     ],
+     "dec": 0,
+     "axis": "Mean bins sorted a shift",
+     "did": "paid some workers for each bin of parts they sorted"
+    }
+   ]
+  },
+  {
+   "id": "study-memory",
+   "topic": "retrieving-memories",
+   "title": "Study methods and memory",
+   "question": "Which ways of studying help students remember material longer?",
+   "claims": [
+    {
+     "id": "retrieve",
+     "defensible": true,
+     "text": "Studying by pulling information out of memory helps students remember it longer than rereading does.",
+     "generic": "Some study tips work and some do not."
+    },
+    {
+     "id": "spread",
+     "defensible": true,
+     "text": "Testing yourself and spreading practice out over time both help students keep information longer.",
+     "generic": "Good study habits are important for school."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Study habits and memory.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Should students stop rereading their notes?",
+     "why": "A question is not a claim. Answer the prompt: say which ways of studying help."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Testing yourself makes you remember everything forever.",
+     "why": "Oversimplified: no source shows perfect or permanent memory. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Quizzes or rereading",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Pulling facts out of memory may strengthen them.",
+     "participants": "Eighty university students (ages 18 to 22) in Missouri.",
+     "n": 80,
+     "method": "Students read a passage about sea otters, then were randomly assigned to spend 15 minutes on practice quizzes or 15 minutes rereading. One week later, each wrote down every fact they could recall.",
+     "detail": "Eighty university students in Missouri read a passage about sea otters.",
+     "vague": "quizzes helped the students.",
+     "res": "Students who reread recalled a mean of {m1} facts a week later, and students who took practice quizzes recalled {m0}.",
+     "ev": "students who took practice quizzes recalled more facts a week later ({m0}) than students who reread the passage ({m1})",
+     "supports": [
+      "retrieve",
+      "spread"
+     ],
+     "groups": [
+      {
+       "label": "Practice quizzes"
+      },
+      {
+       "label": "Reread"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      7,
+      9
+     ],
+     "gap": [
+      3,
+      5
+     ],
+     "dec": 0,
+     "axis": "Mean facts recalled a week later",
+     "did": "had some students take practice quizzes instead of rereading"
+    },
+    {
+     "id": "s1",
+     "title": "Three short sessions or one long one",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "When study time happens may matter as much as how long it is.",
+     "participants": "Sixty high school students (ages 15 to 17) in Arizona learning Spanish.",
+     "n": 60,
+     "method": "Students studied the same 40 Spanish words for 30 minutes in all, randomly assigned to three 10-minute sessions on different days or one 30-minute session. A month later, each took a test on the 40 words.",
+     "detail": "Sixty high school students in Arizona studied the same 40 Spanish words.",
+     "vague": "the schedule changed how much they learned.",
+     "res": "A month later, students with three short sessions knew a mean of {m0} words, and students with one long session knew {m1}.",
+     "ev": "students who studied in three short sessions on different days knew more Spanish words a month later ({m0}) than students who studied in one long session ({m1})",
+     "supports": [
+      "spread"
+     ],
+     "groups": [
+      {
+       "label": "Three short sessions"
+      },
+      {
+       "label": "One long session"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      14,
+      18
+     ],
+     "gap": [
+      5,
+      8
+     ],
+     "dec": 0,
+     "axis": "Mean words known a month later (of 40)",
+     "did": "split some students’ study time into three sessions",
+     "max": 40
+    },
+    {
+     "id": "s2",
+     "title": "Self-testing and exam scores",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Students differ in how much of their study time they spend testing themselves.",
+     "participants": "Fifty university students (ages 18 to 24) in a biology course in Utah.",
+     "n": 50,
+     "method": "Each student kept a study log for the two weeks before the final exam, noting the minutes spent testing themselves (flashcards, practice questions) and rereading. The researchers related the percent of study time spent self-testing to final exam scores.",
+     "detail": "Fifty biology students in Utah kept study logs for two weeks.",
+     "vague": "self-testing mattered.",
+     "res": "The correlation between the percent of study time spent self-testing and the final exam score was r = {r}.",
+     "ev": "students who spent a larger share of their study time testing themselves tended to score higher on the final exam (r = {r})",
+     "supports": [
+      "retrieve",
+      "spread"
+     ],
+     "x": {
+      "axis": "Study time spent self-testing (%)",
+      "range": [
+       0,
+       80
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Final exam score (%)",
+      "range": [
+       50,
+       100
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related students’ self-testing to their exam scores"
+    },
+    {
+     "id": "s3",
+     "title": "Explaining to a classmate",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Explaining an idea from memory may deepen learning.",
+     "participants": "Seventy university students (ages 18 to 21) in Illinois.",
+     "n": 70,
+     "method": "After a lesson on how vaccines work, students were randomly assigned to explain the lesson aloud from memory to a classmate or to reread their notes, for 10 minutes. Two days later, each solved 10 new problems about vaccines.",
+     "detail": "Seventy university students in Illinois had a lesson on how vaccines work.",
+     "vague": "explaining helped.",
+     "res": "Two days later, students who explained from memory solved a mean of {m0} new problems, and students who reread solved {m1}.",
+     "ev": "students who explained a lesson from memory to a classmate solved more new problems two days later ({m0}) than students who reread their notes ({m1})",
+     "supports": [
+      "retrieve",
+      "spread"
+     ],
+     "groups": [
+      {
+       "label": "Explained"
+      },
+      {
+       "label": "Reread"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4.2,
+      5.0
+     ],
+     "gap": [
+      1.2,
+      2.0
+     ],
+     "dec": 1,
+     "axis": "Mean new problems solved (of 10)",
+     "did": "had some students explain a lesson from memory to a classmate",
+     "max": 10
+    },
+    {
+     "id": "s4",
+     "title": "Spread-out piano practice",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A skill may stick better when practice is spread out.",
+     "participants": "Forty adult beginners (ages 20 to 50) at a music school in Philadelphia.",
+     "n": 40,
+     "method": "Beginners practiced the same short piece for two hours in all, randomly assigned to four 30-minute sessions over a week or one two-hour session. Two weeks later, a teacher who did not know their group counted the mistakes in one performance.",
+     "detail": "Forty adult beginners at a music school in Philadelphia learned the same short piece.",
+     "vague": "spreading out practice helped.",
+     "res": "Two weeks later, beginners with one long session made a mean of {m0} mistakes, and beginners with four spread-out sessions made {m1}.",
+     "ev": "beginners who spread their practice over four sessions made fewer mistakes two weeks later ({m1}) than beginners who practiced in one long session ({m0})",
+     "supports": [
+      "spread"
+     ],
+     "groups": [
+      {
+       "label": "One long session"
+      },
+      {
+       "label": "Four sessions"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      6,
+      8
+     ],
+     "gap": [
+      3,
+      5
+     ],
+     "dec": 0,
+     "axis": "Mean mistakes in one performance",
+     "did": "spread some beginners’ piano practice over four sessions"
     }
    ],
    "concepts": [
-    { "id": "overjustification", "name": "the overjustification effect", "def": "The overjustification effect is when a reward lowers interest in something a person already enjoyed.",
-      "links": { "0": "promising a reward for drawing, which the children already enjoyed, produced the overjustification effect: they drew less once the reward was gone, so a reward lowered their motivation." },
-      "off": "It applies to rewarding a task people already enjoy, and this task was not one they enjoyed." },
-    { "id": "intrinsic", "name": "intrinsic motivation", "def": "Intrinsic motivation is the desire to do something for its own sake.",
-      "links": { "0": "the children drew for fun, which is intrinsic motivation; the reward undercut it, so they chose to draw less later.", "2": "students who study mainly for rewards have less intrinsic motivation, which fits their enjoying their major less." },
-      "off": "Copying forms is not done for its own sake, so intrinsic motivation does not explain this result." },
-    { "id": "extrinsic", "name": "extrinsic motivation", "def": "Extrinsic motivation is the desire to do something for a reward.",
-      "links": { "1": "pay for each form is extrinsic motivation, and on a dull task it raised effort, so rewards increased motivation when the task was not enjoyed.", "2": "studying mainly for outside rewards such as grades or pay is extrinsic motivation, and students who did so tended to enjoy their major less, which fits rewards crowding out enjoyment of an activity." },
-      "off": "This result shows enjoyment falling, which extrinsic motivation alone does not explain." },
-    { "id": "incentive", "name": "incentive theory", "def": "Incentive theory says that people are pulled toward behaviors by rewards.",
-      "links": { "1": "by incentive theory, the 5 cents per form pulled adults toward completing more forms, so a reward increased motivation for a dull task." },
-      "off": "Here the reward did not pull behavior up." },
-    { "id": "posreinf", "name": "positive reinforcement", "def": "Positive reinforcement is adding something pleasant after a behavior so it happens more often.",
-      "links": { "1": "each completed form was followed by pay, positive reinforcement, so completing forms happened more often." },
-      "off": "Here a reward was followed by less of the behavior, the opposite of reinforcement." },
-    { "id": "sdt", "name": "self-determination theory", "def": "Self-determination theory says people need autonomy, competence and relatedness.",
-      "links": { "2": "by self-determination theory, studying for outside rewards leaves students feeling less in control (autonomy), which fits their enjoying their major less." },
-      "off": "This source did not measure the needs the theory names." }
+    {
+     "id": "testing",
+     "name": "the testing effect",
+     "links": {
+      "s0": "the quizzes made students retrieve the facts, the testing effect, so they recalled more a week later, showing that pulling information out of memory helps students remember longer.",
+      "s2": "self-testing makes students retrieve what they studied, the testing effect, which fits their higher exam scores and supports the claim that retrieving helps memory last.",
+      "s3": "explaining from memory is a test of what was learned, the testing effect, so those students did better two days later, showing retrieval helps learning last."
+     },
+     "off": "This source compared schedules of study, not retrieving versus rereading.",
+     "def": "The testing effect is better memory for information that has been retrieved, as on a quiz, than for information only reread."
+    },
+    {
+     "id": "retrieval",
+     "name": "retrieval practice",
+     "links": {
+      "s0": "practice quizzes are retrieval practice, and the quiz group recalled more facts a week later, so retrieving helps students remember longer.",
+      "s2": "students who spent more time on flashcards and practice questions were doing more retrieval practice, and they tended to score higher, which supports the claim.",
+      "s3": "explaining the lesson aloud without notes is retrieval practice, and it led to more problems solved later, so retrieving helps memory last."
+     },
+     "off": "This source changed when practice happened, not whether students recalled from memory.",
+     "def": "Retrieval practice is studying by recalling information from memory."
+    },
+    {
+     "id": "spacing",
+     "name": "the spacing effect",
+     "links": {
+      "s1": "the same 30 minutes split over three days produced better memory a month later, the spacing effect, so spreading practice helps students keep information.",
+      "s4": "spreading the same two hours of practice over a week led to fewer mistakes later, the spacing effect, so spread-out practice helps learning last."
+     },
+     "off": "Everyone in this source studied in a single session, so spacing was not compared.",
+     "def": "The spacing effect is better long-term memory when study is spread out over time than when it is crammed."
+    },
+    {
+     "id": "distributed",
+     "name": "distributed practice",
+     "links": {
+      "s1": "three short sessions on different days are distributed practice, and those students knew more words a month later, so spreading practice helps.",
+      "s4": "four sessions over a week are distributed practice, and those beginners made fewer mistakes, so spreading practice out helps skills last."
+     },
+     "off": "This source did not spread study across sessions; it compared what students did in one session.",
+     "def": "Distributed practice is practice spread across several sessions rather than packed into one."
+    },
+    {
+     "id": "elaborative",
+     "name": "elaborative rehearsal",
+     "links": {
+      "s3": "explaining how vaccines work to a classmate makes students connect the ideas to what they know, elaborative rehearsal, so they could solve new problems later."
+     },
+     "off": "Nothing in this source asked students to connect the material to what they already knew.",
+     "def": "Elaborative rehearsal is connecting new information to what you already know."
+    }
    ],
    "restricted": [
-    { "id": "r-motivation", "name": "motivation", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-reward", "name": "rewards", "kind": "topic", "why": "is the question's own topic" },
-    { "id": "r-assign", "name": "random assignment", "kind": "research", "why": "is a research method term" },
-    { "id": "r-sig", "name": "statistical significance", "kind": "research", "why": "is a statistics term" },
-    { "id": "r-corr", "name": "correlation", "kind": "research", "why": "is a statistics term" }
+    {
+     "id": "r-memory",
+     "name": "memory",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-study",
+     "name": "studying",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ]
+  },
+  {
+   "id": "others-performance",
+   "topic": "social-situations",
+   "title": "Other people and how well we do",
+   "question": "How does the presence of other people change how well people perform?",
+   "claims": [
+    {
+     "id": "depends",
+     "defensible": true,
+     "text": "Being watched helps people on easy or well-practiced tasks but can hurt them on hard, new ones.",
+     "generic": "People act differently around others."
+    },
+    {
+     "id": "effort",
+     "defensible": true,
+     "text": "People often put in less effort when their work is pooled with a group’s.",
+     "generic": "Group work is not always fair."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Performance and other people.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do people like having an audience?",
+     "why": "A question is not a claim. Answer the prompt: say how others change performance."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "People always do better when others are around.",
+     "why": "Oversimplified: some sources show worse performance with others. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Experienced runners, alone or with others",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Practiced athletes may speed up when others are near.",
+     "participants": "Forty experienced amateur runners (ages 20 to 45) in Denver.",
+     "n": 40,
+     "method": "Runners were randomly assigned to run a timed mile alone or with two other runners on the track at the same time. Each runner’s time was recorded in seconds.",
+     "detail": "Forty experienced amateur runners in Denver ran a timed mile.",
+     "vague": "the others changed how they ran.",
+     "res": "Runners alone took a mean of {m0} seconds, and runners with others on the track took {m1}.",
+     "ev": "experienced runners ran a mile faster with others on the track ({m1} seconds) than alone ({m0} seconds)",
+     "supports": [
+      "depends"
+     ],
+     "groups": [
+      {
+       "label": "Alone"
+      },
+      {
+       "label": "With others"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      440,
+      470
+     ],
+     "gap": [
+      12,
+      22
+     ],
+     "dec": 0,
+     "axis": "Mean mile time (seconds)",
+     "did": "timed experienced runners alone or with others on the track"
+    },
+    {
+     "id": "s1",
+     "title": "Hard new puzzles with an audience",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Being watched may get in the way of something new and hard.",
+     "participants": "Fifty-six university students (ages 18 to 22) in Michigan.",
+     "n": 56,
+     "method": "Students were randomly assigned to solve hard puzzles of a kind they had never seen, either alone or while two observers watched and took notes. The number solved in 15 minutes was recorded.",
+     "detail": "Fifty-six university students in Michigan solved puzzles of a new kind.",
+     "vague": "the audience made a difference.",
+     "res": "Students working alone solved a mean of {m0} puzzles, and students who were watched solved {m1}.",
+     "ev": "students who were watched solved fewer hard new puzzles ({m1}) than students working alone ({m0})",
+     "supports": [
+      "depends"
+     ],
+     "groups": [
+      {
+       "label": "Alone"
+      },
+      {
+       "label": "Watched"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4,
+      5
+     ],
+     "gap": [
+      1.4,
+      2.4
+     ],
+     "dec": 1,
+     "axis": "Mean hard puzzles solved in 15 minutes",
+     "did": "had observers watch some students solve hard new puzzles"
+    },
+    {
+     "id": "s2",
+     "title": "Pulling a rope in a group",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "People may hold back when no one can see their own effort.",
+     "participants": "Forty-eight adults (ages 19 to 40) in Iowa.",
+     "n": 48,
+     "method": "Blindfolded adults pulled a rope as hard as they could, randomly assigned to be told they were pulling alone or with five other people (who were actually not pulling). A gauge measured each person’s own force in kilograms.",
+     "detail": "Forty-eight adults in Iowa pulled a rope while blindfolded.",
+     "vague": "the group changed how hard they pulled.",
+     "res": "Adults who thought they pulled alone pulled with a mean of {m0} kilograms, and adults who thought they pulled in a group pulled with {m1}.",
+     "ev": "adults who thought they were pulling with a group pulled with less force ({m1} kilograms) than adults who thought they were pulling alone ({m0})",
+     "supports": [
+      "effort"
+     ],
+     "groups": [
+      {
+       "label": "Thought alone"
+      },
+      {
+       "label": "Thought in a group"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      58,
+      66
+     ],
+     "gap": [
+      8,
+      14
+     ],
+     "dec": 0,
+     "axis": "Mean pulling force (kilograms)",
+     "did": "told some blindfolded adults they were pulling a rope with a group"
+    },
+    {
+     "id": "s3",
+     "title": "Group size and effort on projects",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "In bigger groups, each person’s work may be harder to see.",
+     "participants": "Sixty university students (ages 18 to 23) in Georgia working on class projects.",
+     "n": 60,
+     "method": "Students in groups of two to eight reported how many hours they each worked on a semester project. The researchers related group size to each student’s hours.",
+     "detail": "Sixty university students in Georgia worked on class projects in groups of different sizes.",
+     "vague": "big groups were different.",
+     "res": "The correlation between the size of a student’s group and the hours the student worked was r = {r}.",
+     "ev": "students in bigger project groups tended to work fewer hours each on the project (r = {r})",
+     "supports": [
+      "effort"
+     ],
+     "x": {
+      "axis": "Group size (people)",
+      "range": [
+       2,
+       8
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Hours each student worked",
+      "range": [
+       4,
+       30
+      ],
+      "dec": 0
+     },
+     "direction": -1,
+     "did": "related project group size to students’ hours of work"
+    },
+    {
+     "id": "s4",
+     "title": "Typing with someone watching",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A skill people know well may speed up with an audience.",
+     "participants": "Forty-four office workers (ages 22 to 50) in Chicago who type every day.",
+     "n": 44,
+     "method": "Workers were randomly assigned to type a familiar kind of business letter alone or with a supervisor watching. Words typed per minute were recorded.",
+     "detail": "Forty-four office workers in Chicago typed a familiar kind of letter.",
+     "vague": "being watched changed their typing.",
+     "res": "Workers typing alone typed a mean of {m1} words per minute, and workers being watched typed {m0}.",
+     "ev": "office workers typing a familiar letter typed faster while being watched ({m0} words per minute) than alone ({m1})",
+     "supports": [
+      "depends"
+     ],
+     "groups": [
+      {
+       "label": "Watched"
+      },
+      {
+       "label": "Alone"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      52,
+      58
+     ],
+     "gap": [
+      5,
+      9
+     ],
+     "dec": 0,
+     "axis": "Mean words per minute",
+     "did": "had a supervisor watch some workers type a familiar letter"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "facilitation",
+     "name": "social facilitation",
+     "links": {
+      "s0": "running a mile is well practiced for these runners, so others on the track improved it, social facilitation, which supports the claim that others help on practiced tasks.",
+      "s1": "social facilitation predicts that an audience hurts performance on hard, new tasks, and the watched students solved fewer new puzzles, supporting the claim.",
+      "s4": "typing a familiar letter is well learned, so being watched sped it up, social facilitation, which fits the claim that others help on practiced tasks."
+     },
+     "off": "This source is about effort pooled in a group, not about being watched while doing a task.",
+     "def": "Social facilitation is better performance on simple or well-learned tasks when others are present, and worse performance on hard or new ones."
+    },
+    {
+     "id": "yerkes",
+     "name": "the Yerkes-Dodson law",
+     "links": {
+      "s0": "others raise arousal, and on an easy, practiced task like running, more arousal improves performance, the Yerkes-Dodson law, so the runners ran faster.",
+      "s1": "an audience raises arousal, and on a hard new task, the Yerkes-Dodson law says high arousal hurts, so the watched students solved fewer puzzles.",
+      "s4": "a watching supervisor raises arousal, and on a simple, familiar task, more arousal helps, the Yerkes-Dodson law, so the workers typed faster."
+     },
+     "off": "This source measured effort when work was pooled, not how arousal from being watched changed performance.",
+     "def": "The Yerkes-Dodson law says performance rises with arousal up to a point and then falls, with the best level lower for hard tasks."
+    },
+    {
+     "id": "loafing",
+     "name": "social loafing",
+     "links": {
+      "s2": "when people thought their pulling was pooled with a group’s, they pulled less, social loafing, which supports the claim that people put in less effort in groups.",
+      "s3": "in bigger groups each student’s share is harder to see, so students loafed and worked fewer hours, social loafing, which supports the claim."
+     },
+     "off": "In this source each person’s own performance could be seen, so effort was not pooled.",
+     "def": "Social loafing is people putting in less effort when their work is pooled with a group’s."
+    },
+    {
+     "id": "diffusion",
+     "name": "diffusion of responsibility",
+     "links": {
+      "s2": "believing five others were also pulling spread the responsibility for the result, diffusion of responsibility, so each person pulled less.",
+      "s3": "with more members, each student felt less responsible for the project, diffusion of responsibility, which fits fewer hours each."
+     },
+     "off": "No task was shared in this source: each person was responsible for their own result.",
+     "def": "Diffusion of responsibility is each person feeling less responsible when others share a task."
+    },
+    {
+     "id": "conformity",
+     "name": "conformity",
+     "links": {},
+     "off": "No one in this source changed their behavior to match what a group did or said.",
+     "def": "Conformity is changing behavior to match a group."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-perf",
+     "name": "performance",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-audience",
+     "name": "an audience",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-sig",
+     "name": "statistical significance",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ]
+  },
+  {
+   "id": "watching-others",
+   "topic": "social-cognitive-learning",
+   "title": "Learning by watching",
+   "question": "Can watching other people change how children behave?",
+   "claims": [
+    {
+     "id": "copy",
+     "defensible": true,
+     "text": "Children often take up behaviors they see other people do.",
+     "generic": "Children are influenced by many things."
+    },
+    {
+     "id": "kind",
+     "defensible": true,
+     "text": "Watching others act kindly can make children more helpful.",
+     "generic": "Kindness is good for children."
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "Children and role models.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Should children be allowed to watch TV?",
+     "why": "A question is not a claim. Answer the prompt: say whether watching others changes behavior."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Children copy everything they see.",
+     "why": "Oversimplified: no source shows children copying everything. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Watching an adult play roughly",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Children may copy how adults treat toys.",
+     "participants": "Forty-eight preschool children (ages 4 to 5) in Oregon, with parents’ permission.",
+     "n": 48,
+     "method": "Children were randomly assigned to watch a 5-minute video of an adult hitting and kicking a large inflatable doll or quietly building with blocks. Then each played alone for 10 minutes in a room with the same toys, and observers counted hits and kicks on the doll.",
+     "detail": "Forty-eight preschool children in Oregon took part with their parents’ permission.",
+     "vague": "the video changed how they played.",
+     "res": "Children who saw the rough video hit or kicked the doll a mean of {m0} times, and children who saw the quiet video did so {m1} times.",
+     "ev": "preschoolers who watched an adult hit and kick a doll hit and kicked it more in their own play ({m0} times) than preschoolers who watched quiet play ({m1})",
+     "supports": [
+      "copy"
+     ],
+     "groups": [
+      {
+       "label": "Rough video"
+      },
+      {
+       "label": "Quiet video"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      2,
+      4
+     ],
+     "gap": [
+      6,
+      10
+     ],
+     "dec": 0,
+     "axis": "Mean hits and kicks in 10 minutes",
+     "did": "showed some children a video of an adult hitting a doll"
+    },
+    {
+     "id": "s1",
+     "title": "A model praised for sharing",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Seeing someone rewarded may make children more likely to act the same way.",
+     "participants": "Sixty children (ages 6 to 8) at an after-school program in Ohio, with parents’ permission.",
+     "n": 60,
+     "method": "Children were randomly assigned to watch a video of a child who shared stickers and was praised by a teacher, or the same video with no praise. Then each child got 10 stickers and could leave some for a child who had none; stickers left were counted.",
+     "detail": "Sixty children at an after-school program in Ohio took part with their parents’ permission.",
+     "vague": "the praise mattered.",
+     "res": "Children who saw the sharing praised left a mean of {m0} stickers, and children who saw no praise left {m1}.",
+     "ev": "children who saw a child praised for sharing gave away more stickers themselves ({m0}) than children who saw the same sharing with no praise ({m1})",
+     "supports": [
+      "copy",
+      "kind"
+     ],
+     "groups": [
+      {
+       "label": "Saw praise"
+      },
+      {
+       "label": "No praise"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      2.0,
+      2.8
+     ],
+     "gap": [
+      1.2,
+      2.0
+     ],
+     "dec": 1,
+     "axis": "Mean stickers given away (of 10)",
+     "did": "showed some children a video of sharing being praised",
+     "max": 10
+    },
+    {
+     "id": "s2",
+     "title": "Kind TV shows and helping",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Children watch many hours of shows with characters who help each other.",
+     "participants": "Seventy children (ages 5 to 9) in Nevada, with parents’ permission.",
+     "n": 70,
+     "method": "Parents logged the hours a week each child watched shows in which characters help and share. Teachers, who did not see the logs, rated how often each child helped classmates on a 1 to 10 scale.",
+     "detail": "Seventy children in Nevada took part with their parents’ permission.",
+     "vague": "TV made the children kinder.",
+     "res": "The correlation between hours a week of shows about helping and the teacher’s helping rating was r = {r}.",
+     "ev": "children who watched more hours of shows about helping tended to be rated by teachers as helping classmates more often (r = {r})",
+     "supports": [
+      "copy",
+      "kind"
+     ],
+     "x": {
+      "axis": "Shows about helping (hours a week)",
+      "range": [
+       0,
+       10
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Teacher’s helping rating (1 to 10)",
+      "range": [
+       1,
+       10
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related children’s TV viewing to teachers’ ratings of helping"
+    },
+    {
+     "id": "s3",
+     "title": "Classmates who eat vegetables",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Children may try foods they see other children enjoy.",
+     "participants": "Fifty-four children (ages 4 to 6) at preschools in Wisconsin, with parents’ permission.",
+     "n": 54,
+     "method": "Children were randomly assigned to watch a short video of other children happily eating broccoli or a video of children playing a game. At lunch, the grams of broccoli each child ate were weighed.",
+     "detail": "Fifty-four preschool children in Wisconsin took part with their parents’ permission.",
+     "vague": "the video changed what they ate.",
+     "res": "Children who watched others eat broccoli ate a mean of {m0} grams at lunch, and children who watched the game video ate {m1}.",
+     "ev": "preschoolers who watched other children happily eat broccoli ate more broccoli at lunch ({m0} grams) than preschoolers who watched a game video ({m1})",
+     "supports": [
+      "copy"
+     ],
+     "groups": [
+      {
+       "label": "Saw eating"
+      },
+      {
+       "label": "Saw a game"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      18,
+      24
+     ],
+     "gap": [
+      10,
+      16
+     ],
+     "dec": 0,
+     "axis": "Mean grams of broccoli eaten",
+     "did": "showed some children a video of other children eating broccoli"
+    },
+    {
+     "id": "s4",
+     "title": "A peer on the climbing wall",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Seeing someone like you succeed may build confidence.",
+     "participants": "Fifty children (ages 8 to 10) at a summer camp in Colorado, with parents’ permission.",
+     "n": 50,
+     "method": "Before their first climb, children were randomly assigned to watch a same-age camper climb a wall to the top or to watch no video. Each then rated how sure they were that they could reach the top, from 1 to 10.",
+     "detail": "Fifty children at a summer camp in Colorado took part with their parents’ permission.",
+     "vague": "watching made them feel better.",
+     "res": "Children who watched the peer climb rated their confidence at a mean of {m0}, and children who watched no video rated it {m1}.",
+     "ev": "children who watched a same-age camper climb to the top rated themselves more sure they could do it ({m0}) than children who watched no video ({m1})",
+     "supports": [
+      "copy"
+     ],
+     "groups": [
+      {
+       "label": "Saw a peer climb"
+      },
+      {
+       "label": "No video"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4.6,
+      5.4
+     ],
+     "gap": [
+      1.4,
+      2.2
+     ],
+     "dec": 1,
+     "axis": "Mean confidence rating (1 to 10)",
+     "did": "showed some campers a peer climbing a wall",
+     "max": 10
+    }
+   ],
+   "concepts": [
+    {
+     "id": "observational",
+     "name": "observational learning",
+     "links": {
+      "s0": "the children learned new ways to treat the doll by watching the adult, observational learning, and copied them, so children take up behaviors they see.",
+      "s1": "by watching the praised child share, children learned the behavior and its result, observational learning, so they shared more themselves.",
+      "s2": "children learn from what characters do on screen, observational learning, which fits the finding that kind shows went with more helping.",
+      "s3": "watching other children enjoy broccoli taught the preschoolers to eat it, observational learning, so they ate more.",
+      "s4": "watching a peer climb taught the children what was possible, observational learning, which changed how they approached their own climb."
+     },
+     "off": "This source does not show learning from watching.",
+     "def": "Observational learning is learning by watching others."
+    },
+    {
+     "id": "modeling",
+     "name": "modeling",
+     "links": {
+      "s0": "the adult in the video was modeling hitting and kicking the doll, and the children imitated it, so children take up behaviors they see.",
+      "s1": "the child in the video was modeling sharing, and the viewers imitated it, so watching kind acts made them more helpful.",
+      "s2": "characters who help and share are modeling those behaviors, and children who watched more tended to help more, supporting the claim.",
+      "s3": "the children eating broccoli were modeling it, and the preschoolers imitated them at lunch, so children take up what they see.",
+      "s4": "a same-age camper reaching the top was modeling the climb, and the watchers felt more able to do the same, so watching others changed behavior."
+     },
+     "off": "No one in this source was imitating someone they watched.",
+     "def": "Modeling is the process of observing and imitating a specific behavior."
+    },
+    {
+     "id": "vicarious",
+     "name": "vicarious conditioning",
+     "links": {
+      "s1": "the children saw sharing followed by praise for another child, vicarious conditioning, so sharing became more likely for them too."
+     },
+     "off": "No one in this source was shown being rewarded or punished for what they did.",
+     "def": "Vicarious conditioning is learning from the consequences that someone else receives."
+    },
+    {
+     "id": "efficacy",
+     "name": "self-efficacy",
+     "links": {
+      "s4": "seeing someone like themselves succeed raised the children’s belief that they could reach the top, self-efficacy, so watching others changed how they approached the climb."
+     },
+     "off": "This source did not measure how sure children were that they could succeed.",
+     "def": "Self-efficacy is a person’s belief that they can succeed at a task."
+    },
+    {
+     "id": "classical",
+     "name": "classical conditioning",
+     "links": {},
+     "off": "No neutral stimulus was paired with another stimulus in this source; the children watched someone else act.",
+     "def": "Classical conditioning is learning to link a neutral stimulus with one that already brings a response."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-watch",
+     "name": "watching others",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-behavior",
+     "name": "children’s behavior",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
    ]
   }
  ]

@@ -15,7 +15,9 @@ import { ROOT, loadMap } from '../lib/appsych-build.mjs';
 
 const { M, Stats, Grade, model: E } = runtime('evidence-builder');
 const data = JSON.parse(readFileSync(join(ROOT, 'psychology', 'data', 'tools', 'evidence-builder.json'), 'utf8'));
-const ctx = id => data.contexts.find(c => c.id === id);
+const ctx0 = id => data.contexts.find(c => c.id === id);
+// the original three sources in their original order (pool ids s0, s1, s2), as the rubric tests were written for
+const ctx = id => { const c = ctx0(id); if (!c.pool) return c; const r = () => 0.5; r.pick = a => a.find(t => t.join() === '0,1,2') || a[0]; r.int = () => 0; const d = E.deal({ ...c, pool: c.pool }, Object.assign(() => 0.99, { pick: a => a.find(t => t.join() === '0,1,2') || a[0] })); const byId = Object.fromEntries(d.sources.map((s, k) => [s.id, k])); const order = ['s0', 's1', 's2'].map(id => byId[id]); return { ...d, sources: order.map(k => d.sources[k]), concepts: d.concepts.map(cn => ({ ...cn, links: Object.fromEntries(Object.entries(cn.links).map(([k, v]) => [String(order.indexOf(+k)), v])) })) }; };
 
 test('evidence-builder: registers, the page script parses, it is pre-registered, the frame is checked', () => {
   assert.ok(E && typeof E.generate === 'function' && !E.stub, 'ApPsychMath.evidenceBuilder is the real model');
@@ -64,8 +66,8 @@ test('evidence-builder: the scorer follows the EBQ rubric, slip by slip', () => 
 });
 
 test('evidence-builder: every number from ApPsychStats, and the written hints are psy-grade flags', () => {
-  for (const c of data.contexts) for (let s = 1; s < 30; s++) {
-    const nums = E.sources(c, M.rng(s));
+  for (const c0 of data.contexts) for (let s = 1; s < 30; s++) {
+    const c = c0.pool ? E.deal(c0, M.rng(s)) : c0, nums = E.sources(c, M.rng(s));
     nums.forEach((nm, k) => {
       const src = c.sources[k];
       if (nm.kind === 'r') { assert.equal(nm.r, Stats.evaluate({ fn: 'r', args: [nm.points] })); assert.equal(Math.sign(nm.r), src.direction); }

@@ -105,14 +105,14 @@
       sig: variant !== 'null', higher: means[hi] > means[lo] ? hi : lo };
   }
   function corrStudy(ctx, variant, r){
-    var X = ctx.x, Y = ctx.y, n = ctx.participants.n, pts, rv, guard = 0;
+    var X = ctx.x, Y = ctx.y, n = ctx.participants.n, pts, rv, guard = 0, spread = r.pick([0.12, 0.18, 0.26]);
     var dir = variant === 'reverse' ? -ctx.direction : ctx.direction;
     var xm = (X.range[0] + X.range[1]) / 2, ym = (Y.range[0] + Y.range[1]) / 2, k = (Y.range[1] - Y.range[0]) / (X.range[1] - X.range[0]);
     do {
       pts = [];
       for(var i = 0; i < n; i++){
         var x = M.round(r.between(X.range[0], X.range[1], 6), X.dec || 0);
-        var noise = M.normal(r, 0, (Y.range[1] - Y.range[0]) * (variant === 'null' ? 0.22 : 0.13));
+        var noise = M.normal(r, 0, (Y.range[1] - Y.range[0]) * (variant === 'null' ? 0.22 : spread));
         var y = variant === 'null' ? ym + noise : ym + dir * 0.75 * k * (x - xm) + noise;
         y = Math.min(Y.range[1], Math.max(Y.range[0], M.round(y, Y.dec || 0)));
         pts.push([x, y]);
@@ -123,6 +123,91 @@
     var r2 = M.round(rv, 2);
     return { kind: 'r', variant: variant, points: pts, r: rv, r2: r2, n: n, dir: Math.abs(r2) < 0.1 ? 0 : r2 > 0 ? 1 : -1,
       slope: S().evaluate({ fn: 'slope', args: [pts] }), intercept: S().evaluate({ fn: 'intercept', args: [pts] }), describe: S().describe(r2) };
+  }
+
+
+  /* ------------------------------------------------------------ the study factory (tools v2 depth pass, 2026-12-23) */
+  /* A factory context (data: factory: true, templates: [...]) builds a new invented study for every problem: a
+     template (the topic, its experiment, correlational or naturalistic version, two operational definitions of the
+     outcome), one of its samples (below), the sample size, and the ethical safeguards the summary then describes.
+     The built study has every field an authored context has, so summary(), parts() and generate() treat both alike;
+     generate() returns it as p.built. Record ids stay article-studio:<factory id>:<step>. */
+  var PLACES = { city: ['Columbus, Ohio', 'Austin, Texas', 'Portland, Oregon', 'Atlanta, Georgia', 'Denver, Colorado', 'Milwaukee, Wisconsin', 'Raleigh, North Carolina', 'Sacramento, California'],
+    school: ['a public university in Ohio', 'a state university in Texas', 'a college in Oregon', 'a university in Georgia', 'a state university in Arizona', 'a college in Vermont'] };
+  var SAMPLES = {
+    college: { ages: [18, 22], who: 'university students', person: 'student', minor: false, reward: 'their course credit', via: ['an introductory psychology course', 'flyers in the student center', 'a campus email list'], where: 'school',
+      gen: [{ key: 'yes', pop: 'first-year students at other US universities', because: 'the participants were 18- to 22-year-old university students, much like first-year students at other US universities.' },
+        { key: 'no', pop: 'adults over 65', because: 'every participant was a university student aged 18 to 22, and adults over 65 differ from them in age and daily routines.' }] },
+    teens: { ages: [14, 17], who: 'high school students', person: 'student', minor: true, reward: 'a $10 gift card', via: ['a letter sent home from school', 'an announcement at a school assembly'], where: 'hs',
+      gen: [{ key: 'yes', pop: 'high school students in other US cities', because: 'the participants were 14- to 17-year-old high school students in a US city, much like high school students in other US cities.' },
+        { key: 'no', pop: 'adults in their 50s', because: 'every participant was a teenager aged 14 to 17, and adults in their 50s differ from them in age and development.' }] },
+    adults: { ages: [25, 60], who: 'adults', person: 'participant', minor: false, reward: 'a $25 gift card', via: ['online ads', 'a community newsletter', 'posters at public libraries'], where: 'city',
+      gen: [{ key: 'yes', pop: 'working-age adults in other large US cities', because: 'the participants were adults aged 25 to 60 living in a large US city, like working-age adults in other large US cities.' },
+        { key: 'no', pop: 'children under 10', because: 'every participant was an adult aged 25 to 60, and children under 10 differ from them in age and development.' }] },
+    older: { ages: [65, 85], who: 'older adults', person: 'participant', minor: false, reward: 'a $25 gift card', via: ['senior center newsletters', 'notices at three senior centers'], where: 'city',
+      gen: [{ key: 'yes', pop: 'adults over 65 in other US communities', because: 'the participants were adults aged 65 to 85 living in a US city, like older adults in other US communities.' },
+        { key: 'no', pop: 'teenagers', because: 'every participant was 65 to 85 years old, and teenagers differ from them in age and development.' }] },
+    kids: { ages: [8, 11], who: 'children', person: 'child', minor: true, reward: 'a small prize', via: ['letters sent home from four elementary schools'], where: 'elem',
+      gen: [{ key: 'yes', pop: 'children aged 8 to 11 at other US elementary schools', because: 'the participants were 8- to 11-year-olds at US elementary schools, like children the same age at other US schools.' },
+        { key: 'no', pop: 'adults', because: 'every participant was a child aged 8 to 11, and adults differ from them in age and development.' }] },
+    young: { ages: [4, 6], who: 'preschool children', person: 'child', minor: true, reward: 'a sticker', via: ['letters sent home from three preschools'], where: 'pre',
+      gen: [{ key: 'yes', pop: 'preschool children in other US cities', because: 'the participants were 4- to 6-year-olds at US preschools, like preschool children in other US cities.' },
+        { key: 'no', pop: 'teenagers', because: 'every participant was a child aged 4 to 6, and teenagers differ from them in age and development.' }] }
+  };
+  function nWord(n){ return n; }
+  function buildStudy(fctx, r){
+    var tpl = r.pick(fctx.templates), designs = ['exp', 'cor', 'nat'].filter(function(k){ return tpl[k]; }), dk = r.pick(designs), D = tpl[dk];
+    var dvs = tpl.dvs.filter(function(v){ return dk !== 'cor' || (v.y && !v.noCor); }), v = r.pick(dvs);
+    var sk = r.pick(tpl.samples), SA = SAMPLES[sk];
+    var n = dk === 'cor' ? r.pick([30, 36, 40, 45, 50]) : r.pick([40, 48, 60, 72, 80, 90, 100]);
+    var place = r.pick(PLACES.city), girls = Math.round(n * r.between(0.42, 0.58, 3)), boys = n - girls;
+    var where = SA.where === 'school' ? r.pick(PLACES.school) : SA.where === 'hs' ? 'two high schools in ' + place : SA.where === 'elem' ? 'four elementary schools in ' + place : SA.where === 'pre' ? 'three preschools in ' + place : place;
+    var via = r.pick(SA.via), meanAge = M.fixed(r.between(SA.ages[0] + 0.6, SA.ages[1] - 0.6, 3), 1);
+    var gw = SA.minor ? ['Girls and boys', 'girls', 'boys'] : ['Women and men', 'women', 'men'];
+    var ctx = { id: fctx.id, topic: tpl.topic, built: tpl.id, design0: dk, title: tpl.title, intro: tpl.intro, concept: tpl.concept, variants: tpl.variants };
+    ctx.participants = { n: n,
+      html: (dk === 'nat' ? 'Observers watched ' : '') + n + ' ' + SA.who + ' (ages ' + SA.ages[0] + ' to ' + SA.ages[1] + ') ' + (SA.where === 'city' ? 'living in ' : 'at ') + where + (dk === 'nat' && tpl.nat.public ? '' : ', recruited through ' + via) + '; ' + girls + ' ' + gw[1] + ' and ' + boys + ' ' + gw[2] + '.',
+      table: [['Ages', SA.ages[0] + ' to ' + SA.ages[1] + ' (mean ' + meanAge + ')'], [gw[0], girls + ' and ' + boys], [dk === 'nat' && tpl.nat.public ? 'Where' : 'Recruited from', dk === 'nat' && tpl.nat.public ? cap(where) : cap(via) + ', ' + where]] };
+    if(dk === 'nat' && tpl.nat.public){ var pw = tpl.nat.pubWho.replace('{where}', where); ctx.participants.html = 'Observers recorded ' + n + ' ' + pw + ' (ages ' + SA.ages[0] + ' to ' + SA.ages[1] + ', as judged by the observers); about ' + girls + ' ' + gw[1] + ' and ' + boys + ' ' + gw[2] + '.'; ctx.participants.table = [['Who', cap(pw)], ['Ages', SA.ages[0] + ' to ' + SA.ages[1] + ' (judged by the observers)'], [gw[0], girls + ' and ' + boys]]; }
+    var cor = dk === 'cor';
+    ctx.dv = { name: v.name, what: v.what, how: cor && v.howCor ? v.howCor : v.how, howNear: cor && v.howNearCor ? v.howNearCor : v.howNear, vague: v.vague, near: v.near, sentence: cor && v.sentenceCor ? v.sentenceCor : v.sentence,
+      res: v.res, more: v.more, axis: v.axis, max: v.max, base: v.base, gap: v.gap, nullGap: v.nullGap, dec: v.dec };
+    ctx.design = D.design; ctx.procedure = D.procedure; ctx.flaw = D.flaw;
+    if(cor){
+      ctx.kind = 'r'; ctx.method = 'correlational'; ctx.x = D.x; ctx.y = v.y; ctx.direction = v.dir; ctx.iv = D.x.name; ctx.ivWhat = D.x.what;
+      ctx.methodWhy = 'The researchers measured ' + D.x.name + ' and ' + v.y.name + ' in each participant without changing anything, then computed r.';
+      ctx.hypothesis = 'participants who ' + D.x.more + ' would also ' + (v.dir > 0 ? v.y.up : v.y.down);
+      ctx.dv.res = ''; ctx.dv.more = '';
+    } else {
+      ctx.kind = 'means'; ctx.method = dk === 'exp' ? 'experiment' : 'naturalistic'; ctx.iv = D.iv; ctx.ivWhat = D.ivWhat;
+      ctx.groups = D.groups.map(function(g){ return { name: g.name, short: g.short, label: g.label, who: g.who }; });
+      var hi = v.hi, lo = 1 - hi; ctx.predict = [hi, lo];
+      ctx.methodWhy = dk === 'exp' ? 'The researchers manipulated ' + D.iv + ' and randomly assigned participants to the groups.' : 'The researchers watched and recorded behavior in its natural setting without stepping in or assigning anyone to a group.';
+      var noun = dk === 'exp' ? 'participants' : SA.minor ? 'children' : 'people';
+      // the hypothesis names the group the researchers changed first (the "less" wording when it is predicted lower)
+      ctx.hypothesis = hi === 1 && v.lessInf ? noun + ' who ' + D.groups[0].who + ' would ' + v.lessInf + ' than ' + noun + ' who ' + D.groups[1].who
+        : noun + ' who ' + D.groups[hi].who + ' would ' + v.moreInf + ' than ' + noun + ' who ' + D.groups[lo].who;
+    }
+    // ethics the summary describes, and the ones it does not (never a twin of a described one: no assent or parental
+    // consent offered against an adult's informed consent, no informed consent against a parent's, no protection
+    // from harm, which every reviewed study claims)
+    var E2 = [], pub = dk === 'nat' && tpl.nat.public, task = D.task || tpl.task;
+    var T2 = { consent: 'Before the study, each participant signed a consent form explaining that they would ' + task + '.',
+      parent: 'A parent or guardian of each ' + SA.person + ' signed a permission form describing the study before it began.',
+      assent: sk === 'young' ? 'Each child was asked, in simple words, whether they wanted to take part, and only children who said yes did.' : 'Each ' + SA.person + ' was told in plain words that they would ' + task + ', and agreed before starting.',
+      withdraw: (SA.minor ? 'Each ' + SA.person + ' was told they could stop at any time and still get ' : 'Participants were told they could stop at any time and still receive ') + SA.reward + '.',
+      confidential: pub ? 'Observers recorded no names, faces or other details that could identify anyone.' : dk === 'nat' ? 'Observers recorded each child by a number, never by name.' : 'Each participant’s answers were stored under a code number, never a name.',
+      irb: 'A university institutional review board approved the study before it began.',
+      debrief: tpl.debrief };
+    var pool;
+    if(pub){ E2 = ['irb', 'confidential']; pool = ['consent', 'debrief', 'withdraw']; }
+    else if(dk === 'nat'){ E2 = ['parent', 'irb', 'confidential']; pool = ['debrief', 'withdraw']; }
+    else if(SA.minor){ E2 = ['parent', 'assent'].concat(M.shuffle(r, ['withdraw', 'confidential', 'irb']).slice(0, r.int(0, 1))); pool = ['debrief', 'withdraw', 'confidential', 'irb']; }
+    else { E2 = ['consent'].concat(M.shuffle(r, ['withdraw', 'confidential', 'irb']).slice(0, tpl.deceive ? 1 : r.int(1, 2))); if(tpl.deceive) E2.push('debrief'); pool = ['debrief', 'withdraw', 'confidential', 'irb']; }
+    ctx.ethics = E2.map(function(g){ return { g: g, how: T2[g] }; });
+    ctx.ethicsAbsent = pool.filter(function(g){ return E2.indexOf(g) < 0; });
+    ctx.generalize = SA.gen.map(function(g){ return { key: g.key, pop: g.pop, because: g.because }; });
+    return ctx;
   }
 
   /* ------------------------------------------------------------ the summary */
@@ -325,6 +410,8 @@
   function generate(r, ctx, type){
     type = type || 'full';
     if(TYPES.indexOf(type) < 0) throw new Error('articleStudio: unknown type ' + type);
+    var built = ctx.factory ? buildStudy(ctx, r) : null;
+    if(built) ctx = built;
     var variant = variantOf(r, ctx), st = study(ctx, variant, r), steps = [], solution = [], extra = {};
     var A = type === 'full' || type === 'design', C = type === 'full' || type === 'results', D = type === 'full' || type === 'ethics';
     if(A){
@@ -355,13 +442,13 @@
       solution.push('<b>F.</b> ' + argueRight(ctx, st));
     }
     var text = '<p><b>' + esc(ctx.title) + '.</b> Read the study, then answer ' + (type === 'full' ? 'each part as the AAQ asks' : 'the parts below') + '.</p>';
-    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: solution, study: st,
-      given: { variant: variant, kind: st.kind, means: st.means, hi: st.hi, lo: st.lo, points: st.points, r: st.r, ethic: extra.ethic, pop: extra.pop } };
+    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: solution, study: st, built: built || undefined,
+      given: { tpl: built ? built.built + '/' + built.design0 : ctx.id, design: built ? built.design0 : ctx.method, variant: variant, kind: st.kind, means: st.means, hi: st.hi, lo: st.lo, points: st.points, r: st.r, ethic: extra.ethic, pop: extra.pop } };
   }
 
   M.register('articleStudio', {
     TYPES: TYPES, TYPE_LABEL: TYPE_LABEL, PARTS: PARTS, METHODS: METHODS, GUIDE: GUIDE, VARIANTS: VARIANTS, VERDICT: VERDICT,
     variantOf: variantOf, study: study, summary: summary, parts: parts, statRight: statRight, argueRight: argueRight, supportsWord: supportsWord,
-    rtxt: rtxt, generate: generate
+    rtxt: rtxt, generate: generate, buildStudy: buildStudy, SAMPLES: SAMPLES
   });
 })(typeof window !== 'undefined' ? window : globalThis);
