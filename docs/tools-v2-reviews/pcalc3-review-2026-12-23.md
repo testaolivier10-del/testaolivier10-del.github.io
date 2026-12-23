@@ -153,3 +153,52 @@ asked (a degree, a sign, ±∞). Depth passes.
 - Reduced motion, and frames in the middle of each animation.
 - A real touch drag on a device. Drags were mouse drags in a touch context.
 - Comparison with the old tool beyond the brief's "What moved" table.
+
+## Recheck (2026-12-23)
+
+Targeted recheck of the fix round at `a46e59a42`, with my own code (node on the shipped models, Playwright on a local
+server with Premium answered yes in the test only), not the builder's tests or sweeps. No code changed.
+
+**Verdict: M1 to M4 PASS. One content item FAILS (small fix below); the rest of the content changes pass.**
+
+| # | Result | What I did |
+| --- | --- | --- |
+| M1 | PASS | At 390 and 1440: u = ⟨1, 1⟩ with k pushed to 3 and to −3 by keys, then u moved to ⟨5, 4⟩, ⟨−5, 4⟩, ⟨4, −5⟩ (Size and direction) and ⟨−2, 3⟩ (u · v), then k·u; also 30 more key presses on k each time. The k knob is visible and inside the scene in all 28 cases; k comes down (3 → 1, −3 → −1) and keys cannot push k·u off the paper. Its screen reader text is "k = …, so k·u = ⟨…⟩". |
+| M2 | PASS | All three situations, days 0 to 12, at 390 and 1440 (78 states), stepping the day input by keys. Tⁿx₀ computed by me: both counts shown, on the scene, equal to Tⁿx₀ to three places; icons = count / scale within one icon in both racks (for example 390, phone plans: one drawn phone = 50, 300/700 → 6/14, month 12 661.592/338.408 → 13/7; 1440 bikes: 10 per icon, 400/100 → 40/10); every icon inside its rack; phones only for the phone plans. T is drawn as a bracketed 2 × 2 matrix, first column (from A) p, 1 − p, second q, 1 − q, columns in the racks' colors; no "T = [" line. |
+| M3 | PASS | Each of the five paths at both widths, before and after moving the boat: "start plus t times the velocity" only on Line; the others read "Position at time t is (x(t), y(t)); the legs show the change since t = 0." |
+| M4 | PASS | The button reads "Make 0.5 negative", then "Make −0.5 positive" (aria: "The number in front is 0.5 …"), both widths. |
+
+Content (200 problems per kind, my own judging):
+- **`rzeros` sign step: PASS.** Four options on four distinct intervals in 200 of 200; exactly one true by dense sampling of
+  the canceled function (hole and pole skipped), and it is the key.
+- **`rzeros` "at" step: PASS.** The key matches my classification of x from the factors in the text (hole 73, asymptote
+  67, zero 60), three options each.
+- **`dotangle` sign step: PASS.** Three options, exactly one true for u · v computed from the text, and it is the key
+  (positive 76, negative 72, zero 52). Dot and angle keys recomputed.
+- **`direction`: PASS.** Every angle in the magnitude-and-angle half is a multiple of π/6 or π/4 (12 values seen, no odd
+  multiple of π/12); x, y, the angle of −v, |v|, θ and the same-direction component keys all recomputed; the degree slip
+  says "use the exact value of cos π/6" and similar, which a student knows.
+- **Slant step: PASS.** 100 problems: "y = 2x + 1" and "y=2x+1" accepted; a wrong constant, the first term only and a
+  flipped slope refused; "y = " alone refused.
+- **Trailing zeros: FAIL (exact values printed with ≈).** No approximation drops its zeros (0 short in 150 problems per
+  kind, both tools), but some exact values are still printed as approximations:
+  - `direction`, 26 of 200 problems, both halves. Shown "x = 3cos 2π/3 ≈ −1.500", "y = 9sin 7π/6 ≈ −4.500", "36/5 ≈ 7.200";
+    right "= −1.5", "= −4.5", "= 7.2".
+  - `markov` steady state, 5 of 200. Shown "a = 1000 · 0.45/(0.35 + 0.45) ≈ 562.500"; right "= 562.5".
+  - The cause: these three solution lines test only for a whole number (`Math.abs(z - Math.round(z)) < 1e-9`).
+  - Fix in `precalculus/assets/tools/math/vectors-matrices.js` (lines 293, 305, 378): use
+    `ex = v => Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9`, then `(ex(z) ? '= ' + n(z) : '\\approx ' + na(z))`
+    for the same-direction component, x and y, and ss. The dotangle projection already does this.
+
+New, minor (no recheck needed):
+1. **Unreduced fraction** in the `direction` solution when |v| is whole: ⟨8, −6⟩, magnitude 9 prints "72/10 ≈ 7.200".
+   Right: "36/5 = 7.2".
+2. **`vectors` solution** prints "√61 = √61" (the square root again when it does not simplify). Drop the second one when
+   `rootTex(m2)` equals the plain root.
+3. **Day knob screen reader text goes stale** (the same class as should fix 10). On opening tab 4 it reads "day 0. u ⟨3,
+   2⟩, then magnitude = √13 …"; after switching situation it reads "day 0. Day 12, then A: 0.8(300.049) …" from the old
+   situation. It is right again after the next day step.
+4. **Phone icons at 390** are 15 px tall on a 14 px row pitch, so a rack's phones merge into columns and are hard to count.
+   "B settles at 333.333" is missing on the phone-plans chart at 390 (A's label shows).
+
+Explore numbers scanned on every tab and choice of both tools: no "≈" with a short or whole number.
