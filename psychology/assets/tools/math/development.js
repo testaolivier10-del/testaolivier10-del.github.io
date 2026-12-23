@@ -147,7 +147,7 @@
     ['trust', [0.3, 0.9], 'When # (age @ months) cries, someone usually comes, and # is starting to settle when picked up.'],
     ['trust', [0.3, 0.9], '# (age @ months) is fed and held whenever hungry, and now smiles and reaches for familiar caregivers.'],
     ['trust', [0.4, 0.9], '# (age @ months) relaxes in a caregiver\'s arms at bath time and babbles back when spoken to.'],
-    ['trust', [0.4, 0.9], 'In a crowded care home where cries often go unanswered, # (age @ months) has started to turn away from adults who come near.'],
+    ['trust', [0.4, 0.9], 'In an understaffed orphanage where cries often go unanswered, # (age @ months) has started to turn away from adults who come near.'],
     ['trust', [0.3, 0.9], '#\'s caregivers come some days and not others when # (age @ months) cries, and $ is slow to settle even when held.'],
     ['autonomy', [1.5, 2.8], '# (age @) insists, "Me do it!" while trying to put on % own shoes and gets upset when helped.'],
     ['autonomy', [1.6, 2.8], '# (age @) proudly climbs into % car seat alone and wants to buckle the first strap without help.'],
@@ -475,7 +475,9 @@
   }
   function genAdult(r, ctx){
     var t = r.pick(ADULT_T), age = ageIn(r, t[1]), w = who(r), name = w[0], pr = w[1], k = t[0];
-    var opts = ['crystallized', 'fluid', 'dementia', 'normal'].map(function(x){ return { t: ADULT[x].name, ok: x === k, why: ADULT[x].why + (x === k ? '' : ' That is not what ' + name + ' shows.') }; });
+    // Intelligence scenes do not offer Normal aging (a slower score on new puzzles is normal aging too: a second right answer); daily-life scenes do not offer Fluid. Three options each, so the count gives nothing away.
+    var set = (k === 'crystallized' || k === 'fluid') ? ['crystallized', 'fluid', 'dementia'] : ['dementia', 'normal', 'crystallized'];
+    var opts = set.map(function(x){ return { t: ADULT[x].name, ok: x === k, why: ADULT[x].why + (x === k ? '' : ' That is not what ' + name + ' shows.') }; });
     var trend = [{ t: ADULT_TREND[k], ok: true, why: k === 'dementia' ? 'Dementia is more common in later life but is caused by disease; most older adults never develop it.' : k === 'normal' ? 'Some slowing is part of normal aging; losing the ability to manage daily life is not.' : 'This is the usual pattern in studies of adults; people vary a lot.' }].concat(TREND_WRONG.map(function(w){ return { t: w, ok: false, why: 'Abilities change gradually and differently; there is no single drop at one age, and they do not peak in the early teens.' }; }));
     return {
       type: 'adultcog', ctx: ctx.id, topic: ctx.topic, given: { age: age, name: name, concept: k, tpl: ADULT_T.indexOf(t) },

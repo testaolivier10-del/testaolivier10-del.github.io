@@ -1354,3 +1354,4 @@ in each tool's brief.
 | 2026-12-23 | Psych Development | Review fix M4: no twin-concept distractor (egocentrism and theory of mind) on the stories where both are defensible | Review fix | brief |
 | 2026-12-23 | Psych Development | Review fix M5: five Erikson scenes a stage with both resolutions; ten study descriptions a design; depth test counts stories | Review fix | brief |
 | 2026-12-23 | Psych Development | Study data as "a sample of scores", drawn by group with the usual direction; the design figure shows each study's ages | Review fix | brief |
+| 2026-12-23 | AP Psych conditioning lab, development | Once paired to the CS level, the tone stays labeled CS through extinction and recovery; adult intelligence scenes offer crystallized, fluid and dementia (no Normal aging, a second right answer), daily-life scenes offer dementia, normal aging and crystallized; 'understaffed orphanage' replaces 'crowded care home' (recheck findings). |

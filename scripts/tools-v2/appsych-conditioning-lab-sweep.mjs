@@ -27,8 +27,8 @@ const agreeSrc = `window.__agree = function(){
       if (tube !== (last ? 'CR: ' : '') + (last === 1 ? '1 drop' : last + ' drops')) out.push('tube pill ' + tube + ' for ' + last);
       if (!take && !/rest/i.test(cz) && !cz.includes(last === 1 ? '1 drop' : last + ' drops') && !(last === 0 && /no drops yet/.test(cz))) out.push('cause line ' + cz);
     }
-    const P = X.CL.classical(s.trials).pre, v = P[P.length - 1] || 0, role = [...document.querySelectorAll('.cl2-pill text')].map(t => t.textContent).filter(t => /^Tone:/.test(t))[0];
-    if (role !== (v >= 0.25 ? 'Tone: CS' : 'Tone: neutral')) out.push('tone role ' + role + ' at V ' + v.toFixed(2));
+    const P = X.CL.classical(s.trials).pre, v = Math.max(0, ...P), role = [...document.querySelectorAll('.cl2-pill text')].map(t => t.textContent).filter(t => /^Tone:/.test(t))[0];
+    if (role !== (v >= 0.25 ? 'Tone: CS' : 'Tone: neutral')) out.push('tone role ' + role + ' at peak V ' + v.toFixed(2)); // CS once ever learned: extinction suppresses, it does not erase
   } else if (s.tab === 'op') {
     const bold = document.querySelector('.cl2-rec:not(.is-old)'); if (!bold || !bold.classList.contains('is-' + s.k)) out.push('bold record is not ' + s.k);
     const n = X.presAt(s.k, s.t), pill = [...document.querySelectorAll('.cl2-pill.is-now text')].map(t => t.textContent)[0];

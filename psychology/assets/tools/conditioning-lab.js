@@ -289,7 +289,8 @@
       if(ring && !K.reduced()) for(var i = 0; i < 3; i++){ var f = (tA * 1.6 + i * 0.33) % 1; out.push('<path class="cl2-ring" style="opacity:' + (1 - f).toFixed(2) + '" d="M' + r1(sp[0] + (26 + f * 40) * k) + ' ' + r1(sp[1] - (18 + f * 26) * k) + ' Q' + r1(sp[0] + (36 + f * 50) * k) + ' ' + r1(sp[1]) + ' ' + r1(sp[0] + (26 + f * 40) * k) + ' ' + r1(sp[1] + (18 + f * 26) * k) + '"/>'); }
       else if(ring) out.push('<path class="cl2-ring" d="M' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] - 24 * k) + ' Q' + r1(sp[0] + 46 * k) + ' ' + r1(sp[1]) + ' ' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] + 24 * k) + '"/>');
       // the tone's role: neutral until learned (V >= 0.25), then CS
-      var vNow = roleV(list), learned = vNow >= CL.CS_AT;
+      // once learned, the tone stays a CS through extinction and recovery (extinction suppresses, it does not erase)
+      var preAll = CL.classical(list).pre, learned = Math.max.apply(null, [roleV(list)].concat(preAll)) >= CL.CS_AT;
       out.push(pill(sp[0] + 4 * k, Math.max(18, sp[1] - 52 * k), learned ? 'Tone: CS' : 'Tone: neutral', learned ? 'is-cs' : 'is-ns', g.ph ? 12 : 13).svg);
       out.push(tx(sp[0] + 4 * k, sp[1] + 54 * k, 'Tone alone', 'cl2-act', 'middle'));
       // the dish: food arrives at 0.7 s on a pairing
