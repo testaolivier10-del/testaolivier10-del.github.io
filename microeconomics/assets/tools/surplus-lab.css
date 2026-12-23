@@ -90,3 +90,80 @@
 .ls-root.ls-phone .sl-leg{grid-template-columns:1fr 1fr;gap:0 10px;font-size:11.5px;}
 .ls-root.ls-phone .sl-leg{padding-right:46px;box-sizing:border-box;}
 .ls-root.ls-phone .sl-qfig .mic-gr-controls{padding-right:48px;box-sizing:border-box;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-apmicro-surplus-lab-brief.md)
+   One colour per idea, the same in the fair and on the graph: consumer surplus blue (the buyers' bars), producer
+   surplus gold (the sellers' bars), deadweight loss red, tax or tariff revenue and a subsidy's cost purple, the gain
+   from trade green (hatched over CS), quota holders brown; the controlled price teal, the world price teal, the price
+   with a tariff or quota purple; shortage or surplus amber; imports and exports blue-grey. */
+.slx{--slx-cs:#2F7FC1;--slx-ps:#B7860B;--slx-dwl:#C2412D;--slx-rev:#6A3FA0;--slx-gain:#2F7D32;--slx-rent:#8A5A2B;--slx-ctl:#0F766E;--slx-short:#B5651D;--slx-imp:#3D5A75;--slx-s:#0B67A6;}
+:root[data-theme="dark"] .slx{--slx-cs:#86C1F0;--slx-ps:#E8C25A;--slx-dwl:#F2927F;--slx-rev:#C9A9F0;--slx-gain:#8BD48E;--slx-rent:#D9A877;--slx-ctl:#6FD3C6;--slx-short:#F2B26B;--slx-imp:#A9C3DA;--slx-s:#8CC8F2;}
+.slx{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.slx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.slx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.slx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.slx-fade.is-on{animation:slx-fade .32s ease-out;}
+@keyframes slx-fade{from{opacity:.55;}to{opacity:0;}}
+.slx .dw-axis{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.slx .dw-tick,.slx-tick{stroke:var(--ink);stroke-width:1.4;}
+.slx .dw-num,.slx .slx-num{fill:var(--muted);font-variant-numeric:tabular-nums;}
+.slx .dw-title{fill:var(--ink);font-weight:800;}
+.slx text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+/* areas */
+.slx-a{stroke:none;}
+.slx-a.is-cs{fill:var(--slx-cs);fill-opacity:.26;} .slx-a.is-ps{fill:var(--slx-ps);fill-opacity:.3;} .slx-a.is-dwl{fill:var(--slx-dwl);fill-opacity:.42;}
+.slx-a.is-rev{fill:var(--slx-rev);fill-opacity:.3;} .slx-a.is-rent{fill:var(--slx-rent);fill-opacity:.32;}
+.slx-a.is-over{fill-opacity:1;stroke-width:2;}
+.slx-a.is-over.is-cost{fill:url(#slx-h-rev);stroke:var(--slx-rev);} .slx-a.is-over.is-gain{fill:url(#slx-h-gain);stroke:var(--slx-gain);}
+.slx-hl{stroke-width:2.2;stroke-opacity:.75;} .slx-hl.is-rev{stroke:var(--slx-rev);} .slx-hl.is-gain{stroke:var(--slx-gain);}
+/* curves and lines */
+.slx-d{fill:none;stroke:var(--cink);stroke-width:3.2;stroke-linecap:round;}
+.slx-s{fill:none;stroke:var(--slx-s);stroke-width:3.2;stroke-linecap:round;}
+.slx-s2{fill:none;stroke:var(--slx-s);stroke-width:2.6;stroke-linecap:round;opacity:.75;}
+.slx-pl{fill:none;stroke:var(--slx-ctl);stroke-width:2.8;} .slx-pl.is-loose{opacity:.55;}
+.slx-wl{fill:none;stroke:var(--slx-ctl);stroke-width:2.6;} .slx-tl{fill:none;stroke:var(--slx-rev);stroke-width:2.6;}
+.slx-guide{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.6;}
+.slx-lead{fill:none;stroke:var(--muted);stroke-width:1.1;}
+.slx-br{fill:none;stroke:var(--slx-short);stroke-width:2;} .slx-br.is-b{stroke:var(--cink);} .slx-br.is-sp{stroke:var(--slx-s);} .slx-br.is-imp{stroke:var(--slx-imp);}
+.slx-eq{fill:var(--white);stroke:var(--ink);stroke-width:2;}
+.slx-dot{fill:var(--cink);stroke:var(--paper);stroke-width:2;} .slx-dot.is-s{fill:var(--slx-s);}
+.slx .slx-l{font-weight:900;} .slx .slx-l.is-d{fill:var(--cink);} .slx .slx-l.is-s,.slx .slx-l.is-s2{fill:var(--slx-s);}
+.slx .slx-l2{font-weight:800;} .slx .slx-l2.is-ctl,.slx .slx-l2.is-w,.slx .slx-num.is-ctl,.slx .slx-num.is-w{fill:var(--slx-ctl);} .slx .slx-l2.is-t,.slx .slx-num.is-t{fill:var(--slx-rev);}
+.slx .slx-l2.is-short{fill:var(--slx-short);} .slx .slx-l2.is-imp{fill:var(--slx-imp);} .slx .slx-num.is-b{fill:var(--cink);} .slx .slx-num.is-sp,.slx .slx-num.is-s{fill:var(--slx-s);} .slx .slx-num.is-d{fill:var(--cink);} .slx .slx-num.is-muted{fill:var(--muted);}
+.slx .slx-al{font-weight:900;} .slx .slx-al.is-cs{fill:var(--slx-cs);} .slx .slx-al.is-ps{fill:var(--slx-ps);} .slx .slx-al.is-dwl{fill:var(--slx-dwl);} .slx .slx-al.is-rev,.slx .slx-al.is-cost{fill:var(--slx-rev);} .slx .slx-al.is-gain{fill:var(--slx-gain);} .slx .slx-al.is-rent{fill:var(--slx-rent);}
+:root:not([data-theme="dark"]) .slx .slx-al.is-cs{fill:#1D5F99;} :root:not([data-theme="dark"]) .slx .slx-al.is-ps{fill:#7A5A06;}
+/* the fair */
+.slx-sky{fill:color-mix(in srgb, #9CCB7A 18%, var(--paper));stroke:var(--line);stroke-width:1;} :root[data-theme="dark"] .slx-sky{fill:#1E2A22;}
+.slx-ground{fill:color-mix(in srgb, #9A938A 40%, var(--paper));}
+.slx .slx-st{fill:var(--ink);font-weight:800;} .slx .slx-st.is-ctl{fill:var(--slx-ctl);} .slx .slx-st.is-rev{fill:var(--slx-rev);} .slx .slx-st.is-cost{fill:var(--slx-rev);} .slx .slx-st.is-imp{fill:var(--slx-imp);} .slx .slx-st.is-rent{fill:var(--slx-rent);}
+.slx-p{fill:var(--ink);} .slx-p.is-out{opacity:.28;} .slx-p.is-short{fill:var(--slx-short);}
+.slx-x{fill:none;stroke:var(--slx-short);stroke-width:2.2;stroke-linecap:round;}
+.slx-bt rect{fill:#C9772B;stroke:#6E3E12;stroke-width:.8;} .slx-bt .slx-btc{fill:#2F5D2A;}
+.slx-sign rect{fill:var(--white);stroke:color-mix(in srgb, var(--ink) 30%, transparent);stroke-width:1;}
+.slx .slx-signt{fill:var(--ink);stroke:none;} .slx .slx-signt.is-out{fill:var(--muted);}
+.slx-bar.is-cs{fill:var(--slx-cs);} .slx-bar.is-ps{fill:var(--slx-ps);}
+.slx-stand rect{fill:#E9D8C2;stroke:#8C6E4E;stroke-width:1;} :root[data-theme="dark"] .slx-stand rect{fill:#5A4A3A;stroke:#C3A27E;}
+.slx-aw{fill:#C0503A;} .slx-aw.is-b{fill:#E8E2D6;} .slx-stand.is-closed{opacity:.35;}
+.slx-cr rect{fill:#C98A4A;stroke:#6E4A2A;stroke-width:.8;} .slx-cr path{stroke:#6E4A2A;stroke-width:.8;}
+.slx-cr.is-unsold rect{fill:var(--slx-short);} .slx-cr.is-imp rect{fill:#8FB3D1;stroke:#3D5A75;} .slx-cr.is-exp rect{fill:#8FB3D1;stroke:#3D5A75;}
+.slx-jar{fill:color-mix(in srgb, var(--slx-rev) 12%, var(--white));stroke:var(--slx-rev);stroke-width:2;}
+.slx-coin{fill:#E0B43A;stroke:#8A6A10;stroke-width:1;}
+.slx-water{fill:#7FB2D8;} :root[data-theme="dark"] .slx-water{fill:#2E4A5E;}
+.slx-ship{fill:#5A6B7A;stroke:#2E3A44;stroke-width:1.2;}
+/* controls on the picture */
+.slx-sw{position:absolute;display:flex;flex-wrap:wrap;gap:6px;}
+.slx-sw[hidden]{display:none;}
+.slx-sw button,.slx-reset{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;}
+.slx-reset{position:absolute;min-height:32px;padding:0 10px;color:var(--muted);font-size:12.5px;}
+.slx-sw button[aria-pressed="true"]{border-color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);background:var(--ctint);color:var(--cink);}
+.slx-sw button:focus-visible,.slx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+@media (max-width:640px){.slx-sw button{padding:0 11px;font-size:13px;}}
+.slx .tk2-cz.is-ctl,.slx .tk2-cz.is-w{--cz:var(--slx-ctl);--cz-ink:var(--slx-ctl);} .slx .tk2-cz.is-q,.slx .tk2-cz.is-imp{--cz:var(--slx-imp);--cz-ink:var(--slx-imp);}
+.slx .tk2-cz.is-short{--cz:var(--slx-short);--cz-ink:var(--slx-short);} .slx .tk2-cz.is-dwl{--cz:var(--slx-dwl);--cz-ink:var(--slx-dwl);}
+.slx .tk2-cz.is-cs{--cz:var(--slx-cs);--cz-ink:var(--slx-cs);} .slx .tk2-cz.is-rev,.slx .tk2-cz.is-cost,.slx .tk2-cz.is-t{--cz:var(--slx-rev);--cz-ink:var(--slx-rev);}
+.slx .tk2-cz.is-gain{--cz:var(--slx-gain);--cz-ink:var(--slx-gain);} .slx .tk2-cz.is-p{--cz:var(--cink);--cz-ink:var(--cink);}
+.slx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);border-style:solid;}
+.slx-lines{min-height:56px;}
+.slx-howref{margin:0 0 .6em;}
+@media (prefers-reduced-motion: reduce){.slx-fade.is-on{animation-duration:.2s;}}
+.slx .slx-st.is-muted{fill:var(--muted);}
