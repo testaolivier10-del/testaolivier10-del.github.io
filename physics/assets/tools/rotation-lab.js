@@ -158,23 +158,33 @@
       var bg = '';
       if(st.tab === 'skater'){
         bg += '<rect width="' + W + '" height="' + H + '" class="rl2-rink"/>';
-        var hz = g.ice - W * 0.62 * g.tilt;
+        // the rink's far edge (the boards) sits behind the skater above the head, not across the shoulders
+        var hz = Math.max(44, Math.min(g.ice - W * 0.62 * g.tilt, g.ice - 1.68 * g.ppm - 0.5 * g.ppm));
         bg += '<rect x="0" y="0" width="' + W + '" height="' + (hz - 30) + '" class="rl2-stands"/><rect x="0" y="' + (hz - 34) + '" width="' + W + '" height="38" class="rl2-boards"/><rect x="0" y="' + (hz - 30) + '" width="' + W + '" height="4" class="rl2-bline"/>';
         bg += '<ellipse cx="' + g.cx + '" cy="' + g.ice + '" rx="' + (W * 0.62) + '" ry="' + (W * 0.62 * g.tilt) + '" fill="url(#rl2-ice)"/>';
       } else {
         bg += '<rect width="' + W + '" height="' + H + '" fill="url(#rl2-wall)"/><rect y="' + g.floor + '" width="' + W + '" height="' + (H - g.floor) + '" fill="url(#rl2-wood)"/><line class="rl2-edge" x1="0" x2="' + W + '" y1="' + (g.floor + 0.5) + '" y2="' + (g.floor + 0.5) + '"/>';
       }
       if(st.tab === 'spin'){
-        // the stand: two legs to the axle, a base on the bench
-        bg += '<path d="M' + (g.cx - g.Rpx * 0.55) + ' ' + g.floor + 'L' + (g.cx - 6) + ' ' + g.cy + 'h12L' + (g.cx + g.Rpx * 0.55) + ' ' + g.floor + 'h-12L' + g.cx + ' ' + (g.cy + 22) + 'L' + (g.cx - g.Rpx * 0.55 + 12) + ' ' + g.floor + 'z" class="rl2-stand"/>';
+        // the stand: two legs to the axle, a base on the bench. On a phone the graph's card sits under the wheel, so
+        // the stand stands on a shelf above the card (review 2026-12-23: no legs behind the card)
+        var yS = g.ph ? g.gt - 48 : g.floor;
+        if(g.ph) bg += '<rect x="0" y="' + yS + '" width="' + W + '" height="6" fill="url(#rl2-wood)" class="rl2-shelf"/>';
+        bg += '<path d="M' + (g.cx - g.Rpx * 0.55) + ' ' + yS + 'L' + (g.cx - 6) + ' ' + g.cy + 'h12L' + (g.cx + g.Rpx * 0.55) + ' ' + yS + 'h-12L' + g.cx + ' ' + (g.cy + 22) + 'L' + (g.cx - g.Rpx * 0.55 + 12) + ' ' + yS + 'z" class="rl2-stand"/>';
         // the strip graph's card: ω against t (the slope is α)
         bg += '<rect x="' + (g.gl - 40) + '" y="' + (g.gt - 40) + '" width="' + (g.gr - g.gl + 52) + '" height="' + (g.gb - g.gt + 86) + '" rx="10" class="rl2-card"/>';
       }
       if(st.tab === 'race'){
-        [0, 1].forEach(function(k){ var y0 = g.yTop + k * g.lane + g.Rpx + 2, x1e = g.x0 + (WH.LEN * Math.cos(g.th) + 0.25) * g.ppm, y1e = y0 + Math.tan(g.th) * (x1e - g.x0);
-          bg += '<path d="M' + g.x0 + ' ' + y0 + 'L' + x1e + ' ' + y1e + 'L' + x1e + ' ' + g.floor + 'L' + g.x0 + ' ' + g.floor + 'Z" fill="url(#rl2-ramp)" class="rl2-rampb' + (k ? '' : ' is-back') + '"/><line x1="' + g.x0 + '" y1="' + y0 + '" x2="' + x1e + '" y2="' + y1e + '" class="rl2-rampe"/>'; });
-        var xF = laneAt(0, WH.LEN)[0];
+        // two lanes, one above the other (review 2026-12-23): the back lane is a plank on posts, so the disk rolls in
+        // clear space under it on the front lane, a solid wedge; both end at the finish line
+        var xF = laneAt(0, WH.LEN)[0], x1e = xF + 6, tk = 12;
         drawn.xF = xF;
+        [0, 1].forEach(function(k){ var y0 = g.yTop + k * g.lane + g.Rpx + 2, y1e = y0 + Math.tan(g.th) * (x1e - g.x0);
+          if(k === 0){
+            [0.22, 0.78].forEach(function(f){ var px = g.x0 + f * (x1e - g.x0), py = y0 + Math.tan(g.th) * (px - g.x0) + tk; bg += '<rect x="' + (px - 4).toFixed(1) + '" y="' + py.toFixed(1) + '" width="8" height="' + (g.floor - py).toFixed(1) + '" class="rl2-post"/>'; });
+            bg += '<path d="M' + g.x0 + ' ' + y0 + 'L' + x1e + ' ' + y1e.toFixed(1) + 'v' + tk + 'L' + g.x0 + ' ' + (y0 + tk) + 'Z" fill="url(#rl2-ramp)" class="rl2-rampb is-back"/>';
+          } else bg += '<path d="M' + g.x0 + ' ' + y0 + 'L' + x1e + ' ' + y1e.toFixed(1) + 'L' + x1e + ' ' + g.floor + 'L' + g.x0 + ' ' + g.floor + 'Z" fill="url(#rl2-ramp)" class="rl2-rampb"/>';
+          bg += '<line x1="' + g.x0 + '" y1="' + y0 + '" x2="' + x1e + '" y2="' + y1e.toFixed(1) + '" class="rl2-rampe"/>'; });
         bg += '<line x1="' + xF + '" x2="' + xF + '" y1="' + (g.yTop - 6) + '" y2="' + g.floor + '" class="rl2-finish"/>';
       }
       gBg.innerHTML = bg; gW.innerHTML = ''; gA.innerHTML = ''; gL.innerHTML = '';
@@ -279,8 +289,10 @@
       labs.push({ s: 'τ = RF = ' + g3(s.tau) + ' N·m', x: g.cx, y: g.cy - g.Rpx - 44, anchor: 'middle', cls: 'is-f' });
       labs.push({ s: 'I ' + g3(s.I) + ' kg·m²', x: g.ph ? g.cx + g.Rpx * 0.45 : g.cx, y: g.cy + g.Rpx + (g.ph ? 24 : 60), anchor: g.ph ? 'start' : 'middle', cls: 'is-i' });
       var ax0 = g.cx + (g.Rpx + 30) * Math.cos(a0), ay0 = g.cy + (g.Rpx + 30) * Math.sin(a0);
-      labs.push({ s: 'ω ' + g3(s.om) + ' rad/s', x: ax0 - 6, y: ay0 + 14, anchor: 'end', cls: 'is-w', fixed: true });
-      labs.push({ s: 'L = Iω = ' + g3(s.L) + ' kg·m²/s', x: ax0 - 6, y: ay0 + 36, anchor: 'end', cls: 'is-L', fixed: true });
+      // on a phone the two read-outs sit higher, clear of the shelf and the graph's card
+      var ly = g.ph ? -22 : 14;
+      labs.push({ s: 'ω ' + g3(s.om) + ' rad/s', x: ax0 - 6, y: ay0 + ly, anchor: 'end', cls: 'is-w', fixed: true });
+      labs.push({ s: 'L = Iω = ' + g3(s.L) + ' kg·m²/s', x: ax0 - 6, y: ay0 + ly + 22, anchor: 'end', cls: 'is-L', fixed: true });
       labs.push({ s: 'ω (rad/s)', x: g.gl - 30, y: g.gt - 20, cls: 'is-ax', fixed: true });
       labs.push({ s: 't (s)', x: g.gr, y: g.gb + 36, anchor: 'end', cls: 'is-ax', fixed: true });
       labs.push({ s: 'push', x: (Xt(0) + Xt(WH.PUSH)) / 2, y: g.gb - 8, anchor: 'middle', cls: 'is-band', fixed: true });
@@ -302,7 +314,9 @@
       arms.filter(function(q){ return !q.front; }).forEach(function(q){ out += arm(q); });
       var sh = Math.cos(phi);
       out += '<path d="M' + (g.cx - 0.08 * ppm).toFixed(1) + ' ' + feetY + 'h' + (0.22 * ppm).toFixed(1) + '" class="rl2-blade"/>';
-      out += '<path d="M' + (g.cx - 0.05 * ppm).toFixed(1) + ' ' + (feetY - 0.04 * ppm).toFixed(1) + 'L' + (g.cx - 0.06 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'h' + (0.12 * ppm).toFixed(1) + 'L' + (g.cx + 0.05 * ppm).toFixed(1) + ' ' + (feetY - 0.04 * ppm).toFixed(1) + 'z" class="rl2-leg"/>';
+      // two legs from the hips to the one skate (a spin on one foot: the free leg tucked beside it)
+      out += '<path d="M' + (g.cx - 0.10 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'L' + (g.cx - 0.035 * ppm).toFixed(1) + ' ' + (feetY - 0.03 * ppm).toFixed(1) + 'h' + (0.05 * ppm).toFixed(1) + 'L' + (g.cx - 0.01 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'z" class="rl2-leg"/>';
+      out += '<path d="M' + (g.cx + 0.01 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'L' + (g.cx + 0.075 * ppm).toFixed(1) + ' ' + (feetY - 0.34 * ppm).toFixed(1) + 'L' + (g.cx + 0.025 * ppm).toFixed(1) + ' ' + (feetY - 0.12 * ppm).toFixed(1) + 'h' + (0.045 * ppm).toFixed(1) + 'L' + (g.cx + 0.125 * ppm).toFixed(1) + ' ' + (feetY - 0.34 * ppm).toFixed(1) + 'L' + (g.cx + 0.10 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'z" class="rl2-leg"/>';
       out += '<path d="M' + (g.cx - 0.17 * ppm).toFixed(1) + ' ' + shY.toFixed(1) + 'Q' + g.cx + ' ' + (shY - 0.05 * ppm).toFixed(1) + ' ' + (g.cx + 0.17 * ppm).toFixed(1) + ' ' + shY.toFixed(1) + 'L' + (g.cx + 0.12 * ppm).toFixed(1) + ' ' + (hipY + 0.03 * ppm).toFixed(1) + 'h' + (-0.24 * ppm).toFixed(1) + 'z" class="rl2-torso"/>';
       out += '<path d="M' + (g.cx + 0.17 * ppm * sh).toFixed(1) + ' ' + (shY + 0.02 * ppm).toFixed(1) + 'L' + (g.cx + 0.12 * ppm * sh).toFixed(1) + ' ' + (hipY + 0.03 * ppm).toFixed(1) + '" class="rl2-seam"/>';
       out += '<circle cx="' + g.cx + '" cy="' + headY.toFixed(1) + '" r="' + (0.1 * ppm).toFixed(1) + '" class="rl2-head"/><path d="M' + (g.cx - 0.1 * ppm).toFixed(1) + ' ' + (headY - 0.01 * ppm).toFixed(1) + 'a' + (0.1 * ppm).toFixed(1) + ' ' + (0.1 * ppm).toFixed(1) + ' 0 0 1 ' + (0.2 * ppm).toFixed(1) + ' 0z" class="rl2-hair"/>';
@@ -333,6 +347,7 @@
       out += '<g class="rl2-diskg"><circle cx="' + pd[0].toFixed(1) + '" cy="' + pd[1].toFixed(1) + '" r="' + g.Rpx.toFixed(1) + '" fill="url(#rl2-disk)" class="rl2-disk"/><line x1="' + pd[0].toFixed(1) + '" y1="' + pd[1].toFixed(1) + '" x2="' + (pd[0] + Math.sin(R.disk.s * g.ppm / g.Rpx) * (g.Rpx - 3)).toFixed(1) + '" y2="' + (pd[1] - Math.cos(R.disk.s * g.ppm / g.Rpx) * (g.Rpx - 3)).toFixed(1) + '" class="rl2-dmark"/><circle cx="' + pd[0].toFixed(1) + '" cy="' + pd[1].toFixed(1) + '" r="' + (g.Rpx * 0.14).toFixed(1) + '" class="rl2-hub"/></g>';
       // the energy tubes: moving along and spinning, each filled to what that racer has now, out of the drop's Mgh
       var U0 = R.wheel.U0, th = Math.max(56, Math.min(110, (g.floor - g.yTop) * 0.32)), tw = 14, tx0 = W - (g.ph ? 62 : 96);
+      if(g.ph) th = Math.max(40, Math.min(th, (g.floor - 4 - (g.yTop - 4) - 44 - 44) / 2));
       [[R.wheel, 0], [R.disk, 1]].forEach(function(q){ var o = q[0], k = q[1], y = g.yTop - 4 + k * (th + 44), x = tx0;
         [[o.Kt, 'is-mv'], [o.Kr, 'is-sp']].forEach(function(e, j){ var hh = e[0] / U0 * th, xx = x + j * (tw + 8);
           ar += '<rect x="' + xx + '" y="' + y.toFixed(1) + '" width="' + tw + '" height="' + th.toFixed(1) + '" rx="6" class="rl2-tube"/><rect x="' + xx + '" y="' + (y + th - hh).toFixed(1) + '" width="' + tw + '" height="' + hh.toFixed(2) + '" rx="6" class="rl2-fill ' + e[1] + '" data-h="' + hh.toFixed(2) + '"/>'; });
@@ -345,7 +360,7 @@
       labs.push({ s: 'solid disk', x: g.x0 + 4, y: g.yTop + g.lane - 14, cls: 'is-disk' });
       labs.push({ s: M.fixed(Math.min(t, wd.T), 2) + ' s', x: drawn.xF - 10, y: laneAt(0, WH.LEN)[1] - g.Rpx - 14, anchor: 'end', cls: 'is-time' });
       labs.push({ s: M.fixed(Math.min(t, dk.T), 2) + ' s', x: drawn.xF - 10, y: laneAt(1, WH.LEN)[1] - g.Rpx - 14, anchor: 'end', cls: 'is-time' });
-      if(g.ph){ labs.push({ s: 'moving', x: tx0 + tw, y: drawn.tube1.y + drawn.tube1.th + 16, anchor: 'end', cls: 'is-mv', fixed: true }); labs.push({ s: 'spinning', x: tx0 + 2 * tw + 8, y: drawn.tube1.y + drawn.tube1.th + 33, anchor: 'end', cls: 'is-sp', fixed: true }); }
+      if(g.ph){ labs.push({ s: 'moving', x: tx0 + tw, y: drawn.tube1.y + drawn.tube1.th + 16, anchor: 'end', cls: 'is-mv', fixed: true }); labs.push({ s: 'spinning', x: tx0 + 2 * tw + 8, y: drawn.tube1.y + drawn.tube1.th + 38, anchor: 'end', cls: 'is-sp', fixed: true }); }
       else { labs.push({ s: 'moving', x: tx0 - 4, y: drawn.tube0.y + drawn.tube0.th + 16, anchor: 'end', cls: 'is-mv', fixed: true }); labs.push({ s: 'spinning', x: tx0 + tw + 8 + tw + 4, y: drawn.tube0.y + drawn.tube0.th + 16, cls: 'is-sp', fixed: true }); }
       labs.push({ s: 'β ' + g3(wd.beta), x: tx0 - 6, y: drawn.tube0.y + 12, anchor: 'end', cls: 'is-i' });
       labs.push({ s: 'β 0.5', x: tx0 - 6, y: drawn.tube1.y + 12, anchor: 'end', cls: 'is-disk' });

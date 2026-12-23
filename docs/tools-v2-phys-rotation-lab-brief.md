@@ -83,3 +83,10 @@ their lanes, the tubes filled to their energies, the finish times, the cause lin
 
 ## Checks (2026-12-23)
 See the checks section of `docs/tools-v2-phys-scaling-drills-brief.md` (one run for the three tools).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/phys3-review-2026-12-23.md` (no must fixes for this tool).
+- Race: the back lane is a plank on two posts and the front lane a wedge, both ending at the finish line; on a phone the
+  tubes shorten so "moving" and "spinning" both fit above the bench.
+- Spin it up on a phone: the stand stands on a shelf above the graph's card; ω and L sit higher, clear of the card.
+- Skater: two legs (one tucked); the boards sit above the head.

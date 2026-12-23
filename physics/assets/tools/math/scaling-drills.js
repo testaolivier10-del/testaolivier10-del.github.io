@@ -226,7 +226,9 @@
       };
     },
     units: function(r, ctx){
-      var key = r.pick(ctx.exprs), e = EXPR[key], q = QTY[e.q], d = q.d;
+      // half the problems use this topic's own expressions, half review the topics before it (the pool, review 2026-12-23)
+      var own = ctx.exprs.filter(function(k){ return EXPR[k].topic === ctx.topic; }), rest = ctx.exprs.filter(function(k){ return EXPR[k].topic !== ctx.topic; });
+      var key = own.length && rest.length ? r.pick(r() < 0.5 ? own : rest) : r.pick(ctx.exprs), e = EXPR[key], q = QTY[e.q], d = q.d;
       // distractors: the same expression with one exponent off by one (unique, not the key)
       var cand = [], seen = {}; seen[d.join()] = 1;
       [[0, 1], [2, 1], [0, -1], [2, -1], [1, 1], [1, -1]].forEach(function(c){ var x = d.slice(); x[c[0]] += c[1]; if(!seen[x.join()] && !(x[0] === 0 && x[1] === 0 && x[2] === 0)){ seen[x.join()] = 1; cand.push(x); } });

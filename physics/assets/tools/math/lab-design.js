@@ -49,7 +49,7 @@
 
   /* Small-angle period with the next two terms of the series, so a large
      release angle makes the period measurably longer. */
-  function pendT(L, th){ var t = th * PI / 180; return 2 * PI * Math.sqrt(L / G) * (1 + t * t / 16 + 11 * Math.pow(t, 4) / 3072); }
+  function pendT(L, th, g){ var t = th * PI / 180; return 2 * PI * Math.sqrt(L / (g || G)) * (1 + t * t / 16 + 11 * Math.pow(t, 4) / 3072); }
 
   var EXPS = {
     ramp: {
@@ -92,8 +92,18 @@
         { id: 'mass', sym: 'm', name: 'mass of the bob', unit: 'kg', min: 0.05, max: 0.50, step: 0.05, inst: 'balance', d: 2 },
         { id: 'angle', sym: 'θ₀', name: 'release angle', unit: '°', min: 5, max: 60, step: 5, inst: 'protractor', d: 0 }
       ],
-      params: function(r){ return { g: G, theta: 10, Lfix: 0.60 }; },
-      truth: function(P, x, iv){ if(iv === 'mass') return pendT(P.Lfix, P.theta); if(iv === 'angle') return pendT(P.Lfix, x); return pendT(x, P.theta); },
+      // Where the lab is: g differs from problem to problem (Test yourself depth, review 2026-12-23), so the answer is
+      // never simply 9.8. A probe on an unexplored world reads any g from 2.0 to 14.0 m/s².
+      params: function(r){
+        var w = r.pick(['earth', 'moon', 'mars', 'titan', 'probe', 'probe', 'probe', 'probe']), g, where;
+        if(w === 'earth'){ g = G; where = 'The lab is on Earth.'; }
+        else if(w === 'moon'){ g = 1.62; where = 'The lab is in a base on the Moon.'; }
+        else if(w === 'mars'){ g = 3.71; where = 'The lab is in a research station on Mars.'; }
+        else if(w === 'titan'){ g = 1.35; where = 'The lab is in a lander on Saturn\'s moon Titan.'; }
+        else { g = M.round(2 + 0.1 * Math.floor(r() * 121), 1); where = 'The lab is in a probe that has landed on an unexplored planet.'; }
+        return { g: g, theta: 10, Lfix: 0.60, where: where };
+      },
+      truth: function(P, x, iv){ if(iv === 'mass') return pendT(P.Lfix, P.theta, P.g); if(iv === 'angle') return pendT(P.Lfix, x, P.g); return pendT(x, P.theta, P.g); },
       // 10 swings timed: start and stop each off by a reaction time (σ 0.1 s), read to 0.01 s.
       noise: function(r){ return 0.1 * Math.SQRT2 * gauss(r) / 10; },
       read: function(y){ return Math.round(y * 10 * 100) / 100 / 10; },
@@ -107,7 +117,7 @@
       best: 'T2-L',
       law: 'T = 2π√(L/g), so T² = (4π²/g)·L',
       slopeMeans: 'The slope of T² against L is 4π²/g, so g = 4π² / slope. The line should pass close to the origin.',
-      target: { sym: 'g', name: 'acceleration due to gravity', unit: 'm/s²', from: function(m){ return 4 * PI * PI / m; }, true: function(P){ return P.g; },
+      target: { sym: 'g', name: 'acceleration due to gravity there', unit: 'm/s²', from: function(m){ return 4 * PI * PI / m; }, true: function(P){ return P.g; },
         how: 'g = 4π² / slope', mistakes: function(m){ return [{ value: 2 * PI / m, why: 'Squaring T squares the 2π too: T² = 4π²L/g, so g = 4π² / slope.' }, { value: m / (4 * PI * PI), why: 'Upside down: the slope is 4π²/g, so g = 4π² / slope.' }, { value: 4 * PI * PI * m, why: 'The slope is 4π²/g; solve for g: g = 4π² / slope.' }]; } },
       errors: [
         { id: 'top', text: 'Every length was measured to the top of the bob instead of its center, so each L is short by the bob\'s radius.', effect: 2, why: 'The same amount is missing from every L: the line shifts sideways, its slope does not change, so g is unchanged.' },
@@ -175,7 +185,7 @@
         { id: 'hanger', text: 'The student forgot to include the hanger\'s own mass in each value of m.', effect: 2, why: 'The same hanger mass is missing from every m: the line shifts sideways and its slope is unchanged, so M_total is unchanged.' },
         { id: 'bal', text: 'The balance reads every hanging mass 2% too large.', effect: 0, why: 'Every m is 2% too large, so the slope a/m is 2% too small and M_total = g/slope comes out too large.' },
         { id: 'det2', text: 'The motion detector read every acceleration 4% too large.', effect: 1, why: 'Every a is 4% too large, so the slope g/M_total is too large and M_total = g/slope comes out too small.' },
-        { id: 'tilt', text: 'The track tilted slightly downhill toward the pulley.', effect: 2, why: 'The tilt adds the same push along the track at every m: the line moves up (an intercept) but its slope does not change, so M_total is unchanged.' }
+        { id: 'tilt', text: 'The track was tilted 2° downhill toward the pulley.', effect: 0, why: 'The downhill pull is on the cart: (M_total − m)g sin 2°. It gets smaller as masses move from the cart to the hanger, so a = [mg(1 − sin 2°) + M_total·g sin 2°]/M_total. The slope g(1 − sin 2°)/M_total is smaller, so M_total = g/slope comes out too large (by about 4%).' }
       ]
     },
     pulley: {
@@ -292,7 +302,7 @@
     var slopeUnit = exp.slopeUnit;
     var tm = exp.target.mistakes(F.m, P);
     var head = '<p>' + exp.setup + '</p>' + (exp.id === 'pulley' ? '<p>The spool radius is r = ' + fmt(P.r * 100, 2) + ' cm.</p>' : exp.id === 'buoyancy' ? '<p>The cylinder\'s diameter is D = ' + fmt(P.D, 2) + ' cm.</p>' : '') +
-      '<p>The data are in the table. Use g = 9.8 m/s². Plan the analysis: what is the ' + exp.target.name + '?</p>';
+      (exp.id === 'pendulum' ? '<p>' + P.where + '</p><p>The data are in the table. Plan the analysis: what is the ' + exp.target.name + '?</p>' : '<p>The data are in the table. Use g = 9.8 m/s². Plan the analysis: what is the ' + exp.target.name + '?</p>');
     var p = {
       ctx: ctx.id, topic: ctx.topic, type: exp.id, exp: exp.id, text: head,
       values: { P: P, rows: rows, lin: lin, fit: F, target: target, plot: exp.best, err: exp.errors.indexOf(err) },
@@ -366,7 +376,7 @@
       },
       truth: function(P){ return P.a; },
       mistakes: [
-        { id: 'front', chip: 'From the front', say: 'Every distance was measured from the cart’s front, 5 cm short of where the gate sees it.', rec: function(x, y){ return [x - 0.05, y]; }, effect: 'same' },
+        { id: 'front', chip: 'From the front', say: 'Every distance was measured from the cart’s front, 8 cm short of the flag the gate sees.', rec: function(x, y){ return [x - 0.08, y]; }, effect: 'same' },
         { id: 'clock', chip: 'Timer 3% slow', say: 'The timer runs 3% slow, so every time reads 3% too short.', rec: function(x, y){ return [x, y * 0.97]; }, effect: 'larger' },
         { id: 'tape', chip: 'Tape 5% short', say: 'The tape measure reads every distance 5% too short.', rec: function(x, y){ return [x * 0.95, y]; }, effect: 'smaller' }
       ]
@@ -379,7 +389,10 @@
       xs: [{ id: 'm', l: 'm', u: 'kg', f: function(x){ return x; } }, { id: 'sqrtm', l: '√m', u: '√kg', f: Math.sqrt }, { id: 'm2', l: 'm²', u: 'kg²', f: function(x){ return x * x; } }],
       ys: [{ id: 'T', l: 'T', u: 's', f: function(y){ return y; } }, { id: 'T2', l: 'T²', u: 's²', f: function(y){ return y * y; } }],
       lines: {
-        'm|T2': { means: '4π²/k', su: 's²/kg', q: 'k', qn: 'spring constant k', qu: 'N/m', from: function(m){ return 4 * PI * PI / m; }, how: 'k = 4π²/slope' }
+        'm|T2': { means: '4π²/k', su: 's²/kg', q: 'k', qn: 'spring constant k', qu: 'N/m', from: function(m){ return 4 * PI * PI / m; }, how: 'k = 4π²/slope' },
+        // T against √m is straight to within the scatter, but the spring's own mass (m_s/3 added to every m) bends it a
+        // little, so k = (2π/slope)² comes out a few percent high. ref: the cleaner pair, fitted on the same readings.
+        'sqrtm|T': { means: '2π/√k', su: 's/√kg', q: 'k', qn: 'spring constant k', qu: 'N/m', from: function(m){ return 4 * PI * PI / (m * m); }, how: 'k = (2π/slope)²', ref: 'm|T2' }
       },
       truth: function(P){ return P.k; },
       mistakes: [
@@ -398,7 +411,13 @@
   function analyse(b, rows, xi, yi){
     var ln = lineOf(b, xi, yi), pts = plotted(b, rows, xi, yi);
     if(!ln || pts.length < 3) return { line: ln, pts: pts, fit: null };
-    var f = fit(pts); return { line: ln, pts: pts, fit: f, slope: f.m, q: ln.from(f.m) };
+    var f = fit(pts), A = { line: ln, pts: pts, fit: f, slope: f.m, q: ln.from(f.m) };
+    if(ln.ref){
+      // the cleaner pair on the same readings: its result is printed beside this one
+      var k = ln.ref.split('|'), rx = b.xs.map(function(o){ return o.id; }).indexOf(k[0]), ry = b.ys.map(function(o){ return o.id; }).indexOf(k[1]);
+      A.ref = analyse(b, rows, rx, ry); A.refLabel = b.ys[ry].l + ' against ' + b.xs[rx].l;
+    }
+    return A;
   }
   /* Spread settings for "Take 6" and the Mistakes data: n settings from min to max on the scale's steps. */
   function spread(b, n){ var s = b.set, out = []; for(var i = 0; i < n; i++){ var x = s.min + (s.max - s.min) * i / (n - 1); out.push(M.round(Math.round(x / s.step) * s.step, 6)); } return out; }

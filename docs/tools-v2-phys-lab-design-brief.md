@@ -93,3 +93,16 @@ on a curved pair, the timer never past its reading, the slip's points and printe
 ## Checks (2026-12-23)
 See the round's commit message and the checks section of `docs/tools-v2-phys-scaling-drills-brief.md` (one run for
 the three tools).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/phys3-review-2026-12-23.md`.
+- Must fix 1: Atwood slip "tilt" now reads "tilted 2° downhill toward the pulley" and is keyed too large, with the physics
+  in its explanation. `scripts/lib/apphys-tool-checks/lab-design.mjs` simulates a = [mg + (M_total − m)g sin 2°]/M_total.
+- Must fix 2: `sqrtm|T` is a line on the spring bench (`ref: 'm|T2'`). `bench.analyse` fits the twin pair on the same
+  readings; the graph, the cause line, the screen reader title and the live text print, for example, "k = 20.9 N/m, a little high" and
+  "T² against m gives 20.0". The takeaway and "?" say why (the spring's own mass).
+- Should fixes: ramp "From the front" 8 cm (matches the drawn bar) and its chip label above the ramp; takeaway per pair;
+  spring scale leaves room for the 0.45 kg stack, "measure T" above the gate; pendulum g varies by place (Test yourself
+  answers: hundreds of distinct values); Test yourself figure uses a row of the table (no "m = 52 g").
+- Tests: three new cases in `scripts/test/apphys-tool-lab-design.test.mjs` (tilt by hand simulation and the validator
+  catching the old key; √m line numbers from the plotted data; pendulum depth).

@@ -72,7 +72,7 @@
       return svgOut(400, 330, lab, inner, '0 36 400 250');
     }
     if(exp.id === 'pendulum'){
-      var L = o.iv === 'mass' || o.iv === 'angle' ? P.Lfix : x, th0 = o.iv === 'angle' ? x : P.theta, m = o.iv === 'mass' ? x : 0.2, Tp = LD.pendT(L, th0);
+      var L = o.iv === 'mass' || o.iv === 'angle' ? P.Lfix : x, th0 = o.iv === 'angle' ? x : P.theta, m = o.iv === 'mass' ? x : 0.2, Tp = LD.pendT(L, th0, P.g);
       var ang = th0 * Math.cos(2 * PI * t / Tp) * (o.run ? 1 : 1), ppm = 200, px = 200, py = 34, br = 8 + 12 * Math.cbrt(m / 0.5);
       var bx = px + L * ppm * Math.sin(ang * PI / 180), by = py + L * ppm * Math.cos(ang * PI / 180);
       inner += clamp(330) + '<rect class="ld-steel" x="150" y="22" width="184" height="8" rx="3"/><rect class="ld-steel" x="190" y="26" width="20" height="12" rx="2"/>';
@@ -317,7 +317,7 @@
 
     /* ------------------------------------------------------------ the apparatus */
     // drawn at the setting shown (x) and the moment of the run (phase u in [0, 1) of the motion, or null at rest)
-    function scale(){ var g = G2, b = bn(); if(st.app === 'pendulum'){ var avail = g.floor - (g.by + g.top + 24) - 44; return avail / 1.25; } if(st.app === 'spring'){ return (g.floor - (g.by + g.top + 24) - 120) / 0.30; } return (g.bw - 70) / 1.20; }
+    function scale(){ var g = G2, b = bn(); if(st.app === 'pendulum'){ var avail = g.floor - (g.by + g.top + 24) - 44; return avail / 1.25; } if(st.app === 'spring'){ return (g.floor - (g.by + g.top + 24) - 132) / 0.33; } return (g.bw - 70) / 1.20; }
     function pivot(){ var g = G2; return [g.bx + g.bw * (g.ph ? 0.40 : 0.50), g.by + g.top + 26]; }
     function rampGeo(){ var g = G2, th = 5 * Math.PI / 180, ppm = scale(), gx = g.bx + g.bw - 40, gy = g.floor - 46; return { th: th, ppm: ppm, gx: gx, gy: gy, ux: -Math.cos(th), uy: -Math.sin(th) }; }
     function springGeo(x){ var g = G2, p = pivot(), ppm = scale(), L0 = 0.10, stretch = x * 9.8 / bn().P.k; return { p: p, ppm: ppm, top: p[1] + 6, eq: p[1] + 6 + (L0 + stretch) * ppm }; }
@@ -384,7 +384,7 @@
         labs.push({ s: (st.tab === 'slip' ? 'd ' : 'set d ') + x.toFixed(2) + ' m', x: mid[0], y: mid[1] + 34, anchor: 'middle', cls: 'is-set', avoid: true });
         labs.push({ s: 'measure t', x: X0, y: Y0 + 30, anchor: 'end', cls: 'is-meas', avoid: true });
         labs.push({ s: 'photogate timer', x: tbx2, y: tby2 + 32, anchor: 'middle', cls: 'is-note', avoid: true });
-        if(mk) labs.push({ s: mk.chip, x: mk.id === 'clock' ? tbx2 : mid[0], y: mk.id === 'clock' ? tby2 + 50 : mid[1] + 54, anchor: 'middle', cls: 'is-slip', avoid: true });
+        if(mk) labs.push({ s: mk.chip, x: mk.id === 'clock' ? tbx2 : mid[0], y: mk.id === 'clock' ? tby2 + 50 : mid[1] - 34, anchor: 'middle', cls: 'is-slip', avoid: true });
       } else {
         var SG = springGeo(x), p3 = SG.p, amp = 0.03 * SG.ppm, yb = SG.eq + (u == null ? 0 : af * amp * Math.cos(2 * Math.PI * u)), ns = Math.round((x - 0.05) / 0.05);
         out += stand(p3[0], p3[1]);
@@ -406,7 +406,7 @@
         out += timerBox(tbx3, tby3, tShow == null ? '– – –' : tShow.toFixed(3) + ' s', u != null && !run.done ? 'is-run' : '');
         drawn.timer = [tbx3, tby3]; drawn.app = { x: x, y: yb, ns: ns };
         labs.push({ s: (st.tab === 'slip' ? 'm ' : 'set m ') + x.toFixed(2) + ' kg', x: p3[0] - sw / 2 - 10, y: yh + ns * (sh + 1) / 2 + 4, anchor: 'end', cls: 'is-set', avoid: true });
-        labs.push({ s: 'measure T', x: p3[0] + 34, y: gyS + 20, cls: 'is-meas', avoid: true });
+        labs.push({ s: 'measure T', x: p3[0] + 34, y: gyS - 8, cls: 'is-meas', avoid: true });
         labs.push({ s: 'photogate timer', x: tbx3, y: tby3 - 22, anchor: 'middle', cls: 'is-note', avoid: true });
         if(mk) labs.push({ s: mk.chip, x: mk.id === 'hanger' ? p3[0] + sw / 2 + 10 : tbx3, y: mk.id === 'hanger' ? yBase + 6 : tby3 - 42, anchor: mk.id === 'hanger' ? 'start' : 'middle', cls: 'is-slip', avoid: true });
       }
@@ -529,7 +529,8 @@
           var xm = drawn.rg.x * 0.72, ym = A.fit.m * xm + A.fit.b;
           if(ym > drawn.rg.y * 0.92){ xm = (drawn.rg.y * 0.8 - A.fit.b) / A.fit.m; ym = A.fit.m * xm + A.fit.b; }
           glabs.push({ s: 'slope ' + sig3(A.slope) + ' ' + unitHtml(A.line.su), x: GX(xm, drawn.rg) - 10, y: GY(ym, drawn.rg) - 10, anchor: 'end', cls: 'is-line', box: ptBox, avoid: true });
-          glabs.push({ s: A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu, x: GX(xm, drawn.rg) + 12, y: GY(ym, drawn.rg) + 22, cls: 'is-q', box: ptBox, avoid: true });
+          glabs.push({ s: A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + (hiNote(A) ? ', a little high' : ''), x: GX(xm, drawn.rg) + 12, y: GY(ym, drawn.rg) + 22, cls: 'is-q', box: ptBox, avoid: true });
+          if(hiNote(A)) glabs.push({ s: A.refLabel + ' gives ' + sig3(hiNote(A).q), x: GX(xm, drawn.rg) + 12, y: GY(ym, drawn.rg) + 44, cls: 'is-note', box: ptBox, avoid: true });
         } else if(!A.line && rows().length >= 3 && !st.morph) glabs.push({ s: 'the points curve', x: (g.l + g.r) / 2, y: g.t + 4, anchor: 'middle', cls: 'is-curve', box: ptBox, avoid: true });
         else if(!rows().length) glabs.push({ s: 'no readings yet', x: (g.l + g.r) / 2, y: (g.t + g.b) / 2, anchor: 'middle', cls: 'is-note', fixed: true });
       } else if(!st.morph){
@@ -544,10 +545,14 @@
       paintCause(A, A2);
       title.textContent = describe(A, A2);
     }
+    /* The result on a pair with a cleaner twin (spring: T against √m): its own number, flagged a little high, and the
+       twin's number fitted on the same readings. Both come from the plotted data. */
+    function hiNote(A){ return A && A.fit && A.ref && A.ref.fit ? A.ref : null; }
+    function hiSay(A){ var R = hiNote(A); return R ? ' A little high: the spring’s own mass bends this line slightly. ' + A.refLabel + ' gives ' + A.line.q + ' = ' + sig3(R.q) + ' ' + A.line.qu + ', the cleaner choice.' : ''; }
     function describe(A, A2){
       var b = bn(), a = axes(), rw = st.tab === 'slip' ? slipRows() : rows();
       var s = b.name + '. ' + (st.tab === 'slip' ? 'Eight readings taken. ' : rw.length + ' reading' + (rw.length === 1 ? '' : 's') + ' so far. ') + 'Graph of ' + b.ys[a[1]].l + ' against ' + b.xs[a[0]].l + '. ';
-      if(A && A.fit) s += 'Straight line, slope ' + sig3(A.slope) + ' ' + unitTxt(A.line.su) + ', so ' + A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '. ';
+      if(A && A.fit) s += 'Straight line, slope ' + sig3(A.slope) + ' ' + unitTxt(A.line.su) + ', so ' + A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '.' + hiSay(A) + ' ';
       else if(A && !A.line && rw.length >= 3) s += 'The points curve: no single slope. ';
       if(A2) s += 'With the mistake ' + A.line.q + ' = ' + sig3(A2.q) + '. ';
       return s;
@@ -563,6 +568,7 @@
         var n = rows().length;
         if(n < 3) parts = [{ t: 'set ' + b.set.sym, role: 'set' }, { t: 'measure ' + b.meas.sym, role: 'meas' }, { t: n + ' point' + (n === 1 ? '' : 's') + (nm ? '' : ': 3 make a line'), role: 'ink' }];
         else if(!A.line) parts = [{ t: pair, role: 'ink' }, { t: 'the points curve', role: 'curve' }, { t: nm ? 'tap an axis' : 'tap an axis name', role: 'ink' }];
+        else if(hiNote(A)) parts = [{ t: pair, role: 'ink' }, { t: 'slope ' + sig3(A.slope), role: 'line' }, { t: A.line.q + ' ' + sig3(A.q) + ' ' + A.line.qu + ', a little high', role: 'q' }, { t: (nm ? '' : A.refLabel + ' gives ') + sig3(hiNote(A).q) + (nm ? ' from T² vs m' : ''), role: 'ink' }];
         else parts = [{ t: pair, role: 'ink' }, { t: nm ? 'slope ' + sig3(A.slope) : 'straight, slope ' + sig3(A.slope), role: 'line' }, { t: (nm ? A.line.q + ' ' : A.line.how + ' = ') + sig3(A.q) + ' ' + A.line.qu, role: 'q' }];
       } else {
         var mk = st.slip[st.app] >= 0 ? b.mistakes[st.slip[st.app]] : null;
@@ -650,9 +656,19 @@
       morph(from);
       var A = B2.analyse(b, rows(), a[0], a[1]);
       if(A.fit) setTimeout(function(){ if(kit && !st.morph) cause.take(takeaway()); }, red() ? 30 : 700);
-      say('Plotting ' + b.ys[a[1]].l + ' against ' + b.xs[a[0]].l + '. ' + (A.fit ? 'A straight line: ' + A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '.' : A.line ? 'Take 3 readings for a line.' : 'The points curve.'));
+      say('Plotting ' + b.ys[a[1]].l + ' against ' + b.xs[a[0]].l + '. ' + (A.fit ? 'A straight line: ' + A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '.' + hiSay(A) : A.line ? 'Take 3 readings for a line.' : 'The points curve.'));
     }
-    function takeaway(){ return { pendulum: 'Square the period, plot it against length, and the slope gives g.', ramp: 'Square the time, plot it against distance, and the slope gives the acceleration.', spring: 'Square the period, plot it against mass, and the slope gives the spring constant.' }[st.app] + (st.app === 'spring' ? ' The line misses the origin: the spring’s own mass adds a little.' : ''); }
+    function takeaway(){
+      var b = bn(), a = st.ax[st.app], key = b.xs[a[0]].id + '|' + b.ys[a[1]].id;
+      return {
+        'L|T2': 'Square the period, plot it against length, and the slope gives g.',
+        'sqrtL|T': 'Plot the period against √L: the slope is 2π/√g, so it gives g.',
+        'd|t2': 'Square the time, plot it against distance, and the slope gives the acceleration.',
+        'sqrtd|t': 'Plot the time against √d: the slope is √(2/a), so it gives the acceleration.',
+        'm|T2': 'Square the period, plot it against mass, and the slope gives the spring constant. The line misses the origin: the spring’s own mass adds a little.',
+        'sqrtm|T': 'T against √m is nearly straight, but the spring’s own mass bends it a little, so k comes out high. Square the period and plot it against mass: that line stays straight.'
+      }[key] || '';
+    }
     xBtn.addEventListener('click', function(){ cycle('x'); });
     yBtn.addEventListener('click', function(){ cycle('y'); });
 
@@ -690,7 +706,7 @@
       var b = BN[r.app]; st.rows[r.app].push([r.x, r.Tm]);
       if(!red()) st.fly = { app: r.app, e: 0 };
       var A = B2.analyse(b, st.rows[r.app], st.ax[r.app][0], st.ax[r.app][1]);
-      say(b.set.sym + ' ' + r.x.toFixed(2) + ' ' + b.set.unit + ': ' + b.meas.sym + ' ' + r.Tm.toFixed(3) + ' seconds. ' + st.rows[r.app].length + ' readings. ' + (A.fit ? A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '.' : ''));
+      say(b.set.sym + ' ' + r.x.toFixed(2) + ' ' + b.set.unit + ': ' + b.meas.sym + ' ' + r.Tm.toFixed(3) + ' seconds. ' + st.rows[r.app].length + ' readings. ' + (A.fit ? A.line.q + ' = ' + sig3(A.q) + ' ' + A.line.qu + '.' + hiSay(A) : ''));
       refRows();
       if(!st.queue.length && st.rows[r.app].length === 6 && A.fit && kit) setTimeout(function(){ if(!st.morph && !st.run) cause.take(takeaway()); }, 900);
     }
@@ -712,7 +728,7 @@
       '<h3 class="ls-title-l">How this bench works</h3><ul class="ld2-list">' +
       '<li><b>Variables.</b> You set the independent variable (the pendulum’s length L, the cart’s release distance d, the hanging mass m) and the photogate measures the dependent one (the period T or the time t). Everything else is kept the same: the bob and its 8° release, the ramp’s 5° tilt, the spring.</li>' +
       '<li><b>Real readings.</b> A setting is read off a scale, so the true value scatters a little (1.5 mm on the meter stick, 1 g on the balance); each release and the gate add about 2 ms; the photogate reads to 1 ms. Take the same setting twice and the times differ slightly, as in a real lab. The picture plays each run back with the time that was measured.</li>' +
-      '<li><b>Straighten.</b> Pendulum: T = 2π√(L/g), so T² = (4π²/g)L: T² against L is straight with slope 4π²/g (T against √L works too, slope 2π/√g). Ramp: d = ½at², so t² = (2/a)d: t² against d, slope 2/a. Spring: T = 2π√(m/k), so T² against m, slope 4π²/k; a real spring’s own mass adds about a third of its mass to m, which moves the line up (an intercept) but leaves the slope.</li>' +
+      '<li><b>Straighten.</b> Pendulum: T = 2π√(L/g), so T² = (4π²/g)L: T² against L is straight with slope 4π²/g (T against √L works too, slope 2π/√g). Ramp: d = ½at², so t² = (2/a)d: t² against d, slope 2/a. Spring: T = 2π√(m/k), so T² against m, slope 4π²/k; a real spring’s own mass adds about a third of its mass to m, which moves the line up (an intercept) but leaves the slope. T against √m is nearly straight too, but that same spring mass bends it a little, so k from it comes out a little high: T² against m is the cleaner choice.</li>' +
       '<li><b>Best fit.</b> The line is the least squares fit through every point (not dot to dot); slope and the quantity from it to 3 significant figures.</li>' +
       '<li><b>Mistakes.</b> A slip that adds the same amount to every reading (measuring to the top of the bob, leaving out the hanger) moves the line but not its slope, so the result is unchanged. A slip that scales every reading (a tape that reads 5% long, a slow timer, timing two bounces) changes the slope and the result. A large release angle makes each swing a little longer.</li>' +
       '<li>Other benches (Atwood machine, a pulley’s rotational inertia, buoyancy in a liquid, a spring stretched by masses) are in Test yourself, with the choice of variables and instruments. A pendulum’s period does not depend on the bob’s mass, and only slightly on the release angle below about 15°.</li></ul>' +
@@ -818,7 +834,7 @@
       newLabel: 'New experiment',
       extra: function(el, p){
         cur = p; fig = el;
-        var exp = LD.EXPS[p.exp], v = p.values, x = exp.iv.min + (exp.iv.max - exp.iv.min) * 0.6;
+        var exp = LD.EXPS[p.exp], v = p.values, x = v.rows[Math.round((v.rows.length - 1) * 0.6)][0];
         var rows = v.rows.map(function(rw, i){ return ['' + (i + 1), F(rw[0], exp.iv.d), F(rw[1], exp.dv.d)]; });
         el.innerHTML = '<div class="ld-qfig"><div class="ld-qbench">' + drillBench(exp, v.P, x) + bench(exp, v.P, x, { t: 0, run: false, reading: null }).replace('class="phys-scene ld-svg"', 'class="phys-scene ld-svg ld-qsmall"') + '</div><div class="ld-qdata">' + T.dataTable(['Trial', sym(exp.iv.sym) + ' (' + exp.iv.unit + ')', sym(exp.dv.sym) + ' (' + exp.dv.unit + ')'], rows, 'The data') + '<div class="ld-qplot"></div></div></div>';
       },

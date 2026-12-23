@@ -86,3 +86,16 @@ pendulum's drawn period √L times the ×1 period, the bar inside the stage.
   `--frames` at 390 and 1440: Lab design about 3000 frames (a timed reading on each bench, Take 6, an axis slide, a
   slip sliding in), Rotation lab about 2100 (Watch it, the race, a hand drag), Scaling drills 108 drag frames, 0
   failures. Not run this round: the other eight widths and the CPU throttled frame timing.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/phys3-review-2026-12-23.md`.
+- Must fix 3: the second handle in Two changes is a full kit knob (no `quiet`), key `apphys-sd-b`, with a kit tag at the
+  knob (`m₁ ×2`) and the side per scene (`tag2` in EXR). Mass and spring constant handles ride a four stop purple track
+  beside the object (`trk2`); the old positions did not depend on the factor, so a drag always picked ×½. One time cue
+  `apphys-sd-two-b` ("Now change m₁ too") at the second knob; its tag waits while the cue shows. The cause line names
+  both changes. Sweep: `second()` in `scripts/tools-v2/phys-scaling-drills-sweep.mjs` (full knob with arrows, tag text,
+  inside the stage, clear of and nearer to its own knob than the first, both names in the cause line) on every Two
+  changes state, plus a first visit check of the cue and a real drag of the second knob.
+- Should fixes: m ×½ draws a smaller pickup over a dashed ×1 outline; the wrench says bolt and push (`names`, `say`);
+  "?" drops "the old Bars view"; wide stages draw the situation in a centered column (`ox()`, `cw()`); unit check
+  contexts list their own and every earlier topic's expressions, half the problems on their own.

@@ -578,12 +578,14 @@
      real period, so a longer one is seen to swing slower. Factors: SD.EX (the relations' powers from SD.REL). */
   var NSS = 'http://www.w3.org/2000/svg';
   var EXR = [
-    { key: 'gravity', chip: 'Gravity', a: 0, b: 1, cue: 'Drag the moon away' },
-    { key: 'spring', chip: 'Spring', a: 0, b: 1, cue: 'Drag to stretch' },
-    { key: 'ke', chip: 'Kinetic energy', a: 0, b: 1, cue: 'Drag the speed arrow' },
-    { key: 'centripetal', chip: 'Round track', a: 0, b: 1, cue: 'Drag the speed arrow' },
-    { key: 'pendulum', chip: 'Pendulum', a: 0, b: 1, cue: 'Drag the bob down' },
-    { key: 'torque', chip: 'Wrench', a: 0, b: 1, cue: 'Drag the hand along' }
+    // tag2: the side of the second handle's tag (and its one time cue) in Two changes; names / say: the scene's own
+    // words where the relation's are another situation's (the torque relation speaks of a door and its hinge)
+    { key: 'gravity', chip: 'Gravity', a: 0, b: 1, cue: 'Drag the moon away', tag2: 'up', cue2: 'right' },
+    { key: 'spring', chip: 'Spring', a: 0, b: 1, cue: 'Drag to stretch', tag2: 'right' },
+    { key: 'ke', chip: 'Kinetic energy', a: 0, b: 1, cue: 'Drag the speed arrow', tag2: 'up' },
+    { key: 'centripetal', chip: 'Round track', a: 0, b: 1, cue: 'Drag the speed arrow', tag2: 'down' },
+    { key: 'pendulum', chip: 'Pendulum', a: 0, b: 1, cue: 'Drag the bob down', tag2: 'down' },
+    { key: 'torque', chip: 'Wrench', a: 0, b: 1, cue: 'Drag the hand along', tag2: 'right', say: 'a push on a wrench', names: ['distance from the bolt to the hand', 'perpendicular push'] }
   ];
   var KS1 = [0.5, 1, 2, 3, 4], KS2 = [0.5, 1, 2, 3];
   var SPURP = { one: 'Change one quantity: how much does the result change?', two: 'Change two at once: the factors multiply.' };
@@ -636,6 +638,20 @@
     function rel(){ return SD.REL[st.rel]; }
     function vA(){ return rel().vars[rx().a]; }
     function vB(){ return rel().vars[rx().b]; }
+    function nmOf(i){ var r = rx(); return (r.names && r.names[i]) || (i === 0 ? vA() : vB()).name; }
+    function sayOf(){ return rx().say || rel().say; }
+    /* wide stages: the situation is drawn in a centered column (review 2026-12-23: not in the left third) */
+    function ox(){ return G4 && !G4.ph ? Math.max(0, (W - 880) / 2) : 0; }
+    function cw(){ return W - 2 * ox(); }
+    /* the second handle's stops in Two changes, for the quantities without a drawn length of their own (a mass, a
+       spring constant): a short purple track beside the object, ×½ ×1 ×2 ×3 from left to right */
+    function s2(){ return G4.ph ? 24 : 30; }
+    function trk2(){
+      if(st.tab !== 'two' || ['gravity', 'spring', 'ke', 'pendulum'].indexOf(st.rel) < 0) return '';
+      var pts = KS2.map(function(kk){ return P[st.rel].at(1, kk); }), a = pts[0], b = pts[pts.length - 1], dk = st.rel === 'gravity' ? ' is-dark' : '';
+      return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" class="sd2-trk' + dk + '"/>' +
+        pts.map(function(q){ return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" class="sd2-stop' + dk + '"/>'; }).join('');
+    }
     function ks(){ return st.k[st.rel][st.tab]; }
     function KS(){ return st.tab === 'one' ? KS1 : KS2; }
     /* the result's factor: the product of each change raised to its power (the second change only in Two changes) */
@@ -693,19 +709,19 @@
     /* where each handle sits for a factor (picture units) and the picture itself */
     var P = {
       gravity: {
-        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.5, xA = g.ph ? 52 : 120, d0 = (W - xA - (g.ph ? 40 : 80)) / 4.2; return { cy: cy, xA: xA, d0: d0, R0: Math.min(g.ph ? 22 : 34, (g.pb - g.top) * 0.16) }; },
-        at: function(i, k){ var q = this.g(), ra = q.R0 * Math.cbrt(k); return i === 0 ? [q.xA + q.d0 * k, q.cy - q.R0 - 24] : [q.xA + ra * 0.72 + 14, q.cy - ra * 0.72 - 14]; },
+        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.5, a = g.ph ? 52 : 120, xA = ox() + a, d0 = (cw() - a - (g.ph ? 40 : 80)) / 4.2; return { cy: cy, xA: xA, d0: d0, R0: Math.min(g.ph ? 22 : 34, (g.pb - g.top) * 0.16) }; },
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.xA + q.d0 * k, q.cy - q.R0 - 24] : [q.xA - s2() + KS2.indexOf(k) * s2(), q.cy - q.R0 - 66]; },
         draw: function(){ var q = this.g(), kr = kOf(0), km = kOf(1), xB = q.xA + q.d0 * kr, RA = q.R0 * Math.cbrt(km), out = '', labs = [];
           out += '<line x1="' + q.xA + '" x2="' + xB.toFixed(1) + '" y1="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" y2="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" class="sd2-dim is-dark"/><path d="M' + q.xA + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12M' + xB.toFixed(1) + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12" class="sd2-dim is-dark"/>';
           out += '<circle cx="' + q.xA + '" cy="' + q.cy.toFixed(1) + '" r="' + RA.toFixed(1) + '" fill="url(#sd2-moonA)"/><circle cx="' + xB.toFixed(1) + '" cy="' + q.cy.toFixed(1) + '" r="' + q.R0.toFixed(1) + '" fill="url(#sd2-moonB)"/>';
           labs.push({ s: 'r ×' + kTx(kr), x: (q.xA + xB) / 2, y: q.cy + q.R0 * 1.5 + 50, anchor: 'middle', cls: 'is-a is-dark' });
-          if(st.tab === 'two') labs.push({ s: 'm₁ ×' + kTx(km), x: q.xA, y: q.cy + RA + 18, anchor: 'middle', cls: 'is-b is-dark' });
+          if(st.tab === 'two'){ out += trk2(); labs.push({ s: 'm₁', x: q.xA, y: q.cy + RA + 18, anchor: 'middle', cls: 'is-b is-dark' }); }
           labs.push({ s: 'm₂', x: xB + q.R0 + 8, y: q.cy + 5, cls: 'is-dark' });
           return { out: out, labs: labs, obj: [xB, q.cy] }; }
       },
       spring: {
-        g: function(){ var g = G4, y = g.top + (g.pb - g.top) * 0.55, x0 = g.ph ? 24 : 60, L0 = (W - x0 - (g.ph ? 70 : 120)) / 5.2; return { y: y, x0: x0, L0: L0, xs: L0 * 0.9 }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.x0 + q.L0 + q.xs * k + 58, q.y] : [q.x0 + q.L0 * 0.5, q.y - 44]; },
+        g: function(){ var g = G4, y = g.top + (g.pb - g.top) * 0.55, a = g.ph ? 24 : 60, x0 = ox() + a, L0 = (cw() - a - (g.ph ? 70 : 120)) / 5.2; return { y: y, x0: x0, L0: L0, xs: L0 * 0.9 }; },
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.x0 + q.L0 + q.xs * k + 58, q.y] : [q.x0 + q.L0 * 0.5 - s2() + KS2.indexOf(k) * s2(), q.y - 62]; },
         draw: function(){ var q = this.g(), kx = kOf(0), kk = kOf(1), xe = q.x0 + q.L0 + q.xs * kx, out = '', labs = [], n = 12, wd = 1.6 + 1.6 * Math.log2(kk * 2);
           out += '<rect x="' + (q.x0 - 14) + '" y="' + (q.y - 50) + '" width="14" height="100" class="sd2-wallb"/>';
           var z = 'M' + q.x0 + ' ' + q.y; for(var i = 1; i < n; i++) z += 'L' + (q.x0 + (xe - q.x0) * i / n).toFixed(1) + ' ' + (q.y + (i % 2 ? -14 : 14)); z += 'L' + xe.toFixed(1) + ' ' + q.y;
@@ -716,24 +732,29 @@
           out += '<line x1="' + x0e.toFixed(1) + '" x2="' + xe.toFixed(1) + '" y1="' + yd + '" y2="' + yd + '" class="sd2-dim"/><path d="M' + x0e.toFixed(1) + ' ' + (yd - 6) + 'v12M' + xe.toFixed(1) + ' ' + (yd - 6) + 'v12" class="sd2-dim"/><line x1="' + x0e.toFixed(1) + '" x2="' + x0e.toFixed(1) + '" y1="' + (q.y - 30) + '" y2="' + (yd + 6) + '" class="sd2-tick0"/>';
           labs.push({ s: 'x ×' + kTx(kx), x: (x0e + xe) / 2, y: yd + 20, anchor: 'middle', cls: 'is-a' });
           labs.push({ s: 'unstretched', x: x0e, y: q.y - 38, anchor: 'middle', cls: 'is-note' });
-          if(st.tab === 'two') labs.push({ s: 'k ×' + kTx(kk), x: q.x0 + q.L0 * 0.5, y: q.y + 34, anchor: 'middle', cls: 'is-b' });
+          out += trk2();
           return { out: out, labs: labs, obj: [xe + 17, q.y] }; }
       },
       ke: {
-        g: function(){ var g = G4, y = g.pb - 22, x = g.ph ? 30 : 70, v0 = (W - x - 120 - (g.ph ? 30 : 60)) / 4.3; return { y: y, x: x, v0: v0 }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.x + 112 + q.v0 * k + 14, q.y - 74] : [q.x + 56, q.y - 60]; },
+        g: function(){ var g = G4, y = g.pb - 22, a = g.ph ? 30 : 70, x = ox() + a, v0 = (cw() - a - 120 - (g.ph ? 30 : 60)) / 4.3; return { y: y, x: x, v0: v0 }; },
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.x + 112 + q.v0 * k + 14, q.y - 74] : [q.x + 4 + KS2.indexOf(k) * s2(), q.y - 132]; },
         draw: function(){ var q = this.g(), kv = kOf(0), km = kOf(1), out = '', labs = [], x = q.x, y = q.y, nb = Math.round(km * 2);
-          // a pickup: cab, bed, wheels; its load is crates (each the pickup's mass ×½ counted with it)
-          out += '<path d="M' + x + ' ' + (y - 12) + 'v-22h62l14 -22h28l12 22h4v22z" fill="url(#sd2-red)" class="sd2-body"/><rect x="' + (x + 78) + '" y="' + (y - 52) + '" width="22" height="16" rx="3" class="sd2-glass"/>';
-          for(var i = 0; i < nb - 2; i++){ var cx = x + 6 + (i % 3) * 19, cyy = y - 34 - 17 * (1 + Math.floor(i / 3)); out += '<rect x="' + cx + '" y="' + cyy + '" width="17" height="15" rx="2" class="sd2-crate"/>'; }
-          out += '<circle cx="' + (x + 22) + '" cy="' + (y - 10) + '" r="11" class="sd2-tire"/><circle cx="' + (x + 96) + '" cy="' + (y - 10) + '" r="11" class="sd2-tire"/>';
+          // a pickup: cab, bed, wheels; its load is crates (each the pickup's mass ×½ counted with it). Half the mass
+          // (m ×½) is a smaller pickup of the same shape, half the volume, over a dashed outline of the ×1 one.
+          var truck = '<path d="M' + x + ' ' + (y - 12) + 'v-22h62l14 -22h28l12 22h4v22z" fill="url(#sd2-red)" class="sd2-body"/><rect x="' + (x + 78) + '" y="' + (y - 52) + '" width="22" height="16" rx="3" class="sd2-glass"/>';
+          for(var i = 0; i < nb - 2; i++){ var cx = x + 6 + (i % 3) * 19, cyy = y - 34 - 17 * (1 + Math.floor(i / 3)); truck += '<rect x="' + cx + '" y="' + cyy + '" width="17" height="15" rx="2" class="sd2-crate"/>'; }
+          truck += '<circle cx="' + (x + 22) + '" cy="' + (y - 10) + '" r="11" class="sd2-tire"/><circle cx="' + (x + 96) + '" cy="' + (y - 10) + '" r="11" class="sd2-tire"/>';
+          if(km < 1){ var sc = Math.cbrt(km);
+            out += '<path d="M' + x + ' ' + (y - 12) + 'v-22h62l14 -22h28l12 22h4v22z" class="sd2-ghost"/>';
+            out += '<g transform="translate(' + x + ' ' + (y + 1) + ') scale(' + sc.toFixed(4) + ') translate(' + (-x) + ' ' + (-y - 1) + ')">' + truck + '</g>';
+          } else out += truck;
           out += arrowS(x + 112, y - 74, q.v0 * kv, 0, 'is-v', 4.5);
           labs.push({ s: 'v ×' + kTx(kv), x: x + 112 + q.v0 * kv / 2, y: y - 86, anchor: 'middle', cls: 'is-a' });
-          if(st.tab === 'two') labs.push({ s: 'm ×' + kTx(km), x: x + 40, y: y - 60 - 17 * Math.ceil(Math.max(0, nb - 2) / 3) - 6, anchor: 'middle', cls: 'is-b' });
+          out += trk2();
           return { out: out, labs: labs, obj: [x + 60, y - 30] }; }
       },
       centripetal: {
-        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, full = Math.min((g.pb - g.top) / 2 - 16, W * 0.40); return { cx: W * 0.5, cy: cy, R0: full / (st.tab === 'two' ? 3 : 1), v0: Math.min(g.ph ? 24 : 34, (cy - g.top - 30) / 4) }; },
+        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, full = Math.min((g.pb - g.top) / 2 - 16, cw() * 0.40); return { cx: W * 0.5, cy: cy, R0: full / (st.tab === 'two' ? 3 : 1), v0: Math.min(g.ph ? 24 : 34, (cy - g.top - 30) / 4) }; },
         R: function(){ var q = this.g(); return q.R0 * (st.tab === 'two' ? kOf(1) : 1); },
         at: function(i, k){ var q = this.g(); return i === 0 ? [q.cx + this.R(), q.cy - 16 - q.v0 * k - 16] : [q.cx - q.R0 * k, q.cy]; },
         draw: function(){ var q = this.g(), kv = kOf(0), kr = kOf(1), R = this.R(), out = '', labs = [];
@@ -743,12 +764,13 @@
           out += '<rect x="' + (q.cx + R - 9).toFixed(1) + '" y="' + (q.cy - 14).toFixed(1) + '" width="18" height="28" rx="5" fill="url(#sd2-red)" class="sd2-body"/>';
           out += arrowS(q.cx + R, q.cy - 16, 0, -q.v0 * kv, 'is-v', 4.5);
           labs.push({ s: 'v ×' + kTx(kv), x: q.cx + R + 16, y: q.cy - 16 - q.v0 * kv / 2 + 4, cls: 'is-a' });
-          labs.push({ s: st.tab === 'two' ? 'r ×' + kTx(kr) : 'r', x: st.tab === 'two' ? q.cx - R - 26 : q.cx - R / 2, y: st.tab === 'two' ? q.cy + 5 : q.cy - 10, anchor: st.tab === 'two' ? 'end' : 'middle', cls: st.tab === 'two' ? 'is-b' : 'is-note' });
+          if(st.tab !== 'two') labs.push({ s: 'r', x: q.cx - R / 2, y: q.cy - 10, anchor: 'middle', cls: 'is-note' });
           return { out: out, labs: labs, obj: [q.cx + R, q.cy] }; }
       },
       pendulum: {
-        g: function(){ var g = G4, px = W * (g.ph ? 0.5 : 0.42), py = g.top + 14, L0 = (g.pb - py - 24) / 4.15; return { px: px, py: py, L0: L0 }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.px - 34, q.py + q.L0 * k] : [q.px + 40, q.py + q.L0 * kOf(0)]; },
+        g: function(){ var g = G4, px = ox() + cw() * (g.ph ? 0.5 : 0.42), py = g.top + 14, L0 = (g.pb - py - 24) / 4.15; return { px: px, py: py, L0: L0 }; },
+        // the mass's stops sit at the bob's rest height, clear of its widest swing (12° at the longest string, ×3)
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.px - 34, q.py + q.L0 * k] : [q.px + 0.63 * q.L0 + 40 + KS2.indexOf(k) * s2(), q.py + q.L0 * kOf(0)]; },
         draw: function(){ var q = this.g(), kL = kOf(0), km = kOf(1), L = q.L0 * kL, out = '', labs = [];
           // the swing: real period T ∝ √L (the drawn period for ×1 is 1.2 s), 12° amplitude
           var T0 = 1.2, Tn = T0 * Math.sqrt(kL), th = (red() ? 0 : 12 * Math.PI / 180 * Math.sin(2 * Math.PI * st.phase / Tn)), R = 10 * Math.cbrt(km);
@@ -757,12 +779,12 @@
           out += '<line x1="' + q.px + '" y1="' + q.py + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" class="sd2-string"/><circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + R.toFixed(1) + '" fill="url(#sd2-bob)" class="sd2-bobc"/>';
           var dx = q.px - 52; out += '<line x1="' + dx + '" x2="' + dx + '" y1="' + q.py + '" y2="' + (q.py + L).toFixed(1) + '" class="sd2-dim"/><path d="M' + (dx - 6) + ' ' + q.py + 'h12M' + (dx - 6) + ' ' + (q.py + L).toFixed(1) + 'h12" class="sd2-dim"/>';
           labs.push({ s: 'L ×' + kTx(kL), x: dx - 10, y: q.py + L / 2 + 4, anchor: 'end', cls: 'is-a' });
-          if(st.tab === 'two') labs.push({ s: 'm ×' + kTx(km), x: q.px + 56, y: q.py + L + 4, cls: 'is-b' });
+          out += trk2();
           drawn.Tn = Tn;
           return { out: out, labs: labs, obj: [bx, by] }; }
       },
       torque: {
-        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, bx = g.ph ? 40 : 90, r0 = (W - bx - (g.ph ? 40 : 90)) / 4.4; return { cy: cy, bx: bx, r0: r0, F0: Math.min(g.ph ? 22 : 30, ((g.pb - g.top) * 0.55 - 40) / 8) }; },
+        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, a = g.ph ? 40 : 90, bx = ox() + a, r0 = (cw() - a - (g.ph ? 40 : 90)) / 4.4; return { cy: cy, bx: bx, r0: r0, F0: Math.min(g.ph ? 22 : 30, ((g.pb - g.top) * 0.55 - 40) / 8) }; },
         at: function(i, k){ var q = this.g(); return i === 0 ? [q.bx + q.r0 * k, q.cy + 30] : [q.bx + q.r0 * kOf(0), q.cy - 8 - q.F0 * k * 2 - 16]; },
         draw: function(){ var q = this.g(), kr = kOf(0), kF = kOf(1), xr = q.bx + q.r0 * kr, out = '', labs = [];
           // a long wrench from the bolt; the hand pushes up on it at r
@@ -773,7 +795,7 @@
           out += arrowS(xr, q.cy - 8, 0, -q.F0 * kF * 2, 'is-f', 4.5);
           out += '<line x1="' + q.bx + '" x2="' + xr.toFixed(1) + '" y1="' + (q.cy + 44) + '" y2="' + (q.cy + 44) + '" class="sd2-dim"/><path d="M' + q.bx + ' ' + (q.cy + 38) + 'v12M' + xr.toFixed(1) + ' ' + (q.cy + 38) + 'v12" class="sd2-dim"/>';
           labs.push({ s: 'r ×' + kTx(kr), x: (q.bx + xr) / 2, y: q.cy + 62, anchor: 'middle', cls: 'is-a' });
-          labs.push({ s: st.tab === 'two' ? 'F ×' + kTx(kF) : 'F', x: xr - 10, y: q.cy - 12 - q.F0 * kF, anchor: 'end', cls: st.tab === 'two' ? 'is-b' : 'is-note' });
+          if(st.tab !== 'two') labs.push({ s: 'F', x: xr - 10, y: q.cy - 12 - q.F0 * kF, anchor: 'end', cls: 'is-note' });
           return { out: out, labs: labs, obj: [xr, q.cy] }; }
       }
     };
@@ -845,7 +867,7 @@
       gL.innerHTML = place(labs, av);
       paintCause();
       var a = vA(), b = vB(), k = ks(), f = factor();
-      title.textContent = rel().say.charAt(0).toUpperCase() + rel().say.slice(1) + ': ' + rel().formula.replace(/_/g, '') + '. The ' + a.name + ' is multiplied by ' + kTx(k[0]) + (st.tab === 'two' ? ' and the ' + b.name + ' by ' + kTx(k[1]) : '') + ', so the ' + rel().Y.name + ' becomes ' + fTxt(f) + ' times what it was.';
+      title.textContent = sayOf().charAt(0).toUpperCase() + sayOf().slice(1) + ': ' + rel().formula.replace(/_/g, '') + '. The ' + nmOf(0) + ' is multiplied by ' + kTx(k[0]) + (st.tab === 'two' ? ' and the ' + nmOf(1) + ' by ' + kTx(k[1]) : '') + ', so the ' + rel().Y.name + ' becomes ' + fTxt(f) + ' times what it was.';
     }
     var causeQ = '';
     function paintCause(){
@@ -870,16 +892,21 @@
       clearControls();
       var n = st.tab === 'one' ? 1 : 2;
       for(var i = 0; i < n; i++) (function(i){
-        var v = i === 0 ? vA() : vB(), dirs = { gravity: [0, 90], spring: [0, 0], ke: [0, 90], centripetal: [90, 0], pendulum: [90, 90], torque: [0, 90] }[st.rel];
-        HD[i] = K.handle(layer, { key: i === 0 ? 'apphys-sd-a' : null, quiet: i === 1, chip: false, label: 'The ' + v.name + ': drag to multiply it by ½, 2, 3' + (st.tab === 'one' ? ' or 4' : ''),
+        var v = i === 0 ? vA() : vB(), dirs = { gravity: [0, 0], spring: [0, 0], ke: [0, 0], centripetal: [90, 0], pendulum: [90, 0], torque: [0, 90] }[st.rel];
+                // the second handle is a full knob too (ring, arrows, a pulse until first used), with its own tag at the knob
+        var bsym = v.sym.replace(/_/g, '');
+        HD[i] = K.handle(layer, { key: i === 0 ? 'apphys-sd-a' : 'apphys-sd-b', chip: false, label: 'The ' + nmOf(i) + ': drag to multiply it by ½, 2, 3' + (st.tab === 'one' ? ' or 4' : ''),
+          tag: i === 1 ? function(x){ return cue2on() ? '' : bsym + ' ×' + kTx(KS()[x]); } : null,
+          tagSide: function(){ return rx().tag2; },
+          bounds: function(){ return [4, G4.top, W - 4, G4.pb]; },
           value: KS().indexOf(ks()[i]), min: 0, max: KS().length - 1, step: 1,
           at: function(x){ return P[st.rel].at(i, KS()[x]); },
           pick: function(px, py){ var best = 0, bd = 1e9; KS().forEach(function(kk, j){ var q = P[st.rel].at(i, kk), d = Math.hypot(q[0] - px, q[1] - py); if(d < bd){ bd = d; best = j; } }); return best; },
           dir: function(){ return dirs[i]; },
-          valuetext: function(x){ return v.name + ' times ' + kTx(KS()[x]) + '; ' + rel().Y.name + ' times ' + fTxt(factorWith(i, KS()[x])); },
-          onStart: function(){ hideCue(true); tourDid(i === 0 ? 'a' : 'b'); cause.take(null); },
+          valuetext: function(x){ return nmOf(i) + ' times ' + kTx(KS()[x]) + '; ' + rel().Y.name + ' times ' + fTxt(factorWith(i, KS()[x])); },
+          onStart: function(){ hideCue(true); if(i === 1) hideCue2(true); tourDid(i === 0 ? 'a' : 'b'); cause.take(null); },
           onInput: function(x){ ks()[i] = KS()[x]; paint(); },
-          onEnd: function(){ if(kit && Math.abs(factor() - 1) > 1e-9) cause.take(takeaway()); say(cause.text() + ' ' + takeaway()); } });
+          onEnd: function(){ if(kit && Math.abs(factor() - 1) > 1e-9) cause.take(takeaway()); say(cause.text() + ' ' + takeaway()); if(i === 0) setTimeout(showCue2, 300); } });
       })(i);
       placeControls();
     }
@@ -897,7 +924,7 @@
       var b = svg.getBoundingClientRect(), k = b.width / W, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k;
       if(Math.abs(x - drawn.obj[0]) < 30 && Math.abs(y - drawn.obj[1]) < 30){ e.preventDefault(); HD[0].grab(e); }
     });
-    chips.addEventListener('click', function(e){ var b = e.target.closest('.sd2-segb'); if(!b || b.getAttribute('data-v') === st.rel) return; hideCue(true); cause.take(null); st.rel = b.getAttribute('data-v'); built = ''; causeQ = ''; fade(); layout(); say(rx().chip + '. ' + cause.text()); setTimeout(function(){ if(cue && cue.show()) paint(); }, 60); });
+    chips.addEventListener('click', function(e){ var b = e.target.closest('.sd2-segb'); if(!b || b.getAttribute('data-v') === st.rel) return; hideCue(true); hideCue2(false); cause.take(null); st.rel = b.getAttribute('data-v'); built = ''; causeQ = ''; fade(); layout(); say(rx().chip + '. ' + cause.text()); setTimeout(function(){ if(cue && cue.show()) paint(); }, 60); });
 
     /* ------------------------------------------------------------ motion: only the pendulum swings */
     function kick(){ if(!raf) raf = requestAnimationFrame(loop); }
@@ -920,13 +947,21 @@
       '<li><b>Before and now.</b> The result is the bar under the picture: the before bar is one unit, and the now bar is made of before sized units, so ×4 is four of them and ×¼ is a quarter of one. The pill names the factor.</li>' +
       '<li><b>The rule.</b> Find the power of the quantity that changes, then raise its factor to that power: F<sub>g</sub> = Gm₁m₂/r² has r in the denominator squared, so twice as far gives (½)² = ¼ of the force. Changes that happen together multiply: K = ½mv² with m ×2 and v ×3 gives 2 × 3² = 18.</li>' +
       '<li>The relations: F<sub>g</sub> = Gm₁m₂/r²; F<sub>s</sub> = kx; K = ½mv²; a<sub>c</sub> = v²/r; T = 2π√(L/g), which does not depend on the bob’s mass; τ = rF sin θ with the push at 90° to the wrench. The pendulum swings with its period to scale: four times as long takes twice as long per swing.</li>' +
-      '<li>The old Bars view is this strip. Every other relation in the course (31 in all), unit checks in kg, m and s, and SI conversions are in Test yourself.</li></ul>' +
+      '<li><b>Two changes.</b> Each quantity has its own handle with its own tag; the second one sits beside the object it changes (a mass or a spring constant has a short track of its own).</li>' +
+      '<li>Every other relation in the course (31 in all), unit checks in kg, m and s, and SI conversions are in Test yourself.</li></ul>' +
       '<h3 class="ls-title-l">Keys</h3><p class="bt-small">Each handle: arrow keys step through ×½, ×1, ×2, ×3, ×4.</p>' +
       (data.howItWorks ? '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="sd2-howit">' + data.howItWorks + '</div>' : '');
     ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
 
     /* ------------------------------------------------------------ cue and tour */
     function hideCue(u){ if(cue && cue.active()) cue.hide(u); }
+    var cues2 = {};
+    function cue2on(){ return !!(cues2[st.rel] && cues2[st.rel].active()); }
+    function hideCue2(u){ var on = false; Object.keys(cues2).forEach(function(k){ if(cues2[k].active()){ on = true; cues2[k].hide(u && k === st.rel); } }); if(on && HD[1]) HD[1].place(); }
+    function showCue2(){
+      if(st.tab !== 'two' || st.mode !== 'explore' || !cues2[st.rel] || !HD[1] || (tour && tour.active()) || (cue && cue.active()) || Math.abs(ks()[1] - 1) > 1e-9) return;
+      if(cues2[st.rel].show()){ HD[1].place(); paint(); }
+    }
     var tourDid = function(id){ if(tour) tour.did(id); };
     if(kit){
       var cues = {};
@@ -936,18 +971,25 @@
         return [(rr.left + rr.width / 2 - b.left) / s, (rr.bottom - b.top) / s + 6];
       } }); });
       cue = { show: function(){ return cues[st.rel].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.rel); }); }, place: function(){ if(cues[st.rel].active()) cues[st.rel].place(); }, active: function(){ return Object.keys(cues).some(function(k){ return cues[k].active(); }); } };
+      // one time, in Two changes: "now change m₁ too", at the second handle, on the side its tag uses (the tag waits)
+      RELS.forEach(function(r){ var t2 = r.cue2 || r.tag2, side = t2 === 'up' ? 'above' : t2 === 'down' ? 'below' : t2, sym2 = SD.REL[r.key].vars[r.b].sym.replace(/_/g, '');
+        cues2[r.key] = K.cue(layer, { key: 'apphys-sd-two-b', text: 'Now change ' + sym2 + ' too', side: side, at: function(){
+          var h = HD[1]; if(!h || !G4) return [0, 0];
+          var rr = h.knob.querySelector('.tk2-dot').getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / W, cx = (rr.left + rr.width / 2 - b.left) / s, cy = (rr.top + rr.height / 2 - b.top) / s, hr = rr.width / 2 / s;
+          return side === 'right' ? [cx + hr - 18, cy] : side === 'above' ? [cx, cy - hr + 4] : [cx, cy + hr - 4];
+        } }); });
       var kr = function(sel){ var e = layer.el.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
       var tours = {
         one: K.tour({ key: 'apphys-sd-one', label: 'Show me how', steps: [
           { id: 'a', text: 'Drag the handle to double, triple or halve the quantity.', target: function(){ return kr('.tk2-handle:not([hidden]) .tk2-knob'); } },
           { id: 'strip', text: 'The now bar is made of before sized units: count them to see the factor.', target: function(){ var b = svg.getBoundingClientRect(), s = b.width / W; return { left: b.left + G4.sx0 * s, top: b.top + G4.sy * s, right: b.left + G4.sx1 * s, bottom: b.top + (G4.sy + G4.sh) * s, width: (G4.sx1 - G4.sx0) * s, height: G4.sh * s }; } }] }),
         two: K.tour({ key: 'apphys-sd-two', label: 'Show me how', steps: [
-          { id: 'a', text: 'Change the first quantity.', target: function(){ return kr('.tk2-handle:not(.is-quiet) .tk2-knob'); } },
-          { id: 'b', text: 'Then the second: the two factors multiply.', target: function(){ return kr('.tk2-handle.is-quiet .tk2-knob'); } }] })
+          { id: 'a', text: 'Change the first quantity.', target: function(){ return HD[0] ? HD[0].knob.getBoundingClientRect() : box.getBoundingClientRect(); } },
+          { id: 'b', text: 'Then the second: the two factors multiply.', target: function(){ return HD[1] ? HD[1].knob.getBoundingClientRect() : box.getBoundingClientRect(); } }] })
       };
       tour = { start: function(f){ return tours[st.tab].start(f); }, stop: function(){ tours.one.stop(); tours.two.stop(); }, active: function(){ return tours.one.active() || tours.two.active(); }, did: function(id){ tours[st.tab].did(id); } };
     }
-    function startTour(f){ if(!tour) return; if(cue) cue.hide(false); tour.start(f); }
+    function startTour(f){ if(!tour) return; if(cue) cue.hide(false); hideCue2(false); tour.start(f); }
 
     /* ------------------------------------------------------------ layout */
     function availH(){
@@ -964,11 +1006,12 @@
       if(fitH){ H = Math.round(scl(availH(), ph ? 470 : 440, ph ? 680 : 620)); box.style.height = H + 'px'; }
       else { box.style.height = ''; r = box.getBoundingClientRect(); H = Math.max(440, Math.round(r.height)); }
       var sig = st.rel + ':' + st.tab + ':' + W + 'x' + H;
-      if(sig === built){ paint(); if(cue && cue.active()) cue.place(); return; }
+      if(sig === built){ paint(); if(cue && cue.active()) cue.place(); if(cue2on()) cues2[st.rel].place(); return; }
       built = sig; G4 = geo(); mcache = {};
       build(); makeControls(); paint();
       if(st.rel === 'pendulum'){ tPrev = snow(); kick(); }
       if(cue && cue.active()) cue.place();
+      if(cue2on()) cues2[st.rel].place();
     }
     // text widths are measured once the web fonts are in (a fallback font measures narrower)
     try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ mcache = {}; if(G4) paint(); }); }catch(e){}
@@ -976,22 +1019,22 @@
     if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
     else window.addEventListener('resize', layout);
     function setTab(v, user){
-      if(cue) cue.hide(false); if(tour) tour.stop();
+      if(cue) cue.hide(false); if(tour) tour.stop(); hideCue2(false);
       cause.take(null); st.tab = v; built = ''; causeQ = '';
       stage.setAttribute('data-tab', v);
       if(head) head.purpose(SPURP[v]);
       if(tabs && tabs.value() !== v) tabs.value(v);
       fade(); layout();
       if(user) T.event('apphys-tool-drive', { tool: 'scaling-drills', drive: v });
-      setTimeout(function(){ if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 80);
+      setTimeout(function(){ if(cue && !(tour && tour.active()) && cue.show()) paint(); else showCue2(); }, 80);
     }
     function shown(m){
       st.mode = m;
-      if(m !== 'explore'){ if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); return; }
+      if(m !== 'explore'){ if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); hideCue2(false); return; }
       setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 30);
     }
     stage.__sd = { st: st, geo: function(){ return G4; }, drawn: function(){ return drawn; }, factor: factor, fTxt: fTxt, layout: layout, rels: RELS.map(function(r){ return r.key; }),
-      set: function(o){ hideCue(false); if(o.rel && o.rel !== st.rel){ st.rel = o.rel; built = ''; } if(o.k) st.k[st.rel][st.tab] = o.k.slice(); causeQ = ''; cause.take(null); built = ''; layout(); } };
+      set: function(o){ hideCue(false); hideCue2(false); if(o.rel && o.rel !== st.rel){ st.rel = o.rel; built = ''; } if(o.k) st.k[st.rel][st.tab] = o.k.slice(); causeQ = ''; cause.take(null); built = ''; layout(); } };
     stage.setAttribute('data-tab', 'one');
     return {
       shown: shown,

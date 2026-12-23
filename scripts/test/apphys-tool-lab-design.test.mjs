@@ -60,7 +60,7 @@ test('lab-design: the seeded noise is the size of each instrument\'s scatter', (
 test('lab-design: a pendulum\'s period does not depend on the bob\'s mass; large angles lengthen it a little', () => {
   const pend = LD.EXPS.pendulum, P = pend.params(M.rng(1));
   near(pend.truth(P, 0.05, 'mass'), pend.truth(P, 0.5, 'mass'));
-  const T0 = 2 * Math.PI * Math.sqrt(P.Lfix / 9.8);
+  const T0 = 2 * Math.PI * Math.sqrt(P.Lfix / P.g);
   near(pend.truth(P, 5, 'angle'), T0, 0.001);
   assert.ok(pend.truth(P, 60, 'angle') / T0 > 1.06 && pend.truth(P, 60, 'angle') / T0 < 1.08);
 });
@@ -139,7 +139,8 @@ test('tools v2 Explore bench: readings scatter like real data, the straight pair
       const [xid, yid] = key.split('|'), xi = b.xs.findIndex(o => o.id === xid), yi = b.ys.findIndex(o => o.id === yid);
       const A = B.analyse(b, rows, xi, yi);
       assert.ok(A.fit.r2 > 0.999, `${id} ${key}: straight (r² ${A.fit.r2})`);
-      assert.ok(Math.abs(A.q - b.truth(b.P)) / b.truth(b.P) < 0.03, `${id} ${key}: ${A.q} for ${b.truth(b.P)}`);
+      // a pair with a cleaner twin (spring T against √m) is allowed its known few percent; the rest within 3%
+      assert.ok(Math.abs(A.q - b.truth(b.P)) / b.truth(b.P) < (b.lines[key].ref ? 0.08 : 0.03), `${id} ${key}: ${A.q} for ${b.truth(b.P)}`);
     }
     // a curved pair is never called a line
     for (let xi = 0; xi < b.xs.length; xi++) for (let yi = 0; yi < b.ys.length; yi++) if (!B.lineOf(b, xi, yi)) assert.equal(B.analyse(b, rows, xi, yi).fit, null);
@@ -159,4 +160,53 @@ test('tools v2: no choice key is the only longest option most of the time, and a
     for (const [s, x] of Object.entries(b.long)) assert.ok(x[0] / x[1] <= 0.5, `${k} ${s}: the key is the only longest option in ${x[0]} of ${x[1]}`);
     for (const [s, set] of Object.entries(b.pos)) assert.ok(set.size > 1, `${k} ${s}: a fixed order always keys the same position`);
   }
+});
+
+/* ---------------------------------------------------------------- review fixes (docs/tools-v2-reviews/phys3-review-2026-12-23.md) */
+test('review fix 1: the Atwood tilt slip is keyed by the real physics (too large), and the validator simulates it, not an offset', () => {
+  const at = LD.EXPS.atwood, tilt = at.errors.find(e => e.id === 'tilt');
+  assert.equal(tilt.effect, 0, 'the tilt makes M_total too large');
+  assert.match(tilt.text, /2°/);
+  assert.match(tilt.why, /\(M_total − m\)g sin 2°/);
+  // simulate by hand: masses move from the cart (M_total − m) to the hanger (m) on a track tilted 2° toward the pulley
+  const s2 = Math.sin(2 * Math.PI / 180), xs = LD.settings(at, 8);
+  for (const Mt of [0.5, 0.8, 1.2]) {
+    const pts = xs.map(m => [m, (m * 9.8 + (Mt - m) * 9.8 * s2) / Mt]), f = LD.fit(pts), got = 9.8 / f.m;
+    near(got, Mt / (1 - s2), 1e-9);
+    assert.ok(got > Mt * 1.03 && got < Mt * 1.04, `M_total ${got} for ${Mt}: about 3.6% too large`);
+  }
+  // the validator catches the old key (unchanged) because it now simulates the physics
+  const keep = tilt.effect;
+  try { tilt.effect = 2; assert.ok(check(data, map).some(x => /error "tilt" says unchanged, the simulation gives too large/.test(x))); } finally { tilt.effect = keep; }
+});
+
+test('review fix 2: the spring bench draws T against √m as a line; k from it is a little high, with the T² against m result from the same readings', () => {
+  const B = LD.bench, b = B.BENCH.spring, xi = b.xs.findIndex(o => o.id === 'sqrtm'), yi = b.ys.findIndex(o => o.id === 'T');
+  assert.ok(B.lineOf(b, xi, yi), 'T against √m is a straight pair');
+  for (const seed of [3, 17, 41, 99]) {
+    const r = M.rng(seed), rows = B.spread(b, 6).map(x => [x, B.reading(b, x, r)]), A = B.analyse(b, rows, xi, yi);
+    // every number shown comes from the plotted data: the slope is the fit of (√m, T), k = (2π/slope)²
+    const pts = rows.map(([m, T]) => [Math.sqrt(m), T]), f = LD.fit(pts);
+    near(A.slope, f.m); near(A.q, (2 * Math.PI / f.m) ** 2);
+    // the twin is T² against m on the same rows
+    const f2 = LD.fit(rows.map(([m, T]) => [m, T * T]));
+    near(A.ref.q, 4 * Math.PI ** 2 / f2.m);
+    assert.equal(A.refLabel, 'T² against m');
+    // a little high: a few percent above both the truth and the cleaner pair's result
+    assert.ok(A.q > A.ref.q && A.q / b.P.k > 1.02 && A.q / b.P.k < 1.08, `k ${A.q} (T² against m ${A.ref.q}) for ${b.P.k}`);
+  }
+  // on noise-free data the √m line is straight to well within the bench's 2 ms scatter
+  const clean = B.spread(b, 6).map(x => [Math.sqrt(x), b.time(b.P, x)]), fc = LD.fit(clean);
+  assert.ok(Math.max(...clean.map(([X, Y]) => Math.abs(Y - (fc.m * X + fc.b)))) < 0.002);
+  // the page says so in words, and no longer says the points curve on that pair
+  const js = readFileSync(join(ROOT, 'physics', 'assets', 'tools', 'lab-design.js'), 'utf8');
+  assert.match(js, /a little high/);
+  assert.match(js, /'sqrtm\|T': 'T against √m is nearly straight/);
+});
+
+test('review fixes: the pendulum\'s g varies with where the lab is, so Test yourself answers are not all 9.8', () => {
+  const c = data.contexts.find(x => x.exp === 'pendulum'), gs = new Set(), t = new Set();
+  for (let i = 1; i <= 600; i++) { const p = LD.generate(M.rng(i * 13 + 5), c); gs.add(p.values.P.g); t.add(M.sig(p.values.target, 3)); assert.doesNotMatch(p.text, /g = 9\.8/); }
+  assert.ok(gs.size >= 40, `${gs.size} different g`);
+  assert.ok(t.size >= 250, `${t.size} different answers at 3 significant figures (of 600)`);
 });
