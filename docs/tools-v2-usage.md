@@ -160,3 +160,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 |---|---|---|---|
 | 2026-12-23 | hug1 builder (scale, population, diffusion) | 648,595 | 648,595 |
 | 2026-12-23 | calcbc1 builder (integration methods, parametric, polar) | 691,887 | 1,340,482 |
+| 2026-12-23 | hug1 review | 373,053 | 1,713,535 |
