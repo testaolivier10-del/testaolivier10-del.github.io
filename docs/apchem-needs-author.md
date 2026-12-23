@@ -692,3 +692,37 @@ wrong (K<sub>c</sub> 10⁻⁶·⁵ to 10⁻⁴·² needs about −64 to −24 °
 Still open, not blocking (same review): N₂O₄ concentrations in general. Explore at 280 K holds 0.15 M N₂O₄ (about
 3.5 atm), above N₂O₄'s vapor pressure there, and the drill's 300 K mixtures at 0.1 M are similar. This is textbook
 practice (ideal gas mixtures); a person may want lower amounts or a note in "?".
+
+## chem-lean3-v2: the Buffer calculations tool (open, 2026-12-23)
+
+The new tool `chem/tools/buffer-calculations.html` (`docs/tools-v2-chem-buffer-drills-brief.md`; model
+`ApChemMath.bufcalc`). Points for a person:
+1. **pKa as written.** Every Henderson-Hasselbalch pH in Explore uses pKa rounded to two decimals (4.74 for acetic acid),
+   so 15 CH₃COO⁻ : 7 CH₃COOH reads 5.07 where the full-precision pKa (4.7447) gives 5.0757 → 5.08. Test yourself keys use
+   the full value and accept both (pH within 0.02). Confirm.
+2. **Half-equivalence reads pKa exactly.** Halfway shows pH = pKa 4.74 at 12.50 mL (HH with equal amounts), while the
+   exact pH there (0.0333 M of each) is 4.7451 → 4.75, which the Titration curve reader shows as "pH 4.75 ≈ pKa 4.74"
+   (titration-explore point 1). The curve drawn is the exact one; the dot sits at the method's pH (under 0.03 apart).
+   Confirm the two tools may word this differently, or ask for "≈" here too.
+3. **Where HH stops.** Outside 1 : 10 to 10 : 1 (Halfway one particle from the start, ratio 1 : 19; one before
+   equivalence, 19 : 1) the screen shows the exact pH (charge balance with water) and says "ratio past 1 : 10: exact pH".
+   Exactly at capacity (Moles first, one form gone, nothing left over) it shows a weak acid or base alone (quadratic).
+4. **Amphiprotic pairs.** H₂PO₄⁻ / HPO₄²⁻ and HCO₃⁻ / CO₃²⁻ appear only in pH, added acid or base (inside the range) and
+   choose problems: past capacity their acid form would itself take H₃O⁺ (to H₃PO₄, H₂CO₃), and a solution of NaH₂PO₄ or
+   NaHCO₃ alone is not a weak acid, so no capacity, titration or Explore past-capacity use. The validator enforces it.
+5. **Capacity exceeded.** The pH comes from the leftover strong acid or base over the total volume, ignoring the weak
+   conjugate's own contribution; kept only where that is within 0.02 of the exact pH, and never within 10% of the
+   capacity (where both readings would be defensible).
+6. **Choose a buffer** keys the pair whose pKa is nearest the target (the next one at least 0.5 farther, the best within
+   pKa ± 1). Real choices also weigh concentration, toxicity (HCN / CN⁻ is on the list) and compatibility; problems say
+   only "best buffer". Mixing equal-concentration solutions assumes additive volumes (100.0 mL total).
+7. **Read the curve.** The "read" half-equivalence problems list meter readings from the exact curve (two decimals);
+   pKa is the reading at half-equivalence (kept within 0.03 of the true pKa) and K comes from it (within 10% of the
+   pair's value). Strong-ish acids (chloroacetic, HF) at low concentration are filtered out where the reading drifts.
+8. **Values.** The Unit 8 list (unit8-values): HF 6.8 × 10⁻⁴, HNO₂ 4.0 × 10⁻⁴, HOCl 3.0 × 10⁻⁸, HOBr 2.0 × 10⁻⁹,
+   ClCH₂COOH 1.4 × 10⁻³, HCN 6.2 × 10⁻¹⁰, HCO₃⁻ 4.7 × 10⁻¹¹, H₂PO₄⁻ 6.2 × 10⁻⁸, formic 1.8 × 10⁻⁴, acetic 1.8 × 10⁻⁵,
+   NH₃ K<sub>b</sub> 1.8 × 10⁻⁵, CH₃NH₂ K<sub>b</sub> 4.4 × 10⁻⁴ (some 25 °C tables differ in the second figure; each
+   problem states the value it uses).
+9. **Tolerances.** Moles, volumes and concentrations: two units in the third figure, widened by the gap to the same
+   answer worked from pKa as written (or from a three-figure equivalence volume); pH and pKa within 0.02; ratios and K
+   within 3%. Some teachers grade more strictly.

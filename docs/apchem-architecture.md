@@ -191,7 +191,8 @@ point; a sample for every part; `stimulus` an object or a stimulus id from a que
 
 ### Pages, published, descriptions, tools
 
-- `pages.json`: `{ apps: [...], tools: [...] }`, as AP® Biology. Eight tools (spec decisions 16 and 24). A tool's
+- `pages.json`: `{ apps: [...], tools: [...] }`, as AP® Biology. Eight tools (spec decisions 16 and 24), and a ninth on
+  the tools v2 branch, Buffer calculations (spec decision 38). A tool's
   optional `lessons: [topic ids]` adds "Tool: <name>" to the end of each listed lesson's Connections.
 - `published.json`: `{ "chapters": [] }`.
 - `descriptions.json`: `{ lessons, notes, units }` meta-description overrides; never "AP".

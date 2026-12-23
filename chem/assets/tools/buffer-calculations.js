@@ -104,8 +104,8 @@
         g.fs = wide ? { lab: 14, tick: 12.5, eq: 17, big: 30, tab: 13 } : phone ? { lab: 12.5, tick: 11.5, eq: 14.5, big: 24, tab: 12 } : { lab: 13, tick: 12, eq: 15.5, big: 26, tab: 12.5 };
         g.benchH = wide ? 40 : 26;
         if(S.tab === 'choose') return geoChoose(g);
-        var rulerH = S.tab === 'half' ? 0 : wide ? 146 : 140;
-        var sheetH = wide ? 0 : S.tab === 'half' ? clamp(Math.round(H * 0.42), 250, 330) : S.tab === 'moles' ? 196 : 112;
+        var rulerH = S.tab === 'half' ? 0 : wide ? 152 : 146;
+        var sheetH = wide ? 0 : S.tab === 'half' ? clamp(Math.round(H * 0.42), 250, 330) : S.tab === 'moles' ? 196 : 122;
         g.rulerH = rulerH; g.sheetH = sheetH;
         g.benchY = H - rulerH - sheetH - g.benchH;
         // the vessel column: on wide screens the left part, the sheet on the right
@@ -115,7 +115,7 @@
         // the sheet: right of the vessel (wide) or under the ruler (narrow)
         if(wide) g.sheet = { x: colW + 6, y: 16, w: W - colW - 22, h: g.benchY - 22 };
         else g.sheet = { x: 10, y: H - sheetH + 6, w: W - 20, h: sheetH - 12 };
-        if(rulerH) g.ruler = { x0: wide ? 96 : 62, x1: W - (wide ? 46 : 30), y: g.benchY + g.benchH + 62 };
+        if(rulerH) g.ruler = { x0: wide ? 96 : 62, x1: W - (wide ? 46 : 30), y: g.benchY + g.benchH + 68 };
         if(S.tab === 'half') geoCurve(g);
         return g;
       }
@@ -383,7 +383,7 @@
           marks.forEach(function(m){ var x = rxOf(Math.log10(m)); h.push('<path class="bc2-tick' + (m === 1 ? ' is-major' : '') + '" d="M' + f1(x) + ' ' + (y - 8) + 'V' + y + '"/>' + txt(x, y - 22, 'bc2-tickt', String(m), 'middle')); });
           [-1, -0.5, 0, 0.5, 1].forEach(function(d){ var x = rxOf(d); h.push('<path class="bc2-tick is-ph' + (d === 0 ? ' is-major' : '') + '" d="M' + f1(x) + ' ' + y + 'V' + (y + 8) + '"/><path class="bc2-guide" d="M' + f1(x) + ' ' + (y + 10) + 'V' + (y + 52) + '"/>' + txt(x, y + 68, 'bc2-tickt is-ph' + (d === 0 ? ' is-pka' : ''), (d === 0 ? 'pKa ' : '') + F(p.pK2 + d, 2), 'middle')); });
           h.push(txt(14, y + 68, 'bc2-rlab is-ph', 'pH', 'start'));
-          h.push(txt(r.x0, y - 44, 'bc2-rtitle', 'ratio ' + svgChem(p.A) + ' / ' + svgChem(p.HA) + ' (log scale)', 'start'));
+          h.push(txt(r.x0, y - 50, 'bc2-rtitle', 'ratio ' + svgChem(p.A) + ' / ' + svgChem(p.HA) + ' (log scale)', 'start'));
         }
         h.push('</g>');
         return h.join('');
@@ -450,7 +450,9 @@
       function newEvent(dir){
         var st = ST[S.tab], undo = (st.k > 0 && dir < 0) || (st.k < 0 && dir > 0);
         if(undo){
-          var e0 = HIST[HIST.length - 1]; if(!e0) return null;
+          // the last drop not already on its way back
+          var e0 = null; for(var hi = HIST.length - 1; hi >= 0; hi--) if(HIST[hi].dir > 0){ e0 = HIST[hi]; break; }
+          if(!e0) return null;
           // a finished reaction's water had faded: it comes back to give the H back (the run reversed)
           if(!e0.el){ e0.el = ionEl(e0.u >= e0.count && e0.partner ? 'water' : e0.ion); e0.isWater = e0.u >= e0.count && !!e0.partner; e0.el.style.opacity = 0; ig.appendChild(e0.el); }
           if(e0.partner) e0.partner.busy = true;
@@ -494,7 +496,8 @@
           var water = u >= e.count;
           if(e.isWater !== water){ e.isWater = water; var nel = ionEl(water ? 'water' : e.ion); nel.setAttribute('transform', e.el.getAttribute('transform')); nel.style.opacity = e.el.style.opacity; ig.replaceChild(nel, e.el); e.el = nel; }
           paintP(q);
-          if(u >= 1 || u <= 0){ q.busy = u > 0 ? false : q.busy; }
+          // free again only when a forward run has finished (a run going back stays busy until finishEvent)
+          if(u >= 1 && e.dir > 0) q.busy = false;
         }
       }
       function setAim(v){
@@ -523,10 +526,17 @@
           var h = HIST.indexOf(e); if(h > -1) HIST.splice(h, 1);
         } else if(e.partner){ e.partner.busy = false; e.partner.hold = false; paintP(e.partner); try{ e.el.remove(); }catch(x){} e.el = null; e.gone = true; }
       }
+      // land everything at once: the drops on their way, then any steps the knob asked for that had not started
       function snapEvents(){
         EV.slice().forEach(function(e){ applyEvent(e, e.dir > 0 ? 1 : 0); finishEvent(e); });
         PT.forEach(function(q){ if(q.t0 != null){ q.f = q.ft; q.t0 = null; } });
         EV = [];
+        var st = ST[S.tab];
+        if(PT.length && (S.tab === 'moles' || S.tab === 'half')) for(var guard = 0; st.k !== st.aim && guard < 80; guard++){
+          var dir = st.aim > st.k ? 1 : -1, e = newEvent(dir);
+          if(!e){ st.aim = st.k; break; }
+          applyEvent(e, e.dir > 0 ? 1 : 0); finishEvent(e); st.k += dir;
+        }
       }
 
       /* ---------------------------------------------------- Choose */
@@ -552,7 +562,7 @@
           q.bx = x; q.by = y; q.tier = tier;
           bh.push('<g class="bc2-bottle is-' + (i % 3) + '" data-i="' + i + '"><path class="bc2-bglass" d="M' + f1(x - bw / 2) + ' ' + f1(y) + 'V' + f1(y - bhh + 14) + 'Q' + f1(x - bw / 2) + ' ' + f1(y - bhh + 6) + ' ' + f1(x - 5) + ' ' + f1(y - bhh + 4) + 'V' + f1(y - bhh - 4) + 'H' + f1(x + 5) + 'V' + f1(y - bhh + 4) + 'Q' + f1(x + bw / 2) + ' ' + f1(y - bhh + 6) + ' ' + f1(x + bw / 2) + ' ' + f1(y - bhh + 14) + 'V' + f1(y) + 'Z"/>' +
             '<rect class="bc2-bcap" x="' + f1(x - 6) + '" y="' + f1(y - bhh - 10) + '" width="12" height="7" rx="1.5"/><rect class="bc2-blabel" x="' + f1(x - bw / 2 + 3) + '" y="' + f1(y - bhh * 0.62) + '" width="' + (bw - 6) + '" height="' + f1(bhh * 0.36) + '" rx="2"/>' +
-            txt(x, y + 9 + g.fs.tick + 6, 'bc2-bname', svgChem(q.HA), 'middle') + txt(x, y + 9 + 2 * g.fs.tick + 12, 'bc2-bpka', 'pKa ' + F(q.pK2, 2), 'middle') + '</g>');
+            txt(x, y + 9 + g.fs.tick + 6, 'bc2-bname', svgChem(q.HA), 'middle') + txt(x, y + 9 + Math.round(2.6 * g.fs.tick) + 12, 'bc2-bpka', 'pKa ' + F(q.pK2, 2), 'middle') + '</g>');
         });
         bg.innerHTML = bh.join('');
       }
@@ -575,7 +585,7 @@
       }
       function paintMix(){
         var g = G, st = ST.choose, m = mixOf(st.tg), mx = g.mix, fs = g.fs, h = [];
-        var cw = g.wide ? 46 : 38, y1 = mx.y + mx.h - (g.wide ? 112 : 50), top = mx.y + 3 * (fs.eq + 9) + (g.wide ? 60 : 16), ch = clamp(Math.min(y1 - top, g.wide ? 240 : 200), 70, 240), y0 = y1 - ch;
+        var cw = g.wide ? 46 : 38, y1 = mx.y + mx.h - (g.wide ? 112 : 50), top = mx.y + 3 * Math.round(fs.eq * 2.0) + (g.wide ? 60 : 16), ch = clamp(Math.min(y1 - top, g.wide ? 240 : 200), 70, 240), y0 = y1 - ch;
         var cx = [mx.x + mx.w * 0.18, mx.x + mx.w * 0.42], VAd = st.VAd || 0, VHd = m ? X.choose.V - VAd : 0, vols = [VAd, VHd];
         var q = m ? m.b.q : null, names = q ? [q.A, q.HA] : ['', ''];
         cx.forEach(function(x, i){
@@ -584,7 +594,7 @@
           if(m) h.push('<rect class="bc2-cliq is-' + (i ? 'acid' : 'base') + '" x="' + f1(x - cw / 2 + 3) + '" y="' + f1(lv) + '" width="' + (cw - 6) + '" height="' + f1(Math.max(0, y1 - 3 - lv)) + '" rx="2"/>');
           for(var v = 20; v < 100; v += 20){ var yy = y1 - v / 100 * (ch - 8); h.push('<path class="bc2-grad" d="M' + f1(x - cw / 2) + ' ' + f1(yy) + 'h' + (cw * 0.3) + '"/>'); }
           h.push('<rect class="bc2-cylbase" x="' + f1(x - cw / 2 - 6) + '" y="' + f1(y1) + '" width="' + (cw + 12) + '" height="6" rx="2"/>');
-          if(m){ h.push(txt(x, y1 + 6 + fs.lab + 6, 'bc2-cylv is-' + (i ? 'acid' : 'base'), F(vols[i], 1) + ' mL', 'middle')); h.push(txt(x, y1 + 6 + 2 * fs.lab + 12, 'bc2-cyln', svgChem(names[i]), 'middle')); }
+          if(m){ h.push(txt(x, y1 + 6 + fs.lab + 6, 'bc2-cylv is-' + (i ? 'acid' : 'base'), F(vols[i], 1) + ' mL', 'middle')); h.push(txt(x, y1 + 6 + Math.round(2.6 * fs.lab) + 12, 'bc2-cyln', svgChem(names[i]), 'middle')); }
         });
         // the beaker the two go into
         var bx0 = mx.x + mx.w * 0.6, bx1 = mx.x + mx.w * 0.94, by0 = y1 - ch * 0.62;
@@ -603,7 +613,7 @@
         // fit the lines to the sheet's width
         var fsz = fs.eq, maxW = mx.w - 28;
         wL.forEach(function(l){ var w = measure(l[1], fsz, 700); if(w > maxW) fsz = Math.max(11, fsz * maxW / w); });
-        wL.forEach(function(l, i){ h.push('<text class="' + l[0] + '" x="' + f1(lx) + '" y="' + f1(ly + i * (fsz + 9)) + '" style="font-size:' + fsz.toFixed(1) + 'px">' + l[1] + '</text>'); });
+        wL.forEach(function(l, i){ h.push('<text class="' + l[0] + '" x="' + f1(lx) + '" y="' + f1(ly + i * Math.round(fsz * 2.0)) + '" style="font-size:' + fsz.toFixed(1) + 'px">' + l[1] + '</text>'); });
         svg.querySelector('.bc2-mix').innerHTML = h.join('');
       }
 
@@ -621,11 +631,11 @@
         out.push(txt(s.x + 18, y, 'bc2-shead', 'Count, then take the log of the ratio'));
         y += 18;
         var kfs = fs - 2, kp = [[c.base, p.A, 'base'], [c.acid, p.HA, 'acid']];
-        kp.forEach(function(k){ y += kfs + 12; out.push('<text class="bc2-count is-' + k[2] + '" x="' + f1(s.x + 18) + '" y="' + f1(y) + '" style="font-size:' + kfs + 'px">' + k[0] + ' ' + svgChem(k[1]) + (k[2] === 'base' ? ' (base form)' : ' (acid form)') + '</text>'); });
+        kp.forEach(function(k){ y += Math.round(kfs * 1.8); out.push('<text class="bc2-count is-' + k[2] + '" x="' + f1(s.x + 18) + '" y="' + f1(y) + '" style="font-size:' + kfs + 'px">' + k[0] + ' ' + svgChem(k[1]) + (k[2] === 'base' ? ' (base form)' : ' (acid form)') + '</text>'); });
         y += 14;
         var l2 = lines.map(function(l){ return l; }), f2 = fs, maxW = s.w - 36;
         l2.forEach(function(l){ var w = measure(l[0], f2, 700); if(w > maxW) f2 = Math.max(12, f2 * maxW / w); });
-        l2.forEach(function(l){ y += f2 + 14; out.push('<text class="bc2-eq ' + l[1] + '" x="' + f1(s.x + 18) + '" y="' + f1(y) + '" style="font-size:' + f2.toFixed(1) + 'px">' + l[0] + '</text>'); });
+        l2.forEach(function(l){ y += Math.round(f2 * 1.8); out.push('<text class="bc2-eq ' + l[1] + '" x="' + f1(s.x + 18) + '" y="' + f1(y) + '" style="font-size:' + f2.toFixed(1) + 'px">' + l[0] + '</text>'); });
         var by = Math.min(s.y + s.h - 26, y + 30 + fs * 2.4);
         out.push('<text class="bc2-big" x="' + f1(s.x + 18) + '" y="' + f1(by) + '" style="font-size:' + Math.round(fs * 2.2) + 'px">pH ' + F(r.m.pH, 2) + '</text>');
         return out.join('');
@@ -633,7 +643,7 @@
       function eqLines(s, lines, big){
         var g = G, fs = g.fs.eq, maxW = s.w - 24, h = [];
         lines.forEach(function(l){ var w = measure(l[0], fs, 700); if(w > maxW) fs = Math.max(11.5, fs * maxW / w); });
-        var lh = fs + (g.wide ? 12 : 8), y = s.y + (g.wide ? 30 : 8) + fs;
+        var lh = Math.round(fs * (g.wide ? 1.8 : 2.0)), y = s.y + (g.wide ? 30 : 10) + fs;
         lines.forEach(function(l, i){ h.push('<text class="bc2-eq ' + (l[1] || '') + '" x="' + f1(s.x + 12) + '" y="' + f1(y + i * lh) + '" style="font-size:' + fs.toFixed(1) + 'px">' + l[0] + '</text>'); });
         return h.join('');
       }
@@ -653,14 +663,14 @@
         var af = N.k < 0 ? [N.after.A, N.left, N.after.HA] : [N.after.HA, N.left, N.after.A];
         // the reaction above the table
         var rx = N.k < 0 ? svgChem(p.A) + ' + H₃O⁺ → ' + svgChem(p.HA) + ' + H₂O' : svgChem(p.HA) + ' + OH⁻ → ' + svgChem(p.A) + ' + H₂O';
-        var lw = g.wide ? fs * 6 : 70, x0 = s.x + (g.wide ? 18 : 12), colW = (s.w - 24 - lw) / 3, rowH = fs + (g.wide ? 18 : 10), y = s.y + (g.wide ? 26 : 6) + fs;
+        var lw = g.wide ? fs * 6 : 70, x0 = s.x + (g.wide ? 18 : 12), colW = (s.w - 24 - lw) / 3, rowH = g.wide ? fs + 18 : Math.round(fs * 1.75), y = s.y + (g.wide ? 26 : 6) + fs;
         var rfs = fs + (g.wide ? 1 : 0); if(measure(rx, rfs, 700) > s.w - 24) rfs = Math.max(11, rfs * (s.w - 24) / measure(rx, rfs, 700));
         h.push('<text class="bc2-rx" x="' + f1(x0) + '" y="' + f1(y) + '" style="font-size:' + rfs.toFixed(1) + 'px">' + rx + '</text>');
         y += rowH + 4;
         h.push(txt(x0, y, 'bc2-th', 'mmol', null, st));
         cols.forEach(function(cn, i){ h.push(txt(x0 + lw + colW * (i + 0.5), y, 'bc2-th is-' + (cn === p.HA ? 'acid' : cn === p.A ? 'base' : N.k < 0 ? 'acid' : 'base'), svgChem(cn), 'middle', st)); });
         [['Before', before, ''], ['Change', ch, 'is-ch'], ['After', af, 'is-after']].forEach(function(rw, j){
-          y += rowH;
+          y += rowH + (j ? 0 : 6);
           h.push('<path class="bc2-tline2" d="M' + f1(x0) + ' ' + f1(y - fs - 3) + 'H' + f1(s.x + s.w - 12) + '"/>');
           h.push(txt(x0, y, 'bc2-tr ' + rw[2], rw[0], null, st));
           rw[1].forEach(function(v, i){ var t = rw[0] === 'Change' ? (v === 0 ? '0' : (v > 0 ? '+' : '−') + Math.abs(v)) : String(v);
@@ -692,16 +702,16 @@
       function halfPH(v){ var key = P().id + ':' + v; if(PHC[key] == null){ var p = P(), t = X.titr, per = t.Ca * t.Va / t.n, k = v, conv = Math.min(k, t.n), left = Math.max(0, k - t.n);
         PHC[key] = BC.method({ Ka: p.Ka, nHA: (p.isB ? conv : t.n - conv) * per / 1000, nA: (p.isB ? t.n - conv : conv) * per / 1000, exOH: p.isB ? 0 : left * per / 1000, exH: p.isB ? left * per / 1000 : 0, V: (t.Va + k * stepML()) / 1000 }).pH; } return PHC[key]; }
       function geoCurve(g){
-        var s = g.sheet, top = g.wide ? 74 : 56;
-        g.curve = { x0: s.x + (g.wide ? 66 : 56), x1: s.x + s.w - 18, y0: s.y + top, y1: s.y + s.h - (g.wide ? 44 : 38), vmax: X.titr.steps * stepML() };
+        var s = g.sheet, top = g.wide ? 84 : 80;
+        g.curve = { x0: s.x + (g.wide ? 66 : 56), x1: s.x + s.w - 18, y0: s.y + top, y1: s.y + s.h - (g.wide ? 52 : 46), vmax: X.titr.steps * stepML() };
       }
       function sheetHalf(c){
         var g = G, s = g.sheet, p = P(), N = halfNumbers(c), cv = g.curve, h = [], fs = g.fs.tick, t = X.titr;
         // graph paper
         h.push('<rect class="bc2-graph" x="' + f1(cv.x0) + '" y="' + f1(cv.y0) + '" width="' + f1(cv.x1 - cv.x0) + '" height="' + f1(cv.y1 - cv.y0) + '"/>');
-        for(var ph = 0; ph <= 14; ph += 2){ var y = cv.y1 - ph / 14 * (cv.y1 - cv.y0); h.push('<path class="bc2-gl" d="M' + f1(cv.x0) + ' ' + f1(y) + 'H' + f1(cv.x1) + '"/>' + txt(cv.x0 - 6, y + fs * 0.35, 'bc2-tickt', String(ph), 'end')); }
+        for(var ph = 0; ph <= 14; ph += 2){ var y = cv.y1 - ph / 14 * (cv.y1 - cv.y0); h.push('<path class="bc2-gl" d="M' + f1(cv.x0) + ' ' + f1(y) + 'H' + f1(cv.x1) + '"/>' + (ph ? txt(cv.x0 - 6, y + fs * 0.35, 'bc2-tickt', String(ph), 'end') : '')); }
         for(var ml = 0; ml <= cv.vmax + 0.01; ml += 10){ var x = cv.x0 + ml / cv.vmax * (cv.x1 - cv.x0); h.push('<path class="bc2-gl" d="M' + f1(x) + ' ' + f1(cv.y0) + 'V' + f1(cv.y1) + '"/>' + txt(x, cv.y1 + fs + 5, 'bc2-tickt', String(ml), 'middle')); }
-        h.push(txt(cv.x1, cv.y1 + 2 * fs + 12, 'bc2-rlab', 'mL ' + titrantName() + ' added', 'end'), txt(cv.x0 - 30, cv.y0 + 4, 'bc2-rlab is-ph', 'pH', 'end'));
+        h.push(txt(cv.x1, cv.y1 + 2 * fs + 22, 'bc2-rlab', 'mL ' + titrantName() + ' added', 'end'), txt(cv.x0 - 30, cv.y0 + 4, 'bc2-rlab is-ph', 'pH', 'end'));
         // the whole curve, faint, then the part already run, bold, to the dot
         // the exact curve (ApChemMath.titration, as the Titration curve reader draws it); the dots' pH is the method's,
         // within 0.03 of it (the validator), well under a pixel
@@ -725,7 +735,7 @@
         var efs = g.fs.lab + 1, maxW = s.w - 24;
         [l1, l2].forEach(function(l){ var w = measure(l, efs, 700); if(w > maxW) efs = Math.max(11, efs * maxW / w); });
         h.push('<text class="bc2-eq" x="' + f1(s.x + 12) + '" y="' + f1(s.y + efs + 8) + '" style="font-size:' + efs.toFixed(1) + 'px">' + l1 + '</text>');
-        h.push('<text class="bc2-eq is-res" x="' + f1(s.x + 12) + '" y="' + f1(s.y + 2 * efs + 18) + '" style="font-size:' + efs.toFixed(1) + 'px">' + l2 + '</text>');
+        h.push('<text class="bc2-eq is-res" x="' + f1(s.x + 12) + '" y="' + f1(s.y + Math.round(3.0 * efs) + 14) + '" style="font-size:' + efs.toFixed(1) + 'px">' + l2 + '</text>');
         return h.join('');
       }
 
@@ -835,7 +845,7 @@
       }
 
       /* ---------------------------------------------------- cue, tour, "?" */
-      var cue = K.cue(layer, { key: 'apchem-bc-ratio', text: window.innerWidth <= 640 ? 'Drag the knob' : 'Drag to change the ratio', side: 'right', at: function(){ if(!G || !G.ruler || S.tab !== 'ratio') return [0, 0]; var a = ST.ratio.aim; return [rxOf(Math.log10(a / (X.ratio.total - a))) + 30, G.ruler.y]; } });
+      var cue = K.cue(layer, { key: 'apchem-bc-ratio', text: window.innerWidth <= 640 ? 'Drag the knob' : 'Drag to change the ratio', side: window.innerWidth <= 640 ? 'left' : 'right', at: function(){ if(!G || !G.ruler || S.tab !== 'ratio') return [0, 0]; var a = ST.ratio.aim, x = rxOf(Math.log10(a / (X.ratio.total - a))); return [G.phone ? x - 14 : x + 30, G.ruler.y + 16]; } });
       function hideCue(used){ cue.hide(used); }
       var tour = K.tour({ key: 'apchem-bc', label: 'Show me how', steps: [
         { id: 'knob', text: 'Drag the knob. On Ratio it turns particles from one form to the other; on Moles first it adds acid or base; on Halfway it adds titrant.', target: function(){ return knob ? knob.knob || knob.el : tgt && (tgt.knob || tgt.el); } },
@@ -893,7 +903,7 @@
         set: function(v){ if(S.tab === 'ratio'){ knob.value(v); setRatio(v); } else if(S.tab === 'choose'){ tgt.value(Math.round(v / X.choose.step)); setTarget(M.round(v, 2)); } else { knob.value(v); setAim(v); } },
         state: function(){ return { tab: S.tab, bi: S.bi, amt: S.amt, st: JSON.parse(JSON.stringify(ST[S.tab])) }; },
         drawn: drawn, pair: P, moles: function(){ return molesNumbers(drawn()); }, half: function(){ return halfNumbers(drawn()); }, ratio: function(){ var c = drawn(); return causeRatio(c); }, mix: function(){ return mixOf(ST.choose.tg); },
-        parts: function(){ return PT.map(function(q){ return { x: q.x, y: q.y, f: q.f, r: R }; }); }, R: function(){ return R; }, curvePt: curvePt, X: X, F: F, fmt: M.fmt
+        parts: function(){ return PT.map(function(q){ return { x: q.x, y: q.y, f: q.f, ft: q.ft, busy: !!q.busy, r: R }; }); }, hist: function(){ return HIST.map(function(e){ return { u: +e.u.toFixed(3), dir: e.dir, sign: e.sign, p: e.partner ? e.partner.i : null, inEV: EV.indexOf(e) > -1 }; }); }, R: function(){ return R; }, curvePt: curvePt, X: X, F: F, fmt: M.fmt
       };
     }, { studio: { kit2: function(ctx){ return ctx.kit2; } } });
   }

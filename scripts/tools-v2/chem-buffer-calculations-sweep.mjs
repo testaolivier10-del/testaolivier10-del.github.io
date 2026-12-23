@@ -54,7 +54,7 @@ const agreeSrc = `window.__agree = function(opt){
     if (!!q('.bc2-emark') !== (H.k >= t.n)) out.push('equivalence mark at ' + H.k);
     if (H.half && !sheet.includes('= pKa')) out.push('half without = pKa');
     if (H.half && Math.abs(H.m.pH - Math.round(-Math.log10(P.Ka) * 100) / 100) > 1e-9) out.push('half-equivalence pH is not pKa');
-    if (!take && !ct.includes(F(H.vml, 2))) out.push('cause volume: ' + ct);
+    if (!take && H.k && !ct.includes(F(H.vml, 2))) out.push('cause volume: ' + ct);
     if (!busy && H.k !== s.st.aim) out.push('at rest ' + H.k + ', knob ' + s.st.aim);
   }
   if (s.tab === 'choose') {

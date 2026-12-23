@@ -71,7 +71,7 @@
 .bc2-ion.is-oh .bc2-o{stroke:var(--bc-base);stroke-width:2;} .bc2-ion.is-h3o .bc2-o{stroke:var(--bc-acid);stroke-width:2;}
 .bc2-p.is-held .bc2-pa,.bc2-p.is-held .bc2-pbb{stroke:var(--ink);stroke-width:2;}
 /* labels */
-.bc2-sub{font-size:.78em;}
+.bc2-sub{font-size:max(11px, .8em);}
 .bc2-lab{font-weight:800;font-size:13px;fill:var(--ink);}
 .bc2-klab{font-weight:700;font-size:13px;} .bc2-klab.is-acid{fill:var(--bc-acid-ink);} .bc2-klab.is-base{fill:var(--bc-base-ink);}
 @media (max-width:640px){ .bc2-klab,.bc2-lab{font-size:12.5px;} }
@@ -111,7 +111,7 @@
 .bc2-bottle{transition:transform .25s ease;} .bc2-bottle.is-best{transform:translateY(-6px);} .bc2-bottle.is-best .bc2-bglass{stroke:var(--bc-pair);stroke-width:3;}
 .bc2-bname{font-weight:800;font-size:12.5px;fill:var(--ink);} .bc2-bpka{font-weight:700;font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums;}
 .bc2-bname,.bc2-bpka,.bc2-tgt{paint-order:stroke;stroke:var(--wall0);stroke-width:5px;stroke-linejoin:round;}
-.bc2-sup{font-size:.72em;}
+.bc2-sup{font-size:max(11px, .72em);}
 .bc2-bottle.is-best .bc2-bname,.bc2-bottle.is-best .bc2-bpka{fill:var(--bc-pair-ink);}
 @media (max-width:640px){ .bc2-bname{font-size:11.5px;} .bc2-bpka{font-size:11px;} }
 .bc2-band{fill:var(--axis);fill-opacity:.16;} .bc2-band.is-lit{fill:var(--bc-pair);fill-opacity:.45;} .bc2-band.is-best{fill-opacity:.95;}
