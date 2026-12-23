@@ -177,3 +177,63 @@ The floors pass, and my reading matches the brief's table:
 - Feedback is visible under each step, with "Not yet", a note and Show the answer.
 - Explore and Test yourself are both reachable from the top bar, and the first-visit cue passes at both widths.
 - 390 and 1440, light and dark: 0 sweep failures. Dark mode reads well.
+
+## Recheck (2026-12-23)
+
+Head f2fdf6424, using my own scripts from the first pass.
+
+**Runs:**
+- All 11 `apmacro-tool-*` tests: 65 pass, 0 fail.
+- `build-apmacro --check` (46 topics, 195 files) and `build-apmicro --check` (40 topics, 183 files) both pass after the
+  `mac-graph.js` change.
+- Both sweeps at 390 and 1440, light and dark: Graph studio 954 checks, Indicators lab 794 checks, 0 failures.
+
+**Verdict: PASS.**
+
+### Must fixes
+1. **Coins: fixed.** `AMT` is now whole $10B amounts. At 390 and 1440 every jar holds exactly its total ÷ $10B: C $50B
+   is 5 coins, −M −$10B is 1, Not in GDP $60B is 6.
+2. **Transfer beside financial: fixed.** Over 4,000 seeds, 0 of 1,094 transfer steps offer "a financial transaction".
+3. **Both capital flows: fixed.** These are graded right by the both-curve alt: `fx-rates` D right + S left,
+   `fx-rates-abroad` S right + D left, and `lf-deficit` DLF right + SLF left. The page picks the passing spec, so the
+   note is "Right curve, right way". `useAlt` then asks the result for the value or rate alone, because the quantity is
+   indeterminate.
+4. **Phillips and two-curve forex result steps: removed instead of balanced. I accept this.**
+   - On the Phillips curves, an expectations shift always ends at the natural rate, so the result has two possible keys.
+     Any wording leaves it at 50% for a student who knows half the idea.
+   - On forex, `fx-inflation-home` was the only two-curve scenario, and only the value was graded, so its key was always
+     "depreciates".
+   - E2 is still marked and graded in both, and the scenario "why" lines state the result.
+   - The new Phillips depth is 33 problems and 17 scenarios. Problems fell because the result wording is gone, but the
+     real range rose from 10 to 17 situations. That is thin but honest for a graph with this few moves.
+   - The six new Phillips scenarios are accurate:
+     - `ph-expect-down-2`: SRPC left;
+     - `ph-confidence` and `ph-rate-cut`: up and left along SRPC;
+     - `ph-exports-fall` and `ph-gov-cut`: down and right along SRPC;
+     - `ph-drought`: SRPC right, stagflation, LRPC unchanged;
+     - `ph-oil-down`: SRPC left.
+
+### Should fixes
+- **E₂ label: fixed.** For long-run growth E₂ now sits straight below its dot, between LRAS₁ and LRAS₂, clear of E₁.
+- **LRAS label in Explore: fixed.** In `adas-oil` it now sits left of its line at the top, and no curve crosses it (390
+  and 1440).
+- **Result steps under 40% with my text guesser:**
+
+| Step | Worst guesser |
+| --- | --- |
+| Money result | 25% |
+| Reserves result | 26% |
+| Forex result | 25% |
+| AD-AS result | 34% |
+| Every other choice step | 36% or less |
+
+- **Stem echo in what counts in GDP: fixed.** "Unpaid work at home" is down to 24% and "used good" to 25%; overall 23%.
+- **`useAlt` vocab: fixed.** It passes `oc.vocab`.
+- **LRAS alone: accepted.** It earns the shift point for the three capacity scenarios, both ways, and the note says
+  SRAS usually shifts with it. I read this in `graph-studio.js` but did not drive it in a browser. The model-level
+  grader still marks LRAS alone wrong, which is intended because the page decides.
+- **Interest hints: added.** All three numeric `irate` steps now have a formula hint.
+
+### Remaining items
+None that block. Optional: one browser drive of LRAS alone in a growth drill, to see the curve redraw with SRAS before
+the E2 step.
