@@ -183,7 +183,7 @@
         ['The ' + A + ', because the z score is higher there.', 'A z score puts both tests on one scale: standard deviations from each test’s own mean.'],
         ['The ' + B + ', because the z score is higher there.', 'Compare the two z scores again: ' + sgn(hi ? z2 : z1) + ' on the ' + A + ' and ' + sgn(hi ? z1 : z2) + ' on the ' + B + '.'],
         [raw === hi || raw === -1 ? 'They are the same, because the raw scores cannot be compared.' : 'The ' + B + ', because the raw score is higher there.', raw === hi || raw === -1 ? 'They can be compared: convert each score to a z score.' : 'A raw score depends on the test’s mean and spread. Compare z scores, not raw scores.'],
-        ['Neither: a z score only works when both tests have the same mean.', 'z scores exist exactly so that tests with different means and spreads can be compared.']
+        ['Neither: z scores need equal means.', 'z scores exist exactly so that tests with different means and spreads can be compared.']
       ])
     ];
     var sol = [
@@ -228,7 +228,7 @@
       given: { data: d }, figure: { kind: 'dots', data: d, unit: c.unit } };
   }
   function genOutlier(r, c){
-    var hiSide = c.side ? c.side > 0 : r() < 0.5, n, d, before, base, out, d2, after;
+    var hiSide = c.side ? c.side > 0 : r() < 0.5, moved = r() < 0.45, n, d, before, base, out, d2, after;
     // Data and an outlier that make the new mean one decimal, move the mean
     // more than the median, and leave the mean on the outlier's side.
     for(var tries = 0; tries < 400; tries++){
@@ -245,16 +245,21 @@
       num('newmean', 'What is the new mean of all ' + (n + 1) + ' values?', after.mean, 1, { unit: c.unit, hint: 'New sum ÷ ' + (n + 1) + '.', mistakes: [
         { value: E('div', [E('sum', [d2]), n]), why: 'Divide by ' + (n + 1) + ': there are now ' + (n + 1) + ' values.' },
         { value: E('mean', [[before.mean, out]]), why: 'Averaging the old mean with the new value treats one person like ' + n + '. Add all ' + (n + 1) + ' values and divide by ' + (n + 1) + '.' }] }),
-      choice('center', 'Which measure best describes the typical value now?', [
+      moved ? choice('center', 'Which measure of center moved more when the new value was added?', [
+        ['The mean, which moved from ' + f(before.mean) + ' to ' + f(after.mean), 'The mean uses every value, so one extreme value pulls it toward the tail; the median moved only from ' + f(before.median) + ' to ' + f(after.median) + '.'],
+        ['The median, which moved from ' + f(before.median) + ' to ' + f(after.median), 'The median moved less: only from ' + f(before.median) + ' to ' + f(after.median) + ', while the mean moved from ' + f(before.mean) + ' to ' + f(after.mean) + '.'],
+        ['The range, which grew to ' + after.range, 'The range measures spread, not center.'],
+        ['Neither: one value cannot move the center', 'One extreme value moved the mean from ' + f(before.mean) + ' to ' + f(after.mean) + '.']
+      ]) : choice('center', 'Which measure best describes the typical value now?', [
         ['The median, ' + f(after.median) + ', because one extreme value barely moves it.', 'The mean moved from ' + f(before.mean) + ' to ' + f(after.mean) + '; the median only from ' + f(before.median) + ' to ' + f(after.median) + '. With an outlier, report the median.'],
-        ['The mean, ' + f(after.mean) + ', because it uses every value.', 'Using every value is why one outlier pulls the mean ' + (hiSide ? 'up' : 'down') + '. The median resists it.'],
-        ['The range, ' + after.range + ', because it shows the spread.', 'The range is a measure of variation, not of the typical value. It also grows with one outlier.'],
+        ['The mean, ' + f(after.mean) + ', because it uses every value in the data set.', 'Using every value is why one outlier pulls the mean ' + (hiSide ? 'up' : 'down') + '. The median resists it.'],
+        ['The range, ' + after.range + ', because it shows how spread out the values are.', 'The range is a measure of variation, not of the typical value. It also grows with one outlier.'],
         ['The mode, because it is always the best measure.', 'The mode is the most frequent value. It can describe the typical value, but here the median is the robust choice.']
       ]),
       choice('skew', 'With the new value, how is the distribution shaped?', [
         [cap(skewWord) + ': the mean is ' + (hiSide ? 'above' : 'below') + ' the median.', 'The outlier pulls the mean toward the tail, so the mean sits on the tail’s side of the median.'],
         [cap(hiSide ? 'negatively skewed (a tail to the left)' : 'positively skewed (a tail to the right)') + ': the mean is ' + (hiSide ? 'above' : 'below') + ' the median.', 'A skew is named for its tail. The extreme value is ' + (hiSide ? 'high' : 'low') + ', so the tail points ' + (hiSide ? 'right: positive' : 'left: negative') + '.'],
-        ['Normal: the mean equals the median.', 'In a symmetric distribution they match. Here the mean (' + f(after.mean) + ') and median (' + f(after.median) + ') differ.'],
+        ['Normal and symmetric: the mean equals the median, and both sides match.', 'In a symmetric distribution they match. Here the mean (' + f(after.mean) + ') and median (' + f(after.median) + ') differ.'],
         ['Bimodal: there are two modes.', 'Bimodal means two peaks. One extreme value makes a tail, not a second peak.']
       ])
     ];
@@ -264,7 +269,7 @@
       'The mean is pulled toward the ' + (hiSide ? 'high' : 'low') + ' value, so the distribution is ' + skewWord + '.'
     ];
     return { ctx: c.id, topic: c.topic, type: 'outlier', text: text, steps: steps, solution: sol,
-      given: { data: d, out: out, high: hiSide }, figure: { kind: 'dots', data: d2, mark: d2.length - 1, unit: c.unit } };
+      given: { data: d, out: out, high: hiSide, moved: moved }, figure: { kind: 'dots', data: d2, mark: d2.length - 1, unit: c.unit } };
   }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   var R_CHOICES = [-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9];
@@ -284,12 +289,7 @@
     var steps = [
       choice('r', 'Which correlation coefficient best fits the scatterplot?', [['r = ' + g(target), rWhy(target)]].concat(others.map(function(v){ return ['r = ' + g(v), rSlip(v, target)]; }))),
       choice('words', 'Which description fits?', wordOpts(target)),
-      choice('cause', c.claim, [
-        [c.right, c.rightWhy],
-        [c.wrong, 'A correlation shows that two variables vary together, not that one causes the other. ' + c.thirdWhy],
-        [sTr === 'none' ? 'Yes, if the researcher measured more adults.' : 'Yes, because r is ' + (sTr === 'strong' ? 'large' : 'not zero') + '.', 'Even a perfect correlation cannot show cause. Only an experiment, with the variable manipulated and people randomly assigned, can.'],
-        ['No, because a correlation needs at least 100 people.', 'Sample size is not the problem. Cause cannot come from any correlational study, however large.']
-      ])
+      causeStep(r, c, sTr)
     ];
     var sol = [
       (target === 0 ? 'The points show no rising or falling pattern' : 'The points ' + (target > 0 ? 'rise' : 'fall') + ' to the right and lie ' + (Math.abs(target) >= 0.7 ? 'close to' : Math.abs(target) >= 0.4 ? 'loosely around' : 'far from') + ' a line') + ': r ≈ ' + g(target) + ' (computed from these exact points: r = ' + g(M.round(rr, 2)) + ').',
@@ -323,10 +323,190 @@
     }));
   }
 
-  var GEN = { rule: genRule, between: genBetween, zcompare: genZcompare, center: genCenter, outlier: genOutlier, scatter: genScatter };
+  /* --------------------------------------------- tools v2: Explore helpers (docs/tools-v2-appsych-stats-lab-brief.md) */
+  // the inverse of the normal CDF (Acklam's rational approximation, error below 1.2e-9), for drawing quantiles
+  function zOf(p){
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var q, rr;
+    if(p < 0.02425){ q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if(p > 1 - 0.02425){ q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; rr = q * q;
+    return (((((a[0] * rr + a[1]) * rr + a[2]) * rr + a[3]) * rr + a[4]) * rr + a[5]) * q / (((((b[0] * rr + b[1]) * rr + b[2]) * rr + b[3]) * rr + b[4]) * rr + 1);
+  }
+  /* n values from a family that runs from a long left tail (s = -1) through the normal curve (s = 0) to a long right
+     tail (s = 1): each value is mu + sc * y(z) at evenly spaced quantiles, y = (e^(az) - 1) / a with a = 0.9 s (a
+     monotone stretch, so the order of people never changes), rounded to a multiple of w. jit (0..1 per value) moves
+     each quantile inside its slot, for drills. */
+  function skewValues(s, n, mu, sc, w, jit){
+    var a = 0.9 * s, out = [];
+    for(var i = 0; i < n; i++){
+      var z = zOf((i + (jit ? 0.2 + 0.6 * jit[i] : 0.5)) / n), y = Math.abs(a) < 1e-6 ? z : (Math.exp(a * z) - 1) / a;
+      out.push(Math.round((mu + sc * y) / w) * w);
+    }
+    return out.sort(function(x, q){ return x - q; });
+  }
+  function tokens(N){ return M.repeat(N, function(i){ return zOf((i + 0.5) / N); }); }
+  function modeInfo(d){ var m = S().modes(d), cnt = {}; d.forEach(function(v){ cnt[v] = (cnt[v] || 0) + 1; }); var top = Math.max.apply(null, Object.keys(cnt).map(function(k){ return cnt[k]; })); return { modes: top > 1 ? m : [], top: top }; }
+  /* Points whose Pearson r is exactly t (no rounding, no clamping), moving smoothly as t changes. */
+  function corrRaw(t, n, seed, pair){
+    var r = M.rng(seed || 1), p = pair || PAIRS[0];
+    var xs = M.repeat(n, function(i){ return p.xs[0] + (p.xs[1] - p.xs[0]) * (i + 0.15 + 0.7 * r()) / n; });
+    var e = M.repeat(n, function(){ return M.normal(r); });
+    var mx = mean(xs), sx = Math.sqrt(xs.reduce(function(a, x){ return a + (x - mx) * (x - mx); }, 0) / n);
+    var zx = xs.map(function(x){ return (x - mx) / sx; });
+    var me = mean(e), ec = e.map(function(v){ return v - me; });
+    var bb = dot(ec, zx) / n; ec = ec.map(function(v, i){ return v - bb * zx[i]; });
+    var se = Math.sqrt(dot(ec, ec) / n) || 1, ze = ec.map(function(v){ return v / se; });
+    var tt = Math.max(-1, Math.min(1, t)), q = Math.sqrt(Math.max(0, 1 - tt * tt)), ymid = (p.ys[0] + p.ys[1]) / 2, ysd = (p.ys[1] - p.ys[0]) / 7.5;
+    return xs.map(function(x, i){ return [x, ymid + ysd * (tt * zx[i] + q * ze[i])]; });
+  }
+  /* Two groups of n people as standard scores (mean exactly 0, population SD exactly 1), from a fixed seed. */
+  function sigGroups(n, seed){
+    var r = M.rng(seed || 7);
+    function one(){ var z = M.repeat(n, function(){ return M.normal(r); }), m = mean(z), sd = Math.sqrt(z.reduce(function(a, v){ return a + (v - m) * (v - m); }, 0) / n); return z.map(function(v){ return (v - m) / sd; }); }
+    return { a: one(), b: one() };
+  }
+  /* The teaching model behind Significance: groups of n with SD sd; the difference of the means is compared with
+     its standard error, and p is the two-sided normal tail (a close stand-in for the test a researcher would run). */
+  function sigStats(diff, n, sd){ sd = sd || 10; var se = sd * Math.sqrt(2 / n), z = diff / se; return { se: se, z: z, p: 2 * (1 - S().cdf(Math.abs(z))), d: diff / sd }; }
+  function dWord(d){ d = Math.abs(d); return d < 0.2 ? 'very small' : d < 0.5 ? 'small' : d < 0.8 ? 'medium' : 'large'; }
+  var SIG_P = 0.05;
+
+  /* --------------------------------------------- drills added for tools v2 */
+  /* Correlation is not causation, asked three ways so the key is never one fixed sentence. */
+  function causeStep(r, c, sTr){
+    var v = r.pick(['claim', 'third', 'expt']);
+    if(v === 'third' && c.thirds && c.notThird){
+      var th = r.pick(c.thirds), all = M.shuffle(r, c.notThird), no = all.slice(0, 3);
+      if(r() < 0.8 && !no.some(function(x){ return x[0].length >= th[0].length; })){ var lg = all.filter(function(x){ return x[0].length >= th[0].length; })[0]; if(lg) no[2] = lg; }
+      return choice('cause', 'Which could be a third variable that explains this correlation?', [[th[0], th[1]]].concat(no));
+    }
+    if(v === 'expt' && c.expt){
+      return choice('cause', 'Which study could show whether ' + c.exptOf + '?', [
+        [c.expt, 'Only an experiment that manipulates one variable and randomly assigns people to conditions can show cause.'],
+        ['Randomly select many more ' + c.who + ' from several places and measure both variables again.', 'Random selection gives a better sample, but measuring both variables is still a correlational study: it cannot show cause.'],
+        ['Measure both variables again in the same ' + c.who + ' a full year later and compare.', 'Measuring the same variables again is still correlational; a third variable could explain both.'],
+        ['Report r to three decimal places instead of two, so the value is more exact.', 'More decimals do not change what kind of study it is; a correlation cannot show cause.']
+      ]);
+    }
+    return choice('cause', c.claim, [
+      [c.right, c.rightWhy],
+      [c.wrong, 'A correlation shows that two variables vary together, not that one causes the other. ' + c.thirdWhy],
+      [sTr === 'none' ? 'Yes, if the researcher measured more ' + c.who + ' and found the same pattern.' : sTr === 'strong' ? 'Yes, because r is large, so the pattern is too strong to be a coincidence.' : 'Yes, because r is not zero, so one variable must be affecting the other.', 'Even a perfect correlation cannot show cause. Only an experiment, with the variable manipulated and people randomly assigned, can.'],
+      ['No, because a correlation needs at least 100 people, and only then could it show a cause.', 'Sample size is not the problem. Cause cannot come from any correlational study, however large.']
+    ]);
+  }
+  /* Two groups with the same mean and different spreads. */
+  var DEV = { tight: [[-2, -1, 0, 0, 0, 1, 2], [-2, -1, -1, 0, 1, 1, 2], [-1, -1, 0, 0, 0, 1, 1], [-2, 0, 0, 0, 0, 1, 1], [-1, -1, -1, 0, 1, 1, 1], [-3, -1, 0, 0, 1, 1, 2]],
+    wide: [[-8, -5, -2, 0, 3, 5, 7], [-7, -6, -1, 0, 2, 5, 7], [-9, -4, -2, 1, 3, 4, 7], [-6, -6, -3, 0, 3, 6, 6], [-8, -3, -3, 0, 2, 5, 7], [-7, -5, -2, 1, 2, 4, 7]] };
+  var SDQ = {
+    add5: { q: 'If every score in {g} rose by 5 {u}, the standard deviation of {g} would:', opts: [['Stay the same', 'Adding the same amount to every score moves the mean, not the distances from it.'], ['Rise by 5 {u}', 'The mean rises by 5, but each score\u2019s distance from the mean stays the same.'], ['Become 5 times larger', 'Adding a constant does not multiply anything; the spread is unchanged.'], ['Fall to zero', 'The scores are still spread out exactly as before.']] },
+    outlier: { q: 'If the highest score in {g} were replaced by a much higher one, the standard deviation of {g} would:', opts: [['Increase', 'One score far from the mean adds a large distance, so the typical distance grows.'], ['Stay the same', 'The standard deviation uses every score, so a score moving far away changes it.'], ['Decrease', 'Moving a score away from the others spreads the data more, not less.'], ['Become zero', 'Zero means every score is identical; these scores are not.']] },
+    same: { q: 'If every person in {g} had exactly the same score, the standard deviation of {g} would be:', opts: [['Zero', 'No score would differ from the mean, so there is no spread at all.'], ['Equal to that one score', 'The standard deviation measures spread, not the scores themselves.'], ['Equal to 1', 'With no differences at all, the spread is zero, not one.'], ['The same as now', 'Identical scores have no spread, so it would drop to zero.']] },
+    meaning: { q: 'What does it tell you that {w} has the larger standard deviation?', opts: [['Its scores sit farther from its mean', 'The standard deviation is about how far scores typically sit from the mean.'], ['Its mean is higher than the other group\u2019s', 'The two groups have the same mean; the standard deviation is about spread, not level.'], ['It has more people in it', 'Both groups have the same number of people.'], ['Its middle score is higher', 'That would be the median; the standard deviation is about spread.']] }
+  };
+  function genSpread(r, c){
+    var m = r.int(c.lo + 9, c.hi - 9), tight = r.pick(DEV.tight).map(function(v){ return m + v; }), wide = r.pick(DEV.wide).map(function(v){ return m + v; });
+    var wideA = r() < 0.5, A = M.shuffle(r, wideA ? wide : tight), B = M.shuffle(r, wideA ? tight : wide), gA = c.groups[0], gB = c.groups[1];
+    var sA = center(A), sB = center(B), wName = wideA ? gA : gB, tName = wideA ? gB : gA, v = r.pick(['add5', 'outlier', 'same', 'meaning']), Q = SDQ[v];
+    var target = r.pick([gA, gB]), fillQ = function(t){ return t.replace(/\{g\}/g, target).replace(/\{u\}/g, c.unit).replace(/\{w\}/g, wName); };
+    var text = '<p>' + c.lead + ' Each group has 7 ' + c.who + '.</p><p>' + cap(gA) + ' (' + c.unit + '): ' + A.join(', ') + '.<br>' + cap(gB) + ' (' + c.unit + '): ' + B.join(', ') + '.</p>';
+    var steps = [
+      num('rangeA', 'What is the range of ' + gA + '?', sA.range, 1, { unit: c.unit, hint: 'Highest value minus lowest value.', mistakes: [{ value: sA.max, why: 'That is the highest value. Subtract the lowest, ' + sA.min + '.' }] }),
+      num('rangeB', 'What is the range of ' + gB + '?', sB.range, 1, { unit: c.unit, hint: 'Highest value minus lowest value.', mistakes: [{ value: sB.max, why: 'That is the highest value. Subtract the lowest, ' + sB.min + '.' }] }),
+      choice('sd', 'Both groups have a mean of ' + m + '. Which has the larger standard deviation?', [
+        [cap(wName) + ', whose scores are more spread out', 'Its scores run from ' + (wideA ? sA : sB).min + ' to ' + (wideA ? sA : sB).max + ', far from ' + m + ' on both sides.'],
+        [cap(tName) + ', whose scores are less spread out', 'Bunched scores mean a small standard deviation; ' + tName + ' is the tighter group.'],
+        ['Neither: equal means give equal spreads', 'Two groups can share a mean and differ a lot in spread.'],
+        ['There is no way to tell without knowing both medians first', 'The medians are not needed: the standard deviation is about distances from the mean.']
+      ]),
+      choice('sdq', fillQ(Q.q), Q.opts.map(function(o){ return [fillQ(o[0]), fillQ(o[1])]; }))
+    ];
+    var sol = ['Range of ' + gA + ' = ' + sA.max + ' − ' + sA.min + ' = ' + sA.range + '; range of ' + gB + ' = ' + sB.max + ' − ' + sB.min + ' = ' + sB.range + '.',
+      'Same mean (' + m + '), different spreads: ' + wName + '\u2019s standard deviation is ' + f((wideA ? sA : sB).sd, 1) + ', ' + tName + '\u2019s is ' + f((wideA ? sB : sA).sd, 1) + ' (worked by a computer; the exam only asks you to compare).',
+      Q.opts[0][1]];
+    return { ctx: c.id, topic: c.topic, type: 'spread', text: text, steps: steps, solution: sol, given: { a: A, b: B, wideA: wideA, q: v, target: target },
+      figure: { kind: 'dots2', a: A, b: B, names: [cap(gA), cap(gB)], unit: c.unit } };
+  }
+  var SHAPE = { pos: 'Positively skewed, with a tail to the right', neg: 'Negatively skewed, with a tail to the left', sym: 'Roughly symmetric, with no long tail', bi: 'Bimodal, with two separate peaks' };
+  function genSkew(r, c){
+    var shape = r.pick(c.shapes || ['pos', 'neg', 'sym']), n = r.pick([24, 30, 36]), d, st;
+    for(var g = 0; g < 200; g++){
+      var s = shape === 'sym' ? 0 : (shape === 'pos' ? 1 : -1) * r.pick([0.7, 0.85, 1]), jit = M.repeat(n, function(){ return r(); });
+      d = skewValues(s, n, c.mu + r.int(-2, 2) * c.w, c.sc, c.w, jit).map(function(v){ return Math.max(c.lo, Math.min(c.hi, v)); });
+      st = center(d);
+      var gap = st.mean - st.median;
+      if(shape === 'pos' && gap >= 0.15 * c.sc) break;
+      if(shape === 'neg' && gap <= -0.15 * c.sc) break;
+      if(shape === 'sym' && Math.abs(gap) <= 0.04 * c.sc && st.range > 2 * c.sc) break;
+    }
+    var rel = shape === 'pos' ? 'above' : shape === 'neg' ? 'below' : 'about the same as';
+    var text = '<p>' + c.lead + ' The histogram shows ' + n + ' ' + c.who + ' (invented data for practice).</p>';
+    var steps = [
+      choice('shape', 'How is this distribution shaped?', [[SHAPE[shape], shape === 'sym' ? 'The two sides mirror each other; there is no long tail.' : 'A skew is named for its tail: the long, thin side points ' + (shape === 'pos' ? 'right' : 'left') + '.']].concat(['pos', 'neg', 'sym', 'bi'].filter(function(k){ return k !== shape; }).map(function(k){ return [SHAPE[k], k === 'bi' ? 'There is one peak, not two.' : k === 'sym' ? 'One side stretches into a long tail, so it is not symmetric.' : 'Look at which side has the long, thin tail: here it is the ' + (shape === 'pos' ? 'right' : shape === 'neg' ? 'left' : 'neither') + (shape === 'sym' ? ' side; the two sides match.' : ' side.')]; }))),
+      choice('compare', 'Without computing, how do the mean and the median of these data compare?', [
+        ['The mean is ' + rel + ' the median', shape === 'sym' ? 'With no tail, the mean and the median sit together in the middle.' : 'The tail pulls the mean toward it; the median stays with the bulk of the scores.']].concat(['above', 'below', 'about the same as'].filter(function(x){ return x !== rel; }).map(function(x){ return ['The mean is ' + x + ' the median', shape === 'sym' ? 'With no long tail, nothing pulls the mean away from the median.' : 'The tail is on the ' + (shape === 'pos' ? 'right, so it pulls the mean up' : 'left, so it pulls the mean down') + '.']; })).concat([['The mean always equals the mode in any data set', 'The mean and the mode match only in a symmetric distribution with one peak.']]))
+    ];
+    var rv = r.pick(['report', 'pulled']);
+    if(shape !== 'sym') steps.push(choice('report', { report: 'Which measure of center should the researcher report for these data?', pulled: 'Which measure of center is pulled farthest toward the tail?', peak: 'Which measure of center sits at the tallest bar of the histogram?' }[rv], [
+      { report: ['The median, because the tail pulls the mean toward it', 'In a skewed distribution the median describes the typical score better.'], pulled: ['The mean, because it uses every score, even the extreme ones', 'Every extreme score in the tail pulls the mean toward it.'], peak: ['The mode, because it is the most common score', 'The tallest bar holds the most common score: the mode.'] }[rv]
+    ].concat({ report: [['The mean, because it always uses every score', 'Using every score is why the tail pulls the mean away from the typical score.'], ['The mode, because it is always the best measure', 'The mode marks the peak; for a skewed set the median is the usual report.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']],
+      pulled: [['The median, because it is the middle score in order', 'The median is the middle score; extreme scores barely move it.'], ['The mode, because it is the most common score', 'The mode stays at the peak, away from the tail.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']],
+      peak: [['The mean, because it balances all the scores', 'The tail pulls the mean away from the peak.'], ['The median, because it is the middle score in order', 'The median sits between the peak and the mean in a skewed set.'], ['The range, because it covers every score from lowest to highest', 'The range is a measure of spread, not of center.']] }[rv])));
+    var sol = [SHAPE[shape] + '.', 'The mean is ' + f(st.mean) + ' and the median is ' + f(st.median) + ': the mean is ' + rel + ' the median.', shape === 'sym' ? 'With roughly symmetric data the mean and median agree.' : 'In a skewed distribution, report the median.'];
+    return { ctx: c.id, topic: c.topic, type: 'skew', text: text, steps: steps, solution: sol, given: { data: d, shape: shape, rv: rv }, figure: { kind: 'dots', data: d, unit: c.unit } };
+  }
+  var P_MEAN = {
+    sig: [['With no real difference, a gap this large would happen by chance less than 5% of the time.', 'That is what p < .05 means: the result would be rare if chance alone were at work.'],
+      ['A gap this big would rarely appear by chance alone if the conditions had the same effect.', 'That is the meaning of a small p value.'],
+      ['Chance alone is an unlikely explanation for a difference as large as this one.', 'That is what statistical significance tells you.']],
+    non: [['A gap this large could easily happen by chance even if there were no real difference.', 'A p value above .05 means chance is a plausible explanation.'],
+      ['Chance alone could plausibly explain a difference as big as the one they found.', 'That is what "not statistically significant" means.'],
+      ['The study cannot rule out that the difference between the groups is due to chance.', 'With p above .05, chance remains a reasonable explanation.']],
+    wrongSig: [['There is a 95% chance that the researchers\u2019 hypothesis about the two conditions is true.', 'A p value is not the chance that the hypothesis is true; it assumes no real difference and asks how surprising the data are.'],
+      ['The difference is large enough to matter in daily life.', 'Significance is not size: a tiny difference can be significant with enough people.'],
+      ['Fewer than 5% of the participants in the study showed the effect the researchers predicted.', 'The p value is not a share of participants.']],
+    wrongNon: [['The study proves that the two conditions have exactly the same effect on everyone.', 'Not finding a difference is not proof that none exists.'],
+      ['Only a few of the participants in either group showed any effect of the condition at all.', 'The p value is not a count of participants.'],
+      ['The researchers must have made a mistake in their math.', 'A result that is not significant is a normal outcome, not an error.']]
+  };
+  function pTxt(p){ return p < 0.001 ? 'p < .001' : 'p = ' + String(M.fixed(p, p < 0.01 ? 3 : 2)).replace(/^0/, ''); }
+  function genSignif(r, c){
+    var n, dd, st, guard = 0;
+    do { n = r.pick([10, 15, 20, 30, 50, 80, 120, 200]); dd = r.pick([0.1, 0.15, 0.2, 0.25, 0.3, 0.8, 0.9, 1.0, 1.2]); st = sigStats(dd * c.sd, n, c.sd); }
+    while(guard++ < 60 && (Math.abs(st.p - SIG_P) < 0.012 || (st.p < 0.001 && dd < 0.2 && r() < 0.5)));
+    var diff = M.round(dd * c.sd, 1), mA = c.base, hi = r() < 0.5, mB = M.round(c.base + (c.up ? 1 : -1) * diff, 1), sig = st.p < SIG_P, big = dd >= 0.8;
+    var text = '<p>Invented study for practice. ' + c.lead.replace('{n}', n) + ' The ' + c.iv[0] + ' group averaged ' + f(mA, 1) + ' ' + c.unit + ' and the ' + c.iv[1] + ' group ' + f(mB, 1) + ' ' + c.unit + ' (standard deviation about ' + c.sd + ' in each). The researchers report ' + pTxt(st.p) + ' and an effect size of d = ' + M.fixed(dd, 2).replace(/0$/, '') + '.</p>';
+    var pm = r.pick(sig ? P_MEAN.sig : P_MEAN.non), wr = (sig ? P_MEAN.wrongSig : P_MEAN.wrongNon).slice();
+    void hi;
+    var steps = [
+      choice('sig', 'Is the difference statistically significant at the usual .05 level?', [
+        [sig ? 'Yes: p is below .05, so chance alone is unlikely to explain it' : 'No: p is above .05, so chance alone could plausibly explain it', sig ? 'p below .05 is the usual line for statistical significance.' : 'p above .05 means the difference is not statistically significant.'],
+        [sig ? 'No: p is above .05, so chance alone could plausibly explain it' : 'Yes: p is below .05, so chance alone is unlikely to explain it', 'Read the p value again: ' + pTxt(st.p) + ' is ' + (sig ? 'below' : 'above') + ' .05.'],
+        ['Yes: the two group means are different numbers, so the result counts', 'Almost any two group means differ a little; significance asks whether chance could explain the difference.'],
+        ['No: groups of this size can never show a real difference between them', 'Group size changes how big a difference must be to count, but any size can show one.']
+      ]),
+      choice('meaning', 'Which statement correctly says what ' + pTxt(st.p) + ' means here?', [pm].concat(wr)),
+      choice('size', 'Which statement about this result is accurate?', [
+        ['Significant, but the effect is small', 'p < .05 with a small d: real but small, which happens with large groups.'],
+        ['Significant, and the effect is large', 'p < .05 and d of 0.8 or more.'],
+        ['Not significant, and the effect is small', 'p above .05 and a small d.'],
+        ['Not significant, though the effect is large', 'A large d with p above .05: small groups can miss a big effect.']
+      ])
+    ];
+    var sizeKey = sig ? (big ? 1 : 0) : (big ? 3 : 2), so = steps[2];
+    so.correct = sizeKey; so.why = so.why.map(function(w, k){ return k === sizeKey ? w : 'Check both parts: ' + pTxt(st.p) + ' is ' + (sig ? 'below' : 'above') + ' .05, and d = ' + M.fixed(dd, 2).replace(/0$/, '') + ' is ' + (big ? 'large (0.8 or more)' : 'small (about 0.2)') + '.'; });
+    var sol = [pTxt(st.p) + (sig ? ' is below .05: statistically significant.' : ' is above .05: not statistically significant.'), pm[0], 'Effect size d = ' + M.fixed(dd, 2).replace(/0$/, '') + ' is ' + (big ? 'large' : 'small') + ': significance and size are different questions.'];
+    return { ctx: c.id, topic: c.topic, type: 'signif', text: text, steps: steps, solution: sol, given: { n: n, d: dd, diff: diff, p: st.p, sig: sig, big: big, mA: mA, mB: mB } };
+  }
+  var GEN = { rule: genRule, between: genBetween, zcompare: genZcompare, center: genCenter, outlier: genOutlier, scatter: genScatter, spread: genSpread, skew: genSkew, signif: genSignif };
   M.register('statsLab', {
     SCALES: SCALES, SETS: SETS, PAIRS: PAIRS, R_CHOICES: R_CHOICES,
-    pdf: pdf, normalAt: normalAt, center: center, corrPoints: corrPoints, ruleSum: ruleSum, bandList: bandList, ord: ord,
+    pdf: pdf, normalAt: normalAt, center: center, corrPoints: corrPoints, corrRaw: corrRaw, ruleSum: ruleSum, bandList: bandList, ord: ord,
+    skewValues: skewValues, tokens: tokens, zOf: zOf, sigGroups: sigGroups, sigStats: sigStats, modeInfo: modeInfo, dWord: dWord, SIG_P: SIG_P, SHAPE: SHAPE, P_MEAN: P_MEAN, SDQ: SDQ,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);
