@@ -245,3 +245,156 @@ narrow in three places:
   is to vary the shape per context (S14).
 
 Every other kind meets the brief's floors (the depth test passes).
+
+## Recheck (2026-12-23)
+
+Head 3b7220a6b. A content recheck of M1 to M5 using my own scripts (`M.rng` seeds through the model's `generate`;
+none of the builder's tests) and reading by hand. Code was not changed.
+
+**Verdict: FAIL on M5 only, plus one new must fix (N1).** Both are fixed by changing one line of data or one label.
+
+| Must fix | Result |
+|---|---|
+| M1 research options | PASS |
+| M2 Milgram range | PASS |
+| M3 predict changes fit the scene | PASS (wording fix to `peersObey` below) |
+| M4 `#s` | PASS (0 "Name verb Name" in 12,000 problems) |
+| M5 third variable | FAIL: gating passes; the Age third variable is doubtful |
+
+### M1: PASS
+- **Citations and absolute words.** I read all four pools, 19 keys and 25 distractors:
+  - No option carries a citation.
+  - The absolute words "every", "never", "always", "only", "no one", "completely", "exactly" and "all" appear in no
+    option.
+  - Two options use a softer quantifier: OBEY "above 85% in most of the ones he ran" and FEST "usually ... rarely".
+    Neither is a giveaway.
+- **Mirrors.** A key's mirror never appears beside it, because `studyStep` filters by topic.
+- **Keys are true to the studies:**
+  - Franzen and Mader 2023: about a third.
+  - Bond and Smith 1996: 133 studies, collectivism, the US decline.
+  - Asch: about a quarter never conformed.
+  - Deutsch and Gerard 1955: private answers.
+  - Burger 2009: 70%, against 82.5%.
+  - Haslam and colleagues 2014: about 43% across 21 conditions.
+  - Milgram's conditions: phone 22.5%, refusing peers 10%, same room 40%, touch 30%.
+  - Fischer and colleagues 2011, Philpot and colleagues 2020 (about 9 of 10), the intercom study (85% against 31%), the
+    smoke-filled room (75% alone), and the Genovese correction.
+  - Festinger and Carlsmith 1959: +1.35 against −0.05. Aronson and Mills 1959. Brehm 1956.
+- **Distractors.** Every distractor is false.
+- **Minor, optional:**
+  - Over 3,000 seeds per kind, the key is the shortest option in 39% of conformity steps and 35% of obedience steps
+    (25% would be chance). It is the longest in only 2% of obedience steps. The cue is weak.
+  - `CONF_STUDY.wrongs[1]` ("about 80% of answers ... went along") appears beside the 2023-replication key ("about a
+    third") in 322 of 591 such steps. Two options then contradict each other on the same quantity. Give that wrong
+    option the topic `replic` as well, so it is filtered out with that key.
+
+### M2: PASS
+The feedback reads "In the conditions shown here, 10% to 65% went to the end; across all of Milgram's conditions,
+from none to over 90%." That matches the seven conditions the tool draws (10 to 65) and the full record:
+- 0% when the learner demanded the shocks go on, or when two experimenters disagreed;
+- 92.5% in Experiment 18.
+
+### M3: PASS
+I generated 300 predict steps, 100 each of conformity, obedience and bystander (seeds 90001 on), which gave 138
+distinct scene and change pairs. I read every pair:
+- Every change fits its scene.
+- No uniform change remains.
+- Phone, office and "clear" are drawn only where they make sense.
+- The bystander `named` change is reworded for the chat, the call and the post.
+- Every keyed direction follows the research cited in its feedback. The phone condition's 22.5%, Bridgeport's 47.5%
+  against Yale's 65%, Asch's partner (about a sixth), one person (about 3%) and the plateau are all right.
+
+**"Two others given the same order obey at once", keyed More likely: keep, but reword.**
+- The direction is defensible. Peers' actions steer obedience strongly in both directions:
+  - Experiment 17: two refusing peers, 10%.
+  - Experiment 18: a peer pressed the switches while the participant only read the words, 92.5% to the end.
+  - Conformity research, including Milgram's 1964 group-pressure study, shows that people move toward what peers do.
+- What is not supported is the current feedback, "it is the reverse of Milgram's finding". Milgram never ran the
+  reverse condition.
+- "Unlike before," also suggests the others had done something different before, but the scene never mentions them.
+
+Exact replacements:
+- `whyDir.peersObey`: "Seeing others carry out an order makes going along feel normal and refusing feel harder, so
+  obedience is likely to rise. No study ran this exact case, but Milgram found that peers pull hard both ways: when two
+  peers refused, 10% went to the end, and when a peer pressed the switches while the participant only read the words,
+  92.5% did."
+- In `OBEY_DEF.peersObey` and every `FIT.obedience` peersObey text, change "Unlike before, # sees" to "This time, #
+  sees".
+
+**N1 (new, must fix): informational "clear" changes have a second defensible answer.**
+- The predict label asks "how likely is # to go along?". Most informational "clear" changes give the answer without
+  saying whether it agrees with the group.
+- Example: scene `informational:1` (drawn in my run). The new hire copies blazers, and then "An email from the boss spells out
+  the dress code for the visit". If the email says blazers, Zoe still matches the coworkers, so "About as likely" is
+  defensible. The key is "Less likely".
+- The same problem affects scenes 0 (the trail sign), 2 (the fork card), 5 (the exit signs), 7 (the review site), 8
+  (the photo sign), 11 (the printed tip) and 13 (the knot poster).
+- Scene 9 is borderline: the darker shade is easy to see, but the text does not say which one it is.
+- Scene 10's lunchroom sign is fine, because it points away from the courtyard.
+- The research measures reliance on the others, not whether the person's choice matches theirs.
+- Exact fix (one line in `genConformity`): for `cls === 'informational'`, end the predict label with "Compared with
+  before, how likely is # to rely on what the others do?" Keep "go along" for normative scenes. The partner, experts
+  and harder keys still read right with this label.
+
+### M5: FAIL (gating passes; one third variable is not factual)
+- **Gating passes.** I generated 200 third-variable steps across screens-sleep, study-scores and shoe-memory:
+  - Every one has |r| ≥ .3, and every direction fits the sign: 0 problems found.
+  - The step never appears for the 82 shoe-memory scatters with r = 0.
+  - No step offers two third variables.
+- **The Age third variable is doubtful.** The text reads "Age: adult feet tend to grow a little with age, while memory
+  scores dip", with dir −1. It was shown in 9 of 200 steps.
+  - The claim that individual feet lengthen somewhat with age (ligaments slacken, arches flatten) is real.
+  - In a cross-sectional adult sample, though, older people were born earlier. They are shorter on average, because
+    of the rise in height across the 20th century and height lost with age, so they tend to have smaller feet, not
+    bigger.
+  - Age is therefore more likely to produce a positive shoe-memory correlation than a negative one. The keyed
+    direction cannot be defended.
+- Exact replacement entry for `shoe-memory.thirds[1]`: `["Age: younger adults tend to be taller, with bigger feet, and
+  also score higher on memory tests", "People born more recently are taller on average, so they tend to have bigger
+  feet, and younger adults also tend to score higher on memory tests, which would make the two rise together: a
+  positive correlation.", 1]`. `thirdWhy` and `rightWhy` can keep "sex or age".
+- **Should fix: study-scores, Prior knowledge (dir +1).** The text reads "Prior knowledge, which could make studying
+  easier and scores higher".
+  - Making studying easier does not raise study hours. Students who already know more often study less, which would
+    push the correlation the other way.
+  - The feedback "may choose to study more" is a stretch.
+  - Exact replacement: `["Motivation to earn good grades, which could raise both study time and scores", "A student who
+    cares about grades may study more and also work harder on the test, so both rise together.", 1]`. Change the
+    `rightWhy` "interest or prior knowledge" to "interest or motivation".
+
+### Other content read
+- **Attribution, persuasion and compliance: no second defensible answer, and the feedback is true.** I read 15 problems
+  of each kind (seeds 77013 to 77195, step 13).
+  - The actor-observer scenes give both the person's own act and the other person's, so the actor-observer key beats
+    the fundamental attribution error.
+  - Self-serving scenes ask about the success or the failure explicitly.
+  - The persuasion shift, message and last steps follow ELM correctly.
+  - Compliance's transfer step is clean.
+- **Optional wording fixes:**
+  - **Pronoun before the name.** Reciprocity scene 6 ("A coworker covers her shift on short notice. Later, Priya ...")
+    and foot scene 3 ("A classmate borrows one page of her notes ... and Priya says yes") put a pronoun before the name.
+    Use "#'s" for the first mention.
+  - **Door-in-the-face scenes.** The reciprocity-norm feedback could say "Door-in-the-face works partly through
+    reciprocity (a smaller request feels like a concession to return), but the technique named for this pattern is
+    door-in-the-face."
+- **N2 (new, should fix): the feedback on BY_STUDY "online" is inaccurate.**
+  - It says "the effect also shows in public footage". Philpot and colleagues (2020) found that help became more likely,
+    not less, as bystanders were added. That is the pool's own key.
+  - The intercom study was not face to face.
+  - Exact replacement: "The classic studies were in person (the smoke-filled room had people sitting together), and a
+    review of more than 100 studies found the effect across many face-to-face settings (Fischer and colleagues, 2011)."
+- **Zimbardo line in "?": accurate and dated.**
+  - Stanford 1971 and Reicher and Haslam (BBC, 2006) are both right, and the usual criticism (coaching, never properly
+    replicated) is there.
+  - One optional change for neutrality: "the guards were coached on how to behave" states a disputed point as fact.
+    Suggested wording: "recordings released later show the guards were encouraged to be tough (Le Texier, 2019), which
+    Zimbardo disputed".
+
+### To clear the block
+Required:
+- the M5 Age entry;
+- the N1 label;
+- the `peersObey` feedback and "This time" wording.
+
+Optional: Prior knowledge, N2 and the M1 topic tag. Only M5 and N1 need another look, and checking the edited strings
+is enough.
