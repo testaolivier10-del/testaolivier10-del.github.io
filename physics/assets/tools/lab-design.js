@@ -547,7 +547,7 @@
     }
     /* The result on a pair with a cleaner twin (spring: T against √m): its own number, flagged a little high, and the
        twin's number fitted on the same readings. Both come from the plotted data. */
-    function hiNote(A){ return A && A.fit && A.ref && A.ref.fit ? A.ref : null; }
+    function hiNote(A){ return A && A.fit && A.ref && A.ref.fit && A.q > A.ref.q ? A.ref : null; }
     function hiSay(A){ var R = hiNote(A); return R ? ' A little high: the spring’s own mass bends this line slightly. ' + A.refLabel + ' gives ' + A.line.q + ' = ' + sig3(R.q) + ' ' + A.line.qu + ', the cleaner choice.' : ''; }
     function describe(A, A2){
       var b = bn(), a = axes(), rw = st.tab === 'slip' ? slipRows() : rows();
