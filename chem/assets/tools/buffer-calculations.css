@@ -1,0 +1,146 @@
+/* Buffer calculations, tools v2 (chem/assets/tools/buffer-calculations.js; docs/tools-v2-chem-buffer-drills-brief.md).
+   Loaded only by this page (chem/data/pages.json "kit2": true), after chem-tools.css. One colour per idea (Okabe-Ito,
+   lighter in dark mode), as the Buffers and Titration tools: the acid form, HCl and H₃O⁺ vermillion; the base form, NaOH
+   and OH⁻ blue; the pair (the ratio, pKa) bluish green; the pH ink. The lab wall and bench are the course's. */
+.bc2{--bc-acid:#D55E00;--bc-acid-ink:#A64700;--bc-base:#0072B2;--bc-base-ink:#005A8C;--bc-pair:#009E73;--bc-pair-ink:#00704F;
+  --wall0:#EEF3F7;--wall1:#E2EAF0;--grout:#D3DDE5;--bn0:#D9D2C5;--bn1:#C4BBA9;--bn-edge:#A99F8E;--wd0:#C9A877;--wd1:#A9875A;
+  --glass:#8FA9BF;--gl0:rgba(214,230,242,.55);--gl1:rgba(255,255,255,.28);--liq:rgba(120,176,214,.22);--liq-top:rgba(90,150,200,.6);
+  --rod:#9AA6B2;--sheet:#FFFEF8;--sheet-edge:#E3DDCB;--gridl:#D6E6EE;--axis:#41505C;--o:#E8574B;--h:#FFFFFF;--h-edge:#9AA7B3;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .bc2{--bc-acid:#F08A4B;--bc-acid-ink:#F6A878;--bc-base:#56B4E9;--bc-base-ink:#8CCBF2;--bc-pair:#2FB88F;--bc-pair-ink:#8BE3C8;
+  --wall0:#1E2A36;--wall1:#18232E;--grout:#24323F;--bn0:#33302B;--bn1:#262420;--bn-edge:#4A453D;--wd0:#5A4A35;--wd1:#45382A;
+  --glass:#7F97AD;--gl0:rgba(140,170,195,.14);--gl1:rgba(80,110,140,.08);--liq:rgba(86,150,200,.2);--liq-top:rgba(120,180,225,.55);
+  --rod:#5E6A76;--sheet:#1B2530;--sheet-edge:#2C3A47;--gridl:#22313E;--axis:#C5D0DA;--o:#E0685E;--h:#E9EEF2;--h-edge:#6F7E8B;}
+.bc2[hidden]{display:none;}
+.bc2 [hidden]{display:none !important;}
+.bc2-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;}
+.bc2 .tk2-tabs{margin:0;max-width:100%;flex:none;}
+.bc2-chips{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.bc2-chips-l{font:700 13px var(--font-ui);color:var(--muted);}
+.bc2-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--font-ui);cursor:pointer;}
+.bc2-chip[aria-pressed="true"]{border-color:var(--cink);background:color-mix(in srgb, var(--cink) 10%, transparent);color:var(--cink);}
+.bc2-chip:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bc2-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);}
+.bc2-svg,.bc2-back{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;} .bc2-back{pointer-events:none;}
+.bc2-scene.is-swap .bc2-svg{animation:bc2-swap .32s ease-out;}
+@keyframes bc2-swap{0%{opacity:.25;} 100%{opacity:1;}}
+@media (max-width:640px){ .bc2-scene{border-radius:14px;} .bc2{gap:8px;} .bc2-chip{padding:0 10px;} }
+.bc2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.bc2-btns{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none;}
+.bc2-again{flex:none;min-height:40px;padding:0 14px;font-size:14px;background:var(--white);color:var(--cink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--cink) 45%, transparent);}
+:root[data-theme="dark"] .bc2-again{background:transparent;}
+.bc2 .tk2-cz.is-acid{--cz:var(--bc-acid);--cz-ink:var(--bc-acid-ink);}
+.bc2 .tk2-cz.is-base{--cz:var(--bc-base);--cz-ink:var(--bc-base-ink);}
+.bc2 .tk2-cz.is-pair{--cz:var(--bc-pair);--cz-ink:var(--bc-pair-ink);}
+.bc2 .tk2-cz.is-ph,.bc2 .tk2-cz.is-ink{--cz:var(--ink);--cz-ink:var(--ink);}
+.bc2 .tk2-cz{white-space:nowrap;}
+/* the lab */
+.bc2-wall{fill:url(#bc2g-wall);} .bc2s-wall0{stop-color:var(--wall0);} .bc2s-wall1{stop-color:var(--wall1);}
+.bc2-grout{stroke:var(--grout);stroke-width:1;fill:none;}
+.bc2-bench{fill:url(#bc2g-bench);} .bc2s-bn0{stop-color:var(--bn0);} .bc2s-bn1{stop-color:var(--bn1);}
+.bc2-benchedge{stroke:var(--bn-edge);stroke-width:1.5;fill:none;}
+.bc2s-wd0{stop-color:var(--wd0);} .bc2s-wd1{stop-color:var(--wd1);}
+.bc2-paper,.bc2-sheetbg{fill:var(--sheet);stroke:var(--sheet-edge);stroke-width:1.2;}
+.bc2-shadow{fill:#000;fill-opacity:.14;}
+.bc2-glassbody{fill:url(#bc2g-glass);} .bc2s-gl0{stop-color:var(--gl0);} .bc2s-gl1{stop-color:var(--gl1);}
+.bc2-glassrim{fill:none;stroke:var(--glass);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.bc2-shine{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:3.5;stroke-linecap:round;} :root[data-theme="dark"] .bc2-shine{stroke-opacity:.14;}
+.bc2-liq{fill:var(--liq);} .bc2-liqtop{stroke:var(--liq-top);stroke-width:2;fill:none;}
+.bc2-post{stroke:var(--rod);stroke-width:6;stroke-linecap:round;fill:none;} .bc2-rod{stroke:var(--rod);stroke-width:5;stroke-linecap:round;fill:none;}
+.bc2-standbase{fill:color-mix(in srgb, var(--rod) 70%, #000);}
+.bc2-tube{fill:rgba(255,255,255,.5);stroke:var(--glass);stroke-width:1.6;} :root[data-theme="dark"] .bc2-tube{fill:rgba(160,190,215,.14);}
+.bc2-burliq{opacity:.7;} .bc2-burliq.is-base{fill:color-mix(in srgb, var(--bc-base) 35%, var(--liq-top));} .bc2-burliq.is-acid{fill:color-mix(in srgb, var(--bc-acid) 30%, var(--liq-top));}
+.bc2-tip{fill:rgba(255,255,255,.55);stroke:var(--glass);stroke-width:1.3;} .bc2-cock{fill:color-mix(in srgb, var(--glass) 70%, #fff);stroke:var(--glass);stroke-width:1.2;}
+.bc2-lensline{stroke:var(--glass);stroke-width:1.5;fill:none;}
+.bc2-lensbg{fill:color-mix(in srgb, var(--liq-top) 22%, var(--sheet));}
+.bc2-lensrim{fill:none;stroke:color-mix(in srgb, var(--glass) 80%, #000);stroke-width:5;}
+/* droppers */
+.bc2-bulb{stroke-width:1.2;} .bc2-dropper.is-acid .bc2-bulb{fill:var(--bc-acid);stroke:var(--bc-acid-ink);} .bc2-dropper.is-base .bc2-bulb{fill:var(--bc-base);stroke:var(--bc-base-ink);}
+.bc2-pip{fill:rgba(255,255,255,.6);stroke:var(--glass);stroke-width:1.2;}
+.bc2-dlabr{fill:var(--white);stroke-width:1.6;} :root[data-theme="dark"] .bc2-dlabr{fill:var(--surface2);}
+.bc2-dlab.is-acid .bc2-dlabr{stroke:var(--bc-acid);} .bc2-dlab.is-base .bc2-dlabr{stroke:var(--bc-base);}
+.bc2-dlabt{font-weight:800;font-size:13px;} .bc2-dlab.is-acid .bc2-dlabt{fill:var(--bc-acid-ink);} .bc2-dlab.is-base .bc2-dlabt{fill:var(--bc-base-ink);}
+/* particles: the acid form vermillion with its H, the base form blue; the charge as a small badge */
+.bc2-pa{fill:var(--bc-acid);stroke:color-mix(in srgb, var(--bc-acid) 70%, #000);stroke-width:1;}
+.bc2-pbb{fill:var(--bc-base);stroke:color-mix(in srgb, var(--bc-base) 70%, #000);stroke-width:1;}
+.bc2-pshine{fill:#fff;fill-opacity:.35;}
+.bc2-ph circle,.bc2-ih,.bc2-hop{fill:var(--h);stroke:var(--h-edge);stroke-width:1;}
+.bc2-q circle,.bc2-iq circle{fill:var(--white);stroke:var(--ink);stroke-width:1;} :root[data-theme="dark"] .bc2-q circle,:root[data-theme="dark"] .bc2-iq circle{fill:var(--surface2);}
+.bc2-q path,.bc2-iq path{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;}
+.bc2-o{fill:var(--o);stroke:color-mix(in srgb, var(--o) 70%, #000);stroke-width:1;}
+.bc2-ion.is-oh .bc2-o{stroke:var(--bc-base);stroke-width:2;} .bc2-ion.is-h3o .bc2-o{stroke:var(--bc-acid);stroke-width:2;}
+.bc2-p.is-held .bc2-pa,.bc2-p.is-held .bc2-pbb{stroke:var(--ink);stroke-width:2;}
+/* labels */
+.bc2-sub{font-size:.78em;}
+.bc2-lab{font-weight:800;font-size:13px;fill:var(--ink);}
+.bc2-klab{font-weight:700;font-size:13px;} .bc2-klab.is-acid{fill:var(--bc-acid-ink);} .bc2-klab.is-base{fill:var(--bc-base-ink);}
+@media (max-width:640px){ .bc2-klab,.bc2-lab{font-size:12.5px;} }
+/* the ruler */
+.bc2-track{stroke:var(--axis);stroke-width:3;stroke-linecap:round;fill:none;} .bc2-track.is-acid{stroke:var(--bc-acid);} .bc2-track.is-base{stroke:var(--bc-base);}
+.bc2-tick{stroke:var(--axis);stroke-width:1.4;fill:none;} .bc2-tick.is-major{stroke-width:2.2;}
+.bc2-tickt{font-weight:700;font-size:12.5px;fill:var(--ink);font-variant-numeric:tabular-nums;} .bc2-tickt.is-pka{fill:var(--bc-pair-ink);font-weight:800;}
+@media (max-width:640px){ .bc2-tickt{font-size:11.5px;} }
+.bc2-rlab{font-weight:800;font-size:12.5px;fill:var(--muted);} .bc2-rlab.is-acid{fill:var(--bc-acid-ink);} .bc2-rlab.is-base{fill:var(--bc-base-ink);}
+@media (max-width:640px){ .bc2-rlab{font-size:11.5px;} }
+.bc2-pkat{font-weight:800;font-size:12px;fill:var(--bc-pair-ink);}
+.bc2-cap{stroke:var(--bc-pair);stroke-width:2.5;fill:none;} .bc2-capt{font-weight:800;font-size:12px;fill:var(--bc-pair-ink);}
+@media (max-width:640px){ .bc2-capt,.bc2-pkat{font-size:11.5px;} }
+/* the sheet */
+.bc2-eq{font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums;} .bc2-eq.is-res{font-weight:800;} .bc2-eq.is-warn{fill:var(--bc-acid-ink);}
+.bc2-rx{font-weight:700;fill:var(--ink);}
+.bc2-th{font-weight:800;font-size:13px;fill:var(--muted);} .bc2-th.is-acid{fill:var(--bc-acid-ink);} .bc2-th.is-base{fill:var(--bc-base-ink);}
+.bc2-tr{font-weight:800;font-size:13px;fill:var(--ink);} .bc2-td{font-weight:700;font-size:13.5px;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.bc2-td.is-ch{fill:var(--muted);} .bc2-td.is-after,.bc2-tr.is-after{font-weight:900;} .bc2-td.is-zero,.bc2-td.is-left{fill:var(--bc-acid-ink);}
+@media (max-width:640px){ .bc2-th,.bc2-tr{font-size:12px;} .bc2-td{font-size:12.5px;} }
+.bc2-tline2{stroke:var(--sheet-edge);stroke-width:1;fill:none;}
+/* the curve */
+.bc2-graph{fill:var(--sheet);stroke:var(--axis);stroke-width:1.2;}
+.bc2-gl{stroke:var(--gridl);stroke-width:1;fill:none;}
+.bc2-curve0{fill:none;stroke:var(--axis);stroke-opacity:.28;stroke-width:2;stroke-linejoin:round;}
+.bc2-curve{fill:none;stroke:var(--bc-base);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.bc2[data-tab="half"] .bc2-curve.is-acid{stroke:var(--bc-acid);}
+.bc2-dot{fill:var(--white);stroke:var(--ink);stroke-width:2.5;}
+.bc2-hmark{stroke:var(--bc-pair);stroke-width:2;fill:none;} .bc2-hlab{font-weight:800;font-size:13px;fill:var(--bc-pair-ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round;}
+.bc2-emark{stroke:#CC79A7;stroke-width:2;fill:none;} .bc2-elab{font-weight:800;font-size:12px;fill:#9B4877;} :root[data-theme="dark"] .bc2-elab{fill:#EDB7D6;}
+/* the shelf */
+.bc2-shelf{fill:url(#bc2g-wood);} .bc2-shelfedge{stroke:color-mix(in srgb, var(--wd1) 70%, #000);stroke-width:1.2;fill:none;}
+.bc2-axis{stroke:var(--axis);stroke-width:2.5;fill:none;}
+.bc2-bglass{fill:color-mix(in srgb, var(--glass) 35%, var(--sheet));stroke:var(--glass);stroke-width:1.6;}
+.bc2-bottle.is-0 .bc2-bglass{fill:color-mix(in srgb, #8C6D3F 45%, var(--sheet));} .bc2-bottle.is-1 .bc2-bglass{fill:color-mix(in srgb, var(--glass) 40%, var(--sheet));} .bc2-bottle.is-2 .bc2-bglass{fill:color-mix(in srgb, #6F8E5A 40%, var(--sheet));}
+.bc2-bcap{fill:#3B4651;} .bc2-blabel{fill:var(--white);opacity:.9;}
+.bc2-bottle{transition:transform .25s ease;} .bc2-bottle.is-best{transform:translateY(-6px);} .bc2-bottle.is-best .bc2-bglass{stroke:var(--bc-pair);stroke-width:3;}
+.bc2-bname{font-weight:800;font-size:12.5px;fill:var(--ink);} .bc2-bpka{font-weight:700;font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums;}
+.bc2-bname,.bc2-bpka,.bc2-tgt{paint-order:stroke;stroke:var(--wall0);stroke-width:5px;stroke-linejoin:round;}
+.bc2-sup{font-size:.72em;}
+.bc2-bottle.is-best .bc2-bname,.bc2-bottle.is-best .bc2-bpka{fill:var(--bc-pair-ink);}
+@media (max-width:640px){ .bc2-bname{font-size:11.5px;} .bc2-bpka{font-size:11px;} }
+.bc2-band{fill:var(--axis);fill-opacity:.16;} .bc2-band.is-lit{fill:var(--bc-pair);fill-opacity:.45;} .bc2-band.is-best{fill-opacity:.95;}
+.bc2-tl{stroke:var(--ink);stroke-width:1.6;fill:none;} .bc2-tgt{font-weight:800;font-size:13px;fill:var(--ink);}
+.bc2-cyl{fill:rgba(255,255,255,.45);stroke:var(--glass);stroke-width:1.6;} :root[data-theme="dark"] .bc2-cyl{fill:rgba(160,190,215,.12);}
+.bc2-cylbase{fill:color-mix(in srgb, var(--glass) 60%, #000);}
+.bc2-cliq.is-base{fill:color-mix(in srgb, var(--bc-base) 45%, transparent);} .bc2-cliq.is-acid{fill:color-mix(in srgb, var(--bc-acid) 40%, transparent);}
+.bc2-grad{stroke:var(--axis);stroke-width:1;fill:none;opacity:.7;}
+.bc2-cylv{font-weight:800;font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums;} .bc2-cylv.is-acid{fill:var(--bc-acid-ink);} .bc2-cylv.is-base{fill:var(--bc-base-ink);}
+.bc2-cyln{font-weight:700;font-size:12.5px;fill:var(--muted);}
+/* the "?" sheet */
+.bc2-list{margin:.3em 0 .8em;padding-left:1.2em;} .bc2-list li{margin:.25em 0;}
+/* Test yourself figures */
+.bc2-qt{border-collapse:collapse;margin:0 auto;font-variant-numeric:tabular-nums;min-width:min(100%,420px);}
+.bc2-qt caption{font-weight:800;margin-bottom:6px;color:var(--ink);}
+.bc2-qt th,.bc2-qt td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:center;}
+.bc2-qt tr.is-after td,.bc2-qt tr.is-after th{font-weight:800;}
+.bc2-qt td.is-in{color:var(--cink);animation:bc2-swap .35s ease-out;}
+.bc2-qcv{fill:none;stroke:var(--cink);stroke-width:2.5;stroke-linejoin:round;}
+.bc2-qpt{fill:var(--white);stroke:var(--ink);stroke-width:2;}
+.bc2-qhalf{stroke:#009E73;stroke-width:2;fill:none;} .bc2-qhl{font-weight:800;font-size:13px;fill:#00704F;} :root[data-theme="dark"] .bc2-qhl{fill:#8BE3C8;}
+.bc2-qband{fill:var(--muted);fill-opacity:.25;} .bc2-qband.is-lit{fill:#009E73;fill-opacity:.55;}
+.bc2-qpk{fill:var(--ink);}
+.bc2-qtg{stroke:var(--ink);stroke-width:2;fill:none;}
+.bc-list{margin:.3em 0;padding-left:1.2em;}
+.bc2-shead{font-weight:800;font-size:14px;fill:var(--muted);letter-spacing:.01em;}
+.bc2-count{font-weight:800;font-variant-numeric:tabular-nums;} .bc2-count.is-acid{fill:var(--bc-acid-ink);} .bc2-count.is-base{fill:var(--bc-base-ink);}
+.bc2-big{font-weight:900;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.bc2-rtitle{font-weight:800;font-size:12.5px;fill:var(--muted);}
+@media (max-width:640px){ .bc2-rtitle{font-size:11.5px;} }
+.bc2-guide{stroke:var(--axis);stroke-opacity:.25;stroke-width:1;fill:none;}
+.bc2-big.is-warn{fill:var(--bc-acid-ink);}

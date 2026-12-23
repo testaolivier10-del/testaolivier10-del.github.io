@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffer calculations… — AP® Chemistry | LevlPrep</title>
+<meta name="description" content="Buffer math drawn: the ratio as particles, moles first in a Before, Change, After table, capacity, choosing a buffer by pKa and the half-equivalence point, with endless practice.">
+<link rel="canonical" href="https://levlprep.com/chem/tools/buffer-calculations.html">
+<meta property="og:title" content="Buffer calculations… — AP® Chemistry | LevlPrep">
+<meta property="og:description" content="Buffer math drawn: the ratio as particles, moles first in a Before, Change, After table, capacity, choosing a buffer by pKa and the half-equivalence point, with endless practice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/chem/tools/buffer-calculations.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/chem/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/chem.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../ochem/assets/periodic-table.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/chem/tools/buffer-calculations.html#tool",
+      "name": "Buffer calculations",
+      "url": "https://levlprep.com/chem/tools/buffer-calculations.html",
+      "description": "Buffer math drawn: the ratio as particles, moles first in a Before, Change, After table, capacity, choosing a buffer by pKa and the half-equivalence point, with endless practice.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".chem-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/chem/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AP® Chemistry",
+          "item": "https://levlprep.com/chem/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/chem/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Buffer calculations",
+          "item": "https://levlprep.com/chem/tools/buffer-calculations.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="chem" data-app="tool-buffer-calculations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell chem-app">
+  <nav class="chem-crumb chem-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">AP® Chemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Buffer calculations</span></nav>
+  <header class="hero chem-hero"><div class="eyebrow">AP&reg; Chemistry drills </div><h1>Buffer calculations</h1><p class="lede">Every buffer calculation, drawn: count the two forms, react the moles, then take the log of the ratio.</p></header>
+  <div id="app" class="chem-app-mount" data-slug="buffer-calculations" data-src="../assets/tool-data/buffer-calculations.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Five kinds of buffer calculation, new numbers every time: the pH from the amounts (or the ratio a pH needs, or K<sub>a</sub> from a measured pH), the new pH after strong acid or base (moles first, in a Before, Change, After table), capacity (held or exceeded), the half-equivalence point of a titration curve, and choosing a buffer by pK<sub>a</sub>. The feedback names the slips readers see most: ln for log, the ratio upside down, pK<sub>b</sub> where pK<sub>a</sub> belongs, skipping the stoichiometry, and the volume left out when strong acid or base is left over.</p><h2 class="tool-about-h">How Test yourself checks</h2><p class="bt-eq">pH = pK<sub>a</sub> + log([A⁻] / [HA])</p><ul><li>log is base 10, and the ratio is base over acid. For a weak-base buffer use pK<sub>a</sub> of the conjugate acid: pK<sub>a</sub> = 14.00 − pK<sub>b</sub>.</li><li>Strong acid or base first reacts completely with the buffer, in moles. Then use the moles left in the ratio (the volume cancels).</li><li>Once one form runs out, the leftover strong acid or base sets the pH: its moles over the total volume.</li><li>At the half-equivalence point of a titration, [HA] = [A⁻], so pH = pK<sub>a</sub>.</li></ul><p>pH and pK<sub>a</sub> count within 0.02 (pH has two decimal places, as the K it comes from has two significant figures); moles and volumes within two units in the third significant figure; ratios and K within 3%. An answer worked from pK<sub>a</sub> rounded to two decimals always counts. Any way of writing the number counts: 0.0150, 1.50e-2 and 1.5 × 10^-2 are the same answer.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/henderson-hasselbalch.html">Henderson-Hasselbalch Equation</a></p></details></div>
+</main>
+<footer class="chem-foot xshell">
+  <p class="chem-accuracy-note"> Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego. It follows the published course framework and open textbooks, listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="chem-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="apchem" data-report-question="tool:buffer-calculations">Report a problem</button></span></p>
+  <p class="chem-disclaimer">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/chem-tools.css">
+<link rel="stylesheet" href="../assets/tools/buffer-calculations.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.ApChemSection = 'tools'; window.ApChemBase = '../';</script>
+<script src="../assets/chem-curriculum.js" defer></script>
+<script src="../assets/chem-core.js" defer></script>
+<script src="../assets/chem-nav.js" defer></script>
+<script src="../../ochem/assets/periodic-table.js" data-course="chem" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/chem-questions.js" defer></script>
+<script src="../assets/tools/chem-tool-math.js" defer></script>
+<script src="../assets/tools/chem-tools.js" defer></script>
+<script src="../assets/tools/buffer-calculations.js" defer></script>
+</body>
+</html>
