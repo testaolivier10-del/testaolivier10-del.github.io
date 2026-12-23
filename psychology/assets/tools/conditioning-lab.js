@@ -522,7 +522,7 @@
       if(!G || st.tab !== 'cq') return;
       var g = G, out = [], th = Q.moved ? THINGS.filter(function(x){ return x.k === Q.moved; })[0] : null, up = th ? (th.cell.indexOf('reinforcement') > -1) : null;
       out.push(kidSvg(g.kid[0], g.kid[1], g.kidH, Q.meter > 0.55 ? 1 : Q.meter < 0.45 ? -1 : 0));
-      THINGS.forEach(function(t){ var p = thingAt(t); out.push(thingSvg(t, p[0], p[1], g.ts)); out.push(tx(p[0], p[1] + g.ts * 0.6 + 12, g.ph ? t.short : t.name, 'cl2-thn', 'middle')); });
+      THINGS.forEach(function(t){ var p = thingAt(t); out.push(thingSvg(t, p[0], p[1], g.ts)); out.push(tx(p[0], p[1] + g.ts * 0.6 + 12, g.ph || g.tray[2] < 280 ? t.short : t.name, 'cl2-thn', 'middle')); });
       // the meter: homework done over the next weeks (animated toward its new level)
       var m = g.meter, f = Q.meter, h = m[3] * f;
       out.push('<rect class="cl2-mfill' + (up === true ? ' is-up' : up === false ? ' is-down' : '') + '" x="' + r1(m[0] + 4) + '" y="' + r1(m[1] + m[3] - h) + '" width="' + r1(m[2] - 8) + '" height="' + r1(Math.max(0, h - 4)) + '" rx="7"/>');
