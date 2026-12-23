@@ -153,3 +153,8 @@ Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop l
 | 2026-12-23 | APES group 3 content recheck | 208,449 | 4,785,676 |
 
 Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: AP Physics 1 fluids tank, collision lab, oscillator lab; AP Bio graph builder, Hardy-Weinberg and the forces of evolution; APES energy chain, air pollution, calculation studio. Done: 90 of 145 (82 live, 8 integrated on claude/tools-v2-all waiting for the owner's OK).
+
+## Finish everything (from 2026-12-22, no batch cap)
+
+| Date | Agent (task) | Tokens | Running total |
+|---|---|---|---|

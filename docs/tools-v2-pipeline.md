@@ -179,3 +179,32 @@ Live via PR #280 (owner "do all that", 2026-12-21): AP Stats sampling lab, sampl
 ## Release 6 (2026-12-22)
 
 Live via PR #289 (owner "Yep do that"): APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics; ICE tables depth floors and N2O4 small K fix. 82 of 145 tools live.
+
+## Finish everything (owner 2026-12-22: "dont do a batch just complete them all and then make them live")
+
+No more batches or stop lines; build every remaining tool, then one release at the end (the 8 integrated tools wait for it).
+Same quality process per group: lean builder, independent review (accuracy check for science and math), fix round, targeted content recheck, integrate. Up to 3 agents at once (2 cores).
+Queue (groups by course; tick when integrated):
+- [ ] psych1: appsych-development, appsych-conditioning-lab, appsych-memory-lab
+- [ ] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
+- [ ] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
+- [ ] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
+- [ ] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
+- [ ] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs
+- [ ] psych2: appsych-article-studio, appsych-evidence-builder, appsych-sensation
+- [ ] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
+- [ ] hug2: aphug-model-studio, aphug-map-reader
+- [ ] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
+- [ ] pcalc3: pcalc-poly-rational, pcalc-vectors-matrices
+- [ ] psych3: appsych-social-influence, appsych-stats-lab
+- [ ] hug3: aphug-borders-lab, aphug-city-lab
+- [ ] micro1: apmicro-cost-lab, apmicro-firm-market, apmicro-elasticity-lab
+- [ ] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
+- [ ] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab
+- [ ] macro3: apmacro-indicators-lab, apmacro-graph-studio
+- [ ] micro3: apmicro-game-lab, apmicro-graph-studio
+- [ ] chem3: chem-buffer-drills
+- [ ] ochem3: ochem-reagent-roadmap, ochem-synthesis
+- [ ] anp2: anp-calculators, anp-word-roots
+- [ ] nremt3: nremt-formulary, nremt-reference-cards
+Macro and micro groups never run at the same time (shared econ code, byte-identical builds).
