@@ -12,15 +12,16 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const TYPES = ['axis', 'shift', 'nx', 'flows'];
+export const TYPES = ['axis', 'shift', 'nx', 'flows', 'bop'];
 const SETS = ['goods', 'policy'];
 // curve, direction in the market for the currency: this file's own table.
 const CAUSE = {
   'tastes-f': ['D', 1], 'tastes-f-down': ['D', -1], 'tastes-h': ['S', 1], 'income-f': ['D', 1], 'income-f-down': ['D', -1],
   'income-h': ['S', 1], 'prices-h': ['D', -1], 'prices-f': ['S', -1], tourism: ['D', 1],
   'rate-h': ['D', 1], 'rate-h-down': ['D', -1], 'rate-f': ['S', 1], 'mp-h-tight': ['D', 1], 'mp-h-easy': ['D', -1], 'deficit-h': ['D', 1], 'mp-f-tight': ['S', 1],
+  'tastes-h-down': ['S', -1], 'income-h-down': ['S', -1], 'tourism-down': ['D', -1], 'tourism-h': ['S', 1], 'rate-f-down': ['S', -1], 'deficit-h-down': ['D', -1], 'mp-f-easy': ['S', -1],
 };
-const SET_OF = { 'rate-h': 'policy', 'rate-h-down': 'policy', 'rate-f': 'policy', 'mp-h-tight': 'policy', 'mp-h-easy': 'policy', 'deficit-h': 'policy', 'mp-f-tight': 'policy' };
+const SET_OF = { 'rate-h': 'policy', 'rate-h-down': 'policy', 'rate-f': 'policy', 'mp-h-tight': 'policy', 'mp-h-easy': 'policy', 'deficit-h': 'policy', 'mp-f-tight': 'policy', 'rate-f-down': 'policy', 'deficit-h-down': 'policy', 'mp-f-easy': 'policy' };
 const plural = w => (/s$/.test(w) ? w : `${w}s`);
 const word = d => (d > 0 ? 'right' : 'left');
 
@@ -72,7 +73,22 @@ export function recheck(p, ctx, w) {
     if (!p.text.includes(stronger ? 'appreciates' : 'depreciates')) errs.push(`${w}: text and key disagree`);
     if (!pick('exports').startsWith(stronger ? 'They cost more, so its exports fall' : 'They cost less, so its exports rise')) errs.push(`${w}: exports keyed "${pick('exports')}"`);
     if (pick('imports') !== (stronger ? 'Imports rise' : 'Imports fall')) errs.push(`${w}: imports keyed "${pick('imports')}"`);
-    if (pick('nxad') !== (stronger ? 'Net exports fall, so AD shifts left' : 'Net exports rise, so AD shifts right')) errs.push(`${w}: net exports keyed "${pick('nxad')}"`);
+    if (!new RegExp(stronger ? '^Net exports fall(, so| and) AD shifts left$' : '^Net exports rise(, so| and) AD shifts right$').test(pick('nxad'))) errs.push(`${w}: net exports keyed "${pick('nxad')}"`);
+    // the price abroad: the amount in X times the new price of X (others per X); a stronger X costs more abroad
+    if (!close(step('abroad').cell.answer, a.A * a.p2) || (a.p2 > a.p1) !== stronger) errs.push(`${w}: the price abroad is not ${a.A} × ${a.p2}, or the rate moves the wrong way`);
+    return errs;
+  }
+  if (p.type === 'bop') {
+    const ca = a.ex - a.im + a.serv + a.inc + a.trf;
+    if (!close(step('ca').cell.answer, ca, 1e-9, 1e-9)) errs.push(`${w}: current account ${step('ca').cell.answer}, should be ${ca}`);
+    if (!close(step('fa').cell.answer, -ca, 1e-9, 1e-9)) errs.push(`${w}: financial account should mirror the current account (${-ca})`);
+    const want = { 'ca1': 'Current account, money coming in', 'ca-1': 'Current account, money going out', 'fa1': 'Financial account, money coming in', 'fa-1': 'Financial account, money going out' }[a.acc + a.dir];
+    if (pick('account') !== want) errs.push(`${w}: account keyed "${pick('account')}", should be "${want}"`);
+    // the account from the words: buying or selling assets is the financial account, payments for goods, services, income and gifts the current one
+    const txt = p.text.replace(/<[^>]+>/g, '');
+    if (/bonds|shares|factory|office tower|lends/.test(txt) !== (a.acc === 'fa')) errs.push(`${w}: "${txt}" is in the wrong account`);
+    if (!new RegExp(ca < 0 ? '^(A net inflow|Net inflow)' : '^(A net outflow|Net outflow)').test(pick('mean'))) errs.push(`${w}: the meaning keyed "${pick('mean')}"`);
+    if (ca === 0) errs.push(`${w}: a zero current account`);
     return errs;
   }
   const c = CAUSE[p.shock];
@@ -85,14 +101,17 @@ export function recheck(p, ctx, w) {
     if ((SET_OF[p.shock] || 'goods') !== (ctx.set || 'goods')) errs.push(`${w}: change ${p.shock} is not in the context's set ${ctx.set}`);
     const m = `${curve === 'D' ? 'Supply of' : 'Demand for'} ${plural(Y)} shifts ${word(dir)}`;
     if (pick('mirror') !== m) errs.push(`${w}: mirror keyed "${pick('mirror')}", expected "${m}"`);
+    if (!close(step('inverse').cell.answer, 1 / a.p2, 1e-6) || (a.p2 > a.p1) !== up) errs.push(`${w}: the mirror price is not 1 ÷ ${a.p2}, or the rate moves against the shift`);
   } else if (p.type === 'flows') {
     if (curve !== 'D') errs.push(`${w}: a home real-rate change is keyed on foreign buying (demand)`);
     // Either side is accepted (key.alt): the supply of X the other way, with the same change in its value.
     const alt = (((g && g.key.alt) || [])[0] || [])[0] || {};
     if (alt.curve !== 'S' || alt.dir !== word(-dir)) errs.push(`${w}: the accepted other shift should be supply ${word(-dir)}, not ${alt.curve} ${alt.dir}`);
     else { const { Graph } = runtime('forex-lab'), a = Graph.outcome(g, { S: -dir }), k = Graph.outcome(g, { D: dir }); if (a['value of the currency'] !== k['value of the currency']) errs.push(`${w}: the two accepted shifts move the value of ${X} different ways`); }
-    if (!pick('flow').startsWith(dir > 0 ? 'More flows into' : 'Less flows into')) errs.push(`${w}: flow keyed "${pick('flow')}"`);
+    if (!(dir > 0 ? /^(More flows into|Into)/ : /^(Less flows into|Out of)/).test(pick('flow'))) errs.push(`${w}: flow keyed "${pick('flow')}"`);
     if (pick('nx') !== (up ? 'Net exports fall' : 'Net exports rise')) errs.push(`${w}: net exports keyed "${pick('nx')}"`);
+    if (!(dir > 0 ? /^(Its financial account balance rises, and its current account balance falls|Financial account up, current account down)$/ : /^(Its financial account balance falls, and its current account balance rises|Financial account down, current account up)$/).test(pick('bop'))) errs.push(`${w}: balance of payments keyed "${pick('bop')}"`);
+    if ((a.r1 > a.r0) !== (dir > 0)) errs.push(`${w}: the stated rates move against the key`);
   } else errs.push(`${w}: unknown type ${p.type}`);
   return errs;
 }
