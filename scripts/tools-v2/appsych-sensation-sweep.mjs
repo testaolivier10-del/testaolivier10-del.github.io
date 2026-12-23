@@ -50,8 +50,11 @@ const agreeSrc = `window.__agree = function(){
     const c = X.cones(s.nm), ticks = T('.sn2-tick');
     for (const k of ['S', 'M', 'L']) if (!ticks.includes(Math.round(100 * c[k]) + '%')) out.push('cone ' + k + ' percent');
   } else if (s.tab === 'ear') {
-    const G = A.G(), pk = X.membranePeak(s.f), want = G.ea.mem.x0 + pk * (G.ea.mem.x1 - G.ea.mem.x0), dot = document.querySelector('.sn2-peak');
+    const G = A.G(), pk = X.membranePeak(s.f), want = G.ea.mem.x1 - pk * (G.ea.mem.x1 - G.ea.mem.x0), dot = document.querySelector('.sn2-peak');
     if (!dot || Math.abs(+dot.getAttribute('cx') - want) > 1) out.push('peak at ' + (dot && dot.getAttribute('cx')) + ' for ' + want);
+    // apex on the left and base on the right, so the peak moves with the pitch slider (review 2026-12-23)
+    const labX = re => { const e = [...document.querySelectorAll('.sn2-lab2')].find(x => re.test(x.textContent)); return e ? e.getBoundingClientRect().left : NaN; };
+    if (!(labX(/^Apex/) < labX(/^Base/))) out.push('membrane labels not apex left, base right');
     const m = X.firing(s.f), cap = T('.sn2-lab').join('|');
     if (!cap.includes(m === 'each' ? 'A fiber fires with each wave' : m === 'volley' ? 'Fibers take turns' : 'Too fast')) out.push('fiber caption ' + cap);
   }

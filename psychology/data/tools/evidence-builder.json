@@ -22,13 +22,20 @@
      "id": "reduce",
      "defensible": true,
      "text": "Support from other people can reduce how much stress a person feels.",
-     "generic": "Friends are good for people, so they make life better."
+     "generic": "Friends are good for people, so they make life better.",
+     "measures": [
+      "body",
+      "rated stress"
+     ]
     },
     {
      "id": "body",
      "defensible": true,
      "text": "Having a friend nearby can calm the body's response to a stressful moment.",
-     "generic": "Friends are nice to have around when things are hard."
+     "generic": "Friends are nice to have around when things are hard.",
+     "measures": [
+      "body"
+     ]
     },
     {
      "id": "topic",
@@ -65,7 +72,8 @@
       "s4": "waiting for a shock arouses the sympathetic nervous system, which makes the skin sweat, and a smaller rise with a partner’s hand means less arousal, so support reduced the body’s stress response."
      },
      "off": "It describes the body's arousal, and this source measured ratings or friendships, not the body.",
-     "twin": "fff"
+     "twin": "fff",
+     "twinSoft": true
     },
     {
      "id": "fff",
@@ -76,7 +84,8 @@
       "s4": "the threat of a shock sets off a fight-flight-freeze response, and the smaller sweating rise with a partner’s hand shows that support softened it."
      },
      "off": "It is the body's reaction to a threat, and this source did not measure the body.",
-     "twin": "sympathetic"
+     "twin": "sympathetic",
+     "twinSoft": true
     },
     {
      "id": "emotion-focused",
@@ -95,8 +104,7 @@
      "name": "problem-focused coping",
      "def": "Problem-focused coping means acting on the stressor itself.",
      "links": {
-      "s2": "the study group worked on the stressor itself, preparing for the exams, which is problem-focused coping, so the students felt less stressed.",
-      "s1": "close friends can help a student solve everyday problems directly, problem-focused coping, which fits the lower daily stress of students with more friends."
+      "s2": "the study group worked on the stressor itself, preparing for the exams, which is problem-focused coping, so the students felt less stressed."
      },
      "off": "Problem-focused coping acts on the stressor, and nobody acted on the speech in this source."
     },
@@ -181,7 +189,8 @@
      "dec": 0,
      "axis": "Mean rise in heart rate (beats per minute)",
      "id": "s0",
-     "did": "had adults give a speech alone or with a friend"
+     "did": "had adults give a speech alone or with a friend",
+     "measure": "body"
     },
     {
      "title": "Friends on campus and daily stress",
@@ -218,7 +227,8 @@
      },
      "direction": -1,
      "id": "s1",
-     "did": "measured first-year students’ friendships and stress"
+     "did": "measured first-year students’ friendships and stress",
+     "measure": "rated stress"
     },
     {
      "title": "Study groups in exam week",
@@ -257,7 +267,8 @@
      "max": 10,
      "axis": "Mean stress rating (1 to 10)",
      "id": "s2",
-     "did": "assigned nursing students to study groups"
+     "did": "assigned nursing students to study groups",
+     "measure": "rated stress"
     },
     {
      "id": "s3",
@@ -296,7 +307,8 @@
      "dec": 1,
      "axis": "Mean stress rating (1 to 10)",
      "did": "had friends send supportive texts before a quiz",
-     "max": 10
+     "max": 10,
+     "measure": "rated stress"
     },
     {
      "id": "s4",
@@ -336,7 +348,8 @@
      "dec": 0,
      "axis": "Mean rise in skin sweating (0 to 20)",
      "did": "had adults hold a partner’s hand while waiting for a shock",
-     "max": 20
+     "max": 20,
+     "measure": "body"
     }
    ]
   },
@@ -350,13 +363,20 @@
      "id": "harm",
      "defensible": true,
      "text": "Losing sleep harms people's thinking, including memory and attention.",
-     "generic": "Sleep is important, so everyone should get more of it."
+     "generic": "Sleep is important, so everyone should get more of it.",
+     "measures": [
+      "memory",
+      "attention"
+     ]
     },
     {
      "id": "memory",
      "defensible": true,
      "text": "Losing sleep makes it harder to hold on to and use information.",
-     "generic": "Tired people are not at their best."
+     "generic": "Tired people are not at their best.",
+     "measures": [
+      "memory"
+     ]
     },
     {
      "id": "topic",
@@ -401,7 +421,7 @@
      "def": "Memory consolidation is the process that makes a new memory stable.",
      "links": {
       "s0": "staying awake disrupted memory consolidation, so the word pairs were less stable and fewer were recalled two days later.",
-      "s3": "the nap gave the brain time for memory consolidation, storing the practiced sequence, so the nappers made fewer errors and missing that sleep harms memory."
+      "s3": "the nap gave the brain time for memory consolidation, making the practiced sequence more stable, so the nappers made fewer errors, which shows that losing that sleep harms memory."
      },
      "off": "This source did not test whether new memories were stored.",
      "twin": "consolidation-theory"
@@ -508,7 +528,8 @@
      "max": 30,
      "axis": "Mean word pairs recalled (of 30)",
      "id": "s0",
-     "did": "kept some students awake after they learned word pairs"
+     "did": "kept some students awake after they learned word pairs",
+     "measure": "memory"
     },
     {
      "title": "A day without sleep",
@@ -546,7 +567,8 @@
      "dec": 0,
      "axis": "Mean lapses in 10 minutes",
      "id": "s1",
-     "did": "kept adults awake for 24 hours"
+     "did": "kept adults awake for 24 hours",
+     "measure": "attention"
     },
     {
      "title": "School-night sleep and working memory",
@@ -584,7 +606,8 @@
      },
      "direction": 1,
      "id": "s2",
-     "did": "measured high school students’ sleep and working memory"
+     "did": "measured high school students’ sleep and working memory",
+     "measure": "memory"
     },
     {
      "id": "s3",
@@ -623,7 +646,8 @@
      ],
      "dec": 0,
      "axis": "Mean errors in 30 seconds",
-     "did": "had some adults nap after practicing a typing sequence"
+     "did": "had some adults nap after practicing a typing sequence",
+     "measure": "memory"
     },
     {
      "id": "s4",
@@ -658,7 +682,8 @@
       "dec": 0
      },
      "direction": -1,
-     "did": "measured teen drivers’ sleep and driving lapses"
+     "did": "measured teen drivers’ sleep and driving lapses",
+     "measure": "attention"
     }
    ]
   },
@@ -672,13 +697,22 @@
      "id": "depends",
      "defensible": true,
      "text": "Whether a reward raises or lowers motivation depends on whether people already enjoy the task.",
-     "generic": "Rewards are good sometimes and bad other times."
+     "generic": "Rewards are good sometimes and bad other times.",
+     "measures": [
+      "free choice of an enjoyed task",
+      "enjoyment",
+      "output on a dull task"
+     ]
     },
     {
      "id": "lower",
      "defensible": true,
      "text": "Rewards can lower people's motivation to do something they already enjoy.",
-     "generic": "People should not be paid for things they like."
+     "generic": "People should not be paid for things they like.",
+     "measures": [
+      "free choice of an enjoyed task",
+      "enjoyment"
+     ]
     },
     {
      "id": "topic",
@@ -838,7 +872,8 @@
      "dec": 1,
      "axis": "Mean minutes drawing in free play",
      "id": "s0",
-     "did": "promised some children a reward for drawing"
+     "did": "promised some children a reward for drawing",
+     "measure": "free choice of an enjoyed task"
     },
     {
      "title": "Pay for a dull task",
@@ -876,7 +911,8 @@
      "dec": 0,
      "axis": "Mean forms completed in one hour",
      "id": "s1",
-     "did": "paid adults to enter data"
+     "did": "paid adults to enter data",
+     "measure": "output on a dull task"
     },
     {
      "title": "Why students study",
@@ -914,7 +950,8 @@
      },
      "direction": -1,
      "id": "s2",
-     "did": "asked college students why they study"
+     "did": "asked college students why they study",
+     "measure": "enjoyment"
     },
     {
      "id": "s3",
@@ -953,7 +990,8 @@
      ],
      "dec": 1,
      "axis": "Mean books read for fun in the month after",
-     "did": "gave some children points for reading books"
+     "did": "gave some children points for reading books",
+     "measure": "free choice of an enjoyed task"
     },
     {
      "id": "s4",
@@ -991,7 +1029,8 @@
      ],
      "dec": 0,
      "axis": "Mean bins sorted a shift",
-     "did": "paid some workers for each bin of parts they sorted"
+     "did": "paid some workers for each bin of parts they sorted",
+     "measure": "output on a dull task"
     }
    ]
   },
@@ -1005,13 +1044,19 @@
      "id": "retrieve",
      "defensible": true,
      "text": "Studying by pulling information out of memory helps students remember it longer than rereading does.",
-     "generic": "Some study tips work and some do not."
+     "generic": "Some study tips work and some do not.",
+     "measures": [
+      "later memory test"
+     ]
     },
     {
      "id": "spread",
      "defensible": true,
      "text": "Testing yourself and spreading practice out over time both help students keep information longer.",
-     "generic": "Good study habits are important for school."
+     "generic": "Good study habits are important for school.",
+     "measures": [
+      "later memory test"
+     ]
     },
     {
      "id": "topic",
@@ -1076,7 +1121,8 @@
      ],
      "dec": 0,
      "axis": "Mean facts recalled a week later",
-     "did": "had some students take practice quizzes instead of rereading"
+     "did": "had some students take practice quizzes instead of rereading",
+     "measure": "later memory test"
     },
     {
      "id": "s1",
@@ -1115,7 +1161,8 @@
      "dec": 0,
      "axis": "Mean words known a month later (of 40)",
      "did": "split some students’ study time into three sessions",
-     "max": 40
+     "max": 40,
+     "measure": "later memory test"
     },
     {
      "id": "s2",
@@ -1151,7 +1198,8 @@
       "dec": 0
      },
      "direction": 1,
-     "did": "related students’ self-testing to their exam scores"
+     "did": "related students’ self-testing to their exam scores",
+     "measure": "later memory test"
     },
     {
      "id": "s3",
@@ -1191,7 +1239,8 @@
      "dec": 1,
      "axis": "Mean new problems solved (of 10)",
      "did": "had some students explain a lesson from memory to a classmate",
-     "max": 10
+     "max": 10,
+     "measure": "later memory test"
     },
     {
      "id": "s4",
@@ -1229,7 +1278,8 @@
      ],
      "dec": 0,
      "axis": "Mean mistakes in one performance",
-     "did": "spread some beginners’ piano practice over four sessions"
+     "did": "spread some beginners’ piano practice over four sessions",
+     "measure": "later memory test"
     }
    ],
    "concepts": [
@@ -1332,13 +1382,19 @@
      "id": "depends",
      "defensible": true,
      "text": "Being watched helps people on easy or well-practiced tasks but can hurt them on hard, new ones.",
-     "generic": "People act differently around others."
+     "generic": "People act differently around others.",
+     "measures": [
+      "performance"
+     ]
     },
     {
      "id": "effort",
      "defensible": true,
      "text": "People often put in less effort when their work is pooled with a group’s.",
-     "generic": "Group work is not always fair."
+     "generic": "Group work is not always fair.",
+     "measures": [
+      "effort"
+     ]
     },
     {
      "id": "topic",
@@ -1402,7 +1458,8 @@
      ],
      "dec": 0,
      "axis": "Mean mile time (seconds)",
-     "did": "timed experienced runners alone or with others on the track"
+     "did": "timed experienced runners alone or with others on the track",
+     "measure": "performance"
     },
     {
      "id": "s1",
@@ -1440,7 +1497,8 @@
      ],
      "dec": 1,
      "axis": "Mean hard puzzles solved in 15 minutes",
-     "did": "had observers watch some students solve hard new puzzles"
+     "did": "had observers watch some students solve hard new puzzles",
+     "measure": "performance"
     },
     {
      "id": "s2",
@@ -1478,7 +1536,8 @@
      ],
      "dec": 0,
      "axis": "Mean pulling force (kilograms)",
-     "did": "told some blindfolded adults they were pulling a rope with a group"
+     "did": "told some blindfolded adults they were pulling a rope with a group",
+     "measure": "effort"
     },
     {
      "id": "s3",
@@ -1513,7 +1572,8 @@
       "dec": 0
      },
      "direction": -1,
-     "did": "related project group size to students’ hours of work"
+     "did": "related project group size to students’ hours of work",
+     "measure": "effort"
     },
     {
      "id": "s4",
@@ -1551,7 +1611,8 @@
      ],
      "dec": 0,
      "axis": "Mean words per minute",
-     "did": "had a supervisor watch some workers type a familiar letter"
+     "did": "had a supervisor watch some workers type a familiar letter",
+     "measure": "performance"
     }
    ],
    "concepts": [
@@ -1648,13 +1709,20 @@
      "id": "copy",
      "defensible": true,
      "text": "Children often take up behaviors they see other people do.",
-     "generic": "Children are influenced by many things."
+     "generic": "Children are influenced by many things.",
+     "measures": [
+      "behavior",
+      "helping behavior"
+     ]
     },
     {
      "id": "kind",
      "defensible": true,
      "text": "Watching others act kindly can make children more helpful.",
-     "generic": "Kindness is good for children."
+     "generic": "Kindness is good for children.",
+     "measures": [
+      "helping behavior"
+     ]
     },
     {
      "id": "topic",
@@ -1718,7 +1786,8 @@
      ],
      "dec": 0,
      "axis": "Mean hits and kicks in 10 minutes",
-     "did": "showed some children a video of an adult hitting a doll"
+     "did": "showed some children a video of an adult hitting a doll",
+     "measure": "behavior"
     },
     {
      "id": "s1",
@@ -1758,7 +1827,8 @@
      "dec": 1,
      "axis": "Mean stickers given away (of 10)",
      "did": "showed some children a video of sharing being praised",
-     "max": 10
+     "max": 10,
+     "measure": "helping behavior"
     },
     {
      "id": "s2",
@@ -1794,7 +1864,8 @@
       "dec": 0
      },
      "direction": 1,
-     "did": "related children’s TV viewing to teachers’ ratings of helping"
+     "did": "related children’s TV viewing to teachers’ ratings of helping",
+     "measure": "helping behavior"
     },
     {
      "id": "s3",
@@ -1832,21 +1903,22 @@
      ],
      "dec": 0,
      "axis": "Mean grams of broccoli eaten",
-     "did": "showed some children a video of other children eating broccoli"
+     "did": "showed some children a video of other children eating broccoli",
+     "measure": "behavior"
     },
     {
      "id": "s4",
      "title": "A peer on the climbing wall",
      "kind": "means",
      "design": "experiment",
-     "intro": "Seeing someone like you succeed may build confidence.",
+     "intro": "Seeing someone like you succeed may change what you try.",
      "participants": "Fifty children (ages 8 to 10) at a summer camp in Colorado, with parents’ permission.",
      "n": 50,
-     "method": "Before their first climb, children were randomly assigned to watch a same-age camper climb a wall to the top or to watch no video. Each then rated how sure they were that they could reach the top, from 1 to 10.",
+     "method": "Before their first climb, children were randomly assigned to watch a same-age camper climb a wall to the top or to watch no video. Each child then made a first climb, and staff recorded how high they got, in meters (the wall is 8 meters tall).",
      "detail": "Fifty children at a summer camp in Colorado took part with their parents’ permission.",
-     "vague": "watching made them feel better.",
-     "res": "Children who watched the peer climb rated their confidence at a mean of {m0}, and children who watched no video rated it {m1}.",
-     "ev": "children who watched a same-age camper climb to the top rated themselves more sure they could do it ({m0}) than children who watched no video ({m1})",
+     "vague": "watching helped them climb.",
+     "res": "Children who watched the peer climb reached a mean height of {m0} meters on their first climb, and children who watched no video reached {m1} meters.",
+     "ev": "children who watched a same-age camper climb to the top climbed higher on their own first try ({m0} meters) than children who watched no video ({m1} meters)",
      "supports": [
       "copy"
      ],
@@ -1861,17 +1933,18 @@
      "hi": 0,
      "lo": 1,
      "base": [
-      4.6,
-      5.4
+      3.6,
+      4.4
      ],
      "gap": [
-      1.4,
-      2.2
+      1.2,
+      1.8
      ],
      "dec": 1,
-     "axis": "Mean confidence rating (1 to 10)",
+     "axis": "Mean height reached on the first climb (meters)",
      "did": "showed some campers a peer climbing a wall",
-     "max": 10
+     "max": 8,
+     "measure": "behavior"
     }
    ],
    "concepts": [
@@ -1883,7 +1956,7 @@
       "s1": "by watching the praised child share, children learned the behavior and its result, observational learning, so they shared more themselves.",
       "s2": "children learn from what characters do on screen, observational learning, which fits the finding that kind shows went with more helping.",
       "s3": "watching other children enjoy broccoli taught the preschoolers to eat it, observational learning, so they ate more.",
-      "s4": "watching a peer climb taught the children what was possible, observational learning, which changed how they approached their own climb."
+      "s4": "watching a peer climb showed the children what was possible and how to do it, observational learning, so they climbed higher on their own first try."
      },
      "off": "This source does not show learning from watching.",
      "def": "Observational learning is learning by watching others.",
@@ -1897,7 +1970,7 @@
       "s1": "the child in the video was modeling sharing, and the viewers imitated it, so watching kind acts made them more helpful.",
       "s2": "characters who help and share are modeling those behaviors, and children who watched more tended to help more, supporting the claim.",
       "s3": "the children eating broccoli were modeling it, and the preschoolers imitated them at lunch, so children take up what they see.",
-      "s4": "a same-age camper reaching the top was modeling the climb, and the watchers felt more able to do the same, so watching others changed behavior."
+      "s4": "a same-age camper reaching the top was modeling the climb, and the watchers then climbed higher themselves, so watching others changed their behavior."
      },
      "off": "No one in this source was imitating someone they watched.",
      "def": "Modeling is the process of observing and imitating a specific behavior.",
@@ -1916,7 +1989,7 @@
      "id": "efficacy",
      "name": "self-efficacy",
      "links": {
-      "s4": "seeing someone like themselves succeed raised the children’s belief that they could reach the top, self-efficacy, so watching others changed how they approached the climb."
+      "s4": "seeing someone like themselves succeed raised the children’s belief that they could reach the top, self-efficacy, so they climbed higher and watching others changed their behavior."
      },
      "off": "This source did not measure how sure children were that they could succeed.",
      "def": "Self-efficacy is a person’s belief that they can succeed at a task."
@@ -1959,6 +2032,2022 @@
      "name": "correlation",
      "kind": "research",
      "why": "is a statistics term"
+    }
+   ]
+  },
+  {
+   "id": "expect-perceive",
+   "topic": "perception",
+   "title": "Expectations and what we perceive",
+   "question": "Can what people expect change what they perceive?",
+   "claims": [
+    {
+     "id": "expect",
+     "defensible": true,
+     "text": "What people expect can change what they see, hear, taste or feel.",
+     "measures": [
+      "reported perception"
+     ]
+    },
+    {
+     "id": "context",
+     "defensible": true,
+     "text": "The setting around a stimulus can change how people perceive it.",
+     "measures": [
+      "reported perception"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "How expectations and perception are connected in everyday life.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do our expectations really change what we perceive?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Whatever people expect to perceive, they will always perceive exactly that.",
+     "why": "Oversimplified: no source shows that expectation always wins, and none studied every kind of perception. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "topdown",
+     "name": "top-down processing",
+     "def": "Top-down processing is perception guided by what a person already knows and expects.",
+     "links": {
+      "s0": "the label set up an expectation of a fine wine, and top-down processing let that expectation shape the taste, so people rated the same wine higher; expectations changed what they tasted.",
+      "s1": "after a row of letters, top-down processing used what people expected next to read the middle figure as a B, so expectations changed what they saw.",
+      "s2": "expecting a pain reliever, the patients' top-down processing turned down how strong the pain felt, so expectations changed what they felt.",
+      "s3": "listeners who expected a tone used top-down processing that pushed them to say yes even when nothing played, so expectations changed what they heard.",
+      "s4": "the sentence around the smudged word guided top-down processing toward a word that fit, so the setting changed what people read."
+     },
+     "off": "This source did not set up an expectation or a context before people perceived something.",
+     "twin": "set"
+    },
+    {
+     "id": "set",
+     "name": "perceptual set",
+     "def": "A perceptual set is a mental readiness to perceive one thing and not another.",
+     "links": {
+      "s0": "the expensive label created a perceptual set to taste a fine wine, and people then rated the same wine as better, so what they expected changed what they tasted.",
+      "s1": "seeing letters first created a perceptual set for letters, so people read the middle figure as a B, not 13; the expectation changed what they saw.",
+      "s3": "listeners who expected tones had a perceptual set to hear one, so they said yes more often on silent trials; the expectation changed what they heard."
+     },
+     "off": "No one in this source was set up to expect a particular stimulus before perceiving it.",
+     "twin": "topdown"
+    },
+    {
+     "id": "schema",
+     "name": "schema",
+     "def": "A schema is a mental framework that organizes knowledge and expectations about something.",
+     "links": {
+      "s0": "people's schema for wine links a high price with quality, so the expensive label made the same wine taste better; their expectation changed what they tasted.",
+      "s4": "the travel sentence called up a schema for trips, so people filled in the smudged word as went; the setting changed what they read."
+     },
+     "off": "This source did not rely on what people already knew about the situation."
+    },
+    {
+     "id": "placebo",
+     "name": "placebo",
+     "def": "A placebo is an inactive treatment that can still change how people feel because they expect it to work.",
+     "links": {
+      "s2": "the sugar pill was a placebo, and patients who believed it was a pain reliever rated their pain lower, so their expectation changed what they felt."
+     },
+     "off": "No one in this source received an inactive treatment."
+    },
+    {
+     "id": "priming",
+     "name": "priming",
+     "def": "Priming is the activation of certain ideas or associations, often without awareness, that then shapes perception or memory.",
+     "links": {
+      "s1": "the row of letters was priming for the idea of letters, so the ambiguous figure was read as a B; what came before changed what people saw.",
+      "s4": "the words about travel were priming for travel ideas, so the smudged word was read as went; the setting changed what people read."
+     },
+     "off": "Nothing in this source came just before the stimulus to activate an idea."
+    },
+    {
+     "id": "sdt",
+     "name": "signal detection theory",
+     "def": "Signal detection theory says that detecting a faint stimulus depends on its strength and on the person’s expectations and decision criterion.",
+     "links": {
+      "s3": "by signal detection theory, expecting tones loosens the decision criterion, so the listeners said yes on more silent trials; expectation changed what they reported hearing."
+     },
+     "off": "This source did not ask people to detect a faint signal."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-perception",
+     "name": "perception",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-expectation",
+     "name": "expectation",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "The same wine, two prices",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A price tag may change how something tastes.",
+     "participants": "Forty adults (ages 21 to 60) in Sacramento, California, recruited through a newspaper ad.",
+     "n": 40,
+     "method": "Participants were randomly assigned to taste a wine labeled as costing $90 or the same wine labeled as costing $10. Each rated how much they liked it from 1 to 10.",
+     "detail": "Forty adults in Sacramento tasted one glass of wine.",
+     "vague": "the price made a difference.",
+     "res": "The wine labeled $90 was rated a mean of {m0}, and the same wine labeled $10 was rated {m1}.",
+     "ev": "adults who tasted a wine labeled $90 rated it higher ({m0}) than adults who tasted the same wine labeled $10 ({m1})",
+     "supports": [
+      "expect"
+     ],
+     "groups": [
+      {
+       "label": "Labeled $90"
+      },
+      {
+       "label": "Labeled $10"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4.6,
+      5.4
+     ],
+     "gap": [
+      1.2,
+      2.0
+     ],
+     "dec": 1,
+     "axis": "Mean liking rating (1 to 10)",
+     "did": "gave adults the same wine with a high or a low price label",
+     "measure": "reported perception",
+     "max": 10
+    },
+    {
+     "id": "s1",
+     "title": "Letters or numbers first",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "What we see just before may shape how we read an unclear figure.",
+     "participants": "Sixty university students (ages 18 to 23) at a college in Oregon.",
+     "n": 60,
+     "method": "Students were randomly assigned to see a row of letters (A, then the figure, then C) or a row of numbers (12, then the figure, then 14). The figure was the same ambiguous shape that can be read as B or as 13. Each wrote what the middle figure was.",
+     "detail": "Sixty college students in Oregon each looked at one short row of figures.",
+     "vague": "the row changed what they wrote.",
+     "res": "{m0}% of students who saw letters read the figure as B, compared with {m1}% of students who saw numbers.",
+     "ev": "students who saw the figure between letters read it as B far more often ({m0}%) than students who saw it between numbers ({m1}%)",
+     "supports": [
+      "expect",
+      "context"
+     ],
+     "groups": [
+      {
+       "label": "Between letters"
+      },
+      {
+       "label": "Between numbers"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      14,
+      22
+     ],
+     "gap": [
+      55,
+      65
+     ],
+     "dec": 0,
+     "axis": "Read the figure as B (%)",
+     "did": "showed students an unclear figure between letters or numbers",
+     "measure": "reported perception",
+     "max": 100
+    },
+    {
+     "id": "s2",
+     "title": "A pill described as a pain reliever",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Believing a treatment works may change how much pain people feel.",
+     "participants": "Fifty adults (ages 25 to 65) with long-lasting back pain at a clinic in Denver, Colorado.",
+     "n": 50,
+     "method": "Patients were randomly assigned to take a sugar pill described as a strong pain reliever or to take nothing. All were told before the study that some would get an inactive pill. An hour later each rated their pain from 0 to 10.",
+     "detail": "Fifty adults with back pain at a Denver clinic took part.",
+     "vague": "the pill helped.",
+     "res": "Patients who took nothing rated their pain at a mean of {m0}, and patients who took the pill described as a pain reliever rated it {m1}.",
+     "ev": "patients who took a sugar pill described as a pain reliever rated their pain lower ({m1}) than patients who took nothing ({m0})",
+     "supports": [
+      "expect"
+     ],
+     "groups": [
+      {
+       "label": "Took nothing"
+      },
+      {
+       "label": "Sugar pill"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4.2,
+      5.0
+     ],
+     "gap": [
+      1.0,
+      1.8
+     ],
+     "dec": 1,
+     "axis": "Mean pain rating (0 to 10)",
+     "did": "gave some patients a sugar pill described as a pain reliever",
+     "measure": "reported perception",
+     "max": 10
+    },
+    {
+     "id": "s3",
+     "title": "Expecting a tone",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Listeners differ in how sure they are that a faint tone will come.",
+     "participants": "Forty-five adults (ages 18 to 40) in a hearing lab in Atlanta, Georgia.",
+     "n": 45,
+     "method": "Before 100 trials of listening for a faint tone in static, each listener rated how often they expected the tone to play. On 50 trials no tone played. The researchers related the expectation rating to how often each listener said yes on those silent trials.",
+     "detail": "Forty-five adults in Atlanta listened for a faint tone in static.",
+     "vague": "expecting mattered.",
+     "res": "The correlation between how often listeners expected the tone and how often they said yes on silent trials was r = {r}.",
+     "ev": "listeners who expected the tone more often tended to say they heard it on more of the silent trials (r = {r})",
+     "supports": [
+      "expect"
+     ],
+     "x": {
+      "axis": "Expected the tone (rating, 1 to 10)",
+      "range": [
+       1,
+       10
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Said yes on silent trials (%)",
+      "range": [
+       0,
+       50
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related listeners’ expectations to their yes answers on silent trials",
+     "measure": "reported perception"
+    },
+    {
+     "id": "s4",
+     "title": "A smudged word in a sentence",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "The words around a smudged word may shape how it is read.",
+     "participants": "Fifty-four high school students (ages 15 to 17) in Milwaukee, Wisconsin, with parents’ permission.",
+     "n": 54,
+     "method": "Students were randomly assigned to read the same smudged word (which could be read as went or as want) inside a sentence about a trip, or on its own. Each wrote the word they read.",
+     "detail": "Fifty-four high school students in Milwaukee read one smudged word each.",
+     "vague": "the sentence changed the word.",
+     "res": "{m0}% of students who saw the word in the trip sentence read it as went, compared with {m1}% of students who saw it alone.",
+     "ev": "students who saw the smudged word inside a sentence about a trip read it as went more often ({m0}%) than students who saw it alone ({m1}%)",
+     "supports": [
+      "context"
+     ],
+     "groups": [
+      {
+       "label": "In a sentence"
+      },
+      {
+       "label": "On its own"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      38,
+      48
+     ],
+     "gap": [
+      30,
+      40
+     ],
+     "dec": 0,
+     "axis": "Read the word as went (%)",
+     "did": "showed students a smudged word inside a sentence or alone",
+     "measure": "reported perception",
+     "max": 100
+    }
+   ]
+  },
+  {
+   "id": "group-opinions",
+   "topic": "social-situations",
+   "title": "Groups, answers and opinions",
+   "question": "How can being in a group change people’s answers and opinions?",
+   "claims": [
+    {
+     "id": "conform",
+     "defensible": true,
+     "text": "People often change their answers or choices to match what others in a group do.",
+     "measures": [
+      "answers or choices"
+     ]
+    },
+    {
+     "id": "extreme",
+     "defensible": true,
+     "text": "Talking an issue over with people who agree can make opinions more extreme.",
+     "measures": [
+      "opinions"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "How groups and the opinions of their members relate to each other.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do groups really change what people say and think?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Everyone in a group always ends up agreeing with whatever the group says.",
+     "why": "Oversimplified: in every source some people did not go along, and no source studied every group. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "conformity",
+     "name": "conformity",
+     "def": "Conformity is changing behavior or beliefs to match a group.",
+     "links": {
+      "s0": "giving the same wrong answer as the group is conformity, and the participants with the group made more errors, so being in a group changed their answers.",
+      "s1": "moving one’s estimate toward what others said is conformity, so the participants who heard others changed their answers to match the group.",
+      "s4": "reusing towels because most guests do is conformity, so more guests changed their choice to match what others did."
+     },
+     "off": "This source measured how strongly people held an opinion, not whether they matched a group’s answer."
+    },
+    {
+     "id": "normative",
+     "name": "normative social influence",
+     "def": "Normative social influence is going along with a group to be accepted or to avoid standing out.",
+     "links": {
+      "s0": "wanting to avoid standing out against the whole group is normative social influence, which explains why participants gave the group’s wrong answer, so the group changed their answers.",
+      "s4": "the card told guests what most guests do, and normative social influence pushed them to fit in, so more of them reused towels; the group’s choice changed theirs."
+     },
+     "off": "In this source there was no one to fit in with or to be judged by."
+    },
+    {
+     "id": "informational",
+     "name": "informational social influence",
+     "def": "Informational social influence is going along with others because their answers seem to be good information.",
+     "links": {
+      "s1": "the dot’s movement was unclear, so others’ estimates seemed like useful information, informational social influence, and participants moved toward them; the group changed their answers.",
+      "s2": "in the discussion, students heard new arguments for the side they already favored, informational social influence, so their opinions grew more extreme."
+     },
+     "off": "In this source the right answer was clear, so other people’s answers gave no useful information."
+    },
+    {
+     "id": "polarization",
+     "name": "group polarization",
+     "def": "Group polarization is the strengthening of a group’s shared views through discussion.",
+     "links": {
+      "s2": "discussing the plan with like-minded classmates is the setting for group polarization, and the discussion groups’ ratings grew more extreme, so talking it over made opinions more extreme.",
+      "s3": "reading many posts from neighbors who shared their view is group polarization at work, so members who read more held more extreme views."
+     },
+     "off": "This source looked at single answers matched to a group, not shared views growing stronger through discussion."
+    },
+    {
+     "id": "confirmation",
+     "name": "confirmation bias",
+     "def": "Confirmation bias is the tendency to search for and favor information that fits what one already believes.",
+     "links": {
+      "s3": "members who kept reading posts that agreed with them were feeding their confirmation bias, and they rated their view more strongly, so discussion among people who agree made opinions more extreme."
+     },
+     "off": "No one in this source chose which information to seek out."
+    },
+    {
+     "id": "norm",
+     "name": "social norm",
+     "def": "A social norm is an understood rule for accepted behavior in a group.",
+     "links": {
+      "s4": "the card described a social norm, that most guests reuse towels, and guests who read it reused more, so the group’s behavior changed their choices."
+     },
+     "off": "This source did not tell people what was usual or expected in their group."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-social",
+     "name": "social influence",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-groups",
+     "name": "groups",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-sig",
+     "name": "statistical significance",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Line lengths with a wrong group",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "People may give an answer they can see is wrong when a group gives it.",
+     "participants": "Forty-eight university students (ages 18 to 22) at a university in Georgia.",
+     "n": 48,
+     "method": "Students were randomly assigned to judge which of three lines matched a target line, either alone or after five actors posing as participants all gave the same wrong answer aloud on most trials. Each made 12 judgments; the researchers counted errors. Students were told the true purpose afterward.",
+     "detail": "Forty-eight university students in Georgia each judged 12 sets of lines.",
+     "vague": "the group affected them.",
+     "res": "Students who answered after the group made a mean of {m0} errors out of 12, and students who answered alone made {m1}.",
+     "ev": "students who answered after a group gave the same wrong answer made more errors ({m0} of 12) than students who answered alone ({m1})",
+     "supports": [
+      "conform"
+     ],
+     "groups": [
+      {
+       "label": "After the group"
+      },
+      {
+       "label": "Alone"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      0.3,
+      0.8
+     ],
+     "gap": [
+      2.6,
+      3.6
+     ],
+     "dec": 1,
+     "axis": "Mean errors (out of 12)",
+     "did": "had students judge lines alone or after a group gave wrong answers",
+     "measure": "answers or choices",
+     "max": 12
+    },
+    {
+     "id": "s1",
+     "title": "How far did the light move?",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "When a task is unclear, people may lean on others’ answers.",
+     "participants": "Forty adults (ages 20 to 50) in Raleigh, North Carolina, recruited online.",
+     "n": 40,
+     "method": "In a dark room, a still dot of light seems to drift. Participants were randomly assigned to hear two other people’s estimates of how far it moved (actors who always said 20 cm) or to hear none, then gave their own estimate. The researchers recorded how far each estimate was from 20 cm.",
+     "detail": "Forty adults in Raleigh looked at a dot of light in a dark room.",
+     "vague": "hearing others changed things.",
+     "res": "Estimates were a mean of {m0} cm from 20 cm for participants who heard no one, and {m1} cm for participants who heard the others.",
+     "ev": "participants who heard others’ estimates gave estimates closer to theirs ({m1} cm away) than participants who heard no one ({m0} cm away)",
+     "supports": [
+      "conform"
+     ],
+     "groups": [
+      {
+       "label": "Heard no one"
+      },
+      {
+       "label": "Heard others"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      3,
+      5
+     ],
+     "gap": [
+      7,
+      11
+     ],
+     "dec": 0,
+     "axis": "Mean distance from the others’ estimate (cm)",
+     "did": "had adults estimate a light’s movement after hearing others or not",
+     "measure": "answers or choices"
+    },
+    {
+     "id": "s2",
+     "title": "Talking over a school plan",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Discussion among people who agree may push their views further.",
+     "participants": "Seventy-two high school students (ages 16 to 18) in Columbus, Ohio, who all favored a later school start, with parents’ permission.",
+     "n": 72,
+     "method": "Students were randomly assigned to discuss the later start for 20 minutes in groups of four who all favored it, or to think about it alone for 20 minutes. Each rated how strongly they favored it from 1 to 10 before and after; the researchers recorded the change.",
+     "detail": "Seventy-two high school students in Columbus who favored a later start took part.",
+     "vague": "talking changed their views.",
+     "res": "Ratings rose by a mean of {m0} points after group discussion and {m1} points after thinking alone.",
+     "ev": "students who discussed the plan with others who agreed raised their ratings more ({m0} points) than students who thought about it alone ({m1})",
+     "supports": [
+      "extreme"
+     ],
+     "groups": [
+      {
+       "label": "Group discussion"
+      },
+      {
+       "label": "Thought alone"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      0.1,
+      0.4
+     ],
+     "gap": [
+      1.0,
+      1.6
+     ],
+     "dec": 1,
+     "axis": "Mean change in rating (points)",
+     "did": "had students discuss a plan in like-minded groups or think alone",
+     "measure": "opinions",
+     "max": 9
+    },
+    {
+     "id": "s3",
+     "title": "Neighborhood forum posts",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Members of an online neighborhood forum read different numbers of posts about a park plan.",
+     "participants": "Fifty-five adults (ages 25 to 70) on a neighborhood forum in Austin, Texas.",
+     "n": 55,
+     "method": "For a month, the forum counted how many posts each member read from neighbors who shared their view on the park plan. Members then rated how strongly they held their view, from 1 to 10.",
+     "detail": "Fifty-five adults on an Austin neighborhood forum took part.",
+     "vague": "reading posts mattered.",
+     "res": "The correlation between the number of like-minded posts read and the strength of members’ views was r = {r}.",
+     "ev": "members who read more posts from neighbors who agreed with them tended to hold their view more strongly (r = {r})",
+     "supports": [
+      "extreme"
+     ],
+     "x": {
+      "axis": "Like-minded posts read in a month",
+      "range": [
+       0,
+       120
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Strength of view (1 to 10)",
+      "range": [
+       1,
+       10
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related forum members’ reading to the strength of their views",
+     "measure": "opinions"
+    },
+    {
+     "id": "s4",
+     "title": "A card in hotel rooms",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Learning what most people do may change what we do.",
+     "participants": "Ninety hotel guests (ages 20 to 75) at a hotel in Portland, Oregon.",
+     "n": 90,
+     "method": "Rooms were randomly assigned a card saying that most guests in the hotel reuse their towels or a card asking guests to help the environment. Staff recorded whether each guest reused a towel. Guest details were kept anonymous.",
+     "detail": "Ninety guests at a hotel in Portland took part.",
+     "vague": "the card worked.",
+     "res": "{m0}% of guests with the most-guests card reused a towel, compared with {m1}% of guests with the environment card.",
+     "ev": "guests whose card said most guests reuse towels reused them more often ({m0}%) than guests whose card asked them to help the environment ({m1}%)",
+     "supports": [
+      "conform"
+     ],
+     "groups": [
+      {
+       "label": "Most guests card"
+      },
+      {
+       "label": "Environment card"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      32,
+      40
+     ],
+     "gap": [
+      10,
+      16
+     ],
+     "dec": 0,
+     "axis": "Guests who reused a towel (%)",
+     "did": "gave hotel guests a card about what most guests do",
+     "measure": "answers or choices",
+     "max": 100
+    }
+   ]
+  },
+  {
+   "id": "learned-fear",
+   "topic": "classical-conditioning",
+   "title": "Learning to fear, and unlearning it",
+   "question": "Can experience teach people to fear or dislike something, and can that be undone?",
+   "claims": [
+    {
+     "id": "learn",
+     "defensible": true,
+     "text": "People can learn to fear or dislike something after it is paired with an unpleasant experience.",
+     "measures": [
+      "fear response",
+      "dislike"
+     ]
+    },
+    {
+     "id": "unlearn",
+     "defensible": true,
+     "text": "A learned fear can weaken when the feared thing keeps coming with nothing bad after it.",
+     "measures": [
+      "fear response"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "How fears and dislikes form and change over time.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Can a fear that was learned ever be unlearned?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Every fear a person has was learned, and any fear disappears after one safe meeting.",
+     "why": "Oversimplified: the sources show fears weakening over many safe exposures, not after one, and none shows that every fear is learned. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "classical",
+     "name": "classical conditioning",
+     "def": "Classical conditioning is learning in which a neutral stimulus comes to trigger a response after being paired with a stimulus that already triggers it.",
+     "links": {
+      "s0": "the tone was paired with a mild shock until the tone alone set off sweating, which is classical conditioning, so the pairing taught people to fear the tone.",
+      "s1": "a food followed by illness becomes disliked through classical conditioning, so people who had been sick after a food rated it lower; the bad experience taught a dislike.",
+      "s4": "dental visits paired with pain can make the dentist’s office itself trigger fear through classical conditioning, so adults with more painful visits feared the dentist more."
+     },
+     "off": "This source tested what happens to a fear after the pairing stops, not how the fear was learned."
+    },
+    {
+     "id": "cr",
+     "name": "conditioned response",
+     "def": "A conditioned response is a learned response to a once-neutral stimulus.",
+     "links": {
+      "s0": "after the pairings, sweating to the tone alone was a conditioned response, larger in the paired group, so the unpleasant experience taught a fear.",
+      "s4": "fear at the sight of a dentist’s chair is a conditioned response built from painful visits, so more painful visits went with more dental fear."
+     },
+     "off": "This source did not measure a response to a stimulus that had been paired with something unpleasant."
+    },
+    {
+     "id": "aversion",
+     "name": "taste aversion",
+     "def": "A taste aversion is a learned dislike of a food after it was followed by illness.",
+     "links": {
+      "s1": "getting sick after eating a food can create a taste aversion, so people rated foods that had made them sick lower, a dislike learned from one bad experience."
+     },
+     "off": "No one in this source got sick after eating something."
+    },
+    {
+     "id": "extinction",
+     "name": "extinction",
+     "def": "Extinction is the weakening of a learned response when the conditioned stimulus keeps coming without the unconditioned stimulus.",
+     "links": {
+      "s3": "playing the tone again and again with no shock is extinction, and the sweating to the tone shrank, so the learned fear weakened when nothing bad followed.",
+      "s2": "each safe step closer to the spider, with nothing bad happening, works by extinction, so the fear weakened and people could approach farther."
+     },
+     "off": "In this source the feared thing was never met again without the bad experience."
+    },
+    {
+     "id": "exposure",
+     "name": "exposure therapy",
+     "def": "Exposure therapy treats fears by having a person face the feared object or situation safely and repeatedly.",
+     "links": {
+      "s2": "meeting the spider again and again, safely, is exposure therapy, and the treated group could approach the spider much more closely, so the learned fear weakened."
+     },
+     "off": "No one in this source was treated by facing what they feared.",
+     "twin": "desens"
+    },
+    {
+     "id": "desens",
+     "name": "systematic desensitization",
+     "def": "Systematic desensitization pairs relaxation with gradually stronger exposure to what a person fears.",
+     "links": {
+      "s2": "moving step by step closer to the spider while staying calm is systematic desensitization, so the treated group could approach much farther; the learned fear weakened."
+     },
+     "off": "No one in this source was taught to relax while facing a fear step by step.",
+     "twin": "exposure"
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-fear",
+     "name": "fear",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-learning",
+     "name": "learning",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "A tone and a mild shock",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A sound paired with something unpleasant may come to trigger fear.",
+     "participants": "Forty adults (ages 19 to 35) at a university in Arizona, who agreed to mild shocks after a full description.",
+     "n": 40,
+     "method": "Participants were randomly assigned to hear a tone that was followed by a mild shock to the wrist ten times, or a tone and shocks at separate, unrelated times. Afterward the tone was played alone and skin sweating was measured.",
+     "detail": "Forty adults at a university in Arizona agreed to mild shocks.",
+     "vague": "the tone bothered them.",
+     "res": "To the tone alone, skin sweating rose by a mean of {m0} units in the paired group and {m1} units in the unpaired group.",
+     "ev": "adults who had heard the tone paired with a shock sweated more to the tone alone ({m0} units) than adults whose tones and shocks came apart ({m1})",
+     "supports": [
+      "learn"
+     ],
+     "groups": [
+      {
+       "label": "Paired"
+      },
+      {
+       "label": "Unpaired"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      0.3,
+      0.6
+     ],
+     "gap": [
+      0.9,
+      1.4
+     ],
+     "dec": 1,
+     "axis": "Mean rise in skin sweating (units)",
+     "did": "paired a tone with a mild shock for some adults",
+     "measure": "fear response"
+    },
+    {
+     "id": "s1",
+     "title": "Foods that once made people sick",
+     "kind": "means",
+     "design": "survey",
+     "intro": "A single bout of illness after a meal may change how a food is liked.",
+     "participants": "One hundred adults (ages 18 to 70) who answered an online survey in Ohio.",
+     "n": 100,
+     "method": "Each adult named a food they had eaten shortly before being sick and a similar food that had never made them sick, then rated how much they like each now, from 1 to 10.",
+     "detail": "One hundred adults in Ohio answered an online survey about foods.",
+     "vague": "being sick mattered.",
+     "res": "Foods that had never made people sick were rated a mean of {m0}, and foods eaten before being sick were rated {m1}.",
+     "ev": "adults rated foods they had eaten shortly before being sick lower ({m1}) than similar foods that had never made them sick ({m0})",
+     "supports": [
+      "learn"
+     ],
+     "groups": [
+      {
+       "label": "Never made them sick"
+      },
+      {
+       "label": "Eaten before being sick"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      3.4,
+      4.2
+     ],
+     "gap": [
+      2.4,
+      3.2
+     ],
+     "dec": 1,
+     "axis": "Mean liking rating (1 to 10)",
+     "did": "asked adults to rate foods that had once made them sick",
+     "measure": "dislike",
+     "max": 10
+    },
+    {
+     "id": "s2",
+     "title": "Step by step toward a spider",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Facing a feared animal safely may weaken the fear.",
+     "participants": "Thirty-six adults (ages 20 to 55) afraid of spiders, at a clinic in Atlanta, Georgia.",
+     "n": 36,
+     "method": "Adults were randomly assigned to six weekly sessions of moving step by step closer to a spider in a tank while staying calm, or to a waiting list. Afterward each walked toward the tank until they wanted to stop; the researchers recorded how many of 12 marked steps they took.",
+     "detail": "Thirty-six adults afraid of spiders took part at a clinic in Atlanta.",
+     "vague": "the sessions helped.",
+     "res": "After the sessions, the treated group took a mean of {m0} of 12 steps toward the spider, and the waiting group took {m1}.",
+     "ev": "adults who had six sessions of moving closer to a spider walked farther toward it ({m0} of 12 steps) than adults on a waiting list ({m1})",
+     "supports": [
+      "unlearn"
+     ],
+     "groups": [
+      {
+       "label": "Sessions"
+      },
+      {
+       "label": "Waiting list"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      2.5,
+      4.0
+     ],
+     "gap": [
+      4.5,
+      6.0
+     ],
+     "dec": 1,
+     "axis": "Mean steps taken toward the spider (of 12)",
+     "did": "gave some adults sessions of moving closer to a spider",
+     "measure": "fear response",
+     "max": 12
+    },
+    {
+     "id": "s3",
+     "title": "The tone without the shock",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A learned fear may fade when the warning sign stops being followed by anything bad.",
+     "participants": "Forty-four adults (ages 19 to 40) at a university in Colorado, who agreed to mild shocks after a full description.",
+     "n": 44,
+     "method": "All participants first learned to fear a tone that was followed by a mild shock. They were then randomly assigned to hear the tone 20 more times with no shock or to rest quietly. Finally the tone was played and skin sweating was measured.",
+     "detail": "Forty-four adults at a university in Colorado agreed to mild shocks.",
+     "vague": "the fear changed.",
+     "res": "To the final tone, skin sweating rose by a mean of {m0} units in the rest group and {m1} units in the group that heard the tone without shocks.",
+     "ev": "adults who heard the tone 20 more times with no shock sweated less to it ({m1} units) than adults who rested ({m0})",
+     "supports": [
+      "unlearn"
+     ],
+     "groups": [
+      {
+       "label": "Rested"
+      },
+      {
+       "label": "Tone without shock"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      0.3,
+      0.5
+     ],
+     "gap": [
+      0.6,
+      1.0
+     ],
+     "dec": 1,
+     "axis": "Mean rise in skin sweating (units)",
+     "did": "played the feared tone again without the shock for some adults",
+     "measure": "fear response"
+    },
+    {
+     "id": "s4",
+     "title": "Painful dental visits and dental fear",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Adults differ in how many painful dental visits they remember from childhood.",
+     "participants": "Sixty adults (ages 25 to 60) at two dental offices in Denver, Colorado.",
+     "n": 60,
+     "method": "Each adult reported how many painful dental visits they remembered from childhood and filled out a dental fear scale from 0 to 40. The researchers related the two.",
+     "detail": "Sixty adults at two dental offices in Denver filled out a short form.",
+     "vague": "their visits mattered.",
+     "res": "The correlation between remembered painful visits and dental fear was r = {r}.",
+     "ev": "adults who remembered more painful dental visits from childhood tended to score higher on dental fear (r = {r})",
+     "supports": [
+      "learn"
+     ],
+     "x": {
+      "axis": "Painful visits remembered",
+      "range": [
+       0,
+       10
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Dental fear score (0 to 40)",
+      "range": [
+       0,
+       40
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related adults’ painful childhood dental visits to their dental fear",
+     "measure": "fear response"
+    }
+   ]
+  },
+  {
+   "id": "stress-health",
+   "topic": "health-psychology",
+   "title": "Stress and the body’s health",
+   "question": "Can long-lasting stress affect physical health?",
+   "claims": [
+    {
+     "id": "ill",
+     "defensible": true,
+     "text": "Long-lasting stress can make people more likely to get sick.",
+     "measures": [
+      "illness"
+     ]
+    },
+    {
+     "id": "heal",
+     "defensible": true,
+     "text": "Ongoing stress can slow the body’s healing.",
+     "measures": [
+      "healing"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "The relationship between stress and the health of the body.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Does stress really make people physically sick?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Stress is the cause of every illness, and people with no stress never get sick.",
+     "why": "Oversimplified: the sources show a higher chance of illness, not a single cause, and every group got sick sometimes. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "gas",
+     "name": "general adaptation syndrome",
+     "def": "The general adaptation syndrome is the body’s three-stage response to long-lasting stress: alarm, resistance and exhaustion.",
+     "links": {
+      "s0": "weeks of high stress can wear the body into the exhaustion stage of the general adaptation syndrome, when resistance to illness drops, so more of the highly stressed volunteers caught a cold.",
+      "s1": "a steady pile of hassles keeps the body under stress over months, and the general adaptation syndrome predicts worn-down resistance in that exhaustion stage, so students with more hassles were sick more often.",
+      "s2": "years of caregiving keep the body in long-lasting stress, which the general adaptation syndrome links to a worn-down exhaustion stage, so the caregivers’ wounds healed more slowly.",
+      "s4": "months of job strain can push the body toward the exhaustion stage of the general adaptation syndrome, so nurses with more burnout had more infections."
+     },
+     "off": "This source changed how people handled stress after surgery, not how long-lasting stress wears the body down."
+    },
+    {
+     "id": "endocrine",
+     "name": "endocrine system",
+     "def": "The endocrine system is the set of glands that release hormones into the bloodstream, including the stress hormones from the adrenal glands.",
+     "links": {
+      "s2": "under ongoing stress the endocrine system keeps releasing stress hormones that slow repair, so the caregivers’ wounds took longer to heal.",
+      "s3": "lowering stress calms the endocrine system’s release of stress hormones, which slow repair, so the patients who learned relaxation recovered sooner; stress slows healing.",
+      "s0": "high stress keeps the endocrine system releasing stress hormones that weaken the immune response, so more of the stressed volunteers developed a cold."
+     },
+     "off": "This source did not involve a stressor that would keep stress hormones high."
+    },
+    {
+     "id": "hassles",
+     "name": "daily hassles",
+     "def": "Daily hassles are small, everyday irritations, such as traffic or lost keys, that add up to stress.",
+     "links": {
+      "s1": "students who counted more daily hassles carried more everyday stress, and they had more sick days, so ongoing stress went with getting sick more often."
+     },
+     "off": "This source did not count small everyday irritations."
+    },
+    {
+     "id": "burnout",
+     "name": "burnout",
+     "def": "Burnout is physical and emotional exhaustion from long-lasting stress, often at work.",
+     "links": {
+      "s4": "nurses with higher burnout scores were more worn out by long-lasting work stress, and they had more infections, so ongoing stress went with getting sick more often."
+     },
+     "off": "This source did not measure exhaustion from work."
+    },
+    {
+     "id": "coping",
+     "name": "emotion-focused coping",
+     "def": "Emotion-focused coping means managing the feelings a stressor causes.",
+     "links": {
+      "s3": "the relaxation training taught emotion-focused coping, calming the worry around surgery, and those patients recovered sooner, so less stress meant faster healing."
+     },
+     "off": "No one in this source was taught a way to manage stress."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-stress",
+     "name": "stress",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-health",
+     "name": "health",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-sig",
+     "name": "statistical significance",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Stress and catching a cold",
+     "kind": "means",
+     "design": "correlational",
+     "intro": "People under heavy stress may be more likely to catch a cold.",
+     "participants": "Eighty healthy adults (ages 18 to 55) in Pittsburgh, Pennsylvania, who agreed to be exposed to a mild cold virus after a full description.",
+     "n": 80,
+     "method": "Each adult filled out a stress scale about the past month and was sorted into a high-stress or a low-stress group by score. All were then given nose drops with a mild cold virus and stayed in a hotel for five days while doctors checked who developed a cold. Nobody was assigned to a stress level.",
+     "detail": "Eighty healthy adults in Pittsburgh stayed in a hotel for five days.",
+     "vague": "stress made a difference.",
+     "res": "{m0}% of the high-stress group developed a cold, compared with {m1}% of the low-stress group.",
+     "ev": "adults with high stress scores developed a cold more often after the virus ({m0}%) than adults with low stress scores ({m1}%)",
+     "supports": [
+      "ill"
+     ],
+     "groups": [
+      {
+       "label": "High stress"
+      },
+      {
+       "label": "Low stress"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      25,
+      32
+     ],
+     "gap": [
+      15,
+      22
+     ],
+     "dec": 0,
+     "axis": "Developed a cold (%)",
+     "did": "exposed adults with high or low stress to a mild cold virus",
+     "measure": "illness",
+     "max": 100
+    },
+    {
+     "id": "s1",
+     "title": "Daily hassles and sick days",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Students differ in how many small irritations fill their week.",
+     "participants": "Sixty-five university students (ages 18 to 24) at a university in Ohio.",
+     "n": 65,
+     "method": "For one semester, students logged their daily hassles each week and the number of days they were sick. The researchers related the average weekly hassles to sick days.",
+     "detail": "Sixty-five university students in Ohio kept a weekly log for a semester.",
+     "vague": "hassles mattered.",
+     "res": "The correlation between weekly hassles and sick days was r = {r}.",
+     "ev": "students who logged more daily hassles a week tended to have more sick days that semester (r = {r})",
+     "supports": [
+      "ill"
+     ],
+     "x": {
+      "axis": "Hassles logged a week",
+      "range": [
+       0,
+       30
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Sick days in the semester",
+      "range": [
+       0,
+       14
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related students’ weekly hassles to their sick days",
+     "measure": "illness"
+    },
+    {
+     "id": "s2",
+     "title": "Caregivers and a small wound",
+     "kind": "means",
+     "design": "correlational",
+     "intro": "Years of caring for a sick relative may slow the body’s repairs.",
+     "participants": "Forty-two adults (ages 50 to 75) in Columbus, Ohio, who agreed to a tiny skin wound after a full description.",
+     "n": 42,
+     "method": "Half the adults were caring for a relative with dementia; the others were matched in age and income but were not caregivers. A doctor made a tiny wound on each adult’s arm and checked it daily until it healed. Nobody was assigned to be a caregiver.",
+     "detail": "Forty-two adults in Columbus each had a tiny wound on the arm checked daily.",
+     "vague": "caregiving made a difference.",
+     "res": "The wounds of caregivers took a mean of {m0} days to heal, and the wounds of non-caregivers took {m1} days.",
+     "ev": "caregivers’ wounds took longer to heal ({m0} days) than the wounds of similar adults who were not caregivers ({m1} days)",
+     "supports": [
+      "heal"
+     ],
+     "groups": [
+      {
+       "label": "Caregivers"
+      },
+      {
+       "label": "Not caregivers"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      38,
+      41
+     ],
+     "gap": [
+      7,
+      10
+     ],
+     "dec": 0,
+     "axis": "Mean days to heal",
+     "did": "compared wound healing in caregivers and non-caregivers",
+     "measure": "healing"
+    },
+    {
+     "id": "s3",
+     "title": "Relaxation before surgery",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Learning to calm down before surgery may speed recovery.",
+     "participants": "Fifty adults (ages 30 to 70) having minor surgery at a hospital in Raleigh, North Carolina.",
+     "n": 50,
+     "method": "Patients were randomly assigned to two relaxation and coping sessions before minor surgery or to usual care. Doctors who did not know the groups recorded how many days each patient took to recover.",
+     "detail": "Fifty adults having minor surgery in Raleigh took part.",
+     "vague": "the sessions helped.",
+     "res": "Patients with usual care took a mean of {m0} days to recover, and patients who had the relaxation sessions took {m1} days.",
+     "ev": "patients who had relaxation sessions before surgery recovered in fewer days ({m1}) than patients with usual care ({m0})",
+     "supports": [
+      "heal"
+     ],
+     "groups": [
+      {
+       "label": "Usual care"
+      },
+      {
+       "label": "Relaxation"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      7.0,
+      8.0
+     ],
+     "gap": [
+      1.2,
+      2.0
+     ],
+     "dec": 1,
+     "axis": "Mean days to recover",
+     "did": "gave some patients relaxation sessions before surgery",
+     "measure": "healing"
+    },
+    {
+     "id": "s4",
+     "title": "Burnout and infections in nurses",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Nurses differ in how worn out they feel by their work.",
+     "participants": "Seventy nurses (ages 24 to 60) at three hospitals in Milwaukee, Wisconsin.",
+     "n": 70,
+     "method": "Each nurse filled out a burnout scale from 0 to 50, and hospital records gave the number of infections each nurse had in the next year. Names were replaced by code numbers.",
+     "detail": "Seventy nurses at three hospitals in Milwaukee took part.",
+     "vague": "burnout mattered.",
+     "res": "The correlation between burnout scores and infections in the next year was r = {r}.",
+     "ev": "nurses with higher burnout scores tended to have more infections in the next year (r = {r})",
+     "supports": [
+      "ill"
+     ],
+     "x": {
+      "axis": "Burnout score (0 to 50)",
+      "range": [
+       0,
+       50
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Infections in the next year",
+      "range": [
+       0,
+       8
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related nurses’ burnout scores to their infections",
+     "measure": "illness"
+    }
+   ]
+  },
+  {
+   "id": "consequences",
+   "topic": "operant-conditioning",
+   "title": "Consequences and behavior",
+   "question": "How do the consequences of a behavior change how often people do it?",
+   "claims": [
+    {
+     "id": "reinforce",
+     "defensible": true,
+     "text": "Behaviors that are followed by rewards tend to happen more often.",
+     "measures": [
+      "behavior"
+     ]
+    },
+    {
+     "id": "schedule",
+     "defensible": true,
+     "text": "Behaviors rewarded only some of the time keep going longer after the rewards stop.",
+     "measures": [
+      "behavior after rewards stop"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "How rewards and consequences relate to what people do.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do rewards really change how people behave?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "Any behavior that is rewarded even once will continue forever.",
+     "why": "Oversimplified: in every source the behavior faded after rewards stopped, just more slowly in some groups. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "posreinf",
+     "name": "positive reinforcement",
+     "def": "Positive reinforcement strengthens a behavior by adding something pleasant after it.",
+     "links": {
+      "s0": "praise after each toy put away is positive reinforcement, and the praised children put away more toys, so a reward made the behavior happen more often.",
+      "s1": "tokens given for staying on task are positive reinforcement, so students in the token classes stayed on task more; rewarded behavior became more frequent.",
+      "s4": "specific praise from a manager is positive reinforcement for extra effort, so employees praised more often completed more voluntary training."
+     },
+     "off": "This source looked at what happens after rewards stop, not at adding a reward."
+    },
+    {
+     "id": "effect",
+     "name": "law of effect",
+     "def": "The law of effect says that behaviors followed by satisfying results become more likely.",
+     "links": {
+      "s0": "putting toys away was followed by a satisfying result, praise, and by the law of effect that behavior became more likely, so the praised children did it more.",
+      "s4": "by the law of effect, effort that is followed by praise becomes more likely, so employees praised more often took more voluntary training."
+     },
+     "off": "This source compared reward schedules, not whether a satisfying result follows a behavior."
+    },
+    {
+     "id": "token",
+     "name": "token economy",
+     "def": "A token economy gives tokens for desired behavior that can later be traded for rewards.",
+     "links": {
+      "s1": "the classes ran a token economy, with tokens for staying on task traded for prizes, and those students stayed on task more, so the reward made the behavior more frequent."
+     },
+     "off": "No tokens or points were traded for rewards in this source."
+    },
+    {
+     "id": "partial",
+     "name": "partial reinforcement",
+     "def": "Partial reinforcement rewards a behavior only some of the time, which makes it harder to extinguish.",
+     "links": {
+      "s2": "players rewarded at random were on partial reinforcement, which resists extinction, so they kept playing more rounds after the rewards stopped.",
+      "s3": "badges after an unpredictable number of books are partial reinforcement, which resists extinction, so those students kept reading longer after the badges ended."
+     },
+     "off": "Every behavior in this source was either always rewarded or never compared across schedules."
+    },
+    {
+     "id": "vr",
+     "name": "variable-ratio schedule",
+     "def": "A variable-ratio schedule rewards a behavior after an unpredictable number of responses.",
+     "links": {
+      "s2": "a prize after an unpredictable number of rounds is a variable-ratio schedule, which makes a behavior very hard to stop, so those players kept going longer after the prizes ended.",
+      "s3": "a badge after an unpredictable number of books is a variable-ratio schedule, which makes reading hard to stop, so those children kept reading longer after the badges ended."
+     },
+     "off": "Rewards in this source did not depend on an unpredictable number of responses."
+    },
+    {
+     "id": "extinction",
+     "name": "extinction",
+     "def": "Extinction is the weakening of a behavior when it is no longer reinforced.",
+     "links": {
+      "s2": "when the prizes stopped, extinction began, and it was slower for players rewarded at random, so behaviors rewarded only some of the time kept going longer.",
+      "s3": "once the badges stopped, reading went through extinction, more slowly for children given badges after an unpredictable number of books, so the partly rewarded behavior lasted longer."
+     },
+     "off": "Rewards never stopped in this source, so nothing was extinguished."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-reward",
+     "name": "reward",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-behavior",
+     "name": "behavior",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Praise for putting toys away",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Praise after a behavior may make children do it more.",
+     "participants": "Forty-four children (ages 4 to 5) at three preschools in Austin, Texas, with parents’ permission.",
+     "n": 44,
+     "method": "Children were randomly assigned to be praised each time they put a toy away during cleanup or to get no comment. On the fifth day, staff counted the toys each child put away.",
+     "detail": "Forty-four preschool children in Austin took part with parents’ permission.",
+     "vague": "praise helped.",
+     "res": "Praised children put away a mean of {m0} toys, and children who got no comment put away {m1}.",
+     "ev": "children who were praised for putting toys away put away more toys ({m0}) than children who got no comment ({m1})",
+     "supports": [
+      "reinforce"
+     ],
+     "groups": [
+      {
+       "label": "Praised"
+      },
+      {
+       "label": "No comment"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      4,
+      6
+     ],
+     "gap": [
+      3,
+      5
+     ],
+     "dec": 0,
+     "axis": "Mean toys put away",
+     "did": "praised some children for putting toys away",
+     "measure": "behavior"
+    },
+    {
+     "id": "s1",
+     "title": "Tokens in middle school classes",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Tokens that can be traded for prizes may keep students on task.",
+     "participants": "Ninety-six students (ages 11 to 13) in eight classes at a middle school in Sacramento, California, with parents’ permission.",
+     "n": 96,
+     "method": "Classes were randomly assigned to earn tokens for staying on task, traded on Fridays for small prizes, or to run as usual. Observers recorded the percent of time each student was on task.",
+     "detail": "Ninety-six students in eight Sacramento classes took part with parents’ permission.",
+     "vague": "the tokens worked.",
+     "res": "Students in token classes were on task a mean of {m0}% of the time, and students in usual classes {m1}%.",
+     "ev": "students in classes that earned tokens for staying on task were on task more of the time ({m0}%) than students in usual classes ({m1}%)",
+     "supports": [
+      "reinforce"
+     ],
+     "groups": [
+      {
+       "label": "Token classes"
+      },
+      {
+       "label": "Usual classes"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      58,
+      66
+     ],
+     "gap": [
+      12,
+      18
+     ],
+     "dec": 0,
+     "axis": "Mean time on task (%)",
+     "did": "gave some classes tokens for staying on task",
+     "measure": "behavior",
+     "max": 100
+    },
+    {
+     "id": "s2",
+     "title": "Prizes in a computer game",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Prizes that come unpredictably may keep people playing.",
+     "participants": "Sixty adults (ages 18 to 40) at a university in Georgia.",
+     "n": 60,
+     "method": "Players were randomly assigned to win a prize after every round of a computer game or after an unpredictable number of rounds (four on average). Then prizes stopped for everyone, and the researchers counted how many more rounds each person chose to play.",
+     "detail": "Sixty adults at a university in Georgia played a computer game.",
+     "vague": "the prizes mattered.",
+     "res": "After the prizes stopped, players rewarded after an unpredictable number of rounds played a mean of {m0} more rounds, and players rewarded after every round played {m1}.",
+     "ev": "players who had won prizes after an unpredictable number of rounds kept playing more rounds after prizes stopped ({m0}) than players rewarded after every round ({m1})",
+     "supports": [
+      "schedule"
+     ],
+     "groups": [
+      {
+       "label": "Unpredictable prizes"
+      },
+      {
+       "label": "Prize every round"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      8,
+      12
+     ],
+     "gap": [
+      8,
+      14
+     ],
+     "dec": 0,
+     "axis": "Mean rounds played after prizes stopped",
+     "did": "rewarded game players after every round or after an unpredictable number",
+     "measure": "behavior after rewards stop"
+    },
+    {
+     "id": "s3",
+     "title": "Reading badges",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Badges that come at unpredictable times may keep reading going.",
+     "participants": "Seventy children (ages 9 to 11) using a reading app at four schools in Raleigh, North Carolina, with parents’ permission.",
+     "n": 70,
+     "method": "Children were randomly assigned to earn a badge for every book they finished or after an unpredictable number of books (three on average). After six weeks the badges stopped, and the app recorded how many books each child read in the next month.",
+     "detail": "Seventy children at four schools in Raleigh used a reading app.",
+     "vague": "the badges mattered.",
+     "res": "In the month after the badges stopped, children who got badges after an unpredictable number of books read a mean of {m0} books, and children who got a badge for every book read {m1}.",
+     "ev": "children who had earned badges after an unpredictable number of books read more books after the badges stopped ({m0}) than children who earned a badge for every book ({m1})",
+     "supports": [
+      "schedule"
+     ],
+     "groups": [
+      {
+       "label": "Unpredictable badges"
+      },
+      {
+       "label": "Badge every book"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      2.0,
+      2.8
+     ],
+     "gap": [
+      1.2,
+      2.0
+     ],
+     "dec": 1,
+     "axis": "Mean books read in the month after",
+     "did": "gave children reading badges for every book or after an unpredictable number",
+     "measure": "behavior after rewards stop"
+    },
+    {
+     "id": "s4",
+     "title": "Praise at work and extra training",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "Managers differ in how often they praise their employees’ specific efforts.",
+     "participants": "Sixty employees (ages 22 to 60) at a company in Denver, Colorado.",
+     "n": 60,
+     "method": "Each employee reported how many times a month their manager praised a specific effort, and company records gave how many hours of voluntary training they completed that year. Answers were kept confidential.",
+     "detail": "Sixty employees at a company in Denver took part.",
+     "vague": "praise mattered.",
+     "res": "The correlation between monthly praise and hours of voluntary training was r = {r}.",
+     "ev": "employees who were praised for specific efforts more often tended to complete more hours of voluntary training (r = {r})",
+     "supports": [
+      "reinforce"
+     ],
+     "x": {
+      "axis": "Times praised a month",
+      "range": [
+       0,
+       12
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Voluntary training (hours)",
+      "range": [
+       0,
+       40
+      ],
+      "dec": 0
+     },
+     "direction": 1,
+     "did": "related employees’ praise from managers to their voluntary training",
+     "measure": "behavior"
+    }
+   ]
+  },
+  {
+   "id": "attention-notice",
+   "topic": "perception",
+   "title": "What we notice and what we miss",
+   "question": "Do people notice what happens right in front of them?",
+   "claims": [
+    {
+     "id": "miss",
+     "defensible": true,
+     "text": "People often fail to notice things they are not paying attention to.",
+     "measures": [
+      "noticing"
+     ]
+    },
+    {
+     "id": "busy",
+     "defensible": true,
+     "text": "A demanding task makes people less likely to notice unexpected things.",
+     "measures": [
+      "noticing"
+     ]
+    },
+    {
+     "id": "topic",
+     "defensible": false,
+     "text": "What people notice and what they miss in everyday life.",
+     "why": "This names the topic but takes no position. A claim is a statement the sources can support."
+    },
+    {
+     "id": "question",
+     "defensible": false,
+     "text": "Do people really miss things that are right in front of them?",
+     "why": "A question is not a claim. Answer it: say what the sources show."
+    },
+    {
+     "id": "always",
+     "defensible": false,
+     "text": "People never see anything they are not looking for.",
+     "why": "Oversimplified: in every source some people did notice the unexpected event. Make a claim the sources can defend."
+    },
+    {
+     "id": "summary",
+     "defensible": false,
+     "summaryOf": true,
+     "why": "This summarizes a source’s method. A claim answers the question in your own words."
+    }
+   ],
+   "concepts": [
+    {
+     "id": "inattentional",
+     "name": "inattentional blindness",
+     "def": "Inattentional blindness is failing to see an object that is in plain view because attention is elsewhere.",
+     "links": {
+      "s0": "with attention on counting passes, many viewers missed the person in the costume, which is inattentional blindness, so people failed to notice what they were not attending to.",
+      "s1": "drivers on the phone looked right at billboards but did not see them, inattentional blindness, so a demanding task made them notice less.",
+      "s2": "walkers talking on the phone often missed the clown in plain view, inattentional blindness, so people failed to notice what they were not attending to."
+     },
+     "off": "In this source people searched for something they were told to look for."
+    },
+    {
+     "id": "selective",
+     "name": "selective attention",
+     "def": "Selective attention is focusing awareness on one part of what the senses take in.",
+     "links": {
+      "s0": "counting passes held viewers’ selective attention on the players in white, so fewer of them noticed the costumed person walking through.",
+      "s2": "the phone call held the walkers’ selective attention, so fewer of them noticed the clown riding past.",
+      "s4": "juggling more tasks pulled selective attention onto those tasks, so workers noticed fewer of the unexpected alerts."
+     },
+     "off": "This source measured how fast people found a change they were searching for."
+    },
+    {
+     "id": "load",
+     "name": "cognitive load",
+     "def": "Cognitive load is the amount of mental effort a task demands of working memory.",
+     "links": {
+      "s1": "a phone conversation adds cognitive load while driving, so the drivers on the phone recognized fewer billboards; the demanding task made them notice less.",
+      "s3": "holding seven digits in mind adds cognitive load, so participants took longer to spot the change; the demanding task slowed noticing.",
+      "s4": "more tasks at once means more cognitive load, so workers juggling more tasks noticed fewer alerts."
+     },
+     "off": "This source did not add a second task that took up mental effort."
+    },
+    {
+     "id": "change",
+     "name": "change blindness",
+     "def": "Change blindness is failing to notice a change in a scene.",
+     "links": {
+      "s3": "taking many seconds to spot a change between two flickering pictures is change blindness, and it was worse under a memory task, so the demanding task made people slower to notice."
+     },
+     "off": "No scene in this source changed while people looked at it."
+    },
+    {
+     "id": "wm",
+     "name": "working memory",
+     "def": "Working memory holds and works with a small amount of information at once.",
+     "links": {
+      "s3": "the seven digits filled up working memory, leaving less room to compare the two pictures, so participants took longer to notice the change; a demanding task slowed noticing."
+     },
+     "off": "This source did not fill up people’s short-term mental workspace."
+    }
+   ],
+   "restricted": [
+    {
+     "id": "r-attention",
+     "name": "attention",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-awareness",
+     "name": "awareness",
+     "kind": "topic",
+     "why": "is the question’s own topic"
+    },
+    {
+     "id": "r-assign",
+     "name": "random assignment",
+     "kind": "research",
+     "why": "is a research methods term"
+    },
+    {
+     "id": "r-mean",
+     "name": "the mean",
+     "kind": "research",
+     "why": "is a statistics term"
+    },
+    {
+     "id": "r-corr",
+     "name": "correlation",
+     "kind": "research",
+     "why": "is a statistics term"
+    }
+   ],
+   "pool": [
+    {
+     "id": "s0",
+     "title": "Counting passes",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Focusing on one task may make people miss something obvious.",
+     "participants": "Sixty university students (ages 18 to 23) at a university in Vermont.",
+     "n": 60,
+     "method": "Students were randomly assigned to watch a one-minute video of people passing basketballs and count the passes by the team in white, or to watch the same video with no task. Halfway through, a person in a gorilla costume walked through the scene. Afterward each was asked whether they had seen anything unusual.",
+     "detail": "Sixty university students in Vermont watched one short video.",
+     "vague": "counting changed things.",
+     "res": "{m0}% of students who just watched noticed the costumed person, compared with {m1}% of students who counted passes.",
+     "ev": "students who counted passes noticed the person in the gorilla costume less often ({m1}%) than students who just watched ({m0}%)",
+     "supports": [
+      "miss",
+      "busy"
+     ],
+     "groups": [
+      {
+       "label": "Just watched"
+      },
+      {
+       "label": "Counted passes"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      38,
+      48
+     ],
+     "gap": [
+      35,
+      45
+     ],
+     "dec": 0,
+     "axis": "Noticed the costumed person (%)",
+     "did": "had students count basketball passes or just watch a video",
+     "measure": "noticing",
+     "max": 100
+    },
+    {
+     "id": "s1",
+     "title": "Billboards and phone calls",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "A phone conversation may change what drivers take in.",
+     "participants": "Forty adults (ages 21 to 55) with driver’s licenses at a lab in Columbus, Ohio.",
+     "n": 40,
+     "method": "Drivers were randomly assigned to drive a simulator route while talking on a hands-free phone or with no call. Afterward each was shown 20 billboards, 10 of which had been along the route, and asked which they had passed; the researchers counted the ones correctly recognized.",
+     "detail": "Forty licensed drivers in Columbus drove one simulator route.",
+     "vague": "the call made a difference.",
+     "res": "Drivers with no call recognized a mean of {m0} of 10 roadside billboards, and drivers on the phone recognized {m1}.",
+     "ev": "drivers who talked on a hands-free phone recognized fewer roadside billboards ({m1} of 10) than drivers with no call ({m0})",
+     "supports": [
+      "miss",
+      "busy"
+     ],
+     "groups": [
+      {
+       "label": "No call"
+      },
+      {
+       "label": "On the phone"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      3.6,
+      4.6
+     ],
+     "gap": [
+      2.0,
+      3.0
+     ],
+     "dec": 1,
+     "axis": "Mean billboards recognized (of 10)",
+     "did": "had some drivers talk on a hands-free phone in a driving simulator",
+     "measure": "noticing",
+     "max": 10
+    },
+    {
+     "id": "s2",
+     "title": "A clown on a unicycle",
+     "kind": "means",
+     "design": "naturalistic",
+     "intro": "People walking while on the phone may miss something unusual.",
+     "participants": "One hundred adults (ages about 18 to 70, as judged by observers) crossing a public square at a university in Atlanta, Georgia.",
+     "n": 100,
+     "method": "Observers watched people crossing a busy square while a clown rode a unicycle nearby. They then stopped walkers who had been talking on a phone and walkers who had not, and asked whether they had seen anything unusual. No names were recorded.",
+     "detail": "Observers stopped one hundred people crossing a public square in Atlanta.",
+     "vague": "phones made a difference.",
+     "res": "{m0}% of walkers not on a phone noticed the clown, compared with {m1}% of walkers talking on a phone.",
+     "ev": "people walking while talking on a phone noticed the clown less often ({m1}%) than people not on a phone ({m0}%)",
+     "supports": [
+      "miss",
+      "busy"
+     ],
+     "groups": [
+      {
+       "label": "Not on a phone"
+      },
+      {
+       "label": "On a phone"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      22,
+      30
+     ],
+     "gap": [
+      22,
+      30
+     ],
+     "dec": 0,
+     "axis": "Noticed the clown (%)",
+     "did": "asked people crossing a square whether they had seen a clown",
+     "measure": "noticing",
+     "max": 100
+    },
+    {
+     "id": "s3",
+     "title": "Spot the change",
+     "kind": "means",
+     "design": "experiment",
+     "intro": "Keeping something in mind may make a change harder to see.",
+     "participants": "Forty-eight adults (ages 18 to 45) recruited at a library in Portland, Oregon.",
+     "n": 48,
+     "method": "Participants looked at two versions of a photo flickering back and forth that differed in one detail. They were randomly assigned to keep seven digits in mind while searching or to search with nothing to remember. The researchers timed how many seconds each took to spot the change.",
+     "detail": "Forty-eight adults recruited at a library in Portland searched photos.",
+     "vague": "remembering digits mattered.",
+     "res": "Participants holding digits in mind took a mean of {m0} seconds to spot the change, and participants with nothing to remember took {m1} seconds.",
+     "ev": "adults who kept seven digits in mind took longer to spot the change ({m0} seconds) than adults with nothing to remember ({m1})",
+     "supports": [
+      "busy"
+     ],
+     "groups": [
+      {
+       "label": "Holding digits"
+      },
+      {
+       "label": "Nothing to remember"
+      }
+     ],
+     "hi": 0,
+     "lo": 1,
+     "base": [
+      9,
+      13
+     ],
+     "gap": [
+      5,
+      9
+     ],
+     "dec": 0,
+     "axis": "Mean seconds to spot the change",
+     "did": "had some adults keep digits in mind while searching for a change",
+     "measure": "noticing"
+    },
+    {
+     "id": "s4",
+     "title": "Juggling tasks at work",
+     "kind": "r",
+     "design": "correlational",
+     "intro": "In a busy office simulation, workers juggle different numbers of tasks at once.",
+     "participants": "Fifty office workers (ages 22 to 60) at a company in Austin, Texas.",
+     "n": 50,
+     "method": "During a one-hour office simulation, the researchers recorded how many tasks each worker had open at once on average and how many of ten unexpected alerts in the corner of the screen each worker noticed.",
+     "detail": "Fifty office workers in Austin took part in a one-hour simulation.",
+     "vague": "busy workers missed things.",
+     "res": "The correlation between the number of tasks open at once and the alerts noticed was r = {r}.",
+     "ev": "workers who had more tasks open at once tended to notice fewer of the unexpected alerts (r = {r})",
+     "supports": [
+      "busy"
+     ],
+     "x": {
+      "axis": "Tasks open at once (average)",
+      "range": [
+       1,
+       8
+      ],
+      "dec": 0
+     },
+     "y": {
+      "axis": "Alerts noticed (of 10)",
+      "range": [
+       0,
+       10
+      ],
+      "dec": 0
+     },
+     "direction": -1,
+     "did": "related office workers’ open tasks to the alerts they noticed",
+     "measure": "noticing"
     }
    ]
   }

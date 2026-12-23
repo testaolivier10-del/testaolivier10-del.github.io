@@ -31,7 +31,9 @@ function floors(slug, list, ctxTypes) {
   }
 }
 test('sensation: every kind has its pool', () => floors('sensation', [
-  ['sdt', 2400, 360], ['threshold', 1300, 10], ['weber', 800, 120], ['afterimage', 1600, 30], ['adapt', 40, 8], ['vision', 28, 4], ['hearing', 14, 2], ['depth', 28, 7], ['gestalt', 16, 4]
+  // review 2026-12-23 (M4): hearing 40, Gestalt 40, vision 60, depth 49; adaptation 6 keys once M1 took the vision
+  // scenes out of it (adaptation, habituation, phantom limb, gate control, place, frequency)
+  ['sdt', 2400, 360], ['threshold', 1300, 10], ['weber', 800, 120], ['afterimage', 1600, 30], ['adapt', 40, 6], ['vision', 60, 4], ['hearing', 40, 2], ['depth', 49, 7], ['gestalt', 40, 4]
 ]));
 test('article studio: every kind has its pool', () => floors('article-studio', [
   ['full', 6000, 5000], ['design', 3000, 33], ['results', 6000, 4000], ['ethics', 3000, 120]
@@ -48,14 +50,14 @@ function scenes(slug, type, field, key) {
   return by;
 }
 test('sensation: category kinds have several scenes per answer', () => {
-  for (const [type, field, key, per] of [['depth', 'scene', 'cue', 4], ['gestalt', 'scene', 'law', 5], ['vision', 'case', 'key', 8], ['hearing', 'case', 'key', 8], ['afterimage', 'shape', 'color', 8]]) {
+  for (const [type, field, key, per] of [['depth', 'scene', 'cue', 7], ['gestalt', 'scene', 'law', 10], ['vision', 'case', 'key', 15], ['hearing', 'case', 'key', 20], ['afterimage', 'shape', 'color', 8]]) {
     const by = scenes('sensation', type, field, key);
     if (process.env.DEPTH_LOG) console.log(`sensation ${type}: ` + Object.entries(by).map(([k, v]) => k + ' ' + v.size).join(', '));
     for (const [k, v] of Object.entries(by)) assert.ok(v.size >= per, `sensation ${type}: ${k} has ${v.size} scenes (floor ${per})`);
   }
   const { M, model } = runtime('sensation'), d = data('sensation'), kinds = {};
   for (let s = 1; s <= 2400; s++) { const g = model.generate(M.rng(s), d.contexts.find(c => c.id === 'everyday-senses'), 'adapt').given; (kinds[g.kind || g.key] = kinds[g.kind || g.key] || new Set()).add(g.case); }
-  assert.ok(kinds.adapt.size >= 6 && kinds.habituate.size >= 6, `adaptation ${kinds.adapt.size}, habituation ${kinds.habituate.size} scenes`);
+  assert.ok(kinds.adapt.size >= 12 && kinds.habituate.size >= 12, `adaptation ${kinds.adapt.size}, habituation ${kinds.habituate.size} scenes (floor 12 each)`);
 });
 test('article studio: the factory gives many different studies, designs and operational definitions', () => {
   const { M, model } = runtime('article-studio'), d = data('article-studio'), tpl = new Set(), designs = {}, dvs = new Set();
@@ -70,7 +72,7 @@ test('article studio: the factory gives many different studies, designs and oper
 test('evidence builder: every question deals many different source sets', () => {
   const { M, model } = runtime('evidence-builder'), d = data('evidence-builder');
   for (const c of d.contexts) { const set = new Set(); for (let s = 1; s <= 600; s++) set.add(model.generate(M.rng(s), c, 'full').given.dealt); assert.ok(set.size >= 24, `${c.id}: ${set.size} dealt orders`); assert.ok(c.pool.length >= 5, `${c.id}: a pool of five`); }
-  assert.ok(d.contexts.length >= 6, 'six questions');
+  assert.ok(d.contexts.length >= 12, 'twelve questions (review 2026-12-23: 12 to 15)');
 });
 test('lean group 2: the right option is not usually the longest one', () => {
   for (const slug of ['sensation', 'article-studio', 'evidence-builder']) {
@@ -85,5 +87,65 @@ test('lean group 2: the right option is not usually the longest one', () => {
     }
     if (process.env.DEPTH_LOG) console.log(`${slug}: key longest ${(100 * longest / all).toFixed(0)}%`);
     assert.ok(longest / all <= 0.4, `${slug}: the key is the longest option ${(100 * longest / all).toFixed(0)}% of the time`);
+  }
+});
+
+/* Review fixes (docs/tools-v2-reviews/psych2-review-2026-12-23.md). M4's floors are in the two sensation tests above. */
+test('review M1: no vision scene in the adaptation kind offers a cell and a theory that are both right', () => {
+  const { M, model } = runtime('sensation'), d = data('sensation');
+  const CELL = ['Rods', 'Cones'], THEORY = ['Young-Helmholtz trichromatic theory', 'Trichromatic theory', 'Opponent-process theory'];
+  let n = 0;
+  for (const c of d.contexts.filter(c => (c.types || []).includes('adapt'))) for (let s = 1; s <= 4000; s++) {
+    const p = model.generate(M.rng(s), c, 'adapt'), g = p.given; n++;
+    assert.ok(!model.VISION.includes(g.key), `${c.id} seed ${s}: vision scene ${g.case} in the adaptation kind`);
+    for (const st of p.steps) if (st.kind === 'choice') assert.ok(!(st.options.some(o => CELL.includes(o)) && st.options.some(o => THEORY.includes(o))), `${c.id} seed ${s}: a cell and a color theory offered together`);
+  }
+  assert.ok(n >= 4000);
+  // and in the vision kind, a step offers cells only or theories only
+  for (const c of d.contexts.filter(c => (c.types || []).includes('vision'))) for (let s = 1; s <= 2000; s++) {
+    const st = model.generate(M.rng(s), c, 'vision').steps[0];
+    assert.ok(!(st.options.some(o => CELL.includes(o)) && st.options.some(o => /theory/i.test(o))), `vision seed ${s}: a cell beside a theory`);
+  }
+});
+test('review M2: every evidence source measures what each claim it is keyed to support is about', () => {
+  const d = data('evidence-builder');
+  for (const c of d.contexts) {
+    const claims = Object.fromEntries(c.claims.map(x => [x.id, x]));
+    for (const cl of c.claims.filter(x => x.defensible)) assert.ok(Array.isArray(cl.measures) && cl.measures.length, `${c.id} ${cl.id}: no measures`);
+    for (const s of c.pool) {
+      assert.ok(typeof s.measure === 'string' && s.measure, `${c.id} ${s.id}: no measure`);
+      for (const id of s.supports) { const cl = claims[id]; assert.ok(cl && cl.defensible, `${c.id} ${s.id}: supports ${id}, not a defensible claim`); assert.ok(cl.measures.includes(s.measure), `${c.id} ${s.id} measured ${s.measure}, but claim ${id} is about ${cl.measures.join(' or ')}`); }
+    }
+  }
+  // the camper on the climbing wall: a behavior, not a belief rating
+  const s4 = d.contexts.find(c => c.id === 'watching-others').pool.find(s => s.id === 's4');
+  assert.equal(s4.measure, 'behavior'); assert.ok(!/rated|sure|confiden/i.test(s4.ev + s4.res + s4.axis), 'the climbing-wall source still measures a rating');
+});
+test('review M3: Part E keys cannot be found from verdict counts (thousands of seeds)', () => {
+  const { M, model } = runtime('article-studio'), d = data('article-studio');
+  const vOf = o => o.split(':')[0], pat = {};
+  let n = 0;
+  for (const c of d.contexts) for (let s = 1; s <= 600; s++) for (const t of ['full', 'ethics']) {
+    const st = model.generate(M.rng(s), c, t).steps.find(x => x.key === 'gen'); n++;
+    const V = st.options.map(vOf), kv = V[st.correct], reason = st.options[st.correct].slice(kv.length);
+    assert.ok(V.filter(v => v === kv).length >= 2, `${c.id} ${t} seed ${s}: the key's verdict ${kv} is the only one`);
+    assert.ok(st.options.every((o, i) => i === st.correct || !o.endsWith(reason)), `${c.id} ${t} seed ${s}: another option repeats the key's reason`);
+    const key = V.slice().sort().join(','); (pat[key] = pat[key] || { n: 0, by: {} }).n++; pat[key].by[kv] = (pat[key].by[kv] || 0) + 1;
+  }
+  assert.ok(n >= 6000, `${n} problems scanned`);
+  // the best guess that sees only the verdicts: pick the likeliest verdict for the pattern, then one option with it
+  let hit = 0;
+  for (const [k, p] of Object.entries(pat)) { const V = k.split(','); hit += Math.max(...Object.entries(p.by).map(([v, m]) => m / V.filter(x => x === v).length)); }
+  assert.ok(hit / n <= 0.5, `verdict counting finds the key ${(100 * hit / n).toFixed(0)}% of the time`);
+});
+test('review: per step, the key is the only longest option at most 40% of the time', () => {
+  for (const slug of ['sensation', 'article-studio', 'evidence-builder']) {
+    const { M, model } = runtime(slug), d = data(slug), by = {};
+    for (const c of d.contexts) for (const t of c.types || model.TYPES) for (let s = 1; s <= 200; s++) for (const x of model.generate(M.rng(s), c, t).steps) {
+      if (x.kind !== 'choice' || x.options.length < 3) continue;
+      const L = x.options.map(o => o.replace(/<[^>]+>/g, '').length), k = x.key; by[k] = by[k] || [0, 0]; by[k][1]++;
+      if (L[x.correct] === Math.max(...L) && L.filter(l => l === L[x.correct]).length === 1) by[k][0]++;
+    }
+    for (const [k, [a, n]] of Object.entries(by)) assert.ok(a / n <= 0.4, `${slug} ${k}: the key is the only longest option ${(100 * a / n).toFixed(0)}% of the time`);
   }
 });

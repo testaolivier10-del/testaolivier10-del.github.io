@@ -44,10 +44,10 @@ problem" dropdown, record ids `evidence-builder:<context>:<step>`, `?seed=` and 
 ## Pool sizes (`scripts/test/appsych-tool-depth2.test.mjs`, 1,200 seeds a context)
 | Kind | Distinct problems | Floor | Distinct answer sets | Floor |
 | --- | --- | --- | --- | --- |
-| Full EBQ | 7,198 | 6,000 | 7,142 | 600 |
-| Evidence | 7,197 | 6,000 | 7,053 | 3,000 |
-| Reasoning | 7,198 | 6,000 | 380 | 300 |
-Six questions (three new), each with a pool of five sources; a problem deals three in a random order (at least 24
+| Full EBQ | 14,397 | 6,000 | 14,240 | 600 |
+| Evidence | 14,396 | 6,000 | 14,033 | 3,000 |
+| Reasoning | 14,397 | 6,000 | 608 | 300 |
+Twelve questions (six added in the review fixes; floor 12), each with a pool of five sources; a problem deals three in a random order (at least 24
 dealt orders a question) and only deals where a defensible claim is backed by two sources with two clearly different
 concepts. Every concept link names its concept. Two names for nearly the same idea (the testing effect and retrieval
 practice, spacing and distributed practice, observational learning and modeling, memory consolidation and
@@ -77,3 +77,25 @@ checks, 0 failures (the last fix put long group names on the desk's mini graphs 
 ## Not happy with
 - At short desktop heights (1024 by 768) the desk likely needs an inner scroll to reach the board; not swept.
 - The reasoning kind has 380 answer sets: the concept and link texts are written per source, so they repeat across deals.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/psych2-review-2026-12-23.md` (BLOCK, M2 and should fixes here).
+- **M2, the camper on the climbing wall.** `watching-others` s4 now measures behavior: how high each child climbed on
+  the first try (meters, the wall 8 m), and its three links say the watchers climbed higher. Every source now carries
+  `measure` (what was measured) and every defensible claim `measures` (what it is about); the validator and a test
+  require each source's measure to be one its keyed claims are about.
+- **The kind picker.** Same cause as the Article studio (the shared drill shows kinds only that a context lists in
+  `types`; none did). Fixed in this page's `quiz()`: each question gets every kind; shared code unchanged. All three
+  kinds checked in a browser.
+- **Depth: 12 questions.** Six new questions, each with two defensible claims, the four refused kinds, five to six
+  concepts (all course map terms) and a pool of five sources: expectations and perception, groups and opinions,
+  learned fear and its extinction, stress and physical health, consequences and reinforcement schedules, attention and
+  noticing. Twins marked: top-down processing and perceptual set, exposure therapy and systematic desensitization.
+- Garbled `sleep-thinking` link for s3 rewritten; the weak problem-focused link for `support-stress` s1 removed.
+- The sympathetic nervous system and fight-flight-freeze (`twinSoft`): still capped as a reuse (the safe advice), but
+  the feedback says readers may treat them as one idea and to use a clearly different concept; Explore says "readers
+  may treat it as the same idea".
+- Lengths: the definition distractor reads "In psychology, ..." and the bare name "This result is an example of ...,
+  a concept psychologists study."; the repeated evidence adds "That supports the claim."; the B(ii) off concept and,
+  half the time, the C(ii) research word are at least as long as the key when the data has one. Every step passes the
+  per-step 40% test (link steps were about 50%).

@@ -299,3 +299,11 @@ From the tools v2 rebuilds (`docs/tools-v2-appsych-sensation-brief.md`, `-articl
   practice; spacing and distributed practice; observational learning and modeling; memory consolidation and
   consolidation theory; the sympathetic nervous system and fight-flight-freeze. The scoring guidelines do not list
   twins; a reader might accept some pairs as different. Fair?
+- **Review answers (2026-12-23, `docs/tools-v2-reviews/psych2-review-2026-12-23.md`).** All judged fair. Changes made:
+  the label now reads "Not an experiment (no random assignment)" and "?" mentions quasi-experiment; the sympathetic
+  nervous system and fight-flight-freeze pair is still capped, but its feedback says readers may treat them as one
+  idea. New for review: six new evidence questions (expectations and perception, groups and opinions, learned fear,
+  stress and health, consequences, attention), with twins top-down processing and perceptual set, exposure therapy and
+  systematic desensitization; the variable-ratio scenes (a prize or badge after an unpredictable number of rounds or
+  books) and the caregiver wound-healing source (non-assigned groups) are the least textbook. Generated hearing scenes
+  use 33 to 98 Hz and 6,000 to 16,000 Hz only.

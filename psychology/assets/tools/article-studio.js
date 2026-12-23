@@ -249,7 +249,8 @@
         if(!g.ph){ var m = g.st.method; g.st.ethics = [m[0] + m[2] * 0.56, m[1] + m[3] * 0.4, m[2] * 0.44, m[3] * 0.6]; g.st.method = [m[0], m[1], m[2] * 0.58, m[3]]; }
         else { g.st.results = [pad, pad + 3 * ch, aw, ch]; }
       } else if(st.tab === 'method'){
-        g.door = g.ph ? [W / 2, 150] : [W / 2, Math.max(150, H * 0.3)];
+        // on a phone the door (and the switch on its sign) sits lower, clear of the queue (review 2026-12-23)
+        g.door = g.ph ? [W / 2, 188] : [W / 2, Math.max(150, H * 0.3)];
         g.line = g.ph ? { x0: pad + 10, x1: W - pad - 10, y: 70 } : { x0: pad + 30, x1: W - pad - 30, y: 70 };
         var rw = g.ph ? (W - 3 * pad) / 2 : Math.min(420, (W - 3 * pad) / 2 - 40), rh = g.ph ? 190 : Math.min(260, H - g.door[1] - 120);
         g.rooms = [[W / 2 - rw - (g.ph ? pad / 2 : 30), H - pad - rh - 34, rw, rh], [W / 2 + (g.ph ? pad / 2 : 30), H - pad - rh - 34, rw, rh]];
@@ -330,7 +331,7 @@
     function lineXY(i){ var L = G.line; return [L.x0 + (L.x1 - L.x0) * (i + 0.5) / 20, L.y]; }
     function starsIn(k){ return Me.people.filter(function(p){ return p.room === k && p.star; }).length; }
     function drawMethod(){
-      var g = G, out = [], c = expCtx(), coin = Me.mode === 'coin', s = g.ph ? 1 : 1.3, landed = Me.t >= 1;
+      var g = G, out = [], c = expCtx(), coin = Me.mode === 'coin', s = g.ph ? 1 : 1.3, landed = Me.t >= 1 && Me.people.length && Me.people[0].room >= 0;
       // the hallway floor, the rooms, the door with its switch
       out.push('<rect class="as2-hall" x="0" y="' + r1(g.line.y - 36) + '" width="' + g.W + '" height="' + r1(g.door[1] - g.line.y + 70) + '"/>');
       g.rooms.forEach(function(R, k){ out.push('<rect class="as2-roombig is-g' + k + '" x="' + r1(R[0]) + '" y="' + r1(R[1]) + '" width="' + r1(R[2]) + '" height="' + r1(R[3]) + '" rx="12"/>'); out.push(txt(R[0] + R[2] / 2, R[1] + 26, fit(c.groups[k].label, 15, R[2] - 20), 'as2-rname', 'middle')); });
@@ -342,7 +343,7 @@
       if(coin) out.push('<circle class="as2-coin" cx="' + r1(dx) + '" cy="' + r1(dy - 6 * s) + '" r="' + r1(14 * s) + '"/>' + txt(dx, dy - 1 * s, '?', 'as2-coint', 'middle'));
       else out.push('<path class="as2-arrows" d="M' + r1(dx - 18 * s) + ' ' + r1(dy - 6 * s) + ' h-12 l6 -6 m-6 6 l6 6 M' + r1(dx + 18 * s) + ' ' + r1(dy - 6 * s) + ' h12 l-6 -6 m6 6 l-6 6"/>');
       // the method named on the door, only once everyone is in a room
-      if(landed) out.push(pill(dx, dy + 52 * s, coin ? 'Experiment' : 'Not an experiment', coin ? 'is-ok is-solid' : 'is-warn is-solid', g.ph ? 13 : 15).svg);
+      if(landed) out.push(pill(dx, dy + 52 * s, coin ? 'Experiment' : 'Not an experiment (no random assignment)', coin ? 'is-ok is-solid' : 'is-warn is-solid', g.ph ? 13 : 15).svg);
       // the people: in line, then walking to their rooms
       Me.people.forEach(function(p, i){
         var a = p.room < 0 ? lineXY(i) : (p.from ? slotXY(p.from[0], p.from[1]) : lineXY(i)), b = p.room < 0 ? a : slotXY(p.room, p.slot), u = ease(Me.t);
@@ -377,7 +378,7 @@
     function verdict(){
       var c = resCtx(), a = groupScores(0), b = groupScores(1);
       var ma = Stats.mean(a), mb = Stats.mean(b), se = Math.sqrt(Stats.sampleVariance(a) / a.length + Stats.sampleVariance(b) / b.length), diff = ma - mb, sig = Math.abs(diff) > 2 * se;
-      return { diff: diff, se: se, sig: sig, ma: ma, mb: mb, word: !sig ? 'Does not support' : diff > 0 ? 'Supports' : 'Opposite to the hypothesis' };
+      return { diff: diff, se: se, sig: sig, ma: ma, mb: mb, word: !sig ? 'Does not support' : diff > 0 ? 'Supports' : 'Refutes' };
     }
     function drawResult(){
       var g = G, rs = g.rs, c = resCtx(), out = [], d = c.dv.dec || 0, v = verdict();
@@ -506,9 +507,9 @@
   function refHtml(){
     return '<p class="as2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
       '<h3 class="ls-title-l">The study: reading a summary for the AAQ</h3><p>The article analysis question gives you one study summary (Introduction, Participants, Method, Results) and asks for six things: <b>A</b> the research method, <b>B</b> an operational definition (how this study measured a variable: what was counted or scored, on what scale, when), <b>C</b> what a statistic shows for these groups, <b>D</b> an ethical guideline the summary describes and how it was applied, <b>E</b> whether the results generalize to a named population, argued from who the participants were, and <b>F</b> whether the results support the hypothesis, with a specific result.</p>' +
-      '<h3 class="ls-title-l">Method: random assignment</h3><p>An <b>experiment</b> needs a variable the researchers change (the independent variable) and <b>random assignment</b>: chance decides each person’s group, so the groups start alike in everything else, including traits nobody measured. Only then can a difference in the outcome be blamed on the change. When people choose their own group, the groups can differ in another way (a <b>third variable</b>, such as already being keen), so the study cannot show cause. Random <b>sampling</b> is different: it decides who is in the study at all, which matters for generalizing.</p>' +
+      '<h3 class="ls-title-l">Method: random assignment</h3><p>An <b>experiment</b> needs a variable the researchers change (the independent variable) and <b>random assignment</b>: chance decides each person’s group, so the groups start alike in everything else, including traits nobody measured. Only then can a difference in the outcome be blamed on the change. When people choose their own group, the groups can differ in another way (a <b>third variable</b>, such as already being keen), so the study cannot show cause: the door then reads Not an experiment (no random assignment); some textbooks call such a comparison a quasi-experiment. Random <b>sampling</b> is different: it decides who is in the study at all, which matters for generalizing.</p>' +
       '<p class="bt-small">In this picture, 8 of the 20 volunteers are already keen to study (stars). A coin flip usually splits them about evenly; when people choose, most keen people pick the first room.</p>' +
-      '<h3 class="ls-title-l">Result: what a study can claim</h3><p>A result <b>supports</b> a hypothesis when the predicted group does better by more than chance would explain (statistically significant), <b>does not support</b> it when the difference could plausibly be due to chance, and runs <b>opposite</b> to it when the other group does better by more than chance. A study never proves a hypothesis. Statistical significance is not the size of a difference.</p>' +
+      '<h3 class="ls-title-l">Result: what a study can claim</h3><p>A result <b>supports</b> a hypothesis when the predicted group does better by more than chance would explain (statistically significant), <b>does not support</b> it when the difference could plausibly be due to chance, and <b>refutes</b> it (the result runs opposite to it) when the other group does better by more than chance. A study never proves a hypothesis. Statistical significance is not the size of a difference.</p>' +
       '<p class="bt-small">Here a difference counts as more than chance when it is larger than about two standard errors of the difference, worked out from the ten drawn scores in each group: a teaching rule close to the usual test, not the exact test. Every study is invented for practice.</p>' +
       '<p class="bt-small">Sources: OpenStax Psychology 2e, 2.2 to 2.4; the AP® Psychology course framework and the 2025 and 2026 scoring guidelines for the article analysis question.</p>' +
       '<p class="ml-notes">Notes for this topic: <a href="../notes/research-methods.html">Research methods</a></p>';
@@ -525,7 +526,16 @@
   /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
     var byId = {}; (data.contexts || []).forEach(function(c){ byId[c.id] = c; });
-    T.drill(host, data, { slug: 'article-studio', noun: 'drill',
+    /* Review 2026-12-23. (1) The shared drill shows the "Parts to practice" picker only for kinds some context lists
+       in types, and these contexts list none, so the picker never rendered and the design, results and ethics kinds
+       could not be reached: every context serves every kind, so each gets the full list here (the shared code is not
+       changed). (2) A context is drawn uniformly, so each of the six written studies came up as often as a factory
+       of new studies: each factory context is listed three times, so new invented studies come up about two times
+       in three. */
+    var dq = {}; for(var k in data) dq[k] = data[k];
+    dq.contexts = [];
+    (data.contexts || []).forEach(function(c){ var c2 = c; if(!c.types){ c2 = {}; for(var j in c) c2[j] = c[j]; c2.types = A.TYPES.slice(); } for(var n = 0; n < (c.factory ? 3 : 1); n++) dq.contexts.push(c2); });
+    T.drill(host, dq, { slug: 'article-studio', noun: 'drill',
       generate: function(r, ctx, type){ return A.generate(r, ctx, type); },
       types: A.TYPES.map(function(t){ return { value: t, label: A.TYPE_LABEL[t] }; }),
       typeLabel: 'Parts to practice',

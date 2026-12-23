@@ -58,18 +58,18 @@ Test yourself, with their figures.
 | Kind | Distinct problems | Floor | Distinct answer sets | Floor |
 | --- | --- | --- | --- | --- |
 | Signal detection | 3,538 | 2,400 | 484 | 360 |
-| Absolute threshold | 1,832 | 1,300 | 13 | 10 |
+| Absolute threshold | 2,330 | 1,300 | 13 | 10 |
 | Weber's law | 1,095 | 800 | 168 | 120 |
 | Afterimages | 2,182 | 1,600 | 45 | 30 |
-| Adaptation and theories | 68 | 40 | 10 | 8 |
-| Rods, cones and color theories | 32 | 28 | 4 | 4 |
-| Place and frequency theory | 16 | 14 | 2 | 2 |
-| Depth cues | 35 | 28 | 7 | 7 |
-| Gestalt | 20 | 16 | 4 | 4 |
-Category kinds are counted as scenes per answer: depth 5 a cue, Gestalt 5 a law, vision and hearing 8 a key, afterimage
-9 shapes a color (floors in the test). Wrong options are always the near concepts (rods for cones, opponent for
-trichromatic, place for frequency), never a second right answer. The key is the longest option 34% of the time (test: at
-most 40%).
+| Adaptation and theories | 47 | 40 | 6 | 6 |
+| Rods, cones and color theories | 60 | 60 | 4 | 4 |
+| Place and frequency theory | 175 | 40 | 2 | 2 |
+| Depth cues | 49 | 49 | 7 | 7 |
+| Gestalt | 40 | 40 | 4 | 4 |
+Category kinds are counted as scenes per answer: depth 7 a cue, Gestalt 10 a law, vision 15 a key, hearing 20 a key
+(95 and 80 reached), adaptation and habituation 12 each, afterimage 9 shapes a color (floors in the test, review
+2026-12-23). Wrong options are always the near concepts (rods for cones, opponent for
+trichromatic, place for frequency), never a second right answer. The key is the longest option 9% of the time overall, and at most 40% in every step (tests).
 
 ## Accuracy
 - Signal detection: equal variance normal model, d' from fog to clear; the pills are the exact areas; the bins are
@@ -92,4 +92,24 @@ failures. Appsych tool tests 82 of 82; content check 0 failing; check-site, chec
 check-tool-use (local copy of its list with the three pages) pass.
 
 ## Not happy with
-- Hearing has only 16 distinct problems (8 scenes a key): enough to avoid repeats in a session, thin across weeks.
+- (Fixed 2026-12-23) Hearing had only 16 distinct problems; now 175.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/psych2-review-2026-12-23.md` (BLOCK, M1, M4 and should fixes here).
+- **M1.** The adaptation kind no longer draws vision scenes (they live in the vision kind), so Cones and the
+  trichromatic theory are never offered together under "Which concept". In the vision kind a step offers cells only
+  (rods, cones and two receptor cells of other senses: hair cells, pain, taste or smell receptors) or theories only
+  (the other color theory and two theories of other senses), under "Which receptor cells" or "Which theory", so it is
+  no longer a choice between two. Validator and test check both.
+- **M4.** Hearing: scenes built from a sound source and a pitch, low sources at 33 to 98 Hz only and high ones at 6,000
+  to 16,000 Hz only (three wordings each), beside the 16 written scenes: 175 distinct problems. Vision 15 scenes a key
+  (28 new), depth 7 a cue (14 new), Gestalt 10 a law (20 new), adaptation and habituation 12 each (11 new). Each new
+  scene was written to show one answer only.
+- Threshold drill: the 50% point moves (3rd, 4th or 5th column, or halfway between two columns that sit equally far
+  either side of 50%), and the curve's steepness varies; the figure's threshold line uses the keyed value.
+- Signal detection: the radiology lead is neutral ("trained observers"), so the airport screener fits it; counts of 1
+  are singular. The criterion and afterimage-theory distractors were lengthened (the key was always the longest).
+- Ear tab: the membrane is drawn apex (low) on the left and base (high) on the right, so the peak moves with the pitch
+  slider; on a phone the Peak label sits beside the peak, clear of the pitch tag, and the membrane is a little lower.
+- Threshold tab on a phone: the cue reads "Drag the point", short enough to stay clear of the 50% label.
+- Every step passes the per-step 40% test (the vision "where" step was 50%).

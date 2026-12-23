@@ -22,9 +22,9 @@ const agreeSrc = `window.__agree = function(){
     if (s.t >= 1 && s.rooms[0] >= 0) {
       const labs = T('.as2-lab'); if (!labs.includes('★ ' + s.stars[0] + ' of 10') || !labs.includes('★ ' + s.stars[1] + ' of 10')) out.push('star counts ' + labs.join('|') + ' for ' + s.stars.join(','));
       const drawn = document.querySelectorAll('.as2-star').length; if (drawn !== 8) out.push(drawn + ' stars drawn');
-      if (!T('.as2-pill text').includes(s.mode === 'coin' ? 'Experiment' : 'Not an experiment')) out.push('door name');
+      if (!T('.as2-pill text').includes(s.mode === 'coin' ? 'Experiment' : 'Not an experiment (no random assignment)')) out.push('door name');
       if (!cz.includes('keen people ' + s.stars[0] + ' and ' + s.stars[1])) out.push('cause line ' + cz);
-    }
+    } else if (s.rooms[0] < 0 && T('.as2-pill text').some(t => /experiment/i.test(t))) out.push('the door names a method before anyone is sorted');
   } else {
     const c = A.resCtx(), d = c.dv.dec || 0, v = A.verdict(), pills = T('.as2-pill text');
     for (const i of [0, 1]) { const sc = A.groupScores(i), m = sc.reduce((a, b) => a + b, 0) / sc.length; if (!pills.includes('Mean ' + window.ApPsychMath.fixed(m, d))) out.push('mean pill for group ' + i); if (document.querySelectorAll('.as2-sheet.is-g' + i).length !== 10) out.push('papers for group ' + i); }

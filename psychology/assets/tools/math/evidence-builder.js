@@ -145,7 +145,12 @@
     if(!c || !c.links || !c.links[String(e.src)]) return { pt: 1, why: (c ? cap(c.name) : 'That concept') + ' does not explain Source ' + (e.src + 1) + '\'s result. ' + (c && c.off ? c.off : 'Pick a concept that fits this finding.'), bad: 'nofit' };
     if(other && other === cid) return { pt: 1, why: 'You used ' + c.name + ' in B(ii). C(ii) needs a different concept; reusing it caps the part at 1 point.', bad: 'reuse' };
     var oc = other ? conceptOf(ctx, other) : null;
-    if(oc && !differ(oc, c)) return { pt: 1, why: cap(c.name) + ' and ' + oc.name + ' (your B(ii) concept) name nearly the same idea, so a reader may count it as the same concept. Use a clearly different one for C(ii).', bad: 'reuse' };
+    /* A debatable pair (data: twinSoft, the sympathetic nervous system and the fight-flight-freeze response, a
+       structure and a response; review 2026-12-23) is still capped, the safe advice, but the words say it is a
+       reader's call, not a rule. */
+    if(oc && !differ(oc, c)) return (c.twinSoft || oc.twinSoft)
+      ? { pt: 1, why: cap(c.name) + ' and ' + oc.name + ' (your B(ii) concept) are closely tied, and readers may treat them as one idea. To be safe, use a clearly different concept for C(ii).', bad: 'reuse', soft: true }
+      : { pt: 1, why: cap(c.name) + ' and ' + oc.name + ' (your B(ii) concept) name nearly the same idea, so a reader may count it as the same concept. Use a clearly different one for C(ii).', bad: 'reuse' };
     return { pt: 2, why: 'Evidence, then ' + c.name + ', then the link to the claim: ' + c.links[String(e.src)] };
   }
   /* With no claim that earns A, the scoring guidelines (2026) let the
@@ -174,6 +179,7 @@
     out.total = out.A + out.Bi + out.Bii + out.Ci + out.Cii;
     out.notes = notes;
     out.bad = { Bi: eb.bad, Ci: ec.bad, Bii: rb.bad, Cii: rc.bad };
+    if(rc.soft) out.soft = { Cii: true };
     return out;
   }
   /* The answer a build makes, as the readers would read it. */
@@ -258,12 +264,16 @@
     var k = which === 'b' ? pl.b : pl.c, c = which === 'b' ? pl.bc : pl.cc, key = which === 'b' ? 'conB' : 'conC', P = which === 'b' ? 'B(ii)' : 'C(ii)';
     var opts = [opt(cap(c.name), 'Right: ' + c.name + ' explains Source ' + (k + 1) + '\'s result.', true)];
     var topicR = M.shuffle(r, ctx.restricted.filter(function(x){ return x.kind === 'topic'; }))[0], resR = M.shuffle(r, ctx.restricted.filter(function(x){ return x.kind === 'research'; }))[0];
+    // C(ii): half the time a research word at least as long as the key, so the key is not the long one (review 2026-12-23)
+    if(which === 'c' && r() < 0.5){ var resL = ctx.restricted.filter(function(x){ return x.kind === 'research' && x.name.length >= c.name.length; }); if(resL.length) resR = r.pick(resL); }
     opts.push(opt(cap(topicR.name), cap(topicR.name) + ' ' + topicR.why + '. It cannot earn the concept point.'));
     opts.push(opt(cap(resR.name), cap(resR.name) + ' ' + resR.why + '. It cannot earn the concept point.'));
     if(which === 'c') opts.push(opt(cap(pl.bc.name), 'You used ' + pl.bc.name + ' in B(ii). C(ii) needs a different concept; reusing it caps the part at 1 point.'));
     else {
       var off = ctx.concepts.filter(function(x){ return !(x.links && x.links[String(k)]); });
-      var o = off.length ? r.pick(off) : null;
+      // an off concept at least as long as the key when there is one, so a long concept name is not a tell (review 2026-12-23)
+      var offL = off.filter(function(x){ return x.name.length >= c.name.length; });
+      var o = offL.length ? r.pick(offL) : off.length ? r.pick(off) : null;
       if(o) opts.push(opt(cap(o.name), cap(o.name) + ' does not explain this result. ' + (o.off || '')));
     }
     var ev = which === 'b' ? 'Source ' + (pl.b + 1) : 'Source ' + (pl.c + 1);
@@ -272,9 +282,9 @@
   function stepLink(r, ctx, nums, pl, which){
     var k = which === 'b' ? pl.b : pl.c, c = which === 'b' ? pl.bc : pl.cc, key = which === 'b' ? 'linkB' : 'linkC', P = which === 'b' ? 'B(ii)' : 'C(ii)';
     var opts = [opt(cap(c.links[String(k)]), 'Right: evidence, then the concept applied to it, then the link to the claim. Both points.', true),
-      opt(cap(c.def), 'A definition dropped in earns nothing. Apply the concept to this evidence and say how it supports the claim.'),
-      opt('This shows ' + c.name + '.', 'The concept is named but not linked: say how it explains the result and why that supports the claim.'),
-      opt(evidence(ctx, nums, k, true), 'This repeats the evidence. Reasoning has to apply ' + c.name + ' to it and say why that supports the claim.')];
+      opt('In psychology, ' + low(c.def), 'A definition dropped in earns nothing. Apply the concept to this evidence and say how it supports the claim.'),
+      opt('This result is an example of ' + c.name + ', a concept psychologists study.', 'The concept is named but not linked: say how it explains the result and why that supports the claim.'),
+      opt(evidence(ctx, nums, k, true) + ' That supports the claim.', 'This repeats the evidence and asserts the link. Reasoning has to apply ' + c.name + ' to the result and say why that supports the claim.')];
     return choice(r, key, 'Finish ' + P + ': which reasoning earns both points?', opts, '4.B', 'Evidence, then concept, then link.');
   }
   function generate(r, ctx, type){

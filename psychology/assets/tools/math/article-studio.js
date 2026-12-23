@@ -316,7 +316,7 @@
     var dv = ctx.dv;
     var opts = [
       opt(cap(dv.what), 'Right: this is what the researchers counted or scored for ' + dv.name + '.', true),
-      opt(cap(dv.vague) + ', as the participants experienced it during the study', 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
+      opt(cap(dv.vague) + r.pick([', as the participants experienced it during the study', ', however each participant understood it during the study', ', in the everyday sense that most people would give it', ', as each person happened to feel it at the time of the study']), 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
       opt(cap(ctx.ivWhat), ctx.method === 'experiment' ? 'That is the independent variable, the one the researchers manipulated. Part B asks how the outcome, ' + dv.name + ', was measured.' : 'That is how the other variable, ' + ctx.iv + ', was measured. This part asks about ' + dv.name + '.'),
       opt(cap(dv.near), 'The summary never measured this. Use the measure the Method describes.')
     ];
@@ -347,7 +347,7 @@
       cell: M.cell(st.diff, 0, mistakes, step / 10), d: d, practice: '3.B', level: 'apply' };
   }
   function stepStat(r, ctx, st){
-    var right = statRight(ctx, st), opts = [opt(right, 'Right: it names the groups, the direction and what the result shows' + (st.kind === 'r' ? ', without claiming cause.' : ', including what the significance means.'), true)];
+    var right = statRight(ctx, st), opts = [opt(right, st.kind === 'r' ? (st.dir === 0 ? 'Right: it names the two variables and reads an r near 0 as little or no relationship in this sample.' : 'Right: it names the two variables, the direction and the strength, without claiming cause.') : 'Right: it names the groups, the direction and what the result shows, including what the significance means.', true)];
     if(st.kind === 'r'){
       var rr = '<i>r</i> = ' + rtxt(st.r2), dirW = st.dir > 0 ? ctx.y.up : ctx.y.down, other = st.dir > 0 ? ctx.y.down : ctx.y.up;
       if(st.dir !== 0){
@@ -381,19 +381,25 @@
     var others = ctx.ethics.filter(function(x){ return x.g !== e.g; });
     var opts = [opt(e.how, 'Right: that is how this study applied ' + low(GUIDE[e.g].name) + '.', true),
       opt(GUIDE[e.g].def, 'That is the general definition. Part D needs how these researchers applied it, from the summary.'),
-      opt('They made sure the study was ethical and safe for everyone.', 'Too vague to score: describe the specific step the researchers took.')];
+      opt('They made sure the study was ethical and safe for everyone who took part in it, from start to finish.', 'Too vague to score: describe the specific step the researchers took.')];
     if(others.length) opts.push(opt(others[0].how, 'True, but that is how they applied ' + low(GUIDE[others[0].g].name) + ', not ' + low(GUIDE[e.g].name) + '.'));
-    else opts.push(opt('They randomly assigned participants to the conditions.', 'That is a design feature, not how an ethical guideline was applied.'));
+    else opts.push(opt('They randomly assigned participants to the conditions, so the groups started out alike in every other way.', 'That is a design feature, not how an ethical guideline was applied.'));
     return choice(r, 'ehow', 'Describe how the researchers applied ' + low(GUIDE[e.g].name) + '.', opts, '2.D');
   }
   var VERDICT = { yes: 'Yes', no: 'No', partly: 'Partly' };
+  /* Part E (review M3, 2026-12-23): no option repeats the key's reason with the other verdict, and the verdicts are
+     always two Yes and two No (the key, a misreading of who took part with the other verdict, a sample-size Yes and a
+     design-flaw No), so the key's verdict is never the odd one out and counting verdicts finds nothing. */
   function stepGeneral(r, ctx){
     var g = ctx.generalize[Math.floor(r() * ctx.generalize.length)], P = ctx.participants;
-    var other = g.key === 'no' ? 'yes' : 'no';
+    var og = ctx.generalize.filter(function(x){ return x.key !== g.key && x.pop !== g.pop; })[0];
+    var misread = g.key === 'yes'
+      ? 'No: the participants were ' + (og ? og.pop : 'a very different group') + ', who differ from ' + g.pop + '.'
+      : 'Yes: the participants were ' + g.pop + ' themselves, so the result applies to them directly.';
     var opts = [opt(VERDICT[g.key] + ': ' + g.because, 'Right: it names the population and argues from who the participants were.', true),
-      opt(VERDICT[other] + ': ' + g.because, 'The trait you cite points the other way. Match the verdict to the participants\' characteristics.'),
-      opt(g.key === 'yes' ? 'No: only ' + P.n + ' people took part, which is too few to say anything about ' + g.pop + ' as a whole.' : 'Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
-      opt((g.key === 'no' ? 'Partly' : 'No') + ': ' + ctx.flaw.replace(/\.$/, '') + ', so the result may not hold for ' + g.pop + '.', 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
+      opt(misread, 'That misreads the Participants section: the people studied were not ' + (g.key === 'yes' ? (og ? og.pop : 'that group') : g.pop) + '. Read who took part, then argue from their traits.'),
+      opt('Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
+      opt('No: ' + ctx.flaw.replace(/\.$/, '') + ', so the result may not hold for ' + g.pop + '.', 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
     return { step: choice(r, 'gen', '<b>Part E.</b> Could the results generalize to ' + g.pop + '? Support your answer with the participants\' characteristics.', opts, '2.A', 'Read the Participants: age, place, culture, recruitment.'), g: g };
   }
   function stepArgue(r, ctx, st){

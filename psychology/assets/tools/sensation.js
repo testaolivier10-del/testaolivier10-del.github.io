@@ -355,7 +355,7 @@
         g.co = c;
       } else {
         var r = {};
-        if(g.ph){ r.spk = [pad + 30, 60]; r.ear = null; r.px0 = pad + 24; r.px1 = W - pad - 24; r.py = 132; r.mem = { x0: pad + 8, x1: W - pad - 8, y: 230 }; r.nerve = { x0: pad + 60, x1: W - pad - 8, y0: 356, y1: H - 20 }; }
+        if(g.ph){ r.spk = [pad + 30, 60]; r.ear = null; r.px0 = pad + 24; r.px1 = W - pad - 24; r.py = 132; r.mem = { x0: pad + 8, x1: W - pad - 8, y: 250 }; r.nerve = { x0: pad + 60, x1: W - pad - 8, y0: 356, y1: H - 20 }; }
         else { r.spk = [pad + 60, 110]; r.ear = [pad + 150, 70, Math.min(260, W * 0.2), 160]; r.px0 = pad + 40; r.px1 = W * 0.42; r.py = 250; r.mem = { x0: W * 0.47, x1: W - pad - 20, y: 140 }; r.nerve = { x0: W * 0.47 + 80, x1: W - pad - 20, y0: H * 0.5, y1: H - pad - 20 }; }
         g.ea = r;
       }
@@ -770,20 +770,24 @@
       for(var k = 0; k < Math.min(nW, 40); k++) out.push('<path class="sn2-swave" d="M' + r1(sx + 16 * s + k * gap) + ' ' + r1(sy - 22 * s) + ' q' + r1(6 * s) + ' ' + r1(22 * s) + ' 0 ' + r1(44 * s) + '"/>');
       // the membrane, unrolled: narrow and stiff at the base, wide and floppy at the apex
       var x0 = mm.x0, x1 = mm.x1, y = mm.y, len = x1 - x0;
-      out.push('<path class="sn2-mem" d="M' + r1(x0) + ' ' + r1(y - 5) + ' L' + r1(x1) + ' ' + r1(y - 16) + ' L' + r1(x1) + ' ' + r1(y + 16) + ' L' + r1(x0) + ' ' + r1(y + 5) + ' Z"/>');
+      // drawn apex on the left and base on the right, so the peak moves the same way as the pitch slider above it
+      // (review 2026-12-23): low pitches left, high pitches right
+      out.push('<path class="sn2-mem" d="M' + r1(x0) + ' ' + r1(y - 16) + ' L' + r1(x1) + ' ' + r1(y - 5) + ' L' + r1(x1) + ' ' + r1(y + 5) + ' L' + r1(x0) + ' ' + r1(y + 16) + ' Z"/>');
       // the traveling wave's envelope, peaking at the place for this pitch (low pitches: broad, reaching the apex)
-      var px = x0 + pk * len, wid = 0.08 + 0.22 * pk, env = '', env2 = '', amp = g.ph ? 40 : 54;
-      for(var i = 0; i <= 120; i++){ var u = i / 120, xx = x0 + u * len, e2 = u <= pk ? Math.exp(-Math.pow((u - pk) / (wid * 1.8), 2)) : Math.exp(-Math.pow((u - pk) / (wid * 0.45), 2)); env += (i ? 'L' : 'M') + r1(xx) + ' ' + r1(y - 18 - amp * e2); env2 += (i ? 'L' : 'M') + r1(xx) + ' ' + r1(y + 18 + amp * e2); }
+      var px = x1 - pk * len, wid = 0.08 + 0.22 * pk, env = '', env2 = '', amp = g.ph ? 34 : 54;
+      for(var i = 0; i <= 120; i++){ var u = i / 120, xx = x1 - u * len, e2 = u <= pk ? Math.exp(-Math.pow((u - pk) / (wid * 1.8), 2)) : Math.exp(-Math.pow((u - pk) / (wid * 0.45), 2)); env += (i ? 'L' : 'M') + r1(xx) + ' ' + r1(y - 18 - amp * e2); env2 += (i ? 'L' : 'M') + r1(xx) + ' ' + r1(y + 18 + amp * e2); }
       out.push('<path class="sn2-env" d="' + env + '"/><path class="sn2-env" d="' + env2 + '"/>');
       // hair cells: the ones at the peak fire
       var nH = g.ph ? 24 : 40;
-      for(var hcell = 0; hcell < nH; hcell++){ var u2 = (hcell + 0.5) / nH, a = Math.exp(-Math.pow((u2 - pk) / (wid * (u2 <= pk ? 1.8 : 0.45)), 2)); out.push('<circle class="sn2-hc' + (a > 0.6 ? ' is-on' : '') + '" cx="' + r1(x0 + u2 * len) + '" cy="' + r1(y) + '" r="' + (a > 0.6 ? 4.5 : 3) + '"/>'); }
+      for(var hcell = 0; hcell < nH; hcell++){ var u2 = (hcell + 0.5) / nH, a = Math.exp(-Math.pow((u2 - pk) / (wid * (u2 <= pk ? 1.8 : 0.45)), 2)); out.push('<circle class="sn2-hc' + (a > 0.6 ? ' is-on' : '') + '" cx="' + r1(x1 - u2 * len) + '" cy="' + r1(y) + '" r="' + (a > 0.6 ? 4.5 : 3) + '"/>'); }
       out.push('<circle class="sn2-peak" cx="' + r1(px) + '" cy="' + r1(y - 18 - amp) + '" r="5"/>');
-      var pkl = pill(px, y - 18 - amp - 18, g.ph ? 'Peak' : 'Bends most here', 'is-sig is-solid', 12.5);
-      if(pkl.box[0] < x0) pkl = pill(x0, y - 18 - amp - 18, g.ph ? 'Peak' : 'Bends most here', 'is-sig is-solid', 12.5, 'start');
-      if(pkl.box[2] > x1) pkl = pill(x1, y - 18 - amp - 18, g.ph ? 'Peak' : 'Bends most here', 'is-sig is-solid', 12.5, 'end');
+      // on a phone the label sits beside the peak, below the pitch tag (high pitches peak right under the slider's thumb)
+      var pkl = g.ph ? pill(px - 10, y - 18 - amp, 'Peak', 'is-sig is-solid', 12.5, 'end') : pill(px, y - 18 - amp - 18, 'Bends most here', 'is-sig is-solid', 12.5);
+      if(g.ph && pkl.box[0] < x0) pkl = pill(px + 10, y - 18 - amp, 'Peak', 'is-sig is-solid', 12.5, 'start');
+      if(!g.ph && pkl.box[0] < x0) pkl = pill(x0, y - 18 - amp - 18, 'Bends most here', 'is-sig is-solid', 12.5, 'start');
+      if(!g.ph && pkl.box[2] > x1) pkl = pill(x1, y - 18 - amp - 18, 'Bends most here', 'is-sig is-solid', 12.5, 'end');
       out.push(pkl.svg);
-      out.push(txt(x0, y + 18 + amp + 22, g.ph ? 'Base: high' : 'Base: high pitches', 'sn2-lab2', 'start') + txt(x1, y + 18 + amp + 22, g.ph ? 'Apex: low' : 'Apex: low pitches', 'sn2-lab2', 'end'));
+      out.push(txt(x0, y + 18 + amp + 22, g.ph ? 'Apex: low' : 'Apex: low pitches', 'sn2-lab2', 'start') + txt(x1, y + 18 + amp + 22, g.ph ? 'Base: high' : 'Base: high pitches', 'sn2-lab2', 'end'));
       if(!g.ph) out.push(txt((x0 + x1) / 2, y + 18 + amp + 22, 'Basilar membrane, unrolled', 'sn2-lab2', 'middle'));
       // the nerve: the sound wave over 10 ms and three fibers' pulses
       var N = ea.nerve, wy = N.y0 + 14, cyc = f / 100, nd = Math.min(cyc, 60), wave = '';
@@ -931,7 +935,8 @@
     /* ================================================================ cue and tour */
     var CUE = {
       detect: { text: 'Drag the whistle line', at: function(){ return G && G.dp ? (G.ph ? [G.dp.X(Dt.c), G.dp.y0 - 30] : [G.dp.X(Dt.c) + 14, (G.dp.y0 + G.dp.y1) / 2]) : [0, 0]; }, side: function(){ return G && G.ph ? 'above' : 'right'; } },
-      thresh: { text: 'Drag the loudness point', at: function(){ return G && G.tp ? [G.tp.X(Th.I), G.tp.Y(X.detect(Th.I, TH.T, TH.s)) - 34] : [0, 0]; }, side: 'above' },
+      // a shorter cue on a phone, so it stays clear of the 50% label (review 2026-12-23)
+      thresh: { text: (window.innerWidth || 1280) < 700 ? 'Drag the point' : 'Drag the loudness point', at: function(){ return G && G.tp ? [G.tp.X(Th.I), G.tp.Y(X.detect(Th.I, TH.T, TH.s)) - 34] : [0, 0]; }, side: 'above' },
       weber: { text: 'Drag the extra light', at: function(){ return G && G.wb ? [G.wb.aX(Wb.add), G.wb.aY + 56] : [0, 0]; }, side: 'below' },
       adapt: { text: 'Drag the time', at: function(){ return G && G.ap ? [G.ap.X(Ad.t), G.ap.y1 - 16] : [0, 0]; }, side: 'above' },
       eye: { text: 'Drag the light', at: function(){ return G && G.ey ? [lerp(G.ey.lx0, G.ey.lx1, Ey.v / 4), G.ey.ly + 50] : [0, 0]; }, side: 'below' },
@@ -1106,7 +1111,7 @@
       out = weberArt(4, 4, W - 8, H - 8, { I: g.I, add: st.notice ? g.add : 0, k: X.WEBER[g.sense].k, fs: fs, graph: false }).svg;
       label = 'Two patches: the starting stimulus ' + g.I + (st.notice ? ' and the comparison ' + (g.I + g.add) : '') + '.';
     } else if(g.kind === 'psycho'){
-      out = psychoArt(4, 4, W - 8, H - 8, { levels: g.levels, pct: g.pct, unit: g.unit, T: st.thresh ? g.levels[3] : null, fs: fs });
+      out = psychoArt(4, 4, W - 8, H - 8, { levels: g.levels, pct: g.pct, unit: g.unit, T: st.thresh ? (g.T != null ? g.T : g.levels[3]) : null, fs: fs });
       label = 'Detection curve (invented data): ' + g.levels.map(function(v, i){ return v + ' ' + g.unit + ', ' + g.pct[i] + '%'; }).join('; ') + '.';
     } else if(g.kind === 'after'){
       out = afterFig(W, H, g.color, g.shape || 'square', !!st.color, fs);

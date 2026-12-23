@@ -140,6 +140,7 @@
       if(!cid) return { tight: false, t: 'Loose: drop a concept on the link' };
       var s = sc(), part = which === 'b' ? 'Bii' : 'Cii', bad = s.bad[part];
       if(!bad && s[part] === 2) return { tight: true, t: 'Tight: the concept explains this finding' };
+      if(bad === 'reuse' && s.soft && s.soft[part]) return { tight: false, t: 'Loose: readers may treat it as the same idea as the first link' };
       return { tight: false, t: { restricted: 'Loose: a research word or the topic, not a concept', nofit: 'Loose: this concept does not explain the finding', reuse: 'Loose: the same idea as the first link', noconcept: 'Loose: no concept' }[bad] || 'Loose: fix the evidence first' };
     }
     function srcCard(k){
@@ -283,7 +284,12 @@
   /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
     var byId = {}; (data.contexts || []).forEach(function(c){ byId[c.id] = c; });
-    T.drill(host, data, { slug: 'evidence-builder', noun: 'drill',
+    /* The shared drill shows the "Parts to practice" picker only for kinds some context lists in types (review
+       2026-12-23: these questions had none, so the picker never rendered and evidence and reasoning could not be
+       reached). Every question serves every kind, so each gets the full list here, without changing the shared code. */
+    var dq = {}; for(var k in data) dq[k] = data[k];
+    dq.contexts = (data.contexts || []).map(function(c){ if(c.types) return c; var c2 = {}; for(var j in c) c2[j] = c[j]; c2.types = E.TYPES.slice(); return c2; });
+    T.drill(host, dq, { slug: 'evidence-builder', noun: 'drill',
       generate: function(r, ctx, type){ return E.generate(r, ctx, type); },
       types: E.TYPES.map(function(t){ return { value: t, label: E.TYPE_LABEL[t] }; }),
       typeLabel: 'Parts to practice',

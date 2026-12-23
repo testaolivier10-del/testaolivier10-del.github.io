@@ -46,6 +46,8 @@ function contextProblems(c, map, errs) {
     need(s.design !== 'experiment' || /random/i.test(s.method), `${sw}: an experiment says participants were randomly assigned`);
     need(Number.isInteger(s.n) && s.n >= 20, `${sw}: n`);
     need(Array.isArray(s.supports) && s.supports.length && s.supports.every(id => claimIds.has(id) && c.claims.find(x => x.id === id).defensible), `${sw}: supports names defensible claims`);
+    // review M2 (2026-12-23): what the source measured is what each claim it backs is about
+    need(typeof s.measure === 'string' && s.measure && (s.supports || []).every(id => { const cl = c.claims.find(x => x.id === id); return cl && Array.isArray(cl.measures) && cl.measures.includes(s.measure); }), `${sw}: its measure (${s.measure}) is not what every claim it supports is about`);
     need(!/\{/.test(s.detail), `${sw}: the detail is a method fact, with no numbers from the results`);
     if (s.kind === 'means') {
       need(Array.isArray(s.groups) && s.groups.length >= 2 && Number.isInteger(s.hi) && Number.isInteger(s.lo) && s.hi !== s.lo, `${sw}: groups, hi and lo`);
