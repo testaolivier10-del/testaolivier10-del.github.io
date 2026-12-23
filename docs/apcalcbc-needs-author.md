@@ -175,3 +175,19 @@ explanations rewritten (`cbc-exam-1-08`, `cbc-exam-1-10`), no key changed.
 
 - **te-abs-bars** (lead, shared, cosmetic): bare `|a_n|` renders with a gap after the first bar in the shared TeX
   renderer (AB and BC). A shared fix, not done here.
+
+## Tools v2, lean round 1 (2026-12-22)
+
+Briefs: `docs/tools-v2-calcbc-{integration-methods,parametric-motion,polar-lab}-brief.md`. For the independent math check:
+
+- **tv2-polar-meet** (polar lab, between): the "smallest positive θ where they meet" step means where the two equations
+  are equal; curves can also cross at the pole with different θ (circle 3cos θ and the cardioid both pass through it).
+  The step's wording names the equation, so it is kept; a person may prefer "the meeting angle in [0, π/2]".
+- **tv2-polar-limacon-pairs** (between): limaçon a ± b cos θ (or sin θ) against r = a is generated only for b ≤ a, so the
+  limaçon has no inner loop that could poke outside the circle; area 2ab + πb²/4 by a numeric and an exact check.
+- **tv2-param-steep** (parametric Explore): where x′ prints as 0.00 but is not 0 (near a cusp), the cause line says
+  "nearly vertical" instead of a slope worked from a printed 0.
+- **tv2-im-improper-print** (integration Explore): the running area prints with extra places near a limit (0.9999)
+  so it never prints as the limit before it is reached.
+  Review 2026-12-23: right, but it failed for e^(−x) past b = 12 (five places round to 1); fixed by ending that axis at
+  b = 12 (tested for every stop of every converging item).

@@ -187,7 +187,7 @@ Same quality process per group: lean builder, independent review (accuracy check
 Queue (groups by course; tick when integrated):
 - [x] psych1: appsych-development, appsych-conditioning-lab, appsych-memory-lab
 - [x] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
-- [ ] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
+- [x] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
 - [ ] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
 - [ ] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
 - [ ] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs

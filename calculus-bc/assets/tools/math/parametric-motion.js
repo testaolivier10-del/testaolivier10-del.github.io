@@ -43,6 +43,8 @@
     return s === '-0' ? '0' : s;
   }
   function f3(x){ var s = M.fixed(x, 3); return s === '-0.000' ? '0.000' : s; }
+  /* "= 1.500" for a value exact to three places, "\\approx 2.598" for one that is not (never "=" for a rounded value). */
+  function eqv(x){ return (Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? '= ' : '\\approx ') + f3(x); }
   /* TeX of a given expression string, printed by the same parser that compiles it. */
   function tx(s){ return M.toTex(M.parse(s, { vars: ['t'] })); }
   function fn(s){ return M.fn(s, ['t']); }
@@ -241,7 +243,7 @@
         ['At $t = \\frac{\\pi}{4}$ and $t = \\frac{5\\pi}{4}$', 'There both derivatives are nonzero. Solve $' + DXT + ' = 0$ for a vertical tangent.']
       ], '2.B')
     ];
-    var sol2 = ['$' + DXT + ' = -' + A + '\\sin t = ' + f3(ux) + '$ at $t = ' + T.tex + '$.', '$' + DYT + ' = ' + B + '\\cos t = ' + f3(uy) + '$ at $t = ' + T.tex + '$.', '$' + D + ' = \\frac{dy/dt}{dx/dt} = -\\frac{' + B + '\\cos t}{' + A + '\\sin t} \\approx ' + f3(sl) + '$.', 'Vertical tangents: $' + DXT + ' = 0$ at $t = 0$ and $t = \\pi$, where $' + DYT + ' = \\pm ' + B + ' \\ne 0$.'];
+    var sol2 = ['$' + DXT + ' = -' + A + '\\sin t ' + eqv(ux) + '$ at $t = ' + T.tex + '$.', '$' + DYT + ' = ' + B + '\\cos t ' + eqv(uy) + '$ at $t = ' + T.tex + '$.', '$' + D + ' = \\frac{dy/dt}{dx/dt} = -\\frac{' + B + '\\cos t}{' + A + '\\sin t} \\approx ' + f3(sl) + '$.', 'Vertical tangents: $' + DXT + ' = 0$ at $t = 0$ and $t = \\pi$, where $' + DYT + ' = \\pm ' + B + ' \\ne 0$.'];
     return { text: text2, steps: steps2, solution: sol2, fig: figOf({ x: xs2, y: ys2 }, 0, 2 * PI, { mark: t1, markLabel: T.plain }),
       values: { fam: fam, given: { x: xs2, y: ys2 }, t0: t1, vx: ux, vy: uy, m: sl } };
   };
@@ -269,7 +271,7 @@
           [dd * 2 * t0, 'Divide by $' + DXT + '$, do not multiply.']]),
         choice('cc', 'At $t = ' + T0 + '$, the curve is', [
           ['concave ' + (up ? 'up' : 'down') + ', because $\\frac{d^2y}{dx^2} ' + rel(d2) + '$', 'Right: concavity is the sign of $\\frac{d^2y}{dx^2}$.'],
-          ['concave ' + (up ? 'down' : 'up') + ', because $\\frac{d^2y}{dx^2} ' + (up ? '< 0' : '> 0') + '$', 'Check the sign: $\\frac{d^2y}{dx^2} = ' + f3(d2) + '$.'],
+          ['concave ' + (up ? 'down' : 'up') + ', because $\\frac{d^2y}{dx^2} ' + (up ? '< 0' : '> 0') + '$', 'Check the sign: $\\frac{d^2y}{dx^2} ' + eqv(d2) + '$.'],
           (dd * d2 < 0 ? ['concave ' + (up ? 'down' : 'up') + ', because $\\frac{d}{dt}\\left(' + D + '\\right) ' + rel(dd) + '$', 'The sign of $\\frac{d}{dt}(dy/dx)$ is not the concavity: here $' + DXT + ' = ' + n(2 * t0) + ' < 0$ flips it. Use $\\frac{d^2y}{dx^2}$.']
             : ['concave ' + (up ? 'down' : 'up') + ', because $' + D + ' ' + (up ? '< 0' : '> 0') + '$', 'The sign of $' + D + '$ says whether the curve rises or falls, not how it bends.']),
           ['neither: the curve has an inflection point there', 'An inflection point needs $\\frac{d^2y}{dx^2}$ to change sign; here it is ' + sgnWord(d2) + '.']
@@ -296,8 +298,8 @@
       choice('cc', 'For $0 < t < \\pi$, the curve is', [
         ['concave down, because $\\frac{d^2y}{dx^2} < 0$', 'Right: $\\frac{d^2y}{dx^2} = -\\frac{' + B + '}{' + (A * A) + '\\sin^3 t} < 0$ when $\\sin t > 0$: the top half of the ellipse bends down.'],
         ['concave up, because $\\frac{d}{dt}\\left(' + D + '\\right) > 0$', 'The sign of $\\frac{d}{dt}(dy/dx)$ is not the concavity: $' + DXT + ' < 0$ on this interval flips it.'],
-        ['concave up, because $\\frac{d^2y}{dx^2} > 0$', 'Check the sign: $\\frac{d^2y}{dx^2} = ' + f3(d22) + '$ at $t = ' + T.tex + '$.'],
-        ['concave down, because $' + D + ' < 0$', 'Right conclusion, wrong reason: the sign of $' + D + '$ tells rising or falling. Concavity is the sign of $\\frac{d^2y}{dx^2}$.']
+        ['concave up, because $\\frac{d^2y}{dx^2} > 0$', 'Check the sign: $\\frac{d^2y}{dx^2} ' + eqv(d22) + '$ at $t = ' + T.tex + '$.'],
+        ['neither: the curve has an inflection point there', 'An inflection point needs $\\frac{d^2y}{dx^2}$ to change sign; here $\\frac{d^2y}{dx^2} = -\\frac{' + B + '}{' + (A * A) + '\\sin^3 t} < 0$ on the whole interval.']
       ], '3.E')
     ];
     var sol2 = ['$' + D + ' = \\frac{' + B + '\\cos t}{-' + A + '\\sin t}$.', '$\\frac{d}{dt}\\left(' + D + '\\right) = \\frac{' + B + '}{' + A + '\\sin^2 t} \\approx ' + f3(dd2) + '$ at $t = ' + T.tex + '$.', '$\\frac{d^2y}{dx^2} = \\frac{' + B + '/(' + A + '\\sin^2 t)}{-' + A + '\\sin t} = -\\frac{' + B + '}{' + (A * A) + '\\sin^3 t} \\approx ' + f3(d22) + '$.', 'It is negative on $0 < t < \\pi$: concave down.'];
@@ -306,11 +308,13 @@
   };
 
   /* Curves for arc length (and their derivatives written out). */
+  /* Deepened 2026-12-22 (owner's depth rule): wider coefficients and end times in each family, and a fifth family. */
   var LCURVES = [
-    function(r){ var p = r.pick([1, 2, 3]), q = r.pick([1, 2]); return { x: co(p, 't^2'), y: co(q, 't^3'), dx: (2 * p) + 't', dy: (3 * q) + 't^2', a: 0, b: r.pick([1, 1.5, 2]) }; },
-    function(r){ var A = r.pick([2, 3]), B = r.pick([1, 2]); return { x: 't + ' + A + 'cos(t)', y: co(B, 'sin(t)'), dx: '1 - ' + A + 'sin(t)', dy: co(B, 'cos(t)'), a: 0, b: r.pick([2, 3, 4]) }; },
-    function(r){ var A = r.pick([1, 2]); return { x: 'e^(t/2)', y: co(A, 'sin(t)'), dx: '0.5e^(t/2)', dy: co(A, 'cos(t)'), a: 0, b: r.pick([2, 3]) }; },
-    function(r){ var c = r.pick([1, 2, 3]); return { x: 'ln(t + 1)', y: 't^2 - ' + c + 't', dx: '1/(t + 1)', dy: '2t - ' + c, a: 0, b: r.pick([2, 3, 4]) }; }
+    function(r){ var p = r.pick([1, 2, 3, 4]), q = r.pick([1, 2, 3]); return { x: co(p, 't^2'), y: co(q, 't^3'), dx: (2 * p) + 't', dy: (3 * q) + 't^2', a: 0, b: r.pick([1, 1.5, 2, 2.5]) }; },
+    function(r){ var A = r.pick([2, 3, 4]), B = r.pick([1, 2, 3]); return { x: 't + ' + A + 'cos(t)', y: co(B, 'sin(t)'), dx: '1 - ' + A + 'sin(t)', dy: co(B, 'cos(t)'), a: 0, b: r.pick([2, 3, 4, 5]) }; },
+    function(r){ var A = r.pick([1, 2, 3]), k = r.pick([2, 3]); return { x: 'e^(t/' + k + ')', y: co(A, 'sin(t)'), dx: 'e^(t/' + k + ')/' + k, dy: co(A, 'cos(t)'), a: 0, b: r.pick([2, 3, 4]) }; },
+    function(r){ var c = r.pick([1, 2, 3, 4]); return { x: 'ln(t + 1)', y: 't^2 - ' + c + 't', dx: '1/(t + 1)', dy: '2t - ' + c, a: 0, b: r.pick([2, 3, 4, 5]) }; },
+    function(r){ var A = r.pick([1, 2, 3]), B = r.pick([2, 3]); return { x: A + 'cos(t) + t^2/' + B, y: A + 'sin(t)', dx: '-' + A + 'sin(t) + 2t/' + B, dy: A + 'cos(t)', a: 0, b: r.pick([1, 2, 3]) }; }
   ];
   function speedFn(dx, dy){ var u = fn(dx), v = fn(dy); return function(t){ var p = u(t), q = v(t); return Math.sqrt(p * p + q * q); }; }
   GEN.length = function(r){
@@ -341,10 +345,10 @@
 
   /* Position functions for the vector kind, with derivatives written out. */
   var VCURVES = [
-    function(r){ var X = [r.pick([1, 2, -1]), r.int(-4, 4), 0], Y = [r.pick([1, -1]), r.int(-2, 2), r.int(-5, 5), 0]; var dX = pder(X), dY = pder(Y);
+    function(r){ var X = [r.pick([1, 2, -1, -2]), r.int(-4, 4), 0], Y = [r.pick([1, -1, 2, -2]), r.int(-3, 3), r.int(-5, 5), 0]; var dX = pder(X), dY = pder(Y);
       return { x: polyStr(X), y: polyStr(Y), dx: polyStr(dX), dy: polyStr(dY), ddx: polyStr(pder(dX)), ddy: polyStr(pder(dY)), t0: r.int(-2, 3), calc: false }; },
-    function(r){ var A = r.pick([2, 3]), k = r.pick([2, 3]); return { x: A + 'sin(t) + t', y: 'cos(' + k + 't)', dx: A + 'cos(t) + 1', dy: '-' + k + 'sin(' + k + 't)', ddx: '-' + A + 'sin(t)', ddy: '-' + (k * k) + 'cos(' + k + 't)', t0: r.pick([1, 2, 2.5]), calc: true }; },
-    function(r){ var c = r.pick([2, 3]); return { x: 'e^(-t) + ' + c + 't', y: 't^2 - ' + c + 'sqrt(t + 1)', dx: '-e^(-t) + ' + c, dy: '2t - ' + c + '/(2sqrt(t + 1))', ddx: 'e^(-t)', ddy: '2 + ' + c + '/(4(t + 1)^(3/2))', t0: r.pick([0.5, 1, 1.5]), calc: true }; }
+    function(r){ var A = r.pick([2, 3, 4]), k = r.pick([2, 3, 4]); return { x: A + 'sin(t) + t', y: 'cos(' + k + 't)', dx: A + 'cos(t) + 1', dy: '-' + k + 'sin(' + k + 't)', ddx: '-' + A + 'sin(t)', ddy: '-' + (k * k) + 'cos(' + k + 't)', t0: r.pick([1, 1.5, 2, 2.5]), calc: true }; },
+    function(r){ var c = r.pick([2, 3, 4]); return { x: 'e^(-t) + ' + c + 't', y: 't^2 - ' + c + 'sqrt(t + 1)', dx: '-e^(-t) + ' + c, dy: '2t - ' + c + '/(2sqrt(t + 1))', ddx: 'e^(-t)', ddy: '2 + ' + c + '/(4(t + 1)^(3/2))', t0: r.pick([0.5, 1, 1.5, 2]), calc: true }; }
   ];
   GEN.vector = function(r){
     var C, vx, vy, guard = 0;
@@ -377,10 +381,10 @@
 
   /* Velocity components for the calculator kinds (no tidy antiderivative). */
   var VELS = [
-    function(r){ var A = r.pick([2, 3]), k = r.pick([3, 4, 5]); return { dx: A + 'cos(t^2/' + k + ')', dy: '1 + sin(t)' }; },
-    function(r){ var B = r.pick([2, 3]); return { dx: 'sqrt(t + 1) - 1', dy: B + 'sin(t^2/4)' }; },
-    function(r){ var A = r.pick([1, 2]); return { dx: 'ln(t^2 + 1) - ' + A, dy: 'e^(-t/2)' + (r() < 0.5 ? '' : ' - 0.5') }; },
-    function(r){ var A = r.pick([2, 3]); return { dx: 't*cos(t) + 1', dy: A + ' - t^2/2' }; }
+    function(r){ var A = r.pick([2, 3, 4]), k = r.pick([3, 4, 5, 6]), c = r.pick([1, 2]); return { dx: A + 'cos(t^2/' + k + ')', dy: c + ' + sin(t)' }; },
+    function(r){ var B = r.pick([2, 3, 4]), c = r.pick([1, 2]); return { dx: 'sqrt(t + 1) - ' + c, dy: B + 'sin(t^2/4)' }; },
+    function(r){ var A = r.pick([1, 2, 3]); return { dx: 'ln(t^2 + 1) - ' + A, dy: 'e^(-t/2)' + r.pick(['', ' - 0.5', ' - 0.25']) }; },
+    function(r){ var A = r.pick([2, 3, 4]), c = r.pick([1, 2]); return { dx: 't*cos(t) + ' + c, dy: A + ' - t^2/2' }; }
   ];
   GEN.position = function(r){
     var V = r.pick(VELS)(r), u = fn(V.dx), v = fn(V.dy), t1 = r.pick([0, 0, 1]), T = t1 + r.pick([2, 2.5, 3]), x1 = r.nonzero(-4, 4), y1 = r.nonzero(-4, 4);
@@ -402,7 +406,7 @@
       numStep('xT', 'Find $x(' + B1 + ')$.', x1 + Ix, mx, { calc: true }),
       numStep('yT', 'Find $y(' + B1 + ')$.', y1 + Iy, my, { calc: true })
     ];
-    var sol = ['$x(' + B1 + ') = ' + x1 + ' + ' + I('x\'(t)') + ' \\approx ' + x1 + ' + (' + f3(Ix) + ') = ' + f3(x1 + Ix) + '$.', '$y(' + B1 + ') = ' + y1 + ' + ' + I('y\'(t)') + ' \\approx ' + y1 + ' + (' + f3(Iy) + ') = ' + f3(y1 + Iy) + '$.', 'Keep the stored values and round only at the end.'];
+    var sol = ['$x(' + B1 + ') = ' + x1 + ' + ' + I('x\'(t)') + ' \\approx ' + x1 + ' + (' + f3(Ix) + ') ' + eqv(x1 + Ix) + '$.', '$y(' + B1 + ') = ' + y1 + ' + ' + I('y\'(t)') + ' \\approx ' + y1 + ' + (' + f3(Iy) + ') ' + eqv(y1 + Iy) + '$.', 'Keep the stored values and round only at the end.'];
     return { text: text, steps: steps, solution: sol, fig: figOf({ dx: V.dx, dy: V.dy, x0: x1, y0: y1 }, t1, T, { mark: T, hide: true, label: 'The particle\'s starting point; its path appears once both coordinates are found' }),
       values: { given: { dx: V.dx, dy: V.dy }, t1: t1, T: T, x1: x1, y1: y1, xT: x1 + Ix, yT: y1 + Iy } };
   };
@@ -431,9 +435,8 @@
         [sq, 'The square root is missing from the integrand.']], { calc: true }),
       choice('yinc', 'Is the $y$-coordinate of the particle increasing at $t = ' + T0 + '$?', [
         [yes + ', because $y\'(' + T0 + ') ' + rel(vy) + '$', 'Right: whether $y$ increases is the sign of $' + DYT + '$ alone.'],
-        slopeSign === incr ? [yes + ', because $' + D + ' ' + rel(vy / vx) + '$ there', 'Right answer, wrong reason: $' + D + '$ is the slope of the path. Whether $y$ increases with time is the sign of $' + DYT + '$.']
-          : [no + ', because $' + D + ' ' + rel(vy / vx) + '$ there', 'The sign of $' + D + '$ is not the answer: $x\'(' + T0 + ') < 0$ flips it. Whether $y$ increases is the sign of $' + DYT + '$.'],
-        [(vx > 0 ? 'Yes' : 'No') + ', because $x\'(' + T0 + ') ' + rel(vx) + '$', 'The sign of $x\'$ says whether $x$ increases. For $y$, read $y\'(t)$.'],
+        [no + ', because $' + D + ' ' + rel(vy / vx) + '$ there', '$' + D + '$ is the slope of the path, not the rate of change of $y$ with time. Whether $y$ increases is the sign of $' + DYT + '$: $y\'(' + T0 + ') ' + rel(vy) + '$.'],
+        [no + ', because $x\'(' + T0 + ') ' + rel(vx) + '$', 'The sign of $x\'$ says whether $x$ increases. For $y$, read $y\'(t)$: $y\'(' + T0 + ') ' + rel(vy) + '$.'],
         [no + ', because the speed is ' + (incr ? 'positive' : 'not zero'), 'Speed is never negative, so it cannot say whether $y$ rises or falls.']
       ], '3.E')
     ];

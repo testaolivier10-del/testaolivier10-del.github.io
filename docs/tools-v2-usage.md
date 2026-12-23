@@ -169,3 +169,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | psych1 fix round | 317,187 | 4,123,807 |
 | 2026-12-23 | calcbc1 fix round | 299,392 | 4,423,199 |
 | 2026-12-23 | psych1 recheck | 219,244 | 4,642,443 |
+| 2026-12-23 | calcbc1 recheck | 217,962 | 4,860,405 |
