@@ -1,28 +1,10 @@
-/* Multiplier lab page (skills tool, Premium; docs/apmacro-spec.md section 6).
-   OWNED BY THIS TOOL ONLY (builder T3, docs/apmacro-briefs/t3.md). Model:
-   ApMacroMath.multiplierLab (macroeconomics/assets/tools/math/multiplier-lab.js);
-   frame: ApMacroTools.modes and drill on the Tool Studio.
-
-   Explore, three views (each shown once its topic is published):
-     Multiplier   a change in purchases or taxes as money passing hand to
-                  hand (cascade()): each round of income splits into the
-                  spent part, which falls to become the next round, and the
-                  saved part, which leaks into the Saved tank; the tank ends
-                  at the injection. A tax change starts with a row of
-                  disposable income that is not spending yet. The MPC chips
-                  change every split at once.
-     Close a gap  an AD-AS graph (ApMacroGraph, AD shifted by the effect of
-                  the student's policy as a share of the gap) and a gap meter:
-                  the gap closes exactly at gap / multiplier; multiplying the
-                  gap overshoots.
-     Money        limited reserves: banks in a row (banksSvg()), each
-                  deposit split into the reserve kept and the loan, the loan
-                  landing as the next bank's deposit, the running total of
-                  new money; the first bank's balance sheet and the money
-                  market graph (ApMacroGraph) with MS moving the way the
-                  money supply changes.
-   Test yourself: the multipliers from an MPC, a change times its
-   multiplier, closing a gap (direction first, divide), money creation. */
+/* Multiplier lab page (docs/apmacro-spec.md section 6; tools v2: docs/tools-v2-apmacro-multiplier-lab-brief.md).
+   Mounts into #app with ApMacroTools.kit2; the model is ApMacroMath.multiplierLab
+   (macroeconomics/assets/tools/math/multiplier-lab.js, every number an ApMacroCalc recipe).
+   EXPLORE: explore() below, three tabs on one drawn stage: Spending rounds (a street of stacks and jars, the MPC as
+   the split on the first stack), Close a gap (the Capitol's lever on the AD-AS gap), Money creation (banks along a
+   street). TEST YOURSELF: ApMacroTools.drill over the model's four kinds (record ids multiplier-lab:<context>:<step>);
+   its stage figures (cascade(), banksSvg(), the gap graph) are the helpers kept below. */
 (function(){
   'use strict';
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph;

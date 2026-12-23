@@ -336,6 +336,13 @@ untouched graph does not. `reserves-lab` (step `shift`), `adas-lab` and `forex-l
 of their hidden-choice bridges, with the same recorded step ids; Graph Studio keeps its own drill (its graph steps
 carry `task`, checked by its validator); `policy-chain`'s drill has no graph step (its graphs follow the links).
 
+**Tools v2 (2026-12-23).** A page with `"kit2": true` in `pages.json` loads the shared kit (`build-apmacro.mjs`'s
+`t.kit2` branch) and mounts with `ApMacroTools.kit2(app, { slug, explore(host) -> { stage, ref, shown, ready }, quiz })`
+(a copy of `ApHugTools.kit2`). `ApMacroTools.econ` draws a tool's stage as one svg in CSS px and hangs the exam's graphs
+in it with `ApMacroGraph.svg` (`econ.graph`, `econ.map`), adds knobs that ride a straight curve along its shift axis
+(`econ.knob`), keeps axis marks and curve labels 4 px apart on the stage (`spread`; the renderer itself is unchanged) and
+reports where the labels sit (`econ.boxes`). First used by the AD-AS lab, Multiplier lab and Policy chain.
+
 Slugs and topics: `graph-studio` (shifts-movements), `ppc-trade` (comparative-advantage), `indicators-lab`
 (price-indices-inflation), `multiplier-lab` (multipliers), `adas-lab` (long-run-self-adjustment), `reserves-lab`
 (monetary-policy), `policy-chain` (policy-short-run), `forex-lab` (foreign-exchange-market). `_shared.mjs` loads

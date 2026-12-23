@@ -1,29 +1,9 @@
-/* Policy Chain Builder page (docs/apmacro-spec.md section 6). OWNED BY THIS
-   TOOL ONLY (builder T2). Mounts into #app with ApMacroTools.mount; the model
-   is ApMacroMath.policyChain (macroeconomics/assets/tools/math/policy-chain.js),
-   the content macroeconomics/data/tools/policy-chain.json (served filtered as
-   assets/tool-data/policy-chain.json). Frame: ApMacroTools.modes (Explore,
-   then Test yourself) on the Tool Studio.
-
-   Explore: pick a chain (fiscal, monetary, open economy, crowding out,
-   self-adjustment), its version and its direction, then step through it
-   with Next link. The stage is the whole chain as a row of stations: one
-   graph per market the chain touches (the reserve market for an
-   administered rate, the money market for bonds, loanable funds for
-   crowding out, the market for dollars for capital flows, AD-AS for output
-   and prices), drawn by ApMacroGraph.svg, with the links with no graph as
-   arrows between them. Each station lights and shifts when its link
-   arrives and stays drawn after, so the last link shows every shift at
-   once; stations not reached yet are a "?". The old curve stays faded and
-   dashed with subscript 1.
-   Details ("Write it out"): the "Make it specific" sentence, one blank per
-   link, graded by ApMacroGrade.specific; then the chain in the student's own
-   words with ApMacroGrade.flags hints (directional, mechanism) and the links
-   it names (hints only, never a score).
-   Test yourself: ApMacroTools.drill over the model's generate(): every link
-   after the first is a graded choice (the right link, the one after it, the
-   right link the wrong way, the traps readers report), and the stage builds
-   the chain and its graph as each link is answered. */
+/* Policy chain page (docs/apmacro-spec.md section 6; tools v2: docs/tools-v2-apmacro-policy-chain-brief.md).
+   Mounts into #app with ApMacroTools.kit2; the model is ApMacroMath.policyChain (tools/math/policy-chain.js).
+   EXPLORE: explore() below: a drawn economy over the linked markets the chain touches, the lever on the acting
+   building, the chain on a time bar; the own-words hints in "?". TEST YOURSELF: ApMacroTools.drill: every link a
+   graded step (policy-chain:<context>:<link>) and the kind Write it out (policy-chain:write:<family>); its stage
+   figure is the stations row drawn by paint() below. */
 (function(){
   'use strict';
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph;

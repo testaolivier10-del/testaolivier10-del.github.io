@@ -628,3 +628,33 @@ but says graded content never has a real central bank do something. Either the r
 ample-reserves framework (which is the Federal Reserve's) or the limited-reserves drills should say "the central
 bank". Not changed in the audit.
 
+
+## macro-lean1-v2: tools v2, AD-AS lab, Multiplier lab, Policy chain (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmacro-{adas-lab,multiplier-lab,policy-chain}-brief.md`).
+
+- **New technology in the AD-AS lab's Explore** moves LRAS one step right and SRAS two, so the economy lands on its new
+  full employment at a lower price level. Some texts shift only LRAS (leaving a gap until SRAS follows), others shift
+  LRAS and SRAS by the same amount. The growth drill grades the LRAS shift alone (the exam's usual graph).
+- **Growth drill: the price level with AD unchanged** falls when LRAS shifts right (AD meets the new LRAS lower down).
+  Correct in the model; in practice AD usually grows too, so the drill says "with AD unchanged".
+- **Phillips link, cost shocks in the long run**: a one-time cost shock (oil, wages, a drought) fades and inflation
+  returns to its starting rate; a change in expected inflation (up or down) moves the long-run point on LRPC. A nominal
+  wage rise is treated as a one-time cost shock.
+- **Transfers** use the tax multiplier's size with the opposite sign (more transfers raise real GDP by MPC ÷ MPS times
+  the change). Standard, but not in the CED's own list.
+- **Limited reserves, the discount rate and the reserve ratio**: "Banks borrow more reserves, so the money supply
+  increases" and "Banks can lend more of each deposit, so the money supply increases" as the second links.
+- **Rates abroad rise (open economy)**: the key is "the supply of the home currency increases" (home savers buy foreign
+  assets). "The demand for the home currency decreases" is also true (foreigners buy fewer home assets); it is never an
+  option, and Explore draws the supply shift only.
+- **Investment demand in the Policy chain** is drawn against the real interest rate while the money market gives the
+  nominal rate (and the reserve market the policy rate): the rate is carried across as one level, which assumes
+  expected inflation is unchanged (said in "?").
+- **The town's numbers** in the AD-AS lab are teaching values (real GDP $100 billion per graph unit, unemployment 2
+  points per unit, the price level index 4 per unit, the wage 80 cents per step of SRAS); the queue is one person per
+  point of unemployment.
+- **Invented names** Tavria (the tav), Orvia, Kestan (the kes), Zelor, Pellar (the pel), Calvor, Ostrel (the ost) and
+  Varnia are the Policy chain's own (searched in `macroeconomics/data` and the tool models first).
+- **"Fed buys"** in the Multiplier lab's Money creation keeps the open point `tool-audit-2026-11` (a named central bank
+  in tool content); the Policy chain's links now say "the central bank" (the old ample-reserves links said "the Fed").

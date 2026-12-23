@@ -4,7 +4,7 @@
    stage by ApMacroTools.econ, and every graph step graded by ApMacroGrade.graph.
 
    EXPLORE, three tabs, one stage: a drawn town beside the AD-AS graph, tied number for number to the drawn crossing
-   (factory windows and smoke for real GDP, the queue at the job centre for unemployment, the price board, the wage
+   (factory windows and smoke for real GDP, the queue at the job center for unemployment, the price board, the wage
    board on the factory gate).
      Short run    drag AD, SRAS or LRAS on the graph (or tap a drawn cause: confidence falls or rises, an oil shock,
                   cheaper oil, new technology, a spending boom); the curve glides, the crossing moves, and once it
@@ -246,7 +246,7 @@
       for(var q = 0; q < 12; q++){ var row = Math.floor(q / cols), col = q % cols; o += '<rect class="adx-win' + (q < lit ? ' is-lit' : '') + '" x="' + r1(fx0 + col * ww + ww * 0.22) + '" y="' + r1(fy0 + fh * 0.14 + row * fh * 0.27) + '" width="' + r1(ww * 0.56) + '" height="' + r1(fh * 0.17) + '" rx="2"/>'; }
       // the factory gate and its wage board (Long run)
       if(opt.wage != null){ var bw = Math.min(fw - 8, tw('Wage $' + opt.wage.toFixed(2) + '/h', f) + 16), bx = fx0 + fw - bw - 6, by = fy0 + fh * 0.7; o += '<rect class="adx-board" x="' + r1(bx) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(fh * 0.26) + '" rx="4"/>' + tx(bx + bw / 2, by + fh * 0.13 + f * 0.36, 'Wage $' + opt.wage.toFixed(2) + '/h', 'adx-wtext', 'middle', f); }
-      // job centre (middle): the queue, one person per point of unemployment
+      // job center (middle): the queue, one person per point of unemployment
       var jx0 = C.x0 + W * 0.5, jw = W * 0.19, jh = Math.min((gy - C.y0) * 0.36, 86 * k);
       o += '<rect class="adx-jobs" x="' + r1(jx0) + '" y="' + r1(gy - jh) + '" width="' + r1(jw) + '" height="' + r1(jh) + '" rx="3"/><rect class="adx-door" x="' + r1(jx0 + jw * 0.62) + '" y="' + r1(gy - jh * 0.55) + '" width="' + r1(jw * 0.24) + '" height="' + r1(jh * 0.55) + '"/>';
       if(!ph) o += tx(jx0 + jw * 0.32, gy - jh + f + 3, 'Jobs', 'adx-sign', 'middle', f);
@@ -342,7 +342,7 @@
     function gapBand(m, x, yf, k, lbx){
       var a = Math.min(x, yf), b = Math.max(x, yf), y0 = m.Y(10), y1 = m.Y(0), wpx = m.X(b) - m.X(a), fs = 12 * m.s;
       // the label sits at the plot's top, left of LRAS (whose own label is right of its line at the top)
-      // the label sits at the plot's foot, centred on the band (the curves' labels are at the top and the right)
+      // the label sits at the plot's foot, centered on the band (the curves' labels are at the top and the right)
       // the first place clear of every label the graph drew: the plot's foot under the band, then its top left of
       // LRAS, then low on the left
       var t = k === 'rec' ? 'Recessionary gap' : 'Inflationary gap', w = tw(t, fs) + 12, cands = [[(m.X(a) + m.X(b)) / 2, 0.7], [Math.min(m.X(a), m.X(yf)) - 6 * m.s - w / 2, 9.55], [m.X(0) + w / 2 + 6, 2.2], [m.X(0) + w / 2 + 6, 9.55]], cx = 0, gy0 = 0.7;
