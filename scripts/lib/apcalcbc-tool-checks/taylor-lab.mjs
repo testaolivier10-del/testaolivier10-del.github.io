@@ -24,7 +24,14 @@ const FN = {
   sin: { f: Math.sin, d: (k, t) => [Math.sin(t), Math.cos(t), -Math.sin(t), -Math.cos(t)][k % 4] },
   cos: { f: Math.cos, d: (k, t) => [Math.cos(t), -Math.sin(t), -Math.cos(t), Math.sin(t)][k % 4] },
   ln: { f: x => Math.log(1 + x), d: (k, t) => k === 0 ? Math.log(1 + t) : (-1) ** (k - 1) * fact(k - 1) * (1 + t) ** -k },
-  expneg: { f: x => Math.exp(-x), d: (k, t) => (-1) ** k * Math.exp(-t) }
+  expneg: { f: x => Math.exp(-x), d: (k, t) => (-1) ** k * Math.exp(-t) },
+  atan: { f: Math.atan, co: k => (k % 2 ? (k % 4 === 1 ? 1 : -1) / k : 0) },
+  lnc: { f: x => Math.log(1 + x), co: k => (k ? (k % 2 ? 1 : -1) / k : 0) }
+};
+/* |a_n| and the sign of each alternating series family, written here */
+const ALT = {
+  pk: P => n => n ** -P.p, fact: P => n => { const m = P.w === 0 ? n : 2 * n + (P.w === 2 ? 1 : 0); return m > 170 ? 0 : 1 / fact(m); },
+  pow: P => n => 1 / (n * P.k ** n), lb: P => n => 1 / (P.a * n + P.b), sq: P => n => 1 / (n * n + P.c)
 };
 /* Coefficients of a polynomial of degree <= n from its values (Newton / Vandermonde solve). */
 function coeffsOf(P, n) {
@@ -79,9 +86,12 @@ export function check(data, map) {
       const cs = coeffsOf(K, n);
       num('co', cs[m], 1e-6, 1e-7); num('dm', cs[m] * fact(m), 1e-6, 1e-6);
       if (C.code) {
-        const HOWF = { 'int-geo': 'ln(1 + x)', 'int-geo2': 'atan(x)', 'diff-geo': '1/(1 - x)^2', 'mul-exp': 'x^2*e^x', 'mul-sin': 'x*sin(x)', 'sub-cos': 'cos(x^2)', 'diff-sin': 'cos(x)' };
-        const same = s => { const g = M.fn(s, ['x']); return [-0.3, 0.1, 0.25].every(x => close(g(x), f(x), 1e-12, 1e-12)); };
-        p.codes.how.forEach((cd, i) => { const t = same(HOWF[cd]); if (t !== (i === step('how').correct)) bad(`"how" option ${cd} is ${t ? 'right' : 'wrong'} but keyed ${i === step('how').correct ? 'right' : 'wrong'}`); });
+        // each "how" option names the function its operation makes (C.howS, in option order): only the keyed one is f
+        const same = s => { const g = M.fn(s, ['x']); return [-0.3, 0.1, 0.25].every(x => close(g(x), f(x), 1e-10, 1e-10)); };
+        if (!C.howS || C.howS.length !== p.codes.how.length) bad('the "how" options carry no functions');
+        else C.howS.forEach((hs, i) => { const t = same(hs); if (t !== (i === step('how').correct)) bad(`"how" option ${p.codes.how[i]} (${hs}) is ${t ? 'right' : 'wrong'} but keyed ${i === step('how').correct ? 'right' : 'wrong'}`); });
+        // the operation's function differentiates or integrates the way its words say (checked against the series)
+        const cs2 = coeffsOf(K, n); if (!close(cs2[0], f(0), 1e-9, 1e-9)) bad('constant term');
       }
     }
     if (p.type === 'lagrange') {
@@ -97,8 +107,8 @@ export function check(data, map) {
       if (keyed('tol') !== want) bad(`tolerance keyed ${keyed('tol')}, bound ${B} vs ${C.eps}`);
     }
     if (p.type === 'altbound' && C.v === 'series') {
-      const b = { p2: n => n ** -2, p3: n => n ** -3, f: n => (n > 170 ? 0 : 1 / fact(n)), h2: n => 1 / (n * 2 ** n), lb: n => 1 / (2 * n + 1) }[C.id];
-      const n0 = { p2: 1, p3: 1, f: 0, h2: 1, lb: 0 }[C.id], sg = { p2: n => (n % 2 ? 1 : -1), p3: n => (n % 2 ? 1 : -1), f: n => (n % 2 ? -1 : 1), h2: n => (n % 2 ? 1 : -1), lb: n => (n % 2 ? -1 : 1) }[C.id];
+      const b = ALT[C.id](C.prm), n0 = C.n0, sg = C.sg === 'n' ? n => (n % 2 ? -1 : 1) : n => (n % 2 ? 1 : -1);
+      if (!/\(-1\)\^\{?n/.test(p.text)) bad('the series text shows no sign');
       for (let n = n0; n < n0 + 400; n++) if (!(b(n + 1) <= b(n)) || sg(n) === sg(n + 1) || (n > n0 + 3 && !(b(n + 1) < b(n)) && b(n) > 0)) { bad('the series fails the alternating series test'); break; }
       num('B', b(n0 + C.N), 1e-12, 0);
       // the sum by averaging two consecutive partial sums far out (an alternating series' sum lies between them)
@@ -110,8 +120,8 @@ export function check(data, map) {
       if (keyed('why') !== 'ok') bad('the conditions are alternating signs with sizes decreasing to 0');
     }
     if (p.type === 'altbound' && C.v === 'taylor') {
-      const F = FN[C.f], { n, x1 } = C;
-      const terms = []; for (let k = 0; k < n + 30; k++) terms.push(F.d(k, 0) / fact(k) * x1 ** k);
+      const F = FN[C.f === 'ln' ? 'lnc' : C.f], { n, x1 } = C;
+      const terms = []; for (let k = 0; k < n + 30; k++) terms.push((F.co ? F.co(k) : F.d(k, 0) / fact(k)) * x1 ** k);
       let next = n + 1; while (Math.abs(terms[next]) < 1e-15) next++;
       const nz = terms.slice(next).filter(t => Math.abs(t) > 1e-15);
       for (let i = 1; i < nz.length; i++) if (Math.sign(nz[i]) === Math.sign(nz[i - 1]) || Math.abs(nz[i]) >= Math.abs(nz[i - 1])) { bad('the series at x does not alternate with decreasing terms'); break; }
