@@ -113,5 +113,26 @@ export function check(data, map) {
     if (later.length) err(`part ${id}: first offered at ${used.get(id)} but uses ${later.join(', ')}`);
   }
   if (!termIds.size) err('no terms');
+  /* body: the organ and region roots placed on the drawn body of the tools v2 Explore (docs/tools-v2-anp-word-roots-brief.md).
+     Each place has a short name, points on the 380 x 640 drawing, roots that are real root parts, and the terms it
+     offers, each built from one of those roots (only terms about that place, so the picture never lights the wrong one). */
+  const placeIds = new Set();
+  for (const b of data.body || []) {
+    const e = m => err(`body place ${b.id || '(no id)'}: ${m}`);
+    if (!b.id || !SLUG.test(b.id)) { e('id must be a lowercase slug'); continue; }
+    if (placeIds.has(b.id)) e('duplicate id');
+    placeIds.add(b.id);
+    if (!b.name || typeof b.name !== 'string' || b.name.split(/\s+/).length > 3) e('name must be one to three words');
+    if (!Array.isArray(b.at) || !b.at.length || b.at.some(p => !Array.isArray(p) || p.length !== 2 || !(p[0] >= 0 && p[0] <= 380 && p[1] >= 0 && p[1] <= 640))) e('at must list [x, y] points on the 380 x 640 drawing');
+    if (!Array.isArray(b.roots) || !b.roots.length) { e('no roots'); continue; }
+    for (const r of b.roots) { const pt = parts.get(r); if (!pt) e(`unknown part "${r}"`); else if (pt.type !== 'root') e(`"${r}" is not a root`); }
+    if (!Array.isArray(b.terms) || !b.terms.length) { e('no terms'); continue; }
+    const byId = new Map((data.terms || []).map(t => [t.id, t]));
+    for (const id of b.terms) {
+      const t = byId.get(id);
+      if (!t) e(`unknown term "${id}"`);
+      else if (!t.segs.some(sg => b.roots.includes(sg[1]))) e(`term "${id}" is not built from one of this place's roots`);
+    }
+  }
   return errors;
 }

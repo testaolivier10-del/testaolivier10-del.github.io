@@ -171,7 +171,7 @@
           track: function(){ return [stripX(40), 398, stripX(200), 398]; }, role: 'hr', sides: ['up', 'right', 'left'] },
         { key: 'SV', label: 'Stroke volume', min: 20, max: 130, step: 1, base: 70, unit: 'mL', quiet: true,
           tag: function(v){ return Math.round(v) + ' mL each beat'; }, text: function(v){ return Math.round(v) + ' milliliters each beat'; },
-          track: function(){ return [246, 282, 246, 160]; }, role: 'sv', sides: ['left', 'right', 'up'] }
+          track: function(){ return [246, 282, 246, 160]; }, role: 'sv', sides: ['left', 'up', 'down', 'right'] }
       ],
       derive: function(v){ var hr = Math.round(v.HR), sv = Math.round(v.SV); return { hr: hr, sv: sv, ml: hr * sv, co: hr * sv / 1000 }; },
       art: function(E){
@@ -234,7 +234,7 @@
         sa(R.fill, 'd', pth.f || 'M0,0'); sa(R.stripes, 'd', pth.stripes || 'M0,0');
         // labels
         lab(E, R.lStrip, '', 0, 0);
-        lab(E, R.lAo, 'To the body', 508, 252, 'middle');
+        lab(E, R.lAo, 'To the body', 508, 252, 'middle', { alt: [[508, 300, 'middle'], [590, 200, 'end']] });
         var last = geo[Math.min(geo.length - 1, Math.max(0, Math.ceil(d.co) - 1))];
         if(mask.CO) lab(E, R.lQ, '? L', E.B.x + E.B.w / 2, E.bottleTop + E.bottleH / 2, 'middle', { fs: 1.3 });
         else lab(E, R.lQ, '', 0, 0);
@@ -413,7 +413,7 @@
         sa(R.alum, 'r', f1(rl)); sa(R.amid, 'r', f1(rl + 9)); sa(R.aout, 'r', f1(rl + 19));
         st(R.num, 'ABP ' + (mask.SBP ? '?' : s) + '/' + (mask.DBP ? '?' : dd) + ' (' + (mask.MAP ? '?' : Math.round(map)) + ')'); sa(R.num, 'font-size', f1(Math.max(E.fs * 1.5, 22)));
         lab(E, R.lMap, showMap ? 'MAP ' + fmt(map, 0) : '', SX1 - 6, ym - E.fs * 1.1, 'end', { alt: [[SX1 - 6, ym + E.fs * 1.1, 'end'], [SX1 - 90, ym - E.fs * 1.1, 'end']] });
-        lab(E, R.lPP, mask.PP ? 'Pulse pressure ?' : 'Pulse pressure ' + pp, bx - 14, y(dd) + E.fs * 1.4, 'start', { alt: [[SX0 + 4, y(s) - E.fs * 1.4, 'start'], [bx - 14, y(dd) + E.fs * 3, 'start']] });
+        lab(E, R.lPP, mask.PP ? 'Pulse pressure ?' : 'Pulse pressure ' + pp, bx - 14, y(dd) + E.fs * 1.4, 'start', { alt: [[SX0 + 4, y(s) - E.fs * 1.4, 'start'], [bx - 14, y(dd) + E.fs * 3, 'start'], [SX0 + 4, y(dd) + E.fs * 4.6, 'start'], [SX1 - 4, y(s) - E.fs * 1.4, 'end']] });
         var B = E.B;
         lab(E, R.lNow, Math.round(pNow) + ' mm Hg now', B.x + B.w / 2, B.y + B.h - (E.L.id === 'wide' ? 40 : 22), 'middle');
         lab(E, R.lQ, mask.MAP ? 'MAP ?' : '', SX1 - 6, y(dd + pp / 3) - E.fs * 1.1, 'end', { alt: [[SX1 - 6, y(dd) + E.fs * 1.6, 'end']] });
@@ -502,7 +502,7 @@
         for(var b = 0; b < d.rr; b++){ segs.push({ v: d.vd / 1000, cls: 'd' }); segs.push({ v: d.fresh / 1000, cls: 'f', stripe: true }); }
         var pth = bottlesPaths(geo, mask.VE || mask.VA ? [] : segs);
         sa(R.fd, 'd', pth.d || 'M0,0'); sa(R.ff, 'd', pth.f || 'M0,0'); sa(R.stripes, 'd', pth.stripes || 'M0,0');
-        lab(E, R.lDead, d.vd + ' mL stays in airways', 318, 100, 'start', { alt: [[590, 100, 'end'], [590, 140, 'end'], [282, 100, 'end'], [590, 60, 'end']] });
+        lab(E, R.lDead, d.vd + ' mL stays in airways', 318, 100, 'start', { alt: [[590, 100, 'end'], [590, 140, 'end'], [282, 100, 'end'], [590, 60, 'end'], [590, 26, 'end'], [300, 300, 'middle']] });
         lab(E, R.lFresh, mask.TV ? '? mL to the alveoli' : d.fresh + ' mL to the alveoli', 592, 210, 'end', { alt: [[592, 260, 'end'], [592, 160, 'end'], [300, 330, 'middle']] });
         var wide = E.L.id === 'wide', B = E.B;
         if(wide){
@@ -762,7 +762,7 @@
         sa(R.s3, 'd', hideO ? 'M0,0' : 'M' + f1(sx + a1 + a2) + ',' + f1(sy) + 'h' + f1(a3) + 'v24h' + f1(-a3) + 'Z');
         var off = E.fs * 1.45;
         lab(E, R.lNa, 'Na\u207a', ANCH[1][0], ANCH[1][1] - off, 'middle', { alt: [[ANCH[1][0], ANCH[1][1] + off, 'middle'], [ANCH[1][0] + 16, ANCH[1][1], 'start']] });
-        lab(E, R.lAn, 'Cl\u207b and other anions', ANCH[0][0], ANCH[0][1] - off, 'middle');
+        lab(E, R.lAn, 'Cl\u207b and other anions', ANCH[0][0], ANCH[0][1] - off, 'middle', { alt: [[ANCH[0][0], ANCH[0][1] + off, 'middle'], [ANCH[0][0] - 16, ANCH[0][1], 'end']] });
         lab(E, R.lGl, d.nG ? 'Glucose' : '', ANCH[2][0], ANCH[2][1] + off, 'middle', { alt: [[ANCH[2][0], ANCH[2][1] - off, 'middle'], [ANCH[2][0] + 16, ANCH[2][1], 'start']] });
         lab(E, R.lUr, d.nU ? 'Urea' : '', ANCH[3][0], ANCH[3][1] + off, 'middle', { alt: [[ANCH[3][0], ANCH[3][1] - off, 'middle'], [ANCH[3][0] - 16, ANCH[3][1], 'end']] });
         lab(E, R.lO, hideO ? '? mOsm/kg' : fmt(d.osm, 0) + ' mOsm/kg', clamp(px, G.x + 40, G.x + G.w - 40), G.y - E.fs * 2.2, 'middle', { fs: 1.1 });
