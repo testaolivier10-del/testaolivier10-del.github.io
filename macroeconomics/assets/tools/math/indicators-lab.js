@@ -79,7 +79,8 @@
     { id: 'mexico', cat: 'none', text: 'A US-owned factory in Mexico makes cars sold in Mexico.', why: 'GDP counts production inside the country: these cars are in Mexico\'s GDP.', trap: { X: 'Nothing crosses the border from the US: the cars are made and sold in Mexico.' } }
   ];
   var byCat = function(c){ return TX.filter(function(t){ return t.cat === c; }); };
-  var AMT = { C: [40, 60, 80, 120], I: [30, 40, 50, 70], G: [20, 30, 40, 50], X: [20, 25, 30, 40], CM: [15, 20, 25], IM: [10, 15, 20], none: [10, 20, 30, 50] };
+  // whole $10 billion amounts, so the Explore jars draw exactly one coin per $10 billion (review must fix 1)
+  var AMT = { C: [40, 60, 80, 120], I: [30, 40, 50, 70], G: [20, 30, 40, 50], X: [20, 30, 40], CM: [10, 20, 30], IM: [10, 20], none: [10, 20, 30, 50] };
 
   function economy(r){
     var pick = function(cat){ return r.pick(byCat(cat)); };
@@ -372,13 +373,13 @@
     { k: 'X', t: 'A US aircraft maker sells a new airplane to an airline in {country}.', w: { country: ['India', 'Chile', 'Kenya', 'Poland'] } },
     { k: 'M', t: 'US households buy new {good} made in {country}.', trap: { C: 'It is counted in consumption, but it was made abroad, so it is also subtracted as an import: GDP does not change.' }, w: { good: ['laptops', 'phones', 'sneakers', 'toys'], country: ['China', 'Vietnam', 'Korea', 'Mexico'] } },
     { k: 'M', t: 'A US {firm} buys new {cap} made in {country}.', trap: { I: 'It is counted in investment, but it was made abroad, so it is also subtracted as an import: GDP does not change.' }, w: { pair: [['hospital', 'medical scanners'], ['factory', 'robots'], ['airline', 'jets']], country: ['Germany', 'Japan', 'France'] } },
-    { k: 'used', t: 'You buy a used {thing} from {seller}.', trap: { C: 'It was counted when it was new. Only new production counts.' }, w: { pair: [['car', 'your neighbor'], ['textbook', 'an older student'], ['guitar', 'an online seller'], ['bike', 'a garage sale']] } },
+    { k: 'used', t: 'You buy a {thing} that {seller} bought new {yrs} years ago.', trap: { C: 'It was counted when it was new. Only new production counts.' }, w: { pair: [['car', 'your neighbor'], ['textbook', 'an older student'], ['guitar', 'an online seller'], ['bike', 'a coworker']], yrs: ['two', 'three', 'five'] } },
     { k: 'used', t: 'A family buys a house built in {year} from its owner.', trap: { I: 'Only newly built homes are investment. This house was counted in GDP the year it was built.' }, w: { year: ['1995', '1980', '2008', '1972'] } },
     { k: 'transfer', t: 'The government sends {pay} to {whom}.', trap: { G: 'This is a transfer payment: the government buys no good or service with it, so it is not in G.' }, w: { pair: [['Social Security checks', 'retirees'], ['unemployment benefits', 'laid-off workers'], ['food assistance', 'low-income families'], ['disability payments', 'disabled workers']] } },
     { k: 'transfer', t: 'A grandparent gives a grandchild ${amt} for a birthday.', trap: { C: 'The gift buys nothing: it is a private transfer. If the grandchild later buys something new, that purchase counts.' }, w: { amt: ['50', '100', '200'] } },
     { k: 'fin', t: 'You buy {asset}.', trap: { I: 'In GDP, investment means new capital goods. This is a financial asset changing hands.' }, w: { asset: ['shares of stock in a company', 'a government savings bond', 'a corporate bond', 'shares of a mutual fund'] } },
     { k: 'inter', t: 'A {firm} buys {input} to make the {out} it sells this year.', trap: { I: 'The input is used up in the final good, not kept as capital: counting it would count it twice.', C: 'A firm, not a household, buys it, and it ends up inside another good: counting it would count it twice.' }, w: { pair: [['bakery', 'flour', 'bread'], ['carmaker', 'steel', 'cars'], ['pizza shop', 'cheese', 'pizzas'], ['furniture maker', 'wood', 'tables']] } },
-    { k: 'home', t: '{who} at home for the family, unpaid.', trap: { C: 'Nothing is bought or sold, so GDP leaves it out.' }, w: { who: ['A parent cooks dinner', 'A teenager babysits a younger brother', 'A parent mows the lawn', 'A grandparent sews new curtains'] } },
+    { k: 'home', t: '{who} for the family, and no one is paid for it.', trap: { C: 'Nothing is bought or sold, so GDP leaves it out.' }, w: { who: ['A parent cooks dinner', 'A teenager babysits a younger brother', 'A parent mows the lawn', 'A grandparent sews new curtains'] } },
     { k: 'abroad', t: 'A US-owned {plant} in {country} makes {goods} sold in {country}.', trap: { X: 'Nothing crosses the US border: it is made and sold abroad, so it is in that country\'s GDP.', I: 'The plant and its output are abroad: GDP counts production inside the country.' }, w: { pair: [['car plant', 'cars'], ['drug factory', 'medicine'], ['clothing factory', 'shirts']], country: ['Mexico', 'Ireland', 'Vietnam'] } }
   ];
   function fillTx(r, tpl){
@@ -390,7 +391,9 @@
      traps first, never an import beside "made in another country" */
   function optsFor(r, key, tpl){
     var traps = Object.keys(tpl.trap || {}), keyIn = COUNTED.indexOf(key) > -1;
-    var ok = function(c){ return c !== key && !((key === 'M' && c === 'abroad') || (key === 'abroad' && c === 'M')); };
+    // pairs that could both be argued are never offered together: an import and "made in another country"; a
+    // transfer and "a financial transaction" (some texts file transfers as purely financial; review must fix 2)
+    var ok = function(c){ return c !== key && !((key === 'M' && c === 'abroad') || (key === 'abroad' && c === 'M') || (key === 'transfer' && c === 'fin') || (key === 'fin' && c === 'transfer')); };
     var pickFrom = function(list, n, have){ var a = M.shuffle(r, list.filter(function(c){ return ok(c) && have.indexOf(c) < 0; })); return a.slice(0, n); };
     var have = [key], tc = traps.filter(function(c){ return ok(c) && COUNTED.indexOf(c) > -1; }), tl = traps.filter(function(c){ return ok(c) && LEFT_OUT.indexOf(c) > -1; });
     var needIn = keyIn ? 1 : 2, needOut = keyIn ? 2 : 1;
@@ -405,7 +408,7 @@
       return choice('t' + (i + 1), '“' + pk.text + '” How does GDP treat it?', opts.map(function(c){ return WHY2[c]; }),
         opts.map(function(c, j){ return j === 0 ? 'Right. ' + EXPLAIN2[key] : ((pk.tpl.trap && pk.tpl.trap[c]) || 'Not here. ' + EXPLAIN2[key]); }), { practice: '2.A' });
     });
-    return { type: 'gdp-count', values: { kinds: kinds, texts: picks.map(function(p){ return p.text; }) }, text: '<p>GDP adds up spending on final goods and services produced in the country this year: C + I + G + (X − M). For each transaction, pick where it goes, or why GDP leaves it out.</p>', steps: steps,
+    return { type: 'gdp-count', values: { kinds: kinds, texts: picks.map(function(p){ return p.text; }) }, text: '<p>GDP = C + I + G + (X − M), for what this economy produces this year. Sort each one below.</p>', steps: steps,
       solution: picks.map(function(pk){ return '<b>' + WHY2[pk.tpl.k] + ':</b> ' + pk.text + ' ' + EXPLAIN2[pk.tpl.k]; }) };
   }
 
@@ -485,19 +488,19 @@
       steps.push(num('rexp', 'The real interest rate both expected when they signed', rExp, [
         { value: calc('add', i, pe), why: 'Inflation is subtracted, not added: real = nominal − expected inflation.' },
         { value: calc('sub', pe, i), why: 'The order is backwards: real = nominal − inflation.' }
-      ], { d: 1, unit: '%', practice: '3.A' }));
+      ], { d: 1, unit: '%', practice: '3.A', hint: 'Real rate = nominal rate − expected inflation' }));
     } else {
       rr = r.pick([1, 1.5, 2, 2.5, 3, 4]); i = calc('add', rr, pe); rAct = calc('sub', i, pi);
       text = '<p>A lender wants a real return of ' + n(rr, 1) + '% on a one-year loan and expects inflation of ' + n(pe, 1) + '%. Over the year, inflation turns out to be ' + n(pi, 1) + '%.</p>';
       steps.push(num('nom', 'The nominal interest rate the lender should charge', i, [
         { value: calc('sub', rr, pe), why: 'Add expected inflation to the real rate: nominal = real + expected inflation.' },
         { value: rr, why: 'That is the real rate. To keep it after prices rise, add expected inflation: nominal = real + expected inflation.' }
-      ], { d: 1, unit: '%', practice: '3.A' }));
+      ], { d: 1, unit: '%', practice: '3.A', hint: 'Nominal rate = real rate + expected inflation' }));
     }
     steps.push(num('ract', 'The real interest rate the lender actually earned', rAct, [
       { value: calc('sub', i, pe), why: 'That uses expected inflation. What was earned uses the inflation that happened: nominal − actual inflation.' },
       { value: calc('add', i, pi), why: 'Subtract inflation: real = nominal − inflation.' }
-    ], { d: 1, unit: '%', practice: '3.A', level: 'analyze' }));
+    ], { d: 1, unit: '%', practice: '3.A', level: 'analyze', hint: 'Real rate earned = nominal rate − the inflation that happened' }));
     steps.push(choice('who', 'Who gains from the inflation that actually happened?', GAIN.slice(), GAIN.map(function(g, k){ return k === side ? 'Right. ' + (side === 0 ? 'Inflation was higher than expected, so the real rate earned (' + n(rAct, 1) + '%) is below the expected one: the borrower repays in dollars that buy less.' : side === 1 ? 'Inflation was lower than expected, so the real rate earned (' + n(rAct, 1) + '%) is above the expected one: the lender gains.' : 'Inflation was what both expected, so the real rate is the one they planned on.') : 'Compare the inflation that happened (' + n(pi, 1) + '%) with what both expected (' + n(pe, 1) + '%): ' + (side === 0 ? 'higher, so the borrower gains.' : side === 1 ? 'lower, so the lender gains.' : 'the same, so neither gains.'); }), { practice: '2.B', level: 'analyze' }));
     steps[steps.length - 1].fixed = true; steps[steps.length - 1].correct = side;
     return { type: 'irate', values: { variant: v, i: i, pe: pe, pi: pi, r: rr, rAct: rAct, side: side }, text: text, steps: steps,

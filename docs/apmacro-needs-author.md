@@ -718,11 +718,14 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   as more demand for the home currency (foreign investors buy its bonds) and now also accept less supply of it (home
   investors buy fewer foreign bonds); rates rising abroad are keyed as more supply and also accept less demand. Prices
   rising faster at home are keyed as both shifts (demand left, supply right) and accept either alone; the quantity of
-  the currency is not graded then (it depends on the sizes). Before, home rates accepted only demand right.
+  the currency is not graded then (it depends on the sizes). Before, home rates accepted only demand right. Review
+  (2026-12-23): both capital-flow shifts at once are accepted too (rates at home or abroad, and a budget deficit or
+  surplus on loanable funds as demand and supply together).
 - **Graph studio, long-run growth on AD-AS.** New technology and more labor and capital (and capital destroyed) are
   drilled now, keyed as LRAS and SRAS shifting together; the scenario says the economy can produce more "at every price
-  level, today and at full employment" so the SRAS shift is stated. A reader who credits LRAS alone would mark more
-  answers right than the drill does.
+  level, today and at full employment" so the SRAS shift is stated. Review (2026-12-23): LRAS alone, the right way,
+  now earns the shift point too (as readers usually score growth), with a note that SRAS usually shifts with it; the
+  E2 and result steps then follow the keyed graph (both curves).
 - **Graph studio, the natural rate on the Phillips curves** stays out of the drills (LRPC alone or LRPC with SRPC are
   both seen in textbooks).
 - **Graph studio, starting curves a step off the middle.** Drawn problems start their curves (D, S, MD, MS, DLF, SLF,
@@ -734,8 +737,14 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   of the four options.
 - **Graph studio, a PPC with its goods on the other axes** is graded as correct labels (a PPC is right either way); the
   shift is unchanged (the PPC shifts out or in as a whole).
+- **Graph studio, no result step on the Phillips curves or where only one axis is graded** (review 2026-12-23):
+  an expectations shift always ends at the natural rate, so the result has two possible answers, and a two-curve
+  currency shift grades only the value (two answers): any wording leaves the key at 50%. E2 is still marked and graded.
+  The other graphs' result options are now the graph's own possible outcomes, and every draw or shift problem picks
+  its keyed answer first, so each comes up equally often.
 - **Indicators lab, what counts in GDP.** Options name the reason ("Not counted: a used good", "An import: in C or I,
-  then subtracted as M"); an import and "made in another country" are never offered together when either is the key.
+  then subtracted as M"); an import and "made in another country" are never offered together when either is the key,
+  nor a transfer and "a financial transaction" (some AP® texts file transfers as purely financial; review 2026-12-23).
   A gift from a grandparent is a private transfer; a family buying a 1995 house from its owner is a used good (any
   realtor's fee would count, the house does not); unsold output this year is inventory investment.
 - **Indicators lab, who counts.** A part-time worker who wants full-time work, and a graduate working below their

@@ -42,11 +42,11 @@ const GDPSHEET = [
   [/pays the salaries of its|The state builds a new|The navy buys a new/, 'G'],
   [/sells .* to a buyer in|A tourist from .* pays for a hotel stay|sells a new airplane to an airline in/, 'X'],
   [/US households buy new .* made in|A US (hospital|factory|airline) buys new .* made in/, 'M'],
-  [/You buy a used|A family buys a house built in \d{4} from its owner/, 'used'],
+  [/You buy a .* bought new .* years ago|A family buys a house built in \d{4} from its owner/, 'used'],
   [/The government sends|gives a grandchild \$\d+ for a birthday/, 'transfer'],
   [/You buy (shares|a government savings bond|a corporate bond)/, 'fin'],
   [/buys (flour|steel|cheese|wood) to make the/, 'inter'],
-  [/at home for the family, unpaid/, 'home'],
+  [/for the family, and no one is paid for it/, 'home'],
   [/A US-owned .* in .* makes .* sold in/, 'abroad']
 ];
 const GDPLABEL = { C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'An export: adds to net exports', M: 'An import: in C or I, then subtracted as M',
@@ -64,6 +64,7 @@ export function exploreProblems(model, M) {
   }
   for (let i = 1; i <= 60; i++) {
     const items = model.economy(M.rng(i * 31 + 5)), s = model.totals(items);
+    for (const t of items) if (t.amt % 10) errs.push(`economy ${i}: ${t.id} is $${t.amt}B, not a whole number of $10B coins`);
     let C = 0, I = 0, G = 0, X = 0, Mi = 0;
     for (const t of items) { const c = SHEET[t.id]; if (c === 'C' || c === 'CM') C += t.amt; if (c === 'I' || c === 'IM') I += t.amt; if (c === 'G') G += t.amt; if (c === 'X') X += t.amt; if (c === 'CM' || c === 'IM') Mi += t.amt; }
     if (!close(s.gdp, C + I + G + X - Mi, 1e-12, 1e-9)) { errs.push(`economy ${i}: GDP ${s.gdp}, want ${C + I + G + X - Mi}`); break; }
@@ -135,6 +136,7 @@ export function recheckProblem(p, c, model) {
       const out = s.options.filter(o => /^Not counted/.test(strip(o))).length;
       if (out !== 2) errs.push(`step ${s.key}: ${out} "not counted" options, not 2`);
       if ((hit[0][1] === 'M' || hit[0][1] === 'abroad') && s.options.some(o => strip(o) === GDPLABEL.M) && s.options.some(o => strip(o) === GDPLABEL.abroad)) errs.push(`step ${s.key}: an import offered beside "made in another country" (two defensible answers)`);
+      if ((hit[0][1] === 'transfer' || hit[0][1] === 'fin') && s.options.some(o => strip(o) === GDPLABEL.transfer) && s.options.some(o => strip(o) === GDPLABEL.fin)) errs.push(`step ${s.key}: a transfer offered beside "a financial transaction" (two defensible answers)`);
       if (new Set(s.options.map(strip)).size !== s.options.length) errs.push(`step ${s.key}: two options read the same`);
     });
   }

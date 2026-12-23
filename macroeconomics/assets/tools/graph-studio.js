@@ -405,7 +405,7 @@
       if(set && mv && k.eq) stt.eq = G.eq(spec, st.ds);
       if(st.g === 'ppc' || st.g === 'phillips'){ var pp = ptAt(st.dpt); if(pp && (st.g === 'ppc' || Math.abs(pp[0] - eqPh()[0]) > 0.15)) stt.point = pp; }
       if(st.along && st.dal > 1e-3){ var c = G.find(G.curves(spec, {}), st.along), e0 = G.eq(spec, {}) || [5, 5], xx = e0[0] + st.dal * alongSign(); stt.point = [xx, G.y(c, xx)]; }
-      if(showMain) out += E.graph(spec, stt, g.gv, { label: GS.SHORT[st.g] + ' graph', cls: 'gsx-gv gsx-k-' + st.g + (set ? '' : ' gsx-mv') });
+      if(showMain) out += lrasLeft(E.graph(spec, stt, g.gv, { label: GS.SHORT[st.g] + ' graph', cls: 'gsx-gv gsx-k-' + st.g + (set ? '' : ' gsx-mv') }), st.ds);
       if(showLink){ var ls = lk.state; if(!set) delete ls.eq; out += E.graph(lk.spec, ls, two ? g.gl : g.gv, { label: st.g === 'adas' ? 'Phillips curves, linked' : 'The mirror market', cls: 'gsx-gl gsx-k-' + lk.spec.kind + (set ? '' : ' gsx-mv') });
         if(two) out += tx(g.gl.x + g.gl.w / 2, g.gl.y + g.gl.w * 300 / 320 + 22, st.g === 'adas' ? 'Linked: AD moves the economy along SRPC' : 'The mirror: buying one currency is selling the other', 'gsx-note', 'middle', 12); }
       setH(gGr, out);
@@ -449,6 +449,15 @@
     }
     // which way the point slides along the curve: a higher price moves buyers left along a falling curve, sellers right
     function alongSign(){ var sc = scen(); if(!sc || !sc.along) return 0; var down = G.find(G.curves(specNow(), {}), sc.along).shape === 'down', rises = !/falls/.test(sc.cause); return (down === rises) ? -1 : 1; }
+    /* LRAS (and LRPC) labeled left of their own line, at the top: on the right, a shifted SRAS2 runs up through the
+       label once the shared label spreader moves it down a line (review). B.L + at / 10 * B.PW is the line's x. */
+    function lrasLeft(str, ds){
+      var B = G.BOX;
+      return str.replace(/<text class="mac-gr-clabel([^"]*ek-c-(LRAS|LRPC)[^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="start">/g, function(m0, cls, id){
+        var c = G.find(G.curves(specNow(), ds), id); if(!c || Math.abs(ds[id] || 0) > 1e-6) return m0;
+        return '<text class="mac-gr-clabel' + cls + '" x="' + (B.L + c.at / 10 * B.PW - 6).toFixed(1) + '" y="' + (B.T + 14).toFixed(1) + '" text-anchor="end">';
+      });
+    }
     function shortTitle(sc){ var t = sc.title; return t.length > 24 ? t.replace(/^(Limited|Ample) reserves: /, '').replace(/^Fight (a recession|inflation): /, '').slice(0, 26) : t; }
     function layoutNow(force){
       var W = Math.round(sceneBox.getBoundingClientRect().width);
@@ -675,6 +684,12 @@
         }
         // Grade the whole graph so far, then read this step's rubric point.
         function grade(cur){
+          // Long-run growth: LRAS alone, the right way, earns the shift point as readers usually score it; the rest of
+          // the problem follows the keyed graph (LRAS and SRAS), and the note says SRAS shifts with it (review).
+          if(x.task === 'shift' && p.lrasAlone){
+            var want = G.keyOffsets(p.spec), mv = Object.keys(cur.shifts || {}).filter(function(c){ return Math.abs(cur.shifts[c]) > 1e-9; });
+            if(mv.length === 1 && mv[0] === 'LRAS' && (cur.shifts.LRAS > 0) === (want.LRAS > 0)) return { id: 'shift', ok: true, lras: true, note: '' };
+          }
           if(x.task === 'shift' && p.alts.length){
             var best = null, bestSpec = p.spec;
             [p.spec].concat(p.alts).forEach(function(sp2){ var q = GR.graph(sp2, cur).points.filter(function(z){ return z.id === 'shift'; })[0]; if(!best || (q.ok && !best.ok)){ best = q; bestSpec = sp2; } });
@@ -737,6 +752,7 @@
             var pt = grade(cur);
             ok = pt.ok; note = pt.ok ? okNote(x.task, cur) : axisNote(pt.note);
             if(x.task === 'labels'){ var bad = markLabels(f, g2.get().labels); if(!ok && bad.length > 1) note = axisNote(pt.note) + ' Also check: ' + bad.slice(1).join(', ') + '.'; if(ok && swapped) note = 'Every axis and curve is labeled. The two goods can go on either axis of a PPC.'; }
+            if(ok && pt.lras){ cur.shifts = G.keyOffsets(p.spec); g2.set({ shifts: cur.shifts, eq: cur.eq, point: cur.point, labels: cur.labels }); note = 'LRAS is the right curve, the right way. SRAS usually shifts with it (lower costs at every price level), so the next steps use both.'; }
             if(ok) keep(cur);
           }
           tries++;
@@ -767,7 +783,7 @@
         p.spec = sp2;
         p.key = GS.keyResponse(sp2);
         var oc = p.steps.filter(function(z){ return z.key === 'outcome'; })[0];
-        if(oc && sp2.key.outcome){ var c2 = GS.outcomeChoice(M.rng(d.seed + 1), p.graph, sp2.key.outcome, sp2.names); oc.options = c2.options; oc.keys = c2.keys; oc.correct = c2.correct; oc.why = c2.why; }
+        if(oc && sp2.key.outcome){ var c2 = GS.outcomeChoice(M.rng(d.seed + 1), p.graph, sp2.key.outcome, sp2.names, oc.vocab); oc.options = c2.options; oc.keys = c2.keys; oc.correct = c2.correct; oc.why = c2.why; oc.vocab = c2.vocab; }
       }
       function finish(){
         paintRubric(-1);

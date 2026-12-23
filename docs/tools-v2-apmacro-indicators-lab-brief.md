@@ -92,6 +92,17 @@ each place about a third of the time.
 - Sweep `scripts/tools-v2/macro-indicators-lab-sweep.mjs` (24 states; then a real drag of the year and a tap on a tag):
   390 and 1440, light and dark, 0 failures; legibility clean.
 
+## Review fixes (2026-12-23)
+Review `docs/tools-v2-reviews/macro3-review-2026-12-23.md`. Fixed:
+- M1: every transaction is a whole number of $10 billion coins (`AMT`: X 20/30/40, imports in C 10/20/30, in I 10/20);
+  the validator rejects any other amount, and the sweep counts coins against the jar totals.
+- M2: a transfer is never offered beside "a financial transaction", nor the reverse (`optsFor`; validator).
+- Stem echo: the home-work stem reads "… for the family, and no one is paid for it" and the used-good stem "You buy a car
+  that your neighbor bought new three years ago"; the problem's intro no longer shares a word with any option (stem echo
+  by kind 23 to 25%, was 100% and 62%).
+- The interest-rate number steps all carry the formula hint (the "set" nominal step had none).
+Worst guessers after the fixes: what counts 39% (last-word rate), the rest 34% or less.
+
 ## Not done, and what I am not happy with
 - The scenes are plain (a street of tags, a counter, a yard); the people are simple figures.
 - Full ten-width sweep not run (lean round instruction).

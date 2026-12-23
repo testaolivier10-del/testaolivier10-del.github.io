@@ -132,9 +132,20 @@
   function same(a, b){ return Object.keys(a).every(function(k){ return a[k] === b[k]; }) && Object.keys(b).every(function(k){ return a[k] === b[k]; }); }
   /* The options of a result step: the key and three slips. With two axes, each axis's key value is in exactly two
      of the four options (one slip reads that axis wrong, one the other, one both with the same wrong values, each drawn at random),
-     so no axis or vote finds the key; with one axis graded (two curves moved, the other axis left to their sizes)
+     so no axis or vote finds the key (the slips are the graph's own possible outcomes first); with one axis graded (two curves moved, the other axis left to their sizes)
      the three directions. vocab: the verb set (VOCAB). */
   var DIRS3 = ['up', 'down', 'same'];
+  /* The outcomes a single shift of a curve can give on this graph (each curve that sets the equilibrium, either way):
+     the slips are drawn from these first, so no option can be ruled out because that graph could never give it
+     (review: on the money market MS is vertical, so the rate and quantity never move the same way). */
+  function possible(graph){
+    var G = GR(), k = G.KINDS[graph], sp = { kind: graph, do: [] }, out = [];
+    if(graph === 'ppc') sp.names = { x: 'a', y: 'b' };
+    if(graph === 'forex') sp.names = { currency: 'a', other: 'b' };
+    if(!k.eq) return out;
+    k.eq.forEach(function(c){ [1, -1].forEach(function(d){ var off = {}; off[c] = d; var o = G.outcome(sp, off); if(o && !out.some(function(x){ return same(x, o); })) out.push(o); }); });
+    return out;
+  }
   function outcomeChoice(r, graph, o, names, vocab){
     var ws = order(graph).filter(function(w){ return o && o[w]; }), keys;
     // a moving axis is read backwards; an axis that keeps its value is read as moving, either way at random
@@ -144,10 +155,11 @@
       var a = {}, b = {}, c = {};
       a[ws[0]] = other(o[ws[0]]); a[ws[1]] = o[ws[1]];
       b[ws[0]] = o[ws[0]]; b[ws[1]] = other(o[ws[1]]);
-      // the slip that reads both axes wrong shares each wrong value with one of the others, so every option's parts
-      // turn up equally often elsewhere (a vote over the parts ties)
+      // the slip that reads both axes wrong shares each wrong value with one of the others
       c[ws[0]] = a[ws[0]]; c[ws[1]] = b[ws[1]];
-      keys = [o, a, b, c];
+      var pool = M.shuffle(r, possible(graph).filter(function(x){ return !same(x, o); })).concat([a, b, c]);
+      keys = [o];
+      pool.forEach(function(x){ if(keys.length < 4 && !keys.some(function(y){ return same(x, y); })) keys.push(x); });
     }
     var order2 = M.shuffle(r, keys.map(function(k, i){ return i; }));
     keys = order2.map(function(i){ return keys[i]; });
@@ -196,8 +208,16 @@
     var t = [];
     if(type === 'draw') t.push('labels');
     if(sc.point) t.push('point');
-    else { t.push('shift'); if(hasEq(sc.graph) && !sc.noEq) t.push('equilibrium', 'outcome'); }
+    else { t.push('shift'); if(hasEq(sc.graph) && !sc.noEq){ t.push('equilibrium'); if(resultAsked(sc)) t.push('outcome'); } }
     return t;
+  }
+  /* The result step is asked only where it has more than two possible keys (review 2026-12-23): on the Phillips curves
+     an expectations shift always ends at the natural rate (inflation up or down, two answers), and where two curves move
+     only one axis is graded (the currency's value, two answers). E2 is still marked and graded there. */
+  function resultAsked(sc){
+    if(sc.graph === 'phillips') return false;
+    if(sc.shifts && sc.shifts.length > 1 && GR().indeterminate({ kind: sc.graph, do: [] }, sc.shifts).length) return false;
+    return true;
   }
   function doOf(tasks){
     var d = [];
@@ -257,6 +277,13 @@
       pool.forEach(function(x){ if(cs.indexOf(cls(x)) < 0) cs.push(cls(x)); });
       var want = r.pick(cs.sort()); pool = pool.filter(function(x){ return cls(x) === want; });
     }
+    // Draw and shift: each answer (the keyed shift, or where the point goes) comes up equally often, so no result is
+    // a safe guess (review must fix 4: the Phillips result was one answer 65% of the time).
+    if(type !== 'move'){
+      var kc = function(x){ return x.point ? 'pt:' + JSON.stringify(x.point) : JSON.stringify(x.shifts) + (x.noEq ? ':n' : ''); }, ks = [];
+      pool.forEach(function(x){ if(ks.indexOf(kc(x)) < 0) ks.push(kc(x)); });
+      var wantK = r.pick(ks.sort()); pool = pool.filter(function(x){ return kc(x) === wantK; });
+    }
     var sc = r.pick(pool);
     var w = namesFor(sc.graph, r, data), words = w.words;
     var tasks = tasksOf(sc, type), does = doOf(tasks);
@@ -294,7 +321,7 @@
     if(tasks.indexOf('equilibrium') > -1) sol.push('E2 is where ' + k.eq.map(function(c){ return G.CURVE[c][0] + G.CURVE[c][1]; }).join(' and ') + ' cross after the shift. ' + outcomeText(sc.graph, spec.key.outcome, spec.names));
     if(sc.point) sol.push('Point ' + (spec.pointLabel || 'X') + ': ' + fill(sc.pointWhy || '', words));
     (sc.why || []).forEach(function(x){ sol.push(fill(x, words)); });
-    return { type: type, ctx: ctx.id, topic: sc.topic || ctx.topic, graph: sc.graph, scenario: sc.id, setting: setting, cause: cause,
+    return { type: type, ctx: ctx.id, topic: sc.topic || ctx.topic, graph: sc.graph, scenario: sc.id, lrasAlone: /^capacity-/.test(sc.shifter || ''), setting: setting, cause: cause,
       text: text, spec: spec, alts: alts, key: key, steps: steps, solution: sol, words: words, pointWhy: sc.point ? fill(sc.pointWhy, words) : '' };
   }
 

@@ -89,6 +89,32 @@ choice step: 38% (rank 1 or 2 on the money, reserve and Phillips result steps); 
 - Sweep `scripts/tools-v2/macro-graph-studio-sweep.mjs` (31 states, then a real drag of demand one step).
 - Sweeps run at 390 and 1440, light and dark (lean round): 0 failures; legibility clean.
 
+## Review fixes (2026-12-23)
+Review `docs/tools-v2-reviews/macro3-review-2026-12-23.md` (BLOCK, four must fixes). Fixed:
+- M3: both capital-flow shifts at once are accepted (`fx-rates` D right + S left, `fx-rates-abroad` S right + D left,
+  `lf-deficit` DLF right + SLF left, `lf-surplus` DLF left + SLF right), in the data and the validator's `ALT`.
+- M4: a second expectations-down scenario (`ph-expect-down-2`) and six more Phillips scenarios (four AD points, two supply
+  shocks: 11 to 17); every draw or shift problem picks its keyed answer class first, then a scenario. A Phillips result
+  still had only two possible keys (an expectations shift ends at the natural rate), so any wording left it at 50%: the
+  result step is no longer asked on the Phillips curves, nor where two curves move and only one axis is graded (the
+  currency's value). E2 is still marked and graded there.
+- Money, reserves and forex result steps: the slips are the graph's own possible outcomes first (every single shift of a
+  curve that sets the equilibrium), so no option can be ruled out by the graph's shape; with the class balance each key
+  comes up about a quarter of the time.
+- E2 by E1 (long-run growth): `mac-graph.js` puts E2 straight below its dot, between the two LRAS lines, when the left
+  spot would sit by E1 (two lines; build-apmacro rebuilt, no generated page changed; build-apmicro byte-identical; every
+  apmacro test passes). The LRAS label: the renderer places it clear; the shared label spreader then moves it down a line
+  into SRAS₂, so Explore labels an unshifted LRAS (or LRPC) left of its line at the top. The drills keep the renderer's
+  spot, which is clear.
+- `useAlt` keeps the drawn verb set. LRAS alone, the right way, earns the long-run growth shift point (note: SRAS usually
+  shifts with it; the next steps use both).
+- The depth test gains the reviewer's guesser: how often each option's text, first word, first two words, last word or
+  length is the key, learned on half the seeds and tested on the other half.
+
+Pools after the fixes (1,500 seeds): Phillips 33 problems, 14 answer sets, 17 scenarios (no result step; floors 26 / 11 /
+16); reserves 727 / 20 / 8; forex 1,177 / 482 / 14; AD-AS 1,314 / 90 / 26; the rest as above. Worst guesser on any result
+step: 31% (AD-AS, text rate); 27% elsewhere.
+
 ## Not done, and what I am not happy with
 - The scenes are simple drawings (one building or stall per market), below the AD-AS lab's town.
 - The curve label LRAS can sit on SRAS₂ at the top of AD-AS (the shared renderer places it).

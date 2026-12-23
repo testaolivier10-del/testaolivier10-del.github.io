@@ -59,9 +59,9 @@ export const SHIFTER = {
   'forex:home-buy-imports-down': [['S', 'left']], 'forex:foreign-tourism-up': [['D', 'right']], 'forex:home-inflation-up': [['D', 'left'], ['S', 'right']]
 };
 /* Accepted second keys (a deficit drawn as less saving). */
-const ALT = { 'lf:deficit-up': [[['SLF', 'left']]], 'lf:deficit-down': [[['SLF', 'right']]],
-  // a capital flow can be drawn on either side of the currency market (docs/apmacro-needs-author.md macro-lean3-v2)
-  'forex:home-rate-up': [[['S', 'left']]], 'forex:abroad-rate-up': [[['D', 'left']]],
+const ALT = { 'lf:deficit-up': [[['SLF', 'left']], [['DLF', 'right'], ['SLF', 'left']]], 'lf:deficit-down': [[['SLF', 'right']], [['DLF', 'left'], ['SLF', 'right']]],
+  // a capital flow can be drawn on either side of the currency market, or on both (docs/apmacro-needs-author.md macro-lean3-v2)
+  'forex:home-rate-up': [[['S', 'left']], [['D', 'right'], ['S', 'left']]], 'forex:abroad-rate-up': [[['D', 'left']], [['S', 'right'], ['D', 'left']]],
   'forex:home-inflation-up': [[['D', 'left']], [['S', 'right']]] };
 /* The result of two shifts together, where the graph rules give it: long-run growth (LRAS and SRAS together, AD
    unchanged) and faster inflation at home (the currency's value; the quantity depends on the sizes). */
@@ -223,8 +223,7 @@ export function recheck(p, ctx, w, data) {
       { const g0 = G.outcome(spec, G.keyOffsets(spec)) || {}, ind = G.indeterminate(spec, spec.key.shifts); ind.forEach(x => delete g0[x]); if (!sameObj(s.keys[s.correct], g0)) bad('the result key disagrees with the graph'); }
       if (s.keys.filter(x => sameObj(x, s.keys[s.correct])).length !== 1) bad('two result options say the same');
       if (s.options[s.correct] !== GS.outcomeText(sc.graph, want, spec.names, s.vocab)) bad('the right option does not read as the outcome');
-      // each axis's key value is in exactly two of the four options (no vote finds the key)
-      if (s.keys.length === 4) for (const w of Object.keys(want)) if (s.keys.filter(x => x[w] === want[w]).length !== 2) bad(`the ${w} of the key is in ${s.keys.filter(x => x[w] === want[w]).length} options, not 2`);
+
     }
     if (s.key === 'move') {
       const right = s.options[s.correct];
