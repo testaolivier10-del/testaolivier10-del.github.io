@@ -8,9 +8,10 @@
                  (an outside empire, a language divide, the countries joining), at most one; relict or still working
      shape       the shape measured from the drawn outline with this file's own geometry: pieces, a state inside, the
                  stretch (principal axes) and the solidity (area against the convex hull)
-     dispute     the type from the template or real case the text matches; the neutral sentence is the template's
+     dispute     the type from the template or real case the text matches; the neutral sentence is the template's, and
+                 every wrong option takes a side or misstates the case
      forces      centripetal or centrifugal and the outcome or factor from the template the scene matches
-     governance  the term from the template the scene matches; its power line
+     governance  the term from the template the scene matches; the holder of the power the question names
      sea         the zone at the ship's distance from the limits here, the right answer for that zone and ship, 400 - D
    Student text: no em dashes; every invented case labeled. */
 import { frame, sweep, close } from './_drills.mjs';
@@ -50,7 +51,7 @@ export function shapeOf(o) {
   return st <= 1.6 ? 'compact' : 'unclear';
 }
 export function metrics(o) { const p = o.pieces[0]; return { pieces: o.pieces.length, stretch: stretch(dense(p)), solidity: area(p) / area(hull(p)) }; }
-const EXAMPLES = { compact: ['Poland', 'Uruguay', 'Zimbabwe'], elongated: ['Chile', 'Norway', 'Malawi', 'Viet Nam'], prorupted: ['Thailand', 'Namibia', 'Afghanistan', 'The Democratic Republic of the Congo'], perforated: ['South Africa (it surrounds Lesotho)'], fragmented: ['Indonesia', 'The Philippines', 'Malaysia'] };
+const EXAMPLES = { compact: ['Poland', 'Uruguay', 'Zimbabwe'], elongated: ['Chile', 'Norway', 'Malawi', 'Viet Nam'], prorupted: ['Thailand', 'Namibia', 'Afghanistan', 'The Democratic Republic of the Congo'], perforated: ['South Africa'], fragmented: ['Indonesia', 'The Philippines', 'Malaysia'] };
 const SHAPE_NAME = { compact: 'Compact', elongated: 'Elongated', prorupted: 'Prorupted', perforated: 'Perforated', fragmented: 'Fragmented' };
 
 export function recheck(p, c, w, errs) {
@@ -96,8 +97,10 @@ export function recheck(p, c, w, errs) {
     need(right(stepOf(p, 'dispute')) === model.DISPUTES[type].name, `dispute key "${right(stepOf(p, 'dispute'))}" is not ${type}`);
     const nk = right(stepOf(p, 'neutral'));
     need(real ? nk === neutral : rx(neutral).test(nk), `neutral key "${nk}" is not the case's neutral sentence`);
-    need(!/\bright\b|broke the law|belong|illegal/i.test(nk), 'the neutral key takes a side');
+    need(!/\bright\b|rightly|broke the law|belong|illegal|plainly|clearly|obviously|fair share|owed/i.test(nk), 'the neutral key takes a side');
     if (real) need(stepOf(p, 'neutral').options.every(o => !/United States|Mexico|Ethiopia|Egypt|Sudan/.test(o) || o === nk), 'a real country named in a wrong option');
+    // every wrong option takes a side or misstates the case (a near miss leans one way)
+    stepOf(p, 'neutral').options.forEach((o, i) => { if (i !== stepOf(p, 'neutral').correct) need(/\bright\b|rightly|broke the law|belong|plainly|clearly|obviously|fair|owed|should|every right|true|correct|only valid|real border|legal line|wrongly|unfair|twisted|stretching|on purpose|broken the|breaking the|tried to skip|as it likes|only [a-z ]*its own|supports Country|is in the right|stronger case|claim is the fair one|should give way|drop its claim|as Country [AB] says|really meant|no good reason|weak excuse|wisely|nothing to complain|whatever|as anyone can see|for good|changed nothing|all three accepted|in favor of|no claim|has been Country|is Country [AB]'s|has had every right|must give way|drained oil that|taking groundwater|overfished|used the melting|using the earthquake|kept the pillar|done its job|never made any claims|Everyone agree|settled this long ago|settled every question|nothing left/i.test(o), `wrong option "${o}" neither takes a side nor misstates the case`); });
   } else if (p.type === 'forces') {
     const body = text.replace(/^Invented case\. /, '');
     let hit = null;
@@ -113,18 +116,19 @@ export function recheck(p, c, w, errs) {
     } else need(right(stepOf(p, 'factor')) === model.FACTORS[hit.key].name, `factor key "${right(stepOf(p, 'factor'))}" is not ${hit.key}`);
   } else if (p.type === 'governance') {
     const body = text.replace(/^Invented case\. /, '');
-    let key = null;
-    for (const k of model.GIDS) for (const t of GTOF(model)[k]) if (rx(t).test(body) || rx(t.charAt(0).toUpperCase() + t.slice(1)).test(body)) key = key || k;
+    let key = null, scene = null;
+    for (const k of model.GIDS) for (const t of GTOF(model)[k]) if (rx(t.t).test(body) || rx(t.t.charAt(0).toUpperCase() + t.t.slice(1)).test(body)) { key = key || k; scene = scene || t; }
     need(key, 'the scene is not from a template');
     if (!key) return;
     need(right(stepOf(p, 'term')) === model.GOV[key].name, 'term key is wrong');
-    const pw = stepOf(p, 'power');
-    need(right(pw).toLowerCase() === model.GOV[key].power.toLowerCase(), 'power key is wrong');
-    const CLASH = { sovereignty: 'unitary', unitary: 'sovereignty', devolution: 'federal', federal: 'devolution' };
-    if (CLASH[key]) need(!pw.options.some(o => o.toLowerCase() === model.GOV[CLASH[key]].power.toLowerCase()), `the ${CLASH[key]} power line is offered beside ${key}`);
+    const hs = stepOf(p, 'holder'), q = scene.q.find(x => rx(x[0]).test(hs.label));
+    need(q, `the holder question "${hs.label}" is not one of the scene's`);
+    if (q) need(right(hs) === model.HOLD[q[1]], `holder key "${right(hs)}" is not ${q[1]}`);
+    need(new Set(hs.options).size === hs.options.length, 'a holder offered twice');
+    if (key === 'sovereignty') need(!hs.options.includes(model.HOLD.national), 'National government offered beside the new state\'s own government');
   } else if (p.type === 'sea') {
     const z = g.nm <= LIMITS.ts ? 'ts' : g.nm <= LIMITS.cz ? 'cz' : g.nm <= LIMITS.eez ? 'eez' : 'hs';
-    const want = [z === 'ts' ? /^Innocent passage/ : /^Freedom of navigation/, z === 'hs' ? /^No state/ : /^Country A: the fish/, z === 'ts' || z === 'cz' ? /^Stop and search/ : /^Not enforce/, z === 'hs' ? /^Not Country A/ : /^Country A: the seabed/][g.ship];
+    const want = [z === 'ts' ? /^Innocent passage/ : /^Freedom of navigation/, z === 'hs' ? /^No state/ : /^Country A: the fish/, z === 'ts' || z === 'cz' ? /^Stop and search/ : /^Nothing under customs law/, z === 'hs' ? /^Not Country A/ : /^Country A: the seabed/][g.ship];
     need(want.test(right(stepOf(p, 'ship'))), `ship key "${right(stepOf(p, 'ship'))}" is wrong at ${g.nm} nm (${z})`);
     need(g.ship !== 3 || g.nm <= LIMITS.eez || g.nm > 350, 'an oil case between 200 and 350 nautical miles, where a continental shelf claim could reach');
     need(new RegExp(`\\b${g.nm} nautical miles from`).test(stepOf(p, 'ship').label), 'the distance is not printed');

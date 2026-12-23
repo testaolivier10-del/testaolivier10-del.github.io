@@ -131,9 +131,16 @@
     return out;
   }
   function shapePath(pts, P){ return 'M' + rough(pts).map(function(q){ var p = P(q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'Z'; }
+  // two segments cross (strictly)
+  function crosses(a, b, c, d){ var o = function(p, q, r){ return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }; return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; }
+  // the state inside, grown by a third about its middle, so the line passes it with room to spare
+  function throughInner(o, q){ if(!o.inner) return false; var n = o.inner.length, c = o.inner.reduce(function(a, p){ return [a[0] + p[0] / n, a[1] + p[1] / n]; }, [0, 0]), g = o.inner.map(function(p){ return [c[0] + (p[0] - c[0]) * 1.35, c[1] + (p[1] - c[1]) * 1.35]; });
+    for(var i = 0; i < n; i++) if(crosses(o.cap, q, g[i], g[(i + 1) % n])) return true; return false; }
+  /* The farthest edge point from the capital in a straight line. A perforated state's line never runs across the
+     state inside it: the farthest point is chosen among those the capital sees past it. */
   function farthest(o){
     var best = { d: 0, p: o.cap };
-    o.pieces.forEach(function(pc){ for(var i = 0; i < pc.length; i++){ var a = pc[i], b = pc[(i + 1) % pc.length]; for(var t = 0; t <= 1; t += 0.1){ var q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], d = Math.hypot(q[0] - o.cap[0], q[1] - o.cap[1]); if(d > best.d) best = { d: d, p: q }; } } });
+    o.pieces.forEach(function(pc){ for(var i = 0; i < pc.length; i++){ var a = pc[i], b = pc[(i + 1) % pc.length]; for(var t = 0; t <= 1; t += 0.1){ var q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], d = Math.hypot(q[0] - o.cap[0], q[1] - o.cap[1]); if(d > best.d && !throughInner(o, q)) best = { d: d, p: q }; } } });
     best.km = Math.round(best.d * KM / 50) * 50;
     return best;
   }
@@ -211,11 +218,11 @@
       var g = { W: W, phone: W <= 640 }, H = availH(g.phone), wide = W >= 820;
       g.f = g.phone ? { lab: 12, small: 12, pill: 12 } : { lab: 13.5, small: 12.5, pill: 13 };
       if(st.tab === 'types'){
-        var TL = 84;
+        var TL = wide ? 100 : 124; // the time bar's room: two rows of event labels clear of the knob, and its year tag clear of the cards
         if(wide){ var cw = 178; g.map = { x: 10, y: 8, w: W - cw - 30, h: H - TL - 40 }; g.cards = { x: W - cw - 10, y: 8, w: cw, h: 54, col: true }; g.forms = { x: W - cw - 10, y: 8 + 5 * 58 + 12, w: cw }; }
         else { var mh = Math.min((W - 20) * 0.8, H - TL - 2 * 48 - 48 - 16); g.map = { x: 10, y: 8, w: W - 20, h: mh }; }
-        g.tl = { x: g.map.x + 64, x1: g.map.x + g.map.w - 64, y: g.map.y + g.map.h + 50 };
-        if(!wide){ g.cards = { x: 10, y: g.tl.y + 30, w: (W - 20) / 3, h: 44, col: false }; g.forms = { x: 10, y: g.cards.y + 2 * 48 + 4, w: W - 20 }; H = g.forms.y + 44; }
+        g.tl = { x: g.map.x + 64, x1: g.map.x + g.map.w - 64, y: g.map.y + g.map.h + 66 };
+        if(!wide){ g.cards = { x: 10, y: g.tl.y + 56, w: (W - 20) / 3, h: 44, col: false }; g.forms = { x: 10, y: g.cards.y + 2 * 48 + 4, w: W - 20 }; H = g.forms.y + 44; }
       } else if(st.tab === 'shapes'){
         if(wide){ var cw2 = 170; g.map = { x: 14, y: 14, w: W - cw2 - 40, h: H - 28 }; g.cards = { x: W - cw2 - 12, y: 10, w: cw2, h: (H - 20) / 5, col: true }; }
         else { var ch = g.phone ? 74 : 86, mh2 = Math.min((W - 20) * 0.78, H - 2 * ch - 20); g.map = { x: 10, y: 10, w: W - 20, h: mh2 }; g.cards = { x: 10, y: mh2 + 16, w: (W - 20) / 3, h: ch, col: false }; H = g.cards.y + 2 * ch + 6; }
@@ -329,7 +336,7 @@
       ev.sort(function(a, b){ return a.y - b.y; });
       var lastR = -999, row = 0;
       ev.forEach(function(e){ var x = X(e.y), w = tw(e.t, fs, 800); var lx = clamp(x, t.x - 40 + w / 2, t.x1 + 40 - w / 2); row = lx - w / 2 < lastR + 8 ? 1 - row : 0; lastR = lx + w / 2;
-        o.push('<circle class="blx-ev ' + e.c + '" cx="' + n1(x) + '" cy="' + t.y + '" r="6"/>' + TX(lx, t.y - 18 - row * (fs + 10), e.t, 'blx-evl', 'middle', fs)); });
+        o.push('<circle class="blx-ev ' + e.c + '" cx="' + n1(x) + '" cy="' + t.y + '" r="6"/>' + TX(lx, t.y - 30 - row * (fs + 10), e.t, 'blx-evl', 'middle', fs)); });
       return o.join('');
     }
     function typeNow(f, y){
@@ -464,6 +471,7 @@
     }
 
     /* ---------------------------------------------------- Sea zones */
+    var SEA_SH = 60, SEA_SL = 110; // the side view's continental shelf ends at 60 nm, its slope at 110 nm (not to depth scale)
     var RIGHT = { ts: 'Its laws apply; ships pass peacefully', cz: 'Customs and immigration checks', eez: 'Its fish, oil and gas; ships pass', hs: 'Open to every country' };
     var ZN = { ts: 'Territorial sea', cz: 'Contiguous zone', eez: 'EEZ', hs: 'High seas' };
     // the zone at a distance, from Country A's coast and, with Country B across the sea, from Country B's too
@@ -497,10 +505,11 @@
       out.push('<rect class="blx-z is-ts" x="' + n1(I.x) + '" y="' + I.y + '" width="' + n1(xi(12) - I.x) + '" height="' + I.h + '"/><rect class="blx-z is-cz" x="' + n1(xi(12)) + '" y="' + I.y + '" width="' + n1(xi(24) - xi(12)) + '" height="' + I.h + '"/><rect class="blx-z is-eez" x="' + n1(xi(24)) + '" y="' + I.y + '" width="' + n1(I.x + I.w - xi(24)) + '" height="' + I.h + '"/>');
       out.push('<rect class="blx-zedge" x="' + n1(I.x) + '" y="' + I.y + '" width="' + n1(I.w) + '" height="' + I.h + '" rx="3"/>');
       // the cross-section: same scale across, the seabed and the shelf, an oil rig and fishing boats
-      var sy = X.y + 16, bed = function(nm){ return nm < 70 ? sy + 14 + nm * 0.35 * (X.h - 30) / 100 : sy + 14 + 0.245 * (X.h - 30) + (nm - 70) * (X.h - 30) * 0.7 / Math.max(1, mx - 70) * Math.min(1, (nm - 70) / 40 + 0.2); };
+      // the seabed: a nearly flat continental shelf out to about 60 nm, the slope dropping to the deep floor by 110 nm
+      var sy = X.y + 16, SH = SEA_SH, SL = SEA_SL, dep = function(nm){ if(nm <= SH) return 0.06 * nm / SH; if(nm <= SL){ var u = (nm - SH) / (SL - SH); return 0.06 + 0.7 * u * u * (3 - 2 * u); } return 0.76 + 0.04 * Math.min(1, (nm - SL) / 150); }, bed = function(nm){ return sy + 14 + dep(nm) * (X.h - 30); };
       var bp = []; for(var nm = 0; nm <= mx; nm += 2) bp.push(n1(x(nm)) + ' ' + n1(Math.min(X.y + X.h, bed(nm))));
       out.push('<path class="blx-water" d="M' + n1(s.x) + ' ' + sy + 'H' + n1(s.x + s.w) + 'V' + n1(X.y + X.h) + 'H' + n1(s.x) + 'Z"/><path class="blx-bed" d="M' + n1(s.x) + ' ' + n1(X.y + X.h) + 'L' + bp.join('L') + 'L' + n1(s.x + s.w) + ' ' + n1(X.y + X.h) + 'Z"/>');
-      var rig = x(120); out.push('<g class="blx-rig"><path d="M' + n1(rig - 8) + ' ' + n1(bed(120)) + 'L' + n1(rig - 4) + ' ' + n1(sy - 6) + 'M' + n1(rig + 8) + ' ' + n1(bed(120)) + 'L' + n1(rig + 4) + ' ' + n1(sy - 6) + '"/><rect x="' + n1(rig - 10) + '" y="' + n1(sy - 12) + '" width="20" height="6"/></g>');
+      var rig = x(40); out.push('<g class="blx-rig"><path d="M' + n1(rig - 8) + ' ' + n1(bed(40)) + 'L' + n1(rig - 4) + ' ' + n1(sy - 6) + 'M' + n1(rig + 8) + ' ' + n1(bed(40)) + 'L' + n1(rig + 4) + ' ' + n1(sy - 6) + '"/><rect x="' + n1(rig - 10) + '" y="' + n1(sy - 12) + '" width="20" height="6"/></g>');
       [55, 80].forEach(function(n){ var bx = x(n); out.push('<path class="blx-boat" d="M' + n1(bx - 8) + ' ' + n1(sy - 4) + 'H' + n1(bx + 8) + 'L' + n1(bx + 5) + ' ' + n1(sy + 2) + 'H' + n1(bx - 5) + 'Z"/>'); });
       out.push('<path class="blx-surf" d="M' + n1(s.x) + ' ' + sy + 'H' + n1(s.x + s.w) + '"/>');
       gBg.innerHTML = out.join('');
@@ -513,7 +522,8 @@
       var x = function(n){ return s.x + s.w * n / mx; }, xi = function(n){ return I.x + I.w * n / 30; }, o = [], boxes = [];
       var sx = x(nm), sy = X.y + 16;
       // the ship in the cross-section, the ship in the inset while it is within 30 nm, and its position line
-      o.push('<path class="blx-pos" d="M' + n1(sx) + ' ' + (s.y + s.h) + 'V' + n1(sy - 8) + '"/>');
+      // it skips the enlargement (and the 12 and 24 nm marks under it), so it never crosses a zone the ship is not in
+      o.push('<path class="blx-pos" d="M' + n1(sx) + ' ' + (s.y + s.h) + 'V' + n1(I.y - 4) + 'M' + n1(sx) + ' ' + n1(I.y + I.h + 22) + 'V' + n1(sy - 8) + '"/>');
       o.push('<path class="blx-ship" d="M' + n1(sx - 13) + ' ' + n1(sy - 6) + 'H' + n1(sx + 13) + 'L' + n1(sx + 9) + ' ' + n1(sy + 3) + 'H' + n1(sx - 9) + 'Z"/><rect class="blx-ship" x="' + n1(sx - 5) + '" y="' + n1(sy - 13) + '" width="10" height="7"/>');
       if(nm <= 30){ var ix = xi(nm); o.push('<path class="blx-ship" d="M' + n1(ix - 11) + ' ' + n1(I.y + I.h / 2 - 3) + 'H' + n1(ix + 11) + 'L' + n1(ix + 7) + ' ' + n1(I.y + I.h / 2 + 5) + 'H' + n1(ix - 7) + 'Z"/>'); }
       gMid.innerHTML = o.join('');
@@ -531,7 +541,10 @@
       w.push(TX((xi(12) + xi(24)) / 2, I.y + I.h / 2 + 4 - (nm > 12 && nm <= 24 ? 18 : 0), g.phone ? 'Contiguous' : 'Contiguous zone', 'blx-zl is-dk', 'middle', f.lab));
       w.push(TX(xi(12), I.y + I.h + 16, '12 nm', 'blx-lim', 'middle', f.small), TX(xi(24), I.y + I.h + 16, '24 nm', 'blx-lim', 'middle', f.small));
       w.push(TX(X.x, X.y + X.h + 18, 'Side view: the seabed, not to depth scale', 'blx-lim', null, f.small));
-      var rx = x(120); if(Math.abs(rx - sx) > 140) w.push(TX(rx + 14, sy + 24, 'Oil rig', 'blx-lim', null, f.small));
+      var rx = x(40); if(Math.abs(rx - sx) > 140) w.push(TX(rx + 14, sy + 24, 'Oil rig', 'blx-lim', null, f.small));
+      var shX = x(SEA_SH * 0.5), slX = x((SEA_SH + SEA_SL) / 2) + 10, sb = X.y + 16 + 14 + 0.06 * (X.h - 30);
+      if(Math.abs(shX - sx) > 70) w.push(TX(Math.max(shX, X.x + 4), sb + 30, g.phone ? 'Shelf' : 'Continental shelf', 'blx-lim is-bed', 'middle', f.small));
+      if(Math.abs(slX - sx) > 50) w.push(TX(slX, X.y + 16 + 14 + 0.5 * (X.h - 30) + 4, 'Slope', 'blx-lim is-bed', null, f.small));
       var Z = seaWords(nm);
       if(!moving){ var tag = pill(W, H, clamp(sx, s.x + 90, s.x + s.w - 90), sy - 30, Z.right, fs, 'is-' + Z.cls, boxes, [[0, 0], [0, 18], [0, 36]]); w.push(tag); }
       gTop.innerHTML = w.join('');
@@ -563,8 +576,8 @@
         '<h4>Boundary types by origin</h4><ul>' + Object.keys(B.BTYPES).map(function(k){ return '<li><b>' + B.BTYPES[k].name + '</b>: ' + esc(B.BTYPES[k].def.replace(/^An? \w+ boundary /, '')) + '</li>'; }).join('') + '</ul><p>Antecedent and subsequent say WHEN a line was drawn; a line can also be consequent, superimposed or relict.</p>' +
         '<h4>Boundary types by form</h4><ul>' + Object.keys(B.FORMS).map(function(k){ return '<li><b>' + B.FORMS[k].name + '</b>: ' + esc(B.FORMS[k].def.replace(/^An? \w+ boundary /, '')) + '</li>'; }).join('') + '</ul>' +
         '<h4>Real boundaries (often classed as)</h4><ul>' + R + '</ul>' +
-        '<h4>State shapes</h4><ul>' + B.SHAPE_IDS.map(function(k){ var S = B.SHAPES[k]; return '<li><b>' + S.name + '</b>: ' + esc(S.def) + ' Often given: ' + esc(S.ex.join(', ')) + '.</li>'; }).join('') + '</ul><p>The rings are straight-line distance from the capital (one ring every 300 km); the states are invented. State shapes are an older classification that many classes still use.</p>' +
-        '<h4>Holding together</h4><p><b>Centripetal</b> forces unite a state: transport and communication, shared symbols and events, fairer sharing of money and services, a shared national identity. <b>Centrifugal</b> forces divide it: physical barriers, ethnic separatism, terrorism, economic and social gaps, irredentism (a neighbor claiming land because its people share the neighbor\u2019s culture); the course also lists ethnic cleansing (forcing a group out of an area so another group controls it). Centrifugal forces can lead to <b>devolution</b> (power moving from the central government to regions) and, at worst, to a failed state. <b>Sovereignty</b> is a state\u2019s power over its own territory, as other states recognize it. In a <b>unitary</b> state the national government holds most power; in a <b>federal</b> state it shares power with regional governments.</p>' +
+        '<h4>State shapes</h4><ul>' + B.SHAPE_IDS.map(function(k){ var S = B.SHAPES[k]; return '<li><b>' + S.name + '</b>: ' + esc(S.def) + ' Often given: ' + esc(S.ex.map(function(e){ return S.note && S.note[e] ? e + ' (' + S.note[e] + ')' : e; }).join(', ')) + '.</li>'; }).join('') + '</ul><p>The rings are straight-line distance from the capital (one ring every 300 km); the states are invented. State shapes are an older classification that many classes still use.</p>' +
+        '<h4>Holding together</h4><p><b>Centripetal</b> forces unite a state: transport and communication, shared symbols and events, fairer sharing of money and services, a shared national identity. <b>Centrifugal</b> forces divide it: physical barriers, ethnic separatism, terrorism, economic and social gaps, irredentism (a neighbor claiming land because its people share the neighbor\u2019s culture); the course also lists ethnic cleansing (forcing a group out of an area so another group controls it). Centrifugal forces can lead to <b>devolution</b> (power moving from the central government to regions) and, at worst, to a failed state. <b>Sovereignty</b> is a state\u2019s power over its own territory, as other states recognize it. In a <b>unitary</b> state the national government holds most power; in a <b>federal</b> state it shares power with regional governments. <b>Supranationalism</b> is states joining a body above them, such as a union of states, and giving it some of their powers (over trade or a shared currency, for example) while keeping others.</p>' +
         '<h4>Boundary disputes</h4><ul>' + B.DIDS.map(function(k){ return '<li>' + esc(B.DISPUTES[k].def) + '</li>'; }).join('') + '</ul><p>Real disputes are stated by who claims what, with a date, and no verdict:</p><ul>' + D + '</ul>' +
         '<h4>Sea zones (UNCLOS, 1982)</h4><ul>' + B.ZONES.map(function(z){ return '<li><b>' + z.name + '</b>' + (isFinite(z.to) ? ' (to ' + z.to + ' nautical miles)' : ' (beyond 200 nautical miles)') + ': ' + esc(z.rights) + '</li>'; }).join('') + '</ul><p>One nautical mile is about 1.85 km. The strip is drawn to scale; the first 30 nautical miles are enlarged under it. A state may claim its continental shelf beyond 200 nautical miles, up to 350 in some cases. Where two coasts are less than 400 nautical miles apart, their EEZs overlap and the states must agree on a line, often halfway between.</p>' +
         '<h4>What moved</h4><p>The old Real cases scene is here in "?". Practice (boundary histories, outlines, disputes, forces, governance and the sea) is in Test yourself.</p>' +
@@ -655,8 +668,10 @@
       [12, 24, 200].forEach(function(n){ o2.push('<path class="blx-tick" d="M' + n1(x(n)) + ' ' + (s.y - 4) + 'V' + (s.y + s.h + 4) + '"/>'); });
       o2.push('<path class="blx-coast" d="M' + s.x + ' ' + (s.y - 10) + 'V' + (s.y + s.h + 10) + '"/>');
       var sx = x(Math.min(g.nm, 258)); o2.push('<path class="blx-ship" d="M' + n1(sx - 10) + ' ' + (s.y + s.h / 2 - 3) + 'H' + n1(sx + 10) + 'L' + n1(sx + 6) + ' ' + (s.y + s.h / 2 + 5) + 'H' + n1(sx - 6) + 'Z"/>');
-      o2.push(TX(s.x, s.y - 14, 'Coast', 'blx-lim', null, 12), TX(x(200), s.y + s.h + 20, '200 nm', 'blx-lim', 'middle', 12), TX(x(24), s.y - 14, '12 and 24 nm', 'blx-lim', null, 12));
-      o2.push(TX(sx, s.y + s.h + 38, 'Ship: ' + g.nm + ' nm' + (g.nm > 258 ? ' (off the strip)' : ''), 'blx-lim', 'middle', 12));
+      // the coast named under the strip, the 12 and 24 nm marks above it, so the two never run together on a phone
+      o2.push(TX(s.x, s.y + s.h + 20, 'Coast', 'blx-lim', null, 12), TX(x(200), s.y + s.h + 20, '200 nm', 'blx-lim', 'middle', 12), TX(x(12) - 2, s.y - 12, '12 and 24 nm', 'blx-lim', null, 12));
+      var shipT = 'Ship: ' + g.nm + ' nm' + (g.nm > 258 ? ' (off the strip)' : ''), stw = tw(shipT, 12, 800);
+      o2.push(TX(clamp(sx, s.x + stw / 2 + 4, W - s.x - stw / 2 - 4), s.y + s.h + 40, shipT, 'blx-lim', 'middle', 12));
       inner = o2.join(''); label = 'Strip of sea from Country A\u2019s coast, drawn to scale out to 260 nautical miles, with marks at 12, 24 and 200 and a ship ' + g.nm + ' nautical miles out.';
     }
     el.innerHTML = '<figure class="cd-fig blx-qfig"><svg class="blx-svg-q" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + inner + '</svg></figure>';

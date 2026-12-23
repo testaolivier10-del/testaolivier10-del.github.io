@@ -61,7 +61,7 @@ bar; Neighborhood change 2 cards, 2 to 3 pills, the meter or the hillside, the t
 | Sprawl | The cue "Drag toward smart growth" | Plan knob (drag, arrows) | Tabs |
 | Neighborhood change | The cue "Drag the years" | A scene card: that scene, years run; year knob | Tabs |
 | "?" | How to use each tab; bid rent and density; census tracts and the three models; sprawl and smart growth with dated real examples; gentrification and informal settlements with dated real examples | Show me how | Close or Esc |
-| Test yourself | "What to practice" (7 parts) | The steps, then the finished card's links | "Explore" |
+| Test yourself | "What to practice" (nine kinds) | The steps, then the finished card's links | "Explore" |
 
 `?ch=growth|tracts|sprawl|change` opens a tab; `?seed=` and `#quiz` as before.
 
@@ -77,10 +77,10 @@ pattern, why) and adds contexts density (density-land-use), data (urban-data), g
 | bidrent | two uses with fresh numbers (seven uses, farm or city) and a distance | each bid, who gets the land |
 | models | one of seven models from its signature clue and 1 or 2 more | the model, where a zone sits (four per model), the limit; concentric adds the zones item |
 | density | a city's gradient in two years (flattening, return to the center, a crater) | what changed, a reading from the table, the cause |
-| tracts | a fresh tract city: five variables, the patterns each can take, A on a tract of a chosen class | A's class, the pattern (which model), what a tract map hides |
+| tracts | a fresh tract city: five variables, the patterns each can take, A on a tract of a chosen class | A's class, the pattern (which model), what a tract map cannot show (four keys) |
 | growth | 40,000 to 200,000 people at two densities; 12 policies | land for sprawl, land saved, a smart growth or sprawl policy |
-| change | 12 invented templates or 4 dated real cases | the process, one benefit and one cost |
-| central | a good with jittered range and threshold, a density | people within range, can it open, largest or smallest order |
+| change | 40 invented scenes (ten a process, each process in its own years) or 4 dated real cases | the process, then the gain or the cost the case itself names (against the case's other one, a plain fact from the case and a detail of another case) |
+| central | a good with jittered range and threshold, a density | people within range, can it open, largest or smallest order (one good of the asked order offered) |
 | ranksize | a country's four cities, rank-size or primate | the expected size, the pattern, why |
 
 Keys are recomputed by the validator (`scripts/lib/aphug-tool-checks/city-lab.mjs`): the farm's ring from the drawn
@@ -95,12 +95,12 @@ people ÷ density, the policy from lists written there, the process from its tem
 | bidrent | 2,388 (1,000) | 2,244 (1,000) | |
 | models | 1,186 (900) | 28 (24) | seven models |
 | density | 1,187 (900) | 974 (500) | three changes |
-| tracts | 1,200 (900) | 336 (200) | three patterns |
+| tracts | 1,200 (900) | 654 (600) | three patterns |
 | growth | 1,188 (900) | 841 (500) | |
-| change | 868 (600) | 4 (4: every process) | four processes |
+| change | 1,167 (1,000) | 88 (80) | four processes |
 | central | 1,132 (900) | 685 (400) | |
 | ranksize | 432 (300) | 32 (25) | both patterns |
-Honest note: change problems count the year and the names; its genuinely different scenes are 12 templates and 4 real
+Honest note: change problems count the year and the names; its genuinely different scenes are 40 templates and 4 real
 cases. Key length: the key is the only longest at most 34% and the only shortest at most 28% of the time in every step.
 
 ## What moved (nothing dropped silently)
@@ -141,3 +141,34 @@ cases. Key length: the key is the only longest at most 34% and the only shortest
 - Only 390 and 1440 swept; the other widths are for the integration round.
 - The density model is a simple negative exponential (Clark's form); a crater appears only in Test yourself.
 - Real cases from memory (`hug-lean3-v2`). No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/hug3-review-2026-12-23.md` (BLOCK, five must fixes). City lab's share:
+- **M1 Census tracts, a wrong model "fits well"**: the fit is now the model's (`ApHugMath.cityLab.fit`), from fixed
+  zones that never move to suit the data: the center and four rings, the center and eight sectors, or distance bands
+  from three fixed centers (`NUCLEI`, the same centers the degree data gathers round). Explore's maps come from the
+  model too (`exploreTracts`: fixed seeds, the fixed centers, a little more noise than practice, 0.2), so no fit reads
+  100%. The twelve pairs (rings, wedge, centers): income 0, 94, 7; year built 88, 14, 27; renting 90, 12, 11; degree
+  14, 44, 97. Only the matching model says "fits well"; the degree wedge "fits in part". A test checks the table and the
+  same rule over 300 seeds, and that the page asks the model.
+- **M2 Census tracts at 390**: the whole map sits inside the stage with a margin, and the legend is in two columns
+  under it, above the cards. The sweep now checks that no legend swatch or line, button or knob covers a tract
+  (sampled points inside each) and that no tract runs off the stage; labels on the map never take a tap (`.clx-top`).
+- **M5 Central places**: "smallest" offers the bakery, the clothing store, the car dealership (now "A dealership
+  selling new cars") and heart surgery; "largest" offers the bakery, the gas station, the clothing store and heart
+  surgery, so one good of the asked order is offered; the slips name a service or a good correctly. A test checks it.
+- **Depth (owner's rule, so blocking)**: change has 40 scenes, ten a process, each with its own gain, cost and plain
+  fact; the second step asks for the gain or the cost the case names, so it needs the case (88 answer sets against 4).
+  Each process has its own years: gentrification 1985 to 2019, urban renewal 1950 to 1972, informal settlements 1965
+  to 2015, suburbanization 1946 to 1995.
+- **Real cases**: urban renewal says cities used the Housing Act of 1949 to clear neighborhoods and, from 1956, the
+  Federal-Aid Highway Act paid for highways through many of them; Dharavi, Levittown and the Mission District now name
+  a gain and a cost each, dated, with no verdict.
+- **Should fixes**: city model limits reworded so none names or echoes its model (a test checks each limit against its
+  model's description words and region names); the tract "hides" key varies over four (households inside a tract,
+  change since the census before, people the census missed, why values differ) and offers at most one of each near
+  pair; the informal settlement's path stays on the hillside; the gentrification figures are green (long-time) and
+  violet (newcomers), not skin tones (the density graph keeps its own colour); the kind count above says nine.
+- Checks after the fixes: as in the Borders lab brief; sweep at 390 and 1440, light and dark, 66 states, 1,204 checks,
+  0 failures.
+- Open: the recheck the review asks for (must fixes 1 and 5, and the new scenes).

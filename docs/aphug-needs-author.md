@@ -639,17 +639,21 @@ key; please check it.
   from the textbook tradition (de Blij); please confirm the course uses them, or say to keep them out of keys.
   Real cases (keyed only to the type, worded with no verdict, and no real country ever shown a verdict as a wrong
   option): El Chamizal (the Rio Grande moved in floods of the 1860s; settled by a treaty in 1963; locational); Ethiopia's
-  dam on the Blue Nile (building began 2011; Ethiopia, Egypt and Sudan have negotiated since; allocational).
+  dam on the Blue Nile (building began 2011; Ethiopia, Egypt and Sudan negotiated on and off; talks broke down in late
+  2023 with no agreement; the dam was inaugurated in 2025; allocational). Updated 2026-12-23 after the review. The real
+  cases' near misses name the place and the date but no country.
 - **State shapes, "often classed as"** (a Test yourself step): compact Poland, Uruguay, Zimbabwe; elongated Chile,
   Norway, Malawi, Viet Nam; prorupted Thailand, Namibia, Afghanistan, the Democratic Republic of the Congo; perforated
-  South Africa (Lesotho); fragmented Indonesia, the Philippines, Malaysia. Distractors are always another shape's
+  South Africa (Lesotho, said in the explanation only); fragmented Indonesia, the Philippines, Malaysia. Distractors are always another shape's
   example; check none is also classed as the key's shape (Italy is left out for that reason).
 - **Forces**: centripetal consequences from CED 4.10 (better transportation and communication, cultural cohesion,
   greater equality, ethnonationalism, defined as "a strong sense of national identity tied to a shared ethnicity");
   cohesion and ethnonationalism are never offered together. Devolution factors from CED 4.8; ethnic cleansing is named
   in "?" but kept out of the invented scenes on purpose (decide whether a scene should key it).
 - **Governance**: sovereignty, unitary, federal, devolution, supranationalism; sovereignty scenes are independence with
-  UN admission or recognition, so no second term fits.
+  UN admission or recognition, so no second term fits. Since 2026-12-23, 40 scenes and a second step "who holds this
+  power": a unitary state's elected provincial councils are keyed "Regional government" for tasks they run as the
+  ministries direct (worth a look: is that the reading a class would expect?).
 - **Sea zones**: UNCLOS limits 12, 24, 200 nm; oil cases avoid 200 to 350 nm (a continental shelf claim may reach 350);
   "Innocent passage" in the territorial sea against "Freedom of navigation" beyond it; customs enforcement keyed in the
   territorial sea and the contiguous zone. Explore's narrow sea: Country B 320 nm away, both EEZs from 120 to 200 nm,
@@ -661,7 +665,10 @@ key; please check it.
 - **Real urban examples** ("?" and four Test yourself cases, dated): Portland, Oregon's urban growth boundary (1979);
   Curitiba's bus rapid transit (1974); Medellín's first Metrocable line (2004); Dharavi, Mumbai (grew from the late 1800s
   into one of Asia's largest informal settlements); Levittown, New York (from 1947, on Long Island potato fields); US
-  urban renewal under the Housing Act of 1949, which moved out many families, many of them Black families; the Mission
+  urban renewal: cities used the Housing Act of 1949 to clear neighborhoods and, from 1956, the Federal-Aid Highway Act
+  paid for highways through many of them, moving out many families, many of them Black families (corrected 2026-12-23:
+  highways came mostly with the 1956 act); Dharavi now also says many homes share public toilets and many residents have
+  no legal title to their land, and the Mission District that new restaurants and shops opened; the Mission
   District of San Francisco in the 2010s (rents rose fast; many long-time residents, many of them Latino families, and
   small businesses moved out).
 - **City model zones** (Test yourself "where would you expect"): the Latin American zone of maturity as "older,

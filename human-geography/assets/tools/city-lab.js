@@ -45,10 +45,10 @@
   /* ============================================================ EXPLORE (tools v2) */
   var PURPOSE = { growth: 'Cheaper travel spreads a city and flattens its density', tracts: 'Census tract maps show a city\u2019s pattern, and which model fits', sprawl: 'The same new people take far less land with smart growth', change: 'Neighborhoods change, with gains and costs for the people there' };
   var VARS = [
-    { v: 'income', pattern: 'sector', seed: 21, name: 'Median income', words: 'high in one wedge', model: 'the sector model' },
-    { v: 'built', pattern: 'rings', seed: 5, name: 'Year built', words: 'newer ring by ring outward', model: 'the concentric zone model' },
-    { v: 'renters', pattern: 'rings', seed: 8, name: 'Share renting', words: 'falls ring by ring outward', model: 'the concentric zone model' },
-    { v: 'degree', pattern: 'nuclei', seed: 13, name: 'College degree', words: 'high around three centers', model: 'the multiple nuclei model' }
+    { v: 'income', name: 'Median income', words: 'high in one wedge', model: 'the sector model' },
+    { v: 'built', name: 'Year built', words: 'newer ring by ring outward', model: 'the concentric zone model' },
+    { v: 'renters', name: 'Share renting', words: 'falls ring by ring outward', model: 'the concentric zone model' },
+    { v: 'degree', name: 'College degree', words: 'high around three centers', model: 'the multiple nuclei model' }
   ];
   var LAYS = [{ v: 'rings', name: 'Rings' }, { v: 'sector', name: 'Wedge' }, { v: 'nuclei', name: 'Centers' }];
   var SCEN = [{ v: 'gent', name: 'Gentrification' }, { v: 'informal', name: 'Informal settlement' }];
@@ -93,7 +93,8 @@
         g.tl = { x: L + 44, x1: R - 52, y: H - 26 };
       } else if(st.tab === 'tracts'){
         if(wide){ var cw = 190; g.map = { x: 10, y: 8, w: W - cw - 30, h: H - 16 }; g.cards = { x: W - cw - 10, y: 8, w: cw, h: 46, col: true }; }
-        else { var mh = Math.min(W - 20, H - 2 * 46 - 44 - 20); g.map = { x: 10, y: 8, w: W - 20, h: mh }; g.cards = { x: 10, y: mh + 14, w: (W - 20) / 2, h: 42, col: false }; H = g.cards.y + 2 * 46 + 44; }
+        // narrow: the whole map inside the stage with a margin, the legend under it (never over a tract), then the cards
+        else { var LG = 74, mh = Math.min(W - 44, H - LG - 2 * 46 - 44 - 20); g.map = { x: 10, y: 8, w: W - 20, h: mh }; g.legend = { x: 14, y: mh + 8 + 18, w: W - 28, two: true }; g.cards = { x: 10, y: mh + 8 + LG, w: (W - 20) / 2, h: 42, col: false }; H = g.cards.y + 2 * 46 + 44; }
       } else if(st.tab === 'sprawl'){
         g.map = { x: 10, y: 8, w: W - 20, h: H - TB - 16 }; g.tl = { x: g.phone ? 96 : 120, x1: W - (g.phone ? 132 : 150), y: H - 28 };
       } else {
@@ -226,7 +227,8 @@
     }
 
     /* ---------------------------------------------------- Census tracts */
-    var TD = {}; VARS.forEach(function(x){ var t = CL.tractCity(M.rng(x.seed), x.pattern, x.v); TD[x.v] = { values: t.values, classes: CL.classes(t.values, x.v), sector: t.sector, nuclei: t.nuclei }; });
+    // Explore's four maps come from the model (fixed seeds and centers, a little more noise than practice)
+    var TD = {}; CL.exploreTracts(M.rng).forEach(function(t){ TD[t.v] = t; });
     function tractGeom(mp){
       var cx = mp.x + mp.w / 2, cy = mp.y + mp.h / 2, Rm = Math.min(mp.w, mp.h) / 2 - 6, r0 = Rm * 0.16, step = (Rm - r0) / 4;
       // ring edges wobble a little and sector edges lean a little, the same every time, so tracts look surveyed
@@ -245,17 +247,8 @@
       }
       return { cx: cx, cy: cy, R: Rm, r0: r0, step: step, paths: paths, P: P, ang: ang };
     }
-    function fitR2(vals, kind, D){
-      var groups;
-      if(kind === 'rings') groups = CL.TR.map(function(t){ return t.ring; });
-      else if(kind === 'sector') groups = CL.TR.map(function(t){ return t.sec < 0 ? 'c' : t.sec; });
-      else { var top = CL.TR.slice(1).map(function(t){ return t.n; }).sort(function(p, q){ return vals[q - 1] - vals[p - 1]; }), cen = []; top.forEach(function(n){ if(cen.length < 3 && cen.every(function(m){ return Math.hypot(CL.TR[m - 1].c[0] - CL.TR[n - 1].c[0], CL.TR[m - 1].c[1] - CL.TR[n - 1].c[1]) > 30; })) cen.push(n); });
-        groups = CL.TR.map(function(t){ var d = Math.min.apply(null, cen.map(function(m){ var c = CL.TR[m - 1].c; return Math.hypot(c[0] - t.c[0], c[1] - t.c[1]); })); return d < 8 ? 0 : d < 20 ? 1 : d < 32 ? 2 : 3; }); D.cen = cen; }
-      var m = vals.reduce(function(s, v){ return s + v; }, 0) / vals.length, by = {}, tot = 0, res = 0;
-      vals.forEach(function(v, i){ (by[groups[i]] = by[groups[i]] || []).push(v); });
-      vals.forEach(function(v, i){ var gg = by[groups[i]], gm = gg.reduce(function(s, x){ return s + x; }, 0) / gg.length; tot += (v - m) * (v - m); res += (v - gm) * (v - gm); });
-      return tot ? 1 - res / tot : 0;
-    }
+    // how well a model fits: the model's own fixed zones (ApHugMath.cityLab.fit), never zones moved to suit the data
+    function fitR2(vals, kind){ return CL.fit(vals, kind); }
     function drawTracts(changed){
       var g = G, f = g.f, c = g.cards, out = ['<rect class="clx-paper" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>'];
       btnEl.innerHTML = '';
@@ -266,7 +259,7 @@
       out.push(TX(lx, ly + 16, 'Lay a model on it:', 'clx-formh', null, f.small));
       var bx = c.col ? lx : lx + tw('Lay a model on it:', f.small, 800) + 10, by = c.col ? ly + 24 : ly;
       LAYS.forEach(function(L){ var w = tw(L.name, f.small, 800) + 26; if(bx + w > lx + fw){ bx = lx; by += 36; } out.push('<g class="clx-chip' + (st.lay === L.v ? ' is-sel' : '') + '" data-lay="' + L.v + '"><rect x="' + n1(bx) + '" y="' + n1(by) + '" width="' + n1(w) + '" height="30" rx="15"/>' + TX(bx + w / 2, by + 15 + f.small * 0.36, L.name, '', 'middle', f.small) + '</g>'); cardBtn(bx, by, w, 30, 'lay', L.v, 'Lay the ' + (L.v === 'rings' ? 'concentric zone' : L.v === 'sector' ? 'sector' : 'multiple nuclei') + ' model on the map', st.lay === L.v); bx += w + 8; });
-      if(c.col) g.legend = { x: c.x, y: by + 50, w: c.w }; else g.legend = null;
+      if(c.col) g.legend = { x: c.x, y: by + 50, w: c.w };
       gBg.innerHTML = out.join('');
       paintTracts(!!changed);
     }
@@ -281,12 +274,12 @@
       // the model laid on it, and how well it fits (share of the differences the model explains)
       var fit = null;
       if(st.lay){
-        var DD = {}; fit = fitR2(D.values, st.lay, DD);
+        fit = fitR2(D.values, st.lay);
         if(st.lay === 'rings') for(var ri = 1; ri <= 4; ri++) o.push('<circle class="clx-lay" cx="' + n1(geo2.cx) + '" cy="' + n1(geo2.cy) + '" r="' + n1(geo2.r0 + geo2.step * ri) + '"/>');
         else if(st.lay === 'sector'){ var best = 0, bm = -1; for(var s0 = 0; s0 < 8; s0++){ var m = [s0 - 1, s0, s0 + 1].map(function(s){ return (s + 8) % 8; }).reduce(function(acc, s){ return acc + CL.TR.filter(function(tt){ return tt.sec === s; }).reduce(function(a2, tt){ return a2 + D.values[tt.n - 1]; }, 0); }, 0); if(m > bm){ bm = m; best = s0; } }
           var A0 = (best - 1) * Math.PI / 4 - Math.PI / 2, A1 = (best + 2) * Math.PI / 4 - Math.PI / 2, P = geo2.P, a1 = P(geo2.R, A0), a2 = P(geo2.R, A1);
           o.push('<path class="clx-lay" d="M' + n1(geo2.cx) + ' ' + n1(geo2.cy) + 'L' + n1(a1[0]) + ' ' + n1(a1[1]) + 'A' + n1(geo2.R) + ' ' + n1(geo2.R) + ' 0 0 1 ' + n1(a2[0]) + ' ' + n1(a2[1]) + 'Z"/>'); }
-        else (DD.cen || []).forEach(function(n){ var p = geo2.paths[n - 1].c; o.push('<circle class="clx-lay" cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + n1(geo2.step * 1.25) + '"/>'); });
+        else CL.NUCLEI.forEach(function(n){ var p = geo2.paths[n - 1].c; o.push('<circle class="clx-lay" cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + n1(geo2.step * 1.25) + '"/>'); });
       }
       gMid.innerHTML = o.join('');
       if(changed && !K.reduced()){ gMid.classList.remove('is-recolor'); void gMid.offsetWidth; gMid.classList.add('is-recolor'); gTop.innerHTML = ''; later(450, function(){ if(st.tab === 'tracts') wordsTracts(D, V, fit); }); }
@@ -296,15 +289,15 @@
       var g = G, f = g.f, W = g.W, H = g.H, boxes = [], o = [], fs = f.pill, geo2 = g.tg;
       // the legend: on the right under the cards (wide), or at the map's foot (narrow)
       var lg = g.legend, sw = 16;
-      if(lg){ o.push(TX(lg.x, lg.y, V.name + ' (invented)', 'clx-legt', null, f.small)); D.classes.forEach(function(c, i){ var y = lg.y + 12 + i * 24; o.push('<rect class="clx-sw c' + i + '" x="' + lg.x + '" y="' + y + '" width="' + sw + '" height="' + sw + '" rx="3"/>' + TX(lg.x + sw + 8, y + 12.5, c.label, 'clx-legi', null, f.small)); boxes.push([lg.x, y, lg.x + 180, y + sw]); }); }
-      else { var lx = g.map.x + 4, ly = g.map.y + g.map.h - 4 * 22 + 2; o.push(TX(lx, ly - 8, V.name, 'clx-legt', null, f.small)); boxes.push([lx, ly - 22, lx + tw(V.name, f.small, 800), ly - 4]); D.classes.forEach(function(c, i){ var y = ly + i * 22; o.push('<rect class="clx-sw c' + i + '" x="' + lx + '" y="' + y + '" width="' + sw + '" height="' + sw + '" rx="3"/>' + TX(lx + sw + 6, y + 12.5, c.label, 'clx-legi', null, f.small)); boxes.push([lx, y, lx + sw + 6 + tw(c.label, f.small, 800), y + sw]); }); }
+      if(!lg.two){ o.push(TX(lg.x, lg.y, V.name + ' (invented)', 'clx-legt', null, f.small)); D.classes.forEach(function(c, i){ var y = lg.y + 12 + i * 24; o.push('<rect class="clx-sw c' + i + '" x="' + lg.x + '" y="' + y + '" width="' + sw + '" height="' + sw + '" rx="3"/>' + TX(lg.x + sw + 8, y + 12.5, c.label, 'clx-legi', null, f.small)); boxes.push([lg.x, y, lg.x + 180, y + sw]); }); }
+      else { o.push(TX(lg.x, lg.y - 4, V.name + ' (invented)', 'clx-legt', null, f.small)); boxes.push([lg.x, lg.y - 18, lg.x + tw(V.name + ' (invented)', f.small, 800), lg.y]); D.classes.forEach(function(c, i){ var x = lg.x + (i % 2) * lg.w / 2, y = lg.y + 6 + Math.floor(i / 2) * 22; o.push('<rect class="clx-sw c' + i + '" x="' + n1(x) + '" y="' + y + '" width="' + sw + '" height="' + sw + '" rx="3"/>' + TX(x + sw + 6, y + 12.5, c.label, 'clx-legi', null, f.small)); boxes.push([x, y, x + sw + 6 + tw(c.label, f.small, 800), y + sw]); }); }
       o.push(pill(W, H, geo2.cx - geo2.R * 0.95, geo2.cy - geo2.R * 0.92, 'Lake', fs, 'is-feat', boxes, [[0, 0], [30, 20]]));
       o.push(pill(W, H, geo2.cx, geo2.cy, 'Downtown', fs, 'is-feat', boxes, [[0, 0], [0, -22], [0, 22]]));
       if(st.tract){ var p = geo2.paths[st.tract - 1], v = D.values[st.tract - 1]; o.push(pill(W, H, p.c[0], p.c[1] - 24, 'Tract ' + st.tract + ': ' + CL.TVARS[st.v].fmt(v), fs, 'is-tract', boxes, AROUND)); }
-      if(fit != null) o.push(pill(W, H, geo2.cx, g.map.y + 14, (fit >= 0.6 ? 'Fits well: ' : fit >= 0.35 ? 'Fits in part: ' : 'Fits poorly: ') + Math.round(fit * 100) + '% of the differences', fs, fit >= 0.6 ? 'is-good' : 'is-poor', boxes, [[0, 0], [0, 24], [0, 48], [0, g.map.h - 28], [0, g.map.h - 52]]));
+      if(fit != null) o.push(pill(W, H, geo2.cx, g.map.y + 14, 'Fits ' + CL.fitWord(fit) + ': ' + Math.round(fit * 100) + '% of the differences', fs, fit >= 0.6 ? 'is-good' : 'is-poor', boxes, [[0, 0], [0, 24], [0, 48], [0, g.map.h - 28], [0, g.map.h - 52]]));
       gTop.innerHTML = o.join('');
       var parts = [{ t: V.name, role: 'var' }, { t: V.words, role: 'pat' }, { t: 'fits ' + V.model, role: 'model' }];
-      if(st.lay) parts[2] = { t: { rings: 'Rings', sector: 'Wedge', nuclei: 'Centers' }[st.lay] + ' ' + (fit >= 0.6 ? 'fit well' : fit >= 0.35 ? 'fit in part' : 'fit poorly'), role: fit >= 0.6 ? 'model' : 'poor' };
+      if(st.lay) parts[2] = { t: { rings: 'Rings', sector: 'Wedge', nuclei: 'Centers' }[st.lay] + ' fit ' + CL.fitWord(fit), role: fit >= 0.6 ? 'model' : 'poor' };
       cause.set(parts);
       takeShow(st.lay && fit >= 0.6 ? 'One variable can fit one model and not another: read the pattern on the map first, then name the model it fits.' : null);
       live.textContent = cause.text() + (st.tract ? '. Tract ' + st.tract + ': ' + CL.TVARS[st.v].fmt(D.values[st.tract - 1]) : '');
@@ -423,7 +416,7 @@
       for(var b = 0; b < 7; b++){ var bx = mp.x + 10 + b * (mp.w * 0.24 / 7), bh = mp.h * (0.25 + ((b * 7) % 5) * 0.08); o.push('<rect class="clx-ctower" x="' + n1(bx) + '" y="' + n1(base - bh) + '" width="' + n1(mp.w * 0.24 / 7 - 4) + '" height="' + n1(bh) + '"/>'); }
       o.push('<path class="clx-hill" d="M' + n1(X0) + ' ' + n1(base) + 'L' + n1(X0) + ' ' + n1(hillY(0)) + 'Q' + n1(X0 + (mp.x + mp.w - X0) * 0.5) + ' ' + n1(hillY(0.2)) + ' ' + n1(mp.x + mp.w) + ' ' + n1(hillY(1)) + 'V' + n1(base) + 'Z"/>');
       var ys = function(u){ var t = (u), xx = X0 + (mp.x + mp.w - X0) * t; var a = hillY(0), c = hillY(0.2), e = hillY(1); var y = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * e; return [xx, y]; };
-      if(s.paths){ var pp = []; for(var u = 0.02; u <= 0.98; u += 0.04){ var q = ys(u); pp.push(n1(q[0]) + ' ' + n1(q[1] + 26 * Math.sin(u * 20))); } o.push('<path class="clx-path" d="M' + pp.join('L') + '"/>'); }
+      if(s.paths){ var pp = []; for(var u = 0.02; u <= 0.98; u += 0.04){ var q = ys(u); pp.push(n1(q[0]) + ' ' + n1(q[1] + 14 + 11 * Math.sin(u * 20))); /* always on the hillside, never up in the sky */ } o.push('<path class="clx-path" d="M' + pp.join('L') + '"/>'); }
       for(var i = 0; i < s.homes; i++){ var sp = SPOTS[i], q2 = ys(0.05 + sp[0] * 0.9), hy = q2[1] + 10 + sp[1] * (base - q2[1] - 20), brick = i < s.brick;
         o.push(brick ? '<rect class="clx-brick" x="' + n1(q2[0] - 6) + '" y="' + n1(hy - 6) + '" width="12" height="10"/>' : '<path class="clx-shack" d="M' + n1(q2[0] - 6) + ' ' + n1(hy + 4) + 'V' + n1(hy - 3) + 'L' + n1(q2[0] + 6) + ' ' + n1(hy - 6) + 'V' + n1(hy + 4) + 'Z"/>'); }
       if(s.water) [0.25, 0.55, 0.8].forEach(function(u){ var q = ys(u); o.push('<g class="clx-tap"><circle cx="' + n1(q[0]) + '" cy="' + n1(q[1] - 2) + '" r="6"/><path d="M' + n1(q[0]) + ' ' + n1(q[1] + 4) + 'V' + n1(q[1] + 14) + '"/></g>'); });
@@ -504,7 +497,7 @@
     window.__clx = {
       S: function(){ return JSON.parse(JSON.stringify(st)); }, G: function(){ return ready && G; }, busy: function(){ return !!raf || !!pend || performance.now() < busyUntil; },
       set: function(o){ stopAnim(); var tab = o.tab && o.tab !== st.tab; Object.keys(o).forEach(function(k){ st[k] = o[k]; }); if(tab){ tabs.value(st.tab); head.purpose(PURPOSE[st.tab]); } var had = tab && cue.active(); if(had) hideCue(false); layoutNow(true); if(had) cue.show(); },
-      city: function(){ return lastCity; }, TD: TD, fit: function(){ return st.lay ? fitR2(TD[st.v].values, st.lay, {}) : null; }, gent: gentAt, inf: infAt
+      city: function(){ return lastCity; }, TD: TD, fit: function(){ return st.lay ? fitR2(TD[st.v].values, st.lay) : null; }, gent: gentAt, inf: infAt
     };
 
     return {

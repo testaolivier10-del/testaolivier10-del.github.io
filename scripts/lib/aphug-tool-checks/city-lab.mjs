@@ -12,7 +12,8 @@
      tracts    tract A's class from its value and the legend; the pattern from how much of the spread rings or sectors
                explain (computed here)
      growth    people ÷ density for both plans from the numbers printed; the policy from the two lists here
-     change    the process from the template or real case the text matches
+     change    the process from the template or real case the text matches, the year in that process's range, the
+               gain or cost the question asks for is the case's own
      central   people = area x density, open when people >= threshold, the order of goods
      ranksize  largest / rank, primate when the largest is over 3 times the second
    Student text: no em dashes, no names the CED does not use for a model. */
@@ -26,6 +27,7 @@ const EFFECT = { fridge: [/milk travel far/, /dairy ring spreads/], road: [/new 
 const SIG = { concentric: /rings around one downtown/, sector: /wedges that run out/, nuclei: /several separate centers/, galactic: /edge cities of offices/, latin: /the spine/, seasian: /colonial port as the focus/, african: /three centers side by side/ };
 const NOT_CED = /\bGriffin[- ](and|&)[- ]Ford\b|\bMcGee\b|\bde Blij\b|\bBurgess\b(?! ?\))/i;
 const SMART_RX = /growth boundary|mixes homes|walk of new rail|empty lots|building rights|bike lanes/, SPRAWL_RX = /one house on each large lot|highway exits|separate areas|sewer lines|huge parking lot|only by car/;
+const HIDES_RX = /inside one tract|changed since the census before|missed or did not count|^Why some tracts/;
 const stepOf = (p, k) => p.steps.find(s => s.key === k);
 const right = s => s && s.options[s.correct];
 const plain = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -85,7 +87,10 @@ export function recheck(p, c, w, errs) {
     const pat = rr >= 0.85 ? 'rings' : rs >= 0.7 && rr < 0.5 ? 'sector' : rr < 0.6 && rs < 0.6 ? 'nuclei' : 'unclear';
     need(pat === g.pattern, `the values look like ${pat} (rings ${rr.toFixed(2)}, sectors ${rs.toFixed(2)}), the problem says ${g.pattern}`);
     need(right(stepOf(p, 'pattern')) === model.PATT[g.pattern], 'pattern key is wrong');
-    need(/inside one tract/.test(right(stepOf(p, 'hides'))), 'hides key is wrong');
+    const hs = stepOf(p, 'hides');
+    need(HIDES_RX.test(right(hs)), `hides key "${right(hs)}" is something a tract map shows`);
+    hs.options.forEach((o, i) => { if (i !== hs.correct) need(!HIDES_RX.test(o), `hides option "${o}" is also hidden`); });
+    need(!(hs.options.some(o => /^Which tracts are higher$/.test(o)) && hs.options.some(o => /^Which tracts have higher/.test(o))) && hs.options.filter(o => /^Where each tract sits/.test(o)).length <= 1, 'two near duplicates offered together');
   } else if (p.type === 'growth') {
     const m = text.match(/expects ([\d,]+) more people.+? at ([\d,]+) people per km².+? at ([\d,]+) people per km²/);
     need(m, 'the plans are not printed');
@@ -97,13 +102,18 @@ export function recheck(p, c, w, errs) {
     need(smart ? SMART_RX.test(k) && !SPRAWL_RX.test(k) : SPRAWL_RX.test(k) && !SMART_RX.test(k), `policy key "${k}" is on the wrong list`);
     ps.options.forEach((o, i) => { if (i !== ps.correct) need(smart ? SPRAWL_RX.test(o) : SMART_RX.test(o), `policy option "${o}" is not from the other list`); });
   } else if (p.type === 'change') {
-    let proc = null;
+    let proc = null, sc = null;
     const real = model.PREAL.find(x => x.text === text);
-    if (real) proc = real.proc;
-    else for (const k of model.PIDS) for (const t of model.banks.PT[k]) if (rx('Invented case. ' + t).test(text)) proc = proc || k;
+    if (real) { proc = real.proc; sc = real; }
+    else for (const k of model.PIDS) for (const t of model.banks.PT[k]) if (rx('Invented case. ' + t.t).test(text)) { proc = proc || k; sc = sc || t; }
     need(proc, 'the case is not a template or a real case');
     if (!proc) return;
-    need(right(stepOf(p, 'process')) === model.PROC[proc].name && right(stepOf(p, 'both')) === model.PROC[proc].both, 'process or both key is wrong');
+    need(right(stepOf(p, 'process')) === model.PROC[proc].name, 'process key is wrong');
+    if (!real) { const y = +(text.match(/\b(19|20)\d\d\b/) || [0])[0], yr = model.PROC[proc].years; need(y >= yr[0] && y <= yr[1], `year ${y} is outside ${proc}'s years ${yr}`); }
+    // the gain or the cost: the asked one is the case's own; the case's other one and its plain fact are offered
+    const bs = stepOf(p, 'both'), gain = /a gain for/.test(bs.label), sub = t => t.replace(/\{\w+\}/g, '.+?'), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const want = new RegExp('^' + sub(cap(gain ? sc.g : sc.c).replace(/[.*+?^$()|[\]\\]/g, '\\$&')) + '$');
+    need(want.test(right(bs)), `both key "${right(bs)}" is not the case's ${gain ? 'gain' : 'cost'}`);
     need(real ? /\b(1[89]\d\d|20\d\d)s?\b/.test(text) : /Invented case\./.test(text), 'a real case with no date, or an invented one not labeled');
   } else if (p.type === 'central') {
     const m = text.match(/at least ([\d,]+) people.+? up to (\d+) km.+? about ([\d,]+) square km .+? with ([\d,]+) people per square km/);
@@ -114,7 +124,9 @@ export function recheck(p, c, w, errs) {
     need(close(stepOf(p, 'people').cell.answer, people), 'people key is not area x density');
     need(right(stepOf(p, 'open')).startsWith(people >= thr ? 'Yes' : 'No'), 'open key is wrong');
     const big = /largest/.test(stepOf(p, 'order').label);
-    need(right(stepOf(p, 'order')) === (big ? 'A heart surgery unit' : 'A neighborhood bakery'), 'order key is wrong');
+    const os = stepOf(p, 'order');
+    need(right(os) === (big ? 'A heart surgery unit' : 'A neighborhood bakery'), 'order key is wrong');
+    need(!os.options.includes(big ? 'A dealership selling new cars' : 'A roadside gas station'), `a second ${big ? 'high' : 'low'}-order good is offered beside the key`);
   } else if (p.type === 'ranksize') {
     const cs = g.cities, primate = cs[0] > 3 * cs[1];
     need(primate === g.primate, 'primate does not match the table');

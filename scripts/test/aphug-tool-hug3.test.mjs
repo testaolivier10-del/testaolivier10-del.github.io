@@ -55,10 +55,10 @@ test('borders lab: every kind has its pool, every category is keyed, keys give n
   floors('borders-lab', {
     boundary: [900, 11, { when: ['Antecedent', 'Subsequent'], form: ['Geometric', 'Physical', 'Cultural'], extra: ['Consequent', 'Superimposed', 'Relict'], function: ['Yes', 'No: it splits'] }],
     shape: [900, 15, { shape: ['Compact', 'Elongated', 'Prorupted', 'Perforated', 'Fragmented'] }],
-    dispute: [700, 200, { dispute: ['Definitional', 'Locational', 'Operational', 'Allocational'] }],
+    dispute: [1000, 900, { dispute: ['Definitional', 'Locational', 'Operational', 'Allocational'] }],
     forces: [700, 9, { force: ['Centripetal', 'Centrifugal'], factor: ['Physical geography', 'Ethnic separatism', 'Terrorism', 'Economic and social problems', 'Irredentism'], outcome: ['Better transportation', 'Stronger cultural cohesion', 'Greater equality', 'Ethnonationalism'] }],
-    governance: [600, 5, { term: ['Sovereignty', 'Unitary state', 'Federal state', 'Devolution', 'Supranationalism'] }],
-    sea: [900, 150, { ship: ['Innocent passage', 'Freedom of navigation', 'Country A: the fish', 'No state', 'Stop and search', 'Not enforce', 'Country A: the seabed', 'Not Country A'] }]
+    governance: [1000, 10, { term: ['Sovereignty', 'Unitary state', 'Federal state', 'Devolution', 'Supranationalism'] }],
+    sea: [900, 150, { ship: ['Innocent passage', 'Freedom of navigation', 'Country A: the fish', 'No state', 'Stop and search', 'Nothing under customs law', 'Country A: the seabed', 'Not Country A'] }]
   });
 });
 
@@ -68,9 +68,9 @@ test('city lab: every kind has its pool, every category is keyed, keys give noth
     bidrent: [1000, 1000],
     models: [900, 24, { model: ['Concentric', 'Sector', 'Multiple nuclei', 'Galactic', 'Latin American', 'Southeast Asian', 'African'] }],
     density: [900, 500, { trend: ['Density fell near', 'Density rose near', 'Density fell in the very'] }],
-    tracts: [900, 200, { pattern: ['Rings', 'One wedge', 'Several'] }],
+    tracts: [900, 600, { pattern: ['Rings', 'One wedge', 'Several'] }],
     growth: [900, 500],
-    change: [600, 4, { process: ['Gentrification', 'Urban renewal', 'Informal settlement', 'Suburbanization'] }],
+    change: [1000, 80, { process: ['Gentrification', 'Urban renewal', 'Informal settlement', 'Suburbanization'] }],
     central: [900, 400, { open: ['Yes', 'No'] }],
     ranksize: [300, 25, { pattern: ['They roughly follow', 'The largest city is a primate'] }]
   });
@@ -106,4 +106,107 @@ test('city lab: the city spreads and its gradient flattens; tract classes are fu
   }
   // sprawl: land = people / density
   assert.equal(model.growthPlan(100000, 2000), 50);
+});
+
+/* ---- Review fixes (docs/tools-v2-reviews/hug3-review-2026-12-23.md) */
+const gen = (slug, type, seeds = 1500) => { const { M, model } = runtime(slug), d = data(slug), out = [];
+  for (const c of d.contexts.filter(c => c.types.includes(type))) for (let s = 1; s <= seeds; s++) out.push(model.generate(M.rng(s), c, type)); return out; };
+const stepOf = (p, k) => p.steps.find(s => s.key === k);
+
+test('M1 city lab: census tract fit uses fixed zones; only the matching model fits well, and none reads 100%', () => {
+  const { M, model } = runtime('city-lab');
+  const table = model.exploreTracts(M.rng).map(t => [t.v, t.pattern, ...['rings', 'sector', 'nuclei'].map(k => model.fit(t.values, k))]);
+  for (const [v, pat, ...fits] of table) ['rings', 'sector', 'nuclei'].forEach((k, i) => {
+    const f = fits[i], word = model.fitWord(f);
+    if (k === pat) { assert.equal(word, 'well', `${v} (${pat}) with ${k}: ${Math.round(100 * f)}% should fit well`); assert.ok(Math.round(100 * f) <= 97, `${v} with ${k}: ${Math.round(100 * f)}% reads unreal`); }
+    else assert.notEqual(word, 'well', `${v} (${pat}) with ${k}: ${Math.round(100 * f)}% reads "fits well"`);
+  });
+  // the same holds for any seed with Explore's settings, so the table is not a lucky draw
+  for (let s = 1; s <= 300; s++) for (const x of model.EXPLORE_TRACTS) {
+    const t = model.tractCity(M.rng(s), x.pattern, x.v, { nuclei: model.NUCLEI, noise: model.EXPLORE_NOISE });
+    for (const k of ['rings', 'sector', 'nuclei']) assert.equal(model.fitWord(model.fit(t.values, k)) === 'well', k === x.pattern, `seed ${s} ${x.v} (${x.pattern}) with ${k}`);
+  }
+  // the page asks the model, and its Centers circles are the model's fixed centers
+  const page = readFileSync(join(ROOT, 'human-geography', 'assets', 'tools', 'city-lab.js'), 'utf8');
+  assert.match(page, /return CL\.fit\(vals, kind\)/); assert.match(page, /CL\.NUCLEI\.forEach/); assert.doesNotMatch(page, /sort\(function\(p, q\)\{ return vals\[q - 1\]/);
+});
+
+test('M3 borders lab forces: one right outcome (equality scenes name no transport, transport scenes no equal spending)', () => {
+  const { model } = runtime('borders-lab'), TRANS = /\broads?\b|rail|bridge|highway|\bbus\b|network|phone|internet|trains?/i, EQ = /same amount|same as|paid for|equal|evenly/i;
+  for (const t of model.CP.equality) assert.doesNotMatch(t, TRANS, `equality scene names transport: ${t}`);
+  for (const t of model.CP.transport) assert.doesNotMatch(t, EQ, `transport scene names equal spending: ${t}`);
+  for (const p of gen('borders-lab', 'forces', 600)) { const s = stepOf(p, 'outcome'); if (s && p.given.key === 'equality') assert.doesNotMatch(p.given.scene, TRANS); }
+});
+
+test('M5 city lab central places: no second good of the key\'s order is offered', () => {
+  const { model } = runtime('city-lab'), ORD = Object.fromEntries(model.GOODS.map(g => [g.name, g.order]));
+  for (const p of gen('city-lab', 'central', 800)) {
+    const s = stepOf(p, 'order'), big = /largest/.test(s.label), want = big ? 'high' : 'low';
+    assert.equal(s.options.filter(o => ORD[o] === want).length, 1, `${s.label}: ${s.options}`);
+    assert.equal(ORD[s.options[s.correct]], want);
+    s.why.forEach((w, i) => { if (i !== s.correct) assert.doesNotMatch(w, big ? /high-order \w+, so its range and threshold are smaller/ : /low-order \w+, so its range and threshold are larger/, w); });
+  }
+});
+
+test('M4 borders lab disputes: the neutral key has no form signal (years, case words, verdict-free near misses)', () => {
+  const YR = /\b(1[6-9]\d\d|20\d\d)s?\b/, words = t => new Set(t.toLowerCase().match(/[a-z]{4,}/g) || []);
+  let n = 0, onlyYear = 0, onlyCase = 0, nearSame = 0;
+  for (const p of gen('borders-lab', 'dispute', 1500)) {
+    const s = stepOf(p, 'neutral'), k = s.correct, text = p.text.replace(/<[^>]+>/g, ''), tw = words(text); n++;
+    const yrs = s.options.map(o => YR.test(o)); if (yrs[k] && yrs.filter(Boolean).length === 1) onlyYear++;
+    const share = s.options.map(o => [...words(o)].filter(w => tw.has(w)).length), mx = Math.max(...share);
+    if (share[k] === mx && share.filter(x => x === mx).length === 1) onlyCase++;
+    // at least two wrong options are near misses from the same case: they share its date or its place
+    const caseYear = (text.match(YR) || [])[0];
+    if (s.options.filter((o, i) => i !== k && (caseYear && o.includes(caseYear.replace(/s$/, '')))).length >= 2) nearSame++;
+  }
+  assert.ok(onlyYear / n <= 0.1, `the key is the only option with a year ${Math.round(100 * onlyYear / n)}% of the time`);
+  assert.ok(onlyCase / n <= 0.5, `the key shares the most words with the case ${Math.round(100 * onlyCase / n)}% of the time`);
+  assert.ok(nearSame / n >= 0.9, `two near misses from the same case only ${Math.round(100 * nearSame / n)}% of the time`);
+});
+
+test('depth floors: governance, disputes and change have 40 or more scenes, and their second step needs the scene', () => {
+  const B = runtime('borders-lab').model, C = runtime('city-lab').model;
+  const gov = Object.values(B.banks.GT).flat(), dis = Object.values(B.banks.DT).flat(), chg = Object.values(C.banks.PT).flat();
+  assert.ok(new Set(gov.map(x => x.t)).size >= 40, `governance: ${gov.length} scenes`);
+  assert.ok(new Set(dis.map(x => x[0])).size + B.DREAL.length >= 40, `disputes: ${dis.length} + ${B.DREAL.length} scenes`);
+  assert.ok(new Set(chg.map(x => x.t)).size + C.PREAL.length >= 40, `change: ${chg.length} + ${C.PREAL.length} scenes`);
+  for (const k of B.GIDS) assert.ok(B.banks.GT[k].length >= 8, `governance ${k}: ${B.banks.GT[k].length} scenes`);
+  for (const k of B.DIDS) assert.ok(B.banks.DT[k].length >= 10, `disputes ${k}: ${B.banks.DT[k].length}`);
+  for (const k of C.PIDS) assert.ok(C.banks.PT[k].length >= 10, `change ${k}: ${C.banks.PT[k].length}`);
+  // the second step is not one to one with the first: each first key goes with several second keys
+  const pairs = (slug, type, a, b) => { const m = {}; for (const p of gen(slug, type, 800)) { const x = stepOf(p, a), y = stepOf(p, b); (m[x.options[x.correct]] = m[x.options[x.correct]] || new Set()).add(y.options[y.correct]); } return m; };
+  for (const [term, set] of Object.entries(pairs('borders-lab', 'governance', 'term', 'holder'))) assert.ok(set.size >= 2, `governance ${term}: the holder is always ${[...set]}`);
+  for (const [proc, set] of Object.entries(pairs('city-lab', 'change', 'process', 'both'))) assert.ok(set.size >= 15, `change ${proc}: only ${set.size} different keys`);
+  for (const [type, set] of Object.entries(pairs('borders-lab', 'dispute', 'dispute', 'neutral'))) assert.ok(set.size >= 50, `dispute ${type}: only ${set.size} different neutral keys`);
+  // each process has its own years
+  for (const p of gen('city-lab', 'change', 600)) if (!p.given.real) { const y = +p.text.match(/\b(19|20)\d\d\b/)[0], yr = C.PROC[p.given.proc].years; assert.ok(y >= yr[0] && y <= yr[1], `${p.given.proc} in ${y}`); }
+  // antecedent stories never draw the border before the time bar starts (1700)
+  for (const p of gen('borders-lab', 'boundary', 800)) assert.ok(p.given.drawn >= 1700 && p.given.settled >= 1700, `border ${p.given.drawn}, farms ${p.given.settled}`);
+});
+
+test('should fixes: the wording the review asked for', () => {
+  const B = runtime('borders-lab').model, C = runtime('city-lab').model;
+  // city model limits never name or hint at their own model by a word of its description
+  const STOP = new Set(['their', 'there', 'which', 'cities', 'city', 'that', 'with', 'from', 'into', 'model', 'center', 'centers', 'downtown', 'one', 'where', 'people', 'about', 'other', 'every', 'around', 'after', 'before']);
+  for (const k of C.CITY_IDS) { const m = C.CITY[k], own = new Set((m.sig + ' ' + m.clues.join(' ')).toLowerCase().match(/[a-z]{5,}/g).filter(w => !STOP.has(w)));
+    const hit = (m.limit.toLowerCase().match(/[a-z]{5,}/g) || []).filter(w => own.has(w));
+    assert.deepEqual(hit, [], `${k}'s limit shares ${hit} with its description`);
+    assert.doesNotMatch(m.limit, /Latin|Southeast|Asian|Africa|colonial|United States|galactic|concentric|sector|nuclei/i, `${k}'s limit names a model or region`); }
+  // the tract "hides" key varies, and near duplicates never come together
+  const hk = new Set(); for (const p of gen('city-lab', 'tracts', 400)) { const s = stepOf(p, 'hides'); hk.add(s.options[s.correct]);
+    assert.ok(s.options.filter(o => /^Where each tract sits/.test(o)).length <= 1 && s.options.filter(o => /^Which tracts (are|have) higher/.test(o)).length <= 1, s.options.join(' | ')); }
+  assert.ok(hk.size >= 4, `hides keys: ${[...hk]}`);
+  // the perforated example carries no bracket; the smuggling answer reads as an answer; supranationalism is in "?"
+  for (const p of gen('borders-lab', 'shape', 400)) assert.ok(stepOf(p, 'example').options.every(o => !/\(/.test(o)));
+  assert.ok(B.SHAPES.perforated.ex.every(e => !/\(/.test(e)));
+  assert.ok(gen('borders-lab', 'sea', 400).some(p => stepOf(p, 'ship').options.includes('Nothing under customs law: that reach ends at 24 nautical miles')));
+  assert.match(readFileSync(join(ROOT, 'human-geography', 'assets', 'tools', 'borders-lab.js'), 'utf8'), /<b>Supranationalism<\/b> is states joining a body above them/);
+  // real cases: the highway act named and dated, the dam's talks and inauguration dated with no verdict
+  const ren = C.PREAL.find(x => x.proc === 'renewal').text; assert.match(ren, /Housing Act of 1949/); assert.match(ren, /1956 the Federal-Aid Highway Act/);
+  const dam = B.DREAL.find(x => /Blue Nile/.test(x.text)); assert.match(dam.text, /broke down in late 2023/); assert.match(dam.text, /inaugurated the dam in 2025/); assert.doesNotMatch(dam.text + dam.neutral, /\bright\b|fair|unfair|should/i);
+  // gentrification figures: two colours that are not skin tones (the old brown is gone)
+  const css = readFileSync(join(ROOT, 'human-geography', 'assets', 'tools', 'city-lab.css'), 'utf8');
+  for (const v of ['--cl-old', '--cl-new']) for (const m of css.matchAll(new RegExp(v + ':(#[0-9A-Fa-f]{6})', 'g'))) { const h = m[1], r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+    assert.ok(!(r > g && g > b && r - b > 40), `${v} ${h} reads as a skin tone (red over green over blue)`); }
 });

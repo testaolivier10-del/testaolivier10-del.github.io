@@ -6,7 +6,8 @@
    shows it (and names the right one with its form); State shapes: the card marked is the shape drawn, the distance
    pill is the farthest point measured from the drawing, the rings reach it; Holding together: the arrows drawn are the
    arrows of the features switched on, in or out, and the count line agrees; Sea zones: the ship is drawn at its
-   distance, and the cause line names the zone that distance is in. After the states: a real drag of the year knob,
+   distance, its guide line skips the enlargement, and the cause line names the zone that distance is in; on Boundary
+   types the year knob and its tag cover no card, form chip or time-bar label. After the states: a real drag of the year knob,
    a tap on every history and every shape (each run ends on the right picture), the features, a real drag of the ship. */
 import { run } from './hug-lean-sweep-lib.mjs';
 const agreeSrc = `window.__agree = function(){
@@ -24,6 +25,11 @@ const agreeSrc = `window.__agree = function(){
     if (ty && !cz.includes(HN[ty] + ' · ' + B.FORMS[f.form].name)) out.push('cause ' + cz + ' should name ' + ty);
     if (!ty && Object.values(HN).some(n => cz.includes(n + ' ·'))) out.push('cause names a type before the map shows it: ' + cz);
     if (!cz.startsWith(y + ':')) out.push('cause year ' + cz);
+    // no control covers a tappable card or form: the year knob and its tag stay clear of every card and chip, and of
+    // every event label on the time bar
+    const ov = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+    const kn = [...document.querySelectorAll('.blx .tk2-handle:not([hidden]) .tk2-knob, .blx .tk2-handle:not([hidden]) .tk2-tag')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+    document.querySelectorAll('.blx-btn[data-k="hist"], .blx-btn[data-k="form"], .blx-mid .blx-evl').forEach(b => { const r = b.getBoundingClientRect(); if (kn.some(k => ov(k, r))) out.push('the year knob covers ' + (b.getAttribute('aria-label') || b.textContent)); });
     const sel = [...document.querySelectorAll('.blx-btn[data-k="hist"][aria-pressed="true"]')].map(b => b.dataset.v);
     if (sel.join() !== s.hist) out.push('marked card ' + sel);
   } else if (s.tab === 'shapes') {
@@ -46,6 +52,9 @@ const agreeSrc = `window.__agree = function(){
     if (!cz.includes(wantZ)) out.push('cause zone ' + cz + ' at ' + s.nm + ' nm, want ' + wantZ);
     const pos = document.querySelector('.blx-mid .blx-pos'), d = pos.getAttribute('d'), x = parseFloat(d.slice(1)), want = G.strip.x + G.strip.w * s.nm / mx;
     if (Math.abs(x - want) > 1) out.push('ship at ' + x + ', distance says ' + want);
+    // the ship's guide line never crosses the enlargement, where it would point at a zone the ship is not in
+    const segs = d.match(/M[^M]+/g).map(m => m.match(/-?[\\d.]+/g).map(Number)), I = G.inset;
+    if (segs.some(q => Math.min(q[1], q[2]) < I.y + I.h && Math.max(q[1], q[2]) > I.y)) out.push('the guide line crosses the enlarged first 30 nm');
   }
   return { out, n: 8 };
 };`;

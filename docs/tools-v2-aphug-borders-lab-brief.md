@@ -58,7 +58,7 @@ the strip, the enlargement, the side view, 6 to 9 limit or zone words, the ship'
 | Holding together | The cue "Tap a feature" | A feature (or its chip): switches its force on or off | Tabs |
 | Sea zones | The cue "Drag the ship" | Ship knob (drag, arrows); "Country B across the sea": a second coast | Tabs |
 | "?" | How to use each tab, origin and form terms, real boundaries "often classed as", shapes with their usual examples, forces, governance terms, dispute types with two dated real disputes, the UNCLOS zones | Show me how | Close or Esc |
-| Test yourself | "What to practice" (5 parts) | The steps, then the finished card's links | "Explore" |
+| Test yourself | "What to practice" (six kinds) | The steps, then the finished card's links | "Explore" |
 
 `?ch=types|shapes|forces|sea` opens a tab; `?seed=` and `#quiz` open Test yourself as before.
 
@@ -70,31 +70,31 @@ fresh order (no fixed order anywhere).
 
 | Kind | What a problem is | Steps |
 | --- | --- | --- |
-| boundary | a new invented history (six histories, their forms, nine invented peoples, five empires, seven rivers, four ridges, parallels 38 to 49, survey lines, years 1700 to 1990, four kinds of relict trace) drawn on the map with its time bar | when (antecedent or subsequent), form (geometric, physical, cultural), extra (consequent, superimposed, relict; only when the story has one), function |
+| boundary | a new invented history (six histories, their forms, nine invented peoples, five empires, seven rivers, four ridges, parallels 38 to 49, survey lines, years 1700 to 1990 (antecedent farms from 1780, so the border is never before 1700), four kinds of relict trace) drawn on the map with its time bar | when (antecedent or subsequent), form (geometric, physical, cultural), extra (consequent, superimposed, relict; only when the story has one), function |
 | shape | a freshly generated outline (turned in 30° steps, flipped, fitted to the box) with its capital | shape, challenge, a real state often classed that way |
-| dispute | an invented case from 12 templates (names, rivers, years, areas) or one of two dated real cases | type (definitional, locational, operational, allocational), the neutral sentence |
+| dispute | an invented case from 40 templates, ten a type (names, rivers, years, areas), or one of two dated real cases | type (definitional, locational, operational, allocational), the neutral sentence against two near misses from the same case (the neutral sentence with a verdict added, and a sentence leaning one way) and one general slip |
 | forces | a scene from 33 templates on Country A's provinces, dated | centripetal or centrifugal, then the CED 4.10 consequence or the CED 4.8 factor |
-| governance | a scene from 15 templates (years, names, provinces, counts) | the term, where power sits |
+| governance | a scene from 40 templates, eight a term (years, names, former rulers, provinces, counts) | the term, then who holds one power the scene names (national, regional, a union above the states, the new state's own government, the state that ruled it before) |
 | sea | a distance in any zone (1 to 420 nm), four ships, a sea 210 to 395 nm wide | the zones (model item), what Country A may do, the EEZ overlap |
 
 Keys are recomputed by the validator (`scripts/lib/aphug-tool-checks/borders-lab.mjs`) with its own code: years for
 when; the line's words for form; clue words for the other type (at most one); the outline measured with its own hull,
 principal axes and solidity for the shape; the matching template for disputes, forces and governance; the zone from
 UNCLOS limits written in the validator. Pairs that could read into each other are never offered together (cultural
-cohesion and ethnonationalism; sovereignty and unitary, devolution and federal power lines). No real country is ever
-shown a verdict, not even as a wrong option.
+cohesion and ethnonationalism; "National government" beside a new state's own government). No real country is ever
+shown a verdict, not even as a wrong option: the real cases' near misses name the place and the date, never a country.
 
 ## Pool sizes (`scripts/test/aphug-tool-hug3.test.mjs`, 1,200 seeds a context)
 | Kind | Distinct problems (floor) | Distinct answer sets (floor) | Every key comes up |
 | --- | --- | --- | --- |
 | boundary | 1,197 (900) | 11 (11: every history with every form it can take) | both origins, three forms, three other types |
 | shape | 1,200 (900) | 15 (15) | five shapes |
-| dispute | 1,088 (700) | 802 (200) | four types |
+| dispute | 1,143 (1,000) | 1,039 (900) | four types |
 | forces | 1,117 (700) | 9 (9: every factor and consequence) | five factors, four consequences |
-| governance | 912 (600) | 5 (5) | five terms |
+| governance | 1,149 (1,000) | 10 (10: every term with every holder it can have) | five terms |
 | sea | 1,151 (900) | 268 (150) | every zone for every ship |
-Honest note: forces, governance and dispute problems count the year and place as a change; their genuinely different
-scenes are 33, 15 and 14 templates (times seven provinces or names). Key length: in every step with options longer than
+Honest note: problems count the year and place as a change; the genuinely different scenes are 33 (forces), 40
+(governance) and 42 (disputes: 40 templates and 2 real cases). Key length: in every step with options longer than
 two words, the key is the only longest at most 27% and the only shortest at most 37% of the time.
 
 ## What moved (nothing dropped silently)
@@ -141,3 +141,35 @@ two words, the key is the only longest at most 27% and the only shortest at most
   integration round.
 - The real cases (boundaries, disputes, shape examples) are from memory (`hug-lean3-v2` in `docs/aphug-needs-author.md`).
 - No real phone, screen reader or student test; no frame timing run under CPU throttling (the sweep's `--perf` exists).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/hug3-review-2026-12-23.md` (BLOCK, five must fixes). Borders lab's share:
+- **M3 Forces, two right answers**: the equal-spending scene is now "schools and clinics", so no equality scene names
+  transport (`CP.equality`); a test checks every equality scene against transport words and every transport scene
+  against equal spending.
+- **M4 Dispute neutral step**: every invented case now has two near misses from the same case and date (the neutral
+  sentence itself with a verdict added, and one of two sentences leaning one way, written per template), plus one
+  general slip; the real cases' near misses name the place and the date but no country. Measured over 1,500 seeds: the
+  key is the only option with a year 0% of the time and the option sharing the most words with the case 8%. The
+  validator now checks that every wrong option takes a side or misstates the case.
+- **Depth (owner's rule, so blocking)**: disputes 40 templates (ten a type) and two real cases; governance 40 scenes
+  (eight a term). Governance's second step is now "who holds this power" for one power the scene names, and every term
+  has scenes where it sits at a different level (a federal state, devolution and a union split powers; a unitary
+  state's councils run what the ministries direct; a new state's own government against the state that ruled it), so
+  the step needs the scene. Tests: 40 or more scenes each, at least two holders per term, 50 or more neutral keys per
+  dispute type.
+- **Real case**: the Blue Nile dam is dated with no verdict: building from 2011, talks on and off, broken down in late
+  2023 with no agreement, the dam inaugurated in 2025.
+- **Should fixes**: perforated example "South Africa" with no bracket (the note stays in the explanation and "?");
+  antecedent farms start in 1780, so the border is never before the time bar's 1700; the ship's guide line skips the
+  enlarged first 30 nm (the sweep checks it); the sea quiz figure puts "Coast" under the strip and keeps the ship's
+  label inside the figure; on Boundary types the time bar has more room, so the year tag clears the cards and the knob
+  clears the event labels (the sweep checks the knob and its tag against every card, chip and label); the perforated
+  reach line picks the farthest point the capital sees past the state inside (with room to spare); the side view has a
+  flat continental shelf to 60 nm and a slope to 110 nm, labeled, with the oil rig on the shelf; "?" defines
+  supranationalism with the other governance terms; the smuggling answer reads "Nothing under customs law: that reach
+  ends at 24 nautical miles"; the kind count above says six.
+- Checks after the fixes: the aphug tool tests 74 pass (new: M3, M4, depth floors, should fixes); content check 0
+  failing; `build-aphug --check` clean; `check-site`, `check-weight`, `check-tool-use`, `check-legibility` on both pages
+  clean; sweep at 390 and 1440, light and dark, 104 states, 2,026 checks, 0 failures.
+- Open: the recheck the review asks for (must fixes 3 and 4, and the new scenes); other widths at integration.

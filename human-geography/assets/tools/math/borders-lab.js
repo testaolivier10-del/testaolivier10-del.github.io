@@ -17,8 +17,10 @@
                state (a capital, pieces, a state inside), metrics(o) measures it (pieces, hole, stretch, solidity).
      FORCES    centripetal scenes keyed to the CED 4.10 outcomes, centrifugal scenes keyed to the CED 4.8 factors,
                written from templates on Country A's eight provinces.
-     DISPUTES  definitional, locational, operational, allocational, from templates (and two real cases, dated).
-     GOVERN    sovereignty, unitary and federal states, devolution, autonomous regions, supranationalism.
+     DISPUTES  definitional, locational, operational, allocational: 40 templates, each with its neutral sentence and two
+               near misses that lean one way (and two real cases, dated, whose near misses name no country).
+     GOV       sovereignty, unitary and federal states, devolution, supranationalism: 40 scenes (GT), each naming who
+               holds which power (HOLD).
      ZONES     UNCLOS 1982 from the baseline: territorial sea 12 nautical miles, contiguous zone 24, EEZ 200.
 
    generate(r, ctx, type) -> one drill problem for ApHugTools.drill:
@@ -26,7 +28,7 @@
      shape       a fresh invented outline: its shape, its usual challenge, a real state often classed that way
      dispute     an invented (or dated real) dispute: its type, then the neutral way to state it
      forces      a scene in Country A: centripetal or centrifugal, then the outcome or the devolution factor
-     governance  a change of power: the term, then where power sits
+     governance  a scene of who governs: the term, then who holds one power the scene names
      sea         the zones as a model item, a ship's distance (the rights there), an overlap of two EEZs */
 (function(root){
   'use strict';
@@ -92,7 +94,8 @@
     if(form === 'physical'){ f.line = r() < 0.65 ? 'river' : 'ridge'; f.feature = f.line === 'river' ? r.pick(RIVERS) + ' River' : 'the ' + r.pick(RIDGES); }
     else if(form === 'geometric'){ f.line = r() < 0.6 ? 'parallel' : 'survey'; f.feature = f.line === 'parallel' ? 'the ' + ord(r.int(38, 49)) + ' parallel' : 'two survey markers'; }
     else { f.line = 'culture'; f.feature = 'the language divide'; }
-    f.settled = r.int(170, 188) * 10;
+    // antecedent farms from 1780, so the border (30 to 80 years earlier) is never before 1700, where the time bar starts
+    f.settled = (V.when === 'antecedent' ? r.int(178, 188) : r.int(170, 188)) * 10;
     f.drawn = V.when === 'antecedent' ? f.settled - r.int(3, 8) * 10 : f.settled + r.int(4, 9) * 10;
     if(V.extra === 'relict'){ f.joined = Math.max(f.settled, f.drawn) + r.int(4, 11) * 10; if(f.joined > 1990) f.joined = 1990; f.trace = r.pick(TRACES); }
     return f;
@@ -190,7 +193,7 @@
     prorupted: { name: 'Prorupted', def: 'A prorupted state is compact with one long arm, a proruption, reaching out.', challenge: 'Its narrow arm is hard to defend and connect, though it may reach a river or a sea',
       ex: ['Thailand', 'Namibia', 'Afghanistan', 'the Democratic Republic of the Congo'] },
     perforated: { name: 'Perforated', def: 'A perforated state completely surrounds another state.', challenge: 'The state inside must cross it to trade, so the two depend on good relations',
-      ex: ['South Africa (it surrounds Lesotho)'] },
+      ex: ['South Africa'], note: { 'South Africa': 'it surrounds Lesotho' } },
     fragmented: { name: 'Fragmented', def: 'A fragmented state is split into pieces, such as islands, with no land link between them.', challenge: 'Its pieces have no land link, so travel, trade and a shared identity are harder',
       ex: ['Indonesia', 'the Philippines', 'Malaysia'] }
   };
@@ -273,7 +276,7 @@
   var CP = { // centripetal templates: {p} a province, {y} a year
     transport: ['In {y}, Country A opened a rail line that links {p} to the capital, with trains every hour.', 'By {y}, a national phone and internet network reached every village in {p}.', 'In {y}, a new bridge and highway joined {p} to the rest of Country A for the first time.', 'Since {y}, a national bus company has run daily routes from {p} to every other province.'],
     cohesion: ['Since {y}, every school in Country A, including those in {p}, has taught the same national history, and a holiday honors the country\'s founding.', 'In {y}, Country A\'s national football team, with players from {p} and every other province, reached a world final; crowds celebrated in every region.', 'Since {y}, a national festival has toured every province, {p} included, with music and food from all of Country A\'s regions.', 'In {y}, Country A chose a new flag and anthem with ideas sent in from every province, {p} included.'],
-    equality: ['Since {y}, taxes from the rich Capital Region have paid for clinics and schools in {p}, one of the poorest provinces.', 'Since {y}, pensions and health care in {p} have been the same as in the capital.', 'In {y}, Country A began paying teachers in {p} the same as teachers in the capital, so schools there could fill their posts.', 'Since {y}, Country A has spent the same amount per person on roads and water in {p} as in the Capital Region.'],
+    equality: ['Since {y}, taxes from the rich Capital Region have paid for clinics and schools in {p}, one of the poorest provinces.', 'Since {y}, pensions and health care in {p} have been the same as in the capital.', 'In {y}, Country A began paying teachers in {p} the same as teachers in the capital, so schools there could fill their posts.', 'Since {y}, Country A has spent the same amount per person on schools and clinics in {p} as in the Capital Region.'],
     ethnonation: ['Almost everyone in Country A speaks Ardic and shares one heritage. Since {y}, the government has stressed that shared heritage in speeches, holidays and schools.', 'Most people in Country A see themselves as one Ardic nation with one language and history; in {y}, a national museum of that heritage opened in the capital.', 'Since {y}, Country A has celebrated an Ardic Heritage Day, and most people, from {p} to the capital, say a shared Ardic identity unites them.']
   };
   var CF = {
@@ -330,69 +333,142 @@
     allocational: { name: 'Allocational', def: 'An allocational dispute is over a resource that lies across the border, such as oil, water or fish.' }
   };
   var DIDS = Object.keys(DISPUTES);
-  // {r} river, {h} hills, {y} year, {i} island, {t} town, {n} a number. Each: the text, then the neutral sentence.
+  // {r} river, {h} hills, {y} year, {i} island, {t} town, {n} a number. Each: the text, the neutral sentence, then two
+  // near misses built from the same case and date that lean one way (Country A's side, then Country B's).
   var DT = {
     definitional: [
-      ['The {y} treaty between Country A and Country B says the border follows "the main channel" of the {r}. The river splits around {i} Island, and each country says a different channel is the main one.', 'Each country reads "the main channel" in the {y} treaty to mean a different channel, so both claim {i} Island.'],
-      ['The {y} treaty says the border runs along "the crest of the {h}". Where the hills have two ridges, Country A says the treaty means the northern ridge and Country B the southern one.', 'Each country reads "the crest" in the {y} treaty to mean a different ridge, so both claim the land between them.'],
-      ['The {y} treaty was written in two languages. In one version the border follows "the river\'s bank"; in the other, "the river\'s middle". Each country uses the version that gives it more land.', 'The two language versions of the {y} treaty say different things, and each country follows a different one.']
+      ['The {y} treaty between Country A and Country B says the border follows "the main channel" of the {r}. The river splits around {i} Island, and each country says a different channel is the main one.', 'Each country reads "the main channel" in the {y} treaty to mean a different channel, so both claim {i} Island.',
+        'Under the {y} treaty, {i} Island is Country A\'s, because its channel is the true main channel.', 'Country B\'s reading of "the main channel" in the {y} treaty is the correct one, so {i} Island is Country B\'s.'],
+      ['The {y} treaty says the border runs along "the crest of the {h}". Where the hills have two ridges, Country A says the treaty means the northern ridge and Country B the southern one.', 'Each country reads "the crest" in the {y} treaty to mean a different ridge, so both claim the land between them.',
+        'The {y} treaty plainly means the northern ridge, so Country B should give up the land between the ridges.', 'Country B is right that "the crest" in the {y} treaty means the southern ridge.'],
+      ['The {y} treaty was written in two languages. In one version the border follows "the river\'s bank"; in the other, "the river\'s middle". Each country uses the version that gives it more land.', 'The two language versions of the {y} treaty say different things, and each country follows a different one.',
+        'Country A follows the only valid version of the {y} treaty, so its border is the one that counts.', 'Since {y}, Country A has twisted the treaty by quoting the version that gives it more land.'],
+      ['The {y} treaty puts the border at "the source of the {r}". Two streams feed the river: Country A says the longer stream is the source, and Country B says the larger one is.', 'Country A and Country B read "the source of the {r}" in the {y} treaty differently: the longer stream or the larger one.',
+        'The longer stream is the true source named in the {y} treaty, so Country A\'s line is correct.', 'Country B rightly treats the larger stream as the source the {y} treaty names.'],
+      ['A treaty of {y} gives Country A "the islands near its coast". Country A says {i} Island, {n} km offshore, is near its coast; Country B says it is too far out to count.', 'The two countries disagree whether {i} Island, {n} km offshore, counts as "near" Country A\'s coast under the {y} treaty.',
+        '{i} Island is clearly near Country A\'s coast, so the {y} treaty gives it to Country A.', 'At {n} km out, {i} Island is plainly too far to count, so Country A\'s claim under the {y} treaty fails.'],
+      ['The {y} treaty says the border follows "the old trade road" across the {h}. Two old roads cross the hills, and each country says the treaty meant the road that gives it the valley between them.', 'Each country says "the old trade road" in the {y} treaty means a different road, so both claim the valley between them.',
+        'The {y} treaty obviously meant Country A\'s road, so the valley is Country A\'s.', 'Country A is stretching the words of the {y} treaty to take a valley that is Country B\'s.'],
+      ['The {y} treaty splits the lake between Country A and Country B "equally". Country A says this means equal areas of water; Country B says it means equal lengths of shore.', 'Country A reads "equally" in the {y} treaty as equal areas of water, and Country B as equal lengths of shore.',
+        'Equal areas of water is the only fair reading of the {y} treaty, so Country A\'s line should stand.', 'Since {y}, Country A has refused the fair split by shore that the treaty clearly means.'],
+      ['The {y} treaty draws the border "along the foot of the {h}". Country A says the foot is where the slope begins; Country B says it is the edge of the old flood plain, {n} km farther out.', 'The two countries read "the foot of the {h}" in the {y} treaty differently, and their lines lie about {n} km apart.',
+        'The foot of the hills is where the slope begins, as Country A says, so the {y} treaty supports Country A.', 'Country B\'s line at the edge of the flood plain, {n} km out, is the one the {y} treaty really meant.'],
+      ['The {y} treaty gives the town of {t} to "the country its people choose". A vote was held, but Country A says only adults born in {t} could vote, and Country B says every adult living there could.', 'The two countries disagree over who counts as "its people" in the {y} treaty, so each claims {t}.',
+        'Only people born in {t} are its people under the {y} treaty, so the town is Country A\'s.', 'The vote by everyone living in {t} settled it, and Country A should accept the {y} treaty\'s result.'],
+      ['The {y} treaty says the border follows "the watershed" of the {h}, where rain runs off one way or the other. A new survey puts the watershed in a different place from the line on the treaty\'s map. Country A follows the survey; Country B follows the map.', 'Country A reads "the watershed" in the {y} treaty as the line the new survey found, and Country B as the line on the treaty\'s map.',
+        'The real watershed the survey found is what the {y} treaty means, so Country B must give way.', 'The {y} treaty map is what counts, so Country A should drop its claim to the strip.']
     ],
     locational: [
-      ['After a flood in {y}, the {r} moved south, so the town of {t} now lies north of the river. Country A says the border moved with the river; Country B says it stayed on the old riverbed.', 'Both countries claim the land around {t}: Country A says the line moved with the {r} in {y}, and Country B says it did not.'],
-      ['Old maps from {y} put the border on the east side of a valley; a newer survey puts it on the west side. Both countries claim the strip of about {n} square km between the two lines.', 'Both countries claim a strip of about {n} square km, because the {y} maps and the newer survey put the line in different places.'],
-      ['The border markers set in {y} have been lost in the {h}. Country A and Country B each say the line runs where their own maps show it, about {n} km apart.', 'The {y} markers are lost, and the two countries\' maps put the line about {n} km apart; both claim the land between.']
+      ['After a flood in {y}, the {r} moved south, so the town of {t} now lies north of the river. Country A says the border moved with the river; Country B says it stayed on the old riverbed.', 'Both countries claim the land around {t}: Country A says the line moved with the {r} in {y}, and Country B says it did not.',
+        'Since the flood of {y}, {t} has been Country A\'s, as Country A says.', 'Country B is right: the border stayed on the old riverbed after {y}.'],
+      ['Old maps from {y} put the border on the east side of a valley; a newer survey puts it on the west side. Both countries claim the strip of about {n} square km between the two lines.', 'Both countries claim a strip of about {n} square km, because the {y} maps and the newer survey put the line in different places.',
+        'The newer survey is plainly right, so the strip of about {n} square km is Country A\'s.', 'The {y} maps are the true record, so Country B should keep the {n} square km strip.'],
+      ['The border markers set in {y} have been lost in the {h}. Country A and Country B each say the line runs where their own maps show it, about {n} km apart.', 'The {y} markers are lost, and the two countries\' maps put the line about {n} km apart; both claim the land between.',
+        'Country A\'s maps show where the {y} markers really stood, so the land between is Country A\'s.', 'Country B\'s maps are the accurate ones, about {n} km from Country A\'s, so it should keep the land.'],
+      ['In {y}, an earthquake shifted the course of the {r}, which forms the border. Country A says the border follows the river\'s new course; Country B says it stays where the river ran before.', 'Since the earthquake of {y}, Country A has said the border follows the {r}\'s new course, and Country B that it stays on the old one.',
+        'Since {y}, the border has rightly followed the {r}\'s new course.', 'Country A is using the earthquake of {y} to take land that is Country B\'s.'],
+      ['A border pillar set in {y} on the crest of the {h} was moved during a road project. Country A says it was moved {n} m into its land; Country B says it stands where it always stood.', 'The two countries disagree whether the pillar set in {y} on the {h} was moved, and so where the line lies there.',
+        'Country B has kept the pillar of {y} where its road builders moved it, {n} m inside Country A.', 'The pillar set in {y} stands where it always stood, as Country B says.'],
+      ['The {y} treaty map draws the border through the village of {t}, but no one ever marked the line on the ground. Today Country A and Country B each say the line passes on the other side of the village.', 'Both countries claim {t}, because the line on the {y} map was never marked on the ground and each places it differently.',
+        '{t} lies on Country A\'s side of the {y} line, as anyone can see.', 'Country A has placed the {y} line wrongly, so {t} is Country B\'s.'],
+      ['Silt has built a new sandbank of about {n} square km where the {r} meets the sea. Country A and Country B each say the border runs on the other side of it, since the treaty of {y} drew the line before the sandbank formed.', 'Both countries claim the new sandbank at the mouth of the {r}, because the line of {y} was drawn before it formed.',
+        'The new sandbank is Country A\'s, since the line of {y} clearly runs on Country B\'s side of it.', 'Country A has no claim to the sandbank, which formed on Country B\'s side of the line of {y}.'],
+      ['By {y}, a glacier that marked the border high in the {h} had melted back. Country A and Country B now each say the line follows a different ridge of bare rock.', 'Since the glacier melted back by {y}, the two countries have placed the border on different ridges of the {h}.',
+        'Since {y}, the border has followed the ridge Country A names, the obvious one.', 'Since {y}, Country A has used the melting ice to move the line onto Country B\'s ridge.'],
+      ['Two surveys of the {h}, one by each country in {y}, put the border about {n} km apart, because they started from different points.', 'The two countries\' surveys of {y} started from different points and put the line about {n} km apart, and both claim the land between.',
+        'Country A\'s survey of {y} started from the right point, so the land between is Country A\'s.', 'Country B\'s survey of {y} is the accurate one, and Country A should give way.'],
+      ['Fences that farmers built in {y} have served as the border near {t} for decades, but an old map puts the line {n} km to the east. Country A follows the fences; Country B follows the map.', 'Near {t}, Country A treats the farmers\' fences of {y} as the line, and Country B the old map, {n} km to the east.',
+        'Decades of use make the fences of {y} the real border, so Country B should drop the map.', 'The old map is the legal line, so the fences of {y} stand on Country B\'s land.']
     ],
     operational: [
-      ['Country A wants more crossing points on its border with Country B so farmers can sell in Country B\'s markets. Since {y}, Country B has refused, saying more crossings would let smuggling grow.', 'Since {y}, Country A has asked for more crossing points and Country B has refused, citing smuggling.'],
-      ['Since {y}, thousands of people have crossed from Country A to work in Country B each day. Country B wants a new permit for every worker; Country A says the old agreement allows free crossing.', 'The two countries disagree over how workers should cross the border: Country B wants permits, and Country A cites the old agreement.'],
-      ['A bridge joins Country A and Country B across the {r}. Since {y}, each has said it should run the checkpoint on the bridge, and trucks wait for hours.', 'Since {y}, both countries have said they should run the checkpoint on the {r} bridge.']
+      ['Country A wants more crossing points on its border with Country B so farmers can sell in Country B\'s markets. Since {y}, Country B has refused, saying more crossings would let smuggling grow.', 'Since {y}, Country A has asked for more crossing points and Country B has refused, citing smuggling.',
+        'Since {y}, Country B has blocked new crossings with a weak excuse about smuggling.', 'Since {y}, Country B has wisely refused crossings that would only let smuggling grow.'],
+      ['Since {y}, thousands of people have crossed from Country A to work in Country B each day. Country B wants a new permit for every worker; Country A says the old agreement allows free crossing.', 'Since {y}, workers have crossed daily: Country B wants permits for them, and Country A cites the old agreement.',
+        'Country B is breaking the old agreement by asking permits of workers who have crossed freely since {y}.', 'Country B is right to want a permit for every worker who has crossed since {y}.'],
+      ['A bridge joins Country A and Country B across the {r}. Since {y}, each has said it should run the checkpoint on the bridge, and trucks wait for hours.', 'Since {y}, both countries have said they should run the checkpoint on the {r} bridge.',
+        'Since {y}, Country B has held up trucks on the {r} bridge by claiming a checkpoint that is Country A\'s to run.', 'Country A should let Country B run the checkpoint on the {r} bridge, as it has asked since {y}.'],
+      ['Since {y}, Country A has patrolled the border with armed guards. Country B says the patrols come too close to its villages; Country A says they keep to its side.', 'Since {y}, Country B has said Country A\'s border patrols come too close to its villages, and Country A says they keep to its side.',
+        'Since {y}, Country A\'s patrols have kept to its own side, so Country B has nothing to complain about.', 'Since {y}, Country A has sent armed patrols up to the edge of Country B\'s villages on purpose.'],
+      ['Herders from Country B have crossed into Country A each winter for centuries. Since {y}, Country A has asked them for passports, and Country B says the old custom lets them cross freely.', 'Since {y}, Country A has asked Country B\'s herders for passports, and Country B says the old custom lets them cross freely.',
+        'Since {y}, Country A has had every right to ask the herders for passports.', 'Since {y}, Country A has ended a freedom of crossing the herders are owed.'],
+      ['A railway runs from Country A into Country B. Since {y}, Country B has wanted all goods checked at the border, while Country A wants them checked at the end of the line to save time.', 'Since {y}, Country B has wanted goods on the railway checked at the border, and Country A at the end of the line.',
+        'Since {y}, Country B\'s border checks have slowed every train for no good reason.', 'Since {y}, Country A has tried to skip the checks that keep Country B safe.'],
+      ['Since {y}, Country A has closed its border crossings every night, and traders in Country B say they lose a day\'s sales each week. Country A says night crossings cannot be checked safely.', 'Since {y}, Country A has closed its crossings at night, citing safety, and Country B\'s traders say they lose sales.',
+        'Since {y}, Country A has rightly closed crossings that cannot be checked safely at night.', 'Since {y}, Country A has hurt Country B\'s traders on purpose by closing the crossings every night.'],
+      ['Students from the town of {t} in Country A have gone to school across the border in Country B for years. In {y}, Country B began charging them fees; Country A says the old school agreement makes school free.', 'Since {y}, Country B has charged fees to students from {t}, and Country A says the old school agreement makes school free for them.',
+        'Since {y}, Country B has broken the school agreement by charging the students from {t}.', 'Country B has every right to charge the students from {t}, as it has since {y}.'],
+      ['Since {y}, Country B has built a fence along its border with Country A. Country A says the fence cuts farmers off from their fields across the line; Country B says it stops unlawful crossing.', 'Since {y}, Country B has built a border fence it says stops unlawful crossing, and Country A says it cuts farmers off from their fields.',
+        'Since {y}, Country B\'s fence has cut farmers off from their fields for no good reason.', 'Since {y}, Country B\'s fence has done its job of stopping unlawful crossing, whatever Country A says.'],
+      ['Fishing boats from both countries use the {r} where it forms the border. Since {y}, each country has said its own police should inspect boats on the whole river.', 'Since {y}, both countries have said their own police should inspect boats on the whole of the {r}.',
+        'Since {y}, Country A\'s police have been the right ones to inspect boats on the {r}.', 'Country B should inspect every boat on the {r}, as it has asked since {y}.']
     ],
     allocational: [
-      ['An oil field lies under the border between Country A and Country B. Since {y}, Country B has pumped oil from wells near the line, and Country A says oil from its side is being drained away.', 'Since {y}, Country A has said Country B\'s wells near the line drain oil from its side of a shared field; Country B says it pumps only its own oil.'],
-      ['The {r} flows from Country B into Country A. In {y}, Country B built a dam upstream, and Country A says the river now carries too little water for its farms.', 'Since Country B\'s dam on the {r} opened in {y}, the two countries have disagreed over how much water should flow on to Country A.'],
-      ['A gas field was found in {y} under a lake that Country A and Country B share. Both want to drill, and they cannot agree how to split the gas.', 'Since {y}, the two countries have not agreed how to split the gas under the lake they share.']
+      ['An oil field lies under the border between Country A and Country B. Since {y}, Country B has pumped oil from wells near the line, and Country A says oil from its side is being drained away.', 'Since {y}, Country A has said Country B\'s wells near the line drain oil from its side of a shared field; Country B says it pumps only its own oil.',
+        'Since {y}, Country B\'s wells near the line have drained oil that is Country A\'s.', 'Since {y}, Country B has pumped only its own oil, as it says, so Country A should drop the matter.'],
+      ['The {r} flows from Country B into Country A. In {y}, Country B built a dam upstream, and Country A says the river now carries too little water for its farms.', 'Since Country B\'s dam on the {r} opened in {y}, the two countries have disagreed over how much water should flow on to Country A.',
+        'Since {y}, Country B\'s dam on the {r} has kept back water that Country A\'s farms are owed.', 'Country B may use the {r}\'s water as it likes, as it has since its dam opened in {y}.'],
+      ['A gas field was found in {y} under a lake that Country A and Country B share. Both want to drill, and they cannot agree how to split the gas.', 'Since {y}, the two countries have not agreed how to split the gas under the lake they share.',
+        'Country A should get most of the gas found in {y}, since more of the lake is its own.', 'Since {y}, Country A has blocked a fair split of the gas under the lake.'],
+      ['Fish that hatch in Country A\'s rivers swim out to feed in waters off Country B. Since {y}, Country B\'s fleets have caught more of them each year, and Country A says too few now return to spawn.', 'Since {y}, Country A has said Country B\'s fleets catch too many of the fish that hatch in its rivers; the two have not agreed on limits.',
+        'Since {y}, Country B\'s fleets have overfished stocks that are Country A\'s.', 'Country B has every right to the fish its fleets have caught in its own waters since {y}.'],
+      ['A layer of groundwater lies under the border. Since {y}, Country A has drilled wells that lower the water table, and Country B says its own wells are drying up.', 'Since {y}, Country B has said Country A\'s wells are lowering the shared groundwater and drying up its own wells.',
+        'Since {y}, Country A has drilled only into its own groundwater, so Country B should look elsewhere.', 'Since {y}, Country A\'s wells have been taking groundwater that is Country B\'s.'],
+      ['A copper deposit found in {y} runs under the {h}, across the border. Both countries want to mine it, and they cannot agree how to share the profits.', 'Since {y}, the two countries have not agreed how to share the profits from the copper under the {h}.',
+        'Country A found the copper in {y}, so it should keep most of the profits.', 'Since {y}, Country A has tried to take more than its fair share of the copper.'],
+      ['The {r} flows along the border. Since {y}, Country A has pumped water from it to irrigate new farms, and Country B says the river now runs too low for its boats in summer.', 'Since {y}, Country B has said Country A\'s pumping for new farms leaves the {r} too low for boats in summer.',
+        'Since {y}, Country A has pumped no more than its fair share of the {r}.', 'Since {y}, Country A has taken water from the {r} that Country B\'s boats are owed.'],
+      ['The border crosses a bay where both countries fish. Since {y}, Country A and Country B have each sold fishing licences for the whole bay, and they disagree over how many boats each may send.', 'Since {y}, the two countries have disagreed over how many fishing boats each may send into the bay the border crosses.',
+        'Since {y}, Country B has sent far more boats into the bay than is fair to Country A.', 'Country B should send as many boats into the bay as it likes, as it has since {y}.'],
+      ['Melting snow on the {h} feeds a stream that both countries use. In {y}, Country A built a reservoir near the source, and Country B says the stream now dries up each August.', 'Since Country A built a reservoir near the source in {y}, Country B has said the stream dries up each August.',
+        'Since {y}, Country A\'s reservoir has kept back only the water it is owed.', 'Since {y}, Country A has dried up a stream that both countries are owed.'],
+      ['Herders from both countries have shared the grazing land on the {h} for generations. Since {y}, Country A has fenced part of it for its own herds, and Country B says its herders have lost pasture.', 'Since {y}, Country A has fenced part of the shared grazing land on the {h}, and Country B says its herders have lost pasture.',
+        'Since {y}, Country A has fenced only grazing land that is its own.', 'Since {y}, Country A has taken pasture on the {h} that Country B\'s herders are owed.']
     ]
   };
-  // Real cases (dated, neutral, keyed only to the dispute type; docs/aphug-needs-author.md hug-lean3-v2).
+  // Real cases (dated, neutral, keyed only to the dispute type; docs/aphug-needs-author.md hug-lean3-v2). Their near
+  // misses name the place and the date but never a country, so no real country is shown a verdict.
   var DREAL = [
     { type: 'locational', text: 'Floods in the 1860s moved the Rio Grande south near El Paso, Texas, so a strip of land called El Chamizal ended up north of the river. The United States and Mexico disagreed over where the border lay there until a treaty in 1963.',
-      neutral: 'The United States and Mexico disagreed over whether the border moved with the Rio Grande at El Chamizal, until the 1963 treaty settled it.' },
-    { type: 'allocational', text: 'Ethiopia began building a large dam on the Blue Nile in 2011. Egypt and Sudan, downstream, have negotiated with Ethiopia since then over how the dam is filled and run, and how much water flows on.',
-      neutral: 'Since 2011, Ethiopia, Egypt and Sudan have negotiated over how Ethiopia\'s dam on the Blue Nile is filled and run.' }
+      neutral: 'The United States and Mexico disagreed over whether the border moved with the Rio Grande at El Chamizal, until the 1963 treaty settled it.',
+      near: ['From the 1860s, one side was plainly right about El Chamizal, as the 1963 treaty finally showed.', 'The floods of the 1860s settled the border at El Chamizal for good, so the 1963 treaty changed nothing.', 'One side took El Chamizal unfairly after the 1860s floods and kept it until 1963.'] },
+    { type: 'allocational', text: 'Ethiopia began building a large dam on the Blue Nile in 2011. Egypt and Sudan, downstream, negotiated with Ethiopia on and off over how the dam is filled and run, and how much water flows on. Talks broke down in late 2023 with no agreement, and Ethiopia inaugurated the dam in 2025.',
+      neutral: 'Ethiopia, Egypt and Sudan negotiated on and off from 2011 over how the Blue Nile dam is filled and run, without reaching an agreement.',
+      near: ['Since 2011, one side has had the only fair claim to the Blue Nile\'s water, whatever the others say.', 'The talks that began in 2011 ended with an agreement on the Blue Nile dam that all three accepted.', 'The dam opened in 2025 settled the Blue Nile question in favor of one side.'] }
   ];
   var ISLANDS = ['Kessa', 'Moran', 'Pell', 'Tovin', 'Usk'], TOWNS_B = ['Halden', 'Rocca', 'Mirow', 'Fenna', 'Galt'];
   function genDispute(r, ctx){
-    var real = r() < 0.12 ? r.pick(DREAL) : null, type, text, neutral;
-    if(real){ type = real.type; text = real.text; neutral = real.neutral; }
+    var real = r() < 0.08 ? r.pick(DREAL) : null, type, text, neutral, near;
+    if(real){ type = real.type; text = real.text; neutral = real.neutral; near = shuffled(r, real.near).slice(0, 2); }
     else {
       type = r.pick(DIDS); var tp = r.pick(DT[type]), o = { r: r.pick(RIVERS) + ' River', h: r.pick(RIDGES), y: r.int(188, 201) * 10 + r.int(0, 9), i: r.pick(ISLANDS), t: r.pick(TOWNS_B), n: r.int(2, 9) * 5 };
       text = 'Invented case. ' + fill(tp[0], o); neutral = fill(tp[1], o);
+      // two near misses: the neutral sentence itself with a verdict added (the same facts, one side taken), and one of
+      // the case's two leaning sentences, so the key is never the only option that repeats the case
+      var tail = r.pick([', and Country A is in the right.', ', and Country B has the stronger case.', ', but Country A\'s claim is the fair one.', ', so Country B should give way.', ', and Country A should drop its claim.', ', but Country B is plainly right.']);
+      near = [neutral.replace(/\.$/, '') + tail, fill(tp[r() < 0.5 ? 2 : 3], o)];
     }
     var s1 = choice('dispute', 'What type of boundary dispute is this?', DIDS.map(function(k){
       return opt(DISPUTES[k].name, k === type, DISPUTES[k].def + (k === type ? '' : ' That is not what this one is about.'));
     }), '1.D', 'apply');
     // real countries are never shown a verdict, not even as a wrong option
     var SIDE = 'That takes one side. A neutral sentence says what each side claims, with the date, and gives no verdict.', NONE = 'The case says the two sides disagree.';
+    var NEAR = 'Close, but it leans one way: it gives a verdict instead of saying what each side claims.';
     var pool = real ? [
       { t: 'One side is plainly right, so the other should give way', why: SIDE },
       { t: 'One side has the stronger case by far, and the other side should simply drop its claim and accept the result', why: SIDE },
-      { t: 'One side broke the rules, and the other side deserves to win whatever happens next in the talks between them', why: SIDE },
       { t: 'The two sides never made any claims, so there was never anything to settle', why: 'The case says the two sides disagreed and negotiated.' },
       { t: 'Everyone agreed from the start, and no talks were needed', why: NONE },
-      { t: 'Nobody has ever disagreed', why: NONE },
-      { t: 'One side has always had the only fair claim, so the other should stop arguing and accept whatever the first side decides, whatever any treaty says', why: SIDE }
+      { t: 'One side has always had the only fair claim, so the other should stop arguing and accept whatever the first side decides, whatever any treaty or talks may say', why: SIDE }
     ] : [
       { t: 'Country A is right, so Country B should give way', why: SIDE },
       { t: 'Country B broke the law, and Country A must win the dispute in the end, whatever Country B says about it', why: SIDE },
-      { t: 'The land and everything in it belong to Country A, and Country B has no right to claim any of it', why: SIDE },
-      { t: 'Country B is in the wrong', why: SIDE },
-      { t: 'Country A has always owned it, so Country B\'s claim, first made long ago and repeated ever since, means nothing at all today', why: SIDE },
       { t: 'Everyone agrees here, so nothing is in dispute', why: NONE },
       { t: 'The two countries settled this long ago, and neither has raised it since then', why: NONE },
       { t: 'Country A has the only fair claim here, because its maps and its people were there first, so Country B should stop arguing and accept whatever Country A decides about it', why: SIDE },
-      { t: 'Both countries signed papers long ago that settled every question, so there has been nothing left to argue about between Country A and Country B for many years now', why: NONE }
+      { t: 'Both countries signed papers long ago that settled every question between them, so there has been nothing left to argue about between Country A and Country B for many years now', why: NONE }
     ];
-    var w = around(r, neutral, pool, 3);
+    var nearO = near.map(function(t){ return { t: t, why: real && /agreement|changed nothing|settled/.test(t) ? 'The case says otherwise, and the sentence leaves out what each side claims.' : NEAR }; });
+    var w = nearO.concat(around(r, neutral, pool, 1));
     var s2 = choice('neutral', 'Which sentence describes the dispute neutrally?', [opt(neutral, true, 'It says what each side claims, with the date, and takes no side.')].concat(w.map(function(x){ return opt(x.t, false, x.why); })), '2.B', 'analyze');
     return {
       type: 'dispute', ctx: ctx.id, topic: ctx.topic, given: { type: type, real: !!real },
@@ -404,35 +480,89 @@
 
   /* --------------------------------------------------------- governance */
   var GOV = {
-    sovereignty: { name: 'Sovereignty', def: 'Sovereignty is a state\'s power to govern its own territory, free of control from outside, as other states recognize.', power: 'with the new state\'s own government' },
-    unitary: { name: 'Unitary state', def: 'In a unitary state, the national government holds almost all power; regions carry out its laws.', power: 'with the national government' },
-    federal: { name: 'Federal state', def: 'In a federal state, power is shared between a national government and regional governments, each with powers of its own.', power: 'shared by national and regional governments' },
-    devolution: { name: 'Devolution', def: 'Devolution moves power from the central government to regions inside the state.', power: 'moving from the capital to a region' },
-    supranational: { name: 'Supranationalism', def: 'Supranationalism is states joining a body above them and giving it some of their powers.', power: 'partly with a body above the states' }
+    sovereignty: { name: 'Sovereignty', def: 'Sovereignty is a state\'s power to govern its own territory, free of control from outside, as other states recognize.' },
+    unitary: { name: 'Unitary state', def: 'In a unitary state, the national government holds almost all power; regions carry out its laws.' },
+    federal: { name: 'Federal state', def: 'In a federal state, power is shared between a national government and regional governments, each with powers of its own.' },
+    devolution: { name: 'Devolution', def: 'Devolution moves power from the central government to regions inside the state.' },
+    supranational: { name: 'Supranationalism', def: 'Supranationalism is states joining a body above them and giving it some of their powers.' }
   };
   var GIDS = Object.keys(GOV);
+  // who can hold a power in a scene; the second step asks who holds one power the scene names
+  var HOLD = { national: 'National government', region: 'Regional government', union: 'A union above the states', own: 'The new state\'s own government', former: 'The state that ruled it before' };
+  /* Eight scenes a term, each a different situation: { t: the scene ({y} year, {n} new state, {e} former ruler, {k} how
+     many provinces or states, {p} a province), q: [question, holder] for each power the scene names }. Every term has
+     scenes where the asked power sits at different levels (a unitary state's councils run what the capital lets them
+     and can take back; a federal state, devolution and a union split powers), so the second step needs the scene. */
   var GT = {
-    sovereignty: ['In {y}, the islands of {n} became independent: their own government now makes their laws, and the UN admitted them as a member.', 'After a vote in {y}, the colony of {n} became an independent country with its own government, army and seat at the UN.', 'In {y}, {n} won independence from the empire that had ruled it; most states soon recognized its new government and borders.'],
-    unitary: ['In Country A, the national government in the capital makes almost every law; the {k} provinces carry out its decisions and cannot pass laws of their own.', 'Country A\'s capital appoints every provincial governor, and the {k} provinces have no parliaments of their own.', 'In Country A, schools, police and roads in all {k} provinces are run by ministries in the capital.'],
-    federal: ['Country A\'s constitution gives its {k} states their own parliaments, with power over schools and police, while the national government runs the army and money.', 'In Country A, the national government and the governments of its {k} states each make laws in their own areas, as the constitution divides them.', 'Each of Country A\'s {k} states elects its own governor and sets its own taxes, while the national government handles defense and trade.'],
-    devolution: ['In {y}, Country A\'s parliament gave {p} its own elected assembly, with power over schools and roads that the capital used to hold.', 'In {y}, Country A moved control of health care and transport from the capital to a new government for {p}.', 'After a vote in {y}, {p} gained its own assembly and the right to set some taxes, powers that had been held in the capital.'],
-    supranational: ['In {y}, Country A and four neighbors formed a union with a shared parliament, a shared currency and free movement of people between them.', 'In {y}, Country A joined a union of states whose court can overrule some of Country A\'s own laws on trade.', 'In {y}, Country A and six other states agreed to let a shared council set their trade rules and remove tariffs between them.']
+    sovereignty: [
+      { t: 'In {y}, the islands of {n} became independent of {e}: their own government now makes their laws, and the UN admitted them as a member.', q: [['Who makes the laws of {n} now?', 'own'], ['Before {y}, who ruled the islands of {n}?', 'former']] },
+      { t: 'After a vote in {y}, the colony of {n} left {e} and became an independent country with its own government, army and seat at the UN.', q: [['Who commands the army of {n} now?', 'own'], ['Who ruled {n} before the vote of {y}?', 'former']] },
+      { t: 'In {y}, {n} won independence from {e}, which had ruled it for a century; most states soon recognized its new government and borders.', q: [['Who governs {n} now?', 'own'], ['Who ruled {n} for the century before {y}?', 'former']] },
+      { t: 'In {y}, {e} handed control of {n}\'s ports, customs and courts to a new government in {n}\'s own capital, and {n} joined the UN as an independent state.', q: [['Who runs the ports and customs of {n} now?', 'own'], ['Who ran the ports and customs of {n} before {y}?', 'former']] },
+      { t: 'In {y}, {n} split peacefully from {e} after a vote; it now prints its own money, and other states have opened embassies in its capital.', q: [['Who decides what money {n} uses now?', 'own'], ['Before {y}, which state was {n} part of?', 'former']] },
+      { t: 'Until {y}, governors sent from {e} ran {n}. That year {n} became independent, and its own elected parliament now passes its laws.', q: [['Who passes the laws of {n} now?', 'own'], ['Who ran {n} until {y}?', 'former']] },
+      { t: 'In {y}, {e} withdrew its last troops from {n}, which had declared independence; {n}\'s own government now guards its borders, and its neighbors recognize them.', q: [['Who guards the borders of {n} now?', 'own'], ['Whose troops left {n} in {y}?', 'former']] },
+      { t: 'In {y}, a treaty ended {e}\'s rule over {n}. Since then, {n} has signed its own trade deals and sent its own team to the Olympic Games.', q: [['Who signs trade deals for {n} now?', 'own'], ['Whose rule over {n} did the treaty of {y} end?', 'former']] }
+    ],
+    unitary: [
+      { t: 'In Country A, the national government in the capital makes almost every law; the {k} provinces carry out its decisions and cannot pass laws of their own.', q: [['Who makes the laws in Country A?', 'national']] },
+      { t: 'Country A\'s capital appoints every provincial governor, and the {k} provinces have no parliaments of their own.', q: [['Who chooses the governor of each province?', 'national']] },
+      { t: 'In Country A, schools, police and roads in all {k} provinces are run by ministries in the capital.', q: [['Who runs the police in the provinces?', 'national'], ['Who runs the schools in the provinces?', 'national']] },
+      { t: 'In Country A, the parliament in the capital sets one school program for all {k} provinces; provincial councils hire the teachers, but only as the national ministry directs, and it can overrule them at any time.', q: [['Who decides what is taught in every province?', 'national'], ['Who hires the teachers?', 'region']] },
+      { t: 'In {y}, Country A\'s parliament merged its provinces into {k} larger ones and redrew their borders without asking them, as the constitution allows.', q: [['Who decides where the provinces\' borders run?', 'national']] },
+      { t: 'The elected councils of Country A\'s {k} provinces run parks and rubbish collection, but only as the national ministries direct, and a law passed in the capital can abolish the councils at any time.', q: [['Who runs the parks in the provinces?', 'region'], ['Who can abolish the provincial councils?', 'national']] },
+      { t: 'In Country A, a law passed in the capital applies the same way in all {k} provinces; provincial councils may only advise the national government.', q: [['Who has the final say on the laws in every province?', 'national']] },
+      { t: 'In Country A, the councils of the {k} provinces fix local roads, but only under rules set by the national government, which can change those rules at any time.', q: [['Who sets the rules for local roads?', 'national'], ['Who fixes the local roads?', 'region']] }
+    ],
+    federal: [
+      { t: 'Country A\'s constitution gives its {k} states their own parliaments, with power over schools and police, while the national government runs the army and money.', q: [['Who runs the police?', 'region'], ['Who runs the army?', 'national']] },
+      { t: 'In Country A, the national government and the governments of its {k} states each make laws in their own areas, as the constitution divides them: the states over health and roads, the nation over trade and foreign affairs.', q: [['Who makes the laws on roads?', 'region'], ['Who makes the laws on foreign affairs?', 'national']] },
+      { t: 'Each of Country A\'s {k} states elects its own governor and sets its own taxes, while the national government handles defense and trade.', q: [['Who sets each state\'s own taxes?', 'region'], ['Who handles defense?', 'national']] },
+      { t: 'In Country A, each of the {k} states writes its own criminal laws and runs its own courts for them, while a national supreme court settles cases between states.', q: [['Who writes the criminal laws?', 'region'], ['Who settles cases between two states?', 'national']] },
+      { t: 'Country A\'s {k} states run their own universities and set their own school year, while the national government prints the money and runs the post.', q: [['Who sets the school year?', 'region'], ['Who prints the money?', 'national']] },
+      { t: 'Under Country A\'s constitution, neither the national government nor the {k} state governments can take away the other\'s powers: the states keep their police, the nation its army.', q: [['Who keeps the police?', 'region'], ['Who keeps the army?', 'national']] },
+      { t: 'In Country A, each of the {k} states decides its own driving age and speed limits, while the national government signs treaties with other countries.', q: [['Who sets the speed limits?', 'region'], ['Who signs treaties with other countries?', 'national']] },
+      { t: 'Country A\'s {k} states each have a parliament that manages their forests and water, while the national parliament manages immigration and the borders.', q: [['Who manages the forests and water?', 'region'], ['Who manages immigration?', 'national']] }
+    ],
+    devolution: [
+      { t: 'In {y}, Country A\'s parliament gave {p} its own elected assembly, with power over schools and roads that the capital used to hold. The army stays with the capital.', q: [['After {y}, who holds power over the schools in {p}?', 'region'], ['After {y}, who holds power over the army?', 'national']] },
+      { t: 'In {y}, Country A moved control of health care and transport from the capital to a new government for {p}; foreign affairs stay in the capital.', q: [['After {y}, who runs health care in {p}?', 'region'], ['After {y}, who runs foreign affairs?', 'national']] },
+      { t: 'After a vote in {y}, {p} gained its own assembly and the right to set some taxes, powers that had been held in the capital; the national government still sets the main income tax.', q: [['After {y}, who sets some of the taxes in {p}?', 'region'], ['After {y}, who sets the main income tax?', 'national']] },
+      { t: 'In {y}, after years of protest, Country A let {p} make its own language the official one in its schools and courts, a choice the capital used to make; the capital still runs the police.', q: [['After {y}, who decides the language of the schools in {p}?', 'region'], ['After {y}, who runs the police?', 'national']] },
+      { t: 'In {y}, Country A handed {p} control over its farming and fishing rules, which ministries in the capital had set; trade deals with other countries stay with the national government.', q: [['After {y}, who sets the farming rules in {p}?', 'region'], ['After {y}, who makes trade deals with other countries?', 'national']] },
+      { t: 'In {y}, Country A\'s parliament created an elected government for {p} with power over housing and planning, which the capital had held; the currency stays national.', q: [['After {y}, who holds power over housing in {p}?', 'region'], ['After {y}, who controls the currency?', 'national']] },
+      { t: 'Since {y}, {p} has run its own police and prisons, powers a new law moved there from the capital, while border control stays with the national government.', q: [['Since {y}, who runs the police in {p}?', 'region'], ['Since {y}, who controls the borders?', 'national']] },
+      { t: 'In {y}, Country A gave {p} its own parliament and the power to manage the oil found off its coast, which the capital used to control; defense stays with the capital.', q: [['After {y}, who manages the oil off {p}\'s coast?', 'region'], ['After {y}, who holds power over defense?', 'national']] }
+    ],
+    supranational: [
+      { t: 'In {y}, Country A and four neighbors formed a union with a shared parliament, a shared currency and free movement of people between them; each still runs its own police.', q: [['Who controls the shared currency?', 'union'], ['Who runs the police in Country A?', 'national']] },
+      { t: 'In {y}, Country A joined a union of states whose court can overrule some of Country A\'s own laws on trade; Country A still writes its own laws on schools.', q: [['Who has the final say on trade laws?', 'union'], ['Who writes Country A\'s laws on schools?', 'national']] },
+      { t: 'In {y}, Country A and six other states agreed to let a shared council set their trade rules and remove tariffs between them; each still sets its own income taxes.', q: [['Who sets the trade rules?', 'union'], ['Who sets Country A\'s income taxes?', 'national']] },
+      { t: 'In {y}, Country A joined a union whose shared agency sets fishing limits in all its members\' waters; Country A\'s own navy still guards its coast.', q: [['Who sets the fishing limits in Country A\'s waters?', 'union'], ['Who guards Country A\'s coast?', 'national']] },
+      { t: 'Since {y}, a union of eight states, Country A among them, has set food safety rules that every member must follow; each member still runs its own hospitals.', q: [['Who sets the food safety rules?', 'union'], ['Who runs Country A\'s hospitals?', 'national']] },
+      { t: 'In {y}, Country A gave up its own currency for one run by the central bank of a union of states; Country A\'s parliament still sets its own budget.', q: [['Who runs the currency Country A uses?', 'union'], ['Who sets Country A\'s budget?', 'national']] },
+      { t: 'In {y}, Country A joined a union whose members let each other\'s citizens live and work anywhere in it, under rules set by the union\'s parliament; each state still decides who becomes its citizen.', q: [['Who sets the rules for living and working anywhere in the union?', 'union'], ['Who decides who becomes a citizen of Country A?', 'national']] },
+      { t: 'Since {y}, Country A and its neighbors have let a shared commission set limits on factory smoke for all of them; each still runs its own army.', q: [['Who sets the limits on factory smoke?', 'union'], ['Who runs Country A\'s army?', 'national']] }
+    ]
   };
-  var NEWS = ['Maren', 'Talo', 'Sefir', 'Orrin'];
+  var NEWS = ['Maren', 'Talo', 'Sefir', 'Orrin', 'Kesh', 'Lunara'];
   function genGovern(r, ctx){
     var key = r.pick(GIDS), y = r.int(194, 202) * 10 + r.int(0, 9); if(y > 2025) y = 2025;
-    var text = cap(fill(r.pick(GT[key]), { y: y, n: r.pick(NEWS), k: r.int(6, 16), p: r.pick(PROV).name }));
+    var sc = r.pick(GT[key]), o = { y: y, n: r.pick(NEWS), e: r.pick(EMPIRES), k: r.int(6, 16), p: r.pick(PROV).name };
+    var text = cap(fill(sc.t, o));
     var picks = [key].concat(shuffled(r, GIDS.filter(function(x){ return x !== key; })).slice(0, 3));
     var s1 = choice('term', 'Which term names what the scene describes?', picks.map(function(x){ return opt(GOV[x].name, x === key, GOV[x].def + (x === key ? '' : ' That is not what the scene describes.')); }), '1.A', 'apply');
-    // pairs whose power line could also be read into the other's scene are never offered together
-    var CLASH = { sovereignty: 'unitary', unitary: 'sovereignty', devolution: 'federal', federal: 'devolution' };
-    var PW = GIDS.filter(function(x){ return x !== CLASH[key]; }).map(function(x){ return GOV[x].power; }), mine = GOV[key].power;
-    var s2 = choice('power', 'Where does power sit in the scene?', [mine].concat(shuffled(r, PW.filter(function(x){ return x !== mine; })).slice(0, 3)).map(function(p){
-      var who = GIDS.filter(function(x){ return GOV[x].power === p; })[0];
-      return opt(cap(p), p === mine, p === mine ? GOV[key].def : 'That fits ' + article(GOV[who].name.toLowerCase().replace('supranationalism', 'supranational union')) + ', not this scene.');
+    // the second step: who holds one power the scene names. After independence the new state's own government is its
+    // national government, so "National government" is never offered beside it.
+    var qq = r.pick(sc.q), who = qq[1], q = fill(qq[0], o);
+    var others = key === 'sovereignty' ? ['own', 'former', 'region', 'union'] : ['national', 'region', 'union'].concat([r.pick(['own', 'former'])]);
+    var hs = [who].concat(shuffled(r, others.filter(function(h){ return h !== who; })).slice(0, 3));
+    var WHY = { national: 'The scene gives this power to the national government.', region: 'The scene gives this power to the regional government (a province or state).', union: 'The scene gives this power to the body the states joined.', own: 'The scene gives this power to the new state\'s own government.', former: 'The scene says this state ruled it before.' };
+    var s2 = choice('holder', q, hs.map(function(h){
+      return opt(HOLD[h], h === who, h === who ? WHY[h] + ' ' + GOV[key].def : 'Not in this scene. ' + WHY[who]);
     }), '1.B', 'analyze');
-    return { type: 'governance', ctx: ctx.id, topic: ctx.topic, given: { key: key }, text: '<p>Invented case. ' + text + '</p>', steps: [s1, s2],
-      solution: [GOV[key].name + '. ' + GOV[key].def, 'Power sits ' + mine + '.'], figure: null };
+    return { type: 'governance', ctx: ctx.id, topic: ctx.topic, given: { key: key, holder: who }, text: '<p>Invented case. ' + text + '</p>', steps: [s1, s2],
+      solution: [GOV[key].name + '. ' + GOV[key].def, q + ' ' + HOLD[who] + '. ' + WHY[who]], figure: null };
   }
 
   /* ------------------------------------------------------------ shapes */
@@ -446,12 +576,12 @@
       return opt(SHAPES[id].challenge, id === k, id === k ? S.def : 'That fits ' + article(SHAPES[id].name.toLowerCase()) + ' state. ' + SHAPES[id].def);
     }), '2.B', 'analyze');
     var ex = r.pick(S.ex), exo = shuffled(r, SHAPE_IDS.filter(function(id){ return id !== k; })).slice(0, 3).map(function(id){ return { id: id, t: r.pick(SHAPES[id].ex) }; });
-    var s3 = choice('example', 'Which real state is often classed as ' + S.name.toLowerCase() + '?', [opt(cap(ex), true, cap(ex) + ' is often given as ' + article(S.name.toLowerCase()) + ' state.')].concat(exo.map(function(x){ return opt(cap(x.t), false, cap(x.t) + ' is usually classed as ' + SHAPES[x.id].name.toLowerCase() + '.'); })), '1.A', 'recall');
+    var s3 = choice('example', 'Which real state is often classed as ' + S.name.toLowerCase() + '?', [opt(cap(ex), true, cap(ex) + ' is often given as ' + article(S.name.toLowerCase()) + ' state' + (S.note && S.note[ex] ? ': ' + S.note[ex] : '') + '.')].concat(exo.map(function(x){ return opt(cap(x.t), false, cap(x.t) + ' is usually classed as ' + SHAPES[x.id].name.toLowerCase() + '.'); })), '1.A', 'recall');
     return {
       type: 'shape', ctx: ctx.id, topic: ctx.topic, given: { shape: k, outline: o },
       text: '<p>Invented case. The outline shows an invented state, its capital marked with a star' + (k === 'perforated' ? ', and the smaller state inside it (shaded lighter)' : '') + '. State shapes are an older way to classify states that many classes still use.</p>',
       steps: [s1, s2, s3],
-      solution: [S.name + '. ' + S.def, S.challenge + '.', cap(ex) + ' is often classed as ' + S.name.toLowerCase() + '.'],
+      solution: [S.name + '. ' + S.def, S.challenge + '.', cap(ex) + ' is often classed as ' + S.name.toLowerCase() + (S.note && S.note[ex] ? ' (' + S.note[ex] + ')' : '') + '.'],
       figure: { kind: 'shape', shape: k, outline: o }
     };
   }
@@ -483,7 +613,7 @@
   var SHIP_A = [
     { ts: 'Innocent passage: it may cross Country A\'s waters peacefully', other: 'Freedom of navigation: these waters are open to all ships', fills: ['A permit from Country A, which every foreign ship must ask for before it enters', 'None: Country A may turn it away'] },
     { ts: 'Country A: the fish within 200 nautical miles are its own', hs: 'No state: fish on the high seas are open to all', fills: ['Whichever boat reaches the fish first, wherever that boat happens to come from', 'The boat\'s home country'] },
-    { ts: 'Stop and search it to enforce its customs laws', other: 'Not enforce customs here: that ends at 24 nautical miles', fills: ['Sink it at once, without any warning and without first trying to stop it', 'Ask its home country first'] },
+    { ts: 'Stop and search it to enforce its customs laws', other: 'Nothing under customs law: that reach ends at 24 nautical miles', fills: ['Sink it at once, without any warning and without first trying to stop it', 'Ask its home country first'] },
     { ts: 'Country A: the seabed within 200 nautical miles is its own', hs: 'Not Country A: the seabed out there lies beyond its zones', fills: ['The company that drills first, since the seabed belongs to whoever reaches it', 'Whoever buys the oil'] }
   ];
   function shipAnswer(z, ship){
@@ -538,7 +668,7 @@
 
   M.register('bordersLab', {
     BTYPES: BTYPES, FORMS: FORMS, EXTRA: EXTRA, VARIANTS: VARIANTS, EXPLORE_HISTORIES: EXPLORE_HISTORIES, PEOPLES: PEOPLES, SHAPES: SHAPES, SHAPE_IDS: SHAPE_IDS,
-    FACTORS: FACTORS, FIDS: FIDS, OUTCOMES: OUTCOMES, OIDS: OIDS, CP: CP, CF: CF, PROV: PROV, DISPUTES: DISPUTES, DIDS: DIDS, DREAL: DREAL, GOV: GOV, GIDS: GIDS,
+    FACTORS: FACTORS, FIDS: FIDS, OUTCOMES: OUTCOMES, OIDS: OIDS, CP: CP, CF: CF, PROV: PROV, DISPUTES: DISPUTES, DIDS: DIDS, DREAL: DREAL, GOV: GOV, GIDS: GIDS, HOLD: HOLD,
     ZONES: ZONES, SHIPS: SHIPS, REAL: REAL, FUNC: FUNC, banks: { DT: DT, GT: GT },
     history: history, story: story, lineWords: lineWords, outline: outline, area: area, zoneAt: zoneAt, seaModel: seaModel, shipAnswer: shipAnswer, TYPES: TYPES, generate: generate
   });

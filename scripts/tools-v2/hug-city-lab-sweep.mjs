@@ -5,7 +5,8 @@
    and the edge line is drawn at that distance; Census tracts: every tract's shade is the class its value falls in, the
    card marked is the variable shown, the fit pill is the fit computed from the values; Sprawl: the new district's drawn
    radius is the area the density needs (to the map's scale), and the cause line's numbers agree; Neighborhood change:
-   the long-time households drawn and the homes drawn are the model's for that year. After the states: real drags of
+   the long-time households drawn and the homes drawn are the model's for that year. Census tracts also: no legend
+   swatch or line, button or knob covers a tract (sampled points inside it), and no tract runs off the stage. After the states: real drags of
    the year knob, the plan knob and the time knob, taps on every variable, model and scene. */
 import { run } from './hug-lean-sweep-lib.mjs';
 const agreeSrc = `window.__agree = function(){
@@ -27,6 +28,17 @@ const agreeSrc = `window.__agree = function(){
     const sel = [...document.querySelectorAll('.clx-btn[data-k="var"][aria-pressed="true"]')].map(b => b.dataset.v); if (sel.join() !== s.v) out.push('marked card ' + sel);
     if (s.lay) { const f = X.fit(); if (!pills.some(t => t.includes(Math.round(f * 100) + '% of the differences'))) out.push('fit pill for ' + f); }
     if (s.tract && !pills.some(t => t.startsWith('Tract ' + s.tract + ': ' + CL.TVARS[s.v].fmt(D.values[s.tract - 1])))) out.push('tract value pill');
+    // no legend or control covers a tappable map shape: sample each legend swatch and line, each button and each
+    // knob, and none of the points may fall inside a tract; and every tract lies wholly inside the stage
+    const svgEl = document.querySelector('.clx-svg'), inv = svgEl.getScreenCTM().inverse(), tracts = [...document.querySelectorAll('.clx-mid .clx-tract')];
+    for (const c of document.querySelectorAll('.clx-top .clx-sw, .clx-top .clx-legt, .clx-top .clx-legi, .clx-btn, .clx .tk2-handle:not([hidden]) .tk2-knob, .clx .tk2-handle:not([hidden]) .tk2-tag')) {
+      const r = c.getBoundingClientRect(); if (!r.width || !r.height) continue;
+      let hit = null;
+      for (let i = 0; i <= 4 && !hit; i++) for (let j = 0; j <= 2 && !hit; j++) { const pt = new DOMPoint(r.left + 1 + (r.width - 2) * i / 4, r.top + 1 + (r.height - 2) * j / 2).matrixTransform(inv); hit = tracts.find(t => t.isPointInFill(pt)); }
+      if (hit) out.push('the ' + (c.getAttribute('class') || c.tagName).split(' ')[0] + ' "' + (c.textContent || c.getAttribute('aria-label') || '').trim().slice(0, 20) + '" covers tract ' + hit.dataset.n);
+    }
+    const sc = document.querySelector('.clx-scene').getBoundingClientRect();
+    tracts.forEach(t => { const r = t.getBoundingClientRect(); if (r.left < sc.left + 4 || r.right > sc.right - 4 || r.top < sc.top || r.bottom > sc.bottom) out.push('tract ' + t.dataset.n + ' runs off the stage'); });
   } else if (s.tab === 'sprawl') {
     const A = 100000 / s.dens, k = G.map.w / 30, c = document.querySelector('.clx-mid .clx-new'), r = +c.getAttribute('r'), want = Math.sqrt(A / Math.PI) * k;
     if (Math.abs(r - want) > 0.6) out.push('district radius ' + r + ' for ' + want);

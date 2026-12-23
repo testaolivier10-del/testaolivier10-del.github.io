@@ -133,15 +133,22 @@
     density: { name: 'People per km²', unit: '', patterns: ['rings', 'nuclei'], lo: 900, hi: 14000, up: false, step: 100, fmt: function(v){ return fmtN(v); } },
     degree: { name: 'Adults with a college degree', unit: '%', patterns: ['sector', 'nuclei'], lo: 12, hi: 70, up: true, step: 1, fmt: function(v){ return v + '%'; } }
   };
-  function tractCity(r, pattern, variable){
-    var V = TVARS[variable], vals = [], s0 = r.int(0, 7), nuc = [];
-    if(pattern === 'nuclei'){ var picks = shuffled(r, TR.filter(function(t){ return t.ring >= 2; })), out = []; picks.forEach(function(t){ if(out.length < 3 && out.every(function(o){ return Math.hypot(o.c[0] - t.c[0], o.c[1] - t.c[1]) > 34; })) out.push(t); }); nuc = out.map(function(t){ return t.n; }); }
+  // Explore's three fixed centers for the multiple nuclei model (tracts in rings 3 and 4, far apart): its degree data
+  // gathers round them, and the Centers model is laid on them, whatever variable is shown.
+  var NUCLEI = [19, 22, 32];
+  /* opts (Explore): nuclei, a fixed set of centers; noise, how far each tract strays from the pattern (default 0.05).
+     Explore uses more noise, so no model explains every difference (a fit never reads 100%). */
+  function tractCity(r, pattern, variable, opts){
+    opts = opts || {};
+    var V = TVARS[variable], vals = [], s0 = r.int(0, 7), nuc = [], nz = opts.noise != null ? opts.noise : 0.05;
+    if(pattern === 'nuclei' && opts.nuclei) nuc = opts.nuclei.slice();
+    else if(pattern === 'nuclei'){ var picks = shuffled(r, TR.filter(function(t){ return t.ring >= 2; })), out = []; picks.forEach(function(t){ if(out.length < 3 && out.every(function(o){ return Math.hypot(o.c[0] - t.c[0], o.c[1] - t.c[1]) > 34; })) out.push(t); }); nuc = out.map(function(t){ return t.n; }); }
     TR.forEach(function(t){
       var f;
       if(pattern === 'rings') f = t.ring / 4;
       else if(pattern === 'sector'){ var ds = t.sec < 0 ? 4 : Math.min((t.sec - s0 + 8) % 8, (s0 - t.sec + 8) % 8); f = t.sec < 0 ? 0.35 : ds === 0 ? 1 : ds === 1 ? 0.72 : ds === 2 ? 0.3 : 0.08; }
       else { var dm = Math.min.apply(null, nuc.map(function(n){ var c = TR[n - 1].c; return Math.hypot(c[0] - t.c[0], c[1] - t.c[1]); })); f = Math.max(0, 1 - dm / 22); if(t.ring === 0) f = 0.25; }
-      f = Math.max(0, Math.min(1, f + (r() * 2 - 1) * 0.05));
+      f = Math.max(0, Math.min(1, f + (r() * 2 - 1) * nz));
       var x = V.up ? f : 1 - f;
       if(pattern !== 'rings' && !V.up) x = f; // a wedge or centers of high values, whatever the variable
       vals.push(Math.round((V.lo + (V.hi - V.lo) * x) / V.step) * V.step);
@@ -158,6 +165,28 @@
     return lows.map(function(lo, i){ return { lo: lo, hi: highs[i], label: V.fmt(lo) + ' to ' + V.fmt(highs[i]) }; });
   }
   function classOf(v, cls){ for(var i = cls.length - 1; i >= 0; i--) if(v >= cls[i].lo) return i; return 0; }
+  /* How well a model fits: the share of the differences between tracts that the model's own fixed zones explain
+     (1 - the spread left inside the zones / the whole spread). Rings: the center and the four rings. Wedge: the center
+     and the eight sectors. Centers: bands of distance from the nearest of the fixed centers (NUCLEI), under 8, under
+     20, under 32 and farther (in the 100 x 100 box). The zones never move to suit the data, so a model only fits data
+     that really follows it. */
+  function fitGroups(kind, nuclei){
+    if(kind === 'rings') return TR.map(function(t){ return t.ring; });
+    if(kind === 'sector') return TR.map(function(t){ return t.sec < 0 ? 'c' : t.sec; });
+    var cen = nuclei || NUCLEI;
+    return TR.map(function(t){ var d = Math.min.apply(null, cen.map(function(m){ var c = TR[m - 1].c; return Math.hypot(c[0] - t.c[0], c[1] - t.c[1]); })); return d < 8 ? 0 : d < 20 ? 1 : d < 32 ? 2 : 3; });
+  }
+  function fit(vals, kind, nuclei){
+    var groups = fitGroups(kind, nuclei), m = vals.reduce(function(a, v){ return a + v; }, 0) / vals.length, by = {}, tot = 0, res = 0;
+    vals.forEach(function(v, i){ (by[groups[i]] = by[groups[i]] || []).push(v); });
+    vals.forEach(function(v, i){ var gg = by[groups[i]], gm = gg.reduce(function(a, x){ return a + x; }, 0) / gg.length; tot += (v - m) * (v - m); res += (v - gm) * (v - gm); });
+    return tot ? 1 - res / tot : 0;
+  }
+  function fitWord(f){ return f >= 0.6 ? 'well' : f >= 0.35 ? 'in part' : 'poorly'; }
+  // Explore's four maps: fixed seeds, the fixed centers, more noise than practice
+  var EXPLORE_TRACTS = [{ v: 'income', pattern: 'sector', seed: 21 }, { v: 'built', pattern: 'rings', seed: 5 }, { v: 'renters', pattern: 'rings', seed: 8 }, { v: 'degree', pattern: 'nuclei', seed: 13 }];
+  var EXPLORE_NOISE = 0.2;
+  function exploreTracts(rng){ return EXPLORE_TRACTS.map(function(x){ var t = tractCity(rng(x.seed), x.pattern, x.v, { nuclei: NUCLEI, noise: EXPLORE_NOISE }); return { v: x.v, pattern: x.pattern, values: t.values, sector: t.sector, nuclei: t.nuclei, classes: classes(t.values, x.v) }; }); }
 
   /* --------------------------------------------------- growth and sprawl */
   function growthPlan(people, density){ return people / density; }
@@ -170,37 +199,37 @@
       sig: 'rings around one downtown, with factories and old, crowded housing just outside it',
       clues: ['homes that get wealthier with every ring outward', 'commuters living in a ring at the edge', 'working-class homes in the ring past the factories'],
       zones: [['factories and old, crowded housing', 'In the ring just outside the downtown'], ['the wealthiest commuters', 'In the outermost ring'], ['working-class homes', 'In the second ring out from downtown'], ['offices and department stores', 'In the downtown at the very center']],
-      limit: 'It was built on one city (Chicago in the 1920s), before most people had cars, and ignores roads and rail lines that pull growth outward in wedges.' },
+      limit: 'It was drawn from one city (Chicago in the 1920s), before most people had cars, and ignores roads and rail lines that pull growth out along them.' },
     sector: { name: 'Sector model', full: 'Sector model (Hoyt)',
       sig: 'wedges that run out from downtown along rail lines and main roads',
       clues: ['factories along one railway, with low-income homes beside them', 'one wedge of wealthy homes that keeps growing outward along a lakeshore', 'middle-income homes on both sides of the wealthy wedge'],
       zones: [['low-income homes', 'Next to the industrial wedge, on either side of it'], ['high-income homes', 'In one wedge that grows outward, away from industry'], ['offices and department stores', 'At the center, where all the wedges meet'], ['middle-income homes', 'Between the low-income and the high-income wedges']],
-      limit: 'It is still centered on one downtown, and it does not explain cities with several centers or the growth of edge cities.' },
+      limit: 'It still puts one downtown at the heart of the city, so it misses cities whose offices and shops have spread to other places.' },
     nuclei: { name: 'Multiple nuclei model', full: 'Multiple nuclei model (Harris and Ullman)',
       sig: 'several separate centers, each drawing its own land uses around it',
       clues: ['an airport district with offices and hotels', 'a university district with its own shops', 'heavy industry gathered by the port, away from wealthy homes'],
       zones: [['heavy industry', 'Near a port or rail yard, away from wealthy homes'], ['an outlying business district', 'Around a second shopping and office center in the suburbs'], ['a residential suburb', 'Near the edge of the city, away from heavy industry'], ['the old business district', 'Downtown, as one center among several']],
-      limit: 'It shows that a city has several centers but does not predict where new centers will form or how big they grow.' },
+      limit: 'It does not predict where a new center of business will form, or how large each one will grow.' },
     galactic: { name: 'Galactic city model', full: 'Galactic city model',
       sig: 'edge cities of offices and malls where highways meet a ring road around the old downtown',
       clues: ['suburbs spread out between the edge cities', 'most people driving from one suburb to another for work', 'an airport and business parks beside the beltway'],
       zones: [['edge cities', 'Where highways meet the ring road'], ['farmland', 'Beyond the outer edge of the suburbs'], ['the old downtown', 'Inside the ring road, at the center'], ['suburban homes', 'Spread out between the edge cities']],
-      limit: 'It describes car-based metropolitan areas in the United States and fits cities with strong public transit or little highway building less well.' },
+      limit: 'It rests on metropolitan areas built around the car, and fits cities whose workers mostly ride trains and buses less well.' },
     latin: { name: 'Latin American city model', full: 'Latin American city model',
       sig: 'a wide avenue, the spine, running out of downtown, lined by shops and wealthy homes',
       clues: ['rings of homes that get poorer farther from the center', 'informal settlements on the outer edge', 'a sector of the poorest housing beside a ravine and a dump'],
       zones: [['the wealthiest homes', 'Along the spine running out of downtown'], ['the newest homes, built by their owners', 'In the outer ring at the edge'], ['the main market and offices', 'In the downtown at the center'], ['older, well-built homes', 'In the ring just past the downtown']],
-      limit: 'Many Latin American cities have grown edge cities, gated suburbs and new transit, so the rings blur; it is a general pattern, not the plan of one city.' },
+      limit: 'Many of the cities it describes have since grown gated suburbs, office parks and new transit, so its zones blur; it is a general pattern, not the plan of one city.' },
     seasian: { name: 'Southeast Asian city model', full: 'Southeast Asian city model',
       sig: 'the old colonial port as the focus, with no single strong downtown',
       clues: ['separate commercial zones for Western firms and for immigrant merchants near the port', 'a government zone near the old port', 'farms and industrial estates mixed together at the edge'],
       zones: [['the old colonial port', 'At the water\'s edge, as the city\'s focus'], ['the merchant commercial zones', 'Near the port, with no single strong downtown'], ['industrial estates and farms', 'Mixed together at the outer edge'], ['middle-income suburbs', 'Between the old city and the outer edge']],
-      limit: 'It rests on cities that grew as colonial ports; inland capitals and fast-growing cities since then do not all fit it.' },
+      limit: 'It rests on a few cities that grew as trading harbors under foreign rule; inland capitals and cities that boomed later do not all fit it.' },
     african: { name: 'African city model', full: 'African city model',
       sig: 'three centers side by side: a colonial downtown of high-rises, a traditional downtown and an open-air market zone',
       clues: ['ethnic and mixed neighborhoods around the centers', 'informal townships on the edge', 'a mining and factory zone along the rail line'],
       zones: [['the open-air market zone', 'Beside the colonial and traditional downtowns'], ['informal townships', 'At the outer edge'], ['a mining and factory zone', 'Along the rail line out of the center'], ['high-rise offices', 'In the colonial downtown, one of three centers']],
-      limit: 'Africa\'s cities differ widely in history and size; cities that were never colonial capitals or that have grown fast since independence fit it less well.' }
+      limit: 'The cities of a whole continent differ widely in history and size; cities that were never capitals under foreign rule, or that grew fast after independence, fit it less well.' }
   };
   var CITY_IDS = Object.keys(CITY);
   function lcModel(n){ return /^(Latin|Southeast|African)/.test(n) ? n : lc(n); }
@@ -219,7 +248,7 @@
     { id: 'bread', name: 'A neighborhood bakery', order: 'low', range: 2, threshold: 1000 },
     { id: 'gas', name: 'A roadside gas station', order: 'low', range: 5, threshold: 2000 },
     { id: 'clothes', name: 'A big clothing store', order: 'middle', range: 20, threshold: 30000 },
-    { id: 'cars', name: 'A new car dealership', order: 'high', range: 50, threshold: 100000 },
+    { id: 'cars', name: 'A dealership selling new cars', order: 'high', range: 50, threshold: 100000 },
     { id: 'heart', name: 'A heart surgery unit', order: 'high', range: 150, threshold: 1000000 }
   ];
   var TOWNS = ['Arden', 'Belmont', 'Corvale', 'Dunmore', 'Eastby', 'Fenwick', 'Garrow', 'Holmfield'];
@@ -388,6 +417,18 @@
   };
   var PATT_WHY = { rings: 'Values change ring by ring from the center outward, the same in every direction.', sector: 'High values run out from the center in one wedge, while the opposite side stays low.', nuclei: 'High values gather around several centers away from the downtown.' };
   var MODEL_OF = { rings: 'the concentric zone model', sector: 'the sector model', nuclei: 'the multiple nuclei model' };
+  var HIDES = [
+    { t: 'Differences between households inside one tract', why: 'Each tract gets one value, so the people inside it are averaged together.' },
+    { t: 'How the values changed since the census before', why: 'The map shows one census, so it cannot show change over time.' },
+    { t: 'People the census missed or did not count', why: 'The map can only shade what the census counted; people it missed leave no trace on it.' },
+    { t: 'Why some tracts have higher values than others', why: 'The map shows where values are high or low, not the reasons.' }
+  ];
+  var SHOWS = [
+    [{ t: 'Which tracts have higher values than the tracts around them', why: 'The shades show that.' }, { t: 'Which tracts are higher', why: 'The shades show that.' }],
+    [{ t: 'Where each tract sits inside the city', why: 'The map draws every tract in its place.' }, { t: 'Where each tract sits', why: 'The map draws every tract in its place.' }],
+    { t: 'How the values change as you go from the center out to the edge', why: 'Reading the shades outward shows that.' },
+    { t: 'Which class of the legend a tract falls in', why: 'Matching a tract\'s shade to the legend shows that.' }
+  ];
   function genTracts(r, ctx){
     var vk = r.pick(Object.keys(TVARS)), V = TVARS[vk], pat = r.pick(V.patterns), T = tractCity(r, pat, vk), cls = classes(T.values, vk);
     var want = r.int(0, 3), pool = TR.filter(function(t){ return classOf(T.values[t.n - 1], cls) === want; });
@@ -395,19 +436,14 @@
     var A = r.pick(pool), ac = classOf(T.values[A.n - 1], cls);
     var s1 = choice('read', 'Tract ' + A.n + ' is marked A. Which class of ' + lc(V.name) + ' is it in?', cls.map(function(c, i){ return opt(c.label, i === ac, i === ac ? 'Tract ' + A.n + ' is shaded as class ' + (i + 1) + ' of 4 in the legend.' : 'Match tract A\'s shade to the legend: it is ' + cls[ac].label + '.'); }), '3.A', 'apply');
     var s2 = choice('pattern', 'Which pattern does the map show?', Object.keys(PATT).map(function(k){ return opt(PATT[k], k === pat, k === pat ? PATT_WHY[k] + ' That fits ' + MODEL_OF[k] + '.' : PATT_WHY[pat]); }).concat([opt('No clear pattern: the values look random', false, PATT_WHY[pat])]), '3.C', 'analyze');
-    var HK = 'Differences between households inside one tract';
-    var s3 = choice('hides', 'What can a census tract map like this one not show?', [opt(HK, true, 'Each tract gets one value, so the people inside it are averaged together.')].concat(around(r, HK, [
-      { t: 'Which tracts have higher values than the tracts around them', why: 'The shades show that.' },
-      { t: 'Which tracts are higher', why: 'The shades show that.' },
-      { t: 'How the values change as you go from the center out to the edge', why: 'Reading the shades outward shows that.' },
-      { t: 'Where each tract sits', why: 'The map draws every tract in its place.' },
-      { t: 'Where each tract sits inside the city', why: 'The map draws every tract in its place.' }
-    ], 3).map(function(x){ return opt(x.t, false, x.why); })), '3.D', 'analyze');
+    // what the map cannot show (the key varies), and what it does show (one of each near pair at most)
+    var hk = r.pick(HIDES), shows = [r.pick(SHOWS[0]), r.pick(SHOWS[1]), SHOWS[2], SHOWS[3]];
+    var s3 = choice('hides', 'What can a census tract map like this one not show?', [opt(hk.t, true, hk.why)].concat(around(r, hk.t, shows, 3).map(function(x){ return opt(x.t, false, x.why); })), '3.D', 'analyze');
     return {
-      type: 'tracts', ctx: ctx.id, topic: ctx.topic, given: { variable: vk, pattern: pat, values: T.values, classes: cls, A: A.n, sector: T.sector, nuclei: T.nuclei },
-      text: '<p>Invented data for practice. A census tract is a small area a census counts on its own, with a few thousand people. The map shades the tracts of an invented city by ' + lc(V.name) + '.</p>',
+      type: 'tracts', ctx: ctx.id, topic: ctx.topic, given: { variable: vk, pattern: pat, values: T.values, classes: cls, A: A.n, sector: T.sector, nuclei: T.nuclei, hides: hk.t },
+      text: '<p>Invented data for practice. A census tract is a small area a census counts on its own, with a few thousand people. The map shades the tracts of an invented city by ' + lc(V.name) + ', from one census.</p>',
       steps: [s1, s2, s3],
-      solution: ['Tract ' + A.n + ': ' + cls[ac].label + '.', PATT[pat] + '. ' + PATT_WHY[pat] + ' That fits ' + MODEL_OF[pat] + '.', 'A tract map gives one value per tract, so it hides differences between households inside a tract.'],
+      solution: ['Tract ' + A.n + ': ' + cls[ac].label + '.', PATT[pat] + '. ' + PATT_WHY[pat] + ' That fits ' + MODEL_OF[pat] + '.', 'A tract map cannot show this: ' + lc(hk.t) + '. ' + hk.why],
       figure: { kind: 'tracts', variable: vk, values: T.values, classes: cls, A: A.n }
     };
   }
@@ -435,33 +471,96 @@
 
   /* --------------------------------------------------------- change */
   var PROC = {
-    gentrification: { name: 'Gentrification', def: 'Gentrification is higher-income people moving into a lower-income neighborhood, fixing it up and raising its rents and prices.', both: 'Old buildings are repaired and new shops open, but rising rents can push long-time residents out' },
-    renewal: { name: 'Urban renewal', def: 'Urban renewal is a government clearing old, run-down blocks and rebuilding them, often with new towers, offices or highways.', both: 'Run-down buildings are replaced with new ones, but whole communities can be moved away and scattered' },
-    informal: { name: 'Informal settlement', def: 'An informal (squatter) settlement is housing people build for themselves on land they do not own, often without city services.', both: 'People get homes they can afford near jobs, but often without safe water, sewers or a legal title' },
-    suburban: { name: 'Suburbanization', def: 'Suburbanization is people and jobs moving out from the central city to new, lower-density areas at its edge.', both: 'Families gain space and quiet, but car commutes grow longer and farmland is built over' }
+    gentrification: { name: 'Gentrification', def: 'Gentrification is higher-income people moving into a lower-income neighborhood, fixing it up and raising its rents and prices.', years: [1985, 2019] },
+    renewal: { name: 'Urban renewal', def: 'Urban renewal is a government clearing old, run-down blocks and rebuilding them, often with new towers, offices or highways.', years: [1950, 1972] },
+    informal: { name: 'Informal settlement', def: 'An informal (squatter) settlement is housing people build for themselves on land they do not own, often without city services.', years: [1965, 2015] },
+    suburban: { name: 'Suburbanization', def: 'Suburbanization is people and jobs moving out from the central city to new, lower-density areas at its edge.', years: [1946, 1995] }
   };
   var PIDS = Object.keys(PROC);
+  /* Ten scenes a process, each a different place and story: { t: the case ({y} a year in the process's own range, {n} a
+     neighborhood, {c} a city), g: a gain for some people, c: a cost for some people, f: a plain fact about the place or
+     the time, neither }. The second step asks for the gain or the cost the case itself names, so it needs the case. */
   var PT = {
-    gentrification: ['Since {y}, young professionals have bought and repaired old row houses in {n}, a working-class district near downtown. Cafés have opened, and rents there have doubled.', 'In {y}, an old warehouse district near the new rail station in {n} began turning into lofts and studios. Higher-income newcomers moved in, and the corner shops that served older residents have closed.', 'Since {y}, house prices in {n}, a lower-income neighborhood close to the center, have risen fast as higher-income buyers moved in and renovated, and many renters have moved away.'],
-    renewal: ['In {y}, the city cleared twelve blocks of old, crowded housing in {n} and built office towers and a highway exit there. Most of the families who lived there were moved to other parts of the city.', 'In {y}, the city tore down the run-down tenements of {n} and put up new apartment towers and a plaza; few of the old tenants moved back.', 'In {y}, a city program bought and demolished the worn-out buildings of {n}, near downtown, to make way for a convention center.'],
-    informal: ['Since {y}, families arriving from the countryside have built homes of brick and metal sheets on empty land at the edge of {c}, on land they do not own. There are no sewers, and water comes from a few shared taps.', 'Since {y}, a hillside outside {c} that no one was building on has filled with homes that families built themselves, without permits or city water.', 'Since {y}, homes built by their owners have spread over flood-prone land beside the river in {c}; the land belongs to the state, and there are no paved roads.'],
-    suburban: ['Since {y}, families have left the old central city for new subdivisions of houses with yards built on farmland outside {c}, and many now drive an hour to work.', 'Since {y}, offices and stores have followed families out of downtown {c} to new low-density areas at the edge, reached mostly by car.', 'In {y}, builders began turning farms at the edge of {c} into streets of single-family homes, and the central city has lost people every decade since.']
+    gentrification: [
+      { t: 'Since {y}, young professionals have bought and repaired old row houses in {n}, a working-class district near downtown. Cafés have opened, and rents there have doubled.', g: 'Old row houses have been repaired', c: 'Rents there have doubled', f: '{n} lies near downtown' },
+      { t: 'In {y}, an old warehouse district near the new rail station in {n} began turning into lofts and studios. Higher-income newcomers moved in, and the corner shops that served older residents have closed.', g: 'Empty warehouses became lofts and studios', c: 'The corner shops that served older residents closed', f: 'The district lies near the rail station' },
+      { t: 'Since {y}, house prices in {n}, a lower-income neighborhood close to the center, have risen fast as higher-income buyers moved in and renovated. Long-time owners can sell for far more than they paid, but many renters have moved away.', g: 'Long-time owners can sell for far more than they paid', c: 'Many renters have moved away', f: 'The neighborhood lies close to the center' },
+      { t: 'Since {y}, artists and then higher-income families have moved into {n}, an old mill district. Empty mills now hold galleries and flats, but property taxes have risen so much that some older homeowners on pensions have sold up.', g: 'Empty mills now hold galleries and flats', c: 'Some older homeowners on pensions have sold up', f: '{n} grew up around old mills' },
+      { t: 'In {y}, a riverside park opened beside {n}, a low-income neighborhood. Higher-income buyers followed; new grocery stores opened, and rents for the old apartments rose by half within five years.', g: 'New grocery stores opened', c: 'Rents for the old apartments rose by half', f: '{n} lies beside the river' },
+      { t: 'Since {y}, tech workers have moved into {n}, a district of old apartment blocks near downtown. Landlords have repaired the buildings and raised the rents, and many older tenants now live far out and commute two hours a day.', g: 'Landlords repaired the old apartment blocks', c: 'Many older tenants now commute two hours a day', f: 'The blocks stand near downtown' },
+      { t: 'Since {y}, higher-income couples have bought houses in {n}, a neighborhood long known for its family-run markets. Crime has fallen and new restaurants have opened, but most of the family-run markets have been priced out.', g: 'Crime has fallen', c: 'Most of the family-run markets have been priced out', f: 'The change began in {y}' },
+      { t: 'In {y}, higher-income renters began moving into {n}. Since then the old houses have been fixed up, and the neighborhood church has lost half its long-time members, who moved away as rents rose.', g: 'The old houses have been fixed up', c: 'Long-time church members moved away as rents rose', f: 'The change began in {y}' },
+      { t: 'Since {y}, higher-income residents have moved into the old dockside streets of {n}. Shops and tax money have come back to the area, while many dockworkers\' families, who rented there for generations, have been priced out.', g: 'Shops and tax money have come back to the area', c: 'Dockworkers\' families who rented there for generations were priced out', f: '{n} has old dockside streets' },
+      { t: 'Since {y}, investors have bought the small houses of {n}, near the university, and rebuilt them as larger homes. The streets are safer and better kept, but the small, cheap homes young families once started in are almost gone.', g: 'The streets are safer and better kept', c: 'The small, cheap starter homes are almost gone', f: '{n} lies near the university' }
+    ],
+    renewal: [
+      { t: 'In {y}, the city cleared twelve blocks of old, crowded housing in {n} and built office towers and a highway exit there. Most of the families who lived there were moved to other parts of the city.', g: 'Office towers replaced old, crowded housing', c: 'Most of the families who lived there were moved away', f: 'The clearing happened in {y}' },
+      { t: 'In {y}, the city tore down the run-down tenements of {n} and put up new apartment towers and a plaza; few of the old tenants moved back.', g: 'New apartment towers and a plaza went up', c: 'Few of the old tenants moved back', f: 'The tenements stood in {n}' },
+      { t: 'In {y}, a city program bought and demolished the worn-out buildings of {n}, near downtown, to make way for a convention center. The center now draws visitors, but forty family businesses closed and never reopened.', g: 'The convention center now draws visitors', c: 'Forty family businesses closed for good', f: '{n} lies near downtown' },
+      { t: 'In {y}, the city cleared {n}, where many homes had no indoor bathroom, and built public housing with running water. The new blocks stood far from the old corner shops and churches, and the old street life never came back.', g: 'The new homes had running water', c: 'The old street life never came back', f: 'The program began in {y}' },
+      { t: 'In {y}, a highway was built through {n} to speed commuters downtown. Driving times fell, but 600 homes were knocked down, and the highway now splits the neighborhood in two.', g: 'Driving times downtown fell', c: 'Six hundred homes were knocked down', f: 'The highway was built in {y}' },
+      { t: 'In {y}, the city cleared the waterfront blocks of {n} and sold the land to builders of a hotel and expensive flats. The area brought in new tax money, but the people who had lived there could not afford the new flats.', g: 'The area brought in new tax money', c: 'The people who had lived there could not afford the new flats', f: 'The blocks were on the waterfront' },
+      { t: 'In {y}, the city replaced the crowded wooden houses of {n}, which often caught fire, with brick towers. Fires became rare, but neighbors who had lived side by side for decades were spread across different towers and districts.', g: 'Fires became rare', c: 'Neighbors of many decades were spread across different towers', f: 'The old houses were made of wood' },
+      { t: 'In {y}, a renewal plan cleared the old market streets of {n} for a civic center with a city hall and a concert hall. The city gained a grand new center, but hundreds of market traders lost their stalls.', g: 'The city gained a grand new civic center', c: 'Hundreds of market traders lost their stalls', f: 'The market streets lay in {n}' },
+      { t: 'In {y}, the city bulldozed the old rooming houses of {n} to build a university campus and a medical center. Thousands of jobs came, but the single workers who rented rooms there had nowhere cheap left to live.', g: 'Thousands of jobs came to the area', c: 'Single workers lost their cheap rooms', f: 'The rooming houses stood in {n}' },
+      { t: 'In {y}, the city cleared the run-down blocks behind the train station in {n} and built a sports stadium with parking lots. The stadium fills on game days, but the families who lived there were moved to the edge of the city.', g: 'The stadium fills on game days', c: 'The families who lived there were moved to the edge of the city', f: 'The blocks lay behind the train station' }
+    ],
+    informal: [
+      { t: 'Since {y}, families arriving from the countryside have built homes of brick and metal sheets on empty land at the edge of {c}, on land they do not own. There are no sewers, and water comes from a few shared taps.', g: 'Families arriving from the countryside have built homes', c: 'There are no sewers', f: 'The land lies at the edge of the city' },
+      { t: 'Since {y}, a hillside outside {c} that no one was building on has filled with homes that families built themselves, without permits or city water. Many walk to jobs in the city below.', g: 'Many can walk to jobs in the city below', c: 'There is no city water', f: 'The homes stand on a hillside' },
+      { t: 'Since {y}, homes built by their owners have spread over low land beside the river in {c}, close to the factories where many residents work. The land belongs to the state, and floods damage homes most years.', g: 'Residents live close to the factories where they work', c: 'Floods damage homes most years', f: 'The land belongs to the state' },
+      { t: 'Since {y}, families have built homes on the railway land along the tracks in {c}. Rents there are close to nothing, but the families have no legal title and could be moved off at any time.', g: 'Rents there are close to nothing', c: 'The families have no legal title', f: 'The homes line the railway tracks' },
+      { t: 'Since {y}, people have built homes and small workshops on an old landfill outside {c}. Hundreds make a living sorting and selling what others throw away, but the ground gives off smoke and fumes.', g: 'Hundreds make a living in the workshops', c: 'The ground gives off smoke and fumes', f: 'The site was once a landfill' },
+      { t: 'Since {y}, a settlement on a hillside in {c} has grown to thirty thousand people, who built their homes floor by floor as money allowed. Residents have opened their own shops and schools, but the steep lanes have no drains and slide in heavy rain.', g: 'Residents have opened their own shops and schools', c: 'The lanes have no drains and slide in heavy rain', f: 'About thirty thousand people live there' },
+      { t: 'Since {y}, families have built homes on land a closed factory left empty near the center of {c}. They live near jobs and buses, but they get electricity only by tapping power lines, which has caused fires.', g: 'They live near jobs and buses', c: 'Tapped power lines have caused fires', f: 'A closed factory left the land empty' },
+      { t: 'Since {y}, families have built homes of wood and plastic sheets on the mangrove shore of {c}, on land no one owns. They fish and trade by boat, but there are no toilets and no rubbish collection.', g: 'Families fish and trade by boat from home', c: 'There are no toilets and no rubbish collection', f: 'The homes stand on the shore' },
+      { t: 'Since {y}, newcomers to {c} have built homes along a dry riverbed at the city\'s edge. Building their own homes cost them far less than any rent in the city, but the nearest clinic is two hours away on foot.', g: 'Building their own homes cost far less than rent', c: 'The nearest clinic is two hours away on foot', f: 'The homes line a dry riverbed' },
+      { t: 'Since {y}, families have built homes on the empty land under a highway overpass in {c}. They are close to the markets where they sell goods, but the homes are cramped, noisy and have no running water.', g: 'They live close to the markets where they sell goods', c: 'The homes have no running water', f: 'The land lies under a highway overpass' }
+    ],
+    suburban: [
+      { t: 'Since {y}, families have left the old central city for new subdivisions of houses with yards built on farmland outside {c}, and many now drive an hour to work.', g: 'Families have houses with yards', c: 'Many now drive an hour to work', f: 'The subdivisions stand outside the city' },
+      { t: 'Since {y}, offices and stores have followed families out of downtown {c} to new low-density areas at the edge, reached mostly by car. Downtown has lost shops and tax money.', g: 'Offices and stores are now close to the new homes', c: 'Downtown has lost shops and tax money', f: 'The new areas lie at the edge of the city' },
+      { t: 'In {y}, builders began turning farms at the edge of {c} into streets of single-family homes. New owners got space at a price they could afford, and the central city has lost people every decade since.', g: 'New owners got space at a price they could afford', c: 'The central city has lost people every decade since', f: 'The building began in {y}' },
+      { t: 'Since {y}, a new highway has let thousands of workers live in quiet towns outside {c} and drive in. Traffic jams on the highway now last two hours each morning.', g: 'Workers can live in quiet towns', c: 'Traffic jams last two hours each morning', f: 'The towns lie outside the city' },
+      { t: 'Since {y}, a shopping mall and new subdivisions have spread over the orchards outside {c}. Families have bigger homes and new schools, but the orchards are gone and the old main street has emptied.', g: 'Families have bigger homes and new schools', c: 'The orchards are gone', f: 'Orchards once covered the land' },
+      { t: 'Since {y}, middle-income families have moved from the apartments of central {c} to the suburbs. The suburbs have parks and quiet streets, while the old central districts have lost shops, jobs and tax money.', g: 'The suburbs have parks and quiet streets', c: 'The old central districts lost shops, jobs and tax money', f: 'The families came from apartments near the center' },
+      { t: 'Since {y}, factories have moved from the crowded center of {c} to industrial parks by the ring road, and workers have followed into new suburbs nearby. Land is cheap and roomy there, but workers without cars can no longer reach the jobs.', g: 'Land is cheap and roomy there', c: 'Workers without cars can no longer reach the jobs', f: 'The industrial parks lie by the ring road' },
+      { t: 'Since {y}, families have built houses on large lots in the hills outside {c}. They enjoy fresh air and views, but every trip, to school or the shops, now takes a car.', g: 'Families enjoy fresh air and views', c: 'Every trip now takes a car', f: 'The houses stand in the hills' },
+      { t: 'Since {y}, a commuter rail line has carried workers from new suburbs into {c}. The suburbs offer larger homes for the money, but the farmland around the stations has been built over.', g: 'The suburbs offer larger homes for the money', c: 'The farmland around the stations has been built over', f: 'The change began in {y}' },
+      { t: 'Since {y}, retirees and young families have moved from {c} to new suburbs around a lake. Their homes cost less than in the city, but water and sewer lines had to be run miles out, at great public cost.', g: 'Their homes cost less than in the city', c: 'Water and sewer lines were run miles out at great public cost', f: 'The suburbs lie around a lake' }
+    ]
   };
   var PREAL = [
-    { proc: 'informal', text: 'Dharavi in Mumbai, India, grew from the late 1800s on marshy land at the edge of the city into one of Asia\'s largest informal settlements, full of homes and small workshops that people built themselves.' },
-    { proc: 'renewal', text: 'From the 1950s, under the US Housing Act of 1949, many US cities cleared older neighborhoods to build highways, offices and housing towers, and moved out the families who lived there, many of them Black families.' },
-    { proc: 'suburban', text: 'From 1947, builders turned potato fields on Long Island, New York, into Levittown, thousands of similar houses with yards for young families; most jobs were a drive away in the city.' },
-    { proc: 'gentrification', text: 'In the 2010s, many higher-income workers moved into the Mission District of San Francisco, California; rents rose fast, and many long-time residents, many of them Latino families, and small businesses moved out.' }
+    { proc: 'informal', text: 'Dharavi in Mumbai, India, grew from the late 1800s on marshy land at the edge of the city into one of Asia\'s largest informal settlements. Its small workshops give many residents work, but many homes share public toilets, and many residents have no legal title to their land.',
+      g: 'Its small workshops give many residents work', c: 'Many homes share public toilets', f: 'It grew on marshy land' },
+    { proc: 'renewal', text: 'From the 1950s, many US cities used the Housing Act of 1949 to clear older neighborhoods for offices and housing towers, and from 1956 the Federal-Aid Highway Act paid for highways through many of them. New towers and roads went up, but the families who lived there, many of them Black families, were moved out.',
+      g: 'New towers and roads went up', c: 'The families who lived there were moved out', f: 'It began in the 1950s' },
+    { proc: 'suburban', text: 'From 1947, builders turned potato fields on Long Island, New York, into Levittown, thousands of similar houses with yards that young families could afford; most jobs were a drive away in the city.',
+      g: 'Young families could afford houses with yards', c: 'Most jobs were a drive away', f: 'The land had been potato fields' },
+    { proc: 'gentrification', text: 'In the 2010s, many higher-income workers moved into the Mission District of San Francisco, California. New restaurants and shops opened, but rents rose fast, and many long-time residents, many of them Latino families, and small businesses moved out.',
+      g: 'New restaurants and shops opened', c: 'Many long-time residents and small businesses moved out', f: 'It happened in the 2010s' }
   ];
   var NBH = ['Millbrook', 'Eastgate', 'Ashford', 'Riverside', 'Old Town'], CITIES = ['an invented city', 'the invented city of Marlow', 'the invented city of Corvale'];
   function genChange(r, ctx){
-    var real = r() < 0.15 ? r.pick(PREAL) : null, k, text;
-    if(real){ k = real.proc; text = real.text; }
-    else { k = r.pick(PIDS); text = 'Invented case. ' + fill(r.pick(PT[k]), { y: r.int(195, 201) * 10 + r.int(0, 9), n: r.pick(NBH), c: r.pick(CITIES) }); }
+    var real = r() < 0.12 ? r.pick(PREAL) : null, k, text, sc, o;
+    if(real){ k = real.proc; sc = real; text = real.text; o = {}; }
+    else {
+      k = r.pick(PIDS); sc = r.pick(PT[k]);
+      var yr = PROC[k].years; o = { y: r.int(yr[0], yr[1]), n: r.pick(NBH), c: r.pick(CITIES) };
+      text = 'Invented case. ' + fill(sc.t, o);
+    }
     var s1 = choice('process', 'Which process does the case describe?', PIDS.map(function(x){ return opt(PROC[x].name, x === k, PROC[x].def + (x === k ? '' : ' That is not what the case describes.')); }), '1.D', 'apply');
-    var s2 = choice('both', 'Which sentence gives one benefit and one cost of this change?', PIDS.map(function(x){ return opt(PROC[x].both, x === k, x === k ? 'Changes like this have both: the course asks for the benefit and the cost, with no verdict.' : 'That is a benefit and a cost of ' + lc(PROC[x].name) + ', not of this case.'); }), '2.C', 'analyze');
-    return { type: 'change', ctx: ctx.id, topic: ctx.topic, given: { proc: k, real: !!real }, text: '<p>' + text + '</p>', steps: [s1, s2],
-      solution: [PROC[k].name + '. ' + PROC[k].def, PROC[k].both + '.'], figure: null };
+    // the gain or the cost the case names; the other one, a plain fact from the case and a detail of another case
+    var gain = r() < 0.5, G = cap(fill(sc.g, o)), Cc = cap(fill(sc.c, o)), F = cap(fill(sc.f, o));
+    var ok2 = PIDS.filter(function(x){ return x !== k; }), ok3 = PT[r.pick(ok2)], far = r.pick(ok3), farT = cap(fill(gain ? far.g : far.c, { y: 1990, n: 'Hillcrest', c: 'the city' }));
+    var s2 = choice('both', 'Which detail from the case is ' + (gain ? 'a gain' : 'a cost') + ' for some of the people involved?', [
+      opt(gain ? G : Cc, true, (gain ? 'A gain: ' + lc(G) + '. The case also names a cost: ' + lc(Cc) : 'A cost: ' + lc(Cc) + '. The case also names a gain: ' + lc(G)) + '. The course asks for both, with no verdict.'),
+      opt(gain ? Cc : G, false, gain ? 'That is a cost in this case, not a gain.' : 'That is a gain in this case, not a cost.'),
+      opt(F, false, 'That is a plain fact about the place or the time, neither a gain nor a cost.'),
+      opt(farT, false, 'That is not in this case; it comes from a different kind of change.')
+    ], '2.C', 'analyze');
+    return { type: 'change', ctx: ctx.id, topic: ctx.topic, given: { proc: k, real: !!real, gain: gain }, text: '<p>' + text + '</p>', steps: [s1, s2],
+      solution: [PROC[k].name + '. ' + PROC[k].def, 'A gain: ' + lc(G) + '; a cost: ' + lc(Cc) + '. Changes like this have both, and the course asks for both with no verdict.'], figure: null };
   }
 
   /* ------------------------------------------------------ central places */
@@ -470,7 +569,9 @@
     var range = Math.max(1, Math.round(g0.range * (0.8 + r.int(0, 9) * 0.05))), thr = Math.round(g0.threshold * (0.8 + r.int(0, 8) * 0.05) / 100) * 100;
     var area = Math.round(Math.PI * range * range), dens = Math.max(1, Math.round(thr * r.pick([0.5, 0.6, 0.8, 0.9, 1.2, 1.4, 1.6, 2]) / area));
     var people = C.evaluate({ fn: 'mul', args: [area, dens] }), ok = people >= thr;
-    var big = r() < 0.5, ids = shuffled(r, ['bread', 'gas', 'clothes', 'heart']), keyId = big ? 'heart' : 'bread';
+    // one good of the order asked for: a roadside gas station is low-order too, so it is offered only when the question
+    // asks for the largest; a car dealership is high-order too, so only when it asks for the smallest
+    var big = r() < 0.5, ids = shuffled(r, big ? ['bread', 'gas', 'clothes', 'heart'] : ['bread', 'clothes', 'cars', 'heart']), keyId = big ? 'heart' : 'bread';
     var steps = [
       { key: 'people', kind: 'num', label: 'How many people live within its range around ' + town + '?', hint: 'People = area within range × people per square km.', unit: 'people', d: 0, practice: '3.B', level: 'apply',
         cell: M.cell(people, 0.0005, [{ value: C.evaluate({ fn: 'div', args: [area, dens] }), why: 'You divided. Multiply the area by the people per square km.' }, { value: C.evaluate({ fn: 'add', args: [area, dens] }), why: 'You added. Multiply the area by the people per square km.' }].filter(function(m){ return Math.abs(m.value - people) > 0.5; }), 0.5) },
@@ -480,7 +581,7 @@
       ], '2.C', 'apply'),
       choice('order', 'In central place theory, which of these has the ' + (big ? 'largest' : 'smallest') + ' range and threshold?', ids.map(function(id){
         var x = GOODS.filter(function(q){ return q.id === id; })[0];
-        return opt(x.name, id === keyId, id === keyId ? (big ? 'A high-order service: people travel far for it, and it needs a huge market, so only the largest cities have one.' : 'A low-order good: people buy it often and nearby, so a small market is enough.') : x.name + ' is a ' + x.order + '-order good, so its range and threshold are ' + (big ? 'smaller' : 'larger') + '.');
+        return opt(x.name, id === keyId, id === keyId ? (big ? 'A high-order service: people travel far for it, and it needs a huge market, so only the largest cities have one.' : 'A low-order good: people buy it often and nearby, so a small market is enough.') : x.name + ' is a ' + x.order + '-order ' + (x.id === 'heart' ? 'service' : 'good') + ', so its range and threshold are ' + (big ? 'smaller' : 'larger') + '.');
       }), '1.A', 'apply')
     ];
     return {
@@ -537,9 +638,9 @@
   }
 
   M.register('cityLab', {
-    FARM: FARM, TOWN: TOWN, CUSE: CUSE, ERAS: ERAS, RENT_FLOOR: RENT_FLOOR, CITY: CITY, CITY_IDS: CITY_IDS, GOODS: GOODS, CHANGES: CHANGES, TR: TR, TVARS: TVARS, PATT: PATT,
+    FARM: FARM, TOWN: TOWN, CUSE: CUSE, ERAS: ERAS, RENT_FLOOR: RENT_FLOOR, CITY: CITY, CITY_IDS: CITY_IDS, GOODS: GOODS, CHANGES: CHANGES, TR: TR, TVARS: TVARS, PATT: PATT, NUCLEI: NUCLEI, EXPLORE_TRACTS: EXPLORE_TRACTS, EXPLORE_NOISE: EXPLORE_NOISE, HIDES: HIDES,
     SMART: SMART, SPRAWL: SPRAWL, PROC: PROC, PIDS: PIDS, PREAL: PREAL, DCH: DCH, banks: { PT: PT },
-    bid: bid, rings: rings, cross: cross, useBy: useBy, city: city, eraAt: eraAt, tractCity: tractCity, classes: classes, classOf: classOf, growthPlan: growthPlan,
+    bid: bid, rings: rings, cross: cross, useBy: useBy, city: city, eraAt: eraAt, tractCity: tractCity, classes: classes, classOf: classOf, fit: fit, fitGroups: fitGroups, fitWord: fitWord, exploreTracts: exploreTracts, growthPlan: growthPlan,
     vtModel: vtModel, burgessModel: burgessModel, fmtN: fmtN, TYPES: TYPES, generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);
