@@ -120,6 +120,29 @@ for (const theme of THEMES) for (const w of WIDTHS) {
     let r = await page.evaluate(probe); states++; checks += 10;
     r.out.forEach(m => fails.push(`${tag} ${fam}: ${m}`));
     if (!r.causeText.includes(r.st.mol)) fails.push(`${tag} ${fam}: the cause line does not name ${r.st.mol} (${r.causeText})`);
+    /* The shelf's count is the reagents that really work on the molecule (review ochem3, should fix 6): either
+       every one is on the shelf, or the cause line says "n of m" and "More reagents" brings the rest, and the
+       next shelfful is different. */
+    {
+      const sh = await page.evaluate(() => {
+        const st = document.querySelector('.sy2').syState();
+        const more = document.querySelector('.sy2-more');
+        return { shown: document.querySelectorAll('.sy2-bbtn').length, all: st.moves, cause: st.cause,
+          more: more && !more.hidden ? more.textContent.trim() : null,
+          names: [...document.querySelectorAll('.sy2-bname')].map(e => e.textContent.trim()) };
+      });
+      states++; checks += 4;
+      if (sh.shown > sh.all) fails.push(`${tag} ${fam}: ${sh.shown} bottles for ${sh.all} reagents`);
+      if (sh.shown < sh.all) {
+        if (!sh.more || !sh.more.includes(String(sh.all))) fails.push(`${tag} ${fam}: ${sh.shown} of ${sh.all} reagents and no way to the rest (${sh.more})`);
+        if (!sh.cause.includes(sh.shown + ' of ' + sh.all)) fails.push(`${tag} ${fam}: the cause line hides the count (${sh.cause})`);
+        await page.evaluate(() => document.querySelector('.sy2-more').click());
+        await page.waitForTimeout(300);
+        const nx = await page.evaluate(() => [...document.querySelectorAll('.sy2-bname')].map(e => e.textContent.trim()));
+        checks++;
+        if (nx.join('|') === sh.names.join('|')) fails.push(`${tag} ${fam}: "More reagents" shows the same shelf`);
+      } else if (!sh.cause.includes(String(sh.all))) fails.push(`${tag} ${fam}: the cause line does not say how many work on it (${sh.cause})`);
+    }
     for (let i = 0; i < 2; i++) {
       await page.evaluate(() => document.querySelector('.sy2').syGo({ take: 0 }));
       await page.waitForTimeout(900);
@@ -171,12 +194,48 @@ for (const theme of THEMES) for (const w of WIDTHS) {
     });
     states++; checks += 3; r.forEach(m => fails.push(`${tag} Test yourself ${part}: ${m}`));
     if (part === 'order') {
+      /* Before the pick: the start, "1. ? 2. ?" and the target, all drawn and centered, with nothing empty on
+         the stage (review ochem3, should fix 8). */
+      const before = await page.evaluate(() => {
+        const q = document.querySelector('.sy2-q');
+        if (!q) return { err: 'no question' };
+        const ms = [...q.querySelectorAll('.sy2-q__m')];
+        const sr = document.querySelector('.sy2-qstage').getBoundingClientRect(), qr = q.getBoundingClientRect();
+        return { mols: ms.length, blank: ms.filter(e => !e.querySelector('svg') && !e.querySelector('.tformula')).length,
+          rows: q.querySelectorAll('.sy2-q__row').length, fill: qr.height / sr.height,
+          gapTop: q.querySelector('.sy2-q__row').getBoundingClientRect().top - qr.top,
+          gapBot: qr.bottom - [...q.querySelectorAll('.sy2-q__row')].pop().getBoundingClientRect().bottom };
+      });
+      states++; checks += 5;
+      if (before.err) fails.push(`${tag} order: ${before.err}`);
+      else {
+        if (before.mols !== 2) fails.push(`${tag} order: ${before.mols} molecules before the pick`);
+        if (before.blank) fails.push(`${tag} order: a molecule with nothing drawn`);
+        if (before.fill < 0.9) fails.push(`${tag} order: the question fills only ${(100 * before.fill).toFixed(0)}% of the stage`);
+        // centered: the space above and below the one row is about equal, so the stage is not a dark empty panel
+        if (Math.abs(before.gapTop - before.gapBot) > Math.max(24, 0.25 * (before.gapTop + before.gapBot)))
+          fails.push(`${tag} order: the question is not centered (${before.gapTop.toFixed(0)} above, ${before.gapBot.toFixed(0)} below)`);
+      }
       const picked = await page.evaluate(() => { const b = document.querySelector('.sy2-choice'); if (!b) return 'no reagent to pick'; b.click(); return null; });
       await page.waitForTimeout(500);
       const done = await page.evaluate(() => { const d = document.querySelector('.ls-donew'); return d && !d.hidden ? d.textContent.replace(/\s+/g, ' ').trim() : null; });
       states++; checks += 2;
       if (picked) fails.push(`${tag} order: ${picked}`);
       else if (!done || !/Next problem/.test(done)) fails.push(`${tag} order: no finished card after an answer`);
+      // after the pick: both orders, each drawn step by step, and the step-1 molecule of each
+      const after = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('.sy2-q__row.is-made')];
+        return { rows: rows.length, wrong: document.querySelectorAll('.sy2-q__row.is-wrongway').length,
+          heads: [...document.querySelectorAll('.sy2-q__h')].length,
+          blank: rows.reduce((n, r) => n + [...r.querySelectorAll('.sy2-q__m')].filter(e => !e.querySelector('svg') && !e.querySelector('.tformula')).length, 0),
+          mols: rows.reduce((n, r) => n + r.querySelectorAll('.sy2-q__m').length, 0) };
+      });
+      states++; checks += 4;
+      if (after.rows !== 2) fails.push(`${tag} order: ${after.rows} orders drawn after the pick, want 2`);
+      if (!after.wrong) fails.push(`${tag} order: the wrong order is not drawn`);
+      if (after.heads !== 2) fails.push(`${tag} order: the two orders are not labeled`);
+      if (after.blank) fails.push(`${tag} order: ${after.blank} molecules drawn empty after the pick`);
+      if (after.mols < 4) fails.push(`${tag} order: only ${after.mols} molecules on the two orders`);
     }
     if (part === 'fwd' || part === 'back') {
       const tiles = await page.evaluate(() => document.querySelectorAll('.sy-tile').length);

@@ -320,45 +320,20 @@
       if(m.g !== g) continue;
       if(m.via && !(e && inListE(m.via, e))) continue;
       if(m.after && !(prevSet && inter(prevSet, m.after).length)) continue;
+      // a join step makes only the molecule an entry names for it (the Synthesis Trainer's lookup does the same)
+      if(e && e.final ? !(inListE(m.join, e) || inListE(m.via, e)) : (e && m.join)) continue;
       if(m.p && set.indexOf(m.p) < 0 && set.indexOf('*') < 0) continue;
       return m;
     }
     return null;
   }
-  function molWalk(r){
-    if(!SD || !r || r.hops.some(function(alts){ return alts[0].cc; })) return null;
-    var fams = Object.keys(SD.FAMILIES).map(function(k){ return SD.FAMILIES[k]; }), found = null;
-    fams.forEach(function(fam){
-      if(found && found.drawn) return;
-      var set = patternsOf(r.nodes[0]), m0 = famLookup(fam, r.nodes[0], set, null, null);
-      if(!m0) return;
-      if(m0.p) set = [m0.p];
-      var mols = [m0], used = [];
-      for(var i = 0; i < r.hops.length; i++){
-        var hop = null;
-        for(var j = 0; j < r.hops[i].length && !hop; j++){
-          var e = r.hops[i][j];
-          if(fam.ban && (fam.ban[baseId(e.id)] || fam.ban[e.id])) continue;
-          var out = through(e, set);
-          if(!out.length) continue;
-          var m = famLookup(fam, e.to, out, e, set);
-          if(m) hop = { e: e, m: m, set: m.p && out.indexOf(m.p) >= 0 ? [m.p] : out };
-        }
-        if(!hop) return;
-        mols.push(hop.m); used.push(hop.e); set = hop.set;
-      }
-      var walk = { fam: fam, mols: mols, edges: used, drawn: mols.every(function(x){ return !!x.f; }) };
-      if(!found || (walk.drawn && !found.drawn)) found = walk;
-    });
-    return found;
-  }
   var SUBD = '₀₁₂₃₄₅₆₇₈₉', molCache = {};
   /* A structure as the Synthesis Trainer draws one: labels carry their
      hydrogens, the skeleton spread so bonds between labels read, cropped. */
-  function molSvg(f, label, relabel){
+  function molSvg(f, label, relabel, stereo){
     var B = window.OchemBuilder, Ch = window.OchemChem, MolR = window.OchemMolecules;
     if(!f || !B || !Ch || !MolR) return '';
-    var key = JSON.stringify(f) + JSON.stringify(relabel || 0);
+    var key = JSON.stringify(f) + JSON.stringify(relabel || 0) + (stereo || '');
     if(molCache[key] === undefined){
       var mol = null;
       try{
@@ -366,6 +341,7 @@
         if(r && r.st){
           B.centre(r.st);
           var st = r.st;
+          applyStereo(st, stereo);
           mol = Ch.toMolecule(st);
           Object.keys(st.atoms).forEach(function(k){
             var a = st.atoms[k], m = mol.atoms[k];
@@ -386,6 +362,48 @@
       molCache[key] = mol;
     }
     return molCache[key] ? MolR.svg(molCache[key], { caption: '', label: label }) : '';
+  }
+  /* The builder lays every chain out as a zig-zag, which draws a C=C as trans: a cis alkene gets the far side of
+     its double bond reflected across it. Two groups on a ring get a wedge and a wedge (cis) or a wedge and a dash
+     (trans). The Synthesis Trainer draws the same way (synthesis.js, applyStereo). */
+  function applyStereo(st, stereo){
+    var Ch = window.OchemChem;
+    if(!stereo || !Ch) return;
+    var ringK = st.ring || [];
+    if(!ringK.length){
+      var db = st.bonds.filter(function(b){ return b.order === 2 && st.atoms[b.a].el === 'C' && st.atoms[b.b].el === 'C'; })[0];
+      if(!db || stereo !== 'cis') return;
+      var A = st.atoms[db.a], Bt = st.atoms[db.b], side = {}, stack = [db.b]; side[db.b] = 1;
+      while(stack.length){
+        var k = stack.pop();
+        Ch.neighbors(st, k).forEach(function(n){ if(n !== db.a && !side[n]){ side[n] = 1; stack.push(n); } });
+      }
+      var dx = Bt.x - A.x, dy = Bt.y - A.y, L2 = dx * dx + dy * dy;
+      Object.keys(side).forEach(function(k2){
+        if(k2 === db.b) return;
+        var p = st.atoms[k2], t = ((p.x - A.x) * dx + (p.y - A.y) * dy) / L2, fx = A.x + t * dx, fy = A.y + t * dy;
+        p.x = 2 * fx - p.x; p.y = 2 * fy - p.y;
+      });
+      return;
+    }
+    // the substituents on two different ring carbons (a CH₃ beside an OH on the same carbon stays plain)
+    var seenRing = {}, subs = [];
+    st.bonds.forEach(function(b){
+      var ia = ringK.indexOf(b.a) >= 0, ib = ringK.indexOf(b.b) >= 0;
+      if(ia === ib) return;
+      var rk = ia ? b.a : b.b, other = ia ? b.b : b.a;
+      if(st.atoms[other].el === 'H') return;
+      if(seenRing[rk]){ seenRing[rk].gem = true; return; }
+      seenRing[rk] = { b: b, gem: false };
+      subs.push(seenRing[rk]);
+    });
+    /* On a carbon with two groups (1-methylcyclohexane-1,2-diol) the OH is the one drawn up or down, so the CH₃
+       on that carbon is left in the plane. */
+    subs.slice(0, 2).forEach(function(x, i){
+      var b = x.b, ringAtom = ringK.indexOf(b.a) >= 0 ? b.a : b.b;
+      if(b.a !== ringAtom){ var t = b.a; b.a = b.b; b.b = t; }
+      b.style = i === 0 || stereo === 'cis' ? 'wedge' : 'dash';
+    });
   }
   /* Each group as a structure fragment: a small real molecule with the
      carbons that stand for "the rest" relabeled R (and the halogen X). */
@@ -463,6 +481,126 @@
   }
   function banned(fam, e){ return !!(fam && fam.ban && (fam.ban[baseId(e.id)] || fam.ban[e.id])); }
 
+  /* ---- The reaction on a road, drawn on a molecule that can really take it (review ochem3, M1 and M2) -------
+     Two rules. The start is a molecule whose own substitution pattern meets the road's `needs`: hydroboration to
+     a 1° alcohol is drawn on but-1-ene, never on but-2-ene. And a road that changes the carbon count (`cc`),
+     fastens a second molecule on (`final`) or is written in ROADS (reagent-roadmap-examples.js) is drawn from
+     that table, whose every product is the real one for its start (Mg then CO₂ on 1-bromobutane is pentanoic
+     acid); it is never looked up on the start's own skeleton. */
+  var ROADS = window.OchemRoadmapRoads || null;
+  function famById(id){ return SD && SD.FAMILIES[id] || null; }
+  function famMol(fam, name){ for(var i = 0; i < fam.mols.length; i++) if(fam.mols[i].name === name) return fam.mols[i]; return null; }
+  function plainMol(m){ return !m.via && !m.after && !m.join && !/^an? /.test(m.name); }
+  function special(e){ return !!(ROADS && ROADS[e.id]) || !!e.cc || !!e.final; }
+  function tableStart(x){
+    var fam = x.s.fam ? famById(x.s.fam) : null, m = fam ? famMol(fam, x.s.name) : x.s;
+    return m ? { fam: fam, m: m } : null;
+  }
+  /* The family a table product belongs to, so a route can go on from it (butanenitrile is on the butane skeleton). */
+  function famHolding(g, name){
+    var fams = famList();
+    for(var i = 0; i < fams.length; i++){
+      var m = famMol(fams[i], name);
+      if(m && m.g === g) return { fam: fams[i], m: m };
+    }
+    return null;
+  }
+  function prodOf(x, e){
+    var p = {}; Object.keys(x.p).forEach(function(k){ p[k] = x.p[k]; });
+    p.g = e.to;
+    return p;
+  }
+  function roadEx(e){
+    if(special(e)){
+      var list = ROADS && ROADS[e.id];
+      var t = list && list.length ? tableStart(list[0]) : null;
+      if(t) return { e: e, fam: t.fam, start: t.m, set: t.m.p ? [t.m.p] : patternsOf(e.from), prod: prodOf(list[0], e),
+        w: list[0].w || '', by: list[0].by || '', table: true };
+      return { e: e, fam: null, start: generic(e.from), prod: generic(e.to), w: '', by: '', table: true };
+    }
+    var fams = famList();
+    for(var pass = 0; pass < 2; pass++){
+      for(var i = 0; i < fams.length; i++){
+        var fam = fams[i];
+        if(banned(fam, e)) continue;
+        for(var j = 0; j < fam.mols.length; j++){
+          var m = fam.mols[j];
+          if(m.g !== e.from || !plainMol(m) || (pass === 0 && !m.f)) continue;
+          var set = m.p ? [m.p] : patternsOf(m.g), ns = through(e, set);
+          if(!ns.length) continue;
+          var p = famLookup(fam, e.to, ns, e, set);
+          if(!p || (pass === 0 && !p.f)) continue;
+          return { e: e, fam: fam, start: m, set: set, prod: p, w: '', by: '' };
+        }
+      }
+    }
+    return { e: e, fam: null, start: generic(e.from), prod: generic(e.to), w: '', by: '' };
+  }
+  /* One step of a route from molecule m (on skeleton fam, with patterns set): what e really makes, or null. */
+  function stepMol(fam, m, set, e){
+    // a road written in the table names its own start, so the start's family ban (benzene: no Birch problems in
+    // the Synthesis Trainer) does not apply to it
+    if(special(e)){
+      var list = (ROADS && ROADS[e.id]) || [];
+      for(var i = 0; i < list.length; i++){
+        var x = list[i];
+        if(x.s.name !== m.name) continue;
+        var p = prodOf(x, e), home = famHolding(e.to, p.name);
+        var nm = home ? home.m : p;
+        var out = through(e, set);
+        return { e: e, m: nm, fam: home ? home.fam : null, set: nm.p ? [nm.p] : (out.length ? out : patternsOf(e.to)), w: x.w || '', by: x.by || '' };
+      }
+      // a road written in the table only for its drawing (an ester on ethyl butanoate) still keeps the skeleton
+      if(e.cc || e.final) return null;
+    }
+    if(!fam || banned(fam, e)) return null;
+    var ns = through(e, set);
+    if(!ns.length) return null;
+    var q = famLookup(fam, e.to, ns, e, set);
+    if(!q) return null;
+    return { e: e, m: q, fam: fam, set: q.p && ns.indexOf(q.p) >= 0 ? [q.p] : ns, w: '', by: '' };
+  }
+  /* A route walked on a real molecule: every family and every molecule at the start is tried, and the walk that
+     draws the most steps wins (all of them, wherever any molecule can). Past the last step no molecule can take,
+     the route is named by its groups. */
+  function routeMols(r){
+    var best = null, seeds = [];
+    famList().forEach(function(fam){
+      fam.mols.forEach(function(m0){ if(m0.g === r.nodes[0] && plainMol(m0)) seeds.push({ fam: fam, m: m0 }); });
+    });
+    /* A group the families name only in general ("a butanoate ester") still has a molecule in the ROADS table
+       (ethyl butanoate): a route out of it starts there. */
+    r.hops[0].forEach(function(e){
+      ((ROADS && ROADS[e.id]) || []).forEach(function(x){
+        var t = tableStart(x);
+        if(t && t.m.g === r.nodes[0] && !seeds.some(function(sd){ return sd.m.name === t.m.name; })) seeds.push(t);
+      });
+    });
+    seeds.forEach(function(sd){
+      (function(fam, m0){
+        var cur = { fam: fam, m: m0, set: m0.p ? [m0.p] : patternsOf(m0.g) }, mols = [m0], steps = [];
+        for(var i = 0; i < r.hops.length; i++){
+          var got = null;
+          for(var j = 0; j < r.hops[i].length && !got; j++) got = stepMol(cur.fam, cur.m, cur.set, r.hops[i][j]);
+          if(!got) break;
+          steps.push(got); mols.push(got.m); cur = got;
+        }
+        var drawn = mols.filter(function(x){ return !!x.f; }).length;
+        if(!best || steps.length > best.steps.length || (steps.length === best.steps.length && drawn > best.drawn))
+          best = { fam: fam, mols: mols, steps: steps, drawn: drawn };
+      })(sd.fam, sd.m);
+    });
+    if(!best) best = { fam: null, mols: [generic(r.nodes[0])], steps: [], drawn: 0 };
+    var out = { fam: best.fam, mols: best.mols.slice(), edges: [], w: [], by: [], full: best.steps.length === r.hops.length };
+    for(var i = 0; i < r.hops.length; i++){
+      var st = best.steps[i];
+      out.edges.push(st ? st.e : r.hops[i][0]);
+      out.w.push(st ? st.w : ''); out.by.push(st ? st.by : '');
+      if(!st) out.mols.push(generic(r.nodes[i + 1]));
+    }
+    return out;
+  }
+
   /* The regio and stereo line of a reaction, and the few words of it that fit the cause line. */
   function whyText(e){
     return [e.regio, e.stereo, e.sub, e.note].filter(Boolean)[0] || '';
@@ -480,9 +618,18 @@
     if(fragCache[id] === undefined) fragCache[id] = fragSvg(id, (GN[id] || nodeName(id)) + ', ' + (D.node(id) ? D.node(id).short : ''));
     return fragCache[id];
   }
+  /* A molecule as drawn: two structures when its name is two molecules (a mixture, or a reaction that makes
+     two), and the second of two identical ones counted rather than drawn again. */
   function molHtml(m){
-    if(!m) return '';
-    return m.f ? molSvg(m.f, m.name) : '';
+    if(!m || !m.f) return '';
+    var one = molSvg(m.f, m.f2 ? m.name.split(/ and | \(and /)[0] : m.name, null, m.stereo);
+    if(!one) return '';
+    if(m.f2){
+      var two = molSvg(m.f2, m.name, null, m.stereo2);
+      return two ? '<span class="rr-mix">' + one + '<span class="rr-mix__and" aria-hidden="true">+</span>' + two + '</span>' : one;
+    }
+    if(m.two) return '<span class="rr-mix">' + one + '<span class="rr-mix__and" aria-hidden="true">× 2</span></span>';
+    return one;
   }
 
   /* ======================================================================
@@ -645,60 +792,42 @@
         return { id: x.e.id, mol: x.prod, text: x.prod.name, right: false, from: rxText(x.e), why: x.e.name };
       })) };
   }
-  /* "Which way does it go?": the regiochemistry and stereochemistry call. The reagent is given and so is a
-     rival reagent that reaches the SAME group with a DIFFERENT molecule (Markovnikov against
-     anti-Markovnikov, syn against anti, cis against trans, Zaitsev against Hofmann). */
+  /* "Which way does it go?": a regiochemistry or stereochemistry call and nothing else (review ochem3, should
+     fix 1). The problems are reagent-roadmap-examples.js's WAY list: every option is a product the same start
+     could plausibly give (the two ends of a Markovnikov call, syn and anti, meso and racemic, cis and trans,
+     inversion and racemization, Zaitsev and Hofmann, ortho/para and meta), and the rule decides. A rival is told
+     which reagent really makes it, or why nothing does. */
+  var WAYD = window.OchemRoadmapWay || null;
+  function wayEdge(key){
+    var r = WAYD && WAYD.RX[key];
+    if(!r) return null;
+    if(r.e) return D.edge(r.e);
+    return { id: 'way-' + key, name: r.name, rx: r.rx, topic: r.topic, regio: r.regio, stereo: r.stereo, keys: [], kind: 'way' };
+  }
+  function wayMol(x){ return typeof x === 'string' ? WAYD.mol(x) : x; }
   function askWay(spec){
-    var S0 = stepOf(spec);
-    if(!S0) return null;
-    /* A rival is another reagent on the SAME molecule that lands at the same oxidation level with a different
-       molecule: that is exactly what a regio or stereo call is. In this graph the two sides of Markovnikov are
-       two different groups (a 2° halide against a 1° halide, a ketone against an aldehyde, butan-2-ol against
-       butan-1-ol), and the two sides of syn against anti, or cis against trans, are one group with two
-       molecules — so the test is the band, not the node. */
-    var band = D.node(S0.e.to) ? D.node(S0.e.to).band : null;
-    var rivals = S0.others.filter(function(x){
-      var n = D.node(x.e.to);
-      return n && n.band === band && x.prod.name !== S0.prod.name && !sameRx(x.e, S0.e) &&
-        (x.e.regio || x.e.stereo || x.e.spec || S0.e.regio || S0.e.stereo || S0.e.spec);
+    var it = WAYD && WAYD.items[spec.w];
+    if(!it) return null;
+    var e = wayEdge(it.rx), mol = wayMol(it.s), key = wayMol(it.key);
+    if(!e) return null;
+    var opts = [{ id: 'right', mol: key, text: key.name, right: true }];
+    it.rivals.forEach(function(rv, i){
+      var m = wayMol(rv[0]), re = rv[1] ? wayEdge(rv[1]) : null;
+      opts.push({ id: 'o' + i, mol: m, text: m.name, right: false, from: re ? rxText(re) : '', why: re ? re.name : '',
+        note: rv[2] || (re ? '' : 'No reagent in this course gives it from ' + mol.name + '.') });
     });
-    if(!rivals.length) return null;
-    // the regio or stereo partner first (the reaction whose own note says where it goes), then the rest
-    rivals.sort(function(a, b){ return (b.e.regio || b.e.stereo ? 1 : 0) - (a.e.regio || a.e.stereo ? 1 : 0); });
-    var seen = {}; seen[S0.prod.name] = 1;
-    var pick = [];
-    rivals.forEach(function(x){ if(pick.length >= 2 || seen[x.prod.name]) return; seen[x.prod.name] = 1; pick.push(x); });
-    /* The real regio or stereo partner is always offered. Where the two names make the answer the only longest
-       or only shortest option, one more product of the same molecule joins them, so the shape of the word never
-       gives it away. */
-    function onlyExtreme(set){
-      var lens = set.map(function(x){ return x.prod.name.length; }).concat([S0.prod.name.length]), r = S0.prod.name.length;
-      var mx = Math.max.apply(null, lens), mn = Math.min.apply(null, lens);
-      return (r === mx && lens.filter(function(l){ return l === mx; }).length === 1) ||
-             (r === mn && lens.filter(function(l){ return l === mn; }).length === 1);
-    }
-    if(onlyExtreme(pick)){
-      /* The regio or stereo partner is always on the card. Where the two names leave the key the only longest
-         or only shortest option, one more product of the same molecule joins them so the shape of the word gives
-         nothing away; the rule still decides between the two that sit at the same level. */
-      var extra = null;
-      S0.others.forEach(function(x){
-        if(extra || seen[x.prod.name] || sameRx(x.e, S0.e)) return;
-        if(!onlyExtreme(pick.concat([x]))) extra = x;
-      });
-      if(extra){ seen[extra.prod.name] = 1; pick.push(extra); }
-      else if(hash('wy' + S0.id) % 3 !== 0) return null;
-    }
-    return { kind: 'way', id: 'wy:' + S0.id, topic: S0.e.topic, step: S0,
-      options: [{ id: 'right', mol: S0.prod, text: S0.prod.name, right: true }].concat(pick.map(function(x){
-        return { id: x.e.id, mol: x.prod, text: x.prod.name, right: false, from: rxText(x.e), why: x.e.name };
-      })) };
+    return { kind: 'way', id: 'wy:' + it.id, topic: e.topic, rule: it.rule,
+      step: { fam: null, mol: mol, e: e, set: [], prod: key, id: it.id }, options: opts };
   }
   // The specs each kind can really ask (a spec that cannot make a fair question is not in its pool).
   var kindPool = {};
   function poolOf(kind){
     if(kindPool[kind]) return kindPool[kind];
-    var make = kind === 'rx' ? askRx : kind === 'prod' ? askProd : askWay;
+    if(kind === 'way'){
+      kindPool.way = (WAYD ? WAYD.items : []).map(function(it, i){ return { w: i }; }).filter(function(sp){ return !!askWay(sp); });
+      return kindPool.way;
+    }
+    var make = kind === 'rx' ? askRx : askProd;
     kindPool[kind] = stepItems().filter(function(s){ return !!make(s); });
     return kindPool[kind];
   }
@@ -706,7 +835,8 @@
 
   window.OchemRoadmapPools = {
     plans: plans, stepItems: stepItems, pool: poolOf, make: makeOf, step: stepOf,
-    pickFam: pickFam, inFam: inFam, shortWhy: shortWhy
+    pickFam: pickFam, inFam: inFam, shortWhy: shortWhy, roadEx: roadEx, routeMols: routeMols, stepMol: stepMol,
+    molHtml: molHtml, famLookup: famLookup
   };
   var P = { from: null, to: null, at: null, set: null, steps: [], miss: 0, done: false, best: 0, note: null, tray: [] };
 
@@ -968,7 +1098,8 @@
     var q = Q[kind], host = chipHost[kind], st = stages[kind];
     if(!q || !st) return;
     var got = answered[kind], right = got && got.right;
-    var startPic = molHtml(q.step.mol), prodPic = molHtml(q.step.prod);
+    var startPic = molHtml(q.step.mol) || (q.step.mol.text && q.step.mol.text !== q.step.mol.name ? '<span class="rr2-opt__txt">' + esc(q.step.mol.text) + '</span>' : ''),
+      prodPic = molHtml(q.step.prod);
     if(kind === 'way'){
       st.innerHTML = '<div class="rr2-q"><div class="rr2-q__row">' +
         '<div class="rr2-q__m">' + startPic + '<span class="rr2-q__nm">' + esc(q.step.mol.name) + '</span></div>' +
@@ -978,7 +1109,7 @@
         q.shown.map(function(o, i){
           var mark = got ? (o.right ? ' is-right' : (got.id === o.id ? ' is-wrong' : '')) : '';
           return '<button type="button" class="rr2-opt' + mark + '" data-o="' + i + '"' + (got ? ' aria-disabled="true"' : '') + '>' +
-            molHtml(o.mol) + '<span class="rr2-opt__nm">' + esc(o.text) + '</span></button>';
+            (molHtml(o.mol) || '<span class="rr2-opt__txt">' + esc(o.mol.text || '') + '</span>') + '<span class="rr2-opt__nm">' + esc(o.text) + '</span></button>';
         }).join('') + '</div></div>';
       st.querySelectorAll('.rr2-opt').forEach(function(b){
         b.addEventListener('click', function(){ answer(kind, q.shown[+b.getAttribute('data-o')]); });
@@ -1025,6 +1156,13 @@
      would have given (never a bare "wrong"). */
   function whyHtml(kind, q, got){
     var e = q.step.e;
+    if(kind === 'way'){
+      return '<p><b>' + esc(e.name) + '.</b> ' + esc(q.rule || whyText(e) || '') + '</p>' +
+        '<p class="rr2-why__rx">' + esc(q.step.mol.name) + ' + <span class="rr-rx">' + rxHtml(e) + '</span> &rarr; <b>' + esc(q.step.prod.name) + '</b></p>' +
+        '<ul class="rr2-why__list">' + q.options.filter(function(o){ return !o.right; }).map(function(o){
+          return '<li>' + esc(o.text) + ': ' + (o.from ? 'what ' + esc(o.from) + ' gives (' + esc(lc(o.why)) + ').' : esc(o.note)) + '</li>';
+        }).join('') + '</ul>' + notes(e) + topicLink(e.topic);
+    }
     var out = '<p><b>' + esc(e.name) + '.</b> ' + esc(whyText(e) || '') + '</p>' +
       '<p class="rr2-why__rx">' + esc(q.step.mol.name) + ' + <span class="rr-rx">' + rxHtml(e) + '</span> &rarr; <b>' + esc(q.step.prod.name) + '</b></p>';
     var wrongs = q.options.filter(function(o){ return !o.right; });
@@ -1099,7 +1237,8 @@
     studio.root.classList.add('rr-ls');
     X = window.OchemRoadmapExplore(K2, {
       D: D, R: window.OchemRoadmapEngine,
-      frag: fragHtml, mol: function(f, label){ return molSvg(f, label); },
+      frag: fragHtml, mol: function(f, label){ return molSvg(f, label); }, molHtml: molHtml,
+      roadEx: roadEx, routeMols: routeMols,
       pickFam: pickFam, inFam: inFam,
       rxText: rxText, rxHtml: rxHtml, edgeTag: edgeTag, nodeName: nodeName, lc: function(s){ return lc(s); },
       why: whyText, shortWhy: shortWhy,

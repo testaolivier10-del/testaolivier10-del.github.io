@@ -52,7 +52,7 @@
 
     /* ---- state ------------------------------------------------------------------------------------------
        chain: the flasks, oldest first. Each is { s (engine state), e (the reaction that made it), mol, html }. */
-    var S = { famId: null, chain: [], moves: [], pour: null, goalMet: false, from: 0 };
+    var S = { famId: null, chain: [], moves: [], all: [], page: 0, pour: null, goalMet: false, from: 0 };
     var L = null, raf = 0, cue = null, tourApi = null, pickSel = null;
 
     function cur(){ return S.chain[S.chain.length - 1]; }
@@ -70,8 +70,16 @@
       words();
       if(!keepCue) showCue();
     }
-    function refreshMoves(){
-      S.moves = H.moves(S.famId, cur().s).slice(0, 6);
+    /* Every reaction the molecule can take is on the shelf, a shelfful at a time (six, four on a phone, where six
+       labels would not fit): the count says how many there are, and "More reagents" brings the rest (review
+       ochem3, should fix 6). */
+    function perShelf(){ return L && L.phone ? 4 : 6; }
+    function refreshMoves(keepPage){
+      S.all = H.moves(S.famId, cur().s);
+      if(!keepPage) S.page = 0;
+      var k = perShelf(), pages = Math.max(1, Math.ceil(S.all.length / k));
+      S.page = S.page % pages;
+      S.moves = S.all.slice(S.page * k, S.page * k + k);
     }
 
     /* ---- layout ------------------------------------------------------------------------------------------
@@ -85,7 +93,9 @@
       var shelfH = clamp(Hh * 0.32, 128, 210);
       var bench = { x0: 14, x1: W - 14, y: Hh - (phone ? 28 : 34) };
       var seats = phone ? 2 : W < 900 ? 3 : 4;
+      var was = L ? L.phone : null;
       L = { W: W, H: Hh, phone: phone, shelfY: shelfH, bench: bench, seats: seats };
+      if((was === null ? phone : was !== phone) && cur()){ refreshMoves(); if(was !== null) words(); }
       paint();
       if(cue) cue.place();
     }
@@ -265,7 +275,8 @@
     function words(e){
       var c = cur();
       if(!c) return;
-      var n = S.moves.length;
+      var n = S.all.length, shownN = S.moves.length;
+      var many = shownN < n ? shownN + ' of ' + n + ' reagents' : n + (n === 1 ? ' reagent' : ' reagents');
       if(e){
         var parts = [{ t: H.rxShort(e), role: 'rx' }];
         var w = H.shortWhy(e);
@@ -274,7 +285,7 @@
         cause.set(parts);
         say(H.lc(e.name) + ': ' + c.mol.name + '. ' + n + (n === 1 ? ' reagent' : ' reagents') + ' work on it now. ' + (H.why(e) || ''));
       } else {
-        cause.set([{ t: c.mol.name, role: 'prod' }, { t: n + (n === 1 ? ' reagent works' : ' reagents work') + ' on it', role: 'rx' },
+        cause.set([{ t: c.mol.name, role: 'prod' }, { t: shownN < n ? many + ' on the shelf' : many + (n === 1 ? ' works' : ' work') + ' on it', role: 'rx' },
           { t: 'tip one in', role: 'how' }]);
         say(c.mol.name + ': ' + n + (n === 1 ? ' reagent' : ' reagents') + ' on the shelf work on it. Tip one onto the flask.');
       }
@@ -290,7 +301,7 @@
     function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
 
     /* ---- the controls under the picture: the skeleton, Undo, Start over, and the one optional goal --------- */
-    var undoB = null, overB = null, goalEl = null;
+    var undoB = null, overB = null, goalEl = null, moreB = null;
     function paintActs(){
       if(!undoB){
         var picker = mk('label', 'sy2-pick', '<span>Skeleton</span>');
@@ -302,15 +313,24 @@
         });
         pickSel.addEventListener('change', function(){ reset(pickSel.value, true); });
         picker.appendChild(pickSel);
+        moreB = mk('button', 'tchip sy2-more'); moreB.type = 'button';
+        moreB.addEventListener('click', function(){ S.page++; refreshMoves(true); paint(); words(); });
         undoB = mk('button', 'tchip', 'Undo the last step'); undoB.type = 'button';
         undoB.addEventListener('click', undo);
         overB = mk('button', 'tchip', 'Start over'); overB.type = 'button';
         overB.addEventListener('click', function(){ reset(S.famId, true); });
         goalEl = mk('p', 'sy2-goal');
-        acts.appendChild(picker); acts.appendChild(undoB); acts.appendChild(overB); acts.appendChild(goalEl);
+        acts.appendChild(picker); acts.appendChild(moreB); acts.appendChild(undoB); acts.appendChild(overB); acts.appendChild(goalEl);
       }
       if(pickSel.value !== S.famId) pickSel.value = S.famId;
       undoB.disabled = S.chain.length < 2;
+      var rest = S.all.length - S.moves.length;
+      moreB.hidden = rest <= 0;
+      if(rest > 0){
+        var k = perShelf(), nextN = Math.min(k, S.all.length - ((S.page + 1) * k) % S.all.length);
+        moreB.textContent = 'More reagents (' + S.all.length + ' in all)';
+        moreB.setAttribute('aria-label', 'Show the next ' + nextN + ' of the ' + S.all.length + ' reagents that work on it');
+      }
       var goal = H.goal(S.famId);
       goalEl.innerHTML = goal ? (S.goalMet ? '<b>Made it:</b> ' : 'Try to reach: ') + esc(goal.name) : '';
       goalEl.className = 'sy2-goal' + (S.goalMet ? ' is-met' : '');
@@ -336,7 +356,7 @@
 
     /* ---- what the picture shows now (the sweep checks the words against it) ------------------------------- */
     stage.syState = function(){
-      return { fam: S.famId, flasks: S.chain.length, bottles: S.moves.length,
+      return { fam: S.famId, flasks: S.chain.length, bottles: S.moves.length, moves: S.all.length, page: S.page,
         mol: cur() ? cur().mol.name : null, goalMet: S.goalMet,
         shelf: S.moves.map(function(m){ return H.rxShort(m.e); }),
         cause: cause.text() };

@@ -52,18 +52,63 @@ the lit roads only, "Whole map", and the reaction card when a road is tapped. No
 
 ## Real molecules on a road
 A road joins two groups, but a student learns a reaction on a molecule. The Synthesis Trainer's families
-(`synthesis-data.js`) say which molecule each group is on one carbon skeleton; the family is chosen from the group
-the road LEAVES and kept, so the product is the same skeleton and the regiochemistry is real (but-2-ene is
-hydroborated to butan-2-ol, never butan-1-ol). Where a family has no molecule for a group, the group's own name is
-used and no question is built from it.
+(`synthesis-data.js`) say which molecule each group is on one carbon skeleton. Two rules (the review's M1 and M2):
+the start is a molecule whose own substitution pattern passes the road's `needs`, so the regiochemistry is real
+(but-2-ene is hydroborated to butan-2-ol, never butan-1-ol, and the road to the 1° alcohol is drawn on but-1-ene);
+and a road that makes or breaks a C–C bond, joins a second molecule, or is listed in `reagent-roadmap-examples.js`
+takes its product from that table, never from the start's own skeleton. Where no family and no table row has a
+molecule for a group, the group's own name is used and no question is built from it.
+
+## Review fixes (2026-12-23)
+`docs/tools-v2-reviews/ochem3-review-2026-12-23.md` blocked on the molecules drawn on the roads. What changed:
+
+- **Every road is drawn on a start that can really take it (M1).** `roadEx` picks the first family molecule whose
+  own substitution pattern passes the road's `needs` (hydroboration to a 1° alcohol is drawn on but-1-ene, never
+  but-2-ene), and a road that changes the carbon count (`cc`), joins a second molecule (`final`) or is listed in
+  the new `reagent-roadmap-examples.js` is drawn from that table instead of being looked up on the start's own
+  skeleton: 1-bromobutane + Mg, CO₂ gives pentanoic acid, butan-1-amine + CH₃COCl gives N-butylacetamide, butanone
+  + mCPBA gives ethyl acetate, butanone + I₂/NaOH gives propanoic acid and iodoform, and ozonolysis of but-2-ene
+  gives two acetaldehyde. The table says what the generic reagent is here ("CH₃MgBr") and what leaves without being
+  drawn ("and CO₂"); the test holds every row to its carbon count.
+- **A route walks on one real molecule (M2).** `routeMols` tries every family and every molecule at the start, and
+  keeps the walk that draws the most steps; each step is the engine's own product for THAT molecule, so an
+  intermediate the next step cannot act on can no longer appear. Routes a molecule can walk all the way are
+  offered first ("Another route" steps through them). Where no family can walk a route (a 2° halide to a 3° halide
+  is not one skeleton), the steps past the last real molecule are named by their groups, as before.
+- **Amines, amides and the join steps (M3, M5).** A family entry is the product of a join step only when it names
+  that step (`join`), so no family answers "propanamide" for propan-1-amine + CH₃COCl. `acl-amide`, `est-amide`
+  and the two reductive aminations now lead with NH₃, which is the product the families draw, and `amd-dehydrate`
+  says in its own words that it needs the two N–H of a 1° amide.
+- **PhPr hydroboration (M4).** Banned on 1-phenylpropene in the family (BH₃ gives 1-phenylpropan-2-ol, which that
+  skeleton does not carry); "Which way does it go?" asks it on its own, with both alcohols drawn.
+- **Birch (M6).** The 1,4-cyclohexadiene it makes has its own pattern, `ring`, which only H₂, Pd/C takes. The
+  routes to an alkyne, a 3° halide and a 3° alcohol from an unsubstituted ring are gone (Plan a route: 349 pairs,
+  from 389), and the ones left (→ the diene, → cyclohexane, → bromocyclohexane) are real.
+- **A name that says two molecules draws two (M7).** `molHtml` draws `f2` beside `f`, or "× 2" for two of the
+  same; pent-2-yne + HgSO₄ carries both ketones.
+- **"Which way does it go?" is only a regio or stereo call (should fix 1).** The 82 generated items are replaced by
+  123 written ones (`reagent-roadmap-examples.js`): Markovnikov against anti-Markovnikov on six alkenes (five
+  reagents each), HgSO₄ against R₂BH on five terminal alkynes, Lindlar against Na/NH₃ on five alkynes, syn against
+  anti on rings (OsO₄, mCPBA then H₃O⁺, Br₂, H₂) and on chains (meso against racemic, twelve of them), Sₙ2
+  inversion against Sₙ1 racemization at a stereocenter, Zaitsev against Hofmann, the less against the more
+  hindered carbon of an epoxide, the selectivity of radical bromination, and ortho/para against meta on a ring.
+  Every option is an isomer of the key (the test counts the carbons), and each wrong one is told which reagent
+  really makes it or why nothing in the course does.
+- **Every reaction behind a multi-reagent pill (should fix 4).** The reaction card carries "Reaction 1 of 3 ›",
+  which steps through the road's other reactions, each on its own example.
+- **No two identical pills (should fix 5).** Where two roads out of the group carry the same reagent, each pill
+  says where it goes ("HX → 2° halide"); the "Whole map" button is an obstacle the pill placer avoids; a card name
+  or formula too wide shrinks to 11 px and then wraps instead of being cut.
+- **The tBuOK example (should fix 7).** `rx1-ether`'s example halide is CH₃I, which tert-butoxide really
+  substitutes.
 
 ## Practice depth (counted by `scripts/test/ochem-roadmap-v2.test.mjs`)
 | Part | Pool | Distinct answers |
 | --- | ---: | ---: |
-| Plan a route | 389 start and target pairs with a 2 to 5 step route that keeps the carbon skeleton | every route |
-| Name the reagent | 147 problems (molecule, product) | 39 reagent lines |
-| Name the product | 151 problems (molecule, reagent) | 74 molecules |
-| Which way does it go? | 82 problems (regio and stereo calls on a real molecule) | 49 molecules |
+| Plan a route | 349 start and target pairs with a 2 to 5 step route that keeps the carbon skeleton | every route |
+| Name the reagent | 148 problems (molecule, product) | 39 reagent lines |
+| Name the product | 148 problems (molecule, reagent) | 73 molecules |
+| Which way does it go? | 123 written regio and stereo calls, 10 kinds | 96 molecules |
 | Quiz | every edge of the graph, as before | |
 
 The three generated kinds are built from 242 (molecule, reaction) pairs: every family molecule and every road out
@@ -93,8 +138,10 @@ repeats.
 ## Checks
 - `scripts/tools-v2/ochem-roadmap-sweep.mjs` at 390 and 1440, light and dark: 36 states and about 182 checks per
   width and theme, 0 failures on the final runs.
-- `scripts/test/ochem-roadmap-v2.test.mjs` (pools and fairness), with `tool-content`, `ochem-tools-upgrade` and
-  `synthesis-trainer` unchanged and passing.
+- `scripts/test/ochem-roadmap-v2.test.mjs` (pools and fairness, and since the review: every road's drawn product
+  and every route intermediate against the engine's own answer for that start, the carbon count of every table
+  row, amide substitution, the mixture rule and the new floors), with `tool-content`, `ochem-tools-upgrade`,
+  `tools-no-repeat`, `ochem-url-compat` and `synthesis-trainer` passing.
 - `build-tool-pages --check`, `check-site`, `check-weight`, `check-tool-use`, `check-legibility` on both pages.
 
 ## Open points

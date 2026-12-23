@@ -176,6 +176,38 @@ for (const theme of THEMES) for (const w of WIDTHS) {
     }
     if (SHOTS) await page.locator('.rr2-scene').screenshot({ path: join(SHOTS, `${String(w).padStart(4, '0')}-${theme}-3-route-${from}.png`) });
   }
+  /* A road several reactions share: the card steps through them, and each one draws its own example (review
+     ochem3, should fix 4). Alkene → 3° halide carries HX and nothing else; alkene → alkane carries one; the
+     halide-1 → alkane road carries the Gilman coupling and the Grignard, so it has the button. */
+  await page.evaluate(() => document.querySelector('.rr2').rrGo({ tab: 'step', at: 'halide-1' }));
+  await page.waitForTimeout(500);
+  await page.evaluate(() => document.querySelector('.rr2').rrGo({ road: 'halide-1>alkane' }));
+  await page.waitForTimeout(900);
+  {
+    const read = () => page.evaluate(() => {
+      const c = document.querySelector('.rr2-rx:not([hidden])');
+      if (!c) return null;
+      const more = c.querySelector('.rr2-rx__more');
+      return { title: c.querySelector('.rr2-rx__t').textContent.trim(), more: more ? more.textContent.trim() : null,
+        names: [...c.querySelectorAll('.rr2-rx__nm')].map(e => e.textContent.trim()),
+        pics: [...c.querySelectorAll('.rr2-rx__m')].map(e => !!e.querySelector('svg') || !!e.querySelector('.rr2-rx__txt')) };
+    });
+    const first = await read();
+    states++; checks += 4;
+    if (!first) fails.push(`${tag} road card: no card`);
+    else {
+      if (!first.more || !/Reaction 1 of \d/.test(first.more)) fails.push(`${tag} road card: no "Reaction 1 of n" on a shared road (${first.more})`);
+      if (first.pics.some(x => !x)) fails.push(`${tag} road card: a molecule with nothing drawn`);
+      await page.evaluate(() => document.querySelector('.rr2-rx__more').click());
+      await page.waitForTimeout(400);
+      const second = await read();
+      states++; checks += 3;
+      if (!second || !/Reaction 2 of \d/.test(second.more || '')) fails.push(`${tag} road card: the next reaction does not open`);
+      else if (second.names.join('|') === first.names.join('|') && second.title === first.title)
+        fails.push(`${tag} road card: the second reaction draws the same thing as the first`);
+      else if (second.pics.some(x => !x)) fails.push(`${tag} road card: the second reaction draws no molecule`);
+    }
+  }
   // a frame in the middle of a road: the cause line waits, the product is not named yet
   await page.evaluate(() => document.querySelector('.rr2').rrGo({ tab: 'step', at: 'alkene' }));
   await page.waitForTimeout(420);
@@ -217,6 +249,18 @@ for (const theme of THEMES) for (const w of WIDTHS) {
       states++; checks += 2;
       if (click) fails.push(`${tag} ${part}: ${click}`);
       else if (!done || !/Next problem/.test(done)) fails.push(`${tag} ${part}: no finished card after an answer`);
+    }
+    if (part === 'way') {
+      // every option is a structure (or the course's own text for it), and the molecule asked about is drawn
+      const o = await page.evaluate(() => {
+        const opts = [...document.querySelectorAll('.rr2-opt')];
+        return { n: opts.length, blank: opts.filter(e => !e.querySelector('svg') && !e.querySelector('.rr2-opt__txt')).length,
+          start: !!document.querySelector('.rr2-q__m svg, .rr2-q__m .rr2-opt__txt') };
+      });
+      checks += 3;
+      if (o.n < 2) fails.push(`${tag} way: ${o.n} options`);
+      if (o.blank) fails.push(`${tag} way: ${o.blank} options with nothing shown`);
+      if (!o.start) fails.push(`${tag} way: the molecule asked about is not shown`);
     }
     if (part === 'plan') {
       const tiles = await page.evaluate(() => document.querySelectorAll('.rr2-tiles .tchip').length);

@@ -76,10 +76,19 @@
         if(!ok) continue;
       }
       if(m.after && !(prevSet && inter(prevSet, m.after).length)) continue;
+      if(!joinOk(m, e)) continue;
       if(m.p && set.indexOf(m.p) < 0 && set.indexOf('*') < 0) continue;
       return { i: i, m: m };
     }
     return { i: -1, m: { g: g, name: lc(node(g).name), text: node(g).short, generic: true } };
+  }
+
+  /* A step that fastens a second molecule on (`final`) makes the molecule an entry names in `join` or `via`, and
+     nothing else: propan-1-amine and CH₃COCl give N-propylacetamide, never the family's propanamide (review
+     ochem3, M3). An entry with `join` is only ever the product of those steps. */
+  function joinOk(m, e){
+    if(e && e.final) return inList(m.join, e) || inList(m.via, e);
+    return !(e && m.join);
   }
 
   function famOf(P, cc){ return P.fams[P.two && cc ? 1 : 0]; }
@@ -527,34 +536,22 @@
   }
 
   /* ---- "Which order?" -----------------------------------------------------
-     Order is where a real synthesis goes wrong, so it gets its own practice: a two step route whose steps CANNOT
-     be swapped. The pool holds the two step problems where doing the second reagent first is not a step at all
-     (or leads somewhere the target cannot be reached from), and what that wrong order really gives is the
-     engine's own answer, never a bare "wrong". */
+     Order is where a real synthesis goes wrong, so it gets its own practice: two reagents that both work in either
+     order, where only one order makes the target, for a reason the course teaches (which group directs the next
+     one). The problems are synthesis-order.js; the wrong order is drawn step by step, so a wrong pick sees what it
+     really made (review ochem3, should fix 2: the old pool only asked which reagent reacts at all). */
   var ORDER = null;
   function orderPool(){
     if(ORDER) return ORDER;
-    ORDER = [];
-    genPool().forEach(function(spec){
-      if(spec.steps !== 2) return;
-      var o = orderProblem(spec);
-      if(o) ORDER.push(spec);
-    });
+    var list = window.OchemSynthesisOrder || [];
+    ORDER = list.map(function(p, i){ return { o: i, id: p.id }; });
     return ORDER;
   }
   function orderProblem(spec){
-    var P = genProblem(spec);
-    if(!P) return null;
-    var route = shortest(P, P.start);
-    if(!route || route.length !== 2) return null;
-    var first = route[0], second = route[1];
-    if(first.e.id === second.e.id) return null;
-    // what the second reagent does to the STARTING molecule: the wrong order, in the engine's own words
-    var swap = apply(P, P.start, second.e);
-    var swapOk = swap.kind === 'ok' && dist(P, swap.next) === 1;
-    if(swapOk) return null;                      // both orders work: not a question
-    return { P: P, first: first, second: second, swap: swap,
-      why: swap.kind === 'ok' ? null : reason(P, P.start, second.e, { kind: swap.kind, why: swap.why }) };
+    var p = (window.OchemSynthesisOrder || [])[spec.o];
+    if(!p) return null;
+    return { id: p.id, start: p.start, target: p.target, why: p.why,
+      first: { e: p.first, next: { mol: p.mid } }, second: { e: p.second, next: { mol: p.wmid } }, wrong: { mid: p.wmid, end: p.wend } };
   }
 
   /* The topics a problem's shortest route teaches, and the latest chapter
@@ -652,7 +649,14 @@
   }
 
   var drawCache = {};
+  /* Two structures when the name is two molecules ("pentan-2-one and pentan-3-one (a mixture)"): both drawn,
+     side by side (review ochem3, M7). */
   function structSvg(m, label){
+    if(m && m.f2){
+      var a1 = structSvg({ f: m.f, stereo: m.stereo, name: m.name }, (label || m.name)),
+        a2 = structSvg({ f: m.f2, name: m.name }, (label || m.name));
+      return a1 && a2 ? '<span class="sy-mix">' + a1 + '<span class="sy-mix__and" aria-hidden="true">+</span>' + a2 + '</span>' : a1;
+    }
     if(!m || !m.f || !B || !MolR || !Chem) return '';
     var key = JSON.stringify(m.f) + '|' + (m.stereo || '');
     if(drawCache[key] === undefined){
@@ -1358,23 +1362,34 @@
   }
   function orderTask(){
     if(!ORD.q) return { kicker: 'Test yourself', title: 'Which order?', todo: 'Press New problem to start.' };
-    var P = ORD.q.P;
+    var q = ORD.q;
     if(!ORD.got) return { kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: 'Which reagent goes first?',
-      todo: 'Both steps are needed to make ' + P.targetMol.m.name + ' from ' + P.start.mol.name + '. Only one order works.' };
+      todo: 'Both reagents work on ' + q.start.name + ', in either order. Only one order makes ' + q.target.name + '.' };
     return { kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: ORD.got.ok ? 'Right.' : 'Not this time.',
-      tone: ORD.got.ok ? 'good' : 'bad', todo: rxText(ORD.q.first.e) + ' goes first.' };
+      tone: ORD.got.ok ? 'good' : 'bad', todo: rxText(q.first.e) + ' goes first.' };
   }
+  function oMol(m, label){
+    return '<div class="sy2-q__m">' + (structSvg(m, m.name) || '<span class="tformula">' + esc(m.text || '') + '</span>') +
+      '<span class="sy2-q__nm">' + (label ? '<span class="sy2-q__k">' + esc(label) + '</span> ' : '') + esc(m.name) + '</span></div>';
+  }
+  function oArrow(t){
+    return '<div class="sy2-q__arrow"><span class="sy2-q__rx">' + t + '</span>' +
+      '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h72M68 2.5 76 7l-8 4.5"/></svg></div>';
+  }
+  /* Before the pick: the start, "1. ? 2. ?", the target. After it: both orders, each drawn step by step, the one
+     that works first (review ochem3, should fix 8: no empty panel, and the step-1 molecule of BOTH orders). */
   function renderOrder(){
     var q = ORD.q;
     if(!q || !stages.order) return;
-    var P = q.P, got = ORD.got;
-    stages.order.innerHTML = '<div class="sy2-q"><div class="sy2-q__row">' +
-      '<div class="sy2-q__m">' + structSvg(P.start.mol, P.start.mol.name) + '<span class="sy2-q__nm">' + esc(P.start.mol.name) + '</span></div>' +
-      '<div class="sy2-q__arrow"><span class="sy2-q__rx">1. ? &nbsp; 2. ?</span>' +
-        '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h72M68 2.5 76 7l-8 4.5"/></svg></div>' +
-      '<div class="sy2-q__m">' + structSvg(P.targetMol.m, P.targetMol.m.name) + '<span class="sy2-q__nm">' + esc(P.targetMol.m.name) + '</span></div>' +
-      '</div>' + (got ? '<div class="sy2-q__row is-made"><div class="sy2-q__m">' + structSvg(q.first.next.mol, q.first.next.mol.name) +
-        '<span class="sy2-q__nm">After step 1: ' + esc(q.first.next.mol.name) + '</span></div></div>' : '') + '</div>';
+    var got = ORD.got;
+    var html = '<div class="sy2-q' + (got ? ' is-done' : '') + '"><div class="sy2-q__row">' + oMol(q.start, 'Start:') + oArrow('1. ? &nbsp; 2. ?') + oMol(q.target, 'Make:') + '</div>';
+    if(got){
+      html += '<p class="sy2-q__h is-good">' + esc(rxText(q.first.e)) + ' first</p><div class="sy2-q__row is-made">' +
+        oArrow('1. ' + esc(rxText(q.first.e))) + oMol(q.first.next.mol) + oArrow('2. ' + esc(rxText(q.second.e))) + oMol(q.target) + '</div>' +
+        '<p class="sy2-q__h is-bad">' + esc(rxText(q.second.e)) + ' first</p><div class="sy2-q__row is-made is-wrongway">' +
+        oArrow('1. ' + esc(rxText(q.second.e))) + oMol(q.wrong.mid) + oArrow('2. ' + esc(rxText(q.first.e))) + oMol(q.wrong.end) + '</div>';
+    }
+    stages.order.innerHTML = html + '</div>';
     var host = chipHost.order;
     host.innerHTML = '';
     ORD.shown.forEach(function(st){
@@ -1392,7 +1407,7 @@
         el.Why.innerHTML = orderWhy();
         studio.done({ kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: got.ok ? 'Right.' : 'Not this time.',
           tone: got.ok ? 'good' : 'bad',
-          text: rxText(q.first.e) + ' first gives ' + q.first.next.mol.name + '; then ' + rxText(q.second.e) + ' gives ' + P.targetMol.m.name + '.',
+          text: rxText(q.first.e) + ' first gives ' + q.first.next.mol.name + '; then ' + rxText(q.second.e) + ' gives ' + q.target.name + '. The other order makes ' + q.wrong.end.name + '.',
           next: { label: 'Next problem', onClick: newOrder },
           links: [{ label: 'Try this one again', onClick: function(){ ORD.got = null; renderOrder(); } }]
             .concat(window.OchemStudioKit ? window.OchemStudioKit.extras({ topic: 'multistep-synthesis', rounds: 5 }) : []) }, 'quiz');
@@ -1400,12 +1415,13 @@
     }
   }
   function orderWhy(){
-    var q = ORD.q, P = q.P;
-    return '<div class="ls-sec"><p class="ls-h">The order that works</p><ol class="sy-steps">' +
-      stepCard(q.first.e, q.first.next.mol.name, 0) + stepCard(q.second.e, P.targetMol.m.name, 1) + '</ol></div>' +
+    var q = ORD.q;
+    return '<div class="ls-sec"><p class="ls-h">Why the order matters</p><p>' + esc(q.why) + '</p></div>' +
+      '<div class="ls-sec"><p class="ls-h">The order that works</p><ol class="sy-steps">' +
+      stepCard(q.first.e, q.first.next.mol.name, 0) + stepCard(q.second.e, q.target.name, 1) + '</ol></div>' +
       '<div class="ls-sec"><p class="ls-h">The other way round</p><p>' +
-      esc(rxText(q.second.e)) + ' on ' + esc(P.start.mol.name) + ': ' +
-      esc(q.why || 'it works, but the route cannot be finished from there.') + '</p></div>';
+      esc(rxText(q.second.e)) + ' on ' + esc(q.start.name) + ' gives ' + esc(q.wrong.mid.name) + '; then ' + esc(rxText(q.first.e)) +
+      ' gives ' + esc(q.wrong.end.name) + ', not ' + esc(q.target.name) + '.</p></div>';
   }
   function answerOrder(st){
     if(ORD.got) return;

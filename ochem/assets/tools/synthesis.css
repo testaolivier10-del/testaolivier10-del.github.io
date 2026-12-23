@@ -82,7 +82,20 @@
 .sy2-q__arrow{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto;}
 .sy2-q__arrow svg{width:72px;height:14px;}
 .sy2-q__arrow path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-.sy2-q__rx{font:800 12px var(--font-ui);color:var(--accent-text);}
+.sy2-q__rx{font:800 12px var(--font-ui);color:var(--accent-text);text-align:center;max-width:120px;}
+/* Which order?: the question sits in the middle of the stage; after the pick, both orders, step by step */
+.sy2-q:not(.is-done){justify-content:center;}
+.sy2-q.is-done{gap:8px;}
+.sy2-q.is-done > .sy2-q__row:first-child .sy2-q__m svg{max-height:120px;}
+.sy2-q__row.is-made .sy2-q__m svg{max-height:110px;}
+.sy2-q__h{margin:4px 0 0;font:900 12.5px var(--font-ui);}
+.sy2-q__h.is-good{color:var(--good-text, var(--good));}
+.sy2-q__h.is-bad{color:var(--bad-text, var(--bad));}
+.sy2-q__k{font-weight:700;color:var(--muted);}
+.sy2-q__row.is-wrongway{opacity:.92;}
+.sy-mix{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;}
+.sy-mix > .scene,.sy-mix > svg{flex:1 1 0;min-width:0;}
+.sy-mix__and{flex:none;font:900 14px var(--font-ui);color:var(--muted);}
 .sy2-dock{display:flex;flex-direction:column;gap:10px;}
 .sy2-dock .tchips{display:flex;flex-wrap:wrap;gap:8px;}
 .sy2-dock .tchip{white-space:normal;text-align:left;max-width:100%;line-height:1.35;}

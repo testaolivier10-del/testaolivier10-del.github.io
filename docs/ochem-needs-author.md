@@ -1499,28 +1499,48 @@ Both tools decide nothing of their own: every road, product, regio and stereo no
 `synthesis-data.js`. What a person should still look at:
 
 1. **The molecule a road is drawn on.** Explore picks the first family with a drawable molecule at the group the
-   road leaves (the order is butane, propane, 2-methylpropane, cyclohexane, 1-phenylethane, benzene, then the
-   rest), and looks the product up in the SAME family. So "2° alcohol → ketone" draws butan-2-ol → butanone, and
-   "alkene + HBr" draws but-2-ene → 2-bromobutane. The chemistry is the graph's; the choice of example is the
-   tool's. For a person to confirm the examples read as the course teaches them.
-2. **"Which way does it go?" pairs.** A question is built where two reagents on the same molecule reach the same
-   oxidation level with different molecules, and at least one of them carries the course's own regio or stereo
-   note (Markovnikov against anti-Markovnikov, acid hydration against hydroboration, Lindlar against Na/NH₃,
-   Zaitsev against Hofmann, syn against anti). Where the two names would make the answer the only longest or only
-   shortest option, a third product of the same molecule is added so the shape of the word gives nothing away; that
-   third one can sit at another level, which makes the question slightly easier than a straight two way call. For a
-   person to say whether the third option should be dropped.
-3. **Two in three "stands out by length" questions are left out of every pool.** Where the chemistry leaves no
-   balanced set of options, the question is kept only if its own id hashes into the quota (`hash % 3`), so the key
-   is the only longest or shortest option in 24%, 19% and 12% of the three pools instead of about 50%. This throws
-   away real questions to keep the drills honest; a person may want a different balance.
+   road leaves whose own substitution pattern passes the road's `needs` (the order is butane, propane,
+   2-methylpropane, cyclohexane, 1-phenylethane, benzene, then the rest), and looks the product up in the SAME
+   family. So "2° alcohol → ketone" draws butan-2-ol → butanone, and "alkene + HBr" draws but-2-ene →
+   2-bromobutane. The roads one skeleton cannot answer (a C–C bond made or broken, a second molecule joined, and
+   the ester and ether roads the families name only in general) are written out in
+   `ochem/assets/tools/reagent-roadmap-examples.js`, each with a start, the generic reagent it uses here
+   ("CH₃MgBr", "CH₃COCl"), the real product and anything that leaves without being drawn ("and CHI₃", "and CO₂").
+   The chemistry is the graph's; the choice of example is the tool's, and the 60-odd written rows were read once by
+   the builder and checked by the tests for carbon count. **For a person to read those rows** and confirm the
+   examples are the ones the course teaches.
+2. **"Which way does it go?" is written out** (`reagent-roadmap-examples.js`, since the 2026-12-23 review): 123
+   problems in ten kinds, each a regio or stereo call with every option an isomer of the key. Two things in it are
+   for a person. **The stereoisomers of a chain are named, not drawn with wedges** ("meso-butane-2,3-diol", "(±)-
+   butane-2,3-diol, racemic", "(R)-2-bromobutane"): the course's builder draws a cis double bond and a cis or trans
+   pair on a ring, but it has no wedge on a chain, so those 30-odd problems ask the student to read a name. A person
+   may want them drawn instead (that needs wedges in `mol-builder.js`), or dropped. And the **ortho/para keys name
+   the para product with the ortho one in brackets** ("4-nitrotoluene (and 2-nitrotoluene)") and draw both: that is
+   the honest answer, but it makes the key the longer option in those seven problems.
+3. **Two in three "stands out by length" questions are left out of the two generated pools.** Where the chemistry
+   leaves no balanced set of options, the question is kept only if its own id hashes into the quota (`hash % 3`), so
+   the key is the only longest or shortest option in 24% of Name the reagent and 17% of Name the product instead of
+   about 50%. This throws away real questions to keep the drills honest; a person may want a different balance.
+   "Which way does it go?" is written and not filtered: its key is the only longest or shortest option in 33% of the
+   123, which is what naming a stereoisomer costs (cis against trans, meso against racemic).
 4. **SN1 / SN2 / E1 / E2 is taught by the map, not by a drill.** The roads carry it (a 3° halide has no SN2 road;
    each road is named for its mechanism and says what substrate it needs), and the Reaction Predictor and the Arrow
    Pusher own the competition grid with base strength and solvent. For a person to confirm that is where it belongs.
 5. **The Synthesis Trainer's generated pool now runs over every family and to five steps** (795 problems). Each is
    proved on the router and replayed in the tests, but the five step routes on the smaller skeletons were not read
    one by one by a person.
-6. **"Which order?" keeps only the pairs where the second reagent first is not a step at all, or leaves the target
-   unreachable.** The reason the student is given is the engine's own verdict. Where the engine says "it reacts,
-   but the map does not draw what it makes" the question is dropped rather than explained.
-- **Status:** open (review).
+6. **"Which order?" is written out** (`ochem/assets/tools/synthesis-order.js`, since the review): 104 pairs where
+   both reagents really react with the start and only one order makes the target, every one of them a directing
+   group trap (a halogen or an alkyl group against a meta director; KMnO₄ before or after nitration or
+   halogenation; the Clemmensen reduction before or after halogenation; nitration or acetylation before reducing to
+   an aniline). Two things for a person: the ortho/para steps are keyed on the **para product alone**, with the
+   ortho isomer named only in the reason, which is the usual exam convention but not the whole truth; and
+   bromination of acetanilide is written as Br₂ in acetic acid (no Lewis acid), which is how the course writes it
+   but is not the same reagent as the Br₂, FeBr₃ in the problems beside it.
+7. **Seven roads are drawn on a start the course writes as text, not a structure** (the epoxides, and the
+   diazonium salt): the builder has no epoxide or diazonium drawing, so the card shows "CH₃CH–CH₂, closed by an O
+   bridge". For a person to say whether those are worth drawing.
+8. **Routes out of an ether or an ester, and routes that cross skeletons** (a 2° halide to a 3° halide) have no one
+   molecule that can walk them, so the route tab names those steps by their groups. About four routes in ten are
+   like this; the other six are walked on a real molecule throughout.
+- **Status:** open (review fixes made 2026-12-23; these eight points are for a person).

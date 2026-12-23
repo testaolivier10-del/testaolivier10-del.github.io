@@ -241,7 +241,14 @@
         return out;
       }
       if(S.tab === 'step'){
-        roadsFrom(S.at).forEach(function(p){ out[p.from + '>' + p.to] = { cls: 'is-out', tag: tagOf(p), road: p }; });
+        var outs = roadsFrom(S.at), tg = outs.map(tagOf);
+        outs.forEach(function(p, i){
+          /* Two roads with the same reagent (HX to the 2° and to the 3° halide, O₃ to three groups) would carry
+             two identical pills: each says where it goes instead. */
+          var t = tg[i];
+          if(tg.filter(function(x){ return x === t; }).length > 1) t = dupTag(p);
+          out[p.from + '>' + p.to] = { cls: 'is-out', tag: t, road: p };
+        });
         roadsInto(S.at).forEach(function(p){ var k = p.from + '>' + p.to; if(!out[k]) out[k] = { cls: 'is-in', road: p }; });
         if(S.road) { var k2 = S.road.from + '>' + S.road.to; if(out[k2]) out[k2].cls = 'is-on'; }
       } else {
@@ -249,6 +256,11 @@
         if(r) r.steps.forEach(function(st, i){ out[st.from + '>' + st.to] = { cls: i < S.step ? 'is-done' : (i === S.step ? 'is-on' : 'is-route'), tag: st.tag, n: i + 1, road: roadOf(st.from, st.to) }; });
       }
       return out;
+    }
+    function dupTag(p){
+      var e = p.edges[0], r = (e.keys || []).map(function(k){ var x = D.reagent(k); return x ? x.name : ''; }).filter(Boolean)[0] || e.rx[0];
+      r = String(r).replace(/\s*\(.*\)\s*$/, '');
+      return r + ' → ' + H.lc(GN[p.to] || H.nodeName(p.to));
     }
     function tagOf(p){
       // what rides the road: the reagent of its one reaction, or how many reactions share it
@@ -334,9 +346,31 @@
         }
         var name = GN[n.id] || n.name;
         if(nm.textContent !== name) nm.textContent = name;
-        nm.style.fontSize = f1(clamp(w * 0.105, 11, 14.5)) + 'px';
-        var pm = el.querySelector('.rr2-card__f');
-        if(pm) pm.style.fontSize = f1(clamp(w * 0.13, 11, 17)) + 'px';
+        /* A name or formula wider than its card is never cut (review ochem3, should fix 5): it takes a smaller
+           size, down to 11 px, and then a second line. */
+        var fit = el._fit, pm = el.querySelector('.rr2-card__f');
+        if(fit && Math.abs(fit.w - w) < 2 && fit.shape === want){
+          nm.style.fontSize = fit.n; nm.classList.toggle('is-2', fit.n2);
+          if(pm){ pm.style.fontSize = fit.f; pm.classList.toggle('is-2', fit.f2); }
+        } else {
+        var nfs = clamp(w * 0.105, 11, 14.5);
+        nm.style.fontSize = f1(nfs) + 'px'; nm.classList.remove('is-2');
+        if(nm.scrollWidth > nm.clientWidth + 1){
+          nfs = Math.max(11, nfs * nm.clientWidth / nm.scrollWidth); nm.style.fontSize = f1(nfs) + 'px';
+          if(nm.scrollWidth > nm.clientWidth + 1) nm.classList.add('is-2');
+        }
+        if(pm){
+          var ffs = clamp(w * 0.13, 11, 17);
+          pm.style.fontSize = f1(ffs) + 'px'; pm.classList.remove('is-2');
+          var room = pic.clientWidth - 4;
+          if(room > 0 && pm.scrollWidth > room){
+            ffs = Math.max(11, ffs * room / pm.scrollWidth); pm.style.fontSize = f1(ffs) + 'px';
+            if(pm.scrollWidth > room) pm.classList.add('is-2');
+          }
+        }
+        el._fit = { w: w, shape: want, n: nm.style.fontSize, n2: nm.classList.contains('is-2'),
+          f: pm ? pm.style.fontSize : '', f2: pm ? pm.classList.contains('is-2') : false };
+        }
         cardBoxes[n.id] = { l: s[0] - w / 2, t: s[1] - h / 2, r: s[0] + w / 2, b: s[1] + h / 2 };
         // state: where we are, where a route starts and ends, what a lit road joins
         var cls = '';
@@ -386,6 +420,11 @@
       }
       Object.keys(pillEl).forEach(function(k){ if(keys.indexOf(k) < 0){ pillEl[k].remove(); delete pillEl[k]; } });
       var taken = [], leads = [];
+      // the "Whole map" button is a fixed obstacle: no reagent sits under it (review ochem3, should fix 5)
+      if(!zoomBtn.hidden && zoomBtn.offsetWidth){
+        var zb = zoomBtn.getBoundingClientRect(), pb = pills.getBoundingClientRect();
+        taken.push({ l: zb.left - pb.left - 4, t: zb.top - pb.top - 4, r: zb.right - pb.left + 4, b: zb.bottom - pb.top + 4 });
+      }
       keys.forEach(function(k){
         var hit = lit[k], p = hit.road, g = p && geo(p.from, p.to);
         if(!g) return;
@@ -538,24 +577,35 @@
       }
       cardBox.style.left = f1(best.x) + 'px'; cardBox.style.top = f1(best.y) + 'px';
     }
-    function showRx(p, e, prodMol, startMol){
-      var why = H.why(e), nm = e.name;
+    /* The card shows one reaction of the road; a road with several ("3 reagents") steps through all of them. */
+    function showRx(p, e, prodMol, startMol, rx){
+      var why = H.why(e), nm = e.name, n = p.edges.length, k = p.edges.indexOf(e);
       cardBox.innerHTML =
         '<div class="rr2-rx__head"><span class="rr2-rx__t">' + esc(nm) + '</span>' +
+          (n > 1 ? '<button type="button" class="tchip rr2-rx__more" aria-label="Show the next reaction on this road">' +
+            'Reaction ' + (k + 1) + ' of ' + n + ' &rsaquo;</button>' : '') +
           '<button type="button" class="rr2-rx__x" aria-label="Close the reaction">&times;</button></div>' +
         '<div class="rr2-rx__row">' +
           '<div class="rr2-rx__m">' + (startMol.html || '<span class="rr2-rx__txt">' + esc(startMol.text || '') + '</span>') +
             '<span class="rr2-rx__nm">' + esc(startMol.name) + '</span></div>' +
           '<div class="rr2-rx__arrow"><span class="rr2-rx__rx">' + H.rxHtml(e) + '</span>' +
+            (rx && rx.w ? '<span class="rr2-rx__w">here: ' + esc(rx.w) + '</span>' : '') +
             '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h72M68 2.5 76 7l-8 4.5" /></svg></div>' +
           '<div class="rr2-rx__m is-prod">' + (prodMol.html || '<span class="rr2-rx__txt">' + esc(prodMol.text || '') + '</span>') +
-            '<span class="rr2-rx__nm">' + esc(prodMol.name) + '</span></div>' +
+            '<span class="rr2-rx__nm">' + esc(prodMol.name) + (rx && rx.by ? ' <small>(' + esc(rx.by) + ')</small>' : '') + '</span></div>' +
         '</div>' +
         (why ? '<p class="rr2-rx__why">' + esc(why) + '</p>' : '');
       cardBox.hidden = false;
       cardBox.style.width = '';
       if(L && L.phone) setTimeout(function(){ if(!cardBox.hidden) setCam(focusIds(), true); }, 0);
       cardBox.querySelector('.rr2-rx__x').addEventListener('click', function(){ closeRx(); });
+      var more = cardBox.querySelector('.rr2-rx__more');
+      if(more) more.addEventListener('click', function(){
+        var e2 = p.edges[(k + 1) % n], x2 = H.roadEx(e2), s2 = shown(x2.start), p2 = shown(x2.prod);
+        showRx(p, e2, p2, s2, x2);
+        stepWords(p, e2, s2, p2);
+        var b2 = cardBox.querySelector('.rr2-rx__more'); if(b2) try{ b2.focus({ preventScroll: true }); }catch(x){}
+      });
       if(!K.reduced()){ cardBox.classList.remove('is-in'); void cardBox.offsetWidth; cardBox.classList.add('is-in'); }
       placeRxCard();
     }
@@ -570,9 +620,7 @@
     /* ---- the molecule at a station, for one skeleton -----------------------------------------------------
        The family is chosen from the group a road LEAVES and then kept, so the start and the product are two
        molecules of the same carbon skeleton (that is what makes the regiochemistry real). */
-    function shown(m){ return { name: m.name, text: m.text, generic: !!m.generic, html: m.f ? H.mol(m.f, m.name) : '' }; }
-    function molFrom(group, set){ var p = H.pickFam(group, set); return { fam: p.fam, mol: shown(p.m) }; }
-    function molIn(fam, group, set, e, prevSet){ return shown(H.inFam(fam, group, set, e, prevSet)); }
+    function shown(m){ return { name: m.name, text: m.text, generic: !!m.generic, html: m.f ? H.molHtml(m) : '' }; }
 
     /* ---- tab 1: one step --------------------------------------------------------------------------------- */
     function tapStation(id){
@@ -600,10 +648,10 @@
       hideCue();
       if(S.tab === 'route'){ return; }
       S.road = p;
-      // which reaction of the road: the one the student is most likely to mean (the first the data lists)
-      var e = p.edges[0];
-      var set = R.patternsOf(p.from), ns = R.through(e, set);
-      var fm = molFrom(p.from, set), startMol = fm.mol, prodMol = molIn(fm.fam, p.to, ns, e, set);
+      // which reaction of the road: the first the data lists (the card steps through the others); drawn on a
+      // molecule that can really take it, with the product it really gives (H.roadEx)
+      var e = p.edges[0], rex = H.roadEx(e);
+      var startMol = shown(rex.start), prodMol = shown(rex.prod);
       // the molecule travels the road, and the product is only named once it arrives
       cardBox.hidden = true;
       S.travel = { from: p.from, to: p.to, t: 0 };
@@ -617,7 +665,7 @@
         else {
           S.travel = null; paint();
           cause.el.classList.remove('is-wait');
-          showRx(p, e, prodMol, startMol);
+          showRx(p, e, prodMol, startMol, rex);
           S.at = p.to;
           setCam(focusIds());
           stepWords(p, e, startMol, prodMol);
@@ -637,11 +685,16 @@
       }
       var res = routeCache.res;
       if(!res.shortest.length) return null;
-      var r = res.shortest[S.pick % res.shortest.length];
-      // a hop is every reaction that joins the same two groups on this route: the first is the one shown
-      return { nodes: r.nodes, count: res.shortest.length, len: res.length,
-        steps: r.hops.map(function(alts, i){ var e = alts[0];
-          return { from: r.nodes[i], to: r.nodes[i + 1], e: e, alts: alts, tag: H.edgeTag(e) }; }) };
+      /* The routes a real molecule can walk all the way come first (review ochem3, M2), then the rest; a hop is
+         every reaction that joins the same two groups, and the one shown is the one the molecule can take. */
+      if(!routeCache.walks){
+        routeCache.walks = res.shortest.slice(0, 60).map(function(rr, i){ return { r: rr, w: H.routeMols(rr), i: i }; });
+        routeCache.walks.sort(function(a, b){ return (b.w.full - a.w.full) || (a.i - b.i); });
+      }
+      var pickW = routeCache.walks[S.pick % routeCache.walks.length], r = pickW.r, wk = pickW.w;
+      return { nodes: r.nodes, count: routeCache.walks.length, len: res.length, walk: wk,
+        steps: r.hops.map(function(alts, i){ var e = wk.edges[i] || alts[0];
+          return { from: r.nodes[i], to: r.nodes[i + 1], e: e, alts: alts, tag: H.edgeTag(e), mol: wk.mols[i + 1], w: wk.w[i], by: wk.by[i] }; }) };
     }
     function syncRouteRow(){
       var r = route();
@@ -716,18 +769,17 @@
         return;
       }
       if(S.step === 0){
-        cause.set([{ t: GN[S.from] || H.nodeName(S.from), role: 'here' }, { t: r.steps.length + (r.steps.length === 1 ? ' step' : ' steps'), role: 'rx' },
+        cause.set([{ t: r.walk.mols[0].generic ? (GN[S.from] || H.nodeName(S.from)) : r.walk.mols[0].name, role: 'here' }, { t: r.steps.length + (r.steps.length === 1 ? ' step' : ' steps'), role: 'rx' },
           { t: GN[S.to] || H.nodeName(S.to), role: 'prod' }]);
         say(H.nodeName(S.from) + ' to ' + H.lc(H.nodeName(S.to)) + ' in ' + r.steps.length + (r.steps.length === 1 ? ' step' : ' steps') + '. Slide the bar to walk it.');
       } else {
-        var st = r.steps[S.step - 1], set = setAt(r, S.step - 1);
-        var m = molIn(molFrom(r.nodes[0], R.patternsOf(r.nodes[0])).fam, st.to, R.through(st.e, set), st.e, set);
+        var st = r.steps[S.step - 1], m = st.mol;
         var parts = [{ t: st.tag, role: 'rx' }];
         var w = H.shortWhy(st.e);
         if(w) parts.push({ t: w, role: 'how' });
         parts.push({ t: m.name, role: 'prod' });
         cause.set(parts, 'Step ' + S.step + ' of ' + r.steps.length + ':');
-        say('Step ' + S.step + ': ' + st.e.name + ' with ' + H.rxText(st.e) + ' gives ' + m.name + '.');
+        say('Step ' + S.step + ': ' + (S.step === 1 ? r.walk.mols[0].name + ', ' : '') + st.e.name + ' with ' + H.rxText(st.e) + (st.w ? ' (here ' + st.w + ')' : '') + ' gives ' + m.name + '.');
         if(S.step === r.steps.length) setTimeout(function(){ if(S.step === r.steps.length && S.tab === 'route') cause.take(TAKE); }, 1500);
       }
     }
