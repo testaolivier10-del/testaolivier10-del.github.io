@@ -128,8 +128,8 @@
       g.floor = H - (g.ph ? 22 : 30);
       if(st.tab === 'spin'){
         // the wheel left of center, the strip graph to its right (below it on a phone)
-        g.Rpx = g.ph ? rcl((H - 330) / 2, 64, W * 0.3) : Math.min(H * 0.30, 170);
-        g.cx = g.ph ? W * 0.54 : Math.min(W * 0.34, W * 0.5 - 60); g.cy = g.ph ? 50 + g.Rpx + 50 : H * 0.47;
+        g.Rpx = g.ph ? rcl((H - 330) / 2, 64, W * 0.3) : Math.min(H * 0.29, 170);
+        g.cx = g.ph ? W * 0.54 : Math.min(W * 0.34, W * 0.5 - 60); g.cy = g.ph ? 50 + g.Rpx + 50 : Math.max(H * 0.5, g.Rpx + 112);
         g.ppm = g.Rpx / WH.R;
         if(g.ph){ g.gl = 50; g.gr = W - 18; g.gt = g.cy + g.Rpx + 80; g.gb = g.floor - 42; }
         else { g.gl = g.cx + g.Rpx + 110; g.gr = W - 30; g.gt = Math.max(70, H * 0.22); g.gb = H * 0.66; }
@@ -284,11 +284,11 @@
       labs.push({ s: 'I ' + g3(s.I) + ' kg·m²', x: g.ph ? g.cx + g.Rpx * 0.45 : g.cx, y: g.cy + g.Rpx + (g.ph ? 24 : 60), anchor: g.ph ? 'start' : 'middle', cls: 'is-i' });
       var ax0 = g.cx + (g.Rpx + 30) * Math.cos(a0), ay0 = g.cy + (g.Rpx + 30) * Math.sin(a0);
       labs.push({ s: 'ω ' + g3(s.om) + ' rad/s', x: ax0 - 6, y: ay0 + 14, anchor: 'end', cls: 'is-w', fixed: true });
-      labs.push({ s: 'L = Iω = ' + g3(s.L) + ' kg·m²/s', x: ax0 - 6, y: ay0 + 32, anchor: 'end', cls: 'is-L', fixed: true });
+      labs.push({ s: 'L = Iω = ' + g3(s.L) + ' kg·m²/s', x: ax0 - 6, y: ay0 + 36, anchor: 'end', cls: 'is-L', fixed: true });
       labs.push({ s: 'ω (rad/s)', x: g.gl - 30, y: g.gt - 20, cls: 'is-ax', fixed: true });
       labs.push({ s: 't (s)', x: g.gr, y: g.gb + 36, anchor: 'end', cls: 'is-ax', fixed: true });
       labs.push({ s: 'push', x: (Xt(0) + Xt(WH.PUSH)) / 2, y: g.gb - 8, anchor: 'middle', cls: 'is-band', fixed: true });
-      labs.push({ s: 'slope α = ' + g3(sAt.al) + ' rad/s²', x: Xt(WH.PUSH * 0.5) + 10, y: Yw(sAt.om * 0.5) - 12, anchor: 'end', cls: 'is-al' });
+      labs.push({ s: 'slope α = ' + g3(sAt.al) + ' rad/s²', x: Xt(0) + 6, y: g.gt + 16, cls: 'is-al', fixed: true });
       title.textContent = 'A wheel, rotational inertia ' + g3(s.I) + ' kilogram square meters, pushed at its rim with ' + M.fixed(c.F, 1) + ' newtons for one second: torque ' + g3(s.tau) + ' newton meters, angular acceleration ' + g3(sAt.al) + ' radians per second squared. At ' + M.fixed(t, 2) + ' seconds: angular velocity ' + g3(s.om) + ' radians per second, angular momentum ' + g3(s.L) + '.';
       return labs;
     }
