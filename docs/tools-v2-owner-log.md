@@ -1345,3 +1345,4 @@ in each tool's brief.
 | 2026-12-23 | BC Integration methods | Review fixes: e^(−x) out to ∞ stops at b = 12 (the area never prints as 1); "down to 0" b is a two-figure number; F(b) in the improper solutions printed by hand; ∫ ln x dx parts options without a notation-only distractor | Review must fixes 1-4; the brief's own print rule | review |
 | 2026-12-23 | BC Polar lab | Area between deepened (227 problems, 109 areas, 7 meeting angles: new limaçon against a ± b/2 family, different second circles, k up to 6); the (R − r)² slip now fires and prints with parentheses; θ + 3 cos θ stops at 5π/6; angle names keep off the curves | Review should fixes | review |
 | 2026-12-23 | BC Parametric motion | Home and End land on the ends (2π, not 6.28) | Review should fix | review |
+| 2026-12-23 | AP Calc BC integration methods | 'Which method' u-substitution problems no longer print a 1 before x when k = 1 (recheck finding); the TeX scan now catches '1x'. |

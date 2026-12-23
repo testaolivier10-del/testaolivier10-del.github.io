@@ -434,13 +434,13 @@
     var xnT = n === 1 ? 'x' : 'x^' + n, np = n + 1;
     return [
       { m: 'sub', tex: 'x^2(x^3 + ' + cc + ')^4', f: 'x^2*(x^3 + ' + cc + ')^4', F: '(x^3 + ' + cc + ')^5/15', inner: 'x^3 + ' + cc, ftex2: '\\frac{(x^3 + ' + cc + ')^5}{15}', dom: [-1.5, 1.5], noFrac: true },
-      { m: 'sub', tex: k + 'x\\sqrt{x^2 + ' + c + '}', f: k + '*x*sqrt(x^2 + ' + c + ')', F: fstr(k, 3) + '*(x^2 + ' + c + ')^(3/2)', inner: 'x^2 + ' + c, ftex2: ctex(k, 3, '(x^2 + ' + c + ')^{3/2}', true), dom: [-3, 3], noFrac: true, trap: 'parts' },
+      { m: 'sub', tex: (k === 1 ? '' : k === -1 ? '-' : k) + 'x\\sqrt{x^2 + ' + c + '}', f: k + '*x*sqrt(x^2 + ' + c + ')', F: fstr(k, 3) + '*(x^2 + ' + c + ')^(3/2)', inner: 'x^2 + ' + c, ftex2: ctex(k, 3, '(x^2 + ' + c + ')^{3/2}', true), dom: [-3, 3], noFrac: true, trap: 'parts' },
       { m: 'parts', tex: 'x\\cos(' + K + 'x)', f: 'x*cos(' + K + '*x)', F: 'x*sin(' + K + '*x)/' + K + ' + cos(' + K + '*x)/' + (K * K), ftex2: '\\frac{x\\sin(' + K + 'x)}{' + K + '} + \\frac{\\cos(' + K + 'x)}{' + (K * K) + '}', dom: [-3, 3], trap: 'sub' },
       { m: 'parts', tex: xnT + '\\ln x', f: (n === 1 ? 'x' : 'x^' + n) + '*ln(x)', F: 'x^' + np + '*ln(x)/' + np + ' - x^' + np + '/' + (np * np), ftex2: '\\frac{x^{' + np + '}}{' + np + '}\\ln x - \\frac{x^{' + np + '}}{' + (np * np) + '}', dom: [0.3, 3], trap: 'sub' },
       { m: 'pf', tex: '\\frac{' + gnum + '}{' + gden(gp) + gden(gq) + '}', f: '(' + gnumS + ')/(' + (gp === 0 ? 'x' : '(' + lin(gp) + ')') + '*' + (gq === 0 ? 'x' : '(' + lin(gq) + ')') + ')', F: gA + '*ln(abs(' + lin(gp) + ')) + ' + gB + '*ln(abs(' + lin(gq) + '))', ftex2: ctex(gA, 1, '\\ln|' + lin(gp) + '|', true) + ctex(gB, 1, '\\ln|' + lin(gq) + '|', false), dom: [gp - 2.5, gq + 2.5], p: gp, q: gq, A: gA, B: gB, trap: 'sub' },
       { m: 'alg', tex: '\\frac{x^3 + ' + cc + '}{x^2}', f: '(x^3 + ' + cc + ')/x^2', F: 'x^2/2 - ' + cc + '/x', ftex2: '\\frac{x^2}{2} - \\frac{' + cc + '}{x}', dom: [0.3, 3], terms: [[1, 1], [cc, -2]], trap: 'pf' },
       { m: 'sub', tex: 'xe^{x^2}', f: 'x*e^(x^2)', F: 'e^(x^2)/2', inner: 'x^2', outer: 'e^u', ftex2: '\\frac{1}{2}e^{x^2}', dom: [-1.5, 1.5] },
-      { m: 'sub', tex: k + 'x\\cos(x^2)', f: k + '*x*cos(x^2)', F: fstr(k, 2) + '*sin(x^2)', inner: 'x^2', ftex2: ctex(k, 2, '\\sin(x^2)', true), dom: [-1.5, 1.5] },
+      { m: 'sub', tex: (k === 1 ? '' : k === -1 ? '-' : k) + 'x\\cos(x^2)', f: k + '*x*cos(x^2)', F: fstr(k, 2) + '*sin(x^2)', inner: 'x^2', ftex2: ctex(k, 2, '\\sin(x^2)', true), dom: [-1.5, 1.5] },
       { m: 'sub', tex: '\\frac{x}{x^2 + ' + c + '}', f: 'x/(x^2 + ' + c + ')', F: 'ln(x^2 + ' + c + ')/2', inner: 'x^2 + ' + c, ftex2: '\\frac{1}{2}\\ln(x^2 + ' + c + ')', dom: [-3, 3], trap: 'pf' },
       { m: 'sub', tex: '\\frac{\\ln x}{x}', f: 'ln(x)/x', F: 'ln(x)^2/2', inner: 'ln(x)', ftex2: '\\frac{(\\ln x)^2}{2}', dom: [0.3, 4], trap: 'parts' },
       { m: 'sub', tex: '\\sin x\\cos^2 x', f: 'sin(x)*cos(x)^2', F: '-cos(x)^3/3', inner: 'cos(x)', ftex2: '-\\frac{\\cos^3 x}{3}', dom: [-3, 3], trap: 'parts' },

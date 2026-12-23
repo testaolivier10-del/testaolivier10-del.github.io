@@ -170,7 +170,7 @@ test('integration-methods, must fix 3: every printed b gives the printed area', 
 });
 
 test('integration-methods, must fix 4: every TeX string prints cleanly (thousands of seeds), and F(b) is the key', () => {
-  const BAD = [[/[-+]\s+-(?!\s*\\infty)|-\s+\+/, 'double sign'], [/(^|[^\d.\w}])1\s*\\(ln|sin|cos|pi|sqrt)\b/, '1 coefficient'], [/(^|[^\d.\w}])1\s*[a-z]\^/, '1 coefficient'],
+  const BAD = [[/[-+]\s+-(?!\s*\\infty)|-\s+\+/, 'double sign'], [/(^|[^\d.\w}])1\s*\\(ln|sin|cos|pi|sqrt)\b/, '1 coefficient'], [/(^|[^\d.\w}])1\s*[a-z]\^/, '1 coefficient'], [/(^|[^\d.\w}^{])1x(?![\d^])/, '1 coefficient on x'],
     [/\^\{-?1\s*[a-z]\}/, 'power 1 in an exponent'], [/[a-z]\^\{1\}/, '^{1}'], [/(=|\{|^)\s*\\,/, 'stray thin space'], [/\\,\s*(\}|$)/, 'trailing thin space'],
     [/\\left\(\s*-?\d+\s*\\right\)/, 'a number in parentheses'], [/(^|[\s=])\(-?\d+(\/\d+)?\)/, 'a number in parentheses'], [/\*/, 'a star'],
     [/[-+]\s*0(?![.\d])/, 'a zero term'], [/\b0[a-z\\]/, 'a 0 coefficient'], [/=\s*\\approx/, '= ≈']];
