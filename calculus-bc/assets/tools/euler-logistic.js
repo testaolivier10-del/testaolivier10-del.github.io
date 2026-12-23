@@ -190,7 +190,7 @@
       }
       var Lg = LG(), wide = W >= 820;
       G.pond = wide ? { cx: W * 0.25, cy: H * 0.42, rx: W * 0.21, ry: H * 0.3 } : { cx: W / 2, cy: phone ? 108 : 120, rx: W * 0.44, ry: phone ? 84 : 96 };
-      var gx = wide ? W * 0.52 : (phone ? 44 : 56), gw = wide ? W - gx - 24 : W - gx - (phone ? 14 : 24);
+      var gx = wide ? W * 0.52 : (phone ? 44 : 56), gw = W - gx - 28;
       var top2 = wide ? 26 : G.pond.cy + G.pond.ry + 34;
       var avail = H - top2 - (wide ? 30 : 40), hP = Math.round(avail * 0.56);
       G.gP = { l: gx, r: gx + gw, t: top2, b: top2 + hP };
@@ -265,12 +265,12 @@
       if(done && V.ok){ var xe = G.sx(V.xEnd); at(E.gapl, { d: 'M' + f1(xe + 6) + ' ' + f1(G.sy(Rn.rows[Rn.n].y)) + 'h6V' + f1(G.sy(trueY(V.xEnd))) + 'h-6' }); } else at(E.gapl, { d: '' });
       // knob boxes, then words
       boxes.push([stepX(st.si) - 18, G.trackY - 18, stepX(st.si) + 18, G.trackY + 18], [G.sx(st.x0) - 16, G.sy(st.y0) - 16, G.sx(st.x0) + 16, G.sy(st.y0) + 16]);
-      if(E.rrNow){ var q = E.rrNow; put('run', 'is-run', 'Δx = ' + dv(Rn.h), [[(q[0] + q[2]) / 2, Math.max(q[1], q[3]) + G.fs + 6], [(q[0] + q[2]) / 2, q[1] - 8]]); put('rise', 'is-rise', 'Δy = ' + dv(Rn.rows[0].dy), [[q[2] + 8, (q[1] + q[3]) / 2 + 4, 'start'], [q[2] - 8, (q[1] + q[3]) / 2 + 4, 'end']]); }
+      statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]]); });
+      if(E.rrNow){ var q = E.rrNow; put('run', 'is-run', 'Δx = ' + dv(Rn.h), [[(q[0] + q[2]) / 2, Math.max(q[1], q[3]) + G.fs + 6], [(q[0] + q[2]) / 2, q[1] - 8], [(q[0] + q[2]) / 2, Math.min(q[1], q[3]) - 8], [q[2] + 8, q[1] + G.fs + 6, 'start']]); put('rise', 'is-rise', 'Δy = ' + dv(Rn.rows[0].dy), [[q[2] + 8, (q[1] + q[3]) / 2 + 4, 'start'], [q[2] - 8, (q[1] + q[3]) / 2 + 4, 'end']]); }
       var lx = G.sx(Math.min(x1 - span() * 0.1, d.view.x[1])), ly = trueY(Math.min(x1 - span() * 0.1, d.view.x[1]));
       if(isFinite(ly)) put('leafn', 'is-leaf', 'true solution', [[lx, G.sy(ly) - 12], [lx, G.sy(ly) + G.fs + 10], [lx - 10, G.sy(ly) - 12, 'end']]);
       put('boatn', 'is-boat', 'Euler steps', [[G.sx(Rn.rows[Math.min(Rn.n, Math.max(1, Math.floor(prog)))].x) + 10, G.sy(Rn.rows[Math.min(Rn.n, Math.max(1, Math.floor(prog)))].y) + G.fs + 10, 'start'], [G.sx(st.x0) + 12, G.sy(st.y0) + G.fs + 12, 'start']]);
       put('de', 'el2-de', 'dy/dx = ' + CHIP[st.did], [[g.l + 8, g.t + G.fs + 4, 'start'], [g.r - 8, g.t + G.fs + 4, 'end']]);
-      statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]]); });
       drawTable(Rn, prog, u);
       Ks.place([stepX(0), G.trackY, stepX(4), G.trackY]); Hs.place();
       words();
@@ -365,7 +365,7 @@
         if(!V.ok) return out;
         var gap = Math.abs(rnd(V.yT - V.yE, 3)), under = V.yT > V.yE;
         out.push({ t: nv(gap, 3) + ' ' + (under ? 'below' : 'above') + ' the true ' + nv(V.yT, 3), role: 'leaf' });
-        out.push({ t: V.up ? 'concave up → under' : V.dn ? 'concave down → over' : (under ? 'an underestimate' : 'an overestimate') + ' (concavity changes)', role: under ? 'under' : 'over' });
+        out.push({ t: V.up ? 'concave up → under' : V.dn ? 'concave down → over' : (under ? 'under' : 'over') + ', concavity changes', role: under ? 'under' : 'over' });
         return out;
       }
       var Lg = LG(), t = rnd(st.t, 1), Pp = Pnow(t), r = Lg.k * Pp * (1 - Pp / Lg.L), half = Lg.L / 2, word;

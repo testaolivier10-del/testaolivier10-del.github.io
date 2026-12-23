@@ -275,6 +275,8 @@
       var g = gal(), Z = sumsOf(g), lo = 0, hi = 0, alt = !!g.abs;
       for(var k = 1; k <= Math.max(1, i); k++){ lo = Math.min(lo, Z.S[k]); hi = Math.max(hi, Z.S[k]); }
       if(g.sum != null){ lo = Math.min(lo, g.sum); hi = Math.max(hi, g.sum); }
+      // the alternating bound's bracket at S_N stays on the board
+      if(g.altOK && i >= 1 && i <= NMAX_LIN){ var bb = Math.abs(g.a(g.n0 + idxToN(i))); lo = Math.min(lo, Z.S[i] - bb); hi = Math.max(hi, Z.S[i] + bb); }
       if(alt){ var amax = 0; for(k = 1; k <= Math.max(1, i); k++) amax = Math.max(amax, Z.A[k]); hi = Math.max(hi, Math.min(amax, Math.max(hi, 0.4) * 1.6)); }
       var pad = (hi - lo) * 0.14 || 0.5;
       return [lo < 0 ? lo - pad * 0.6 : 0, hi + pad];
@@ -290,7 +292,7 @@
       part('grid', 'g', 'sl2-grid'); part('cols', 'g', 'sl2-cols'); part('abs', 'path', 'sl2-abs'); part('lim', 'line', 'sl2-limline'); part('brk2', 'path', 'sl2-bound'); part('zero', 'line', 'sl2-zero'); part('cur', 'rect', 'sl2-curcol');
       statics = [];
       [1, 10, 20, 30, 40].forEach(function(i){ statics.push(['n' + i, String(i), G.xi(i), G.trackY + G.fs + 18, 'middle', 'sl2-tick']); });
-      for(var e = 2; e <= 6; e++){ var i2 = 39 + e; if(G.phone && e % 2) continue; statics.push(['n1e' + e, '10' + '⁰¹²³⁴⁵⁶'[e], G.xi(i2), G.trackY + G.fs + 18, 'middle', 'sl2-tick']); }
+      for(var e = 2; e <= 6; e++){ var i2 = 39 + e; if(e % 2) continue; statics.push(['n1e' + e, '10' + '⁰¹²³⁴⁵⁶'[e], G.xi(i2), G.trackY + G.fs + 18, 'middle', 'sl2-tick']); }
       statics.push(['nax', G.phone ? 'n' : 'terms n', g.r, G.trackY - 10, 'end', 'sl2-axl']);
     }
     var statics = [];

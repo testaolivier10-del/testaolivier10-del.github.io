@@ -94,7 +94,7 @@ const agree = (tool) => {
       const legs = [...document.querySelectorAll('.el2-leg.is-new')], lg = legs[legs.length - 1]; if (lg && (Math.abs(+lg.getAttribute('x2') - G.sx(last.x)) > 0.2 || Math.abs(+lg.getAttribute('y2') - G.sy(last.y)) > 0.2)) out.push('the last leg does not end at the table\'s last row');
       const end = [...document.querySelectorAll('.el2-tc.is-end')].pop(); if (end && num(end.textContent) !== +last.y.toFixed(4)) out.push('table end ' + end.textContent);
       knob(T.Ks, T.stepX(st.si), G.trackY, 'steps');
-      if (!/concave up → under|concave down → over|concavity changes/.test(pills[pills.length - 1]) && V.ok) out.push('no over or under');
+      if (!/concave up → under|concave down → over|, concavity changes/.test(pills[pills.length - 1]) && V.ok) out.push('no over or under');
       if (V.up && !/under/.test(pills[pills.length - 1])) out.push('concave up but not under');
       if (V.dn && !/over/.test(pills[pills.length - 1])) out.push('concave down but not over');
     } else {
