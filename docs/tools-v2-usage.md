@@ -201,3 +201,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | macro1 review | 330,822 | 15,744,352 |
 | 2026-12-23 | pcalc3 builder (poly-rational, vectors-matrices) | 695,553 | 16,439,905 |
 | 2026-12-23 | macro1 fix round | 406,741 | 16,846,646 |
+| 2026-12-23 | macro1 recheck | 237,655 | 17,084,301 |
