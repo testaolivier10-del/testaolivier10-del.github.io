@@ -199,7 +199,7 @@ Queue (groups by course; tick when integrated):
 - [x] psych3: appsych-social-influence, appsych-stats-lab
 - [x] hug3: aphug-borders-lab, aphug-city-lab
 - [x] micro1: apmicro-cost-lab, apmicro-firm-market, apmicro-elasticity-lab
-- [ ] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
+- [x] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
 - [ ] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab
 - [ ] macro3: apmacro-indicators-lab, apmacro-graph-studio
 - [ ] micro3: apmicro-game-lab, apmicro-graph-studio

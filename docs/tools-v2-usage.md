@@ -226,3 +226,5 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | macro2 builder (reserves, forex, PPC) | 730,130 | 23,797,634 |
 | 2026-12-23 | macro2 review | 347,504 | 24,145,138 |
 | 2026-12-23 | ochem3 builder (roadmap, synthesis) | 639,360 | 24,784,498 |
+| 2026-12-23 | macro2 fix round | 374,990 | 24,520,128 |
+| 2026-12-23 | macro2 recheck | 256,981 | 24,777,109 |
