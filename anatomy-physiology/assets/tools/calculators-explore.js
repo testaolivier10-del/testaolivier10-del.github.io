@@ -434,8 +434,8 @@
   /* ------------------------------------------------------------------ 4. Breathing: minute and alveolar ventilation */
   (function(){
     var VD = 150;
-    function stripX(rr){ return 70 + (rr - 6) / 24 * 460; }
-    function scaleY(tv){ return 360 - (tv - 200) / 800 * 250; }
+    function stripX(rr){ return 124 + (rr - 6) / 24 * 410; }
+    function scaleY(tv){ return 330 - (tv - 200) / 800 * 230; }
     function lungL(k){ var c = 228; return 'M' + f1(c + 50) + ',132 C' + f1(c - 40 * k) + ',118 ' + f1(c - 92 * k) + ',210 ' + f1(c - 86 * k) + ',' + f1(330 + 14 * (k - 1) * 3) + ' C' + f1(c - 40) + ',' + f1(352 + 20 * (k - 1)) + ' ' + f1(c + 30) + ',' + f1(348 + 20 * (k - 1)) + ' ' + f1(c + 54) + ',322 Z'; }
     function lungR(k){ var c = 372; return 'M' + f1(c - 50) + ',132 C' + f1(c + 40 * k) + ',118 ' + f1(c + 92 * k) + ',210 ' + f1(c + 86 * k) + ',' + f1(330 + 14 * (k - 1) * 3) + ' C' + f1(c + 40) + ',' + f1(352 + 20 * (k - 1)) + ' ' + f1(c - 30) + ',' + f1(348 + 20 * (k - 1)) + ' ' + f1(c - 54) + ',322 Z'; }
     var AIRWAY = 'M300,40 V150 M300,150 L262,182 L236,228 M262,182 L246,250 M236,228 L206,262 M236,228 L228,286 M300,150 L338,182 L364,228 M338,182 L354,250 M364,228 L394,262 M364,228 L372,286';
@@ -502,7 +502,7 @@
         for(var b = 0; b < d.rr; b++){ segs.push({ v: d.vd / 1000, cls: 'd' }); segs.push({ v: d.fresh / 1000, cls: 'f', stripe: true }); }
         var pth = bottlesPaths(geo, mask.VE || mask.VA ? [] : segs);
         sa(R.fd, 'd', pth.d || 'M0,0'); sa(R.ff, 'd', pth.f || 'M0,0'); sa(R.stripes, 'd', pth.stripes || 'M0,0');
-        lab(E, R.lDead, d.vd + ' mL stays in airways', 318, 100, 'start', { alt: [[318, 140, 'start'], [282, 100, 'end']] });
+        lab(E, R.lDead, d.vd + ' mL stays in airways', 318, 100, 'start', { alt: [[590, 100, 'end'], [590, 140, 'end'], [282, 100, 'end'], [590, 60, 'end']] });
         lab(E, R.lFresh, mask.TV ? '? mL to the alveoli' : d.fresh + ' mL to the alveoli', 592, 210, 'end', { alt: [[592, 260, 'end'], [592, 160, 'end'], [300, 330, 'middle']] });
         var wide = E.L.id === 'wide', B = E.B;
         if(wide){
@@ -591,7 +591,7 @@
         if(!mask.C) for(var q = 0; q < d.dots; q++){ var s2 = SLOTS[q % 90]; pd += circ(cy.x + 10 + s2[0] * (cy.w - 20), top + 5 + s2[1] * Math.max(2, hC - 10), 2.6); }
         sa(R.pd, 'd', pd || 'M0,0');
         lab(E, R.lP, 'Plasma creatinine ' + fmt(d.p, 1) + ' mg/dL', 16, 136, 'start');
-        lab(E, R.lCup, fmt(d.mg, 2) + ' mg in 1 minute of urine', CUP.x + CUP.w / 2, CUP.y - E.fs * 1.2, 'middle');
+        lab(E, R.lCup, fmt(d.mg, 2) + ' mg in 1 minute of urine', CUP.x + CUP.w / 2, CUP.y - E.fs * 1.2, 'middle', { alt: [[CUP.x + CUP.w / 2, CUP.y - E.fs * 2.9, 'middle'], [CUP.x - 50, CUP.y - E.fs * 1.2, 'end'], [CUP.x + CUP.w / 2, CUP.y + CUP.h - E.fs, 'middle']] });
         var wide = E.L.id === 'wide';
         lab(E, R.lC, mask.C ? '' : fmt(d.c, 0) + ' mL cleared', wide ? cy.x + cy.w / 2 : cy.x - 14, wide ? cy.y + cy.h + 26 : clamp(top + 10, cy.y + 10, cy.y + cy.h - 10), wide ? 'middle' : 'end', { fs: 1.05 });
         lab(E, R.lQ, mask.C ? '? mL cleared' : '', wide ? cy.x + cy.w / 2 : cy.x - 14, wide ? cy.y + cy.h + 26 : cy.y + cy.h / 2, wide ? 'middle' : 'end', { fs: 1.05 });
@@ -761,7 +761,7 @@
         sa(R.s2, 'd', hideO ? 'M0,0' : 'M' + f1(sx + a1) + ',' + f1(sy) + 'h' + f1(a2) + 'v24h' + f1(-a2) + 'Z');
         sa(R.s3, 'd', hideO ? 'M0,0' : 'M' + f1(sx + a1 + a2) + ',' + f1(sy) + 'h' + f1(a3) + 'v24h' + f1(-a3) + 'Z');
         var off = E.fs * 1.45;
-        lab(E, R.lNa, 'Na\u207a', ANCH[1][0], ANCH[1][1] - off, 'middle');
+        lab(E, R.lNa, 'Na\u207a', ANCH[1][0], ANCH[1][1] - off, 'middle', { alt: [[ANCH[1][0], ANCH[1][1] + off, 'middle'], [ANCH[1][0] + 16, ANCH[1][1], 'start']] });
         lab(E, R.lAn, 'Cl\u207b and other anions', ANCH[0][0], ANCH[0][1] - off, 'middle');
         lab(E, R.lGl, d.nG ? 'Glucose' : '', ANCH[2][0], ANCH[2][1] + off, 'middle', { alt: [[ANCH[2][0], ANCH[2][1] - off, 'middle'], [ANCH[2][0] + 16, ANCH[2][1], 'start']] });
         lab(E, R.lUr, d.nU ? 'Urea' : '', ANCH[3][0], ANCH[3][1] + off, 'middle', { alt: [[ANCH[3][0], ANCH[3][1] - off, 'middle'], [ANCH[3][0] - 16, ANCH[3][1], 'end']] });
@@ -838,8 +838,8 @@
         lab(E, R.lKg, '= ' + fmt(d.lb, 1) + ' lb', 60, 40, 'start', { alt: [[540, 40, 'end'], [300, 180, 'middle']] });
         lab(E, R.lOrd, '', 0, 0);
         var V = vial(E), wide = E.L.id === 'wide';
-        lab(E, R.lMg, mask.MG ? 'Dose ? mg' : 'Dose ' + fmt(d.mg, 1) + ' mg', wide ? V.x + V.w / 2 : V.x + V.w / 2, V.y + V.h + E.fs * 1.4, 'middle');
-        lab(E, R.lMl, mask.ML ? '' : fmt(d.ml, d.ml < 1 ? 2 : 1) + ' mL', clamp(fx, s.x + 30, s.x + s.w - 30), s.y + s.h + E.fs * 1.3, 'middle', { fs: 1.1 });
+        lab(E, R.lMg, mask.MG ? 'Dose ? mg' : 'Dose ' + fmt(d.mg, 1) + ' mg', V.x + V.w / 2, V.y + V.h + E.fs * 1.4, 'middle', { alt: [[V.x + V.w / 2, V.y - E.fs * 1.1, 'middle'], [V.x, V.y + V.h + E.fs * 1.4, 'start']] });
+        lab(E, R.lMl, mask.ML ? '' : fmt(d.ml, d.ml < 1 ? 2 : 1) + ' mL', clamp(fx, s.x + 30, s.x + s.w - 30), s.y + s.h + E.fs * 1.3, 'middle', { fs: 1.1, alt: [[s.x + s.w - 10, s.y + s.h + E.fs * 1.3, 'end'], [clamp(fx, s.x + 30, s.x + s.w - 30), s.y + s.h + E.fs * 3, 'middle']] });
         lab(E, R.lQ, mask.ML ? '? mL' : '', s.x + s.w / 2, s.y + s.h + E.fs * 1.3, 'middle', { fs: 1.1 });
       },
       cause: function(v, d, mask){
@@ -928,8 +928,15 @@
     }
     /* Each input's value sits beside its knob (or, in Test yourself, where the knob would be): placed first, clear of
        every knob, then the screen's own labels are placed clear of these. */
+    // Start over (an HTML button over the picture) in picture units, so labels keep off it
+    function resetBox(){
+      var b = over.querySelector('.cx-reset'), r = svg.getBoundingClientRect();
+      if(!b || !r.width || getComputedStyle(b).display === 'none'){ E.rb = null; return; }
+      var q = b.getBoundingClientRect(), k = r.width / E.W;
+      E.rb = [(q.left - r.left) / k + E.X0, (q.top - r.top) / k, q.width / k, q.height / k];
+    }
     function knobLabels(v){
-      E.placed = [];
+      E.placed = E.rb ? [E.rb] : [];
       var kk = E.k || 1, rad = 26 / kk, gp = 5 / kk, h = E.fs * 1.5;
       var at = sc.knobs.map(function(kn){ var tr = kn.track(E), f = clamp(((T[kn.key] != null ? T[kn.key] : kn.base) - kn.min) / (kn.max - kn.min), 0, 1); return [lerp(tr[0], tr[2], f), lerp(tr[1], tr[3], f)]; });
       if(o.knobs) at.forEach(function(p){ E.placed.push([p[0] - rad, p[1] - rad, 2 * rad, 2 * rad]); });
@@ -958,7 +965,7 @@
       sc = s; T = {}; V = {}; mask = {};
       s.knobs.forEach(function(kn){ T[kn.key] = vals && vals[kn.key] != null ? vals[kn.key] : kn.base; V[kn.key] = T[kn.key]; });
       main.setAttribute('data-scene', s.id);
-      layout(); metrics(); build(); makeKnobs(); causeKey = ''; draw(0); kick();
+      layout(); metrics(); build(); makeKnobs(); resetBox(); causeKey = ''; draw(0); kick();
       return s;
     };
     // values for every input (Test yourself sets them all; Explore keeps its knobs)
@@ -981,7 +988,7 @@
         var was = E.L && E.L.id, wasW = E.W; lastW = w; lastH = ih;
         layout(); metrics();
         if(force || was !== E.L.id || wasW !== E.W || Math.abs((view._fs || 0) - E.fs) > 0.4){ view._fs = E.fs; build(); }
-        draw(0); placeKnobs(); if(o.onResize) o.onResize();
+        resetBox(); draw(0); placeKnobs(); if(o.onResize) o.onResize();
         kick();
       }, force ? 0 : 60);
     };
