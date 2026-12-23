@@ -228,7 +228,7 @@
     togEl.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('togs'); var k = b.getAttribute('data-t'); st[k] = !st[k]; b.setAttribute('aria-pressed', String(st[k])); st.take = false; xfade(); paint(); });
     // beside the carriers' column on wide screens, above the row of carriers on narrow ones
     var cueS = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'left', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x - 6, c.y + c.h * 0.5]; } });
-    var cueSU = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'up', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x + c.w * 0.5, c.y - 4]; } });
+    var cueSU = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Tap a carrier', side: 'up', at: function(){ if(!G || !G.cars) return [0, 0]; var c = G.cars; return [c.x + c.w * 3.5, c.y - 4]; } });
     var cueM = K.cue(layer, { key: 'aphug-dl-carrier', text: 'Drag the family', side: 'right', at: function(){ if(!G) return [0, 0]; var p = ptAt(st.u), q = G.P(p[0], p[1]); return [q[0] + 26, q[1]]; } });
     var CUES = [cueS, cueSU, cueM];
     var cue = { active: function(){ return CUES.some(function(c){ return c.active(); }); }, place: function(){ CUES.forEach(function(c){ if(c.active()) c.place(); }); },
@@ -408,7 +408,7 @@
       put(ct[0], ct[1] - 44 * z, 'Pull: jobs, a university', 'is-pull', [[ct[0] - 40, ct[1] - 48 * z], [ct[0], ct[1] + 44 * z], [ct[0] - 30, ct[1] - 70 * z]]);
       if(st.opp) put(tn[0], tn[1] - 66 * z, 'Opportunity: new jobs', 'is-opp', [[tn[0], tn[1] + 32 * z], [tn[0], tn[1] + 56 * z], [tn[0] + 40, tn[1] - 88 * z], [tn[0] - 20, tn[1] + 78 * z]]);
       else if(st.step && pastTown) put(tn[0], tn[1] + 32 * z, 'Lived here 2 years', 'is-step', [[tn[0], tn[1] - 40 * z]]);
-      if(st.chain) put(ct[0], ct[1] + 40 * z, 'Relatives already here', 'is-chain', [[ct[0] - 50, ct[1] + 40 * z]]);
+      if(st.chain) put(ct[0], ct[1] + 40 * z, 'Relatives already here', 'is-chain', [[ct[0] - 50, ct[1] + 40 * z], [ct[0] - 60, ct[1] + 64 * z], [ct[0] - 40, ct[1] - 92 * z], [ct[0] - 110, ct[1] + 20 * z], [ct[0] - 80, ct[1] + 86 * z]]);
       EL.tags.innerHTML = tg.join('');
       G.drawn = { u: u, where: placeWord(u), tags: tg.length };
       var w = placeWord(u), parts;

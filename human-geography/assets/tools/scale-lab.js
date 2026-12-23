@@ -59,7 +59,7 @@
   var UNIT_N = { global: 'the whole world', regional: 'a world region', national: 'one country', local: 'one province' };
   // The color ramp (also the range line): light sand to deep teal; the dark theme uses a darker sand.
   var RAMP_L = [[246, 236, 200], [196, 222, 190], [104, 178, 170], [34, 112, 128], [16, 62, 84]];
-  var RAMP_D = [[86, 80, 60], [70, 112, 92], [52, 140, 136], [72, 176, 186], [150, 214, 226]];
+  var RAMP_D = [[150, 126, 80], [118, 150, 98], [66, 158, 148], [86, 188, 198], [170, 225, 235]];
   function dark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function ramp(v){
     var R = dark() ? RAMP_D : RAMP_L, t = Math.max(0, Math.min(1, v / 100)) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(t)), f = t - i;
@@ -463,7 +463,7 @@
       ME.bar.innerHTML = bar.html;
       var ratio = S.ratio(Math.round(D)), per = dist(D / 100);
       ME.card.innerHTML = '<rect x="' + r1(cardB[0]) + '" y="' + r1(cardB[1]) + '" width="' + r1(cardB[2] - cardB[0]) + '" height="' + r1(cardB[3] - cardB[1]) + '" rx="10"/>' +
-        T_(cardB[0] + 12, cardB[1] + f.big + 6, ratio, 'slx-ratio', 'start', f.big) + T_(cardB[0] + 12, cardB[1] + f.big + f.small + 20, '1 cm = ' + per, 'slx-per', 'start', f.small);
+        T_(cardB[0] + 12, cardB[1] + f.big + 6, ratio, 'slx-ratio', 'start', f.big) + T_(cardB[0] + 12, cardB[1] + f.big + f.small + (G.phone ? 20 : 28), '1 cm = ' + per, 'slx-per', 'start', f.small);
       G.drawnD = D; G.drawnK = k; G.lod = Lv; G.bar = bar;
       var shows = showsOf(Lv);
       if(st.take) cause.take(st.f <= 0.5 ? 'Large scale means a big fraction: 1/5,000 is far bigger than 1/5,000,000, so a small area shows in detail.' : 'Small scale means a small fraction: 1/5,000,000 shrinks the ground so much that a whole region fits, with little detail.');
@@ -471,7 +471,7 @@
       live.textContent = cause.text();
       svg.setAttribute('aria-label', 'A map of the invented town of Riverton at ' + ratio + ': ' + shows + '. Scale bar: ' + bar.label + '.');
     }
-    function cardBox(){ var g = G, f = g.f, w = Math.max(tw('1:5,000,000', f.big, 900), tw('1 cm = 50 km', f.small, 800)) + 26; return [g.win.x + 10, g.win.y + 10, g.win.x + 10 + w, g.win.y + 10 + f.big + f.small + 30]; }
+    function cardBox(){ var g = G, f = g.f, w = Math.max(tw('1:5,000,000', f.big, 900), tw('1 cm = 50 km', f.small, 800)) + 26; return [g.win.x + 10, g.win.y + 10, g.win.x + 10 + w, g.win.y + 10 + f.big + f.small + (g.phone ? 30 : 38)]; }
     // the scale bar: a round distance whose length on the screen is that distance times px per meter
     function barSpec(k){
       var g = G, f = g.f, target = g.phone ? 90 : 120, m = niceD(target / k), px = m * k;

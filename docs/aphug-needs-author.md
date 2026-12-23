@@ -494,3 +494,35 @@ piece per verb (name, features, because, second side, degree). For a teacher to 
   were lakes, peat or marsh, not sea floor); the city ladder names the pattern ("Suburban sprawl.") instead of a cause;
   the degree lines are one short sentence and their qualifiers sit in the because piece (boundaries: "though poverty
   and politics matter too"; the HDI: "although it hides inequality inside a country").
+
+## scale-lab-v2: Scale lab chains and map scale words (tools v2, 2026-12-22)
+
+For a teacher to read (`human-geography/data/tools/scale-lab.json`, contexts `chain-*`): each case is a chain of
+links across scales, and a problem asks for any two links at different scales, so every sentence between them must be
+true. Facts written for it (please check): Indonesia the largest palm oil producer from the 2000s, Riau fires and the
+2015 haze over Singapore and Malaysia; Flint's population about 197,000 in 1960 and about 81,000 in 2020 (US Census),
+offshoring one cause among several; Miami Beach raising streets and pumps since 2014; Brasília (1960) and its satellite
+towns; Poland in the EU from 2004, Boston, Lincolnshire, and farm and food packing work; Chernobyl (April 1986), the
+first detection outside the Soviet Union in Sweden, Italy's 1987 referendums and plant closures by 1990; Kerala's
+workers in the Gulf states from the 1970s and remittance-built houses; the Aral Sea and Moynaq; Bangladesh's garments
+over 80% of exports (Export Promotion Bureau, 2023); Punjab's Green Revolution and falling groundwater; the Ever Given
+(March 2021, six days) and about 12% of world trade through the Suez Canal. The chain clauses simplify causes (for
+Flint, automation and moves within the US also cut jobs; for the 2015 haze, El Niño dryness mattered).
+Map scale: Explore draws no cutoff between large and small scale (the old tool called 1:100,000 large); the drills
+compare two maps. Confirm that wording.
+
+## population-lab-v2: Population lab Explore (tools v2, 2026-12-22)
+
+Transition draws the stable pyramid for each stage's teaching fertility and life expectancy (`STAGES`), so the pyramid
+changes as soon as the rates do; "?" says a real pyramid lags by decades. The town's building counts are a drawn
+rule (5% under 15 a school, 8% aged 15 to 64 a workplace, 2.5% aged 65 and over a care home), not a planning ratio.
+Generations scales one ten-year cohort by +50% (boom) or −40% (notch) on a stage 4 style pyramid (TFR 1.9, life
+expectancy 78). Stage 5 is shown on the road and called debated in "?".
+
+## diffusion-lab-v2: Diffusion lab Explore and the mixed drill (tools v2, 2026-12-22)
+
+Migration's journey uses Lee (1966) for push, pull and intervening obstacles and Stouffer (1940) for intervening
+opportunities, both named in "?"; the definitions of refugee, asylum seeker and internally displaced person in "?"
+follow CED 2.11 in our words (please check against the CED). "?" mentions reverse hierarchical diffusion as a term
+some sources use (not drawn). The mixed drill now also draws relocation then contagious (movers carry the trait to
+one or two far cities, then it spreads around those, while the places by the hearth never get it).

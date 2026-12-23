@@ -136,15 +136,17 @@
     function geo(W){
       var g = { W: W, phone: W <= 640 }, H = availH(g.phone);
       g.H = H; g.f = g.phone ? { lab: 12, small: 11.5, pill: 12 } : { lab: 13.5, small: 12.5, pill: 13.5 };
-      var wide = W >= 860; g.wide = wide;
+      var wide = W >= 700; g.wide = wide;
       if(st.tab === 'trans'){
         // the chart and the road on top; under them the pyramid and the town (side by side on wide screens)
         var chH = g.phone ? 128 : Math.round(clamp(H * 0.3, 150, 230));
-        g.ch = { x0: g.phone ? 34 : 52, x1: W - (g.phone ? 12 : 22), y0: 62, y1: 62 + chH };
+        // wide: the chart, the road and the town in a left column, the pyramid the full height of a right column
+        var cx1 = wide ? W * 0.6 - 10 : W - (g.phone ? 12 : 22);
+        g.ch = { x0: g.phone ? 34 : 52, x1: cx1, y0: 62, y1: 62 + chH };
         g.road = { y0: g.ch.y1 + 6, y1: g.ch.y1 + (g.phone ? 46 : 54) };
         g.knobY = g.road.y1 - 12;
         var low0 = g.road.y1 + (g.phone ? 26 : 30);
-        if(wide){ g.pyr = box(16, low0, W * 0.54, H - 14); g.town = { x0: W * 0.56, x1: W - 16, y0: Math.max(low0 + 10, H - 16 - 240), y1: H - 16 }; }
+        if(wide){ g.pyr = box(W * 0.6 + 6, 34, W - 16, H - 14); g.town = { x0: 16, x1: cx1, y0: low0, y1: H - 16 }; }
         else { var rh = g.phone ? 11 : 16, pyrH = 17 * rh + 40, tH = g.phone ? 132 : 170; g.pyr = box(10, low0, W - 10, low0 + pyrH); g.town = { x0: 10, x1: W - 10, y0: low0 + pyrH + 10, y1: low0 + pyrH + 10 + tH }; g.H = H = g.town.y1 + 10; }
       } else {
         var top = g.phone ? 48 : 52;

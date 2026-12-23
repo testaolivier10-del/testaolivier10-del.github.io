@@ -1,0 +1,98 @@
+# Tools v2: AP® Human Geography Diffusion lab (brief and build notes)
+
+Status file for the v2 rebuild of `human-geography/tools/diffusion-lab.html` (Premium, rollout row 130, group P,
+wave 22). Standard: `docs/tools-v2-standard.md`; builder brief: `docs/tools-v2-builder-brief.md` (lean process); plan:
+`docs/tools-v2-plans/aphug-diffusion-lab.md`. Branch `claude/tools-v2-hug1` (with Scale lab and Population lab).
+Waiting for the independent review; not merged.
+
+## The one idea, two screens
+**How something spreads, and why people move, depends on who carries it and what is in the way.** Tab 1, Diffusion:
+relocation, contagious, hierarchical and stimulus diffusion from a hearth (CED 3.5). Tab 2, Migration: push, pull and
+what lies on the way (2.10 to 2.12).
+
+## Research (rule 10)
+From the plan, not reopened: NKU's LEAPS diffusion lab (summary only), MIT CSAIL's diffusion on networks (hops between
+big nodes against a wave to neighbors), and the old tool (the visuals review: "the animation is the idea"). Took: a wave
+for contagious, hops down the sizes for hierarchical, and a time bar the student drags instead of Play only.
+
+## The design
+**Diffusion.** Country A (invented) drawn from its base map: provinces, coast, rivers, the lake, hills, its 36 places
+sized by population, and roads from each place to its nearest larger place. A hearth glows gold. Four carriers are
+drawn beside the map (a column on wide screens, a row under the map on narrow ones): Relocation (movers with a truck),
+Contagious (two neighbors talking over a fence), Hierarchical (a plane and a hop), Stimulus (a recipe card with a line
+crossed out and rewritten). Main control: tap a carrier; then drag the time bar or press Play (Steps 1 to 4). Places
+light as the model reaches them: a gold wave spreads from the hearth (contagious), lines run from the capital to every
+big city and down the sizes (hierarchical), a truck drives the movers' arrows to two far cities while the places between
+stay dark (relocation), teal diamonds for changed versions inside a teal wave (stimulus). Cause line: "Hierarchical →
+Step 3: then the towns → 14 of 36 places". Takeaway at the end of a run.
+
+**Migration.** One family (drawn, with a bundle) on a road through Country A from a dry farming village in the Western
+Uplands to a port city on the South Coast. Push at home (a cracked field: "Push: drought"), an obstacle on the way (a
+snowy mountain pass: "Obstacle: mountain pass"), pull at the city (a factory and a university: "Pull: jobs, a
+university"). Main control: drag the family along the road (the walked part darkens). A tap on the town on the road
+gives it new jobs (an intervening opportunity): the family stops there and the rest of the road grays. Two chips: Step
+migration (they live in the town for two years first) and Chain migration (relatives already in the city). Cause line
+by where they are: "Push: drought, few jobs → pull: jobs in the city → they decide to move", "Intervening obstacle →
+the mountain pass costs time and money", "Push: drought → intervening opportunity: jobs in the town → they stay".
+
+### What is on screen in Explore (counted at 1440 and 390)
+Outside the picture: two tabs, the purpose line (8 to 11 words), Show me how, the cause line; on Diffusion also Play and
+the time bar: 2 to 4 controls plus the link. On the picture: Diffusion: the map, 36 places, the hearth label (and
+"Movers settle" for relocation), 4 carriers. Migration: the map, the road, the family and its knob, 3 to 5 tags, the
+town tap, 2 chips.
+
+## Navigation map (new user test)
+| Screen | What to do first | Each option | Way back |
+| --- | --- | --- | --- |
+| Explore, Diffusion (opens here) | The cue "Tap a carrier" | A carrier: the kind; Play or the time bar: the steps; "?"; Show me how; the tab Migration | Tabs; "Explore" and "Test yourself" |
+| Explore, Migration | The cue "Drag the family" | The family knob; a tap on the town: new jobs there; Step migration, Chain migration | The tab Diffusion |
+| "?" | Read; Show me how | | Close or Esc |
+| Test yourself (Premium) | "What to practice" (five kinds) | The drill's buttons and the finished card | "Explore" |
+
+### Explore against Test yourself
+- Explore: free play, nothing graded.
+- Test yourself: the shared drill, every old kind and record id (`diffusion-lab:<context>:<step>`): Diffusion types,
+  Mixed diffusion, Push, pull and obstacles, Kinds of migration, Ravenstein's laws; `?seed=`, `#quiz` and the Premium
+  gate unchanged.
+
+## Pool sizes (`scripts/test/aphug-tool-depth.test.mjs`, 1,200 seeds a context)
+| Kind | Distinct problems | Floor | Distinct answer sets | Floor |
+| --- | --- | --- | --- | --- |
+| Diffusion types | 1,200 | 900 | 16 | 16 |
+| Mixed diffusion | 1,200 | 900 | 8 (was 4, with one fixed answer) | 8 |
+| Push, pull and obstacles | 1,198 | 900 | 40 | 35 |
+| Kinds of migration | 969 | 800 | 8 (the kinds) | 8 |
+| Ravenstein's laws | 683 | 550 | 69 | 55 |
+Mixed maps are now hierarchical then contagious or relocation then contagious (the validator rereads the map), and the
+third step asks why the first places got it, so no step has the same answer every time.
+
+## What moved (nothing dropped silently)
+| Old | Now |
+| --- | --- |
+| Type picker (relocation, contagious, hierarchical, stimulus, mixed) | The four carriers; mixed maps in Test yourself |
+| Play and the Step slider | Play and the time bar |
+| Six migration scenes (push and pull, obstacle, opportunity, step, chain, Ravenstein) | One journey with the town tap and the two chips; Ravenstein's laws in "?" and Test yourself |
+| Step captions and "Why" text | The cause line, the tags; "?" (kinds table with real cases, why people move, forced and voluntary, Ravenstein) |
+| Drill kinds and ids | Test yourself, unchanged ids (mixed deepened) |
+
+## Decisions made for the owner (also in `docs/tools-v2-owner-log.md`)
+1. Two tabs; carriers choose the kind; the mixed option leaves Explore.
+2. One journey replaces the six scenes; Ravenstein to "?" and Test yourself.
+3. Mixed drill deepened (relocation then contagious; the Step 2 question).
+4. Neutral migration words throughout; the family, its places and Country A are invented.
+
+## Build notes
+- `human-geography/assets/tools/diffusion-lab.js`: `explore()` (`paintSpread`, `paintMove`, `carrierArt`), the old
+  drawing helpers kept for the drills (`fit`, `country`, `dot`, `arrow`, `tag`, `spreadSvg`), `quiz()`/`figure()`;
+  `window.__dlx`. `diffusion-lab.css`: `.dlx-*` after the old `.dl-*` (drills).
+- Model: `math/diffusion-lab.js` (`spread('mixrel')`, `HEARTHS.mixrel`, `genMixed`); validator
+  `scripts/lib/aphug-tool-checks/diffusion-lab.mjs` (both mixes).
+- Kept checks: `scripts/tools-v2/hug-diffusion-lab-sweep.mjs` (one width per process).
+
+## Checks run
+CHECKS_DIF
+
+## Not done, and what I am not happy with
+- The hearth for each carrier is fixed (one per kind, as before); choosing a hearth is not in Explore.
+- The family moves at the same speed over the pass; the obstacle is told by the tag and the cause line, not felt.
+- No real phone, screen reader or student test.

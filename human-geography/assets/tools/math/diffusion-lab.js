@@ -93,13 +93,15 @@
     } else if(kind === 'relocation'){
       steps[hearth] = 1;
       (dest || []).forEach(function(d){ steps[d] = 2; arrows.push([hearth, d]); });
-    } else if(kind === 'mixed'){
+    } else if(kind === 'mixed' || kind === 'mixrel'){
       steps[hearth] = 1;
-      PLACES.forEach(function(p){ if(p.rank <= 2 && p.id !== hearth) steps[p.id] = 2; });
+      if(kind === 'mixed') PLACES.forEach(function(p){ if(p.rank <= 2 && p.id !== hearth) steps[p.id] = 2; });
+      else (dest || []).forEach(function(d){ steps[d] = 2; arrows.push([hearth, d]); });
       [3, 4].forEach(function(s){
         PLACES.forEach(function(p){
           if(steps[p.id]) return;
-          var near = Object.keys(steps).some(function(id){ return steps[id] < s && dist(id, p.id) <= R_NEAR; });
+          // around the cities reached at Step 2 (not around the hearth, for movers: the trait left with them)
+          var near = Object.keys(steps).some(function(id){ return steps[id] < s && (kind === 'mixed' || id !== hearth) && dist(id, p.id) <= R_NEAR; });
           if(near) steps[p.id] = s;
         });
       });
@@ -113,7 +115,8 @@
     stimulus: ['v1', 'v7', 'v13', 'v5', 'v17', 'v23', 'v4', 't1', 't6', 't3'],
     hierarchical: ['cap', 'n1', 'n2', 'n3', 'n4'],
     relocation: ['v1', 'v7', 'v9', 'v13', 'v22', 'v5', 'v17', 'v23', 'v4', 't3'],
-    mixed: ['cap', 'n1', 'n4']
+    mixed: ['cap', 'n1', 'n4'],
+    mixrel: ['v1', 'v7', 'v9', 'v13', 'v5', 'v17', 'v23', 'v4']
   };
   function farCities(h){ return PLACES.filter(function(p){ return p.rank <= 2 && dist(h, p.id) >= 260; }).map(function(p){ return p.id; }); }
 
@@ -239,31 +242,41 @@
     };
   }
   var MIX = [
-    { id: 'hc', t: 'Hierarchical first, then contagious', ok: true },
+    { id: 'hc', t: 'Hierarchical first, then contagious', ok: true, whyNot: 'Hierarchical would reach every large city at Step 2. Here only the cities where movers settled got it (the arrows), and the places near the hearth never did.' },
     { id: 'ch', t: 'Contagious first, then hierarchical', why: 'Look at Step 2: the large cities all got it at once, however far away. Jumping by size is hierarchical, and that came first.' },
-    { id: 'rc', t: 'Relocation first, then contagious', why: 'Relocation would put it only where movers settled. Here every large city got it at Step 2, then the places around each one.' },
+    { id: 'rc', t: 'Relocation first, then contagious', why: 'Relocation would put it only where movers settled. Here every large city got it at Step 2, then the places around each one.', whyHere: 'Right. At Step 2 it appeared only in one or two far cities, carried by people who moved there (the arrows); then it spread to the places around each of those cities.' },
     { id: 'hs', t: 'Hierarchical first, then stimulus', why: 'Stimulus would show changed versions (diamonds). Every place here has the same trait; it spread outward from each city by distance.' }
   ];
+  /* Two real mixes (2026-12-22, depth): hierarchical then contagious (the trait jumps to every large city, then
+     spreads around each), or relocation then contagious (movers carry it to one or two far cities, then it spreads
+     around those; the places near the hearth never get it). The mix and the Step 2 question follow the map. */
   function genMixed(r, ctx){
-    var hearth = r.pick(HEARTHS.mixed), sp = spread('mixed', hearth), trait = r.pick(TRAITS);
+    var rel = r() < 0.5, hearth = r.pick(rel ? HEARTHS.mixrel : HEARTHS.mixed), dest = rel ? pickN(r, farCities(hearth), r() < 0.5 ? 1 : 2) : null;
+    var sp = spread(rel ? 'mixrel' : 'mixed', hearth, dest), trait = r.pick(TRAITS);
     var letters = letterPlaces(r, sp), hearthL = LETTERS.filter(function(l){ return letters[l] === hearth; })[0];
-    var near = PLACES.filter(function(p){ return sp.steps[p.id] === 3; }).length;
+    var near = PLACES.filter(function(p){ return sp.steps[p.id] === 3; }).length, rightId = rel ? 'rc' : 'hc';
     var stepHearth = choice('hearth', 'Which place is the hearth, where ' + trait.t + ' began?', LETTERS.map(function(l){
       var id = letters[l];
       return opt('Place ' + l, id === hearth, id === hearth ? 'It is the only place shaded for Step 1.' : 'Place ' + l + ' ' + stepWord(sp, id) + '. The hearth is the place shaded for Step 1.');
     }), '2.A', 'apply', true);
-    var stepMix = choice('mix', 'Real diffusion often mixes types. Which mix does this map show?', MIX.map(function(x){ return opt(x.t, !!x.ok, x.ok ? 'At Step 2 every large city had it, wherever it was (hierarchical); then it spread to the places near each city (contagious).' : x.why); }), '2.A', 'analyze', true);
-    var stepWhy = choice('why', 'Why did the places near each large city get it at Step 3?', [
-      opt('People nearby saw it and took it up: distance decay, the pull of nearness', true, 'Contagious spread depends on contact, and contact falls with distance (distance decay), so the nearest places go first.'),
-      opt('People from those places all moved to the hearth', false, 'Moving to the hearth would not spread it to the places around each city. Contact with a nearby city did.'),
-      opt('The government ordered every village to adopt it', false, 'An order from above could spread a trait, but nothing in the case says so; the map shows spread by nearness.'),
-      opt('Smaller places always adopt before large ones', false, 'In hierarchical spread, large places come first. Here the small places came after the cities.')
+    var stepMix = choice('mix', 'Real diffusion often mixes types. Which mix does this map show?', MIX.map(function(x){ var ok = x.id === rightId;
+      return opt(x.t, ok, ok ? (rel ? x.whyHere : 'At Step 2 every large city had it, wherever it was (hierarchical); then it spread to the places near each city (contagious).') : (x.id === 'hc' ? x.whyNot : x.id === 'rc' ? x.why : x.why)); }), '2.B', 'analyze', true);
+    var stepWhy = choice('why', 'Why did the places that got it at Step 2 get it first?', rel ? [
+      opt('People who moved from the hearth carried it there', true, 'Relocation: the movers took the trait with them to the cities where they settled, skipping everything between.'),
+      opt('They are the largest, best-connected places in the country', false, 'Then every large city would have it at Step 2. Only the cities the movers reached do.'),
+      opt('They are the nearest places to the hearth', false, 'They are far from the hearth; the places next to it never got it.'),
+      opt('People there changed the trait to fit their own culture', false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
+    ] : [
+      opt('They are the largest, best-connected places, so new things reach them first', true, 'Hierarchical: a trait jumps between the biggest, best-connected places before it reaches smaller ones.'),
+      opt('People who moved from the hearth carried it there', false, 'Movers would reach only the places they settled; here every large city has it at once.'),
+      opt('They are the nearest places to the hearth', false, 'Some of them are far away, while villages next to the hearth waited until Step 3 or 4.'),
+      opt('People there changed the trait to fit their own culture', false, 'That is stimulus diffusion; the trait here stays the same (no diamonds).')
     ], '1.B', 'analyze');
     return {
-      type: 'mixed', ctx: ctx.id, topic: ctx.topic, given: { hearth: hearth, letters: letters, near: near },
-      text: '<p>Invented case on the map of Country A. ' + cap(trait.t) + ' spread through the country in ' + sp.last + ' steps. Each place is shaded by the step when it first had it.</p>',
+      type: 'mixed', ctx: ctx.id, topic: ctx.topic, given: { hearth: hearth, letters: letters, near: near, mix: rightId, dest: dest },
+      text: '<p>Invented case on the map of Country A. ' + cap(trait.t) + ' spread through the country in ' + sp.last + ' steps. Each place is shaded by the step when it first had it' + (rel ? '; arrows show people moving.' : '.') + '</p>',
       steps: [stepHearth, stepMix, stepWhy],
-      solution: ['The hearth is Place ' + hearthL + '.', 'Hierarchical first: every large city had it at Step 2, however far away. Then contagious: at Steps 3 and 4 it reached the places near each city.', 'Contagious spread follows contact, which falls with distance: distance decay.'],
+      solution: ['The hearth is Place ' + hearthL + '.', rel ? 'Relocation first: at Step 2 it appeared only in the far cities where movers settled (the arrows). Then contagious: at Steps 3 and 4 it reached the places near those cities, while the places near the hearth never got it.' : 'Hierarchical first: every large city had it at Step 2, however far away. Then contagious: at Steps 3 and 4 it reached the places near each city.', 'Contagious spread follows contact, which falls with distance (distance decay): the places nearest each city got it next.'],
       figure: { kind: 'spread', spread: sp, letters: letters }
     };
   }
