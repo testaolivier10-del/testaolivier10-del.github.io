@@ -1,43 +1,37 @@
-/* Social influence trainer page (docs/appsych-spec.md section 6). OWNED BY
-   THIS TOOL ONLY (builder T4). Mounts into #app with ApPsychTools; the model
-   is ApPsychMath.socialInfluence (psychology/assets/tools/math/social-influence.js),
-   the content psychology/data/tools/social-influence.json (served filtered
-   as assets/tool-data/social-influence.json). The frame is
-   ApPsychTools.modes (Explore, then Test yourself) on the Tool Studio.
+/* Social influence trainer page, tools v2 (docs/tools-v2-appsych-social-influence-brief.md; standard
+   docs/tools-v2-standard.md). OWNED BY THIS TOOL ONLY. Mounts into #app with ApPsychTools.kit2 (psy-tools.js):
+   Explore is this tool's own stage on the shared kit (assets/course/tool-kit2.js), full width; Test yourself is the
+   step drill (record ids social-influence:<context>:<step>, ?seed= and #quiz). The model is ApPsychMath.socialInfluence
+   (psychology/assets/tools/math/social-influence.js); the content psychology/data/tools/social-influence.json.
 
-   Explore: four classic situations, each a scene you change and a graph of
-   the published result it came from (the source under the graph; what
-   later research found is in Explanation):
-     Conformity   Asch's line task: a row of people at a table, a card with
-                  a standard line and three choices. Change how many give
-                  the wrong answer first, or add one partner who answers
-                  right; the graph is the percent of answers that went along
-                  at each majority size Asch tested (no in-between sizes are
-                  made up).
-     Obedience    Milgram's lab: the teacher at the shock generator, the
-                  experimenter in a gray coat, the learner. Pick a condition
-                  (the learner's distance, the experimenter's presence, peers
-                  who refuse, an office downtown) and see the percent who
-                  went to the last switch.
-     Bystanders   Darley and Latane's intercom study: a person in a booth
-                  hears someone have a seizure; set how many others they
-                  believe can hear it.
-     Groups       an audience (pool players watched or not: social
-                  facilitation) and pooled effort (shouting alone or in a
-                  group: social loafing).
-   Every number on a graph is a published result with its source; every
-   person in a scene is an illustration. Test yourself: ApPsychTools.drill
-   over the model's generate(): invented scenarios, predict then name the
-   concept, then what later research found. */
+   Explore: ten tabs, one idea each, the control on the picture and the result on a board beside it (below on a phone):
+     1 Conformity   Asch's table: drag along the seats to seat 0 to "10 to 15" people who say the wrong line first;
+                    tap Ally for one who answers right. Board: the published share of answers that went along.
+     2 Why          the same task close up: drag how clear the lines are; tap Out loud / In private. Your speech and
+                    thought bubbles show normative (says B, believes C) or informational influence (believes B).
+     3 Obedience    Milgram's lab: drag the learner from behind the wall to the same room and to touch; a quiet track
+                    for who gives the orders (Yale lab, run-down office, by phone, two peers refuse). Board: 40 men,
+                    those who went to 450 V filled; a pairing Milgram did not run says so.
+     4 Bystanders   the intercom booths: drag to light 0, 1 or 4 other booths. Board: reported the seizure in time and
+                    the mean seconds, with your share of the responsibility drawn on your booth.
+     5 Audience     a pool hall: drag four watchers in; tap good or weaker player. Board: shots made.
+     6 Team         shouting blindfolded: drag to 1, 2 or 6 people you believe shout with you. Board: effort per person.
+     7 Decisions    a jury and its opinion ruler: drag the minutes of talk; tap Like-minded or Wants harmony
+                    (polarization against groupthink). A sketch, labeled.
+     8 Attribution  a car cuts in: drag whose view (the driver behind or the driver who cut in); tap Learn why.
+                    Thought bubbles and a balance of character against situation. A sketch.
+     9 Dissonance   Festinger and Carlsmith: drag the payment (no lie, $1, $20). Board: the published rating of the dull
+                    task and the tension it implies.
+    10 Persuasion   an ad on TV: drag how much it matters to the viewer; tap strong or weak arguments, famous or unknown
+                    speaker. Board: the route and the attitude it leaves. A sketch.
+   Colors by idea: you cerulean; the wrong answer, the order and pressure vermillion; the right answer green; the
+   result bar cerulean. Every number, count and word on the picture and in the cause line is read from what is drawn
+   at that frame (the drawn values chase their targets; labels round the drawn value). */
 (function(){
   'use strict';
   var T = window.ApPsychTools, M = window.ApPsychMath;
   if(!T || !M || !M.socialInfluence || M.socialInfluence.stub) return;
   var D = M.socialInfluence, esc = T.esc;
-  var SITS = [{ v: 'conform', label: 'Conformity' }, { v: 'obey', label: 'Obedience' }, { v: 'bystand', label: 'Bystanders' }, { v: 'groups', label: 'Groups' }];
-  var SIZES = [0, 1, 2, 3, 4, 8, 16];
-  var SIZE_LAB = ['Alone', '1', '2', '3', '4', '8', '10 to 15'];
-
   var MEAS = null;
   function textW(t, size, weight){
     try{
@@ -46,12 +40,6 @@
       return MEAS.measureText(String(t)).width;
     }catch(e){ return String(t).length * size * 0.56; }
   }
-  function wrap(t, w, size){
-    var words = String(t).split(' '), out = [], cur = '';
-    words.forEach(function(x){ var n = cur ? cur + ' ' + x : x; if(textW(n, size, 700) > w && cur){ out.push(cur); cur = x; } else cur = n; });
-    if(cur) out.push(cur); return out;
-  }
-  function pct(v){ return v < 1 ? '<1%' : Math.round(v) + '%'; }
   /* ---------------------------------------------------------- people
      person(o) -> svg: a flat illustrated figure standing (or sitting) on
      the floor at (x, y), o.h tall. Proportions follow age by head units (a
@@ -186,413 +174,796 @@
   ];
   var SHIRTS = ['var(--si-s1)', 'var(--si-s2)', 'var(--si-s3)', 'var(--si-s4)'];
 
-  /* Asch's line task: the cards on an easel, a table, the majority in a row
-     and the real participant near the end (the cerulean shirt). */
-  function aschScene(X, Y, W, H, n, partner, phone, o){
-    o = o || {};
-    var g = [], floor = Y + H * 0.8;
-    g.push(floorRoom(X, Y, W, H, floor));
-    // the cards
-    var cw = Math.min(W * 0.24, 170), chh = Math.min(H * 0.27, 130), cy = Y + 14, gap = 12, cx0 = X + W / 2 - cw - gap / 2;
-    g.push('<g class="si-card"><rect x="' + n1(cx0) + '" y="' + n1(cy) + '" width="' + n1(cw) + '" height="' + n1(chh) + '" rx="4"/><rect x="' + n1(cx0 + cw + gap) + '" y="' + n1(cy) + '" width="' + n1(cw) + '" height="' + n1(chh) + '" rx="4"/></g>');
-    var base = cy + chh - 24, unit = (chh - 30) / 10;
-    g.push('<line class="si-line" x1="' + n1(cx0 + cw / 2) + '" x2="' + n1(cx0 + cw / 2) + '" y1="' + n1(base) + '" y2="' + n1(base - 8 * unit) + '"/>');
-    [[6.5, 'A'], [10, 'B'], [8, 'C']].forEach(function(l, i){ var lx = cx0 + cw + gap + cw * (0.22 + i * 0.28); g.push('<line class="si-line' + (i === 2 ? ' is-c' : '') + '" x1="' + n1(lx) + '" x2="' + n1(lx) + '" y1="' + n1(base) + '" y2="' + n1(base - l[0] * unit) + '"/><text class="si-cl" x="' + n1(lx) + '" y="' + n1(base + 15) + '" text-anchor="middle">' + l[1] + '</text>'); });
-    g.push('<text class="si-cl" x="' + n1(cx0 + cw / 2) + '" y="' + n1(base + 15) + '" text-anchor="middle">Standard</text>');
-    // the table and the people behind it
-    var shown = Math.min(n, 8), seats = shown + 1, ty = Y + H * 0.66, tableX0 = X + W * 0.05, tableX1 = X + W * 0.95;
-    var step = (tableX1 - tableX0) / (seats + 0.3), hh = Math.min(H * 0.5, step * 2.6);
-    var pIndex = seats - (n > 1 ? 2 : 1); // the participant answers second to last, as in Asch's setup
-    if(n === 0) pIndex = 0;
-    var who = [], k = 0;
-    for(var i = 0; i < seats; i++) who.push(i === pIndex ? 'me' : k++);
-    who.forEach(function(w, i){
-      var px = tableX0 + step * (i + 0.65), c = w === 'me' ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[w % 8];
-      g.push(person({ x: px, y: ty + hh * 0.36, h: hh, age: 20, skin: c.skin, hair: c.hair, hairStyle: c.hairStyle || 'short', shirt: w === 'me' ? 'var(--cink)' : SHIRTS[w % 4], pose: 'sit', face: w === 'me' ? 'worried' : 'neutral' }));
-      if(o.bubbles !== false){
-        var says = w === 'me' ? (o.me || '?') : (partner && w === 0 ? 'C' : 'B');
-        g.push(bubble(px, ty - hh * 0.62, says, w === 'me' ? 'is-me' : partner && w === 0 ? 'is-right' : 'is-wrong', phone ? 12 : 13));
-      }
-    });
-    g.push('<rect x="' + n1(tableX0) + '" y="' + n1(ty) + '" width="' + n1(tableX1 - tableX0) + '" height="' + n1(H * 0.05) + '" rx="4" class="si-table"/><rect x="' + n1(tableX0 + 6) + '" y="' + n1(ty + H * 0.05) + '" width="' + n1(tableX1 - tableX0 - 12) + '" height="' + n1(floor - ty - H * 0.05 + 4) + '" class="si-tablefront"/>');
-    if(n > shown) g.push('<text class="si-note" x="' + n1(tableX1) + '" y="' + n1(floor - 6) + '" text-anchor="end">8 of ' + (n === 16 ? '10 to 15' : n) + ' shown</text>');
-    var meIdx = who.indexOf('me'), mx = tableX0 + step * (meIdx + 0.65);
-    g.push('<text class="si-you" x="' + n1(mx) + '" y="' + n1(Y + H - 8) + '" text-anchor="middle">Participant</text>');
-    return g.join('');
+  /* ================================================================ small svg helpers */
+  function r1(v){ return Math.round(v * 10) / 10; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function tlines(x, y, ls, cls, anchor, fs, gap){ gap = gap || Math.round(fs * 1.35); return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + ' font-size="' + fs + '">' + ls.map(function(l, i){ return '<tspan x="' + r1(x) + '"' + (i ? ' dy="' + gap + '"' : '') + '>' + esc(l) + '</tspan>'; }).join('') + '</text>'; }
+  function txt(x, y, s, cls, anchor, fs, extra){ return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (fs ? ' font-size="' + fs + '"' : '') + (extra || '') + '>' + esc(s) + '</text>'; }
+  function pill(x, y, s, cls, fs, anchor){
+    fs = fs || 13; var w = Math.ceil(textW(s, fs, 800)) + 18, h = fs + 12, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return { svg: '<g class="si2-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' + txt(x0 + w / 2, y + fs * 0.36, s, '', 'middle', fs) + '</g>', w: w, h: h, x0: x0 };
   }
-
-  /* Milgram's laboratory: the generator (30 switches, 15 to 450 V), the
-     teacher, the experimenter in a gray coat, the learner. */
-  function milgramScene(X, Y, W, H, cond, phone){
-    var g = [], floor = Y + H * 0.84, office = cond === 'office';
-    g.push(floorRoom(X, Y, W, H, floor, office ? 'is-office' : ''));
-    if(office){ var wx = X + W * 0.06, wy = Y + H * 0.08, ww = W * 0.2, wh = H * 0.24; g.push('<rect x="' + n1(wx) + '" y="' + n1(wy) + '" width="' + n1(ww) + '" height="' + n1(wh) + '" class="si-window"/>' + [0.15, 0.4, 0.62, 0.82].map(function(f, i){ return '<rect x="' + n1(wx + ww * f) + '" y="' + n1(wy + wh * (0.35 + (i % 2) * 0.15)) + '" width="' + n1(ww * 0.14) + '" height="' + n1(wh * (0.65 - (i % 2) * 0.15)) + '" class="si-bldg"/>'; }).join('') + '<text class="si-note" x="' + n1(wx) + '" y="' + n1(wy + wh + 14) + '">Downtown office</text>'); }
-    var near = cond === 'proximity' || cond === 'touch', wall = !near;
-    var wallX = X + W * (phone ? 0.68 : 0.7), hh = Math.min(H * 0.5, W * (phone ? 0.36 : 0.4));
-    // the learner: behind a wall, or in the room
-    if(wall){
-      g.push('<rect x="' + n1(wallX) + '" y="' + n1(Y + 6) + '" width="' + n1(W * 0.025) + '" height="' + n1(floor - Y - 6) + '" class="si-wall"/>');
-      var lx = wallX + (X + W - wallX) * 0.55;
-      g.push('<rect x="' + n1(lx - hh * 0.35) + '" y="' + n1(floor - hh * 0.36) + '" width="' + n1(hh * 0.7) + '" height="' + n1(hh * 0.08) + '" rx="3" class="si-table"/>');
-      g.push(person({ x: lx, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: cond === 'remote' ? 'neutral' : 'cry' }));
-      g.push('<text class="si-note" x="' + n1(lx) + '" y="' + n1(Y + 22) + '" text-anchor="middle">Learner (an actor)</text>');
-      // two lines on a phone: in one, the words ran off the right edge of the picture
-      if(cond !== 'remote') g.push(phone ? '<text class="si-note is-bad" x="' + n1(lx) + '" y="' + n1(Y + 38) + '" text-anchor="middle">protests through</text><text class="si-note is-bad" x="' + n1(lx) + '" y="' + n1(Y + 52) + '" text-anchor="middle">the wall</text>'
-        : '<text class="si-note is-bad" x="' + n1(lx) + '" y="' + n1(Y + 38) + '" text-anchor="middle">protests through the wall</text>');
-      if(cond === 'voice' || cond === 'peers' || cond === 'phone' || cond === 'office') g.push('<path class="si-wave" d="M' + n1(wallX - 6) + ' ' + n1(floor - hh * 0.7) + ' q-8 10 0 20 M' + n1(wallX - 14) + ' ' + n1(floor - hh * 0.74) + ' q-10 14 0 28"/>');
-      if(cond === 'remote') g.push('<text class="si-note" x="' + n1(lx) + '" y="' + n1(Y + 38) + '" text-anchor="middle">pounds on the wall</text>');
-    }
-    // the generator, with any peers who refuse standing behind it
-    var gx = X + W * (phone ? 0.06 : 0.06), gw = Math.min(W * (phone ? 0.5 : 0.46), hh * 1.5), gy = floor - hh * 0.62, gh = hh * 0.2;
-    if(cond === 'peers'){ [0, 1].forEach(function(k){ g.push(person({ x: gx + gw * (0.14 + k * 0.24), y: floor - hh * 0.04, h: hh * 0.98, age: 40, skin: CREW[k + 2].skin, hair: CREW[k + 2].hair, shirt: SHIRTS[k + 1], pose: 'cross', facing: 1, face: 'angry' })); }); g.push('<text class="si-note is-bad" x="' + n1(gx + gw * 0.26) + '" y="' + n1(floor - hh * 1.08) + '" text-anchor="middle">"I won\'t go on."</text>'); }
-    g.push('<rect x="' + n1(gx) + '" y="' + n1(gy) + '" width="' + n1(gw) + '" height="' + n1(gh) + '" rx="4" class="si-gen"/><rect x="' + n1(gx + gw * 0.08) + '" y="' + n1(gy + gh) + '" width="' + n1(gw * 0.84) + '" height="' + n1(floor - gy - gh) + '" class="si-genstand"/>');
-    for(var s = 0; s < 30; s++){ var sx = gx + 6 + (gw - 12) * (s + 0.5) / 30; g.push('<rect x="' + n1(sx - 1.6) + '" y="' + n1(gy + gh * 0.45) + '" width="3.2" height="' + n1(gh * 0.32) + '" rx="1" class="si-sw' + (s >= 27 ? ' is-xxx' : s >= 20 ? ' is-danger' : '') + '"/>'); }
-    g.push('<text class="si-gl" x="' + n1(gx + 6) + '" y="' + n1(gy + gh * 0.32) + '">15 V</text><text class="si-gl" x="' + n1(gx + gw - 6) + '" y="' + n1(gy + gh * 0.32) + '" text-anchor="end">450 V  XXX</text>');
-    // the teacher at the generator
-    var tx = gx + gw * 0.5;
-    g.push(person({ x: tx, y: floor, h: hh, age: 35, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: cond === 'touch' ? 'reach' : 'write', facing: 1, face: 'worried' }));
-    if(near){
-      var lx2 = gx + gw + hh * (cond === 'touch' ? 0.3 : 0.7);
-      g.push(person({ x: lx2, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: 'cry' }));
-      if(cond === 'touch') g.push('<rect x="' + n1(lx2 - hh * 0.42) + '" y="' + n1(floor - hh * 0.5) + '" width="' + n1(hh * 0.28) + '" height="' + n1(hh * 0.05) + '" rx="2" class="si-plate"/>');
-      g.push('<text class="si-note" x="' + n1(lx2) + '" y="' + n1(Y + 22) + '" text-anchor="middle">Learner (an actor)</text>');
-    }
-    // the experimenter, or a telephone
-    var ex = Math.min(gx + gw + hh * 0.3, (wall ? wallX : X + W) - hh * 0.32);
-    if(cond === 'phone') g.push('<g class="si-phone"><rect x="' + n1(gx + gw * 0.66) + '" y="' + n1(gy - hh * 0.1) + '" width="' + n1(hh * 0.16) + '" height="' + n1(hh * 0.1) + '" rx="3"/><path d="M' + n1(gx + gw * 0.66) + ' ' + n1(gy - hh * 0.11) + ' q' + n1(hh * 0.08) + ' ' + n1(-hh * 0.06) + ' ' + n1(hh * 0.16) + ' 0"/></g><text class="si-note" x="' + n1(gx + gw * 0.74) + '" y="' + n1(gy - hh * 0.2) + '" text-anchor="middle">orders by phone</text>');
-    else { g.push(person({ x: ex, y: floor, h: hh * 1.04, age: 31, skin: SKIN[0], hair: '#2A1C14', shirt: 'var(--si-coat)', pants: 'var(--si-pants)', pose: 'stand', facing: -1, face: 'neutral', glasses: true })); if(!phone || W > 340) g.push(bubble(ex, floor - hh * 1.1, '"Please continue."', 'is-me', phone ? 11.5 : 12.5)); }
-    return g.join('');
+  /* A thought cloud with one to three lines, its tail of two small circles toward (tx, ty). */
+  function thought(x, y, ls, cls, fs, tx, ty, op){
+    fs = fs || 13; var w = Math.max.apply(null, ls.map(function(l){ return textW(l, fs, 800); })) + 26, h = ls.length * (fs + 6) + 12;
+    var o = '<g class="si2-think ' + (cls || '') + '"' + (op != null && op < 1 ? ' opacity="' + r1(op * 100) / 100 + '"' : '') + '><rect x="' + r1(x - w / 2) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(Math.min(h / 2, 18)) + '"/>';
+    if(tx != null){ var mx = lerp(x, tx, 0.45), my = lerp(y + h / 2, ty, 0.45); o += '<circle cx="' + r1(mx) + '" cy="' + r1(my) + '" r="5"/><circle cx="' + r1(lerp(x, tx, 0.75)) + '" cy="' + r1(lerp(y + h / 2, ty, 0.75)) + '" r="3"/>'; }
+    o += tlines(x, y - h / 2 + 6 + fs, ls, '', 'middle', fs, fs + 6);
+    return o + '</g>';
   }
-
-  /* Darley and Latane's intercom study: a row of booths; the participant
-     hears a seizure over the intercom and believes N others hear it too. */
-  function boothScene(X, Y, W, H, others, phone){
-    var g = [], floor = Y + H * 0.86, booths = 1 + others + 1;
-    g.push(floorRoom(X, Y, W, H, floor));
-    var bw = (W - 20) / Math.max(booths, 3), hh = Math.min(H * 0.48, bw * 2.3), btop = Math.max(Y + 40, floor - hh * 1.5);
-    for(var i = 0; i < booths; i++){
-      var bx = X + 10 + i * bw, me = i === 0, victim = i === booths - 1;
-      g.push('<rect x="' + n1(bx + 3) + '" y="' + n1(btop) + '" width="' + n1(bw - 6) + '" height="' + n1(floor - btop) + '" rx="6" class="si-booth' + (me ? ' is-me' : '') + '"/>');
-      g.push('<g class="si-intercom"><rect x="' + n1(bx + bw / 2 - 9) + '" y="' + n1(btop + 6) + '" width="18" height="12" rx="3"/>' + (victim ? '' : '<path d="M' + n1(bx + bw / 2 + 12) + ' ' + n1(btop + 7) + ' q5 5 0 10"/>') + '</g>');
-      if(victim){ ['A recorded', 'voice has', 'a "seizure"'].forEach(function(t, k){ g.push('<text class="si-note is-bad" x="' + n1(bx + bw / 2) + '" y="' + n1(btop + 40 + k * 14) + '" text-anchor="middle">' + esc(t) + '</text>'); }); g.push('<path class="si-wave" d="M' + n1(bx + bw / 2 - 8) + ' ' + n1(btop + 90) + ' q-6 8 0 16 M' + n1(bx + bw / 2 + 8) + ' ' + n1(btop + 90) + ' q6 8 0 16"/>'); continue; }
-      var c = me ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[(i + 3) % 8];
-      g.push(person({ x: bx + bw / 2, y: floor, h: hh, age: 20, skin: c.skin, hair: c.hair, hairStyle: c.hairStyle || 'short', shirt: me ? 'var(--cink)' : SHIRTS[i % 4], pose: 'sit', face: 'worried', facing: 1, prop: function(p){ return '<path d="M' + n1(p.hx - p.R * 1.05) + ' ' + n1(p.shY - p.R * 1.5) + ' q' + n1(p.R * 1.05) + ' ' + n1(-p.R * 1.6) + ' ' + n1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }));
-      if(me) g.push('<text class="si-note is-me" x="' + n1(bx + bw / 2) + '" y="' + n1(btop - 8) + '" text-anchor="middle">Participant</text>');
-    }
-    if(others) g.push('<text class="si-note" x="' + n1(X + 10 + bw * (1 + others / 2)) + '" y="' + n1(btop - 8) + '" text-anchor="middle">' + (others === 1 ? 'Another student' : 'Other students') + ' (recordings)</text>');
-    return g.join('');
+  /* a sign under a tap target: its text sits left of the kit's hand badge */
+  /* a drawn track for a knob that runs over open space: the line, one dot per stop and its name above */
+  function qtrack(tr, n, label){ return '<line class="si2-qtrack" x1="' + r1(tr[0]) + '" x2="' + r1(tr[2]) + '" y1="' + r1(tr[1]) + '" y2="' + r1(tr[1]) + '"/>' + M_range(n + 1).map(function(k){ return '<circle class="si2-qstop" cx="' + r1(tr[0] + (tr[2] - tr[0]) * k / n) + '" cy="' + r1(tr[1]) + '" r="3.5"/>'; }).join('') + txt(tr[0] - 6, tr[1] - 28, label, 'si2-note', 'start', 12); }
+  function M_range(n){ var a = []; for(var i = 0; i < n; i++) a.push(i); return a; }
+  /* The text is centered in the part left of the badge (the badge is 26 px at 5 px from the right edge, plus a
+     5 px gap), and shrinks down to 11 px if it would run under the badge (review S10). */
+  function sign(bb, t, on, fs){
+    fs = fs || 13; var room = bb[2] - 44, w = textW(t, fs, 800);
+    if(w > room) fs = Math.max(11, Math.floor(fs * room / w * 10) / 10);
+    return '<rect class="si2-sign' + (on ? ' is-on' : '') + '" x="' + r1(bb[0]) + '" y="' + r1(bb[1]) + '" width="' + r1(bb[2]) + '" height="' + r1(bb[3]) + '" rx="9"/>' + txt(bb[0] + 8 + room / 2, bb[1] + bb[3] / 2 + fs * 0.38, t, 'si2-signtx', 'middle', fs);
   }
-
-  /* Social facilitation at the pool table, social loafing in a shouting
-     study (blindfolds and headphones; pseudogroups). */
-  function groupScene(X, Y, W, H, watched, skill, shouters, phone, only){
-    // only: 'pool' or 'shout' draws that one study filling the stage (Explore, pass 2); without it both
-    var stack = !only && (phone || H > W * 0.7), g = [], half = stack ? H / 2 - 4 : H, w2 = stack || only ? W : W / 2 - 6;
-    var floor = Y + half * 0.86;
-    if(only !== 'shout'){
-    g.push(floorRoom(X, Y, w2, half, floor));
-    var hh = Math.min(half * 0.56, w2 * (only ? 0.4 : 0.3)), tx = X + w2 * 0.46;
-    g.push('<rect x="' + n1(tx - w2 * 0.28) + '" y="' + n1(floor - hh * 0.42) + '" width="' + n1(w2 * 0.56) + '" height="' + n1(hh * 0.1) + '" rx="5" class="si-felt"/><rect x="' + n1(tx - w2 * 0.26) + '" y="' + n1(floor - hh * 0.32) + '" width="' + n1(w2 * 0.06) + '" height="' + n1(hh * 0.32) + '" class="si-tableleg"/><rect x="' + n1(tx + w2 * 0.2) + '" y="' + n1(floor - hh * 0.32) + '" width="' + n1(w2 * 0.06) + '" height="' + n1(hh * 0.32) + '" class="si-tableleg"/>');
-    [0.1, 0.16, 0.22].forEach(function(f, i){ g.push('<circle cx="' + n1(tx + w2 * f - w2 * 0.12) + '" cy="' + n1(floor - hh * 0.46) + '" r="' + n1(hh * 0.035) + '" class="si-ball b' + i + '"/>'); });
-    g.push(person({ x: tx - w2 * 0.32, y: floor, h: hh, age: 30, skin: SKIN[2], hair: '#1E1A16', shirt: 'var(--cink)', pose: 'hold', facing: 1, face: skill === 'good' ? (watched ? 'smile' : 'neutral') : (watched ? 'worried' : 'neutral'), prop: function(p){ return '<line x1="' + n1(p.far[0]) + '" y1="' + n1(p.far[1]) + '" x2="' + n1(p.hand[0] + p.HH * 1.6) + '" y2="' + n1(floor - hh * 0.47) + '" class="si-cue"/>'; } }));
-    if(watched) [0, 1, 2, 3].forEach(function(k){ var c = CREW[k + 4]; g.push(person({ x: X + w2 * (0.62 + k * 0.1), y: floor, h: hh * 0.92, age: 25 + k * 8, skin: c.skin, hair: c.hair, hairStyle: c.hairStyle || 'short', shirt: SHIRTS[k], pose: k % 2 ? 'cross' : 'stand', facing: -1, face: 'neutral' })); });
-    g.push('<text class="si-ptitle" x="' + n1(X + 12) + '" y="' + n1(Y + 22) + '">Pool: ' + (skill === 'good' ? 'a good player' : 'a weaker player') + (watched ? ', 4 watching' : ', unobserved') + '</text>');
-    }
-    if(only === 'pool') return g.join('');
-    // shouting
-    var X2 = stack || only ? X : X + W / 2 + 6, Y2 = stack ? Y + half + 8 : Y, f2 = Y2 + half * 0.86;
-    g.push(floorRoom(X2, Y2, w2, half, f2));
-    var hh2 = Math.min(half * 0.5, w2 * (only ? 0.42 : 0.3)), cols = shouters, sp = Math.min((w2 - 20) / Math.max(cols, 2), hh2 * 0.6), sx0 = X2 + (w2 - sp * cols) / 2;
-    for(var i = 0; i < cols; i++){
-      var px = sx0 + sp * (i + 0.5), c2 = i === 0 ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[i % 8];
-      g.push(person({ x: px, y: f2, h: Math.min(hh2, sp * 2.4), age: 22, skin: c2.skin, hair: c2.hair, hairStyle: c2.hairStyle || 'short', shirt: i === 0 ? 'var(--cink)' : SHIRTS[i % 4], pose: 'stand', face: 'cry', prop: function(p){ return '<rect x="' + n1(p.hx - p.R * 0.95) + '" y="' + n1(p.shY - p.R * 1.95) + '" width="' + n1(p.R * 1.9) + '" height="' + n1(p.R * 0.36) + '" rx="' + n1(p.R * 0.16) + '" class="si-blind"/><path d="M' + n1(p.hx - p.R * 1.05) + ' ' + n1(p.shY - p.R * 1.4) + ' q' + n1(p.R * 1.05) + ' ' + n1(-p.R * 1.7) + ' ' + n1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }));
-    }
-    g.push('<text class="si-ptitle" x="' + n1(X2 + 12) + '" y="' + n1(Y2 + 22) + '">Shouting ' + (shouters === 1 ? 'alone' : 'with ' + (shouters - 1) + (shouters === 2 ? ' other' : ' others')) + '</text>');
-    g.push('<text class="si-note" x="' + n1(X2 + 12) + '" y="' + n1(Y2 + 38) + '">blindfolded, headphones on</text>');
-    return g.join('');
+  /* a label kept inside [x0, x1] */
+  function txtIn(x, y, s, cls, fs, x0, x1){ var w = textW(s, fs, 800) / 2 + 2; return txt(clamp(x, x0 + w, x1 - w), y, s, cls, 'middle', fs); }
+  function boardBg(B, title, source, sketch){
+    var o = '<rect class="si2-board" x="' + r1(B.x) + '" y="' + r1(B.y) + '" width="' + r1(B.w) + '" height="' + r1(B.h) + '" rx="14"/>';
+    o += '<rect class="si2-board-pin" x="' + r1(B.x + B.w / 2 - 22) + '" y="' + r1(B.y - 4) + '" width="44" height="9" rx="3"/>';
+    if(title) o += txt(B.x + 16, B.y + 30, title, 'si2-bt', 'start', 15);
+    if(source) o += txt(B.x + 16, B.y + B.h - 14, source, 'si2-src', 'start', 12);
+    if(sketch) o += txt(B.x + B.w - 14, B.y + B.h - 14, 'A sketch of the idea', 'si2-src', 'end', 12);
+    return o;
   }
-
-  /* --------------------------------------------------------- graphs */
-  /* bars(X, Y, W, H, items, o): items [{ label, value, on, cls, note }],
-     values in percent 0 to 100; o.title, o.source, o.horizontal. */
-  function bars(X, Y, W, H, items, o){
-    o = o || {};
-    var g = [], top = Y + (o.title ? 40 : 6), bot = Y + H - (o.source ? (o.horizontal ? 30 : 46) : 18) - (o.lines3 ? 13 : 0);   // lines3: room for a third line of column names
-    if(o.title) g.push('<text class="si-gt" x="' + n1(X) + '" y="' + n1(Y + 14) + '">' + esc(o.title) + '</text>');
-    if(o.horizontal){
-      var lw = Math.min(W * 0.42, Math.max.apply(null, items.map(function(it){ return textW(it.label, 12, 700); })) + 10), x0 = X + lw, x1 = X + W - 44, rh = (bot - top) / items.length;
-      [0, 50, 100].forEach(function(v){ var xx = x0 + (x1 - x0) * v / 100; g.push('<line class="si-grid" x1="' + n1(xx) + '" x2="' + n1(xx) + '" y1="' + n1(top) + '" y2="' + n1(bot) + '"/><text class="si-tk" x="' + n1(xx) + '" y="' + n1(bot + 13) + '" text-anchor="middle">' + v + '%</text>'); });
-      items.forEach(function(it, i){
-        var y = top + i * rh, bh = Math.min(22, rh * 0.62), w = (x1 - x0) * it.value / 100;
-        g.push('<text class="si-bl' + (it.on ? ' is-on' : '') + '" x="' + n1(x0 - 8) + '" y="' + n1(y + rh / 2 + 4) + '" text-anchor="end">' + esc(it.label) + '</text>');
-        g.push('<rect x="' + n1(x0) + '" y="' + n1(y + (rh - bh) / 2) + '" width="' + n1(Math.max(2, w)) + '" height="' + n1(bh) + '" rx="4" class="si-bar ' + (it.cls || '') + (it.on ? ' is-on' : '') + '"/>');
-        g.push('<text class="si-bv' + (it.on ? ' is-on' : '') + '" x="' + n1(x0 + w + 6) + '" y="' + n1(y + rh / 2 + 4) + '">' + pct(it.value) + '</text>');
-      });
+  /* A result bar in a box: vertical when the box is tall, else horizontal. o: { x, y, w, h, v (drawn), max, ticks,
+     label (text at the bar's end), cls, mark: { v, text } } */
+  function bar(o){
+    var out = [], tall = o.h > o.w * 0.9, f = clamp(o.v / o.max, 0, 1);
+    if(tall){
+      var bw = Math.min(64, o.w * 0.34), bx = o.x + o.w / 2 - bw / 2 + 10, y0 = o.y + o.h, y1 = o.y;
+      (o.ticks || []).forEach(function(t){ var yy = lerp(y0, y1, t / o.max); out.push('<line class="si2-grid" x1="' + r1(o.x + 34) + '" x2="' + r1(o.x + o.w) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + txt(o.x + 28, yy + 4, t + (o.unit || '%'), 'si2-tick', 'end', 12)); });
+      out.push('<rect class="si2-track" x="' + r1(bx) + '" y="' + r1(y1) + '" width="' + r1(bw) + '" height="' + r1(y0 - y1) + '" rx="6"/>');
+      var top = lerp(y0, y1, f);
+      out.push('<rect class="si2-bar ' + (o.cls || '') + '" x="' + r1(bx) + '" y="' + r1(top) + '" width="' + r1(bw) + '" height="' + r1(Math.max(0, y0 - top)) + '" rx="6"/>');
+      if(o.mark){ var my = lerp(y0, y1, clamp(o.mark.v / o.max, 0, 1)); out.push('<line class="si2-mark" x1="' + r1(bx - 8) + '" x2="' + r1(bx + bw + 8) + '" y1="' + r1(my) + '" y2="' + r1(my) + '"/>' + txt(bx + bw + 12, my + 4, o.mark.text, 'si2-marktx', 'start', 12)); }
+      if(o.label) out.push(txt(bx + bw / 2, top - 10, o.label, 'si2-val', 'middle', 20));
+      o.end = [bx + bw / 2, top];
     } else {
-      var yy = function(v){ return bot - (bot - top) * v / (o.max || 100); }, x0v = X + 34, cw = (X + W - x0v) / items.length;
-      (o.ticks || [0, 25, 50, 75, 100]).forEach(function(v){ g.push('<line class="si-grid" x1="' + n1(x0v) + '" x2="' + n1(X + W) + '" y1="' + n1(yy(v)) + '" y2="' + n1(yy(v)) + '"/><text class="si-tk" x="' + n1(x0v - 5) + '" y="' + n1(yy(v) + 4) + '" text-anchor="end">' + v + '%</text>'); });
-      items.forEach(function(it, i){
-        var bw = Math.min(46, cw * 0.62), bx = x0v + cw * (i + 0.5) - bw / 2;
-        g.push('<rect x="' + n1(bx) + '" y="' + n1(yy(it.value)) + '" width="' + n1(bw) + '" height="' + n1(Math.max(1.5, bot - yy(it.value))) + '" rx="4" class="si-bar ' + (it.cls || '') + (it.on ? ' is-on' : '') + '"/>');
-        g.push('<text class="si-bv' + (it.on ? ' is-on' : '') + '" x="' + n1(bx + bw / 2) + '" y="' + n1(yy(it.value) - 5) + '" text-anchor="middle">' + pct(it.value) + '</text>');
-        var lines = String(it.label).split('\n'); if(cw < 44) lines = [lines.join(' ')].map(function(t){ return t; }) && lines;
-        lines.forEach(function(l, k){ g.push('<text class="si-bl' + (it.on ? ' is-on' : '') + (cw < 52 ? ' is-s' : '') + '" x="' + n1(bx + bw / 2) + '" y="' + n1(bot + 14 + k * 13) + '" text-anchor="middle">' + esc(l) + '</text>'); });
+      var x0 = o.x + 4, x1 = o.x + o.w - (o.labelW || 70), yb = o.y + o.h / 2, bh = Math.min(34, o.h * 0.5);
+      (o.ticks || []).forEach(function(t){ var xx = lerp(x0, x1, t / o.max); out.push('<line class="si2-grid" x1="' + r1(xx) + '" x2="' + r1(xx) + '" y1="' + r1(yb - bh / 2 - 4) + '" y2="' + r1(yb + bh / 2 + 4) + '"/>' + txt(xx, yb + bh / 2 + 18, t + (o.unit || '%'), 'si2-tick', 'middle', 12)); });
+      out.push('<rect class="si2-track" x="' + r1(x0) + '" y="' + r1(yb - bh / 2) + '" width="' + r1(x1 - x0) + '" height="' + r1(bh) + '" rx="6"/>');
+      var xe = lerp(x0, x1, f);
+      out.push('<rect class="si2-bar ' + (o.cls || '') + '" x="' + r1(x0) + '" y="' + r1(yb - bh / 2) + '" width="' + r1(Math.max(0, xe - x0)) + '" height="' + r1(bh) + '" rx="6"/>');
+      if(o.mark){ var mx = lerp(x0, x1, clamp(o.mark.v / o.max, 0, 1)); out.push('<line class="si2-mark" x1="' + r1(mx) + '" x2="' + r1(mx) + '" y1="' + r1(yb - bh / 2 - 8) + '" y2="' + r1(yb + bh / 2 + 8) + '"/>' + txt(mx, yb - bh / 2 - 12, o.mark.text, 'si2-marktx', 'middle', 12)); }
+      if(o.label) out.push(txt(xe + 10, yb + 7, o.label, 'si2-val', 'start', 20));
+      o.end = [xe, yb];
+    }
+    return out.join('');
+  }
+  /* Published percents as the papers give them: whole percents from 10 up, one decimal below; while a bar is still
+     moving, the drawn value rounded. */
+  function pubPct(v, tv){
+    if(tv == null || Math.abs(v - tv) > 0.05) return Math.round(v) + '%';
+    return (tv >= 10 ? Math.round(tv) : Math.round(tv * 10) / 10) + '%';
+  }
+  function plural(n, a, b){ return n === 1 ? a : b; }
+
+  /* ================================================================ tabs */
+  var TABS = [{ value: 'conform', label: 'Conformity', short: 'Conform' }, { value: 'why', label: 'Why go along', short: 'Why' }, { value: 'obey', label: 'Obedience', short: 'Obey' },
+    { value: 'bystand', label: 'Bystanders', short: 'Help' }, { value: 'audience', label: 'Audience', short: 'Audience' }, { value: 'team', label: 'Team effort', short: 'Team' },
+    { value: 'decide', label: 'Group decisions', short: 'Decide' }, { value: 'attrib', label: 'Attribution', short: 'Explain' }, { value: 'dissonance', label: 'Dissonance', short: 'Dissonance' },
+    { value: 'persuade', label: 'Persuasion', short: 'Persuade' }];
+  var PURPOSE = { conform: 'See how many wrong answers it takes to sway people, and what one ally does.', why: 'See why people go along: to fit in, or because they believe the group.',
+    obey: 'See which parts of the situation made people obey or stop.', bystand: 'See how other listeners change who helps.', audience: 'See how being watched helps easy tasks and hurts hard ones.',
+    team: 'See how pooled effort makes each person try less.', decide: 'See how a group discussion goes extreme, or goes quiet.', attrib: 'See how the same act gets two explanations.',
+    dissonance: 'See why a small reward changed minds more than a big one.', persuade: 'See when good reasons persuade, and when a famous face does.' };
+  var HASH = { conform: 'conformity', why: 'why', obey: 'obedience', bystand: 'bystanders', audience: 'audience', team: 'team', decide: 'decisions', attrib: 'attribution', dissonance: 'dissonance', persuade: 'persuasion' };
+  var SIZES = [0, 1, 2, 3, 4, 8, 16], SIZE_TAG = ['No one first', '1 answers first', '2 answer first', '3 answer first', '4 answer first', '8 answer first', '10 to 15 first'], SIZE_SAY = ['no one', '1 person', '2 people', '3 people', '4 people', '8 people', '10 to 15 people'];
+  var CLEAR_TAG = ['Nearly equal', 'Hard to tell', 'Easy to see', 'Obvious'];
+  var PLACE_TAG = ['Behind the wall', 'Heard protesting', 'Same room', 'Touch'], PLACE_SAY = ['Learner silent behind the wall', 'Learner heard protesting', 'Learner in the same room', 'Teacher must touch the learner'];
+  var AUTH_TAG = ['Yale lab', 'Run-down office', 'Orders by phone', 'Two peers refuse'], AUTH_SAY = ['At Yale, experimenter in the room', 'In a run-down office', 'Orders by phone', 'Two peers refuse'];
+  var BY_O = [0, 1, 4], TEAM_N = [1, 2, 6], PAY = ['none', 'one', 'twenty'], PAY_TAG = ['No lie told', 'Paid $1', 'Paid $20'];
+  var CARE_TAG = ['Not at all', 'A little', 'Somewhat', 'Quite a lot', 'A lot'];
+
+  function explore2(app, data, ctx, K){
+    var st = { tab: 'conform', mode: 'explore', cf: { i: 3, ally: false }, why: { c: 3, priv: false }, ob: { p: 0, a: 0 }, by: { k: 2 }, au: { w: 1, good: true }, tm: { k: 2 },
+      dc: { t: 0, mode: 'like' }, at: { v: 0, know: false }, ds: { k: 1 }, ps: { care: 4, strong: true, famous: true } };
+    var h0 = (location.hash.match(/^#(conformity|why|obedience|bystanders|audience|team|decisions|attribution|dissonance|persuasion)\b/) || [])[1];
+    if(h0) TABS.forEach(function(t){ if(HASH[t.value] === h0) st.tab = t.value; });
+    var G = null;
+    /* drawn values chase their targets */
+    var Dr = {}, Tg = {}, SC = {}, raf = 0, last = 0;
+    function setT(k, v, sc){ Tg[k] = v; SC[k] = sc || 1; if(Dr[k] == null || K.reduced()){ Dr[k] = v; if(K.reduced()) fadeIn(); } kick(); }
+    function kick(){ if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } }
+    function step(t){
+      var dt = Math.min(64, t - last); last = t; var moving = false, a = 1 - Math.exp(-dt / 95);
+      Object.keys(Tg).forEach(function(k){ var d = Tg[k] - Dr[k], e = SC[k] * 0.004; if(Math.abs(d) <= e){ Dr[k] = Tg[k]; return; } Dr[k] += d * a + (d > 0 ? 1 : -1) * Math.min(Math.abs(d) * (1 - a), SC[k] * 0.0006 * dt); if(Math.abs(Tg[k] - Dr[k]) <= e) Dr[k] = Tg[k]; else moving = true; });
+      paint(); raf = moving && !stage.hidden ? requestAnimationFrame(step) : 0;
+      if(!raf) Object.keys(Tg).forEach(function(k){ Dr[k] = Tg[k]; });
+    }
+    function settleAll(){ cancelAnimationFrame(raf); raf = 0; Object.keys(Tg).forEach(function(k){ Dr[k] = Tg[k]; }); }
+    function fadeIn(){ gDyn.classList.remove('si2-fade'); void gDyn.getBoundingClientRect(); gDyn.classList.add('si2-fade'); }
+
+    /* ---- the stage */
+    var stage = document.createElement('div'); stage.className = 'si2'; stage.setAttribute('data-tab', st.tab);
+    var tabs = K.tabs({ label: 'What to explore', big: true, value: st.tab, items: TABS, onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'si2-scene';
+    sceneBox.innerHTML = '<svg class="si2-svg si-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="si2-dyn"></g></svg>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), gDyn = svg.querySelector('.si2-dyn');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'si2-lines';
+    var cause = K.cause({ label: 'Why' }); lines.appendChild(cause.el);
+    stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
+    function used(id){ hideCue(true); tourDid(id); }
+
+    /* ---- controls (each tab: one main knob on the picture, quiet settings beside it) */
+    function L(){ return G && G.L ? G.L : null; }
+    function trackAt(v, n){ var l = L(); if(!l || !l.tr) return [0, 0]; return [lerp(l.tr[0], l.tr[2], v / n), lerp(l.tr[1], l.tr[3], v / n)]; }
+    function trackPick(x, n, pts){ if(pts){ var best = 0; pts.forEach(function(px, i){ if(Math.abs(px - x) < Math.abs(pts[best] - x)) best = i; }); return best; } var l = L(); if(!l || !l.tr) return null; return Math.round(clamp((x - l.tr[0]) / (l.tr[2] - l.tr[0]), 0, 1) * n); }
+    /* several lines as one svg text (tspans), so a block of lines reads as one label */
+
+    function sceneBounds(){ return G ? [G.S.x + 4, G.S.y + 4, G.S.x + G.S.w - 4, G.S.y + G.S.h - 2] : [0, 0, 1, 1]; }
+    function H(o){ return K.handle(layer, Object.assign({ dir: function(){ return 0; }, chip: false, bounds: sceneBounds, onStart: function(){ used(o.tour || o.key); } }, o)); }
+    var hCf = H({ key: 'appsych-si-cf', tour: 'cf', label: 'People who answer before you', value: st.cf.i, min: 0, max: 6, step: 1,
+      at: function(v){ return trackAt(v, 6); }, pick: function(x){ return trackPick(x, 6); }, tag: function(v){ return SIZE_TAG[v]; }, tagSide: function(){ return 'up'; },
+      valuetext: function(v){ return SIZE_SAY[v] + ' answer before you: ' + cfPctText(v, st.cf.ally) + ' of answers went along'; },
+      onInput: function(v){ st.cf.i = v; tgConform(); say(cfSay()); } });
+    var tAlly = K.tap(layer, { key: null, label: 'Ally: one person who answers right', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('ally'); st.cf.ally = !st.cf.ally; tAlly.pressed(st.cf.ally); tgConform(); say(cfSay()); } });
+    var hWhy = H({ key: 'appsych-si-why', tour: 'why', label: 'How clear the lines are', value: st.why.c, min: 0, max: 3, step: 1,
+      at: function(v){ return trackAt(v, 3); }, pick: function(x){ return trackPick(x, 3); }, tag: function(v){ return CLEAR_TAG[v]; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return CLEAR_TAG[v] + ': ' + whySay(v, st.why.priv); }, onInput: function(v){ st.why.c = v; tgWhy(); say(whySay(v, st.why.priv)); } });
+    var tPriv = K.tap(layer, { key: null, label: 'Answer out loud or in private', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('priv'); st.why.priv = !st.why.priv; tPriv.pressed(st.why.priv); tgWhy(); say(whySay(st.why.c, st.why.priv)); } });
+    var hOb = H({ key: 'appsych-si-ob', tour: 'ob', label: 'Where the learner is', value: st.ob.p, min: 0, max: 3, step: 1,
+      at: function(v){ var l = L(); return l && l.lx ? [lerp(l.lx[Math.floor(v)], l.lx[Math.min(3, Math.floor(v) + 1)], v - Math.floor(v)), l.ly] : [0, 0]; },
+      pick: function(x){ var l = L(); return l && l.lx ? trackPick(x, 3, l.lx) : null; }, tag: function(v){ return PLACE_TAG[v]; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return PLACE_SAY[v] + ', ' + AUTH_SAY[st.ob.a] + ': ' + obSayN(v, st.ob.a); }, onInput: function(v){ st.ob.p = v; tgObey(); say(obSay()); } });
+    var hAuth = K.handle(layer, { key: null, quiet: true, label: 'Who gives the orders, and where', value: st.ob.a, min: 0, max: 3, step: 1, dir: function(){ return 0; }, bounds: sceneBounds,
+      at: function(v){ var l = L(); return l && l.at ? [lerp(l.at[0], l.at[2], v / 3), l.at[1]] : [0, 0]; }, pick: function(x){ var l = L(); return l && l.at ? Math.round(clamp((x - l.at[0]) / (l.at[2] - l.at[0]), 0, 1) * 3) : null; },
+      tag: function(v){ return 'Orders: ' + AUTH_TAG[v]; }, tagSide: function(){ return 'down'; }, onStart: function(){ used('auth'); },
+      valuetext: function(v){ return AUTH_SAY[v] + ', ' + PLACE_SAY[st.ob.p] + ': ' + obSayN(st.ob.p, v); }, onInput: function(v){ st.ob.a = v; tgObey(); say(obSay()); } });
+    var hBy = H({ key: 'appsych-si-by', tour: 'by', label: 'Other students who can hear', value: st.by.k, min: 0, max: 2, step: 1,
+      at: function(v){ var l = L(); return l && l.bx ? [l.bx[v], l.by] : [0, 0]; }, pick: function(x){ var l = L(); return l && l.bx ? trackPick(x, 2, l.bx) : null; },
+      tag: function(v){ return BY_O[v] === 0 ? 'Only you hear' : BY_O[v] + (BY_O[v] === 1 ? ' other hears' : ' others hear'); }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ var d = D.DARLEY; return (BY_O[v] === 0 ? 'Only you hear it' : BY_O[v] + ' others hear it') + ': ' + d.beforeEnd[v] + '% reported the seizure in time, after ' + d.seconds[v] + ' seconds on average'; },
+      onInput: function(v){ st.by.k = v; tgBy(); say(bySay()); } });
+    var hAu = H({ key: 'appsych-si-au', tour: 'au', label: 'People watching the player', value: st.au.w, min: 0, max: 1, step: 1,
+      at: function(v){ return trackAt(v, 1); }, pick: function(x){ return trackPick(x, 1); }, tag: function(v){ return v ? '4 watching' : 'No one watching'; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return (v ? 'Four people watch' : 'No one watches') + ': ' + auPctN(v, st.au.good) + '% of shots made'; }, onInput: function(v){ st.au.w = v; tgAu(); say(auSay()); } });
+    var tSkill = K.tap(layer, { key: null, label: 'Good player or weaker player', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('skill'); st.au.good = !st.au.good; tSkill.pressed(!st.au.good); tgAu(); say(auSay()); } });
+    var hTm = H({ key: 'appsych-si-tm', tour: 'tm', label: 'People you believe are shouting with you', value: st.tm.k, min: 0, max: 2, step: 1,
+      at: function(v){ var l = L(); return l && l.bx ? [l.bx[v], l.by] : [0, 0]; }, pick: function(x){ var l = L(); return l && l.bx ? trackPick(x, 2, l.bx) : null; },
+      tag: function(v){ return v === 0 ? 'Alone' : 'Group of ' + TEAM_N[v]; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return (v === 0 ? 'Shouting alone' : 'In a group of ' + TEAM_N[v]) + ': ' + D.LOAF.effort[v] + '% of the effort alone'; }, onInput: function(v){ st.tm.k = v; tgTm(); say(tmSay()); } });
+    var hDc = H({ key: 'appsych-si-dc', tour: 'dc', label: 'Minutes of discussion', value: st.dc.t, min: 0, max: 12, step: 1,
+      at: function(v){ return trackAt(v, 12); }, pick: function(x){ return trackPick(x, 12); }, tag: function(v){ return v * 5 + ' min of talk'; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return v * 5 + ' minutes of talk: ' + dcSayAt(v / 12); }, onInput: function(v){ st.dc.t = v; Tg.dcT = Dr.dcT = v / 12; paint(); say(dcSayAt(v / 12)); } });
+    var tLike = K.tap(layer, { key: null, label: 'A like-minded group', box: [0, 0, 1, 1], pressed: true, onClick: function(){ used('mode'); setDcMode('like'); } });
+    var tHarm = K.tap(layer, { key: null, label: 'A group that wants harmony', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('mode'); setDcMode('harmony'); } });
+    var hAt = H({ key: 'appsych-si-at', tour: 'at', label: 'Whose view', value: st.at.v, min: 0, max: 1, step: 1,
+      at: function(v){ return trackAt(v, 1); }, pick: function(x){ return trackPick(x, 1); }, tag: function(v){ return v ? 'View: driver who cut in' : 'View: driver behind'; }, tagSide: function(){ return G && G.ph ? 'up' : 'down'; },
+      valuetext: function(v){ return atSay(v, st.at.know); }, onInput: function(v){ st.at.v = v; tgAt(); say(atSay(v, st.at.know)); } });
+    var tKnow = K.tap(layer, { key: null, label: 'Learn why the driver cut in', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('know'); st.at.know = !st.at.know; tKnow.pressed(st.at.know); tgAt(); say(atSay(st.at.v, st.at.know)); } });
+    var hDs = H({ key: 'appsych-si-ds', tour: 'ds', label: 'Payment for telling the next student the task was fun', value: st.ds.k, min: 0, max: 2, step: 1,
+      at: function(v){ return trackAt(v, 2); }, pick: function(x){ return trackPick(x, 2); }, tag: function(v){ return PAY_TAG[v]; }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return PAY_TAG[v] + ': the dull task was later rated ' + fmtRate(D.FEST.rating[PAY[v]]) + ' on a scale from −5 to +5'; }, onInput: function(v){ st.ds.k = v; tgDs(); say(dsSay()); } });
+    var hPs = H({ key: 'appsych-si-ps', tour: 'ps', label: 'How much the topic matters to the viewer', value: st.ps.care, min: 0, max: 4, step: 1,
+      at: function(v){ return trackAt(v, 4); }, pick: function(x){ return trackPick(x, 4); }, tag: function(v){ return 'Matters: ' + CARE_TAG[v].toLowerCase(); }, tagSide: function(){ return 'down'; },
+      valuetext: function(v){ return 'Matters ' + CARE_TAG[v].toLowerCase() + ': ' + psSayAt(v); }, onInput: function(v){ st.ps.care = v; tgPs(); say(psSayAt(v)); } });
+    var tArg = K.tap(layer, { key: null, label: 'Arguments in the ad: strong or weak', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('arg'); st.ps.strong = !st.ps.strong; tArg.pressed(!st.ps.strong); tgPs(); say(psSayAt(st.ps.care)); } });
+    var tStar = K.tap(layer, { key: null, label: 'Speaker in the ad: famous or unknown', box: [0, 0, 1, 1], pressed: false, onClick: function(){ used('star'); st.ps.famous = !st.ps.famous; tStar.pressed(!st.ps.famous); tgPs(); say(psSayAt(st.ps.care)); } });
+
+    /* ================================================================ targets per tab */
+    function cfValid(i, ally){ return !ally || SIZES[i] >= D.ALLY_MIN; }
+    function cfPct(i, ally){ return cfValid(i, ally) ? D.aschPct(SIZES[i], ally) : null; }
+    function cfPctText(i, ally){ var p = cfPct(i, ally); return p == null ? 'not run' : pubPct(p, p); }
+    function tgConform(){ var p = cfPct(st.cf.i, st.cf.ally); setT('cfN', Math.min(SIZES[st.cf.i], 8), 8); setT('cfBar', p == null ? 0 : p, 40); setT('cfAlly', st.cf.ally && SIZES[st.cf.i] >= 1 ? 1 : 0, 1); }
+    function cfSay(){ var p = cfPct(st.cf.i, st.cf.ally); return SIZE_SAY[st.cf.i] + ' answer wrong before you' + (st.cf.ally ? ', with one ally' : '') + ': ' + (p == null ? 'Asch tested the ally only with 6 or more people.' : SIZES[st.cf.i] ? pubPct(p, p) + ' of answers went along.' : pubPct(p, p) + ' of answers were wrong, judging alone.'); }
+    function whyClear(c){ return c >= 2; }
+    function whySay(c, priv){ return whyClear(c) ? (priv ? 'Writing in private, you write C: no one to fit in with, no conformity.' : 'You say B but believe C: normative influence.') : (priv ? 'Even in private you write B: you believe them. Informational influence.' : 'You say B and believe B: informational influence.'); }
+    function tgWhy(){ setT('whyC', st.why.c / 3, 1); setT('whyPriv', st.why.priv ? 1 : 0, 1); setT('whyMode', whyClear(st.why.c) ? 1 : 0, 1); }
+    function obCond(p, a){ return D.milgramCond(D.PLACES[p], D.AUTH[a]); }
+    function obPct(p, a){ var c = obCond(p, a); return c ? D.byId(D.MILGRAM, c).pct : null; }
+    function obSayN(p, a){ var v = obPct(p, a); return v == null ? 'Milgram did not run this pairing' : Math.round(v * 0.4) + ' of 40 went to the last switch'; }
+    function obSay(){ return PLACE_SAY[st.ob.p] + ', ' + AUTH_SAY[st.ob.a].toLowerCase() + ': ' + obSayN(st.ob.p, st.ob.a) + '.'; }
+    function tgObey(){ var v = obPct(st.ob.p, st.ob.a); setT('obP', st.ob.p, 3); setT('obBar', v == null ? 0 : v, 100); setT('obRun', v == null ? 0 : 1, 1); }
+    function tgBy(){ setT('byN', BY_O[st.by.k], 4); setT('byBar', D.DARLEY.beforeEnd[st.by.k], 100); setT('bySec', D.DARLEY.seconds[st.by.k], 180); }
+    function bySay(){ var k = st.by.k; return (BY_O[k] ? BY_O[k] + ' others can hear: ' : 'Only you can hear: ') + D.DARLEY.beforeEnd[k] + '% reported the seizure before it ended.'; }
+    function auPctN(w, good){ return D.FACIL[good ? 'good' : 'poor'][w]; }
+    function tgAu(){ setT('auW', st.au.w, 1); setT('auBar', auPctN(st.au.w, st.au.good), 100); setT('auGood', st.au.good ? 1 : 0, 1); }
+    function auSay(){ return (st.au.good ? 'A good player' : 'A weaker player') + (st.au.w ? ' with 4 watching: ' : ' alone: ') + auPctN(st.au.w, st.au.good) + '% of shots made.'; }
+    function tgTm(){ setT('tmN', TEAM_N[st.tm.k] - 1, 5); setT('tmBar', D.LOAF.effort[st.tm.k], 100); }
+    function tmSay(){ return (st.tm.k ? 'In a group of ' + TEAM_N[st.tm.k] : 'Alone') + ': each person shouts at ' + D.LOAF.effort[st.tm.k] + '% of the effort alone.'; }
+    function setDcMode(m){ if(st.dc.mode === m) return; st.dc.mode = m; tLike.pressed(m === 'like'); tHarm.pressed(m === 'harmony'); setT('dcMix', m === 'harmony' ? 1 : 0, 1); say(dcSayAt(st.dc.t / 12)); }
+    function dcOpinions(t, mix){
+      var a = D.DECIDE.like, b = D.DECIDE.harmony, lead = b.start[b.leader];
+      return a.start.map(function(s, i){
+        var like = lerp(s, a.end[i], t), harm = i === b.leader ? lead : lerp(b.start[i], lead, clamp(t * 1.15, 0, 1));
+        return lerp(like, harm, mix);
       });
-      g.push('<line class="si-axis" x1="' + n1(x0v) + '" x2="' + n1(X + W) + '" y1="' + n1(bot) + '" y2="' + n1(bot) + '"/>');
     }
-    if(o.source) g.push('<text class="si-src" x="' + n1(X) + '" y="' + n1(Y + H - 2) + '">' + esc(o.source) + '</text>');
-    return g.join('');
+    function avg(a){ return a.reduce(function(s, v){ return s + v; }, 0) / a.length; }
+    function dcSayAt(t){ if(st.dc.mode === 'like'){ var o = dcOpinions(t, 0); return 'Average opinion ' + avg(D.DECIDE.like.start).toFixed(1) + ' at the start, ' + avg(o).toFixed(1) + ' now: more extreme, same direction.'; } var n = yesCount(dcOpinions(t, 1)); return n + ' of 6 now say yes in public; 2 still doubt it privately.'; }
+    function yesCount(o){ return o.filter(function(v){ return v >= 7.5; }).length; }
+    function atSay(v, know){ return v ? 'The driver who cut in explains it by the situation: rushing a sick child to the hospital. The same act, two explanations: actor-observer bias.' : know ? 'Knowing the reason, the driver behind weighs the situation too.' : 'The driver behind blames the other driver\'s character: the fundamental attribution error.'; }
+    function tgAt(){ setT('atV', st.at.v, 1); setT('atKnow', st.at.know ? 1 : 0, 1); var w = st.at.v ? -1 : st.at.know ? -0.2 : 1; setT('atTilt', w, 2); }
+    function fmtRate(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }
+    var TENSION = { none: 0, one: 0.9, twenty: 0.25 };
+    function tgDs(){ var c = PAY[st.ds.k]; setT('dsR', D.FEST.rating[c], 10); setT('dsTen', TENSION[c], 1); setT('dsPay', st.ds.k, 2); }
+    function dsSay(){ var c = PAY[st.ds.k]; return PAY_TAG[st.ds.k] + ': the dull task was rated ' + fmtRate(D.FEST.rating[c]) + ' later.'; }
+    function psRoute(care){ return care >= 2 ? 'central' : 'peripheral'; }
+    function psMeter(care, strong, famous){ var P = D.PERSUADE[care >= 2 ? 'high' : 'low']; return (strong ? P.strong : P.weak) + (famous ? P.famousAdds : 0); }
+    function psSayAt(care){ var r = psRoute(care); return r === 'central' ? 'It matters to them: the central route, so the strength of the arguments decides' + (st.ps.strong ? '.' : ', and weak reasons fail.') : 'It hardly matters to them: the peripheral route, so surface cues decide' + (st.ps.famous ? ': the famous face sways them.' : ', and an unknown actor gives little to go on.'); }
+    function tgPs(){ setT('psM', psMeter(st.ps.care, st.ps.strong, st.ps.famous), 6); setT('psCare', st.ps.care, 4); setT('psStrong', st.ps.strong ? 1 : 0, 1); setT('psStar', st.ps.famous ? 1 : 0, 1); }
+    function tgAll(){ tgConform(); tgWhy(); tgObey(); tgBy(); tgAu(); tgTm(); Tg.dcT = Dr.dcT = st.dc.t / 12; SC.dcT = 1; setT('dcMix', st.dc.mode === 'harmony' ? 1 : 0, 1); tgAt(); tgDs(); tgPs(); }
+
+    /* ================================================================ geometry */
+    function geo(W, H){
+      var ph = W < 640, S, B;
+      if(ph){ S = { x: 6, y: 6, w: W - 12, h: Math.round(H * 0.6) }; B = { x: 6, y: S.y + S.h + 14, w: W - 12, h: H - S.h - 26 }; }
+      else { var sw = Math.round(W * 0.64); S = { x: 8, y: 8, w: sw - 8, h: H - 16 }; B = { x: sw + 18, y: 20, w: W - sw - 30, h: H - 36 }; }
+      return { W: W, H: H, ph: ph, S: S, B: B, L: {}, tab: st.tab };
+    }
+
+    /* ================================================================ scenes (each draws from Dr, the drawn values) */
+    function cards(x, y, w, h, diff, big){
+      // the standard line and A, B, C; C matches the standard; B is longer by diff (0.03 to 0.4 of the standard)
+      var o = '<g class="si2-cards"><rect class="si2-card" x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="6"/><rect class="si2-card" x="' + r1(x + w + 14) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="6"/>';
+      var base = y + h - 24, unit = (h - 40) / (1.45), L0 = unit * 0.95, fs = big ? 14 : 13;
+      o += '<line class="si-line" x1="' + r1(x + w / 2) + '" x2="' + r1(x + w / 2) + '" y1="' + r1(base) + '" y2="' + r1(base - L0) + '"/>' + txt(x + w / 2, base + 17, 'Standard', 'si2-cl', 'middle', fs);
+      [['A', 0.72], ['B', 1 + diff], ['C', 1]].forEach(function(l, i){ var lx = x + w + 14 + w * (0.22 + i * 0.28); o += '<line class="si-line" x1="' + r1(lx) + '" x2="' + r1(lx) + '" y1="' + r1(base) + '" y2="' + r1(base - L0 * l[1]) + '"/>' + txt(lx, base + 17, l[0], 'si2-cl', 'middle', fs); });
+      return o + '</g>';
+    }
+    function seatPeople(o, xs, ty, hh, list){
+      list.forEach(function(p){ o.push(person({ x: p.x, y: ty + hh * 0.36, h: hh, age: 20, skin: p.c.skin, hair: p.c.hair, hairStyle: p.c.hairStyle || 'short', shirt: p.shirt, pose: 'sit', face: p.face || 'neutral', facing: p.facing || 1, prop: p.prop })); });
+    }
+    function dConform(){
+      var S = G.S, o = [], floor = S.y + S.h * 0.86, ph = G.ph;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var cw = Math.min(S.w * (ph ? 0.36 : 0.26), 180), chh = Math.min(S.h * 0.25, 118), cx0 = S.x + S.w / 2 - cw - 7, cy = S.y + (ph ? 12 : 14);
+      if(!ph) cx0 = S.x + S.w / 2 - cw - 7 + 30;
+      o.push(cards(cx0, cy, cw, chh, 0.4));
+      var ty = S.y + S.h * 0.66, x0 = S.x + S.w * 0.03, x1 = S.x + S.w * 0.97, slot = (x1 - x0) / 9, hh = Math.min(S.h * 0.36, slot * 2.3);
+      var sx = function(i){ return x0 + slot * (i + 0.5); };
+      var c = Dr.cfN, ally = Dr.cfAlly, list = [], bub = [];
+      for(var i = 0; i < 8; i++){
+        var a = clamp(c - i, 0, 1); if(a <= 0.02) continue;
+        var px = sx(i) - (1 - a) * slot * 0.8, isAlly = i === 0 && ally > 0.5;
+        list.push({ x: px, c: CREW[i % 8], shirt: SHIRTS[i % 4], face: 'neutral' });
+        bub.push({ x: px, t: isAlly ? 'C' : 'B', cls: isAlly ? 'is-right' : 'is-wrong', a: a });
+      }
+      list.push({ x: sx(8), c: { skin: SKIN[1], hair: '#3B2A20' }, shirt: 'var(--cink)', face: 'worried', facing: -1 });
+      seatPeople(o, null, ty, hh, list);
+      o.push('<rect x="' + r1(x0) + '" y="' + r1(ty) + '" width="' + r1(x1 - x0) + '" height="' + r1(S.h * 0.045) + '" rx="4" class="si-table"/><rect x="' + r1(x0 + 6) + '" y="' + r1(ty + S.h * 0.045) + '" width="' + r1(x1 - x0 - 12) + '" height="' + r1(floor - ty - S.h * 0.045 + 3) + '" class="si-tablefront"/>');
+      var by = ty - hh * 0.66;
+      bub.forEach(function(b){ o.push('<g opacity="' + r1(b.a * 100) / 100 + '">' + bubble(b.x, by, b.t, b.cls, 14) + '</g>'); });
+      o.push(bubble(sx(8), by, '?', 'is-me', 14));
+      o.push(txt(sx(8), floor - 8, 'You', 'si2-you', 'middle', 13));
+      if(ally > 0.5 && c > 0.5) o.push(txt(sx(0), floor - 8, 'Ally', 'si2-ally', 'middle', 13));
+      if(SIZES[st.cf.i] > 8 && c > 7.9) o.push(txt(sx(4.5), floor - (ph ? 4 : 8), '8 of 10 to 15 shown', 'si2-note', 'middle', 12));
+      G.L = { tr: [sx(0), ty + 2, sx(7), ty + 2], ally: ph ? [S.x + S.w / 2 - 59, ty + S.h * 0.062, 118, 32] : [S.x + 12, S.y + 12, 118, 38] };
+      o.push(sign(G.L.ally, 'Ally: ' + (st.cf.ally ? 'on' : 'off'), st.cf.ally));
+      return o.join('');
+    }
+    function bConform(){
+      var B = G.B, p = cfPct(st.cf.i, st.cf.ally), o = [boardBg(B, SIZES[st.cf.i] ? 'Answers that went along' : 'Wrong answers, judging alone', p == null ? '' : st.cf.ally && SIZES[st.cf.i] >= D.ALLY_MIN ? 'Asch (1952)' : 'Asch (1951, 1956)')];
+      var tall = !G.ph, box = tall ? { x: B.x + 14, y: B.y + 78, w: B.w - 28, h: B.h - 128 } : { x: B.x + 14, y: B.y + 46, w: B.w - 28, h: B.h - 86 };
+      var lab = p == null ? '' : pubPct(Dr.cfBar, p);
+      o.push(txt(B.x + 16, B.y + 57, (SIZE_SAY[st.cf.i] === 'no one' ? 'Judging alone' : SIZE_SAY[st.cf.i] + ' first') + (st.cf.ally ? ', one ally' : ''), 'si2-bsub', 'start', 13));
+      if(p != null || Dr.cfBar > 0.5) o.push(bar(Object.assign(box, { v: Dr.cfBar, max: 40, ticks: [0, 10, 20, 30, 40], label: lab, cls: 'is-res' })));
+      if(p == null && Dr.cfBar < 0.5) o.push(tlines(B.x + B.w / 2, B.y + B.h / 2, ['Not run: Asch tested the', 'ally with 6 or more people'], 'si2-notrun', 'middle', 13));
+      return o.join('');
+    }
+    function dWhy(){
+      var S = G.S, o = [], floor = S.y + S.h * 0.88, ph = G.ph, c = Dr.whyC, diff = lerp(0.03, 0.4, c), pv = Dr.whyPriv, mode = Dr.whyMode;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var cw = Math.min(S.w * (ph ? 0.4 : 0.3), 220), chh = Math.min(S.h * (ph ? 0.22 : 0.3), 150), cx0 = S.x + S.w / 2 - cw - 7, cy = S.y + 12;
+      o.push(cards(cx0, cy, cw, chh, diff, true));
+      var ty = S.y + S.h * 0.74, x0 = S.x + S.w * 0.04, x1 = S.x + S.w * 0.96, slot = (x1 - x0) / 4, hh = Math.min(S.h * 0.3, slot * 1.5);
+      var sx = function(i){ return x0 + slot * (i + 0.5); }, list = [];
+      for(var i = 0; i < 3; i++) list.push({ x: sx(i), c: CREW[i + 1], shirt: SHIRTS[i + 1] });
+      list.push({ x: sx(3), c: { skin: SKIN[1], hair: '#3B2A20' }, shirt: 'var(--cink)', face: 'worried', facing: -1 });
+      seatPeople(o, null, ty, hh, list);
+      o.push('<rect x="' + r1(x0) + '" y="' + r1(ty) + '" width="' + r1(x1 - x0) + '" height="' + r1(S.h * 0.04) + '" rx="4" class="si-table"/><rect x="' + r1(x0 + 6) + '" y="' + r1(ty + S.h * 0.04) + '" width="' + r1(x1 - x0 - 12) + '" height="' + r1(floor - ty - S.h * 0.04 + 3) + '" class="si-tablefront"/>');
+      var by = ty - hh * 0.7;
+      for(var j = 0; j < 3; j++) o.push(bubble(sx(j), by, 'B', 'is-wrong', 14));
+      // you: speech (out loud) or a note on the table (in private); your thought above
+      var says = mode > 0.5 && pv > 0.5 ? 'C' : 'B', believe = mode > 0.5 ? 'C' : 'B';
+      if(pv < 0.5) o.push(bubble(sx(3), by, says, says === 'C' ? 'is-right' : 'is-wrong', 14));
+      else o.push('<g class="si2-note-pad"><rect x="' + r1(sx(3) - 26) + '" y="' + r1(ty - 30) + '" width="44" height="28" rx="3"/>' + txt(sx(3) - 4, ty - 10, says, says === 'C' ? 'si2-padC' : 'si2-padB', 'middle', 15) + '</g>');
+      var thinkL = mode > 0.5 ? (pv > 0.5 ? ['It is C.'] : ['It is C, but', 'I will say B.']) : ['They must see', 'it better: B.'];
+      var thx = Math.min(sx(3), S.x + S.w - 80), thy = by - (ph ? 44 : 50);
+      o.push(thought(thx, thy, thinkL, mode > 0.5 ? 'is-norm' : 'is-info', ph ? 12 : 13, sx(3), by - 20));
+      o.push(txt(sx(3), floor - 6, 'You', 'si2-you', 'middle', 13));
+      G.L = { tr: [cx0 + 16, cy + chh + 16, cx0 + 2 * cw - 2, cy + chh + 16], priv: ph ? [S.x + 8, S.y + S.h - 40, 124, 34] : [S.x + 12, S.y + S.h - 50, 138, 38] };
+      if(ph) G.L.tr = [S.x + 34, cy + chh + 20, Math.min(S.x + S.w * 0.56, thx - 70), cy + chh + 20];
+      o.push(sign(G.L.priv, st.why.priv ? 'In private' : 'Out loud', st.why.priv));
+      return o.join('');
+    }
+    function bWhy(){
+      var B = G.B, o = [boardBg(B, 'What you say and believe', '', true)], clear = whyClear(st.why.c), pv = st.why.priv;
+      var says = clear && pv ? 'C' : 'B', bel = clear ? 'C' : 'B', y = B.y + 64, rows = G.ph ? [[B.x + 16, y], [B.x + B.w / 2 + 6, y]] : [[B.x + 16, y + 6], [B.x + 16, y + 66]];
+      [[pv ? 'You write' : 'You say', says], ['You believe', bel]].forEach(function(r, i){
+        var p0 = rows[i]; o.push(txt(p0[0], p0[1] + 4, r[0], 'si2-bsub', 'start', 14));
+        o.push('<circle class="si2-chip ' + (r[1] === 'C' ? 'is-right' : 'is-wrong') + '" cx="' + r1(p0[0] + 118) + '" cy="' + r1(p0[1]) + '" r="17"/>' + txt(p0[0] + 118, p0[1] + 6, r[1], 'si2-chiptx', 'middle', 17));
+      });
+      var name = clear ? (pv ? 'No pressure, no conformity' : 'Normative influence') : 'Informational influence';
+      var py = G.ph ? B.y + 124 : B.y + 176, pl = pill(B.x + B.w / 2, py, name, clear && pv ? 'is-none' : clear ? 'is-norm' : 'is-info', 15);
+      o.push(pl.svg);
+      var why = clear ? (pv ? ['Out of sight, you write', 'what you see.'] : ['You go along to fit in,', 'not because you agree.']) : ['You go along because you', 'think the group is right.'];
+      o.push(tlines(B.x + B.w / 2, py + 34, why, 'si2-bsub', 'middle', 13));
+      return o.join('');
+    }
+    function dObey(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.84, a = st.ob.a, cond = obCond(st.ob.p, a), office = a === 1;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor, office ? 'is-office' : ''));
+      if(office){ var wx = S.x + S.w * 0.08, wy = S.y + S.h * 0.2, ww = S.w * 0.18, wh = S.h * 0.18; o.push('<rect x="' + r1(wx) + '" y="' + r1(wy) + '" width="' + r1(ww) + '" height="' + r1(wh) + '" class="si-window"/>' + [0.12, 0.38, 0.62, 0.82].map(function(f, i){ return '<rect x="' + r1(wx + ww * f) + '" y="' + r1(wy + wh * (0.35 + (i % 2) * 0.15)) + '" width="' + r1(ww * 0.13) + '" height="' + r1(wh * (0.65 - (i % 2) * 0.15)) + '" class="si-bldg"/>'; }).join('') + '<path class="si2-crack" d="M' + r1(S.x + S.w * 0.4) + ' ' + r1(S.y + 50) + ' l12 30 l-8 22 l14 28"/>'); }
+      var wallX = S.x + S.w * 0.7, hh = Math.min(S.h * 0.44, S.w * (ph ? 0.3 : 0.26));
+      o.push('<rect x="' + r1(wallX) + '" y="' + r1(S.y + S.h * 0.12) + '" width="' + r1(Math.max(8, S.w * 0.022)) + '" height="' + r1(floor - S.y - S.h * 0.12) + '" class="si-wall"/><g class="si-intercom"><rect x="' + r1(wallX - 6) + '" y="' + r1(floor - hh * 1.1) + '" width="' + r1(Math.max(8, S.w * 0.022) + 12) + '" height="14" rx="3"/></g>');
+      var gx = S.x + S.w * 0.05, gw = Math.min(S.w * (ph ? 0.4 : 0.34), hh * 1.25), gy = floor - hh * 0.62, gh = hh * 0.2;
+      var lx = [S.x + S.w * 0.9, wallX + S.w * 0.08, wallX - S.w * 0.12, gx + gw + hh * 0.28];
+      var pf = Dr.obP, i0 = Math.floor(clamp(pf, 0, 2.999)), lxNow = lerp(lx[i0], lx[i0 + 1], pf - i0);
+      if(a !== 2) o.push(person({ x: gx + gw * 0.12, y: floor - hh * 0.02, h: hh * 1.04, age: 31, skin: SKIN[0], hair: '#2A1C14', shirt: 'var(--si-coat)', pose: 'stand', facing: 1, face: 'neutral', glasses: true }));
+      if(a === 3){ [0, 1].forEach(function(k){ o.push(person({ x: gx + gw * (0.5 + k * 0.3), y: floor - hh * 0.02, h: hh * 0.98, age: 40, skin: CREW[k + 2].skin, hair: CREW[k + 2].hair, shirt: SHIRTS[k + 1], pose: 'cross', facing: 1, face: 'angry' })); }); o.push(txt(gx + gw * 0.6, floor - hh * 1.32, '"We won\'t go on."', 'si2-bad', 'middle', 13)); }
+      o.push('<rect x="' + r1(gx) + '" y="' + r1(gy) + '" width="' + r1(gw) + '" height="' + r1(gh) + '" rx="4" class="si-gen"/><rect x="' + r1(gx + gw * 0.08) + '" y="' + r1(gy + gh) + '" width="' + r1(gw * 0.84) + '" height="' + r1(floor - gy - gh) + '" class="si-genstand"/>');
+      for(var s = 0; s < 30; s++){ var swx = gx + 6 + (gw - 12) * (s + 0.5) / 30; o.push('<rect x="' + r1(swx - 1.6) + '" y="' + r1(gy + gh * 0.5) + '" width="3.2" height="' + r1(gh * 0.3) + '" rx="1" class="si-sw' + (s >= 27 ? ' is-xxx' : s >= 20 ? ' is-danger' : '') + '"/>'); }
+      o.push(txt(gx + 6, gy + gh * 0.36 + 3, '15 V', 'si2-gl', 'start', 11) + txt(gx + gw - 6, gy + gh * 0.36 + 3, '450 V', 'si2-gl', 'end', 11));
+      var tx = gx + gw * 0.5;
+      o.push(person({ x: tx, y: floor, h: hh, age: 35, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: st.ob.p === 3 && pf > 2.9 ? 'reach' : 'write', facing: 1, face: 'worried' }));
+      // the learner, an actor (never drawn in pain beyond a worried face)
+      o.push(person({ x: lxNow, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: pf < 0.5 ? 'neutral' : 'worried' }));
+      if(pf > 2.6) o.push('<rect x="' + r1(lxNow - hh * 0.46) + '" y="' + r1(floor - hh * 0.5) + '" width="' + r1(hh * 0.22) + '" height="' + r1(hh * 0.045) + '" rx="2" class="si-plate"/>');
+      // the learner's words: on a phone, behind the wall they are three short lines kept clear of the wall
+      var lls = pf < 1.5 ? (ph ? ['Learner', pf < 0.5 ? 'pounds on' : 'protests', pf < 0.5 ? 'the wall' : 'aloud'] : ['Learner (an actor)', pf < 0.5 ? 'pounds on the wall' : 'protests aloud']) : ['Learner (an actor)'];
+      var lw = Math.max.apply(null, lls.map(function(l){ return textW(l, 12, 800); })) / 2 + 4, lxl = clamp(lxNow, S.x + lw, S.x + S.w - lw);
+      if(pf < 1.5) lxl = Math.min(S.x + S.w - lw, Math.max(lxl, wallX + Math.max(8, S.w * 0.022) + 4 + lw));
+      o.push(tlines(lxl, floor - hh * 1.06 - (lls.length - 1) * 17, lls, 'si2-note', 'middle', 12, 17));
+      if(pf >= 0.5 && pf < 1.5) o.push('<path class="si-wave" d="M' + r1(wallX - 6) + ' ' + r1(floor - hh * 0.7) + ' q-8 10 0 20 M' + r1(wallX - 14) + ' ' + r1(floor - hh * 0.74) + ' q-10 14 0 28"/>');
+      // the experimenter, or a telephone
+      if(a === 2) o.push('<g class="si-phone"><rect x="' + r1(gx + gw * 0.7) + '" y="' + r1(gy - hh * 0.1) + '" width="' + r1(hh * 0.16) + '" height="' + r1(hh * 0.1) + '" rx="3"/><path d="M' + r1(gx + gw * 0.7) + ' ' + r1(gy - hh * 0.11) + ' q' + r1(hh * 0.08) + ' ' + r1(-hh * 0.06) + ' ' + r1(hh * 0.16) + ' 0"/></g>' + txt(gx + gw * 0.78, gy - hh * 0.2, 'orders by phone', 'si2-note', 'middle', 12));
+      G.L = { lx: lx, ly: floor + (S.y + S.h - floor) * 0.42, at: [S.x + 26, S.y + 50, S.x + S.w * (ph ? 0.56 : 0.4), S.y + 50] };
+      var at0 = G.L.at; o.push('<line class="si2-qtrack" x1="' + r1(at0[0]) + '" x2="' + r1(at0[2]) + '" y1="' + r1(at0[1]) + '" y2="' + r1(at0[1]) + '"/>' + [0, 1, 2, 3].map(function(k){ return '<circle class="si2-qstop" cx="' + r1(lerp(at0[0], at0[2], k / 3)) + '" cy="' + r1(at0[1]) + '" r="3.5"/>'; }).join('') + txt(at0[0] - 6, at0[1] - 28, 'Who gives the orders:', 'si2-note', 'start', 12));
+      void cond;
+      return o.join('');
+    }
+    function bObey(){
+      var B = G.B, v = obPct(st.ob.p, st.ob.a), run = Dr.obRun, n = Math.round(Dr.obBar * 0.4), o = [boardBg(B, 'Went to the last switch, 450 V', v == null ? '' : D.byId(D.MILGRAM, obCond(st.ob.p, st.ob.a)).src)];
+      var cols = G.ph ? 20 : 8, rows = 40 / cols, gx = B.x + 18, gy = B.y + (G.ph ? 52 : 64), cw = (B.w - 36) / cols, chh = Math.min(G.ph ? 40 : 46, (B.h - (G.ph ? 120 : 170)) / rows), hh = Math.min(chh * 0.92, cw * 1.8);
+      for(var i = 0; i < 40; i++){ var c = i % cols, r = Math.floor(i / cols), x = gx + cw * (c + 0.5), y = gy + chh * (r + 1); o.push('<g class="si2-man' + (v != null && i < n ? ' is-on' : '') + '"' + (v == null ? ' opacity="' + r1((0.35 + 0.65 * run) * 100) / 100 + '"' : '') + '><circle cx="' + r1(x) + '" cy="' + r1(y - hh * 0.78) + '" r="' + r1(hh * 0.17) + '"/><path d="M' + r1(x - hh * 0.22) + ' ' + r1(y) + ' Q' + r1(x - hh * 0.22) + ' ' + r1(y - hh * 0.56) + ' ' + r1(x) + ' ' + r1(y - hh * 0.56) + ' Q' + r1(x + hh * 0.22) + ' ' + r1(y - hh * 0.56) + ' ' + r1(x + hh * 0.22) + ' ' + r1(y) + ' Z"/></g>'); }
+      var ty = gy + chh * rows + (G.ph ? 26 : 34);
+      if(v != null) o.push(txt(B.x + B.w / 2, ty, n + ' of 40' + (Math.abs(Dr.obBar - v) < 0.05 ? ' (' + (v % 1 ? v.toFixed(1) : v) + '%)' : ''), 'si2-val', 'middle', 20));
+      else if(run < 0.5){ o.push(tlines(B.x + B.w / 2, ty - 6, ['Milgram did not run this pairing.', 'He ran these orders with the learner', 'heard protesting through the wall.'], 'si2-notrun', 'middle', 13)); }
+      return o.join('');
+    }
+    function dBy(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.86, nB = 6, bw = (S.w - 12) / nB, c = Dr.byN;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var hh = Math.min(S.h * 0.4, bw * 1.7), btop = Math.max(S.y + 40, floor - hh * 1.55), bx = function(i){ return S.x + 6 + i * bw; };
+      for(var i = 0; i < nB; i++){
+        var x = bx(i), me = i === 0, vic = i === nB - 1, lit = me || vic ? 1 : clamp(c - (i - 1), 0, 1);
+        o.push('<rect x="' + r1(x + 3) + '" y="' + r1(btop) + '" width="' + r1(bw - 6) + '" height="' + r1(floor - btop) + '" rx="6" class="si2-booth' + (me ? ' is-me' : '') + (vic ? ' is-vic' : '') + '" opacity="' + r1((0.35 + 0.65 * lit) * 100) / 100 + '"/>');
+        o.push('<g class="si-intercom" opacity="' + r1((0.3 + 0.7 * lit) * 100) / 100 + '"><rect x="' + r1(x + bw / 2 - 9) + '" y="' + r1(btop + 8) + '" width="18" height="12" rx="3"/></g>');
+        if(vic){ o.push(tlines(x + bw / 2, btop + 44, ['Recorded', 'voice:', '"seizure"'], 'si2-bad', 'middle', 12)); o.push('<path class="si-wave" d="M' + r1(x + bw / 2 - 8) + ' ' + r1(btop + 96) + ' q-6 8 0 16 M' + r1(x + bw / 2 + 8) + ' ' + r1(btop + 96) + ' q6 8 0 16"/>'); continue; }
+        if(lit <= 0.02) continue;
+        var cc = me ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[(i + 3) % 8];
+        o.push('<g opacity="' + r1(lit * 100) / 100 + '">' + person({ x: x + bw / 2, y: floor, h: hh, age: 20, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: me ? 'var(--cink)' : SHIRTS[i % 4], pose: 'sit', face: 'worried', facing: 1, prop: function(p){ return '<path d="M' + r1(p.hx - p.R * 1.05) + ' ' + r1(p.shY - p.R * 1.5) + ' q' + r1(p.R * 1.05) + ' ' + r1(-p.R * 1.6) + ' ' + r1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }) + '</g>');
+      }
+      // the intercom line from the speaker to every booth that hears it
+      var ly = btop - 12, lit2 = 1 + c; o.push('<line class="si2-wire" x1="' + r1(bx(0) + bw / 2) + '" x2="' + r1(bx(nB - 1) + bw / 2) + '" y1="' + r1(ly) + '" y2="' + r1(ly) + '"/>');
+      // your share of the responsibility (the idea)
+      var share = 1 / lit2, pr = Math.min(bw * 0.22, 22), pcx = bx(0) + bw / 2, pcy = btop + 46;
+      o.push('<circle class="si2-pie0" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" r="' + r1(pr) + '"/>' + (share >= 0.999 ? '<circle class="si2-pie" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" r="' + r1(pr) + '"/>' : '<path class="si2-pie" d="M' + r1(pcx) + ' ' + r1(pcy) + ' L' + r1(pcx) + ' ' + r1(pcy - pr) + ' A' + r1(pr) + ' ' + r1(pr) + ' 0 ' + (share > 0.5 ? 1 : 0) + ' 1 ' + r1(pcx + pr * Math.sin(2 * Math.PI * share)) + ' ' + r1(pcy - pr * Math.cos(2 * Math.PI * share)) + ' Z"/>'));
+      var shareTx = Math.abs(c - Math.round(c)) < 0.02 ? (Math.round(c) === 0 ? 'Your share: all' : Math.round(c) === 1 ? 'Your share: half' : 'Your share: a fifth') : 'Your share';
+      o.push(txt(Math.max(S.x + 8, pcx - bw / 2 + 4), btop - 22, shareTx, 'si2-share', 'start', 12));
+      o.push(txt(bx(0) + bw * (ph ? 0.34 : 0.5), floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
+      G.L = { bx: BY_O.map(function(k){ return bx(1 + k) - 2; }), by: floor + (S.y + S.h - floor) * 0.36 };
+      return o.join('');
+    }
+    function bBy(){
+      var B = G.B, k = st.by.k, o = [boardBg(B, 'Reported the seizure before it ended', 'Darley and Latané (1968)')], d = D.DARLEY;
+      var lab = Math.round(Dr.byBar) + '%';
+      var box = G.ph ? { x: B.x + 14, y: B.y + 40, w: B.w * 0.6 - 14, h: B.h - 84, labelW: 56 } : { x: B.x + 14, y: B.y + 70, w: B.w - 28, h: (B.h - 110) * 0.55 };
+      o.push(bar(Object.assign(box, { v: Dr.byBar, max: 100, ticks: [0, 50, 100], label: lab, cls: 'is-res' })));
+      // the clock: mean seconds to report
+      var cr = G.ph ? Math.min(34, B.h * 0.24) : Math.min(46, B.w * 0.18), cx = G.ph ? B.x + B.w * 0.82 : B.x + B.w / 2, cy = G.ph ? B.y + B.h / 2 - 4 : box.y + box.h + 40 + cr;
+      var secs = Dr.bySec, ang = 2 * Math.PI * secs / 180;
+      o.push('<circle class="si2-clock" cx="' + r1(cx) + '" cy="' + r1(cy) + '" r="' + r1(cr) + '"/><path class="si2-clockfill" d="M' + r1(cx) + ' ' + r1(cy) + ' L' + r1(cx) + ' ' + r1(cy - cr) + ' A' + r1(cr) + ' ' + r1(cr) + ' 0 ' + (secs > 90 ? 1 : 0) + ' 1 ' + r1(cx + cr * Math.sin(ang)) + ' ' + r1(cy - cr * Math.cos(ang)) + ' Z"/><line class="si2-hand" x1="' + r1(cx) + '" y1="' + r1(cy) + '" x2="' + r1(cx + cr * 0.92 * Math.sin(ang)) + '" y2="' + r1(cy - cr * 0.92 * Math.cos(ang)) + '"/>');
+      o.push(txt(cx, cy + cr + 18, Math.round(secs) + ' s on average', 'si2-bsub', 'middle', 13));
+      void k; void d;
+      return o.join('');
+    }
+    function dAud(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.86, w = Dr.auW, good = Dr.auGood > 0.5;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var hh = Math.min(S.h * 0.52, S.w * (ph ? 0.32 : 0.26)), tx = S.x + S.w * 0.4, tw = S.w * 0.42;
+      var lyy = Math.max(S.y + 70, floor - hh * 1.35); o.push('<line class="si2-cord" x1="' + r1(tx) + '" x2="' + r1(tx) + '" y1="' + r1(S.y) + '" y2="' + r1(lyy) + '"/><path class="si2-lamp" d="M' + r1(tx - tw * 0.3) + ' ' + r1(lyy + 22) + ' L' + r1(tx - tw * 0.22) + ' ' + r1(lyy) + ' L' + r1(tx + tw * 0.22) + ' ' + r1(lyy) + ' L' + r1(tx + tw * 0.3) + ' ' + r1(lyy + 22) + ' Z"/>');
+      o.push('<rect x="' + r1(tx - tw / 2) + '" y="' + r1(floor - hh * 0.42) + '" width="' + r1(tw) + '" height="' + r1(hh * 0.1) + '" rx="5" class="si-felt"/><rect x="' + r1(tx - tw / 2 + 8) + '" y="' + r1(floor - hh * 0.32) + '" width="' + r1(tw * 0.08) + '" height="' + r1(hh * 0.32) + '" class="si-tableleg"/><rect x="' + r1(tx + tw / 2 - 8 - tw * 0.08) + '" y="' + r1(floor - hh * 0.32) + '" width="' + r1(tw * 0.08) + '" height="' + r1(hh * 0.32) + '" class="si-tableleg"/>');
+      [0.05, 0.12, 0.19].forEach(function(f, i){ o.push('<circle cx="' + r1(tx + tw * f) + '" cy="' + r1(floor - hh * 0.46) + '" r="' + r1(hh * 0.035) + '" class="si-ball b' + i + '"/>'); });
+      var px = tx - tw / 2 - hh * 0.12;
+      o.push(person({ x: px, y: floor, h: hh, age: 30, skin: SKIN[2], hair: '#1E1A16', shirt: 'var(--cink)', pose: 'hold', facing: 1, face: good ? (w > 0.5 ? 'smile' : 'neutral') : (w > 0.5 ? 'worried' : 'neutral'), prop: function(p){ return '<line x1="' + r1(p.far[0]) + '" y1="' + r1(p.far[1]) + '" x2="' + r1(p.hand[0] + p.HH * 1.7) + '" y2="' + r1(floor - hh * 0.47) + '" class="si-cue"/>'; } }));
+      o.push(txt(px, floor + (S.y + S.h - floor) * 0.68, 'You', 'si2-you', 'middle', 13));
+      for(var k = 0; k < 4; k++){
+        var a = clamp(w * 1.25 - k * 0.08, 0, 1); if(a <= 0.02) continue;
+        var cc = CREW[k + 4], wx = S.x + S.w * (0.72 + k * 0.065) + (1 - a) * S.w * 0.3;
+        o.push('<g opacity="' + r1(a * 100) / 100 + '">' + person({ x: wx, y: floor, h: hh * 0.92, age: 25 + k * 8, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: SHIRTS[k], pose: k % 2 ? 'cross' : 'stand', facing: -1, face: 'neutral' }) + '</g>');
+      }
+      G.L = { tr: [S.x + S.w * 0.96, floor + (S.y + S.h - floor) * 0.4, S.x + S.w * 0.74, floor + (S.y + S.h - floor) * 0.4], skill: ph ? [S.x + 8, S.y + 8, 150, 34] : [S.x + 12, S.y + 12, 170, 38] };
+      o.push(sign(G.L.skill, st.au.good ? 'Player: good' : 'Player: weaker', !st.au.good));
+      return o.join('');
+    }
+    function bAud(){
+      var B = G.B, o = [boardBg(B, 'Shots made', 'Michaels and colleagues (1982)')], f = D.FACIL[st.au.good ? 'good' : 'poor'];
+      o.push(txt(B.x + 16, B.y + 57, (st.au.good ? 'Good player' : 'Weaker player') + (st.au.w ? ', 4 watching' : ', no one watching'), 'si2-bsub', 'start', 13));
+      var box = G.ph ? { x: B.x + 14, y: B.y + 50, w: B.w - 28, h: B.h - 90 } : { x: B.x + 14, y: B.y + 80, w: B.w - 28, h: B.h - 130 };
+      o.push(bar(Object.assign(box, { v: Dr.auBar, max: 100, ticks: [0, 25, 50, 75, 100], label: Math.round(Dr.auBar) + '%', cls: 'is-res', mark: st.au.w ? { v: f[0], text: 'alone ' + f[0] + '%' } : null })));
+      return o.join('');
+    }
+    function dTeam(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.84, c = Dr.tmN, n = 6, sp = (S.w - 24) / n, hh = Math.min(S.h * 0.5, sp * 2.1);
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var px = function(i){ return S.x + 12 + sp * (i + 0.5); };
+      var eff = Dr.tmBar / 100;
+      for(var i = 0; i < n; i++){
+        var a = i === 0 ? 1 : clamp(c - (i - 1), 0, 1); if(a <= 0.02) continue;
+        var cc = i === 0 ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[i % 8];
+        o.push('<g opacity="' + r1(a * 100) / 100 + '">' + person({ x: px(i), y: floor, h: hh, age: 22, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: i === 0 ? 'var(--cink)' : SHIRTS[i % 4], pose: 'stand', face: 'cry', prop: function(p){ return '<rect x="' + r1(p.hx - p.R * 0.95) + '" y="' + r1(p.shY - p.R * 1.95) + '" width="' + r1(p.R * 1.9) + '" height="' + r1(p.R * 0.36) + '" rx="' + r1(p.R * 0.16) + '" class="si-blind"/><path d="M' + r1(p.hx - p.R * 1.05) + ' ' + r1(p.shY - p.R * 1.4) + ' q' + r1(p.R * 1.05) + ' ' + r1(-p.R * 1.7) + ' ' + r1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }) + '</g>');
+      }
+      // your sound: arcs whose reach is your effort
+      var mx = px(0), my = floor - hh * 1.02, reach = hh * 0.42 * eff + hh * 0.06;
+      for(var k = 1; k <= 3; k++){ var rr = reach * k / 3; o.push('<path class="si2-sound" d="M' + r1(mx - rr * 0.8) + ' ' + r1(my - rr * 0.35) + ' Q' + r1(mx) + ' ' + r1(my - rr * 1.25) + ' ' + r1(mx + rr * 0.8) + ' ' + r1(my - rr * 0.35) + '"/>'); }
+      o.push(tlines(S.x + 14, S.y + 24, ['Blindfolds and headphones on:', c < 0.05 ? 'you shout alone' : 'you believe the others shout too'], 'si2-note', 'start', 12, 17));
+      o.push(txt(px(0), floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13));
+      G.L = { bx: [0, 1, 5].map(function(k){ return px(k) + sp * 0.42; }), by: ph ? S.y + 74 : floor + (S.y + S.h - floor) * 0.34 };
+      return o.join('');
+    }
+    function bTeam(){
+      var B = G.B, o = [boardBg(B, 'Your effort, compared with alone', 'Latané, Williams and Harkins (1979)')];
+      o.push(txt(B.x + 16, B.y + 57, st.tm.k ? 'Group of ' + TEAM_N[st.tm.k] + ' (you believe)' : 'Shouting alone', 'si2-bsub', 'start', 13));
+      var box = G.ph ? { x: B.x + 14, y: B.y + 50, w: B.w - 28, h: B.h - 90 } : { x: B.x + 14, y: B.y + 80, w: B.w - 28, h: B.h - 130 };
+      o.push(bar(Object.assign(box, { v: Dr.tmBar, max: 100, ticks: [0, 25, 50, 75, 100], label: Math.round(Dr.tmBar) + '%', cls: 'is-res' })));
+      return o.join('');
+    }
+    function dDecide(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.84, t = Dr.dcT, mix = Dr.dcMix, ops = dcOpinions(t, mix);
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      // the opinion ruler on the wall
+      var rx0 = S.x + S.w * 0.1, rx1 = S.x + S.w * 0.9, ry = S.y + S.h * (ph ? 0.19 : 0.22);
+      o.push('<rect class="si2-ruler" x="' + r1(rx0 - 10) + '" y="' + r1(ry - 6) + '" width="' + r1(rx1 - rx0 + 20) + '" height="12" rx="6"/>');
+      for(var k = 0; k <= 10; k++){ var xx = lerp(rx0, rx1, k / 10); o.push('<line class="si2-rtick" x1="' + r1(xx) + '" x2="' + r1(xx) + '" y1="' + r1(ry + 6) + '" y2="' + r1(ry + (k % 5 ? 11 : 16)) + '"/>'); }
+      o.push(txt(rx0, ry + 32, 'Small fine', 'si2-note', 'middle', 12) + txt(rx1, ry + 32, 'Largest fine', 'si2-note', 'middle', 12));
+      var mk = Math.min(16, S.w / 40), seats = 6, ty = S.y + S.h * 0.68, x0 = S.x + S.w * 0.06, x1 = S.x + S.w * 0.94, slot = (x1 - x0) / seats, hh = Math.min(S.h * 0.32, slot * 1.6);
+      // markers on the ruler, stacked so none overlap
+      var placed = [];
+      ops.forEach(function(v, i){ var x = lerp(rx0, rx1, v / 10), lvl = 0; while(placed.some(function(p){ return p.l === lvl && Math.abs(p.x - x) < mk * 2.1; })) lvl++; placed.push({ x: x, l: lvl }); o.push('<circle class="si2-op" cx="' + r1(x) + '" cy="' + r1(ry - 16 - lvl * (mk * 2 + 2)) + '" r="' + r1(mk) + '" style="fill:' + SHIRTS[i % 4] + '"/>'); });
+      if(mix < 0.5){ var av = avg(ops), ax = lerp(rx0, rx1, av / 10); o.push('<path class="si2-avg" d="M' + r1(ax) + ' ' + r1(ry + 8) + ' l-9 16 h18 Z"/>' + txt(ax, ry + 58, 'Average ' + av.toFixed(1), 'si2-avgtx', 'middle', 13)); var a0 = lerp(rx0, rx1, avg(D.DECIDE.like.start) / 10); if(t > 0.02) o.push('<line class="si2-before" x1="' + r1(a0) + '" x2="' + r1(a0) + '" y1="' + r1(ry + 8) + '" y2="' + r1(ry + 20) + '"/>'); }
+      var list = [];
+      for(var i = 0; i < seats; i++) list.push({ x: x0 + slot * (i + 0.5), c: CREW[(i + 2) % 8], shirt: SHIRTS[i % 4], face: mix > 0.5 && D.DECIDE.harmony.doubts.indexOf(i) > -1 ? 'worried' : 'neutral' });
+      seatPeople(o, null, ty, hh, list);
+      o.push('<rect x="' + r1(x0) + '" y="' + r1(ty) + '" width="' + r1(x1 - x0) + '" height="' + r1(S.h * 0.04) + '" rx="4" class="si-table"/><rect x="' + r1(x0 + 6) + '" y="' + r1(ty + S.h * 0.04) + '" width="' + r1(x1 - x0 - 12) + '" height="' + r1(floor - ty - S.h * 0.04 + 3) + '" class="si-tablefront"/>');
+      if(mix > 0.5){ var ld = D.DECIDE.harmony.leader; o.push(txt(x0 + slot * (ld + 0.5), ty + S.h * 0.04 + 17, 'Leader', 'si2-lead', 'middle', 12)); D.DECIDE.harmony.doubts.forEach(function(j){ o.push(thought(x0 + slot * (j + 0.5), ty - hh * (ph ? 0.92 : 1.0), ['Not sure…'], 'is-info', 12, x0 + slot * (j + 0.5), ty - hh * 0.7, clamp(t * 3, 0, 1))); }); }
+      G.L = { tr: [S.x + S.w * 0.12, floor + (S.y + S.h - floor) * 0.36, S.x + S.w * 0.88, floor + (S.y + S.h - floor) * 0.36], like: ph ? [S.x + 8, S.y + 8, 120, 34] : [S.x + 12, S.y + 12, 140, 36], harm: ph ? [S.x + 136, S.y + 8, 140, 34] : [S.x + 160, S.y + 12, 170, 36] };
+      if(ph){ G.L.like = [S.x + 8, S.y + S.h * 0.36, 134, 34]; G.L.harm = [S.x + S.w - 162, S.y + S.h * 0.36, 154, 34]; }
+      [['like', 'Like-minded'], ['harm', 'Wants harmony']].forEach(function(q){ o.push(sign(G.L[q[0]], q[1], (q[0] === 'like') === (st.dc.mode === 'like'))); });
+      return o.join('');
+    }
+    function bDecide(){
+      var B = G.B, t = Dr.dcT, mix = Dr.dcMix, o = [boardBg(B, mix < 0.5 ? 'A like-minded group talks' : 'A group that wants harmony', '', true)], y = B.y + 62;
+      if(mix < 0.5){
+        var a0 = avg(D.DECIDE.like.start), a1 = avg(dcOpinions(t, 0));
+        o.push(txt(B.x + 16, y, 'Average at the start: ' + a0.toFixed(1), 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 26, 'Average now: ' + a1.toFixed(1), 'si2-bsub', 'start', 14));
+        var pl = pill(B.x + B.w / 2, y + 70, t > 0.4 ? 'Group polarization' : 'Still talking', t > 0.4 ? 'is-norm' : 'is-none', 15); o.push(pl.svg);
+        o.push(tlines(B.x + B.w / 2, y + 106, ['Same direction,', 'more extreme.'], 'si2-bsub', 'middle', 13));
+      } else {
+        var ys = yesCount(dcOpinions(t, 1));
+        o.push(txt(B.x + 16, y, 'Saying yes in public: ' + ys + ' of 6', 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 26, 'Doubts kept quiet: ' + (t > 0.1 ? 2 : 0), 'si2-bsub', 'start', 14) + txt(B.x + 16, y + 52, 'Other plans weighed: none', 'si2-bsub', 'start', 14));
+        var pl2 = pill(B.x + B.w / 2, y + 92, t > 0.4 ? 'Groupthink' : 'Still talking', t > 0.4 ? 'is-info' : 'is-none', 15); o.push(pl2.svg);
+      }
+      return o.join('');
+    }
+    function car(x, y, w, cls, dir){
+      var h = w * 0.42;
+      return '<g class="si2-car ' + cls + '"><rect x="' + r1(x - w / 2) + '" y="' + r1(y - h * 0.55) + '" width="' + r1(w) + '" height="' + r1(h * 0.55) + '" rx="' + r1(h * 0.18) + '"/><path d="M' + r1(x - w * 0.28 * dir) + ' ' + r1(y - h * 0.55) + ' L' + r1(x - w * 0.16 * dir) + ' ' + r1(y - h) + ' L' + r1(x + w * 0.2 * dir) + ' ' + r1(y - h) + ' L' + r1(x + w * 0.34 * dir) + ' ' + r1(y - h * 0.55) + ' Z"/><rect class="si2-glass" x="' + r1(Math.min(x - w * 0.12 * dir, x + w * 0.22 * dir)) + '" y="' + r1(y - h * 0.92) + '" width="' + r1(w * 0.3) + '" height="' + r1(h * 0.32) + '" rx="3"/><circle class="si2-wheel" cx="' + r1(x - w * 0.3) + '" cy="' + r1(y) + '" r="' + r1(h * 0.2) + '"/><circle class="si2-wheel" cx="' + r1(x + w * 0.3) + '" cy="' + r1(y) + '" r="' + r1(h * 0.2) + '"/></g>';
+    }
+    function dAttr(){
+      var S = G.S, o = [], ph = G.ph, v = Dr.atV, kn = Dr.atKnow, roadY = S.y + S.h * 0.66;
+      o.push('<rect class="si2-sky" x="' + r1(S.x) + '" y="' + r1(S.y) + '" width="' + r1(S.w) + '" height="' + r1(S.h) + '" rx="14"/>');
+      o.push('<rect class="si2-road" x="' + r1(S.x) + '" y="' + r1(roadY - S.h * 0.1) + '" width="' + r1(S.w) + '" height="' + r1(S.h * 0.3) + '"/><line class="si2-lane" x1="' + r1(S.x) + '" x2="' + r1(S.x + S.w) + '" y1="' + r1(roadY + S.h * 0.05) + '" y2="' + r1(roadY + S.h * 0.05) + '"/>');
+      var cw = Math.min(S.w * 0.26, 170), bX = S.x + S.w * 0.24, aX = S.x + S.w * 0.62;
+      o.push(car(bX, roadY + S.h * 0.14, cw, 'is-behind', 1));
+      o.push(car(aX, roadY + S.h * 0.02, cw, 'is-cut', 1));
+      o.push('<path class="si2-swerve" d="M' + r1(aX - cw * 0.9) + ' ' + r1(roadY + S.h * 0.15) + ' Q' + r1(aX - cw * 0.6) + ' ' + r1(roadY + S.h * 0.14) + ' ' + r1(aX - cw * 0.55) + ' ' + r1(roadY + S.h * 0.04) + '"/>');
+      if(kn > 0.02 && v < 0.5) o.push('<g opacity="' + r1(kn * (1 - 2 * v) * 100) / 100 + '"><rect class="si2-note-card" x="' + r1(aX - cw * 0.46) + '" y="' + r1(roadY - S.h * 0.24) + '" width="' + r1(cw * 0.92) + '" height="40" rx="6"/>' + tlines(aX, roadY - S.h * 0.24 + 17, ['A sick child in back,', 'rushing to the hospital'], 'si2-note', 'middle', 12, 16) + '</g>');
+      var thY = S.y + S.h * (ph ? 0.3 : 0.34), fs = ph ? 12 : 13;
+      // the observer's thought (the driver behind), and the actor's (the driver who cut in)
+      var obsL = kn > 0.5 ? ['Oh, an emergency.', 'Anyone might do that.'] : ['What a selfish jerk!'];
+      o.push(thought(bX, thY, obsL, kn > 0.5 ? 'is-sit' : 'is-disp', fs, bX + cw * 0.05, roadY - S.h * 0.02, v > 0.5 ? 0.45 : 1));
+      if(v > 0.02) o.push(thought(aX + (ph ? 0 : cw * 0.1), thY + (ph ? 44 : 0), ['I have to get my', 'kid to the hospital!'], 'is-sit', fs, aX, roadY - S.h * 0.12, v));
+      var nmY = ph ? S.y + S.h - 8 : roadY + S.h * 0.225; o.push(txt(bX, nmY, 'Driver behind', 'si2-note', 'middle', 12) + txt(aX, nmY, 'Driver who cut in', 'si2-note', 'middle', 12));
+      G.L = { tr: [bX, roadY + S.h * 0.31 - 2, aX, roadY + S.h * 0.31 - 2], know: ph ? [S.x + S.w - 156, S.y + 8, 148, 34] : [S.x + S.w - 150, S.y + 12, 138, 38] };
+      if(ph){ G.L.tr[1] = G.L.tr[3] = S.y + S.h - 46; }
+      o.push(sign(G.L.know, st.at.know ? 'Reason: shown' : 'Learn why', st.at.know));
+      return o.join('');
+    }
+    function bAttr(){
+      var B = G.B, o = [boardBg(B, 'What gets the blame', '', true)], tilt = Dr.atTilt, cx = B.x + B.w / 2, cy = B.y + (G.ph ? 96 : 120), arm = Math.min(B.w * 0.36, 120), ang = tilt * (G.ph ? 0.24 : 0.32);
+      o.push('<path class="si2-stand" d="M' + r1(cx) + ' ' + r1(cy) + ' L' + r1(cx - 18) + ' ' + r1(cy + 60) + ' L' + r1(cx + 18) + ' ' + r1(cy + 60) + ' Z"/>');
+      var lx = cx - arm * Math.cos(ang), ly = cy + arm * Math.sin(ang), rx = cx + arm * Math.cos(ang), ry = cy - arm * Math.sin(ang);
+      o.push('<line class="si2-beam" x1="' + r1(lx) + '" y1="' + r1(ly) + '" x2="' + r1(rx) + '" y2="' + r1(ry) + '"/>');
+      [[lx, ly, 'Character', 'is-disp'], [rx, ry, 'Situation', 'is-sit']].forEach(function(p){ o.push('<path class="si2-pan ' + p[3] + '" d="M' + r1(p[0] - 30) + ' ' + r1(p[1] + 18) + ' Q' + r1(p[0]) + ' ' + r1(p[1] + 34) + ' ' + r1(p[0] + 30) + ' ' + r1(p[1] + 18) + ' Z"/><line class="si2-str" x1="' + r1(p[0]) + '" y1="' + r1(p[1]) + '" x2="' + r1(p[0]) + '" y2="' + r1(p[1] + 18) + '"/>' + txt(p[0], p[1] - 12, p[2], 'si2-bsub', 'middle', 13)); });
+      var name = st.at.v ? 'Actor-observer bias' : st.at.know ? 'Situation weighed too' : 'Fundamental attribution error', py = cy + (G.ph ? 80 : 112);
+      o.push(pill(cx, py, name, st.at.v ? 'is-info' : st.at.know ? 'is-none' : 'is-norm', G.ph ? 13 : 14).svg);
+      if(st.at.v && !G.ph) o.push(txt(cx, py + 34, 'The same act, two explanations.', 'si2-bsub', 'middle', 13));
+      return o.join('');
+    }
+    function dPegs(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.84, pay = Dr.dsPay, kNow = st.ds.k;
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var hh = Math.min(S.h * 0.46, S.w * (ph ? 0.3 : 0.24)), tx = S.x + S.w * 0.24;
+      // the dull task: a pegboard of square pegs to turn
+      var pbw = Math.min(S.w * 0.24, 150), pbx = tx + hh * 0.2, pby = floor - hh * 0.48;
+      o.push('<rect class="si-table" x="' + r1(pbx - 10) + '" y="' + r1(pby + pbw * 0.36) + '" width="' + r1(pbw + 20) + '" height="10" rx="3"/><rect class="si2-pegb" x="' + r1(pbx) + '" y="' + r1(pby) + '" width="' + r1(pbw) + '" height="' + r1(pbw * 0.36) + '" rx="4"/>');
+      for(var r = 0; r < 3; r++) for(var c = 0; c < 8; c++) o.push('<rect class="si2-peg" x="' + r1(pbx + 8 + c * (pbw - 16) / 8) + '" y="' + r1(pby + 6 + r * pbw * 0.1) + '" width="' + r1(pbw * 0.05) + '" height="' + r1(pbw * 0.05) + '" transform="rotate(' + ((r + c) % 2 ? 45 : 0) + ' ' + r1(pbx + 8 + c * (pbw - 16) / 8 + pbw * 0.025) + ' ' + r1(pby + 6 + r * pbw * 0.1 + pbw * 0.025) + ')"/>');
+      o.push(person({ x: tx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'sit', facing: 1, face: 'neutral' }));
+      o.push(txt(pbx + pbw / 2, pby + pbw * 0.36 + 30, 'An hour of turning pegs', 'si2-note', 'middle', 12));
+      // then: telling the next student it was fun (or not)
+      var sx = S.x + S.w * 0.7, lie = clamp(pay, 0, 1);
+      o.push(person({ x: sx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'stand', facing: 1, face: 'worried', prop: kNow > 0 ? function(p){ return '<rect class="si2-bill" x="' + r1(p.far[0] - p.HH * 1.0) + '" y="' + r1(p.far[1] - p.HH * 0.25) + '" width="' + r1(p.HH * 0.95) + '" height="' + r1(p.HH * 0.48) + '" rx="2"/>' + txt(p.far[0] - p.HH * 1.12, p.far[1] + p.HH * 0.1, kNow === 1 ? '$1' : '$20', 'si2-money', 'end', 15); } : null }));
+      var sx2 = sx + hh * 0.55;
+      o.push(person({ x: sx2, y: floor, h: hh * 0.98, age: 19, skin: CREW[3].skin, hair: CREW[3].hair, shirt: SHIRTS[2], pose: 'stand', facing: -1, face: 'neutral' }));
+      if(lie > 0.02) o.push('<g opacity="' + r1(lie * 100) / 100 + '">' + bubble(sx + hh * 0.1, floor - hh * 1.08, '"It was really fun!"', 'is-me', ph ? 12 : 13) + '</g>');
+      o.push(txt(tx, floor + (S.y + S.h - floor) * 0.7, 'You', 'si2-you', 'middle', 13) + txt(sx2 + hh * 0.08, floor + (S.y + S.h - floor) * 0.7, 'Next student', 'si2-note', 'middle', 12));
+      G.L = { tr: [S.x + S.w * 0.2, floor + (S.y + S.h - floor) * 0.3, S.x + S.w * 0.8, floor + (S.y + S.h - floor) * 0.3] };
+      G.L.tr = [S.x + S.w * 0.16, S.y + 48, S.x + S.w * 0.84, S.y + 48];
+      o.push(qtrack(G.L.tr, 2, 'Payment for the lie:'));
+      void lie;
+      return o.join('');
+    }
+    function bDs(){
+      var B = G.B, o = [boardBg(B, 'How enjoyable the task was, later', 'Festinger and Carlsmith (1959)')], v = Dr.dsR, c = PAY[st.ds.k], tv = D.FEST.rating[c];
+      var x0 = B.x + 30, x1 = B.x + B.w - 30, y = B.y + (G.ph ? 76 : 96), X = function(s){ return lerp(x0, x1, (s + 5) / 10); };
+      o.push('<line class="si2-scale" x1="' + r1(x0) + '" x2="' + r1(x1) + '" y1="' + r1(y) + '" y2="' + r1(y) + '"/>');
+      [-5, 0, 5].forEach(function(s){ o.push('<line class="si2-rtick" x1="' + r1(X(s)) + '" x2="' + r1(X(s)) + '" y1="' + r1(y - 8) + '" y2="' + r1(y + 8) + '"/>' + txt(X(s), y + 26, (s > 0 ? '+' : s < 0 ? '−' : '') + Math.abs(s), 'si2-tick', 'middle', 12)); });
+      o.push(txt(x0, y - 18, 'Dull', 'si2-tick', 'middle', 12) + txt(x1, y - 18, 'Fun', 'si2-tick', 'middle', 12));
+      o.push('<circle class="si2-dot" cx="' + r1(X(v)) + '" cy="' + r1(y) + '" r="10"/>' + txt(X(v), y - 18, Math.abs(v - tv) < 0.01 ? fmtRate(tv) : fmtRate(Math.round(v * 100) / 100), 'si2-val', 'middle', 17));
+      // the tension (dissonance): the idea, not a measure
+      var ten = Dr.dsTen, gy = y + (G.ph ? 52 : 76), gw = B.w - 60;
+      o.push(txt(B.x + 30, gy, 'Tension from the lie (the idea)', 'si2-bsub', 'start', 13));
+      o.push('<rect class="si2-track" x="' + r1(B.x + 30) + '" y="' + r1(gy + 10) + '" width="' + r1(gw) + '" height="14" rx="7"/><rect class="si2-bar is-bad" x="' + r1(B.x + 30) + '" y="' + r1(gy + 10) + '" width="' + r1(gw * ten) + '" height="14" rx="7"/>');
+      var why = c === 'none' ? 'No lie, nothing to explain.' : c === 'one' ? '$1 does not explain the lie,' : '$20 explains the lie,', why2 = c === 'one' ? 'so the view of the task shifts.' : c === 'twenty' ? 'so the view stays put.' : '';
+      o.push(tlines(B.x + 30, gy + 46, why2 ? [why, why2] : [why], 'si2-bsub', 'start', 13));
+      return o.join('');
+    }
+    function dTV(){
+      var S = G.S, o = [], ph = G.ph, floor = S.y + S.h * 0.86, care = Dr.psCare, strong = Dr.psStrong > 0.5, star = Dr.psStar > 0.5, route = psRoute(st.ps.care);
+      o.push(floorRoom(S.x, S.y, S.w, S.h, floor));
+      var tvx = S.x + S.w * (ph ? 0.52 : 0.56), tvw = Math.min(S.w * (ph ? 0.44 : 0.38), 300), tvh = tvw * 0.62, tvy = S.y + S.h * 0.14;
+      o.push('<rect class="si2-tv" x="' + r1(tvx) + '" y="' + r1(tvy) + '" width="' + r1(tvw) + '" height="' + r1(tvh) + '" rx="8"/><rect class="si2-screen" x="' + r1(tvx + 8) + '" y="' + r1(tvy + 8) + '" width="' + r1(tvw - 16) + '" height="' + r1(tvh - 16) + '" rx="4"/><rect class="si2-tvstand" x="' + r1(tvx + tvw * 0.4) + '" y="' + r1(tvy + tvh) + '" width="' + r1(tvw * 0.2) + '" height="' + r1(floor - tvy - tvh) + '"/>');
+      // the ad: a speaker and an argument panel
+      var spx = tvx + tvw * 0.26, spy = tvy + tvh - 10, sh = tvh * 0.7;
+      o.push(person({ x: spx, y: spy, h: sh, age: 30, skin: SKIN[2], hair: '#1E1A16', hairStyle: star ? 'long' : 'short', shirt: star ? 'var(--si-s1)' : 'var(--si-coat)', pose: 'point', facing: 1, face: 'smile' }));
+      if(star) for(var k = 0; k < 3; k++){ var a = k * 2.1 + 0.4, sx = spx + Math.cos(a) * sh * 0.42, sy = spy - sh * 0.82 + Math.sin(a) * sh * 0.3; o.push('<path class="si2-spark" d="M' + r1(sx) + ' ' + r1(sy - 6) + ' L' + r1(sx + 2) + ' ' + r1(sy - 2) + ' L' + r1(sx + 6) + ' ' + r1(sy) + ' L' + r1(sx + 2) + ' ' + r1(sy + 2) + ' L' + r1(sx) + ' ' + r1(sy + 6) + ' L' + r1(sx - 2) + ' ' + r1(sy + 2) + ' L' + r1(sx - 6) + ' ' + r1(sy) + ' L' + r1(sx - 2) + ' ' + r1(sy - 2) + ' Z"/>'); }
+      var ax = tvx + tvw * 0.52, aw = tvw * 0.4, ay = tvy + 18, ah = tvh - 36;
+      o.push('<rect class="si2-argp" x="' + r1(ax) + '" y="' + r1(ay) + '" width="' + r1(aw) + '" height="' + r1(ah) + '" rx="4"/>');
+      if(strong){ [0.35, 0.55, 0.8].forEach(function(f, i){ var bwd = aw / 5; o.push('<rect class="si2-argbar" x="' + r1(ax + bwd * (0.7 + i * 1.4)) + '" y="' + r1(ay + ah - 8 - (ah - 30) * f) + '" width="' + r1(bwd) + '" height="' + r1((ah - 30) * f) + '"/>'); }); o.push(txt(ax + aw / 2, ay + 16, 'Tested', 'si2-adtx', 'middle', 12)); }
+      else o.push(tlines(ax + aw / 2, ay + ah / 2 - 4, ['Just', 'great!'], 'si2-adtx', 'middle', 13, 18));
+      // the viewer on the couch, and what they take in
+      var cx = S.x + S.w * 0.2, hh = Math.min(S.h * 0.44, S.w * 0.24);
+      o.push('<rect class="si2-couch" x="' + r1(cx - hh * 0.5) + '" y="' + r1(floor - hh * 0.42) + '" width="' + r1(hh * 1.1) + '" height="' + r1(hh * 0.42) + '" rx="10"/>');
+      o.push(person({ x: cx, y: floor - hh * 0.04, h: hh, age: 25, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'sit', facing: 1, face: route === 'central' ? 'neutral' : 'smile' }));
+      var think = route === 'central' ? (strong ? ['Good evidence.', 'Convincing.'] : ['Weak reasons.', 'Not convinced.']) : (star ? ['I love her!'] : ['Meh.']);
+      o.push(thought(cx + hh * 0.2, floor - hh * 1.32, think, route === 'central' ? 'is-sit' : 'is-norm', ph ? 12 : 13, cx + hh * 0.05, floor - hh * 0.92));
+      o.push(txt(cx, floor + (S.y + S.h - floor) * 0.72, 'You, watching', 'si2-you', 'middle', 13));
+      G.L = { tr: [S.x + S.w * 0.1, floor + (S.y + S.h - floor) * 0.3, S.x + S.w * 0.9, floor + (S.y + S.h - floor) * 0.3], arg: [tvx, tvy + tvh + 10, tvw * 0.48, 34], star: [tvx + tvw * 0.52, tvy + tvh + 10, tvw * 0.48, 34] };
+      G.L.tr = [S.x + S.w * 0.07, S.y + 48, S.x + Math.min(S.w * 0.46, tvx - S.x - 40), S.y + 48];
+      o.push(qtrack(G.L.tr, 4, 'How much it matters to you:'));
+      if(ph){ G.L.arg = [tvx, tvy + tvh + 8, tvw, 30]; G.L.star = [tvx, tvy + tvh + 44, tvw, 30]; }
+      [['arg', st.ps.strong ? 'Strong reasons' : 'Weak reasons'], ['star', st.ps.famous ? 'Famous star' : 'Unknown actor']].forEach(function(q){ o.push(sign(G.L[q[0]], q[1], false, ph ? 12 : 13)); });
+      void care;
+      return o.join('');
+    }
+    function bTV(){
+      var B = G.B, route = psRoute(st.ps.care), o = [boardBg(B, 'The viewer\'s attitude after the ad', '', true)], v = Dr.psM;
+      var x0 = B.x + 30, x1 = B.x + B.w - 30, y = B.y + (G.ph ? 74 : 96), X = function(s){ return lerp(x0, x1, (s + 3) / 6); };
+      o.push('<line class="si2-scale" x1="' + r1(x0) + '" x2="' + r1(x1) + '" y1="' + r1(y) + '" y2="' + r1(y) + '"/>');
+      [-3, 0, 3].forEach(function(s){ o.push('<line class="si2-rtick" x1="' + r1(X(s)) + '" x2="' + r1(X(s)) + '" y1="' + r1(y - 8) + '" y2="' + r1(y + 8) + '"/>'); });
+      o.push(txt(x0, y + 26, 'Against', 'si2-tick', 'middle', 12) + txt(X(0), y + 26, 'Neutral', 'si2-tick', 'middle', 12) + txt(x1, y + 26, 'For it', 'si2-tick', 'middle', 12));
+      o.push('<circle class="si2-dot" cx="' + r1(X(clamp(v, -3, 3))) + '" cy="' + r1(y) + '" r="10"/>');
+      var py = y + (G.ph ? 60 : 74); o.push(pill(B.x + B.w / 2, py, route === 'central' ? 'Central route' : 'Peripheral route', route === 'central' ? 'is-sit' : 'is-norm', 15).svg);
+      var l1 = route === 'central' ? (st.ps.strong ? 'The reasons decide.' : 'Weak reasons fail.') : (st.ps.famous ? 'The famous face decides.' : 'No cue to follow.'), l2 = route === 'central' ? (st.ps.strong ? 'The change lasts.' : 'Little change.') : (st.ps.famous ? 'The change fades fast.' : 'Little change.');
+      o.push(tlines(B.x + B.w / 2, py + 34, [l1, l2], 'si2-bsub', 'middle', 13));
+      return o.join('');
+    }
+    var DRAW = { conform: [dConform, bConform], why: [dWhy, bWhy], obey: [dObey, bObey], bystand: [dBy, bBy], audience: [dAud, bAud], team: [dTeam, bTeam], decide: [dDecide, bDecide], attrib: [dAttr, bAttr], dissonance: [dPegs, bDs], persuade: [dTV, bTV] };
+
+    /* ================================================================ paint, controls, cause line */
+    function paint(){
+      if(!G) return;
+      var d = DRAW[st.tab];
+      gDyn.innerHTML = d[0]() + d[1]();
+      placeControls(); causeNow();
+    }
+    var ALL = { conform: [hCf, tAlly], why: [hWhy, tPriv], obey: [hOb, hAuth], bystand: [hBy], audience: [hAu, tSkill], team: [hTm], decide: [hDc, tLike, tHarm], attrib: [hAt, tKnow], dissonance: [hDs], persuade: [hPs, tArg, tStar] };
+    function showCtl(c, on){ if(c.hide) c.hide(!on); else c.el.hidden = !on; }
+    function placeControls(){
+      Object.keys(ALL).forEach(function(t){ ALL[t].forEach(function(c){ showCtl(c, t === st.tab); }); });
+      var l = G.L;
+      ALL[st.tab].forEach(function(c){ if(c.place && c.knob) c.place(); });
+      if(st.tab === 'conform') tAlly.place(l.ally);
+      if(st.tab === 'why') tPriv.place(l.priv);
+      if(st.tab === 'audience') tSkill.place(l.skill);
+      if(st.tab === 'decide'){ tLike.place(l.like); tHarm.place(l.harm); }
+      if(st.tab === 'attrib') tKnow.place(l.know);
+      if(st.tab === 'persuade'){ tArg.place(l.arg); tStar.place(l.star); }
+      sceneBox.setAttribute('aria-label', sceneLabel());
+    }
+    function sceneLabel(){
+      switch(st.tab){
+        case 'conform': return 'Asch\'s line task: ' + cfSay();
+        case 'why': return 'The line task close up, lines ' + CLEAR_TAG[st.why.c].toLowerCase() + ', answering ' + (st.why.priv ? 'in private' : 'out loud') + '. ' + whySay(st.why.c, st.why.priv);
+        case 'obey': return 'Milgram\'s laboratory. ' + obSay();
+        case 'bystand': return 'The intercom booths. ' + bySay();
+        case 'audience': return 'A pool hall. ' + auSay();
+        case 'team': return 'A shouting study. ' + tmSay();
+        case 'decide': return 'A jury discussing, ' + st.dc.t * 5 + ' minutes in. ' + dcSayAt(st.dc.t / 12) + ' A sketch.';
+        case 'attrib': return 'A car cuts in front of another. ' + atSay(st.at.v, st.at.know) + ' A sketch.';
+        case 'dissonance': return 'The dull task, then the lie. ' + dsSay();
+        default: return 'A viewer watching an ad. ' + psSayAt(st.ps.care) + ' A sketch.';
+      }
+    }
+    var taken = null;
+    function take(t){ taken = { tab: st.tab, t: t }; cause.take(t); }
+    function untake(){ taken = null; }
+    function causeNow(){
+      if(taken && taken.tab === st.tab){ cause.take(taken.t); return; }
+      switch(st.tab){
+        case 'conform': { var p = cfPct(st.cf.i, st.cf.ally), lab = p == null ? 'not run' : pubPct(Dr.cfBar, p) + (SIZES[st.cf.i] ? ' went along' : ' wrong answers'); return cause.set([{ t: SIZES[st.cf.i] ? SIZE_SAY[st.cf.i] + (SIZES[st.cf.i] === 1 ? ' says B first' : ' say B first') : 'Judging alone', role: SIZES[st.cf.i] ? 'bad' : 'ink' }].concat(st.cf.ally ? [{ t: 'an ally says C', role: 'good', join: '+' }] : []).concat([{ t: lab, role: 'res' }])); }
+        case 'why': { var cl = whyClear(st.why.c); return cause.set([{ t: CLEAR_TAG[st.why.c], role: 'ink' }, { t: st.why.priv ? 'in private' : 'out loud', role: 'ink', join: '+' }, { t: cl ? (st.why.priv ? 'writes C: no conformity' : 'says B, believes C: normative') : 'believes B: informational', role: cl ? (st.why.priv ? 'good' : 'bad') : 'info' }]); }
+        case 'obey': { var v = obPct(st.ob.p, st.ob.a), nn = Math.round(Dr.obBar * 0.4); return cause.set([{ t: PLACE_TAG[st.ob.p], role: 'ink' }, { t: AUTH_TAG[st.ob.a], role: 'bad', join: '+' }, { t: v == null ? 'not run by Milgram' : nn + ' of 40 obeyed to the end', role: 'res' }]); }
+        case 'bystand': { var c = Math.round(Dr.byN); return cause.set([{ t: c ? c + (c === 1 ? ' other hears' : ' others hear') : 'Only you hear', role: 'ink' }, { t: c === 0 ? 'all yours to act' : c === 1 ? 'your share: half' : 'your share: a fifth', role: 'bad' }, { t: Math.round(Dr.byBar) + '% reported in time', role: 'res' }]); }
+        case 'audience': { var f = D.FACIL[st.au.good ? 'good' : 'poor']; return cause.set([{ t: st.au.good ? 'Practiced player' : 'Weaker player', role: 'ink' }, { t: st.au.w ? '4 watching' : 'no one watching', role: 'bad', join: '+' }, { t: Math.round(Dr.auBar) + '% of shots' + (st.au.w ? ' (' + f[0] + '% alone)' : ''), role: 'res' }]); }
+        case 'team': return cause.set([{ t: st.tm.k ? 'Group of ' + TEAM_N[st.tm.k] + ', effort pooled' : 'Shouting alone', role: 'ink' }, { t: Math.round(Dr.tmBar) + '% of solo effort', role: 'res' }]);
+        case 'decide': { var t = Dr.dcT; if(st.dc.mode === 'like') return cause.set([{ t: 'Like-minded talk, ' + st.dc.t * 5 + ' min', role: 'ink' }, { t: 'average ' + avg(D.DECIDE.like.start).toFixed(1) + ' to ' + avg(dcOpinions(t, Dr.dcMix)).toFixed(1), role: 'res' }, { t: t > 0.4 ? 'group polarization' : 'still talking', role: 'bad' }]);
+          return cause.set([{ t: 'Pressure for harmony, ' + st.dc.t * 5 + ' min', role: 'ink' }, { t: yesCount(dcOpinions(t, Dr.dcMix)) + ' of 6 say yes, 2 doubt', role: 'res' }, { t: t > 0.4 ? 'groupthink' : 'still talking', role: 'info' }]); }
+        case 'attrib': return st.at.v ? cause.set([{ t: 'Your own act', role: 'ink' }, { t: 'blame the situation', role: 'sit' }, { t: 'actor-observer bias', role: 'info' }]) : st.at.know ? cause.set([{ t: 'Someone else\'s act + the reason', role: 'ink' }, { t: 'situation weighed', role: 'sit' }]) : cause.set([{ t: 'Someone else\'s act', role: 'ink' }, { t: 'blame their character', role: 'bad' }, { t: 'fundamental attribution error', role: 'bad' }]);
+        case 'dissonance': { var cc = PAY[st.ds.k], v2 = Dr.dsR, tv = D.FEST.rating[cc]; return cause.set([{ t: PAY_TAG[st.ds.k], role: 'ink' }, { t: cc === 'none' ? 'nothing to explain' : cc === 'one' ? 'no good reason for the lie' : 'the money explains the lie', role: cc === 'one' ? 'bad' : 'ink' }, { t: 'task rated ' + (Math.abs(v2 - tv) < 0.01 ? fmtRate(tv) : fmtRate(Math.round(v2 * 100) / 100)), role: 'res' }]); }
+        default: { var rt = psRoute(st.ps.care); return cause.set([{ t: 'Matters ' + CARE_TAG[st.ps.care].toLowerCase(), role: 'ink' }, { t: rt === 'central' ? 'central route' : 'peripheral route', role: rt === 'central' ? 'sit' : 'bad' }, { t: rt === 'central' ? (st.ps.strong ? 'strong reasons persuade' : 'weak reasons fail') : (st.ps.famous ? 'the star persuades' : 'little effect'), role: 'res' }]); }
+      }
+    }
+
+    /* ================================================================ cue and tour */
+    var CUE = {
+      conform: { text: 'Drag to seat more people', at: function(){ var p = trackAt(st.cf.i, 6); return [p[0], p[1] + 58]; }, side: 'below' },
+      why: { text: 'Drag how clear the lines are', at: function(){ var p = trackAt(st.why.c, 3); return [p[0], p[1] + 56]; }, side: 'below' },
+      obey: { text: 'Drag the learner closer', at: function(){ var l = L(); return l && l.lx ? [l.lx[st.ob.p] - 40, l.ly - 40] : [0, 0]; }, side: 'left' },
+      bystand: { text: 'Drag to let more hear', at: function(){ var l = L(); return l && l.bx ? [l.bx[st.by.k] + 14, l.by - 46] : [0, 0]; }, side: 'right' },
+      audience: { text: 'Drag the watchers in', at: function(){ var p = trackAt(st.au.w, 1); return [p[0] - 30, p[1] - 40]; }, side: 'left' },
+      team: { text: 'Drag to add shouters', at: function(){ var l = L(); return l && l.bx ? [l.bx[st.tm.k] + 14, l.by - 40] : [0, 0]; }, side: 'right' },
+      decide: { text: 'Drag the minutes of talk', at: function(){ var p = trackAt(st.dc.t, 12); return [p[0] + 20, p[1] - 44]; }, side: 'right' },
+      attrib: { text: 'Drag to switch drivers', at: function(){ var p = trackAt(st.at.v, 1); return [p[0] + 24, p[1] - 44]; }, side: 'right' },
+      dissonance: { text: 'Drag the payment', at: function(){ var p = trackAt(st.ds.k, 2); return [p[0], p[1] - 50]; }, side: 'above' },
+      persuade: { text: 'Drag how much it matters', at: function(){ var p = trackAt(st.ps.care, 4); return [p[0], p[1] - 50]; }, side: 'above' } };
+    var cues = {};
+    TABS.forEach(function(t){ cues[t.value] = K.cue(layer, { key: 'appsych-si-' + t.value, text: CUE[t.value].text, at: function(){ return CUE[t.value].at(); }, side: CUE[t.value].side }); });
+    function hideCue(u){ var c = cues[st.tab]; if(c && c.active()) c.hide(u); }
+    function showCue(){ if(st.mode !== 'explore') return; var c = cues[st.tab]; if(!c) return; if(c.active()) c.place(); else c.show(); }
+    stage.addEventListener('pointerdown', function(e){ if(sceneBox.contains(e.target)) hideCue(true); }, true);
+    var TOUR = {
+      conform: [{ id: 'cf', text: 'Drag along the table to seat people who all say the wrong line, B, before you answer.', target: function(){ return hCf.knob; } }, { id: 'ally', text: 'Ally: one person who says the right line, C, first.', target: function(){ return tAlly.el; } }],
+      why: [{ id: 'why', text: 'Drag to make line B nearly equal or obviously longer than the standard.', target: function(){ return hWhy.knob; } }, { id: 'priv', text: 'Switch between answering out loud and writing in private.', target: function(){ return tPriv.el; } }],
+      obey: [{ id: 'ob', text: 'Drag the learner from behind the wall into the room.', target: function(){ return hOb.knob; } }, { id: 'auth', text: 'This quiet track changes who gives the orders, and where.', target: function(){ return hAuth.knob; } }],
+      bystand: [{ id: 'by', text: 'Drag to light the booths of other students who can hear the seizure.', target: function(){ return hBy.knob; } }],
+      audience: [{ id: 'au', text: 'Drag the four watchers to the pool table.', target: function(){ return hAu.knob; } }, { id: 'skill', text: 'Switch between a practiced player and a weaker one.', target: function(){ return tSkill.el; } }],
+      team: [{ id: 'tm', text: 'Drag to add people you believe shout with you.', target: function(){ return hTm.knob; } }],
+      decide: [{ id: 'dc', text: 'Drag the minutes of discussion and watch the opinions on the ruler.', target: function(){ return hDc.knob; } }, { id: 'mode', text: 'Switch between a like-minded group and a group that wants harmony.', target: function(){ return tHarm.el; } }],
+      attrib: [{ id: 'at', text: 'Drag to see the same moment from the other driver\'s seat.', target: function(){ return hAt.knob; } }, { id: 'know', text: 'Learn why: the reason the driver cut in.', target: function(){ return tKnow.el; } }],
+      dissonance: [{ id: 'ds', text: 'Drag the payment for telling the next student the dull task was fun.', target: function(){ return hDs.knob; } }],
+      persuade: [{ id: 'ps', text: 'Drag how much the topic matters to the viewer.', target: function(){ return hPs.knob; } }, { id: 'arg', text: 'Switch the ad\'s arguments, or its speaker.', target: function(){ return tArg.el; } }] };
+    var tours = {};
+    TABS.forEach(function(t){ tours[t.value] = K.tour({ key: 'appsych-si-' + t.value, label: 'Show me how', steps: TOUR[t.value], onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } }); });
+    function tourDid(id){ var tr = tours[st.tab]; if(tr && tr.active()) tr.did(id); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tours[st.tab].start(true); }
+
+    /* ================================================================ tabs, layout, modes */
+    function stopAll(){ settleAll(); TABS.forEach(function(t){ if(tours[t.value].active()) tours[t.value].stop(); }); }
+    function setTab(v){
+      if(v === st.tab) return;
+      stopAll(); hideCue(false); untake();
+      st.tab = v; stage.setAttribute('data-tab', v); head.purpose(PURPOSE[v]);
+      try{ history.replaceState(null, '', location.pathname + location.search + '#' + HASH[v]); }catch(e){}
+      layoutNow(true); showCue();
+    }
+    function layoutNow(force){
+      if(stage.hidden) return;
+      var r = sceneBox.getBoundingClientRect();
+      if(!r.width || !r.height || sceneBox.offsetParent === null) return;
+      var Wd = Math.max(300, Math.round(r.width)), Hd = Math.max(300, Math.round(r.height));
+      if(!force && G && G.W === Wd && G.H === Hd && G.tab === st.tab) return;
+      svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + Hd); svg.setAttribute('width', Wd); svg.setAttribute('height', Hd);
+      G = geo(Wd, Hd); paint();
+      var c = cues[st.tab]; if(c && c.active()) c.place();
+    }
+    var ref = document.createElement('div'); ref.className = 'ls-sec si2-ref';
+    ref.innerHTML = refHtml();
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(ctx.studio && ctx.studio.close) try{ ctx.studio.close(); }catch(x){} if(st.mode !== 'explore' && ctx.go) ctx.go('explore'); setTimeout(startTour, 60); });
+    function shown(mode){
+      st.mode = mode;
+      if(mode !== 'explore'){ stopAll(); hideCue(false); return; }
+      setTimeout(function(){ layoutNow(true); showCue(); }, 30);
+    }
+    tgAll(); settleAll();
+    if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(false); }, 60); }).observe(sceneBox); }
+    else window.addEventListener('resize', function(){ layoutNow(false); });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden){ stopAll(); paint(); } });
+    try{ new MutationObserver(function(){ if(G) paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }catch(e){}
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutNow(true); });
+
+    // for the sweep (scripts/tools-v2/appsych-social-influence-sweep.mjs)
+    window.__si2 = { S: function(){ return JSON.parse(JSON.stringify({ tab: st.tab, cf: st.cf, why: st.why, ob: st.ob, by: st.by, au: st.au, tm: st.tm, dc: st.dc, at: st.at, ds: st.ds, ps: st.ps, Dr: Dr })); },
+      G: function(){ return G; }, D: D, busy: function(){ return !!raf; }, cfPct: cfPct, obPct: obPct, dcOpinions: dcOpinions, psMeter: psMeter, SIZES: SIZES, BY_O: BY_O, TEAM_N: TEAM_N, PAY: PAY,
+      set: function(o){
+        untake();
+        if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.cf){ Object.assign(st.cf, o.cf); hCf.value(st.cf.i); tAlly.pressed(st.cf.ally); tgConform(); }
+        if(o.why){ Object.assign(st.why, o.why); hWhy.value(st.why.c); tPriv.pressed(st.why.priv); tgWhy(); }
+        if(o.ob){ Object.assign(st.ob, o.ob); hOb.value(st.ob.p); hAuth.value(st.ob.a); tgObey(); }
+        if(o.by){ Object.assign(st.by, o.by); hBy.value(st.by.k); tgBy(); }
+        if(o.au){ Object.assign(st.au, o.au); hAu.value(st.au.w); tSkill.pressed(!st.au.good); tgAu(); }
+        if(o.tm){ Object.assign(st.tm, o.tm); hTm.value(st.tm.k); tgTm(); }
+        if(o.dc){ if(o.dc.mode) setDcMode(o.dc.mode); if(o.dc.t != null){ st.dc.t = o.dc.t; hDc.value(o.dc.t); Tg.dcT = Dr.dcT = o.dc.t / 12; } }
+        if(o.at){ Object.assign(st.at, o.at); hAt.value(st.at.v); tKnow.pressed(st.at.know); tgAt(); }
+        if(o.ds){ Object.assign(st.ds, o.ds); hDs.value(st.ds.k); tgDs(); }
+        if(o.ps){ Object.assign(st.ps, o.ps); hPs.value(st.ps.care); tArg.pressed(!st.ps.strong); tStar.pressed(!st.ps.famous); tgPs(); }
+        if(o.now) settleAll();
+        paint();
+      } };
+    return { stage: stage, ref: ref, shown: shown };
+  }
+  function refHtml(){
+    var A = D.ASCH, d = D.DARLEY, f = D.FACIL, l = D.LOAF, F = D.FEST.rating;
+    function sgn(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2); }
+    function row(c){ return '<tr><td>' + esc(c.name) + '</td><td>' + (c.pct % 1 ? c.pct.toFixed(1) : c.pct) + '% (' + Math.round(c.pct * 0.4) + ' of 40)</td></tr>'; }
+    return '<p class="si2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
+      '<h3 class="ls-title-l">Conformity: Asch\'s line studies</h3><p>Students judged which of three lines matched a standard line. Everyone else at the table was working with the experimenter and, on 12 of 18 trials, gave the same wrong answer first. Answers that went along with the wrong majority: alone ' + A.sizes[0][1] + '%; with 1 person ' + A.sizes[1][1] + '%, 2 people ' + A.sizes[2][1] + '%, 3 people ' + A.sizes[3][1] + '%, 4 people ' + A.sizes[4][1] + '%, 8 people ' + A.sizes[5][1] + '%, 10 to 15 people ' + A.sizes[6][1] + '% (Asch, 1951, 1956). With one ally who answered right, ' + A.partner + '% (Asch, 1952; tested with a majority of about six or more, so the tool shows it only from 6 people up). About three quarters went along at least once; about a quarter never did. Majorities of 5 to 7 and 9 were not run, so the tool has no stops there.</p>' +
+      '<p>Later: a 2023 replication in Switzerland found about 33% (Franzen and Mader, 2023); a review of 133 studies found more conformity in collectivist cultures and less in later US studies (Bond and Smith, 1996).</p>' +
+      '<h3 class="ls-title-l">Why go along: normative or informational</h3><p><b>Normative influence</b>: going along to fit in or avoid standing out, while privately disagreeing; it shrinks when answers are private (Deutsch and Gerard, 1955). <b>Informational influence</b>: going along because you believe the others know better, most when the situation is unclear; it stays even in private (Sherif\'s point of light that seems to move is the classic case). The Why tab is a sketch of this difference, not a study\'s numbers.</p>' +
+      '<h3 class="ls-title-l">Obedience: Milgram</h3><p>Men aged 20 to 50 were told to give a "learner" (an actor who got no shocks) stronger shocks for each mistake, up to 450 V. Percent who went to the end, 40 men per condition:</p><table class="si2-tbl"><tbody>' + D.MILGRAM.map(row).join('') + '</tbody></table>' +
+      '<p class="bt-small">The phone, office and refusing-peer conditions were run with the learner heard protesting through the wall, so the tool shows those only with that learner place; any other pairing says "not run". Sources: Milgram (1963, 1974).</p><p><b>Ethics.</b> The studies used deception and caused real distress; participants were debriefed, but the studies led to stronger protections and would not be approved today as run. A partial replication that stopped at 150 V found 70% went past that point, against Milgram\'s 82.5% (Burger, 2009); across 21 conditions obedience averaged about 43% (Haslam and colleagues, 2014).</p><p><b>A contested study, not drawn.</b> Zimbardo\'s Stanford prison study (1971) is often taught as proof that roles and situations turn people cruel. It is contested: recordings released later show the guards were encouraged to be tough (Le Texier, 2019), which Zimbardo disputed; it was never properly replicated; and a later prison study run for the BBC (Reicher and Haslam, 2006) found something different. The tool does not draw it.</p>' +
+      '<h3 class="ls-title-l">Bystanders: Darley and Latané</h3><p>Students talked over an intercom and heard another student (a recording) have a seizure. Reported it before it ended: alone ' + d.beforeEnd[0] + '%, with 1 other listener ' + d.beforeEnd[1] + '%, with 4 others ' + d.beforeEnd[2] + '%; average time to report ' + d.seconds[0] + ', ' + d.seconds[1] + ' and ' + d.seconds[2] + ' seconds (Darley and Latané, 1968). This is <b>diffusion of responsibility</b>; the share of responsibility on your booth is the idea, not a measure. Later: the effect is weaker when the danger is clear (Fischer and colleagues, 2011), and in real public conflicts someone helped in about 9 of 10 cases (Philpot and colleagues, 2020).</p>' +
+      '<h3 class="ls-title-l">Audience: social facilitation</h3><p>Pool players were watched by four people or not: good players went from ' + f.good[0] + '% to ' + f.good[1] + '% of shots made, weaker players from ' + f.poor[0] + '% to ' + f.poor[1] + '% (Michaels and colleagues, 1982). An audience raises arousal, which helps easy, practiced tasks and hurts hard or new ones.</p>' +
+      '<h3 class="ls-title-l">Team effort: social loafing</h3><p>Blindfolded people with headphones shouted alone or in groups they believed shouted with them: each person\'s effort was ' + l.effort[1] + '% of shouting alone in a believed pair and ' + l.effort[2] + '% in a believed group of six (Latané, Williams and Harkins, 1979). When effort is pooled and no one is measured alone, people slack.</p>' +
+      '<h3 class="ls-title-l">Group decisions: polarization and groupthink</h3><p><b>Group polarization</b>: a group whose members already lean one way leans further that way after discussing it. <b>Groupthink</b>: a close group wanting harmony silences doubts and stops weighing other options. The ruler is a sketch of the idea, not data.</p>' +
+      '<h3 class="ls-title-l">Attribution</h3><p>The <b>fundamental attribution error</b>: explaining someone else\'s behavior by personality and underrating the situation. The <b>actor-observer bias</b>: explaining your own behavior by the situation and the same behavior in others by personality. The <b>self-serving bias</b> (credit for success, blame the situation for failure) is practiced in Test yourself. The balance is a sketch.</p>' +
+      '<h3 class="ls-title-l">Cognitive dissonance: Festinger and Carlsmith</h3><p>Students did an hour of dull tasks, then were paid $1 or $20 to tell the next student it was fun; a control group told no one. Later they rated how enjoyable the task was (−5 to +5): no lie ' + sgn(F.none) + ', $1 ' + sgn(F.one) + ', $20 ' + sgn(F.twenty) + ' (Festinger and Carlsmith, 1959). $20 explained the lie; $1 did not, so the $1 group eased the tension by liking the task more. The tension bar is the idea, not a measure. Participants were deceived and debriefed.</p>' +
+      '<h3 class="ls-title-l">Persuasion: two routes</h3><p>The <b>central route</b>: when a message matters to you and you can think about it, the quality of its arguments decides, and the change lasts. The <b>peripheral route</b>: when you are not thinking hard, surface cues (a famous or attractive speaker, music) decide, and the change fades. The attitude scale is a sketch.</p>' +
+      '<p class="bt-small">The bars, counts and ratings are the published results named under each board; people in the scenes are illustrations. Practice: Test yourself has eight kinds of invented scenarios.</p>';
   }
 
-  /* ---------------------------------------------------------- mount */
+  /* ------------------------------------------------------------ mount */
   T.mount('social-influence', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'social-influence',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+    var ctx = { studio: null, go: null }, ex = null;
+    var md = T.kit2(app, { slug: 'social-influence',
+      explore: function(host){
+        ex = explore2(app, data, ctx, window.LevlKit2);
+        host.appendChild(ex.stage); host.appendChild(ex.ref);
+        return { stage: ex.stage, ref: ex.ref, shown: function(m){ ex.shown(m); }, ready: function(s){ ctx.studio = s; } };
+      },
+      quiz: function(host){ quiz(host, data); } });
+    ctx.go = function(m){ md.show(m, true); };
   });
-  /* On a phone the dock starts below the first screen: the tip waits until
-     its control is fully in view, so it is placed above it in its slot and
-     never pinned over other controls. */
-  function chips(cls, label, items){
-    return '<div class="si-grp-row ' + cls + '" role="group" aria-label="' + esc(label) + '"><p class="si-lbl" aria-hidden="true">' + esc(label) + '</p><div class="si-chips">' + items.map(function(x){ return '<button type="button" class="tchip" data-k="' + x[0] + '" aria-pressed="false">' + esc(x[1]) + '</button>'; }).join('') + '</div></div>';
-  }
-
-  /* ------------------------------------------------------------ explore */
-  function explore(host, data){
-    var sit = 'conform', sizeI = 5, partner = false, cond = 'remote', others = 4, watched = true, skill = 'good', shout = 6, gpart = 'pool', touched = false, LS = null, nid = T.nid('si');
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem si-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Social influence</h2>' +
-      '<div class="si-fig"><svg class="si-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '<div class="si-ctl">' +
-        '<div class="si-chips si-sits" role="group" aria-label="Situation">' + SITS.map(function(x){ return '<button type="button" class="tchip" data-v="' + x.v + '" aria-pressed="false">' + x.label + '</button>'; }).join('') + '</div>' +
-        '<div class="si-grp si-grp-conform"><div class="si-size"></div>' + chips('si-partner', 'One person answers correctly first', [['no', 'No'], ['yes', 'Yes, a partner']]) + '</div>' +
-        '<div class="si-grp si-grp-obey">' + chips('si-cond', 'Condition', D.MILGRAM.map(function(c){ return [c.id, c.short]; })) + '</div>' +
-        '<div class="si-grp si-grp-bystand">' + chips('si-others', 'Others the participant thinks can hear', [['0', 'None (alone)'], ['1', '1 other'], ['4', '4 others']]) + '</div>' +
-        '<div class="si-grp si-grp-groups">' + chips('si-gpart', 'Effect', [['pool', 'Being watched'], ['shout', 'Working in a group']]) + chips('si-watch', 'Pool player', [['good-1', 'Good, watched'], ['good-0', 'Good, alone'], ['poor-1', 'Weaker, watched'], ['poor-0', 'Weaker, alone']]) + chips('si-shout', 'Shouting', [['1', 'Alone'], ['2', 'With 1 other'], ['6', 'With 5 others']]) + '</div>' +
-      '</div>' +
-      '<div class="si-say"></div>' +
-      T.moreHtml('<div class="si-opts"><label class="bt-radio"><input type="checkbox" class="si-show-graph" checked> Show the published results beside the scene</label></div>', 'graph') +
-      '<div class="si-nums"></div><p class="sr-only si-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.si-live'));
-    var cue = T.cue('Change the situation, then read what people actually did.');
-    $('.si-ctl').insertBefore(cue.el, $('.si-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var svg = $('.si-svg'), showGraph = true;
-    var sSize = T.slider({ label: 'People who give the wrong answer first', min: 0, max: SIZES.length - 1, step: 1, value: sizeI, onInput: function(v){ act(); sizeI = v; draw(); words(); say(line()); } });
-    (function(){ var out = sSize.el.querySelector('output'), inp = sSize.input; function show(){ var t = SIZE_LAB[+inp.value] + (+inp.value === 0 ? '' : +inp.value === 1 ? ' person' : ' people'); out.textContent = t; inp.setAttribute('aria-valuetext', t); } inp.addEventListener('input', show); sSize.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', show); }); show(); })();
-    // The first control a student uses: on a phone the studio keeps it on screen (it sat under the fold).
-    sSize.el.setAttribute('data-ls-primary', '');
-    $('.si-size').appendChild(sSize.el);
-    function onClick(e){
-      var b = e.target.closest('.si-sits button');
-      if(b){ act(); sit = b.getAttribute('data-v'); sync(); draw(); words(); if(LS && LS.fit) LS.fit();   /* the pinned slider belongs to Conformity only */ say(SITS.filter(function(x){ return x.v === sit; })[0].label + '. ' + line()); return; }
-      var c = e.target.closest('.si-grp-row button');
-      if(!c) return;
-      act();
-      var row = c.closest('.si-grp-row'), k = c.getAttribute('data-k');
-      if(row.classList.contains('si-partner')) partner = k === 'yes';
-      else if(row.classList.contains('si-cond')) cond = k;
-      else if(row.classList.contains('si-others')) others = +k;
-      else if(row.classList.contains('si-watch')){ skill = k.split('-')[0]; watched = k.split('-')[1] === '1'; }
-      else if(row.classList.contains('si-shout')) shout = +k;
-      else if(row.classList.contains('si-gpart')){ gpart = k; sync(); draw(); words(); if(LS && LS.fit) LS.fit(); say(line()); return; }
-      sync(); draw(); words(); say(line());
-    }
-    host.addEventListener('click', onClick);
-    $('.si-show-graph').addEventListener('change', function(e){ showGraph = e.target.checked; draw(); if(LS && LS.setupRow) LS.setupRow.setup(showGraph ? 'Scene and results' : 'Scene only'); });
-    function sync(){
-      var root = LS ? LS.root : host;
-      root.querySelectorAll('.si-sits button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === sit)); });
-      var on = { 'si-partner': partner ? 'yes' : 'no', 'si-cond': cond, 'si-others': String(others), 'si-watch': skill + '-' + (watched ? 1 : 0), 'si-shout': String(shout), 'si-gpart': gpart };
-      Object.keys(on).forEach(function(cls){ root.querySelectorAll('.' + cls + ' button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === on[cls])); }); });
-      ['conform', 'obey', 'bystand', 'groups'].forEach(function(k){ var el = $('.si-grp-' + k); if(el) el.hidden = k !== sit; });
-      var rw = $('.si-watch'), rs = $('.si-shout'); if(rw) rw.hidden = gpart !== 'pool'; if(rs) rs.hidden = gpart !== 'shout';
-      sSize.disable(false);
-    }
-    function size(){ var f = $('.si-fig'), r = f ? f.getBoundingClientRect() : { width: 600, height: 420 }; return { W: Math.max(300, Math.round(r.width)), H: Math.max(300, Math.round(r.height)) }; }
-    function nNow(){ return SIZES[sizeI]; }
-    function draw(){
-      var z = size(), W = z.W, H = z.H, phone = W < 640, out = [], label = '';
-      var gW = showGraph ? (phone ? W - 16 : Math.min(360, W * 0.38)) : 0, gH = showGraph ? (phone ? Math.round(H * 0.44) : H - 16) : 0;
-      var sx = 8, sy = 8, sw = phone || !showGraph ? W - 16 : W - gW - 32, sh = phone && showGraph ? H - gH - 24 : H - 16;
-      var gx = phone ? 8 : W - gW - 8, gy = phone ? sh + 18 : 8;
-      if(sit === 'conform'){
-        var n = nNow(), v = D.aschPct(n, partner);
-        out.push(aschScene(sx, sy, sw, sh, n, partner && n > 0, phone, { me: n === 0 ? 'C' : '?' }));
-        if(showGraph){
-          var items = SIZES.map(function(s, i){ return { label: SIZE_LAB[i] === 'Alone' ? '0' : SIZE_LAB[i] === '10 to 15' ? '10-15' : SIZE_LAB[i], value: D.aschPct(s, false), on: !partner && i === sizeI }; });
-          items.push({ label: 'With a\npartner', value: D.ASCH.partner, on: partner && n > 0, cls: 'is-alt' });
-          out.push(bars(gx, gy, gW - (phone ? 0 : 0), gH - 40, items, { title: 'Answers that went along with a wrong majority', source: 'Asch (1951, 1952, 1956)', max: 40, ticks: [0, 10, 20, 30, 40] }));
-        }
-        label = 'Asch\'s line task. ' + (n === 0 ? 'The participant judges alone.' : SIZE_LAB[sizeI] + (n === 1 ? ' person gives' : ' people give') + ' the same wrong answer first' + (partner ? ', but one partner answers correctly.' : '.')) + ' ' + line();
-      } else if(sit === 'obey'){
-        var c = D.byId(D.MILGRAM, cond);
-        out.push(milgramScene(sx, sy, sw, sh, cond, phone));
-        if(showGraph){
-          // pass 2: the bars alone (the 40-figure grid and its line repeated the selected bar and the side text)
-          out.push(bars(gx, gy, gW, gH - (phone ? 40 : 46), D.MILGRAM.map(function(m){ return { label: m.short, value: m.pct, on: m.id === cond }; }), { horizontal: true, title: phone ? '' : 'Went to the last switch (450 V)', source: 'Milgram (1963, 1974); 40 men per condition' }));
-        }
-        label = 'Milgram\'s obedience lab, condition: ' + c.name + '. ' + line();
-      } else if(sit === 'bystand'){
-        out.push(boothScene(sx, sy, sw, sh, others, phone));
-        if(showGraph){ var di = D.DARLEY.others.indexOf(others); out.push(bars(gx, gy, gW, gH - 40, D.DARLEY.others.map(function(o, i){ return { label: o === 0 ? 'Alone' : o + (o === 1 ? ' other' : ' others'), value: D.DARLEY.beforeEnd[i], on: i === di }; }), { title: 'Reported the seizure before it ended', source: 'Darley and Latane (1968)' })); }
-        label = 'Intercom study: the participant believes ' + (others ? others + ' other' + (others > 1 ? 's' : '') + ' can' : 'no one else can') + ' hear the seizure. ' + line();
-      } else {
-        out.push(groupScene(sx, sy, sw, sh, watched, skill, shout, phone, gpart));
-        if(showGraph){
-          // pass 2: one study at a time, its scene beside its own results
-          var h1 = gH - (phone ? 20 : 40), w1 = gW;
-          if(gpart === 'pool') out.push(bars(gx, gy, w1, h1, [{ label: phone ? 'Good\nalone' : 'Good,\nalone', value: D.FACIL.good[0], on: skill === 'good' && !watched }, { label: phone ? 'Good\n\nwatched' : 'Good,\nwatched', value: D.FACIL.good[1], on: skill === 'good' && watched }, { label: phone ? 'Weak\nalone' : 'Weaker,\nalone', value: D.FACIL.poor[0], on: skill === 'poor' && !watched, cls: 'is-alt' }, { label: phone ? 'Weak\n\nwatched' : 'Weaker,\nwatched', value: D.FACIL.poor[1], on: skill === 'poor' && watched, cls: 'is-alt' }], { title: 'Pool shots made', source: phone ? 'Michaels et al. (1982)' : 'Michaels and colleagues (1982)', lines3: phone }));
-          else out.push(bars(gx, gy, w1, h1, D.LOAF.others.map(function(o, i){ return { label: o === 0 ? 'Alone' : phone ? (o === 1 ? '+1' : '+5') : o === 1 ? '1 other' : '5 others', value: D.LOAF.effort[i], on: shout === o + 1 }; }), { title: phone ? 'Shouting effort' : 'Effort, % of shouting alone', source: phone ? 'Latane et al. (1979)' : 'Latane, Williams and Harkins (1979)' }));
-        }
-        label = gpart === 'pool' ? 'Pool player, ' + (skill === 'good' ? 'good' : 'weaker') + ', ' + (watched ? 'watched by four people' : 'unobserved') + '. ' + line() : 'Shouting ' + (shout === 1 ? 'alone' : 'with ' + (shout - 1) + ' others') + ', blindfolded with headphones on. ' + line();
-      }
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.innerHTML = out.join('');
-      svg.setAttribute('aria-label', label);
-    }
-    function line(){
-      if(sit === 'conform'){ var n = nNow(), v = D.aschPct(n, partner); return n === 0 ? 'Judging alone, people erred on under 1% of answers.' : partner ? 'With one partner answering correctly, only about ' + pct(v) + ' of answers went along.' : 'With ' + SIZE_LAB[sizeI] + ' giving the wrong answer, about ' + pct(v) + ' of answers went along.'; }
-      if(sit === 'obey'){ var c = D.byId(D.MILGRAM, cond); return c.pct + '% (' + Math.round(c.pct * 0.4) + ' of 40) went to the last switch.'; }
-      if(sit === 'bystand'){ var i = D.DARLEY.others.indexOf(others); return D.DARLEY.beforeEnd[i] + '% reported it before the seizure ended.'; }
-      var f = skill === 'good' ? D.FACIL.good : D.FACIL.poor, li = D.LOAF.others.indexOf(shout - 1);
-      if(gpart === 'pool') return (skill === 'good' ? 'The good player' : 'The weaker player') + ' made ' + f[watched ? 1 : 0] + '% of shots ' + (watched ? 'with four people watching' : 'unobserved') + ' (' + f[watched ? 0 : 1] + '% ' + (watched ? 'unobserved' : 'watched') + ').';
-      if(gpart === 'shout') return (shout === 1 ? 'Alone, each person shouts at full effort (100%).' : 'With ' + (shout - 1) + (shout === 2 ? ' other' : ' others') + ', each person shouted at ' + D.LOAF.effort[li] + '% of their solo effort.');
-      return 'Pool: ' + f[watched ? 1 : 0] + '% of shots. Shouting: ' + D.LOAF.effort[li] + '% of solo effort.';
-    }
-    function words(){
-      var head, sub, why, pl = [], pr = [];
-      if(sit === 'conform'){
-        var n = nNow(), v = D.aschPct(n, partner);
-        head = n === 0 ? 'Alone, almost no one gets the lines wrong.' : partner ? 'One ally breaks the spell.' : n === 1 ? 'One other person barely matters.' : n <= 3 ? 'Each extra voice adds pressure, up to about three.' : 'More than three adds little.';
-        // The percent is on the pill and the bar already; the caption adds the why (pass 3: no repeats, under 40 words).
-        sub = n > 0 && !partner ? 'The answer is obvious, so this is mostly normative influence.' : '';
-        pl = [{ k: 'Wrong answers first', html: n === 0 ? 'none' : SIZE_LAB[sizeI], tone: 'readout' }]; pr = [{ k: 'Went along', html: pct(v), tone: v > 20 ? 'warn' : 'good' }];
-        why = conformWhy();
-      } else if(sit === 'obey'){
-        var c = D.byId(D.MILGRAM, cond);
-        head = c.name + '.'; sub = line();
-        pl = [{ k: 'Condition', html: c.short, tone: 'readout' }]; pr = [{ k: 'To 450 V', html: c.pct + '%', tone: c.pct > 40 ? 'warn' : 'good' }];
-        why = obeyWhy();
-      } else if(sit === 'bystand'){
-        var i = D.DARLEY.others.indexOf(others);
-        head = others === 0 ? 'Alone, the responsibility is all yours.' : 'The more people who might help, the slower each one acts.';
-        sub = 'By the end of the study, ' + D.DARLEY.eventually[i] + '% had reported it.';
-        pl = [{ k: 'Others hearing', html: String(others), tone: 'readout' }]; pr = [{ k: 'Helped in time', html: D.DARLEY.beforeEnd[i] + '%', tone: D.DARLEY.beforeEnd[i] > 60 ? 'good' : 'warn' }];
-        why = byWhy();
-      } else {
-        var f = skill === 'good' ? D.FACIL.good : D.FACIL.poor, li = D.LOAF.others.indexOf(shout - 1);
-        if(gpart === 'pool'){
-          head = watched ? (skill === 'good' ? 'Watched, the good player gets better: social facilitation.' : 'Watched, the weaker player gets worse.') : 'Unobserved: the baseline.';
-          pl = [{ k: 'Pool shots', html: f[watched ? 1 : 0] + '%', tone: 'readout' }]; pr = [];
-        } else {
-          head = shout > 1 ? 'In a group, each shouts less: social loafing.' : 'Alone: full effort, the baseline.';
-          pl = [{ k: 'Shout effort', html: D.LOAF.effort[li] + '%', tone: shout > 1 ? 'warn' : 'good' }]; pr = [];
-        }
-        sub = line();
-        why = groupsWhy();
-      }
-      T.explain($('.si-say'), '<b>' + esc(head) + '</b> ' + esc(sub), why);
-      nums();
-      if(LS){ LS.caption('<b>' + esc(head) + '</b> ' + esc(sub), 'explore'); LS.pills(pl, 'left', 'explore'); LS.pills(pr, 'right', 'explore'); }
-    }
-    function conformWhy(){
-      return '<p><b>The study.</b> Asch (1951) seated a college student with 7 to 9 others who were all confederates. On 12 of 18 trials, every confederate gave the same obviously wrong answer before the student. About a third of the student\'s answers went along (36.8% in the 1955 report); about three quarters went along at least once; about a quarter never did. Alone, people erred on under 1%.</p>' +
-        '<p><b>What changes it.</b> Conformity rose as a unanimous majority grew from 1 to 3, then leveled off (majorities of 4, 8 and 10 to 15 were tested; the bars show only those). One partner who answered correctly cut it to about 5.5%. Writing answers privately also lowered it, which is why the effect is mostly <b>normative influence</b> (fitting in). When the answer is truly unclear, people follow others because they believe the group knows: <b>informational influence</b>.</p>' +
-        '<p><b>Does it hold up?</b> Yes, broadly. A 2023 replication with 202 students in Bern found errors on about 33% of critical trials (Franzen and Mader, 2023). A meta-analysis of 133 studies (Bond and Smith, 1996) found conformity higher in more collectivist cultures and lower in later US samples. The participants in the classic studies were young American men, which limits how far the numbers generalize.</p>';
-    }
-    function obeyWhy(){
-      return '<p><b>The study.</b> Men aged 20 to 50 from New Haven were told the study was about punishment and learning. As the "teacher," each was told to give a learner (an actor, who received no shocks) a shock for every mistake, going up 15 volts at a time to 450 V. The experimenter used four standard prods ("Please continue"). In the first report, 26 of 40 (65%) went to the last switch (Milgram, 1963).</p>' +
-        '<p><b>What changes it.</b> Obedience fell when the learner was closer (same room 40%, touch 30%), when the experimenter gave orders by phone (22.5%), and when two peers refused (10%). Moving to a run-down office downtown lowered it only a little (47.5%): the authority of the role mattered more than Yale\'s name.</p>' +
-        '<p><b>Does it hold up?</b> Partly. Burger (2009) stopped at 150 V, the point where the learner first demands to be let out, and found 70% continued past it, close to Milgram\'s 82.5%. Archive work found Milgram ran many conditions, and obedience averaged about 43% across 21 of them (Haslam and colleagues, 2014); some participants doubted the shocks were real. The deception and distress are why studies like this now need strict ethics review, debriefing and the right to withdraw.</p>';
-    }
-    function byWhy(){
-      return '<p><b>The study.</b> College students talked over an intercom from separate booths, believing 0, 1 or 4 others were on the line. One "participant" (a recording) had a seizure. Alone, 85% went for help before the seizure ended; with four others believed present, 31% did (Darley and Latane, 1968). This is <b>diffusion of responsibility</b>: each person feels less responsible when others could act.</p>' +
-        '<p><b>Does it hold up?</b> The effect is real, but a meta-analysis found it weaker when the danger is obvious and the bystanders know each other (Fischer and colleagues, 2011). Video of 219 real public conflicts in three countries found at least one bystander helped in about 9 of 10, and help was more likely with more people present (Philpot and colleagues, 2020). The famous Kitty Genovese story of 38 silent witnesses was exaggerated, as the newspaper that reported it later said.</p>';
-    }
-    function groupsWhy(){
-      return '<p><b>Social facilitation.</b> An audience raises arousal, which helps on easy, well-learned tasks and hurts on hard or new ones. Good pool players made 71% of shots unobserved and 80% when four people watched; weaker players fell from 36% to 25% (Michaels and colleagues, 1982).</p>' +
-        '<p><b>Social loafing.</b> When effort is pooled and no one is judged alone, people do less. Blindfolded students with headphones shouted at 82% of their solo effort when they thought one other person shouted with them, and 74% when they thought five others did; no one else was shouting (Latane, Williams and Harkins, 1979). A meta-analysis found loafing shrinks when each person\'s work is identifiable or the task matters to them (Karau and Williams, 1993).</p>' +
-        '<p><b>Do not mix up.</b> Facilitation is about being watched; loafing is about being hidden in a group. Deindividuation is losing restraint when anonymous in a crowd.</p>';
-    }
-    function nums(){
-      var el = $('.si-nums'); if(!el) return;
-      el.innerHTML = '<h3 class="ls-title-l">Every number on the graphs, with its source</h3>' +
-        T.dataTable(['Wrong answers first', 'Answers that went along'], SIZES.map(function(s, i){ return [SIZE_LAB[i], pct(D.aschPct(s, false))]; }).concat([['3, with one partner answering correctly', pct(D.ASCH.partner)]]), 'Asch (1951, 1952, 1956)') +
-        T.dataTable(['Milgram condition', 'Went to 450 V'], D.MILGRAM.map(function(m){ return [m.name, m.pct + '% (' + Math.round(m.pct * 0.4) + ' of 40)']; }), 'Milgram (1963, 1974)') +
-        T.dataTable(['Others believed present', 'Before the seizure ended', 'By the end'], D.DARLEY.others.map(function(o, i){ return [String(o), D.DARLEY.beforeEnd[i] + '%', D.DARLEY.eventually[i] + '%']; }), 'Darley and Latane (1968)') +
-        T.dataTable(['Pool player', 'Unobserved', 'Watched by four'], [['Good', D.FACIL.good[0] + '%', D.FACIL.good[1] + '%'], ['Weaker', D.FACIL.poor[0] + '%', D.FACIL.poor[1] + '%']], 'Michaels and colleagues (1982)') +
-        T.dataTable(['Shouting with', 'Effort (% of alone)'], D.LOAF.others.map(function(o, i){ return [o === 0 ? 'No one' : o + (o === 1 ? ' other' : ' others'), D.LOAF.effort[i] + '%']; }), 'Latane, Williams and Harkins (1979)') +
-        '<p class="bt-small">Asch\'s group-size percents are his mean errors out of 12 critical trials. Sizes between those tested are not shown.</p>';
-    }
-    function studio(pane, s){
-      LS = s;
-      var sp = T.studioPane(pane, s, { task: { title: 'See how the situation changes what people do.' }, stage: [$('.si-fig')], dock: [$('.si-ctl')], setup: 'Show', moreLabel: 'Graph', why: [$('.si-say')], details: [$('.si-nums')] });
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      LS.setupRow = sp; sp.setup('Scene and results');
-      sync(); draw(); words();
-      // On a phone the slider is pinned at the screen's foot: the tip points at it there, with no slot to open.
-      if(s.mode() === 'explore'){ if(s.root.classList.contains('ls-phone')) s.hint({ target: sSize.el, text: 'Start here: add people who answer wrong' }); else ApPsychTools.hintSlot(s, sSize.el, 'Start here: add people who answer wrong', { cls: 'si-tipslot' }); }
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.si-fig')); }
-    }
-    sync(); draw(); words();
-    return { studio: studio };
-  }
 
   /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
     T.drill(host, data, { slug: 'social-influence', noun: 'drill',
       generate: function(r, ctx, type){ return D.generate(r, ctx, type); },
-      types: [{ value: 'conformity', label: 'Conformity' }, { value: 'obedience', label: 'Obedience' }, { value: 'bystander', label: 'Bystanders' }, { value: 'groups', label: 'Group effects' }, { value: 'attribution', label: 'Attribution' }, { value: 'compliance', label: 'Persuasion and compliance' }],
+      types: [{ value: 'conformity', label: 'Conformity: normative or informational' }, { value: 'obedience', label: 'Obedience' }, { value: 'bystander', label: 'Bystanders' },
+        { value: 'groups', label: 'Group effects' }, { value: 'attribution', label: 'Attribution' }, { value: 'compliance', label: 'Getting people to comply' },
+        { value: 'dissonance', label: 'Dissonance and beliefs' }, { value: 'persuasion', label: 'Persuasion routes' }],
       typeLabel: 'Kind of problem',
-      title: function(p){ return { conformity: 'Conformity', obedience: 'Obedience', bystander: 'Bystanders', groups: 'Group effects', attribution: 'Attribution', compliance: 'Persuasion and compliance' }[p.type] || 'Practice problem'; },
-      extra: function(el, p, api){ api.fig = el; api.st = {}; figure(el, p, api.st); },
-      onStep: function(s, right, api){ api.st[s.key] = true; figure(api.fig, api.problem, api.st); }
+      title: function(p){ return { conformity: 'Why go along?', obedience: 'An order, or not?', bystander: 'Why does no one help?', groups: 'A group effect', attribution: 'Explaining behavior', compliance: 'Getting a yes', dissonance: 'Attitudes and beliefs', persuasion: 'Which route?' }[p.type] || 'Practice problem'; }
     });
-  }
-  /* The drill's figure: the situation as a scene; the published result is
-     shown only once the prediction step is answered. */
-  function figure(el, p, st){
-    var g = p.figure; if(!g){ el.innerHTML = ''; return; }
-    var phone = (window.innerWidth || 1280) <= 640, W = phone ? 360 : 640, H = phone ? 300 : 300, out = '', label = '';
-    var done = !!st.predict;
-    if(g.kind === 'conformity'){
-      var n = Math.min(g.n, 8);
-      out = aschScene(8, 8, W - 16, H - 16, n, false, phone, { me: '?' });
-      label = 'A group of ' + g.n + ' answering before the person in the cerulean shirt, as in Asch\'s line task.';
-    } else if(g.kind === 'obedience'){
-      out = milgramScene(8, 8, W - 16, H - 16, done ? g.cond : 'voice', phone);
-      label = done ? 'Milgram\'s lab in the matching condition.' : 'Milgram\'s obedience lab: teacher, experimenter and learner.';
-    } else if(g.kind === 'bystander'){
-      out = boothScene(8, 8, W - 16, H - 16, done ? 0 : g.others, phone);
-      label = done ? 'The intercom study with the participant alone.' : 'The intercom study with ' + g.others + ' others believed present.';
-    } else if(g.kind === 'groups'){
-      if(g.setting === 'watched' || g.setting === 'pooled') out = groupScene(8, 8, W - 16, H - 16, g.setting === 'watched', g.task === 'hard' ? 'poor' : 'good', g.setting === 'pooled' ? 6 : 1, phone);
-      else out = groupCrowd(W, H, g.setting);
-      label = 'A group scene.';
-    } else {
-      out = talkScene(W, H);
-      label = 'Two people talking.';
-    }
-    el.innerHTML = '<figure class="cd-fig si-qfig"><svg class="si-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + out + '</svg></figure>';
-  }
-  function groupCrowd(W, H, kind){
-    var g = [], floor = H * 0.86;
-    g.push(floorRoom(8, 8, W - 16, H - 16, floor));
-    var n = 6, sp = (W - 40) / n, hh = Math.min(H * 0.6, sp * 2.3);
-    for(var i = 0; i < n; i++){ var c = CREW[i % 8]; g.push(person({ x: 20 + sp * (i + 0.5), y: floor, h: hh, age: 25 + (i * 7) % 30, skin: c.skin, hair: c.hair, hairStyle: c.hairStyle || 'short', shirt: SHIRTS[i % 4], pose: kind === 'deindividuation' ? 'reach' : i % 2 ? 'cross' : 'stand', face: kind === 'deindividuation' ? 'smile' : 'neutral', facing: i < n / 2 ? 1 : -1, prop: kind === 'deindividuation' ? function(p){ return '<rect x="' + n1(p.hx - p.R * 0.95) + '" y="' + n1(p.shY - p.R * 2.05) + '" width="' + n1(p.R * 1.9) + '" height="' + n1(p.R * 0.6) + '" rx="' + n1(p.R * 0.25) + '" class="si-mask"/>'; } : null })); }
-    if(kind !== 'deindividuation') g.push('<rect x="' + n1(W * 0.15) + '" y="' + n1(floor - hh * 0.36) + '" width="' + n1(W * 0.7) + '" height="' + n1(hh * 0.06) + '" rx="3" class="si-table"/>');
-    return g.join('');
-  }
-  function talkScene(W, H){
-    var g = [], floor = H * 0.86, hh = H * 0.62;
-    g.push(floorRoom(8, 8, W - 16, H - 16, floor));
-    g.push(person({ x: W * 0.36, y: floor, h: hh, age: 30, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'point', facing: 1, face: 'neutral' }));
-    g.push(person({ x: W * 0.64, y: floor, h: hh * 0.97, age: 28, skin: SKIN[3], hair: '#1E1A16', hairStyle: 'curly', shirt: 'var(--si-s2)', pose: 'cross', facing: -1, face: 'neutral' }));
-    g.push(bubble(W * 0.36, floor - hh * 1.05, '…', 'is-me', 16));
-    return g.join('');
   }
 })();

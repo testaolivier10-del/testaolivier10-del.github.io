@@ -11,10 +11,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stats Lab — AP® Psychology | LevlPrep</title>
-<meta name="description" content="The normal curve with the 68-95-99.7 rule, z scores and percentiles, central tendency and variation, and correlation from a scatterplot, worked by hand.">
+<meta name="description" content="Drag the dots to see mean, median, spread and skew, find z scores and percentiles on the normal curve, and read correlation, significance and effect size.">
 <link rel="canonical" href="https://levlprep.com/psychology/tools/stats-lab.html">
 <meta property="og:title" content="Stats Lab — AP® Psychology | LevlPrep">
-<meta property="og:description" content="The normal curve with the 68-95-99.7 rule, z scores and percentiles, central tendency and variation, and correlation from a scatterplot, worked by hand.">
+<meta property="og:description" content="Drag the dots to see mean, median, spread and skew, find z scores and percentiles on the normal curve, and read correlation, significance and effect size.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levlprep.com/psychology/tools/stats-lab.html">
 <meta property="og:site_name" content="LevlPrep">
@@ -40,7 +40,7 @@
       "@id": "https://levlprep.com/psychology/tools/stats-lab.html#tool",
       "name": "Stats lab",
       "url": "https://levlprep.com/psychology/tools/stats-lab.html",
-      "description": "The normal curve with the 68-95-99.7 rule, z scores and percentiles, central tendency and variation, and correlation from a scatterplot, worked by hand.",
+      "description": "Drag the dots to see mean, median, spread and skew, find z scores and percentiles on the normal curve, and read correlation, significance and effect size.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
       "isAccessibleForFree": false,
@@ -94,8 +94,8 @@
 <!-- r3-toolband:end -->
 <main id="main" class="xshell psy-app">
   <nav class="psy-crumb psy-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">AP® Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Stats lab</span></nav>
-  <header class="hero psy-hero"><div class="eyebrow">AP&reg; Psychology trainer </div><h1>Stats lab</h1><p class="lede">Move a score along the curve, then read its percentile.</p></header>
-  <div id="app" class="psy-app-mount" data-slug="stats-lab" data-src="../assets/tool-data/stats-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Three pictures the exam keeps coming back to. Drag a score along the normal curve and watch its z score and percentile rank change, with the 68-95-99.7 bands drawn under it. Drag one value of a small data set far away and watch the mean chase it while the median stays put. Then set a correlation and see what r = 0.3 and r = −0.9 really look like.</p><h2 class="tool-about-h">Where the numbers come from</h2><p>Every number is computed by the course's statistics library (the same code the practice questions use). A z score is (score − mean) ÷ standard deviation. The percent below a score at a whole standard deviation uses the 68-95-99.7 rule exactly: 34% between the mean and 1 SD, 13.5% between 1 and 2 SD, 2.35% between 2 and 3 SD, 0.15% beyond 3 SD, the same on each side. Between whole marks the lab also shows the exact share under the normal curve; the exam only asks for whole marks, worked by hand.</p><p>The data sets and scatterplots are invented for practice. Pearson's r is computed from the points drawn, so what you see is what r measures. The words strong (|r| of .7 or more), moderate (.4 to .7) and weak (.1 to .4) are a common rule of thumb, not a fixed standard.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/stats-normal.html">The Normal Curve and Percentiles</a></p></details></div>
+  <header class="hero psy-hero"><div class="eyebrow">AP&reg; Psychology trainer </div><h1>Stats lab</h1><p class="lede">Drag the data, then read what each statistic tells you.</p></header>
+  <div id="app" class="psy-app-mount" data-slug="stats-lab" data-src="../assets/tool-data/stats-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Six pictures the exam keeps coming back to. Drag the dots of a small data set and watch the mean balance the plank, the median and the mode; see the range and the standard deviation drawn on the same dots; stretch a tail and watch which measure moves; drag a score along a crowd shaped like the normal curve; set a correlation and see what r = 0.3 and r = −0.9 look like; and pull two groups apart until the difference is statistically significant.</p><h2 class="tool-about-h">Where the numbers come from</h2><p>Every number is computed by the course's statistics library from the dots drawn (the same code the practice questions use). A z score is (score − mean) ÷ standard deviation. At a whole standard deviation the percent below uses the 68-95-99.7 rule exactly: 34% between the mean and 1 SD, 13.5% between 1 and 2 SD, 2.35% between 2 and 3 SD, 0.15% beyond 3 SD, the same on each side; between whole marks the lab shows the share from the normal curve and says so. The standard deviation divides by the number of values (the population formula); the exam never asks you to compute it by hand.</p><p>The data sets, scatterplots and studies are invented for practice. Pearson's r is computed from the points drawn. The words strong (|r| of .7 or more), moderate (.4 to .7) and weak (.1 to .4) are a common rule of thumb, not a fixed standard. The significance tab is a teaching model: two groups with a standard deviation of 10, the difference of their means against its standard error, and the two-sided p value; effect size d is the difference divided by the standard deviation.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/stats-normal.html">The Normal Curve and Percentiles</a></p></details></div>
 </main>
 <footer class="psy-foot xshell">
   <p class="psy-accuracy-note"> Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego. It follows the published course framework and open textbooks, listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="psy-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="appsych" data-report-question="tool:stats-lab">Report a problem</button></span></p>
@@ -105,8 +105,10 @@
 <link rel="stylesheet" href="../assets/tools/psy-tools.css">
 <link rel="stylesheet" href="../assets/tools/stats-lab.css">
 <link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
 <script src="../../assets/report-question.js" defer></script>
 <script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
 <script src="../../assets/premium.js" defer></script>
 <script>window.ApPsychSection = 'tools'; window.ApPsychBase = '../';</script>
 <script src="../assets/psy-curriculum.js" defer></script>

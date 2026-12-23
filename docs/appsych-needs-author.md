@@ -307,3 +307,45 @@ From the tools v2 rebuilds (`docs/tools-v2-appsych-sensation-brief.md`, `-articl
   systematic desensitization; the variable-ratio scenes (a prize or badge after an unpredictable number of rounds or
   books) and the caregiver wound-healing source (non-assigned groups) are the least textbook. Generated hearing scenes
   use 33 to 98 Hz and 6,000 to 16,000 Hz only.
+
+## psych-lean3-v2: Social influence and Stats lab rebuilt (open, 2026-12-23)
+
+From the tools v2 rebuilds (`docs/tools-v2-appsych-social-influence-brief.md`, `-stats-lab-brief.md`), for the
+accuracy reviewer:
+
+- **Asch's ally.** The Conformity tab draws the published 5.5% for one partner who answers right (Asch, 1952) only from
+  3 people up, because the partner condition was run with a larger majority; below 3 it says "not run". Check the
+  partner condition's majority size against the 1952 and 1956 reports before widening it.
+- **Darley and Latané's seconds.** The Bystanders board draws the mean time to report the seizure as 52, 93 and 166
+  seconds (alone, 1 other, 4 others), as widely reprinted from the 1968 paper. Check against the paper's table.
+- **Festinger and Carlsmith's ratings.** The Dissonance board draws how enjoyable the task was rated later (−5 to +5):
+  no lie −0.45, $1 +1.35, $20 −0.05, as widely reprinted from the 1959 paper. The "tension" bar is labeled as the idea,
+  not a measure.
+- **Milgram pairings.** Phone, run-down office and refusing peers are shown only with the learner heard through the
+  wall (the voice-feedback baseline they were run against); every other pairing says "not run". The drill's
+  legitimacy change ("a shabby back office") compares 47.5% with the Yale baseline of about 63%.
+- **Sketches.** Why go along (normative or informational), Group decisions (polarization or groupthink), Attribution
+  and Persuasion draw the idea with no published numbers, and each board says "A sketch of the idea".
+- **Calm crowds as informational influence.** The bystander kind keys a person who reads others' calm as "no
+  emergency" (the smoke-filled room) as informational influence, and a recognized emergency left to others as
+  diffusion of responsibility. Some books call the first "pluralistic ignorance"; the AP® framework names only the
+  two concepts offered.
+- **Conformity changes in the drill.** Private answers lower only normative conformity; a clear situation lowers, and
+  experts or a harder judgment raise, only informational conformity; a group of friends one wants to join raises
+  normative conformity; beyond three or four people adding more changes little (Asch). Check that each is fair to key.
+- **Stats lab, significance.** The Significance tab and the drill use a teaching model: two groups with SD 10 (or the
+  study's stated SD), the difference against its standard error and the two-sided normal p value. A t test would give
+  a slightly larger p with small groups; drill p values within .012 of .05 are never generated, so the verdict is the
+  same either way. Effect size words use the usual 0.2, 0.5 and 0.8 marks for d; the drill uses only small (0.3 or
+  less) or large (0.8 or more) d so the size step has one answer.
+- **Stats lab, the standard deviation.** Explore and the spread drill divide by n (the population formula, as the
+  course's statistics library does); "?" says so and the drill never asks for an SD by hand, only to compare.
+- **Stats lab, skew shapes.** The forty Explore scores and the drill histograms come from a smooth stretch of the
+  normal curve (a teaching model); the drill keys a shape only when the mean and median differ by at least 15% of the
+  spread (skewed) or by at most 4% (symmetric).
+
+- Review fixes (2026-12-23), for a person to confirm: (1) the obedience change "two others given the same order obey at
+  once" is keyed "More likely"; the recheck accepted the direction (peers pull both ways in Milgram: 10% and 92.5%),
+  and the feedback says no study ran this exact case; (2) resolved by the recheck: Age is now keyed positive (younger adults taller, bigger feet,
+  better recall); (3) the Zimbardo line in "?" (guards coached, never properly replicated, the
+  BBC prison study by Reicher and Haslam, 2006, found something different); (4) Asch's ally shown from 6 people up.
