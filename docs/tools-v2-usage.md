@@ -194,3 +194,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | calcbc2 review | 549,534 | 13,272,602 |
 | 2026-12-23 | hug2 fix round | 465,774 | 13,738,376 |
 | 2026-12-23 | hug2 recheck | 243,571 | 13,981,947 |
+| 2026-12-23 | hug2 recheck fixes (resumed; 476,819 cumulative, delta logged) | 11,045 | 13,992,992 |
