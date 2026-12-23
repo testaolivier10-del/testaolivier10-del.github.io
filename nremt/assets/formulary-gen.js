@@ -74,12 +74,12 @@
 
   /* ---- kind 1: decide (give, or hold for one stated reason) ------------------------------------------------- */
   var OUT = {
-    oxygen: { give: 'Give oxygen, titrate to 94% or higher', none: 'Hold: no hypoxia and no distress', co: 'Give high-flow oxygen whatever SpO₂ reads', copd: 'Give oxygen, titrate to 88 to 92%' },
+    oxygen: { give: 'Give oxygen, titrate to 94% or higher', none: 'Hold: no hypoxia and no distress', co: 'Give high-flow oxygen whatever SpO₂ reads', copd: 'Give oxygen, titrate to 88 to 92%', wait: 'Hold until the hospital checks a blood gas' },
     aspirin: { give: 'Give 162 to 325 mg, chewed', allergy: 'Hold: allergic to aspirin', gi: 'Hold: signs of bleeding in the gut', young: 'Hold: too young for aspirin', swallow: 'Hold: cannot swallow safely' },
     nitro: { give: 'Assist with one 0.4 mg dose under the tongue', bp: 'Hold: the systolic pressure is too low', pde5: 'Hold: took an erectile dysfunction drug', max: 'Hold: three doses already taken', notown: 'Hold: not the patient’s own prescription' },
     glucose: { give: 'Give one tube between cheek and gum', swallow: 'Hold: cannot swallow safely', notlow: 'Hold: the blood sugar is not low', wait: 'Hold until a sugar check repeats it' },
     epi: { adult: 'Give 0.3 mg into the lateral thigh', child: 'Give 0.15 mg into the lateral thigh', skin: 'Hold for now, reassess often', heart: 'Hold: heart disease rules it out', buttock: 'Give 0.3 mg into the buttock' },
-    naloxone: { give: 'Ventilate, then 4 mg into one nostril', breathing: 'Hold: breathing adequately', nose: 'Ventilate, then give by auto-injector', first: 'Give it, then start ventilating' },
+    naloxone: { give: 'Ventilate, then 4 mg into one nostril', breathing: 'Hold: breathing adequately', nose: 'Ventilate, then give by auto-injector', first: 'Give it, then start ventilating', wait: 'Hold until ALS arrives to give it' },
     albuterol: { give: 'Assist with her own inhaler', notown: 'Hold: the inhaler is not prescribed to her', tired: 'Hold: she cannot use an inhaler now', maint: 'Hold: it is a daily maintenance inhaler' },
     charcoal: { give: 'Give it as medical direction ordered', ams: 'Hold: altered mental status', caustic: 'Hold: swallowed an acid or alkali', refuse: 'Hold: never force it', noorder: 'Hold until medical direction orders it' }
   };
@@ -117,6 +117,7 @@
     'charcoal.refuse': 'Charcoal is never forced on a patient who refuses.',
     'charcoal.noorder': 'Activated charcoal is given only on the order of medical direction.'
   };
+  var EXCL = { 'oxygen.give': ['co'], 'oxygen.copd': ['co'], 'naloxone.give': ['nose'], 'naloxone.breathing': ['wait'], 'oxygen.none': ['wait'], 'oxygen.co': ['wait'] };
   function chartLines(x){ return x.filter(Boolean); }
   var DECIDE = {
     oxygen: function(r){
@@ -201,7 +202,9 @@
     var r = rng(seed), d = ORDER[Math.floor(r() * ORDER.length)], c = DECIDE[d](r), outs = OUT[d];
     // the answer: the outcome the finding calls for (epinephrine with heart disease is still the adult dose, and the
     // heart disease choice is then always offered beside it)
-    var k = c.k || c.o, rest = Object.keys(outs).filter(function(x){ return x !== k; });
+    // EXCL: choices a reader could defend for that answer (high flow for a hypoxic patient; the auto-injector, a
+    // second EMT route, when the nose is clear) are never offered beside it
+    var k = c.k || c.o, ex = EXCL[d + '.' + k] || [], rest = Object.keys(outs).filter(function(x){ return x !== k && ex.indexOf(x) < 0; });
     if(c.o !== k) rest = [c.o].concat(shuf(r, rest.filter(function(x){ return x !== c.o; })));
     else rest = shuf(r, rest);
     var key = outs[k], others = rest.slice(0, 3).map(function(x){ return outs[x]; });
@@ -240,11 +243,11 @@
   /* ---- kind 3: which drug -------------------------------------------------------------------------------------- */
   var WHICH = [
     function(r){ var p = who(r, 42, 85); return { key: 'aspirin', not: ['nitro', 'oxygen'], lead: lead(p, 'with ' + pick(r, ['crushing chest pain', 'chest pressure into the left arm', 'chest tightness and sweating']) + ' for ' + int(r, 10, 40) + ' minutes'), chart: [['SpO₂', int(r, 96, 99) + '%, no distress'], ['Medications', pick(r, ['None', 'Metformin', 'Atorvastatin'])], ['Allergies', 'None'], ['Swallows', 'Yes']] }; },
-    function(r){ var p = who(r, 48, 82); return { key: 'nitro', not: ['aspirin', 'oxygen'], lead: lead(p, 'with chest pain; you gave aspirin 5 minutes ago'), chart: [['SpO₂', int(r, 96, 99) + '%, no distress'], ['BP', bp(r, 130, 168)], ['Medications', p.His + ' own prescribed nitroglycerin; no erectile dysfunction drug'], ['Medical direction', 'Agrees']] }; },
+    function(r){ var p = who(r, 48, 82); return { key: 'nitro', not: ['aspirin', 'oxygen'], lead: lead(p, 'with chest pain; you gave aspirin 5 minutes ago'), chart: [['SpO₂', int(r, 96, 99) + '%, no distress'], ['BP', bp(r, 130, 168)], ['Medications', p.His + ' own prescribed tablets for angina, taken under the tongue; no erectile dysfunction drug'], ['Medical direction', 'Agrees']] }; },
     function(r){ var p = who(r, 20, 80); return { key: 'glucose', not: ['oxygen'], lead: lead(p, 'with type ' + pick(r, ['1', '2']) + ' diabetes, ' + pick(r, ['confused and clammy', 'irritable and shaky', 'acting drunk'])), chart: [['Glucose', int(r, 34, 58) + ' mg/dL'], ['Swallows', 'On command'], ['SpO₂', int(r, 96, 99) + '%']] }; },
     function(r){ var p = who(r, 18, 70); return { key: 'epi', not: ['albuterol', 'oxygen'], lead: lead(p, 'stung by a ' + pick(r, ['bee', 'wasp', 'hornet']) + ' ' + int(r, 5, 15) + ' minutes ago'), chart: [['Skin', 'Hives everywhere'], ['Airway', pick(r, ['Throat tight, voice hoarse', 'Lips and tongue swelling'])], ['BP', bp(r, 76, 92)]] }; },
     function(r){ var p = who(r, 18, 60); return { key: 'naloxone', not: ['oxygen'], lead: lead(p, 'found unresponsive with ' + pick(r, ['a needle nearby', 'an empty pill bottle of oxycodone', 'a burnt spoon nearby'])), chart: [['Breathing', int(r, 2, 6) + ' a minute'], ['Pupils', 'Pinpoint'], ['Glucose', int(r, 90, 130) + ' mg/dL']] }; },
-    function(r){ var p = who(r, 16, 45, 'f'); return { key: 'albuterol', not: ['oxygen', 'epi'], lead: lead(p, 'with asthma, wheezing after ' + pick(r, ['a run in the cold', 'cleaning a dusty attic', 'a cold for three days'])), chart: [['Inhaler', 'Her own prescribed albuterol'], ['Speech', 'Short sentences'], ['Exposure', 'No allergen, no hives']] }; },
+    function(r){ var p = who(r, 16, 45, 'f'); return { key: 'albuterol', not: ['oxygen', 'epi'], lead: lead(p, 'with asthma, wheezing after ' + pick(r, ['a run in the cold', 'cleaning a dusty attic', 'a cold for three days'])), chart: [['Inhaler', 'Her own prescribed rescue inhaler'], ['Speech', 'Short sentences'], ['Exposure', 'No allergen, no hives']] }; },
     function(r){ var p = who(r, 30, 85); return { key: 'oxygen', not: ['albuterol'], lead: lead(p, 'with ' + pick(r, ['pneumonia', 'a fever and cough for four days', 'flu and a bad cough'])), chart: [['SpO₂', int(r, 84, 90) + '% on room air'], ['Lungs', 'Crackles on one side'], ['Glucose', int(r, 90, 140) + ' mg/dL']] }; }
   ];
   function genWhich(seed){

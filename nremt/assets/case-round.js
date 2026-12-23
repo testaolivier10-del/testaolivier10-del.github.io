@@ -17,7 +17,15 @@
   function seed(){ return 1 + Math.floor(Math.random() * 999999); }
   var ROUND = 10;
 
+  function style(){
+    if(document.getElementById('cr-style')) return;
+    var e = document.createElement('style'); e.id = 'cr-style';
+    e.textContent = CSS;
+    document.head.appendChild(e);
+  }
+  var CSS = '.cr{display:flex;flex-direction:column;gap:12px;max-width:760px;padding:4px 2px 12px;}.cr[hidden]{display:none;}.cr-kinds{display:flex;flex-wrap:wrap;gap:6px;}.cr-kind{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;}.cr-kind[aria-pressed="true"]{border-color:var(--cink);background:var(--cink);color:var(--white);}.cr-k{margin:0;font:800 12.5px var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}.cr-chart{border:1.5px solid var(--line);border-radius:14px;background:var(--white);padding:12px 14px;}.cr-chart[hidden]{display:none;}.cr-lead{margin:0 0 8px;font:800 15.5px/1.45 var(--font-ui);color:var(--ink);}.cr-dl{margin:0;display:grid;gap:6px;}.cr-dl div{display:grid;grid-template-columns:minmax(96px,30%) 1fr;gap:10px;font-size:14.5px;line-height:1.45;}.cr-dl dt{font:900 11px var(--font-ui);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px;}.cr-dl dd{margin:0;}.cr-q{margin:0;font:900 16px/1.4 var(--font-ui);color:var(--accent-text,var(--ink));}.cr-ch{display:grid;gap:8px;}.cr-c{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--white);color:var(--ink);font:700 14.5px/1.35 var(--font-ui);text-align:left;cursor:pointer;}.cr-c:hover:not(:disabled){border-color:var(--cink);}.cr-c:disabled{cursor:default;}.cr-l{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--track,#E6ECEA);font:900 12.5px var(--font-ui);}.cr-c.ok{border-color:var(--good-text);background:var(--tint-good);}.cr-c.ok .cr-l{background:var(--good-text);color:var(--white);}.cr-c.no{border-color:var(--bad-text);background:var(--tint-bad);}.cr-c.no .cr-l{background:var(--bad-text);color:var(--white);}.cr-fb{font-size:14.5px;line-height:1.5;min-height:0;}.cr-fb:empty{display:none;}.cr-fb.ok,.cr-fb.no{padding:10px 12px;border-radius:12px;border-left:4px solid;}.cr-fb.ok{border-color:var(--good-text);background:var(--tint-good);}.cr-fb.no{border-color:var(--bad-text);background:var(--tint-bad);}.cr-acts{display:flex;justify-content:flex-end;}.cr-miss{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45;}.cr-dock p{font-size:14px;line-height:1.5;margin:0 0 8px;}.cr-tally{font-weight:800;}.cr-tally:empty{display:none;}';
   function build(o){
+    style();
     var s = o.studio, kinds = o.kinds || [], mix = kinds.length > 1;
     var st = { kind: 'mix', q: null, n: 0, right: 0, res: [], answered: false, done: false, seen: {}, turn: 0, fixed: (o.fixed || []).slice() };
     var stage = document.createElement('div'); stage.className = 'cr';
