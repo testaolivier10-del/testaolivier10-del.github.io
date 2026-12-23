@@ -323,6 +323,8 @@
       keys: function(v, k, big){
         var p = pa(), s = big ? 0.5 : 0.05, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 0.5 : k === 'PageDown' ? v - 0.5 : k === 'Home' ? p.t[0] : k === 'End' ? p.t[1] : null;
         if(to == null) return null;
+        // Home and End land on the ends themselves (2π, not 6.28: review 2026-12-23)
+        if(k === 'Home' || k === 'End') return to;
         to = clamp(Math.round(to * 100) / 100, p.t[0], p.t[1]);
         // a vertical or horizontal tangent or a stop on the way is a stop (tab 1)
         if(st.tab === 'vel' && k !== 'Home' && k !== 'End'){ var on = info().stops.filter(function(z){ return (z.t > v + 1e-6 && z.t < to - 1e-6) || (z.t < v - 1e-6 && z.t > to + 1e-6); }); if(on.length) to = to > v ? on[0].t : on[on.length - 1].t; }

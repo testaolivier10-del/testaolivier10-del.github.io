@@ -102,3 +102,13 @@ conclusion. Solutions print "≈" for rounded values (were "= −2.598").
 
 - On a 360 phone the park is small for the loop and the eight; labels near the pole (start, trip) give way to the drone.
 - The wheel's x grid is dense (0.5 steps); labels are thinned to 44 px apart.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc1-review-2026-12-23.md` (no must fix here).
+
+- Home and End on the time knob land on the ends themselves, not on hundredths: End is t = 2π for the ellipse and the
+  eight (both tabs), so the trip at End reads 15.87 and 15.39, as the takeaways say (checked in a browser at 390 and
+  1440).
+
+Checks: as in the Polar lab brief's review fixes; the sweep at 390 and 1440 light and dark, 166 states each, 0 problems.

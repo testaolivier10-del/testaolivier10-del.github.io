@@ -189,3 +189,5 @@ Briefs: `docs/tools-v2-calcbc-{integration-methods,parametric-motion,polar-lab}-
   "nearly vertical" instead of a slope worked from a printed 0.
 - **tv2-im-improper-print** (integration Explore): the running area prints with extra places near a limit (0.9999)
   so it never prints as the limit before it is reached.
+  Review 2026-12-23: right, but it failed for e^(−x) past b = 12 (five places round to 1); fixed by ending that axis at
+  b = 12 (tested for every stop of every converging item).

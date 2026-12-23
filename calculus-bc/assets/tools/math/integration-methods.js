@@ -102,6 +102,18 @@
   function improper(id){ return IMPROPER.filter(function(g){ return g.id === id; })[0] || IMPROPER[0]; }
   /* The partial integral: ∫ from a to b ('inf') or from b to a ('zero'). */
   function partial(g, b){ return g.kind === 'inf' ? g.F(b) - g.F(g.a) : g.F(g.a) - g.F(b); }
+  /* The Explore b axis: s from 0 to sMax(g) in powers of ten; b − a + 1 = 10^s (to ∞) or b = a·10^(−s) (to 0), with
+     b itself snapped to two significant figures, so the printed b is the b the area is worked at (review 2026-12-23,
+     must fix 3). e^(−x) stops at b = 12, the last b where five places still show the gap to 1 (must fix 2). */
+  function sMax(g){ return g.id === 'ex' ? Math.log(13) / Math.LN10 : 4; }
+  function two(v){ var d = Math.pow(10, Math.floor(Math.log(v) / Math.LN10 + 1e-12) - 1); return Math.round(v / d) * d; }
+  function bAt(g, s){ return g.kind === 'inf' ? +(g.a - 1 + two(Math.pow(10, s))).toPrecision(12) : +(g.a * two(Math.pow(10, -s))).toPrecision(12); }
+  function sAt(g, b){ return g.kind === 'inf' ? Math.log(b - g.a + 1) / Math.LN10 : Math.log(g.a / b) / Math.LN10; }
+  function rnd(v, d){ var p = Math.pow(10, d), a = Math.round(Math.abs(v) * p + 1e-7) / p; return v < 0 ? -a : a; }
+  /* b as printed: 9,999 with a comma, 12, 0.0091. */
+  function bText(b){ if(b >= 1000) return Math.round(b).toLocaleString('en-US'); if(b >= 10) return String(Math.round(b * 10) / 10); return String(+b.toPrecision(2)); }
+  /* The area at b to two places, or to as many as it takes (up to five) not to print as the limit it has not reached. */
+  function areaAt(g, b){ var A = partial(g, b), d = 2; if(g.limit < Infinity) while(d < 5 && Math.abs(rnd(A, d) - g.limit) < 1e-12) d++; return { area: A, ap: rnd(A, d), d: d }; }
 
   /* ------------------------------------------------------- step helpers */
   function stepNum(key, label, cell, o){ o = o || {}; return { key: key, kind: 'num', label: label, cell: cell, d: o.d, hint: o.hint, practice: o.practice || '1.E', level: o.level || 'apply' }; }
@@ -162,20 +174,22 @@
       var n = r.pick([0, 1, 2, 3, 4]), np = n + 1, k = def ? 1 : r.pick([1, 1, 2, 3]), xn = n === 0 ? '' : n === 1 ? 'x' : 'x^' + n;
       var L = k === 1 ? 'ln(x)' : 'ln(' + k + 'x)', Lt = k === 1 ? '\\ln x' : '\\ln(' + k + 'x)';
       o = { itex: (xn ? xn + '\\,' : '') + Lt, integrand: (xn ? 'x^' + n + '*' : '') + L, domain: [0.3, 3],
-        uTex: Lt, dvTex: (xn || '') + '\\,dx', duTex: '\\frac{1}{x}\\,dx',
+        uTex: Lt, dvTex: xn ? xn + '\\,dx' : 'dx', duTex: '\\frac{1}{x}\\,dx',
         v: 'x^' + np + '/' + np, vtex: np === 1 ? 'x' : '\\frac{x^' + np + '}{' + np + '}',
         vMis: [{ expr: 'x^' + np, why: 'Divide by the new power: an antiderivative of x^' + n + ' is x^' + np + '/' + np + '.' }].concat(n ? [{ expr: n + '*x^' + (n - 1), why: 'That is the derivative of dv. v is an antiderivative of x^' + n + '.' }] : []),
         ans: 'x^' + np + '*' + L + '/' + np + ' - x^' + np + '/' + (np * np), atex: ctex(1, np, 'x^{' + np + '}' + Lt, true).replace('x^{1}', 'x') + ctex(-1, np * np, 'x^{' + np + '}', false).replace('x^{1}', 'x'),
         aMis: [{ expr: 'x^' + np + '*' + L + '/' + np + ' + x^' + np + '/' + (np * np), why: 'Sign: parts is uv minus the integral of v du.' },
           { expr: 'x^' + np + '*' + L + '/' + np, why: 'That is only uv. Subtract the integral of v du = ∫ x^' + n + '/' + np + ' dx.' },
           { expr: 'x^' + np + '/' + np + '*(x*' + L + ' - x)', why: 'That multiplies two antiderivatives. Parts is uv − ∫v du, not ∫u·∫dv.' }],
-        uOpts: [['$u = ' + Lt + '$, $dv = ' + (xn || '') + '\\,dx$', 'Right: the derivative of $' + Lt + '$ is $\\frac{1}{x}$, which cancels a power of $x$ in $v\\,du$.'],
+        uOpts: [['$u = ' + Lt + '$, $dv = ' + (xn ? xn + '\\,dx' : 'dx') + '$', 'Right: the derivative of $' + Lt + '$ is $\\frac{1}{x}$, which cancels a power of $x$ in $v\\,du$.'],
           [n ? '$u = ' + xn + '$, $dv = ' + Lt + '\\,dx$' : '$u = 1$, $dv = ' + Lt + '\\,dx$', 'Then $v$ would be an antiderivative of $' + Lt + '$, which is what parts is for. Let $u = ' + Lt + '$ (LIATE: logs first).'],
-          ['$u = ' + (xn ? xn + Lt : Lt) + '$, $dv = 1$', '$dv$ must include $dx$, and putting the whole integrand in $u$ leaves nothing to integrate.'],
+          // n = 0: "u = ln x, dv = 1" would be the key with a notation slip (review 2026-12-23, must fix 1), so use a real wrong split
+          n ? ['$u = ' + xn + Lt + '$, $dv = 1$', '$dv$ must include $dx$, and putting the whole integrand in $u$ leaves nothing to integrate.']
+            : ['$u = x$, $dv = \\frac{' + Lt + '}{x}\\,dx$', 'That split works ($v = \\frac{1}{2}(' + Lt + ')^2$), but then $\\int v\\,du = \\int \\frac{1}{2}(' + Lt + ')^2\\,dx$ is harder than the first. Let $u = ' + Lt + '$ and $dv = dx$.'],
           ['$u = \\frac{1}{x}$, $dv = ' + (xn ? xn + '\\,' : '') + 'dx$', '$\\frac{1}{x}$ is not a factor of the integrand. Choose $u$ from what is there: $' + Lt + '$.']],
         A: 1, B: Math.E, Btex: 'e', Atex: '1', kind: 'ln', n: n, k: k,
         // ∫_1^e x^n ln x dx = n e^(n+1)/(n+1)^2 + 1/(n+1)^2
-        exactT: [[n, np * np, 'e^{' + np + '}', Math.exp(np)], [1, np * np, '', 1]] };
+        exactT: [[n, np * np, np === 1 ? 'e' : 'e^{' + np + '}', Math.exp(np)], [1, np * np, '', 1]] };
       if(k === 1) o.Fn = function(x){ return Math.pow(x, np) * Math.log(x) / np - Math.pow(x, np) / (np * np); };
     } else {
       var kind = r.pick(['e', 'e', 's', 'c']), a = r.pick(kind === 'e' ? [1, 2, 3, -1, -2, -3] : [1, 2, 3]), m = r.pick([0, 0, 1, 2, 3, -1, -2, -3]), Fm = fam(kind, a);
@@ -201,7 +215,7 @@
       if(kind === 'e'){
         o.A = 0; o.B = 1; o.Btex = '1'; o.Atex = '0';
         // F(1) − F(0) with F = (x + m)e^(ax)/a − e^(ax)/a²
-        o.exactT = [[(1 + m) * a - 1, a * a, 'e^{' + a + '}', Math.exp(a)], [1 - m * a, a * a, '', 1]];
+        o.exactT = [[(1 + m) * a - 1, a * a, a === 1 ? 'e' : 'e^{' + a + '}', Math.exp(a)], [1 - m * a, a * a, '', 1]];
       } else if(kind === 's'){
         o.A = 0; o.B = Math.PI; o.Btex = '\\pi'; o.Atex = '0';
         // F = −(x + m)cos(ax)/a + sin(ax)/a²: F(π) − F(0) = (−1)^(a+1)(π + m)/a + m/a
@@ -315,7 +329,7 @@
     var o = {};
     if(form === 'exp'){
       var cq = r.pick([[1, 1], [2, 1], [3, 1], [1, 2], [1, 3], [3, 2], [2, 3]]), cN = cq[0], cD = cq[1], ce = fstr(cN, cD);
-      o = { a: 0, inf: true, ftex: ctex(k, 1, 'e^{-' + (cN === cD ? '' : ftex(cN, cD)) + 'x}', true), f: k + '*e^(-' + ce + '*x)',
+      o = { form: 'exp', k: k, cN: cN, cD: cD, a: 0, inf: true, ftex: ctex(k, 1, 'e^{-' + (cN === cD ? '' : ftex(cN, cD)) + 'x}', true), f: k + '*e^(-' + ce + '*x)',
         Fb: fstr(-k * cD, cN) + '*e^(-' + ce + '*b) + ' + fstr(k * cD, cN), conv: true, value: k * cD / cN, dom: [0.5, 6],
         Fbtex: '-' + ftex(k * cD, cN) + 'e^{-' + (cN === cD ? '' : ftex(cN, cD)) + 'b} + ' + ftex(k * cD, cN),
         mis: [{ expr: fstr(k * cD, cN) + '*e^(-' + ce + '*b) - ' + fstr(k * cD, cN), why: 'Sign: the antiderivative of e^(−cx) is −e^(−cx)/c.' }, { expr: k + '*e^(-' + ce + '*b) - ' + k, why: 'Divide by the constant in the exponent: ∫e^(−cx) dx = −e^(−cx)/c.' }] };
@@ -336,7 +350,7 @@
       o.dom = o.inf ? [a + 0.5, a + 8] : [0.05 * a, 0.95 * a];
       o.mis = [{ expr: '-(' + o.Fb + ')', why: o.inf ? 'Order: upper bound minus lower bound, F(b) − F(' + a + ').' : 'Order: upper bound minus lower bound, F(' + a + ') − F(b).' }];
       if(p !== 1) o.mis.push({ expr: o.inf ? fstr(-k * pd, pn + pd) + '*b^(-' + fstr(pn + pd, pd) + ') - ' + fstr(-k * pd, pn + pd) + '*' + a + '^(-' + fstr(pn + pd, pd) + ')' : fstr(-k * pd, pn + pd) + '*' + a + '^(-' + fstr(pn + pd, pd) + ') - ' + fstr(-k * pd, pn + pd) + '*b^(-' + fstr(pn + pd, pd) + ')', why: 'Raise the power by 1: x^(−p) has antiderivative x^(1−p)/(1−p), not x^(−p−1)/(−p−1).' });
-      o.p = p;
+      o.p = p; o.pn = pn; o.pd = pd; o.k = k; o.Fa = Fa; o.form = form;
     }
     var lims = o.inf ? '\\lim_{b \\to \\infty} \\int_{' + o.a + '}^{b}' : '\\lim_{b \\to 0^+} \\int_{b}^{' + o.a + '}';
     var I = o.inf ? '\\int_{' + o.a + '}^{\\infty} ' + o.ftex + '\\,dx' : '\\int_{0}^{' + o.a + '} ' + o.ftex + '\\,dx';
@@ -361,15 +375,46 @@
       stepChoice('ic', H('So the improper integral'), sh2.options, sh2.correct, sh2.why, { practice: '3.D', level: 'analyze' })
     ];
     if(o.conv) steps.push(stepNum('iv', H('Its value (exact, or to three decimal places)'), val(o.value, [{ value: -o.value, why: 'Sign: upper bound minus lower bound.' }]), { d: 3, practice: '1.E', level: 'apply' }));
-    var sol = [H('$' + I + ' = ' + lims + ' ' + o.ftex + '\\,dx$.'), H('The definite integral is a function of $b$: $' + plainB(o) + '$.'),
+    var sol = [H('$' + I + ' = ' + lims + ' ' + o.ftex + '\\,dx$.'), H('The definite integral is a function of $b$: $' + fbTex(o) + '$.'),
       H(o.conv ? 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ the $b$ term goes to 0, so the integral converges to $' + ratTex(o.value) + '$.' : 'As $' + (o.inf ? 'b \\to \\infty' : 'b \\to 0^+') + '$ it grows without bound, so the integral diverges.')];
     return { ctx: ctx.id, topic: ctx.topic, type: 'improper',
       text: H('<p>Decide whether $' + I + '$ converges, and find its value if it does.</p>'),
       steps: steps, solution: sol,
       fig: { kind: 'improper', f: o.f, a: o.a, inf: o.inf, Fb: o.Fb, conv: o.conv, value: o.value } };
   }
+  /* F(b) for the improper solution, built by hand (review 2026-12-23, must fix 4): sign-aware joins, no 1
+     coefficients, negative powers as fractions and fractional powers as roots, the positive term first:
+     "4 - 4e^{-b}", "\frac{5}{b} - \frac{5}{2}", "\ln b - \ln 5", "6 - \frac{12}{\sqrt{b}}", "24 - 8\sqrt{b}". */
+  function qtex(n, d, X){ // |n/d|·X with n/d > 0: "X", "3X", "\frac{3}{2}X"; a lone number when X is ''
+    var f = fr(Math.abs(n), Math.abs(d));
+    if(!X) return f.d === 1 ? String(f.n) : '\\frac{' + f.n + '}{' + f.d + '}';
+    return (f.d === 1 ? (f.n === 1 ? '' : String(f.n)) : '\\frac{' + f.n + '}{' + f.d + '}') + X;
+  }
+  function powB(n, d){ // b^(n/d) for n/d > 0
+    var f = fr(n, d);
+    if(f.d === 1) return f.n === 1 ? 'b' : 'b^{' + f.n + '}';
+    if(f.n === 1) return f.d === 2 ? '\\sqrt{b}' : '\\sqrt[' + f.d + ']{b}';
+    return 'b^{' + f.n + '/' + f.d + '}';
+  }
+  function joinT(terms){ // [[sign, tex], ...]: the first positive term leads
+    terms = terms.filter(function(t){ return t[1] !== '0'; });
+    var i = terms.findIndex(function(t){ return t[0] > 0; });
+    if(i > 0) terms.unshift(terms.splice(i, 1)[0]);
+    return terms.map(function(t, j){ return (j ? (t[0] < 0 ? ' - ' : ' + ') : (t[0] < 0 ? '-' : '')) + t[1]; }).join('') || '0';
+  }
+  function fbTex(o){
+    if(o.form === 'exp'){ // C − C e^{−cb}, C = k·cD/cN, c = cN/cD
+      var C = fr(o.k * o.cD, o.cN), c = fr(o.cN, o.cD), ex = 'e^{-' + (c.n === c.d ? '' : c.d === 1 ? c.n : '\\frac{' + c.n + '}{' + c.d + '}') + 'b}';
+      return joinT([[1, qtex(C.n, C.d, '')], [-1, qtex(C.n, C.d, ex)]]);
+    }
+    var k = o.k, a = o.a, sg = o.inf ? 1 : -1; // F(b) = sg·(G(b) − G(a))
+    if(o.p === 1) return joinT([[sg, qtex(k, 1, '\\ln b')]].concat(a === 1 ? [] : [[-sg, qtex(k, 1, '\\ln ' + a)]]));
+    var e1 = fr(o.pd - o.pn, o.pd), co = fr(k * e1.d, e1.n), Ga = o.Fa;   // G(x) = co·x^(e1)
+    var T = e1.n > 0 ? qtex(co.n, co.d, powB(e1.n, e1.d)) : (function(){ var B = powB(-e1.n, e1.d), q = fr(Math.abs(co.n), co.d); return '\\frac{' + q.n + '}{' + (q.d === 1 ? '' : q.d) + B + '}'; })();
+    var Gt = ratTex(Math.abs(Ga));
+    return joinT([[sg * (co.n < 0 ? -1 : 1), T], [-sg * (Ga < 0 ? -1 : 1), Gt]]);
+  }
   function exprTexOf(s){ var E = G.ApCalcExpr; try{ return E ? E.toTex(E.parse(s, { vars: ['x'] })) : s; }catch(e){ return s; } }
-  function plainB(o){ var E = G.ApCalcExpr; try{ return E ? E.toTex(E.parse(o.Fb, { vars: ['b'] })) : o.Fb; }catch(e){ return o.Fb; } }
 
   /* ------------------------------------------------------ which method */
   var METHODS = ['u-substitution', 'Integration by parts', 'Partial fractions (linear factors)', 'Rewrite with algebra, then basic rules'];
@@ -402,7 +447,7 @@
       { m: 'sub', tex: '\\frac{2x + ' + a + '}{x^2 + ' + a + 'x + ' + (a * a) + '}', f: '(2*x + ' + a + ')/(x^2 + ' + a + '*x + ' + (a * a) + ')', F: 'ln(x^2 + ' + a + '*x + ' + (a * a) + ')', inner: 'x^2 + ' + a + '*x + ' + (a * a), ftex2: '\\ln(x^2 + ' + a + 'x + ' + (a * a) + ')', dom: [-3, 3], trap: 'pf' },
       { m: 'parts', tex: 'xe^{' + a + 'x}', f: 'x*e^(' + a + '*x)', F: 'x*e^(' + a + '*x)/' + a + ' - e^(' + a + '*x)/' + (a * a), ftex2: '\\frac{x}{' + a + '}e^{' + a + 'x} - \\frac{1}{' + (a * a) + '}e^{' + a + 'x}', dom: [-1.5, 1.5], trap: 'sub' },
       { m: 'parts', tex: 'x\\sin x', f: 'x*sin(x)', F: 'sin(x) - x*cos(x)', ftex2: '\\sin x - x\\cos x', dom: [-3, 3], trap: 'sub' },
-      { m: 'parts', tex: '\\ln x', f: 'ln(x)', F: 'x*ln(x) - x', ftex2: 'x\\ln x - x', dom: [0.3, 4], trap: 'alg' },
+      { m: 'parts', why: 'A lone logarithm: let $u = \\ln x$ and $dv = dx$, so $du = \\frac{1}{x}\\,dx$ and $\\int v\\,du = \\int 1\\,dx$.', tex: '\\ln x', f: 'ln(x)', F: 'x*ln(x) - x', ftex2: 'x\\ln x - x', dom: [0.3, 4], trap: 'alg' },
       { m: 'parts', tex: 'x^2\\ln x', f: 'x^2*ln(x)', F: 'x^3*ln(x)/3 - x^3/9', ftex2: '\\frac{x^3}{3}\\ln x - \\frac{x^3}{9}', dom: [0.3, 3], trap: 'sub' },
       { m: 'pf', tex: '\\frac{1}{x^2 - ' + (a * a) + '}', f: '1/(x^2 - ' + (a * a) + ')', F: '(ln(abs(x - ' + a + ')) - ln(abs(x + ' + a + ')))/' + (2 * a), ftex2: '\\frac{1}{' + (2 * a) + '}\\ln|x - ' + a + '| - \\frac{1}{' + (2 * a) + '}\\ln|x + ' + a + '|', dom: [-a - 2, a + 2], p: a, q: -a, A: 1 / (2 * a), B: -1 / (2 * a), trap: 'sub' },
       { m: 'pf', tex: '\\frac{' + (a + 1) + '}{(x - 1)(x + ' + a + ')}', f: (a + 1) + '/((x - 1)*(x + ' + a + '))', F: 'ln(abs(x - 1)) - ln(abs(x + ' + a + '))', ftex2: '\\ln|x - 1| - \\ln|x + ' + a + '|', dom: [-a - 2, 3], p: 1, q: -a, A: 1, B: -1, trap: 'sub' },
@@ -415,7 +460,8 @@
   function genChoose(r, ctx){
     var P0 = pool(r), want = r.pick(['sub', 'parts', 'pf', 'alg']), list = P0.filter(function(x){ return x.m === want; }), it = r.pick(list);
     var order = ['sub', 'parts', 'pf', 'alg'], right = order.indexOf(it.m);
-    var opts = order.map(function(m, i){ return [METHODS[i], i === right ? 'Right. ' + METHOD_WHY[m] : wrongWhy(m, it)]; });
+    var whyR = it.why || METHOD_WHY[it.m];
+    var opts = order.map(function(m, i){ return [METHODS[i], i === right ? 'Right. ' + whyR : wrongWhy(m, it)]; });
     var first = opts.splice(right, 1)[0]; opts.unshift(first);
     var sh = shuffle(r, opts);
     return { ctx: ctx.id, topic: ctx.topic, type: 'choose',
@@ -424,7 +470,7 @@
         stepChoice('cm', H('The method'), sh.options, sh.correct, sh.why, { practice: '1.C', level: 'analyze' }),
         stepExpr('cr', H('$\\int ' + it.tex + '\\,dx =$'), it.F, { vars: ['x'], domain: it.dom, mode: 'constant', mistakes: [] }, { practice: '1.E', level: 'apply' })
       ],
-      solution: [H(METHOD_WHY[it.m]), H('$\\int ' + it.tex + '\\,dx = ' + it.ftex2 + ' + C$.')],
+      solution: [H(whyR), H('$\\int ' + it.tex + '\\,dx = ' + it.ftex2 + ' + C$.')],
       fig: { kind: 'choose', m: it.m, f: it.f, F: it.F, inner: it.inner || null, p: it.p, q: it.q, A: it.A, B: it.B, terms: it.terms || null, dom: it.dom } };
   }
   function wrongWhy(m, it){
@@ -481,7 +527,7 @@
   }
 
   M.register('integrationMethods', {
-    PARTS: PARTS, parts: parts, partsPicture: partsPicture, PF: PF, pfOf: pfOf, IMPROPER: IMPROPER, improper: improper, partial: partial,
+    PARTS: PARTS, parts: parts, partsPicture: partsPicture, PF: PF, pfOf: pfOf, IMPROPER: IMPROPER, improper: improper, partial: partial, sMax: sMax, bAt: bAt, sAt: sAt, areaAt: areaAt, bText: bText,
     METHODS: METHODS, generate: generate, KINDS: Object.keys(GEN), ftex: ftex, fstr: fstr
   });
 })(typeof window !== 'undefined' ? window : globalThis);

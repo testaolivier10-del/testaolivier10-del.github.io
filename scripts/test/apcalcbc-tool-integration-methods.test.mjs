@@ -120,3 +120,76 @@ test('integration-methods: a definite parts value is printed exactly and equals 
   }
   assert.ok(n > 300);
 });
+
+/* Review fixes (docs/tools-v2-reviews/calcbc1-review-2026-12-23.md): one test per must fix. */
+const texOf = html => { const o = []; String(html || '').replace(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g, (m, t) => { o.push(t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')); }); return o; };
+
+test('integration-methods, must fix 1: ∫ ln(kx) dx has no option that is the key with a notation slip', () => {
+  const ctx = data.contexts.find(c => c.kind === 'parts');
+  let n0 = 0;
+  for (let s = 1; s <= 3000; s++) {
+    const p = I.generate(M.rng(s), ctx, 'parts'), st = p.steps.find(x => x.key === 'pu'), opts = st.options.map(o => texOf(o).join(', '));
+    const key = opts[st.correct];
+    assert.ok(!/=\s*\\,/.test(key), 'seed ' + s + ': stray thin space in the key ' + key);
+    if (!/^u = \\ln/.test(key) || !/dv = dx$/.test(key)) continue;   // the n = 0 case: ∫ ln(kx) dx
+    n0++;
+    assert.ok(!opts.some(o => /dv = 1$/.test(o)), 'seed ' + s + ': "dv = 1" offered beside ' + key);
+    const norm = o => o.replace(/\\,?\s*dx$/, '').replace(/dv = 1$/, 'dv = ');
+    assert.equal(new Set(opts.map(norm)).size, 4, 'seed ' + s + ': two options differ only in notation: ' + opts.join(' | '));
+  }
+  assert.ok(n0 > 50, n0 + ' problems with n = 0');
+});
+
+/* The Explore b axis (IM.bAt and IM.areaAt drive the page): every stop the knob can reach, by drag or by key. */
+function stops(g) {
+  const out = new Map(), m = I.sMax(g);
+  for (let i = 0; i <= 4000; i++) { const b = I.bAt(g, Math.min(m, m * i / 4000)); out.set(b, I.areaAt(g, b)); }
+  return out;
+}
+
+test('integration-methods, must fix 2: the e^(−x) area never prints as its limit, and the axis ends at b = 12', () => {
+  const g = I.improper('ex');
+  assert.equal(I.bAt(g, I.sMax(g)), 12);
+  for (const [b, A] of stops(g)) {
+    assert.ok(A.ap < 1 && A.ap.toFixed(A.d) !== '1.' + '0'.repeat(A.d), `b = ${b}: prints ${A.ap.toFixed(A.d)}`);
+    assert.ok(Math.abs(A.ap - A.area) <= 0.5 * 10 ** -A.d + 1e-12, `b = ${b}: rounding`);
+  }
+  for (const g2 of I.IMPROPER.filter(x => x.limit < Infinity)) for (const [b, A] of stops(g2)) assert.ok(Math.abs(A.ap - g2.limit) > 1e-12, `${g2.id} b = ${b}: prints the limit`);
+});
+
+test('integration-methods, must fix 3: every printed b gives the printed area', () => {
+  for (const g of I.IMPROPER) for (const [b, A] of stops(g)) {
+    const shown = +I.bText(b).replace(/,/g, '');
+    assert.equal(shown, b, `${g.id}: b = ${b} prints as ${I.bText(b)}`);
+    const again = I.areaAt(g, shown);
+    assert.equal(again.ap.toFixed(again.d), A.ap.toFixed(A.d), `${g.id}: b = ${I.bText(b)}`);
+  }
+  // the review's cases: 1/x² down to 0 at b = 0.0091 is 1/0.0091 − 1 = 108.89
+  const z = I.improper('z1'), b = [...stops(z).keys()].find(x => Math.abs(x - 0.0091) < 1e-12);
+  assert.ok(b && I.areaAt(z, b).ap.toFixed(2) === '108.89');
+});
+
+test('integration-methods, must fix 4: every TeX string prints cleanly (thousands of seeds), and F(b) is the key', () => {
+  const BAD = [[/[-+]\s+-(?!\s*\\infty)|-\s+\+/, 'double sign'], [/(^|[^\d.\w}])1\s*\\(ln|sin|cos|pi|sqrt)\b/, '1 coefficient'], [/(^|[^\d.\w}])1\s*[a-z]\^/, '1 coefficient'],
+    [/\^\{-?1\s*[a-z]\}/, 'power 1 in an exponent'], [/[a-z]\^\{1\}/, '^{1}'], [/(=|\{|^)\s*\\,/, 'stray thin space'], [/\\,\s*(\}|$)/, 'trailing thin space'],
+    [/\\left\(\s*-?\d+\s*\\right\)/, 'a number in parentheses'], [/(^|[\s=])\(-?\d+(\/\d+)?\)/, 'a number in parentheses'], [/\*/, 'a star'],
+    [/[-+]\s*0(?![.\d])/, 'a zero term'], [/\b0[a-z\\]/, 'a 0 coefficient'], [/=\s*\\approx/, '= ≈']];
+  const fromTex = t => { let s = t.replace(/\\sqrt\[(\d)\]\{b\}/g, '(b^(1/$1))').replace(/\\sqrt\{b\}/g, 'sqrt(b)').replace(/\^\{([^{}]*)\}/g, '^($1)').replace(/\\ln b/g, 'ln(b)').replace(/\\ln (\d+)/g, 'ln($1)');
+    for (let g = 0; g < 20 && /\\frac\{([^{}]*)\}\{([^{}]*)\}/.test(s); g++) s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/, '(($1)/($2))'); return s; };
+  for (const c of data.contexts) for (let s = 1; s <= 2500; s++) {
+    const p = I.generate(M.rng(s), c, c.kind), all = [p.text, ...p.solution];
+    for (const st of p.steps) all.push(st.label, st.hint, ...(st.options || []), ...(st.why || []));
+    for (const h of all) for (const t of texOf(h)) for (const [re, name] of BAD) assert.ok(!re.test(t), `${c.kind} seed ${s}: ${name} in ${t}`);
+    if (c.kind === 'improper') {
+      const t = texOf(p.solution[1]).pop(), F = M.fn(fromTex(t), ['b']), K = M.fn(p.fig.Fb, ['b']);
+      for (const b of p.fig.inf ? [p.fig.a + 1.5, p.fig.a + 7.25] : [0.3 * p.fig.a, 0.71 * p.fig.a]) assert.ok(Math.abs(F(b) - K(b)) < 1e-9 * (1 + Math.abs(K(b))), `seed ${s}: ${t} is not ${p.fig.Fb}`);
+    }
+  }
+});
+
+test('integration-methods: "which method" for ∫ ln x dx does not call it a product', () => {
+  const ctx = data.contexts.find(c => c.kind === 'choose');
+  let n = 0;
+  for (let s = 1; s <= 3000; s++) { const p = I.generate(M.rng(s), ctx, 'choose'); if (!/\\int \\ln x\\,dx/.test(texOf(p.text).join(' '))) continue; n++; assert.ok(!/product/i.test(p.solution[0]), 'seed ' + s); }
+  assert.ok(n > 10, n + ' problems');
+});

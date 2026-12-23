@@ -257,7 +257,8 @@
       ];
       sol = ['Area $= ' + I('0', Bs.tex, '\\left(' + bodyS + '\\right)^2') + ' = \\frac{' + (kq[0] * kq[0] === 1 ? '' : kq[0] * kq[0]) + '}{' + (2 * kq[1] * kq[1]) + '}\\int_0^{' + Bs.tex + '} \\theta^2\\,d\\theta$.', 'Since $\\int_0^{\\beta} \\theta^2\\,d\\theta = \\frac{\\beta^3}{3}$, the area is $' + exS + ' \\approx ' + f3(A) + '$.'];
     } else {
-      var c3 = r.pick([1, 2, 3]), bb = r.pick([[1, 2], [1, 1], [3, 4], [2, 3], [5, 6], [3, 2]]), Bt = piT(bb[0], bb[1]);
+      // θ + 3cos θ dips below 0 on about (2.67, 2.94), so c = 3 stops at 5π/6 (review 2026-12-23): r ≥ 0 on every interval
+      var c3 = r.pick([1, 2, 3]), bb = r.pick(c3 === 3 ? [[1, 2], [3, 4], [2, 3], [5, 6]] : [[1, 2], [1, 1], [3, 4], [2, 3], [5, 6], [3, 2]]), Bt = piT(bb[0], bb[1]);
       given = 'theta + ' + co(c3, 'cos(theta)');
       lo = 0; hi = Bt.v;
       var fr = fn(given); A = M.integral(function(t){ var q = fr(t); return q * q / 2; }, lo, hi, 1e-12);
@@ -274,40 +275,60 @@
   };
 
   /* Pairs that meet at tidy angles: outer R, inner r, the limits, the smallest positive meeting angle, and the exact
-     area as rational multiples of 1, π and √3 ([one, pi, root3], each [n, d]). Deepened 2026-12-22: k up to 4, a
-     limaçon against its circle in four orientations (a from 1 to 5, b up to a), and a cardioid against a smaller or a
-     larger circle. */
+     area as rational multiples of 1, π and √3 ([one, pi, root3], each [n, d]). Deepened 2026-12-22, and again in the
+     review fixes of 2026-12-23 (more families with different areas and meeting angles): a circle against a cardioid
+     (k up to 6); a cardioid against its circle (k up to 6); the circle 2k sin θ against r = k or k√2, and 2k cos θ
+     against k√3 (so the two circle families no longer share their areas); a limaçon against its circle in four
+     orientations (a up to 7, b up to a); and a limaçon a + b cos θ or a + b sin θ against the circle a ± b/2 (a from 2 to
+     7, b up to a; the cardioid against a/2 and 3a/2 is the case b = a, now with odd a too). */
   function ex3(one, pi, r3){ return { one: one, pi: pi, r3: r3, v: one[0] / one[1] + pi[0] / pi[1] * PI + r3[0] / r3[1] * Math.sqrt(3) }; }
   function ex3Tex(E){
-    var out = '';
+    var out = '', T = [];
     [[E.pi, '\\pi'], [E.r3, '\\sqrt{3}'], [E.one, '']].forEach(function(t){
       var n = t[0][0], d = t[0][1]; if(!n) return; var g = gcd(n, d); n /= g; d /= g; if(d < 0){ n = -n; d = -d; }
       var a = Math.abs(n), sym = t[1], body = d === 1 ? (a === 1 && sym ? '' : a) + sym : '\\frac{' + (a === 1 && sym ? '' : a) + sym + '}{' + d + '}';
-      out += (out ? (n < 0 ? ' - ' : ' + ') : (n < 0 ? '-' : '')) + body;
+      T.push([n, body]);
     });
+    // a positive term leads ("\\frac{\\sqrt{3}}{2} - \\frac{\\pi}{6}", not "-\\frac{\\pi}{6} + \\frac{\\sqrt{3}}{2}")
+    var i = T.findIndex(function(t){ return t[0] > 0; }); if(i > 0) T.unshift(T.splice(i, 1)[0]);
+    T.forEach(function(t){ out += (out ? (t[0] < 0 ? ' - ' : ' + ') : (t[0] < 0 ? '-' : '')) + t[1]; });
     return out || '0';
   }
+  function half(n){ return n % 2 ? n + '/2' : String(n / 2); }   // n/2 as an expression string
   var BFAM = [
-    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (3 * k) + 'cos(theta)', r: k === 1 ? '1 + cos(theta)' : k + ' + ' + k + 'cos(theta)', a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), E: ex3([0, 1], [k * k, 1], [0, 1]), cosv: 0.5 }; },
-    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + ' + ' + (2 * k) + 'cos(theta)', r: String(2 * k), a: piT(-1, 2), b: piT(1, 2), meet: piT(1, 2), E: ex3([8 * k * k, 1], [k * k, 1], [0, 1]), cosv: 0 }; },
-    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + 'sin(theta)', r: String(k), a: piT(1, 6), b: piT(5, 6), meet: piT(1, 6), E: ex3([0, 1], [k * k, 3], [k * k, 2]), cosv: null }; },
-    function(r){ var k = r.pick([1, 2, 3, 4]); return { R: (2 * k) + 'cos(theta)', r: String(k), a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), E: ex3([0, 1], [k * k, 3], [k * k, 2]), cosv: 0.5 }; },
+    function(r){ var k = r.int(1, 6); return { R: (3 * k) + 'cos(theta)', r: k === 1 ? '1 + cos(theta)' : k + ' + ' + k + 'cos(theta)', a: piT(-1, 3), b: piT(1, 3), meet: piT(1, 3), E: ex3([0, 1], [k * k, 1], [0, 1]), cosv: 0.5 }; },
+    function(r){ var k = r.int(1, 6); return { R: (2 * k) + ' + ' + (2 * k) + 'cos(theta)', r: String(2 * k), a: piT(-1, 2), b: piT(1, 2), meet: piT(1, 2), E: ex3([8 * k * k, 1], [k * k, 1], [0, 1]), cosv: 0 }; },
+    function(r){
+      // the circle 2k sin θ against r = k (meeting at π/6) or r = k√2 (at π/4): area k²((2 − c²)α + sin 2α) with α = π/2 − θ₀
+      var k = r.int(1, 6), root2 = r() < 0.5;
+      if(root2) return { R: (2 * k) + 'sin(theta)', r: k === 1 ? 'sqrt(2)' : k + 'sqrt(2)', a: piT(1, 4), b: piT(3, 4), meet: piT(1, 4), E: ex3([k * k, 1], [0, 1], [0, 1]), cosv: null };
+      return { R: (2 * k) + 'sin(theta)', r: String(k), a: piT(1, 6), b: piT(5, 6), meet: piT(1, 6), E: ex3([0, 1], [k * k, 3], [k * k, 2]), cosv: null };
+    },
+    function(r){
+      // the circle 2k cos θ against r = k√3: they meet at ±π/6, area k²(√3/2 − π/6)
+      var k = r.int(1, 6);
+      return { R: (2 * k) + 'cos(theta)', r: k === 1 ? 'sqrt(3)' : k + 'sqrt(3)', a: piT(-1, 6), b: piT(1, 6), meet: piT(1, 6), E: ex3([0, 1], [-k * k, 6], [k * k, 2]), cosv: Math.sqrt(3) / 2 };
+    },
     function(r){
       // a limaçon a ± b cos θ or a ± b sin θ (b ≤ a) against the circle r = a: they meet where the trig term is 0
-      var a = r.int(1, 5), b = r.int(1, a), o = r.pick(['+c', '-c', '+s', '-s']), trig = o.charAt(1) === 'c' ? 'cos(theta)' : 'sin(theta)';
+      var a = r.int(1, 7), b = r.int(1, a), o = r.pick(['+c', '-c', '+s', '-s']), trig = o.charAt(1) === 'c' ? 'cos(theta)' : 'sin(theta)';
       var L = { '+c': [piT(-1, 2), piT(1, 2), piT(1, 2)], '-c': [piT(1, 2), piT(3, 2), piT(1, 2)], '+s': [piT(0, 1), piT(1, 1), piT(1, 1)], '-s': [piT(1, 1), piT(2, 1), piT(1, 1)] }[o];
       return { R: a + (o.charAt(0) === '+' ? ' + ' : ' - ') + co(b, trig), r: String(a), a: L[0], b: L[1], meet: L[2], E: ex3([2 * a * b, 1], [b * b, 4], [0, 1]), cosv: null };
     },
     function(r){
-      // the cardioid a + a cos θ against the circle r = a/2 (meeting at ±2π/3) or r = 3a/2 (at ±π/3), a even
-      var a = r.pick([2, 4, 6]), small = r() < 0.5, c = small ? a / 2 : 3 * a / 2, al = small ? piT(2, 3) : piT(1, 3);
-      return { R: a + ' + ' + a + 'cos(theta)', r: String(c), a: small ? piT(-2, 3) : piT(-1, 3), b: al, meet: al,
-        E: small ? ex3([0, 1], [5 * a * a, 6], [7 * a * a, 8]) : ex3([0, 1], [-a * a, 4], [9 * a * a, 8]), cosv: small ? -0.5 : 0.5 };
+      // the limaçon a + b cos θ or a + b sin θ (b ≤ a, so R ≥ 0) against the circle r = a + b/2 or a − b/2: the trig
+      // term is ±1/2 where they meet. Up (a + b/2): area √3(8ab + b²)/8 + π(b² − 4ab)/12, meeting at π/3 (cos) or π/6
+      // (sin). Down (a − b/2): area √3(8ab − b²)/8 + π(b² + 4ab)/6, meeting at 2π/3 (cos) or 7π/6 (sin).
+      var a = r.int(2, 7), b = r.int(1, a), up = r() < 0.5, cs = r() < 0.5, trig = cs ? 'cos(theta)' : 'sin(theta)';
+      var lims = cs ? (up ? [piT(-1, 3), piT(1, 3), piT(1, 3)] : [piT(-2, 3), piT(2, 3), piT(2, 3)]) : (up ? [piT(1, 6), piT(5, 6), piT(1, 6)] : [piT(-1, 6), piT(7, 6), piT(7, 6)]);
+      return { R: a + ' + ' + co(b, trig), r: half(up ? 2 * a + b : 2 * a - b), a: lims[0], b: lims[1], meet: lims[2],
+        E: up ? ex3([0, 1], [b * b - 4 * a * b, 12], [8 * a * b + b * b, 8]) : ex3([0, 1], [b * b + 4 * a * b, 6], [8 * a * b - b * b, 8]), cosv: cs ? (up ? 0.5 : -0.5) : null };
     }
   ];
   GEN.between = function(r){
     var B = r.pick(BFAM)(r), Rf = fn(B.R), rf = fn(B.r), a = B.a, b = B.b, Rt = tx(B.R), rt = tx(B.r);
-    var A = B.E.v, exT = ex3Tex(B.E), sq = M.integral(function(t){ var d = Rf(t) - rf(t); return d * d / 2; }, a.v, b.v, 1e-12);
+    // sqA (a number) and sq (a TeX helper) were both "sq" until the review of 2026-12-23: the (R − r)² slip never fired
+    var A = B.E.v, exT = ex3Tex(B.E), sqA = M.integral(function(t){ var d = Rf(t) - rf(t); return d * d / 2; }, a.v, b.v, 1e-12);
     var outerOnly = M.integral(function(t){ var q = Rf(t); return q * q / 2; }, a.v, b.v, 1e-12);
     var text = H('<p>Let $S$ be the region inside the curve $r = ' + Rt + '$ and outside the curve $r = ' + rt + '$.</p>');
     var IS = function(body, half){ return I(a.tex, b.tex, body, half); };
@@ -318,12 +339,12 @@
       numStep('meet', 'The curves meet where $' + Rt + ' = ' + rt + '$. Find the smallest positive $\\theta$ where they meet.', B.meet.v, meetMs, { hint: 'Radians: exact (like pi/3) or to three decimal places.', practice: '1.E' }),
       choice('setup', 'Which integral gives the area of $S$?', [
         ['$' + IS('\\left[' + sq(Rt) + ' - ' + sq(rt) + '\\right]') + '$', 'Right: the outer curve\'s sectors minus the inner curve\'s, $\\frac{1}{2}\\int (R^2 - r^2)\\,d\\theta$, between the angles where the curves meet.'],
-        ['$' + IS('\\left(' + Rt + ' - ' + rt + '\\right)^2') + '$', 'Square each radius first, then subtract: $R^2 - r^2$ is not $(R - r)^2$.'],
+        ['$' + IS('\\left(' + Rt + ' - ' + (/[-+]/.test(rt) ? '\\left(' + rt + '\\right)' : rt) + '\\right)^2') + '$', 'Square each radius first, then subtract: $R^2 - r^2$ is not $(R - r)^2$.'],
         ['$' + IS('\\left[' + sq(rt) + ' - ' + sq(Rt) + '\\right]') + '$', 'That subtracts the outer curve from the inner one, so it comes out negative. Outer minus inner.'],
         ['$' + IS('\\left[' + sq(Rt) + ' - ' + sq(rt) + '\\right]', false) + '$', 'The $\\frac{1}{2}$ is missing: each sector has area $\\frac{1}{2}r^2\\,\\Delta\\theta$.']
       ], '1.D'),
       numStep('area', 'Find the area of $S$.', A, [
-        [sq, 'That integrates $\\frac{1}{2}(R - r)^2$. Square each radius, then subtract.'],
+        [sqA, 'That integrates $\\frac{1}{2}(R - r)^2$. Square each radius, then subtract.'],
         [2 * A, 'That leaves out the $\\frac{1}{2}$.'],
         [outerOnly, 'That is the area inside the outer curve between those angles. Subtract the inner curve\'s part.'],
         [-A, 'Outer minus inner: the area is positive.']

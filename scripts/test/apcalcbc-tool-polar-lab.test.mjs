@@ -85,7 +85,7 @@ test('polar-lab: a planted wrong key is caught', () => {
    pool, with a floor on distinct problems (the text and every step's question) and on distinct final answers (the
    last typed answer) over 2,000 seeds. */
 test('polar-lab: every kind has depth in problems and in final answers', () => {
-  const D = runtime('polar-lab'), floors = { coords: [500, 180],area: [95, 62],between: [70, 27] };
+  const D = runtime('polar-lab'), floors = { coords: [500, 180],area: [95, 62],between: [200, 100] };
   const dat = JSON.parse(readFileSync(join(ROOT, 'calculus-bc', 'data', 'tools', 'polar-lab.json'), 'utf8'));
   for (const kind of D.model.KINDS) {
     const ctx = dat.contexts.find(c => c.kind === kind), probs = new Set(), finals = new Set();
@@ -112,4 +112,33 @@ test('polar-lab: every area between two curves equals its exact value, and the r
   }
   // the Explore regions' exact areas
   for (const id of model.ORDER) for (const g of model.CURVES[id].regions) { const L = model.limits(g); assert.ok(Math.abs(model.area(model.CURVES[id], L[0].v, L[1].v) - g.exact) < 1e-8, id + ' ' + g.id); }
+});
+
+/* Review fixes (docs/tools-v2-reviews/calcbc1-review-2026-12-23.md, should fixes). */
+test('polar-lab: between is deeper, its (R − r)² slip fires and is printed with parentheses, and no region spills', () => {
+  const ctx = data().contexts.find(c => c.kind === 'between'), areas = new Map(), meets = new Set();
+  const tex = h => (String(h).match(/x-tex">([\s\S]*?)<\/annotation>/) || [])[1] || '';
+  for (let s = 1; s <= 2000; s++) {
+    const p = model.generate(M.rng(s), ctx, 'between'), v = p.values, R = model.fn(v.given.R), r = model.fn(v.given.r);
+    const k = Math.round(v.area * 1e6); areas.set(k, (areas.get(k) || 0) + 1); meets.add(Math.round(v.meet * 1e6));
+    const sqA = M.integral(t => (R(t) - r(t)) ** 2 / 2, v.a, v.b, 1e-12);
+    if (Math.abs(sqA - v.area) > 1e-3) assert.match(M.diagnose(S(p, 'area').cell, sqA).why || '', /R - r|R − r/, 'seed ' + s + ': the (R − r)² slip is named');
+    const slip = tex(S(p, 'setup').options.find((o, i) => /Square each radius first/.test(S(p, 'setup').why[i])));
+    if (/[-+]/.test(v.given.r)) assert.match(slip, /- \\left\(/, 'seed ' + s + ': ' + slip);
+    // nothing outside [a, b] is inside R and outside r (R ≤ r there, or R ≤ 0 and the point is on the other side)
+    for (let i = 0; i < 720; i++) { const t = i * Math.PI / 360, m = ((t - v.a) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); if (m > 1e-6 && m < v.b - v.a - 1e-6) continue; assert.ok(R(t) <= r(t) + 1e-9 || R(t) <= 1e-9, `seed ${s}: inside R and outside r at θ = ${t}`); }
+    assert.ok(!/^-/.test(v.exact), 'seed ' + s + ': a positive term leads ' + v.exact);
+  }
+  const top = Math.max(...areas.values());
+  assert.ok(areas.size >= 90, areas.size + ' distinct areas');
+  assert.ok(meets.size >= 7, meets.size + ' distinct meeting angles');
+  assert.ok(top / 2000 < 0.06, 'the most common area is ' + top + ' of 2000');
+});
+
+test('polar-lab: the calculator family keeps r ≥ 0 on its interval', () => {
+  const ctx = data().contexts.find(c => c.kind === 'area');
+  for (let s = 1; s <= 3000; s++) {
+    const p = model.generate(M.rng(s), ctx, 'area'), v = p.values; if (v.fam !== 'calc') continue;
+    const f = model.fn(v.given.r); for (let i = 0; i <= 600; i++) assert.ok(f(v.a + (v.b - v.a) * i / 600) >= 0, 'seed ' + s + ': r < 0 on ' + v.given.r);
+  }
 });

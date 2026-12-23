@@ -80,3 +80,32 @@ owned by this tool) learned the general u, p(x) and slower-converging integrals.
 
 - Tab 2's picture is a graph made tangible, not an everyday scene (plan's flagged risk).
 - The beds' labels can sit over the path on narrow beds (b near its low end).
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc1-review-2026-12-23.md` (BLOCK, 4 must fixes; all fixed, with a node test each in
+`scripts/test/apcalcbc-tool-integration-methods.test.mjs`).
+
+1. Parts, ∫ ln(kx) dx: the option "u = ln x, dv = 1" (the key with a notation slip) is offered only when n ≥ 1, where u
+   really would be the whole integrand. For n = 0 the fourth option is "u = x, dv = (ln x)/x dx" (it works, but
+   ∫ v du = ∫ ½(ln x)² dx is harder). The key and the v step print "dv = dx" (no stray thin space). Test: 3,000 seeds,
+   no two options differ only in notation.
+2. Improper, e^(−x) out to ∞: the axis stops at b = 12, the last b where five places still show the gap
+   (1 − e^(−12) prints 0.99999); the ticks read 0, 3, 6, 9, 12. Every other item keeps b out to 10,000 or down to 0.0001.
+   Test: no stop of any converging item prints its limit.
+3. Improper, down to 0: b itself is a two-figure number (b = a·two(10^(−s))), so the printed b is the b the area is
+   worked at: b = 0.0091 gives 108.89. The axis, the area's places and the printed b now live in the model
+   (`IM.sMax`, `IM.bAt`, `IM.sAt`, `IM.areaAt`, `IM.bText`), so the test checks every reachable stop: the printed b
+   read back gives the printed area.
+4. Improper solutions: F(b) is built by hand (`fbTex`): sign-aware joins, no 1 coefficients, negative powers as
+   fractions and fractional powers as roots, a positive term first ("4 − 4e^{−b}", "5/b − 5/2", "ln b − ln 5",
+   "6 − 12/√b", "24 − 8√b"). Test: a TeX scan of every string (text, labels, hints, options, explanations, solutions)
+   over 2,500 seeds of every kind for doubled signs, 1 coefficients, e^{−1 b}, ^{1}, stray thin spaces, numbers in
+   parentheses, stars, zero terms and "= ≈"; and the printed F(b) evaluated equals the key. The scan also caught
+   "e^{1}" in the definite parts values (now "e").
+
+Should fix: "which method" for ∫ ln x dx now says "A lone logarithm: let u = ln x and dv = dx…" (not "a product").
+
+Checks: as in the Polar lab brief's review fixes; the sweep at 390 and 1440 light and dark, 142 states each, 0 problems;
+in a browser at End: e^(−x) "b = 12, area 0.99999", 1/x² down to 0 "b = 0.0001, 9999.00", one step back "b = 0.00011,
+9089.91".

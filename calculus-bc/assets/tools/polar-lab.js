@@ -213,13 +213,19 @@
       part('ticks', 'g', 'pl2-rt').innerHTML = tk;
       [[0, '0', 'end', -1, -6], [PI / 2, 'π/2', 'middle', 0, 0], [PI, 'π', 'start', 1, 4], [3 * PI / 2, '3π/2', 'middle', 0, 0]].forEach(function(z){
         var rad = G.ringR - 22, x = cx + rad * Math.cos(z[0]), y = cy - rad * Math.sin(z[0]) + (z[0] === PI / 2 ? fs + 2 : z[0] === 3 * PI / 2 ? -4 : z[4]);
-        statics.push(['ang' + z[1], z[1], x, y, z[2], 'pl2-ang']);
+        // "0" may sit on an outer curve that reaches the edge at θ = 0 (a phone, review 2026-12-23): each angle name
+        // can move out to the ticks or beside its axis, and keeps off the curves (curveFree in draw)
+        var alt = z[0] === 0 ? [[x, y, 'end'], [cx + G.ringR - 4, cy - 9, 'end'], [cx + G.ringR - 4, cy + fs + 7, 'end'], [x, cy + fs + 5, 'end']]
+          : z[0] === PI ? [[x, y, 'start'], [cx - G.ringR + 4, cy - 9, 'start'], [cx - G.ringR + 4, cy + fs + 7, 'start']]
+          : z[0] === PI / 2 ? [[x, y, 'middle'], [cx + 8, cy - G.ringR + 5 + fs, 'start'], [cx + 8, y, 'start'], [cx - 8, y, 'end']]
+          : [[x, y, 'middle'], [cx + 8, cy + G.ringR - 6, 'start'], [cx + 8, y, 'start'], [cx - 8, y, 'end']];
+        statics.push(['ang' + z[1], z[1], x, y, z[2], 'pl2-ang', alt]);
       });
       // the whole curve, faint; the part traced so far is drawn over it
-      var full = '', fl = I.full;
+      var full = '', fl = I.full; G.cpts = [];
       ['r'].concat(it.two ? ['R'] : []).forEach(function(w){
         var fn = w === 'R' ? F.R : F.r, d = '';
-        for(var i = 0; i <= 720; i++){ var tt = fl[0] + (fl[1] - fl[0]) * i / 720, p = G.pol(fn(tt), tt); d += (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+        for(var i = 0; i <= 720; i++){ var tt = fl[0] + (fl[1] - fl[0]) * i / 720, p = G.pol(fn(tt), tt); G.cpts.push(p); d += (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
         at(part('full' + w, 'path', 'pl2-full is-' + (w === 'R' ? 'R' : 'r')), { d: d });
       });
       if(it.two){
@@ -261,6 +267,13 @@
     /* ---------------------------------------------------- labels (kept 4 px apart, inside the scene) */
     var LB = {}, boxes = [];
     function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.W - 3 && b[1] >= 3 && b[3] <= G.H - 3; }
+    /* The candidates whose box no point of a drawn curve falls in (the last one stays if none is free). */
+    function curveFree(text, cands, px){
+      var w = textW(text, px) * 1.05 + 6, P = G.cpts || [];
+      var ok = cands.filter(function(c){ var an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, y0 = c[1] - px - 1.5, y1 = c[1] + Math.ceil(px * 0.38);
+        return !P.some(function(p){ return p[0] >= x0 - 1 && p[0] <= x0 + w + 1 && p[1] >= y0 - 1 && p[1] <= y1 + 1; }); });
+      return ok.length ? ok : cands.slice(-1);
+    }
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = sv('text', { 'class': 'pl2-lab ' + cls }, gT)), w = textW(text, px) * 1.05 + 6, h = px;
       for(var i = 0; i < cands.length; i++){
@@ -313,7 +326,7 @@
       var tip = G.pol(A.r, th);
       boxes.push([tip[0] - 7, tip[1] - 7, tip[0] + 7, tip[1] + 7]);
       if(it.two){ var tipR = G.pol(A.R, th); boxes.push([tipR[0] - 7, tipR[1] - 7, tipR[0] + 7, tipR[1] + 7]); }
-      statics.forEach(function(s){ put(s[0], s[5], s[1], s[6] || [[s[2], s[3], s[4]]], fs); });
+      statics.forEach(function(s){ var c = s[6] || [[s[2], s[3], s[4]]]; if(/^ang/.test(s[0])) c = curveFree(s[1], c, fs); put(s[0], s[5], s[1], c, fs); });
       // watered grass
       if(it.two){ at(E.wet1, { d: stripPath(th) }); at(E.wet2, { d: '' }); }
       else { var w = wetPaths(th); at(E.wet1, { d: w.one }); at(E.wet2, { d: w.two }); E.wetInfo = w; }

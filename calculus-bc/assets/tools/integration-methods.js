@@ -13,7 +13,7 @@
       heights stack, as two blocks, to exactly f(x). Every value is an exact fraction (x stops on quarters).
    3. Improper: the region under the curve painted out toward the trouble (to ∞, or down to a wall at 0), and
       beside it the running total ∫ from a to b against b on a powers-of-ten axis (the knob rides it): it levels off
-      at a number (converges) or keeps climbing (diverges). "Paint" runs b out to 10,000 (or down to 0.0001).
+      at a number (converges) or keeps climbing (diverges). "Paint" runs b out to 10,000 (or down to 0.0001; e^(−x) stops at 12).
    The cause line works each number from the printed ones before it; "?" holds the method, the numbers and the keys.
 
    TEST YOURSELF: ApCalcTools.drill over five kinds (parts, tabular, partial, improper, choose), records
@@ -129,7 +129,7 @@
     var lines = el2('div', 'im2-lines'), cause = K.cause({ label: 'Why' });
     lines.appendChild(cause.el);
     var player = K.player({ min: 0, max: 1, speed: function(){ return st.tab === 'imp' ? 1 / 6 : 1 / 5; }, labels: { play: 'Grow', pause: 'Pause', again: 'Grow again', rest: 'To the end', next: 'To the end' },
-      get: function(){ if(st.tab === 'imp') return st.sd / 4; var g = pg(); return (st.bd - g.b[0]) / (g.b[1] - g.b[0]); },
+      get: function(){ if(st.tab === 'imp') return st.sd / SM(); var g = pg(); return (st.bd - g.b[0]) / (g.b[1] - g.b[0]); },
       set: function(v){ runSet(v); }, before: function(){ return runStart(); }, onEnd: function(){ runEnd(); } });
     player.el.classList.add('is-sm');
     var splitB = el2('button', 'tk2-play is-sm im2-split'); splitB.type = 'button';
@@ -160,14 +160,14 @@
       var g = fg(), n = Math.round(x * 4), P1 = fr(4 * g.A, n - 4 * g.p), P2 = fr(4 * g.B, n - 4 * g.q);
       return { x: x, p1: g.A / (x - g.p), p2: g.B / (x - g.q), P1: P1, P2: P2, Fx: fadd(P1, P2) };
     }
-    /* b out toward the trouble on a powers-of-ten axis s in [0, 4]: b − a + 1 = 10^s (to ∞), or b = a / 10^s (to 0). */
-    function two(v){ var d = Math.pow(10, Math.floor(Math.log(v) / Math.LN10 + 1e-12) - 1); return Math.round(v / d) * d; }
-    function bOf(s){ var g = ig(); return g.kind === 'inf' ? +(g.a - 1 + two(Math.pow(10, s))).toPrecision(12) : +(g.a / two(Math.pow(10, s))).toPrecision(12); }
-    function sOf(b){ var g = ig(); return g.kind === 'inf' ? Math.log(b - g.a + 1) / Math.LN10 : Math.log(g.a / b) / Math.LN10; }
-    function snapS(s){ s = clamp(s, 0, 4); return clamp(sOf(bOf(s)), 0, 4); }
-    /* The area prints to two places, or to as many as it takes (up to five) not to print as the limit it has not reached. */
-    function impAt(s){ var g = ig(), b = bOf(s), A = IM.partial(g, b), d = 2; if(g.limit < Infinity) while(d < 5 && Math.abs(rnd(A, d) - g.limit) < 1e-12) d++; return { s: s, b: b, area: A, ap: rnd(A, d), d: d }; }
-    function bTxt(b){ if(b >= 1000) return Math.round(b).toLocaleString('en-US'); if(b >= 10) return String(Math.round(b * 10) / 10); return String(+b.toPrecision(2)).replace(/^0\./, '0.'); }
+    /* b out toward the trouble on a powers-of-ten axis s in [0, SM()]; the axis and the area's places live in the model
+       (IM.sMax, IM.bAt, IM.sAt, IM.areaAt) so the node test checks them. */
+    function SM(){ return IM.sMax(ig()); }
+    function bOf(s){ return IM.bAt(ig(), s); }
+    function sOf(b){ return IM.sAt(ig(), b); }
+    function snapS(s){ var m = SM(); s = clamp(s, 0, m); return clamp(sOf(bOf(s)), 0, m); }
+    function impAt(s){ var b = bOf(s), R = IM.areaAt(ig(), b); return { s: s, b: b, area: R.area, ap: R.ap, d: R.d }; }
+    function bTxt(b){ return IM.bText(b); }
 
     /* ---------------------------------------------------- layout */
     function geo(W, H){
@@ -202,8 +202,8 @@
         var xm = gi.kind === 'inf' ? gi.a + 9 : gi.a * 1.3, ym = gi.kind === 'inf' ? gi.f(gi.a) * 1.25 : 6;
         G.xm = xm; G.ym = ym;
         G.sx = function(x){ return F1.l + x / xm * (F1.r - F1.l); }; G.sy = function(y){ return F1.b - Math.min(y, ym * 1.6) / ym * (F1.b - F1.t); };
-        G.ss = function(s){ return F2.l + s / 4 * (F2.r - F2.l); };
-        var top = gi.limit < Infinity ? gi.limit * 1.25 : IM.partial(gi, bOf(4)) * 1.08;
+        G.ss = function(s){ return F2.l + s / SM() * (F2.r - F2.l); };
+        var top = gi.limit < Infinity ? gi.limit * 1.25 : IM.partial(gi, bOf(SM())) * 1.08;
         G.atop = top; G.sa = function(v){ return F2.b - clamp(v, 0, top * 1.2) / top * (F2.b - F2.t); };
         at(clip1, { x: F1.l, y: F1.t, width: F1.r - F1.l, height: F1.b - F1.t }); at(clip2, { x: F2.l, y: F2.t, width: F2.r - F2.l, height: F2.b - F2.t });
       }
@@ -267,12 +267,12 @@
         // the running total against b
         o.push('<rect class="im2-paper" x="' + F2.l + '" y="' + F2.t + '" width="' + (F2.r - F2.l) + '" height="' + (F2.b - F2.t) + '" rx="4"/>');
         var ta = ticks(0, G.atop, G.phone ? 3 : 4); ta.list.forEach(function(v){ var y = G.sa(v); o.push('<line class="im2-grid" x1="' + F2.l + '" x2="' + F2.r + '" y1="' + f1(y) + '" y2="' + f1(y) + '"/>'); statics.push(['ay' + v, fmt(v, ta.step), F2.l - 6, y + 4, 'end', 'im2-tick']); });
-        var marks = gi.kind === 'inf' ? [gi.a, 10, 100, 1000, 10000] : [gi.a, 0.1, 0.01, 0.001, 0.0001];
+        var marks = gi.id === 'ex' ? [0, 3, 6, 9, 12] : gi.kind === 'inf' ? [gi.a, 10, 100, 1000, 10000] : [gi.a, 0.1, 0.01, 0.001, 0.0001];
         var ay2 = G.axisY; o.push('<line class="im2-taxis" x1="' + G.L + '" x2="' + G.R + '" y1="' + ay2 + '" y2="' + ay2 + '"/>');
         marks.forEach(function(bm, k){ var s = sOf(bm), x = G.ss(s); o.push('<line class="im2-grid" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + F2.t + '" y2="' + F2.b + '"/><line class="im2-mk" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + ay2 + '" y2="' + (ay2 + 5) + '"/>'); statics.push(['am' + k, bTxt(bm), x, ay2 + fs + 7, 'middle', 'im2-tick', [[x, ay2 + fs + 7, 'middle'], [x + 6, ay2 + fs + 7, 'end'], [x - 6, ay2 + fs + 7, 'start']]]); });
         statics.push(['abl', gi.kind === 'inf' ? 'b → ∞' : 'b → 0⁺', G.R, ay2 - 10, 'end', 'im2-axl'], ['atitle', 'area from ' + (gi.kind === 'inf' ? gi.a + ' to b' : 'b to ' + gi.a), F2.l, F2.t - 9, 'start', 'im2-axl is-area']);
         if(gi.limit < Infinity){ var ly = G.sa(gi.limit); o.push('<line class="im2-lim" x1="' + F2.l + '" x2="' + F2.r + '" y1="' + f1(ly) + '" y2="' + f1(ly) + '"/>'); }
-        var ad = ''; for(var q = 0; q <= 240; q++){ var sq = 4 * q / 240; ad += (q ? 'L' : 'M') + f1(G.ss(sq)) + ' ' + f1(G.sa(IM.partial(gi, gi.kind === 'inf' ? gi.a - 1 + Math.pow(10, sq) : gi.a / Math.pow(10, sq)))); }
+        var ad = ''; for(var q = 0; q <= 240; q++){ var sq = SM() * q / 240; ad += (q ? 'L' : 'M') + f1(G.ss(sq)) + ' ' + f1(G.sa(IM.partial(gi, gi.kind === 'inf' ? gi.a - 1 + Math.pow(10, sq) : gi.a / Math.pow(10, sq)))); }
         var ag = part('agrp', 'g', 'im2-agrp'); ag.setAttribute('clip-path', 'url(#' + nid + '-c2)');
         at(part('aall', 'path', 'im2-aall', ag), { d: ad }); part('anow', 'path', 'im2-anow', ag); part('adot', 'circle', 'im2-adot'); part('acur', 'line', 'im2-xcur');
       }
@@ -425,8 +425,8 @@
     // Improper: b on the powers-of-ten axis under the running total
     var hsO = { key: KEY + '-b', label: 'Bound b: drag toward the trouble (powers of ten)', value: 2, min: 0, max: 4, step: 0.05, hint: 'Drag', chip: false,
       at: function(v){ return G && G.tab === 'imp' ? [G.ss(v), G.axisY] : null; },
-      pick: function(px){ if(!G || G.tab !== 'imp') return null; return snapS((px - G.f2.l) / (G.f2.r - G.f2.l) * 4); },
-      keys: function(v, k, big){ var s = big ? 0.25 : 0.05, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 1 : k === 'PageDown' ? v - 1 : k === 'Home' ? 0 : k === 'End' ? 4 : null; return to == null ? null : snapS(to + (to > v ? 1e-9 : -1e-9)); },
+      pick: function(px){ if(!G || G.tab !== 'imp') return null; return snapS((px - G.f2.l) / (G.f2.r - G.f2.l) * SM()); },
+      keys: function(v, k, big){ var s = big ? 0.25 : 0.05, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 1 : k === 'PageDown' ? v - 1 : k === 'Home' ? 0 : k === 'End' ? SM() : null; return to == null ? null : snapS(to + (to > v ? 1e-9 : -1e-9)); },
       valuetext: function(v){ return partsText(partsOf(impAt(snapS(v)))); },
       onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.fresh.imp = false; st.s = v; glide('s', v); tourDid('drag'); } };
     var Hs = K.handle(layer, hsO);
@@ -448,7 +448,7 @@
 
     /* ---------------------------------------------------- Grow, Paint, Split */
     function runSet(v){
-      if(st.tab === 'imp'){ var s = clamp(v, 0, 1) * 4; st.sd = st.s = s; Hs.value(s); }
+      if(st.tab === 'imp'){ var s = v >= 1 ? snapS(SM()) : clamp(v, 0, 1) * SM(); st.sd = st.s = s; Hs.value(s); }
       else { var g = pg(), b = g.b[0] + clamp(v, 0, 1) * (g.b[1] - g.b[0]); if(v >= 1) b = g.b[1]; st.bd = st.b = b; Hb.value(b); }
       draw();
     }
@@ -465,7 +465,7 @@
       return gi.limit < Infinity ? 'lim (' + to + ') of ' + T1.Fb + ' = ' + ILIM[gi.id] + ': the area is finite, so the integral converges to ' + ILIM[gi.id] + '.' : 'As ' + to + ', ' + T1.Fb + ' grows without bound: the integral diverges.';
     }
     function runEnd(){
-      if(st.tab === 'imp'){ st.sd = st.s = 4; Hs.value(4); } else { var g = pg(); st.bd = st.b = g.b[1]; Hb.value(g.b[1]); }
+      if(st.tab === 'imp'){ st.sd = st.s = snapS(SM()); Hs.value(st.s); } else { var g = pg(); st.bd = st.b = g.b[1]; Hb.value(g.b[1]); }
       draw(); cause.take(takeaway()); say(cause.el.textContent);
     }
     function paintSplit(){ splitB.innerHTML = '<span>' + (st.splitTo > 0.5 ? 'Put back together' : 'Split into pieces') + '</span>'; splitB.setAttribute('aria-pressed', String(st.splitTo > 0.5)); }
@@ -506,7 +506,7 @@
       save();
       if(st.tab === 'parts'){ var g = pg(); st.b = st.bd = snapB(g.b0); st.fresh.parts = true; hbO.min = g.b[0]; hbO.max = g.b[1]; Hb.knob.setAttribute('aria-valuemin', String(g.b[0])); Hb.knob.setAttribute('aria-valuemax', String(g.b[1])); Hb.value(st.b); }
       else if(st.tab === 'pf'){ var R = xRange(), gf = fg(); st.x = st.xd = snapX(Math.max(gf.p, gf.q) + 1, 1); Hx.knob.setAttribute('aria-valuemin', String(R[0] + 0.25)); Hx.knob.setAttribute('aria-valuemax', String(R[1] - 0.25)); Hx.value(st.x); }
-      else { st.s = st.sd = snapS(2); st.fresh.imp = true; Hs.value(st.s); }
+      else { st.s = st.sd = snapS(SM() / 2); st.fresh.imp = true; hsO.max = SM(); Hs.knob.setAttribute('aria-valuemax', String(+hsO.max.toFixed(4))); Hs.value(st.s); }
       layout(true);
       if(st.tab === 'pf'){ st.split = 0; doSplit(1, !anim && K.reduced()); }
       if(anim && !K.reduced() && svg.animate) svg.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });

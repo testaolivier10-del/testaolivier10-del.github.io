@@ -67,8 +67,8 @@ On the picture: lawn, ring, grid, 4 angle names, ring radii, curve, jet, knob, w
 | Kind | Distinct problems (text and steps) before → now | Distinct final answers now | Floors |
 |---|---|---|---|
 | Coordinates, rates, slopes | 260 → 584 | 216 | 500 / 180 |
-| Area inside a curve | 30 → 108 | 72 | 95 / 62 |
-| Area between two curves | 10 → 79 | 31 | 70 / 27 |
+| Area inside a curve | 30 → 108 → 106 (2026-12-23: c = 3 stops at 5π/6) | 70 | 95 / 62 |
+| Area between two curves | 10 → 79 → 227 (review fixes 2026-12-23) | 109 (7 meeting angles) | 200 / 100 |
 
 How: wider coefficients in every family; a circle through the pole (coords); a spiral r = kθ family with exact areas
 k²β³/6 (area); k up to 4 in the four old pairs, a limaçon a ± b cos θ or a ± b sin θ against r = a (four orientations,
@@ -94,3 +94,28 @@ See `docs/tools-v2-calcbc-parametric-motion-brief.md` "Checks" (one run for the 
 
 - The opening angle (0.4 of the region) leaves the knob on the left half for most curves; the cue sits beside it.
 - The lawn keeps the pole at its centre, so a cardioid uses the right half of the lawn more than the left.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/calcbc1-review-2026-12-23.md` (no must fix here; every should fix done).
+
+- Between, the "(R − r)²" setup distractor now wraps an inner curve that is a sum: "(6 cos θ − (2 + 2 cos θ))²".
+- Between, the "(R − r)²" area slip fires: the number is `sqA`, the TeX helper keeps `sq` (they shared a name, so
+  `M.cell` dropped the slip as not finite). The test checks the slip is named in every problem where it differs.
+- Between, deeper: k up to 6 in the circle and cardioid pairs; the circle 2k sin θ against r = k (π/6) or r = k√2
+  (π/4, area k²) and 2k cos θ against r = k√3 (π/6, area k²(√3/2 − π/6)), so the two circle families no longer
+  share areas; the limaçon against r = a with a up to 7; and a new family, the limaçon a + b cos θ or a + b sin θ
+  (b ≤ a, so R ≥ 0) against r = a ± b/2, meeting at π/3, π/6, 2π/3 or 7π/6, with area √3(8ab + b²)/8 + π(b² − 4ab)/12
+  (up) or √3(8ab − b²)/8 + π(b² + 4ab)/6 (down). The old cardioid against a/2 and 3a/2 is the case b = a, now with odd
+  a too (r prints as a fraction, 7/2). Over 2,000 seeds: 227 problems, 109 distinct areas, 7 meeting angles, the most
+  common area 4% of draws (was 10%). Every area stays exact and matches quadrature; nothing outside [α, β] is inside R
+  and outside r (tested over the full turn). The exact form leads with a positive term (√3/2 − π/6).
+- Area, the calculator family: θ + 3 cos θ stops at 5π/6 (r < 0 on about (2.67, 2.94)), so r ≥ 0 on every interval
+  (tested).
+- Explore: each angle name ("0", "π/2", "π", "3π/2") has candidates out by the ticks or beside its axis and keeps
+  off the drawn curves (`curveFree`); in a browser check of every item at 390 and 1440 none sits on a curve. A name
+  hides only under the knob.
+
+Checks: `node --test scripts/test/apcalc*.test.mjs`, `check-apcalcbc-content --tools`, AB and Macro builds `--check`
+byte-identical, BC build, check-site, check-weight, check-legibility (3 pages, 0 problems), the sweep at 390 and 1440
+light and dark (134 states each, 0 problems).
