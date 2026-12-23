@@ -90,7 +90,7 @@
     var name = kind === 'hr' ? 'heart rate' : 'breathing rate';
     q = { id: 'v' + seed, kind: 'vitals', lead: 'At rest and calm, ' + who + ' has a ' + name + ' of ' + v + ' a minute.', chart: null,
       text: 'Is that low, normal or high for the age?', choices: dl2.choices, ans: dl2.ans,
-      why: row[0] + (row[1] ? ' (' + row[1] + ')' : '') + ': ' + name + ' ' + lo + ' to ' + hi + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + ' that.', label: who + ', ' + name + ' ' + v };
+      why: row[0] + (row[1] ? ' (' + row[1].replace('–', ' to ') + ')' : '') + ': ' + name + ' ' + lo + ' to ' + hi + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + ' that.', label: who + ', ' + name + ' ' + v };
     return q;
   }
 
@@ -195,7 +195,7 @@
     if(r() < 0.5){
       var bad = int(r, 0, 3), face = bad === 0, arm = bad === 1, speech = bad === 2;
       var lines = [['Smile', face ? pick(r, ['One side of the mouth droops', 'Only the right side of the face moves']) : 'Both sides move the same'],
-        ['Arms out, eyes closed', arm ? pick(r, ['The left arm drifts down', 'The right arm sinks after a few seconds']) : 'Both arms stay level'],
+        ['Arms out, eyes closed', arm ? pick(r, ['The left arm sinks slowly', 'The right arm sinks after a few seconds']) : 'Both arms stay level'],
         ['Says a phrase', speech ? pick(r, ['Slurs the words', 'Uses the wrong words', 'Cannot get any words out']) : 'Clear, the right words']];
       var dl = deal(r, CINC[bad], CINC.filter(function(x, i){ return i !== bad; }));
       return { id: 'k' + seed, kind: 'stroke', lead: 'A ' + age + '-year-old ' + p.man + ' whose ' + pick(r, ['daughter', 'son', 'neighbor', 'partner']) + ' says ' + p.he + ' is "not right".', chart: lines,

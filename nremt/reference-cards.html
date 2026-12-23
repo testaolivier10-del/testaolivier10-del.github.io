@@ -311,11 +311,9 @@
 <script src="assets/nav.js" defer></script>
 <script src="assets/vitals-check.js" defer></script>
 <script src="assets/tool-results.js" defer></script>
-<script src="assets/ref-cards.js" defer></script>
 <script src="assets/patient-draw.js" defer></script>
 <script src="assets/body-figures.js" defer></script>
 <script src="assets/emt-figure.js" defer></script>
-<script src="assets/burns.js" defer></script>
 <script src="assets/case-round.js" defer></script>
 <script src="assets/ref-gen.js" defer></script>
 <script src="assets/ref-v2.js" defer></script>
@@ -333,8 +331,20 @@ document.addEventListener('DOMContentLoaded', function(){
   var v2 = !!(window.NremtStudio && window.LevlKit2 && window.NremtStudio.kit2 && window.NremtRefV2 && window.NremtCaseRound && window.NremtRefGen);
   var studio = v2 ? window.NremtStudio.mount({ title: 'Reference cards', slug: 'reference-cards', detailsTitle: 'All the tables', enlarge: false }) : null;
   if(studio){
-    var G = window.NremtRefGen, RC = window.NremtRefCards && window.NremtRefCards.pure;
-    var ex = window.NremtRefV2.build({ studio: studio, onTab: function(id, user){ if(user && history.replaceState) history.replaceState(null, '', '#' + cardOf(id)); } });
+    var G = window.NremtRefGen, RC = null;
+    /* fetched when first needed, so the page does not pay for them up front: burns.js (the Rule of Nines regions and
+       the body map's own case generator) for the Burns tab and part; ref-cards.js (the old "Score a patient" cases) for
+       the GCS, APGAR and triangle parts */
+    var loaded = {};
+    function need(file, cb){
+      if(loaded[file] === true){ cb(); return; }
+      (loaded[file] = loaded[file] || []).push(cb);
+      if(loaded[file].length > 1) return;
+      var t = document.createElement('script'); t.src = 'assets/' + file;
+      t.onload = function(){ var w = loaded[file]; loaded[file] = true; w.forEach(function(f){ f(); }); };
+      document.head.appendChild(t);
+    }
+    var ex = window.NremtRefV2.build({ studio: studio, need: need, onTab: function(id, user){ if(user && history.replaceState) history.replaceState(null, '', '#' + cardOf(id)); } });
     function cardOf(id){ return { vitals: 'pedsVitals', o2: 'oxygen' }[id] || id; }
     // "?": what you are looking at, then every table under its card's name (moved, not copied)
     var refBox = document.createElement('div'); refBox.className = 'rc2-refbox'; refBox.appendChild(ex.ref);
@@ -379,7 +389,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var rounds = {};
     PARTS.forEach(function(p){
       rounds[p.value] = window.NremtCaseRound.build({ key: 'rc-' + p.value, title: p.label, kinds: [{ value: p.kind, label: p.label }], gen: G.gen, studio: studio,
-        fixed: ['gcs', 'apgar', 'pat'].indexOf(p.kind) >= 0 ? fixed(p.kind) : [],
+        fixed: [],
         record: { tool: 'reference-cards', href: function(id){ return 'reference-cards.html?rc=' + encodeURIComponent(id) + '#test-' + p.value; } },
         how: p.how + ' Ten a round, new ones each round.',
         links: [{ label: 'Back to Explore', onClick: function(){ studio.kit2.go('explore'); } }] });
@@ -404,7 +414,12 @@ document.addEventListener('DOMContentLoaded', function(){
         studio.root.toggleAttribute('data-q-on-stage', m === 'quiz' && part !== 'check');
         if(m === 'explore'){ if(user && rounds[part] && part !== ex.tab()) ex.tab(part); ex.shown(); return; }
         ex.hidden();
-        if(rounds[part]){ if(first && first.kind === part){ rounds[part].start(first); first = null; } else rounds[part].shown(); }
+        if(rounds[part]){
+          var go = function(){ if(first && first.kind === part){ rounds[part].start(first); first = null; } else rounds[part].shown(); };
+          if(part === 'burns') need('burns.js', go);
+          else if(part === 'gcs' || part === 'apgar' || part === 'pat') need('ref-cards.js', function(){ RC = window.NremtRefCards && window.NremtRefCards.pure; var r = rounds[part]; if(!r.state.fixedSet){ r.state.fixedSet = 1; r.state.fixed = fixed(part); } go(); });
+          else go();
+        }
         if(user && history.replaceState) history.replaceState(null, '', location.pathname + '#test-' + part);
       } });
     // Test yourself opens on the part of the tab you were exploring

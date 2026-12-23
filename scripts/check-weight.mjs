@@ -117,7 +117,15 @@ const SHELL_BUDGETS = [
   ['nremt/scenario-explore', 48], // 36 -> 41.4 (rechecks 1 to 3; measured 41.1; recheck 3 added the profile face, the call's pose fetched before its opening and the repeated-word filter): postures drawn from posed figures (side, seated: the seat, the turned face), laid flat then up, the newborn after a birth, the 3:1 sequence. The posed figures themselves (body-figs/pose.js and its images) load on demand, like case.js
   /* The NREMT v2 shared pieces: nremt-kit2.js (the adapter) and patient-draw.js (the drawn patient, review round 1 of the
      scenario simulator). Measured 6.1 KB. */
-  ['nremt/kit2', 6.2],
+  /* 6.2 -> 14.5 (tools v2 formulary and reference cards, 2026-12-23): emt-figure.js (the drawn patient on the
+     stretcher, from the rendered figures, with clothes, hair, the shared face and the states) and case-round.js (a
+     round of generated cases in Test yourself) are shared NREMT v2 pieces too; measured 13.9 KB. */
+  ['nremt/kit2', 14.5],
+  /* NREMT formulary and reference cards, tools v2 Explore and their generated cases (formulary-gen.js and
+     formulary-v2.js; ref-gen.js and ref-v2.js): each loads only on its own page, so each is its own shell, as the
+     scenario simulator's is. Measured 24.9 KB and 26.9 KB (2026-12-23). */
+  ['nremt/formulary-v2', 25.5],
+  ['nremt/ref-v2', 27.5],
   /* 249 -> 253 for cross-device sync (audit 2026-10, Fix-first 5). A sync
      used to replace whole namespaces and pull only on sign-in, so two signed-in
      devices erased each other's progress. account.js now carries a per-key
@@ -817,6 +825,9 @@ const BUDGETS = [
   // Search. Both build a large index at runtime; this is the shell, not the
   // corpus, for the same reason as practice.html above.
   ['nremt/search.html', 6],
+  /* tools v2 formulary and reference cards (2026-12-23): measured with their own shells (nremt/formulary-v2, nremt/ref-v2). */
+  ['nremt/formulary.html', 13.2], // measured 12.6
+  ['nremt/reference-cards.html', 12.3], // measured 11.7; burns.js and ref-cards.js fetched when first needed
   ['ochem/search.html', 8],
 
   // One lesson and one mechanism, standing in for the 68 pages built on the
@@ -1310,7 +1321,10 @@ function bucketOf(relPath) {
   if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(scenario-explore\.|scenario-vary\.js$)/.test(parts[2] || '')) return 'nremt/scenario-explore';
   // The NREMT tools v2 shared pieces (the kit2 adapter nremt-kit2.js and the drawn patient patient-draw.js) load only
   // on the NREMT pages rebuilt to v2, so they are their own shell, not part of every NREMT page's.
-  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw|emt-figure|case-round)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
+  // The NREMT formulary's and reference cards' v2 Explore and generated cases load only on their own page.
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^formulary-(gen|v2)\.js$/.test(parts[2] || '')) return 'nremt/formulary-v2';
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^ref-(gen|v2)\.js$/.test(parts[2] || '')) return 'nremt/ref-v2';
   // The shared 3D body (assets/body3d/viewer.js) loads only on the NREMT body
   // map and the A&P 3D anatomy tool, so it is its own shell too.
   if (parts[0] === 'assets' && parts[1] === 'body3d') return 'assets/body3d';

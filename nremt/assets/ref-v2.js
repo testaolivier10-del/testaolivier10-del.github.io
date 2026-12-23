@@ -260,6 +260,7 @@
       burns: function(){
         bg('room');
         var fname = St.child ? 'child' : 'adult';
+        if(!window.NremtBurns){ if(o.need && !St.burnsAsked){ St.burnsAsked = 1; o.need('burns.js', function(){ if(St.tab === 'burns') draw(); setCause(); }); } return; }
         if(!window.LevlBodyFigs || !window.LevlBodyFigs.figs[fname + '-front']){ needFig('adult-front'); return; }
         var B = window.NremtBurns && window.NremtBurns.pure, wide = G.wide, ff = window.LevlBodyFigs.figs[fname + '-front'], fb = window.LevlBodyFigs.figs[fname + '-back'];
         var gap = wide ? 160 : 18, availW = G.W - gap - 24, topY = wide ? 20 : 56, availH = G.H - topY - (wide ? 20 : 96);
@@ -524,7 +525,7 @@
       '<li><b>APGAR</b>: tap each sign to step it 2, 1, 0. The newborn is drawn for this card. Care never waits for the score: ventilate for apnea, gasping or a heart rate under 100.</li>' +
       '<li><b>Pediatric triangle</b>: tap a side of the triangle to mark it abnormal; the toddler in the doorway changes and the middle names the combination.</li>' +
       '<li><b>Rule of nines</b>: tap a region on the front or back to burn it; the total is the sum of the burned shares. The child chart is the infant and small-child one (head 18%, each leg 13.5%); many protocols use a Lund-Browder chart as a child grows.</li>' +
-      '<li><b>START</b>: tap what you find, in the order START asks it. The first step that fails sets the tag; the steps after it are greyed. Children of about 1 to 8 are triaged with JumpSTART.</li>' +
+      '<li><b>START</b>: tap what you find, in the order START asks it. The first step that fails sets the tag; the steps after it are grayed. Children of about 1 to 8 are triaged with JumpSTART.</li>' +
       '<li><b>Stroke scale</b> (Cincinnati): smile, arm drift with the eyes closed for 10 seconds, a phrase. Any one abnormal means about a 70% chance of an acute stroke. Note the time last known well.</li>' +
       '<li><b>Oxygen devices</b>: pick the device and drag the flow. Each works only in its range: a cannula 1 to 6 L/min, a simple mask 6 to 10, a non-rebreather 10 to 15 (below about 10 its bag goes flat), a BVM with a reservoir at 15. Percentages are approximate.</li></ul>' +
       '<p class="rc2-ref-p"><button type="button" class="tk2-how rc2-ref-how">Show me how</button></p>' +
