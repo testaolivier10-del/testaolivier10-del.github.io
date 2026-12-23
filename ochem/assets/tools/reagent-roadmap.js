@@ -422,7 +422,7 @@
   function edgeTag(e){
     var names = (e.keys || []).map(function(k){ var r = D.reagent(k); return r ? r.name : ''; }).filter(Boolean);
     var t = names.length ? names.join(', ') : (e.rx[0] || '');
-    return t.length > 22 ? t.slice(0, 21) + '…' : t;
+    return t.length > 16 ? t.slice(0, 15) + '…' : t;
   }
 
   /* ======================================================================
@@ -1079,8 +1079,9 @@
   }
 
   /* ---- the address bar ---------------------------------------------------------------------------------- */
+  var linkRead = true;
   function sync(){
-    if(!window.OchemToolState || !X) return;
+    if(!window.OchemToolState || !X || !linkRead) return;
     var s = X.state ? X.state() : null, p = part();
     window.OchemToolState.write({
       m: p === 'plan' ? 'puzzle' : (p === 'rx' || p === 'prod' || p === 'way' ? p : null),
@@ -1143,6 +1144,9 @@
 
     studio.add('why', whyEl, { mode: 'quiz' });
     var ref = mk('div', 'rr2-refbox', refHtml());
+    // read the link before anything can write to the address bar
+    var q0 = window.OchemToolState ? window.OchemToolState.read() : {};
+    linkRead = false;
 
     kitApi = Kit.kit2({
       stage: X.stage, ref: ref,
@@ -1167,7 +1171,6 @@
     if(how) how.addEventListener('click', function(){ studio.close(); if(kitApi) kitApi.go('explore'); var h = X.stage.querySelector('.rr2-ex .tk2-how'); if(h) h.click(); });
 
     // a link opens the tool where it points (docs/tools-v2-standard.md: deep links keep working)
-    var q0 = window.OchemToolState ? window.OchemToolState.read() : {};
     var opened = false;
     if(q0.m === 'puzzle'){
       if(q0.pz){ var pz = String(q0.pz).split('.'); if(D.node(pz[0]) && D.node(pz[1]) && pz[0] !== pz[1] && startPuzzle(pz[0], pz[1])) qn.plan = 1; }
@@ -1176,8 +1179,9 @@
     else if(q0.f && D.node(q0.f) && q0.t && D.node(q0.t)) X.go({ tab: 'route', from: q0.f, to: q0.t });
     else if(q0.g && D.node(q0.g)) X.go({ tab: 'step', at: q0.g });
     else if(q0.r && D.reagent(q0.r)) studio.open('details');
+    linkRead = true;
     X.start();
-    if(!opened) sync();
+    sync();
   }
 
   /* ======================================================================

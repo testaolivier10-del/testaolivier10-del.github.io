@@ -41,8 +41,10 @@
 .rr2-headp{fill:var(--lit);fill-opacity:.85;}
 .rr2-headp.is-in{fill:var(--road);fill-opacity:.5;}
 .rr2-headp.is-done{fill:var(--done);} .rr2-headp.is-dead{fill:var(--dead);}
+.rr2-lead{stroke:var(--lit);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:3 3;}
 .rr2-tok{fill:var(--lit);stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3));}
-:root[data-theme="dark"] .rr2-tok{stroke:#12142A;}
+:root[data-theme="dark"] .rr2-lead{stroke:var(--lit);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:3 3;}
+.rr2-tok{stroke:#12142A;}
 /* the station cards: a place on the map, carrying its structure */
 /* the map pans: what is past the edge of the picture fades out, so a half card reads as "the map goes on" */
 .rr2-cards,.rr2-pills{position:absolute;inset:0;pointer-events:none;

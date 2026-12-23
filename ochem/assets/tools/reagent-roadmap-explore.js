@@ -29,26 +29,26 @@
      height, the ring is its own band at the foot); the cards are bigger here, because each one carries a
      structure. Two layouts: `wide` for a desktop, `tall` for a phone, each with its own canvas. */
   var LAY = {
-    wide: { w: 1562, h: 712, cw: 128, ch: 80, gut: 102, cols: [212, 374, 536, 698, 860, 1022, 1184, 1346],
-      bands: [{ id: 3, y: 36, h: 110 }, { id: 2, y: 168, h: 110 }, { id: 1, y: 300, h: 196 },
-              { id: 0, y: 518, h: 96 }, { id: 'ar', y: 620, h: 84 }],
-      at: { 'acid-chloride': [0, 78], ester: [1, 78], acid: [2, 78], amide: [3, 78], nitrile: [4, 78],
-        aldehyde: [1, 210], ketone: [2, 210], alkyne: [4, 210], epoxide: [5, 210], diol: [6, 210],
-        'alcohol-1': [0, 342], 'alcohol-2': [1, 342], 'alcohol-3': [2, 342], ether: [4, 342], amine: [5, 342],
-        'halide-1': [0, 448], 'halide-2': [1, 448], 'halide-3': [2, 448], alkene: [3, 448],
-        alkane: [3, 560],
-        arene: [0, 662], alkylbenzene: [1, 662], 'aryl-ketone': [2, 662], nitroarene: [3, 662],
-        aniline: [4, 662], diazonium: [5, 662], 'aryl-halide': [6, 662], phenol: [7, 662] } },
-    tall: { w: 736, h: 1216, cw: 134, ch: 82, gut: 88, cols: [184, 336, 488, 640],
-      bands: [{ id: 3, y: 24, h: 196 }, { id: 2, y: 234, h: 196 }, { id: 1, y: 444, h: 304 },
-              { id: 0, y: 762, h: 96 }, { id: 'ar', y: 872, h: 206 }],
-      at: { 'acid-chloride': [0, 66], ester: [1, 66], acid: [2, 66], amide: [3, 66], nitrile: [2, 168],
-        aldehyde: [0, 276], ketone: [1, 276], alkyne: [2, 276], epoxide: [3, 276], diol: [3, 378],
-        'alcohol-1': [0, 486], 'alcohol-2': [1, 486], 'alcohol-3': [2, 486], ether: [3, 486],
-        'halide-1': [0, 590], 'halide-2': [1, 590], 'halide-3': [2, 590], amine: [3, 590], alkene: [412, 694],
-        alkane: [412, 804],
-        arene: [0, 914], alkylbenzene: [1, 914], 'aryl-ketone': [2, 914], nitroarene: [3, 914],
-        phenol: [0, 1016], 'aryl-halide': [1, 1016], diazonium: [2, 1016], aniline: [3, 1016] } }
+    wide: { w: 1930, h: 884, cw: 128, ch: 80, gut: 102, cols: [212, 442, 672, 902, 1132, 1362, 1592, 1822],
+      bands: [{ id: 3, y: 36, h: 120 }, { id: 2, y: 176, h: 120 }, { id: 1, y: 316, h: 250 },
+              { id: 0, y: 586, h: 110 }, { id: 'ar', y: 716, h: 110 }],
+      at: { 'acid-chloride': [0, 96], ester: [1, 96], acid: [2, 96], amide: [3, 96], nitrile: [4, 96],
+        aldehyde: [1, 236], ketone: [2, 236], alkyne: [4, 236], epoxide: [5, 236], diol: [6, 236],
+        'alcohol-1': [0, 376], 'alcohol-2': [1, 376], 'alcohol-3': [2, 376], ether: [4, 376], amine: [5, 376],
+        'halide-1': [0, 496], 'halide-2': [1, 496], 'halide-3': [2, 496], alkene: [3, 496],
+        alkane: [3, 641],
+        arene: [0, 771], alkylbenzene: [1, 771], 'aryl-ketone': [2, 771], nitroarene: [3, 771],
+        aniline: [4, 771], diazonium: [5, 771], 'aryl-halide': [6, 771], phenol: [7, 771] } },
+    tall: { w: 930, h: 1252, cw: 134, ch: 82, gut: 88, cols: [184, 380, 576, 772],
+      bands: [{ id: 3, y: 24, h: 230 }, { id: 2, y: 264, h: 230 }, { id: 1, y: 504, h: 340 },
+              { id: 0, y: 854, h: 110 }, { id: 'ar', y: 974, h: 230 }],
+      at: { 'acid-chloride': [0, 86], ester: [1, 86], acid: [2, 86], amide: [3, 86], nitrile: [2, 196],
+        aldehyde: [0, 326], ketone: [1, 326], alkyne: [2, 326], epoxide: [3, 326], diol: [3, 436],
+        'alcohol-1': [0, 566], 'alcohol-2': [1, 566], 'alcohol-3': [2, 566], ether: [3, 566],
+        'halide-1': [0, 686], 'halide-2': [1, 686], 'halide-3': [2, 686], amine: [3, 686], alkene: [478, 790],
+        alkane: [478, 909],
+        arene: [0, 1036], alkylbenzene: [1, 1036], 'aryl-ketone': [2, 1036], nitroarene: [3, 1036],
+        phenol: [0, 1146], 'aryl-halide': [1, 1146], diazonium: [2, 1146], aniline: [3, 1146] } }
   };
   // One colour per family of groups, the same colour in the cause line, on the card and on its roads.
   var FAM = {
@@ -163,21 +163,25 @@
        11 px (so nothing is ever too small to read). */
     function viewOf(ids){
       var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      /* The card you are on is drawn half again as big, so the frame leaves room for that; where the frame is
+         one card (a phone), it leaves room all round it for the reagents of its roads. */
+      var only = ids.length === 1, px = L.cw * (only ? 1.5 : 0.78) + 26, py = L.ch * (only ? 1.7 : 0.78) + 30;
       ids.forEach(function(id){ var p = pos(id); if(!p) return;
-        x0 = Math.min(x0, p.x - L.cw / 2 - 26); x1 = Math.max(x1, p.x + L.cw / 2 + 26);
-        y0 = Math.min(y0, p.y - L.ch / 2 - 30); y1 = Math.max(y1, p.y + L.ch / 2 + 34); });
+        x0 = Math.min(x0, p.x - px); x1 = Math.max(x1, p.x + px);
+        y0 = Math.min(y0, p.y - py); y1 = Math.max(y1, p.y + py); });
       if(x0 === Infinity) return { x: 0, y: 0, w: L.w, h: L.h };
       return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     }
     function setCam(ids, snap){
       var v = S.whole ? { x: 0, y: 0, w: L.w, h: L.h } : viewOf(ids);
-      var W = L.W, Hh = L.H;
+      var W = L.W, Hh = fitH();
       // fit the wanted window, then widen it to the picture's shape, and never zoom past 1 card = 190 px
       var k = clamp(Math.min(W / v.w, Hh / v.h), Math.min(W / L.w, Hh / L.h), 190 / L.cw);
       var w = W / k, h = Hh / k;
       var cx = clamp(v.x + v.w / 2, Math.min(w / 2, L.w / 2), Math.max(L.w - w / 2, L.w / 2));
       var cy = clamp(v.y + v.h / 2, Math.min(h / 2, L.h / 2), Math.max(L.h - h / 2, L.h / 2));
-      var to = { x: cx - w / 2, y: cy - h / 2, k: k };
+      // the usable height can be the top of the picture only (a phone with the reaction card pinned below it)
+      var to = { x: cx - w / 2, y: cy - Hh / (2 * k), k: k };
       if(!cam || snap || K.reduced()){ cam = to; paint(); return; }
       var from = { x: cam.x, y: cam.y, k: cam.k }, t0 = performance.now(), ms = 380;
       cancelAnimationFrame(camRaf);
@@ -189,6 +193,10 @@
       })(t0);
     }
     var camRaf = 0;
+    function fitH(){
+      var low = L && L.phone && cardBox && !cardBox.hidden ? (cardBox.offsetHeight || 150) + 16 : 0;
+      return Math.max(180, (L ? L.H : 400) - low);
+    }
     function focusIds(){
       if(S.tab === 'route' && S.from && S.to){
         var r = route();
@@ -197,8 +205,10 @@
       }
       if(S.tab === 'route' && S.from) return [S.from].concat(roadsFrom(S.from).map(function(p){ return p.to; }));
       if(S.tab === 'route') return D.NODES.map(function(n){ return n.id; });
-      var near = [S.at].concat(roadsFrom(S.at).map(function(p){ return p.to; })).concat(roadsInto(S.at).map(function(p){ return p.from; }));
-      return near;
+      /* On a phone the map is framed round the group you are on (its roads still leave the view, with their
+         reagents beside it, and tapping one travels there); on a wider screen its neighbours fit too. */
+      if(L && L.tall) return [S.at];
+      return [S.at].concat(roadsFrom(S.at).map(function(p){ return p.to; })).concat(roadsInto(S.at).map(function(p){ return p.from; }));
     }
     function toScreen(x, y){ var k = L.sx * cam.k; return [(x - cam.x) * k, (y - cam.y) * k]; }
     function cardPx(){ return L.cw * L.sx * cam.k; }
@@ -208,7 +218,7 @@
       var W = Math.max(300, box.clientWidth), Hh = Math.max(300, box.clientHeight);
       var tall = W < 760;
       L = Object.create(tall ? LAY.tall : LAY.wide);
-      L.W = W; L.H = Hh; L.sx = 1; L.tall = tall;
+      L.W = W; L.H = Hh; L.sx = 1; L.tall = tall; L.phone = W < 640;
       geoCache = {};
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
       wall.setAttribute('width', W); wall.setAttribute('height', Hh);
@@ -285,7 +295,7 @@
     }
 
     /* ---- station cards (HTML over the picture, so each carries a drawn structure) ------------------------ */
-    var cardEl = {}, cardBoxes = {};
+    var cardEl = {}, cardBoxes = {}, rxNudge = false;
     function cardHtml(id){
       var n = D.node(id);
       return '<span class="rr2-card__pic"></span><span class="rr2-card__n"></span>';
@@ -370,7 +380,12 @@
     var pillEl = {};
     function placePills(lit){
       var keys = Object.keys(lit).filter(function(k){ return lit[k].tag; });
+      if(L.phone && S.road && !cardBox.hidden){
+        var only = S.road.from + '>' + S.road.to;
+        keys = keys.filter(function(k){ return k === only; });
+      }
       Object.keys(pillEl).forEach(function(k){ if(keys.indexOf(k) < 0){ pillEl[k].remove(); delete pillEl[k]; } });
+      var taken = [], leads = [];
       keys.forEach(function(k){
         var hit = lit[k], p = hit.road, g = p && geo(p.from, p.to);
         if(!g) return;
@@ -387,26 +402,94 @@
         el.className = 'rr2-pill ' + hit.cls;
         el.textContent = (hit.n ? hit.n + '. ' : '') + hit.tag;
         el.style.fontSize = f1(clamp(cardPx() * 0.095, 11, 13.5)) + 'px';
-        var c = freeOnCurve(sg, el);
-        el.style.left = f1(c.x) + 'px'; el.style.top = f1(c.y) + 'px';
+        /* Where the map is tight (the Grignard roads all leave the same card), the reagent is shortened until it
+           fits the gap rather than sitting over a group: the whole line is on the reaction card and in "?". */
+        var best2 = null, bestW = '';
+        ['', '110px', '86px', '64px'].forEach(function(mw){
+          if(best2 && best2.over === 0) return;
+          el.style.maxWidth = mw;
+          var c2 = freeOnCurve(sg, el, taken);
+          if(!best2 || c2.over < best2.over){ best2 = c2; bestW = mw; }
+        });
+        el.style.maxWidth = bestW;
+        /* Still nowhere on the road (a phone, where the road leaves the picture almost at once): the reagent
+           goes in a ring round the group you are on, with a short leader line to its road. */
+        if(best2.over > 0){
+          var ring = ringSlot(sg, el, taken, hit);
+          if(ring) best2 = ring;
+        }
+        el.style.left = f1(best2.x) + 'px'; el.style.top = f1(best2.y) + 'px';
+        taken.push({ l: best2.x - (el.offsetWidth || 80) / 2, t: best2.y - (el.offsetHeight || 20) / 2,
+          r: best2.x + (el.offsetWidth || 80) / 2, b: best2.y + (el.offsetHeight || 20) / 2 });
+        if(best2.lead) leads.push(best2.lead);
         el.setAttribute('aria-label', pillLabel(p, hit));
       });
+      drawLeads(leads);
+    }
+    /* A slot in a ring round the group you are on: the road's own direction first, then round the ring, taking
+       the first place that covers no card and no other reagent. */
+    function ringSlot(sg, el, taken, hit){
+      var w = el.offsetWidth || 90, h = el.offsetHeight || 20;
+      var c = sg.p1, dir = Math.atan2(sg.m.y - c.y, sg.m.x - c.x);
+      var home = hit && hit.road ? pos(hit.road.from) : null, hs = home ? toScreen(home.x, home.y) : null;
+      var base = hs ? { x: hs[0], y: hs[1] } : { x: c.x, y: c.y };
+      var r0 = Math.max(L.cw, L.ch) * L.sx * cam.k * 0.95;
+      var best = null;
+      for(var ring = 0; ring < 3; ring++){
+        for(var k = 0; k < 13; k++){
+          var a = dir + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.33;
+          var rr = r0 + ring * (h + 10) + w * 0.28;
+          var x = base.x + Math.cos(a) * rr, y = base.y + Math.sin(a) * rr;
+          var bx = { l: x - w / 2, t: y - h / 2, r: x + w / 2, b: y + h / 2 }, over = ring * 20 + Math.abs(k) * 2;
+          if(bx.l < 4 || bx.r > L.W - 4 || bx.t < 4 || bx.b > L.H - 4) over += 1e5;
+          Object.keys(cardBoxes).forEach(function(id){
+            var q = cardBoxes[id], ox = Math.min(bx.r, q.r) - Math.max(bx.l, q.l), oy = Math.min(bx.b, q.b) - Math.max(bx.t, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy;
+          });
+          taken.forEach(function(q){
+            var ox = Math.min(bx.r + 4, q.r) - Math.max(bx.l - 4, q.l), oy = Math.min(bx.b + 4, q.b) - Math.max(bx.t - 4, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy * 4;
+          });
+          if(!best || over < best.over) best = { over: over, x: x, y: y, lead: [c.x, c.y, x, y] };
+          if(best.over === 0) break;
+        }
+        if(best && best.over === 0) break;
+      }
+      return best;
     }
     /* The reagent rides its own road, at the point of it that covers no group card (a pill over a card reads as
        that card's label). Tried along the curve from the middle out; the least covered point wins. */
-    function freeOnCurve(sg, el){
+    function freeOnCurve(sg, el, taken){
       var w = el.offsetWidth || 90, h = el.offsetHeight || 20, best = null;
-      [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74].forEach(function(t){
+      [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.1, 0.9].forEach(function(t){
         if(best && best.over === 0) return;
-        var c = onCurve(sg, t), bx = { l: c.x - w / 2, t: c.y - h / 2, r: c.x + w / 2, b: c.y + h / 2 }, over = 0;
-        Object.keys(cardBoxes).forEach(function(id){
-          var q = cardBoxes[id];
-          var ox = Math.min(bx.r, q.r) - Math.max(bx.l, q.l), oy = Math.min(bx.b, q.b) - Math.max(bx.t, q.t);
-          if(ox > 0 && oy > 0) over += ox * oy;
+        var c0 = onCurve(sg, t), d = onCurve(sg, Math.min(1, t + 0.02));
+        var ex = d.x - c0.x, ey = d.y - c0.y, el2 = Math.hypot(ex, ey) || 1, nx = -ey / el2, ny = ex / el2;
+        [0, h + 4, -(h + 4), 2 * h + 8, -(2 * h + 8), 3.4 * h, -3.4 * h, 5 * h, -5 * h].forEach(function(off){
+          if(best && best.over === 0) return;
+          var c = { x: c0.x + nx * off, y: c0.y + ny * off };
+          var bx = { l: c.x - w / 2, t: c.y - h / 2, r: c.x + w / 2, b: c.y + h / 2 }, over = Math.abs(off) * 0.4;
+          if(bx.l < 2 || bx.r > L.W - 2 || bx.t < 2 || bx.b > L.H - 2) over += 1e5;
+          Object.keys(cardBoxes).forEach(function(id){
+            var q = cardBoxes[id];
+            var ox = Math.min(bx.r, q.r) - Math.max(bx.l, q.l), oy = Math.min(bx.b, q.b) - Math.max(bx.t, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy;
+          });
+          (taken || []).forEach(function(q){
+            var ox = Math.min(bx.r + 4, q.r) - Math.max(bx.l - 4, q.l), oy = Math.min(bx.b + 4, q.b) - Math.max(bx.t - 4, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy * 4;
+          });
+          if(!best || over < best.over) best = { over: over, c: c, bx: bx };
         });
-        if(!best || over < best.over) best = { over: over, c: c };
       });
-      return best.c;
+      return { x: best.c.x, y: best.c.y, over: best.over };
+    }
+    function drawLeads(leads){
+      var g = svg.querySelector('.rr2-leads');
+      if(!g){ g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'rr2-leads'); svg.appendChild(g); }
+      g.innerHTML = leads.map(function(l){
+        return '<line class="rr2-lead" x1="' + f1(l[0]) + '" y1="' + f1(l[1]) + '" x2="' + f1(l[2]) + '" y2="' + f1(l[3]) + '"/>';
+      }).join('');
     }
     function pillLabel(p, hit){
       return (hit.n ? 'Step ' + hit.n + ': ' : '') + hit.tag + ', ' + H.lc(H.nodeName(p.from)) + ' to ' + H.lc(H.nodeName(p.to)) + '. Tap to draw the reaction';
@@ -417,14 +500,35 @@
       if(!S.road || cardBox.hidden || !L) return;
       var g = geo(S.road.from, S.road.to); if(!g) return;
       var sg = { p1: sp(g.p1), m: sp(g.m), p2: sp(g.p2) }, c = onCurve(sg, 0.5);
+      if(L.phone){
+        cardBox.style.left = '4px';
+        cardBox.style.width = f1(L.W - 8) + 'px';
+        var top = Math.max(4, L.H - (cardBox.offsetHeight || 150) - 6);
+        cardBox.style.top = f1(top) + 'px';
+        /* The two groups of the road stay above the card: if the camera left one under it, the map slides up by
+           exactly what covers it (once per placement, so this never loops). */
+        if(!rxNudge){
+          var low = 0, high = Infinity;
+          [S.road.from, S.road.to].forEach(function(id){ var q = cardBoxes[id]; if(q){ low = Math.max(low, q.b); high = Math.min(high, q.t); } });
+          // slide by what covers them, and never by so much that the same two groups leave the top of the picture
+          var want = low - (top - 8), room = Math.max(0, high - 6), shift = Math.min(want, room);
+          if(shift > 0.5){
+            rxNudge = true;
+            cam = { x: cam.x, y: cam.y + shift / (L.sx * cam.k), k: cam.k };
+            paint();
+            rxNudge = false;
+          }
+        }
+        return;
+      }
       var w = cardBox.offsetWidth || 360, h = cardBox.offsetHeight || 160;
       /* The reaction is drawn beside its own road, in the clearest place that keeps BOTH its groups, and as many
          others as the map allows, in view. */
       var best = null;
-      for(var dx = -1; dx <= 1; dx++) for(var dy = -1; dy <= 1; dy++){
+      for(var dx = -2; dx <= 2; dx++) for(var dy = -2; dy <= 2; dy++){
         if(!dx && !dy) continue;
-        var x = clamp(c.x + dx * (w / 2 + 28) - w / 2, 8, Math.max(8, L.W - w - 8));
-        var y = clamp(c.y + dy * (h / 2 + 28) - h / 2, 8, Math.max(8, L.H - h - 8));
+        var x = clamp(c.x + dx * (w / 2 + 24) - w / 2, 8, Math.max(8, L.W - w - 8));
+        var y = clamp(c.y + dy * (h / 2 + 24) - h / 2, 8, Math.max(8, L.H - h - 8));
         var r = { l: x, t: y, r: x + w, b: y + h }, over = 0;
         Object.keys(cardBoxes).forEach(function(id){
           var q = cardBoxes[id], ox = Math.min(r.r, q.r) - Math.max(r.l, q.l), oy = Math.min(r.b, q.b) - Math.max(r.t, q.t);
@@ -449,13 +553,16 @@
         '</div>' +
         (why ? '<p class="rr2-rx__why">' + esc(why) + '</p>' : '');
       cardBox.hidden = false;
+      cardBox.style.width = '';
+      if(L && L.phone) setTimeout(function(){ if(!cardBox.hidden) setCam(focusIds(), true); }, 0);
       cardBox.querySelector('.rr2-rx__x').addEventListener('click', function(){ closeRx(); });
       if(!K.reduced()){ cardBox.classList.remove('is-in'); void cardBox.offsetWidth; cardBox.classList.add('is-in'); }
       placeRxCard();
     }
     function closeRx(){
-      cardBox.hidden = true; cardBox.innerHTML = '';
+      cardBox.hidden = true; cardBox.innerHTML = ''; cardBox.style.width = '';
       S.road = null; S.travel = null;
+      if(L && L.phone) setCam(focusIds(), true);
       paint(); words();
       var b = cardEl[S.at]; if(b) try{ b.focus({ preventScroll: true }); }catch(x){}
     }
@@ -652,7 +759,7 @@
       /* The one first-visit cue, at the group you are standing on, on the side where its bubble covers no card,
          no reagent pill and no name. */
       var txt = S.tab === 'step' ? 'Tap a reagent on a road' : 'Tap a start, then a target';
-      var bw = txt.length * 8.2 + 64, bh = 42;
+      var bw = Math.min(L.W - 24, txt.length * 8.2 + 64), bh = L.W < 520 ? 74 : 46;
       function at0(){
         var q = pos(S.tab === 'step' ? S.at : (S.from || 'alcohol-2'));
         if(!q || !cam) return null;
@@ -682,16 +789,115 @@
         });
         if(!best || over < best.over) best = { over: over, side: side };
       });
-      var side = best.side;
-      cue = K.cue(layer, { key: 'ochem-rr-' + S.tab, text: txt, side: side,
-        at: function(){
-          var c = at0();
-          if(!c) return [0, 0];
-          var w2 = L.cw * L.sx * cam.k * 0.75, h2 = L.ch * L.sx * cam.k * 0.75;
-          return side === 'right' ? [c[0] + w2, c[1]] : side === 'left' ? [c[0] - w2, c[1]]
-            : side === 'below' ? [c[0], c[1] + h2] : [c[0], c[1] - h2];
-        } });
-      if(!cue.show()) cue = null;
+      var sides = ['right', 'left', 'below', 'above'].sort(function(a, c){ return scoreOf(a) - scoreOf(c); });
+      function scoreOf(sd){ var r = rectFor(sd, c0, hw, hh), over = 0;
+        if(r.l < 4 || r.r > L.W - 4 || r.t < 4 || r.b > L.H - 4) over += 1e6;
+        Object.keys(cardBoxes).forEach(function(id){ var q = cardBoxes[id];
+          var ox = Math.min(r.r, q.r) - Math.max(r.l, q.l), oy = Math.min(r.b, q.b) - Math.max(r.t, q.t);
+          if(ox > 0 && oy > 0) over += ox * oy; });
+        Object.keys(pillEl).forEach(function(k){ var e = pillEl[k], x = parseFloat(e.style.left), y = parseFloat(e.style.top);
+          var w2 = e.offsetWidth || 80, h2 = e.offsetHeight || 20, q = { l: x - w2 / 2, t: y - h2 / 2, r: x + w2 / 2, b: y + h2 / 2 };
+          var ox = Math.min(r.r, q.r) - Math.max(r.l, q.l), oy = Math.min(r.b, q.b) - Math.max(r.t, q.t);
+          if(ox > 0 && oy > 0) over += ox * oy; });
+        return over;
+      }
+      var order = ['right', 'left', 'below', 'above'].sort(function(a, c){ return scoreOf(a) - scoreOf(c); });
+      var side = order[0] || best.side;
+      // nowhere beside the card is clear (a crowded part of the map): the cue goes to the emptiest corner
+      var corner = null;
+      if(best.over > 0){
+        [['below', 0.2, 0.9], ['below', 0.5, 0.9], ['below', 0.8, 0.9], ['above', 0.2, 0.08], ['above', 0.5, 0.08], ['above', 0.8, 0.08],
+         ['right', 0.04, 0.5], ['left', 0.96, 0.5], ['below', 0.12, 0.72], ['below', 0.88, 0.72]].forEach(function(c){
+          var cx = L.W * c[1], cy = L.H * c[2], r = rectFor(c[0], [cx, cy], 0, 0), over = 0;
+          if(r.l < 4 || r.r > L.W - 4 || r.t < 4 || r.b > L.H - 4) over += 1e6;
+          Object.keys(cardBoxes).forEach(function(id){
+            var q = cardBoxes[id], ox = Math.min(r.r, q.r) - Math.max(r.l, q.l), oy = Math.min(r.b, q.b) - Math.max(r.t, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy;
+          });
+          Object.keys(pillEl).forEach(function(k){
+            var e = pillEl[k], x = parseFloat(e.style.left), y = parseFloat(e.style.top), w2 = e.offsetWidth || 80, h2 = e.offsetHeight || 20;
+            var q = { l: x - w2 / 2, t: y - h2 / 2, r: x + w2 / 2, b: y + h2 / 2 };
+            var ox = Math.min(r.r, q.r) - Math.max(r.l, q.l), oy = Math.min(r.b, q.b) - Math.max(r.t, q.t);
+            if(ox > 0 && oy > 0) over += ox * oy;
+          });
+          if(over < best.over && (!corner || over < corner.over)) corner = { over: over, side: c[0], x: cx, y: cy };
+        });
+      }
+      if(corner){
+        cue = K.cue(layer, { key: 'ochem-rr-' + S.tab, text: txt, side: corner.side, at: function(){ return [corner.x, corner.y]; } });
+        if(!cue.show()) cue = null;
+        else if(covers()) { cue.hide(false); cue = null; } else return;
+      }
+      /* Shown, then measured: a cue that really covers a card, a reagent or a name moves to the next side, and
+         with nowhere clear it is not shown at all (it is a nicety, never something in the way). */
+      var sideList = order.concat(['below', 'above', 'right', 'left']);
+      var corners = [['below', 0.2, 0.86], ['below', 0.5, 0.86], ['below', 0.8, 0.86], ['above', 0.2, 0.12],
+        ['above', 0.5, 0.12], ['above', 0.8, 0.12]];
+      for(var si = 0; si < sideList.length; si++){
+        (function(sd){
+          if(cue) return;
+          var c2 = K.cue(layer, { key: 'ochem-rr-' + S.tab, text: txt, side: sd,
+            at: function(){
+              var c = at0();
+              if(!c) return [0, 0];
+              var w2 = L.cw * L.sx * cam.k * 0.75, h2 = L.ch * L.sx * cam.k * 0.75;
+              return sd === 'right' ? [c[0] + w2, c[1]] : sd === 'left' ? [c[0] - w2, c[1]]
+                : sd === 'below' ? [c[0], c[1] + h2] : [c[0], c[1] - h2];
+            } });
+          if(!c2.show()) return;
+          cue = c2;
+          if(covers()){ cue.hide(false); cue = null; }
+        })(sideList[si]);
+      }
+      // nowhere beside the group is clear: the corners of the picture, in turn
+      for(var ci = 0; ci < corners.length && !cue; ci++){
+        (function(c){
+          var c3 = K.cue(layer, { key: 'ochem-rr-' + S.tab, text: txt, side: c[0],
+            at: function(){ return [L.W * c[1], L.H * c[2]]; } });
+          if(!c3.show()) return;
+          cue = c3;
+          if(covers()){ cue.hide(false); cue = null; }
+        })(corners[ci]);
+      }
+      /* The map can be full at every one of those (a phone on a crowded group). Then the cue sits along the foot
+         of the picture: it may lie over the edge of a group card, but never over a reagent, which is what it
+         names, and it goes for good at the first tap. */
+      if(!cue){
+        var shortTxt = S.tab === 'step' ? 'Tap a reagent' : 'Tap a start';
+        var spots = [[0.5, 0.985, 'above'], [0.26, 0.985, 'above'], [0.74, 0.985, 'above'],
+          [0.5, 0.015, 'below'], [0.26, 0.015, 'below'], [0.74, 0.015, 'below']];
+        for(var fi = 0; fi < spots.length && !cue; fi++){
+          (function(sp){
+            var c4 = K.cue(layer, { key: 'ochem-rr-' + S.tab, text: shortTxt, side: sp[2],
+              at: function(){ return [L.W * sp[0], L.H * sp[1]]; } });
+            if(!c4.show()) return;
+            cue = c4;
+            if(covers()){ cue.hide(false); cue = null; }
+          })(spots[fi]);
+        }
+      }
+    }
+    // what the cue's bubble really covers, measured once it is on the picture
+    function covers(){
+      var b = layer.el.querySelector('.tk2-cue');
+      if(!b) return false;
+      var a = b.getBoundingClientRect(), host = box.getBoundingClientRect();
+      if(a.left < host.left - 1 || a.right > host.right + 1 || a.top < host.top - 1 || a.bottom > host.bottom + 1) return true;
+      return [].slice.call(box.querySelectorAll('.rr2-card, .rr2-pill')).some(function(e){
+        if(!e.getClientRects().length) return false;
+        var x = e.getBoundingClientRect();
+        return !(a.right <= x.left || x.right <= a.left || a.bottom <= x.top || x.bottom <= a.top);
+      });
+    }
+    function coversPill(){
+      var b = layer.el.querySelector('.tk2-cue');
+      if(!b) return false;
+      var a = b.getBoundingClientRect();
+      return [].slice.call(box.querySelectorAll('.rr2-pill')).some(function(e){
+        if(!e.getClientRects().length) return false;
+        var x = e.getBoundingClientRect();
+        return !(a.right <= x.left || x.right <= a.left || a.bottom <= x.top || x.bottom <= a.top);
+      });
     }
     function hideCue(){ if(cue){ cue.hide(true); cue = null; } }
     function hideCueQuiet(){ if(cue){ cue.hide(false); cue = null; } }
