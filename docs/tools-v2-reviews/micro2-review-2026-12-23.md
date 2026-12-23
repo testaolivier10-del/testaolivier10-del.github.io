@@ -121,3 +121,111 @@ step carry the depth.
 ## Which must fixes touch content or numbers
 Must fixes 1 and 2 change generated option sets (content, not numbers): a recheck of those two steps only (the option
 read and the pattern counts). Must fix 3 is layout only.
+
+## Recheck (2026-12-23)
+Head f533ecdf0. Own scripts and arithmetic (not committed, not the builder's tests); no code changed. The builder's
+four tests were also rerun: 20 pass.
+
+**Must fixes: M1 PASS, M2 PASS, M3 PASS.** Three new option-pattern leaks over the 40% bar (N1 to N3) are found by
+guessers the depth test does not have (stem echo, a single word only the key has, the odd one out by opening words).
+They are the same kind of fault as M1 and M2, so the verdict stays **BLOCK** until they are fixed: content only, small.
+
+### M1, least cost (300 problems: 150 bakery, 150 car wash)
+- Each option read as input × reason by my own classes; the key recomputed from the stem (MPL ÷ wage against MPK ÷
+  rent): exactly one option right reason and all in all 300 (46 equal cases keyed "neither"/"keep this mix"), labor
+  and capital each named twice, neither once, both numeric steps right. 0 faults.
+- Guessers against the key: input named once 15%, named twice 21%, reason class rarest 15% / most common 21%, each
+  length rank 16 to 24%, word overlap highest 31% / lowest 4%, odd connector 26%, odd or common opening 18 to 21%,
+  "per dollar" without "same" 38%, no absolute 20%. All under 40%. (Picking between the two "per dollar" options is
+  42%, but that is knowing the rule, not a pattern.)
+- Note, not a fault: in 69% of the unequal problems the keyed input also has the larger MP, so "larger MP, rule
+  wording" finds the key 59%. Only a student who already picks the rule wording gains; draw a few more problems where
+  the input with the smaller MP wins per dollar if the pool allows.
+
+### M2, who pays a tax (300 problems)
+- Key recomputed from Qd = a − bP, Qs = c + dP (buyers' share d ÷ (b + d)); p0 and pb steps recomputed: 0 wrong.
+  Exactly one option right reason and all in all 300 (74 even splits); buyers and sellers each named twice, "evenly"
+  once, in every problem.
+- Guessers: side named once 25%, twice 19%, word overlap highest 19% / lowest 36%, length ranks 14 to 28%, odd
+  connector 25%, no absolute 24%. The doubled-side leak is gone.
+- **N4 (should fix): the word "elastic".** "Pick an option with the word elastic and no always or whatever" finds the
+  key 59% (1,500 seeds: the even key always says "equally elastic", and the side key says "less elastic" 70% of the
+  time against 51% for the other side's elasticity option). Choosing between the elasticity-reason options by meaning
+  alone is 46%, which is knowing the concept. Fix: in each problem give both sides' elasticity options the same form
+  ("less elastic" or "responds less to price"), and give the even key a "respond equally to price here" form half the
+  time.
+
+### M3, world price tag (390 and 1440, light and dark; 25 tariff and 15 quota states, plus free trade)
+- 390: in every binding tariff and quota state the tag "World $x" is centred on the green world line (within 1 px)
+  and on no domestic price line. Screenshots read (tariff $1 and quota 20 on $2.50, light and dark). PASS.
+- **N7 (should fix, layout): the same fault at 1440.** The tag sits above the knob, 37 px up, which is on the purple
+  domestic line whenever that line is about $1 above the world price: world $2.50 with a tariff of $1 ("World $2.50"
+  drawn on the $3.50 "World + tariff" line, light and dark), quota 30 and 40 on $2.50; 11 of 50 states. Fix
+  (`microeconomics/assets/tools/surplus-lab.js` line 194): drop `Gm.phone &&` from `tagSide`, so the tag goes left on
+  the green line at every width. Tried in the browser only (not committed): 11 states become 2, both quotas that barely
+  bind (domestic price within 8 px of the world line, where any tag on the green line touches both), and no curve or
+  area label is covered.
+
+### New content: 200 exports, 200 import quotas, 200 monopsony minimum wages
+- **Exports (200):** from the legend (D and S intercepts, P_E and Q_E, P_W): Q_D and Q_S at the world price, exports
+  Q_S − Q_D, gain ½ × exports × (P_W − P_E), the shade key, P_W above P_E always: 0 wrong.
+- **Import quotas (200):** schedules checked straight from every table row; P where Q_D − Q_S = quota, quota rent
+  (P − P_W) × quota, deadweight loss as the two triangles, every quota binding, P below the no-trade price and always a
+  table row, licenses free in every stem, no listed mistake equal to its key: 0 wrong. The rent-who key is the license
+  holders in all 200.
+- **Monopsony minimum wage (200, 100 a context):** MFC of the asked worker, monopsony hiring, hiring with the minimum
+  and the wage bill all recomputed by profit maximization over the table (cost = workers × the larger of the minimum and
+  the supply wage, ties hired): 0 wrong. Effect step: exactly one right option in all 200; guessers 25 to 31%.
+- **Teaching gap (should fix): yes.** Employment rises in 200 of 200: the minimum is the competitive wage in 127 and
+  strictly between in 73, so a student drilled here learns "a minimum wage always raises monopsony employment", while
+  Explore's knob goes past the competitive wage (minimum $22 there: 16 hired). The "falls" options are never the key,
+  so after two problems the direction is known. Exact extension in `genMono`
+  (`microeconomics/assets/tools/math/factor-lab.js`): about 2 in 5 minimum-wage problems take `mw` above
+  `rows[res.hire - 1].mrp` (the MRP of the monopsony's last worker) and at most the table's largest MRP, kept only if
+  `monopsony(mw, m).hire` is at least 1 and below `res.hire`. Then the firm hires the workers whose MRP is at least the
+  minimum (fewer than before and fewer than the competitive number), the bill is hire × `mw`, and the hiring mistakes
+  are `res.hire` (no minimum) and `supAt` (willing to work, but MRP below the minimum). The effect step becomes the
+  same two-by-two in every minimum-wage problem: {rises, falls} × {"because MFC drops to the minimum wage", "because
+  the minimum wage is above the MRP of some workers it hired before"}. The key is rises + MFC in the present range and
+  falls + above-MRP in the new one, so both reasons are in every problem, the direction varies, and each case has one
+  defensible answer ("MFC drops" is false once the minimum is above the old MFC of the last worker; "above the MRP" is
+  false at or below the competitive wage). Validator: the same profit-maximizing recount, and the direction from
+  hire with the minimum against hire without.
+
+### New problems in the steps the pattern test forced, and two more (my guessers, 300 seeds a kind and context)
+- **N1 (must fix, 40% rule): Tariffs, quota, step `rent-who`: the key is the only option that echoes the stem.** The
+  stem says the licenses go "free to a few importers"; the key always names the importers or license holders, and no
+  distractor uses a stem word ("import", "licenses"): stem echo finds it 100% (125 of 125). Shown: "The importers who
+  hold the licenses" against government, domestic buyers, domestic producers. Fix: two distractors echo the stem too,
+  for example "The government, which issues the import licenses" and "Domestic buyers of the imported units, through a
+  lower price".
+- **N2 (must fix, 40% rule): Free trade, step `who` (imports and exports): the key is the only option with "lose".**
+  Its "gain more than … lose" wording finds it 100% (887 import and 613 export problems); naming both producers and
+  consumers finds it 50% (exports) and 42% (imports). Shown (exports): "Domestic producers gain more than domestic
+  consumers lose" against "consumers gain from buying from sellers around the world", "both come out ahead", "total
+  surplus falls since buyers buy fewer units". Fix: replace the "gain from the world" distractor with the reversed
+  comparison ("Domestic consumers gain more than domestic producers lose" for exports; the mirror for imports) and word
+  the total-falls distractor "Total surplus falls, since domestic consumers lose more than domestic producers gain"
+  (mirror for imports). Then three options say "lose" and three name both groups, and all three distractors stay false.
+- **N3 (must fix, 40% rule): Externality lab, DWL step `point`: the odd opening is the key 48%.** Each option draws its
+  own wording frame ("It narrows to a point at …", "Its tip is at …", "Tip at …; $x tall at …"); the key takes "Its
+  tip" 46% of the time against 27% for distractors, and in the 1-1-2-2 pattern (1,060 of 1,500) the key is a singleton
+  86% of the time. Same in all four contexts. Fix: one frame per problem for all four options. The policy step `fix`
+  has the same odd-frame effect, 45% (mill) and 46% (music) with "A tax on producers for each unit" against "A
+  per-unit …"; the same fix applies (the key is fixed per context there anyway, as the first review accepted).
+- Economics read, no second defensible answer: externality comparison (two-by-two of more or less by "leaves out" or
+  "includes" the external cost or benefit; right for costs and benefits), the DWL two-by-two (tip at the efficient
+  quantity, the whole external amount tall at the market quantity: right for a constant per-unit externality), factor
+  firm (supply of workers falls, so the wage rises and the firm moves along its MRP; balanced) and chain (MRP, not MP;
+  labor demand, not supply; balanced), subsidy why (the extra units cost more than they are worth to buyers). All right.
+- Should fix, wording: the DWL `point` feedback says "the social and private curves meet at the efficient quantity".
+  With a constant per-unit externality MSC and MPC (or MSB and MPB) are parallel and never meet. Say "the social cost
+  curve and demand meet" (negative) or "the social benefit curve and supply meet" (positive).
+- Minor: the subsidy `why` key never says "subsidy" while the three distractors do (the option least like the stem is
+  the key 93%). It is a reverse cue, so the risk is low; "The subsidy adds units whose cost exceeds their value to
+  buyers" removes it. Its softer distractor "The government spends money on the subsidy" is a true fact, not a wrong
+  reason. Keep only the "every dollar … is lost to society" form.
+
+### Vaccines (a look, no count)
+The scene reads "58 with a shot; ringed: helped by neighbors' shots" (phone: "58 shots; ringed: helped"). There is no
+count on the ring now, and it reads as a picture. Fine.
