@@ -766,3 +766,14 @@ a.mode-card .go{font:900 14px var(--font-ui);color:var(--accent-ink, var(--accen
 #quizScreen.nr-flat .nr-bar .jump-row{flex:1 1 100%;margin:0;}
 #quizScreen.nr-flat .quiz-main{width:auto;max-width:none;}
 
+
+/* A timed exam on a phone (owner 2026-12-23): the time stays in sight under the exam bar, and the notes and keyboard
+   cards are out of the way. */
+@media (max-width:900px){
+  #quizScreen:not(.nr-flat) :is(.r3-notes,.r3-kbd){display:none;}
+  #quizScreen:not(.nr-flat) .quiz-side{display:contents;}
+  #quizScreen:not(.nr-flat) #timerBar{order:-3;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nr-bar-h,56px));z-index:19;margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--white);box-shadow:var(--lift);}
+  #quizScreen:not(.nr-flat) .quiz-side > .progress-row{order:-2;}
+  #quizScreen:not(.nr-flat) .quiz-side > .progress-track{order:-1;margin-bottom:12px;}
+  #quizScreen:not(.nr-flat) .quiz-side > :is(.jump-row,.nav-row){order:3;margin-top:14px;}
+}

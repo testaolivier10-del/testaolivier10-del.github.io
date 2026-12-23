@@ -186,6 +186,9 @@ input.pp-sel{padding:10px 14px}
 /* A phone session hides the tab bar, which sat on top of Previous and Next (2026-12-15); End session, Exit and the
    header are the ways out, as on the exam page. It comes back on the results. */
 @media (max-width:640px){
+  /* The course banner steps back too, so the question is on the first screen (owner 2026-12-23; NREMT did already). */
+  body:has(.pp-wrap [data-view="session"]) .band,
+  body:has(#practiceSession:not([hidden])) .band{display:none}
   body:has(.pp-wrap [data-view="session"]) .bottom-nav,
   body:has(#practiceSession:not([hidden])) .bottom-nav,
   body:has(.pp-wrap):has(#quizScreen:is([style*="block"],[style*="grid"])) .bottom-nav{display:none}

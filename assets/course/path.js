@@ -304,7 +304,7 @@
   }
   /* ---------- one stop, in the side card of the Path page ---------- */
   var KINDLBL = { topic: 'Lesson', skill: 'Skill', mix: 'Practice', review: 'Mixed review', test: 'Unit test', exam: 'Practice exam', frq: 'Free response' };
-  function UW(){ return D.x3 ? 'chapter' : 'unit'; }
+  function UW(){ return D.kind === 'ap' ? 'unit' : 'chapter'; }
   function isSkill(t){ return !!(t && U[t.u] && U[t.u].label === 'Skills'); }
   function stopKind(s){ return s.kind === 'topic' ? (isSkill(BY[s.id]) ? 'skill' : 'topic') : s.kind === 'day' || s.kind === 'finish' ? 'exam' : s.kind; }
   function stopTitle(s){ return s.kind === 'topic' ? tName(BY[s.id]) : s.title; }
@@ -696,7 +696,7 @@
     if(id === 'how'){
       // Owner 2026-12-08: how are you using LevlPrep (docs/guided-path.md, "Course home round 4").
       var hw = SU.how === 'self' ? (SU.learn ? 'learn' : SU.unsure ? 'unsure' : 'self') : SU.how;
-      body = '<p class="lp-q">How are you using LevlPrep?</p><div class="lp-opts">' + [['class', 'Alongside my class', 'Your path follows the unit your class is on.', ICON.cls], ['self', D.exam.date ? 'On my own for the ' + D.exam.label : 'On my own, with a date', 'Every topic done before exam prep starts.', ICON.self], ['learn', 'Just learning', 'Course order, no deadline.', ICON.book], ['cram', 'Cramming for a test', 'A short path to a class test or the exam, weakest topics first.', ICON.bolt], ['unsure', 'Not sure', 'Course order. Change it any time.', ICON.arrow]].map(function(o){
+      body = '<p class="lp-q">How are you using LevlPrep?</p><div class="lp-opts">' + [['class', 'Alongside my class', 'Your path follows the ' + UW() + ' your class is on.', ICON.cls], ['self', D.exam.date ? 'On my own for the ' + D.exam.label : 'On my own, with a date', 'Every topic done before exam prep starts.', ICON.self], ['learn', 'Just learning', 'Course order, no deadline.', ICON.book], ['cram', 'Cramming for a test', 'A short path to a class test or the exam, weakest topics first.', ICON.bolt], ['unsure', 'Not sure', 'Course order. Change it any time.', ICON.arrow]].map(function(o){
         return '<button type="button" class="lp-opt" data-how="' + o[0] + '" aria-pressed="' + (hw === o[0]) + '"><span class="ic">' + o[3] + '</span><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
       canNext = !!SU.how;
     }
@@ -721,8 +721,9 @@
     else if(id === 'deadline'){
       var opts = D.exam.date ? [['exam', 'The ' + D.exam.label + ' (' + niceDate(D.exam.date) + ')'], ['date', 'A different date'], ['none', 'No deadline']] : [['date', 'Pick a date'], ['none', 'No deadline']];
       body = '<p class="lp-q">Is there a deadline?</p><div class="lp-ch">' + opts.map(function(o){ return '<button type="button" data-dl="' + o[0] + '" aria-pressed="' + (SU.dl === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
-        (SU.dl === 'date' ? '<label class="lp-sub" for="lpDate">Your ' + esc(D.exam.label) + ' date</label><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.date || isoIn(60)) + '">' : '') +
+        (SU.dl === 'date' ? '<label class="lp-sub" for="lpDate">Your ' + esc(D.exam.label) + ' date</label><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.date || '') + '">' : '') +
         '<p class="lp-sub">This sets your weekly goal and pace. Nothing locks.</p>';
+      canNext = SU.dl !== 'date' || !!SU.date;
     }
     if(id === 'what') body = '<p class="lp-q">What is the test?</p><div class="lp-opts">' + [['test', 'A class test', 'A ' + UW() + ' test or quiz on a few topics.'], ['exam', 'The ' + D.exam.label, 'The whole course, weakest topics first.']].map(function(o){
       return '<button type="button" class="lp-opt" data-ck="' + o[0] + '" aria-pressed="' + (SU.ckind === o[0]) + '"><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
@@ -738,11 +739,13 @@
   }
   function bindSetup(){
     var id = suSteps()[SU.i];
-    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ var h = b.getAttribute('data-how'); SU.learn = h === 'learn'; SU.unsure = h === 'unsure'; SU.how = h === 'class' ? 'class' : h === 'cram' ? 'cram' : 'self'; /* cramming builds the path (owner 2026-12-14; it replaces the cram kit) */ if(SU.learn || SU.unsure) SU.dl = 'none'; else if(h === 'self' && D.exam.date && SU.dl === 'none') SU.dl = 'exam'; stepSetup(); }; });
+    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ var h = b.getAttribute('data-how'); SU.learn = h === 'learn'; SU.unsure = h === 'unsure'; SU.how = h === 'class' ? 'class' : h === 'cram' ? 'cram' : 'self'; /* cramming builds the path (owner 2026-12-14; it replaces the cram kit) */ if(SU.learn || SU.unsure) SU.dl = 'none'; else if(h === 'self' && SU.dl === 'none') SU.dl = D.exam.date ? 'exam' : 'date'; stepSetup(); }; });
     $$('[data-hrs]', mod).forEach(function(b){ b.onclick = function(){ SU.hrs = b.getAttribute('data-hrs'); stepSetup(); }; });
     $$('[data-sty]', mod).forEach(function(b){ b.onclick = function(){ SU.style = b.getAttribute('data-sty'); stepSetup(); }; });
     $$('[data-start]', mod).forEach(function(b){ b.onclick = function(){ SU.start = b.getAttribute('data-start'); stepSetup(); }; });
     $$('[data-dl]', mod).forEach(function(b){ b.onclick = function(){ SU.dl = b.getAttribute('data-dl'); stepSetup(); }; });
+    // A date was promised, so Next waits for one (owner 2026-12-23).
+    var dt = id === 'deadline' && $('#lpDate', mod); if(dt) dt.oninput = dt.onchange = function(){ SU.date = dt.value; var nx = $('[data-act="sunext"]', mod); if(nx) nx.disabled = !dt.value; };
     $$('[data-ck]', mod).forEach(function(b){ b.onclick = function(){ SU.ckind = b.getAttribute('data-ck'); stepSetup(); }; });
     var map = id === 'known' ? SU.known : SU.covered;
     $$('[data-unit]', mod).forEach(function(c){ c.onchange = function(){ var ui = +c.getAttribute('data-unit'); T.forEach(function(t){ if(t.u === ui && t.id !== SU.anchor){ if(c.checked) map[t.id] = 1; else delete map[t.id]; } }); stepSetup(); }; });
@@ -869,6 +872,7 @@
     // A unit section opened by tap (or by the browser's find in page) draws its stops then.
     document.addEventListener('toggle', function(e){ var d = e.target; if(d && d.classList && d.classList.contains('lp-u') && d.open) drawUnit(d); }, true);
     if($('#lpHome')) maybeCheckin();
+    openExam();
     // A class list arrives after sign-in (assets/class/class-student.js): redraw once it is there.
     if($('#lpHome')) [2500, 7000].forEach(function(ms){ setTimeout(function(){ if(myClass()) renderAll(); }, ms); });
     renderAll();
@@ -882,6 +886,14 @@
     // The ochem textbook marks a section read on the page itself (no storage event in the same tab).
     if(BOOK) document.addEventListener('levl:bookread', function(){ readProgress(); renderBook(); });
     var rt, lw = window.innerWidth; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(window.innerWidth !== lw && $('#lpHome')){ lw = window.innerWidth; $$('#lpUnits details.lp-u[open]').forEach(drawUnit); } }, 150); });
+  }
+  /* An exam left open: one card at the top of the course home (owner 2026-12-23, assets/open-work.js). */
+  function openExam(){
+    var h = $('#lpHome'), k = null;
+    try{ k = D.exams && localStorage.getItem(KEY === 'nremt' ? 'nremt_inprogress_exam' : KEY + '_exam_run_v1'); }catch(e){}
+    if(!h || !k) return;
+    var s = document.createElement('script'); s.src = '/assets/open-work.js';
+    s.onload = function(){ window.LevlOpenWork.examCard(h, KEY, abs('')); }; document.head.appendChild(s);
   }
   window.LevlPath = { course: KEY, open: function(){ if(D) openSetup(); } };
   fetch('/assets/path/' + KEY + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){

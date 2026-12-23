@@ -396,7 +396,8 @@
 
   function begin(mode, steps){
     session = { mode: mode, label: CLS ? CLS.title : mode === 'retry' ? 'Retrying your misses' : GO && GO.label ? GO.label : setLabel(), steps: steps, i: 0, results: [], firstTry: {}, tries: {}, retry: mode === 'missed' || mode === 'retry', finished: false };
-    session.total = itemCount(steps);
+    if(GO && GO.track) GO.track.begin(session);
+    session.total = itemCount(session.steps);
     app.setAttribute('data-pp-total', session.total);
     app.classList.toggle('pp-defer', !!(GO && GO.defer));
     view('session');
@@ -444,7 +445,7 @@
   function answered(q, res){
     if(CLS) CLS.answer(q, res);
     session.tries[q.id] = (session.tries[q.id] || 0) + 1;
-    if(!(q.id in session.firstTry)){ session.firstTry[q.id] = res.correct; session.results.push({ q: q, correct: res.correct, score: res.score, pick: res.pick }); }
+    if(!(q.id in session.firstTry)){ session.firstTry[q.id] = res.correct; session.results.push({ q: q, correct: res.correct, score: res.score, pick: res.pick }); if(GO && GO.track) GO.track.answer(q, res); }
     progress();
   }
   function stepDone(step){
@@ -474,6 +475,7 @@
   function finish(){
     if(!session || session.finished) return;
     session.finished = true;
+    if(GO && GO.track) GO.track.end();   // a set left before this comes back: assets/open-work.js
     if(GO && GO.defer){ goKeep(app.querySelector('.mac-pr-stage')); app.classList.remove('pp-defer'); }
     if(CLS && CLS.done(session.results)) return;
     var res = session.results, right = res.filter(function(r){ return r.correct; }).length;
@@ -512,6 +514,7 @@
       more:
       LevlStudy.bars('Skill categories', byPractice.map(function(x){ var p = PRACTICE[x.key]; return { label: x.key + (p ? '. ' + p.name : ''), c: x.c, n: x.n }; })) +
       '',
+      keptN: GO && GO.defer ? GO.kept.querySelectorAll('[data-qid]').length : 0,
       kept: GO && GO.defer ? '<h2 class="cx-endp-h">All ' + res.length + ' answers, with explanations</h2><div class="pp-kept"></div>' : ''
     }) + '</div>';
     if(GO && GO.defer){ var kept = app.querySelector('.pp-kept'); if(kept) kept.appendChild(GO.kept); GO.kept = document.createDocumentFragment(); }
@@ -539,11 +542,12 @@
   }
   var hookApi = {
     matches: matches,
+    order: function(steps){ return pickOrder(steps, true); },
     run: function(o){
       var steps = goSteps(o);
       if(!steps.length) return false;
       var picked = take(o.order ? o.order(steps) : pickOrder(steps, true), o.count, o.pick);
-      GO = { label: o.label, defer: !!o.defer, kept: document.createDocumentFragment(), again: function(){ hookApi.run(o); } };
+      GO = { label: o.label, defer: !!o.defer, kept: document.createDocumentFragment(), track: o.track || null, again: o.again || function(){ hookApi.run(o); } };
       CLS = null;
       start(o.mode === 'missed' ? 'missed' : 'build', 0, picked);
       return true;

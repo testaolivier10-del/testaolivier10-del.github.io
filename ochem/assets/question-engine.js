@@ -374,12 +374,39 @@
     return openOnly(pool);
   }
 
+  /* "Every chapter" from the Practice panel (owner 2026-12-23): it mixes chapters. A first set takes no more than two
+     questions from any chapter, each from one not asked yet while there is one, so it finds where to start; later sets
+     let the scoring lean to weak concepts under the same kind of cap. */
+  function chapterIndex(topic){
+    var at = -1;
+    CU().MODULES.some(function(m, i){ if(m.topics.some(function(t){ return t.id === topic; })){ at = i; return true; } return false; });
+    return at;
+  }
+  function spreadPool(plan, session, pool){
+    var ch = {}, used = {}, by = {};
+    function of(t){ return ch[t] === undefined ? (ch[t] = chapterIndex(t)) : ch[t]; }
+    session.askedIds.forEach(function(id){ var q = byId(id); if(q) used[of(q.topic)] = (used[of(q.topic)] || 0) + 1; });
+    pool.forEach(function(q){ var c = of(q.topic); (by[c] = by[c] || []).push(q); });
+    var all = Object.keys(by), cap = Math.max(2, Math.ceil((plan.count || 10) / Math.max(1, CU().MODULES.length)) + (plan.first ? 0 : 1));
+    var open = all.filter(function(c){ return (used[c] || 0) < cap; });
+    if(!open.length) return pool;
+    if(plan.first){
+      var low = Math.min.apply(null, open.map(function(c){ return used[c] || 0; }));
+      open = open.filter(function(c){ return (used[c] || 0) === low; });
+      return by[open[Math.floor(Math.random() * open.length)]];
+    }
+    return open.reduce(function(l, c){ return l.concat(by[c]); }, []);
+  }
+  // Turns an adaptive plan into the one above; `first` until there is an answer to go on.
+  function spread(plan){ delete plan.maxTopicIndex; plan.spread = true; plan.first = !M().overall(); return plan; }
+
   /* The one call the session runner makes between questions. Returns the
      single best next question given everything known so far, or null when the
      filtered pool is exhausted. */
   function next(plan, session){
     var pool = poolFor(plan).filter(function(q){ return session.askedIds.indexOf(q.id) === -1; });
     if(!pool.length) return null;
+    if(plan.spread) pool = spreadPool(plan, session, pool);
 
     // 'cumulative' deliberately turns the adaptivity down: it's the "give me
     // a spread across everything I've finished" mode, and it should feel
@@ -858,6 +885,7 @@
     next: next,
     checkQuestion: checkQuestion,
     makePlan: makePlan,
+    spread: spread,
     availableCount: availableCount,
     recommendations: recommendations,
     topicsWithQuestions: topicsWithQuestions,

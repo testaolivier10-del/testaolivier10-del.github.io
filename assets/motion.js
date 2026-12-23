@@ -154,10 +154,18 @@
     });
   }
   // A streak mark and a level-up can land on one answer: queue, don't stack.
-  function celebrate(fn){
+  function celebrate(fn, line){
     var at = Math.max(Date.now() + (reduced() ? 0 : 900), busyUntil);
     busyUntil = at + 4600;
-    setTimeout(function(){ fn(); confetti(); }, at - Date.now());
+    setTimeout(function(){
+      /* On the score card the news goes into the card, never over it, and confetti needs a good score (owner 2026-12-23). */
+      var card = document.querySelector('.cx-v5'), big = card && card.getClientRects().length && card.querySelector('.cx-big');
+      if(!big){ fn(); confetti(); return; }
+      var lv = card.querySelector('.cx5-lvl');
+      if(lv && line && !lv.querySelector('.cx5-up')){ var u = document.createElement('p'); u.className = 'cx5-up'; u.setAttribute('role', 'status'); u.textContent = line; lv.appendChild(u); }
+      var of = /\/\s*(\d+)/.exec(big.textContent), n = +big.getAttribute('data-n');
+      if(of && n / +of[1] >= 0.8) confetti();
+    }, at - Date.now());
   }
 
   function confetti(){
@@ -243,11 +251,11 @@
   });
   document.addEventListener('levl:levelup', function(e){
     var d = e.detail || {};
-    celebrate(function(){ toast(d.level, d.title, d.rankChanged !== false, d.course); });
+    celebrate(function(){ toast(d.level, d.title, d.rankChanged !== false, d.course); }, 'Level up: you reached Level ' + d.level + (d.title ? ' (' + d.title + ')' : '') + '.');
   });
   document.addEventListener('levl:streak', function(e){
     var d = e.detail || {};
-    if(d.days) celebrate(function(){ streakToast(d.days); });
+    if(d.days) celebrate(function(){ streakToast(d.days); }, d.days + ' days in a row.');
   });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchBars);

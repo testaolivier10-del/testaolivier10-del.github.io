@@ -1027,6 +1027,8 @@ ${tail({ depth, section: '' })}
     const content = ['questions', 'contexts', 'problems', 'datasets', 'scenarios'].reduce((n, k) => n + (out[k] ? out[k].length : 0), 0);
     if (!topicLive(d.topic) || !content) return { slug: d.slug, live: false, arrives };
     out.live = true;
+    // The studio tools print these two as they come, so their $...$ is set here (it showed as raw code).
+    for (const k of ['intro', 'howItWorks']) if (typeof out[k] === 'string' && out[k].includes('$')) out[k] = toolMath(out[k]);
     out.units = Object.fromEntries([...used].filter(t => map.topicById(t)).map(t => [t, map.topicById(t).chapter]));
     return out;
   }

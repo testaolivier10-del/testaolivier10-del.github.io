@@ -156,18 +156,20 @@
 
   /* "Did you mean": the query with each word nothing contains swapped for the nearest word the index does
      contain, or '' when there is no close one. Near is one edit for 4 or 5 letters and two for longer words,
-     a swap of neighbours counting as one; ties go to the same first letter, then the commoner word. Only run
+     a swap of neighbours counting as one; ties go to the same first letter, then a glossary term ("aortic
+     disection" means dissection, not direction), then the commoner word. Only run
      when a search finds nothing, and the word list is kept until the index grows. */
   var wordsOf = { key: '', list: null };
   function vocabulary(index) {
     var key = index.length + '|' + (index.length ? index[0].heading + '|' + index[index.length - 1].heading : '');
     if (wordsOf.key === key && wordsOf.list) return wordsOf.list;
-    var n = Object.create(null);
+    var n = Object.create(null), g = Object.create(null);
     for (var i = 0; i < index.length; i++) {
       var m = (String(index[i].heading || '') + ' ' + String(index[i].text || '')).toLowerCase().match(/[a-z]{4,}/g) || [];
       for (var j = 0; j < m.length; j++) n[m[j]] = (n[m[j]] || 0) + 1;
+      if (index[i].kind === 'Glossary') (String(index[i].heading || '').toLowerCase().match(/[a-z]{4,}/g) || []).forEach(function (w) { g[w] = 1; });
     }
-    wordsOf = { key: key, list: n };
+    wordsOf = { key: key, list: n, terms: g };
     return n;
   }
   function edits(a, b, max) {
@@ -200,7 +202,7 @@
         if (w.indexOf(t) !== -1) return t; // part of a real word: the search already matches it
         var d = edits(t, w, max);
         if (d > max) continue;
-        var s = d * 10 + (w[0] === t[0] ? 0 : 5) - Math.min(4, Math.log(words[w] + 1));
+        var s = d * 10 + (w[0] === t[0] ? 0 : 5) - Math.min(4, Math.log(words[w] + 1)) - (wordsOf.terms[w] ? 4 : 0);
         if (s < score) { score = s; pick = w; }
       }
       if (pick) changed = true;
@@ -209,7 +211,19 @@
     return changed && rank(index, out, { limit: 1 }).length ? out : '';
   }
 
+  /* The course a question names ("how do i pass the nremt"), offered when nothing matches it: { name, href } or null. */
+  function courseNamed(query, courses) {
+    var q = ' ' + String(query).toLowerCase().replace(/[^a-z0-9&]+/g, ' ') + ' ', best = null, top = 0;
+    (courses || []).forEach(function (c) {
+      var words = (String(c.label || '') + ' ' + c.name + ' ' + (c.aliases || []).join(' ')).toLowerCase().replace(/[^a-z0-9&]+/g, ' ').split(' ');
+      var n = words.filter(function (w, i) { return (w.length > 3 || w === 'emt' || w === 'a&p') && !/^(exam|prep|course|college|with)$/.test(w) && words.indexOf(w) === i && q.indexOf(' ' + w + ' ') > -1; }).length;
+      if (n > top) { top = n; best = c; }
+    });
+    return best && { name: best.name, href: '/' + best.base };
+  }
+
   window.LevlSearch = {
+    courseNamed: courseNamed,
     suggest: suggest,
     escapeHtml: escapeHtml,
     tokenize: tokenize,
