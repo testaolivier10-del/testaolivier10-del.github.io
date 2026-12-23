@@ -42,7 +42,7 @@ test('series-lab: partial sums match the geometric closed form, and the gallery 
   assert.ok(near(S.partial(g('p2').a, 1, 200000).pop(), Math.PI ** 2 / 6, 1e-5));
   // every gallery entry: a verdict, a best test that settles it, all six tests on its board
   for (const e of S.GALLERY) {
-    assert.deepEqual(Object.keys(e.board).sort(), ['alt', 'direct', 'integral', 'limit', 'nth', 'ratio']);
+    assert.deepEqual(Object.keys(e.board).sort(), ['alt', 'direct', 'geo', 'integral', 'limit', 'nth', 'p', 'ratio']);
     assert.equal(e.board[e.best][0], 'works', e.id);
     if (e.verdict === 'div') assert.equal(e.sum, null, e.id);
   }
@@ -122,4 +122,60 @@ test('series-lab: the validator catches planted mistakes', () => {
 
 test('series-lab: the shipped data passes its validator', () => {
   assert.deepEqual(check(data, loadMap()), []);
+});
+
+/* Depth, clean text and fair choices (tools v2 lean round 2, 2026-12-23): every context draws from a generated pool with
+   a floor on distinct problems (the text and every step's question) and on distinct final answers (the last typed
+   answer) over 2,000 seeds; no string a student reads carries a TeX slip ("- -", "+ -", a 1 coefficient, a power 1,
+   "= ≈", a bare value like NaN); no choice step offers two options that read the same, and the keyed option is not
+   given away by its place or by being the longest or the shortest more than half the time. Review fixes (2026-12-23):
+   the fair-choice counts are pooled per context (ctx.id), not per kind, by visible length (entities decoded), and the
+   key may be the only longest or the only shortest option at most 40% of the time. */
+const DEPTH_FLOORS = { partial: [800, 40], geometric: [700, 350], nth: [600, 50], integral: [220, 95], comparison: [550, 18], alternating: [400, 230], ratio: [150, 45], mixed: [780, 240], absolute: [240, 1], interval: [600, 400] };
+const strip = s => String(s).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const texOf = s => { const o = []; String(s).replace(/<annotation[^>]*>([\s\S]*?)<\/annotation>/g, (m, t) => { o.push(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')); }); return o; };
+const SLIPS = [[/[-−]\s*[-−]/, 'double minus'], [/\+\s*[-−]/, '+ -'], [/(^|[^\d.\w}])1\s*(?:[a-z](?![a-z])|\\ln|\\sin|\\cos|\\sqrt|\\arctan|\\left\()/, '1 coefficient'], [/e\^\{1\}|\^\{1\}(?![\d])|\^1(?![\d.\/])/, 'power 1'], [/=\s*≈|= \\approx/, '= ≈'], [/\\frac\{[^{}]*\}\{1\}/, 'over 1']];
+test('series-lab' + ': every context has depth in problems and in final answers', () => {
+  const D = runtime('series-lab'), dat = JSON.parse(readFileSync(join(ROOT, 'calculus-bc', 'data', 'tools', 'series-lab' + '.json'), 'utf8'));
+  for (const ctx of dat.contexts) {
+    const probs = new Set(), finals = new Set();
+    for (let s = 1; s <= 2000; s++) {
+      const p = D.model.generate(D.M.rng(s), ctx, ctx.kind);
+      probs.add(p.text + '|' + p.steps.map(x => x.label).join('|'));
+      const typed = p.steps.filter(x => x.kind !== 'choice'), last = typed[typed.length - 1];
+      finals.add(!last ? 'none' : last.cell ? (last.cell.expr ? last.cell.expr.answer : String(Math.round(last.cell.answer * 1e6) / 1e6)) : JSON.stringify(last.interval));
+    }
+    const f = DEPTH_FLOORS[ctx.id];
+    assert.ok(f, ctx.id + ' has a floor');
+    assert.ok(probs.size >= f[0], ctx.id + ': ' + probs.size + ' distinct problems, floor ' + f[0]);
+    assert.ok(finals.size >= f[1], ctx.id + ': ' + finals.size + ' distinct final answers, floor ' + f[1]);
+  }
+});
+test('series-lab' + ': no TeX slips, no repeated options, keys not given away by place or length', () => {
+  const D = runtime('series-lab'), dat = JSON.parse(readFileSync(join(ROOT, 'calculus-bc', 'data', 'tools', 'series-lab' + '.json'), 'utf8')), st = {};
+  for (const ctx of dat.contexts) for (let s = 1; s <= 600; s++) {
+    const p = D.model.generate(D.M.rng(s), ctx, ctx.kind), strs = [p.text, ...(p.solution || [])];
+    for (const x of p.steps) {
+      strs.push(x.label, x.hint || '', ...(x.options || []), ...(x.why || []));
+      if (x.cell) (x.cell.mistakes || []).forEach(m => strs.push(m.why || ''));
+      if (x.kind === 'choice') {
+        const P = x.options.map(strip), L = P.map(q => q.length), k = ctx.id + ':' + x.key, o = st[k] || (st[k] = { n: 0, long: 0, short: 0, pos: {} });
+        assert.equal(new Set(P).size, P.length, `${ctx.id} seed ${s} step ${x.key}: two options read the same`);
+        o.n++; o.pos[x.correct] = (o.pos[x.correct] || 0) + 1;
+        const mx = Math.max(...L), mn = Math.min(...L);
+        if (L[x.correct] === mx && L.filter(v => v === mx).length === 1) o.long++;
+        if (L[x.correct] === mn && L.filter(v => v === mn).length === 1) o.short++;
+      }
+    }
+    for (const t of strs) {
+      assert.ok(!/NaN|undefined|Infinity|\bnull\b/.test(strip(t)), `${ctx.id} seed ${s}: a bad value in "${strip(t).slice(0, 80)}"`);
+      for (const tt of texOf(t)) for (const [re, name] of SLIPS) assert.ok(!re.test(tt), `${ctx.id} seed ${s}: ${name} in ${tt}`);
+    }
+  }
+  for (const [k, o] of Object.entries(st)) {
+    assert.ok(o.long / o.n <= 0.4, `${k}: the key is the longest option ${Math.round(100 * o.long / o.n)}% of the time`);
+    assert.ok(o.short / o.n <= 0.4, `${k}: the key is the shortest option ${Math.round(100 * o.short / o.n)}% of the time`);
+    const places = Object.keys(o.pos).length; assert.ok(places >= 2, `${k}: the key is always in one place`);
+    for (const c of Object.values(o.pos)) assert.ok(c / o.n <= 0.6, `${k}: one place holds the key ${Math.round(100 * c / o.n)}% of the time`);
+  }
 });

@@ -122,7 +122,7 @@
     if(k === 1){
       var a1 = r.pick([1, 2, -1]), c1 = r.pick([1, -1, 2, 0]);
       return { s: a1 + '*x*y + ' + c1, tex: poly([[a1, 'xy'], [c1, '']]), f: function(x, y){ return a1 * x * y + c1; },
-        at: function(x, y){ return (a1 === 1 ? '' : a1 === -1 ? '-' : tn(a1) + ' \\cdot ') + pn(x) + ' \\cdot ' + pn(y) + (c1 ? (c1 < 0 ? ' - ' : ' + ') + tn(Math.abs(c1)) : ''); } };
+        at: function(x, y){ return (a1 === 1 ? '' : a1 === -1 ? '-' : tn(a1) + ' \\cdot ') + (a1 === -1 && x === 0 ? '(0)' : pn(x)) + ' \\cdot ' + pn(y) + (c1 ? (c1 < 0 ? ' - ' : ' + ') + tn(Math.abs(c1)) : ''); } };
     }
     if(k === 2){
       var b2 = r.pick([1, -1, 2]);
@@ -201,20 +201,23 @@
 
   /* ------------------------------------------------ model (in a context) */
   var MODELS = [
-    { id: 'cool', who: 'A cup of tea', v: 'H', t: 't', unit: 'minutes', q: 'its temperature in degrees Celsius', k: [0.1, 0.2, 0.25], A: [20, 22, 25], y0: [80, 90, 95], h: [1, 2, 0.5],
+    { id: 'cool', who: 'A cup of tea', v: 'H', t: 't', unit: 'minutes', q: 'its temperature in degrees Celsius', k: [0.05, 0.1, 0.2, 0.25, 0.4, 0.5], A: [15, 18, 20, 22, 24, 25], y0: [60, 70, 75, 80, 85, 90, 95, 100], h: [1, 2, 0.5],
       mk: function(k, A){ return { s: '-' + k + '*(y - ' + A + ')', tex: '-' + tn(k) + '(H - ' + A + ')', f: function(t, y){ return -k * (y - A); }, at: function(t, y){ return '-' + tn(k) + '(' + tn(y) + ' - ' + A + ')'; } }; },
       say: function(k, A){ return 'cools so that $\\frac{dH}{dt} = -' + tn(k) + '(H - ' + A + ')$, where $H$ is ' + this.q + ' and $t$ is in minutes'; } },
-    { id: 'drug', who: 'A patient on an IV drip', v: 'A', t: 't', unit: 'hours', q: 'the amount of the drug in the body in milligrams', k: [0.1, 0.2, 0.5], A: [10, 20, 40], y0: [0, 10, 30], h: [0.5, 1, 2],
+    { id: 'drug', who: 'A patient on an IV drip', v: 'A', t: 't', unit: 'hours', q: 'the amount of the drug in the body in milligrams', k: [0.1, 0.2, 0.25, 0.4, 0.5], A: [5, 8, 10, 12, 15, 20, 25, 40], y0: [0, 5, 10, 20, 30], h: [0.5, 1, 2],
       mk: function(k, R){ return { s: R + ' - ' + k + '*y', tex: R + ' - ' + tn(k) + 'A', f: function(t, y){ return R - k * y; }, at: function(t, y){ return R + ' - ' + tn(k) + ' \\cdot ' + pn(y); } }; },
       say: function(k, R){ return 'receives a drug at ' + R + ' mg per hour while the body removes it, so $\\frac{dA}{dt} = ' + R + ' - ' + tn(k) + 'A$, where $A$ is ' + this.q + ' and $t$ is in hours'; } },
-    { id: 'fish', who: 'A pond', v: 'P', t: 't', unit: 'years', q: 'the number of fish, in hundreds', k: [0.5, 0.25], A: [10, 12, 8], y0: [2, 4, 6], h: [0.5, 1],
+    { id: 'fish', who: 'A pond', v: 'P', t: 't', unit: 'years', q: 'the number of fish, in hundreds', k: [0.2, 0.25, 0.4, 0.5, 0.8], A: [8, 10, 12, 15, 20], y0: [1, 2, 3, 4, 6], h: [0.5, 1],
       mk: function(k, L){ var c = k / L; return { s: k + '*y*(1 - y/' + L + ')', tex: tn(k) + 'P\\left(1 - \\frac{P}{' + L + '}\\right)', f: function(t, y){ return k * y * (1 - y / L); }, at: function(t, y){ return tn(k) + ' \\cdot ' + pn(y) + '\\left(1 - \\frac{' + tn(y) + '}{' + L + '}\\right)'; } }; },
-      say: function(k, L){ return 'holds a population of fish with $\\frac{dP}{dt} = ' + tn(k) + 'P\\left(1 - \\frac{P}{' + L + '}\\right)$, where $P$ is ' + this.q + ' and $t$ is in years'; } }
+      say: function(k, L){ return 'holds a population of fish with $\\frac{dP}{dt} = ' + tn(k) + 'P\\left(1 - \\frac{P}{' + L + '}\\right)$, where $P$ is ' + this.q + ' and $t$ is in years'; } },
+    { id: 'save', who: 'A savings account', v: 'B', t: 't', unit: 'years', q: 'the balance in thousands of dollars', k: [0.02, 0.04, 0.05, 0.1], A: [1, 2, 3, 5], y0: [10, 20, 40, 50], h: [1, 2, 0.5],
+      mk: function(k, c){ return { s: k + '*y + ' + c, tex: tn(k) + 'B + ' + c, f: function(t, y){ return k * y + c; }, at: function(t, y){ return tn(k) + ' \\cdot ' + pn(y) + ' + ' + c; } }; },
+      say: function(k, c){ return 'earns interest and gets deposits so that $\\frac{dB}{dt} = ' + tn(k) + 'B + ' + c + '$, where $B$ is ' + this.q + ' and $t$ is in years'; } }
   ];
   function genModel(r, ctx){
     var pool = ctx.models ? MODELS.filter(function(m){ return ctx.models.indexOf(m.id) > -1; }) : MODELS;
     for(var g = 0; g < 300; g++){
-      var Mo = r.pick(pool), k = r.pick(Mo.k), A = r.pick(Mo.A), y0 = r.pick(Mo.y0), h = r.pick(Mo.h), n = 2;
+      var Mo = r.pick(pool), k = r.pick(Mo.k), A = r.pick(Mo.A), y0 = r.pick(Mo.y0), h = r.pick(Mo.h), n = r.pick([2, 2, 3]);
       if(Mo.id === 'cool' && y0 <= A) continue;
       var F = Mo.mk(k, A), rows = euler(F.f, 0, y0, h, n + 1);
       if(rows.some(function(q){ return dec(q.y) > 4 || dec(q.m) > 4; }) || rows[0].m === 0) continue;
@@ -236,7 +239,7 @@
   function famOU(r){
     var k = r.int(0, 2);
     if(k === 0){
-      var a = r.pick([1, 2, -1, -2]), b = r.pick([1, -1, 2, -2]);
+      var a = r.pick([1, 2, 3, -1, -2, -3]), b = r.pick([1, -1, 2, -2, 3]);
       return { s: a + '*x + ' + b + '*y', tex: poly([[a, 'x'], [b, 'y']]), f: function(x, y){ return a * x + b * y; },
         d2: a + ' + ' + b + '*(' + a + '*x + ' + b + '*y)', d2tex: tn(a) + (b < 0 ? ' - ' : ' + ') + (Math.abs(b) === 1 ? '' : tn(Math.abs(b))) + '\\frac{dy}{dx} = ' + poly([[a, ''], [b * a, 'x'], [b * b, 'y']]),
         f2: function(x, y){ return a + b * (a * x + b * y); },
@@ -244,14 +247,14 @@
           { expr: a + ' + ' + b, why: 'd/dx of ' + b + 'y is ' + b + '·dy/dx, not ' + b + ': replace dy/dx by the given formula.' }] };
     }
     if(k === 1){
-      var a1 = r.pick([1, 2, -1]);
+      var a1 = r.pick([1, 2, 3, -1, -2]);
       return { s: a1 + '*x*y', tex: (a1 === 1 ? '' : a1 === -1 ? '-' : tn(a1)) + 'xy', f: function(x, y){ return a1 * x * y; },
         d2: a1 + '*y + ' + a1 + '*x*(' + a1 + '*x*y)', d2tex: poly([[a1, 'y'], [a1, 'x\\frac{dy}{dx}']]) + ' = ' + poly([[a1, 'y'], [a1 * a1, 'x^2y']]),
         f2: function(x, y){ return a1 * y + a1 * a1 * x * x * y; },
         mis: [{ expr: a1 + '*y', why: 'That treats y as a constant: by the product rule, d/dx(xy) = y + x·dy/dx.' },
           { expr: a1 + '*y + ' + a1 + '*x', why: 'The product rule gives y + x·dy/dx; then replace dy/dx by ' + a1 + 'xy.' }] };
     }
-    var c2 = r.pick([1, 2, -1]);
+    var c2 = r.pick([1, 2, 3, -1, -2]);
     return { s: 'x^2 + ' + c2 + '*y', tex: 'x^2' + coef(c2, 'y', false), f: function(x, y){ return x * x + c2 * y; },
       d2: '2*x + ' + c2 + '*(x^2 + ' + c2 + '*y)', d2tex: '2x' + (c2 < 0 ? ' - ' : ' + ') + (Math.abs(c2) === 1 ? '' : tn(Math.abs(c2))) + '\\frac{dy}{dx} = ' + poly([[c2, 'x^2'], [2, 'x'], [c2 * c2, 'y']]),
       f2: function(x, y){ return 2 * x + c2 * (x * x + c2 * y); },
@@ -268,7 +271,7 @@
   }
   function genOverUnder(r, ctx){
     for(var g = 0; g < 400; g++){
-      var F = famOU(r), x0 = r.pick([0, 1, -1, 2]), y0 = r.int(-3, 3), h = r.pick([0.5, 0.25, 0.1, 1]);
+      var F = famOU(r), x0 = r.pick([0, 1, -1, 2, -2]), y0 = r.int(-3, 4), h = r.pick([0.5, 0.25, 0.1, 1, 0.2]);
       var m = F.f(x0, y0), v = F.f2(x0, y0), sgn = signOn(F, x0, y0, h);
       if(!sgn || m === 0) continue;
       var y1 = cl(y0 + m * h);
@@ -325,7 +328,7 @@
       var L = r.pick(ctx.L || [200, 500, 800, 1000, 1200]), k = r.pick(ctx.k || [0.2, 0.4, 0.5, 0.8, 1.2]);
       var F = logForm(r, k, L, V);
       if(exactDec(F.c || 0) > 6 || exactDec(F.b || 0) > 6) continue;
-      var zone = r.pick(ctx.noAbove ? [0, 0, 1] : [0, 0, 1, 2]), P0 = zone === 0 ? cl(L * r.pick([0.1, 0.2, 0.25, 0.3])) : zone === 1 ? cl(L * r.pick([0.6, 0.75, 0.8])) : cl(L * r.pick([1.2, 1.5]));
+      var zone = r.pick(ctx.noAbove ? [0, 0, 1] : [0, 0, 1, 2]), P0 = zone === 0 ? cl(L * r.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4])) : zone === 1 ? cl(L * r.pick([0.6, 0.7, 0.75, 0.8, 0.9])) : cl(L * r.pick([1.2, 1.25, 1.5]));
       var half = L / 2, maxR = F.rate(half), r0 = F.rate(P0);
       if(dec(maxR) > 3 || dec(r0) > 3) continue;
       var inc = r0 > 0, up = (P0 < half) || (P0 > L);

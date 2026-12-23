@@ -192,7 +192,7 @@ Queue (groups by course; tick when integrated):
 - [x] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
 - [x] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs
 - [x] psych2: appsych-article-studio, appsych-evidence-builder, appsych-sensation
-- [ ] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
+- [x] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
 - [x] hug2: aphug-model-studio, aphug-map-reader
 - [ ] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
 - [ ] pcalc3: pcalc-poly-rational, pcalc-vectors-matrices
