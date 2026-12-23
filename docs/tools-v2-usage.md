@@ -167,3 +167,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | hug1 fix round | 396,351 | 3,571,967 |
 | 2026-12-23 | hug1 recheck | 234,653 | 3,806,620 |
 | 2026-12-23 | psych1 fix round | 317,187 | 4,123,807 |
+| 2026-12-23 | calcbc1 fix round | 299,392 | 4,423,199 |
