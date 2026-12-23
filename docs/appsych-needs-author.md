@@ -240,3 +240,32 @@ From the tools v2 rebuild of the Brain map (`docs/tools-v2-brain-map-brief.md`),
 - **Split brain**: the picture draws the signal from both eyes through the optic chiasm to the hemisphere opposite
   the visual field, and the motor paths crossing low in the brainstem. Speech is drawn in the left hemisphere ("for
   most people" in "?").
+
+## psych-lean1-v2: Memory lab, Conditioning lab and Development rebuilt (open, 2026-12-22)
+
+From the tools v2 rebuilds (`docs/tools-v2-appsych-memory-lab-brief.md`, `-conditioning-lab-brief.md`,
+`-development-brief.md`), for the accuracy reviewer:
+
+- **Memory lab, forgetting card.** The fact card's ink opacity is the model's percent kept (20% floor), so the ink never
+  fully disappears. The model's numbers (no review 20%, days 1, 3 and 7 about 70% on day 30) are illustrative; "?" says so.
+- **Memory lab, plans.** "Explaining it from memory to a friend on days 1, 4 and 10" and "Writing out what you remember
+  on days 1, 6 and 20, then checking" are keyed as spaced retrieval practice, like flashcard self-testing. Fair?
+- **Memory lab, serial position lists of 12 and 15.** Primacy is still positions 1 to 3 and recency the last three.
+- **Conditioning lab, the CS label.** The tone is labeled CS once the association reaches 0.25 (a teaching threshold);
+  before that, "Tone: neutral".
+- **Conditioning lab, scenes.** UCRs to check: the fish "darting up to eat" (approach to food), the dog's "excitement at
+  being petted", "feeling alert from caffeine", "gripping the armrest in fear". Generalization stimuli: a coffee
+  grinder's whine for a drill's whine, a peach smoothie for mango, and so on.
+- **Conditioning lab, schedules.** The FI story "studying increases as Friday's homework check nears" is the textbook
+  approximation of a scallop, not a strict FI. The extinction question uses only clear comparisons (partial beats
+  continuous; variable beats fixed); FR against VI and the like are never asked. Schedules run 5 simulated minutes.
+- **Conditioning lab, operant stories.** "Pulls on the leash: the walk stops until the dog sits" is keyed negative
+  punishment (a pleasant thing, walking, is removed); "takes the stairs: the cramped elevator ride is avoided" negative
+  reinforcement. The classical drill records now run 6 to 12 pairings and 6 to 12 extinction trials (was 8 or 10); the
+  validator still requires recovery above the end of extinction and below the end of acquisition.
+- **Development, Piaget.** Object permanence drawn from 9 months (Piaget about 8 months; Baillargeon found expectations
+  earlier: "?" says so). The pill shows textbook ranges (7 to 11 for concrete) while the model's band runs to 12.
+- **Development, parenting grid.** A dot at exactly 5 counts as high (5 and 5 is authoritative), as the model's
+  `parentStyle` always did; a teacher might prefer the middle to read as undecided.
+- **Development, attachment drawing.** Each pattern's leaving and reunion poses are drawn small and respectful; check
+  that the disorganized reunion (comes near with the head turned away, then freezes) does not read as harm.

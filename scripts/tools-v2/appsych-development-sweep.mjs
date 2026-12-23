@@ -14,7 +14,7 @@ const agreeSrc = `window.__agree = function(){
   const take = document.querySelector('.dv2 .tk2-cause').classList.contains('is-take');
   const pills = [...document.querySelectorAll('.dv2-pill text')].map(t => t.textContent);
   if (s.tab === 'think') {
-    const a = s.shown, st = D.stageAt(D.PIAGET, a), want = a >= 20 ? 'Adult thinking' : st.name + ' (' + st.from + ' to ' + (st.to === 90 ? 'adult' : st.to) + ')';
+    const a = s.shown, st = D.stageAt(D.PIAGET, a), want = a >= 20 ? 'Adult thinking' : st.name + ' (' + X.RANGE[st.id] + ')';
     if (!pills.includes(want)) out.push('stage pill ' + pills.join('/') + ' for ' + want);
     if (!take && !cz.includes('Age ' + X.ageWords(a))) out.push('cause line ' + cz);
     if (a >= 20) { const bars = [...document.querySelectorAll('.dv2-bar')], bg = document.querySelector('.dv2-barbg'), maxH = +bg.getAttribute('height');

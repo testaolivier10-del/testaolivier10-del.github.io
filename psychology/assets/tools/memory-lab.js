@@ -301,7 +301,7 @@
         var la = L.cond === 'now' ? 'At once (you)' : 'At once', lb = L.cond === 'delay' ? 'After counting (you)' : 'After counting';
         if(g.ph){ la = L.cond === 'now' ? 'At once (you)' : 'At once'; lb = L.cond === 'delay' ? 'Counting (you)' : 'Counting'; }
         var fs = 13, wa = tw(la, fs, 800) + 16, wb = tw(lb, fs, 800) + 16, xL = xa - 8;
-        var pa = clamp(ya - 16, p.y0 - 6, p.y1 - 8), pb = clamp(yb + 16, p.y0 + 10, p.y1 + 4);
+        var pa = clamp(ya - 16, p.y0 + 10, p.y1 - 8), pb = clamp(yb + 16, p.y0 + 10, p.y1 + 4);
         if(Math.abs(pa - pb) < 26){ if(pa < pb) pb = pa + 26; else pa = pb + 26; }
         out.push(pill(xL, pa, la, 'is-now' + (L.show === 'now' ? ' is-solid' : ''), fs, 'end').svg);
         out.push(pill(xL, pb, lb, 'is-delay' + (L.show === 'delay' ? ' is-solid' : ''), fs, 'end').svg);

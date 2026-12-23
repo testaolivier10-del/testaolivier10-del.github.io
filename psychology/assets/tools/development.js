@@ -439,6 +439,8 @@
   var TABS = [{ value: 'think', label: 'Thinking', short: 'Thinking' }, { value: 'stages', label: 'Life stages', short: 'Stages' }, { value: 'attach', label: 'Attachment', short: 'Attach' }, { value: 'parent', label: 'Parenting', short: 'Parenting' }];
   var PURPOSE = { think: 'See how a person reasons at each age.', stages: 'See the social question each age brings.', attach: 'See how a toddler greets a returning parent.', parent: 'See how warmth and rules make a style.' };
   var PHASES = ['with', 'away', 'back'];
+  // Piaget's stages as textbooks print the ages (the model's bands end where the next begins)
+  var RANGE = { sensorimotor: '0 to 2', preoperational: '2 to 7', concrete: '7 to 11', formal: '12 and up' };
   var WITH = { secure: ['smile', 'play', 1, 0, 1], avoidant: ['neutral', 'play', 1, 0, 1], anxious: ['worried', 'stand', 0, 1, 0], disorganized: ['worried', 'freeze', 0, 1, 0] };
   var WITH_NOTE = { secure: 'Plays, checking back with the parent', avoidant: 'Plays alone, seldom checks on the parent', anxious: 'Stays close, explores little', disorganized: 'Confused: comes near, then pulls away' };
 
@@ -600,7 +602,7 @@
       var pose = task.stg === 'sensorimotor' ? (task.finds ? 'baby' : 'baby') : task.stg === 'formal' ? 'point' : task.stg === 'adult' ? (a >= 75 ? 'cane' : 'stand') : 'point';
       out.push(personAt(a, px, floor, hgt, { pose: a < 1.5 ? 'baby' : pose, look: task.stg === 'sensorimotor' && !task.finds ? 'away' : null }));
       var stage = D.stageAt(D.PIAGET, a);
-      var nm = a >= 20 ? 'Adult thinking' : stage.name + ' (' + stage.from + ' to ' + (stage.to === 90 ? 'adult' : stage.to) + ')';
+      var nm = a >= 20 ? 'Adult thinking' : stage.name + ' (' + RANGE[stage.id] + ')';
       out.push(pill(g.pad + 4, ph ? 22 : 30, nm, 'is-think is-solid', ph ? 13 : 15, 'start').svg);
       if(task.say){
         var topY = floor - hgt - (ph ? 70 : 84);
@@ -796,7 +798,7 @@
     var ref = document.createElement('div'); ref.className = 'ls-sec dv2-ref';
     ref.innerHTML = '<p class="dv2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
       '<h3 class="ls-title-l">Thinking: Piaget, then adult intelligence</h3>' +
-      '<p>Piaget described four stages: <b>sensorimotor</b> (birth to about 2: learning through senses and actions; <b>object permanence</b>, knowing a hidden toy still exists, develops in the first year), <b>preoperational</b> (about 2 to 7: words and pretend play, egocentrism, no <b>conservation</b> yet, so the taller glass “has more”), <b>concrete operational</b> (about 7 to 11: logic about real things; conserves quantity) and <b>formal operational</b> (about 12 on: abstract and hypothetical reasoning, “if… then…”). The ages are the usual textbook ages: children vary, and later research found some abilities earlier than Piaget thought (for example, infants seem to expect hidden objects to exist months before they search for them).</p>' +
+      '<p>Piaget described four stages: <b>sensorimotor</b> (birth to about 2: learning through senses and actions; <b>object permanence</b>, knowing a hidden toy still exists, develops in the first year), <b>preoperational</b> (about 2 to 7: words and pretend play, egocentrism, no <b>conservation</b> yet, so the taller glass “has more”), <b>concrete operational</b> (about 7 to 11: logic about real things; conserves quantity) and <b>formal operational</b> (about 12 and up: abstract and hypothetical reasoning, “if… then…”). The ages are the usual textbook ages: children vary, and later research found some abilities earlier than Piaget thought (for example, infants seem to expect hidden objects to exist months before they search for them).</p>' +
       '<p>In adulthood, <b>crystallized intelligence</b> (knowledge, vocabulary) holds or grows into late life, while <b>fluid intelligence</b> (speed, solving new problems) peaks in early adulthood and slowly declines (Horn and Cattell; Salthouse). The bars are a sketch of that usual pattern, not data; people vary a lot. Dementia is a disease, not normal aging.</p>' +
       '<h3 class="ls-title-l">Life stages: Erikson</h3><ul class="dv-plist">' + D.ERIKSON.map(function(e){ return '<li><b>' + esc(e.name) + '</b> (' + e.from + ' to ' + (e.to === 90 ? 'late life' : e.to) + '): ' + esc(e.q) + '</li>'; }).join('') + '</ul>' +
       '<p class="bt-small">Body and roles from 12 to 25 (puberty, the imaginary audience and personal fable, emerging adulthood) are in the drills, under “Adolescence to adulthood”.</p>' +
@@ -816,7 +818,7 @@
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutNow(true); });
 
     window.__dv2 = { S: function(){ return { tab: st.tab, ai: st.ai, age: st.age, shown: A.shown, style: st.style, phase: st.phase, w: st.w, d: st.d }; }, G: function(){ return G; },
-      busy: function(){ return player.playing() || A.shown !== st.age || A.pf < 1; }, D: D, AGES: AGES, REUNION: REUNION, WITH_NOTE: WITH_NOTE, ageWords: ageWords,
+      busy: function(){ return player.playing() || A.shown !== st.age || A.pf < 1; }, D: D, AGES: AGES, RANGE: RANGE, REUNION: REUNION, WITH_NOTE: WITH_NOTE, ageWords: ageWords,
       set: function(o){ if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); } stopAll();
         if(o.age != null){ var i = AGES.indexOf(o.age); if(i > -1) setAge(i, true); }
         if(o.style){ setStyle(o.style); }
