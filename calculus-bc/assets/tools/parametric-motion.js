@@ -1,22 +1,21 @@
-/* Parametric motion (Unit 9, Premium; docs/apcalcbc-spec.md section 6). Job: a
-   particle traced by (x(t), y(t)) with its velocity and acceleration vectors,
-   speed, slope and concavity live, and the distance travelled shown as the
-   area under the speed graph, so 9.1-9.6 are seen, not memorized. OWNED BY
-   THIS TOOL ONLY (builder T2). Runs on calculus-bc/tools/parametric-motion.html
-   on top of AB's framework (ApCalcTools, calculus/assets/tools/calc-tools.js)
-   and plots (ApCalcPlot), with its own model ApCalcMath.parametricMotion
-   (calculus-bc/assets/tools/math/parametric-motion.js).
+/* Parametric motion, tools v2 (docs/tools-v2-calcbc-parametric-motion-brief.md; the standard: docs/tools-v2-standard.md).
+   On the shared kit (assets/course/tool-kit2.js) through AB's course adapter ApCalcTools.studioKit2 (BC runs AB's
+   runtime). OWNED BY THIS TOOL ONLY. Model: ApCalcMath.parametricMotion (calculus-bc/assets/tools/math/parametric-motion.js).
 
-   Explore: pick a path. Press Play, drag the particle along its path (or the
-   time on the speed graph), or use the time slider. The velocity vector (blue,
-   with its dashed x and y legs), the acceleration vector (green) and the
-   tangent line (vermillion) can each be switched off. Vertical and
-   horizontal tangents and stops are marked on the path. With velocity given,
-   the path builds from its starting point as time runs.
+   EXPLORE (free play, nothing graded, no side panel), two tabs:
+   1. Velocity on a path: a drone flies over a park on the exact grid, tracing (x(t), y(t)) (the wheel path is a pebble
+      stuck in a rolling bicycle tyre). Its velocity vector ⟨x′, y′⟩ is drawn on it with its two legs, the tangent line
+      through it, and (a quiet switch) the acceleration. The time knob rides a time ruler along the bottom of the park;
+      the drone itself can be dragged along its path (it stays on the pass it is on). Vertical and horizontal tangents
+      and stops are named when the drone reaches them. "Fly" plays the trip and holds at each of them.
+   2. Distance travelled: the speed graph under the park on one time axis (the knob rides it); the area under it fills
+      as the drone flies, and the trip meter on the drone reads the same number; a thin line from the start shows how
+      much shorter the straight-line distance is.
+   The cause line names x′, y′, the slope and the speed (tab 1) or the area and the distance (tab 2) at the moment as
+   printed; "?" holds the formulas, the numbers now and the keys.
 
-   Test yourself: seeded problems (slope and tangent line, the second
-   derivative, arc length, velocity and acceleration vectors, position from
-   velocity, speed and distance), each with its path. */
+   TEST YOURSELF (unchanged frame): seeded problems (slope, second derivative, arc length, vectors, position from
+   velocity, speed and distance), each with its path; records parametric-motion:<context>:<step>; ?seed= and #quiz. */
 (function(){
   'use strict';
   var T = window.ApCalcTools, M = window.ApCalcMath, P = window.ApCalcPlot, X = window.ApCalcTex;
@@ -25,344 +24,430 @@
     if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Formulas & numbers');
   })();
   if(!T || !M || !M.parametricMotion || !P) return;
-  var PM = M.parametricMotion, F = T.F, esc = T.esc;
+  var PM = M.parametricMotion, F = T.F, esc = T.esc, NS = 'http://www.w3.org/2000/svg';
   function html(s){ return X ? X.html(s) : s; }
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
   function r1(v){ return Math.round(v * 10) / 10; }
   function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-  function tTxt(p, t){ return F(t, 2); }
-  /* A time as a multiple of pi where the path's natural times are (tick labels). */
+
+  T.mount('parametric-motion', function(app, data){
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+    var md = T.modes(app, { slug: 'parametric-motion', labels: ['Explore', 'Test yourself'],
+      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest) window.ApCalcBCParametric = ex._t; },
+      quiz: function(host){ quiz(host, data); },
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
+    return md;
+  });
+
+  /* ============================================================ explore (tools v2) */
+  var uid2 = 0;
+  function el2(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
+  function sv(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, o){ for(var k in o) e.setAttribute(k, typeof o[k] === 'number' ? (Math.round(o[k] * 10) / 10) : o[k]); }
+  function f1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+  /* Rounding half away from zero, a true minus sign, no "−0". */
+  function rnd(v, d){ var p = Math.pow(10, d), a = Math.round(Math.abs(v) * p + 1e-7) / p; return v < 0 ? -a : a; }
+  function nv(v, d){ var r = rnd(v, d == null ? 2 : d); if(r === 0) r = 0; return r.toFixed(d == null ? 2 : d).replace('-', '−'); }
+  function textW(s, px){ var c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = '800 ' + px + 'px Nunito, system-ui, sans-serif'; return c.measureText(s).width; }
+  function niceStep(span, n){ var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+  /* A time as a multiple of π/2 where the path's natural times are (tick labels). */
   function piLab(v){
     var k = Math.round(v / (Math.PI / 2));
-    if(Math.abs(v - k * Math.PI / 2) > 1e-6) return F(v, 1);
+    if(Math.abs(v - k * Math.PI / 2) > 1e-6) return nv(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1);
     if(!k) return '0';
     return k % 2 ? (k === 1 ? '' : k) + 'π/2' : (k === 2 ? '' : k / 2) + 'π';
   }
 
-  T.mount('parametric-motion', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'parametric-motion',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
-
-  /* ============================================================ explore */
-  function explore(host, data){
-    var LS = null;
+  function explore2(host, data){
+    var K = window.LevlKit2, nid = 'pm2-' + (++uid2), KEY = 'apcalcbc-parametric-motion';
     var ids = (data.paths || []).map(function(p){ return p.id; }).filter(function(id){ return PM.PATHS[id]; });
-    if(!ids.length) ids = ['ellipse', 'loop', 'eight', 'wheel'];
-    var st = { id: ids[0], t: 0, playing: false, touched: false, show: { v: true, a: false, tan: true } };
-    var saved = storeGet('apcalcbc_parametric-motion_path'); if(saved && ids.indexOf(saved) > -1) st.id = saved;
-    try{ var sv = JSON.parse(storeGet('apcalcbc_parametric-motion_show') || 'null'); if(sv) ['v', 'a', 'tan'].forEach(function(k){ if(typeof sv[k] === 'boolean') st.show[k] = sv[k]; }); }catch(e){}
-    var cache = {};
+    if(!ids.length) ids = PM.ORDER.slice();
+    var st = { tab: 'vel', id: ids[0], t: 0, td: 0, mode: 'explore', fresh: true, dirT: 1, head: 0, last: { vel: ids[0], dist: ids[0] }, showA: false };
+    var saved = storeGet('apcalcbc_parametric-motion_path'); if(saved && ids.indexOf(saved) > -1){ st.id = saved; st.last.vel = st.last.dist = saved; }
+    try{ var sh = JSON.parse(storeGet('apcalcbc_parametric-motion_show') || 'null'); if(sh && typeof sh.a === 'boolean') st.showA = sh.a; }catch(e){}
+    var G = null, lastWH = '', E = {}, tw = null, raf = 0, cache = {};
     function pa(){ return PM.PATHS[st.id]; }
     function info(){
-      if(!cache[st.id]){ var p = pa(); cache[st.id] = { tb: PM.table(p, 480), sp: PM.special(p) }; }
+      if(!cache[st.id]){
+        var p = pa(), tb = PM.table(p, 1200), S = PM.special(p), xs = tb.x.slice(), ys = tb.y.slice();
+        if(p.wheel){ ys.push(0, 2); xs.push(p.t[0] - 1, p.t[1] + 1); }
+        var stops = [].concat(S.vert.map(function(z){ return { t: z, kind: 'vert' }; }), S.horiz.map(function(z){ return { t: z, kind: 'horiz' }; }), S.stop.map(function(z){ return { t: z, kind: 'stop' }; }))
+          .filter(function(s){ return s.t > p.t[0] + 1e-6 && s.t < p.t[1] - 1e-6; }).sort(function(a, b){ return a.t - b.t; });
+        cache[st.id] = { tb: tb, S: S, stops: stops, x: [Math.min.apply(null, xs), Math.max.apply(null, xs)], y: [Math.min.apply(null, ys), Math.max.apply(null, ys)],
+          vmax: Math.max.apply(null, tb.sp) || 1, amax: Math.max.apply(null, tb.ax.map(function(a, i){ return Math.hypot(a, tb.ay[i]); })) || 1, D: tb.d[tb.d.length - 1] };
+      }
       return cache[st.id];
     }
-    var cue = T.cue('Press Play, or drag the particle along its path.');
-    host.innerHTML =
-      '<section class="bt-problem pm-card" aria-label="Parametric motion explorer">' +
-        '<div class="pm-stage">' +
-          '<div class="pm-plane-wrap" tabindex="0" role="slider" aria-label="Time: drag the particle or use the arrow keys" aria-valuemin="0"><svg class="pm-plane" aria-hidden="true"></svg><p class="pm-badge" aria-hidden="true"></p></div>' +
-          '<div class="pm-speed-wrap"><svg class="pm-speed" aria-hidden="true"></svg></div>' +
-          '<p class="pm-legend" aria-hidden="true"><span class="pm-lg pm-lg-v">velocity</span><span class="pm-lg pm-lg-a">acceleration</span><span class="pm-lg pm-lg-tan">tangent</span><span class="pm-lg pm-lg-d">distance = area under speed</span></p>' +
-        '</div>' +
-        '<div class="pm-ctl">' +
-          '<div class="pm-chips ls-scroll" role="group" aria-label="Path"></div>' +
-          '<div class="pm-show ls-seg" role="group" aria-label="Show on the path"><button type="button" class="bt-mode" data-k="v">Velocity</button><button type="button" class="bt-mode" data-k="a">Acceleration</button><button type="button" class="bt-mode" data-k="tan">Tangent</button></div>' +
-          '<div class="pm-time"><button type="button" class="bt-btn ls-btn ls-pri pm-play">Play</button><div class="pm-slot"></div></div>' +
-        '</div>' +
-        '<div class="pm-say"></div>' +
-        '<div class="pm-det"></div>' +
-        '<p class="sr-only pm-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.pm-card');
-    card.insertBefore(cue.el, card.querySelector('.pm-say'));
-    var plane = host.querySelector('.pm-plane'), pwrap = host.querySelector('.pm-plane-wrap'), speed = host.querySelector('.pm-speed'), swrap = host.querySelector('.pm-speed-wrap');
-    var chips = host.querySelector('.pm-chips'), showEl = host.querySelector('.pm-show'), playBtn = host.querySelector('.pm-play'), badge = host.querySelector('.pm-badge');
-    var say = T.announcer(host.querySelector('.pm-live'));
-    // the options object stays ours: T.slider clamps set() to its min and max, so a new path updates them
-    var so = { label: 'Time t', min: 0, max: 1, step: 0.01, value: 0, decimals: 2, onInput: function(v){ pause(); setT(v); } }, slider = T.slider(so);
-    host.querySelector('.pm-slot').appendChild(slider.el);
-    var loop = null, pl = null, sl = null;
 
-    function syncShow(){
-      showEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(!!st.show[b.getAttribute('data-k')])); });
-      // Pass 2: the key names only what is drawn now.
-      var lg = host.querySelector('.pm-legend') || document.querySelector('.pm-legend'); if(lg) [['v', '.pm-lg-v'], ['a', '.pm-lg-a'], ['tan', '.pm-lg-tan']].forEach(function(p){ var e = lg.querySelector(p[1]); if(e) e.hidden = !st.show[p[0]]; });
-    }
-    syncShow();
-    showEl.addEventListener('click', function(e){
-      var b = e.target.closest('.bt-mode'); if(!b) return;
-      var k = b.getAttribute('data-k'); st.show[k] = !st.show[k]; touch(); syncShow();
-      storeSet('apcalcbc_parametric-motion_show', JSON.stringify(st.show)); draw(false);
-    });
-    function chipsDraw(){
-      chips.innerHTML = ids.map(function(id){ return '<button type="button" class="bt-btn pm-chip" data-id="' + id + '" aria-pressed="' + (id === st.id) + '">' + esc(PM.PATHS[id].name) + '</button>'; }).join('');
-      var on = chips.querySelector('[aria-pressed="true"]');
-      if(on) chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 16);
-    }
-    function setPath(id){
-      pause(); st.id = id; storeSet('apcalcbc_parametric-motion_path', id);
-      // open a little way in, where the vectors and the slope are all showing
-      var p = pa(); st.t = M.round(p.t[0] + (p.t[1] - p.t[0]) * 0.14, 2);
-      chipsDraw();
-      so.min = p.t[0]; so.max = p.t[1]; slider.input.min = String(p.t[0]); slider.input.max = String(p.t[1]); slider.set(st.t);
-      pwrap.setAttribute('aria-valuemin', M.fixed(p.t[0], 2)); pwrap.setAttribute('aria-valuemax', M.fixed(p.t[1], 2));
-      pl = null; sl = null; draw(true);
-    }
-    chips.addEventListener('click', function(e){ var b = e.target.closest('.pm-chip'); if(b){ touch(); setPath(b.getAttribute('data-id')); } });
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    function setT(t){ var p = pa(); st.t = clamp(t, p.t[0], p.t[1]); touch(); draw(true); }
-    function idx(t){ var p = pa(), tb = info().tb; return Math.round((t - p.t[0]) / (p.t[1] - p.t[0]) * (tb.t.length - 1)); }
+    /* ---------------------------------------------------- the stage */
+    var stage = el2('div', 'pm2');
+    var tabs = K.tabs({ label: 'What to explore', big: true, value: st.tab, items: [{ value: 'vel', label: 'Velocity on a path', short: 'Velocity' }, { value: 'dist', label: 'Distance travelled', short: 'Distance' }], onChange: function(v){ userActs(); tourDid('tab'); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el2('label', 'pm2-pick'), pick = el2('select', 'pm2-sel');
+    pickWrap.innerHTML = '<span class="pm2-pick-k">Path</span>';
+    pick.setAttribute('aria-label', 'Path');
+    ids.forEach(function(id){ var op = document.createElement('option'); op.value = id; op.textContent = PM.PATHS[id].name; pick.appendChild(op); });
+    pickWrap.appendChild(pick); head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var scene = el2('div', 'pm2-scene'); scene.id = nid + '-scene';
+    scene.innerHTML = '<svg class="pm2-svg" role="img" aria-label="" xmlns="' + NS + '"><defs>' +
+      '<pattern id="' + nid + '-mow" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="22" height="44" class="pm2-mow0"/><rect x="22" width="22" height="44" class="pm2-mow1"/></pattern>' +
+      '<clipPath id="' + nid + '-cm"><rect class="pm2-clipm"/></clipPath><clipPath id="' + nid + '-cg"><rect class="pm2-clipg"/></clipPath>' +
+      '</defs><g class="pm2-back"></g><g class="pm2-dyn"></g><g class="pm2-labs"></g></svg>';
+    stage.appendChild(scene);
+    [].slice.call(tabs.el.querySelectorAll('.tk2-tab')).forEach(function(b){ b.setAttribute('aria-controls', scene.id); });
+    var svg = scene.querySelector('svg'), gBack = svg.querySelector('.pm2-back'), gD = svg.querySelector('.pm2-dyn'), gT = svg.querySelector('.pm2-labs');
+    var clipM = svg.querySelector('.pm2-clipm'), clipG = svg.querySelector('.pm2-clipg');
+    var layer = K.layer(scene);
+    // the acceleration switch: quiet, on the park's corner (tab 1 only)
+    var aBtn = el2('button', 'pm2-abtn'); aBtn.type = 'button'; aBtn.innerHTML = '<span class="pm2-abtn-i" aria-hidden="true"></span><span>Acceleration</span>';
+    aBtn.setAttribute('aria-pressed', String(st.showA));
+    aBtn.addEventListener('click', function(){ userActs(); tourDid('acc'); st.showA = !st.showA; aBtn.setAttribute('aria-pressed', String(st.showA)); storeSet('apcalcbc_parametric-motion_show', JSON.stringify({ v: true, a: st.showA, tan: true })); draw(); });
+    layer.el.appendChild(aBtn);
+    var lines = el2('div', 'pm2-lines'), cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el);
+    var player = K.player({ min: 0, max: 1, speed: function(){ return 1 / 8; }, hold: 0.8, labels: { play: 'Fly', pause: 'Pause', again: 'Fly again', rest: 'To the end', next: 'Next stop' },
+      get: function(){ var p = pa(); return (st.td - p.t[0]) / (p.t[1] - p.t[0]); }, set: function(v){ runSet(v); },
+      stops: function(){ var p = pa(); return st.tab === 'vel' ? info().stops.map(function(s){ return (s.t - p.t[0]) / (p.t[1] - p.t[0]); }) : []; },
+      before: function(){ return runStart(); }, onEnd: function(){ runEnd(); } });
+    player.el.classList.add('is-sm');
+    lines.appendChild(player.el);
+    stage.appendChild(lines);
+    var live = el2('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+    function part(key, tag, cls, parent){ if(!E[key]) E[key] = sv(tag, { 'class': cls }, parent || gD); return E[key]; }
 
-    /* ------------------------------------------------ the plane */
-    function planeLayout(){
-      var w = Math.max(260, Math.round(pwrap.clientWidth || 600)), h = Math.max(180, Math.round(pwrap.clientHeight || 380));
-      var tb = info().tb, xs = tb.x, ys = tb.y;
-      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-      if(pa().wheel){ y0 = Math.min(y0, -0.3); y1 = Math.max(y1, 2.2); }
-      var span = Math.max(x1 - x0, y1 - y0, 1), pad = span * 0.16;
-      x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-      var m = 30, k = Math.min((w - 2 * m) / (x1 - x0), (h - 2 * m) / (y1 - y0));
-      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      // the view in plane units, centred, one scale on both axes
-      var X0 = cx - (w / 2) / k, X1 = cx + (w / 2) / k, Y0 = cy - (h / 2) / k, Y1 = cy + (h / 2) / k;
-      return { w: w, h: h, k: k, X0: X0, X1: X1, Y0: Y0, Y1: Y1, span: span,
-        sx: function(x){ return (x - X0) * k; }, sy: function(y){ return (Y1 - y) * k; },
-        ix: function(px){ return X0 + px / k; }, iy: function(py){ return Y1 - py / k; } };
-    }
-    function arrow(x1, y1, x2, y2, cls, lab, o){
-      o = o || {};
-      var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
-      if(L < 3) return '<g class="' + cls + '"><circle cx="' + r1(x1) + '" cy="' + r1(y1) + '" r="3"/></g>';
-      var ux = dx / L, uy = dy / L, hl = Math.min(11, L * 0.45), hx = x2 - ux * hl, hy = y2 - uy * hl;
-      var lx = x2 + ux * 12 + (o.side || 0) * -uy * 10, ly = y2 + uy * 12 + (o.side || 0) * ux * 10;
-      return '<g class="' + cls + '"><line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(hx) + '" y2="' + r1(hy) + '"/>' +
-        '<path d="M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(hx - uy * 5) + ' ' + r1(hy + ux * 5) + 'L' + r1(hx + uy * 5) + ' ' + r1(hy - ux * 5) + 'Z"/>' +
-        (lab ? '<text x="' + r1(lx) + '" y="' + r1(ly + 4) + '" text-anchor="middle">' + lab + '</text>' : '') + '</g>';
-    }
-    function drawPlane(){
-      if(!pl) pl = planeLayout();
-      var g = pl, p = pa(), I = info(), tb = I.tb, t = st.t, s = PM.at(p, t), i = idx(t), o = [], vMode = p.mode === 'v';
-      plane.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      // grid and axes
-      var gx = P.ticks(g.X0, g.X1, Math.max(4, Math.round(g.w / 70))), gy = P.ticks(g.Y0, g.Y1, Math.max(4, Math.round(g.h / 70)));
-      o.push('<rect class="pm-bg" x="0" y="0" width="' + g.w + '" height="' + g.h + '" rx="12"/>');
-      o.push('<g class="pm-grid">' + gx.map(function(v){ var px = r1(g.sx(v)); return '<line x1="' + px + '" y1="0" x2="' + px + '" y2="' + g.h + '"/>'; }).join('') + gy.map(function(v){ var py = r1(g.sy(v)); return '<line x1="0" y1="' + py + '" x2="' + g.w + '" y2="' + py + '"/>'; }).join('') + '</g>');
-      var ax = g.sy(0), ay = g.sx(0);
-      if(ax > 0 && ax < g.h) o.push('<line class="pm-axis" x1="0" y1="' + r1(ax) + '" x2="' + g.w + '" y2="' + r1(ax) + '"/>');
-      if(ay > 0 && ay < g.w) o.push('<line class="pm-axis" x1="' + r1(ay) + '" y1="0" x2="' + r1(ay) + '" y2="' + g.h + '"/>');
-      var ly = clamp(ax, 14, g.h - 6), lx = clamp(ay, 6, g.w - 40);
-      o.push('<g class="pm-tk">' + gx.filter(function(v){ return Math.abs(v) > 1e-9 && g.sx(v) > 12 && g.sx(v) < g.w - 12; /* a number on the very edge is cut in half */ }).map(function(v){ return '<text x="' + r1(g.sx(v)) + '" y="' + r1(ly + (ax > g.h - 20 ? -6 : 14)) + '" text-anchor="middle">' + F(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1) + '</text>'; }).join('') +
-        gy.filter(function(v){ return Math.abs(v) > 1e-9; }).map(function(v){ return '<text x="' + r1(lx + 6) + '" y="' + r1(g.sy(v) + 4) + '">' + F(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1) + '</text>'; }).join('') + '</g>');
-      o.push('<text class="pm-axl" x="' + (g.w - 8) + '" y="' + r1(clamp(ax - 6, 14, g.h - 8)) + '" text-anchor="end">x</text><text class="pm-axl" x="' + r1(clamp(ay + 8, 8, g.w - 14)) + '" y="16">y</text>');
-      if(p.wheel){ var gy0 = r1(g.sy(0)); o.push('<rect class="pm-ground" x="0" y="' + gy0 + '" width="' + g.w + '" height="14"/>'); }
-      // the path: faint whole (not in velocity mode), traced part strong
-      function pts(a, b){ var out = []; for(var j = a; j <= b; j++) out.push(r1(g.sx(tb.x[j])) + ',' + r1(g.sy(tb.y[j]))); return out.join(' '); }
-      var N = tb.t.length - 1;
-      if(!vMode) o.push('<polyline class="pm-path-all" points="' + pts(0, N) + '"/>');
-      if(i > 0) o.push('<polyline class="pm-path-on" points="' + pts(0, i) + '"/>');
-      // which way it goes: chevrons along the path
-      if(!vMode) for(var c = 1; c < 6; c++){
-        var j = Math.round(N * (c - 0.5) / 5), dxp = g.sx(tb.x[Math.min(N, j + 2)]) - g.sx(tb.x[Math.max(0, j - 2)]), dyp = g.sy(tb.y[Math.min(N, j + 2)]) - g.sy(tb.y[Math.max(0, j - 2)]), L = Math.hypot(dxp, dyp);
-        if(L < 1e-6) continue;
-        var ux = dxp / L, uy = dyp / L, cxp = g.sx(tb.x[j]), cyp = g.sy(tb.y[j]);
-        o.push('<path class="pm-chev" d="M' + r1(cxp - ux * 6 - uy * 5) + ' ' + r1(cyp - uy * 6 + ux * 5) + 'L' + r1(cxp + ux * 4) + ' ' + r1(cyp + uy * 4) + 'L' + r1(cxp - ux * 6 + uy * 5) + ' ' + r1(cyp - uy * 6 - ux * 5) + '"/>');
-      }
-      // special points
-      var S = I.sp, show = function(z){ return !vMode || z <= t + 1e-9; };
-      S.vert.filter(show).forEach(function(z){ var q = PM.posAt(p, z), px = g.sx(q[0]), py = g.sy(q[1]); o.push('<line class="pm-mk-v" x1="' + r1(px) + '" y1="' + r1(py - 11) + '" x2="' + r1(px) + '" y2="' + r1(py + 11) + '"/>'); });
-      S.horiz.filter(show).forEach(function(z){ var q = PM.posAt(p, z), px = g.sx(q[0]), py = g.sy(q[1]); o.push('<line class="pm-mk-h" x1="' + r1(px - 11) + '" y1="' + r1(py) + '" x2="' + r1(px + 11) + '" y2="' + r1(py) + '"/>'); });
-      S.stop.filter(show).forEach(function(z){ var q = PM.posAt(p, z); o.push('<circle class="pm-mk-s" cx="' + r1(g.sx(q[0])) + '" cy="' + r1(g.sy(q[1])) + '" r="6"/>'); });
-      // the start point
-      o.push('<circle class="pm-start" cx="' + r1(g.sx(tb.x[0])) + '" cy="' + r1(g.sy(tb.y[0])) + '" r="4.5"/>');
-      if(vMode) o.push('<text class="pm-note" x="' + r1(g.sx(tb.x[0]) + 8) + '" y="' + r1(g.sy(tb.y[0]) + 16) + '">start (' + F(p.x0, 0) + ', ' + F(p.y0, 0) + ')</text>');
-      var px0 = g.sx(s.x), py0 = g.sy(s.y);
-      // the rolling wheel
-      if(p.wheel){
-        var wc = [g.sx(t), g.sy(1)];
-        o.push('<g class="pm-wheel"><circle cx="' + r1(wc[0]) + '" cy="' + r1(wc[1]) + '" r="' + r1(g.k) + '"/><line x1="' + r1(wc[0]) + '" y1="' + r1(wc[1]) + '" x2="' + r1(px0) + '" y2="' + r1(py0) + '"/><circle class="pm-hub" cx="' + r1(wc[0]) + '" cy="' + r1(wc[1]) + '" r="3"/></g>');
-      }
-      // tangent line
-      if(st.show.tan && s.speed > 1e-6){
-        var L2 = Math.max(g.w, g.h) * 0.22, ux2 = s.vx / s.speed, uy2 = s.vy / s.speed;
-        o.push('<line class="pm-tan" x1="' + r1(px0 - ux2 * L2) + '" y1="' + r1(py0 + uy2 * L2) + '" x2="' + r1(px0 + ux2 * L2) + '" y2="' + r1(py0 - uy2 * L2) + '"/>');
-      }
-      // vectors, scaled to this path's largest
-      var vmax = Math.max.apply(null, tb.sp) || 1, amax = Math.max.apply(null, tb.ax.map(function(a, j){ return Math.hypot(a, tb.ay[j]); })) || 1;
-      var kv = g.span * 0.3 / vmax * g.k, ka = g.span * 0.22 / amax * g.k;
-      if(st.show.v){
-        var vx2 = px0 + s.vx * kv, vy2 = py0 - s.vy * kv;
-        if(Math.abs(s.vx * kv) > 4 && Math.abs(s.vy * kv) > 4) o.push('<g class="pm-legs"><line x1="' + r1(px0) + '" y1="' + r1(py0) + '" x2="' + r1(vx2) + '" y2="' + r1(py0) + '"/><line x1="' + r1(vx2) + '" y1="' + r1(py0) + '" x2="' + r1(vx2) + '" y2="' + r1(vy2) + '"/></g>');
-        o.push(arrow(px0, py0, vx2, vy2, 'pm-av', 'v'));
-      }
-      if(st.show.a) o.push(arrow(px0, py0, px0 + s.ax * ka, py0 - s.ay * ka, 'pm-aa', 'a'));
-      o.push('<circle class="pm-dot" cx="' + r1(px0) + '" cy="' + r1(py0) + '" r="8"/>');
-      plane.innerHTML = o.join('');
-      pwrap.setAttribute('aria-valuenow', M.fixed(t, 2));
-      pwrap.setAttribute('aria-valuetext', 't = ' + F(t, 2) + ': at (' + F(s.x, 2) + ', ' + F(s.y, 2) + '), velocity ⟨' + F(s.vx, 2) + ', ' + F(s.vy, 2) + '⟩, speed ' + F(s.speed, 2));
-      badge.innerHTML = 'at <b>(' + F(s.x, 2) + ', ' + F(s.y, 2) + ')</b>';
+    /* ---------------------------------------------------- the moment as printed */
+    /* Review lesson (2026-12-18): every number on screen is computed at the moment as shown. Time snaps to 0.01 (a
+       vertical or horizontal tangent or a stop is its own stop); x′ and y′ print to two places and the slope and the
+       speed are worked from the printed values; the distance is ∫ speed dt from the start (adaptive Simpson). */
+    function specialAt(t, w){ var s = info().stops; for(var i = 0; i < s.length; i++) if(Math.abs(s[i].t - t) <= (w || 1e-9)) return s[i]; return null; }
+    function snapT(t){ var p = pa(), s = specialAt(t, 0.004); if(s) return s.t; if(Math.abs(t - p.t[0]) < 1e-9) return p.t[0]; if(Math.abs(t - p.t[1]) < 1e-9) return p.t[1]; return clamp(Math.round(t * 100) / 100, p.t[0], p.t[1]); }
+    function moment(t){
+      var p = pa(), s = PM.at(p, t), sp = specialAt(t), xp = rnd(s.vx, 2), yp = rnd(s.vy, 2);
+      var state = sp ? sp.kind : xp === 0 && yp === 0 ? 'slow' : xp === 0 ? 'steep' : 'move';
+      var o = { t: t, x: s.x, y: s.y, vx: s.vx, vy: s.vy, ax: s.ax, ay: s.ay, xp: sp && sp.kind !== 'horiz' ? 0 : xp, yp: sp && sp.kind !== 'vert' ? 0 : yp, state: state };
+      if(state === 'horiz') o.xp = xp; if(state === 'vert') o.yp = yp;
+      o.slope = o.xp !== 0 ? rnd(o.yp / o.xp, 2) : null; o.speed = rnd(Math.hypot(o.xp, o.yp), 2);
+      if(st.tab === 'dist'){ var x0 = PM.posAt(p, p.t[0]); o.d = PM.distTo(p, t); o.dp = rnd(o.d, 2); o.disp = Math.hypot(s.x - x0[0], s.y - x0[1]); o.dispP = rnd(o.disp, 2); }
+      return o;
     }
 
-    /* ------------------------------------------------ the speed graph */
-    function speedLayout(){
-      var w = Math.max(260, Math.round(swrap.clientWidth || 600)), h = Math.max(70, Math.round(swrap.clientHeight || 110));
-      var p = pa(), tb = info().tb, hi = Math.max.apply(null, tb.sp) * (h < 96 ? 1.42 : 1.15) || 1 /* on a short panel the curve stays under the two labels */, L = w < 420 ? 34 : 40, R = 10, top = 8, bot = 20;
-      return { w: w, h: h, L: L, R: R, top: top, bot: bot, hi: hi, pw: w - L - R, ph: h - top - bot,
-        gx: function(t){ return L + (t - p.t[0]) / (p.t[1] - p.t[0]) * (w - L - R); }, gy: function(v){ return top + (1 - v / hi) * (h - top - bot); } };
-    }
-    function drawSpeed(){
-      if(!sl) sl = speedLayout();
-      var g = sl, p = pa(), tb = info().tb, t = st.t, i = idx(t), N = tb.t.length - 1, o = [];
-      speed.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      o.push('<rect class="pm-panel" x="' + g.L + '" y="' + g.top + '" width="' + g.pw + '" height="' + g.ph + '" rx="6"/>');
-      var yt = P.ticks(0, g.hi, 2);
-      yt.forEach(function(v){ var py = r1(g.gy(v)); o.push('<line class="pm-sgrid" x1="' + g.L + '" y1="' + py + '" x2="' + (g.L + g.pw) + '" y2="' + py + '"/><text class="pm-tk" x="' + (g.L - 5) + '" y="' + (+py + 3.5) + '" text-anchor="end">' + F(v, v % 1 ? 1 : 0) + '</text>'); });
-      if(i > 0){
-        var area = [r1(g.gx(tb.t[0])) + ',' + r1(g.gy(0))];
-        for(var j = 0; j <= i; j++) area.push(r1(g.gx(tb.t[j])) + ',' + r1(g.gy(tb.sp[j])));
-        area.push(r1(g.gx(tb.t[i])) + ',' + r1(g.gy(0)));
-        o.push('<polygon class="pm-dist" points="' + area.join(' ') + '"/>');
+    /* ---------------------------------------------------- layout */
+    function geo(W, H){
+      var phone = W <= 640, fs = phone ? 12 : 13, I = info(), L = phone ? 46 : 60, R = W - (phone ? 18 : 26);
+      G = { W: W, H: H, phone: phone, fs: fs, L: L, R: R };
+      if(st.tab === 'vel'){ G.axisY = H - 34; G.map = { x0: 6, y0: 6, x1: W - 6, y1: H - 64 }; G.gr = null; }
+      else {
+        var gh = clamp(Math.round(H * 0.3), 110, 200);
+        G.axisY = H - 34; G.gr = { l: L, r: R, t: H - 46 - gh, b: H - 46 };
+        G.map = { x0: 6, y0: 6, x1: W - 6, y1: G.gr.t - 40 };
       }
-      var line = []; for(var k = 0; k <= N; k++) line.push(r1(g.gx(tb.t[k])) + ',' + r1(g.gy(tb.sp[k])));
-      o.push('<polyline class="pm-scurve" points="' + line.join(' ') + '"/>');
-      var tt = p.piT ? P.piTicks(p.t[0], p.t[1]) : P.ticks(p.t[0], p.t[1], Math.max(4, Math.round(g.pw / 70)));
-      if(p.piT && tt.length > 9) tt = tt.filter(function(v, j){ return j % 2 === 0; });
-      o.push('<g class="pm-taxis">' + tt.map(function(v){ return '<text x="' + r1(g.gx(v)) + '" y="' + (g.h - 5) + '" text-anchor="middle">' + (p.piT ? piLab(v) : F(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1)) + '</text>'; }).join('') + '</g>');
-      o.push('<text class="pm-sl" x="' + (g.L + 6) + '" y="' + (g.top + 13) + '">speed</text>');
-      var d = tb.d[i], cx = r1(g.gx(t));
-      // (pass 3: the distance number lives in Formulas & numbers; the shaded area is the distance)
-      o.push('<line class="pm-cur" x1="' + cx + '" y1="' + g.top + '" x2="' + cx + '" y2="' + (g.top + g.ph) + '"/><circle class="pm-cur-pt" cx="' + cx + '" cy="' + r1(g.gy(tb.sp[i])) + '" r="4.5"/>');
-      speed.innerHTML = o.join('');
-    }
-
-    /* ---------------------------------------------------- words */
-    var lastCap = '';
-    function words(full){
-      var p = pa(), t = st.t, d = PM.describe(p, t), s = d.s, dist = info().tb.d[idx(t)];
-      var slopeLi = d.state === 'stop' ? '$\\frac{dx}{dt} = \\frac{dy}{dt} = 0$: no slope from the formula here.'
-        : d.state === 'vert' ? '$\\frac{dx}{dt} = 0$ and $\\frac{dy}{dt} \\ne 0$: the tangent is vertical, and $\\frac{dy}{dx}$ does not exist.'
-        : '$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{' + F(s.vy, 2) + '}{' + F(s.vx, 2) + '} \\approx ' + F(s.slope, 2) + '$.' + (d.state === 'horiz' ? ' A horizontal tangent: $\\frac{dy}{dt} = 0$.' : '');
-      var body = '<ul class="pm-why">' +
-        '<li><b>Velocity</b> $\\left\\langle x\'(t), y\'(t) \\right\\rangle = \\left\\langle ' + F(s.vx, 2) + ', ' + F(s.vy, 2) + ' \\right\\rangle$ points along the path, the way the particle moves: ' + (s.vx > 1e-9 ? 'right' : s.vx < -1e-9 ? 'left' : 'not left or right') + ' (the sign of $x\'$) and ' + (s.vy > 1e-9 ? 'up' : s.vy < -1e-9 ? 'down' : 'not up or down') + ' (the sign of $y\'$).</li>' +
-        '<li><b>Speed</b> is its length: $\\sqrt{(x\')^2 + (y\')^2} \\approx ' + F(s.speed, 2) + '$. It is not $\\left|\\frac{dy}{dx}\\right|$' + (isFinite(s.slope) ? ' (here $' + F(Math.abs(s.slope), 2) + '$, the steepness of the path)' : '') + '.</li>' +
-        '<li><b>Slope:</b> ' + slopeLi + '</li>' +
-        (isFinite(s.d2) && Math.abs(s.vx) > 1e-6 ? '<li><b>Concavity:</b> $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt} \\approx ' + F(s.d2, 2) + '$, so the path is concave ' + (s.d2 > 0 ? 'up' : 'down') + ' here. Divide by $\\frac{dx}{dt}$ once more: its sign can flip the answer.</li>' : '') +
-        '<li><b>Distance traveled</b> since the start is the area under the speed graph: $\\int \\sqrt{(x\')^2 + (y\')^2}\\,dt \\approx ' + F(dist, 2) + '$.' + (p.mode === 'v' ? ' The position is the start plus the integral of velocity: $x(t) = ' + p.x0 + ' + \\int_0^t x\'(s)\\,ds$, and the same for $y$.' : '') + '</li>' +
-        '</ul>';
-      T.explain(host.querySelector('.pm-say') || (LS && LS.root.querySelector('.pm-say')), d.head, html(body));
-      details(p, t, s, dist);
-      if(LS && d.head !== lastCap){ LS.caption(esc(d.head), 'explore'); lastCap = d.head; }
-      pills();
-      if(full) say(d.head);
-    }
-    function pills(){
-      if(!LS) return;
-      var p = pa(), s = PM.at(p, st.t), narrow = false;
-      try{ narrow = LS.root.classList.contains('ls-phone') || matchMedia('(max-width: 599.98px)').matches; }catch(e){}
-      // a slope in the thousands is the slider one step from a vertical tangent: say so instead of printing −1883.65
-      var slope = isFinite(s.slope) && s.speed > 1e-6 ? (Math.abs(s.slope) > 500 ? 'near vertical' : F(s.slope, 2)) : '—';
-      // Pass 3 (judge c): two numbers, speed and t; dy/dx, the point and the distance are in Formulas & numbers.
-      LS.pills(narrow ? [{ html: '<span class="pm-pk pv">speed</span> ' + F(s.speed, 2), tone: 'ghost' }]
-        : [{ k: 'speed', html: F(s.speed, 2), tone: 'readout' }], 'left', 'explore');
-      LS.pills([{ html: 't = ' + F(st.t, 2), tone: st.playing ? 'accent' : 'ghost' }], 'right', 'explore');
-    }
-    function details(p, t, s, dist){
-      var rows = p.mode === 'x'
-        ? [['Position', '$x(t) = ' + PM.tx(p.x) + '$, $y(t) = ' + PM.tx(p.y) + '$'], ['Velocity', '$\\left\\langle ' + PM.tx(p.dx) + ', ' + PM.tx(p.dy) + ' \\right\\rangle$'], ['Acceleration', '$\\left\\langle ' + PM.tx(p.ddx) + ', ' + PM.tx(p.ddy) + ' \\right\\rangle$']]
-        : [['Velocity', '$\\left\\langle ' + PM.tx(p.dx) + ', ' + PM.tx(p.dy) + ' \\right\\rangle$'], ['Acceleration', '$\\left\\langle ' + PM.tx(p.ddx) + ', ' + PM.tx(p.ddy) + ' \\right\\rangle$'], ['Start', '$(x(0), y(0)) = (' + p.x0 + ', ' + p.y0 + ')$'], ['Position', '$x(t) = ' + p.x0 + ' + \\int_0^t x\'(s)\\,ds$, $y(t) = ' + p.y0 + ' + \\int_0^t y\'(s)\\,ds$']];
-      var S = info().sp, list = function(a){ return a.length ? a.map(function(z){ return 't ≈ ' + F(z, 3); }).join(', ') : 'none'; };
-      var el = host.querySelector('.pm-det') || (LS && LS.root.querySelector('.pm-det'));
-      el.innerHTML = '<h3 class="ls-title-l">' + esc(p.name) + ', ' + F(p.t[0], 2) + ' ≤ t ≤ ' + F(p.t[1], 2) + '</h3><table class="ls-tbl pm-ftbl"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + html(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<h3 class="ls-title-l">At t = ' + F(t, 2) + '</h3><table class="ls-tbl"><tbody>' +
-        [['Position (x, y)', '(' + F(s.x, 3) + ', ' + F(s.y, 3) + ')'], ['Velocity ⟨x′, y′⟩', '⟨' + F(s.vx, 3) + ', ' + F(s.vy, 3) + '⟩'], ['Acceleration ⟨x″, y″⟩', '⟨' + F(s.ax, 3) + ', ' + F(s.ay, 3) + '⟩'], ['Speed', F(s.speed, 3)],
-          ['dy/dx', isFinite(s.slope) ? F(s.slope, 3) : 'does not exist (dx/dt = 0)'], ['d²y/dx²', isFinite(s.d2) ? F(s.d2, 3) : 'does not exist (dx/dt = 0)'], ['Distance traveled since the start', F(dist, 3)]]
-          .map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td class="r">' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="bt-small">Vertical tangents (dx/dt = 0, dy/dt ≠ 0): ' + list(S.vert) + '. Horizontal tangents: ' + list(S.horiz) + '. Stops (speed 0): ' + list(S.stop) + '. Distances are integrated numerically (adaptive Simpson).</p>';
-    }
-
-    /* ---------------------------------------------------- time */
-    function draw(full){
-      drawPlane(); drawSpeed();
-      // While playing, the caption and the speed and slope chips change together, four times a second, from the same
-      // frame (the chips used to run ahead of the caption's numbers); only the clock chip runs every frame.
-      if(full || !st.playing || (st.t * 4 | 0) !== draw.q){ draw.q = st.t * 4 | 0; words(full); }
-      else if(LS) LS.pills([{ html: 't = ' + F(st.t, 2), tone: 'accent' }], 'right', 'explore');
-      if(Math.abs(slider.value() - st.t) > 1e-6) slider.set(st.t);
-    }
-    function play(){
+      var m = G.map, mw = m.x1 - m.x0, mh = m.y1 - m.y0;
+      G.Lv = clamp(Math.min(mw, mh) * 0.26, 56, 120);
+      var pad = G.Lv * 0.62 + 18, bw = Math.max(I.x[1] - I.x[0], 0.5), bh = Math.max(I.y[1] - I.y[0], 0.5);
+      G.k = Math.min((mw - 2 * pad) / bw, (mh - 2 * pad) / bh);
+      var cxu = (I.x[0] + I.x[1]) / 2, cyu = (I.y[0] + I.y[1]) / 2, cxp = (m.x0 + m.x1) / 2, cyp = (m.y0 + m.y1) / 2;
+      G.sx = function(x){ return cxp + (x - cxu) * G.k; }; G.sy = function(y){ return cyp - (y - cyu) * G.k; };
+      G.ix = function(px){ return cxu + (px - cxp) / G.k; }; G.iy = function(py){ return cyu - (py - cyp) / G.k; };
       var p = pa();
-      if(st.t >= p.t[1] - 1e-6) st.t = p.t[0];
-      st.playing = true; touch(); playBtn.textContent = 'Pause';
-      var rate = (p.t[1] - p.t[0]) / 7;
-      loop = P.loop(function(dt){ var q = pa(); st.t = Math.min(q.t[1], st.t + dt * rate); draw(false); if(st.t >= q.t[1]) return false; },
-        { still: function(){ st.t = pa().t[1]; }, onEnd: function(){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } });
-      loop.start();
+      G.st = function(t){ return L + (t - p.t[0]) / (p.t[1] - p.t[0]) * (R - L); };
+      G.it = function(px){ return p.t[0] + (px - L) / (R - L) * (p.t[1] - p.t[0]); };
+      if(G.gr){ var smax = I.vmax * 1.12; G.ss = function(v){ return G.gr.b - v / smax * (G.gr.b - G.gr.t); }; G.smax = smax; }
+      at(clipM, { x: m.x0, y: m.y0, width: mw, height: mh, rx: 16 });
+      if(G.gr) at(clipG, { x: G.gr.l, y: G.gr.t, width: G.gr.r - G.gr.l, height: G.gr.b - G.gr.t });
     }
-    function pause(){ if(loop) loop.stop(); if(st.playing){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } }
-    playBtn.addEventListener('click', function(){ if(st.playing) pause(); else play(); });
-    (function(){
-      // drag on the plane: the nearest point of the path (in velocity mode, of the part traced so far or just ahead)
-      function nearest(e){
-        var b = plane.getBoundingClientRect(); if(!pl) return st.t;
-        var px = (e.clientX - b.left) * pl.w / b.width, py = (e.clientY - b.top) * pl.h / b.height, tb = info().tb, best = 0, bd = Infinity, p = pa();
-        var lim = p.mode === 'v' ? Math.min(tb.t.length - 1, idx(st.t) + 40) : tb.t.length - 1;
-        for(var j = 0; j <= lim; j++){ var d = Math.hypot(pl.sx(tb.x[j]) - px, pl.sy(tb.y[j]) - py) + Math.abs(j - idx(st.t)) * 0.02; if(d < bd){ bd = d; best = j; } }
-        return tb.t[best];
+    function ticks(lo, hi, n){ var s = niceStep(hi - lo, n), out = []; for(var v = Math.ceil(lo / s - 1e-9) * s; v <= hi + 1e-9; v += s) out.push(+v.toFixed(6)); return { list: out, step: s }; }
+    function fmt(v, step){ return nv(v, step < 1 ? (step < 0.1 ? 2 : 1) : 0); }
+    function timeTicks(){
+      var p = pa(), out = [];
+      if(p.piT){ var q = (p.t[1] - p.t[0]) / (Math.PI / 2) > (G.phone ? 5 : 9) ? Math.PI : Math.PI / 2; for(var v = Math.ceil(p.t[0] / q - 1e-9) * q; v <= p.t[1] + 1e-9; v += q) out.push(v); }
+      else ticks(p.t[0], p.t[1], G.phone ? 4 : 8).list.forEach(function(v){ out.push(v); });
+      return out;
+    }
+    var statics = [];
+    function drawBack(){
+      E = {}; gD.innerHTML = ''; gT.innerHTML = ''; LB = {};
+      var I = info(), p = pa(), m = G.map, o = [], fs = G.fs;
+      statics = [];
+      // the park: mown grass in stripes, a gravel edge, and the survey grid of the xy-plane on it
+      o.push('<rect class="pm2-park" x="' + m.x0 + '" y="' + m.y0 + '" width="' + (m.x1 - m.x0) + '" height="' + (m.y1 - m.y0) + '" rx="16"/>');
+      o.push('<rect class="pm2-mow" x="' + m.x0 + '" y="' + m.y0 + '" width="' + (m.x1 - m.x0) + '" height="' + (m.y1 - m.y0) + '" rx="16" fill="url(#' + nid + '-mow)"/>');
+      var xr = [G.ix(m.x0), G.ix(m.x1)], yr = [G.iy(m.y1), G.iy(m.y0)], tx = ticks(xr[0], xr[1], G.phone ? 5 : 9), ty = ticks(yr[0], yr[1], G.phone ? 5 : 7), st0 = Math.min(tx.step, ty.step);
+      tx = ticks(xr[0], xr[1], (xr[1] - xr[0]) / st0); ty = ticks(yr[0], yr[1], (yr[1] - yr[0]) / st0);
+      var lab = Math.max(1, Math.ceil(44 / (st0 * G.k)));
+      var gl = '<g class="pm2-grid">';
+      tx.list.forEach(function(x, i){ var px = G.sx(x); gl += '<line x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + m.y0 + '" y2="' + m.y1 + '"' + (Math.abs(x) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(x / st0) % lab === 0 && px > m.x0 + 18 && px < m.x1 - 18) statics.push(['gx' + x, fmt(x, st0), px, m.y1 - 6, 'middle', 'pm2-tick']); });
+      ty.list.forEach(function(y){ var py = G.sy(y); gl += '<line x1="' + m.x0 + '" x2="' + m.x1 + '" y1="' + f1(py) + '" y2="' + f1(py) + '"' + (Math.abs(y) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(y / st0) % lab === 0 && py > m.y0 + 14 && py < m.y1 - 24) statics.push(['gy' + y, fmt(y, st0), m.x0 + 8, py + 4, 'start', 'pm2-tick']); });
+      o.push(gl + '</g>');
+      statics.push(['xl', 'x', m.x1 - 10, m.y1 - 6, 'end', 'pm2-axl'], ['yl', 'y', m.x0 + 8, m.y0 + fs + 6, 'start', 'pm2-axl']);
+      if(p.wheel){ var gy = G.sy(0); o.push('<rect class="pm2-road" x="' + m.x0 + '" y="' + f1(gy) + '" width="' + (m.x1 - m.x0) + '" height="' + f1(Math.min(16, m.y1 - gy)) + '"/><line class="pm2-roadl" x1="' + m.x0 + '" x2="' + m.x1 + '" y1="' + f1(gy) + '" y2="' + f1(gy) + '"/>'); }
+      // the time axis: the ruler under the park (tab 1) or the speed graph's axis (tab 2); the knob rides it
+      var ay = G.axisY;
+      o.push('<line class="pm2-taxis" x1="' + G.L + '" x2="' + G.R + '" y1="' + ay + '" y2="' + ay + '"/>');
+      timeTicks().forEach(function(t){ var x = G.st(t); o.push('<line class="pm2-mk" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + ay + '" y2="' + (ay + 5) + '"/>'); statics.push(['t' + t.toFixed(4), piLab(t), x, ay + 7 + fs, 'middle', 'pm2-tick']); });
+      statics.push(['tl', 't', G.R, ay - 10, 'end', 'pm2-axl', [[G.R, ay - 10, 'end'], [G.L - 12, ay + 4, 'end']]]);
+      if(G.gr){
+        var g = G.gr; o.push('<rect class="pm2-paper" x="' + g.l + '" y="' + g.t + '" width="' + (g.r - g.l) + '" height="' + (g.b - g.t) + '" rx="4"/>');
+        var ts = ticks(0, G.smax, G.phone ? 3 : 4); ts.list.forEach(function(v){ var y = G.ss(v); o.push('<line class="pm2-ggrid" x1="' + g.l + '" x2="' + g.r + '" y1="' + f1(y) + '" y2="' + f1(y) + '"/>'); statics.push(['sy' + v, fmt(v, ts.step), g.l - 6, y + 4, 'end', 'pm2-tick']); });
+        timeTicks().forEach(function(t){ var x = G.st(t); o.push('<line class="pm2-ggrid" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + g.t + '" y2="' + g.b + '"/>'); });
+        statics.push(['sl', 'speed', g.l, g.t - 8, 'start', 'pm2-axl is-sp']);
       }
-      var on = false;
-      plane.addEventListener('pointerdown', function(e){ pause(); on = true; try{ plane.setPointerCapture(e.pointerId); }catch(er){} setT(nearest(e)); });
-      plane.addEventListener('pointermove', function(e){ if(on) setT(nearest(e)); });
-      plane.addEventListener('pointerup', function(){ on = false; });
-      plane.addEventListener('pointercancel', function(){ on = false; });
-      function toT(e){ var b = speed.getBoundingClientRect(); if(!sl) return st.t; var px = (e.clientX - b.left) * sl.w / b.width, p = pa(); return clamp(p.t[0] + (px - sl.L) / sl.pw * (p.t[1] - p.t[0]), p.t[0], p.t[1]); }
-      var on2 = false;
-      speed.addEventListener('pointerdown', function(e){ pause(); on2 = true; try{ speed.setPointerCapture(e.pointerId); }catch(er){} setT(toT(e)); });
-      speed.addEventListener('pointermove', function(e){ if(on2) setT(toT(e)); });
-      speed.addEventListener('pointerup', function(){ on2 = false; });
-      speed.addEventListener('pointercancel', function(){ on2 = false; });
-      pwrap.addEventListener('keydown', function(e){
-        var p = pa(), k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
-        if(k === 'Home'){ e.preventDefault(); pause(); return setT(p.t[0]); }
-        if(k === 'End'){ e.preventDefault(); pause(); return setT(p.t[1]); }
-        if(!d) return;
-        e.preventDefault(); pause(); setT(st.t + d * (p.t[1] - p.t[0]) * (e.shiftKey ? 0.1 : 0.01));
-      });
-    })();
-    if(window.ResizeObserver){
-      var ro = new ResizeObserver(function(){
-        var w1 = Math.round(pwrap.clientWidth), h1 = Math.round(pwrap.clientHeight), w2 = Math.round(swrap.clientWidth), h2 = Math.round(swrap.clientHeight);
-        if(pl && w1 === pl.w && h1 === pl.h && sl && w2 === sl.w && h2 === sl.h) return;
-        pl = null; sl = null; draw(false);
-      });
-      ro.observe(pwrap); ro.observe(swrap);
+      gBack.innerHTML = o.join('');
+      // the path: the whole route faint (not for a velocity-given trip: it builds as it goes), the part flown stronger
+      var tb = I.tb, d = '';
+      if(p.mode === 'x') for(var j = 0; j < tb.t.length; j += 2) d += (j ? 'L' : 'M') + f1(G.sx(tb.x[j])) + ' ' + f1(G.sy(tb.y[j]));
+      at(part('route', 'path', 'pm2-route'), { d: d });
+      var ch = '';
+      if(p.mode === 'x') for(var c = 1; c < 6; c++){
+        var jj = Math.round((tb.t.length - 1) * (c - 0.5) / 5), a0 = Math.max(0, jj - 3), b0 = Math.min(tb.t.length - 1, jj + 3), dx = G.sx(tb.x[b0]) - G.sx(tb.x[a0]), dy = G.sy(tb.y[b0]) - G.sy(tb.y[a0]), Ln = Math.hypot(dx, dy);
+        if(Ln < 1e-6) continue; var ux = dx / Ln, uy = dy / Ln, cx = G.sx(tb.x[jj]), cy = G.sy(tb.y[jj]);
+        ch += '<path d="M' + f1(cx - ux * 6 - uy * 5) + ' ' + f1(cy - uy * 6 + ux * 5) + 'L' + f1(cx + ux * 4) + ' ' + f1(cy + uy * 4) + 'L' + f1(cx - ux * 6 + uy * 5) + ' ' + f1(cy - uy * 6 - ux * 5) + '"/>';
+      }
+      part('chev', 'g', 'pm2-chev').innerHTML = ch;
+      part('flown', 'path', 'pm2-flown'); part('chord', 'line', 'pm2-chord');
+      var x0 = G.sx(tb.x[0]), y0 = G.sy(tb.y[0]);
+      at(part('start', 'circle', 'pm2-start'), { cx: x0, cy: y0, r: 5 });
+      if(G.gr){ part('sarea', 'path', 'pm2-sarea').setAttribute('clip-path', 'url(#' + nid + '-cg)'); var sd = ''; for(var q = 0; q < tb.t.length; q += 2) sd += (q ? 'L' : 'M') + f1(G.st(tb.t[q])) + ' ' + f1(G.ss(tb.sp[q])); at(part('scurve', 'path', 'pm2-scurve'), { d: sd }); part('scur', 'line', 'pm2-scur'); part('sdot', 'circle', 'pm2-sdot'); }
+      if(p.wheel){ var wh = part('wheel', 'g', 'pm2-wheel'); wh.innerHTML = '<circle class="pm2-tyre" r="' + f1(G.k) + '"/><circle class="pm2-rim" r="' + f1(G.k * 0.86) + '"/><g class="pm2-spokes"></g><circle class="pm2-hub" r="' + f1(Math.max(3, G.k * 0.1)) + '"/>'; var sp = ''; for(var z = 0; z < 8; z++){ var an = z * Math.PI / 4; sp += '<line x1="0" y1="0" x2="' + f1(Math.cos(an) * G.k * 0.86) + '" y2="' + f1(Math.sin(an) * G.k * 0.86) + '"/>'; } wh.querySelector('.pm2-spokes').innerHTML = sp; }
+      var tg = part('tang', 'g', 'pm2-vec'); tg.setAttribute('clip-path', 'url(#' + nid + '-cm)'); part('tan', 'line', 'pm2-tan', tg);
+      var dr = part('drone', 'g', 'pm2-drone');
+      if(p.wheel) dr.innerHTML = '<circle class="pm2-pebble" r="6.5"/><circle class="pm2-pebble-hi" cx="-2" cy="-2" r="2"/>';
+      else dr.innerHTML = '<g class="pm2-dturn"><ellipse class="pm2-dshadow" cx="4" cy="6" rx="17" ry="15"/>' +
+        '<path class="pm2-darm" d="M-11 -11L11 11M-11 11L11 -11"/>' +
+        [[-11, -11], [11, -11], [-11, 11], [11, 11]].map(function(q){ return '<circle class="pm2-rotor" cx="' + q[0] + '" cy="' + q[1] + '" r="7.5"/><circle class="pm2-hubr" cx="' + q[0] + '" cy="' + q[1] + '" r="1.8"/>'; }).join('') +
+        '<rect class="pm2-dbody" x="-8" y="-6" width="16" height="12" rx="4"/><path class="pm2-dnose" d="M8 -3.5L13 0L8 3.5Z"/><circle class="pm2-dcam" cx="4" cy="0" r="2.2"/></g>';
+      // the vectors are drawn over the drone, from its centre
+      var vec = part('vec', 'g', 'pm2-vec'); vec.setAttribute('clip-path', 'url(#' + nid + '-cm)');
+      part('legx', 'line', 'pm2-leg', vec); part('legy', 'line', 'pm2-leg', vec); part('arrA', 'path', 'pm2-arr is-a', vec); part('arrV', 'path', 'pm2-arr is-v', vec);
     }
 
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'calc-ls-stage pm-ls-stage'; stage.appendChild(host.querySelector('.pm-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'calc-ls-dock pm-ls-dock'; dock.appendChild(host.querySelector('.pm-ctl'));
-      s.add('dock', dock, o);
-      // The standard frame: the scenario is the stage's dropdown (the chips stay, hidden, and keep driving the tool).
-      if(T.isStd(s)) T.chipPick(s, chips, { label: 'Path', mode: 'explore', chip: '.pm-chip' });
-      var why = document.createElement('div'); why.className = 'ls-sec calc-ls-why pm-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.pm-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec calc-ls-det pm-ls-det'; det.appendChild(host.querySelector('.pm-det'));
-      s.add('details', det, o);
-      lastCap = ''; pl = null; sl = null;
-      draw(true);
-      if(s.mode() === 'explore') s.hint({ target: playBtn, text: 'Press Play, or drag the particle', key: 'apcalcbc-parametric-motion-play' });
+    /* ---------------------------------------------------- labels (kept 4 px apart, inside the scene) */
+    var LB = {}, boxes = [];
+    function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.W - 3 && b[1] >= 3 && b[3] <= G.H - 3; }
+    function put(key, cls, text, cands, px){
+      var t = LB[key] || (LB[key] = sv('text', { 'class': 'pm2-lab ' + cls }, gT)), w = textW(text, px) * 1.05 + 6, h = px;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
+        if(!free(b)) continue;
+        boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
+      }
+      t.style.display = 'none'; return null;
     }
-    setPath(st.id);
-    return { pause: pause, studio: studio };
+    function arrow(e, x, y, dx, dy){
+      var L = Math.hypot(dx, dy);
+      if(L < 5){ e.setAttribute('d', ''); return false; }
+      var ux = dx / L, uy = dy / L, hx = x + dx, hy = y + dy, bx = hx - ux * 10, by = hy - uy * 10;
+      e.setAttribute('d', 'M' + f1(x) + ' ' + f1(y) + 'L' + f1(bx) + ' ' + f1(by) + 'M' + f1(hx) + ' ' + f1(hy) + 'L' + f1(bx - uy * 5.5) + ' ' + f1(by + ux * 5.5) + 'L' + f1(bx + uy * 5.5) + ' ' + f1(by - ux * 5.5) + 'Z');
+      return true;
+    }
+
+    /* ---------------------------------------------------- one frame */
+    function draw(){
+      if(!G) return;
+      var p = pa(), I = info(), td = st.td, tn = snapT(td), A = moment(td), An = tn === td ? A : moment(tn), fs = G.fs, tb = I.tb, m = G.map;
+      boxes = [];
+      for(var k0 in LB) LB[k0].style.display = 'none';
+      var kx = G.st(td); boxes.push([kx - 19, G.axisY - 19, kx + 19, G.axisY + 19]);
+      var bb = aBtn.getBoundingClientRect(), sr = scene.getBoundingClientRect(); if(!aBtn.hidden && bb.width) boxes.push([bb.left - sr.left, bb.top - sr.top, bb.right - sr.left, bb.bottom - sr.top]);
+      var px = G.sx(A.x), py = G.sy(A.y);
+      var dz = G.phone ? 22 : 27; boxes.push([px - dz, py - dz, px + dz, py + dz]);
+      statics.forEach(function(s){ put(s[0], s[5], s[1], s[6] || [[s[2], s[3], s[4]]], fs); });
+      // the part flown (for a velocity-given trip, the only part drawn)
+      var n = Math.round((td - p.t[0]) / (p.t[1] - p.t[0]) * (tb.t.length - 1)), d = '';
+      for(var j = 0; j <= n; j++) d += (j ? 'L' : 'M') + f1(G.sx(tb.x[j])) + ' ' + f1(G.sy(tb.y[j]));
+      d += (n >= 0 ? 'L' : 'M') + f1(px) + ' ' + f1(py);
+      at(E.flown, { d: d });
+      // the wheel rolls: its centre is at (t, 1) and it has turned t radians
+      if(p.wheel) E.wheel.setAttribute('transform', 'translate(' + f1(G.sx(td)) + ' ' + f1(G.sy(1)) + ') rotate(' + f1(td * 180 / Math.PI) + ')');
+      // the drone faces its velocity (it keeps its heading while it hovers)
+      if(Math.hypot(A.vx, A.vy) > 1e-3) st.head = Math.atan2(-A.vy, A.vx) * 180 / Math.PI;
+      E.drone.setAttribute('transform', 'translate(' + f1(px) + ' ' + f1(py) + ')' + (p.wheel ? '' : ' rotate(' + f1(st.head) + ') scale(' + (G.phone ? 1.05 : 1.35) + ')'));
+      E.drone.classList.toggle('is-hover', A.state === 'stop' || A.state === 'slow');
+      // vectors (tab 1: v with its legs, the tangent line, a when switched on; tab 2: v alone)
+      var kv = G.Lv / I.vmax, vx = A.vx * kv, vy = -A.vy * kv, hasV = arrow(E.arrV, px, py, vx, vy), vel = st.tab === 'vel';
+      if(vel && hasV){ at(E.legx, { x1: px, y1: py, x2: px + vx, y2: py }); at(E.legy, { x1: px + vx, y1: py, x2: px + vx, y2: py + vy }); }
+      else { at(E.legx, { x1: 0, y1: 0, x2: 0, y2: 0 }); at(E.legy, { x1: 0, y1: 0, x2: 0, y2: 0 }); }
+      if(vel && hasV){ var Ln = Math.hypot(vx, vy), ux = vx / Ln, uy = vy / Ln, big = Math.hypot(m.x1 - m.x0, m.y1 - m.y0); at(E.tan, { x1: px - ux * big, y1: py - uy * big, x2: px + ux * big, y2: py + uy * big }); }
+      else at(E.tan, { x1: 0, y1: 0, x2: 0, y2: 0 });
+      var ka = G.Lv * 0.8 / I.amax, axp = A.ax * ka, ayp = -A.ay * ka, hasA = vel && st.showA && arrow(E.arrA, px, py, axp, ayp);
+      if(!hasA) E.arrA.setAttribute('d', '');
+      if(E.chord){ if(!vel){ at(E.chord, { x1: G.sx(tb.x[0]), y1: G.sy(tb.y[0]), x2: px, y2: py }); } else at(E.chord, { x1: 0, y1: 0, x2: 0, y2: 0 }); }
+      // tab 2: the area under the speed graph up to the drawn time
+      if(G.gr){
+        var g = G.gr, sa = 'M' + f1(G.st(p.t[0])) + ' ' + g.b;
+        for(var q = 0; q <= n; q++) sa += 'L' + f1(G.st(tb.t[q])) + ' ' + f1(G.ss(tb.sp[q]));
+        var spd = Math.hypot(A.vx, A.vy);
+        sa += 'L' + f1(G.st(td)) + ' ' + f1(G.ss(spd)) + 'L' + f1(G.st(td)) + ' ' + g.b + 'Z';
+        at(E.sarea, { d: td > p.t[0] + 1e-9 ? sa : '' });
+        at(E.scur, { x1: G.st(td), x2: G.st(td), y1: g.t, y2: G.axisY });
+        at(E.sdot, { cx: G.st(td), cy: G.ss(spd), r: 5 });
+        boxes.push([G.st(td) - 6, G.ss(spd) - 6, G.st(td) + 6, G.ss(spd) + 6]);
+      }
+      // words on the picture: v (and a), the special point reached, the start, the trip meter
+      if(hasV) put('nv', 'is-v', 'v', [[px + vx + (vx >= 0 ? 8 : -8), py + vy + 4, vx >= 0 ? 'start' : 'end'], [px + vx, py + vy + (vy > 0 ? fs + 8 : -8)]], fs);
+      if(hasA) put('na', 'is-a', 'a', [[px + axp + (axp >= 0 ? 8 : -8), py + ayp + 4, axp >= 0 ? 'start' : 'end'], [px + axp, py + ayp + (ayp > 0 ? fs + 8 : -8)]], fs);
+      var nm = { vert: 'vertical tangent', horiz: 'horizontal tangent', stop: 'stop' }[An.state];
+      var around = function(){ var o = G.phone ? 26 : 32; return [[px, py - o - 4], [px, py + o + fs], [px + o, py + 4, 'start'], [px - o, py + 4, 'end'], [px + o, py - o, 'start'], [px - o, py - o, 'end'], [px + o, py + o + fs, 'start'], [px - o, py + o + fs, 'end']]; };
+      if(vel && nm) put('spec', 'is-spec', nm, around(), fs);
+      if(!vel) put('trip', 'is-trip', 'trip ' + nv(An.dp), around(), fs);
+      var s0 = [G.sx(tb.x[0]), G.sy(tb.y[0])];
+      put('start', 'is-start', p.mode === 'v' ? 'start (' + p.x0 + ', ' + p.y0 + ')' : 'start', [[s0[0], s0[1] + fs + 8], [s0[0], s0[1] - 10], [s0[0] + 10, s0[1] + 4, 'start'], [s0[0] - 10, s0[1] + 4, 'end']], fs);
+      Ht.place();
+      words(An);
+    }
+
+    /* ---------------------------------------------------- the cause line */
+    function partsOf(A){
+      var tt = { t: 't = ' + nv(A.t), role: 'ink' }, comp = { t: 'x′ = ' + nv(A.xp) + ', y′ = ' + nv(A.yp), role: 'v', say: 'x prime = ' + nv(A.xp) + ', y prime = ' + nv(A.yp) }, sp = { t: 'speed ' + nv(A.speed), role: 'sp' };
+      if(st.tab === 'dist') return [tt, { t: 'area under speed = ' + nv(A.dp), role: 'area' }, { t: 'distance flown ' + nv(A.dp), role: 'dist' }, { t: 'straight line ' + nv(A.dispP), role: 'ink', say: 'straight line from the start ' + nv(A.dispP) }];
+      var mid = A.state === 'stop' ? { t: 'stopped: no slope', role: 'tan' } : A.state === 'slow' ? { t: 'nearly stopped', role: 'tan' } : A.state === 'vert' ? { t: 'vertical tangent: no slope', role: 'tan' } :
+        A.state === 'steep' ? { t: 'x′ near 0: nearly vertical', role: 'tan' } : A.state === 'horiz' ? { t: 'slope dy/dx = 0: horizontal tangent', role: 'tan' } : { t: 'slope dy/dx = ' + nv(A.slope), role: 'tan', say: 'slope d y d x = ' + nv(A.slope) };
+      return [tt, comp, mid, sp];
+    }
+    function partsText(parts){ return parts.map(function(x, i){ return (i ? ', then ' : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function words(A){
+      cause.set(partsOf(A));
+      svg.setAttribute('aria-label', (pa().wheel ? 'A pebble in a rolling tyre' : 'A drone over a park') + ' at (' + nv(A.x) + ', ' + nv(A.y) + '). ' + cause.text());
+      refLater();
+    }
+
+    /* ---------------------------------------------------- the time knob (main control) and the drone */
+    var htO = { key: KEY, label: 'Time t: drag along the time axis', value: 0, min: 0, max: 1, step: 0.05, hint: 'Drag', chip: false,
+      at: function(v){ return G ? [G.st(v), G.axisY] : null; },
+      pick: function(px){ if(!G) return null; var p = pa(), t = clamp(G.it(px), p.t[0], p.t[1]), s = specialAt(t, 7 / (G.R - G.L) * (p.t[1] - p.t[0])); return s ? s.t : snapT(t); },
+      keys: function(v, k, big){
+        var p = pa(), s = big ? 0.5 : 0.05, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 0.5 : k === 'PageDown' ? v - 0.5 : k === 'Home' ? p.t[0] : k === 'End' ? p.t[1] : null;
+        if(to == null) return null;
+        to = clamp(Math.round(to * 100) / 100, p.t[0], p.t[1]);
+        // a vertical or horizontal tangent or a stop on the way is a stop (tab 1)
+        if(st.tab === 'vel' && k !== 'Home' && k !== 'End'){ var on = info().stops.filter(function(z){ return (z.t > v + 1e-6 && z.t < to - 1e-6) || (z.t < v - 1e-6 && z.t > to + 1e-6); }); if(on.length) to = to > v ? on[0].t : on[on.length - 1].t; }
+        return to;
+      },
+      valuetext: function(v){ var t = snapT(v); return partsText(partsOf(moment(t))); },
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.fresh = false; st.dirT = v >= st.t ? 1 : -1; st.t = v; glide(v); tourDid('drag'); } };
+    var Ht = K.handle(layer, htO);
+    function glide(v){
+      if(Ht.dragging() || K.reduced()){ tw = null; st.td = v; draw(); return; }
+      var p = pa(); tw = { from: st.td, to: v, t0: performance.now(), dur: Math.min(440, 140 + Math.abs(v - st.td) / (p.t[1] - p.t[0]) * 700) }; if(!raf) raf = requestAnimationFrame(step);
+    }
+    function step(now){ raf = 0; if(!tw) return; var u = Math.min(1, (now - tw.t0) / tw.dur); st.td = tw.from + (tw.to - tw.from) * (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if(u >= 1){ st.td = tw.to; tw = null; } draw(); if(tw) raf = requestAnimationFrame(step); }
+    /* A press on the drone flies it by hand: the nearest point on its current pass (it walks along the path from the
+       time it is at, so where the path crosses itself it never jumps to the other pass). A press on the time axis or
+       the speed graph brings the knob there. */
+    var droneDrag = null;
+    scene.addEventListener('pointerdown', function(e){
+      if(e.target.closest('.tk2-handle, .tk2-knob, button, .tk2-cue') || !G) return;
+      var r = scene.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, A = PM.posAt(pa(), st.td), dx = x - G.sx(A[0]), dy = y - G.sy(A[1]);
+      userActs();
+      if(Math.hypot(dx, dy) < 30){ player.stop(); tw = null; st.fresh = false; droneDrag = { id: e.pointerId }; try{ scene.setPointerCapture(e.pointerId); }catch(z){} scene.classList.add('is-ddrag'); e.preventDefault(); tourDid('drone'); return; }
+      if(y > G.map.y1) Ht.grab(e);
+    });
+    scene.addEventListener('pointermove', function(e){
+      if(!droneDrag || e.pointerId !== droneDrag.id) return;
+      var r = scene.getBoundingClientRect(), X0 = G.ix(e.clientX - r.left), Y0 = G.iy(e.clientY - r.top), p = pa(), tb = info().tb, n = tb.t.length - 1, i = Math.round((st.td - p.t[0]) / (p.t[1] - p.t[0]) * n);
+      var d = function(j){ return Math.hypot(tb.x[j] - X0, tb.y[j] - Y0); }, moved = true, guard = 0;
+      while(moved && guard++ < n){
+        moved = false;
+        var f = st.dirT > 0 ? 1 : -1, a1 = i + f, b1 = i - f;
+        if(a1 >= 0 && a1 <= n && d(a1) < d(i) - 1e-12){ i = a1; moved = true; }
+        else if(b1 >= 0 && b1 <= n && d(b1) < d(i) - 1e-12){ i = b1; moved = true; st.dirT = -st.dirT; }
+      }
+      var t = snapT(tb.t[i]); st.t = t; st.td = t; Ht.value(t); draw();
+    });
+    function droneUp(e){ if(droneDrag && e.pointerId === droneDrag.id){ droneDrag = null; scene.classList.remove('is-ddrag'); } }
+    scene.addEventListener('pointerup', droneUp); scene.addEventListener('pointercancel', droneUp);
+
+    /* ---------------------------------------------------- Fly */
+    function runSet(v){ var p = pa(), t = p.t[0] + clamp(v, 0, 1) * (p.t[1] - p.t[0]); if(v >= 1) t = p.t[1]; st.dirT = 1; st.td = t; st.t = t; Ht.value(t); draw(); }
+    function runStart(){ userActs(); tourDid('fly'); tw = null; if(st.fresh){ st.fresh = false; var p = pa(); st.td = st.t = p.t[0]; Ht.value(p.t[0]); draw(); } if(window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); return true; }
+    function runEnd(){
+      var p = pa(); st.td = st.t = p.t[1]; Ht.value(p.t[1]); draw();
+      cause.take(st.tab === 'vel' ? 'The velocity ⟨x′, y′⟩ points along the path: its length is the speed and its slope is dy/dx.' : 'Distance is ∫ speed dt, not the change in position: here ' + nv(rnd(info().D, 2)) + ' flown, ' + nv(moment(p.t[1]).dispP) + ' in a straight line.');
+      say(cause.el.textContent);
+    }
+
+    /* ---------------------------------------------------- tabs, paths, layout */
+    function purpose(){ head.purpose(st.tab === 'vel' ? 'The velocity arrow points along the path.' : 'Area under the speed graph = distance.'); }
+    function setTab(v){
+      if(v === st.tab) return;
+      player.stop(); tour.stop(); tw = null; st.tab = v; aBtn.hidden = v !== 'vel';
+      stage.setAttribute('data-tab', v); purpose(); load(st.id, true, true); player.paint();
+    }
+    function load(id, anim, keepT){
+      st.id = id; storeSet('apcalcbc_parametric-motion_path', id); pick.value = id;
+      var p = pa();
+      if(!keepT){ st.t = st.td = snapT(p.t[0] + 0.3 * (p.t[1] - p.t[0])); st.fresh = true; st.dirT = 1; }
+      htO.min = p.t[0]; htO.max = p.t[1]; Ht.knob.setAttribute('aria-valuemin', String(+p.t[0].toFixed(4))); Ht.knob.setAttribute('aria-valuemax', String(+p.t[1].toFixed(4)));
+      Ht.value(st.t);
+      layout(true);
+      if(anim && !K.reduced() && svg.animate) svg.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    }
+    pick.addEventListener('change', function(){ userActs(); tourDid('pick'); player.stop(); tw = null; load(pick.value, true); player.paint(); say(pa().name + '. ' + cause.text()); });
+    function layout(force){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), Hh = Math.round(r.height);
+      if(W < 200 || Hh < 200) return;
+      if(!force && W + 'x' + Hh === lastWH && G) return;
+      lastWH = W + 'x' + Hh;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('width', W); svg.setAttribute('height', Hh);
+      for(var k in LB) LB[k].remove(); LB = {};
+      geo(W, Hh); drawBack();
+      aBtn.style.right = (W - G.map.x1 + 8) + 'px'; aBtn.style.top = (G.map.y0 + 8) + 'px';
+      draw();
+      refLater();
+      if(cue.active()) cue.place();
+    }
+    if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
+
+    /* ---------------------------------------------------- cue, tour */
+    var touched = false;
+    function userActs(){ if(!touched){ touched = true; hideCue(true); } }
+    var cue = K.cue(layer, { key: KEY, text: 'Drag the time knob', side: 'right', at: function(){ return G ? [G.st(st.td) + 24, G.axisY] : [0, 0]; } });
+    function hideCue(u){ if(cue.active()) cue.hide(u); }
+    function tourOf(tab){
+      var drag = { id: 'drag', text: tab === 'vel' ? 'Drag the time knob: the drone flies to where it is at that time, its velocity arrow on it.' : 'Drag the time knob on the speed graph\'s axis: the area under the graph fills to that time.', target: function(){ return Ht.knob; } };
+      var steps = tab === 'vel' ? [drag, { id: 'drone', text: 'You can also drag the drone itself along its path. The blue arrow is ⟨x′, y′⟩: its two thin legs are x′ across and y′ up or down.', target: function(){ var r = scene.getBoundingClientRect(), A = PM.posAt(pa(), st.td); return G ? { left: r.left + G.sx(A[0]) - 24, top: r.top + G.sy(A[1]) - 24, width: 48, height: 48 } : scene; } }, { id: 'fly', text: 'Fly plays the whole trip and holds at each vertical or horizontal tangent and stop.', target: function(){ return player.el; } }]
+        : [drag, { id: 'area', text: 'The shaded area is ∫ speed dt from the start: the trip meter on the drone reads the same number. The thin line is the straight-line distance from the start.', target: function(){ var r = scene.getBoundingClientRect(); return G && G.gr ? { left: r.left + G.gr.l, top: r.top + G.gr.t, width: G.gr.r - G.gr.l, height: G.gr.b - G.gr.t } : scene; } }, { id: 'fly', text: 'Fly plays the whole trip.', target: function(){ return player.el; } }];
+      return K.tour({ key: KEY + (tab === 'vel' ? '' : '-dist'), label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    }
+    var tours = { vel: tourOf('vel'), dist: tourOf('dist') }, tour = { active: function(){ return tours.vel.active() || tours.dist.active(); }, stop: function(){ tours.vel.stop(); tours.dist.stop(); } };
+    function tourDid(x){ var t = tours[st.tab]; if(t && t.active()) t.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.stop(); tours[st.tab].start(true); }
+
+    /* ---------------------------------------------------- "?" (follows the moment; settles 300 ms after a change) */
+    var ref = el2('div', 'ls-sec pm2-ref'), refT = 0, LS = null;
+    function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 300); }
+    function refHtml(){
+      var p = pa(), I = info(), t = snapT(st.td), A = moment(t), s = PM.at(p, t), row = function(k, v){ return '<tr><th scope="row">' + k + '</th><td class="r">' + v + '</td></tr>'; };
+      var o = '<p class="pm2-howref"><button type="button" class="tk2-how">Show me how</button></p><h3 class="ls-title-l">' + esc(p.name) + '</h3>';
+      if(p.mode === 'x') o += '<p>' + html('$x(t) = ' + PM.tx(p.x) + '$, $y(t) = ' + PM.tx(p.y) + '$ for $' + piLab(p.t[0]).replace('π', '\\pi') + ' \\le t \\le ' + piLab(p.t[1]).replace('π', '\\pi') + '$, so $x\'(t) = ' + PM.tx(p.dx) + '$, $y\'(t) = ' + PM.tx(p.dy) + '$.' + (p.wheel ? ' A pebble stuck in a tyre of radius 1 rolling along the road: the cycloid.' : '')) + '</p>';
+      else o += '<p>' + html('Velocity given: $x\'(t) = ' + PM.tx(p.dx) + '$, $y\'(t) = ' + PM.tx(p.dy) + '$, starting at $(' + p.x0 + ', ' + p.y0 + ')$ when $t = 0$, so $x(t) = ' + p.x0 + ' + \\int_0^t x\'(s)\\,ds$ and $y(t) = ' + p.y0 + ' + \\int_0^t y\'(s)\\,ds$ (found numerically).') + '</p>';
+      o += '<h3 class="ls-h">Now (t = ' + nv(t) + ')</h3><table class="pm2-nums"><tbody>' + row('Position (x, y)', '(' + nv(s.x) + ', ' + nv(s.y) + ')') + row('Velocity ⟨x′, y′⟩', '⟨' + nv(s.vx, 3) + ', ' + nv(s.vy, 3) + '⟩') +
+        row('Speed √(x′² + y′²)', nv(s.speed, 3)) + row('Slope dy/dx', isFinite(s.slope) ? nv(s.slope, 3) : 'none (dx/dt = 0)') + row('d²y/dx²', isFinite(s.d2) ? nv(s.d2, 3) : 'none (dx/dt = 0)') + row('Acceleration ⟨x″, y″⟩', '⟨' + nv(s.ax, 3) + ', ' + nv(s.ay, 3) + '⟩') + row('Distance so far, ∫ speed dt', nv(PM.distTo(p, t), 3)) + '</tbody></table>';
+      var nm = function(list){ return list.length ? list.map(function(z){ return 't ≈ ' + nv(z); }).join(', ') : 'none'; };
+      o += '<h3 class="ls-h">Special points</h3><p>Vertical tangents (x′ = 0, y′ ≠ 0): ' + nm(I.S.vert) + '. Horizontal tangents (y′ = 0, x′ ≠ 0): ' + nm(I.S.horiz) + '. Stops (both 0): ' + nm(I.S.stop) + '.</p>';
+      o += '<h3 class="ls-h">How to read it</h3><p>' + html('The velocity vector $\\left\\langle x\'(t), y\'(t) \\right\\rangle$ is drawn on the drone, with its legs: $x\'$ across and $y\'$ up or down. It always points along the path, so the tangent line has slope $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$ (where $\\frac{dx}{dt} \\ne 0$). Its length is the speed, $\\sqrt{(x\')^2 + (y\')^2}$, never $\\left|\\frac{dy}{dx}\\right|$. Adding the speed over time gives the distance travelled, $\\int_a^b \\sqrt{(x\')^2 + (y\')^2}\\,dt$: the area under the speed graph. Arrows are scaled to this path\'s largest speed and acceleration.') + '</p>';
+      o += '<h3 class="ls-h">Keys</h3><p class="bt-small">On the time knob: arrows step 0.05 (Shift: 0.5) and stop at each vertical or horizontal tangent and stop; Home and End go to the start and the end.</p>';
+      ref.innerHTML = o;
+      var bt = ref.querySelector('.tk2-how'); if(bt) bt.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
+    }
+    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); aBtn.hidden = st.tab !== 'vel'; purpose(); load(st.id, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched) cue.show(); }, 80); }
+    function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); tw = null; if(st.tab !== 'vel'){ tabs.value('vel'); setTab('vel'); } load(ids[0], true); }
+    function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.td = st.t; tour.stop(); if(cue.active()) cue.hide(false); droneDrag = null; if(G) draw(); }
+    function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }
+    return {
+      kit2: function(pane, s){ LS = s; if(s.startOver) s.startOver(startOver); boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, stop: stopAll,
+      _t: { st: st, G: function(){ return G; }, pa: pa, info: info, moment: moment, snapT: snapT, cause: cause, Ht: Ht, player: player, ids: ids,
+        setTab: function(v){ tabs.value(v); setTab(v); }, setPath: function(id){ pick.value = id; pick.dispatchEvent(new Event('change')); }, setA: function(on){ if(!!on !== st.showA) aBtn.click(); },
+        at: function(t){ tw = null; st.t = st.td = t; Ht.value(t); draw(); }, settle: function(){ tw = null; st.td = st.t; draw(); } }
+    };
   }
 
   /* ============================================================ test yourself */
