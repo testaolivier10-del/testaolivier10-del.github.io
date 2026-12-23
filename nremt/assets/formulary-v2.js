@@ -30,7 +30,7 @@
           cause: ['Known COPD', 'lower target', 'Give, titrate to 88 to 92%'], gv: { vit: V(94, 132, 80, 90, 22), cause: ['Cannula on', 'SpO₂ 86 → 90%', 'Inside 88 to 92%'] } } ] },
     aspirin: { fig: 'adult-front', hair: ['#4A3A2E', false], top: '#5F7F6E', bot: '#3E4F66', who: 'Man, 58', what: 'chest pain', vit: V(96, 138, 88, 97, 18), face: { eyes: 'open', sweat: 1, pale: 1 }, dev: 'asa',
       cause: ['Cardiac chest pain', 'swallows, no allergy', 'Give 162 to 325 mg'],
-      give: { site: 'mouth', act: 'Stops the clot growing', side: 'Upset stomach', cause: ['Four 81 mg tablets chewed', 'the clot stops growing', 'Side effect: upset stomach'] },
+      give: { site: 'mouth', act: 'Stops the clot growing', side: 'Upset stomach', cause: ['4 × 81 mg chewed', 'clot stops growing', 'Side effect: upset stomach'] },
       finds: [
         { id: 'allergy', chip: 'Aspirin allergy', give: false, prop: 'band', tag: 'Allergy band: aspirin', cause: ['Aspirin allergy', 'contraindicated', 'Hold'] },
         { id: 'gi', chip: 'Coffee ground vomit', give: false, prop: 'basin', tag: 'Coffee ground vomit', cause: ['Coffee ground vomit', 'bleeding in the gut', 'Hold'] },
@@ -217,15 +217,16 @@
     function drawOverlay(x){
       var h = [], fs = G.fs, rx = G.rx, rw = G.rw;
       // the monitor
-      var mh = G.wide ? 150 : 118, my = G.top, mw = G.wide ? Math.min(rw, 420) : rw;
+      var mh = G.wide ? 150 : (x.vit.glu != null ? 140 : 118), my = G.top, mw = G.wide ? Math.min(rw, 420) : rw;
       St.mon = { x: rx, y: my, w: mw, h: mh };
       h.push('<g class="fx2-mon"><rect class="fx2-mon-b" x="' + f1(rx) + '" y="' + f1(my) + '" width="' + f1(mw) + '" height="' + mh + '" rx="12"/>');
       var cells = x.vit.glu != null ? ['hr', 'bp', 'spo2', 'rr', 'glu'] : ['hr', 'bp', 'spo2', 'rr'];
-      var cols = cells.length > 4 ? 3 : 2, cw = (mw - 16) / cols, rows = Math.ceil(cells.length / cols), rh = (mh - 12) / rows;
+      var cols = cells.length > 4 && G.wide ? 3 : 2, cw = (mw - 16) / cols, rows = Math.ceil(cells.length / cols), rh = (mh - 12) / rows;
+      var lfs = Math.max(11.5, fs * 0.8);
       cells.forEach(function(c, i){
-        var cx0 = rx + 8 + (i % cols) * cw, cy0 = my + 6 + Math.floor(i / cols) * rh;
-        h.push('<text class="fx2-mk fx2-c-' + c + '" x="' + f1(cx0 + 6) + '" y="' + f1(cy0 + fs * 0.95) + '" font-size="' + f1(fs * 0.8) + '">' + { hr: 'HR', bp: 'BP', spo2: 'SpO₂', rr: 'RR', glu: 'Glucose' }[c] + '</text>' +
-          '<text class="fx2-mv fx2-c-' + c + '" data-v="' + c + '" x="' + f1(cx0 + 6) + '" y="' + f1(cy0 + rh - 6) + '" font-size="' + f1(Math.min(rh * 0.5, fs * (G.wide ? 1.7 : 1.45))) + '"></text>');
+        var cx0 = rx + 8 + (i % cols) * cw, cy0 = my + 6 + Math.floor(i / cols) * rh, vfs = Math.min((rh - lfs * 1.35 - 12) / 1.2, fs * (G.wide ? 1.7 : 1.45));
+        h.push('<text class="fx2-mk fx2-c-' + c + '" x="' + f1(cx0 + 6) + '" y="' + f1(cy0 + lfs) + '" font-size="' + f1(lfs) + '">' + { hr: 'HR', bp: 'BP', spo2: 'SpO₂', rr: 'RR', glu: 'Glucose' }[c] + '</text>' +
+          '<text class="fx2-mv fx2-c-' + c + '" data-v="' + c + '" x="' + f1(cx0 + 6) + '" y="' + f1(cy0 + lfs * 1.3 + 7 + vfs * 0.95) + '" font-size="' + f1(vfs) + '"></text>');
       });
       h.push('</g>');
       // the device, held: below the tray slot
@@ -236,15 +237,17 @@
         L.px = rx + 40; L.py = my + mh + 50; L.tag = [L.px + 40, L.py]; L.tagAnchor = 'start';
         L.sc = Math.min(1.9, (G.bot - G.top) / 300); L.devX = rx + 30 + 64 * L.sc; L.devY = G.top + (G.bot - G.top) * 0.64;
         L.capX = L.devX + 92 * L.sc; L.capY = L.devY - 36; L.capAnchor = 'start';
-        L.stX = L.capX + 62; L.stY = L.capY + G.fs * 4.9;
+        L.stX = L.capX + 62; L.stY = L.capY + G.fs * 5.9;
         L.giveX = L.capX; L.giveY = Math.min(G.bot - 52, L.stY + 34);
       } else {
+        // narrow: laid out from the foot up, so Give it, the caption and the device always fit the column
         var mid = rx + rw / 2;
-        L.px = mid; L.py = my + mh + 32; L.tag = [mid, L.py + 38]; L.tagAnchor = 'middle';
-        L.sc = Math.min(0.82, rw / 180); L.devX = mid - 6; L.devY = Math.max(L.py + 120, G.top + (G.bot - G.top) * 0.6);
-        L.capX = mid; L.capY = L.devY + 62 * L.sc + G.fs * 0.6; L.capAnchor = 'middle';
-        L.stX = rx + rw * 0.74; L.stY = L.devY - 46 * L.sc;
-        L.giveX = null; L.giveY = Math.min(G.bot - 48, L.capY + G.fs * 2.9);
+        L.sc = Math.min(0.82, rw / 180); L.giveX = null; L.giveY = G.bot - 50;
+        L.capY = L.giveY - 10 - fs * 3.5; L.capX = mid; L.capAnchor = 'middle';
+        L.devX = mid - 8; L.devY = L.capY - fs - 44 * L.sc;
+        L.stX = rx + rw * 0.8; L.stY = L.devY + 6;
+        L.tag = [mid, (my + mh + L.devY - 48 * L.sc) / 2]; L.tagAnchor = 'middle';
+        L.px = 30; L.py = G.bot - 64;
       }
       St.L = L; St.devAt = [L.devX, L.devY]; St.tagAt = L.tag;
       var sc = L.sc, devX = L.devX, devY = L.devY;
@@ -258,9 +261,9 @@
       var capX = L.capX, capY = L.capY, ta = ' text-anchor="' + L.capAnchor + '"';
       St.capAt = [capX, capY];
       h.push('<g class="fx2-cap"><text class="fx2-cap-n"' + ta + ' x="' + f1(capX) + '" y="' + f1(capY) + '" font-size="' + f1(fs * 1.08) + '"></text>' +
-        '<text class="fx2-cap-d"' + ta + ' x="' + f1(capX) + '" y="' + f1(capY + fs * 1.4) + '" font-size="' + f1(fs * 0.92) + '"></text>' +
-        '<text class="fx2-cap-a"' + ta + ' x="' + f1(capX) + '" y="' + f1(capY + fs * 2.7) + '" font-size="' + f1(fs * 0.86) + '"></text></g>');
-      h.push('<g class="fx2-dtag"><rect class="fx2-dtag-b" rx="6"/><text class="fx2-dtag-t" font-size="' + f1(fs * 0.86) + '"></text></g>');
+        '<text class="fx2-cap-d"' + ta + ' x="' + f1(capX) + '" y="' + f1(capY + fs * 1.75) + '" font-size="' + f1(fs * 0.92) + '"></text>' +
+        '<text class="fx2-cap-a"' + ta + ' x="' + f1(capX) + '" y="' + f1(capY + fs * 3.5) + '" font-size="' + f1(Math.max(11.5, fs * 0.86)) + '"></text></g>');
+      h.push('<g class="fx2-dtag"><rect class="fx2-dtag-b" rx="6"/><text class="fx2-dtag-t" font-size="' + f1(Math.max(11.5, fs * 0.86)) + '"></text></g>');
       h.push('<g class="fx2-stamp" transform="translate(' + f1(L.stX) + ' ' + f1(L.stY) + ') rotate(-8)"><g class="fx2-stamp-i"><rect class="fx2-stamp-b" x="' + f1(-(G.wide ? 52 : 38)) + '" y="' + (G.wide ? -18 : -15) + '" width="' + (G.wide ? 104 : 76) + '" height="' + (G.wide ? 36 : 30) + '" rx="8"/><text class="fx2-stamp-t" x="0" y="1" font-size="' + f1(G.wide ? 22 : 16) + '"></text></g></g>');
       // the who chip
       h.push('<g class="fx2-who"><rect class="fx2-who-b" rx="10"/><text class="fx2-who-t" x="0" y="0" font-size="' + f1(fs) + '"></text></g>');
@@ -302,11 +305,11 @@
       var cap = gOv.querySelector('.fx2-cap'), Dd = D.DRUG[St.drug];
       if(cap){
         var tn = cap.querySelector('.fx2-cap-n'), td = cap.querySelector('.fx2-cap-d'), ta = cap.querySelector('.fx2-cap-a');
-        tn.textContent = x.dev === 'adv' ? 'Advair' : x.dev === 'nalai' ? 'Naloxone' : Dd.name; td.textContent = x.dose; ta.textContent = { 'By protocol': 'Standing order', 'Medical direction': 'Needs medical direction', 'Order only': 'Only on an order' }[Dd.auth];
-        var maxW = St.L.capAnchor === 'middle' ? G.rw - 4 : G.W - St.capAt[0] - 8; [tn, td, ta].forEach(function(t){ t.setAttribute('font-size', t === tn ? f1(G.fs * 1.08) : f1(G.fs * 0.9)); fitText(t, maxW); });
+        tn.textContent = (x.dev === 'adv' ? 'Advair' : x.dev === 'nalai' ? 'Naloxone' : Dd.name) + (!G.wide && x.devTag ? ' (' + x.devTag + ')' : ''); td.textContent = x.dose; ta.textContent = { 'By protocol': 'Standing order', 'Medical direction': 'Needs medical direction', 'Order only': 'Only on an order' }[Dd.auth];
+        var maxW = St.L.capAnchor === 'middle' ? G.rw - 4 : G.W - St.capAt[0] - 8; [tn, td, ta].forEach(function(t){ t.setAttribute('font-size', t === tn ? f1(G.fs * 1.08) : f1(Math.max(11.5, G.fs * 0.9))); fitText(t, maxW); });
       }
       var dtag = gOv.querySelector('.fx2-dtag');
-      if(dtag) pill(dtag, St.devAt[0], St.devAt[1] - (G.wide ? 78 : 62), x.devTag || '', 'middle');
+      if(dtag) pill(dtag, St.devAt[0], St.devAt[1] - 78, G.wide ? x.devTag || '' : '', 'middle');
       // the who chip, top left of the stretcher
       var who = gOv.querySelector('.fx2-who');
       if(who){ var wy = G.bot - 22; pill(who, G.colW - 4, wy, x.who + (x.who.indexOf('·') < 0 && S().what ? ' · ' + (St.find === 'calm' ? 'fell, sore wrist' : S().what) : ''), 'start'); fitText(who.querySelector('text'), G.colW - 40); pill(who, G.colW - 4, wy, who.querySelector('text').textContent, 'end'); }
@@ -440,6 +443,7 @@
     function giveIt(){
       var x0 = now(false); if(!x0.give || St.given) return;
       stopAll();
+      stampNow = null; stamp(true, false);
       St.given = true;
       giveB.hidden = true;
       if(tour) tour.did('give');

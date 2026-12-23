@@ -220,3 +220,11 @@ Owner's word: take the best current answer for each open point in `docs/accuracy
   Practice Model lets an EMT give an agency-supplied inhaled beta agonist where state protocol adopts it (ems.gov).
 - `exam-day.html`: 85/15 line replaced (nremt.org says pediatric items run throughout); on-screen calculator line
   removed (not on nremt.org or Pearson); OnVUE line added (Pearson: system test, check-in 30 minutes before, room scan).
+
+### Formulary and reference cards, tools v2 (2026-12-23)
+The formulary's drug cards (`nremt/formulary.html`) now say what the reviewed lessons say: aspirin 162 to 325 mg
+chewed (was 160 to 324), naloxone 4 mg intranasal or by auto-injector (was "or 0.4 to 2 mg IM"); an activated charcoal
+card was added (system dependent, only on medical direction's order). The tools' values and the open points are in
+`docs/tools-v2-nremt-formulary-brief.md`, `docs/tools-v2-nremt-reference-cards-brief.md` and
+`docs/nremt-needs-author.md`. No lesson changed.
+

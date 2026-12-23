@@ -253,3 +253,35 @@ Standard EMT texts count only partial and full thickness burns in the TBSA estim
 are left out). The course notes do not say so. The body map's generated burn questions avoid the point by saying
 "partial-thickness" in every case. If the notes gain the sentence, the quiz could add a superficial area as a
 distractor.
+
+## Formulary and reference cards, tools v2 (2026-12-23, branch claude/tools-v2-nremt3)
+Values follow the course's own cards and lessons; these need a person's word:
+- **Aspirin dose.** The formulary card said 160 to 324 mg; the reviewed acute coronary syndrome lesson says 162 to 325 mg
+  chewed (AHA). The card now says 162 to 325 mg. Confirm.
+- **Naloxone routes.** The card's "0.4 to 2 mg IM" became "4 mg intranasal, or by auto-injector", the routes the notes
+  give an EMT (owner decision 2026-12-22). A system that lets EMTs draw up IM naloxone may want its dose back.
+- **Activated charcoal card (new).** The course says some systems carry it and that it is given only on medical
+  direction's order; the card's dose "1 g per kg, by mouth, as ordered" (the usual AAOS figure, adult about 25 to 50 g),
+  its contraindications (altered mental status or unable to swallow, acid or alkali, coughing violently, refuses) and
+  side effects (black stools, vomiting, constipation) are the standard EMT text, not the notes. Confirm or trim.
+- **Daily aspirin.** Explore keeps the card's "a maintenance dose is not a treatment dose: give, per protocol" finding;
+  the lesson says to follow protocol for a patient who already took aspirin today. The generated cases never key it.
+- **Albuterol "two puffs, with a spacer"** is the card's MDI figure; the notes give no number. Kept as the card's.
+- **Oxygen in Explore.** A calm patient at SpO2 98% with no distress is "Hold: no reason to give it" (notes: oxygen is
+  withheld when there is no good reason); carbon monoxide gets high flow whatever the reading; known COPD titrates to
+  88 to 92%. The ACS-specific AHA "only below 90%" line is not drawn.
+- **Glucose given, "minutes later 48 to 96".** Explore compresses time and says so ("Explore shortens minutes to
+  seconds" in "?"); the number is illustrative.
+- **Reference cards, START.** The tag order follows chapter 39: walks green; not breathing with the airway open black;
+  breathing only once the airway is opened, over 30, no radial pulse or capillary refill over 2 seconds, or not
+  following commands red; else yellow. Tag words "Red: immediate (1)", "Yellow: delayed (2)", "Green: minor (3)",
+  "Black: expectant (4)". JumpSTART is only named in "?".
+- **Reference cards, vitals knob edges.** An age on the edge of two rows (3, 6, 12 years) is read as the older row; the
+  generated cases never use those ages.
+- **Reference cards, oxygen percentages.** A cannula is drawn as about 24% plus 4% a litre (1 to 6 L/min, the lesson's
+  24 to 44%); the simple mask, non-rebreather and BVM show the lesson's ranges, not a number per litre. Below a
+  device's range Explore says "below its range" (the simple mask's CO2 rebreathing is not in the notes).
+- **Reference cards, stroke.** Arm drift is drawn as the hands held out in front, one sinking; the Cincinnati scale's
+  "about 70%" is the notes' wording.
+- **Reference cards, APGAR newborn.** Drawn for the card (the course's figures are older babies); acrocyanosis is blue
+  hands and feet with a pink body.
