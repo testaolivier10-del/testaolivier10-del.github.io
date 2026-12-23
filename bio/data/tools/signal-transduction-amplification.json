@@ -561,5 +561,147 @@
         "ask": "off"
       }
     ]
+  },
+  "explore": {
+    "about": "Tools v2 Explore (docs/tools-v2-bio-signal-transduction-amplification-brief.md): the words on the picture and the cause line. Each drawn molecule stands for a fixed number of the model's (written on its row, and in \"?\").",
+    "tabs": {
+      "amplify": "Amplify",
+      "amplifyShort": "Amplify",
+      "off": "Switch off",
+      "offShort": "Switch off"
+    },
+    "purpose": {
+      "amplify": "See one hormone signal multiplied into a flood of glucose.",
+      "off": "See how each step switches off once the hormone is gone."
+    },
+    "cue": {
+      "amplify": "Drag the epinephrine dropper",
+      "off": "Tap Wash out"
+    },
+    "takeaway": {
+      "amplify": "Each enzyme switches on, or makes, many of the next molecule, so a few hundred receptors free millions of glucose a second.",
+      "off": "Every step has its own off switch (GTP breakdown, phosphodiesterase, phosphatases), so the signal stops soon after the hormone leaves."
+    },
+    "rows": {
+      "R": "Receptors",
+      "AC": "Adenylyl cyclase",
+      "G": "Active G proteins",
+      "cAMP": "cAMP",
+      "PKA": "Active PKA",
+      "PhK": "Phosphorylase kinase",
+      "GP": "Glycogen phosphorylase",
+      "rate": "Glucose out"
+    },
+    "each": {
+      "G": "each drawn = 2,000",
+      "cAMP": "second messenger, each drawn = 100,000",
+      "PKA": "each drawn = 1,000",
+      "PhK": "each drawn = 10,000",
+      "GP": "each drawn = 100,000",
+      "rate": "each drawn = 200,000 a second"
+    },
+    "eachPhone": "Each drawn molecule stands for many (?)",
+    "blood": "Blood in a capillary",
+    "epiNow": "{n} nM epinephrine",
+    "epiNone": "No epinephrine",
+    "epiGone": "Epinephrine washed out",
+    "perS": "{n} a second",
+    "dropLabel": "Epinephrine in the blood",
+    "wash": "Wash out",
+    "washBack": "Add it back",
+    "washLabel": "Wash the epinephrine out of the blood at 120 s",
+    "washBackLabel": "Add the epinephrine back and start again",
+    "mend": "No drugs",
+    "mendLabel": "No drugs: remove every drug and toxin",
+    "tapLabel": {
+      "R": [
+        "Receptors: tap to add a receptor antagonist",
+        "Receptors with an antagonist: tap to remove it"
+      ],
+      "G": [
+        "G proteins, normal: tap to lock them on (like cholera toxin)",
+        "G proteins locked on: tap to lock them off",
+        "G proteins locked off: tap to make them normal"
+      ],
+      "pde": [
+        "Phosphodiesterase (PDE), which breaks cAMP down: tap to block it with an inhibitor",
+        "Phosphodiesterase (PDE) blocked: tap to remove the inhibitor"
+      ],
+      "PKA": [
+        "PKA: tap to block it with an inhibitor",
+        "PKA blocked: tap to remove the inhibitor"
+      ]
+    },
+    "drug": {
+      "antagonist": "antagonist on receptors",
+      "gon": "locked on (cholera toxin)",
+      "goff": "locked off: cannot take GTP",
+      "pde": "PDE blocked",
+      "pka": "PKA inhibitor"
+    },
+    "say": {
+      "washed": "Epinephrine washed out of the blood.",
+      "back": "Epinephrine added back.",
+      "antOn": "Receptor antagonist added.",
+      "antOff": "Receptor antagonist removed.",
+      "gOn": "G proteins locked on, like cholera toxin.",
+      "gOff": "G proteins locked off: they cannot pick up GTP.",
+      "gNormal": "G proteins normal again.",
+      "pdeOn": "Phosphodiesterase blocked.",
+      "pdeOff": "Phosphodiesterase inhibitor removed.",
+      "pkaOn": "PKA blocked.",
+      "pkaOff": "PKA inhibitor removed.",
+      "mend": "No drugs or toxins now."
+    },
+    "words": {
+      "rec": "{n} receptors bound",
+      "camp": "{n} cAMP",
+      "glu": "{n} glucose a second",
+      "none": "No epinephrine",
+      "empty": "Receptors empty",
+      "rest": "Resting glucose release",
+      "binding": "Epinephrine binds receptors",
+      "gOn": "G proteins switch on",
+      "soon": "Cascade starting",
+      "gLockedOff": "G protein can’t take GTP",
+      "noCamp": "No cAMP made",
+      "gLockedOn": "G protein keeps its GTP",
+      "staysOn": "It stays on",
+      "pkaBlocked": "PKA blocked",
+      "noCascade": "No kinase cascade",
+      "antagonist": "Antagonist on receptors",
+      "washed": "Epinephrine washed out",
+      "leaves": "It leaves the receptors",
+      "gtp": "G proteins break down GTP",
+      "pdeBlocked": "PDE blocked",
+      "lingers": "{n} cAMP left",
+      "noG": "G proteins off",
+      "pdeEats": "PDE breaks cAMP down",
+      "campGone": "cAMP gone: PKA off",
+      "phosphatase": "Phosphatases switch enzymes off",
+      "allOff": "Every step switched off"
+    },
+    "tour": {
+      "drop": "Drag the dropper on the blood vessel to set how much epinephrine reaches the cell. Watch each row light up, row by row.",
+      "wash": "On the Switch off tab, tap Wash out to clear the epinephrine at 120 s and watch the cascade empty from the top. Tap a molecule to add a drug.",
+      "time": "Drag the time bar to see any second of the 300, or press Watch it."
+    },
+    "ref": {
+      "now": "The cell at {t} s",
+      "each": "One drawn molecule is",
+      "tableCap": "The model’s counts in one liver cell, and what one drawn molecule stands for",
+      "plot": "Glucose released per second over 300 s, with these settings",
+      "doseTitle": "More epinephrine, after 300 s",
+      "doseCap": "Steady counts at four doses (no drugs)",
+      "note": "The counts are the model’s, in one cell, with made-up but realistic proportions. The × numbers on the picture divide each row’s count by the row above, where an enzyme multiplies the signal; binding steps (G protein to adenylyl cyclase, cAMP to PKA) pass the signal on without multiplying it. Epinephrine in the blood is drawn as up to 16 molecules (more at a higher dose); its number is in nM."
+    },
+    "pracDrug": {
+      "antagonist": "antagonist",
+      "on": "cannot break down GTP",
+      "off": "cannot take GTP",
+      "pde": "phosphodiesterase blocked",
+      "pka": "PKA blocked"
+    },
+    "pracWash": "washed out at 120 s; look {n} s later"
   }
 }
