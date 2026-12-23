@@ -42,8 +42,8 @@ const agreeSrc = `window.__agree = function(){
   } else {
     const zOf = n => n <= 12 ? 'ts' : n <= 24 ? 'cz' : n <= 200 ? 'eez' : 'hs', z = zOf(s.nm), ZN = { ts: 'Territorial sea', cz: 'Contiguous zone', eez: 'EEZ', hs: 'High seas' }, mx = s.narrow ? 320 : 260, zb = zOf(mx - s.nm);
     if (!cz.includes(s.nm + ' nm out')) out.push('cause distance ' + cz);
-    const want = !s.narrow ? ZN[z] : (zb === 'ts' || zb === 'cz') ? 'Country B’s ' + ZN[zb].toLowerCase() : (z === 'eez' && zb === 'eez') ? 'EEZs overlap' : z === 'hs' ? 'Country B’s EEZ' : ZN[z];
-    if (!cz.includes(want)) out.push('cause zone ' + cz + ' at ' + s.nm + ' nm, want ' + want);
+    const wantZ = !s.narrow ? ZN[z] : (zb === 'ts' || zb === 'cz') ? 'Country B’s ' + ZN[zb].toLowerCase() : (z === 'eez' && zb === 'eez') ? 'EEZs overlap' : z === 'hs' ? 'Country B’s EEZ' : ZN[z];
+    if (!cz.includes(wantZ)) out.push('cause zone ' + cz + ' at ' + s.nm + ' nm, want ' + wantZ);
     const pos = document.querySelector('.blx-mid .blx-pos'), d = pos.getAttribute('d'), x = parseFloat(d.slice(1)), want = G.strip.x + G.strip.w * s.nm / mx;
     if (Math.abs(x - want) > 1) out.push('ship at ' + x + ', distance says ' + want);
   }

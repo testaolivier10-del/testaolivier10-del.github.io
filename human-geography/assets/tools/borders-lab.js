@@ -227,8 +227,9 @@
         g.strip = { x: LX, y: 40, w: W - LX - 16, h: g.phone ? 50 : 62 };
         g.inset = { x: LX, y: g.strip.y + g.strip.h + (g.phone ? 62 : 70), w: W - LX - 16, h: g.phone ? 66 : 74 };
         g.sect = { x: LX, y: g.inset.y + g.inset.h + 50, w: W - LX - 16, h: clamp(H - (g.inset.y + g.inset.h + 50) - 54, 96, g.phone ? 130 : 170) };
-        H = g.sect.y + g.sect.h + 30;
-        g.togs = { x: W - 16 - (g.phone ? 200 : 230), y: 2, w: g.phone ? 200 : 230, h: 30 };
+        H = g.sect.y + g.sect.h + (g.phone ? 70 : 30);
+        // the Country B switch: top right on a wide screen, under the side view on a phone (clear of the ship's tag)
+        g.togs = g.phone ? { x: W - 16 - 210, y: H - 38, w: 210, h: 32 } : { x: W - 16 - 230, y: 2, w: 230, h: 30 };
       }
       g.H = H;
       return g;
@@ -524,7 +525,7 @@
       var eezL = (x(24) + x(st.narrow ? mx - 200 : 200)) / 2, hsL = (x(200) + s.x + s.w) / 2;
       w.push(TX(eezL, s.y + s.h / 2 + 4, g.phone ? 'EEZ' : 'Exclusive economic zone', 'blx-zl', 'middle', f.lab));
       if(!st.narrow) w.push(TX(hsL, s.y + s.h / 2 + 4, 'High seas', 'blx-zl', 'middle', f.lab));
-      else { w.push(TX(x(mx / 2), by, 'Halfway line', 'blx-lim', 'middle', f.small), TX(s.x + s.w, ty, 'Country B', 'blx-lim', 'end', f.small)); w.push(TX(x(140), s.y + s.h / 2 + 4, 'Both claim', 'blx-zl', 'middle', f.small)); if(!g.phone) w.push(TX(x(260), s.y + s.h / 2 + 4, 'Country B\u2019s EEZ', 'blx-zl', 'middle', f.lab)); }
+      else { w.push(TX(x(mx / 2), by, 'Halfway line', 'blx-lim', 'middle', f.small), TX(s.x + s.w, by, 'Country B', 'blx-lim', 'end', f.small)); w.push(TX(x(140), s.y + s.h / 2 + 4, 'Both claim', 'blx-zl', 'middle', f.small)); if(!g.phone) w.push(TX(x(260), s.y + s.h / 2 + 4, 'Country B\u2019s EEZ', 'blx-zl', 'middle', f.lab)); }
       w.push(TX(I.x + I.w, I.y - 10, 'First 30 nm, enlarged ' + Math.round((I.w / 30) / (s.w / mx)) + '\u00d7', 'blx-lim', 'end', f.small));
       w.push(TX((xi(0) + xi(12)) / 2, I.y + I.h / 2 + 4 - (nm <= 12 ? 18 : 0), g.phone ? 'Territorial' : 'Territorial sea', 'blx-zl is-dk', 'middle', f.lab));
       w.push(TX((xi(12) + xi(24)) / 2, I.y + I.h / 2 + 4 - (nm > 12 && nm <= 24 ? 18 : 0), g.phone ? 'Contiguous' : 'Contiguous zone', 'blx-zl is-dk', 'middle', f.lab));
@@ -536,7 +537,7 @@
       gTop.innerHTML = w.join('');
       cause.set([{ t: nm + ' nm out', role: 'type' }, { t: Z.zone, role: Z.cls === 'hs' || Z.cls === 'b' ? 'out' : 'line' }, { t: Z.right, role: Z.cls === 'hs' || Z.cls === 'b' ? 'out' : 'in' }]);
       if(nm > 200 && !moving) st.farSea = true;
-      takeShow(st.farSea && !moving ? 'A coastal state\u2019s power shrinks with distance: its laws to 12 nautical miles, checks to 24, the resources to 200, then open sea.' : null);
+      takeShow(st.farSea && !moving && !st.narrow ? 'A coastal state\u2019s power shrinks with distance: its laws to 12 nautical miles, checks to 24, the resources to 200, then open sea.' : null);
       live.textContent = cause.text();
       svg.setAttribute('aria-label', 'The sea out from Country A\u2019s coast, drawn to scale, with a ship ' + nm + ' nautical miles out. ' + live.textContent);
     }

@@ -130,9 +130,9 @@ two words, the key is the only longest at most 27% and the only shortest at most
 ## Checks run (2026-12-23, 2 core container, other agents running)
 - `node --test` on the aphug tool tests, `tools-no-repeat` and `aphug-build` (fixture `pages.json` synced): 87 pass.
   `check-aphug-content`: 0 failing. `build-aphug --check`: clean. `check-weight --check`: within range.
-  `check-legibility` on both pages: nothing flagged. `check-tool-use`: pass with the new old-frame sample; a local copy
+  `check-legibility` on both pages: nothing flagged. `check-site`: no broken references. `check-tool-use`: pass with the new old-frame sample; a local copy
   with the two pages reports frame v2 for each.
-- Sweep at 390 and 1440, light and dark: 102 states each, 1,986 checks, 0 failures (every history and form at 1800,
+- Sweep at 390 and 1440, light and dark: 104 states each, 2,026 checks, 0 failures (every history and form at 1800,
   1880 and 2000, every shape, every feature alone and all on, the ship in every zone with and without Country B; real
   drags of the year knob and the ship with the words checked at every step, taps on every card and feature).
 
