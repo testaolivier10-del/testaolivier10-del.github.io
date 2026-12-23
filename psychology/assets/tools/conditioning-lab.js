@@ -104,17 +104,17 @@
   }
   var TABS = [{ value: 'cc', label: 'Classical', short: 'Classical' }, { value: 'op', label: 'Schedules', short: 'Schedules' }, { value: 'cq', label: 'Consequences', short: 'Consequences' }];
   var PURPOSE = { cc: 'See a tone become a signal for food.', op: 'See how the reward rule shapes pressing.', cq: 'See what makes a behavior go up or down.' };
-  var SCH = { fr: { name: 'Fixed ratio', how: 'a reward every 30 presses', shape: 'fast runs, pause after each reward', take: 'A set number of presses: fast runs, with a pause after each reward.' },
-    vr: { name: 'Variable ratio', how: 'a reward after an unpredictable number of presses', shape: 'the steepest, steadiest pressing', take: 'An unpredictable number of presses: the fastest, steadiest pressing.' },
-    fi: { name: 'Fixed interval', how: 'the first press after each 60 s pays', shape: 'scallops: slow, then faster', take: 'A set time: slow after each reward, faster as the time comes near.' },
-    vi: { name: 'Variable interval', how: 'the first press after a varying time pays', shape: 'slow, steady pressing', take: 'An unpredictable time: slow, steady pressing with no pauses.' } };
+  var SCH = { fr: { cz: 'every 30th press', czs: 'runs, then pauses', name: 'Fixed ratio', how: 'a reward every 30 presses', shape: 'fast runs, pause after each reward', take: 'A set number of presses: fast runs, with a pause after each reward.' },
+    vr: { cz: 'an unpredictable press', czs: 'steepest, steady', name: 'Variable ratio', how: 'a reward after an unpredictable number of presses', shape: 'the steepest, steadiest pressing', take: 'An unpredictable number of presses: the fastest, steadiest pressing.' },
+    fi: { cz: 'first press after 60 s', czs: 'scallops', name: 'Fixed interval', how: 'the first press after each 60 s pays', shape: 'scallops: slow, then faster', take: 'A set time: slow after each reward, faster as the time comes near.' },
+    vi: { cz: 'first press after a varied wait', czs: 'slow, steady', name: 'Variable interval', how: 'the first press after a varying time pays', shape: 'slow, steady pressing', take: 'An unpredictable time: slow, steady pressing with no pauses.' } };
   var SK4 = ['fr', 'vr', 'fi', 'vi'];
   /* Consequences: what follows doing homework. home: 'in' (in the room at the start) or 'out' (in the tray). */
   var THINGS = [
-    { k: 'sticker', name: 'Gold sticker', home: 'out', nice: true, verb: 'Sticker added', cell: 'Positive reinforcement', rule: 'add something pleasant' },
-    { k: 'chores', name: 'Extra chores', home: 'out', nice: false, verb: 'Chores added', cell: 'Positive punishment', rule: 'add something unpleasant' },
-    { k: 'phone', name: 'Phone', home: 'in', nice: true, verb: 'Phone taken away', cell: 'Negative punishment', rule: 'remove something pleasant' },
-    { k: 'nag', name: 'Nagging alarm', home: 'in', nice: false, verb: 'Nagging alarm stops', cell: 'Negative reinforcement', rule: 'remove something unpleasant' }];
+    { k: 'sticker', short: 'Sticker', name: 'Gold sticker', home: 'out', nice: true, verb: 'Sticker added', cell: 'Positive reinforcement', rule: 'add something pleasant' },
+    { k: 'chores', short: 'Chores', name: 'Extra chores', home: 'out', nice: false, verb: 'Chores added', cell: 'Positive punishment', rule: 'add something unpleasant' },
+    { k: 'phone', short: 'Phone', name: 'Phone', home: 'in', nice: true, verb: 'Phone taken away', cell: 'Negative punishment', rule: 'remove something pleasant' },
+    { k: 'nag', short: 'Alarm', name: 'Nagging alarm', home: 'in', nice: false, verb: 'Nagging alarm stops', cell: 'Negative reinforcement', rule: 'remove something unpleasant' }];
 
   function explore2(app, data, ctx, K){
     var st = { tab: 'cc', mode: 'explore' };
@@ -205,7 +205,7 @@
         if(g.ph){
           g.box = [pad, 10, W - 2 * pad, 150];
           g.dial = { cx: W / 2, cy: 226, r: 28 };
-          g.rec = { x0: pad + 40, x1: W - pad - 12, y0: 318, y1: H - 42 };
+          g.rec = { x0: pad + 40, x1: W - pad - 12, y0: 318, y1: H - 50 };
         } else {
           var bw = Math.min(380, W * 0.34);
           g.box = [pad + 10, pad + 20, bw, Math.min(260, H * 0.48)];
@@ -229,7 +229,7 @@
         // where each thing sits at home and when moved
         var dk = g.desk, ts = g.ph ? 46 : 60;
         g.ts = ts;
-        var inPos = { phone: [dk[0] + dk[2] * 0.68, dk[1] - ts * 0.42], nag: [dk[0] + dk[2] * 0.9, dk[1] - ts * 0.42], sticker: [g.kid[0] + g.kidH * 0.34, g.floor - g.kidH * 1.08], chores: [dk[0] + dk[2] * 0.72, dk[1] - ts * 1.9] };
+        var inPos = { phone: [dk[0] + dk[2] * 0.64, dk[1] - ts * 0.42], nag: [dk[0] + dk[2] * 0.92, dk[1] - ts * 0.42], sticker: [g.kid[0] + g.kidH * 0.34, g.floor - g.kidH * 1.08], chores: [dk[0] + dk[2] * 0.72, dk[1] - ts * 1.9] };
         var tr = g.tray, slots = g.ph ? [[tr[0] + tr[2] * 0.125, tr[1] + 66], [tr[0] + tr[2] * 0.375, tr[1] + 66], [tr[0] + tr[2] * 0.625, tr[1] + 66], [tr[0] + tr[2] * 0.875, tr[1] + 66]] :
           [[tr[0] + tr[2] * 0.28, tr[1] + 130], [tr[0] + tr[2] * 0.72, tr[1] + 130], [tr[0] + tr[2] * 0.28, tr[1] + 130 + tr[3] * 0.4], [tr[0] + tr[2] * 0.72, tr[1] + 130 + tr[3] * 0.4]];
         g.at = { sticker: { out: slots[0], in: inPos.sticker }, chores: { out: slots[1], in: inPos.chores }, phone: { in: inPos.phone, out: slots[2] }, nag: { in: inPos.nag, out: slots[3] } };
@@ -264,7 +264,7 @@
       var R = g.rec;
       out.push('<rect class="cl2-paper" x="0" y="' + r1(g.sceneH) + '" width="' + g.W + '" height="' + r1(g.H - g.sceneH) + '"/>');
       for(var v = 0; v <= 12; v += 4){ var y = recY(v); out.push('<line class="cl2-grid" x1="' + r1(R.x0) + '" y1="' + r1(y) + '" x2="' + r1(R.x1) + '" y2="' + r1(y) + '"/>' + tx(R.x0 - 6, y + 4, String(v), 'cl2-tick', 'end')); }
-      out.push(tx(R.x0 - (g.ph ? 28 : 40), R.y0 - 14, 'Drops of saliva to the tone, trial by trial', 'cl2-axt', 'start'));
+      out.push(tx(R.x0 - (g.ph ? 28 : 40), R.y0 - 22, g.ph ? 'Drops to the tone, each trial' : 'Drops of saliva to the tone, trial by trial', 'cl2-axt', 'start'));
       out.push(tx((R.x0 + R.x1) / 2, R.y1 + (G.ph ? 28 : 46), 'Trial', 'cl2-axt', 'middle'));
       // the stand and the harness frame
       var d = g.dog;
@@ -300,7 +300,7 @@
       else if(ring) out.push('<path class="cl2-ring" d="M' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] - 24 * k) + ' Q' + r1(sp[0] + 46 * k) + ' ' + r1(sp[1]) + ' ' + r1(sp[0] + 34 * k) + ' ' + r1(sp[1] + 24 * k) + '"/>');
       // the tone's role: neutral until learned (V >= 0.25), then CS
       var V = CL.classical(shownList).v, vNow = V[V.length - 1] || 0, learned = vNow >= 0.25;
-      out.push(pill(sp[0] + 4 * k, sp[1] - 52 * k, learned ? 'Tone: CS' : 'Tone: neutral', learned ? 'is-cs' : 'is-ns', g.ph ? 12 : 13).svg);
+      out.push(pill(sp[0] + 4 * k, Math.max(18, sp[1] - 52 * k), learned ? 'Tone: CS' : 'Tone: neutral', learned ? 'is-cs' : 'is-ns', g.ph ? 12 : 13).svg);
       out.push(tx(sp[0] + 4 * k, sp[1] + 54 * k, 'Tone alone', 'cl2-act', 'middle'));
       // the dish: food arrives at 0.7 s on a pairing
       var dsh = g.dish, food = kind === 'pair' && tA >= 0.7 && tA < 1.9;
@@ -399,10 +399,10 @@
       // the recorder: a paper roll with a grid
       out.push('<rect class="cl2-roll" x="' + r1(R.x0 - (g.ph ? 34 : 60)) + '" y="' + r1(R.y0 - (g.ph ? 30 : 36)) + '" width="' + r1(R.x1 - R.x0 + (g.ph ? 42 : 78)) + '" height="' + r1(R.y1 - R.y0 + (g.ph ? 66 : 84)) + '" rx="10"/>');
       out.push('<rect class="cl2-drum" x="' + r1(R.x1 + 4) + '" y="' + r1(R.y0 - (g.ph ? 30 : 36)) + '" width="' + (g.ph ? 6 : 10) + '" height="' + r1(R.y1 - R.y0 + (g.ph ? 66 : 84)) + '" rx="4"/>');
-      for(var m = 0; m <= MINS; m += 1){ var x = recXo(m); out.push('<line class="cl2-grid" x1="' + r1(x) + '" y1="' + r1(R.y0) + '" x2="' + r1(x) + '" y2="' + r1(R.y1) + '"/>' + tx(x, R.y1 + 16, String(m), 'cl2-tick', 'middle')); }
-      for(var v = 0; v <= YMAX; v += YMAX / 4){ var y = recYo(v); out.push('<line class="cl2-grid" x1="' + r1(R.x0) + '" y1="' + r1(y) + '" x2="' + r1(R.x1) + '" y2="' + r1(y) + '"/>' + tx(R.x0 - 6, y + 4, String(v), 'cl2-tick', 'end')); }
-      out.push(tx((R.x0 + R.x1) / 2, R.y1 + 34, 'Minutes', 'cl2-axt', 'middle'));
-      out.push(tx(R.x0 - (g.ph ? 30 : 50), R.y0 - 14, 'Total presses (cumulative record)', 'cl2-axt', 'start'));
+      for(var m = 0; m <= MINS; m += 1){ var x = recXo(m); out.push('<line class="cl2-grid" x1="' + r1(x) + '" y1="' + r1(R.y0) + '" x2="' + r1(x) + '" y2="' + r1(R.y1) + '"/>' + (m ? tx(x, R.y1 + 16, String(m), 'cl2-tick', 'middle') : '')); }
+      for(var v = 0; v <= YMAX; v += YMAX / 4){ var y = recYo(v); out.push('<line class="cl2-grid" x1="' + r1(R.x0) + '" y1="' + r1(y) + '" x2="' + r1(R.x1) + '" y2="' + r1(y) + '"/>' + (v > 0 && v < YMAX ? tx(R.x0 - 6, y + 4, String(v), 'cl2-tick', 'end') : '')); }
+      out.push(tx((R.x0 + R.x1) / 2, R.y1 + 38, 'Minutes', 'cl2-axt', 'middle'));
+      out.push(tx(R.x0 - (g.ph ? 30 : 50), R.y0 - 14, g.ph ? 'Total presses' : 'Total presses (cumulative record)', 'cl2-axt', 'start'));
       // the dial plate
       var d = g.dial;
       out.push('<circle class="cl2-plate" cx="' + r1(d.cx) + '" cy="' + r1(d.cy) + '" r="' + r1(d.r + (g.ph ? 30 : 40)) + '"/>');
@@ -453,7 +453,7 @@
       var d = G.dial;
       dialStops.forEach(function(t, j){ var p = d.lab[j]; t.place([p[0] - 22, p[1] - 18, 44, 36]); });
     }
-    function causeOP(){ var s = SCH[O.k]; cause.set([{ t: s.name, role: 'cs' }, { t: s.how, role: 'ucs' }, { t: s.shape, role: 'ink' }]); }
+    function causeOP(){ var s = SCH[O.k]; cause.set([{ t: s.name, role: 'cs', say: s.name }, { t: s.cz, role: 'ucs', say: s.how }, { t: s.czs, role: 'ink', say: s.shape }]); }
     function setSched(k){
       if(k === O.k && O.sweep >= 1) return;
       O.k = k; if(O.tried.indexOf(k) < 0) O.tried.push(k);
@@ -479,8 +479,8 @@
       out.push('<rect class="cl2-hw" x="' + r1(dk[0] + dk[2] * 0.3) + '" y="' + r1(dk[1] - 6) + '" width="' + r1(dk[2] * 0.22) + '" height="7" rx="1" transform="rotate(-4 ' + r1(dk[0] + dk[2] * 0.4) + ' ' + r1(dk[1]) + ')"/>');
       var tr = g.tray;
       out.push('<rect class="cl2-tray" x="' + r1(tr[0]) + '" y="' + r1(tr[1]) + '" width="' + r1(tr[2]) + '" height="' + r1(tr[3]) + '" rx="14"/>');
-      out.push(tx(tr[0] + tr[2] / 2, tr[1] + (g.ph ? 20 : 30), g.ph ? 'Out of the room' : 'Out of the room', 'cl2-axt', 'middle'));
-      if(!g.ph) out.push(tx(tr[0] + tr[2] / 2, tr[1] + 50, 'Tap a thing to move it', 'cl2-tick', 'middle'));
+      out.push(tx(tr[0] + tr[2] / 2, tr[1] + (g.ph ? 20 : 28), 'Out of the room', 'cl2-axt', 'middle'));
+      if(!g.ph) out.push(tx(tr[0] + tr[2] / 2, tr[1] + 54, 'Tap a thing to move it', 'cl2-tick', 'middle'));
       out.push(tx(r[2] * 0.06, g.ph ? 22 : 34, 'Right after doing homework:', 'cl2-axt', 'start'));
       // the meter
       var m = g.meter;
@@ -522,7 +522,7 @@
       if(!G || st.tab !== 'cq') return;
       var g = G, out = [], th = Q.moved ? THINGS.filter(function(x){ return x.k === Q.moved; })[0] : null, up = th ? (th.cell.indexOf('reinforcement') > -1) : null;
       out.push(kidSvg(g.kid[0], g.kid[1], g.kidH, Q.meter > 0.55 ? 1 : Q.meter < 0.45 ? -1 : 0));
-      THINGS.forEach(function(t){ var p = thingAt(t); out.push(thingSvg(t, p[0], p[1], g.ts)); out.push(tx(p[0], p[1] + g.ts * 0.6 + 12, t.name, 'cl2-thn', 'middle')); });
+      THINGS.forEach(function(t){ var p = thingAt(t); out.push(thingSvg(t, p[0], p[1], g.ts)); out.push(tx(p[0], p[1] + g.ts * 0.6 + 12, g.ph ? t.short : t.name, 'cl2-thn', 'middle')); });
       // the meter: homework done over the next weeks (animated toward its new level)
       var m = g.meter, f = Q.meter, h = m[3] * f;
       out.push('<rect class="cl2-mfill' + (up === true ? ' is-up' : up === false ? ' is-down' : '') + '" x="' + r1(m[0] + 4) + '" y="' + r1(m[1] + m[3] - h) + '" width="' + r1(m[2] - 8) + '" height="' + r1(Math.max(0, h - 4)) + '" rx="7"/>');

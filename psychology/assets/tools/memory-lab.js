@@ -159,8 +159,8 @@
           g.fr = [pad0, 12, W - 2 * pad0, 112];
           g.card = [pad0 + 14, 26, W - 2 * pad0 - 28 - 92, 84];
           g.deckAt = [W - pad0 - 84, 34, 70, 64];
-          g.plot = { x0: pad0 + 34, x1: W - pad0 - 10, y0: 212, y1: H - 92 };
-          g.cramAt = [pad0, H - 50, W - 2 * pad0, 40];
+          g.plot = { x0: pad0 + 34, x1: W - pad0 - 10, y0: 212, y1: H - 104 };
+          g.cramAt = [pad0, H - 46, W - 2 * pad0, 38];
         } else {
           var fw = Math.min(300, Math.max(220, W * 0.27));
           g.fr = [pad0, pad0, fw, H - 2 * pad0];
@@ -174,7 +174,7 @@
       } else {
         // the thought bubble at the top; two lockers on a hallway wall; the student between; on the floor the time
         // axis and, under it, the arrow of interference (forward or backward in time)
-        g.bub = [W / 2, g.ph ? 10 : 16]; g.bubH = g.ph ? 68 : 84;
+        g.bub = [W / 2, g.ph ? 8 : 16]; g.bubH = g.ph ? 80 : 92;
         var top = g.ph ? 112 : 150, zone = g.ph ? 124 : 150;
         g.floor = H - zone;
         var lh = g.floor - top, lw = g.ph ? Math.min(104, W * 0.29) : Math.min(170, W * 0.15);
@@ -215,11 +215,11 @@
         for(var d = 0; d <= 30; d++){
           var x = g.X(d), big = d % (g.ph ? 10 : 5) === 0;
           out.push('<line class="ml2-cal' + (big ? ' is-big' : '') + '" x1="' + r1(x) + '" y1="' + r1(p.y1) + '" x2="' + r1(x) + '" y2="' + r1(p.y1 + (big ? 8 : 5)) + '"/>');
-          if(big) out.push(txt(x, p.y1 + 22, String(d), 'ml2-tick', 'middle'));
+          if(big && d > 0) out.push(txt(x, p.y1 + 20, String(d), 'ml2-tick', 'middle'));
         }
         [0, 50, 100].forEach(function(v){ var y = g.Y(v); out.push('<line class="ml2-grid" x1="' + r1(p.x0) + '" y1="' + r1(y) + '" x2="' + r1(p.x1) + '" y2="' + r1(y) + '"/>' + txt(p.x0 - 6, y + 4, v + '%', 'ml2-tick', 'end')); });
-        out.push(txt((p.x0 + p.x1) / 2, p.y1 + 40, 'Days after learning', 'ml2-axt', 'middle'));
-        out.push(txt(p.x0 - (g.ph ? 26 : 44), p.y0 - (g.ph ? 16 : 18), 'Kept', 'ml2-axt', 'start'));
+        out.push(txt((p.x0 + p.x1) / 2, p.y1 + 42, 'Days after learning', 'ml2-axt', 'middle'));
+        out.push(txt(p.x0 - (g.ph ? 26 : 44), p.y0 - 22, 'Kept', 'ml2-axt', 'start'));
         // the no review curve (faint, solid, named)
         var c0 = ML.curve([], 30), d0 = c0.map(function(q, i){ return (i ? 'L' : 'M') + r1(g.X(q[0])) + ' ' + r1(g.Y(q[1])); }).join('');
         out.push('<path class="ml2-c0" d="' + d0 + '"/>');
@@ -286,7 +286,7 @@
       out.push('<rect class="ml2-plotbg" x="' + r1(Math.min(p.x0, g.colX(0) - 22) - 8) + '" y="' + r1(p.y0 - 24) + '" width="' + r1(Math.max(p.x1, g.colX(N - 1) + 22) - Math.min(p.x0, g.colX(0) - 22) + 16) + '" height="' + r1(p.y1 - p.y0 + 48) + '" rx="12"/>');
       [0, 50, 100].forEach(function(v){ var y = g.Y(v); out.push('<line class="ml2-grid" x1="' + r1(g.colX(0) - 14) + '" y1="' + r1(y) + '" x2="' + r1(g.colX(N - 1) + 14) + '" y2="' + r1(y) + '"/>'); if(!g.one || true) out.push(txt(g.colX(0) - 20, y + 4, v + '%', 'ml2-tick', 'end')); });
       if(!g.one) for(var i = 0; i < N; i++) out.push(txt(g.colX(i), p.y1 + 18, String(i + 1), 'ml2-pos', 'middle'));
-      out.push(txt(g.colX(0) - 20, p.y0 - 10, 'A typical class (model)', 'ml2-axt', 'start'));
+      out.push(txt(g.colX(0) - 4, p.y0 - 20, 'A typical class (model)', 'ml2-axt', 'start'));
       ['now', 'delay'].forEach(function(cd){
         var pc = classPct(cd), bold = cd === L.show, pts = pc.map(function(v, i){ return [g.colX(i), g.Y(v)]; });
         var n = Math.max(1, Math.round(f * (N - 1) * 100) / 100), d = '';
@@ -319,9 +319,9 @@
       } else if(L.phase === 'count'){
         var cy2 = (g.low[1] + g.low[3]) / 2;
         out.push('<rect class="ml2-paper" x="' + r1(g.low[0] + 6) + '" y="' + r1(g.low[1] + 4) + '" width="' + r1(g.low[2] - g.low[0] - 12) + '" height="' + r1(g.low[3] - g.low[1] - 8) + '" rx="10"/>');
-        out.push(txt(g.W / 2, cy2 - (g.ph ? 26 : 34), 'Count backward by 3s, out loud, from', 'ml2-note', 'middle'));
-        out.push(txt(g.W / 2, cy2 + (g.ph ? 18 : 24), String(L.startNum), 'ml2-huge', 'middle'));
-        out.push(txt(g.W / 2, cy2 + (g.ph ? 48 : 62), Math.ceil(L.left) + ' s', 'ml2-note', 'middle'));
+        out.push(txt(g.W / 2, cy2 - 44, 'Count backward by 3s, out loud, from', 'ml2-note', 'middle'));
+        out.push(txt(g.W / 2, cy2 + 16, String(L.startNum), 'ml2-huge', 'middle'));
+        out.push(txt(g.W / 2, cy2 + 56, Math.ceil(L.left) + ' s', 'ml2-note', 'middle'));
       } else if(L.phase === 'done' || L.phase === 'reveal'){
         out.push(plotSvg());
       }
@@ -335,7 +335,7 @@
       out.push(lowSvg());
       if(L.phase === 'done' || L.phase === 'reveal'){
         var n = L.hits.filter(Boolean).length;
-        out.push(txt(G.W - G.pad - 4, G.tlab[1] + 5, 'You: ' + n + ' of ' + N, 'ml2-you', 'end'));
+        out.push(txt(G.colX(N - 1) + 14, G.plot.y0 - 20, 'You: ' + n + ' of ' + N, 'ml2-you', 'end'));
       }
       gDyn.innerHTML = out.join('');
       // controls
@@ -460,7 +460,8 @@
       while(d <= 29 && !freeDay(d)) d++;
       return d <= 29 ? d : null;
     }
-    function freeDay(d){ return F.reviews.every(function(x){ return Math.abs(x - d) >= 2; }); }
+    function minGap(){ return G && G.X ? Math.max(2, Math.ceil(30 / (G.X(1) - G.X(0)))) : 2; }
+    function freeDay(d){ var m = minGap(); return F.reviews.every(function(x){ return Math.abs(x - d) >= m; }); }
     function addReview(d){
       if(d == null || F.reviews.length >= 5) return false;
       if(F.cram){ F.cram = false; F.reviews = F.saved.slice(); }
@@ -560,7 +561,7 @@
       revTaps.forEach(function(t){ t.el.remove(); }); revTaps = [];
       var items = F.cram ? [1] : F.reviews;
       items.forEach(function(d){
-        var x = g.X(d), w = 36, h = 44;
+        var x = g.X(d), near = items.filter(function(e){ return e !== d; }).map(function(e){ return Math.abs(g.X(e) - x); }), w = Math.max(16, Math.min(36, near.length ? Math.min.apply(null, near) - 2 : 36)), h = 44;
         var t = K.tap(layer, { key: null, label: F.cram ? 'Crammed reviews on day 1: tap to remove' : 'Review on day ' + d + ': tap to remove', box: [x - w / 2, p.y1 - h + 6, w, h], chip: false,
           onClick: function(){ hideCue(true); if(F.cram) toggleCram(); else removeReview(d); } });
         t.el.classList.add('ml2-rtap');
@@ -650,7 +651,7 @@
         out.push(txt(bx + bw / 2, by + 18, k === 'old' ? 'Last year’s code was…' : 'This year’s code is…', 'ml2-bubs', 'middle'));
         var lb = g.lk[k === 'old' ? 'nw' : 'old'], fromX = lb[0] + lb[2] / 2, fromY = lb[1] + lb[3] * 0.62 + 12;
         slots.forEach(function(v, i){
-          var x = sx + i * gapX * 1.15 + gapX * 0.15, y = by + bh * 0.72, f = clamp(t * 1.6 - 0.25 - i * 0.18, 0, 1), e = ease(f);
+          var x = sx + i * gapX * 1.15 + gapX * 0.15, y = by + bh - (g.ph ? 14 : 16), f = clamp(t * 1.6 - 0.25 - i * 0.18, 0, 1), e = ease(f);
           if(!intr[i]){ out.push(txt(x, y, String(v), 'ml2-num', 'middle', ' font-size="' + fs + '" style="opacity:' + clamp(t * 4, 0, 1).toFixed(2) + '"')); }
           else if(f > 0){
             var cx = fromX + (x - fromX) * e, cy = fromY + (y - fromY) * e - Math.sin(Math.PI * e) * 40;
@@ -782,8 +783,8 @@
         if(o.phase === 'recall'){ clearTimers(); L.phase = 'recall'; L.hits = M.repeat(N, function(){ return 0; }); L.typed = []; L.flip = {}; paintList(); causeList(); }
         if(o.phase === 'count'){ clearTimers(); L.cond = 'delay'; startCount(); }
         if(o.show){ L.show = o.show; paintList(); causeList(); }
-        if(o.reviews){ F.cram = false; F.reviews = o.reviews.slice(); drawnC = null; placeForget(); }
-        if(o.cram != null){ if(!!o.cram !== F.cram) toggleCram(); drawnC = curvePts(revs()); }
+        if(o.reviews){ cancelAnimationFrame(F.anim); F.cram = false; F.reviews = o.reviews.slice(); drawnC = null; placeForget(); }
+        if(o.cram != null){ if(!!o.cram !== F.cram) toggleCram(); cancelAnimationFrame(F.anim); drawnC = curvePts(revs()); }
         if(o.day != null){ F.day = o.day; scrub.value(o.day); }
         if(o.want !== undefined){ if(o.want) recall(o.want); else { I.want = null; I.done = false; lockTaps.forEach(function(t){ t.pressed(false); }); } }
         if(st.tab === 'forget'){ paintForget(); } if(st.tab === 'interf') paintInterf();

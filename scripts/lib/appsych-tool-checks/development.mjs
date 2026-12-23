@@ -49,12 +49,16 @@ export function recheck(p, c, w, errs) {
     const want = i < ERIKSON.length - 1 ? ERIKSON[i + 1][2] : ERIKSON[i - 1][2];
     need(right(stepOf(p, 'next')) === want, `next key "${right(stepOf(p, 'next'))}" is not ${want}`);
   } else if (p.type === 'attachment') {
-    need(right(stepOf(p, 'style')) === cue(ATTACH_CUE, text), `style key "${right(stepOf(p, 'style'))}" does not match the reunion`);
-    need(/correlational/.test(right(stepOf(p, 'claim'))), 'the claim key does not say the evidence is correlational');
+    // the reunion phrase in the story belongs to exactly one pattern, and that pattern is the key
+    const { model } = runtime('development');
+    const hits = Object.entries(model.ATTACH_V).filter(([, v]) => v.back.some(b => text.includes(b))).map(([k]) => model.ATTACH.find(a => a.id === k).name);
+    need(hits.length === 1 && right(stepOf(p, 'style')) === hits[0], `style key "${right(stepOf(p, 'style'))}" does not match the reunion (${hits.join(', ')})`);
+    need(model.ATTACH_CLAIM_RIGHTS.includes(right(stepOf(p, 'claim'))) && stepOf(p, 'claim').options.filter(o => model.ATTACH_CLAIM_RIGHTS.includes(o)).length === 1, 'the claim key is not one accurate claim among wrong ones');
     need(g.age >= 1 && g.age < 2, 'the strange situation is for children of about 1 to 2');
   } else if (p.type === 'parenting') {
-    need(right(stepOf(p, 'style')) === cue(PARENT_CUE, text), `style key "${right(stepOf(p, 'style'))}" does not match the home`);
-    need(/correlational/.test(right(stepOf(p, 'claim'))), 'the claim key does not say the research is correlational');
+    const { model } = runtime('development'), tp = model.PARENT_T[g.tpl];
+    need(tp && right(stepOf(p, 'style')) === model.PARENT.find(x => x.id === tp[0]).name && (g.tpl > 6 || right(stepOf(p, 'style')) === cue(PARENT_CUE, text)), `style key "${right(stepOf(p, 'style'))}" does not match the home`);
+    need(model.PARENT_CLAIM_RIGHTS.includes(right(stepOf(p, 'claim'))) && stepOf(p, 'claim').options.filter(o => model.PARENT_CLAIM_RIGHTS.includes(o)).length === 1, 'the claim key is not one accurate claim among wrong ones');
   } else if (p.type === 'adolescence') {
     need(right(stepOf(p, 'concept')) === cue(TEEN_CUE, text), `concept key "${right(stepOf(p, 'concept'))}" does not match the scene (${cue(TEEN_CUE, text)})`);
     need(right(stepOf(p, 'period')) === at(PERIOD, g.age), `period key "${right(stepOf(p, 'period'))}" is not ${at(PERIOD, g.age)} at ${g.age}`);

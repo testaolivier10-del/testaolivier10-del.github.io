@@ -198,21 +198,29 @@
   var ADULT_TREND = {
     crystallized: 'It tends to hold steady or grow until late adulthood.',
     fluid: 'It tends to decline gradually, starting in early adulthood.',
-    dementia: 'It is a disease, more common with age, but not a normal part of aging.',
+    dementia: 'A disease, more common with age, but not a normal part of aging.',
     normal: 'Small slowing is normal; daily functioning stays intact.'
   };
   var TREND_WRONG = [
-    'Every mental ability drops sharply at about age 65.',
-    'It is the same at every age, so age does not matter.',
-    'It peaks in the early teens and declines from then on.'
+    'Every mental ability drops sharply at about the age of 65.',
+    'It stays exactly the same at every age, so age does not matter.',
+    'It peaks in the early teens and declines steadily from then on.'
   ];
 
   /* --------------------------------------- attachment and parenting */
-  var ATTACH_CLAIM_RIGHT = 'Secure attachment is linked with better later relationships, but this is correlational: temperament and the home also differ.';
+  /* Claims about attachment research: one right, three wrong, drawn from small banks so the keyed claim changes. */
+  var ATTACH_CLAIM_RIGHTS = [
+    'Secure attachment is linked with better later relationships, but only as a correlation.',
+    'The strange situation can show a pattern, but not that the parent caused it.',
+    'Attachment predicts later outcomes on average, and patterns can change with caregiving.',
+    'Children also differ in temperament, so attachment studies show links, not causes.'
+  ];
   var ATTACH_CLAIM_WRONG = [
-    ['The parent\'s behavior caused this pattern, because the strange situation is an experiment.', 'No. The strange situation is a structured observation: no one was randomly assigned to a parent, so it cannot show cause.'],
-    ['This pattern is fixed for life and will not change.', 'No. Attachment patterns can change, for example when the caregiving situation changes.'],
-    ['The child has a psychological disorder.', 'No. An attachment pattern describes a relationship, not a diagnosis.']
+    ['The parent must have caused this pattern, because the strange situation is a true experiment.', 'No. The strange situation is a structured observation: no one was randomly assigned to a parent, so it cannot show cause.'],
+    ['This attachment pattern is fixed for life and will never change after the toddler years.', 'No. Attachment patterns can change, for example when the caregiving situation changes.'],
+    ['The way the toddler acts at the reunion shows a psychological disorder that needs treatment.', 'No. An attachment pattern describes a relationship, not a diagnosis.'],
+    ['Crying when the parent leaves the room is the surest sign of an insecure attachment.', 'No. Securely attached toddlers often cry too; the reunion, not the crying, shows the pattern.'],
+    ['Every securely attached child is certain to grow up with happy adult relationships later.', 'No. Secure attachment raises the odds on average; it does not decide one person\'s future.']
   ];
   var PARENT_T = [
     ['authoritative', '#\'s parents set a 10 p.m. curfew, explain why, and listen when # (age @) asks to change it for a special event.'],
@@ -221,15 +229,29 @@
     ['authoritarian', '# (age @) is punished for questioning any household rule; % parents expect obedience without discussion.'],
     ['permissive', '#\'s parents are warm and affectionate but let # (age @) set % own bedtime and skip homework whenever # likes.'],
     ['permissive', '# (age @) gets hugs and praise at home but almost no rules; % mother says, "I just want to be your friend."'],
-    ['uninvolved', '#\'s parents are rarely home and seldom ask about school, friends or rules; # (age @) mostly raises % self.']
+    ['uninvolved', '#\'s parents are rarely home and seldom ask about school, friends or rules; # (age @) mostly raises % self.'],
+    ['authoritative', '#\'s mother expects # (age @) to finish homework before games, explains how it helps, and praises the effort.'],
+    ['authoritative', 'When # (age @) wants a later bedtime, % parents listen, agree to try it on weekends, and keep school nights the same.'],
+    ['authoritarian', '# (age @) must be home by 9, may not choose % own clothes, and is grounded for a week for any argument.'],
+    ['authoritarian', '#\'s parents decide every after-school activity for # (age @) and never explain the rules.'],
+    ['permissive', '#\'s father buys # (age @) whatever # asks for and never enforces a curfew, though he is loving and fun.'],
+    ['permissive', '# (age @) can eat, sleep and play games whenever # wants; % parents are warm and say rules would upset #.'],
+    ['uninvolved', '#\'s mother works long hours and, when home, rarely talks with # (age @) about school, friends or plans.'],
+    ['uninvolved', 'No one checks whether # (age @) went to school or ate dinner; % parents seldom notice either way.']
   ];
-  var PARENT_CLAIM_RIGHT = 'Authoritative parenting is linked with higher social competence, but the link is correlational and differs across cultures.';
+  var PARENT_CLAIM_RIGHTS = [
+    'Authoritative parenting is linked with higher social competence, but the link is correlational.',
+    'Links between parenting style and outcomes differ across cultures, so one style is not best everywhere.',
+    'Children\'s temperament can shape how parents act, so the influence runs both ways.',
+    'Parents are not randomly assigned a style, so these studies show links, not causes.'
+  ];
   var PARENT_CLAIM_WRONG = [
     ['Studies prove authoritarian parenting causes high grades in every culture.', 'No. These are correlational studies, and the links vary across cultures.'],
-    ['The child\'s temperament plays no role in how parents behave.', 'No. Children\'s temperament can shape parenting too: the influence runs both ways.'],
-    ['Permissive parenting is linked with the most self-control.', 'No. Permissive parenting is linked with less self-control on average.']
+    ['The child\'s temperament plays no role at all in how the parents behave.', 'No. Children\'s temperament can shape parenting too: the influence runs both ways.'],
+    ['Permissive parenting is linked with the most self-control of the four styles.', 'No. Permissive parenting is linked with less self-control on average.'],
+    ['Experiments that randomly assign parents to styles show authoritative parenting causes success.', 'No. Parents cannot be randomly assigned a parenting style; the studies are correlational.'],
+    ['Uninvolved parenting is linked with the best school outcomes on average.', 'No. Uninvolved parenting is linked with poorer outcomes on average.']
   ];
-
   /* -------------------------------------------------------- methods */
   var METHOD_T = [
     { design: 'cross', topic: 'vocabulary', text: 'A researcher gives a vocabulary test to groups of 20-, 40- and 60-year-olds, all tested in the same week.' },
@@ -244,8 +266,8 @@
     case: { name: 'Case study', why: 'A case study is an in-depth look at one person or a few people.' }
   };
   var LIMIT = {
-    cross: { right: 'A cohort effect: the age groups grew up in different times (schooling, technology), not just at different ages.', wrongs: ['Participants dropping out over the years.', 'Practice effects from taking the same test many times.', 'The study takes decades to finish.'] },
-    long: { right: 'People drop out over the years (attrition), and it takes a long time and costs a lot.', wrongs: ['A cohort effect between the age groups compared.', 'No one can be followed over time in this design.', 'Age was randomly assigned, so results cannot generalize.'] }
+    cross: { right: 'A cohort effect: the age groups grew up in different times, not just at different ages.', wrongs: ['Participants dropping out of the study over the many years that it keeps running.', 'Practice effects from the very same people taking the same test many times over.', 'The study takes decades to finish, so the results come far too late to be useful.'] },
+    long: { right: 'People drop out over the years (attrition), and it is slow and costly.', wrongs: ['A cohort effect between the different age groups that were being compared.', 'No one can be followed over time in this design, so change is never seen.', 'Age was randomly assigned, so the results cannot be generalized to others.'] }
   };
 
   /* --------------------------------------------------------- helpers */
@@ -298,12 +320,22 @@
       figure: { kind: 'life', age: age, name: name, lane: 'self' }
     };
   }
+  var ATTACH_V = {
+    secure: { play: ['explores the toys, checking back with the parent', 'stacks blocks and brings one to show the parent', 'wanders to the toy shelf, looking back at the parent now and then'],
+      leave: ['is upset', 'cries and goes to the door', 'stops playing and fusses'], back: ['goes to the parent for comfort, calms quickly and goes back to playing', 'reaches up to be held, settles within a minute and returns to the toys', 'runs to the parent, is soothed by a hug and soon plays again'] },
+    avoidant: { play: ['plays alone and seldom checks on the parent', 'busies itself with a puzzle, ignoring the parent', 'explores the room without looking back at the parent'],
+      leave: ['shows little distress', 'keeps playing as if nothing happened', 'barely looks up'], back: ['looks away from the parent and keeps playing, ignoring the return', 'turns its back and stays with the toys', 'moves away when the parent comes near'] },
+    anxious: { play: ['stays close to the parent and explores little', 'clings to the parent\'s leg instead of playing', 'will not leave the parent\'s lap to play'],
+      leave: ['is very upset', 'screams and cannot be distracted', 'cries hard and pounds on the door'], back: ['reaches for the parent, then pushes away angrily and is hard to soothe', 'clings to the parent but kicks and keeps crying', 'demands to be held, then arches away, still upset'] },
+    disorganized: { play: ['moves between approaching and avoiding without a clear pattern', 'starts toward the parent, then stops and stares', 'plays, then suddenly stops and freezes'],
+      leave: ['reacts in a confused, contradictory way', 'freezes, then rocks in place', 'looks dazed'], back: ['walks toward the parent with the head turned away, then freezes', 'approaches backward, then sits down still', 'goes toward the parent, then veers away and stares at the wall'] }
+  };
   function genAttachment(r, ctx){
-    var a = r.pick(ATTACH), w = who(r), name = w[0], pr = w[1], months = r.int(12, 20);
-    var text = 'In a laboratory playroom (the strange situation), # (age ' + months + ' months) ' + a.play + '. When the parent leaves, # ' + a.leave + '. When the parent returns, # ' + a.back + '.';
+    var a = r.pick(ATTACH), w = who(r), name = w[0], pr = w[1], months = r.int(12, 20), V = ATTACH_V[a.id];
+    var text = 'In a laboratory playroom (the strange situation), # (age ' + months + ' months) ' + r.pick(V.play) + '. When the parent leaves, # ' + r.pick(V.leave) + '. When the parent returns, # ' + r.pick(V.back) + '.';
     text = fill(text, name, pr, months / 12);
     var opts = ATTACH.map(function(x){ return { t: x.name, ok: x === a, why: x.name + ' attachment: when the parent leaves, the child ' + x.leave + '; on reunion, the child ' + x.back + '.' + (x === a ? '' : ' ' + name + '\'s reunion does not look like that.') }; });
-    var claims = [{ t: ATTACH_CLAIM_RIGHT, ok: true, why: 'The strange situation observes; it does not assign children to parents, so a link is not proof of cause.' }].concat(ATTACH_CLAIM_WRONG.map(function(w){ return { t: w[0], ok: false, why: w[1] }; }));
+    var claims = [{ t: r.pick(ATTACH_CLAIM_RIGHTS), ok: true, why: 'The strange situation observes; it does not assign children to parents, so a link is not proof of cause, and patterns can change.' }].concat(M.shuffle(r, ATTACH_CLAIM_WRONG).slice(0, 3).map(function(w){ return { t: w[0], ok: false, why: w[1] }; }));
     return {
       type: 'attachment', ctx: ctx.id, topic: ctx.topic, given: { age: months / 12, name: name, style: a.id },
       text: '<p>' + text + '</p>',
@@ -313,11 +345,11 @@
     };
   }
   function genParenting(r, ctx){
-    var t = r.pick(PARENT_T), age = r.int(13, 16), w = who(r), name = w[0], pr = w[1], st = byId(PARENT, t[0]);
+    var t = r.pick(PARENT_T), age = r.int(13, 16), w = who(r), name = w[0], pr = w[1], st = byId(PARENT, t[0]), tpl = PARENT_T.indexOf(t);
     var opts = PARENT.map(function(p){ return { t: p.name, ok: p === st, why: p.line + (p === st ? '' : ' That does not match ' + name + '\'s home.') }; });
-    var claims = [{ t: PARENT_CLAIM_RIGHT, ok: true, why: 'Parenting studies are mostly correlational: parents are not randomly assigned a style, and cultures differ.' }].concat(PARENT_CLAIM_WRONG.map(function(w){ return { t: w[0], ok: false, why: w[1] }; }));
+    var claims = [{ t: r.pick(PARENT_CLAIM_RIGHTS), ok: true, why: 'Parenting studies are mostly correlational: parents are not randomly assigned a style, children shape parents too, and cultures differ.' }].concat(M.shuffle(r, PARENT_CLAIM_WRONG).slice(0, 3).map(function(w){ return { t: w[0], ok: false, why: w[1] }; }));
     return {
-      type: 'parenting', ctx: ctx.id, topic: ctx.topic, given: { age: age, name: name, style: st.id },
+      type: 'parenting', ctx: ctx.id, topic: ctx.topic, given: { age: age, name: name, style: st.id, tpl: tpl },
       text: '<p>' + fill(t[1], name, pr, age) + '</p>',
       steps: [choice('style', 'Which parenting style is this?', opts), choice('claim', 'Which statement about parenting research is accurate?', claims, '2.A', 'analyze')],
       solution: ['Rate the two dimensions: warmth and demands. ' + st.line, 'Parenting research is mostly correlational and varies by culture, so it shows links, not causes.'],
@@ -382,6 +414,7 @@
     PIAGET: PIAGET, ERIKSON: ERIKSON, LANES: LANES, ATTACH: ATTACH, PARENT: PARENT,
     CONCEPTS: CONCEPTS, TEEN: TEEN, PERIOD: PERIOD, ADULT: ADULT, METHODS: METHODS,
     PIAGET_T: PIAGET_T, ERIKSON_T: ERIKSON_T, TEEN_T: TEEN_T, ADULT_T: ADULT_T, PARENT_T: PARENT_T, METHOD_T: METHOD_T,
+    ATTACH_V: ATTACH_V, ATTACH_CLAIM_RIGHTS: ATTACH_CLAIM_RIGHTS, PARENT_CLAIM_RIGHTS: PARENT_CLAIM_RIGHTS, ATTACH_CLAIM_WRONG: ATTACH_CLAIM_WRONG, PARENT_CLAIM_WRONG: PARENT_CLAIM_WRONG,
     stageAt: stageAt, bandAt: bandAt, byId: byId, parentStyle: parentStyle, crystallized: crystallized, fluid: fluid, ageWords: ageWords,
     TYPES: TYPES, generate: generate
   });

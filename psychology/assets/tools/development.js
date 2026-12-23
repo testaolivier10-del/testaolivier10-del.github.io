@@ -1,36 +1,19 @@
-/* Development trainer page (docs/appsych-spec.md section 6). OWNED BY THIS
-   TOOL ONLY (builder T4). Mounts into #app with ApPsychTools; the model is
-   ApPsychMath.development (psychology/assets/tools/math/development.js), the
-   content psychology/data/tools/development.json (served filtered as
-   assets/tool-data/development.json). The frame is ApPsychTools.modes
-   (Explore, then Test yourself) on the Tool Studio.
+/* Development trainer page, tools v2 (docs/tools-v2-appsych-development-brief.md; standard docs/tools-v2-standard.md).
+   OWNED BY THIS TOOL ONLY. Mounts into #app with ApPsychTools.kit2 (psy-tools.js): Explore is this tool's own stage
+   on the shared kit (assets/course/tool-kit2.js), full width; Test yourself is the step drill (record ids
+   development:<context>:<step>, ?seed= and #quiz). The model is ApPsychMath.development
+   (psychology/assets/tools/math/development.js); the content psychology/data/tools/development.json.
 
-   Explore: one person, a whole life. Four lenses (the Lens switch):
-     Lifespan    the person drawn at the chosen age, in a scene that fits it
-                 (a play mat, a block tower, a desk, a backpack, a laptop, a
-                 bench), over a timeline of four lanes: thinking (Piaget,
-                 then adult intelligence), identity (Erikson), relationships
-                 and body and roles. Drag the marker or the Age slider; the
-                 bands the person is in light up. Play runs a life from birth
-                 to 90 (reduced motion: the end state).
-     Attachment  the strange situation in three panels (the parent leaves,
-                 alone, the parent returns); pick a pattern and the child is
-                 drawn doing what that pattern does: secure cries, reaches
-                 up and calms; avoidant keeps playing, back to the door;
-                 anxious screams, then clings and pushes away; disorganized
-                 freezes and comes near with the head turned away.
-     Parenting   warmth and demands on two sliders (or drag the dot on the
-                 grid); the quadrant names the style and the scene says a
-                 line in its voice.
-     Aging mind  crystallized and fluid intelligence across adulthood (a
-                 sketch of the pattern, labeled as one), the person at that
-                 age, and dementia as disease, not normal aging.
-   Colors by lane, the same on the timeline, in the captions and in the
-   drills: thinking cerulean, identity vermillion, relationships green, body
-   and roles purple. Every band is also labeled, so color is never the only cue.
-   Test yourself: ApPsychTools.drill over the model's generate(); the figure
-   places the person on the timeline and lights the band only once the
-   stage step is answered, so it never gives the key away. */
+   Explore, four tabs, one idea each, the control on the picture:
+     1 Thinking     one person on a road of years (drag the age): the task of the stage in front of them and their
+                    answer drawn (a toy under a cloth; two glasses of juice; a balance worked as a hypothesis); past 20,
+                    two bars from the sketch of the usual pattern: knowledge (crystallized) holds, speed (fluid) slips.
+     2 Life stages  the same person in a scene for the age, with Erikson's stage and its question.
+     3 Attachment   one playroom: the door (tap: the parent leaves, then returns), a stranger in a chair, and the
+                    toddler drawn reacting for the chosen pattern (four chips on the picture). The reunion is named.
+     4 Parenting    the kitchen at curfew: drag one dot on a notepad grid (warmth across, rules up); the parent's pose,
+                    face and words change and the style is named.
+   The person drawing (person(), lifeScene()) is shared with the drill figures below. Every person is invented. */
 (function(){
   'use strict';
   var T = window.ApPsychTools, M = window.ApPsychMath, P = window.ApPsychPlot;
@@ -436,221 +419,426 @@
     return g.join('');
   }
 
+
+  /* ================================================================ tools v2 Explore */
+  function r1(x){ return Math.round(x * 10) / 10; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function ease(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function tx(x, y, s, cls, anchor, extra){ return '<text class="' + cls + '" x="' + r1(x) + '" y="' + r1(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (extra || '') + '>' + esc(s) + '</text>'; }
+  function pill(x, y, s, cls, fs, anchor){
+    fs = fs || 13; var w = Math.ceil(textW(s, fs, 800)) + 16, h = fs + 11, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return { svg: '<g class="dv2-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' + tx(x0 + w / 2, y + fs * 0.36, s, '', 'middle', ' font-size="' + fs + '"') + '</g>', w: w, h: h, x0: x0 };
+  }
+  function bubble(x, y, s, fs, maxW, tailX, tailY, cls){
+    var lh = Math.round(fs * 1.5) + 4, lines = wrap(s, maxW - 22, fs), w = Math.min(maxW, Math.max.apply(null, lines.map(function(l){ return textW(l, fs, 700); })) + 24), h = 12 + lines.length * lh;
+    var x0 = x - w / 2, out = '<g class="dv2-bub ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="12"/>';
+    if(tailX != null) out += '<path d="M' + r1(clamp(tailX, x0 + 14, x0 + w - 24)) + ' ' + r1(y + h - 1) + ' l10 0 L' + r1(tailX) + ' ' + r1(tailY) + ' Z"/>';
+    lines.forEach(function(l, i){ out += tx(x0 + 12, y + 8 + fs + i * lh, l, 'dv2-say', 'start', ' font-size="' + fs + '"'); });
+    return { svg: out + '</g>', w: w, h: h };
+  }
+  var TABS = [{ value: 'think', label: 'Thinking', short: 'Thinking' }, { value: 'stages', label: 'Life stages', short: 'Stages' }, { value: 'attach', label: 'Attachment', short: 'Attach' }, { value: 'parent', label: 'Parenting', short: 'Parenting' }];
+  var PURPOSE = { think: 'See how a person reasons at each age.', stages: 'See the social question each age brings.', attach: 'See how a toddler greets a returning parent.', parent: 'See how warmth and rules make a style.' };
+  var PHASES = ['with', 'away', 'back'];
+  var WITH = { secure: ['smile', 'play', 1, 0, 1], avoidant: ['neutral', 'play', 1, 0, 1], anxious: ['worried', 'stand', 0, 1, 0], disorganized: ['worried', 'freeze', 0, 1, 0] };
+  var WITH_NOTE = { secure: 'Plays, checking back with the parent', avoidant: 'Plays alone, seldom checks on the parent', anxious: 'Stays close, explores little', disorganized: 'Confused: comes near, then pulls away' };
+
+  function explore2(app, data, ctx, K){
+    var X = data.explore || {};
+    var startI = AGES.indexOf(X.startAge != null ? X.startAge : 5); if(startI < 0) startI = 10;
+    var st = { tab: 'think', mode: 'explore', ai: startI, age: AGES[startI], style: 'secure', phase: 0, w: 8, d: 8 };
+    var hashTab = (location.hash.match(/^#(thinking|stages|attachment|parenting)\b/) || [])[1];
+    if(hashTab) st.tab = { thinking: 'think', stages: 'stages', attachment: 'attach', parenting: 'parent' }[hashTab];
+    var A = { raf: 0, shown: st.age, f: 1, pf: 1 }, G = null;
+
+    var stage = document.createElement('div'); stage.className = 'dv2'; stage.setAttribute('data-tab', st.tab);
+    var tabs = K.tabs({ label: 'What to explore', big: true, value: st.tab, items: TABS.map(function(t){ return { value: t.value, label: t.label, short: t.short }; }), onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'dv2-scene';
+    sceneBox.innerHTML = '<svg class="dv2-svg dv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="dv2-static"></g><g class="dv2-dyn"></g></svg>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), gStatic = svg.querySelector('.dv2-static'), gDyn = svg.querySelector('.dv2-dyn');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'dv2-lines';
+    var cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el);
+    var side = document.createElement('div'); side.className = 'dv2-side';
+    var player = K.player({ min: 0, max: AGES.length - 1, speed: 2.4, get: function(){ return st.ai; }, set: function(v){ setAge(Math.round(v), true); },
+      before: function(){ hideCue(true); }, onEnd: function(){ cause.take(st.tab === 'think' ? 'Thinking changes in stages; past 20, knowledge holds while speed slips.' : 'Each age brings its own social question.'); },
+      labels: { play: 'Watch a life', again: 'Watch again' } });
+    player.el.classList.add('is-sm'); side.appendChild(player.el);
+    lines.appendChild(side);
+    stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+
+    /* ---- controls on the picture */
+    var agePath = K.handle(layer, { key: 'appsych-dev-age', label: 'Age', value: st.ai, min: 0, max: AGES.length - 1, step: 1, chip: false,
+      at: function(v){ return G && G.path ? [pathX(AGES[Math.round(v)]), G.path.y] : [0, 0]; },
+      pick: function(x){ if(!G || !G.path) return null; var best = 0, bd = 1e9; AGES.forEach(function(a, i){ var d = Math.abs(pathX(a) - x); if(d < bd){ bd = d; best = i; } }); return best; },
+      dir: function(){ return 0; }, valuetext: function(v){ return 'Age ' + ageWords(AGES[Math.round(v)]); },
+      tag: function(v){ return 'Age ' + ageWords(AGES[Math.round(v)]); }, tagSide: function(){ return 'up'; },
+      bounds: function(){ return G && G.path ? [G.path.x0 - 10, 0, G.path.x1 + 10, G.H] : [0, 0, 1, 1]; },
+      onStart: function(){ hideCue(true); if(player.playing()) player.stop(); },
+      onInput: function(v){ tourDid('age'); setAge(Math.round(v), false); } });
+    var doorTap = K.tap(layer, { key: 'appsych-dev-door', label: 'Parent leaves', box: [0, 0, 10, 10], chip: false, onClick: function(){ hideCue(true); tourDid('door'); nextPhase(); } });
+    var styleTaps = D.ATTACH.map(function(a){ var t = K.tap(layer, { key: null, label: a.name + ' pattern', box: [0, 0, 10, 10], pressed: a.id === st.style, chip: false, onClick: function(){ hideCue(true); tourDid('style'); setStyle(a.id); } }); t.el.classList.add('dv2-chip'); return t; });
+    var dot = K.handle(layer, { key: 'appsych-dev-dot', label: 'Warmth and rules', value: st.w * 11 + st.d, min: 0, max: 120, step: 1, chip: false,
+      at: function(v){ return G && G.grid ? gridPt(Math.floor(v / 11), v % 11) : [0, 0]; },
+      pick: function(x, y){ if(!G || !G.grid) return null; var g = G.grid, w = Math.round(clamp((x - g.x) / g.s * 10, 0, 10)), d = Math.round(clamp((g.y + g.s - y) / g.s * 10, 0, 10)); return w * 11 + d; },
+      keys: function(v, key){ var w = Math.floor(v / 11), d = v % 11; if(key === 'ArrowRight') w = Math.min(10, w + 1); else if(key === 'ArrowLeft') w = Math.max(0, w - 1); else if(key === 'ArrowUp') d = Math.min(10, d + 1); else if(key === 'ArrowDown') d = Math.max(0, d - 1); else return undefined; return w * 11 + d; },
+      dir: function(){ return 45; }, valuetext: function(v){ var w = Math.floor(v / 11), d = v % 11; return 'Warmth ' + w + ', rules ' + d + ': ' + D.parentStyle(w, d).name; },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ tourDid('dot'); st.w = Math.floor(v / 11); st.d = v % 11; paint(); sayParent(); } });
+
+    /* ================================================================ geometry */
+    function pathX(a){ var p = G.path; return p.x0 + (p.x1 - p.x0) * Math.sqrt(clamp(a, 0, 90) / 90); }
+    function gridPt(w, d){ var g = G.grid; return [g.x + g.s * w / 10, g.y + g.s - g.s * d / 10]; }
+    function geo(W, H){
+      var g = { W: W, H: H, ph: W < 560, tab: st.tab }, pad = g.ph ? 10 : 20; g.pad = pad;
+      if(st.tab === 'think' || st.tab === 'stages'){
+        g.path = { x0: pad + (g.ph ? 22 : 40), x1: W - pad - (g.ph ? 22 : 40), y: H - (g.ph ? 34 : 40) };
+        g.floor = g.path.y - (g.ph ? 70 : 78);
+        g.room = [0, 0, W, g.floor + 26];
+      } else if(st.tab === 'attach'){
+        g.floor = H - (g.ph ? 70 : 64);
+        g.chips = g.ph ? 46 : 56;
+        g.door = [pad + (g.ph ? 6 : 30), g.floor - Math.min(H * 0.52, g.ph ? 220 : 300), g.ph ? 56 : 78, Math.min(H * 0.52, g.ph ? 220 : 300)];
+        g.adultH = Math.min(g.door[3] * 0.98, g.ph ? 210 : 290); g.kidH = g.adultH * 0.46;
+      } else {
+        if(g.ph){ g.grid = { x: 64, y: H - 250, s: Math.min(W - 100, 200) }; g.kitchen = [0, 0, W, H - 286]; }
+        else { var s = Math.min(H - 150, W * 0.3, 300); g.grid = { x: W - pad - s - 30, y: (H - s) / 2 - 6, s: s }; g.kitchen = [0, 0, W - s - 2 * pad - 90, H]; }
+      }
+      return g;
+    }
+
+    /* ================================================================ drawing */
+    var DEFS = '<defs><filter id="dv2f-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-opacity=".18"/></filter></defs>';
+    function drawStatic(){
+      var g = G, out = [DEFS];
+      if(g.path){
+        // the age path: a road of years under the room, ticks at the usual stage edges
+        var p = g.path;
+        out.push('<rect class="dv2-ground" x="0" y="' + r1(g.floor + 26) + '" width="' + g.W + '" height="' + r1(g.H - g.floor - 26) + '"/>');
+        out.push('<line class="dv2-road" x1="' + r1(p.x0) + '" y1="' + r1(p.y) + '" x2="' + r1(p.x1) + '" y2="' + r1(p.y) + '"/>');
+        var ticks = g.ph ? [0, 2, 7, 12, 20, 40, 65, 90] : [0, 1, 2, 3, 6, 7, 12, 20, 40, 65, 90];
+        ticks.forEach(function(t){ var x = pathX(t); out.push('<line class="dv2-rt" x1="' + r1(x) + '" y1="' + r1(p.y - 6) + '" x2="' + r1(x) + '" y2="' + r1(p.y + 6) + '"/>' + tx(x, p.y + 22, String(t), 'dv2-tick', 'middle')); });
+        out.push(tx(p.x0 - (g.ph ? 14 : 30), p.y + 5, g.ph ? '' : 'Age', 'dv2-axt', 'end'));
+      }
+      if(st.tab === 'attach'){
+        out.push('<rect class="dv-room" x="0" y="0" width="' + g.W + '" height="' + r1(g.floor) + '"/><rect class="dv-floor" x="0" y="' + r1(g.floor) + '" width="' + g.W + '" height="' + r1(g.H - g.floor) + '"/>');
+        out.push('<rect class="dv2-rug" x="' + r1(g.W * 0.3) + '" y="' + r1(g.floor + 8) + '" width="' + r1(g.W * 0.5) + '" height="' + r1(g.ph ? 20 : 26) + '" rx="12"/>');
+        // a chair for the stranger on the right
+        var cxs = g.W - g.pad - (g.ph ? 40 : 80);
+        out.push(chair(cxs, g.floor, g.adultH * 0.3, 1));
+      }
+      if(st.tab === 'parent'){
+        var k = g.kitchen;
+        out.push('<rect class="dv2-kwall" x="' + r1(k[0]) + '" y="' + r1(k[1]) + '" width="' + r1(k[2]) + '" height="' + r1(k[3]) + '"/>');
+        var fl = k[3] - (g.ph ? 26 : 40);
+        out.push('<rect class="dv-floor" x="' + r1(k[0]) + '" y="' + r1(fl) + '" width="' + r1(k[2]) + '" height="' + r1(k[3] - fl) + '"/>');
+        var clockX = k[0] + k[2] * 0.5, clockY = g.ph ? 30 : 56, cr = g.ph ? 16 : 22;
+        out.push('<circle class="dv2-clock" cx="' + r1(clockX) + '" cy="' + r1(clockY) + '" r="' + cr + '"/><line class="dv2-hand" x1="' + r1(clockX) + '" y1="' + r1(clockY) + '" x2="' + r1(clockX) + '" y2="' + r1(clockY - cr * 0.7) + '"/><line class="dv2-hand" x1="' + r1(clockX) + '" y1="' + r1(clockY) + '" x2="' + r1(clockX - cr * 0.5) + '" y2="' + r1(clockY + cr * 0.1) + '"/>');
+        out.push(tx(clockX + cr + 8, clockY + 5, '9:50 p.m.', 'dv2-tick', 'start'));
+        // the notepad with the grid
+        var gr = g.grid, np = 22;
+        out.push('<rect class="dv2-pad" x="' + r1(gr.x - np - 26) + '" y="' + r1(gr.y - np - 18) + '" width="' + r1(gr.s + 2 * np + 26) + '" height="' + r1(gr.s + 2 * np + 46) + '" rx="10" filter="url(#dv2f-sh)"/>');
+        D.PARENT.forEach(function(p){ var qx = p.warm ? gr.x + gr.s / 2 : gr.x, qy = p.demand ? gr.y : gr.y + gr.s / 2; out.push('<rect class="dv2-quad is-' + p.id + '" x="' + r1(qx) + '" y="' + r1(qy) + '" width="' + r1(gr.s / 2) + '" height="' + r1(gr.s / 2) + '"/>'); });
+        out.push('<rect class="dv2-gridbox" x="' + r1(gr.x) + '" y="' + r1(gr.y) + '" width="' + r1(gr.s) + '" height="' + r1(gr.s) + '"/>');
+        out.push(tx(gr.x + gr.s / 2, gr.y + gr.s + 24, 'Warmth →', 'dv2-axt', 'middle'));
+        out.push('<text class="dv2-axt" transform="translate(' + r1(gr.x - 14) + ',' + r1(gr.y + gr.s / 2) + ') rotate(-90)" text-anchor="middle">Rules and demands →</text>');
+      }
+      gStatic.innerHTML = out.join('');
+    }
+    // Thinking: the task for the stage at the drawn age, and the person's answer
+    function taskSvg(a, fx, fy, full, ph){
+      var out = [], say = null, stg = D.stageAt(D.PIAGET, a).id;
+      if(a >= 20) return { svg: '', say: null, stg: 'adult' };
+      var tx0 = fx + full * (ph ? 0.36 : 0.42);
+      if(stg === 'sensorimotor'){
+        // a toy, then a cloth over it; the baby reaches for the cloth only once object permanence develops (about 8 months)
+        var finds = a >= 0.75, s = Math.max(16, full * 0.1), cx = tx0, cy = fy;
+        out.push('<path class="dv2-cloth" d="M' + r1(cx - s * 1.1) + ' ' + r1(cy) + ' Q' + r1(cx - s * 0.9) + ' ' + r1(cy - s * 1.3) + ' ' + r1(cx) + ' ' + r1(cy - s * 1.35) + ' Q' + r1(cx + s * 0.9) + ' ' + r1(cy - s * 1.3) + ' ' + r1(cx + s * 1.1) + ' ' + r1(cy) + ' Z"/>');
+        if(finds) out.push('<path class="dv2-cloth-lift" d="M' + r1(cx + s * 0.2) + ' ' + r1(cy - s * 1.3) + ' q' + r1(-s * 0.5) + ' ' + r1(-s * 0.4) + ' ' + r1(-s * 0.9) + ' ' + r1(-s * 0.2) + '"/>', toyBlocks(cx + s * 0.3, cy, s * 0.55, 1));
+        say = finds ? { t: 'Lifts the cloth to find the toy', who: 'act' } : { t: 'Toy hidden: stops looking for it', who: 'act' };
+        return { svg: out.join(''), say: say, stg: stg, finds: finds };
+      }
+      if(stg === 'preoperational' || stg === 'concrete'){
+        // conservation of liquid: a short wide glass and a tall thin one with the same juice
+        var gw = Math.max(20, full * 0.12), gh = gw * 1.1, x1 = tx0 - gw * 0.9, x2 = tx0 + gw * 0.9, fill = 0.7;
+        out.push('<rect class="dv2-table" x="' + r1(tx0 - gw * 2.2) + '" y="' + r1(fy - full * 0.3) + '" width="' + r1(gw * 4.4) + '" height="8" rx="3"/>');
+        var ty = fy - full * 0.3;
+        out.push('<rect class="dv2-juice" x="' + r1(x1 - gw / 2 + 2) + '" y="' + r1(ty - gh * fill) + '" width="' + r1(gw - 4) + '" height="' + r1(gh * fill) + '"/><rect class="dv2-glass" x="' + r1(x1 - gw / 2) + '" y="' + r1(ty - gh) + '" width="' + r1(gw) + '" height="' + r1(gh) + '" rx="2"/>');
+        var tw2 = gw * 0.5, th = gh * 2.2;
+        out.push('<rect class="dv2-juice" x="' + r1(x2 - tw2 / 2 + 2) + '" y="' + r1(ty - th * fill) + '" width="' + r1(tw2 - 4) + '" height="' + r1(th * fill) + '"/><rect class="dv2-glass" x="' + r1(x2 - tw2 / 2) + '" y="' + r1(ty - th) + '" width="' + r1(tw2) + '" height="' + r1(th) + '" rx="2"/>');
+        say = stg === 'preoperational' ? { t: '“The tall one has more!”', who: 'kid' } : { t: '“The same. You just poured it.”', who: 'kid' };
+        return { svg: out.join(''), say: say, stg: stg };
+      }
+      // formal: a balance problem reasoned as a hypothesis
+      var bw = Math.max(70, full * 0.42), by = fy - full * 0.34, bx = tx0;
+      out.push('<rect class="dv2-table" x="' + r1(bx - bw * 0.7) + '" y="' + r1(fy - full * 0.24) + '" width="' + r1(bw * 1.4) + '" height="8" rx="3"/>');
+      out.push('<path class="dv2-fulcrum" d="M' + r1(bx) + ' ' + r1(by) + ' l-10 ' + r1(fy - full * 0.24 - by) + ' h20 z"/><line class="dv2-beam" x1="' + r1(bx - bw / 2) + '" y1="' + r1(by) + '" x2="' + r1(bx + bw / 2) + '" y2="' + r1(by) + '"/>');
+      out.push('<rect class="dv2-wt" x="' + r1(bx - bw * 0.42) + '" y="' + r1(by - 18) + '" width="16" height="16" rx="2"/><rect class="dv2-wt" x="' + r1(bx + bw * 0.12) + '" y="' + r1(by - 14) + '" width="12" height="12" rx="2"/><rect class="dv2-wt" x="' + r1(bx + bw * 0.12) + '" y="' + r1(by - 26) + '" width="12" height="12" rx="2"/>');
+      say = { t: '“If I move this weight out, then that side should drop. Let me test it.”', who: 'kid' };
+      return { svg: out.join(''), say: say, stg: stg };
+    }
+    function personAt(a, x, y, h, extra){
+      var o = { x: x, y: y, h: h, age: a, skin: ME.skin, hair: ME.hair, hairStyle: a >= 62 ? 'bald' : 'short', gray: a >= 55, face: 'smile', glasses: a >= 45 };
+      if(a < 1.5){ o.pose = 'baby'; o.h = h * (a < 0.5 ? 0.85 : 1); o.shirt = 'var(--dv-kid)'; }
+      else if(a < 12){ o.shirt = 'var(--dv-kid)'; o.pants = 'var(--dv-kidpants)'; o.pose = 'stand'; }
+      else o.pose = a >= 75 ? 'cane' : 'stand';
+      for(var k in (extra || {})) o[k] = extra[k];
+      return person(o);
+    }
+    function paintThink(){
+      var g = G, a = A.shown, out = [], ph = g.ph, floor = g.floor;
+      out.push(room(0, 0, g.W, g.floor + 26, floor, ph));
+      var full = (floor - (ph ? 70 : 60)) * 0.86, hgt = full * heightAt(a), px = g.W * (ph ? 0.3 : 0.34);
+      if(a < 1.5) hgt = full * (a < 0.5 ? 0.3 : 0.36);
+      var task = taskSvg(a, px, floor, full, ph);
+      out.push(task.svg);
+      var pose = task.stg === 'sensorimotor' ? (task.finds ? 'baby' : 'baby') : task.stg === 'formal' ? 'point' : task.stg === 'adult' ? (a >= 75 ? 'cane' : 'stand') : 'point';
+      out.push(personAt(a, px, floor, hgt, { pose: a < 1.5 ? 'baby' : pose, look: task.stg === 'sensorimotor' && !task.finds ? 'away' : null }));
+      var stage = D.stageAt(D.PIAGET, a);
+      var nm = a >= 20 ? 'Adult thinking' : stage.name + ' (' + stage.from + ' to ' + (stage.to === 90 ? 'adult' : stage.to) + ')';
+      out.push(pill(g.pad + 4, ph ? 22 : 30, nm, 'is-think is-solid', ph ? 13 : 15, 'start').svg);
+      if(task.say){
+        var topY = floor - hgt - (ph ? 70 : 84);
+        if(task.say.who === 'act') out.push(pill(px + (ph ? 40 : 70), floor - hgt - 22, task.say.t, 'is-ink', ph ? 12 : 14, 'start').svg);
+        else out.push(bubble(Math.min(g.W - g.pad - (ph ? 110 : 160), px + (ph ? 70 : 110)), Math.max(ph ? 40 : 52, topY), task.say.t, ph ? 13 : 15, ph ? 200 : 300, px + hgt * 0.08, floor - hgt * 0.86).svg);
+      }
+      if(a >= 20){
+        // the aging mind: a bookshelf of knowledge (crystallized) and a stopwatch's speed (fluid), from the sketch's curves
+        var c = (D.crystallized(a) - 30) / 110, f = (D.fluid(a) - 30) / 110, bx = g.W * (ph ? 0.58 : 0.6), bw = ph ? 54 : 84, maxH = floor - (ph ? 90 : 110), gap = ph ? 22 : 40;
+        [['Knowledge', 'crystallized', c, 'is-cry'], ['Speed', 'fluid', f, 'is-flu']].forEach(function(b, i){
+          var x = bx + i * (bw + gap), h = maxH * clamp(b[2], 0, 1), y = floor - h;
+          out.push('<rect class="dv2-barbg" x="' + r1(x) + '" y="' + r1(floor - maxH) + '" width="' + bw + '" height="' + r1(maxH) + '" rx="6"/>');
+          out.push('<rect class="dv2-bar ' + b[3] + '" x="' + r1(x + 4) + '" y="' + r1(y) + '" width="' + (bw - 8) + '" height="' + r1(Math.max(0, h - 2)) + '" rx="4"/>');
+          if(i === 0) for(var j = 0; j < Math.floor(h / 22); j++) out.push('<rect class="dv2-book" x="' + r1(x + 8 + (j % 3) * 4) + '" y="' + r1(floor - 22 * (j + 1)) + '" width="' + (bw - 22) + '" height="16" rx="2"/>');
+          out.push(tx(x + bw / 2, floor + 18, b[0], 'dv2-axt', 'middle') + tx(x + bw / 2, floor - maxH - 8, '(' + b[1] + ')', 'dv2-tick', 'middle'));
+        });
+      }
+      gDyn.innerHTML = out.join('');
+      sceneBox.setAttribute('aria-label', 'A person at age ' + ageWords(a) + '. ' + (task.say ? task.say.t : '') + (a >= 20 ? ' Knowledge (crystallized) ' + Math.round((D.crystallized(a) - 30) / 1.1) + '%, speed (fluid) ' + Math.round((D.fluid(a) - 30) / 1.1) + '% of the scale.' : ''));
+      return task;
+    }
+    function paintStages(){
+      var g = G, a = A.shown, out = [];
+      out.push(lifeScene(a, 0, 0, g.W, g.floor + 26 + 30, g.ph));
+      var e = D.stageAt(D.ERIKSON, a);
+      out.push(pill(g.pad + 4, g.ph ? 22 : 30, e.name, 'is-self is-solid', g.ph ? 13 : 15, 'start').svg);
+      out.push(bubble(g.W * (g.ph ? 0.62 : 0.66), g.ph ? 44 : 60, e.q, g.ph ? 13 : 16, g.ph ? 190 : 280, null, null, 'is-q').svg);
+      gDyn.innerHTML = out.join('');
+      sceneBox.setAttribute('aria-label', 'The person at age ' + ageWords(a) + ': ' + e.name + '. ' + e.q);
+    }
+    function paintAttach(){
+      var g = G, out = [], s = st.style, ph = PHASES[st.phase], R = REUNION[s], k = ph === 'with' ? WITH[s] : R.k[st.phase === 1 ? 1 : 2];
+      var face = k[0], pose = k[1], sitting = !!k[2], toDoor = !!k[3], playing = !!k[4];
+      var d = g.door, open = ph !== 'away' && A.pf < 1;
+      out.push('<rect class="dv-door' + (open ? ' is-open' : '') + '" x="' + r1(d[0]) + '" y="' + r1(d[1]) + '" width="' + r1(d[2]) + '" height="' + r1(d[3]) + '" rx="4"/><circle class="dv-knob" cx="' + r1(d[0] + d[2] * 0.8) + '" cy="' + r1(d[1] + d[3] * 0.52) + '" r="3"/>');
+      out.push(tx(d[0] + d[2] / 2 - 6, d[1] - 40, ph === 'away' ? 'Parent returns' : ph === 'with' ? 'Parent leaves' : 'Start again', 'dv2-act', 'start'));
+      // the parent: by the toddler, gone, or coming back through the door (animated)
+      var parX = d[0] + d[2] + g.adultH * 0.3, f = ease(A.pf), parentIn = ph !== 'away';
+      var px = ph === 'with' ? parX + (d[0] + d[2] * 0.5 - parX) * (A.leaving ? f : 0) : ph === 'back' ? d[0] + d[2] * 0.5 + (parX - d[0] - d[2] * 0.5) * f : null;
+      // the stranger, seated on the right the whole time
+      var sx = g.W - g.pad - (g.ph ? 40 : 80);
+      out.push(person({ x: sx, y: g.floor, h: g.adultH * 0.95, age: 45, skin: SKIN[3], hair: '#1E1A16', hairStyle: 'short', shirt: 'var(--dv-pants)', pose: 'sit', facing: -1, face: 'smile' }));
+      if(!g.ph) out.push(tx(sx, g.floor - g.adultH - 4, 'Stranger', 'dv2-tick', 'middle'));
+      var kidX = ph === 'back' && (s === 'secure' || s === 'anxious') ? parX + g.adultH * 0.3 : ph === 'back' && s === 'disorganized' ? parX + g.adultH * 0.45 : ph === 'with' && toDoor ? parX + g.adultH * 0.32 : g.W * 0.56;
+      var fc = (ph === 'back' && s !== 'avoidant') || (ph === 'with' && toDoor) ? -1 : ph === 'away' && toDoor ? -1 : 1;
+      if(ph === 'back' && s === 'avoidant') fc = 1;
+      var bs = Math.max(9, g.kidH * 0.17);
+      if(playing) out.push(toyBlocks(kidX + fc * g.kidH * 0.55, g.floor, bs, 2), toyBlocks(kidX + fc * g.kidH * 0.8, g.floor, bs, 1));
+      else out.push(toyBlocks(g.W * 0.76, g.floor, bs, 2));
+      if(px != null && !(A.leaving && A.pf >= 1)) out.push(person({ x: px, y: g.floor, h: g.adultH, age: 32, skin: SKIN[2], hair: '#2A1C14', hairStyle: 'long', shirt: 'var(--dv-shirt2)', pose: A.leaving ? 'away' : ph === 'back' && s !== 'disorganized' ? 'hold' : 'stand', facing: A.leaving ? -1 : 1, face: 'smile', look: A.leaving ? 'away' : null }));
+      // the toddler reacts once the parent has left or is back (not before: the reaction follows the event)
+      var reactNow = A.pf >= 1, kk = reactNow ? k : WITH[s];
+      out.push(person({ x: kidX, y: g.floor, h: g.kidH, age: 1.6, skin: SKIN[2], hair: '#2A1C14', shirt: 'var(--dv-kid)', pants: 'var(--dv-kidpants)', pose: reactNow ? pose : WITH[s][1], face: reactNow ? face : WITH[s][0], facing: fc, look: reactNow && ph === 'back' && s === 'disorganized' ? 'away' : null, floor: reactNow ? sitting : !!WITH[s][2] }));
+      var topK = g.floor - g.kidH - 8;
+      if(reactNow && face === 'cry') out.push('<g class="dv-sob">' + [0, 1].map(function(j){ return '<path d="M' + r1(kidX - g.kidH * 0.32 - j * 6) + ' ' + r1(topK - j * 5) + ' l-6 -5 M' + r1(kidX + g.kidH * 0.32 + j * 6) + ' ' + r1(topK - j * 5) + ' l6 -5"/>'; }).join('') + '</g>');
+      if(reactNow && ph === 'back' && s === 'secure') out.push('<path class="dv-heart" transform="translate(' + r1((kidX + parX) / 2) + ' ' + r1(g.floor - g.adultH * 0.7) + ') scale(' + r1(g.kidH / 90) + ')" d="M0 6 C-14 -6 -8 -16 0 -9 C8 -16 14 -6 0 6 Z"/>');
+      // what the toddler is doing, named once it is drawn
+      var note = !reactNow ? '' : ph === 'with' ? WITH_NOTE[s] : R.note[st.phase === 1 ? 1 : 2];
+      if(note) out.push(pill(clamp(kidX, (g.ph ? 130 : 160), g.W - (g.ph ? 130 : 160)), g.floor - g.adultH - (g.ph ? 24 : 34), note, ph === 'back' ? 'is-attach is-solid' : 'is-ink', g.ph ? 12 : 14).svg);
+      gDyn.innerHTML = out.join('');
+      sceneBox.setAttribute('aria-label', 'A playroom: a toddler, a parent, a stranger in a chair. Pattern: ' + D.ATTACH.filter(function(x){ return x.id === s; })[0].name + '. ' + (ph === 'with' ? 'The parent is in the room.' : ph === 'away' ? 'The parent has left.' : 'The parent is back.') + (note ? ' The toddler: ' + note.toLowerCase() + '.' : ''));
+    }
+    function paintParent(){
+      var g = G, out = [], w = st.w, d = st.d, P = D.parentStyle(w, d), k = g.kitchen, ph = g.ph, fl = k[3] - (ph ? 26 : 40);
+      var hh = Math.min(k[3] * (ph ? 0.6 : 0.58), k[2] * 0.6), px = k[0] + k[2] * 0.3, tx2 = k[0] + k[2] * 0.68;
+      // the table
+      out.push('<rect class="dv2-table" x="' + r1(k[0] + k[2] * 0.36) + '" y="' + r1(fl - hh * 0.42) + '" width="' + r1(k[2] * 0.24) + '" height="10" rx="3"/><line class="dv2-tleg" x1="' + r1(k[0] + k[2] * 0.48) + '" y1="' + r1(fl - hh * 0.42) + '" x2="' + r1(k[0] + k[2] * 0.48) + '" y2="' + r1(fl) + '"/>');
+      out.push(person({ x: px, y: fl, h: hh, age: 42, skin: SKIN[0], hair: '#6B4A2E', hairStyle: 'bun', shirt: 'var(--dv-shirt2)', pose: P.id === 'uninvolved' ? 'phone' : P.id === 'authoritarian' ? 'point' : P.id === 'permissive' ? 'reach' : 'hold', facing: 1, face: P.warm ? 'smile' : 'neutral',
+        prop: P.id === 'uninvolved' ? function(p){ return '<rect x="' + (p.hand[0] - p.R * 0.18) + '" y="' + (p.hand[1] - p.R * 0.45) + '" width="' + (p.R * 0.36) + '" height="' + (p.R * 0.62) + '" rx="' + (p.R * 0.08) + '" class="dv-phone"/>'; } : null }));
+      out.push(person({ x: tx2, y: fl, h: hh * 0.92, age: 15, skin: SKIN[0], hair: '#6B4A2E', shirt: 'var(--dv-kid)', pose: P.id === 'authoritarian' ? 'cross' : 'stand', facing: -1, face: P.id === 'authoritarian' ? 'sad' : P.id === 'uninvolved' ? 'worried' : 'smile' }));
+      var sayT = SAYS[P.id];
+      out.push(bubble(k[0] + k[2] * 0.5, ph ? 52 : 92, sayT, ph ? 13 : 15, Math.min(k[2] - 30, ph ? 320 : 380), px + hh * 0.06, fl - hh * 0.92).svg);
+      // the dot's quadrant lit, and the style named in it
+      var gr = g.grid;
+      out.push('<rect class="dv2-qon" x="' + r1(P.warm ? gr.x + gr.s / 2 : gr.x) + '" y="' + r1(P.demand ? gr.y : gr.y + gr.s / 2) + '" width="' + r1(gr.s / 2) + '" height="' + r1(gr.s / 2) + '"/>');
+      D.PARENT.forEach(function(p){ var qx = (p.warm ? gr.x + gr.s / 2 : gr.x) + gr.s / 4, qy = (p.demand ? gr.y : gr.y + gr.s / 2) + gr.s / 4, on = p === P, dp = gridPt(w, d);
+        var ly = on && Math.abs(dp[1] - qy) < 26 && Math.abs(dp[0] - qx) < gr.s / 4 ? (dp[1] > qy ? qy - 18 : qy + 22) : qy + 5;
+        out.push(tx(qx, ly, p.name, 'dv2-qt' + (on ? ' is-on' : ''), 'middle', ' font-size="' + (ph ? 12 : 13) + '"')); });
+      gDyn.innerHTML = out.join('');
+      sceneBox.setAttribute('aria-label', 'At the kitchen table at curfew time. Warmth ' + w + ', rules ' + d + ': ' + P.name + '. The parent says: ' + sayT.replace(/[“”]/g, ''));
+    }
+    function paint(){
+      if(!G) return;
+      var t = st.tab;
+      if(t === 'think'){ paintThink(); agePath.place(); }
+      else if(t === 'stages'){ paintStages(); agePath.place(); }
+      else if(t === 'attach'){ paintAttach(); placeAttach(); }
+      else { paintParent(); dot.place(); }
+      causeNow();
+    }
+    function placeAttach(){
+      var g = G, d = g.door;
+      doorTap.place([d[0] - 6, d[1] - 6, d[2] + 12, d[3] + 12]);
+      doorTap.el.setAttribute('aria-label', st.phase === 0 ? 'Parent leaves the room' : st.phase === 1 ? 'Parent returns' : 'Start again: the parent in the room');
+      var n = D.ATTACH.length, cw = g.ph ? (g.W - 2 * g.pad - 3 * 6) / 4 : 150, x0 = g.ph ? g.pad : g.W - g.pad - n * cw - (n - 1) * 8, y0 = g.ph ? g.H - 52 : g.pad;
+      styleTaps.forEach(function(t, i){ t.place([x0 + i * (cw + (g.ph ? 6 : 8)), y0, cw, 44]); t.pressed(D.ATTACH[i].id === st.style); t.el.textContent = ''; var sp = document.createElement('span'); sp.className = 'dv2-chipt'; sp.textContent = g.ph ? ['Secure', 'Avoidant', 'Anxious', 'Disorg.'][i] : D.ATTACH[i].name.replace(' (ambivalent)', ''); t.el.appendChild(sp); });
+    }
+    function causeNow(){
+      var t = st.tab, a = A.shown;
+      if(t === 'think'){
+        if(a >= 20){ var c = D.crystallized(a), f = D.fluid(a); return cause.set([{ t: 'Age ' + ageWords(a), role: 'ink' }, { t: a < 30 ? 'speed at its peak' : 'knowledge ' + (c >= D.crystallized(a - 5) ? 'still growing' : 'holding') , role: 'cry' }, { t: 'speed ' + (a < 30 ? 'near its best' : 'slowly lower'), role: 'flu' }]); }
+        var s = D.stageAt(D.PIAGET, a), say = s.id === 'sensorimotor' ? (a >= 0.75 ? 'finds the hidden toy' : 'stops looking') : s.id === 'preoperational' ? 'says the tall glass has more' : s.id === 'concrete' ? 'knows it is the same' : 'reasons “if… then…”';
+        return cause.set([{ t: 'Age ' + ageWords(a), role: 'ink' }, { t: s.name.toLowerCase(), role: 'think' }, { t: say, role: 'think' }]);
+      }
+      if(t === 'stages'){ var e = D.stageAt(D.ERIKSON, a); return cause.set([{ t: 'Age ' + ageWords(a), role: 'ink' }, { t: e.name.replace('vs.', 'or'), role: 'self' }]); }
+      if(t === 'attach'){
+        var A2 = D.ATTACH.filter(function(x){ return x.id === st.style; })[0], ph = PHASES[st.phase];
+        if(ph === 'with' || A.pf < 1) return cause.set([{ t: A2.name.replace(' (ambivalent)', ''), role: 'attach' }, { t: ph === 'with' ? 'tap the door: parent leaves' : ph === 'away' ? 'the parent leaves' : 'the parent comes back', role: 'ink' }]);
+        if(ph === 'away') return cause.set([{ t: 'Parent leaves', role: 'ink' }, { t: A2.leave, role: 'attach' }]);
+        return cause.set([{ t: REUNION[st.style].note[2], role: 'attach', say: 'The parent returns: ' + REUNION[st.style].note[2].toLowerCase() }, { t: A2.name.replace(' (ambivalent)', '').toLowerCase(), role: 'attach' }], 'Reunion:');
+      }
+      var P = D.parentStyle(st.w, st.d);
+      cause.set([{ t: 'Warmth ' + st.w + ', rules ' + st.d, role: 'ink' }, { t: P.name.toLowerCase(), role: 'parent' }]);
+    }
+    function sayParent(){ var P = D.parentStyle(st.w, st.d); say('Warmth ' + st.w + ', rules ' + st.d + ': ' + P.name + '. ' + P.line); }
+
+    /* ---- actions */
+    function setAge(i, fromPlay){
+      i = clamp(i, 0, AGES.length - 1); if(i === st.ai && !fromPlay) return;
+      st.ai = i; st.age = AGES[i]; agePath.value(i);
+      cancelAnimationFrame(A.raf);
+      var from = A.shown, to = st.age;
+      if(K.reduced() || fromPlay || Math.abs(Math.sqrt(to) - Math.sqrt(from)) < 0.5){ A.shown = to; paint(); sayAge(); return; }
+      var t0 = performance.now();
+      (function fr(t){ var f = ease(clamp((t - t0) / 380, 0, 1)); A.shown = Math.pow(Math.sqrt(from) + (Math.sqrt(to) - Math.sqrt(from)) * f, 2); if(f >= 1) A.shown = to; paint(); if(f < 1) A.raf = requestAnimationFrame(fr); else sayAge(); })(t0);
+    }
+    function sayAge(){ var a = st.age; if(st.tab === 'think'){ var s = a >= 20 ? 'Adult thinking' : D.stageAt(D.PIAGET, a).name; say('Age ' + ageWords(a) + ': ' + s + '. ' + cause.text()); } else if(st.tab === 'stages'){ var e = D.stageAt(D.ERIKSON, a); say('Age ' + ageWords(a) + ': ' + e.name + '. ' + e.q); } }
+    function setStyle(id){ st.style = id; st.phase = 0; A.pf = 1; A.leaving = false; cancelAnimationFrame(A.raf); paint(); say(D.ATTACH.filter(function(x){ return x.id === id; })[0].name + ' pattern. Tap the door to have the parent leave.'); }
+    function nextPhase(){
+      cancelAnimationFrame(A.raf);
+      var leaving = st.phase === 0;
+      if(st.phase === 2){ st.phase = 0; A.pf = 1; A.leaving = false; paint(); say('The parent is back in the room. Tap the door to have the parent leave.'); return; }
+      A.leaving = leaving; A.pf = 0; st.phase = leaving ? 0 : 2;
+      var t0 = performance.now(), D2 = K.reduced() ? 1 : 900;
+      (function fr(t){
+        A.pf = clamp((t - t0) / D2, 0, 1);
+        if(A.pf >= 1 && leaving){ st.phase = 1; A.leaving = false; }
+        else if(A.pf >= 1) st.phase = 2;
+        paint();
+        if(A.pf < 1){ A.raf = requestAnimationFrame(fr); return; }
+        var A2 = D.ATTACH.filter(function(x){ return x.id === st.style; })[0];
+        if(st.phase === 1) say('The parent leaves. The toddler ' + A2.leave + '.');
+        else { say('The parent returns. The toddler ' + A2.back + '. ' + A2.name + ' attachment.'); setTimeout(function(){ if(st.phase === 2 && st.tab === 'attach') cause.take('The reunion, not the crying, tells the pattern.'); }, 1500); }
+      })(t0);
+    }
+
+    /* ---- cue, tour, tabs */
+    var CUE = {
+      think: { text: 'Drag the age', at: function(){ return G && G.path ? [pathX(A.shown), G.path.y - 52] : [0, 0]; }, side: 'above' },
+      stages: { text: 'Drag the age', at: function(){ return G && G.path ? [pathX(A.shown), G.path.y - 52] : [0, 0]; }, side: 'above' },
+      attach: { text: 'Tap the door', at: function(){ return G && G.door ? [G.door[0] + G.door[2] + 8, G.door[1] + G.door[3] * 0.4] : [0, 0]; }, side: 'right' },
+      parent: { text: 'Drag the dot', at: function(){ return G && G.grid ? (function(){ var p = gridPt(st.w, st.d); return [p[0] + (st.w >= 5 ? -26 : 26), p[1]]; })() : [0, 0]; }, side: null } };
+    var cues = {};
+    TABS.forEach(function(t){ var co = { key: 'appsych-dev-' + t.value, text: CUE[t.value].text, at: function(){ return CUE[t.value].at(); } }; Object.defineProperty(co, 'side', { get: function(){ return CUE[t.value].side || (st.w >= 5 ? 'left' : 'right'); } }); cues[t.value] = K.cue(layer, co); });
+    function hideCue(used){ var c = cues[st.tab]; if(c && c.active()) c.hide(used); }
+    function showCue(){ if(st.mode !== 'explore') return; var c = cues[st.tab]; if(!c) return; if(c.active()) c.place(); else c.show(); }
+    stage.addEventListener('pointerdown', function(e){ if(sceneBox.contains(e.target)) hideCue(true); }, true);
+    var TOUR = {
+      think: [{ id: 'age', text: 'Drag the age along the road of years.', target: function(){ return agePath.knob; } }, { id: 'read', text: 'Watch what the person does with the task in front of them.', target: function(){ return sceneBox; } }],
+      stages: [{ id: 'age', text: 'Drag the age. Each stage brings its own question.', target: function(){ return agePath.knob; } }],
+      attach: [{ id: 'style', text: 'Pick a pattern.', target: function(){ return styleTaps[0].el; } }, { id: 'door', text: 'Tap the door: the parent leaves, then returns. Watch the reunion.', target: function(){ return doorTap.el; } }],
+      parent: [{ id: 'dot', text: 'Drag the dot: warmth across, rules up. The parent changes.', target: function(){ return dot.knob; } }] };
+    var tours = {};
+    TABS.forEach(function(t){ tours[t.value] = K.tour({ key: 'appsych-dev-' + t.value, label: 'Show me how', steps: TOUR[t.value], onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } }); });
+    function tourDid(id){ var tr = tours[st.tab]; if(tr && tr.active()) tr.did(id); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tours[st.tab].start(true); }
+    function setTab(v){
+      if(v === st.tab) return;
+      stopAll(); hideCue(false);
+      st.tab = v; stage.setAttribute('data-tab', v); head.purpose(PURPOSE[v]);
+      try{ history.replaceState(null, '', location.pathname + location.search + '#' + { think: 'thinking', stages: 'stages', attach: 'attachment', parent: 'parenting' }[v]); }catch(e){}
+      layoutNow(true); showCue();
+    }
+    function showFor(){ var t = st.tab; agePath.hide(t !== 'think' && t !== 'stages'); player.el.hidden = t !== 'think' && t !== 'stages'; doorTap.el.hidden = t !== 'attach'; styleTaps.forEach(function(x){ x.el.hidden = t !== 'attach'; }); dot.hide(t !== 'parent'); }
+    function layoutNow(force){
+      if(stage.hidden) return;
+      var r = sceneBox.getBoundingClientRect();
+      if(!r.width || !r.height || sceneBox.offsetParent === null) return;
+      var Wd = Math.max(300, Math.round(r.width)), H = Math.max(300, Math.round(r.height));
+      if(!force && G && G.W === Wd && G.H === H && G.tab === st.tab) return;
+      svg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + H); svg.setAttribute('width', Wd); svg.setAttribute('height', H);
+      G = geo(Wd, H); drawStatic(); showFor(); paint();
+      var c = cues[st.tab]; if(c && c.active()) c.place();
+    }
+    function stopAll(){
+      if(player.playing()) player.stop();
+      cancelAnimationFrame(A.raf); A.shown = st.age;
+      if(A.pf < 1){ A.pf = 1; if(A.leaving){ st.phase = 1; A.leaving = false; } }
+      TABS.forEach(function(t){ if(tours[t.value].active()) tours[t.value].stop(); });
+    }
+
+    /* ---- "?" */
+    var ref = document.createElement('div'); ref.className = 'ls-sec dv2-ref';
+    ref.innerHTML = '<p class="dv2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this tab, step by step.</p>' +
+      '<h3 class="ls-title-l">Thinking: Piaget, then adult intelligence</h3>' +
+      '<p>Piaget described four stages: <b>sensorimotor</b> (birth to about 2: learning through senses and actions; <b>object permanence</b>, knowing a hidden toy still exists, develops in the first year), <b>preoperational</b> (about 2 to 7: words and pretend play, egocentrism, no <b>conservation</b> yet, so the taller glass “has more”), <b>concrete operational</b> (about 7 to 11: logic about real things; conserves quantity) and <b>formal operational</b> (about 12 on: abstract and hypothetical reasoning, “if… then…”). The ages are the usual textbook ages: children vary, and later research found some abilities earlier than Piaget thought (for example, infants seem to expect hidden objects to exist months before they search for them).</p>' +
+      '<p>In adulthood, <b>crystallized intelligence</b> (knowledge, vocabulary) holds or grows into late life, while <b>fluid intelligence</b> (speed, solving new problems) peaks in early adulthood and slowly declines (Horn and Cattell; Salthouse). The bars are a sketch of that usual pattern, not data; people vary a lot. Dementia is a disease, not normal aging.</p>' +
+      '<h3 class="ls-title-l">Life stages: Erikson</h3><ul class="dv-plist">' + D.ERIKSON.map(function(e){ return '<li><b>' + esc(e.name) + '</b> (' + e.from + ' to ' + (e.to === 90 ? 'late life' : e.to) + '): ' + esc(e.q) + '</li>'; }).join('') + '</ul>' +
+      '<p class="bt-small">Body and roles from 12 to 25 (puberty, the imaginary audience and personal fable, emerging adulthood) are in the drills, under “Adolescence to adulthood”.</p>' +
+      '<h3 class="ls-title-l">Attachment: the strange situation</h3>' +
+      '<p>In Ainsworth’s strange situation (Ainsworth and others, 1978) a toddler plays with the parent near, a stranger comes in, the parent leaves and returns. The <b>reunion</b> shows the pattern: <b>secure</b> (upset when the parent leaves, comforted on return, back to play), <b>avoidant</b> (little distress, ignores the parent on return), <b>anxious or ambivalent</b> (very upset, clings then pushes away, hard to soothe) and <b>disorganized</b> (confused, contradictory; added by Main and Solomon, 1990). It is a structured observation, so links to later life are correlations, not causes; patterns can change.</p>' +
+      '<h3 class="ls-title-l">Parenting styles</h3>' +
+      '<p>Baumrind described styles by warmth and demands: <b>authoritative</b> (warm, clear rules explained), <b>authoritarian</b> (strict, little warmth), <b>permissive</b> (warm, few rules); Maccoby and Martin added <b>uninvolved</b> (little warmth, few rules). Authoritative parenting is linked with good outcomes on average, but these studies are correlational (children’s temperament shapes parenting too) and the links differ across cultures.</p>' +
+      '<p class="bt-small">Studying age: a cross-sectional study compares different age groups at one time; a longitudinal study follows the same people over years. Practice both in the drills, under “Studying age”. Every person here is invented. Sources: OpenStax Psychology 2e, 9.2 and 9.3; OpenStax Lifespan Development 1.3; the AP® Psychology course framework, topics 3.1 to 3.6.</p>' +
+      '<p class="dv-notes">Notes for these topics: <a href="../notes/cognitive-development.html">Cognitive development</a> and <a href="../notes/social-emotional-development.html">Social and emotional development</a></p>';
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(ctx.studio && ctx.studio.close) try{ ctx.studio.close(); }catch(x){} if(st.mode !== 'explore' && ctx.go) ctx.go('explore'); setTimeout(startTour, 60); });
+
+    function shown(mode){ st.mode = mode; if(mode !== 'explore'){ stopAll(); hideCue(false); return; } setTimeout(function(){ layoutNow(true); showCue(); }, 30); }
+    if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(false); }, 60); }).observe(sceneBox); }
+    else window.addEventListener('resize', function(){ layoutNow(false); });
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) stopAll(); });
+    try{ new MutationObserver(function(){ if(G) layoutNow(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }catch(e){}
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutNow(true); });
+
+    window.__dv2 = { S: function(){ return { tab: st.tab, ai: st.ai, age: st.age, shown: A.shown, style: st.style, phase: st.phase, w: st.w, d: st.d }; }, G: function(){ return G; },
+      busy: function(){ return player.playing() || A.shown !== st.age || A.pf < 1; }, D: D, AGES: AGES, REUNION: REUNION, WITH_NOTE: WITH_NOTE, ageWords: ageWords,
+      set: function(o){ if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); } stopAll();
+        if(o.age != null){ var i = AGES.indexOf(o.age); if(i > -1) setAge(i, true); }
+        if(o.style){ setStyle(o.style); }
+        if(o.phase != null){ st.phase = o.phase; A.pf = 1; A.leaving = false; paint(); }
+        if(o.next) nextPhase();
+        if(o.w != null){ st.w = o.w; st.d = o.d; dot.value(st.w * 11 + st.d); paint(); } } };
+
+    return { stage: stage, ref: ref, shown: shown };
+  }
+
   /* ---------------------------------------------------------- mount */
   T.mount('development', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'development',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+    var ctx = { studio: null, go: null }, ex = null;
+    var md = T.kit2(app, { slug: 'development',
+      explore: function(host){
+        ex = explore2(app, data, ctx, window.LevlKit2);
+        host.appendChild(ex.stage); host.appendChild(ex.ref);
+        return { stage: ex.stage, ref: ex.ref, shown: function(m){ ex.shown(m); }, ready: function(s){ ctx.studio = s; } };
+      },
+      quiz: function(host){ quiz(host, data); } });
+    ctx.go = function(m){ md.show(m, true); };
   });
-
-  /* The first-run tip sits just above its target, in a slot opened for it. */
-  /* On a phone the dock starts below the first screen: the tip waits until
-     its control is fully in view, so it is placed above it in its slot and
-     never pinned over other controls. */
-
-  /* ------------------------------------------------------------ explore */
-  function explore(host, data){
-    var E = data.explore || {};
-    var lens = 'life', ageI = AGES.indexOf(E.startAge != null ? E.startAge : 5), style = 'secure', warm = 7, dem = 7, touched = false, LS = null, anim = null, nid = T.nid('dv');
-    if(ageI < 0) ageI = 10;
-    function age(){ return AGES[ageI]; }
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem dv-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Development across the lifespan</h2>' +
-      '<div class="dv-fig"><svg class="dv-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '<div class="dv-ctl">' +
-        '<div class="dv-lenses dv-chips" role="group" aria-label="Lens">' + LENSES.map(function(x){ return '<button type="button" class="tchip" data-v="' + x.v + '" aria-pressed="false">' + x.label + '</button>'; }).join('') + '</div>' +
-        '<div class="dv-grp dv-grp-age"></div>' +
-        '<div class="dv-grp dv-grp-attach" role="group" aria-label="Attachment pattern"><div class="dv-chips">' + D.ATTACH.map(function(a){ return '<button type="button" class="tchip" data-s="' + a.id + '" aria-pressed="false">' + a.name.replace(' (ambivalent)', '') + '</button>'; }).join('') + '</div></div>' +
-        '<div class="dv-grp dv-grp-parent"></div>' +
-        '<div class="dv-go"><button type="button" class="btn-press sm ls-btn ls-pri dv-play">Play a life</button></div>' +
-      '</div>' +
-      '<div class="dv-say"></div>' +
-      T.moreHtml('<div class="dv-opts"><label class="bt-radio"><input type="checkbox" class="dv-lanes-all" checked> Show all four lanes on the timeline</label></div>', 'lanes') +
-      '<div class="dv-nums"></div><p class="sr-only dv-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.dv-live'));
-    var cue = T.cue('Drag the age marker, or press Play a life.');
-    $('.dv-ctl').insertBefore(cue.el, $('.dv-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var svg = $('.dv-svg'), allLanes = true, tl = null, grid = null;
-    var sAge = T.slider({ label: 'Age', min: 0, max: AGES.length - 1, step: 1, value: ageI, onInput: function(v){ act(); stop(); ageI = v; draw(); words(); say(lifeLine()); } });
-    labelSlider(sAge, function(v){ return ageWords(AGES[v]); });
-    // The main control of two lenses: on a phone the studio keeps it on screen (the Play row no longer sticks there, see development.css).
-    sAge.el.setAttribute('data-ls-primary', '');
-    $('.dv-grp-age').appendChild(sAge.el);
-    var sWarm = T.slider({ label: 'Warmth', min: 0, max: 10, step: 1, value: warm, onInput: function(v){ act(); warm = v; draw(); words(); say(parentLine()); } });
-    var sDem = T.slider({ label: 'Demands and rules', min: 0, max: 10, step: 1, value: dem, onInput: function(v){ act(); dem = v; draw(); words(); say(parentLine()); } });
-    $('.dv-grp-parent').appendChild(sWarm.el); $('.dv-grp-parent').appendChild(sDem.el);
-    function labelSlider(s, fn){
-      var out = s.el.querySelector('output'), inp = s.input;
-      function show(){ out.textContent = fn(+inp.value); inp.setAttribute('aria-valuetext', fn(+inp.value)); }
-      inp.addEventListener('input', show); s.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', show); });
-      var set0 = s.set; s.set = function(v, fire){ set0(v, fire); show(); };
-      show();
-    }
-    function onClick(e){
-      var b = e.target.closest('.dv-lenses button');
-      if(b){ setLens(b.getAttribute('data-v')); return; }
-      var c = e.target.closest('.dv-grp-attach button');
-      if(c){ act(); style = c.getAttribute('data-s'); sync(); draw(); words(); say(attachLine()); return; }
-      if(e.target.closest('.dv-play')){ act(); play(); }
-    }
-    host.addEventListener('click', onClick);
-    $('.dv-lanes-all').addEventListener('change', function(e){ allLanes = e.target.checked; draw(); });
-    function setLens(v){
-      if(v === lens) return;
-      act(); stop(); lens = v;
-      if(v === 'aging' && age() < 20){ ageI = AGES.indexOf(70); sAge.set(ageI); }
-      sync(); draw(); words();
-      if(LS && LS.fit) LS.fit();   // each lens has its own controls: re-fit the phone stage
-      say({ life: 'Lifespan lens. ', attach: 'Attachment lens. ', parent: 'Parenting lens. ', aging: 'Aging mind lens. ' }[v] + lineNow());
-    }
-    function sync(){
-      var root = LS ? LS.root : host;
-      root.querySelectorAll('.dv-lenses button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === lens)); });
-      root.querySelectorAll('.dv-grp-attach button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === style)); });
-      var show = { 'dv-grp-age': lens === 'life' || lens === 'aging', 'dv-grp-attach': lens === 'attach', 'dv-grp-parent': lens === 'parent', 'dv-go': lens === 'life' };
-      Object.keys(show).forEach(function(k){ var el = $('.' + k); if(el) el.hidden = !show[k]; });
-      if(LS && LS.setupRow) LS.setupRow.setup(allLanes ? 'All four lanes' : 'One lane');
-    }
-    function stop(){ if(anim){ anim.stop(); anim = null; } var b = $('.dv-play'); if(b) b.textContent = 'Play a life'; }
-    function play(){
-      if(anim){ stop(); return; }
-      var i0 = ageI >= AGES.length - 1 ? 0 : ageI, n = AGES.length - 1 - i0, dur = Math.max(2, 12 * n / (AGES.length - 1));
-      var b = $('.dv-play'); if(b) b.textContent = 'Pause';
-      anim = P.loop(function(dt, t){ var i = Math.min(AGES.length - 1, i0 + Math.floor(t / dur * (n + 0.999))); if(i !== ageI){ ageI = i; sAge.set(i); draw(); words(); } return ageI < AGES.length - 1; },
-        { duration: dur, still: function(){ ageI = AGES.length - 1; sAge.set(ageI); draw(); }, onEnd: function(){ anim = null; ageI = AGES.length - 1; sAge.set(ageI); stop(); draw(); words(); say(lifeLine()); } });
-      anim.start();
-    }
-
-    /* the picture */
-    function size(){ var f = $('.dv-fig'), r = f ? f.getBoundingClientRect() : { width: 600, height: 420 }; return { W: Math.max(300, Math.round(r.width)), H: Math.max(280, Math.round(r.height)) }; }
-    function draw(){
-      var z = size(), W = z.W, H = z.H, phone = W < 560, out = '', label = '';
-      if(lens === 'life'){
-        var sceneH = phone ? Math.round(H * 0.44) : Math.round(H * 0.5), sceneW = W - 16;
-        out += lifeScene(age(), 8, 8, sceneW, sceneH, phone);
-        out += '<text class="dv-now-h" x="' + (phone ? 16 : 24) + '" y="' + (phone ? 30 : 38) + '">Age ' + esc(ageWords(age())) + '</text>';
-        var ty = sceneH + 22;
-        tl = timeline(8, ty, W - 12, H - ty - (phone ? 52 : 34), age(), { only: allLanes ? null : 'think', focus: true });
-        out += tl.svg;
-        label = 'Lifespan timeline at age ' + ageWords(age()) + '. ' + lifeLine();
-      } else if(lens === 'attach'){
-        out = attachScene(style, W, H);
-        label = 'Strange situation in three panels, ' + D.byId(D.ATTACH, style).name + ' attachment. ' + attachLine();
-      } else if(lens === 'parent'){
-        var ps = parentScene(warm, dem, W, H); out = ps.svg; grid = ps.grid;
-        label = 'Parenting grid: warmth ' + warm + ' of 10, demands ' + dem + ' of 10. ' + parentLine();
-      } else {
-        out = agingScene(age(), W, H);
-        label = 'Graph of crystallized and fluid intelligence from age 20 to 90, a sketch of the usual pattern, with the person at ' + ageWords(Math.max(20, age())) + '. ' + agingLine();
-      }
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.innerHTML = out;
-      svg.setAttribute('aria-label', label);
-    }
-    /* drag on the stage: the age marker (lifespan) or the parenting dot */
-    var dragging = false;
-    function pt(e){ var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (e.clientX - r.left) * vb.width / r.width, y: (e.clientY - r.top) * vb.height / r.height }; }
-    function fromPointer(e){
-      var p = pt(e);
-      if(lens === 'life' && tl){
-        var f = Math.max(0, Math.min(1, (p.x - tl.x0) / (tl.x1 - tl.x0))), a = 90 * f * f, best = 0;
-        AGES.forEach(function(v, i){ if(Math.abs(ax(v) - ax(a)) < Math.abs(ax(AGES[best]) - ax(a))) best = i; });
-        if(best !== ageI){ ageI = best; sAge.set(best); draw(); words(); }
-      } else if(lens === 'parent' && grid){
-        var w = Math.round(Math.max(0, Math.min(10, (p.x - grid.x) / grid.s * 10))), d = Math.round(Math.max(0, Math.min(10, (grid.y + grid.s - p.y) / grid.s * 10)));
-        if(w !== warm || d !== dem){ warm = w; dem = d; sWarm.set(w); sDem.set(d); draw(); words(); }
-      }
-    }
-    svg.addEventListener('pointerdown', function(e){
-      if(lens === 'life' && tl){ var p = pt(e); if(p.y < tl.bottom - 200 && p.y < svg.viewBox.baseVal.height * 0.4) return; }
-      if(lens !== 'life' && lens !== 'parent') return;
-      act(); stop(); dragging = true; try{ svg.setPointerCapture(e.pointerId); }catch(x){} fromPointer(e);
-    });
-    svg.addEventListener('pointermove', function(e){ if(dragging) fromPointer(e); });
-    svg.addEventListener('pointerup', function(){ if(dragging){ dragging = false; say(lineNow()); } });
-    svg.addEventListener('pointercancel', function(){ dragging = false; });
-
-    /* numbers and words */
-    function lifeLine(){ var a = age(); return 'Age ' + ageWords(a) + ': ' + D.LANES.map(function(L){ return L.name.toLowerCase() + ', ' + D.bandAt(L, a)[2].toLowerCase(); }).join('; ') + '.'; }
-    function attachLine(){ var A = D.byId(D.ATTACH, style); return A.name + ': when the parent leaves, the child ' + A.leave + '; when the parent returns, the child ' + A.back + '.'; }
-    function parentLine(){ var st = D.parentStyle(warm, dem); return st.name + '. ' + st.line; }
-    function agingLine(){ var a = Math.max(20, age()); return 'At ' + Math.round(a) + ', crystallized intelligence is ' + (a < 65 ? 'still rising' : a < 80 ? 'holding' : 'easing') + ' and fluid intelligence is ' + (a < 30 ? 'near its peak' : 'gradually lower') + '.'; }
-    function lineNow(){ return lens === 'life' ? lifeLine() : lens === 'attach' ? attachLine() : lens === 'parent' ? parentLine() : agingLine(); }
-    function words(){
-      var head, sub = '', why = '', pills = [], pillsR = [];
-      if(lens === 'life'){
-        var a = age(), pg = D.stageAt(D.PIAGET, a), er = D.stageAt(D.ERIKSON, a);
-        head = 'Age ' + ageWords(a) + ': ' + (a < 20 ? pg.name.toLowerCase() + ' thinking' : 'adult thinking') + ', ' + er.name.toLowerCase() + '.';
-        // One line on the stage; what this age can do and Erikson's question open in Explanation (pass 3).
-        pills = [{ k: a < 20 ? 'Piaget' : 'Thinking', html: a < 20 ? pg.short : 'Adult', tone: 'readout' }]; pillsR = [{ k: 'Erikson', html: er.short, tone: 'accent' }];
-        why = '<p><b>At ' + esc(ageWords(a)) + '.</b> ' + (a < 20 ? esc(pg.hallmark) + ' ' : '') + 'Erikson\'s question: "' + esc(er.q) + '"</p>' + lifeWhy(a);
-      } else if(lens === 'attach'){
-        var A = D.byId(D.ATTACH, style);
-        head = A.name + ' attachment.'; sub = 'When the parent returns, the child ' + A.back + '.';
-        pills = [{ k: 'Pattern', html: A.name.replace(' (ambivalent)', ''), tone: 'readout' }];
-        why = attachWhy();
-      } else if(lens === 'parent'){
-        var st = D.parentStyle(warm, dem);
-        head = st.name + ' parenting.'; sub = st.line;
-        pills = [{ k: 'Warmth', html: warm + '/10', tone: 'readout' }]; pillsR = [{ k: 'Demands', html: dem + '/10', tone: 'readout' }];
-        why = parentWhy();
-      } else {
-        var g = Math.max(20, age());
-        head = 'Age ' + Math.round(g) + ': knowledge holds, speed on new problems slows.'; sub = 'Dementia is a disease, not a normal part of aging.';
-        pills = [{ k: 'Crystallized', html: g < 65 ? 'rising' : g < 80 ? 'holding' : 'easing', tone: 'good' }]; pillsR = [{ k: 'Fluid', html: g < 30 ? 'peak' : 'lower', tone: 'warn' }];
-        why = agingWhy();
-      }
-      T.explain($('.dv-say'), '<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), why);
-      nums();
-      if(LS){ LS.caption('<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), 'explore'); LS.pills(pills, 'left', 'explore'); LS.pills(pillsR, 'right', 'explore'); }
-    }
-    function lifeWhy(a){
-      return '<p><b>Four lanes at once.</b> At any age a person is thinking (Piaget\'s stages, then adult intelligence), building a self (Erikson\'s psychosocial stages), relating to others (attachment, play, peers, partners) and growing up through puberty, adolescence and emerging adulthood into adult roles. The same marker crosses all four.</p>' +
-        '<p><b>Piaget\'s stages.</b> Sensorimotor (birth to 2): object permanence. Preoperational (2 to 7): pretend play, egocentrism, no conservation yet. Concrete operational (7 to 11 or 12): conservation and logic about real things. Formal operational (12 on): abstract, hypothetical thinking. The ages are averages; later research found infants and preschoolers can do some of these things earlier than Piaget thought, and not every adult uses formal reasoning everywhere.</p>' +
-        '<p><b>Vygotsky.</b> Learning happens in the zone of proximal development, the gap between what a child can do alone and with help; scaffolding is help that fades as skill grows.</p>' +
-        '<p><b>Erikson.</b> Eight crises in order, each a question the person works through. The CED does not test Freud\'s psychosexual stages; this tool leaves them out.</p>';
-    }
-    function attachWhy(){
-      return '<p><b>The strange situation.</b> A one-year-old and a parent come into a playroom; a stranger enters, the parent leaves and comes back. The reunion shows the pattern most clearly.</p>' +
-        '<p><b>Four patterns.</b> ' + D.ATTACH.map(function(x){ return x.name + ': when the parent leaves, the child ' + x.leave + '; on reunion, the child ' + x.back + '.'; }).join(' ') + '</p>' +
-        '<p><b>What it can and cannot show.</b> This is a structured observation, not an experiment, so links with later relationships are correlational: temperament, culture and the home all differ. Patterns can change when care changes.</p>' +
-        '<p><b>Contact comfort.</b> In Harlow\'s monkey studies (1950s), infant monkeys clung to a soft cloth "mother" rather than a wire one that gave milk: comfort, not food, built the bond. The studies are also a standard example of research that raises serious ethical concerns.</p>';
-    }
-    function parentWhy(){
-      return '<p><b>Two dimensions.</b> Warmth (affection, responsiveness) and demands (rules, expectations, monitoring). The four quadrants are the four styles. ' + D.PARENT.map(function(p){ return p.name + ': ' + p.line; }).join(' ') + '</p>' +
-        '<p><b>What the research shows.</b> In many studies, mostly in Western countries, authoritative parenting goes with higher self-esteem and social competence. These studies are correlational: parents are not randomly assigned a style, children\'s temperament shapes how parents act, and the links differ across cultures.</p>';
-    }
-    function agingWhy(){
-      return '<p><b>Crystallized intelligence</b> is what you know: vocabulary, facts, skills. It tends to hold or grow into late adulthood.</p><p><b>Fluid intelligence</b> is reasoning quickly about new problems. It tends to decline gradually from early adulthood.</p>' +
-        '<p><b>Dementia</b> (Alzheimer\'s disease is the most common cause) is a disease that impairs memory and daily life. It becomes more common with age, but it is not normal aging: most older adults never develop it.</p>' +
-        '<p><b>The curves.</b> They are a sketch of the pattern, not data from one study. Cross-sectional studies exaggerate the decline (older cohorts had less schooling); longitudinal studies show a later, gentler one.</p>';
-    }
-    function nums(){
-      var el = $('.dv-nums'); if(!el) return;
-      el.innerHTML = '<h3 class="ls-title-l">The stages and their usual ages</h3>' +
-        T.dataTable(['Piaget\'s stage', 'Usual ages', 'Hallmark'], D.PIAGET.map(function(p){ return [p.name, p.from + (p.to === 90 ? ' and up' : ' to ' + p.to), p.hallmark]; }), 'Piaget\'s cognitive stages') +
-        T.dataTable(['Erikson\'s crisis', 'Usual ages', 'The question'], D.ERIKSON.map(function(e){ return [e.name, e.from + (e.to === 90 ? ' and up' : ' to ' + e.to), e.q]; }), 'Erikson\'s psychosocial stages') +
-        '<p class="bt-small">Ages are typical, not fixed: children reach milestones at different times.</p>';
-    }
-    function studio(pane, s){
-      LS = s;
-      var sp = T.studioPane(pane, s, { task: { title: 'Follow development across a lifetime.' }, stage: [$('.dv-fig')], dock: [$('.dv-ctl')], setup: 'Timeline', moreLabel: 'Timeline lanes', why: [$('.dv-say')], details: [$('.dv-nums')] });
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      LS.setupRow = sp;
-      sync(); draw(); words();
-      // On a phone the slider is pinned at the screen's foot: the tip points at it there, with no slot to open.
-      if(s.mode() === 'explore'){ if(s.root.classList.contains('ls-phone')) s.hint({ target: sAge.el, text: 'Start here: drag to move through a life' }); else ApPsychTools.hintSlot(s, sAge.el, 'Start here: drag to move through a life', { cls: 'dv-tipslot' }); }
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.dv-fig')); }
-    }
-    sync(); draw(); words();
-    if(!T.studioOf(host) && window.ResizeObserver){ var t0 = null; new ResizeObserver(function(){ clearTimeout(t0); t0 = setTimeout(draw, 60); }).observe($('.dv-fig')); }
-    return { stop: stop, studio: studio };
-  }
 
   /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
