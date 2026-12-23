@@ -171,7 +171,7 @@
     var st = { fam: fams[0].id, variant: fams[0].variants[0].id, d: 0, t: 0, st: 0, show: 0, mode: 'explore', pick: null };
     if(fams.some(function(f){ return f.id === 'monetary'; })){ st.fam = 'monetary'; st.variant = 'ample'; }
     try{ var u0 = new URLSearchParams(location.search), f0 = u0.get('chain'); if(fams.some(function(f){ return f.id === f0; })){ st.fam = f0; st.variant = PC.familyOf(f0).variants[0].id; } }catch(e){}
-    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0, CH = null;
+    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0, CH = null, cacheTown = '', cacheG = [], lastGraphs = '';
     var stage = document.createElement('div'); stage.className = 'pcx';
     var head = K.head({ purpose: 'Each link causes the next, all the way to output and prices', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
@@ -299,9 +299,8 @@
         if(j < n - 1){ var ax = x + bw + 6, bx = T0.x0 + slot * (j + 1) + (slot - bw) / 2 - 6, ay = gy - bh * 0.35, on2 = st.d && t >= litAt(st.fam, j + 1, n) - 0.02;
           o += '<path class="pcx-flow' + (on2 ? ' is-on' : '') + '" d="M' + r1(ax) + ' ' + r1(ay) + 'H' + r1(bx) + '"/><path class="pcx-flowh' + (on2 ? ' is-on' : '') + '" d="M' + r1(bx - 7) + ' ' + r1(ay - 5) + 'L' + r1(bx) + ' ' + r1(ay) + 'L' + r1(bx - 7) + ' ' + r1(ay + 5) + '"/>'; }
       }
-      // the token travelling along the street with the chain
-      if(st.d && t > 0.001 && t < maxT() - 0.001){ var f = t / maxT() * (n - 1), j0 = Math.min(n - 2, Math.floor(f)), fr = f - j0, tx0 = pos[j0][0] + (pos[j0 + 1][0] - pos[j0][0]) * fr; o += '<circle class="pcx-token" cx="' + r1(tx0) + '" cy="' + r1(gy - bh * 0.35) + '" r="7"/>'; }
       Gm.lev = { x: T0.x0 + slot * 0 + (slot - bw) / 2 - slot * 0.08 + bw + 22, y0: T0.y0 + 14, y1: gy - 8 };
+      Gm.tok = { pos: pos, y: gy - bh * 0.35, n: n };
       return o;
     }
 
@@ -356,7 +355,10 @@
     function paint(){
       if(!Gm || !CH) return;
       var t = st.st, M2 = markets(), graphs = '', over = '', g = Gm;
-      gTown.innerHTML = town(g.town, t);
+      // the town is drawn again only when a building lights; the token moves on its own
+      var tk = st.fam + '|' + st.d + '|' + BUILD[st.fam].map(function(b, j){ return st.d && t >= litAt(st.fam, j, BUILD[st.fam].length) - 0.02 ? 1 : 0; }).join('') + '|' + g.W + 'x' + g.H;
+      if(tk !== cacheTown){ cacheTown = tk; gTown.innerHTML = town(g.town, t); }
+      if(st.d && t > 0.001 && t < maxT() - 0.001 && g.tok){ var tp = g.tok, f0 = t / maxT() * (tp.n - 1), j0 = Math.min(tp.n - 2, Math.floor(f0)), fr0 = f0 - j0; over += '<circle class="pcx-token" cx="' + r1(tp.pos[j0][0] + (tp.pos[j0 + 1][0] - tp.pos[j0][0]) * fr0) + '" cy="' + r1(tp.y) + '" r="7"/>'; }
       // which market shows when one at a time: the newest reached (or the one picked)
       var cur = 0; M2.forEach(function(m, i){ if(m.f > 0) cur = i; });
       if(st.pick != null) cur = st.pick;
@@ -365,13 +367,15 @@
       M2.forEach(function(m, i){
         if(g.one && i !== cur) return;
         var r = g.graphs[i];
-        if(m.kind === 'invest') graphs += idGraph(r, m.r0, m.r, m.show, st.d);
-        else graphs += T.econ.graph(m.spec, m.state, r, { label: GNAME[m.kind] + ' graph', cls: 'pcx-g' + (m.done ? '' : ' pcx-mv') });
+        // a market is drawn again only when what it shows changed (one market moves at a time)
+        var gk = m.kind + '|' + JSON.stringify(m.state || [m.r0, m.r, m.show]) + '|' + m.done + '|' + r.x + ',' + r.y + ',' + r.w;
+        if(cacheG[i] && cacheG[i].k === gk) graphs += cacheG[i].s;
+        else { var gs = m.kind === 'invest' ? idGraph(r, m.r0, m.r, m.show, st.d) : T.econ.graph(m.spec, m.state, r, { label: GNAME[m.kind] + ' graph', cls: 'pcx-g' + (m.done ? '' : ' pcx-mv') }); cacheG[i] = { k: gk, s: gs }; graphs += gs; }
         if(m.kind !== 'invest' && !m.done && st.d && m.f > 0 && m.spec.kind !== 'reserves'){ var mp = T.econ.map(r), e = G.eq(m.spec, m.state.shifts); if(e) over += '<circle class="pcx-now" cx="' + r1(mp.X(e[0])) + '" cy="' + r1(mp.Y(e[1])) + '" r="' + r1(5.5 * mp.s) + '"/>'; }
       });
       // the rate carried across: one level from the rate's market to investment demand
       if(!g.one){ M2.forEach(function(m, i){ if(m.kind === 'invest' && m.f > 0 || (m.kind === 'invest' && m.rateShown)){ var a = g.graphs[i - 1], b = g.graphs[i], ma = T.econ.map(a), mb = T.econ.map(b), y = mb.Y(m.r); over += '<path class="pcx-carry" d="M' + r1(ma.X(10)) + ' ' + r1(y) + 'H' + r1(mb.X(0)) + '"/>'; } }); }
-      gGraphs.innerHTML = graphs; gOver.innerHTML = over;
+      if(graphs !== lastGraphs){ lastGraphs = graphs; gGraphs.innerHTML = graphs; } gOver.innerHTML = over;
       // the lever on the acting building
       kLev.place([g.lev.x, g.lev.y1, g.lev.x, g.lev.y0]);
       pick.style.left = '10px'; pick.style.top = '8px';
@@ -406,7 +410,7 @@
       if(!W) return;
       var H0 = availH(W < 640);
       if(!force && W === lastW && H0 === lastH && Gm){ if(cueL.active()) cueL.place(); return; }
-      lastW = W; lastH = H0; if(!CH) rebuild(); vsw.classList.toggle('is-ph', W < 640); vsw.style.left = W < 640 ? '10px' : (pick.offsetWidth + 22) + 'px'; vsw.style.right = '10px'; Gm = geo(W);
+      lastW = W; lastH = H0; cacheTown = ''; cacheG = []; lastGraphs = ''; if(!CH) rebuild(); vsw.classList.toggle('is-ph', W < 640); vsw.style.left = W < 640 ? '10px' : (pick.offsetWidth + 22) + 'px'; vsw.style.right = '10px'; Gm = geo(W);
       sceneBox.style.height = Gm.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Gm.H);
       paint();
       if(tour && tour.active()) tour.place();
