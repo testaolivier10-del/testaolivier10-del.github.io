@@ -228,3 +228,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | ochem3 builder (roadmap, synthesis) | 639,360 | 24,784,498 |
 | 2026-12-23 | macro2 fix round | 374,990 | 24,520,128 |
 | 2026-12-23 | macro2 recheck | 256,981 | 24,777,109 |
+| 2026-12-23 | ochem3 review | 333,466 | 25,110,575 |
