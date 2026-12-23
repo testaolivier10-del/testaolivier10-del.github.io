@@ -14,7 +14,7 @@ const amp = (label, L, t) => ({ label, go: `__sg.setTab('amplify'); __sg.setL(${
 const off = (label, fn, washed, t) => ({ label, go: `__sg.setTab('off'); __sg.block(${fn}); __sg.wash(${washed}); __sg.setT(${t});`, wait: 700 });
 const T = {
   name: 'AP Bio signal transduction', page: '/bio/tools/signal-transduction-amplification.html', api: '__sg', sceneSel: '.sg2 .sg2-scene', rootSel: '.sg2', cueKeys: ['apbio-signal'],
-  tapSel: '.sg2-tap:not([hidden]), .sg2-mend',
+  tapSel: '.sg2-tap:not([hidden]), .sg2-mend:not([hidden])',
   fitNeed: 'return { "time bar": document.querySelector(".sg2 .tk2-prog"), "picture": document.querySelector(".sg2 .sg2-scene") };',
   states: [
     amp('amp-0-10nM', 10, 300), amp('amp-1-3s', 10, 3), amp('amp-2-8s', 10, 8), amp('amp-3-0nM', 0, 300), amp('amp-4-1nM', 1, 300), amp('amp-5-100nM', 100, 300), amp('amp-6-200nM', 200, 60),

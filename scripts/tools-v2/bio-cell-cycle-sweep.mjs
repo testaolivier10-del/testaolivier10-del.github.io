@@ -13,7 +13,7 @@ const cyc = (label, t) => ({ label, go: `__cc.setTab('cyclins'); __cc.setT(${t})
 const dish = (label, tab, fn, t) => ({ label, go: `__cc.setTab('${tab}'); ${fn ? `__cc.change(${fn});` : ''} __cc.setT(${t});`, wait: 900 });
 const T = {
   name: 'AP Bio cell cycle', page: '/bio/tools/cell-cycle-checkpoints.html', api: '__cc', sceneSel: '.cc2 .cc2-scene', rootSel: '.cc2:not(.cc2-find)', cueKeys: ['apbio-cell-cycle'],
-  tapSel: '.cc2-tap, .cc2-mend',
+  tapSel: '.cc2-tap:not([hidden]), .cc2-mend',
   fitNeed: 'return { "picture": document.querySelector(".cc2 .cc2-scene"), "Watch it": document.querySelector(".cc2 .tk2-play") };',
   states: [
     cyc('cyc-0', 0.25), cyc('cyc-1-8h', 8.5), cyc('cyc-2-15h', 15), cyc('cyc-3-23h', 23.25), cyc('cyc-4-meta', 23.7), cyc('cyc-5-split', 23.92),

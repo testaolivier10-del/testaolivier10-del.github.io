@@ -41,7 +41,7 @@
      M (metaphase → anaphase). */
   var SEC = [['G1', -90, 60], ['S', 60, 160], ['G2', 160, 220], ['M', 220, 270]];
   var HRS = { G1: 9, S: 10, G2: 4.5, M: 0.5 };
-  var GATE = { g1: 60, g2: 220, sp: 257 };
+  var GATE = { g1: 60, g2: 220, sp: 262 };
   /* time in the cycle (h) to an angle (degrees) and back, piecewise by phase */
   var TB = [[0, 9, -90, 60], [9, 19, 60, 160], [19, 23.5, 160, 220], [23.5, 24, 220, 270]];
   function angOf(t){ t = clamp(t, 0, 24); for(var i = 0; i < TB.length; i++){ var b = TB[i]; if(t <= b[1] || i === TB.length - 1) return b[2] + (b[3] - b[2]) * (t - b[0]) / (b[1] - b[0]); } return 270; }
@@ -95,6 +95,19 @@
     if(state === 'broken'){ var m1 = pt(g, a, g.R - (g.R - g.r0) * 0.42), m2 = pt(g, a - 9, g.r0 + (g.R - g.r0) * 0.38); return '<g class="' + cls + '"><path class="cc2-gbar" d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'L' + n1(m1[0]) + ' ' + n1(m1[1]) + '"/><path class="cc2-gbar is-snap" d="M' + n1(m2[0]) + ' ' + n1(m2[1]) + 'L' + n1(p0[0]) + ' ' + n1(p0[1]) + '"/><circle class="cc2-gpost" cx="' + n1(p1[0]) + '" cy="' + n1(p1[1]) + '" r="5.5"/></g>'; }
     return '<g class="' + cls + '"><path class="cc2-gbar" d="M' + n1(p1[0]) + ' ' + n1(p1[1]) + 'L' + n1(p0[0]) + ' ' + n1(p0[1]) + '"/><circle class="cc2-gpost" cx="' + n1(p1[0]) + '" cy="' + n1(p1[1]) + '" r="5.5"/></g>';
   }
+  /* each gate's name, written along its bar from the hole outward (turned so it never reads upside down) */
+  var GATE_NAME = { g1: 'G1 checkpoint', g2: 'G2 checkpoint', sp: 'spindle checkpoint' };
+  function gateLabels(g, fs){
+    var L = [];
+    Object.keys(GATE).forEach(function(id){
+      // G1 and G2 read from near the hole outward; the spindle checkpoint ends at the rim (it starts in the hole, clear
+      // of the G2 name beside it)
+      var a = GATE[id], flip = a > 90 && a < 270, out = id === 'sp', p = pt(g, a, out ? g.R - 4 : g.r0 + 14), rot = flip ? a + 180 : a;
+      var anchor = out ? (flip ? 'start' : 'end') : (flip ? 'end' : 'start');
+      L.push('<text class="cc2-glab" transform="translate(' + n1(p[0]) + ' ' + n1(p[1]) + ') rotate(' + n1(rot) + ')" x="0" y="' + n1(fs * 0.36) + '" text-anchor="' + anchor + '" style="font-size:' + fs + 'px">' + GATE_NAME[id] + '</text>');
+    });
+    return L.join('');
+  }
   function phaseLabels(g, fs){
     var L = [];
     SEC.forEach(function(s){
@@ -135,7 +148,7 @@
     var pts = [], s, a0, a1, i, j;
     if(reg === 'G0'){
       // the G0 cells fill a disk a little below the hole's centre, under its "G0 (resting)" name
-      var rr = g.r0 - (g.phone ? 13 : 15), area = Math.PI * rr * rr, c0 = { cx: g.cx, cy: g.cy + (g.r0 - rr) - 3 }; s = Math.min(g.phone ? 26 : 34, Math.sqrt(area / n) * 0.95);
+      var rr = g.r0 - (g.phone ? 13 : 15), area = Math.PI * rr * rr, c0 = { cx: g.cx, cy: g.cy - (g.r0 - rr) + 3 }; s = Math.min(g.phone ? 26 : 34, Math.sqrt(area / n) * 0.95);
       for(var tries = 0; tries < 30; tries++){
         pts = [[c0.cx, c0.cy]];
         for(var r = s; r <= rr - s * 0.45; r += s * 0.88){ var k = Math.floor(2 * Math.PI * r / s); for(i = 0; i < k; i++){ var a = i * 360 / k + r; pts.push(pt(c0, a, r)); } }
@@ -313,10 +326,11 @@
 
       /* ---- the controls on the picture */
       var G = null, knob = null, lamp = null, drop = null, taps = {};
+      // the kit's tap look (a dashed outline round the protein and its name, a hand badge that pulses until first used;
+      // no chip, which would sit on the name)
       function tapBtn(id, label, fn){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'cc2-tap';
-        b.addEventListener('click', function(){ hideCue(true); tourDid('tap'); fn(); });
-        layer.el.appendChild(b); taps[id] = b; b.setAttribute('data-id', id); return b;
+        var t = K.tap(layer, { key: 'apbio-cc-' + id, label: label, box: [0, 0, 1, 1], pressed: false, chip: false, onClick: function(){ hideCue(true); tourDid('tap'); fn(); } });
+        t.el.classList.add('cc2-tap'); t.el.setAttribute('data-id', id); taps[id] = t.el; t.el.__t = t; return t.el;
       }
       tapBtn('p53', 'p53', function(){ change(function(x){ x.p53 = !x.p53; }); say(S.damage.p53 ? EX.say.p53on : EX.say.p53off); });
       tapBtn('spindle', 'spindle', function(){ change(function(x){ x.spindle = !x.spindle; }); say(S.damage.spindle ? EX.say.spinOn : EX.say.spinOff); });
@@ -359,7 +373,7 @@
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         var fs = G.phone ? 12 : 14;
         PT.back.innerHTML = dishStatic(G, {});
-        PT.labs.innerHTML = phaseLabels(G, fs) + (isDish() ? '<text class="cc2-tag is-g0" x="' + n1(G.cx) + '" y="' + n1(G.cy - G.r0 + (G.phone ? 16 : 19)) + '" text-anchor="middle" style="font-size:' + (G.phone ? 11.5 : 12.5) + 'px">G0 (resting)</text>' : '');
+        PT.labs.innerHTML = phaseLabels(G, fs) + gateLabels(G, G.phone ? 11.5 : 12.5) + (isDish() ? '<text class="cc2-tag is-g0" x="' + n1(G.cx) + '" y="' + n1(G.cy + G.r0 - (G.phone ? 8 : 10)) + '" text-anchor="middle" style="font-size:' + (G.phone ? 11.5 : 12.5) + 'px">G0 (resting)</text>' : '');
         // where the controls sit
         if(!G.bench){ G.lamp = null; G.drop = null; }
         else if(G.phone){
@@ -442,9 +456,9 @@
         var k = layer.scale(), show = { p53: S.tab === 'damage', spindle: S.tab === 'damage', rb: S.tab === 'growth', ras: S.tab === 'growth', cycd: S.tab === 'growth' };
         Object.keys(taps).forEach(function(id){
           var b = taps[id]; b.hidden = !show[id]; if(!show[id]) return;
-          var p = id === 'p53' ? G.p53 : id === 'spindle' ? G.vial : G.gp[id], w = G.phone ? 76 : 96, h = id === 'spindle' ? 64 : (G.phone ? 56 : 66);
-          b.style.left = (p.x - w / 2) * k + 'px'; b.style.top = (p.y - (id === 'spindle' ? 24 : 18)) * k + 'px';
-          b.style.width = w * k + 'px'; b.style.height = h * k + 'px';
+          var p = id === 'p53' ? G.p53 : id === 'spindle' ? G.vial : G.gp[id], fsz = G.phone ? 11.5 : 13, w = G.phone ? 94 : 112;
+          var top = p.y - (id === 'spindle' ? 26 : (G.phone ? 12 : 14) + 8), bot = id === 'spindle' ? p.y + 34 : p.y + (G.phone ? 12 : 14) + fsz + 6 + (S.tab === 'growth' ? fsz + 9 : 0);
+          b.__t.place([p.x - w / 2, top, w, bot - top]);
           var x = S[S.tab], on = { p53: !x.p53, spindle: x.spindle, rb: x.rb, ras: x.ras, cycd: x.cycd }[id];
           b.setAttribute('aria-pressed', String(!!on));
           b.setAttribute('aria-label', EX.tapLabel[id][on ? 1 : 0]);
@@ -685,7 +699,7 @@
         var g = dishGeom(W, H, 'damage'); g.cx = W / 2; g.R = Math.min(W / 2 - 46, H / 2 - 40); g.cy = H / 2 + 4; g.r0 = g.R * 0.34; g.rin = g.r0 + 5; g.rout = g.R - 7;
         var fs = W < 480 ? 12 : 13.5;
         fStage.innerHTML = '<figure class="ccf"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(EX.find.aria.replace('{h}', f.hr)) + '"><defs><radialGradient id="cc2-agar-f" cx=".5" cy=".45" r=".6"><stop offset="0" class="cc2-a0"/><stop offset="1" class="cc2-a1"/></radialGradient></defs>' +
-          dishStatic(g, { id: 'f' }) + gateSvg(g, 'g1', 'shut') + gateSvg(g, 'g2', 'shut') + gateSvg(g, 'sp', 'shut') + '<g class="ccf-cells"></g>' + phaseLabels(g, fs) + '</svg>' +
+          dishStatic(g, { id: 'f' }) + gateSvg(g, 'g1', 'shut') + gateSvg(g, 'g2', 'shut') + gateSvg(g, 'sp', 'shut') + '<g class="ccf-cells"></g>' + phaseLabels(g, fs) + gateLabels(g, W < 480 ? 11.5 : 12.5) + '</svg>' +
           '<figcaption class="bt-small">' + esc(EX.find.caption.replace('{h}', f.hr)) + '</figcaption></figure>';
         var d = Dish(fStage.querySelector('.ccf-cells'), true); d.geom(g); d.set(apportion(catCounts(a), Math.round(a.N / PER)), {});
         var clue = [[EX.find.clue.gf, T.F(f.c.gf * 100, 0) + '%'], [EX.find.clue.uv, T.F(f.c.damage * 100, 0) + '% per hour'], [EX.find.clue.cells, grp(a.N)], [EX.find.clue.g0, T.F(100 * a.G0 / a.N, 0) + '%'], [EX.find.clue.m, T.F(100 * a.M / a.N, 0) + '%'], [EX.find.clue.divdam, T.F(a.pctDivDam, 0) + '%'], [EX.find.clue.died, grp(a.cumDied)]];

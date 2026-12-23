@@ -39,8 +39,11 @@
   /* the rows of the cascade: what one drawn molecule stands for, and how many there are in all (null: made, not switched) */
   var ROWS = [
     { id: 'R', scale: 100, total: 'Rtot' }, { id: 'AC', scale: 500, total: 'ACtot' }, { id: 'G', scale: 2000, total: 'Gtot' },
-    { id: 'cAMP', scale: 100000, total: null, max: 28 }, { id: 'PKA', scale: 1000, total: 'PKAtot' }, { id: 'PhK', scale: 10000, total: 'Ktot' },
-    { id: 'GP', scale: 100000, total: 'Ptot' }, { id: 'rate', scale: 200000, total: null, max: 22 }];
+    { id: 'cAMP', scale: 100000, total: null, max: 36 }, { id: 'PKA', scale: 1000, total: 'PKAtot' }, { id: 'PhK', scale: 10000, total: 'Ktot' },
+    { id: 'GP', scale: 100000, total: 'Ptot' }, { id: 'rate', scale: 200000, total: null, max: 26 }];
+  /* cAMP's scale goes up tenfold for a run where it would not fit its row (a blocked phosphodiesterase or a G protein
+     locked on), so the drawn count is always the count over the scale written on the row */
+  function campScale(sim){ var m = 0; for(var i = 0; i < sim.cAMP.length; i++) if(sim.cAMP[i] > m) m = sim.cAMP[i]; return m / 100000 > 36 ? 1000000 : 100000; }
   function perm(n, seed){ var r = window.ApBioMath.rng(seed), a = []; for(var i = 0; i < n; i++) a.push(i); return r.shuffle(a); }
 
   /* ================================================================ the page */
@@ -63,7 +66,8 @@
         Sg.STAGES.forEach(function(k){ o[k] = sim[k][i] + (sim[k][j] - sim[k][i]) * f; });
         return o;
       }
-      function drawnOf(o){ var d = {}; ROWS.forEach(function(r){ var n = Math.round(o[r.id] / r.scale); d[r.id] = clamp(n, 0, r.total ? Math.round(P[r.total] / r.scale) : r.max); }); return d; }
+      function scaleOf(id){ return id === 'cAMP' ? campScale(simOf(condOf())) : ROWS.filter(function(r){ return r.id === id; })[0].scale; }
+      function drawnOf(o){ var d = {}; ROWS.forEach(function(r){ var n = Math.round(o[r.id] / scaleOf(r.id)); d[r.id] = clamp(n, 0, r.total ? Math.round(P[r.total] / r.scale) : r.max); }); return d; }
 
       /* ---------------------------------------------------- the stage */
       var stage = document.createElement('div'); stage.className = 'sg2';
@@ -109,10 +113,13 @@
 
       /* ---- the controls on the picture */
       var G = null, drop = null, taps = {};
+      // Wash out is a plain labelled button; the molecules a drug acts on get the kit's tap look (a dashed outline and a
+      // hand badge that pulses until first used; no chip, which would sit on the molecules)
       function tapBtn(id, fn){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'sg2-tap' + (id === 'wash' ? ' is-wash' : '');
-        b.addEventListener('click', function(){ hideCue(true); tourDid(id === 'wash' ? 'wash' : 'tap'); fn(); });
-        layer.el.appendChild(b); taps[id] = b; return b;
+        if(id === 'wash'){ var b = document.createElement('button'); b.type = 'button'; b.className = 'sg2-tap is-wash';
+          b.addEventListener('click', function(){ hideCue(true); tourDid('wash'); fn(); }); layer.el.appendChild(b); taps[id] = b; return b; }
+        var t = K.tap(layer, { key: 'apbio-sig-' + id, label: id, box: [0, 0, 1, 1], pressed: false, chip: false, onClick: function(){ hideCue(true); tourDid('tap'); fn(); } });
+        t.el.classList.add('sg2-tap'); taps[id] = t.el; t.el.__t = t; return t.el;
       }
       var wash = tapBtn('wash', function(){ var x = S.off; x.washed = !x.washed; S.took = false; crossfade(); drawStatic(); refHtml(); if(x.washed){ say(EX.say.washed); playFrom(TOFF); } else { say(EX.say.back); playFrom(0); } });
       var GCYC = ['normal', 'on', 'off'];
@@ -132,7 +139,7 @@
         g.fs = phone ? 11.5 : 13; g.lh = g.fs + (phone ? 8 : 10);
         g.blood = [0, phone ? 104 : 116]; g.knobY = phone ? 40 : 44;
         var y = g.blood[1] + (phone ? 8 : 12);
-        g.memLab = y + g.fs; g.mem = [y + g.lh, y + g.lh + (phone ? 26 : 32)]; y = g.mem[1];
+        g.memLab = y + g.fs; if(phone){ g.memLab2 = g.memLab + g.lh + 2; y += g.lh + 2; } g.mem = [y + g.lh, y + g.lh + (phone ? 26 : 32)]; y = g.mem[1];
         var rowH = (H - y - (phone ? 10 : 14)) / 6.2, ic = Math.min(phone ? 30 : 40, rowH - g.lh);
         g.ic = ic;
         g.rows = {};
@@ -218,6 +225,7 @@
       }
       /* the words on the picture: a line over each row (its name, what one drawn molecule stands for, the count and,
          for an enzyme step, how many times the row above) */
+      function eachText(id){ var sc = scaleOf(id), n = fmt(sc) + (id === 'rate' ? (G.phone ? '/s' : ' a second') : ''); return (G.phone ? EX.eachShort : (id === 'cAMP' ? EX.eachCamp : EX.eachLong)).replace('{n}', n); }
       function labels(){
         var L = [], fs = G.fs, x0 = G.x0, x1 = G.x1, NAME = EX.rows;
         function line(y, key, extraLeft){
@@ -227,17 +235,16 @@
         }
         L.push('<text class="sg2-name is-blood" x="' + n1(x0) + '" y="' + n1(G.fs + 6) + '" style="font-size:' + fs + 'px">' + esc(EX.blood) + '</text>');
         L.push('<text class="sg2-count is-blood" x="' + n1(x0) + '" y="' + n1(2 * G.fs + 16) + '" style="font-size:' + fs + 'px" data-count="L"></text>');
-        // the membrane carries two kinds: one line with both counts
-        L.push('<text class="sg2-name" x="' + n1(x0) + '" y="' + n1(G.memLab) + '" style="font-size:' + fs + 'px"><tspan class="is-R">' + esc(NAME.R) + '</tspan><tspan class="sg2-count" dx="5" data-count="R"></tspan><tspan class="is-AC" dx="12">' + esc(NAME.AC) + '</tspan><tspan class="sg2-count" dx="5" data-count="AC"></tspan></text>');
-        L.push('<text class="sg2-chip" x="' + n1(x1) + '" y="' + n1(G.memLab) + '" text-anchor="end" style="font-size:' + fs + 'px" data-chip="AC"></text>');
-        ['G', 'cAMP', 'PKA', 'PhK', 'GP', 'rate'].forEach(function(id){ line(G.rows[id].lab, id, G.phone ? '' : EX.each[id]); });
+        // the membrane carries two kinds: one line with both (two lines on a phone), each with its count and scale
+        var memR = '<tspan class="is-R">' + esc(NAME.R) + '</tspan><tspan class="sg2-count" dx="5" data-count="R"></tspan><tspan class="sg2-each" dx="6">' + esc(eachText('R')) + '</tspan>',
+          memA = '<tspan class="is-AC">' + esc(NAME.AC) + '</tspan><tspan class="sg2-count" dx="5" data-count="AC"></tspan><tspan class="sg2-each" dx="6">' + esc(eachText('AC')) + '</tspan>';
+        if(G.phone){ L.push('<text class="sg2-name" x="' + n1(x0) + '" y="' + n1(G.memLab) + '" style="font-size:' + fs + 'px">' + memR + '</text>'); L.push('<text class="sg2-name" x="' + n1(x0) + '" y="' + n1(G.memLab2) + '" style="font-size:' + fs + 'px">' + memA + '</text>'); }
+        else L.push('<text class="sg2-name" x="' + n1(x0) + '" y="' + n1(G.memLab) + '" style="font-size:' + fs + 'px">' + memR + '<tspan dx="16"></tspan>' + memA + '</text>');
+        ['G', 'cAMP', 'PKA', 'PhK', 'GP', 'rate'].forEach(function(id){ line(G.rows[id].lab, id, eachText(id)); });
         PT.labs.innerHTML = L.join('');
         G.cnt = {}; PT.labs.querySelectorAll('[data-count]').forEach(function(e){ G.cnt[e.getAttribute('data-count')] = e; });
         G.chip = {}; PT.labs.querySelectorAll('[data-chip]').forEach(function(e){ G.chip[e.getAttribute('data-chip')] = e; });
-        // the scale of each row, on a phone as one line in the blood band's corner is too long: "?" has it, and the key
-        L = [];
-        if(G.phone) L.push('<text class="sg2-each" x="' + n1(G.x1) + '" y="' + n1(G.fs + 6) + '" text-anchor="end" style="font-size:' + fs + 'px">' + esc(EX.eachPhone) + '</text>');
-        PT.marks.innerHTML = L.join('');
+
       }
       function placeControls(){
         if(drop){ drop.el.remove(); drop = null; }
@@ -252,24 +259,24 @@
         // Wash out on the capillary (Switch off), and the quiet taps on the molecules
         var off = S.tab === 'off', bw = G.phone ? 116 : 150;
         wash.hidden = !off;
-        if(off){ wash.style.left = ((G.x1 - bw) * k) + 'px'; wash.style.top = ((G.blood[1] * 0.5 - 18) * k) + 'px'; wash.style.width = bw * k + 'px'; wash.style.height = 36 * k + 'px'; wash.textContent = S.off.washed ? EX.washBack : EX.wash; wash.setAttribute('aria-pressed', String(S.off.washed)); wash.setAttribute('aria-label', S.off.washed ? EX.washBackLabel : EX.washLabel); }
-        var boxes = { R: [G.x0, G.mem[0] - 18, Math.min(G.W * 0.45, 200), G.mem[1] - G.mem[0] + 24], G: [G.x0, G.rows.G.y0 - 4, G.x1 - G.x0, G.rows.G.y1 - G.rows.G.y0 + 8],
-          pde: [G.x1 - (G.phone ? 56 : 76), G.rows.cAMP.y0 - 6, G.phone ? 56 : 76, G.rows.cAMP.y1 - G.rows.cAMP.y0 + 12], PKA: [G.x0, G.rows.PKA.y0 - 4, G.x1 - G.x0, G.rows.PKA.y1 - G.rows.PKA.y0 + 8] };
+        if(off){ wash.style.left = ((G.x1 - bw) * k) + 'px'; wash.style.top = ((G.blood[1] * 0.74 - 18) * k) + 'px'; wash.style.width = bw * k + 'px'; wash.style.height = 36 * k + 'px'; wash.textContent = S.off.washed ? EX.washBack : EX.wash; wash.setAttribute('aria-pressed', String(S.off.washed)); wash.setAttribute('aria-label', S.off.washed ? EX.washBackLabel : EX.washLabel); }
+        var part = (G.x1 - G.x0) * (G.phone ? 0.42 : 0.3);
+        var boxes = { R: [G.x0, G.mem[0] - 10, part, G.mem[1] - G.mem[0] + 16], G: [G.x0, G.rows.G.y0 - 3, part, G.rows.G.y1 - G.rows.G.y0 + 6],
+          pde: [G.x1 - (G.phone ? 90 : 116), G.rows.cAMP.y0 - 4, G.phone ? 90 : 116, G.rows.cAMP.y1 - G.rows.cAMP.y0 + 8], PKA: [G.x0, G.rows.PKA.y0 - 3, part, G.rows.PKA.y1 - G.rows.PKA.y0 + 6] };
         ['R', 'G', 'pde', 'PKA'].forEach(function(id){
           var b = taps[id]; b.hidden = !off; if(!off) return;
-          var bx = boxes[id]; b.style.left = bx[0] * k + 'px'; b.style.top = bx[1] * k + 'px'; b.style.width = bx[2] * k + 'px'; b.style.height = bx[3] * k + 'px';
+          b.__t.place(boxes[id]);
           var x = S.off, st = id === 'R' ? x.antagonist : id === 'G' ? x.gprotein : id === 'pde' ? x.pde : x.pka;
           b.setAttribute('aria-pressed', String(id === 'G' ? st !== 'normal' : !!st));
           b.setAttribute('aria-label', EX.tapLabel[id][id === 'G' ? GCYC.indexOf(st) : st ? 1 : 0]);
         });
         mend.hidden = !blocked();
-        if(!mend.hidden){ mend.style.right = 'auto'; mend.style.left = Math.max(G.x0 * k, (G.x1 - bw) * k - (mend.offsetWidth || 96) - 10) + 'px'; mend.style.top = ((G.blood[1] * 0.5 - 18) * k + (mend.offsetHeight ? (36 * k - mend.offsetHeight) / 2 : 0)) + 'px'; }
+        if(!mend.hidden){ mend.style.right = 'auto'; mend.style.left = Math.max(G.x0 * k, (G.x1 - bw) * k - (mend.offsetWidth || 96) - 10) + 'px'; mend.style.top = ((G.blood[1] * 0.74 - 18) * k + (mend.offsetHeight ? (36 * k - mend.offsetHeight) / 2 : 0)) + 'px'; }
         marks();
       }
       /* a drug's mark: a red name beside the molecule it acts on */
       function marks(){
         var x = S.off, L = [], fs = G.fs;
-        if(G.phone) L.push('<text class="sg2-each" x="' + n1(G.x1) + '" y="' + n1(G.fs + 6) + '" text-anchor="end" style="font-size:' + fs + 'px">' + (S.tab === 'off' ? '' : esc(EX.eachPhone)) + '</text>');
         if(S.tab === 'off'){
           // on the row's own line, after its name
           var bt = function(row, txt){ var r = G.rows[row], ne = PT.labs.querySelector('[data-row="' + row + '"]'), w = ne && ne.getBBox ? ne.getBBox().width : tw(EX.rows[row], fs); L.push('<text class="sg2-drug" x="' + n1(G.x0 + w + 10) + '" y="' + n1(r.lab) + '" style="font-size:' + fs + 'px">' + esc(txt) + '</text>'); };
@@ -316,7 +323,7 @@
           V.drawnKey = key;
           var set = function(k, t){ var e = G.cnt[k]; if(e && e.textContent !== t) e.textContent = t; };
           set('L', Lnow ? EX.epiNow.replace('{n}', Lnow) : (S.tab === 'off' && x.washed && ts.t >= TOFF ? EX.epiGone : EX.epiNone));
-          set('R', fmt(o.R)); set('AC', fmt(o.AC)); set('G', fmt(o.G)); set('cAMP', fmt(o.cAMP)); set('PKA', fmt(o.PKA)); set('PhK', fmt(o.PhK)); set('GP', fmt(o.GP)); set('rate', EX.perS.replace('{n}', fmt(o.rate)));
+          set('R', fmt(o.R)); set('AC', fmt(o.AC)); set('G', fmt(o.G)); set('cAMP', fmt(o.cAMP)); set('PKA', fmt(o.PKA)); set('PhK', fmt(o.PhK)); set('GP', fmt(o.GP)); set('rate', (G.phone ? EX.perSshort : EX.perS).replace('{n}', fmt(o.rate)));
           chips(o);
         }
         V.drawn = { t: ts.t, o: o, d: d, glu: nOn };
@@ -387,7 +394,7 @@
         var c = condOf(), sim = simOf(c), t = Math.round(TS().t), a = Sg.at(sim, t);
         var html = '<p class="sg2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>' +
           '<h3 class="ls-title-l">' + esc(EX.ref.now.replace('{t}', t)) + ': ' + esc(settingName()) + '</h3>' +
-          T.dataTable(['Step', 'Molecules', EX.ref.each], data.stages.map(function(s){ var r = ROWS.filter(function(q){ return q.id === s.id; })[0]; return [esc(s.name), fmt(a[s.id]), fmt(r.scale) + (s.id === 'rate' ? ' a second' : '')]; }), EX.ref.tableCap) +
+          T.dataTable(['Step', 'Molecules', EX.ref.each], data.stages.map(function(s){ var r = ROWS.filter(function(q){ return q.id === s.id; })[0]; return [esc(s.name), fmt(a[s.id]), fmt(scaleOf(r.id)) + (s.id === 'rate' ? ' a second' : '')]; }), EX.ref.tableCap) +
           T.plot({ title: EX.ref.plot, x: { label: 'Time', unit: 's', min: 0, max: 300, step: 60 }, y: { label: 'Glucose released', unit: 'million per s', min: 0, max: 4, step: 1 }, curves: [{ points: sim.t.filter(function(_, i){ return i % 5 === 0; }).map(function(tt, k){ return [tt, sim.rate[k * 5] / 1e6]; }), cls: 's1' }] }) +
           '<h3 class="ls-title-l">' + esc(EX.ref.doseTitle) + '</h3>' +
           T.dataTable(['Epinephrine (nM)', 'Bound receptors', 'cAMP', 'Glucose per second'], [0, 1, 10, 100].map(function(L){ var s2 = simOf({ L: L, tOff: 1e9, gprotein: 'normal', antagonist: false, pde: false, pka: false }), b = Sg.at(s2, 300); return [String(L), fmt(b.R), fmt(b.cAMP), fmt(b.rate)]; }), EX.ref.doseCap) +
