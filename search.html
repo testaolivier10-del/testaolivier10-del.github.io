@@ -306,9 +306,11 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!html){
       // A misspelled word (owner 2026-12-15): offered once every course has loaded, and only when nothing matched.
       var near = !pending.length && S.suggest ? S.suggest([].concat.apply([], keys.map(function(k){ return INDEX[k]; })), q) : '';
+      var co = S.courseNamed && S.courseNamed(q, A.COURSES);
       html = pending.length ? '' : '<p class="ss-none">No matches for &ldquo;' + esc(q) + '&rdquo;' + esc(where) + '.' +
         (near ? ' Did you mean <button type="button" class="ss-try" data-try="' + esc(near) + '">' + esc(near) + '</button>?' : '') +
-        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : near ? '' : ' Try fewer words, or a related term.') + '</p>';
+        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : near || co ? '' : ' Try fewer words, or a related term.') + '</p>' +
+        (co ? '<p class="ss-none"><a href="' + esc(co.href) + '">Open the ' + esc(co.name) + ' course</a>: lessons, practice and exams in one place.</p>' : '');
     }
     resultsEl.innerHTML = html;
 

@@ -75,6 +75,7 @@
 
   // The key the question's `diag` map is indexed by, for this response.
   function diagKey(q, response){
+    if(response.idk) return null;   // "I don't know": a miss that names no wrong idea
     switch(q.kind){
       case 'click-atom': return response.key;
       case 'multi-click':
@@ -105,6 +106,7 @@
   /* The headline sentence naming what the student actually did. Written from
      the response, so it reads like someone watched them answer. */
   function whatYouDid(q, response){
+    if(response.idk) return '';
     switch(q.kind){
       case 'click-atom':
         return q.molecule ? 'You clicked ' + Mo().labelFor(q.molecule, response.key) + '.' : '';

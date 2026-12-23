@@ -33,182 +33,11 @@
 <script src="assets/hub-home.js" defer></script>
 <script src="assets/site-chrome.js" defer></script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-  /* Homepage in the light channel look (docs/site-redesign.md): the YouTube
-     and TikTok thumbnails' two-tone headlines, handwritten line and course
-     colours, on the site's own light theme so it reads calm, not loud. The
-     shared system in assets/theme.css carries the palette and the dark theme. */
-  body.home{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;}
-  .home{--grid:rgba(20,40,60,.035);--chan:#0B1A33;--chan-press:#16284A;--on-chan:#fff;--hand:var(--amber-text);--display:'Inter Display','Nunito',system-ui,sans-serif;}
-  :root[data-theme="dark"] .home{--grid:rgba(255,255,255,.03);--chan:#2EE6D6;--chan-press:#7FF0E6;--on-chan:#081428;--hand:#F2C14E;}
-  .hwrap{max-width:1180px;margin:0 auto;padding:0 24px;}
-  .pill,.home .eyebrow{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:2px 11px;font:800 12.5px var(--font-ui);letter-spacing:.02em;text-transform:none;color:var(--accent);margin:0;}
-  .home-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 48px;}
-  .home h1,.home h2,.cv-t b,.plan__amt{font-family:var(--display);}
-  .home h1{font-weight:900;font-size:clamp(42px,5.4vw,66px);line-height:1;letter-spacing:-.04em;margin:16px 0 12px;}
-  .home h1 span{display:block;color:var(--accent);}
-  .hand{font:700 clamp(20px,2.2vw,25px)/1.2 'Kalam','Nunito',cursive;color:var(--hand);margin:0 0 16px;}
-  .home .lede{color:var(--muted);font-size:17.5px;margin:0 0 26px;max-width:32em;}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn-chan,.btn-ghost,.btn-gold{display:inline-block;text-decoration:none;font:900 16.5px var(--font-ui);padding:14px 22px;border-radius:12px;}
-  .btn-chan{background:var(--chan);color:var(--on-chan);}
-  .btn-chan:hover{background:var(--chan-press);}
-  .btn-ghost{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);}
-  .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--muted);}
-  .btn-gold{background:#FFD23F;color:#0B1A33;}
-  .founder{display:flex;gap:12px;align-items:center;margin-top:20px;font-size:14.5px;color:var(--muted);max-width:32em;}
-  .founder .av{flex:none;width:38px;height:38px;border-radius:50%;background:#0B1A33;color:#2EE6D6;display:grid;place-items:center;font:900 13px var(--font-ui);}
-  .founder a{color:var(--accent-text);}
-  #fromVideo.fv-wait{min-height:414px;}@media(min-width:600px){#fromVideo.fv-wait{min-height:314px;}}
-  /* Home round 1 and 2 (owner 2026-12-12, canvas "LevlPrep home page round 2"): the headline names the courses, three
-     checks under the button, an answered question (or Welcome back), courses in two groups, four across. */
-  .home-hero h1.h-courses{font-size:clamp(38px,4vw,56px);line-height:1.04;}
-  .h-proof{margin:12px 0 0;display:flex;gap:6px 16px;flex-wrap:wrap;font:800 13.5px var(--font-ui);color:var(--muted);}
-  .h-proof span::before{content:"\2713";margin-right:6px;color:var(--good-text,#2E8B57);font-weight:900;}
-  .pp-card{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 50px -32px rgba(11,26,51,.4);display:flex;flex-direction:column;gap:12px;padding:24px 26px;}
-  .pp-card .pill{align-self:flex-start;color:var(--accent-text);}
-  .pp-card.wb-wait > *{visibility:hidden;}
-  .hq-k{display:flex;justify-content:space-between;align-items:center;gap:10px;}
-  .hq-src{font:800 13px var(--font-ui);color:var(--muted);}
-  .hq-q{margin:0;font:900 19px/1.3 var(--font-ui);color:var(--ink);}
-  .hq-o{margin:0;padding:11px 14px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);font:700 14.5px/1.4 var(--font-ui);color:var(--ink);}
-  .hq-o.ok{background:var(--tint-good,#EAF6EE);box-shadow:inset 0 0 0 2px #2E8B57;}
-  .hq-o small{display:block;margin-top:6px;font:600 13.5px/1.45 var(--font-ui);color:var(--good-text,#1E5631);}
-  .hq-o.no small{color:var(--muted);}
-  .hq-tag{float:right;margin:0 0 4px 8px;padding:2px 8px;border-radius:999px;background:#1E6B43;color:#fff;font:900 11px var(--font-ui);}
-  .wb{gap:14px;padding:22px 24px;}
-  .wb-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
-  .wb-c{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;}
-  .wb-c img{width:150px;height:75px;border-radius:12px;object-fit:cover;}
-  .wb-c b{display:block;font:900 22px var(--display);color:var(--ink);}
-  .wb-c span{display:block;margin-top:4px;font:700 14.5px var(--font-ui);color:var(--muted);}
-  .wb-go{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:#FFD23F;color:#0B1A33;font:900 17px var(--font-ui);text-decoration:none;}
-  .wb-more{display:flex;gap:8px;flex-wrap:wrap;}
-  .wb-more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);font:800 13.5px var(--font-ui);color:var(--ink);text-decoration:none;}
-  .wb-more img{width:40px;height:26px;border-radius:999px;object-fit:cover;}
-  .grp-h{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 0 -4px;font:900 20px var(--display);letter-spacing:-.01em;color:var(--ink);}
-  .grp-h:first-child{margin-top:0;}
-  .grp-h small{font:800 13px var(--font-ui);color:var(--muted);}
-  @media (max-width:480px){.pp-card{padding:20px 16px;}.wb-c{grid-template-columns:96px minmax(0,1fr);}.wb-c img{width:96px;height:48px;}}
-  /* The counted facts, as a strip under the hero. */
-  .fact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 44px;}
-  .fact-row > span{display:flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:800 14px/1.35 var(--font-ui);color:var(--ink);}
-  .fact-row .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
-  .home-sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 18px;}
-  .home h2{font-weight:900;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;line-height:1.05;margin:0;}
-  .home h2 span{color:var(--accent);}
-  .home-sh p{margin:0;color:var(--muted);max-width:30em;}
-  /* Course cards: each course's own cover, never a video thumbnail. */
-  .subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:64px;}
-  /* The name is on the cover: kept for screen readers, shown under the cover on phones. One "free to start" per group. */
-  .subject-grid .tag{display:none;}
-  .subject-grid .cmeta{height:0;margin:0;overflow:hidden;}
-  .subject-grid .cname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
-  .subject-grid .cv-t em{display:none;}
-  /* Four across leaves the title the left ~41% of its cover (the art starts near the middle): one size for every cover,
-     scaled to the cover so the widest word (Precalculus, Psychology) stays clear of the art at any width. */
-  .subject-grid .cover{container-type:inline-size;}
-  .subject-grid .cv-t b{font-size:7.2cqw;}
-  .ccard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px;}
-  .ccard:hover{border-color:var(--muted);box-shadow:0 14px 30px -24px rgba(11,26,51,.5);}
-  .cover{position:relative;display:block;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#0B1A33;}
-  .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;}
-  .cv-t{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:48%;color:#fff;}
-  .cv-t b{display:block;font-weight:900;font-size:clamp(17px,1.9vw,24px);line-height:.98;letter-spacing:-.03em;}
-  .cv-t b span{display:block;}
-  /* Long words (Macroeconomics, Environmental) break at a soft hyphen in build-pricing.mjs, so every cover title is one size. */
-  .cv-t em{display:block;margin-top:6px;font:700 14px/1.15 'Kalam','Nunito',cursive;color:#FFD23F;}
-  [data-cover="nremt"] .cv-t span{color:#2EE6D6;}[data-cover="ochem"] .cv-t span{color:#A18FFF;}[data-cover="anp"] .cv-t span{color:#FF8A6B;}
-  [data-cover="apbio"] .cv-t span{color:#7CCB6B;}[data-cover="apchem"] .cv-t span{color:#8FAEFF;}[data-cover="apphys"] .cv-t span{color:#FFB21E;}
-  [data-cover="apcalc"] .cv-t span{color:#FF5C9A;}[data-cover="apstat"] .cv-t span{color:#5CC8F0;}[data-cover="apenv"] .cv-t span{color:#A6DB5C;}[data-cover="appsych"] .cv-t span{color:#FFD23F;}
-  [data-cover="apprecalc"] .cv-t span{color:#8AF0C0;}[data-cover="apcalcbc"] .cv-t span{color:#C88CFF;}[data-cover="apmacro"] .cv-t span{color:#C8F07A;}[data-cover="apmicro"] .cv-t span{color:#FF9BDF;}[data-cover="aphug"] .cv-t span{color:#8FE3EE;}[data-cover="genetics"] .cv-t span{color:#FFD0A1;}
-  .cmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 6px 0;}
-  .cname{font:900 17px var(--font-ui);}
-  .tag{font:800 12px var(--font-ui);border-radius:999px;padding:2px 10px;white-space:nowrap;background:var(--tint-good);color:var(--good-text);}
-  .tag--beta{background:#FFF3D6;color:var(--amber-text);}
-  :root[data-theme="dark"] .tag--beta{background:rgba(242,193,78,.14);}
-  :root[data-theme="dark"] .founder .av{background:#2EE6D6;color:#081428;}
-  .cdesc{margin:0 6px;font-size:14.5px;color:var(--muted);line-height:1.45;}
-  .step{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;}
-  .step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0B1A33;color:#2EE6D6;font:900 14px var(--font-ui);margin-bottom:8px;}
-  .step h3{margin:0 0 4px;font:900 18px var(--font-ui);letter-spacing:-.01em;}
-  .step p{margin:0;color:var(--muted);font-size:15px;}
-  /* Free and Premium + teachers, two matching cards (owner 2026-11-08). */
-  .home-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 64px;}
-  .pair-card{display:flex;flex-direction:column;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 26px;}
-  .pair-card .pill{align-self:flex-start;color:var(--accent-text);}
-  .home .pair-card h2{font-size:clamp(24px,2.4vw,30px);}
-  .pair-list{margin:0;padding:0;list-style:none;display:grid;gap:7px;color:var(--ink);font-weight:600;}
-  .pair-list li{padding-left:24px;position:relative;}
-  .pair-list li::before{content:"";position:absolute;left:2px;top:8px;width:11px;height:6px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg);}
-  .pair-price{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:var(--muted);font-weight:600;font-size:14.5px;}
-    .pair-price span:not([hidden]){display:inline-flex;align-items:baseline;gap:6px;}
-  .pair-now{font:900 20px var(--font-ui);color:var(--ink);}
-  .pair-ctas{margin-top:auto;padding-top:6px;display:flex;gap:10px;flex-wrap:wrap;}
-  @media (max-width:860px){.home-pair{grid-template-columns:1fr;}}
-  .plan{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px;}
-  .plan h3{font:900 24px var(--font-ui);letter-spacing:-.02em;margin:10px 0 4px;}
-  .plan__note{color:var(--muted);margin:0 0 12px;}
-  .plan ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:7px;}
-  .plan li{padding-left:24px;position:relative;}
-  .plan li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg);}
-  .plan--premium{background:#0B1A33;border-color:#0B1A33;color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;}
-  .plan--premium .pill{color:#FFD23F;}
-  .plan--premium .plan__note,.plan__sure{color:#B9C8E2;}
-  .plan--premium li::before{border-color:#2EE6D6;}
-  .plan__amt{font-weight:900;font-size:40px;letter-spacing:-.04em;line-height:1.05;color:#FFD23F;margin:10px 0 4px;}
-  .plan__amt span{display:block;font:800 15px var(--font-ui);letter-spacing:0;color:#fff;margin-top:4px;}
-  .plan__sure{font-size:13.5px;margin:10px 0 0;}
-  .home-faq{margin:0 0 64px;}
-  .home-faq h2{margin:0 0 18px;}
-  .hub-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start;}
-  .hub-faq .faq-item p{max-width:60ch;}
-  .faq-more{margin:18px 0 0;font-size:15px;color:var(--muted);}
-  .faq-more b{color:var(--ink);font-weight:800;user-select:all;}
-  @media (max-width:860px){.hub-faq{grid-template-columns:minmax(0,1fr);}.hub-faq .faq-col + .faq-col .faq-item:first-child{border-top:0;}}
-  .hub-faq h3{font:900 16.5px/1.3 var(--font-ui);margin:0 0 4px;}
-  .hub-faq p{margin:0 0 16px;font-size:15px;color:var(--muted);line-height:1.6;}
-  .hub-faq a{color:var(--ink);}
-  .about-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 40px;}
-  .about-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
-  .about-card .k{font:900 15px var(--font-ui);margin-bottom:6px;}
-  .about-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.6;}
-  .about-card a{color:var(--ink);}
-  /* Your-progress card, once there is progress to show. */
-  .hub-continue{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px;}
-  .hub-continue a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--on-accent);background:rgba(255,255,255,.10);border-radius:var(--radius);padding:11px 14px;}
-  .hub-continue a:hover{background:rgba(255,255,255,.18);}
-  .hub-continue small{font:800 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;opacity:.75;}
-  .hub-continue b{font:900 14.5px var(--font-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .home-foot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted);}
-  .home-foot p{margin:0 0 6px;}
-  .home-foot a{color:inherit;}
-  .sticky-cta{display:none;}
-  @media (max-width:860px){
-    .hwrap{padding:0 16px;}
-    .home-hero{grid-template-columns:1fr;gap:26px;padding:20px 0 34px;}
-    .hero-ctas .btn-ghost{display:none;}
-    .fact-row{grid-template-columns:1fr 1fr;margin-bottom:34px;}
-    .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-    .ccard{padding:6px;}
-    .ccard .cv-t{display:none;}
-    .subject-grid .cmeta{height:auto;overflow:visible;margin:0;padding:8px 4px 4px;}
-    .subject-grid .cname{position:static;width:auto;height:auto;clip:auto;font-size:14px;line-height:1.25;}
-    .grp-h{font-size:18px;}
-    .cdesc{margin:0;font-size:14px;}
-    .home-sh{flex-direction:column;align-items:flex-start;gap:6px;}
-    .home-faq,.about-row{grid-template-columns:1fr;}
-    .sticky-cta{display:flex;position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);}
-    /* Hidden while the hero's own "Choose your course" is on screen or the course list is (script below). */
-    .sticky-cta.is-off{visibility:hidden;}
-    .sticky-cta .btn-chan{flex:1;text-align:center;}
-  }
-  @media (max-width:640px){.fact-row{display:none;}}
-</style>
+<link rel="stylesheet" href="assets/home.css">
 
 <!-- levlprep-structured-data -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://levlprep.com/#org","name":"LevlPrep","url":"https://levlprep.com/","logo":{"@type":"ImageObject","url":"https://levlprep.com/assets/icon-512.png","width":512,"height":512},"description":"Exam prep tools and interactive courses. All notes and textbook pages are free forever; interactive lessons are free in the early chapters; Premium adds unlimited practice, exams, every lesson and analytics. No ads.","founder":{"@type":"Person","name":"Olivier Testa"},"sameAs":["https://www.youtube.com/@levlprep","https://www.tiktok.com/@levl.prep"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@levlprep.com","url":"https://levlprep.com/terms.html"}},{"@type":"WebSite","@id":"https://levlprep.com/#website","name":"LevlPrep","url":"https://levlprep.com/","publisher":{"@id":"https://levlprep.com/#org"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://levlprep.com/#faq","mainEntity":[{"@type":"Question","name":"Is LevlPrep affiliated with the NREMT or the College Board?","acceptedAnswer":{"@type":"Answer","text":"No. LevlPrep is an independent study aid. It is not affiliated with or endorsed by the National Registry of Emergency Medical Technicians (NREMT), ATI, OpenStax, the College Board or any university. AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site."}},{"@type":"Question","name":"How are the questions written?","acceptedAnswer":{"@type":"Answer","text":"Each one is original and written for LevlPrep, with an explanation for every answer choice. NREMT questions follow current national guidelines and the Registry’s 2025 exam outline; every other question follows the lesson that teaches it. Sources and checks."}},{"@type":"Question","name":"Who makes LevlPrep?","acceptedAnswer":{"@type":"Answer","text":"Olivier Testa, an EMT who passed the NREMT studying with LevlPrep. It is an independent project, not a company or a training program, and it has no ads. Why I built it."}},{"@type":"Question","name":"How do I see what changed?","acceptedAnswer":{"@type":"Answer","text":"Every corrected question, new lesson and fix is listed by date on What’s new."}}]},{"@type":"ItemList","name":"Courses and exam prep on LevlPrep","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Course","@id":"https://levlprep.com/nremt/#course","name":"NREMT-EMT Prep","url":"https://levlprep.com/nremt/","description":"NREMT-EMT Prep, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, 90 days","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#nremt"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Course","@id":"https://levlprep.com/ochem/#course","name":"Organic Chemistry","url":"https://levlprep.com/ochem/","description":"Organic Chemistry, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#ochem"},{"@type":"Offer","name":"Premium, Full year","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#ochem"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Course","@id":"https://levlprep.com/anatomy-physiology/#course","name":"Anatomy & Physiology","url":"https://levlprep.com/anatomy-physiology/","description":"Anatomy & Physiology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#anp"},{"@type":"Offer","name":"Premium, Full year (A&P I and II)","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#anp"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Course","@id":"https://levlprep.com/bio/#course","name":"AP® Biology","url":"https://levlprep.com/bio/","description":"AP® Biology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apbio"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Course","@id":"https://levlprep.com/chem/#course","name":"AP® Chemistry","url":"https://levlprep.com/chem/","description":"AP® Chemistry, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apchem"}]}},{"@type":"ListItem","position":6,"item":{"@type":"Course","@id":"https://levlprep.com/physics/#course","name":"AP® Physics 1","url":"https://levlprep.com/physics/","description":"AP® Physics 1, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apphys"}]}},{"@type":"ListItem","position":7,"item":{"@type":"Course","@id":"https://levlprep.com/calculus/#course","name":"AP® Calculus AB","url":"https://levlprep.com/calculus/","description":"AP® Calculus AB, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apcalc"}]}},{"@type":"ListItem","position":8,"item":{"@type":"Course","@id":"https://levlprep.com/statistics/#course","name":"AP® Statistics","url":"https://levlprep.com/statistics/","description":"AP® Statistics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apstat"}]}},{"@type":"ListItem","position":9,"item":{"@type":"Course","@id":"https://levlprep.com/environmental-science/#course","name":"AP® Environmental Science","url":"https://levlprep.com/environmental-science/","description":"AP® Environmental Science, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apenv"}]}},{"@type":"ListItem","position":10,"item":{"@type":"Course","@id":"https://levlprep.com/psychology/#course","name":"AP® Psychology","url":"https://levlprep.com/psychology/","description":"AP® Psychology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#appsych"}]}},{"@type":"ListItem","position":11,"item":{"@type":"Course","@id":"https://levlprep.com/precalculus/#course","name":"AP® Precalculus","url":"https://levlprep.com/precalculus/","description":"AP® Precalculus, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apprecalc"}]}},{"@type":"ListItem","position":12,"item":{"@type":"Course","@id":"https://levlprep.com/calculus-bc/#course","name":"AP® Calculus BC","url":"https://levlprep.com/calculus-bc/","description":"AP® Calculus BC, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apcalcbc"}]}},{"@type":"ListItem","position":13,"item":{"@type":"Course","@id":"https://levlprep.com/macroeconomics/#course","name":"AP® Macroeconomics","url":"https://levlprep.com/macroeconomics/","description":"AP® Macroeconomics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apmacro"}]}},{"@type":"ListItem","position":14,"item":{"@type":"Course","@id":"https://levlprep.com/microeconomics/#course","name":"AP® Microeconomics","url":"https://levlprep.com/microeconomics/","description":"AP® Microeconomics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apmicro"}]}},{"@type":"ListItem","position":15,"item":{"@type":"Course","@id":"https://levlprep.com/human-geography/#course","name":"AP® Human Geography","url":"https://levlprep.com/human-geography/","description":"AP® Human Geography, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#aphug"}]}},{"@type":"ListItem","position":16,"item":{"@type":"Course","@id":"https://levlprep.com/genetics/#course","name":"Genetics","url":"https://levlprep.com/genetics/","description":"Genetics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#genetics"},{"@type":"Offer","name":"Premium, Full year","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#genetics"}]}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://levlprep.com/#org","name":"LevlPrep","url":"https://levlprep.com/","logo":{"@type":"ImageObject","url":"https://levlprep.com/assets/icon-512.png","width":512,"height":512},"description":"Exam prep tools and interactive courses. All notes and textbook pages are free forever; interactive lessons are free in the early chapters; Premium adds unlimited practice, exams, every lesson and analytics. No ads.","founder":{"@type":"Person","name":"Olivier Testa"},"sameAs":["https://www.youtube.com/@levlprep","https://www.tiktok.com/@levl.prep"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@levlprep.com","url":"https://levlprep.com/terms.html"}},{"@type":"WebSite","@id":"https://levlprep.com/#website","name":"LevlPrep","url":"https://levlprep.com/","publisher":{"@id":"https://levlprep.com/#org"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://levlprep.com/#faq","mainEntity":[{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No, you can start practicing without one. A free account keeps your progress on every device and starts your 3 days of Premium."}},{"@type":"Question","name":"How are the questions written?","acceptedAnswer":{"@type":"Answer","text":"Each one is original and written for LevlPrep, with an explanation for every answer choice. NREMT questions follow current national guidelines and the Registry’s 2025 exam outline; every other question follows the lesson that teaches it. Sources and checks."}},{"@type":"Question","name":"What happens when a pass ends?","acceptedAnswer":{"@type":"Answer","text":"Your progress stays. Only the Premium parts lock again."}},{"@type":"Question","name":"Is LevlPrep affiliated with the NREMT or the College Board?","acceptedAnswer":{"@type":"Answer","text":"No. LevlPrep is an independent study aid. It is not affiliated with or endorsed by the National Registry of Emergency Medical Technicians (NREMT), ATI, OpenStax, the College Board or any university. AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site."}}]},{"@type":"ItemList","name":"Courses and exam prep on LevlPrep","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Course","@id":"https://levlprep.com/nremt/#course","name":"NREMT-EMT Prep","url":"https://levlprep.com/nremt/","description":"NREMT-EMT Prep, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, 90 days","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#nremt"}]}},{"@type":"ListItem","position":2,"item":{"@type":"Course","@id":"https://levlprep.com/ochem/#course","name":"Organic Chemistry","url":"https://levlprep.com/ochem/","description":"Organic Chemistry, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#ochem"},{"@type":"Offer","name":"Premium, Full year","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#ochem"}]}},{"@type":"ListItem","position":3,"item":{"@type":"Course","@id":"https://levlprep.com/anatomy-physiology/#course","name":"Anatomy & Physiology","url":"https://levlprep.com/anatomy-physiology/","description":"Anatomy & Physiology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#anp"},{"@type":"Offer","name":"Premium, Full year (A&P I and II)","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#anp"}]}},{"@type":"ListItem","position":4,"item":{"@type":"Course","@id":"https://levlprep.com/bio/#course","name":"AP® Biology","url":"https://levlprep.com/bio/","description":"AP® Biology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apbio"}]}},{"@type":"ListItem","position":5,"item":{"@type":"Course","@id":"https://levlprep.com/chem/#course","name":"AP® Chemistry","url":"https://levlprep.com/chem/","description":"AP® Chemistry, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apchem"}]}},{"@type":"ListItem","position":6,"item":{"@type":"Course","@id":"https://levlprep.com/physics/#course","name":"AP® Physics 1","url":"https://levlprep.com/physics/","description":"AP® Physics 1, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apphys"}]}},{"@type":"ListItem","position":7,"item":{"@type":"Course","@id":"https://levlprep.com/calculus/#course","name":"AP® Calculus AB","url":"https://levlprep.com/calculus/","description":"AP® Calculus AB, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apcalc"}]}},{"@type":"ListItem","position":8,"item":{"@type":"Course","@id":"https://levlprep.com/statistics/#course","name":"AP® Statistics","url":"https://levlprep.com/statistics/","description":"AP® Statistics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apstat"}]}},{"@type":"ListItem","position":9,"item":{"@type":"Course","@id":"https://levlprep.com/environmental-science/#course","name":"AP® Environmental Science","url":"https://levlprep.com/environmental-science/","description":"AP® Environmental Science, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apenv"}]}},{"@type":"ListItem","position":10,"item":{"@type":"Course","@id":"https://levlprep.com/psychology/#course","name":"AP® Psychology","url":"https://levlprep.com/psychology/","description":"AP® Psychology, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#appsych"}]}},{"@type":"ListItem","position":11,"item":{"@type":"Course","@id":"https://levlprep.com/precalculus/#course","name":"AP® Precalculus","url":"https://levlprep.com/precalculus/","description":"AP® Precalculus, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apprecalc"}]}},{"@type":"ListItem","position":12,"item":{"@type":"Course","@id":"https://levlprep.com/calculus-bc/#course","name":"AP® Calculus BC","url":"https://levlprep.com/calculus-bc/","description":"AP® Calculus BC, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apcalcbc"}]}},{"@type":"ListItem","position":13,"item":{"@type":"Course","@id":"https://levlprep.com/macroeconomics/#course","name":"AP® Macroeconomics","url":"https://levlprep.com/macroeconomics/","description":"AP® Macroeconomics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apmacro"}]}},{"@type":"ListItem","position":14,"item":{"@type":"Course","@id":"https://levlprep.com/microeconomics/#course","name":"AP® Microeconomics","url":"https://levlprep.com/microeconomics/","description":"AP® Microeconomics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#apmicro"}]}},{"@type":"ListItem","position":15,"item":{"@type":"Course","@id":"https://levlprep.com/human-geography/#course","name":"AP® Human Geography","url":"https://levlprep.com/human-geography/","description":"AP® Human Geography, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Through June 30, 2027","category":"Partially Free","price":"25","priceCurrency":"USD","url":"https://levlprep.com/premium.html#aphug"}]}},{"@type":"ListItem","position":16,"item":{"@type":"Course","@id":"https://levlprep.com/genetics/#course","name":"Genetics","url":"https://levlprep.com/genetics/","description":"Genetics, free to start.","provider":{"@id":"https://levlprep.com/#org"},"offers":[{"@type":"Offer","name":"Premium, Semester (5 months)","category":"Partially Free","price":"29","priceCurrency":"USD","url":"https://levlprep.com/premium.html#genetics"},{"@type":"Offer","name":"Premium, Full year","category":"Partially Free","price":"49","priceCurrency":"USD","url":"https://levlprep.com/premium.html#genetics"}]}}]}]}
 </script>
 </head>
 <body class="home">
@@ -228,35 +57,22 @@
     /* TikTok/Instagram visitors: docs/from-video.md */
     (function(){try{if(!/[?&]ref=(tt|ig)-/.test(location.search)&&!/musical_ly|BytedanceWebview|TikTok|Instagram/i.test(navigator.userAgent||''))return;document.getElementById('fromVideo').className='fv-wait';var s=document.createElement('script');s.src='/assets/from-video.js';s.async=true;document.body.appendChild(s);}catch(e){}})();
     </script>
-  <section class="home-hero">
-    <div>
-<!-- hero-facts:start -->
-    <div class="eyebrow">16 courses &middot; 23,493 questions &middot; free to start</div>
-<!-- hero-facts:end -->
+  <section class="top">
     <h1 class="h-courses">Free practice for <span>AP® Exams, NREMT, Org Chem and A&amp;P</span></h1>
     <p class="hand">Hard subjects, made clear.</p>
-    <div class="hero-ctas">
-      <a class="btn-chan" href="#subjects">Choose your course</a>
-    </div>
-    <p class="h-proof"><span>Every answer choice explained</span><span>No account to start</span><span>No ads</span></p>
-    <p class="founder"><span class="av" aria-hidden="true">OT</span><span>By Olivier Testa, an EMT who passed the NREMT with it. <a href="about.html">Why I built it</a></span></p>
-    </div>
-    <!-- Home round 1 (owner 2026-12-12): a real answered question in place of the path drawing (show, don't tell);
-         assets/hub-home.js turns it into "Welcome back" once there is progress. -->
-    <div class="pp-card hq" id="homeCard">
-      <div class="hq-k"><span class="pill">Every answer explained</span><span class="hq-src">AP® Biology · Unit 1</span></div>
-      <p class="hq-q">A crystal of table salt (NaCl) dissolves in water. Which description of the water molecules closest to the ions is correct?</p>
-      <p class="hq-o ok"><span class="hq-tag">✓ Your answer</span>Oxygen atoms face the sodium ions, and hydrogen atoms face the chloride ions.<small>Correct. The δ− oxygen is attracted to the positive Na<sup>+</sup>; the δ+ hydrogens are attracted to the negative Cl<sup>−</sup>.</small></p>
-      <p class="hq-o no">Hydrogen atoms face the sodium ions, and oxygen atoms face the chloride ions.<small>This reverses the charges. Hydrogens carry δ+ and would be repelled by positive Na<sup>+</sup>.</small></p>
-    </div>
-    <script>try{var x=JSON.parse(localStorage.getItem('hub_xp_v1')||'{}');if(x&&x.total>0)document.getElementById('homeCard').classList.add('wb-wait');}catch(e){}</script>
+<!-- hero-facts:start -->
+    <p class="fx">23,493 questions, every answer explained. No account to start.</p>
+<!-- hero-facts:end -->
+    <p class="tl-m">Teaching a class? <a href="/teach/">Go to the teacher home</a></p>
   </section>
-
+  <!-- A returning student's course, filled in by assets/hub-home.js. The space is held before the first paint. -->
+  <div class="back is-wait" id="homeBack"><img src="assets/covers/thumb/apbio.svg" alt=""><b>&nbsp;</b><a class="btn-gold" href="#subjects">Continue</a></div>
+  <script>try{var x=JSON.parse(localStorage.getItem('hub_xp_v1')||'{}');if(x&&x.total>0)document.body.classList.add('is-back');}catch(e){}</script>
 
   <section id="subjects" aria-labelledby="subjects-h">
-    <div class="home-sh"><h2 id="subjects-h">Pick your <span>course</span></h2></div>
+    <h2 id="subjects-h" class="sr-only">Courses</h2>
     <div class="subject-grid">
-        <h3 class="grp-h">College and EMT <small>4 courses</small></h3>
+        <h3 class="grp-h">College and EMT</h3>
         <a class="ccard" href="nremt/" data-tint="nremt">
           <span class="cover" data-cover="nremt"><img src="assets/covers/nremt.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>NREMT<span>EMT Prep</span></b><em>911 call to hospital</em></span></span>
           <span class="cmeta"><span class="cname">NREMT-EMT</span><span class="tag">Free to start</span></span>
@@ -275,7 +91,7 @@
           <span class="cmeta"><span class="cname">Genetics</span><span class="tag">Free to start</span></span>
         </a>
 <!-- hub-genetics:end -->
-<h3 class="grp-h">AP® Courses <small>12 courses · free to start</small></h3>
+<h3 class="grp-h">AP® Courses</h3>
 <!-- hub-bio:start -->
         <a class="ccard" href="bio/" data-tint="bio">
           <span class="cover" data-cover="apbio"><img src="assets/covers/apbio.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Biology</span></b><em>every unit, data questions</em></span></span>
@@ -351,57 +167,63 @@
     </div>
   </section>
 
-<div class="home-pair">
+  <!-- What every course has, shown with the real thing: the osmosis tool itself, a capture of the AP® Biology path, a
+       question and a practice exam from AP® Chemistry (docs/two-homes.md). -->
+  <h2 class="sec-h">Inside every <span>course</span></h2><div class="bento">
+
+    <article class="big"><div class="x"><h3>Tools you can move</h3><p>Drag the slider and watch the cell.</p></div><iframe class="tl" id="homeTool" title="Osmosis tool: drag the solute and watch a plant cell"></iframe>
+    <script>
+    /* The tool is written into the frame (srcdoc), not loaded as a page: levlprep.com answers with a header that stops
+       any page from being framed, this site's own included (docs/two-homes.md). Fetched only when it is close. */
+    (function(){var f=document.getElementById('homeTool');function go(){fetch('/assets/home/osmosis-tool.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){f.srcdoc=h;}).catch(function(){});}
+    if(!('IntersectionObserver' in window)){go();return;}var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){o.disconnect();go();}},{rootMargin:'600px 0px'});o.observe(f);})();
+    </script></article>
+
+    <article class="pth"><div class="x"><h3>A path to follow</h3><p>Do what’s next, or jump to any topic.</p></div><img class="on-light" src="assets/home/path.webp" loading="lazy" decoding="async" width="900" height="1022" alt="The start of the AP® Biology path: a lesson on water, practice, two skills, then Elements of Life"><img class="on-dark" src="assets/home/path-dark.webp" loading="lazy" decoding="async" width="900" height="1022" alt=""></article>
+
+    <article class="exp"><div class="x"><h3>Every answer explained</h3><p>See why yours was wrong.</p></div><div class="ans"><p class="wq">When liquid water boils, what is inside the bubbles?</p><p class="hq-o no">✗ Hydrogen gas and oxygen gas<small>Making H₂ and O₂ would need O–H bonds to break, a chemical change that takes far more energy than boiling.</small></p><p class="hq-o no">✗ Air that was dissolved in the water<small>A little dissolved air comes out when water is first heated, but the bubbles of a rolling boil are water vapor.</small></p><p class="hq-o ok">✓ Water molecules, H₂O, in the gas state<small>Right: the bubbles are water vapor.</small></p></div></article>
+
+    <article class="exm"><div class="x"><h3>Full practice exams</h3><p>On the clock, like test day.</p></div><div class="ex"><div class="ex-t"><span><b>AP® Chemistry exam 1</b>Question 1 of 60</span><strong>1:29:58</strong></div><p>A titration with two steep rises</p><svg viewBox="0 0 560 320" role="img" aria-label="A titration with two steep rises: line graph of pH against Volume of NaOH added. The data table follows."><line x1="64" y1="262" x2="542" y2="262" stroke="var(--ink)" stroke-width="1.5px"></line><line x1="64" y1="18" x2="64" y2="262" stroke="var(--ink)" stroke-width="1.5px"></line><line x1="64" y1="262.0" x2="542" y2="262.0" stroke="var(--line)"></line><text x="56" y="266.0" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">0</text><line x1="64" y1="227.1" x2="542" y2="227.1" stroke="var(--line)"></line><text x="56" y="231.1" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">2</text><line x1="64" y1="192.3" x2="542" y2="192.3" stroke="var(--line)"></line><text x="56" y="196.3" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">4</text><line x1="64" y1="157.4" x2="542" y2="157.4" stroke="var(--line)"></line><text x="56" y="161.4" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">6</text><line x1="64" y1="122.6" x2="542" y2="122.6" stroke="var(--line)"></line><text x="56" y="126.6" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">8</text><line x1="64" y1="87.7" x2="542" y2="87.7" stroke="var(--line)"></line><text x="56" y="91.7" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">10</text><line x1="64" y1="52.9" x2="542" y2="52.9" stroke="var(--line)"></line><text x="56" y="56.9" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">12</text><line x1="64" y1="18.0" x2="542" y2="18.0" stroke="var(--line)"></line><text x="56" y="22.0" text-anchor="end" fill="var(--muted)" font-size="12px" font-weight="700">14</text><text x="64.0" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">0</text><text x="111.8" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">5</text><text x="159.6" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">10</text><text x="207.4" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">15</text><text x="255.2" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">20</text><text x="303.0" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">25</text><text x="350.8" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">30</text><text x="398.6" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">35</text><text x="446.4" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">40</text><text x="494.2" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">45</text><text x="542.0" y="280" text-anchor="middle" fill="var(--muted)" font-size="12px" font-weight="700">50</text><polyline points="64.0,218.3 87.9,206.6 111.8,200.5 135.7,196.1 159.6,192.3 183.5,188.5 207.4,183.9 231.3,177.5 245.6,170.2 255.2,153.1 264.8,136.0 279.1,128.5 303.0,122.2 326.9,117.7 350.8,113.9 374.7,110.0 398.6,105.5 422.5,99.2 436.8,91.9 446.4,78.8 456.0,66.3 470.3,59.8 494.2,54.8 542.0,50.1" fill="none" stroke="rgb(0, 114, 178)" stroke-width="2.5px"></polyline><circle cx="64.0" cy="218.3" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="87.9" cy="206.6" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="111.8" cy="200.5" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="135.7" cy="196.1" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="159.6" cy="192.3" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="183.5" cy="188.5" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="207.4" cy="183.9" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="231.3" cy="177.5" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="245.6" cy="170.2" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="255.2" cy="153.1" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="264.8" cy="136.0" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="279.1" cy="128.5" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="303.0" cy="122.2" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="326.9" cy="117.7" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="350.8" cy="113.9" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="374.7" cy="110.0" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="398.6" cy="105.5" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="422.5" cy="99.2" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="436.8" cy="91.9" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="446.4" cy="78.8" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="456.0" cy="66.3" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="470.3" cy="59.8" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="494.2" cy="54.8" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><circle cx="542.0" cy="50.1" r="4.5" fill="rgb(0, 114, 178)" stroke="rgb(0, 114, 178)"></circle><text x="303" y="308" text-anchor="middle" fill="var(--ink)" font-size="14px" font-weight="800">Volume of NaOH added (mL)</text><text transform="translate(21 140) rotate(-90)" text-anchor="middle" fill="var(--ink)" font-size="14px" font-weight="800">pH</text></svg></div></article>
+  </div>
 <!-- pricing:start -->
-  <section class="pair-card" aria-labelledby="home-deal-h">
-    <span class="pill">Free and Premium</span>
-    <h2 id="home-deal-h">Notes are <span>free forever.</span></h2>
-    <ul class="pair-list">
-      <li>Premium is one payment per course</li>
-      <li>No subscription, never renews</li>
-      <li>Full refund within 7 days</li>
-    </ul>
-    <p class="pair-price"><span data-founding-until="2027-01-31">From <b class="pair-now">$17.50</b> founding price until 31 Jan 2027, then $25</span><span data-founding-after="2027-01-31" hidden>From <b class="pair-now">$25</b></span></p>
-    <div class="pair-ctas"><a class="btn-ghost" href="premium.html">What Premium adds</a></div>
+  <h2 class="sec-h">Free to learn. <span>Pay once for more.</span></h2>
+  <section class="duo" aria-label="Free and Premium">
+    <div>
+      <h3>Free</h3>
+      <ul><li>All notes, forever</li><li>15 questions a day</li><li>One full exam</li></ul>
+      <a class="btn-ghost" href="#subjects">Pick your course</a>
+    </div>
+    <div class="pm">
+      <h3>Premium</h3>
+      <div class="two">
+        <ul><li>Unlimited questions</li><li>Every exam</li><li>Every lesson</li></ul>
+        <div class="pr"><div><strong>AP® Courses</strong><span data-founding-until="2027-01-31"><b>$17.50</b>$25 from Feb 1</span><span data-founding-after="2027-01-31" hidden><b>$25</b></span></div><div><strong>College, EMT</strong><span data-founding-until="2027-01-31"><b>$20.30+</b>$29+ from Feb 1</span><span data-founding-after="2027-01-31" hidden><b>$29+</b></span></div></div>
+      </div>
+      <a class="btn-gold" href="premium.html">Try Premium free for 3 days</a>
+      <p class="sure">No card for the trial. Never renews. Refund within 7 days.</p>
+    </div>
   </section>
 <script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('[data-founding-until],[data-founding-after]'),function(e){var u=e.getAttribute('data-founding-until'),a=e.getAttribute('data-founding-after');if(u&&n>Date.parse(u+'T23:59:59Z'))e.hidden=true;if(a&&n>Date.parse(a+'T23:59:59Z'))e.hidden=false;});})();</script>
 <!-- pricing:end -->
-  <section class="pair-card" aria-labelledby="home-teach-h">
-    <span class="pill">For teachers</span>
-    <h2 id="home-teach-h">Teach a class? <span>Free for 30 days.</span></h2>
-    <ul class="pair-list">
-      <li>Share a code, assign practice and exams</li>
-      <li>See the exact questions students miss</li>
-      <li>Every course, with Google Classroom</li>
-    </ul>
-    <div class="pair-ctas"><a class="btn-chan" href="/teach/?demo=1">See a sample class</a><a class="btn-ghost" href="/teach/">Make your class</a></div>
-  </section>
-</div>
+  <div class="made"><p class="founder"><span class="av" aria-hidden="true">OT</span><span>By Olivier Testa, an EMT who passed the NREMT with it. <a href="about.html">Why I built it</a></span></p></div>
 
 <!-- faq:start -->
   <section class="home-faq" aria-labelledby="home-faq-h">
     <h2 id="home-faq-h">Questions</h2>
     <div class="hub-faq">
-      <div class="faq-col">
-      <details class="faq-item"><summary>Is LevlPrep affiliated with the NREMT or the College Board?</summary>
-      <p>No. LevlPrep is an independent study aid. It is not affiliated with or endorsed by the National Registry of Emergency Medical Technicians (NREMT), ATI, OpenStax, the College Board or any university. AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p></details>
+      <details class="faq-item"><summary>Do I need an account?</summary>
+      <p>No, you can start practicing without one. A free account keeps your progress on every device and starts your 3 days of Premium.</p></details>
       <details class="faq-item"><summary>How are the questions written?</summary>
       <p>Each one is original and written for LevlPrep, with an explanation for every answer choice. NREMT questions follow current national guidelines and the Registry&rsquo;s 2025 exam outline; every other question follows the lesson that teaches it. <a href="sources.html">Sources and checks</a>.</p></details>
-      </div>
-      <div class="faq-col">
-      <details class="faq-item"><summary>Who makes LevlPrep?</summary>
-      <p>Olivier Testa, an EMT who passed the NREMT studying with LevlPrep. It is an independent project, not a company or a training program, and it has no ads. <a href="about.html">Why I built it</a>.</p></details>
-      <details class="faq-item"><summary>How do I see what changed?</summary>
-      <p>Every corrected question, new lesson and fix is listed by date on <a href="changelog.html">What&rsquo;s new</a>.</p></details>
-      </div>
+      <details class="faq-item"><summary>What happens when a pass ends?</summary>
+      <p>Your progress stays. Only the Premium parts lock again.</p></details>
+      <details class="faq-item"><summary>Is LevlPrep affiliated with the NREMT or the College Board?</summary>
+      <p>No. LevlPrep is an independent study aid. It is not affiliated with or endorsed by the National Registry of Emergency Medical Technicians (NREMT), ATI, OpenStax, the College Board or any university. AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p></details>
     </div>
     <p class="faq-more">Something else? Email <b>hello@levlprep.com</b>.</p>
   </section>
 <!-- faq:end -->
 
-
-  <div class="sticky-cta is-off" id="stickyCta"><a class="btn-chan" href="#subjects">Choose your course</a></div>
-  <script>(function(){var bar=document.getElementById('stickyCta'),hero=document.querySelector('.home-hero .hero-ctas'),list=document.getElementById('subjects');if(!bar||!hero||!('IntersectionObserver' in window)){if(bar)bar.classList.remove('is-off');return;}var seen={};function upd(){bar.classList.toggle('is-off',!!(seen.h||seen.l||!seen.past));}new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===hero){seen.h=e.isIntersecting;seen.past=!e.isIntersecting&&e.boundingClientRect.top<0;}else seen.l=e.isIntersecting;});upd();}).observe(hero);new IntersectionObserver(function(es){es.forEach(function(e){seen.l=e.isIntersecting;});upd();},{rootMargin:'0px 0px -40% 0px'}).observe(list);})();</script>
 </div>
 <div class="hwrap">
   <footer class="home-foot">

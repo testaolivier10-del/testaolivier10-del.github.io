@@ -594,6 +594,7 @@
       var ln = [why('set', 'units') ? (s.from === 'weak' ? 'Domains picked for you' : 'Every domain') : cap1(where(s))].concat(filters(s, true));
       ln.push(TLINE[s.timer]);
       if(BANK) ln.push('explanations ' + (s.expl === 'end' ? 'at the end' : 'after each answer'));
+      if(fam === 'ochem' && s.from === 'new' && !s.units.length && !s.topic && W.OchemMastery && !W.OchemMastery.overall()) ln = ['Your first set is a diagnostic: a quick check across the course, two questions a chapter at most, to find where to start', TLINE[s.timer]];
       return { title: title, line: empty || ln.join(' · '), cta: 'Start practice', href: href, off: !!empty };
     }
     if(m === 'rev'){
@@ -682,7 +683,7 @@
     sumT.textContent = r.title;
     sumB.textContent = r.line;
     goEl.textContent = r.cta;
-    if(mbarT){ mbarT.textContent = r.title; mbarGo.textContent = r.cta; mbarGo.classList.toggle('is-off', !!r.off); }
+    if(mbarT){ mbarT.textContent = r.title.replace(/^Nothing is due.*/, 'Nothing due').replace(/^Nothing is flagged.*/, 'Nothing flagged').replace(/^Up to (.*), plus.*/, '$1').replace(/, plus.*/, '').replace(/ from your weakest topics$| from topics you studied$/, ''); mbarGo.textContent = r.cta; mbarGo.classList.toggle('is-off', !!r.off); }
     goEl.href = r.href;
     if(r.off){ goEl.setAttribute('aria-disabled', 'true'); goEl.classList.add('is-off'); } else { goEl.removeAttribute('aria-disabled'); goEl.classList.remove('is-off'); }
     var cls = doc.getElementById('ppClass');
@@ -728,16 +729,66 @@
     return { pick: pick, count: s.n, mode: mode, order: order, label: label, defer: s.expl === 'end', only: s.from === 'flagged' };
   }
   /* go=1 on practice.html: run it as soon as the engine has its index. */
-  function goRun(){
-    wrap.classList.add('is-go');
+  /* rec: an unfinished set to put back (assets/open-work.js). Reloading or coming back with the same address resumes by itself. */
+  function goRun(rec, first){
+    wrap.classList.add('is-go'); if(rec) URLP = new URLSearchParams(rec.q);
     var s = parseSet(URLP, defaultsOf('set'));
     if(/^(due|flagged)$/.test(URLP.get('from'))) s.from = URLP.get('from');
-    hook().then(function(H){
+    Promise.all([hook(), openWork()]).then(function(v){
+      var H = v[0], O = v[1], sets = O && !CLASS && !s.topics.length ? O.sets(C.course) : null, q = URLP.toString();
+      if(!rec && first && sets){ var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type, r0 = sets.get();
+        if(r0 && r0.q === q && nav !== 'navigate' && Date.now() - r0.at < O.DAY) rec = r0; }
       // A link with topics= is a teacher's assignment: the panel's own summary does not describe it.
       var label = s.topics.length ? (s.from === 'missed' ? 'Assigned review' : 'Assigned practice' + (s.n ? ' · ' + s.n + ' questions' : '')) : current ? current.title + ' · ' + current.line : 'Practice';
-      var ok = H.run(runOpts(s, H, label));
+      var o = runOpts(s, H, label), fresh = { pick: o.pick, count: o.count, mode: o.mode, order: fillFree(o.order || H.order), label: label, defer: o.defer, only: o.only };
+      if(s.topics.length) fresh.order = o.order;
+      o = fresh;
+      if(rec){
+        var at = {}; rec.ids.forEach(function(id, i){ at[id] = i; });
+        o = { pick: function(x){ return x.id in at; }, count: 0, mode: rec.mode, label: rec.label, defer: rec.defer, only: true,
+          order: function(steps){ return steps.slice().sort(function(a, b){ return at[a.items[0].id] - at[b.items[0].id]; }); } };
+      }
+      if(sets){
+        o.track = sets.track({ rec: rec, q: q, label: o.label, mode: o.mode, defer: o.defer, left: function(){ return clock && clock.left > 0 ? clock.left : null; } });
+        o.again = function(){ goRun(); };
+      }
+      var ok = H.run(o);
       if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'flagged' ? 'Nothing is flagged here yet.' : s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
-      else { waitOn(s.n); startClock(); }
+      else { waitOn(rec ? rec.ids.length : s.n); clock = null; startClock(rec && rec.left); }
+    });
+  }
+  /* With today's free questions used (or nearly), the set is filled from the free units instead of coming up short (owner 2026-12-23). */
+  function lockedQ(x){ return !!Core && !!Core.locked && Core.locked(ANP ? x.chapter : x.unit); }
+  function fillFree(order){
+    return function(steps){
+      var list = order(steps), P = W.LevlPremium, qt = null;
+      try{ qt = P && P.quota ? P.quota(C.course) : null; }catch(e){}
+      if(!qt || !isFinite(qt.limit)) return list;
+      var left = qt.left, kept = list.filter(function(b){
+        var n = b.items.filter(lockedQ).length;
+        if(n > left) return false;
+        left -= n; return true;
+      });
+      return kept.length ? kept : list;   // nothing free picked: the limit card opens
+    };
+  }
+  /* Unfinished work: the set or the exam a student left (assets/open-work.js), on a card above the settings. */
+  var workP = null;
+  function openWork(){ return workP || (workP = loadScript('/assets/open-work.js').then(function(){ return W.LevlOpenWork; }, function(){ return null; })); }
+  function openCards(){
+    if(CLASS || fam === 'nremt') return;   // NREMT has its own card for both
+    var KS = C.course + '_set_run_v1', KE = C.course + '_exam_run_v1';
+    try{ if(!localStorage.getItem(KS) && !localStorage.getItem(KE)) return; }catch(e){ return; }
+    openWork().then(function(O){
+      if(!O) return;
+      O.examCard(root, C.course, '');
+      var sets = O.sets(C.course), r = sets.get();
+      if(!r || !r.ans.length) return O.drop('set');
+      O.card(root, { kind: 'set', title: 'Practice set in progress', line: O.setLine(r), go: 'Resume', onDrop: sets.clear, onGo: function(){
+        if(!BANK){ location.href = 'practice.html?resume=1'; return; }
+        try{ history.replaceState(null, '', location.pathname + '?' + r.q); }catch(x){}
+        goRun(sets.get() || r);
+      } });
     });
   }
   /* Start on this page: the engine's own builder (its count is always 10) stayed on screen while the questions loaded.
@@ -779,7 +830,8 @@
     var el = C.total && doc.querySelector(C.total), m = el && /(?:of|\/)\s*(\d+)/.exec(el.textContent || '');
     return m ? +m[1] : (+URLP.get('n') || 20);
   }
-  function startClock(){
+  function startClock(left){
+    if(clock && !clock.el) clock = null;
     var k = TK[URLP.get('timer')] || 0;
     if(!k || clock) return;
     clock = { sec: 0, left: 0, el: null, t: null };
@@ -787,7 +839,7 @@
       if(!inSession()) return;
       clearInterval(wait);
       clock.sec = Math.round(C.pace * k * sessionTotal());
-      clock.left = clock.sec * 1000;
+      clock.left = left > 0 ? left : clock.sec * 1000;
       var el = clock.el = doc.createElement('div');
       el.className = 'pp-clock'; el.setAttribute('role', 'timer'); el.setAttribute('aria-label', 'Time left');
       doc.body.appendChild(el);
@@ -802,6 +854,8 @@
       }, 250);
     }, 200);
   }
+  /* For the engines that save their own sets (NREMT, Organic Chemistry): the timer goes with the set. */
+  W.LevlSetClock = { get: function(){ return clock && clock.left > 0 ? { t: URLP.get('timer'), left: clock.left } : null; }, start: function(c){ URLP.set('timer', c.t); startClock(c.left); } };
   function stopClock(){ if(clock){ clearInterval(clock.t); if(clock.el) clock.el.remove(); clock.el = null; } }
   function timeUp(){
     if(fam === 'nremt' && W.NremtPanel && W.NremtPanel.submit){ W.NremtPanel.submit(); return; }
@@ -921,9 +975,10 @@
       e.preventDefault();
       URLP = new URLSearchParams(goEl.getAttribute('href').split('?')[1] || '');
       try{ history.replaceState(null, '', location.pathname + '?' + URLP.toString()); }catch(x){}
-      goRun();
+      goRun(); dropSetCard();
     }
   });
+  function dropSetCard(){ if(W.LevlOpenWork) W.LevlOpenWork.drop('set'); }
 
   /* ---------------------------------------------------------------- the free daily limit, once, in the band */
   function paintFree(){
@@ -938,12 +993,19 @@
     box.innerHTML = '<span class="pp-free-t">' + (q.left > 0 ? q.left + ' of ' + q.limit + ' free today' : 'Today&rsquo;s ' + q.limit + ' free questions are used') + '</span>' +
       '<span class="pp-free-bar" aria-hidden="true"><i style="width:' + Math.round(q.left / q.limit * 100) + '%"></i></span>' +
       '<a class="pp-free-a" href="../premium.html">Get unlimited</a>' +
-      '<span class="pp-free-n">' + (q.left > 0 ? 'Shared by Practice and Review.' : 'They come back at midnight.') + (C.note ? ' ' + esc(C.note) : '') + '</span>';
+      '<span class="pp-free-n">' + (q.left > 0 ? 'Shared by Practice and Review.' : 'They come back at midnight.') + (q.left <= 0 && freeFrom() ? ' This set is from ' + esc(freeFrom()) + '.' : C.note ? ' ' + esc(C.note) : '') + '</span>';
     box.hidden = false;
   }
-  var FREEQ = null, LOW = 5;
+  var FREEQ = null, LOW = 5, FREEPART = fam === 'nremt' ? '' : String(C.note || '').replace(/ (is|are) unlimited\.$/, '');
+  /* At the limit: which free part the next set comes from, given the units chosen. '' when nothing chosen is free. */
+  function freeFrom(){
+    if(!FREEPART || S.m !== 'set' || S.set.from === 'missed') return '';
+    var u = S.set.units, P = W.LevlPremium, f = u.filter(function(x){ try{ return P.isFreeChapter(C.course, x); }catch(e){ return false; } });
+    if(u.length && !f.length) return '';
+    return u.length ? unitsText(f).replace(/:.*/, '') : FREEPART.replace(/^The /, 'the ').replace(/^Foundations.*/, 'Foundations');
+  }
   function paintCount(){ var sub = doc.getElementById('ppSub'), n = A.qcount(); if(!sub || !n) return;
-    sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained') + (FREEQ ? ' · ' + (FREEQ.left >= FREEQ.limit ? FREEQ.limit + ' free a day' : FREEQ.left + ' free left today') : ''); }
+    sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained') + (FREEQ ? ' · ' + (FREEQ.left >= FREEQ.limit ? (FREEPART ? FREEPART + ' unlimited, ' + FREEQ.limit + ' a day from the rest' : FREEQ.limit + ' free a day') : FREEQ.left + ' free left today') : ''); }
 
   function boot(){
     fromUrl(URLP);
@@ -958,7 +1020,7 @@
       var intro = doc.getElementById('introScreen');
       if(intro) new MutationObserver(watch).observe(intro, { attributes: true, attributeFilter: ['style'] });
     }
-    watch();
+    watch(); openCards();
     if(GO && BANK && URLP.get('ps')){ wrap.classList.add('is-go'); loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: hook, engine: engine }); }); }
     /* NREMT and Org Chem path stops (owner 2026-12-13): the same exact-question run, through each engine's path hook
        (NremtPathHook, OchemPracticeHook), whose list and run stand in for the BANK engines' H.run. */
@@ -985,7 +1047,7 @@
       };
       loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: phook, engine: engine, params: new URLSearchParams(location.search) }); });
     }
-    else if(GO && BANK) goRun();
+    else if(GO && BANK) goRun(null, true);
     else if(GO && URLP.get('timer')) startClock();
     if(GO && !BANK) A.ready.then(function(){ setTimeout(function(){ if(!running()) clean(); }, 400); });
   }

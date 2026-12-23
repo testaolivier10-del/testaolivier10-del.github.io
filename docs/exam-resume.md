@@ -15,8 +15,8 @@ leaving exams, and on twelve pages everything they had answered was lost (and fo
   page is left. Key `<course>_exam_run_v1` (cleared with the rest of a course's progress, not synced to other devices).
 - The Exams page then shows a card above the setup: the exam's name, how many are answered, the time left, **Resume
   exam** and **Discard** (which asks first, and says so when it was the free exam). Start waits until one is chosen.
-- Resume goes back to the same question, section and part, with the clock where it stopped (like Pause; Organic
-  Chemistry's clock keeps running instead), answers locked as they were, typed free responses and checked rubric
+- Resume goes back to the same question, section and part, with the clock where it stopped (like Pause; every
+  course since 2026-12-23, docs/open-work.md), answers locked as they were, typed free responses and checked rubric
   points in place. An option picked but not locked in is not kept.
 - The free exam is used once, when the exam starts. Resuming never uses it again and never shows the Premium gate.
 - With Premium, an exam left before its first answer is not kept.

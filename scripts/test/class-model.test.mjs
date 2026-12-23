@@ -79,6 +79,7 @@ test('itemStats: worst first, with the answers picked and who missed it', () => 
   const mk = (name, right, pick) => ({ name, summary: M.summarize('apbio', store({ 'bio-a-1': rec('a', 'unit-1', right, 1), 'bio-b-1': rec('b', 'unit-1', 1, 1) }, { apbio_picks_v1: JSON.stringify({ 'bio-a-1': pick }), apbio_flagged_v1: right ? '{}' : JSON.stringify({ 'bio-a-1': NOW }) }), NOW) });
   const st = M.itemStats([mk('Ana', 0, 2), mk('Ben', 0, 2), mk('Cy', 1, 0)]);
   assert.equal(st[0].id, 'bio-a-1'); assert.equal(st[0].wrong, 2); assert.deepEqual({ ...st[0].picks }, { 0: 1, 2: 2 });
+  assert.deepEqual([...st[0].by[2]], ['Ana', 'Ben']); assert.deepEqual([...st[0].by[0]], ['Cy']);
   assert.deepEqual([...st[0].who], ['Ana', 'Ben']); assert.equal(st[0].flags, 2);
   assert.equal(M.flagCounts([mk('Ana', 0, 2)])['bio-a-1'], 1);
 });

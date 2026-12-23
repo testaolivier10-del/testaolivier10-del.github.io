@@ -12,7 +12,7 @@ const USERS = { tok_t: { id: T, email: 'teacher@school.org' }, tok_x: { id: X, e
 const ENV = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_KEY: 'svc', POLAR_ACCESS_TOKEN: 'polar', POLAR_PRODUCTS: JSON.stringify({ class: PROD, 'bio-2027': 'other' }) };
 const NOW = Date.parse('2026-11-12T00:00:00Z');
 
-function fake({ archived = false } = {}) {
+function fake({ archived = false, joined = 12, co = [] } = {}) {
   const seen = { polar: [], rpc: [], premium: [] };
   globalThis.fetch = async (url, init = {}) => {
     const u = new URL(String(url));
@@ -22,7 +22,9 @@ function fake({ archived = false } = {}) {
       return USERS[tok] ? json(USERS[tok]) : json({}, 401);
     }
     if (u.pathname === '/rest/v1/classes') return json(u.search.includes(C) ? [{ id: C, name: 'Period 1', course: 'apbio', code: 'ABCDEFGH', archived, teacher_id: T }] : []);
-    if (u.pathname === '/rest/v1/class_coteachers') return json([]);
+    if (u.pathname === '/rest/v1/class_coteachers') return json(u.search.includes('user_id=eq') ? [] : co.map((id) => ({ user_id: id })));
+    // The owner and co-teachers can sit in the member list too; they are not students.
+    if (u.pathname === '/rest/v1/class_members') return joined === null ? json({}, 500) : json([T, ...co, ...Array.from({ length: joined }, (_, i) => `s${i}`)].map((id) => ({ student_id: id, name: 'x' })));
     if (u.pathname.startsWith('/rest/v1/rpc/')) {
       const name = u.pathname.split('/').pop(), args = JSON.parse(init.body || '{}');
       seen.rpc.push([name, args]);
@@ -45,8 +47,10 @@ function fake({ archived = false } = {}) {
 }
 const post = (tok, body) => new Request('https://api.levlprep.com/class/premium/checkout', { method: 'POST', headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json', Origin: 'https://levlprep.com' }, body: JSON.stringify(body) });
 
-test('price: $5 a student, at least 10, never more than $99, every seat at the cap', () => {
-  assert.deepEqual(classPrice(1), { seats: 10, cents: 5000 });
+test('price: $5 a student, at least 5, never more than $99, every seat at the cap', () => {
+  assert.deepEqual(classPrice(1), { seats: 5, cents: 2500 });
+  assert.deepEqual(classPrice(5), { seats: 5, cents: 2500 });
+  assert.deepEqual(classPrice(6), { seats: 6, cents: 3000 });
   assert.deepEqual(classPrice(10), { seats: 10, cents: 5000 });
   assert.deepEqual(classPrice(14), { seats: 14, cents: 7000 });
   assert.deepEqual(classPrice(19), { seats: 19, cents: 9500 });
@@ -81,6 +85,29 @@ test('checkout: off without the product, after the school year, or for an archiv
   assert.equal((await classPremiumCheckout(post('tok_t', { classId: C, students: 12 }), ENV, Date.parse('2027-07-02T00:00:00Z'))).status, 410);
   fake({ archived: true });
   assert.equal((await classPremiumCheckout(post('tok_t', { classId: C, students: 12 }), ENV, NOW)).status, 409);
+});
+
+test('checkout: only once 5 students have joined, counted by the Worker, teachers left out (owner 2026-12-22)', async () => {
+  for (const joined of [0, 1, 4]) {
+    const seen = fake({ joined, co: [X] });
+    const r = await classPremiumCheckout(post('tok_t', { classId: C, students: 30, joined: 30 }), ENV, NOW);
+    assert.equal(r.status, 409); assert.equal(r.body.joined, joined); assert.match(r.body.error, /once 5 students have joined/);
+    assert.equal(seen.polar.length, 0, 'nothing reached Polar');
+  }
+  const seen = fake({ joined: 5, co: [X] });
+  assert.equal((await classPremiumCheckout(post('tok_t', { classId: C, students: 5 }), ENV, NOW)).status, 200);
+  assert.equal(seen.polar[0].prices[PROD][0].price_amount, 2500);
+  assert.equal(seen.polar[0].metadata.seats, 5);
+  const down = fake({ joined: null });
+  assert.equal((await classPremiumCheckout(post('tok_t', { classId: C, students: 5 }), ENV, NOW)).status, 502, 'cannot count: no sale');
+  assert.equal(down.polar.length, 0);
+});
+
+test('the teacher page shows the same numbers the Worker charges', async () => {
+  const { readFileSync } = await import('node:fs');
+  const cp = /var CP = \{ seat: (\d+), min: (\d+), joined: (\d+), cap: (\d+), max: (\d+)/.exec(readFileSync('assets/class/teach.js', 'utf8')).slice(1).map(Number);
+  assert.deepEqual(cp, [CLASS_PRICE.perSeatCents / 100, CLASS_PRICE.minSeats, CLASS_PRICE.minJoined, CLASS_PRICE.capCents / 100, CLASS_PRICE.maxSeats]);
+  assert.match(readFileSync('teach/index.html', 'utf8'), new RegExp(`\\$${cp[0]} a student</b>${cp[1]} student minimum, never more than \\$${cp[3]} a class`));
 });
 
 test('paid and refunded: one row per order, seats from the checkout, a second delivery adds nothing', async () => {

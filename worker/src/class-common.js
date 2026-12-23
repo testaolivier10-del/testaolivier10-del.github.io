@@ -41,7 +41,7 @@ export function clsReady(env) {
   return !!(env && env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY && env.CLASS_SECRET && String(env.CLASS_SECRET).length >= 32);
 }
 
-async function clsRows(env, path) {
+export async function clsRows(env, path) {
   const res = await sb(env, path);
   if (!res.ok) throw new Error(`db ${res.status}`);
   const rows = await res.json();

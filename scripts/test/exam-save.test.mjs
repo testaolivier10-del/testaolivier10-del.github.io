@@ -28,7 +28,7 @@ function setup({ saved, off = false, unlimited = false } = {}) {
   const store = new Map(saved ? [['aphug_exam_run_v1', JSON.stringify(saved)]] : []), on = {}, log = [], el = () => ({ innerHTML: '', textContent: '' });
   let run = null;
   const app = { addEventListener(t, f) { on[t] = f; }, getAttribute: () => 'run', querySelector: s => /act=|form/.test(s) ? null : el(), querySelectorAll: () => [], contains: () => false };
-  const ctx = { window: { addEventListener(t, f) { on[t] = f; } }, document: { addEventListener() {}, visibilityState: 'visible' }, localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) }, setInterval: () => 0, setTimeout: f => { f(); return 0; }, clearTimeout() {}, JSON, Date, Math, Promise, Object, Array, Event: class {} };
+  const ctx = { window: { addEventListener(t, f) { on[t] = f; } }, document: { addEventListener() {}, visibilityState: 'visible' }, localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) }, setInterval: () => 0, setTimeout: f => { f(); return 0; }, clearTimeout() {}, JSON, Date, Math, Promise, Object, Array, Event: class {}, URLSearchParams, location: { search: '' } };
   vm.createContext(ctx);
   vm.runInContext(readFileSync('assets/course/exam-save.js', 'utf8'), ctx);
   const SV = ctx.window.LevlExamSave({ ck: 'aphug', px: 'hug', app, base: '', off: () => off, run: () => run, bank: () => [], kit: () => null, core: { event: (n, d) => log.push([n, d]), freeExam: () => ({ unlimited, available: false }) }, start() {}, go() {}, setup() {} });

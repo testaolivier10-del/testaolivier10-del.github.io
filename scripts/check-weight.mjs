@@ -280,7 +280,7 @@ const SHELL_BUDGETS = [
      startTrial and its one-line note), the simpler limit card with its invite line and styles; measured 364.0 KB. */
   /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
      today); measured 364.6 KB. */
-  ['site', 364.8],
+  ['site', 365.4], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -338,7 +338,10 @@ const SHELL_BUDGETS = [
      measured 60.8 KB. */
   /* 61.2 -> 63.6 (same card, owner 2026-12-20 second pass): question numbers, the Missed and Flagged tabs, the
      badge check, one footer wording, and the path's queue of stops for "Next: <stop>"; measured 63.3 KB. */
-  ['assets/course', 63.6],
+  /* 63.6 -> 66.6 (student test fixes, owner 2026-12-23, docs/open-work.md): resume, full sets after the limit and exam cards in
+     practice-panel.js, "I don't know" in study.js, the exam leave prompt in exam-save.js; measured 66.2 KB. The saved
+     sets themselves are assets/open-work.js, loaded only when there is one. */
+  ['assets/course', 66.6],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */
@@ -567,7 +570,7 @@ const SHELL_BUDGETS = [
      reference cards (D16) in exams.js, and calc-core.js calling the milestones check after a lesson (D4). */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['calculus', 71.3], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['calculus', 71.6], // Student test fixes (2026-12-23, docs/open-work.md). Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Statistics (statistics/, a fork of the AP® Calculus AB runtime),
      plus what every statistics question page needs (docs/apstat-spec.md
      section 7): the distributions library (stat-dist.js, 6.4 KB gzipped:
@@ -598,7 +601,7 @@ const SHELL_BUDGETS = [
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
   /* 85.8 -> 86 (consistency audit 2026-11 with teacher classes v2): end panel, reference cards and the ?la= hooks. */
-  ['environmental-science', 86.9], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['environmental-science', 87.3], // Student test fixes (2026-12-23, docs/open-work.md). Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Psychology (psychology/, a fork of the AP® Environmental Science
      runtime, docs/appsych-spec.md decision 1): ApPsychStats (psy-stats.js,
      descriptive statistics and the normal curve) in place of the calculation
@@ -763,7 +766,7 @@ const BUDGETS = [
      measured 62.7. */
   /* 62.5 -> 63.6 (2026-12-15, docs/path-run.md): hand-picked questions for chapters 1 and 5 to 7, session names and
      path stops on the resume card, the free allowance counted on Check; measured 63.4. */
-  ['nremt/practice.html', 63.6], // 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
+  ['nremt/practice.html', 64.9], // Student test fixes (2026-12-23, docs/open-work.md). 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
   // was: // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
 
   // Long reading pages. study-notes.html was forty chapters of prose in one
@@ -1213,7 +1216,7 @@ const DATA_BUDGETS = [
      Measured 3.4 and 10.0 KB gzipped, about a tenth added. */
   ['ochem/assets/exam-core.js', 4],
   // 11 -> 12: the exam setup now carries the shared rail (W-C).
-  ['ochem/assets/exams-page.js', 12.1], // Score card on exam results (2026-11-07): the LevlStudy.end call; measured 12.0 KB
+  ['ochem/assets/exams-page.js', 12.7], // Student test fixes (2026-12-23, docs/open-work.md). Score card on exam results (2026-11-07): the LevlStudy.end call; measured 12.0 KB
   /* The flashcard deck, generated from the notes' tables by
      scripts/build-flashcards.mjs. Fetched by flashcards.html after it paints,
      alongside concept-teach.json. Measured at 25.3 KB for 526 cards — about

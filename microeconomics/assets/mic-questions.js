@@ -128,7 +128,7 @@
   function render(q, host, opts){
     opts = opts || {};
     var reveal = opts.reveal !== false && !opts.exam;
-    var done = false, busy = false;
+    var done = false, busy = false, idk = false;   // idk: "I don't know" was tapped
     var getWhy = opts.why || (window.ApMicroCore && window.ApMicroCore.loadWhy ? function(x){ return window.ApMicroCore.loadWhy(base(), x); } : null);
     function explain(cb){
       if(opts.exam || (q.why && q.why.correct) || !getWhy || !q.unit) return cb();
@@ -147,13 +147,14 @@
     if(studyPage() && window.LevlFlags && opts.flag !== false) window.LevlFlags.attach(wrap, 'apmicro', q.id, opts.flag);
 
     function finish(g, detailHtml, pick, part){
+      if(idk){ g = { correct: false, score: 0 }; pick = null; part = ''; }
       done = true;
       wrap.classList.add('is-answered');
       var result = { correct: g.correct, score: g.score, q: q, pick: pick };
       if(opts.record !== false && window.ApMicroCore) window.ApMicroCore.record(q.id, g.correct, { topic: q.topic, unit: q.unit, practice: q.practice, level: q.level, diff: q.diff, src: 'q' });
       if(opts.record !== false && typeof pick === 'number') try{ var pk = 'apmicro' + '_picks_v1', po = JSON.parse(localStorage.getItem(pk) || '{}'); po[q.id] = pick; localStorage.setItem(pk, JSON.stringify(po)); }catch(e){}
       if(!opts.exam){
-        var verdict = g.correct ? 'Correct.' : g.score > 0 && part ? part : 'Not quite.';
+        var verdict = idk ? 'Here is the answer.' : g.correct ? 'Correct.' : g.score > 0 && part ? part : 'Not quite.';
         // On the study pages, the shared feedback box (assets/course/study.css).
         fb.innerHTML = (studyPage()
           ? '<p class="cx-fb-head"><span class="mic-verdict ' + (g.correct ? 'ok' : 'no') + '">' + verdict + '</span></p>' + (q.why && q.why.correct ? '<p class="cx-explain">' + html(q.why.correct) + '</p>' : '')
@@ -169,6 +170,7 @@
 
     if(q.type === 'order') order(); else if(q.type === 'multi') multi(); else if(q.type === 'numeric') numeric();
     else if(q.type === 'specific') specificItem(); else if(q.type === 'graph') graphItem(); else if(q.type === 'matrix') matrixItem(); else choice();
+    if(studyPage() && !opts.exam && opts.record !== false && window.LevlStudy && LevlStudy.idk) LevlStudy.idk({ q: q, body: body, actions: actions, busy: function(){ return done || busy; }, done: function(){ return done; }, lock: function(){ busy = true; }, explain: explain, go: function(){ idk = true; }, end: function(){ finish({ correct: false, score: 0 }, '', null); } });
     // In an exam nothing is graded yet, so the button says what it does.
     if(opts.exam) actions.querySelectorAll('.mic-check').forEach(function(b){ b.textContent = 'Lock in answer'; });
 

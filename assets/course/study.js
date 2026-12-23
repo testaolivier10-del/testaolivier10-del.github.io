@@ -113,6 +113,42 @@
     var yw = q.why && q.why.options && typeof pick === 'number' ? q.why.options[pick] : '';
     return { id: q.id != null ? String(q.id) : '', stem: q.q || q.stem || q.prompt || q.question || '', you: you, ans: ans, why: why, youWhy: yw, href: href || '' };
   }
+  /* "I don't know" beside Check (owner 2026-12-23): counts as a miss and shows the answer and the explanation. Options
+     are marked here; every other kind of question reveals itself through its own Check, with blanks filled in and
+     cleared again. The courses' own question files call this (docs/open-work.md). */
+  function idk(o){
+    var b = document.createElement('button'), all = function(s){ return [].slice.call(o.body.querySelectorAll(s)); };
+    b.type = 'button'; b.className = 'cx-idk'; b.textContent = 'I don\u2019t know';
+    o.actions.appendChild(b);
+    b.addEventListener('click', function(){
+      if(o.busy()) return;
+      var q = o.q, cor = [].concat(q.correct);
+      if(q.options && typeof cor[0] === 'number' && all('[data-i]').length === q.options.length){
+        o.lock();
+        o.explain(function(){
+          all('[data-i]').forEach(function(x){
+            x.setAttribute('aria-disabled', 'true'); x.setAttribute('aria-checked', 'false');
+            if(cor.indexOf(+x.getAttribute('data-i')) > -1){ x.classList.add('is-right'); x.insertAdjacentHTML('beforeend', '<span class="sr-only">, correct answer</span>'); }
+          });
+          o.go(); o.end();
+        });
+        return;
+      }
+      var ck = o.actions.querySelector('button'), filled = [];
+      o.go();
+      all('input:not([type="checkbox"]):not([type="radio"]),textarea').forEach(function(x){ if(!x.value){ x.value = '0'; filled.push(x); x.dispatchEvent(new Event('input', { bubbles: true })); } });
+      all('select').forEach(function(x){ if(!x.value){ x.selectedIndex = Math.max(0, x.options.length - 1); filled.push(x); x.dispatchEvent(new Event('change', { bubbles: true })); } });
+      all('tr[data-k],[role="radiogroup"]').forEach(function(r){ var h = r.querySelector('[aria-pressed="true"],[aria-checked="true"]'), c = r.querySelector('button'); if(!h && c) c.click(); });
+      if(ck && ck !== b){ ck.disabled = false; ck.click(); }
+      var t = 0;
+      (function tidy(){
+        if(!o.done()){ if(++t < 40 && o.busy()) return setTimeout(tidy, 100); o.lock(); o.explain(o.end); if(!o.done()) return; }
+        filled.forEach(function(x){ x.value = ''; });
+        all('.is-wrong').forEach(function(x){ x.classList.remove('is-wrong'); [].forEach.call(x.querySelectorAll('[class$="-mark no"]'), function(m){ m.remove(); }); });
+        all('button,input,select,textarea').forEach(function(x){ x.disabled = true; });
+      })();
+    });
+  }
   /* A question's own markup kept for one summary line: math (MathML, KaTeX) stays as it rendered in the
      question; pictures, tables and block wrappers that would not fit one line are dropped or made inline. */
   function lineHtml(h){
@@ -155,8 +191,8 @@
       if(FLAG_ORDER.indexOf(id) < 0) FLAG_ORDER.push(id);
     }catch(x){}
   });
-  function qtag(id, flag){
-    var n = qnum(id);
+  function qtag(id, flag, no){
+    var n = no || qnum(id);
     if(n) return '<span class="cx5-qn' + (flag ? ' is-flag' : '') + '">Q' + n + '</span>';
     return flag ? '<span class="cx5-qn is-flag" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18h2v-7h11l-2-4 2-4H7V3z"/></svg></span>'
       : '<span class="cx-mq-x" aria-hidden="true">&#x2715;</span>';
@@ -167,7 +203,7 @@
     var row = function(m, i){
       var pair = m.ans ? '<p class="cx-mq-pair">' + (m.you ? '<span class="cx-mq-you"><b>You said</b>' + lineHtml(m.you) + '</span>' : '') +
         '<span class="cx-mq-ans"><b>Answer</b>' + lineHtml(m.ans) + '</span></p>' : '';
-      return '<details class="cx-mq"' + (i >= 3 ? ' hidden data-more' : '') + '><summary>' + qtag(m.id) + '<span class="cx-mq-q"><span class="cx-mq-stem">' + lineHtml(m.stem) + '</span></span><span class="cx-mq-ch" aria-hidden="true">&rsaquo;</span></summary>' +
+      return '<details class="cx-mq"' + (i >= 3 ? ' hidden data-more' : '') + '><summary>' + qtag(m.id, false, m.n) + '<span class="cx-mq-q"><span class="cx-mq-stem">' + lineHtml(m.stem) + '</span></span><span class="cx-mq-ch" aria-hidden="true">&rsaquo;</span></summary>' +
         '<div class="cx-mq-body">' + pair + (m.why ? '<div class="cx-mq-why">' + m.why + '</div>' : '') +
           (m.href ? '<p><a href="' + esc(m.href) + '">Open the lesson</a></p>' : (!m.why && !m.ans ? '<p class="cx-small">The explanation is in the answer list below.</p>' : '')) + '</div></details>';
     };
@@ -223,11 +259,15 @@
       u.hash = ''; return u.pathname + u.search;
     }catch(e){ return location.pathname + location.search; }
   }
+  var FIRST_LOOK = false;
   function masteryHtml(rows){
-    if(!rows || !rows.length) return '';
+    // Only what moved; a topic seen for the first time shows this set's score, not a 0% (owner 2026-12-23).
+    rows = (rows || []).filter(function(r){ return r.before == null || r.before !== r.after; });
+    FIRST_LOOK = rows.length > 0 && rows.every(function(r){ return r.before == null; });
+    if(!rows.length) return '';
     var col = function(v){ return v >= 70 ? '#0B7268' : v >= 50 ? '#F2B233' : '#E0685A'; };
     return '<div class="cx5-mast">' + rows.map(function(r){
-      var has = r.after != null, a = has ? r.after : Math.round(100 * r.c / r.n), b = r.before;
+      var has = r.after != null && r.before != null, a = has ? r.after : Math.round(100 * r.c / r.n), b = r.before;
       var up = b == null || a >= b, delta;
       if(!has) delta = r.c + '/' + r.n + ' right';
       else if(b == null || b === a) delta = a + '%';
@@ -290,7 +330,8 @@
     SESSION_FLAGS = {}; FLAG_ORDER = [];
     var rows = !short && o.next && o.next === LAST_TOPICS_HTML ? LAST_ROWS : null;
     var mast = rows ? masteryHtml(rows) : '';
-    var head = (mast || PD) ? '<div class="cx5-head"><h2>What changed</h2>' + (PD ? '<span class="cx5-chip">' + ICON_CHECK + (PD.imp ? 'Practice done' : 'Path stop done') + '</span>' : '') + '</div>' : '';
+    if(!mast) rows = null;
+    var head = (mast || PD) ? '<div class="cx5-head"><h2>' + (mast && FIRST_LOOK ? 'Where you&rsquo;re starting' : 'What changed') + '</h2>' + (PD ? '<span class="cx5-chip">' + ICON_CHECK + (PD.imp ? 'Practice done' : 'Path stop done') + '</span>' : '') + '</div>' : '';
     var right_ = '<div class="cx5-right cx-endp-card">' + head + mast + missedHtml(o.missed, flagged) +
       (!rows && !short && o.next ? '<h2 class="cx5-h2">Where you lost points</h2>' + o.next : '') + '</div>';
     // Footer, the same words in every course and mode (owner 2026-12-20): Back to course and Practice again on the
@@ -303,13 +344,14 @@
     var go = function(x, lbl){ return x.href ? '<a class="cx5-go" href="' + esc(x.href) + '">' + lbl + ICON_ARROW + '</a>' : '<button type="button" class="cx5-go" data-act="' + esc(x.act) + '">' + lbl + ICON_ARROW + '</button>'; };
     var main = '';
     if(PD) main = go({ href: PD.home + (PD.imp ? '' : '#next') }, PD.imp ? 'Back to path' : PD.next ? 'Next: ' + esc(PD.next) : 'Next stop');
-    else if(o.stepHtml) main = '<span class="cx5-step">' + capLabel(o.stepHtml) + '</span>';
+    // "Back to the course home" is already the first link of this row.
+    else if(o.stepHtml && !/^\s*Back to the /.test(stripTags(o.stepHtml))) main = '<span class="cx5-step">' + capLabel(o.stepHtml) + '</span>';
     else if(step) main = go(step, step.label);
     var retryN = o.retry ? ((/(\d[\d,]*)/.exec(stripTags(o.retry.label || '')) || [])[1] || String(miss_)) : '';
     var retry = o.retry && miss_ > 0 ? ctl('cx5-alt', { act: o.retry.act, href: o.retry.href, label: 'Retry ' + retryN + ' missed' }) : '';
     var foot = '<div class="cx5-foot"><a class="cx5-link" href="' + esc(courseHome(o)) + '">Back to course</a>' +
       (main ? ctl('cx5-link', again) : '') + '<span class="cx5-sp"></span>' + retry + (main || go(again, 'Practice again')) + '</div>';
-    var kept = o.kept ? '<details class="cx-all"><summary>See all ' + (total ? total + ' ' : '') + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
+    var kept = o.kept ? '<details class="cx-all"><summary>See ' + (o.keptN && o.keptN < total ? 'the last ' + o.keptN + ' ' : 'all ' + (total ? total + ' ' : '')) + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
       String(o.kept).replace(/<h2 class="cx-endp-h">[\s\S]*?<\/h2>/, '') + '</details>' : '';
     var limitHtml = premiumAtLimit(o.course);   // the limit card carries its own invite line: one invite per screen
     var html = '<section class="cx-endp cx-endp3 cx-v5' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
@@ -480,7 +522,7 @@
   });
 
   window.LevlStudy = { rail: rail, stat: stat, empty: empty, actions: actions, free: free, allowance: allowance, streak: streak, esc: esc, plural: plural,
-    end: end, wire: wire, topics: topics, bars: bars, miss: miss, keys: keys, atLimit: atLimit, premiumAtLimit: premiumAtLimit };
+    end: end, wire: wire, topics: topics, bars: bars, miss: miss, idk: idk, order: function(ids){ ORDER = ids.map(String); }, keys: keys, atLimit: atLimit, premiumAtLimit: premiumAtLimit };
 
   /* Site redesign round 3 (docs/site-redesign.md, boards R10-Practice-*,
      R10-Review, R10-Flashcards*): every study page opens with the short cover

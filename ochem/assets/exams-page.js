@@ -196,6 +196,8 @@
     var r = read(RUN_KEY, null);
     if(!r) return null;
     if(!X.validRun(r, function(id){ return BYID[id]; })){ drop(RUN_KEY); return null; }
+    // Time away does not count: the deadline and the start move by as long as the student was gone.
+    if(r.savedAt){ var gone = Math.max(0, Date.now() - r.savedAt); if(r.deadline) r.deadline += gone; r.startedAt += gone; r.savedAt = Date.now(); }
     return r;
   }
 
@@ -255,7 +257,7 @@
       var left = X.timeLeft(r, Date.now());
       resume = '<div class="ex-resume" role="region" aria-label="Exam in progress"><div><b>' + esc(r.label) + '</b> is still open.' +
         '<span class="ex-small">' + answered + ' of ' + r.ids.length + ' answered' +
-        (r.deadline ? ' &middot; ' + clock(left) + ' left. The clock kept running while you were away.' : ' &middot; untimed.') + '</span></div>' +
+        (r.deadline ? ' &middot; ' + clock(left) + ' left. The clock stopped while you were away.' : ' &middot; untimed.') + '</span></div>' +
         '<div class="ex-resume-actions"><button type="button" class="btn-press sm" data-act="resume">Resume exam</button>' +
         '<button type="button" class="btn-outline" data-act="discard">Discard</button></div></div>';
     }
@@ -273,7 +275,7 @@
         }).join('') + '</div></fieldset>' +
         '<div class="cx-step"><h2 class="cx-step-h">' + n1 + '2</span>Settings</h2><div class="ex-panel">' + panelHtml() + '</div></div>' +
         '<div class="cx-start"><p class="cx-sum"><span class="ex-avail" aria-live="polite"></span>' +
-          '<small>No feedback until you submit, and the clock does not pause. You can change an answer, flag a question and jump around with the question map. Misses go to your review queue.</small></p>' +
+          '<small>No feedback until you submit. The clock stops if you leave and starts again when you come back. You can change an answer, flag a question and jump around with the question map. Misses go to your review queue.</small></p>' +
           startHtml + '</div>' +
         (r ? '<p class="cx-small">Finish or discard the exam in progress to start another.</p>' : '') +
       '</form>' + historyHtml() + '</div>' + examRail() + '</div>';
@@ -297,7 +299,7 @@
       refresh();
     });
     form.addEventListener('submit', function(e){ e.preventDefault(); if(!r && !spent) begin(); });
-    app.querySelectorAll('[data-act="resume"]').forEach(function(b){ b.addEventListener('click', function(){ resumeRun(r); }); });
+    app.querySelectorAll('[data-act="resume"]').forEach(function(b){ b.addEventListener('click', function(){ resumeRun(savedRun() || r); }); });
     app.querySelectorAll('[data-act="discard"]').forEach(function(b){
       b.addEventListener('click', function(){
         if(!window.confirm('Discard this exam? Nothing from it will be recorded.')) return;
@@ -349,7 +351,17 @@
     startRun(r);
   }
 
-  function save(){ if(run) write(RUN_KEY, run); }
+  function save(){ if(run){ run.savedAt = Date.now(); write(RUN_KEY, run); } }
+  function onRun(){ return run && app.getAttribute('data-view') === 'run'; }
+  window.addEventListener('pagehide', function(){ if(onRun()) save(); });
+  setInterval(function(){ if(onRun()) save(); }, 5000);
+  // Tapping away in the middle of an exam asks first (owner 2026-12-23), as in the other courses.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if(!a || app.contains(a) || a.target === '_blank' || /^#/.test(a.getAttribute('href')) || e.ctrlKey || e.metaKey || !onRun()) return;
+    save();
+    if(!window.confirm('Leave this exam? It is saved and the clock stops. Resume it from Exams, Practice or the course home.')){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   function startRun(r){
     run = r; warned = {};
@@ -642,12 +654,14 @@
       if(cfg.kind === 'midterm' && ln >= 5 && ln <= 60) cfg.midLen = ln;
       if(fr >= 1 && to >= fr && to <= CHAPTERS.length){ cfg.from = fr; cfg.to = to; }
       if(TIMINGS.some(function(t){ return t.id === p.get('timing'); })) cfg.timing = p.get('timing');
-      var go = p.get('go') === '1';
+      var go = p.get('go') === '1', back = p.get('resume') === '1';
+      if(back) try{ history.replaceState(null, '', location.pathname); }catch(e){}
       if(go){ savePrefs(); try{ history.replaceState(null, '', location.pathname); }catch(e){} }
       var r = savedRun();
       // An attempt whose time ran out while the page was closed is graded as
       // it stood, the same as if the page had been open when the clock hit 0.
       if(r && r.deadline && X.timeLeft(r, Date.now()) <= 0){ run = r; finish(true, true); return; }
+      if(r && back){ resumeRun(r); return; }
       renderSetup();
       if(go && !r){ var sb = app.querySelector('.ex-start'); if(sb && !sb.disabled) sb.click(); }
       // A pass confirmed after load opens unlimited exams without a reload.

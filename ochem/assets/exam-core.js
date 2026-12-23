@@ -180,9 +180,9 @@
 
   /* ---- time ---------------------------------------------------------- */
 
-  /* Exam mode has no pause: the deadline is fixed when the exam starts and
-     the clock runs on wall time, so time spent away from the page (a reload,
-     a closed tab) still counts. 0 means untimed. */
+  /* The clock runs while the exam is on screen and stops while the student is away (owner 2026-12-23, as in every
+     course): exams-page.js saves the moment of leaving (savedAt) and moves the deadline when the exam comes back.
+     0 means untimed. */
   function timeLeft(run, now){
     if(!run || !run.deadline) return Infinity;
     return Math.max(0, run.deadline - now);

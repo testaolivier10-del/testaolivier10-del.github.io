@@ -523,6 +523,7 @@
 .cx5-lvl-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--cx5-mint);}
 .cx5-lvl-was{opacity:.45;}
 .cx5-lvl-now{width:var(--w);}
+.cx5-up{margin:8px 0 0;font:800 14px var(--font-ui);color:var(--cx5-mint);}
 .cx5-lvl small{display:block;margin-top:6px;font:600 12px var(--font-ui);color:var(--cx5-soft);}
 .cx5-pills{display:flex;flex-wrap:wrap;gap:8px;}
 .cx5-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:999px;padding:7px 14px 7px 12px;font:800 14px var(--font-ui);color:#fff;}
@@ -605,3 +606,9 @@ html[data-theme="dark"] .cx5-mdelta.is-up{color:var(--cx5-mint);}
 html[data-theme="dark"] .cx5-mdelta.is-down{color:#FF8A7A;}
 .cx-v5 .cx5-frow{padding:12px 14px;}
 .cx5-badge{border-radius:16px;}
+
+/* "I don't know" beside Check (owner 2026-12-23; assets/course/study.js idk, ochem/assets/session-runner.js). */
+.cx-idk{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font:800 15px var(--font-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.cx-idk:hover{color:var(--ink);}
+.cx-idk:focus-visible{outline:3px solid var(--ring,#FFD23F);outline-offset:2px;}
+.is-answered .cx-idk{display:none;}

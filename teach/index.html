@@ -3,6 +3,10 @@
 <head>
 <script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The teacher home is in this file, so search engines and visitors without JavaScript get it. A class, the sample class,
+     the department page or anyone signed in gets the app instead (docs/two-homes.md); decided before the first paint. -->
+<script>try{var app=/[?&](c|demo|dept|google|gp|premium)=/.test(location.search);for(var i=0;!app&&i<localStorage.length;i++)app=/^sb-.+-auth-token$/.test(localStorage.key(i));if(app)document.documentElement.classList.add('t-app')}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/inter-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="../manifest.json">
@@ -10,11 +14,11 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Teachers: Classes, Free for 30 Days | LevlPrep</title>
-<meta name="description" content="LevlPrep classes for AP, EMT, organic chemistry and A&amp;P teachers, free for 30 days: assign practice, review and exams, and see where every student struggles.">
+<title>For Teachers: Assign Practice, See Who Needs Help | LevlPrep</title>
+<meta name="description" content="Assign practice from 16 courses and see the answer each student picked, live or as homework. AP, EMT, organic chemistry and A&amp;P classes, free for 30 days.">
 <link rel="canonical" href="https://levlprep.com/teach/">
-<meta property="og:title" content="For Teachers: Classes, Free for 30 Days | LevlPrep">
-<meta property="og:description" content="LevlPrep classes for AP, EMT, organic chemistry and A&amp;P teachers, free for 30 days: assign practice, review and exams, and see where every student struggles.">
+<meta property="og:title" content="For Teachers: Assign Practice, See Who Needs Help | LevlPrep">
+<meta property="og:description" content="Assign practice from 16 courses and see the answer each student picked, live or as homework. AP, EMT, organic chemistry and A&amp;P classes, free for 30 days.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levlprep.com/teach/">
 <meta property="og:site_name" content="LevlPrep">
@@ -33,8 +37,10 @@
 <link rel="stylesheet" href="../assets/course/r3-inner.css">
 <link rel="stylesheet" href="../assets/course/practice-panel.css">
 <link rel="stylesheet" href="../assets/class/teach.css">
+<link rel="stylesheet" href="../assets/home.css">
 </head>
-<body class="lvt-page" data-course="apbio">
+<body class="lvt-page home" data-course="apbio">
+<script>if(document.documentElement.classList.contains('t-app'))document.body.classList.remove('home')</script>
 <a class="skip-link" href="#main">Skip to content</a>
 <header id="site-header" data-site-header>
   <div class="site-header__inner">
@@ -43,12 +49,70 @@
 </header>
 <div id="lvtBar"></div>
 <div id="main" data-skip-target tabindex="-1">
-  <noscript><p>The teacher pages need JavaScript.</p></noscript>
-  <div id="lvtApp" aria-live="polite"><p class="lv-mut" style="padding:40px 24px">Loading&hellip;</p></div>
+  <div class="hwrap" id="teachHome">
+    <section class="top tt">
+      <h1 class="h-courses">Assign practice. <span>See what they got wrong.</span></h1>
+      <p class="hand">And what they were thinking.</p>
+      <div class="hero-ctas"><a class="btn-chan" href="/teach/" data-make>Make your class</a><a class="btn-ghost" href="/teach/?demo=1">See a sample class</a></div>
+    </section>
+    <!-- One class of 18, grouped four ways (assets/teach-home.js): the sample class's own students, picks and predicted scores. -->
+    <section class="st" aria-label="What you see as a teacher">
+      <div class="st-n" role="group" aria-label="Views">
+        <button type="button" data-s="a" aria-pressed="true"><b>What they picked</b><span>The answer each student chose, not just who missed it.</span></button>
+        <button type="button" data-s="b" aria-pressed="false"><b>Live on the board</b><span>Ask it again in class. They answer on their phones.</span></button>
+        <button type="button" data-s="c" aria-pressed="false"><b>Who needs you</b><span>Your class page opens on the students to check on.</span></button>
+        <button type="button" data-s="d" aria-pressed="false"><b>AP® Exam scores</b><span>An estimate for each student, from their practice.</span></button>
+      </div>
+      <div class="sg" id="sg" role="img" aria-label="A sample class of 18 students, grouped by the answer each one picked"></div>
+    </section>
+    <ul class="al"><li>Free response with the rubric beside it</li><li>Mastery gradebook</li><li>Questions already written</li><li>Google Classroom</li></ul>
+    <h2 class="chips-h">Ready for 16 courses</h2>
+    <div class="chips">
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/nremt.svg" alt="">EMT (NREMT)</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/ochem.svg" alt="">Organic Chemistry</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/anp.svg" alt="">Anatomy &amp; Physiology</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/genetics.svg" alt="">Genetics</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apbio.svg" alt="">AP® Biology</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apchem.svg" alt="">AP® Chemistry</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apphys.svg" alt="">AP® Physics 1</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apcalc.svg" alt="">AP® Calculus AB</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apcalcbc.svg" alt="">AP® Calculus BC</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apprecalc.svg" alt="">AP® Precalculus</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apstat.svg" alt="">AP® Statistics</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apenv.svg" alt="">AP® Environmental Science</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/appsych.svg" alt="">AP® Psychology</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apmacro.svg" alt="">AP® Macroeconomics</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/apmicro.svg" alt="">AP® Microeconomics</span>
+      <span><img loading="lazy" decoding="async" width="54" height="34" src="../assets/covers/thumb/aphug.svg" alt="">AP® Human Geography</span>
+    </div>
+    <section class="deal">
+      <div class="deal-l"><h2>Try it with <span>your class.</span></h2><ul class="pair-list"><li>30 days free once 5 students join</li><li>Premium for the whole class in that course</li><li>Your class and results stay after the trial</li></ul></div>
+      <div class="deal-r"><div class="pr" style="grid-template-columns:1fr"><div><strong>After 30 days</strong><b>$5 a student</b>5 student minimum, never more than $99 a class</div></div><a class="btn-gold" href="/teach/" data-make>Make your class</a></div>
+    </section>
+    <section class="home-faq" aria-labelledby="t-faq-h">
+      <h2 id="t-faq-h">Questions</h2>
+      <div class="hub-faq">
+      <details class="faq-item"><summary>How do I set up a class?</summary>
+      <p>Pick your course, share the join code, and assign. Students need a free LevlPrep account and must be 13 or older.</p></details>
+      <details class="faq-item"><summary>What happens after 30 days?</summary>
+      <p>Your class and its results stay. Class Premium lets you keep assigning new work.</p></details>
+      <details class="faq-item"><summary>How are the questions written?</summary>
+      <p>Each one is original and written for LevlPrep, with an explanation for every answer choice. NREMT questions follow current national guidelines and the Registry&rsquo;s 2025 exam outline; every other question follows the lesson that teaches it. <a href="../sources.html">Sources and checks</a>.</p></details>
+      <details class="faq-item"><summary>What can I see about a student?</summary>
+      <p>Their progress in your course and the name they typed, not their email. <a href="../privacy.html#classes">What teachers see</a>.</p></details>
+      </div>
+      <p class="faq-more">Something else? Email <b>hello@levlprep.com</b>. Student? <a href="/join.html">Join a class</a>.</p>
+    </section>
+  </div>
+  <div id="teachApp">
+    <noscript><p>The teacher pages need JavaScript.</p></noscript>
+    <div id="lvtApp" aria-live="polite"><p class="lv-mut" style="padding:40px 24px">Loading&hellip;</p></div>
+  </div>
 </div>
 <div class="xshell">
   <div class="xsection">
-    <footer style="margin-top:0">
+    <footer class="home-foot" style="margin-top:0">
+      <p class="tm-note">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
       <p class="privacy-link"><a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../about.html">About</a> &middot; <a href="../sources.html">Sources</a> &middot; <a href="../changelog.html">What&rsquo;s new</a> &middot; <a href="../premium.html">Premium</a> &middot; <a href="../teach/">Teachers</a> &middot; <a href="../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
     </footer>
   </div>
@@ -58,5 +122,6 @@
 <script src="../assets/site-chrome.js" defer></script>
 <script src="../assets/class/class-model.js" defer></script>
 <script src="../assets/class/teach.js" defer></script>
+<script src="../assets/teach-home.js" defer></script>
 </body>
 </html>

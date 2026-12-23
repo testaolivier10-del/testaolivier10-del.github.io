@@ -51,7 +51,7 @@
   function render(q, host, opts){
     opts = opts || {};
     var reveal = opts.reveal !== false && !opts.exam;
-    var done = false, busy = false;
+    var done = false, busy = false, idk = false;   // idk: "I don't know" was tapped
     /* The explanation may not be loaded yet: the bank serves explanations
        from <chapter>-why.json after a question is answered (AnpCore.loadWhy,
        audit 2026-10). explain(cb) fetches it if needed, then marks the answer.
@@ -87,13 +87,14 @@
     if(studyPage() && window.LevlFlags && opts.flag !== false) window.LevlFlags.attach(wrap, 'anp', q.id, opts.flag);
 
     function finish(correct, score, detailHtml, pick, part){
+      if(idk){ correct = false; score = 0; pick = null; part = ''; }
       done = true;
       wrap.classList.add('is-answered');
       var result = { correct: correct, score: score, q: q, pick: pick };
       if(opts.record !== false && window.AnpCore) window.AnpCore.record(q.id, correct, { topic: q.topic, core: q.core, level: q.level, diff: q.diff, src: 'q' });
       if(opts.record !== false && typeof pick === 'number') try{ var pk = 'anp' + '_picks_v1', po = JSON.parse(localStorage.getItem(pk) || '{}'); po[q.id] = pick; localStorage.setItem(pk, JSON.stringify(po)); }catch(e){}
       if(!opts.exam){
-        var verdict = correct ? 'Correct.' : score > 0 && part ? part : score > 0 ? 'Partly right.' : 'Not quite.';
+        var verdict = idk ? 'Here is the answer.' : correct ? 'Correct.' : score > 0 && part ? part : score > 0 ? 'Partly right.' : 'Not quite.';
         // On the study pages, the shared feedback box (assets/course/study.css):
         // the verdict as its own line with an icon, then the explanation.
         fb.innerHTML = studyPage()
@@ -113,6 +114,7 @@
 
     var type = q.type;
     if(type === 'predict') predict(); else if(type === 'order') order(); else if(type === 'multi') multi(); else choice();
+    if(studyPage() && !opts.exam && opts.record !== false && window.LevlStudy && LevlStudy.idk) LevlStudy.idk({ q: q, body: body, actions: actions, busy: function(){ return done || busy; }, done: function(){ return done; }, lock: function(){ busy = true; }, explain: explain, go: function(){ idk = true; }, end: function(){ finish(false, 0, '', null); } });
     // In an exam nothing is graded yet, so the button says what it does.
     if(opts.exam) actions.querySelectorAll('.anp-check').forEach(function(b){ b.textContent = 'Lock in answer'; });
 

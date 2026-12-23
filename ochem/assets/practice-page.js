@@ -294,10 +294,30 @@
      Review page. Practice supplies the two things that are its own: which
      question comes next (the adaptive engine, filtered by the plan) and when
      to stop (a fixed session length). */
-  var currentPlan = null;
+  var currentPlan = null, saving = false;
+  /* The set in progress, kept in this browser (owner 2026-12-23, docs/open-work.md; read by assets/open-work.js): a
+     refresh goes back to the same question, and Practice offers it again after leaving. Not for path stops, retries or
+     a teacher's assignment. */
+  var SET_KEY = 'ochem_set_run_v1', ASSIGNED = /[?&]la=/.test(location.search);
+  function saveSet(S){
+    if(!saving || !S) return;
+    var c = window.LevlSetClock && window.LevlSetClock.get();
+    try{ localStorage.setItem(SET_KEY, JSON.stringify({ v: 1, at: Date.now(), label: currentPlan.label, plan: currentPlan, run: runner.snapshot(), clock: c, left: c ? c.left : null,
+      ids: new Array(S.meta.count).fill(0), ans: S.history.filter(function(h){ return !h.isCheck; }).map(function(h){ return [h.q.id, h.d.correct ? 1 : 0]; }) })); }catch(e){}
+  }
+  function savedSet(){ try{ var r = JSON.parse(localStorage.getItem(SET_KEY) || 'null'); return r && r.v === 1 && r.plan && r.run ? r : null; }catch(e){ return null; } }
+  function dropSet(){ saving = false; try{ localStorage.removeItem(SET_KEY); }catch(e){} }
+  function resumeSet(r){
+    currentPlan = r.plan; saving = true;
+    show('session');
+    if(runner.restore(r.run, r.plan.label)){ if(r.clock && window.LevlSetClock) window.LevlSetClock.start(r.clock); return true; }
+    dropSet(); renderHome(); return false;
+  }
+  window.addEventListener('pagehide', function(){ if(!sessionEl.hidden) saveSet(runner.state()); });
   var runner = window.OchemSessionRunner({
     els: { card: cardEl, progFill: progFill, progLabel: progLabel, modeLabel: modeLabel },
     limitSource: 'practice',
+    onState: saveSet,
     next: function(S){
       if(S.index >= S.meta.count) return null;
       return E.next(currentPlan, S);
@@ -317,7 +337,8 @@
     onFinish: renderSummary
   });
 
-  function startSession(plan){
+  function startSession(plan, once){
+    saving = false;
     E.resetLimited();
     var available = E.availableCount(plan);
     if(!available && E.wasLimited() && window.OchemPremium){
@@ -336,6 +357,7 @@
     }
     currentPlan = plan;
     show('session');
+    saving = !once && !ASSIGNED;
     runner.start({
       title: plan.label || 'Practice',
       meta: { count: Math.min(plan.count || 10, available) }
@@ -349,12 +371,12 @@
     run: function(ids, label){
       if(!ids.length) return false;
       var plan = E.makePlan('flagged', { qids: ids, count: ids.length }); plan.label = label || 'Your path';
-      startSession(plan); return true;
+      startSession(plan, true); return true;
     }
   };
   quitBtn.addEventListener('click', function(){
     var S = runner.state();
-    if(!S || S.asked === 0){ renderHome(); return; }
+    if(!S || S.asked === 0){ dropSet(); renderHome(); return; }
     renderSummary(S);
   });
 
@@ -363,6 +385,7 @@
      ===================================================================== */
 
   function renderSummary(S){
+    if(saving) dropSet();
     var asked = S.asked;
     var score = asked ? Math.round((S.correct / asked) * 100) : 0;
 
@@ -424,13 +447,14 @@
       lead = { key: lead.key, plan: lead.plan, cta: 'Finish the diagnostic', headline: 'Finish the diagnostic',
         detail: 'A few more mixed questions and the engine can find your level; after that, practice gets targeted.' };
     }
+    if(lead && lead.plan.mode === 'adaptive') E.spread(lead.plan);
     var nextHtml = '';
     if(touched.length) nextHtml += '<div class="module-card">' + conceptRowsHtml(touched, { drill: true }) + '</div>';
     if(lead) nextHtml += '<div class="next-up"><b>' + esc(lead.headline) + '.</b> ' + esc(lead.detail) + '</div>';
 
     summaryEl.innerHTML = LevlStudy.end({
       right: S.correct, total: asked, course: 'ochem', kind: 'Practice set',
-      missed: S.history.filter(function(h){ return !h.isCheck && !h.d.correct; }).map(function(h){ return LevlStudy.miss(h.q, h.response && h.response.choice); }),
+      missed: S.history.filter(function(h){ return !h.isCheck; }).map(function(h, i){ return h.d.correct ? null : Object.assign(LevlStudy.miss(h.q, h.response && h.response.choice), { n: i + 1 }); }),
       nextTitle: 'Concepts',
       extras: xpHtml, next: nextHtml,
       retry: missIds.length ? { act: 'retry', label: missIds.length === 1 ? 'Retry 1 miss' : 'Retry ' + missIds.length + ' misses' } : null,
@@ -443,7 +467,7 @@
       retry: function(){
         var plan = E.makePlan('flagged', { qids: missIds.slice(), count: missIds.length });
         plan.label = 'Retrying your misses';
-        startSession(plan);
+        startSession(plan, true);
       }
     });
     show('summary');
@@ -487,6 +511,7 @@
       var plan = E.makePlan(mode, { count: n, topic: params.topic, tiers: /^[1-4]$/.test(params.tier || '') ? [parseInt(params.tier, 10)] : null });
       if(mode === 'mistakes') plan.count = n;
       if(tops.length){ plan.topics = tops; if(mode === 'adaptive') delete plan.maxTopicIndex; }
+      else if(mode === 'adaptive') E.spread(plan);   // every chapter: mixes them (owner 2026-12-23)
       if(params.type === 'interactive') plan.interactiveOnly = true;
       try{ history.replaceState(null, '', location.pathname); }catch(e){}
       return plan;
@@ -520,6 +545,12 @@
      rendering a number that would change under the user a moment later. See
      assets/bank-loader.js. */
   window.OchemPracticeBankReady.then(function(){
+    var kept = ASSIGNED || /[?&]ps=/.test(location.search) ? null : savedSet();
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if(kept && (/[?&]resume=1/.test(location.search) || (nav && nav.type === 'reload' && !location.search))){
+      try{ history.replaceState(null, '', location.pathname); }catch(e){}
+      if(resumeSet(kept)) return;
+    }
     var deepLink = planFromQuery();
     E.resetLimited();
     if(deepLink && (E.availableCount(deepLink) || E.wasLimited())) startSession(deepLink);

@@ -533,10 +533,10 @@
       var sum = m.summary; if(!sum) return;
       rows(sum).forEach(function(r){
         if(filter && !filter(r)) return;
-        var o = by[r.id] || (by[r.id] = { id: r.id, t: r.t, u: r.u, n: 0, wrong: 0, picks: {}, flags: 0, who: [] });
+        var o = by[r.id] || (by[r.id] = { id: r.id, t: r.t, u: r.u, n: 0, wrong: 0, picks: {}, by: {}, flags: 0, who: [] });
         o.n++; if(!r.right){ o.wrong++; o.who.push(m.name); }
         var p = sum.picks && sum.picks[r.id];
-        if(typeof p === 'number') o.picks[p] = (o.picks[p] || 0) + 1;
+        if(typeof p === 'number'){ o.picks[p] = (o.picks[p] || 0) + 1; (o.by[p] = o.by[p] || []).push(m.name); }
       });
       Object.keys(sum.flags || {}).forEach(function(id){ if(by[id]) by[id].flags++; });
     });
