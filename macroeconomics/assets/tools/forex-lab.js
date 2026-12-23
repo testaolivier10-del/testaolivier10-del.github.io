@@ -211,7 +211,7 @@
       var n = kinds.length, o = '<g class="fxx-ship ' + cls + '">', hh = len * 0.16, x0 = cx - len / 2, x1 = cx + len / 2;
       var bow = dir > 0 ? x1 : x0, stern = dir > 0 ? x0 : x1;
       o += '<path class="fxx-hull" d="M' + f1(stern) + ' ' + f1(yw - hh) + 'L' + f1(bow + dir * hh * 0.9) + ' ' + f1(yw - hh) + 'L' + f1(bow - dir * hh * 0.2) + ' ' + f1(yw) + 'L' + f1(stern + dir * hh * 0.3) + ' ' + f1(yw) + 'Z"/>';
-      var per = Math.max(1, Math.floor((len * 0.78) / 13)), cs = Math.min(11, (len * 0.78) / per - 1.6);
+      var per = Math.max(Math.floor((len * 0.78) / 13), Math.ceil(n / 3)), cs = Math.min(11, (len * 0.78) / per - 1.6);   // at most 3 rows, clear of the board (recheck)
       for(var i = 0; i < n; i++){ var r = Math.floor(i / per), c = i % per, xx = (dir > 0 ? x0 + 4 : x1 - 4 - (per) * (cs + 1.6)) + c * (cs + 1.6); var kd = kinds[i]; o += '<rect class="' + (kd.charAt(0) === 'g' ? 'fxx-ghost is-' + kd.charAt(1) : 'fxx-crate' + (kd ? ' is-' + kd : '')) + '" x="' + f1(xx) + '" y="' + f1(yw - hh - (r + 1) * (cs + 1.4)) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="1.2"/>'; }
       return o + '</g>';
     }

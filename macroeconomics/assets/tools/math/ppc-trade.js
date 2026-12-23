@@ -228,7 +228,7 @@
         SAME.why = up ? 'Each step gives up more ' + y0 + ' than the last (' + incs.join(', ') + '), so the cost is rising.' : 'Right: each step gives up the same ' + incs[0] + ' ' + y0 + ', so the PPC is a straight line.';
         FALL.why = 'The ' + y0 + ' given up per step ' + (up ? 'grows' : 'stays the same') + ' (' + incs.join(', ') + '); it never shrinks.';
         var d = deal(r, up ? RISE : SAME, [up ? SAME : RISE, FALL]);
-        return choice('shape', 'What happens to the opportunity cost of ' + x0 + ' as the economy makes more of it?', d.opts, d.why, { practice: '2.B' }); })()
+        return choice('shape', 'What happens to the opportunity cost of ' + x0 + ' as the economy produces more?', d.opts, d.why, { practice: '2.B' }); })()
     ];
     return { type: 'ppc-oc', fig: { html: fig, plot: plot }, values: { xs: xs, ys: ys, i: i, gave: gave, gained: gained, per: per, shape: shape, goods: g }, text: '<p>The table lists five points on a country\'s production possibilities curve.</p>', steps: steps,
       solution: [

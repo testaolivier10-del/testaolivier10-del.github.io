@@ -71,6 +71,7 @@
   function poss(place){ return place + (/s$/.test(place) ? '\u2019' : '\u2019s'); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function pl(w){ return /s$/.test(w) ? w : w + 's'; }
+  function plv(v, w){ return +v === 1 ? w : pl(w); }   // "1 kor", "1.20 kors"
 
   /* ------------------------------------------------------------ shocks */
   // In the market for X. set: 'goods' (tastes, incomes, price levels) or
@@ -239,7 +240,7 @@
     });
     // the mirror rate: the price of the Y is 1 ÷ the price of the X, at every moment
     var pp = rateMove(r, z, v), inv = C().evaluate({ fn: 'inverseRate', args: [pp[1]] });
-    var invStep = { key: 'inverse', kind: 'num', label: 'Suppose the price of the ' + X + ' settles at ' + pp[1] + ' ' + pl(Y) + ' per ' + X + ' (it was ' + pp[0] + '). What is the price of the ' + Y + ' now, in ' + pl(X) + ' per ' + Y + '?',
+    var invStep = { key: 'inverse', kind: 'num', label: 'Suppose the price of the ' + X + ' settles at ' + pp[1] + ' ' + plv(pp[1], Y) + ' per ' + X + ' (it was ' + pp[0] + '). What is the price of the ' + Y + ' now, in ' + pl(X) + ' per ' + Y + '?',
       cell: M.cell(inv, 0.005, [{ value: pp[1], why: 'That is the price of the ' + X + '. The price of the ' + Y + ' is its inverse: 1 ÷ ' + pp[1] + '.' }, { value: 1 / pp[0], why: 'That is the price of the ' + Y + ' before the change. Use the new rate: 1 ÷ ' + pp[1] + '.' }]), unit: pl(X) + ' per ' + Y, practice: '2.B', level: 'apply', d: 4 };
     return {
       type: 'shift', ctx: ctx.id, topic: ctx.topic,
@@ -255,7 +256,7 @@
         sh.l(z.H, z.F, X, Y),
         'The price of the ' + X + ' ' + (v > 0 ? 'rises: the ' + X + ' appreciates.' : 'falls: the ' + X + ' depreciates.'),
         'In the mirror market ' + curveText(mc, sh.dir, Y).toLowerCase() + ', so the ' + Y + ' ' + (v > 0 ? 'depreciates' : 'appreciates') + '.',
-        'At ' + pp[1] + ' ' + pl(Y) + ' per ' + X + ', one ' + Y + ' costs 1 ÷ ' + pp[1] + ' = ' + fx4(inv) + ' ' + pl(X) + ' (it was ' + fx4(1 / pp[0]) + '): the ' + Y + ' ' + (v > 0 ? 'depreciated' : 'appreciated') + '.'
+        'At ' + pp[1] + ' ' + plv(pp[1], Y) + ' per ' + X + ', one ' + Y + ' costs 1 ÷ ' + pp[1] + ' = ' + fx4(inv) + ' ' + plv(fx4(inv), X) + ' (it was ' + fx4(1 / pp[0]) + '): the ' + Y + ' ' + (v > 0 ? 'depreciated' : 'appreciated') + '.'
       ],
       answer: { curve: sh.curve, dir: sh.dir, value: v, mirror: mc, X: X, Y: Y, p1: pp[0], p2: pp[1], inverse: inv }, shock: sh.id
     };
@@ -271,15 +272,15 @@
     var spec = { kind: 'forex', names: { currency: X, other: Y }, do: ['label'] };
     var dirs = ['The ' + X + ' appreciated and the ' + Y + ' depreciated', 'The ' + X + ' depreciated and the ' + Y + ' appreciated', 'Both currencies appreciated', 'Neither changed in value: only the quantity changed'];
     var dWhy = [
-      up ? 'Right: one ' + X + ' now buys more ' + pl(Y) + ' (' + p2 + ' instead of ' + p1 + '), and so one ' + Y + ' buys fewer ' + pl(X) + '.' : 'The price of the ' + X + ' fell from ' + p1 + ' to ' + p2 + ' ' + pl(Y) + ': one ' + X + ' buys fewer ' + pl(Y) + ', a depreciation.',
-      !up ? 'Right: one ' + X + ' now buys fewer ' + pl(Y) + ' (' + p2 + ' instead of ' + p1 + '), and so one ' + Y + ' buys more ' + pl(X) + '.' : 'The price of the ' + X + ' rose from ' + p1 + ' to ' + p2 + ' ' + pl(Y) + ': one ' + X + ' buys more ' + pl(Y) + ', an appreciation.',
+      up ? 'Right: one ' + X + ' now buys more ' + pl(Y) + ' (' + p2 + ' instead of ' + p1 + '), and so one ' + Y + ' buys fewer ' + pl(X) + '.' : 'The price of the ' + X + ' fell from ' + p1 + ' to ' + p2 + ' ' + plv(p2, Y) + ': one ' + X + ' buys fewer ' + pl(Y) + ', a depreciation.',
+      !up ? 'Right: one ' + X + ' now buys fewer ' + pl(Y) + ' (' + p2 + ' instead of ' + p1 + '), and so one ' + Y + ' buys more ' + pl(X) + '.' : 'The price of the ' + X + ' rose from ' + p1 + ' to ' + p2 + ' ' + plv(p2, Y) + ': one ' + X + ' buys more ' + pl(Y) + ', an appreciation.',
       'Two currencies cannot both gain against each other: the price of one is the inverse of the price of the other.',
       'The price on the axis changed, and a currency’s price is its value.'
     ];
     var fx = function(x){ return M.fmt(x, 4); };
     return {
       type: 'axis', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>In the market for ' + pl(X) + ', the price of the ' + X + ' moves from <b>' + p1 + '</b> to <b>' + p2 + ' ' + pl(Y) + ' per ' + X + '</b>.</p>',
+      text: '<p>In the market for ' + pl(X) + ', the price of the ' + X + ' moves from <b>' + p1 + '</b> to <b>' + p2 + ' ' + plv(p2, Y) + ' per ' + X + '</b>.</p>',
       figure: { spec: spec },
       steps: [
         graphStep('graph', 'Label the market for ' + pl(X) + ': both axes and both curves (the menus under the graph).', spec, '4.A', 'The price of the ' + X + ' is in ' + pl(Y) + ' per ' + X + ', and the quantity is ' + pl(X) + ': this is the market for ' + pl(X) + '.'),
@@ -291,7 +292,7 @@
         'Vertical axis: price of the ' + X + ' (' + pl(Y) + ' per ' + X + '); horizontal axis: quantity of ' + pl(X) + '; demand slopes down, supply up.',
         'The price of the ' + X + ' ' + (up ? 'rose' : 'fell') + ', so the ' + X + (up ? ' appreciated' : ' depreciated') + ' and the ' + Y + (up ? ' depreciated' : ' appreciated') + '.',
         'Price of the ' + Y + ' = 1 ÷ ' + p2 + ' = ' + fx(inv) + ' ' + pl(X) + ' per ' + Y + '.',
-        'Cost = ' + A + ' ' + pl(X) + ' × ' + p2 + ' ' + pl(Y) + ' per ' + X + ' = ' + fx(cost) + ' ' + pl(Y) + '.'
+        'Cost = ' + A + ' ' + pl(X) + ' × ' + p2 + ' ' + plv(p2, Y) + ' per ' + X + ' = ' + fx(cost) + ' ' + pl(Y) + '.'
       ],
       answer: { p1: p1, p2: p2, inverse: inv, cost: cost, A: A, X: X, Y: Y }
     };
@@ -314,7 +315,7 @@
       [{ t: v > 0 ? ['Net exports rise, so AD shifts right', 'Net exports rise and AD shifts right'] : ['Net exports fall, so AD shifts left', 'Net exports fall and AD shifts left'], why: v > 0 ? 'A stronger currency makes exports pricier and imports cheaper: net exports fall.' : 'A weaker currency makes exports cheaper and imports pricier: net exports rise.' },
        { t: v > 0 ? ['Net exports fall, but AD does not change', 'Net exports fall; AD stays put'] : ['Net exports rise, but AD does not change', 'Net exports rise; AD stays put'], why: 'Net exports are a part of AD (C + I + G + X − M), so a change in them shifts AD.' },
        { t: v > 0 ? ['Net exports fall, so SRAS shifts left', 'Net exports fall and SRAS shifts left'] : ['Net exports rise, so SRAS shifts right', 'Net exports rise and SRAS shifts right'], why: 'Net exports are spending, so they move AD, not SRAS.' }]);
-    var price = { key: 'abroad', kind: 'num', label: 'A ' + H.adj + ' good sells for ' + A + ' ' + pl(X) + ' at home. The price of the ' + X + ' goes from ' + pp[0] + ' to ' + pp[1] + ' ' + pl(Y) + ' per ' + X + '. What does the good cost a buyer in ' + F.place + ' now, in ' + pl(Y) + '?',
+    var price = { key: 'abroad', kind: 'num', label: 'A ' + H.adj + ' good sells for ' + A + ' ' + pl(X) + ' at home. The price of the ' + X + ' goes from ' + pp[0] + ' to ' + pp[1] + ' ' + plv(pp[1], Y) + ' per ' + X + '. What does the good cost a buyer in ' + F.place + ' now, in ' + pl(Y) + '?',
       cell: M.cell(after, 0.005, [{ value: before, why: 'That is the price at the old rate. Use the new one: ' + A + ' × ' + pp[1] + '.' }, { value: A / pp[1], why: 'Dividing flips the ratio. The rate is ' + pl(Y) + ' per ' + X + ', so multiply: ' + A + ' × ' + pp[1] + '.' }]), unit: pl(Y), practice: '2.B', level: 'apply', d: 2 };
     return {
       type: 'nx', ctx: ctx.id, topic: ctx.topic,
