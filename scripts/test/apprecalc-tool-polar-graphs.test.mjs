@@ -94,3 +94,32 @@ test('polar-graphs: a planted wrong key is caught', () => {
   finally { model.generate = real; }
   assert.ok(check({ ...data(), curves: ['spiral'] }, loadMap()).some(e => /unknown curve/.test(e)));
 });
+
+/* Tools v2 (docs/tools-v2-pcalc-polar-graphs-brief.md): depth per kind, clean forms, every Explore curve's zeros and
+   pieces (r = 0 at the zeros the board marks; on a piece r keeps its sign and direction). */
+import { printProblems } from './apprecalc-tools-v2-print.mjs';
+test('polar-graphs v2: depth, clean forms and the Explore curves', () => {
+  const { M: M2, model: PG } = runtime('polar-graphs');
+  const g2 = (k, i) => PG.generate(M2.rng(i), { id: k, topic: 't', kind: k });
+  const strs = p => [p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, s.hint || '', ...(s.options || []), ...(s.why || []), ...((s.cell && s.cell.mistakes) || []).map(m => m.why)])];
+  const FLOOR = { convert: [150, 120], graph: [800, 200], rates: [1200, 150] }, bad = [];
+  for (const kind of PG.KINDS) {
+    const P = new Set(), A = new Set();
+    for (let i = 1; i <= 6000; i++) { const p = g2(kind, i); P.add(p.text + JSON.stringify(p.values)); A.add(JSON.stringify(p.steps.map(s => s.kind === 'choice' ? s.options[s.correct] : +(+s.cell.answer).toFixed(6)))); if (i <= 500) bad.push(...printProblems(strs(p)).map(x => `${kind} ${i}: ${x}`)); }
+    assert.ok(P.size >= FLOOR[kind][0], `${kind}: ${P.size} distinct problems`);
+    assert.ok(A.size >= FLOOR[kind][1], `${kind}: ${A.size} distinct answer sets`);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+  const d = JSON.parse(readFileSync(join(ROOT, 'precalculus', 'data', 'tools', 'polar-graphs.json'), 'utf8'));
+  assert.ok(d.curves.length >= 8 && d.curves.every(id => PG.PRESETS[id]));
+  for (const id of d.curves) {
+    const C = PG.curve(PG.PRESETS[id].spec);
+    for (const pc of PG.pieces(C)) for (let k = 1; k < 10; k++) {
+      const t = pc.a + (pc.b - pc.a) * k / 10, r = C.f(t), h = 1e-5, up = C.f(t + h) > C.f(t - h);
+      if (Math.abs(r) > 1e-6) assert.equal(Math.sign(r), pc.rs, `${id}: sign of r on a piece`);
+      assert.equal(up ? 1 : -1, pc.ds, `${id}: direction of r on a piece`);
+    }
+    // zeros: every sign change of r on [0, 2π) is a break of the curve
+    for (let i = 0; i < 2000; i++) { const a = i / 2000 * 2 * Math.PI, b = (i + 1) / 2000 * 2 * Math.PI; if (C.f(a) * C.f(b) < 0) assert.ok(C.breaks.some(x => x > a - 1e-9 && x < b + 1e-9), `${id}: a zero of r near ${a.toFixed(3)} is not a break`); }
+  }
+});

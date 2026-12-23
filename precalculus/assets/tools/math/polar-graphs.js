@@ -197,7 +197,11 @@
     rose: { name: 'Rose', spec: { fam: 'rose', a: 3, n: 3, trig: 'cos' } },
     limacon: { name: 'Limaçon', spec: { fam: 'limacon', a: 1, b: 2, trig: 'cos' } },
     cardioid: { name: 'Cardioid', spec: { fam: 'limacon', a: 2, b: 2, trig: 'cos' } },
-    circle: { name: 'Circle', spec: { fam: 'circle', a: 4, trig: 'cos' } }
+    circle: { name: 'Circle', spec: { fam: 'circle', a: 4, trig: 'cos' } },
+    rose4: { name: 'Rose', spec: { fam: 'rose', a: 3, n: 2, trig: 'sin' } },
+    dimpled: { name: 'Limaçon', spec: { fam: 'limacon', a: 3, b: 2, trig: 'cos' } },
+    loopsin: { name: 'Limaçon', spec: { fam: 'limacon', a: 1, b: -2, trig: 'sin' } },
+    circlesin: { name: 'Circle', spec: { fam: 'circle', a: 3, trig: 'sin' } }
   };
   var ORDER = ['rose', 'limacon', 'cardioid', 'circle'];
 
@@ -295,7 +299,7 @@
     var steps = [], tg = spec.trig, deg = c.f(kk * PI / 12 * PI / 180);
     var mist = [[deg, 'That reads ' + piText(kk) + ' as degrees. Use radians.']];
     if(spec.fam === 'rose') mist.unshift([spec.a * trigF(tg)(kk * PI / 12), 'That is $' + spec.a + '\\' + tg + '\\theta$: the angle inside is $' + spec.n + '\\theta = ' + piTex(spec.n * kk) + '$.']);
-    if(spec.fam === 'limacon') mist.unshift([spec.a * trigF(tg)(kk * PI / 12) + spec.b, 'The constant ' + spec.a + ' is added, not multiplied: $r = ' + spec.a + (spec.b < 0 ? ' - ' : ' + ') + Math.abs(spec.b) + '\\' + tg + '\\theta$.']);
+    if(spec.fam === 'limacon') mist.unshift([spec.a * trigF(tg)(kk * PI / 12) + spec.b, 'The constant ' + spec.a + ' is added, not multiplied: $r = ' + spec.a + (spec.b < 0 ? ' - ' : ' + ') + (Math.abs(spec.b) === 1 ? '' : Math.abs(spec.b)) + '\\' + tg + '\\theta$.']);
     steps.push(numStep('r', 'Find $r$ when $\\theta = ' + piTex(kk) + '$.', rv, mist, { practice: '1.B' }));
     var sol = ['$r\\left(' + piTex(kk) + '\\right) = ' + eTex(RE) + (RE.s === 1 ? '' : ' \\approx ' + n(rv)) + '$.'];
     if(spec.fam === 'rose'){
@@ -343,8 +347,8 @@
 
   /* The curves the rates drill uses: every break at a multiple of π/12. */
   var RATE_SPECS = [];
-  [2, 3, 4].forEach(function(a){ [2, 3].forEach(function(nn){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'rose', a: a, n: nn, trig: tg }); }); }); });
-  [[1, 2], [2, 4], [2, 2], [3, 3], [3, 2], [4, 2], [1, -2], [2, -2], [3, -1]].forEach(function(ab){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'limacon', a: ab[0], b: ab[1], trig: tg }); }); });
+  [1, 2, 3, 4, 5, 6].forEach(function(a){ [2, 3, 4, 5].forEach(function(nn){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'rose', a: a, n: nn, trig: tg }); }); }); });
+  [[1, 2], [2, 4], [2, 2], [3, 3], [3, 2], [4, 2], [1, -2], [2, -2], [3, -1], [1, 1], [1, 3], [2, 3], [3, 4], [4, 4], [5, 2], [5, 3], [1, -3], [2, -3], [3, -3], [4, -1], [4, -3], [5, -4]].forEach(function(ab){ ['cos', 'sin'].forEach(function(tg){ RATE_SPECS.push({ fam: 'limacon', a: ab[0], b: ab[1], trig: tg }); }); });
   /* Intervals [k1, k2]·π/12 inside one piece (r keeps its sign, r keeps
      rising or keeps falling), at least π/6 wide, r exact at both ends. */
   function rateIntervals(spec){
@@ -358,6 +362,8 @@
     });
     return out;
   }
+  // only curves with at least one interval of the right kind (a rose with many petals has pieces narrower than π/6)
+  RATE_SPECS = RATE_SPECS.filter(function(sp){ return rateIntervals(sp).length > 0; });
   GEN.rates = function(r){
     var spec = r.pick(RATE_SPECS), c = curve(spec), all = rateIntervals(spec);
     var neg = all.filter(function(iv){ return iv.piece.rs < 0; });
