@@ -160,3 +160,62 @@ Positions are even (25% each for four choices). No key echoes the stem more than
 
 Recounted, matches the briefs: formulary 17,856 / 11,697 / 16,990 / 2,749 distinct problems; reference cards from 900
 (triangle) to 19,304 (GCS). Practice feels endless per kind; the small answer sets (START 4, oxygen 5) are inherent.
+
+## Recheck (2026-12-23)
+
+Head `81e566491`. Ran: the two gen tests (20 pass), both sweeps at 390 and 1440, light and dark (1,488 and 1,114
+checks a width, 0 failures), my own pattern and depth scripts again (20,000 seeds a kind), the deep links, and the
+new shots by eye.
+
+### Must fix from round 1: all done
+1. `?rc=b<seed>`: the id is kept and built once burns.js is in (`reference-cards.html`); the page starts and the case
+   opens. Done.
+2. Vitals: "low" and "high" readings now lie outside both the card's row and the second chart by 10 (heart) or 6
+   (breathing); no "normal" breathing question for 6 to 12 months and no "high" one below 66 (seen: 68). Done.
+3. Key position: systolic floor key in the middle 49%, Rule of nines 52%, APGAR 36% (chance 50%). Done.
+4. Epinephrine: no lip swelling left in Give or hold (0 in 20,000); the airway findings are tight throat and hoarse
+   voice, wheezing, tongue swelling with a muffled voice and drooling, stridor. All are respiratory compromise under
+   the NIAID criterion. Done.
+5. Naloxone: the key reads "Ventilate, then give it IM by auto-injector, if your protocol carries one", and the
+   intranasal choice is never offered beside it (0 of 596 nose cases). Done.
+   The new distractor "Hold: no proof an opioid was taken" (offered 1,647 times, never keyed) is accurate as a wrong
+   answer: every case shows the evidence (a needle, a pill bottle, friends who say fentanyl) plus pinpoint pupils, and
+   naloxone is given on suspicion of an opioid overdose with depressed breathing, not on proof. In the "breathing
+   adequately" case it sits beside the right hold, but its reason is false, so it is not a second defensible answer.
+
+### New content: accurate
+- Glucose hold case: a diabetic confused after a fall, glucose 104 to 132 checked twice, swallows: "Hold: the blood
+  sugar is not low" with the head injury named as the other cause. Correct.
+- Night-wake story: in bed at 21:30, up normally at 01:55, woke unable to speak at 05:00: last known well 01:55.
+  Correct (the last time seen normal, not bedtime).
+- GCS band "Mild (13 to 15)": correct.
+- Stroke at 3 of 3: "over 70% chance; more than one: higher still". Correct and safe.
+- Who chip follows the finding ("Woman, 70 · headache, nausea" with furnace fumes). Charcoal give case no longer uses
+  sleeping pills. Oxygen "94 to 98%" everywhere. Child weights 15 to 24 kg. COPD SpO₂ 84 to 87. Meta says eight.
+- Give or hold: the "pick the lone Give" strategy now scores 19.6% (chance 25%); every give key has a give-worded
+  wrong choice beside it. Dose and route now uses the same drug's wrong doses and routes only.
+
+### Pictures
+Better: the nosebleed is drawn and its tag points at the nose; a sheet covers the legs so nothing runs past the
+stretcher; the GCS tab fills its right half with the E, V, M step buttons; the APGAR newborn has shading, ears and hair.
+
+### Remaining
+Must fix:
+1. **GCS, Arms M4 (withdraws): the hand is drawn apart from the arm.** At 1440 the patient's right hand floats about
+   30 px below the end of the forearm (shot `1440-light-g-8`); at 390 the hand falls under the "Arms M4" chip, so the
+   forearm ends with no hand. Fix in `nremt/assets/ref-v2.js` (the M4 posture): draw the hand at the forearm's end
+   point (same transform as the forearm), and add to the sweep's agree probe that each hand's centre is within a few
+   px of its forearm's end in every posture.
+
+Should fix:
+1. **Vitals "why" calls the second chart "PALS" for infant breathing 30 to 60.** PALS gives 30 to 53; 30 to 60 is the
+   EMT text's figure. Change the `PALS` row label in the why line to "the other common chart" (or "PALS and EMT
+   texts"), or use 30 to 53 for infants. The margins already hold either way.
+2. **Last known well: a text rule still works.** The key is the first time mentioned 75% of the time, and it is always
+   the third time from the end (100%): the last two times are always the discovery and the call (or arrival). That rule
+   matches the idea (discovery and 911 are never last known well), so it does not block, but a student can apply it
+   without reading. Add one story told out of order, e.g. "911 was called at 06:10 by her husband, who found her at
+   06:02. She was fine when he left for a run at 05:15; she went to bed at 22:00." (key 05:15, neither first nor third
+   from the end).
+
+Verdict: one must fix left (the detached hand). Everything else in round 1 is fixed and accurate.
