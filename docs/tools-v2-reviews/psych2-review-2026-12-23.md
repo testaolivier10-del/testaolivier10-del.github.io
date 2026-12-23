@@ -295,3 +295,34 @@ Should (wording, new questions):
 Everything else in the six new questions read as accurate and AP fit: numbers match the classic studies where one is
 copied (Cohen cold study, caregiver wounds, towel cards, Asch, the clown on a unicycle, the gorilla), consent and
 debriefing are stated where needed, and the refused claims are clearly refused.
+
+## Second recheck (2026-12-23)
+
+Head ca363ec7f. My own scripts again (models through `runtime()`), 2,000 seeds a type for each of the 12 Evidence
+builder questions (72,000 problems), every wrong source offered in B(i) and every wrong concept offered in B(ii)
+listed with the feedback shown for it, and read.
+
+**Evidence builder: PASS.** No concept or source is marked wrong while defensible, and no wrong-option feedback is
+false for the source it is shown on. The new links (top-down, perceptual set and schema on the wine; perceptual set on
+the trip sentence; selective attention, cognitive load and inattentional blindness on the phone, gorilla and alert
+sources; law of effect on tokens; endocrine on hassles and burnout; conditioned response on extinction and taste
+dislike; informational influence on the forum and the towel card; normative influence on the polarization study;
+social norm on Sherif; extrinsic motivation, self-determination and overjustification on the reward sources) are
+accurate and fit the AP course. Every `offFor` and `against` reason is true of its source, and `notOffered` keeps
+social norm out of the polarization sources. The three wordings are fixed. One borderline left for the owner, not
+blocking: `group-opinions` s2 (polarization) is still offered as not backing `conform`, now that its normative link
+says the students "wanted to fit in"; the result is views growing stronger, not answers matched to a group, so I
+accept it.
+
+**Diesel hum: PASS.** A ship's diesel engine at 50 or 60 Hz is a fair low source (the firing rate of a medium speed
+marine diesel sits in that range), well inside frequency theory.
+
+**Part E: FAIL on the tell asked about.** The doubled ", so" is gone (0 in 6,000), the verdicts are still two and two,
+and the key is the unique longest 30.1% of the time. But each wrong option is still built from a fixed set of stems
+(now three a kind), so the key is still the only free-written option, and every stem repeats the question's
+population word for word: in 58.9% of 6,000 problems the key is the only option that does not contain the population
+phrase from the question, so a student can pick it without reading. Fix: in `stepGeneral`, make one of the three
+wordings of each wrong option leave out `g.pop` (for example size: "Yes: with N people taking part, the sample is big
+enough to generalize."; flaw: "No: <flaw>, so the finding may not carry over."; misread when the key is No: "Yes: the
+people studied were exactly the group the question asks about."), or end every key with the population phrase, so
+that the population word is not a tell (target: the key is the only option without it at most 25% of the time).
