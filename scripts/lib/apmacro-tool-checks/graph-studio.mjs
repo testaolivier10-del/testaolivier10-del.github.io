@@ -42,10 +42,31 @@ export const SHIFTER = {
   'phillips:supply-shock-bad': [['SRPC', 'right']], 'phillips:natural-rate-down': [['LRPC', 'left']],
   'forex:foreign-buy-goods-up': [['D', 'right']], 'forex:foreign-tourism-down': [['D', 'left']], 'forex:home-rate-up': [['D', 'right']],
   'forex:home-buy-imports-up': [['S', 'right']], 'forex:home-buy-assets-abroad': [['S', 'right']], 'forex:home-income-up': [['S', 'right']],
-  'forex:foreign-income-up': [['D', 'right']]
+  'forex:foreign-income-up': [['D', 'right']],
+  // tools v2 depth pass (docs/tools-v2-apmacro-graph-studio-brief.md), from the same graph rules
+  'sd:income-inferior-up': [['D', 'left']], 'sd:sub-price-down': [['D', 'left']], 'sd:comp-price-down': [['D', 'right']],
+  'sd:expect-price-down': [['D', 'left']], 'sd:buyers-down': [['D', 'left']], 'sd:tastes-up': [['D', 'right']],
+  'sd:input-price-down': [['S', 'right']], 'sd:sellers-down': [['S', 'left']], 'sd:disaster': [['S', 'left']], 'sd:seller-expect-up': [['S', 'left']],
+  'adas:taxes-down': [['AD', 'right']], 'adas:gov-spending-down': [['AD', 'left']], 'adas:confidence-down': [['AD', 'left']],
+  'adas:wealth-up': [['AD', 'right']], 'adas:foreign-income-down': [['AD', 'left']], 'adas:interest-down': [['AD', 'right']],
+  'adas:interest-up': [['AD', 'left']], 'adas:expectations-up': [['AD', 'right']], 'adas:transfers-up': [['AD', 'right']],
+  'adas:wages-down': [['SRAS', 'right']], 'adas:supply-shock-bad': [['SRAS', 'left']], 'adas:expected-inflation-up': [['SRAS', 'left']],
+  'adas:subsidy-up': [['SRAS', 'right']], 'adas:input-price-down': [['SRAS', 'right']], 'adas:capacity-down': [['LRAS', 'left'], ['SRAS', 'left']],
+  'money:rr-up': [['MS', 'left']], 'money:discount-down': [['MS', 'right']], 'money:income-down': [['MD', 'left']],
+  'lf:deficit-down': [['DLF', 'left']], 'lf:invest-down': [['DLF', 'left']],
+  'phillips:supply-shock-good': [['SRPC', 'left']],
+  'forex:abroad-rate-up': [['S', 'right']], 'forex:foreign-buy-goods-down': [['D', 'left']], 'forex:foreign-income-down': [['D', 'left']],
+  'forex:home-buy-imports-down': [['S', 'left']], 'forex:foreign-tourism-up': [['D', 'right']], 'forex:home-inflation-up': [['D', 'left'], ['S', 'right']]
 };
 /* Accepted second keys (a deficit drawn as less saving). */
-const ALT = { 'lf:deficit-up': [[['SLF', 'left']]] };
+const ALT = { 'lf:deficit-up': [[['SLF', 'left']]], 'lf:deficit-down': [[['SLF', 'right']]],
+  // a capital flow can be drawn on either side of the currency market (docs/apmacro-needs-author.md macro-lean3-v2)
+  'forex:home-rate-up': [[['S', 'left']]], 'forex:abroad-rate-up': [[['D', 'left']]],
+  'forex:home-inflation-up': [[['D', 'left']], [['S', 'right']]] };
+/* The result of two shifts together, where the graph rules give it: long-run growth (LRAS and SRAS together, AD
+   unchanged) and faster inflation at home (the currency's value; the quantity depends on the sizes). */
+const MULTI = { 'adas:LRAS-right+SRAS-right': { 'price level': 'down', output: 'up' }, 'adas:LRAS-left+SRAS-left': { 'price level': 'up', output: 'down' },
+  'forex:D-left+S-right': { 'value of the currency': 'down' } };
 /* The result of one shift: [vertical axis, horizontal axis]. */
 const OUT = {
   sd: { D: { right: ['up', 'up'], left: ['down', 'down'] }, S: { right: ['down', 'up'], left: ['up', 'down'] }, words: ['price', 'quantity'] },
@@ -57,6 +78,7 @@ const OUT = {
   forex: { D: { right: ['up', 'up'], left: ['down', 'down'] }, S: { right: ['down', 'up'], left: ['up', 'down'] }, words: ['value of the currency', 'quantity of the currency'] }
 };
 function expectOutcome(graph, shifts) {
+  if (shifts.length > 1) return MULTI[graph + ':' + shifts.map(x => x.curve + '-' + x.dir).join('+')] || null;
   if (shifts.length !== 1) return null;
   const t = OUT[graph] && OUT[graph][shifts[0].curve] && OUT[graph][shifts[0].curve][shifts[0].dir];
   if (!t) return null;
@@ -174,7 +196,7 @@ export function recheck(p, ctx, w, data) {
       if (s.task === 'shift') {
         const key = sc.shifts[0], cs = G.KINDS[sc.graph].curves.map(c => c.id).filter(c => !sc.shifts.some(x => x.curve === c));
         const back = { ...k, shifts: { ...k.shifts, [key.curve]: -k.shifts[key.curve] } }, qb = pt(back);
-        if (qb.ok || !/right curve/.test(qb.note)) bad(`the backwards shift of ${key.curve} is not named`);
+        if (qb.ok || (sc.shifts.length === 1 && !/right curve/.test(qb.note))) bad(`the backwards shift of ${key.curve} is not named`);
         for (const c of cs) {
           if ((sc.alt || []).some(a => a.some(x => x.curve === c))) continue;
           const wrong = { ...k, shifts: { [c]: 1 } }, qw = pt(wrong);
@@ -198,9 +220,11 @@ export function recheck(p, ctx, w, data) {
       const want = expectOutcome(sc.graph, (spec.key || {}).shifts || []);
       if (!want) bad('no independent outcome for this shift');
       else if (!sameObj(s.keys[s.correct], want)) bad(`the result key ${JSON.stringify(s.keys[s.correct])} is not the economics ${JSON.stringify(want)}`);
-      if (!sameObj(s.keys[s.correct], G.outcome(spec, G.keyOffsets(spec)))) bad('the result key disagrees with the graph');
+      { const g0 = G.outcome(spec, G.keyOffsets(spec)) || {}, ind = G.indeterminate(spec, spec.key.shifts); ind.forEach(x => delete g0[x]); if (!sameObj(s.keys[s.correct], g0)) bad('the result key disagrees with the graph'); }
       if (s.keys.filter(x => sameObj(x, s.keys[s.correct])).length !== 1) bad('two result options say the same');
-      if (s.options[s.correct] !== GS.outcomeText(sc.graph, want, spec.names)) bad('the right option does not read as the outcome');
+      if (s.options[s.correct] !== GS.outcomeText(sc.graph, want, spec.names, s.vocab)) bad('the right option does not read as the outcome');
+      // each axis's key value is in exactly two of the four options (no vote finds the key)
+      if (s.keys.length === 4) for (const w of Object.keys(want)) if (s.keys.filter(x => x[w] === want[w]).length !== 2) bad(`the ${w} of the key is in ${s.keys.filter(x => x[w] === want[w]).length} options, not 2`);
     }
     if (s.key === 'move') {
       const right = s.options[s.correct];

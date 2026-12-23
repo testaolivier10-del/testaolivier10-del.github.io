@@ -105,40 +105,62 @@
     'quantity of reserves': 'the quantity of reserves', 'policy rate': 'the policy rate',
     'quantity of loanable funds': 'the quantity of loanable funds', 'real interest rate': 'the real interest rate',
     'unemployment rate': 'the unemployment rate', 'inflation rate': 'the inflation rate', 'quantity of the currency': 'the quantity of {cur}s traded' };
-  var VERB = { up: 'rises', down: 'falls', same: 'stays the same' };
-  function phrase(word, d, names){
-    var cur = names && names.currency || 'currency';
-    if(word === 'value of the currency') return d === 'up' ? 'the ' + cur + ' appreciates' : d === 'down' ? 'the ' + cur + ' depreciates' : 'the value of the ' + cur + ' stays the same';
-    return fill(NOUN[word] || ('the ' + word), { cur: cur }) + ' ' + VERB[d];
+  /* The verbs of a result statement. One set is drawn per problem (vocab, an index), so the four options of a result
+     step never differ only by how long "stays the same" is against "rises" (tools v2 depth pass: the length guessers
+     found the key 50% of the time on the reserve and Phillips graphs, where one axis keeps its value). */
+  var VOCAB = [
+    { up: 'rises', down: 'falls', same: 'stays the same' },
+    { up: 'increases', down: 'decreases', same: 'stays put' },
+    { up: 'moves up', down: 'moves down', same: 'stays put' },
+    { up: 'goes up', down: 'goes down', same: 'is unchanged' },
+    { up: 'is higher', down: 'is lower', same: 'is the same' }
+  ];
+  // the drawn set: the second (all three verbs nine letters) twice as often, so no length rank finds the key
+  var VOCAB_DRAW = [0, 1, 1, 2, 3, 4];
+  var VERB = VOCAB[0];
+  function phrase(word, d, names, vocab){
+    var cur = names && names.currency || 'currency', V = VOCAB[vocab || 0] || VERB;
+    if(word === 'value of the currency') return d === 'up' ? 'the ' + cur + ' appreciates' : d === 'down' ? 'the ' + cur + ' depreciates' : 'the value of the ' + cur + ' ' + V.same;
+    return fill(NOUN[word] || ('the ' + word), { cur: cur }) + ' ' + V[d];
   }
   // The y word first (price, then quantity), as readers expect it said.
   function order(graph){ var o = GR().KINDS[graph].out; return o ? [o.y, o.x] : []; }
-  function outcomeText(graph, o, names){
+  function outcomeText(graph, o, names, vocab){
     var ws = order(graph).filter(function(w){ return o && o[w]; });
-    return cap(ws.map(function(w){ return phrase(w, o[w], names); }).join(' and ')) + '.';
+    return cap(ws.map(function(w){ return phrase(w, o[w], names, vocab); }).join(' and ')) + '.';
   }
   function same(a, b){ return Object.keys(a).every(function(k){ return a[k] === b[k]; }) && Object.keys(b).every(function(k){ return a[k] === b[k]; }); }
-  /* Four statements about E2 against E1: the key and the three nearest
-     slips (one axis read backwards, the other, both). */
-  function outcomeChoice(r, graph, o, names){
-    var ws = order(graph), flip = { up: 'down', down: 'up', same: 'up' };
-    var cand = [];
-    function add(x){ if(!cand.some(function(c){ return same(c, x); }) && !same(x, o)) cand.push(x); }
-    var a = {}, b = {}, c = {};
-    ws.forEach(function(w, i){ a[w] = i === 0 ? flip[o[w]] : o[w]; b[w] = i === 1 ? flip[o[w]] : o[w]; c[w] = flip[o[w]]; });
-    add(a); add(b); add(c);
-    // When an axis stays the same, the slips are moving it either way.
-    ['up', 'down', 'same'].forEach(function(d0){ ['up', 'down', 'same'].forEach(function(d1){ var x = {}; x[ws[0]] = d0; x[ws[1]] = d1; add(x); }); });
-    var keys = [o].concat(cand.slice(0, 3)), order2 = M.shuffle(r, keys.map(function(k, i){ return i; }));
+  /* The options of a result step: the key and three slips. With two axes, each axis's key value is in exactly two
+     of the four options (one slip reads that axis wrong, one the other, one both with the same wrong values, each drawn at random),
+     so no axis or vote finds the key; with one axis graded (two curves moved, the other axis left to their sizes)
+     the three directions. vocab: the verb set (VOCAB). */
+  var DIRS3 = ['up', 'down', 'same'];
+  function outcomeChoice(r, graph, o, names, vocab){
+    var ws = order(graph).filter(function(w){ return o && o[w]; }), keys;
+    // a moving axis is read backwards; an axis that keeps its value is read as moving, either way at random
+    var other = function(d){ return d === 'up' ? 'down' : d === 'down' ? 'up' : (r() < 0.5 ? 'up' : 'down'); };
+    if(ws.length === 1){ keys = DIRS3.map(function(d){ var x = {}; x[ws[0]] = d; return x; }); }
+    else {
+      var a = {}, b = {}, c = {};
+      a[ws[0]] = other(o[ws[0]]); a[ws[1]] = o[ws[1]];
+      b[ws[0]] = o[ws[0]]; b[ws[1]] = other(o[ws[1]]);
+      // the slip that reads both axes wrong shares each wrong value with one of the others, so every option's parts
+      // turn up equally often elsewhere (a vote over the parts ties)
+      c[ws[0]] = a[ws[0]]; c[ws[1]] = b[ws[1]];
+      keys = [o, a, b, c];
+    }
+    var order2 = M.shuffle(r, keys.map(function(k, i){ return i; }));
     keys = order2.map(function(i){ return keys[i]; });
-    var correct = keys.indexOf(o), dir = function(w, d){ return w === 'value of the currency' ? (d === 'up' ? 'higher' : d === 'down' ? 'lower' : 'the same') : d === 'up' ? 'higher' : d === 'down' ? 'lower' : 'the same'; };
-    var axisOf = function(w){ return w === ws[0] ? 'vertical' : 'horizontal'; };
+    var correct = -1; keys.forEach(function(k, i){ if(same(k, o)) correct = i; });
+    var dir = function(d){ return d === 'up' ? 'higher' : d === 'down' ? 'lower' : 'the same'; };
+    var axisOf = function(w){ return w === order(graph)[0] ? 'vertical' : 'horizontal'; };
+    var nameOf = function(w){ var cur = (names && names.currency) || 'currency'; return w === 'value of the currency' ? 'the value of the ' + cur : fill(NOUN[w] || ('the ' + w), { cur: cur }); };
     return {
-      options: keys.map(function(k){ return outcomeText(graph, k, names); }), keys: keys, correct: correct,
+      options: keys.map(function(k){ return outcomeText(graph, k, names, vocab); }), keys: keys, correct: correct, vocab: vocab || 0,
       why: keys.map(function(k){
-        if(k === o) return 'Yes. Follow the dashed lines from E2 to each axis: ' + outcomeText(graph, o, names).replace(/\.$/, '').toLowerCase() + '.';
+        if(same(k, o)) return 'Yes. Follow the dashed lines from E2 to each axis: ' + outcomeText(graph, o, names, vocab).replace(/\.$/, '').toLowerCase() + '.';
         var w = ws.filter(function(x){ return k[x] !== o[x]; })[0];
-        return 'Read the ' + axisOf(w) + ' axis again: at E2 ' + fill(NOUN[w] || ('the ' + w), { cur: (names && names.currency) || 'currency' }).replace(/^the /, 'the ') + (w === 'value of the currency' ? ' (the value of the ' + ((names && names.currency) || 'currency') + ')' : '') + ' is ' + dir(w, o[w]) + ' than at E1' + (o[w] === 'same' ? '' : '') + '.';
+        return 'Read the ' + axisOf(w) + ' axis again: at E2 ' + nameOf(w) + ' is ' + dir(o[w]) + ' than at E1.';
       })
     };
   }
@@ -210,16 +232,42 @@
     point: 'Tap the graph, then drag or use the arrow keys.'
   };
 
+  /* A start offset for each curve (whole steps, spec.start): supply and demand pairs move apart or together, AD-AS
+     and the Phillips curves move as one (the economy still starts at its long-run equilibrium), the PPC sits a step
+     in or at its usual place. Null for the reserve market. */
+  function startOf(r, graph){
+    var o = {}, k = function(){ return Math.floor(r() * 3) - 1; };
+    if(graph === 'reserves') return null;
+    if(graph === 'ppc'){ var p = r() < 0.5 ? -1 : 0; if(p) o.PPC = p; return p ? o : null; }
+    if(graph === 'adas'){ var a = k(); if(!a) return null; o.AD = a; o.SRAS = a; o.LRAS = a; return o; }
+    if(graph === 'phillips'){ var b = k(); if(!b) return null; o.SRPC = b; o.LRPC = b; return o; }
+    var ids = GR().KINDS[graph].curves.map(function(c){ return c.id; });
+    ids.forEach(function(c){ var v = k(); if(v) o[c] = v; });
+    return Object.keys(o).length ? o : null;
+  }
   function generate(r, ctx, type, data){
     var types = typesOf(ctx, data);
     if(!types.length) throw new Error('graph-studio: context ' + ctx.id + ' has no scenarios');
     if(!type || types.indexOf(type) < 0) type = r.pick(types);
-    var sc = r.pick(poolOf(ctx, type, data)), G = GR();
+    var pool = poolOf(ctx, type, data), G = GR();
+    // Shift or movement: the four answers (a shift of either curve, a movement along either) come up equally often,
+    // whatever the pool's mix, so no answer is a safe guess (tools v2 depth pass).
+    if(type === 'move'){
+      var cls = function(x){ return x.along ? 'along:' + x.along : 'shift:' + x.shifts[0].curve; }, cs = [];
+      pool.forEach(function(x){ if(cs.indexOf(cls(x)) < 0) cs.push(cls(x)); });
+      var want = r.pick(cs.sort()); pool = pool.filter(function(x){ return cls(x) === want; });
+    }
+    var sc = r.pick(pool);
     var w = namesFor(sc.graph, r, data), words = w.words;
     var tasks = tasksOf(sc, type), does = doOf(tasks);
     // A movement-along problem has no graph task: its graph is only shown.
     var spec = specOf(sc, w, does);
     var alts = (sc.alt || []).map(function(a){ return specOf(sc, w, spec.do, a); });
+    // Where the curves start (tools v2 depth pass): a drawn problem starts its curves a step off the middle, so E1,
+    // and the E2 to mark, sit in a new place (never on the reserve market, whose supply must cross on the flat part,
+    // nor for a point to place).
+    var st = type !== 'move' && !sc.point ? startOf(r, sc.graph) : null;
+    if(st){ spec.start = st; alts.forEach(function(a){ a.start = st; }); }
     var k = G.KINDS[sc.graph], setting = fill(sc.setting || (data.settings && data.settings[sc.graph]) || '', words);
     var cause = fill(sc.cause, words);
     var text = '<p>' + (setting ? '<b>' + esc(setting) + '</b> ' : '') + esc(cause) + '</p>';
@@ -227,8 +275,8 @@
     tasks.forEach(function(t){
       var s = { key: t, practice: PRACTICE[t], level: t === 'labels' ? 'recall' : 'apply' };
       if(t === 'outcome'){
-        var oc = outcomeChoice(r, sc.graph, spec.key.outcome, spec.names);
-        s.kind = 'choice'; s.label = LABELS.outcome; s.options = oc.options; s.keys = oc.keys; s.correct = oc.correct; s.why = oc.why;
+        var oc = outcomeChoice(r, sc.graph, spec.key.outcome, spec.names, r.pick(VOCAB_DRAW));
+        s.kind = 'choice'; s.label = LABELS.outcome; s.options = oc.options; s.keys = oc.keys; s.correct = oc.correct; s.why = oc.why; s.vocab = oc.vocab;
       } else if(t === 'move'){
         var mc = moveChoice(sc, words);
         s.kind = 'choice'; s.label = LABELS.move; s.options = mc.options; s.keys = mc.keys; s.correct = mc.correct; s.why = mc.why; s.fixed = true;
@@ -284,7 +332,7 @@
   }
 
   M.register('graphStudio', {
-    GRAPHS: GRAPHS, SHORT: SHORT, FREE: FREE, TYPES: TYPES, PRACTICE: PRACTICE, ALONG: ALONG,
+    GRAPHS: GRAPHS, SHORT: SHORT, VOCAB: VOCAB, startOf: startOf, FREE: FREE, TYPES: TYPES, PRACTICE: PRACTICE, ALONG: ALONG,
     fill: fill, namesFor: namesFor, specOf: specOf, keyResponse: keyResponse, keyPoint: keyPoint,
     outcomeText: outcomeText, outcomeChoice: outcomeChoice, moveChoice: moveChoice, phrase: phrase,
     tasksOf: tasksOf, doOf: doOf, poolOf: poolOf, typesOf: typesOf, generate: generate, linked: linked
