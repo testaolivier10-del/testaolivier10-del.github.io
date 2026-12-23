@@ -78,7 +78,7 @@ export function recheck(p, c, w, errs) {
   } else if (p.type === 'tracts') {
     const V = g.values, cls = g.classes, A = g.A, TR = model.TR;
     need(V.length === 33 && TR.length === 33, 'not 33 tracts');
-    need(cls.every((k, i) => !i || k.lo === cls[i - 1].hi + model.TVARS[g.variable].step) && cls[0].lo <= Math.min(...V) && cls[3].hi >= Math.max(...V), 'the classes leave a gap or miss a value');
+    need(cls.every(k => k.lo <= k.hi) && cls.every((k, i) => !i || k.lo === cls[i - 1].hi + model.TVARS[g.variable].step) && cls[0].lo <= Math.min(...V) && cls[3].hi >= Math.max(...V), 'the classes leave a gap or miss a value');
     const ac = cls.findIndex(k => V[A - 1] >= k.lo && V[A - 1] <= k.hi);
     need(right(stepOf(p, 'read')) === cls[ac].label, `read key "${right(stepOf(p, 'read'))}" is not ${cls[ac] && cls[ac].label}`);
     const rr = r2(V, TR.map(t => t.ring)), rs = r2(V.slice(1), TR.slice(1).map(t => t.sec));

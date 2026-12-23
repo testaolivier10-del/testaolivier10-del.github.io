@@ -1,76 +1,118 @@
-/* City lab (human-geography/assets/tools/city-lab.js). OWNED BY THIS TOOL ONLY (builder T4).
-   Ring colors are the plot's series colors (--hug-s1 to s4), so a ring and its
-   bid-rent line always match; every ring also carries its number, and the key
-   names it. City model zones use a light qualitative set with dark numbers. */
-.cl-svg,.cl-qfig,.cl-leg,.cl-pic{--cl-land:#F3EEE2;--cl-edge:#6E6A63;--cl-ink:#1B1B1B;--cl-tag:#FFFFFF;--cl-river:#6FA8C7;--cl-road:#5B6670;
-  --cl-z1:#0B4F5A;--cl-z2:#F2B48A;--cl-z3:#F7DDB0;--cl-z4:#CFE3D6;--cl-z5:#A7D9E0;--cl-z6:#E2C7E0;--cl-z7:#F5C6B8;--cl-z8:#E8E4D8;--cl-z9:#C9C2B4;--cl-on:#0B4F5A;--cl-hex:rgba(11,79,90,.10);}
-:root[data-theme="dark"] .cl-svg,:root[data-theme="dark"] .cl-qfig,:root[data-theme="dark"] .cl-leg,:root[data-theme="dark"] .cl-pic{--cl-land:#2A2F2E;--cl-edge:#8D958F;--cl-ink:#F1F1EE;--cl-tag:#1B2021;--cl-river:#4D86A6;--cl-road:#A9B4BE;
-  --cl-z1:#8CCFD9;--cl-z2:#7A4A2C;--cl-z3:#6B5A35;--cl-z4:#2F5240;--cl-z5:#1E5C66;--cl-z6:#553B54;--cl-z7:#6A3F33;--cl-z8:#3A3A33;--cl-z9:#4B4840;--cl-on:#8CCFD9;--cl-hex:rgba(140,207,217,.14);}
-.cl-card{display:grid;gap:14px;}
-.cl-fig{display:flex;flex-direction:column;gap:8px;}
-.cl-pic{position:relative;min-height:320px;height:min(62vh,560px);overflow:hidden;}
-.cl-pic.is-scroll{overflow-y:auto;}
-.ls-root .cl-fig{flex:1 1 auto;min-height:0;height:100%;}
-.ls-root .cl-pic{flex:1 1 auto;height:auto;min-height:280px;}
-.cl-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
-.cl-split{display:flex;gap:12px;height:100%;align-items:center;}
-.cl-split.is-stack{flex-direction:column;gap:8px;align-items:stretch;}
-.cl-ringsvg{flex:0 0 44%;width:44%;}
-.cl-split.is-stack .cl-ringsvg{width:100%;flex:none;}
-.cl-plotbox{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;}
-.cl-plotbox .hug-plot{width:100%;height:100%;max-height:100%;}
-.cl-qfig{margin:0;} .cl-qfig .hug-plot{width:100%;height:auto;}
-.cl-grp[hidden],.cl-row[hidden],.bt-ctl[hidden]{display:none;}
-.cl-grp{display:flex;flex-direction:column;gap:10px;}
-.cl-ctl{display:flex;flex-direction:column;gap:12px;}
-.cl-chips{display:flex;gap:8px;flex-wrap:wrap;}
-.cl-lbl{margin:0 0 6px;font:700 var(--ls-s,14px)/1.3 var(--font-ui);color:var(--muted);}
-.ls-root .cl-chips .tchip[aria-pressed=true],.cl-chips .tchip[aria-pressed=true]{background:var(--cink);color:var(--paper);}
-.cl-chips .tchip[hidden]{display:none;}
-.cl-tipslot{height:52px;}
-.cl-band{stroke:var(--cl-edge);stroke-width:1;}
-.cl-band.s1{fill:var(--hug-s1,#094953);fill-opacity:.55;} .cl-band.s2{fill:var(--hug-s2,#C24E00);fill-opacity:.45;} .cl-band.s3{fill:var(--hug-s3,#009E73);fill-opacity:.4;} .cl-band.s4{fill:var(--hug-s4,#A8508A);fill-opacity:.35;}
-.cl-market{fill:var(--cl-ink);stroke:var(--cl-tag);stroke-width:2;}
-.cl-river{stroke:var(--cl-river);stroke-width:7;stroke-linecap:round;opacity:.5;} .cl-river.is-top{opacity:.9;stroke-width:3;}
-.cl-num circle{fill:var(--cl-tag);stroke:var(--cl-ink);stroke-width:1.4;} .cl-num text{font:800 13px var(--font-ui);fill:var(--cl-ink);}
-.cl-tag rect{fill:var(--cl-tag);stroke:var(--cl-ink);stroke-width:1.4;} .cl-tag text{font:800 12.5px var(--font-ui);fill:var(--cl-ink);}
-.cl-z{stroke:var(--cl-edge);stroke-width:1.2;}
-.cl-z.z1{fill:var(--cl-z1);} .cl-z.z2{fill:var(--cl-z2);} .cl-z.z3{fill:var(--cl-z3);} .cl-z.z4{fill:var(--cl-z4);} .cl-z.z5{fill:var(--cl-z5);} .cl-z.z6{fill:var(--cl-z6);} .cl-z.z7{fill:var(--cl-z7);} .cl-z.z8{fill:var(--cl-z8);} .cl-z.z9{fill:var(--cl-z9);}
-.cl-road{fill:none;stroke:var(--cl-road);stroke-linecap:round;}
-.cl-ringroad{fill:none;stroke:var(--cl-road);stroke-width:5;}
-.cl-sea{fill:var(--cl-river);opacity:.7;}
-.cl-hex{fill:var(--cl-hex);stroke:var(--cl-on);stroke-width:1.3;}
-.cl-cp{fill:var(--cl-tag);stroke:var(--cl-edge);stroke-width:1.3;} .cl-cp.is-on{fill:var(--cl-on);stroke:var(--cl-on);}
-.cl-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 13px/1.3 var(--font-ui);color:var(--ink);}
-.cl-legend li{display:flex;align-items:center;gap:6px;}
-.cl-sw{flex:none;display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--cl-edge);}
-.cl-sw.s1{background:var(--hug-s1,#094953);} .cl-sw.s2{background:var(--hug-s2,#C24E00);} .cl-sw.s3{background:var(--hug-s3,#009E73);} .cl-sw.s4{background:var(--hug-s4,#A8508A);}
-.cl-sw.is-cp{border-radius:50%;background:var(--cl-on);} .cl-sw.is-cpoff{border-radius:50%;background:var(--cl-tag);} .cl-sw.is-hex{background:var(--cl-hex);border-color:var(--cl-on);}
-.cl-sw.is-dash{width:0;height:14px;border:0;border-left:2px dashed var(--ink);border-radius:0;}
-.cl-note{margin:4px 0 0;}
-.cl-keys{display:grid;gap:10px;} .cl-keys.is-two{grid-template-columns:1fr 1fr;}
-@media (max-width:640px){ .cl-keys.is-two{grid-template-columns:1fr;} }
-.cl-key-h{margin:0 0 4px;font:800 13.5px var(--font-ui);}
-.cl-key ol{margin:0;padding-left:1.6em;font:600 13px/1.4 var(--font-ui);}
-.ls-root .cl-legend,.ls-root .cl-note,.ls-root .cl-keys{padding-right:46px;}
-.cl-grid{stroke:var(--line,#ddd);stroke-width:1;}
-.cl-axis{fill:none;stroke:var(--cl-ink);stroke-width:1.4;}
-.cl-tick{font:600 12px var(--font-ui);fill:var(--cl-ink);}
-.cl-bar{fill:var(--cl-z5);stroke:var(--cl-on);stroke-width:1.2;}
-.cl-rule{fill:none;stroke:var(--hug-s2,#D55E00);stroke-width:2.4;stroke-dasharray:6 4;}
-.cl-ruledot{fill:var(--hug-s2,#D55E00);stroke:var(--cl-tag);stroke-width:1.5;}
-.cl-sw.is-bar{background:var(--cl-z5);border-color:var(--cl-on);} .cl-sw.is-rule{border-radius:50%;background:var(--hug-s2,#D55E00);}
-.cl-lead{stroke:var(--cl-ink);stroke-width:1.2;fill:none;} .cl-leaddot{fill:var(--cl-ink);}
-/* City models, second pass (2026-11-10): numbers name their zone on tap;
-   one line under the drawing, the full key behind All zones. */
-.cl-num.is-tap{cursor:pointer;}
-.cl-num.is-cur circle{fill:#094953;stroke:var(--cl-tag);}
-.cl-z.is-cur{stroke:var(--cl-ink);stroke-width:3px !important;}
-.cl-zline{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1.35 var(--font-ui);color:var(--cink);}
-.cl-zline.is-hint{font-weight:600;color:var(--muted);}
-.cl-zn{display:inline-block;width:26px;height:26px;border-radius:50%;background:#094953;color:#fff;font:800 13px/26px var(--font-ui);text-align:center;}
-.cl-zm{font-weight:600;color:var(--muted);}
-.cl-allz summary{cursor:pointer;font:700 13px/1.3 var(--font-ui);color:var(--muted);min-height:32px;display:flex;align-items:center;}
-.cl-allz[open] summary{margin-bottom:6px;}
-.cl-num.is-cur text{fill:#fff;}
-.cl-allz{text-align:center;} .cl-allz summary{justify-content:center;} .cl-allz .cl-keys{text-align:left;}
+/* City lab (tools v2: docs/tools-v2-aphug-city-lab-brief.md). Explore (.clx-*) and the Test yourself figures.
+   One color per idea: shops and offices deep red, apartments orange, houses gold, farms green; travel blue, the
+   city's edge purple, density teal; tract classes light to dark teal; smart growth teal, sprawl orange; gains green,
+   costs orange, long-time residents brown, newcomers blue. Drawn at the page's pixel size: text stays 12 to 14 px. */
+.clx,.clx-qfig{--cl-paper:#F4F0E6;--cl-ink:#22201C;--cl-card:#FFFDF7;--cl-farm:#DCE6C4;--cl-field:#BFD39A;--cl-edge:rgba(60,52,40,.45);
+  --cl-core:#A63A2E;--cl-flats:#D9822B;--cl-houses:#E6C25A;--cl-travel:#2E6FAE;--cl-edgeline:#7B3FA0;--cl-dens:#0E7C86;
+  --cl-c0:#E3F1F2;--cl-c1:#9ED0D4;--cl-c2:#3F97A3;--cl-c3:#0E4E5A;--cl-smart:#0E7C86;--cl-sprawl:#C2551B;--cl-gain:#2E7D32;--cl-cost:#C2551B;
+  --cl-old:#8A5A2B;--cl-new:#2E6FAE;--cl-water:#B9D7EA;--cl-sky:#EAF2F6;--cl-wall:#E8D9BE;--cl-fixed:#CFE3D3;}
+.clx{display:flex;flex-direction:column;gap:8px;--cz:var(--cl-card);}
+:root[data-theme="dark"] .clx,:root[data-theme="dark"] .clx-qfig{--cl-paper:#1D2224;--cl-ink:#ECE8DE;--cl-card:#262B2D;--cl-farm:#2F3A26;--cl-field:#44552F;--cl-edge:rgba(230,222,205,.38);
+  --cl-core:#F08A70;--cl-flats:#F2A65A;--cl-houses:#E9CB6B;--cl-travel:#79AEE6;--cl-edgeline:#D29BF2;--cl-dens:#7FD3DB;
+  --cl-c0:#23393C;--cl-c1:#2F6F78;--cl-c2:#55AEB9;--cl-c3:#B5E6EC;--cl-smart:#7FD3DB;--cl-sprawl:#FF9A6B;--cl-gain:#7ED38A;--cl-cost:#FF9A6B;
+  --cl-old:#D6A374;--cl-new:#79AEE6;--cl-water:#1F4660;--cl-sky:#1B2A33;--cl-wall:#4A4235;--cl-fixed:#2E4A38;}
+.clx-scene{position:relative;flex:none;width:100%;min-height:440px;border-radius:14px;overflow:hidden;background:var(--cl-paper);color:var(--cl-ink);}
+.clx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.clx-svg text,.clx-qfig text{font-family:var(--font-ui);font-weight:800;fill:var(--cl-ink);}
+.clx-fade{position:absolute;inset:0;pointer-events:none;background:var(--cl-paper);opacity:0;}
+.clx-fade.is-on{animation:clx-fade .3s ease-out;}
+@keyframes clx-fade{from{opacity:.8}to{opacity:0}}
+.clx-paper{fill:var(--cl-paper);}
+.clx-axis{fill:none;stroke:var(--cl-ink);stroke-opacity:.5;stroke-width:1.4;}
+.clx-axt,.clx-tick,.clx-legt,.clx-legi,.clx-formh{font-weight:800 !important;}
+.clx-legt{font-weight:900 !important;}
+.clx-tl{stroke:var(--cl-ink);stroke-opacity:.45;stroke-width:2;} .clx-tlm{fill:var(--cl-ink);opacity:.5;}
+.clx-tlab{font-weight:900 !important;} .clx-tlab.is-sprawl{fill:var(--cl-sprawl) !important;} .clx-tlab.is-smart{fill:var(--cl-smart) !important;}
+/* the growing city */
+.clx-farm{fill:var(--cl-farm);} .clx-field{fill:var(--cl-field);opacity:.8;}
+.clx-band.is-core{fill:color-mix(in srgb,var(--cl-core) 28%,var(--cl-paper));} .clx-band.is-flats{fill:color-mix(in srgb,var(--cl-flats) 26%,var(--cl-paper));} .clx-band.is-houses{fill:color-mix(in srgb,var(--cl-houses) 32%,var(--cl-paper));}
+.clx-band{stroke:var(--cl-edge);stroke-width:1;transition:d .2s;}
+.clx-tower{fill:var(--cl-core);stroke:color-mix(in srgb,var(--cl-ink) 50%,transparent);stroke-width:.8;}
+.clx-block{fill:var(--cl-flats);stroke:color-mix(in srgb,var(--cl-ink) 45%,transparent);stroke-width:.8;}
+.clx-house{fill:var(--cl-card);stroke:color-mix(in srgb,var(--cl-houses) 70%,var(--cl-ink));stroke-width:1.1;}
+.clx-ground{fill:color-mix(in srgb,var(--cl-ink) 30%,var(--cl-paper));} .clx-crop{fill:var(--cl-field);} .clx-barn{fill:#B8684A;stroke:#6E3A27;stroke-width:1;}
+.clx-wn{fill:var(--cl-card);opacity:.55;}
+.clx-ctower{fill:color-mix(in srgb,var(--cl-ink) 28%,var(--cl-sky));stroke:color-mix(in srgb,var(--cl-ink) 45%,transparent);stroke-width:1;}
+.clx-pill.is-sm text{font-weight:800 !important;}
+.clx-edgeline{stroke:var(--cl-edgeline);stroke-width:1.5;stroke-opacity:.7;}
+.clx-bid{fill:none;stroke-width:2;stroke-opacity:.7;} .clx-bid.is-core{stroke:var(--cl-core);} .clx-bid.is-flats{stroke:var(--cl-flats);} .clx-bid.is-houses{stroke:color-mix(in srgb,var(--cl-houses) 75%,var(--cl-ink));}
+.clx-env{fill:none;stroke:var(--cl-ink);stroke-width:3.5;stroke-linejoin:round;stroke-opacity:.85;}
+.clx-floor{stroke:var(--cl-field);stroke-width:2;}
+.clx-dfill{fill:var(--cl-dens);fill-opacity:.18;} .clx-dline{fill:none;stroke:var(--cl-dens);stroke-width:3;}
+/* cards, chips, buttons */
+.clx-card rect{fill:var(--cl-card);stroke:color-mix(in srgb,var(--cl-ink) 22%,transparent);stroke-width:1.5;}
+.clx-card.is-sel > rect{stroke:var(--cl-dens);stroke-width:3.5;fill:color-mix(in srgb,var(--cl-dens) 10%,var(--cl-card));}
+.clx-cardl{font-weight:900 !important;} .clx-cards{font-weight:700 !important;opacity:.8;}
+.clx-chip rect{fill:var(--cl-card);stroke:color-mix(in srgb,var(--cl-ink) 30%,transparent);stroke-width:1.5;}
+.clx-chip.is-sel rect{fill:var(--cl-edgeline);stroke:none;} .clx-chip.is-sel text{fill:#fff !important;}
+:root[data-theme="dark"] .clx-chip.is-sel text{fill:#1D2224 !important;}
+.clx-btns{position:absolute;inset:0;pointer-events:none;}
+.clx-btn{position:absolute;pointer-events:auto;border:0;background:transparent;border-radius:12px;cursor:pointer;padding:0;}
+.clx-btn:focus-visible{outline:3px solid var(--cl-dens);outline-offset:2px;}
+/* pills */
+.clx-pill rect{fill:var(--cl-card);stroke:var(--cl-ink);stroke-opacity:.45;stroke-width:1.6;} .clx-pill text{font-weight:900 !important;}
+.clx-pill.is-core rect{stroke:var(--cl-core);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-flats rect{stroke:var(--cl-flats);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-houses rect{stroke:color-mix(in srgb,var(--cl-houses) 75%,var(--cl-ink));stroke-opacity:1;stroke-width:2.2;}
+.clx-pill.is-farm rect{stroke:var(--cl-gain);stroke-opacity:.8;} .clx-pill.is-edge rect{stroke:var(--cl-edgeline);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-edge text{fill:var(--cl-edgeline);}
+.clx-pill.is-dens rect{stroke:var(--cl-dens);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-dens text{fill:var(--cl-dens);}
+.clx-pill.is-tract rect{stroke:var(--cl-ink);stroke-opacity:.9;stroke-width:2.2;}
+.clx-pill.is-good rect{stroke:var(--cl-gain);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-good text{fill:var(--cl-gain);}
+.clx-pill.is-poor rect{stroke:var(--cl-cost);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-poor text{fill:var(--cl-cost);}
+.clx-pill.is-smart rect{stroke:var(--cl-smart);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-smart text{fill:var(--cl-smart);}
+.clx-pill.is-sprawl rect{stroke:var(--cl-sprawl);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-sprawl text{fill:var(--cl-sprawl);}
+.clx-pill.is-stn rect{stroke:var(--cl-travel);stroke-opacity:1;}
+.clx-pill.is-old rect{stroke:var(--cl-old);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-new rect{stroke:var(--cl-new);stroke-opacity:1;stroke-width:2.2;}
+.clx-pill.is-fix rect{stroke:var(--cl-gain);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-fix text{fill:var(--cl-gain);}
+.clx-pill.is-cost rect{stroke:var(--cl-cost);stroke-opacity:1;stroke-width:2.2;} .clx-pill.is-cost text{fill:var(--cl-cost);}
+/* census tracts */
+.clx-tract{stroke:var(--cl-paper);stroke-width:1.6;transition:fill .4s ease;cursor:pointer;}
+.clx-tract.c0{fill:var(--cl-c0);} .clx-tract.c1{fill:var(--cl-c1);} .clx-tract.c2{fill:var(--cl-c2);} .clx-tract.c3{fill:var(--cl-c3);}
+.clx-tract.is-on{stroke:var(--cl-ink);stroke-width:3;}
+.clx-sw{stroke:var(--cl-edge);stroke-width:1;} .clx-sw.c0{fill:var(--cl-c0);} .clx-sw.c1{fill:var(--cl-c1);} .clx-sw.c2{fill:var(--cl-c2);} .clx-sw.c3{fill:var(--cl-c3);}
+.clx-lake{fill:var(--cl-water);}
+.clx-river{fill:none;stroke:var(--cl-water);stroke-width:5;stroke-linecap:round;opacity:.85;pointer-events:none;}
+.clx-lay{fill:none;stroke:var(--cl-edgeline);stroke-width:3;pointer-events:none;}
+.clx-mid.is-recolor .clx-tract{animation:clx-tint .45s ease-out;}
+@keyframes clx-tint{from{opacity:.35}to{opacity:1}}
+/* sprawl */
+.clx-old{fill:color-mix(in srgb,var(--cl-flats) 22%,var(--cl-paper));stroke:var(--cl-edge);stroke-width:1.2;}
+.clx-rail{stroke:var(--cl-travel);stroke-width:3;}
+.clx-new{stroke-width:2.5;transition:r .25s ease;} .clx-new.is-smart{fill:color-mix(in srgb,var(--cl-smart) 20%,var(--cl-paper));stroke:var(--cl-smart);} .clx-new.is-sprawl{fill:color-mix(in srgb,var(--cl-sprawl) 16%,var(--cl-paper));stroke:var(--cl-sprawl);}
+.clx-block.is-new{fill:var(--cl-smart);} .clx-house.is-new{stroke:var(--cl-sprawl);}
+.clx-road{stroke:color-mix(in srgb,var(--cl-ink) 40%,transparent);stroke-width:2;} .clx-cul{fill:none;stroke:color-mix(in srgb,var(--cl-ink) 40%,transparent);stroke-width:2;}
+.clx-walk{fill:none;stroke:var(--cl-travel);stroke-width:2.5;}
+.clx-stn{fill:var(--cl-travel);stroke:var(--cl-card);stroke-width:1.5;}
+.clx-scale{stroke:var(--cl-ink);stroke-width:3;stroke-linecap:square;}
+/* neighborhood change */
+.clx-sky{fill:var(--cl-sky);} .clx-street{fill:color-mix(in srgb,var(--cl-ink) 18%,var(--cl-paper));}
+.clx-row{fill:var(--cl-wall);stroke:color-mix(in srgb,var(--cl-ink) 45%,transparent);stroke-width:1.2;transition:fill .5s ease;}
+.clx-row.is-fixed{fill:var(--cl-fixed);}
+.clx-win{fill:color-mix(in srgb,var(--cl-ink) 30%,var(--cl-wall));} .clx-win.is-fixed{fill:var(--cl-water);}
+.clx-shop{fill:var(--cl-wall);stroke:color-mix(in srgb,var(--cl-ink) 45%,transparent);stroke-width:1.2;} .clx-awn{fill:var(--cl-old);} .clx-awn.is-cafe{fill:var(--cl-new);}
+.clx-old-h circle,.clx-old-h path{fill:var(--cl-old);} .clx-new-h rect,.clx-new-h path{fill:var(--cl-new);}
+.clx-meter{fill:color-mix(in srgb,var(--cl-ink) 12%,var(--cl-card));stroke:var(--cl-edge);} .clx-meterf{fill:var(--cl-cost);}
+.clx-hill{fill:color-mix(in srgb,var(--cl-farm) 70%,var(--cl-wall));stroke:var(--cl-edge);stroke-width:1.2;}
+.clx-shack{fill:#9AA3A8;stroke:#5C6469;stroke-width:1;} .clx-brick{fill:#B8684A;stroke:#6E3A27;stroke-width:1;}
+.clx-path{fill:none;stroke:color-mix(in srgb,var(--cl-ink) 35%,var(--cl-paper));stroke-width:4;stroke-linecap:round;}
+.clx-tap circle{fill:var(--cl-water);stroke:var(--cl-travel);stroke-width:2;} .clx-tap path{stroke:var(--cl-travel);stroke-width:2;}
+.clx-pole{stroke:var(--cl-ink);stroke-width:2;}
+/* the lines under the picture */
+.clx .tk2-cz.is-travel{--cz:color-mix(in srgb,var(--cl-travel) 14%,var(--cl-card));--cz-ink:var(--cl-travel);}
+.clx .tk2-cz.is-edge{--cz:color-mix(in srgb,var(--cl-edgeline) 12%,var(--cl-card));--cz-ink:var(--cl-edgeline);}
+.clx .tk2-cz.is-dens,.clx .tk2-cz.is-var{--cz:color-mix(in srgb,var(--cl-dens) 14%,var(--cl-card));--cz-ink:var(--cl-dens);}
+.clx .tk2-cz.is-pat,.clx .tk2-cz.is-land{--cz:color-mix(in srgb,var(--cl-edgeline) 12%,var(--cl-card));--cz-ink:var(--cl-edgeline);}
+.clx .tk2-cz.is-model,.clx .tk2-cz.is-gain,.clx .tk2-cz.is-smart{--cz:color-mix(in srgb,var(--cl-gain) 14%,var(--cl-card));--cz-ink:var(--cl-gain);}
+.clx .tk2-cz.is-poor,.clx .tk2-cz.is-cost,.clx .tk2-cz.is-sprawl{--cz:color-mix(in srgb,var(--cl-cost) 14%,var(--cl-card));--cz-ink:var(--cl-cost);}
+.clx .tk2-cz.is-walk{--cz:color-mix(in srgb,var(--cl-travel) 14%,var(--cl-card));--cz-ink:var(--cl-travel);}
+.clx .tk2-cz.is-rent{--cz:color-mix(in srgb,var(--cl-old) 14%,var(--cl-card));--cz-ink:var(--cl-old);}
+.clx-ref h4{margin:14px 0 4px;font:800 15px var(--font-ui);}
+/* Test yourself figures */
+.clx-qfig svg{display:block;width:100%;height:auto;max-width:640px;}
+.clx-ring{stroke:var(--cl-paper);stroke-width:1.5;} .clx-ring.r0{fill:color-mix(in srgb,var(--cl-flats) 40%,var(--cl-paper));} .clx-ring.r1{fill:color-mix(in srgb,var(--cl-gain) 35%,var(--cl-paper));} .clx-ring.r2{fill:color-mix(in srgb,var(--cl-houses) 40%,var(--cl-paper));} .clx-ring.r3{fill:color-mix(in srgb,var(--cl-field) 55%,var(--cl-paper));}
+.clx-mkt{fill:var(--cl-core);} .clx-rad,.clx-rtick{stroke:var(--cl-ink);stroke-width:1.5;} .clx-farmdot{fill:var(--cl-travel);stroke:var(--cl-card);stroke-width:2;}
+.clx-dmark{stroke:var(--cl-edgeline);stroke-width:1.5;}
+.clx-dl{fill:none;stroke-width:2.5;} .clx-dl.is-y1{stroke:var(--cl-old);} .clx-dl.is-y2{stroke:var(--cl-dens);} .clx-dp.is-y1{fill:var(--cl-old);} .clx-dp.is-y2{fill:var(--cl-dens);}
+.clx-qtable{margin-top:8px;overflow-x:auto;}
+.clx-amark{fill:var(--cl-card);stroke:var(--cl-ink);stroke-width:2;} .clx-aml{font-weight:900 !important;}
+.clx-range{fill:color-mix(in srgb,var(--cl-travel) 12%,var(--cl-paper));stroke:var(--cl-travel);stroke-width:2;}
+.clx-rbar{fill:var(--cl-dens);}
+@media (prefers-reduced-motion: reduce){ .clx-mid.is-recolor .clx-tract{animation:none;} }

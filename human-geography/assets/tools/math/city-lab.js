@@ -150,10 +150,10 @@
   }
   // Four classes with round breaks at the quartiles, low to high: [{ lo, hi, label }]
   function classes(values, variable){
-    var V = TVARS[variable], s = values.slice().sort(function(a, b){ return a - b; }), q = [0.25, 0.5, 0.75].map(function(p){ return s[Math.floor(p * (s.length - 1))]; });
-    var rnd = V.step * (variable === 'built' ? 5 : variable === 'density' ? 5 : variable === 'income' ? 5 : 5);
-    var br = q.map(function(x){ return Math.round(x / rnd) * rnd; });
-    for(var i = 1; i < 3; i++) if(br[i] <= br[i - 1]) br[i] = br[i - 1] + rnd;
+    // breaks at data values near the quartiles, so every class holds at least one tract
+    var V = TVARS[variable], s = values.slice().sort(function(a, b){ return a - b; }), u = s.filter(function(x, i){ return !i || x !== s[i - 1]; }), br = [];
+    [0.25, 0.5, 0.75].forEach(function(p){ var q = s[Math.floor(p * (s.length - 1))], last = br.length ? br[br.length - 1] : s[0];
+      var c = u.filter(function(x){ return x >= q && x > last; })[0]; if(c == null) c = u.filter(function(x){ return x > last; })[0]; br.push(c); });
     var lows = [s[0]].concat(br), highs = br.map(function(b){ return b - V.step; }).concat([s[s.length - 1]]);
     return lows.map(function(lo, i){ return { lo: lo, hi: highs[i], label: V.fmt(lo) + ' to ' + V.fmt(highs[i]) }; });
   }
@@ -321,6 +321,7 @@
     steps.push(choice('limit', 'Which is a limit of the ' + lcModel(Cm.name) + '?', [k].concat(lim).map(function(x){
       return opt(CITY[x].limit, x === k, x === k ? 'Every model simplifies; this is where this one fails.' : 'That is a limit of the ' + lcModel(CITY[x].name) + ', not this one.');
     }), '1.E', 'analyze'));
+    if(k === 'concentric') steps.splice(1, 0, { key: 'zones', kind: 'model', label: 'Place the zones of the concentric zone model, from the center outward.', practice: '1.A', level: 'apply', model: burgessModel() });
     var txt = desc.length === 2 ? desc[0] + ', and ' + desc[1] : desc[0] + ', ' + desc[1] + ', and ' + desc[2];
     return {
       type: 'models', ctx: ctx.id, topic: ctx.topic, given: { model: k, clues: clues, zone: zi },
@@ -329,6 +330,16 @@
       solution: [Cm.full + ': ' + Cm.sig + '.', 'In this model, you find ' + Z[0] + ' here: ' + lc(Z[1]) + '.', 'A limit: ' + Cm.limit],
       figure: null
     };
+  }
+
+  // the concentric zone model as a model item (kept from the old drill: step "zones", record city-lab:city:zones)
+  function burgessModel(){
+    return { layout: 'rings', title: 'Concentric zone model', unit: 'zone',
+      slots: [0, 1, 2, 3, 4].map(function(i){ return { id: 'z' + (i + 1), name: i === 0 ? 'Center' : 'Ring ' + i + (i === 1 ? ' (next to the center)' : i === 4 ? ' (outermost)' : '') }; }),
+      pieces: [{ id: 'cbd', text: 'CBD' }, { id: 'trans', text: 'Zone of transition' }, { id: 'work', text: 'Working-class homes' }, { id: 'mid', text: 'Middle-class homes' }, { id: 'comm', text: 'Commuter zone' }, { id: 'edge', text: 'Edge city' }],
+      key: { z1: 'cbd', z2: 'trans', z3: 'work', z4: 'mid', z5: 'comm' },
+      slips: [{ piece: 'comm', slot: 'z2', why: 'Commuters live farthest out in this model. Just outside the CBD is the zone of transition, with factories and old, crowded housing.' },
+        { piece: 'edge', slot: 'z5', why: 'Edge cities belong to the galactic city model, built around highways. The outermost ring here is the commuter zone.' }] };
   }
 
   /* --------------------------------------------------------- density */
@@ -529,6 +540,6 @@
     FARM: FARM, TOWN: TOWN, CUSE: CUSE, ERAS: ERAS, RENT_FLOOR: RENT_FLOOR, CITY: CITY, CITY_IDS: CITY_IDS, GOODS: GOODS, CHANGES: CHANGES, TR: TR, TVARS: TVARS, PATT: PATT,
     SMART: SMART, SPRAWL: SPRAWL, PROC: PROC, PIDS: PIDS, PREAL: PREAL, DCH: DCH, banks: { PT: PT },
     bid: bid, rings: rings, cross: cross, useBy: useBy, city: city, eraAt: eraAt, tractCity: tractCity, classes: classes, classOf: classOf, growthPlan: growthPlan,
-    vtModel: vtModel, fmtN: fmtN, TYPES: TYPES, generate: generate
+    vtModel: vtModel, burgessModel: burgessModel, fmtN: fmtN, TYPES: TYPES, generate: generate
   });
 })(typeof window !== 'undefined' ? window : globalThis);

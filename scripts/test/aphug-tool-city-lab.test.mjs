@@ -42,11 +42,11 @@ test('city-lab: the validator catches planted mistakes', () => {
   const { M, model } = runtime('city-lab');
   const ctx = data.contexts.find(c => c.id === 'farm');
   const p = model.generate(M.rng(3), ctx, 'bidrent'); p.steps[0].cell.answer += 5;
-  const errs = []; recheck(p, ctx, 'planted', errs); assert.ok(errs.some(e => /bidU/.test(e)), errs.join('\n'));
+  const errs = []; recheck(p, ctx, 'planted', errs); assert.ok(errs.some(e => /bid is not/.test(e)), errs.join('\n'));
   const pc = data.contexts.find(c => c.id === 'places');
   const q = model.generate(M.rng(8), pc, 'ranksize'); q.steps[0].cell.answer *= 2;
-  const e2 = []; recheck(q, pc, 'planted', e2); assert.ok(e2.some(e => /expected/.test(e)));
+  const e2 = []; recheck(q, pc, 'planted', e2); assert.ok(e2.some(e => /expected key/.test(e)));
   const cc = data.contexts.find(c => c.id === 'city');
   const m = model.generate(M.rng(2), cc, 'models'); m.text = m.text.replace('Invented description', 'Invented description. McGee says');
-  const e3 = []; recheck(m, cc, 'planted', e3); assert.ok(e3.some(e => /unnamed/.test(e)));
+  const e3 = []; recheck(m, cc, 'planted', e3); assert.ok(e3.some(e => /author name/.test(e)));
 });
