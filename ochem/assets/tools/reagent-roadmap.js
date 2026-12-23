@@ -388,7 +388,7 @@
     return molCache[key] ? MolR.svg(molCache[key], { caption: '', label: label }) : '';
   }
   /* Each group as a structure fragment: a small real molecule with the
-     carbons that stand for "the rest" relabelled R (and the halogen X). */
+     carbons that stand for "the rest" relabeled R (and the halogen X). */
   var FRAG = {
     acid: { f: 'CH3C(=O)OH', r: { a1: 'R' } },
     'acid-chloride': { f: 'CH3C(=O)Cl', r: { a1: 'R' } },
@@ -1051,7 +1051,7 @@
     return '<section class="rr2-ref">' +
       '<h3>How to read the map</h3>' +
       '<p>Every group of the course is a place on the map, stacked by oxidation level: the acid level at the top, ' +
-      'the alkane at the foot, the benzene ring in its own band. Every reaction is a road, labelled with its reagent ' +
+      'the alkane at the foot, the benzene ring in its own band. Every reaction is a road, labeled with its reagent ' +
       'and conditions. Tap a group to light its roads out; tap a reagent to see the reaction drawn on a real ' +
       'molecule, with its regiochemistry and stereochemistry. <b>A route</b> joins any two groups and walks the chain.</p>' +
       '<p><button type="button" class="link-underline" id="rrRefHow">Show me how</button></p>' +

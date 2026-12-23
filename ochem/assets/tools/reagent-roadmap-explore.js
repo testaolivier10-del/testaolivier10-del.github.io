@@ -4,7 +4,7 @@
 
    The one idea: a reagent is a ROAD from one functional group to another, and a synthesis is a chain of roads.
    The picture is a map of the course's functional groups: each group is a place (a station card carrying its
-   structure), each reaction is a road labelled with its reagent and conditions.
+   structure), each reaction is a road labeled with its reagent and conditions.
 
    Two tabs:
      1 One step   tap a station, its roads out light up with their reagents; tap a road and the reaction is drawn

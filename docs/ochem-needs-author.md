@@ -1492,3 +1492,35 @@ are the functional group lookup (textbook ranges); splitting is used only where 
 the triple bond. For a person to spot check.
 - **Status:** open (review).
 
+
+### ochem-lean3-v2: Reagent Roadmap and Synthesis Trainer, tools v2 (2026-12-23)
+Both tools decide nothing of their own: every road, product, regio and stereo note comes from the graph in
+`reagent-roadmap-data.js` (checked by `tool-content.test.mjs`) and the molecules from the families in
+`synthesis-data.js`. What a person should still look at:
+
+1. **The molecule a road is drawn on.** Explore picks the first family with a drawable molecule at the group the
+   road leaves (the order is butane, propane, 2-methylpropane, cyclohexane, 1-phenylethane, benzene, then the
+   rest), and looks the product up in the SAME family. So "2° alcohol → ketone" draws butan-2-ol → butanone, and
+   "alkene + HBr" draws but-2-ene → 2-bromobutane. The chemistry is the graph's; the choice of example is the
+   tool's. For a person to confirm the examples read as the course teaches them.
+2. **"Which way does it go?" pairs.** A question is built where two reagents on the same molecule reach the same
+   oxidation level with different molecules, and at least one of them carries the course's own regio or stereo
+   note (Markovnikov against anti-Markovnikov, acid hydration against hydroboration, Lindlar against Na/NH₃,
+   Zaitsev against Hofmann, syn against anti). Where the two names would make the answer the only longest or only
+   shortest option, a third product of the same molecule is added so the shape of the word gives nothing away; that
+   third one can sit at another level, which makes the question slightly easier than a straight two way call. For a
+   person to say whether the third option should be dropped.
+3. **Two in three "stands out by length" questions are left out of every pool.** Where the chemistry leaves no
+   balanced set of options, the question is kept only if its own id hashes into the quota (`hash % 3`), so the key
+   is the only longest or shortest option in 24%, 19% and 12% of the three pools instead of about 50%. This throws
+   away real questions to keep the drills honest; a person may want a different balance.
+4. **SN1 / SN2 / E1 / E2 is taught by the map, not by a drill.** The roads carry it (a 3° halide has no SN2 road;
+   each road is named for its mechanism and says what substrate it needs), and the Reaction Predictor and the Arrow
+   Pusher own the competition grid with base strength and solvent. For a person to confirm that is where it belongs.
+5. **The Synthesis Trainer's generated pool now runs over every family and to five steps** (795 problems). Each is
+   proved on the router and replayed in the tests, but the five step routes on the smaller skeletons were not read
+   one by one by a person.
+6. **"Which order?" keeps only the pairs where the second reagent first is not a step at all, or leaves the target
+   unreachable.** The reason the student is given is the engine's own verdict. Where the engine says "it reacts,
+   but the map does not draw what it makes" the question is dropped rather than explained.
+- **Status:** open (review).
