@@ -141,3 +141,59 @@ from the other copies over time.
 
 I did not repeat the ten width sweep, and I did no reduced-motion run. There was no real phone or screen reader.
 I compared against `origin/main` only through the briefs' "What moved" tables, not by opening the old pages.
+
+## Recheck (2026-12-23)
+
+Head 98e4bfc1f. Reviewer: independent (did not build). Local only. My own scripts (a vm loader of the tool math and
+Playwright on a local server, Premium stubbed true for the test only), not the builder's tests.
+
+### M1 Policy chain, Write it out: PASS
+
+300 problems (seeds 987654 + i × 104729), all four options each. The option sharing the most links with the other
+three is never the only top scorer; counting ties as a share it finds the key 37 of 300 (12%). The reverse pick (fewest
+shared links) is also 12%; the option with the most links of its own 38%; the most links 29% (chance 25%). The key is
+the only longest 19 of 300 (6%) and the only shortest 16 (5%). No duplicate options. Every wrong option carries at
+least one link that is not in the key (a link the wrong way or a trap); none is only a shortened key. I read all 200
+distinct wrong links (every family, variant and direction) and 15 whole problems with their whys: each wrong link is a
+real error (open economy traps are false in their own case, crowding out never offers a true supply move, ample
+reserves traps move reserve supply or the reserve ratio). No second defensible chain. "The policy rate (the overnight
+interbank rate)" is an accurate neutral name for the federal funds rate in invented countries.
+
+### M2 Multiplier lab, Money creation banner: PASS (arithmetic), with N1 at 390
+
+Browser, 390 × 844 and 1440 × 900, the Money tab clicked, every case clicked (Cash, Fed buys from a bank, Fed buys
+from the public, Fed sells to a bank) at every ratio (10%, 20%, 25%): 24 of 24 states hold. The banner's "shown" equals
+the sum of the drawn new-money labels (every redeposited loan, plus bank 1 only when the Fed buys from the public),
+shown + later equals the total, the total is my own X(1 − rr)/rr for cash and ±X/rr otherwise (cash 10%: $9,000M;
+Fed buys 25%: $4,000M; Fed sells 20%: −$5,000M), and the sub line's "1 ÷ rr = 1/rr" is right. The banner fits the stage
+in every state. No page errors.
+
+### New content: economics
+
+- Growth, 18 causes: all keyed right (capital, human capital, labor, technology, infrastructure, resources and their
+  losses shift LRAS). "Which other change would also shift LRAS": the key is always another same-way cause; the
+  opposite-way cause, the SRAS cost shocks and most AD shifters are clearly wrong. One exception, N2.
+- Self-adjustment long-run price level: right on 3,000 seeds for all 28 causes in the pool: higher or lower after an
+  AD shock, the same after an SRAS shock. No wage or expected-inflation cause remains.
+- Cyclical unemployment: on 5,000 seeds it has the gap's opposite sign in rate terms and 0.30 to 0.80 of the output gap
+  in percent; actual minus natural always equals the keyed answer.
+- Phillips pool: no nominal wage causes; expected-inflation causes kept; 15 read, keys right.
+- Size steps: the `m` step (both kinds) now answers a negative multiplier with "Size means the multiplier without its
+  sign…". Its sibling `size` step does not: N3.
+- Close the output gap, kind step: majority pick (type word and amount) 0 unique, 8.7% as a tie share over 500.
+
+### New problems
+
+| # | Tool, where | Exact case | Shown | Right | Fix |
+|---|---|---|---|---|---|
+| N1 | Multiplier lab, Money creation at 390 | Fed buys, 10%: labels "+$1,000M", "$1,000M", "$900M", banner "Shown $1,900". Cash, 10%: "$1,000M", "$900M", "$810M", "Shown $1,710"; From public, 10% has the same three labels and "Shown $2,710" | Bank 1's word ("Cash", "reserves") is dropped when the label is too wide, so on a phone nothing says why bank 1 is left out of "Shown" (the brief says the 390 label reads "+$1,000M reserves"; it does not) | Bank 1's label says what it is on every width | When the short fallback fires for bank 1, draw its word ("cash", "reserves") as a second small line above the amount, or draw bank 1's amount in the muted class with "not new money" on the sub line. Should fix before merge |
+| N2 | AD-AS lab, Long-run growth, step `also` | `SR_AD` holds `tax-cut` / `tax-up`: "Personal income taxes are cut" offered as wrong for "Which other change would also shift LRAS right?" (and "rise" for left) | Marked wrong | A supply-side reader can argue a lower income tax rate raises labor supply and shifts LRAS right; the brief says arguable options were left out | Drop `'tax-cut'` and `'tax-up'` from `SR_AD` in `math/adas-lab.js` (five AD shifters stay each way) |
+| N3 | Multiplier lab, Close the output gap, step `size` ("type the size, in billions") | Typing the negative of the size, for example −33.3 when taxes should rise by $33.3 billion, or a cut typed with a minus | "The size is right but the sign is wrong. Check the direction: a tax increase, a contraction or a deficit is negative." (the generic fallback) | The same why as S6: the step asks for the size | Add `{ value: -need, why: 'Size means the amount without its sign, so type ' + n(need) + '; the step before chose the direction.' }` to `sizeMist` in `math/multiplier-lab.js` |
+| N4 | Multiplier lab, `SIZE_SIGN` | "The size of the spending multiplier", typing −4 | "…(The tax multiplier itself is negative; the step that asks you to type its sign wants the minus.)" | Nothing about taxes on a spending step | Pass the tool and leave the parenthetical out when it is G. Nit |
+| N5 | AD-AS lab, Long-run self-adjustment text | Shock `transfers-up`, `gov-*`, `tax-*`: "The government raises pension … payments … No fiscal or monetary policy is used." | Reads as a contradiction (as S5 did); predates the fixes | | "No further fiscal or monetary policy is used." Nit |
+| N6 | AD-AS lab, Gaps in numbers | Natural rate 3.5% with 2.5 points of cyclical unemployment in an inflationary gap: actual rate 1.0% (162 of 5,000 problems below 2%) | Arithmetic right, unlikely rate | | Optional: keep the actual rate at 2% or more. Nit |
+
+### Verdict
+
+Both must fixes PASS. N1 to N3 are small should fixes (N1 before merge if the phone banner is meant to be added up
+from the labels); N4 to N6 are nits. No new block.
