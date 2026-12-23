@@ -1060,6 +1060,7 @@
             render();
           }
           if(q && part === 'order'){ if(!ORD.q) newOrder(); else renderOrder(); }
+          if(stdPick && stdPick.el) stdPick.el.hidden = !(q && (part === 'fwd' || part === 'back'));
           if(!q) el.Why.innerHTML = '';
           sync();
         }
@@ -1335,7 +1336,7 @@
           (S.misses ? ' ' + S.misses + (S.misses === 1 ? ' miss' : ' misses') + ' on the way.' : ' No misses.'),
         next: { label: 'Next problem', onClick: nextProblem },
         links: (S.mode === 'fwd' ? [{ label: 'Solve it backward', onClick: function(){ setProblem(S.P, 'back'); if(kitApi) kitApi.go('quiz', 'back'); else studio.mode('back'); render(); sync(); } }] : [])
-          .concat([{ label: 'All problems', open: 'details' }]).concat(Kit2 ? Kit2.extras() : [])
+          .concat([{ label: 'All problems', open: 'details' }]).concat(Kit2 ? Kit2.extras({ rounds: 5 }) : [])
       }, mode);
     } else studio.done(false, mode);
   }
@@ -1394,7 +1395,7 @@
           text: rxText(q.first.e) + ' first gives ' + q.first.next.mol.name + '; then ' + rxText(q.second.e) + ' gives ' + P.targetMol.m.name + '.',
           next: { label: 'Next problem', onClick: newOrder },
           links: [{ label: 'Try this one again', onClick: function(){ ORD.got = null; renderOrder(); } }]
-            .concat(window.OchemStudioKit ? window.OchemStudioKit.extras({ topic: 'multistep-synthesis' }) : []) }, 'quiz');
+            .concat(window.OchemStudioKit ? window.OchemStudioKit.extras({ topic: 'multistep-synthesis', rounds: 5 }) : []) }, 'quiz');
       } else { el.Why.innerHTML = ''; studio.done(false, 'quiz'); }
     }
   }

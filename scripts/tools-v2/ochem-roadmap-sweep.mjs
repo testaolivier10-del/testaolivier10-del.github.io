@@ -168,7 +168,7 @@ for (const theme of THEMES) for (const w of WIDTHS) {
     if (!r.causeText.includes(String(r.st.routeLen))) fails.push(`${tag} route ${from}->${to}: the cause line does not say the step count (${r.causeText})`);
     for (let i = 1; i <= r.st.routeLen; i++) {
       await page.evaluate(n => document.querySelector('.rr2').rrGo({ step: n }), i);
-      await page.waitForTimeout(620);
+      await page.waitForTimeout(820);
       const rr = await page.evaluate(probe); states++; checks += 6;
       rr.out.forEach(m => fails.push(`${tag} route ${from}->${to} step ${i}: ${m}`));
       if (!rr.causeText.includes('Step ' + i)) fails.push(`${tag} route ${from}->${to}: step ${i} is not named in the cause line`);
