@@ -36,6 +36,10 @@
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function plain(s){ return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
   function thou(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var CA_IDS = ['north', 'northeast', 'east', 'capital', 'west', 'central', 'south', 'coast'];
+  var CA_NAME = { north: 'Northern Hills', northeast: 'Lake District', east: 'Eastern Plains', capital: 'Capital Region', west: 'Western Uplands', central: 'Central Valley', south: 'Southern Forest', coast: 'South Coast' };
+  // provinces that share a border (from the outlines in figures/base/country-a.json)
+  var CA_NB = { north: ['northeast', 'west', 'central'], northeast: ['north', 'east', 'capital'], east: ['northeast', 'capital', 'coast'], capital: ['northeast', 'east', 'central', 'south', 'coast'], west: ['north', 'central', 'south'], central: ['north', 'capital', 'west'], south: ['capital', 'west', 'coast'], coast: ['east', 'capital', 'south'] };
   var COUNTRIES = ['Country K', 'Country L', 'Country N', 'Country P', 'Country R', 'Country T'];
 
   /* ------------------------------------------------------------ figures */
@@ -548,7 +552,9 @@
       return { fig: { kind: 'plot', spec: spec }, steps: [choiceFrom(right, [{ t: other.t, why: 'Compare the two lines in 2020: ' + (fit ? 'population' : 'food output') + ' ended higher.' },
         { t: 'Yes: food and population grew at the same rate', why: 'The lines end at ' + pop[last] + ' and ' + food[last] + ', so they did not grow at the same rate.' },
         { t: 'No: population fell over the period', why: 'Population rose from 100 to ' + pop[last] + '.' }],
-        { key: 'apply', fig: 'apply', practice: '3.C', level: 'analyze', label: '<b>Apply it.</b> Do these invented data for ' + name + ' match what Malthus predicted?' })], say: right.t, fit: fit, last: [pop[last], food[last]] };
+        { key: 'apply', fig: 'apply', practice: '3.C', level: 'analyze', label: '<b>Apply it.</b> Do these invented data for ' + name + ' match what Malthus predicted?' }),
+        numStep('gap', '<b>Now the gap.</b> In 2020, how many index points is the higher line above the lower one?', Math.abs(pop[last] - food[last]),
+          [{ value: Math.max(pop[last], food[last]) - 100, why: 'That is how far the higher line rose since 1960. Subtract the lower line in 2020 instead.' }, { value: pop[last] + food[last], why: 'The gap is the difference between the two lines, not their sum.' }], 0, 'index points')], say: right.t, fit: fit, last: [pop[last], food[last]] };
     },
     /* Ravenstein: invented migration data for Country A. */
     ravenstein: function(r, ctx){
@@ -653,11 +659,11 @@
       var stage = r.int(1, 5), farm, ind, inv;
       if(stage === 1){ farm = r.int(76, 88); ind = r.int(4, 9); inv = r.int(2, 5); }
       else if(stage === 2){ farm = r.int(56, 68); ind = r.int(11, 17); inv = r.int(5, 8); }
-      else if(stage === 3){ farm = r.int(36, 48); ind = r.int(22, 30); inv = r.int(12, 18); }
-      else if(stage === 4){ farm = r.int(12, 24); ind = r.int(32, 40); inv = r.int(20, 28); }
+      else if(stage === 3){ farm = r.int(36, 48); ind = r.int(22, 30); inv = r.int(10, 14); }
+      else if(stage === 4){ farm = r.int(12, 24); ind = r.int(32, 40); inv = r.int(15, 20); }
       else { farm = r.int(1, 4); ind = r.int(17, 24); inv = r.int(18, 24); }
       var serv = 100 - farm - ind, name = r.pick(COUNTRIES), names = ['Traditional society', 'Preconditions for take-off', 'Take-off', 'Drive to maturity', 'High mass consumption'];
-      var why = ['most people farm and little is invested', 'farming still leads, but industry and investment are starting to grow', 'industry grows fast and investment passes 10% of output', 'industry is at its largest share and farming is small', 'almost no one farms and most people work in services, buying goods and services'];
+      var why = ['most people farm and little is invested', 'farming still leads, but industry and investment are starting to grow', 'industry grows fast and investment rises to about 10% of output or more', 'industry is at its largest share and farming is small', 'almost no one farms and most people work in services, buying goods and services'];
       var st = { kind: 'choice', key: 'apply', fig: 'apply', practice: '3.B', level: 'apply', fixed: true, options: names, correct: stage - 1,
         why: names.map(function(n, i){ return i === stage - 1 ? 'Yes. Here ' + why[i] + ': the data are consistent with ' + n.toLowerCase() + '.' : 'Not this one. In ' + n.toLowerCase() + ', ' + why[i] + '; these data show ' + farm + '% in farming, ' + ind + '% in industry and ' + inv + '% invested.'; }),
         label: '<b>Apply it.</b> Read the table for ' + name + ' (invented). Which of Rostow’s stages are these data most consistent with?' };
@@ -683,7 +689,106 @@
         { key: 'apply2', fig: 'apply', practice: '1.D', level: 'apply', label: '<b>And then.</b> In ' + names[tiers.indexOf('periphery')] + ', ' + crop + ' earns ' + share + '% of the country’s $' + total + ' billion in exports (invented). Which risk of commodity dependence does this bring?' });
       return { fig: { kind: 'table', cols: ['Country (invented)', 'Exports from raw materials', 'Average hourly wage', 'High-tech exports'], rows: rows, caption: 'Three invented countries (invented data for practice)' },
         steps: [st1, st2], tiers: tiers, vals: vals, ask: ask, say: names[idx] + ' fits ' + word };
+    }    ,
+    /* ---- tools v2 review fixes (2026-12-23): generated cases for the three undrawn models whose authored pools were
+       thin (diffusion, boundaries, galactic city). Each keeps one right answer: the distractors are only types the
+       described case cannot be. */
+    /* Diffusion on Country A: hierarchical, contagious, relocation or stimulus, with numbered marks. */
+    diffusionGen: function(r, ctx){
+      var type = r.pick(['hierarchical', 'contagious', 'relocation', 'stimulus']), N = function(id){ return CA_NAME[id]; }, marks = [], q, why;
+      var names = { hierarchical: 'Hierarchical', contagious: 'Contagious', relocation: 'Relocation', stimulus: 'Stimulus' };
+      var given = { type: type };
+      if(type === 'hierarchical'){
+        var A, B, C, D, guard = 0;
+        do { A = r.pick(['capital', 'coast', 'east']); var far = CA_IDS.filter(function(x){ return x !== A && CA_NB[A].indexOf(x) < 0; }), nb = CA_NB[A].slice();
+          B = r.pick(far); C = r.pick(CA_IDS.filter(function(x){ return x !== A && x !== B; })); D = r.pick(nb.filter(function(x){ return x !== B && x !== C; }) .concat([]) );
+        } while(guard++ < 50 && !D);
+        var trait = r.pick(['a new phone app', 'a coffee shop chain', 'a new clothing style', 'a streaming service', 'a bubble tea brand', 'electric scooter rentals', 'a new music style', 'a fitness club chain']);
+        marks = [{ at: A, text: '1' }, { at: B, text: '2' }, { at: C, text: '2' }, { at: D, text: '3' }];
+        q = 'On this invented map of Country A, ' + trait + ' appears first in the ' + N(A) + ' (1), where the largest city is, then in the ' + N(B) + ' and the ' + N(C) + ', where the next largest cities are (2), and only later in the rural ' + N(D) + ' (3), right next door to where it began. Which type of diffusion is this?';
+        why = 'It jumps from the largest place to the next largest ones and reaches the rural ' + N(D) + ' last, though it borders the ' + N(A) + '.';
+        given.A = A; given.second = [B, C]; given.last = D;
+      } else if(type === 'contagious'){
+        var S = r.pick(CA_IDS), ring = CA_NB[S].slice(), beyond = CA_IDS.filter(function(x){ return x !== S && ring.indexOf(x) < 0 && ring.some(function(n){ return CA_NB[n].indexOf(x) >= 0; }); });
+        if(!beyond.length) beyond = CA_IDS.filter(function(x){ return x !== S && ring.indexOf(x) < 0; });
+        var Tt = r.pick(beyond), what = r.pick(['a flu', 'a crop disease', 'a new way to water fields, passed from farmer to farmer', 'a new slang word, passed from neighbor to neighbor', 'a dance craze shared at village fairs', 'a rumor about a coming drought']);
+        marks = [{ at: S, text: '1' }].concat(ring.map(function(x){ return { at: x, text: '2' }; }), [{ at: Tt, text: '3' }]);
+        q = 'On this invented map of Country A, ' + what + ' starts in the ' + N(S) + ' (1), spreads to every province that borders it (2), then to the ' + N(Tt) + ' beyond them (3). Which type of diffusion is this?';
+        why = 'It spreads outward to neighboring places in turn, like a wave, whatever their size.';
+        given.S = S; given.ring = ring; given.T = Tt;
+      } else {
+        var X = r.pick(CA_IDS), Y = r.pick(CA_IDS.filter(function(x){ return x !== X && CA_NB[X].indexOf(x) < 0; }));
+        marks = [{ at: X, text: 'A' }, { at: Y, text: 'B' }];
+        if(type === 'relocation'){
+          var bring = r.pick(['open restaurants that serve their home food', 'build a temple for their faith', 'keep speaking their own dialect at home and in their shops', 'start a festival of their home region’s music', 'found clubs for the sport they played at home']);
+          q = 'On this invented map of Country A, families from the ' + N(X) + ' (A) move to the ' + N(Y) + ' (B) and ' + bring + '. Which type of diffusion is this?';
+          why = 'The trait spread because the people who carry it moved.';
+        } else {
+          var st = r.pick([['a fast-food chain from the ', 'it opens shops but swaps beef for fish to fit local tastes'], ['the harvest festival of the ', 'people take up the idea but celebrate their own crops and saints'], ['a TV talent show from the ', 'it is copied but made with local singers and songs in the local dialect'], ['the night market of the ', 'people copy the idea but sell their own local crafts']]);
+          q = 'On this invented map of Country A, ' + st[0] + N(X) + ' (A) reaches the ' + N(Y) + ' (B), where ' + st[1] + '. Which type of diffusion is this?';
+          why = 'The idea spread, but people changed the trait to fit their own culture.';
+        }
+        given.from = X; given.to = Y;
+      }
+      var slip = {
+        hierarchical: 'Hierarchical diffusion jumps from large, connected places down to smaller ones, skipping places between.',
+        contagious: 'Contagious diffusion spreads to nearby places in turn, whatever their size.',
+        relocation: 'Relocation diffusion moves with migrants; here ' + (type === 'hierarchical' || type === 'contagious' || type === 'stimulus' ? 'no one moved to carry it.' : 'they did.'),
+        stimulus: 'Stimulus diffusion spreads an idea while the trait itself changes; here the trait ' + (type === 'stimulus' ? 'changed.' : 'did not change.')
+      };
+      var right = { t: names[type], why: why }, wrong = Object.keys(names).filter(function(k){ return k !== type; }).map(function(k){ return { t: names[k], why: slip[k] }; });
+      var st1 = choiceFrom(right, wrong, { key: 'apply', fig: 'apply', practice: '1.D', level: 'apply', label: '<b>Apply it.</b> ' + q });
+      var map = { base: 'country-a', render: 'reference', label: 'Reference map of invented Country A with ' + (type === 'hierarchical' || type === 'contagious' ? 'numbers showing where it spread first, second and third' : 'A in the ' + N(given.from) + ' and B in the ' + N(given.to)), marks: marks };
+      return { fig: { kind: 'map', map: map }, steps: [st1], gen: 'diffusion', given: given, say: right.t };
+    },
+    /* Boundary types: an invented border with its history; the key is the one type it fits among the options. */
+    boundaryGen: function(r, ctx){
+      var L = M.shuffle(r, ['P', 'Q', 'R', 'S', 'T', 'V']), P1 = 'Country ' + L[0], P2 = 'Country ' + L[1], type = r.pick(['antecedent', 'geometric', 'relict', 'consequent', 'superimposed']), text, a;
+      var both = P1 + ' and ' + P2 + ' (invented)';
+      if(type === 'antecedent'){
+        var along = r.pick(['a winding river', 'a mountain ridge']), land = along === 'a winding river' ? r.pick(['thick forest', 'empty grassland']) : r.pick(['empty highlands', 'cold, bare uplands']);
+        text = 'In ' + r.int(1820, 1890) + ', surveyors from ' + both + ' drew their border along ' + along + ' through ' + land + ' where almost no one lived yet. Towns grew up on both sides later, and the line still divides the two countries.';
+        a = { before: true, straight: false, works: true, culture: false, outside: false };
+      } else if(type === 'geometric'){
+        text = 'In ' + r.int(1850, 1950) + ', ' + both + ' agreed on a border that runs as a straight line along the ' + r.int(21, 52) + 'th parallel, across farmland where people of one language already lived on both sides. It still divides the two countries.';
+        a = { before: false, straight: true, works: true, culture: false, outside: false };
+      } else if(type === 'relict'){
+        var y1 = r.int(1945, 1962), y2 = r.int(1989, 1996), town = r.pick(['Narvo', 'Tessin', 'Orla', 'Bruma']);
+        text = 'From ' + y1 + ' to ' + y2 + ', a fenced border drawn where two armies stopped fighting ran along ' + r.pick(['streets and a canal', 'a winding road']) + ' through the town of ' + town + ', splitting neighborhoods of people who spoke the same language between ' + both + '. In ' + y2 + ' the two countries joined, but parts of the fence still stand.';
+        a = { before: false, straight: false, works: false, culture: false, outside: false, armies: true };
+      } else if(type === 'consequent'){
+        var langs = M.shuffle(r, ['Arvian', 'Belish', 'Corran', 'Dalic']);
+        text = 'In ' + r.int(1900, 1990) + ', leaders of two language groups who already lived in one valley agreed on a border that winds between their villages, so that speakers of ' + langs[0] + ' are on one side and speakers of ' + langs[1] + ' on the other. It is now the border between ' + both + '.';
+        a = { before: false, straight: false, works: true, culture: true, outside: false };
+      } else {
+        var folk = r.pick(['Tamo', 'Kesi', 'Oruna', 'Vahli']);
+        text = 'In ' + r.int(1880, 1914) + ', officials of a distant colonial power drew a border along a river through the lands of the ' + folk + ' people, who already lived on both banks, splitting them between two colonies. The line is now the border between ' + both + '.';
+        a = { before: false, straight: false, works: true, culture: false, outside: true };
+      }
+      var TY = { antecedent: 'Antecedent', geometric: 'Geometric', relict: 'Relict', consequent: 'Consequent', superimposed: 'Superimposed' };
+      var fits = { antecedent: a.before, geometric: a.straight, relict: !a.works, consequent: a.culture, superimposed: a.outside };
+      var notWhy = { antecedent: 'An antecedent boundary comes before most settlement; here people already lived there.', geometric: 'A geometric boundary is a straight line, such as a parallel; this one is not.', relict: 'A relict boundary no longer works as one; this line still divides two countries.', consequent: 'A consequent boundary follows a cultural divide such as language; this one does not.', superimposed: 'A superimposed boundary is drawn by an outside power; this one was drawn by ' + (a.armies ? 'where the two countries’ own armies stopped.' : 'the people of the region themselves.') };
+      var yes = { antecedent: 'It was drawn before most people settled there.', geometric: 'It is a straight line along a parallel.', relict: 'It no longer works as a boundary, but parts of it can still be seen.', consequent: 'It was drawn to follow the divide between two language groups.', superimposed: 'An outside power drew it over a people who already lived there, splitting them.' };
+      var others = Object.keys(TY).filter(function(t){ return t !== type && !fits[t] && !(type === 'relict' && t === 'superimposed'); });
+      var wrong = M.shuffle(r, others).slice(0, 3).map(function(t){ return { t: TY[t], why: notWhy[t] }; });
+      var st1 = choiceFrom({ t: TY[type], why: yes[type] }, wrong, { key: 'apply', fig: 'build', practice: '1.D', level: 'apply', label: '<b>Apply it.</b> ' + text + ' Which type of boundary is it, by how it began?' });
+      return { fig: null, steps: [st1], gen: 'boundary', given: { type: type, a: a }, say: TY[type] };
+    },
+    /* Galactic city: where a new edge city grows in an invented metro with a beltway. */
+    galacticGen: function(r, ctx){
+      var ex = r.int(3, 48), rt = r.int(2, 99), km = r.int(10, 25), far = 5 * r.int(4, 8), what = r.pick(['a new edge city of office towers, hotels and a mall', 'a large new mall and office park', 'a cluster of office parks and hotels', 'a new corporate campus with thousands of jobs']);
+      var metro = 'Metro ' + r.pick(['K', 'M', 'W', 'Z']);
+      var key = r.pick(['Exit ' + ex + ', where Route ' + rt + ' meets the beltway', 'At Exit ' + ex + ', where Route ' + rt + ' crosses the beltway, about ' + km + ' km from downtown']);
+      var pool = [
+        { t: r.pick(['Main Street in the old downtown', 'Main Street in the old downtown, beside the old city hall and the courthouse']), why: 'The model shows offices and shops spreading out of the old CBD to junctions on the beltway.' },
+        { t: r.pick(['A farm road ' + far + ' km past the beltway', 'A farm road ' + far + ' km past the beltway, far from any highway or exit']), why: 'Edge cities need highway access; a farm road far from the highways is hard to reach by car.' },
+        { t: r.pick(['A quiet street of homes inside the beltway', 'A quiet street of homes inside the beltway, several km from any exit']), why: 'The model puts edge cities where highways meet, easy to reach by car from all over the metro, not on quiet streets.' }
+      ];
+      var st1 = choiceFrom({ t: key, why: 'Where a highway meets the beltway, the site is easy to reach by car from all over the metro.' }, pool, { key: 'apply', fig: 'build', practice: '2.B', level: 'apply',
+        label: '<b>Apply it.</b> ' + metro + ' (invented) is a US metro with a beltway and highways running out of its old downtown. Where does the galactic city model expect ' + what + '?' });
+      return { fig: null, steps: [st1], gen: 'galactic', given: { key: key }, say: key };
     }
+
   };
 
 
@@ -698,7 +803,7 @@
     'von-thunen': { rings: [[0, 0.1, 'town', 'Market town'], [0.1, 0.3, 'dairy', 'Market gardening and dairying'], [0.3, 0.5, 'forest', 'Forest (wood and fuel)'], [0.5, 0.75, 'grain', 'Grain and field crops'], [0.75, 1, 'ranch', 'Livestock ranching']], ground: 'plain' },
     burgess: { rings: [[0, 0.13, 'cbd', 'CBD'], [0.13, 0.32, 'transition', 'Zone in transition (factories)'], [0.32, 0.52, 'working', 'Working-class homes'], [0.52, 0.74, 'middle', 'Middle-class homes'], [0.74, 1, 'commuter', 'Commuter zone']] },
     hoyt: { core: [0.14, 'cbd', 'CBD'], wedges: [[-22, 22, 'factory', 'Industry and warehouses'], [22, 70, 'working', 'Low-income housing'], [-70, -22, 'working', 'Low-income housing'], [70, 140, 'middle', 'Middle-income housing'], [-140, -70, 'middle', 'Middle-income housing'], [140, 220, 'rich', 'High-income housing']], rail: true, lake: 180 },
-    'latin-american': { core: [0.13, 'cbd', 'CBD'], wedges: [[-18, 18, 'rich', 'Spine and elite housing'], [162, 198, 'factory', 'Disamenity sector']], rings: [[0.13, 0.42, 'middle', 'Zone of maturity'], [0.42, 0.72, 'working', 'Zone of in situ accretion'], [0.72, 1, 'squatter', 'Squatter settlements']], avenue: true },
+    'latin-american': { core: [0.13, 'cbd', 'CBD'], wedges: [[-18, 18, 'rich', 'Spine and elite housing'], [162, 198, 'slum', 'Disamenity sector']], rings: [[0.13, 0.42, 'middle', 'Zone of maturity'], [0.42, 0.72, 'working', 'Zone of in situ accretion'], [0.72, 1, 'squatter', 'Squatter settlements']], avenue: true },
     african: { patches: [[-0.13, -0.04, 0.12, 'grid', 'Colonial CBD'], [0.13, -0.03, 0.11, 'market', 'Traditional CBD'], [0, 0.2, 0.1, 'stalls', 'Market zone']], wedges: [[-24, 24, 'factory', 'Mining and manufacturing', 0.26, 0.95]], rings: [[0.26, 0.8, 'working', 'Ethnic and mixed neighborhoods']], sats: [[125, 0.9, 0.1], [205, 0.92, 0.1], [262, 0.9, 0.09]], satName: 'Informal satellite townships', rail: true },
     'southeast-asian': { sea: true, patches: [[0, 0.56, 0.17, 'port', 'Old colonial port zone'], [0.02, 0.27, 0.15, 'cbd', 'Western and immigrant commerce']], rings: [[0, 0.84, 'middle', null], [0.84, 1, 'fields', 'Market gardening']], sats: [[-160, 0.78, 0.08], [-110, 0.8, 0.08], [-35, 0.78, 0.08], [195, 0.76, 0.07]], satName: 'Squatter settlements' },
     'multiple-nuclei': { rings: [[0, 1, 'middle', null]], patches: [[0, 0, 0.14, 'cbd', 'Central business district'], [0.24, 0.05, 0.11, 'factory', 'Wholesale and light manufacturing'], [0.62, 0.2, 0.15, 'heavy', 'Heavy industry'], [-0.46, -0.36, 0.12, 'cbd', 'Outlying business district'], [-0.55, 0.46, 0.2, 'rich', 'Residential suburb'], [0.82, -0.5, 0.11, 'factory', 'Industrial suburb']], rail: true, river: true }
@@ -734,7 +839,7 @@
     var P = function(r, a){ return f1(cx + r * R * Math.cos(a)) + ' ' + f1(cy + r * R * Math.sin(a)); };
     return 'M' + P(z.r0, A0) + 'L' + P(z.r1, A0) + 'A' + f1(z.r1 * R) + ' ' + f1(z.r1 * R) + ' 0 ' + big + ' 1 ' + P(z.r1, A1) + 'L' + P(z.r0, A1) + (z.r0 > 0 ? 'A' + f1(z.r0 * R) + ' ' + f1(z.r0 * R) + ' 0 ' + big + ' 0 ' + P(z.r0, A0) : '') + 'Z';
   }
-  var TEX_FILL = { town: '#E9DCC4', dairy: '#CFE3B0', forest: '#7FA866', grain: '#EED999', ranch: '#D9CFA0', cbd: '#C9CCD3', transition: '#D9C7B8', working: '#E6CFC0', middle: '#E9E2CC', commuter: '#DCE8CC', factory: '#C8C3BB', rich: '#CFE6C9', squatter: '#D8C2A8', grid: '#CBCBD6', market: '#E4C9A3', stalls: '#EFD9A8', port: '#C2CCD6', fields: '#D5E6B8', heavy: '#B9B3AA', plain: '#E6EBCF' };
+  var TEX_FILL = { town: '#E9DCC4', dairy: '#CFE3B0', forest: '#7FA866', grain: '#EED999', ranch: '#D9CFA0', cbd: '#C9CCD3', transition: '#D9C7B8', working: '#E6CFC0', middle: '#E9E2CC', commuter: '#DCE8CC', factory: '#C8C3BB', rich: '#CFE6C9', squatter: '#D8C2A8', slum: '#CDB59A', grid: '#CBCBD6', market: '#E4C9A3', stalls: '#EFD9A8', port: '#C2CCD6', fields: '#D5E6B8', heavy: '#B9B3AA', plain: '#E6EBCF' };
   /* The drawn city or plain. o: { W, H, cx, cy, R, rot, widths, seed, ground: true, clip: false }. Returns an svg
      fragment (groups) to place inside a picture: ground, zone fills, textures, roads, the rail line. */
   function sceneSvg(id, o){
@@ -776,6 +881,7 @@
       case 'middle': return house(x, y, s * 0.85, 'x-mid', j);
       case 'commuter': return r() < 0.55 ? house(x, y, s * 0.9, 'x-mid', j) : xtree(x, y, s * 0.7);
       case 'rich': return r() < 0.5 ? house(x, y, s * 1.15, 'x-big', j) + '<rect class="x-pool" x="' + f1(x + s * 0.7) + '" y="' + f1(y - s * 0.2) + '" width="' + f1(s * 0.5) + '" height="' + f1(s * 0.35) + '" rx="1"/>' : xtree(x, y, s * 0.75);
+      case 'slum': return '<path class="x-tin" d="M' + f1(x - s * 0.7 + j()) + ' ' + f1(y - s * 0.2) + 'h' + f1(s * 0.6) + 'l' + f1(s * 0.1) + ' ' + f1(s * 0.45) + 'h' + f1(-s * 0.7) + 'z"/><path class="x-tin2" d="M' + f1(x) + ' ' + f1(y - s * 0.45 + j()) + 'h' + f1(s * 0.5) + 'v' + f1(s * 0.4) + 'h' + f1(-s * 0.5) + 'z"/><path class="x-tin" d="M' + f1(x + s * 0.1 + j()) + ' ' + f1(y + s * 0.25) + 'h' + f1(s * 0.55) + 'v' + f1(s * 0.38) + 'h' + f1(-s * 0.55) + 'z"/>';
       case 'squatter': return '<path class="x-tin" d="M' + f1(x - s * 0.5 + j()) + ' ' + f1(y - s * 0.3) + 'h' + f1(s * 0.8) + 'l' + f1(s * 0.15) + ' ' + f1(s * 0.6) + 'h' + f1(-s * 0.9) + 'z"/><path class="x-tin2" d="M' + f1(x + s * 0.3) + ' ' + f1(y + s * 0.1 + j()) + 'h' + f1(s * 0.6) + 'v' + f1(s * 0.5) + 'h' + f1(-s * 0.6) + 'z"/>';
       case 'market': case 'stalls': return '<rect class="x-stall" x="' + f1(x - s * 0.5) + '" y="' + f1(y - s * 0.35) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/><rect class="x-stall2" x="' + f1(x + s * 0.2) + '" y="' + f1(y) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/>';
       case 'port': return r() < 0.5 ? '<rect class="x-crate" x="' + f1(x - s * 0.6) + '" y="' + f1(y - s * 0.3) + '" width="' + f1(s * 1.2) + '" height="' + f1(s * 0.5) + '"/>' : '<rect class="x-shed" x="' + f1(x - s * 0.8) + '" y="' + f1(y - s * 0.5) + '" width="' + f1(s * 1.5) + '" height="' + f1(s) + '"/>';
@@ -793,11 +899,13 @@
 
   /* Read the map: an invented city (or plain) drawn by the model, turned and resized for each problem; A marks one
      zone. The student names what the model expects there. */
+  /* Zones too small to tell apart by texture alone are not asked (the African city's three small centers). */
+  var READ_SKIP = { african: ['Colonial CBD', 'Traditional CBD', 'Market zone'] };
   var READ_Q = { 'von-thunen': 'This invented farming region around one market town is drawn as the von Thünen model expects. What does the model expect at A?' };
   function readStep(r, ctx){
     var id = ctx.id, rot = SZ[id].wedges || SZ[id].patches ? r.pick([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]) : 0, widths = null;
     if(SZ[id].rings && !SZ[id].core && !SZ[id].wedges && !SZ[id].patches){ var base = SZ[id].rings.map(function(z){ return z[0]; }).concat([1]); widths = base.map(function(v, i){ return i === 0 || i === base.length - 1 ? v : r2(v + (r() - 0.5) * 0.06); }); }
-    var p = { rot: rot, widths: widths }, Z = zones(id, p).filter(function(z){ return z.name && z.name !== 'CBD' && z.name !== 'Market town'; });
+    var p = { rot: rot, widths: widths }, Z = zones(id, p).filter(function(z){ return z.name && z.name !== 'CBD' && z.name !== 'Market town' && !(READ_SKIP[id] && READ_SKIP[id].indexOf(z.name) >= 0); });
     var names = []; Z.forEach(function(z){ if(names.indexOf(z.name) < 0) names.push(z.name); });
     var want, pt = null, tries = 0;
     for(var wi = 0; wi < 6 && !pt; wi++){ want = r.pick(names); pt = spotFor(want); }
@@ -830,8 +938,8 @@
 
   /* Where it fails: a real case (or an invented one, labeled so) against the model's assumptions. Each case breaks
      exactly one of the four (the validator checks the data shape; the authored list is in needs-author hug-lean2-v2). */
-  function failsStep(r, ctx){
-    var F = ctx.fails, c = r.pick(F.cases), opts = F.assume.map(function(a, i){ return { t: a, why: i === c.breaks ? c.why : F.wrong && F.wrong[i] ? F.wrong[i] : 'The case does not break this assumption.' }; });
+  function failsStep(r, ctx, avoid){
+    var F = ctx.fails, txt = String(avoid || ''), ok = F.cases.filter(function(k){ return !(k.clash || []).some(function(w){ return txt.indexOf(w) >= 0; }); }), c = r.pick(ok.length ? ok : F.cases), opts = F.assume.map(function(a, i){ return { t: a, why: i === c.breaks ? c.why : F.wrong && F.wrong[i] ? F.wrong[i] : 'The case does not break this assumption.' }; });
     var right = opts[c.breaks], wrong = opts.filter(function(o, i){ return i !== c.breaks; });
     var st = choiceFrom(right, wrong.map(function(w){ return { t: w.t, why: 'Not this one. ' + w.why }; }), { key: 'limits', fig: 'build', practice: '1.E', level: 'analyze',
       label: '<b>Where it fails.</b> ' + c.text + ' Which assumption of the ' + ctx.name.replace(/^Wallerstein’s |^Rostow’s |^Ravenstein’s /, '') + ' does this case break?' });
@@ -846,8 +954,9 @@
       label: '<b>Build it.</b> ' + esc(ctx.name) + ': put each piece in its place.' + (model.pieces.length > model.slots.length ? ' Some pieces do not belong.' : '') };
     // the drawn models alternate the old authored case with reading a freshly drawn map; models with real cases
     // alternate the old limit question with "where it fails"
-    var u = r(), ap = ctx.apply.kind === 'choice' && SZ[ctx.id] && u < 0.6 ? readStep(r, ctx) : ctx.id === 'rostow' && u < 0.65 ? APPLY.rostowData(r, ctx) : APPLY[ctx.apply.kind](r, ctx, model);
-    var lim = ctx.fails && r() < 0.65 ? failsStep(r, ctx) : limitsStep(r, ctx);
+    var u = r(), GENS = { diffusion: 'diffusionGen', boundaries: 'boundaryGen', galactic: 'galacticGen' };
+    var ap = ctx.apply.kind === 'choice' && SZ[ctx.id] && u < 0.6 ? readStep(r, ctx) : ctx.id === 'rostow' && u < 0.65 ? APPLY.rostowData(r, ctx) : GENS[ctx.id] && u < 0.7 ? APPLY[GENS[ctx.id]](r, ctx) : APPLY[ctx.apply.kind](r, ctx, model);
+    var lim = ctx.fails && r() < 0.65 ? failsStep(r, ctx, ap.steps.map(function(x){ return plain(x.label); }).join(' ')) : limitsStep(r, ctx);
     var steps = [build].concat(ap.steps, [lim]);
     var keyText = model.slots.map(function(s, i){ return Mdl().slotName(model, i) + ': ' + plain(Mdl().pieceText(model, model.key[s.id])); }).join('; ');
     var lt = lim.options[lim.correct];
@@ -861,5 +970,5 @@
   }
 
   var TYPES = ['dtm', 'epidemiological', 'malthus', 'ravenstein', 'diffusion', 'boundaries', 'von-thunen', 'bid-rent', 'rank-size', 'gravity', 'central-place', 'burgess', 'hoyt', 'multiple-nuclei', 'galactic', 'latin-american', 'southeast-asian', 'african', 'least-cost', 'rostow', 'world-system'];
-  M.register('modelStudio', { SZ: SZ, SCENE_IDS: SCENE_IDS, zones: zones, zoneAt: zoneAt, sceneSvg: sceneSvg, texture: texture, arcPath: arcPath, readStep: readStep, failsStep: failsStep, WHY_ZONE: WHY_ZONE, balanced: balanced, TYPES: TYPES, generate: generate, buildModel: buildModel, figure: figure, figureIds: Object.keys(FIGS), overlaps: overlaps, APPLY: APPLY, GEN: GEN, limitsStep: limitsStep, W: W, H: H });
+  M.register('modelStudio', { SZ: SZ, READ_SKIP: READ_SKIP, CA_NB: CA_NB, CA_NAME: CA_NAME, SCENE_IDS: SCENE_IDS, zones: zones, zoneAt: zoneAt, sceneSvg: sceneSvg, texture: texture, arcPath: arcPath, readStep: readStep, failsStep: failsStep, WHY_ZONE: WHY_ZONE, balanced: balanced, TYPES: TYPES, generate: generate, buildModel: buildModel, figure: figure, figureIds: Object.keys(FIGS), overlaps: overlaps, APPLY: APPLY, GEN: GEN, limitsStep: limitsStep, W: W, H: H });
 })(typeof window !== 'undefined' ? window : globalThis);

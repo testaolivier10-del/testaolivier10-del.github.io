@@ -108,7 +108,7 @@
   ];
   var ISO_VARS = [
     { title: 'Days of frost a year', unit: 'days of frost a year' },
-    { title: 'Travel time to the capital by road', unit: 'hours of travel' },
+    { title: 'Yearly rainfall', unit: 'mm of rain a year' },
     { title: 'Average July temperature', unit: '°C' }
   ];
   var NO_DATA = 'No value in this practice set';
@@ -187,6 +187,24 @@
       if(run.length > best.length) best = run;
       return { value: v, points: best };
     });
+  }
+  /* Lines of equal travel time around the capital (Explore): a closed loop for each hour, its radius per hour set by
+     how good the roads are in that direction (best toward the eastern plains, worst toward the western uplands). The
+     star sits 12 units east and 6 north of the Capital Region's center, where the page draws it. Each line's label
+     sits on the land, at a different bearing from the others. */
+  var CAP_STAR = [357.3, 194.5];
+  function roadSpeed(a){ return 44 + 12 * Math.cos(a) + 4 * Math.sin(a); }
+  function travelRings(){
+    var c = CAP_STAR, lines = [], used = [];
+    [1, 2, 3, 4, 5].forEach(function(h, i){
+      var pts = [];
+      for(var d = 0; d <= 360; d += 6){ var a = d * Math.PI / 180, rr = h * (roadSpeed(a) + 1.5 * Math.sin(3 * a + h)); pts.push([M.round(c[0] + rr * Math.cos(a), 1), M.round(c[1] + rr * Math.sin(a), 1)]); }
+      pts[pts.length - 1] = pts[0].slice();
+      var at = null;
+      for(var t = 0; t < 60 && at == null; t++){ var dd = (160 + 6 * t) % 360, k = Math.round(dd / 6), q = pts[k]; if(inCountryA([q[0], q[1] - 6]) && inCountryA([q[0], q[1] + 6]) && inCountryA([q[0] - 10, q[1]]) && inCountryA([q[0] + 10, q[1]]) && used.every(function(u){ return Math.hypot(u[0] - q[0], u[1] - q[1]) > 70; })){ at = k / (pts.length - 1); used.push(q); } }
+      lines.push({ value: h, points: pts, labelAt: at == null ? 0.5 : M.round(at, 3) });
+    });
+    return { lines: lines, center: c };
   }
   /* The value range at x on a line set (lines west to east): between which two lines. */
   function lineIndexAt(xs, x){ for(var i = 0; i < xs.length; i++) if(x < xs[i]) return i; return xs.length; }
@@ -273,11 +291,13 @@
       spec.legendTitle = 'Total people (invented)';
       spec.label = 'Graduated symbol map of ' + placeName(bid) + ': circles sized by the number of people in each place';
     } else if(render === 'isoline'){
-      var xs = [110, 230, 320, 385, 430];
-      spec.isolines = { unit: 'hours of travel to the capital', lines: isoLines(M.rng(77), [1, 2, 3, 4, 5].reverse(), xs).map(function(l, i){ l.labelAt = [0.2, 0.75, 0.3, 0.85, 0.5][i]; return l; }) };
+      // Travel time to the capital (review 2026-12-23, M4): closed lines around the capital star, 0 at the star and
+      // rising outward; closer together toward the west and north, where the roads are poorer.
+      var ring = travelRings();
+      spec.isolines = { unit: 'hours of travel to the capital', lines: ring.lines };
       spec.legendTitle = 'Travel time by road (invented)';
-      spec.label = 'Isoline map of Country A: lines of equal travel time, bunched together in the east';
-      extra.xs = xs;
+      spec.label = 'Isoline map of Country A: closed lines of equal travel time around the capital, closer together in the west where roads are poor';
+      extra.center = ring.center;
     } else if(render === 'reference'){
       spec.focus = (o.focus || []).slice(); spec.legendTitle = 'Highlighted places'; delete spec.invented;
       spec.label = 'Reference map of ' + placeName(bid) + ' with its borders' + (spec.focus.length ? ' and ' + spec.focus.length + ' places highlighted' : '');
@@ -343,8 +363,10 @@
     for(var t = 0; t < LABEL_SETS.length; t++){ L.forEach(function(l, i){ l.labelAt = LABEL_SETS[t][i % 5]; }); if(!MAP().check(spec, B).length) return spec; }
     throw again('isoline labels would touch');
   }
-  function isoXs(r){ var a = 90 + r() * 30, gaps = [130, 95, 65, 42].map(function(g){ return g * (0.9 + r() * 0.2); }), xs = [a]; gaps.forEach(function(g){ xs.push(xs[xs.length - 1] + g); }); return xs.map(function(x){ return M.round(x, 1); }); }
-  function isoVals(r, IV){ var step0 = IV.unit === '°C' ? 2 : IV.unit === 'hours of travel' ? 1 : 10, v0 = IV.unit === '°C' ? 14 + 2 * Math.floor(r() * 4) : IV.unit === 'hours of travel' ? 1 : 10 * (1 + Math.floor(r() * 3)); var up = r() < 0.5; var out = [0, 1, 2, 3, 4].map(function(i){ return v0 + i * step0; }); return up ? out : out.reverse(); }
+  function isoXs(r, flip){ var a = 90 + r() * 30, gaps = [130, 95, 65, 42].map(function(g){ return g * (0.9 + r() * 0.2); }), xs = [a]; gaps.forEach(function(g){ xs.push(xs[xs.length - 1] + g); }); xs = xs.map(function(x){ return M.round(x, 1); });
+    // flip: the same lines mirrored, so the bunched lines lie in the west
+    return flip ? xs.map(function(x){ return M.round(613 - x, 1); }).reverse() : xs; }
+  function isoVals(r, IV){ var rain = /rain/.test(IV.unit), step0 = IV.unit === '°C' ? 2 : rain ? 100 : 10, v0 = IV.unit === '°C' ? 14 + 2 * Math.floor(r() * 4) : rain ? 100 * (4 + Math.floor(r() * 5)) : 10 * (1 + Math.floor(r() * 3)); var up = r() < 0.5; var out = [0, 1, 2, 3, 4].map(function(i){ return v0 + i * step0; }); return up ? out : out.reverse(); }
 
   var GEN = {};
   /* Which map type, then what it shows best. */
@@ -443,7 +465,7 @@
         ['Values are highest in the largest places of ' + P + ', such as ' + big.name + ', and lowest in the smallest places, wherever they are on the map.', big.name + ' is in a lower class. A large area is not a high value: read the shade, not the size.']
       ]),
       choice('slip', 'Why would “the map shows a pattern of ' + v + '” earn no credit on the exam?', [
-        ['It names no place and does not say where the values are high or low.', 'Right. A pattern answer names the place and says how the values change across it.'],
+        [pick(r, ['It names no place and does not say where the values are high or low.', 'It never says where on the map the values are highest or lowest.', 'It does not name a direction or a place, such as ' + nm(T[0]) + '.', 'A reader cannot tell from it where the high and low values are.']), 'Right. A pattern answer names the place and says how the values change across it.'],
         ['It is too long: a pattern answer should be one word, such as clustered.', 'Length is not the problem; the missing place is.'],
         ['It should list the exact value for every place, one by one.', 'A pattern answer needs where and what, not every value.'],
         ['Maps cannot show patterns, so no pattern answer earns credit on the exam.', 'Thematic maps exist to show patterns; the answer must still name where.']
@@ -526,7 +548,7 @@
         ['0% to 19%, the lowest class on the legend', vals[gapId] + '% is more than 19%.'],
         ['25% to 49%, the class just above the gap in the legend', vals[gapId] + '% is less than 25%.'],
         ['50% to 100%, the highest of the three classes on the legend', 'That class starts at 50%.']
-      ], { fixed: true }),
+      ]),
       choice('fix', 'Which change fixes the legend?', [
         ['Make the classes meet with no gap, such as 0% to 19%, 20% to 49%, 50% to 100%.', 'Right. Every value then fits exactly one class.'],
         ['Shade ' + name(gapId) + ' like its neighbor, so every province gets a color.', 'That hides the problem; the legend still skips values.'],
@@ -552,7 +574,7 @@
   GEN.limits = function(r, c){
     var render = pick(r, c.renders || ['choropleth', 'dot', 'symbol', 'reference', 'isoline']), bid = render === 'isoline' ? 'country-a' : pick(r, c.bases), m = anyMap(r, bid, render), sp = m.fig.spec;
     var mk = markable(bid), x = render === 'isoline' ? 'Country A' : null;
-    if(!x){ var pickF = (render === 'symbol' ? sp.symbols.items.map(function(i){ return MAP().feature(base(bid), i.at); }) : mk.slice().sort(function(a, b){ return geom(bid, b.id).area - geom(bid, a.id).area; }).slice(0, 5))[Math.floor(r() * 3)]; x = pickF.name; }
+    if(!x){ var pickF = (render === 'symbol' ? sp.symbols.items.map(function(i){ return MAP().feature(base(bid), i.at); }) : mk.slice().sort(function(a, b){ return geom(bid, b.id).area - geom(bid, a.id).area; }).slice(0, 5))[Math.floor(r() * 3)]; x = the(pickF.name, true); }
     var useTime = render !== 'reference' && render !== 'isoline' && r() < 0.3, Lm = LIMITS[render];
     var cant = useTime ? TIME.cannot : Lm.cannot(x), fill = useTime ? TIME.fill : Lm.fill, why = useTime ? TIME.why : Lm.why;
     var can = {
@@ -573,35 +595,39 @@
     ];
     var K = KINDS[render];
     return { text: '<p>Look at the ' + K.name.toLowerCase() + '. Every map leaves something out.</p>', steps: steps,
-      solution: ['It is a ' + K.name.toLowerCase() + '. It shows best ' + K.best + '.', 'It cannot answer: ' + cant.toLowerCase() + '. ' + why, 'To answer it: ' + fill.toLowerCase() + '.'],
+      solution: ['It is a ' + K.name.toLowerCase() + '. It shows best ' + K.best + '.', 'It cannot answer: ' + lcT(cant) + '. ' + why, 'To answer it: ' + lcT(fill) + '.'],
       figure: m.fig, given: { render: render, time: useTime, place: x } };
   };
 
   /* An isoline map of Country A: the range at a point, and where values change fastest. */
   GEN.isoline = function(r, c){
-    var IV = pick(r, ISO_VARS), xs = isoXs(r), vals = isoVals(r, IV), lines = isoLines(r, vals, xs);
-    // A sits between the two closest lines (the east), B between the two farthest (the west).
+    var IV = pick(r, ISO_VARS), flip = r() < 0.5, xs = isoXs(r, flip), vals = isoVals(r, IV), lines = isoLines(r, vals, xs);
+    // A and B sit in two bands whose widths differ clearly (one about twice the other or more); either can be the tight one
     var ya = 120 + Math.floor(r() * 140), yb = 120 + Math.floor(r() * 140);
     var xAt = function(l, y){ var p = l.points, best = p[0]; p.forEach(function(q){ if(Math.abs(q[1] - y) < Math.abs(best[1] - y)) best = q; }); return best[0]; };
-    var ia = 3, ib = 0, pa = [M.round((xAt(lines[ia], ya) + xAt(lines[ia + 1], ya)) / 2, 1), ya], pb = [M.round((xAt(lines[ib], yb) + xAt(lines[ib + 1], yb)) / 2, 1), yb];
-    var swap = r() < 0.5, A = swap ? pb : pa, Bp = swap ? pa : pb, iA = swap ? ib : ia, iB = swap ? ia : ib;
+    var gapOf = function(i){ return xs[i + 1] - xs[i]; }, pairs = [];
+    for(var i0 = 0; i0 < 4; i0++) for(var i1 = 0; i1 < 4; i1++) if(i0 !== i1 && Math.max(gapOf(i0), gapOf(i1)) > 1.8 * Math.min(gapOf(i0), gapOf(i1))) pairs.push([i0, i1]);
+    if(!pairs.length) throw again('isoline bands too alike');
+    var pr = pick(r, pairs), iA = pr[0], iB = pr[1];
+    var A = [M.round((xAt(lines[iA], ya) + xAt(lines[iA + 1], ya)) / 2, 1), ya], Bp = [M.round((xAt(lines[iB], yb) + xAt(lines[iB + 1], yb)) / 2, 1), yb];
     var spec = { base: 'country-a', render: 'isoline', invented: true, isolines: { unit: IV.unit, lines: lines }, legendTitle: IV.title + ' (invented)', marks: [{ at: A, text: 'A' }, { at: Bp, text: 'B' }],
       label: 'Isoline map of Country A: ' + lcT(IV.title) + ' (invented), with points A and B marked' };
     placeIso(spec);
     var rng = function(i){ var a = vals[i], b = vals[i + 1]; return [Math.min(a, b), Math.max(a, b)]; };
-    var u = IV.unit === '°C' ? ' °C' : '', ra = rng(iA), opts = [0, 1, 2, 3].map(function(i){ var q = rng(i); return ['Between ' + q[0] + u + ' and ' + q[1] + u, i === iA ? 'Right. A lies between the lines labeled ' + q[0] + ' and ' + q[1] + '.' : 'Find the two lines on either side of A and read their labels.']; });
-    var fastA = iA === 3;
+    var u = IV.unit === '°C' ? ' °C' : /rain/.test(IV.unit) ? ' mm' : '', ra = rng(iA), opts = [0, 1, 2, 3].map(function(i){ var q = rng(i); return ['Between ' + q[0] + u + ' and ' + q[1] + u, i === iA ? 'Right. A lies between the lines labeled ' + q[0] + ' and ' + q[1] + '.' : 'Find the two lines on either side of A and read their labels.']; });
+    var fastA = gapOf(iA) < gapOf(iB), side = flip ? 'west' : 'east';
+    // the options name places only: the rule (close lines mean fast change) is what the student brings
     var steps = [
       choice('range', 'What is the value at point A?', opts, { fixed: true, correct: iA }),
-      choice('fast', 'Where does the value change fastest?', [
-        ['Near ' + (fastA ? 'A' : 'B') + ', where the lines are closest together.', 'Right. Lines close together mean a big change over a short distance.'],
-        ['Near ' + (fastA ? 'B' : 'A') + ', where the lines are farthest apart.', 'Lines far apart mean the value changes slowly there.'],
-        ['It changes at the same rate everywhere.', 'The lines are not evenly spaced, so the rate of change is not the same.'],
-        ['Where the line labels show the largest numbers on the map.', 'The labels give the values; the spacing of the lines gives the rate of change.']
+      choice('fast', 'Where does the value change faster: near A or near B?', [
+        ['Near ' + (fastA ? 'A' : 'B'), 'Right. The lines around ' + (fastA ? 'A' : 'B') + ' are closer together: a big change over a short distance.'],
+        ['Near ' + (fastA ? 'B' : 'A'), 'The lines around ' + (fastA ? 'B' : 'A') + ' are farther apart, so the value changes slowly there.'],
+        ['At the same rate near A and near B', 'The lines are not evenly spaced: compare the gaps around A and around B.'],
+        ['Near whichever point has the larger value', 'The values tell you how high, not how fast; the spacing of the lines gives the rate of change.']
       ])
     ];
     return { text: '<p>The isoline map shows ' + lcT(IV.title) + ' across Country A (invented data for practice). Each line joins places with the same value.</p>', steps: steps,
-      solution: ['A is between the lines labeled ' + ra[0] + ' and ' + ra[1] + ', so its value is in that range. The map cannot give the exact value between two lines.', 'The lines bunch together in the east: the value changes fastest there. Lines far apart mean slow change.'],
+      solution: ['A is between the lines labeled ' + ra[0] + ' and ' + ra[1] + ', so its value is in that range. The map cannot give the exact value between two lines.', 'The lines bunch together in the ' + side + ': the value changes fastest there, so near ' + (fastA ? 'A' : 'B') + '. Lines far apart mean slow change.'],
       figure: mapFig(spec, []), given: { xs: xs, vals: vals, A: A, B: Bp, iA: iA, iB: iB } };
   };
 
@@ -720,13 +746,15 @@
     return '<svg class="hug-mr-proj" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc0(o.label || 'A world map') + '">' + out.join('') + '</svg>';
   }
   // "the United Kingdom" in a sentence (start: capital The).
-  var THE = { 'United Kingdom': 1, 'Democratic Republic of the Congo': 1, 'Bahamas': 1, 'Netherlands': 1, 'Philippines': 1, 'Central African Republic': 1, 'Dominican Republic': 1 };
+  var THE = { 'United States': 1, 'United States of America': 1, 'United Arab Emirates': 1, 'United Kingdom': 1, 'Democratic Republic of the Congo': 1, 'Bahamas': 1, 'Netherlands': 1, 'Philippines': 1, 'Central African Republic': 1, 'Dominican Republic': 1 };
   function the(n, mid){ return THE[n] ? (mid ? 'the ' : 'The ') + n : n; }
   function esc0(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   /* Pairs for "looks larger / is larger": a high-latitude country against a lower one. */
   var HIGH = ['greenland', 'canada', 'russia', 'norway', 'sweden', 'finland', 'iceland', 'united-kingdom', 'kazakhstan', 'mongolia'];
-  var LOW = ['brazil', 'democratic-republic-of-the-congo', 'india', 'australia', 'mexico', 'indonesia', 'saudi-arabia', 'algeria', 'sudan', 'egypt', 'argentina', 'peru', 'nigeria', 'ethiopia', 'chad', 'niger', 'angola', 'mali', 'colombia', 'bolivia', 'venezuela', 'kenya', 'tanzania', 'madagascar', 'pakistan', 'iran', 'thailand', 'somalia'];
+  var LOW = ['brazil', 'democratic-republic-of-the-congo', 'india', 'australia', 'mexico', 'indonesia', 'algeria', 'sudan', 'egypt', 'argentina', 'peru', 'nigeria', 'ethiopia', 'chad', 'niger', 'angola', 'mali', 'colombia', 'bolivia', 'venezuela', 'kenya', 'tanzania', 'madagascar', 'pakistan', 'iran', 'thailand'];
+  // Left out (review 2026-12-23): Saudi Arabia's outline measures about 10% under its true area and Somalia's about
+  // 24% under (Somaliland is a separate outline), so their true-size words would be off.
   function ratio(a, b, pid){ return drawnArea(a, pid) / drawnArea(b, pid); }
   function times(x){ return x >= 1.95 ? 'about ' + nf(Math.round(x * (x < 10 ? 2 : 1)) / (x < 10 ? 2 : 1), x < 10 ? 1 : 0) + ' times' : 'about ' + nf(Math.round(x * 10) / 10, 1) + ' times'; }
   var KEEP_WHY = {
@@ -742,10 +770,10 @@
     azimuthal: 'the map is a disk centered on the North Pole, and the circles stretch toward its rim'
   };
   GEN.projection = function(r, c){
-    var pid = pick(r, c.projections || PROJ_ORDER), P = PROJS[pid], tries = 0, a, b, look, real;
+    var pid = pick(r, c.projections || PROJ_ORDER), P = PROJS[pid], tries = 0, a, b, look, real, wantFlip = pid === 'mercator' && r() < 0.6;
     do {
       a = pick(r, HIGH); b = pick(r, LOW); look = ratio(a, b, pid); real = ratio(a, b);
-    } while(tries++ < 200 && !(Math.abs(Math.log(look)) > Math.log(1.25) && Math.abs(Math.log(real)) > Math.log(1.25)));
+    } while(tries++ < 200 && !(Math.abs(Math.log(look)) > Math.log(1.25) && Math.abs(Math.log(real)) > Math.log(1.25) && (!wantFlip || (look > 1) !== (real > 1))));
     if(tries > 200) throw again('no clear pair on ' + pid);
     var na = nameOf('world', a), nb = nameOf('world', b), bigLook = look > 1 ? na : nb, bigReal = real > 1 ? na : nb;
     var hi = {}; hi[a] = 'a'; hi[b] = 'b';
@@ -822,7 +850,7 @@
   /* The bases a set of contexts needs (the page fetches them before a drill). */
   function basesFor(contexts){ var s = { 'country-a': 1 }; (contexts || []).forEach(function(c){ if((c.types || []).indexOf('projection') > -1) s.world = 1; if((c.types || []).indexOf('scale') > -1){ s.world = 1; s.metro = 1; } }); (contexts || []).forEach(function(c){ (c.bases || []).forEach(function(b){ s[b] = 1; }); }); return Object.keys(s); }
 
-  M.register('mapReader', {
+  M.register('mapReader', { travelRings: travelRings, CAP_STAR: CAP_STAR, roadSpeed: roadSpeed,
     TYPES: TYPES, KINDS: KINDS, KIND_ORDER: KIND_ORDER, RATE_VARS: RATE_VARS, LETTERS: LETTERS, NO_DATA: NO_DATA,
     setBases: setBases, base: base, inside: inside, geom: geom, valued: valued, markable: markable, legibleMarks: legibleMarks,
     dataset: dataset, exploreSpec: exploreSpec, cartogram: cartogram, densityClass: densityClass, basesFor: basesFor, lineIndexAt: lineIndexAt, nf: nf,

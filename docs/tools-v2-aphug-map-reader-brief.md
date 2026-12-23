@@ -127,3 +127,27 @@ the gap step).
 - The cartogram's squares slide from each province's center; there is no true shape morph (it would show impossible
   in between maps).
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/hug2-review-2026-12-23.md`. Fixed:
+- **M4** Travel time to the capital: Explore now draws closed lines around the capital star (1 to 5 h, 0 at the star,
+  rising outward; closer together toward the west and north where roads are poorer: `travelRings`, `roadSpeed` in
+  `math/map-reader.js`), clipped to the land, with the star and "Capital" in the legend; each label sits on land, apart
+  from the others; the card's drawing is rings around a star. The Test yourself isoline drill's straight lines no
+  longer show travel time: that variable is now yearly rainfall (mm), with frost days and July temperature.
+- Old steps that leaked the key: the isoline drill puts A and B in any two bands whose spacing differs at least 1.8
+  times (A's band at every position) and mirrors the lines half the time (the tight lines in the west or the east);
+  the "fast" options name only places ("Near A", "Near B", …), never the rule; the legend-gap step is no longer fixed,
+  so "None" is shuffled; the pattern slip keys one of four wordings.
+- Projections drill: 60% of Mercator problems are a pair Mercator flips (test: at least half); Saudi Arabia and Somalia
+  left out of the pairs (their outlines measure about 10% and 24% under their true areas).
+- Map types, Projections and Class breaks: the takeaway shows under the cause line instead of replacing it.
+- "Where the United States is" (the limits drill names countries with "the" where English needs it; the solution
+  no longer lowercases place names); "one tick per province"; no neighbors' border stub; the sea fades out away from
+  the coast instead of ending in a straight-edged block; the breaks cue sits above the bar and the knobs carry no
+  "Drag" chip, so no value is covered at 390.
+- Projection glide: no array per point in the canvas frame, no per-country border stroke while moving, no
+  `willReadFrequently` canvas. Measured at 1440 (CPU x4, load about 1.9): median 16.7 ms, p95 33.3 ms, the same as the
+  previous code on this run (the review's 100 ms p95 was at load 4).
+- Tests: `scripts/test/aphug-tool-hug2-review.test.mjs` (M4: closed, nested lines around the star, closer in the west,
+  the drill never shows travel time; no key at a fixed position; slip wordings; Mercator flips).

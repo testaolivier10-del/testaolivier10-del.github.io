@@ -3,7 +3,7 @@
  "slug": "model-studio",
  "kind": "simulator",
  "topic": "transition-model",
- "intro": "<p>Every model the exam names, built by hand. Pick a model, see how it works piece by piece, then build it yourself. In Test yourself you build it, apply it to a case and pick out one of its limits.</p><p>Models are simplified ideas, not facts: each one here says what it assumes and where it fails.</p>",
+ "intro": "<p>Every model the exam names, built by hand. Pick a model and move the lens from the model to a real place to a case where it fails. In Test yourself you build it, apply it to a case or a drawn map, and find where it fails or one of its limits.</p><p>Models are simplified ideas, not facts: each one here says what it assumes and where it fails.</p>",
  "howItWorksTitle": "How this trainer works",
  "howItWorks": "<p><b>Build it.</b> Tap a piece, then the place it belongs (or drag it). Some pieces belong to other models. Check grades every place, and the first mistake is named.</p><p><b>Apply it.</b> A map, a graph or a table to read with the model. Invented places are labeled invented; real places come with the date of what is said about them.</p><p><b>Find a limit.</b> One statement is a real limitation; the others are what the model claims or a misreading of it.</p><p>Free: Explore for every model and the demographic transition drills. The other drills are part of Premium.</p>",
  "contexts": [
@@ -178,21 +178,51 @@
     "cases": [
      {
       "id": "japan",
-      "text": "Japan has had more deaths than births every year since the mid 2000s.",
+      "text": "Japan has had more deaths than births every year since 2007.",
       "breaks": 3,
       "why": "Deaths stay above births, which the original four stages do not show (some add a stage 5). The model ends with low, even rates."
      },
      {
+      "id": "germany",
+      "text": "Germany has had more deaths than births every year since 1972.",
+      "breaks": 3,
+      "why": "Deaths stayed above births for decades, which the original four stages do not show. The model ends with low, even rates."
+     },
+     {
       "id": "fast",
-      "text": "In many countries after 1950, death rates fell within a few decades thanks to vaccines and antibiotics from abroad.",
+      "text": "After 1950, death rates in many countries fell within a few decades thanks to vaccines and antibiotics from abroad.",
       "breaks": 1,
       "why": "The death rate fell far faster than England’s did over two centuries. The model follows England’s pace."
+     },
+     {
+      "id": "korea",
+      "text": "South Korea’s fertility fell from about 6 children per woman in 1960 to under 2 by the mid 1980s.",
+      "breaks": 1,
+      "why": "Births fell in about 25 years, far faster than England’s fall over more than a century. The model follows England’s pace."
      },
      {
       "id": "bangladesh",
       "text": "Bangladesh’s fertility fell from more than 6 children per woman in the early 1970s to about 2 by the late 2010s, while most people still lived in rural areas.",
       "breaks": 2,
       "why": "Births fell before the country became mostly urban and industrial. The model ties the fall to industry and cities."
+     },
+     {
+      "id": "kerala",
+      "text": "By about 1990, fertility in Kerala, India, had fallen to about 2 children per woman, while most people still lived in rural areas and there was little industry.",
+      "breaks": 2,
+      "why": "Births fell without much industry or big cities. The model ties the fall to industry and cities."
+     },
+     {
+      "id": "birthsfirst",
+      "text": "In an invented country, couples start having fewer children while the death rate is still high; the death rate falls only decades later.",
+      "breaks": 0,
+      "why": "Births fell before deaths. The model has death rates fall first."
+     },
+     {
+      "id": "numbers",
+      "text": "In an invented country, the birth rate falls from 40 to 25 per 1,000 over 30 years while the death rate stays near 30.",
+      "breaks": 0,
+      "why": "The birth rate fell while the death rate stayed high. The model has death rates fall first."
      }
     ]
    },
@@ -222,7 +252,7 @@
      "place": "Japan",
      "note": "Deaths above births",
      "c": [
-      "Japan, mid 2000s on",
+      "Japan, since 2007",
       "more deaths than births",
       "no stage for that"
      ]
@@ -360,22 +390,22 @@
    },
    "fails": {
     "assume": [
-     "Infectious diseases fade and do not return",
+     "Infections that fade do not come back",
      "Everyone in a country moves through it together",
-     "Chronic diseases become the main killers",
-     "Medicine, not daily life, decides the stage"
+     "The change takes a century, as in Western Europe",
+     "Getting richer moves a country through the stages"
     ],
     "tags": [
-     "Infections fade",
+     "No comeback",
      "Everyone together",
-     "Chronic disease leads",
-     "Medicine decides"
+     "Slow, like Europe",
+     "Wealth moves it on"
     ],
     "wrong": [
      "That one breaks when an infectious disease comes back as a big killer.",
      "That one breaks when groups in one country are at very different stages.",
-     "That one breaks when infections stay the main cause of death.",
-     "That one breaks when diet and habits drive the change."
+     "That one breaks when a country makes the change in a few decades.",
+     "That one breaks when a country reaches long lives while still fairly poor."
     ],
     "cases": [
      {
@@ -392,9 +422,39 @@
      },
      {
       "id": "gap",
-      "text": "In the United States, life expectancy differs by more than ten years between some richer and poorer counties.",
+      "text": "In the 2010s, life expectancy in the United States differed by more than ten years between some richer and poorer counties.",
       "breaks": 1,
       "why": "Groups in one country are at very different points. The model treats a country as moving through the stages together."
+     },
+     {
+      "id": "villages",
+      "text": "In an invented country, people in the capital die mostly of heart disease and cancer in old age, while in remote villages infections still kill many children.",
+      "breaks": 1,
+      "why": "The city and the villages are at different stages. The model treats a country as moving through the stages together."
+     },
+     {
+      "id": "japan",
+      "text": "Japan’s life expectancy rose from about 52 years in 1947 to about 72 by 1970, as chronic diseases replaced infections as the main killers.",
+      "breaks": 2,
+      "why": "Japan made the change in about 25 years, not a century. The model follows Western Europe’s slow pace."
+     },
+     {
+      "id": "fastland",
+      "text": "In an invented country, infections fall from most deaths to a few in about 30 years, and life expectancy rises from 45 to 75.",
+      "breaks": 2,
+      "why": "The change took about 30 years, not a century. The model follows Western Europe’s slow pace."
+     },
+     {
+      "id": "srilanka",
+      "text": "By 1990, Sri Lanka’s life expectancy was about 70 years, close to that of far richer countries, while it was still a low-income country.",
+      "breaks": 3,
+      "why": "Long lives came before wealth, through public health and schooling. The model has getting richer move a country through the stages."
+     },
+     {
+      "id": "costarica",
+      "text": "In 2019, Costa Rica’s life expectancy, about 80 years, was close to that of the United States, on a far lower income per person.",
+      "breaks": 3,
+      "why": "It reached a late stage without matching rich countries’ incomes. The model has getting richer move a country through the stages."
      }
     ]
    },
@@ -750,22 +810,52 @@
     ],
     "cases": [
      {
-      "id": "syria",
-      "text": "From 2011, millions of Syrians fled war, many to neighboring Türkiye, Lebanon and Jordan.",
-      "breaks": 1,
-      "why": "They moved for safety, not for jobs. Ravenstein said most people move for economic reasons."
-     },
-     {
       "id": "kerala",
       "text": "Since the 1970s, many workers from Kerala, India, have flown straight to jobs in Gulf cities such as Dubai, thousands of km away.",
       "breaks": 0,
       "why": "They travel very far in one move. Ravenstein said most migrants move a short way."
      },
      {
+      "id": "philippines",
+      "text": "In 2022, about 2 million Filipinos were working abroad, many in Gulf countries such as Saudi Arabia, thousands of km from home.",
+      "breaks": 0,
+      "why": "They travel very far in one move. Ravenstein said most migrants move a short way."
+     },
+     {
+      "id": "syria",
+      "text": "From 2011, millions of Syrians fled war, many to neighboring Türkiye, Lebanon and Jordan.",
+      "breaks": 1,
+      "why": "They moved for safety, not for jobs. Ravenstein said most people move for economic reasons."
+     },
+     {
       "id": "rohingya",
-      "text": "In 2017, more than 700,000 Rohingya fled Myanmar for Bangladesh, and almost none moved back the other way.",
+      "text": "From August 2017, more than 700,000 Rohingya fled violence in Myanmar for Bangladesh.",
+      "breaks": 1,
+      "why": "They fled for their lives, not for jobs. Ravenstein said most people move for economic reasons."
+     },
+     {
+      "id": "oneway",
+      "text": "In an invented country, 200,000 people a year move from a dry farming region to the capital for work, and almost no one moves back.",
       "breaks": 2,
-      "why": "A huge flow had almost no counterflow. Ravenstein said each flow has a counterflow."
+      "why": "A big flow has almost no counterflow. Ravenstein said each flow has a counterflow."
+     },
+     {
+      "id": "minetown",
+      "text": "In an invented country, a new mining town fills with 50,000 job seekers in ten years, and almost none of them ever leave.",
+      "breaks": 2,
+      "why": "A big flow has almost no counterflow. Ravenstein said each flow has a counterflow."
+     },
+     {
+      "id": "census",
+      "text": "In an invented country, a census finds that city dwellers are twice as likely as villagers to have moved in the past five years.",
+      "breaks": 3,
+      "why": "City people move more than rural people. Ravenstein said rural people migrate more."
+     },
+     {
+      "id": "villagers",
+      "text": "In an invented country, farm families stay in their villages for generations, while young city dwellers move from city to city for work.",
+      "breaks": 3,
+      "why": "City people move more than rural people. Ravenstein said rural people migrate more."
      }
     ]
    },
@@ -981,7 +1071,7 @@
       }
      },
      {
-      "q": "On this invented map of Country A, a flu starts in the Central Valley (1), spreads to the provinces around it (2), then to a province farther away (3). Which type of diffusion is this?",
+      "q": "On this invented map of Country A, a flu starts in the Central Valley (1), spreads to the provinces that border it (2), then to provinces farther away (3). Which type of diffusion is this?",
       "right": {
        "t": "Contagious",
        "why": "It spreads outward to nearby places in turn, like a wave."
@@ -1023,7 +1113,7 @@
         },
         {
          "at": "south",
-         "text": "2"
+         "text": "3"
         },
         {
          "at": "east",
@@ -1079,6 +1169,14 @@
      {
       "t": "The internet blurs the types",
       "why": "Online, a trait can reach many places at once, with little to do with distance or city size."
+     },
+     {
+      "t": "It names a spread’s path more than it predicts one",
+      "why": "The types name a path once it is seen; they do not say where a trait will go next."
+     },
+     {
+      "t": "It says little about why people adopt a trait",
+      "why": "The types describe the path of a spread, not the reasons people adopt a trait or reject it."
      }
     ],
     "claims": [
@@ -1577,15 +1675,39 @@
     "cases": [
      {
       "id": "kenya",
-      "text": "Roses grown near Lake Naivasha, Kenya, are flown overnight to flower auctions in the Netherlands, more than 6,000 km away.",
+      "text": "Since the 1990s, roses grown near Lake Naivasha, Kenya, have been flown overnight to flower auctions in the Netherlands, more than 6,000 km away.",
       "breaks": 3,
-      "why": "Air freight is fast and cheap for something as valuable as roses, so distance hardly matters. The model assumes slow, costly transport."
+      "why": "Air freight is fast and cheap for something as valuable as roses, so distance hardly matters. The model assumes slow, costly transport.",
+      "clash": [
+       "weakens"
+      ]
+     },
+     {
+      "id": "lamb",
+      "text": "From 1882, refrigerated ships carried frozen meat from New Zealand to Britain, on the other side of the world.",
+      "breaks": 3,
+      "why": "Cheap refrigerated shipping kept the meat from spoiling, so even the far side of the world could supply Britain. The model assumes costly transport makes distance matter.",
+      "clash": [
+       "weakens"
+      ]
      },
      {
       "id": "river",
       "text": "On an invented plain, a river runs east from the market town, and barges carry crops along it for a third of the cost by road.",
       "breaks": 1,
-      "why": "Transport is cheaper along the river, so the rings stretch out along it. The model assumes the same cost in every direction."
+      "why": "Transport is cheaper along the river, so the rings stretch out along it. The model assumes the same cost in every direction.",
+      "clash": [
+       "river"
+      ]
+     },
+     {
+      "id": "highway",
+      "text": "On an invented plain, a paved highway runs south from the market town, while every other direction has only dirt tracks.",
+      "breaks": 1,
+      "why": "Transport is cheaper along the highway, so the rings stretch out along it. The model assumes the same cost in every direction.",
+      "clash": [
+       "river"
+      ]
      },
      {
       "id": "hills",
@@ -1594,10 +1716,25 @@
       "why": "The land is not the same everywhere, so the rings bend around the hills and marsh. The model assumes a flat, even plain."
      },
      {
+      "id": "nile",
+      "text": "In the 2020s, Egypt’s farms still crowd the narrow, watered Nile Valley and Delta, with desert on both sides.",
+      "breaks": 0,
+      "why": "Water decides where farms can be, so farming follows the river valley, not rings. The model assumes land that is the same everywhere.",
+      "clash": [
+       "river"
+      ]
+     },
+     {
       "id": "second",
       "text": "On an invented plain, a second market town grows 30 km west of the first, and farms near it sell there.",
       "breaks": 2,
       "why": "Two markets give two sets of rings that meet in the middle. The model assumes one market."
+     },
+     {
+      "id": "randstad",
+      "text": "In the 2020s, farms in the Randstad, Netherlands, lie within an hour of several big cities: Amsterdam, Rotterdam, The Hague and Utrecht.",
+      "breaks": 2,
+      "why": "Farmers can sell in several big cities, so there is no single set of rings. The model assumes one market."
      }
     ]
    },
@@ -1616,11 +1753,11 @@
     ],
     "fit": {
      "place": "Montevideo, Uruguay",
-     "note": "Coast: half rings",
+     "note": "Coast cuts the rings",
      "c": [
       "Montevideo",
       "1973 study",
-      "rough half rings"
+      "rings cut by the coast"
      ]
     },
     "fail": {
@@ -1975,28 +2112,52 @@
     ],
     "cases": [
      {
-      "id": "korea",
-      "text": "Seoul and Pyongyang are large cities about 195 km apart, yet almost no one travels between them across the closed border.",
-      "breaks": 2,
-      "why": "The closed border stops nearly all interaction. The model assumes nothing blocks movement."
-     },
-     {
       "id": "vatican",
-      "text": "Vatican City, with only about 800 residents, draws millions of visitors a year.",
+      "text": "In the 2010s, Vatican City, with only about 800 residents, drew millions of visitors a year.",
       "breaks": 0,
       "why": "A tiny place draws far more than its size. The model assumes bigger places draw more."
      },
      {
+      "id": "lourdes",
+      "text": "In the 2010s, Lourdes, France, a town of about 13,000 people, drew millions of pilgrims and visitors a year.",
+      "breaks": 0,
+      "why": "A small town draws far more than its size. The model assumes bigger places draw more."
+     },
+     {
       "id": "video",
-      "text": "A video call between two people costs the same whether they live across the street or across the world.",
+      "text": "Since the 2010s, a video call between two people has cost the same whether they live across the street or across the world.",
       "breaks": 1,
       "why": "For a video call distance does not matter. The model assumes interaction falls with distance."
      },
      {
+      "id": "callcenter",
+      "text": "Since the 2010s, call centers in Manila, Philippines, have answered calls all day from customers in the United States, more than 10,000 km away.",
+      "breaks": 1,
+      "why": "Distance does not cut this interaction. The model assumes interaction falls with distance."
+     },
+     {
+      "id": "korea",
+      "text": "Since 1953, Seoul and Pyongyang, two large cities about 195 km apart, have had almost no travel between them across the closed border.",
+      "breaks": 2,
+      "why": "The closed border stops nearly all interaction. The model assumes nothing blocks movement."
+     },
+     {
+      "id": "cyprus",
+      "text": "Until 2003, people in the two halves of Nicosia, Cyprus, could not cross the line that divides the city.",
+      "breaks": 2,
+      "why": "The dividing line stopped interaction between close neighbors. The model assumes nothing blocks movement."
+     },
+     {
       "id": "flight",
-      "text": "A cheap direct flight links two invented cities 2,000 km apart, while a mountain road between two nearer ones takes all day.",
+      "text": "A cheap direct flight links two invented cities 2,000 km apart in three hours, while a mountain road between two nearer ones takes all day.",
       "breaks": 3,
-      "why": "Travel is far cheaper per km on some routes. The model assumes the same cost per km."
+      "why": "Travel is far cheaper and faster per km on some routes. The model assumes the same cost per km; measure distance in cost or time instead and it works again."
+     },
+     {
+      "id": "ferry",
+      "text": "In an invented country, a fast highway joins two cities, while a slow ferry crossing of the same length between two others takes three times as long.",
+      "breaks": 3,
+      "why": "Some routes cost far more time per km than others. The model assumes the same cost per km."
      }
     ]
    },
@@ -2206,20 +2367,44 @@
       "why": "Cars made long trips easy, so people skipped the village shops. The model assumes slow travel and short trips."
      },
      {
+      "id": "discount",
+      "text": "From the 1980s, large discount stores on highways in the rural United States drew shoppers from small towns many km away, and many main street shops closed.",
+      "breaks": 2,
+      "why": "Cars made long trips to a big store easy. The model assumes slow travel and short trips."
+     },
+     {
       "id": "online",
       "text": "A family in an invented village orders shoes online, and they arrive from a warehouse 300 km away.",
       "breaks": 3,
       "why": "The good was bought without a trip to any central place. The model assumes people come in person."
      },
      {
+      "id": "catalog",
+      "text": "In the 1890s and early 1900s, mail order catalogs such as Sears, Roebuck’s let US farm families buy goods without a trip to town.",
+      "breaks": 3,
+      "why": "Goods were bought without a trip to a central place. The model assumes people come in person."
+     },
+     {
       "id": "alps",
-      "text": "In the Swiss Alps, towns line up along narrow valleys instead of forming a lattice of hexagons.",
+      "text": "In the Swiss Alps, towns line up along narrow valleys, as they did when Christaller published his model in 1933, instead of forming a lattice of hexagons.",
       "breaks": 0,
       "why": "Mountains decide where towns can grow. The model assumes flat land."
      },
      {
+      "id": "bridge",
+      "text": "In an invented region, a wide river with one bridge splits the land, so market areas stop at its banks.",
+      "breaks": 0,
+      "why": "The river bends the market areas. The model assumes flat land with no rivers."
+     },
+     {
       "id": "coast",
       "text": "In an invented region, most people live along the coast and few live inland.",
+      "breaks": 1,
+      "why": "People are not spread evenly, so market areas cannot be equal hexagons. The model assumes an even spread of people."
+     },
+     {
+      "id": "australia",
+      "text": "In the 2020s, most Australians live in a few big cities near the coast, and the vast interior is almost empty.",
       "breaks": 1,
       "why": "People are not spread evenly, so market areas cannot be equal hexagons. The model assumes an even spread of people."
      }
@@ -2480,15 +2665,30 @@
     "cases": [
      {
       "id": "chicago",
-      "text": "Chicago lies on the shore of Lake Michigan, so the city cannot grow east of its center.",
+      "text": "Chicago lies on the shore of Lake Michigan, so in the 1920s the city could not grow east of its center.",
       "breaks": 0,
-      "why": "The lake blocks one side, so the rings become half rings. The model assumes flat land with no barriers."
+      "why": "The lake blocks one side, so the rings become half rings. The model assumes flat land with no barriers.",
+      "clash": [
+       "Lake Michigan"
+      ]
+     },
+     {
+      "id": "pittsburgh",
+      "text": "Pittsburgh, Pennsylvania, grew in the 1800s where its rivers meet among steep hills, so its neighborhoods follow valleys and ridges, not rings.",
+      "breaks": 0,
+      "why": "Rivers and hills bend where the city can grow. The model assumes flat land with no barriers."
      },
      {
       "id": "la",
-      "text": "Los Angeles has many centers, such as downtown, Hollywood and Century City, each with its own offices and shops.",
+      "text": "By the 1990s, Los Angeles had many centers, such as downtown, Hollywood and Century City, each with its own offices and shops.",
       "breaks": 1,
       "why": "Growth comes from many centers, not rings around one. The model assumes one center."
+     },
+     {
+      "id": "dfw",
+      "text": "Since the 1950s, Dallas and Fort Worth, Texas, about 50 km apart, have grown into one metro area with two old downtowns.",
+      "breaks": 1,
+      "why": "The metro grows from two centers, not rings around one. The model assumes one center."
      },
      {
       "id": "lima",
@@ -2497,10 +2697,28 @@
       "why": "The newcomers settled at the edge, not in the zone next to the center. The model assumes they move in next to the center."
      },
      {
+      "id": "suburbs",
+      "text": "Since the 1990s, many immigrants to metro areas such as Atlanta and Washington, D.C., have settled first in suburbs, not in neighborhoods next to downtown.",
+      "breaks": 2,
+      "why": "The newcomers settled in the suburbs, not in the zone next to the center. The model assumes they move in next to the center."
+     },
+     {
       "id": "detroit",
       "text": "After 1950, cars and new highways let many middle-class families in Detroit move to suburbs that no tram or train reached.",
       "breaks": 3,
-      "why": "Cars let homes spread wherever a road went. The model was drawn for a city of walking, trams and trains."
+      "why": "Cars let homes spread wherever a road went. The model was drawn for a city of walking, trams and trains.",
+      "clash": [
+       "since the 1920s"
+      ]
+     },
+     {
+      "id": "phoenix",
+      "text": "Phoenix, Arizona, grew mostly after 1950, spreading across the desert along roads and freeways built for cars.",
+      "breaks": 3,
+      "why": "Cars let homes spread wherever a road went. The model was drawn for a city of walking, trams and trains.",
+      "clash": [
+       "since the 1920s"
+      ]
      }
     ]
    },
@@ -2748,22 +2966,55 @@
     ],
     "cases": [
      {
-      "id": "paris",
-      "text": "In Paris, many wealthy households live in the old center, and many lower-income suburbs ring the city’s edge.",
-      "breaks": 1,
-      "why": "Income groups form a rich center and a poorer outer ring, not wedges. The model assumes each group grows out in its own wedge."
+      "id": "offroute",
+      "text": "In an invented city, industry spreads into open land far from the rail lines and main roads, reached only by side streets.",
+      "breaks": 0,
+      "why": "Growth ignores the transport routes. The model has growth follow the main routes out of the center."
      },
      {
-      "id": "houston",
-      "text": "Houston, Texas, has several big job centers, such as downtown, the Texas Medical Center and the Energy Corridor.",
-      "breaks": 3,
-      "why": "Several centers pull growth in many directions. The model assumes one main center."
+      "id": "between",
+      "text": "In an invented city, new middle-income homes go up in quiet areas between the main roads and rail lines, not along any of them.",
+      "breaks": 0,
+      "why": "Growth ignores the transport routes. The model has growth follow the main routes out of the center."
+     },
+     {
+      "id": "rio",
+      "text": "Since the mid 1900s, favelas such as Rocinha in Rio de Janeiro have grown on hillsides right beside wealthy coastal districts.",
+      "breaks": 1,
+      "why": "Rich and poor live side by side instead of in separate wedges. The model assumes each income group grows out in its own wedge."
+     },
+     {
+      "id": "singapore",
+      "text": "Since the 1980s, most Singapore residents, from low to fairly high incomes, have lived in public housing estates spread around the island.",
+      "breaks": 1,
+      "why": "Income groups share the same estates instead of forming wedges. The model assumes each income group grows out in its own wedge."
      },
      {
       "id": "factory",
       "text": "In an invented city, a new factory park is built beside the richest neighborhood, on the lakeshore.",
       "breaks": 2,
+      "why": "Industry now sits next to wealthy homes. The model assumes the wealthy live far from industry.",
+      "clash": [
+       "lakeshore"
+      ]
+     },
+     {
+      "id": "refinery",
+      "text": "In an invented port city, an oil refinery is built right beside the most expensive hillside homes.",
+      "breaks": 2,
       "why": "Industry now sits next to wealthy homes. The model assumes the wealthy live far from industry."
+     },
+     {
+      "id": "houston",
+      "text": "By the 2010s, Houston, Texas, had several big job centers, such as downtown, the Texas Medical Center and the Energy Corridor.",
+      "breaks": 3,
+      "why": "Several centers pull growth in many directions. The model assumes one main center."
+     },
+     {
+      "id": "atlanta",
+      "text": "Since the 1980s, offices in Atlanta have spread from downtown to new centers in Midtown, Buckhead and Perimeter Center.",
+      "breaks": 3,
+      "why": "Several centers pull growth in many directions. The model assumes one main center."
      }
     ]
    },
@@ -2790,12 +3041,12 @@
      ]
     },
     "fail": {
-     "place": "Paris",
-     "note": "Wealthy center",
+     "place": "Houston, Texas",
+     "note": "Several job centers",
      "c": [
-      "Paris",
-      "rich center, poorer edge",
-      "wedges fail"
+      "Houston",
+      "several job centers",
+      "one center fails"
      ]
     }
    }
@@ -3021,7 +3272,7 @@
      "A city has several centers, not just one",
      "Like activities cluster near each other",
      "Industry and wealthy homes repel each other",
-     "The centers sit inside the built-up city"
+     "The business centers sit inside the city"
     ],
     "tags": [
      "Several centers",
@@ -3033,20 +3284,32 @@
      "That one breaks when a city has only one center.",
      "That one breaks when similar businesses spread out instead of clustering.",
      "That one breaks when wealthy homes are built right beside heavy industry.",
-     "That one breaks when a new center grows outside the built-up city."
+     "That one breaks when a new business center grows outside the city."
     ],
     "cases": [
-     {
-      "id": "tysons",
-      "text": "Tysons, Virginia, a cluster of offices and malls, grew at a highway junction outside Washington, D.C., from the 1960s on.",
-      "breaks": 3,
-      "why": "A new center grew outside the city, at a highway junction: an edge city. The 1945 model keeps its centers inside the built-up city."
-     },
      {
       "id": "onestreet",
       "text": "In an invented market town of 20,000 people, every shop and office stands on one main street.",
       "breaks": 0,
       "why": "The town has one center only. The model assumes several centers."
+     },
+     {
+      "id": "square",
+      "text": "In an invented farm town of 5,000 people, the only shops, bank and school stand around one central square.",
+      "breaks": 0,
+      "why": "The town has one center only. The model assumes several centers."
+     },
+     {
+      "id": "scatter",
+      "text": "In an invented city, banks, law offices and shops are scattered evenly, with no business district of their own.",
+      "breaks": 1,
+      "why": "Similar businesses do not cluster. The model assumes like activities cluster together."
+     },
+     {
+      "id": "wfh",
+      "text": "In 2021 and 2022, many office workers in big US cities worked from home most days, so office work spread across the suburbs instead of clustering downtown.",
+      "breaks": 1,
+      "why": "Office work spread out instead of clustering. The model assumes like activities cluster together."
      },
      {
       "id": "steel",
@@ -3055,10 +3318,22 @@
       "why": "Wealthy homes sit next to heavy industry. The model assumes the two repel each other."
      },
      {
-      "id": "scatter",
-      "text": "In an invented city, banks, law offices and shops are scattered evenly, with no business district of their own.",
-      "breaks": 1,
-      "why": "Similar businesses do not cluster. The model assumes like activities cluster together."
+      "id": "hafencity",
+      "text": "In Hamburg, Germany, costly apartments built in HafenCity from the 2000s look across the river at the working port’s cranes and docks.",
+      "breaks": 2,
+      "why": "Wealthy homes sit across from heavy port industry. The model assumes the two repel each other."
+     },
+     {
+      "id": "tysons",
+      "text": "Tysons, Virginia, a cluster of offices and malls, grew at a highway junction outside Washington, D.C., from the 1960s on.",
+      "breaks": 3,
+      "why": "A new business center grew outside the city, at a highway junction: an edge city. The 1945 model keeps its business centers inside the city."
+     },
+     {
+      "id": "ladefense",
+      "text": "La Défense, a business district of office towers, was built from 1958 just outside the city limits of Paris.",
+      "breaks": 3,
+      "why": "A new business center grew outside the city. The 1945 model keeps its business centers inside the city."
      }
     ]
    },
@@ -3517,22 +3792,52 @@
     ],
     "cases": [
      {
-      "id": "rocinha",
-      "text": "In Rio de Janeiro, favelas (informal neighborhoods) such as Rocinha cover hillsides beside wealthy districts near the coast.",
-      "breaks": 2,
-      "why": "Informal housing sits near the center and wealthy districts, not only at the edge. The model puts it in the outer ring."
+      "id": "gated",
+      "text": "In an invented Latin American city, wealthy families live in gated communities scattered through the middle ring, far from the main avenue.",
+      "breaks": 0,
+      "why": "The wealthy no longer line one avenue. The model assumes an elite spine out of the center."
+     },
+     {
+      "id": "twospines",
+      "text": "In an invented Latin American city, the wealthy split between two avenues that run out of the center in opposite directions.",
+      "breaks": 0,
+      "why": "There is no single elite spine. The model assumes wealth lines one main avenue."
      },
      {
       "id": "saopaulo",
-      "text": "In São Paulo, offices moved from the old center to Avenida Paulista and later to newer districts farther southwest.",
+      "text": "From the 1960s, offices in São Paulo moved from the old center to Avenida Paulista and later to newer districts farther southwest.",
       "breaks": 1,
       "why": "The city now has several business districts. The model assumes one CBD."
      },
      {
-      "id": "gated",
-      "text": "In an invented Latin American city, wealthy families live in gated communities scattered around the edge, far from any main avenue.",
-      "breaks": 0,
-      "why": "The wealthy no longer line one avenue. The model assumes an elite spine out of the center."
+      "id": "santafe",
+      "text": "From the 1990s, Santa Fe, a district built on old sand mines and a dump at Mexico City’s western edge, grew into a major business district.",
+      "breaks": 1,
+      "why": "A second business district grew far from the old center. The model assumes one CBD."
+     },
+     {
+      "id": "rocinha",
+      "text": "Since the mid 1900s, favelas (informal neighborhoods) such as Rocinha have covered hillsides beside wealthy districts near Rio de Janeiro’s coast.",
+      "breaks": 2,
+      "why": "Informal housing sits near the center and wealthy districts, not only at the edge. The model puts it in the outer ring."
+     },
+     {
+      "id": "hillside",
+      "text": "In an invented Latin American city, informal homes cover a hillside beside the elite avenue, a few km from the CBD.",
+      "breaks": 2,
+      "why": "Informal housing sits close to the center. The model puts it in the outer ring."
+     },
+     {
+      "id": "brasilia",
+      "text": "Brasília, built from 1956 to 1960 as Brazil’s planned capital, grew as a planned core with separate satellite towns far out, not in rings.",
+      "breaks": 3,
+      "why": "The city grew in separate patches, not rings. The model has the city grow outward in rings over time."
+     },
+     {
+      "id": "leapfrog",
+      "text": "In an invented Latin American city, new housing jumps to separate towns 20 km out along highways, leaving empty land in between.",
+      "breaks": 3,
+      "why": "The city grows in patches, not rings. The model has the city grow outward in rings over time."
      }
     ]
    },
@@ -3760,22 +4065,52 @@
     ],
     "cases": [
      {
+      "id": "bangkok",
+      "text": "By the 2000s, many of Bangkok’s offices and malls stood along Sukhumvit Road, far inland from the old river port.",
+      "breaks": 0,
+      "why": "The city’s focus moved inland from the port. The model is focused on the old port."
+     },
+     {
+      "id": "kl",
+      "text": "Kuala Lumpur, Malaysia, grew from 1857 as a tin mining town where two rivers meet, about 40 km inland from the sea.",
+      "breaks": 0,
+      "why": "Its focus was never a port. The model is focused on the old port."
+     },
+     {
+      "id": "inland",
+      "text": "In an invented port city, immigrant traders open their shops in a new suburb far inland, not near the port.",
+      "breaks": 1,
+      "why": "The traders settled away from the port. The model has immigrant traders cluster by the port."
+     },
+     {
+      "id": "airport",
+      "text": "In an invented port city, the traders’ quarter grows beside the airport, 25 km from the port.",
+      "breaks": 1,
+      "why": "The traders settled away from the port. The model has immigrant traders cluster by the port."
+     },
+     {
       "id": "singapore",
-      "text": "In Singapore, government public housing estates house most residents, and the squatter areas at the edge were cleared by the 1980s.",
+      "text": "In Singapore, most squatter settlements were cleared and their people rehoused in public housing by the end of the 1980s.",
       "breaks": 2,
       "why": "Planned housing replaced the squatter areas at the edge. The model assumes squatters settle at the edge."
      },
      {
-      "id": "bangkok",
-      "text": "In Bangkok, offices and malls spread inland along Sukhumvit Road, far from the old river port.",
-      "breaks": 0,
-      "why": "The city’s focus moved inland from the port. The model is focused on the old port."
+      "id": "manila",
+      "text": "In the 2010s, many informal settlers in Manila lived near the center, such as in Tondo beside the port, not only at the city’s edge.",
+      "breaks": 2,
+      "why": "Squatters settled near the center too. The model puts them at the edge."
      },
      {
       "id": "builtover",
       "text": "In an invented port city, the farms beyond the edge are covered by housing estates and factories, so no ring of market gardens is left.",
       "breaks": 3,
       "why": "The ring of market gardens is gone. The model assumes market gardens ring the city."
+     },
+     {
+      "id": "suvarnabhumi",
+      "text": "From the 1990s to the 2010s, much farmland around Bangkok was covered by housing estates, factories and Suvarnabhumi Airport, opened in 2006.",
+      "breaks": 3,
+      "why": "The ring of market gardens was built over. The model assumes market gardens ring the city."
      }
     ]
    },
@@ -4034,21 +4369,51 @@
     "cases": [
      {
       "id": "lagos",
-      "text": "Lagos, Nigeria, has no single set of three centers: Lagos Island, Victoria Island and Ikeja each act as business districts.",
+      "text": "By the 2010s, Lagos, Nigeria, had business districts spread across the city, from Lagos Island and Victoria Island to Ikeja and Lekki, far apart rather than side by side in one core.",
       "breaks": 0,
-      "why": "The city has several business districts in different places. The model assumes three centers side by side."
+      "why": "The business districts lie far apart. The model assumes three centers side by side in one core."
      },
      {
-      "id": "kibera",
-      "text": "Kibera, one of the largest informal settlements in Nairobi, Kenya, lies about 5 km from the city center, inside the city.",
-      "breaks": 2,
-      "why": "Informal housing lies inside the city, not beyond its edge. The model puts the townships outside."
+      "id": "abuja",
+      "text": "Abuja, Nigeria’s capital since 1991, was planned from scratch around one central business district.",
+      "breaks": 0,
+      "why": "A planned city has one center, not a colonial, a traditional and a market center side by side. The model assumes three centers side by side."
      },
      {
       "id": "airport",
       "text": "In an invented African city, new factories are built beside the airport, far from any rail line.",
       "breaks": 1,
       "why": "Industry grows away from the rail line. The model puts mines and factories in a wedge along it."
+     },
+     {
+      "id": "seaport",
+      "text": "In an invented African city, a new free trade zone of factories is built beside the seaport, where no rail line runs.",
+      "breaks": 1,
+      "why": "Industry grows away from the rail line. The model puts mines and factories in a wedge along it."
+     },
+     {
+      "id": "kibera",
+      "text": "In the 2010s, Kibera, one of the largest informal settlements in Nairobi, Kenya, lay a few km from the city center, inside the city.",
+      "breaks": 2,
+      "why": "Informal housing lies inside the city, not beyond its edge. The model puts the townships outside."
+     },
+     {
+      "id": "makoko",
+      "text": "In the 2010s, Makoko, an informal settlement of homes on stilts, stood in the Lagos Lagoon close to the center of Lagos, Nigeria.",
+      "breaks": 2,
+      "why": "Informal housing lies inside the city, not beyond its edge. The model puts the townships outside."
+     },
+     {
+      "id": "plan",
+      "text": "In an invented African city, a government plan sorts every new neighborhood by income, so no ethnic quarters form.",
+      "breaks": 3,
+      "why": "Neighborhoods are set by plan and income. The model has neighborhoods form around ethnic groups."
+     },
+     {
+      "id": "mixed",
+      "text": "In an invented African city, families of many ethnic groups share each new housing estate, chosen by price alone.",
+      "breaks": 3,
+      "why": "Neighborhoods are set by price, not ethnic group. The model has neighborhoods form around ethnic groups."
      }
     ]
    },
@@ -4077,10 +4442,10 @@
     },
     "fail": {
      "place": "Lagos, Nigeria",
-     "note": "Several districts",
+     "note": "Districts far apart",
      "c": [
       "Lagos",
-      "several districts",
+      "districts far apart",
       "three centers fail"
      ]
     }
@@ -4234,15 +4599,27 @@
     "cases": [
      {
       "id": "chips",
-      "text": "Computer chips are light and very valuable, so chip makers in Taiwan ship them worldwide by air: freight is a tiny share of their price.",
+      "text": "Since the 2000s, chip makers in Taiwan have shipped light, very valuable chips worldwide, much of it by air: freight is a tiny share of their price.",
       "breaks": 0,
       "why": "Transport hardly matters for chips. The model assumes transport is the main cost to keep low."
      },
      {
-      "id": "taxbreak",
-      "text": "In the 2010s and 2020s, several US states offered car and battery makers large tax breaks to build plants in them.",
-      "breaks": 3,
-      "why": "Government money pulled plants to those states. The model leaves out subsidies."
+      "id": "software",
+      "text": "An invented software firm sends its product to customers online, so transport costs it almost nothing.",
+      "breaks": 0,
+      "why": "Transport hardly matters here. The model assumes transport is the main cost to keep low."
+     },
+     {
+      "id": "scrap",
+      "text": "An invented steel mill uses scrap metal collected from the city around it instead of ore from a mine.",
+      "breaks": 1,
+      "why": "Its raw material comes from the city itself, not a fixed mine. The model assumes fixed sources of raw materials."
+     },
+     {
+      "id": "minimill",
+      "text": "Since the 1970s, US minimills such as Nucor’s have made steel from scrap metal, so they can be built near cities instead of iron mines.",
+      "breaks": 1,
+      "why": "Scrap comes from many places, not a fixed mine. The model assumes fixed sources of raw materials."
      },
      {
       "id": "founder",
@@ -4251,10 +4628,22 @@
       "why": "The site was chosen for a personal reason, not the lowest cost. The model assumes the firm picks the cheapest site."
      },
      {
-      "id": "scrap",
-      "text": "An invented steel mill uses scrap metal collected from the city around it instead of ore from a mine.",
-      "breaks": 1,
-      "why": "Its raw material comes from the city itself, not a fixed mine. The model assumes fixed sources of raw materials."
+      "id": "resort",
+      "text": "An invented firm builds its factory beside a ski resort because its managers like to live there, though a site near the port would cost less.",
+      "breaks": 2,
+      "why": "The site was chosen for a personal reason, not the lowest cost. The model assumes the firm picks the cheapest site."
+     },
+     {
+      "id": "taxbreak",
+      "text": "In the 2010s and 2020s, several US states offered car and battery makers large tax breaks to build plants in them.",
+      "breaks": 3,
+      "why": "Government money pulled plants to those states. The model leaves out subsidies."
+     },
+     {
+      "id": "tesla",
+      "text": "In 2014, Tesla chose Nevada for a large battery factory after the state offered more than $1 billion in tax breaks.",
+      "breaks": 3,
+      "why": "Government money pulled the plant to Nevada. The model leaves out subsidies."
      }
     ]
    },
@@ -4509,22 +4898,52 @@
     ],
     "cases": [
      {
+      "id": "boom",
+      "text": "In an invented country, factory output booms for a decade while saving and investment stay near 5% of output.",
+      "breaks": 0,
+      "why": "Growth came with little saving or investment. The model says take-off needs high savings and investment."
+     },
+     {
+      "id": "workshops",
+      "text": "In an invented country, industry takes off in old workshops reused for new goods, while investment stays under 6% of output.",
+      "breaks": 0,
+      "why": "Growth came with little new investment. The model says take-off needs high savings and investment."
+     },
+     {
       "id": "ghana",
-      "text": "Many critics argue that colonial rule tied countries such as Ghana to exporting raw materials, which held back industry.",
+      "text": "Many critics argue that colonial rule, which lasted until 1957, tied Ghana to exporting raw materials such as cocoa, which held back industry.",
       "breaks": 1,
-      "why": "Ties to colonial powers shaped the economy. The model treats each country as developing on its own."
+      "why": "Ties to a colonial power shaped the economy. The model treats each country as developing on its own."
+     },
+     {
+      "id": "frank",
+      "text": "In the 1960s, dependency theorists such as Andre Gunder Frank argued that ties to rich countries kept Latin American countries underdeveloped.",
+      "breaks": 1,
+      "why": "Ties to other countries shaped their growth. The model treats each country as developing on its own."
      },
      {
       "id": "bhutan",
-      "text": "Bhutan measures progress with Gross National Happiness, not only with how much people buy.",
+      "text": "Since 2008, Bhutan’s constitution has asked the state to pursue Gross National Happiness, not only growth in what people buy.",
       "breaks": 2,
       "why": "Its goal is wellbeing, not mass consumption. The model ends at high mass consumption."
      },
      {
+      "id": "carbon",
+      "text": "An invented country makes cutting its carbon emissions its main goal, ahead of raising what people buy.",
+      "breaks": 2,
+      "why": "Its goal is something other than buying more. The model ends at high mass consumption."
+     },
+     {
       "id": "qatar",
-      "text": "Qatar grew rich from exporting oil and gas, while its factory industry stayed small.",
+      "text": "Since the 1990s, Qatar has grown rich from exporting oil and gas, while factory industry played a small part.",
       "breaks": 3,
       "why": "Oil and gas, not factories, led its growth. The model has factory industry lead the take-off."
+     },
+     {
+      "id": "botswana",
+      "text": "From the 1970s, Botswana grew fast mainly on diamond mining, not factory industry.",
+      "breaks": 3,
+      "why": "Diamonds, not factories, led its growth. The model has factory industry lead the take-off."
      }
     ]
    },
@@ -4693,21 +5112,51 @@
     "cases": [
      {
       "id": "china",
-      "text": "In China, Shanghai has wages and high-tech industry like a core city, while much of rural Guizhou province earns far less.",
+      "text": "In the 2010s, Shanghai had wages and high-tech industry like a core city, while much of rural Guizhou province in China earned far less.",
       "breaks": 0,
       "why": "Parts of one country fit different tiers. The theory places a whole country in one tier."
      },
      {
+      "id": "brazil",
+      "text": "In the 2010s, the state of São Paulo in Brazil had much higher incomes and more high-tech industry than much of the Northeast.",
+      "breaks": 0,
+      "why": "Parts of one country fit different tiers. The theory places a whole country in one tier."
+     },
+     {
+      "id": "mineral",
+      "text": "In an invented trade between a core and a periphery country, the periphery’s earnings from a rare mineral rise far faster than the core buyers’ profits.",
+      "breaks": 1,
+      "why": "The periphery gains more than the core. The theory says the core gains most from world trade."
+     },
+     {
+      "id": "oiltax",
+      "text": "In an invented deal, a periphery country taxes its oil exports so heavily that it, not the core companies that buy the oil, keeps most of the profit.",
+      "breaks": 1,
+      "why": "The periphery keeps most of the gain. The theory says the core gains most from world trade."
+     },
+     {
+      "id": "southkorea",
+      "text": "South Korea, often classed as periphery in the 1950s, is classed as semi-periphery or core today (classifications differ), about two generations later.",
+      "breaks": 2,
+      "why": "It moved up in about two generations. Critics say the theory expects change between tiers to be slow."
+     },
+     {
+      "id": "singapore",
+      "text": "Singapore, a poor port city when it became independent in 1965, was among the richest countries by income per person by the 2000s.",
+      "breaks": 2,
+      "why": "It moved up within about one generation. Critics say the theory expects change between tiers to be slow."
+     },
+     {
       "id": "northkorea",
-      "text": "North Korea trades very little with the rest of the world.",
+      "text": "Since the 1990s, North Korea has traded very little with the rest of the world.",
       "breaks": 3,
       "why": "It stays almost outside world trade. The theory assumes every country is part of one world economy."
      },
      {
-      "id": "southkorea",
-      "text": "South Korea, often classed as periphery in the 1950s, is often classed as core today, about two generations later.",
-      "breaks": 2,
-      "why": "It moved up in about two generations. Critics say the theory expects change between tiers to be slow."
+      "id": "albania",
+      "text": "In the 1980s, Albania’s rulers kept the country almost cut off from world trade and banned foreign loans.",
+      "breaks": 3,
+      "why": "It stayed almost outside world trade. The theory assumes every country is part of one world economy."
      }
     ]
    },

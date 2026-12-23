@@ -169,10 +169,10 @@
    real place green, where it fails vermillion; zone fills soft and textured (towers, factories, three sizes of
    house, tin roofs, trees, fields, cattle), so the picture shows what is there. Drawn at the page's pixel size. */
 .msx,.ms-scenefig{--ms-paper:#F4F0E6;--ms-ink:#22201C;--ms-card:#FFFDF7;--ms-line:rgba(60,52,40,.42);--ms-water:#A9CFE6;--ms-model:#3F5E8C;--ms-fit:#2E7D32;--ms-fail:#B5451B;
-  --z-town:#E9DCC4;--z-dairy:#CFE3B0;--z-forest:#86AE6C;--z-grain:#EED999;--z-ranch:#DCD2A4;--z-cbd:#C3C7D0;--z-transition:#D9C3B2;--z-working:#E8CFBF;--z-middle:#ECE4CC;--z-commuter:#D9E8C8;--z-factory:#C6C0B7;--z-rich:#C9E4C3;--z-squatter:#D9C0A2;--z-grid:#C6C8D6;--z-market:#E6C79E;--z-stalls:#F0D8A2;--z-port:#BFCAD6;--z-fields:#D2E5B4;--z-heavy:#B5AFA6;
+  --z-town:#E9DCC4;--z-dairy:#CFE3B0;--z-forest:#86AE6C;--z-grain:#EED999;--z-ranch:#DCD2A4;--z-cbd:#C3C7D0;--z-transition:#D9C3B2;--z-working:#E8CFBF;--z-middle:#ECE4CC;--z-commuter:#D9E8C8;--z-factory:#C6C0B7;--z-rich:#C9E4C3;--z-squatter:#D9C0A2;--z-slum:#CBB091;--z-grid:#C6C8D6;--z-market:#E6C79E;--z-stalls:#F0D8A2;--z-port:#BFCAD6;--z-fields:#D2E5B4;--z-heavy:#B5AFA6;
   --x-house:#B9624A;--x-mid:#C98B5B;--x-big:#7F5A9E;--x-tower:#5F6B7C;--x-towerl:#8C97A8;--x-fac:#7C7F86;--x-tree:#4F7A2E;--x-tin:#9C8A78;--x-cow:#6B4A2B;--x-row:#B89A3C;}
 :root[data-theme="dark"] .msx,:root[data-theme="dark"] .ms-scenefig{--ms-paper:#1D2224;--ms-ink:#ECE8DE;--ms-card:#262B2D;--ms-line:rgba(230,222,205,.38);--ms-water:#244E6C;--ms-model:#9DB8E6;--ms-fit:#7ED38A;--ms-fail:#FF9A6B;
-  --z-town:#4A4234;--z-dairy:#3C4E30;--z-forest:#2F4A26;--z-grain:#5A4E2A;--z-ranch:#4E4832;--z-cbd:#3E444F;--z-transition:#4C3E36;--z-working:#523E36;--z-middle:#4A4536;--z-commuter:#364A34;--z-factory:#46433F;--z-rich:#324D36;--z-squatter:#54442F;--z-grid:#3C3F50;--z-market:#5A4630;--z-stalls:#5E4E2C;--z-port:#37434F;--z-fields:#3A4C2E;--z-heavy:#403C38;
+  --z-town:#4A4234;--z-dairy:#3C4E30;--z-forest:#2F4A26;--z-grain:#5A4E2A;--z-ranch:#4E4832;--z-cbd:#3E444F;--z-transition:#4C3E36;--z-working:#523E36;--z-middle:#4A4536;--z-commuter:#364A34;--z-factory:#46433F;--z-rich:#324D36;--z-squatter:#54442F;--z-slum:#4A3A27;--z-grid:#3C3F50;--z-market:#5A4630;--z-stalls:#5E4E2C;--z-port:#37434F;--z-fields:#3A4C2E;--z-heavy:#403C38;
   --x-house:#E08A6E;--x-mid:#E3AE7E;--x-big:#B996D8;--x-tower:#A9B6C8;--x-towerl:#7E8A9C;--x-fac:#A8ABB2;--x-tree:#8CC46A;--x-tin:#C2AD98;--x-cow:#D2A47A;--x-row:#D9BD62;}
 .msx{display:flex;flex-direction:column;gap:8px;}
 .msx-scene{position:relative;flex:none;width:100%;min-height:440px;border-radius:14px;overflow:hidden;background:var(--ms-paper);color:var(--ms-ink);}
@@ -190,7 +190,7 @@
 .msx-z{stroke:var(--ms-line);stroke-width:1;}
 .msx-z.t-town{fill:var(--z-town);} .msx-z.t-dairy{fill:var(--z-dairy);} .msx-z.t-forest{fill:var(--z-forest);} .msx-z.t-grain{fill:var(--z-grain);} .msx-z.t-ranch{fill:var(--z-ranch);}
 .msx-z.t-cbd{fill:var(--z-cbd);} .msx-z.t-transition{fill:var(--z-transition);} .msx-z.t-working{fill:var(--z-working);} .msx-z.t-middle{fill:var(--z-middle);} .msx-z.t-commuter{fill:var(--z-commuter);}
-.msx-z.t-factory{fill:var(--z-factory);} .msx-z.t-rich{fill:var(--z-rich);} .msx-z.t-squatter{fill:var(--z-squatter);} .msx-z.t-grid{fill:var(--z-grid);} .msx-z.t-market{fill:var(--z-market);}
+.msx-z.t-factory{fill:var(--z-factory);} .msx-z.t-rich{fill:var(--z-rich);} .msx-z.t-squatter{fill:var(--z-squatter);} .msx-z.t-slum{fill:var(--z-slum);} .msx-z.t-grid{fill:var(--z-grid);} .msx-z.t-market{fill:var(--z-market);}
 .msx-z.t-stalls{fill:var(--z-stalls);} .msx-z.t-port{fill:var(--z-port);} .msx-z.t-fields{fill:var(--z-fields);} .msx-z.t-heavy{fill:var(--z-heavy);}
 .x-h{stroke:rgba(0,0,0,.25);stroke-width:.6;} .x-small{fill:var(--x-house);} .x-mid{fill:var(--x-mid);} .x-big{fill:var(--x-big);} .x-old{fill:#8E6B55;}
 .x-roof{stroke:rgba(255,255,255,.45);stroke-width:.8;fill:none;}

@@ -31,7 +31,7 @@ const agreeSrc = `window.__agree = function(){
   if (c.id === 'hoyt') { const r = document.querySelector('svg.msx-pic').style.transform || 'rotate(0deg)'; if (!r.includes(at >= 1 ? '180deg' : '0deg')) out.push('Hoyt turned ' + r + ' at stop ' + at); }
   return { out, n: 10 };
 };
-window.__msxShort = { dtm: 'Demographic transition', epidemiological: 'Epidemiologic transition', ravenstein: 'Ravenstein', 'von-thunen': 'Von Thünen', burgess: 'Burgess', hoyt: 'Hoyt', 'multiple-nuclei': 'Multiple nuclei', 'latin-american': 'Latin American', african: 'African', 'southeast-asian': 'Southeast Asian', 'central-place': 'Central place', gravity: 'Gravity', rostow: 'Rostow', 'world-system': 'World system', 'least-cost': 'Weber' };
+window.__msxShort = { dtm: 'Demographic transition', epidemiological: 'Epidemiological transition', ravenstein: 'Ravenstein', 'von-thunen': 'Von Thünen', burgess: 'Burgess', hoyt: 'Hoyt', 'multiple-nuclei': 'Multiple nuclei', 'latin-american': 'Latin American', african: 'African', 'southeast-asian': 'Southeast Asian', 'central-place': 'Central place', gravity: 'Gravity', rostow: 'Rostow', 'world-system': 'World system', 'least-cost': 'Weber' };
 window.__msxZoneNames = function(id){ const D = window.__msx.D(); return (D.zl || []).map(z => z.t); };`;
 const T = (o, label, extra) => Object.assign({ label, go: `window.__msx.set(${JSON.stringify(o)});` }, extra || {});
 const MODELS = ['burgess', 'von-thunen', 'hoyt', 'multiple-nuclei', 'latin-american', 'african', 'southeast-asian', 'central-place', 'least-cost', 'gravity', 'ravenstein', 'rostow', 'world-system', 'dtm', 'epidemiological'];

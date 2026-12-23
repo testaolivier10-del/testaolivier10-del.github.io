@@ -5,7 +5,7 @@
    EXPLORE (explore() below), three tabs, one idea each:
      Map types: Country A (invented) drawn large with one invented data set; six map cards pinned beside it
        (reference, choropleth, dot density, graduated symbol, isoline, cartogram). Tap a card: the map changes into
-       that kind (dots gather, shades fill, circles grow from each province, lines draw across, squares grow out of
+       that kind (dots gather, shades fill, circles grow from each province, lines close around the capital, squares grow out of
        each province), its legend and one line on what that kind hides.
      Projections: the world (Natural Earth outlines) on four projections (Mercator, Robinson, Gall-Peters, a polar
        azimuthal map). Tap a card: every outline glides to its new place. Equal ground circles, Greenland and Africa
@@ -100,7 +100,12 @@
     layer.el.appendChild(togEl);
     var lines = document.createElement('div'); lines.className = 'mrx-lines';
     var cause = K.cause({ label: 'What the map shows' });
-    lines.appendChild(cause.el); stage.appendChild(lines);
+    lines.appendChild(cause.el);
+    // the takeaway sits UNDER the cause line (review 2026-12-23): the kit's take() would replace the line, so a second
+    // cause element carries the takeaway alone
+    var takeLine = K.cause({ label: 'Takeaway' }); takeLine.el.classList.add('mrx-take'); takeLine.el.hidden = true; lines.appendChild(takeLine.el);
+    function takeShow(t){ if(t){ takeLine.take(t); takeLine.el.hidden = false; } else takeLine.el.hidden = true; }
+    stage.appendChild(lines);
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
     var ref = document.createElement('div'); ref.className = 'ls-sec mrx-ref';
     var NS = 'http://www.w3.org/2000/svg';
@@ -176,7 +181,7 @@
 
     /* ---------------------------------------------------- controls */
     var handles = [0, 1, 2].map(function(i){
-      return K.handle(layer, { key: 'aphug-mr-break', label: 'Class break ' + (i + 1) + ': drag along the legend bar', value: 20 * (i + 1), min: 0, max: 800, step: 1, chip: i === 0,
+      return K.handle(layer, { key: 'aphug-mr-break', label: 'Class break ' + (i + 1) + ': drag along the legend bar', value: 20 * (i + 1), min: 0, max: 800, step: 1, chip: false, // no chip: the cue above the bar says it (the chip covered the first value at 390 px)
         at: function(v){ if(!G || !G.bar) return [0, 0]; return [G.bar.x + G.bar.w * v / maxV(), G.bar.y + 14]; },
         pick: function(x){ if(!G || !G.bar) return null; return limitB(i, (x - G.bar.x) / G.bar.w * maxV()); },
         dir: function(){ return 0; },
@@ -208,7 +213,8 @@
     var cueTU = K.cue(layer, { key: 'aphug-mr-card', text: 'Tap a map type', side: 'right', at: rowCue });
     var cueP = K.cue(layer, { key: 'aphug-mr-card', text: 'Tap a projection', side: 'left', at: function(){ if(!G || !G.cards) return [0, 0]; var c = G.cards; return [c.x - 6, c.y + c.h * 0.5]; } });
     var cuePU = K.cue(layer, { key: 'aphug-mr-card', text: 'Tap a projection', side: 'right', at: rowCue });
-    var cueB = K.cue(layer, { key: 'aphug-mr-card', text: 'Drag a break', side: 'right', at: function(){ if(!G || !G.bar) return [0, 0]; return [G.bar.x + G.bar.w * st.breaks[0] / maxV() + 18, G.bar.y + 4]; } });
+    // above the bar (review 2026-12-23: beside the first knob it covered the knob's value at 390 px)
+    var cueB = K.cue(layer, { key: 'aphug-mr-card', text: 'Drag a break', side: 'above', at: function(){ if(!G || !G.bar) return [0, 0]; return [G.bar.x + G.bar.w * st.breaks[0] / maxV(), G.bar.y - 26]; } });
     var CUES = [cueT, cueTU, cueP, cuePU, cueB];
     var cue = { active: function(){ return CUES.some(function(c){ return c.active(); }); }, place: function(){ CUES.forEach(function(c){ if(c.active()) c.place(); }); },
       show: function(){ var col = G && G.cards && G.cards.col; return (st.tab === 'breaks' ? cueB : st.tab === 'proj' ? (col ? cueP : cuePU) : (col ? cueT : cueTU)).show(); }, hide: function(u){ CUES.forEach(function(c){ if(c.active()) c.hide(u); }); } };
@@ -232,7 +238,9 @@
     /* ---------------------------------------------------- Country A, drawn */
     function countryA(cls){
       var g = G, SC = BASE.scenery || {}, land = BASE.features.map(function(f){ return '<path data-id="' + f.id + '" d="' + f.d + '"/>'; }).join('');
-      return '<g transform="translate(' + n1(g.ox) + ' ' + n1(g.oy) + ') scale(' + g.k.toFixed(5) + ')"><path class="mrx-sea" d="' + SC.sea + '"/>' + (SC.borders || []).map(function(d){ return '<path class="mrx-nbr" d="' + d + '"/>'; }).join('') +
+      // the sea fades out away from the coast (review 2026-12-23: it was a straight-edged block), and no
+      // neighbors' border stubs (with no neighbor drawn, the stub stuck out of the top left corner)
+      return '<g transform="translate(' + n1(g.ox) + ' ' + n1(g.oy) + ') scale(' + g.k.toFixed(5) + ')"><radialGradient id="mrx-seag" cx="300" cy="200" r="330" gradientUnits="userSpaceOnUse"><stop offset="0.62" stop-color="#fff"/><stop offset="0.9" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mrx-seam" maskUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="480"><rect x="-40" y="-40" width="680" height="480" fill="url(#mrx-seag)"/></mask><path class="mrx-sea" mask="url(#mrx-seam)" d="' + SC.sea + '"/>' +
         '<g class="mrx-prov ' + (cls || '') + '">' + land + '</g></g>';
     }
     function scenery(){
@@ -261,7 +269,7 @@
         else if(t === 'choropleth') o += '<clipPath id="mrx-c-' + n1(x) + '-' + n1(y) + '"><path d="' + outline + '"/></clipPath><g clip-path="url(#mrx-c-' + n1(x) + '-' + n1(y) + ')">' + [0, 1, 2, 3].map(function(i){ return '<rect class="a-c' + i + '" x="' + n1(cx - s + i * s / 2) + '" y="' + n1(cy - s) + '" width="' + n1(s / 2 + 1) + '" height="' + n1(2 * s) + '"/>'; }).join('') + '</g><path class="a-edge" d="' + outline + '"/>';
         else if(t === 'dot'){ o += '<path class="a-land" d="' + outline + '"/>'; var pts = [[0.5, -0.2], [0.6, 0], [0.55, 0.2], [0.7, -0.1], [0.4, 0.05], [0.3, -0.3], [0.65, 0.3], [-0.3, 0], [-0.6, -0.2], [0.1, 0.3], [0.75, 0.15], [0.45, -0.4]]; pts.forEach(function(p){ o += '<circle class="a-dot" cx="' + n1(cx + p[0] * s) + '" cy="' + n1(cy + p[1] * s) + '" r="' + n1(Math.max(1.6, s * 0.06)) + '"/>'; }); }
         else if(t === 'symbol') o += '<path class="a-land" d="' + outline + '"/><circle class="a-sym" cx="' + n1(cx + s * 0.45) + '" cy="' + n1(cy) + '" r="' + n1(s * 0.34) + '"/><circle class="a-sym" cx="' + n1(cx - s * 0.35) + '" cy="' + n1(cy - s * 0.1) + '" r="' + n1(s * 0.18) + '"/><circle class="a-sym" cx="' + n1(cx - s * 0.05) + '" cy="' + n1(cy + s * 0.35) + '" r="' + n1(s * 0.11) + '"/>';
-        else if(t === 'isoline') o += '<path class="a-land" d="' + outline + '"/>' + [-0.55, -0.15, 0.2, 0.45, 0.65].map(function(d){ return '<path class="a-iso" d="M' + n1(cx + d * s) + ' ' + n1(cy - s * 0.8) + 'Q' + n1(cx + (d - 0.15) * s) + ' ' + n1(cy) + ' ' + n1(cx + d * s) + ' ' + n1(cy + s * 0.8) + '"/>'; }).join('');
+        else if(t === 'isoline') o += '<clipPath id="mrx-i-' + n1(x) + '-' + n1(y) + '"><path d="' + outline + '"/></clipPath><path class="a-land" d="' + outline + '"/><g clip-path="url(#mrx-i-' + n1(x) + '-' + n1(y) + ')">' + [0.22, 0.44, 0.66, 0.88].map(function(d){ return '<ellipse class="a-iso" cx="' + n1(cx + s * (0.15 + d * 0.12)) + '" cy="' + n1(cy - s * 0.05) + '" rx="' + n1(d * s) + '" ry="' + n1(d * s * 0.72) + '" fill="none"/>'; }).join('') + '</g><path class="a-star" d="' + star(cx + s * 0.15, cy - s * 0.05, s * 0.16) + '"/>';
         else o += [[-0.55, -0.1, 0.32], [0.1, -0.25, 0.5], [0.6, 0.2, 0.42], [-0.05, 0.4, 0.22]].map(function(q){ return '<rect class="a-sq" x="' + n1(cx + q[0] * s - q[2] * s / 2) + '" y="' + n1(cy + q[1] * s - q[2] * s / 2) + '" width="' + n1(q[2] * s) + '" height="' + n1(q[2] * s) + '" rx="2"/>'; }).join('');
         return o + '</g>';
       };
@@ -293,7 +301,9 @@
       clipR.setAttribute('width', g.W); clipR.setAttribute('height', g.H);
       var tf = 'translate(' + n1(g.ox) + ' ' + n1(g.oy) + ') scale(' + k.toFixed(5) + ')';
       EL.g.isoline.innerHTML = '<clipPath id="mrx-land">' + BASE.features.map(function(ft){ return '<path transform="' + tf + '" d="' + ft.d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#mrx-land)">' +
-        ISO.lines.map(function(l){ return '<path class="mrx-iso" pathLength="1" d="M' + l.points.map(function(q){ var p = P(q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + '"/>'; }).join('') + '</g>';
+        ISO.lines.map(function(l){ return '<path class="mrx-iso" pathLength="1" d="M' + l.points.map(function(q){ var p = P(q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'Z"/>'; }).join('') + '</g>' +
+        // the capital: travel time is 0 there and rises outward, so the lines close around it
+        (function(){ var c = R.CAP_STAR, p = P(c[0], c[1]); return '<path class="mrx-star" d="' + star(p[0], p[1], 7 * Math.max(1, k)) + '"/>'; })();
       // cartogram: squares sized by people, on a plain sheet over the map
       EL.g.cartogram.innerHTML = '<rect class="mrx-sheet" x="' + n1(g.ox + 40 * k) + '" y="' + n1(g.oy) + '" width="' + n1(535 * k) + '" height="' + n1(382 * k) + '" rx="10"/>' + CART.squares.map(function(q){ var p = P(q.x, q.y), c = cOf(q.id), o = P(c[0], c[1]), s = q.s * k; return '<rect class="mrx-sq" x="' + n1(p[0] - s / 2) + '" y="' + n1(p[1] - s / 2) + '" width="' + n1(s) + '" height="' + n1(s) + '" rx="4" data-o="' + n1(o[0] - p[0]) + ' ' + n1(o[1] - p[1]) + '" style="transform-origin:' + n1(p[0]) + 'px ' + n1(p[1]) + 'px"/>'; }).join('');
       EL.labs = mk('g', 'mrx-labs'); gTop.appendChild(EL.labs);
@@ -310,7 +320,7 @@
       else if(t === 'choropleth') items = SPEC.choropleth.spec.classes.map(function(c, i){ return ['c' + i, c]; });
       else if(t === 'dot') items = [['dot', '1 dot = 20,000 people']];
       else if(t === 'symbol') items = [['sym', 'Circle area = people']];
-      else if(t === 'isoline') items = [['iso', 'Line: hours to the capital']];
+      else if(t === 'isoline') items = [['star', 'Capital'], ['iso', 'Line: hours to the capital']];
       else items = [['sq', 'Square area = people']];
       var title = t === 'choropleth' ? 'People per km² (invented)' : t === 'reference' ? 'Country A (invented)' : t === 'isoline' ? 'Travel time (invented)' : 'People (invented)';
       o.push(TX(lx, ly + fs, title, 'mrx-legt', null, fs)); boxes.push([lx, ly, lx + tw(title, fs, 800), ly + fs + 4]);
@@ -334,15 +344,15 @@
       if(t === 'reference') IDS.forEach(function(id){ var c = cOf(id); spots.push([P(c[0], c[1] + 4), nameOf(id), '']); });
       else if(t === 'choropleth') IDS.forEach(function(id){ var c = cOf(id); spots.push([P(c[0], c[1] + 4), nf(Math.round(DATA.density[id])) + (g.phone ? '' : ' per km²'), '']); });
       else if(t === 'symbol') EL.sym.slice().sort(function(a, b){ return b.v - a.v; }).slice(0, 4).forEach(function(s){ spots.push([[s.p[0], s.p[1] + s.r + 12], nf(s.v) + 'k', '']); });
-      else if(t === 'isoline') ISO.lines.forEach(function(l, i){ var q = l.points[Math.round(l.points.length * (0.2 + 0.15 * (i % 4)))]; if(q){ var p = P(q[0], q[1]); spots.push([p, l.value + ' h', 'is-iso']); } });
+      else if(t === 'isoline') ISO.lines.forEach(function(l){ var q = l.points[Math.round((l.points.length - 1) * l.labelAt)]; if(q){ var p = P(q[0], q[1]); spots.push([p, l.value + ' h', 'is-iso']); } });
       else if(t === 'cartogram') CART.squares.forEach(function(q){ var p = P(q.x, q.y), nm = nameOf(q.id), sh = SHORTN[q.id]; var t2 = tw(nm, f.pill - 0.5, 900) + 18 < q.s * k ? nm : sh; if(tw(t2, f.pill - 0.5, 900) + 16 < q.s * k + 30) spots.push([p, t2, 'is-sq']); });
       // what this kind hides, at the top of the map
       var hide = 'Hides: ' + HIDES[t];
       o.push(pill(g.map.x + g.map.w / 2, g.map.y + 14, hide, f.pill, 'is-hide', boxes));
       spots.forEach(function(s){ o.push(pill(s[0][0], s[0][1], s[1], f.pill - 0.5, s[2], boxes, AROUND)); });
       EL.labs.innerHTML = o.join('');
-      if(!st.take) cause.set([{ t: g.phone && t === 'symbol' ? 'Symbol' : SHORT[t], role: 'kind' }, { t: SHOWS[t], role: 'show' }, { t: 'hides ' + HIDE_SHORT[t], role: 'hide' }]);
-      else cause.take('Pick the kind of map that fits the data: rates on a choropleth, totals with dots or symbols.');
+      cause.set([{ t: g.phone && t === 'symbol' ? 'Symbol' : SHORT[t], role: 'kind' }, { t: SHOWS[t], role: 'show' }, { t: 'hides ' + HIDE_SHORT[t], role: 'hide' }]);
+      takeShow(st.take ? 'Pick the kind of map that fits the data: rates on a choropleth, totals with dots or symbols.' : null);
       live.textContent = SHORT[t] + ' map. Shows ' + SHOWS[t] + '. Hides ' + HIDES[t] + '.';
       svg.setAttribute('aria-label', SHORT[t] + ' map of Country A (invented data): it shows ' + SHOWS[t] + ' and hides ' + HIDES[t]);
     }
@@ -408,16 +418,18 @@
     function cvFrame(A, B, e){
       var cv = sceneBox.querySelector('.mrx-cv'); if(!cv) return false;
       var dpr = W0dpr(), W = G.W, H = G.H;
-      if(!CV || CV.W !== W || CV.H !== H){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = '100%'; cv.style.height = '100%'; var cs = getComputedStyle(stage); CV = { W: W, H: H, c: cv.getContext('2d', { willReadFrequently: true }), land: cs.getPropertyValue('--mr-land').trim(), line: cs.getPropertyValue('--mr-line').trim(), green: cs.getPropertyValue('--mr-green').trim(), afr: cs.getPropertyValue('--mr-afr').trim(), tis: cs.getPropertyValue('--mr-tis').trim(), route: cs.getPropertyValue('--mr-route').trim(), sea: cs.getPropertyValue('--mr-sea').trim(), ink: cs.getPropertyValue('--mr-ink').trim() }; }
+      if(!CV || CV.W !== W || CV.H !== H){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = '100%'; cv.style.height = '100%'; var cs = getComputedStyle(stage); CV = { W: W, H: H, c: cv.getContext('2d'), land: cs.getPropertyValue('--mr-land').trim(), line: cs.getPropertyValue('--mr-line').trim(), green: cs.getPropertyValue('--mr-green').trim(), afr: cs.getPropertyValue('--mr-afr').trim(), tis: cs.getPropertyValue('--mr-tis').trim(), route: cs.getPropertyValue('--mr-route').trim(), sea: cs.getPropertyValue('--mr-sea').trim(), ink: cs.getPropertyValue('--mr-ink').trim() }; }
       var c = CV.c; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-      function lp(a, b, i){ return [a[i][0] + (b[i][0] - a[i][0]) * e, a[i][1] + (b[i][1] - a[i][1]) * e]; }
-      function ring(a, b, close){ for(var i = 0; i < a.length; i++){ var q = lp(a, b, i); if(i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } if(close) c.closePath(); }
+      // no array per point (the glide moves thousands of points a frame; review 2026-12-23, frame time at 1440)
+      function ring(a, b, close){ for(var i = 0, n = a.length; i < n; i++){ var p = a[i], q = b[i], x = p[0] + (q[0] - p[0]) * e, y = p[1] + (q[1] - p[1]) * e; if(i) c.lineTo(x, y); else c.moveTo(x, y); } if(close) c.closePath(); }
       c.globalAlpha = 0.35; c.strokeStyle = CV.ink; c.lineWidth = 0.8; c.beginPath(); A.gr.forEach(function(l, i){ ring(l, B.gr[i]); }); c.stroke(); c.globalAlpha = 1;
       [['rest', CV.land], ['afr', 'color-mix'], ['green', 'color-mix']].forEach(function(gp){
         c.beginPath();
         WORLD.forEach(function(f, i){ var g2 = f.id === GREEN ? 'green' : AFR[f.id] ? 'afr' : 'rest'; if(g2 !== gp[0]) return; A.W[i].forEach(function(q, j){ ring(q, B.W[i][j], true); }); });
         c.fillStyle = gp[0] === 'rest' ? CV.land : gp[0] === 'afr' ? CV.afr : CV.green; c.globalAlpha = gp[0] === 'rest' ? 1 : gp[0] === 'afr' ? 0.55 : 0.8; c.fill(); c.globalAlpha = 1;
-        c.strokeStyle = CV.line; c.lineWidth = 0.6; c.stroke();
+        // the borders of the other countries are left off while they move (the fill keeps the coasts); the two shaded
+        // countries keep their outlines
+        if(gp[0] !== 'rest'){ c.strokeStyle = CV.line; c.lineWidth = 0.6; c.stroke(); }
       });
       c.fillStyle = CV.tis; c.globalAlpha = 0.6; c.beginPath(); A.tis.forEach(function(t, i){ ring(t, B.tis[i], true); }); c.fill(); c.globalAlpha = 1;
       c.strokeStyle = CV.route; c.lineWidth = 3; c.beginPath(); ring(A.route, B.route); c.stroke();
@@ -471,8 +483,8 @@
       EL.labs.innerHTML = o.join('');
       var r = m.ratio, drawn = r >= 1.95 ? 'Africa drawn ' + nf(Math.round(r)) + '× Greenland' : r >= 1.05 ? 'Africa drawn ' + nf(Math.round(r * 10) / 10, 1) + '× Greenland' : 'Greenland drawn as big as Africa';
       var bendW = m.bend > 0.06 ? 'the shortest route bends' : 'the shortest route is almost straight';
-      if(!st.take) cause.set([{ t: pr.name, role: 'kind' }, { t: drawn, role: Math.abs(r / TRUE_RATIO - 1) < 0.12 ? 'show' : 'hide' }, { t: 'true: 14×', role: 'show' }, { t: bendW, role: 'route' }]);
-      else cause.take('No flat map keeps area, shape, distance and direction all true: choose the projection for the job.');
+      cause.set([{ t: pr.name, role: 'kind' }, { t: drawn, role: Math.abs(r / TRUE_RATIO - 1) < 0.12 ? 'show' : 'hide' }, { t: 'true: 14×', role: 'show' }, { t: bendW, role: 'route' }]);
+      takeShow(st.take ? 'No flat map keeps area, shape, distance and direction all true: choose the projection for the job.' : null);
       live.textContent = pr.name + ' projection. ' + drawn + '; on the ground Africa is about 14 times larger. ' + bendW + '.';
       svg.setAttribute('aria-label', 'The world on a ' + pr.name + ' projection: ' + drawn + ', ' + bendW);
     }
@@ -522,7 +534,7 @@
       for(var i = 0; i < 4; i++) o.push('<rect class="mrx-band mrx-ch c' + i + '" x="' + n1(x(bands[i])) + '" y="' + n1(ys) + '" width="' + n1(x(bands[i + 1]) - x(bands[i])) + '" height="28"/>');
       o.push('<rect class="mrx-barline" x="' + n1(B.x) + '" y="' + n1(ys) + '" width="' + n1(B.w) + '" height="28" rx="3"/>');
       IDS.slice().sort(function(p, q){ return valOf(p) - valOf(q); }).forEach(function(id){ var v = valOf(id), px = x(v); o.push('<path class="mrx-tick" d="M' + n1(px) + ' ' + n1(ys - 6) + 'v34"/><circle class="mrx-tickd" cx="' + n1(px) + '" cy="' + n1(ys - 9) + '" r="4"/>'); });
-      o.push(TX(B.x - 4, ys - 24, (st.totals ? 'Total people (invented), thousands' : 'People per km² (invented)') + ': one dot per province', 'mrx-legt', null, f.small));
+      o.push(TX(B.x - 4, ys - 24, (st.totals ? 'Total people (invented), thousands' : 'People per km² (invented)') + ': one tick per province', 'mrx-legt', null, f.small));
       o.push(TX(B.x - 6, ys + 14 + f.small * 0.36, '0', 'mrx-legi', 'end', f.small), TX(B.x + B.w + 6, ys + 14 + f.small * 0.36, nf(m), 'mrx-legi', null, f.small));
       EL.bar.innerHTML = o.join('');
       if(moving){ EL.labs.innerHTML = ''; } else {
@@ -533,8 +545,8 @@
       }
       var topN = counts[3], names = IDS.filter(function(id){ return classOf(valOf(id)) === 3; }).map(nameOf);
       var bw = 'Breaks ' + b.map(function(v){ return fmtV(v); }).join(' · ');
-      if(!st.take) cause.set([{ t: bw, role: 'kind' }, { t: counts.join(', ') + ' per shade', role: 'show' }, { t: topN === 1 ? 'top: ' + names[0] : topN ? 'top: ' + topN + ' provinces' : 'top: none', role: 'hide' }], st.totals ? 'Totals:' : '');
-      else cause.take('A choropleth of totals makes big provinces look high. Shade a rate, and put totals on a dot or symbol map.');
+      cause.set([{ t: bw, role: 'kind' }, { t: counts.join(', ') + ' per shade', role: 'show' }, { t: topN === 1 ? 'top: ' + names[0] : topN ? 'top: ' + topN + ' provinces' : 'top: none', role: 'hide' }], st.totals ? 'Totals:' : '');
+      takeShow(st.take ? 'A choropleth of totals makes big provinces look high. Shade a rate, and put totals on a dot or symbol map.' : null);
       live.textContent = bw + ' ' + unitW() + '. Provinces in each shade, light to dark: ' + counts.join(', ') + '.';
       svg.setAttribute('aria-label', 'Choropleth of Country A (invented): ' + live.textContent);
       if(!moving) handles.forEach(function(h, i){ h.value(st.breaks[i]); h.place(); });

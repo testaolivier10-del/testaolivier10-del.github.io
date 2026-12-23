@@ -86,7 +86,7 @@ test('model studio: every drawn model has deep practice, real cases and balanced
     assert.ok(ans.size >= 12, `${id}: ${ans.size} distinct answer sets (floor 12)`);
     assert.equal(cases.size, c.fails.cases.length, `${id}: every real case comes up`);
     assert.equal(new Set(c.fails.assume).size, 4, `${id}: four different assumptions`);
-    if (model.SZ[id]) { const all = new Set(model.zones(id, {}).map(z => z.name).filter(n => n && n !== 'CBD' && n !== 'Market town')); assert.deepEqual([...zones].sort(), [...all].sort(), `${id}: every zone is read`); }
+    if (model.SZ[id]) { const all = new Set(model.zones(id, {}).map(z => z.name).filter(n => n && n !== 'CBD' && n !== 'Market town' && !(model.READ_SKIP[id] || []).includes(n))); assert.deepEqual([...zones].sort(), [...all].sort(), `${id}: every zone is read`); }
     const L = lengths(list, {});
     for (const [k, o] of Object.entries(L)) { assert.ok(o.long / o.n <= 0.4, `${id} ${k}: key longest ${Math.round(100 * o.long / o.n)}%`); assert.ok(o.short / o.n <= 0.4, `${id} ${k}: key shortest ${Math.round(100 * o.short / o.n)}%`); }
     // the Explore words fit two rows at 360 px: three parts, each short

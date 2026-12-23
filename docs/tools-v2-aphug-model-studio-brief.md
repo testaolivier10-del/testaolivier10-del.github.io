@@ -135,3 +135,41 @@ practice lives in Diffusion lab, Borders lab and City lab).
   honest but small. The cities are drawn as the model expects, not as maps of the real places.
 - The two transition charts are simple; Population lab is the full version.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/hug2-review-2026-12-23.md` (BLOCK, four must fixes). Fixed:
+- **M1** Epidemiological transition: "Medicine, not daily life, decides the stage" (it reversed Omran's classical model)
+  is gone. The four assumptions are now "Infections that fade do not come back", "Everyone in a country moves through
+  it together", "The change takes a century, as in Western Europe" (pace, like the demographic transition's England's
+  pace) and "Getting richer moves a country through the stages" (Sri Lanka by 1990, Costa Rica in 2019). COVID and HIV
+  key only the comeback assumption.
+- **M2** Hoyt: the Paris case is dropped (Paris is a sector city). Houston is the Explore fail ("Houston, Texas" /
+  "Several job centers", drawn as three tower clusters joined by freeways); Houston and Atlanta key "one main center".
+- **M3** African city: Lagos's business districts are "spread across the city … far apart rather than side by side in
+  one core"; Explore "districts far apart", drawn as four tower clusters far apart.
+- **Depth** Every drawn model has 8 "Where it fails" cases, two for each assumption (so every assumption is keyed,
+  including the ten that never were), 4 to 8 of them real and dated; the rest invented and labeled. Second defensible
+  answers removed: gravity `flight` now says the model works again once cost or time replaces km; Latin American `gated`
+  puts the gated communities in the middle ring, not at the edge; the Rohingya case keys "economic reasons" (fleeing
+  violence) and no longer also says "almost none moved back". A case can name `clash` words: it is not picked when the
+  apply step already used that case (von Thünen's river, the "change since then" question; Burgess's lake and "since
+  the 1920s"). The validator requires 8 cases, two for each assumption, half real and dated (a year in the text).
+- **Six undrawn models** now clear 300 problems and 12 answer sets (1,200 seeds): Malthus 1,019 and 153 (a second step:
+  the gap between the lines in 2020), diffusion 926 and 16 (a generated case on Country A's real borders: hierarchical,
+  contagious, relocation or stimulus, 70% of problems; two more limits), boundaries 844 and 15 (a generated invented
+  border with its history, distractors only types it cannot be, Subsequent never offered), galactic city 896 and 869 (an
+  invented metro: the beltway junction against three places it is not), bid-rent 1,200 and 315, rank-size 1,197 and 28.
+  The authored flu case no longer marks the Southern Forest as bordering the Central Valley.
+- Should fixes: fact wordings (Japan since 2007, Rohingya from August 2017, Kibera a few km, Singapore's squatters
+  rehoused by the end of the 1980s, South Korea semi-periphery or core with classifications differing); Montevideo
+  "rings cut by the coast" (Griffin 1973 in needs-author); African Read the map no longer asks the three small centers
+  (`READ_SKIP`); the Latin American disamenity sector is drawn as shacks (`slum` texture); Rostow from data uses 10 to 14%
+  investment at take-off and 15 to 20% in the drive to maturity; an arrow key moves the lens a whole stop (a keydown
+  on the kit's range input, kit unchanged); the takeaway shows UNDER the cause line (a second `K.cause` element);
+  header line and "?" about line rewritten (the header line is this tool's entry in `hug-tools.js` LEDE, the only
+  place it lives; the no-repeat block is untouched); "Epidemiological transition" everywhere; multiple nuclei
+  assumption "The business centers sit inside the city"; Chicago's pills sit in the middle of the lake at 390.
+- Tests: `scripts/test/aphug-tool-hug2-review.test.mjs` (M1 to M4, 8 cases and every assumption keyed in practice, no
+  clash repeat, the six floors with balanced key lengths, no key at a fixed position over 60%, the slip's wordings,
+  Mercator flips). `aphug-tool-hug2.test.mjs` skips `READ_SKIP` zones.
+- Open: the new real cases are from memory (`hug-lean2-v3` in `docs/aphug-needs-author.md`); no live source opened.

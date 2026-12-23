@@ -152,7 +152,7 @@
      waits for the picture: words show only when the lens rests on a stop. */
   var SHELF = [['Unit 2: Population', ['dtm', 'epidemiological', 'ravenstein']], ['Unit 5: Farming', ['von-thunen']], ['Unit 6: Cities', ['burgess', 'hoyt', 'multiple-nuclei', 'latin-american', 'african', 'southeast-asian', 'central-place', 'gravity']], ['Unit 7: Development', ['rostow', 'world-system', 'least-cost']]];
   var ORDER = []; SHELF.forEach(function(g){ ORDER = ORDER.concat(g[1]); });
-  var SHORTNAME = { dtm: 'Demographic transition', epidemiological: 'Epidemiologic transition', ravenstein: 'Ravenstein’s laws', 'von-thunen': 'Von Thünen', burgess: 'Burgess zones', hoyt: 'Hoyt sectors', 'multiple-nuclei': 'Multiple nuclei', 'latin-american': 'Latin American city', african: 'African city', 'southeast-asian': 'Southeast Asian city', 'central-place': 'Central place', gravity: 'Gravity model', rostow: 'Rostow’s stages', 'world-system': 'World system', 'least-cost': 'Weber least cost' };
+  var SHORTNAME = { dtm: 'Demographic transition', epidemiological: 'Epidemiological transition', ravenstein: 'Ravenstein’s laws', 'von-thunen': 'Von Thünen', burgess: 'Burgess zones', hoyt: 'Hoyt sectors', 'multiple-nuclei': 'Multiple nuclei', 'latin-american': 'Latin American city', african: 'African city', 'southeast-asian': 'Southeast Asian city', 'central-place': 'Central place', gravity: 'Gravity model', rostow: 'Rostow’s stages', 'world-system': 'World system', 'least-cost': 'Weber least cost' };
   var STOPS = ['The model', 'A real place', 'Where it fails'];
   // the short label each drawn zone carries on the picture (1 to 3 words), by the zone's full name in the model
   var ZSHORT = { 'Market gardening and dairying': 'Dairy, vegetables', 'Forest (wood and fuel)': 'Forest', 'Grain and field crops': 'Grain', 'Livestock ranching': 'Ranching', 'Market town': 'Market town',
@@ -196,7 +196,12 @@
       onEnd: function(v){ drag = false; glideTo(Math.round(v)); } });
     var lines = document.createElement('div'); lines.className = 'msx-lines';
     var cause = K.cause({ label: 'What the picture shows' });
-    lines.appendChild(cause.el); stage.appendChild(lines);
+    lines.appendChild(cause.el);
+    // the takeaway sits UNDER the cause line (review 2026-12-23): the kit's take() would replace the line, so a second
+    // cause element carries the takeaway alone
+    var takeLine = K.cause({ label: 'Takeaway' }); takeLine.el.classList.add('msx-take'); takeLine.el.hidden = true; lines.appendChild(takeLine.el);
+    function takeShow(t){ if(t){ takeLine.take(t); takeLine.el.hidden = false; } else takeLine.el.hidden = true; }
+    stage.appendChild(lines);
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
     var ref = document.createElement('div'); ref.className = 'ls-sec msx-ref';
     var cueL = K.cue(layer, { key: 'aphug-ms-lens', text: 'Drag the lens', side: 'right', at: function(){ if(!G) return [0, 0]; return [G.track[0] + 22, G.track[1]]; } });
@@ -292,10 +297,12 @@
       } else if(id === 'burgess'){
         o1 = '<g class="msx-slide"><path class="msx-water" d="M' + f(cx + R * 0.16) + ' ' + f(cy - R * 1.3) + 'Q' + f(cx + R * 0.08) + ' ' + f(cy) + ' ' + f(cx + R * 0.16) + ' ' + f(cy + R * 1.3) + 'H' + f(cx + R * 1.5) + 'V' + f(cy - R * 1.3) + 'Z"/></g>';
         o2 = '<g><circle class="msx-dim" cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '"/>' + freeways(cx, cy, R) + [[-0.55, -0.45], [0.5, -0.5], [-0.45, 0.55], [0.6, 0.45]].map(function(q){ return towerCluster(cx + q[0] * R, cy + q[1] * R, R * 0.07); }).join('') + '</g>';
-        o.p1 = [cx + R * 0.75, cy]; o.p2 = [cx, cy - R * 0.75];
+        // the place pills sit in the middle of the lake's visible part (at 390 px they straddled its edge)
+        o.p1 = [cx + R * 0.58, cy]; o.p2 = [cx, cy - R * 0.75];
       } else if(id === 'hoyt'){
-        o2 = '<g><circle class="msx-dim" cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '"/><path class="msx-recolor is-rich" d="' + MS.arcPath(cx, cy, R, { kind: 'ring', r0: 0, r1: 0.42, a0: -180, a1: 180 }) + '"/><path class="msx-recolor is-poor" d="' + MS.arcPath(cx, cy, R, { kind: 'ring', r0: 0.72, r1: 1, a0: -180, a1: 180 }) + '" fill-rule="evenodd"/></g>';
-        o.p1 = [cx + R * 0.55, cy - R * 0.4]; o.p2 = [cx, cy];
+        // Houston (review 2026-12-23, M2): several job centers, each a cluster of towers, joined by freeways
+        o2 = '<g><circle class="msx-dim" cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '"/>' + freeways(cx, cy, R) + [[0, 0], [0.1, 0.55], [-0.62, -0.1]].map(function(q){ return towerCluster(cx + q[0] * R, cy + q[1] * R, R * 0.07); }).join('') + '</g>';
+        o.p1 = [cx + R * 0.55, cy - R * 0.4]; o.p2 = [cx + R * 0.1, cy - R * 0.72];
       } else if(id === 'multiple-nuclei'){
         o1 = '<g>' + freeways(cx, cy, R) + '</g>';
         o2 = '<g>' + '<path class="msx-hwy" d="M' + f(cx + R * 0.6) + ' ' + f(cy - R * 0.8) + 'L' + f(cx + R * 1.35) + ' ' + f(cy - R * 1.2) + 'M' + f(cx + R * 0.85) + ' ' + f(cy - R * 1.3) + 'L' + f(cx + R * 1.2) + ' ' + f(cy - R * 0.85) + '"/>' + towerCluster(cx + R * 1.06, cy - R * 1.06, R * 0.09) + '</g>';
@@ -304,8 +311,9 @@
         o2 = '<g>' + [[-0.25, -0.25], [0.15, 0.3], [-0.3, 0.2]].map(function(q){ return '<path class="msx-hill" d="M' + f(cx + (q[0] - 0.12) * R) + ' ' + f(cy + (q[1] + 0.06) * R) + 'Q' + f(cx + q[0] * R) + ' ' + f(cy + (q[1] - 0.12) * R) + ' ' + f(cx + (q[0] + 0.12) * R) + ' ' + f(cy + (q[1] + 0.06) * R) + 'Z"/>' + favela(cx + q[0] * R, cy + q[1] * R, R * 0.09); }).join('') + '</g>';
         o.p1 = [cx + R * 0.6, cy]; o.p2 = [cx - R * 0.25, cy - R * 0.25];
       } else if(id === 'african'){
-        o2 = '<g>' + [[-0.5, -0.4], [0.45, 0.5], [-0.35, 0.55]].map(function(q){ return towerCluster(cx + q[0] * R, cy + q[1] * R, R * 0.07); }).join('') + [[0.4, -0.45], [-0.6, 0.1], [0.1, 0.62]].map(function(q){ return favela(cx + q[0] * R, cy + q[1] * R, R * 0.08); }).join('') + '</g>';
-        o.p1 = [cx + R * 0.6, cy]; o.p2 = [cx - R * 0.5, cy - R * 0.4];
+        // Lagos (review 2026-12-23, M3): business districts far apart across the metro, not side by side in one core
+        o2 = '<g><circle class="msx-dim" cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(R) + '"/>' + [[-0.55, -0.45], [0.55, -0.4], [0.5, 0.55], [-0.5, 0.5]].map(function(q){ return towerCluster(cx + q[0] * R, cy + q[1] * R, R * 0.07); }).join('') + '</g>';
+        o.p1 = [cx + R * 0.6, cy]; o.p2 = [cx, cy - R * 0.1];
       } else if(id === 'southeast-asian'){
         o2 = '<g>' + MS.zones(id, {}).filter(function(z){ return z.tex === 'squatter'; }).map(function(z){ return '<circle class="msx-cover" cx="' + f(cx + z.x * R) + '" cy="' + f(cy + z.y * R) + '" r="' + f(z.r * R * 1.05) + '"/>' + towerCluster(cx + z.x * R, cy + z.y * R, R * 0.06); }).join('') + '</g>';
         o.p1 = [cx, cy + R * 0.56]; o.p2 = [cx - R * 0.6, cy - R * 0.45];
@@ -465,14 +473,15 @@
         }
         gLab.innerHTML = o.join('');
         var c = at === 0 ? x.c0 : at === 1 ? x.fit.c : x.fail.c;
-        if(st.take && at === 2) cause.take(takeaway());
-        else cause.set([{ t: c[0], role: at === 0 ? 'model' : at === 1 ? 'fit' : 'fail' }, { t: c[1], role: 'why' }, { t: c[2], role: at === 2 ? 'fail' : 'fit' }], at === 0 ? 'Assumes:' : at === 1 ? 'Fits:' : 'Fails:');
+        takeShow(st.take && at === 2 ? takeaway() : null);
+        cause.set([{ t: c[0], role: at === 0 ? 'model' : at === 1 ? 'fit' : 'fail' }, { t: c[1], role: 'why' }, { t: c[2], role: at === 2 ? 'fail' : 'fit' }], at === 0 ? 'Assumes:' : at === 1 ? 'Fits:' : 'Fails:');
         live.textContent = ctx().name + '. ' + STOPS[at] + ': ' + c.join(', ') + '.';
         svg.setAttribute('aria-label', ctx().name + ', ' + STOPS[at].toLowerCase() + ': ' + c.join(', '));
       } else {
         gLab.innerHTML = '';
         var to = t > (raf ? st.t : t) ? Math.ceil(t) : Math.round(t);
         cause.set([{ t: STOPS[Math.round(t)] + '…', role: 'model' }]);
+        takeShow(null);
       }
     }
     function takeaway(){ var c = ctx(); return 'A model is a useful simplification: ' + lowerFirst(c.claim) + ' Real places break its assumptions, so use it to compare, not to predict.'; }
@@ -495,6 +504,9 @@
     prevBtn.addEventListener('click', function(){ hideCue(true); var i = ORDER.indexOf(st.model); pickModel(ORDER[(i + ORDER.length - 1) % ORDER.length]); });
     nextBtn.addEventListener('click', function(){ hideCue(true); var i = ORDER.indexOf(st.model); pickModel(ORDER[(i + 1) % ORDER.length]); });
     stopBtns.forEach(function(b, i){ b.addEventListener('click', function(){ hideCue(true); tourDid('lens'); glideTo(i); }); });
+    // an arrow key is a whole stop (review 2026-12-23: the range's 0.01 step glided back to the same stop); Home and End
+    // keep the range's own behavior
+    lens.input.addEventListener('keydown', function(e){ var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' || k === 'PageUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' || k === 'PageDown' ? -1 : 0; if(!d) return; e.preventDefault(); var to = clamp(Math.round(st.t) + d, 0, 2); hideCue(true); tourDid('lens'); if(to !== Math.round(st.t) || Math.abs(st.t - to) > 0.02) glideTo(to); });
 
     /* ---------------------------------------------------- "?" */
     function refHtml(){

@@ -46,13 +46,18 @@ export function check(data, map) {
       if (!Array.isArray(F.assume) || F.assume.length !== 4) errs.push(`${w}: fails needs four assumptions`);
       if (!Array.isArray(F.tags) || F.tags.length !== 4 || F.tags.some(t => t.split(/\s+/).length > 4)) errs.push(`${w}: fails needs four short tags`);
       if (!Array.isArray(F.wrong) || F.wrong.length !== 4) errs.push(`${w}: fails needs a line for each assumption`);
-      if (!Array.isArray(F.cases) || F.cases.length < 3) errs.push(`${w}: fails needs at least three cases`);
+      // depth (review 2026-12-23): 8 cases, two for each assumption, at least half real and dated
+      if (!Array.isArray(F.cases) || F.cases.length < 8) errs.push(`${w}: fails needs at least eight cases`);
+      for (let i = 0; i < 4; i++) if ((F.cases || []).filter(x => x.breaks === i).length < 2) errs.push(`${w}: assumption ${i} ("${(F.assume || [])[i]}") is keyed by fewer than two cases`);
+      const realDated = (F.cases || []).filter(x => !/invented/i.test(x.text) && /\b1[6-9]\d\d|\b20\d\d/.test(x.text)).length;
+      if (realDated * 2 < (F.cases || []).length) errs.push(`${w}: only ${realDated} of ${(F.cases || []).length} cases are real and dated (at least half)`);
       const ids = new Set();
       for (const cs of F.cases || []) {
         if (ids.has(cs.id)) errs.push(`${w}: fails case ${cs.id} twice`); ids.add(cs.id);
         if (!(cs.breaks >= 0 && cs.breaks < 4)) errs.push(`${w}: fails case ${cs.id} breaks no listed assumption`);
         if (!cs.text || !cs.why || /[—–]/.test(cs.text + cs.why)) errs.push(`${w}: fails case ${cs.id} text`);
-        if (/invented/i.test(cs.text) === false && !/\d{4}|Chicago|Los Angeles|Paris|Houston|Tysons|Rio|São Paulo|Lagos|Kibera|Singapore|Bangkok|Noordoostpolder|Alps|Taiwan|US states|Seoul|Vatican|video call|Syria|Kerala|Rohingya|Ghana|Bhutan|Qatar|China|North Korea|South Korea|Japan|Bangladesh|COVID|HIV|United States|Lima|Detroit|Kenya/.test(cs.text)) errs.push(`${w}: fails case ${cs.id} names no real place and is not marked invented`);
+        if (/invented/i.test(cs.text) === false && !/\b1[6-9]\d\d|\b20\d\d/.test(cs.text)) errs.push(`${w}: fails case ${cs.id} is not marked invented and gives no date`);
+        if (cs.clash && (!Array.isArray(cs.clash) || cs.clash.some(x => typeof x !== 'string' || !x))) errs.push(`${w}: fails case ${cs.id} clash must be a list of words`);
       }
       if (!c.explore || !c.explore.fit || !c.explore.fail || !Array.isArray(c.explore.c0)) errs.push(`${w}: explore block missing`);
     }
@@ -130,6 +135,21 @@ export function recheck(p, c, w, errs = []) {
     const st = f >= 75 ? 1 : f >= 55 ? 2 : f >= 35 ? 3 : f >= 10 ? 4 : 5;
     if (s1.correct !== st - 1) push(`rostow data ${f}/${ind}/${inv}: stage should be ${st}`);
     if (Math.abs(f + ind + v['Workers in services'] - 100) > 0.01) push('rostow shares do not add to 100');
+  } else if (a.gen === 'diffusion') {
+    const g = a.given, NB = runtime(SLUG).model.CA_NB, want = { hierarchical: 'Hierarchical', contagious: 'Contagious', relocation: 'Relocation', stimulus: 'Stimulus' }[g.type];
+    if (pick(s1) !== want) push(`diffusion: keyed ${pick(s1)}, the case is ${g.type}`);
+    if (g.type === 'hierarchical') { if (!g.second.some(x => !NB[g.A].includes(x))) push('hierarchical: the second places are all next door, so it reads as contagious'); if (!NB[g.A].includes(g.last)) push('hierarchical: the last place must border the first (it was skipped)'); }
+    if (g.type === 'contagious') { if (JSON.stringify([...g.ring].sort()) !== JSON.stringify([...NB[g.S]].sort())) push('contagious: the second ring must be the bordering provinces'); if (NB[g.S].includes(g.T) || g.T === g.S) push('contagious: the third place must lie beyond the ring'); }
+    if (new Set(s1.options).size !== 4) push('diffusion: four different types');
+    if (Map.check(a.fig.map, base(a.fig.map.base)).length) push('the diffusion map fails ApHugMap.check');
+  } else if (a.gen === 'boundary') {
+    const t = a.given.type, A = a.given.a, fits = { Antecedent: A.before, Geometric: A.straight, Relict: !A.works, Consequent: A.culture, Superimposed: A.outside };
+    const T = { antecedent: 'Antecedent', geometric: 'Geometric', relict: 'Relict', consequent: 'Consequent', superimposed: 'Superimposed' }[t];
+    if (pick(s1) !== T || !fits[T]) push(`boundary: keyed ${pick(s1)}, the case is ${t}`);
+    s1.options.forEach((o, i) => { if (i !== s1.correct && (fits[o] || o === 'Subsequent')) push(`boundary: "${o}" also fits the case`); });
+  } else if (a.gen === 'galactic') {
+    if (!/meets the beltway|crosses the beltway/.test(pick(s1))) push('galactic: the key is not a beltway junction');
+    s1.options.forEach((o, i) => { if (i !== s1.correct && /meets the beltway|crosses the beltway/.test(o)) push('galactic: two junctions'); });
   } else if (k === 'choice') {
     const it = c.apply.pool.find(x => x.right.t === pick(s1));
     if (!it) push('the apply key is not an authored right answer');
@@ -146,6 +166,7 @@ export function recheck(p, c, w, errs = []) {
     const [pp, ff] = a.last;
     if ((pp > ff) !== /^Yes: population/.test(pick(s1))) push('malthus key does not match the data');
     if (Math.abs(pp - ff) < 10) push('malthus lines end too close to read');
+    if (!steps.gap || !close(steps.gap.cell.answer, Math.abs(pp - ff))) push('malthus gap should be the difference of the two lines in 2020');
   } else if (k === 'ravenstein') {
     if (a.data.kind === 'distance') { if (!a.data.v.every((x, i, v) => !i || x < v[i - 1])) push('distance bars must fall'); if (!/short distance/.test(pick(s1))) push('distance key'); }
     else { if (!a.data.out.every((x, i) => x > 0 && x < a.data.inn[i])) push('counterflow data'); if (!/counterflow/.test(pick(s1))) push('counterflow key'); }
