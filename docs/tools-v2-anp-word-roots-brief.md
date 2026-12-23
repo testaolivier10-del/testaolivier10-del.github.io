@@ -97,3 +97,35 @@ lists were checked one by one (each term contains one of the place's roots and i
 - On a phone the body is small (40% of the screen) and the head's pins are close (about 16 px apart); the kit's nearest
   pin rule picks the right one, but a reviewer should try it with a finger.
 - The body is drawn well enough to read, not at flagship detail; the kidneys are drawn in front of the cavity, faded.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/anp2-review-2026-12-23.md`. Decisions made for the owner are rows of that date in
+`docs/tools-v2-owner-log.md` and spec decision 109.
+
+Must fixes:
+4. Find it on the body: every place that one of the term's roots names is right (`placesOf` in `make`; 15 of the 159
+   terms have two: nasolacrimal eye or nose, myocardium heart or muscle, osteoarthritis joint or bone, bronchopulmonary,
+   gastroenterology and the rest). The kit marks only the asked pin, so a tap on another right place is marked right
+   and its card shown by the tool. A term with one place names its root in the question ("Tap the body part that the
+   root gastr/o in gastric names"); with two, the feedback names both roots and says "Either place is right".
+5. Part questions: synonym groups count as one content word (`SYN`: above/over/upon/up, small/little,
+   condition/state/process/quality, making/producing/formation, stomach/belly/abdomen, in/within/inside, one/single
+   and about 30 more), so none of the review's pairs can sit together; and the meanings of any part written the same way
+   as the asked one (in- in or not, ana-, de-, gastr/o) are left out, which also settles the same-form prefix should fix.
+6. Whole-term questions: synonym terms are kept apart (`synTerms`: a listed pair such as tetraplegia and quadriplegia,
+   unipolar and pseudounipolar, hemolysis and hemolytic; a term whose meaning names the other; or a "relating to" or
+   "describing" term built from the same parts).
+
+Should fixes:
+- -ostomy lights its opening (the effect key was '-stomy').
+- The why no longer repeats itself ("gastr/o means stomach." and "lacrim/o means tear, the eye").
+- At 390 the body is half the screen's height (was 40%), so pins are farther apart (head pins about 16 to 20 px) and
+  the place's card lands beside its pin; each pin's card prefers its own side of the body.
+- At 1440 the builder runs the body's full height (the tray takes the room and centers its rows), so no empty band.
+- The first question reads "Question 1".
+- Not done: zoom on the head at 390 (a kit change; the pins work, a second tap corrects a near miss).
+
+Checks: three new tests (every term's accepted places include each root's place; no distractor synonymous with the key
+by the groups or a same-spelled part's meaning, 4,000 seeds per part kind; no synonym term pairs, 20,000 seeds) and the
+sweep's new check that no Explanation button shows before an answer (390 and 1440, light and dark, 33 checks each,
+0 failures).

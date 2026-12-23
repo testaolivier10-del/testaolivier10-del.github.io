@@ -97,7 +97,9 @@ for (const ws of WIDTHS) {
   for (const k of ['prefix-meaning', 'root-meaning', 'suffix-meaning', 'term-meaning', 'body-place']) {
     await page.evaluate((x) => { location.hash = 'x-' + x; }, k);
     await page.waitForTimeout(700);
-    const q = await page.evaluate(() => ({ text: (document.querySelector('.wr2-qtext') || {}).textContent, opts: document.querySelectorAll('.wr2-opt').length, body: !!document.querySelector('.wr2-q .wr2-pic:not([hidden])'), sx: document.documentElement.scrollWidth - innerWidth }));
+    const q = await page.evaluate(() => { const wb = document.querySelector('.ls-why'); return { text: (document.querySelector('.wr2-qtext') || {}).textContent, opts: document.querySelectorAll('.wr2-opt').length, body: !!document.querySelector('.wr2-q .wr2-pic:not([hidden])'), sx: document.documentElement.scrollWidth - innerWidth, why: !!wb && !wb.hidden && wb.getClientRects().length > 0, kick: (document.querySelector('.ls-task .ls-task-k, .ls-task [class*="kick"]') || {}).textContent || '' }; });
+    // review fix M7 (2026-12-23): no Explanation button before an answer (it would open an empty sheet)
+    if (q.why) fail(`${w} quiz ${k}: the Explanation button shows before an answer`);
     checks++;
     if (!q.text) fail(`${w} quiz ${k}: no question`);
     if (k !== 'body-place' && q.opts < 3) fail(`${w} quiz ${k}: ${q.opts} options`);

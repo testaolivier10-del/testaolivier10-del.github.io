@@ -144,3 +144,11 @@
 .wr2-fb.is-bad{padding:8px 10px;border-radius:10px;background:color-mix(in srgb, #C0392B 10%, var(--white));border-left:4px solid #C0392B;}
 .wr2-sub{margin:0 0 8px;}
 .wr2-main.is-any{min-height:min(520px, calc(100vh - 330px));align-content:start;}
+
+/* Review fix (2026-12-23): on a wide screen the builder runs the body's full height, so no empty band sits under it;
+   the tray takes the room and centers its rows */
+@media (min-width:900px){
+  .wr2:not(.wr2-q) .wr2-main:not(.is-any) > .wr2-side{align-self:stretch;}
+  .wr2:not(.wr2-q) .wr2-main:not(.is-any) > .wr2-side > .wr2-rack{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;}
+  .wr2:not(.wr2-q) .wr2-main:not(.is-any) > .wr2-side > .wr2-rack > .wr2-tray{flex:1 1 auto;justify-content:center;gap:20px;}
+}

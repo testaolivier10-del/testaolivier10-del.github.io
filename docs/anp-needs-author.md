@@ -2219,11 +2219,19 @@ pictures and the new practice problems make.
   the halfway point. Is that sentence right for the course's level?
 - **cx-blood-volume** (decided, for review). Blood ≈ 70 mL per kg of total weight (the course's figure); "?" says it runs
   high with a lot of body fat. Some texts give about 65 mL/kg for women; not used.
-- **cx-dose** (open). Dosage by weight is not an A&P topic. The Doses screen and its practice kind use a made-up order
-  and vial that name no drug, kg = lb ÷ 2.2 in problems (2.20462 on the scale). Keep it here, move it to NREMT, or drop it?
+- **cx-dose** (closed 2026-12-23, decided for the owner after the review). Dropped from A&P: dosage by weight is not in
+  the A&P scope (spec 8.6) and was never in the old calculators. Tab 8 is now **Units**: the course's own unit work
+  (the old glucose-units and fab-calcium-units calculators): mg/dL × 10 = mg/L, ÷ the mass of 1 mmol = mmol/L, × the
+  charge = mEq/L, for calcium (40), magnesium (24.3) and glucose (180, no charge). Normal ranges shown: total calcium
+  8.5 to 10.5 mg/dL (2.1 to 2.6 mmol/L, the calculator's own), magnesium about 1.7 to 2.2 mg/dL (0.7 to 0.9 mmol/L;
+  new to the course, please check), fasting glucose 70 to 99 mg/dL (3.9 to 5.5 mmol/L). Its practice kind uses calcium
+  6 to 14 and magnesium 1 to 4 mg/dL.
 - **cx-clearance-knobs** (decided, for review). Explore moves urine creatinine and urine flow independently at a fixed
   plasma creatinine of 1.0 mg/dL; a real kidney at steady state keeps U × V = GFR × P (plus a little secretion), so a
-  higher U at the same V means more plasma was cleared. "?" explains the calculation as a measurement. Misleading?
+  higher U at the same V means more plasma was cleared. "?" explains the calculation as a measurement. Review: misleading
+  as built (up to 1,000 mL/min). Fixed 2026-12-23: the knobs hold U × V ÷ P at or under 200 mL/min (each knob is
+  clamped against the other), the plasma column runs 0 to 200 mL, and "?" says no kidney clears creatinine faster than
+  its plasma flow (about 600 to 650 mL/min). Practice problems stay in 15 to 180 mL/min.
 - **cx-heart** (decided, for review). The ventricle keeps 50 mL after each beat (end-systolic volume fixed); the
   stroke volume knob changes how much fills. Heart rate and stroke volume are independent knobs; above 150 beats/min the
   takeaway says stroke volume usually falls.
@@ -2243,4 +2251,16 @@ Brief: `docs/tools-v2-anp-word-roots-brief.md`. Every meaning shown is the bank'
   times larger, -ectomy lifted out and faded, -tomy an incision, -ostomy an opening, -scopy a scope, -algia pain marks,
   -oma a lump (the bank's meaning is "a mass or swelling", not always cancer), -gram a trace.
 - **wr-terms-on-body** (decided, for review). Glossopharyngeal is offered at the throat; nasolacrimal at the eye and the
-  nose; epigastric and hypogastric (regions named from the stomach) at the stomach.
+  nose; epigastric and hypogastric (regions named from the stomach) at the stomach. Review fix (2026-12-23): in Find it
+  on the body every place that one of the term's roots names is right (15 terms have two: nasolacrimal, myocardium,
+  osteoarthritis, bronchopulmonary, gastroenterology and others), the feedback says so, and a term with one place
+  names its root in the question.
+- **wr-synonyms** (decided, for review, 2026-12-23). The synonym groups that keep a distractor from meaning the same as
+  the key (above/over/upon/up; small/little; condition/state/process/quality/act/result/disease; making/producing/
+  formation; stomach/belly/abdomen; in/within/inside; flesh/muscle and about 30 more, `SYN` in
+  `word-roots-explore.js`), and the term pairs kept apart (tetraplegia/quadriplegia, unipolar/pseudounipolar,
+  hemolysis/hemolytic, autorhythmic/autorhythmicity, osteogenesis/ossification, myocardium/myocardial,
+  pericardium/pericardial, hypertrophy/hypertrophic, hypoxia/hypoxic, plus any term whose meaning names the other and a
+  "relating to" term built from the same parts). A part written the same way as the asked one (in- in/not, ana-,
+  de-, gastr/o stomach/belly) never gives a distractor. Add a group or a pair here if you see two options that mean
+  the same.

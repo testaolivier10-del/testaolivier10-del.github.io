@@ -213,6 +213,7 @@
 /* solutes */
 .cx-drop{fill:color-mix(in srgb, #F3DC8F 45%, var(--cx-paper));stroke:#C9A646;stroke-width:2px;vector-effect:non-scaling-stroke;}
 .cx-drop-hi{fill:rgba(255,255,255,.35);}
+:root[data-theme="dark"] .cx-drop-hi{fill:rgba(255,255,255,.08);}
 .cx-ion.is-na{fill:var(--cx-na);} .cx-ion.is-an{fill:var(--cx-an);opacity:.9;} .cx-ion.is-gl{fill:var(--cx-gl);stroke:#7F5C00;stroke-width:1px;vector-effect:non-scaling-stroke;}
 .cx-ion.is-ur{fill:var(--cx-ur);stroke:var(--cx-ur);stroke-width:3px;stroke-linecap:round;}
 .cx-ogauge{fill:color-mix(in srgb, var(--cx-line) 10%, var(--cx-paper));stroke:color-mix(in srgb, var(--cx-line) 40%, transparent);}
@@ -220,21 +221,18 @@
 .cx-optr{fill:var(--cx-osm);stroke:var(--cx-osm);stroke-width:2.5px;vector-effect:non-scaling-stroke;}
 .cx-ostack.is-na{fill:var(--cx-na);} .cx-ostack.is-gl{fill:var(--cx-gl);} .cx-ostack.is-ur{fill:var(--cx-ur);}
 
-/* doses */
-.cx-scalecol{stroke:#7C878B;stroke-width:14px;stroke-linecap:round;}
-.cx-beamb{fill:#C9CFD1;stroke:#6E777A;}
-.cx-poise{fill:var(--cx-kg);stroke:#22306E;}
-.cx-card{fill:var(--cx-paper);stroke:color-mix(in srgb, var(--cx-line) 35%, transparent);}
-.cx-cardt{fill:var(--muted);font-weight:900;}
-.cx-vial{fill:color-mix(in srgb, #D9EEF7 60%, var(--cx-paper));stroke:#7FA6B8;}
-.cx-vialcap{fill:#8E99A8;} .cx-vialfill{fill:#BFE3F2;}
-:root[data-theme="dark"] .cx-vialfill{fill:#3C6F86;}
-.cx-viallab{fill:#2B4F60;font-weight:900;text-anchor:middle;}
-:root[data-theme="dark"] .cx-viallab{fill:#D7EEF7;}
-.cx-barrel{fill:color-mix(in srgb, var(--cx-paper) 80%, transparent);stroke:var(--cx-line);stroke-width:1.8px;vector-effect:non-scaling-stroke;}
-.cx-needle2{stroke:#8E99A8;stroke-width:3px;}
-.cx-liquid{fill:#7FC2EE;}
-.cx-plunger{fill:none;stroke:var(--cx-line);stroke-width:5px;stroke-linecap:round;}
+/* units (review fix 2026-12-23: replaces doses) */
+.cx .tk2-cz.is-sub,.cx-svg .is-sub{--cz:var(--cx-kg);--cz-ink:var(--cx-kg-ink);color:var(--cx-kg-ink);}
+.cx-ufill{fill:color-mix(in srgb, #F3DC8F 40%, var(--cx-paper));}
+.cx-udl{fill:color-mix(in srgb, var(--cx-mg) 22%, transparent);stroke:var(--cx-mg);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-ubands{stroke:color-mix(in srgb, #C9A646 70%, transparent);stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.cx-ubeak{fill:none;stroke:var(--cx-line);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-ubrace{fill:none;stroke:var(--cx-per);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-pslot{fill:color-mix(in srgb, var(--cx-line) 6%, var(--cx-paper));stroke:color-mix(in srgb, var(--cx-line) 40%, transparent);stroke-width:1.2px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;}
+.cx-pfill{fill:color-mix(in srgb, var(--cx-conc) 45%, var(--cx-paper));stroke:var(--cx-conc);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-pchg{fill:none;stroke:var(--cx-ml);stroke-width:3.5px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.cx-pchg.is-part{stroke-width:1.5px;stroke-dasharray:3 2;}
+:root[data-theme="dark"] .cx-ufill{fill:color-mix(in srgb, #8C7A3B 50%, var(--cx-paper));}
 
 /* knobs: a clear ring so the part under it stays in sight */
 .cx .tk2-drag > .tk2-knob .tk2-dot{background:color-mix(in srgb, var(--white) 40%, transparent);}

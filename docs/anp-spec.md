@@ -599,3 +599,16 @@ Site audit follow-up (2026-10-02, workstream W6):
     yourself: five generated kinds (a prefix's, a root's or an ending's meaning in a real term, a term's meaning, the
     body place its root names; new items word-roots:<term>:part, :meaning, :body) and the section 8.7 tool unchanged
     (Decode, Build, Part bank; items word-roots:<term>:decode and :build). Open points in docs/anp-needs-author.md (wr-*).
+109. (2026-12-23) **Calculators and Word roots v2, review fixes** (review docs/tools-v2-reviews/anp2-review-2026-12-23.md;
+    "Review fixes (2026-12-23)" in both briefs). Decided for the owner (owner log rows of that date):
+    dosage by weight is dropped from A&P (not in scope, never in the old calculators); tab 8 of the calculators is
+    **Units** (mg/dL × 10 ÷ the mass of 1 mmol = mmol/L, × charge = mEq/L, for calcium, magnesium and glucose: a liter
+    drawn as 10 dL bands and its mass counted in millimole packets with their charges; practice kind
+    `unit-conversions`, items calculators:x-unit-conversions:drill), so decision 107's "dose by weight" no longer
+    holds. Creatinine clearance in practice is 15 to 180 mL/min and Explore's knobs keep it at or under 200 (the plasma
+    column's top); the person in a cardiac output or ventilation problem fits its numbers (no child: a child's volumes
+    and dead space are smaller); VO₂ at least 150 mL/min; BMI 13 to 45 on the dial (15 to 45 in problems) and 11 blood
+    bottles. Word roots (decision 108): Find it on the body accepts every place one of the term's roots names and says
+    so; part questions treat synonym groups as one meaning and leave out the meanings of parts written the same way;
+    synonym terms are kept out of each other's options. Open points: anp-needs-author cx-dose (closed),
+    cx-clearance-knobs (fixed), wr-terms-on-body, wr-synonyms.

@@ -12,7 +12,8 @@
                 plasma volume it came from, dot for dot)
      Body       BMI = kg ÷ m² and blood volume ≈ 70 mL per kg
      Solutes    plasma osmolality ≈ 2 × Na + glucose ÷ 18 + urea nitrogen ÷ 2.8 (one drawn particle per 5 mOsm)
-     Doses      dose = mg per kg × kg; volume = dose ÷ concentration (a syringe filled to the volume)
+     Units      mg/dL × 10 ÷ mass of 1 mmol = mmol/L; × charge = mEq/L (a liter as 10 dL bands; its mass counted in
+                millimole packets, each with its charges)
    Formulas, constants and ranges are the course's own (data/tools/calculators.json, the notes pages): see the brief.
 
    The picture is a pure function of the SHOWN values: each knob sets a target, the shown value chases it, and every
@@ -191,7 +192,9 @@
           '<rect class="cx-strip" x="40" y="388" width="520" height="44" rx="8"/>' +
           '<path class="cx-strip-grid" d="' + (function(){ var d = ''; for(var i = 1; i < 6; i++) d += 'M' + f1(40 + i * 520 / 6) + ',392V428'; return d; })() + '"/>' +
           // panel B: the bottles
-          '<text class="cx-btitle" x="' + f1(B.x + B.w / 2) + '" y="' + f1(B.y + (E.L.id === 'wide' ? 28 : 18)) + '" font-size="' + f1(E.fs) + '">Pumped in 1 minute, in 1 L bottles</text>' +
+          // on a phone the title keeps right of the heart rate knob's "Drag" chip (review fix, 2026-12-23)
+          (E.L.id === 'wide' ? '<text class="cx-btitle" x="' + f1(B.x + B.w / 2) + '" y="' + f1(B.y + 28) + '" font-size="' + f1(E.fs) + '">Pumped in 1 minute, in 1 L bottles</text>' :
+            '<text class="cx-btitle" style="text-anchor:end" x="' + f1(B.x + B.w - 140) + '" y="' + f1(B.y + 18) + '" font-size="' + f1(E.fsS) + '">1 min, in 1 L bottles</text>') +
           bottlesArt(geo, 'is-blood');
       },
       fx: function(E){
@@ -275,10 +278,13 @@
       knobs: [
         { key: 'CV', label: 'Oxygen left in each 100 mL of venous blood', min: 5, max: 19, step: 0.5, base: 15, unit: 'mL per 100 mL',
           tag: function(v){ return 'Vein: ' + fmt(v, 1) + ' mL left'; }, text: function(v){ return fmt(v, 1) + ' mL of oxygen left in each 100 milliliters'; },
-          track: function(){ return [530, 340, 530, 196]; }, role: 'o2', sides: ['left', 'right', 'up', 'down'] },
+          track: function(){ return [530, 340, 530, 196]; }, role: 'o2', sides: ['left', 'right', 'up', 'down'],
+          // the body uses at least about 150 mL O\u2082/min, so the knobs keep CO × (20 − venous) × 10 at 150 or more
+          lim: function(T, v){ return Math.min(v, Math.floor((20 - 15 / (T.CO || 5)) * 2) / 2); } },
         { key: 'CO', label: 'Blood flow (cardiac output)', min: 2, max: 20, step: 0.5, base: 5, unit: 'L/min', quiet: true,
           tag: function(v){ return fmt(v, 1) + ' L/min'; }, text: function(v){ return fmt(v, 1) + ' liters per minute'; },
-          track: function(){ return [36, 200, 150, 200]; }, role: 'co', sides: ['up', 'down'] }
+          track: function(){ return [36, 200, 150, 200]; }, role: 'co', sides: ['up', 'down'],
+          lim: function(T, v){ return Math.max(v, Math.ceil(15 / (20 - (T.CV != null ? T.CV : 15)) * 2) / 2); } }
       ],
       derive: function(v){ var ca = v.CA || 20, cv = Math.min(ca - 0.5, Math.round(v.CV * 2) / 2), co = Math.round(v.CO * 2) / 2; return { ca: ca, cv: cv, co: co, diff: ca - cv, lots: co * 10, vo2: co * (ca - cv) * 10 }; },
       art: function(E){
@@ -531,6 +537,9 @@
   /* ------------------------------------------------------------------ 5. Kidney: renal clearance */
   (function(){
     var CUP = { x: 420, y: 230, w: 140, h: 176 }, P = 1;       // the urine cup (A) and the plasma creatinine (mg/dL)
+    /* Review fix (2026-12-23): a kidney clears creatinine at about 120 to 125 mL/min, and never faster than its plasma
+       flow (about 600 to 650 mL/min); the knobs hold U × V ÷ P at or under 200 mL/min, the plasma column's top. */
+    var CMAX = 200;
     function cupY(V){ return CUP.y + CUP.h - 10 - (V / 5) * (CUP.h - 30); }
     var SLOTS = spread(90, 1, 1, 0.075, null, 5);
     function cyl(E){ var B = E.B; return E.L.id === 'wide' ? { x: B.x + 120, y: B.y + 60, w: 160, h: B.h - 120 } : { x: B.x + 230, y: B.y + 44, w: 140, h: B.h - 64 }; }
@@ -539,17 +548,18 @@
       purpose: 'How much plasma the kidneys clear each minute',
       cue: 'Drag the urine creatinine', thing: 'the urine creatinine',
       knobs: [
-        { key: 'U', label: 'Urine creatinine', min: 20, max: 250, step: 1, base: 120, unit: 'mg/dL',
+        { key: 'U', label: 'Urine creatinine', min: 20, max: 250, step: 1, base: 120, unit: 'mg/dL', lim: function(T, v){ return Math.min(v, Math.floor(CMAX * P / (T.V || 1))); },
           tag: function(v){ return Math.round(v) + ' mg/dL'; }, text: function(v){ return Math.round(v) + ' milligrams per deciliter of creatinine in the urine'; },
           track: function(){ return [CUP.x + CUP.w + 22, CUP.y + CUP.h - 10, CUP.x + CUP.w + 22, CUP.y + 20]; }, role: 'u', sides: ['up', 'left', 'down'] },
         { key: 'V', label: 'Urine flow', min: 0.5, max: 4, step: 0.1, base: 1, unit: 'mL/min', quiet: true,
           tag: function(v){ return fmt(v, 1) + ' mL/min'; }, text: function(v){ return fmt(v, 1) + ' milliliters of urine per minute'; },
-          track: function(){ return [CUP.x - 22, cupY(0.5), CUP.x - 22, cupY(4)]; }, role: 'v', sides: ['left', 'up', 'down'] }
+          track: function(){ return [CUP.x - 22, cupY(0.5), CUP.x - 22, cupY(4)]; }, role: 'v', sides: ['left', 'up', 'down'],
+          lim: function(T, v){ return Math.min(v, Math.floor(CMAX * P / (T.U || 120) * 10) / 10); } }
       ],
       derive: function(v){ var u = Math.round(v.U), V = Math.round(v.V * 100) / 100, p = v.P || P; return { u: u, V: V, p: p, mg: u * V / 100, c: u * V / p, dots: Math.round(u * V / 10) }; },
       art: function(E){
         var B = E.B, cy = cyl(E), ticks = '', tl = '';
-        for(var ml = 0; ml <= 800; ml += 100){ var yy = cy.y + cy.h - ml / 800 * cy.h; ticks += 'M' + f1(cy.x + cy.w) + ',' + f1(yy) + 'h' + (ml % 200 ? 8 : 14); if(ml % 200 === 0) tl += '<text class="cx-scr-t is-l" x="' + f1(cy.x + cy.w + 18) + '" y="' + f1(yy + 4) + '" font-size="' + f1(E.fsS) + '">' + ml + '</text>'; }
+        for(var ml = 0; ml <= CMAX; ml += 25){ var yy = cy.y + cy.h - ml / CMAX * cy.h; ticks += 'M' + f1(cy.x + cy.w) + ',' + f1(yy) + 'h' + (ml % 50 ? 8 : 14); if(ml % 50 === 0) tl += '<text class="cx-scr-t is-l" x="' + f1(cy.x + cy.w + 18) + '" y="' + f1(yy + 4) + '" font-size="' + f1(E.fsS) + '">' + ml + '</text>'; }
         return '<rect class="cx-bg" x="' + f1(E.X0) + '" y="0" width="' + f1(E.W) + '" height="' + E.H + '"/>' +
           // the nephron: afferent arteriole, glomerulus in its capsule, the tubule down to the collecting duct
           '<path class="cx-vessel is-art" d="M10,92 H128 V112 H10Z"/>' +
@@ -563,7 +573,7 @@
           '<path class="cx-cup" d="M' + CUP.x + ',' + CUP.y + ' L' + (CUP.x + 10) + ',' + (CUP.y + CUP.h) + ' H' + (CUP.x + CUP.w - 10) + ' L' + (CUP.x + CUP.w) + ',' + CUP.y + '"/>' +
           '<path class="cx-cupmarks" d="' + (function(){ var d = ''; for(var m = 1; m <= 4; m++) d += 'M' + f1(CUP.x + 14) + ',' + f1(cupY(m)) + 'h18'; return d; })() + '"/>' +
           // panel B: the plasma the urine's creatinine came from
-          '<text class="cx-btitle" x="' + f1(B.x + B.w / 2) + '" y="' + f1(B.y + (E.L.id === 'wide' ? 28 : 18)) + '" font-size="' + f1(E.fs) + '">Plasma it came from (1.0 mg/dL)</text>' +
+          '<text class="cx-btitle" x="' + f1(B.x + B.w / 2) + '" y="' + f1(B.y + (E.L.id === 'wide' ? 28 : 18)) + '" font-size="' + f1(E.fs) + '" data-r="ptitle">Plasma it came from (1.0 mg/dL)</text>' +
           '<path class="cx-cyl" d="M' + f1(cy.x) + ',' + f1(cy.y - 8) + 'V' + f1(cy.y + cy.h) + 'H' + f1(cy.x + cy.w) + 'V' + f1(cy.y - 8) + '"/><path class="cx-cylt" d="' + ticks + '"/>' + tl +
           '<text class="cx-scr-t is-l" x="' + f1(cy.x + cy.w + 18) + '" y="' + f1(cy.y - 14) + '" font-size="' + f1(E.fsS) + '">mL</text>';
       },
@@ -585,7 +595,8 @@
         for(var k = 0; k < n; k++){ var s = SLOTS[k % 90]; cd += circ(CUP.x + 18 + s[0] * (CUP.w - 36), yv + 6 + s[1] * Math.max(4, hgt - 10), 2.6); }
         sa(R.cd, 'd', cd || 'M0,0');
         // panel B: C mL of plasma holding the same dots
-        var cy = cyl(E), hC = mask.C ? 0 : clamp(d.c / 800, 0, 1) * cy.h, top = cy.y + cy.h - hC;
+        var cy = cyl(E), hC = mask.C ? 0 : clamp(d.c / CMAX, 0, 1) * cy.h, top = cy.y + cy.h - hC;
+        st(R.ptitle, 'Plasma it came from (' + fmt(d.p, 1) + ' mg/dL)');
         sa(R.pl, 'd', hC > 0.5 ? 'M' + f1(cy.x + 1.5) + ',' + f1(top) + 'H' + f1(cy.x + cy.w - 1.5) + 'V' + f1(cy.y + cy.h - 1) + 'H' + f1(cy.x + 1.5) + 'Z' : 'M0,0');
         var pd = '';
         if(!mask.C) for(var q = 0; q < d.dots; q++){ var s2 = SLOTS[q % 90]; pd += circ(cy.x + 10 + s2[0] * (cy.w - 20), top + 5 + s2[1] * Math.max(2, hC - 10), 2.6); }
@@ -602,11 +613,11 @@
       },
       take: function(v, d){
         if(d.c < 60) return 'A creatinine clearance this low means the kidneys clean far less plasma each minute: GFR has fallen.';
-        if(d.c > 160) return 'Over 160 mL/min is above the usual range; creatinine clearance also runs 10 to 20% above GFR because the tubules secrete a little.';
+        if(d.c > 160) return 'Over 160 mL/min is above the usual range (about 120 to 125); creatinine clearance runs 10 to 20% above GFR because the tubules secrete a little.';
         return 'Creatinine is filtered and hardly reabsorbed, so its clearance estimates GFR, about 120 to 125 mL/min.';
       },
       say: function(v, d){ return d.u + ' times ' + fmt(d.V, 1) + ' divided by ' + fmt(d.p, 1) + ': ' + fmt(d.c, 0) + ' milliliters of plasma cleared each minute.'; },
-      note: 'Renal clearance is the volume of plasma the kidneys clear of a substance each minute: (urine concentration × urine flow) ÷ plasma concentration. The creatinine in one minute of urine (one dot per 0.1 mg) came from the plasma on the right, which holds the same dots at the plasma\u2019s 1.0 mg/dL. U and P are both in mg/dL, so they cancel and the answer is in mL/min. Creatinine is filtered freely and hardly reabsorbed, so its clearance estimates GFR (about 120 to 125 mL/min; it runs 10 to 20% high because the tubules secrete a little). Plasma creatinine is held at 1.0 mg/dL here; Test yourself changes it.'
+      note: 'Renal clearance is the volume of plasma the kidneys clear of a substance each minute: (urine concentration × urine flow) ÷ plasma concentration. The creatinine in one minute of urine (one dot per 0.1 mg) came from the plasma on the right, which holds the same dots at the plasma\u2019s 1.0 mg/dL. U and P are both in mg/dL, so they cancel and the answer is in mL/min. Creatinine is filtered freely and hardly reabsorbed, so its clearance estimates GFR (about 120 to 125 mL/min; it runs 10 to 20% high because the tubules secrete a little). Plasma creatinine is held at 1.0 mg/dL here; Test yourself changes it. The knobs stop at 200 mL/min: no kidney clears creatinine faster than its plasma flows through it (about 600 to 650 mL/min), and a working pair clears about 120.'
     });
   })();
 
@@ -641,7 +652,9 @@
         hair: hair, shoes: shoes, neck: 'M' + f1(cx - hr * 0.45) + ',' + f1(top + hr * 1.9) + 'h' + f1(hr * 0.9) + 'v' + f1(shy - top - hr * 1.6) + 'h' + f1(-hr * 0.9) + 'Z', top: top };
     }
     function gauge(E){ var B = E.B; return E.L.id === 'wide' ? { cx: B.x + B.w / 2, cy: B.y + 200, r: 140 } : { cx: B.x + 150, cy: B.y + 160, r: 100 }; }
-    function gAng(b){ return Math.PI * (1 - (clamp(b, 15, 40) - 15) / 25); }
+    // the dial runs from BMI 13 to 45; the knobs keep the BMI on it (review fix, 2026-12-23)
+    var BLO = 13, BHI = 45, NB = 11;   // 11 bottles: 150 kg × 70 mL/kg = 10.5 L
+    function gAng(b){ return Math.PI * (1 - (clamp(b, BLO, BHI) - BLO) / (BHI - BLO)); }
     function arc(g, a0, a1, r){ return 'M' + f1(g.cx + r * Math.cos(a0)) + ',' + f1(g.cy - r * Math.sin(a0)) + 'A' + r + ',' + r + ' 0 0,1 ' + f1(g.cx + r * Math.cos(a1)) + ',' + f1(g.cy - r * Math.sin(a1)); }
     function bvBox(E){ var B = E.B; return E.L.id === 'wide' ? { x: B.x + 30, y: B.y + 292, w: B.w - 60, h: 92 } : { x: B.x + 330, y: B.y + 70, w: 250, h: 150 }; }
     SCENES.push({
@@ -651,10 +664,12 @@
       knobs: [
         { key: 'KG', label: 'Weight', min: 40, max: 150, step: 1, base: 70, unit: 'kg',
           tag: function(v){ return Math.round(v) + ' kg'; }, text: function(v){ return Math.round(v) + ' kilograms'; },
-          track: function(){ return [kgX(40), 426, kgX(150), 426]; }, role: 'kg', sides: ['up', 'right', 'left'] },
+          track: function(){ return [kgX(40), 426, kgX(150), 426]; }, role: 'kg', sides: ['up', 'right', 'left'],
+          lim: function(T, v){ var m2 = Math.pow((T.H || 175) / 100, 2); return clamp(v, Math.ceil(BLO * m2), Math.floor(BHI * m2)); } },
         { key: 'H', label: 'Height', min: 140, max: 205, step: 1, base: 175, unit: 'cm', quiet: true,
           tag: function(v){ return Math.round(v) + ' cm'; }, text: function(v){ return Math.round(v) + ' centimeters'; },
-          track: function(){ return [128, hy(140), 128, hy(205)]; }, role: 'h', sides: ['right', 'down', 'up'] }
+          track: function(){ return [128, hy(140), 128, hy(205)]; }, role: 'h', sides: ['right', 'down', 'up'],
+          lim: function(T, v){ var kg = T.KG || 70; return clamp(v, Math.ceil(100 * Math.sqrt(kg / BHI)), Math.floor(100 * Math.sqrt(kg / BLO))); } }
       ],
       derive: function(v){ var kg = Math.round(v.KG), cm = Math.round(v.H), m = cm / 100; return { kg: kg, cm: cm, m: m, bmi: kg / (m * m), bv: kg * 70 / 1000 }; },
       art: function(E){
@@ -662,10 +677,10 @@
         for(var cm = 140; cm <= 200; cm += 10){ ticks += 'M100,' + f1(hy(cm)) + 'h16'; tl += '<text class="cx-scr-t" x="94" y="' + f1(hy(cm) + 4) + '" font-size="' + f1(E.fsS) + '">' + cm + '</text>'; }
         for(var c2 = 145; c2 <= 205; c2 += 10) ticks += 'M106,' + f1(hy(c2)) + 'h10';
         var g = gauge(E), bands = '', B = E.B;
-        [[15, 18.5, 'is-lo'], [18.5, 25, 'is-ok'], [25, 30, 'is-hi'], [30, 40, 'is-ob']].forEach(function(b){ bands += '<path class="cx-band ' + b[2] + '" d="' + arc(g, gAng(b[0]), gAng(b[1]), g.r) + '"/>'; });
+        [[BLO, 18.5, 'is-lo'], [18.5, 25, 'is-ok'], [25, 30, 'is-hi'], [30, BHI, 'is-ob']].forEach(function(b){ bands += '<path class="cx-band ' + b[2] + '" d="' + arc(g, gAng(b[0]), gAng(b[1]), g.r) + '"/>'; });
         var gl = '';
-        [18.5, 25, 30].forEach(function(b){ var a = gAng(b); gl += '<text class="cx-scr-t is-m" x="' + f1(g.cx + (g.r + 22) * Math.cos(a)) + '" y="' + f1(g.cy - (g.r + 22) * Math.sin(a) + 4) + '" font-size="' + f1(E.fsS) + '">' + b + '</text>'; });
-        var bb = bvBox(E), geo = bottlesGeo(bb, 10, E.L.id === 'wide' ? 10 : 5);
+        [18.5, 25, 30, 40].forEach(function(b){ var a = gAng(b); gl += '<text class="cx-scr-t is-m" x="' + f1(g.cx + (g.r + 22) * Math.cos(a)) + '" y="' + f1(g.cy - (g.r + 22) * Math.sin(a) + 4) + '" font-size="' + f1(E.fsS) + '">' + b + '</text>'; });
+        var bb = bvBox(E), geo = bottlesGeo(bb, NB, E.L.id === 'wide' ? NB : 6);
         return '<rect class="cx-bg" x="' + f1(E.X0) + '" y="0" width="' + f1(E.W) + '" height="' + E.H + '"/>' +
           '<path class="cx-floor" d="M20,400H580V440H20Z"/>' +
           '<path class="cx-rule" d="M100,' + f1(hy(207)) + 'V400H116V' + f1(hy(207)) + 'Z"/><path class="cx-rulet" d="' + ticks + '"/>' + tl +
@@ -683,10 +698,10 @@
         var cm = mask.H ? 175 : d.cm, kg = mask.KG ? 70 : d.kg, pp = person(cm, kg);
         sa(R.bod, 'd', pp.body); sa(R.arms, 'd', pp.arms); sa(R.head, 'd', pp.head); sa(R.neck, 'd', pp.neck); sa(R.legs, 'd', pp.legs); sa(R.shoes, 'd', pp.shoes); sa(R.hair, 'd', pp.hair);
         sa(R.hbar, 'd', 'M100,' + f1(pp.top) + 'H' + 300);
-        var g = gauge(E), hideB = mask.BMI || mask.KG, a = gAng(hideB ? 15 : d.bmi);
+        var g = gauge(E), hideB = mask.BMI || mask.KG, a = gAng(hideB ? BLO : d.bmi);
         sa(R.ndl, 'd', hideB ? 'M0,0' : 'M' + f1(g.cx) + ',' + f1(g.cy) + 'L' + f1(g.cx + (g.r - 16) * Math.cos(a)) + ',' + f1(g.cy - (g.r - 16) * Math.sin(a)));
         sa(R.pin, 'cx', f1(g.cx)); sa(R.pin, 'cy', f1(g.cy));
-        var bb = bvBox(E), geo = bottlesGeo(bb, 10, E.L.id === 'wide' ? 10 : 5), pth = bottlesPaths(geo, mask.BV || mask.KG ? [] : [{ v: d.bv, cls: 'f' }]);
+        var bb = bvBox(E), geo = bottlesGeo(bb, NB, E.L.id === 'wide' ? NB : 6), pth = bottlesPaths(geo, mask.BV || mask.KG ? [] : [{ v: d.bv, cls: 'f' }]);
         sa(R.bv, 'd', pth.f || 'M0,0');
         lab(E, R.lB, hideB ? 'BMI ?' : 'BMI ' + fmt(d.bmi, 1), g.cx, g.cy + E.fs * 1.4, 'middle', { fs: 1.2 });
         lab(E, R.lCat, hideB ? '' : cat(d.bmi), g.cx, g.cy + E.fs * 3.4 + 6 / (E.k || 1), 'middle');
@@ -710,11 +725,16 @@
        rest spread with a gap; ions use the first 80 places, glucose 80 to 89, urea 90 to 99 */
     var ANCH = [[C.x + 96, C.y - 118], [C.x - 96, C.y - 118], [C.x - 84, C.y + 128], [C.x + 92, C.y + 128]];
     var REST = spread(110, 2 * C.r, 2 * C.r, 29, function(x, y){ var X = x + C.x - C.r, Y = y + C.y - C.r; return Math.hypot(X - C.x, Y - C.y) < C.r - 16 && ANCH.every(function(a){ return Math.hypot(a[0] - X, a[1] - Y) > 34; }); }, 11).map(function(p){ return [p[0] + C.x - C.r, p[1] + C.y - C.r]; });
-    var SLOTS = [ANCH[0], ANCH[1]].concat(REST.slice(0, 78), [ANCH[2]], REST.slice(78, 87), [ANCH[3]], REST.slice(87, 96));
+    // ions 0 to 79, glucose 80 to 91 (12: 1,000 mg/dL is 55.6 mOsm/kg, 11 particles), urea 92 to 99
+    var SLOTS = [ANCH[0], ANCH[1]].concat(REST.slice(0, 78), [ANCH[2]], REST.slice(78, 89), [ANCH[3]], REST.slice(89, 96));
+    var SMAX = 400;   // the stacked bar's own scale, 0 to 400 mOsm/kg, with its own marks
     function naY(na){ return 380 - (na - 120) / 40 * 300; }
     function glY(g){ return 380 - (Math.log(g / 60) / Math.log(1000 / 60)) * 220; }
     function gauge(E){ var B = E.B; return E.L.id === 'wide' ? { x: B.x + 30, y: B.y + 130, w: B.w - 60 } : { x: B.x + 40, y: B.y + 96, w: B.w - 80 }; }
-    function gx(G, o){ return G.x + (clamp(o, 250, 350) - 250) / 100 * G.w; }
+    // the gauge runs 240 to 400 mOsm/kg, so every value the knobs and problems make is on it (review fix, 2026-12-23)
+    var GLO = 240, GHI = 400;
+    function gx(G, o){ return G.x + (clamp(o, GLO, GHI) - GLO) / (GHI - GLO) * G.w; }
+    function sbY(E, G){ return G.y + (E.L.id === 'wide' ? 150 : 104); }
     SCENES.push({
       id: 'solutes', tab: 'Solutes', short: 'Solutes', topics: ['electrolyte-balance', 'fluid-compartments-water'], calc: 'fab-osmolality',
       purpose: 'Every dissolved particle in plasma, counted',
@@ -730,9 +750,13 @@
       derive: function(v){ var na = Math.round(v.NA), gl = Math.round(v.GL), bun = v.BUN != null ? v.BUN : BUN0, a = 2 * na, g = gl / 18, u = bun / 2.8; return { na: na, gl: gl, bun: bun, a: a, g: g, u: u, osm: a + g + u, nI: Math.round(a / 5), nG: Math.round(g / 5), nU: Math.round(u / 5) }; },
       art: function(E){
         var G = gauge(E), B = E.B, t = '';
-        for(var o = 250; o <= 350; o += 25) t += 'M' + f1(gx(G, o)) + ',' + f1(G.y + 26) + 'v10';
+        for(var o = GLO; o <= GHI; o += 20) t += 'M' + f1(gx(G, o)) + ',' + f1(G.y + 26) + 'v10';
         var tl = '';
-        [250, 275, 300, 325, 350].forEach(function(o){ tl += '<text class="cx-scr-t is-m" x="' + f1(gx(G, o)) + '" y="' + f1(G.y + 54) + '" font-size="' + f1(E.fsS) + '">' + o + '</text>'; });
+        [240, 280, 320, 360, 400].forEach(function(o){ tl += '<text class="cx-scr-t is-m" x="' + f1(gx(G, o)) + '" y="' + f1(G.y + 54) + '" font-size="' + f1(E.fsS) + '">' + o + '</text>'; });
+        // the stacked bar's own scale, from 0
+        var sy = sbY(E, G), st2 = '';
+        for(var so2 = 0; so2 <= SMAX; so2 += 100){ var sxx = G.x + so2 / SMAX * G.w; st2 += 'M' + f1(sxx) + ',' + f1(sy - 6) + 'v6'; tl += '<text class="cx-scr-t is-m" x="' + f1(sxx) + '" y="' + f1(sy - 10) + '" font-size="' + f1(E.fsS) + '">' + so2 + '</text>'; }
+        t += st2;
         return '<rect class="cx-bg" x="' + f1(E.X0) + '" y="0" width="' + f1(E.W) + '" height="' + E.H + '"/>' +
           '<circle class="cx-drop" cx="' + C.x + '" cy="' + C.y + '" r="' + C.r + '"/><circle class="cx-drop-hi" cx="' + (C.x - 60) + '" cy="' + (C.y - 80) + '" r="40"/>' +
           '<path class="cx-vscale" d="M62,' + f1(naY(120)) + 'V' + f1(naY(160)) + '"/><path class="cx-vscale" d="M538,' + f1(glY(60)) + 'V' + f1(glY(1000)) + '"/>' +
@@ -749,13 +773,13 @@
         function at(i){ var s = SLOTS[i], w = Math.sin(j * 1.3 + i) * 2.5; return [s[0] + w, s[1] + Math.cos(j * 1.1 + i * 1.7) * 2.5]; }
         // ions alternate anion, Na+ (each Na+ comes with its anion)
         for(var i = 0; i < Math.min(80, d.nI); i++){ var p = at(i); if(i % 2) na += circ(p[0], p[1], 6); else an += circ(p[0], p[1], 8); }
-        for(var g = 0; g < Math.min(10, d.nG); g++){ var q = at(80 + g); gl += hexp(q[0], q[1], 9); }
-        for(var u = 0; u < Math.min(10, d.nU); u++){ var r = at(90 + u); ur += 'M' + f1(r[0] - 7) + ',' + f1(r[1]) + 'h14M' + f1(r[0]) + ',' + f1(r[1] - 4) + 'v8' + circ(r[0], r[1] + 6, 2); }
+        for(var g = 0; g < Math.min(12, d.nG); g++){ var q = at(80 + g); gl += hexp(q[0], q[1], 9); }
+        for(var u = 0; u < Math.min(8, d.nU); u++){ var r = at(92 + u); ur += 'M' + f1(r[0] - 7) + ',' + f1(r[1]) + 'h14M' + f1(r[0]) + ',' + f1(r[1] - 4) + 'v8' + circ(r[0], r[1] + 6, 2); }
         sa(R.na, 'd', na || 'M0,0'); sa(R.an, 'd', an || 'M0,0'); sa(R.gl, 'd', gl || 'M0,0'); sa(R.ur, 'd', ur || 'M0,0');
         var G = gauge(E), hideO = mask.OSM, px = gx(G, d.osm);
         sa(R.ptr, 'd', hideO ? 'M0,0' : 'M' + f1(px) + ',' + f1(G.y - 4) + 'l-9,-14h18Z M' + f1(px) + ',' + f1(G.y - 2) + 'V' + f1(G.y + 28));
-        // the sum as a stacked bar: 2 × Na, glucose, urea, on one scale (300 mOsm/kg across)
-        var sx = G.x, sy = G.y + (E.L.id === 'wide' ? 150 : 76), sw = G.w / 300;
+        // the sum as a stacked bar: 2 × Na, glucose, urea, on its own scale from 0 (400 mOsm/kg across, marked)
+        var sx = G.x, sy = sbY(E, G), sw = G.w / SMAX;
         var a1 = d.a * sw, a2 = d.g * sw, a3 = d.u * sw;
         sa(R.s1, 'd', hideO ? 'M0,0' : 'M' + f1(sx) + ',' + f1(sy) + 'h' + f1(Math.min(a1, G.w)) + 'v24h' + f1(-Math.min(a1, G.w)) + 'Z');
         sa(R.s2, 'd', hideO ? 'M0,0' : 'M' + f1(sx + a1) + ',' + f1(sy) + 'h' + f1(a2) + 'v24h' + f1(-a2) + 'Z');
@@ -783,72 +807,104 @@
     });
   })();
 
-  /* ------------------------------------------------------------------ 8. Doses: dose by weight and units */
+  /* ------------------------------------------------------------------ 8. Units: mg/dL, mmol/L and mEq/L */
+  /* Owner decision (2026-12-23, review): A&P teaches no drug dosing, so tab 8 is the course's own unit work (the old
+     calculators glucose-units and fab-calcium-units): mg/dL × 10 = mg/L; ÷ the mass of one millimole = mmol/L;
+     × the charge = mEq/L. One liter of plasma is drawn as 10 deciliter bands; the liter's mass is counted out in
+     millimole packets (one packet = one mmol, the last one part full), each packet carrying its charges. */
   (function(){
-    var CONC = 50;
-    function kgX(kg){ return 70 + (kg - 3) / 117 * 400; }
-    function perX(p){ return 76 + (p - 0.5) / 4.5 * 330; }
-    function syr(E){ var B = E.B; return E.L.id === 'wide' ? { x: B.x + 50, y: B.y + 300, w: B.w - 80, h: 46 } : { x: B.x + 170, y: B.y + 150, w: B.w - 200, h: 44 }; }
-    function vial(E){ var B = E.B; return E.L.id === 'wide' ? { x: B.x + B.w / 2 - 50, y: B.y + 60, w: 100, h: 140 } : { x: B.x + 30, y: B.y + 50, w: 100, h: 140 }; }
+    var SUBS = [
+      { id: 'calcium', name: 'Calcium', sym: 'Ca\u00b2\u207a', mass: 40, z: 2, lo: 6, mid: 10, hi: 14, dp: 1, mdp: 2, cols: 2, normal: 'Total calcium is about 8.5 to 10.5 mg/dL (2.1 to 2.6 mmol/L).' },
+      { id: 'magnesium', name: 'Magnesium', sym: 'Mg\u00b2\u207a', mass: 24.3, z: 2, lo: 1, mid: 2, hi: 4, dp: 1, mdp: 2, cols: 2, normal: 'Magnesium is about 1.7 to 2.2 mg/dL (0.7 to 0.9 mmol/L).' },
+      { id: 'glucose', name: 'Glucose', sym: 'glucose', mass: 180, z: 0, lo: 40, mid: 90, hi: 400, dp: 0, mdp: 1, cols: 6, normal: 'Fasting glucose is about 70 to 99 mg/dL (3.9 to 5.5 mmol/L).' }];
+    // the reading knob: 0 is the substance's low end, 0.5 its usual value, 1 its high end (so one spot means the same
+    // thing, "usual", for every substance)
+    function toMg(sub, x){ var v = x <= 0.5 ? lerp(sub.lo, sub.mid, x / 0.5) : lerp(sub.mid, sub.hi, (x - 0.5) / 0.5); var k = Math.pow(10, sub.dp); return Math.round(v * k) / k; }
+    var NOW = { sub: SUBS[0], mg: 10 };
+    var BK = { x: 190, y: 124, w: 170, h: 274 };                 // the 1 L beaker: 10 bands of 1 dL
+    function bandY(i){ return BK.y + i * BK.h / 10; }
+    function subX(i){ return 240 + i * 110; }
+    function grid(E, sub){
+      var B = E.B, wide = E.L.id === 'wide', n = Math.ceil(sub.hi * 10 / sub.mass - 1e-9), cols = sub.cols, rows = Math.ceil(n / cols);
+      var box = wide ? { x: B.x + 40, y: B.y + 60, w: B.w - 80, h: 240 } : { x: B.x + 330, y: B.y + 36, w: 250, h: 230 };
+      var cw = box.w / cols, ch = box.h / rows, s = Math.min(cw, ch) * 0.82, out = [];
+      for(var i = 0; i < n; i++){ var c = i % cols, r = Math.floor(i / cols); out.push({ x: box.x + c * cw + (cw - s) / 2, y: box.y + r * ch + (ch - s) / 2, s: s }); }
+      return { cells: out, box: box };
+    }
     SCENES.push({
-      id: 'doses', tab: 'Doses', short: 'Doses', topics: [], calc: 'glucose-units',
-      purpose: 'A dose by weight, drawn into a syringe',
-      cue: 'Slide the weight', thing: 'the weight',
+      id: 'units', tab: 'Units', short: 'Units', topics: ['electrolyte-balance', 'pancreas-glucose'], calc: 'fab-calcium-units',
+      purpose: 'One lab result in mg/dL, mmol/L and mEq/L',
+      cue: 'Drag the lab result', thing: 'the lab result',
       knobs: [
-        { key: 'KG', label: 'Patient weight', min: 3, max: 120, step: 0.5, base: 70, unit: 'kg',
-          tag: function(v){ return fmt(v, 1) + ' kg'; }, text: function(v){ return fmt(v, 1) + ' kilograms, ' + fmt(v * 2.20462, 0) + ' pounds'; },
-          track: function(){ return [kgX(3), 118, kgX(120), 118]; }, role: 'kg', sides: ['up', 'down'] },
-        { key: 'PER', label: 'Dose ordered per kg', min: 0.5, max: 5, step: 0.25, base: 2, unit: 'mg per kg', quiet: true,
-          tag: function(v){ return fmt(v, 2).replace(/0$/, '').replace(/\.0$/, '') + ' mg per kg'; }, text: function(v){ return fmt(v, 2) + ' milligrams per kilogram'; },
-          track: function(){ return [perX(0.5), 330, perX(5), 330]; }, role: 'per', sides: ['up', 'down'] }
+        { key: 'X', label: 'Lab result', min: 0, max: 1, step: 0.005, base: 0.5, unit: 'mg/dL',
+          tag: function(){ return fmt(NOW.mg, NOW.sub.dp) + ' mg/dL'; }, text: function(v){ return fmt(toMg(NOW.sub, v), NOW.sub.dp) + ' milligrams per deciliter of ' + NOW.sub.name.toLowerCase(); },
+          track: function(){ return [BK.x - 40, BK.y + BK.h, BK.x - 40, BK.y]; }, role: 'mg', sides: ['left', 'up', 'down'] },
+        { key: 'S', label: 'Substance', min: 0, max: 2, step: 1, base: 0, unit: '', quiet: true,
+          tag: function(){ return NOW.sub.name; }, text: function(v){ return SUBS[clamp(Math.round(v), 0, 2)].name; },
+          track: function(){ return [subX(0), 46, subX(2), 46]; }, role: 'sub', sides: ['right', 'left', 'down'] }
       ],
-      derive: function(v){ var kg = Math.round(v.KG * 2) / 2, per = Math.round(v.PER * 4) / 4, conc = v.CONC || CONC, mg = kg * per; return { kg: kg, per: per, conc: conc, mg: mg, ml: mg / conc, lb: kg * 2.20462 }; },
+      derive: function(v){
+        var sub = SUBS[clamp(Math.round(v.S), 0, 2)], mg = v.MG != null ? v.MG : toMg(sub, v.X), mgL = mg * 10, mm = mgL / sub.mass;
+        NOW.sub = sub; NOW.mg = mg;
+        return { sub: sub, mg: mg, mgL: mgL, mm: mm, eq: mm * sub.z };
+      },
       art: function(E){
-        var ticks = '', tl = '';
-        for(var kg = 10; kg <= 120; kg += 10){ ticks += 'M' + f1(kgX(kg)) + ',104v-12'; if(kg % 20 === 0) tl += '<text class="cx-scr-t is-m" x="' + f1(kgX(kg)) + '" y="86" font-size="' + f1(E.fsS) + '">' + kg + '</text>'; }
-        var s = syr(E), v = vial(E), B = E.B, st2 = '', sl = '';
-        for(var ml = 0; ml <= 15; ml += 1){ var x = s.x + 10 + ml / 15 * (s.w - 30); st2 += 'M' + f1(x) + ',' + f1(s.y) + 'v' + (ml % 5 ? 8 : 14); if(ml % 5 === 0) sl += '<text class="cx-scr-t is-m" x="' + f1(x) + '" y="' + f1(s.y - 8) + '" font-size="' + f1(E.fsS) + '">' + ml + '</text>'; }
+        var bands = '', B = E.B, st2 = '';
+        for(var i = 1; i < 10; i++) bands += 'M' + f1(BK.x + 2) + ',' + f1(bandY(i)) + 'H' + f1(BK.x + BK.w - 2);
+        SUBS.forEach(function(s, i){ st2 += '<text class="cx-scr-t is-m" x="' + subX(i) + '" y="' + f1(46 + 26 / (E.k || 1) + E.fsS * 1.1) + '" font-size="' + f1(E.fsS) + '">' + esc(s.sym) + '</text>'; });
         return '<rect class="cx-bg" x="' + f1(E.X0) + '" y="0" width="' + f1(E.W) + '" height="' + E.H + '"/>' +
-          // the beam scale: column, platform, beam with its kg marks
-          '<path class="cx-scalecol" d="M516,104V380"/><path class="cx-scale" d="' + rr(436, 372, 150, 22, 8) + '"/>' +
-          '<path class="cx-beamb" d="' + rr(54, 98, 470, 14, 7) + '"/><path class="cx-scr-g" d="' + ticks + '"/>' + tl +
-          '<text class="cx-scr-t is-m" x="270" y="62" font-size="' + f1(E.fsS) + '">kg</text>' +
-          // the order card
-          '<path class="cx-shoe" d="M470,372q0,-14 22,-14h6v14ZM540,372q0,-14 -22,-14h-6v14Z"/>' +
-          '<path class="cx-card" d="' + rr(30, 236, 420, 130, 14) + '"/><text class="cx-cardt" x="52" y="270" font-size="' + f1(E.fs * 1.05) + '">Order: mg per kg of body weight</text>' +
-          '<text class="cx-scr-t is-m" x="' + f1(perX(0.5)) + '" y="' + f1(352) + '" font-size="' + f1(E.fsS) + '">0.5</text><text class="cx-scr-t is-m" x="' + f1(perX(5)) + '" y="352" font-size="' + f1(E.fsS) + '">5</text>' +
-          '<path class="cx-vscale" d="M' + f1(perX(0.5)) + ',330H' + f1(perX(5)) + '"/>' +
-          // panel B: the vial and the syringe
-          '<path class="cx-vial" d="' + rr(v.x, v.y + 24, v.w, v.h - 24, 14) + '"/><path class="cx-vialcap" d="' + rr(v.x + 18, v.y, v.w - 36, 30, 6) + '"/><path class="cx-vialfill" d="' + rr(v.x + 6, v.y + 60, v.w - 12, v.h - 66, 10) + '"/>' +
-          '<text class="cx-viallab" data-r="vl1" x="' + f1(v.x + v.w / 2) + '" y="' + f1(v.y + 104) + '" font-size="' + f1(E.fsS) + '">' + CONC + ' mg</text><text class="cx-viallab" x="' + f1(v.x + v.w / 2) + '" y="' + f1(v.y + 104 + E.fs * 1.2) + '" font-size="' + f1(E.fsS) + '">per mL</text>' +
-          '<path class="cx-barrel" d="' + rr(s.x, s.y, s.w - 20, s.h, 8) + '"/><path class="cx-needle2" d="M' + f1(s.x) + ',' + f1(s.y + s.h / 2) + 'h-40"/><path class="cx-scr-g" d="' + st2 + '"/>' + sl +
-          '<text class="cx-scr-t is-m" x="' + f1(s.x + s.w / 2) + '" y="' + f1(s.y - 8 - E.fs * 1.2) + '" font-size="' + f1(E.fsS) + '">mL</text>';
+          '<path class="cx-vscale" d="M' + subX(0) + ',46H' + subX(2) + '"/>' + st2 +
+          // the liter of plasma: a beaker of 10 deciliter bands, the top band marked
+          '<path class="cx-ufill" d="' + rr(BK.x, BK.y, BK.w, BK.h, 10) + '"/><path class="cx-udl" d="' + rr(BK.x + 1.5, BK.y + 1.5, BK.w - 3, BK.h / 10 - 1.5, 8) + '"/>' +
+          '<path class="cx-ubands" d="' + bands + '"/><path class="cx-ubeak" d="' + rr(BK.x, BK.y, BK.w, BK.h, 10) + '"/>' +
+          '<path class="cx-ubrace" d="M' + f1(BK.x + BK.w + 12) + ',' + f1(BK.y + 2) + 'h8V' + f1(BK.y + BK.h - 2) + 'h-8"/>' +
+          '<text class="cx-scr-t is-m" x="' + f1(BK.x + BK.w / 2) + '" y="' + f1(BK.y + BK.h + 26) + '" font-size="' + f1(E.fsS) + '">1 L of plasma = 10 dL</text>' +
+          // panel B: the liter's mass counted out in millimoles
+          '<text class="cx-btitle" data-r="ut" x="' + f1(B.x + B.w / 2) + '" y="' + f1(B.y + (E.L.id === 'wide' ? 28 : 18)) + '" font-size="' + f1(E.fs) + '"></text>';
       },
       fx: function(E){
-        return '<path class="cx-poise" data-r="poise"/><path class="cx-liquid" data-r="liq"/><path class="cx-plunger" data-r="plg"/>' +
-          labSvg('lKg', 'is-kg') + labSvg('lOrd', 'is-per') + labSvg('lMg', 'is-mg') + labSvg('lMl', 'is-ml') + labSvg('lQ', 'is-q');
+        return '<path class="cx-pslot" data-r="slot"/><path class="cx-pfill" data-r="pf"/><path class="cx-pchg" data-r="ch"/><path class="cx-pchg is-part" data-r="chp"/>' +
+          labSvg('lDl', 'is-mg') + labSvg('lL', 'is-per') + labSvg('lMm', 'is-conc') + labSvg('lEq', 'is-ml') + labSvg('lQ', 'is-q');
       },
       draw: function(E, R, v, d, t, mask){
-        var x = kgX(clamp(d.kg, 3, 120));
-        st(R.vl1, d.conc + ' mg');
-        sa(R.poise, 'd', rr(x - 12, 94, 24, 22, 5));
-        var s = syr(E), ml = mask.ML ? 0 : clamp(d.ml, 0, 15), fx = s.x + 10 + ml / 15 * (s.w - 30);
-        sa(R.liq, 'd', 'M' + f1(s.x + 4) + ',' + f1(s.y + 5) + 'H' + f1(fx) + 'V' + f1(s.y + s.h - 5) + 'H' + f1(s.x + 4) + 'Z');
-        sa(R.plg, 'd', 'M' + f1(fx) + ',' + f1(s.y + 3) + 'v' + f1(s.h - 6) + 'M' + f1(fx) + ',' + f1(s.y + s.h / 2) + 'H' + f1(fx + 60) + 'M' + f1(fx + 60) + ',' + f1(s.y - 4) + 'v' + f1(s.h + 8));
-        lab(E, R.lKg, '= ' + fmt(d.lb, 1) + ' lb', 60, 40, 'start', { alt: [[540, 40, 'end'], [300, 180, 'middle']] });
-        lab(E, R.lOrd, '', 0, 0);
-        var V = vial(E), wide = E.L.id === 'wide';
-        lab(E, R.lMg, mask.MG ? 'Dose ? mg' : 'Dose ' + fmt(d.mg, 1) + ' mg', V.x + V.w / 2, V.y + V.h + E.fs * 1.4, 'middle', { alt: [[V.x + V.w / 2, V.y - E.fs * 1.1, 'middle'], [V.x, V.y + V.h + E.fs * 1.4, 'start']] });
-        lab(E, R.lMl, mask.ML ? '' : fmt(d.ml, d.ml < 1 ? 2 : 1) + ' mL', clamp(fx, s.x + 30, s.x + s.w - 30), s.y + s.h + E.fs * 1.3, 'middle', { fs: 1.1, alt: [[s.x + s.w - 10, s.y + s.h + E.fs * 1.3, 'end'], [clamp(fx, s.x + 30, s.x + s.w - 30), s.y + s.h + E.fs * 3, 'middle']] });
-        lab(E, R.lQ, mask.ML ? '? mL' : '', s.x + s.w / 2, s.y + s.h + E.fs * 1.3, 'middle', { fs: 1.1 });
+        var sub = d.sub, g = grid(E, sub), B = E.B, wide = E.L.id === 'wide', hide = mask.MM || mask.EQ || mask.MG;
+        st(R.ut, '1 L counted in millimoles: 1 mmol of ' + (sub.z ? sub.sym : 'glucose') + ' = ' + fmt(sub.mass, sub.mass % 1 ? 1 : 0) + ' mg');
+        var slot = '', pf = '', ch = '', chp = '', mm = hide ? 0 : d.mm;
+        g.cells.forEach(function(c, i){
+          slot += rr(c.x, c.y, c.s, c.s, c.s * 0.16);
+          var f = clamp(mm - i, 0, 1);
+          if(f > 0.004){ var hh = c.s * f; pf += rr(c.x, c.y + c.s - hh, c.s, hh, Math.min(c.s * 0.16, hh / 2)); }
+          // the charges: z marks a packet, stacked bottom up; a mark is solid when the fill covers it, an outline when
+          // it covers part of it
+          for(var j = 0; j < sub.z; j++){
+            var lo = j / sub.z, hi2 = (j + 1) / sub.z, my = c.y + c.s - (lo + hi2) / 2 * c.s, r = Math.min(c.s * 0.14, c.s / sub.z * 0.3), cx2 = c.x + c.s / 2;
+            var plus = 'M' + f1(cx2 - r) + ',' + f1(my) + 'h' + f1(2 * r) + 'M' + f1(cx2) + ',' + f1(my - r) + 'v' + f1(2 * r);
+            if(f >= hi2 - 1e-9) ch += plus; else if(f > lo + 1e-9) chp += plus;
+          }
+        });
+        sa(R.slot, 'd', slot || 'M0,0'); sa(R.pf, 'd', pf || 'M0,0'); sa(R.ch, 'd', ch || 'M0,0'); sa(R.chp, 'd', chp || 'M0,0');
+        var mgT = mask.MG ? '? mg' : fmt(d.mg, sub.dp) + ' mg', mgLT = mask.MG ? '? mg' : fmt(d.mgL, Math.max(0, sub.dp - 1)) + ' mg';
+        lab(E, R.lDl, mgT + ' in 1 dL', BK.x + BK.w / 2, BK.y + BK.h / 20, 'middle', { alt: [[BK.x + BK.w + 30, BK.y + BK.h / 20, 'start']] });
+        lab(E, R.lL, '× 10 dL = ' + mgLT + ' in 1 L', BK.x + BK.w + 28, BK.y + BK.h * 0.55, 'start', { alt: [[BK.x + BK.w / 2, BK.y + BK.h * 0.55, 'middle']] });
+        // the counts: under the packets on a wide screen, beside them (left) on a phone
+        var lx = wide ? g.box.x + g.box.w / 2 : B.x + 24, y1 = wide ? g.box.y + g.box.h + E.fs * 1.4 : B.y + 90, an = wide ? 'middle' : 'start';
+        lab(E, R.lMm, mask.MM || mask.EQ ? '? mmol/L' : fmt(d.mm, sub.mdp) + ' mmol/L', lx, y1, an, { fs: 1.05 });
+        lab(E, R.lEq, sub.z ? (mask.EQ ? '? mEq/L' : mask.MM ? '' : fmt(d.eq, sub.mdp) + ' mEq/L (\u00d7 ' + sub.z + ' charges)') : 'No charge: no mEq', lx, y1 + E.fs * 2.4, an);
+        lab(E, R.lQ, '', 0, 0);
       },
       cause: function(v, d, mask){
-        return [{ t: fmt(d.per, 2) + ' mg/kg', role: 'per' }, { t: fmt(d.kg, 1) + ' kg', role: 'kg', join: '×' }, { t: mask.MG ? '? mg' : fmt(d.mg, 1) + ' mg', role: 'mg', join: '=' },
-          { t: d.conc + ' mg/mL', role: 'conc', join: '÷' }, { t: mask.ML ? '? mL' : fmt(d.ml, d.ml < 1 ? 2 : 1) + ' mL', role: 'ml', join: '=' }];
+        var sub = d.sub, out = [{ t: (mask.MG ? '?' : fmt(d.mg, sub.dp)) + ' mg/dL', role: 'mg' }, { t: '× 10 = ' + (mask.MG ? '?' : fmt(d.mgL, Math.max(0, sub.dp - 1))) + ' mg/L', role: 'per', join: '→' },
+          { t: '÷ ' + fmt(sub.mass, sub.mass % 1 ? 1 : 0) + ' = ' + (mask.MM || mask.EQ ? '?' : fmt(d.mm, sub.mdp)) + ' mmol/L', role: 'conc', join: '→' }];
+        if(sub.z) out.push({ t: '× ' + sub.z + ' = ' + (mask.EQ || mask.MM ? '?' : fmt(d.eq, sub.mdp)) + ' mEq/L', role: 'ml', join: '→' });
+        return out;
       },
-      take: function(v, d){ return 'Twice the weight, twice the dose, twice the volume: the units carry the method (mg/kg × kg = mg; mg ÷ mg/mL = mL).'; },
-      say: function(v, d){ return fmt(d.per, 2) + ' milligrams per kilogram times ' + fmt(d.kg, 1) + ' kilograms is ' + fmt(d.mg, 1) + ' milligrams, ' + fmt(d.ml, 1) + ' milliliters of a ' + d.conc + ' milligram per milliliter vial.'; },
-      note: 'A dose ordered by weight: dose (mg) = mg per kg × weight in kg; the volume to draw up (mL) = dose ÷ the vial\u2019s concentration (mg per mL). Weight in pounds: kg = lb ÷ 2.2 (2.2046 exactly). The order and the vial here are made up for practice and name no real drug; always follow your program\u2019s own dosing rules. The other conversions the course uses (glucose mg/dL and mmol/L, calcium units) are in Test yourself and in All 89 calculators.'
+      take: function(v, d){
+        var s = d.sub;
+        return s.z ? 'Each ' + s.name.toLowerCase() + ' ion carries ' + s.z + ' charges, so mEq/L is ' + s.z + ' × mmol/L. ' + s.normal : 'Glucose carries no charge, so it has no mEq. ÷ 18 is the same as × 10 ÷ 180. ' + s.normal;
+      },
+      say: function(v, d){ var s = d.sub; return fmt(d.mg, s.dp) + ' milligrams per deciliter of ' + s.name.toLowerCase() + ' is ' + fmt(d.mm, s.mdp) + ' millimoles per liter' + (s.z ? ', ' + fmt(d.eq, s.mdp) + ' milliequivalents per liter.' : '.'); },
+      note: 'Labs report the same amount in three units. mg/dL is a mass in a tenth of a liter (the United States uses it for glucose, calcium, magnesium and phosphate); mmol/L counts particles; mEq/L counts charge. To convert: mg/dL × 10 = mg/L (a liter is 10 dL); ÷ the mass of one millimole (the atomic or molecular mass in mg: calcium 40, magnesium 24.3, glucose 180) = mmol/L; × the size of the charge = mEq/L. For glucose, × 10 ÷ 180 is the same as ÷ 18. An ion with one charge (Na\u207a, K\u207a, Cl\u207b) has the same number in mmol/L and mEq/L. The drawing: one liter as 10 bands of 1 dL, and that liter\u2019s mass counted out in packets of one millimole each, each packet carrying its charges (a solid + is a whole mEq).',
+      SUBS: SUBS
     });
   })();
 
@@ -1088,11 +1144,41 @@
      answer is computed here, never stored. */
   var L_ = { mlmin: [['ml/min', 1000], ['ml per minute', 1000], ['ml/minute', 1000]], lmin: [['l/min', 0.001], ['l per minute', 0.001]] };
   function v3(r, list){ return list[Math.floor(r() * list.length)]; }
+  // creatinine clearance in practice problems: about 15 (kidney failure) to 180 mL/min (review fix, 2026-12-23)
+  var CL_LO = 15, CL_HI = 180, VO2_MIN = 150;
+  /* The person in a problem fits its numbers (review fix, 2026-12-23): a person is named only when both numbers are
+     inside that person's range [a0, a1] x [b0, b1]. Hearts: heart rate (beats/min) and stroke volume (mL); breathers:
+     tidal volume (mL) and rate (breaths/min). All adults (a child's volumes and dead space are smaller). */
+  var HEARTS = [
+    { t: 'A resting adult\u2019s heart', a: [55, 100], b: [55, 100] },
+    { t: 'An older adult\u2019s heart, at rest,', a: [55, 95], b: [50, 90] },
+    { t: 'A teenager\u2019s heart, at rest,', a: [60, 100], b: [50, 90] },
+    { t: 'A trained runner\u2019s heart, at rest,', a: [48, 60], b: [80, 120] },
+    { t: 'A runner\u2019s heart, during a race,', a: [140, 180], b: [90, 120] },
+    { t: 'The heart of a woman during a stress test', a: [110, 180], b: [60, 110] },
+    { t: 'The heart of a patient on a monitor', a: [48, 150], b: [40, 100] },
+    { t: 'The heart of a patient with a fast heart rhythm', a: [130, 180], b: [40, 75] },
+    { t: 'The heart of a man recovering from surgery', a: [60, 120], b: [45, 90] }];
+  var BREATHERS = [
+    { t: 'A resting adult', a: [400, 700], b: [10, 20] },
+    { t: 'A sleeping adult', a: [350, 550], b: [8, 14] },
+    { t: 'An office worker at a desk', a: [400, 650], b: [10, 18] },
+    { t: 'A patient after surgery, breathing shallowly,', a: [250, 450], b: [14, 30] },
+    { t: 'A patient given an opioid pain medicine', a: [250, 450], b: [8, 12] },
+    { t: 'A man with a fever', a: [400, 700], b: [16, 28] },
+    { t: 'A woman in labor', a: [500, 900], b: [14, 30] },
+    { t: 'A swimmer after a hard lap', a: [600, 900], b: [18, 30] },
+    { t: 'An adult taking slow, deep breaths', a: [700, 900], b: [8, 14] }];
+  function UNIT_SUBS(){ return SCENES.filter(function(x){ return x.id === 'units'; })[0].SUBS; }
+  // where the reading knob sits for a value (0 low end, 0.5 usual, 1 high end)
+  function unitX(sub, mg){ return mg <= sub.mid ? 0.5 * clamp((mg - sub.lo) / (sub.mid - sub.lo), 0, 1) : 0.5 + 0.5 * clamp((mg - sub.mid) / (sub.hi - sub.mid), 0, 1); }
+  function whoFits(list, a, b){ return list.filter(function(x){ return a >= x.a[0] && a <= x.a[1] && b >= x.b[0] && b <= x.b[1]; }); }
   var KINDS = [
     { id: 'cardiac-output', scene: 'heart', name: 'Cardiac output', topic: 'cardiac-output', core: ['homeostasis'], level: 'apply',
       gen: function(r){
-        var hr = pickR(r, 48, 180, 1), sv = pickR(r, 40, 120, 1), ml = hr * sv, v = Math.floor(r() * 3),
-          heart = v3(r, ['A resting adult\u2019s heart', 'A runner\u2019s heart', 'A teenager\u2019s heart', 'An older adult\u2019s heart', 'The heart of a patient on a monitor', 'The heart of a man recovering from surgery', 'The heart of a woman during a stress test']);
+        var hr, sv, fit = [];
+        for(var tr = 0; tr < 50 && !fit.length; tr++){ hr = pickR(r, 48, 180, 1); sv = pickR(r, 40, 120, 1); fit = whoFits(HEARTS, hr, sv); }
+        var ml = hr * sv, v = Math.floor(r() * 3), heart = v3(r, fit).t;
         if(v === 0) return { v: v, text: heart + ' beats ' + hr + ' times a minute, and each beat ejects ' + sv + ' mL. What is the cardiac output?', vals: { HR: hr, SV: sv }, mask: { CO: 1 },
           ans: ml / 1000, dp: 2, unit: 'L/min', alt: L_.mlmin,
           hints: ['Cardiac output = heart rate × stroke volume.', 'Multiply ' + hr + ' beats/min × ' + sv + ' mL/beat; the beats cancel, leaving mL/min. Then divide by 1,000 for liters.'],
@@ -1101,14 +1187,17 @@
           ans: sv, dp: 0, unit: 'mL', alt: [['ml/beat', 1], ['ml per beat', 1]],
           hints: ['Cardiac output = heart rate × stroke volume, so stroke volume = cardiac output ÷ heart rate.', 'Divide ' + comma(ml) + ' mL/min by ' + hr + ' beats/min.'],
           steps: ['SV = CO ÷ HR', 'SV = ' + comma(ml) + ' mL/min ÷ ' + hr + ' beats/min', '= <b>' + sv + ' mL</b> each beat'] };
-        return { v: v, text: 'An echocardiogram shows a stroke volume of ' + sv + ' mL, and ' + heart.charAt(0).toLowerCase() + heart.slice(1) + ' pumps ' + comma(ml) + ' mL/min. What is the heart rate?', vals: { HR: hr, SV: sv }, mask: { HR: 1 },
+        return { v: v, text: 'The stroke volume is ' + sv + ' mL, and ' + heart.charAt(0).toLowerCase() + heart.slice(1) + ' pumps ' + comma(ml) + ' mL/min. What is the heart rate?', vals: { HR: hr, SV: sv }, mask: { HR: 1 },
           ans: hr, dp: 0, unit: 'beats/min', alt: [['bpm', 1], ['beats per minute', 1], ['/min', 1]],
           hints: ['Heart rate = cardiac output ÷ stroke volume.', 'Divide ' + comma(ml) + ' mL/min by ' + sv + ' mL/beat.'],
           steps: ['HR = CO ÷ SV', 'HR = ' + comma(ml) + ' mL/min ÷ ' + sv + ' mL/beat', '= <b>' + hr + ' beats/min</b>'] };
       } },
     { id: 'oxygen-use', scene: 'oxygen', name: 'Oxygen use (Fick)', topic: 'gas-exchange', core: ['mass-balance'], level: 'apply',
       gen: function(r){
-        var co = pickR(r, 3, 20, 0.5), ca = pickR(r, 17, 21, 0.5), diff = pickR(r, 3, 12, 0.5), cv = +(ca - diff).toFixed(1), vo2 = co * diff * 10, v = Math.floor(r() * 3);
+        // a living body uses at least about 150 mL O\u2082/min (about 250 at rest): review fix, 2026-12-23
+        var co = pickR(r, 3, 20, 0.5), ca = pickR(r, 17, 21, 0.5), diff = pickR(r, 3, 12, 0.5);
+        for(var tr = 0; tr < 50 && co * diff * 10 < VO2_MIN; tr++){ co = pickR(r, 3, 20, 0.5); diff = pickR(r, 3, 12, 0.5); }
+        var cv = +(ca - diff).toFixed(1), vo2 = co * diff * 10, v = Math.floor(r() * 3);
         var base = { vals: { CO: co, CV: cv, CA: ca } };
         if(v === 0) return Object.assign(base, { v: v, text: 'Blood leaves the heart at ' + fmt(co, 1) + ' L/min. Arterial blood carries ' + fmt(ca, 1) + ' mL of oxygen in each 100 mL and venous blood ' + fmt(cv, 1) + ' mL. How much oxygen does the body use each minute?', mask: { VO2: 1 },
           ans: vo2, dp: 0, unit: 'mL/min', alt: L_.lmin,
@@ -1144,8 +1233,9 @@
       } },
     { id: 'ventilation', scene: 'breath', name: 'Minute and alveolar ventilation', topic: 'lung-volumes', core: ['gradients'], level: 'apply',
       gen: function(r){
-        var v = Math.floor(r() * 3), tv = pickR(r, 250, 900, 10), rr = pickR(r, 8, 30, 1), vd = v === 1 ? pickR(r, 120, 180, 10) : 150, ve = tv * rr, va = (tv - vd) * rr;
-        var who = v3(r, ['A resting adult', 'A patient after surgery', 'A swimmer', 'A woman in labor', 'A man with a fever', 'A child at rest', 'An office worker']);
+        var v = Math.floor(r() * 3), tv, rr, fit = [];
+        for(var tr = 0; tr < 50 && !fit.length; tr++){ tv = pickR(r, 250, 900, 10); rr = pickR(r, 8, 30, 1); fit = whoFits(BREATHERS, tv, rr); }
+        var vd = v === 1 ? pickR(r, 120, 180, 10) : 150, ve = tv * rr, va = (tv - vd) * rr, who = v3(r, fit).t;
         if(v === 0) return { v: v, text: who + ' breathes ' + rr + ' times a minute with a tidal volume of ' + tv + ' mL. What is the minute ventilation?', vals: { TV: tv, RR: rr }, mask: { VE: 1 },
           ans: ve / 1000, dp: 2, unit: 'L/min', alt: L_.mlmin,
           hints: ['Minute ventilation = tidal volume × breathing rate.'], steps: ['VE = ' + tv + ' mL × ' + rr + ' breaths/min = ' + comma(ve) + ' mL/min', '= <b>' + fmt(ve / 1000, 2) + ' L/min</b>'] };
@@ -1160,12 +1250,12 @@
     { id: 'renal-clearance', scene: 'kidney', name: 'Renal clearance', topic: 'renal-function-urine', core: ['mass-balance'], level: 'apply',
       gen: function(r){
         var v = Math.floor(r() * 2), u = pickR(r, 40, 250, 1), p = pickR(r, 0.6, 3, 0.1), V;
-        if(v === 0){ V = pickR(r, 0.5, 3, 0.1); for(var tr = 0; tr < 20 && (u * V / p > 780 || u * V / p < 20); tr++){ u = pickR(r, 40, 250, 1); p = pickR(r, 0.6, 3, 0.1); V = pickR(r, 0.5, 3, 0.1); } var c = u * V / p;
+        if(v === 0){ V = pickR(r, 0.5, 3, 0.1); for(var tr = 0; tr < 200 && (u * V / p > CL_HI || u * V / p < CL_LO); tr++){ u = pickR(r, 40, 250, 1); p = pickR(r, 0.6, 3, 0.1); V = pickR(r, 0.5, 3, 0.1); } var c = u * V / p;
           return { v: v, text: 'A urine sample has ' + u + ' mg/dL of creatinine, urine flow is ' + fmt(V, 1) + ' mL/min, and plasma creatinine is ' + fmt(p, 1) + ' mg/dL. What is the creatinine clearance?', vals: { U: u, V: V, P: p }, mask: { C: 1 },
             ans: c, dp: 0, unit: 'mL/min', alt: [['ml per minute', 1]],
             hints: ['Clearance = (urine concentration × urine flow) ÷ plasma concentration.', 'U and P are both in mg/dL, so their units cancel: ' + u + ' × ' + fmt(V, 1) + ' ÷ ' + fmt(p, 1) + '.'],
             steps: ['U × V = ' + u + ' × ' + fmt(V, 1) + ' = ' + fmt(u * V, 1), '÷ P: ' + fmt(u * V, 1) + ' ÷ ' + fmt(p, 1) + ' = <b>' + fmt(c, 0) + ' mL/min</b>', 'The creatinine in one minute of urine came from ' + fmt(c, 0) + ' mL of plasma.'] }; }
-        var vol = pickR(r, 720, 2880, 24); V = vol / 1440; for(var tr2 = 0; tr2 < 20 && (u * V / p > 780 || u * V / p < 20); tr2++){ u = pickR(r, 40, 250, 1); p = pickR(r, 0.6, 3, 0.1); } var c2 = u * V / p;
+        var vol = pickR(r, 720, 2880, 24); V = vol / 1440; for(var tr2 = 0; tr2 < 200 && (u * V / p > CL_HI || u * V / p < CL_LO); tr2++){ vol = pickR(r, 720, 2880, 24); V = vol / 1440;  u = pickR(r, 40, 250, 1); p = pickR(r, 0.6, 3, 0.1); } var c2 = u * V / p;
         return { v: v, text: 'A 24 hour urine collection holds ' + comma(vol) + ' mL. Urine creatinine is ' + u + ' mg/dL and plasma creatinine is ' + fmt(p, 1) + ' mg/dL. What is the creatinine clearance? (24 hours = 1,440 minutes.)', vals: { U: u, V: V, P: p }, mask: { C: 1 },
           ans: c2, dp: 0, unit: 'mL/min', alt: [['ml per minute', 1]],
           hints: ['First find the urine flow in mL/min: ' + comma(vol) + ' mL ÷ 1,440 min.', 'Then clearance = U × V ÷ P.'],
@@ -1173,12 +1263,15 @@
       } },
     { id: 'bmi-blood-volume', scene: 'body', name: 'BMI and blood volume', topic: 'energy-balance-thermoregulation', core: ['structure-function'], level: 'apply',
       gen: function(r){
-        var v = Math.floor(r() * 3), kg = pickR(r, 45, 140, 1), cm = pickR(r, 150, 200, 1), m = cm / 100, bmi = kg / (m * m);
+        var v = Math.floor(r() * 3), kg = pickR(r, 45, 140, 1), cm = pickR(r, 150, 200, 1);
+        // a BMI the dial can show, 15 to 45 (review fix, 2026-12-23)
+        for(var tr = 0; tr < 50 && (kg / (cm * cm / 1e4) < 15 || kg / (cm * cm / 1e4) > 45); tr++){ kg = pickR(r, 45, 140, 1); cm = pickR(r, 150, 200, 1); }
+        var m = cm / 100, bmi = kg / (m * m);
         if(v === 0) return { v: v, text: 'A person is ' + cm + ' cm tall and weighs ' + kg + ' kg. What is the BMI?', vals: { H: cm, KG: kg }, mask: { BMI: 1 }, topic: 'energy-balance-thermoregulation',
           ans: bmi, dp: 1, unit: 'kg/m²', alt: [['kg/m2', 1], ['kg/m^2', 1]],
           hints: ['BMI = weight in kg ÷ (height in meters)².', cm + ' cm = ' + fmt(m, 2) + ' m; square it, then divide ' + kg + ' by it.'],
           steps: [cm + ' cm = ' + fmt(m, 2) + ' m', fmt(m, 2) + '² = ' + fmt(m * m, 4), kg + ' ÷ ' + fmt(m * m, 4) + ' = <b>' + fmt(bmi, 1) + ' kg/m²</b>'] };
-        if(v === 1){ kg = pickR(r, 45, 140, 0.5); var bv = kg * 70 / 1000, who = v3(r, ['adult', 'blood donor', 'patient', 'man', 'woman']);
+        if(v === 1){ kg = pickR(r, 45, 140, 0.5); for(var tr1 = 0; tr1 < 50 && (kg / (cm * cm / 1e4) < 15 || kg / (cm * cm / 1e4) > 45); tr1++) cm = pickR(r, 150, 200, 1); var bv = kg * 70 / 1000, who = v3(r, ['adult', 'blood donor', 'patient', 'man', 'woman']);
           return { v: v, text: 'Blood is about 70 mL per kilogram of body weight. Estimate the blood volume of a ' + fmt(kg, 1) + ' kg ' + who + '.', vals: { H: cm, KG: kg }, mask: { BV: 1 }, topic: 'blood-composition',
             ans: bv, dp: 2, unit: 'L', alt: [['ml', 1000], ['liters', 1], ['litres', 1]],
             hints: ['Multiply the weight by 70 mL/kg, then convert to liters.'], steps: [fmt(kg, 1) + ' kg × 70 mL/kg = ' + fmt(kg * 70, 0) + ' mL', '= <b>' + fmt(bv, 2) + ' L</b>'] }; }
@@ -1205,22 +1298,26 @@
           ans: mg, dp: 0, unit: 'mg/dL', alt: [['mg/dl', 1], ['mg', 1]], tolAbs: 1,
           hints: ['Multiply mmol/L by 18 to get mg/dL.'], steps: [fmt(mm2, 1) + ' mmol/L × 18 = <b>' + fmt(mg, 0) + ' mg/dL</b>'] };
       } },
-    { id: 'dose-by-weight', scene: 'doses', name: 'Dose by weight and units', topic: null, core: ['structure-function'], level: 'apply',
+    { id: 'unit-conversions', scene: 'units', name: 'Lab units: mg/dL, mmol/L, mEq/L', topic: 'electrolyte-balance', core: ['mass-balance'], level: 'apply',
       gen: function(r){
-        var v = Math.floor(r() * 3), kg = pickR(r, 4, 100, 0.5), per = pickR(r, 0.5, 5, 0.25), mg = kg * per;
-        // a vial strength that gives a volume a syringe can hold (0.2 to 15 mL)
-        var ok = [2, 5, 10, 20, 25, 50, 100].filter(function(c){ return mg * 1.1 / c <= 15 && mg / c >= 0.2; }), conc = ok.length ? v3(r, ok) : 100, ml = mg / conc;
-        if(v === 0) return { v: v, text: 'The order is ' + fmt(per, 2).replace(/\.?0+$/, '') + ' mg per kg. The patient weighs ' + fmt(kg, 1) + ' kg and the vial holds ' + conc + ' mg per mL. How many mL do you draw up?', vals: { KG: kg, PER: per, CONC: conc }, mask: { ML: 1 },
-          ans: ml, dp: ml < 1 ? 2 : 1, unit: 'mL', alt: [['ml', 1]],
-          hints: ['First the dose: mg per kg × kg. Then the volume: dose ÷ mg per mL.'], steps: ['Dose = ' + fmt(per, 2) + ' mg/kg × ' + fmt(kg, 1) + ' kg = ' + fmt(mg, 2) + ' mg', 'Volume = ' + fmt(mg, 2) + ' mg ÷ ' + conc + ' mg/mL = <b>' + fmt(ml, ml < 1 ? 2 : 1) + ' mL</b>'] };
-        if(v === 1){ var lb = Math.round(kg * 2.2 * 2) / 2; kg = lb / 2.2; mg = kg * per; ml = mg / conc;
-          return { v: v, text: 'A patient weighs ' + fmt(lb, 1) + ' lb (1 kg = 2.2 lb). The order is ' + fmt(per, 2) + ' mg per kg and the vial holds ' + conc + ' mg per mL. How many mL do you draw up?', vals: { KG: kg, PER: per, CONC: conc }, mask: { ML: 1 },
-            ans: ml, dp: ml < 1 ? 2 : 1, unit: 'mL', alt: [['ml', 1]],
-            hints: ['Change pounds to kilograms first: lb ÷ 2.2.', 'Then dose = mg per kg × kg, and volume = dose ÷ mg per mL.'],
-            steps: [fmt(lb, 1) + ' lb ÷ 2.2 = ' + fmt(kg, 2) + ' kg', 'Dose = ' + fmt(per, 2) + ' × ' + fmt(kg, 2) + ' = ' + fmt(mg, 2) + ' mg', 'Volume = ' + fmt(mg, 2) + ' ÷ ' + conc + ' = <b>' + fmt(ml, ml < 1 ? 2 : 1) + ' mL</b>'] }; }
-        return { v: v, text: 'The order is ' + fmt(per, 2) + ' mg per kg for a ' + fmt(kg, 1) + ' kg patient. What is the dose in mg?', vals: { KG: kg, PER: per, CONC: conc }, mask: { MG: 1, ML: 1 },
-          ans: mg, dp: mg < 10 ? 2 : 1, unit: 'mg', alt: [['milligrams', 1], ['g', 0.001]],
-          hints: ['Dose = mg per kg × kg.'], steps: [fmt(per, 2) + ' mg/kg × ' + fmt(kg, 1) + ' kg = <b>' + fmt(mg, mg < 10 ? 2 : 1) + ' mg</b>'] };
+        var v = Math.floor(r() * 3), si = r() < 0.65 ? 0 : 1, sub = UNIT_SUBS()[si], lab = v3(r, ['A blood test shows', 'A lab report lists', 'A routine panel shows', 'A hospital lab reports', 'A clinic lab measures', 'A patient\u2019s chart lists']);
+        var name = sub.name.toLowerCase(), mm, mg;
+        if(v === 2){ mm = si === 0 ? pickR(r, 1.5, 3.5, 0.01) : pickR(r, 0.45, 1.6, 0.01); mg = mm * sub.mass / 10; }
+        else { mg = si === 0 ? pickR(r, 6, 14, 0.1) : pickR(r, 1, 4, 0.1); mm = mg * 10 / sub.mass; }
+        var vals = { S: si, X: unitX(sub, mg), MG: mg }, m = fmt(sub.mass, sub.mass % 1 ? 1 : 0), what = (si === 0 ? 'total calcium' : 'magnesium');
+        var mass = sub.name + '\u2019s atomic mass is ' + m;
+        if(v === 0) return { v: v, text: lab + ' a ' + what + ' of ' + fmt(mg, 1) + ' mg/dL. ' + mass + '. What is that in mmol/L?', vals: vals, mask: { MM: 1 },
+          ans: mm, dp: 2, unit: 'mmol/L', alt: [['mmol', 1], ['mm', 1]], tolAbs: 0.01,
+          hints: ['mg/dL × 10 = mg/L (a liter is 10 dL); then ÷ the mass of one millimole (' + m + ' mg).', fmt(mg, 1) + ' × 10 = ' + fmt(mg * 10, 0) + ' mg/L; divide by ' + m + '.'],
+          steps: [fmt(mg, 1) + ' mg/dL × 10 = ' + fmt(mg * 10, 0) + ' mg/L', fmt(mg * 10, 0) + ' mg/L ÷ ' + m + ' mg per mmol = <b>' + fmt(mm, 2) + ' mmol/L</b>'] };
+        if(v === 1) return { v: v, text: lab + ' a ' + what + ' of ' + fmt(mg, 1) + ' mg/dL. ' + mass + ' and each ion carries two charges (' + sub.sym + '). What is that in mEq/L?', vals: vals, mask: { EQ: 1 },
+          ans: mm * 2, dp: 2, unit: 'mEq/L', alt: [['meq', 1]], tolAbs: 0.02,
+          hints: ['First mmol/L: mg/dL × 10 ÷ ' + m + '. Then × 2, because each ion carries two charges.', fmt(mg, 1) + ' × 10 ÷ ' + m + ' = ' + fmt(mm, 2) + ' mmol/L.'],
+          steps: [fmt(mg, 1) + ' mg/dL × 10 = ' + fmt(mg * 10, 0) + ' mg/L', fmt(mg * 10, 0) + ' ÷ ' + m + ' = ' + fmt(mm, 2) + ' mmol/L', fmt(mm, 2) + ' mmol/L × 2 charges = <b>' + fmt(mm * 2, 2) + ' mEq/L</b>'] };
+        return { v: v, text: 'A lab abroad reports ' + what + ' as ' + fmt(mm, 2) + ' mmol/L. ' + mass + '. What is that in mg/dL?', vals: vals, mask: { MG: 1, X: 1 },
+          ans: mg, dp: 1, unit: 'mg/dL', alt: [['mg', 1]], tolAbs: 0.1,
+          hints: ['Go the other way: mmol/L × ' + m + ' = mg/L, then ÷ 10 for mg/dL.', fmt(mm, 2) + ' × ' + m + ' = ' + fmt(mm * sub.mass, 1) + ' mg/L.'],
+          steps: [fmt(mm, 2) + ' mmol/L × ' + m + ' mg per mmol = ' + fmt(mm * sub.mass, 1) + ' mg/L', fmt(mm * sub.mass, 1) + ' mg/L ÷ 10 = <b>' + fmt(mg, 1) + ' mg/dL</b>'] };
       } }
   ];
   function kindOf(id){ return KINDS.filter(function(k){ return k.id === id; })[0] || null; }
@@ -1265,6 +1362,7 @@
         var off = el.getAttribute('data-cx-part') !== P.cur || (el.hasAttribute('data-cx-om') && el.getAttribute('data-cx-om') !== P.oldSub);
         el.classList.toggle('cx-off', off);
       });
+      offWhy();
       if(seg) seg.querySelectorAll('button').forEach(function(b){ var on = b.getAttribute('data-v') === P.oldSub; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
       var g = P.by[P.cur];
       if(P.cur === 'gen'){ real.caption(g.cap, 'quiz'); real.pills(g.pills, 'left', 'quiz'); real.task(g.task, 'quiz'); real.done(g.done || false, 'quiz'); }
@@ -1272,6 +1370,22 @@
       hideOldPick();
     };
     P.show = function(part){ P.cur = part; P.paint(); setTimeout(hideOldPick, 0); };
+    /* Review fix (2026-12-23): the studio shows the Explanation button while any child of its why panel is neither
+       hidden nor ls-off and has text. The old tool's why nodes (its intro, usual values, picture caption) are only
+       cx-off while the generated part shows, so they also get ls-off then: no button opens an empty sheet. The studio
+       sets ls-off itself by mode (data-ls-only), so this runs again whenever a class in the panel changes. */
+    var whyP = real.root.querySelector('.ls-why-panel');
+    function offWhy(){
+      if(!whyP) return;
+      [].forEach.call(whyP.children, function(el){
+        if(el.getAttribute('data-cx-part') !== 'old') return;
+        var only = el.getAttribute('data-ls-only'), modeOff = !!only && real.mode && only.split(/\s+/).indexOf(real.mode()) < 0;
+        var want = el.classList.contains('cx-off') || modeOff;
+        if(el.classList.contains('ls-off') !== want) el.classList.toggle('ls-off', want);
+      });
+    }
+    if(whyP && window.MutationObserver) new MutationObserver(offWhy).observe(whyP, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    P.offWhy = offWhy;
     // the stand in for the studio the old tool talks to
     var f = { root: real.root, stage: real.stage, dock: real.dock };
     function tag(els, om){ [].concat(els && els.nodeType ? [els] : [].slice.call(els || [])).forEach(function(el){ if(!el) return; el.setAttribute('data-cx-part', 'old'); if(om) el.setAttribute('data-cx-om', om); else el.removeAttribute('data-cx-om'); }); }
@@ -1385,6 +1499,7 @@
     return {
       kind: function(id, seed){ var k = kindOf(id); if(!k) return; kind = k; pick.value(k.id); newProblem(seed); },
       current: function(){ return kind.id; }, view: view, pick: pick,
+      recount: function(){ n = 0; if(P.by.gen.task) P.by.gen.task.kicker = 'Problem 1'; },
       problem: function(){ return p; },
       shown: function(on){ view.shown(on); },
       pickAll: function(){ pick.value('all'); }
@@ -1426,6 +1541,7 @@
         old = o2; ready = true;
         if(!/^(explore|x-)/.test(hash) && !(old.byId && old.byId(hash))) hash = '';
         if(!Q.problem()) Q.kind(KINDS[0].id);
+        Q.recount();   // the problem made before the first one shown does not count (review fix, 2026-12-23)
         route(hash);
       }
     };

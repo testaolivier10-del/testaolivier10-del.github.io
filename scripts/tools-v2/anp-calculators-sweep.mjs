@@ -19,7 +19,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? proce
 const PORT = arg('--port', '8851'), SHOTS = arg('--shots', ''), DARK = process.argv.includes('--dark');
 const ALL = ['360', '390', '430', '600', '768', '820', '1024', '1280', '1440', '1920'];
 const WIDTHS = arg('--width', '') ? [arg('--width', '')] : ALL;
-const SCENES = ['heart', 'oxygen', 'pressure', 'breath', 'kidney', 'body', 'solutes', 'doses'];
+const SCENES = ['heart', 'oxygen', 'pressure', 'breath', 'kidney', 'body', 'solutes', 'units'];
 const exe = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const browser = await chromium.launch({ executablePath: exe });
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -129,6 +129,26 @@ for (const ws of WIDTHS) {
     const cd = (document.querySelector('.cx:not(.cx-q) [data-r="cd"]').getAttribute('d').match(/M/g) || []).length;
     const pd = (document.querySelector('.cx:not(.cx-q) [data-r="pd"]').getAttribute('d').match(/M/g) || []).length;
     if (cd !== pd) out.push('kidney: ' + cd + ' dots in the cup, ' + pd + ' in the plasma');
+    // review fixes (2026-12-23): the kidney's plasma column holds every clearance the knobs allow (at most 200 mL);
+    // the units screen's filled packets are the mmol/L
+    const setK = async (vals) => { const ins = [...document.querySelectorAll('.cx:not(.cx-q) .tk2-drag .tk2-in')]; vals.forEach((v, i) => { if (v == null) return; ins[i].value = v; ins[i].dispatchEvent(new Event('input', { bubbles: true })); }); await wait(900); };
+    tab('kidney'); await wait(600);
+    await setK([250, null]); await setK([null, 4]);
+    const kc = document.querySelector('.cx:not(.cx-q) .cx-cause').textContent.match(/([\d,]+) mL\/min cleared/);
+    if (!kc || +kc[1].replace(/,/g, '') > 200) out.push('kidney: clearance above 200 mL/min at the knobs\' ends (' + (kc && kc[1]) + ')');
+    const cd2 = (document.querySelector('.cx:not(.cx-q) [data-r="cd"]').getAttribute('d').match(/M/g) || []).length, pd2 = (document.querySelector('.cx:not(.cx-q) [data-r="pd"]').getAttribute('d').match(/M/g) || []).length;
+    if (cd2 !== pd2 || cd2 > 90) out.push('kidney at the ends: ' + cd2 + ' cup dots, ' + pd2 + ' plasma dots');
+    document.querySelector('.cx:not(.cx-q) .cx-reset').click(); await wait(300);
+    tab('units'); await wait(600);
+    for (const sv of [0, 1, 2]) for (const xv of [0, 0.5, 1]) {
+      await setK([xv, sv]);
+      const cz = document.querySelector('.cx:not(.cx-q) .cx-cause').textContent, mm = +((cz.match(/= ([\d.]+) mmol\/L/) || [])[1]);
+      const pf = (document.querySelector('.cx:not(.cx-q) [data-r="pf"]').getAttribute('d').match(/M/g) || []).length;
+      if (!isFinite(mm) || pf !== Math.ceil(mm - 0.004)) out.push('units S' + sv + ' X' + xv + ': ' + pf + ' packets for ' + mm + ' mmol/L');
+      const meq = cz.match(/= ([\d.]+) mEq\/L/), chd = document.querySelector('.cx:not(.cx-q) [data-r="ch"]').getAttribute('d'), solid = chd === 'M0,0' ? 0 : (chd.match(/M/g) || []).length / 2;
+      if (meq && Math.floor(+meq[1] + 1e-6) !== solid) out.push('units S' + sv + ' X' + xv + ': ' + solid + ' solid charges for ' + meq[1] + ' mEq/L');
+    }
+    document.querySelector('.cx:not(.cx-q) .cx-reset').click(); await wait(300);
     tab('heart'); await wait(300);
     return out;
   });
@@ -147,6 +167,10 @@ for (const ws of WIDTHS) {
     r.small.forEach((m) => fail(`${w} quiz ${kd}: small text ${m}`));
     const q = await page.evaluate(() => ({ text: (document.querySelector('.cx-qtext') || {}).textContent, vis: !!document.querySelector('.cx-qbox:not(.cx-off)'), qmark: /\?/.test(document.querySelector('.cx-q .cx-cause').textContent + [...document.querySelectorAll('.cx-q .cx-lab text')].map((t) => t.textContent).join(' ')) }));
     if (!q.vis || !q.text) fail(`${w} quiz ${kd}: no problem shown`);
+    // review fix M7 (2026-12-23): no Explanation button before an answer (it opened an empty sheet)
+    const wb = await page.evaluate(() => { const b = document.querySelector('.ls-why'); return { on: !!b && !b.hidden && b.getClientRects().length > 0, kick: (document.querySelector('.ls-task') || {}).textContent || '' }; });
+    if (wb.on) fail(`${w} quiz ${kd}: the Explanation button shows before an answer`);
+    if (kd === kinds[0] && /Problem [2-9]/.test(wb.kick)) fail(`${w} quiz: the first problem is not numbered 1 (${wb.kick.slice(0, 40)})`);
     if (!q.qmark) fail(`${w} quiz ${kd}: the unknown is not shown as "?"`);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${w}${DARK ? 'd' : ''}-quiz-${kd}.png` });
   }

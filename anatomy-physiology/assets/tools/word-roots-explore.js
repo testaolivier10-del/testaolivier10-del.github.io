@@ -27,7 +27,25 @@
   var TYPE_ORDER = { prefix: 0, root: 1, suffix: 2 };
   var STOP = { of: 1, the: 1, a: 1, an: 1, and: 1, or: 1, to: 1, in: 1, on: 1, with: 1, for: 1, from: 1, its: 1, one: 1, that: 1, is: 1, by: 1, as: 1, at: 1, into: 1, also: 1, literally: 1 };
   function words(s){ return String(s).toLowerCase().replace(/\([^)]*\)/g, ' ').match(/[a-z]+/g) || []; }
-  function content(s){ var o = {}; words(s).forEach(function(w){ if(!STOP[w] && w.length > 2) o[w.replace(/(ies|es|s)$/, '')] = 1; }); return o; }
+  /* Synonym groups (review fix M5, 2026-12-23): words that mean the same thing for a part's meaning count as one
+     content word, so "upon, over" and "above" (epi-, supra-), "small" and "little" (-ole, -ellum), "a condition" and
+     "a state or quality" (-ia, -ity) or "stomach" and "belly" never sit together as key and distractor. A word in a
+     group is read as the group's name; in/into and one (stop words elsewhere) count here. */
+  var SYN = {};
+  [['ABOVE', 'above over upon top up upward super'], ['BELOW', 'below under beneath down downward lower'], ['SMALL', 'small little tiny diminutive smaller smallest minute'],
+   ['LARGE', 'large big great huge immense enlargement enlarged larger largest'], ['STATE', 'condition state quality process act action result means disease disorder'],
+   ['MAKE', 'making make made produce producing producer produced production former formation formed build builds building builder'],
+   ['ORIGIN', 'origin originating beginning birth childbirth bearing'], ['BELLY', 'stomach belly abdomen'], ['IN', 'in into within inside internal inner'],
+   ['OUT', 'out outside outward external exterior outer'], ['ONE', 'one single'], ['FRONT', 'before front forward anterior ahead'], ['BEHIND', 'after behind back backward posterior'],
+   ['AROUND', 'around about surrounding'], ['AGAINST', 'against opposite reverse reversing reversed'], ['ACROSS', 'across through'], ['SAME', 'same equal similar like alike resembling'],
+   ['MANY', 'many much several multiple'], ['FAST', 'fast quick rapid'], ['PAIN', 'pain painful ache'], ['SWELL', 'swelling swollen swell mass lump bulk'],
+   ['LOOSE', 'loosening loosen loosened dissolved dissolving undoing'], ['BREAK', 'break breaking breaks broken fracture'], ['RECORD', 'record recording recorded trace image'],
+   ['MEASURE', 'measure measuring'], ['LOVE', 'loving love loves attracted attraction tendency'], ['DOER', 'does doing doer agent'], ['PERT', 'pertaining relating related belonging'],
+   ['CHEM', 'chemical substance compound protein enzyme molecule'], ['FLOW', 'flow discharge'], ['STAND', 'standing stand staying still rest'], ['MOVE', 'movement moving motion move'],
+   ['SQUEEZE', 'squeezing constriction'], ['FEEL', 'feel feeling sensation perceive'], ['BREATH', 'breath breathe breathing'], ['TURN', 'turn turning'],
+   ['NOURISH', 'nourish nourishment food feed'], ['PROTECT', 'protected protection guarding'], ['BIND', 'bind bond tie'], ['FLESH', 'flesh muscle'], ['FIRE', 'fire flame'],
+   ['CENTER', 'center middle']].forEach(function(g){ g[1].split(' ').forEach(function(w){ SYN[w] = g[0]; }); });
+  function content(s){ var o = {}; words(s).forEach(function(w){ if(SYN[w]){ o[SYN[w]] = 1; return; } if(!STOP[w] && w.length > 2) o[w.replace(/(ies|es|s)$/, '')] = 1; }); return o; }
   function shares(a, b){ var A = content(a), B = content(b); for(var k in A) if(B[k]) return true; return false; }
 
   /* ================================================================== the bank */
@@ -101,8 +119,12 @@
     return h;
   }
 
+  /* a place's pin, with its card on the side of the body it is on (review fix, 2026-12-23: at 390 the card sat far
+     from its pin, "Liver" beside the neck) */
+  function spotItem(pl){ var x = pl.at[0][0]; return { id: pl.id, name: pl.name, at: pl.at, side: x < 186 ? 'left' : 'right' }; }
+
   /* the effects of an ending on the organ it names (others: the place simply lights) */
-  var FX = { '-itis': 'is-inflamed', '-megaly': 'is-big', '-ectomy': 'is-out', '-tomy': 'is-cut', '-stomy': 'is-stoma', '-scopy': 'is-scope', '-algia': 'is-pain', '-oma': 'is-lump', '-gram': 'is-trace', '-logy': 'is-study' };
+  var FX = { '-itis': 'is-inflamed', '-megaly': 'is-big', '-ectomy': 'is-out', '-tomy': 'is-cut', '-ostomy': 'is-stoma', '-scopy': 'is-scope', '-algia': 'is-pain', '-oma': 'is-lump', '-gram': 'is-trace', '-logy': 'is-study' };
   var FXWORD = { 'is-inflamed': 'inflamed', 'is-big': 'enlarged', 'is-out': 'removed', 'is-cut': 'cut into', 'is-stoma': 'an opening made', 'is-scope': 'looked into', 'is-pain': 'painful', 'is-lump': 'a lump', 'is-trace': 'recorded', 'is-study': 'studied' };
 
   /* ================================================================== the word builder (strip and tray) */
@@ -190,12 +212,39 @@
 
   /* ================================================================== Test yourself kinds */
   /* gen(kind, seed) -> { kind, seed, term, text (html), options: [text], answer: index | place id, ask (part id), id } */
+  /* Two terms that name the same thing (review fix M6, 2026-12-23): a listed pair; a term whose meaning names the
+     other ("another name for a unipolar sensory neuron"); or two terms built from the same parts but their endings,
+     one of which only describes the other ("relating to ...", "describing ..."). Kept out of each other's options. */
+  var SYN_TERMS = [['tetraplegia', 'quadriplegia'], ['unipolar', 'pseudounipolar'], ['hemolysis', 'hemolytic'], ['autorhythmic', 'autorhythmicity'], ['osteogenesis', 'ossification'],
+    ['myocardium', 'myocardial'], ['pericardium', 'pericardial'], ['hypertrophy', 'hypertrophic'], ['hypoxia', 'hypoxic']];
+  function mentions(a, b){ var w = String(b.term).toLowerCase().replace(/[^a-z ]/g, ''); return !!w && new RegExp('\\b' + w + '\\b').test(String(a.meaning).toLowerCase()); }
+  function synTerms(a, b){
+    if(a === b) return true;
+    if(SYN_TERMS.some(function(p){ return (p[0] === a.id && p[1] === b.id) || (p[1] === a.id && p[0] === b.id) || (p[0] === a.term && p[1] === b.term) || (p[1] === a.term && p[0] === b.term); })) return true;
+    if(mentions(a, b) || mentions(b, a)) return true;
+    if(a._parts && b._parts && a._B){
+      var core = function(t){ return t._parts.filter(function(id){ return a._B.type(id) !== 'suffix'; }).sort().join('+'); };
+      var desc = /^(relating to|describing|belonging to|of the|pertaining to)\b/;
+      if(core(a) && core(a) === core(b) && (desc.test(a.meaning) || desc.test(b.meaning))) return true;
+    }
+    return false;
+  }
   function make(DATA){
     var B = Bank(DATA);
+    DATA.terms.forEach(function(t){ Object.defineProperty(t, '_B', { value: B, enumerable: false, configurable: true }); });
     var withType = { prefix: [], root: [], suffix: [] };
     DATA.terms.forEach(function(t){ var seen = {}; t._parts.forEach(function(id){ var ty = B.type(id); if(!seen[ty]){ seen[ty] = 1; withType[ty].push(t); } }); });
     var partsOfType = { prefix: [], root: [], suffix: [] };
     DATA.parts.forEach(function(p){ if(B.byPart[p.id]) partsOfType[p.type].push(p); });
+    // each place on the body that one of a term's roots names, with that root (the term's own place first)
+    function placesOf(t){
+      var out = [], first = B.placeOfTerm[t.id];
+      B.body.slice().sort(function(a, b){ return (b === first) - (a === first); }).forEach(function(pl){
+        var root = t._parts.filter(function(x){ return pl.roots.indexOf(x) > -1; })[0];
+        if(root && !out.some(function(h){ return h.pl.id === pl.id; })) out.push({ pl: pl, root: root });
+      });
+      return out;
+    }
     var bodyTerms = B.body.reduce(function(a, pl){ pl.terms.forEach(function(id){ if(a.indexOf(id) < 0) a.push(id); }); return a; }, []);
     /* three distractors: none sharing a content word with the key (so no second defensible answer), all different;
        one longer and one shorter than the key where the pool allows (so the key is not the only longest or shortest) */
@@ -216,7 +265,10 @@
     function partKind(ty, name){
       return { id: ty + '-meaning', name: name, pool: withType[ty], gen: function(r){
         var t = withType[ty][Math.floor(r() * withType[ty].length)], cand = t._parts.filter(function(id){ return B.type(id) === ty; }), id = cand[Math.floor(r() * cand.length)], p = B.parts[id];
-        var q = mc(r, p.meaning, partsOfType[ty].map(function(x){ return x.meaning; }));
+        // a part written the same way (in- "in, into" and in- "not"; gastr/o "stomach" and "belly") is left out: its
+        // meaning could be what the student reads in the term (review fix M5, 2026-12-23)
+        var f0 = B.form(id), twins = DATA.parts.filter(function(x){ return x.id !== id && B.form(x.id) === f0; }).map(function(x){ return x.meaning; });
+        var q = mc(r, p.meaning, partsOfType[ty].filter(function(x){ return x.id !== id && B.form(x.id) !== f0 && !twins.some(function(m){ return m === x.meaning || shares(m, x.meaning); }); }).map(function(x){ return x.meaning; }));
         return { term: t, ask: id, text: 'In <b>' + esc(t.term) + '</b>, what does the ' + (ty === 'suffix' ? 'ending' : ty) + ' <b>' + esc(B.form(id)) + '</b> mean?', options: q.options, answer: q.answer, rec: 'part',
           why: esc(B.form(id)) + ' means ' + esc(p.meaning) + ' (from ' + esc(p.from) + '). ' + esc(t.term) + ' literally means ' + esc(t.literal) + '.' };
       } };
@@ -229,19 +281,27 @@
         var t = want || DATA.terms[Math.floor(r() * DATA.terms.length)];
         // distractors: meanings of terms that share a part with this one where possible (plausible, still wrong)
         var near = []; t._parts.forEach(function(id){ (B.byPart[id] || []).forEach(function(x){ if(x !== t && near.indexOf(x) < 0) near.push(x); }); });
-        var pool = (near.length >= 6 ? near : near.concat(shuffle(DATA.terms, r).slice(0, 40))).map(function(x){ return x.meaning; });
+        // never a term that names the same thing (tetraplegia and quadriplegia, unipolar and pseudounipolar, hemolysis
+        // and hemolytic): review fix M6, 2026-12-23
+        near = near.filter(function(x){ return !synTerms(t, x); });
+        var pool = (near.length >= 6 ? near : near.concat(shuffle(DATA.terms, r).filter(function(x){ return x !== t && !synTerms(t, x); }).slice(0, 40))).map(function(x){ return x.meaning; });
         var q = mc(r, t.meaning, pool, true);
         return { term: t, text: 'What does <b>' + esc(t.term) + '</b> mean?', options: q.options, answer: q.answer, rec: 'meaning',
           why: t._parts.map(function(id){ return esc(B.form(id)) + ' = ' + esc(B.parts[id].meaning); }).join('; ') + '. Literally ' + esc(t.literal) + '.' };
       } },
       { id: 'body-place', name: 'Find it on the body', pool: bodyTerms, body: true, gen: function(r){
-        var id = bodyTerms[Math.floor(r() * bodyTerms.length)], t = B.term[id], pl = B.placeOfTerm[id], root = t._parts.filter(function(x){ return pl.roots.indexOf(x) > -1; })[0];
-        return { term: t, ask: root, place: pl.id, text: 'Tap the body part that the root in <b>' + esc(t.term) + '</b> names.', rec: 'body',
-          why: esc(B.form(root)) + ' means ' + esc(B.parts[root].meaning) + ': the ' + esc(pl.name.toLowerCase()) + '. ' + esc(t.term) + ' means ' + esc(t.meaning) + '.' };
+        /* Review fix M4 (2026-12-23): every place that one of the term's roots names is right (nasolacrimal: the nose
+           and the eye), the question names the root when there is one place, and the feedback says which. */
+        var id = bodyTerms[Math.floor(r() * bodyTerms.length)], t = B.term[id], pl = B.placeOfTerm[id], hits = placesOf(t);
+        var root = t._parts.filter(function(x){ return pl.roots.indexOf(x) > -1; })[0], places = hits.map(function(h){ return h.pl.id; });
+        var text = hits.length > 1 ? 'Tap a body part that one of the roots in <b>' + esc(t.term) + '</b> names.' : 'Tap the body part that the root <b>' + esc(B.form(root)) + '</b> in <b>' + esc(t.term) + '</b> names.';
+        var why = hits.map(function(h){ var m = B.parts[h.root].meaning; return esc(B.form(h.root)) + ' means ' + esc(m) + (shares(m, h.pl.name) ? '' : ', the ' + esc(h.pl.name.toLowerCase())); }).join('; ') + '.' +
+          (hits.length > 1 ? ' Either place is right.' : '') + ' ' + esc(t.term) + ' means ' + esc(t.meaning) + '.';
+        return { term: t, ask: root, asks: hits.map(function(h){ return h.root; }), place: pl.id, places: places, text: text, rec: 'body', why: why };
       } }
     ];
     function gen(kind, seed, want){ var k = typeof kind === 'string' ? KINDS.filter(function(x){ return x.id === kind; })[0] : kind, p = k.gen(rng(seed), want); p.kind = k.id; p.seed = seed; p.key = p.term.id + '|' + (p.ask || ''); return p; }
-    return { B: B, KINDS: KINDS, gen: gen };
+    return { B: B, KINDS: KINDS, gen: gen, placesOf: placesOf };
   }
 
   /* ================================================================== the screens */
@@ -261,7 +321,7 @@
     v.fit = function(){
       if(!v.pic || v.pic.hidden) return;
       var w = main.clientWidth, phone = w < 640, avail = Math.max(300, (window.innerHeight || 800) - (o.chrome || (phone ? 380 : 330)));
-      var h = phone ? Math.min(avail, Math.round((window.innerHeight || 800) * 0.4)) : Math.min(640, avail), bw = Math.round(h * 380 / 640);
+      var h = phone ? Math.min(avail, Math.round((window.innerHeight || 800) * 0.5)) : Math.min(640, avail), bw = Math.round(h * 380 / 640);
       if(!phone && bw > w * 0.42){ bw = Math.round(w * 0.42); h = Math.round(bw * 640 / 380); }
       v.pic.style.width = bw + 'px'; v.pic.style.height = h + 'px';
       main.style.gridTemplateColumns = phone ? '1fr' : bw + 'px 1fr';
@@ -335,7 +395,7 @@
     }
     view.onFit = function(){ if(spots) spots.place(); if(cue && cue.active()) cue.place(); };
     if(view.layer){
-      spots = K.spots(view.layer, { key: 'anp-wr2-body', label: 'Places on the body', items: B.body.map(function(pl){ return { id: pl.id, name: pl.name, at: pl.at }; }),
+      spots = K.spots(view.layer, { key: 'anp-wr2-body', label: 'Places on the body', items: B.body.map(spotItem),
         onPick: function(it, how){ if(!it) return; var pl = B.body.filter(function(x){ return x.id === it.id; })[0]; if(pl) pickPlace(pl, how); } });
     }
     /* Any word: a family of real terms that share one part (a prefix, a root or an ending with at least 4 terms), at
@@ -445,7 +505,7 @@
     qstage.appendChild(view.el);
     real.add('stage', qstage, { mode: 'quiz' });
     view.onFit = function(){ if(spots) spots.place(); };
-    var spots = view.layer ? K.spots(view.layer, { key: 'anp-wr2-q', label: 'Places on the body', chip: false, items: B.body.map(function(pl){ return { id: pl.id, name: pl.name, at: pl.at }; }), onPick: function(){} }) : null;
+    var spots = view.layer ? K.spots(view.layer, { key: 'anp-wr2-q', label: 'Places on the body', chip: false, items: B.body.map(spotItem), onPick: function(){} }) : null;
     var strip = document.createElement('div'); strip.className = 'wr2-qstrip';
     view.side.appendChild(strip);
     var box = document.createElement('div'); box.className = 'wr2-qbox'; box.setAttribute('data-wr2-part', 'gen');
@@ -459,7 +519,7 @@
       onChange: function(v){ o.go(v); } }, 'quiz');
     function stripHtml(t, ask, reveal){
       return '<div class="wr2-strip is-q">' + t._parts.map(function(id, i){
-        var p = B.parts[id], hide = !reveal && (q.kind === 'term-meaning' || id === ask);
+        var p = B.parts[id], hide = !reveal && (q.kind === 'term-meaning' || id === ask || (q.asks && q.asks.indexOf(id) > -1));
         return (i ? '<span class="wr2-join" aria-hidden="true">+</span>' : '') + '<span class="wr2-placed is-' + p.type + (id === ask ? ' is-ask' : '') + '"><span class="wr2-tile is-' + p.type + '">' + esc(B.form(id)) + '</span><span class="wr2-pm">' + (hide ? '?' : esc(p.meaning)) + '</span></span>';
       }).join('') + '</div><p class="wr2-spell"><b class="wr2-term">' + t.segs.map(function(s){ var ty = s[1] ? B.type(s[1]) : ''; return ty ? '<span class="is-' + ty + '">' + esc(s[0]) + '</span>' : '<span class="wr2-link">' + esc(s[0]) + '</span>'; }).join('') + '</b></p>';
     }
@@ -478,7 +538,17 @@
       view.show(null, null);
       view.el.classList.toggle('is-nobody', !q.place && !B.placeOfTerm[q.term.id]);
       if(view.pic){ view.pic.hidden = !q.place && !B.placeOfTerm[q.term.id]; if(view.pic.hidden) view.el.style.gridTemplateColumns = '1fr'; else setTimeout(view.fit, 0); }
-      if(spots){ spots.pick(null); spots.ask(q.place ? q.place : null, q.place ? function(ok, it){ answer(ok, it); } : null); spots.hide(!q.place); setTimeout(function(){ spots.place(); }, 30); }
+      if(spots){
+        spots.pick(null);
+        // any place one of the term's roots names is right: the kit marks only the asked one, so another right place
+        // is marked right here and shown
+        spots.ask(q.place ? q.place : null, q.place ? function(ok, it){
+          var ok2 = ok || !!(it && q.places && q.places.indexOf(it.id) > -1);
+          if(ok2 && !ok && it && it._b){ it._b.classList.remove('is-bad'); it._b.classList.add('is-good'); spots.pick(it.id, 'set'); }
+          answer(ok2, it);
+        } : null);
+        spots.hide(!q.place); setTimeout(function(){ spots.place(); }, 30);
+      }
       why.innerHTML = '';
       var G = P.by.gen;
       G.task = { kicker: 'Question ' + n, title: esc(kind.name), todo: q.place ? 'Tap the place on the body.' : 'Pick the answer.' };
@@ -494,7 +564,7 @@
       record(ok);
       strip.innerHTML = stripHtml(q.term, q.ask, true);
       var pl = B.placeOfTerm[q.term.id];
-      if(pl){ var fxc = null; q.term._parts.forEach(function(id){ if(FX[id]) fxc = FX[id]; }); view.show(pl.id, fxc); }
+      if(pl){ var fxc = null; q.term._parts.forEach(function(id){ if(FX[id]) fxc = FX[id]; }); view.show(picked && picked.id && q.places && q.places.indexOf(picked.id) > -1 ? picked.id : pl.id, fxc); }
       box.querySelectorAll('.wr2-opt').forEach(function(b){ var i = +b.getAttribute('data-i'); b.setAttribute('aria-disabled', 'true'); if(i === q.answer) b.classList.add('is-right'); if(picked != null && i === picked && !ok) b.classList.add('is-wrong'); b.setAttribute('aria-checked', String(i === picked)); });
       var fb = box.querySelector('.wr2-fb');
       fb.innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + q.why;
@@ -502,7 +572,7 @@
       why.innerHTML = '<h3 class="ls-h">' + esc(q.term.term) + '</h3><p>' + q.why + '</p><p>Means: ' + esc(q.term.meaning) + '.</p>';
       var tp = topicOf(q.term.topic), links = [{ label: 'Try this one again', onClick: function(){ next(q.seed); } }, { label: 'Full explanation', open: 'why' }];
       if(tp && tp.built !== false) links.push({ label: 'Read the lesson: ' + tp.title, href: (o.base || '../') + 'lessons/' + tp.id + '.html' });
-      var G = P.by.gen, key = q.options ? q.options[q.answer] : (pl ? pl.name : ''), qAt = q;
+      var G = P.by.gen, key = q.options ? q.options[q.answer] : q.places ? q.places.map(function(id){ return B.body.filter(function(x){ return x.id === id; })[0].name; }).join(' or ') : (pl ? pl.name : ''), qAt = q;
       var d = { kicker: ok ? 'Correct' : 'The answer', tone: ok ? 'good' : 'bad', title: esc(key), text: q.why, next: { label: 'Next question', onClick: function(){ next(); } }, links: links };
       G.pills = [{ html: ok ? 'Correct' : 'Not quite', tone: ok ? 'good' : 'bad' }]; G.done = false; P.paint();
       // the finished card comes after a moment, so the marks on the options and on the picture are seen first
@@ -520,6 +590,7 @@
     return {
       kind: function(id, seed, want){ var k = M.KINDS.filter(function(x){ return x.id === id; })[0]; if(!k) return; kind = k; pick.value(k.id); next(seed, want); },
       current: function(){ return kind.id; }, problem: function(){ return q; }, pickAll: function(){ pick.value('all'); },
+      recount: function(){ n = 0; if(P.by.gen.task) P.by.gen.task.kicker = 'Question 1'; },
       shown: function(on){ if(on && spots) setTimeout(function(){ spots.place(); }, 30); }
     };
   }
@@ -555,6 +626,7 @@
           KIT.go('explore'); setUrl('#explore/' + EX.tab());
         }
         go(M.KINDS[0].id);
+        Q.recount();   // the question made before the first one shown does not count (review fix, 2026-12-23)
         route(hash);
         window.addEventListener('hashchange', function(){ route((location.hash || '').replace(/^#/, '')); });
         return true;
@@ -562,5 +634,5 @@
     };
   }
 
-  window.AnpWordExplore = { start: start, make: make, Bank: Bank, shares: shares, content: content };
+  window.AnpWordExplore = { start: start, make: make, Bank: Bank, shares: shares, content: content, synTerms: synTerms, SYN: SYN };
 })();
