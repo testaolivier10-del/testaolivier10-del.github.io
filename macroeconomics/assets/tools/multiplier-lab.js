@@ -228,9 +228,9 @@
       g.f = ph ? 11.5 : 13;
       if(st.tab === 'rounds'){
         g.ctl = { y: 8, h: 44 };
-        g.N = ph ? 5 : 8;
+        g.N = ph ? 4 : 8;
         g.banner = { y: ph ? 122 : 70 };
-        g.street = { x0: 10, x1: W - 10, y0: ph ? 160 : 112, y1: H - 10 };
+        g.street = { x0: 10, x1: W - 10, y0: ph ? 160 : 112, y1: H - 58 };
         if(st.change === 'BB') g.street.mid = (g.street.y0 + g.street.y1) / 2;
       } else if(st.tab === 'gap'){
         g.ctl = { y: 8, h: 44 };
@@ -240,7 +240,7 @@
         g.ctl = { y: 8, h: 44 };
         g.NB = ph ? 3 : 5;
         g.banner = { y: ph ? 112 : 70 };
-        g.street = { x0: 10, x1: W - 10, y0: ph ? 150 : 112, y1: H - 10 };
+        g.street = { x0: 10, x1: W - 10, y0: ph ? 150 : 112, y1: H - 58 };
       }
       g.H = H;
       return g;
@@ -321,12 +321,13 @@
     }
     function shopFront(x, y1, w, h, k){ var c = ['is-a', 'is-b', 'is-c', 'is-d'][k % 4]; return '<g class="mlx-shop ' + c + '"><rect x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="3"/><path class="mlx-awn" d="M' + f1(x - 2) + ' ' + f1(y1 - h * 0.72) + 'h' + f1(w + 4) + 'l-3 ' + f1(h * 0.12) + 'h' + f1(-(w - 2)) + 'z"/><rect class="mlx-swin" x="' + f1(x + w * 0.15) + '" y="' + f1(y1 - h * 0.52) + '" width="' + f1(w * 0.7) + '" height="' + f1(h * 0.3) + '"/></g>'; }
     function person(x, y, k, cls){ return '<g class="mlx-person ' + (cls || '') + '"><circle cx="' + f1(x) + '" cy="' + f1(y - 21 * k) + '" r="' + f1(5 * k) + '"/><path d="M' + f1(x - 6 * k) + ' ' + f1(y) + 'v' + f1(-9 * k) + 'a' + f1(6 * k) + ' ' + f1(6 * k) + ' 0 0 1 ' + f1(12 * k) + ' 0v' + f1(9 * k) + 'z"/></g>'; }
-    function jar(x, y1, w, h, frac){ var fh = h * clamp(frac, 0, 1); return '<g class="mlx-jar"><rect class="mlx-jar-in" x="' + f1(x + 2) + '" y="' + f1(y1 - fh) + '" width="' + f1(w - 4) + '" height="' + f1(Math.max(0, fh - 1)) + '" rx="3"/><rect class="mlx-jar-g" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5"/><rect class="mlx-jar-lid" x="' + f1(x - 2) + '" y="' + f1(y1 - h - 4) + '" width="' + f1(w + 4) + '" height="5" rx="2"/></g>'; }
+    // a jar of saving; neg: saving lost to a tax rise (drawn in the lost colour)
+    function jar(x, y1, w, h, frac, neg){ var fh = h * clamp(frac, 0, 1); return '<g class="mlx-jar' + (neg ? ' is-neg' : '') + '"><rect class="mlx-jar-in" x="' + f1(x + 2) + '" y="' + f1(y1 - fh) + '" width="' + f1(w - 4) + '" height="' + f1(Math.max(0, fh - 1)) + '" rx="3"/><rect class="mlx-jar-g" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5"/><rect class="mlx-jar-lid" x="' + f1(x - 2) + '" y="' + f1(y1 - h - 4) + '" width="' + f1(w + 4) + '" height="5" rx="2"/></g>'; }
     /* One row of rounds in band [y0, y1]: sign +1 new spending, -1 spending lost (a tax rise). Returns svg and the
        numbers drawn. kind 'T' draws round 0 as a stack of income that is not spending. */
     function roundRow(B, kind, mpc, amt, sign, settled, showT, rowCls){
       // the street starts after room for the MPC knob and its tag on the left
-      var g = Gm, N = g.N, L = g.phone ? 70 : 96, W = B.x1 - B.x0 - L, slot = W / (N + 1.05), o = '', drawn = 0, BX = B.x0 + L;
+      var g = Gm, N = g.N, L = g.phone ? 100 : 104, W = B.x1 - B.x0 - L, slot = W / (N + 1.05), o = '', drawn = 0, BX = B.x0 + L;
       var gy = B.y1 - 26, k = clamp((B.y1 - B.y0) / 230, 0.7, 1.25), noteW = Math.min(44, slot * 0.46), maxH = (gy - B.y0) - 86 * k - 36;
       maxH = Math.max(40, maxH);
       var R = rounds(kind, mpc, amt, N + 1), firstSpend = kind === 'T' ? 1 : 0;
@@ -341,7 +342,7 @@
         o += '<g class="mlx-stack' + (sign < 0 ? ' is-neg' : '') + (isIncome ? ' is-income' : '') + '">' +
           '<rect class="mlx-sp" x="' + f1(x) + '" y="' + f1(yb - hSp) + '" width="' + f1(noteW) + '" height="' + f1(Math.max(1, hSp)) + '" rx="3"/>' +
           '<rect class="mlx-sv" x="' + f1(x) + '" y="' + f1(yb - hInc) + '" width="' + f1(noteW) + '" height="' + f1(Math.max(1, hInc - hSp)) + '" rx="3"/></g>';
-        o += jar(cx + noteW * 0.32, gy - 2, noteW * 0.62, 26 * k, (r.save / (amt * (1 - mpc))));
+        o += jar(cx + noteW * 0.32, gy - 2, noteW * 0.62, 26 * k, (r.save / (amt * (1 - mpc))), sign < 0);
         if(i < N - 1 && showT >= i + 1){ var nx = cx + slot - noteW / 2; o += '<path class="mlx-pass' + (sign < 0 ? ' is-neg' : '') + '" d="M' + f1(x + noteW + 3) + ' ' + f1(yb - hSp / 2) + 'Q' + f1((x + noteW + nx) / 2) + ' ' + f1(yb - hSp / 2 - 18) + ' ' + f1(nx - 6) + ' ' + f1(yb - R[i + 1].inc * maxH / amt * mpc / 2) + '" marker-end="url(#mlx-ah)"/>'; }
         if(settled){
           var lab = (isIncome ? 'income ' : '') + money(sign * (isIncome ? r.inc : r.inc));
@@ -350,7 +351,10 @@
           o += tx(cx, yb - hInc - 7, lab, 'mlx-amt' + (sign < 0 ? ' is-neg' : '') + (isIncome ? ' is-income' : ''), 'middle', fs);
           // "Round" is written on the first two; the rest carry the number alone (an axis, not a label each)
           var rn = i + 1 - firstSpend;
-          o += tx(cx, gy + 17, isIncome ? (sign < 0 ? 'Tax rise' : 'Tax cut') : (rn <= 2 || !g.phone ? 'Round ' + rn : String(rn)), 'mlx-rn', 'middle', fs - 0.5);
+          // a narrow street writes "Round" once at its left and the number under each stack
+          var narrow = slot < 64;
+          o += tx(cx, gy + 17, isIncome ? (narrow ? 'Tax' : sign < 0 ? 'Tax rise' : 'Tax cut') : (narrow ? String(rn) : 'Round ' + rn), 'mlx-rn', 'middle', fs - 0.5);
+          if(narrow && i === 0) o += tx(B.x0 + 6, gy + 17, 'Round', 'mlx-rn', 'start', fs - 0.5);
         }
         if(!isIncome) drawn += r.inc;
       }
@@ -403,7 +407,7 @@
       if(g.phone){ segAmt.style.left = '10px'; segAmt.style.top = (g.ctl.y + 50) + 'px'; segAmt.style.right = ''; }
       else { segAmt.style.left = ''; segAmt.style.right = '10px'; segAmt.style.top = g.ctl.y + 'px'; }
       // Play sits over the short stacks at the street's far end, clear of the first stack's cue
-      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y0 + (S.y1 - S.y0) * (kind === 'BB' ? 0.05 : 0.38)) + 'px';
+      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y1 + 8) + 'px';
       // the cause line from what is drawn
       if(!settled) cause.set([{ t: 'MPC ' + n(m2(mpc)), role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
       else if(kind === 'BB') cause.set([{ t: 'Purchases +' + money(amt) + 'B', role: 'g' }, { t: '× ' + n(m2(k)) + ' = +' + money(line.gT) + 'B', role: 'g' }, { t: 'taxes +' + money(amt) + 'B × ' + n(m2(kt)) + ' = −' + money(-line.tT) + 'B', role: 't' }, { t: 'net +' + money(amt) + 'B', role: 'out' }]);
@@ -473,7 +477,7 @@
     function paintMoney(){
       var g = Gm, M0 = st.money, rr = M0.srr, settled = rr === M0.rr, m = ML.money(M0.scn, M0.rr, M0.X, 12), mm = ML.money(M0.scn, rr, M0.X, 12), showT = M0.t;
       var S = g.street, bg = street(S), fg = '<defs><marker id="mlx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mlx-ahead"/></marker></defs>';
-      var NB = g.NB, L = g.phone ? 70 : 96, W = S.x1 - S.x0 - L, slot = W / (NB + 1.05), gy = S.y1 - 26, k = clamp((S.y1 - S.y0) / 300, 0.7, 1.2), vw = Math.min(56, slot * 0.42);
+      var NB = g.NB, L = g.phone ? 100 : 104, W = S.x1 - S.x0 - L, slot = W / (NB + 1.05), gy = S.y1 - 26, k = clamp((S.y1 - S.y0) / 300, 0.7, 1.2), vw = Math.min(56, slot * 0.42);
       var big = Math.abs(M0.scn === 'buyBank' || M0.scn === 'sellBank' ? M0.X : mm.deposit) || 1, vMax = Math.max(60, (gy - S.y0) - 190 * k), neg = mm.ex < 0;
       var bankH = 70 * k, vBot = gy - bankH - 18;
       for(var i = 0; i < NB; i++){
@@ -495,7 +499,7 @@
           fg += tx(cx, gy + 17, 'Bank ' + (i + 1), 'mlx-rn', 'middle', g.f - 0.5);
         }
       }
-      if(showT >= NB && settled) fg += tx(S.x0 + L + slot * (NB + 0.4), gy + 17, '… more banks', 'mlx-rn', 'middle', g.f - 0.5);
+      if(showT >= NB && settled) fg += tx(S.x0 + L + slot * (NB + 0.4), gy + 17, slot < 96 ? 'more' : '… more banks', 'mlx-rn', 'middle', g.f - 0.5);
       // banner: new money from the drawn banks plus the rest equals the most it can change
       var fsb = g.phone ? 12 : 14.5, by = g.banner.y, bx0 = S.x0 + 4, bx1 = S.x1 - 4, txt;
       if(!settled) txt = 'Each bank keeps the required share and lends the rest';
@@ -507,7 +511,7 @@
       var v1 = g.v1;
       if(v1){ kRr.hide(false); var vx = v1.x - 26; kRr.place([vx, v1.bot - v1.hIn * 0.1, vx, v1.bot - v1.hIn * 0.25], M0.scn === 'buyBank' || M0.scn === 'sellBank' ? 'up' : 'left'); kRr.value(Math.round(M0.rr * 100)); } else kRr.hide(true);
       segScn.style.left = '10px'; segScn.style.top = g.ctl.y + 'px';
-      player.el.style.left = (S.x0 + 8) + 'px'; player.el.style.right = ''; player.el.style.top = (S.y0 + 8) + 'px';
+      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y1 + 8) + 'px';
       if(!settled) cause.set([{ t: 'Reserve ratio ' + n(m2(rr * 100)) + '%', role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
       else { var sc0 = SCNS.filter(function(s){ return s.value === M0.scn; })[0]; cause.set([{ t: (g.phone ? sc0.short : sc0.label) + ' ' + money(M0.X, 0) + 'M', role: 'g' }, { t: (g.phone ? 'excess ' : 'excess reserves ') + money(m.ex, 0) + 'M × ' + n(m.mm), role: 'mpc' }, { t: (g.phone ? 'money ' : 'money supply ') + (m.dm < 0 ? '' : '+') + money(Math.round(m.dm), 0) + 'M' + (g.phone ? '' : ' at most'), role: 'out' }]); }
       live.textContent = cause.text();
