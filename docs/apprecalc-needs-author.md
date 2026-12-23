@@ -526,3 +526,44 @@ Pythagorean and double-angle identities, so its context topic is `trig-identitie
 An odd rose (r = 3 cos 3θ) is traced once on [0, π]; the sweep continues to 2π and retraces it (with r < 0 where it
 was positive). The cause line stays right, but "?" does not say why the ink goes over itself. Confirm, or stop odd roses
 at π.
+
+## pcalc-lean3-v2 (tools v2, 2026-12-23: Polynomials and rationals, Vectors and matrices)
+
+Open points from the lean batch 3 rebuild (briefs `docs/tools-v2-pcalc-poly-rational-brief.md`,
+`docs/tools-v2-pcalc-vectors-matrices-brief.md`).
+
+### dot-projection-scope: the dot product drawn and drilled as a projection (open)
+
+The owner asked for "dot product as projection". Explore draws the shadow of u on the line of v with its signed length
+(u · v)/‖v‖, and the new `dotangle` drill asks for that length (the step defines it in the label). The CED for 4.8 is not
+read here; it may name the dot product and the angle between vectors but not projections. Unit 4 is beyond the exam
+either way. Confirm, or keep the shadow in Explore and drop the drill step.
+
+### poly-turns-once: "between consecutive zeros f increases, then decreases" (open)
+
+The new `rates` drill (1.4) uses only polynomials that are products of linear factors with real zeros; then between two
+consecutive zeros the graph turns exactly once (its rate of change has one zero there), so "f(x) > 0 there, and f
+increases, then decreases" is exactly true. "?" says a polynomial turns at least once between consecutive zeros, and
+exactly once when every zero is real. Confirm the wording, or ask only for the sign.
+
+### slant-drill-topic: the slant drill sits under equivalent-representations (1.11) (decided, confirm)
+
+`slant` asks for the exact line by division, which `u1-slant-1-7` places in 1.11.B.2; its context topic is
+`equivalent-representations`. The "Far ends" tab shows the slant line for 1.7 without asking for the division.
+
+### asymptotes-solid: asymptote lines drawn solid (decided, confirm)
+
+The tools v2 standard avoids dashed shapes; Explore draws horizontal, slant and vertical asymptotes as thin solid lines
+(vertical ones in their factor's color), and the drill's figure was changed to match. The exam and most books draw them
+dashed. Confirm, or dash them in the drill's figure only.
+
+### end-words-options: the words options left the end-behavior steps (decided)
+
+`end` (right, left) and `ha` (lim) had an option in words ("As x gets large, f(x) gets large") that was also true and
+was graded wrong; it is gone and every option is in limit notation (the exam's notation). Closed unless a teacher wants
+a words step back as its own question.
+
+### direction-radians: direction angles in radians in [0, 2π) (open)
+
+`direction` asks for the direction angle in radians, measured counterclockwise from the positive x-axis, in [0, 2π); the
+degree value is a named slip. Some classes give direction angles in degrees. Confirm.

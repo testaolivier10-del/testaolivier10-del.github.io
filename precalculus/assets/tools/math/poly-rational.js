@@ -259,7 +259,7 @@
     touch: { name: 'Repeated zero', spec: { a: 0.25, factors: [{ r: -3, m: 1, where: 'num' }, { r: 1, m: 2, where: 'num' }] } },
     quartic: { name: 'Quartic, a < 0', spec: { a: -0.1, factors: [{ r: -4, m: 1, where: 'num' }, { r: -1, m: 2, where: 'num' }, { r: 3, m: 1, where: 'num' }] } },
     flat: { name: 'Triple zero', spec: { a: 0.1, factors: [{ r: -2, m: 3, where: 'num' }, { r: 3, m: 1, where: 'num' }] } },
-    quintic: { name: 'Five zeros, a < 0', spec: { a: -0.02, factors: [{ r: -4, m: 1, where: 'num' }, { r: -2, m: 1, where: 'num' }, { r: 1, m: 2, where: 'num' }, { r: 4, m: 1, where: 'num' }] } },
+    quintic: { name: 'Degree 5, a < 0', spec: { a: -0.02, factors: [{ r: -4, m: 1, where: 'num' }, { r: -2, m: 1, where: 'num' }, { r: 1, m: 2, where: 'num' }, { r: 4, m: 1, where: 'num' }] } },
     asym: { name: 'Two asymptotes', spec: { a: 2, factors: [{ r: 1, m: 1, where: 'num' }, { r: -2, m: 1, where: 'den' }, { r: 3, m: 1, where: 'den' }] } },
     ha: { name: 'Horizontal asymptote', spec: { a: 2, factors: [{ r: -1, m: 1, where: 'num' }, { r: 2, m: 1, where: 'den' }] } },
     hole: { name: 'A hole', spec: { a: 1, factors: [{ r: 3, m: 1, where: 'num' }, { r: -2, m: 1, where: 'hole' }, { r: 1, m: 1, where: 'den' }] } },

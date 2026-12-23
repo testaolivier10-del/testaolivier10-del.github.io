@@ -221,7 +221,7 @@
       onStart: function(){ hideCue(true); }, onInput: function(v){ S.k = v; S.took = false; placeAll(); draw(); } });
     kK.el.style.setProperty('--cink', 'var(--vm2-w)');
     // the k tag goes on the side away from the tip of u (screen y grows downward)
-    function kSide(){ return S.u[1] * (1 - S.k) < 0 ? 'up' : 'down'; }
+    function kSide(){ var side = S.u[1] * (1 - S.k) < 0 ? 'up' : 'down'; if(G && G.sy){ var y = G.sy(S.k * S.u[1]); if(side === 'up' && y - 52 < G.paper[1] + 4) side = 'down'; else if(side === 'down' && y + 52 > G.paper[3] - 4) side = 'up'; } return side; }
     // Moving point: the boat on its path (t), the start A and the point at t = 1 for the line
     var boatK = K.handle(layer, { key: 'apprecalc-vectors-matrices-boat', label: 'The boat: drag it along its path; arrow keys change t', value: S.t, min: 0, max: 4, step: 0.05,
       at: function(){ if(!G || !G.sx) return null; var P0 = path(); return [G.sx(P0.x(S.t)), G.sy(P0.y(S.t))]; },

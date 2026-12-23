@@ -291,8 +291,10 @@
       ys.sort(function(p, q){ return p - q; });
       var top;
       if(S.tab === 'zeros'){
-        var xs = sp.factors.map(function(q){ return q.r; }), a0 = Math.min.apply(null, xs) - 1.4, b0 = Math.max.apply(null, xs) + 1.4;
-        top = 0; for(var j = 0; j <= 200; j++){ var yy = Math.abs(f(a0 + (b0 - a0) * j / 200)); if(isFinite(yy)) top = Math.max(top, yy); }
+        // the scale that shows every turn between the zeros (the ends leave the paper, their arrows and limits stay)
+        var xs = sp.factors.map(function(q){ return q.r; }), a0 = Math.min.apply(null, xs), b0 = Math.max.apply(null, xs), TT = PR.turns(sp, a0 - 0.01, b0 + 0.01).filter(function(t){ return t.x > a0 && t.x < b0; });
+        top = 0; TT.forEach(function(t){ top = Math.max(top, Math.abs(t.y) * 1.35); });
+        if(!TT.length || top < 1e-9){ for(var j = 0; j <= 200; j++){ var yy = Math.abs(f(a0 - 1.4 + (b0 - a0 + 2.8) * j / 200)); if(isFinite(yy)) top = Math.max(top, yy); } }
       } else top = ys.length ? ys[Math.floor(ys.length * (R.end.kind === 'grow' && S.tab === 'ends' ? 0.97 : 0.8))] : 3;
       if(R.end.kind === 'ha' && R.rational) top = Math.max(top, Math.abs(R.end.ha) * 1.8);
       R.holes.forEach(function(h){ top = Math.max(top, Math.abs(h.y) * 1.2); });
