@@ -697,12 +697,12 @@
     var P = {
       gravity: {
         g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.5, xA = g.ph ? 52 : 120, d0 = (W - xA - (g.ph ? 40 : 80)) / 4.2; return { cy: cy, xA: xA, d0: d0, R0: Math.min(g.ph ? 22 : 34, (g.pb - g.top) * 0.16) }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.xA + q.d0 * k, q.cy] : [q.xA, q.cy - q.R0 * Math.cbrt(k) - 18]; },
+        at: function(i, k){ var q = this.g(), ra = q.R0 * Math.cbrt(k); return i === 0 ? [q.xA + q.d0 * k, q.cy] : [q.xA + ra * 0.72 + 14, q.cy - ra * 0.72 - 14]; },
         draw: function(){ var q = this.g(), kr = kOf(0), km = kOf(1), xB = q.xA + q.d0 * kr, RA = q.R0 * Math.cbrt(km), out = '', labs = [];
-          out += '<line x1="' + q.xA + '" x2="' + xB.toFixed(1) + '" y1="' + (q.cy + q.R0 * 1.6 + 16).toFixed(1) + '" y2="' + (q.cy + q.R0 * 1.6 + 16).toFixed(1) + '" class="sd2-dim is-dark"/><path d="M' + q.xA + ' ' + (q.cy + q.R0 * 1.6 + 10).toFixed(1) + 'v12M' + xB.toFixed(1) + ' ' + (q.cy + q.R0 * 1.6 + 10).toFixed(1) + 'v12" class="sd2-dim is-dark"/>';
+          out += '<line x1="' + q.xA + '" x2="' + xB.toFixed(1) + '" y1="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" y2="' + (q.cy + q.R0 * 1.5 + 30).toFixed(1) + '" class="sd2-dim is-dark"/><path d="M' + q.xA + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12M' + xB.toFixed(1) + ' ' + (q.cy + q.R0 * 1.5 + 24).toFixed(1) + 'v12" class="sd2-dim is-dark"/>';
           out += '<circle cx="' + q.xA + '" cy="' + q.cy.toFixed(1) + '" r="' + RA.toFixed(1) + '" fill="url(#sd2-moonA)"/><circle cx="' + xB.toFixed(1) + '" cy="' + q.cy.toFixed(1) + '" r="' + q.R0.toFixed(1) + '" fill="url(#sd2-moonB)"/>';
-          labs.push({ s: 'r ×' + kTx(kr), x: (q.xA + xB) / 2, y: q.cy + q.R0 * 1.6 + 36, anchor: 'middle', cls: 'is-a is-dark' });
-          if(st.tab === 'two') labs.push({ s: 'm₁ ×' + kTx(km), x: q.xA, y: q.cy + RA + 22, anchor: 'middle', cls: 'is-b is-dark' });
+          labs.push({ s: 'r ×' + kTx(kr), x: (q.xA + xB) / 2, y: q.cy + q.R0 * 1.5 + 50, anchor: 'middle', cls: 'is-a is-dark' });
+          if(st.tab === 'two') labs.push({ s: 'm₁ ×' + kTx(km), x: q.xA, y: q.cy + RA + 18, anchor: 'middle', cls: 'is-b is-dark' });
           labs.push({ s: 'm₂', x: xB, y: q.cy - q.R0 - 10, anchor: 'middle', cls: 'is-dark' });
           return { out: out, labs: labs, obj: [xB, q.cy] }; }
       },
@@ -746,7 +746,7 @@
           out += '<rect x="' + (q.cx + R - 9).toFixed(1) + '" y="' + (q.cy - 14).toFixed(1) + '" width="18" height="28" rx="5" fill="url(#sd2-red)" class="sd2-body"/>';
           out += arrowS(q.cx + R, q.cy - 16, 0, -q.v0 * kv, 'is-v', 4.5);
           labs.push({ s: 'v ×' + kTx(kv), x: q.cx + R + 16, y: q.cy - 16 - q.v0 * kv / 2 + 4, cls: 'is-a' });
-          labs.push({ s: st.tab === 'two' ? 'r ×' + kTx(kr) : 'r', x: q.cx - R / 2, y: q.cy - 10, anchor: 'middle', cls: st.tab === 'two' ? 'is-b' : 'is-note' });
+          labs.push({ s: st.tab === 'two' ? 'r ×' + kTx(kr) : 'r', x: st.tab === 'two' ? q.cx - R - 26 : q.cx - R / 2, y: st.tab === 'two' ? q.cy + 5 : q.cy - 10, anchor: st.tab === 'two' ? 'end' : 'middle', cls: st.tab === 'two' ? 'is-b' : 'is-note' });
           return { out: out, labs: labs, obj: [q.cx + R, q.cy] }; }
       },
       pendulum: {
@@ -765,8 +765,8 @@
           return { out: out, labs: labs, obj: [bx, by] }; }
       },
       torque: {
-        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, bx = g.ph ? 40 : 90, r0 = (W - bx - (g.ph ? 40 : 90)) / 4.4; return { cy: cy, bx: bx, r0: r0, F0: Math.min(g.ph ? 22 : 30, (g.pb - g.top) * 0.09) }; },
-        at: function(i, k){ var q = this.g(); return i === 0 ? [q.bx + q.r0 * k, q.cy + 30] : [q.bx + q.r0 * kOf(0) + 22, q.cy - q.F0 * k - 22]; },
+        g: function(){ var g = G4, cy = g.top + (g.pb - g.top) * 0.55, bx = g.ph ? 40 : 90, r0 = (W - bx - (g.ph ? 40 : 90)) / 4.4; return { cy: cy, bx: bx, r0: r0, F0: Math.min(g.ph ? 22 : 30, ((g.pb - g.top) * 0.55 - 40) / 8) }; },
+        at: function(i, k){ var q = this.g(); return i === 0 ? [q.bx + q.r0 * k, q.cy + 30] : [q.bx + q.r0 * kOf(0) + 30, q.cy - 8 - q.F0 * k * 2]; },
         draw: function(){ var q = this.g(), kr = kOf(0), kF = kOf(1), xr = q.bx + q.r0 * kr, out = '', labs = [];
           // a long wrench from the bolt; the hand pushes up on it at r
           var Lw = q.r0 * 4.2;
@@ -776,7 +776,7 @@
           out += arrowS(xr, q.cy - 8, 0, -q.F0 * kF * 2, 'is-f', 4.5);
           out += '<line x1="' + q.bx + '" x2="' + xr.toFixed(1) + '" y1="' + (q.cy + 44) + '" y2="' + (q.cy + 44) + '" class="sd2-dim"/><path d="M' + q.bx + ' ' + (q.cy + 38) + 'v12M' + xr.toFixed(1) + ' ' + (q.cy + 38) + 'v12" class="sd2-dim"/>';
           labs.push({ s: 'r ×' + kTx(kr), x: (q.bx + xr) / 2, y: q.cy + 62, anchor: 'middle', cls: 'is-a' });
-          labs.push({ s: st.tab === 'two' ? 'F ×' + kTx(kF) : 'F', x: xr + 12, y: q.cy - 8 - q.F0 * kF, cls: st.tab === 'two' ? 'is-b' : 'is-note' });
+          labs.push({ s: st.tab === 'two' ? 'F ×' + kTx(kF) : 'F', x: xr - 10, y: q.cy - 12 - q.F0 * kF, anchor: 'end', cls: st.tab === 'two' ? 'is-b' : 'is-note' });
           return { out: out, labs: labs, obj: [xr, q.cy] }; }
       }
     };
@@ -798,7 +798,7 @@
       labs.push({ s: 'now', x: g.sx0 - 10, y: y2 + 4, anchor: 'end', cls: 'is-note', fixed: true });
       labs.push({ s: Y.name + ' ' + ssub2(Y.sym), x: g.sx0, y: g.sy + 20, cls: 'is-y', fixed: true });
       labs.push({ s: '×' + fTxt(f), x: g.sx0 + wNow + 10, y: y2 + 5, cls: 'is-pill', fixed: true });
-      if(f < 1 - 1e-9) labs.push({ s: '1 before', x: g.sx0 + u + 8, y: y2 + bh / 2 + 16, cls: 'is-note', fixed: true });
+      if(f < 1 - 1e-9) labs.push({ s: '1 before', x: g.sx0 + u + 8, y: y2 + bh / 2 + 24, cls: 'is-note', fixed: true });
       return labs;
     }
     function ssub2(s){ return String(s).replace(/_([A-Za-z]+)/, '<tspan class="sd2-sub" dy="3">$1</tspan><tspan dy="-3"></tspan>'); }
