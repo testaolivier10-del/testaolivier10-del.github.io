@@ -137,7 +137,7 @@ async function setState(page, x) {
       else T.atS(T.snapS(x.at));
     }
   }, [TOOL, x]);
-  await page.waitForTimeout(30); await o.settle(page);
+  await page.waitForTimeout(30); await o.settle(page); await page.waitForTimeout(40);
 }
 const ready = R + '-labs text';
 if (o.FIT) {
