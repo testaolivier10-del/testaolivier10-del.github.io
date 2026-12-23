@@ -41,6 +41,21 @@ export function check(data, map) {
     for (const k of ['name', 'short', 'claim', 'origin', 'unit']) if (!c[k] || typeof c[k] !== 'string') errs.push(`${w}: "${k}" is required`);
     if (!Array.isArray(c.assumes) || !c.assumes.length) errs.push(`${w}: say what the model assumes (assumes)`);
     if (!MS.APPLY[c.apply && c.apply.kind]) errs.push(`${w}: unknown apply kind "${c.apply && c.apply.kind}"`);
+    if (c.fails) {
+      const F = c.fails;
+      if (!Array.isArray(F.assume) || F.assume.length !== 4) errs.push(`${w}: fails needs four assumptions`);
+      if (!Array.isArray(F.tags) || F.tags.length !== 4 || F.tags.some(t => t.split(/\s+/).length > 4)) errs.push(`${w}: fails needs four short tags`);
+      if (!Array.isArray(F.wrong) || F.wrong.length !== 4) errs.push(`${w}: fails needs a line for each assumption`);
+      if (!Array.isArray(F.cases) || F.cases.length < 3) errs.push(`${w}: fails needs at least three cases`);
+      const ids = new Set();
+      for (const cs of F.cases || []) {
+        if (ids.has(cs.id)) errs.push(`${w}: fails case ${cs.id} twice`); ids.add(cs.id);
+        if (!(cs.breaks >= 0 && cs.breaks < 4)) errs.push(`${w}: fails case ${cs.id} breaks no listed assumption`);
+        if (!cs.text || !cs.why || /[—–]/.test(cs.text + cs.why)) errs.push(`${w}: fails case ${cs.id} text`);
+        if (/invented/i.test(cs.text) === false && !/\d{4}|Chicago|Los Angeles|Paris|Houston|Tysons|Rio|São Paulo|Lagos|Kibera|Singapore|Bangkok|Noordoostpolder|Alps|Taiwan|US states|Seoul|Vatican|video call|Syria|Kerala|Rohingya|Ghana|Bhutan|Qatar|China|North Korea|South Korea|Japan|Bangladesh|COVID|HIV|United States|Lima|Detroit|Kenya/.test(cs.text)) errs.push(`${w}: fails case ${cs.id} names no real place and is not marked invented`);
+      }
+      if (!c.explore || !c.explore.fit || !c.explore.fail || !Array.isArray(c.explore.c0)) errs.push(`${w}: explore block missing`);
+    }
     if (c.free && c.id !== 'dtm') errs.push(`${w}: only the demographic transition drills are free (spec section 6)`);
     // The model (generated ones are checked in the sweep).
     if (!c.build) {
@@ -104,7 +119,18 @@ export function recheck(p, c, w, errs = []) {
   // Apply.
   const a = p.apply, k = c.apply.kind, s1 = steps.apply;
   if (!s1) push('no apply step');
-  else if (k === 'choice') {
+  else if (a.fig && a.fig.kind === 'scene') {
+    // tools v2 read-the-map step: the zone under A, recomputed from the drawing's own zones
+    const MS = runtime(SLUG).model, z = MS.zoneAt(a.fig.id, { rot: a.fig.rot, widths: a.fig.widths }, a.fig.mark[0], a.fig.mark[1]);
+    if (!z || z.name !== pick(s1)) push(`read the map: A is in ${z && z.name}, keyed ${pick(s1)}`);
+    if (new Set(s1.options).size !== s1.options.length) push('read the map: repeated options');
+    [[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]].forEach(q => { const n = MS.zoneAt(a.fig.id, { rot: a.fig.rot, widths: a.fig.widths }, a.fig.mark[0] + q[0], a.fig.mark[1] + q[1]); if (!n || n.name !== pick(s1)) { if (!MS.zones(a.fig.id, { rot: a.fig.rot }).some(x => x.kind === 'patch' && x.name === pick(s1))) push('read the map: A sits on a zone edge'); } });
+  } else if (c.id === 'rostow' && a.fig && a.fig.kind === 'table') {
+    const v = Object.fromEntries(a.fig.rows.map(r => [r[0], parseFloat(r[1])])), f = v['Workers in farming'], ind = v['Workers in industry'], inv = v['Share of output invested'];
+    const st = f >= 75 ? 1 : f >= 55 ? 2 : f >= 35 ? 3 : f >= 10 ? 4 : 5;
+    if (s1.correct !== st - 1) push(`rostow data ${f}/${ind}/${inv}: stage should be ${st}`);
+    if (Math.abs(f + ind + v['Workers in services'] - 100) > 0.01) push('rostow shares do not add to 100');
+  } else if (k === 'choice') {
     const it = c.apply.pool.find(x => x.right.t === pick(s1));
     if (!it) push('the apply key is not an authored right answer');
     if (a.fig && a.fig.kind === 'map' && Map.check(a.fig.map, base(a.fig.map.base)).length) push('the apply map fails ApHugMap.check');
@@ -152,7 +178,13 @@ export function recheck(p, c, w, errs = []) {
   if (!lim) push('no limits step');
   else {
     const rights = new Set(c.limits.right.map(x => x.t));
-    if (!rights.has(pick(lim))) push('the limits key is not a limit');
+    if (lim.caseId) {
+      // where it fails: the key is the one assumption the case breaks
+      const cs = (c.fails.cases || []).find(x => x.id === lim.caseId);
+      if (!cs) push('unknown fails case');
+      else if (pick(lim) !== c.fails.assume[cs.breaks]) push(`fails case ${cs.id}: key should be "${c.fails.assume[cs.breaks]}"`);
+      if (lim.options.length !== 4 || lim.options.some(o => !c.fails.assume.includes(o))) push('fails options are the four assumptions');
+    } else if (!rights.has(pick(lim))) push('the limits key is not a limit');
     lim.options.forEach((o, i) => { if (i !== lim.correct && rights.has(o)) push('two limits in one question'); });
   }
   return errs;

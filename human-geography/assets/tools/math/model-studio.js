@@ -460,10 +460,20 @@
     Object.keys(extra || {}).forEach(function(k){ o[k] = extra[k]; });
     return o;
   }
-  function pool(r, item){ return M.shuffle(r, item.wrong).slice(0, 3); }
+  /* Three distractors from a pool, picked so the key is neither the longest nor the shortest option every time:
+     one longer than the key where the pool has one, one shorter where it has one, then the rest at random. */
+  function balanced(r, key, list, n){
+    var L = function(o){ return plain(o.t).length; }, k = L(key), rest = M.shuffle(r, list.slice()), out = [];
+    var longer = rest.filter(function(o){ return L(o) > k; }), shorter = rest.filter(function(o){ return L(o) < k; });
+    if(longer.length) out.push(longer[0]);
+    if(shorter.length && out.length < n) out.push(shorter[0]);
+    rest.forEach(function(o){ if(out.length < n && out.indexOf(o) < 0) out.push(o); });
+    return M.shuffle(r, out);
+  }
+  function pool(r, item){ return balanced(r, item.right, item.wrong, 3); }
   function limitsStep(r, ctx){
     var L = ctx.limits, right = r.pick(L.right);
-    var wrong = M.shuffle(r, L.claims.map(function(t){ return { t: t, why: 'That is what the model says, not a limit of it.' }; }).concat(L.wrong)).slice(0, 3);
+    var wrong = balanced(r, right, L.claims.map(function(t){ return { t: t, why: 'That is what the model says, not a limit of it.' }; }).concat(L.wrong), 3);
     return choiceFrom(right, wrong, { key: 'limits', fig: 'build', practice: '1.E', level: 'analyze',
       label: '<b>Find a limit.</b> Which statement is a limitation of this model (' + esc(ctx.name) + ')?' });
   }
@@ -604,7 +614,7 @@
       var R = { t: primate ? 'A primate city: the largest is far bigger than the rest' : 'The rank-size rule: each city is about 1/n of the largest', why: primate ? 'The largest city has ' + thou(pops[0]) + ' thousand people, more than three times the second (' + thou(pops[1]) + ' thousand).' : 'The second city is about half the largest, the third about a third, and so on.' };
       var Wr = [{ t: primate ? 'The rank-size rule: each city is about 1/n of the largest' : 'A primate city: the largest is far bigger than the rest', why: primate ? 'By the rule the second city would be about ' + thou(L / 2) + ' thousand, but it is only ' + thou(pops[1]) + ' thousand.' : 'The largest is only about twice the second, as the rule expects.' },
         { t: 'All the cities are about the same size', why: 'The bars fall from ' + thou(pops[0]) + ' to ' + thou(pops[4]) + ' thousand.' },
-        { t: 'Smaller cities have higher ranks than larger ones', why: 'Rank 1 is the largest city, and size falls as the rank number rises.' }];
+        { t: 'Smaller cities have higher ranks than larger cities do in this country', why: 'Rank 1 is the largest city, and size falls as the rank number rises.' }];
       var k = r.pick([3, 4]), want = C.evaluate({ fn: 'rankSize', args: [L, k] });
       var st2 = numStep('rule', '<b>Now the rule.</b> The largest city has ' + thou(1000 * L) + ' people. By the rank-size rule, how many people would the city ranked ' + k + ' have, in thousands?', want,
         [{ value: L * k, why: 'The rule divides by the rank: the city ranked ' + k + ' has 1/' + k + ' of the largest.' }, { value: L - L / k, why: 'Divide the largest city by the rank; do not subtract.' }, { value: L / (k - 1), why: 'That is the city ranked ' + (k - 1) + '. Divide by ' + k + '.' }], 0, 'thousand');
@@ -618,7 +628,7 @@
         [{ value: p.p1 * p.p2 / p.d, why: 'Square the distance before you divide: d², not d.' }, { value: p.p1 * p.p2 * p.d * p.d, why: 'Divide by the distance squared; interaction falls with distance.' }, { value: p.p1 * p.p2, why: 'You left out the distance. Divide by d².' }], 2, null, 0.01);
       st1.fig = 'build';
       var st2 = choiceFrom({ t: 'It becomes 4 times as large', why: 'Interaction falls with the square of distance, so half the distance gives (1/2)² in the divisor: 4 times the interaction.' },
-        [{ t: 'It doubles', why: 'Distance is squared in the model, so halving it does more than double the interaction.' }, { t: 'It falls by half', why: 'A shorter distance raises interaction; it does not lower it.' }, { t: 'It stays the same', why: 'Distance is in the model, so changing it changes the interaction.' }],
+        [{ t: 'It doubles, because the distance is cut in half', why: 'Distance is squared in the model, so halving it does more than double the interaction.' }, { t: 'It falls by half', why: 'A shorter distance raises interaction; it does not lower it.' }, { t: 'It stays the same', why: 'Distance is in the model, so changing it changes the interaction.' }],
         { key: 'apply2', fig: 'build', practice: '1.D', level: 'apply', label: '<b>And then.</b> A new highway halves the travel distance for Pair ' + p.n + '. What happens to the interaction the model predicts?' });
       return { fig: null, steps: [st1, st2], p: p, say: 'index ' + M.fmt(v, 3) };
     },
@@ -633,10 +643,26 @@
       var near = shipIn > shipOut;
       var st2 = choiceFrom({ t: near ? 'Near the mine, where the raw material is' : 'In the market city', why: near ? 'Shipping the inputs costs $' + thou(shipIn) + ' but the product only $' + thou(shipOut) + ': the process loses weight, so it locates near the raw material.' : 'The inputs cost $' + thou(shipIn) + ' to ship but the product $' + thou(shipOut) + ': the process gains weight, so it locates near the market.' },
         [{ t: near ? 'In the market city' : 'Near the mine, where the raw material is', why: 'Compare the two shipping costs: $' + thou(shipIn) + ' for the inputs and $' + thou(shipOut) + ' for the product.' },
-          { t: 'Halfway between the two', why: 'Least cost theory puts the plant where total transport cost is lowest, here at one end of the route.' },
-          { t: 'Wherever land is most expensive', why: 'The model minimizes costs; expensive land raises them.' }],
+          { t: 'Halfway between the two, so that both trips are short', why: 'Least cost theory puts the plant where total transport cost is lowest, here at one end of the route.' },
+          { t: 'On costly land', why: 'The model minimizes costs; costly land only raises them.' }],
         { key: 'apply2', fig: 'build', practice: '2.C', level: 'analyze', label: '<b>And then.</b> Where does least cost theory expect this plant to locate?' });
       return { fig: null, steps: [st1, st2], losing: losing, D: D, c: c, inW: inW, say: near ? 'near the mine' : 'at the market' };
+    },
+    /* Rostow: an invented country's jobs by sector and its investment rate; which stage are they consistent with. */
+    rostowData: function(r, ctx){
+      var stage = r.int(1, 5), farm, ind, inv;
+      if(stage === 1){ farm = r.int(76, 88); ind = r.int(4, 9); inv = r.int(2, 5); }
+      else if(stage === 2){ farm = r.int(56, 68); ind = r.int(11, 17); inv = r.int(5, 8); }
+      else if(stage === 3){ farm = r.int(36, 48); ind = r.int(22, 30); inv = r.int(12, 18); }
+      else if(stage === 4){ farm = r.int(12, 24); ind = r.int(32, 40); inv = r.int(20, 28); }
+      else { farm = r.int(1, 4); ind = r.int(17, 24); inv = r.int(18, 24); }
+      var serv = 100 - farm - ind, name = r.pick(COUNTRIES), names = ['Traditional society', 'Preconditions for take-off', 'Take-off', 'Drive to maturity', 'High mass consumption'];
+      var why = ['most people farm and little is invested', 'farming still leads, but industry and investment are starting to grow', 'industry grows fast and investment passes 10% of output', 'industry is at its largest share and farming is small', 'almost no one farms and most people work in services, buying goods and services'];
+      var st = { kind: 'choice', key: 'apply', fig: 'apply', practice: '3.B', level: 'apply', fixed: true, options: names, correct: stage - 1,
+        why: names.map(function(n, i){ return i === stage - 1 ? 'Yes. Here ' + why[i] + ': the data are consistent with ' + n.toLowerCase() + '.' : 'Not this one. In ' + n.toLowerCase() + ', ' + why[i] + '; these data show ' + farm + '% in farming, ' + ind + '% in industry and ' + inv + '% invested.'; }),
+        label: '<b>Apply it.</b> Read the table for ' + name + ' (invented). Which of Rostow’s stages are these data most consistent with?' };
+      return { fig: { kind: 'table', cols: ['Measure', 'Value'], rows: [['Workers in farming', farm + '%'], ['Workers in industry', ind + '%'], ['Workers in services', serv + '%'], ['Share of output invested', inv + '%']], caption: name + ' (invented data for practice)' },
+        steps: [st], say: names[stage - 1] };
     },
     /* World system: three invented countries; which fits a tier. Then commodity dependence. */
     worldsystem: function(r, ctx){
@@ -653,20 +679,175 @@
       var st2 = choiceFrom({ t: 'Its income rises and falls with one world price', why: crop.charAt(0).toUpperCase() + crop.slice(1) + ' brings in about $' + M.fmt(one, 3) + ' billion of $' + total + ' billion, so a fall in its price cuts most export income: commodity dependence.' },
         [{ t: 'It has a large and varied industrial base', why: 'One raw material earning ' + share + '% of exports is the opposite of a varied economy.' },
           { t: 'It sets the world price of ' + crop, why: 'A single exporter that depends on one product usually takes the world price; it does not set it.' },
-          { t: 'Its exports are protected from price swings', why: 'Depending on one product makes export income more exposed to price swings, not less.' }],
+          { t: 'Its exports are protected from swings in world prices by its trade partners', why: 'Depending on one product makes export income more exposed to price swings, not less.' }],
         { key: 'apply2', fig: 'apply', practice: '1.D', level: 'apply', label: '<b>And then.</b> In ' + names[tiers.indexOf('periphery')] + ', ' + crop + ' earns ' + share + '% of the country’s $' + total + ' billion in exports (invented). Which risk of commodity dependence does this bring?' });
       return { fig: { kind: 'table', cols: ['Country (invented)', 'Exports from raw materials', 'Average hourly wage', 'High-tech exports'], rows: rows, caption: 'Three invented countries (invented data for practice)' },
         steps: [st1, st2], tiers: tiers, vals: vals, ask: ask, say: names[idx] + ' fits ' + word };
     }
   };
 
+
+  /* ============================================== scenes (tools v2, 2026-12-23)
+     docs/tools-v2-aphug-model-studio-brief.md. The city and farm models drawn as places seen from above, one engine
+     for Explore and for the "read the map" step of Test yourself. A model is a list of zones in a circle of radius 1
+     (the city's edge): rings and wedges { r0, r1, a0, a1 } (angles in degrees, 0 = east, the rail line's side) or
+     patches { x, y, r } (unit coordinates). Each zone has a texture (towers, factories, houses of three sizes, tin
+     roofs, trees, fields, cattle) drawn as many small shapes at seeded spots inside it, so the picture shows what is
+     there and the student reads the model off it. Words never sit inside the drawing: the page lays them over it. */
+  var SZ = {
+    'von-thunen': { rings: [[0, 0.1, 'town', 'Market town'], [0.1, 0.3, 'dairy', 'Market gardening and dairying'], [0.3, 0.5, 'forest', 'Forest (wood and fuel)'], [0.5, 0.75, 'grain', 'Grain and field crops'], [0.75, 1, 'ranch', 'Livestock ranching']], ground: 'plain' },
+    burgess: { rings: [[0, 0.13, 'cbd', 'CBD'], [0.13, 0.32, 'transition', 'Zone in transition (factories)'], [0.32, 0.52, 'working', 'Working-class homes'], [0.52, 0.74, 'middle', 'Middle-class homes'], [0.74, 1, 'commuter', 'Commuter zone']] },
+    hoyt: { core: [0.14, 'cbd', 'CBD'], wedges: [[-22, 22, 'factory', 'Industry and warehouses'], [22, 70, 'working', 'Low-income housing'], [-70, -22, 'working', 'Low-income housing'], [70, 140, 'middle', 'Middle-income housing'], [-140, -70, 'middle', 'Middle-income housing'], [140, 220, 'rich', 'High-income housing']], rail: true, lake: 180 },
+    'latin-american': { core: [0.13, 'cbd', 'CBD'], wedges: [[-18, 18, 'rich', 'Spine and elite housing'], [162, 198, 'factory', 'Disamenity sector']], rings: [[0.13, 0.42, 'middle', 'Zone of maturity'], [0.42, 0.72, 'working', 'Zone of in situ accretion'], [0.72, 1, 'squatter', 'Squatter settlements']], avenue: true },
+    african: { patches: [[-0.13, -0.04, 0.12, 'grid', 'Colonial CBD'], [0.13, -0.03, 0.11, 'market', 'Traditional CBD'], [0, 0.2, 0.1, 'stalls', 'Market zone']], wedges: [[-24, 24, 'factory', 'Mining and manufacturing', 0.26, 0.95]], rings: [[0.26, 0.8, 'working', 'Ethnic and mixed neighborhoods']], sats: [[125, 0.9, 0.1], [205, 0.92, 0.1], [262, 0.9, 0.09]], satName: 'Informal satellite townships', rail: true },
+    'southeast-asian': { sea: true, patches: [[0, 0.56, 0.17, 'port', 'Old colonial port zone'], [0.02, 0.27, 0.15, 'cbd', 'Western and immigrant commerce']], rings: [[0, 0.84, 'middle', null], [0.84, 1, 'fields', 'Market gardening']], sats: [[-160, 0.78, 0.08], [-110, 0.8, 0.08], [-35, 0.78, 0.08], [195, 0.76, 0.07]], satName: 'Squatter settlements' },
+    'multiple-nuclei': { rings: [[0, 1, 'middle', null]], patches: [[0, 0, 0.14, 'cbd', 'Central business district'], [0.24, 0.05, 0.11, 'factory', 'Wholesale and light manufacturing'], [0.62, 0.2, 0.15, 'heavy', 'Heavy industry'], [-0.46, -0.36, 0.12, 'cbd', 'Outlying business district'], [-0.55, 0.46, 0.2, 'rich', 'Residential suburb'], [0.82, -0.5, 0.11, 'factory', 'Industrial suburb']], rail: true, river: true }
+  };
+  var SCENE_IDS = Object.keys(SZ);
+  // the zones of a model in one list: { kind: 'ring' | 'patch', name, tex, r0, r1, a0, a1 | x, y, r }
+  function zones(id, p){
+    p = p || {};
+    var Z = SZ[id], out = [], rot = p.rot || 0, w = p.widths || null;
+    (Z.rings || []).forEach(function(z, i){ var r0 = w ? w[i] : z[0], r1 = w ? w[i + 1] : z[1]; out.push({ kind: 'ring', r0: r0, r1: r1, a0: -180, a1: 180, tex: z[2], name: z[3] }); });
+    if(Z.core) out.push({ kind: 'ring', r0: 0, r1: Z.core[0], a0: -180, a1: 180, tex: Z.core[1], name: Z.core[2], top: true });
+    (Z.wedges || []).forEach(function(z){ out.push({ kind: 'ring', r0: z[4] || (Z.core ? Z.core[0] : 0), r1: z[5] || 1, a0: z[0] + rot, a1: z[1] + rot, tex: z[2], name: z[3], top: true }); });
+    (Z.patches || []).forEach(function(z){ var q = turn(z[0], z[1], rot); out.push({ kind: 'patch', x: q[0], y: q[1], r: z[2], tex: z[3], name: z[4], top: true }); });
+    (Z.sats || []).forEach(function(z){ var a = (z[0] + rot) * D2R; out.push({ kind: 'patch', x: z[1] * Math.cos(a), y: z[1] * Math.sin(a), r: z[2], tex: 'squatter', name: Z.satName, top: true }); });
+    return out;
+  }
+  var D2R = Math.PI / 180;
+  function turn(x, y, deg){ var a = deg * D2R; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }
+  function angIn(a, a0, a1){ var d = ((a - a0) % 360 + 360) % 360; return d <= (a1 - a0) + 1e-9; }
+  // the zone a point falls in: the last listed zone that holds it (wedges and patches sit over rings)
+  function zoneAt(id, p, x, y){
+    var Z = zones(id, p), r = Math.sqrt(x * x + y * y), a = Math.atan2(y, x) / D2R, hit = null;
+    if(SZ[id].sea && y > 0.74) return null;
+    Z.forEach(function(z){ if(z.kind === 'ring' ? r >= z.r0 && r < z.r1 && angIn(a, z.a0, z.a1) : (x - z.x) * (x - z.x) + (y - z.y) * (y - z.y) < z.r * z.r) hit = z; });
+    return hit && hit.name ? hit : hit ? { name: null, tex: hit.tex } : null;
+  }
+  function f1(v){ return Math.round(v * 10) / 10; }
+  function arcPath(cx, cy, R, z){
+    if(z.kind === 'patch') return 'M' + f1(cx + (z.x - z.r) * R) + ' ' + f1(cy + z.y * R) + 'a' + f1(z.r * R) + ' ' + f1(z.r * R) + ' 0 1 0 ' + f1(2 * z.r * R) + ' 0a' + f1(z.r * R) + ' ' + f1(z.r * R) + ' 0 1 0 ' + f1(-2 * z.r * R) + ' 0Z';
+    var full = z.a1 - z.a0 >= 359.9;
+    if(full){ var o = 'M' + f1(cx + z.r1 * R) + ' ' + f1(cy) + 'a' + f1(z.r1 * R) + ' ' + f1(z.r1 * R) + ' 0 1 0 ' + f1(-2 * z.r1 * R) + ' 0a' + f1(z.r1 * R) + ' ' + f1(z.r1 * R) + ' 0 1 0 ' + f1(2 * z.r1 * R) + ' 0Z'; if(z.r0 > 0) o += 'M' + f1(cx + z.r0 * R) + ' ' + f1(cy) + 'a' + f1(z.r0 * R) + ' ' + f1(z.r0 * R) + ' 0 1 1 ' + f1(-2 * z.r0 * R) + ' 0a' + f1(z.r0 * R) + ' ' + f1(z.r0 * R) + ' 0 1 1 ' + f1(2 * z.r0 * R) + ' 0Z'; return o; }
+    var A0 = z.a0 * D2R, A1 = z.a1 * D2R, big = z.a1 - z.a0 > 180 ? 1 : 0;
+    var P = function(r, a){ return f1(cx + r * R * Math.cos(a)) + ' ' + f1(cy + r * R * Math.sin(a)); };
+    return 'M' + P(z.r0, A0) + 'L' + P(z.r1, A0) + 'A' + f1(z.r1 * R) + ' ' + f1(z.r1 * R) + ' 0 ' + big + ' 1 ' + P(z.r1, A1) + 'L' + P(z.r0, A1) + (z.r0 > 0 ? 'A' + f1(z.r0 * R) + ' ' + f1(z.r0 * R) + ' 0 ' + big + ' 0 ' + P(z.r0, A0) : '') + 'Z';
+  }
+  var TEX_FILL = { town: '#E9DCC4', dairy: '#CFE3B0', forest: '#7FA866', grain: '#EED999', ranch: '#D9CFA0', cbd: '#C9CCD3', transition: '#D9C7B8', working: '#E6CFC0', middle: '#E9E2CC', commuter: '#DCE8CC', factory: '#C8C3BB', rich: '#CFE6C9', squatter: '#D8C2A8', grid: '#CBCBD6', market: '#E4C9A3', stalls: '#EFD9A8', port: '#C2CCD6', fields: '#D5E6B8', heavy: '#B9B3AA', plain: '#E6EBCF' };
+  /* The drawn city or plain. o: { W, H, cx, cy, R, rot, widths, seed, ground: true, clip: false }. Returns an svg
+     fragment (groups) to place inside a picture: ground, zone fills, textures, roads, the rail line. */
+  function sceneSvg(id, o){
+    var Z = zones(id, o), cx = o.cx, cy = o.cy, R = o.R, r = M.rng(o.seed || 7), out = [], sea = SZ[id].sea;
+    var clipId = 'msx-c-' + id + '-' + Math.round(cx) + '-' + Math.round(cy);
+    out.push('<clipPath id="' + clipId + '"><circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(R) + '"/></clipPath>');
+    out.push('<g class="msx-zones" clip-path="url(#' + clipId + ')">');
+    Z.forEach(function(z){ out.push('<path class="msx-z t-' + z.tex + '" d="' + arcPath(cx, cy, R, z) + '" fill-rule="evenodd"/>'); });
+    out.push('</g>');
+    // textures: seeded spots inside each zone (a point counts for the top zone at it)
+    var T = [];
+    var step = Math.max(7, R / 15), sz = Math.max(3.2, R / 34);
+    for(var gy = -R; gy <= R; gy += step) for(var gx = -R; gx <= R; gx += step){
+      var jx = gx + (r() - 0.5) * step * 0.8, jy = gy + (r() - 0.5) * step * 0.8, ux = jx / R, uy = jy / R;
+      if(ux * ux + uy * uy > 0.97 || (sea && uy > 0.72)) continue;
+      var hz = zoneAt(id, o, ux, uy), tex = hz ? hz.tex : null; if(!tex) continue;
+      T.push(texture(tex, cx + jx, cy + jy, sz, r));
+    }
+    out.push('<g class="msx-tex">' + T.join('') + '</g>');
+    // roads: main avenues from the center, a ring road; the rail line east; the boulevard opposite
+    var roads = '';
+    [0, 90, 180, 270].forEach(function(a){ var t = (a + (o.rot || 0) + 45) * D2R; roads += 'M' + f1(cx) + ' ' + f1(cy) + 'L' + f1(cx + R * Math.cos(t)) + ' ' + f1(cy + R * Math.sin(t)); });
+    out.push('<path class="msx-road" d="' + roads + '"/>');
+    if(SZ[id].rail){ var ra = (o.rot || 0) * D2R; out.push('<path class="msx-rail" d="M' + f1(cx + R * 0.06 * Math.cos(ra)) + ' ' + f1(cy + R * 0.06 * Math.sin(ra)) + 'L' + f1(cx + R * 1.02 * Math.cos(ra)) + ' ' + f1(cy + R * 1.02 * Math.sin(ra)) + '"/><path class="msx-railt" d="M' + f1(cx + R * 0.06 * Math.cos(ra)) + ' ' + f1(cy + R * 0.06 * Math.sin(ra)) + 'L' + f1(cx + R * 1.02 * Math.cos(ra)) + ' ' + f1(cy + R * 1.02 * Math.sin(ra)) + '"/>'); }
+    if(SZ[id].avenue){ var aa = (o.rot || 0) * D2R; out.push('<path class="msx-avenue" d="M' + f1(cx) + ' ' + f1(cy) + 'L' + f1(cx + R * Math.cos(aa)) + ' ' + f1(cy + R * Math.sin(aa)) + '"/>'); }
+    if(SZ[id].river){ out.push('<path class="msx-river" d="M' + f1(cx + R * 0.2) + ' ' + f1(cy + R * 1.05) + 'Q' + f1(cx + R * 0.45) + ' ' + f1(cy + R * 0.3) + ' ' + f1(cx + R * 1.05) + ' ' + f1(cy + R * 0.25) + '"/>'); }
+    if(sea) out.push('<path class="msx-sea" d="M' + f1(cx - R * 1.2) + ' ' + f1(cy + R * 0.74) + 'Q' + f1(cx) + ' ' + f1(cy + R * 0.7) + ' ' + f1(cx + R * 1.2) + ' ' + f1(cy + R * 0.76) + 'V' + f1(cy + R * 1.3) + 'H' + f1(cx - R * 1.2) + 'Z"/>');
+    if(SZ[id].lake != null && o.lake !== false){ var la = (SZ[id].lake + (o.rot || 0)) * D2R; out.push('<ellipse class="msx-lake" cx="' + f1(cx + R * 1.08 * Math.cos(la)) + '" cy="' + f1(cy + R * 1.08 * Math.sin(la)) + '" rx="' + f1(R * 0.26) + '" ry="' + f1(R * 0.18) + '"/>'); }
+    out.push('<circle class="msx-edge" cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(R) + '"/>');
+    return out.join('');
+  }
+  // one small drawn thing of a texture at (x, y), size s
+  function texture(t, x, y, s, r){
+    var j = function(){ return (r() - 0.5) * s * 0.6; };
+    switch(t){
+      case 'cbd': case 'grid': { var w = s * (1.1 + r() * 0.6), h = s * (1.1 + r() * 0.9); return '<rect class="x-tower" x="' + f1(x - w / 2) + '" y="' + f1(y - h / 2) + '" width="' + f1(w) + '" height="' + f1(h) + '"/><rect class="x-towerl" x="' + f1(x - w / 2 + w * 0.6) + '" y="' + f1(y - h / 2) + '" width="' + f1(w * 0.4) + '" height="' + f1(h) + '"/>'; }
+      case 'factory': case 'heavy': case 'transition': if(t === 'transition' && r() < 0.5) return house(x, y, s * 0.8, 'x-old', j); return '<path class="x-fac" d="M' + f1(x - s) + ' ' + f1(y + s * 0.6) + 'v' + f1(-s * 0.9) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 0.4) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 0.4) + 'l' + f1(s * 0.66) + ' ' + f1(-s * 0.4) + 'v' + f1(s * 1.3) + 'z"/>' + (t === 'heavy' || r() < 0.3 ? '<rect class="x-chim" x="' + f1(x + s * 0.5) + '" y="' + f1(y - s * 1.3) + '" width="' + f1(s * 0.3) + '" height="' + f1(s * 1.2) + '"/>' : '');
+      case 'working': return house(x, y, s * 0.62, 'x-small', j) + house(x + s * 0.8, y + s * 0.5, s * 0.62, 'x-small', j);
+      case 'middle': return house(x, y, s * 0.85, 'x-mid', j);
+      case 'commuter': return r() < 0.55 ? house(x, y, s * 0.9, 'x-mid', j) : tree(x, y, s * 0.7);
+      case 'rich': return r() < 0.5 ? house(x, y, s * 1.15, 'x-big', j) + '<rect class="x-pool" x="' + f1(x + s * 0.7) + '" y="' + f1(y - s * 0.2) + '" width="' + f1(s * 0.5) + '" height="' + f1(s * 0.35) + '" rx="1"/>' : tree(x, y, s * 0.75);
+      case 'squatter': return '<path class="x-tin" d="M' + f1(x - s * 0.5 + j()) + ' ' + f1(y - s * 0.3) + 'h' + f1(s * 0.8) + 'l' + f1(s * 0.15) + ' ' + f1(s * 0.6) + 'h' + f1(-s * 0.9) + 'z"/><path class="x-tin2" d="M' + f1(x + s * 0.3) + ' ' + f1(y + s * 0.1 + j()) + 'h' + f1(s * 0.6) + 'v' + f1(s * 0.5) + 'h' + f1(-s * 0.6) + 'z"/>';
+      case 'market': case 'stalls': return '<rect class="x-stall" x="' + f1(x - s * 0.5) + '" y="' + f1(y - s * 0.35) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/><rect class="x-stall2" x="' + f1(x + s * 0.2) + '" y="' + f1(y) + '" width="' + f1(s * 0.6) + '" height="' + f1(s * 0.5) + '"/>';
+      case 'port': return r() < 0.5 ? '<rect class="x-crate" x="' + f1(x - s * 0.6) + '" y="' + f1(y - s * 0.3) + '" width="' + f1(s * 1.2) + '" height="' + f1(s * 0.5) + '"/>' : '<rect class="x-shed" x="' + f1(x - s * 0.8) + '" y="' + f1(y - s * 0.5) + '" width="' + f1(s * 1.5) + '" height="' + f1(s) + '"/>';
+      case 'town': return house(x, y, s * 0.8, 'x-mid', j);
+      case 'dairy': return r() < 0.5 ? '<rect class="x-plot" x="' + f1(x - s * 0.7) + '" y="' + f1(y - s * 0.4) + '" width="' + f1(s * 1.2) + '" height="' + f1(s * 0.8) + '"/>' : cow(x, y, s * 0.55);
+      case 'forest': return tree(x + j(), y + j(), s * 0.9) + tree(x + s * 0.6, y + s * 0.5, s * 0.75);
+      case 'grain': case 'fields': return '<path class="x-row" d="M' + f1(x - s) + ' ' + f1(y - s * 0.3) + 'h' + f1(s * 1.8) + 'M' + f1(x - s) + ' ' + f1(y + s * 0.2) + 'h' + f1(s * 1.8) + '"/>';
+      case 'ranch': return r() < 0.35 ? cow(x + j(), y + j(), s * 0.6) : '<path class="x-grass" d="M' + f1(x) + ' ' + f1(y) + 'l' + f1(-s * 0.25) + ' ' + f1(-s * 0.5) + 'M' + f1(x) + ' ' + f1(y) + 'l' + f1(s * 0.25) + ' ' + f1(-s * 0.5) + '"/>';
+    }
+    return '';
+  }
+  function house(x, y, s, cls, j){ var dx = j(), dy = j(); return '<rect class="x-h ' + cls + '" x="' + f1(x - s / 2 + dx) + '" y="' + f1(y - s / 2 + dy) + '" width="' + f1(s) + '" height="' + f1(s * 0.8) + '"/><path class="x-roof" d="M' + f1(x - s / 2 + dx) + ' ' + f1(y - s / 2 + dy) + 'L' + f1(x + s / 2 + dx) + ' ' + f1(y + s * 0.3 + dy) + '"/>'; }
+  function tree(x, y, s){ return '<circle class="x-tree" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(s * 0.55) + '"/>'; }
+  function cow(x, y, s){ return '<ellipse class="x-cow" cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(s * 0.9) + '" ry="' + f1(s * 0.5) + '"/><circle class="x-cowh" cx="' + f1(x + s * 0.85) + '" cy="' + f1(y - s * 0.2) + '" r="' + f1(s * 0.3) + '"/>'; }
+
+  /* Read the map: an invented city (or plain) drawn by the model, turned and resized for each problem; A marks one
+     zone. The student names what the model expects there. */
+  var READ_Q = { 'von-thunen': 'This invented farming region around one market town is drawn as the von Thünen model expects. What does the model expect at A?' };
+  function readStep(r, ctx){
+    var id = ctx.id, rot = SZ[id].wedges || SZ[id].patches ? r.pick([0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]) : 0, widths = null;
+    if(SZ[id].rings && !SZ[id].core && !SZ[id].wedges && !SZ[id].patches){ var base = SZ[id].rings.map(function(z){ return z[0]; }).concat([1]); widths = base.map(function(v, i){ return i === 0 || i === base.length - 1 ? v : r1(v + (r() - 0.5) * 0.06); }); }
+    var p = { rot: rot, widths: widths }, Z = zones(id, p).filter(function(z){ return z.name && z.name !== 'CBD' && z.name !== 'Market town'; });
+    var names = []; Z.forEach(function(z){ if(names.indexOf(z.name) < 0) names.push(z.name); });
+    var want, pt = null, tries = 0;
+    for(var wi = 0; wi < 6 && !pt; wi++){ want = r.pick(names); pt = spotFor(want); }
+    if(!pt) throw new Error('model-studio: no clear spot in ' + id);
+    function spotFor(want){ var pt = null, tries = 0;
+    // a spot well inside the zone: the same zone a little way off in every direction (patches: near their middle)
+    var zw = Z.filter(function(z){ return z.name === want; }), zp = zw[Math.floor(r() * zw.length)];
+    if(zp.kind === 'patch') pt = [r1(zp.x + (r() - 0.5) * zp.r * 0.5), r1(zp.y + (r() - 0.5) * zp.r * 0.5)];
+    while(!pt && tries++ < 600){ var a = r() * 2 * Math.PI, d = Math.sqrt(r()) * 0.93, x = r1(d * Math.cos(a)), y = r1(d * Math.sin(a)), z = zoneAt(id, p, x, y); if(z && z.name === want){
+        var ok = [[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]].every(function(q){ var w = zoneAt(id, p, x + q[0], y + q[1]); return w && w.name === want; }); if(ok) pt = [x, y]; } }
+    if(pt && (!zoneAt(id, p, pt[0], pt[1]) || zoneAt(id, p, pt[0], pt[1]).name !== want)) pt = null;
+    return pt; }
+    var others = M.shuffle(r, names.filter(function(n){ return n !== want; })).slice(0, 3);
+    var why = function(n){ return WHY_ZONE[id] && WHY_ZONE[id][n] || n + ' is elsewhere on this drawing.'; };
+    var step = choiceFrom({ t: want, why: why(want) }, others.map(function(n){ return { t: n, why: 'Not at A. ' + why(n) }; }), { key: 'apply', fig: 'read', practice: '2.B', level: 'apply',
+      label: '<b>Read the map.</b> ' + (READ_Q[id] || 'This invented city is drawn as the ' + ctx.name.replace(/ model$/, '') + ' model expects, turned to fit its site. What does the model expect at A?') });
+    return { fig: { kind: 'scene', id: id, rot: rot, widths: widths, seed: 3 + Math.floor(r() * 9), mark: [r1(pt[0]), r1(pt[1])] }, steps: [step], say: want + ' at A' };
+  }
+  function r1(v){ return Math.round(v * 100) / 100; }
+  // why each zone sits where it does (said when it is the answer, or when it is picked by mistake)
+  var WHY_ZONE = {
+    'von-thunen': { 'Market gardening and dairying': 'Vegetables and milk spoil fast and are heavy to cart, so they are grown in the ring next to the market.', 'Forest (wood and fuel)': 'Wood is heavy and needed in town every day, so in von Thünen’s day the forest ring came second.', 'Grain and field crops': 'Grain keeps well and is lighter for its value than wood, so it grows in the third ring.', 'Livestock ranching': 'Animals walk to market, so grazing takes the cheap, far land in the outer ring.' },
+    burgess: { 'Zone in transition (factories)': 'The ring next to the CBD mixes factories and old crowded housing, where newcomers arrive first.', 'Working-class homes': 'The second ring holds small homes of workers who walk to the factories nearby.', 'Middle-class homes': 'The third ring has larger homes of people who can pay to travel farther.', 'Commuter zone': 'The outer ring is suburbs and towns of people who commute in by rail or car.' },
+    hoyt: { 'Industry and warehouses': 'Industry follows the rail line out from the center in its own wedge.', 'Low-income housing': 'Low-income homes lie in the wedges beside the industrial wedge, near the jobs and the noise.', 'Middle-income housing': 'Middle-income homes lie between the low-income and high-income wedges.', 'High-income housing': 'High-income homes grow outward in the wedge farthest from industry, along a boulevard toward the lake.' },
+    'latin-american': { 'Spine and elite housing': 'A wide avenue runs out from the CBD with offices, shops and the homes of the wealthy along it.', 'Disamenity sector': 'The poorest wedge, often along a river or rail line, with the worst housing and few services.', 'Zone of maturity': 'The ring next to the center holds older, solid homes with services.', 'Zone of in situ accretion': 'The middle ring is a mix of homes still being built and improved.', 'Squatter settlements': 'The outer ring holds informal settlements on the city’s edge, with the fewest services.' },
+    african: { 'Colonial CBD': 'The colonial CBD has a grid of streets and offices, left from colonial rule.', 'Traditional CBD': 'The traditional CBD has winding streets and older shops, beside the colonial one.', 'Market zone': 'A market zone of stalls and open-air trading lies near the centers.', 'Ethnic and mixed neighborhoods': 'A ring of neighborhoods, many settled by one ethnic group, surrounds the centers.', 'Mining and manufacturing': 'Mines and factories lie in a wedge along the rail line.', 'Informal satellite townships': 'Informal townships lie beyond the city’s edge.' },
+    'southeast-asian': { 'Old colonial port zone': 'The model is focused on the old colonial port at the waterfront.', 'Western and immigrant commerce': 'Western and immigrant commercial streets lie just inland of the port.', 'Squatter settlements': 'Squatter settlements are scattered at the city’s edge.', 'Market gardening': 'A band of market gardens lies just beyond the city.' },
+    'multiple-nuclei': { 'Central business district': 'The old center where the main roads meet.', 'Wholesale and light manufacturing': 'Beside the CBD, along the rail line, where goods move in and out.', 'Heavy industry': 'Heavy industry sits by the river port and rail, away from the wealthy suburb.', 'Outlying business district': 'A second center of shops and offices away from the CBD.', 'Residential suburb': 'A suburb of homes on the quiet side, away from industry.', 'Industrial suburb': 'An industrial suburb out along the rail line, beyond the city.' }
+  };
+
+  /* Where it fails: a real case (or an invented one, labeled so) against the model's assumptions. Each case breaks
+     exactly one of the four (the validator checks the data shape; the authored list is in needs-author hug-lean2-v2). */
+  function failsStep(r, ctx){
+    var F = ctx.fails, c = r.pick(F.cases), opts = F.assume.map(function(a, i){ return { t: a, why: i === c.breaks ? c.why : F.wrong && F.wrong[i] ? F.wrong[i] : 'The case does not break this assumption.' }; });
+    var right = opts[c.breaks], wrong = opts.filter(function(o, i){ return i !== c.breaks; });
+    var st = choiceFrom(right, wrong.map(function(w){ return { t: w.t, why: 'Not this one. ' + w.why }; }), { key: 'limits', fig: 'build', practice: '1.E', level: 'analyze',
+      label: '<b>Where it fails.</b> ' + c.text + ' Which assumption of the ' + ctx.name.replace(/^Wallerstein’s |^Rostow’s |^Ravenstein’s /, '') + ' does this case break?' });
+    st.caseId = c.id;
+    return st;
+  }
+
   /* A problem for ApHugTools.drill. */
   function generate(r, ctx, type){
     var model = buildModel(r, ctx);
     var build = { kind: 'model', key: 'build', fig: 'build', practice: '1.A', level: 'apply', model: model,
       label: '<b>Build it.</b> ' + esc(ctx.name) + ': put each piece in its place.' + (model.pieces.length > model.slots.length ? ' Some pieces do not belong.' : '') };
-    var ap = APPLY[ctx.apply.kind](r, ctx, model);
-    var lim = limitsStep(r, ctx);
+    // the drawn models alternate the old authored case with reading a freshly drawn map; models with real cases
+    // alternate the old limit question with "where it fails"
+    var u = r(), ap = ctx.apply.kind === 'choice' && SZ[ctx.id] && u < 0.6 ? readStep(r, ctx) : ctx.id === 'rostow' && u < 0.65 ? APPLY.rostowData(r, ctx) : APPLY[ctx.apply.kind](r, ctx, model);
+    var lim = ctx.fails && r() < 0.65 ? failsStep(r, ctx) : limitsStep(r, ctx);
     var steps = [build].concat(ap.steps, [lim]);
     var keyText = model.slots.map(function(s, i){ return Mdl().slotName(model, i) + ': ' + plain(Mdl().pieceText(model, model.key[s.id])); }).join('; ');
     var lt = lim.options[lim.correct];
@@ -674,11 +855,11 @@
       ctx: ctx.id, topic: ctx.topic, type: (ctx.types || [ctx.id])[0], title: ctx.name, apply: ap,
       text: '<p><b>' + esc(ctx.name) + '.</b> Build the model, apply it to a case, then find one of its limits.</p>',
       steps: steps,
-      figs: { build: { kind: 'model', figure: ctx.figure || null }, apply: ap.fig },
+      figs: { build: { kind: 'model', figure: ctx.figure || null }, apply: ap.fig, read: ap.fig },
       solution: ['<b>The model.</b> ' + esc(keyText) + '.', '<b>The case.</b> ' + esc(ap.say.charAt(0).toUpperCase() + ap.say.slice(1)) + '.', '<b>A limit.</b> ' + esc(lt) + '.']
     };
   }
 
   var TYPES = ['dtm', 'epidemiological', 'malthus', 'ravenstein', 'diffusion', 'boundaries', 'von-thunen', 'bid-rent', 'rank-size', 'gravity', 'central-place', 'burgess', 'hoyt', 'multiple-nuclei', 'galactic', 'latin-american', 'southeast-asian', 'african', 'least-cost', 'rostow', 'world-system'];
-  M.register('modelStudio', { TYPES: TYPES, generate: generate, buildModel: buildModel, figure: figure, figureIds: Object.keys(FIGS), overlaps: overlaps, APPLY: APPLY, GEN: GEN, limitsStep: limitsStep, W: W, H: H });
+  M.register('modelStudio', { SZ: SZ, SCENE_IDS: SCENE_IDS, zones: zones, zoneAt: zoneAt, sceneSvg: sceneSvg, texture: texture, arcPath: arcPath, readStep: readStep, failsStep: failsStep, WHY_ZONE: WHY_ZONE, balanced: balanced, TYPES: TYPES, generate: generate, buildModel: buildModel, figure: figure, figureIds: Object.keys(FIGS), overlaps: overlaps, APPLY: APPLY, GEN: GEN, limitsStep: limitsStep, W: W, H: H });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -149,8 +149,84 @@
      {
       "t": "It was built from the history of Sub-Saharan Africa",
       "why": "It was built mostly from European and North American history, which is why it fits some other places less well."
+     },
+     {
+      "t": "It says birth rates fall first and death rates only fall much later on",
+      "why": "The model has death rates fall first; birth rates follow."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Death rates fall first, then birth rates",
+     "Every country follows England’s pace",
+     "Industry and cities bring births down",
+     "The model ends with low, even rates"
+    ],
+    "tags": [
+     "Deaths fall first",
+     "England's pace",
+     "Industry cuts births",
+     "Ends low and even"
+    ],
+    "wrong": [
+     "That one breaks when birth rates fall before death rates.",
+     "That one breaks when a country moves through the stages much faster.",
+     "That one breaks when births fall in a mostly rural, farming country.",
+     "That one breaks when deaths stay above births for years."
+    ],
+    "cases": [
+     {
+      "id": "japan",
+      "text": "Japan has had more deaths than births every year since the mid 2000s.",
+      "breaks": 3,
+      "why": "Deaths stay above births, which the original four stages do not show (some add a stage 5). The model ends with low, even rates."
+     },
+     {
+      "id": "fast",
+      "text": "In many countries after 1950, death rates fell within a few decades thanks to vaccines and antibiotics from abroad.",
+      "breaks": 1,
+      "why": "The death rate fell far faster than England’s did over two centuries. The model follows England’s pace."
+     },
+     {
+      "id": "bangladesh",
+      "text": "Bangladesh’s fertility fell from more than 6 children per woman in the early 1970s to about 2 by the late 2010s, while most people still lived in rural areas.",
+      "breaks": 2,
+      "why": "Births fell before the country became mostly urban and industrial. The model ties the fall to industry and cities."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Stage 1",
+     "Stage 2",
+     "Stage 3",
+     "Stage 4",
+     "Stage 5"
+    ],
+    "c0": [
+     "Demographic transition",
+     "deaths fall first",
+     "births follow"
+    ],
+    "fit": {
+     "place": "England and Wales",
+     "note": "1750 to 1950",
+     "c": [
+      "England, Wales",
+      "deaths fell first",
+      "births later"
+     ]
+    },
+    "fail": {
+     "place": "Japan",
+     "note": "Deaths above births",
+     "c": [
+      "Japan, mid 2000s on",
+      "more deaths than births",
+      "no stage for that"
+     ]
+    }
    }
   },
   {
@@ -275,8 +351,83 @@
      {
       "t": "It describes changes in birth rates",
       "why": "That is the demographic transition model; this one is about causes of death."
+     },
+     {
+      "t": "It says chronic diseases fade first and infections become the main killers",
+      "why": "The order is the other way: infections fade and chronic diseases rise."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Infectious diseases fade away for good",
+     "Everyone in a country moves through it together",
+     "Chronic diseases become the main killers",
+     "Medicine, not daily life, decides the stage"
+    ],
+    "tags": [
+     "Infections fade",
+     "Everyone together",
+     "Chronic disease leads",
+     "Medicine decides"
+    ],
+    "wrong": [
+     "That one breaks when an infectious disease comes back as a big killer.",
+     "That one breaks when groups in one country are at very different stages.",
+     "That one breaks when infections stay the main cause of death.",
+     "That one breaks when diet and habits drive the change."
+    ],
+    "cases": [
+     {
+      "id": "covid",
+      "text": "In 2020 and 2021, COVID-19, an infectious disease, was one of the leading causes of death in many rich countries.",
+      "breaks": 0,
+      "why": "An infectious disease came back as a major killer. The model has infections fade away for good."
+     },
+     {
+      "id": "hiv",
+      "text": "In the 1990s and 2000s, HIV/AIDS cut life expectancy in parts of Southern Africa by many years.",
+      "breaks": 0,
+      "why": "An infectious disease returned and shortened lives. The model has infections fade away for good."
+     },
+     {
+      "id": "gap",
+      "text": "In the United States, life expectancy differs by more than ten years between some richer and poorer counties.",
+      "breaks": 1,
+      "why": "Groups in one country are at very different points. The model treats a country as moving through the stages together."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Stage 1",
+     "Stage 2",
+     "Stage 3",
+     "Stage 4"
+    ],
+    "c0": [
+     "Omran, 1971",
+     "infections fade",
+     "chronic disease leads"
+    ],
+    "fit": {
+     "place": "Japan",
+     "note": "Life expectancy about 84",
+     "c": [
+      "Japan, 2023",
+      "about 84 years",
+      "stage 4"
+     ]
+    },
+    "fail": {
+     "place": "COVID-19",
+     "note": "Infection returns",
+     "c": [
+      "COVID-19, 2020",
+      "infection returns",
+      "stages fail"
+     ]
+    }
    }
   },
   {
@@ -421,6 +572,10 @@
      {
       "t": "He said population can never fall",
       "why": "Malthus said checks such as famine and disease do bring population down."
+     },
+     {
+      "t": "He said food supply would always grow faster than the population could ever grow",
+      "why": "Malthus said the opposite: population grows faster than food."
      }
     ]
    }
@@ -567,8 +722,82 @@
      {
       "t": "It says migrants never return home",
       "why": "One of his laws is that every flow has a counterflow."
+     },
+     {
+      "t": "It says most migrants travel to another continent and almost never move nearby",
+      "why": "Ravenstein said most migrants move a short distance."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Most migrants move only a short distance",
+     "Most people move for economic reasons",
+     "Each flow has a counterflow",
+     "Rural people migrate more than city people"
+    ],
+    "tags": [
+     "Short moves",
+     "Economic reasons",
+     "Counterflows",
+     "Rural people move"
+    ],
+    "wrong": [
+     "That one breaks when most migrants travel very far.",
+     "That one breaks when people move for safety, not jobs.",
+     "That one breaks when people move one way with almost no one moving back.",
+     "That one breaks when city people move more than rural people."
+    ],
+    "cases": [
+     {
+      "id": "syria",
+      "text": "From 2011, millions of Syrians fled war, many to neighboring Türkiye, Lebanon and Jordan.",
+      "breaks": 1,
+      "why": "They moved for safety, not for jobs. Ravenstein said most people move for economic reasons."
+     },
+     {
+      "id": "kerala",
+      "text": "Since the 1970s, many workers from Kerala, India, have flown straight to jobs in Gulf cities such as Dubai, thousands of km away.",
+      "breaks": 0,
+      "why": "They travel very far in one move. Ravenstein said most migrants move a short way."
+     },
+     {
+      "id": "rohingya",
+      "text": "In 2017, more than 700,000 Rohingya fled Myanmar for Bangladesh, and almost none moved back the other way.",
+      "breaks": 2,
+      "why": "A huge flow had almost no counterflow. Ravenstein said each flow has a counterflow."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Big city",
+     "Town",
+     "Village"
+    ],
+    "c0": [
+     "Ravenstein, 1885",
+     "short moves, steps",
+     "a counterflow"
+    ],
+    "fit": {
+     "place": "England, 1880s",
+     "note": "Short moves",
+     "c": [
+      "England, 1881 census",
+      "most moves short",
+      "fits the laws"
+     ]
+    },
+    "fail": {
+     "place": "Syria, from 2011",
+     "note": "Fleeing war",
+     "c": [
+      "Syria, from 2011",
+      "fleeing war",
+      "not economic"
+     ]
+    }
    }
   },
   {
@@ -715,7 +944,7 @@
       },
       "wrong": [
        {
-        "t": "Contagious",
+        "t": "Contagious spread",
         "why": "Contagious diffusion spreads to nearby places in turn; this one jumps from city to city."
        },
        {
@@ -1118,6 +1347,10 @@
      {
       "t": "Antecedent boundaries are drawn after settlement",
       "why": "Antecedent boundaries come before most settlement; subsequent ones come after."
+     },
+     {
+      "t": "A relict boundary is one that is still guarded and enforced by both countries",
+      "why": "A relict boundary no longer works as a boundary."
      }
     ]
    }
@@ -1230,7 +1463,7 @@
       },
       "wrong": [
        {
-        "t": "Farmers still pay to move crops to market",
+        "t": "Farmers still pay to move their crops to the market town nearby",
         "why": "That is the model’s main idea, so it supports the rings."
        },
        {
@@ -1273,7 +1506,7 @@
         "why": "A cheaper route changes the cost of distance in one direction, so the circles bend."
        },
        {
-        "t": "All farming moves to the river mouth",
+        "t": "All farming moves down to the mouth of the river, by the sea",
         "why": "There is still one market; the river only lowers the cost of reaching it."
        }
       ]
@@ -1311,8 +1544,90 @@
      {
       "t": "It assumes many market towns",
       "why": "It assumes one market town, which is one of its limits."
+     },
+     {
+      "t": "It says the most perishable crops are grown in the ring farthest from the market",
+      "why": "Perishable crops are grown nearest the market."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "The land is flat and the same everywhere",
+     "Transport costs the same in every direction",
+     "There is one market for everything",
+     "Transport is slow, so distance costs a lot"
+    ],
+    "tags": [
+     "Flat, even land",
+     "Same cost every way",
+     "One market",
+     "Slow transport"
+    ],
+    "wrong": [
+     "That one breaks when the land differs: hills, marsh or poor soil in one part.",
+     "That one breaks when one direction is cheaper, such as along a river or a road.",
+     "That one breaks when farmers can sell in more than one market town.",
+     "That one breaks when fast, cheap transport makes distance matter little."
+    ],
+    "cases": [
+     {
+      "id": "kenya",
+      "text": "Roses grown near Lake Naivasha, Kenya, are flown overnight to flower auctions in the Netherlands, more than 6,000 km away.",
+      "breaks": 3,
+      "why": "Air freight is fast and cheap for something as valuable as roses, so distance hardly matters. The model assumes slow, costly transport."
+     },
+     {
+      "id": "river",
+      "text": "On an invented plain, a river runs east from the market town, and barges carry crops along it for a third of the cost by road.",
+      "breaks": 1,
+      "why": "Transport is cheaper along the river, so the rings stretch out along it. The model assumes the same cost in every direction."
+     },
+     {
+      "id": "hills",
+      "text": "On an invented plain, steep hills and a marsh lie just north of the market town.",
+      "breaks": 0,
+      "why": "The land is not the same everywhere, so the rings bend around the hills and marsh. The model assumes a flat, even plain."
+     },
+     {
+      "id": "second",
+      "text": "On an invented plain, a second market town grows 30 km west of the first, and farms near it sell there.",
+      "breaks": 2,
+      "why": "Two markets give two sets of rings that meet in the middle. The model assumes one market."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Market town",
+     "Dairy, vegetables",
+     "Forest",
+     "Grain",
+     "Ranching"
+    ],
+    "c0": [
+     "Von Thünen, 1826",
+     "one market, flat land",
+     "rings by distance"
+    ],
+    "fit": {
+     "place": "Montevideo, Uruguay",
+     "note": "Coast: half rings",
+     "c": [
+      "Montevideo",
+      "1973 study",
+      "rough half rings"
+     ]
+    },
+    "fail": {
+     "place": "Lake Naivasha, Kenya",
+     "note": "Roses flown to Europe",
+     "c": [
+      "Kenya's roses",
+      "flown 6,000+ km",
+      "fast transport"
+     ]
+    }
    }
   },
   {
@@ -1462,6 +1777,10 @@
      {
       "t": "It says housing outbids shops at the CBD",
       "why": "Shops and offices outbid housing at the center."
+     },
+     {
+      "t": "It says land closest to the CBD is the cheapest land in the whole city",
+      "why": "Land at the CBD costs the most: every use bids for access."
      }
     ]
    }
@@ -1624,8 +1943,87 @@
      {
       "t": "It says population does not matter",
       "why": "Population is in the model: bigger places interact more."
+     },
+     {
+      "t": "It says two cities interact more the farther apart they are from each other",
+      "why": "Interaction falls as distance grows."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Bigger places draw more interaction",
+     "Interaction falls as distance grows",
+     "Borders and languages do not block movement",
+     "Travel costs the same per km everywhere"
+    ],
+    "tags": [
+     "Bigger draws more",
+     "Distance cuts it",
+     "No barriers",
+     "Even travel cost"
+    ],
+    "wrong": [
+     "That one breaks when a small place draws far more than its size.",
+     "That one breaks when distance stops mattering, such as on a video call.",
+     "That one breaks when a border, a war or a language cuts interaction.",
+     "That one breaks when some routes are far cheaper or faster per km."
+    ],
+    "cases": [
+     {
+      "id": "korea",
+      "text": "Seoul and Pyongyang are large cities about 195 km apart, yet almost no one travels between them across the closed border.",
+      "breaks": 2,
+      "why": "The closed border stops nearly all interaction. The model assumes nothing blocks movement."
+     },
+     {
+      "id": "vatican",
+      "text": "Vatican City, with only about 800 residents, draws millions of visitors a year.",
+      "breaks": 0,
+      "why": "A tiny place draws far more than its size. The model assumes bigger places draw more."
+     },
+     {
+      "id": "video",
+      "text": "A video call between two people costs the same whether they live across the street or across the world.",
+      "breaks": 1,
+      "why": "For a video call distance does not matter. The model assumes interaction falls with distance."
+     },
+     {
+      "id": "flight",
+      "text": "A cheap direct flight links two invented cities 2,000 km apart, while a mountain road between two nearer ones takes all day.",
+      "breaks": 3,
+      "why": "Travel is far cheaper per km on some routes. The model assumes the same cost per km."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "City",
+     "Interaction"
+    ],
+    "c0": [
+     "Gravity model",
+     "P1 × P2 ÷ d²",
+     "big and near interact"
+    ],
+    "fit": {
+     "place": "Toronto and Montreal",
+     "note": "Heavy traffic",
+     "c": [
+      "Toronto, Montreal",
+      "big, about 500 km",
+      "much traffic"
+     ]
+    },
+    "fail": {
+     "place": "Seoul and Pyongyang",
+     "note": "Closed border",
+     "c": [
+      "Seoul, Pyongyang",
+      "closed border",
+      "almost no traffic"
+     ]
+    }
    }
   },
   {
@@ -1770,8 +2168,89 @@
      {
       "t": "It says market areas overlap and leave gaps",
       "why": "Christaller used hexagons because they fit together with no gaps or overlaps."
+     },
+     {
+      "t": "It says every place offers every good, so no one travels to a larger place",
+      "why": "Higher-order goods are found only in larger places."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "The land is flat, with no mountains or rivers",
+     "People are spread evenly across the land",
+     "Travel is slow and costly, so trips are short",
+     "Shops sell only to people who come in person"
+    ],
+    "tags": [
+     "Flat land",
+     "People spread evenly",
+     "Short trips",
+     "Shop in person"
+    ],
+    "wrong": [
+     "That one breaks when mountains or rivers bend where places can grow.",
+     "That one breaks when people crowd into one part of the region.",
+     "That one breaks when fast, cheap travel makes long trips easy.",
+     "That one breaks when goods can be bought without a trip, such as online."
+    ],
+    "cases": [
+     {
+      "id": "polder",
+      "text": "In the Noordoostpolder, Netherlands, village shops planned in the 1940s closed as cars let people drive to the main town, Emmeloord.",
+      "breaks": 2,
+      "why": "Cars made long trips easy, so people skipped the village shops. The model assumes slow travel and short trips."
+     },
+     {
+      "id": "online",
+      "text": "A family in an invented village orders shoes online, and they arrive from a warehouse 300 km away.",
+      "breaks": 3,
+      "why": "The good was bought without a trip to any central place. The model assumes people come in person."
+     },
+     {
+      "id": "alps",
+      "text": "In the Swiss Alps, towns line up along narrow valleys instead of forming a lattice of hexagons.",
+      "breaks": 0,
+      "why": "Mountains decide where towns can grow. The model assumes flat land."
+     },
+     {
+      "id": "coast",
+      "text": "In an invented region, most people live along the coast and few live inland.",
+      "breaks": 1,
+      "why": "People are not spread evenly, so market areas cannot be equal hexagons. The model assumes an even spread of people."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "City",
+     "Town",
+     "Village",
+     "Market area"
+    ],
+    "c0": [
+     "Christaller, 1933",
+     "flat land, even spread",
+     "hexagons"
+    ],
+    "fit": {
+     "place": "Noordoostpolder, 1940s",
+     "note": "Emmeloord in the center",
+     "c": [
+      "Noordoostpolder",
+      "a planned town, villages",
+      "close to the model"
+     ]
+    },
+    "fail": {
+     "place": "Noordoostpolder, later",
+     "note": "Cars to Emmeloord",
+     "c": [
+      "Same polder, later",
+      "cars",
+      "village shops closed"
+     ]
+    }
    }
   },
   {
@@ -1877,7 +2356,7 @@
       },
       "wrong": [
        {
-        "t": "As full circles out into the lake",
+        "t": "As full circles running out across the lake past the shoreline",
         "why": "Homes and factories cannot be built in the lake."
        },
        {
@@ -1916,7 +2395,7 @@
         "why": "A strong CBD at the center fits the model."
        },
        {
-        "t": "Newcomers still find housing near the center",
+        "t": "Newcomers to the city still find their first housing near the center",
         "why": "That fits the zone in transition."
        },
        {
@@ -1968,8 +2447,90 @@
      {
       "t": "It shows land use in wedges along roads",
       "why": "That is Hoyt’s sector model."
+     },
+     {
+      "t": "It puts the commuter zone right next to the CBD and the factories at the edge",
+      "why": "The commuter zone is the outer ring; factories sit next to the CBD."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "The land is flat, with no lakes or hills",
+     "The city grows outward from one center",
+     "Newcomers move in next to the center",
+     "Most people travel by foot, tram or train"
+    ],
+    "tags": [
+     "Flat land",
+     "One center",
+     "Newcomers at center",
+     "No cars yet"
+    ],
+    "wrong": [
+     "That one breaks when a lake, a river or hills block growth on one side.",
+     "That one breaks when the city has several centers of its own.",
+     "That one breaks when new arrivals settle at the edge, not near the center.",
+     "That one breaks when cars and highways let homes spread anywhere."
+    ],
+    "cases": [
+     {
+      "id": "chicago",
+      "text": "Chicago lies on the shore of Lake Michigan, so the city cannot grow east of its center.",
+      "breaks": 0,
+      "why": "The lake blocks one side, so the rings become half rings. The model assumes flat land with no barriers."
+     },
+     {
+      "id": "la",
+      "text": "Los Angeles has many centers, such as downtown, Hollywood and Century City, each with its own offices and shops.",
+      "breaks": 1,
+      "why": "Growth comes from many centers, not rings around one. The model assumes one center."
+     },
+     {
+      "id": "lima",
+      "text": "From the 1950s on, many new arrivals from the countryside to Lima, Peru, built homes on the desert at the city’s edge.",
+      "breaks": 2,
+      "why": "The newcomers settled at the edge, not in the zone next to the center. The model assumes they move in next to the center."
+     },
+     {
+      "id": "detroit",
+      "text": "After 1950, cars and new highways let many middle-class families in Detroit move to suburbs that no tram or train reached.",
+      "breaks": 3,
+      "why": "Cars let homes spread wherever a road went. The model was drawn for a city of walking, trams and trains."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "CBD",
+     "Transition",
+     "Working class",
+     "Middle class",
+     "Commuters"
+    ],
+    "c0": [
+     "Burgess, 1925",
+     "flat land, one center",
+     "rings by distance"
+    ],
+    "fit": {
+     "place": "Chicago, 1920s",
+     "note": "Lake Michigan",
+     "c": [
+      "Chicago, 1920s",
+      "Lake Michigan",
+      "half rings"
+     ]
+    },
+    "fail": {
+     "place": "Los Angeles",
+     "note": "Many centers",
+     "c": [
+      "Los Angeles",
+      "many centers",
+      "rings fail"
+     ]
+    }
    }
   },
   {
@@ -2104,7 +2665,7 @@
         "why": "Industry and low-income housing grow along the rail line."
        },
        {
-        "t": "In an even ring around the CBD",
+        "t": "In an even ring of homes all around the CBD",
         "why": "Even rings are the concentric zone model."
        },
        {
@@ -2121,7 +2682,7 @@
       },
       "wrong": [
        {
-        "t": "A wedge of high-income housing",
+        "t": "A wedge of high-income housing out along the boulevard and lake",
         "why": "High-income housing grows away from industry."
        },
        {
@@ -2161,6 +2722,78 @@
       "why": "High-income housing grows away from industry."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Growth follows the main transport routes",
+     "Each income group grows out in its own wedge",
+     "The wealthy live far from industry",
+     "The city has one main center"
+    ],
+    "tags": [
+     "Along transport",
+     "Wedges by income",
+     "Rich far from industry",
+     "One center"
+    ],
+    "wrong": [
+     "That one breaks when growth ignores the rail lines and main roads.",
+     "That one breaks when income groups form rings or mix instead of wedges.",
+     "That one breaks when wealthy homes sit right next to factories.",
+     "That one breaks when several centers pull growth in many directions."
+    ],
+    "cases": [
+     {
+      "id": "paris",
+      "text": "In Paris, many wealthy households live in the old center, and many lower-income suburbs ring the city’s edge.",
+      "breaks": 1,
+      "why": "Income groups form a rich center and a poorer outer ring, not wedges. The model assumes each group grows out in its own wedge."
+     },
+     {
+      "id": "houston",
+      "text": "Houston, Texas, has several big job centers, such as downtown, the Texas Medical Center and the Energy Corridor.",
+      "breaks": 3,
+      "why": "Several centers pull growth in many directions. The model assumes one main center."
+     },
+     {
+      "id": "factory",
+      "text": "In an invented city, a new factory park is built beside the richest neighborhood, on the lakeshore.",
+      "breaks": 2,
+      "why": "Industry now sits next to wealthy homes. The model assumes the wealthy live far from industry."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "CBD",
+     "Industry",
+     "Low income",
+     "Middle income",
+     "High income"
+    ],
+    "c0": [
+     "Hoyt, 1939",
+     "growth along routes",
+     "wedges by income"
+    ],
+    "fit": {
+     "place": "Chicago, 1930s",
+     "note": "Rich along the lake",
+     "c": [
+      "Chicago, 1930s",
+      "rail and lakeshore",
+      "wedges"
+     ]
+    },
+    "fail": {
+     "place": "Paris",
+     "note": "Wealthy center",
+     "c": [
+      "Paris",
+      "rich center, poorer edge",
+      "wedges fail"
+     ]
+    }
    }
   },
   {
@@ -2317,7 +2950,7 @@
         "why": "The model says a city has several centers, not one."
        },
        {
-        "t": "The airport becomes a new ring around the CBD",
+        "t": "The airport becomes a new ring of activity all around the old CBD",
         "why": "Rings are the concentric zone model."
        },
        {
@@ -2372,8 +3005,91 @@
      {
       "t": "It shows land use in even rings",
       "why": "That is the concentric zone model."
+     },
+     {
+      "t": "It says the whole city grows outward in even rings from one single center",
+      "why": "That is the Burgess model; multiple nuclei has several centers."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "A city has several centers, not just one",
+     "Like activities cluster near each other",
+     "Industry and wealthy homes repel each other",
+     "The centers sit inside the built-up city"
+    ],
+    "tags": [
+     "Several centers",
+     "Like uses cluster",
+     "Some uses repel",
+     "Centers in the city"
+    ],
+    "wrong": [
+     "That one breaks when a city has only one center.",
+     "That one breaks when similar businesses spread out instead of clustering.",
+     "That one breaks when wealthy homes are built right beside heavy industry.",
+     "That one breaks when a new center grows outside the built-up city."
+    ],
+    "cases": [
+     {
+      "id": "tysons",
+      "text": "Tysons, Virginia, a cluster of offices and malls, grew at a highway junction outside Washington, D.C., from the 1960s on.",
+      "breaks": 3,
+      "why": "A new center grew outside the city, at a highway junction: an edge city. The 1945 model keeps its centers inside the built-up city."
+     },
+     {
+      "id": "onestreet",
+      "text": "In an invented market town of 20,000 people, every shop and office stands on one main street.",
+      "breaks": 0,
+      "why": "The town has one center only. The model assumes several centers."
+     },
+     {
+      "id": "steel",
+      "text": "In an invented port city, luxury apartments are built right beside a working steel mill.",
+      "breaks": 2,
+      "why": "Wealthy homes sit next to heavy industry. The model assumes the two repel each other."
+     },
+     {
+      "id": "scatter",
+      "text": "In an invented city, banks, law offices and shops are scattered evenly, with no business district of their own.",
+      "breaks": 1,
+      "why": "Similar businesses do not cluster. The model assumes like activities cluster together."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "CBD",
+     "Light industry",
+     "Heavy industry",
+     "Second center",
+     "Suburb",
+     "Industrial suburb"
+    ],
+    "c0": [
+     "Harris and Ullman, 1945",
+     "several centers",
+     "uses cluster"
+    ],
+    "fit": {
+     "place": "Los Angeles",
+     "note": "Downtown, port, Century City",
+     "c": [
+      "Los Angeles",
+      "downtown, port, offices",
+      "many centers"
+     ]
+    },
+    "fail": {
+     "place": "Tysons, Virginia",
+     "note": "Edge city",
+     "c": [
+      "Tysons, Virginia",
+      "edge city",
+      "outside the city"
+     ]
+    }
    }
   },
   {
@@ -2499,7 +3215,7 @@
       },
       "wrong": [
        {
-        "t": "In the oldest part of the CBD",
+        "t": "In the oldest part of the CBD, near the center",
         "why": "The model shows offices and shops spreading out of the old CBD."
        },
        {
@@ -2537,6 +3253,10 @@
      {
       "t": "It is the same as the multiple nuclei model",
       "why": "Both have several centers, but the galactic city model is tied to the beltway and cars."
+     },
+     {
+      "t": "It says all offices and shops stay in the old downtown and never move outward",
+      "why": "The galactic model has edge cities at highway junctions."
      }
     ]
    }
@@ -2702,7 +3422,7 @@
       },
       "wrong": [
        {
-        "t": "Along the spine of elite housing",
+        "t": "Along the spine of elite housing on the main avenue",
         "why": "The spine is the most expensive land."
        },
        {
@@ -2723,7 +3443,7 @@
       },
       "wrong": [
        {
-        "t": "The zone of maturity",
+        "t": "The zone of maturity, next to the center",
         "why": "That zone has older, well-built homes with services."
        },
        {
@@ -2761,8 +3481,85 @@
      {
       "t": "It has no CBD",
       "why": "The CBD is at the center of the model."
+     },
+     {
+      "t": "It puts the wealthiest homes in the squatter settlements at the city’s edge",
+      "why": "Squatter settlements are the poorest; elite homes line the spine."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Wealth lines one main avenue out of the center",
+     "The city has one central business district",
+     "Poor, informal housing lies at the outer edge",
+     "The city grows outward in rings over time"
+    ],
+    "tags": [
+     "One elite spine",
+     "One CBD",
+     "Informal at the edge",
+     "Rings over time"
+    ],
+    "wrong": [
+     "That one breaks when the wealthy live away from any single avenue.",
+     "That one breaks when offices move to new business districts.",
+     "That one breaks when informal housing sits near the center.",
+     "That one breaks when the city grows in patches instead of rings."
+    ],
+    "cases": [
+     {
+      "id": "rocinha",
+      "text": "In Rio de Janeiro, favelas (informal neighborhoods) such as Rocinha cover hillsides beside wealthy districts near the coast.",
+      "breaks": 2,
+      "why": "Informal housing sits near the center and wealthy districts, not only at the edge. The model puts it in the outer ring."
+     },
+     {
+      "id": "saopaulo",
+      "text": "In São Paulo, offices moved from the old center to Avenida Paulista and later to newer districts farther southwest.",
+      "breaks": 1,
+      "why": "The city now has several business districts. The model assumes one CBD."
+     },
+     {
+      "id": "gated",
+      "text": "In an invented Latin American city, wealthy families live in gated communities scattered around the edge, far from any main avenue.",
+      "breaks": 0,
+      "why": "The wealthy no longer line one avenue. The model assumes an elite spine out of the center."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "CBD",
+     "Elite spine",
+     "Maturity",
+     "In situ accretion",
+     "Squatters",
+     "Disamenity"
+    ],
+    "c0": [
+     "Griffin and Ford, 1980",
+     "one spine, one CBD",
+     "poorer to the edge"
+    ],
+    "fit": {
+     "place": "Mexico City",
+     "note": "Paseo de la Reforma",
+     "c": [
+      "Mexico City",
+      "Paseo de la Reforma",
+      "an elite spine"
+     ]
+    },
+    "fail": {
+     "place": "Rio de Janeiro",
+     "note": "Favelas near the center",
+     "c": [
+      "Rio de Janeiro",
+      "favelas by the center",
+      "edge rule fails"
+     ]
+    }
    }
   },
   {
@@ -2927,8 +3724,83 @@
      {
       "t": "It puts market gardens next to the port",
       "why": "Market gardening is at the edge of the city."
+     },
+     {
+      "t": "It puts the market gardens right next to the old port, in the middle of the city",
+      "why": "Market gardens lie in a band beyond the city."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "The old port is the city’s focus",
+     "Immigrant traders cluster by the port",
+     "Squatters settle at the city’s edge",
+     "Market gardens ring the city"
+    ],
+    "tags": [
+     "Port is the focus",
+     "Traders by the port",
+     "Squatters at the edge",
+     "Gardens around"
+    ],
+    "wrong": [
+     "That one breaks when the city’s focus moves away from the old port.",
+     "That one breaks when traders settle away from the port.",
+     "That one breaks when no squatter areas form at the edge.",
+     "That one breaks when the farms beyond the edge are built over."
+    ],
+    "cases": [
+     {
+      "id": "singapore",
+      "text": "In Singapore, government public housing estates house most residents, and the squatter areas at the edge were cleared by the 1980s.",
+      "breaks": 2,
+      "why": "Planned housing replaced the squatter areas at the edge. The model assumes squatters settle at the edge."
+     },
+     {
+      "id": "bangkok",
+      "text": "In Bangkok, offices and malls spread inland along Sukhumvit Road, far from the old river port.",
+      "breaks": 0,
+      "why": "The city’s focus moved inland from the port. The model is focused on the old port."
+     },
+     {
+      "id": "builtover",
+      "text": "In an invented port city, the farms beyond the edge are covered by housing estates and factories, so no ring of market gardens is left.",
+      "breaks": 3,
+      "why": "The ring of market gardens is gone. The model assumes market gardens ring the city."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Old port",
+     "Traders",
+     "Squatters",
+     "Gardens"
+    ],
+    "c0": [
+     "McGee, 1967",
+     "the port is the focus",
+     "zones around it"
+    ],
+    "fit": {
+     "place": "Jakarta, Indonesia",
+     "note": "Kota and Glodok",
+     "c": [
+      "Jakarta",
+      "old port, traders",
+      "fits the model"
+     ]
+    },
+    "fail": {
+     "place": "Singapore",
+     "note": "Public housing",
+     "c": [
+      "Singapore",
+      "public housing",
+      "no squatter edge"
+     ]
+    }
    }
   },
   {
@@ -3091,7 +3963,7 @@
         "why": "The model has three central areas, not one."
        },
        {
-        "t": "An old colonial port as the only focus",
+        "t": "An old colonial port as the only focus of the whole city and region",
         "why": "That is the Southeast Asian city model."
        },
        {
@@ -3125,8 +3997,85 @@
      {
       "t": "It puts mining at the center",
       "why": "Mining and manufacturing run along the rail line, away from the center."
+     },
+     {
+      "t": "It says the city has just one CBD, laid out in a grid, as in the Burgess model",
+      "why": "The model has three centers: colonial, traditional and a market zone."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "The city has three centers side by side",
+     "Mines and factories follow the rail line",
+     "Informal townships lie beyond the edge",
+     "Neighborhoods form around ethnic groups"
+    ],
+    "tags": [
+     "Three centers",
+     "Industry by rail",
+     "Townships outside",
+     "Ethnic neighborhoods"
+    ],
+    "wrong": [
+     "That one breaks when the city has some other set of centers.",
+     "That one breaks when industry grows away from the rail line.",
+     "That one breaks when informal housing lies inside the city.",
+     "That one breaks when neighborhoods are set by plan or income instead."
+    ],
+    "cases": [
+     {
+      "id": "lagos",
+      "text": "Lagos, Nigeria, has no single set of three centers: Lagos Island, Victoria Island and Ikeja each act as business districts.",
+      "breaks": 0,
+      "why": "The city has several business districts in different places. The model assumes three centers side by side."
+     },
+     {
+      "id": "kibera",
+      "text": "Kibera, one of the largest informal settlements in Nairobi, Kenya, lies about 5 km from the city center, inside the city.",
+      "breaks": 2,
+      "why": "Informal housing lies inside the city, not beyond its edge. The model puts the townships outside."
+     },
+     {
+      "id": "airport",
+      "text": "In an invented African city, new factories are built beside the airport, far from any rail line.",
+      "breaks": 1,
+      "why": "Industry grows away from the rail line. The model puts mines and factories in a wedge along it."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Colonial CBD",
+     "Traditional CBD",
+     "Market",
+     "Neighborhoods",
+     "Mines, factories",
+     "Townships"
+    ],
+    "c0": [
+     "De Blij, 1970s",
+     "three centers",
+     "industry by rail"
+    ],
+    "fit": {
+     "place": "Johannesburg",
+     "note": "Gold mines, Soweto",
+     "c": [
+      "Johannesburg",
+      "mine belt, Soweto",
+      "fits the model"
+     ]
+    },
+    "fail": {
+     "place": "Lagos, Nigeria",
+     "note": "Several districts",
+     "c": [
+      "Lagos",
+      "several districts",
+      "three centers fail"
+     ]
+    }
    }
   },
   {
@@ -3254,6 +4203,82 @@
       "why": "Transport cost is at the heart of the theory."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Transport is the main cost to keep low",
+     "Raw materials come from fixed places",
+     "Firms choose the site of lowest total cost",
+     "Governments do not pay firms to locate"
+    ],
+    "tags": [
+     "Transport cost rules",
+     "Fixed raw materials",
+     "Lowest cost wins",
+     "No subsidies"
+    ],
+    "wrong": [
+     "That one breaks when transport is a tiny share of the cost.",
+     "That one breaks when raw materials can come from almost anywhere, such as scrap.",
+     "That one breaks when a firm picks a site for reasons other than cost.",
+     "That one breaks when tax breaks or grants pull firms to a place."
+    ],
+    "cases": [
+     {
+      "id": "chips",
+      "text": "Computer chips are light and very valuable, so chip makers in Taiwan ship them worldwide by air: freight is a tiny share of their price.",
+      "breaks": 0,
+      "why": "Transport hardly matters for chips. The model assumes transport is the main cost to keep low."
+     },
+     {
+      "id": "taxbreak",
+      "text": "In the 2010s and 2020s, several US states offered car and battery makers large tax breaks to build plants in them.",
+      "breaks": 3,
+      "why": "Government money pulled plants to those states. The model leaves out subsidies."
+     },
+     {
+      "id": "founder",
+      "text": "An invented company builds its headquarters in the town where its founder grew up, though another site would cost less.",
+      "breaks": 2,
+      "why": "The site was chosen for a personal reason, not the lowest cost. The model assumes the firm picks the cheapest site."
+     },
+     {
+      "id": "scrap",
+      "text": "An invented steel mill uses scrap metal collected from the city around it instead of ore from a mine.",
+      "breaks": 1,
+      "why": "Its raw material comes from the city itself, not a fixed mine. The model assumes fixed sources of raw materials."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Mine",
+     "Market city",
+     "Plant"
+    ],
+    "c0": [
+     "Weber, 1909",
+     "transport cost rules",
+     "lowest cost site"
+    ],
+    "fit": {
+     "place": "Chuquicamata, Chile",
+     "note": "Smelter at the mine",
+     "c": [
+      "Chuquicamata, Chile",
+      "ore loses weight",
+      "smelt at the mine"
+     ]
+    },
+    "fail": {
+     "place": "Taiwan's chip plants",
+     "note": "Chips go by air",
+     "c": [
+      "Taiwan's chips",
+      "light, valuable",
+      "transport hardly counts"
+     ]
+    }
    }
   },
   {
@@ -3448,8 +4473,84 @@
      {
       "t": "It sorts countries into core and periphery",
       "why": "That is Wallerstein’s world system theory."
+     },
+     {
+      "t": "It says countries begin in high mass consumption and slowly fall back to farming",
+      "why": "The stages run from traditional society up to high mass consumption."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "Growth needs high savings and investment",
+     "Countries develop on their own, with no ties",
+     "High mass consumption is the end goal",
+     "Factory industry leads the take-off"
+    ],
+    "tags": [
+     "Savings, investment",
+     "On their own",
+     "Mass consumption",
+     "Factories lead"
+    ],
+    "wrong": [
+     "That one breaks when a country grows with little saving or investment.",
+     "That one breaks when ties to other countries hold growth back or push it.",
+     "That one breaks when a country sets a goal other than buying more.",
+     "That one breaks when something other than factories leads growth."
+    ],
+    "cases": [
+     {
+      "id": "ghana",
+      "text": "Many critics argue that colonial rule tied countries such as Ghana to exporting raw materials, which held back industry.",
+      "breaks": 1,
+      "why": "Ties to colonial powers shaped the economy. The model treats each country as developing on its own."
+     },
+     {
+      "id": "bhutan",
+      "text": "Bhutan measures progress with Gross National Happiness, not only with how much people buy.",
+      "breaks": 2,
+      "why": "Its goal is wellbeing, not mass consumption. The model ends at high mass consumption."
+     },
+     {
+      "id": "qatar",
+      "text": "Qatar grew rich from exporting oil and gas, while its factory industry stayed small.",
+      "breaks": 3,
+      "why": "Oil and gas, not factories, led its growth. The model has factory industry lead the take-off."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Traditional",
+     "Preconditions",
+     "Take-off",
+     "Maturity",
+     "Mass consumption"
+    ],
+    "c0": [
+     "Rostow, 1960",
+     "one path, five stages",
+     "factories lead"
+    ],
+    "fit": {
+     "place": "South Korea",
+     "note": "Export factories",
+     "c": [
+      "South Korea",
+      "export factories",
+      "a fast take-off"
+     ]
+    },
+    "fail": {
+     "place": "Qatar",
+     "note": "Oil and gas",
+     "c": [
+      "Qatar",
+      "rich from oil",
+      "few factories"
+     ]
+    }
    }
   },
   {
@@ -3555,8 +4656,82 @@
      {
       "t": "It says the periphery is cut off from the core",
       "why": "The model says the tiers are linked in one world economy."
+     },
+     {
+      "t": "It says the periphery makes the high-tech goods and the core sends out raw materials",
+      "why": "It is the other way: the core makes high-tech goods and the periphery exports raw materials."
      }
     ]
+   },
+   "fails": {
+    "assume": [
+     "A whole country belongs to one tier",
+     "The core gains most from world trade",
+     "Countries change tier only slowly",
+     "Every country is part of one world economy"
+    ],
+    "tags": [
+     "One tier a country",
+     "Core gains most",
+     "Slow change",
+     "One world economy"
+    ],
+    "wrong": [
+     "That one breaks when parts of one country fit different tiers.",
+     "That one breaks when the periphery gains more than the core.",
+     "That one breaks when a country moves up quickly.",
+     "That one breaks when a country stays almost outside world trade."
+    ],
+    "cases": [
+     {
+      "id": "china",
+      "text": "In China, Shanghai has wages and high-tech industry like a core city, while much of rural Guizhou province earns far less.",
+      "breaks": 0,
+      "why": "Parts of one country fit different tiers. The theory places a whole country in one tier."
+     },
+     {
+      "id": "northkorea",
+      "text": "North Korea trades very little with the rest of the world.",
+      "breaks": 3,
+      "why": "It stays almost outside world trade. The theory assumes every country is part of one world economy."
+     },
+     {
+      "id": "southkorea",
+      "text": "South Korea, often classed as periphery in the 1950s, is often classed as core today, about two generations later.",
+      "breaks": 2,
+      "why": "It moved up in about two generations. Critics say the theory expects change between tiers to be slow."
+     }
+    ]
+   },
+   "explore": {
+    "zones": [
+     "Core",
+     "Semi-periphery",
+     "Periphery"
+    ],
+    "c0": [
+     "Wallerstein, 1974",
+     "core, semi, periphery",
+     "raw goods in, products out"
+    ],
+    "fit": {
+     "place": "Ethiopia to Germany",
+     "note": "A coffee chain",
+     "c": [
+      "A coffee chain",
+      "grown, then roasted",
+      "periphery to core"
+     ]
+    },
+    "fail": {
+     "place": "China",
+     "note": "Shanghai and Guizhou",
+     "c": [
+      "China",
+      "Shanghai, Guizhou",
+      "one tier fails"
+     ]
+    }
    }
   }
  ]

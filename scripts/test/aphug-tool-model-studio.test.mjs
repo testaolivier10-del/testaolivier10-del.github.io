@@ -79,7 +79,7 @@ test('model-studio: planted mistakes are caught', () => {
   assert.ok(recheck(p2, c, 'planted').some(e => /RNI/.test(e)));
   const p3 = MS.generate(M.rng(79), c), lim = p3.steps.find(s => s.key === 'limits');
   lim.correct = (lim.correct + 1) % lim.options.length;
-  assert.ok(recheck(p3, c, 'planted').some(e => /not a limit/.test(e)));
+  assert.ok(recheck(p3, c, 'planted').some(e => /not a limit|key should be/.test(e)));
   const g = ctxOf(d, 'gravity'), p4 = MS.generate(M.rng(80), g), mm = p4.steps[0].model;
   [mm.key.t0, mm.key.t2] = [mm.key.t2, mm.key.t0];
   assert.ok(recheck(p4, g, 'planted').some(e => /gravity rank/.test(e)));
