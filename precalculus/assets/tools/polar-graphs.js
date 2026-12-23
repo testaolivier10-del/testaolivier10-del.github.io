@@ -1,22 +1,18 @@
-/* Polar graphs (simulator, Premium; docs/apprecalc-spec.md section 6). OWNED BY THIS
-   TOOL ONLY (builder T4, docs/apprecalc-briefs/t4.md). The model is
-   ApPrecalcMath.polarGraphs (precalculus/assets/tools/math/polar-graphs.js); math
-   text ApPrecalcTex; the frame ApPrecalcTools.modes and drill on the Tool Studio.
+/* Polar graphs (simulator, Unit 3, Premium; docs/apprecalc-spec.md section 6). OWNED BY THIS TOOL ONLY.
+   Model: ApPrecalcMath.polarGraphs (precalculus/assets/tools/math/polar-graphs.js).
 
-   Explore: the polar grid and the graph of r against θ side by side (stacked
-   on a phone), one SVG. Sweep θ (drag on either view, the slider, Play, or
-   the arrow keys): the curve draws itself, the current point and its signed
-   distance r are orange in both views, and bands show where the distance
-   |r| from the origin increases (green) or decreases (pink), in both views.
-   Parts with r < 0 are dashed in both. Interval: a secant on the graph of r
-   against θ gives the average rate of change of r; the arc it covers is
-   highlighted on the polar curve. Curve settings (a, b, n, cos or sin, the
-   interval width) are in Details.
+   EXPLORE (tools v2, docs/tools-v2-pcalc-polar-graphs-brief.md), on the shared kit through ApPrecalcTools.studioKit2.
+   A drawing board with a polar grid and an arm on a brass pivot beside graph paper with r against θ. Two tabs:
+     1. Pen sweep: drag the angle knob round the board (or scrub along the graph): the arm turns to θ and the pen
+        slides to r = f(θ) along it, to the far side of the pole when r < 0, inking the curve. Ink and graph share
+        colors: blue where r is increasing, orange where it is decreasing, lighter where r < 0; rings on the θ axis
+        where r = 0. The r segment stands in the same color in both views. "Sweep" plays 0 to 2π, holding where r
+        turns or is 0, and ends on the takeaway.
+     2. Average rate of r: θ₁ and θ₂ on the θ axis; the secant line on the graph with its slope, the part of the curve
+        for [θ₁, θ₂] inked on the board.
+   "?" holds how it works, your own curve (family, a, b, n, cos or sin) and the keys.
 
-   Test yourself: polar and rectangular coordinates, reading a polar
-   equation (r at an angle, the shape, the greatest distance), and rates of
-   change of r (the average rate, the signs, the direction of |r|). The
-   figure fills in as each step is answered. */
+   TEST YOURSELF (the shared drill): three kinds, record ids polar-graphs:<context>:<step>; ?seed= and #quiz. */
 (function(){
   'use strict';
   var T = window.ApPrecalcTools, M = window.ApPrecalcMath, P = window.ApPrecalcPlot, X = window.ApPrecalcTex;
@@ -33,15 +29,6 @@
   function num(v, d){ return d == null ? PG.n(v, 2).replace(/^-/, '−') : F(v, d); }
   function studioNow(){ var app = document.getElementById('app'); return window.LevlStudio && app && app.getAttribute('data-studio') ? window.LevlStudio.get() : null; }
   function phoneNow(){ var s = studioNow(); return !!(s && s.root && s.root.classList.contains('ls-phone')) || (window.innerWidth || 1280) <= 640; }
-
-  T.mount('polar-graphs', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'polar-graphs',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
 
   /* =================================================== the scene (shared) */
   /* scene(o) -> svg inner markup. o: { w, h, c (curve), polar, graph (bool),
@@ -172,234 +159,377 @@
   }
 
   /* ============================================================ explore */
-  var WIDTHS = [[2, 'π/6'], [3, 'π/4'], [4, 'π/3'], [6, 'π/2'], [8, '2π/3']];
-  function explore(host, data){
-    var LS = null;
-    var ids = (data.curves || PG.ORDER).filter(function(id){ return PG.PRESETS[id]; });
-    var st = { id: ids[0], spec: JSON.parse(JSON.stringify(PG.PRESETS[ids[0]].spec)), t: PI / 12, view: 'point', wk: 3, traced: TAU, touched: false };
-    var cue = T.cue('Press Play, or drag around the polar grid: the curve draws itself as θ turns.');
-    host.innerHTML =
-      '<section class="bt-problem pg-card" aria-label="Polar graphs explorer">' +
-        '<div class="pg-stage">' +
-          '<div class="pg-wrap" tabindex="0" role="slider" aria-label="Angle θ on the polar curve: arrow keys turn it"><svg class="pg-svg" aria-hidden="true"></svg></div>' +
-          '<p class="pg-legend" aria-hidden="true"><span class="pg-lg pg-lg-a">moving away</span><span class="pg-lg pg-lg-t">moving toward</span><span class="pg-lg pg-lg-n">r &lt; 0</span></p>' +
-        '</div>' +
-        '<div class="pg-ctl">' +
-          '<div class="pg-chips ls-scroll" role="group" aria-label="Curve"></div>' +
-          '<div class="pg-slot"></div>' +
-          '<div class="pg-row"><button type="button" class="bt-btn pg-play" aria-pressed="false"><span class="pg-play-i" aria-hidden="true"></span><span class="pg-play-t">Play</span></button>' +
-          '<div class="pg-views ls-seg" role="group" aria-label="View"><button type="button" class="bt-mode" data-v="point" aria-pressed="true">Point</button><button type="button" class="bt-mode" data-v="interval" aria-pressed="false">Interval</button></div></div>' +
-        '</div>' +
-        T.moreHtml('<div class="pg-params"></div>', 'a, b, n, cos or sin, the interval') +
-        '<div class="pg-say"></div>' +
-        '<div class="pg-det"></div>' +
-        '<p class="sr-only pg-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.pg-card');
-    card.insertBefore(cue.el, card.querySelector('.pg-say'));
-    var wrap = host.querySelector('.pg-wrap'), svg = host.querySelector('.pg-svg'), chips = host.querySelector('.pg-chips'), slot = host.querySelector('.pg-slot');
-    var playBtn = host.querySelector('.pg-play'), viewsEl = host.querySelector('.pg-views'), params = host.querySelector('.pg-params'), more = host.querySelector('details.bt-more');
-    var say = T.announcer(host.querySelector('.pg-live'));
-    var slider = null, anim = null, geo = null, c = PG.curve(st.spec), size = [0, 0];
-    function $(sel){ return host.querySelector(sel) || (LS ? LS.root.querySelector(sel) : null); }
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    function width(){ return st.wk * PI / 12; }
-    function tMax(){ return st.view === 'interval' ? TAU - width() : TAU; }
+  /* ======================================================= EXPLORE (tools v2, docs/tools-v2-pcalc-polar-graphs-brief.md) */
+  var uid2 = 0;
+  function el(tag, cls, h){ var e = document.createElement(tag); if(cls) e.className = cls; if(h != null) e.innerHTML = h; return e; }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function mn(s){ return String(s).replace(/-/g, '−'); }
+  function gcd2(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = a % b; a = b; b = t; } return a || 1; }
+  var U = PI / 24;                       // the angle moves in steps of π/24, so every angle prints exactly
+  function thText(t){ var k = Math.round(t / U); if(Math.abs(k * U - t) > 1e-7) return mn(M.fixed(t, 3)); if(!k) return '0'; var g = gcd2(k, 24), n = k / g, d = 24 / g; return (n === 1 ? '' : n) + 'π' + (d === 1 ? '' : '/' + d); }
+  function eq3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); if(s === '-0') s = '0'; return (Math.abs(+s - v) < 1e-9 ? '= ' : '≈ ') + mn(s); }
+  function n3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); return mn(s === '-0' ? '0' : s); }
+  var TAB2 = { sweep: { label: 'Pen sweep', short: 'Sweep' }, rate: { label: 'Average rate of r', short: 'Rate' } };
+  var PURPOSE2 = { sweep: 'As θ turns, the pen sits r = f(θ) from the pole.', rate: 'The average rate of r: the slope of a secant line.' };
+  var TAKE2 = 'Same signs for r and its rate of change: moving away from the pole. Opposite signs: toward it. r = 0: at the pole.';
 
-    function buildChips(){
-      chips.innerHTML = ids.map(function(id){ return '<button type="button" class="bt-btn pg-chip" data-id="' + id + '" aria-pressed="' + (id === st.id) + '">' + esc(PG.PRESETS[id].name) + '</button>'; }).join('');
+  function explore(host, data){
+    var K = window.LevlKit2, id = 'pg' + (++uid2);
+    var ids = (data.curves || PG.ORDER).filter(function(k){ return PG.PRESETS[k]; });
+    var S = { tab: 'sweep', mode: 'explore', id: ids[0], spec: JSON.parse(JSON.stringify(PG.PRESETS[ids[0]].spec)), th: PI / 4, dth: PI / 4, t1: 0, t2: PI / 2, took: false };
+    var C = PG.curve(S.spec), G = null, LS = null, raf = 0, BOX = [], STATIC = [];
+    function snapT(t){ return Math.round(t / U) * U; }
+
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'pg2');
+    var tabs = K.tabs({ label: 'What the tool shows', items: ['sweep', 'rate'].map(function(v){ return { value: v, label: TAB2[v].label, short: TAB2[v].short }; }), value: S.tab, onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var opt = el('div', 'pg2-opt'); head.el.insertBefore(opt, head.how);
+    stage.appendChild(head.el);
+    var curveSel = el('select', 'pg2-sel'); curveSel.setAttribute('aria-label', 'Curve');
+    function paintSel(){ curveSel.innerHTML = ids.map(function(k){ return '<option value="' + k + '">' + esc(PG.PRESETS[k].name + ': ' + plainTex(PG.curve(PG.PRESETS[k].spec).tex)) + '</option>'; }).join('') + (S.id === 'own' ? '<option value="own">Your curve: ' + esc(plainTex(C.tex)) + '</option>' : ''); curveSel.value = S.id; }
+    function plainTex(t){ return X ? X.text(t) : t; }
+    curveSel.addEventListener('change', function(){ setCurve(curveSel.value); hideCue(true); tourDid('opt'); });
+    function setCurve(k, spec){
+      if(player.playing()) player.stop();
+      S.id = k; S.spec = spec || JSON.parse(JSON.stringify(PG.PRESETS[k].spec)); C = PG.curve(S.spec); S.took = false;
+      paintSel(); layout(); flash();
     }
-    function thetaText(v){ return PG.angleText(v); }
-    function buildSlider(){
-      slider = T.slider({ label: st.view === 'interval' ? 'Interval starts at θ' : 'Angle θ', min: 0, max: M.round(tMax(), 6), step: PI / 48, value: clamp(st.t, 0, tMax()), decimals: 2, unit: 'rad', onInput: function(v){ pause(); setT(v, true); } });
-      slot.innerHTML = ''; slot.appendChild(slider.el);
-      showSlider();
+
+    var scene = el('div', 'pg2-scene');
+    scene.innerHTML = '<svg class="pg2-svg" role="img" aria-label="" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs><filter id="' + id + '-sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity=".18"/></filter><radialGradient id="' + id + '-brass"><stop offset="0" class="pg2s-b0"/><stop offset="1" class="pg2s-b1"/></radialGradient><clipPath id="' + id + '-gclip"><rect x="0" y="0" width="10" height="10"/></clipPath></defs><g class="pg2-static"></g><g class="pg2-dyn"></g><g class="pg2-labs"></g></svg>';
+    stage.appendChild(scene);
+    var svg = scene.querySelector('svg'), gS = svg.querySelector('.pg2-static'), gD = svg.querySelector('.pg2-dyn'), gL = svg.querySelector('.pg2-labs');
+    var layer = K.layer(scene);
+    var lines = el('div', 'pg2-lines'), cause = K.cause({ label: 'What the change did' });
+    lines.appendChild(cause.el);
+    var acts = el('div', 'pg2-acts'); lines.appendChild(acts);
+    stage.appendChild(lines);
+    var live = el('p', 'sr-only'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
+
+    /* ---------------------------------------------------- the sweep (Play) */
+    var player = K.player({ min: 0, max: TAU, speed: TAU / 7, hold: 0.45,
+      labels: { play: 'Sweep θ', again: 'Sweep again', pause: 'Pause', next: 'Next stop', rest: 'To 2π' },
+      get: function(){ return S.th; }, set: function(v){ S.th = v; S.took = false; thK.value(snapT(v)); placeAll(); draw(); },
+      stops: function(){ return C.breaks.filter(function(b){ return b > 1e-6 && b < TAU - 1e-6; }); },
+      before: function(){ if(S.th >= TAU - 1e-6){ S.th = 0; } return true; },
+      onStart: function(){ hideCue(true); tourDid('play'); },
+      onEnd: function(){ S.th = TAU; S.took = true; thK.value(TAU); placeAll(); draw(); cause.take(TAKE2); say(TAKE2); } });
+    player.el.classList.add('is-sm');
+
+    /* ---------------------------------------------------- geometry: the drawing board (polar) and graph paper (r against θ) */
+    function niceR(m){ return m <= 1 ? 1 : m <= 6 ? Math.ceil(m - 1e-9) : 2 * Math.ceil(m / 2 - 1e-9); }
+    function geo(W, H){
+      var g = { W: W, H: H, phone: W < 560 }, wide = W >= 700 && W / H >= 1.15;
+      g.wide = wide;
+      if(wide){ var side = Math.min(H - 20, W * 0.48); g.board = [10, (H - side) / 2, 10 + side, (H + side) / 2]; g.paper = [g.board[2] + 12, 10, W - 10, H - 10]; }
+      else { var sd = Math.min(W - 20, H * (S.tab === 'rate' ? 0.42 : 0.56)); g.board = [(W - sd) / 2, 10, (W + sd) / 2, 10 + sd]; g.paper = [10, g.board[3] + 10, W - 10, H - 10]; }
+      g.cx = (g.board[0] + g.board[2]) / 2; g.cy = (g.board[1] + g.board[3]) / 2;
+      g.rim = (g.board[2] - g.board[0]) / 2 - 22;              // the ring the angle knob runs on
+      g.R = niceR(C.maxR); g.s = (g.rim - 18) / g.R;             // pixels per unit of r
+      g.px = function(r, t){ return [g.cx + r * Math.cos(t) * g.s, g.cy - r * Math.sin(t) * g.s]; };
+      // graph paper: θ from 0 to 2π, r from −R to R
+      g.L = g.paper[0] + (g.phone ? 40 : 48); g.Rr = g.paper[2] - 16; g.T = g.paper[1] + (g.phone ? 18 : 34); g.B = g.paper[3] - (S.tab === 'rate' ? 62 : 34);
+      g.tx = function(t){ return g.L + t / TAU * (g.Rr - g.L); };
+      g.it = function(p){ return (p - g.L) / (g.Rr - g.L) * TAU; };
+      g.ry = function(r){ return g.T + (g.R - r) / (2 * g.R) * (g.B - g.T); };
+      return g;
     }
-    function showSlider(){
-      if(!slider) return;
-      var out = slider.el.querySelector('output'), txt = thetaText(st.t);
-      if(out) out.textContent = txt;
-      slider.input.setAttribute('aria-valuetext', 'θ = ' + txt + (st.view === 'interval' ? ' to ' + thetaText(st.t + width()) : ''));
-    }
-    /* the parameter sliders for this family (in Details) */
-    function buildParams(){
-      var s = st.spec, out = [];
-      function sl(key, label, min, max, stp){
-        var x = T.slider({ label: label, min: min, max: max, step: stp, value: s[key], decimals: stp < 1 ? 1 : 0, onInput: function(v){ if(key === 'a' && s.fam === 'circle' && v === 0) v = x.value() > 0 ? 1 : -1; s[key] = v; touch(); recurve(); } });
-        out.push(x.el);
+
+    /* ---------------------------------------------------- the knobs */
+    function bnd(){ return G ? [8, 8, G.W - 8, G.H - 8] : null; }
+    // θ₁ and θ₂ stay far enough apart that their knobs never touch (at least 38 px on the axis)
+    function gapT(){ if(!G) return U; var per = (G.Rr - G.L) / 48; return Math.max(1, Math.ceil(38 / per)) * U; }
+    function fitInt(){ var g = gapT(); if(S.t2 - S.t1 < g - 1e-9){ S.t2 = Math.min(TAU, S.t1 + g); S.t1 = Math.min(S.t1, S.t2 - g); } }
+    var thK = K.handle(layer, { key: 'apprecalc-polar-graphs-play', label: 'The angle θ: drag the knob round the board (or along the r against θ graph). The pen moves to r = f(θ) on that ray. Arrow keys turn it by π/24.',
+      value: S.th, min: 0, max: TAU, step: U,
+      at: function(){ return G ? [G.cx + G.rim * Math.cos(S.th), G.cy - G.rim * Math.sin(S.th)] : null; },
+      dir: function(){ return -(S.th * 180 / PI) - 90; },
+      pick: function(x, y){ if(!G) return null; var a = Math.atan2(G.cy - y, x - G.cx); if(a < 0) a += TAU; var best = a, bd = 1e9; [a - TAU, a, a + TAU].forEach(function(c){ var d = Math.abs(c - S.th); if(d < bd){ bd = d; best = c; } }); return Math.max(0, Math.min(TAU, snapT(best))); },
+      keys: function(v, k, sh){ var s = sh ? 4 * U : U; if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(TAU, snapT(S.th + s)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(0, snapT(S.th - s)); if(k === 'Home') return 0; if(k === 'End') return TAU; return null; },
+      tag: function(){ return 'θ = ' + thText(S.th); }, tagSide: function(){ return Math.sin(S.th) > 0.55 ? 'down' : 'up'; }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); if(player.playing()) player.stop(); }, onInput: function(v){ S.th = v; S.took = false; hideCue(true); tourDid('knob'); placeAll(); draw(); },
+      onEnd: function(){ if(S.th >= TAU - 1e-9){ S.took = true; cause.take(TAKE2); say(TAKE2); } } });
+    var scrub = K.scrub(scene, { key: 'apprecalc-polar-graphs-scrub', label: 'θ on the graph of r against θ', min: 0, max: TAU, step: U, value: S.th, rect: [0, 0, 1, 1], knob: false,
+      onStart: function(){ hideCue(true); if(player.playing()) player.stop(); }, onInput: function(v){ if(S.tab !== 'sweep') return; S.th = snapT(+v); S.took = false; thK.value(S.th); placeAll(); draw(); } });
+    var t1K = K.handle(layer, { key: 'apprecalc-polar-graphs-t1', quiet: true, label: 'Start of the interval θ₁: drag along the θ axis.', value: 0, min: 0, max: TAU, step: U,
+      at: function(){ return G ? [G.tx(S.t1), G.B] : null; }, dir: function(){ return 0; },
+      pick: function(x){ return Math.max(0, Math.min(S.t2 - gapT(), snapT(G.it(x)))); },
+      keys: function(v, k, sh){ var s = sh ? 4 * U : U; if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(S.t2 - gapT(), snapT(S.t1 + s)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(0, snapT(S.t1 - s)); return null; },
+      tag: function(){ return 'θ₁ = ' + thText(S.t1); }, tagSide: function(){ return 'up'; }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.t1 = v; hideCue(true); placeAll(); draw(); } });
+    var t2K = K.handle(layer, { key: 'apprecalc-polar-graphs-t2', label: 'End of the interval θ₂: drag along the θ axis.', value: PI / 2, min: 0, max: TAU, step: U,
+      at: function(){ return G ? [G.tx(S.t2), G.B] : null; }, dir: function(){ return 0; },
+      pick: function(x){ return Math.max(S.t1 + gapT(), Math.min(TAU, snapT(G.it(x)))); },
+      keys: function(v, k, sh){ var s = sh ? 4 * U : U; if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(TAU, snapT(S.t2 + s)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(S.t1 + gapT(), snapT(S.t2 - s)); return null; },
+      tag: function(){ return 'θ₂ = ' + thText(S.t2); }, tagSide: function(){ return 'down'; }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.t2 = v; hideCue(true); tourDid('knob'); placeAll(); draw(); } });
+    var KNOBS = { sweep: [thK], rate: [t2K, t1K] };
+    function placeAll(){ if(!G) return; [thK, t1K, t2K].forEach(function(k){ k.hide(KNOBS[S.tab].indexOf(k) < 0); });
+      thK.value(snapT(S.th)); t1K.value(S.t1); t2K.value(S.t2); KNOBS[S.tab].forEach(function(k){ k.place(); });
+      scrub.place([G.L, G.T, G.Rr, G.B], 0, TAU); scrub.el.hidden = S.tab !== 'sweep'; }
+
+    /* ---------------------------------------------------- labels */
+    var MC = null, MW = {};
+    function textW(s, fs){ fs = fs || 13; var key = fs + '|' + s; if(MW[key]) return MW[key]; if(!MC){ try{ MC = document.createElement('canvas').getContext('2d'); }catch(e){} } var w = String(s).length * fs * 0.64;
+      if(MC){ MC.font = '800 ' + fs + 'px ' + (getComputedStyle(svg).fontFamily || 'sans-serif'); w = MC.measureText(String(s)).width; } return (MW[key] = w); }
+    function hits(b){ return BOX.some(function(c){ return !(b[2] + 5 <= c[0] || c[2] + 5 <= b[0] || b[3] + 5 <= c[1] || c[3] + 5 <= b[1]); }); }
+    function inside(b){ return b[0] >= 8 && b[1] >= 8 && b[2] <= G.W - 8 && b[3] <= G.H - 8; }
+    function lab(o, s, cls, cands, pill, fs){
+      fs = fs || 13; var w = textW(s, fs) + (pill ? 18 : 6), h = pill ? 22 : 16;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w : an === 'middle' ? c[0] - w / 2 : c[0], b = [x0, c[1] - h / 2, x0 + w, c[1] + h / 2];
+        if(!inside(b) || hits(b)) continue;
+        BOX.push(b);
+        o.push('<g class="pg2-lab ' + cls + '">' + (pill ? '<rect x="' + r1(b[0]) + '" y="' + r1(b[1]) + '" width="' + r1(w) + '" height="' + h + '" rx="11"/>' : '') + '<text class="pg2-lt" x="' + r1(b[0] + w / 2) + '" y="' + r1(c[1] + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(s) + '</text></g>');
+        return b;
       }
-      if(s.fam === 'rose'){ sl('a', 'a (petal length)', 1, 5, 1); sl('n', 'n (in nθ)', 2, 6, 1); }
-      else if(s.fam === 'limacon'){ sl('a', 'a (the constant)', 0, 4, 0.5); sl('b', 'b (times the trig part)', -4, 4, 0.5); }
-      else sl('a', 'a', -5, 5, 1);
-      var trig = T.choiceSelect({ label: 'Trig function', value: s.trig, options: [{ value: 'cos', label: 'cos' }, { value: 'sin', label: 'sin' }].concat(s.fam === 'circle' ? [{ value: 'const', label: 'none (r = a)' }] : []), onChange: function(v){ s.trig = v; touch(); recurve(); } });
-      out.push(trig.el);
-      var wsel = T.choiceSelect({ label: 'Interval width', value: String(st.wk), options: WIDTHS.map(function(wd){ return { value: String(wd[0]), label: wd[1] }; }), onChange: function(v){ st.wk = +v; st.t = clamp(st.t, 0, tMax()); touch(); buildSlider(); draw(true); } });
-      out.push(wsel.el);
-      params.innerHTML = ''; out.forEach(function(e){ params.appendChild(e); });
+      return null;
     }
-    function recurve(){ c = PG.curve(st.spec); draw(true); }
-    function setCurve(id){
-      pause(); st.id = id; st.spec = JSON.parse(JSON.stringify(PG.PRESETS[id].spec)); c = PG.curve(st.spec);
-      buildChips(); buildParams();
-      // the new curve draws itself once from 0 (in Interval, it is simply shown)
-      if(st.view === 'interval'){ st.t = clamp(st.t, 0, tMax()); st.traced = TAU; draw(true); return; }
-      st.t = 0; st.traced = 0; play(true);
+    function tb(x, y, s, fs, anchor){ var w = textW(s, fs) + 4, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return [x0, y - fs, x0 + w, y + 3]; }
+
+    /* ---------------------------------------------------- the static layer: the board's grid, the graph paper's grid */
+    function drawStatic(){
+      if(!G) return;
+      var g = G, o = [];
+      STATIC = [];
+      // the drawing board: a wooden square, a paper disk, the polar grid
+      o.push('<rect class="pg2-wood" x="' + r1(g.board[0]) + '" y="' + r1(g.board[1]) + '" width="' + r1(g.board[2] - g.board[0]) + '" height="' + r1(g.board[3] - g.board[1]) + '" rx="12" filter="url(#' + id + '-sh)"/>');
+      o.push('<circle class="pg2-disk" cx="' + r1(g.cx) + '" cy="' + r1(g.cy) + '" r="' + r1(g.rim + 10) + '"/>');
+      for(var k = 1; k <= g.R; k++) o.push('<circle class="pg2-ring' + (k === g.R ? ' is-out' : '') + '" cx="' + r1(g.cx) + '" cy="' + r1(g.cy) + '" r="' + r1(k * g.s) + '"/>');
+      for(var j = 0; j < 12; j++){ var a = j * PI / 6, p = g.px(g.R, a); o.push('<line class="pg2-ray' + (j % 3 ? '' : ' is-axis') + '" x1="' + r1(g.cx) + '" y1="' + r1(g.cy) + '" x2="' + r1(p[0]) + '" y2="' + r1(p[1]) + '"/>'); }
+      var step = g.R <= 4 ? 1 : 2;
+      for(var q = step; q <= g.R; q += step){ var lx = g.cx + q * g.s + 3, ly = g.cy + 14; STATIC.push(tb(lx, ly, String(q), 12, 'start')); o.push('<text class="pg2-tk" x="' + r1(lx) + '" y="' + r1(ly) + '">' + q + '</text>'); }
+      // the graph paper
+      o.push('<rect class="pg2-paper" x="' + r1(g.paper[0]) + '" y="' + r1(g.paper[1]) + '" width="' + r1(g.paper[2] - g.paper[0]) + '" height="' + r1(g.paper[3] - g.paper[1]) + '" rx="10" filter="url(#' + id + '-sh)"/>');
+      o.push('<rect class="pg2-neg" x="' + r1(g.L) + '" y="' + r1(g.ry(0)) + '" width="' + r1(g.Rr - g.L) + '" height="' + r1(g.B - g.ry(0)) + '"/>');
+      var tts = [0, PI / 2, PI, 3 * PI / 2, TAU], rts = []; for(var v = -g.R; v <= g.R; v += step) rts.push(v);
+      o.push('<g class="pg2-grid">' + tts.map(function(t){ return '<line x1="' + r1(g.tx(t)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.tx(t)) + '" y2="' + r1(g.B) + '"/>'; }).join('') + rts.map(function(v){ return '<line x1="' + r1(g.L) + '" y1="' + r1(g.ry(v)) + '" x2="' + r1(g.Rr) + '" y2="' + r1(g.ry(v)) + '"/>'; }).join('') + '</g>');
+      o.push('<line class="pg2-axis" x1="' + r1(g.L) + '" y1="' + r1(g.ry(0)) + '" x2="' + r1(g.Rr) + '" y2="' + r1(g.ry(0)) + '"/><line class="pg2-axis" x1="' + r1(g.L) + '" y1="' + r1(g.T) + '" x2="' + r1(g.L) + '" y2="' + r1(g.B) + '"/>');
+      tts.forEach(function(t){ var s = thText(t), x = g.tx(t), y = g.B + 18; STATIC.push(tb(x, y, s, 12.5, 'middle')); o.push('<text class="pg2-tk" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="middle">' + s + '</text>'); });
+      rts.forEach(function(v){ var s = mn(v), y = g.ry(v) + 4; STATIC.push(tb(g.L - 6, y, s, 12.5, 'end')); o.push('<text class="pg2-tk" x="' + r1(g.L - 6) + '" y="' + r1(y) + '" text-anchor="end">' + s + '</text>'); });
+      STATIC.push(tb(g.Rr - 2, g.ry(0) - 8, 'θ', 13, 'end')); o.push('<text class="pg2-axl" x="' + r1(g.Rr - 2) + '" y="' + r1(g.ry(0) - 8) + '" text-anchor="end">θ</text>');
+      STATIC.push(tb(g.L + 8, g.T + 12, 'r', 13, 'start')); o.push('<text class="pg2-axl" x="' + r1(g.L + 8) + '" y="' + r1(g.T + 12) + '">r</text>');
+      gS.innerHTML = o.join('');
+      var cp = svg.querySelector('#' + id + '-gclip rect'); if(cp){ cp.setAttribute('x', r1(g.L)); cp.setAttribute('y', r1(g.T)); cp.setAttribute('width', r1(g.Rr - g.L)); cp.setAttribute('height', r1(g.B - g.T)); }
     }
-    function setT(v, fromSlider){
-      st.t = clamp(v, 0, tMax()); touch();
-      // snap to a multiple of π/12 when close (a named angle)
-      if(!fromSlider){ var k = st.t / (PI / 12); if(Math.abs(k - Math.round(k)) < 0.12) st.t = Math.round(k) * PI / 12; }
-      if(st.traced < st.t) st.traced = st.t;
-      draw(true);
+
+    /* ---------------------------------------------------- pieces: r up or down, r positive or negative, r = 0 */
+    var EPS = 1e-9;
+    function stateAt(t){
+      var r = C.f(t), s = C.slope(t), tol = 1e-9;
+      var pc = PG.pieceAt(C, Math.min(TAU, t + 1e-7)), turn = C.breaks.some(function(b){ return Math.abs(b - t) < 1e-9; }) && Math.abs(r) > tol;
+      return { r: r, zero: Math.abs(r) < 1e-9, up: s > tol || (Math.abs(s) <= tol && pc.ds > 0), down: s < -tol || (Math.abs(s) <= tol && pc.ds < 0), flat: Math.abs(s) <= tol, turn: turn && Math.abs(s) <= 1e-7, pc: pc };
     }
-    /* Play sweeps θ from where it is (from 0 at the end) to the end. */
-    function play(fromStart){
-      pause();
-      if(st.view === 'interval'){ st.view = 'point'; syncView(); }
-      if(fromStart || st.t >= tMax() - 1e-6){ st.t = 0; st.traced = 0; }
-      var t0 = st.t, dur = 6 * (TAU - t0) / TAU;
-      playBtn.setAttribute('aria-pressed', 'true'); playBtn.querySelector('.pg-play-t').textContent = 'Pause';
-      anim = P.loop(function(dt, t){ st.t = Math.min(TAU, t0 + (TAU - t0) * t / dur); st.traced = Math.max(st.traced, st.t); draw(false); if(st.t >= TAU) return false; },
-        { duration: dur, still: function(){ st.t = TAU; st.traced = TAU; }, onEnd: function(){ st.traced = TAU; anim = null; stopped(); draw(true); } });
-      anim.start();
+    function cls(rs, ds){ return (ds > 0 ? 'is-up' : ds < 0 ? 'is-down' : 'is-flat') + (rs < 0 ? ' is-neg' : ''); }
+    // a curve split by pieces and drawn with map(t) -> [x, y]; only up to tMax
+    function piecesPath(o, map, tMax, extra, wcls){
+      var ps = PG.pieces(C), out = [];
+      ps.forEach(function(pc){
+        var a = pc.a, b = Math.min(pc.b, tMax); if(b <= a + 1e-9) return;
+        var n = Math.max(4, Math.ceil((b - a) / TAU * 360)), pts = [];
+        for(var i = 0; i <= n; i++){ var t = a + (b - a) * i / n, p = map(t); pts.push(r1(p[0]) + ' ' + r1(p[1])); }
+        out.push('<path class="' + (wcls || 'pg2-ink') + ' ' + cls(pc.rs, pc.ds) + '" d="M' + pts.join('L') + '"' + (extra || '') + '/>');
+      });
+      o.push(out.join(''));
     }
-    function stopped(){ playBtn.setAttribute('aria-pressed', 'false'); playBtn.querySelector('.pg-play-t').textContent = 'Play'; }
-    function pause(){ if(anim){ anim.stop(); anim = null; } stopped(); }
-    playBtn.addEventListener('click', function(){ touch(); if(anim){ pause(); st.traced = TAU; draw(true); } else play(false); });
-    chips.addEventListener('click', function(e){ var b = e.target.closest('.pg-chip'); if(!b) return; touch(); setCurve(b.getAttribute('data-id')); });
-    function syncView(){
-      viewsEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === st.view)); });
-      st.t = clamp(st.t, 0, tMax()); buildSlider();
+
+    /* ---------------------------------------------------- TAB 1: the pen sweeping */
+    function drawSweep(o, L){
+      var g = G, th = S.th, st = stateAt(th), r = st.r, pen = g.px(r, th), polarMap = function(t){ return g.px(C.f(t), t); }, graphMap = function(t){ return [g.tx(t), g.ry(C.f(t))]; };
+      // board: the faint whole curve (where the pen will go), the inked trail so far
+      o.push('<path class="pg2-faint" d="' + pathOf(polarMap, 0, TAU) + '"/>');
+      piecesPath(o, polarMap, th);
+      // the arm: a ruler through the pivot along θ (both ways, since r can be negative), the r segment in its color
+      var far = g.px(g.R + 0.15, th), back = g.px(-(g.R + 0.15), th);
+      o.push('<line class="pg2-arm" x1="' + r1(back[0]) + '" y1="' + r1(back[1]) + '" x2="' + r1(far[0]) + '" y2="' + r1(far[1]) + '"/>');
+      o.push('<line class="pg2-armdir" x1="' + r1(g.cx) + '" y1="' + r1(g.cy) + '" x2="' + r1(far[0]) + '" y2="' + r1(far[1]) + '"/>');
+      if(!st.zero) o.push('<line class="pg2-rseg ' + cls(r < 0 ? -1 : 1, st.up ? 1 : st.down ? -1 : 0) + '" x1="' + r1(g.cx) + '" y1="' + r1(g.cy) + '" x2="' + r1(pen[0]) + '" y2="' + r1(pen[1]) + '"/>');
+      o.push('<circle class="pg2-pivot" cx="' + r1(g.cx) + '" cy="' + r1(g.cy) + '" r="6" fill="url(#' + id + '-brass)"/>');
+      // the pen: a nib at the point
+      o.push('<g class="pg2-pen" transform="translate(' + r1(pen[0]) + ' ' + r1(pen[1]) + ')"><path class="pg2-nib" d="M0 0 L7 -16 L13 -13 Z"/><circle class="pg2-tip" r="4"/></g>');
+      BOX.push([pen[0] - 9, pen[1] - 20, pen[0] + 16, pen[1] + 8], [g.cx - 9, g.cy - 9, g.cx + 9, g.cy + 9]);
+      // graph paper: the whole curve in its pieces' colors, the r segment at θ, zeros as rings on the axis
+      piecesPath(o, graphMap, TAU, ' clip-path="url(#' + id + '-gclip)"', 'pg2-gcurve');
+      var X = g.tx(th), Y = g.ry(r), Y0 = g.ry(0);
+      o.push('<line class="pg2-cur" x1="' + r1(X) + '" y1="' + r1(g.T) + '" x2="' + r1(X) + '" y2="' + r1(g.B) + '"/>');
+      if(!st.zero) o.push('<line class="pg2-rseg ' + cls(r < 0 ? -1 : 1, st.up ? 1 : st.down ? -1 : 0) + '" x1="' + r1(X) + '" y1="' + r1(Y0) + '" x2="' + r1(X) + '" y2="' + r1(Y) + '"/>');
+      o.push('<circle class="pg2-gpt" cx="' + r1(X) + '" cy="' + r1(Y) + '" r="6"/>');
+      BOX.push([X - 8, Y - 8, X + 8, Y + 8]);
+      zeros().forEach(function(t){ var zx = g.tx(t); o.push('<circle class="pg2-zero" cx="' + r1(zx) + '" cy="' + r1(Y0) + '" r="5"/>'); BOX.push([zx - 6, Y0 - 6, zx + 6, Y0 + 6]); });
+      // labels: r at the pen and on the graph (most important), then the names of the colors where there is room
+      var rl = 'r ' + eq3(r);
+      var dirx = Math.cos(th) * (r < 0 ? -1 : 1), diry = -Math.sin(th) * (r < 0 ? -1 : 1);
+      L.push([rl, 'is-r ' + cls(r < 0 ? -1 : 1, st.up ? 1 : st.down ? -1 : 0), [[pen[0] + dirx * 34, pen[1] + diry * 34, 'middle'], [pen[0] + 30, pen[1] - 22, 'start'], [pen[0] - 30, pen[1] - 22, 'end'], [pen[0] + 30, pen[1] + 22, 'start'], [pen[0] - 30, pen[1] + 22, 'end']], true, 5]);
+      L.push([rl, 'is-r ' + cls(r < 0 ? -1 : 1, st.up ? 1 : st.down ? -1 : 0), [[X + 12, Y + (r >= 0 ? -16 : 16), 'start'], [X - 12, Y + (r >= 0 ? -16 : 16), 'end'], [X + 12, Y + (r >= 0 ? 18 : -18), 'start'], [X - 12, Y + (r >= 0 ? 18 : -18), 'end']], true, 5]);
+      if(zeros().length) L.push(['r = 0', 'is-zero', zeros().map(function(t){ return [g.tx(t), Y0 - 14, 'middle']; }).concat(zeros().map(function(t){ return [g.tx(t), Y0 + 16, 'middle']; })), false, 2]);
+      L.push(['r < 0', 'is-negt', [[g.Rr - 28, g.B - 12, 'middle'], [g.L + 34, g.B - 12, 'middle']], false, 1]);
+      legend(o, L);
     }
-    viewsEl.addEventListener('click', function(e){
-      var b = e.target.closest('.bt-mode'); if(!b || b.getAttribute('data-v') === st.view) return;
-      touch(); pause(); st.view = b.getAttribute('data-v'); st.traced = TAU;
-      if(st.view === 'interval'){ st.t = Math.round(st.t / (PI / 12)) * PI / 12; if(st.t > tMax() - 1e-9) st.t = PI / 6; }
-      syncView(); draw(true);
+    function legend(o, L){
+      // where the trail and the graph change color: a key of 1 to 3 words on the paper's top edge
+      var g = G, y = g.paper[1] + 16, items = [['r increasing', 'is-up'], ['r decreasing', 'is-down']], x = g.L + 26;
+      if(g.phone) return;     // on a phone the cause line names the color of the current part
+      items.forEach(function(it){ var w = textW(it[0], 12) + 26; if(x + w > g.Rr - 30) return; o.push('<line class="pg2-key ' + it[1] + '" x1="' + r1(x) + '" y1="' + r1(y) + '" x2="' + r1(x + 16) + '" y2="' + r1(y) + '"/>'); L.push([it[0], 'is-keyt ' + it[1], [[x + 20, y, 'start']], false, 4, 12]); x += w + 12; });
+    }
+    function pathOf(map, a, b){ var pts = [], n = 360; for(var i = 0; i <= n; i++){ var t = a + (b - a) * i / n, p = map(t); pts.push(r1(p[0]) + ' ' + r1(p[1])); } return 'M' + pts.join('L'); }
+    var ZC = null;
+    function zeros(){ if(ZC && ZC.tex === C.tex) return ZC.z; var z = C.breaks.filter(function(b){ return Math.abs(C.f(b)) < 1e-9 && b < TAU - 1e-9; }); ZC = { tex: C.tex, z: z }; return z; }
+    function causeSweep(){
+      if(S.took) return;
+      var st = stateAt(S.th), th = 'θ = ' + thText(S.th);
+      if(st.zero){ cause.set([{ t: th, role: 'm' }, { t: 'r = 0', role: 'zero' }, { t: 'the pen is at the pole', role: 'zero' }]); return; }
+      var side = st.r < 0 ? 'r < 0: opposite side' : null, away = (st.r > 0 && st.up) || (st.r < 0 && st.down);
+      var parts = [{ t: th, role: 'm' }, { t: 'r ' + eq3(st.r) + (st.r < 0 ? ': opposite side' : ''), role: st.r < 0 ? 'neg' : 'm' }];
+      if(st.turn) parts.push({ t: 'r turns here', role: 'm' }, { t: 'farthest from the pole on this part', role: 'm' });
+      else parts.push({ t: st.up ? 'r increasing' : 'r decreasing', role: st.up ? 'up' : 'down' }, { t: away ? 'moving away from the pole' : 'moving toward the pole', role: away ? 'away' : 'toward' });
+      cause.set(parts);
+    }
+
+    /* ---------------------------------------------------- TAB 2: average rate of r */
+    function drawRate(o, L){
+      var g = G, a = S.t1, b = S.t2, ra = C.f(a), rb = C.f(b), m = (rb - ra) / (b - a), polarMap = function(t){ return g.px(C.f(t), t); }, graphMap = function(t){ return [g.tx(t), g.ry(C.f(t))]; };
+      // board: the whole curve faint, the part for θ in [θ₁, θ₂] inked, the two rays and points
+      o.push('<path class="pg2-faint is-mid" d="' + pathOf(polarMap, 0, TAU) + '"/>');
+      o.push('<path class="pg2-arc" d="' + pathOf(polarMap, a, b) + '"/>');
+      [[a, ra], [b, rb]].forEach(function(q, i){ var far = g.px(g.R + 0.15, q[0]), p = g.px(q[1], q[0]); o.push('<line class="pg2-iray' + (i ? ' is-2' : '') + '" x1="' + r1(g.cx) + '" y1="' + r1(g.cy) + '" x2="' + r1(far[0]) + '" y2="' + r1(far[1]) + '"/><circle class="pg2-ipt' + (i ? ' is-2' : '') + '" cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="6"/>'); BOX.push([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8]); });
+      o.push('<circle class="pg2-pivot" cx="' + r1(g.cx) + '" cy="' + r1(g.cy) + '" r="6" fill="url(#' + id + '-brass)"/>');
+      // graph paper: the curve, the interval band, the secant and its two points
+      o.push('<rect class="pg2-band" x="' + r1(g.tx(a)) + '" y="' + r1(g.T) + '" width="' + r1(g.tx(b) - g.tx(a)) + '" height="' + r1(g.B - g.T) + '"/>');
+      piecesPath(o, graphMap, TAU, ' clip-path="url(#' + id + '-gclip)"', 'pg2-gcurve');
+      var A = [g.tx(a), g.ry(ra)], B = [g.tx(b), g.ry(rb)];
+      o.push('<line class="pg2-sec" x1="' + r1(A[0]) + '" y1="' + r1(A[1]) + '" x2="' + r1(B[0]) + '" y2="' + r1(B[1]) + '"/>');
+      o.push('<line class="pg2-rise" x1="' + r1(A[0]) + '" y1="' + r1(A[1]) + '" x2="' + r1(B[0]) + '" y2="' + r1(A[1]) + '"/><line class="pg2-rise" x1="' + r1(B[0]) + '" y1="' + r1(A[1]) + '" x2="' + r1(B[0]) + '" y2="' + r1(B[1]) + '"/>');
+      o.push('<circle class="pg2-ipt" cx="' + r1(A[0]) + '" cy="' + r1(A[1]) + '" r="6"/><circle class="pg2-ipt is-2" cx="' + r1(B[0]) + '" cy="' + r1(B[1]) + '" r="6"/>');
+      BOX.push([A[0] - 8, A[1] - 8, A[0] + 8, A[1] + 8], [B[0] - 8, B[1] - 8, B[0] + 8, B[1] + 8]);
+      var mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], up = B[1] < A[1];
+      L.push(['slope ' + eq3(m), 'is-sec', [[mid[0], mid[1] - 18, 'middle'], [mid[0], mid[1] + 20, 'middle'], [mid[0] + 12, mid[1], 'start'], [mid[0] - 12, mid[1], 'end'], [mid[0], g.T + 16, 'middle'], [(g.L + g.Rr) / 2, g.T + 16, 'middle'], [g.Rr - 10, g.T + 16, 'end'], [g.L + 40, g.T + 16, 'start'], [(g.L + g.Rr) / 2, g.B - 40, 'middle']], true, 5]);
+      L.push(['r(θ₁) ' + eq3(ra), 'is-p1', [[A[0] - 10, A[1] - 16, 'end'], [A[0] + 10, A[1] - 16, 'start'], [A[0] - 10, A[1] + 18, 'end'], [A[0] + 10, A[1] + 18, 'start']], false, 4]);
+      L.push(['r(θ₂) ' + eq3(rb), 'is-p2', [[B[0] + 10, B[1] - 16, 'start'], [B[0] - 10, B[1] - 16, 'end'], [B[0] + 10, B[1] + 18, 'start'], [B[0] - 10, B[1] + 18, 'end']], false, 4]);
+      L.push(['θ₁', 'is-p1', (function(){ var p = g.px(g.R + 0.45, a); return [[p[0], p[1], 'middle']]; })(), false, 3]);
+      L.push(['θ₂', 'is-p2', (function(){ var p = g.px(g.R + 0.45, b); return [[p[0], p[1], 'middle']]; })(), false, 3]);
+    }
+    function causeRate(){
+      var a = S.t1, b = S.t2, ra = C.f(a), rb = C.f(b), m = (rb - ra) / (b - a);
+      cause.set([{ t: 'r goes from ' + n3(ra) + ' to ' + n3(rb), role: 'm', say: 'r(' + thText(a) + ') ' + eq3(ra) + ' and r(' + thText(b) + ') ' + eq3(rb) },
+        { t: 'over ' + thText(b - a) + ' radians', role: 'm' },
+        { t: 'average rate ' + eq3(m) + ' per radian', role: m > 0 ? 'up' : m < 0 ? 'down' : 'm' }]);
+    }
+
+    /* ---------------------------------------------------- draw */
+    function draw(){
+      if(!G) return;
+      var o = [], L = [], lo = [];
+      BOX = STATIC.slice();
+      var cover = [];
+      KNOBS[S.tab].forEach(function(k){ var p = k === thK ? [G.cx + G.rim * Math.cos(S.th), G.cy - G.rim * Math.sin(S.th)] : k === t1K ? [G.tx(S.t1), G.B] : [G.tx(S.t2), G.B]; var r = k === t1K ? 16 : 22; cover.push([p[0] - r, p[1] - r, p[0] + r, p[1] + r]);
+        var tag = k.el.querySelector('.tk2-tag'), tw = (tag && tag.textContent ? textW(tag.textContent, 13) : 60) + 20, down = k !== thK, tx0 = Math.max(8, Math.min(G.W - 8 - tw, p[0] - tw / 2));
+        var dn = k === thK ? Math.sin(S.th) > 0.55 : k === t2K; cover.push(dn ? [tx0, p[1] + r - 6, tx0 + tw, p[1] + r + 30] : [tx0, p[1] - r - 34, tx0 + tw, p[1] - r + 6]); });
+      gS.querySelectorAll('text').forEach(function(t, i){ var b = STATIC[i]; if(!b) return; var hid = cover.some(function(c){ return !(b[2] + 4 <= c[0] || c[2] + 4 <= b[0] || b[3] + 4 <= c[1] || c[3] + 4 <= b[1]); }); t.style.visibility = hid ? 'hidden' : ''; if(hid){ var ix = BOX.indexOf(b); if(ix > -1) BOX.splice(ix, 1); } });
+      BOX = BOX.concat(cover);
+      if(cue.active()){ var cr = layer.el.querySelector('.tk2-cue'); if(cr){ var R0 = cr.getBoundingClientRect(), SR = scene.getBoundingClientRect(), kq = (SR.width / G.W) || 1; BOX.push([(R0.left - SR.left) / kq - 3, (R0.top - SR.top) / kq - 3, (R0.right - SR.left) / kq + 3, (R0.bottom - SR.top) / kq + 3]); } }
+      if(S.tab === 'sweep') drawSweep(o, L); else drawRate(o, L);
+      gD.innerHTML = o.join('');
+      L.sort(function(a, b){ return (b[4] || 0) - (a[4] || 0); }).forEach(function(l){ lab(lo, l[0], l[1], l[2], !!l[3], l[5]); });
+      gL.innerHTML = lo.join('');
+      if(S.tab === 'sweep') causeSweep(); else causeRate();
+      svg.setAttribute('aria-label', 'Polar curve ' + plainTex(C.tex) + ' on a drawing board, and the graph of r against theta. ' + srState());
+    }
+    function srState(){ var c = cause.el.textContent; return c.replace(/→/g, ', ').replace(/\s+/g, ' '); }
+    function flash(){ svg.classList.remove('is-fade'); requestAnimationFrame(function(){ svg.classList.add('is-fade'); }); }
+
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      if(v === S.tab) return;
+      if(player.playing()) player.stop();
+      hideCue(true);
+      S.tab = v; S.took = false; chrome(); layout(); flash(); tourDid('tabs');
+      say(TAB2[v].label + '. ' + srState());
+    }
+    function chrome(){
+      head.purpose(PURPOSE2[S.tab]); stage.setAttribute('data-tab', S.tab);
+      if(typeof cueO !== 'undefined') cueO.text = CUE[S.tab];
+      opt.innerHTML = ''; opt.appendChild(curveSel); acts.innerHTML = '';
+      if(S.tab === 'sweep') acts.appendChild(player.el);
+    }
+
+    /* ---------------------------------------------------- first visit: one cue; Show me how */
+    var CUE = { sweep: 'Drag θ round the board', rate: 'Drag θ₂ along the axis' };
+    var cueO = { key: 'apprecalc-polar-graphs', text: CUE[S.tab],
+      at: function(){ if(!G) return [0, 0]; if(S.tab === 'sweep'){ var p = [G.cx + G.rim * Math.cos(S.th), G.cy - G.rim * Math.sin(S.th)]; return [Math.max(120, Math.min(G.W - 120, p[0])), p[1] + 70]; } return [G.tx(S.t2), G.B - 60]; },
+      side: 'below' }, cue = K.cue(layer, cueO);
+    function hideCue(u){ if(cue.active()){ cue.hide(u); if(G) draw(); } }
+    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
+    var tour = K.tour({ key: 'apprecalc-polar-graphs', label: 'Show me how', steps: [
+      { id: 'knob', text: 'Drag the knob round the board: the arm turns to θ and the pen slides to r = f(θ) on it, inking the curve. The same r stands on the graph of r against θ.', target: function(){ return (KNOBS[S.tab][0].el.querySelector('.tk2-dot')) || scene; } },
+      { id: 'play', text: 'Sweep θ from 0 to 2π: the pen stops wherever r turns or reaches 0.', target: function(){ return S.tab === 'sweep' ? player.el : tabs.el; } },
+      { id: 'tabs', text: 'The second tab draws a secant on the graph of r against θ: its slope is the average rate of change of r.', target: function(){ return tabs.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    /* ---------------------------------------------------- "?" (with your own curve) */
+    var ref = el('div', 'pg2-ref');
+    function refHtml(){
+      var sp = S.spec;
+      ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
+        '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? html(data.howItWorks) : '') +
+        '<h3>What you see</h3><ul><li><b>Pen sweep.</b> The arm turns to the angle θ; the pen slides along it to r = f(θ). When r &lt; 0 the pen is on the other side of the pole, along the opposite ray. The ink is blue where r is increasing and orange where r is decreasing, lighter where r &lt; 0, the same colors on the graph of r against θ. A ring on the θ axis marks r = 0: there the pen passes through the pole.</li>' +
+        '<li><b>Moving away or toward.</b> The distance from the pole is |r|. It grows where r &gt; 0 and r is increasing, or r &lt; 0 and r is decreasing; it shrinks in the other two cases.</li>' +
+        '<li><b>Average rate of r.</b> On [θ₁, θ₂], (r(θ₂) − r(θ₁)) / (θ₂ − θ₁), the slope of the secant line on the graph of r against θ; on the board, the part of the curve drawn as θ runs over the interval.</li></ul>' +
+        '<h3>Your own curve</h3><form class="pg2-own"><label>Family <select name="fam"><option value="rose">rose: r = a·cos(nθ)</option><option value="limacon">limaçon: r = a + b·cos θ</option><option value="circle">circle: r = a·cos θ</option></select></label>' +
+        '<label>a <input name="a" type="number" step="1" min="-6" max="6" value="' + (sp.a || 2) + '"></label><label>b <input name="b" type="number" step="1" min="-6" max="6" value="' + (sp.b || 2) + '"></label><label>n <input name="n" type="number" step="1" min="1" max="8" value="' + (sp.n || 3) + '"></label>' +
+        '<label>with <select name="trig"><option value="cos">cos</option><option value="sin"' + (sp.trig === 'sin' ? ' selected' : '') + '>sin</option></select></label><button type="submit" class="tk2-how">Draw it</button></form>' +
+        '<h3>Keys</h3><ul><li>The angle knob and the θ knobs: arrow keys turn by π/24 (Shift: π/6), Home and End go to 0 and 2π.</li></ul>';
+    }
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b || b.type === 'submit') return; if(LS) LS.close(); setTimeout(startTour, 60); });
+    ref.addEventListener('submit', function(e){
+      e.preventDefault(); var f = e.target, fam = f.fam.value, a = Math.max(-6, Math.min(6, Math.round(+f.a.value || 2))), b = Math.max(-6, Math.min(6, Math.round(+f.b.value || 1))), n = Math.max(1, Math.min(8, Math.round(+f.n.value || 2)));
+      if(!a) a = 1;
+      var spec = fam === 'rose' ? { fam: 'rose', a: a, n: n, trig: f.trig.value } : fam === 'limacon' ? { fam: 'limacon', a: a, b: b || 1, trig: f.trig.value } : { fam: 'circle', a: a, trig: f.trig.value };
+      if(LS) LS.close(); setCurve('own', spec);
     });
 
-    /* ------------------------------------------------ drawing */
-    function draw(full){
-      var w = Math.max(280, Math.round(wrap.clientWidth || 640)), h = Math.max(260, Math.round(wrap.clientHeight || 420));
-      size = [w, h]; st.t = clamp(st.t, 0, tMax());
-      var iv = st.view === 'interval' ? [st.t, st.t + width()] : null;
-      var o = { w: w, h: h, c: c, polar: true, graph: true, theta: st.t, traced: st.view === 'interval' ? null : st.traced, ghost: true, point: st.view === 'point', bands: true, interval: iv };
-      if(iv) o.secant = { t1: iv[0], r1: c.f(iv[0]), m: PG.avgRate(c, iv[0], iv[1]) };
-      var sc = scene(o); geo = sc.g;
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      svg.innerHTML = sc.svg;
-      var rv = c.f(st.t), xy = PG.rect(rv, st.t);
-      wrap.setAttribute('aria-valuemin', '0'); wrap.setAttribute('aria-valuemax', M.fixed(tMax(), 3)); wrap.setAttribute('aria-valuenow', M.fixed(st.t, 3));
-      wrap.setAttribute('aria-valuetext', iv ? 'θ from ' + thetaText(iv[0]) + ' to ' + thetaText(iv[1]) + ', average rate of change of r ' + num(o.secant.m, 3) : 'θ = ' + thetaText(st.t) + ', r = ' + num(rv) + ', x = ' + num(xy[0]) + ', y = ' + num(xy[1]));
-      if(slider && Math.abs(slider.value() - st.t) > 1e-6) slider.set(st.t);
-      showSlider();
-      words(full);
+    /* ---------------------------------------------------- layout and boot */
+    var lastWH = '';
+    function layout(){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+      if(W < 40 || H < 40) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      G = geo(W, H); lastWH = W + 'x' + H;
+      fitInt(); drawStatic(); placeAll(); draw(); refHtml(); if(cue.active()) cue.place();
     }
-    var lastCap = '';
-    function words(full){
-      var rv = c.f(st.t), pc = PG.pieceAt(c, st.t + 1e-7 < TAU ? st.t + 1e-7 : st.t), xy = PG.rect(rv, st.t), th = thetaText(st.t), head, body;
-      var dirR = pc.ds > 0 ? 'increasing' : pc.ds < 0 ? 'decreasing' : 'constant';
-      var move = pc.dist === 'away' ? 'the point moves away from the origin' : pc.dist === 'toward' ? 'the point moves toward the origin' : 'the point stays the same distance from the origin';
-      if(st.view === 'interval'){
-        var a = st.t, b = st.t + width(), ra = c.f(a), rb = c.f(b), m = (rb - ra) / (b - a), same = PG.pieceAt(c, a + 1e-7), one = b <= same.b + 1e-9;
-        head = esc('On [' + thetaText(a) + ', ' + thetaText(b) + '] the average rate of change of r is ' + num(m, 3) + ' per radian: the slope of the secant line.');
-        body = '<ol class="pg-feats"><li>' + html('$\\frac{r(\\theta_2) - r(\\theta_1)}{\\theta_2 - \\theta_1} = \\frac{' + M.fixed(rb, 3) + ' - ' + (ra < 0 ? '(' + M.fixed(ra, 3) + ')' : M.fixed(ra, 3)) + '}{' + PG.angleTex(b) + ' - ' + PG.angleTex(a) + '} \\approx ' + M.fixed(m, 3) + '$') + '</li>' +
-          '<li>' + esc(m > 0 ? 'On average r rises ' + num(m, 3) + ' for each radian θ turns.' : m < 0 ? 'On average r falls ' + num(-m, 3) + ' for each radian θ turns.' : 'r ends where it started: on average it does not change.') + '</li>' +
-          '<li>' + esc(one ? 'The interval is one band: ' + (same.rs > 0 ? 'r > 0' : 'r < 0') + ' and r is ' + (same.ds > 0 ? 'increasing' : 'decreasing') + ' throughout, so the distance from the origin is ' + (same.dist === 'away' ? 'increasing' : same.dist === 'toward' ? 'decreasing' : 'constant') + '.' : 'The interval crosses a band edge, so the distance from the origin increases on part of it and decreases on another part. The average rate alone cannot tell you that.') + '</li></ol>';
-      } else {
-        if(Math.abs(rv) < 1e-9) head = esc('θ = ' + th + ': r = 0, so the curve passes through the origin here.');
-        else if(Math.abs(c.slope(st.t)) < 1e-9 && c.spec.trig !== 'const') head = esc('θ = ' + th + ': r = ' + num(rv) + ' is a turning value of r, so the distance ' + num(Math.abs(rv)) + ' is ' + (Math.abs(rv) >= c.maxR - 1e-9 ? 'the greatest on the curve' : 'a turning point of the distance') + (rv < 0 ? ' (r < 0: the point is on the ray opposite θ).' : '.'));
-        else if(rv > 0) head = esc('r > 0 and r is ' + dirR + ', so ' + move + '.');
-        else head = esc('r < 0, so the point is ' + num(-rv) + ' from the origin on the ray opposite θ. r is ' + dirR + ', so ' + move + '.');
-        body = '<ol class="pg-feats"><li>' + html('$x = r\\cos\\theta = ' + M.fixed(xy[0], 3) + '$ and $y = r\\sin\\theta = ' + M.fixed(xy[1], 3) + '$.') + '</li>' +
-          '<li>' + html('The distance from the origin is $|r|$. It increases where $r > 0$ and $r$ is increasing, or $r < 0$ and $r$ is decreasing (green bands); it decreases in the other two cases (pink bands).') + '</li>' +
-          '<li>' + html(shapeRule()) + '</li></ol>';
-      }
-      T.explain($('.pg-say'), head, body);
-      $('.pg-det').innerHTML = details();
-      if(LS){
-        if(head !== lastCap){ LS.caption(head, 'explore'); lastCap = head; }
-        var ph = phoneNow();
-        LS.pills(st.view === 'interval' ? [{ k: 'Δr/Δθ', html: num(PG.avgRate(c, st.t, st.t + width()), 3), tone: 'readout' }] :
-          ph ? [{ html: 'θ ' + esc(th) + ' · <span class="pg-pv">r ' + num(rv) + '</span>', tone: 'ghost' }] :
-          [{ k: 'θ', html: esc(th), tone: 'readout' }, { k: 'r', html: '<span class="pg-pv">' + num(rv) + '</span>', tone: 'readout' }] /* pass 2: (x, y) lives in the Explanation */, 'left', 'explore');
-      }
-      if(full) say(T.plainText(head));
+    if(window.ResizeObserver){ new ResizeObserver(function(){ var r = scene.getBoundingClientRect(); if(Math.round(r.width) + 'x' + Math.round(r.height) === lastWH) return; layout(); }).observe(scene); }
+    else window.addEventListener('resize', layout);
+    function boot(){
+      paintSel(); chrome(); layout();
+      setTimeout(function(){ layout(); if(S.mode === 'explore' && !tour.active()) cueShow(); }, 60);
+      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastWH = ''; MW = {}; layout(); }); }catch(e){}
     }
-    function shapeRule(){
-      var s = st.spec;
-      if(s.fam === 'rose') return '$r = a\\' + s.trig + '(n\\theta)$ with $n = ' + s.n + '$ ' + (s.n % 2 ? 'odd: ' + s.n + ' petals, traced twice as $\\theta$ goes round once.' : 'even: $2n = ' + 2 * s.n + '$ petals; the negative values of $r$ draw half of them.');
-      if(s.fam === 'limacon') return Math.abs(s.a) < Math.abs(s.b) ? '$|a| < |b|$: $r$ is negative for some $\\theta$, and those points draw the inner loop.' : Math.abs(s.a) === Math.abs(s.b) ? '$|a| = |b|$: $r$ touches 0 at one angle, the point of the cardioid.' : '$|a| > |b|$: $r$ never reaches 0, so there is no loop.';
-      return s.trig === 'const' ? '$r = a$: every point is $|a|$ from the origin, a circle centered there.' : '$r = a\\' + s.trig + '\\theta$: a circle through the origin, diameter $|a| = ' + Math.abs(s.a) + '$; it is traced once as $\\theta$ goes from 0 to $\\pi$.';
+    function shown(m){
+      S.mode = m;
+      if(m !== 'explore'){ if(player.playing()) player.stop(); tour.stop(); hideCue(false); return; }
+      setTimeout(function(){ layout(); if(!tour.active()) cueShow(); }, 40);
     }
-    function details(){
-      var rows = [];
-      for(var k = 0; k <= 12; k++){ var t = k * PI / 6, rv = c.f(t), xy = PG.rect(rv, t), on = Math.abs(t - st.t) < PI / 12 + 1e-9 && st.view === 'point';
-        rows.push('<tr' + (on ? ' class="hl"' : '') + '><td>' + tex(PG.piTex(2 * k)) + '</td><td class="r">' + num(rv, 3) + '</td><td class="r">(' + num(xy[0], 3) + ', ' + num(xy[1], 3) + ')</td></tr>'); }
-      var ps = PG.pieces(c).map(function(pc){ return '<tr><td>[' + esc(thetaText(pc.a)) + ', ' + esc(thetaText(pc.b)) + ']</td><td>' + (pc.rs > 0 ? '+' : pc.rs < 0 ? '−' : '0') + '</td><td>' + (pc.ds > 0 ? 'increasing' : pc.ds < 0 ? 'decreasing' : 'constant') + '</td><td>' + (pc.dist === 'away' ? '<b class="pg-tag is-away">increasing</b>' : pc.dist === 'toward' ? '<b class="pg-tag is-toward">decreasing</b>' : 'constant') + '</td></tr>'; }).join('');
-      return '<h3 class="ls-title-l">' + tex(c.tex) + '</h3><p class="pg-shape">A ' + esc(c.shape) + '. ' + esc(c.period < TAU - 1e-9 ? 'It is traced once as θ goes from 0 to π, then again.' : 'It is traced once as θ goes from 0 to 2π.') + '</p>' +
-        '<table class="ls-tbl"><caption class="sr-only">Values of r and the rectangular point at multiples of π/6</caption><thead><tr><th scope="col">θ</th><th scope="col" class="r">r</th><th scope="col" class="r">(x, y)</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' +
-        '<h3 class="ls-title-l">Where the distance from the origin changes</h3><table class="ls-tbl"><thead><tr><th scope="col">θ in</th><th scope="col">r</th><th scope="col">r is</th><th scope="col">distance |r|</th></tr></thead><tbody>' + ps + '</tbody></table>';
-    }
-
-    /* ------------------------------------------------ pointer and keys */
-    (function(){
-      var on = false;
-      function toT(e){
-        if(!geo) return st.t;
-        var b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * size[0] / b.width, py = (e.clientY - b.top) * size[1] / b.height;
-        var inGraph = geo.gxf && px >= geo.gL - 10 && (geo.both ? (geo.wide ? px > geo.S : py > geo.S) : true);
-        if(inGraph) return clamp((px - geo.gL) / (geo.gR - geo.gL) * TAU, 0, tMax());
-        var t = Math.atan2(geo.cy - py, px - geo.cx); if(t < 0) t += TAU;
-        // keep it continuous near 0 and 2π
-        var best = t; [t - TAU, t + TAU].forEach(function(u){ if(u >= 0 && u <= TAU && Math.abs(u - st.t) < Math.abs(best - st.t)) best = u; });
-        return clamp(best, 0, tMax());
-      }
-      svg.addEventListener('pointerdown', function(e){ pause(); on = true; st.traced = TAU; try{ svg.setPointerCapture(e.pointerId); }catch(er){} setT(toT(e)); });
-      svg.addEventListener('pointermove', function(e){ if(on) setT(toT(e)); });
-      svg.addEventListener('pointerup', function(){ on = false; });
-      svg.addEventListener('pointercancel', function(){ on = false; });
-      wrap.addEventListener('keydown', function(e){
-        var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
-        if(k === 'Home'){ e.preventDefault(); pause(); return setT(0, true); }
-        if(k === 'End'){ e.preventDefault(); pause(); st.traced = TAU; return setT(tMax(), true); }
-        if(!d) return;
-        e.preventDefault(); pause(); setT(Math.round((st.t + d * (e.shiftKey ? PI / 6 : PI / 24)) / (PI / 24)) * (PI / 24), true);
-      });
-    })();
-    if(window.ResizeObserver){
-      new ResizeObserver(function(){ var w = Math.round(wrap.clientWidth), h = Math.round(wrap.clientHeight); if(w && h && (Math.max(280, w) !== size[0] || Math.max(260, h) !== size[1])) draw(false); }).observe(wrap);
-    }
-
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'pcalc-ls-stage pg-ls-stage'; stage.appendChild(host.querySelector('.pg-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'pcalc-ls-dock pg-ls-dock'; dock.appendChild(host.querySelector('.pg-ctl'));
-      if(more){
-        var row = document.createElement('button');
-        row.type = 'button'; row.className = 'ls-linkrow pcalc-ls-setup';
-        row.innerHTML = '<span><span class="ls-k">Curve settings</span><span class="ls-v">a, b, n, cos or sin</span></span>' + window.LevlStudio.icon('more');
-        row.setAttribute('aria-label', 'Curve settings: a, b, n, cos or sin, the interval width (opens Details)');
-        row.addEventListener('click', function(){ s.open('details', more.querySelector('summary')); });
-        dock.appendChild(row);
-      }
-      s.add('dock', dock, o);
-      var why = document.createElement('div'); why.className = 'ls-sec pcalc-ls-why pg-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.pg-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec pcalc-ls-det pg-ls-det';
-      if(more){ more.classList.add('pcalc-ls-more'); more.open = true; more.querySelector('summary').textContent = 'Curve settings'; det.appendChild(more); }
-      det.appendChild(host.querySelector('.pg-det'));
-      s.add('details', det, o);
-      lastCap = '';
-      draw(true);
-      if(s.mode() === 'explore') s.hint({ target: playBtn, text: 'Play to watch the curve draw itself', key: 'apprecalc-polar-graphs-play' });
-    }
-    buildChips(); buildParams(); buildSlider();
-    st.traced = TAU; draw(true);
-    return { pause: pause, studio: studio };
+    return {
+      kit2: function(pane, s){ LS = s; boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, redraw: function(){ layout(); }, pause: function(){ if(player.playing()) player.stop(); },
+      // for the sweep only: window.ApPrecalcPolarGraphs is set only when a test sets window.LevlToolTest before load
+      _t: { S: S, G: function(){ return G; }, C: function(){ return C; }, PG: PG, cause: cause, stateAt: stateAt, zeros: zeros,
+        set: function(o){
+          if(player.playing()) player.stop();
+          if(o.tab && o.tab !== S.tab){ tabs.value(o.tab); setTab(o.tab); }
+          if(o.id && o.id !== S.id) setCurve(o.id, o.spec);
+          ['th', 't1', 't2'].forEach(function(k){ if(o[k] != null) S[k] = o[k]; });
+          S.took = false; layout();
+          if(S.tab === 'sweep' && S.th >= TAU - 1e-9){ S.took = true; cause.take(TAKE2); }
+        } }
+    };
   }
 
   /* ============================================================ test yourself */
@@ -504,5 +634,23 @@
     var last = '';
     if(window.ResizeObserver) new ResizeObserver(function(){ var k = box.clientWidth + 'x' + box.clientHeight; if(k !== last){ last = k; draw(); } }).observe(box);
     return { step: step, tryOn: tryOn };
+  }
+  function boot(){
+    T.mount('polar-graphs', function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      var md = T.modes(app, { slug: 'polar-graphs',
+        explore: function(host){ ex = explore(host, data); if(window.LevlToolTest) window.ApPrecalcPolarGraphs = ex._t; },
+        quiz: function(host){ quiz(host, data); },
+        onShow: function(m){ if(ex) ex.shown(m); setTimeout(function(){ if(m === 'explore' && ex) ex.redraw(); }, 30); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      if(!kit || !T.studioOf(app)) ex.plain();
+      return md;
+    });
+  }
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApPrecalcBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
   }
 })();

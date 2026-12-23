@@ -1,311 +1,433 @@
-/* Rate of change (simulator, free; docs/apprecalc-spec.md section 6). OWNED BY
-   THIS TOOL ONLY (builder T1, docs/apprecalc-briefs/t1.md). Model:
-   ApPrecalcMath.rateOfChange (precalculus/assets/tools/math/rate-of-change.js);
-   frame: ApPrecalcTools.modes and drill on the Tool Studio.
+/* Rate of change (simulator, free; docs/apprecalc-spec.md section 6). OWNED BY THIS TOOL ONLY.
+   Model: ApPrecalcMath.rateOfChange (precalculus/assets/tools/math/rate-of-change.js).
 
-   Explore, Secants: a context's graph with secant lines over 2 to 4 equal
-   intervals, each in its own color with its slope; below, the same slopes as
-   bars, so you see the rates themselves rise or fall, and the verdict (the
-   rate of change is increasing: concave up). Drag the start point along the
-   curve, change the interval width. Explore, Estimate: drag the two ends of
-   a secant and the input to estimate at; the estimate sits on the secant,
-   the true value on the curve, and the gap between them is shaded and
-   explained by the concavity on the interval (the Q2 reasoning).
+   EXPLORE (tools v2, docs/tools-v2-pcalc-rate-of-change-brief.md), on the shared kit through ApPrecalcTools.studioKit2.
+   A situation (taxi, ball, water level, tea, bacteria, typing speed) is drawn on a card beside its graph, showing the
+   value at the knob's input. Two tabs, one idea each:
+     1. Equal intervals: drag the start along the curve; 2 to 4 equal intervals follow, each a colored secant ramp.
+        The slopes stand as bars of the same colors on their own card, with arrows for how each slope changes from
+        the one before: rising slopes, the rate of change is increasing, concave up; falling, concave down. The cause
+        line keeps "f is increasing" and "its rate of change is increasing" apart (precalculus wording).
+     2. Estimate on a secant: drag the input between the two ends of a secant line (small knobs on the curve). The
+        estimate sits on the line, the true value on the curve, the gap tinted over or under, the region between them
+        tinted by the concavity on the interval.
+   "?" holds how it works, the table of the current rates and the keys.
 
-   Test yourself: the average rate of change and what it means; estimate on a
-   secant line, then over or under from concavity; concavity from a table of
-   equally spaced values; the rates of a quadratic changing by 2aw. */
+   TEST YOURSELF (the shared drill): four kinds; the concavity kind asks both questions since tools v2 (step "both").
+   Record ids rate-of-change:<context>:<step>; ?seed= and #quiz open it. */
 (function(){
   'use strict';
   var T = window.ApPrecalcTools, M = window.ApPrecalcMath, P = window.ApPrecalcPlot, X = window.ApPrecalcTex;
-  (function(){
-    var app = document.getElementById('app');
-    if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers & details');
-  })();
+  (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Rates & keys'); })();
   if(!T || !M || !M.rateOfChange || M.rateOfChange.stub || !P) return;
-  var RC = M.rateOfChange, esc = T.esc, NS = 'http://www.w3.org/2000/svg';
+  var RC = M.rateOfChange, esc = T.esc;
   function html(s){ return X ? X.html(s) : s; }
   function tex(s){ return X ? X.render(s) : esc(s); }
   function r1(v){ return Math.round(v * 10) / 10; }
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
   function num(v, d){ return RC.n(v, d == null ? 2 : d).replace(/^-/, '−'); }
-  function sgnNum(v, d){ return (v > 0 ? '+' : '') + num(v, d); }
 
-  T.mount('rate-of-change', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'rate-of-change',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
+  /* ======================================================= EXPLORE (tools v2, docs/tools-v2-pcalc-rate-of-change-brief.md) */
+  var uid = 0, COLS2 = ['i1', 'i2', 'i3', 'i4'];
+  function el(tag, cls, h){ var e = document.createElement(tag); if(cls) e.className = cls; if(h != null) e.innerHTML = h; return e; }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function mn(s){ return String(s).replace(/-/g, '−'); }
+  function n3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); return mn(s === '-0' ? '0' : s); }
+  /* "= 7.9" when three decimals are exact, "≈ 61.267" when rounded */
+  function eq3(v){ var s = M.fixed(v, 3).replace(/0+$/, '').replace(/\.$/, ''); if(s === '-0') s = '0'; return (Math.abs(+s - v) < 1e-9 ? '= ' : '≈ ') + mn(s); }
+  function xs(v){ return mn(String(+(+v).toFixed(2))); }
+  var TAB = { equal: { label: 'Equal intervals', short: 'Intervals' }, estimate: { label: 'Estimate on a secant', short: 'Estimate' } };
+  var PURPOSE = { equal: 'Over equal intervals, rising slopes mean concave up; falling slopes, concave down.', estimate: 'A secant line overestimates where the graph is concave up, underestimates where concave down.' };
 
-  /* ============================================================ explore */
-  var COLS = ['p1', 'p2', 'p3', 'p4'];
   function explore(host, data){
-    var LS = null;
-    var ids = (data.functions || []).map(function(f){ return f.id; }).filter(function(id){ return RC.FUNCS[id]; });
-    if(!ids.length) ids = ['ball'];
-    var first = ids.indexOf('ball') > -1 ? 'ball' : ids[0];
-    var st = { view: 'sec', id: first, a: 0, d: 1, k: 4, p: 0, q: 0, x0: 0, touched: false };
-    function Fn(){ return RC.FUNCS[st.id]; }
-    function reset(){ var F = Fn(); st.a = F.start; st.d = F.d; st.k = F.nn; var s = F.dom[1] - F.dom[0]; st.p = F.dom[0] + s * 0.2; st.q = F.dom[0] + s * 0.7; st.x0 = (st.p + st.q) / 2 + s * 0.08; snapAll(); }
-    function stepOf(){ var s = Fn().dom[1] - Fn().dom[0]; return s <= 5 ? 0.05 : 0.1; }
-    function snapAll(){ var k = stepOf(); ['a', 'p', 'q', 'x0'].forEach(function(n){ st[n] = Math.round(st[n] / k) * k; }); }
-    var cue = T.cue('Drag the first point along the curve. Watch the slopes, and the bars under the graph.');
-    host.innerHTML =
-      '<section class="bt-problem rc-card" aria-label="Rate of change explorer">' +
-        '<div class="rc-stage">' +
-          '<p class="rc-ctx"></p>' +
-          '<div class="rc-graph-wrap"><svg class="rc-graph" role="group" aria-roledescription="graph"><g class="rc-plot"></g><g class="rc-handles"></g></svg></div>' +
-          '<div class="rc-bars-wrap"><svg class="rc-bars" role="img"></svg></div>' +
-        '</div>' +
-        '<div class="rc-ctl">' +
-          '<div class="rc-views ls-seg" role="group" aria-label="View"><button type="button" class="bt-mode" data-v="sec" aria-pressed="true">Secants</button><button type="button" class="bt-mode" data-v="est" aria-pressed="false">Estimate</button></div>' +
-          '<div class="rc-chips"></div>' +
-          '<div class="rc-slot"></div>' +
-          '<div class="rc-nseg ls-seg" role="group" aria-label="Number of intervals"><span class="rc-nlab" aria-hidden="true">Intervals</span>' + [2, 3, 4].map(function(k){ return '<button type="button" class="bt-mode rc-n" data-k="' + k + '" aria-pressed="false" aria-label="' + k + ' intervals">' + k + '</button>'; }).join('') + '</div>' +
-        '</div>' +
-        '<div class="rc-say"></div>' +
-        '<div class="rc-det"></div>' +
-        '<p class="sr-only rc-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.rc-card');
-    card.insertBefore(cue.el, card.querySelector('.rc-say'));
-    var wrap = host.querySelector('.rc-graph-wrap'), svg = host.querySelector('.rc-graph'), plot = svg.querySelector('.rc-plot'), hg = svg.querySelector('.rc-handles');
-    var bwrap = host.querySelector('.rc-bars-wrap'), bars = host.querySelector('.rc-bars'), chips = host.querySelector('.rc-chips'), slot = host.querySelector('.rc-slot');
-    var nseg = host.querySelector('.rc-nseg'), views = host.querySelector('.rc-views'), ctxEl = host.querySelector('.rc-ctx'), det = host.querySelector('.rc-det');
-    var say = T.announcer(host.querySelector('.rc-live'));
-    var V = null, slider = null;
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
+    var K = window.LevlKit2, id = 'rc' + (++uid);
+    var ctxs = (data.functions || []).map(function(f){ return f.id; }).filter(function(k){ return RC.FUNCS[k]; });
+    if(!ctxs.length) ctxs = RC.ORDER.slice();
+    var S = { tab: 'equal', mode: 'explore', ctx: ctxs.indexOf('ball') > -1 ? 'ball' : ctxs[0], a: 0, d: 1, n: 3, p: 0.5, q: 3, x0: 1.5, shown: null };
+    var G = null, LS = null, raf = 0, BOX = [], STATIC = [];
+    function F(){ return RC.FUNCS[S.ctx]; }
+    var STEP = { taxi: 0.25, ball: 0.1, cubic: 0.1, cooling: 0.25, growth: 0.25, learning: 0.25 };
+    function st(){ return STEP[S.ctx] || 0.25; }
+    function snap(v){ var s = st(); return Math.round(v / s) * s; }
+    function fitCtx(){ var f = F(); S.a = f.start; S.n = 3; S.d = Math.max(st(), snap((f.dom[1] - f.dom[0]) / 6)); /* room to drag the start */ var w = f.dom[1] - f.dom[0]; S.p = snap(f.dom[0] + w * 0.15); S.q = snap(f.dom[0] + w * 0.6); S.x0 = snap((S.p + S.q) / 2); clampAll(); }
+    function clampAll(){ var f = F(); S.d = Math.max(st(), Math.min(S.d, (f.dom[1] - f.dom[0]) / S.n)); S.a = Math.max(f.dom[0], Math.min(S.a, f.dom[1] - S.n * S.d)); S.a = +snap(S.a).toFixed(4); S.d = +snap(S.d).toFixed(4); if(S.a + S.n * S.d > f.dom[1] + 1e-9) S.a = +(f.dom[1] - S.n * S.d).toFixed(4); S.p = Math.max(f.dom[0], Math.min(S.p, f.dom[1] - st())); S.q = Math.max(S.p + st(), Math.min(S.q, f.dom[1])); S.x0 = Math.max(S.p, Math.min(S.x0, S.q)); }
 
-    /* ---------------------------------------------- frame */
-    function layout(){
-      var F = Fn(), w = Math.max(260, Math.round(wrap.clientWidth || 600)), h = Math.max(200, Math.round(wrap.clientHeight || 380));
-      var a = F.dom[0], b = F.dom[1], lo = Infinity, hi = -Infinity;
-      for(var i = 0; i <= 200; i++){ var y = F.f(a + (b - a) * i / 200); lo = Math.min(lo, y); hi = Math.max(hi, y); }
-      lo = Math.min(lo, 0); var pad = (hi - lo) * 0.12; hi += pad; if(lo < 0) lo -= pad;
-      var L = w < 420 ? 40 : 50, R = 14, Tp = 12, B = 30;
-      return { w: w, h: h, x: [a, b], y: [lo, hi], L: L, R: R, T: Tp, B: B,
-        sx: function(x){ return L + (x - a) / (b - a) * (w - L - R); }, sy: function(y){ return Tp + (hi - y) / (hi - lo) * (h - Tp - B); },
-        ix: function(px){ return a + (px - L) / (w - L - R) * (b - a); } };
-    }
-    function curve(f, lo, hi){
-      var d = '', n = 300;
-      for(var i = 0; i <= n; i++){ var x = lo + (hi - lo) * i / n, y = f(x); d += (i ? 'L' : 'M') + r1(V.sx(x)) + ' ' + r1(V.sy(y)); }
-      return d;
-    }
-    function axes(){
-      var F = Fn(), o = [], xt = P.ticks(V.x[0], V.x[1], Math.max(4, Math.round((V.w - V.L) / 80))), yt = P.ticks(V.y[0], V.y[1], 5);
-      o.push('<rect class="rc-bg" x="' + V.L + '" y="' + V.T + '" width="' + (V.w - V.L - V.R) + '" height="' + (V.h - V.T - V.B) + '" rx="8"/>');
-      xt.forEach(function(x){ var px = r1(V.sx(x)); o.push('<line class="rc-grid" x1="' + px + '" y1="' + V.T + '" x2="' + px + '" y2="' + (V.h - V.B) + '"/><text class="rc-tk" x="' + px + '" y="' + (V.h - V.B + 16) + '" text-anchor="middle">' + num(x) + '</text>'); });
-      yt.forEach(function(y){ var py = r1(V.sy(y)); o.push('<line class="rc-grid' + (Math.abs(y) < 1e-12 ? ' rc-zero' : '') + '" x1="' + V.L + '" y1="' + py + '" x2="' + (V.w - V.R) + '" y2="' + py + '"/><text class="rc-tk" x="' + (V.L - 6) + '" y="' + (+py + 4) + '" text-anchor="end">' + num(y) + '</text>'); });
-      o.push('<text class="rc-axl" x="' + (V.w - V.R - 8) + '" y="' + (V.h - V.B - 8) + '" text-anchor="end">' + esc(F.x) + ' (' + esc(F.xus) + ')</text>');
-      o.push('<text class="rc-axl" x="' + (V.L + 6) + '" y="' + (V.T + 14) + '">' + esc(F.fn) + '(' + esc(F.x) + ')</text>');
-      return o.join('');
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'rc2');
+    var tabs = K.tabs({ label: 'What the tool shows', items: ['equal', 'estimate'].map(function(v){ return { value: v, label: TAB[v].label, short: TAB[v].short }; }), value: S.tab, onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var opt = el('div', 'rc2-opt'); head.el.insertBefore(opt, head.how);
+    stage.appendChild(head.el);
+    var ctxSel = el('select', 'rc2-sel'); ctxSel.setAttribute('aria-label', 'Situation');
+    ctxs.forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = RC.FUNCS[k].name; ctxSel.appendChild(o); });
+    ctxSel.value = S.ctx;
+    ctxSel.addEventListener('change', function(){ S.ctx = ctxSel.value; fitCtx(); grow(); layout(); flash(); hideCue(true); tourDid('opt'); });
+    var nSeg = el('div', 'rc2-seg'); nSeg.setAttribute('role', 'group'); nSeg.setAttribute('aria-label', 'Number of equal intervals');
+    nSeg.innerHTML = '<span class="rc2-seg-k" aria-hidden="true">Intervals</span>' + [2, 3, 4].map(function(k){ return '<button type="button" data-n="' + k + '">' + k + '</button>'; }).join('');
+    nSeg.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b || b.disabled) return; S.n = +b.getAttribute('data-n'); clampAll(); paintSeg(); grow(); placeAll(); draw(); hideCue(true); });
+    function paintSeg(){ var f = F(); nSeg.querySelectorAll('button').forEach(function(b){ var k = +b.getAttribute('data-n'); b.setAttribute('aria-pressed', String(k === S.n)); b.disabled = S.a + k * S.d > f.dom[1] + 1e-9; b.title = b.disabled ? 'Move the start left or make the intervals shorter to fit ' + k : ''; }); }
+
+    var scene = el('div', 'rc2-scene');
+    scene.innerHTML = '<svg class="rc2-svg" role="img" aria-label="" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs><filter id="' + id + '-sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity=".16"/></filter><clipPath id="' + id + '-clip"><rect x="0" y="0" width="10" height="10"/></clipPath><linearGradient id="' + id + '-tea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="rc2s-t0"/><stop offset="1" class="rc2s-t1"/></linearGradient></defs><g class="rc2-static"></g><g class="rc2-dyn"></g><g class="rc2-labs"></g></svg>';
+    stage.appendChild(scene);
+    var svg = scene.querySelector('svg'), gS = svg.querySelector('.rc2-static'), gD = svg.querySelector('.rc2-dyn'), gL = svg.querySelector('.rc2-labs');
+    var layer = K.layer(scene);
+    var lines = el('div', 'rc2-lines'), cause = K.cause({ label: 'What the change did' });
+    lines.appendChild(cause.el);
+    stage.appendChild(lines);
+    var live = el('p', 'sr-only'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
+
+    /* ---------------------------------------------------- geometry: the story (top left), the slopes (bottom left), the graph */
+    function geo(W, H){
+      var g = { W: W, H: H, phone: W < 520 }, wide = W >= 700 && W / H >= 1.1;
+      g.wide = wide;
+      if(wide){ var cw = Math.round(Math.max(170, Math.min(270, W * 0.24))); g.side = [10, 10, cw, H - 10]; g.story = [10, 10, cw, S.tab === 'equal' ? Math.round(H * 0.42) : H - 10]; g.bars = [10, g.story[3] + 10, cw, H - 10]; g.L = cw + 64; g.R = W - 20; g.T = 22; g.B = H - (S.tab === 'estimate' ? 82 : 64); }
+      else { var bh = Math.round(Math.max(172, Math.min(210, H * 0.38))); g.story = [10, 10, S.tab === 'equal' ? Math.round(W * 0.42) : W - 10, bh]; g.bars = [g.story[2] + 8, 10, W - 10, bh]; g.L = 50; g.R = W - 16; g.T = bh + 26; g.B = H - (S.tab === 'estimate' ? 82 : 64); }
+      var f = F(), lo = Infinity, hi = -Infinity;
+      for(var i = 0; i <= 200; i++){ var y = f.f(f.dom[0] + (f.dom[1] - f.dom[0]) * i / 200); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+      if(lo > 0 && lo < (hi - lo) * 0.8) lo = 0;
+      var pad = (hi - lo) * 0.1; g.y = [lo - (lo === 0 ? 0 : pad), hi + pad]; g.x = f.dom;
+      g.sx = function(v){ return g.L + (v - g.x[0]) / (g.x[1] - g.x[0]) * (g.R - g.L); };
+      g.ix = function(p){ return g.x[0] + (p - g.L) / (g.R - g.L) * (g.x[1] - g.x[0]); };
+      g.sy = function(v){ return g.T + (g.y[1] - v) / (g.y[1] - g.y[0]) * (g.B - g.T); };
+      return g;
     }
 
-    /* ---------------------------------------------- secants view */
-    function secs(){ var F = Fn(); return RC.secants(F.f, st.a, st.d, st.k); }
-    function fitSecants(){
-      var F = Fn(), span = F.dom[1] - F.dom[0];
-      st.d = clamp(st.d, stepOf() * 2, span / st.k);
-      st.a = clamp(st.a, F.dom[0], F.dom[1] - st.d * st.k);
-      st.a = Math.round(st.a / stepOf()) * stepOf();
-    }
-    function drawSec(){
-      var F = Fn(), S = secs(), o = [axes()], end = st.a + st.d * st.k;
-      // the stretch the secants cover
-      o.push('<rect class="rc-span" x="' + r1(V.sx(st.a)) + '" y="' + V.T + '" width="' + r1(V.sx(end) - V.sx(st.a)) + '" height="' + (V.h - V.T - V.B) + '"/>');
-      o.push('<path class="rc-curve" d="' + curve(F.f, V.x[0], V.x[1]) + '"/>');
-      S.forEach(function(s, i){
-        var c = COLS[i], x1 = V.sx(s.a), y1 = V.sy(s.fa), x2 = V.sx(s.b), y2 = V.sy(s.fb);
-        o.push('<line class="rc-sec ' + c + '" x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '"/>');
-      });
-      // pass 2: no slope numbers on the secants; each secant's rate is the bar of its color right under the graph
-      S.forEach(function(s, i){ o.push('<circle class="rc-pt ' + COLS[i] + '" cx="' + r1(V.sx(s.a)) + '" cy="' + r1(V.sy(s.fa)) + '" r="4.5"/>'); });
-      var lst = S[S.length - 1]; o.push('<circle class="rc-pt ' + COLS[S.length - 1] + '" cx="' + r1(V.sx(lst.b)) + '" cy="' + r1(V.sy(lst.fb)) + '" r="4.5"/>');
-      plot.innerHTML = o.join('');
-      handles([['a', st.a, F.f(st.a)]]);
-      drawBars(S);
-    }
-    function drawBars(S){
-      var w = Math.max(240, Math.round(bwrap.clientWidth || 600)), h = Math.max(80, Math.round(bwrap.clientHeight || 110));
-      var ms = S.map(function(s){ return s.m; }), lo = Math.min(0, Math.min.apply(null, ms)), hi = Math.max(0, Math.max.apply(null, ms));
-      if(hi - lo < 1e-9){ hi += 1; }
-      var L = V ? V.L : 44, R = 58, Tp = 18, B = lo < 0 ? 32 : 18 /* a negative bar's number goes under it: keep it off the row of changes */, n = S.length, gw = (w - L - R) / n, bw = Math.min(54, gw * 0.42);
-      var sy = function(v){ return Tp + (hi - v) / (hi - lo) * (h - Tp - B); }, o = [];
-      bars.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      o.push('<text class="rc-blab" x="' + (L - 6) + '" y="' + (Tp - 4) + '" text-anchor="end">rate</text>');
-      // "change" is wider than a narrow left margin: there it starts at the edge, so it is never cut off.
-      if(S.length > 1) o.push(L - 6 < 50 ? '<text class="rc-blab" x="2" y="' + (h - 4) + '" text-anchor="start">change</text>' : '<text class="rc-blab" x="' + (L - 6) + '" y="' + (h - 4) + '" text-anchor="end">change</text>');
-      o.push('<line class="rc-bzero" x1="' + L + '" y1="' + r1(sy(0)) + '" x2="' + (w - R) + '" y2="' + r1(sy(0)) + '"/>');
-      S.forEach(function(s, i){
-        var cx = L + gw * (i + 0.5), y0 = sy(0), y1 = sy(s.m), top = Math.min(y0, y1);
-        o.push('<rect class="rc-bar ' + COLS[i] + '" x="' + r1(cx - bw / 2) + '" y="' + r1(top) + '" width="' + r1(bw) + '" height="' + r1(Math.max(1.5, Math.abs(y1 - y0))) + '" rx="4"/>');
-        o.push('<text class="rc-bval" x="' + r1(cx) + '" y="' + r1(s.m >= 0 ? top - 4 : top + Math.abs(y1 - y0) + 13) + '" text-anchor="middle">' + sgnNum(s.m) + '</text>');
-        if(i){
-          var dd = s.m - S[i - 1].m, ax = L + gw * i, cls = Math.abs(dd) < 1e-9 ? 'is-flat' : dd > 0 ? 'is-up' : 'is-down';
-          o.push('<text class="rc-diff ' + cls + '" x="' + r1(ax) + '" y="' + (h - 4) + '" text-anchor="middle">' + (Math.abs(dd) < 1e-9 ? '=' : (dd > 0 ? '▲ ' : '▼ ') + num(Math.abs(dd))) + '</text>');
-        }
-      });
-      bars.innerHTML = o.join('');
-      bars.setAttribute('aria-label', 'Average rates of change over ' + S.length + ' equal intervals: ' + S.map(function(s){ return num(s.m); }).join(', ') + '.');
-    }
+    /* ---------------------------------------------------- the knobs */
+    function bnd(){ return G ? [8, 8, G.W - 8, G.H - 8] : null; }
+    function onCurve(v){ return G ? [G.sx(v), G.sy(F().f(v))] : null; }
+    function curveDir(v){ var f = F().f, h = (F().dom[1] - F().dom[0]) / 400, s = (G.sy(f(v + h)) - G.sy(f(v - h))) / (G.sx(v + h) - G.sx(v - h)); return Math.atan(s) * 180 / Math.PI; }
+    function nearX(x, y, lo, hi){ var f = F().f, best = lo, bd = 1e9; for(var t = lo; t <= hi + 1e-9; t += st() / 4){ var d = Math.hypot(G.sx(t) - x, G.sy(f(t)) - y); if(d < bd){ bd = d; best = t; } } return +Math.max(lo, Math.min(hi, snap(best))).toFixed(4); }
+    var aK = K.handle(layer, { key: 'apprecalc-rate-of-change-drag', label: 'Start of the first interval: drag it along the curve. The equal intervals follow it.',
+      value: 0, min: -100, max: 100, step: 0.05,
+      at: function(){ return onCurve(S.a); }, dir: function(){ return curveDir(S.a); },
+      pick: function(x, y){ var f = F(); return nearX(x, y, f.dom[0], f.dom[1] - S.n * S.d); },
+      keys: function(v, k, sh){ var f = F(), s = st() * (sh ? 4 : 1); if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(f.dom[1] - S.n * S.d, +(S.a + s).toFixed(4)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(f.dom[0], +(S.a - s).toFixed(4)); if(k === 'Home') return f.dom[0]; if(k === 'End') return +(f.dom[1] - S.n * S.d).toFixed(4); return null; },
+      tag: function(){ return F().x + ' = ' + xs(S.a); }, valuetext: function(){ return srState(); }, bounds: bnd,
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.a = v; hideCue(true); tourDid('knob'); paintSeg(); placeAll(); draw(); } });
+    var dK = K.handle(layer, { key: 'apprecalc-rate-of-change-width', quiet: true, label: 'Width of each interval: drag along the axis.',
+      value: 1, min: 0, max: 100, step: 0.05,
+      at: function(){ return G ? [G.sx(S.a + S.d), G.B] : null; }, dir: function(){ return 0; }, tagSide: function(){ return 'down'; },
+      pick: function(x){ var f = F(), w = snap(G.ix(x) - S.a); return +Math.max(st(), Math.min((f.dom[1] - S.a) / S.n, w)).toFixed(4); },
+      keys: function(v, k, sh){ var f = F(), s = st() * (sh ? 4 : 1), mx = (f.dom[1] - S.a) / S.n; if(k === 'ArrowRight' || k === 'ArrowUp') return +Math.min(mx, S.d + s).toFixed(4); if(k === 'ArrowLeft' || k === 'ArrowDown') return +Math.max(st(), S.d - s).toFixed(4); return null; },
+      tag: function(){ return 'width ' + xs(S.d); }, bounds: bnd, valuetext: function(){ return 'Each interval is ' + xs(S.d) + ' ' + F().xus + ' wide. ' + srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.d = v; hideCue(true); paintSeg(); placeAll(); draw(); } });
+    var pK = K.handle(layer, { key: 'apprecalc-rate-of-change-p', quiet: true, label: 'Left end of the secant line: drag along the curve.', value: 0, min: -100, max: 100, step: 0.05,
+      at: function(){ return onCurve(S.p); }, dir: function(){ return curveDir(S.p); },
+      pick: function(x, y){ return nearX(x, y, F().dom[0], S.q - st()); },
+      keys: function(v, k, sh){ var s = st() * (sh ? 4 : 1); if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(S.q - st(), +(S.p + s).toFixed(4)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(F().dom[0], +(S.p - s).toFixed(4)); return null; },
+      tag: function(){ return F().x + ' = ' + xs(S.p); }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.p = v; if(S.x0 < S.p) S.x0 = S.p; hideCue(true); placeAll(); draw(); } });
+    var qK = K.handle(layer, { key: 'apprecalc-rate-of-change-q', quiet: true, label: 'Right end of the secant line: drag along the curve.', value: 0, min: -100, max: 100, step: 0.05,
+      at: function(){ return onCurve(S.q); }, dir: function(){ return curveDir(S.q); },
+      pick: function(x, y){ return nearX(x, y, S.p + st(), F().dom[1]); },
+      keys: function(v, k, sh){ var s = st() * (sh ? 4 : 1); if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(F().dom[1], +(S.q + s).toFixed(4)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(S.p + st(), +(S.q - s).toFixed(4)); return null; },
+      tag: function(){ return F().x + ' = ' + xs(S.q); }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.q = v; if(S.x0 > S.q) S.x0 = S.q; hideCue(true); placeAll(); draw(); } });
+    var xK = K.handle(layer, { key: 'apprecalc-rate-of-change-x', label: 'The input to estimate at: drag along the axis between the two ends.', value: 0, min: -100, max: 100, step: 0.05,
+      at: function(){ return G ? [G.sx(S.x0), G.B + 20] : null; }, dir: function(){ return 0; },
+      pick: function(x){ return +Math.max(S.p, Math.min(S.q, snap(G.ix(x)))).toFixed(4); },
+      keys: function(v, k, sh){ var s = st() * (sh ? 4 : 1); if(k === 'ArrowRight' || k === 'ArrowUp') return Math.min(S.q, +(S.x0 + s).toFixed(4)); if(k === 'ArrowLeft' || k === 'ArrowDown') return Math.max(S.p, +(S.x0 - s).toFixed(4)); return null; },
+      tag: function(){ return F().x + ' = ' + xs(S.x0); }, tagSide: function(){ return 'down'; }, bounds: bnd, valuetext: function(){ return srState(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ S.x0 = v; hideCue(true); tourDid('knob'); placeAll(); draw(); } });
+    var KNOBS = { equal: [aK, dK], estimate: [xK, pK, qK] };
+    function placeAll(){ if(!G) return; [aK, dK, pK, qK, xK].forEach(function(k){ k.hide(KNOBS[S.tab].indexOf(k) < 0); });
+      aK.value(S.a); dK.value(S.d); pK.value(S.p); qK.value(S.q); xK.value(S.x0); KNOBS[S.tab].forEach(function(k){ k.place(); }); }
 
-    /* ---------------------------------------------- estimate view */
-    function drawEst(){
-      var F = Fn(), E = RC.estimate(F.f, st.p, st.q, st.x0), o = [axes()], c = RC.concOn(F, st.p, st.q);
-      var line = function(x){ return F.f(st.p) + E.m * (x - st.p); };
-      // between the curve and the secant on [p, q], shaded
-      var top = '', bot = '';
-      for(var i = 0; i <= 80; i++){ var x = st.p + (st.q - st.p) * i / 80; top += (i ? 'L' : 'M') + r1(V.sx(x)) + ' ' + r1(V.sy(F.f(x))); }
-      for(var j = 80; j >= 0; j--){ var x2 = st.p + (st.q - st.p) * j / 80; bot += 'L' + r1(V.sx(x2)) + ' ' + r1(V.sy(line(x2))); }
-      o.push('<path class="rc-gapfill' + (c > 0 ? ' is-up' : c < 0 ? ' is-down' : '') + '" d="' + top + bot + 'Z"/>');
-      o.push('<path class="rc-curve" d="' + curve(F.f, V.x[0], V.x[1]) + '"/>');
-      // the secant line, extended thin, solid between its points
-      var xa = V.x[0], xb = V.x[1];
-      o.push('<line class="rc-secx" x1="' + r1(V.sx(xa)) + '" y1="' + r1(V.sy(line(xa))) + '" x2="' + r1(V.sx(xb)) + '" y2="' + r1(V.sy(line(xb))) + '"/>');
-      o.push('<line class="rc-sec p1" x1="' + r1(V.sx(st.p)) + '" y1="' + r1(V.sy(F.f(st.p))) + '" x2="' + r1(V.sx(st.q)) + '" y2="' + r1(V.sy(F.f(st.q))) + '"/>');
-      // the estimate (on the secant) and the true value (on the curve)
-      var ex = r1(V.sx(st.x0)), ey = V.sy(E.est), ty = V.sy(E.true);
-      o.push('<line class="rc-x0" x1="' + ex + '" y1="' + (V.h - V.B) + '" x2="' + ex + '" y2="' + r1(Math.max(ey, ty)) + '"/>');
-      o.push('<line class="rc-gap" x1="' + ex + '" y1="' + r1(ey) + '" x2="' + ex + '" y2="' + r1(ty) + '"/>');
-      o.push('<circle class="rc-true" cx="' + ex + '" cy="' + r1(ty) + '" r="5.5"/>');
-      o.push('<circle class="rc-est" cx="' + ex + '" cy="' + r1(ey) + '" r="6"/>');
-      var right = +ex < V.w * 0.62, anc = right ? 'start' : 'end', dx = right ? 12 : -12, upE = ey < ty;
-      o.push('<text class="rc-elab" x="' + (+ex + dx) + '" y="' + r1(ey + (upE ? -6 : 14)) + '" text-anchor="' + anc + '">estimate ' + num(E.est) + '</text>');
-      o.push('<text class="rc-tlab" x="' + (+ex + dx) + '" y="' + r1(ty + (upE ? 14 : -6)) + '" text-anchor="' + anc + '">true ' + num(E.true) + '</text>');
-      plot.innerHTML = o.join('');
-      handles([['p', st.p, F.f(st.p)], ['q', st.q, F.f(st.q)], ['x0', st.x0, E.est]]);
-    }
-
-    /* ---------------------------------------------- handles */
-    var HS = {};
-    function mkHandle(key, label){
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'rc-h rc-h-' + key); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'slider'); g.setAttribute('aria-label', label);
-      g.innerHTML = '<circle class="rc-halo" r="19"/><circle class="rc-hdot" r="8"/>';
-      hg.appendChild(g);
-      var on = false;
-      function toX(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return V.ix((m ? pt.matrixTransform(m.inverse()) : pt).x); }
-      g.addEventListener('pointerdown', function(e){ on = true; try{ g.setPointerCapture(e.pointerId); }catch(er){} g.classList.add('is-drag'); e.preventDefault(); touch(); });
-      g.addEventListener('pointermove', function(e){ if(on) setX(key, toX(e), false); });
-      function up(){ if(!on) return; on = false; g.classList.remove('is-drag'); update(true); }
-      g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
-      g.addEventListener('keydown', function(e){
-        var k = e.key, s = stepOf() * (e.shiftKey ? 10 : 1), F = Fn(), cur = st[key], nx;
-        if(k === 'ArrowRight' || k === 'ArrowUp') nx = cur + s; else if(k === 'ArrowLeft' || k === 'ArrowDown') nx = cur - s;
-        else if(k === 'Home') nx = F.dom[0]; else if(k === 'End') nx = F.dom[1]; else return;
-        e.preventDefault(); touch(); setX(key, nx, true);
-      });
-      HS[key] = g; return g;
-    }
-    function setX(key, x, full){
-      var F = Fn(), k = stepOf(), gap = k * 4;
-      x = Math.round(x / k) * k;
-      if(key === 'a') st.a = clamp(x, F.dom[0], F.dom[1] - st.d * st.k);
-      if(key === 'p') st.p = clamp(x, F.dom[0], st.q - gap);
-      if(key === 'q') st.q = clamp(x, st.p + gap, F.dom[1]);
-      if(key === 'x0') st.x0 = clamp(x, st.p, st.q);
-      if(key !== 'x0') st.x0 = clamp(st.x0, st.p, st.q);
-      update(full);
-    }
-    function handles(list){
-      Object.keys(HS).forEach(function(k){ HS[k].style.display = 'none'; });
-      list.forEach(function(h){
-        var g = HS[h[0]] || mkHandle(h[0], h[0] === 'a' ? 'Start of the first interval: arrow keys move it along the curve' : h[0] === 'p' ? 'Left end of the secant line' : h[0] === 'q' ? 'Right end of the secant line' : 'Input to estimate at, on the secant line');
-        g.style.display = '';
-        g.setAttribute('transform', 'translate(' + r1(V.sx(h[1])) + ' ' + r1(V.sy(h[2])) + ')');
-        g.setAttribute('aria-valuenow', M.fixed(h[1], 2)); g.setAttribute('aria-valuemin', String(Fn().dom[0])); g.setAttribute('aria-valuemax', String(Fn().dom[1]));
-        g.setAttribute('aria-valuetext', Fn().x + ' = ' + num(h[1]));
-      });
-    }
-
-    /* ---------------------------------------------- controls */
-    /* the context: one menu (pass 3), not six chips */
-    var ctxSel = T.choiceSelect({ label: 'Situation', value: st.id, options: ids.map(function(id){ return { value: id, label: RC.FUNCS[id].name }; }),
-      onChange: function(v){ touch(); st.id = v; reset(); buildChips(); buildSlider(); update(true); } });
-    ctxSel.el.classList.add('rc-sit');
-    function buildChips(){ if(ctxSel.el.parentNode !== chips){ chips.innerHTML = ''; chips.appendChild(ctxSel.el); } ctxSel.set(st.id); }
-    views.addEventListener('click', function(e){
-      var b = e.target.closest('.bt-mode'); if(!b) return; touch(); st.view = b.getAttribute('data-v');
-      views.querySelectorAll('.bt-mode').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-      buildSlider(); update(true);
-    });
-    nseg.addEventListener('click', function(e){ var b = e.target.closest('.rc-n'); if(!b) return; touch(); st.k = +b.getAttribute('data-k'); fitSecants(); if(slider) slider.set(st.d); update(true); });
-    function buildSlider(){
-      var F = Fn(), span = F.dom[1] - F.dom[0], k = stepOf();
-      if(st.view === 'sec') slider = T.slider({ label: 'Interval width (' + F.xus + ')', min: k * 2, max: Math.round(span / 2 / k) * k, step: k, value: st.d, onInput: function(v){ touch(); st.d = v; fitSecants(); update(true); } });
-      else slider = T.slider({ label: 'Estimate at ' + F.x, min: F.dom[0], max: F.dom[1], step: k, value: st.x0, onInput: function(v){ touch(); setX('x0', v, true); if(Math.abs(slider.value() - st.x0) > 1e-9) slider.set(st.x0); } });
-      slot.innerHTML = ''; slot.appendChild(slider.el);
-      var ns = host.querySelector('.rc-nseg') || (LS && LS.root.querySelector('.rc-nseg')); if(ns) ns.hidden = st.view !== 'sec';
-      var bw = host.querySelector('.rc-bars-wrap') || (LS && LS.root.querySelector('.rc-bars-wrap')); if(bw) bw.hidden = st.view !== 'sec';
-    }
-
-    /* ---------------------------------------------- words */
-    var lastCap = '';
-    function update(full){
-      V = layout();
-      svg.setAttribute('viewBox', '0 0 ' + V.w + ' ' + V.h);
-      if(st.view === 'sec') drawSec(); else drawEst();
-      var F = Fn();
-      (host.querySelector('.rc-nseg') || (LS && LS.root.querySelector('.rc-nseg'))).querySelectorAll('.rc-n').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-k') === st.k)); });
-      if(slider){ var sv = st.view === 'sec' ? st.d : st.x0; if(Math.abs(slider.value() - sv) > 1e-9) slider.set(sv); }
-      ctxEl.innerHTML = html(F.story) + ' <span class="rc-f">' + tex(F.tex) + '</span>';
-      var head, body, dt;
-      if(st.view === 'sec'){
-        var S = secs(), ms = S.map(function(s){ return s.m; }), tr = RC.trend(ms, 1e-6), a = S[0].a, b = S[S.length - 1].b;
-        head = tr === 'same' ? 'Equal rates on every interval: the rate of change of ' + F.fn + ' is constant, a line.'
-          : tr === 'up' ? '<b>The rates increase</b>: the rate of change of ' + F.fn + ' is increasing, so ' + F.fn + ' is <b>concave up</b> here.'
-          : tr === 'down' ? '<b>The rates decrease</b>: the rate of change of ' + F.fn + ' is decreasing, so ' + F.fn + ' is <b>concave down</b> here.'
-          : '<b>The rates go up and down</b>: the concavity of ' + F.fn + ' changes inside this stretch.';
-        body = '<p>' + html(RC.arocSentence(F, S[0].a, S[0].b)) + '</p><p>' + html(RC.trendSentence(F, tr, a, b)) + '</p>' +
-          '<p class="rc-rule"><b>Compare like with like:</b> only rates over intervals of the same length show the concavity. Whether ' + esc(F.fn) + ' itself goes up or down is a different question: look at the sign of the rates for that.</p>';
-        dt = '<h3 class="ls-title-l">Secants over equal intervals of ' + num(st.d) + ' ' + esc(st.d === 1 ? F.xu : F.xus) + '</h3><table class="ls-tbl rc-tbl"><thead><tr><th scope="col"><span class="sr-only">Color</span></th><th scope="col">Interval</th><th scope="col" class="r">' + esc(F.fn) + ' at the ends</th><th scope="col" class="r">Rate (' + esc(F.rate) + ')</th></tr></thead><tbody>' +
-          S.map(function(s, i){ return '<tr><td><i class="rc-sw ' + COLS[i] + '"></i></td><td>[' + num(s.a) + ', ' + num(s.b) + ']</td><td class="r">' + num(s.fa, 3) + ' → ' + num(s.fb, 3) + '</td><td class="r"><b>' + num(s.m, 3) + '</b></td></tr>'; }).join('') + '</tbody></table>';
-      } else {
-        var E = RC.estimate(F.f, st.p, st.q, st.x0), c = RC.concOn(F, st.p, st.q), I = '[' + num(st.p) + ', ' + num(st.q) + ']';
-        var verdict = Math.abs(E.gap) < 1e-6 ? 'The estimate equals the true value here.'
-          : c > 0 ? '<b>Overestimate:</b> ' + F.fn + ' is concave up on ' + I + ', so its graph lies below the secant line there.'
-          : c < 0 ? '<b>Underestimate:</b> ' + F.fn + ' is concave down on ' + I + ', so its graph lies above the secant line there.'
-          : c === 0 ? 'A line is its own secant: the estimate is exact.'
-          : '<b>' + (E.over ? 'Over' : 'Under') + 'estimate here</b>, but the concavity changes on ' + I + ', so concavity alone cannot decide it. Shrink the interval.';
-        head = 'Estimate ' + F.fn + '(' + num(st.x0) + ') ≈ ' + num(E.est) + ' on the secant line. ' + verdict;
-        body = '<p>' + html('The secant line through $(' + num(st.p).replace('−', '-') + ', ' + F.fn + '(' + num(st.p).replace('−', '-') + '))$ and $(' + num(st.q).replace('−', '-') + ', ' + F.fn + '(' + num(st.q).replace('−', '-') + '))$ has slope $m \\approx ' + RC.n(E.m, 3) + '$, the average rate of change of $' + F.fn + '$ on that interval.') + '</p>' +
-          '<p>' + html('On it, $' + F.fn + '(' + RC.n(st.x0, 2) + ') \\approx ' + F.fn + '(' + RC.n(st.p, 2) + ') + m(' + RC.n(st.x0, 2) + ' - ' + RC.n(st.p, 2) + ') = ' + RC.n(E.est, 3) + '$; the true value is $' + RC.n(E.true, 3) + '$.') + '</p>' +
-          '<p class="rc-rule"><b>The reason the scoring guide wants:</b> name the concavity on the interval and where the graph lies compared with the secant line. "' + esc(F.fn) + ' is increasing" does not decide over or under.</p>';
-        dt = '<h3 class="ls-title-l">The estimate</h3><table class="ls-tbl"><tbody><tr><th scope="row">Secant slope</th><td class="r">' + num(E.m, 3) + ' ' + esc(F.rate) + '</td></tr><tr><th scope="row">Estimate on the secant</th><td class="r">' + num(E.est, 3) + '</td></tr><tr><th scope="row">True value</th><td class="r">' + num(E.true, 3) + '</td></tr><tr><th scope="row">Estimate − true</th><td class="r">' + num(E.gap, 3) + '</td></tr></tbody></table>';
+    /* ---------------------------------------------------- labels */
+    var MC = null, MW = {};
+    function textW(s, fs){ fs = fs || 13; var key = fs + '|' + s; if(MW[key]) return MW[key]; if(!MC){ try{ MC = document.createElement('canvas').getContext('2d'); }catch(e){} } var w = String(s).length * fs * 0.64;
+      if(MC){ MC.font = '800 ' + fs + 'px ' + (getComputedStyle(svg).fontFamily || 'sans-serif'); w = MC.measureText(String(s)).width; } return (MW[key] = w); }
+    function hits(b){ return BOX.some(function(c){ return !(b[2] + 5 <= c[0] || c[2] + 5 <= b[0] || b[3] + 5 <= c[1] || c[3] + 5 <= b[1]); }); }
+    function inside(b, R){ R = R || [8, 8, G.W - 8, G.H - 8]; return b[0] >= R[0] && b[1] >= R[1] && b[2] <= R[2] && b[3] <= R[3]; }
+    function lab(o, s, cls, cands, pill, R, fs){
+      fs = fs || 13; var w = textW(s, fs) + (pill ? 18 : 6), h = pill ? 22 : 16;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w : an === 'middle' ? c[0] - w / 2 : c[0], b = [x0, c[1] - h / 2, x0 + w, c[1] + h / 2];
+        if(!inside(b, R) || hits(b)) continue;
+        BOX.push(b);
+        if(c[3]){ var lx = Math.max(b[0], Math.min(b[2], c[3][0])), ly = c[3][1] > b[3] ? b[3] : b[1]; o.push('<line class="rc2-lead" x1="' + r1(lx) + '" y1="' + r1(ly) + '" x2="' + r1(c[3][0]) + '" y2="' + r1(c[3][1]) + '"/>'); }
+        o.push('<g class="rc2-lab ' + (c[4] || cls) + '">' + (pill ? '<rect x="' + r1(b[0]) + '" y="' + r1(b[1]) + '" width="' + r1(w) + '" height="' + h + '" rx="11"/>' : '') + '<text class="rc2-lt" x="' + r1(b[0] + w / 2) + '" y="' + r1(c[1] + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(s) + '</text></g>');
+        return b;
       }
-      det.innerHTML = '<p>' + html(F.story) + '</p><p>' + tex(F.tex) + '</p>' + dt;
-      T.explain(host.querySelector('.rc-say') || (LS && LS.root.querySelector('.rc-say')), head, body);
-      if(LS){ if(head !== lastCap){ LS.caption(head, 'explore'); lastCap = head; } LS.pills([], 'left', 'explore'); }
-      svg.setAttribute('aria-label', F.name + ': graph of ' + (X ? X.text(F.tex) : F.tex) + '. ' + head.replace(/<[^>]+>/g, ''));
-      if(full) say(head.replace(/<[^>]+>/g, ''));
+      return null;
     }
-    if(window.ResizeObserver){
-      var last = '';
-      new ResizeObserver(function(){ var k = wrap.clientWidth + 'x' + wrap.clientHeight + 'x' + bwrap.clientWidth; if(k !== last){ last = k; update(false); } }).observe(wrap);
+    function tb(x, y, s, fs, anchor){ var w = textW(s, fs) + 4, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return [x0, y - fs, x0 + w, y + 3]; }
+
+    /* ---------------------------------------------------- the static layer: paper, cards, grid, axes */
+    function card(o, R, cls){ o.push('<rect class="rc2-card ' + (cls || '') + '" x="' + R[0] + '" y="' + R[1] + '" width="' + (R[2] - R[0]) + '" height="' + (R[3] - R[1]) + '" rx="10" filter="url(#' + id + '-sh)"/>'); }
+    function drawStatic(){
+      if(!G) return;
+      var g = G, o = [], f = F(), xt = P.ticks(g.x[0], g.x[1], g.phone ? 5 : 9), yt = P.ticks(g.y[0], g.y[1], g.phone ? 4 : 6);
+      STATIC = [];
+      var paperR = [g.wide ? g.side[2] + 10 : 10, g.wide ? 10 : g.story[3] + 8, g.W - 10, g.H - 10];
+      card(o, paperR, 'is-paper'); card(o, g.story, 'is-story'); if(S.tab === 'equal') card(o, g.bars, 'is-bars');
+      o.push('<g class="rc2-grid">' + xt.map(function(v){ return '<line x1="' + r1(g.sx(v)) + '" y1="' + r1(g.T) + '" x2="' + r1(g.sx(v)) + '" y2="' + r1(g.B) + '"/>'; }).join('') + yt.map(function(v){ return '<line x1="' + r1(g.L) + '" y1="' + r1(g.sy(v)) + '" x2="' + r1(g.R) + '" y2="' + r1(g.sy(v)) + '"/>'; }).join('') + '</g>');
+      var ax = g.y[0] <= 0 && g.y[1] >= 0 ? g.sy(0) : g.B; g.ax = ax;
+      o.push('<g class="rc2-axis"><line x1="' + r1(g.L) + '" y1="' + r1(g.B) + '" x2="' + r1(g.R) + '" y2="' + r1(g.B) + '"/><line x1="' + r1(g.L) + '" y1="' + r1(g.T) + '" x2="' + r1(g.L) + '" y2="' + r1(g.B) + '"/></g>');
+      xt.forEach(function(v){ var s = mn(+v.toPrecision(6)), x = g.sx(v); STATIC.push(tb(x, g.B + 18, s, 12.5, 'middle')); o.push('<text class="rc2-tk" x="' + r1(x) + '" y="' + r1(g.B + 18) + '" text-anchor="middle">' + s + '</text>'); });
+      yt.forEach(function(v){ var s = mn(+v.toPrecision(6)), y = g.sy(v) + 4; STATIC.push(tb(g.L - 6, y, s, 12.5, 'end')); o.push('<text class="rc2-tk" x="' + r1(g.L - 6) + '" y="' + r1(y) + '" text-anchor="end">' + s + '</text>'); });
+      var axl = f.x + ' (' + f.xus + ')'; STATIC.push(tb(g.R - 2, g.B - 8, axl, 12.5, 'end')); o.push('<text class="rc2-axl" x="' + r1(g.R - 2) + '" y="' + r1(g.B - 8) + '" text-anchor="end">' + esc(axl) + '</text>');
+      var yl = f.fn + ' (' + f.yu + ')'; STATIC.push(tb(g.L + 8, g.T + 12, yl, 12.5, 'start')); o.push('<text class="rc2-axl" x="' + r1(g.L + 8) + '" y="' + r1(g.T + 12) + '">' + esc(yl) + '</text>');
+      // the curve
+      var pts = []; for(var i = 0; i <= 300; i++){ var x = f.dom[0] + (f.dom[1] - f.dom[0]) * i / 300; pts.push(r1(g.sx(x)) + ' ' + r1(g.sy(f.f(x)))); }
+      o.push('<path class="rc2-curve" d="M' + pts.join('L') + '"/>');
+      gS.innerHTML = o.join('');
+      var cp = svg.querySelector('#' + id + '-clip rect'); if(cp){ cp.setAttribute('x', r1(g.L)); cp.setAttribute('y', r1(g.T)); cp.setAttribute('width', r1(g.R - g.L)); cp.setAttribute('height', r1(g.B - g.T)); }
     }
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'pcalc-ls-stage rc-ls-stage'; stage.appendChild(host.querySelector('.rc-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'pcalc-ls-dock rc-ls-dock'; dock.appendChild(host.querySelector('.rc-ctl'));
-      s.add('dock', dock, o);
-      // The standard frame: the scenario is the stage's dropdown (the select stays, hidden, and keeps driving the tool).
-      if(T.isStd(s)) T.stagePick(s, ctxSel.select, { label: 'Situation', mode: 'explore', count: true });
-      var why = document.createElement('div'); why.className = 'ls-sec pcalc-ls-why rc-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.rc-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var dd = document.createElement('div'); dd.className = 'ls-sec pcalc-ls-det rc-ls-det'; dd.appendChild(det);
-      s.add('details', dd, o);
-      lastCap = ''; update(true);
-      if(s.mode() === 'explore' && HS.a) s.hint({ target: HS.a, text: 'Drag this point along the curve', key: 'apprecalc-rate-of-change-drag' });
+
+    /* ---------------------------------------------------- the story: the situation drawn at the knob's input */
+    function story(o, L, x){
+      var R = G.story, f = F(), v = f.f(x), w = R[2] - R[0], h = R[3] - R[1], cx = (R[0] + R[2]) / 2, k = S.ctx;
+      var lo = G.y[0], hi = G.y[1], u = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+      var top = R[1] + 28, bot = R[3] - 12, ih = bot - top;
+      if(ih > 240){ top += (ih - 240) / 2; bot = top + 240; ih = 240; }
+      L.push([f.name, 'is-m', [[cx, R[1] + 15, 'middle']], false, 6, R, 12.5]);
+      if(k === 'taxi'){
+        var tw = Math.min(w - 24, 150), tx = cx - tw / 2, ty = bot - 34;
+        o.push('<rect class="rc2-road" x="' + (R[0] + 6) + '" y="' + r1(bot - 8) + '" width="' + (w - 12) + '" height="8" rx="3"/>');
+        o.push('<rect class="rc2-taxi" x="' + r1(tx) + '" y="' + r1(ty) + '" width="' + r1(tw) + '" height="24" rx="8"/><path class="rc2-taxi" d="M' + r1(tx + tw * 0.2) + ' ' + r1(ty) + 'L' + r1(tx + tw * 0.32) + ' ' + r1(ty - 14) + 'L' + r1(tx + tw * 0.7) + ' ' + r1(ty - 14) + 'L' + r1(tx + tw * 0.82) + ' ' + r1(ty) + 'Z"/>');
+        o.push('<rect class="rc2-win" x="' + r1(tx + tw * 0.34) + '" y="' + r1(ty - 11) + '" width="' + r1(tw * 0.15) + '" height="10" rx="2"/><rect class="rc2-win" x="' + r1(tx + tw * 0.52) + '" y="' + r1(ty - 11) + '" width="' + r1(tw * 0.15) + '" height="10" rx="2"/>');
+        [0.22, 0.78].forEach(function(q){ o.push('<circle class="rc2-wheel" cx="' + r1(tx + tw * q) + '" cy="' + r1(ty + 24) + '" r="7"/>'); });
+        var mw = 96, mx = cx - mw / 2, my = top + 2;
+        o.push('<rect class="rc2-meter" x="' + r1(mx) + '" y="' + r1(my) + '" width="' + mw + '" height="30" rx="6"/>');
+        L.push(['$' + (Math.round(v * 100) / 100).toFixed(2), 'is-meter', [[cx, my + 15, 'middle']], false, 6, R, 14]);
+      } else if(k === 'ball'){
+        var rx = R[0] + 34, ry0 = bot, ry1 = top + 6;
+        o.push('<rect class="rc2-bldg" x="' + r1(R[2] - 46) + '" y="' + r1(top + ih * 0.35) + '" width="32" height="' + r1(ih * 0.65) + '" rx="2"/>');
+        for(var j = 0; j < 5; j++) o.push('<rect class="rc2-win" x="' + r1(R[2] - 40) + '" y="' + r1(top + ih * 0.4 + j * ih * 0.11) + '" width="7" height="6"/><rect class="rc2-win" x="' + r1(R[2] - 27) + '" y="' + r1(top + ih * 0.4 + j * ih * 0.11) + '" width="7" height="6"/>');
+        o.push('<line class="rc2-ruler" x1="' + rx + '" y1="' + r1(ry0) + '" x2="' + rx + '" y2="' + r1(ry1) + '"/>');
+        for(var t2 = 0; t2 <= 4; t2++){ var yy = ry0 - (ry0 - ry1) * t2 / 4; o.push('<line class="rc2-ruler" x1="' + (rx - 5) + '" y1="' + r1(yy) + '" x2="' + (rx + 5) + '" y2="' + r1(yy) + '"/>'); }
+        var by = ry0 - (ry0 - ry1) * u;
+        o.push('<circle class="rc2-ball" cx="' + r1(rx + 26) + '" cy="' + r1(by) + '" r="9"/><path class="rc2-ballhi" d="M' + r1(rx + 21) + ' ' + r1(by - 3) + 'a6 6 0 0 1 6 -5"/>');
+        BOX.push([rx + 15, by - 11, rx + 37, by + 11]);   // review S8: the tag never covers the ball (a narrow card at 390)
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' m', 'is-a', [[rx + 42, by, 'start'], [rx + 42, by + 22, 'start'], [rx + 42, by - 22, 'start'], [rx + 26, by - 30, 'middle'], [R[0] + 6, by - 30, 'start'], [R[0] + 6, by + 30, 'start'], [cx, bot - 2, 'middle'], [cx, top + 4, 'middle'], [cx, by + 24, 'middle'], [cx, by - 24, 'middle']], true, 6, R, 12]);
+      } else if(k === 'cubic'){
+        var ww = Math.min(w - 30, 140), wx = cx - ww / 2;
+        o.push('<rect class="rc2-wall" x="' + r1(wx - 10) + '" y="' + r1(top) + '" width="10" height="' + r1(ih) + '"/><rect class="rc2-wall" x="' + r1(wx + ww) + '" y="' + r1(top) + '" width="10" height="' + r1(ih) + '"/><rect class="rc2-wall" x="' + r1(wx - 10) + '" y="' + r1(bot) + '" width="' + r1(ww + 20) + '" height="6"/>');
+        var wy = bot - ih * u;
+        o.push('<rect class="rc2-water" x="' + r1(wx) + '" y="' + r1(wy) + '" width="' + r1(ww) + '" height="' + r1(bot - wy) + '"/><path class="rc2-wave" d="M' + r1(wx) + ' ' + r1(wy) + 'q' + r1(ww / 8) + ' -4 ' + r1(ww / 4) + ' 0t' + r1(ww / 4) + ' 0t' + r1(ww / 4) + ' 0t' + r1(ww / 4) + ' 0"/>');
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' ft', 'is-a', [[cx, wy - 14, 'middle'], [cx, wy + 16, 'middle']], true, 6, R, 12.5]);
+      } else if(k === 'cooling'){
+        var mx2 = cx - 46, my2 = bot - 46;
+        o.push('<path class="rc2-mug" d="M' + r1(mx2) + ' ' + r1(my2) + 'h52v34a10 10 0 0 1 -10 10h-32a10 10 0 0 1 -10 -10z"/><path class="rc2-mugh" d="M' + r1(mx2 + 52) + ' ' + r1(my2 + 8) + 'a10 10 0 0 1 0 20"/><rect class="rc2-teaS" x="' + r1(mx2 + 3) + '" y="' + r1(my2 + 4) + '" width="46" height="6" rx="2" fill="url(#' + id + '-tea)"/>');
+        var steam = Math.max(0, Math.min(1, (v - 25) / 55));
+        [0, 1, 2].forEach(function(q){ o.push('<path class="rc2-steam" opacity="' + r1(steam * 100) / 100 + '" d="M' + r1(mx2 + 12 + q * 14) + ' ' + r1(my2 - 6) + 'c-6 -8 6 -12 0 -22"/>'); });
+        var thx = cx + 40, tht = top + 4, thb = bot - 6, thy = thb - (thb - tht - 10) * u;
+        o.push('<rect class="rc2-therm" x="' + (thx - 5) + '" y="' + tht + '" width="10" height="' + r1(thb - tht) + '" rx="5"/><circle class="rc2-bulb" cx="' + thx + '" cy="' + r1(thb) + '" r="8"/><rect class="rc2-merc" x="' + (thx - 2.5) + '" y="' + r1(thy) + '" width="5" height="' + r1(thb - thy) + '" rx="2.5"/>');
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' °C', 'is-a', [[thx - 12, thy, 'end'], [thx + 14, thy, 'start'], [cx, top + 4, 'middle']], true, 6, R, 12.5]);
+      } else if(k === 'growth'){
+        var dr = Math.min(w, h) * 0.32, dcx = cx, dcy = (top + bot) / 2 + 4;
+        o.push('<ellipse class="rc2-dish" cx="' + r1(dcx) + '" cy="' + r1(dcy) + '" rx="' + r1(dr * 1.25) + '" ry="' + r1(dr) + '"/><ellipse class="rc2-agar" cx="' + r1(dcx) + '" cy="' + r1(dcy) + '" rx="' + r1(dr * 1.12) + '" ry="' + r1(dr * 0.88) + '"/>');
+        var nd = Math.min(160, Math.round(v / 4)), sd = 7;
+        for(var q2 = 0; q2 < nd; q2++){ sd = (sd * 9301 + 49297) % 233280; var a1 = sd / 233280 * 6.283; sd = (sd * 9301 + 49297) % 233280; var rr = Math.sqrt(sd / 233280) * 0.95; o.push('<circle class="rc2-cell" cx="' + r1(dcx + Math.cos(a1) * rr * dr * 1.1) + '" cy="' + r1(dcy + Math.sin(a1) * rr * dr * 0.84) + '" r="2"/>'); }
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' thousand', 'is-a', [[cx, bot - 2, 'middle'], [cx, top + 2, 'middle']], true, 6, R, 12]);
+      } else {
+        var gr = Math.min(w * 0.3, h * 0.32), gcx = cx, gcy = top + gr + 6;
+        o.push('<path class="rc2-gauge" d="M' + r1(gcx - gr) + ' ' + r1(gcy) + 'A' + r1(gr) + ' ' + r1(gr) + ' 0 0 1 ' + r1(gcx + gr) + ' ' + r1(gcy) + '"/>');
+        var ang = Math.PI * (1 - u);
+        o.push('<line class="rc2-needle" x1="' + r1(gcx) + '" y1="' + r1(gcy) + '" x2="' + r1(gcx + Math.cos(ang) * gr * 0.9) + '" y2="' + r1(gcy - Math.sin(ang) * gr * 0.9) + '"/><circle class="rc2-hub" cx="' + r1(gcx) + '" cy="' + r1(gcy) + '" r="4"/>');
+        var kx = cx - Math.min(w - 30, 130) / 2, kw = Math.min(w - 30, 130), ky = gcy + 14;
+        o.push('<rect class="rc2-kbd" x="' + r1(kx) + '" y="' + r1(ky) + '" width="' + r1(kw) + '" height="' + r1(Math.max(16, bot - ky - 18)) + '" rx="5"/>');
+        for(var row = 0; row < 2; row++) for(var col = 0; col < 8; col++) o.push('<rect class="rc2-key" x="' + r1(kx + 5 + col * (kw - 10) / 8) + '" y="' + r1(ky + 4 + row * 8) + '" width="' + r1((kw - 10) / 8 - 2) + '" height="6" rx="1"/>');
+        L.push([f.fn + '(' + xs(x) + ') ' + eq3(v) + ' wpm', 'is-a', [[cx, bot - 4, 'middle'], [cx, gcy + 14, 'middle']], true, 6, R, 12.5]);
+      }
     }
-    reset(); buildChips(); buildSlider(); update(true);
-    return { pause: function(){}, studio: studio };
+
+    /* ---------------------------------------------------- TAB 1: equal intervals, the slopes and how they change */
+    var BARS = null;     // drawn bar values (they grow toward the model's)
+    function secs(){ return RC.secants(F().f, S.a, S.d, S.n); }
+    function grow(){ var target = secs().map(function(s){ return s.m; }); if(K.reduced() || !BARS || BARS.length !== target.length){ BARS = target.map(function(m){ return K.reduced() ? m : 0; }); }
+      if(K.reduced()){ BARS = target; return; }
+      if(raf) cancelAnimationFrame(raf); var from = BARS.slice(), t0 = now();
+      (function f(){ var u = Math.min(1, (now() - t0) / 420), e = 1 - Math.pow(1 - u, 3); var tg = secs().map(function(s){ return s.m; }); BARS = tg.map(function(m, i){ return (from[i] || 0) + (m - (from[i] || 0)) * e; }); draw(); if(u < 1) raf = requestAnimationFrame(f); else { raf = 0; BARS = null; draw(); } })(); }
+    function trendOf(ms){ return RC.trend(ms, 1e-6); }
+    function drawEqual(o, L){
+      var g = G, f = F(), sc = secs(), ms = sc.map(function(s){ return s.m; }), shown = BARS || ms, tr = trendOf(ms);
+      // equal steps: stopwatch ticks on the axis, the secant ramps in their colors
+      sc.forEach(function(s, i){
+        var x0 = g.sx(s.a), x1 = g.sx(s.b), y0 = g.sy(s.fa), y1 = g.sy(s.fb);
+        o.push('<rect class="rc2-band ' + COLS2[i] + '" x="' + r1(x0) + '" y="' + r1(g.T) + '" width="' + r1(x1 - x0) + '" height="' + r1(g.B - g.T) + '"/>');
+        o.push('<line class="rc2-ramp ' + COLS2[i] + '" x1="' + r1(x0) + '" y1="' + r1(y0) + '" x2="' + r1(x1) + '" y2="' + r1(y1) + '" clip-path="url(#' + id + '-clip)"/>');
+      });
+      sc.forEach(function(s, i){ [s.a, s.b].forEach(function(x, k){ if(k && i < sc.length - 1) return; o.push('<line class="rc2-tick" x1="' + r1(g.sx(x)) + '" y1="' + r1(g.B - 7) + '" x2="' + r1(g.sx(x)) + '" y2="' + r1(g.B + 7) + '"/>'); }); });
+      sc.forEach(function(s, i){ o.push('<circle class="rc2-pt" cx="' + r1(g.sx(s.a)) + '" cy="' + r1(g.sy(s.fa)) + '" r="4.5"/>'); if(i === sc.length - 1) o.push('<circle class="rc2-pt" cx="' + r1(g.sx(s.b)) + '" cy="' + r1(g.sy(s.fb)) + '" r="4.5"/>'); });
+      story(o, L, S.a);
+      // the slopes as bars on their own card, with arrows for how each changes from the one before
+      var R = g.bars, bw = (R[2] - R[0] - 24) / sc.length, top = R[1] + (g.wide ? 56 : 46), bot = R[3] - (g.wide ? 30 : 26), mx = Math.max.apply(null, ms.concat([0]).map(Math.abs).concat([1e-9]));
+      var hasNeg = ms.some(function(m){ return m < 0; }), hasPos = ms.some(function(m){ return m > 0; });
+      var zero = hasNeg && hasPos ? top + (bot - top) * (Math.max.apply(null, ms) / (Math.max.apply(null, ms) - Math.min.apply(null, ms))) : hasNeg ? top : bot;
+      var span = hasNeg && hasPos ? (Math.max.apply(null, ms) - Math.min.apply(null, ms)) : mx, k = (bot - top) / (span || 1);
+      var word = tr === 'up' ? 'rising' : tr === 'down' ? 'falling' : tr === 'same' ? 'all equal' : 'up and down';
+      L.push(['slopes: ' + word, tr === 'up' ? 'is-up' : tr === 'down' ? 'is-down' : 'is-m', [[(R[0] + R[2]) / 2, R[1] + 15, 'middle']], false, 6, R, 12.5]);
+      o.push('<line class="rc2-zero" x1="' + r1(R[0] + 10) + '" y1="' + r1(zero) + '" x2="' + r1(R[2] - 10) + '" y2="' + r1(zero) + '"/>');
+      var tops = [];
+      shown.forEach(function(m, i){
+        var x = R[0] + 12 + i * bw, y = zero - m * k, hgt = Math.abs(y - zero);
+        o.push('<rect class="rc2-bar ' + COLS2[i] + '" x="' + r1(x + bw * 0.16) + '" y="' + r1(Math.min(y, zero)) + '" width="' + r1(bw * 0.68) + '" height="' + r1(Math.max(1, hgt)) + '" rx="3"/>');
+        tops.push([x + bw / 2, y]);
+      });
+      if(!BARS){
+        for(var i = 1; i < tops.length; i++){ var up = ms[i] > ms[i - 1] + 1e-9, dn = ms[i] < ms[i - 1] - 1e-9, a = tops[i - 1], b = tops[i];
+          if(up || dn) o.push('<path class="rc2-step ' + (up ? 'is-up' : 'is-down') + '" d="M' + r1(a[0] + bw * 0.34) + ' ' + r1(a[1]) + 'L' + r1(b[0] - bw * 0.34) + ' ' + r1(b[1]) + '"/>' +
+            '<path class="rc2-head ' + (up ? 'is-up' : 'is-down') + '" d="' + arrowHead(a[0] + bw * 0.34, a[1], b[0] - bw * 0.34, b[1]) + '"/>'); }
+        ms.forEach(function(m, i){ var x = R[0] + 12 + i * bw + bw / 2, y = zero - m * k; L.push([n3(m), 'is-' + COLS2[i], [[x, m >= 0 ? y - 10 : y + 12, 'middle'], [x, m >= 0 ? y - 26 : y + 28, 'middle'], [x, m >= 0 ? y + 12 : y - 10, 'middle', null, 'is-inbar'], [x, m >= 0 ? y + 28 : y - 26, 'middle', null, 'is-inbar'], [x, (y + zero) / 2 + 4, 'middle', null, 'is-inbar']], false, 5, [R[0] + 2, R[1] + 22, R[2] - 2, R[3] - 2], g.phone ? 11.5 : 12.5]); });
+      }
+      // the interval names on the graph: [a, b] under each ramp, only where there is room
+      sc.forEach(function(s, i){ var x = (g.sx(s.a) + g.sx(s.b)) / 2, nm = '[' + xs(s.a) + ', ' + xs(s.b) + ']'; if(g.sx(s.b) - g.sx(s.a) > textW(nm, 12) + 8) L.push([nm, 'is-' + COLS2[i], [[x, g.B - 14, 'middle']], false, 1, null, 12]); });
+    }
+    function arrowHead(x0, y0, x1, y1){ var a = Math.atan2(y1 - y0, x1 - x0), L = 7; return 'M' + r1(x1) + ' ' + r1(y1) + 'L' + r1(x1 - L * Math.cos(a - 0.5)) + ' ' + r1(y1 - L * Math.sin(a - 0.5)) + 'L' + r1(x1 - L * Math.cos(a + 0.5)) + ' ' + r1(y1 - L * Math.sin(a + 0.5)) + 'Z'; }
+    function moveWord(ms){ var p = ms.every(function(m){ return m > 0; }), n = ms.every(function(m){ return m < 0; }), z = ms.every(function(m){ return Math.abs(m) < 1e-9; }); return z ? 'constant' : p ? 'increasing' : n ? 'decreasing' : 'up and down'; }
+    function narrow(){ return scene.getBoundingClientRect().width < 640; }
+    function causeEqual(){
+      var f = F(), ms = secs().map(function(s){ return s.m; }), tr = trendOf(ms), mv = moveWord(ms);
+      var parts = [narrow() ? { t: 'slopes ' + (tr === 'up' ? 'rising' : tr === 'down' ? 'falling' : tr === 'same' ? 'all equal' : 'up and down'), role: 'm', say: 'slopes ' + ms.map(n3).join(', ') } : { t: 'slopes ' + ms.map(n3).join(', '), role: 'm' }];
+      var nr = narrow(), fm = mv === 'increasing' || mv === 'decreasing' ? f.fn + (nr ? ' ' : ' is ') + mv : mv === 'up and down' ? f.fn + ' rises and falls' : f.fn + (nr ? ' ' : ' is ') + 'constant';
+      var rw = tr === 'up' ? 'increasing' : tr === 'down' ? 'decreasing' : tr === 'same' ? 'constant' : (nr ? 'mixed' : 'rises and falls');
+      parts.push({ t: fm, role: 'a' });
+      parts.push({ t: (nr ? 'rate of change ' : (tr === 'mixed' ? 'its rate of change ' : 'its rate of change is ')) + rw, role: tr === 'up' ? 'up' : tr === 'down' ? 'down' : 'm', join: '+', say: 'its rate of change ' + (tr === 'mixed' ? 'rises and falls' : 'is ' + rw) });
+      parts.push({ t: tr === 'up' ? 'concave up' : tr === 'down' ? 'concave down' : tr === 'same' ? 'a line' : 'concavity changes', role: tr === 'up' ? 'up' : tr === 'down' ? 'down' : 'm' });
+      cause.set(parts);
+    }
+
+    /* ---------------------------------------------------- TAB 2: estimate on a secant */
+    function drawEstimate(o, L){
+      var g = G, f = F(), E = RC.estimate(f.f, S.p, S.q, S.x0), cs = RC.concOn(f, S.p, S.q);
+      var x0 = g.sx(S.p), x1 = g.sx(S.q), y0 = g.sy(f.f(S.p)), y1 = g.sy(f.f(S.q));
+      // the region between the curve and the secant, tinted by the concavity
+      var reg = []; for(var i = 0; i <= 60; i++){ var x = S.p + (S.q - S.p) * i / 60; reg.push(r1(g.sx(x)) + ' ' + r1(g.sy(f.f(x)))); }
+      o.push('<path class="rc2-region ' + (cs > 0 ? 'is-up' : cs < 0 ? 'is-down' : 'is-m') + '" d="M' + reg.join('L') + 'L' + r1(x0) + ' ' + r1(y0) + 'Z"/>');
+      var ext = (S.q - S.p) * 0.25, ex0 = Math.max(f.dom[0], S.p - ext), ex1 = Math.min(f.dom[1], S.q + ext);
+      o.push('<line class="rc2-secant" x1="' + r1(g.sx(ex0)) + '" y1="' + r1(g.sy(f.f(S.p) + E.m * (ex0 - S.p))) + '" x2="' + r1(g.sx(ex1)) + '" y2="' + r1(g.sy(f.f(S.p) + E.m * (ex1 - S.p))) + '" clip-path="url(#' + id + '-clip)"/>');
+      var X = g.sx(S.x0), Ye = g.sy(E.est), Yt = g.sy(E.true);
+      o.push('<line class="rc2-drop" x1="' + r1(X) + '" y1="' + r1(Math.min(Ye, Yt)) + '" x2="' + r1(X) + '" y2="' + r1(g.B) + '"/>');
+      if(Math.abs(Ye - Yt) > 1.5) o.push('<rect class="rc2-gap ' + (E.over ? 'is-over' : 'is-under') + '" x="' + r1(X - 5) + '" y="' + r1(Math.min(Ye, Yt)) + '" width="10" height="' + r1(Math.abs(Ye - Yt)) + '" rx="3"/>');
+      o.push('<circle class="rc2-pt" cx="' + r1(x0) + '" cy="' + r1(y0) + '" r="4.5"/><circle class="rc2-pt" cx="' + r1(x1) + '" cy="' + r1(y1) + '" r="4.5"/>');
+      o.push('<circle class="rc2-true" cx="' + r1(X) + '" cy="' + r1(Yt) + '" r="6"/><circle class="rc2-est" cx="' + r1(X) + '" cy="' + r1(Ye) + '" r="6"/>');
+      BOX.push([X - 8, Ye - 8, X + 8, Ye + 8], [X - 8, Yt - 8, X + 8, Yt + 8]);
+      story(o, L, S.x0);
+      var side = X > (g.L + g.R) / 2 ? 'end' : 'start', dx = side === 'end' ? -12 : 12, opp = side === 'end' ? 'start' : 'end';
+      var estUp = Ye < Yt;
+      var far = function(y0, pt){ return [[X + dx, y0, side, pt], [X - dx, y0, opp, pt], [g.L + 8, y0, 'start', pt], [g.R - 8, y0, 'end', pt]]; };
+      L.push(['estimate ' + eq3(E.est), 'is-est', [[X + dx + 4, Ye + (estUp ? -4 : 4), side], [X - dx - 4, Ye + (estUp ? -4 : 4), opp], [X + dx, Ye + (estUp ? -16 : 18), side], [X - dx, Ye + (estUp ? -16 : 18), opp], [X + dx, Ye, side]].concat(far(g.T + 14, [X, Ye]), far(g.T + 42, [X, Ye]), far(g.B - 44, [X, Ye]), far(g.B - 70, [X, Ye])), true, 4]);
+      L.push([f.fn + '(' + xs(S.x0) + ') ' + eq3(E.true), 'is-true', [[X + dx + 4, Yt + (estUp ? 4 : -4), side], [X - dx - 4, Yt + (estUp ? 4 : -4), opp], [X + dx, Yt + (estUp ? 18 : -16), side], [X - dx, Yt + (estUp ? 18 : -16), opp], [X + dx, Yt, side]].concat(far(g.T + 42, [X, Yt]), far(g.T + 70, [X, Yt]), far(g.T + 14, [X, Yt]), far(g.B - 18, [X, Yt]), far(g.B - 44, [X, Yt])), true, 4]);
+      if(Math.abs(Ye - Yt) > 16) L.push([E.over ? 'over' : E.under ? 'under' : '', E.over ? 'is-over' : 'is-under', [[X - dx * 1.6, (Ye + Yt) / 2, opp], [X + dx * 1.6, (Ye + Yt) / 2, side]], false, 3]);
+      L.push(['secant line', 'is-sec', [[g.sx(ex1) - 6, g.sy(f.f(S.p) + E.m * (ex1 - S.p)) + (E.m > 0 ? 18 : -16), 'end'], [(x0 + x1) / 2, (y0 + y1) / 2 + 18, 'middle'], [(x0 + x1) / 2, (y0 + y1) / 2 - 16, 'middle']], false, 1]);
+    }
+    function causeEstimate(){
+      var f = F(), E = RC.estimate(f.f, S.p, S.q, S.x0), cs = RC.concOn(f, S.p, S.q), I = '[' + xs(S.p) + ', ' + xs(S.q) + ']';
+      var at = S.x0 <= S.p + 1e-9 || S.x0 >= S.q - 1e-9;
+      if(at){ cause.set([{ t: f.x + ' = ' + xs(S.x0) + ': an end', role: 'm' }, { t: 'secant meets the graph', role: 'm', say: 'the secant line meets the graph there' }, { t: 'exact', role: 'good', say: 'the estimate is exact' }]); return; }
+      if(!isFinite(cs) || cs === 0){ cause.set([{ t: cs === 0 ? 'a line on ' + I : 'concavity changes on ' + I, role: 'm' }, { t: cs === 0 ? 'the secant line is the graph' : 'graph crosses the secant line', role: 'm' }, { t: E.over ? 'over here' : E.under ? 'under here' : 'exact here', role: E.over ? 'over' : E.under ? 'under' : 'm' }]); return; }
+      cause.set([{ t: 'concave ' + (cs > 0 ? 'up' : 'down') + ' on ' + I, role: cs > 0 ? 'up' : 'down', say: f.fn + ' is concave ' + (cs > 0 ? 'up' : 'down') + ' on ' + I },
+        { t: 'graph ' + (cs > 0 ? 'below' : 'above') + ' the secant line', role: 'm', say: 'the graph lies ' + (cs > 0 ? 'below' : 'above') + ' the secant line' },
+        { t: (cs > 0 ? 'an overestimate' : 'an underestimate'), role: cs > 0 ? 'over' : 'under', say: 'the estimate ' + eq3(E.est) + ' is an ' + (cs > 0 ? 'overestimate' : 'underestimate') + ' of ' + f.fn + '(' + xs(S.x0) + ') ' + eq3(E.true) }]);
+    }
+
+    /* ---------------------------------------------------- draw */
+    function draw(){
+      if(!G) return;
+      var o = [], L = [], lo = [];
+      BOX = STATIC.slice();
+      // knobs and their tags, from where they are placed; a number under them steps aside
+      var cover = [];
+      KNOBS[S.tab].forEach(function(k){ var p = k === aK ? onCurve(S.a) : k === dK ? [G.sx(S.a + S.d), G.B] : k === pK ? onCurve(S.p) : k === qK ? onCurve(S.q) : [G.sx(S.x0), G.B + 20]; if(!p) return; var r = k === dK || k === pK || k === qK ? 16 : 24; cover.push([p[0] - r, p[1] - r, p[0] + r, p[1] + r]);
+        var tag = k.el.querySelector('.tk2-tag'), down = k === xK || k === dK, tw = (tag && tag.textContent ? textW(tag.textContent, 13) : 50) + 20; var tx0 = Math.max(8, Math.min(G.W - 8 - tw, p[0] - tw / 2)); cover.push(down ? [tx0, p[1] + r - 6, tx0 + tw, p[1] + r + 30] : [tx0, p[1] - r - 36, tx0 + tw, p[1] - r + 4]); });
+      gS.querySelectorAll('text').forEach(function(t, i){ var b = STATIC[i]; if(!b) return; var hid = cover.some(function(c){ return !(b[2] + 4 <= c[0] || c[2] + 4 <= b[0] || b[3] + 4 <= c[1] || c[3] + 4 <= b[1]); }); t.style.visibility = hid ? 'hidden' : ''; if(hid){ var ix = BOX.indexOf(b); if(ix > -1) BOX.splice(ix, 1); } });
+      BOX = BOX.concat(cover);
+      if(cue.active()){ var cr = layer.el.querySelector('.tk2-cue'); if(cr){ var R0 = cr.getBoundingClientRect(), SR = scene.getBoundingClientRect(), kq = (SR.width / G.W) || 1; BOX.push([(R0.left - SR.left) / kq - 3, (R0.top - SR.top) / kq - 3, (R0.right - SR.left) / kq + 3, (R0.bottom - SR.top) / kq + 3]); } }
+      if(S.tab === 'equal') drawEqual(o, L); else drawEstimate(o, L);
+      gD.innerHTML = o.join('');
+      L.sort(function(a, b){ return (b[4] || 0) - (a[4] || 0); }).forEach(function(l){ lab(lo, l[0], l[1], l[2], !!l[3], l[5], l[6]); });
+      gL.innerHTML = lo.join('');
+      if(S.tab === 'equal') causeEqual(); else causeEstimate();
+      svg.setAttribute('aria-label', 'Graph of ' + F().tex.replace(/\\/g, '') + '. ' + srState());
+    }
+    function srState(){ var c = cause.el.textContent; return c.replace(/→/g, ', ').replace(/\s+/g, ' '); }
+    function flash(){ svg.classList.remove('is-fade'); requestAnimationFrame(function(){ svg.classList.add('is-fade'); }); }
+
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      if(v === S.tab) return;
+      if(raf){ cancelAnimationFrame(raf); raf = 0; BARS = null; }
+      hideCue(true);
+      S.tab = v; chrome(); layout(); flash(); tourDid('tabs');
+      say(TAB[v].label + '. ' + srState());
+    }
+    function chrome(){
+      head.purpose(PURPOSE[S.tab]); stage.setAttribute('data-tab', S.tab);
+      if(typeof cueO !== 'undefined') cueO.text = CUE[S.tab];
+      opt.innerHTML = ''; opt.appendChild(ctxSel); if(S.tab === 'equal'){ opt.appendChild(nSeg); paintSeg(); }
+    }
+
+    /* ---------------------------------------------------- first visit: one cue; Show me how */
+    var CUE = { equal: 'Drag the start along the curve', estimate: 'Drag the input along the axis' };
+    var cueO = { key: 'apprecalc-rate-of-change', text: CUE[S.tab],
+      at: function(){ if(!G) return [0, 0]; var p = S.tab === 'equal' ? onCurve(S.a) : [G.sx(S.x0), G.B + 20], low = p[1] > (G.T + G.B) / 2; cueO.side = low ? 'above' : 'below'; return [Math.max(130, Math.min(G.W - 130, p[0])), low ? p[1] - 86 : p[1] + 44]; },
+      side: 'above' }, cue = K.cue(layer, cueO);
+    function hideCue(u){ if(cue.active()){ cue.hide(u); if(G) draw(); } }
+    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
+    var tour = K.tour({ key: 'apprecalc-rate-of-change', label: 'Show me how', steps: [
+      { id: 'tabs', text: 'Two ideas: slopes over equal intervals tell the concavity; the concavity tells whether a secant estimate is over or under.', target: function(){ return tabs.el; } },
+      { id: 'knob', text: 'Drag the big knob: the start of the intervals, or the input to estimate at. Small knobs set the width or the ends of the secant line.', target: function(){ var k = KNOBS[S.tab][0]; return k.el.querySelector('.tk2-dot') || scene; } },
+      { id: 'opt', text: 'Pick a situation above the picture: a taxi, a ball, water, tea, bacteria or typing speed.', target: function(){ return ctxSel; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    /* ---------------------------------------------------- "?" */
+    var ref = el('div', 'rc2-ref');
+    function refHtml(){
+      var f = F(), sc = secs();
+      ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
+        '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + (data.howItWorks ? html(data.howItWorks) : '') +
+        '<h3>The intervals now</h3><table class="rc2-tbl"><thead><tr><th scope="col">Interval</th><th scope="col">Average rate of change</th></tr></thead><tbody>' + sc.map(function(s){ return '<tr><td>[' + xs(s.a) + ', ' + xs(s.b) + ']</td><td>' + n3(s.m) + ' ' + esc(f.rate) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<h3>What you see</h3><ul><li><b>Equal intervals.</b> Each colored ramp is the secant line over one interval; its slope is the average rate of change there, drawn again as a bar in the same color. The arrows between the bars show how the slope changes from one interval to the next: rising slopes mean the rate of change is increasing and the graph is concave up; falling slopes, concave down.</li>' +
+        '<li><b>Two separate questions.</b> Whether ' + esc(f.fn) + ' is increasing or decreasing is about the sign of the slopes. Whether its rate of change is increasing or decreasing is about how the slopes change. Any pair can happen: increasing with its rate of change decreasing (a ball rising and slowing), decreasing with its rate of change increasing (tea cooling more and more slowly).</li>' +
+        '<li><b>Estimate on a secant.</b> The estimate is the point on the secant line at the input; the true value is on the curve. Concave up on the interval: the graph lies below the secant line, so the estimate is an overestimate. Concave down: an underestimate.</li></ul>' +
+        '<h3>Keys</h3><ul><li>Every knob: arrow keys (Shift: bigger steps), Home and End.</li></ul>';
+    }
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(LS) LS.close(); setTimeout(startTour, 60); });
+
+    /* ---------------------------------------------------- layout and boot */
+    var lastWH = '';
+    function layout(){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+      if(W < 40 || H < 40) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      G = geo(W, H); lastWH = W + 'x' + H;
+      drawStatic(); placeAll(); draw(); refHtml(); if(cue.active()) cue.place();
+    }
+    if(window.ResizeObserver){ new ResizeObserver(function(){ var r = scene.getBoundingClientRect(); if(Math.round(r.width) + 'x' + Math.round(r.height) === lastWH) return; layout(); }).observe(scene); }
+    else window.addEventListener('resize', layout);
+    function boot(){
+      fitCtx(); chrome(); layout();
+      setTimeout(function(){ layout(); if(S.mode === 'explore' && !tour.active()) cueShow(); }, 60);
+      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastWH = ''; MW = {}; layout(); }); }catch(e){}
+    }
+    function shown(m){
+      S.mode = m;
+      if(m !== 'explore'){ if(raf){ cancelAnimationFrame(raf); raf = 0; BARS = null; } tour.stop(); hideCue(false); return; }
+      setTimeout(function(){ layout(); if(!tour.active()) cueShow(); }, 40);
+    }
+    return {
+      kit2: function(pane, s){ LS = s; boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, redraw: function(){ layout(); },
+      // for the sweep only: window.ApPrecalcRateOfChange is set only when a test sets window.LevlToolTest before load
+      _t: { S: S, G: function(){ return G; }, RC: RC, F: F, secs: secs, cause: cause,
+        set: function(o){
+          if(raf){ cancelAnimationFrame(raf); raf = 0; } BARS = null;
+          if(o.tab && o.tab !== S.tab){ tabs.value(o.tab); setTab(o.tab); }
+          if(o.ctx && o.ctx !== S.ctx){ S.ctx = o.ctx; ctxSel.value = o.ctx; fitCtx(); }
+          ['a', 'd', 'n', 'p', 'q', 'x0'].forEach(function(k){ if(o[k] != null) S[k] = o[k]; });
+          clampAll(); chrome(); layout();
+        } }
+    };
   }
 
   /* ============================================================ test yourself */
@@ -345,7 +467,8 @@
     r4: 'Rate on one interval: the change in the output divided by the width of the interval.',
     conc: 'List the rates over the equal intervals in order. Rising rates: concave up. Falling rates: concave down.',
     dd: 'Subtract: the later rate minus the earlier one.',
-    why: 'Compare: lines have equal rates, exponentials have equal ratios of outputs.'
+    why: 'Compare: lines have equal rates, exponentials have equal ratios of outputs.',
+    both: 'Two separate questions: are the rates positive or negative (is the function increasing or decreasing)? Do the rates rise or fall from one interval to the next (is its rate of change increasing or decreasing)?'
   };
   function quiz(host, data){
     var fig = null, prob = null;
@@ -383,5 +506,23 @@
         fig.marks.set(s.key, marks); fig.redraw();
         return true;
       } });
+  }
+  function boot(){
+    T.mount('rate-of-change', function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      var md = T.modes(app, { slug: 'rate-of-change',
+        explore: function(host){ ex = explore(host, data); if(window.LevlToolTest) window.ApPrecalcRateOfChange = ex._t; },
+        quiz: function(host){ quiz(host, data); },
+        onShow: function(m){ if(ex) ex.shown(m); setTimeout(function(){ if(m === 'explore' && ex) ex.redraw(); }, 30); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      if(!kit || !T.studioOf(app)) ex.plain();
+      return md;
+    });
+  }
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApPrecalcBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
   }
 })();
