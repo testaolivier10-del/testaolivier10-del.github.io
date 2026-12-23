@@ -189,3 +189,5 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | hug2 builder (model studio, map reader) | 692,938 | 12,091,546 |
 | 2026-12-23 | psych2 recheck | 270,503 | 12,362,049 |
 | 2026-12-23 | psych2 second fix (resumed; 474,154 cumulative, delta logged) | 38,686 | 12,400,735 |
+| 2026-12-23 | psych2 second recheck (resumed; 294,890 cumulative, delta logged) | 24,387 | 12,425,122 |
+| 2026-12-23 | hug2 review | 297,946 | 12,723,068 |
