@@ -65,18 +65,23 @@ export function recheckProblem(p, c) {
     if (v.giveMps ? !p.text.includes(`MPS = ${String(+(1 - v.mpc).toFixed(2))}`) : !p.text.includes(`MPC = ${v.mpc}`)) errs.push('the text does not state the MPC or MPS used');
   }
   if (p.type === 'total') {
-    const tool = v.cs[0] === 'T' ? 'T' : 'G', sign = v.cs[1] === '+' ? 1 : -1, m = tool === 'G' ? K(v.mpc) : KT(v.mpc);
+    // This validator's own table: which multiplier each case uses and which way real GDP moves (transfers work
+    // through disposable income, as a tax change of the opposite sign).
+    const CASE = { 'G+': ['G', 1], 'G-': ['G', -1], 'I-': ['G', -1], 'I+': ['G', 1], 'X+': ['G', 1], 'X-': ['G', -1], 'T-': ['T', 1], 'T+': ['T', -1], 'Tr+': ['T', 1], 'Tr-': ['T', -1] };
+    const [tool, upSign] = CASE[v.cs] || ['?', 0];
+    if (!CASE[v.cs]) errs.push(`unknown case ${v.cs}`);
+    const m = tool === 'G' ? K(v.mpc) : KT(v.mpc);
     if (!close(ans('m'), Math.abs(m), 1e-9)) errs.push(`multiplier size ${ans('m')}, want ${Math.abs(m)}`);
-    const dy = sign * v.amt * m;
+    const dy = upSign * v.amt * Math.abs(m);
     if (!close(ans('dy'), dy, 1e-9)) errs.push(`change in real GDP ${ans('dy')}, want ${dy}`);
-    const up = (tool === 'G' && sign > 0) || (tool === 'T' && sign < 0);
+    const up = upSign > 0;
     if ((ans('dy') > 0) !== up) errs.push(`case ${v.cs}: real GDP should ${up ? 'rise' : 'fall'}`);
     if (!p.text.includes(`$${v.amt} billion`)) errs.push('the text does not state the change');
   }
   if (p.type === 'gap') {
     const rec = v.y < v.yf, size = Math.abs(v.yf - v.y), m = v.tool === 'G' ? K(v.mpc) : KT(v.mpc);
     if (rec !== (v.kind === 'recessionary')) errs.push(`real GDP ${v.y} vs ${v.yf}: the gap is ${rec ? 'recessionary' : 'inflationary'}, not ${v.kind}`);
-    if (!opt0('kind').startsWith(rec ? 'A recessionary gap' : 'An inflationary gap') || !opt0('kind').includes(`$${size.toLocaleString('en-US')} billion`)) errs.push(`gap kind keyed "${opt0('kind')}"`);
+    if (!opt0('kind').startsWith(rec ? 'Recessionary: ' : 'Inflationary: ') || !opt0('kind').includes(`$${size.toLocaleString('en-US')} billion ${rec ? 'below' : 'above'}`)) errs.push(`gap kind keyed "${opt0('kind')}"`);
     const dir = v.tool === 'G' ? (rec ? 'Increase' : 'Decrease') : (rec ? 'Cut' : 'Raise');
     if (!opt0('dir').startsWith(dir)) errs.push(`direction keyed "${opt0('dir')}", want ${dir}`);
     if (!close(ans('m'), Math.abs(m), 1e-9)) errs.push(`multiplier ${ans('m')}, want ${Math.abs(m)}`);

@@ -30,6 +30,8 @@
   function calc(fn){ return M.Calc().evaluate({ fn: fn, args: [].slice.call(arguments, 1) }); }
 
   var MPCS = [0.5, 0.75, 0.8, 0.9], RRS = [0.1, 0.2, 0.25];
+  // Amounts in billions: round, four-function friendly with every MPC above (depth: dozens of problems per kind).
+  var AMTS = [5, 8, 10, 12, 15, 20, 24, 25, 30, 40, 50, 60, 75, 80, 100, 120, 150, 200];
   var TYPES = ['multiplier', 'total', 'gap', 'money'];
   var TITLE = { multiplier: 'The multipliers from the MPC', total: 'A change in spending or taxes', gap: 'Close the output gap', money: 'Money creation (limited reserves)' };
 
@@ -106,7 +108,7 @@
   var SIMPLE = ' Use the simple multiplier model: a constant price level, no income taxes and no imports.';
 
   function genMultiplier(r){
-    var mpc = r.pick(MPCS), giveMps = r() < 0.4, amt = r.pick([10, 20, 25, 40, 50, 100]);
+    var mpc = r.pick(MPCS), giveMps = r() < 0.4, amt = r.pick(AMTS);
     var mps = calc('mps', mpc), k = calc('spendingMultiplier', mpc), kt = calc('taxMultiplier', mpc);
     var gUp = calc('totalChange', amt, k), tUp = calc('totalChange', amt, kt), net = calc('add', gUp, tUp);
     var text = '<p>' + mpcText(mpc, giveMps) + SIMPLE + '</p>';
@@ -147,23 +149,30 @@
     { id: 'G-', tool: 'G', sign: -1, say: function(a){ return 'The government cuts its purchases by ' + usd(a, 'billion') + '.'; } },
     { id: 'I-', tool: 'G', sign: -1, say: function(a){ return 'Business investment spending falls by ' + usd(a, 'billion') + '.'; } },
     { id: 'T-', tool: 'T', sign: -1, say: function(a){ return 'The government cuts taxes by ' + usd(a, 'billion') + '.'; } },
-    { id: 'T+', tool: 'T', sign: 1, say: function(a){ return 'The government raises taxes by ' + usd(a, 'billion') + '.'; } }
+    { id: 'T+', tool: 'T', sign: 1, say: function(a){ return 'The government raises taxes by ' + usd(a, 'billion') + '.'; } },
+    { id: 'I+', tool: 'G', sign: 1, say: function(a){ return 'Firms raise their investment spending on new equipment by ' + usd(a, 'billion') + '.'; } },
+    { id: 'X+', tool: 'G', sign: 1, say: function(a){ return 'Foreign buyers raise their purchases of the country’s exports by ' + usd(a, 'billion') + '.'; } },
+    { id: 'X-', tool: 'G', sign: -1, say: function(a){ return 'Exports fall by ' + usd(a, 'billion') + ' as a recession hits trading partners.'; } },
+    { id: 'Tr+', tool: 'T', sign: -1, transfer: true, say: function(a){ return 'The government raises transfer payments to households by ' + usd(a, 'billion') + '.'; } },
+    { id: 'Tr-', tool: 'T', sign: 1, transfer: true, say: function(a){ return 'The government cuts transfer payments to households by ' + usd(a, 'billion') + '.'; } }
   ];
   function genTotal(r){
-    var cs = r.pick(TOTAL_CASES), mpc = r.pick(cs.tool === 'T' ? MPCS.slice(1) : MPCS), giveMps = r() < 0.3, amt = r.pick([5, 10, 20, 25, 40, 50]);
+    var cs = r.pick(TOTAL_CASES), mpc = r.pick(cs.tool === 'T' ? MPCS.slice(1) : MPCS), giveMps = r() < 0.3, amt = r.pick(AMTS);
     var k = calc('spendingMultiplier', mpc), kt = calc('taxMultiplier', mpc), m = cs.tool === 'G' ? k : kt, size = calc('abs', m);
+    // A change in transfer payments works like a tax change of the opposite sign (through disposable income).
+    var tw = cs.transfer ? 'transfer change' : 'tax change';
     var change = calc('mul', cs.sign, amt), dy = calc('totalChange', change, m);
     var other = cs.tool === 'G' ? calc('abs', kt) : k;
     var text = '<p>' + cs.say(amt) + ' ' + mpcText(mpc, giveMps) + SIMPLE + '</p>';
     var dyMist = [
       { value: calc('div', dy, calc('mul', m, m)), why: 'You divided by the multiplier. Here the change in spending is given, so multiply it. Divide only when you start from a gap and want the policy.' },
       { value: change, why: 'That is only the first round. Each round of spending becomes someone\'s income, and the MPC share of it is spent again: multiply by the multiplier.' },
-      { value: -dy, why: 'Right size, wrong direction. ' + (cs.tool === 'T' ? 'A tax cut raises disposable income and spending, so real GDP rises; a tax rise lowers it.' : 'Less spending lowers real GDP; more spending raises it.') }
+      { value: -dy, why: 'Right size, wrong direction. ' + (cs.tool === 'T' ? (cs.transfer ? 'More transfers raise disposable income and spending, so real GDP rises; fewer transfers lower it.' : 'A tax cut raises disposable income and spending, so real GDP rises; a tax rise lowers it.') : 'Less spending lowers real GDP; more spending raises it.') }
     ];
-    if(cs.tool === 'T') dyMist.unshift({ value: calc('mul', -cs.sign, amt, k), why: 'You used the spending multiplier. Only the MPC share of a tax change is spent in the first round, so use the tax multiplier, MPC ÷ MPS = ' + n(-kt) + '.' });
+    if(cs.tool === 'T') dyMist.unshift({ value: calc('mul', -cs.sign, amt, k), why: 'You used the spending multiplier. Only the MPC share of a ' + tw + ' is spent in the first round, so use the tax multiplier, MPC ÷ MPS = ' + n(-kt) + '.' });
     var steps = [
       num('m', 'The size of the multiplier for this change', size, [
-        { value: other, why: cs.tool === 'G' ? 'That is the tax multiplier. A change in purchases or investment is spent in full in the first round: use 1 ÷ MPS.' : 'That is the spending multiplier. A tax change works through consumption, and only the MPC share is spent at first: use MPC ÷ MPS.' },
+        { value: other, why: cs.tool === 'G' ? 'That is the tax multiplier. A change in purchases, investment or exports is spent in full in the first round: use 1 ÷ MPS.' : 'That is the spending multiplier. A ' + tw + ' works through consumption, and only the MPC share is spent at first: use MPC ÷ MPS.' },
         { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' }
       ], { hint: cs.tool === 'G' ? 'Spending multiplier = 1 ÷ MPS' : 'Tax multiplier size = MPC ÷ MPS', practice: '3.A' }),
       num('dy', 'The largest change in real GDP (type a fall as a negative number)', dy, dyMist, { unit: 'billion dollars', practice: '3.C' })
@@ -171,8 +180,8 @@
     return { type: 'total', values: { mpc: mpc, amt: amt, change: change, tool: cs.tool, cs: cs.id, k: k, kt: kt, dy: dy }, text: text, steps: steps,
       solution: [
         'MPS = 1 − ' + n(mpc) + ' = ' + n(calc('mps', mpc)) + '.',
-        cs.tool === 'G' ? 'A change in purchases or investment uses the spending multiplier: 1 ÷ MPS = <b>' + n(k) + '</b>.' : 'A tax change uses the tax multiplier: −MPC ÷ MPS = <b>' + n(kt) + '</b>.',
-        'Change in real GDP = change × multiplier = ' + usd(change) + ' × ' + n(m) + ' = <b>' + usd(dy, 'billion') + '</b>' + (dy > 0 ? ' (a rise).' : ' (a fall).'),
+        cs.tool === 'G' ? 'A change in spending (purchases, investment or exports) uses the spending multiplier: 1 ÷ MPS = <b>' + n(k) + '</b>.' : (cs.transfer ? 'A change in transfer payments works through disposable income like a tax change of the opposite sign: its multiplier is MPC ÷ MPS = <b>' + n(-kt) + '</b> (more transfers raise real GDP).' : 'A tax change uses the tax multiplier: −MPC ÷ MPS = <b>' + n(kt) + '</b>.'),
+        (cs.transfer ? 'Change in real GDP = change in transfers × MPC ÷ MPS = ' + usd(-change) + ' × ' + n(-kt) : 'Change in real GDP = change × multiplier = ' + usd(change) + ' × ' + n(m)) + ' = <b>' + usd(dy, 'billion') + '</b>' + (dy > 0 ? ' (a rise).' : ' (a fall).'),
         'This is the largest change: rising prices and other leakages make the real effect smaller.'
       ] };
   }
@@ -195,11 +204,12 @@
     var dirs = tool === 'G' ? ['Increase government purchases', 'Decrease government purchases'] : ['Cut taxes', 'Raise taxes'];
     if(!up) dirs.reverse();
     var steps = [
+      // Recessionary and Inflationary are one length, so is "below" and "above": no option stands out by length.
       choice('kind', 'What kind of gap is this, and how big is it?', [
-        (up ? 'A recessionary gap of ' : 'An inflationary gap of ') + usd(size, 'billion'),
-        (up ? 'An inflationary gap of ' : 'A recessionary gap of ') + usd(size, 'billion'),
-        (up ? 'A recessionary gap of ' : 'An inflationary gap of ') + usd(y, 'billion'),
-        'No gap: the economy is at full employment'
+        (up ? 'Recessionary: ' : 'Inflationary: ') + usd(size, 'billion') + (up ? ' below' : ' above') + ' full employment',
+        (up ? 'Inflationary: ' : 'Recessionary: ') + usd(size, 'billion') + (up ? ' above' : ' below') + ' full employment',
+        (up ? 'Recessionary: ' : 'Inflationary: ') + usd(y, 'billion') + (up ? ' below' : ' above') + ' full employment',
+        'No gap: real GDP is at full employment'
       ], [
         'Right: real GDP is ' + (up ? 'below' : 'above') + ' full employment, and the distance between ' + usd(y) + ' and ' + usd(yf) + ' billion is ' + usd(size, 'billion') + '.',
         'Look at which is bigger. Real GDP is ' + (up ? 'below' : 'above') + ' full employment, so the gap is ' + (up ? 'recessionary' : 'inflationary') + '.',
@@ -226,7 +236,7 @@
   }
 
   function genMoney(r){
-    var scn = r.pick(['cash', 'buyBank', 'buyPublic', 'sellBank']), rr = r.pick(RRS), X = r.pick([100, 200, 400, 500, 1000, 2000]);
+    var scn = r.pick(['cash', 'buyBank', 'buyPublic', 'sellBank']), rr = r.pick(RRS), X = r.pick([50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000]);
     var m = money(scn, rr, X), mm = m.mm;
     var unit = 'million dollars', sell = scn === 'sellBank';
     var say = {

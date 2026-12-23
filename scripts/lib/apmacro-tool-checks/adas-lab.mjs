@@ -11,7 +11,7 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const TYPES = ['shock', 'selfadjust', 'gap', 'phillips'];
+export const TYPES = ['shock', 'growth', 'selfadjust', 'gap', 'phillips'];
 
 // Which curve each cause shifts, and which way (+1 right, -1 left): this
 // validator's own table, not the model's.
@@ -20,7 +20,13 @@ const CAUSE = {
   'wealth-down': ['AD', -1], 'gov-down': ['AD', -1], 'tax-up': ['AD', -1], 'abroad-down': ['AD', -1], 'rates-up': ['AD', -1],
   'oil-up': ['SRAS', -1], 'wages-up': ['SRAS', -1], drought: ['SRAS', -1], 'expect-infl': ['SRAS', -1],
   'oil-down': ['SRAS', 1], 'inputs-down': ['SRAS', 1], subsidy: ['SRAS', 1],
+  'confidence-down': ['AD', -1], 'transfers-up': ['AD', 1], 'transfers-down': ['AD', -1], 'expect-down': ['AD', -1], 'wealth-up': ['AD', 1],
+  'rates-down': ['AD', 1], 'currency-down': ['AD', 1], 'currency-up': ['AD', -1],
+  'wages-down': ['SRAS', 1], harvest: ['SRAS', 1], 'expect-disinfl': ['SRAS', 1], 'inputs-up': ['SRAS', -1], 'business-tax': ['SRAS', -1],
+  regulation: ['SRAS', -1], storm: ['SRAS', -1],
 };
+// Long-run growth causes: which way LRAS shifts.
+const GROW = { technology: 1, capital: 1, education: 1, 'labor-up': 1, infrastructure: 1, research: 1, resources: 1, disaster: -1, war: -1, 'brain-drain': -1, 'labor-down': -1 };
 const crossing = (a, s) => [5 + (a + s) / 2, 5 + (a - s) / 2];
 const word = d => (d > 0 ? 'right' : 'left');
 
@@ -54,10 +60,21 @@ export function recheck(p, ctx, w) {
     if (!close(step('cyclical').cell.answer, cyc, 1e-6, 1e-9)) errs.push(`${w}: cyclical ${step('cyclical').cell.answer} != ${cyc}`);
     if (Math.sign(gap) !== -Math.sign(cyc)) errs.push(`${w}: output and unemployment gaps disagree in sign`);
     const rec = gap < 0;
-    if (!pick('kind').includes(rec ? 'recessionary' : 'inflationary')) errs.push(`${w}: gap kind keyed "${pick('kind')}"`);
+    if (!pick('kind').toLowerCase().includes(rec ? 'recessionary' : 'inflationary')) errs.push(`${w}: gap kind keyed "${pick('kind')}"`);
     if (!pick('adjust').startsWith(rec ? 'Nominal wages fall, so SRAS shifts right' : 'Nominal wages rise, so SRAS shifts left')) errs.push(`${w}: adjustment keyed "${pick('adjust')}"`);
     const fig = p.figure && p.figure.spec;
     if (!fig || fig.kind !== 'adas' || Math.sign((fig.start || {}).AD || 0) !== Math.sign(gap)) errs.push(`${w}: the figure does not show the gap`);
+    return errs;
+  }
+  if (p.type === 'growth') {
+    const d = GROW[p.growth];
+    if (!d) { errs.push(`${w}: unknown growth cause "${p.growth}"`); return errs; }
+    const g = step('graph').spec, k = (g.key.shifts || [])[0] || {};
+    if (g.key.shifts.length !== 1 || k.curve !== 'LRAS' || k.dir !== word(d)) errs.push(`${w}: growth key ${k.curve} ${k.dir}`);
+    gradeSpec(Graph, Grade, g, w, errs, { list: { 'AD instead': { shifts: { AD: d } }, 'SRAS instead': { shifts: { SRAS: d } }, 'LRAS the wrong way': { shifts: { LRAS: -d } } } });
+    if (pick('curve') !== `LRAS shifts ${word(d)}`) errs.push(`${w}: curve keyed "${pick('curve')}"`);
+    if (pick('yf') !== `Full-employment real GDP ${d > 0 ? 'rises' : 'falls'}`) errs.push(`${w}: yf keyed "${pick('yf')}"`);
+    if (pick('pl') !== `The price level ${d > 0 ? 'falls' : 'rises'}`) errs.push(`${w}: pl keyed "${pick('pl')}"`);
     return errs;
   }
   const c = CAUSE[p.shock];
@@ -102,7 +119,7 @@ export function recheck(p, ctx, w) {
     // Long run: SRAS ends at -a, so inflation (the price-level height) ends at 5 + a.
     // A rise in expected inflation is the exception: the new SRPC meets LRPC at a
     // higher inflation rate (Graph Studio's ph-expect-up).
-    const fy = p.shock === 'expect-infl' ? 6 : crossing(a, -a)[1], exp = fy > 5 ? 'higher than' : fy < 5 ? 'lower than' : 'where it started';
+    const fy = p.shock === 'expect-infl' ? 6 : p.shock === 'expect-disinfl' ? 4 : crossing(a, -a)[1], exp = fy > 5 ? 'higher than' : fy < 5 ? 'lower than' : 'where it started';
     if (!pick('longrun').includes(exp)) errs.push(`${w}: long run keyed "${pick('longrun')}", expected inflation ${exp}`);
   } else errs.push(`${w}: unknown type ${p.type}`);
   return errs;
