@@ -612,3 +612,5 @@ Site audit follow-up (2026-10-02, workstream W6):
     so; part questions treat synonym groups as one meaning and leave out the meanings of parts written the same way;
     synonym terms are kept out of each other's options. Open points: anp-needs-author cx-dose (closed),
     cx-clearance-knobs (fixed), wr-terms-on-body, wr-synonyms.
+    Recheck (2026-12-23): more synonym groups for the part questions (the whole distractor pools are now tested, not
+    seeds), subcutaneous/hypodermic kept apart, and a resting or monitored heart pumps at most 8 L/min in problems.

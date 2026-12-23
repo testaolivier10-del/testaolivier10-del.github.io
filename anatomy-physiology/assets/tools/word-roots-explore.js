@@ -37,14 +37,19 @@
    ['MAKE', 'making make made produce producing producer produced production former formation formed build builds building builder'],
    ['ORIGIN', 'origin originating beginning birth childbirth bearing'], ['BELLY', 'stomach belly abdomen'], ['IN', 'in into within inside internal inner'],
    ['OUT', 'out outside outward external exterior outer'], ['ONE', 'one single'], ['FRONT', 'before front forward anterior ahead'], ['BEHIND', 'after behind back backward posterior'],
-   ['AROUND', 'around about surrounding'], ['AGAINST', 'against opposite reverse reversing reversed'], ['ACROSS', 'across through'], ['SAME', 'same equal similar like alike resembling'],
+   ['AROUND', 'around about surrounding'], ['AGAINST', 'against opposite reverse reversing reversed'], ['ACROSS', 'across through'], ['SAME', 'same equal similar like alike resembling shape shaped form'],
    ['MANY', 'many much several multiple'], ['FAST', 'fast quick rapid'], ['PAIN', 'pain painful ache'], ['SWELL', 'swelling swollen swell mass lump bulk'],
    ['LOOSE', 'loosening loosen loosened dissolved dissolving undoing'], ['BREAK', 'break breaking breaks broken fracture'], ['RECORD', 'record recording recorded trace image'],
    ['MEASURE', 'measure measuring'], ['LOVE', 'loving love loves attracted attraction tendency'], ['DOER', 'does doing doer agent'], ['PERT', 'pertaining relating related belonging'],
    ['CHEM', 'chemical substance compound protein enzyme molecule'], ['FLOW', 'flow discharge'], ['STAND', 'standing stand staying still rest'], ['MOVE', 'movement moving motion move'],
    ['SQUEEZE', 'squeezing constriction'], ['FEEL', 'feel feeling sensation perceive'], ['BREATH', 'breath breathe breathing'], ['TURN', 'turn turning'],
    ['NOURISH', 'nourish nourishment food feed'], ['PROTECT', 'protected protection guarding'], ['BIND', 'bind bond tie'], ['FLESH', 'flesh muscle'], ['FIRE', 'fire flame'],
-   ['CENTER', 'center middle']].forEach(function(g){ g[1].split(' ').forEach(function(w){ SYN[w] = g[0]; }); });
+   ['CENTER', 'center middle'],
+   // recheck (2026-12-23): more root and suffix synonyms found in the full distractor pools
+   ['BILE', 'bile gall'], ['NERVE', 'nerve nervous'], ['SUGAR', 'sugar sweet glucose'], ['HALL', 'atrium entrance hall'], ['JOIN', 'join joined joining yoke'],
+   ['MILL', 'mill millstone grinding molar'], ['THREAD', 'thread fiber'], ['APPEAR', 'appear appearance show'], ['URINE', 'urine urinate'], ['TWIN', 'twin double'],
+   ['TESTIS', 'testis testes'], ['RECEIVE', 'receive take'], ['RULE', 'rule control regulate adjust law'], ['FAT', 'fat grease tallow'], ['WIDE', 'wide widen broad'],
+   ['SHIN', 'shin shinbone']].forEach(function(g){ g[1].split(' ').forEach(function(w){ SYN[w] = g[0]; }); });
   function content(s){ var o = {}; words(s).forEach(function(w){ if(SYN[w]){ o[SYN[w]] = 1; return; } if(!STOP[w] && w.length > 2) o[w.replace(/(ies|es|s)$/, '')] = 1; }); return o; }
   function shares(a, b){ var A = content(a), B = content(b); for(var k in A) if(B[k]) return true; return false; }
 
@@ -216,7 +221,7 @@
      other ("another name for a unipolar sensory neuron"); or two terms built from the same parts but their endings,
      one of which only describes the other ("relating to ...", "describing ..."). Kept out of each other's options. */
   var SYN_TERMS = [['tetraplegia', 'quadriplegia'], ['unipolar', 'pseudounipolar'], ['hemolysis', 'hemolytic'], ['autorhythmic', 'autorhythmicity'], ['osteogenesis', 'ossification'],
-    ['myocardium', 'myocardial'], ['pericardium', 'pericardial'], ['hypertrophy', 'hypertrophic'], ['hypoxia', 'hypoxic']];
+    ['myocardium', 'myocardial'], ['pericardium', 'pericardial'], ['hypertrophy', 'hypertrophic'], ['hypoxia', 'hypoxic'], ['subcutaneous', 'hypodermic']];
   function mentions(a, b){ var w = String(b.term).toLowerCase().replace(/[^a-z ]/g, ''); return !!w && new RegExp('\\b' + w + '\\b').test(String(a.meaning).toLowerCase()); }
   function synTerms(a, b){
     if(a === b) return true;
@@ -262,13 +267,19 @@
       return out;
     }
     function mc(r, key, pool, loose){ var opts = shuffle([key].concat(pick3(r, key, pool, loose)), r); return { options: opts, answer: opts.indexOf(key) }; }
+    // the meanings a part question may draw its distractors from (pick3 then drops any sharing a content word or a
+    // synonym group with the key); exposed for the exhaustive pool test
+    function partPool(id){
+      var ty = B.type(id), f0 = B.form(id), twins = DATA.parts.filter(function(x){ return x.id !== id && B.form(x.id) === f0; }).map(function(x){ return x.meaning; });
+      return partsOfType[ty].filter(function(x){ return x.id !== id && B.form(x.id) !== f0 && !twins.some(function(m){ return m === x.meaning || shares(m, x.meaning); }); }).map(function(x){ return x.meaning; });
+    }
+    function candidates(id){ var key = B.parts[id].meaning; return partPool(id).filter(function(x){ return x !== key && !shares(x, key); }); }
     function partKind(ty, name){
       return { id: ty + '-meaning', name: name, pool: withType[ty], gen: function(r){
         var t = withType[ty][Math.floor(r() * withType[ty].length)], cand = t._parts.filter(function(id){ return B.type(id) === ty; }), id = cand[Math.floor(r() * cand.length)], p = B.parts[id];
         // a part written the same way (in- "in, into" and in- "not"; gastr/o "stomach" and "belly") is left out: its
         // meaning could be what the student reads in the term (review fix M5, 2026-12-23)
-        var f0 = B.form(id), twins = DATA.parts.filter(function(x){ return x.id !== id && B.form(x.id) === f0; }).map(function(x){ return x.meaning; });
-        var q = mc(r, p.meaning, partsOfType[ty].filter(function(x){ return x.id !== id && B.form(x.id) !== f0 && !twins.some(function(m){ return m === x.meaning || shares(m, x.meaning); }); }).map(function(x){ return x.meaning; }));
+        var q = mc(r, p.meaning, partPool(id));
         return { term: t, ask: id, text: 'In <b>' + esc(t.term) + '</b>, what does the ' + (ty === 'suffix' ? 'ending' : ty) + ' <b>' + esc(B.form(id)) + '</b> mean?', options: q.options, answer: q.answer, rec: 'part',
           why: esc(B.form(id)) + ' means ' + esc(p.meaning) + ' (from ' + esc(p.from) + '). ' + esc(t.term) + ' literally means ' + esc(t.literal) + '.' };
       } };
@@ -301,7 +312,7 @@
       } }
     ];
     function gen(kind, seed, want){ var k = typeof kind === 'string' ? KINDS.filter(function(x){ return x.id === kind; })[0] : kind, p = k.gen(rng(seed), want); p.kind = k.id; p.seed = seed; p.key = p.term.id + '|' + (p.ask || ''); return p; }
-    return { B: B, KINDS: KINDS, gen: gen, placesOf: placesOf };
+    return { B: B, KINDS: KINDS, gen: gen, placesOf: placesOf, candidates: candidates, asked: function(){ return [].concat(partsOfType.prefix, partsOfType.root, partsOfType.suffix).map(function(x){ return x.id; }); } };
   }
 
   /* ================================================================== the screens */

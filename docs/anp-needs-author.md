@@ -2263,4 +2263,6 @@ Brief: `docs/tools-v2-anp-word-roots-brief.md`. Every meaning shown is the bank'
   pericardium/pericardial, hypertrophy/hypertrophic, hypoxia/hypoxic, plus any term whose meaning names the other and a
   "relating to" term built from the same parts). A part written the same way as the asked one (in- in/not, ana-,
   de-, gastr/o stomach/belly) never gives a distractor. Add a group or a pair here if you see two options that mean
-  the same.
+  the same. After the recheck (2026-12-23) also: shape/form with like, bile/gall, nerve/nervous, sugar/sweet/glucose,
+  atrium/entrance hall, join/yoke, mill/molar, thread/fiber, appear/show, urine/urinate, twin/double, testis/testes,
+  receive/take, rule/control/regulate/law, fat/grease, wide/broad, shin/shinbone; and subcutaneous/hypodermic.

@@ -129,3 +129,11 @@ Checks: three new tests (every term's accepted places include each root's place;
 by the groups or a same-spelled part's meaning, 4,000 seeds per part kind; no synonym term pairs, 20,000 seeds) and the
 sweep's new check that no Explanation button shows before an answer (390 and 1440, light and dark, 33 checks each,
 0 failures).
+
+Recheck fixes (2026-12-23, after the recheck in the review file): M5 had more synonym pairs in the full pools. shape,
+shaped and form joined the SAME group, and 16 groups were added (bile/gall, nerve/nervous, sugar/sweet/glucose,
+atrium/entrance/hall, join/joined/joining/yoke, mill/millstone/grinding/molar, thread/fiber, appear/appearance/show,
+urine/urinate, twin/double, testis/testes, receive/take, rule/control/regulate/adjust/law, fat/grease/tallow,
+wide/widen/broad, shin/shinbone). A new test reads every part's whole distractor pool (`candidates(id)`, not seeds):
+none shares a content word or group with the key, none is one of the recheck's 28 pairs (checked by part id), and every
+part keeps 3 or more distractors. subcutaneous and hypodermic were added to SYN_TERMS.

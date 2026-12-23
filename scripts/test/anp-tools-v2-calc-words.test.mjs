@@ -70,6 +70,8 @@ test('calculators: the person in a problem fits the numbers (no resting adult at
     assert.equal(f.length, 1, `cardiac-output seed ${s}: one known person in "${h.text}"`);
     const [, a0, a1, b0, b1] = f[0];
     assert.ok(h.vals.HR >= a0 && h.vals.HR <= a1 && h.vals.SV >= b0 && h.vals.SV <= b1, `cardiac-output seed ${s}: ${h.vals.HR}/min, ${h.vals.SV} mL fit "${h.text}"`);
+    // recheck (2026-12-23): a resting, older, teenage, monitored or post-surgery heart pumps at most 8 L/min
+    if (/resting adult|older adult|teenager|on a monitor|recovering from surgery/.test(h.text)) assert.ok(h.vals.HR * h.vals.SV <= 8000, `cardiac-output seed ${s}: ${h.vals.HR * h.vals.SV} mL/min is too much for "${h.text}"`);
     const b = X.gen('ventilation', s), g = LUNG_FITS.filter(x => x[0].test(b.text));
     assert.ok(!/child/i.test(b.text), `ventilation seed ${s}: no child with adult volumes`);
     assert.equal(g.length, 1, `ventilation seed ${s}: one known person in "${b.text}"`);
@@ -205,4 +207,23 @@ test('word roots: synonym terms never sit in each other\'s options', () => {
     const q = M.gen(kind, s);
     q.options.forEach((o, i) => { if (i !== q.answer) { const d = byMeaning.get(o); assert.ok(!d || !W.synTerms(q.term, d), `seed ${s}: ${q.term.term} with its synonym ${d && d.term}`); } });
   }
+});
+
+// Recheck (2026-12-23): every distractor a part question can ever draw, for every part (the whole pool, not seeds)
+test('word roots: no part\'s distractor pool holds a synonym of its meaning', () => {
+  const data = JSON.parse(read('anatomy-physiology/assets/tool-data/word-roots.json'));
+  const W = load('anatomy-physiology/assets/tools/word-roots-explore.js').AnpWordExplore;
+  const M = W.make(data), B = M.B;
+  // the recheck's pairs, by part id (key part, distractor part), checked independently of the groups
+  const PAIRS = [['-oid', '-form'], ['-oid', '-ate'], ['bil/i', 'chol/e'], ['neur/o', 'nerv/o'], ['sacchar/o', 'gluc/o'], ['sucr/o', 'gluc/o'], ['atri/o', 'vestibul/o'],
+    ['synapt/o', 'junct/o'], ['synapt/o', 'zyg/o'], ['mol/o', 'myl/o'], ['fibr/o', 'fil/i'], ['fibr/o', 'mit/o'], ['phas/o', 'phen/o'], ['ur/o', 'mictur/o'], ['dipl/o', 'gemin/o'],
+    ['dipl/o', 'didym/o'], ['orchid/o', 'didym/o'], ['recept/o', 'cept/o'], ['regul/o', 'modul/o'], ['regul/o', 'nom/o'], ['lip/o', 'seb/o'], ['adip/o', 'seb/o'],
+    ['lat/o', 'dilat/o'], ['cnem/o', 'tibi/o'], ['epi-', 'supra-'], ['-ole', '-ellum'], ['-ia', '-ity'], ['gastr/o', 'gastr/o-belly']];
+  for (const id of M.asked()) {
+    const key = B.parts[id].meaning, cand = M.candidates(id);
+    assert.ok(cand.length >= 3, `${id}: only ${cand.length} distractors left`);
+    for (const c of cand) assert.ok(!W.shares(c, key), `${id} "${key}": distractor "${c}" shares a content word or a synonym group`);
+    for (const [a, b] of PAIRS) for (const [x, y] of [[a, b], [b, a]]) if (x === id && B.parts[y] && B.type(y) === B.type(x)) assert.ok(!cand.includes(B.parts[y].meaning), `${x} "${key}": "${B.parts[y].meaning}" (${y}) is a synonym`);
+  }
+  if (B.term.subcutaneous && B.term.hypodermic) assert.ok(W.synTerms(B.term.subcutaneous, B.term.hypodermic), 'subcutaneous and hypodermic are synonyms');
 });

@@ -685,7 +685,9 @@
           '<path class="cx-floor" d="M20,400H580V440H20Z"/>' +
           '<path class="cx-rule" d="M100,' + f1(hy(207)) + 'V400H116V' + f1(hy(207)) + 'Z"/><path class="cx-rulet" d="' + ticks + '"/>' + tl +
           '<path class="cx-scale" d="' + rr(196, 396, 236, 18, 6) + '"/><path class="cx-beam" d="M196,426H432"/>' +
-          '<text class="cx-btitle" x="' + f1(g.cx) + '" y="' + f1(B.y + (E.L.id === 'wide' ? 28 : 18)) + '" font-size="' + f1(E.fs) + '">Body mass index (kg/m²)</text>' + bands + gl +
+          // on a phone the title is short and at the left edge, clear of the weight knob just above it (recheck 2026-12-23)
+          (E.L.id === 'wide' ? '<text class="cx-btitle" x="' + f1(g.cx) + '" y="' + f1(B.y + 28) + '" font-size="' + f1(E.fs) + '">Body mass index (kg/m²)</text>' :
+            '<text class="cx-btitle" style="text-anchor:start" x="' + f1(B.x + 4) + '" y="' + f1(B.y + 18) + '" font-size="' + f1(E.fsS) + '">BMI (kg/m²)</text>') + bands + gl +
           '<text class="cx-btitle" x="' + f1(bb.x + bb.w / 2) + '" y="' + f1(bb.y - 10) + '" font-size="' + f1(E.fsS) + '">Blood, about 70 mL per kg</text>' +
           bottlesArt(geo, 'is-blood');
       },
@@ -1150,15 +1152,15 @@
      inside that person's range [a0, a1] x [b0, b1]. Hearts: heart rate (beats/min) and stroke volume (mL); breathers:
      tidal volume (mL) and rate (breaths/min). All adults (a child's volumes and dead space are smaller). */
   var HEARTS = [
-    { t: 'A resting adult\u2019s heart', a: [55, 100], b: [55, 100] },
-    { t: 'An older adult\u2019s heart, at rest,', a: [55, 95], b: [50, 90] },
-    { t: 'A teenager\u2019s heart, at rest,', a: [60, 100], b: [50, 90] },
+    { t: 'A resting adult\u2019s heart', a: [55, 100], b: [55, 100], co: 8000 },
+    { t: 'An older adult\u2019s heart, at rest,', a: [55, 95], b: [50, 90], co: 8000 },
+    { t: 'A teenager\u2019s heart, at rest,', a: [60, 100], b: [50, 90], co: 8000 },
     { t: 'A trained runner\u2019s heart, at rest,', a: [48, 60], b: [80, 120] },
     { t: 'A runner\u2019s heart, during a race,', a: [140, 180], b: [90, 120] },
     { t: 'The heart of a woman during a stress test', a: [110, 180], b: [60, 110] },
-    { t: 'The heart of a patient on a monitor', a: [48, 150], b: [40, 100] },
+    { t: 'The heart of a patient on a monitor', a: [48, 150], b: [40, 100], co: 8000 },
     { t: 'The heart of a patient with a fast heart rhythm', a: [130, 180], b: [40, 75] },
-    { t: 'The heart of a man recovering from surgery', a: [60, 120], b: [45, 90] }];
+    { t: 'The heart of a man recovering from surgery', a: [60, 120], b: [45, 90], co: 8000 }];
   var BREATHERS = [
     { t: 'A resting adult', a: [400, 700], b: [10, 20] },
     { t: 'A sleeping adult', a: [350, 550], b: [8, 14] },
@@ -1172,7 +1174,8 @@
   function UNIT_SUBS(){ return SCENES.filter(function(x){ return x.id === 'units'; })[0].SUBS; }
   // where the reading knob sits for a value (0 low end, 0.5 usual, 1 high end)
   function unitX(sub, mg){ return mg <= sub.mid ? 0.5 * clamp((mg - sub.lo) / (sub.mid - sub.lo), 0, 1) : 0.5 + 0.5 * clamp((mg - sub.mid) / (sub.hi - sub.mid), 0, 1); }
-  function whoFits(list, a, b){ return list.filter(function(x){ return a >= x.a[0] && a <= x.a[1] && b >= x.b[0] && b <= x.b[1]; }); }
+  // co: the most cardiac output (mL/min) that fits the person (a resting output is about 4 to 8 L/min; recheck 2026-12-23)
+  function whoFits(list, a, b){ return list.filter(function(x){ return a >= x.a[0] && a <= x.a[1] && b >= x.b[0] && b <= x.b[1] && (!x.co || a * b <= x.co); }); }
   var KINDS = [
     { id: 'cardiac-output', scene: 'heart', name: 'Cardiac output', topic: 'cardiac-output', core: ['homeostasis'], level: 'apply',
       gen: function(r){

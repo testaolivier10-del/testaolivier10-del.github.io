@@ -163,3 +163,7 @@ BMI and bottles, the bar's scale, units values, no dose kind), the A&P tool test
 `build-anp --check`, `check-site`, `check-weight`, `check-legibility` on the two pages, and the sweep at 390 and 1440,
 light and dark (73 checks each, 0 failures; new: no Explanation button before an answer, Problem 1 first, the kidney at
 the knobs' ends, the units packets equal the mmol/L and the solid charges the whole mEq/L).
+
+Recheck fixes (2026-12-23): the resting adult, older adult, teenager, monitored and post-surgery hearts also need
+HR × SV ≤ 8,000 mL/min (redrawn otherwise; tested on 4,000 seeds). On a phone the BMI dial's title is "BMI (kg/m²)" at
+the left edge, clear of the weight knob above it.
