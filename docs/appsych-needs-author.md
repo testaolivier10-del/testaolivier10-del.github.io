@@ -269,3 +269,41 @@ From the tools v2 rebuilds (`docs/tools-v2-appsych-memory-lab-brief.md`, `-condi
   `parentStyle` always did; a teacher might prefer the middle to read as undecided.
 - **Development, attachment drawing.** Each pattern's leaving and reunion poses are drawn small and respectful; check
   that the disorganized reunion (comes near with the head turned away, then freezes) does not read as harm.
+
+## psych-lean2-v2: Sensation, Article studio and Evidence builder rebuilt (open, 2026-12-23)
+
+From the tools v2 rebuilds (`docs/tools-v2-appsych-sensation-brief.md`, `-article-studio-brief.md`,
+`-evidence-builder-brief.md`), for the accuracy reviewer:
+
+- **Article studio, self chosen groups.** The Method tab labels a comparison of groups people chose for themselves "Not
+  an experiment". Some textbooks call it a quasi-experiment; the drill never asks it, but check the label reads fairly.
+- **Article studio, the verdict.** "Supports" when the two predicted groups differ by more than 2 standard errors of the
+  drawn scores: a teaching rule of thumb, not a significance test. "?" says so.
+- **Article studio, consent.** Naturalistic observations in public places are never asked about informed consent (none
+  is needed there); the caffeine placebo template keys deception plus debriefing. Check the consent wording per sample
+  (assent and parental consent for children, consent for adults; never offered against each other).
+- **Sensation, cone curves and opponent sketch.** The cone curves are smooth Gaussians at 420, 534 and 564 nm and the
+  opponent pairs use unique hues 475, 510 and 575 nm: illustrative, not measured fundamentals.
+- **Sensation, the ear.** The place is Greenwood's map; firing "in step" to 1,000 Hz, volleys to 4,000 Hz, none above
+  (round textbook numbers). Hearing drill scenes use only clearly low (100 Hz and under) or clearly high (6,000 Hz and
+  up, age or noise loss) cases, so the middle range where both theories apply is never keyed.
+- **Sensation, adaptation against habituation.** Adaptation scenes are steady stimuli the receptors stop signaling
+  (cold water, a ring, a smell); habituation scenes are the person no longer responding to a noticed stimulus. Check
+  the scene cues hold that line.
+- **Sensation, afterimage of black.** A black shape's afterimage is keyed as a light (white) patch.
+- **Sensation, gate control.** A TENS device easing back pain is keyed as gate-control theory (its usual textbook use).
+- **Sensation, new vision scenes.** "Surgeons see green spots after looking at red blood" (opponent process) and "an
+  eye doctor's color test: needs more red light to match a yellow" (trichromatic, an anomalous long-wavelength
+  receptor) are the two least textbook scenes; check them.
+- **Evidence builder, twin concepts.** These pairs are treated as one idea for C(ii): the testing effect and retrieval
+  practice; spacing and distributed practice; observational learning and modeling; memory consolidation and
+  consolidation theory; the sympathetic nervous system and fight-flight-freeze. The scoring guidelines do not list
+  twins; a reader might accept some pairs as different. Fair?
+- **Review answers (2026-12-23, `docs/tools-v2-reviews/psych2-review-2026-12-23.md`).** All judged fair. Changes made:
+  the label now reads "Not an experiment (no random assignment)" and "?" mentions quasi-experiment; the sympathetic
+  nervous system and fight-flight-freeze pair is still capped, but its feedback says readers may treat them as one
+  idea. New for review: six new evidence questions (expectations and perception, groups and opinions, learned fear,
+  stress and health, consequences, attention), with twins top-down processing and perceptual set, exposure therapy and
+  systematic desensitization; the variable-ratio scenes (a prize or badge after an unpredictable number of rounds or
+  books) and the caregiver wound-healing source (non-assigned groups) are the least textbook. Generated hearing scenes
+  use 33 to 98 Hz and 6,000 to 16,000 Hz only.

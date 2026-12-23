@@ -71,8 +71,27 @@ function contextProblems(c, errs) {
   walk(c, '');
 }
 
-export function recheck(p, c, w, errs) {
+function templateProblems(t, c, errs) {
+  const w = `context ${c.id}, template ${t.id}`, need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
+  for (const k of ['id', 'topic', 'title', 'intro', 'concept', 'task']) need(typeof t[k] === 'string' && t[k].trim(), `"${k}" is required`);
+  need(t.exp || t.cor || t.nat, 'at least one design');
+  if (t.exp) need(/random/i.test(t.exp.design), 'the experiment says participants were randomly assigned');
+  for (const k of ['cor', 'nat']) if (t[k]) need(!/randomly assigned/i.test(t[k].design), `the ${k} design does not assign at random`);
+  if (t.deceive) need(typeof t.debrief === 'string' && /told|explain/i.test(t.debrief), 'a study with deception debriefs');
+  need(Array.isArray(t.samples) && t.samples.length, 'samples');
+  for (const v of t.dvs || []) {
+    need(v.nullGap[1] < v.gap[0], `dv ${v.id}: the null gap must be smaller than the real gap`);
+    need(v.base[1] + v.gap[1] <= v.max, `dv ${v.id}: means could pass the scale maximum`);
+    need(v.hi === 0 || v.hi === 1, `dv ${v.id}: hi is 0 or 1`);
+    if (t.cor && !v.noCor) need(v.y && v.y.range && v.y.up && v.y.down && (v.dir === 1 || v.dir === -1), `dv ${v.id}: a correlational version needs y and dir`);
+  }
+}
+
+export function recheck(p, c0, w, errs) {
   const { Stats } = runtime('article-studio');
+  // a factory context builds its study per problem (p.built): check the built study's own fields, then the keys
+  const c = c0.factory ? p.built : c0;
+  if (c0.factory) { if (!c) { errs.push(`${w}: a factory problem carries no built study`); return; } const e0 = []; contextProblems(c, e0); e0.forEach(e => errs.push(`${w}: built ${c.built}: ${e}`)); }
   const need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
   const g = p.given, st = p.study;
   need(g.kind === c.kind, 'the study kind is the context\'s');
@@ -144,7 +163,7 @@ export function check(data, map) {
   const { model } = runtime('article-studio');
   if (!model) { errs.push('no model registered (ApPsychMath.articleStudio)'); return errs; }
   if (model.stub) return errs;
-  for (const c of data.contexts || []) contextProblems(c, errs);
+  for (const c of data.contexts || []) if (!c.factory) contextProblems(c, errs); else for (const t of c.templates || []) templateProblems(t, c, errs);
   for (const k of ['intro', 'howItWorks']) if (EMDASH.test(data[k] || '')) errs.push(`${k} has an em dash`);
   if (errs.length) return errs;
   sweep(data, errs, (r, c, t) => model.generate(r, c, t), (p, c, w) => recheck(p, c, w, errs), () => TYPES);

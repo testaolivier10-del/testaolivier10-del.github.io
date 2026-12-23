@@ -29,21 +29,25 @@ function contextProblems(c, map, errs) {
   const need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
   for (const k of ['title', 'question']) need(typeof c[k] === 'string' && c[k].trim(), `"${k}" is required`);
   need(/\?$/.test(c.question || ''), 'the question ends with a question mark');
-  need(Array.isArray(c.sources) && c.sources.length === 3, 'exactly three sources (the EBQ)');
+  // tools v2 depth pass: a pool of five sources, three dealt per problem (the EBQ always shows three)
+  need(Array.isArray(c.pool) && c.pool.length >= 4 && new Set(c.pool.map(s => s.id)).size === c.pool.length, 'a pool of four or more sources with distinct ids (three are dealt per problem)');
+  c = { ...c, sources: c.pool };
   const claimIds = new Set((c.claims || []).map(x => x.id));
   need((c.claims || []).filter(x => !x.defensible).length >= 3, 'three or more refused claims (topic, question, oversimplified)');
   for (const cl of c.claims || []) {
-    need(cl.id && cl.text, 'a claim needs id and text');
-    if (!cl.defensible) need(typeof cl.why === 'string' && cl.why.length > 20, `claim ${cl.id}: say why it is refused`);
+    need(cl.id && (cl.text || cl.summaryOf), 'a claim needs id and text');
+    if (!cl.defensible) need(typeof cl.why === 'string' && cl.why.length > 20 && (cl.text || cl.summaryOf), `claim ${cl.id}: say why it is refused`);
     else need(!/\?/.test(cl.text), `claim ${cl.id}: a defensible claim is not a question`);
   }
   (c.sources || []).forEach((s, k) => {
     const sw = `source ${k + 1}`;
-    for (const f of ['title', 'design', 'intro', 'participants', 'method', 'detail', 'vague', 'res', 'ev']) need(typeof s[f] === 'string' && s[f].trim(), `${sw}: "${f}" is required`);
+    for (const f of ['id', 'did', 'title', 'design', 'intro', 'participants', 'method', 'detail', 'vague', 'res', 'ev']) need(typeof s[f] === 'string' && s[f].trim(), `${sw}: "${f}" is required`);
     need(['experiment', 'correlational', 'naturalistic', 'survey', 'case'].includes(s.design), `${sw}: design is a method`);
     need(s.design !== 'experiment' || /random/i.test(s.method), `${sw}: an experiment says participants were randomly assigned`);
     need(Number.isInteger(s.n) && s.n >= 20, `${sw}: n`);
     need(Array.isArray(s.supports) && s.supports.length && s.supports.every(id => claimIds.has(id) && c.claims.find(x => x.id === id).defensible), `${sw}: supports names defensible claims`);
+    // review M2 (2026-12-23): what the source measured is what each claim it backs is about
+    need(typeof s.measure === 'string' && s.measure && (s.supports || []).every(id => { const cl = c.claims.find(x => x.id === id); return cl && Array.isArray(cl.measures) && cl.measures.includes(s.measure); }), `${sw}: its measure (${s.measure}) is not what every claim it supports is about`);
     need(!/\{/.test(s.detail), `${sw}: the detail is a method fact, with no numbers from the results`);
     if (s.kind === 'means') {
       need(Array.isArray(s.groups) && s.groups.length >= 2 && Number.isInteger(s.hi) && Number.isInteger(s.lo) && s.hi !== s.lo, `${sw}: groups, hi and lo`);
@@ -71,16 +75,14 @@ function contextProblems(c, map, errs) {
     need(cn.id && cn.name && cn.def && cn.off && cn.links && typeof cn.links === 'object', `concept ${cn.id}: id, name, def, off and links`);
     need(!rnames.has(norm(cn.name)), `concept ${cn.id} is also a restricted term`);
     need(!map || termOf.has(norm(cn.name)), `concept "${cn.name}" is not a term of the course map (docs/appsych-dependency-map.json)`);
-    for (const k of Object.keys(cn.links || {})) need(['0', '1', '2'].includes(k) && cn.links[k].length > 30, `concept ${cn.id}: link ${k}`);
+    for (const k of Object.keys(cn.links || {})) need(c.pool.some(s => s.id === k) && cn.links[k].length > 30, `concept ${cn.id}: link ${k}`);
   }
-  for (const s of c.sources || []) { const k = c.sources.indexOf(s); need((c.concepts || []).filter(x => x.links && x.links[String(k)]).length >= 1, `source ${k + 1}: no concept explains it`); }
-  for (const cl of drillable) {
-    const sup = c.sources.map((s, k) => k).filter(k => c.sources[k].supports.includes(cl.id));
-    for (const b of sup) for (const cc of sup) if (b !== cc) {
-      const fb = c.concepts.filter(x => x.links[String(b)]), fc = c.concepts.filter(x => x.links[String(cc)]);
-      need(fb.some(x => fc.some(y => y.id !== x.id)), `claim ${cl.id}: sources ${b + 1} and ${cc + 1} cannot get two different concepts`);
-    }
-  }
+  for (const s of c.pool || []) need((c.concepts || []).filter(x => x.links && x.links[s.id]).length >= 1, `source ${s.id}: no concept explains it`);
+  // every source can be dealt, and enough different deals exist
+  const { model: E } = runtime('evidence-builder');
+  const D = E.deals({ ...c, pool: c.pool });
+  need(D.length >= 6, `only ${D.length} usable deals of three sources`);
+  for (let k = 0; k < (c.pool || []).length; k++) need(D.some(t => t.includes(k)), `source ${c.pool[k].id} is never dealt`);
   const walk = (v, path) => {
     if (typeof v === 'string') { if (EMDASH.test(v)) errs.push(`${w}: ${path} has an em dash`); return; }
     if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
@@ -89,8 +91,10 @@ function contextProblems(c, map, errs) {
   walk(c, '');
 }
 
-export function recheck(p, c, w, errs) {
+export function recheck(p, c0, w, errs) {
   const { Stats, model: E } = runtime('evidence-builder');
+  const c = c0.pool ? p.built : c0;
+  if (!c || !c.sources || c.sources.length !== 3) { errs.push(`${w}: three sources are dealt`); return; }
   const need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
   const g = p.given, cl = c.claims.find(x => x.id === g.claim);
   need(cl && cl.defensible, 'the keyed claim is defensible');

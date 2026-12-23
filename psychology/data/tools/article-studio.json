@@ -5,7 +5,7 @@
  "about": "Article Analysis Studio (docs/appsych-spec.md sections 3.1 and 6; builder T1). Each context is one invented study, laid out as the exam's study summaries; the model (psychology/assets/tools/math/article-studio.js) draws its numbers from ApPsychStats and builds the drill. Every study is invented for practice (decision 4) and says so on the page.",
  "intro": "<p>The article analysis question (AAQ) gives you one study and asks six things about it: the research method, an operational definition, what a statistic shows, an ethical guideline the researchers applied, whether the results generalize, and whether the results support the hypothesis. It is worth 7 points, and each part has its own trap.</p><p>Pick a part to see exactly where in the summary its answer is, then what earns the point and what the readers saw students miss. Change the result to see how parts C and F change with it.</p>",
  "howItWorksTitle": "How the studio works",
- "howItWorks": "<p>Every study here is invented for practice, written in the layout the exam uses: Introduction, Participants, Method and Results with a graph. The numbers are generated each time you run the study and are computed with the course's statistics code, so the graph, the results text and the answers always agree.</p><p>The slips under each part come from the College Board's 2025 Chief Reader Reports and the 2025 and 2026 scoring guidelines, in our own words: the wrong or several methods, a definition of the concept instead of how the study measured it, numbers restated instead of interpreted, an ethical guideline the summary never describes, generalizing from sample size, and a claim that a study proves an idea.</p>",
+ "howItWorks": "<p>Every study here is invented for practice, written in the layout the exam uses: Introduction, Participants, Method and Results with a graph. Explore has three tabs. <b>The study</b> draws the study as a scene; tap each part (sample, method, what changed, what was measured, ethics, results, hypothesis) to see where it is in the summary. <b>Method</b> sorts the same people into two groups by random assignment or by their own choice, so you can see what random assignment does to the groups. <b>Result</b> draws each person’s score for the two groups the hypothesis compares; the verdict calls a difference larger than about two standard errors one that is unlikely to be due to chance alone (a teaching rule of thumb, not a full test).</p><p>The numbers are generated each time and computed with the course’s statistics code, so the graph, the results text and the answers always agree. The wrong options in Test yourself are the slips named in the College Board’s 2025 Chief Reader Reports and the 2025 and 2026 scoring guidelines, in our own words: the wrong method, a definition of the concept instead of how the study measured it, numbers restated instead of interpreted, an ethical guideline the summary never describes, generalizing from sample size, and a claim that a study proves an idea.</p>",
  "partTopics": {
   "method": "research-methods",
   "what": "research-methods",
@@ -23,7 +23,10 @@
    "topic": "sleep",
    "kind": "means",
    "title": "Sleep and memory for word pairs",
-   "variants": ["support", "null"],
+   "variants": [
+    "support",
+    "null"
+   ],
    "method": "experiment",
    "methodWhy": "The researchers manipulated how much the students slept and randomly assigned them to the two groups.",
    "iv": "how much the students slept",
@@ -36,13 +39,37 @@
    "participants": {
     "n": 60,
     "html": "Sixty university students (ages 18 to 22) at one university in Ohio, recruited through an introductory psychology course; 34 women and 26 men.",
-    "table": [["Ages", "18 to 22 (mean 19.6)"], ["Women and men", "34 and 26"], ["Recruited from", "An introductory psychology course in Ohio"]]
+    "table": [
+     [
+      "Ages",
+      "18 to 22 (mean 19.6)"
+     ],
+     [
+      "Women and men",
+      "34 and 26"
+     ],
+     [
+      "Recruited from",
+      "An introductory psychology course in Ohio"
+     ]
+    ]
    },
    "groups": [
-    { "name": "the full-sleep group", "short": "a full night of sleep", "label": "Full sleep" },
-    { "name": "the short-sleep group", "short": "staying awake", "label": "Short sleep" }
+    {
+     "name": "the full-sleep group",
+     "short": "a full night of sleep",
+     "label": "Full sleep"
+    },
+    {
+     "name": "the short-sleep group",
+     "short": "staying awake",
+     "label": "Short sleep"
+    }
    ],
-   "predict": [0, 1],
+   "predict": [
+    0,
+    1
+   ],
    "dv": {
     "name": "recall",
     "what": "the number of word pairs (out of 40) a participant completed correctly when shown the first word",
@@ -55,20 +82,50 @@
     "more": "recalled more word pairs",
     "axis": "Mean word pairs recalled (of 40)",
     "max": 40,
-    "base": [18, 24],
-    "gap": [4, 7],
-    "nullGap": [0.5, 1.5],
+    "base": [
+     18,
+     24
+    ],
+    "gap": [
+     4,
+     7
+    ],
+    "nullGap": [
+     0.5,
+     1.5
+    ],
     "dec": 1
    },
    "ethics": [
-    { "g": "consent", "how": "Before the study, the students signed a consent form that described the overnight stay and the sleep loss." },
-    { "g": "withdraw", "how": "Students were told they could leave at any time, even during the night, and still receive their course credit." },
-    { "g": "irb", "how": "The university's institutional review board approved the study before it began." }
+    {
+     "g": "consent",
+     "how": "Before the study, the students signed a consent form that described the overnight stay and the sleep loss."
+    },
+    {
+     "g": "withdraw",
+     "how": "Students were told they could leave at any time, even during the night, and still receive their course credit."
+    },
+    {
+     "g": "irb",
+     "how": "The university's institutional review board approved the study before it began."
+    }
    ],
-   "ethicsAbsent": ["debrief", "confidential", "parent"],
+   "ethicsAbsent": [
+    "debrief",
+    "confidential",
+    "parent"
+   ],
    "generalize": [
-    { "key": "no", "pop": "adults over 65", "because": "every participant was a university student aged 18 to 22, and both sleep and memory change with age." },
-    { "key": "yes", "pop": "first-year students at other US universities", "because": "the participants were 18- to 22-year-old university students in an introductory course, much like first-year students elsewhere in the US." }
+    {
+     "key": "no",
+     "pop": "adults over 65",
+     "because": "every participant was a university student aged 18 to 22, and both sleep and memory change with age."
+    },
+    {
+     "key": "yes",
+     "pop": "first-year students at other US universities",
+     "because": "the participants were 18- to 22-year-old university students in an introductory course, much like first-year students elsewhere in the US."
+    }
    ],
    "flaw": "the students knew which group they were in."
   },
@@ -77,7 +134,10 @@
    "topic": "sleep",
    "kind": "r",
    "title": "Caffeine and nightly sleep",
-   "variants": ["support", "null"],
+   "variants": [
+    "support",
+    "null"
+   ],
    "method": "correlational",
    "methodWhy": "The researchers measured caffeine and sleep in each person as they were and related them with r; nothing was manipulated and no one was assigned to a condition.",
    "iv": "daily caffeine",
@@ -90,10 +150,42 @@
    "participants": {
     "n": 40,
     "html": "Forty adults (ages 25 to 50) who worked day shifts at one hospital in Atlanta; 26 women and 14 men.",
-    "table": [["Ages", "25 to 50 (mean 37)"], ["Women and men", "26 and 14"], ["Work", "Day shifts at one hospital in Atlanta"]]
+    "table": [
+     [
+      "Ages",
+      "25 to 50 (mean 37)"
+     ],
+     [
+      "Women and men",
+      "26 and 14"
+     ],
+     [
+      "Work",
+      "Day shifts at one hospital in Atlanta"
+     ]
+    ]
    },
-   "x": { "name": "daily caffeine", "more": "took in more caffeine", "axis": "Caffeine per day (mg)", "range": [0, 400], "dec": 0 },
-   "y": { "name": "sleep time", "up": "sleep longer", "down": "sleep less", "axis": "Sleep per night (hours)", "range": [5, 9], "dec": 1 },
+   "x": {
+    "name": "daily caffeine",
+    "more": "took in more caffeine",
+    "axis": "Caffeine per day (mg)",
+    "range": [
+     0,
+     400
+    ],
+    "dec": 0
+   },
+   "y": {
+    "name": "sleep time",
+    "up": "sleep longer",
+    "down": "sleep less",
+    "axis": "Sleep per night (hours)",
+    "range": [
+     5,
+     9
+    ],
+    "dec": 1
+   },
    "direction": -1,
    "dv": {
     "name": "sleep time",
@@ -105,13 +197,31 @@
     "sentence": "Each participant wore a wrist sleep tracker for the same two weeks; sleep time was the average hours of sleep per night."
    },
    "ethics": [
-    { "g": "consent", "how": "Participants signed a consent form that explained the drink diary and the sleep tracker." },
-    { "g": "confidential", "how": "Diaries and tracker data were labeled with code numbers instead of names." }
+    {
+     "g": "consent",
+     "how": "Participants signed a consent form that explained the drink diary and the sleep tracker."
+    },
+    {
+     "g": "confidential",
+     "how": "Diaries and tracker data were labeled with code numbers instead of names."
+    }
    ],
-   "ethicsAbsent": ["debrief", "parent", "irb"],
+   "ethicsAbsent": [
+    "debrief",
+    "parent",
+    "irb"
+   ],
    "generalize": [
-    { "key": "no", "pop": "night-shift workers", "because": "every participant worked day shifts, and night-shift workers sleep on a different schedule." },
-    { "key": "yes", "pop": "adult day-shift hospital workers in other US cities", "because": "the participants were 25- to 50-year-old day-shift hospital workers." }
+    {
+     "key": "no",
+     "pop": "night-shift workers",
+     "because": "every participant worked day shifts, and night-shift workers sleep on a different schedule."
+    },
+    {
+     "key": "yes",
+     "pop": "adult day-shift hospital workers in other US cities",
+     "because": "the participants were 25- to 50-year-old day-shift hospital workers."
+    }
    ],
    "flaw": "the diaries depended on participants remembering every drink."
   },
@@ -120,7 +230,10 @@
    "topic": "retrieving-memories",
    "kind": "means",
    "title": "Practice quizzes, rereading and highlighting",
-   "variants": ["support", "null"],
+   "variants": [
+    "support",
+    "null"
+   ],
    "method": "experiment",
    "methodWhy": "The researchers manipulated the study activity and randomly assigned students to the three conditions.",
    "iv": "the study activity",
@@ -133,14 +246,42 @@
    "participants": {
     "n": 90,
     "html": "Ninety high school juniors (ages 16 and 17) from two public schools in Texas; 48 girls and 42 boys.",
-    "table": [["Ages", "16 and 17"], ["Girls and boys", "48 and 42"], ["Schools", "Two public high schools in Texas"]]
+    "table": [
+     [
+      "Ages",
+      "16 and 17"
+     ],
+     [
+      "Girls and boys",
+      "48 and 42"
+     ],
+     [
+      "Schools",
+      "Two public high schools in Texas"
+     ]
+    ]
    },
    "groups": [
-    { "name": "the quiz group", "short": "practice quizzes", "label": "Quiz" },
-    { "name": "the reread group", "short": "rereading", "label": "Reread" },
-    { "name": "the highlight group", "short": "highlighting", "label": "Highlight" }
+    {
+     "name": "the quiz group",
+     "short": "practice quizzes",
+     "label": "Quiz"
+    },
+    {
+     "name": "the reread group",
+     "short": "rereading",
+     "label": "Reread"
+    },
+    {
+     "name": "the highlight group",
+     "short": "highlighting",
+     "label": "Highlight"
+    }
    ],
-   "predict": [0, 1],
+   "predict": [
+    0,
+    1
+   ],
    "dv": {
     "name": "test score",
     "what": "the number of questions (out of 30) a student answered correctly on a short-answer test about the passage",
@@ -153,20 +294,50 @@
     "more": "scored higher",
     "axis": "Mean test score (of 30)",
     "max": 30,
-    "base": [15, 19],
-    "gap": [3, 6],
-    "nullGap": [0.3, 1.2],
+    "base": [
+     15,
+     19
+    ],
+    "gap": [
+     3,
+     6
+    ],
+    "nullGap": [
+     0.3,
+     1.2
+    ],
     "dec": 1
    },
    "ethics": [
-    { "g": "parent", "how": "A parent or guardian of each student signed a permission form before the study." },
-    { "g": "assent", "how": "Each student also agreed in writing after a researcher explained the study in plain words." },
-    { "g": "confidential", "how": "Test scores were stored under code numbers, and teachers never saw individual results." }
+    {
+     "g": "parent",
+     "how": "A parent or guardian of each student signed a permission form before the study."
+    },
+    {
+     "g": "assent",
+     "how": "Each student also agreed in writing after a researcher explained the study in plain words."
+    },
+    {
+     "g": "confidential",
+     "how": "Test scores were stored under code numbers, and teachers never saw individual results."
+    }
    ],
-   "ethicsAbsent": ["debrief", "irb", "harm"],
+   "ethicsAbsent": [
+    "debrief",
+    "irb",
+    "harm"
+   ],
    "generalize": [
-    { "key": "no", "pop": "college students in Japan", "because": "all participants were 16- and 17-year-olds in two Texas public schools, so differences in age and school culture could change how students study." },
-    { "key": "yes", "pop": "high school juniors in other US public schools", "because": "the participants were 16- and 17-year-old juniors from two US public schools, the same age and kind of school." }
+    {
+     "key": "no",
+     "pop": "college students in Japan",
+     "because": "all participants were 16- and 17-year-olds in two Texas public schools, so differences in age and school culture could change how students study."
+    },
+    {
+     "key": "yes",
+     "pop": "high school juniors in other US public schools",
+     "because": "the participants were 16- and 17-year-old juniors from two US public schools, the same age and kind of school."
+    }
    ],
    "flaw": "the test used only one passage, about volcanoes."
   },
@@ -187,13 +358,37 @@
    "participants": {
     "n": 64,
     "html": "Sixty-four fourth graders (ages 9 and 10) from three elementary schools in a suburb of Minneapolis; 30 girls and 34 boys.",
-    "table": [["Ages", "9 and 10"], ["Girls and boys", "30 and 34"], ["Schools", "Three suburban elementary schools near Minneapolis"]]
+    "table": [
+     [
+      "Ages",
+      "9 and 10"
+     ],
+     [
+      "Girls and boys",
+      "30 and 34"
+     ],
+     [
+      "Schools",
+      "Three suburban elementary schools near Minneapolis"
+     ]
+    ]
    },
    "groups": [
-    { "name": "the points group", "short": "earning points", "label": "Points" },
-    { "name": "the no-points group", "short": "earning no points", "label": "No points" }
+    {
+     "name": "the points group",
+     "short": "earning points",
+     "label": "Points"
+    },
+    {
+     "name": "the no-points group",
+     "short": "earning no points",
+     "label": "No points"
+    }
    ],
-   "predict": [0, 1],
+   "predict": [
+    0,
+    1
+   ],
    "dv": {
     "name": "reading time",
     "what": "the total minutes of reading a student logged, with a parent's signature on each entry",
@@ -205,20 +400,50 @@
     "res": "{g} logged a mean of {m} minutes",
     "more": "logged more minutes of reading",
     "axis": "Mean minutes read in 4 weeks",
-    "base": [380, 460],
-    "gap": [90, 160],
-    "nullGap": [5, 25],
+    "base": [
+     380,
+     460
+    ],
+    "gap": [
+     90,
+     160
+    ],
+    "nullGap": [
+     5,
+     25
+    ],
     "dec": 0
    },
    "ethics": [
-    { "g": "parent", "how": "Parents received a letter about the program and signed a permission form before their child took part." },
-    { "g": "assent", "how": "Each child agreed to take part after a teacher explained the reading log in plain words." },
-    { "g": "withdraw", "how": "Families were told that a child could stop at any time with no effect on grades." }
+    {
+     "g": "parent",
+     "how": "Parents received a letter about the program and signed a permission form before their child took part."
+    },
+    {
+     "g": "assent",
+     "how": "Each child agreed to take part after a teacher explained the reading log in plain words."
+    },
+    {
+     "g": "withdraw",
+     "how": "Families were told that a child could stop at any time with no effect on grades."
+    }
    ],
-   "ethicsAbsent": ["debrief", "irb", "confidential"],
+   "ethicsAbsent": [
+    "debrief",
+    "irb",
+    "confidential"
+   ],
    "generalize": [
-    { "key": "no", "pop": "high school students", "because": "every participant was a 9- or 10-year-old fourth grader, and older students may respond differently to small prizes." },
-    { "key": "yes", "pop": "fourth graders in other US suburban schools", "because": "the participants were 9- and 10-year-old fourth graders from three suburban US schools." }
+    {
+     "key": "no",
+     "pop": "high school students",
+     "because": "every participant was a 9- or 10-year-old fourth grader, and older students may respond differently to small prizes."
+    },
+    {
+     "key": "yes",
+     "pop": "fourth graders in other US suburban schools",
+     "because": "the participants were 9- and 10-year-old fourth graders from three suburban US schools."
+    }
    ],
    "flaw": "parents might have signed some logs without checking them."
   },
@@ -239,13 +464,37 @@
    "participants": {
     "n": 80,
     "html": "Eighty adult runners (estimated ages 20 to 60) on a public trail in one Denver park, observed on weekday mornings in May. Runners were not approached.",
-    "table": [["Ages (estimated)", "20 to 60"], ["Place", "One public park trail in Denver"], ["Times", "Weekday mornings in May"]]
+    "table": [
+     [
+      "Ages (estimated)",
+      "20 to 60"
+     ],
+     [
+      "Place",
+      "One public park trail in Denver"
+     ],
+     [
+      "Times",
+      "Weekday mornings in May"
+     ]
+    ]
    },
    "groups": [
-    { "name": "runners alone", "short": "running alone", "label": "Alone" },
-    { "name": "runners with another runner in view", "short": "having another runner nearby", "label": "Runner in view" }
+    {
+     "name": "runners alone",
+     "short": "running alone",
+     "label": "Alone"
+    },
+    {
+     "name": "runners with another runner in view",
+     "short": "having another runner nearby",
+     "label": "Runner in view"
+    }
    ],
-   "predict": [0, 1],
+   "predict": [
+    0,
+    1
+   ],
    "dv": {
     "name": "running speed",
     "what": "the time in seconds a runner took to cover a marked 200-meter stretch of the trail",
@@ -257,19 +506,46 @@
     "res": "{g} took a mean of {m} seconds",
     "more": "took longer",
     "axis": "Mean seconds for 200 meters",
-    "base": [44, 52],
-    "gap": [3, 6],
-    "nullGap": [0.2, 0.9],
+    "base": [
+     44,
+     52
+    ],
+    "gap": [
+     3,
+     6
+    ],
+    "nullGap": [
+     0.2,
+     0.9
+    ],
     "dec": 1
    },
    "ethics": [
-    { "g": "irb", "how": "A university review board approved observing public behavior before the study began." },
-    { "g": "confidential", "how": "The observers recorded no names, photos or descriptions that could identify a runner." }
+    {
+     "g": "irb",
+     "how": "A university review board approved observing public behavior before the study began."
+    },
+    {
+     "g": "confidential",
+     "how": "The observers recorded no names, photos or descriptions that could identify a runner."
+    }
    ],
-   "ethicsAbsent": ["consent", "debrief", "withdraw"],
+   "ethicsAbsent": [
+    "consent",
+    "debrief",
+    "withdraw"
+   ],
    "generalize": [
-    { "key": "no", "pop": "people who do not run for exercise", "because": "everyone observed was an adult who chose to run on a park trail, and regular runners may react to others differently than non-runners do." },
-    { "key": "yes", "pop": "adult runners on other city park trails in the US", "because": "the participants were adult runners, about 20 to 60 years old, on a public city trail." }
+    {
+     "key": "no",
+     "pop": "people who do not run for exercise",
+     "because": "everyone observed was an adult who chose to run on a park trail, and regular runners may react to others differently than non-runners do."
+    },
+    {
+     "key": "yes",
+     "pop": "adult runners on other city park trails in the US",
+     "because": "the participants were adult runners, about 20 to 60 years old, on a public city trail."
+    }
    ],
    "flaw": "the observers estimated the runners' ages by eye."
   },
@@ -278,7 +554,10 @@
    "topic": "health-psychology",
    "kind": "means",
    "title": "A walk before a stressful task",
-   "variants": ["support", "null"],
+   "variants": [
+    "support",
+    "null"
+   ],
    "method": "experiment",
    "methodWhy": "The researchers manipulated whether participants walked or sat and randomly assigned them to the two groups.",
    "iv": "whether participants walked or sat",
@@ -291,13 +570,37 @@
    "participants": {
     "n": 50,
     "html": "Fifty adults (ages 30 to 55) who worked in offices in Seattle, recruited through a newspaper ad; 28 women and 22 men.",
-    "table": [["Ages", "30 to 55 (mean 41)"], ["Women and men", "28 and 22"], ["Work", "Office jobs in Seattle"]]
+    "table": [
+     [
+      "Ages",
+      "30 to 55 (mean 41)"
+     ],
+     [
+      "Women and men",
+      "28 and 22"
+     ],
+     [
+      "Work",
+      "Office jobs in Seattle"
+     ]
+    ]
    },
    "groups": [
-    { "name": "the sitting group", "short": "sitting quietly", "label": "Sat" },
-    { "name": "the walking group", "short": "walking", "label": "Walked" }
+    {
+     "name": "the sitting group",
+     "short": "sitting quietly",
+     "label": "Sat"
+    },
+    {
+     "name": "the walking group",
+     "short": "walking",
+     "label": "Walked"
+    }
    ],
-   "predict": [0, 1],
+   "predict": [
+    0,
+    1
+   ],
    "dv": {
     "name": "stress",
     "what": "a rating from 1 (no stress) to 10 (extreme stress) of how stressed the participant felt",
@@ -310,22 +613,1790 @@
     "more": "reported more stress",
     "axis": "Mean stress rating (1 to 10)",
     "max": 10,
-    "base": [4, 5.2],
-    "gap": [1.2, 2.2],
-    "nullGap": [0.1, 0.4],
+    "base": [
+     4,
+     5.2
+    ],
+    "gap": [
+     1.2,
+     2.2
+    ],
+    "nullGap": [
+     0.1,
+     0.4
+    ],
     "dec": 1
    },
    "ethics": [
-    { "g": "debrief", "how": "Participants were not told at first that the math task was meant to be stressful; afterward, a researcher explained the true purpose and answered questions." },
-    { "g": "withdraw", "how": "Participants could stop the math task at any moment without losing their payment." },
-    { "g": "consent", "how": "Participants signed a consent form that described a walk or rest, a math task and a questionnaire." }
+    {
+     "g": "debrief",
+     "how": "Participants were not told at first that the math task was meant to be stressful; afterward, a researcher explained the true purpose and answered questions."
+    },
+    {
+     "g": "withdraw",
+     "how": "Participants could stop the math task at any moment without losing their payment."
+    },
+    {
+     "g": "consent",
+     "how": "Participants signed a consent form that described a walk or rest, a math task and a questionnaire."
+    }
    ],
-   "ethicsAbsent": ["parent", "confidential", "irb"],
+   "ethicsAbsent": [
+    "parent",
+    "confidential",
+    "irb"
+   ],
    "generalize": [
-    { "key": "no", "pop": "teenagers", "because": "every participant was an office worker aged 30 to 55, and younger people with different routines may respond differently." },
-    { "key": "yes", "pop": "adult office workers in other US cities", "because": "the participants were adults aged 30 to 55 who worked in offices in a large US city." }
+    {
+     "key": "no",
+     "pop": "teenagers",
+     "because": "every participant was an office worker aged 30 to 55, and younger people with different routines may respond differently."
+    },
+    {
+     "key": "yes",
+     "pop": "adult office workers in other US cities",
+     "because": "the participants were adults aged 30 to 55 who worked in offices in a large US city."
+    }
    ],
    "flaw": "the participants knew whether they had walked."
+  },
+  {
+   "id": "gen-school",
+   "topic": "research-methods",
+   "factory": true,
+   "title": "Invented studies: school and learning",
+   "templates": [
+    {
+     "id": "quiz-practice",
+     "topic": "retrieving-memories",
+     "title": "Practice quizzes and learning",
+     "intro": "Pulling information out of memory may strengthen it more than reading it again.",
+     "concept": "The testing effect",
+     "samples": [
+      "college",
+      "teens"
+     ],
+     "task": "study a science passage and take a test on it a week later",
+     "variants": [
+      "support",
+      "null"
+     ],
+     "exp": {
+      "iv": "how participants studied",
+      "ivWhat": "whether a participant took practice quizzes on the passage or reread it for the same time",
+      "groups": [
+       {
+        "name": "the quiz group",
+        "short": "practice quizzes",
+        "label": "Quizzes",
+        "who": "took practice quizzes on the passage"
+       },
+       {
+        "name": "the reread group",
+        "short": "rereading",
+        "label": "Reread",
+        "who": "reread the passage for the same time"
+       }
+      ],
+      "design": "Participants were randomly assigned, by drawing numbered slips, to a quiz group or a reread group.",
+      "procedure": "Everyone read the same passage about volcanoes for 10 minutes. Then the quiz group spent 15 minutes on practice quizzes, and the reread group spent 15 minutes rereading.",
+      "flaw": "the test came only a week later, so the result may not hold for longer delays."
+     },
+     "cor": {
+      "x": {
+       "name": "self-quizzing",
+       "axis": "Practice quizzes taken in the week",
+       "range": [
+        0,
+        12
+       ],
+       "more": "took more practice quizzes",
+       "what": "the number of practice quizzes each participant took on the class website that week",
+       "dec": 0
+      },
+      "design": "No one was told how to study: the researchers counted how many practice quizzes each participant chose to take and compared that with test scores.",
+      "procedure": "Students prepared for the same test however they liked; the class website logged every practice quiz they took.",
+      "flaw": "students chose how to study, so a third variable such as motivation could explain both quizzing and scores.",
+      "task": "let the class website share their practice quiz records and their test score"
+     },
+     "dvs": [
+      {
+       "id": "score",
+       "name": "learning",
+       "what": "the number of questions answered correctly out of 30 on a test of the passage",
+       "how": "one week after studying",
+       "howNear": "right after studying",
+       "vague": "how much participants learned",
+       "near": "how long each participant studied at home",
+       "sentence": "One week later, everyone took the same 30-question test on the passage; learning was the number answered correctly (0 to 30).",
+       "res": "{g} answered a mean of {m} questions correctly",
+       "more": "answered more questions correctly",
+       "moreInf": "answer more questions correctly",
+       "axis": "Mean questions correct (of 30)",
+       "max": 30,
+       "base": [
+        15,
+        19
+       ],
+       "gap": [
+        3,
+        6
+       ],
+       "nullGap": [
+        0.2,
+        1
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "test score",
+        "axis": "Test score (of 30)",
+        "range": [
+         6,
+         30
+        ],
+        "up": "score higher on the test",
+        "down": "score lower on the test",
+        "dec": 0
+       },
+       "dir": 1,
+       "howCor": "at the end of the week",
+       "howNearCor": "at the start of the week",
+       "sentenceCor": "At the end of the week, everyone took the same 30-question test; learning was the number answered correctly (0 to 30)."
+      },
+      {
+       "id": "recall",
+       "name": "recall",
+       "what": "the number of facts from the passage written down in five minutes, from memory",
+       "how": "two days after studying",
+       "howNear": "during the study session",
+       "vague": "how well participants remembered the facts",
+       "near": "how interesting participants found the passage",
+       "sentence": "Two days later, each participant wrote down every fact they could remember from the passage in five minutes; recall was the number of correct facts.",
+       "res": "{g} recalled a mean of {m} facts",
+       "more": "recalled more facts",
+       "moreInf": "recall more facts",
+       "axis": "Mean facts recalled",
+       "max": 25,
+       "base": [
+        8,
+        11
+       ],
+       "gap": [
+        2.5,
+        4.5
+       ],
+       "nullGap": [
+        0.2,
+        0.8
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "facts recalled",
+        "axis": "Facts recalled in five minutes",
+        "range": [
+         2,
+         24
+        ],
+        "up": "recall more facts",
+        "down": "recall fewer facts",
+        "dec": 0
+       },
+       "dir": 1,
+       "noCor": true
+      }
+     ]
+    },
+    {
+     "id": "music-reading",
+     "topic": "thinking",
+     "title": "Music with lyrics while reading",
+     "intro": "Songs with words may compete with reading for attention.",
+     "concept": "Divided attention",
+     "samples": [
+      "college",
+      "teens"
+     ],
+     "task": "read a short article with or without music and answer questions about it",
+     "exp": {
+      "iv": "what participants heard while reading",
+      "ivWhat": "whether a participant heard pop songs with lyrics or silence through headphones while reading",
+      "groups": [
+       {
+        "name": "the lyrics group",
+        "short": "music with lyrics",
+        "label": "Lyrics",
+        "who": "read while hearing pop songs with lyrics"
+       },
+       {
+        "name": "the silence group",
+        "short": "silence",
+        "label": "Silence",
+        "who": "read in silence"
+       }
+      ],
+      "design": "Participants were randomly assigned, by a coin flip, to read with music with lyrics or in silence.",
+      "procedure": "Each participant wore headphones and read the same 1,200-word article; the headphones played pop songs with lyrics or nothing.",
+      "flaw": "the songs were chosen by the researchers, and music a participant likes may matter differently."
+     },
+     "cor": {
+      "x": {
+       "name": "studying with music",
+       "axis": "Study time with lyrics (hours a week)",
+       "range": [
+        0,
+        15
+       ],
+       "more": "studied with lyrics playing more often",
+       "what": "the hours a week each participant said they studied with songs with lyrics playing",
+       "dec": 0
+      },
+      "design": "Nobody was assigned to listen to music; the researchers asked how often each participant studied with music and compared that with how they did on a reading test.",
+      "procedure": "Each participant answered a study-habits survey and then took the same reading test.",
+      "flaw": "music habits were only measured, so a third variable such as how much a participant reads could explain both.",
+      "task": "answer a survey about study habits and take a reading test"
+     },
+     "dvs": [
+      {
+       "id": "comp",
+       "name": "reading comprehension",
+       "what": "the number of questions answered correctly out of 20 about the article",
+       "how": "right after reading, without looking back",
+       "howNear": "a week before the session",
+       "vague": "how well participants understood the article",
+       "near": "how fast each participant usually reads",
+       "sentence": "Right after reading, each participant answered 20 questions about the article without looking back; comprehension was the number correct (0 to 20).",
+       "res": "{g} answered a mean of {m} questions correctly",
+       "more": "answered more questions correctly",
+       "moreInf": "answer more questions correctly",
+       "axis": "Mean questions correct (of 20)",
+       "max": 20,
+       "base": [
+        11,
+        13
+       ],
+       "gap": [
+        2.0,
+        3.5
+       ],
+       "nullGap": [
+        0,
+        0.6
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "comprehension score",
+        "axis": "Comprehension (of 20)",
+        "range": [
+         4,
+         20
+        ],
+        "up": "score higher on comprehension",
+        "down": "score lower on comprehension",
+        "dec": 0
+       },
+       "dir": -1,
+       "lessInf": "answer fewer questions correctly"
+      },
+      {
+       "id": "time",
+       "name": "reading time",
+       "what": "the minutes each participant took to finish the article, timed by the reading program",
+       "how": "during the session",
+       "howNear": "at home the night before",
+       "vague": "how easy the reading felt",
+       "near": "how long the article was",
+       "sentence": "The reading program timed how many minutes each participant took to finish the article.",
+       "res": "{g} took a mean of {m} minutes to finish",
+       "more": "took longer to finish",
+       "moreInf": "take longer to finish",
+       "axis": "Mean minutes to finish",
+       "max": 20,
+       "base": [
+        6.5,
+        7.5
+       ],
+       "gap": [
+        1.2,
+        2.0
+       ],
+       "nullGap": [
+        0,
+        0.3
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "reading time",
+        "axis": "Minutes to finish the article",
+        "range": [
+         3,
+         16
+        ],
+        "up": "take longer to finish",
+        "down": "finish faster",
+        "dec": 1
+       },
+       "dir": 1
+      }
+     ]
+    },
+    {
+     "id": "laptop-lecture",
+     "topic": "thinking",
+     "title": "Chat windows during a lecture",
+     "intro": "Messaging while listening may split attention.",
+     "concept": "Divided attention",
+     "samples": [
+      "college",
+      "teens"
+     ],
+     "task": "watch a recorded lecture on a laptop and take a quiz",
+     "exp": {
+      "iv": "whether a chat window was open",
+      "ivWhat": "whether a participant’s laptop showed a chat window with friends’ messages or only the lecture",
+      "groups": [
+       {
+        "name": "the chat group",
+        "short": "chat open",
+        "label": "Chat open",
+        "who": "watched with a chat window open"
+       },
+       {
+        "name": "the lecture-only group",
+        "short": "lecture only",
+        "label": "Lecture only",
+        "who": "watched with only the lecture on screen"
+       }
+      ],
+      "design": "A computer randomly assigned each participant to watch with a chat window open or with only the lecture on screen.",
+      "procedure": "Each participant watched the same 25-minute recorded lecture on a laptop; in the chat group, the window showed messages arriving from friends.",
+      "flaw": "the lecture was recorded, so a live class may differ."
+     },
+     "cor": {
+      "x": {
+       "name": "texting in class",
+       "axis": "Texts sent during class (a day)",
+       "range": [
+        0,
+        40
+       ],
+       "more": "texted more during class",
+       "what": "the number of texts each participant sent during class time each day, from phone records",
+       "dec": 0
+      },
+      "design": "Nobody was told to text or not: the researchers counted each participant’s texts during class and compared that with quiz scores.",
+      "procedure": "Participants shared their phone records for one week, and their quiz scores came from the class gradebook.",
+      "flaw": "texting was only measured, so a third variable such as interest in the class could affect both.",
+      "task": "share a week of phone records and their class quiz scores"
+     },
+     "dvs": [
+      {
+       "id": "quiz",
+       "name": "learning",
+       "what": "the number of questions answered correctly out of 20 on a quiz about the lecture",
+       "how": "right after the lecture",
+       "howNear": "one week before the lecture",
+       "vague": "how much participants learned",
+       "near": "how many notes participants took",
+       "sentence": "Right after the lecture, each participant answered 20 quiz questions about it; learning was the number correct (0 to 20).",
+       "res": "{g} answered a mean of {m} questions correctly",
+       "more": "answered more quiz questions correctly",
+       "moreInf": "answer more quiz questions correctly",
+       "axis": "Mean quiz questions correct (of 20)",
+       "max": 20,
+       "base": [
+        11,
+        13
+       ],
+       "gap": [
+        2.5,
+        4.0
+       ],
+       "nullGap": [
+        0,
+        0.6
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "quiz score",
+        "axis": "Quiz score (of 20)",
+        "range": [
+         4,
+         20
+        ],
+        "up": "score higher on the quiz",
+        "down": "score lower on the quiz",
+        "dec": 0
+       },
+       "dir": -1,
+       "howCor": "on that week’s class quiz",
+       "howNearCor": "at the start of the semester",
+       "sentenceCor": "Learning was each participant’s score (0 to 20) on that week’s class quiz.",
+       "lessInf": "answer fewer quiz questions correctly"
+      }
+     ]
+    },
+    {
+     "id": "praise",
+     "topic": "motivation",
+     "title": "Praise for effort and trying hard things",
+     "intro": "The kind of praise children hear may change how they handle challenges.",
+     "concept": "Intrinsic motivation",
+     "samples": [
+      "kids"
+     ],
+     "task": "solve picture puzzles and hear a short comment from the researcher",
+     "exp": {
+      "iv": "the kind of praise children heard",
+      "ivWhat": "whether a child was praised for working hard or for being smart after the first puzzles",
+      "groups": [
+       {
+        "name": "the effort-praise group",
+        "short": "praise for effort",
+        "label": "Effort praise",
+        "who": "were praised for working hard"
+       },
+       {
+        "name": "the ability-praise group",
+        "short": "praise for being smart",
+        "label": "Smart praise",
+        "who": "were praised for being smart"
+       }
+      ],
+      "design": "Children were randomly assigned, by drawing names from a hat, to hear praise for effort or praise for being smart.",
+      "procedure": "Each child solved 10 picture puzzles; the researcher then said either “You worked really hard” or “You are really smart,” and offered a set of harder puzzles.",
+      "flaw": "the same researcher gave the praise and timed the children and knew each child’s group."
+     },
+     "dvs": [
+      {
+       "id": "persist",
+       "name": "persistence",
+       "what": "the number of minutes a child kept working on a very hard puzzle before stopping",
+       "how": "during the second set of puzzles",
+       "howNear": "during the first set of puzzles",
+       "vague": "how hard the children tried",
+       "near": "how much the children liked puzzles",
+       "sentence": "Persistence was the number of minutes each child kept working on a very hard puzzle before choosing to stop (up to 15 minutes).",
+       "res": "{g} kept working for a mean of {m} minutes",
+       "more": "kept working longer",
+       "moreInf": "keep working longer",
+       "axis": "Mean minutes kept working",
+       "max": 15,
+       "base": [
+        4.5,
+        6.0
+       ],
+       "gap": [
+        2.0,
+        3.5
+       ],
+       "nullGap": [
+        0,
+        0.4
+       ],
+       "dec": 1,
+       "hi": 0
+      },
+      {
+       "id": "solved",
+       "name": "puzzle success",
+       "what": "the number of harder puzzles solved out of 10",
+       "how": "in the second set of puzzles",
+       "howNear": "in the first set of puzzles",
+       "vague": "how well the children did",
+       "near": "each child’s grade in math",
+       "sentence": "Success was the number of harder puzzles (out of 10) each child solved in the second set.",
+       "res": "{g} solved a mean of {m} harder puzzles",
+       "more": "solved more puzzles",
+       "moreInf": "solve more puzzles",
+       "axis": "Mean harder puzzles solved (of 10)",
+       "max": 10,
+       "base": [
+        3.5,
+        4.5
+       ],
+       "gap": [
+        1.2,
+        2.0
+       ],
+       "nullGap": [
+        0,
+        0.3
+       ],
+       "dec": 1,
+       "hi": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen-health",
+   "topic": "research-methods",
+   "factory": true,
+   "title": "Invented studies: sleep, health and attention",
+   "templates": [
+    {
+     "id": "phone-sleep",
+     "topic": "sleep",
+     "title": "Phones at bedtime and sleep",
+     "intro": "Light and messages from a phone screen may delay sleep.",
+     "concept": "The circadian rhythm",
+     "samples": [
+      "college",
+      "teens",
+      "adults"
+     ],
+     "task": "read on a phone or a paper book in bed and wear a sleep tracker for five nights",
+     "exp": {
+      "iv": "what participants read on in bed",
+      "ivWhat": "whether a participant read on a phone or a paper book for 30 minutes before lights out",
+      "groups": [
+       {
+        "name": "the phone group",
+        "short": "reading on a phone",
+        "label": "Phone",
+        "who": "read on a phone for 30 minutes before lights out"
+       },
+       {
+        "name": "the book group",
+        "short": "reading a paper book",
+        "label": "Book",
+        "who": "read a paper book for 30 minutes before lights out"
+       }
+      ],
+      "design": "A coin flip randomly assigned each participant to the phone group or the book group.",
+      "procedure": "For five nights in a row, each participant read in bed for 30 minutes before turning out the light, on a phone or in a paper book, and wore a wrist sleep tracker.",
+      "flaw": "participants knew which group they were in and could have changed other habits."
+     },
+     "cor": {
+      "x": {
+       "name": "phone use in bed",
+       "axis": "Phone use in bed (minutes a night)",
+       "range": [
+        0,
+        120
+       ],
+       "more": "used their phones longer in bed",
+       "what": "the minutes of phone use in bed each night, from a screen-time app",
+       "dec": 0
+      },
+      "design": "Nobody was assigned to use a phone or not: the researchers measured each participant’s phone use and sleep as they were.",
+      "procedure": "For two weeks, a screen-time app recorded how long each participant used a phone in bed, and each wore a wrist sleep tracker.",
+      "flaw": "phone use was only measured, so a third variable such as stress could affect both phone use and sleep.",
+      "task": "let a screen-time app and a wrist sleep tracker record their nights for two weeks"
+     },
+     "dvs": [
+      {
+       "id": "latency",
+       "name": "time to fall asleep",
+       "what": "the number of minutes between lights out and the first sleep the wrist tracker recorded",
+       "how": "averaged over the study nights",
+       "howNear": "on the first night only",
+       "vague": "how well participants slept",
+       "near": "how tired participants said they felt each morning",
+       "sentence": "The wrist tracker recorded the minutes from lights out to the first sleep, averaged over the study nights.",
+       "res": "{g} took a mean of {m} minutes to fall asleep",
+       "more": "took longer to fall asleep",
+       "moreInf": "take longer to fall asleep",
+       "axis": "Mean minutes to fall asleep",
+       "max": 90,
+       "base": [
+        12,
+        18
+       ],
+       "gap": [
+        8,
+        14
+       ],
+       "nullGap": [
+        0.5,
+        2
+       ],
+       "dec": 0,
+       "hi": 0,
+       "y": {
+        "name": "time to fall asleep",
+        "axis": "Minutes to fall asleep (mean)",
+        "range": [
+         5,
+         70
+        ],
+        "up": "take longer to fall asleep",
+        "down": "fall asleep faster",
+        "dec": 0
+       },
+       "dir": 1
+      },
+      {
+       "id": "hours",
+       "name": "sleep time",
+       "what": "the hours of sleep the wrist tracker recorded each night",
+       "how": "averaged over the study nights",
+       "howNear": "on the last night only",
+       "vague": "how rested participants were",
+       "near": "the time each participant went to bed",
+       "sentence": "Sleep time was the hours of sleep the wrist tracker recorded each night, averaged over the study nights.",
+       "res": "{g} slept a mean of {m} hours a night",
+       "more": "slept longer",
+       "moreInf": "sleep longer",
+       "axis": "Mean hours of sleep a night",
+       "max": 10,
+       "base": [
+        6.2,
+        6.8
+       ],
+       "gap": [
+        0.6,
+        1.0
+       ],
+       "nullGap": [
+        0,
+        0.2
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "sleep time",
+        "axis": "Hours of sleep a night (mean)",
+        "range": [
+         4.5,
+         9.5
+        ],
+        "up": "sleep longer",
+        "down": "sleep less",
+        "dec": 1
+       },
+       "dir": -1,
+       "lessInf": "sleep less"
+      }
+     ]
+    },
+    {
+     "id": "walk-stress",
+     "topic": "health-psychology",
+     "title": "A short walk and stress",
+     "intro": "Moving the body may lower how stressed people feel.",
+     "concept": "The stress response",
+     "samples": [
+      "college",
+      "adults",
+      "older"
+     ],
+     "task": "walk or sit for 20 minutes and fill out short questionnaires",
+     "exp": {
+      "iv": "whether participants walked",
+      "ivWhat": "whether a participant walked briskly for 20 minutes or sat quietly for 20 minutes",
+      "groups": [
+       {
+        "name": "the walking group",
+        "short": "a brisk walk",
+        "label": "Walk",
+        "who": "walked briskly for 20 minutes"
+       },
+       {
+        "name": "the sitting group",
+        "short": "sitting quietly",
+        "label": "Sit",
+        "who": "sat quietly for 20 minutes"
+       }
+      ],
+      "design": "A computer randomly assigned each participant to the walking group or the sitting group.",
+      "procedure": "Each participant came to the lab after work or class, then walked briskly on an indoor track or sat quietly in a lounge for 20 minutes.",
+      "flaw": "the participants knew they were in a study about exercise, which may have changed how they answered."
+     },
+     "cor": {
+      "x": {
+       "name": "weekly exercise",
+       "axis": "Exercise (hours a week)",
+       "range": [
+        0,
+        10
+       ],
+       "more": "exercised more each week",
+       "what": "the hours of exercise each participant logged in a two-week diary, as a weekly average",
+       "dec": 1
+      },
+      "design": "The researchers did not tell anyone how much to exercise; they recorded each participant’s exercise and how they felt, as they were.",
+      "procedure": "For two weeks, each participant kept a daily diary of exercise and filled out short questionnaires at the end.",
+      "flaw": "exercise was only measured, so a third variable such as free time could affect both exercise and stress.",
+      "task": "keep an exercise diary for two weeks and fill out short questionnaires"
+     },
+     "dvs": [
+      {
+       "id": "stress",
+       "name": "stress",
+       "what": "the score on a 10-item stress questionnaire (0 to 40, higher meaning more stress)",
+       "how": "right at the end of the session",
+       "howNear": "the day before the session",
+       "vague": "how stressed participants felt",
+       "near": "each participant’s resting heart rate",
+       "sentence": "Stress was each participant’s score on a 10-item stress questionnaire (0 to 40, higher means more stress), filled out right at the end of the session.",
+       "res": "{g} had a mean stress score of {m}",
+       "more": "reported more stress",
+       "moreInf": "report more stress",
+       "axis": "Mean stress score (0 to 40)",
+       "max": 40,
+       "base": [
+        14,
+        18
+       ],
+       "gap": [
+        4,
+        7
+       ],
+       "nullGap": [
+        0.2,
+        1
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "stress score",
+        "axis": "Stress score (0 to 40)",
+        "range": [
+         4,
+         36
+        ],
+        "up": "report more stress",
+        "down": "report less stress",
+        "dec": 0
+       },
+       "dir": -1,
+       "howCor": "at the end of the two weeks",
+       "howNearCor": "at the start of the two weeks",
+       "sentenceCor": "At the end of the two weeks, each participant filled out a 10-item stress questionnaire (0 to 40, higher means more stress).",
+       "lessInf": "report less stress"
+      },
+      {
+       "id": "mood",
+       "name": "mood",
+       "what": "a rating of current mood from 1 (very bad) to 10 (very good)",
+       "how": "right at the end of the session",
+       "howNear": "before the session began",
+       "vague": "how happy participants were",
+       "near": "how many hours each participant had slept",
+       "sentence": "Mood was each participant’s rating of how they felt right then, from 1 (very bad) to 10 (very good), given right at the end of the session.",
+       "res": "{g} gave a mean mood rating of {m}",
+       "more": "rated their mood higher",
+       "moreInf": "rate their mood higher",
+       "axis": "Mean mood rating (1 to 10)",
+       "max": 10,
+       "base": [
+        5.2,
+        6.0
+       ],
+       "gap": [
+        1.0,
+        1.8
+       ],
+       "nullGap": [
+        0,
+        0.3
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "mood rating",
+        "axis": "Mood rating (1 to 10)",
+        "range": [
+         1,
+         10
+        ],
+        "up": "rate their mood higher",
+        "down": "rate their mood lower",
+        "dec": 1
+       },
+       "dir": 1,
+       "howCor": "at the end of the two weeks",
+       "howNearCor": "at the start of the two weeks",
+       "sentenceCor": "At the end of the two weeks, each participant rated their mood from 1 (very bad) to 10 (very good)."
+      }
+     ]
+    },
+    {
+     "id": "caffeine",
+     "topic": "nervous-system",
+     "title": "Caffeine and reaction time",
+     "intro": "Caffeine may speed up how fast people respond.",
+     "concept": "Stimulants",
+     "samples": [
+      "college",
+      "adults"
+     ],
+     "task": "swallow a capsule that held either caffeine or none and then do computer tasks",
+     "variants": [
+      "support",
+      "null"
+     ],
+     "exp": {
+      "iv": "whether the capsule held caffeine",
+      "ivWhat": "whether a participant swallowed a capsule with 200 mg of caffeine or an identical capsule with none",
+      "groups": [
+       {
+        "name": "the caffeine group",
+        "short": "a caffeine capsule",
+        "label": "Caffeine",
+        "who": "swallowed a capsule with 200 mg of caffeine"
+       },
+       {
+        "name": "the placebo group",
+        "short": "a placebo capsule",
+        "label": "Placebo",
+        "who": "swallowed an identical capsule with no caffeine"
+       }
+      ],
+      "design": "A computer randomly assigned each participant to get a caffeine capsule or an identical placebo capsule; neither the participants nor the person testing them knew which.",
+      "procedure": "Thirty minutes after swallowing the capsule, each participant pressed a key as fast as possible whenever a dot appeared on a screen, for 50 trials.",
+      "flaw": "participants who drink a lot of coffee every day may respond differently from those who drink none."
+     },
+     "cor": {
+      "x": {
+       "name": "daily caffeine",
+       "axis": "Caffeine a day (cups of coffee)",
+       "range": [
+        0,
+        6
+       ],
+       "more": "drank more coffee each day",
+       "what": "the cups of coffee each participant reported drinking on a typical day",
+       "dec": 0
+      },
+      "design": "No one was given caffeine; the researchers asked how much coffee each participant usually drinks and measured reaction time.",
+      "procedure": "Each participant answered a short survey about coffee and then did the same 50-trial reaction task.",
+      "flaw": "coffee use was only measured, so a third variable such as sleep could affect both.",
+      "task": "answer a survey about coffee and do a computer reaction task"
+     },
+     "dvs": [
+      {
+       "id": "rt",
+       "name": "reaction time",
+       "what": "the mean number of milliseconds between a dot appearing and the key press, over 50 trials",
+       "how": "30 minutes after the capsule",
+       "howNear": "before the capsule",
+       "vague": "how alert participants were",
+       "near": "how awake participants said they felt",
+       "sentence": "Reaction time was the mean number of milliseconds from each dot’s appearance to the key press, over 50 trials.",
+       "res": "{g} had a mean reaction time of {m} milliseconds",
+       "more": "had slower reaction times",
+       "moreInf": "have slower reaction times",
+       "axis": "Mean reaction time (milliseconds)",
+       "max": 600,
+       "base": [
+        300,
+        330
+       ],
+       "gap": [
+        25,
+        45
+       ],
+       "nullGap": [
+        1,
+        6
+       ],
+       "dec": 0,
+       "hi": 1,
+       "y": {
+        "name": "reaction time",
+        "axis": "Reaction time (milliseconds)",
+        "range": [
+         240,
+         420
+        ],
+        "up": "have slower reaction times",
+        "down": "have faster reaction times",
+        "dec": 0
+       },
+       "dir": -1,
+       "howCor": "right after the survey",
+       "howNearCor": "a week before the survey",
+       "sentenceCor": "Right after the survey, reaction time was measured as the mean number of milliseconds from each dot’s appearance to the key press, over 50 trials.",
+       "lessInf": "have faster reaction times"
+      }
+     ]
+    },
+    {
+     "id": "nature-walk",
+     "topic": "thinking",
+     "title": "A walk in a park and attention",
+     "intro": "Time in nature may refresh the ability to focus.",
+     "concept": "Selective attention",
+     "samples": [
+      "college",
+      "adults",
+      "older"
+     ],
+     "task": "take a 30-minute walk and do short memory and attention tasks",
+     "exp": {
+      "iv": "where participants walked",
+      "ivWhat": "whether a participant walked for 30 minutes in a park or along a busy city street",
+      "groups": [
+       {
+        "name": "the park group",
+        "short": "a park walk",
+        "label": "Park",
+        "who": "walked for 30 minutes in a park"
+       },
+       {
+        "name": "the street group",
+        "short": "a city-street walk",
+        "label": "Street",
+        "who": "walked for 30 minutes along a busy street"
+       }
+      ],
+      "design": "Participants were randomly assigned, by a computer, to walk in a park or along a busy city street.",
+      "procedure": "Each participant walked a marked 30-minute route with a GPS watch, then did an attention task in a quiet room.",
+      "flaw": "the weather changed from day to day during the study."
+     },
+     "cor": {
+      "x": {
+       "name": "time outdoors",
+       "axis": "Time in green spaces (hours a week)",
+       "range": [
+        0,
+        12
+       ],
+       "more": "spent more time in green spaces",
+       "what": "the hours a week each participant spent in parks or other green spaces, from a phone location app",
+       "dec": 0
+      },
+      "design": "Nobody was sent outdoors: the researchers recorded how much time each participant already spent in green spaces and measured attention.",
+      "procedure": "A phone app recorded time in green spaces for two weeks; then each participant did the same attention task.",
+      "flaw": "time outdoors was only measured, so a third variable such as free time could affect both.",
+      "task": "let a phone app record their time in green spaces for two weeks and do attention tasks"
+     },
+     "dvs": [
+      {
+       "id": "span",
+       "name": "attention",
+       "what": "the longest string of digits a participant could repeat back in reverse order",
+       "how": "right after the walk",
+       "howNear": "before the walk",
+       "vague": "how focused participants felt",
+       "near": "how far each participant walked",
+       "sentence": "Attention was measured as the longest string of digits each participant could repeat back in reverse order, tested right after the walk.",
+       "res": "{g} repeated a mean of {m} digits backward",
+       "more": "repeated more digits backward",
+       "moreInf": "repeat more digits backward",
+       "axis": "Mean digits repeated backward",
+       "max": 10,
+       "base": [
+        4.8,
+        5.4
+       ],
+       "gap": [
+        0.8,
+        1.4
+       ],
+       "nullGap": [
+        0,
+        0.2
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "backward digit span",
+        "axis": "Digits repeated backward",
+        "range": [
+         2,
+         9
+        ],
+        "up": "repeat more digits backward",
+        "down": "repeat fewer digits backward",
+        "dec": 0
+       },
+       "dir": 1,
+       "howCor": "at the end of the two weeks",
+       "howNearCor": "at the start of the two weeks",
+       "sentenceCor": "At the end of the two weeks, attention was measured as the longest string of digits each participant could repeat back in reverse order."
+      },
+      {
+       "id": "errors",
+       "name": "attention errors",
+       "what": "the number of mistakes on a 5-minute task of crossing out every letter K on a page of letters",
+       "how": "right after the walk",
+       "howNear": "a day after the walk",
+       "vague": "how distracted participants were",
+       "near": "how much participants enjoyed the walk",
+       "sentence": "Attention errors were the number of mistakes (missed or wrong letters) on a 5-minute task of crossing out every letter K, right after the walk.",
+       "res": "{g} made a mean of {m} errors",
+       "more": "made more errors",
+       "moreInf": "make more errors",
+       "axis": "Mean errors on the letter task",
+       "max": 40,
+       "base": [
+        9,
+        12
+       ],
+       "gap": [
+        3,
+        5
+       ],
+       "nullGap": [
+        0.1,
+        0.8
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "errors on the letter task",
+        "axis": "Errors on the letter task",
+        "range": [
+         2,
+         26
+        ],
+        "up": "make more errors",
+        "down": "make fewer errors",
+        "dec": 0
+       },
+       "dir": -1,
+       "howCor": "at the end of the two weeks",
+       "howNearCor": "at the start of the two weeks",
+       "sentenceCor": "At the end of the two weeks, attention errors were counted as the mistakes on a 5-minute task of crossing out every letter K.",
+       "lessInf": "make fewer errors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen-social",
+   "topic": "research-methods",
+   "factory": true,
+   "title": "Invented studies: people and feelings",
+   "templates": [
+    {
+     "id": "social-media",
+     "topic": "positive-psychology",
+     "title": "Social media and loneliness",
+     "intro": "Hours spent scrolling may crowd out time with people face to face.",
+     "concept": "The need to belong",
+     "samples": [
+      "college",
+      "adults"
+     ],
+     "task": "follow a social media plan for two weeks and fill out questionnaires",
+     "exp": {
+      "iv": "how much participants used social media",
+      "ivWhat": "whether a participant limited social media to 30 minutes a day or used it as usual for two weeks",
+      "groups": [
+       {
+        "name": "the limit group",
+        "short": "a 30-minute daily limit",
+        "label": "Limit",
+        "who": "limited social media to 30 minutes a day"
+       },
+       {
+        "name": "the usual-use group",
+        "short": "usual use",
+        "label": "Usual use",
+        "who": "used social media as usual"
+       }
+      ],
+      "design": "Participants were randomly assigned by a computer to the limit group or the usual-use group.",
+      "procedure": "For two weeks, the limit group’s phones locked social media apps after 30 minutes a day; the usual-use group kept using them as before.",
+      "flaw": "the two weeks fell during exams, which may have changed how lonely people felt."
+     },
+     "cor": {
+      "x": {
+       "name": "daily social media use",
+       "axis": "Social media (hours a day)",
+       "range": [
+        0,
+        8
+       ],
+       "more": "used social media more each day",
+       "what": "the hours a day of social media use recorded by each participant’s phone",
+       "dec": 1
+      },
+      "design": "No one’s use was changed; the researchers recorded how much each participant already used social media and how lonely each felt.",
+      "procedure": "Each participant shared two weeks of phone screen-time records and filled out a loneliness scale.",
+      "flaw": "use was only measured, so lonely people may simply scroll more, or a third variable could drive both.",
+      "task": "share two weeks of phone screen-time records and fill out questionnaires"
+     },
+     "dvs": [
+      {
+       "id": "lonely",
+       "name": "loneliness",
+       "what": "the score on a 20-item loneliness scale (20 to 80, higher meaning lonelier)",
+       "how": "at the end of the two weeks",
+       "howNear": "at the start of the two weeks",
+       "vague": "how lonely participants felt",
+       "near": "how many friends each participant had online",
+       "sentence": "At the end of the two weeks, each participant filled out a 20-item loneliness scale (20 to 80, higher means lonelier).",
+       "res": "{g} had a mean loneliness score of {m}",
+       "more": "reported more loneliness",
+       "moreInf": "report more loneliness",
+       "axis": "Mean loneliness score (20 to 80)",
+       "max": 80,
+       "base": [
+        38,
+        44
+       ],
+       "gap": [
+        5,
+        9
+       ],
+       "nullGap": [
+        0.2,
+        1.2
+       ],
+       "dec": 1,
+       "hi": 1,
+       "y": {
+        "name": "loneliness score",
+        "axis": "Loneliness score (20 to 80)",
+        "range": [
+         22,
+         78
+        ],
+        "up": "report more loneliness",
+        "down": "report less loneliness",
+        "dec": 0
+       },
+       "dir": 1,
+       "lessInf": "report less loneliness"
+      },
+      {
+       "id": "wellbeing",
+       "name": "well-being",
+       "what": "a rating of life satisfaction from 1 (not at all satisfied) to 7 (very satisfied)",
+       "how": "at the end of the two weeks",
+       "howNear": "one month before the study",
+       "vague": "how good participants felt about life",
+       "near": "how often participants posted photos",
+       "sentence": "At the end of the two weeks, each participant rated how satisfied they were with life from 1 (not at all) to 7 (very).",
+       "res": "{g} gave a mean satisfaction rating of {m}",
+       "more": "rated their life satisfaction higher",
+       "moreInf": "rate their life satisfaction higher",
+       "axis": "Mean life satisfaction (1 to 7)",
+       "max": 7,
+       "base": [
+        3.8,
+        4.4
+       ],
+       "gap": [
+        0.6,
+        1.0
+       ],
+       "nullGap": [
+        0,
+        0.2
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "life satisfaction",
+        "axis": "Life satisfaction (1 to 7)",
+        "range": [
+         1,
+         7
+        ],
+        "up": "rate their life satisfaction higher",
+        "down": "rate their life satisfaction lower",
+        "dec": 1
+       },
+       "dir": -1
+      }
+     ]
+    },
+    {
+     "id": "bystander",
+     "topic": "social-situations",
+     "title": "Other people nearby in an emergency",
+     "intro": "People may be slower to help when others are around.",
+     "concept": "Diffusion of responsibility",
+     "samples": [
+      "college",
+      "adults"
+     ],
+     "task": "fill out questionnaires in a waiting room",
+     "deceive": true,
+     "debrief": "After the session, the researchers told each participant that the emergency was staged and explained the real purpose of the study.",
+     "exp": {
+      "iv": "how many other people were in the room",
+      "ivWhat": "whether a participant waited alone or with three other people who were secretly part of the study",
+      "groups": [
+       {
+        "name": "the group condition",
+        "short": "three others present",
+        "label": "With others",
+        "who": "waited with three other people"
+       },
+       {
+        "name": "the alone condition",
+        "short": "being alone",
+        "label": "Alone",
+        "who": "waited alone"
+       }
+      ],
+      "design": "Each participant was randomly assigned, by a coin flip, to wait alone or with three others who were secretly working with the researchers and stayed calm.",
+      "procedure": "While participants filled out questionnaires, a recording of a person falling and calling for help played from the next room.",
+      "flaw": "the emergency was a recording, so real emergencies may differ."
+     },
+     "dvs": [
+      {
+       "id": "secs",
+       "name": "helping",
+       "what": "the number of seconds until a person stepped in to help",
+       "how": "timed from the moment of the emergency",
+       "howNear": "timed from the start of the session",
+       "vague": "how helpful people were",
+       "near": "how kind people said they were on a questionnaire",
+       "sentence": "Helping was timed as the number of seconds from the moment the help was needed until a person stepped in.",
+       "res": "{g} took a mean of {m} seconds to help",
+       "more": "took longer to help",
+       "moreInf": "take longer to help",
+       "axis": "Mean seconds until help",
+       "max": 180,
+       "base": [
+        30,
+        45
+       ],
+       "gap": [
+        30,
+        60
+       ],
+       "nullGap": [
+        1,
+        5
+       ],
+       "dec": 0,
+       "hi": 0
+      }
+     ]
+    },
+    {
+     "id": "foot-door",
+     "topic": "attitudes",
+     "title": "A small request first",
+     "intro": "Agreeing to a small request may make people agree to a bigger one.",
+     "concept": "The foot-in-the-door phenomenon",
+     "samples": [
+      "adults",
+      "college"
+     ],
+     "task": "answer a phone call from a volunteer group",
+     "deceive": true,
+     "debrief": "Afterward, each participant was told that the calls were part of a study, that no one would really be asked to volunteer, and why.",
+     "exp": {
+      "iv": "whether people were first asked a small favor",
+      "ivWhat": "whether a participant was first asked to answer three quick survey questions before the big request",
+      "groups": [
+       {
+        "name": "the small-request group",
+        "short": "a small request first",
+        "label": "Small first",
+        "who": "were first asked three quick survey questions"
+       },
+       {
+        "name": "the big-request-only group",
+        "short": "only the big request",
+        "label": "Big only",
+        "who": "heard only the big request"
+       }
+      ],
+      "design": "People who signed up for a community panel were randomly assigned, by a computer, to hear a small request first or only the big request.",
+      "procedure": "A caller asked each person to volunteer time at a food bank; the small-request group had first been asked three quick survey questions a few days earlier.",
+      "flaw": "the same caller made every call and knew each person’s group."
+     },
+     "dvs": [
+      {
+       "id": "minutes",
+       "name": "helping",
+       "what": "the number of minutes of volunteer time the person agreed to give",
+       "how": "on the second call",
+       "howNear": "on the first call",
+       "vague": "how helpful the people were",
+       "near": "how much people said they liked food banks",
+       "sentence": "Helping was the number of minutes of volunteer time each person agreed to give on the second call.",
+       "res": "{g} agreed to give a mean of {m} minutes",
+       "more": "agreed to give more minutes",
+       "moreInf": "agree to give more minutes",
+       "axis": "Mean minutes agreed to volunteer",
+       "max": 120,
+       "base": [
+        20,
+        30
+       ],
+       "gap": [
+        20,
+        35
+       ],
+       "nullGap": [
+        0,
+        4
+       ],
+       "dec": 0,
+       "hi": 0
+      }
+     ]
+    },
+    {
+     "id": "gratitude",
+     "topic": "positive-psychology",
+     "title": "Writing down good things",
+     "intro": "Noticing what goes well may make people happier.",
+     "concept": "Positive psychology",
+     "samples": [
+      "college",
+      "adults",
+      "teens"
+     ],
+     "task": "write a few short sentences each evening for two weeks",
+     "exp": {
+      "iv": "what participants wrote each evening",
+      "ivWhat": "whether a participant wrote three things they were grateful for or three things that happened that day",
+      "groups": [
+       {
+        "name": "the gratitude group",
+        "short": "gratitude lists",
+        "label": "Gratitude",
+        "who": "wrote three things they were grateful for each evening"
+       },
+       {
+        "name": "the events group",
+        "short": "lists of events",
+        "label": "Events",
+        "who": "wrote three things that happened each evening"
+       }
+      ],
+      "design": "Participants were randomly assigned by a coin flip to the gratitude group or the events group.",
+      "procedure": "Every evening for two weeks, each participant wrote three short sentences in an online journal, following their group’s instructions.",
+      "flaw": "participants who wrote gratitude lists may have guessed the purpose of the study."
+     },
+     "cor": {
+      "x": {
+       "name": "gratitude journaling",
+       "axis": "Gratitude entries in a month",
+       "range": [
+        0,
+        30
+       ],
+       "more": "wrote more gratitude entries",
+       "what": "the number of gratitude entries each participant wrote in a journaling app in one month",
+       "dec": 0
+      },
+      "design": "No one was asked to journal: the researchers counted entries in a journaling app that participants already used and measured life satisfaction.",
+      "procedure": "Each participant shared one month of app records and filled out a life satisfaction scale.",
+      "flaw": "journaling was only measured, so happier people may simply write more entries.",
+      "task": "share a month of journaling-app records and fill out a questionnaire"
+     },
+     "dvs": [
+      {
+       "id": "swls",
+       "name": "life satisfaction",
+       "what": "the score on a 5-item life satisfaction scale (5 to 35, higher meaning more satisfied)",
+       "how": "at the end of the two weeks",
+       "howNear": "at the start of the two weeks",
+       "vague": "how happy participants were",
+       "near": "how many friends participants had",
+       "sentence": "At the end, each participant filled out a 5-item life satisfaction scale (5 to 35, higher means more satisfied).",
+       "res": "{g} had a mean life satisfaction score of {m}",
+       "more": "reported more life satisfaction",
+       "moreInf": "report more life satisfaction",
+       "axis": "Mean life satisfaction (5 to 35)",
+       "max": 35,
+       "base": [
+        20,
+        23
+       ],
+       "gap": [
+        2.5,
+        4.5
+       ],
+       "nullGap": [
+        0.1,
+        0.7
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "life satisfaction score",
+        "axis": "Life satisfaction (5 to 35)",
+        "range": [
+         6,
+         35
+        ],
+        "up": "report more life satisfaction",
+        "down": "report less life satisfaction",
+        "dec": 0
+       },
+       "dir": 1,
+       "howCor": "at the end of the month",
+       "howNearCor": "a year before the study",
+       "sentenceCor": "At the end of the month, each participant filled out a 5-item life satisfaction scale (5 to 35, higher means more satisfied)."
+      },
+      {
+       "id": "happy",
+       "name": "happiness",
+       "what": "a rating of how happy the participant felt that day, from 1 (not at all) to 10 (extremely)",
+       "how": "averaged over the last three days",
+       "howNear": "on the first day only",
+       "vague": "how cheerful participants seemed",
+       "near": "how much participants slept",
+       "sentence": "Each evening, participants also rated how happy they felt that day from 1 (not at all) to 10 (extremely); happiness was the mean of the last three days.",
+       "res": "{g} gave a mean happiness rating of {m}",
+       "more": "rated themselves happier",
+       "moreInf": "rate themselves happier",
+       "axis": "Mean happiness rating (1 to 10)",
+       "max": 10,
+       "base": [
+        5.6,
+        6.2
+       ],
+       "gap": [
+        0.8,
+        1.4
+       ],
+       "nullGap": [
+        0,
+        0.2
+       ],
+       "dec": 1,
+       "hi": 0,
+       "y": {
+        "name": "happiness rating",
+        "axis": "Happiness rating (1 to 10)",
+        "range": [
+         1,
+         10
+        ],
+        "up": "rate themselves happier",
+        "down": "rate themselves less happy",
+        "dec": 1
+       },
+       "dir": 1,
+       "noCor": true
+      }
+     ]
+    },
+    {
+     "id": "lunch-phones",
+     "topic": "social-situations",
+     "title": "Phones on the lunch table",
+     "intro": "A phone on the table may pull attention away from the people sitting there.",
+     "concept": "Social facilitation",
+     "samples": [
+      "college"
+     ],
+     "task": "be observed at lunch",
+     "nat": {
+      "iv": "whether a student had a phone out on the table",
+      "ivWhat": "whether a student had a phone out on the table or not during lunch",
+      "groups": [
+       {
+        "name": "the students with a phone on the table",
+        "short": "a phone on the table",
+        "label": "Phone out",
+        "who": "ate with a phone on the table"
+       },
+       {
+        "name": "the students without a phone out",
+        "short": "no phone out",
+        "label": "No phone",
+        "who": "ate without a phone out"
+       }
+      ],
+      "design": "No one was asked to do anything: trained observers recorded students eating lunch as they normally do, noting whether each had a phone out on the table.",
+      "procedure": "Over two weeks, observers sat at nearby tables in a campus dining hall and timed how long each student they watched spent talking with tablemates during a 20-minute lunch.",
+      "flaw": "students who keep a phone out may be less outgoing to begin with.",
+      "public": true,
+      "pubWho": "students eating lunch in a dining hall at {where}"
+     },
+     "dvs": [
+      {
+       "id": "talk",
+       "name": "conversation",
+       "what": "the number of minutes a student spent talking with tablemates during a 20-minute lunch",
+       "how": "timed by an observer at a nearby table",
+       "howNear": "reported by the student afterward",
+       "vague": "how social the students were",
+       "near": "how many friends each student had",
+       "sentence": "Conversation was the number of minutes each student spent talking with tablemates during a 20-minute lunch, timed by an observer at a nearby table.",
+       "res": "{g} talked for a mean of {m} minutes",
+       "more": "talked longer",
+       "moreInf": "talk longer",
+       "lessInf": "talk less",
+       "axis": "Mean minutes talking (of 20)",
+       "max": 20,
+       "base": [
+        8.0,
+        9.5
+       ],
+       "gap": [
+        2.0,
+        3.5
+       ],
+       "nullGap": [
+        0,
+        0.4
+       ],
+       "dec": 1,
+       "hi": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen-kids",
+   "topic": "development-methods",
+   "factory": true,
+   "title": "Invented studies: children",
+   "templates": [
+    {
+     "id": "model-play",
+     "topic": "social-cognitive-learning",
+     "title": "Watching an adult play",
+     "intro": "Children may copy what they see adults do.",
+     "concept": "Observational learning",
+     "samples": [
+      "young"
+     ],
+     "task": "watch a short video of an adult playing and then play in a toy room",
+     "exp": {
+      "iv": "what the adult in the video did",
+      "ivWhat": "whether a child watched a video of an adult hitting and kicking a large inflatable doll or playing quietly with blocks",
+      "groups": [
+       {
+        "name": "the hitting-video group",
+        "short": "the hitting video",
+        "label": "Hitting video",
+        "who": "watched an adult hit and kick the doll"
+       },
+       {
+        "name": "the quiet-video group",
+        "short": "the quiet-play video",
+        "label": "Quiet video",
+        "who": "watched an adult play quietly with blocks"
+       }
+      ],
+      "design": "Each child was randomly assigned, by drawing a card, to watch the hitting video or the quiet-play video.",
+      "procedure": "Each child watched a 5-minute video, then played alone for 10 minutes in a room with the same doll, blocks and other toys while observers watched through a one-way window.",
+      "flaw": "the observers knew which video each child had seen."
+     },
+     "dvs": [
+      {
+       "id": "hits",
+       "name": "aggressive play",
+       "what": "the number of times a child hit or kicked the doll",
+       "how": "during the 10 minutes of play",
+       "howNear": "during the video",
+       "vague": "how aggressive the children were",
+       "near": "how many toys each child touched",
+       "sentence": "Observers counted the number of times each child hit or kicked the doll during the 10 minutes of play.",
+       "res": "{g} hit or kicked the doll a mean of {m} times",
+       "more": "hit or kicked the doll more often",
+       "moreInf": "hit or kick the doll more often",
+       "axis": "Mean hits and kicks",
+       "max": 40,
+       "base": [
+        2,
+        4
+       ],
+       "gap": [
+        6,
+        10
+       ],
+       "nullGap": [
+        0,
+        1
+       ],
+       "dec": 0,
+       "hi": 0
+      },
+      {
+       "id": "copied",
+       "name": "imitation",
+       "what": "the number of the adult’s exact actions with the doll that the child repeated",
+       "how": "during the 10 minutes of play",
+       "howNear": "the next day at home",
+       "vague": "how much the children copied the adult",
+       "near": "how long each child watched the screen",
+       "sentence": "Observers counted the number of the adult’s exact actions with the doll (such as a sideways kick) that each child repeated during play.",
+       "res": "{g} repeated a mean of {m} of the adult’s actions",
+       "more": "repeated more of the adult’s actions",
+       "moreInf": "repeat more of the adult’s actions",
+       "axis": "Mean actions repeated",
+       "max": 12,
+       "base": [
+        0.5,
+        1.2
+       ],
+       "gap": [
+        2.5,
+        4.0
+       ],
+       "nullGap": [
+        0,
+        0.4
+       ],
+       "dec": 1,
+       "hi": 0
+      }
+     ]
+    },
+    {
+     "id": "sharing",
+     "topic": "social-emotional-development",
+     "title": "Sharing toys at preschool",
+     "intro": "Children may share more when an adult is close by.",
+     "concept": "Prosocial behavior",
+     "samples": [
+      "young"
+     ],
+     "task": "be observed during free play at preschool",
+     "nat": {
+      "iv": "whether a teacher was nearby",
+      "ivWhat": "whether the classroom’s teacher usually sat with the children or across the room during free play",
+      "groups": [
+       {
+        "name": "the children in teacher-nearby classrooms",
+        "short": "a teacher sitting nearby",
+        "label": "Teacher near",
+        "who": "were in classrooms where the teacher sat with them"
+       },
+       {
+        "name": "the children in teacher-away classrooms",
+        "short": "a teacher across the room",
+        "label": "Teacher away",
+        "who": "were in classrooms where the teacher sat across the room"
+       }
+      ],
+      "design": "Nothing was changed and no child or classroom was assigned to anything: observers recorded ordinary free play in classrooms where the teacher already sat with the children or across the room.",
+      "procedure": "Over four weeks, observers sat quietly in the corner of eight classrooms during free play; in four, the teacher usually sat with the children, and in the other four, at a desk across the room. They recorded every time a child offered a toy to another child, in 30-minute blocks.",
+      "flaw": "teachers who sit with children may differ in other ways, such as how they set up the room."
+     },
+     "dvs": [
+      {
+       "id": "share",
+       "name": "sharing",
+       "what": "the number of times a child offered a toy to another child in a 30-minute block of free play, averaged over the blocks",
+       "how": "during free play",
+       "howNear": "during snack time",
+       "vague": "how generous the children were",
+       "near": "how many toys were in the room",
+       "sentence": "Sharing was counted as the number of times a child offered a toy to another child in each 30-minute block of free play.",
+       "res": "{g} made a mean of {m} offers per block",
+       "more": "had more offers of toys",
+       "moreInf": "have more offers of toys",
+       "axis": "Mean toy offers per block",
+       "max": 20,
+       "base": [
+        3.0,
+        4.0
+       ],
+       "gap": [
+        1.5,
+        2.5
+       ],
+       "nullGap": [
+        0,
+        0.3
+       ],
+       "dec": 1,
+       "hi": 0
+      }
+     ]
+    },
+    {
+     "id": "praise",
+     "topic": "motivation",
+     "title": "Praise for effort and trying hard things",
+     "intro": "The kind of praise children hear may change how they handle challenges.",
+     "concept": "Intrinsic motivation",
+     "samples": [
+      "kids"
+     ],
+     "task": "solve picture puzzles and hear a short comment from the researcher",
+     "exp": {
+      "iv": "the kind of praise children heard",
+      "ivWhat": "whether a child was praised for working hard or for being smart after the first puzzles",
+      "groups": [
+       {
+        "name": "the effort-praise group",
+        "short": "praise for effort",
+        "label": "Effort praise",
+        "who": "were praised for working hard"
+       },
+       {
+        "name": "the ability-praise group",
+        "short": "praise for being smart",
+        "label": "Smart praise",
+        "who": "were praised for being smart"
+       }
+      ],
+      "design": "Children were randomly assigned, by drawing names from a hat, to hear praise for effort or praise for being smart.",
+      "procedure": "Each child solved 10 picture puzzles; the researcher then said either “You worked really hard” or “You are really smart,” and offered a set of harder puzzles.",
+      "flaw": "the same researcher gave the praise and timed the children and knew each child’s group."
+     },
+     "dvs": [
+      {
+       "id": "persist",
+       "name": "persistence",
+       "what": "the number of minutes a child kept working on a very hard puzzle before stopping",
+       "how": "during the second set of puzzles",
+       "howNear": "during the first set of puzzles",
+       "vague": "how hard the children tried",
+       "near": "how much the children liked puzzles",
+       "sentence": "Persistence was the number of minutes each child kept working on a very hard puzzle before choosing to stop (up to 15 minutes).",
+       "res": "{g} kept working for a mean of {m} minutes",
+       "more": "kept working longer",
+       "moreInf": "keep working longer",
+       "axis": "Mean minutes kept working",
+       "max": 15,
+       "base": [
+        4.5,
+        6.0
+       ],
+       "gap": [
+        2.0,
+        3.5
+       ],
+       "nullGap": [
+        0,
+        0.4
+       ],
+       "dec": 1,
+       "hi": 0
+      },
+      {
+       "id": "solved",
+       "name": "puzzle success",
+       "what": "the number of harder puzzles solved out of 10",
+       "how": "in the second set of puzzles",
+       "howNear": "in the first set of puzzles",
+       "vague": "how well the children did",
+       "near": "each child’s grade in math",
+       "sentence": "Success was the number of harder puzzles (out of 10) each child solved in the second set.",
+       "res": "{g} solved a mean of {m} harder puzzles",
+       "more": "solved more puzzles",
+       "moreInf": "solve more puzzles",
+       "axis": "Mean harder puzzles solved (of 10)",
+       "max": 10,
+       "base": [
+        3.5,
+        4.5
+       ],
+       "gap": [
+        1.2,
+        2.0
+       ],
+       "nullGap": [
+        0,
+        0.3
+       ],
+       "dec": 1,
+       "hi": 0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
