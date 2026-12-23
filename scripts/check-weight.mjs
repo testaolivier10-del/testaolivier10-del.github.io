@@ -1264,6 +1264,14 @@ const DATA_BUDGETS = [
      the wider tables (substrates, rings, reagents) and the rules that keep the combinations real; 37 is that plus the
      usual tenth and room for a few more tables. */
   ['ochem/assets/tools/arrow-pusher-mechs.js', 37],
+  /* The Reagent Roadmap's written examples (review ochem3, 2026-12-23): the start molecule and real product of
+     every road one carbon skeleton cannot say ("1-bromobutane + Mg, CO₂ gives pentanoic acid"), and the 123
+     regio and stereo problems of "Which way does it go?". Measured 10.0 KB gzipped; 12 is that plus the usual
+     tenth. A new road or a new regio call is a line or two. */
+  ['ochem/assets/tools/reagent-roadmap-examples.js', 12],
+  /* The Synthesis Trainer's ordering problems (same review): 104 pairs where both orders react and only one
+     makes the target, written from templates. Measured 3.3 KB gzipped. */
+  ['ochem/assets/tools/synthesis-order.js', 5],
 ];
 
 const REF_RE = /(?:href|src)="([^"]+)"/g;

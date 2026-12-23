@@ -147,7 +147,7 @@ day count. Page paths are from the site root; scripts are the tool's own files u
 | 66 | APES dose-response | `environmental-science/tools/dose-response.html` | `tools/dose-response.js`, `tools/math/dose-response.js` | Premium | P | 7 | 7 | 6 | 7 |
 | 67 | APES energy-chain | `environmental-science/tools/energy-chain.html` | `tools/energy-chain.js`, `tools/math/energy-chain.js` | Premium | P | 7 | 7 | 6 | 7 |
 | 68 | APES calculation-studio | `environmental-science/tools/calculation-studio.html` | `tools/calculation-studio.js`, `tools/math/calculation-studio.js` | Free | C | 7 | 7 | 5 | 7 |
-| 69 | Ochem reagent-roadmap † | `ochem/tools/reagent-roadmap.html` | `tools/reagent-roadmap.js`, `tools/reagent-roadmap-data.js`, `tools/synthesis-data.js` | Premium | F | 6 | 132 | 24 | 629 |
+| 69 | Ochem reagent-roadmap † (v2 2026-12-23) | `ochem/tools/reagent-roadmap.html` | `tools/reagent-roadmap.js`, `tools/reagent-roadmap-data.js`, `tools/synthesis-data.js` | Premium | F | 6 | 132 | 24 | 629 |
 | 70 | A&P calculators | `anatomy-physiology/tools/calculators.html` | `tools/calculators.js` | Free | C | 6 | 23 | 12 | 1926 |
 | 71 | A&P word-roots | `anatomy-physiology/tools/word-roots.html` | `tools/word-roots.js` | Free | M | 6 | 20 | 10 | 38 |
 | 72 | AP Chem ice-table-drills | `chem/tools/ice-table-drills.html` | `tools/ice-table-drills.js` | Free | P | 6 | 17 | 8 | 74 |
@@ -181,7 +181,7 @@ day count. Page paths are from the site root; scripts are the tool's own files u
 | 100 | AP Stats design-randomizer | `statistics/tools/design-randomizer.html` | `tools/design-randomizer.js`, `tools/math/design-randomizer.js` | Premium | P | 5 | 5 | 5 | 5 |
 | 101 | AP Macro indicators-lab | `macroeconomics/tools/indicators-lab.html` | `tools/indicators-lab.js`, `tools/math/indicators-lab.js` | Free | C | 5 | 5 | 4 | 5 |
 | 102 | AP Macro ppc-trade | `macroeconomics/tools/ppc-trade.html` | `tools/ppc-trade.js`, `tools/math/ppc-trade.js` | Free | E | 5 | 5 | 4 | 5 |
-| 103 | Ochem synthesis † | `ochem/tools/synthesis.html` | `tools/synthesis.js`, `tools/reagent-roadmap-data.js`, `tools/synthesis-data.js` | Premium | F | 5 | 5 | 4 | 331 |
+| 103 | Ochem synthesis † (v2 2026-12-23) | `ochem/tools/synthesis.html` | `tools/synthesis.js`, `tools/reagent-roadmap-data.js`, `tools/synthesis-data.js` | Premium | F | 5 | 5 | 4 | 331 |
 | 104 | AP Precalc symbolic-steps | `precalculus/tools/symbolic-steps.html` | `tools/symbolic-steps.js`, `tools/math/symbolic-steps.js` | Premium | C | 5 | 5 | 3 | 5 |
 | 105 | AP Chem buffer-drills † | `chem/tools/buffer-drills.html` | `tools/buffer-drills.js` | Premium | P | 4 | 40 | 10 | 485 |
 | 106 | NREMT formulary | `nremt/formulary.html` | `formulary-cards.js`, `formulary-drill.js` | Free | M | 4 | 17 | 11 | 17 |

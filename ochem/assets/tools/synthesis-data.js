@@ -25,8 +25,19 @@
        via   only when the last step was one of these reactions (reaction
              ids, or the id before the '.' of an expanded one)
        after only when the step before started from one of these patterns
+       join  for the product of a step that fastens a second molecule on
+             (`final` in the roadmap data): the reactions that make THIS
+             molecule. A `final` step finds only an entry that names it here
+             (or in `via`); any other entry would be the wrong molecule (the
+             acetamide of propan-1-amine is N-propylacetamide, never
+             propanamide), so with none the step is not offered.
+       f2    a second structure, drawn beside the first, when the name is two
+             molecules (a mixture, or a reaction that gives two products)
      The first entry that fits is the molecule. Entries with `via` come
      first, so the exception wins over the rule.
+
+   `benchStart` names the group the Explore bench opens on, where the first
+   group with a drawing would leave nothing on the shelf (pentane).
 
    `ban` names reactions that the graph allows for a general group but that
    this skeleton cannot do, each with the reason a student is given:
@@ -85,7 +96,7 @@
     { g: 'ether', via: ['oh-ether'], after: ['*'], name: '2-methoxypropane', f: '(CH3)2CHOCH3' },
     { g: 'ether', via: ['ene-ether'], name: '2-methoxypropane', f: '(CH3)2CHOCH3' },
     { g: 'ether', via: ['oh-ether'], name: '1-methoxypropane', f: 'CH3CH2CH2OCH3' },
-    { g: 'ether', name: 'an ether of propanol', text: 'C₃H₇–O–R′' }
+    { g: 'ether', join: ['oh-ether', 'rx1-ether', 'ene-ether'], name: 'an ether of propanol', text: 'C₃H₇–O–R′' }
   ]};
 
   F.C4 = { id: 'C4', name: 'butane skeleton', mols: [
@@ -96,6 +107,9 @@
     { g: 'alcohol-2', name: 'butan-2-ol', f: 'CH3CH(OH)CH2CH3' },
     // Hofmann elimination takes the less substituted alkene.
     { g: 'alkene', p: 'mono', via: ['amn-hofmann'], name: 'but-1-ene', f: 'CH2=CHCH2CH3' },
+    // Lindlar and Na/NH₃ on but-2-yne: the cis and the trans alkene (review ochem3, should fix 3).
+    { g: 'alkene', p: '12', via: ['yne-lindlar'], name: 'cis-but-2-ene', stereo: 'cis', f: 'CH3CH=CHCH3' },
+    { g: 'alkene', p: '12', via: ['yne-na'], name: 'trans-but-2-ene', stereo: 'trans', f: 'CH3CH=CHCH3' },
     { g: 'alkene', p: '12', name: 'but-2-ene', f: 'CH3CH=CHCH3' },
     { g: 'alkene', p: 'mono', name: 'but-1-ene', f: 'CH2=CHCH2CH3' },
     { g: 'alkyne', p: 'internal', name: 'but-2-yne', f: 'CH3C#CCH3' },
@@ -131,7 +145,7 @@
     { g: 'amide', p: 'b1', name: '2-methylpropanamide', f: '(CH3)2CHCONH2' },
     { g: 'nitrile', p: 'b1', name: '2-methylpropanenitrile', f: '(CH3)2CHCN' },
     { g: 'amine', p: 'b1', name: '2-methylpropan-1-amine', f: '(CH3)2CHCH2NH2' },
-    { g: 'ether', name: 'an ether', text: 'C₄H₉–O–R′' }
+    { g: 'ether', join: ['oh-ether', 'rx1-ether', 'ene-ether'], name: 'an ether', text: 'C₄H₉–O–R′' }
   ]};
 
   var RING_ALKYNE = 'A six-membered ring has no room for a C≡C: the two carbons of a triple bond and their neighbors need a straight line, 180°.';
@@ -146,7 +160,7 @@
     { g: 'diol', via: ['ene-oso4'], name: 'cis-cyclohexane-1,2-diol', stereo: 'cis', f: { n: 6, subs: { 0: 'OH', 1: 'OH' } } },
     { g: 'diol', via: ['epox-open'], name: 'trans-cyclohexane-1,2-diol', stereo: 'trans', f: { n: 6, subs: { 0: 'OH', 1: 'OH' } } },
     { g: 'amine', p: 'sec', name: 'cyclohexanamine', f: { n: 6, subs: { 0: 'NH2' } } },
-    { g: 'ether', name: 'a cyclohexyl ether', text: 'C₆H₁₁–O–R′' }
+    { g: 'ether', join: ['oh-ether', 'ene-ether'], name: 'a cyclohexyl ether', text: 'C₆H₁₁–O–R′' }
   ]};
 
   var BIRCH = 'Birch reduction gives 1,4-cyclohexadiene: the ring stops being aromatic, and nothing in the course takes it back to a substituted benzene.';
@@ -157,10 +171,10 @@
     { g: 'nitroarene', name: 'nitrobenzene', f: 'nitrobenzene' },
     { g: 'aniline', name: 'aniline', f: 'aniline' },
     { g: 'diazonium', name: 'benzenediazonium chloride', text: 'C₆H₅–N₂⁺ Cl⁻' },
-    { g: 'aryl-halide', name: 'bromobenzene', f: { n: 6, aromatic: true, subs: { 0: 'Br' } } },
+    { g: 'aryl-halide', p: 'ar', name: 'bromobenzene', f: { n: 6, aromatic: true, subs: { 0: 'Br' } } },
     { g: 'phenol', name: 'phenol', f: 'phenol' },
-    { g: 'amide', name: 'acetanilide', f: { n: 6, aromatic: true, subs: { 0: 'NHCOCH3' } } },
-    { g: 'ether', name: 'anisole (with CH₃I)', f: 'anisole' }
+    { g: 'amide', join: ['anl-acyl'], name: 'acetanilide', f: { n: 6, aromatic: true, subs: { 0: 'NHCOCH3' } } },
+    { g: 'ether', join: ['phl-ether'], name: 'anisole (with CH₃I)', f: 'anisole' }
   ]};
 
   F.benzCOOH = { id: 'benzCOOH', name: 'one carbon on the ring',
@@ -175,7 +189,7 @@
     { g: 'halide-1', p: 'ar', name: 'benzyl bromide', f: { n: 6, aromatic: true, subs: { 0: 'CH2Br' } } },
     { g: 'amine', p: 'ar', name: 'benzylamine', f: { n: 6, aromatic: true, subs: { 0: 'CH2NH2' } } },
     { g: 'alkane', name: 'toluene', f: 'toluene' },
-    { g: 'ether', name: 'a benzyl ether', text: 'C₆H₅CH₂–O–R′' }
+    { g: 'ether', join: ['oh-ether', 'rx1-ether'], name: 'a benzyl ether', text: 'C₆H₅CH₂–O–R′' }
   ]};
 
   F.PhEt = { id: 'PhEt', name: 'ethylbenzene skeleton', mols: [
@@ -198,7 +212,10 @@
   ]};
 
   F.PhPr = { id: 'PhPr', name: 'propylbenzene skeleton',
-    ban: { 'ark-haloform': 'The haloform reaction needs a methyl ketone, ArCOCH₃. Propiophenone has an ethyl group on its C=O, so there is no CH₃ to leave as iodoform.' },
+    ban: { 'ark-haloform': 'The haloform reaction needs a methyl ketone, ArCOCH₃. Propiophenone has an ethyl group on its C=O, so there is no CH₃ to leave as iodoform.',
+      // review ochem3, M4: BH₃ puts the boron on C2, away from the ring, so the alcohol is 1-phenylpropan-2-ol,
+      // a molecule this skeleton's problems never use (the roadmap's Which way? asks it on its own).
+      'ene-hydroboration-2': 'BH₃ puts the boron on C2, away from the ring: hydroboration gives 1-phenylpropan-2-ol, not the benzylic alcohol this skeleton uses. The roads here go through the benzylic carbon.' },
     mols: [
     { g: 'alkylbenzene', via: ['ar-fc-alkyl'], name: 'isopropylbenzene (cumene)', f: { n: 6, aromatic: true, subs: { 0: 'CH(CH3)2' } } },
     { g: 'aryl-ketone', name: 'propiophenone (1-phenylpropan-1-one)', f: { n: 6, aromatic: true, subs: { 0: 'COCH2CH3' } } },
@@ -209,15 +226,15 @@
     { g: 'alkene', p: '12', name: '1-phenylpropene', f: { n: 6, aromatic: true, subs: { 0: 'CH=CHCH3' } } }
   ]};
 
-  F.C5yne = { id: 'C5yne', name: 'pentane skeleton', mols: [
+  F.C5yne = { id: 'C5yne', benchStart: 'alkyne', name: 'pentane skeleton', mols: [
     { g: 'alkyne', p: 'internal', name: 'pent-2-yne', f: 'CH3C#CCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-lindlar'], name: 'cis-pent-2-ene', stereo: 'cis', f: 'CH3CH=CHCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-na'], name: 'trans-pent-2-ene', stereo: 'trans', f: 'CH3CH=CHCH2CH3' },
     { g: 'alkane', name: 'pentane', f: 'CH3CH2CH2CH2CH3' },
-    { g: 'ketone', name: 'pentan-2-one and pentan-3-one (a mixture)', f: 'CH3COCH2CH2CH3' }
+    { g: 'ketone', name: 'pentan-2-one and pentan-3-one (a mixture)', f: 'CH3COCH2CH2CH3', f2: 'CH3CH2COCH2CH3' }
   ]};
 
-  F.C6yne = { id: 'C6yne', name: 'hexane skeleton', mols: [
+  F.C6yne = { id: 'C6yne', benchStart: 'alkyne', name: 'hexane skeleton', mols: [
     { g: 'alkyne', p: 'internal', name: 'hex-3-yne', f: 'CH3CH2C#CCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-lindlar'], name: 'cis-hex-3-ene', stereo: 'cis', f: 'CH3CH2CH=CHCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-na'], name: 'trans-hex-3-ene', stereo: 'trans', f: 'CH3CH2CH=CHCH2CH3' },
