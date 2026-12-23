@@ -20,6 +20,12 @@
   function pick(r, a){ return a[Math.floor(r() * a.length)]; }
   function int(r, lo, hi){ return lo + Math.floor(r() * (hi - lo + 1)); }
   function shuf(r, a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* three distractors around a key so the key's place among the four is even: lo and hi are candidate lists below and
+     above the key (as [value, label]); returns three labels */
+  function evenRank(r, lo, hi){
+    var want = int(r, 0, 3), b = Math.min(want, lo.length); if(3 - b > hi.length) b = 3 - hi.length;
+    return shuf(r, lo).slice(0, b).concat(shuf(r, hi).slice(0, 3 - b)).map(function(x){ return x[1]; });
+  }
   function sex(r){ var f = r() < 0.5; return { f: f, he: f ? 'she' : 'he', He: f ? 'She' : 'He', his: f ? 'her' : 'his', him: f ? 'her' : 'him', man: f ? 'woman' : 'man', boy: f ? 'girl' : 'boy' }; }
 
   /* ---- the tables (checked against reference-cards.html by the test) ------------------------------------------- */
@@ -41,7 +47,7 @@
   var GCS = { E: [[4, 'Spontaneous'], [3, 'To voice'], [2, 'To pain'], [1, 'None']],
     V: [[5, 'Oriented'], [4, 'Confused'], [3, 'Inappropriate words'], [2, 'Incomprehensible sounds'], [1, 'None']],
     M: [[6, 'Obeys commands'], [5, 'Localizes pain'], [4, 'Withdraws from pain'], [3, 'Flexion (decorticate)'], [2, 'Extension (decerebrate)'], [1, 'None']] };
-  function gcsBand(t){ return t <= 8 ? 'Severe (8 or below)' : t <= 12 ? 'Moderate (9 to 12)' : t < 15 ? 'Mild (13 or 14)' : 'Normal (15)'; }
+  function gcsBand(t){ return t <= 8 ? 'Severe (8 or below)' : t <= 12 ? 'Moderate (9 to 12)' : 'Mild (13 to 15)'; }
   var APGAR = [
     ['Appearance', ['Blue or pale all over', 'Body pink, hands and feet blue', 'Completely pink']],
     ['Pulse', ['Absent', 'Under 100', 'Over 100']],
@@ -73,24 +79,34 @@
     { m: 420, t: 'a 35-year-old' }, { m: 600, t: 'a 50-year-old' }
   ];
   var CLASS = ['Low for this age', 'Normal for this age', 'High for this age'];
+  /* The other common chart (PALS, Red Cross 2025 systematic assessment; an EMT text gives infant breathing 30 to 60 to
+     age 1), per row of the card: [HR lo, HR hi, RR lo, RR hi]. A "low" or "high" reading lies outside BOTH the card's
+     row and this one, by at least 10 (heart) or 6 (breathing); a "normal" one inside both, 2 from each edge. Where the
+     two do not overlap (the card's 6 to 12 month breathing row, 24 to 30) no "normal" breathing question is asked, and
+     no "high" one below 60. */
+  var PALS = [[100, 205, 30, 60], [100, 180, 30, 60], [100, 180, 30, 60], [98, 140, 22, 37], [80, 120, 20, 28], [75, 118, 18, 25], [60, 100, 12, 20], [60, 100, 12, 20]];
   function genVitals(seed){
-    var r = rng(seed), a = pick(r, AGES), row = VITALS[rowOf(a.m)], who = a.t + ' ' + pick(r, ['boy', 'girl', 'patient']), q;
+    var r = rng(seed), a = pick(r, AGES), ri = rowOf(a.m), row = VITALS[ri], pl = PALS[ri], who = a.t + ' ' + pick(r, ['boy', 'girl', 'patient']), q;
     var kind = a.m >= 12 && a.m <= 120 && r() < 0.3 ? 'sbp' : r() < 0.5 ? 'hr' : 'rr';
     if(kind === 'sbp'){
-      var fl = sbpFloor(a.m), y = Math.floor(a.m / 12), others = shuf(r, [fl - 4, fl + 4, fl - 8, fl + 8, fl + 10].filter(function(v){ return v !== fl; })).slice(0, 3);
-      var dl = deal(r, 'Under ' + fl + ' mmHg', others.map(function(v){ return 'Under ' + v + ' mmHg'; }));
+      // the key's place among the four is chosen evenly (lowest, second, third, highest), so the middle gives nothing away
+      var fl = sbpFloor(a.m), y = Math.floor(a.m / 12), below = int(r, 0, 3), steps = shuf(r, [4, 8, 10, 12]);
+      var lo = shuf(r, [4, 8, 10, 12]).slice(0, below).map(function(d){ return fl - d; }), hi = shuf(r, [4, 8, 10, 12]).slice(0, 3 - below).map(function(d){ return fl + d; });
+      var dl = deal(r, 'Under ' + fl + ' mmHg', lo.concat(hi).map(function(v){ return 'Under ' + v + ' mmHg'; }));
       return { id: 'v' + seed, kind: 'vitals', lead: 'You are checking ' + who.replace(/patient$/, 'child') + ' for shock.', chart: null,
         text: 'Below what systolic pressure is ' + (y === 1 ? 'this 1-year-old' : 'this ' + y + '-year-old') + ' hypotensive?', choices: dl.choices, ans: dl.ans,
         why: 'For ages 1 to 10, the lowest acceptable systolic is about 70 + 2 × age: 70 + 2 × ' + y + ' = ' + fl + '.', label: 'Systolic floor at ' + y + ' years' };
     }
-    var lo = kind === 'hr' ? row[2] : row[4], hi = kind === 'hr' ? row[3] : row[5], c = int(r, 0, 2), v;
-    // a reading at least 4 from the edge it falls beside, so no reader could argue it
-    if(c === 0) v = int(r, Math.max(kind === 'hr' ? 30 : 4, lo - 30), lo - 4); else if(c === 2) v = int(r, hi + 4, hi + (kind === 'hr' ? 40 : 20)); else v = int(r, lo + 2, hi - 2);
+    var hr = kind === 'hr', cLo = hr ? row[2] : row[4], cHi = hr ? row[3] : row[5], pLo = hr ? pl[0] : pl[2], pHi = hr ? pl[1] : pl[3], m = hr ? 10 : 6;
+    var uLo = Math.min(cLo, pLo), uHi = Math.max(cHi, pHi), iLo = Math.max(cLo, pLo) + 2, iHi = Math.min(cHi, pHi) - 2;
+    var can = [uLo - m >= (hr ? 30 : 4), iLo <= iHi, true], c;
+    do { c = int(r, 0, 2); } while(!can[c]);
+    var v = c === 0 ? int(r, Math.max(hr ? 30 : 4, uLo - m - (hr ? 30 : 12)), uLo - m) : c === 2 ? int(r, uHi + m, uHi + m + (hr ? 30 : 14)) : int(r, iLo, iHi);
     var dl2 = deal(r, CLASS[c], CLASS.filter(function(x, i){ return i !== c; }));
-    var name = kind === 'hr' ? 'heart rate' : 'breathing rate';
+    var name = hr ? 'heart rate' : 'breathing rate';
     q = { id: 'v' + seed, kind: 'vitals', lead: 'At rest and calm, ' + who + ' has a ' + name + ' of ' + v + ' a minute.', chart: null,
       text: 'Is that low, normal or high for the age?', choices: dl2.choices, ans: dl2.ans,
-      why: row[0] + (row[1] ? ' (' + row[1].replace('–', ' to ') + ')' : '') + ': ' + name + ' ' + lo + ' to ' + hi + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + ' that.', label: who + ', ' + name + ' ' + v };
+      why: row[0] + (row[1] ? ' (' + row[1].replace('–', ' to ') + ')' : '') + ': ' + name + ' ' + cLo + ' to ' + cHi + ' on the card' + (pLo !== cLo || pHi !== cHi ? ' (' + pLo + ' to ' + pHi + ' on the PALS chart)' : '') + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + (c === 1 ? ' both.' : ' both, by a clear margin.'), label: who + ', ' + name + ' ' + v };
     return q;
   }
 
@@ -106,12 +122,14 @@
   function genGcs(seed){
     var r = rng(seed), p = sex(r), e = int(r, 1, 4), ok = GCS_OK[e], v = int(r, ok[0][0], ok[0][1]), m = int(r, ok[1][0], ok[1][1]);
     var age = int(r, 18, 85), where = pick(r, ['after a fall down the stairs', 'found down in a parking lot', 'after a motorcycle crash', 'after a seizure', 'found in bed by family', 'after being hit by a car']);
-    var key = gcsStr(e, v, m), near = [];
-    [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(function(d){
-      var a = e + d[0], b = v + d[1], c = m + d[2];
-      if(a >= 1 && a <= 4 && b >= 1 && b <= 5 && c >= 1 && c <= 6) near.push(gcsStr(a, b, c));
+    var key = gcsStr(e, v, m), lo = [], hi = [], seenL = {};
+    // one part a level or two off (what a misread of one part gives)
+    [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]].forEach(function(d){
+      var a = e + d[0], b = v + d[1], c = m + d[2], t = gcsStr(a, b, c);
+      if(a < 1 || a > 4 || b < 1 || b > 5 || c < 1 || c > 6 || seenL[t]) return; seenL[t] = 1;
+      (d[0] + d[1] + d[2] < 0 ? lo : hi).push([a + b + c, t]);
     });
-    var dl = deal(r, key, shuf(r, near).slice(0, 3));
+    var dl = deal(r, key, evenRank(r, lo, hi));
     return { id: 'g' + seed, kind: 'gcs', lead: 'A ' + age + '-year-old ' + p.man + ' ' + where + '.',
       chart: [['Eyes', gtxt(pick(r, GW.E[e]), p)], ['Words', gtxt(pick(r, GW.V[v]), p)], ['Movement', gtxt(pick(r, GW.M[m]), p)]],
       text: 'Score the Glasgow Coma Scale.', choices: dl.choices, ans: dl.ans,
@@ -133,8 +151,8 @@
     if(s[4] === 0 && s[2] === 2) s[2] = 1;                  // a cry needs breath
     var hr = s[1] === 0 ? 'No heart rate' : s[1] === 1 ? 'Heart rate ' + int(r, 60, 96) : 'Heart rate ' + int(r, 104, 160);
     var t = s.reduce(function(a, b){ return a + b; }, 0), when = pick(r, ['At one minute', 'At five minutes']);
-    var cand = shuf(r, [t - 1, t + 1, t - 2, t + 2, t + 3].filter(function(x){ return x >= 0 && x <= 10 && x !== t; })).slice(0, 3);
-    var dl = deal(r, String(t), cand.map(String));
+    var lo = [t - 1, t - 2, t - 3].filter(function(x){ return x >= 0; }).map(function(x){ return [x, String(x)]; }), hi = [t + 1, t + 2, t + 3].filter(function(x){ return x <= 10; }).map(function(x){ return [x, String(x)]; });
+    var dl = deal(r, String(t), evenRank(r, lo, hi));
     return { id: 'a' + seed, kind: 'apgar', lead: when + ', a newborn delivered at home.', chart: [['Color', AW[0][s[0]]], ['Pulse', hr], ['Reflex', AW[2][s[2]]], ['Tone', AW[3][s[3]]], ['Breathing', AW[4][s[4]]]],
       text: 'What is the APGAR score?', choices: dl.choices, ans: dl.ans,
       why: 'Appearance ' + s[0] + ', pulse ' + s[1] + ', grimace ' + s[2] + ', activity ' + s[3] + ', respirations ' + s[4] + ': ' + t + ' out of 10.' + (s[0] === 1 ? ' Pink body with blue hands and feet scores 1, not 2.' : ''),
@@ -203,11 +221,12 @@
         why: bad < 3 ? 'Abnormal ' + CINC[bad].toLowerCase() + ': any one abnormal test means about a 70% chance of an acute stroke.' : 'All three are normal. A normal scale does not rule a stroke out; keep looking and check the glucose.',
         label: 'Cincinnati: ' + age + '-year-old ' + p.man };
     }
-    var t0 = int(r, 19, 23) * 60 + pick(r, [0, 10, 15, 20, 30, 40, 45, 50]), t1 = (int(r, 5, 7) * 60 + pick(r, [5, 10, 20, 25, 35, 50])), call = t1 + int(r, 4, 12);
-    var story = pick(r, [0, 1, 2]), lead, key, why;
+    var t0 = int(r, 21, 23) * 60 + int(r, 0, 11) * 5, t1 = int(r, 5, 6) * 60 + int(r, 0, 11) * 5, call = t1 + int(r, 4, 12);
+    var story = pick(r, [0, 1, 2, 3]), lead, key, why;
     if(story === 0){ lead = 'A ' + age + '-year-old ' + p.man + ' went to bed well at ' + hm(t0) + ' and woke at ' + hm(t1) + ' unable to lift ' + p.his + ' arm. 911 was called at ' + hm(call) + '.'; key = hm(t0); why = 'Woke with it: the last time ' + p.he + ' was known well is when ' + p.he + ' went to sleep, ' + hm(t0) + '.'; }
-    else if(story === 1){ var seen = t1 - int(r, 60, 150); lead = 'A ' + age + '-year-old ' + p.man + ' was chatting normally with a neighbor at ' + hm(seen) + '. At ' + hm(t1) + ' the neighbor found ' + p.him + ' slurring. 911 was called at ' + hm(call) + '.'; key = hm(seen); why = 'The last time ' + p.he + ' was seen normal: ' + hm(seen) + '. Not when ' + p.he + ' was found or when 911 was called.'; }
-    else { var start = t1 - int(r, 10, 30); lead = 'A ' + age + '-year-old ' + p.man + ', talking with family at breakfast, suddenly could not find words at ' + hm(start) + ', in front of them. 911 was called at ' + hm(t1) + ' and you arrived at ' + hm(call) + '.'; key = hm(start); why = 'Seen to start at ' + hm(start) + ', with witnesses: that is the onset.'; }
+    else if(story === 1){ var seen = int(r, 13, 16) * 60 + int(r, 0, 11) * 5, found = seen + int(r, 60, 150), c2 = found + int(r, 4, 12); lead = 'A ' + age + '-year-old ' + p.man + ' was chatting normally with a neighbor at ' + hm(seen) + '. At ' + hm(found) + ' the neighbor found ' + p.him + ' slurring. 911 was called at ' + hm(c2) + '.'; key = hm(seen); why = 'The last time ' + p.he + ' was seen normal: ' + hm(seen) + '. Not when ' + p.he + ' was found or when 911 was called.'; }
+    else if(story === 2){ var start = int(r, 7, 8) * 60 + int(r, 0, 11) * 5, c3 = start + int(r, 10, 30), arr = c3 + int(r, 4, 12); lead = 'A ' + age + '-year-old ' + p.man + ', talking with family at breakfast, suddenly could not find words at ' + hm(start) + ', in front of them. 911 was called at ' + hm(c3) + ' and you arrived at ' + hm(arr) + '.'; key = hm(start); why = 'Seen to start at ' + hm(start) + ', with witnesses: that is the onset.'; }
+    else { var mid = int(r, 1, 3) * 60 + int(r, 0, 11) * 5; lead = 'A ' + age + '-year-old ' + p.man + ' went to bed well at ' + hm(t0) + ', got up normally to use the bathroom at ' + hm(mid) + ' and went back to bed. At ' + hm(t1) + ' ' + p.he + ' woke unable to speak. 911 was called at ' + hm(call) + '.'; key = hm(mid); why = p.He + ' was last seen normal at ' + hm(mid) + ', up in the night: that is later than bedtime, so it is the last known well.'; }
     // every choice is a time the story gives, so none can be ruled out for not being in it
     var times = lead.match(/\d\d:\d\d/g), cands = times.filter(function(x, i, a){ return x !== key && a.indexOf(x) === i; });
     var dl2 = deal(r, key, cands);
@@ -219,7 +238,7 @@
     up: 'Turn the flow up', down: 'Turn the flow down', swap: 'Change to a nasal cannula', dry: 'Dries the nose, adds little oxygen', more: 'Delivers close to 100% oxygen', nrbLike: 'Delivers about 80 to 90% oxygen', ok: 'Nothing: it is working as it should' };
   function genO2(seed){
     var r = rng(seed), p = sex(r), age = int(r, 20, 85), c = int(r, 0, 5), lead, key, near, why, text = 'Which device and flow?';
-    if(c === 0){ lead = 'A ' + age + '-year-old ' + p.man + ' with a chest cold, SpO₂ ' + int(r, 91, 93) + '%, comfortable, breathing ' + int(r, 14, 20) + ' a minute.'; key = 'nc'; near = ['nrb', 'ncHi', 'bvm']; why = 'Mild hypoxia, breathing adequately: a nasal cannula at 1 to 6 L/min, titrated to 94%.'; }
+    if(c === 0){ lead = 'A ' + age + '-year-old ' + p.man + ' with a chest cold, SpO₂ ' + int(r, 91, 93) + '%, comfortable, breathing ' + int(r, 14, 20) + ' a minute.'; key = 'nc'; near = ['nrb', 'ncHi', 'bvm']; why = 'Mild hypoxia, breathing adequately: a nasal cannula at 1 to 6 L/min, titrated to 94 to 98%.'; }
     else if(c === 1){ lead = 'A ' + age + '-year-old ' + p.man + ' with pneumonia, SpO₂ ' + int(r, 78, 85) + '%, breathing ' + int(r, 26, 32) + ' a minute, deep enough.'; key = 'nrb'; near = ['nc', 'bvm', 'ncHi']; why = 'Significant hypoxia with adequate breathing: a non-rebreather at 10 to 15 L/min, the bag inflated first.'; }
     else if(c === 2){ lead = 'A ' + age + '-year-old ' + p.man + ' breathing ' + int(r, 4, 6) + ' shallow breaths a minute, SpO₂ ' + int(r, 70, 84) + '%.'; key = 'bvm'; near = ['nrb', 'nc', 'ncHi']; why = 'Breathing that is inadequate needs a bag-valve mask at 15 L/min: you move the air.'; }
     else if(c === 3){ lead = 'A ' + age + '-year-old ' + p.man + ' on a non-rebreather at ' + int(r, 4, 8) + ' L/min. The bag goes flat each time ' + p.he + ' breathes in.'; text = 'What do you do?'; key = 'up'; near = ['down', 'swap', 'ok']; why = 'A collapsing reservoir means the flow is too low: below about 10 L/min a non-rebreather cannot keep its bag full.'; }
@@ -232,8 +251,18 @@
   /* ---- burns: the body map's own generator (burns.js), as a multiple choice ------------------------------------- */
   function genBurns(seed, B){
     B = B || (typeof window !== 'undefined' && window.NremtBurns && window.NremtBurns.pure);
-    var q = B.genEstimate(seed), ans = B.qAnswer(q), ch = B.choicesG(q).map(function(v){ return v + '%'; }), r = rng(seed * 7 + 1);
-    var dl = deal(r, ans + '%', ch.filter(function(x){ return x !== ans + '%'; }));
+    var q = B.genEstimate(seed), ans = B.qAnswer(q), r = rng(seed * 7 + 1);
+    // the classic slips (choicesG) first, then a nine or half a nine away, so the key's place among the four (lowest,
+    // second, third, highest) is chosen evenly and the middle gives nothing away
+    var q4 = function(v){ return Math.abs(v * 4 - Math.round(v * 4)) < 1e-9; };
+    var slips = B.choicesG(q).filter(function(v){ return v !== ans; });
+    var extra = [4.5, 9, 13.5, 18, 22.5, 27].reduce(function(a, d){ return a.concat([ans - d, ans + d]); }, []).filter(function(v){ return v > 0 && v <= 100 && q4(v); });
+    var lowP = slips.filter(function(v){ return v < ans; }).concat(shuf(r, extra.filter(function(v){ return v < ans; }))), highP = slips.filter(function(v){ return v > ans; }).concat(shuf(r, extra.filter(function(v){ return v > ans; })));
+    var uniq = function(a){ return a.filter(function(v, i){ return a.indexOf(v) === i; }); };
+    lowP = uniq(lowP); highP = uniq(highP);
+    var want = int(r, 0, 3), below = Math.min(want, lowP.length); if(3 - below > highP.length) below = 3 - highP.length;
+    var others = lowP.slice(0, below).concat(highP.slice(0, 3 - below)).map(function(v){ return (Math.round(v * 1000) / 1000) + '%'; });
+    var dl = deal(r, ans + '%', others);
     return { id: 'b' + seed, kind: 'burns', lead: q.text, chart: null, text: 'About what percent of the body surface is burned?', choices: dl.choices, ans: dl.ans,
       why: (q.child ? 'Child chart (head 18%, each leg 13.5%)' : 'Adult Rule of Nines') + ': ' + ans + '%.' + (q.palms ? ' The palm patches add about 1% each.' : ''), label: 'Rule of nines: ' + q.text.slice(0, 80) };
   }
@@ -242,6 +271,6 @@
   var PRE = { v: 'vitals', g: 'gcs', a: 'apgar', p: 'pat', b: 'burns', s: 'start', k: 'stroke', x: 'o2' };
   function gen(kind, seed){ return GEN[kind](seed); }
   function byId(id){ var m = /^([vgapbskx])(\d{1,9})$/.exec(id || ''); return m ? gen(PRE[m[1]], +m[2]) : null; }
-  var api = { VITALS: VITALS, rowOf: rowOf, sbpFloor: sbpFloor, GCS: GCS, gcsBand: gcsBand, APGAR: APGAR, PAT: PAT, START: START, O2: O2, o2pct: o2pct, CINC: CINC, gen: gen, byId: byId, GEN: GEN };
+  var api = { VITALS: VITALS, PALS: PALS, rowOf: rowOf, sbpFloor: sbpFloor, GCS: GCS, gcsBand: gcsBand, APGAR: APGAR, PAT: PAT, START: START, O2: O2, o2pct: o2pct, CINC: CINC, gen: gen, byId: byId, GEN: GEN };
   if(typeof window !== 'undefined') window.NremtRefGen = api;
 })();

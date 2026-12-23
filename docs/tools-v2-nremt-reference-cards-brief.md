@@ -85,3 +85,30 @@ with a local list: frame v2 (see the formulary brief for the shared sample). Pre
   level. Arm drift seen from the front is a weak picture.
 - Eight tabs scroll sideways on a phone (the active tab is scrolled into view).
 - No real phone, no screen reader pass, only Chromium.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/nremt3-review-2026-12-23.md` (BLOCK, five must fix). All must and should fix done.
+- **Must fix 1, `?rc=b<seed>` crash.** A Rule of nines id keeps its kind at load and builds the case inside the
+  `burns.js` fetch; the sweep opens `?rc=b42#test-burns` and checks the question shows with no page error.
+- **Must fix 2, vitals.** "Low" or "high" readings lie outside both the card's row and the PALS row (Red Cross 2025), by
+  at least 10 for heart rate and 6 for breathing; "normal" readings lie inside both; no "high" infant breathing below
+  60, and no "normal" breathing question for 6 to 12 months (the two charts do not overlap there). The card's table is
+  unchanged; "?" now says ranges differ by source and that Test yourself asks low or high only outside every common
+  range. The test recomputes each answer against both rows.
+- **Must fix 3, the key in the middle.** The systolic floor, the Rule of nines (burns.js's slips plus a nine or half a
+  nine on the short side), and also GCS and APGAR now choose the key's place among the four evenly. Key in the middle:
+  vitals 49%, rule of nines 52%, GCS 56%, APGAR 36% (were 90%, 88%, 81%, 60%); the test asserts 60% or less.
+- **Should fix 3, last known well.** A new story where the later time is right (up normally in the night, back to bed,
+  found unable to speak in the morning); the neighbor story runs in the afternoon and breakfast at 07:00 to 08:55. The
+  key is the first time in the story 75% of the time (was 100%).
+- **Should fix 4, stroke.** "One abnormal: about 70%", "More than one: higher still" (no unverified number).
+- **Should fix 5.** The oxygen case says "titrated to 94 to 98%".
+- **Should fix 12, GCS bands.** "Mild (13 to 15)", "Moderate (9 to 12)", "Severe (8 or below)"; the total shows 15 as
+  "Normal response".
+- **Should fix 9, pictures.** At 1440 the GCS picture shows each part's scale beside the patient (Eyes 1 to 4, Words 1 to
+  5, Movement 1 to 6) with his level lit and named; the vitals instruments are larger. The GCS and stroke arms are
+  tapered limbs with a lit edge, a sleeve, an elbow and a hand with a thumb (not sticks). The APGAR newborn is redrawn:
+  a big round head with a soft crown, ears, puffy closed eyes, nose and cheeks, a round belly with the clamped cord,
+  tapered arms and legs that draw up with tone, fists and feet that take the appearance colour.
+- Depth after the fixes (20,000 seeds): vitals 6,456 problems and 11 answers; GCS 19,250 and 45; rule of nines 19,066
+  and 150; stroke 12,443 and 148; the others unchanged.

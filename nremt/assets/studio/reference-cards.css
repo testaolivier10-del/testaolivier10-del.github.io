@@ -192,16 +192,21 @@
 .rc2-g-face{fill:var(--white);stroke:#59636B;stroke-width:3;} .rc2-g-low{fill:none;stroke:#D6453A;stroke-width:8;opacity:.7;} .rc2-g-n{stroke:#1F2A33;stroke-width:4;stroke-linecap:round;} .rc2-g-c{fill:#1F2A33;}
 :root[data-theme="dark"] .rc2-g-n,:root[data-theme="dark"] .rc2-g-c{stroke:#E6ECF1;fill:#E6ECF1;}
 /* arms drawn in a pose (GCS, stroke) */
-.rc2-arm-o{fill:none;stroke:rgba(80,40,25,.45);stroke-width:46;stroke-linecap:round;stroke-linejoin:round;}
-.rc2-arm{fill:none;stroke:#E2A98C;stroke-width:42;stroke-linecap:round;stroke-linejoin:round;} .rc2-fore{stroke-width:36;}
-.rc2-sleeve{fill:none;stroke-width:46;stroke-linecap:round;}
-.rc2-hand{fill:#E8B096;stroke:rgba(80,40,25,.5);stroke-width:2.5;}
+.rc2-arm-o{fill:none;stroke:rgba(80,40,25,.5);stroke-width:5;stroke-linejoin:round;}
+.rc2-arm{fill:#E2A98C;} .rc2-fore{fill:#E7B094;}
+.rc2-arm-hi{fill:none;stroke:#F6D2BE;stroke-width:6;stroke-linecap:round;opacity:.7;}
+.rc2-sleeve-p{stroke:rgba(0,0,0,.2);stroke-width:2;}
+.rc2-hand{fill:#E8B096;stroke:rgba(80,40,25,.55);stroke-width:2.2;stroke-linejoin:round;}
+.rc2-knuck{fill:none;stroke:rgba(80,40,25,.45);stroke-width:1.6;stroke-linecap:round;}
 .rc2-droop,.rc2-smile{fill:none;stroke:#A0544C;stroke-width:2.4;stroke-linecap:round;}
 .is-nomouth .ef-mouth{display:none;}
 /* the newborn */
 .rc2-nb-s.is-pink{--nb:#F2B9A8;--nbx:#F2B9A8;} .rc2-nb-s.is-acro{--nb:#F2B9A8;--nbx:#9DAED8;} .rc2-nb-s.is-blue{--nb:#A9B6D6;--nbx:#93A3CF;}
 .rc2-nb-b,.rc2-nb-h{fill:var(--nb);stroke:rgba(90,50,40,.4);stroke-width:2.5;transition:fill .5s ease;}
-.rc2-nb-l{fill:none;stroke:var(--nb);stroke-width:30;stroke-linecap:round;transition:d .5s ease;}
+.rc2-nb-lo{fill:none;stroke:rgba(90,50,40,.4);stroke-width:4;} .rc2-nb-l{fill:var(--nb);transition:fill .5s ease;}
+.rc2-nb-ear{fill:var(--nb);stroke:rgba(90,50,40,.4);stroke-width:2;} .rc2-nb-hair{fill:#6B4A2E;opacity:.55;}
+.rc2-nb-lid{fill:rgba(90,50,40,.12);stroke:none;} .rc2-nb-nose{fill:none;stroke:rgba(90,50,40,.5);stroke-width:2.5;stroke-linecap:round;}
+.rc2-nb-cheek{fill:#E98C86;opacity:.35;} .rc2-nb-s.is-blue .rc2-nb-cheek{opacity:0;}
 .rc2-nb-e{fill:var(--nbx);stroke:rgba(90,50,40,.4);stroke-width:2;transition:fill .5s ease;}
 .rc2-nb-cord{fill:none;stroke:#C9B48A;stroke-width:8;stroke-linecap:round;} .rc2-nb-clamp{fill:#2F6FB5;}
 .rc2-nb-eye{fill:none;stroke:#5A3A30;stroke-width:3;stroke-linecap:round;}
@@ -258,3 +263,8 @@
 .rc2-ref ul{padding-left:18px;margin:8px 0 12px;display:grid;gap:8px;}
 .rc2-ref-s{color:var(--muted);font-size:13px !important;}
 .rc2 .tk2-tabs .tk2-tab{flex:none;}
+.rc2-lad-k{fill:var(--ink);font-family:var(--font-ui);font-weight:900;}
+.rc2-lad-c{fill:var(--white);stroke:var(--rc-val);stroke-width:1.5;opacity:.7;} .rc2-lad-c.is-on{fill:var(--rc-tot);stroke:var(--rc-tot);opacity:1;}
+.rc2-lad-n{fill:var(--rc-val);font-family:var(--font-ui);font-weight:900;} .rc2-lad-n.is-on{fill:var(--white);}
+:root[data-theme="dark"] .rc2-lad-n.is-on{fill:#111D31;}
+.rc2-lad-t{fill:var(--rc-tot);font-family:var(--font-ui);font-weight:800;}

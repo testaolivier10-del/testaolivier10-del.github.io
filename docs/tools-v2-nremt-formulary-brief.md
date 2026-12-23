@@ -115,3 +115,32 @@ it, only Advair: hold), activated charcoal (drowsy, drain cleaner, refuses, no o
   pain. The devices are simple drawings at the size of a hand.
 - On a 1440 screen the tray between the monitor and the device has empty floor.
 - No real phone, no screen reader pass, only Chromium.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/nremt3-review-2026-12-23.md` (BLOCK, five must fix). All must and should fix done.
+- **Must fix 4, epinephrine.** "Lips and tongue swelling" with a normal pressure is gone from the give cases (lips with
+  hives are one system under the NIAID criteria); the airway findings are now "throat feels tight, hoarse voice",
+  "wheezing, short of breath", "tongue swelling, voice muffled, drooling" and "stridor, throat closing". The lips stay
+  only in the hypotensive Which drug case. The test asserts no give or hold chart carries the lips line.
+- **Must fix 5, naloxone and a bloody nose.** The key reads "Ventilate, then give it IM by auto-injector, if your protocol
+  carries one", and the intranasal dose is never offered beside it (a new hold distractor "Hold: no proof an opioid was
+  taken" keeps four choices). Explore: the mask is lifted, the blood is drawn from both nostrils down the lip, the tag
+  "Nose lining damaged" points at the nose, the cause line reads "Bloody nose -> spray may not absorb -> Ventilate; IM if
+  carried", the caption "IM auto-injector, if carried". Logged in `docs/nremt-needs-author.md`.
+- **Should fix 1, the lone Give.** Oral glucose gained a hold case (glucose 104 to 132, checked twice, confused after a
+  fall: "Hold: the blood sugar is not low"); a give key always has a give-worded wrong choice beside it (a wrong dose or
+  route per drug: "Give 81 mg, swallowed whole", "Assist with 0.4 mg, swallowed whole", "Give the whole tube at once,
+  lying flat", "Assist with her inhaler, ten puffs at once", "Give it, and press it on if refused", "Give oxygen by
+  cannula at 15 L/min"). Picking the lone verdict now scores 20% (was 38%; chance 25%); naloxone 30%, glucose 22%. The
+  test asserts 35% or less.
+- **Should fix 2, dose and route.** Distractors are the same drug only: three wrong doses or routes per drug, the other
+  oxygen devices for oxygen. Key only longest 22%, only shortest 0%.
+- **Should fix 5, 6, 7, 8.** Oxygen "94 to 98%" everywhere (dose, the give choice, why, the Explore cause line); child
+  weight 15 to 24 kg; the COPD case SpO2 84 to 87; the charcoal give story is never sleeping pills.
+- **Should fix 9, pictures.** The patient is clipped to the stretcher and a sheet covers the legs above the kit, at
+  every width; the nosebleed is drawn and the tag points at it.
+- **Should fix 10, 11.** The who chip changes with the finding ("Woman, 70 · headache, nausea" for furnace fumes, "sore
+  wrist" for the calm patient); the meta and og descriptions say eight.
+- `scripts/check-tool-use.mjs`: its NREMT sample now expects frame v2 (the one line the coordinator allowed).
+- Depth after the fixes (20,000 seeds): give or hold 17,870 problems and 31 answers; dose 11,627 and 9; which drug
+  16,990 and 7; what it does 2,749 and 19.

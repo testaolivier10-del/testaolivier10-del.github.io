@@ -123,9 +123,12 @@ const SHELL_BUDGETS = [
   ['nremt/kit2', 14.5],
   /* NREMT formulary and reference cards, tools v2 Explore and their generated cases (formulary-gen.js and
      formulary-v2.js; ref-gen.js and ref-v2.js): each loads only on its own page, so each is its own shell, as the
-     scenario simulator's is. Measured 24.9 KB and 26.9 KB (2026-12-23). */
-  ['nremt/formulary-v2', 25.5],
-  ['nremt/ref-v2', 27.5],
+     scenario simulator's is. Measured 24.9 KB and 26.9 KB (2026-12-23). Review fixes the same day: 25.5 -> 26.3 (a
+     glucose hold case, give-worded wrong choices, same-drug dose choices, the sheet and the nosebleed; measured 25.7)
+     and 27.5 -> 30.6 (vitals against two charts, even key places, a fourth stroke story, the GCS scale at 1440, the
+     drawn arms and the redrawn newborn; measured 30.0). */
+  ['nremt/formulary-v2', 26.3],
+  ['nremt/ref-v2', 30.6],
   /* 249 -> 253 for cross-device sync (audit 2026-10, Fix-first 5). A sync
      used to replace whole namespaces and pull only on sign-in, so two signed-in
      devices erased each other's progress. account.js now carries a per-key

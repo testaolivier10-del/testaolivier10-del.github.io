@@ -65,6 +65,23 @@ for (const kind of Object.keys(FLOOR)) {
   });
 }
 
+test('numeric keys: the key is not the middle value more than 60% of the time; last known well is not always the first time', () => {
+  for (const k of ['vitals', 'burns', 'gcs', 'apgar']) {
+    let mid = 0, n = 0;
+    for (let s = 1; s <= N; s++) {
+      const q = G.gen(k, s); if (q.choices.length !== 4) continue;
+      const nums = q.choices.map(c => parseFloat(c.replace(/[^\d.]/g, ' ').trim().split(/\s+/).pop())); if (nums.some(isNaN)) continue;
+      const rk = [...nums].sort((a, b) => a - b).indexOf(nums[q.ans]); n++; if (rk === 1 || rk === 2) mid++;
+    }
+    console.log(`${k}: key in the middle ${(mid / n * 100).toFixed(0)}% of ${n}`);
+    assert.ok(mid / n <= 0.6, k + ' key middle ' + mid / n);
+  }
+  let first = 0, n = 0;
+  for (let s = 1; s <= N; s++) { const q = G.gen('stroke', s); if (!/last known well/.test(q.text)) continue; n++; if (q.lead.match(/\d\d:\d\d/)[0] === q.choices[q.ans]) first++; }
+  console.log(`last known well: key is the first time ${(first / n * 100).toFixed(0)}% of ${n}`);
+  assert.ok(first / n <= 0.8);
+});
+
 test('answers recomputed from the case\'s own words', () => {
   const E = { 'Eyes open as you walk up': 4, 'Eyes already open, watching you': 4 };
   for (let s = 1; s <= 5000; s++) {
@@ -73,10 +90,13 @@ test('answers recomputed from the case\'s own words', () => {
     const m = /has a (heart|breathing) rate of (\d+)/.exec(v.lead);
     if (m) {
       const age = /^At rest and calm, (an? [\w-]+)/.exec(v.lead)[1], row = /(\d+)-(week|month|year)-old/.exec(age);
-      const mo = row[2] === 'week' ? 0.5 : row[2] === 'month' ? +row[1] : +row[1] * 12, R = G.VITALS[G.rowOf(mo)], val = +m[2];
-      const lo = m[1] === 'heart' ? R[2] : R[4], hi = m[1] === 'heart' ? R[3] : R[5];
-      assert.equal(v.choices[v.ans], val < lo ? 'Low for this age' : val > hi ? 'High for this age' : 'Normal for this age', v.id);
-      assert.ok(val <= lo - 4 || val >= hi + 4 || (val >= lo + 2 && val <= hi - 2), v.id + ' too near an edge');
+      const mo = row[2] === 'week' ? 0.5 : row[2] === 'month' ? +row[1] : +row[1] * 12, ri = G.rowOf(mo), R = G.VITALS[ri], P = G.PALS[ri], val = +m[2], hr = m[1] === 'heart';
+      const cLo = hr ? R[2] : R[4], cHi = hr ? R[3] : R[5], pLo = hr ? P[0] : P[2], pHi = hr ? P[1] : P[3], mg = hr ? 10 : 6, key = v.choices[v.ans];
+      // low or high only outside both the card's row and the PALS row, with a margin; normal inside both
+      if (key === 'Low for this age') assert.ok(val <= Math.min(cLo, pLo) - mg, v.id + ' low not clear: ' + val);
+      else if (key === 'High for this age') assert.ok(val >= Math.max(cHi, pHi) + mg, v.id + ' high not clear: ' + val);
+      else assert.ok(val >= Math.max(cLo, pLo) && val <= Math.min(cHi, pHi), v.id + ' normal not inside both: ' + val);
+      if (!hr && mo >= 6 && mo < 12 && key === 'High for this age') assert.ok(val >= 60, v.id + ' infant breathing high below 60');
     }
     // START: the tag from the chart, in START's order
     const st = G.gen('start', s), c = Object.fromEntries(st.chart);

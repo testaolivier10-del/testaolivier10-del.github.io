@@ -20,11 +20,11 @@
   var V = function(hr, sbp, dbp, spo2, rr, glu){ var v = { hr: hr, sbp: sbp, dbp: dbp, spo2: spo2, rr: rr }; if(glu != null) v.glu = glu; return v; };
   var SC = {
     oxygen: { fig: 'female-front', hair: ['#9A948E', true], top: '#7B9EC0', bot: '#C9D3DC', who: 'Woman, 70', what: 'pneumonia', vit: V(102, 132, 80, 89, 26), face: { eyes: 'open', sweat: 1 }, dev: 'o2',
-      cause: ['SpO₂ 89%', 'hypoxia', 'Give, titrate to 94%'],
+      cause: ['SpO₂ 89%', 'hypoxia', 'Give, titrate to 94 to 98%'],
       give: { site: 'face', vit: V(96, 130, 78, 94, 22), act: 'Raises her oxygen', side: 'Dries the nose', cause: ['Cannula on', 'SpO₂ 89 → 94%', 'Side effect: dry nose'] },
       finds: [
-        { id: 'calm', chip: 'SpO₂ 98%, calm', give: false, vit: V(84, 128, 78, 98, 16), face: { eyes: 'open' }, tag: 'No distress', cause: ['SpO₂ 98%, calm', 'no reason to give it', 'Hold'] },
-        { id: 'co', chip: 'Furnace fumes', give: true, vit: V(96, 130, 80, 99, 20), face: { eyes: 'open' }, prop: 'furnace', tag: 'CO: SpO₂ reads falsely high', dose: 'Non-rebreather, 15 L/min',
+        { id: 'calm', chip: 'SpO₂ 98%, calm', give: false, who: 'Woman, 70 · sore wrist', vit: V(84, 128, 78, 98, 16), face: { eyes: 'open' }, tag: 'No distress', cause: ['SpO₂ 98%, calm', 'no reason to give it', 'Hold'] },
+        { id: 'co', chip: 'Furnace fumes', give: true, who: 'Woman, 70 · headache, nausea', vit: V(96, 130, 80, 99, 20), face: { eyes: 'open' }, prop: 'furnace', tag: 'CO: SpO₂ reads falsely high', dose: 'Non-rebreather, 15 L/min',
           cause: ['Carbon monoxide', 'SpO₂ reads falsely high', 'Give, high flow'], gv: { vit: V(92, 128, 78, 99, 18), cause: ['Non-rebreather on', 'high flow whatever SpO₂ reads', 'Transport'] } },
         { id: 'copd', chip: 'Known COPD', give: true, who: 'Woman, 70 · COPD', tag: 'COPD: lower target', dose: 'Titrate to 88 to 92%', vit: V(100, 134, 82, 86, 26),
           cause: ['Known COPD', 'lower target', 'Give, titrate to 88 to 92%'], gv: { vit: V(94, 132, 80, 90, 22), cause: ['Cannula on', 'SpO₂ 86 → 90%', 'Inside 88 to 92%'] } } ] },
@@ -65,7 +65,7 @@
       give: { site: 'nose', vit: V(96, 128, 80, 95, 14), face: { eyes: 'open' }, act: 'Reverses the opioid', side: 'Withdrawal, agitated', cause: ['4 mg into one nostril', 'RR 4 → 14', 'Side effect: withdrawal'] },
       finds: [
         { id: 'breathing', chip: 'Breathing 16', give: false, vit: V(76, 122, 78, 97, 16), face: { eyes: 'half', pin: 1 }, bvm: 0, tag: 'Drowsy but talking', cause: ['Breathing 16, talking', 'the indication is breathing', 'Hold'] },
-        { id: 'nose', chip: 'Bloody nose', give: true, prop: 'nosebleed', dev: 'nalai', dose: 'Auto-injector, thigh', tag: 'Nose lining damaged', cause: ['Nose bleeding', 'spray may not absorb', 'Give by auto-injector'],
+        { id: 'nose', chip: 'Bloody nose', give: true, prop: 'nosebleed', bvm: 0, dev: 'nalai', dose: 'IM auto-injector, if carried', tag: 'Nose lining damaged', cause: ['Bloody nose', 'spray may not absorb', 'Ventilate; IM if carried'],
           gv: { site: 'thigh', cause: ['Auto-injector, thigh', 'RR 4 → 14', 'Side effect: withdrawal'] } } ] },
     albuterol: { fig: 'female-front', hair: ['#5A3B2A', true], top: '#4F7FB5', bot: '#3E4F66', who: 'Woman, 24', what: 'asthma, wheezing', vit: V(108, 126, 78, 93, 26), face: { eyes: 'open', sweat: 1 }, dev: 'alb', devTag: 'Her own',
       cause: ['Wheezing, her own inhaler', 'follows instructions', 'Assist 2 puffs'],
@@ -196,7 +196,12 @@
       if(!fg){ gFig.innerHTML = ''; gOv.innerHTML = ''; if(!St.loading){ St.loading = 1; FG.load(function(){ St.loading = 0; if(FG.fig(now(St.given).fig)) draw(); }); } return; }
       var r = FG.svg('fx2', x.fig, { top: x.top, bot: x.bot, hair: x.hair, over: overPatient(FG.measure(fg, /child/.test(x.fig))) });
       Fx = { M: r.M };
-      gFig.innerHTML = '<g class="fx2-pt" transform="translate(' + f1(G.cx) + ' ' + f1(G.cy) + ') scale(' + G.k.toFixed(4) + ') translate(' + f1(-r.M.w / 2) + ' -415)">' + r.svg + '</g>';
+      // the patient stays on the stretcher: clipped to the mattress, and a sheet over the legs above the kit
+      var mx = G.cx - 280 * G.k, mw2 = 560 * G.k, sheetY = G.cy + (560 - 415) * G.k;
+      gFig.innerHTML = '<defs><clipPath id="fx2-cotclip"><rect x="' + f1(mx - 40 * G.k) + '" y="' + f1(G.top) + '" width="' + f1(mw2 + 80 * G.k) + '" height="' + f1(G.bot - G.top - 2) + '" rx="' + f1(24 * G.k) + '"/></clipPath></defs>' +
+        '<g clip-path="url(#fx2-cotclip)"><g class="fx2-pt" transform="translate(' + f1(G.cx) + ' ' + f1(G.cy) + ') scale(' + G.k.toFixed(4) + ') translate(' + f1(-r.M.w / 2) + ' -415)">' + r.svg + '</g>' +
+        '<path class="fx2-sheet" d="M' + f1(mx) + ' ' + f1(sheetY) + 'Q' + f1(mx + mw2 / 2) + ' ' + f1(sheetY - 14 * G.k) + ' ' + f1(mx + mw2) + ' ' + f1(sheetY) + 'L' + f1(mx + mw2) + ' ' + f1(G.bot) + 'L' + f1(mx) + ' ' + f1(G.bot) + 'Z"/>' +
+        '<path class="fx2-fold" d="M' + f1(mx + mw2 * 0.3) + ' ' + f1(sheetY + 20 * G.k) + 'q' + f1(10 * G.k) + ' ' + f1(80 * G.k) + ' ' + f1(-6 * G.k) + ' ' + f1(200 * G.k) + 'M' + f1(mx + mw2 * 0.68) + ' ' + f1(sheetY + 30 * G.k) + 'q' + f1(-12 * G.k) + ' ' + f1(90 * G.k) + ' ' + f1(4 * G.k) + ' ' + f1(220 * G.k) + '"/></g>';
       drawOverlay(x);
       paint(x, false);
       if(cue) cue.place();
@@ -207,7 +212,9 @@
       h.push('<g class="fx2-on" data-on="band"><rect class="fx2-band" x="' + f1(M.armRx - 22) + '" y="' + f1(M.wrist - 18) + '" width="44" height="20" rx="6"/><rect class="fx2-band-t" x="' + f1(M.armRx - 12) + '" y="' + f1(M.wrist - 14) + '" width="24" height="12" rx="2"/></g>');
       h.push('<g class="fx2-on" data-on="bruise"><ellipse class="fx2-bruise" cx="' + f1(M.hx + M.r * 0.35) + '" cy="' + f1(M.eyeY - M.r * 0.62) + '" rx="' + f1(M.r * 0.34) + '" ry="' + f1(M.r * 0.2) + '"/><path class="fx2-cut" d="M' + f1(M.hx + M.r * 0.18) + ' ' + f1(M.eyeY - M.r * 0.64) + 'l' + f1(M.r * 0.34) + ' ' + f1(M.r * 0.06) + '"/></g>');
       h.push('<g class="fx2-on" data-on="basin"><path class="fx2-basin" d="M' + f1(M.hx + M.r * 1.5) + ' ' + f1(M.notch - M.r * 0.4) + 'q' + f1(M.r * 1.4) + ' ' + f1(-M.r * 1.0) + ' ' + f1(M.r * 2.6) + ' 0q' + f1(-M.r * 1.2) + ' ' + f1(M.r * 1.5) + ' ' + f1(-M.r * 2.6) + ' 0z"/><ellipse class="fx2-grounds" cx="' + f1(M.hx + M.r * 2.8) + '" cy="' + f1(M.notch - M.r * 0.35) + '" rx="' + f1(M.r * 0.8) + '" ry="' + f1(M.r * 0.35) + '"/></g>');
-      h.push('<g class="fx2-on" data-on="nosebleed"><path class="fx2-blood" d="M' + f1(M.hx - 6 * s) + ' ' + f1(M.noseY + 4 * s) + 'q-2 ' + f1(10 * s) + ' 1 ' + f1(16 * s) + 'M' + f1(M.hx + 6 * s) + ' ' + f1(M.noseY + 4 * s) + 'q2 ' + f1(10 * s) + ' -1 ' + f1(14 * s) + '"/></g>');
+      h.push('<g class="fx2-on" data-on="nosebleed"><path class="fx2-blood" d="M' + f1(M.hx - 5 * s) + ' ' + f1(M.noseY + 5 * s) + 'C' + f1(M.hx - 9 * s) + ' ' + f1(M.noseY + 14 * s) + ' ' + f1(M.hx - 4 * s) + ' ' + f1(M.mouthY - 2 * s) + ' ' + f1(M.hx - 8 * s) + ' ' + f1(M.mouthY + 8 * s) + 'L' + f1(M.hx - 2 * s) + ' ' + f1(M.mouthY + 8 * s) + 'C' + f1(M.hx) + ' ' + f1(M.mouthY - 4 * s) + ' ' + f1(M.hx - 2 * s) + ' ' + f1(M.noseY + 12 * s) + ' ' + f1(M.hx - 1 * s) + ' ' + f1(M.noseY + 5 * s) + 'Z"/>' +
+        '<path class="fx2-blood" d="M' + f1(M.hx + 4 * s) + ' ' + f1(M.noseY + 5 * s) + 'C' + f1(M.hx + 8 * s) + ' ' + f1(M.noseY + 12 * s) + ' ' + f1(M.hx + 5 * s) + ' ' + f1(M.noseY + 18 * s) + ' ' + f1(M.hx + 7 * s) + ' ' + f1(M.mouthY - 4 * s) + 'L' + f1(M.hx + 2 * s) + ' ' + f1(M.mouthY - 5 * s) + 'C' + f1(M.hx + 2 * s) + ' ' + f1(M.noseY + 14 * s) + ' ' + f1(M.hx + 1 * s) + ' ' + f1(M.noseY + 10 * s) + ' ' + f1(M.hx + 1 * s) + ' ' + f1(M.noseY + 5 * s) + 'Z"/>' +
+        '<ellipse class="fx2-crust" cx="' + f1(M.hx - 4 * s) + '" cy="' + f1(M.noseY + 4 * s) + '" rx="' + f1(4 * s) + '" ry="' + f1(2.4 * s) + '"/><ellipse class="fx2-crust" cx="' + f1(M.hx + 4 * s) + '" cy="' + f1(M.noseY + 4 * s) + '" rx="' + f1(4 * s) + '" ry="' + f1(2.4 * s) + '"/></g>');
       h.push('<g class="fx2-on" data-on="bvm">' + PD.bvm('ef-', M.hx, M.mouthY + 2 * s, s) + '</g>');
       h.push('<g class="fx2-on" data-on="cannula"><path class="fx2-tubing" d="M' + f1(M.hx - M.r * 1.1) + ' ' + f1(M.chin + M.r * 0.6) + 'Q' + f1(M.hx - M.r * 0.9) + ' ' + f1(M.noseY + 8 * s) + ' ' + f1(M.hx - 5 * s) + ' ' + f1(M.noseY + 6 * s) + 'M' + f1(M.hx + M.r * 1.1) + ' ' + f1(M.chin + M.r * 0.6) + 'Q' + f1(M.hx + M.r * 0.9) + ' ' + f1(M.noseY + 8 * s) + ' ' + f1(M.hx + 5 * s) + ' ' + f1(M.noseY + 6 * s) + '"/><path class="fx2-prong" d="M' + f1(M.hx - 6 * s) + ' ' + f1(M.noseY + 7 * s) + 'h' + f1(12 * s) + '"/></g>');
       h.push('<g class="fx2-on" data-on="nrb"><ellipse class="fx2-nrb" cx="' + f1(M.hx) + '" cy="' + f1(M.mouthY - 4 * s) + '" rx="' + f1(30 * s) + '" ry="' + f1(36 * s) + '"/><ellipse class="fx2-nrb-bag" cx="' + f1(M.hx) + '" cy="' + f1(M.chin + M.r * 1.4) + '" rx="' + f1(M.r * 0.75) + '" ry="' + f1(M.r * 0.95) + '"/></g>');
@@ -312,7 +319,7 @@
       if(dtag) pill(dtag, St.devAt[0], St.devAt[1] - 78, G.wide ? x.devTag || '' : '', 'middle');
       // the who chip, top left of the stretcher
       var who = gOv.querySelector('.fx2-who');
-      if(who){ var wy = G.bot - 22; pill(who, G.colW - 4, wy, x.who + (x.who.indexOf('·') < 0 && S().what ? ' · ' + (St.find === 'calm' ? 'fell, sore wrist' : S().what) : ''), 'start'); fitText(who.querySelector('text'), G.colW - 40); pill(who, G.colW - 4, wy, who.querySelector('text').textContent, 'end'); }
+      if(who){ var wy = G.bot - 22; pill(who, G.colW - 4, wy, x.who + (x.who.indexOf('·') < 0 && S().what ? ' · ' + S().what : ''), 'start'); fitText(who.querySelector('text'), G.colW - 40); pill(who, G.colW - 4, wy, who.querySelector('text').textContent, 'end'); }
       // the tray's tag (leader to the patient for what is drawn on the patient)
       var tag = gOv.querySelector('.fx2-tag'), tagTxt = x.tag || '';
       var anc = St.L.tagAnchor, tb = tag ? pill(tag, St.tagAt[0], St.tagAt[1], tagTxt, anc) : null;
@@ -356,7 +363,7 @@
       if(x.prop === 'band') return toStage(M, M.armRx, M.wrist - 8);
       if(x.prop === 'bruise') return toStage(M, M.hx + M.r * 0.6, M.eyeY - M.r * 0.6);
       if(x.prop === 'basin') return toStage(M, M.hx + M.r * 3.6, M.notch - M.r * 0.4);
-      if(x.prop === 'nosebleed') return toStage(M, M.hx + M.r * 0.25, M.noseY + 10);
+      if(x.prop === 'nosebleed') return toStage(M, M.hx + 8, M.noseY + 6);
       var f = F();
       if(f && f.face && !f.prop) return toStage(M, M.hx + M.r * 1.05, M.eyeY);
       return null;

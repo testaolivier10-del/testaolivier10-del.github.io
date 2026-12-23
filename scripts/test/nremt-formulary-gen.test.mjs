@@ -40,7 +40,7 @@ for (const kind of Object.keys(FLOOR)) {
 }
 
 test('decide: the key is the outcome its finding calls for; defensible options are never offered', () => {
-  const EXCL = { 'oxygen.give': ['co'], 'oxygen.copd': ['co'], 'naloxone.give': ['nose'], 'naloxone.breathing': ['wait'] };
+  const EXCL = { 'oxygen.give': ['co'], 'oxygen.copd': ['co'], 'naloxone.give': ['nose'], 'naloxone.breathing': ['wait'], 'naloxone.nose': ['give'], 'glucose.notlow': ['wait'] };
   for (let s = 1; s <= N; s++) {
     const q = G.gen('decide', s), out = G.OUT[q.drug];
     const want = q.finding === 'heart' ? 'adult' : q.finding;
@@ -48,6 +48,20 @@ test('decide: the key is the outcome its finding calls for; defensible options a
     for (const x of EXCL[q.drug + '.' + want] || []) assert.ok(!q.choices.includes(out[x]), q.id + ' offers ' + x);
     if (q.finding === 'heart') assert.ok(q.choices.includes(out.heart), q.id + ' heart choice beside it');
   }
+});
+
+test('give or hold: picking the lone give-worded (or lone hold-worded) choice scores at most 35%; dose distractors are the same drug', () => {
+  let hit = 0;
+  for (let s = 1; s <= N; s++) {
+    const q = G.gen('decide', s), g = q.choices.map(c => /^(Give|Assist|Ventilate)/.test(c)), ng = g.filter(Boolean).length;
+    const pick = ng === 1 ? g.indexOf(true) : ng === 3 ? g.indexOf(false) : -1; hit += pick === q.ans ? 1 : pick < 0 ? 0.25 : 0;
+    const t = q.choices.join(' ');
+    if (q.drug === 'epi') assert.ok(!/lips and tongue swelling/i.test(JSON.stringify(q.chart)), q.id);
+  }
+  console.log(`give or hold: minority strategy ${(hit / N * 100).toFixed(0)}%`);
+  assert.ok(hit / N <= 0.35);
+  const fam = { aspirin: /mg|under the tongue/, nitro: /mg/, epi: /mg/, naloxone: /mg/, glucose: /tube/, oxygen: /L\/min/ };
+  for (let s = 1; s <= N; s++) { const q = G.gen('dose', s); q.choices.forEach(c => assert.ok(fam[q.drug].test(c), q.id + ' ' + c)); if (q.drug === 'oxygen') q.choices.forEach(c => assert.ok(/L\/min/.test(c), q.id)); if (q.drug === 'nitro' || q.drug === 'aspirin') assert.ok(!q.choices.includes('One tube between cheek and gum')); }
 });
 
 test('effect: distractors are never an effect of that drug', () => {
@@ -74,7 +88,7 @@ test('Explore: every finding\'s stamp agrees with its cause line, and each drug 
     assert.ok(/^(Give|Assist)/.test(sc.cause[2]), d + ' base gives: ' + sc.cause[2]);
     assert.ok(sc.finds.some(f => !f.give), d + ' has a hold');
     for (const f of sc.finds) {
-      assert.ok(f.give ? /^(Give|Assist)/.test(f.cause[2]) : /^(Hold|Stop)/.test(f.cause[2]), d + '.' + f.id + ': ' + f.cause[2]);
+      assert.ok(f.give ? /^(Give|Assist|Ventilate)/.test(f.cause[2]) : /^(Hold|Stop)/.test(f.cause[2]), d + '.' + f.id + ': ' + f.cause[2]);
       assert.ok(f.chip.split(/\s+/).length <= 4, d + '.' + f.id + ' chip words');
       for (const t of [f.chip, f.tag || '', ...f.cause]) assert.ok(!/[—–]| - /.test(t), t);
     }

@@ -135,15 +135,15 @@
         var F = figAt(a.fig, cx, cy, f.w / 2, f.h * 0.485, k, { top: '#7FA7C9', bot: '#4A5B72', hair: a.m < 12 ? null : ['#5A4030', false] });
         gFig.innerHTML = '<rect class="rc2-ruler" x="' + f1(colW + 4) + '" y="' + f1(top) + '" width="10" height="' + f1(knobY - 30 - top) + '" rx="3"/>' + F.svg;
         // the three instruments on the right: heart, breaths, the cuff
-        var rx = colW + 30, rw = G.W - rx - 16, iy = top + 10, ih = (knobY - 40 - iy) / 3, fs = G.fs;
+        var rx = colW + (wide ? 60 : 30), rw = G.W - rx - 16, iy = top + 10, ih = (knobY - 40 - iy) / 3, fs = G.fs;
         var hr = (row[2] + row[3]) / 2, rr = (row[4] + row[5]) / 2, fl = R.sbpFloor(a.m), formula = a.m >= 12 && a.m <= 120;
         var h = [];
-        var r0 = Math.min(ih * (wide ? 0.34 : 0.24), 46);
+        var r0 = Math.min(ih * (wide ? 0.36 : 0.24), wide ? 78 : 46);
         h.push('<g class="rc2-heart" style="--beat:' + (60 / hr).toFixed(3) + 's" transform="translate(' + f1(rx + r0 + 4) + ' ' + f1(iy + ih * 0.5) + ')"><path class="rc2-heart-p" transform="scale(' + (r0 / 30).toFixed(3) + ')" d="M0 26C-30 6 -34 -14 -20 -24C-10 -30 -2 -24 0 -16C2 -24 10 -30 20 -24C34 -14 30 6 0 26Z"/></g>');
-        var PX = wide ? rx + r0 * 2 + 18 : rx - 8, PD2 = wide ? 0 : r0 + 16;
-        h.push(pillSvg('is-hr', PX, iy + ih * 0.5 + PD2, 'Heart ' + row[2] + ' to ' + row[3], 'start', fs * 1.05));
+        var PX = wide ? rx + r0 * 2 + 28 : rx - 8, PD2 = wide ? 0 : r0 + 16, pf = wide ? fs * 1.35 : fs * 1.05;
+        h.push(pillSvg('is-hr', PX, iy + ih * 0.5 + PD2, 'Heart ' + row[2] + ' to ' + row[3], 'start', pf));
         h.push('<g class="rc2-lung" style="--breath:' + (60 / rr).toFixed(3) + 's" transform="translate(' + f1(rx + r0 + 4) + ' ' + f1(iy + ih * 1.5) + ')"><g class="rc2-lung-i" transform="scale(' + (r0 / 30).toFixed(3) + ')"><path class="rc2-lung-p" d="M-4 -26V-6C-8 -2 -14 0 -18 -4C-28 0 -32 16 -28 26C-22 30 -10 28 -4 20ZM4 -26V-6C8 -2 14 0 18 -4C28 0 32 16 28 26C22 30 10 28 4 20Z"/></g></g>');
-        h.push(pillSvg('is-rr', PX, iy + ih * 1.5 + PD2, 'Breaths ' + row[4] + ' to ' + row[5], 'start', fs * 1.05));
+        h.push(pillSvg('is-rr', PX, iy + ih * 1.5 + PD2, 'Breaths ' + row[4] + ' to ' + row[5], 'start', pf));
         // the cuff's gauge: 0 to 180 mmHg on a half dial, the needle at the floor
         var gx = rx + r0 + 4, gy = iy + ih * (wide ? 2.62 : 2.45), gr = r0 * 1.05, ang = function(v){ return Math.PI * (1 - v / 180); };
         var nv = a.m >= 216 && St.age === AGES.length - 1 ? 90 : fl;
@@ -151,7 +151,7 @@
           '<path class="rc2-g-low" d="M' + f1(gx - gr * 0.92) + ' ' + f1(gy) + 'A' + f1(gr * 0.92) + ' ' + f1(gr * 0.92) + ' 0 0 1 ' + f1(gx + Math.cos(ang(nv)) * gr * 0.92) + ' ' + f1(gy - Math.sin(ang(nv)) * gr * 0.92) + '"/>' +
           '<line class="rc2-g-n" x1="' + f1(gx) + '" y1="' + f1(gy) + '" x2="' + f1(gx + Math.cos(ang(nv)) * gr * 0.86) + '" y2="' + f1(gy - Math.sin(ang(nv)) * gr * 0.86) + '"/><circle class="rc2-g-c" cx="' + f1(gx) + '" cy="' + f1(gy) + '" r="4"/></g>');
         var sbpTxt = St.age === AGES.length - 1 ? 'Systolic 90 to 140' : formula ? 'Lowest systolic 70 + 2 × ' + Math.floor(a.m / 12) + ' = ' + fl : 'Lowest systolic ' + row[6].replace('> ', '');
-        h.push(pillSvg('is-bp', PX, wide ? gy - gr * 0.4 : gy + 22, wide ? sbpTxt : sbpTxt.replace('Lowest systolic ', 'Lowest BP '), 'start', fs * (wide ? 1.05 : 0.95)));
+        h.push(pillSvg('is-bp', PX, wide ? gy - gr * 0.4 : gy + 22, wide ? sbpTxt : sbpTxt.replace('Lowest systolic ', 'Lowest BP '), 'start', wide ? pf : fs * 0.95));
         h.push(pillSvg('is-age', 10, top + 12, a.t, 'start', fs));
         gOv.innerHTML = h.join('');
         // fit the instrument pills: the longest must stay inside the stage
@@ -185,7 +185,17 @@
         if(V_SAY[g.V]) h.push(bubble(F.P(M.hx + 70, M.mouthY - 10), V_SAY[g.V], 'is-pt', 'start'));
         // the total and its parts
         var t = g.E + g.V + g.M, band = R.gcsBand(t), tx = wide ? G.W - 20 : G.W - 10, ty = wide ? 40 : G.H * 0.58;
-        h.push(totalBlock(tx, ty, 'end', wide ? 44 : 34, [[String(t)], ['GCS: E' + g.E + ' V' + g.V + ' M' + g.M, 'rc2-tot-k'], [wide ? band : band.replace(/ \(.*\)$/, ''), 'rc2-tot-b rc2-b-' + (t <= 8 ? 'bad' : t < 15 ? 'warn' : 'good'), G.fs * 0.95]]));
+        h.push(totalBlock(tx, ty, 'end', wide ? 44 : 34, [[String(t)], ['GCS: E' + g.E + ' V' + g.V + ' M' + g.M, 'rc2-tot-k'], [t === 15 ? 'Normal response' : wide ? band : band.replace(/ \(.*\)$/, ''), 'rc2-tot-b rc2-b-' + (t <= 8 ? 'bad' : t < 15 ? 'warn' : 'good'), G.fs * 0.95]]));
+        if(wide){
+          // the scale beside him: each part's levels as chips, the one he shows lit, its name under (display only)
+          var lx = areaW + 70, lw = G.W - lx - 30, ly = ty + 130, rowH = Math.min(118, (G.H - ly - 20) / 3), cs = Math.min(46, (lw - 10) / 6.4);
+          [['E', 'Eyes', 4], ['V', 'Words', 5], ['M', 'Movement', 6]].forEach(function(P, i){
+            var y0 = ly + i * rowH, cur = g[P[0]], name = R.GCS[P[0]][P[2] - cur][1];
+            h.push('<g class="rc2-lad"><text class="rc2-lad-k" x="' + f1(lx) + '" y="' + f1(y0) + '" font-size="' + f1(G.fs) + '">' + P[1] + ' (' + P[0] + ', 1 to ' + P[2] + ')</text>');
+            for(var n = P[2]; n >= 1; n--){ var cx2 = lx + (P[2] - n) * (cs + 8); h.push('<rect class="rc2-lad-c' + (n === cur ? ' is-on' : '') + '" x="' + f1(cx2) + '" y="' + f1(y0 + 12) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="10"/><text class="rc2-lad-n' + (n === cur ? ' is-on' : '') + '" x="' + f1(cx2 + cs / 2) + '" y="' + f1(y0 + 12 + cs * 0.66) + '" text-anchor="middle" font-size="' + f1(cs * 0.5) + '">' + n + '</text>'); }
+            h.push('<text class="rc2-lad-t" x="' + f1(lx) + '" y="' + f1(y0 + 12 + cs + G.fs * 1.4) + '" font-size="' + f1(G.fs) + '">' + esc(name) + '</text></g>');
+          });
+        }
         gOv.innerHTML = h.join('');
         // the three taps: on the eyes, beside the mouth, on the arm
         var pe = F.P(M.hx - M.r * 1.9, M.eyeY), pm = F.P(M.hx - M.r * 1.9, M.mouthY + M.r * 0.9), arm = pose.r[1], pa = F.P(arm[0] - 70, arm[1]);
@@ -333,7 +343,7 @@
         var h = [];
         h.push(bubble(F.P(M.hx + 60, M.mouthY - 30), s.speech ? 'Yuh cahn tee… ol… dah…' : 'You can’t teach an old dog new tricks.', 'is-pt', 'start'));
         var n = s.face + s.arm + s.speech, tx = G.W - 16, ty = wide ? 40 : G.H * 0.72;
-        h.push(totalBlock(tx, ty, 'end', wide ? 40 : 30, [[n + ' of 3'], ['abnormal', 'rc2-tot-k'], [n ? 'Stroke likely: about 70%' : 'All three normal', 'rc2-tot-b rc2-b-' + (n ? 'bad' : 'good'), G.fs * 0.95]]));
+        h.push(totalBlock(tx, ty, 'end', wide ? 40 : 30, [[n + ' of 3'], ['abnormal', 'rc2-tot-k'], [n === 1 ? 'One abnormal: about 70%' : n ? 'More than one: higher still' : 'All three normal', 'rc2-tot-b rc2-b-' + (n ? 'bad' : 'good'), G.fs * 0.95]]));
         gOv.innerHTML = h.join('');
         var pf = F.P(M.hx - M.r * 1.8, M.mouthY), pa = F.P(118, 330);
         taps([{ k: 'face', label: 'Smile', x: Math.max(6, pf[0] - 80), y: pf[1] - 22, pressed: !!s.face, aria: 'Smile: ' + (s.face ? 'one side droops' : 'both sides move') + '. Tap to change.' },
@@ -388,29 +398,61 @@
       x = Math.max(6, Math.min(G.W - w - 6, x)); y = Math.max(fs * 1.2 + 6, Math.min(G.H - fs * 1.2 - 6, y));
       return '<g class="rc2-bub ' + cls + '"><rect x="' + f1(x) + '" y="' + f1(y - fs * 1.1) + '" width="' + f1(w) + '" height="' + f1(fs * 2.2) + '" rx="' + f1(fs) + '"/><text x="' + f1(x + 10) + '" y="' + f1(y + fs * 0.35) + '" font-size="' + f1(fs) + '">' + esc(text) + '</text></g>';
     }
+    /* an arm drawn as a limb, not a stick: a tapered upper arm and forearm (outline, skin, a lit edge), a rounded elbow,
+       the sleeve over the shoulder, and a hand with a thumb turned along the forearm (image px of the adult figure) */
+    function seg(a, b, w0, w1){
+      // a quad and a disc at each end, all wound the same way, so pieces in one path never cut holes in each other
+      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      var P = [[a[0] + nx * w0, a[1] + ny * w0], [b[0] + nx * w1, b[1] + ny * w1], [b[0] - nx * w1, b[1] - ny * w1], [a[0] - nx * w0, a[1] - ny * w0]];
+      var ar = 0; P.forEach(function(p, i){ var q = P[(i + 1) % 4]; ar += p[0] * q[1] - q[0] * p[1]; });
+      var sf = ar > 0 ? 1 : 0;
+      function disc(c, r){ return 'M' + f1(c[0] - r) + ' ' + f1(c[1]) + 'A' + f1(r) + ' ' + f1(r) + ' 0 1 ' + sf + ' ' + f1(c[0] + r) + ' ' + f1(c[1]) + 'A' + f1(r) + ' ' + f1(r) + ' 0 1 ' + sf + ' ' + f1(c[0] - r) + ' ' + f1(c[1]) + 'Z'; }
+      return 'M' + P.map(function(p){ return f1(p[0]) + ' ' + f1(p[1]); }).join('L') + 'Z' + disc(a, w0) + disc(b, w1);
+    }
+    function hand(e, w, palms){
+      var dx = w[0] - e[0], dy = w[1] - e[1], ang = Math.atan2(dy, dx) * 180 / Math.PI - 90, sc = palms ? 1.1 : 1;
+      return '<g transform="translate(' + f1(w[0]) + ' ' + f1(w[1]) + ') rotate(' + f1(ang) + ') scale(' + sc + ')">' +
+        '<path class="rc2-hand" d="M-15 -6C-17 8 -15 26 -9 34C-4 40 6 40 11 34C16 26 17 8 15 -6Z"/>' +
+        '<path class="rc2-hand" d="M13 0C22 4 26 12 24 18C22 22 17 20 14 14Z"/>' +
+        '<path class="rc2-knuck" d="M-8 30v6M-2 32v7M4 32v7M9 30v6"/></g>';
+    }
     function arms(p, shirt, palms){
       var h = [];
       ['r', 'l'].forEach(function(side){
-        var s0 = SH[side], q = p[side], up = 'M' + s0[0] + ' ' + s0[1] + 'L' + q[0][0] + ' ' + q[0][1], fo = 'M' + q[0][0] + ' ' + q[0][1] + 'L' + q[1][0] + ' ' + q[1][1];
-        h.push('<path class="rc2-arm-o" d="' + up + 'L' + q[1][0] + ' ' + q[1][1] + 'L' + q[2][0] + ' ' + q[2][1] + '"/>');
-        h.push('<path class="rc2-arm" d="' + up + '"/><path class="rc2-arm rc2-fore" d="' + fo + 'L' + q[2][0] + ' ' + q[2][1] + '"/>');
-        h.push('<path class="rc2-sleeve" d="M' + s0[0] + ' ' + s0[1] + 'L' + f1(lerp(s0[0], q[0][0], 0.42)) + ' ' + f1(lerp(s0[1], q[0][1], 0.42)) + '" style="stroke:' + shirt + '"/>');
-        h.push('<ellipse class="rc2-hand" cx="' + q[2][0] + '" cy="' + q[2][1] + '" rx="' + (palms ? 22 : 19) + '" ry="' + (palms ? 26 : 24) + '"/>');
+        var s0 = SH[side], q = p[side];
+        h.push('<path class="rc2-arm-o" d="' + seg(s0, q[0], 25, 21) + seg(q[0], q[1], 21, 16) + '"/>');
+        h.push('<path class="rc2-arm" d="' + seg(s0, q[0], 23, 19) + '"/><path class="rc2-arm rc2-fore" d="' + seg(q[0], q[1], 19, 14) + '"/>');
+        h.push('<path class="rc2-arm-hi" d="M' + f1(lerp(s0[0], q[0][0], 0.45)) + ' ' + f1(lerp(s0[1], q[0][1], 0.45)) + 'L' + f1(lerp(q[0][0], q[1][0], 0.85)) + ' ' + f1(lerp(q[0][1], q[1][1], 0.85)) + '"/>');
+        h.push('<path class="rc2-sleeve-p" d="' + seg(s0, [lerp(s0[0], q[0][0], 0.45), lerp(s0[1], q[0][1], 0.45)], 27, 25) + '" style="fill:' + shirt + '"/>');
+        h.push(hand(q[1], q[2], palms));
       });
       return '<g class="rc2-arms">' + h.join('') + '</g>';
     }
+    /* the newborn, drawn for this card (head to toe about 470 local units; a newborn's head is a quarter of its length):
+       a big round head with a soft crown, ears, a button nose and closed puffy eyes; a round belly with the clamped cord;
+       arms and legs as tapered limbs that bend in with tone (flexed: arms up by the face, legs drawn up like a frog),
+       fists and feet; the skin, and the hands and feet apart from it, take the appearance score's colour */
+    function nbLimb(pts, w0, w1){ var d = ''; for(var i = 0; i < pts.length - 1; i++) d += seg(pts[i], pts[i + 1], i ? w1 + (w0 - w1) * 0.4 : w0, w1); return '<path class="rc2-nb-lo" d="' + d + '"/><path class="rc2-nb-l" d="' + d + '"/>'; }
     function newborn(a){
       var skin = a[0] === 2 ? 'is-pink' : a[0] === 1 ? 'is-acro' : 'is-blue';
-      var flex = a[3] === 2 ? 1 : a[3] === 1 ? 0.5 : 0;
-      function limb(x0, y0, ex, ey, hx, hy, cls){ return '<path class="rc2-nb-l ' + cls + '" d="M' + x0 + ' ' + y0 + 'Q' + ex + ' ' + ey + ' ' + hx + ' ' + hy + '"/><circle class="rc2-nb-e ' + cls + '" cx="' + hx + '" cy="' + hy + '" r="15"/>'; }
-      var L = function(a1, b1){ return f1(lerp(a1, b1, flex)); };
-      return '<g class="rc2-nb-s ' + skin + '">' +
-        limb(-48, -10, L(-110, -84), L(30, -20), L(-130, -64), L(110, -110), 'is-x') + limb(48, -10, L(110, 84), L(30, -20), L(130, 64), L(110, -110), 'is-x') +
-        limb(-30, 110, L(-70, -96), L(200, 150), L(-60, -60), L(270, 120), 'is-x') + limb(30, 110, L(70, 96), L(200, 150), L(60, 60), L(270, 120), 'is-x') +
-        '<ellipse class="rc2-nb-b" cx="0" cy="40" rx="62" ry="88"/><circle class="rc2-nb-h" cx="0" cy="-102" r="66"/>' +
-        '<path class="rc2-nb-cord" d="M0 52q8 16 -4 30"/><rect class="rc2-nb-clamp" x="-14" y="80" width="22" height="9" rx="3"/>' +
-        '<g class="rc2-nb-f"><path class="rc2-nb-eye" d="M-30 -108q10 6 20 0M10 -108q10 6 20 0"/>' +
-        '<path class="rc2-nb-m rc2-m0" d="M-10 -72q10 3 20 0"/><path class="rc2-nb-m rc2-m1" d="M-14 -70q14 -10 28 0M-30 -122l14 6M30 -122l-14 6"/><path class="rc2-nb-m rc2-m2" d="M-14 -76q14 26 28 0z"/></g></g>';
+      var f = a[3] === 2 ? 1 : a[3] === 1 ? 0.5 : 0, L = function(p, q){ return [lerp(p[0], q[0], f), lerp(p[1], q[1], f)]; };
+      // limp -> flexed: [shoulder or hip, elbow or knee, hand or foot]
+      var armR = [[-50, -8], L([-104, 52], [-92, -40]), L([-120, 128], [-58, -96])], armL = [[50, -8], L([104, 52], [92, -40]), L([120, 128], [58, -96])];
+      var legR = [[-30, 112], L([-44, 198], [-104, 138]), L([-48, 272], [-72, 218])], legL = [[30, 112], L([44, 198], [104, 138]), L([48, 272], [72, 218])];
+      function ext(p, cls, r){ return '<ellipse class="rc2-nb-e ' + cls + '" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" rx="' + r + '" ry="' + (r * 1.15) + '"/>'; }
+      return '<g transform="translate(0 -18) scale(.84)">' + '<defs><radialGradient id="rc2-nbg" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient></defs>' +
+        '<g class="rc2-nb-s ' + skin + '">' +
+        nbLimb(legR, 26, 20) + nbLimb(legL, 26, 20) + ext(legR[2], 'is-x', 18) + ext(legL[2], 'is-x', 18) +
+        '<path class="rc2-nb-b" d="M-58 -12C-74 30 -66 96 -40 124C-16 146 16 146 40 124C66 96 74 30 58 -12C44 -32 -44 -32 -58 -12Z"/>' +
+        '<path d="M-58 -12C-74 30 -66 96 -40 124C-16 146 16 146 40 124C66 96 74 30 58 -12C44 -32 -44 -32 -58 -12Z" fill="url(#rc2-nbg)"/>' +
+        nbLimb(armR, 19, 15) + nbLimb(armL, 19, 15) + ext(armR[2], 'is-x', 14) + ext(armL[2], 'is-x', 14) +
+        '<path class="rc2-nb-cord" d="M2 62q12 14 2 26q-8 10 4 20"/><rect class="rc2-nb-clamp" x="-6" y="104" width="24" height="9" rx="3"/>' +
+        '<ellipse class="rc2-nb-ear" cx="-66" cy="-96" rx="11" ry="17"/><ellipse class="rc2-nb-ear" cx="66" cy="-96" rx="11" ry="17"/>' +
+        '<circle class="rc2-nb-h" cx="0" cy="-100" r="68"/><circle cx="0" cy="-100" r="68" fill="url(#rc2-nbg)"/>' +
+        '<path class="rc2-nb-hair" d="M-40 -150C-20 -168 20 -168 40 -150C24 -156 -24 -156 -40 -150Z"/>' +
+        '<g class="rc2-nb-f"><path class="rc2-nb-lid" d="M-34 -106q12 9 24 0M10 -106q12 9 24 0"/><path class="rc2-nb-eye" d="M-34 -106q12 5 24 0M10 -106q12 5 24 0"/>' +
+        '<path class="rc2-nb-nose" d="M-6 -86q6 6 12 0"/><ellipse class="rc2-nb-cheek" cx="-34" cy="-80" rx="12" ry="7"/><ellipse class="rc2-nb-cheek" cx="34" cy="-80" rx="12" ry="7"/>' +
+        '<path class="rc2-nb-m rc2-m0" d="M-9 -66q9 3 18 0"/><path class="rc2-nb-m rc2-m1" d="M-13 -64q13 -9 26 0M-34 -122l14 6M34 -122l-14 6"/><path class="rc2-nb-m rc2-m2" d="M-15 -72q15 28 30 0z"/></g></g></g>';
     }
     function startTag(s){
       if(s.walk) return { key: 'green', word: 'Green: minor', why: 'walks' };
@@ -452,7 +494,7 @@
         P = last ? [{ t: last.name + ' ' + (St.child ? last.child : last.adult) + '%', role: 'val' }, { t: 'Total ' + tot + '%', role: 'tot' }].concat(tot > 10 ? [{ t: 'over 10%: burn center if partial thickness', role: 'bad' }] : [])
           : [{ t: St.child ? 'Child chart' : 'Adult chart', role: 'val' }, { t: St.child ? 'head 18%, each leg 13.5%' : 'head 9%, each leg 18%', role: 'why' }, { t: 'Total ' + tot + '%', role: 'tot' }]; }
       if(t === 'start'){ var tg = startTag(St.start); P = [{ t: tg.why.charAt(0).toUpperCase() + tg.why.slice(1), role: 'val' }, { t: tg.word, role: 'tag-' + tg.key }]; }
-      if(t === 'stroke'){ var s4 = St.stroke, n = s4.face + s4.arm + s4.speech; var nw = G && !G.wide, names = nw ? ['Droop', 'Drift', 'Speech'] : ['Facial droop', 'Arm drift', 'Slurred speech']; P = [{ t: n ? names.filter(function(x, i){ return [s4.face, s4.arm, s4.speech][i]; }).join(' + ') : 'Smile, arms, speech normal', role: 'val' }, { t: n ? 'about 70% chance of stroke' : 'scale normal', role: n ? 'bad' : 'good' }].concat(nw ? [] : [{ t: n ? 'Note last known well' : 'Keep assessing', role: 'why' }]); }
+      if(t === 'stroke'){ var s4 = St.stroke, n = s4.face + s4.arm + s4.speech; var nw = G && !G.wide, names = nw ? ['Droop', 'Drift', 'Speech'] : ['Facial droop', 'Arm drift', 'Slurred speech']; P = [{ t: n ? names.filter(function(x, i){ return [s4.face, s4.arm, s4.speech][i]; }).join(' + ') : 'Smile, arms, speech normal', role: 'val' }, { t: n === 1 ? 'about 70% chance of stroke' : n ? 'over 70% chance of stroke' : 'scale normal', role: n ? 'bad' : 'good' }].concat(nw ? [] : [{ t: n ? 'Note last known well' : 'Keep assessing', role: 'why' }]); }
       if(t === 'o2'){ var o2 = St.o2, d = R.O2[o2.dev], w = warnOf(o2); P = [{ t: d.name + ' ' + o2.flow + ' L/min', role: 'val' }, { t: o2.flow === 0 ? 'no flow' : R.o2pct(o2.dev, o2.flow), role: 'why' }, { t: w || (o2.flow === 0 ? 'turn it on' : 'in its range'), role: w || o2.flow === 0 ? 'warn' : 'good' }]; }
       cause.set(P, pre);
     }
@@ -531,13 +573,13 @@
     /* ---- "?" ---- */
     var ref = el('div', 'rc2-ref');
     ref.innerHTML = '<h3>What you are looking at</h3><p>Eight quick references, each used on a drawn patient. Tap the parts of the patient (or drag the knob) and the score, the tag or the range follows the card’s own table, which is below.</p>' +
-      '<ul><li><b>Vitals by age</b>: drag the age along the foot of the picture. The patient grows; the heart beats and the chest rises at the middle of the normal range; the cuff’s needle marks the lowest acceptable systolic (70 + 2 × age for ages 1 to 10). An age on the edge of two rows (3, 6 or 12 years) is read as the older row.</li>' +
+      '<ul><li><b>Vitals by age</b>: drag the age along the foot of the picture. Published ranges differ by source (the PALS chart and some EMT texts give infants faster breathing, up to 53 or 60 a minute); the card is the course’s table, and Test yourself asks “low” or “high” only for a reading outside every common range. The patient grows; the heart beats and the chest rises at the middle of the normal range; the cuff’s needle marks the lowest acceptable systolic (70 + 2 × age for ages 1 to 10). An age on the edge of two rows (3, 6 or 12 years) is read as the older row.</li>' +
       '<li><b>GCS</b>: tap Eyes, Words and Arms to step each part down a level. The voice bubble is your command (eyes to voice); the gloved hand is a painful stimulus (a trapezius squeeze, or a nail-bed pinch for withdrawal).</li>' +
       '<li><b>APGAR</b>: tap each sign to step it 2, 1, 0. The newborn is drawn for this card. Care never waits for the score: ventilate for apnea, gasping or a heart rate under 100.</li>' +
       '<li><b>Pediatric triangle</b>: tap a side of the triangle to mark it abnormal; the toddler in the doorway changes and the middle names the combination.</li>' +
       '<li><b>Rule of nines</b>: tap a region on the front or back to burn it; the total is the sum of the burned shares. The child chart is the infant and small-child one (head 18%, each leg 13.5%); many protocols use a Lund-Browder chart as a child grows.</li>' +
       '<li><b>START</b>: tap what you find, in the order START asks it. The first step that fails sets the tag; the steps after it are grayed. Children of about 1 to 8 are triaged with JumpSTART.</li>' +
-      '<li><b>Stroke scale</b> (Cincinnati): smile, arm drift with the eyes closed for 10 seconds, a phrase. Any one abnormal means about a 70% chance of an acute stroke. Note the time last known well.</li>' +
+      '<li><b>Stroke scale</b> (Cincinnati): smile, arm drift with the eyes closed for 10 seconds, a phrase. One abnormal test means about a 70% chance of an acute stroke; with more abnormal the chance is higher. Note the time last known well.</li>' +
       '<li><b>Oxygen devices</b>: pick the device and drag the flow. Each works only in its range: a cannula 1 to 6 L/min, a simple mask 6 to 10, a non-rebreather 10 to 15 (below about 10 its bag goes flat), a BVM with a reservoir at 15. Percentages are approximate.</li></ul>' +
       '<p class="rc2-ref-p"><button type="button" class="tk2-how rc2-ref-how">Show me how</button></p>' +
       '<p class="rc2-ref-s">The patients are made up for practice. ' + FG.CREDIT + ' For exam study only. Follow your local protocols and medical direction.</p>';

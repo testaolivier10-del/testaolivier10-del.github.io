@@ -285,3 +285,17 @@ Values follow the course's own cards and lessons; these need a person's word:
   "about 70%" is the notes' wording.
 - **Reference cards, APGAR newborn.** Drawn for the card (the course's figures are older babies); acrocyanosis is blue
   hands and feet with a pink body.
+- **(Review 2026-12-23) Naloxone auto-injector.** The only commercial EMT naloxone auto-injector (Evzio and its generic)
+  was discontinued in 2020; the 2019 Scope still lists "opioid antagonist auto-injector". The bloody nose case now keys
+  "Ventilate, then give it IM by auto-injector, if your protocol carries one" and never offers the intranasal dose
+  beside it; Explore says "spray may not absorb" then "Ventilate; IM if carried". Many EMTs would give the spray into
+  the other, undamaged nostril or keep ventilating; confirm the line the course takes.
+- **(Review 2026-12-23) Vitals cases.** "Low" and "high" readings now lie outside both the card's row and the PALS row
+  (Red Cross 2025: infant RR 30 to 53, HR 100 to 180; toddler RR 22 to 37, HR 98 to 140; preschool RR 20 to 28, HR 80 to
+  120; school age RR 18 to 25, HR 75 to 118), by 10 for heart rate and 6 for breathing; no "high" infant breathing
+  below 60; no "normal" breathing question for 6 to 12 months (the card's 24 to 30 and PALS's 30 to 53 do not overlap).
+  The card's table is unchanged (it is the notes' table). Should the card's 6 to 12 month breathing row change?
+- **(Review 2026-12-23) Stroke, more than one abnormal test.** Explore now says "one abnormal: about 70%" and "more than
+  one: higher still"; the reviewer's 85% for all three (Kothari 1999) was not verified, so no number is shown.
+- **(Review 2026-12-23) GCS bands.** 13 to 15 is "mild" (head injury classification); the total shows 15 as "Normal
+  response". The old ref-cards.js bands (13 to 14 mild, 15 normal, the open point above) are no longer used in Explore.

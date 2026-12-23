@@ -44,6 +44,13 @@ async function quiz(page) {
   await page.locator('.cr:not([hidden]) .cr-c').first().click(); n++;
   const fb = await page.evaluate(() => { const f = [...document.querySelectorAll('.cr-fb')].find(e => e.getClientRects().length); return f && f.textContent.trim(); });
   if (!fb) out.push('no visible feedback after an answer');
+  // a Rule of nines case from Review (review 2026-12-23, must fix 1): burns.js is fetched later, the page must not crash
+  const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.goto(page.url().split('#')[0].split('?')[0] + '?rc=b42#test-burns'); n++;
+  await page.waitForSelector('.cr:not([hidden]) .cr-c', { timeout: 15000 }).catch(() => out.push('?rc=b42 shows no question'));
+  const q = await page.evaluate(() => { const e = [...document.querySelectorAll('.cr-q')].find(x => x.getClientRects().length); return e ? e.textContent : ''; });
+  if (!/percent of the body/.test(q)) out.push('?rc=b42 opened ' + q);
+  errs.forEach(e => out.push('?rc=b42 page error ' + e));
   return { out, n };
 }
 await run({ name: 'Reference cards', page: '/nremt/reference-cards.html', api: '__rc', cueKeys: ['nremt-rc-vitals', 'nremt-rc-gcs', 'nremt-rc-apgar', 'nremt-rc-pat', 'nremt-rc-burns', 'nremt-rc-start', 'nremt-rc-stroke', 'nremt-rc-o2', 'nremt-rc-age', 'nremt-rc-flow'],

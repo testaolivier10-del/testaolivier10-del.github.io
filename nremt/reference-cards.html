@@ -385,7 +385,9 @@ document.addEventListener('DOMContentLoaded', function(){
       { value: 'stroke', label: 'Stroke scale', kind: 'stroke', how: 'The Cincinnati scale, and the time last known well.' },
       { value: 'o2', label: 'Oxygen devices', kind: 'o2', how: 'Which device and flow, and what goes wrong outside its range.' }
     ];
-    var params = new URLSearchParams(location.search), first = params.get('rc') && G.byId(params.get('rc'));
+    var params = new URLSearchParams(location.search), rcId = params.get('rc'), first = null;
+    // a Rule of nines id needs burns.js, fetched later: keep its kind now and build the case once burns.js is in
+    if(rcId && /^[vgapbskx]\d{1,9}$/.test(rcId)) first = rcId.charAt(0) === 'b' ? { kind: 'burns', lazy: rcId } : G.byId(rcId);
     var rounds = {};
     PARTS.forEach(function(p){
       rounds[p.value] = window.NremtCaseRound.build({ key: 'rc-' + p.value, title: p.label, kinds: [{ value: p.kind, label: p.label }], gen: G.gen, studio: studio,
@@ -415,7 +417,7 @@ document.addEventListener('DOMContentLoaded', function(){
         if(m === 'explore'){ if(user && rounds[part] && part !== ex.tab()) ex.tab(part); ex.shown(); return; }
         ex.hidden();
         if(rounds[part]){
-          var go = function(){ if(first && first.kind === part){ rounds[part].start(first); first = null; } else rounds[part].shown(); };
+          var go = function(){ if(first && first.kind === part){ var q = first.lazy ? G.byId(first.lazy) : first; first = null; if(q) rounds[part].start(q); else rounds[part].shown(); } else rounds[part].shown(); };
           if(part === 'burns') need('burns.js', go);
           else if(part === 'gcs' || part === 'apgar' || part === 'pat') need('ref-cards.js', function(){ RC = window.NremtRefCards && window.NremtRefCards.pure; var r = rounds[part]; if(!r.state.fixedSet){ r.state.fixedSet = 1; r.state.fixed = fixed(part); } go(); });
           else go();
