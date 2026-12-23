@@ -221,7 +221,7 @@
       plots: [
         { id: 'F-d', y: 'F', x: 'd', X: function(x){ return x; }, Y: function(y){ return y; }, xl: 'd', xu: 'm', yl: 'F', yu: 'N', linear: true },
         { id: 'F-d2', y: 'F', x: 'd²', X: function(x){ return x * x; }, Y: function(y){ return y; }, xl: 'd²', xu: 'm²', yl: 'F', yu: 'N', linear: false },
-        { id: 'F-sqrt', y: 'F', x: '√d', X: function(x){ return Math.sqrt(x); }, Y: function(y){ return y; }, xl: '√d', xu: 'm^½', yl: 'F', yu: 'N', linear: false },
+        { id: 'F-sqrt', y: 'F', x: '√d', X: function(x){ return Math.sqrt(x); }, Y: function(y){ return y; }, xl: '√d', xu: '√m', yl: 'F', yu: 'N', linear: false },
         { id: 'F-inv', y: 'F', x: '1/d', X: function(x){ return 1 / x; }, Y: function(y){ return y; }, xl: '1/d', xu: '1/m', yl: 'F', yu: 'N', linear: false }
       ],
       slopeUnit: 'N/m',
@@ -340,11 +340,11 @@
       meas: { sym: 'T', name: 'period', unit: 's', inst: 'photogate', d: 3 }, keep: 'the bob and the 8° release',
       P: { g: G, th: 8 },
       time: function(P, x){ return pendT(x, P.th); },
-      xs: [{ id: 'L', l: 'L', u: 'm', f: function(x){ return x; } }, { id: 'sqrtL', l: '√L', u: 'm^½', f: Math.sqrt }, { id: 'L2', l: 'L²', u: 'm²', f: function(x){ return x * x; } }],
+      xs: [{ id: 'L', l: 'L', u: 'm', f: function(x){ return x; } }, { id: 'sqrtL', l: '√L', u: '√m', f: Math.sqrt }, { id: 'L2', l: 'L²', u: 'm²', f: function(x){ return x * x; } }],
       ys: [{ id: 'T', l: 'T', u: 's', f: function(y){ return y; } }, { id: 'T2', l: 'T²', u: 's²', f: function(y){ return y * y; } }],
       lines: {
         'L|T2': { means: '4π²/g', su: 's²/m', q: 'g', qn: 'g', qu: 'm/s²', from: function(m){ return 4 * PI * PI / m; }, how: 'g = 4π²/slope' },
-        'sqrtL|T': { means: '2π/√g', su: 's/m^½', q: 'g', qn: 'g', qu: 'm/s²', from: function(m){ return 4 * PI * PI / (m * m); }, how: 'g = (2π/slope)²' }
+        'sqrtL|T': { means: '2π/√g', su: 's/√m', q: 'g', qn: 'g', qu: 'm/s²', from: function(m){ return 4 * PI * PI / (m * m); }, how: 'g = (2π/slope)²' }
       },
       truth: function(P){ return P.g; },
       mistakes: [
@@ -358,11 +358,11 @@
       meas: { sym: 't', name: 'time to the gate', unit: 's', inst: 'photogate', d: 3 }, keep: 'the ramp’s tilt and the cart',
       P: { th: 5, a: 0.97 * G * Math.sin(5 * PI / 180) },
       time: function(P, x){ return Math.sqrt(2 * x / P.a); },
-      xs: [{ id: 'd', l: 'd', u: 'm', f: function(x){ return x; } }, { id: 'sqrtd', l: '√d', u: 'm^½', f: Math.sqrt }, { id: 'd2', l: 'd²', u: 'm²', f: function(x){ return x * x; } }],
+      xs: [{ id: 'd', l: 'd', u: 'm', f: function(x){ return x; } }, { id: 'sqrtd', l: '√d', u: '√m', f: Math.sqrt }, { id: 'd2', l: 'd²', u: 'm²', f: function(x){ return x * x; } }],
       ys: [{ id: 't', l: 't', u: 's', f: function(y){ return y; } }, { id: 't2', l: 't²', u: 's²', f: function(y){ return y * y; } }],
       lines: {
         'd|t2': { means: '2/a', su: 's²/m', q: 'a', qn: 'acceleration a', qu: 'm/s²', from: function(m){ return 2 / m; }, how: 'a = 2/slope' },
-        'sqrtd|t': { means: '√(2/a)', su: 's/m^½', q: 'a', qn: 'acceleration a', qu: 'm/s²', from: function(m){ return 2 / (m * m); }, how: 'a = 2/slope²' }
+        'sqrtd|t': { means: '√(2/a)', su: 's/√m', q: 'a', qn: 'acceleration a', qu: 'm/s²', from: function(m){ return 2 / (m * m); }, how: 'a = 2/slope²' }
       },
       truth: function(P){ return P.a; },
       mistakes: [
@@ -376,7 +376,7 @@
       meas: { sym: 'T', name: 'period', unit: 's', inst: 'photogate', d: 3 }, keep: 'the spring',
       P: { k: 20, ms: 0.030 },
       time: function(P, x){ return 2 * PI * Math.sqrt((x + P.ms / 3) / P.k); },
-      xs: [{ id: 'm', l: 'm', u: 'kg', f: function(x){ return x; } }, { id: 'sqrtm', l: '√m', u: 'kg^½', f: Math.sqrt }, { id: 'm2', l: 'm²', u: 'kg²', f: function(x){ return x * x; } }],
+      xs: [{ id: 'm', l: 'm', u: 'kg', f: function(x){ return x; } }, { id: 'sqrtm', l: '√m', u: '√kg', f: Math.sqrt }, { id: 'm2', l: 'm²', u: 'kg²', f: function(x){ return x * x; } }],
       ys: [{ id: 'T', l: 'T', u: 's', f: function(y){ return y; } }, { id: 'T2', l: 'T²', u: 's²', f: function(y){ return y * y; } }],
       lines: {
         'm|T2': { means: '4π²/k', su: 's²/kg', q: 'k', qn: 'spring constant k', qu: 'N/m', from: function(m){ return 4 * PI * PI / m; }, how: 'k = 4π²/slope' }

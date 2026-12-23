@@ -821,17 +821,17 @@
       var placed = [], out = '';
       list.forEach(function(q){
         if(!q) return;
-        var wd = measure(q.s, q.cls) + 4, ht = 16, x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
+        var wd = measure(q.s, q.cls) + 4, ht = 18, x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
         var tries = q.fixed ? [[0, 0]] : [[0, 0], [0, -15], [0, 15], [0, -30], [0, 30], [-24, 0], [24, 0]], ok = null;
         for(var i = 0; i < tries.length && !ok; i++){
-          var bx = { x: Math.max(3, Math.min(W - wd - 3, x + tries[i][0])), y: q.y - 12 + tries[i][1], w: wd, h: ht };
+          var bx = { x: Math.max(3, Math.min(W - wd - 3, x + tries[i][0])), y: q.y - 13 + tries[i][1], w: wd, h: ht };
           if(bx.y < 2 || bx.y + ht > H - 2) continue;
           var hit = function(p){ return bx.x < p.x + p.w + 4 && p.x < bx.x + bx.w + 4 && bx.y < p.y + p.h + 4 && p.y < bx.y + bx.h + 4; };
           if(!placed.some(hit) && !(q.fixed ? [] : avoid).some(hit)) ok = bx;
         }
         if(!ok) return;
         placed.push(ok);
-        out += '<text class="sd2-l' + (q.cls ? ' ' + q.cls : '') + '" data-lab="1" x="' + (ok.x + 2).toFixed(1) + '" y="' + (ok.y + 12).toFixed(1) + '">' + q.s + '</text>';
+        out += '<text class="sd2-l' + (q.cls ? ' ' + q.cls : '') + '" data-lab="1" x="' + (ok.x + 2).toFixed(1) + '" y="' + (ok.y + 13).toFixed(1) + '">' + q.s + '</text>';
       });
       return out;
     }
@@ -966,6 +966,8 @@
       if(st.rel === 'pendulum'){ tPrev = snow(); kick(); }
       if(cue && cue.active()) cue.place();
     }
+    // text widths are measured once the web fonts are in (a fallback font measures narrower)
+    try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ mcache = {}; if(G4) paint(); }); }catch(e){}
     var ro = null, rt = null;
     if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
     else window.addEventListener('resize', layout);

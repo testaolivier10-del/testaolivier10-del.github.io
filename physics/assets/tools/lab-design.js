@@ -286,8 +286,8 @@
       g.px = g.cx + 12; g.py = g.cy + 30; g.pw = g.cw - 24; g.ph2 = g.ch - 42;
       // in Mistakes the slips sit in a band at the top of the paper (its measured height), the plot under it
       g.band = 0;
-      if(st.tab === 'slip'){ slipSeg.hidden = false; slipSeg.querySelectorAll('.ld2-segb').forEach(function(x){ var v = x.getAttribute('data-v'); if(v !== 'none') x.textContent = bn().mistakes[+v].chip; }); slipSeg.style.maxWidth = (g.cw - 20) + 'px'; g.band = slipSeg.offsetHeight + 6; }
-      g.l = g.px + (g.ph ? 42 : 50); g.r = g.px + g.pw - 14; g.t = g.py + g.band + (g.ph ? 40 : 46); g.b = g.py + g.ph2 - (g.ph ? 44 : 50);
+      if(st.tab === 'slip'){ slipSeg.hidden = false; slipSeg.querySelectorAll('.ld2-segb').forEach(function(x){ var v = x.getAttribute('data-v'); if(v !== 'none') x.textContent = bn().mistakes[+v].chip; }); slipSeg.style.maxWidth = (g.cw - 20) + 'px'; g.band = slipSeg.offsetHeight + 14; }
+      g.l = g.px + (g.ph ? 42 : 50); g.r = g.px + g.pw - 14; g.t = g.py + g.band + (g.ph ? 40 : 46); g.b = g.py + g.ph2 - (g.ph ? 58 : 64);
       return g;
     }
 
@@ -497,18 +497,18 @@
       var placed = [], out = '';
       list.forEach(function(q){
         if(!q) return;
-        var wd = measure(q.s, q.cls) + 4, ht = 16, x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
+        var wd = measure(q.s, q.cls) + 4, ht = 18, x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
         x = Math.max(3, Math.min(W - wd - 3, x));
         var tries = q.fixed ? [[0, 0]] : [[0, 0], [0, -15], [0, 15], [0, -30], [0, 30], [-20, 0], [20, 0], [0, -45], [0, 45]], ok = null;
         for(var i = 0; i < tries.length && !ok; i++){
-          var bx = { x: Math.max(3, Math.min(W - wd - 3, x + tries[i][0])), y: q.y - 12 + tries[i][1], w: wd, h: ht };
+          var bx = { x: Math.max(3, Math.min(W - wd - 3, x + tries[i][0])), y: q.y - 13 + tries[i][1], w: wd, h: ht };
           if(bx.y < 2 || bx.y + ht > H - 2) continue;
           var hit = function(p){ return bx.x < p.x + p.w + 4 && p.x < bx.x + bx.w + 4 && bx.y < p.y + p.h + 4 && p.y < bx.y + bx.h + 4; };
           if(!placed.some(hit) && !(q.avoid ? avoid : []).some(hit) && !(q.box || []).some(hit)) ok = bx;
         }
         if(!ok) return;
         placed.push(ok);
-        out += '<text class="ld2-l' + (q.cls ? ' ' + q.cls : '') + '" data-lab="1" x="' + r1(ok.x + 2) + '" y="' + r1(ok.y + 12) + '">' + q.s + '</text>';
+        out += '<text class="ld2-l' + (q.cls ? ' ' + q.cls : '') + '" data-lab="1" x="' + r1(ok.x + 2) + '" y="' + r1(ok.y + 13) + '">' + q.s + '</text>';
       });
       return out;
     }
@@ -533,9 +533,10 @@
         } else if(!A.line && rows().length >= 3 && !st.morph) glabs.push({ s: 'the points curve', x: (g.l + g.r) / 2, y: g.t + 4, anchor: 'middle', cls: 'is-curve', box: ptBox, avoid: true });
         else if(!rows().length) glabs.push({ s: 'no readings yet', x: (g.l + g.r) / 2, y: (g.t + g.b) / 2, anchor: 'middle', cls: 'is-note', fixed: true });
       } else if(!st.morph){
-        var lx = drawn.rg.x * 0.30, mk = st.slip[st.app] >= 0;
-        glabs.push({ s: (mk ? 'no mistake: ' : '') + A.line.q + ' ' + sig3(A.q), x: GX(lx, drawn.rg) - 8, y: GY(A.fit.m * lx + A.fit.b, drawn.rg) - 12, anchor: 'end', cls: mk ? 'is-ok' : 'is-q', box: ptBox, avoid: true });
-        if(A2) { var lx2 = drawn.rg.x * 0.62; glabs.push({ s: 'with the mistake: ' + A.line.q + ' ' + sig3(A2.q), x: GX(lx2, drawn.rg) + 10, y: GY(A2.fit.m * lx2 + A2.fit.b, drawn.rg) + 24, cls: 'is-slipt', box: ptBox, avoid: true }); }
+        // a two line key in the plot's top left corner (above both lines, which start at the bottom left)
+        var mk = st.slip[st.app] >= 0;
+        glabs.push({ s: (mk ? 'no mistake: ' : 'from the slope: ') + A.line.q + ' ' + sig3(A.q) + ' ' + A.line.qu, x: g.l + 8, y: g.t + 14, cls: mk ? 'is-ok' : 'is-q', fixed: true });
+        if(A2) glabs.push({ s: 'with the mistake: ' + A.line.q + ' ' + sig3(A2.q), x: g.l + 8, y: g.t + 37, cls: 'is-slipt', fixed: true });
       }
       // the axis names are buttons (Straighten) or plain names (Mistakes)
       var tl = gr.labs;
@@ -619,7 +620,7 @@
       take6.hidden = st.tab !== 'line';
       take6.disabled = !!st.queue.length;
       take6.textContent = st.queue.length ? 'Taking ' + (6 - st.queue.length) + ' of 6' : 'Take 6';
-      if(g.ph){ take6.style.left = ''; take6.style.right = 8 + 'px'; take6.style.top = (g.by + 52) * k + 'px'; } else { take6.style.right = ''; take6.style.left = (g.bx + 10) * k + 'px'; take6.style.top = (g.by + 50) * k + 'px'; }
+      if(g.ph){ take6.style.left = ''; take6.style.right = 8 + 'px'; take6.style.top = (g.by + 52) * k + 'px'; } else { take6.style.right = ''; take6.style.left = (g.bx + 10) * k + 'px'; take6.style.top = (g.by + 58) * k + 'px'; }
       var a = axes(), xo = b.xs[a[0]], yo = b.ys[a[1]];
       xBtn.innerHTML = '<span>' + xo.l + ' (' + unitTxt(xo.u) + ')</span>' + (st.tab === 'line' ? '<span class="ld2-cyc" aria-hidden="true">⇄</span>' : '');
       yBtn.innerHTML = '<span>' + yo.l + ' (' + unitTxt(yo.u) + ')</span>' + (st.tab === 'line' ? '<span class="ld2-cyc" aria-hidden="true">⇅</span>' : '');
@@ -627,7 +628,7 @@
       xBtn.disabled = yBtn.disabled = st.tab !== 'line';
       xBtn.setAttribute('aria-label', 'Horizontal axis: ' + xo.l + '. Tap to plot ' + nx.l + ' instead');
       yBtn.setAttribute('aria-label', 'Vertical axis: ' + yo.l + '. Tap to plot ' + ny.l + ' instead');
-      xBtn.style.left = ((g.l + g.r) / 2) * k + 'px'; xBtn.style.top = (g.b + 36) * k + 'px';
+      xBtn.style.left = ((g.l + g.r) / 2) * k + 'px'; xBtn.style.top = (g.b + (g.ph ? 41 : 44)) * k + 'px';
       yBtn.style.left = (g.l + 4) * k + 'px'; yBtn.style.top = (g.t - 22) * k + 'px';
     }
     svg.addEventListener('pointerdown', function(e){
@@ -681,7 +682,7 @@
       if(st.app === 'ramp'){ var a = 2 * x / (Tm * Tm); r = { app: st.app, x: x, Tm: Tm, T: Tm + 0.08 / (a * Tm) + 0.5, T2: Tm, a: a, v: a * Tm, t: 0, u: 0, done: false, shown: 0, hold: 0.08 / (a * Tm) + 0.5 }; }
       else r = { app: st.app, x: x, Tm: Tm, T: Tm, t: 0, u: 0, done: false, shown: 0, hold: 1.2 * Tm };
       if(red()){ r.done = true; r.shown = Tm; r.t = Tm; st.run = null; land(r); fade(); paint(); return; }
-      st.run = r; tPrev = now2();
+      st.run = r; tPrev = now2(); paint();
       var rb = box.getBoundingClientRect(); if(rb.top < 0 || rb.bottom > (window.innerHeight || 800)) try{ box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(e){}
       kick();
     }
@@ -771,6 +772,8 @@
       build(); makeControls(); paint();
       if(cue && cue.active()) cue.place();
     }
+    // text widths are measured once the web fonts are in (a fallback font measures narrower)
+    try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ mcache = {}; if(G2) paint(); }); }catch(e){}
     var ro = null, rt = null;
     if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
     else window.addEventListener('resize', layout);
