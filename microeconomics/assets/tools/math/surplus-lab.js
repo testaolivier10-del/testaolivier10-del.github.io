@@ -23,6 +23,8 @@
      incidence(o)                a tax on a linear market Qd = a - bP, Qs = c + dP
      generate(r, ctx, type)      a drill problem for ApMicroTools.drill; types
                                  surplus, control, tax, incidence, subsidy, trade, tariff
+                                 (trade deals exports about 2 in 5 times and tariff an import quota
+                                 about 2 in 5 times: p.variant 'exports' or 'quota')
 
    A graph step is ApMicroTools.drill's "graph" kind with a shade task: drill()
    grades it with ApMicroGrade.graph (exact cells, the slip named) and records
@@ -166,7 +168,60 @@
     if(slips && Object.keys(slips).length) g.slips = slips;
     return { key: key, kind: 'graph', spec: g, label: label, explain: okWhy, practice: practice, level: 'apply' };
   }
+  /* Options with wordings (tools v2 depth pass): each option is [[wording, ...], why]; one wording is picked for each
+     by balanceWords below. The drill shuffles the options (no step is fixed). */
+  /* Review fix (docs/tools-v2-reviews/micro2-review-2026-12-23.md): the wordings are picked so that the key's place,
+     when the options are sorted by length, is spread evenly: a target place is drawn at random and a combination of
+     wordings that puts the key there, untied, is chosen (every combination is tried, or 512 drawn at random when there are more; with none, the nearest place).
+     So neither the longest, the shortest nor any middle place finds the key more often than chance. */
+  function balanceWords(r, opts, correct){
+    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; });
+    return balanceSlots(r, W, function(c){ return c.map(function(w, i){ return W[i][w]; }); }, correct);
+  }
+  /* The same, over slots (recheck 2026-12-23, N2 to N4): a slot is one part with its wordings (a head, a reason, a
+     frame) that several options share, so the options that share a part share its words and no wording word belongs
+     to one option alone. make(choice) builds the options from one wording index per slot. Also kept off: the key
+     alone in the openings (first two words) while other options open alike. */
+  function balanceSlots(r, S, make, correct){
+    var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; };
+    var n0 = S.length, combos = [], idx = S.map(function(){ return 0; });
+    var all = S.reduce(function(a, w){ return a * w.length; }, 1);
+    if(all <= 512) for(;;){
+      combos.push(idx.slice());
+      var j = n0 - 1; while(j >= 0 && ++idx[j] >= S[j].length){ idx[j] = 0; j--; }
+      if(j < 0) break;
+    } else for(var t = 0; t < 512; t++) combos.push(S.map(function(w){ return r.int(0, w.length - 1); }));
+    // and the key does not alone share the most or the fewest parts (split at the connectors) with the other options
+    var cut = /\s*(?:,\s*)?\b(?:because|since)\b\s*|,\s*(?:as|which|so|and)\b\s*|\s*:\s*|\s*;\s*|\s+\u2192\s+|\s+and\s+(?:so\s+)?/i;
+    var parts = function(t){ return String(t).replace(/<[^>]+>/g, '').split(cut).map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean); };
+    var open2 = function(t){ return String(t).replace(/<[^>]+>/g, '').toLowerCase().split(/\s+/).slice(0, 2).join(' ').replace(/[,:;]$/, ''); };
+    // the target place is drawn from the places some combination can give the key untied (with none, any place)
+    var reach = {};
+    combos.forEach(function(c){ var ls = make(c).map(L), k = ls[correct]; if(ls.filter(function(x){ return x === k; }).length === 1) reach[ls.filter(function(x){ return x > k; }).length] = 1; });
+    var n = make(combos[0]).length, places = Object.keys(reach).map(Number), target = places.length ? r.pick(places) : r.int(0, n - 1), best = [], bestD = 1e9;
+    combos.forEach(function(c){
+      var O = make(c), ls = O.map(L), k = ls[correct];
+      var above = ls.filter(function(x){ return x > k; }).length, tie = ls.filter(function(x){ return x === k; }).length > 1;
+      var P = O.map(parts), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
+      var hi = Math.max.apply(null, sc), lo = Math.min.apply(null, sc), alone = hi > lo && ((sc[correct] === hi && sc.filter(function(x){ return x === hi; }).length === 1) || (sc[correct] === lo && sc.filter(function(x){ return x === lo; }).length === 1));
+      var op = O.map(open2), og = op.map(function(x){ return op.filter(function(y){ return y === x; }).length; }), odd = og[correct] === 1 && Math.max.apply(null, og) > 1;
+      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (odd ? 2 : 0) + (tie ? 1 : 0);
+      if(d < bestD){ bestD = d; best = [c]; } else if(d === bestD) best.push(c);
+    });
+    return make(r.pick(best));
+  }
+
+  function dealW(r, opts){
+    var pick = balanceWords(r, opts, 0);
+    return deal(r, opts.map(function(o, i){ return [pick[i], o[1]]; }));
+  }
+
   // Options in a random order with the key tracked.
+  // slotted options (recheck 2026-12-23): make(c) builds the options (key first) from one wording index per slot
+  function dealS(r, S, make, whys){
+    var o = balanceSlots(r, S, make, 0);
+    return deal(r, o.map(function(t, i){ return [t, whys[i]]; }));
+  }
   function deal(r, opts){
     var idx = M.shuffle(r, opts.map(function(x, i){ return i; }));
     return { options: idx.map(function(i){ return opts[i][0]; }), why: idx.map(function(i){ return opts[i][1]; }), correct: idx.indexOf(0) };
@@ -178,7 +233,8 @@
     { one: 'solar lantern', many: 'solar lanterns' }, { one: 'phone case', many: 'phone cases' }, { one: 'water filter', many: 'water filters' },
     { one: 'notebook', many: 'notebooks' }, { one: 'yoga mat', many: 'yoga mats' }, { one: 'hand fan', many: 'hand fans' }
   ];
-  var SCALES = [[2, 10], [2, 20], [4, 10], [2, 100], [10, 10], [4, 50], [6, 10]];
+  // dollars per graph step and units per graph step (the depth pass widened these from 7 pairs to 18)
+  var SCALES = [[2, 10], [2, 20], [4, 10], [2, 100], [10, 10], [4, 50], [6, 10], [1, 10], [1, 50], [3, 10], [3, 20], [5, 10], [5, 20], [8, 10], [6, 50], [4, 20], [1, 20], [10, 20]];
   function drawMarket(r){
     var sc = r.pick(SCALES);
     return { sD: r.pick([0, -1, -2]), sS: r.pick([0, -1, -2]), kP: sc[0], kQ: sc[1], good: r.pick(GOODS) };
@@ -228,24 +284,30 @@
   function genControl(r, ctx){
     var m, k, kind, gap, sp, at, tries = 0;
     do {
-      m = drawMarket(r); k = market(m); kind = r.pick(['ceiling', 'floor']); gap = r.pick([1.5, 2]);
+      m = drawMarket(r); k = market(m); kind = r.pick(['ceiling', 'floor']); gap = r.pick([1, 1.5, 2, 2.5]);
       at = kind === 'ceiling' ? k.eqG[1] - gap : k.eqG[1] + gap;
       sp = spec(m, { type: kind, at: at * m.kP });
     } while((bad(sp) || !(at - (-m.sS) >= 1) || !(10 + m.sD - at >= 1)) && ++tries < 60);
     var v = values(m, { type: kind, at: at * m.kP }), g = m.good, ceil = kind === 'ceiling';
     var word = ceil ? 'ceiling' : 'floor', gapQ = ceil ? v.shortage : v.surplusQty;
     var text = '<p>The government sets a price ' + word + ' of <b>' + money(v.at) + '</b> in the market for ' + g.many + '. Without it, ' + units(k.qe) + ' would sell at ' + money(k.pe) + '.</p>';
-    var kindC = deal(r, [
-      [ceil ? 'A shortage: quantity demanded is greater than quantity supplied' : 'A surplus: quantity supplied is greater than quantity demanded',
-        ceil ? 'Right. Below the equilibrium price buyers want ' + units(v.qd) + ' but sellers offer only ' + units(v.qs) + '.' : 'Right. Above the equilibrium price sellers offer ' + units(v.qs) + ' but buyers want only ' + units(v.qd) + '.'],
-      [ceil ? 'A surplus: quantity supplied is greater than quantity demanded' : 'A shortage: quantity demanded is greater than quantity supplied',
-        ceil ? 'A ceiling below the equilibrium price makes sellers offer less and buyers want more: a shortage, not a surplus.' : 'A floor above the equilibrium price makes buyers want less and sellers offer more: a surplus, not a shortage.'],
-      [ceil ? 'A shortage: supply is greater than demand' : 'A surplus: demand is greater than supply',
-        'Compare quantities, not curves: the curves do not move. It is quantity ' + (ceil ? 'demanded' : 'supplied') + ' that is greater at this price.'],
-      ['Neither: the market still clears at ' + money(k.pe), 'The ' + word + ' is binding: it sits ' + (ceil ? 'below' : 'above') + ' the equilibrium price, so the price cannot get to ' + money(k.pe) + '.']
+    // a two-by-two: (a shortage, a surplus) by (the quantities compared, the right reading; or a curve said to have
+    // moved, the content trap "demand is greater than supply"): the curves do not move under a price control
+    var QSH = ['A shortage, as quantity demanded is greater than quantity supplied', 'A shortage, since buyers want more units than sellers offer', 'A shortage, as buyers want more than sellers offer'],
+      QSU = ['A surplus, as quantity supplied is greater than quantity demanded', 'A surplus, since sellers offer more units than buyers want', 'A surplus, as sellers offer more than buyers want'],
+      CSH = ['A shortage, because demand increased', 'A shortage, because the demand curve shifted to the right', 'A shortage, because the ' + word + ' made demand increase and shift right'],
+      CSU = ['A surplus, because supply increased', 'A surplus, because the supply curve shifted to the right', 'A surplus, because the ' + word + ' made supply increase and shift right'];
+    var curveWhy = 'Neither curve moves under a price control: compare the quantities at the ' + word + '. Quantity ' + (ceil ? 'demanded' : 'supplied') + ' is greater.';
+    var QK = ceil ? QSH : QSU, QO = ceil ? QSU : QSH, CK = ceil ? CSH : CSU, CO = ceil ? CSU : CSH;
+    // the two quantity readings share one wording and the two curve readings another (recheck: no wording word alone)
+    var kindC = dealS(r, [[0, 1, 2], [0, 1, 2]], function(c){ return [QK[c[0]], QO[c[0]], CK[c[1]], CO[c[1]]]; }, [
+      ceil ? 'Right. Below the equilibrium price buyers want ' + units(v.qd) + ' but sellers offer only ' + units(v.qs) + '.' : 'Right. Above the equilibrium price sellers offer ' + units(v.qs) + ' but buyers want only ' + units(v.qd) + '.',
+      ceil ? 'A ceiling below the equilibrium price makes sellers offer less and buyers want more: a shortage, not a surplus.' : 'A floor above the equilibrium price makes buyers want less and sellers offer more: a surplus, not a shortage.',
+      curveWhy,
+      curveWhy + ' And it is a ' + (ceil ? 'shortage' : 'surplus') + ', not a ' + (ceil ? 'surplus' : 'shortage') + '.'
     ]);
     var steps = [
-      choice('kind', 'At the ' + word + ', what does the market have?', kindC.options, kindC.correct, kindC.why, '2.B'),
+      choice('kind', 'At the ' + word + ', what does the market have? Pick the statement that is right, reason and all.', kindC.options, kindC.correct, kindC.why, '2.B'),
       numStep('gap', 'How many units is the ' + (ceil ? 'shortage' : 'surplus') + '?', gapQ, [
         { value: Math.abs(k.qe - (ceil ? v.qs : v.qd)), why: 'Measure from quantity supplied to quantity demanded at the ' + word + ', not from the equilibrium quantity.' },
         { value: ceil ? v.qd : v.qs, why: 'That is one quantity. The ' + (ceil ? 'shortage' : 'surplus') + ' is the gap between quantity demanded and quantity supplied.' }
@@ -276,7 +338,7 @@
   /* ------------------------------------------------- type: tax */
   function genTax(r, ctx){
     var m, k, a, sp, tries = 0;
-    do { m = drawMarket(r); k = market(m); a = r.pick([2, 3]); sp = spec(m, { type: 'tax', amount: a * m.kP }); } while((bad(sp) || k.eqG[0] - a / 2 < 1) && ++tries < 60);
+    do { m = drawMarket(r); k = market(m); a = r.pick([1, 2, 3]); sp = spec(m, { type: 'tax', amount: a * m.kP }); } while((bad(sp) || k.eqG[0] - a / 2 < 1) && ++tries < 60);
     var v = values(m, { type: 'tax', amount: a * m.kP }), g = m.good;
     var text = '<p>The government puts a tax of <b>' + money(v.amount) + ' per unit</b> on sellers of ' + g.many + '. Before the tax, ' + units(k.qe) + ' sold at ' + money(k.pe) + '.</p>';
     var steps = [
@@ -329,15 +391,32 @@
     var dTxt = o.a + ' − ' + (o.b === 1 ? '' : o.b) + 'P', sHead = o.c < 0 ? '−' + (-o.c) + ' + ' : o.c === 0 ? '' : o.c + ' + ';
     var sTax = 'Qs = ' + sHead + (o.d === 1 ? '' : o.d) + '(P − ' + o.t + ')';
     var text = '<p>Demand for ' + g.many + ' is Q<sub>d</sub> = ' + dTxt + ' and supply is Q<sub>s</sub> = ' + sHead + (o.d === 1 ? '' : o.d) + 'P. The government puts a tax of <b>' + money(o.t) + ' per unit</b> on sellers, so sellers keep P − ' + o.t + ' of each sale.</p>';
-    var whoC = deal(r, [
-      even ? ['They split it evenly: demand and supply are equally elastic here', 'Right. Each quantity changes by the same amount per dollar, so at the starting point the two elasticities are equal and the tax splits evenly.'] :
-        buyersMore ? ['Buyers, because demand is less elastic than supply', 'Right. Quantity demanded changes by ' + o.b + ' per dollar and quantity supplied by ' + o.d + ', so demand is less elastic: buyers cannot easily cut back, and they bear more.'] :
-          ['Sellers, because supply is less elastic than demand', 'Right. Quantity supplied changes by ' + o.d + ' per dollar and quantity demanded by ' + o.b + ', so supply is less elastic: sellers cannot easily cut back, and they bear more.'],
-      even ? ['Buyers, because demand is less elastic than supply', 'Here the two quantities change by the same amount per dollar, so neither side is less elastic: the tax splits evenly.'] :
-        buyersMore ? ['Sellers, because supply is less elastic than demand', 'Supply is the more elastic side here (' + o.d + ' units per dollar against ' + o.b + '), so sellers can cut back more easily and bear less.'] :
-          ['Buyers, because demand is less elastic than supply', 'Demand is the more elastic side here (' + o.b + ' units per dollar against ' + o.d + '), so buyers can cut back more easily and bear less.'],
-      ['Sellers, because the tax is collected from them', 'Who sends the tax to the government does not decide who bears it. The burden falls more on the less elastic side.'],
-      even ? ['Sellers, because supply is less elastic than demand', 'Here the two quantities change by the same amount per dollar, so neither side is less elastic: the tax splits evenly.'] : ['They split it evenly whatever the elasticities', 'The split depends on elasticity: the less elastic side bears more of the tax.']
+    /* Review fix M2 (docs/tools-v2-reviews/micro2-review-2026-12-23.md): a balanced two-by-two plus "evenly".
+       Buyers and sellers are each named in two options, once with the elasticity reason and once with a reason that
+       does not decide the burden (who sends the tax, or which price is posted); "evenly" is always the fifth. So no
+       count of sides or reasons points at the key, and the stem asks for the statement right, reason and all. */
+    /* Recheck N4: in each problem both sides' elasticity options take the same form ("less elastic" or "responds less
+       to price"), both "who collects" options the same frame, and the "equally" option says "equally" in every
+       problem (the even key matches the elasticity form), so no single word marks the key. */
+    var BE = ['Buyers, because demand is less elastic than supply', 'Buyers, since quantity demanded responds less to price than quantity supplied'],
+      SE = ['Sellers, because supply is less elastic than demand', 'Sellers, since quantity supplied responds less to price than quantity demanded'],
+      BL = ['Buyers, because they pay the higher price at the register', 'Buyers, since the price they pay is the one that goes up'],
+      SL = ['Sellers, because the tax is collected from them', 'Sellers, since they are the ones who send the tax to the government'],
+      EVK = ['They split it equally: demand and supply are equally elastic', 'They split it equally: each quantity responds equally to price'],
+      EVW = ['They split it equally, whatever the elasticities', 'They split it equally: a tax always falls half on each side'];
+    var lawWhy = 'Who sends the tax, or which price is posted, does not decide who bears it: the burden falls more on the less elastic side' + (even ? '; here the two are equally elastic, so it splits evenly.' : ', here ' + (buyersMore ? 'buyers' : 'sellers') + '.');
+    var SLOTS = [[0, 1], [0, 1], [0, 1]];
+    var whoC = even ? dealS(r, SLOTS, function(c){ return [EVK[c[0]], BE[c[0]], SE[c[0]], BL[c[1]], SL[c[1]]]; }, [
+      'Right. Each quantity changes by the same amount per dollar, so at the starting point the two elasticities are equal and the tax splits evenly.',
+      'Here the two quantities change by the same amount per dollar, so neither side is less elastic: the tax splits evenly.',
+      'Here the two quantities change by the same amount per dollar, so neither side is less elastic: the tax splits evenly.',
+      lawWhy, lawWhy
+    ]) : dealS(r, SLOTS, function(c){ var KE = buyersMore ? BE : SE, OE = buyersMore ? SE : BE, KL = buyersMore ? BL : SL, OL = buyersMore ? SL : BL; return [KE[c[0]], OE[c[0]], KL[c[1]], OL[c[1]], EVW[c[2]]]; }, [
+      buyersMore ? 'Right. Quantity demanded changes by ' + o.b + ' per dollar and quantity supplied by ' + o.d + ', so demand is less elastic: buyers cannot easily cut back, and they bear more.' : 'Right. Quantity supplied changes by ' + o.d + ' per dollar and quantity demanded by ' + o.b + ', so supply is less elastic: sellers cannot easily cut back, and they bear more.',
+      buyersMore ? 'Supply is the more elastic side here (' + o.d + ' units per dollar against ' + o.b + '), so sellers can cut back more easily and bear less.' : 'Demand is the more elastic side here (' + o.b + ' units per dollar against ' + o.d + '), so buyers can cut back more easily and bear less.',
+      (buyersMore ? 'Buyers' : 'Sellers') + ' do bear more here, but not for that reason. ' + lawWhy,
+      lawWhy,
+      'The split depends on elasticity: the less elastic side bears more of the tax.'
     ]);
     var steps = [
       numStep('p0', 'Before the tax, what is the equilibrium price?', I.p0, [{ value: I.q0, why: 'That is the equilibrium quantity. Set Qₑ equal to Qₛ and solve for P.'.replace('Qₑ', 'Qd').replace('Qₛ', 'Qs') }], '3.A', { unit: 'dollars' }),
@@ -346,7 +425,7 @@
         { value: I.p0 + o.t / 2, why: 'An even split happens only when demand and supply are equally elastic. Solve Qd = ' + dTxt + ' against ' + sTax + '.' },
         { value: I.ps, why: 'That is the price sellers keep (the buyers’ price minus the tax).' }
       ].filter(function(x){ return !(even && Math.abs(x.value - I.pb) < 1e-9); }), '3.A', { unit: 'dollars', hint: 'With the tax, supply is ' + sTax + '. Set it equal to demand.' }),
-      choice('who', 'Who bears more of this tax?', whoC.options, whoC.correct, whoC.why, '2.B')
+      choice('who', 'Who bears more of this tax? Pick the statement that is right, reason and all.', whoC.options, whoC.correct, whoC.why, '2.B')
     ];
     return {
       type: 'incidence', ctx: ctx.id, topic: ctx.topic, text: text, table: table,
@@ -364,14 +443,14 @@
   /* ------------------------------------------------- type: subsidy */
   function genSubsidy(r, ctx){
     var m, k, a, sp, tries = 0;
-    do { m = drawMarket(r); k = market(m); a = r.pick([2, 3]); sp = spec(m, { type: 'subsidy', amount: a * m.kP }); } while((bad(sp) || k.eqG[0] + a / 2 > 9 || k.eqG[1] - a / 2 < 0.6) && ++tries < 60);
+    do { m = drawMarket(r); k = market(m); a = r.pick([1, 2, 3]); sp = spec(m, { type: 'subsidy', amount: a * m.kP }); } while((bad(sp) || k.eqG[0] + a / 2 > 9 || k.eqG[1] - a / 2 < 0.6) && ++tries < 60);
     var v = values(m, { type: 'subsidy', amount: a * m.kP }), g = m.good;
     var text = '<p>The government pays sellers of ' + g.many + ' a subsidy of <b>' + money(v.amount) + ' per unit</b>. Before the subsidy, ' + units(k.qe) + ' sold at ' + money(k.pe) + '.</p>';
-    var whyC = deal(r, [
-      ['The extra units cost more to make than buyers value them', 'Right. Beyond ' + units(k.qe) + ' units, supply (the cost of each unit) is above demand (its value to buyers): those trades lose value.'],
-      ['Fewer units are traded than at the equilibrium', 'A subsidy raises the quantity traded, to ' + units(v.q) + '. The loss comes from units that should not be made.'],
-      ['Buyers pay a higher price than before', 'Buyers pay less with a subsidy (' + money(v.pb) + ' instead of ' + money(k.pe) + ').'],
-      ['The government spends money on the subsidy', 'Spending moves money from taxpayers to buyers and sellers. Only part of it, the triangle beyond the equilibrium quantity, is lost.']
+    var whyC = dealW(r, [
+      [['The subsidy adds units whose cost exceeds their value to buyers', 'With the subsidy, extra units are made that cost more than buyers value them', 'The subsidy pays for units whose cost is above their value to buyers'], 'Right. Beyond ' + units(k.qe) + ' units, supply (the cost of each unit) is above demand (its value to buyers): those trades lose value.'],
+      [['Buyers and sellers trade fewer units than at the equilibrium', 'The subsidy cuts the units buyers and sellers trade below the old equilibrium'], 'A subsidy raises the quantity traded, to ' + units(v.q) + '. The loss comes from units that should not be made.'],
+      [['Buyers pay a higher price than before', 'Buyers now pay more for each unit than they did before the subsidy'], 'Buyers pay less with a subsidy (' + money(v.pb) + ' instead of ' + money(k.pe) + ').'],
+      [['Every dollar the government spends on the subsidy is lost to society', 'All the money spent on the subsidy is a loss to society'], 'Spending moves money from taxpayers to buyers and sellers. Only part of it, the triangle beyond the equilibrium quantity, is lost.']
     ]);
     var steps = [
       shadeStep('shade-cost', 'Shade the cost of the subsidy to the government.', sp, 'subsidy-cost', '4.B', 'The cost is the whole rectangle between the price sellers receive (' + money(v.psell) + ') and the price buyers pay (' + money(v.pb) + '), out to the new, larger quantity (' + units(v.q) + ').',
@@ -402,19 +481,33 @@
     };
   }
 
+  /* Free trade, who gains (recheck N2): the reversed comparison and a "total falls" option that also says who loses
+     more, so three options say "lose" and three name both groups; one frame for the key and its reverse. */
+  function tradeWho(r, imp, v, k){
+    var G = imp ? 'consumers' : 'producers', Lo = imp ? 'producers' : 'consumers';
+    var TAIL = ['', ', so total surplus rises', ': total surplus rises', ', and total surplus rises by the gain from trade'];
+    var F = function(g, l, f){ return 'Domestic ' + g + ' gain more than domestic ' + l + ' lose' + TAIL[f]; };
+    var BOTH = ['Domestic ' + G + ' and domestic ' + Lo + ' both gain', 'Domestic ' + G + ' and domestic ' + Lo + ' both come out ahead', 'Domestic ' + G + ' and domestic ' + Lo + ' both gain from trade, so total surplus rises'];
+    var TOT = ['Domestic ' + Lo + ' lose more than domestic ' + G + ' gain, so total surplus falls', 'Domestic ' + Lo + ' lose more than domestic ' + G + ' gain: total surplus falls', 'Domestic ' + Lo + ' lose more than domestic ' + G + ' gain'];
+    return dealS(r, [[0, 1, 2, 3], [0, 1, 2], [0, 1, 2]], function(c){ return [F(G, Lo, c[0]), F(Lo, G, c[0]), BOTH[c[1]], TOT[c[2]]]; }, [
+      imp ? 'Right. Producer surplus shrinks to the triangle below ' + money(v.at) + '; consumer surplus grows by more, so total surplus rises by the gain from trade.' : 'Right. Consumer surplus shrinks to the triangle above ' + money(v.at) + '; producer surplus grows by more, so total surplus rises by the gain from trade.',
+      imp ? 'Backwards: at a world price below the domestic price the country imports, so domestic producers sell less at a lower price and lose; consumers gain.' : 'Backwards: at a world price above the domestic price the country exports, so domestic buyers pay more and lose; producers gain.',
+      imp ? 'Domestic producers now sell fewer units at a lower price: their surplus falls.' : 'Domestic buyers now pay the higher world price and buy fewer units: their surplus falls.',
+      (imp ? 'Consumers gain more than producers lose' : 'Producers gain more than consumers lose') + ': total surplus rises by the gain from trade.'
+    ]);
+  }
+
   /* ------------------------------------------------- type: trade */
   var COUNTRIES = ['Kestavia', 'Orlund', 'Pellaro'];
   function genTrade(r, ctx){
+    // Review fix (depth): about two problems in five put the world price above the domestic price (exports), as
+    // Explore's Trade does past $5.00.
+    if(r() < 0.4) return genExport(r, ctx);
     var m, k, gap, sp, at, tries = 0;
-    do { m = drawMarket(r); k = market(m); gap = r.pick([1.5, 2]); at = k.eqG[1] - gap; sp = spec(m, { type: 'world', at: at * m.kP }); } while((bad(sp) || at - (-m.sS) < 1) && ++tries < 60);
+    do { m = drawMarket(r); k = market(m); gap = r.pick([1, 1.5, 2, 2.5]); at = k.eqG[1] - gap; sp = spec(m, { type: 'world', at: at * m.kP }); } while((bad(sp) || at - (-m.sS) < 1) && ++tries < 60);
     var v = values(m, { type: 'world', at: at * m.kP }), g = m.good, land = r.pick(COUNTRIES);
     var text = '<p>' + land + ' opens its market for ' + g.many + ' to free trade at a world price of <b>' + money(v.at) + '</b>. With no trade, ' + units(k.qe) + ' sold at ' + money(k.pe) + '.</p>';
-    var psC = deal(r, [
-      ['Domestic producers lose surplus and domestic consumers gain more than producers lose', 'Right. Producer surplus shrinks to the triangle below ' + money(v.at) + '; consumer surplus grows by more, so total surplus rises by the gain from trade.'],
-      ['Both domestic producers and domestic consumers gain', 'Domestic producers now sell fewer units at a lower price: their surplus falls.'],
-      ['Domestic producers gain because they can sell to the world', 'At a world price below the domestic price the country imports: domestic producers sell less, at a lower price.'],
-      ['Total surplus falls because domestic firms sell less', 'Consumers gain more than producers lose: total surplus rises by the gain from trade.']
-    ]);
+    var psC = tradeWho(r, true, v, k);
     var steps = [
       numStep('imports', 'How many ' + g.many + ' does ' + land + ' import?', v.imports, [
         { value: k.qe - v.qs, why: 'Imports are quantity demanded minus quantity supplied at the world price, not the drop from the equilibrium quantity.' },
@@ -441,10 +534,43 @@
     };
   }
 
+  function genExport(r, ctx){
+    var m, k, gap, sp, at, tries = 0;
+    do { m = drawMarket(r); k = market(m); gap = r.pick([1, 1.5, 2, 2.5]); at = k.eqG[1] + gap; sp = spec(m, { type: 'world', at: at * m.kP }); } while((bad(sp) || 10 + m.sD - at < 1) && ++tries < 60);
+    var v = values(m, { type: 'world', at: at * m.kP }), g = m.good, land = r.pick(COUNTRIES);
+    var text = '<p>' + land + ' opens its market for ' + g.many + ' to free trade at a world price of <b>' + money(v.at) + '</b>. With no trade, ' + units(k.qe) + ' sold at ' + money(k.pe) + '.</p>';
+    var psC = tradeWho(r, false, v, k);
+    var steps = [
+      numStep('exports', 'How many ' + g.many + ' does ' + land + ' export?', v.exports, [
+        { value: v.qs - k.qe, why: 'Exports are quantity supplied minus quantity demanded at the world price, not the rise from the equilibrium quantity.' },
+        { value: v.qs, why: 'That is all the ' + g.many + ' made at home. Domestic buyers take ' + units(v.qd) + ' of them; exports are the rest.' }
+      ], '3.A', { unit: 'units' }),
+      shadeStep('shade', 'Shade the gain in total surplus from trade.', sp, 'gain', '4.B', 'The gain from trade is the triangle between supply and demand below the world price, from the domestic quantity demanded to the quantity supplied.',
+        { 'cs-before': 'That is consumer surplus before trade. The gain is the new triangle between supply and demand below the world price.', cs: 'That is consumer surplus after trade. The gain is the triangle between supply and demand below the world price.' }),
+      numStep('gain', 'Calculate the gain in total surplus from trade, in dollars.', v.gain, [
+        { value: 2 * v.gain, why: 'The gain is a triangle: multiply by one half.' }
+      ], '3.A', { unit: 'dollars' }),
+      choice('who', 'Compared with no trade, what happens to surplus?', psC.options, psC.correct, psC.why, '2.B')
+    ];
+    return {
+      type: 'trade', variant: 'exports', ctx: ctx.id, topic: ctx.topic, text: text,
+      figure: fig(m, sp, baseLegend(m, k).concat([[sub('P', 'W'), money(v.at)], [sub('Q', 'D') + ', ' + sub('Q', 'S'), units(v.qd) + ', ' + units(v.qs)]]), 'A world price of ' + money(v.at) + ' above the domestic equilibrium price.'),
+      steps: steps,
+      solution: [
+        'At ' + money(v.at) + ' domestic sellers offer ' + units(v.qs) + ' and domestic buyers want ' + units(v.qd) + ', so exports are ' + units(v.exports) + '.',
+        'Gain from trade = ½ × ' + units(v.exports) + ' × (' + money(v.at) + ' − ' + money(k.pe) + ') = ' + money(v.gain) + '.',
+        'Consumer surplus falls to ' + money(v.cs) + ' and producer surplus rises to ' + money(v.ps) + ': total surplus rises from ' + money(v.ts0) + ' to ' + money(v.ts) + '.'
+      ],
+      answer: { m: m, v: v, land: land }
+    };
+  }
+
   /* ------------------------------------------------- type: tariff */
   function genTariff(r, ctx){
+    // Review fix (depth): about two problems in five are an import quota instead (Explore's Trade has both).
+    if(r() < 0.4) return genQuota(r, ctx);
     var m, k, gap, a, sp, at, tries = 0;
-    do { m = drawMarket(r); k = market(m); a = r.pick([1, 2]); gap = a + r.pick([1, 1.5]); at = k.eqG[1] - gap; sp = spec(m, { type: 'tariff', at: at * m.kP, amount: a * m.kP }); } while((bad(sp) || at - (-m.sS) < 0.75) && ++tries < 80);
+    do { m = drawMarket(r); k = market(m); a = r.pick([1, 1.5, 2]); gap = a + r.pick([1, 1.5]); at = k.eqG[1] - gap; sp = spec(m, { type: 'tariff', at: at * m.kP, amount: a * m.kP }); } while((bad(sp) || at - (-m.sS) < 0.75) && ++tries < 80);
     var v = values(m, { type: 'tariff', at: at * m.kP, amount: a * m.kP }), g = m.good, land = r.pick(COUNTRIES);
     var text = '<p>' + land + ' imports ' + g.many + ' at a world price of ' + money(v.at) + '. It now puts a tariff of <b>' + money(v.amount) + ' per unit</b> on imports, so the domestic price rises to ' + money(v.pt) + '.</p>';
     var steps = [
@@ -476,6 +602,55 @@
         'DWL = ½ × ' + units(v.qs2 - v.qs1) + ' × ' + money(v.amount) + ' + ½ × ' + units(v.qd1 - v.qd2) + ' × ' + money(v.amount) + ' = ' + money(v.dwl) + '.'
       ],
       answer: { m: m, v: v, land: land }
+    };
+  }
+
+  /* An import quota. The graph engine draws a tariff's line as "P(W + t)", which a quota does not have, so a quota
+     problem gives the domestic market as a table of straight-line schedules (as Who pays a tax does) and the student
+     finds the price at which imports equal the quota. The numbers are a tariff's of the same size (the same price,
+     quantities and triangles); the rectangle goes to the license holders, who get the licenses free. */
+  function genQuota(r, ctx){
+    var m, k, gap, a, sp, at, tries = 0;
+    do { m = drawMarket(r); k = market(m); a = r.pick([1, 1.5, 2]); gap = a + r.pick([1, 1.5]); at = k.eqG[1] - gap; sp = spec(m, { type: 'world', at: at * m.kP }); } while((bad(sp) || at - (-m.sS) < 0.75) && ++tries < 80);
+    var v = values(m, { type: 'tariff', at: at * m.kP, amount: a * m.kP }), g = m.good, land = r.pick(COUNTRIES), quota = v.imports, wedge = v.amount;
+    var rows = [];
+    for(var j = 0; j <= 2 * gap + 1e-9; j++){ var p = R6(v.at + j * 0.5 * m.kP); rows.push({ p: p, qd: qAtD(m, p), qs: qAtS(m, p) }); }
+    var table = '<table class="ls-tbl sl-tbl"><caption>' + land + '’s market for ' + g.many + ' (invented data; both schedules are straight lines)</caption><thead><tr><th scope="col">Price</th><th scope="col">Quantity demanded</th><th scope="col">Quantity supplied at home</th></tr></thead><tbody>' +
+      rows.map(function(x){ return '<tr><th scope="row">' + money(x.p) + '</th><td>' + units(x.qd) + '</td><td>' + units(x.qs) + '</td></tr>'; }).join('') + '</tbody></table>';
+    var text = '<p>' + land + ' imports ' + g.many + ' at a world price of ' + money(v.at) + '. It now sets an import <b>quota of ' + units(quota) + ' units</b>, and gives the import licenses free to a few importers. With no trade, ' + units(k.qe) + ' would sell at ' + money(k.pe) + '.</p>';
+    // recheck N1: every option echoes the stem (import, licenses, imported units), not only the key
+    var rc = dealW(r, [
+      [['The importers who hold the licenses', 'The importers who were handed the licenses', 'The importers who hold the licenses, as a windfall', 'The importers who hold the licenses, keeping the difference on each unit'], 'Right. Each licensed unit is bought at ' + money(v.at) + ' and sold at ' + money(v.pt) + ': the quota rent of ' + money(v.rev) + ' goes to the license holders.'],
+      [['The government, which issues the import licenses', 'The government, which hands out the import licenses and collects it like a tariff'], 'A tariff of the same size would give this rectangle to the government. Under a quota with free licenses no tax is collected: the license holders keep it.'],
+      [['Domestic producers competing with the licensed imports', 'Domestic producers competing with the licensed imports, as added producer surplus'], 'Domestic producers gain the area above supply below ' + money(v.pt) + '; the rectangle is on the imported units, which they do not sell.'],
+      [['Domestic buyers of the licensed imports, through a lower price', 'Domestic buyers of the licensed imports, who now pay less for each unit'], 'Buyers pay more under the quota (' + money(v.pt) + ' instead of ' + money(v.at) + '): they lose surplus, and this rectangle is part of what they lose.']
+    ]);
+    var steps = [
+      numStep('price', 'With the quota, what price do buyers in ' + land + ' pay?', v.pt, [
+        { value: v.at, why: 'That is the world price. With imports held to ' + units(quota) + ', the price at home rises until quantity demanded minus quantity supplied at home equals the quota.' },
+        { value: k.pe, why: 'That is the price with no trade. The quota still lets ' + units(quota) + ' units in: find the price at which the gap between the two schedules is ' + units(quota) + '.' }
+      ].filter(function(x){ return Math.abs(x.value - v.pt) > 1e-9; }), '3.A', { unit: 'dollars', hint: 'Imports = quantity demanded − quantity supplied at home. Find the row where that gap is ' + units(quota) + '.' }),
+      numStep('rent', 'How large is the quota rent (the gain to the license holders), in dollars?', v.rev, [
+        { value: wedge * v.imports1, why: 'Use the imports the quota allows (' + units(quota) + '), not the imports before it (' + units(v.imports1) + ').' },
+        { value: v.pt * quota, why: 'That is what buyers spend on imports. The rent is the price gap (' + money(v.pt) + ' − ' + money(v.at) + ') times the quota.' }
+      ], '3.A', { unit: 'dollars', hint: 'Quota rent = (price at home − world price) × the quota.' }),
+      numStep('dwl', 'Calculate the deadweight loss of the quota, in dollars.', v.dwl, [
+        { value: v.dwlS, why: 'That is only the triangle on the supply side (units now made at home at a cost above the world price). Add the one on the demand side.' },
+        { value: v.dwlD, why: 'That is only the triangle on the demand side (purchases buyers give up). Add the one on the supply side.' },
+        { value: 2 * v.dwl, why: 'Each triangle is half of its rectangle: multiply by one half.' },
+        { value: v.dwl + v.rev, why: 'The quota rent is not lost: it goes to the license holders. The loss is the two triangles.' }
+      ].filter(function(x, i, A){ return Math.abs(x.value - v.dwl) > 1e-9 && A.findIndex(function(y){ return Math.abs(y.value - x.value) < 1e-9; }) === i; }), '3.A', { unit: 'dollars', hint: 'DWL = ½ × (rise in home supply) × price gap + ½ × (fall in quantity demanded) × price gap.' }),
+      choice('rent-who', 'Who gets the rectangle between the world price and the price at home, over the ' + units(quota) + ' imported units?', rc.options, rc.correct, rc.why, '2.B')
+    ];
+    return {
+      type: 'tariff', variant: 'quota', ctx: ctx.id, topic: ctx.topic, text: text, table: table,
+      steps: steps,
+      solution: [
+        'Imports = quantity demanded − quantity supplied at home. At ' + money(v.pt) + ' buyers want ' + units(v.qd2) + ' and home sellers offer ' + units(v.qs2) + ': a gap of ' + units(quota) + ', the quota. So the price at home is ' + money(v.pt) + ' (imports were ' + units(v.imports1) + ' at ' + money(v.at) + ').',
+        'Quota rent = (' + money(v.pt) + ' − ' + money(v.at) + ') × ' + units(quota) + ' = ' + money(v.rev) + ', to the license holders.',
+        'DWL = ½ × ' + units(v.qs2 - v.qs1) + ' × ' + money(wedge) + ' + ½ × ' + units(v.qd1 - v.qd2) + ' × ' + money(wedge) + ' = ' + money(v.dwl) + '.'
+      ],
+      answer: { m: m, v: v, land: land, quota: quota }
     };
   }
 
