@@ -82,3 +82,64 @@
  overflowed a 360 px stage and centering pushed it off the left edge; tools review 2026-11-10). */
 @media (max-width:640px){.fm-qfig{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;}.fm-qgraph{flex:0 0 auto;width:100%;max-width:100%;}.fm-qtw{align-self:center;}}
 .fm-btns[hidden]{display:none;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-apmicro-firm-market-brief.md)
+   One colour per idea: demand the course ink, supply blue, the price (and d = MR = AR = P) teal, MC red, ATC blue,
+   AVC green, MR purple, profit green, loss red, deadweight loss amber, consumer surplus sky. */
+.fmx{--fmx-s:#0B67A6;--fmx-p:#0F766E;--fmx-mc:#B23A2A;--fmx-atc:#1F5FA8;--fmx-avc:#2F7D32;--fmx-mr:#6A3FA0;--fmx-profit:#2F7D32;--fmx-loss:#B23A2A;--fmx-dwl:#B5651D;--fmx-cs:#3E8FC9;}
+:root[data-theme="dark"] .fmx{--fmx-s:#8CC8F2;--fmx-p:#6FD3C6;--fmx-mc:#F29A8A;--fmx-atc:#9CC4F5;--fmx-avc:#8BD48E;--fmx-mr:#C9A9F0;--fmx-profit:#8BD48E;--fmx-loss:#F29A8A;--fmx-dwl:#F2B26B;--fmx-cs:#8CC8F2;}
+.fmx{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.fmx-scene{position:relative;width:100%;min-height:300px;}
+.fmx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.fmx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.fmx-fade.is-on{animation:fmx-fade .32s ease-out;}
+@keyframes fmx-fade{from{opacity:.55;}to{opacity:0;}}
+.fmx .dw-axis{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.fmx .dw-tick{stroke:var(--ink);stroke-width:1.4;}
+.fmx .dw-num{fill:var(--muted);font-variant-numeric:tabular-nums;}
+.fmx .dw-title{fill:var(--ink);font-weight:800;}
+.fmx text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.fmx .fmx-ptitle{fill:var(--ink);font-weight:900;}
+.fmx-d{fill:none;stroke:var(--cink);stroke-width:3.2;stroke-linecap:round;} .fmx-d.is-old{opacity:.38;stroke-width:2.4;}
+.fmx-s{fill:none;stroke:var(--fmx-s);stroke-width:3;stroke-linecap:round;} .fmx-s.is-old{opacity:.38;stroke-width:2.4;}
+.fmx-mr{fill:none;stroke:var(--fmx-mr);stroke-width:2.8;stroke-linecap:round;}
+.fmx-c{fill:none;stroke-width:3;stroke-linecap:round;} .fmx-c.is-mc{stroke:var(--fmx-mc);} .fmx-c.is-atc{stroke:var(--fmx-atc);} .fmx-c.is-avc{stroke:var(--fmx-avc);}
+.fmx-pline{fill:none;stroke:var(--fmx-p);stroke-width:2.4;}
+.fmx-guide{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.6;}
+.fmx-up{fill:none;stroke:var(--cink);stroke-width:1.8;} .fmx-uph{fill:var(--cink);}
+.fmx-lead{stroke:var(--muted);stroke-width:1;}
+.fmx-profit{fill:var(--fmx-profit);fill-opacity:.3;} .fmx-loss{fill:var(--fmx-loss);fill-opacity:.3;}
+.fmx-dwl{fill:var(--fmx-dwl);fill-opacity:.42;} .fmx-cs{fill:var(--fmx-cs);fill-opacity:.24;}
+.fmx-dot{stroke:var(--paper);stroke-width:2;} .fmx-dot.is-eq,.fmx-dot.is-firm{fill:var(--fmx-p);} .fmx-dot.is-mrmc{fill:var(--fmx-mc);} .fmx-dot.is-alloc{fill:var(--fmx-dwl);}
+.fmx-mark{fill:var(--white);stroke:var(--ink);stroke-width:2;}
+.fmx .fmx-l{font-weight:900;} .fmx .fmx-l.is-old{opacity:.6;}
+.fmx .fmx-l.is-d{fill:var(--cink);} .fmx .fmx-l.is-s{fill:var(--fmx-s);} .fmx .fmx-l.is-mc,.fmx .fmx-l2.is-mc{fill:var(--fmx-mc);} .fmx .fmx-l.is-atc,.fmx .fmx-l2.is-atc,.fmx .fmx-num.is-atc{fill:var(--fmx-atc);} .fmx .fmx-l.is-avc,.fmx .fmx-l2.is-avc{fill:var(--fmx-avc);} .fmx .fmx-l.is-mr{fill:var(--fmx-mr);}
+.fmx .fmx-l2{font-weight:800;} .fmx .fmx-l2.is-p,.fmx .fmx-num.is-p,.fmx .fmx-l2.is-firm{fill:var(--fmx-p);} .fmx .fmx-l2.is-profit{fill:var(--fmx-profit);font-weight:900;} .fmx .fmx-l2.is-loss{fill:var(--fmx-loss);font-weight:900;} .fmx .fmx-l2.is-dwl{fill:var(--fmx-dwl);font-weight:900;} .fmx .fmx-l2.is-cs{fill:var(--fmx-cs);font-weight:900;}
+.fmx .fmx-tick{fill:var(--muted);font-weight:800;}
+/* the market street and the shop */
+.fmx-sky{fill:color-mix(in srgb, #8EC3E6 22%, var(--paper));} :root[data-theme="dark"] .fmx-sky{fill:#1B2A3A;}
+.fmx-ground{fill:color-mix(in srgb, #9A938A 40%, var(--paper));}
+.fmx-st-b{fill:#E9D8C2;stroke:#8C6E4E;stroke-width:1;} :root[data-theme="dark"] .fmx-st-b{fill:#5A4A3A;stroke:#C3A27E;}
+.fmx-st-a{fill:#C0503A;} .fmx-st-a.is-b{fill:#E8E2D6;} .fmx-st-a.is-ours{fill:var(--cink);} .fmx-st-b.is-ours{stroke:var(--cink);stroke-width:1.6;}
+.fmx-crate{fill:#C98A4A;stroke:#6E4A2A;stroke-width:.8;}
+.fmx .fmx-st-t{fill:var(--ink);font-weight:800;} .fmx .fmx-st-t.is-profit{fill:var(--fmx-profit);} .fmx .fmx-st-t.is-loss{fill:var(--fmx-loss);} .fmx .fmx-st-t.is-dwl{fill:var(--fmx-dwl);}
+.fmx-shop{fill:#7A5AA8;stroke:#4A3A6A;stroke-width:1.5;} :root[data-theme="dark"] .fmx-shop{fill:#4A3A6A;stroke:#C9A9F0;}
+.fmx-sign{fill:var(--white);stroke:#4A3A6A;stroke-width:1.5;}
+.fmx .fmx-signt{fill:var(--ink);stroke:var(--white);} .fmx .fmx-shopt{fill:#F4EEFA;stroke:#4A3A6A;font-weight:800;}
+.fmx-person{fill:var(--ink);} .fmx-person.is-out{fill:var(--fmx-dwl);opacity:.75;}
+.fmx-sw{position:absolute;display:flex;flex-wrap:wrap;gap:6px;}
+.fmx-sw button,.fmx-cs,.fmx-reset{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;}
+.fmx-cs,.fmx-reset{position:absolute;}
+.fmx-reset{min-height:32px;padding:0 10px;color:var(--muted);font-size:12.5px;}
+.fmx-sw button[aria-pressed="true"],.fmx-cs[aria-pressed="true"]{border-color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);background:var(--ctint);color:var(--cink);}
+.fmx-sw button:focus-visible,.fmx-cs:focus-visible,.fmx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.fmx-play{position:absolute;}
+.fmx .tk2-cz.is-d{--cz:var(--cink);--cz-ink:var(--cink);} .fmx .tk2-cz.is-s{--cz:var(--fmx-s);--cz-ink:var(--fmx-s);} .fmx .tk2-cz.is-p{--cz:var(--fmx-p);--cz-ink:var(--fmx-p);}
+.fmx .tk2-cz.is-mc{--cz:var(--fmx-mc);--cz-ink:var(--fmx-mc);} .fmx .tk2-cz.is-atc{--cz:var(--fmx-atc);--cz-ink:var(--fmx-atc);} .fmx .tk2-cz.is-profit{--cz:var(--fmx-profit);--cz-ink:var(--fmx-profit);}
+.fmx .tk2-cz.is-loss{--cz:var(--fmx-loss);--cz-ink:var(--fmx-loss);} .fmx .tk2-cz.is-dwl{--cz:var(--fmx-dwl);--cz-ink:var(--fmx-dwl);}
+.fmx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);border-style:solid;}
+.fmx-lines{min-height:56px;}
+.fmx-howref{margin:0 0 .6em;}
+@media (prefers-reduced-motion: reduce){.fmx-fade.is-on{animation-duration:.2s;}}
+.fmx-swin{fill:#BFD8E8;stroke:#4A3A6A;stroke-width:1.2;} .fmx-sdoor{fill:#3A2E52;}
+:root[data-theme="dark"] .fmx-swin{fill:#2E4A5E;}

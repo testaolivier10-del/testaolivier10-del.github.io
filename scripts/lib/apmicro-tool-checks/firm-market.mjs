@@ -54,6 +54,10 @@ export function recheck(p, ctx, w) {
     const want = a.P > a.atc ? 0 : a.P >= a.avc ? 1 : 2;
     if (a.P === a.atc || a.P === a.avc) errs.push(`${w}: the price equals a cost, so the decision is a tie`);
     if (step('decide').correct !== want) errs.push(`${w}: decision keyed ${step('decide').correct}, expected ${want}`);
+    // review fix M2: when it should shut down, the profit step asks about producing q, and −TFC has its own mistake line
+    if (want === 2 && !/^If it produces/.test(step('profit').label)) errs.push(`${w}: the shut-down case's profit step does not ask about producing q`);
+    if (want === 2 && !step('profit').cell.mistakes.some(m => close(m.value, -tfc))) errs.push(`${w}: no mistake line for the shut-down loss −TFC`);
+    if (/profit-maximizing output/.test(p.text)) errs.push(`${w}: the stem calls q the profit-maximizing output`);
     const spec = step('graph').spec;
     if (want === 2) graded(Graph, Grade, spec, w, errs, { 'min ATC for shutdown': { point: Graph.named(spec, {}, 'min-atc') } });
     else {
@@ -89,16 +93,25 @@ export function recheck(p, ctx, w) {
     const s2 = step('graph2').spec, R = Graph.areas(s2).regions;
     graded(Graph, Grade, s2, w, errs, { 'consumer surplus': { shade: R.cs }, 'deadweight loss': { shade: R.dwl }, 'total revenue': { shade: R.tr } });
   } else if (p.type === 'monocomp') {
-    const s1 = step('graph').spec, R = Graph.areas(s1).regions;
-    graded(Graph, Grade, s1, w, errs, { 'consumer surplus': { shade: R.cs }, 'total revenue': { shade: R.tr } });
-    const s2 = step('graph2').spec;
-    if (JSON.stringify(s2.key.shifts) !== JSON.stringify([{ curve: 'D', dir: 'left' }])) errs.push(`${w}: entry keyed ${JSON.stringify(s2.key.shifts)}`);
-    graded(Graph, Grade, s2, w, errs, { 'ATC moved': { shifts: { ATC: 1 } }, 'demand right': { shifts: { D: 1 } } });
+    // tools v2: the firm starts with a profit (entry, demand left) or a loss (exit, demand right)
+    const prof = a.profit !== false;
+    // review fix M1: a loss, or half the profits, are asked as a choice with P and ATC as numbers in the stem
+    if (step('graph')) { if (!prof) errs.push(`${w}: a loss case shades a profit`); const s1 = step('graph').spec, R = Graph.areas(s1).regions; graded(Graph, Grade, s1, w, errs, { 'consumer surplus': { shade: R.cs }, 'total revenue': { shade: R.tr } }); }
+    else {
+      const now = step('now'), re = prof ? /^(A profit|An economic profit)/ : /^(A loss|An economic loss)/;
+      if (!now || !re.test(now.options[now.correct])) errs.push(`${w}: the short-run choice does not key a ${prof ? 'profit' : 'loss'}`);
+      if (a.P == null || a.atc == null || (prof ? !(a.P > a.atc) : !(a.P < a.atc))) errs.push(`${w}: the stem's P and ATC do not give a ${prof ? 'profit' : 'loss'}`);
+      if (/below its average total cost|above its average total cost/.test(p.text)) errs.push(`${w}: the stem gives the answer away`);
+    }
+    const s2 = step('graph2').spec, dWay = prof ? 'left' : 'right';
+    if (JSON.stringify(s2.key.shifts) !== JSON.stringify([{ curve: 'D', dir: dWay }])) errs.push(`${w}: entry or exit keyed ${JSON.stringify(s2.key.shifts)}`);
+    if (step('entry').correct !== (prof ? 0 : 1)) errs.push(`${w}: entry step keyed ${step('entry').correct}`);
+    graded(Graph, Grade, s2, w, errs, { 'ATC moved': { shifts: { ATC: 1 } }, 'demand the wrong way': { shifts: { D: prof ? 1 : -1 } } });
     // the long run really is zero profit with excess capacity, on the engine's own long-run graph
     const L = { kind: 'monocomp', run: 'long' }, pm = Graph.named(L, {}, 'profit-max'), atc = Graph.y(Graph.find(Graph.curves(L, {}), 'ATC'), pm[0]), mn = Graph.named(L, {}, 'min-atc');
     if (Math.abs(pm[1] - atc) > 0.05) errs.push(`${w}: the long-run graph is not at zero profit`);
     if (!(pm[0] < mn[0])) errs.push(`${w}: no excess capacity on the long-run graph`);
-    for (const [k, v] of Object.entries({ entry: 0, lr: 0, cap: 0 })) if (step(k).correct !== v) errs.push(`${w}: ${k} keyed wrong`);
+    for (const [k, v] of Object.entries({ lr: 0, cap: 0 })) if (step(k).correct !== v) errs.push(`${w}: ${k} keyed wrong`);
   } else errs.push(`${w}: unknown type ${p.type}`);
   return errs;
 }
