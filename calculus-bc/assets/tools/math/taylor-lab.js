@@ -287,7 +287,7 @@
     var good = bound < eps;
     var given = Mgiven != null ? (fS ? 'Every derivative of $' + fTex + '$ is $\\pm\\sin x$ or $\\pm\\cos x$, so $|f^{(' + (n + 1) + ')}(t)| \\le 1$ for all $t$.' : 'For $' + Math.min(c, x1) + ' \\le t \\le ' + Math.max(c, x1) + '$, $|f^{(' + (n + 1) + ')}(t)| \\le ' + Mgiven + '$.') : '';
     if(Mgiven == null) steps.push(stepNum('M', H('Find the maximum of $|f^{(' + (n + 1) + ')}(t)|$ for $t$ between $' + c + '$ and $' + x1 + '$.'), cellX(Mx, mis), { d: 3, hint: H('$f^{(' + (n + 1) + ')}(t) = ' + dTex + '$ here. Where on the interval is it largest?') }));
-    else steps.push(choice(r, 'which', H('Which derivative bounds the error of $P_' + n + '$?'), [
+    else steps.push(choice(r, 'which', H('Which derivative does the Lagrange error bound for $P_' + n + '$ use?'), [
       { code: 'n1', html: '$f^{(' + (n + 1) + ')}$, one order above the degree', why: 'Right: the Lagrange bound uses the derivative one order above the degree of the polynomial.' },
       { code: 'n', html: '$f^{(' + n + ')}$, the order of the degree', why: 'The error of $P_' + n + '$ is governed by the next derivative, $f^{(' + (n + 1) + ')}$.' },
       { code: 'n2', html: '$f^{(' + (n + 2) + ')}$, two orders above the degree', why: 'One order above the degree: $f^{(' + (n + 1) + ')}$.' }

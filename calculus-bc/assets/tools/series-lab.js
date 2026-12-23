@@ -163,7 +163,7 @@
         if(!g.cmp) return [b[0] === 'inc' ? 'nothing simple to compare' : 'compare', STAT[st]];
         var ct = PL.cmp[g.id].replace('bₙ = ', '');
         return st === 'works' ? ['aₙ ' + (g.cmp.rel === '=' ? '=' : g.cmp.rel) + ' ' + ct, 'Σbₙ ' + (div ? 'diverges' : 'converges'), end] : ['aₙ ≤ ' + ct, 'but Σbₙ diverges', 'no conclusion'];
-      case 'limit': if(st === 'na') return g.self ? ['bₙ = aₙ is the benchmark itself', 'does not apply'] : ['terms change sign', 'does not apply'];
+      case 'limit': if(st === 'na') return g.selfLimit ? ['bₙ = aₙ is the benchmark itself', 'does not apply'] : ['terms change sign', 'does not apply'];
         if(!g.lc) return ['nothing simple to compare', 'no conclusion'];
         return st === 'works' ? ['aₙ/bₙ → ' + g.lc.L, 'same as Σbₙ', end] : ['aₙ/bₙ → ' + g.lc.L, 'no conclusion'];
       case 'ratio': return g.ratioL < 1 ? ['L = ' + (g.ratioL === 0.5 ? '1/2' : g.ratioL) + ' < 1', 'converges'] : ['L = 1', 'no conclusion'];

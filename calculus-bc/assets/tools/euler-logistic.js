@@ -389,7 +389,7 @@
 
     /* ---------------------------------------------------- controls */
     var Ks = K.drag(layer, { key: KEY, label: 'Number of Euler steps', min: 0, max: 4, step: 1, value: st.si, track: [0, 0, 1, 0], hint: 'Drag', chip: false,
-      valuetext: function(v){ var n = STEPS[Math.round(v)]; return n + ' step' + (n > 1 ? 's' : '') + ' of size ' + dv(span() / n); }, tag: function(v){ var n = STEPS[Math.round(v)]; return n + ' step' + (n > 1 ? 's' : ''); },
+      valuetext: function(v){ var n = STEPS[Math.round(v)]; return n + ' step' + (n > 1 ? 's' : '') + ' of size ' + dx5(span() / n); }, tag: function(v){ var n = STEPS[Math.round(v)]; return n + ' step' + (n > 1 ? 's' : ''); },
       onInput: function(v){ userActs(); tourDid('drag'); player.stop(); var i = Math.round(v); if(i === st.si) return; st.siOld = st.si; st.si = i; st.prog = 99; st.u = K.reduced() ? 1 : 0; animate(); if(K.reduced()) draw(); } });
     var Hs = K.handle(layer, { key: KEY + '-start', label: 'Starting point: drag it', value: 0, min: 0, max: 1, step: 0.5, quiet: true, hint: 'Drag', chip: false,
       at: function(){ return G && st.tab === 'euler' ? [G.sx(st.x0), G.sy(st.y0)] : null; }, dir: function(){ return 0; },
@@ -468,7 +468,7 @@
         var d = D(), R = run(st.si);
         o += '<h3 class="ls-title-l">' + html('$\\frac{dy}{dx} = ' + d.tex + '$, from $(' + dv(st.x0).replace('−', '-') + ', ' + dv(st.y0).replace('−', '-') + ')$') + '</h3>';
         o += '<table class="el2-nums"><thead><tr><th scope="col">step</th><th scope="col">x</th><th scope="col">y</th><th scope="col">dy/dx</th><th scope="col">Δy</th></tr></thead><tbody>';
-        R.rows.forEach(function(r, i){ o += '<tr><td>' + i + '</td><td class="r">' + dv(r.x) + '</td><td class="r">' + dv(r.y) + '</td><td class="r">' + (i < R.n ? dv(r.m) : '') + '</td><td class="r">' + (i < R.n ? dv(r.dy) : '') + '</td></tr>'; });
+        R.rows.forEach(function(r, i){ o += '<tr><td>' + i + '</td><td class="r">' + dx5(r.x) + '</td><td class="r">' + dv(r.y) + '</td><td class="r">' + (i < R.n ? dv(r.m) : '') + '</td><td class="r">' + (i < R.n ? dv(r.dy) : '') + '</td></tr>'; });
         o += '</tbody></table>';
         o += '<h3 class="ls-h">The end value for each number of steps</h3><table class="el2-nums"><thead><tr><th scope="col">steps</th><th scope="col">Euler</th><th scope="col">true</th><th scope="col">gap</th></tr></thead><tbody>';
         STEPS.forEach(function(n, i){ var V = verdict(run(i)); o += '<tr><td>' + n + '</td><td class="r">' + dv(V.yE) + '</td><td class="r">' + (V.ok ? nv(V.yT, 3) : '—') + '</td><td class="r">' + (V.ok ? nv(Math.abs(V.yT - V.yE), 3) : '—') + '</td></tr>'; });
