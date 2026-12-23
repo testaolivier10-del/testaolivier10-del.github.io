@@ -513,7 +513,7 @@
         break;
       case 'trig':
         ok = (form.scaled ? scaledOf : function(m, c){ return c(strip(m)); })(n, function(m){
-          return m.k === 'fn' && !!TRIG[m.f] && !some(m.a, function(q){ return q.k === 'fn' && !!TRIG[q.f]; });
+          return m.k === 'fn' && !!TRIG[m.f] && (!form.fn || m.f === form.fn) && !some(m.a, function(q){ return q.k === 'fn' && !!TRIG[q.f]; });
         });
         break;
       case 'fraction':

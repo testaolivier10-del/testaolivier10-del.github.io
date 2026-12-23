@@ -58,7 +58,7 @@ test('rate-of-change: same seed, same problem; the slips are named', () => {
     const slip = M.diagnose(e.steps[1].cell, model.peval(w.c, w.p) + w.E.m * w.x0);
     assert.equal(slip.ok, false); assert.match(plain(slip.why), /passes through/);
     const dir = plain(e.steps[2].why[2]);
-    assert.match(dir, /does not decide/, 'over or under from the direction is refused');
+    assert.match(dir, /verdict is right but the reason is not/, 'a right verdict with a false reason is refused');
     const q = model.generate(M.rng(i), { id: 'q', topic: 't', kind: 'quadratic' }).values;
     assert.equal(q.dd, 2 * q.c[0] * q.w);
   }
@@ -124,15 +124,20 @@ test('rate-of-change v2: depth, clean forms, both questions kept apart', () => {
 /* Review scan (2026-12-23): no second defensible option. An average rate of 0 would make "a total change of 0" true,
    so it never happens; in `ou` and `conc` only the key carries the right verdict (a right verdict with a wrong reason
    could be defended). */
-test('rate-of-change: only the key carries the right verdict; no average rate of 0', () => {
+test('rate-of-change: the right verdict appears twice, once with a false reason; no average rate of 0', () => {
   const sp = o => { const m = /<span class="sr-only">([\s\S]*?)<\/span>/.exec(o); return m ? m[1] : o.replace(/<[^>]+>/g, ''); };
   for (let i = 1; i <= 2000; i++) {
     const a = model.generate(M.rng(i), { id: 'aroc', topic: 't', kind: 'aroc' });
     assert.ok(Math.abs(a.values.m) > 1e-9, `seed ${i}: an average rate of 0`);
     const e = model.generate(M.rng(i), { id: 'estimate', topic: 't', kind: 'estimate' }), ou = e.steps.find(s => s.key === 'ou');
     const verdict = o => sp(o).split(':')[0];
-    assert.equal(ou.options.filter(o => verdict(o) === verdict(ou.options[ou.correct])).length, 1, `estimate seed ${i}: ${ou.options.map(sp).join(' | ')}`);
+    // recheck 2026-12-23: verdicts split two and two (one wrong option has the right verdict with a false reason), so the reason must be read
+    const twinO = ou.options.filter((o, j) => j !== ou.correct && verdict(o) === verdict(ou.options[ou.correct]));
+    assert.equal(twinO.length, 1, `estimate seed ${i}: ${ou.options.map(sp).join(' | ')}`);
+    const upO = e.values.up; assert.match(sp(twinO[0]), upO ? /concave down/ : /concave up/, `estimate seed ${i}: the twin's reason is false`);
     const c = model.generate(M.rng(i), { id: 'concavity', topic: 't', kind: 'concavity' }), cc = c.steps.find(s => s.key === 'conc');
-    assert.equal(cc.options.filter(o => verdict(o) === verdict(cc.options[cc.correct])).length, 1, `concavity seed ${i}: ${cc.options.map(sp).join(' | ')}`);
+    const twinC = cc.options.filter((o, j) => j !== cc.correct && verdict(o) === verdict(cc.options[cc.correct]));
+    assert.equal(twinC.length, 1, `concavity seed ${i}: ${cc.options.map(sp).join(' | ')}`);
+    assert.match(sp(twinC[0]), c.values.trend === 'up' ? /rates of change decrease/ : /rates of change increase/, `concavity seed ${i}: the twin's reason is false`);
   }
 });

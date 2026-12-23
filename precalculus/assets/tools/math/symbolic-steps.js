@@ -355,15 +355,14 @@
   };
   /* 3.12: a single sine, cosine or tangent (sum and difference, double angle, Pythagorean), with the angle ax.
      The last step asks for the whole function, cos(A), not its inside A: it is graded by value against the key's
-     function (form 'trig'), so every equal single function is right (cos(π/12 − x) = cos(x − π/12) as cosine is
+     function (form 'trig' with fn: the asked function), so every equal single function of that kind is right (cos(π/12 − x) = cos(x − π/12) as cosine is
      even; sin(π − A) = sin A; tan(A + π) = tan A). Review fix M2, 2026-12-23. */
   var IDS = ['sum-sin', 'dif-sin', 'sum-cos', 'dif-cos', 'dbl-sin', 'dbl-cos', 'tan-dbl', 'tan-pyth'];
   function axT(a){ return a === 1 ? 'x' : a + 'x'; }
   function axP(a){ return a === 1 ? ' x' : '(' + a + 'x)'; }
-  var ONE = { type: 'trig' };
   function fnStep(fn, inner, dom, mis, label){
     var c = ex(fn + '(' + inner + ')', ['x'], dom, mis.map(function(m){ return { expr: fn + '(' + m.expr + ')', why: m.why }; }));
-    c.cell.expr.form = ONE;
+    c.cell.expr.form = { type: 'trig', fn: fn, say: 'a single ' + { sin: 'sine', cos: 'cosine', tan: 'tangent' }[fn] };
     return step(c, 'A', label, '2.A');
   }
   GEN['trig-id'] = function(r){

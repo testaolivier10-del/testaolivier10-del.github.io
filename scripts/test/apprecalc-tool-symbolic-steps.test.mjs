@@ -165,6 +165,10 @@ test('symbolic-steps M2: cos(A) or cos(−A) both right; equal single functions 
     }
     if (V.id === 'sum-sin') { assert.ok(G.grade(A.cell, `sin(pi - (${inner}))`).correct); seen['sum-sin']++; }
     if (fn === 'tan') { assert.ok(G.grade(A.cell, `tan(${inner} + pi)`).correct); seen.tan++; }
+    // recheck 2026-12-23: the asked function is enforced (an equal sine is not "a single cosine")
+    if (fn === 'cos') assert.ok(!G.grade(A.cell, `sin(pi/2 - (${inner}))`).correct, `seed ${i}: a sine is accepted for a single cosine`);
+    if (fn === 'sin') assert.ok(!G.grade(A.cell, `cos(pi/2 - (${inner}))`).correct, `seed ${i}: a cosine is accepted for a single sine`);
+    if (fn === 'tan') assert.ok(!G.grade(A.cell, `cot(pi/2 - (${inner}))`).correct, `seed ${i}: a cotangent is accepted for a single tangent`);
     for (const m of A.cell.expr.mistakes || []) assert.ok(!G.grade(A.cell, m.expr).correct, `seed ${i}: the slip ${m.expr} is graded right`);
     // typing the original back is equal in value but not a single function
     if (V.id === 'dif-cos') { const a = V.a === 1 ? '' : V.a; assert.ok(!G.grade(A.cell, `cos(${a}x)cos(pi/${V.K}) + sin(${a}x)sin(pi/${V.K})`).correct); }
