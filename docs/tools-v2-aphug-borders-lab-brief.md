@@ -191,4 +191,9 @@ Recheck in the review's "Recheck (2026-12-23)" section; applied with its wording
   no definitional template mentions a survey. Checks: aphug tool tests, `aphug-build`, `tools-no-repeat` 96 pass;
   content check 0 failing; `build-aphug --check` and `check-site` clean; sweeps at 390 and 1440, light and dark, 0
   failures.
+- Second pass (coordinator, 2026-12-23): all 80 leaning sentences rewritten so each restates the case's facts (place,
+  year, what each side says) in other words before it leans; exactly one neutral option remains. Over 1,500 seeds a
+  context the key is the unique top in case-word overlap 22% of the time (test limit 35%) and shares 1.5 times the case
+  words of every other option 0% (limit 10%). Checks: 96 tests pass, content check 0 failing, `build-aphug --check`
+  clean, Borders lab sweep at 390 and 1440, light and dark, 0 failures.
 

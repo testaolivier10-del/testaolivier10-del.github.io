@@ -162,7 +162,8 @@ test('M4 borders lab disputes: the neutral key has no form signal (years, case w
     if (s.options.filter((o, i) => i !== k && (caseYear && o.includes(caseYear.replace(/s$/, '')))).length >= 2) nearSame++;
   }
   assert.ok(onlyYear / n <= 0.1, `the key is the only option with a year ${Math.round(100 * onlyYear / n)}% of the time`);
-  assert.ok(far15 / n <= 0.5, `the key shares 1.5 times the case words of every other option ${Math.round(100 * far15 / n)}% of the time`);
+  assert.ok(onlyCase / n <= 0.35, `the key shares the most case words (unique top) ${Math.round(100 * onlyCase / n)}% of the time`);
+  assert.ok(far15 / n <= 0.1, `the key shares 1.5 times the case words of every other option ${Math.round(100 * far15 / n)}% of the time`);
   assert.ok(nearSame / n >= 0.9, `two near misses from the same case only ${Math.round(100 * nearSame / n)}% of the time`);
 });
 
