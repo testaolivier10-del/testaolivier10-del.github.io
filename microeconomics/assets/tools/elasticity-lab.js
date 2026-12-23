@@ -340,6 +340,8 @@
       g += '<path class="elx-tr-edge is-a" d="M' + D.r1(m.X(0)) + ' ' + D.r1(m.Y(pa)) + 'H' + D.r1(m.X(R.qa)) + 'V' + D.r1(m.Y(0)) + '"/>';
       g += '<path class="elx-tr-edge is-b" d="M' + D.r1(m.X(0)) + ' ' + D.r1(m.Y(pb)) + 'H' + D.r1(m.X(R.qb)) + 'V' + D.r1(m.Y(0)) + '"/>';
       g += dLine(m, 'elx-d');
+      // the line itself is an obstacle for the words placed near it (no word drawn across the curve)
+      for(var qq = 0; qq <= 100; qq += 2.5){ var lx = m.X(qq), ly = m.Y((100 - qq) / 5); B.push([lx - 2, ly - 2, lx + 2, ly + 2]); }
       // the unit elastic point at the middle of the line, the two halves named
       g += '<circle class="elx-unit" cx="' + D.r1(m.X(50)) + '" cy="' + D.r1(m.Y(10)) + '" r="4.5"/>';
       // labels: A, B and D first (they name what is drawn), then the halves and the areas where they fit

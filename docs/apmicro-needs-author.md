@@ -153,3 +153,40 @@ From `docs/apmicro-reviews/launch.md`.
    graph and a faded dashed curve can cross one; readable, not clean.
 2. **Shared, for the lead**: Macro's `mac-graph.js` has the same label width estimate (9 px a character) and no
    phone sizing; not changed (Macro stays byte-identical).
+
+## micro-lean1-v2: tools v2, Cost lab, Firm and market, Elasticity lab (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmicro-{cost-lab,firm-market,elasticity-lab}-brief.md`).
+
+- **Cost lab, where a row's MC is drawn.** The table's MC (ΔTC ÷ ΔQ for the rise to that row) is drawn on the smooth MC
+  curve where the curve has that value, which is inside the row's quantities but not at their midpoint. Many texts
+  plot it at the midpoint quantity; then the dot sits a pixel or two off the curve. Either is defensible.
+- **Cost lab, the bakery's numbers.** Output Q = L(60 + 9L − L²) ÷ 2 gives marginal products 34, 40, 43, 43, 40, 34, 25,
+  13: rising, level for one baker, then falling. The tie (43, 43) makes the lowest MC row a tie in Explore; the drills
+  keep their own tables with one lowest row.
+- **Firm and market, market supply** is drawn as 100 identical firms' MC above minimum AVC (so the firm and the market
+  agree), not as a straight line. With that model the market price cannot fall below minimum AVC in Explore, so the
+  shutdown point is marked and explained there and shutting down is practiced in Test yourself.
+- **Firm and market, the long run** is a constant-cost industry (the price returns to minimum ATC, $6.00, and only the
+  number of firms changes). Increasing- or decreasing-cost industries are not shown.
+- **Firm and market, the monopoly's deadweight loss** is the region between demand and the curved MC from the monopoly
+  quantity to where demand meets MC (computed by Simpson's rule), not a straight-sided triangle.
+- **Monopolistic competition, the loss case.** A firm starting with a loss: exit shifts its demand (and MR) right until
+  demand is tangent to ATC. The engine's short-run graph shows a profit, so the loss case asks what the firm earns as a
+  choice instead of shading.
+- **Elasticity lab, the shelf's elasticities** are rounded teaching values chosen to keep a defensible order (insulin
+  0.1, table salt 0.2, gasoline this week 0.25, gasoline over years 0.7, restaurant meals 1.6, cruise vacations 2.2, one
+  brand of cereal 3.5), not published estimates. A teacher may prefer to show only the order.
+- **Elasticity lab, the Determinants drill pairs** (which is more elastic): one brand against the broad market
+  (bottled water, jeans, one station's gasoline, toothpaste, one airline on a busy route, one pizza place against food);
+  a luxury against a necessity (designer handbags and insulin, concert tickets and home electricity, cruises and heart
+  medicine, sports cars and baby formula, fine jewelry and tap water); a large against a tiny budget share (new cars and
+  table salt, a year of rent and toothpicks, furniture sets and matches, big-screen TVs and shoelaces); time to adjust
+  (gasoline, electricity, heating oil, bus rides, over years against now). Each pair is meant to differ in one
+  determinant; a year of rent is also a necessity, but it is the more elastic of its pair (budget share), so the two
+  determinants do not point opposite ways. The wrong determinant options are not determinants at all (production cost,
+  the number of firms, supply's steepness, shipping weight, distance from the factory, workers needed).
+- **Elasticity lab, the Price tab's method.** The card uses the midpoint method (owner's bar); income and cross-price
+  changes use the starting values (the cards say which), as the drills label theirs.
+- **Elasticity lab, Tax incidence presets** label gasoline as inelastic demand and one cereal brand as elastic demand;
+  the slopes are teaching values (steeper means less elastic at the same point).
