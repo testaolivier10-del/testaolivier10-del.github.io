@@ -181,10 +181,10 @@
       tx = ticks(xr[0], xr[1], (xr[1] - xr[0]) / st0); ty = ticks(yr[0], yr[1], (yr[1] - yr[0]) / st0);
       var lab = Math.max(1, Math.ceil(44 / (st0 * G.k)));
       var gl = '<g class="pm2-grid">';
-      tx.list.forEach(function(x, i){ var px = G.sx(x); gl += '<line x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + m.y0 + '" y2="' + m.y1 + '"' + (Math.abs(x) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(x / st0) % lab === 0 && px > m.x0 + 18 && px < m.x1 - 18) statics.push(['gx' + x, fmt(x, st0), px, m.y1 - 6, 'middle', 'pm2-tick']); });
-      ty.list.forEach(function(y){ var py = G.sy(y); gl += '<line x1="' + m.x0 + '" x2="' + m.x1 + '" y1="' + f1(py) + '" y2="' + f1(py) + '"' + (Math.abs(y) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(y / st0) % lab === 0 && py > m.y0 + 14 && py < m.y1 - 24) statics.push(['gy' + y, fmt(y, st0), m.x0 + 8, py + 4, 'start', 'pm2-tick']); });
+      tx.list.forEach(function(x, i){ var px = G.sx(x); gl += '<line x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + m.y0 + '" y2="' + m.y1 + '"' + (Math.abs(x) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(x / st0) % lab === 0 && px > m.x0 + 18 && px < m.x1 - 18) statics.push(['gx' + x, fmt(x, st0), px, m.y0 + fs + 6, 'middle', 'pm2-tick']); });
+      ty.list.forEach(function(y){ var py = G.sy(y); gl += '<line x1="' + m.x0 + '" x2="' + m.x1 + '" y1="' + f1(py) + '" y2="' + f1(py) + '"' + (Math.abs(y) < 1e-9 ? ' class="is-axis"' : '') + '/>'; if(Math.round(y / st0) % lab === 0 && py > m.y0 + 30 && py < m.y1 - 10) statics.push(['gy' + y, fmt(y, st0), m.x0 + 8, py + 4, 'start', 'pm2-tick']); });
       o.push(gl + '</g>');
-      statics.push(['xl', 'x', m.x1 - 10, m.y1 - 6, 'end', 'pm2-axl'], ['yl', 'y', m.x0 + 8, m.y0 + fs + 6, 'start', 'pm2-axl']);
+      statics.push(['xl', 'x', m.x1 - 10, m.y0 + fs + 6, 'end', 'pm2-axl'], ['yl', 'y', m.x0 + 8, m.y0 + 2 * fs + 14, 'start', 'pm2-axl']);
       if(p.wheel){ var gy = G.sy(0); o.push('<rect class="pm2-road" x="' + m.x0 + '" y="' + f1(gy) + '" width="' + (m.x1 - m.x0) + '" height="' + f1(Math.min(16, m.y1 - gy)) + '"/><line class="pm2-roadl" x1="' + m.x0 + '" x2="' + m.x1 + '" y1="' + f1(gy) + '" y2="' + f1(gy) + '"/>'); }
       // the time axis: the ruler under the park (tab 1) or the speed graph's axis (tab 2); the knob rides it
       var ay = G.axisY;
@@ -195,7 +195,7 @@
         var g = G.gr; o.push('<rect class="pm2-paper" x="' + g.l + '" y="' + g.t + '" width="' + (g.r - g.l) + '" height="' + (g.b - g.t) + '" rx="4"/>');
         var ts = ticks(0, G.smax, G.phone ? 3 : 4); ts.list.forEach(function(v){ var y = G.ss(v); o.push('<line class="pm2-ggrid" x1="' + g.l + '" x2="' + g.r + '" y1="' + f1(y) + '" y2="' + f1(y) + '"/>'); statics.push(['sy' + v, fmt(v, ts.step), g.l - 6, y + 4, 'end', 'pm2-tick']); });
         timeTicks().forEach(function(t){ var x = G.st(t); o.push('<line class="pm2-ggrid" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + g.t + '" y2="' + g.b + '"/>'); });
-        statics.push(['sl', 'speed', g.l, g.t - 8, 'start', 'pm2-axl is-sp']);
+        statics.push(['sl', 'speed', g.l, g.t - 8, 'start', 'pm2-axl is-sp', [[g.l, g.t - 8, 'start'], [g.l + 34, g.t - 8, 'start'], [g.r, g.t - 8, 'end']]]);
       }
       gBack.innerHTML = o.join('');
       // the path: the whole route faint (not for a velocity-given trip: it builds as it goes), the part flown stronger
@@ -292,7 +292,7 @@
       if(hasV) put('nv', 'is-v', 'v', [[px + vx + (vx >= 0 ? 8 : -8), py + vy + 4, vx >= 0 ? 'start' : 'end'], [px + vx, py + vy + (vy > 0 ? fs + 8 : -8)]], fs);
       if(hasA) put('na', 'is-a', 'a', [[px + axp + (axp >= 0 ? 8 : -8), py + ayp + 4, axp >= 0 ? 'start' : 'end'], [px + axp, py + ayp + (ayp > 0 ? fs + 8 : -8)]], fs);
       var nm = { vert: 'vertical tangent', horiz: 'horizontal tangent', stop: 'stop' }[An.state];
-      var around = function(){ var o = G.phone ? 26 : 32; return [[px, py - o - 4], [px, py + o + fs], [px + o, py + 4, 'start'], [px - o, py + 4, 'end'], [px + o, py - o, 'start'], [px - o, py - o, 'end'], [px + o, py + o + fs, 'start'], [px - o, py + o + fs, 'end']]; };
+      var around = function(){ var o = G.phone ? 26 : 32; return [[px, py - o - 4], [px, py + o + fs], [px + o, py + 4, 'start'], [px - o, py + 4, 'end'], [px + o, py - o, 'start'], [px - o, py - o, 'end'], [px + o, py + o + fs, 'start'], [px - o, py + o + fs, 'end'], [px, py - 2 * o], [px, py + 2 * o + fs], [px + 2 * o, py + 4, 'start'], [px - 2 * o, py + 4, 'end']]; };
       if(vel && nm) put('spec', 'is-spec', nm, around(), fs);
       if(!vel) put('trip', 'is-trip', 'trip ' + nv(An.dp), around(), fs);
       var s0 = [G.sx(tb.x[0]), G.sy(tb.y[0])];
@@ -305,8 +305,8 @@
     function partsOf(A){
       var tt = { t: 't = ' + nv(A.t), role: 'ink' }, comp = { t: 'x′ = ' + nv(A.xp) + ', y′ = ' + nv(A.yp), role: 'v', say: 'x prime = ' + nv(A.xp) + ', y prime = ' + nv(A.yp) }, sp = { t: 'speed ' + nv(A.speed), role: 'sp' };
       if(st.tab === 'dist') return [tt, { t: 'area under speed = ' + nv(A.dp), role: 'area' }, { t: 'distance flown ' + nv(A.dp), role: 'dist' }, { t: 'straight line ' + nv(A.dispP), role: 'ink', say: 'straight line from the start ' + nv(A.dispP) }];
-      var mid = A.state === 'stop' ? { t: 'stopped: no slope', role: 'tan' } : A.state === 'slow' ? { t: 'nearly stopped', role: 'tan' } : A.state === 'vert' ? { t: 'vertical tangent: no slope', role: 'tan' } :
-        A.state === 'steep' ? { t: 'x′ near 0: nearly vertical', role: 'tan' } : A.state === 'horiz' ? { t: 'slope dy/dx = 0: horizontal tangent', role: 'tan' } : { t: 'slope dy/dx = ' + nv(A.slope), role: 'tan', say: 'slope d y d x = ' + nv(A.slope) };
+      var mid = A.state === 'stop' ? { t: 'stopped: no slope', role: 'tan' } : A.state === 'slow' ? { t: 'nearly stopped', role: 'tan' } : A.state === 'vert' ? { t: 'vertical: no slope', role: 'tan', say: 'vertical tangent: no slope' } :
+        A.state === 'steep' ? { t: 'nearly vertical', role: 'tan', say: 'x prime near 0: nearly vertical' } : A.state === 'horiz' ? { t: 'dy/dx = 0: horizontal', role: 'tan', say: 'slope 0: horizontal tangent' } : { t: 'dy/dx = ' + nv(A.slope), role: 'tan', say: 'slope d y d x = ' + nv(A.slope) };
       return [tt, comp, mid, sp];
     }
     function partsText(parts){ return parts.map(function(x, i){ return (i ? ', then ' : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
@@ -407,7 +407,7 @@
     /* ---------------------------------------------------- cue, tour */
     var touched = false;
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
-    var cue = K.cue(layer, { key: KEY, text: 'Drag the time knob', side: 'right', at: function(){ return G ? [G.st(st.td) + 24, G.axisY] : [0, 0]; } });
+    var cue = K.cue(layer, { key: KEY, text: 'Drag the time knob', side: 'above', at: function(){ return G ? [clamp(G.st(st.td), 110, G.W - 110), G.axisY - 26] : [0, 0]; } });
     function hideCue(u){ if(cue.active()) cue.hide(u); }
     function tourOf(tab){
       var drag = { id: 'drag', text: tab === 'vel' ? 'Drag the time knob: the drone flies to where it is at that time, its velocity arrow on it.' : 'Drag the time knob on the speed graph\'s axis: the area under the graph fills to that time.', target: function(){ return Ht.knob; } };

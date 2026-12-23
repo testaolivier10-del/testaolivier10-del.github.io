@@ -370,7 +370,7 @@
     /* ---------------------------------------------------- the cause line */
     function partsOf(A){
       var I = info(), it = I.it, th = { t: 'θ = ' + thTxt(A.th), role: 'th' };
-      if(it.two) return [th, { t: 'R = ' + nv(A.Rp) + ', r = ' + nv(A.rp), role: 'r' }, { t: 'strip ½(R² − r²) dθ = ' + nv(A.slice) + ' dθ', role: 'slice', say: 'strip one half of R squared minus r squared, d theta, = ' + nv(A.slice) + ' d theta' }, { t: 'area so far ' + nv(A.ap), role: 'area' }];
+      if(it.two) return [th, { t: 'R = ' + nv(A.Rp) + ', r = ' + nv(A.rp), role: 'r', say: 'R = ' + nv(A.Rp) + ', r = ' + nv(A.rp) }, { t: '½(R² − r²) dθ = ' + nv(A.slice) + ' dθ', role: 'slice', say: 'strip one half of R squared minus r squared, d theta, = ' + nv(A.slice) + ' d theta' }, { t: 'area so far ' + nv(A.ap), role: 'area' }];
       return [th, { t: 'r = ' + nv(A.rp), role: 'r' }, { t: 'slice ½r² dθ = ' + nv(A.slice) + ' dθ', role: 'slice', say: 'slice one half r squared d theta = ' + nv(A.slice) + ' d theta' }, { t: 'area so far ' + nv(A.ap), role: 'area' }];
     }
     function partsText(parts){ return parts.map(function(x, i){ return (i ? ', then ' : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
@@ -469,7 +469,7 @@
     /* ---------------------------------------------------- cue, tour */
     var touched = false;
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
-    var cue = K.cue(layer, { key: KEY, text: 'Drag the sprinkler arm', side: 'below', at: function(){ if(!G) return [0, 0]; var x = G.cx + G.ringR * Math.cos(st.thd), y = G.cy - G.ringR * Math.sin(st.thd) + 24; return [clamp(x, G.lawn.x + 120, G.lawn.x + G.lawn.s - 120), y]; } });
+    var cueSide = 'right', cue = K.cue(layer, { key: KEY, text: 'Drag the sprinkler arm', side: 'right', at: function(){ if(!G) return [0, 0]; var c = Math.cos(st.thd), x = G.cx + G.ringR * c, y = G.cy - G.ringR * Math.sin(st.thd); return [x + (c < 0 ? 24 : -24), y]; } });
     function hideCue(u){ if(cue.active()) cue.hide(u); }
     function tourOf(tab){
       var steps = [{ id: 'drag', text: tab === 'sweep' ? 'Drag the knob on the ring: the arm turns to θ, the jet reaches r, and the lawn it has watered is the area so far.' : 'Drag the knob on the ring: the jet reaches the outer curve R, and only the strip outside the stone patio r gets watered.', target: function(){ return Ht.knob; } },
@@ -507,7 +507,7 @@
       ref.innerHTML = o;
       var bt = ref.querySelector('.tk2-how'); if(bt) bt.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
     }
-    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.key, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched) cue.show(); }, 80); }
+    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.key, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched && cue.show()){ var b = layer.el.querySelector('.tk2-cue'); if(b && Math.cos(st.thd) >= 0){ b.classList.remove('is-right'); b.classList.add('is-left'); } cue.place(); } }, 80); }
     function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); tw = null; if(st.tab !== 'sweep'){ tabs.value('sweep'); setTab('sweep'); } fillPick(); load(ITEMS.sweep[0].key, true); pick.value = st.key; }
     function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.thd = st.th; tour.stop(); if(cue.active()) cue.hide(false); if(G) draw(); }
     function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }

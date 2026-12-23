@@ -36,7 +36,8 @@ const agree = (tool) => {
   const sc = document.querySelector('[class$="-scene"]'); if (!sc || !sc.offsetWidth) return [];
   const box = sc.getBoundingClientRect(), ce = document.querySelector('.tk2-cause'), take = ce.classList.contains('is-take');
   const pills = [...ce.querySelectorAll('.tk2-cz')].map(p => p.textContent);
-  const knobAt = (H, x, y, n) => { if (H.el.hidden) return; const k = H.knob.getBoundingClientRect(), kx = k.left + k.width / 2 - box.left, ky = k.top + k.height / 2 - box.top; if (Math.abs(kx - x) > 1.5 || Math.abs(ky - y) > 1.5) out.push(n + ' knob at ' + kx.toFixed(1) + ',' + ky.toFixed(1) + ' not ' + x.toFixed(1) + ',' + y.toFixed(1)); };
+  const knobAt = (H, x, y, n) => { if (H.el.hidden) return; const kx = parseFloat(H.knob.style.left), ky = parseFloat(H.knob.style.top); // its set position (the site's reduced-motion rule gives every transition 1e-5 s, so a rect read right after can lag a frame)
+    if (Math.abs(kx - x) > 1.5 || Math.abs(ky - y) > 1.5) out.push(n + ' knob at ' + kx.toFixed(1) + ',' + ky.toFixed(1) + ' not ' + x.toFixed(1) + ',' + y.toFixed(1)); };
   if (tool === 'polar-lab') {
     const T = window.ApCalcBCPolarLab, G = T.G(), st = T.st, I = T.info(), PL = window.ApCalcMath.polarLab, it = I.it;
     knobAt(T.Ht, G.cx + G.ringR * Math.cos(st.th), G.cy - G.ringR * Math.sin(st.th), 'arm');
@@ -74,7 +75,7 @@ const agree = (tool) => {
         const m = /x′ = (\S+), y′ = (\S+)/.exec(pills[1]); if (!m) out.push('no components: ' + pills[1]);
         else { const xp = num(m[1]), yp = num(m[2]);
           if (A.state === 'move' && (xp !== rnd(s.vx, 2) || yp !== rnd(s.vy, 2))) out.push('components ' + xp + ', ' + yp + ' vs ' + rnd(s.vx, 2) + ', ' + rnd(s.vy, 2));
-          if (/slope dy\/dx = -?[\d.]+$/.test(pills[2].replace('−', '-'))) { const sl = num(pills[2].split('=').pop()); if (Math.abs(sl - rnd(yp / xp, 2)) > 1e-9) out.push('slope ' + sl + ' not from the printed parts'); }
+          if (/^dy\/dx = -?[\d.]+$/.test(pills[2].replace('−', '-'))) { const sl = num(pills[2].split('=').pop()); if (Math.abs(sl - rnd(yp / xp, 2)) > 1e-9) out.push('slope ' + sl + ' not from the printed parts'); }
           const sp = num(pills[3]); if (Math.abs(sp - rnd(Math.hypot(xp, yp), 2)) > 1e-9) out.push('speed ' + sp + ' not from the printed parts'); }
       } else {
         const dist = rnd(PM.distTo(p, td), 2), a1 = num(pills[1].split('=').pop()), d1 = num(pills[2]);
