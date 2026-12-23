@@ -245,3 +245,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | micro2 recheck fixes (resumed; 489,295 cumulative, delta logged) | 98,085 | 29,709,530 |
 | 2026-12-23 | nremt3 builder (formulary, reference cards) | 734,428 | 30,443,958 |
 | 2026-12-23 | macro3 builder (indicators lab, graph studio) | 638,441 | 31,082,399 |
+| 2026-12-23 | nremt3 review (resumed after restart) | 290,915 | 31,373,314 |
