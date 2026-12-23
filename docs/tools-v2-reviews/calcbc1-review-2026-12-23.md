@@ -142,3 +142,50 @@ Integration methods
 - The Partial fractions picture is graph paper made tangible, as the brief says. Once the peel settles, the pieces
   are labelled and colour-matched to the pills, and it reads clearly.
 - In Test yourself at 390 the frame scrolls the figure's top out of view on the first step (unchanged frame).
+
+## Recheck (2026-12-23)
+
+Head b6bb54317. Targeted content recheck of must fixes 1 to 4 and the deepened polar "between" kind. My own scripts
+(sympy, mpmath, numpy, and a small TeX parser of my own), reading the strings the problems print; the builder's tests
+were not used. No code changed.
+
+**Verdict: PASS.** All four must fixes are fixed. One new problem (old code, same class as must fix 4), below.
+
+1. **PASS: parts options.** 767 ∫ xⁿ ln(kx) dx problems over 3,000 seeds (n = 0: 145, 1: 167, 2: 154, 3: 146, 4: 155),
+   plus all 3,000 parts problems for the option checks. Each option was parsed to (u, dv). No two options are the same
+   split up to notation or a missing dx. The key is u = ln(kx), dv = xⁿ dx, with u·dv equal to the integrand. No
+   distractor is a valid split with the key's u. Every explanation is true where it is shown. "Not a factor": that
+   split's u·dv is not the integrand. "What parts is for": dv holds the log. "dv must include dx": only for n ≥ 1, where
+   u·1 really is the whole integrand. The n = 0 option "u = x, dv = ln(kx)/x dx": the split works, the printed
+   v = ½(ln(kx))² differentiates back to dv, and the printed ∫v du equals v·u′. The v and antiderivative keys
+   differentiate back to dv and to the integrand. There is no "dv = \,dx" and no stray thin space in any solution.
+2. **PASS: e⁻ˣ.** I listed every reachable stop of all six Improper items: 1,899 stops from a fine drag sweep, arrow,
+   Shift and Page walks from both ends, Home, End and the start value. The stops come from `IM.bAt`/`IM.areaAt`/`IM.bText`
+   and the page's own `nv`, which are what `impAt(snapS(·))` prints. No converging item (1/x², e⁻ˣ, 1/√x down to 0)
+   prints its limit at any stop. e⁻ˣ ends at "b = 12, 0.99999". The last stops are 9 → 0.9999, 10 → 0.99995 and
+   11 → 0.99998. Every printed area equals the mpmath quadrature at the printed b, rounded half up to the printed places.
+3. **PASS: down to 0.** At every stop of both "down to 0" items, the printed b is the b used (difference under 10⁻¹²).
+   The area from the printed b matches the printed area: 0.0001 → 9999.00, 0.00011 → 9089.91, 0.0091 → 108.89.
+   The "to ∞" items agree too.
+4. **PASS: improper F(b).** I scanned every string (text, labels, options, explanations, solutions) for 1,000 seeds of
+   each of the five kinds. I looked for doubled signs, "+ −", "1 ln", e^{−1 b}, e^{1}, ^{1} outside integral limits,
+   stray thin spaces, numbers in parentheses, stars, negative powers of b and "= ≈". The improper solutions are clean.
+   Over 3,000 improper seeds (exp 781, p = 1 403, to ∞ 1,245, down to 0 571; 300 distinct F(b)), every printed F(b)
+   equals the key and sympy's own ∫ of the printed integrand at two values of b. Each converging value equals sympy's
+   limit, and each "diverges" has an infinite limit.
+
+**Polar "between", deepened: PASS.** I checked 150 problems (seeds 1 to 150, 60 distinct areas, 7 meeting angles).
+The curves come from the problem text. The printed exact area equals the mpmath ½∫(R² − r²) over [α, β], and so does
+the key. The region "inside R, outside r", measured over the full turn as ½∫ max(0, max(R, 0)² − r²), gives the same
+area. Nothing outside [α, β] is inside R and outside r. R ≥ r ≥ 0 on the interval, and the inner r ≥ 0 everywhere.
+Both limits are meeting points, and the meet key is the smallest positive root of R = r. No meet slip or area slip
+equals its key. The (R − r)² slip is there whenever it differs. Of the four setup choices, I integrated each from its
+printed TeX: only the key gives the area, and all four use the keyed limits. Over 3,000 seeds there are 109 distinct
+areas, and the most common is 4.0% of draws.
+
+**New problem (not a must fix, old code; fix before merge, same class as must fix 4):** Which method prints a "1"
+coefficient: "∫ 1x√(x² + 16) dx" and "∫ 1x cos(x²) dx". This happens when k = 1 in the two u-substitution templates
+(`math/integration-methods.js` lines 437 and 443, `tex: k + 'x…'`). It shows in the text, the step label and the
+solution ("∫ 1x√(x² + 16) dx = ⅓(x² + 16)^{3/2} + C"). Found in 49 of 3,000 seeds, for example seeds 56, 118, 146,
+318, 350 and 386, with c = 1, 4, 9, 16 and 25. Right: "∫ x√(x² + 16) dx" and "∫ x cos(x²) dx". The values and keys
+are right. The builder's TeX scan missed it: it says it covers 1 coefficients in every kind.
