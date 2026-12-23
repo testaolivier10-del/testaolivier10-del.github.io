@@ -952,7 +952,7 @@
                      ek-c-<curve id>, so a tool colours each curve and its label alike in its own css.
        econ.map(r) -> { X(v), Y(v), gx(px), gy(py), s, h }   graph units (0 to 10) to stage px and back.
        econ.knob(K, layer, o) -> K.handle   a knob riding a straight exam curve, dragged along its shift axis:
-                     o.shape 'down' | 'up' | 'vertical', o.level (the height, in graph units, it rides at),
+                     o.shape 'down' | 'up' | 'vertical', o.level (the height, in graph units, it rides at; or a function),
                      o.rect() the graph's rect now, o.min / o.max (the shift), o.key, o.label, o.tag(v),
                      o.onStart, o.onInput(v), o.onEnd(v). Arrow keys move one whole step (the exam's shift); a drag
                      is continuous and the tool snaps it on release. */
@@ -970,6 +970,11 @@
       str = str.replace(/(<g class="mac-gr-c" data-curve="(\w+)">[\s\S]*?<\/g>)<text class="mac-gr-clabel /g, '$1<text class="mac-gr-clabel ek-c-$2 ')
         .replace(/<path class="mac-gr-curve is-old" d="([^"]*)"\/><text class="mac-gr-clabel is-old"/g, '<path class="mac-gr-curve is-old" d="$1"/><text class="mac-gr-clabel is-old ek-old"');
       str = spread(str, r.w / B.W);
+      // An axis mark's subscript is smaller and lower than its letter (u with subscript N, Y with subscript F, PL with
+      // subscript 2): the renderer gives both 12 px, so a capital subscript read as a second full-size letter (review
+      // S14). As the tools' curve labels: the letter 13, the subscript 11 (the legibility floor), dropped 4.
+      str = str.replace(/<text class="mac-gr-mark([^"]*)"([^>]*)>([^<]*)<tspan class="mac-gr-sub" dy="3">/g, '<text class="mac-gr-mark$1"$2 style="font-size:13px">$3<tspan class="mac-gr-sub ek-msub" dy="4" style="font-size:11px">')
+        .replace(/<text class="mac-gr-mark([^"]*)"([^>]*?)>([^<]*)<\/text>/g, function(m0, c, at, t){ return /style=/.test(at) ? m0 : '<text class="mac-gr-mark' + c + '"' + at + ' style="font-size:13px">' + t + '</text>'; });
       return str.replace('<svg class="mac-graph-svg"', '<svg class="mac-graph-svg ek-graph' + (o.cls ? ' ' + o.cls : '') + '" x="' + r.x.toFixed(1) + '" y="' + r.y.toFixed(1) + '" width="' + r.w.toFixed(1) + '" height="' + h.toFixed(1) + '"');
     }
     /* The axis marks (PL1 and PL2, Y1 and Y2) of a shift of one step sit next to each other in the renderer; on a
@@ -980,7 +985,7 @@
       var B = G().BOX, gapU = 4 / s, re = /<text class="mac-gr-mark([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, marks = [];
       while((m = re.exec(str))) marks.push({ all: m[0], cls: m[1], x: +m[2], y: +m[3], anc: m[4], body: m[5] });
       var ys = marks.filter(function(k){ return k.anc === 'end' && Math.abs(k.x - (B.L - 4)) < 0.6; }).sort(function(a, b){ return a.y - b.y; });
-      for(var i = 1; i < ys.length; i++){ var need = 21 + gapU, d = ys[i].y - ys[i - 1].y; if(d < need){ var mv = (need - d) / 2; ys[i - 1].ny = (ys[i - 1].ny != null ? ys[i - 1].ny : ys[i - 1].y) - mv; ys[i].ny = ys[i].y + mv; } }
+      for(var i = 1; i < ys.length; i++){ var need = 23.5 + gapU, d = ys[i].y - ys[i - 1].y; if(d < need){ var mv = (need - d) / 2; ys[i - 1].ny = (ys[i - 1].ny != null ? ys[i - 1].ny : ys[i - 1].y) - mv; ys[i].ny = ys[i].y + mv; } }
       var xs = marks.filter(function(k){ return Math.abs(k.y - (B.T + B.PH + 13)) < 0.6; });
       xs.forEach(function(k){ if(k.anc === 'end') k.nx = k.x - gapU / 2; else if(k.anc === 'start') k.nx = k.x + gapU / 2; });
       marks.forEach(function(k){ if(k.ny == null && k.nx == null) return; str = str.replace(k.all, '<text class="mac-gr-mark' + k.cls + '" x="' + (k.nx != null ? k.nx : k.x).toFixed(1) + '" y="' + (k.ny != null ? k.ny : k.y).toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>'); });
@@ -1017,11 +1022,12 @@
     /* where a straight curve shifted by v sits at height lv (graph units) */
     function xAt(shape, v, lv){ return shape === 'down' ? 10 + v - lv : shape === 'up' ? lv + v : 5 + v; }
     function knob(K, layer, o){
-      var lv = o.level, sh = o.shape;
+      // o.level may be a function (a phone rides the knob lower, clear of the curve's label)
+      var sh = o.shape, LV = function(){ return typeof o.level === 'function' ? o.level() : o.level; };
       function clampV(v){ return Math.max(o.min, Math.min(o.max, v)); }
       return K.handle(layer, { key: o.key, label: o.label, value: o.value || 0, min: o.min, max: o.max, step: 0.01, chip: o.chip, quiet: o.quiet, hint: o.hint,
-        at: function(v){ var r = o.rect(); if(!r) return [0, 0]; var m = map(r); return [m.X(xAt(sh, v, lv)), m.Y(lv)]; },
-        pick: function(x, y){ var r = o.rect(); if(!r) return null; var m = map(r), gx = m.gx(x); return clampV(Math.round((sh === 'down' ? gx + lv - 10 : sh === 'up' ? gx - lv : gx - 5) * 100) / 100); },
+        at: function(v){ var r = o.rect(); if(!r) return [0, 0]; var m = map(r), lv = LV(); return [m.X(xAt(sh, v, lv)), m.Y(lv)]; },
+        pick: function(x, y){ var r = o.rect(); if(!r) return null; var m = map(r), gx = m.gx(x), lv = LV(); return clampV(Math.round((sh === 'down' ? gx + lv - 10 : sh === 'up' ? gx - lv : gx - 5) * 100) / 100); },
         dir: function(){ return 0; },
         keys: function(v, key){ var d = key === 'ArrowRight' || key === 'ArrowUp' || key === 'PageUp' ? 1 : key === 'ArrowLeft' || key === 'ArrowDown' || key === 'PageDown' ? -1 : 0;
           if(key === 'Home') return clampV(0); if(!d) return undefined; return clampV(d > 0 ? Math.floor(v + 1e-6) + 1 : Math.ceil(v - 1e-6) - 1); },
@@ -1029,11 +1035,17 @@
         onStart: o.onStart, onInput: o.onInput, onEnd: o.onEnd });
     }
     /* boxes(str, r) -> [[x0, y0, x1, y1]] in stage px: where the labels of a graph econ.graph drew (curve labels,
-       point labels, axis marks) sit, estimated as spread() does, so a tool keeps its own words clear of them. */
+       point labels, axis marks and both axis titles) sit, estimated as spread() does, so a tool keeps its own words
+       and lines clear of them (the axis titles were missing: review S13). */
     function boxes(str, r){
       var s = r.w / G().BOX.W, re = /<text class="mac-gr-(clabel|plabel|mark)[^"]*" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, out = [];
       while((m = re.exec(str))){ var main = m[5].replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(m[5]) || [0, ''])[1], w = main.length * (m[1] === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x = +m[2], y = +m[3], x0 = m[4] === 'end' ? x - w : m[4] === 'middle' ? x - w / 2 : x;
         out.push([r.x + x0 * s, r.y + (y - 14) * s, r.x + (x0 + w) * s, r.y + (y + 7) * s]); }
+      // the x axis title (anchored at its end) and the y axis title (rotated, its end at the top of the axis)
+      var ax = /<text class="mac-gr-alabel" x="([\d.]+)" y="([\d.]+)" text-anchor="end">([^<]*)<\/text>/.exec(str);
+      if(ax){ var aw = ax[3].length * 7.2; out.push([r.x + (+ax[1] - aw) * s, r.y + (+ax[2] - 12) * s, r.x + +ax[1] * s, r.y + (+ax[2] + 4) * s]); }
+      var ay = /<text class="mac-gr-alabel" transform="translate\(([\d.-]+) ([\d.-]+)\) rotate\(-90\)"[^>]*>([^<]*)<\/text>/.exec(str);
+      if(ay){ var ah = ay[3].length * 7.2, tx = +ay[1], ty = +ay[2]; out.push([r.x + (tx - 12) * s, r.y + ty * s, r.x + (tx + 4) * s, r.y + (ty + ah) * s]); }
       return out;
     }
     return { map: map, graph: graph, knob: knob, xAt: xAt, boxes: boxes };

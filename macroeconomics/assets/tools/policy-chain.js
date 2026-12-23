@@ -45,13 +45,16 @@
     });
     return out;
   }
+  /* A link's number on the Test yourself stage: the steps are numbered (1 to n - 1, as "Answer the n - 1 steps" counts
+     them); the first link is the given change, a dot without a number (review S16). */
+  function lnum(k){ return k ? String(k) : '•'; }
   function chainHtml(ch, n, opts){
     opts = opts || {};
     return ch.links.slice(0, n + 1).map(function(l, k){
       var cur = k === n, miss = opts.missed && opts.missed[l.id];
-      return '<li class="pc-link' + (cur ? ' is-now' : '') + (l.graph ? ' has-g' : '') + (miss ? ' is-miss' : '') + '"' + (cur ? ' aria-current="step"' : '') + '><span class="pc-n" aria-hidden="true">' + (k + 1) + '</span><span class="pc-t">' + esc(cap(l.say)) + '</span>' +
+      return '<li class="pc-link' + (cur ? ' is-now' : '') + (l.graph ? ' has-g' : '') + (miss ? ' is-miss' : '') + '"' + (cur ? ' aria-current="step"' : '') + '><span class="pc-n" aria-hidden="true">' + lnum(k) + '</span><span class="pc-t">' + esc(cap(l.say)) + '</span>' +
         (l.graph ? '<span class="pc-gtag">' + esc(TITLE[l.graph.kind].replace(' for dollars', '')) + '</span>' : '') + '</li>';
-    }).join('') + (opts.more ? '<li class="pc-link is-next" aria-hidden="true"><span class="pc-n">' + (n + 2) + '</span><span class="pc-t">?</span></li>' : '');
+    }).join('') + (opts.more ? '<li class="pc-link is-next" aria-hidden="true"><span class="pc-n">' + lnum(n + 1) + '</span><span class="pc-t">?</span></li>' : '');
   }
   function stageHtml(){
     return '<div class="pc-fig"><p class="pc-title"></p><div class="pc-row" role="list" aria-label="The chain so far"></div><ol class="pc-dots" aria-hidden="true"></ol><div class="pc-focus" aria-hidden="true"></div>' +
@@ -59,7 +62,7 @@
   }
   function linkLi(ch, k, n, opts){
     var l = ch.links[k], miss = opts.missed && opts.missed[l.id];
-    return '<li class="pc-sl' + (k === n ? ' is-now' : '') + (miss ? ' is-miss' : '') + '"' + (k === n ? ' aria-current="step"' : '') + '><span class="pc-n" aria-hidden="true">' + (k + 1) + '</span><span class="pc-t">' + esc(cap(l.say)) + '</span></li>';
+    return '<li class="pc-sl' + (k === n ? ' is-now' : '') + (miss ? ' is-miss' : '') + '"' + (k === n ? ' aria-current="step"' : '') + '><span class="pc-n" aria-hidden="true">' + lnum(k) + '</span><span class="pc-t">' + esc(cap(l.say)) + '</span></li>';
   }
   function paint(fig, ch, n, opts){
     opts = opts || {};
@@ -76,7 +79,7 @@
           '<div class="pc-g">' + (last !== null ? graphSvg(ch.links[last].graph) : '<span class="pc-ghost" aria-hidden="true">?</span>') + '</div>';
       }
       body += '<ol class="pc-sls">' + seen.map(function(k){ return linkLi(ch, k, n, opts); }).join('') +
-        (S.idx.length > seen.length ? '<li class="pc-sl is-todo" aria-hidden="true"><span class="pc-n">' + (S.idx[seen.length] + 1) + '</span><span class="pc-t">?</span></li>' : '') + '</ol>';
+        (S.idx.length > seen.length ? '<li class="pc-sl is-todo" aria-hidden="true"><span class="pc-n">' + lnum(S.idx[seen.length]) + '</span><span class="pc-t">?</span></li>' : '') + '</ol>';
       html.push('<div class="' + cls + '" role="listitem"' + (reached ? '' : ' aria-hidden="true"') + '>' + body + '</div>');
       if(now) fig.querySelector('.pc-focus').innerHTML = '<div class="' + cls + '">' + body + '</div>';
     });
@@ -85,7 +88,7 @@
     row.setAttribute('data-n', String(st.length));
     row.style.setProperty('--pc-g', String(st.filter(function(S){ return S.kind; }).length || 1));
     // Pass 3: where you are in the chain as numbered dots (the stage's small thumbnails were unreadable); Enlarge shows every station
-    fig.querySelector('.pc-dots').innerHTML = ch.links.map(function(l, k){ return '<li class="pc-dot' + (k === n ? ' is-now' : k < n ? ' is-done' : '') + (opts.missed && opts.missed[l.id] ? ' is-miss' : '') + '">' + (k + 1) + '</li>'; }).join('');
+    fig.querySelector('.pc-dots').innerHTML = ch.links.map(function(l, k){ return '<li class="pc-dot' + (k === n ? ' is-now' : k < n ? ' is-done' : '') + (opts.missed && opts.missed[l.id] ? ' is-miss' : '') + (k ? '' : ' is-given') + '">' + lnum(k) + '</li>'; }).join('');
     // the list form of the chain, kept for the phone's newest-link line
     fig.querySelector('.pc-chain').innerHTML = chainHtml(ch, n, { more: false, missed: opts.missed });
     fig.classList.toggle('no-g', !graphAt(ch, ch.links.length - 1));
@@ -288,6 +291,14 @@
     // how far each link's change has gone at the drawn time (0 to 1, eased)
     function at(i){ return ez(st.st - i + 1); }
     function linkIdx(id){ for(var i = 0; i < CH.links.length; i++) if(CH.links[i].id === id) return i; return -1; }
+    /* the investment graph's level y (stage px) and where the carried rate must stop: before the r marks at the axis,
+       with a gap around the y axis title when the level crosses it (the same sizes as idGraph draws). */
+    function idY(r, v){ var s = r.w / IDK.W; return r.y + (IDK.T + (10 - v) / 10 * IDK.PH) * s; }
+    function idCut(r, y){
+      var s = r.w / IDK.W, fs = Math.max(11.5, 12 * s), fsub = Math.max(11, 10 * s), x0 = r.x + IDK.L * s, top = idY(r, 10);
+      var tx = x0 - 34 * s, tlen = 'Real interest rate'.length * fs * 0.56, title = y > top - 4 && y < top + tlen + 4 ? [tx - fs - 3, tx + 5] : null;
+      return { end: x0 - 4 * s - (fs * 0.62 + fsub * 0.62) - 4, title: title };
+    }
     function idGraph(r, r0, r1n, show, dirLabel){
       var s = r.w / IDK.W, X = function(v){ return r.x + (IDK.L + v / 10 * IDK.PW) * s; }, Y = function(v){ return r.y + (IDK.T + (10 - v) / 10 * IDK.PH) * s; };
       var fs = Math.max(11.5, 12 * s), fsub = Math.max(11, 10 * s), o = '<g class="pcx-id ek-graph">';
@@ -348,13 +359,18 @@
         if(g.one && i !== cur) return;
         var r = g.graphs[i];
         // a market is drawn again only when what it shows changed (one market moves at a time)
-        var gk = m.kind + '|' + JSON.stringify(m.state || [m.r0, m.r, m.show]) + '|' + m.done + '|' + r.x + ',' + r.y + ',' + r.w;
+        // labels hide only while the market moves: at rest (before the lever, or before its link) every curve is named
+        var mv = !m.done && m.f > 0;
+        var gk = m.kind + '|' + JSON.stringify(m.state || [m.r0, m.r, m.show]) + '|' + m.done + '|' + mv + '|' + r.x + ',' + r.y + ',' + r.w;
         if(cacheG[i] && cacheG[i].k === gk) graphs += cacheG[i].s;
-        else { var gs = m.kind === 'invest' ? idGraph(r, m.r0, m.r, m.show, st.d) : T.econ.graph(m.spec, m.state, r, { label: GNAME[m.kind] + ' graph', cls: 'pcx-g' + (m.done ? '' : ' pcx-mv') }); cacheG[i] = { k: gk, s: gs }; graphs += gs; }
+        else { var gs = m.kind === 'invest' ? idGraph(r, m.r0, m.r, m.show, st.d) : T.econ.graph(m.spec, m.state, r, { label: GNAME[m.kind] + ' graph', cls: 'pcx-g' + (mv ? ' pcx-mv' : '') }); cacheG[i] = { k: gk, s: gs }; graphs += gs; }
         if(m.kind !== 'invest' && !m.done && st.d && m.f > 0 && m.spec.kind !== 'reserves'){ var mp = T.econ.map(r), e = G.eq(m.spec, m.state.shifts); if(e) over += '<circle class="pcx-now" cx="' + r1(mp.X(e[0])) + '" cy="' + r1(mp.Y(e[1])) + '" r="' + r1(5.5 * mp.s) + '"/>'; }
       });
       // the rate carried across: one level from the rate's market to investment demand
-      if(!g.one){ M2.forEach(function(m, i){ if(m.kind === 'invest' && m.f > 0 || (m.kind === 'invest' && m.rateShown)){ var a = g.graphs[i - 1], b = g.graphs[i], ma = T.econ.map(a), mb = T.econ.map(b), y = mb.Y(m.r); over += '<path class="pcx-carry" d="M' + r1(ma.X(10)) + ' ' + r1(y) + 'H' + r1(mb.X(0)) + '"/>'; } }); }
+      // It stops short of the r mark and breaks around the "Real interest rate" title, so it crosses no words (review S13).
+      if(!g.one){ M2.forEach(function(m, i){ if(m.kind === 'invest' && m.f > 0 || (m.kind === 'invest' && m.rateShown)){ var a = g.graphs[i - 1], b = g.graphs[i], ma = T.econ.map(a), y = idY(b, m.r), cut = idCut(b, y), x0 = ma.X(10), d = 'M' + r1(x0) + ' ' + r1(y);
+        d += cut.title ? 'H' + r1(cut.title[0]) + 'M' + r1(cut.title[1]) + ' ' + r1(y) : '';
+        over += '<path class="pcx-carry" d="' + d + 'H' + r1(cut.end) + '"/>'; } }); }
       if(graphs !== lastGraphs){ lastGraphs = graphs; gGraphs.innerHTML = graphs; } gOver.innerHTML = over;
       // the lever on the acting building
       kLev.place([g.lev.x, g.lev.y1, g.lev.x, g.lev.y0]);

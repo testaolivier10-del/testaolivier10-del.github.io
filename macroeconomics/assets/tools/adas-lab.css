@@ -91,3 +91,6 @@
 .adx-cloud{fill:var(--white);opacity:.8;} :root[data-theme="dark"] .adx-cloud{fill:#3A4A5A;}
 .adx-mv-AD .mac-gr-clabel.ek-c-AD,.adx-mv-SRAS .mac-gr-clabel.ek-c-SRAS,.adx-mv-LRAS .mac-gr-clabel.ek-c-LRAS,.adx-mv-SRPC .mac-gr-clabel.ek-c-SRPC{visibility:hidden;}
 .adx .mac-gr-clabel{font-size:13px;} .adx .mac-gr-clabel .mac-gr-sub{font-size:11px;}
+/* The LRAS knob's tag: on hover, focus or a drag only (review S17) */
+.adx .adx-lrk .tk2-tag{visibility:hidden;}
+.adx .adx-lrk:hover .tk2-tag,.adx .adx-lrk.is-focus .tk2-tag,.adx .adx-lrk.is-drag .tk2-tag{visibility:visible;}

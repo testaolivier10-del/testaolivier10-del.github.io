@@ -643,8 +643,8 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   wage rise is treated as a one-time cost shock.
 - **Transfers** use the tax multiplier's size with the opposite sign (more transfers raise real GDP by MPC ÷ MPS times
   the change). Standard, but not in the CED's own list.
-- **Limited reserves, the discount rate and the reserve ratio**: "Banks borrow more reserves, so the money supply
-  increases" and "Banks can lend more of each deposit, so the money supply increases" as the second links.
+- **Limited reserves, the discount rate and the reserve ratio**: "Banks borrow more from the central bank, so the money
+  supply increases" (was "more reserves"; review S3) and "Banks can lend more of each deposit, so the money supply increases" as the second links.
 - **Rates abroad rise (open economy)**: the key is "the supply of the home currency increases" (home savers buy foreign
   assets). "The demand for the home currency decreases" is also true (foreigners buy fewer home assets); it is never an
   option, and Explore draws the supply shift only.
@@ -656,5 +656,11 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   point of unemployment.
 - **Invented names** Tavria (the tav), Orvia, Kestan (the kes), Zelor, Pellar (the pel), Calvor, Ostrel (the ost) and
   Varnia are the Policy chain's own (searched in `macroeconomics/data` and the tool models first).
-- **"Fed buys"** in the Multiplier lab's Money creation keeps the open point `tool-audit-2026-11` (a named central bank
-  in tool content); the Policy chain's links now say "the central bank" (the old ample-reserves links said "the Fed").
+- **"Fed buys"** in the Multiplier lab's Money creation: the independent review (2026-12-23) judged it acceptable (the
+  AP® course teaches the Federal Reserve), so `tool-audit-2026-11` can close for this tool. The Policy chain's links say
+  "the central bank", and its ample-reserves link calls the policy rate "the overnight interbank rate" (was "the
+  federal funds rate", a US name in invented countries; review S4).
+- **Review fixes (2026-12-23)**: self-adjustment no longer uses nominal wage or expected-inflation shocks as causes
+  (review S5); Gaps in numbers ties cyclical unemployment to the output gap at 0.3 to 0.8 of the gap in percent (a
+  teaching rule loosely after Okun's, review S8); the self-adjust drill asks for the long-run price level against the
+  start (higher or lower after an AD shock, the same after an SRAS shock; review S10).

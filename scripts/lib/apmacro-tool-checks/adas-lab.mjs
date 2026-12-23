@@ -26,7 +26,10 @@ const CAUSE = {
   regulation: ['SRAS', -1], storm: ['SRAS', -1],
 };
 // Long-run growth causes: which way LRAS shifts.
-const GROW = { technology: 1, capital: 1, education: 1, 'labor-up': 1, infrastructure: 1, research: 1, resources: 1, disaster: -1, war: -1, 'brain-drain': -1, 'labor-down': -1 };
+const GROW = { technology: 1, capital: 1, education: 1, 'labor-up': 1, infrastructure: 1, research: 1, resources: 1, disaster: -1, war: -1, 'brain-drain': -1, 'labor-down': -1,
+  health: 1, 'retire-later': 1, automation: 1, broadband: 1, depletion: -1, decay: -1, schools: -1 };
+// Causes that are themselves wages or expected inflation: never in self-adjustment (review S5).
+const NO_SELF = ['wages-up', 'wages-down', 'expect-infl', 'expect-disinfl'];
 const crossing = (a, s) => [5 + (a + s) / 2, 5 + (a - s) / 2];
 const word = d => (d > 0 ? 'right' : 'left');
 
@@ -59,6 +62,8 @@ export function recheck(p, ctx, w) {
     if (!close(step('gap').cell.answer, gap)) errs.push(`${w}: gap ${step('gap').cell.answer} != ${gap}`);
     if (!close(step('cyclical').cell.answer, cyc, 1e-6, 1e-9)) errs.push(`${w}: cyclical ${step('cyclical').cell.answer} != ${cyc}`);
     if (Math.sign(gap) !== -Math.sign(cyc)) errs.push(`${w}: output and unemployment gaps disagree in sign`);
+    const gpc = 100 * Math.abs(gap) / a.yf;
+    if (Math.abs(cyc) < 0.3 * gpc - 1e-9 || Math.abs(cyc) > 0.8 * gpc + 1e-9) errs.push(`${w}: cyclical unemployment ${cyc} is not tied to the ${gpc.toFixed(1)}% output gap (0.3 to 0.8 of it)`);
     const rec = gap < 0;
     if (!pick('kind').toLowerCase().includes(rec ? 'recessionary' : 'inflationary')) errs.push(`${w}: gap kind keyed "${pick('kind')}"`);
     if (!pick('adjust').startsWith(rec ? 'Nominal wages fall, so SRAS shifts right' : 'Nominal wages rise, so SRAS shifts left')) errs.push(`${w}: adjustment keyed "${pick('adjust')}"`);
@@ -73,7 +78,15 @@ export function recheck(p, ctx, w) {
     if (g.key.shifts.length !== 1 || k.curve !== 'LRAS' || k.dir !== word(d)) errs.push(`${w}: growth key ${k.curve} ${k.dir}`);
     gradeSpec(Graph, Grade, g, w, errs, { list: { 'AD instead': { shifts: { AD: d } }, 'SRAS instead': { shifts: { SRAS: d } }, 'LRAS the wrong way': { shifts: { LRAS: -d } } } });
     if (pick('curve') !== `LRAS shifts ${word(d)}`) errs.push(`${w}: curve keyed "${pick('curve')}"`);
-    if (pick('yf') !== `Full-employment real GDP ${d > 0 ? 'rises' : 'falls'}`) errs.push(`${w}: yf keyed "${pick('yf')}"`);
+    // "Which other change also shifts LRAS this way": only the key is a growth cause the same way (this file's tables).
+    const al = step('also');
+    if (!al || !al.ids) errs.push(`${w}: no "also shifts LRAS" step`);
+    else al.ids.forEach((id, i) => {
+      const same = GROW[id] === d;
+      if (i === al.correct && !same) errs.push(`${w}: also keyed "${id}", not a growth cause ${word(d)}`);
+      if (i !== al.correct && same) errs.push(`${w}: also option "${id}" is a second right answer`);
+      if (GROW[id] == null && !CAUSE[id]) errs.push(`${w}: also option "${id}" is unknown`);
+    });
     if (pick('pl') !== `The price level ${d > 0 ? 'falls' : 'rises'}`) errs.push(`${w}: pl keyed "${pick('pl')}"`);
     return errs;
   }
@@ -100,7 +113,10 @@ export function recheck(p, ctx, w) {
     gradeSpec(Graph, Grade, g, w, errs, { list: { 'self-adjustment through AD': { shifts: { AD: rec ? 1 : -1 }, eq: Graph.eq(g, { AD: rec ? 1 : -1 }) }, 'SRAS the wrong way': { shifts: { SRAS: rec ? -1 : 1 }, eq: Graph.eq(g, { SRAS: rec ? -1 : 1 }) } } });
     if (!pick('wages').startsWith(rec ? 'Nominal wages and input prices fall' : 'Nominal wages and input prices rise')) errs.push(`${w}: wages keyed "${pick('wages')}"`);
     if (pick('adjust') !== `The price level ${rec ? 'falls' : 'rises'} and real GDP ${rec ? 'rises' : 'falls'}`) errs.push(`${w}: adjustment keyed "${pick('adjust')}"`);
-    if (!/natural rate of unemployment/.test(pick('unemp'))) errs.push(`${w}: unemployment keyed "${pick('unemp')}"`);
+    if (NO_SELF.includes(p.shock)) errs.push(`${w}: a wage or expected-inflation cause in self-adjustment`);
+    // The long-run price level against the start: AD shocks leave it moved, SRAS shocks undo themselves.
+    const lvl = curve === 'AD' ? (dir > 0 ? 'Higher than' : 'Lower than') : 'The same as';
+    if (!pick('level').startsWith(lvl)) errs.push(`${w}: long-run price level keyed "${pick('level')}", expected ${lvl}`);
     if (!p.text.includes(rec ? 'recessionary gap' : 'inflationary gap')) errs.push(`${w}: the text names the wrong gap`);
   } else if (p.type === 'phillips') {
     const g = step('graph').spec;

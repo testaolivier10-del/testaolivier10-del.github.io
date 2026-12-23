@@ -181,7 +181,7 @@ Each has Explore and Test yourself (seeded drills, feedback naming the slip), as
 Free (proposed, owner to confirm): `graph-studio` (Explore plus the PPC and supply-and-demand drills), `ppc-trade`,
 `indicators-lab`.
 
-Tools v2 (2026-12-23, branch `claude/tools-v2-macro1`, waiting for review): `adas-lab`, `multiplier-lab` and
+Tools v2 (2026-12-23, branch `claude/tools-v2-macro1`; review BLOCK fixed 2026-12-23, waiting for the recheck): `adas-lab`, `multiplier-lab` and
 `policy-chain` rebuilt on the shared kit (`"kit2": true`; adapter `ApMacroTools.kit2`, econ helpers
 `ApMacroTools.econ` in `mac-tools.js`); briefs `docs/tools-v2-apmacro-*-brief.md`; drills deepened (a growth kind in
 the AD-AS lab, transfers and exports in the multiplier lab, situations and more versions in the policy chain, Write it

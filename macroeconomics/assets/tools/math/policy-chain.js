@@ -54,6 +54,8 @@
     { home: 'Tavria', cur: 'tav', abroad: 'Orvia' }, { home: 'Kestan', cur: 'kes', abroad: 'Zelor' },
     { home: 'Pellar', cur: 'pel', abroad: 'Calvor' }, { home: 'Ostrel', cur: 'ost', abroad: 'Varnia' }
   ];
+  // Names that keep their capital inside a sentence (lc below): the invented countries and "Country X".
+  var PROPER = new RegExp('^(Country |' + PAIRS.map(function(p){ return p.home + '|' + p.abroad; }).join('|') + ')');
   var HOME = { home: 'the home country', cur: 'home currency', abroad: 'other countries', generic: true };
 
   function outcome(d){
@@ -91,9 +93,9 @@
         links = [
           L('policy', function(e){ return w(e, 'Personal income taxes are cut', 'Personal income taxes are raised'); }, d, [], null, ['tax']),
           incomeLink('A tax change leaves government purchases alone; it works through households’ disposable income and consumption.'),
-          L('ad', function(e){ return w(e, 'AD shifts right by the tax multiplier times the tax cut', 'AD shifts left by the tax multiplier times the tax rise'); }, d, [
-            [w(d, 'SRAS shifts right by the tax multiplier times the tax cut', 'SRAS shifts left by the tax multiplier times the tax rise'), 'A change in income taxes on households changes spending, so it shifts AD, not SRAS.'],
-            [w(d, 'AD shifts right by the spending multiplier times the cut', 'AD shifts left by the spending multiplier times the rise'), 'Part of a tax change is saved, so the tax multiplier (MPC ÷ MPS) is smaller than the spending multiplier.']
+          L('ad', function(e){ return w(e, 'AD shifts right by the tax multiplier times the tax change', 'AD shifts left by the tax multiplier times the tax change'); }, d, [
+            [w(d, 'SRAS shifts right by the tax multiplier times the tax change', 'SRAS shifts left by the tax multiplier times the tax change'), 'A change in income taxes on households changes spending, so it shifts AD, not SRAS.'],
+            [w(d, 'AD shifts right by the spending multiplier times the tax change', 'AD shifts left by the spending multiplier times the tax change'), 'Part of a tax change is saved, so the tax multiplier (MPC ÷ MPS) is smaller than the spending multiplier.']
           ], ad(d), ['AD', 'aggregate demand']),
           out
         ];
@@ -103,9 +105,9 @@
         links = [
           L('policy', function(e){ return w(e, 'Transfer payments to households rise', 'Transfer payments to households fall'); }, d, [], null, ['transfer']),
           incomeLink('Transfers are not government purchases of goods and services; they work through households’ disposable income.'),
-          L('ad', function(e){ return w(e, 'AD shifts right by MPC ÷ MPS times the rise in transfers', 'AD shifts left by MPC ÷ MPS times the cut in transfers'); }, d, [
-            [w(d, 'SRAS shifts right by MPC ÷ MPS times the rise in transfers', 'SRAS shifts left by MPC ÷ MPS times the cut in transfers'), 'Transfers change households’ spending, so they shift AD, not SRAS.'],
-            [w(d, 'AD shifts right by 1 ÷ MPS times the rise in transfers', 'AD shifts left by 1 ÷ MPS times the cut in transfers'), 'Part of each transfer dollar is saved, so the multiplier is MPC ÷ MPS, as for a tax change.']
+          L('ad', function(e){ return w(e, 'AD shifts right by MPC ÷ MPS times the change in transfers', 'AD shifts left by MPC ÷ MPS times the change in transfers'); }, d, [
+            [w(d, 'SRAS shifts right by MPC ÷ MPS times the change in transfers', 'SRAS shifts left by MPC ÷ MPS times the change in transfers'), 'Transfers change households’ spending, so they shift AD, not SRAS.'],
+            [w(d, 'AD shifts right by 1 ÷ MPS times the change in transfers', 'AD shifts left by 1 ÷ MPS times the change in transfers'), 'Part of each transfer dollar is saved, so the multiplier is MPC ÷ MPS, as for a tax change.']
           ], ad(d), ['AD', 'aggregate demand']),
           out
         ];
@@ -114,10 +116,10 @@
         intro = w(d, 'The government increases its purchases of goods and services.', 'The government cuts its purchases of goods and services.');
         links = [
           L('policy', function(e){ return w(e, 'Government purchases of goods and services rise', 'Government purchases of goods and services fall'); }, d, [], null, ['government']),
-          L('ad', function(e){ return w(e, 'AD shifts right by the multiplier times the rise in purchases', 'AD shifts left by the multiplier times the cut in purchases'); }, d, [
-            [w(d, 'SRAS shifts right by the multiplier times the rise in purchases', 'SRAS shifts left by the multiplier times the cut in purchases'), 'Government purchases are spending on output, so they shift AD, not SRAS.'],
-            [w(d, 'The money supply rises by the multiplier times the purchases', 'The money supply falls by the multiplier times the purchases'), 'Fiscal policy is taxes and government spending. The money supply belongs to the central bank.'],
-            [w(d, 'AD shifts right by exactly the rise in purchases, no more', 'AD shifts left by exactly the cut in purchases, no more'), 'Each dollar spent becomes someone’s income and is partly spent again: AD shifts by the multiplier times the change.']
+          L('ad', function(e){ return w(e, 'AD shifts right by the multiplier times the change in purchases', 'AD shifts left by the multiplier times the change in purchases'); }, d, [
+            [w(d, 'SRAS shifts right by the multiplier times the change in purchases', 'SRAS shifts left by the multiplier times the change in purchases'), 'Government purchases are spending on output, so they shift AD, not SRAS.'],
+            [w(d, 'The money supply rises by the multiplier times the change in purchases', 'The money supply falls by the multiplier times the change in purchases'), 'Fiscal policy is taxes and government spending. The money supply belongs to the central bank.'],
+            [w(d, 'AD shifts right by exactly the change in purchases, no more', 'AD shifts left by exactly the change in purchases, no more'), 'Each dollar spent becomes someone’s income and is partly spent again: AD shifts by the multiplier times the change.']
           ], ad(d), ['AD', 'aggregate demand']),
           out
         ];
@@ -144,7 +146,7 @@
         intro = w(d, 'With limited reserves, the central bank lowers the discount rate it charges banks.', 'With limited reserves, the central bank raises the discount rate it charges banks.');
         links = [
           L('policy', function(e){ return w(e, 'The central bank lowers the discount rate', 'The central bank raises the discount rate'); }, d, [], null, ['discount']),
-          L('money', function(e){ return w(e, 'Banks borrow more reserves, so the money supply increases', 'Banks borrow less reserves, so the money supply decreases'); }, d, msTraps, { kind: 'money', shifts: { MS: d } }, ['money supply']),
+          L('money', function(e){ return w(e, 'Banks borrow more from the central bank, so the money supply increases', 'Banks borrow less from the central bank, so the money supply decreases'); }, d, msTraps, { kind: 'money', shifts: { MS: d } }, ['money supply']),
           rateLink, invest(d), adLink(d), out
         ];
       } else if(variant === 'rr'){
@@ -161,10 +163,10 @@
         var rres = { kind: 'reserves', shifts: { RD: -d } };
         links = [
           L('policy', function(e){ return w(e, 'The central bank lowers the IORB rate', 'The central bank raises the IORB rate'); }, d, [], rres, ['IORB', 'reserve']),
-          L('policy-rate', function(e){ return w(e, 'The policy rate (the federal funds rate) falls', 'The policy rate (the federal funds rate) rises'); }, d, [
+          L('policy-rate', function(e){ return w(e, 'The policy rate (the overnight interbank rate) falls', 'The policy rate (the overnight interbank rate) rises'); }, d, [
             [w(d, 'The supply of reserves shifts right, so the rate falls', 'The supply of reserves shifts left, so the rate rises'), 'With ample reserves, changing the administered rate moves the flat part of reserve demand; reserve supply does not move.'],
             [w(d, 'The required reserve ratio falls, so banks lend more', 'The required reserve ratio rises, so banks lend less'), 'IORB and the reserve requirement are different tools; with ample reserves the requirement does not bind.']
-          ], rres, ['policy rate', 'federal funds']),
+          ], rres, ['policy rate', 'interbank', 'federal funds']),
           L('rates', function(e){ return w(e, 'Other interest rates fall, including rates on loans', 'Other interest rates rise, including rates on loans'); }, d, [
             [w(d, 'The real interest rate on loanable funds rises at once', 'The real interest rate on loanable funds falls at once'), 'Banks borrow at the policy rate and lend above it, so the rates they charge move the same way as the policy rate.']
           ], { kind: 'reserves', shifts: { RD: -d } }, ['interest rate']),
@@ -271,7 +273,7 @@
 
   /* The choice step for link i (i >= 1). */
   var SKIP_WHY = function(ch, i){ return 'Not yet: that comes later. First, ' + lc(ch.links[i].say) + '. Name every link in order.'; };
-  function lc(t){ return /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function lc(t){ return /^[A-Z]{2}/.test(t) || PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
   function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
   function next(ch, i, r){
     var link = ch.links[i], seen = {}, opts = [];
@@ -305,24 +307,49 @@
     });
     return { slots: slots, template: parts.join(' → ') };
   }
-  /* Write it out as one choice: the whole chain against three sentences that each fail in one way readers see:
-     a link left out, one link the wrong way, a trap in place of a link. Every sentence has the same number of
-     links except the one with a link left out, which is never the longest (so the key is never the only shortest:
-     the skipped one is shorter). */
-  function joinLinks(list){ return list.map(function(t, k){ return k ? lc(t) : cap(t); }).join(' → ') + '.'; }
+  /* Write it out as one choice: the whole chain against three sentences that fail in the ways readers see (a link
+     the wrong way, a trap in place of a link, a link left out). The wrong sentences share their faults, so no option
+     agrees with the others at every link (review M1, 2026-12-23: when each wrong sentence was the key with one edit,
+     the option sharing the most links with the rest was always the key). Two patterns, drawn at random:
+       A  at one link k: two sentences carry the same fault (one also leaves out another link), the third a different
+          fault at the same link. The key is the only sentence right at k, and it shares fewer links than the one
+          with the single shared fault.
+       B  two links k and j: one sentence is wrong at k, one at j, one at both, with the same faults. Every sentence
+          shares as many links as every other: a tie, so counting links finds nothing.
+     The one with a link left out is never the only longest; scripts/test/apmacro-tool-macro1-depth.test.mjs caps
+     the majority pick and the length cue at 40%. */
+  function joinLinks(list){ return list.filter(function(t){ return t != null; }).map(function(t, k){ return k ? lc(t) : cap(t); }).join(' → ') + '.'; }
   function sentence(ch, r){
     var says = ch.links.map(function(l){ return l.say; }), n = says.length;
-    var inner = n > 2 ? 1 + Math.floor(r() * (n - 2)) : 1;
-    var skip = says.filter(function(s, k){ return k !== inner; });
-    var fi = 1 + Math.floor(r() * (n - 1)), flip = says.slice(); flip[fi] = ch.links[fi].flip;
-    var withTraps = ch.links.map(function(l, k){ return k && l.traps.length ? k : -1; }).filter(function(k){ return k > 0 && k !== fi; });
-    var ti = withTraps.length ? withTraps[Math.floor(r() * withTraps.length)] : -1, trap = says.slice();
-    if(ti > 0) trap[ti] = ch.links[ti].traps[0][0];
-    var opts = [[joinLinks(says), 'Right: every link named, in order, each pointing the right way.'],
-      [joinLinks(flip), 'One link points the wrong way: ' + lc(ch.links[fi].say) + '.'],
-      [joinLinks(skip), 'A link is missing: between "' + lc(says[inner - 1]) + '" and "' + lc(says[inner + 1]) + '" comes ' + lc(says[inner]) + '. A reader needs every link.']];
-    if(ti > 0) opts.push([joinLinks(trap), ch.links[ti].traps[0][1]]);
-    return { key: ch.family, kind: 'choice', label: 'Which sentence explains the whole chain, specific enough to earn the point?', options: opts.map(function(o){ return o[0]; }), why: opts.map(function(o){ return o[1]; }), correct: 0, practice: '2.A' };
+    var pos = []; for(var q = 1; q < n; q++) if(ch.links[q].traps.length) pos.push(q);
+    var k = pos[Math.floor(r() * pos.length)], rest = pos.filter(function(x){ return x !== k; });
+    var j = rest.length ? rest[Math.floor(r() * rest.length)] : (k === n - 1 ? n - 2 : n - 1);
+    function fault(kind, at){
+      var l = ch.links[at];
+      if(kind === 'flip') return { text: l.flip, why: 'one link points the wrong way: it should read "' + lc(l.say) + '"' };
+      var tr = l.traps[0];
+      return { text: tr[0], why: '"' + lc(tr[0]) + '" is a trap: ' + lc(tr[1]).replace(/\.$/, '') };
+    }
+    function edit(list){ var out = says.slice(); list.forEach(function(e){ out[e[0]] = e[1]; }); return out; }
+    function both(a, b){ return 'Two links are wrong: ' + a + '; and ' + b + '.'; }
+    var opts = [[joinLinks(says), 'Right: every link named, in order, each pointing the right way.']];
+    var shared = r() < 0.5 ? 'flip' : 'trap', other = shared === 'flip' ? 'trap' : 'flip';
+    if(r() < 0.5 && j >= 1){
+      // pattern A
+      var fs = fault(shared, k), fo = fault(other, k), miss = 'a link is left out: "' + lc(says[j]) + '"';
+      opts.push([joinLinks(edit([[k, fs.text]])), cap(fs.why) + '.']);
+      opts.push([joinLinks(edit([[k, fs.text], [j, null]])), both(fs.why, miss)]);
+      opts.push([joinLinks(edit([[k, fo.text]])), cap(fo.why) + '.']);
+    } else {
+      // pattern B: the same fault kind or two kinds, at k and at j
+      var fk = fault(shared, k), fj = fault(r() < 0.5 ? shared : other, j);
+      opts.push([joinLinks(edit([[k, fk.text]])), cap(fk.why) + '.']);
+      opts.push([joinLinks(edit([[j, fj.text]])), cap(fj.why) + '.']);
+      opts.push([joinLinks(edit([[k, fk.text], [j, fj.text]])), both(k < j ? fk.why : fj.why, k < j ? fj.why : fk.why)]);
+    }
+    var seen = {}, keep = [];
+    opts.forEach(function(o){ var key = o[0].toLowerCase(); if(!seen[key]){ seen[key] = 1; keep.push(o); } });
+    return { key: ch.family, kind: 'choice', label: 'Which sentence explains the whole chain, specific enough to earn the point?', options: keep.map(function(o){ return o[0]; }), why: keep.map(function(o){ return o[1]; }), correct: 0, practice: '2.A' };
   }
   /* The free-text hints for writing the chain out (flags: directional and mechanism, both ApMacroGrade.flags rules),
      and each link's words. */

@@ -64,7 +64,7 @@ and the multiplier, the knob, Watch the rounds.
 | --- | --- | --- | --- | --- |
 | The multipliers from the MPC | 144 | 120 | 72 | 60 |
 | A change in spending or taxes | 833 | 600 | 216 | 180 |
-| Close the output gap | 807 | 600 | 154 | 120 |
+| Close the output gap | 1,188 | 600 | 154 | 120 |
 | Money creation | 168 | 150 | 160 | 140 |
 Was 48, 215, 807 and 72 problems. Added: 18 amounts, investment up, exports up and down, transfers up and down (MPC ÷
 MPS, the opposite sign of a tax), 14 bond amounts. The gap's kind options now say "Recessionary: $X billion below full
@@ -104,3 +104,22 @@ the only longest or shortest option.
 - The stacks stand over the shop fronts; a drawn hand passing a note would read better.
 - "Fed buys" in Money creation keeps the open point `tool-audit-2026-11` (a named central bank).
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md`.
+- M2 (must fix): the Money creation banner adds up from the labels on screen. `ApMacroMath.multiplierLab.street(scn,
+  rr, X, count)` gives each drawn bank's label (rounded as drawn) and whether it is new money: every redeposited loan,
+  and bank 1's deposit only when the Fed buys from the public (cash in a checking account and the Fed's reserves are
+  not new money). "Shown" is the sum of those labels; the last drawn bank's loan, never labeled, is in "later". 390, Fed
+  buys, 10%: "+$1,000M reserves", "$1,000M", "$900M" now read "Shown $1,900 + later $8,100 = $10,000M". The page draws
+  the labels from the same function. Test: the banner's sum is the sum of the new-money labels plus later, for every
+  case, ratio, three amounts and one to five banks.
+- S6: the size steps (A change in spending or taxes, Close the output gap) answer a negative multiplier with "Size means
+  the multiplier without its sign…" instead of "the sign is wrong" (still marked wrong: the step asks for the size).
+- S7: Close the output gap's kind step draws its three wrong options from four (other type same number, same type the
+  level of real GDP, other type the level, no gap) in sets where the key shares no more features than another option.
+  Majority pick (type word and dollar amount as the parts) finds the key 8% of the time, capped at 40% by the test.
+- S12: on a phone the Close a gap cue sits left of the lever over the Capitol (a picture), and Money's says "Drag the
+  line" with its arrow on the vault's right edge; both are whole inside the stage at 390 (same keys as the wide cues).
+- Checks: as in the AD-AS lab brief; this sweep at 390 and 1440, light and dark, 0 failures.
+

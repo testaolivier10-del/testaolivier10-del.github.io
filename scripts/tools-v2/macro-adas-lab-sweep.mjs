@@ -23,7 +23,7 @@ const agreeSrc = `window.__agree = function(){
     if (!pills.includes('Price level ' + n.pl.toFixed(0))) out.push('price pill for ' + n.pl.toFixed(0));
     const lit = document.querySelectorAll('.adx-win.is-lit').length, want = Math.max(0, Math.min(12, Math.round(6 + 3 * (e[0] - 5))));
     if (lit !== want) out.push(lit + ' lit windows for ' + want);
-    const ppl = document.querySelectorAll('.adx-person').length; if (ppl !== Math.round(n.u)) out.push(ppl + ' people for ' + n.u.toFixed(1) + '%');
+    const ppl = document.querySelectorAll('.adx-person').length; if (ppl !== Math.floor(n.u + 1e-9)) out.push(ppl + ' people for ' + n.u.toFixed(1) + '%');
     if (wage != null) { const wt = [...document.querySelectorAll('.adx-wtext')].map(t => t.textContent)[0]; if (wt !== 'Wage $' + wage.toFixed(2) + '/h') out.push('wage ' + wt + ' for ' + wage.toFixed(2)); }
     const rest = s.tab === 'sr' ? (!s.drag && s.sa === s.a && s.ss === s.s && s.sl === s.l) : (s.lr.st === s.lr.t);
     const eLab = [...document.querySelectorAll('.adx .mac-gr-pt .mac-gr-plabel')].map(t => t.textContent);

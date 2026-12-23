@@ -86,6 +86,25 @@
     return { req: req, ex: ex, mm: mm, loans: loans, now: now, dm: calc('add', now, loans), rounds: rounds, deposit: deposit };
   }
 
+  /* The Money creation street (Explore): what the first `count` banks' labels say and what the banner adds up (review
+     M2). Bank 1's label is the cash deposit, the Fed's reserves or the public's deposit; bank k's (k > 1) is the
+     deposit made from bank k-1's loan. The banner adds only labels that are new money (every redeposited loan, and
+     the public's deposit when the Fed buys from the public), rounded as drawn, so a student adding the drawn numbers
+     gets the banner's "shown"; everything else, the last drawn bank's loan included, is "later".
+       street(scn, rr, X, count) -> { banks: [{ value (whole $M, signed), isNew, kind: 'cash'|'reserves'|'deposit' }],
+                                      shown, later, total }   shown + later = total = the rounded largest change */
+  function street(scn, rr, X, count){
+    var m = money(scn, rr, X, Math.max(count, 1)), neg = m.ex < 0, banks = [], shown = 0, fed = scn === 'buyBank' || scn === 'sellBank';
+    for(var i = 0; i < count; i++){
+      var dep = i === 0 ? (fed ? X : m.deposit) : m.rounds[i - 1], v = Math.round(Math.abs(dep)) * (neg ? -1 : 1);
+      var isNew = i > 0 || scn === 'buyPublic';
+      banks.push({ value: v, isNew: isNew, kind: i === 0 ? (fed ? 'reserves' : scn === 'cash' ? 'cash' : 'deposit') : 'deposit' });
+      if(isNew) shown += v;
+    }
+    var total = Math.round(m.dm);
+    return { banks: banks, shown: shown, later: total - shown, total: total };
+  }
+
   /* ---------------------------------------------------------- problems */
   function num(key, label, answer, mistakes, o){
     o = o || {};
@@ -98,6 +117,9 @@
     o = o || {};
     return { key: key, kind: 'choice', label: label, options: options, why: why, correct: 0, practice: o.practice || '1.D', level: o.level || 'apply' };
   }
+  // A size step asks for the multiplier without its sign (review S6): a negative number there is the right
+  // multiplier with its sign kept, so the why says what "size" means instead of calling the sign wrong.
+  function SIZE_SIGN(size){ return 'Size means the multiplier without its sign, so type ' + n(size) + '. (The tax multiplier itself is negative; the step that asks you to type its sign wants the minus.)'; }
   var MULT_SLIP = 'You multiplied the gap by the multiplier. Divide: the policy change times the multiplier must equal the gap, so the change is the gap ÷ the multiplier.';
 
   function mpcText(mpc, giveMps){
@@ -173,7 +195,8 @@
     var steps = [
       num('m', 'The size of the multiplier for this change', size, [
         { value: other, why: cs.tool === 'G' ? 'That is the tax multiplier. A change in purchases, investment or exports is spent in full in the first round: use 1 ÷ MPS.' : 'That is the spending multiplier. A ' + tw + ' works through consumption, and only the MPC share is spent at first: use MPC ÷ MPS.' },
-        { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' }
+        { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' },
+        { value: -size, why: SIZE_SIGN(size) }
       ], { hint: cs.tool === 'G' ? 'Spending multiplier = 1 ÷ MPS' : 'Tax multiplier size = MPC ÷ MPS', practice: '3.A' }),
       num('dy', 'The largest change in real GDP (type a fall as a negative number)', dy, dyMist, { unit: 'billion dollars', practice: '3.C' })
     ];
@@ -186,6 +209,23 @@
       ] };
   }
 
+  /* The kind step. The key is (the right type, the gap's size). Each wrong option changes the type, the number or
+     both, and which ones appear is drawn, so the key is never the one option sharing a feature with every other
+     (review S7, the same cue as M1: when the distractors were "other type, same size" and "same type, real GDP", the
+     key alone shared both). Recessionary and Inflationary are one length, so are "below" and "above". */
+  function kindStep(r, up, size, y, yf){
+    var T = up ? 'Recessionary: ' : 'Inflationary: ', T2 = up ? 'Inflationary: ' : 'Recessionary: ', w = up ? ' below' : ' above', w2 = up ? ' above' : ' below';
+    var pool = {
+      typ: [T2 + usd(size, 'billion') + w2 + ' full employment', 'Look at which is bigger. Real GDP is ' + (up ? 'below' : 'above') + ' full employment, so the gap is ' + (up ? 'recessionary' : 'inflationary') + '.'],
+      lvl: [T + usd(y, 'billion') + w + ' full employment', 'The gap is the distance between real GDP and full-employment real GDP: ' + usd(size, 'billion') + ', not the level of real GDP.'],
+      both: [T2 + usd(y, 'billion') + w2 + ' full employment', 'Two slips: real GDP is ' + (up ? 'below' : 'above') + ' full employment (' + (up ? 'recessionary' : 'inflationary') + '), and the gap is the distance, ' + usd(size, 'billion') + ', not the level of real GDP.'],
+      none: ['No gap: real GDP is at full employment', 'Real GDP and full-employment real GDP differ by ' + usd(size, 'billion') + ', so there is a gap.']
+    };
+    // Sets where the key shares no more features than some other option (typ+lvl+both: every option ties).
+    var set = r.pick([['typ', 'lvl', 'both'], ['typ', 'both', 'none'], ['lvl', 'both', 'none']]);
+    var opts = [[T + usd(size, 'billion') + w + ' full employment', 'Right: real GDP is ' + (up ? 'below' : 'above') + ' full employment, and the distance between ' + usd(y) + ' and ' + usd(yf) + ' billion is ' + usd(size, 'billion') + '.']].concat(set.map(function(k){ return pool[k]; }));
+    return choice('kind', 'What kind of gap is this, and how big is it?', opts.map(function(o){ return o[0]; }), opts.map(function(o){ return o[1]; }), { practice: '2.A' });
+  }
   function genGap(r){
     // MPC 0.5 makes the tax multiplier 1, where dividing and multiplying the gap agree: not for a tax drill.
     var kind = r() < 0.5 ? 'recessionary' : 'inflationary', tool = r() < 0.55 ? 'G' : 'T', mpc = r.pick(tool === 'T' ? MPCS.slice(1) : MPCS);
@@ -204,25 +244,15 @@
     var dirs = tool === 'G' ? ['Increase government purchases', 'Decrease government purchases'] : ['Lower taxes', 'Raise taxes'];
     if(!up) dirs.reverse();
     var steps = [
-      // Recessionary and Inflationary are one length, so is "below" and "above": no option stands out by length.
-      choice('kind', 'What kind of gap is this, and how big is it?', [
-        (up ? 'Recessionary: ' : 'Inflationary: ') + usd(size, 'billion') + (up ? ' below' : ' above') + ' full employment',
-        (up ? 'Inflationary: ' : 'Recessionary: ') + usd(size, 'billion') + (up ? ' above' : ' below') + ' full employment',
-        (up ? 'Recessionary: ' : 'Inflationary: ') + usd(y, 'billion') + (up ? ' below' : ' above') + ' full employment',
-        'No gap: real GDP is at full employment'
-      ], [
-        'Right: real GDP is ' + (up ? 'below' : 'above') + ' full employment, and the distance between ' + usd(y) + ' and ' + usd(yf) + ' billion is ' + usd(size, 'billion') + '.',
-        'Look at which is bigger. Real GDP is ' + (up ? 'below' : 'above') + ' full employment, so the gap is ' + (up ? 'recessionary' : 'inflationary') + '.',
-        'The gap is the distance between real GDP and full-employment real GDP: ' + usd(size, 'billion') + ', not the level of real GDP.',
-        'Real GDP and full-employment real GDP differ by ' + usd(size, 'billion') + ', so there is a gap.'
-      ], { practice: '2.A' }),
+      kindStep(r, up, size, y, yf),
       choice('dir', 'Which way should ' + (tool === 'G' ? 'purchases' : 'taxes') + ' change?', dirs, [
         up ? 'Right: a recessionary gap needs more aggregate demand, so ' + (tool === 'G' ? 'purchases rise' : 'taxes fall, which raises disposable income and consumption') + '.' : 'Right: an inflationary gap needs less aggregate demand, so ' + (tool === 'G' ? 'purchases fall' : 'taxes rise, which lowers disposable income and consumption') + '.',
         up ? 'That lowers aggregate demand and makes a recessionary gap worse. Real GDP must rise.' : 'That raises aggregate demand and makes an inflationary gap worse. Real GDP must fall.'
       ], { practice: '1.D' }),
       num('m', 'The size of the ' + (tool === 'G' ? 'spending' : 'tax') + ' multiplier', mSize, [
         { value: tool === 'G' ? calc('abs', kt) : k, why: tool === 'G' ? 'That is the tax multiplier. Purchases use 1 ÷ MPS.' : 'That is the spending multiplier. Taxes use MPC ÷ MPS.' },
-        { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' }
+        { value: calc('div', 1, mpc), why: 'You divided by the MPC. Divide by the MPS: 1 − MPC.' },
+        { value: -mSize, why: SIZE_SIGN(mSize) }
       ], { hint: tool === 'G' ? 'Spending multiplier = 1 ÷ MPS' : 'Tax multiplier size = MPC ÷ MPS', practice: '3.A' }),
       num('size', 'How much should ' + (tool === 'G' ? 'purchases' : 'taxes') + ' change? (type the size, in billions)', need, sizeMist, { unit: 'billion dollars', hint: 'Change = gap ÷ multiplier', practice: '3.C', level: 'analyze' })
     ];
@@ -302,5 +332,5 @@
   }
 
   root.ApMacroMath.register('multiplierLab', { TYPES: TYPES, TITLE: TITLE, MPCS: MPCS, RRS: RRS, SCN: SCN, n: n, usd: usd,
-    ripple: ripple, gap: gap, money: money, generate: generate });
+    ripple: ripple, gap: gap, money: money, street: street, generate: generate });
 })(typeof window !== 'undefined' ? window : globalThis);

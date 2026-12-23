@@ -253,10 +253,17 @@
     // the cue sits in the sky above the first stack's amount, clear of every number and label
     var cueR = K.cue(layer, { key: 'apmacro-mlx', text: 'Drag the split: the MPC', side: 'right', at: function(){ return Gm && Gm.n1 ? [Gm.n1.x - 14, Gm.n1.top - 44] : [0, 0]; } });
     // wide: right of the lever's knob; a phone: under the numbers in the right column (the knob's tag is on its left)
-    var cueG = K.cue(layer, { key: 'apmacro-mlx-gap', text: 'Pull the lever', side: 'right', at: function(){ if(!Gm || !Gm.lev) return [0, 0]; if(Gm.phone) return [Gm.lev.x + 100, Gm.cap.y1 - 12]; return [Gm.lev.x + 28, Gm.lev.y1 - (Gm.lev.y1 - Gm.lev.y0) * st.gap.v / Gm.lev.max]; } });
+    // A right-hand cue on a phone starts where its whole bubble fits inside the stage (review S12: "Pull t…" and
+    // "Drag the vau…" ran off the right edge); its arrow still lands on the lever or the vault line.
+    function cueFit(x, text){ return Gm ? Math.min(x, Gm.W - (tw(text, Gm.phone ? 14.5 : 16) + 52) - 34) : x; }
+    var cueG = K.cue(layer, { key: 'apmacro-mlx-gap', text: 'Pull the lever', side: 'right', at: function(){ if(!Gm || !Gm.lev) return [0, 0]; return [Gm.lev.x + 28, Gm.lev.y1 - (Gm.lev.y1 - Gm.lev.y0) * st.gap.v / Gm.lev.max]; } });
+    // the phone's: left of the lever, over the Capitol (a picture, no words), clear of the lever's own tag
+    var cueGp = K.cue(layer, { key: 'apmacro-mlx-gap', text: 'Pull the lever', side: 'left', at: function(){ if(!Gm || !Gm.lev) return [0, 0]; return [Math.max(Gm.lev.x - 18, (Gm.cap ? Gm.cap.x0 : 0) + tw('Pull the lever', 14.5) + 86), Gm.lev.y1 - (Gm.lev.y1 - Gm.lev.y0) * st.gap.v / Gm.lev.max]; } });
     var cueM = K.cue(layer, { key: 'apmacro-mlx-money', text: 'Drag the vault line', side: 'right', at: function(){ return Gm && Gm.v1 ? [Gm.v1.x + Gm.v1.w + 10, Gm.v1.line] : [0, 0]; } });
-    function cueNow(){ return st.tab === 'gap' ? cueG : st.tab === 'money' ? cueM : cueR; }
-    function hideCue(u){ [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.hide(u); }); }
+    // the phone's Money cue: shorter words, its arrow on the vault's right edge at the line (one key with the wide one)
+    var cueMp = K.cue(layer, { key: 'apmacro-mlx-money', text: 'Drag the line', side: 'right', at: function(){ return Gm && Gm.v1 ? [cueFit(Gm.v1.x + Gm.v1.w + 10, 'Drag the line'), Gm.v1.line] : [0, 0]; } });
+    function cueNow(){ return st.tab === 'gap' ? (Gm && Gm.phone ? cueGp : cueG) : st.tab === 'money' ? (Gm && Gm.phone ? cueMp : cueM) : cueR; }
+    function hideCue(u){ [cueR, cueG, cueGp, cueM, cueMp].forEach(function(c){ if(c.active()) c.hide(u); }); }
 
     segChange.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('change'); st.change = b.getAttribute('data-v'); press(segChange, st.change); st.t = 99; player.stop(); xfade(); layoutNow(true); });
     segAmt.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.amt = +b.getAttribute('data-v'); press(segAmt, st.amt); st.t = 99; player.stop(); xfade(); paint(); });
@@ -267,7 +274,7 @@
     function resetLever(){ st.gap.v = 0; kLev.value(0); ease(); xfade(); }
 
     function setTab(v){
-      cancelAnimationFrame(raf); raf = 0; player.stop(); var had = [cueR, cueG, cueM].some(function(c){ return c.active(); }); hideCue(false);
+      cancelAnimationFrame(raf); raf = 0; player.stop(); var had = [cueR, cueG, cueGp, cueM, cueMp].some(function(c){ return c.active(); }); hideCue(false);
       st.tab = v; head.purpose(PURPOSE[v]); stopTour();
       try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
       xfade(); layoutNow(true); refHtml(); if(had) cueNow().show();
@@ -461,7 +468,7 @@
       var S = g.street, bg = street(S), fg = '<defs><marker id="mlx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mlx-ahead"/></marker></defs>';
       var NB = g.NB, L = g.phone ? 100 : 104, W = S.x1 - S.x0 - L, slot = W / (NB + 1.05), gy = S.y1 - 26, k = clamp((S.y1 - S.y0) / 300, 0.7, 1.2), vw = Math.min(56, slot * 0.42);
       var big = Math.abs(M0.scn === 'buyBank' || M0.scn === 'sellBank' ? M0.X : mm.deposit) || 1, vMax = Math.max(60, (gy - S.y0) - 190 * k), neg = mm.ex < 0;
-      var bankH = 70 * k, vBot = gy - bankH - 18;
+      var bankH = 70 * k, vBot = gy - bankH - 18, SB = ML.street(M0.scn, M0.rr, M0.X, NB);
       for(var i = 0; i < NB; i++){
         var cx = S.x0 + L + slot * (i + 0.55), x = cx - vw / 2;
         bg += bankBld(cx - slot * 0.38, gy, slot * 0.76, bankH, i);
@@ -474,7 +481,7 @@
         if(i === ((M0.scn === 'buyBank' || M0.scn === 'sellBank') ? 1 : 0)) g.v1 = { x: x, w: vw, line: vBot - hK, top: vBot - hIn, bot: vBot, hIn: hIn };
         if(i < NB - 1 && showT >= i + 1){ var nx = cx + slot - vw / 2, ny = vBot - vMax * Math.abs(mm.rounds[i]) / big; fg += '<path class="mlx-pass' + (neg ? ' is-neg' : '') + '" d="M' + f1(x + vw + 3) + ' ' + f1(vBot - hIn + 8) + 'Q' + f1((x + vw + nx) / 2) + ' ' + f1(vBot - hIn - 16) + ' ' + f1(nx - 6) + ' ' + f1(ny + 6) + '" marker-end="url(#mlx-ah)"/>'; }
         if(settled){
-          var amtW = money((neg ? -1 : 1) * Math.abs(dep), 0) + 'M';
+          var amtW = money(SB.banks[i].value, 0) + 'M';
           var top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M reserves' : (i === 0 && M0.scn === 'cash' ? 'Cash ' : neg ? 'Deposits ' : 'Deposit ') + amtW;
           if(tw(top, g.f) > slot - 4) top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M' : amtW;
           fg += tx(cx, vBot - hIn - 8, top, 'mlx-amt' + (neg ? ' is-neg' : ''), 'middle', g.f);
@@ -485,8 +492,9 @@
       // banner: new money from the drawn banks plus the rest equals the most it can change
       var fsb = g.phone ? 12 : 14.5, by = g.banner.y, bx0 = S.x0 + 4, bx1 = S.x1 - 4, txt;
       if(!settled) txt = 'Each bank keeps the required share and lends the rest';
-      else { var shownM = Math.round(m.now + m.rounds.slice(0, Math.min(NB, Math.floor(showT) + 1)).reduce(function(a, v){ return a + v; }, 0)), restM = Math.round(m.dm) - shownM;
-        txt = showT < NB ? 'New money so far: ' + money(shownM, 0) + 'M' : (g.phone ? 'Shown ' : 'New money shown ') + money(shownM, 0) + ' + later ' + money(restM, 0) + ' = ' + money(Math.round(m.dm), 0) + 'M'; }
+      else { var SBn = ML.street(M0.scn, M0.rr, M0.X, Math.min(NB, Math.floor(showT) + 1));
+        // the sum of the new-money labels on screen (review M2): the last drawn bank's loan is still "later"
+        txt = showT < NB ? 'New money so far: ' + money(SBn.shown, 0) + 'M' : (g.phone ? 'Shown ' : 'New money shown ') + money(SB.shown, 0) + ' + later ' + money(SB.later, 0) + ' = ' + money(SB.total, 0) + 'M'; }
       fg += pill((bx0 + bx1) / 2, by, txt, fsb, 'mlx-banner', bx0, bx1);
       if(settled) fg += tx((bx0 + bx1) / 2, by + fsb + 14, 'Money multiplier 1 ÷ ' + n(M0.rr) + ' = ' + n(m.mm) + (M0.scn === 'buyPublic' ? '; the deposit itself is new money too' : M0.scn === 'cash' ? '; cash in the bank was already money' : ''), 'mlx-sub', 'middle', g.f);
       gBg.innerHTML = bg; gFg.innerHTML = fg;
@@ -510,13 +518,13 @@
       segChange.hidden = segAmt.hidden = t !== 'rounds'; segKind.hidden = segTool.hidden = segMpc.hidden = t !== 'gap'; segScn.hidden = t !== 'money';
       kMpc.hide(t !== 'rounds'); kLev.hide(t !== 'gap'); kRr.hide(t !== 'money'); player.el.hidden = t === 'gap';
       if(t === 'rounds') paintRounds(); else if(t === 'gap') paintGap(); else paintMoney();
-      [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.place(); });
+      [cueR, cueG, cueGp, cueM, cueMp].forEach(function(c){ if(c.active()) c.place(); });
     }
     function layoutNow(force){
       var W = Math.round(sceneBox.getBoundingClientRect().width);
       if(!W) return;
       var H0 = availH(W < 640);
-      if(!force && W === lastW && H0 === lastH && Gm){ [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.place(); }); return; }
+      if(!force && W === lastW && H0 === lastH && Gm){ [cueR, cueG, cueGp, cueM, cueMp].forEach(function(c){ if(c.active()) c.place(); }); return; }
       lastW = W; lastH = H0; Gm = geo(W);
       sceneBox.style.height = Gm.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Gm.H);
       [segChange, segAmt, segKind, segTool, segMpc, segScn].forEach(function(e){ e.classList.toggle('is-ph', Gm.phone); });

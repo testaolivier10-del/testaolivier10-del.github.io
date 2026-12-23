@@ -79,8 +79,25 @@
     { id: 'disaster', dir: -1, label: 'Factories destroyed', because: 'a loss of capital', texts: ['An earthquake destroys many factories, roads and power plants for good.', 'A disaster permanently destroys a large share of the country’s capital stock.'], link: 'Less capital lowers full-employment output: LRAS shifts left.' },
     { id: 'war', dir: -1, label: 'Capital lost in a war', because: 'a loss of capital', texts: ['A war destroys bridges, factories and power plants that are never rebuilt.', 'Fighting wrecks a large share of the country’s roads and factories for good.'], link: 'Less capital lowers full-employment output: LRAS shifts left.' },
     { id: 'brain-drain', dir: -1, label: 'Skilled workers leave', because: 'a loss of human capital', texts: ['Many engineers, doctors and skilled workers move abroad for good.', 'A large share of the country’s most trained workers emigrate.'], link: 'Less human capital lowers full-employment output: LRAS shifts left.' },
-    { id: 'labor-down', dir: -1, label: 'A smaller labor force', because: 'a smaller labor force', texts: ['Many workers emigrate and the labor force shrinks for good.', 'An aging population means fewer people of working age each year.'], link: 'Fewer workers lower full-employment output: LRAS shifts left.' }
+    { id: 'labor-down', dir: -1, label: 'A smaller labor force', because: 'a smaller labor force', texts: ['Many workers emigrate and the labor force shrinks for good.', 'An aging population means fewer people of working age each year.'], link: 'Fewer workers lower full-employment output: LRAS shifts left.' },
+    // added for depth (review S9, 2026-12-23): at least 16 causes, two wordings each
+    { id: 'health', dir: 1, label: 'Healthier workers', because: 'more human capital', texts: ['Better health care means workers are sick less often and produce more each hour.', 'A national health program cuts illness among workers and raises their output per hour.'], link: 'Healthier workers are more productive (more human capital): LRAS shifts right.' },
+    { id: 'retire-later', dir: 1, label: 'People work longer', because: 'a larger labor force', texts: ['More people keep working past the old retirement age.', 'A change in pension rules leads many older people to stay in the labor force for more years.'], link: 'More workers raise full-employment output: LRAS shifts right.' },
+    { id: 'automation', dir: 1, label: 'Robots in factories', because: 'new technology', texts: ['Factories install robots and software that raise output per worker.', 'Automation spreads through manufacturing, and each worker now produces far more.'], link: 'Productivity rises, so full-employment output rises: LRAS shifts right.' },
+    { id: 'broadband', dir: 1, label: 'Fast internet everywhere', because: 'better infrastructure', texts: ['A national fiber network brings fast internet to every firm.', 'New communication networks let firms in every region produce and sell far more.'], link: 'Better infrastructure raises productivity: LRAS shifts right.' },
+    { id: 'depletion', dir: -1, label: 'Mines run dry', because: 'fewer natural resources', texts: ['The country’s main mines and oil fields run dry.', 'Decades of use exhaust most of the country’s mineral and oil deposits.'], link: 'Fewer natural resources lower full-employment output: LRAS shifts left.' },
+    { id: 'decay', dir: -1, label: 'Infrastructure crumbles', because: 'a loss of capital', texts: ['Roads, rail lines and power plants wear out and are not replaced.', 'Years without upkeep leave much of the country’s infrastructure unusable.'], link: 'Less capital lowers full-employment output: LRAS shifts left.' },
+    { id: 'schools', dir: -1, label: 'Less schooling', because: 'less human capital', texts: ['Fewer young people finish school or technical training.', 'Cuts to schools and training programs leave new workers with fewer skills.'], link: 'Less human capital lowers productivity: LRAS shifts left.' }
   ];
+  /* The "which other change also shifts LRAS" step (growth): the wrong options are short-run shifters whose curve
+     no reader disputes (no government spending, interest rates, investment or wages, any of which a reader could
+     argue builds capital), so there is no second defensible answer. */
+  var SR_AD = { 1: ['confidence-up', 'tax-cut', 'transfers-up', 'abroad-up', 'wealth-up', 'currency-down'], '-1': ['confidence-down', 'tax-up', 'transfers-down', 'abroad-down', 'wealth-down', 'currency-up'] };
+  var SR_AS = { 1: ['oil-down', 'harvest', 'inputs-down'], '-1': ['oil-up', 'drought', 'inputs-up', 'storm'] };
+  // Self-adjustment and the Phillips long run leave out the causes that are themselves wages or expected inflation:
+  // "unions agree on large raises ... then nominal wages fall" is right in the model but reads as a contradiction
+  // (review S5). Phillips keeps the expected-inflation causes: its long-run step is about them.
+  var NO_SELF = ['wages-up', 'wages-down', 'expect-infl', 'expect-disinfl'], NO_PH = ['wages-up', 'wages-down'];
   function growth(id){ for(var i = 0; i < GROWTH.length; i++) if(GROWTH[i].id === id) return GROWTH[i]; return null; }
   function shock(id){ for(var i = 0; i < SHOCKS.length; i++) if(SHOCKS[i].id === id) return SHOCKS[i]; return null; }
   var NAME = { AD: 'aggregate demand (AD)', SRAS: 'short-run aggregate supply (SRAS)' };
@@ -166,7 +183,8 @@
 
   /* --------------------------------------------- type: selfadjust */
   function genSelf(r, ctx){
-    var sh = r.pick(SHOCKS), txt = r.pick(sh.texts), start = {}; start[sh.curve] = sh.dir;
+    var sh = r.pick(SHOCKS.filter(function(x){ return NO_SELF.indexOf(x.id) < 0; })), txt = r.pick(sh.texts), start = {}; start[sh.curve] = sh.dir;
+    var lead = r.pick(['The economy was at full employment.', 'Until recently the economy was at full employment.']);
     var st = state(start.AD || 0, start.SRAS || 0), rec = st.gap === 'recessionary';
     var wdir = rec ? -1 : 1;   // wages fall in a recession, rise in a boom
     var spec = { kind: 'adas', do: ['shift', 'equilibrium'], movable: ['AD', 'SRAS'], start: start,
@@ -187,35 +205,46 @@
       if(p[0] === p[1]) return 'Both moving the same way is an AD shift. During self-adjustment SRAS moves along a fixed AD, so they move opposite ways.';
       return 'Follow SRAS ' + (rec ? 'right' : 'left') + ' along AD: real GDP heads back to LRAS, ' + (rec ? 'so it rises.' : 'so it falls.');
     });
-    var u = ['Back at the natural rate of unemployment', 'Above the natural rate of unemployment', 'Below the natural rate of unemployment', 'At zero unemployment: every job seeker hired'];
-    var uWhy = ['Right: back at full employment (on LRAS), only frictional and structural unemployment remain, so unemployment is at the natural rate.',
-      'Above the natural rate is a recessionary gap; the adjustment ends at full employment.',
-      'Below the natural rate is an inflationary gap; the adjustment ends at full employment.',
-      'Full employment still has frictional and structural unemployment: the natural rate is above zero.'];
+    // The long-run price level against the start (review S10): an AD shock leaves it higher or lower for good; an
+    // SRAS shock is undone, so SRAS and the price level end where they began.
+    var isAD = sh.curve === 'AD', lvC = isAD ? (sh.dir > 0 ? 0 : 1) : 2;
+    var lv = ['Higher than it was before the shock', 'Lower than it was before the shock', 'The same as it was before the shock', 'Still rising every year, with no end'];
+    var shockOut = isAD ? 'AD ' + (sh.dir > 0 ? 'rose' : 'fell') + ' and stays ' + (sh.dir > 0 ? 'right' : 'left') : 'SRAS moved ' + (sh.dir < 0 ? 'left' : 'right');
+    var lvWhy = [
+      lvC === 0 ? 'Right: AD stays to the right, so the new long-run equilibrium, where AD meets LRAS, is at a higher price level; only output is back where it started.' : (isAD ? 'AD fell and stays to the left, so AD meets LRAS lower down: the price level ends lower, not higher.' : 'The shock moved SRAS, and the adjustment moves it back to where it began: AD and SRAS meet on LRAS at the starting price level.'),
+      lvC === 1 ? 'Right: AD stays to the left, so the new long-run equilibrium, where AD meets LRAS, is at a lower price level; only output is back where it started.' : (isAD ? 'AD rose and stays to the right, so AD meets LRAS higher up: the price level ends higher, not lower.' : 'The shock moved SRAS, and the adjustment moves it back to where it began: AD and SRAS meet on LRAS at the starting price level.'),
+      lvC === 2 ? 'Right: wages move SRAS back to where it began, and AD never moved, so the economy returns to its starting point, at the starting price level.' : 'Here ' + shockOut + ', and the adjustment moves only SRAS: AD meets LRAS at a ' + (sh.dir > 0 ? 'higher' : 'lower') + ' price level than at the start.',
+      'A one-time shock gives a one-time change: once AD, SRAS and LRAS meet again, the price level stops moving.'
+    ];
     return {
       type: 'selfadjust', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>The economy was at full employment. Then: ' + txt + ' Now it is in ' + (rec ? 'a' : 'an') + ' <b>' + st.gap + ' gap</b>, as the graph shows. No fiscal or monetary policy is used.</p>',
+      text: '<p>' + lead + ' Then: ' + txt + ' Now it is in ' + (rec ? 'a' : 'an') + ' <b>' + st.gap + ' gap</b>, as the graph shows. No fiscal or monetary policy is used.</p>',
       figure: { spec: spec },
       steps: [
         choice('wages', 'Over time, with no policy, what happens to nominal wages and other input prices?', wages, wC, wWhy, '2.B'),
         graphStep('graph', 'Show the long-run adjustment: shift the curve that moves, then put E2 where the curves cross now.', spec, '4.C', 'As nominal wages ' + (rec ? 'fall' : 'rise') + ', production costs ' + (rec ? 'fall' : 'rise') + ', so SRAS shifts ' + (rec ? 'right' : 'left') + ' until it meets AD on LRAS.'),
         choice('adjust', 'During the adjustment, what happens to the price level and real GDP?', OUT4.map(function(p){ return outText(p[0], p[1]); }), ci, whyAdj, '3.A'),
-        choice('unemp', 'When the adjustment is over, where is unemployment?', u, 0, uWhy, '1.A')
+        choice('level', 'When the adjustment is over, compared with before the shock, the price level is…', lv, lvC, lvWhy, '2.B')
       ],
       solution: [
         'In ' + (rec ? 'a ' : 'an ') + st.gap + ' gap unemployment is ' + (rec ? 'above' : 'below') + ' the natural rate, so nominal wages and input prices ' + (rec ? 'fall' : 'rise') + ' as contracts renew.',
         (rec ? 'Lower' : 'Higher') + ' costs shift SRAS ' + (rec ? 'right' : 'left') + ' (AD does not move: no policy).',
-        outText(pl, y) + ', until AD, SRAS and LRAS meet at full employment and unemployment is back at the natural rate.'
+        outText(pl, y) + ', until AD, SRAS and LRAS meet at full employment and unemployment is back at the natural rate.',
+        'Compared with before the shock, the price level ends ' + ['higher', 'lower', 'where it started'][lvC] + (isAD ? ': AD stays where the shock put it.' : ': SRAS is back where it began.')
       ],
-      answer: { gap: st.gap, sras: rec ? 1 : -1 }, shock: sh.id
+      answer: { gap: st.gap, sras: rec ? 1 : -1, level: lvC }, shock: sh.id
     };
   }
 
   /* ---------------------------------------------------- type: gap */
-  var YF = [800, 900, 1000, 1200, 1500, 1800, 2000, 2400], DY = [20, 25, 30, 40, 45, 50, 60, 75, 80, 90, 100, 120, 150], UN = [3.5, 4, 4.5, 5, 5.5, 6], DU = [0.4, 0.5, 0.8, 1, 1.2, 1.5, 2, 2.5];
+  var YF = [800, 900, 1000, 1200, 1500, 1800, 2000, 2400], DY = [20, 25, 30, 40, 45, 50, 60, 75, 80, 90, 100, 120, 150], UN = [3.5, 4, 4.5, 5, 5.5, 6], DU = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.5, 1.6, 1.8, 2, 2.5];
   function genGap(r, ctx){
-    var yf = r.pick(YF), d = r.pick(DY), sign = r() < 0.5 ? -1 : 1, Y = yf + sign * d;
-    var un = r.pick(UN), du = r.pick(DU), u = M.round(un - sign * du, 2);
+    // The unemployment gap follows the output gap loosely (review S8): same sign, and cyclical unemployment of
+    // roughly half the output gap in percent (Okun's rule of thumb), between 0.3 and 0.8 of it.
+    var yf = r.pick(YF), sign = r() < 0.5 ? -1 : 1;
+    var fitsFor = function(du0){ return DY.filter(function(x){ var pc = 100 * x / yf; return pc * 0.3 <= du0 + 1e-9 && du0 <= pc * 0.8 + 1e-9; }); };
+    var du = r.pick(DU.filter(function(x){ return fitsFor(x).length; })), d = r.pick(fitsFor(du));
+    var Y = yf + sign * d, un = r.pick(UN), u = M.round(un - sign * du, 2);
     var gap = C().evaluate({ fn: 'sub', args: [Y, yf] }), cyc = C().evaluate({ fn: 'cyclicalRate', args: [u, un] });
     var rec = gap < 0;
     var spec = { kind: 'adas', start: { AD: rec ? -1 : 1 } };
@@ -252,7 +281,7 @@
 
   /* ----------------------------------------------- type: phillips */
   function genPhillips(r, ctx){
-    var sh = r.pick(SHOCKS), txt = r.pick(sh.texts), isAD = sh.curve === 'AD';
+    var sh = r.pick(SHOCKS.filter(function(x){ return NO_PH.indexOf(x.id) < 0; })), txt = r.pick(sh.texts), isAD = sh.curve === 'AD';
     var st = state(isAD ? sh.dir : 0, isAD ? 0 : sh.dir);
     var moves = ['A move up along SRPC: lower unemployment, higher inflation', 'A move down along SRPC: higher unemployment, lower inflation',
       'SRPC shifts right: higher unemployment and higher inflation', 'SRPC shifts left: lower unemployment and lower inflation'];
@@ -308,20 +337,23 @@
     var spec = { kind: 'adas', do: ['shift'], movable: ['AD', 'SRAS', 'LRAS'],
       key: { shifts: [{ curve: 'LRAS', dir: up ? 'right' : 'left' }], because: g.because },
       slips: { AD: 'Spending did not change: this changes what the economy can produce at full employment, so it shifts LRAS.', SRAS: 'This lasts: it changes full-employment output itself, so LRAS shifts (production costs alone would shift only SRAS).' } };
-    var cur = ['LRAS shifts right', 'LRAS shifts left', 'SRAS shifts right only', 'AD shifts right only'];
+    var cur = ['LRAS shifts right', 'LRAS shifts left', 'SRAS shifts right only', 'Only AD shifts'];
     var cWhy = [
       up ? 'Right: ' + g.link : 'Right curve, wrong way: this ' + (g.dir < 0 ? 'lowers' : 'raises') + ' what the economy can produce, so LRAS shifts ' + (up ? 'right' : 'left') + '.',
       !up ? 'Right: ' + g.link : 'Right curve, wrong way: this raises what the economy can produce, so LRAS shifts right.',
       'A short-run cost change moves only SRAS. This changes the economy’s full-employment output for good, so LRAS moves.',
       'Nothing here is a change in spending. It changes what the economy can produce, so LRAS moves, not AD.'
     ];
-    var yf = ['Full-employment real GDP rises', 'Full-employment real GDP falls', 'It stays the same; only prices change', 'It rises, but only in the short run'];
-    var yC = up ? 0 : 1;
-    var yWhy = [
-      up ? 'Right: LRAS sits at full-employment real GDP, so a shift right means the economy can produce more when all its resources are employed.' : 'LRAS shifts left here, so full-employment real GDP falls.',
-      !up ? 'Right: LRAS sits at full-employment real GDP, so a shift left means the economy produces less when all its resources are employed.' : 'LRAS shifts right here, so full-employment real GDP rises.',
-      'LRAS is drawn at full-employment real GDP; when it shifts, that output changes.',
-      'An LRAS shift is a long-run change in what the economy can produce, not a short-run swing.'
+    // Which other change also shifts LRAS this way (the answer changes with the problem): another growth cause
+    // against a short-run AD shifter, a short-run SRAS shifter and a growth cause the other way.
+    var sameDir = GROWTH.filter(function(x){ return x.dir === g.dir && x.id !== g.id && x.because !== g.because; }), oppDir = GROWTH.filter(function(x){ return x.dir !== g.dir; });
+    var key2 = r.pick(sameDir), adC = shock(r.pick(SR_AD[g.dir])), asC = shock(r.pick(SR_AS[g.dir])), opC = r.pick(oppDir);
+    var also = [key2.label, adC.label, asC.label, opC.label];
+    var alsoWhy = [
+      'Right: ' + key2.link,
+      'That is a change in spending: it shifts AD for a while, not what the economy can produce at full employment.',
+      'That changes production costs for a while: it shifts SRAS, not full-employment output, so LRAS stays put.',
+      'That moves LRAS too, but the other way: ' + opC.link
     ];
     var pl = ['The price level falls', 'The price level rises', 'The price level stays the same', 'The price level falls to zero'];
     var pC = up ? 0 : 1;
@@ -338,12 +370,12 @@
       steps: [
         choice('curve', 'Which curve shifts, and which way?', cur, up ? 0 : 1, cWhy, '3.A'),
         graphStep('graph', 'On the graph, shift the curve this change moves.', spec, '4.C', g.link),
-        choice('yf', 'What happens to full-employment real GDP?', yf, yC, yWhy, '2.A'),
+        choice('also', 'Which other change would also shift LRAS ' + (up ? 'right' : 'left') + '?', also, 0, alsoWhy, '1.A', { ids: [key2.id, adC.id, asC.id, opC.id] }),
         choice('pl', 'With AD unchanged, what happens to the price level in the long run?', pl, pC, pWhy, '3.A')
       ],
       solution: [
         g.link,
-        'Full-employment real GDP ' + (up ? 'rises' : 'falls') + ': LRAS is drawn there.',
+        'Full-employment real GDP ' + (up ? 'rises' : 'falls') + ': LRAS is drawn there. "' + key2.label + '" would do the same; "' + adC.label + '" moves AD and "' + asC.label + '" moves SRAS, both only in the short run.',
         'With AD unchanged, AD meets the new LRAS at a ' + (up ? 'lower' : 'higher') + ' price level.'
       ],
       answer: { curve: 'LRAS', dir: g.dir }, growth: g.id

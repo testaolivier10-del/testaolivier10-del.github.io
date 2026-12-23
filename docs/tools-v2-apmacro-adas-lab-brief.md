@@ -64,10 +64,10 @@ the time knob with Now and Long run, Play. Phillips: two graphs, 2 knobs, A and 
 | Kind | Distinct problems | Floor | Distinct answer sets | Floor |
 | --- | --- | --- | --- | --- |
 | Short-run shocks | 64 | 60 | 4 (AD or SRAS, each way: all come up) | 4 |
-| Long-run growth | 44 | 40 | 2 (LRAS right or left) | 2 |
-| Gaps in numbers | 1,393 | 500 | 207 | 150 |
-| Long-run self-adjustment | 64 | 60 | 2 (the two gaps) | 2 |
-| The Phillips curve link | 64 | 60 | 6 | 4 |
+| Long-run growth | 1,491 | 60 | 18 (the "which other change" step varies) | 4 |
+| Gaps in numbers | 1,256 | 500 | 232 | 150 |
+| Long-run self-adjustment | 112 | 60 | 4 (the long-run price level step: higher, lower, the same) | 4 |
+| The Phillips curve link | 60 | 60 | 6 | 4 |
 Was 17 causes (one wording each) and 48 gap answer sets. Now 33 causes with two wordings each, 13 growth causes with two
 openings, more gap sizes and rates. Length: for every choice step the key is the only longest option at most 33% of the
 time and the only shortest at most 36% (the test caps both at 40%); the gap options are one length ("Recessionary gap",
@@ -113,3 +113,40 @@ time and the only shortest at most 36% (the test caps both at 40%); the gap opti
 - The town is simple (flat buildings); the queue's people are small on a phone.
 - The Phillips curves show B without its own axis marks (the renderer marks equilibria, not points).
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md` (BLOCK; both must fixes were in the other two tools).
+- S5: self-adjustment leaves out the nominal wage and expected-inflation causes (`NO_SELF`), the Phillips kind leaves
+  out the nominal wage causes (`NO_PH`; it keeps expected inflation, which its long-run step is about). The validator
+  fails a wage or expected-inflation cause in self-adjustment.
+- S8: Gaps in numbers ties cyclical unemployment to the output gap: same sign, 0.3 to 0.8 of the gap in percent
+  (Okun's rule of thumb is about a half); more rates (0.6, 0.7, 0.9, 1.4, 1.6, 1.8) keep 232 answer sets. The validator
+  checks the tie.
+- S9: Long-run growth has 18 causes (health, people working longer, robots, fast internet, mines running dry,
+  infrastructure crumbling, less schooling added), two wordings each. The rote "full-employment real GDP" step became
+  "Which other change would also shift LRAS right/left?": another growth cause against a short-run AD shifter, a
+  short-run SRAS shifter and a growth cause the other way. The wrong options leave out every cause a reader could argue
+  builds capital (government spending, interest rates, investment, wages, subsidies), so there is no second defensible
+  answer; the validator checks each option against its own tables. "AD shifts right only" became "Only AD shifts" (the
+  left key was the only shortest 38% of the time). Floor 60 problems, 4 answer sets.
+- S10: the self-adjust `unemp` step ("back at the natural rate" on every problem) became "compared with before the
+  shock, the price level is…": higher or lower after an AD shock, the same after an SRAS shock, against "still rising
+  every year". Two openings keep the pool above 60 with the smaller cause list. Floor 60 / 4.
+- S11: on a phone the SRAS knob rides at height 4 (7.7 wide), clear of the SRAS labels at the top of the curve
+  (`ApMacroTools.econ.knob` takes a level function).
+- S14: the axis marks' subscripts (u with subscript N, Y with subscript F, PL with subscript 2) are set 11 px and
+  dropped 4 under a 13 px letter in `ApMacroTools.econ.graph` (the renderer draws both at 12 px); marks keep 23.5 px
+  apart on the y axis. Fixed in the shared econ, so AP® Micro copies the fixed version.
+- S15: the queue is one person per whole point (floor): 5.5% shows 5; "?" says so.
+- S17: the LRAS knob has an "LRAS" tag on hover, focus or a drag (adas-lab.css), never at rest (it sat on AD2's label).
+- S18: an AD drag at 1440 with CPU x4 had a p95 frame of 50 ms. The town is three layers written only when they change
+  (scenery, the counted things, the three signs), the graphs and the overlay are written only when they change, and the
+  knobs move only when their value or the graph moved, before the frame's svg writes (each knob paint read the layer's
+  size and forced a layout). Measured before the container got busy: p95 50.0 to 33.3 ms (median 16.7). Later runs
+  under a load average near 5 on 2 cores scattered from 33 to 100 ms for the old and the new code alike; the layout
+  reads during the same drag fell from 670 to 503.
+- Shared: `ApMacroTools.econ.boxes()` now returns both axis titles too (S13).
+- Checks: `node --test` on the apmacro tool tests and the depth test (52 pass), the apmacro content check, both builds
+  `--check`, check-site, check-weight, check-legibility on the three pages, and this sweep at 390 and 1440, light and
+  dark (0 failures).
+

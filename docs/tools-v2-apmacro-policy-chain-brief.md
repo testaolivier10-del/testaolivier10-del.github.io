@@ -118,3 +118,30 @@ currencies (the authoring guide's rule; they used the dollar and the euro).
 - The town is schematic (simple buildings); the chain's token is a coin, not money, rates and crates.
 - On a phone only one market shows at a time; the carried rate is seen only on wide screens.
 - No real phone, screen reader or student test; the chains need a teacher's read (`macro-lean1-v2`).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/macro1-review-2026-12-23.md`.
+- M1 (must fix): Write it out's wrong sentences share their faults, so no option agrees with the others at every link.
+  Two patterns, drawn at random: (A) at one link, two sentences carry the same fault (the right link the wrong way, or
+  a trap) and one of them also leaves out another link, the third has the other fault at the same link; (B) one
+  sentence is wrong at link k, one at link j, one at both, with the same faults (every sentence then shares as many
+  links as every other). The whys name each fault ("one link points the wrong way: it should read …", "… is a trap:
+  …", "a link is left out: …"). Over 1,500 seeds a family, the option sharing the most links with the others is the key
+  12% of the time (was 100%); `apmacro-tool-macro1-depth.test.mjs` caps it at 40% for every family, with the length cue.
+- S1: the fiscal AD links say "times the tax change", "times the change in transfers", "times the change in
+  purchases" in the key, the wrong way and the traps, so the prompt's noun no longer marks the key.
+- S2: country names keep their capital inside a sentence (`lc` skips the invented countries and "Country …"), in the
+  whys and in Write it out ("→ Pellar’s exports …").
+- S3: "Banks borrow more (less) from the central bank, so the money supply increases (decreases)".
+- S4: the ample-reserves link reads "The policy rate (the overnight interbank rate) falls / rises": a neutral name for
+  invented countries; "federal funds" stays among the writing-hint words. "Fed buys" in Money creation stays (the
+  review judged it acceptable: the AP® course teaches the Federal Reserve).
+- S13: before the lever moves every curve is labeled (DR, SR, AD, SRAS, LRAS): labels hide only while a market moves.
+  The carried rate stops short of the r mark and breaks around the "Real interest rate" title, so it crosses no words.
+  `ApMacroTools.econ.boxes()` returns both axis titles too.
+- S16: on the Test yourself stage the given change is a dot without a number and the links after it are numbered 1 to
+  n − 1, as "Answer the n − 1 steps" counts them.
+- Perf (S18 was the AD-AS lab's): this tool's markets were already cached; under the container's load (load average
+  near 5 on 2 cores, other agents running) the scrub's frame times were not repeatable, so no new number is claimed.
+- Checks: as in the AD-AS lab brief; this sweep at 390 and 1440, light and dark, 0 failures.
+

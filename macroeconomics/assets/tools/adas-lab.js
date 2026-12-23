@@ -136,14 +136,17 @@
       valuetext: function(v){ return 'AD shifted ' + (Math.abs(v) < 0.05 ? 'none' : (v > 0 ? 'right ' : 'left ') + Math.abs(Math.round(v * 10) / 10) + ' steps'); },
       tag: function(){ return 'AD'; }, tagSide: function(){ return 'left'; },
       onStart: function(){ startDrag(); }, onInput: function(v){ setCurve('a', v); }, onEnd: function(){ endDrag(); } });
-    var kSR = E.knob(K, layer, { key: 'apmacro-adx-sras', label: 'Short-run aggregate supply (SRAS): drag it left or right; arrow keys shift it one step', shape: 'up', level: 7.7, min: -2, max: 2, chip: false, rect: grect, bounds: bnd,
+    var kSR = E.knob(K, layer, { key: 'apmacro-adx-sras', label: 'Short-run aggregate supply (SRAS): drag it left or right; arrow keys shift it one step', shape: 'up', level: function(){ return Gm && Gm.phone ? 4 : 7.7; }, min: -2, max: 2, chip: false, rect: grect, bounds: bnd,
       valuetext: function(v){ return 'SRAS shifted ' + (Math.abs(v) < 0.05 ? 'none' : (v > 0 ? 'right ' : 'left ') + Math.abs(Math.round(v * 10) / 10) + ' steps'); },
       tag: function(){ return 'SRAS'; }, tagSide: function(){ return 'right'; },
       onStart: function(){ startDrag(); }, onInput: function(v){ setCurve('s', v); }, onEnd: function(){ endDrag(); } });
     var kLR = E.knob(K, layer, { key: 'apmacro-adx-lras', label: 'Long-run aggregate supply (LRAS): drag it left or right; arrow keys shift it one step', shape: 'vertical', level: 2.8, min: -1, max: 1, chip: false, quiet: true, rect: grect, bounds: bnd,
       valuetext: function(v){ return 'LRAS shifted ' + (Math.abs(v) < 0.05 ? 'none' : (v > 0 ? 'right ' : 'left ') + Math.abs(Math.round(v * 10) / 10) + ' steps'); },
-      // no tag: the LRAS label at the top of the line names it, and a tag here sat on AD2's label
+      // its tag shows only on hover, focus or a drag (adas-lab.css): always on, it sat on AD2's label; never on, a cold
+      // user did not know the hollow knob drags (review S17)
+      tag: function(){ return 'LRAS'; }, tagSide: function(){ return 'right'; },
       onStart: function(){ startDrag(); }, onInput: function(v){ setCurve('l', v); }, onEnd: function(){ endDrag(); } });
+    kLR.el.classList.add('adx-lrk');
     // the long run's time knob on the picture, and Play beside it
     var kT = K.drag(layer, { key: 'apmacro-adx-time', label: 'Time: drag from now to the long run', min: 0, max: 100, step: 1, value: 0, track: [0, 0, 1, 0],
       valuetext: function(v){ return v <= 0 ? 'Now: the gap' : v >= 100 ? 'The long run: back at full employment' : 'Nominal wages adjusting, ' + v + '% of the way'; },
@@ -223,9 +226,19 @@
     function settled(o){ return !st.drag && o.sa === o.a && o.ss === o.s && (o !== st || st.sl === st.l); }
 
     /* ---------------------------------------------------- the town */
+    /* The town in three layers, each written to the page only when it changes (review S18: an AD drag at 1440 with
+       CPU x4 had a p95 frame of 50 ms): s the scenery and buildings (a layout change), d what counts real GDP and
+       unemployment (cars, smoke, lit windows, the queue, the wage board: whole steps), p the three number signs. */
+    var townC = { s: null, d: null, p: null }, townG = null;
+    function paintTown(C, v, opt){
+      if(!townG){ gTown.innerHTML = '<g class="adx-t-s"></g><g class="adx-t-d"></g><g class="adx-t-p"></g>'; townG = { s: gTown.children[0], d: gTown.children[1], p: gTown.children[2] }; townC = { s: null, d: null, p: null }; }
+      var t = town(C, v, opt);
+      ['s', 'd', 'p'].forEach(function(k){ if(t[k] !== townC[k]){ townC[k] = t[k]; townG[k].innerHTML = t[k]; } });
+    }
+    function clearTown(){ gTown.innerHTML = ''; townG = null; }
     function town(C, v, opt){
       var W = C.x1 - C.x0, H = C.y1 - C.y0, ph = Gm.phone, gy = C.y1 - Math.max(16, H * 0.12), o = '';
-      var k = clamp(H / 150, 0.75, 1.7), f = ph ? 11.5 : 12.5, n = v.n;
+      var k = clamp(H / 150, 0.75, 1.7), f = ph ? 11.5 : 12.5, n = v.n, od = '', op = '';
       o += '<rect class="adx-sky" x="' + r1(C.x0) + '" y="' + r1(C.y0) + '" width="' + r1(W) + '" height="' + r1(gy - C.y0) + '" rx="12"/>';
       if(!ph) o += '<circle class="adx-sun" cx="' + r1(C.x1 - 46 * k) + '" cy="' + r1(C.y0 + 40 * k) + '" r="' + r1(18 * k) + '"/><path class="adx-cloud" d="M' + r1(C.x0 + W * 0.44) + ' ' + r1(C.y0 + 58 * k) + 'a' + r1(14 * k) + ' ' + r1(11 * k) + ' 0 0 1 ' + r1(26 * k) + ' -6a' + r1(12 * k) + ' ' + r1(10 * k) + ' 0 0 1 ' + r1(22 * k) + ' 6z"/>';
       // far hills and a row of houses (fixed), then the road
@@ -235,25 +248,25 @@
       o += '<path class="adx-road" d="M' + r1(C.x0) + ' ' + r1(rdY) + 'H' + r1(C.x1) + '"/>';
       // cars on the road: traffic grows with real GDP
       var cars = clamp(Math.round(4 + 2 * (v.x - 5)), 0, 9);
-      for(var c = 0; c < cars; c++){ var cx = C.x0 + W * (0.06 + 0.105 * c), ck = Math.min(k, 1.6), cw = 16 * ck; o += '<g class="adx-car' + (c % 3 === 1 ? ' is-b' : c % 3 === 2 ? ' is-c' : '') + '"><rect x="' + r1(cx) + '" y="' + r1(rdY - 6 * ck) + '" width="' + r1(cw) + '" height="' + r1(8 * ck) + '" rx="' + r1(3 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.25) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.75) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/></g>'; }
+      for(var c = 0; c < cars; c++){ var cx = C.x0 + W * (0.06 + 0.105 * c), ck = Math.min(k, 1.6), cw = 16 * ck; od += '<g class="adx-car' + (c % 3 === 1 ? ' is-b' : c % 3 === 2 ? ' is-c' : '') + '"><rect x="' + r1(cx) + '" y="' + r1(rdY - 6 * ck) + '" width="' + r1(cw) + '" height="' + r1(8 * ck) + '" rx="' + r1(3 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.25) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.75) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/></g>'; }
       // factory (left): windows lit and smoke for real GDP
       var fx0 = C.x0 + W * 0.03, fw = W * 0.4, fh = Math.min((gy - C.y0) * 0.5, 120 * k), fy0 = gy - fh, chH = fh * 0.55;
       o += '<rect class="adx-stack" x="' + r1(fx0 + fw * 0.12) + '" y="' + r1(fy0 - chH) + '" width="' + r1(fw * 0.07) + '" height="' + r1(chH) + '"/><rect class="adx-stack" x="' + r1(fx0 + fw * 0.3) + '" y="' + r1(fy0 - chH * 0.8) + '" width="' + r1(fw * 0.07) + '" height="' + r1(chH * 0.8) + '"/>';
       var puffs = clamp(Math.round(2 + 2 * (v.x - 5)), 0, 5);
-      for(var i = 0; i < puffs; i++){ var px0 = fx0 + fw * (i % 2 ? 0.34 : 0.155) + i * 4 * k, py0 = fy0 - chH * (i % 2 ? 0.8 : 1) - (8 + i * 9) * k; if(py0 > C.y0 + 30 * (ph ? 0.8 : 1)) o += '<circle class="adx-smoke" cx="' + r1(px0) + '" cy="' + r1(py0) + '" r="' + r1((5 + i * 1.4) * k) + '"/>'; }
+      for(var i = 0; i < puffs; i++){ var px0 = fx0 + fw * (i % 2 ? 0.34 : 0.155) + i * 4 * k, py0 = fy0 - chH * (i % 2 ? 0.8 : 1) - (8 + i * 9) * k; if(py0 > C.y0 + 30 * (ph ? 0.8 : 1)) od += '<circle class="adx-smoke" cx="' + r1(px0) + '" cy="' + r1(py0) + '" r="' + r1((5 + i * 1.4) * k) + '"/>'; }
       o += '<path class="adx-fac" d="M' + r1(fx0) + ' ' + r1(gy) + 'V' + r1(fy0) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'H' + r1(fx0 + fw) + 'V' + r1(gy) + 'Z"/>';
       var lit = clamp(Math.round(6 + 3 * (v.x - 5)), 0, 12), cols = 6, ww = fw / cols;
-      for(var q = 0; q < 12; q++){ var row = Math.floor(q / cols), col = q % cols; o += '<rect class="adx-win' + (q < lit ? ' is-lit' : '') + '" x="' + r1(fx0 + col * ww + ww * 0.22) + '" y="' + r1(fy0 + fh * 0.14 + row * fh * 0.27) + '" width="' + r1(ww * 0.56) + '" height="' + r1(fh * 0.17) + '" rx="2"/>'; }
+      for(var q = 0; q < 12; q++){ var row = Math.floor(q / cols), col = q % cols; od += '<rect class="adx-win' + (q < lit ? ' is-lit' : '') + '" x="' + r1(fx0 + col * ww + ww * 0.22) + '" y="' + r1(fy0 + fh * 0.14 + row * fh * 0.27) + '" width="' + r1(ww * 0.56) + '" height="' + r1(fh * 0.17) + '" rx="2"/>'; }
       // the factory gate and its wage board (Long run)
-      if(opt.wage != null){ var bw = Math.min(fw - 8, tw('Wage $' + opt.wage.toFixed(2) + '/h', f) + 16), bx = fx0 + fw - bw - 6, by = fy0 + fh * 0.7; o += '<rect class="adx-board" x="' + r1(bx) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(fh * 0.26) + '" rx="4"/>' + tx(bx + bw / 2, by + fh * 0.13 + f * 0.36, 'Wage $' + opt.wage.toFixed(2) + '/h', 'adx-wtext', 'middle', f); }
+      if(opt.wage != null){ var bw = Math.min(fw - 8, tw('Wage $' + opt.wage.toFixed(2) + '/h', f) + 16), bx = fx0 + fw - bw - 6, by = fy0 + fh * 0.7; od += '<rect class="adx-board" x="' + r1(bx) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(fh * 0.26) + '" rx="4"/>' + tx(bx + bw / 2, by + fh * 0.13 + f * 0.36, 'Wage $' + opt.wage.toFixed(2) + '/h', 'adx-wtext', 'middle', f); }
       // job center (middle): the queue, one person per point of unemployment
       var jx0 = C.x0 + W * 0.5, jw = W * 0.19, jh = Math.min((gy - C.y0) * 0.36, 86 * k);
       o += '<rect class="adx-jobs" x="' + r1(jx0) + '" y="' + r1(gy - jh) + '" width="' + r1(jw) + '" height="' + r1(jh) + '" rx="3"/><rect class="adx-door" x="' + r1(jx0 + jw * 0.62) + '" y="' + r1(gy - jh * 0.55) + '" width="' + r1(jw * 0.24) + '" height="' + r1(jh * 0.55) + '"/>';
       if(!ph) o += tx(jx0 + jw * 0.32, gy - jh + f + 3, 'Jobs', 'adx-sign', 'middle', f);
-      var people = Math.round(n.u), pk = Math.min(1.8, k), pw = 8 * pk;
+      var people = Math.floor(n.u + 1e-9), pk = Math.min(1.8, k), pw = 8 * pk;
       for(var p = 0; p < people; p++){ var ppx = jx0 + jw * 0.62 - 4 - p * pw, ppy = gy + 1;
         if(ppx < jx0 - W * 0.1){ ppx = jx0 + jw * 0.62 - 4 - (p - Math.floor((jw * 0.62 + W * 0.1) / pw)) * pw; ppy = gy + 14 * pk; }
-        o += '<g class="adx-person"><circle cx="' + r1(ppx) + '" cy="' + r1(ppy - 13 * pk) + '" r="' + r1(2.8 * pk) + '"/><path d="M' + r1(ppx - 3 * pk) + ' ' + r1(ppy) + 'v' + r1(-6 * pk) + 'a' + r1(3 * pk) + ' ' + r1(3 * pk) + ' 0 0 1 ' + r1(6 * pk) + ' 0v' + r1(6 * pk) + 'z"/></g>'; }
+        od += '<g class="adx-person"><circle cx="' + r1(ppx) + '" cy="' + r1(ppy - 13 * pk) + '" r="' + r1(2.8 * pk) + '"/><path d="M' + r1(ppx - 3 * pk) + ' ' + r1(ppy) + 'v' + r1(-6 * pk) + 'a' + r1(3 * pk) + ' ' + r1(3 * pk) + ' 0 0 1 ' + r1(6 * pk) + ' 0v' + r1(6 * pk) + 'z"/></g>'; }
       // shop (right): the price board
       var sx0 = C.x0 + W * 0.77, sw = W * 0.2, sh = Math.min((gy - C.y0) * 0.42, 96 * k);
       o += '<rect class="adx-shop" x="' + r1(sx0) + '" y="' + r1(gy - sh) + '" width="' + r1(sw) + '" height="' + r1(sh) + '" rx="3"/><path class="adx-awning" d="M' + r1(sx0 - 3) + ' ' + r1(gy - sh * 0.72) + 'h' + r1(sw + 6) + 'l-4 ' + r1(sh * 0.14) + 'h' + r1(-(sw - 2)) + 'z"/><rect class="adx-swin" x="' + r1(sx0 + sw * 0.15) + '" y="' + r1(gy - sh * 0.5) + '" width="' + r1(sw * 0.7) + '" height="' + r1(sh * 0.36) + '"/>';
@@ -267,8 +280,8 @@
       // where the three signs would touch (a narrow town beside the graph), they flow in rows along the top
       var hitP = false; for(var a1 = 0; a1 < 3; a1++) for(var b1 = a1 + 1; b1 < 3; b1++) if(xs[a1] < xs[b1] + ws[b1] + 6 && xs[b1] < xs[a1] + ws[a1] + 6 && Math.abs(ys[a1] - ys[b1]) < f + 14) hitP = true;
       if(!ph && hitP){ var cx1 = C.x0 + 6, cy1 = C.y0 + 62; for(var q1 = 0; q1 < 3; q1++){ if(cx1 + ws[q1] > C.x1 - 6){ cx1 = C.x0 + 6; cy1 += f + 16; } xs[q1] = cx1; ys[q1] = cy1; cx1 += ws[q1] + 8; } }
-      P.forEach(function(p, j){ var h = f + 9; o += '<g class="adx-pill ' + p[1] + '"><rect x="' + r1(xs[j]) + '" y="' + r1(ys[j] - h / 2) + '" width="' + r1(ws[j]) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + tx(xs[j] + ws[j] / 2, ys[j] + f * 0.36, p[0], '', 'middle', f) + '</g>'; });
-      return o;
+      P.forEach(function(p, j){ var h = f + 9; op += '<g class="adx-pill ' + p[1] + '"><rect x="' + r1(xs[j]) + '" y="' + r1(ys[j] - h / 2) + '" width="' + r1(ws[j]) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + tx(xs[j] + ws[j] / 2, ys[j] + f * 0.36, p[0], '', 'middle', f) + '</g>'; });
+      return { s: o, d: od, p: op };
     }
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = '800 ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
@@ -276,12 +289,23 @@
 
     /* ---------------------------------------------------- paint */
     function lrShape(){ var a = st.lr.kind === 'rec' ? -1 : 1; return { a: a, s0: 0, sLR: -a }; }
+    var lastGraphs = null, lastOver = null, knobKey = '';
+    /* The knobs move only when their value or the graph's rect changed, and before this frame's writes to the svg: a
+       knob's paint reads the layer's size, which forced a layout after every write (review S18). */
+    function knobs(a, s, l){
+      var r = grect(), key = r ? [r.x, r.y, r.w, st.tab, Gm.W, Gm.H].join(',') : '', all = key !== knobKey;
+      knobKey = key;
+      if(all || kAD.value() !== a) kAD.value(a);
+      if(all || kSR.value() !== s) kSR.value(s);
+      if(l != null && (all || kLR.value() !== l)) kLR.value(l);
+    }
     function paint(){
       if(!Gm) return;
       var tab = st.tab, over = '', graphs = '', label = '';
       tiles.hidden = tab !== 'sr'; gapSw.hidden = tab !== 'lr'; resetB.hidden = tab === 'lr';
       kAD.hide(tab === 'lr'); kSR.hide(tab === 'lr'); kLR.hide(tab !== 'sr'); kT.hide(tab !== 'lr'); player.el.hidden = tab !== 'lr';
       if(tab === 'sr'){
+        knobs(st.sa, st.ss, st.sl);
         var e = G.eq({ kind: 'adas' }, { AD: st.sa, SRAS: st.ss }), yf = 5 + st.sl, ok = settled(st), moved = st.a || st.s || st.l;
         var sh = { AD: st.sa, SRAS: st.ss, LRAS: st.sl }, n = nums(e[0], e[1], yf);
         var stt = { shifts: sh, marks0: { x: Math.abs(st.sl) > 0.01 ? 'F1' : 'F' } };
@@ -293,10 +317,9 @@
         if(Math.abs(st.sl) > 0.01 && ok && Math.abs(e[0] - yf) > 0.3) over += '<text class="mac-gr-mark adx-yf2" x="' + r1(m.X(yf)) + '" y="' + r1(m.Y(0) + 26 * m.s) + '" text-anchor="middle" style="font-size:' + r1(12 * m.s) + 'px">Y<tspan dy="3" style="font-size:' + r1(10 * m.s) + 'px">F2</tspan></text>';
         var gapK = ok ? (e[0] < yf - 0.01 ? 'rec' : e[0] > yf + 0.01 ? 'inf' : '') : '';
         if(gapK) over += gapBand(m, e[0], yf, gapK, lbx);
-        gTown.innerHTML = town(Gm.town, { x: e[0], n: n }, {});
+        paintTown(Gm.town, { x: e[0], n: n }, {});
         causeSR(e, yf, ok, gapK);
         label = 'Real GDP ' + money(n.gdp) + ' billion, price level ' + n.pl.toFixed(0) + ', unemployment ' + n.u.toFixed(1) + '%' + (gapK ? ', a ' + (gapK === 'rec' ? 'recessionary' : 'inflationary') + ' gap' : '');
-        kAD.value(st.sa); kSR.value(st.ss); kLR.value(st.sl);
       } else if(tab === 'lr'){
         var L0 = lrShape(), t = st.lr.st, s = L0.s0 + (L0.sLR - L0.s0) * t, e2 = G.eq({ kind: 'adas' }, { AD: L0.a, SRAS: 0 }), el = G.eq({ kind: 'adas' }, { AD: L0.a, SRAS: s });
         var end = t >= 0.999 && st.lr.t >= 1, start = t <= 0.001 && st.lr.t <= 0;
@@ -309,7 +332,7 @@
         var gk = el[0] < 4.99 ? 'rec' : el[0] > 5.01 ? 'inf' : '';
         if(start) over += gapBand(mm, el[0], 5, gk, E.boxes(graphs, Gm.graph));
         var nn = nums(el[0], el[1], 5), wage = 20 - 0.8 * s;
-        gTown.innerHTML = town(Gm.town, { x: el[0], n: nn }, { wage: wage });
+        paintTown(Gm.town, { x: el[0], n: nn }, { wage: wage });
         // the time track
         var T0 = Gm.time;
         over += tx(T0.x0, T0.y + 26, 'Now', 'adx-tick', 'middle') + tx(T0.x1, T0.y + 26, 'Long run', 'adx-tick', 'middle');
@@ -317,6 +340,7 @@
         causeLR(L0, t, end, start, nn, wage);
         label = 'Long run: real GDP ' + money(nn.gdp) + ' billion, price level ' + nn.pl.toFixed(0) + ', nominal wage $' + wage.toFixed(2) + ' an hour';
       } else {
+        knobs(st.pc.sa, st.pc.ss, null);
         var o = st.pc, ep = G.eq({ kind: 'adas' }, { AD: o.sa, SRAS: o.ss }), okp = settled(o), mv = o.a || o.s;
         var sa = { shifts: { AD: o.sa, SRAS: o.ss } }; if(okp && mv) sa.eq = ep;
         graphs += E.graph({ kind: 'adas' }, sa, Gm.adas, { label: 'AD-AS graph', cls: 'adx-g' + movCls(o) });
@@ -327,12 +351,11 @@
         if(!(okp && mv)){ over += '<circle class="adx-now" cx="' + r1(ma.X(ep[0])) + '" cy="' + r1(ma.Y(ep[1])) + '" r="' + r1(5.5 * ma.s) + '"/><circle class="adx-now is-pc" cx="' + r1(mp.X(pt[0])) + '" cy="' + r1(mp.Y(pt[1])) + '" r="' + r1(5.5 * mp.s) + '"/>'; }
         // A labels the start on the Phillips curves (where SRPC meets LRPC)
          over += '<text class="mac-gr-plabel adx-a" x="' + r1(mp.X(5) - 10 * mp.s) + '" y="' + r1(mp.Y(5) + 17 * mp.s) + '" text-anchor="end" style="font-size:' + r1(12 * mp.s) + 'px">A</text>';
-        gTown.innerHTML = '';
+        clearTown();
         causePC(o, okp);
         label = 'Phillips curves: unemployment ' + nums(ep[0], ep[1], 5).u.toFixed(1) + '%';
-        kAD.value(o.sa); kSR.value(o.ss);
       }
-      gGraphs.innerHTML = graphs; gOver.innerHTML = over;
+      if(graphs !== lastGraphs){ lastGraphs = graphs; gGraphs.innerHTML = graphs; } if(over !== lastOver){ lastOver = over; gOver.innerHTML = over; }
       svg.setAttribute('aria-label', label);
       placeCtl();
       if(cueSR.active()) cueSR.place(); if(cueLR.active()) cueLR.place();
@@ -449,7 +472,7 @@
         '<h3 class="ls-h">The Phillips curves</h3>' +
         '<p>Each AD-AS point is one point on the Phillips curves: real GDP above Y<sub>F</sub> means unemployment below the natural rate (u<sub>N</sub>), a higher price level means higher inflation. An AD shift moves the economy along the short-run Phillips curve (SRPC) from A to B; an SRAS shift shifts SRPC the opposite way; the long-run Phillips curve (LRPC) is vertical at u<sub>N</sub>.</p>' +
         '<h3 class="ls-h">The town’s numbers</h3>' +
-        '<p>Teaching values for an invented economy, read off the drawn crossing: real GDP is $1,000 billion at full employment and $100 billion per unit on the graph; unemployment is 5% at full employment and 2 points lower per unit of real GDP above it (each person in the queue is one point); the price level index is 100 at the start and 4 per unit; the nominal wage is $20.00 an hour and moves 80 cents per step of SRAS in the long run. Lit windows and smoke grow with real GDP.</p>' +
+        '<p>Teaching values for an invented economy, read off the drawn crossing: real GDP is $1,000 billion at full employment and $100 billion per unit on the graph; unemployment is 5% at full employment and 2 points lower per unit of real GDP above it (each person in the queue is one whole point: 5.5% shows 5); the price level index is 100 at the start and 4 per unit; the nominal wage is $20.00 an hour and moves 80 cents per step of SRAS in the long run. Lit windows and smoke grow with real GDP.</p>' +
         '<p class="ls-sub">The old lab’s 16 shock menu is in Test yourself (Short-run shocks, now with 33 causes in two wordings each); stacking shocks happens here by tapping causes one after another.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
