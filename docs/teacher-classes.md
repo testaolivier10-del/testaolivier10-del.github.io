@@ -162,6 +162,10 @@ pages, simplified", https://claude.ai/artifact/3ojuisZySxXq63uRJpJHk1) and asked
 and work like that mockup.
 - Inner pages use the course inner tabs' short band (`sband()` in `teach.js`, `.tm-sb`), content pulled up over it
   (`.tm-body`). Only the signed-out landing keeps the big band (`band()`, `frame(..., true)`).
+- Tidied 2026-12-22 (owner: "like the original just cleaned up", keep the colours; end of `teach.css`, scoped to
+  `.t-app`): the header has no kicker, no current crumb, and its buttons at the right; rarely changed settings fold
+  and the closed row says what they are set to (`fold()`, key kept open over redraws); one student has tabs
+  Overview, Work, Settings and report; past due work on the class page folds when there are two or more.
 - Tabs 7 to 5: Class, Assignments, Students, Live, Settings (+ Assign). Gradebook and AP® skills are views of Students
   (`#students/gradebook`, its Mastery side `#students/mastery`, `#students/skills`); old `#grades` and `#skills` links redirect.
 - Class home: today list, mastery by unit; rail with Students to check on and Tell the class (posted ones folded).
@@ -274,9 +278,10 @@ Teacher app (A1):
   (1, 1.25, 1.5, 2, 3).
 - Teacher question bank (`#bank`), picked into assignments. Printable worksheet or test with versions A/B and an
   answer key (`#print/<id>`; single choice only, graph stimuli left out).
-- AP® skill report and predicted score band (`#skills`, AP® only): each unit's mastery weighted by the midpoint of
-  its exam weight range over the units reached; under 20% is 1 to 2, under 40% 2 to 3, under 60% 3 to 4, under 80%
-  4 to 5, else 5; under 30 answers gives no band. Labelled "Estimate" and "Not a College Board score".
+- AP® skill report and predicted score (`#skills`, AP® only): each unit's mastery weighted by the midpoint of its
+  exam weight range over the units reached; under 20% is a 1, under 40% a 2, under 60% a 3, under 80% a 4, else a 5
+  (whole numbers since 2026-12-22, the low end of the old ranges); under 30 answers gives none. Labelled "Estimate"
+  and "Not a College Board score". `assets/teach-home.js` BANDS shows the sample class's own scores.
 - Integrity: time used against limit times extra time and tab leaves, on the assignment page and in the gradebook.
 - Live mode (`#live` projector view; students on `live.html`).
 - Co-teachers by code: same rights minus deleting the class or assignments, removing students, archiving, sharing

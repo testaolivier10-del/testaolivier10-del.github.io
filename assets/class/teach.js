@@ -63,21 +63,26 @@
       (o.ctas ? '<div class="hero-ctas">' + o.ctas + '</div>' : '') + '</div>' + (o.art || '') + '</div></section>';
   }
   /* The short band every inner teacher page uses (the course inner tabs' band, owner 2026-11-05; simplified teacher
-     pages, owner 2026-11-08): breadcrumbs, a kicker, the title, one line, optional buttons and a right-hand box. */
+     pages, owner 2026-11-08): the way back, the title, one line, and the page's buttons (and a box) at the right. */
   function sband(o){
-    var cr = (o.crumbs || []).map(function(c){ return c[1] ? '<a href="' + c[1] + '">' + c[0] + '</a>' : '<span aria-current="page">' + c[0] + '</span>'; }).join(' <span aria-hidden="true">›</span> ');
+    // Only the way back: the title says which page this is, so the last crumb is not repeated.
+    var cr = (o.crumbs || []).filter(function(c){ return c[1]; }).map(function(c){ return '<a href="' + c[1] + '">' + c[0] + '</a>'; }).join(' <span aria-hidden="true">›</span> ');
+    var ctas = o.ctas ? '<div class="tm-ctas">' + o.ctas + '</div>' : '';
     return '<section class="band short tm-sb"><div class="hwrap"><div>' + (cr ? '<nav class="r3-crumb" aria-label="Breadcrumb">' + cr + '</nav>' : '') +
-      '<p class="issue">' + o.issue + ' <i></i></p><h1 class="deck">' + o.title + '</h1>' + (o.lede ? '<p class="lede">' + o.lede + '</p>' : '') +
-      (o.ctas ? '<div class="tm-ctas">' + o.ctas + '</div>' : '') + '</div>' + (o.right || '') + '</div></section>';
+      '<h1 class="deck">' + o.title + '</h1>' + (o.lede ? '<p class="lede">' + o.lede + '</p>' : '') + '</div>' +
+      (o.right ? '<div class="tm-right">' + o.right + ctas + '</div>' : ctas) + '</div></section>';
   }
   var YOURS = ['Your classes', '/teach/'];
   function classCrumbs(more){ return [YOURS, [esc(S.rep.class.name), '#home']].concat(more || []); }
-  function classIssue(){ return esc(course().name) + ' &middot; ' + esc(S.rep.class.name); }
   function body(inner){ return '<div class="xshell lap tm-body">' + inner + '</div>'; }
   // Sub views inside a page (Students: list, gradebook, skills; an assignment: students, questions, topics), as links.
   function views(items, on){
     return '<nav class="tm-views" aria-label="Views">' + items.map(function(x){ return '<a class="pp-chip" href="' + x[0] + '"' + (x[2] === on ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>';
   }
+  // A closed row that says what is inside it; key remembers it open while the page redraws.
+  var FOLDS = {};
+  function fold(key, title, sum, inner){ return '<details class="tm-fd" data-fold="' + key + '"' + (FOLDS[key] ? ' open' : '') + '><summary><b>' + title + '</b><span>' + sum + '</span></summary><div>' + inner + '</div></details>'; }
+  document.addEventListener('toggle', function(e){ var k = e.target.getAttribute && e.target.getAttribute('data-fold'); if(k) FOLDS[k] = e.target.open; }, true);
   // A button that opens a small panel under it (the assignment's Remind, Send grades and More).
   function menu(label, inner, attrs){ return '<details class="tm-menu"' + (attrs || '') + '><summary class="lp-btn sm tm-mline">' + label + '</summary><div class="tm-pop">' + inner + '</div></details>'; }
   function frame(inner, cover, home){
@@ -203,7 +208,7 @@
     render(frame('<div class="xshell" style="padding-top:60px;padding-bottom:60vh"><p class="d5-mut">Loading&hellip;</p></div>', S.rep.class.course), lastNav);
     loadScript('/assets/class/teach-grading.js').then(function(){
       GR = window.LevlTeachGrading({ S: S, D: function(){ return D; }, M: M, DEMO: DEMO, classId: CLASS_ID, call: call, esc: esc, plural: plural, day: day, pct: pct, course: course,
-        render: render, frame: frame, sband: sband, body: body, crumbs: classCrumbs, issue: classIssue, studentsFrame: studentsFrame, compute: compute, unitName: unitName, topicName: topicName, loadClass: loadClass, integrations: function(){ return INT_P || loadIntegrations(); } });
+        render: render, frame: frame, sband: sband, body: body, crumbs: classCrumbs, studentsFrame: studentsFrame, compute: compute, unitName: unitName, topicName: topicName, loadClass: loadClass, integrations: function(){ return INT_P || loadIntegrations(); } });
       if(location.hash === at) then(GR);
     }, function(){ fail('this page did not load. Check your connection and reload'); });
   }
@@ -309,14 +314,14 @@
   });
   function viewSignedOut(){
     if(!CLASS_ID && params.get('dept') !== '1'){ showHome(true); return; }
-    render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Sign in to open your class', lede: 'Use the account you made the class with.',
+    render(frame(sband({ title: 'Sign in to open your class', lede: 'Use the account you made the class with.',
       ctas: '<button class="btn-chan" id="lvtSignIn" type="button">Sign in</button><a class="btn-ghost" href="/teach/">For teachers</a>' }) + '<div style="height:60px"></div>', 'site'));
     document.getElementById('lvtSignIn').addEventListener('click', function(){ A().openAuthModal('signin'); });
   }
   function viewProfile(){
     wantClass(false);
     var meta = (S.user && S.user.user_metadata) || {};
-    render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Welcome, teacher', lede: 'One step before your first class.' }) +
+    render(frame(sband({ title: 'Welcome, teacher', lede: 'One step before your first class.' }) +
       '<div class="xshell lap tm-body"><form class="d5-card lv-narrow" id="lvtProf"><p class="d5-lead">How students see you</p><p class="d5-mut">Shown to students when they join, for example &ldquo;Ms. Rivera&rdquo;.</p>' +
       '<label class="lv-field" style="margin-top:16px"><span>Your name for students</span><input class="lv-in" id="lvtPName" maxlength="60" required value="' + esc(meta.full_name || '') + '"></label>' +
       '<label class="lv-field"><span>School (optional, only you see it)</span><input class="lv-in" id="lvtPSchool" maxlength="120"></label>' +
@@ -372,8 +377,7 @@
         '<button class="tw-ci" type="button" data-icon data-copytext="' + esc(link) + '" aria-label="Copy join link for ' + esc(c.name) + '" title="Copy join link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></p></div></div>';
     };
     var opts = M.ORDER.map(function(k){ return '<option value="' + k + '"' + (k === 'apbio' ? ' selected' : '') + '>' + esc(M.COURSES[k].name) + '</option>'; }).join('');
-    var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    render(frame(sband({ issue: esc(today), title: 'Your classes', lede: list.length ? plural(list.length, 'class', 'classes') + ' &middot; ' + plural(kids, 'student') : 'Make your first class.',
+    render(frame(sband({ title: 'Your classes', lede: list.length ? plural(list.length, 'class', 'classes') + ' &middot; ' + plural(kids, 'student') : 'Make your first class.',
         ctas: '<button class="btn-chan" type="button" id="lvtNewBtn">+ New class</button>' }) +
       '<div class="xshell lap tm-body">' +
       (list.length ? '<div class="tw-cards">' + list.map(card).join('') + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No classes yet</p><p class="d5-mut">Each class period gets its own join code.</p><p style="margin:14px 0 0"><button class="lp-btn gold" type="button" data-opennew="1">Make a class</button></p></div>') +
@@ -426,7 +430,7 @@
         var names = a.who.filter(function(m){ return a.st[m.id].state === 'not'; }).map(function(m){ return m.name; });
         out.push({ t: plural(a.n.not, 'student') + ' haven’t started ' + esc(a.title) + ', due ' + (due - now < DAY ? 'within a day' : 'tomorrow'),
           s: esc(names.slice(0, 3).join(', ')) + (names.length > 3 ? ' and ' + (names.length - 3) + ' more' : ''),
-          b: '<a class="lp-btn sm tm-line" href="#a/' + a.id + '">See who</a><button class="lp-btn gold sm" type="button" data-copytext="' + esc(names.join(', ')) + '">Copy their names</button>' });
+          b: '<a class="lp-btn sm tm-line" href="#a/' + a.id + '">See who</a><button class="lp-btn tm-line sm" type="button" data-copytext="' + esc(names.join(', ')) + '">Copy their names</button>' });
       }
       if(due < now && now - due < 7 * DAY && a.n.missing) out.push({ t: plural(a.n.missing, 'student') + ' missed ' + esc(a.title), s: 'It was due ' + day(due) + '.', b: '<a class="lp-btn sm tm-line" href="#a/' + a.id + '">See who</a>' });
     });
@@ -488,22 +492,21 @@
   function workTable(list, mode){
     if(!list.length) return '';
     var now = Date.now();
-    return '<table class="tw-t"><thead><tr><th>Assignment</th><th>' + (mode === 'sched' ? 'Opens' : mode === 'done' ? 'Was due' : 'Due') + '</th><th class="tw-bar">Progress</th><th>Done</th><th>' + (mode === 'done' ? 'Missing' : 'Not started') + '</th>' + (mode ? '<th>Average</th><th><span class="tm-sr">More</span></th>' : '') + '</tr></thead><tbody>' +
+    return '<table class="tw-t"><thead><tr><th>Assignment</th><th>' + (mode === 'sched' ? 'Opens' : mode === 'done' ? 'Was due' : 'Due') + '</th><th class="tw-bar">Progress</th><th>' + (mode === 'done' ? 'Missing' : 'Not started') + '</th>' + (mode && mode !== 'past' ? '<th>Average</th><th><span class="tm-sr">More</span></th>' : '') + '</tr></thead><tbody>' +
       list.map(function(a){
         var n = a.n, all = n.all || 1, due = a.due_at ? Date.parse(a.due_at) : null, op = a.opens_at ? Date.parse(a.opens_at) : null;
         var when = mode === 'sched' ? (op ? day(op) : '') : (due ? day(due) + (mode !== 'done' && due < now ? ' <span class="tw-late">past due</span>' : '') : '<span class="d5-mut">No due date</span>');
         var avg = a.avg == null ? '<span class="d5-mut">·</span>' : a.kind === 'frq' && a.spec && a.spec.points ? (a.avg * a.spec.points).toFixed(1) + ' / ' + a.spec.points : pct(a.avg);
         var bad = mode === 'done' ? n.missing : n.not;
         return '<tr><td><a href="#a/' + a.id + '"><b>' + esc(a.title) + '</b></a><small>' + esc(KIND[a.kind] || '') + (a.required ? '' : ' <span class="lv-tag">Optional</span>') + '</small></td><td data-l="' + (mode === 'sched' ? 'Opens' : mode === 'done' ? 'Was due' : 'Due') + '">' + when + '</td>' +
-          '<td class="tw-bar"><div class="lv-bar" role="img" aria-label="' + n.done + ' done, ' + n.prog + ' started, ' + n.not + ' not started"><i style="width:' + (n.done / all * 100) + '%"></i><i class="p" style="width:' + (n.prog / all * 100) + '%"></i></div></td>' +
-          '<td data-l="Done"><a href="#a/' + a.id + '">' + n.done + ' of ' + (n.all || 0) + '</a></td><td data-l="' + (mode === 'done' ? 'Missing' : 'Not started') + '">' + (bad ? '<a class="tw-bad" href="#a/' + a.id + '">' + bad + '</a>' : '0') + '</td>' +
-          (mode ? '<td data-l="Average">' + avg + '</td><td class="tw-m"><details class="tw-more"><summary aria-label="More for ' + esc(a.title) + '">&hellip;</summary><div><a href="#a/' + a.id + '">Open and edit</a><a href="#print/' + a.id + '">Print worksheet</a></div></details></td>' : '') + '</tr>';
-      }).join('') + '</tbody></table><p class="tw-key" aria-hidden="true"><i class="d"></i>Done <i class="p"></i>Started <i class="n"></i>Not started</p>';
+          '<td class="tw-bar tw-n"><div class="lv-bar" role="img" aria-label="' + n.done + ' done, ' + n.prog + ' started, ' + n.not + ' not started"><i style="width:' + (n.done / all * 100) + '%"></i><i class="p" style="width:' + (n.prog / all * 100) + '%"></i></div><a href="#a/' + a.id + '" title="Done">' + n.done + ' of ' + (n.all || 0) + '</a></td><td data-l="' + (mode === 'done' ? 'Missing' : 'Not started') + '">' + (bad ? '<a class="tw-bad" href="#a/' + a.id + '">' + bad + '</a>' : '0') + '</td>' +
+          (mode && mode !== 'past' ? '<td data-l="Average">' + avg + '</td><td class="tw-m"><details class="tw-more"><summary aria-label="More for ' + esc(a.title) + '">&hellip;</summary><div><a href="#a/' + a.id + '">Open and edit</a><a href="#print/' + a.id + '">Print worksheet</a></div></details></td>' : '') + '</tr>';
+      }).join('') + '</tbody></table>' + (mode === 'past' ? '' : '<p class="tw-key" aria-hidden="true"><i class="d"></i>Done <i class="p"></i>Started <i class="n"></i>Not started</p>');
   }
   function viewHome(){
     var c = S.rep.class, cn = course().name, n = D.members.length, now = Date.now();
     var code = '<div class="tw-code" aria-label="Join code"><span class="k">Join code</span><b>' + esc(c.code) + '</b><button class="lp-btn sm tm-line" data-copy="link" type="button">Copy join link</button><button class="tm-link" data-show="code" type="button">Show on screen</button></div>';
-    var html = sband({ crumbs: [YOURS, [esc(c.name)]], issue: esc(cn), title: esc(c.name), lede: plural(n, 'student'), right: code,
+    var html = sband({ crumbs: [YOURS, [esc(c.name)]], title: esc(c.name), lede: esc(cn) + ' &middot; ' + plural(n, 'student'), right: code,
       ctas: '<button class="btn-chan" type="button" id="lvtPostBtn">Post to the class</button>' });
     var main = '';
     if(!n) main += '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="d5-mut">Share the join link or show the code on screen.</p><p class="lv-btns" style="justify-content:center;margin-top:16px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button><button class="lp-btn ghost" data-show="code" type="button">Show the code on screen</button></p></div>';
@@ -513,10 +516,13 @@
     main += '<section class="d5-card tw-needs" aria-labelledby="twNeedsH"><h2 class="d5-lead" id="twNeedsH">What needs you today</h2>' +
       (items.length ? items.map(function(x){ return '<div class="tw-need">' + (x.who ? '<span class="tm-dot" aria-hidden="true">' + esc(initials(x.who)) + '</span>' : '<span class="dot ' + x.tone + '" aria-hidden="true"></span>') + '<div class="tx"><b>' + x.t + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div><div class="bt">' + x.b + '</div></div>'; }).join('')
         : '<p class="d5-mut">Nothing needs you right now.</p>') + '</section>';
-    var open = D.assign.filter(function(a){ return a.open && !(a.due_at && Date.parse(a.due_at) < now - 7 * DAY); });
-    main += '<section class="d5-card tw-work" aria-labelledby="twWorkH"><div class="tw-h"><h2 class="d5-lead" id="twWorkH">Assigned work</h2><a class="lp-btn gold sm" href="#assign">Assign work</a></div>' +
-      (open.length ? workTable(open.sort(function(x, y){ return (x.due_at ? Date.parse(x.due_at) : 9e15) - (y.due_at ? Date.parse(y.due_at) : 9e15); }), '') : '<p class="d5-mut">Nothing open right now.</p>') +
-      '<p class="tw-all"><a href="#work">All assignments</a></p></section>';
+    var open = D.assign.filter(function(a){ return a.open && !(a.due_at && Date.parse(a.due_at) < now - 7 * DAY); })
+      .sort(function(x, y){ return (x.due_at ? Date.parse(x.due_at) : 9e15) - (y.due_at ? Date.parse(y.due_at) : 9e15); });
+    // Two or more past due fold into one row, so what is still open reads first.
+    var late1 = function(a){ return a.due_at && Date.parse(a.due_at) < now; }, past = open.filter(late1), now1 = open.filter(function(a){ return !late1(a); });
+    if(past.length < 2) now1 = open, past = [];
+    main += '<section class="d5-card tw-work" aria-labelledby="twWorkH"><div class="tw-h"><h2 class="d5-lead" id="twWorkH">Assigned work</h2><div class="tw-hr"><a href="#work">All assignments</a><a class="lp-btn gold sm" href="#assign">Assign work</a></div></div>' +
+      (open.length ? workTable(now1.length ? now1 : open, '') + (now1.length && past.length ? fold('past', past.length + ' past due', past.map(function(a){ return esc(a.title); }).join(', '), workTable(past, 'past')) : '') : '<p class="d5-mut">Nothing open right now.</p>') + '</section>';
     main += '<p class="tw-unit"><a href="#students' + (M.isAp(c.course) ? '/skills' : '') + '">How the class is doing, unit by unit &rsaquo;</a></p>';
     html += body('<div class="tw-home">' + main + '</div><dialog class="tw-dlg" id="lvtPostDlg" aria-label="Post to the class"><button class="tm-link tw-x" type="button" data-close="1">Close</button>' + announceHtml() + '</dialog>') + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'home');
@@ -577,7 +583,7 @@
     tab = tab || WORK_TAB || 'open';
     var tabs = [['open', 'Open', open], ['sched', 'Scheduled', sched], ['done', 'Done', done]];
     var cur = tabs.filter(function(t){ return t[0] === tab; })[0] || tabs[0];
-    var html = sband({ crumbs: classCrumbs([['Assignments']]), issue: classIssue(), title: 'Assignments',
+    var html = sband({ crumbs: classCrumbs([['Assignments']]), title: 'Assignments',
       ctas: '<a class="btn-chan" href="#assign">Assign work</a><a class="btn-ghost" href="#bank" id="lvtBankLink">Your questions</a>' }) +
       body(D.assign.length ? '<div class="d5-card tw-work"><div class="tw-tabs" role="tablist" aria-label="Assignments">' + tabs.map(function(t){ return '<button type="button" role="tab" data-wtab="' + t[0] + '" aria-selected="' + (t === cur) + '">' + t[1] + ' (' + t[2].length + ')</button>'; }).join('') + '</div>' +
         (cur[2].length ? workTable(cur[2], cur[0] === 'open' ? 'open' : cur[0]) : '<p class="d5-mut" style="margin:14px 0 4px">Nothing here.</p>') + '</div>'
@@ -625,9 +631,11 @@
     if(!names || !names.length) return '';
     return '<ul class="tm-dots" aria-label="Picked by">' + names.map(function(n){ return '<li class="tm-dot' + (ok ? ' ok' : '') + '" title="' + esc(n) + '"><span aria-hidden="true">' + esc(initials(n)) + '</span><span class="tm-sr">' + esc(n) + '</span></li>'; }).join('') + '</ul>';
   }
+  // Every question on one topic: the topic is said once above the list, not on each row.
+  function oneTopic(items){ return items.length > 1 && items.every(function(o){ return o.t === items[0].t; }); }
   function struggleHtml(id, items){
     if(!items.length) return '<div class="d5-card tm-empty"><p class="d5-lead">Not enough answers yet</p><p class="d5-mut">Questions show here once at least two students have answered them.</p></div>';
-    return '<div class="d5-card lvt-list" id="' + id + '">' + items.map(function(o){ return '<div class="lvt-qi tm-qi" data-item="' + esc(o.id) + '"><details class="tm-q"><summary><div class="tm-qs"><p class="lv-kick">' + esc(topicName(o.t)) + '</p><p class="stem d5-mut">Loading the question…</p></div></summary></details></div>'; }).join('') + '</div>';
+    return '<div class="d5-card lvt-list' + (oneTopic(items) ? ' tm-one' : '') + '" id="' + id + '">' + items.map(function(o){ return '<div class="lvt-qi tm-qi" data-item="' + esc(o.id) + '"><details class="tm-q"><summary><div class="tm-qs"><p class="lv-kick">' + esc(topicName(o.t)) + '</p><p class="stem d5-mut">Loading the question…</p></div></summary></details></div>'; }).join('') + '</div>';
   }
   function fillStruggle(id, items){
     items.forEach(function(o){
@@ -649,7 +657,7 @@
         }
         var open = o.id === OPEN_Q || (box.querySelector('details') && box.querySelector('details').open);
         box.innerHTML = '<details class="tm-q"' + (open ? ' open' : '') + '><summary><div class="tm-qs"><p class="lv-kick">' + esc(topicName(o.t)) + '</p><p class="stem">' + (it ? rich(it.q) : 'Question ' + esc(o.id)) + '</p></div>' +
-          '<div class="tm-qt"><span class="lv-tag is-late">' + wrongPct + '% wrong</span><span class="lv-tag">' + plural(o.n, 'answer') + '</span>' + (o.flags ? '<span class="lv-tag is-prog">' + plural(o.flags, 'flag') + '</span>' : '') + pick + '</div></summary>' +
+          '<div class="tm-qt"><span class="lv-tag is-late">' + wrongPct + '% wrong</span><span class="lv-tag">' + plural(o.n, 'answer') + '</span>' + (o.flags ? '<span class="lv-tag is-prog tm-fl">' + plural(o.flags, 'flag') + '</span>' : '') + pick + '</div></summary>' +
           '<div class="tm-qbody"><div>' + right + regradeHtml(o.id) + '</div><div class="lv-btns"><a class="lp-btn sm ghost" href="#assign/' + esc(o.t) + '">Assign practice on this topic</a>' + (o.who.length ? '<details><summary class="lp-btn sm ghost" style="list-style:none">Who got it wrong</summary><p class="tm-who-list">' + esc(o.who.join(', ')) + '</p></details>' : '') + '</div></div></details>';
       });
     });
@@ -691,9 +699,9 @@
     var short = (a.due_at ? 'Due ' + day(Date.parse(a.due_at)) : 'No due date') + (a.kind === 'practice' && a.spec.count ? ' &middot; ' + a.spec.count + ' questions' : '') + (a.required ? '' : ' &middot; Optional');
     var all = a.n.all || 1, nRemind = a.n.not + a.n.missing, isFrq = a.kind === 'frq';
     if(isFrq) short = 'Free response &middot; ' + short.charAt(0).toLowerCase() + short.slice(1);
-    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title)]]), issue: classIssue(), title: esc(a.title), lede: short });
+    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title)]]), title: esc(a.title), lede: short });
     var bar = function(x, y, kx, ky, kz, av){ return '<div class="d5-card tw-sum"><div class="lv-bar" role="img" aria-label="' + x + ' ' + kx.toLowerCase() + ', ' + y + ' ' + ky.toLowerCase() + ', ' + nRemind + ' ' + kz.toLowerCase() + '"><i style="width:' + (x / all * 100) + '%"></i><i class="p" style="width:' + (y / all * 100) + '%"></i></div>' +
-      '<p class="tw-key"><span><i class="d"></i>' + kx + ' ' + x + '</span><span><i class="p"></i>' + ky + ' ' + y + '</span><span><i class="n"></i>' + kz + ' ' + nRemind + '</span>' + (av ? '<span class="tw-avg">' + av + '</span>' : '') + '</p></div>'; };
+      '<p class="tw-key"><span><i class="d"></i>' + kx + ' ' + x + '</span><span><i class="p"></i>' + ky + ' ' + y + '</span><span><i class="n"></i>' + kz + ' ' + nRemind + '</span>' + (av ? '<span class="tw-avg">' + av + '</span>' : '') + '</p>'; };
     var pts = M.grading(a).points;
     var out = isFrq ? bar(a.n.graded, a.n.tograde, 'Graded', 'To grade', 'Not turned in', a.avg != null ? 'Average ' + (a.avg * pts).toFixed(1) + ' of ' + pts : '')
       : bar(a.n.done, a.n.prog, 'Done', 'Started', 'Not started', a.avg != null ? pct(a.avg) + ' correct so far' : '');
@@ -702,7 +710,7 @@
     out += '<div class="tm-acts">' + (a.n.tograde ? '<a class="lp-btn sm gold" href="#grade/' + a.id + '">Grade ' + plural(a.n.tograde, 'answer') + '</a>' : '') +
       (a.n.topost ? '<button class="lp-btn sm ' + (a.n.tograde ? 'tm-line' : 'gold') + '" type="button" data-postg="' + a.id + '">Post ' + plural(a.n.topost, 'grade') + '</button>' : '') +
       menu(nRemind ? 'Remind the ' + nRemind + (isFrq ? ' who haven’t turned it in' : ' who haven’t started') : 'Remind', '<div id="lvtSlotRemind"></div>', ' data-lvt-slot="lvtSlotRemind" hidden') +
-      '<a class="lp-btn sm tm-line" href="#assign/edit/' + a.id + '">Edit</a>' + menu('Send grades', '<div id="lvtSlotGrades"></div>', ' data-lvt-slot="lvtSlotGrades" hidden') + menu('&hellip;', '<div class="tm-poplist">' + more + '</div>') + '</div>';
+      '<a class="lp-btn sm tm-line" href="#assign/edit/' + a.id + '">Edit</a>' + menu('Send grades', '<div id="lvtSlotGrades"></div>', ' data-lvt-slot="lvtSlotGrades" hidden') + menu('&hellip;', '<div class="tm-poplist">' + more + '</div>') + '</div></div>';
     var sc = function(v){ return v == null ? '' : '<b class="tw-sc ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</b>'; };
     var exc = ms.filter(function(m){ return st[m.id].state === 'excused'; });
     if(isFrq) done = done.filter(function(m){ return !a.wk[m.id].graded; }).concat(done.filter(function(m){ return a.wk[m.id].graded; }).sort(function(x, y){ return (a.gr[x.id].f || 0) - (a.gr[y.id].f || 0); }));
@@ -717,7 +725,7 @@
       out += '<table class="tw-t"><thead><tr><th>Student</th><th>' + (isFrq ? 'Status' : 'Progress') + '</th><th>Score</th><th>' + (isFrq ? 'Turned in' : 'Finished') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
       var timed = timedHtml(a); if(timed) out += '<div style="margin-top:18px">' + timed + '</div>';
     } else {
-      out += '<p class="tm-note">Most missed first. Tap a question to see what the class picked and who got it wrong.</p>' + struggleHtml('lvtQs', items);
+      out += '<p class="tm-note">' + (oneTopic(items) ? '<b>' + esc(topicName(items[0].t)) + '.</b> ' : '') + 'Most missed first. Tap a question to see what the class picked and who got it wrong.</p>' + struggleHtml('lvtQs', items);
     }
     out += '</div>';
     out += '<div id="lvtIntA" hidden></div>';
@@ -746,7 +754,7 @@
     if(!D.topics[t]){ location.hash = '#home'; return; }
     var items = M.itemStats(D.members, function(r){ return r.t === t; }).filter(function(o){ return o.wrong; }).slice(0, 8);
     var tw = topicWeek().filter(function(x){ return x.t === t; })[0];
-    var html = sband({ crumbs: classCrumbs([[esc(topicName(t))]]), issue: classIssue(), title: esc(topicName(t)),
+    var html = sband({ crumbs: classCrumbs([[esc(topicName(t))]]), title: esc(topicName(t)),
       lede: (tw ? Math.round(tw.rate * 100) + '% of this week’s answers wrong &middot; ' : '') + 'most missed first &middot; tap a question to see what the class picked',
       ctas: '<a class="btn-chan" href="#assign/' + esc(t) + '">Fix it: assign practice</a>' }) +
       body('<div class="tm-topic">' + struggleHtml('lvtQs', items) + '</div>') + '<div style="height:60px"></div>';
@@ -800,11 +808,11 @@
     var ti = trialInfo();
     if(ti && !ti.paid && !ti.can && !(arg && arg.indexOf('edit/') === 0)){
       B = null;
-      render(frame(sband({ crumbs: classCrumbs([['Assign work']]), issue: classIssue(), title: 'Assign work', lede: 'Your free trial has ended. Class Premium keeps this class assigning.' }) +
+      render(frame(sband({ crumbs: classCrumbs([['Assign work']]), title: 'Assign work', lede: 'Your free trial has ended. Class Premium keeps this class assigning.' }) +
         '<div class="xshell lap tm-body">' + premiumCard() + '</div><div style="height:60px"></div>', S.rep.class.course), 'work');
       return;
     }
-    if(!B || B.arg !== arg){ B = newDraft(arg); B.arg = arg; }
+    if(!B || B.arg !== arg){ B = newDraft(arg); B.arg = arg; FOLDS.g = FOLDS.c = false; FOLDS.w = B.who === 'some'; }
     Promise.all([frqIndex(), myQuestions(), myClasses()]).then(function(){ if(location.hash.indexOf('#assign') === 0) drawAssign(); });
     drawAssign();
   }
@@ -865,7 +873,7 @@
   function controlsHtml(){
     if(B.kind === 'frq') return '';
     // Only the twelve AP® courses run assignments with controls (assets/class/class-run.js, ?la=); elsewhere, say so.
-    if(!M.isAp(S.rep.class.course)) return '<div class="pp-grp"><h3 class="pp-gh">Controls</h3><p class="d5-mut" style="margin:0 0 20px">Time limits, shuffled questions, held answers and your own questions work on the AP® courses for now. In ' + esc(course().name || 'this course') + ', students do this assignment on the course’s usual pages, and you see their results here as usual.</p></div>';
+    if(!M.isAp(S.rep.class.course)) return '<div class="pp-grp"><p class="d5-mut" style="margin:0 0 20px">Time limits, shuffled questions, held answers and your own questions work on the AP® courses for now. In ' + esc(course().name || 'this course') + ', students do this assignment on the course’s usual pages, and you see their results here as usual.</p></div>';
     var times = [[0, 'No time limit'], [10, '10 minutes'], [15, '15 minutes'], [20, '20 minutes'], [30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [90, '90 minutes'], [180, '3 hours']];
     if(B.timeLimit && !times.some(function(o){ return o[0] === B.timeLimit; })) times.push([B.timeLimit, B.timeLimit + ' minutes']);
     var mineIn = (S.qs || []).filter(function(x){ return !B.topics.length || B.kind === 'exam' || B.topics.indexOf(x.topic) !== -1 || B.questions.indexOf(x.id) !== -1; });
@@ -873,7 +881,7 @@
     var mineLabel = B.questions.length ? plural(B.questions.length, 'question') + ' added' : 'None added';
     var mine = mineIn.length ? msH('myq', mineLabel, mineIn.map(function(x){ return '<label class="pp-ms-o"><input type="checkbox" data-myq="' + esc(x.id) + '"' + (B.questions.indexOf(x.id) !== -1 ? ' checked' : '') + '> <span>' + esc(String(x.q).slice(0, 110)) + (x.topic && D.topics[x.topic] ? ' <small class="d5-mut">' + esc(D.topics[x.topic].title) + '</small>' : '') + '</span></label>'; }).join('') + '<p class="tm-msu"><a href="#bank">Write or edit your questions</a></p>')
       : '<p class="d5-mut" style="margin:10px 0 0">' + ((S.qs || []).length ? 'None of your questions are on these topics. ' : 'You have not written any yet. ') + '<a href="#bank">Write questions</a></p>';
-    return '<div class="pp-grp tm-2"><h3 class="pp-gh">Controls <small>optional, students see them before they start</small></h3>' +
+    return '<div class="pp-grp tm-2"><p class="pp-why tm-wide">Students see these before they start.</p>' +
       cellH('Time limit', selH('lvtTime', times, B.timeLimit), B.timeLimit ? (xt ? plural(xt, 'student') + ' with extra time get' + (xt === 1 ? 's' : '') + ' it on top. ' : '') + 'Set extra time on a student’s page.' : '') +
       cellH('Answers and explanations', selH('lvtRel', ['now', 'after_submit', 'after_due'].map(function(k){ return [k, RELEASE[k].charAt(0).toUpperCase() + RELEASE[k].slice(1)]; }), B.release)) +
       whichHtml() +
@@ -927,7 +935,7 @@
         // How many questions the picked topics hold, so a small topic is not asked for more than it has.
         var have = B.topics.reduce(function(n, t){ return n + ((D.topics[t] && D.topics[t].qn) || 0); }, 0);
         var haveNote = B.kind === 'practice' && B.topics.length && have ? 'These topics have ' + plural(have, 'question') + '.' + (B.count > have ? ' Students get all ' + have + '.' : '') : '';
-        if(B.kind === 'practice' && M.isAp(c.course) && qmode() === 'pick') what += cellH('Questions', '<p class="d5-mut" style="margin:0">' + (B.pick.length ? plural(B.pick.length, 'question') + ' picked' : 'The ones you tick below') + '</p>', 'Set under Which questions.');
+        if(B.kind === 'practice' && M.isAp(c.course) && qmode() === 'pick') what += cellH('Questions', '<p class="d5-mut" style="margin:0">' + (B.pick.length ? plural(B.pick.length, 'question') + ' picked' : 'The ones you tick') + '</p>', 'Set under Time limit and question options.');
         else what += cellH(B.kind === 'practice' ? 'Questions' : 'Most questions to redo', '<input class="pp-sel tm-num" type="number" min="1" max="100" id="lvtCount" value="' + B.count + '">', haveNote);
       }
     } else if(B.kind === 'exam'){
@@ -941,13 +949,22 @@
     var when = '<div class="pp-grp tm-2"><h3 class="pp-gh">When</h3>' +
       cellH('Opens', '<input class="pp-sel" type="datetime-local" id="lvtOpens" value="' + esc(B.opens) + '">', 'Blank opens it now.') +
       cellH('Due', '<input class="pp-sel" type="datetime-local" id="lvtDue" value="' + esc(B.due) + '">', dueNote()) +
-      cellH('Counts', chipsH('req', [['1', 'Required', B.required], ['0', 'Optional', !B.required]]), B.required ? 'Counts in the gradebook. Late and missing work is flagged.' : 'Never late and never in the average; you still see who did it.') +
-      cellH('Late work', selH('lvtLate', lateOpts, B.late)) + '</div>';
-    var who = '<div class="pp-grp"><h3 class="pp-gh">Who</h3>' +
+      '</div>';
+    var counts = cellH('Counts', chipsH('req', [['1', 'Required', B.required], ['0', 'Optional', !B.required]]), B.required ? 'Counts in the gradebook. Late and missing work is flagged.' : 'Never late and never in the average; you still see who did it.') +
+      cellH('Late work', selH('lvtLate', lateOpts, B.late));
+    var who = '<div class="pp-grp">' +
       cellH('Students', chipsH('who', [['all', 'Whole class (' + D.members.length + ')', B.who === 'all'], ['some', 'Choose students', B.who === 'some']]) +
         (B.who === 'some' ? '<div class="tm-picks">' + D.members.map(function(m){ return '<label class="pp-ms-o tm-plain"><input type="checkbox" data-student="' + m.id + '"' + (B.students.indexOf(m.id) !== -1 ? ' checked' : '') + '> ' + esc(m.name) + '</label>'; }).join('') + '</div>' : '')) +
       alsoHtml() + '</div>';
-    var grading = gradingHtml();
+    // What each closed row is set to, so nothing has to be opened to check it.
+    var say = function(l){ var t = l.filter(Boolean).join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
+    var gSum = say([B.required ? 'required' : 'optional', B.late ? 'late up to ' + plural(B.late, 'day') : 'no late work', B.pts ? plural(B.pts, 'point') : B.kind === 'frq' ? 'rubric points' : 'out of 100',
+      B.kind === 'practice' || B.kind === 'review' ? 'graded on ' + (B.gBy === 'completion' ? 'completion' : 'accuracy') : '', triesKind() ? (B.tries ? plural(B.tries, 'try', 'tries') : 'any number of tries') + (B.tries === 1 ? '' : ' (' + ({ latest: 'latest', avg: 'average' }[B.score] || 'best') + ' counts)') : '',
+      B.late && B.gLate ? B.gLate + '% off per day late' : '', B.required ? (B.gMiss === 'blank' ? 'missing left out' : 'missing is 0') : '']);
+    var wSum = (B.who === 'some' ? plural(B.students.length, 'student') : 'Whole class (' + D.members.length + ')') + (B.also.length && B.who !== 'some' ? ' and ' + plural(B.also.length, 'more class', 'more classes') : '');
+    var ctl1 = controlsHtml(), cSum = !M.isAp(c.course) ? 'Not on this course yet' : say([B.timeLimit ? B.timeLimit + ' minutes' : 'no time limit', 'answers ' + RELEASE[B.release],
+      { same: 'same for everyone', own: 'different for each student', pick: plural(B.pick.length, 'question') + ' picked' }[qmode()], B.shuffle ? 'shuffled' : '', B.kind === 'exam' && B.noBack ? 'no going back' : '', B.questions.length ? plural(B.questions.length, 'question') + ' of yours' : '']);
+    var grading = fold('g', 'Grading and late work', gSum, '<div class="pp-grp tm-2">' + counts + gradingHtml() + '</div>');
     // The summary, as students will see it.
     var subj = drillKind(B.kind) ? (B.topics.length ? B.topics.map(function(x){ var tt = D.topics[x]; return tt && tt.ced ? tt.ced : tt ? tt.title : x; }).slice(0, 4).join(', ') + (B.topics.length > 4 ? ' and more' : '') : B.kind === 'review' ? 'every miss' : 'no topics yet') : B.kind === 'exam' ? (B.unit ? unitName(B.unit) : 'full exam') : '';
     var sumT = KIND[B.kind] + (B.kind === 'practice' ? ' &middot; ' + (M.isAp(S.rep.class.course) && qmode() === 'pick' ? (B.draw && B.draw < B.pick.length ? B.draw : B.pick.length) : B.count) + ' questions' : B.kind === 'mastery' ? ' &middot; to ' + pct(B.target) : B.kind === 'review' ? ' &middot; up to ' + B.count : '') + (B.timeLimit && B.kind !== 'frq' ? ' &middot; ' + B.timeLimit + ' min' : '');
@@ -959,12 +976,22 @@
       '<button class="pp-go" type="submit">' + go + '</button>' + (canPreview(B.kind) ? '<button class="lp-btn sm tm-line tm-prev" type="button" data-preview="draft">Preview as a student</button>' : '') + '<p class="lv-msg tm-amsg" id="lvtAMsg" role="status"></p></div>' +
       '<p class="tm-side-n">From ' + esc((S.profile && S.profile.name) || 'you') + '. Shows at the top of their course home. During your free trial and with Class Premium, students can finish everything you assign with no limits.</p>' +
       '<p class="tm-side-n"><a href="#' + (B.id ? 'a/' + B.id : 'work') + '">Cancel</a></p></div></aside>';
-    var html = sband({ crumbs: classCrumbs([[B.id ? 'Edit' : 'Assign work']]), issue: classIssue(), title: B.id ? 'Edit assignment' : 'Assign work', lede: 'Pick what, then set it up. Everything is on one panel.' }) +
+    var html = sband({ crumbs: classCrumbs([[B.id ? 'Edit' : 'Assign work']]), title: B.id ? 'Edit assignment' : 'Assign work', lede: 'Pick what, then set it up. Everything is on one panel.' }) +
       '<div class="xshell lap tm-body pp-wrap"><form class="pp-v3 pp-v4" id="lvtAssign" novalidate><section class="pp-card" aria-label="Assign work"><div class="pp-rail"><div class="pp-tiles" role="group" aria-label="What should they do?">' + tiles + '</div></div>' +
-      '<div class="pp-form"><div class="pp-set"><div class="pp-grp"><h3 class="pp-gh">What</h3>' + what + '</div>' + when + grading + who + controlsHtml() + '</div></div>' + side + '</section></form></div><div style="height:60px"></div>';
+      '<div class="pp-form"><div class="pp-set"><div class="pp-grp"><h3 class="pp-gh">What</h3>' + what + '</div>' + when + grading + fold('w', 'Who gets it', wSum, who) + (ctl1 ? fold('c', 'Time limit and question options', cSum, ctl1) : '') + '</div></div>' + side + '</section></form></div><div style="height:60px"></div>';
     var ms = B.openMs ? document.querySelector('details[data-ms="' + B.openMs + '"] .pp-ms-list') : null, msTop = ms ? ms.scrollTop : 0;
     render(frame(html, c.course), 'work');
     var ms2 = B.openMs ? document.querySelector('details[data-ms="' + B.openMs + '"] .pp-ms-list') : null; if(ms2) ms2.scrollTop = msTop;
+  }
+  /* Leaving a number or date field redraws the builder. When it is left by pressing a button, the redraw waits for
+     that press to finish: replacing the button in the middle of it lost the click (Assign needed two). */
+  var PRESS = false, REDRAW = false;
+  document.addEventListener('mousedown', function(){ PRESS = true; }, true);
+  document.addEventListener('mouseup', function(){ PRESS = false; setTimeout(function(){ if(REDRAW) redrawAssign(); }, 0); }, true);
+  document.addEventListener('submit', function(){ REDRAW = false; }, true);
+  function redrawAssign(){
+    REDRAW = PRESS; if(PRESS || !B || location.hash.indexOf('#assign') !== 0) return;
+    readForm(); drawAssign();
   }
   function readForm(){
     var g = function(id){ var el = document.getElementById(id); return el ? el.value : null; };
@@ -1023,7 +1050,7 @@
       B.gLate ? 'Each day late takes ' + B.gLate + '% off their score, but they always keep at least ' + B.gFloor + '% of what they earned.' : 'Late work gets full credit. It is still marked late.');
     if(B.required) out += cellH('Missing work', chipsH('gmiss', [['zero', 'Counts as 0', B.gMiss !== 'blank'], ['blank', 'Leave it out', B.gMiss === 'blank']]),
       B.gMiss === 'blank' ? 'Missing work is flagged but left out of the average.' : 'Once the late window closes, work not done counts as 0.');
-    return '<div class="pp-grp tm-2"><h3 class="pp-gh">Grading</h3>' + out + '</div>';
+    return out;
   }
   /* Preview as a student (owner 2026-12-16): the AP® courses' class runner opens the assignment with &preview=1 and saves
      nothing (assets/class/class-run.js previewHit). Free response turns in to the teacher, so it has no preview yet. */
@@ -1092,7 +1119,7 @@
     if(M.isAp(S.rep.class.course)) vs.push(['#students/skills', 'AP&reg; skills', 'skills']);
     var miss = D.members.filter(function(m){ return D.assign.some(function(a){ return a.st[m.id] && a.st[m.id].state === 'missing'; }); }).length;
     var gb = view === 'gradebook';   // its own title and buttons (right), owner 2026-12-15
-    return sband({ crumbs: classCrumbs(gb ? [['Students', '#students'], ['Gradebook']] : [['Students']]), issue: classIssue(), title: gb ? 'Gradebook' : 'Students', lede: plural(D.members.length, 'student') + (miss ? ' &middot; ' + miss + ' with missing work' : '') }) +
+    return sband({ crumbs: classCrumbs(gb ? [['Students', '#students'], ['Gradebook']] : [['Students']]), title: gb ? 'Gradebook' : 'Students', lede: plural(D.members.length, 'student') + (miss ? ' &middot; ' + miss + ' with missing work' : '') }) +
       body('<div class="tm-toolbar' + (gb ? ' gx-tb' : '') + '">' + views(vs, view) + (gb ? '<div class="gx-r">' + right + '</div>' : D.members.length ? '<button class="lp-btn sm tm-mline" type="button" data-csv="all">Export CSV</button>' : '') + '</div>' + inner) + '<div style="height:60px"></div>';
   }
   function viewStudents(view){
@@ -1121,7 +1148,14 @@
     render(frame(studentsFrame('list', '', rows ? '<div class="d5-card tw-work">' + rows + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="lv-btns" style="justify-content:center;margin-top:14px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button></p></div>'), c.course), 'students');
     var ss = document.getElementById('lvtStuSort'); if(ss) ss.onchange = function(){ STU_SORT = ss.value; viewStudents(''); };
   }
+  var STAB = 'over', STAB_ID = null;
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-stab]'); if(!t) return;
+    STAB = t.getAttribute('data-stab');
+    [].forEach.call(document.querySelectorAll('[data-stab]'), function(x){ var on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  });
   function viewStudent(id){
+    if(id !== STAB_ID){ STAB = 'over'; STAB_ID = id; }   // each student opens on Overview; a save keeps the tab
     var m = D.byId[id]; if(!m){ location.hash = '#students'; return; }
     var c = S.rep.class, now = Date.now();
     var mine = D.assign.filter(function(a){ return a.st[m.id] && a.open; });
@@ -1129,14 +1163,15 @@
     var done = req.filter(function(a){ return a.st[m.id].state === 'done'; }).length, late = mine.filter(function(a){ return a.st[m.id].late; }).length, miss = req.filter(function(a){ return a.st[m.id].state === 'missing'; }).length;
     var band5 = M.isAp(c.course) ? scoreBand(m) : null;
     var first = esc(m.name.split(' ')[0]);
-    var html = sband({ crumbs: classCrumbs([['Students', '#students'], [esc(m.name)]]), issue: classIssue(), title: esc(m.name),
+    var html = sband({ crumbs: classCrumbs([['Students', '#students'], [esc(m.name)]]), title: esc(m.name),
       lede: 'In ' + esc(c.name) + ' since ' + day(m.joined) + ' &middot; ' + ago(m.last) + ' &middot; you see their ' + esc(course().name) + ' work only',
       ctas: '<a class="btn-chan" href="#assign/student/' + m.id + '">Assign to ' + first + '</a>' });
     html += '<div class="xshell lap tm-body"><div class="lvt-stats tm-5 tm-stats0"><div class="lvt-stat"><b>' + pct(m.overall) + '</b><span>overall mastery</span></div><div class="lvt-stat"><b>' + done + ' of ' + req.length + '</b><span>required done</span></div>' +
       '<div class="lvt-stat"><b>' + late + '</b><span>late &middot; ' + miss + ' missing</span></div><div class="lvt-stat"><b>' + m.week + '</b><span>questions this week</span></div>' +
-      (M.isAp(c.course) ? '<a class="lvt-stat" href="#students/skills" style="text-decoration:none;color:inherit"><b>' + (band5 ? band5.label : '·') + '</b><span>AP® score band, an estimate</span></a>' : '<div class="lvt-stat"><b>' + plural(m.summary ? m.summary.lessons || 0 : 0, 'lesson') + '</b><span>finished</span></div>') + '</div>';
-    var bars = unitRows(function(u, cls){ var v = m.um[u], av = D.unitAvg[u], col = v >= 0.6 ? 'var(--accent)' : v >= 0.4 ? 'var(--amber)' : '#D9694F';
-      return '<div class="lvt-urow' + cls + '"><div><b>' + esc(unitName(u)) + '</b><small>' + esc(unitTitle(u)) + '</small></div><div class="bar" style="position:relative;overflow:visible"><i style="width:' + Math.round(v * 100) + '%;background:' + col + '"></i><em class="tm-mark" style="left:' + Math.round(av * 100) + '%"></em></div><div class="v">' + pct(v) + '<small style="display:block;font:700 11.5px var(--font-ui);color:var(--muted)">class ' + pct(av) + '</small></div></div>'; });
+      (M.isAp(c.course) ? '<a class="lvt-stat" href="#students/skills" style="text-decoration:none;color:inherit"><b>' + (band5 ? band5.label : '·') + '</b><span>estimated AP® score</span></a>' : '<div class="lvt-stat"><b>' + plural(m.summary ? m.summary.lessons || 0 : 0, 'lesson') + '</b><span>finished</span></div>') + '</div>';
+    var ahead = D.curIdx < 0 ? 0 : D.order.length - 1 - D.curIdx;
+    var bars = function(later){ return unitRows(function(u, cls, i){ if(ahead > 1 && later !== (i > D.curIdx ? 1 : 0)) return ''; var v = m.um[u], av = D.unitAvg[u], col = v >= 0.6 ? 'var(--accent)' : v >= 0.4 ? 'var(--amber)' : '#D9694F';
+      return '<div class="lvt-urow' + cls + '"><div><b>' + esc(unitName(u)) + '</b><small>' + esc(unitTitle(u)) + '</small></div><div class="bar" style="position:relative;overflow:visible"><i style="width:' + Math.round(v * 100) + '%;background:' + col + '"></i><em class="tm-mark" style="left:' + Math.round(av * 100) + '%"></em></div><div class="v">' + pct(v) + '<small style="display:block;font:700 11.5px var(--font-ui);color:var(--muted)">class ' + pct(av) + '</small></div></div>'; }); };
     var al = mine.slice(0, 8).map(function(a){ var s = a.st[m.id];
       var tag = s.state === 'done' ? '<span class="lv-tag ' + (s.late ? 'is-late">Late' : 'is-done">Done') + '</span>' : s.state === 'missing' ? '<span class="lv-tag is-late">Missing</span>' : s.state === 'progress' ? '<span class="lv-tag is-prog">In progress</span>' : '<span class="lv-tag">Not started</span>';
       return '<div class="lvc-row" style="grid-template-columns:minmax(0,1fr) auto auto"><div><p class="lvc-t">' + esc(a.title) + '</p><p class="lvc-m">' + (a.due_at ? 'due ' + day(Date.parse(a.due_at) + (m.extra_days || 0) * DAY) : KIND[a.kind]) + (s.state === 'progress' ? ' &middot; ' + s.answered + ' of ' + s.total : '') + '</p></div>' + tag + '<span class="lvt-score" style="font-size:17px;min-width:48px">' + (a.gr && a.gr[m.id] && a.gr[m.id].f != null ? M.gradeText(a, a.gr[m.id]) : s.score == null ? '' : pct(s.score)) + '</span></div>'; }).join('');
@@ -1150,11 +1185,14 @@
       '<label class="lv-field"><span>Extra time on timed work</span><select class="lv-in" id="lvtXt">' + [[1, 'None'], [1.25, 'Time and a quarter'], [1.5, 'Time and a half'], [2, 'Double time'], [3, 'Triple time']].map(function(o){ return '<option value="' + o[0] + '"' + (+(m.extra_time || 1) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
       '<p class="lv-btns"><button class="lp-btn gold sm" type="button" data-savem="' + m.id + '">Save</button></p><p class="lv-msg" id="lvtXMsg" role="status"></p></div>';
     var leave = '<div><p class="d5-lead">Leaving the class?</p><p class="d5-mut">' + (isOwner() ? 'Removes ' + first + ' from ' + esc(c.name) + '. Their own LevlPrep progress stays theirs, and they can rejoin with the code.</p><p class="lv-btns" style="margin-top:12px"><button class="tm-link tm-danger" type="button" data-removem="' + m.id + '">Remove from class</button></p>' : 'Only the class’s owner can remove students.</p>') + '</div>';
-    html += '<div class="tm-stack"><div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Mastery by unit</p><p class="d5-mut">Their score, with the class average as a line.</p>' + bars + '</div>' +
-      '<div class="d5-card"><p class="d5-lead">Their assignments</p>' + (al || '<p class="d5-empty">Nothing assigned to them yet.</p>') + '</div></div>' +
-      '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Weakest topics</p>' + (weak || '<p class="d5-empty">Not enough answers yet.</p>') + '</div>' +
-      '<div class="d5-card"><p class="d5-lead">Questions they flagged</p><p class="d5-mut">Students flag questions they find confusing.</p>' + (flags || '<p class="d5-empty">No flags.</p>') + '</div></div>' +
-      '<div class="d5-card tm-for">' + acc + '<div id="lvtIntF"></div>' + leave + '</div></div></div><div style="height:60px"></div>';
+    // Three tabs (owner 2026-12-22). All three stay in the page, so a family report still loads and nothing refetches.
+    var tab = function(k, n){ return '<button type="button" role="tab" id="stT-' + k + '" data-stab="' + k + '" aria-controls="stP-' + k + '" aria-selected="' + (STAB === k) + '">' + n + '</button>'; };
+    var panel = function(k, inner){ return '<div role="tabpanel" id="stP-' + k + '" aria-labelledby="stT-' + k + '"' + (STAB === k ? '' : ' hidden') + '>' + inner + '</div>'; };
+    html += '<div class="tw-tabs tm-stabs" role="tablist" aria-label="' + first + '">' + tab('over', 'Overview') + tab('work', 'Work') + tab('set', 'Settings and report') + '</div>' +
+      panel('over', '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Mastery by unit</p><p class="d5-mut">Their score, with the class average as a line.</p>' + bars(0) + (ahead > 1 ? fold('ahead', ahead + ' units ahead', 'Not taught yet', bars(1)) : '') + '</div>' +
+        '<div class="d5-card"><p class="d5-lead">Weakest topics</p>' + (weak || '<p class="d5-empty">Not enough answers yet.</p>') + '</div></div>') +
+      panel('work', '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Their assignments</p>' + (al || '<p class="d5-empty">Nothing assigned to them yet.</p>') + '</div><div class="d5-card"><p class="d5-lead">Questions they flagged</p><p class="d5-mut">Students flag questions they find confusing.</p>' + (flags || '<p class="d5-empty">No flags.</p>') + '</div></div>') +
+      panel('set', '<div class="d5-card tm-for">' + acc + '<div id="lvtIntF"></div>' + leave + '</div>') + '</div><div style="height:60px"></div>';
     render(frame(html, c.course), 'students');
     hook('student', 'lvtIntF', { student: { id: m.id, name: m.name } });
   }
@@ -1212,9 +1250,9 @@
       '<p class="lv-btns"><a class="lp-btn sm ghost" href="' + deptHref() + '">Department view</a><span class="lv-msg" id="lvtDMsg" role="status" style="margin:0"></span></p></section>';
     else if(sec === 'connect') pane = '<div id="lvtIntS"></div>';
     else pane = premiumCard() + '<div id="lvtIntS"></div>';
-    var html = sband({ crumbs: classCrumbs([['Settings']]), issue: classIssue(), title: 'Class settings', lede: sec === 'grades' ? '' : 'Your unit order drives every student’s path.' }) +
-      body('<div class="tm-set"><nav class="tm-side" aria-label="Settings sections">' + S6.map(function(x){ return '<a class="tm-sidebtn" href="#settings' + (x[0] === 'order' ? '' : '/' + x[0]) + '"' + (x[0] === sec ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' +
-        '<div class="tm-panes">' + pane + '</div></div><p class="tm-note" style="margin-top:14px">Family progress reports are on each student’s page.</p>') + '<div style="height:60px"></div>';
+    var html = sband({ crumbs: classCrumbs([['Settings']]), title: 'Class settings', lede: sec === 'grades' ? '' : 'Your unit order drives every student’s path.' }) +
+      body('<div class="tm-set"><div class="tm-sidew"><nav class="tm-side" aria-label="Settings sections">' + S6.map(function(x){ return '<a class="tm-sidebtn" href="#settings' + (x[0] === 'order' ? '' : '/' + x[0]) + '"' + (x[0] === sec ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav><p class="tm-note">Family progress reports are on each student’s page.</p></div>' +
+        '<div class="tm-panes">' + pane + '</div></div>') + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'settings');
     if(sec === 'connect' || sec === 'school') hook('settings', 'lvtIntS', { part: sec });
   }
@@ -1328,12 +1366,13 @@
     });
   }
 
-  /* ------------------------------------------------------------- AP® skills and the predicted score band */
+  /* ------------------------------------------------------------- AP® skills and the predicted score */
   /* The predicted AP® score band is an ESTIMATE, labelled so everywhere it shows (method in docs/teacher-classes.md):
      the course's mastery on each unit, weighted by the unit's share of the AP® exam (the curriculum's exam weight
      range, midpoint), over the units the class has reached (all units when no current unit is set). That weighted
-     mastery maps to a band of two scores; fewer than 30 answers in those units gives no band. */
-  var BANDS = [[0.2, '1 to 2', 1.5], [0.4, '2 to 3', 2.5], [0.6, '3 to 4', 3.5], [0.8, '4 to 5', 4.5], [2, '5', 5]];
+     mastery maps to one whole score, 1 to 5, as the real exam gives (owner 2026-12-22; it was a range such as "3 to 4",
+     and each score is the low end of its old range); fewer than 30 answers in those units gives none. */
+  var BANDS = [[0.2, '1', 1], [0.4, '2', 2], [0.6, '3', 3], [0.8, '4', 4], [2, '5', 5]];
   function weightMid(u){ var w = D.unitsById[u] && D.unitsById[u].weight; return Array.isArray(w) && w.length ? (w[0] + (w[1] == null ? w[0] : w[1])) / 2 : 1; }
   function bandUnits(){ return D.curIdx >= 0 ? D.order.slice(0, D.curIdx + 1) : D.order; }
   function scoreBand(m){
@@ -1350,14 +1389,15 @@
     var c = S.rep.class, cur = S.cur, prs = cur.practices || [];
     var bands = D.members.map(function(m){ return { m: m, b: scoreBand(m) }; });
     var counted = bands.filter(function(x){ return x.b; });
-    var dist = BANDS.map(function(b){ return { label: b[1], who: counted.filter(function(x){ return x.b.label === b[1]; }).map(function(x){ return x.m.name; }) }; }).map(function(d){ d.n = d.who.length; return d; });
+    var dist = BANDS.map(function(b){ return { label: b[1], who: counted.filter(function(x){ return x.b.label === b[1]; }).map(function(x){ return x.m; }) }; }).map(function(d){ d.n = d.who.length; return d; });
     var classMid = counted.length ? counted.reduce(function(s, x){ return s + x.b.mid; }, 0) / counted.length : null;
     var reach = bandUnits(), maxN = Math.max.apply(null, dist.map(function(d){ return d.n; }).concat([1]));
-    var inner = '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Predicted AP® score bands <span class="lv-tag is-prog">Estimate</span></p>' +
+    var inner = '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Predicted AP® Exam scores <span class="lv-tag is-prog">Estimate</span></p>' +
       '<p class="d5-mut">On ' + (D.curIdx >= 0 ? 'the units taught so far (' + esc(reach.map(unitName).join(', ')) + ')' : 'every unit; set the unit you’re on in Settings to judge only what you’ve taught') + '. Not a College Board score.</p>' +
-      dist.map(function(d){ return '<div class="lvt-urow"><div><b>' + d.label + '</b></div><div class="bar"><i style="width:' + Math.round(d.n / maxN * 100) + '%"></i></div><div class="v">' + d.n + '</div>' + whoDots(d.who, d.label.charAt(0) >= '3') + '</div>'; }).join('') +
-      '<p class="d5-mut" style="margin-top:10px">' + (counted.length ? plural(counted.length, 'student') + ' with enough answers' + (classMid ? ', class middle about ' + classMid.toFixed(1) : '') + '. ' : '') + (D.members.length - counted.length ? plural(D.members.length - counted.length, 'student') + ' need' + (D.members.length - counted.length === 1 ? 's' : '') + ' 30 or more answers first.' : '') + '</p>' +
-      '<details class="tm-how"><summary>How the estimate works</summary><p>Each unit’s mastery (recent right answers per topic, as on the course pages) is weighted by that unit’s share of the AP® exam, then turned into a band: under 20% is 1 to 2, under 40% is 2 to 3, under 60% is 3 to 4, under 80% is 4 to 5, and 80% or more is 5. Mastery grows with practice, so early in the year bands run low. Treat it as a conversation starter, not a prediction you can promise.</p></details></div>' +
+      '<div class="tm-sc">' + dist.map(function(d){ return '<div class="s' + d.label + (d.n ? '' : ' no') + '"><b>' + d.label + '</b><div class="bar"><i style="width:' + Math.round(d.n / maxN * 100) + '%"></i></div><span>' + d.n + '</span>' +
+        (d.n ? '<p>' + d.who.map(function(m){ return '<a href="#s/' + m.id + '">' + esc(m.name) + '</a>'; }).join('') + '</p>' : '') + '</div>'; }).join('') + '</div>' +
+      '<p class="d5-mut" style="margin-top:10px">' + (counted.length ? plural(counted.length, 'student') + ' with enough answers' + (classMid ? ', class average about ' + classMid.toFixed(1) : '') + '. ' : '') + (D.members.length - counted.length ? plural(D.members.length - counted.length, 'student') + ' need' + (D.members.length - counted.length === 1 ? 's' : '') + ' 30 or more answers first.' : '') + '</p>' +
+      '<details class="tm-how"><summary>How the estimate works</summary><p>Each unit’s mastery (recent right answers per topic, as on the course pages) is weighted by that unit’s share of the AP® exam, then turned into a score: under 20% is a 1, under 40% a 2, under 60% a 3, under 80% a 4, and 80% or more a 5. Mastery grows with practice, so early in the year scores run low. Treat it as a conversation starter, not a prediction you can promise.</p></details></div>' +
       '<div class="d5-card"><p class="d5-lead">By skill</p><p class="d5-mut">Share of answers right on questions tagged with each ' + (/Calculus|Statistics|Precalculus/.test(course().name) ? 'mathematical' : 'science') + ' practice the exam tests.</p><div id="lvtSkillBox"><p class="d5-mut">Loading the question tags…</p></div></div></div>' +
       '<div class="d5-card lvt-gb" id="lvtSkillGrid" style="margin-top:18px"><p class="d5-mut" style="padding:16px">Loading…</p></div>';
     render(frame(studentsFrame('skills', '', inner), c.course), 'students');
@@ -1387,7 +1427,7 @@
           subs.map(function(x){ var s = all[x]; return '<p class="tm-sub"><span>' + esc(x) + '</span><span>' + pct(s.r / s.n) + ' of ' + s.n + '</span></p>'; }).join('') + '</details>';
       }).join('');
       var cell = function(o){ if(!o || o.n < 3) return '<td><span class="lvt-c e">&middot;</span></td>'; var v = o.r / o.n; return '<td><span class="lvt-c ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</span></td>'; };
-      grid.innerHTML = '<table><thead><tr><th class="nm">Student</th><th>Score band<small>estimate</small></th>' + majors.map(function(k){ return '<th>' + esc(k + '. ' + name(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      grid.innerHTML = '<table><thead><tr><th class="nm">Student</th><th>Predicted score<small>estimate</small></th>' + majors.map(function(k){ return '<th>' + esc(k + '. ' + name(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         bands.slice().sort(function(a, b){ return a.m.name.localeCompare(b.m.name); }).map(function(x){ return '<tr><td class="nm"><a href="#s/' + x.m.id + '">' + esc(x.m.name) + '</a></td><td><b>' + (x.b ? x.b.label : '<span class="d5-mut">not yet</span>') + '</b></td>' + majors.map(function(k){ return cell(per[x.m.id][k]); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
     });
   }
@@ -1415,7 +1455,7 @@
     var c = S.rep.class, reach = (D.curIdx >= 0 ? D.order.slice(0, D.curIdx + 1) : D.order).concat(D.extra);
     var opts = reach.map(function(u){ return '<optgroup label="' + esc(unitLabel(u)) + '">' + S.cur.topics.filter(function(t){ return t.unit === u && t.built !== false; }).map(function(t){ return '<option value="t:' + esc(t.id) + '"' + (L.source === 't:' + t.id ? ' selected' : '') + '>' + esc(topicName(t.id)) + '</option>'; }).join('') + '</optgroup>'; }).join('');
     var wt = weakTopics();
-    var html = sband({ crumbs: classCrumbs([['Live']]), issue: classIssue(), title: 'Live in class', lede: 'One question on the projector; students answer at levlprep.com/live; you reveal what the class picked.' });
+    var html = sband({ crumbs: classCrumbs([['Live']]), title: 'Live in class', lede: 'One question on the projector; students answer at levlprep.com/live; you reveal what the class picked.' });
     html += '<div class="xshell lap tm-body"><div class="lvt-assign"><div class="main"><form class="d5-card" id="lvtLiveGo"><p class="d5-lead">What to ask</p>' +
       '<label class="lv-field" style="margin-top:12px"><span>Questions from</span><select class="lv-in" id="lvtLiveSrc">' + (wt.length ? '<option value="weak">Your class’s weakest topics (' + esc(wt.map(function(t){ return D.topics[t].title; }).join(', ')) + ')</option>' : '') +
       '<option value="mine"' + (L.source === 'mine' ? ' selected' : '') + '>Your own questions</option>' + opts + '</select></label>' +
@@ -1483,7 +1523,7 @@
       var e = QE || { id: null, topic: '', q: '', options: ['', '', '', ''], correct: 0, why: '' };
       var list = qs.map(function(x){ return '<div class="lvt-qi"><div><p class="lv-kick">' + esc(x.topic && D.topics[x.topic] ? topicName(x.topic) : 'No topic') + '</p><p class="stem">' + esc(x.q) + '</p><ol class="tm-qo">' + x.options.map(function(o, i){ return '<li' + (i === x.correct ? ' class="ok"' : '') + '>' + esc(o) + '</li>'; }).join('') + '</ol></div>' +
         '<div class="lv-btns" style="align-self:start"><button class="lp-btn sm ghost" type="button" data-editq="' + esc(x.id) + '">Edit</button><button class="lp-btn sm ghost" type="button" data-delq="' + esc(x.id) + '">Delete</button></div></div>'; }).join('');
-      var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], ['Your questions']]), issue: classIssue(), title: 'Your questions',
+      var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], ['Your questions']]), title: 'Your questions',
         lede: plural(qs.length, 'question') + ' in your ' + esc(course().name) + ' bank &middot; add them to assignments, print them or ask them live &middot; only you and the classes you assign see them' });
       html += '<div class="xshell lap tm-body"><div class="lvt-assign"><div class="main">' + (list ? '<div class="d5-card lvt-list">' + list + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No questions yet</p><p class="d5-mut">Write the first one on the right.</p></div>') + '</div>' +
         '<aside class="side"><form class="d5-card" id="lvtQForm"><p class="d5-lead">' + (e.id ? 'Edit question' : 'New question') + '</p>' +
@@ -1525,7 +1565,7 @@
     if(a.kind === 'exam') topics = S.cur.topics.filter(function(t){ return (a.spec.unit ? t.unit === a.spec.unit : bandUnits().indexOf(t.unit) !== -1) && t.built !== false; }).map(function(t){ return t.id; });
     if(!PR.n || PR.id !== id){ PR = { id: id, n: Math.min(40, a.kind === 'practice' ? a.spec.count || 20 : 20), key: true, version: 'A' }; }
     var units = topics.map(function(t){ var x = D.topics[t]; return x ? (x.bank || x.unit) : null; }).filter(function(v, i, arr){ return v && arr.indexOf(v) === i; });
-    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Print']]), issue: classIssue(), title: 'Print worksheet', lede: esc(a.title) }) +
+    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title), '#a/' + a.id], ['Print']]), title: 'Print worksheet', lede: esc(a.title) }) +
       '<div class="xshell lap tm-body"><div class="d5-card tm-noprint"><div class="lv-grid3"><label class="lv-field"><span>Questions</span><input class="lv-in" type="number" id="lvtPrN" min="1" max="60" value="' + PR.n + '"></label>' +
       '<label class="lv-field"><span>Version</span><select class="lv-in" id="lvtPrV"><option' + (PR.version === 'A' ? ' selected' : '') + '>A</option><option' + (PR.version === 'B' ? ' selected' : '') + '>B</option></select></label>' +
       '<label class="lvt-check" style="align-self:end"><input type="checkbox" id="lvtPrK"' + (PR.key ? ' checked' : '') + '> Answer key on its own page</label></div>' +
@@ -1575,7 +1615,7 @@
   function deptHref(){ return DEMO ? '/teach/?demo=1&dept=1' : '/teach/?dept=1'; }
   function viewDept(){
     call('teach_dept_view').then(function(d){
-      var html = sband({ crumbs: [DEMO ? ['Sample class', '/teach/?demo=1'] : YOURS, ['Department']], issue: 'LevlPrep &middot; For teachers', title: 'Your department', lede: d ? esc(d.name) : 'See how every shared class is doing.' });
+      var html = sband({ crumbs: [DEMO ? ['Sample class', '/teach/?demo=1'] : YOURS, ['Department']], title: 'Your department', lede: d ? esc(d.name) : 'See how every shared class is doing.' });
       if(!d){
         html += '<div class="xshell lap tm-body"><div class="lv-grid2"><form class="d5-card" id="lvtDeptNew"><p class="d5-lead">Start a department</p><p class="d5-mut">For a department head or a team of teachers. You get a code to give the others.</p>' +
           '<label class="lv-field" style="margin-top:12px"><span>Department name</span><input class="lv-in" id="lvtDeptName" maxlength="80" placeholder="Lincoln High Science" required></label><button class="lp-btn gold sm" type="submit">Make the department</button></form>' +
@@ -1701,7 +1741,7 @@
     else if(t.hasAttribute('data-pickq')){ readForm(); var pq = t.getAttribute('data-pickq'); B.pick = t.checked ? B.pick.concat([pq]) : B.pick.filter(function(x){ return x !== pq; }); drawAssign(); }
     else if(t.id === 'lvtTries'){ readForm(); drawAssign(); }
     else if(t.hasAttribute('data-also')){ readForm(); var ac = t.getAttribute('data-also'); B.also = t.checked ? B.also.concat([ac]) : B.also.filter(function(x){ return x !== ac; }); drawAssign(); }
-    else if(t.id === 'lvtUnit' || t.id === 'lvtFrq' || t.id === 'lvtCount' || t.id === 'lvtDue' || t.id === 'lvtTime' || t.id === 'lvtMin' || t.id === 'lvtLate' || t.id === 'lvtGLate' || t.id === 'lvtPts' || t.id === 'lvtDraw'){ readForm(); drawAssign(); }
+    else if(t.id === 'lvtUnit' || t.id === 'lvtFrq' || t.id === 'lvtCount' || t.id === 'lvtDue' || t.id === 'lvtTime' || t.id === 'lvtMin' || t.id === 'lvtLate' || t.id === 'lvtGLate' || t.id === 'lvtPts' || t.id === 'lvtDraw'){ readForm(); redrawAssign(); }
   });
   document.addEventListener('submit', function(e){
     var id = e.target.id;
@@ -1749,7 +1789,7 @@
   }
   window.addEventListener('hashchange', route);
 
-  function fail(text){ render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Not available', lede: esc(text.charAt(0).toUpperCase() + text.slice(1)) + '.', ctas: '<a class="btn-chan" href="/teach/">Your classes</a>' }) + '<div style="height:60px"></div>')); }
+  function fail(text){ render(frame(sband({ title: 'Not available', lede: esc(text.charAt(0).toUpperCase() + text.slice(1)) + '.', ctas: '<a class="btn-chan" href="/teach/">Your classes</a>' }) + '<div style="height:60px"></div>')); }
   function start(){
     if(!S.user){ viewSignedOut(); return; }
     call('teach_profile').then(function(p){
