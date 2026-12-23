@@ -526,3 +526,49 @@ opportunities, both named in "?"; the definitions of refugee, asylum seeker and 
 follow CED 2.11 in our words (please check against the CED). "?" mentions reverse hierarchical diffusion as a term
 some sources use (not drawn). The mixed drill now also draws relocation then contagious (movers carry the trait to
 one or two far cities, then it spreads around those, while the places by the hearth never get it).
+
+## hug-lean2-v2: Model studio cases and Map reader projections (tools v2, 2026-12-23)
+
+Model studio's "Where it fails" step and its Explore lens rest on real, dated cases written from memory (no live
+source was opened in this build). Each case is meant to break exactly one of the model's four assumptions; please
+check the facts and that no second assumption is also broken:
+- von Thünen: roses from Lake Naivasha, Kenya, flown to Dutch auctions (more than 6,000 km); the Explore real place is
+  Montevideo, Uruguay, from a 1973 study that found rough rings (E. Griffin, Geographical Review, from memory).
+- Burgess: Chicago and Lake Michigan (half rings); Los Angeles' many centers; Lima's edge settlements from the 1950s;
+  Detroit's car suburbs after 1950.
+- Hoyt: Chicago in the 1930s (wealthy along the lakeshore, industry along rail lines); Paris (wealthy center, poorer
+  suburbs at the edge, a common critique); Houston's several job centers.
+- Multiple nuclei: Los Angeles (downtown, port, Century City); Tysons, Virginia, as an edge city from the 1960s.
+- Latin American city: Mexico City's Paseo de la Reforma as the spine; Rio's Rocinha beside wealthy districts;
+  São Paulo's offices moving to Avenida Paulista and farther southwest.
+- African city: Johannesburg (grid CBD, mine belt, Soweto beyond the edge); Lagos' several business districts
+  (Lagos Island, Victoria Island, Ikeja); Kibera about 5 km from Nairobi's center.
+- Southeast Asian city: Jakarta (Kota and Glodok); Singapore's public housing and squatter areas cleared by the
+  1980s; Bangkok's offices along Sukhumvit Road.
+- Central place: the Noordoostpolder (Emmeloord and its villages; village shops closing as cars spread); the Swiss
+  Alps' valley towns.
+- Weber: smelting at Chuquicamata, Chile; chips shipped by air from Taiwan; US state tax breaks for car and battery
+  plants in the 2010s and 2020s.
+- Gravity: Toronto and Montreal (about 500 km); Seoul and Pyongyang (about 195 km, closed border); Vatican City (about
+  800 residents, millions of visitors).
+- Ravenstein: England's 1881 census; Syrians fleeing from 2011; Kerala to the Gulf since the 1970s; more than 700,000
+  Rohingya to Bangladesh in 2017.
+- Rostow: South Korea as a take-off example; Ghana and colonial trade ties (a critique, attributed); Bhutan's Gross
+  National Happiness; Qatar's oil and gas.
+- World system: Shanghai and rural Guizhou; North Korea's small trade; South Korea "often classed as" periphery in
+  the 1950s and core today (a critique that tiers change slowly is attributed to critics).
+- Demographic transition: Japan's deaths above births since the mid 2000s; Bangladesh's fertility from more than 6
+  to about 2 while mostly rural.
+- Epidemiologic transition: COVID-19 in 2020 and 2021; HIV/AIDS in Southern Africa; US county life expectancy gaps of
+  more than ten years; Japan's life expectancy about 84 (2023).
+Points of judgment: "Medicine, not daily life, decides the stage" and "Countries change tier only slowly" are
+assumptions as critics frame them, not as the authors wrote them; "Most people travel by foot, tram or train" is
+the Burgess model's period setting, used as an assumption. The cities in Explore and in "Read the map" are drawn as
+the model expects (not maps of the real places), and the real place is only named on the picture.
+
+Map reader: the projections are computed, not drawn by hand (Natural Earth outlines turned back from Equal Earth).
+Africa is about 14 times Greenland on the equal-area base (checked against 30.37 and 2.17 million km²); Mercator draws
+them about equal; Robinson uses its published table. The badges' words (Mercator keeps shape and compass direction,
+Gall-Peters keeps area, Robinson a compromise, the polar azimuthal equidistant map true distance and direction from
+the pole only) follow standard cartography texts; "Robinson keeps nothing exactly" is a simplification for students.
+The "data at the right scale" drill uses invented values on the world, Country A and the invented metro area.

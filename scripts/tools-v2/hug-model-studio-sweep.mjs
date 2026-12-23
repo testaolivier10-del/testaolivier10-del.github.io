@@ -13,7 +13,7 @@ const agreeSrc = `window.__agree = function(){
   const cz = document.querySelector('.msx .tk2-cause').innerText.replace(/\\s+/g, ' ');
   const pills = [...document.querySelectorAll('.msx-labs .msx-pill text')].map(t => t.textContent);
   const at = Math.round(s.t), rest = Math.abs(s.t - at) < 0.02;
-  const o1 = +document.querySelector('.msx-o1').getAttribute('opacity'), o2 = +document.querySelector('.msx-o2').getAttribute('opacity');
+  const o1 = +document.querySelector('svg.msx-o1').getAttribute('opacity'), o2 = +document.querySelector('svg.msx-o2').getAttribute('opacity');
   if (Math.abs(o1 - Math.max(0, 1 - Math.abs(s.t - 1))) > 0.011) out.push('real place layer at ' + o1 + ' for t ' + s.t);
   if (Math.abs(o2 - Math.max(0, Math.min(1, s.t - 1))) > 0.011) out.push('fails layer at ' + o2 + ' for t ' + s.t);
   if (!document.querySelector('.msx-pickbtn').textContent.includes(window.__msxShort[c.id])) out.push('picker does not name ' + c.id);
@@ -28,7 +28,7 @@ const agreeSrc = `window.__agree = function(){
   const zones = window.__msxZoneNames(c.id), extra = pills.filter(p => !tags.includes(p) && ![x.fit.place, x.fit.note, x.fail.place, x.fail.note].includes(p));
   extra.forEach(p => { if (!zones.includes(p)) out.push('a label names no zone: ' + p); });
   if (at < 2 && zones.length && extra.length < Math.min(3, zones.length)) out.push('zone labels missing: ' + extra.length);
-  if (c.id === 'hoyt') { const r = document.querySelector('.msx-rot').style.transform; if (!r.includes(at >= 1 ? '180deg' : '0deg')) out.push('Hoyt turned ' + r + ' at stop ' + at); }
+  if (c.id === 'hoyt') { const r = document.querySelector('svg.msx-pic').style.transform || 'rotate(0deg)'; if (!r.includes(at >= 1 ? '180deg' : '0deg')) out.push('Hoyt turned ' + r + ' at stop ' + at); }
   return { out, n: 10 };
 };
 window.__msxShort = { dtm: 'Demographic transition', epidemiological: 'Epidemiologic transition', ravenstein: 'Ravenstein', 'von-thunen': 'Von Thünen', burgess: 'Burgess', hoyt: 'Hoyt', 'multiple-nuclei': 'Multiple nuclei', 'latin-american': 'Latin American', african: 'African', 'southeast-asian': 'Southeast Asian', 'central-place': 'Central place', gravity: 'Gravity', rostow: 'Rostow', 'world-system': 'World system', 'least-cost': 'Weber' };

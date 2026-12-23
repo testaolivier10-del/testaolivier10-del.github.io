@@ -50,7 +50,7 @@ for (const p of ['mercator', 'robinson', 'peters', 'azimuthal']) states.push(T({
 states.push(T({ tab: 'proj', proj: 'azimuthal', take: true }, 'p-take'));
 states.push(T({ tab: 'breaks', totals: false, breaks: [20, 40, 60], take: false }, 'b-even'), T({ breaks: [10, 30, 45] }, 'b-moved'), T({ breaks: [5, 8, 12] }, 'b-low'),
   T({ totals: true, breaks: [200, 400, 600], take: false }, 'b-totals'), T({ totals: true, breaks: [200, 400, 600], take: true }, 'b-take'), T({ tab: 'types', type: 'choropleth', totals: false, take: false }, 'back'));
-const fitNeed = `const s = window.__mrx.S(); return s.tab === 'breaks' ? { 'break knob': document.querySelector('.mrx .tk2-handle .tk2-knob'), 'map': document.querySelector('.mrx-mid .mrx-ch') } : { 'cards': document.querySelector('.mrx-card:last-child'), 'map': document.querySelector('.mrx-mid path, .mrx-mid g') };`;
+const fitNeed = `const s = window.__mrx.S(); return s.tab === 'breaks' ? { 'break knob': document.querySelector('.mrx .tk2-handle .tk2-knob'), 'map': document.querySelector('.mrx-mid .mrx-ch') } : { 'cards': document.querySelector('.mrx-card:last-child'), 'map': document.querySelector('.mrx-prov path, .mrx-land') };`;
 async function after(page, o) {
   const out = []; let n = 0;
   await page.evaluate(() => window.__mrx.set({ tab: 'types', type: 'choropleth', take: false })); await page.waitForTimeout(300);

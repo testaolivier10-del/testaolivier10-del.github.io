@@ -679,7 +679,7 @@
   }
   // Equal ground circles (each 1,000 km across) on a grid of latitudes and longitudes, kept inside the base.
   var TISSOT = []; [-40, -15, 15, 40, 62].forEach(function(lat){ [-150, -90, -30, 30, 90, 150].forEach(function(lon){ TISSOT.push([lat, lon]); }); });
-  function tissot(){ return TISSOT.map(function(c){ return { lat: c[0], lon: c[1], ring: circleLL(c[0], c[1], 500, 40) }; }); }
+  function tissot(){ return TISSOT.map(function(c){ return { lat: c[0], lon: c[1], ring: circleLL(c[0], c[1], 500, 28) }; }); }
   // The shortest route on the globe (a great circle), n points from a to b ([lat, lon] each).
   function greatCircle(a, b, n){
     var p1 = a[0] * D2R, l1 = a[1] * D2R, p2 = b[0] * D2R, l2 = b[1] * D2R;
@@ -704,8 +704,8 @@
   function pathOf(pts, F, close){ return pts.length ? 'M' + pts.map(function(p){ var q = F.P(p); return q[0] + ' ' + q[1]; }).join('L') + (close ? 'Z' : '') : ''; }
   function graticule(pid){
     var out = [];
-    for(var lon = -180; lon <= 180; lon += 30){ var l = []; for(var lat = -58; lat <= 84; lat += 2) l.push(project(pid, lon, lat)); out.push(l); }
-    [-30, 0, 30, 60].forEach(function(lat){ var l = []; for(var lon2 = -180; lon2 <= 180; lon2 += 3) l.push(project(pid, lon2, lat)); out.push(l); });
+    for(var lon = -180; lon <= 180; lon += 30){ var l = []; for(var lat = -58; lat <= 84; lat += 4) l.push(project(pid, lon, lat)); out.push(l); }
+    [-30, 0, 30, 60].forEach(function(lat){ var l = []; for(var lon2 = -180; lon2 <= 180; lon2 += 6) l.push(project(pid, lon2, lat)); out.push(l); });
     return out;
   }
   /* The world on one projection as an svg (the drill figure; Explore draws its own so it can morph).

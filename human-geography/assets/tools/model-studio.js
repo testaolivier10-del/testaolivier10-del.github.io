@@ -174,9 +174,13 @@
     var head = K.head({ purpose: 'A model is a simple picture; real places bend it', how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'msx-scene';
-    sceneBox.innerHTML = '<svg class="msx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Model studio picture" data-ls-text="keep"><g class="msx-bg"></g><g class="msx-pic"></g><g class="msx-o1"></g><g class="msx-o2"></g><g class="msx-labs"></g></svg><div class="msx-fade" aria-hidden="true"></div>';
+    // five stacked layers of one size: the paper and the lens track; the drawn model (its own layer, so a city can turn
+    // as one piece); the real place; the failing case; the words. The real place and the case fade as whole layers.
+    var LAY = '<svg class="msx-svg msx-layer {c}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-ls-text="keep"><g></g></svg>';
+    sceneBox.innerHTML = '<svg class="msx-svg msx-main" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Model studio picture" data-ls-text="keep"><g class="msx-bg"></g></svg>' + LAY.replace('{c}', 'msx-pic') + LAY.replace('{c}', 'msx-o1') + LAY.replace('{c}', 'msx-o2') + LAY.replace('{c}', 'msx-labs') + '<div class="msx-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.msx-bg'), gPic = svg.querySelector('.msx-pic'), gO1 = svg.querySelector('.msx-o1'), gO2 = svg.querySelector('.msx-o2'), gLab = svg.querySelector('.msx-labs'), fade = sceneBox.querySelector('.msx-fade');
+    var svg = sceneBox.querySelector('.msx-main'), gBg = svg.querySelector('.msx-bg'), sPic = sceneBox.querySelector('svg.msx-pic'), sO1 = sceneBox.querySelector('svg.msx-o1'), sO2 = sceneBox.querySelector('svg.msx-o2'), sLab = sceneBox.querySelector('svg.msx-labs');
+    var gPic = sPic.firstChild, gO1 = sO1.firstChild, gO2 = sO2.firstChild, gLab = sLab.firstChild, fade = sceneBox.querySelector('.msx-fade'), LAYERS = [svg, sPic, sO1, sO2, sLab];
     var layer = K.layer(sceneBox);
     // the model picker: a button on the picture, and the shelf it opens
     var pickBtn = document.createElement('button'); pickBtn.type = 'button'; pickBtn.className = 'msx-pickbtn'; pickBtn.setAttribute('aria-haspopup', 'true'); pickBtn.setAttribute('aria-expanded', 'false');
@@ -241,7 +245,7 @@
       if(!force && W === lastW && Math.abs(availH(W <= 640) - lastH) < 8) return;
       stopAnim();
       G = geo(W); lastW = W; lastH = availH(W <= 640);
-      sceneBox.style.height = G.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H);
+      sceneBox.style.height = G.H + 'px'; LAYERS.forEach(function(e){ e.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); });
       placeControls(); draw(); cueL.place();
     }
     function stopAnim(){ cancelAnimationFrame(raf); raf = 0; busyUntil = 0; }
@@ -269,14 +273,16 @@
       gBg.innerHTML = '<rect class="msx-paper" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/><path class="msx-track" d="M' + n1(g.track[0]) + ' ' + n1(g.track[1]) + 'H' + n1(g.track[2]) + '"/>' + [0, 1, 2].map(function(i){ var xx = g.track[0] + (g.track[2] - g.track[0]) * i / 2; return '<circle class="msx-stopdot" cx="' + n1(xx) + '" cy="' + n1(g.track[1]) + '" r="5"/>'; }).join('');
       EL = {};
       var D = POLAR[id] ? drawPolar(id) : (DRAW[id] || DRAW.chart)(id);
-      var clip = '<clipPath id="msx-pclip"><rect x="' + n1(g.pic.x) + '" y="' + n1(g.pic.y) + '" width="' + n1(g.pic.w) + '" height="' + n1(g.pic.h) + '" rx="10"/></clipPath>';
-      gPic.innerHTML = clip + '<g clip-path="url(#msx-pclip)">' + D.base + '</g>'; gO1.innerHTML = '<g clip-path="url(#msx-pclip)">' + (D.o1 || '') + '</g>'; gO2.innerHTML = '<g clip-path="url(#msx-pclip)">' + (D.o2 || '') + '</g>';
-      EL.D = D; EL.move1 = gO1.querySelector('.msx-slide'); EL.rot = gPic.querySelector('.msx-rot');
+      var clip = function(k){ return '<clipPath id="msx-pclip' + k + '"><rect x="' + n1(g.pic.x) + '" y="' + n1(g.pic.y) + '" width="' + n1(g.pic.w) + '" height="' + n1(g.pic.h) + '" rx="10"/></clipPath>'; };
+      // a turning city is not clipped (it stays inside its circle); the layers over it are
+      gPic.innerHTML = id === 'hoyt' ? D.base : clip(0) + '<g clip-path="url(#msx-pclip0)">' + D.base + '</g>'; gO1.innerHTML = clip(1) + '<g clip-path="url(#msx-pclip1)">' + (D.o1 || '') + '</g>'; gO2.innerHTML = clip(2) + '<g clip-path="url(#msx-pclip2)">' + (D.o2 || '') + '</g>';
+      EL.D = D; EL.move1 = gO1.querySelector('.msx-slide'); EL.rot = id === 'hoyt';
+      sPic.style.transformOrigin = n1(100 * D.C.cx / g.W) + '% ' + n1(100 * D.C.cy / g.H) + '%'; sPic.style.transform = '';
       paint();
     }
     function drawPolar(id){
       var C = circ(), Z = MS.zones(id, {}), x = X(), o = {}, base = '';
-      base += '<g class="msx-rot" style="transform-origin:' + n1(C.cx) + 'px ' + n1(C.cy) + 'px">' + (id === 'von-thunen' ? '<rect class="msx-plain" x="' + n1(C.cx - C.R * 1.3) + '" y="' + n1(C.cy - C.R * 1.3) + '" width="' + n1(C.R * 2.6) + '" height="' + n1(C.R * 2.6) + '" rx="18"/>' : '') + MS.sceneSvg(id, { cx: C.cx, cy: C.cy, R: C.R, seed: 5 }) + '</g>';
+      base += '<g class="msx-rot">' + (id === 'von-thunen' ? '<rect class="msx-plain" x="' + n1(C.cx - C.R * 1.3) + '" y="' + n1(C.cy - C.R * 1.3) + '" width="' + n1(C.R * 2.6) + '" height="' + n1(C.R * 2.6) + '" rx="18"/>' : '') + MS.sceneSvg(id, { cx: C.cx, cy: C.cy, R: C.R, seed: 5 }) + '</g>';
       var R = C.R, cx = C.cx, cy = C.cy, f = function(v){ return n1(v); };
       var o1 = '', o2 = '';
       if(id === 'von-thunen'){
@@ -427,6 +433,7 @@
       }
       var o1 = dtm ? ['1750', '1800', '1880', '1950'].map(function(yr, i){ return '<path class="msx-year" d="M' + n1(x0 + i * sw) + ' ' + n1(y0) + 'V' + n1(y1) + '"/>'; }).join('') : '<circle class="msx-here" cx="' + n1(X0(0.88)) + '" cy="' + n1(Y(0.1)) + '" r="7"/>';
       var o2 = dtm ? '<rect class="msx-hot" x="' + n1(x0 + 4 * sw) + '" y="' + n1(y0) + '" width="' + n1(sw) + '" height="' + n1(y1 - y0) + '"/>' : '<path class="msx-bump" d="M' + n1(X0(0.82)) + ' ' + n1(Y(inf(0.82))) + 'Q' + n1(X0(0.9)) + ' ' + n1(Y(0.42)) + ' ' + n1(X0(0.98)) + ' ' + n1(Y(inf(0.98))) + '"/>';
+      lab.push({ p: [x0 + 70, y0 + 14], t: dtm ? 'Rate per 1,000' : 'Share of deaths' });
       return { base: o, o1: o1, o2: o2, zl: zl.concat(lab), p1: [B.x + B.w * 0.5, B.y + 24], p2: [x0 + (dtm ? 4.5 : 3.5) * sw, y0 + 40], C: { cx: B.x + B.w / 2, cy: B.y + B.h / 2, R: B.h / 2 } };
     };
 
@@ -434,10 +441,10 @@
     function paint(){
       if(!G || !EL.D) return;
       var t = st.t, a1 = clamp(1 - Math.abs(t - 1), 0, 1), a2 = clamp(t - 1, 0, 1), D = EL.D, x = X(), id = st.model;
-      gO1.setAttribute('opacity', n1(a1 * 100) / 100); gO2.setAttribute('opacity', n1(a2 * 100) / 100);
+      sO1.setAttribute('opacity', n1(a1 * 100) / 100); sO2.setAttribute('opacity', n1(a2 * 100) / 100); sO1.style.opacity = n1(a1 * 100) / 100; sO2.style.opacity = n1(a2 * 100) / 100;
       // the real place moves in as the lens reaches it: water slides, a city turns to its site
       if(EL.move1){ var C = D.C; EL.move1.setAttribute('transform', 'translate(' + n1((1 - Math.min(1, t)) * C.R * (id === 'von-thunen' ? 0 : 1.3)) + ' ' + n1((1 - Math.min(1, t)) * C.R * (id === 'von-thunen' ? 1.3 : 0)) + ')'); }
-      if(EL.rot && id === 'hoyt') EL.rot.style.transform = 'rotate(' + n1(180 * Math.min(1, t)) + 'deg)';
+      if(EL.rot) sPic.style.transform = 'rotate(' + n1(180 * Math.min(1, t)) + 'deg)';
       var at = Math.round(t), rest = Math.abs(t - at) < 0.02 && !raf;
       var boxes = [], o = [], f = G.f;
       lens.el.classList.toggle('is-moving', !rest);

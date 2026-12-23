@@ -86,9 +86,13 @@
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'mrx-scene';
-    sceneBox.innerHTML = '<svg class="mrx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map reader picture" data-ls-text="keep"><defs><clipPath id="mrx-clip"><rect x="0" y="0" width="10" height="10"/></clipPath></defs><g class="mrx-bg"></g><g class="mrx-mid"></g><g class="mrx-top"></g></svg><div class="mrx-fade" aria-hidden="true"></div><p class="mrx-load">Loading the map…</p>';
+    sceneBox.innerHTML = '<svg class="mrx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map reader picture" data-ls-text="keep"><defs><clipPath id="mrx-clip"><rect x="0" y="0" width="10" height="10"/></clipPath></defs><g class="mrx-bg"></g><g class="mrx-mid"></g></svg>' + TYPES.map(function(t){ return '<svg class="mrx-svg mrx-layer mrx-kind is-' + t + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" opacity="0"></svg>'; }).join('') + '<canvas class="mrx-cv" aria-hidden="true"></canvas><svg class="mrx-svg mrx-layer mrx-topsvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-ls-text="keep"><g class="mrx-top"></g></svg><div class="mrx-fade" aria-hidden="true"></div><p class="mrx-load">Loading the map…</p>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.mrx-bg'), gMid = svg.querySelector('.mrx-mid'), gTop = svg.querySelector('.mrx-top'), fade = sceneBox.querySelector('.mrx-fade'), clipR = svg.querySelector('#mrx-clip rect');
+    // layers of one size: the paper, the map and its cards; one layer per kind of map (a change of kind fades whole
+    // layers, which the browser does cheaply); the canvas for gliding outlines; the words on top
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.mrx-bg'), gMid = svg.querySelector('.mrx-mid'), gTop = sceneBox.querySelector('.mrx-top'), fade = sceneBox.querySelector('.mrx-fade'), clipR = svg.querySelector('#mrx-clip rect');
+    var KL = {}; [].forEach.call(sceneBox.querySelectorAll('svg.mrx-kind'), function(e){ KL[[].filter.call(e.classList, function(c){ return c.indexOf('is-') === 0; })[0].slice(3)] = e; });
+    var ALL = [svg].concat([].slice.call(sceneBox.querySelectorAll('svg.mrx-layer')));
     var layer = K.layer(sceneBox);
     var cardsEl = document.createElement('div'); cardsEl.className = 'mrx-cards'; cardsEl.setAttribute('role', 'group'); layer.el.appendChild(cardsEl);
     var togEl = document.createElement('div'); togEl.className = 'mrx-togs'; togEl.setAttribute('role', 'group'); togEl.setAttribute('aria-label', 'Class breaks: presets and the data');
@@ -273,7 +277,8 @@
       var k = g.k, P = g.P;
       // each kind is its own group, faded in or out by the change
       EL.g = {};
-      TYPES.forEach(function(t){ EL.g[t] = mk('g', 'mrx-kind is-' + t, { opacity: t === st.type ? 1 : 0 }); gMid.appendChild(EL.g[t]); });
+      // only the kind on show is a layer; a change shows the two kinds it fades between
+      TYPES.forEach(function(t){ EL.g[t] = KL[t]; KL[t].setAttribute('opacity', t === st.type ? 1 : 0); KL[t].style.display = t === st.type ? '' : 'none'; });
       // reference: names, rivers, the capital
       EL.g.reference.innerHTML = scenery() + (function(){ var c = cOf('capital'), p = P(c[0] + 12, c[1] - 6); return '<path class="mrx-star" d="' + star(p[0], p[1], 7 * Math.max(1, k)) + '"/>'; })();
       // choropleth: provinces shaded by density class
@@ -346,7 +351,7 @@
       seen[to] = 1;
       EL.labs.innerHTML = ''; markCards(to);
       cause.set([{ t: SHORT[to], role: 'kind' }, { t: 'drawing…', role: 'show' }]);
-      var A = EL.g[from], B = EL.g[to];
+      var A = EL.g[from], B = EL.g[to]; A.style.display = ''; B.style.display = '';
       var sq = to === 'cartogram' ? [].slice.call(B.querySelectorAll('.mrx-sq')) : [], cir = to === 'symbol' ? [].slice.call(B.querySelectorAll('.mrx-sym')) : [], iso = to === 'isoline' ? [].slice.call(B.querySelectorAll('.mrx-iso')) : [];
       anim(700, function(e){
         A.setAttribute('opacity', n1(1 - e)); B.setAttribute('opacity', to === 'cartogram' || to === 'symbol' || to === 'isoline' ? 1 : n1(e));
@@ -355,7 +360,7 @@
         cir.forEach(function(c){ c.style.transform = 'scale(' + e.toFixed(3) + ')'; });
         iso.forEach(function(l){ l.style.strokeDasharray = '1'; l.style.strokeDashoffset = (1 - e).toFixed(3); });
       }, function(){
-        TYPES.forEach(function(t){ EL.g[t].setAttribute('opacity', t === to ? 1 : 0); });
+        TYPES.forEach(function(t){ EL.g[t].setAttribute('opacity', t === to ? 1 : 0); EL.g[t].style.display = t === to ? '' : 'none'; });
         sq.forEach(function(r){ r.style.transform = ''; }); cir.forEach(function(c){ c.style.transform = ''; }); iso.forEach(function(l){ l.style.strokeDasharray = ''; l.style.strokeDashoffset = ''; });
         if(to === 'cartogram') B.querySelector('.mrx-sheet').removeAttribute('opacity');
         st.take = Object.keys(seen).length >= 5;
@@ -395,7 +400,34 @@
       markCards(st.proj);
       labelsProj();
     }
+    /* While the outlines glide, the frames are painted on a canvas under the svg (thousands of points move each frame;
+       a canvas path is far cheaper than rebuilding 175 svg paths; it lies over the picture, which shows no words while
+     the outlines move); the svg takes over again with the final outlines. */
+    var CV = null;
+    function W0dpr(){ return G.W > 900 ? 0.6 : G.W > 640 ? 0.8 : 1; }
+    function cvFrame(A, B, e){
+      var cv = sceneBox.querySelector('.mrx-cv'); if(!cv) return false;
+      var dpr = W0dpr(), W = G.W, H = G.H;
+      if(!CV || CV.W !== W || CV.H !== H){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = '100%'; cv.style.height = '100%'; var cs = getComputedStyle(stage); CV = { W: W, H: H, c: cv.getContext('2d', { willReadFrequently: true }), land: cs.getPropertyValue('--mr-land').trim(), line: cs.getPropertyValue('--mr-line').trim(), green: cs.getPropertyValue('--mr-green').trim(), afr: cs.getPropertyValue('--mr-afr').trim(), tis: cs.getPropertyValue('--mr-tis').trim(), route: cs.getPropertyValue('--mr-route').trim(), sea: cs.getPropertyValue('--mr-sea').trim(), ink: cs.getPropertyValue('--mr-ink').trim() }; }
+      var c = CV.c; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      function lp(a, b, i){ return [a[i][0] + (b[i][0] - a[i][0]) * e, a[i][1] + (b[i][1] - a[i][1]) * e]; }
+      function ring(a, b, close){ for(var i = 0; i < a.length; i++){ var q = lp(a, b, i); if(i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } if(close) c.closePath(); }
+      c.globalAlpha = 0.35; c.strokeStyle = CV.ink; c.lineWidth = 0.8; c.beginPath(); A.gr.forEach(function(l, i){ ring(l, B.gr[i]); }); c.stroke(); c.globalAlpha = 1;
+      [['rest', CV.land], ['afr', 'color-mix'], ['green', 'color-mix']].forEach(function(gp){
+        c.beginPath();
+        WORLD.forEach(function(f, i){ var g2 = f.id === GREEN ? 'green' : AFR[f.id] ? 'afr' : 'rest'; if(g2 !== gp[0]) return; A.W[i].forEach(function(q, j){ ring(q, B.W[i][j], true); }); });
+        c.fillStyle = gp[0] === 'rest' ? CV.land : gp[0] === 'afr' ? CV.afr : CV.green; c.globalAlpha = gp[0] === 'rest' ? 1 : gp[0] === 'afr' ? 0.55 : 0.8; c.fill(); c.globalAlpha = 1;
+        c.strokeStyle = CV.line; c.lineWidth = 0.6; c.stroke();
+      });
+      c.fillStyle = CV.tis; c.globalAlpha = 0.6; c.beginPath(); A.tis.forEach(function(t, i){ ring(t, B.tis[i], true); }); c.fill(); c.globalAlpha = 1;
+      c.strokeStyle = CV.route; c.lineWidth = 3; c.beginPath(); ring(A.route, B.route); c.stroke();
+      return true;
+    }
     function setProj(A, B, e){
+      var moving = e > 0 && e < 1 && A !== B, vis = moving ? 'hidden' : '', top = sceneBox.querySelector('.mrx-topsvg');
+      if(gMid.style.visibility !== vis){ gMid.style.visibility = vis; top.style.display = moving ? 'none' : ''; }
+      if(moving && cvFrame(A, B, e)){ EL.cur = null; return; }
+      var cvv = sceneBox.querySelector('.mrx-cv'); if(cvv && CV) CV.c.clearRect(0, 0, CV.W, CV.H);
       var c = e >= 1 ? B.clip : A.clip.r != null && B.clip.r != null ? B.clip : null;
       var ocean = '';
       if(e >= 1 || e <= 0){ var cc = e >= 1 ? B.clip : A.clip; ocean = cc.r != null ? 'M' + n1(cc.cx - cc.r) + ' ' + n1(cc.cy) + 'a' + n1(cc.r) + ' ' + n1(cc.r) + ' 0 1 0 ' + n1(2 * cc.r) + ' 0a' + n1(cc.r) + ' ' + n1(cc.r) + ' 0 1 0 ' + n1(-2 * cc.r) + ' 0Z' : 'M' + n1(cc.x) + ' ' + n1(cc.y) + 'h' + n1(cc.w) + 'v' + n1(cc.h) + 'h' + n1(-cc.w) + 'Z'; }
@@ -516,7 +548,8 @@
       if(!force && W === lastW && G && G.tab === st.tab && Math.abs(availH(W <= 640) - lastH) < 8) return;
       stopAnim();
       G = geo(W); G.tab = st.tab; lastW = W; lastH = availH(W <= 640);
-      sceneBox.style.height = G.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H);
+      sceneBox.style.height = G.H + 'px'; ALL.forEach(function(e){ e.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); });
+      if(st.tab !== 'types') TYPES.forEach(function(t){ KL[t].innerHTML = ''; KL[t].setAttribute('opacity', 0); KL[t].style.display = 'none'; });
       cardsEl.hidden = st.tab === 'breaks'; togEl.hidden = st.tab !== 'breaks';
       handles.forEach(function(h){ h.hide(st.tab !== 'breaks'); });
       if(st.tab === 'types') drawTypes(); else if(st.tab === 'proj') drawProj(); else drawBreaks();
@@ -553,7 +586,9 @@
     /* ---------------------------------------------------- start */
     function begin(){
       Promise.all([bases(['country-a', 'world'])]).then(function(r){
-        BASE = R.base('country-a'); WORLD = R.worldLL(); R.AFRICA.forEach(function(id){ AFR[id] = 1; });
+        // Explore glides every outline point on every frame, so it draws a lighter copy of the outlines: a point is kept
+        // only when it lies at least 1.1 degrees from the last kept one (the shapes stay; about two thirds of the points go)
+        BASE = R.base('country-a'); WORLD = R.worldLL().map(function(f){ return { id: f.id, name: f.name, rings: f.rings.map(function(q){ var out = [q[0]]; for(var i = 1; i < q.length - 1; i++){ var l = out[out.length - 1]; if(Math.abs(q[i][0] - l[0]) + Math.abs(q[i][1] - l[1]) >= 1.1) out.push(q[i]); } out.push(q[q.length - 1]); return out; }).filter(function(q){ return q.length >= 4; }) }; }); R.AFRICA.forEach(function(id){ AFR[id] = 1; });
         prep(); sceneBox.querySelector('.mrx-load').remove(); ready = true;
         layoutNow(true); refHtml();
         if(onScreen) cue.show();
@@ -572,7 +607,7 @@
 
     return {
       stage: stage, ref: ref,
-      shown: function(m){ onScreen = m === 'explore'; if(!onScreen){ stopAnim(); if(tour) tour.stop(); if(G){ if(st.tab === 'types'){ TYPES.forEach(function(t){ if(EL.g) EL.g[t].setAttribute('opacity', t === st.type ? 1 : 0); }); } } } else { layoutNow(true); if(ready) cue.show(); } },
+      shown: function(m){ onScreen = m === 'explore'; if(!onScreen){ stopAnim(); if(tour) tour.stop(); if(G){ if(st.tab === 'types'){ TYPES.forEach(function(t){ if(EL.g){ EL.g[t].setAttribute('opacity', t === st.type ? 1 : 0); EL.g[t].style.display = t === st.type ? '' : 'none'; } }); } } } else { layoutNow(true); if(ready) cue.show(); } },
       ready: function(s){ LS = s; layoutNow(true); }
     };
   }

@@ -746,7 +746,7 @@
     out.push('</g>');
     // textures: seeded spots inside each zone (a point counts for the top zone at it)
     var T = [];
-    var step = Math.max(7, R / 15), sz = Math.max(3.2, R / 34);
+    var step = Math.max(8, R / 12.5), sz = Math.max(3.4, R / 30);
     for(var gy = -R; gy <= R; gy += step) for(var gx = -R; gx <= R; gx += step){
       var jx = gx + (r() - 0.5) * step * 0.8, jy = gy + (r() - 0.5) * step * 0.8, ux = jx / R, uy = jy / R;
       if(ux * ux + uy * uy > 0.97 || (sea && uy > 0.72)) continue;
