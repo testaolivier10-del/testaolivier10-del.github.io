@@ -260,15 +260,17 @@
   }
   function changeClass(s0, s1){ var w = changeWords(s0, s1); return /still/.test(w) ? 'stays' : /no cell/.test(w) ? 'none' : /two,/.test(w) ? 'two' : 'moves'; }
   function genChange(r, ctx){
-    // what the policy does comes up evenly: the equilibrium stays, or it moves (rarely, it splits in two or vanishes)
-    var want = r() < 0.25 ? 'stays' : 'moves';
-    for(var t = 0; t < 4000; t++){
+    // what the policy does comes up evenly: the equilibrium stays, or moves to each of the other three cells
+    var want = r.int(0, 3);
+    for(var t = 0; t < 20000; t++){
       var s = makeAny(r, SHAPES_FOR.change, ctx), p = r.int(0, 1), d = MX().dominant(s, p);
       var k = d != null && r() < 0.8 ? d : r.int(0, 1), tax = r() < 0.6, amt = 5 * r.int(2, 8) * (tax ? -1 : 1);
       var s1 = with_(s, ['nash'], { change: { player: p, strategy: k, amount: amt } });
       if(MX().check(s1).length) continue;
-      var cl = changeClass(s, s1);
-      if(cl !== want && !(want === 'moves' && cl !== 'stays' && r() < 0.3)) continue;
+      var n0 = MX().nash(s)[0], n1 = MX().nash(s1);
+      if(n1.length !== 1) continue;
+      var others = [[0, 0], [0, 1], [1, 0], [1, 1]].filter(function(c){ return !same(c, n0); });
+      if(want === 0 ? !same(n1[0], n0) : !same(n1[0], others[want - 1])) continue;
       var o = r.int(0, 1), P0 = MX().payoffs(s), cell = p === 0 ? [k, o] : [o, k], old = P0[cell[0]][cell[1]][p], nw = old + amt, otherOld = P0[cell[0]][cell[1]][1 - p];
       var me = s.players[p];
       var mistakes = [
@@ -283,10 +285,8 @@
       for(var i = 0; i < 2; i++) for(var j = 0; j < 2; j++) if(!same([i, j], a0)) cands.push(WAS() + 'it moves to ' + cellName(s, [i, j]) + '.');
       cands.push(WAS() + 'no cell is one.');
       var tailOf = function(c){ return c.split('after the policy ')[1]; };
-      var wrong = M.shuffle(r, cands.filter(function(c){ return tailOf(c) !== tailOf(right); }));
-      // the stays option is always offered (a student must decide whether anything moved)
-      var st0 = cands[0]; if(tailOf(right) !== tailOf(st0)){ wrong = [st0].concat(wrong.filter(function(c){ return c !== st0; })); }
-      wrong = wrong.slice(0, 3);
+      // the four options are always the same four: it stays, or it moves to one of the three other cells
+      var wrong = cands.slice(0, 4).filter(function(c){ return tailOf(c) !== tailOf(right); });
       var A1 = analyze(s1);
       var steps = [
         { key: 'payoff', kind: 'num', practice: '3.A', label: 'What is ' + me.name + '’s payoff in ' + cellName(s, cell) + ' after the ' + (tax ? 'tax' : 'subsidy') + ' (thousands of dollars)?', cell: M.cell(nw, 0.001, mistakes, 0.01), unit: 'thousand dollars' },

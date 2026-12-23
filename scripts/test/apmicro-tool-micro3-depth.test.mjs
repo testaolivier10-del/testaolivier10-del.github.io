@@ -19,7 +19,7 @@ import { hits, uniqueWords } from '../lib/apmicro-tool-checks/_patterns.mjs';
 
 const plain = s => String(s).replace(/<[^>]+>/g, '');
 // Seeds per tool: game lab's generators search for games of a wanted shape (slower), graph studio's are quick.
-const SEEDS = { 'game-lab': +(process.env.GL_N || 800), 'graph-studio': 1500 };
+const SEEDS = { 'game-lab': +(process.env.GL_N || 800), 'graph-studio': +(process.env.GS_N || 1500) };
 // [distinct problems, distinct answer sets(, distinct scenarios)], about 80% of what the seeds gave on 2026-12-23.
 export const FLOORS = {
   'game-lab': {},
@@ -45,11 +45,11 @@ function rateGuessers() {
     worst() { let w = { f: null, r: 0 }; for (const f in res) if (res[f].n && res[f].h / res[f].n > w.r) w = { f, r: res[f].h / res[f].n }; return w; }
   };
 }
-export function measure(slug) {
+export function measure(slug, only) {
   const D = JSON.parse(readFileSync(join(ROOT, 'microeconomics', 'data', 'tools', `${slug}.json`), 'utf8'));
   const N = SEEDS[slug];
   const { M, model } = runtime(slug), out = {};
-  for (const c of D.contexts) for (const t of (c.types || model.TYPES)) {
+  for (const c of D.contexts) for (const t of (c.types || model.TYPES)) { if (only && !only.includes(c.id)) continue;
     const probs = new Set(), ans = new Set(), scen = new Set(), pat = {}, uniq = {}, pos = {}, rate = {};
     for (let i = 0; i < N; i++) {
       const p = model.generate(M.rng(1000 + i * 7919), c, t, D);
@@ -62,6 +62,10 @@ export function measure(slug) {
         if (s.options.length < 3) continue;
         const a = pat[s.key] || (pat[s.key] = { n: 0, h: {} }); a.n++;
         for (const [k, v] of Object.entries(hits(s, plain(p.text) + ' ' + plain(s.label)))) a.h[k] = (a.h[k] || 0) + v;
+        // A reason step (Graph studio's check-n) asks for one fixed claim of its scenario: its keyed words are the claim
+        // itself, so the across-problem guessers would measure memory of the answer, not a pattern (as micro2's two
+        // fixed-claim steps); it faces every per-problem guesser above, and its wordings vary.
+        if (/^check-/.test(s.key)) continue;
         (uniq[s.key] || (uniq[s.key] = uniqueWords())).add(s);
         const rg = rate[s.key] || (rate[s.key] = rateGuessers()); if (i < N / 2) rg.learn(s); else rg.test(s);
       }
@@ -70,7 +74,7 @@ export function measure(slug) {
   }
   return out;
 }
-for (const slug of Object.keys(FLOORS)) {
+if (process.env.MEASURE_ONLY !== "1") for (const slug of Object.keys(FLOORS)) {
   test(`${slug}: every kind has a deep pool, and no pattern guesser finds its keys`, () => {
     const got = measure(slug);
     assert.deepEqual(Object.keys(got).sort(), Object.keys(FLOORS[slug]).sort(), 'every context and kind has a floor');
