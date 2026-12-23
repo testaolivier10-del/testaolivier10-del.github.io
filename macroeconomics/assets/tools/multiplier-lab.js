@@ -32,11 +32,9 @@
   function reduced(){ return T.reduced(); }
 
   T.mount('multiplier-lab', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'multiplier-lab',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+    T.kit2(app, { slug: 'multiplier-lab',
+      explore: function(host){ return explore(host, data); },
+      quiz: function(host){ quiz(host, data); } });
   });
 
   /* ------------------------------------------------------------ helpers */
@@ -163,218 +161,432 @@
     return '<svg class="ml-banks" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(aria) + '">' + defs + g.join('') + '</svg>';
   }
 
-  /* ============================================================ explore */
-  var POLICY = [
-    { value: 'G+', label: 'Purchases rise', kind: 'G', sign: 1 }, { value: 'G-', label: 'Purchases fall', kind: 'G', sign: -1 },
-    { value: 'T-', label: 'Tax cut', kind: 'T', sign: -1 }, { value: 'T+', label: 'Tax rise', kind: 'T', sign: 1 },
-    { value: 'BB', label: 'Purchases and taxes both rise', kind: 'BB', sign: 1 }
-  ];
+  /* ============================================================ explore (tools v2) */
+  /* Three tabs (docs/tools-v2-apmacro-multiplier-lab-brief.md), one stage, all of it drawn in one svg in CSS px:
+       Rounds       a street: the first person gets the new money (a stack of notes), keeps the MPS share in a jar at
+                    their feet and spends the MPC share at the next shop, and so on down the street, each stack
+                    smaller. The MPC knob is the split line on the first stack; the change (purchases, a tax cut,
+                    both) and its size sit on the picture. The banner adds the drawn rounds and the rest, so the
+                    numbers on screen add up to the printed total.
+       Close a gap  the Capitol's lever sets the change in purchases or taxes; AD on the AD-AS graph moves by the
+                    change times the multiplier; the gap meter closes exactly at gap / multiplier and overshoots past.
+       Money        banks along a street (limited reserves): the deposit lands in bank 1, the required share stays
+                    in its vault, the loan walks to the next bank; the reserve ratio knob is the line in the first
+                    vault. */
+  var MPCS = ML.MPCS, AMOUNTS = [10, 20, 40, 50, 100], RRS = ML.RRS;
+  var CHANGES = [{ value: 'G', label: 'Purchases rise', short: 'Purchases ↑' }, { value: 'T', label: 'Taxes cut', short: 'Tax cut' }, { value: 'BB', label: 'Both rise', short: 'Both ↑' }];
+  var SCNS = [{ value: 'cash', label: 'Cash deposit', short: 'Cash in' }, { value: 'buyBank', label: 'Fed buys from a bank', short: 'Fed buys' }, { value: 'buyPublic', label: 'Fed buys from the public', short: 'From public' }, { value: 'sellBank', label: 'Fed sells to a bank', short: 'Fed sells' }];
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function tx(x, y, t, cls, anchor, size){ return '<text x="' + f1(x) + '" y="' + f1(y) + '"' + (cls ? ' class="' + cls + '"' : '') + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(t) + '</text>'; }
+  function m2(v){ return Math.round(v * 100) / 100; }
+  function money(v, dp){ var a = Math.abs(v), s = dp === 0 ? Math.round(a).toLocaleString('en-US') : n(m2(a)); return (v < -1e-9 ? '−' : '') + '$' + s; }
+
   function explore(host, data){
-    var LS = null, live = {}, ctxs = data.contexts || [];
-    ctxs.forEach(function(c){ live[c.id] = 1; });
-    var views = [{ value: 'ripple', label: 'Multiplier', ok: live.spending }, { value: 'gap', label: 'Close a gap', ok: live.gap }, { value: 'money', label: 'Money', ok: live.money }].filter(function(v){ return v.ok; });
-    if(!views.length) views = [{ value: 'ripple', label: 'Multiplier' }];
-    var st = { view: views[0].value, mpc: 0.8, pol: 'G+', amt: 20, gkind: 'recessionary', gsize: 80, tool: 'G', change: 0, rr: 0.1, scn: 'buyBank', X: 1000, touched: false };
-    var cue = T.cue('Tap an MPC. Every round of spending changes, and so does the total.');
-    host.innerHTML = '<section class="bt-problem ml-card" aria-label="Multiplier explorer">' +
-      '<div class="ml-stage">' +
-        '<div class="ml-fig" data-v="ripple"><div class="ml-read"></div><div class="ml-barbox"></div></div>' +
-        '<div class="ml-fig" data-v="gap" hidden><div class="ml-gapgrid"><div class="ml-graph"></div><div class="ml-meter"></div></div></div>' +
-        '<div class="ml-fig" data-v="money" hidden><div class="ml-read"></div><div class="ml-barbox"></div><div class="ml-moneyrow"><div class="ml-tacct"></div><div class="ml-graph ml-mm"></div></div></div>' +
-      '</div>' +
-      '<div class="ml-ctl"></div><div class="ml-say"></div><div class="ml-det"></div><p class="sr-only ml-live"></p></section>';
-    var card = host.querySelector('.ml-card'), ctl = host.querySelector('.ml-ctl'), det = host.querySelector('.ml-det'), sayEl = host.querySelector('.ml-say');
-    card.insertBefore(cue.el, sayEl);
-    var figs = {}; host.querySelectorAll('.ml-fig').forEach(function(f){ figs[f.getAttribute('data-v')] = f; });
-    var say = T.announcer(host.querySelector('.ml-live'));
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
+    var K = window.LevlKit2;
+    if(!K) return { stage: host, shown: function(){} };
+    var ctxs = (data.contexts || []).map(function(c){ return c.id; });
+    var items = [{ value: 'rounds', label: 'Spending rounds', short: 'Rounds' }];
+    if(ctxs.indexOf('gap') > -1) items.push({ value: 'gap', label: 'Close a gap', short: 'Close a gap' });
+    if(ctxs.indexOf('money') > -1) items.push({ value: 'money', label: 'Money creation', short: 'Money' });
+    var st = { tab: 'rounds', mode: 'explore', mpc: 0.8, smpc: 0.8, change: 'G', amt: 20, t: 99,
+      gap: { kind: 'rec', tool: 'G', mpc: 0.75, v: 0, sv: 0, size: 200 }, money: { scn: 'cash', rr: 0.2, srr: 0.2, X: 1000, t: 99 } };
+    try{ var q0 = new URLSearchParams(location.search).get('ch'); if(items.some(function(i){ return i.value === q0; })) st.tab = q0; }catch(e){}
+    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0;
+    var stage = document.createElement('div'); stage.className = 'mlx';
+    var tabs = K.tabs({ label: 'Multiplier lab', value: st.tab, big: true, items: items, onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { rounds: 'Each round of spending is the last one times the MPC', gap: 'Close a gap: direction first, then divide by the multiplier', money: 'Banks lend excess reserves, and loans come back as deposits' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'mlx-scene';
+    sceneBox.innerHTML = '<svg class="mlx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multiplier lab picture" data-ls-text="keep"><g class="mlx-bg"></g><g class="mlx-fg"></g></svg><div class="mlx-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.mlx-bg'), gFg = svg.querySelector('.mlx-fg'), fade = sceneBox.querySelector('.mlx-fade');
+    var layer = K.layer(sceneBox);
+    function segEl(label, list, cls){ var e = document.createElement('div'); e.className = 'mlx-seg ' + cls; e.setAttribute('role', 'group'); e.setAttribute('aria-label', label); e.setAttribute('data-ls-allchips', '');
+      e.innerHTML = list.map(function(it){ return '<button type="button" data-v="' + esc(String(it.value)) + '" aria-pressed="false"><span class="mlx-l">' + esc(it.label) + '</span><span class="mlx-s">' + esc(it.short || it.label) + '</span></button>'; }).join(''); layer.el.appendChild(e); return e; }
+    function press(e, v){ [].forEach.call(e.children, function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(v))); }); }
+    var segChange = segEl('The change', CHANGES, 'is-change'), segAmt = segEl('Its size, in billions', AMOUNTS.map(function(a){ return { value: a, label: '$' + a + 'B' }; }), 'is-amt');
+    var segKind = segEl('The gap', [{ value: 'rec', label: 'Recessionary gap', short: 'Recessionary' }, { value: 'inf', label: 'Inflationary gap', short: 'Inflationary' }], 'is-kind');
+    var segTool = segEl('The tool', [{ value: 'G', label: 'Purchases' }, { value: 'T', label: 'Taxes' }], 'is-tool');
+    var segMpc = segEl('The MPC', MPCS.map(function(m){ return { value: m, label: 'MPC ' + n(m) }; }), 'is-mpc');
+    var segScn = segEl('What happens', SCNS, 'is-scn');
+    press(segChange, st.change); press(segAmt, st.amt); press(segKind, st.gap.kind); press(segTool, st.gap.tool); press(segMpc, st.gap.mpc); press(segScn, st.money.scn);
+    var lines = document.createElement('div'); lines.className = 'mlx-lines';
+    var cause0 = K.cause({ label: 'What happens' }), lastCause = '';
+    var cause = { el: cause0.el, set: function(p){ var k = JSON.stringify(p); if(k !== lastCause){ lastCause = k; cause0.set(p); } }, take: function(t){ cause0.take(t); lastCause = ''; }, text: cause0.text };
+    lines.appendChild(cause.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var ref = document.createElement('div'); ref.className = 'ls-sec mlx-ref';
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = '800 ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
 
-    /* -------------------------------------------------- controls */
-    var viewSeg = views.length > 1 ? seg('View', views, st.view, function(v){ st.view = v; touch(); update(true); }, 'ml-views') : null;
-    if(viewSeg) ctl.appendChild(viewSeg.el);
-    var groups = { ripple: document.createElement('div'), gap: document.createElement('div'), money: document.createElement('div') };
-    Object.keys(groups).forEach(function(k){ groups[k].className = 'ml-group'; groups[k].setAttribute('data-v', k); ctl.appendChild(groups[k]); });
-    var mpcItems = ML.MPCS.map(function(m){ return { value: m, label: n(m), aria: 'MPC ' + n(m) }; });
-    var mpcA = seg('MPC', mpcItems, st.mpc, function(v){ st.mpc = +v; mpcB.set(v); touch(); update(true); });
-    var mpcB = seg('MPC', mpcItems, st.mpc, function(v){ st.mpc = +v; mpcA.set(v); touch(); update(true); });
-    groups.ripple.appendChild(mpcA.el);
-    var polSel = T.choiceSelect({ label: 'The change', options: POLICY.map(function(p){ return { value: p.value, label: p.label }; }), value: st.pol, onChange: function(v){ st.pol = v; touch(); update(true); } });
-    polSel.el.classList.add('bt-inline');
-    groups.ripple.appendChild(polSel.el);
-    var amtSl = T.slider({ label: 'Size of the change ($ billion)', min: 5, max: 100, step: 5, value: st.amt, onInput: function(v){ st.amt = v; touch(); update(false); } });
-    groups.ripple.appendChild(amtSl.el);
-    groups.gap.appendChild(mpcB.el);
-    var toolSeg = seg('Tool', [{ value: 'G', label: 'Purchases' }, { value: 'T', label: 'Taxes' }], st.tool, function(v){ st.tool = v; touch(); update(true); });
-    groups.gap.appendChild(toolSeg.el);
-    /* The policy slider is rebuilt for each gap, tool and MPC: it runs to 2.5
-       times the change needed, in steps fine enough to land on it. */
-    var chSl = null, chKey = '';
-    function changeSlider(){
-      var key = [st.tool, st.mpc, st.gkind, st.gsize].join('|');
-      if(key === chKey) return;
-      chKey = key; st.change = 0;
-      var need = Math.abs(ML.gap(st.gkind, st.gsize, st.mpc, st.tool, 0).need), step = need < 10 ? 0.05 : need < 40 ? 0.1 : 0.5;
-      var max = Math.ceil(need * 2.5 / 5) * 5;
-      var sl = T.slider({ label: st.tool === 'G' ? 'Change in purchases ($ billion)' : 'Change in taxes ($ billion)', min: -max, max: max, step: step, value: 0, onInput: function(v){ st.change = v; touch(); update(false); } });
-      if(chSl) groups.gap.replaceChild(sl.el, chSl.el); else groups.gap.appendChild(sl.el);
-      chSl = sl;
-    }
-    var rrSeg = seg('Reserve ratio', ML.RRS.map(function(r){ return { value: r, label: n(r * 100) + '%', aria: 'Required reserve ratio ' + n(r * 100) + ' percent' }; }), st.rr, function(v){ st.rr = +v; touch(); update(true); });
-    groups.money.appendChild(rrSeg.el);
-    var scnSel = T.choiceSelect({ label: 'What happens', options: Object.keys(ML.SCN).map(function(k){ return { value: k, label: ML.SCN[k] }; }), value: st.scn, onChange: function(v){ st.scn = v; touch(); update(true); } });
-    scnSel.el.classList.add('bt-inline');
-    groups.money.appendChild(scnSel.el);
-    var xSl = T.slider({ label: 'Amount ($ million)', min: 100, max: 2000, step: 100, value: st.X, onInput: function(v){ st.X = v; touch(); update(false); } });
-    groups.money.appendChild(xSl.el);
-    // The gap's setup: in More options (Details)
-    var more = document.createElement('div');
-    more.innerHTML = T.moreHtml('<div class="ml-gapset"></div>', 'the gap');
-    host.querySelector('.ml-card').appendChild(more.firstChild);
-    var gapset = host.querySelector('.ml-gapset');
-    var gkSeg = seg('Gap', [{ value: 'recessionary', label: 'Recessionary' }, { value: 'inflationary', label: 'Inflationary' }], st.gkind, function(v){ st.gkind = v; update(true); });
-    gapset.appendChild(gkSeg.el);
-    var gsSl = T.slider({ label: 'Size of the gap ($ billion)', min: 20, max: 200, step: 10, value: st.gsize, onInput: function(v){ st.gsize = v; update(false); } });
-    gapset.appendChild(gsSl.el);
-
-    /* -------------------------------------------------- drawing */
-    var lastCap = '', pane = null;
-    function update(full){
-      Object.keys(figs).forEach(function(k){ figs[k].hidden = k !== st.view; });
-      Object.keys(groups).forEach(function(k){ groups[k].hidden = k !== st.view; });
-      if(viewSeg) viewSeg.set(st.view);
-      var r = st.view === 'ripple' ? drawRipple() : st.view === 'gap' ? drawGap() : drawMoney();
-      T.explain(sayEl, r.head, r.body);
-      det.innerHTML = r.det;
-      if(LS){ var row = LS.root.querySelector('.mac-ls-setup'); if(row) row.hidden = st.view !== 'gap';
-        if(r.head !== lastCap){ LS.caption(r.head, 'explore'); lastCap = r.head; } LS.pills(r.pills || [], 'left', 'explore'); if(pane) pane.setup(st.gkind === 'recessionary' ? 'Recessionary, ' + usd(st.gsize) + ' billion' : 'Inflationary, ' + usd(st.gsize) + ' billion'); }
-      // Standard frame: the one line on what to do follows the view.
-      if(pane && pane.todo) pane.todo({ ripple: 'Tap an MPC. Every round of spending changes, and so does the total.', gap: 'Slide the change until the gap closes.', money: 'Pick what happens and watch each bank lend.' }[st.view]);
-      if(full) say(r.head.replace(/<[^>]+>/g, ''));
-    }
-    function drawRipple(){
-      var p = POLICY.filter(function(x){ return x.value === st.pol; })[0], amt = p.sign * st.amt;
-      var R = ML.ripple(p.kind, st.mpc, amt, 8), kName = p.kind === 'G' ? 'spending multiplier' : p.kind === 'T' ? 'tax multiplier' : 'two multipliers together';
-      var shown = R.rounds.reduce(function(s, rd){ return s + rd.net; }, 0);
-      var box = figs.ripple.querySelector('.ml-barbox');
-      var bw = Math.max(300, box.clientWidth || 600), bh = Math.max(240, Math.min(560, box.clientHeight || 360)), nr = bh < 330 ? 5 : bh < 430 ? 6 : bh < 520 ? 7 : 8;
-      var cs = [];
-      if(p.kind === 'BB'){
-        var half = bw < 620;
-        if(half){
-          cs.push(cascade({ id: 'mlc1', x: 4, y: 2, w: bw - 8, h: bh / 2 - 6, inj: st.amt, mpc: st.mpc, tax: false, sign: 1, rows: Math.max(3, nr - 3), title: 'Purchases rise ' + usd(st.amt) + 'B: real GDP up ' + usd(st.amt * R.k) + 'B' }));
-          cs.push('<g transform="translate(0,' + f1(bh / 2 + 4) + ')">' + cascade({ id: 'mlc2', x: 4, y: 2, w: bw - 8, h: bh / 2 - 6, inj: st.amt, mpc: st.mpc, tax: true, sign: -1, rows: Math.max(3, nr - 3), title: 'Taxes rise ' + usd(st.amt) + 'B: real GDP down ' + usd(-st.amt * R.kt) + 'B' }) + '</g>');
-        } else {
-          cs.push(cascade({ id: 'mlc1', x: 4, y: 2, w: bw / 2 - 14, h: bh - 4, inj: st.amt, mpc: st.mpc, tax: false, sign: 1, rows: nr, title: 'Purchases rise ' + usd(st.amt) + 'B: real GDP up ' + usd(st.amt * R.k) + 'B' }));
-          cs.push(cascade({ id: 'mlc2', x: bw / 2 + 10, y: 2, w: bw / 2 - 14, h: bh - 4, inj: st.amt, mpc: st.mpc, tax: true, sign: -1, rows: nr, title: 'Taxes rise ' + usd(st.amt) + 'B: real GDP down ' + usd(-st.amt * R.kt) + 'B' }));
-        }
+    /* ---------------------------------------------------- layout */
+    function availH(phone){ var sc = sceneBox.getBoundingClientRect(); if(phone) return 560; return clamp(window.innerHeight - (sc.top + window.scrollY) - 96, 460, 700); }
+    function geo(W){
+      var g = { W: W, phone: W < 640 }, H = availH(g.phone), ph = g.phone;
+      g.f = ph ? 11.5 : 13;
+      if(st.tab === 'rounds'){
+        g.ctl = { y: 8, h: 44 };
+        g.N = ph ? 5 : 8;
+        g.banner = { y: ph ? 122 : 70 };
+        g.street = { x0: 10, x1: W - 10, y0: ph ? 160 : 112, y1: H - 10 };
+        if(st.change === 'BB') g.street.mid = (g.street.y0 + g.street.y1) / 2;
+      } else if(st.tab === 'gap'){
+        g.ctl = { y: 8, h: 44 };
+        if(ph){ g.cap = { x0: 8, x1: W - 8, y0: 108, y1: 248 }; var gw = Math.min(W - 56, 340); g.graph = { x: (W - gw) / 2, y: 252, w: gw }; H = 252 + gw * 300 / 320 + 6; }
+        else { var gw2 = Math.min(W * 0.5, (H - 70) * 320 / 300); g.graph = { x: W - gw2 - 14, y: 62, w: gw2 }; g.cap = { x0: 16, x1: g.graph.x - 26, y0: 70, y1: H - 14 }; H = Math.max(H, 62 + gw2 * 300 / 320 + 8); }
       } else {
-        cs.push(cascade({ id: 'mlc1', x: 4, y: 2, w: bw - 8, h: bh - 4, inj: st.amt, mpc: st.mpc, tax: p.kind === 'T', sign: p.kind === 'T' ? -amt / st.amt : amt / st.amt, rows: nr + (p.kind === 'T' ? 1 : 0),
-          title: p.kind === 'G' ? (amt > 0 ? 'Purchases rise ' : 'Purchases fall ') + usd(st.amt) + ' billion: each round is income to someone' : (amt < 0 ? 'A tax cut of ' : 'A tax rise of ') + usd(st.amt) + ' billion: households first ' + (amt < 0 ? 'save part of it' : 'pay part of it from saving'),
-          short: p.kind === 'G' ? (amt > 0 ? 'Purchases rise ' : 'Purchases fall ') + usd(st.amt) + ' billion' : (amt < 0 ? 'Tax cut of ' : 'Tax rise of ') + usd(st.amt) + ' billion' }));
+        g.ctl = { y: 8, h: 44 };
+        g.NB = ph ? 3 : 5;
+        g.banner = { y: ph ? 112 : 70 };
+        g.street = { x0: 10, x1: W - 10, y0: ph ? 150 : 112, y1: H - 10 };
       }
-      box.innerHTML = '<svg class="ml-casc" viewBox="0 0 ' + bw + ' ' + bh + '" width="' + bw + '" height="' + bh + '" role="img" aria-label="' + esc('Spending rounds: ' + (p.kind === 'T' ? 'the tax change first changes disposable income, of which ' + n(st.mpc) + ' is spent; ' : 'the first round is ' + usd(Math.abs(R.rounds[0].net), 'billion') + ' of income; ') + 'each round, ' + n(st.mpc) + ' is spent and becomes the next round’s income and ' + n(1 - st.mpc) + ' is saved. The saving adds up to the original ' + usd(st.amt, 'billion') + ', and the rounds of spending add up to ' + usd(Math.abs(R.total), 'billion') + '.') + '">' + cs.join('') + '</svg>';
-      if(reduced()) box.querySelector('svg').classList.add('is-still');
-      var read = figs.ripple.querySelector('.ml-read');
-      read.innerHTML = '<span class="ml-chip">' + (p.kind === 'BB' ? 'ΔG = ΔT = ' + usd(st.amt) + ' billion' : (p.kind === 'G' ? 'ΔG' : 'ΔT') + ' = ' + usd(amt) + ' billion') + '</span><span class="ml-op">×</span><span class="ml-chip">' + (p.kind === 'BB' ? 'net 1' : n(R.mult)) + '</span><span class="ml-op">=</span><span class="ml-chip is-total">ΔY = ' + usd(R.total, 'billion') + '</span>';
-      var head = p.kind === 'BB' ? 'Purchases and taxes both up ' + usd(st.amt) + ' billion: real GDP rises by <b>' + usd(R.total, 'billion') + '</b>, the size of the change.'
-        : (p.kind === 'G' ? 'Purchases ' : 'Taxes ') + (amt > 0 ? 'up ' : 'down ') + usd(st.amt) + ' billion × ' + kName + ' ' + n(R.mult) + ': real GDP ' + (R.total > 0 ? 'rises' : 'falls') + ' by up to <b>' + usd(Math.abs(R.total), 'billion') + '</b>.';
-      var mps = 1 - st.mpc, body = '<p>Each dollar spent is someone\'s income. They spend ' + n(st.mpc * 100) + ' cents of it (the MPC) and save ' + n(mps * 100) + ' cents, so each round is ' + n(st.mpc) + ' of the one before. Eight rounds add to ' + usd(Math.round(shown * 10) / 10, 'billion') + '; the rest of the rounds bring the total to ' + usd(R.total, 'billion') + '.</p>' +
-        (p.kind === 'G' ? '<p><b>Spending multiplier</b> = 1 ÷ MPS = 1 ÷ ' + n(mps) + ' = ' + n(R.k) + '. The whole change is spent in the first round.</p>'
-          : p.kind === 'T' ? '<p><b>Tax multiplier</b> = −MPC ÷ MPS = ' + n(R.kt) + '. A tax change first changes disposable income, and only the MPC share of it is spent, so the first round is ' + usd(R.rounds[0].net, 'billion') + ', not the whole change: the tax multiplier is one smaller in size than the spending multiplier.</p>'
-          : '<p>The purchases add ' + usd(st.amt) + ' × ' + n(R.k) + ' and the tax rise takes away ' + usd(st.amt) + ' × ' + n(-R.kt) + '. The difference is exactly the change: purchases and taxes rising together raise real GDP by that amount.</p>') +
-        '<p class="ml-rule">These are the <b>largest</b> changes: the simple model holds the price level constant and has no income taxes or imports.</p>';
-      var detH = '<h3 class="ls-title-l">The rounds</h3><table class="ls-tbl"><thead><tr><th scope="col">Round</th>' + (p.kind === 'BB' ? '<th scope="col" class="r">Purchases</th><th scope="col" class="r">Taxes</th>' : '') + '<th scope="col" class="r">Change in spending</th></tr></thead><tbody>' +
-        R.rounds.map(function(rd, i){ return '<tr><td>' + (i + 1) + '</td>' + (p.kind === 'BB' ? '<td class="r">' + usd(rd.g) + '</td><td class="r">' + usd(rd.t) + '</td>' : '') + '<td class="r">' + usd(rd.net) + '</td></tr>'; }).join('') +
-        '<tr><th scope="row">All rounds</th>' + (p.kind === 'BB' ? '<td></td><td></td>' : '') + '<td class="r"><b>' + usd(R.total) + '</b></td></tr></tbody></table>' +
-        '<h3 class="ls-title-l">Formulas</h3><ul class="ml-forms"><li>MPS = 1 − MPC = ' + n(mps) + '</li><li>Spending multiplier = 1 ÷ MPS = ' + n(R.k) + '</li><li>Tax multiplier = −MPC ÷ MPS = ' + n(R.kt) + '</li><li>Change in real GDP = change × multiplier</li></ul>' + data.howItWorks;
-      return { head: head, body: body, det: detH, pills: [] };
+      g.H = H;
+      return g;
     }
-    /* The gap is drawn wide: AD starts 4 steps from full employment, so the
-       economy sits 2 units (a fifth of the axis) from LRAS, and closing it
-       takes AD all 4 steps back. A band on the axis shows the gap and how
-       much of it the policy has closed. */
-    var GAP_S = 4;
-    var GAP_SPEC = function(){ return { kind: 'adas', start: { AD: st.gkind === 'recessionary' ? -GAP_S : GAP_S }, do: [] }; };
-    function drawGap(){
-      changeSlider();
-      var g = ML.gap(st.gkind, st.gsize, st.mpc, st.tool, st.change), spec = GAP_SPEC(), rec = st.gkind === 'recessionary';
-      var steps = Math.max(-0.9, Math.min(2.2, g.frac)) * GAP_S * (rec ? 1 : -1), shifts = steps ? { AD: steps } : {};
-      var e = steps ? G.eq(spec, shifts) : null;
-      var left = 1 - g.frac, closed = Math.abs(left) < 0.015, need = Math.abs(g.need), mSize = Math.abs(g.mult);
-      var state = closed ? 'closed' : g.frac > 1 ? 'over' : g.frac < 0 ? 'wrong' : 'part';
-      var lab = 'AD-AS graph: ' + (rec ? 'a recessionary gap, real GDP below full employment at LRAS' : 'an inflationary gap, real GDP above full employment at LRAS') + '. ' +
-        (steps ? 'AD has shifted ' + (steps > 0 ? 'right' : 'left') + '; ' + (closed ? 'the new equilibrium is at full employment.' : state === 'over' ? 'it has gone past full employment.' : state === 'wrong' ? 'the gap is wider.' : 'part of the gap is left.') : 'AD has not moved.');
-      var gsvg = G.svg(spec, { shifts: shifts, eq: e }, { label: lab });
-      // the gap band just above the real GDP axis: Y1 to full employment, the closed part filled
-      var e0 = G.eq(spec, {}), y1 = e0[0], yf = 5, y2 = e ? e[0] : y1, by = G.py(0) + 25, ann = [];
-      var a = G.px(Math.min(y1, yf)), b = G.px(Math.max(y1, yf));
-      ann.push('<rect class="ml-gband" x="' + f1(a) + '" y="' + f1(by - 5) + '" width="' + f1(b - a) + '" height="10" rx="3"/>');
-      if(Math.abs(y2 - y1) > 1e-6){
-        var c1 = G.px(Math.min(y1, y2)), c2 = G.px(Math.max(y1, y2));
-        ann.push('<rect class="ml-gfill is-' + state + '" x="' + f1(c1) + '" y="' + f1(by - 5) + '" width="' + f1(c2 - c1) + '" height="10" rx="3"/>');
+
+    /* ---------------------------------------------------- the knobs */
+    // MPC: the split line on the first stack of notes (stops at the course's four MPCs)
+    var kMpc = K.drag(layer, { key: 'apmacro-mlx-mpc', label: 'MPC: drag the split on the first stack of notes (0.5, 0.75, 0.8 or 0.9)', min: 50, max: 90, step: 5, value: 80, track: [0, 0, 0, 1],
+      valuetext: function(v){ var m = snapMpc(v / 100); return 'MPC ' + n(m) + ': each round is ' + n(m) + ' of the one before; the multiplier is ' + n(1 / (1 - m)); },
+      tag: function(v){ return 'MPC ' + n(snapMpc(v / 100)); }, tagSide: 'left',
+      onInput: function(v){ hideCue(true); tourDid('mpc'); var m = snapMpc(v / 100); if(Math.round(m * 100) !== v) kMpc.value(Math.round(m * 100)); if(m !== st.mpc){ st.mpc = m; st.t = 99; player.stop(); ease(); } } });
+    function snapMpc(m){ var best = MPCS[0]; MPCS.forEach(function(x){ if(Math.abs(x - m) < Math.abs(best - m)) best = x; }); return best; }
+    // the Capitol's lever: the change in purchases or taxes, in billions
+    var kLev = K.drag(layer, { key: 'apmacro-mlx-lever', label: 'The policy lever: drag to set the change in purchases or taxes', min: 0, max: 200, step: 0.5, value: 0, track: [0, 1, 0, 0],
+      valuetext: function(v){ return leverWords(v); }, tag: function(v){ return v ? money(v) + 'B' : 'No change'; }, tagSide: 'left',
+      onInput: function(v){ hideCue(true); tourDid('lever'); var nd = Math.abs(gapNow().need); if(Math.abs(v - nd) < Math.max(1.5, nd * 0.03)) v = m2(nd); st.gap.v = v; if(kLev.input && +kLev.input.value !== v) kLev.value(v); ease(); } });
+    // the reserve ratio: the line in the first bank's vault
+    var kRr = K.drag(layer, { key: 'apmacro-mlx-rr', label: 'Required reserve ratio: drag the line in the first vault (10%, 20% or 25%)', min: 10, max: 25, step: 5, value: 20, track: [0, 0, 0, 1],
+      valuetext: function(v){ var r = snapRr(v / 100); return 'Required reserve ratio ' + n(r * 100) + '%: the money multiplier is ' + n(1 / r); },
+      tag: function(v){ return 'Keep ' + n(snapRr(v / 100) * 100) + '%'; }, tagSide: 'left',
+      onInput: function(v){ hideCue(true); tourDid('rr'); var r = snapRr(v / 100); if(Math.round(r * 100) !== v) kRr.value(Math.round(r * 100)); if(r !== st.money.rr){ st.money.rr = r; st.money.t = 99; player.stop(); ease(); } } });
+    function snapRr(r){ var best = RRS[0]; RRS.forEach(function(x){ if(Math.abs(x - r) < Math.abs(best - r)) best = x; }); return best; }
+    // t = 99: every round drawn (the resting state); a watch runs t from 0 to the end
+    var player = K.player({ min: 0, max: 9, speed: 1.6, get: function(){ var t = st.tab === 'money' ? st.money.t : st.t; return t >= 99 ? 0 : Math.min(t, 9); },
+      set: function(v){ if(st.tab === 'money') st.money.t = v; else st.t = v; paint(); }, onEnd: function(){ if(st.tab === 'money') st.money.t = 99; else st.t = 99; paint(); },
+      before: function(){ hideCue(true); tourDid('play'); if(st.tab === 'money') st.money.t = 0; else st.t = 0; return true; }, labels: { play: 'Watch the rounds', again: 'Watch again' } });
+    player.el.classList.add('is-sm', 'mlx-play'); layer.el.appendChild(player.el);
+    // the cue sits in the sky above the first stack's amount, clear of every number and label
+    var cueR = K.cue(layer, { key: 'apmacro-mlx', text: 'Drag the split: the MPC', side: 'right', at: function(){ return Gm && Gm.n1 ? [Gm.n1.x - 14, Gm.n1.top - (Gm.phone ? 30 : 36)] : [0, 0]; } });
+    // wide: right of the lever's knob; a phone: under the numbers in the right column (the knob's tag is on its left)
+    var cueG = K.cue(layer, { key: 'apmacro-mlx-gap', text: 'Pull the lever', side: 'right', at: function(){ if(!Gm || !Gm.lev) return [0, 0]; if(Gm.phone) return [Gm.lev.x + 100, Gm.cap.y1 - 12]; return [Gm.lev.x + 28, Gm.lev.y1 - (Gm.lev.y1 - Gm.lev.y0) * st.gap.v / Gm.lev.max]; } });
+    var cueM = K.cue(layer, { key: 'apmacro-mlx-money', text: 'Drag the vault line', side: 'right', at: function(){ return Gm && Gm.v1 ? [Gm.v1.x + Gm.v1.w + 10, Gm.v1.line] : [0, 0]; } });
+    function cueNow(){ return st.tab === 'gap' ? cueG : st.tab === 'money' ? cueM : cueR; }
+    function hideCue(u){ [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.hide(u); }); }
+
+    segChange.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('change'); st.change = b.getAttribute('data-v'); press(segChange, st.change); st.t = 99; player.stop(); xfade(); layoutNow(true); });
+    segAmt.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.amt = +b.getAttribute('data-v'); press(segAmt, st.amt); st.t = 99; player.stop(); xfade(); paint(); });
+    segKind.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.gap.kind = b.getAttribute('data-v'); press(segKind, st.gap.kind); resetLever(); });
+    segTool.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('tool'); st.gap.tool = b.getAttribute('data-v'); press(segTool, st.gap.tool); resetLever(); });
+    segMpc.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.gap.mpc = +b.getAttribute('data-v'); press(segMpc, st.gap.mpc); resetLever(); });
+    segScn.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); tourDid('scn'); st.money.scn = b.getAttribute('data-v'); press(segScn, st.money.scn); st.money.t = 99; player.stop(); xfade(); paint(); });
+    function resetLever(){ st.gap.v = 0; kLev.value(0); ease(); xfade(); }
+
+    function setTab(v){
+      cancelAnimationFrame(raf); raf = 0; player.stop(); var had = [cueR, cueG, cueM].some(function(c){ return c.active(); }); hideCue(false);
+      st.tab = v; head.purpose(PURPOSE[v]); stopTour();
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      xfade(); layoutNow(true); refHtml(); if(had) cueNow().show();
+    }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function ease(){
+      if(K.reduced()){ st.smpc = st.mpc; st.gap.sv = st.gap.v; st.money.srr = st.money.rr; xfade(); paint(); return; }
+      if(raf) return;
+      var last = 0;
+      function stp(ts){
+        if(!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts, moving = false;
+        function go(o, k, tol, rate){ var d = o[k] - o['s' + k]; if(Math.abs(d) < tol){ o['s' + k] = o[k]; return; } moving = true; o['s' + k] += d * Math.min(1, rate * dt); }
+        go(st, 'mpc', 0.002, 10); go(st.gap, 'v', 0.05, 12); go(st.money, 'rr', 0.001, 10);
+        paint();
+        if(moving) raf = requestAnimationFrame(stp); else { raf = 0; paint(); }
       }
-      ann.push('<text class="ml-glab" x="' + f1((a + b) / 2) + '" y="' + f1(by + 17) + '" text-anchor="middle">gap ' + usd(st.gsize) + 'B</text>');
-      if(Math.abs(y2 - yf) > 0.35) ann.push('<text class="ml-yf" x="' + f1(G.px(yf)) + '" y="' + f1(G.py(0) + 13) + '" text-anchor="middle">Y<tspan dy="3" font-size="8">F</tspan></text>');
-      figs.gap.querySelector('.ml-graph').innerHTML = gsvg.replace('</svg>', ann.join('') + '</svg>');
-      var pctClosed = Math.max(-100, Math.min(200, g.frac * 100));
-      // Pass 2: two numbers beside the graph (the band under the axis already shows how much is closed).
-      void pctClosed;
-      figs.gap.querySelector('.ml-meter').innerHTML = '<dl class="ml-nums"><div><dt>' + usd(st.change) + 'B × ' + n(g.mult) + ' = change in real GDP</dt><dd>' + usd(g.effect, 'billion') + '</dd></div><div><dt>Gap left</dt><dd>' + usd(Math.round((g.gapNeeded - g.effect) * 100) / 100, 'billion') + '</dd></div></dl>';
-      var dirWord = st.tool === 'G' ? (rec ? 'raise purchases' : 'cut purchases') : (rec ? 'cut taxes' : 'raise taxes');
-      var head = st.change === 0 ? 'A ' + st.gkind + ' gap of ' + usd(st.gsize, 'billion') + '. Direction first: ' + dirWord + '. Then move the slider.'
-        : closed ? '<b>Gap closed.</b> ' + usd(need) + ' billion × ' + n(mSize) + ' = ' + usd(st.gsize) + ' billion: the gap divided by the multiplier.'
-        : state === 'wrong' ? '<b>Wrong way.</b> That moves AD ' + (rec ? 'left' : 'right') + ' and widens the gap: ' + dirWord + ' instead.'
-        : state === 'over' ? '<b>Too far.</b> AD overshoots full employment by ' + usd(Math.round((g.effect - g.gapNeeded) * (rec ? 1 : -1) * 100) / 100, 'billion') + '. Try the gap ÷ the multiplier.'
-        : 'AD moves ' + n(Math.round(g.frac * 100)) + '% of the way. ' + usd(Math.round(Math.abs(g.gapNeeded - g.effect) * 100) / 100, 'billion') + ' of the gap is left.';
-      var mult = usd(st.gsize * mSize, 'billion');
-      var body = '<ol class="ls-steps"><li><b>Find the gap:</b> ' + usd(st.gsize, 'billion') + (rec ? ' (recessionary: real GDP is below full employment).' : ' (inflationary: real GDP is above full employment).') + '</li>' +
-        '<li><b>Direction first:</b> ' + (rec ? 'more' : 'less') + ' aggregate demand, so ' + dirWord + '.</li>' +
-        '<li><b>The multiplier:</b> ' + (st.tool === 'G' ? 'spending, 1 ÷ MPS = ' + n(mSize) : 'tax, MPC ÷ MPS = ' + n(mSize) + ' in size') + '.</li>' +
-        '<li><b>Divide the gap:</b> ' + usd(st.gsize) + ' ÷ ' + n(mSize) + ' = <b>' + usd(need, 'billion') + '</b>.</li></ol>' +
-        '<p class="mac-slip ml-rule"><b>The slip readers see most:</b> multiplying the gap (' + usd(st.gsize) + ' × ' + n(mSize) + ' = ' + mult + ') instead of dividing it. Set the slider past the needed change and AD shoots past full employment.</p>' +
-        (st.tool === 'T' ? '<p>Taxes must change by more than purchases would, because the tax multiplier is smaller: only the MPC share of a tax change is spent.</p>' : '') +
-        '<p>The multiplier gives the largest effect, as on the exam; with the price level rising along SRAS, real GDP grows a little less.</p>';
-      var detH = '<h3 class="ls-title-l">This gap</h3><table class="ls-tbl"><tbody><tr><th scope="row">Gap</th><td class="r">' + usd(st.gsize) + ' billion, ' + st.gkind + '</td></tr><tr><th scope="row">MPC, MPS</th><td class="r">' + n(st.mpc) + ', ' + n(1 - st.mpc) + '</td></tr><tr><th scope="row">' + (st.tool === 'G' ? 'Spending' : 'Tax') + ' multiplier</th><td class="r">' + n(g.mult) + '</td></tr><tr><th scope="row">Change needed</th><td class="r"><b>' + (rec === (st.tool === 'G') ? '+' : '−') + usd(need) + ' billion</b></td></tr></tbody></table>' + data.howItWorks;
-      return { head: head, body: body, det: detH, pills: [{ html: closed ? 'Closed' : state === 'wrong' ? 'Wrong way' : state === 'over' ? 'Too far' : n(Math.max(0, Math.round(g.frac * 100))) + '% closed', tone: closed ? 'good' : state === 'part' ? 'readout' : 'warn' }] };
+      raf = requestAnimationFrame(stp);
     }
-    function drawMoney(){
-      var m = ML.money(st.scn, st.rr, st.X, 8), sell = st.scn === 'sellBank';
-      var box = figs.money.querySelector('.ml-barbox');
-      box.innerHTML = banksSvg(box, m, st.scn, st.rr, st.X);
-      if(reduced()) box.querySelector('svg').classList.add('is-still');
-      figs.money.querySelector('.ml-read').innerHTML = '<span class="ml-chip">Excess reserves ' + usd(m.ex, 'million') + '</span><span class="ml-op">×</span><span class="ml-chip">1 ÷ ' + n(st.rr) + ' = ' + n(m.mm) + '</span>' + (m.now ? '<span class="ml-op">+</span><span class="ml-chip">deposit ' + usd(m.now) + '</span>' : '') + '<span class="ml-op">=</span><span class="ml-chip is-total">ΔM up to ' + usd(m.dm, 'million') + '</span>';
-      // Bank 1's balance sheet: the change this event makes.
-      var dep = m.deposit, res = sell ? -st.X : st.scn === 'buyBank' ? st.X : st.X, bonds = st.scn === 'buyBank' ? -st.X : sell ? st.X : 0;
-      var tacct = '<table class="ml-t"><caption>Bank 1: what changes</caption><thead><tr><th scope="col">Assets</th><th scope="col">Liabilities</th></tr></thead><tbody><tr><td>' +
-        '<span>Required reserves</span><b>' + usd(m.req) + '</b><span>Excess reserves</span><b class="is-ex">' + usd(m.ex) + '</b>' + (bonds ? '<span>Bonds</span><b>' + usd(bonds) + '</b>' : '') + '</td><td><span>Checking deposits</span><b>' + usd(dep) + '</b></td></tr></tbody></table>';
-      figs.money.querySelector('.ml-tacct').innerHTML = '';
-      void res;
-      // A shift of 2 keeps M1/M2 and i1/i2 apart in this small graph (it shows direction, not size).
-      var mspec = { kind: 'money', do: [] }, msh = m.dm ? { MS: m.dm > 0 ? 2 : -2 } : {};
-      figs.money.querySelector('.ml-mm').innerHTML = G.svg(mspec, { shifts: msh, eq: m.dm ? G.eq(mspec, msh) : null }, { label: 'Money market (limited reserves): money supply ' + (m.dm > 0 ? 'shifts right and the nominal interest rate falls' : 'shifts left and the nominal interest rate rises') + '.' });
-      var head = { cash: 'A cash deposit: no new money at first, but loans can add up to <b>' + usd(m.dm, 'million') + '</b>.',
-        buyBank: 'The Fed buys bonds from a bank: all ' + usd(st.X, 'million') + ' is excess, so the money supply can grow by <b>' + usd(m.dm, 'million') + '</b>.',
-        buyPublic: 'The Fed buys bonds from the public: ' + usd(st.X, 'million') + ' of new deposits plus loans, up to <b>' + usd(m.dm, 'million') + '</b>.',
-        sellBank: 'The Fed sells bonds to a bank: reserves fall ' + usd(st.X, 'million') + ', and the money supply can shrink by <b>' + usd(-m.dm, 'million') + '</b>.' }[st.scn];
-      var body = '<p>The bank must keep ' + n(st.rr * 100) + '% of its deposits as required reserves and can lend the rest, its <b>excess reserves</b>. Each loan is spent and redeposited at the next bank, which keeps ' + n(st.rr * 100) + '% and lends the rest, so each round is ' + n(100 - st.rr * 100) + '% of the one before.</p>' +
-        '<p><b>Money multiplier</b> = 1 ÷ ' + n(st.rr) + ' = ' + n(m.mm) + '. Largest change = excess reserves × ' + n(m.mm) + (m.now ? ', plus the ' + usd(m.now) + ' million of new deposits themselves' : '') + '.</p>' +
-        (st.scn === 'cash' ? '<p class="mac-slip ml-rule"><b>Watch out:</b> the cash deposit itself is not new money: cash in a wallet and cash in a checking account are both money. Only the loans add to the money supply.</p>' : '') +
-        '<p class="ml-rule">This is the <b>limited-reserves</b> model. The Fed now runs an <b>ample-reserves</b> framework: it sets its policy rate with administered rates (interest on reserves), and the money multiplier does not describe what banks do. The exam asks about both.</p>';
-      var detH = tacct + '<h3 class="ls-title-l">This change</h3><table class="ls-tbl"><tbody><tr><th scope="row">Required reserves</th><td class="r">' + usd(m.req) + ' million</td></tr><tr><th scope="row">Excess reserves</th><td class="r">' + usd(m.ex) + ' million</td></tr><tr><th scope="row">Money multiplier</th><td class="r">' + n(m.mm) + '</td></tr><tr><th scope="row">New money right away</th><td class="r">' + usd(m.now) + ' million</td></tr><tr><th scope="row">Largest change in the money supply</th><td class="r"><b>' + usd(m.dm) + ' million</b></td></tr></tbody></table>' + data.howItWorks;
-      return { head: head, body: body, det: detH, pills: [] };
+    var moving = false;
+
+    /* ---------------------------------------------------- Rounds */
+    // the rounds of one change: kind G (purchases), T (a tax cut: round 0 is income, not spending)
+    function rounds(kind, mpc, amt, N){
+      var out = [], inc = kind === 'T' ? amt : amt;
+      for(var i = 0; i < N; i++){ out.push({ inc: inc, spend: inc * mpc, save: inc * (1 - mpc) }); inc = inc * mpc; }
+      return out;
     }
-    var stageEl = host.querySelector('.ml-stage');
-    if(window.ResizeObserver){ var lastK = ''; new ResizeObserver(function(){ var k = stageEl.clientWidth + 'x' + stageEl.clientHeight; if(k !== lastK){ lastK = k; update(false); } }).observe(stageEl); }
-    function studio(p, s){
-      LS = s;
-      pane = T.studioPane(p, s, { stage: [stageEl], dock: [ctl], setup: live.gap ? 'Gap' : null, moreLabel: 'The gap', why: [sayEl], details: [det] });
-      lastCap = ''; update(true);
-      // The ring goes on an MPC that is not on yet, so the tap it asks for changes the rounds.
-      var first = mpcA.el.querySelector('button[aria-pressed="false"]');
-      if(s.mode() === 'explore' && first && st.view === 'ripple') T.hintSlot(s, first, 'Tap another MPC: every round changes', { before: polSel.el });
+    function street(S, faint){
+      var o = '', W = S.x1 - S.x0, gy = S.y1 - 26;
+      o += '<rect class="mlx-sky" x="' + f1(S.x0) + '" y="' + f1(S.y0) + '" width="' + f1(W) + '" height="' + f1(gy - S.y0) + '" rx="12"/>';
+      o += '<rect class="mlx-walk" x="' + f1(S.x0) + '" y="' + f1(gy) + '" width="' + f1(W) + '" height="' + f1(S.y1 - gy) + '"/>';
+      return o;
     }
-    update(true);
-    return { studio: studio };
+    function shopFront(x, y1, w, h, k){ var c = ['is-a', 'is-b', 'is-c', 'is-d'][k % 4]; return '<g class="mlx-shop ' + c + '"><rect x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="3"/><path class="mlx-awn" d="M' + f1(x - 2) + ' ' + f1(y1 - h * 0.72) + 'h' + f1(w + 4) + 'l-3 ' + f1(h * 0.12) + 'h' + f1(-(w - 2)) + 'z"/><rect class="mlx-swin" x="' + f1(x + w * 0.15) + '" y="' + f1(y1 - h * 0.52) + '" width="' + f1(w * 0.7) + '" height="' + f1(h * 0.3) + '"/></g>'; }
+    function person(x, y, k, cls){ return '<g class="mlx-person ' + (cls || '') + '"><circle cx="' + f1(x) + '" cy="' + f1(y - 21 * k) + '" r="' + f1(5 * k) + '"/><path d="M' + f1(x - 6 * k) + ' ' + f1(y) + 'v' + f1(-9 * k) + 'a' + f1(6 * k) + ' ' + f1(6 * k) + ' 0 0 1 ' + f1(12 * k) + ' 0v' + f1(9 * k) + 'z"/></g>'; }
+    function jar(x, y1, w, h, frac){ var fh = h * clamp(frac, 0, 1); return '<g class="mlx-jar"><rect class="mlx-jar-in" x="' + f1(x + 2) + '" y="' + f1(y1 - fh) + '" width="' + f1(w - 4) + '" height="' + f1(Math.max(0, fh - 1)) + '" rx="3"/><rect class="mlx-jar-g" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5"/><rect class="mlx-jar-lid" x="' + f1(x - 2) + '" y="' + f1(y1 - h - 4) + '" width="' + f1(w + 4) + '" height="5" rx="2"/></g>'; }
+    /* One row of rounds in band [y0, y1]: sign +1 new spending, -1 spending lost (a tax rise). Returns svg and the
+       numbers drawn. kind 'T' draws round 0 as a stack of income that is not spending. */
+    function roundRow(B, kind, mpc, amt, sign, settled, showT, rowCls){
+      // the street starts after room for the MPC knob and its tag on the left
+      var g = Gm, N = g.N, L = g.phone ? 70 : 96, W = B.x1 - B.x0 - L, slot = W / (N + 1.05), o = '', drawn = 0, BX = B.x0 + L;
+      var gy = B.y1 - 26, k = clamp((B.y1 - B.y0) / 230, 0.7, 1.25), noteW = Math.min(44, slot * 0.46), maxH = (gy - B.y0) - 86 * k - 36;
+      maxH = Math.max(40, maxH);
+      var R = rounds(kind, mpc, amt, N + 1), firstSpend = kind === 'T' ? 1 : 0;
+      for(var i = 0; i < N; i++){
+        var cx = BX + slot * (i + 0.55), r = R[i], hInc = maxH * r.inc / amt, hSp = hInc * mpc, x = cx - noteW / 2, yb = gy - 52 * k;
+        var shown = showT >= i;
+        o += shopFront(cx - slot * 0.42, gy, slot * 0.84, Math.min(78 * k, (gy - B.y0) * 0.35), i);
+        o += person(cx - noteW * 0.2, gy, k, i === 0 ? 'is-first' : '');
+        if(!shown){ continue; }
+        var isIncome = kind === 'T' && i === 0;
+        // the stack: the spent share at the bottom (it walks on), the saved share on top (it drops into the jar)
+        o += '<g class="mlx-stack' + (sign < 0 ? ' is-neg' : '') + (isIncome ? ' is-income' : '') + '">' +
+          '<rect class="mlx-sp" x="' + f1(x) + '" y="' + f1(yb - hSp) + '" width="' + f1(noteW) + '" height="' + f1(Math.max(1, hSp)) + '" rx="3"/>' +
+          '<rect class="mlx-sv" x="' + f1(x) + '" y="' + f1(yb - hInc) + '" width="' + f1(noteW) + '" height="' + f1(Math.max(1, hInc - hSp)) + '" rx="3"/></g>';
+        o += jar(cx + noteW * 0.32, gy - 2, noteW * 0.62, 26 * k, (r.save / (amt * (1 - mpc))));
+        if(i < N - 1 && showT >= i + 1){ var nx = cx + slot - noteW / 2; o += '<path class="mlx-pass' + (sign < 0 ? ' is-neg' : '') + '" d="M' + f1(x + noteW + 3) + ' ' + f1(yb - hSp / 2) + 'Q' + f1((x + noteW + nx) / 2) + ' ' + f1(yb - hSp / 2 - 18) + ' ' + f1(nx - 6) + ' ' + f1(yb - R[i + 1].inc * maxH / amt * mpc / 2) + '" marker-end="url(#mlx-ah)"/>'; }
+        if(settled){
+          var lab = (isIncome ? 'income ' : '') + money(sign * (isIncome ? r.inc : r.inc));
+          var fs = g.f;
+          if(tw(lab, fs) > slot - 4){ lab = money(sign * r.inc); }
+          o += tx(cx, yb - hInc - 7, lab, 'mlx-amt' + (sign < 0 ? ' is-neg' : '') + (isIncome ? ' is-income' : ''), 'middle', fs);
+          o += tx(cx, gy + 17, isIncome ? (sign < 0 ? 'Tax rise' : 'Tax cut') : 'Round ' + (i + 1 - firstSpend), 'mlx-rn', 'middle', fs - 0.5);
+        }
+        if(!isIncome) drawn += r.inc;
+      }
+      // the rest of the rounds, faint, at the end of the street
+      var cxr = BX + slot * (N + 0.45), restSp = 0;
+      for(var j = N; j < 60; j++) restSp += (kind === 'T' ? amt * Math.pow(mpc, j) : amt * Math.pow(mpc, j));
+      if(showT >= N){
+        o += '<g class="mlx-rest"><rect class="mlx-sp is-rest" x="' + f1(cxr - noteW * 0.4) + '" y="' + f1(gy - 52 * k - Math.max(3, maxH * R[N].inc / amt)) + '" width="' + f1(noteW * 0.8) + '" height="' + f1(Math.max(3, maxH * R[N].inc / amt)) + '" rx="3"/></g>';
+        if(settled) o += tx(cxr, gy + 17, 'and on', 'mlx-rn', 'middle', g.f - 0.5);
+      }
+      return { svg: o, drawn: drawn, slot: slot, noteW: noteW, maxH: maxH, gy: gy, k: k, x1: BX + slot * 0.55 - noteW / 2, yb: gy - 52 * k };
+    }
+    function paintRounds(){
+      var g = Gm, mpc = st.smpc, settled = mpc === st.mpc && !raf || mpc === st.mpc, amt = st.amt, kind = st.change, showT = st.t;
+      settled = mpc === st.mpc;
+      var S = g.street, bg = street(S), fg = '<defs><marker id="mlx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mlx-ahead"/></marker></defs>';
+      var k = 1 / (1 - st.mpc), kt = st.mpc / (1 - st.mpc), total, drawnSum = 0, line;
+      if(kind === 'BB'){
+        var top = { x0: S.x0, x1: S.x1, y0: S.y0, y1: S.mid }, bot = { x0: S.x0, x1: S.x1, y0: S.mid, y1: S.y1 };
+        var a = roundRow(top, 'G', mpc, amt, 1, settled, showT), b = roundRow(bot, 'T', mpc, amt, -1, settled, showT);
+        fg += a.svg + b.svg;
+        g.n1 = { x: a.x1, w: a.noteW, split: a.yb - a.maxH * mpc, top: a.yb - a.maxH, bot: a.yb };
+        total = amt;
+        line = { gT: amt * k, tT: -amt * kt };
+      } else {
+        var rr = roundRow(S, kind, mpc, amt, 1, settled, showT);
+        fg += rr.svg;
+        var si = kind === 'T' ? 1 : 0, x1 = rr.x1 + rr.slot * si;
+        g.n1 = { x: rr.x1, w: rr.noteW, split: rr.yb - rr.maxH * mpc, top: rr.yb - rr.maxH, bot: rr.yb };
+        total = kind === 'G' ? amt * k : amt * kt; drawnSum = rr.drawn;
+      }
+      // the banner: the drawn rounds plus the rest equal the printed total
+      var fsb = g.phone ? 12 : 14.5, by = g.banner.y, bx0 = S.x0 + 4, bx1 = S.x1 - 4, txt;
+      if(!settled) txt = 'Each round: ' + (kind === 'T' ? 'MPC × the income before' : 'MPC × the round before');
+      else if(kind === 'BB') txt = 'Purchases add ' + money(line.gT) + 'B, the tax rise takes ' + money(-line.tT) + 'B: real GDP +' + money(total) + 'B (multiplier 1)';
+      else if(showT < g.N) txt = 'New spending so far: ' + money(m2(roundsSum(kind, st.mpc, amt, Math.floor(showT) + 1))) + 'B';
+      else { var dS = m2(roundsSum(kind, st.mpc, amt, g.N)), rest = m2(m2(total) - dS);
+        txt = (g.phone ? 'Shown ' : 'Rounds shown ') + money(dS) + ' + later ' + money(rest) + ' = ' + money(total) + 'B'; }
+      fg += pill((bx0 + bx1) / 2, by, txt, fsb, 'mlx-banner', bx0, bx1);
+      if(settled && kind !== 'BB'){
+        var mtxt = kind === 'G' ? 'Spending multiplier 1 ÷ MPS = 1 ÷ ' + n(m2(1 - st.mpc)) + ' = ' + n(m2(k)) : 'Tax multiplier −MPC ÷ MPS = −' + n(st.mpc) + ' ÷ ' + n(m2(1 - st.mpc)) + ' = −' + n(m2(kt));
+        fg += tx((bx0 + bx1) / 2, by + fsb + 14, mtxt, 'mlx-sub', 'middle', g.f);
+      }
+      gBg.innerHTML = bg; gFg.innerHTML = fg;
+      // the knob: on the first stack of new spending, at its split line
+      var n1 = g.n1, x = n1.x - 12;
+      kMpc.place([x, n1.bot - (n1.bot - n1.top) * 0.5, x, n1.bot - (n1.bot - n1.top) * 0.9]); kMpc.value(Math.round(st.mpc * 100));
+      // the controls
+      segChange.style.left = '10px'; segChange.style.top = g.ctl.y + 'px';
+      if(g.phone){ segAmt.style.left = '10px'; segAmt.style.top = (g.ctl.y + 50) + 'px'; segAmt.style.right = ''; }
+      else { segAmt.style.left = ''; segAmt.style.right = '10px'; segAmt.style.top = g.ctl.y + 'px'; }
+      player.el.style.left = ''; player.el.style.right = '14px'; player.el.style.top = (S.y0 + 8) + 'px';
+      // the cause line from what is drawn
+      if(!settled) cause.set([{ t: 'MPC ' + n(m2(mpc)), role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
+      else if(kind === 'BB') cause.set([{ t: 'Purchases +' + money(amt) + 'B', role: 'g' }, { t: '× ' + n(m2(k)) + ' = +' + money(line.gT) + 'B', role: 'g' }, { t: 'taxes +' + money(amt) + 'B × ' + n(m2(kt)) + ' = −' + money(-line.tT) + 'B', role: 't' }, { t: 'net +' + money(amt) + 'B', role: 'out' }]);
+      else cause.set([{ t: 'MPC ' + n(st.mpc), role: 'mpc' }, { t: (kind === 'G' ? 'multiplier ' + n(m2(k)) : 'tax multiplier −' + n(m2(kt))), role: 'mpc' }, { t: (kind === 'G' ? 'purchases +' : 'tax cut ') + money(amt) + 'B', role: kind === 'G' ? 'g' : 't' }, { t: 'real GDP +' + money(total) + 'B', role: 'out' }]);
+      live.textContent = cause.text();
+      svg.setAttribute('aria-label', 'Spending rounds: ' + cause.text());
+    }
+    function roundsSum(kind, mpc, amt, upTo){ var s = 0, inc = kind === 'T' ? amt * mpc : amt; for(var i = 0; i < upTo - (kind === 'T' ? 1 : 0); i++){ s += inc; inc *= mpc; } return s; }
+    function pill(x, y, t, fs, cls, lo, hi){ var w = tw(t, fs) + 18, h = fs + 12, x0 = clamp(x - w / 2, lo, hi - w); return '<g class="mlx-pill ' + (cls || '') + '"><rect x="' + f1(x0) + '" y="' + f1(y - h / 2) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="' + f1(h / 2) + '"/>' + tx(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+
+    /* ---------------------------------------------------- Close a gap */
+    function gapNow(){ var G0 = st.gap; return ML.gap(G0.kind === 'rec' ? 'recessionary' : 'inflationary', G0.size, G0.mpc, G0.tool, 0); }
+    function leverWords(v){ var G0 = st.gap, up = G0.kind === 'rec'; if(!v) return 'No change yet'; return G0.tool === 'G' ? (up ? 'Purchases up ' : 'Purchases down ') + money(v) + ' billion' : (up ? 'Taxes cut by ' : 'Taxes raised by ') + money(v) + ' billion'; }
+    function paintGap(){
+      var g = Gm, G0 = st.gap, gp = gapNow(), mult = Math.abs(gp.mult), up = G0.kind === 'rec', v = G0.sv, settled = G0.sv === G0.v;
+      var dY = v * mult, steps = dY / G0.size;   // the AD shift in exam steps: one step moves the crossing by the gap
+      var start = { AD: up ? -1 : 1 }, sh = { AD: (up ? 1 : -1) * steps }, spec = { kind: 'adas', start: start };
+      var e = G.eq(spec, sh), left = G0.size - dY, closed = settled && Math.abs(left) < 0.01;
+      var st2 = { shifts: sh, marks0: {} }; if(settled && v > 0) st2.eq = e;
+      var fg = T.econ.graph(spec, st2, g.graph, { label: 'AD-AS graph with the gap', cls: 'mlx-g' + (settled ? '' : ' mlx-mv') });
+      var m = T.econ.map(g.graph), yf = 5, over = '';
+      if(!(settled && v > 0)) over += '<circle class="mlx-now" cx="' + f1(m.X(e[0])) + '" cy="' + f1(m.Y(e[1])) + '" r="' + f1(5.5 * m.s) + '"/>';
+      // the gap still open (or the overshoot), shaded between the drawn crossing and LRAS
+      if(Math.abs(e[0] - yf) > 0.004){ var a = Math.min(e[0], yf), b = Math.max(e[0], yf), rec2 = e[0] < yf; over += '<rect class="mlx-gap is-' + (rec2 ? 'rec' : 'inf') + '" x="' + f1(m.X(a)) + '" y="' + f1(m.Y(10)) + '" width="' + f1(m.X(b) - m.X(a)) + '" height="' + f1(m.Y(0) - m.Y(10)) + '"/>'; }
+      over += '<text class="mac-gr-mark mlx-yf" x="' + f1(m.X(5)) + '" y="' + f1(m.Y(0) + 26 * m.s) + '" text-anchor="middle" style="font-size:' + f1(12 * m.s) + 'px">Y<tspan dy="3" style="font-size:' + f1(10 * m.s) + 'px">F</tspan></text>';
+      // the Capitol and its lever, and the gap meter, in the left panel
+      var C = g.cap, bg = '<rect class="mlx-sky" x="' + f1(C.x0) + '" y="' + f1(C.y0) + '" width="' + f1(C.x1 - C.x0) + '" height="' + f1(C.y1 - C.y0) + '" rx="12"/>';
+      var cw = g.phone ? 104 : Math.min((C.x1 - C.x0) * 0.52, 300), cx = C.x0 + (g.phone ? 8 : 24), cy1 = C.y1 - (g.phone ? 10 : 24), chh = g.phone ? 92 : Math.min((C.y1 - C.y0) * 0.5, 250);
+      bg += capitol(cx, cy1, cw, chh);
+      var lx = cx + cw + (g.phone ? 62 : 84), ly0 = g.phone ? C.y0 + 16 : cy1 - chh * 1.15, ly1 = cy1 - 8; g.lev = { x: lx, y0: ly0, y1: ly1, max: 200 };
+      var need = Math.abs(gp.need), ny = ly1 - (ly1 - ly0) * need / 200;
+      bg += '<path class="mlx-needtick" d="M' + f1(lx - 12) + ' ' + f1(ny) + 'h24"/>';
+      kLev.place([lx, ly1, lx, ly0], g.phone ? 'right' : 'left'); if(Math.abs(+kLev.input.value - G0.v) > 0.01) kLev.value(G0.v);
+      // the meter: how much gap is left (or how far past full employment)
+      var mx0 = g.phone ? lx + 34 : C.x0 + 20, mx1 = C.x1 - (g.phone ? 8 : 16), my = g.phone ? C.y0 + 30 : C.y0 + 96, fsm = g.f;
+      var fr = clamp(dY / G0.size, 0, 1.6), mw = mx1 - mx0, wGoal = mw / 1.6;
+      bg += '<rect class="mlx-meter" x="' + f1(mx0) + '" y="' + f1(my) + '" width="' + f1(mw) + '" height="14" rx="7"/><rect class="mlx-meter-f' + (fr > 1.0001 ? ' is-over' : '') + '" x="' + f1(mx0) + '" y="' + f1(my) + '" width="' + f1(wGoal * fr) + '" height="14" rx="7"/><path class="mlx-goal" d="M' + f1(mx0 + wGoal) + ' ' + f1(my - 6) + 'v26"/>';
+      var meterTxt = !v ? 'Gap: ' + money(G0.size) + 'B' : closed ? 'Gap closed' : left > 0 ? 'Gap left: ' + money(left) + 'B' : 'Past full employment by ' + money(-left) + 'B';
+      bg += tx(mx0, my - 8, meterTxt, 'mlx-mt' + (closed ? ' is-ok' : left < 0 ? ' is-over' : ''), 'start', fsm);
+      bg += tx(clamp(mx0 + wGoal, mx0 + tw('full employment', fsm - 1) / 2, mx1 - tw('full employment', fsm - 1) / 2), my + 30, 'full employment', 'mlx-tick', 'middle', fsm - 1);
+      // the numbers on the Capitol's steps: the multiplier and the change needed
+      var lines2 = g.phone ? [(G0.tool === 'G' ? 'Multiplier ' : 'Tax multiplier −') + n(m2(mult)), 'Need ' + money(G0.size) + ' ÷ ' + n(m2(mult)) + ' = ' + money(need) + 'B'] : [(G0.tool === 'G' ? 'Spending' : 'Tax') + ' multiplier ' + (G0.tool === 'T' ? '−' : '') + n(m2(mult)), 'Needed: ' + money(G0.size) + ' ÷ ' + n(m2(mult)) + ' = ' + money(need) + 'B'];
+      lines2.forEach(function(t, i){ var yy = g.phone ? my + 50 + i * (fsm + 6) : cy1 - chh - 46 - (1 - i) * (fsm + 8); bg += tx(g.phone ? mx0 : cx, yy, t, i ? 'mlx-need' : 'mlx-mult', 'start', fsm); });
+      gBg.innerHTML = bg; gFg.innerHTML = fg + over;
+      // controls
+      segKind.style.left = '10px'; segKind.style.top = g.ctl.y + 'px'; segKind.style.right = '';
+      segTool.style.left = ''; segTool.style.right = '10px'; segTool.style.top = g.ctl.y + 'px';
+      segMpc.style.left = (g.phone ? 10 : C.x0 + 12) + 'px'; segMpc.style.right = ''; segMpc.style.top = (g.phone ? g.ctl.y + 50 : C.y0 + 12) + 'px';
+      // cause line (from what is drawn)
+      if(!settled) cause.set([{ t: leverWords(v), role: G0.tool === 'G' ? 'g' : 't' }, { t: 'moving…', role: 'muted' }]);
+      else if(!v) cause.set([{ t: (up ? 'Recessionary' : 'Inflationary') + ' gap ' + money(G0.size) + 'B', role: 'gap' }, { t: up ? 'needs more AD' : 'needs less AD', role: 'muted' }, { t: 'pull the lever', role: 'muted' }]);
+      else cause.set([{ t: leverWords(v), role: G0.tool === 'G' ? 'g' : 't' }, { t: '× ' + (G0.tool === 'T' ? '' : '') + n(m2(mult)) + ' = AD ' + (up ? 'right' : 'left') + ' ' + money(dY) + 'B', role: 'ad' }, { t: closed ? 'gap closed' : left > 0 ? 'gap left ' + money(left) + 'B' : 'overshoot ' + money(-left) + 'B', role: closed ? 'out' : 'gap' }]);
+      if(closed) cause.take('Divide the gap by the multiplier: ' + money(G0.size) + 'B ÷ ' + n(m2(mult)) + ' = ' + money(need) + 'B closes it exactly. Multiplying would overshoot.');
+      live.textContent = cause.text();
+      svg.setAttribute('aria-label', 'Close a gap: ' + cause.text());
+    }
+    function capitol(x, y1, w, h){
+      var o = '<g class="mlx-cap">', bw = w, bh = h * 0.46, by = y1 - bh;
+      o += '<rect class="mlx-cap-b" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(bw) + '" height="' + f1(bh) + '"/>';
+      for(var i = 0; i < 6; i++) o += '<rect class="mlx-cap-col" x="' + f1(x + bw * (0.07 + i * 0.155)) + '" y="' + f1(by + bh * 0.16) + '" width="' + f1(bw * 0.06) + '" height="' + f1(bh * 0.74) + '"/>';
+      o += '<path class="mlx-cap-r" d="M' + f1(x - 4) + ' ' + f1(by) + 'L' + f1(x + bw / 2) + ' ' + f1(by - h * 0.14) + 'L' + f1(x + bw + 4) + ' ' + f1(by) + 'Z"/>';
+      o += '<rect class="mlx-cap-b" x="' + f1(x + bw * 0.34) + '" y="' + f1(by - h * 0.3) + '" width="' + f1(bw * 0.32) + '" height="' + f1(h * 0.18) + '"/><path class="mlx-cap-d" d="M' + f1(x + bw * 0.3) + ' ' + f1(by - h * 0.3) + 'A' + f1(bw * 0.2) + ' ' + f1(h * 0.24) + ' 0 0 1 ' + f1(x + bw * 0.7) + ' ' + f1(by - h * 0.3) + 'Z"/>';
+      return o + '</g>';
+    }
+
+    /* ---------------------------------------------------- Money */
+    function paintMoney(){
+      var g = Gm, M0 = st.money, rr = M0.srr, settled = rr === M0.rr, m = ML.money(M0.scn, M0.rr, M0.X, 12), mm = ML.money(M0.scn, rr, M0.X, 12), showT = M0.t;
+      var S = g.street, bg = street(S), fg = '<defs><marker id="mlx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="mlx-ahead"/></marker></defs>';
+      var NB = g.NB, L = g.phone ? 70 : 96, W = S.x1 - S.x0 - L, slot = W / (NB + 1.05), gy = S.y1 - 26, k = clamp((S.y1 - S.y0) / 300, 0.7, 1.2), vw = Math.min(56, slot * 0.42);
+      var big = Math.abs(M0.scn === 'buyBank' || M0.scn === 'sellBank' ? M0.X : mm.deposit) || 1, vMax = Math.max(60, (gy - S.y0) - 190 * k), neg = mm.ex < 0;
+      var bankH = 70 * k, vBot = gy - bankH - 18;
+      for(var i = 0; i < NB; i++){
+        var cx = S.x0 + L + slot * (i + 0.55), x = cx - vw / 2;
+        bg += bankBld(cx - slot * 0.38, gy, slot * 0.76, bankH, i);
+        if(showT < i) continue;
+        var dep = i === 0 ? (M0.scn === 'buyBank' || M0.scn === 'sellBank' ? M0.X : mm.deposit) : mm.rounds[i - 1];
+        var lend = mm.rounds[i], keep = Math.abs(dep) - Math.abs(lend), hIn = vMax * Math.abs(dep) / big, hK = vMax * keep / big;
+        fg += '<g class="mlx-vault' + (neg ? ' is-neg' : '') + '"><rect class="mlx-vin" x="' + f1(x) + '" y="' + f1(vBot - hIn) + '" width="' + f1(vw) + '" height="' + f1(Math.max(1, hIn)) + '" rx="4"/>' +
+          (hK > 0.5 ? '<rect class="mlx-keep" x="' + f1(x) + '" y="' + f1(vBot - hK) + '" width="' + f1(vw) + '" height="' + f1(hK) + '" rx="3"/>' : '') + '</g>';
+        // the ratio's knob rides the first vault that keeps a required share (bank 2 when the Fed trades with bank 1)
+        if(i === ((M0.scn === 'buyBank' || M0.scn === 'sellBank') ? 1 : 0)) g.v1 = { x: x, w: vw, line: vBot - hK, top: vBot - hIn, bot: vBot, hIn: hIn };
+        if(i < NB - 1 && showT >= i + 1){ var nx = cx + slot - vw / 2, ny = vBot - vMax * Math.abs(mm.rounds[i]) / big; fg += '<path class="mlx-pass' + (neg ? ' is-neg' : '') + '" d="M' + f1(x + vw + 3) + ' ' + f1(vBot - hIn + 8) + 'Q' + f1((x + vw + nx) / 2) + ' ' + f1(vBot - hIn - 16) + ' ' + f1(nx - 6) + ' ' + f1(ny + 6) + '" marker-end="url(#mlx-ah)"/>'; }
+        if(settled){
+          var amtW = money((neg ? -1 : 1) * Math.abs(dep), 0) + 'M';
+          var top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M reserves' : (i === 0 && M0.scn === 'cash' ? 'Cash ' : neg ? 'Deposits ' : 'Deposit ') + amtW;
+          if(tw(top, g.f) > slot - 4) top = i === 0 && (M0.scn === 'buyBank' || M0.scn === 'sellBank') ? (M0.scn === 'buyBank' ? '+' : '−') + money(M0.X, 0) + 'M' : amtW;
+          fg += tx(cx, vBot - hIn - 8, top, 'mlx-amt' + (neg ? ' is-neg' : ''), 'middle', g.f);
+          fg += tx(cx, gy + 17, 'Bank ' + (i + 1), 'mlx-rn', 'middle', g.f - 0.5);
+        }
+      }
+      if(showT >= NB && settled) fg += tx(S.x0 + L + slot * (NB + 0.4), gy + 17, '… more banks', 'mlx-rn', 'middle', g.f - 0.5);
+      // banner: new money from the drawn banks plus the rest equals the most it can change
+      var fsb = g.phone ? 12 : 14.5, by = g.banner.y, bx0 = S.x0 + 4, bx1 = S.x1 - 4, txt;
+      if(!settled) txt = 'Each bank keeps the required share and lends the rest';
+      else { var shownM = Math.round(m.now + m.rounds.slice(0, Math.min(NB, Math.floor(showT) + 1)).reduce(function(a, v){ return a + v; }, 0)), restM = Math.round(m.dm) - shownM;
+        txt = showT < NB ? 'New money so far: ' + money(shownM, 0) + 'M' : (g.phone ? 'Shown ' : 'New money shown ') + money(shownM, 0) + ' + later ' + money(restM, 0) + ' = ' + money(Math.round(m.dm), 0) + 'M'; }
+      fg += pill((bx0 + bx1) / 2, by, txt, fsb, 'mlx-banner', bx0, bx1);
+      if(settled) fg += tx((bx0 + bx1) / 2, by + fsb + 14, 'Money multiplier 1 ÷ ' + n(M0.rr) + ' = ' + n(m.mm) + (M0.scn === 'buyPublic' ? '; the deposit itself is new money too' : M0.scn === 'cash' ? '; cash in the bank was already money' : ''), 'mlx-sub', 'middle', g.f);
+      gBg.innerHTML = bg; gFg.innerHTML = fg;
+      var v1 = g.v1;
+      if(v1){ kRr.hide(false); var vx = v1.x - 26; kRr.place([vx, v1.bot - v1.hIn * 0.1, vx, v1.bot - v1.hIn * 0.25], M0.scn === 'buyBank' || M0.scn === 'sellBank' ? 'up' : 'left'); kRr.value(Math.round(M0.rr * 100)); } else kRr.hide(true);
+      segScn.style.left = '10px'; segScn.style.top = g.ctl.y + 'px';
+      player.el.style.left = (S.x0 + 8) + 'px'; player.el.style.right = ''; player.el.style.top = (S.y0 + 8) + 'px';
+      if(!settled) cause.set([{ t: 'Reserve ratio ' + n(m2(rr * 100)) + '%', role: 'mpc' }, { t: 'changing…', role: 'muted' }]);
+      else cause.set([{ t: SCNS.filter(function(s){ return s.value === M0.scn; })[0].label + ' ' + money(M0.X, 0) + 'M', role: 'g' }, { t: 'excess reserves ' + money(m.ex, 0) + 'M', role: 'mpc' }, { t: '× ' + n(m.mm), role: 'mpc' }, { t: 'money supply ' + (m.dm < 0 ? '' : '+') + money(Math.round(m.dm), 0) + 'M at most', role: 'out' }]);
+      live.textContent = cause.text();
+      svg.setAttribute('aria-label', 'Money creation: ' + cause.text());
+    }
+    function bankBld(x, y1, w, h, i){ var o = '<g class="mlx-bank">', by = y1 - h * 0.78; o += '<rect class="mlx-bk" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(h * 0.78) + '"/>';
+      for(var c = 0; c < 4; c++) o += '<rect class="mlx-bk-col" x="' + f1(x + w * (0.12 + c * 0.22)) + '" y="' + f1(by + h * 0.1) + '" width="' + f1(w * 0.09) + '" height="' + f1(h * 0.6) + '"/>';
+      o += '<path class="mlx-bk-r" d="M' + f1(x - 3) + ' ' + f1(by) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w + 3) + ' ' + f1(by) + 'Z"/>'; return o + '</g>'; }
+
+    /* ---------------------------------------------------- paint and layout */
+    function paint(){
+      if(!Gm) return;
+      var t = st.tab;
+      segChange.hidden = segAmt.hidden = t !== 'rounds'; segKind.hidden = segTool.hidden = segMpc.hidden = t !== 'gap'; segScn.hidden = t !== 'money';
+      kMpc.hide(t !== 'rounds'); kLev.hide(t !== 'gap'); kRr.hide(t !== 'money'); player.el.hidden = t === 'gap';
+      if(t === 'rounds') paintRounds(); else if(t === 'gap') paintGap(); else paintMoney();
+      [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.place(); });
+    }
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W < 640);
+      if(!force && W === lastW && H0 === lastH && Gm){ [cueR, cueG, cueM].forEach(function(c){ if(c.active()) c.place(); }); return; }
+      lastW = W; lastH = H0; Gm = geo(W);
+      sceneBox.style.height = Gm.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Gm.H);
+      [segChange, segAmt, segKind, segTool, segMpc, segScn].forEach(function(e){ e.classList.toggle('is-ph', Gm.phone); });
+      paint();
+      if(tour && tour.active()) tour.place();
+    }
+
+    /* ---------------------------------------------------- Show me how */
+    function knobEl(c){ return c.knob || c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = st.tab === 'rounds' ? [
+        { id: 'mpc', text: 'Drag the split on the first stack: the green part is spent at the next shop, the gold part saved in the jar. That share spent is the MPC.', target: function(){ return knobEl(kMpc); } },
+        { id: 'change', text: 'Switch the change: a tax cut starts as income, not spending; both rising at once nets one times the change.', target: function(){ return segChange; } },
+        { id: 'play', text: 'Watch the rounds pass down the street; the banner adds them up.', target: function(){ return player.el; } }]
+        : st.tab === 'gap' ? [
+        { id: 'lever', text: 'Pull the lever: AD moves by the change times the multiplier. The tick on the slot is the change that closes the gap exactly.', target: function(){ return knobEl(kLev); } },
+        { id: 'tool', text: 'Switch to taxes: the tax multiplier is smaller, so taxes must change by more.', target: function(){ return segTool; } },
+        { id: 'meter', text: 'Go past the tick and the meter turns: an inflationary gap. That is what multiplying the gap does.', target: function(){ var b = sceneBox.getBoundingClientRect(); return { left: b.left + Gm.graph.x, top: b.top + Gm.graph.y, right: b.left + Gm.graph.x + Gm.graph.w, bottom: b.top + Gm.graph.y + Gm.graph.w * 0.94, width: Gm.graph.w, height: Gm.graph.w * 0.94 }; } }]
+        : [{ id: 'rr', text: 'Drag the line in the first vault: the share each bank must keep. A lower ratio means more lending.', target: function(){ return knobEl(kRr); } },
+           { id: 'scn', text: 'Switch what happens: a Fed purchase from a bank makes all of it excess reserves; a cash deposit adds no money at first.', target: function(){ return segScn; } },
+           { id: 'play', text: 'Watch each loan land as the next bank’s deposit.', target: function(){ return player.el; } }];
+      tour = K.tour({ key: 'apmacro-mlx-' + st.tab, label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    function refHtml(){
+      ref.innerHTML = '<p class="mlx-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-h">The formulas</h3>' +
+        '<ul><li><b>MPS</b> = 1 − MPC.</li><li><b>Spending multiplier</b> = 1 ÷ MPS, for a change in purchases, investment or exports.</li><li><b>Tax multiplier</b> = −MPC ÷ MPS: negative and one smaller in size, because only the MPC share of a tax change is spent in the first round. A change in transfer payments works the same way with the opposite sign.</li><li>Purchases and taxes rising by the same amount raise real GDP by that amount (multiplier 1).</li><li><b>Closing a gap</b>: direction first, then change = gap ÷ multiplier. Multiplying the gap is the most common slip.</li><li><b>Money multiplier</b> (limited reserves) = 1 ÷ required reserve ratio. Largest change in the money supply = excess reserves × money multiplier, plus the new deposits themselves when the Fed buys from the public; a cash deposit adds nothing at first.</li></ul>' +
+        '<h3 class="ls-h">What the street shows</h3>' +
+        '<p>Each stack is one round of income: the green part is spent at the next shop (it becomes the next round), the gold part is saved in the jar. Stacks are drawn to scale against the first one. The banner adds the rounds drawn and the rounds past the end of the street, so the numbers on screen add up to the printed total. In the end all of the new money is saved: the jars together hold the original change. These are the largest changes, in the simple model with a constant price level, no income taxes and no imports.</p>' +
+        '<h3 class="ls-h">The gap and the banks</h3>' +
+        '<p>Close a gap: one step of AD on the graph is the whole gap ($200 billion), so the lever’s change times the multiplier moves AD that share of a step; the tick on the lever’s slot is the change that closes the gap. Money: the bank keeps the required share of each deposit and lends the rest; each loan is spent and redeposited at the next bank (no one holds more cash). With ample reserves the Fed sets its policy rate with administered rates, and the money multiplier does not describe what banks do.</p>' +
+        '<p class="ls-sub">The old lab’s balance sheet and money market graph are in Test yourself (Money creation); the old cascade of rows is now the street.</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+    refHtml();
+    function resized(){ clearTimeout(rz); rz = setTimeout(function(){ if(onScreen) layoutNow(); }, 60); }
+    window.addEventListener('resize', resized);
+    if(window.ResizeObserver) new ResizeObserver(resized).observe(sceneBox);
+    sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
+    try{ new MutationObserver(function(){ FAM = null; paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }catch(e){}
+    function shownFn(m){
+      st.mode = m; onScreen = m === 'explore';
+      if(onScreen){ setTimeout(function(){ layoutNow(true); cueNow().show(); }, 40); }
+      else { cancelAnimationFrame(raf); raf = 0; player.stop(); st.smpc = st.mpc; st.gap.sv = st.gap.v; st.money.srr = st.money.rr; if(st.t < 99) st.t = 99; if(st.money.t < 99) st.money.t = 99; stopTour(); hideCue(false); }
+    }
+    window.__mlx = { G: function(){ return Gm; }, S: function(){ return st; }, busy: function(){ return !!raf || player.playing(); },
+      set: function(o){ cancelAnimationFrame(raf); raf = 0; player.stop(); if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.mpc){ st.mpc = st.smpc = o.mpc; } if(o.change){ st.change = o.change; press(segChange, o.change); } if(o.amt){ st.amt = o.amt; press(segAmt, o.amt); }
+        if(o.gap){ Object.keys(o.gap).forEach(function(k){ st.gap[k] = o.gap[k]; }); st.gap.sv = st.gap.v; press(segKind, st.gap.kind); press(segTool, st.gap.tool); press(segMpc, st.gap.mpc); kLev.value(st.gap.v); }
+        if(o.money){ Object.keys(o.money).forEach(function(k){ st.money[k] = o.money[k]; }); st.money.srr = st.money.rr; press(segScn, st.money.scn); }
+        if(o.t != null) st.t = o.t; layoutNow(true); },
+      rounds: rounds, roundsSum: roundsSum };
+    return { stage: stage, ref: ref, shown: shownFn, ready: function(s){ LS = s; setTimeout(function(){ layoutNow(true); }, 30); } };
   }
 
   /* ============================================================ test yourself */
