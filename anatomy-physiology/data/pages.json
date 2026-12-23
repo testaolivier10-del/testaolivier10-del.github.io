@@ -183,14 +183,17 @@
       "slug": "word-roots",
       "name": "Word root builder",
       "tag": "Split any term into parts you already know.",
-      "blurb": "Decode medical terms from their parts, or build a term from its meaning.",
-      "lede": "Break medical terms into parts to work out what they mean.",
+      "blurb": "Snap prefixes, roots and endings together on a drawn body and watch the meaning build, then decode real terms.",
+      "lede": "Build medical words from their parts and see what each part means.",
       "title": "Medical word root builder",
-      "desc": "Decode anatomy and medical terms from their prefixes, roots and suffixes, or build a term from its meaning. Linked to the course glossary.",
+      "desc": "Build anatomy and medical terms from prefixes, roots and suffixes on a drawn body, see the meaning assemble, then decode real terms. Linked to the course glossary.",
       "script": "tools/word-roots.js",
       "css": "tools/word-roots.css",
       "data": "word-roots.json",
-      "studio": true
+      "studio": true,
+      "kit2": true,
+      "extraScripts": ["tools/word-roots-explore.js"],
+      "extraCss": ["tools/word-roots-explore.css"]
     }
   ]
 }

@@ -38,6 +38,11 @@
      is drawn in #app and moved into the calm frame (studioCard,
      studioAnswered); lookups go through the document (cq). */
   var ST = window.AnpToolKit && window.AnpToolKit.studio ? window.AnpToolKit.studio() : null, steps = null;
+  /* Tools v2 (docs/tools-v2-anp-word-roots-brief.md): with the kit on the page (pages.json "kit2": true), Explore is the
+     word builder of tools/word-roots-explore.js (the body and Any word), and this whole tool (Decode, Build, the Part
+     bank, every item id) lives in Test yourself as "Decode and build all terms". WX.sub stands in for the studio. */
+  var WX = ST && window.LevlKit2 && window.AnpWordExplore && window.AnpToolKit.kit2 ? window.AnpWordExplore.start(ST) : null;
+  if(WX) ST = WX.sub;
   function cq(el){ return ST ? document : el; }
   if(ST){
     ST.root.classList.add('wr-ls');
@@ -517,6 +522,7 @@
     // A term whose topic is not in this curriculum build is left out, never shown out of order.
     DATA.terms = DATA.terms.filter(function(t){ return t.topic in TOPIC_IDX; });
     mount();
+    if(WX) WX.ready(DATA);
   }).catch(function(){
     if(ST){ ST.suspend(true); app.classList.remove('kt-staging'); }
     app.innerHTML = '<p class="wr-msg">The word root builder could not load. Check your connection and reload the page.</p>';

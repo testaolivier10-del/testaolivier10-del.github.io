@@ -1,0 +1,145 @@
+/* A&P Word roots, tools v2 (tools/word-roots-explore.js; docs/tools-v2-anp-word-roots-brief.md). One colour per kind of
+   part everywhere: prefix purple, root teal, ending orange; the finished term ink. */
+.wr2{
+  --wr-pre:#7A3FB0; --wr-pre-ink:#63308F; --wr-pre-bg:#F1E7FA;
+  --wr-root:#0F7A6E; --wr-root-ink:#0B5F56; --wr-root-bg:#DDF3EF;
+  --wr-suf:#C25A10; --wr-suf-ink:#9A4508; --wr-suf-bg:#FBE8D8;
+  --wr-bg:#FBF6F0; --wr-paper:#FFFFFF; --wr-line:#3B4240;
+  --wr-tray:#E9DCC6; --wr-tray-dk:#C9B28C;
+  display:flex;flex-direction:column;gap:8px;min-height:0;
+}
+:root[data-theme="dark"] .wr2{
+  --wr-pre:#C9A2EE; --wr-pre-ink:#D6B8F2; --wr-pre-bg:#3A2D4B;
+  --wr-root:#5FD3C3; --wr-root-ink:#7CDDD0; --wr-root-bg:#1F3D3A;
+  --wr-suf:#F5A15E; --wr-suf-ink:#F8B57E; --wr-suf-bg:#44301F;
+  --wr-bg:#1D2427; --wr-paper:#262E32; --wr-line:#C9D1CF; --wr-tray:#3A3329; --wr-tray-dk:#57493A;
+}
+.wr2 .tk2-cz.is-prefix,.wr2 .is-prefix{--cz:var(--wr-pre);--cz-ink:var(--wr-pre-ink);color:var(--wr-pre-ink);}
+.wr2 .tk2-cz.is-root,.wr2 .is-root{--cz:var(--wr-root);--cz-ink:var(--wr-root-ink);color:var(--wr-root-ink);}
+.wr2 .tk2-cz.is-suffix,.wr2 .is-suffix{--cz:var(--wr-suf);--cz-ink:var(--wr-suf-ink);color:var(--wr-suf-ink);}
+.wr2 .tk2-cz.is-term{--cz:var(--ink);--cz-ink:var(--ink);color:var(--ink);background:var(--white);}
+.wr2-ref .is-prefix{color:#63308F;} .wr2-ref .is-root{color:#0B5F56;} .wr2-ref .is-suffix{color:#9A4508;}
+
+/* the picture: the body beside the word builder (under it on a phone) */
+.wr2-main{display:grid;grid-template-columns:minmax(220px, 34%) 1fr;gap:14px;align-items:start;padding:12px;border-radius:18px;background:var(--wr-bg);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);}
+.wr2-main.is-any,.wr2-main.is-nobody{grid-template-columns:1fr;}
+.wr2-pic{position:relative;max-height:calc(100vh - 320px);aspect-ratio:380/640;margin:0 auto;width:100%;}
+.wr2-pic[hidden]{display:none;}
+.wr2-svg{display:block;width:100%;height:100%;}
+@media (max-width:640px){
+  .wr2-main{grid-template-columns:1fr;padding:8px;gap:8px;}
+  .wr2-pic{max-height:46vh;width:auto;height:46vh;}
+}
+@media (min-width:640.02px) and (max-width:900px){ .wr2-main{grid-template-columns:minmax(200px, 40%) 1fr;} }
+.wr2-lines{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px;}
+@media (max-width:640px){ .wr2-lines{min-height:80px;align-items:flex-start;} }
+
+/* the body */
+.wr2-skin{fill:url(#wr2-skin);stroke:#B9846A;stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.wr2-skin2{fill:#E3B391;stroke:#B9846A;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-cavity{fill:url(#wr2-cav);opacity:.92;}
+.wr2-ribs{fill:none;stroke:#EADCC5;stroke-width:4px;stroke-linecap:round;opacity:.55;}
+.wr2-sternum{fill:#EADCC5;opacity:.8;}
+.wr2-skull{fill:#EFE3CC;}
+.wr2-brain{fill:#EDB3B8;stroke:#B9767E;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-gyri{fill:none;stroke:#C98790;stroke-width:1.4px;}
+.wr2-eye{fill:#fff;stroke:#7A5B48;stroke-width:1px;vector-effect:non-scaling-stroke;} .wr2-iris{fill:#4B6E8C;}
+.wr2-nose{fill:#D79D7A;} .wr2-mouth{fill:none;stroke:#A0574A;stroke-width:2px;stroke-linecap:round;}
+.wr2-throat{fill:#C77A70;opacity:.75;}
+.wr2-trachea{fill:#D9DEE4;stroke:#8D98A4;stroke-width:1px;vector-effect:non-scaling-stroke;}
+.wr2-lung{fill:#E9A3AC;stroke:#B56772;stroke-width:1.3px;vector-effect:non-scaling-stroke;}
+.wr2-heart{fill:#C8352A;stroke:#8E1F16;stroke-width:1.3px;vector-effect:non-scaling-stroke;}
+.wr2-diaph{fill:none;stroke:#B4614E;stroke-width:3px;}
+.wr2-liver{fill:#8E3B2E;stroke:#5E2219;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-stomach{fill:#E39A8C;stroke:#A85B4F;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-spleen{fill:#7E3550;} .wr2-pancreas{fill:#E8C07A;stroke:#B38A44;stroke-width:1px;vector-effect:non-scaling-stroke;}
+.wr2-kidney{fill:#9E4B3B;opacity:.75;}
+.wr2-gut{fill:#E7B49F;stroke:#B9806B;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-coils{fill:none;stroke:#C98B74;stroke-width:2px;}
+.wr2-hipbone{fill:#EADCC5;opacity:.85;}
+.wr2-bladder{fill:#E8D36E;stroke:#B39A2E;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.wr2-vein{fill:none;stroke:#4D5FA8;stroke-width:3px;stroke-linecap:round;opacity:.8;}
+.wr2-armhi,.wr2-hand,.wr2-skinp{fill:none;stroke:transparent;stroke-width:10px;stroke-linecap:round;}
+.wr2-femur{fill:none;stroke:#EADCC5;stroke-width:9px;stroke-linecap:round;opacity:.8;}
+.wr2-quad{fill:#C96B5C;opacity:.8;}
+.wr2-knee{fill:#EADCC5;stroke:#B9A27A;stroke-width:1px;vector-effect:non-scaling-stroke;}
+.wr2-tibia{fill:none;stroke:#EADCC5;stroke-width:8px;stroke-linecap:round;opacity:.85;}
+
+/* a lit organ, and what the ending does to it */
+.wr2-svg [data-org]{transition:transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s, filter .4s;transform-box:fill-box;transform-origin:center;}
+.wr2-svg [data-org].is-lit{filter:drop-shadow(0 0 4px var(--wr-root)) drop-shadow(0 0 2px var(--wr-root));}
+.wr2-svg .wr2-armhi.is-lit,.wr2-svg .wr2-hand.is-lit,.wr2-svg .wr2-skinp.is-lit{stroke:color-mix(in srgb, var(--wr-root) 60%, transparent);}
+.wr2-svg [data-org].is-inflamed{fill:#E0412F;filter:drop-shadow(0 0 6px #FF5A3C);animation:wr2-throb 1.4s ease-in-out infinite;}
+.wr2-svg [data-org].is-big{transform:scale(1.3);}
+.wr2-svg [data-org].is-out{transform:translate(0,-14px);opacity:.18;}
+.wr2-svg [data-org].is-pain{animation:wr2-throb 1s ease-in-out infinite;}
+@keyframes wr2-throb{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.wr2-incision{stroke:#8E1F16;stroke-width:3px;stroke-linecap:round;animation:wr2-draw .6s ease-out both;stroke-dasharray:40;}
+.wr2-stoma{fill:#3A1712;stroke:#FFD2C8;stroke-width:1.5px;}
+.wr2-scope{stroke:#5D6470;stroke-width:4px;stroke-linecap:round;animation:wr2-draw .6s ease-out both;stroke-dasharray:120;}
+.wr2-scopel{fill:#FFF3A6;filter:drop-shadow(0 0 5px #FFE45C);}
+.wr2-pain{fill:none;stroke:#E0412F;stroke-width:3px;stroke-linecap:round;}
+.wr2-lump{fill:#B2573F;stroke:#6E2A1C;stroke-width:1.2px;}
+.wr2-tracep{fill:none;stroke:var(--wr-root);stroke-width:2.5px;stroke-linejoin:round;}
+@keyframes wr2-draw{from{stroke-dashoffset:120;}to{stroke-dashoffset:0;}}
+@media (prefers-reduced-motion: reduce){ .wr2-svg [data-org]{transition:opacity .2s;} .wr2-svg [data-org].is-inflamed,.wr2-svg [data-org].is-pain{animation:none;} .wr2-incision,.wr2-scope{animation:none;} }
+:root.reduce-motion .wr2-svg [data-org].is-inflamed,:root.reduce-motion .wr2-svg [data-org].is-pain{animation:none;}
+
+/* the word strip and the tray */
+.wr2-side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.wr2-word{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--wr-paper);box-shadow:0 1px 0 rgba(0,0,0,.06), inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);}
+.wr2-strip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;min-height:58px;}
+.wr2-empty{color:var(--muted);font-weight:700;align-self:center;}
+.wr2-join{align-self:center;font-weight:900;color:var(--muted);font-size:18px;margin-top:-16px;}
+.wr2-placed{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:pointer;max-width:12em;}
+.wr2-placed:focus-visible{outline:3px solid var(--cink);outline-offset:3px;border-radius:10px;}
+.wr2-pm{font-size:12.5px;font-weight:700;line-height:1.25;text-align:center;color:inherit;}
+.wr2-tile,.wr2-tb{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:10px;font-weight:900;font-size:16px;white-space:nowrap;
+  border:2px solid currentColor;box-shadow:0 3px 0 color-mix(in srgb, currentColor 55%, transparent);}
+.wr2-tile.is-prefix,.wr2-tb.is-prefix{background:var(--wr-pre-bg);} .wr2-tile.is-root,.wr2-tb.is-root{background:var(--wr-root-bg);} .wr2-tile.is-suffix,.wr2-tb.is-suffix{background:var(--wr-suf-bg);}
+.wr2-spell{margin:0;min-height:1.4em;}
+.wr2-term{font-size:22px;letter-spacing:.01em;}
+.wr2-link{color:var(--muted);font-weight:600;}
+.wr2-wait{color:var(--muted);font-size:14px;font-weight:700;}
+.wr2-mean{margin:0;font-size:15px;line-height:1.45;}
+.wr2-mean:empty{display:none;}
+.wr2-lit{color:var(--muted);font-weight:700;} .wr2-real{font-weight:800;}
+.wr2-tray{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:linear-gradient(var(--wr-tray), color-mix(in srgb, var(--wr-tray) 80%, var(--wr-tray-dk)));
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.5);}
+.wr2-row{display:flex;align-items:flex-start;gap:8px;}
+.wr2-rowh{flex:none;width:5.6em;padding-top:10px;font-size:12.5px;font-weight:900;color:var(--ink);opacity:.75;}
+.wr2-tiles{display:flex;flex-wrap:wrap;gap:6px;}
+.wr2-tb{cursor:pointer;background:var(--wr-paper);}
+.wr2-tb:hover{transform:translateY(-1px);}
+.wr2-tb:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.wr2-tb[aria-disabled="true"]{opacity:.38;box-shadow:none;cursor:not-allowed;}
+.wr2-tb.is-used{opacity:.5;box-shadow:none;}
+.wr2-deal{font:inherit;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;
+  background:var(--white);color:var(--ink);border:1.5px solid color-mix(in srgb, var(--ink) 25%, transparent);}
+.wr2-deal svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.wr2-deal[hidden]{display:none;}
+
+/* Test yourself */
+.wr2-off{display:none !important;}
+.wr2-q .wr2-main{grid-template-columns:minmax(200px, 34%) 1fr;}
+.wr2-q .wr2-main.is-nobody{grid-template-columns:1fr;}
+.wr2-strip.is-q .wr2-placed{cursor:default;}
+.wr2-placed.is-ask .wr2-tile{outline:3px solid var(--ink);outline-offset:2px;}
+.wr2-qbox{display:flex;flex-direction:column;gap:10px;}
+.wr2-qtext{margin:0;font-weight:700;font-size:16px;line-height:1.45;}
+.wr2-opts{display:flex;flex-direction:column;gap:8px;}
+.wr2-opts[hidden]{display:none;}
+.wr2-opt{font:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid color-mix(in srgb, var(--ink) 22%, transparent);background:var(--white);color:var(--ink);font-weight:700;cursor:pointer;line-height:1.35;}
+.wr2-opt:hover{border-color:var(--ink);}
+.wr2-opt:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.wr2-opt.is-right{border-color:#1E8A4C;background:color-mix(in srgb, #1E8A4C 12%, var(--white));}
+.wr2-opt.is-right::before{content:"\2713  Correct: ";font-weight:900;color:#1E8A4C;}
+.wr2-opt.is-wrong{border-color:#C0392B;background:color-mix(in srgb, #C0392B 10%, var(--white));}
+.wr2-opt.is-wrong::before{content:"\2715  Your answer: ";font-weight:900;color:#C0392B;}
+.wr2-opt[aria-disabled="true"]{cursor:default;}
+.wr2-fb{margin:0;font-size:14.5px;line-height:1.45;}
+.wr2-fb:empty{display:none;}
+.wr2-fb.is-good{padding:8px 10px;border-radius:10px;background:color-mix(in srgb, #1E8A4C 12%, var(--white));border-left:4px solid #1E8A4C;}
+.wr2-fb.is-bad{padding:8px 10px;border-radius:10px;background:color-mix(in srgb, #C0392B 10%, var(--white));border-left:4px solid #C0392B;}
+.wr2-sub{margin:0 0 8px;}
