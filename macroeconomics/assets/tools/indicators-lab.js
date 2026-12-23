@@ -1,392 +1,584 @@
-/* Economic indicators lab page (skills tool, free; docs/apmacro-spec.md section 6).
-   OWNED BY THIS TOOL ONLY (builder T3, docs/apmacro-briefs/t3.md). Model:
-   ApMacroMath.indicatorsLab (macroeconomics/assets/tools/math/indicators-lab.js);
-   frame: ApMacroTools.modes and drill on the Tool Studio; plots ApMacroPlot.
+/* Economic indicators lab page (skills tool, free; docs/apmacro-spec.md section 6; tools v2:
+   docs/tools-v2-apmacro-indicators-lab-brief.md). Mounts into #app with ApMacroTools.kit2; the model is
+   ApMacroMath.indicatorsLab (macroeconomics/assets/tools/math/indicators-lab.js): every number on the picture comes
+   from it (ApMacroCalc recipes), and every total printed on the picture is the sum of what is drawn.
 
-   Explore, four views (each once its topic is published):
-     GDP       add an economy's transactions one at a time: each is a token
-               sized by its dollars that drops into C, I, G or X (an import
-               lands in C or I and its twin hangs under −M) or into Not
-               counted with its reason; GDP is the sum (gdpTokens()).
-     Prices    the basket itself as two receipts (base-year prices and this
-               year's, the same quantities), the CPI as the ratio of their
-               totals (choose the base year), then CPI and inflation by year,
-               and a wage in base-year dollars.
-     Real GDP  the same year's goods at this year's prices and at base-year
-               prices (the gap is only price), then nominal and real GDP
-               (nominal ÷ deflator × 100) by year.
-     Jobs      100 adults as people standing in three places (employed,
-               unemployed with its three kinds, not in the labor force),
-               with the labor force bracket over the first two; events walk
-               people between places and the bracket and rates follow.
-   Test yourself: what counts in GDP, GDP by expenditure, CPI and inflation,
-   real versus nominal, the labor force rates, the kinds of unemployment. */
+   EXPLORE: explore() below, five tabs on one drawn stage (each once its topic is published):
+     GDP        an economy's transactions as tags on a street: tap one and it flies into its jar (C, I, G, exports;
+                an import lands in C or I and its twin in −M) or into "Not in GDP" with the reason; the jars hold one
+                coin per $10 billion and GDP = C + I + G + X − M is their sum. New economy deals another.
+     Prices     a shop counter with the basket (10 pizzas, 4 movie tickets, 4 cans of 5 gallons of gas) and two
+                receipts, the base year's and this year's: the CPI is this year's total ÷ the base year's × 100. The
+                year knob on the calendar is the main control; the base year a quiet setting.
+     Real GDP   the year's output in a yard (crates of 100 loaves, bikes) priced twice: at this year's prices
+                (nominal GDP) and at 2021's (real GDP); the gap is only prices, and the deflator is their ratio.
+     Jobs       100 adults in three places (at work, the job center with its three lines, not in the labor force);
+                what happens walks people between places, and the bracket and the rates follow the people as they
+                arrive.
+     Interest   a loan at a bank counter: the nominal rate, inflation and the real rate that is left as arrows on a
+                percent ruler, with the expected inflation the loan was priced on: who gains when inflation surprises.
+   TEST YOURSELF: ApMacroTools.drill with the model's eight kinds (record ids indicators-lab:<context>:<step>). */
 (function(){
   'use strict';
-  var T = window.ApMacroTools, M = window.ApMacroMath, P = window.ApMacroPlot;
-  (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers & formulas'); })();
-  if(!T || !M || !M.indicatorsLab || M.indicatorsLab.stub || !P) return;
-  var IL = M.indicatorsLab, esc = T.esc, n = IL.n, usd = IL.usd;
+  var T = window.ApMacroTools, M = window.ApMacroMath;
+  (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers and formulas'); })();
+  if(!T || !M || !M.indicatorsLab || M.indicatorsLab.stub) return;
+  var IL = M.indicatorsLab, esc = T.esc, n = IL.n;
 
   T.mount('indicators-lab', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'indicators-lab',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+    T.kit2(app, { slug: 'indicators-lab',
+      explore: function(host){ return explore(host, data); },
+      quiz: function(host){ quiz(host, data); } });
   });
 
-  function seg(label, items, value, onChange, cls){
-    var el = document.createElement('div');
-    el.className = 'ls-seg ind-seg' + (cls ? ' ' + cls : '');
-    el.setAttribute('role', 'group'); el.setAttribute('aria-label', label);
-    el.innerHTML = items.map(function(it){ return '<button type="button" class="bt-mode" data-v="' + esc(it.value) + '" aria-pressed="' + (it.value === value) + '">' + esc(it.label) + '</button>'; }).join('');
-    el.addEventListener('click', function(e){ var b = e.target.closest('button[data-v]'); if(b){ set(b.getAttribute('data-v')); onChange(b.getAttribute('data-v')); } });
-    function set(v){ el.querySelectorAll('button[data-v]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); }
-    return { el: el, set: set };
-  }
   function f1(v){ return Math.round(v * 10) / 10; }
-  var SHORT = { fridge: 'New refrigerator', haircut: 'Haircut', rent: 'Apartment rent', groceries: 'Groceries', dentist: 'Dentist visit', trucks: 'New trucks', house: 'Newly built house',
-    inventory: 'Unsold sofas (inventory)', datacenter: 'New data center', firefighters: 'Firefighters\' pay', bridge: 'New bridge', ship: 'Navy ship', soybeans: 'Soybeans sold to Japan',
-    tourist: 'Hotel stay by a visitor', plane: 'Airplane sold to India', laptops: 'Imported laptops', scanner: 'Imported scanners', socsec: 'Social Security checks',
-    ubenefit: 'Unemployment benefits', stock: 'Shares of stock', bond: 'Savings bond', usedcar: 'Used car', flour: 'Flour for bread', cooking: 'Cooking at home', mexico: 'US-owned factory in Mexico' };
-  var COMP = [{ id: 'C', name: 'C', long: 'Consumption' }, { id: 'I', name: 'I', long: 'Investment' }, { id: 'G', name: 'G', long: 'Government purchases' }, { id: 'X', name: 'X', long: 'Exports' }, { id: 'M', name: '−M', long: 'Imports (subtracted)' }];
-  var PLACE = { C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'Exports (X)', CM: 'Consumption, then subtracted as an import', IM: 'Investment, then subtracted as an import', none: 'Not counted in GDP' };
-  // Dot colors for the jobs view, in GROUPS order.
-  var JOB_CLS = { E: 'is-emp', uF: 'is-uf', uS: 'is-us', uC: 'is-uc', nDis: 'is-dis', nRet: 'is-out', nStu: 'is-out', nOth: 'is-out' };
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function tx(x, y, t, cls, anchor, size){ return '<text x="' + f1(x) + '" y="' + f1(y) + '"' + (cls ? ' class="' + cls + '"' : '') + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(t) + '</text>'; }
+  function money(x, d){ var v = d ? M.fixed(Math.abs(x), 2) : String(Math.round(Math.abs(x))); var p = v.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (x < 0 ? '−' : '') + '$' + p.join('.'); }
+  function cap(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function el(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
 
-  /* ------------------------------------------------ jobs: people in places
-     The 100 adults are people standing in three places: Employed,
-     Unemployed (looking; frictional, structural, cyclical) and Not in the
-     labor force (discouraged, retired, students, others). A bracket over the
-     first two is the labor force; it stretches and shrinks as people walk
-     between places (each person keeps its own figure, so an event is seen as
-     people walking). */
-  var JOB_ORDER = ['E', 'uF', 'uS', 'uC', 'nDis', 'nRet', 'nStu', 'nOth'];
-  var JOB_NAME = { E: 'Employed', uF: 'Frictional', uS: 'Structural', uC: 'Cyclical', nDis: 'Discouraged', nRet: 'Retired', nStu: 'Students', nOth: 'Others' };
-  function peopleFrom(J){ var out = []; JOB_ORDER.forEach(function(g){ for(var k = 0; k < J[g]; k++) out.push(g); }); return out; }
-  // Who walks: people leave the groups that shrank (the last to arrive first) and join the groups that grew.
-  function movePeople(people, from, to){
-    var leave = [], need = [];
-    JOB_ORDER.forEach(function(g){ var d = (to[g] || 0) - (from[g] || 0); if(d < 0){ var idx = []; people.forEach(function(x, i){ if(x === g) idx.push(i); }); leave = leave.concat(idx.slice(d)); } else for(var k = 0; k < d; k++) need.push(g); });
-    need.forEach(function(g, i){ if(leave[i] != null) people[leave[i]] = g; });
-  }
-  function jobLayout(J, W, H){
-    var top = 58, A = Math.max(120, H - top - 6), gap = 12, R = Math.max(5, Math.round(Math.sqrt(66 * 0.62 * A / (0.4 * W)))), L;
-    for(var tries = 0; tries < 14; tries++, R++){
-      var ch = A / R, cw = ch * 0.62, pad = 6;
-      var E = { x: 4, w: Math.max(84, Math.ceil(J.E / R) * cw + 2 * pad) };
-      // a sub-group: a block of A / n height with a label line, people in rows that fill left to right
-      // block heights follow the head counts (a bigger group gets more rows)
-      var sub = function(ids, x){
-        var wt = ids.map(function(g){ return Math.max(J[g], 1) + 3; }), tot = wt.reduce(function(a, b){ return a + b; }, 0), w = 0, hs = [], rows = [], base = 15 + ch + 2, spare = Math.max(0, A - base * ids.length);
-        ids.forEach(function(g, j){ var bh = base + spare * wt[j] / tot, rr = Math.max(1, Math.floor((bh - 15) / ch)); hs.push(bh); rows.push(rr); w = Math.max(w, Math.ceil(Math.max(J[g], 1) / rr) * cw); });
-        return { x: x, w: Math.max(W < 480 ? 66 : 92, w + 2 * pad), rows: rows, hs: hs, ids: ids };
-      };
-      var U = sub(['uF', 'uS', 'uC'], E.x + E.w + gap), N = sub(['nDis', 'nRet', 'nStu', 'nOth'], 0);
-      N.x = U.x + U.w + gap * 1.6;
-      L = { R: R, ch: ch, cw: cw, pad: pad, top: top, A: A, E: E, U: U, N: N };
-      if(N.x + N.w <= W - 4) break;
-    }
-    return L;
-  }
-  function jobsScene(box, J, r, people, changed){
-    changed = changed || {};
-    var W = Math.max(300, box.clientWidth || 600), H = Math.max(230, Math.min(520, box.clientHeight || 340)), L = jobLayout(J, W, H), narrow = W < 480;
-    var key = W + 'x' + H, svg = box.querySelector('svg.ind-jsvg');
-    if(!svg || box.getAttribute('data-k') !== key){
-      box.setAttribute('data-k', key);
-      var figs = people.map(function(_, i){ return '<g class="ind-p" data-i="' + i + '"><use href="#ind-person"/></g>'; }).join('');
-      box.innerHTML = '<svg class="ind-jsvg is-fresh" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img"><defs><g id="ind-person"><circle cx="0" cy="-0.83" r="0.15"/><path d="M-0.21 -0.02V-0.45Q-0.21 -0.64 0 -0.64Q0.21 -0.64 0.21 -0.45V-0.02Z"/></g></defs><g class="ind-zones"></g><g class="ind-people">' + figs + '</g></svg>';
-      svg = box.querySelector('svg.ind-jsvg');
-      svg.addEventListener('click', function(){ svg.classList.toggle('is-named'); });
-      requestAnimationFrame(function(){ svg.classList.remove('is-fresh'); });
-    }
-    var z = [], f1x = f1, y0 = L.top, A = L.A;
-    // zones
-    function zone(x, w, cls, title){ z.push('<rect class="ind-zone ' + cls + '" x="' + f1x(x) + '" y="' + f1x(y0 - 4) + '" width="' + f1x(w) + '" height="' + f1x(A + 8) + '" rx="10"/>'); if(title) z.push('<text class="ind-zt ' + cls + '" x="' + f1x(x + 8) + '" y="' + f1x(y0 + 12) + '">' + title + '</text>'); }
-    zone(L.E.x, L.E.w, 'is-e', '');
-    zone(L.U.x, L.U.w, 'is-u', '');
-    zone(L.N.x, L.N.w, 'is-n', '');
-    // the labor force bracket over Employed and Unemployed
-    var bx0 = L.E.x, bx1 = L.U.x + L.U.w, by = 16;
-    z.push('<path class="ind-brk" d="M' + f1x(bx0) + ' ' + (by + 8) + 'V' + by + 'H' + f1x(bx1) + 'V' + (by + 8) + '"/>');
-    z.push('<text class="ind-brt" x="' + f1x((bx0 + bx1) / 2) + '" y="' + (by - 4) + '" text-anchor="middle">Labor force ' + r.lf + '</text>');
-    z.push('<text class="ind-brt is-n" x="' + f1x(L.N.x + L.N.w / 2) + '" y="' + (by - 4) + '" text-anchor="middle">' + (narrow ? 'Not in it ' : 'Not in the labor force ') + r.nilf + '</text>');
-    z.push('<text class="ind-zh is-e" x="' + f1x(L.E.x + L.E.w / 2) + '" y="' + (y0 - 12) + '" text-anchor="middle">Employed ' + J.E + '</text>');
-    z.push('<text class="ind-zh is-u" x="' + f1x(L.U.x + L.U.w / 2) + '" y="' + (y0 - 12) + '" text-anchor="middle">' + (narrow ? 'Looking ' : 'Unemployed ') + r.U + '</text>');
-    // where each person stands
-    var spot = {}, pos = {};
-    spot.E = function(k){ return [L.E.x + L.pad + L.cw * (Math.floor(k / L.R) + 0.5), y0 + L.ch * (k % L.R + 1) - 2]; };
-    [L.U, L.N].forEach(function(S){
-      var acc = 0;
-      S.ids.forEach(function(g, j){
-        var by0 = y0 + acc, rows = S.rows[j]; acc += S.hs[j];
-        // Pass 2: a kind is named when the last event moved people into or out of it; a tap on the picture names every kind.
-        z.push('<text class="ind-sub is-' + g + (changed[g] ? '' : ' is-quiet') + '" x="' + f1x(S.x + 6) + '" y="' + f1x(by0 + 11) + '">' + JOB_NAME[g] + ' ' + J[g] + '</text>');
-        if(j) z.push('<line class="ind-subl" x1="' + f1x(S.x + 4) + '" x2="' + f1x(S.x + S.w - 4) + '" y1="' + f1x(by0) + '" y2="' + f1x(by0) + '"/>');
-        spot[g] = function(k){ return [S.x + L.pad + L.cw * (Math.floor(k / rows) + 0.5), by0 + 15 + L.ch * (k % rows + 1) - 2]; };
-      });
-    });
-    var count = {};
-    people.forEach(function(g, i){ var k = count[g] = (count[g] || 0) + 1; pos[i] = spot[g](k - 1); });
-    svg.querySelector('.ind-zones').innerHTML = z.join('');
-    var s = L.ch * 0.92;
-    svg.querySelectorAll('.ind-p').forEach(function(el){
-      var i = +el.getAttribute('data-i'), p = pos[i], g = people[i];
-      if(!p) return;
-      el.setAttribute('class', 'ind-p ' + JOB_CLS[g]);
-      el.style.transform = 'translate(' + f1x(p[0]) + 'px,' + f1x(p[1]) + 'px) scale(' + f1x(s * 10) / 10 + ')';
-    });
-    svg.setAttribute('aria-label', '100 adults standing in three places: ' + J.E + ' employed; ' + r.U + ' unemployed and looking (' + J.uF + ' frictional, ' + J.uS + ' structural, ' + J.uC + ' cyclical); ' + r.nilf + ' not in the labor force (' + J.nDis + ' discouraged, ' + J.nRet + ' retired, ' + J.nStu + ' students, ' + J.nOth + ' others). The labor force is ' + r.lf + ', so the unemployment rate is ' + n(r.u, 1) + '%.');
-  }
+  // the short names of the transactions on the street (the long ones are in the model)
+  var SHORT = { fridge: 'New fridge', haircut: 'Haircut', rent: 'Rent', groceries: 'Groceries', dentist: 'Dentist visit', trucks: 'New trucks', house: 'New house',
+    inventory: 'Unsold sofas', datacenter: 'Data center', firefighters: 'Firefighters\u2019 pay', bridge: 'New bridge', ship: 'Navy ship', soybeans: 'Soybeans to Japan',
+    tourist: 'Tourist\u2019s hotel', plane: 'Plane to India', laptops: 'Laptops from China', scanner: 'Scanners from Germany', socsec: 'Social Security',
+    ubenefit: 'Jobless benefits', stock: 'Shares of stock', bond: 'Savings bond', usedcar: 'Used car', flour: 'Bakery\u2019s flour', cooking: 'Dinner at home', mexico: 'Car plant in Mexico' };
+  var REASON = { socsec: 'a transfer', ubenefit: 'a transfer', stock: 'financial', bond: 'financial', usedcar: 'a used good', flour: 'intermediate', cooking: 'unpaid home work', mexico: 'made abroad' };
+  var JAR = { C: 'C', I: 'I', G: 'G', X: 'X', CM: 'C', IM: 'I', none: 'out' };
+  var JARS = [{ id: 'C', name: 'C', long: 'Consumption' }, { id: 'I', name: 'I', long: 'Investment' }, { id: 'G', name: 'G', long: 'Government' }, { id: 'X', name: 'X', long: 'Exports' }, { id: 'M', name: '−M', long: 'Imports' }, { id: 'out', name: 'Not in GDP', long: 'Not in GDP' }];
+  var COIN = 10;   // one coin is $10 billion
 
-  /* ------------------------------------------------ GDP: transactions as tokens
-     Each transaction is a token sized by its dollars that lands in its
-     column, so C, I, G and X are stacks of the purchases that made them; an
-     import lands in C (or I) and its twin hangs under −M; a transfer, a used
-     good or a stock falls into Not counted with its reason. GDP is the sum. */
-  var WHY_OUT = { socsec: 'transfer', ubenefit: 'transfer', stock: 'financial asset', bond: 'financial asset', usedcar: 'used good', flour: 'intermediate good', cooking: 'unpaid work', mexico: 'made abroad' };
-  function gdpTokens(box, items, s, last){
-    var w = Math.max(300, box.clientWidth || 600), h = Math.max(220, Math.min(520, box.clientHeight || 320)), narrow = w < 480;
-    var cols = [{ id: 'C', t: 'C', l: 'Consumption' }, { id: 'I', t: 'I', l: 'Investment' }, { id: 'G', t: 'G', l: 'Government' }, { id: 'X', t: 'X', l: 'Exports' }, { id: 'M', t: '−M', l: 'Imports' }, { id: 'gdp', t: 'GDP', l: '= GDP' }, { id: 'none', t: 'Out', l: 'Not counted' }];
-    var stacks = { C: [], I: [], G: [], X: [], M: [], none: [] };
-    items.forEach(function(t){
-      if(t.cat === 'CM'){ stacks.C.push({ t: t, im: true }); stacks.M.push({ t: t }); }
-      else if(t.cat === 'IM'){ stacks.I.push({ t: t, im: true }); stacks.M.push({ t: t }); }
-      else stacks[t.cat].push({ t: t });
-    });
-    var top = 38, bot = 30, hi = Math.max(160, s.C, s.I, s.G, s.X, s.gdp, s.none), lo = s.M ? Math.max(30, s.M) : 0;
-    var ph = h - top - bot, y0 = top + ph * hi / (hi + lo), k = ph / (hi + lo), gapX = narrow ? 4 : 8, cw = (w - 8) / cols.length, tw = cw - gapX;
-    var g = ['<line class="ind-zero" x1="4" x2="' + f1(w - 4 - cw) + '" y1="' + f1(y0) + '" y2="' + f1(y0) + '"/>'];
-    cols.forEach(function(c, i){
-      var x = 4 + cw * i + gapX / 2, cx = x + tw / 2, total = c.id === 'gdp' ? s.gdp : c.id === 'M' ? -s.M : c.id === 'none' ? s.none : s[c.id];
-      if(c.id === 'none') g.push('<rect class="ind-bin" x="' + f1(x - 2) + '" y="' + f1(top - 4) + '" width="' + f1(tw + 4) + '" height="' + f1(h - top - bot + 8) + '" rx="8"/>');
-      else if(c.id !== 'gdp') g.push('<rect class="ind-slot" x="' + f1(x) + '" y="' + f1(top) + '" width="' + f1(tw) + '" height="' + f1(y0 - top) + '" rx="6"/>');
-      g.push('<text class="ind-ct' + (c.id === 'gdp' ? ' is-gdp' : '') + '" x="' + f1(cx) + '" y="' + (h - 12) + '" text-anchor="middle">' + (narrow ? c.t : c.l) + '</text>');
-      // Pass 2: two totals at a time, GDP and the column the last transaction landed in (Details has every one).
-      var hit = last && (c.id === 'gdp' || c.id === ({ CM: 'C', IM: 'I' }[last.cat] || last.cat) || (c.id === 'M' && (last.cat === 'CM' || last.cat === 'IM')));
-      g.push('<text class="ind-ctot' + (c.id === 'gdp' ? ' is-gdp' : '') + '" x="' + f1(cx) + '" y="16" text-anchor="middle">' + (hit ? usd(total) : '') + '</text>');
-      if(c.id === 'gdp'){
-        if(s.gdp > 0) g.push('<rect class="ind-gdpbar" x="' + f1(x) + '" y="' + f1(y0 - s.gdp * k) + '" width="' + f1(tw) + '" height="' + f1(s.gdp * k) + '" rx="6"/>');
-        return;
-      }
-      var acc = 0;
-      stacks[c.id].forEach(function(o){
-        var t = o.t, hh = Math.max(2, t.amt * k - 2), down = c.id === 'M', yy = down ? y0 + acc * k + 1 : y0 - (acc + t.amt) * k + 1, isNew = t === last;
-        acc += t.amt;
-        var cls = 'ind-tok is-' + (c.id === 'none' ? 'out' : c.id) + (o.im || down ? ' is-im' : '') + (isNew ? ' is-new' : '');
-        var fits = hh >= 15 && !narrow, two = hh >= 32 && !narrow, room = Math.floor((tw - 10) / 6.1);
-        var name = (down ? '−' : '') + (SHORT[t.id] || t.id) + (two ? '' : ' ' + usd(t.amt));
-        if(name.length > room) name = name.slice(0, Math.max(3, room - 1)) + '…';
-        g.push('<g class="' + cls + '"><rect x="' + f1(x) + '" y="' + f1(yy) + '" width="' + f1(tw) + '" height="' + f1(hh) + '" rx="4"/>' +
-          (fits ? '<text x="' + f1(x + 5) + '" y="' + f1(yy + Math.min(hh / 2, 11) + 4) + '"><tspan class="ind-tn">' + esc(name) + '</tspan></text>' : '') +
-          (two ? '<text class="ind-ta" x="' + f1(x + 5) + '" y="' + f1(yy + 28) + '">' + esc((function(l){ return l.length > room ? (c.id === 'none' ? (WHY_OUT[t.id] || '').slice(0, room) : l.slice(0, room)) : l; })((c.id === 'none' ? (WHY_OUT[t.id] || 'not counted') + ' · ' : '') + usd(t.amt))) + '</text>' : '') +
-          (hh >= 13 && narrow ? '<text class="ind-ta" x="' + f1(cx) + '" y="' + f1(yy + hh / 2 + 4) + '" text-anchor="middle">' + usd(t.amt) + '</text>' : '') + '</g>');
-      });
-    });
-    if(!items.length) g.push('<text class="ind-hint" x="' + f1(w / 2) + '" y="' + f1(top + (y0 - top) / 2) + '" text-anchor="middle">Each purchase lands in its column here</text>');
-    box.innerHTML = '<svg class="ind-svg ind-tsvg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc('GDP by expenditure so far, each transaction a block in its column: consumption ' + usd(s.C) + ', investment ' + usd(s.I) + ', government purchases ' + usd(s.G) + ', exports ' + usd(s.X) + ', imports ' + usd(s.M) + ' subtracted, not counted ' + usd(s.none) + '; GDP ' + usd(s.gdp) + ' billion.') + '">' + g.join('') + '</svg>';
-  }
-
-  /* ------------------------------------------------ prices: the basket itself
-     Two receipts for the same basket: base-year prices and this year's. The
-     CPI is the ratio of the two totals (the chips under them). */
-  var ICON = {
-    pizza: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4Q10 1 17 4L10 18Z" class="ind-ic-a"/><path d="M3 4Q10 1 17 4" class="ind-ic-b"/><circle cx="8" cy="7" r="1.3" class="ind-ic-c"/><circle cx="12" cy="9" r="1.3" class="ind-ic-c"/><circle cx="10" cy="12.5" r="1.1" class="ind-ic-c"/></svg>',
-    movie: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16v3a1.5 1.5 0 0 0 0 3v3H2v-3a1.5 1.5 0 0 0 0-3Z" class="ind-ic-a"/><path d="M7 6v9" class="ind-ic-d"/></svg>',
-    gas: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h8v15H4Z" class="ind-ic-a"/><path d="M5.5 5h5v4h-5Z" class="ind-ic-e"/><path d="M12 7l3 2v6a1.2 1.2 0 0 0 2.4 0V8L15 5" class="ind-ic-b"/></svg>'
-  };
-  function basketHtml(Pr, i, b){
-    var Y = IL.YEARS;
-    function receipt(k, label, cls){
-      return '<div class="ind-rcp ' + cls + '"><p class="ind-rh">' + label + '</p><ul>' + IL.BASKET.map(function(g){
-        var up = k !== b && g.p[k] > g.p[b] + 1e-9, dn = k !== b && g.p[k] < g.p[b] - 1e-9;
-        return '<li><span class="ind-ic">' + (ICON[g.id] || '') + '</span><span class="ind-q">' + g.q + '<span class="ind-qw"> ' + esc(g.name.toLowerCase()) + '</span></span><span class="ind-pp' + (up ? ' is-up' : dn ? ' is-dn' : '') + '">× ' + IL.money2(g.p[k]) + '</span><b>' + IL.money2(g.q * g.p[k]) + '</b></li>';
-      }).join('') + '</ul><p class="ind-rt"><span>Basket cost</span><b>' + IL.money2(Pr.cost[k]) + '</b></p></div>';
-    }
-    return receipt(b, 'Base year ' + Y[b] + ' prices', 'is-base') + '<div class="ind-same-b" aria-hidden="true"><span>same basket</span></div>' + receipt(i, Y[i] + ' prices' + (i === b ? ' (the base year)' : ''), 'is-now');
-  }
-  /* Real: the same year's goods at this year's prices (nominal) and at
-     base-year prices (real); the difference is only the price change. */
-  // Pass 2: the two totals are written once, in the formula under the bars (not also at the bar ends).
-  function sameGoods(box, R, i){
-    var Y = IL.YEARS, nom = R.nominal[i], real = R.real[i], mx = Math.max.apply(null, R.nominal), wN = nom / mx * 100, wR = real / mx * 100;
-    return '<p class="ind-sgh">The goods made in ' + Y[i] + ', counted two ways</p>' +
-      '<div class="ind-sgrow"><span class="ind-sgl">At ' + Y[i] + ' prices <em>nominal</em></span><div class="ind-sgbar"><i class="is-goods" style="width:' + wR.toFixed(1) + '%"></i><i class="is-price" style="width:' + Math.max(0, wN - wR).toFixed(1) + '%"></i></div></div>' +
-      '<div class="ind-sgrow"><span class="ind-sgl">At ' + Y[0] + ' prices <em>real</em></span><div class="ind-sgbar"><i class="is-goods" style="width:' + wR.toFixed(1) + '%"></i></div></div>' +
-      '<p class="ind-sgk"><i class="is-goods"></i> the goods themselves <i class="is-price"></i> only higher prices' + (i ? ' (' + usd(f1(nom - real)) + 'B)' : '') + '</p>';
-  }
-
-  /* ============================================================ explore */
   function explore(host, data){
-    var LS = null, live = {};
-    (data.contexts || []).forEach(function(c){ live[c.id] = 1; });
-    var views = [{ value: 'gdp', label: 'GDP' }, { value: 'prices', label: 'Prices' }, { value: 'real', label: 'Real' }, { value: 'jobs', label: 'Jobs' }].filter(function(v){ return live[v.value]; });
-    if(!views.length) views = [{ value: 'prices', label: 'Prices' }];
-    // Pass 3: the GDP view opens with the first transaction already placed, so the columns are never empty.
-    var st = { view: views[0].value, seed: 1 + Math.floor(Math.random() * 9999), econ: null, added: 3, year: 4, base: 0, ryear: 3, jobs: IL.JOBS0, jobSay: '', touched: false };
-    st.econ = IL.economy(M.rng(st.seed));
-    st.people = peopleFrom(IL.JOBS0);
-    var cue = T.cue('Tap Next transaction and watch where it goes.');
-    host.innerHTML = '<section class="bt-problem ind-card" aria-label="Indicators explorer"><div class="ind-stage">' +
-      '<div class="ind-fig" data-v="gdp"><div class="ind-tx"></div><div class="ind-gdpbox"></div><div class="ind-tray"></div></div>' +
-      '<div class="ind-fig" data-v="prices" hidden><div class="ind-basket"></div><div class="ind-read"></div><button type="button" class="ind-yrs" aria-expanded="false">See every year</button><div class="ind-plots" hidden><div class="ind-plot ind-p1"></div><div class="ind-plot ind-p2"></div></div></div>' +
-      '<div class="ind-fig" data-v="real" hidden><div class="ind-same"></div><div class="ind-read"></div><div class="ind-plot ind-p3"></div></div>' +
-      '<div class="ind-fig" data-v="jobs" hidden><div class="ind-scene"></div><div class="ind-rates"></div></div>' +
-      '</div><div class="ind-ctl"></div><div class="ind-say"></div><div class="ind-det"></div><p class="sr-only ind-live"></p></section>';
-    var card = host.querySelector('.ind-card'), ctl = host.querySelector('.ind-ctl'), det = host.querySelector('.ind-det'), sayEl = host.querySelector('.ind-say'), stageEl = host.querySelector('.ind-stage');
-    card.insertBefore(cue.el, sayEl);
-    var figs = {}; host.querySelectorAll('.ind-fig').forEach(function(f){ figs[f.getAttribute('data-v')] = f; });
-    var say = T.announcer(host.querySelector('.ind-live'));
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    var viewSeg = views.length > 1 ? seg('View', views, st.view, function(v){ st.view = v; touch(); update(true); }, 'ind-views') : null;
-    if(viewSeg) ctl.appendChild(viewSeg.el);
-    var groups = {};
-    ['gdp', 'prices', 'real', 'jobs'].forEach(function(k){ var g = document.createElement('div'); g.className = 'ind-group'; groups[k] = g; ctl.appendChild(g); });
-    // GDP: one primary button and a reset
-    groups.gdp.innerHTML = '<div class="ind-row"><button type="button" class="btn-press sm ind-next">Next transaction</button><button type="button" class="bt-btn ind-new">New economy</button></div>';
-    var nextBtn = groups.gdp.querySelector('.ind-next');
-    nextBtn.addEventListener('click', function(){ touch(); if(st.added < st.econ.length) st.added++; update(true); });
-    groups.gdp.querySelector('.ind-new').addEventListener('click', function(){ touch(); st.seed++; st.econ = IL.economy(M.rng(st.seed)); st.added = 1; update(true); });
-    // Prices
-    var yearSl = T.slider({ label: 'Year', min: IL.YEARS[0], max: IL.YEARS[IL.YEARS.length - 1], step: 1, value: IL.YEARS[st.year], decimals: 0, onInput: function(v){ st.year = v - IL.YEARS[0]; touch(); update(false); } });
-    groups.prices.appendChild(yearSl.el);
-    var baseSel = T.choiceSelect({ label: 'Base year', options: IL.YEARS.map(function(y, i){ return { value: i, label: String(y) }; }), value: 0, onChange: function(v){ st.base = +v; touch(); update(true); } });
-    baseSel.el.classList.add('bt-inline');
-    groups.prices.appendChild(baseSel.el);
-    var ryearSl = T.slider({ label: 'Year', min: IL.YEARS[0], max: IL.YEARS[IL.YEARS.length - 1], step: 1, value: IL.YEARS[st.ryear], decimals: 0, onInput: function(v){ st.ryear = v - IL.YEARS[0]; touch(); update(false); } });
-    groups.real.appendChild(ryearSl.el);
-    // Jobs: the events
-    // Pass 2: four events in view (a pair for each kind of change), the other four behind More events.
-    var FIRST = { recession: 1, recovery: 1, grads: 1, giveup: 1 };
-    var evs = IL.EVENTS.filter(function(e){ return FIRST[e.id]; }).concat(IL.EVENTS.filter(function(e){ return !FIRST[e.id]; }));
-    groups.jobs.innerHTML = '<p class="ind-lbl">What happens</p><div class="ind-events" data-ls-primary>' + evs.map(function(e){ return '<button type="button" class="bt-btn ind-ev' + (FIRST[e.id] ? '' : ' is-more') + '" data-ev="' + e.id + '">' + esc(e.name) + '</button>'; }).join('') +
-      '<button type="button" class="bt-btn ind-evmore" aria-expanded="false">More events</button></div><button type="button" class="bt-btn ind-reset">Start over</button>';
-    // On a phone the events ride in the studio's sticky band (data-ls-primary), so listen on them, not on their home.
-    function onJobs(e){
-      var b = e.target.closest('[data-ev]');
-      var mb = e.target.closest('.ind-evmore');
-      if(mb){ var box = mb.parentNode, open = !box.classList.contains('is-open'); box.classList.toggle('is-open', open); mb.setAttribute('aria-expanded', String(open)); mb.textContent = open ? 'Fewer events' : 'More events'; return; }
-      if(b){ touch(); st.jobPrev = st.jobs; var out = IL.jobEvent(st.jobs, b.getAttribute('data-ev')); st.jobSay = out.moved ? out.say : 'Nothing to move: no one is in that group right now.'; movePeople(st.people, st.jobs, out.st); st.jobs = out.st; update(true); }
-      if(e.target.closest('.ind-reset')){ movePeople(st.people, st.jobs, IL.JOBS0); st.jobs = IL.JOBS0; st.jobPrev = null; st.jobSay = ''; update(true); }
-    }
-    groups.jobs.querySelector('.ind-events').addEventListener('click', onJobs);
-    // Prices: the CPI and inflation charts by year open on a tap (the basket is the picture).
-    var yrsBtn = figs.prices.querySelector('.ind-yrs');
-    yrsBtn.addEventListener('click', function(){ var pl = figs.prices.querySelector('.ind-plots'), open = pl.hidden; pl.hidden = !open; yrsBtn.setAttribute('aria-expanded', String(open)); yrsBtn.textContent = open ? 'Hide the years' : 'See every year'; figs.prices.classList.toggle('is-yrs', open); touch(); update(false); });
-    groups.jobs.querySelector('.ind-reset').addEventListener('click', onJobs);
+    var K = window.LevlKit2;
+    if(!K) return { stage: host, shown: function(){} };
+    var live = {}; (data.contexts || []).forEach(function(c){ live[c.id] = 1; });
+    var ALL = [{ value: 'gdp', ctx: 'gdp', label: 'GDP', short: 'GDP' }, { value: 'prices', ctx: 'prices', label: 'Prices (CPI)', short: 'CPI' }, { value: 'real', ctx: 'real', label: 'Real GDP', short: 'Real' }, { value: 'jobs', ctx: 'jobs', label: 'Jobs', short: 'Jobs' }, { value: 'rates', ctx: 'rates', label: 'Interest rates', short: 'Rates' }];
+    var items = ALL.filter(function(x){ return live[x.ctx]; });
+    if(!items.length) items = ALL.slice(0, 1);
+    var st = { tab: items[0].value, mode: 'explore', seed: 7, econ: null, placed: {}, fly: null,
+      y: 3, sy: 3, base: 0, ry: 3, sry: 3,
+      jobs: null, people: [], ev: null,
+      i: 6, si: 6, pi: 4, spi: 4, pe: 3 };
+    try{ var q0 = new URLSearchParams(location.search).get('ch'); if(items.some(function(i){ return i.value === q0; })) st.tab = q0; }catch(e){}
+    var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0, dragging = false;
+    var stage = el('div', 'ilx');
+    var tabs = K.tabs({ label: 'Indicators lab', value: st.tab, big: true, items: items.map(function(x){ return { value: x.value, label: x.label, short: x.short }; }), onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { gdp: 'Only new, final, domestic output counts in GDP', prices: 'The CPI prices the same basket every year', real: 'Real GDP takes the price change out', jobs: 'Unemployment counts only people looking for work', rates: 'The real rate is the nominal rate minus inflation' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = el('div', 'ilx-scene');
+    sceneBox.innerHTML = '<svg class="ilx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Indicators lab picture" data-ls-text="keep"><g class="ilx-bg"></g><g class="ilx-fg"></g></svg><div class="ilx-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.ilx-bg'), gFg = svg.querySelector('.ilx-fg'), fade = sceneBox.querySelector('.ilx-fade');
+    var layer = K.layer(sceneBox);
+    var lines = el('div', 'ilx-lines');
+    var cause0 = K.cause({ label: 'What happens' }), lastCause = '';
+    var cause = { el: cause0.el, set: function(p){ var k = JSON.stringify(p); if(k !== lastCause){ lastCause = k; cause0.set(p); } }, take: function(t){ cause0.take(t); lastCause = ''; }, text: cause0.text };
+    lines.appendChild(cause.el); stage.appendChild(lines);
+    var liveEl = el('p', 'tk2-sr'); liveEl.setAttribute('aria-live', 'polite'); stage.appendChild(liveEl);
+    function setH(node, h){ if(node.__h !== h){ node.__h = h; node.innerHTML = h; } }
+    function sayAll(label){ var t = cause.text(); if(liveEl.__t !== t){ liveEl.__t = t; liveEl.textContent = t; } if(svg.__l !== label){ svg.__l = label; svg.setAttribute('aria-label', label); } }
+    var ref = el('div', 'ls-sec ilx-ref');
+    var MC = document.createElement('canvas').getContext('2d'), FONT = null;
+    function tw(t, fs, wt){ if(!FONT) FONT = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FONT; return MC.measureText(t).width; }
 
-    var lastCap = '', SP = null;
-    var TODO = { gdp: 'Tap Next transaction and watch where it goes.', prices: 'Move the year and compare what the same basket costs then and in the base year.', real: 'Move the year: the same goods at two sets of prices.', jobs: 'Pick what happens and watch people move.' };
-    function update(full){
-      Object.keys(figs).forEach(function(k){ figs[k].hidden = k !== st.view; });
-      Object.keys(groups).forEach(function(k){ groups[k].hidden = k !== st.view; });
-      if(viewSeg) viewSeg.set(st.view);
-      var r = { gdp: drawGdp, prices: drawPrices, real: drawReal, jobs: drawJobs }[st.view]();
-      T.explain(sayEl, r.head, r.body);
-      det.innerHTML = r.det + data.howItWorks;
-      if(LS){ if(r.head !== lastCap){ LS.caption(r.head, 'explore'); lastCap = r.head; } LS.pills([], 'left', 'explore'); }
-      // Standard frame: the one line on what to do follows the view.
-      if(SP && SP.todo) SP.todo(TODO[st.view]);
-      if(full) say(r.head.replace(/<[^>]+>/g, ''));
+    /* ---------------------------------------------------- controls on the picture */
+    function btn(text, cls){ var b = el('button', 'ilx-btn ' + (cls || '')); b.type = 'button'; b.textContent = text; layer.el.appendChild(b); return b; }
+    var newB = btn('New economy', 'ilx-new'), resetB = btn('Start over', 'ilx-reset');
+    var evPick = el('label', 'ilx-pk');
+    evPick.innerHTML = '<span class="ilx-pk-l">What happens?</span><select aria-label="What happens? Pick an event that moves people"><option value="">Pick an event</option>' + IL.EVENTS.map(function(e){ return '<option value="' + e.id + '">' + esc(e.name) + '</option>'; }).join('') + '</select>';
+    layer.el.appendChild(evPick);
+    var evSel = evPick.querySelector('select');
+    var basePick = el('label', 'ilx-pk ilx-bpk');
+    basePick.innerHTML = '<span class="ilx-pk-l">Base year</span><select aria-label="Base year: the year whose basket cost is 100">' + IL.YEARS.map(function(y, i){ return '<option value="' + i + '">' + y + '</option>'; }).join('') + '</select>';
+    layer.el.appendChild(basePick);
+    var baseSel = basePick.querySelector('select');
+    var taps = [];
+
+    /* ---------------------------------------------------- layout */
+    function availH(phone){ var sc = sceneBox.getBoundingClientRect(); if(phone) return 640; return clamp(window.innerHeight - (sc.top + window.scrollY) - 112, 430, 740); }
+    function geo(W){ var g = { W: W, phone: W < 640, f: W < 640 ? 12 : 13 }; g.H = availH(g.phone); return g; }
+
+    /* ---------------------------------------------------- knobs */
+    function bnd(){ return Gm ? [0, 0, Gm.W, Gm.H] : null; }
+    var kYear = K.drag(layer, { key: 'apmacro-ilx-year', label: 'Year: drag along the calendar, 2021 to 2025', min: 0, max: 4, step: 1, value: 3, track: [0, 0, 1, 0],
+      valuetext: function(v){ return 'Year ' + IL.YEARS[v]; }, tag: function(v){ return String(IL.YEARS[v]); }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); tourDid('year'); if(st.tab === 'prices') st.y = v; else st.ry = v; ease(); } });
+    var kNom = K.handle(layer, { key: 'apmacro-ilx-i', label: 'Nominal interest rate: drag the green arrow up or down, 0% to 12%', value: 6, min: 0, max: 12, step: 0.5, chip: true, bounds: bnd,
+      at: function(v){ return rulerPt(v, 'i'); }, pick: function(x, y){ return pickRuler(y, 0, 12); }, dir: function(){ return 90; },
+      valuetext: function(v){ return 'Nominal rate ' + n(v, 1) + '%'; }, tag: function(v){ return 'Nominal ' + n(v, 1) + '%'; }, tagSide: function(){ return 'left'; },
+      onStart: function(){ dragging = true; }, onInput: function(v){ hideCue(true); tourDid('rate'); st.i = v; st.si = v; paint(); }, onEnd: function(){ dragging = false; paint(); } });
+    var kInf = K.handle(layer, { key: 'apmacro-ilx-pi', label: 'Inflation: drag the red arrow, from 2% deflation to 10%', value: 4, min: -2, max: 10, step: 0.5, chip: false, bounds: bnd,
+      at: function(v){ return rulerPt(v, 'pi'); }, pick: function(x, y){ return pickInf(y); }, dir: function(){ return 90; },
+      valuetext: function(v){ return 'Inflation ' + n(v, 1) + '%'; }, tag: function(v){ return 'Inflation ' + n(v, 1) + '%'; }, tagSide: function(){ return 'right'; },
+      onStart: function(){ dragging = true; }, onInput: function(v){ hideCue(true); tourDid('rate'); st.pi = v; st.spi = v; paint(); }, onEnd: function(){ dragging = false; paint(); } });
+    var kExp = K.drag(layer, { key: 'apmacro-ilx-pe', label: 'Expected inflation when the loan was signed: 0% to 8%', min: 0, max: 8, step: 0.5, value: 3, track: [0, 0, 1, 0], quiet: true,
+      valuetext: function(v){ return 'Expected inflation ' + n(v, 1) + '%'; }, tag: function(v){ return 'Expected ' + n(v, 1) + '%'; }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); st.pe = v; paint(); } });
+    var CUES = {}; ['gdp', 'prices', 'real', 'jobs', 'rates'].forEach(function(t){ CUES[t] = K.cue(layer, { key: 'apmacro-ilx-' + t, text: { gdp: 'Tap a tag', prices: 'Drag the year', real: 'Drag the year', jobs: 'Pick what happens', rates: 'Drag the rate' }[t], side: t === 'jobs' ? 'right' : 'right', at: function(){ return cueAt(); } }); });
+    var cue = { active: function(){ return CUES[st.tab].active(); }, show: function(){ CUES[st.tab].show(); }, place: function(){ CUES[st.tab].place(); }, hide: function(u){ Object.keys(CUES).forEach(function(k){ if(CUES[k].active()) CUES[k].hide(u); }); } };
+    function cueAt(){
+      if(!Gm) return [0, 0];
+      if(st.tab === 'gdp' && Gm.cards && Gm.cards[0]){ var c = Gm.cards[0]; return [c.x + c.w + 8, c.y + c.h / 2]; }
+      if((st.tab === 'prices' || st.tab === 'real') && Gm.cal) return [Gm.cal.x0 + (Gm.cal.x1 - Gm.cal.x0) * (st.tab === 'prices' ? st.y : st.ry) / 4 + 24, Gm.cal.y + 22];
+      if(st.tab === 'rates' && Gm.ru) { var p = rulerPt(st.i, 'i'); return [p[0] + 28, p[1] + 20]; }
+      if(st.tab === 'jobs') return [Gm.phone ? 220 : 300, 28];
+      return [0, 0];
+    }
+    function hideCue(u){ cue.hide(u); }
+
+    function setTab(v){
+      cancelAnimationFrame(raf); raf = 0; var had = cue.active(); hideCue(false);
+      st.tab = v; head.purpose(PURPOSE[v]); stopTour(); st.fly = null;
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      xfade(); layoutNow(true); refHtml(); if(had) cue.show();
+    }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function ease(){
+      if(K.reduced()){ snap(); xfade(); paint(); return; }
+      if(raf) return;
+      var last = 0;
+      function stp(ts){
+        if(!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts; var mv = false;
+        function go(k, sk, tol, rate){ var d = st[k] - st[sk]; if(Math.abs(d) < tol){ st[sk] = st[k]; return; } mv = true; st[sk] += d * Math.min(1, rate * dt); }
+        go('y', 'sy', 0.004, 7); go('ry', 'sry', 0.004, 7);
+        if(st.fly){ st.fly.t = Math.min(1, st.fly.t + dt / 0.6); if(st.fly.t >= 1){ st.placed[st.fly.id] = true; st.fly = null; } else mv = true; }
+        st.people.forEach(function(p){ if(p.t < 1){ p.t = Math.min(1, p.t + dt / (0.7 + p.d)); mv = true; } });
+        paint();
+        if(mv) raf = requestAnimationFrame(stp); else { raf = 0; paint(); }
+      }
+      raf = requestAnimationFrame(stp);
+    }
+    function snap(){ st.sy = st.y; st.sry = st.ry; if(st.fly){ st.placed[st.fly.id] = true; st.fly = null; } st.people.forEach(function(p){ p.t = 1; }); }
+    function busy(){ return !!raf; }
+
+    /* ======================================================== GDP */
+    function newEcon(seed){ st.seed = seed; st.econ = IL.economy(M.rng(seed)); st.placed = {}; st.fly = null; }
+    newEcon(7);
+    function tapCard(id){
+      hideCue(true); tourDid('tap');
+      if(st.fly){ st.placed[st.fly.id] = true; st.fly = null; }
+      if(st.placed[id]){ delete st.placed[id]; st.last = { id: id, back: true }; xfade(); paint(); return; }
+      st.last = { id: id };
+      if(K.reduced()){ st.placed[id] = true; xfade(); paint(); return; }
+      st.fly = { id: id, t: 0 }; ease();
+    }
+    newB.addEventListener('click', function(){ hideCue(true); newEcon(st.seed + 1); st.last = null; xfade(); layoutNow(true); });
+    function jarOf(t){ return JAR[t.cat]; }
+    // what is in each jar: from the tags that have landed (a tag in flight is not counted until it lands)
+    function jarTotals(){
+      var s = { C: 0, I: 0, G: 0, X: 0, M: 0, out: 0 }, coins = { C: [], I: [], G: [], X: [], M: [], out: [] };
+      st.econ.forEach(function(t){ if(!st.placed[t.id]) return; var j = jarOf(t); s[j] += t.amt; coins[j].push(t); if(t.cat === 'CM' || t.cat === 'IM'){ s.M += t.amt; coins.M.push(t); } });
+      s.gdp = s.C + s.I + s.G + s.X - s.M; return { s: s, coins: coins };
+    }
+    function paintGdp(){
+      var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', econ = st.econ;
+      // the street: the tags in rows
+      var cols = ph ? 3 : W < 900 ? 4 : 5, rows = Math.ceil(econ.length / cols), cw = (W - 24 - (cols - 1) * 10) / cols, ch = ph ? 46 : 50, top = 56;
+      var streetH = rows * (ch + 12) + 34;
+      bg += '<rect class="ilx-sky" x="8" y="' + top + '" width="' + f1(W - 16) + '" height="' + f1(streetH) + '" rx="12"/>';
+      bg += '<rect class="ilx-road" x="8" y="' + f1(top + streetH - 18) + '" width="' + f1(W - 16) + '" height="18"/>';
+      for(var b = 0; b < Math.floor((W - 16) / 70); b++){ var bx = 14 + b * 70, bh = 30 + ((b * 29) % 4) * 10; bg += '<rect class="ilx-bld is-' + (b % 3) + '" x="' + bx + '" y="' + f1(top + streetH - 18 - bh) + '" width="56" height="' + bh + '" rx="2"/>'; }
+      g.cards = [];
+      econ.forEach(function(t, i){
+        var r = Math.floor(i / cols), c = i % cols, x = 12 + c * (cw + 10), y = top + 10 + r * (ch + 12);
+        g.cards.push({ id: t.id, x: x, y: y, w: cw, h: ch });
+      });
+      // the jars
+      var jt = jarTotals(), jTop = top + streetH + 16, jw = Math.min((W - 24) / 6 - 10, 120), jh = ph ? 140 : clamp(g.H0 - jTop - 110, 130, 180), gap = (W - 24 - 6 * jw) / 5;
+      g.jars = {};
+      JARS.forEach(function(j, k){
+        var x = 12 + k * (jw + gap), y0 = jTop + 22, y1 = y0 + jh;
+        g.jars[j.id] = { x: x, y0: y0, y1: y1, w: jw };
+        bg += '<path class="ilx-jar' + (j.id === 'M' ? ' is-m' : j.id === 'out' ? ' is-out' : '') + '" d="M' + f1(x + 6) + ' ' + f1(y0) + 'h' + f1(jw - 12) + 'q6 0 6 12V' + f1(y1 - 8) + 'q0 8 -8 8H' + f1(x + 8) + 'q-8 0 -8 -8V' + f1(y0 + 12) + 'q0 -12 6 -12Z"/>';
+        // one coin per $10 billion, stacked from the bottom, each tag's coins in its own shade
+        var cs = Math.min(22, (jw - 16) / 2.4), per = Math.max(1, Math.floor((jw - 12) / (cs + 2))), nC = 0;
+        jt.coins[j.id].forEach(function(t, ti){ for(var q = 0; q < Math.round(t.amt / COIN); q++){ var rr = Math.floor(nC / per), cc = nC % per; bg += '<ellipse class="ilx-coin' + (j.id === 'M' ? ' is-m' : j.id === 'out' ? ' is-out' : ' is-' + (ti % 2)) + '" cx="' + f1(x + 6 + cc * (cs + 2) + cs / 2) + '" cy="' + f1(y1 - 8 - rr * (cs * 0.5) - cs * 0.3) + '" rx="' + f1(cs / 2) + '" ry="' + f1(cs * 0.28) + '"/>'; nC++; } });
+        fg += tx(x + jw / 2, jTop + 14, ph ? j.name : (j.id === 'out' ? j.name : j.name + ': ' + j.long), 'ilx-jl' + (j.id === 'M' ? ' is-m' : ''), 'middle', ph ? 11.5 : f);
+        fg += tx(x + jw / 2, y1 + 18, (j.id === 'M' && jt.s.M ? '−' : '') + '$' + jt.s[j.id] + 'B', 'ilx-jv' + (j.id === 'M' ? ' is-m' : j.id === 'out' ? ' is-out' : ''), 'middle', f);
+      });
+      // GDP: the sum of the jars as drawn
+      var s = jt.s, eqY = jTop + 22 + jh + 46;
+      var line = 'GDP = C + I + G + X − M = ' + s.C + ' + ' + s.I + ' + ' + s.G + ' + ' + s.X + ' − ' + s.M + ' = $' + s.gdp + 'B';
+      if(ph && tw(line, f, 900) > W - 24) { fg += tx(W / 2, eqY, 'GDP = C + I + G + X − M', 'ilx-gdp', 'middle', f); fg += tx(W / 2, eqY + 20, s.C + ' + ' + s.I + ' + ' + s.G + ' + ' + s.X + ' − ' + s.M + ' = $' + s.gdp + 'B', 'ilx-gdp', 'middle', f); eqY += 20; }
+      else fg += tx(W / 2, eqY, line, 'ilx-gdp', 'middle', f + 1);
+      g.H = eqY + 20;
+      // the tags (drawn over the jars: a flying tag is drawn last)
+      var flyOut = '';
+      econ.forEach(function(t, i){
+        var c = g.cards[i], done = !!st.placed[t.id], flying = st.fly && st.fly.id === t.id;
+        var o = '<g class="ilx-tag' + (done ? ' is-done' : '') + '">';
+        var x = c.x, y = c.y;
+        if(flying){ var J = g.jars[jarOf(t)], tt = st.fly.t, e = tt < 0.5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2, tx1 = J.x + J.w / 2 - c.w / 2, ty1 = J.y0 + 6; x = c.x + (tx1 - c.x) * e; y = c.y + (ty1 - c.y) * e - Math.sin(Math.PI * e) * 40; }
+        o += '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(c.w) + '" height="' + f1(c.h) + '" rx="8"/><circle class="ilx-hole" cx="' + f1(x + 10) + '" cy="' + f1(y + c.h / 2) + '" r="3"/>';
+        var nm = SHORT[t.id] || t.id, fs = ph ? 11.5 : 12.5; while(fs > 11 && tw(nm, fs, 800) > c.w - 24) fs -= 0.5;
+        var nmT = nm; while(tw(nmT, fs, 800) > c.w - 24 && nmT.length > 4) nmT = nmT.slice(0, -2) + '…';
+        o += tx(x + 18, y + c.h / 2 - 3, nmT, 'ilx-tn', 'start', fs) + tx(x + 18, y + c.h / 2 + 14, '$' + t.amt + 'B' + (done ? ' → ' + (t.cat === 'none' ? 'not in GDP' : t.cat === 'CM' ? 'C and −M' : t.cat === 'IM' ? 'I and −M' : t.cat) : ''), 'ilx-ta' + (done && t.cat === 'none' ? ' is-out' : ''), 'start', 11.5);
+        o += '</g>';
+        if(flying) flyOut = o; else bg += o;
+      });
+      setH(gBg, bg); setH(gFg, fg + flyOut);
+      // the tap targets over the tags
+      while(taps.length < econ.length) taps.push(K.tap(layer, { key: 'apmacro-ilx-tag', label: '', box: [0, 0, 1, 1], chip: false, onClick: (function(k){ return function(){ var t = st.econ[k]; if(t) tapCard(t.id); }; })(taps.length) }));
+      taps.forEach(function(tp, k){ var t = econ[k]; if(!t){ tp.el.hidden = true; return; } tp.el.hidden = false; var c = g.cards[k]; tp.place([c.x, c.y, c.w, c.h]); tp.el.setAttribute('aria-label', t.text + ' $' + t.amt + ' billion. ' + (st.placed[t.id] ? 'In ' + (t.cat === 'none' ? 'Not in GDP' : t.cat) + '; tap to take it back.' : 'Tap to count it.')); if(tp.pressed) tp.pressed(!!st.placed[t.id]); });
+      // the cause line: the last tag
+      var lt = st.last && econ.filter(function(t){ return t.id === st.last.id; })[0], settled = !st.fly;
+      if(!lt) cause.set([{ t: 'GDP $' + s.gdp + 'B', role: 'gdp' }, { t: ph ? 'tap a tag' : 'tap a tag to count it', role: 'muted' }]);
+      else if(!settled) cause.set([{ t: SHORT[lt.id] + ' $' + lt.amt + 'B', role: 'ev' }, { t: 'moving…', role: 'muted' }]);
+      else if(st.last.back) cause.set([{ t: SHORT[lt.id] + ' taken back', role: 'muted' }, { t: 'GDP $' + s.gdp + 'B', role: 'gdp' }]);
+      else {
+        var cat = lt.cat, parts = [{ t: SHORT[lt.id] + ' $' + lt.amt + 'B', role: 'ev' }];
+        if(cat === 'none') parts.push({ t: REASON[lt.id] || 'not new output', role: 'out' }, { t: 'not in GDP', role: 'out' });
+        else if(cat === 'CM' || cat === 'IM') parts.push({ t: (cat === 'CM' ? 'C' : 'I') + ' +' + lt.amt, role: 'in' }, { t: '−M −' + lt.amt, role: 'm' }, { t: 'GDP +0', role: 'gdp' });
+        else parts.push({ t: cat + ' +' + lt.amt, role: 'in' }, { t: 'GDP $' + s.gdp + 'B', role: 'gdp' });
+        cause.set(parts); cause.take(lt.why);
+      }
+      sayAll('GDP picture: ' + econ.length + ' transactions, ' + Object.keys(st.placed).length + ' counted. C ' + s.C + ', I ' + s.I + ', G ' + s.G + ', exports ' + s.X + ', imports ' + s.M + ', not in GDP ' + s.out + ' (billions); GDP ' + s.gdp + ' billion.');
     }
 
-    /* ---------------------------------------------------- GDP */
-    function drawGdp(){
-      var items = st.econ.slice(0, st.added), s = IL.totals(items), last = items[items.length - 1];
-      nextBtn.disabled = st.added >= st.econ.length;
-      nextBtn.textContent = st.added >= st.econ.length ? 'All added' : st.added ? 'Next transaction (' + (st.added + 1) + ' of ' + st.econ.length + ')' : 'Next transaction';
-      var tx = figs.gdp.querySelector('.ind-tx');
-      tx.innerHTML = last ? '<p class="ind-txk">Transaction ' + st.added + ' of ' + st.econ.length + ' · ' + usd(last.amt, 'billion') + '</p><p class="ind-txt">' + esc(last.text) + '</p><p class="ind-txp is-' + (last.cat === 'none' ? 'none' : 'in') + '">' + esc(PLACE[last.cat]) + '</p>'
-        : '<p class="ind-txk">' + st.econ.length + ' transactions this year</p><p class="ind-txt">Add them one at a time. Each lands in C, I, G or net exports, or is left out of GDP.</p>';
-      gdpTokens(figs.gdp.querySelector('.ind-gdpbox'), items, s, last);
-      figs.gdp.querySelector('.ind-tray').innerHTML = '';
-      var head = last ? (last.cat === 'none' ? '<b>Not counted:</b> ' : '<b>' + esc(PLACE[last.cat]) + ':</b> ') + esc(last.why) : 'GDP adds spending on new final goods and services made in the country this year. Tap Next transaction.';
-      var body = '<p>GDP = C + I + G + (X − M) = ' + usd(s.C) + ' + ' + usd(s.I) + ' + ' + usd(s.G) + ' + (' + usd(s.X) + ' − ' + usd(s.M) + ') = <b>' + usd(s.gdp, 'billion') + '</b>.</p>' +
-        '<p>An import is part of what households or firms buy, so it shows up in C or I; it was made abroad, so it is subtracted as M and adds nothing to US GDP.</p>' +
-        '<p class="mac-slip"><b>Common slips:</b> a newly built house is investment, not consumption; Social Security and unemployment benefits are transfers, not government purchases; stocks and bonds are not investment in GDP.</p>';
-      var detH = '<h3 class="ls-title-l">This economy</h3><table class="ls-tbl"><thead><tr><th scope="col">Transaction</th><th scope="col">Where</th><th scope="col" class="r">$ billion</th></tr></thead><tbody>' +
-        items.map(function(t){ return '<tr><td>' + esc(SHORT[t.id] || t.id) + '</td><td>' + esc(PLACE[t.cat]) + '</td><td class="r">' + t.amt + '</td></tr>'; }).join('') + '<tr><th scope="row" colspan="2">GDP</th><td class="r"><b>' + usd(s.gdp) + '</b></td></tr></tbody></table>';
-      return { head: head, body: body, det: detH };
+    /* ======================================================== Prices */
+    function calX(v){ return Gm.cal.x0 + (Gm.cal.x1 - Gm.cal.x0) * v / 4; }
+    function calendar(bg, fg, yv, f){
+      var c = Gm.cal, o = '';
+      o += '<rect class="ilx-cal" x="' + f1(c.x0 - 26) + '" y="' + f1(c.y - 30) + '" width="' + f1(c.x1 - c.x0 + 52) + '" height="56" rx="10"/>';
+      o += '<rect class="ilx-track" x="' + f1(c.x0) + '" y="' + f1(c.y - 3) + '" width="' + f1(c.x1 - c.x0) + '" height="6" rx="3"/>';
+      var t = '';
+      IL.YEARS.forEach(function(y, i){ var x = calX(i); o += '<path class="ilx-tick" d="M' + f1(x) + ' ' + f1(c.y - 8) + 'v16"/>'; t += tx(x, c.y + 22, String(y), 'ilx-cy' + (i === Math.round(yv) ? ' is-on' : ''), 'middle', 11.5); });
+      return { bg: bg + o, fg: fg + t };
+    }
+    function pizza(x, y, r){ return '<g class="ilx-pz"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '"/><circle class="ilx-pz-c" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r * 0.78) + '"/><circle class="ilx-pz-p" cx="' + f1(x - r * 0.3) + '" cy="' + f1(y - r * 0.2) + '" r="' + f1(r * 0.14) + '"/><circle class="ilx-pz-p" cx="' + f1(x + r * 0.28) + '" cy="' + f1(y + r * 0.25) + '" r="' + f1(r * 0.14) + '"/></g>'; }
+    function ticket(x, y, w){ return '<path class="ilx-tk" d="M' + f1(x) + ' ' + f1(y) + 'h' + f1(w) + 'v' + f1(w * 0.18) + 'a' + f1(w * 0.12) + ' ' + f1(w * 0.12) + ' 0 0 0 0 ' + f1(w * 0.24) + 'v' + f1(w * 0.18) + 'h' + f1(-w) + 'v' + f1(-w * 0.18) + 'a' + f1(w * 0.12) + ' ' + f1(w * 0.12) + ' 0 0 0 0 ' + f1(-w * 0.24) + 'Z"/>'; }
+    function can(x, y, w){ return '<g class="ilx-can"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w * 1.25) + '" rx="3"/><rect class="ilx-can-s" x="' + f1(x + w * 0.62) + '" y="' + f1(y - w * 0.22) + '" width="' + f1(w * 0.22) + '" height="' + f1(w * 0.26) + '"/></g>'; }
+    function receipt(x, y, w, title, lines, total, foot, cls, f){
+      var lh = f + 7, h = 30 + lines.length * lh + 34 + (foot ? lh : 0), o = '', t = '';
+      o += '<path class="ilx-rc ' + (cls || '') + '" d="M' + f1(x) + ' ' + f1(y) + 'h' + f1(w) + 'v' + f1(h) + 'l-8 6l-8 -6l-8 6l-8 -6l-8 6l-8 -6' + (function(){ var s = '', k = 0, left = w - 48; while(left > 8){ s += (k % 2 ? 'l-8 6' : 'l-8 -6'); left -= 8; k++; } return s; })() + 'L' + f1(x) + ' ' + f1(y + h) + 'Z"/>';
+      t += tx(x + 12, y + 20, title, 'ilx-rh', 'start', f);
+      lines.forEach(function(l, i){ t += tx(x + 12, y + 30 + (i + 1) * lh - 4, l[0], 'ilx-rl', 'start', f - 0.5) + tx(x + w - 12, y + 30 + (i + 1) * lh - 4, l[1], 'ilx-rl', 'end', f - 0.5); });
+      var ty = y + 30 + lines.length * lh + 22;
+      o += '<path class="ilx-rule" d="M' + f1(x + 10) + ' ' + f1(ty - 16) + 'H' + f1(x + w - 10) + '"/>';
+      t += tx(x + 12, ty, 'Total', 'ilx-rt', 'start', f) + tx(x + w - 12, ty, total, 'ilx-rt', 'end', f);
+      if(foot) t += tx(x + w - 12, ty + lh, foot, 'ilx-rf', 'end', f);
+      return { bg: o, fg: t, h: h };
+    }
+    function paintPrices(){
+      var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '';
+      var P = IL.prices(st.base), yi = Math.round(st.sy), yr = IL.YEARS[yi], B = IL.BASKET, set = Math.abs(st.sy - st.y) < 1e-9 && !dragging;
+      // the counter with the basket
+      var top = 56, ch = ph ? 150 : 170, cw = ph ? W - 16 : W * 0.46;
+      bg += '<rect class="ilx-wall" x="8" y="' + top + '" width="' + f1(cw) + '" height="' + f1(ch) + '" rx="12"/><rect class="ilx-counter" x="8" y="' + f1(top + ch - 34) + '" width="' + f1(cw) + '" height="34"/>';
+      var gx = 20, groupW = (cw - 36) / 3, base = top + ch - 40;
+      var r = Math.min(10, groupW / 11);
+      for(var i = 0; i < B[0].q; i++){ var col = i % 5, row = Math.floor(i / 5); bg += pizza(gx + r + col * (r * 2 + 2), base - r - row * (r * 2 + 2), r); }
+      var tkW = Math.min(28, groupW / 4.6), gx2 = gx + groupW + 8;
+      for(var k = 0; k < B[1].q; k++) bg += ticket(gx2 + (k % 2) * (tkW + 6), base - tkW * 0.6 - Math.floor(k / 2) * (tkW * 0.6 + 6), tkW);
+      var cnW = Math.min(20, groupW / 6), gx3 = gx + 2 * groupW + 12;
+      for(var m = 0; m < 4; m++) bg += can(gx3 + m * (cnW + 6), base - cnW * 1.25, cnW);
+      // the price tags, this year's
+      [[gx, B[0]], [gx2, B[1]], [gx3, B[2]]].forEach(function(pr, j){ var label = B[j].q + ' ' + (j === 2 ? 'gal gas' : B[j].name.toLowerCase().replace('movie ', '')), price = money(B[j].p[yi], 1) + (j === 2 ? '/gal' : ' each');
+        fg += tx(pr[0], top + 22, label, 'ilx-gn', 'start', ph ? 11.5 : f) + tx(pr[0], top + 22 + f + 6, price, 'ilx-gp', 'start', ph ? 11.5 : f); });
+      fg += tx(gx3, base + 26, '4 cans × 5 gal', 'ilx-note', 'start', 11.5);
+      // the receipts: the base year's and this year's, the same quantities
+      var rw = ph ? (W - 28) / 2 : Math.min(260, (W - cw - 50) / 2), rx = ph ? 8 : cw + 24, ry = ph ? top + ch + 14 : top;
+      var lineOf = function(t){ return B.map(function(b, j){ return [b.q + (j === 2 ? ' gal × ' : ' × ') + money(b.p[t], 1), money(b.q * b.p[t], 1)]; }); };
+      var nm = function(b){ return b; };
+      var r1 = receipt(rx, ry, rw, IL.YEARS[st.base] + (ph ? ' (base)' : ' basket, base year'), lineOf(st.base), money(P.cost[st.base], 1), 'CPI 100', 'is-base', ph ? 11.5 : f);
+      var r2 = receipt(rx + rw + (ph ? 12 : 16), ry, rw, yr + (ph ? '' : ' basket'), lineOf(yi), money(P.cost[yi], 1), set ? 'CPI ' + n(P.cpi[yi], 1) : 'CPI …', 'is-now', ph ? 11.5 : f);
+      bg += r1.bg + r2.bg; fg += r1.fg + r2.fg;
+      // the calendar: the year knob
+      var cy = Math.max(top + ch, ry + Math.max(r1.h, r2.h)) + 56;
+      g.cal = { x0: ph ? 50 : 80, x1: W - (ph ? 50 : 80), y: cy };
+      var cl = calendar(bg, fg, st.sy, f); bg = cl.bg; fg = cl.fg;
+      g.H = cy + 48;
+      kYear.place([g.cal.x0, g.cal.y, g.cal.x1, g.cal.y]); if(!dragging) kYear.value(st.y);
+      setH(gBg, bg); setH(gFg, fg);
+      // the cause line
+      var cpi = P.cpi[yi], inf = yi ? P.infl[yi] : null;
+      if(!set) cause.set([{ t: String(yr), role: 'ev' }, { t: 'moving…', role: 'muted' }]);
+      else {
+        var parts = [{ t: money(P.cost[yi], 1) + ' ÷ ' + money(P.cost[st.base], 1), role: 'ev', say: 'this year’s basket ' + money(P.cost[yi], 1) + ' divided by the base year’s ' + money(P.cost[st.base], 1) }, { t: 'CPI ' + n(cpi, 1), role: 'cpi' }];
+        if(inf != null) parts.push({ t: (ph ? 'infl. ' : 'inflation ') + (inf >= 0 ? '' : '−') + n(Math.abs(inf), 1) + '%', role: 'inf', say: 'inflation from ' + IL.YEARS[yi - 1] + ' ' + n(inf, 1) + ' percent' });
+        cause.set(parts);
+        cause.take(yi === st.base ? 'The base year’s basket is the yardstick: its CPI is 100.' : 'CPI = ' + money(P.cost[yi], 1) + ' ÷ ' + money(P.cost[st.base], 1) + ' × 100 = ' + n(cpi, 1) + '.' + (inf != null ? ' Inflation from ' + IL.YEARS[yi - 1] + ' = (' + n(cpi, 1) + ' − ' + n(P.cpi[yi - 1], 1) + ') ÷ ' + n(P.cpi[yi - 1], 1) + ' × 100 = ' + n(inf, 1) + '%, whatever the base year.' : ''));
+      }
+      sayAll('Prices picture: the basket in ' + yr + ' costs ' + money(P.cost[yi], 1) + ', in the base year ' + IL.YEARS[st.base] + ' ' + money(P.cost[st.base], 1) + '. CPI ' + n(cpi, 1) + '.');
+    }
+    baseSel.addEventListener('change', function(){ hideCue(true); st.base = +baseSel.value; xfade(); paint(); });
+
+    /* ======================================================== Real GDP */
+    function crate(x, y, w){ return '<g class="ilx-crate"><rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w * 0.72) + '" rx="2"/><path d="M' + f1(x + 2) + ' ' + f1(y + w * 0.36) + 'H' + f1(x + w - 2) + '"/></g>'; }
+    function bike(x, y, s){ return '<g class="ilx-bike"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(s) + '"/><circle cx="' + f1(x + s * 2.6) + '" cy="' + f1(y) + '" r="' + f1(s) + '"/><path d="M' + f1(x) + ' ' + f1(y) + 'L' + f1(x + s * 1.1) + ' ' + f1(y - s * 1.3) + 'H' + f1(x + s * 2.2) + 'L' + f1(x + s * 2.6) + ' ' + f1(y) + 'M' + f1(x + s * 1.1) + ' ' + f1(y - s * 1.3) + 'L' + f1(x + s * 1.3) + ' ' + f1(y) + 'L' + f1(x + s * 2.2) + ' ' + f1(y - s * 1.3) + '"/></g>'; }
+    function paintReal(){
+      var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', R = IL.realEcon(0), G2 = IL.GOODS2;
+      var yi = Math.round(st.sry), yr = IL.YEARS[yi], set = Math.abs(st.sry - st.ry) < 1e-9 && !dragging, top = 56;
+      // the yard: this year's output
+      var yh = ph ? 150 : 176, yw = ph ? W - 16 : W * 0.44;
+      bg += '<rect class="ilx-yard" x="8" y="' + top + '" width="' + f1(yw) + '" height="' + f1(yh) + '" rx="12"/><rect class="ilx-floor" x="8" y="' + f1(top + yh - 24) + '" width="' + f1(yw) + '" height="24"/>';
+      var nCr = Math.round(G2[0].q[yi] / 100), cw = Math.min(26, (yw * 0.48 - 10) / 6), base = top + yh - 28;
+      for(var i = 0; i < nCr; i++){ var cc = i % 6, rr = Math.floor(i / 6); bg += crate(18 + cc * (cw + 3), base - (rr + 1) * (cw * 0.72 + 3), cw); }
+      var nb = G2[1].q[yi], bs = clamp((yw * 0.46 - 10) / 6 / 3.9, 4, 7), bx0 = 18 + yw * 0.5, per = Math.max(1, Math.floor((yw * 0.46 - 10) / (bs * 3.9)));
+      for(var j = 0; j < nb; j++){ var c2 = j % per, r2 = Math.floor(j / per); bg += bike(bx0 + c2 * bs * 3.9 + bs, base - bs - r2 * bs * 3.2, bs); }
+      fg += tx(18, top + 20, n(G2[0].q[yi]) + ' loaves (crates of 100)', 'ilx-gn', 'start', ph ? 11.5 : f) + tx(bx0, top + 20 + (ph ? f + 6 : 0), nb + ' bikes', 'ilx-gn', 'start', ph ? 11.5 : f);
+      fg += tx(18, top + yh - 8, 'Made in ' + yr, 'ilx-note', 'start', 11.5);
+      // the two price boards
+      var bw = ph ? W - 16 : Math.min(420, W - yw - 40), bxx = ph ? 8 : yw + 24, by = ph ? top + yh + 14 : top, lh = f + 8;
+      function board(y, title, t, cls, total){
+        var o = '<rect class="ilx-board ' + cls + '" x="' + f1(bxx) + '" y="' + f1(y) + '" width="' + f1(bw) + '" height="' + f1(3 * lh + 22) + '" rx="10"/>', s = '';
+        s += tx(bxx + 12, y + 18, title, 'ilx-bh ' + cls, 'start', f);
+        G2.forEach(function(gd, k){ s += tx(bxx + 12, y + 18 + (k + 1) * lh, n(gd.q[yi]) + ' × ' + money(gd.p[t], 1), 'ilx-rl', 'start', f - 0.5) + tx(bxx + bw - 12, y + 18 + (k + 1) * lh, money(gd.q[yi] * gd.p[t]), 'ilx-rl', 'end', f - 0.5); });
+        s += tx(bxx + 12, y + 18 + 3 * lh, 'Total', 'ilx-rt', 'start', f) + tx(bxx + bw - 12, y + 18 + 3 * lh, total, 'ilx-rt ' + cls, 'end', f);
+        return { bg: o, fg: s, h: 3 * lh + 22 };
+      }
+      var b1 = board(by, 'Nominal GDP: ' + yr + ' prices', yi, 'is-nom', money(R.nominal[yi]));
+      var b2 = board(by + b1.h + 10, 'Real GDP: 2021 prices', 0, 'is-real', money(R.real[yi]));
+      bg += b1.bg + b2.bg; fg += b1.fg + b2.fg;
+      // the two totals as bars on one scale, the gap "only prices"
+      var barTop = Math.max(top + yh, by + b1.h + b2.h + 10) + 18, maxV = 6000, bl = ph ? 16 : 120, bwid = W - bl - 30, bh = 18;
+      var nW = bwid * R.nominal[yi] / maxV, rW = bwid * R.real[yi] / maxV;
+      bg += '<rect class="ilx-bar is-nom" x="' + f1(bl) + '" y="' + f1(barTop) + '" width="' + f1(nW) + '" height="' + bh + '" rx="4"/>';
+      bg += '<rect class="ilx-bar is-real" x="' + f1(bl) + '" y="' + f1(barTop + bh + 8) + '" width="' + f1(rW) + '" height="' + bh + '" rx="4"/>';
+      if(!ph){ fg += tx(bl - 10, barTop + 13, 'Nominal', 'ilx-bl is-nom', 'end', f) + tx(bl - 10, barTop + bh + 21, 'Real', 'ilx-bl is-real', 'end', f); }
+      var gapW = nW - rW;
+      if(Math.abs(gapW) > 1){ var gx0 = bl + Math.min(nW, rW), gy = barTop + 2 * bh + 22; bg += '<path class="ilx-gap" d="M' + f1(gx0) + ' ' + f1(gy - 4) + 'v4H' + f1(gx0 + Math.abs(gapW)) + 'v-4"/>'; if(Math.abs(gapW) > 60) fg += tx(gx0 + Math.abs(gapW) / 2, gy + 14, 'only prices', 'ilx-note', 'middle', 11.5); }
+      // the calendar
+      var cy = barTop + 2 * bh + 40 + 46;
+      g.cal = { x0: ph ? 50 : 80, x1: W - (ph ? 50 : 80), y: cy };
+      var cl = calendar(bg, fg, st.sry, f); bg = cl.bg; fg = cl.fg;
+      g.H = cy + 48;
+      kYear.place([g.cal.x0, g.cal.y, g.cal.x1, g.cal.y]); if(!dragging) kYear.value(st.ry);
+      setH(gBg, bg); setH(gFg, fg);
+      if(!set) cause.set([{ t: String(yr), role: 'ev' }, { t: 'moving…', role: 'muted' }]);
+      else {
+        var parts = [{ t: 'nominal ' + money(R.nominal[yi]), role: 'nom' }, { t: 'real ' + money(R.real[yi]), role: 'real' }, { t: 'deflator ' + n(R.deflator[yi], 1), role: 'ev' }];
+        cause.set(parts);
+        var gr = yi ? ' From ' + IL.YEARS[yi - 1] + ': nominal GDP ' + (R.gNom[yi] >= 0 ? '+' : '−') + n(Math.abs(R.gNom[yi]), 1) + '%, real GDP ' + (R.gReal[yi] >= 0 ? '+' : '−') + n(Math.abs(R.gReal[yi]), 1) + '%' + (R.gReal[yi] < 0 && R.gNom[yi] > 0 ? ': prices rose while output fell.' : '.') : '';
+        cause.take(yi === 0 ? 'In the base year, nominal and real GDP are the same: the prices are the same prices.' : 'Deflator = ' + money(R.nominal[yi]) + ' ÷ ' + money(R.real[yi]) + ' × 100 = ' + n(R.deflator[yi], 1) + '.' + gr);
+      }
+      sayAll('Real GDP picture, ' + yr + ': ' + n(G2[0].q[yi]) + ' loaves and ' + nb + ' bikes; nominal GDP ' + money(R.nominal[yi]) + ', real GDP ' + money(R.real[yi]) + '.');
     }
 
-    /* ---------------------------------------------------- prices */
-    function plotBox(el, spec){
-      var w = Math.max(260, el.clientWidth || 520), h = Math.max(140, Math.min(360, el.clientHeight || 200));
-      spec.width = w; spec.height = h - (spec.legend ? 22 : 0) - (spec.xLabel ? 16 : 0);
-      el.innerHTML = P.svg(spec);
+    /* ======================================================== Jobs */
+    var GROUPS = ['E', 'uF', 'uS', 'uC', 'nDis', 'nRet', 'nStu', 'nOth'];
+    var GNAME = { E: 'Employed', uF: 'Frictional', uS: 'Structural', uC: 'Cyclical', nDis: 'Discouraged', nRet: 'Retired', nStu: 'Students', nOth: 'Caring for family' };
+    function jobsStart(){ st.jobs = JSON.parse(JSON.stringify(IL.JOBS0)); st.people = []; var k = 0; GROUPS.forEach(function(gp){ for(var i = 0; i < st.jobs[gp]; i++) st.people.push({ id: k++, from: gp, to: gp, t: 1, d: 0 }); }); st.ev = null; }
+    jobsStart();
+    // a person counts where they have arrived (a walker still counts where they left)
+    function groupOf(p){ return p.t >= 1 ? p.to : p.from; }
+    function counts(){ var c = {}; GROUPS.forEach(function(gp){ c[gp] = 0; }); st.people.forEach(function(p){ c[groupOf(p)]++; }); return c; }
+    function applyEvent(id){
+      hideCue(true); tourDid('event');
+      snap();
+      var out = IL.jobEvent(st.jobs, id), moves = [];
+      GROUPS.forEach(function(gp){ var d = out.st[gp] - st.jobs[gp]; if(d < 0) moves.push([gp, -d]); });
+      var takers = []; GROUPS.forEach(function(gp){ var d = out.st[gp] - st.jobs[gp]; for(var i = 0; i < d; i++) takers.push(gp); });
+      var ti = 0;
+      moves.forEach(function(m){ var left = m[1]; for(var i = st.people.length - 1; i >= 0 && left > 0; i--){ var p = st.people[i]; if(p.to === m[0]){ p.from = m[0]; p.to = takers[ti++]; p.t = 0; p.d = ti * 0.08; left--; } } });
+      st.jobs = out.st; st.ev = id; st.say = out.say; st.moved = out.moved;
+      if(K.reduced()){ snap(); xfade(); paint(); } else ease();
     }
-    function drawPrices(){
-      var Pr = IL.prices(st.base), Y = IL.YEARS, i = st.year, b = st.base;
-      var cpiPts = Y.map(function(y, k){ return [y, Pr.cpi[k]]; });
-      var ylo = Math.floor(Math.min.apply(null, Pr.cpi) / 10) * 10 - 10, yhi = Math.ceil(Math.max.apply(null, Pr.cpi) / 10) * 10 + 5;
-      plotBox(figs.prices.querySelector('.ind-p1'), { label: 'Consumer price index by year, base year ' + Y[b] + ' equal to 100', x: [Y[0] - 0.4, Y[4] + 0.4], y: [ylo, yhi], xStep: 1, xLabel: 'Year', yLabel: 'CPI (' + Y[b] + ' = 100)',
-        lines: cpiPts.slice(1).map(function(p, k){ return { seg: true, through: [cpiPts[k], p], cls: 's1' }; }).concat([{ seg: true, through: [[Y[0] - 0.4, 100], [Y[4] + 0.4, 100]], cls: 's3', dashed: true }]),
-        points: cpiPts.map(function(p, k){ return { at: p, cls: k === i ? 's2' : 's1', label: k === i ? n(p[1], 1) : '' }; }) });
-      var infl = Pr.infl.slice(1), ih = Math.max(2, Math.ceil(Math.max.apply(null, infl) + 1));
-      plotBox(figs.prices.querySelector('.ind-p2'), { label: 'Inflation rate each year, percent', x: [Y[0] - 0.4, Y[4] + 0.4], y: [0, ih], xStep: 1, yLabel: 'Inflation (%)',
-        rects: infl.map(function(v, k){ return { x0: Y[k + 1] - 0.28, x1: Y[k + 1] + 0.28, y0: 0, y1: v, cls: k + 1 === i ? 's2' : 's1' }; }),
-        labels: infl.map(function(v, k){ return { at: [Y[k + 1], v + ih * 0.06], text: n(v, 1) + '%' }; }) });
-      figs.prices.querySelector('.ind-basket').innerHTML = basketHtml(Pr, i, b);
-      figs.prices.querySelector('.ind-read').innerHTML = '<span class="ml-chip">' + Y[i] + ' basket ' + IL.money2(Pr.cost[i]) + '</span><span class="ml-op">÷</span><span class="ml-chip">' + Y[b] + ' basket ' + IL.money2(Pr.cost[b]) + '</span><span class="ml-op">× 100 =</span><span class="ml-chip is-total">CPI ' + n(Pr.cpi[i], 1) + '</span>';
-      var head = i === b ? Y[i] + ' is the base year: its CPI is 100 by definition.' : 'In ' + Y[i] + ' the basket costs ' + IL.money2(Pr.cost[i]) + ': CPI <b>' + n(Pr.cpi[i], 1) + '</b>' + (i ? ', inflation <b>' + n(Pr.infl[i], 1) + '%</b> since ' + Y[i - 1] + '.' : '.');
-      var body = '<p>The CPI compares the cost of the same basket each year with its cost in the base year. Change the base year: every CPI changes, but the <b>inflation rates do not</b>, because inflation compares two years with each other.</p>' +
-        (i ? '<p>Inflation from ' + Y[i - 1] + ' to ' + Y[i] + ' = (' + n(Pr.cpi[i], 1) + ' − ' + n(Pr.cpi[i - 1], 1) + ') ÷ ' + n(Pr.cpi[i - 1], 1) + ' × 100 = ' + n(Pr.infl[i], 1) + '%.</p>' : '') +
-        (i === 2 ? '<p class="mac-slip">Gas got cheaper in 2023, yet the CPI still rose: inflation fell to ' + n(Pr.infl[2], 1) + '% (disinflation), it did not turn negative (deflation).</p>' : '') +
-        '<p>A wage of ' + IL.money2(Pr.wage[i]) + ' an hour in ' + Y[i] + ' buys what ' + IL.money2(Pr.realWage[i]) + ' bought in ' + Y[b] + ': real wage = nominal ÷ CPI × 100.</p>';
-      var detH = '<h3 class="ls-title-l">The basket</h3><table class="ls-tbl"><thead><tr><th scope="col">Good</th><th scope="col" class="r">Qty</th>' + Y.map(function(y){ return '<th scope="col" class="r">' + y + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        IL.BASKET.map(function(g){ return '<tr><td>' + esc(g.name) + '</td><td class="r">' + g.q + '</td>' + g.p.map(function(x){ return '<td class="r">' + IL.money2(x) + '</td>'; }).join('') + '</tr>'; }).join('') +
-        '<tr><th scope="row" colspan="2">Basket cost</th>' + Pr.cost.map(function(c){ return '<td class="r">' + IL.money2(c) + '</td>'; }).join('') + '</tr>' +
-        '<tr><th scope="row" colspan="2">CPI</th>' + Pr.cpi.map(function(c){ return '<td class="r">' + n(c, 1) + '</td>'; }).join('') + '</tr>' +
-        '<tr><th scope="row" colspan="2">Real wage</th>' + Pr.realWage.map(function(c){ return '<td class="r">' + IL.money2(c) + '</td>'; }).join('') + '</tr></tbody></table>';
-      return { head: head, body: body, det: detH };
+    evSel.addEventListener('change', function(){ if(evSel.value) applyEvent(evSel.value); });
+    function slotsOf(g){
+      var W = g.W, ph = g.phone, top = 104 + (ph ? 0 : -48), out = {};
+      var lfW = ph ? W - 16 : W * 0.64, nW = ph ? W - 16 : W - lfW - 32;
+      var eH = ph ? 150 : 210, s = ph ? 15 : 18;
+      out.E = { x: 20, y: top + 40, w: ph ? lfW - 24 : lfW * 0.56 - 16, h: eH, s: s };
+      var ux = ph ? 20 : 20 + lfW * 0.56, uw = ph ? lfW - 24 : lfW * 0.44 - 20, uy = ph ? top + 40 + eH + 40 : top + 40;
+      ['uF', 'uS', 'uC'].forEach(function(k, i){ out[k] = { x: ux + 10, y: uy + 24 + i * (ph ? 42 : 66), w: uw - 20, h: ph ? 30 : 46, s: s, line: true }; });
+      var nx = ph ? 20 : lfW + 32, ny = ph ? uy + 3 * 42 + 50 : top + 40, nw = nW - 24;
+      ['nRet', 'nStu', 'nOth', 'nDis'].forEach(function(k, i){ out[k] = { x: nx + 8, y: ny + 22 + i * (ph ? 40 : 52), w: nw - 16, h: ph ? 28 : 40, s: s * 0.9, line: true }; });
+      out.lf = { x0: 12, x1: 12 + lfW, y: top + 18 }; out.nb = { x: nx - 4, y: ny - 16, w: nw, h: (ph ? 4 * 40 : 4 * 52) + 26 };
+      out.ub = { x: ux, y: uy, w: uw, h: (ph ? 3 * 42 : 3 * 66) + 10 }; out.eb = { x: 12, y: top + 30, w: (ph ? lfW - 8 : lfW * 0.56 - 4), h: eH + 20 };
+      out.bottom = ph ? ny + 4 * 40 + 40 : top + 40 + Math.max(eH, 3 * 66 + 30, 4 * 52 + 26) + 40;
+      return out;
     }
-    function drawReal(){
-      var R = IL.realGdp(), Y = IL.YEARS, i = st.ryear;
-      var nom = Y.map(function(y, k){ return [y, R.nominal[k]]; }), real = Y.map(function(y, k){ return [y, R.real[k]]; });
-      var seg2 = function(pts, cls, dashed){ return pts.slice(1).map(function(p, k){ return { seg: true, through: [pts[k], p], cls: cls, dashed: dashed }; }); };
-      plotBox(figs.real.querySelector('.ind-p3'), { label: 'Nominal and real GDP by year, in base-year dollars for real GDP', x: [Y[0] - 0.4, Y[4] + 0.4], y: [900, 1350], xStep: 1, xLabel: 'Year', yLabel: '$ billion',
-        lines: seg2(nom, 's2', true).concat(seg2(real, 's1')), points: nom.map(function(p){ return { at: p, cls: 's2', label: '' }; }).concat(real.map(function(p){ return { at: p, cls: 's1', label: '' }; })),
-        legend: [{ name: 'Nominal GDP', cls: 's2' }, { name: 'Real GDP (' + Y[0] + ' prices)', cls: 's1' }] });
-      figs.real.querySelector('.ind-same').innerHTML = sameGoods(figs.real.querySelector('.ind-same'), R, i);
-      figs.real.querySelector('.ind-read').innerHTML = '<span class="ml-chip">Nominal ' + usd(R.nominal[i]) + '</span><span class="ml-op">÷</span><span class="ml-chip">deflator ' + n(R.deflator[i]) + '</span><span class="ml-op">× 100 =</span><span class="ml-chip is-total">Real ' + usd(f1(R.real[i]), 'billion') + '</span>';
-      var head = i === 0 ? Y[0] + ' is the base year: real and nominal GDP are equal.' : 'In ' + Y[i] + ' nominal GDP grew ' + n(R.gNom[i], 1) + '% but real GDP ' + (R.gReal[i] < 0 ? '<b>fell ' + n(-R.gReal[i], 1) + '%</b>' : 'grew <b>' + n(R.gReal[i], 1) + '%</b>') + '.';
-      var body = '<p>Nominal GDP counts output at this year\'s prices, so it rises when prices rise even if output does not. Real GDP divides out the price level: real = nominal ÷ deflator × 100 (divide, never multiply).</p>' +
-        (i ? '<p>Prices rose ' + n(R.infl[i], 1) + '% (the deflator went from ' + n(R.deflator[i - 1]) + ' to ' + n(R.deflator[i]) + '). Nominal growth ≈ real growth + inflation: ' + n(R.gNom[i], 1) + '% ≈ ' + n(R.gReal[i], 1) + '% + ' + n(R.infl[i], 1) + '%.</p>' : '') +
-        (i === 3 ? '<p class="mac-slip">A year when nominal GDP rose and real GDP fell: the economy made less, and higher prices hid it.</p>' : '');
-      var detH = '<h3 class="ls-title-l">Nominal and real GDP</h3><table class="ls-tbl"><thead><tr><th scope="col">Year</th><th scope="col" class="r">Nominal</th><th scope="col" class="r">Deflator</th><th scope="col" class="r">Real</th><th scope="col" class="r">Real growth</th></tr></thead><tbody>' +
-        Y.map(function(y, k){ return '<tr><td>' + y + '</td><td class="r">' + usd(R.nominal[k]) + '</td><td class="r">' + R.deflator[k] + '</td><td class="r">' + usd(f1(R.real[k])) + '</td><td class="r">' + (k ? n(R.gReal[k], 1) + '%' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
-      return { head: head, body: body, det: detH };
+    function slotPos(S, gp, k){
+      var b = S[gp], s = b.s, per = Math.max(1, Math.floor(b.w / s)), r = Math.floor(k / per), c = k % per;
+      return [b.x + c * s + s / 2, b.y + b.h - r * (s * 1.5)];
+    }
+    function figure(x, y, s, cls){ return '<g class="ilx-pp ' + cls + '"><circle cx="' + f1(x) + '" cy="' + f1(y - s * 1.05) + '" r="' + f1(s * 0.26) + '"/><path d="M' + f1(x - s * 0.3) + ' ' + f1(y) + 'L' + f1(x - s * 0.24) + ' ' + f1(y - s * 0.66) + 'Q' + f1(x) + ' ' + f1(y - s * 0.9) + ' ' + f1(x + s * 0.24) + ' ' + f1(y - s * 0.66) + 'L' + f1(x + s * 0.3) + ' ' + f1(y) + 'Z"/></g>'; }
+    function paintJobs(){
+      var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', S = slotsOf(g), c = counts();
+      // the places
+      bg += '<rect class="ilx-place is-work" x="' + f1(S.eb.x) + '" y="' + f1(S.eb.y) + '" width="' + f1(S.eb.w) + '" height="' + f1(S.eb.h) + '" rx="10"/>';
+      bg += '<rect class="ilx-place is-center" x="' + f1(S.ub.x) + '" y="' + f1(S.ub.y) + '" width="' + f1(S.ub.w) + '" height="' + f1(S.ub.h) + '" rx="10"/>';
+      bg += '<rect class="ilx-place is-out" x="' + f1(S.nb.x) + '" y="' + f1(S.nb.y) + '" width="' + f1(S.nb.w) + '" height="' + f1(S.nb.h) + '" rx="10"/>';
+      fg += tx(S.eb.x + 10, S.eb.y + 18, 'At work: ' + c.E, 'ilx-ph is-e', 'start', f);
+      fg += tx(S.ub.x + 10, S.ub.y + 18, 'Job center: ' + (c.uF + c.uS + c.uC) + ' looking', 'ilx-ph is-u', 'start', f);
+      fg += tx(S.nb.x + 10, S.nb.y + 18 - 2, 'Not in the labor force: ' + (c.nRet + c.nStu + c.nOth + c.nDis), 'ilx-ph is-n', 'start', ph ? 11.5 : f - 0.5);
+      ['uF', 'uS', 'uC', 'nRet', 'nStu', 'nOth', 'nDis'].forEach(function(k){ var b = S[k]; fg += tx(b.x, b.y + 8, GNAME[k] + ' ' + c[k], 'ilx-gl', 'start', 11.5); bg += '<path class="ilx-line" d="M' + f1(b.x) + ' ' + f1(b.y + b.h + 2) + 'H' + f1(b.x + b.w) + '"/>'; });
+      // the labor force bracket over work and the job center
+      var lf = c.E + c.uF + c.uS + c.uC, U = c.uF + c.uS + c.uC;
+      bg += '<path class="ilx-brk" d="M' + f1(S.lf.x0) + ' ' + f1(S.lf.y + 8) + 'v-8H' + f1(S.lf.x1) + 'v8"/>';
+      fg += tx((S.lf.x0 + S.lf.x1) / 2, S.lf.y - 6, 'Labor force: ' + lf, 'ilx-lf', 'middle', f);
+      // the people, one element each, where they are drawn
+      var order = {}; GROUPS.forEach(function(gp){ order[gp] = 0; });
+      var pos = st.people.map(function(p){ return null; });
+      st.people.forEach(function(p, i){ if(p.t >= 1) pos[i] = slotPos(S, p.to, order[p.to]++); });
+      var order0 = {}; GROUPS.forEach(function(gp){ order0[gp] = order[gp]; });
+      st.people.forEach(function(p, i){
+        if(p.t >= 1) return;
+        var a = slotPos(S, p.from, order0[p.from]++), b = slotPos(S, p.to, order[p.to]++), tt = clamp((p.t - p.d / (0.7 + p.d)) / (1 - p.d / (0.7 + p.d)), 0, 1), e = tt < 0.5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2;
+        pos[i] = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(Math.PI * e) * 18];
+      });
+      st.people.forEach(function(p, i){ var gp = groupOf(p), cls = gp === 'E' ? 'is-e' : gp.charAt(0) === 'u' ? 'is-u' : 'is-n'; bg += figure(pos[i][0], pos[i][1], S[p.to].s * 1.05, cls + (p.t < 1 ? ' is-walk' : '')); });
+      // the rates, from the people counted where they are
+      var u = lf ? U / lf * 100 : 0, nat = lf ? (c.uF + c.uS) / lf * 100 : 0, lfpr = lf;
+      var ry = S.bottom - 8, rows = ph ? [['Unemployment rate', U + ' ÷ ' + lf + ' = ' + n(u, 1) + '%'], ['Natural rate', (c.uF + c.uS) + ' ÷ ' + lf + ' = ' + n(nat, 1) + '%'], ['Participation', lf + ' ÷ 100 = ' + lfpr + '%']] : [['Unemployment rate = ' + U + ' ÷ ' + lf + ' = ' + n(u, 1) + '%', ''], ['Natural rate = ' + (c.uF + c.uS) + ' ÷ ' + lf + ' = ' + n(nat, 1) + '%', ''], ['Participation = ' + lf + ' ÷ 100 = ' + lfpr + '%', '']];
+      if(ph) rows.forEach(function(r, i){ fg += tx(16, ry + i * 20, r[0], 'ilx-rk', 'start', f) + tx(W - 16, ry + i * 20, r[1], 'ilx-rv', 'end', f); });
+      else { var xs = [16, W * 0.37, W * 0.68]; rows.forEach(function(r, i){ fg += tx(xs[i], ry, r[0], 'ilx-rk' + (i === 0 ? ' is-u' : ''), 'start', f); }); }
+      g.H = ry + (ph ? 3 * 20 : 20);
+      setH(gBg, bg); setH(gFg, fg);
+      var walking = st.people.some(function(p){ return p.t < 1; }), ev = IL.EVENTS.filter(function(e){ return e.id === st.ev; })[0];
+      if(walking) cause.set([{ t: ev ? ev.name : 'People moving', role: 'ev' }, { t: 'moving…', role: 'muted' }]);
+      else if(ev){ cause.set([{ t: ev.name, role: 'ev' }, { t: (ph ? 'u ' : 'unemployment ') + n(u, 1) + '%', role: 'u' }, { t: (ph ? 'LF ' : 'labor force ') + lf, role: 'lf' }]); cause.take(st.moved ? st.say : 'No one was left to move: ' + st.say.charAt(0).toLowerCase() + st.say.slice(1)); }
+      else cause.set([{ t: (ph ? 'u ' : 'unemployment ') + n(u, 1) + '%', role: 'u' }, { t: 'natural ' + n(nat, 1) + '%', role: 'lf' }, { t: ph ? 'pick an event' : 'pick what happens', role: 'muted' }]);
+      sayAll('Jobs picture: ' + c.E + ' at work, ' + U + ' looking for work (' + c.uF + ' frictional, ' + c.uS + ' structural, ' + c.uC + ' cyclical), ' + (100 - lf) + ' not in the labor force. Unemployment rate ' + n(u, 1) + '%.');
     }
 
-    /* ---------------------------------------------------- jobs */
-    function drawJobs(){
-      var J = st.jobs, r = IL.rates(J);
-      var P = st.jobPrev, r0 = P ? IL.rates(P) : null, changed = {};
-      if(P) JOB_ORDER.forEach(function(g){ if(P[g] !== J[g]) changed[g] = 1; });
-      jobsScene(figs.jobs.querySelector('.ind-scene'), J, r, st.people, changed);
-      // Pass 2: the unemployment rate always; another rate shows only when the last event changed it (was then now).
-      var cards = [['Unemployment rate', 'u', 'unemployed ÷ labor force'], ['Participation rate', 'lfpr', 'labor force ÷ adults'], ['Natural rate', 'natural', 'frictional + structural'], ['Cyclical', 'cyclical', 'actual − natural']];
-      figs.jobs.querySelector('.ind-rates').innerHTML = cards.filter(function(k, i){ return !i || (r0 && n(r0[k[1]], 1) !== n(r[k[1]], 1)); }).map(function(k){
-        var was = r0 && n(r0[k[1]], 1) !== n(r[k[1]], 1) ? '<i>' + n(r0[k[1]], 1) + '% → </i>' : '';
-        return '<div class="ind-rate"><span>' + k[0] + '</span><b>' + was + n(r[k[1]], 1) + '%</b><em>' + k[2] + '</em></div>'; }).join('');
-      var head = st.jobSay || 'Unemployment ' + n(r.u, 1) + '%, participation ' + n(r.lfpr, 1) + '%. Tap an event to move people; tap the people to name each group.';
-      var body = '<p>Labor force = employed + unemployed = ' + J.E + ' + ' + r.U + ' = ' + r.lf + '. Unemployment rate = ' + r.U + ' ÷ ' + r.lf + ' × 100 = ' + n(r.u, 1) + '%. Participation = ' + r.lf + ' ÷ 100 × 100 = ' + n(r.lfpr, 1) + '%.</p>' +
-        '<p>The natural rate (' + n(r.natural, 1) + '%) is frictional plus structural unemployment; cyclical unemployment (' + n(r.cyclical, 1) + '%) is what a downturn adds on top.</p>' +
-        '<p class="mac-slip">Discouraged workers have stopped looking, so they are not counted as unemployed: when they give up, the unemployment rate falls even though no one found a job.</p>';
-      var detH = '<h3 class="ls-title-l">The 100 adults</h3><table class="ls-tbl"><tbody>' + IL.GROUPS.map(function(g){ return '<tr><td>' + esc(g.name) + '</td><td class="r">' + J[g.id] + '</td></tr>'; }).join('') + '<tr><th scope="row">Labor force</th><td class="r"><b>' + r.lf + '</b></td></tr></tbody></table>';
-      return { head: head, body: body, det: detH };
+    /* ======================================================== Interest rates */
+    function ruler(){ return Gm && Gm.ru; }
+    function rY(v){ var r = ruler(); return r.y0 + (r.top - v) / (r.top - r.bot) * (r.y1 - r.y0); }
+    function rulerPt(v, which){ var r = ruler(); if(!r) return [0, 0]; if(which === 'i') return [r.xi, rY(v)]; return [r.xp, rY(st.i - v)]; }
+    function pickRuler(y, a, b){ var r = ruler(); if(!r) return null; var v = r.top - (y - r.y0) / (r.y1 - r.y0) * (r.top - r.bot); return clamp(Math.round(v * 2) / 2, a, b); }
+    function pickInf(y){ var r = ruler(); if(!r) return null; var v = r.top - (y - r.y0) / (r.y1 - r.y0) * (r.top - r.bot); return clamp(Math.round((st.i - v) * 2) / 2, -2, 10); }
+    function paintRates(){
+      var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', top = 56;
+      var i = st.i, pi = st.pi, pe = st.pe, R = IL.realRate(i, pi, pe), real = R.real;
+      // the bank counter: the lender behind it, the borrowing family in front, the loan card between
+      var sw = ph ? W - 16 : W * 0.5, sh = ph ? 230 : clamp(g.H0 - 150, 280, 380);
+      bg += '<rect class="ilx-bankwall" x="8" y="' + top + '" width="' + f1(sw) + '" height="' + f1(sh) + '" rx="12"/>';
+      var ctr = top + sh * 0.6, L = sh * 0.36;
+      // the teller's window: the lender behind the counter, the family in front of it
+      bg += '<rect class="ilx-window" x="' + f1(8 + sw * 0.06) + '" y="' + f1(ctr - L * 1.25) + '" width="' + f1(sw * 0.28) + '" height="' + f1(L * 1.25) + '" rx="6"/>';
+      bg += figure(8 + sw * 0.2, ctr, L, 'is-e');
+      bg += '<rect class="ilx-counter" x="8" y="' + f1(ctr) + '" width="' + f1(sw) + '" height="' + f1(top + sh - ctr) + '"/>';
+      bg += figure(8 + sw * 0.62, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.75, top + sh - 6, L * 0.95, 'is-u') + figure(8 + sw * 0.86, top + sh - 6, L * 0.62, 'is-n');
+      fg += tx(8 + sw * 0.2, ctr + 18, 'Lender', 'ilx-gn', 'middle', f) + tx(8 + sw * 0.74, ctr + 18, 'Borrowers', 'ilx-gn', 'middle', f);
+      var cw = Math.min(210, sw * 0.5), cx = 8 + sw * 0.62 - cw / 2, cy = top + 12, ch4 = 4 * (f + 7) + 14;
+      bg += '<rect class="ilx-card" x="' + f1(cx) + '" y="' + f1(cy) + '" width="' + f1(cw) + '" height="' + f1(ch4) + '" rx="8"/>';
+      fg += tx(cx + 10, cy + 20, 'One-year loan', 'ilx-rh', 'start', f) + tx(cx + 10, cy + 20 + (f + 7), 'Nominal rate ' + n(i, 1) + '%', 'ilx-rl is-i', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 2 * (f + 7), 'Expected inflation ' + n(pe, 1) + '%', 'ilx-rl is-pe', 'start', f - 0.5) + tx(cx + 10, cy + 20 + 3 * (f + 7), 'Planned real rate ' + n(R.planned, 1) + '%', 'ilx-rl', 'start', f - 0.5);
+      // who gains: a coin over the one the surprise favours
+      var gainW = R.gain === 'borrower' ? 'Borrowers gain' : R.gain === 'lender' ? 'Lender gains' : 'No one gains';
+      if(R.gain !== 'neither'){ var gx = R.gain === 'borrower' ? 8 + sw * 0.685 : 8 + sw * 0.2, gy = R.gain === 'borrower' ? top + sh - 6 - L * 1.3 - 14 : ctr - L * 1.3 - 14; bg += '<circle class="ilx-coin is-0" cx="' + f1(gx) + '" cy="' + f1(gy) + '" r="10"/><text class="ilx-cs" x="' + f1(gx) + '" y="' + f1(gy + 4) + '" text-anchor="middle" style="font-size:11.5px">$</text>'; }
+      fg += tx(cx + cw / 2, cy + ch4 + 20, gainW, 'ilx-gain is-' + R.gain, 'middle', f);
+      // the percent ruler: nominal up from 0, inflation down from its tip, the real rate is what is left
+      var rx0 = ph ? 50 : 8 + sw + 70, rx1 = ph ? W - 50 : W - 40, ry0 = ph ? top + sh + 40 : top + 20, ry1 = ph ? ry0 + 250 : top + sh + 80;
+      g.ru = { y0: ry0, y1: ry1, top: 12, bot: -4, xi: rx0 + (rx1 - rx0) * 0.22, xp: rx0 + (rx1 - rx0) * 0.5, xr: rx0 + (rx1 - rx0) * 0.78 };
+      var R0 = g.ru;
+      bg += '<rect class="ilx-rulerbg" x="' + f1(rx0 - 34) + '" y="' + f1(ry0 - 10) + '" width="' + f1(rx1 - rx0 + 44) + '" height="' + f1(ry1 - ry0 + 20) + '" rx="10"/>';
+      for(var v = -4; v <= 12; v += 2){ var yy = rY(v); bg += '<path class="ilx-grid' + (v === 0 ? ' is-zero' : '') + '" d="M' + f1(rx0) + ' ' + f1(yy) + 'H' + f1(rx1) + '"/>'; fg += tx(rx0 - 8, yy + 4, (v < 0 ? '−' : '') + Math.abs(v) + '%', 'ilx-tk', 'end', 11.5); }
+      function arrow(x, a, b, cls){ var y0 = rY(a), y1 = rY(b), up = y1 < y0, hd = Math.min(10, Math.abs(y1 - y0)); return Math.abs(y1 - y0) < 0.5 ? '' : '<path class="ilx-ar ' + cls + '" d="M' + f1(x) + ' ' + f1(y0) + 'V' + f1(y1 + (up ? hd : -hd)) + '"/><path class="ilx-ah ' + cls + '" d="M' + f1(x - 7) + ' ' + f1(y1 + (up ? hd : -hd)) + 'L' + f1(x) + ' ' + f1(y1) + 'L' + f1(x + 7) + ' ' + f1(y1 + (up ? hd : -hd)) + 'Z"/>'; }
+      bg += arrow(R0.xi, 0, i, 'is-i') + arrow(R0.xp, i, i - pi, 'is-pi') + arrow(R0.xr, 0, real, 'is-r');
+      bg += '<path class="ilx-dash" d="M' + f1(R0.xi) + ' ' + f1(rY(i)) + 'H' + f1(R0.xp) + 'M' + f1(R0.xp) + ' ' + f1(rY(real)) + 'H' + f1(R0.xr) + '"/>';
+      // the expected real rate the loan was priced on: a tick on the real arrow's column
+      bg += '<path class="ilx-pl" d="M' + f1(R0.xr - 16) + ' ' + f1(rY(R.planned)) + 'H' + f1(R0.xr + 16) + '"/>';
+      fg += tx(R0.xr + 20, rY(R.planned) + 4, 'planned', 'ilx-note', 'start', 11.5);
+      fg += tx(R0.xr, ry1 + 2 + (ph ? 18 : 22), 'Real ' + (real < 0 ? '−' : '') + n(Math.abs(real), 1) + '%', 'ilx-al is-r', 'middle', f);
+      fg += tx(R0.xi, ry1 + 2 + (ph ? 18 : 22), ph ? 'Nominal' : 'Nominal', 'ilx-al is-i', 'middle', f) + tx(R0.xp, ry1 + 2 + (ph ? 18 : 22), 'Inflation', 'ilx-al is-pi', 'middle', f);
+      // the expected inflation knob (quiet) under the ruler
+      var ey = ry1 + (ph ? 84 : 84);
+      g.ex = { x0: rx0 + 20, x1: rx1 - 20, y: ey };
+      bg += '<rect class="ilx-track" x="' + f1(g.ex.x0) + '" y="' + f1(ey - 3) + '" width="' + f1(g.ex.x1 - g.ex.x0) + '" height="6" rx="3"/>';
+      kExp.place([g.ex.x0, ey, g.ex.x1, ey]); kExp.value(pe);
+      g.H = ph ? ey + 30 : Math.max(top + sh + 20, ey + 30);
+      setH(gBg, bg); setH(gFg, fg);
+      kNom.place(); kInf.place(); if(!dragging){ kNom.value(i); kInf.value(pi); }
+      cause.set([{ t: n(i, 1) + '% − ' + (pi < 0 ? '(−' + n(Math.abs(pi), 1) + '%)' : n(pi, 1) + '%'), role: 'i', say: 'nominal ' + n(i, 1) + ' percent minus inflation ' + n(pi, 1) + ' percent' }, { t: 'real ' + (real < 0 ? '−' : '') + n(Math.abs(real), 1) + '%', role: 'r' }, { t: gainW, role: R.gain === 'neither' ? 'muted' : 'pi' }]);
+      if(!dragging) cause.take(real < 0 ? 'Inflation is above the nominal rate, so the real rate is negative: the money repaid buys less than the money lent.' : R.gain === 'borrower' ? 'Inflation came in above the ' + n(pe, 1) + '% the loan was priced on, so the real rate (' + n(real, 1) + '%) is below the planned ' + n(R.planned, 1) + '%: the borrower gains, the lender loses.' : R.gain === 'lender' ? 'Inflation came in below the ' + n(pe, 1) + '% expected, so the real rate (' + n(real, 1) + '%) is above the planned ' + n(R.planned, 1) + '%: the lender gains.' : 'Real rate = nominal rate − inflation. Inflation was as expected, so the real rate is the planned one.');
+      sayAll('Interest picture: nominal rate ' + n(i, 1) + '%, inflation ' + n(pi, 1) + '%, real rate ' + n(real, 1) + '%. Expected inflation ' + n(pe, 1) + '%. ' + gainW + '.');
     }
-    if(window.ResizeObserver){ var k0 = ''; new ResizeObserver(function(){ var k = stageEl.clientWidth + 'x' + stageEl.clientHeight; if(k !== k0){ k0 = k; update(false); } }).observe(stageEl); }
-    function studio(p, s){
-      LS = s;
-      SP = T.studioPane(p, s, { stage: [stageEl], dock: [ctl], why: [sayEl], details: [det] });
-      lastCap = ''; update(true);
-      if(s.mode() === 'explore' && st.view === 'gdp') T.hintSlot(s, nextBtn, 'Tap to add a transaction');
+
+    /* ---------------------------------------------------- paint and layout */
+    function paint(){
+      if(!Gm) return;
+      var tb = st.tab, ph = Gm.phone;
+      Gm.H = Gm.H0;
+      newB.hidden = tb !== 'gdp'; resetB.hidden = tb !== 'gdp' && tb !== 'jobs' && tb !== 'rates'; evPick.hidden = tb !== 'jobs'; basePick.hidden = tb !== 'prices';
+      kYear.hide(tb !== 'prices' && tb !== 'real'); kNom.hide(tb !== 'rates'); kInf.hide(tb !== 'rates'); kExp.hide(tb !== 'rates');
+      taps.forEach(function(t){ t.el.hidden = tb !== 'gdp'; });
+      if(tb === 'gdp') paintGdp(); else if(tb === 'prices') paintPrices(); else if(tb === 'real') paintReal(); else if(tb === 'jobs') paintJobs(); else paintRates();
+      // the controls on the picture, at the top
+      resetB.style.right = '8px'; resetB.style.top = '6px'; resetB.style.left = '';
+      newB.style.right = (resetB.hidden ? 8 : 8 + resetB.offsetWidth + 8) + 'px'; newB.style.top = '6px';
+      evPick.style.left = '8px'; evPick.style.top = '6px'; basePick.style.right = '8px'; basePick.style.top = '6px';
+      sceneBox.style.height = Gm.H + 'px'; svg.setAttribute('viewBox', '0 0 ' + Gm.W + ' ' + Gm.H);
+      if(cue.active()) cue.place();
     }
-    update(true);
-    return { studio: studio };
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W < 640);
+      if(!force && W === lastW && H0 === lastH && Gm){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0; Gm = geo(W); Gm.H0 = Gm.H;
+      [newB, resetB, evPick, basePick].forEach(function(e){ e.classList.toggle('is-ph', Gm.phone); });
+      baseSel.value = String(st.base);
+      paint(); paint();
+      if(tour && tour.active()) tour.place();
+    }
+    resetB.addEventListener('click', function(){ hideCue(true);
+      if(st.tab === 'gdp'){ st.placed = {}; st.fly = null; st.last = null; xfade(); paint(); }
+      else if(st.tab === 'jobs'){ jobsStart(); evSel.value = ''; xfade(); paint(); }
+      else { st.i = st.si = 6; st.pi = st.spi = 4; st.pe = 3; xfade(); paint(); } });
+
+    /* ---------------------------------------------------- Show me how */
+    function knobEl(c){ return c.knob || c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var S = {
+        gdp: [{ id: 'tap', text: 'Tap a tag on the street: it flies into its jar (C, I, G, exports, or −M for an import) or into Not in GDP.', target: function(){ return taps[0] ? taps[0].el : sceneBox; } },
+          { id: 'sum', text: 'Each coin is $10 billion. GDP is C + I + G + X − M: the line under the jars adds what is in them.', target: function(){ return sceneBox; } },
+          { id: 'new', text: 'New economy deals another set of transactions.', target: function(){ return newB; } }],
+        prices: [{ id: 'year', text: 'Drag the year: this year’s receipt prices the same basket at that year’s prices.', target: function(){ return knobEl(kYear); } },
+          { id: 'cpi', text: 'The CPI is this year’s total ÷ the base year’s total × 100. Inflation is the percent change in the CPI.', target: function(){ return sceneBox; } },
+          { id: 'base', text: 'Change the base year: every CPI changes, the inflation rates do not.', target: function(){ return baseSel; } }],
+        real: [{ id: 'year', text: 'Drag the year: the yard shows what was made, the boards price it twice.', target: function(){ return knobEl(kYear); } },
+          { id: 'cpi', text: 'Nominal GDP uses that year’s prices, real GDP 2021’s. The gap is only prices; the deflator is nominal ÷ real × 100.', target: function(){ return sceneBox; } }],
+        jobs: [{ id: 'event', text: 'Pick what happens: people walk between work, the job center and home.', target: function(){ return evSel; } },
+          { id: 'rate', text: 'The unemployment rate is the people at the job center ÷ the labor force (work + job center). People not looking are not in it.', target: function(){ return sceneBox; } }],
+        rates: [{ id: 'rate', text: 'Drag the green nominal rate or the red inflation arrow: the blue real rate is what is left.', target: function(){ return knobEl(kNom); } },
+          { id: 'exp', text: 'The loan was priced on expected inflation: when inflation turns out higher, the borrower gains; lower, the lender.', target: function(){ return knobEl(kExp); } }]
+      }[st.tab];
+      tour = K.tour({ key: 'apmacro-ilx-' + st.tab, label: 'Show me how', steps: S, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    function refHtml(){
+      ref.innerHTML = '<p class="ilx-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-h">GDP</h3><p><b>GDP = C + I + G + (X − M)</b>: the market value of final goods and services produced in the country this year. An import is counted where it is bought (C or I) and subtracted as M, so it adds nothing. Left out: used goods, transfer payments (Social Security, unemployment benefits, gifts), financial transactions (stocks, bonds), intermediate goods (flour in bread), unpaid work at home, production abroad. Unsold output counts as inventory investment; a newly built home is investment. In the picture one coin is $10 billion.</p>' +
+        '<h3 class="ls-h">CPI and inflation</h3><p><b>CPI</b> = cost of the basket this year ÷ cost in the base year × 100 (the base year is 100). <b>Inflation</b> = (new CPI − old CPI) ÷ old CPI × 100; it does not depend on the base year. The basket: 10 pizzas, 4 movie tickets and 20 gallons of gas (4 cans of 5 gallons), teaching prices.</p>' +
+        '<h3 class="ls-h">Real GDP and the deflator</h3><p><b>Nominal GDP</b> prices each year’s output at that year’s prices; <b>real GDP</b> at the base year’s (2021). <b>GDP deflator</b> = nominal ÷ real × 100, an index, not a percent; real = nominal ÷ deflator × 100. One crate is 100 loaves.</p>' +
+        '<h3 class="ls-h">The labor force</h3><p><b>Labor force</b> = employed + unemployed (no job, looking). <b>Unemployment rate</b> = unemployed ÷ labor force × 100. <b>Participation</b> = labor force ÷ adults × 100. Retirees, students, people caring for family and discouraged workers (who stopped looking) are not in the labor force, so a discouraged worker lowers the unemployment rate. Part-time workers are employed. <b>Natural rate</b> = frictional + structural; cyclical is the rest. One figure is one of 100 adults.</p>' +
+        '<h3 class="ls-h">Real and nominal interest rates</h3><p><b>Real rate = nominal rate − inflation</b> (the exam’s formula, a close approximation). A lender sets the nominal rate from the real return wanted plus <b>expected</b> inflation. Inflation above what was expected lowers the real rate earned: borrowers gain and lenders lose; below expected, the reverse.</p>' +
+        '<p class="ls-sub">The economies, baskets and people are teaching values, not data for a real country. The PPI is not calculated in this course.</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+    refHtml();
+    function resized(){ clearTimeout(rz); rz = setTimeout(function(){ if(onScreen) layoutNow(); }, 60); }
+    window.addEventListener('resize', resized);
+    if(window.ResizeObserver) new ResizeObserver(resized).observe(sceneBox);
+    sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
+    try{ new MutationObserver(function(){ FONT = null; paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }catch(e){}
+    function shownFn(m){
+      st.mode = m; onScreen = m === 'explore';
+      if(onScreen){ setTimeout(function(){ layoutNow(true); cue.show(); }, 40); }
+      else { cancelAnimationFrame(raf); raf = 0; dragging = false; snap(); stopTour(); hideCue(false); paint(); }
+    }
+    window.__ilx = { G: function(){ return Gm; }, S: function(){ return st; }, busy: busy, counts: counts, jarTotals: jarTotals,
+      set: function(o){ cancelAnimationFrame(raf); raf = 0; dragging = false;
+        if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.seed){ newEcon(o.seed); }
+        if(o.place){ st.econ.forEach(function(t, k){ if(o.place === 'all' || o.place.indexOf(k) > -1) st.placed[t.id] = true; }); st.last = { id: st.econ[o.place === 'all' ? st.econ.length - 1 : o.place[o.place.length - 1]].id }; }
+        if(o.unplace) st.placed = {};
+        if(o.y !== undefined){ if(st.tab === 'prices') st.y = o.y; else st.ry = o.y; }
+        if(o.base !== undefined){ st.base = o.base; baseSel.value = String(o.base); }
+        if(o.ev){ evSel.value = o.ev; applyEvent(o.ev); }
+        if(o.jobsReset){ jobsStart(); evSel.value = ''; }
+        if(o.i !== undefined) st.i = st.si = o.i; if(o.pi !== undefined) st.pi = st.spi = o.pi; if(o.pe !== undefined) st.pe = o.pe;
+        snap(); layoutNow(true); } };
+    return { stage: stage, ref: ref, shown: shownFn, ready: function(s){ LS = s; setTimeout(function(){ layoutNow(true); }, 30); } };
   }
 
   /* ============================================================ test yourself */
@@ -394,11 +586,11 @@
     var kinds = [];
     (data.contexts || []).forEach(function(c){ (c.types || []).forEach(function(t){ if(kinds.indexOf(t) < 0) kinds.push(t); }); });
     T.drill(host, data, { slug: 'indicators-lab', noun: 'drill',
-      types: kinds.map(function(k){ return { value: k, label: IL.TITLE[k] }; }), typeLabel: 'Problem type',
+      types: kinds.map(function(k){ return { value: k, label: IL.TITLE[k] }; }), typeLabel: 'Kind of problem',
       generate: IL.generate, title: function(p){ return p.title; },
       extra: function(el, p){
         if(!p.fig || !p.fig.html) return;
-        var box = document.createElement('div'); box.className = 'ind-qfig'; box.innerHTML = p.fig.html;
+        var box = document.createElement('div'); box.className = 'ind-qfig'; box.innerHTML = T.wrapTables ? T.wrapTables(p.fig.html) : p.fig.html;
         el.appendChild(box);
       }
     });
