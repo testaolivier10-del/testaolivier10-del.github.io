@@ -27,6 +27,9 @@ const EFFECT = { fridge: [/milk travel far/, /dairy ring spreads/], road: [/new 
 const SIG = { concentric: /rings around one downtown/, sector: /wedges that run out/, nuclei: /several separate centers/, galactic: /edge cities of offices/, latin: /the spine/, seasian: /colonial port as the focus/, african: /three centers side by side/ };
 const NOT_CED = /\bGriffin[- ](and|&)[- ]Ford\b|\bMcGee\b|\bde Blij\b|\bBurgess\b(?! ?\))/i;
 const SMART_RX = /growth boundary|mixes homes|walk of new rail|empty lots|building rights|bike lanes/, SPRAWL_RX = /one house on each large lot|highway exits|separate areas|sewer lines|huge parking lot|only by car/;
+// pairs where another case's detail is true of this case in substance (recheck 2026-12-23)
+const FAR_PAIRS = [[/few of the old tenants moved back/, /^Many renters have moved away/], [/factories have moved from the crowded center/, /^Residents live close to the factories/],
+  [/many renters have moved away/, /^Most of the families who lived there were moved away/], [/forty family businesses closed/, /^(Most of the family-run markets have been priced out|The corner shops that served older residents closed)/]];
 const HIDES_RX = /inside one tract|changed since the census before|missed or did not count|^Why some tracts/;
 const stepOf = (p, k) => p.steps.find(s => s.key === k);
 const right = s => s && s.options[s.correct];
@@ -114,6 +117,16 @@ export function recheck(p, c, w, errs) {
     const bs = stepOf(p, 'both'), gain = /a gain for/.test(bs.label), sub = t => t.replace(/\{\w+\}/g, '.+?'), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
     const want = new RegExp('^' + sub(cap(gain ? sc.g : sc.c).replace(/[.*+?^$()|[\]\\]/g, '\\$&')) + '$');
     need(want.test(right(bs)), `both key "${right(bs)}" is not the case's ${gain ? 'gain' : 'cost'}`);
+    // the detail from another case shares no content word with this case, and never one of the pairs the recheck found
+    const own = [sc.g, sc.c, sc.f].map(t => new RegExp('^' + sub(cap(t).replace(/[.*+?^$()|[\]\\]/g, '\\$&')) + '$'));
+    const far = bs.options.filter(o => !own.some(x => x.test(o)));
+    need(far.length === 1, `the step offers ${far.length} details from other cases`);
+    for (const f of far) {
+      const src = model.PIDS.filter(k => k !== proc).flatMap(k => model.banks.PT[k]).find(x => cap(x.g) === f || cap(x.c) === f);
+      need(src, `"${f}" is from no other process's scene`);
+      if (src) { const mine = model.contentWords(text), w = model.contentWords(src.t + ' ' + src.g + ' ' + src.c); need(!w.some(x => mine.includes(x)), `"${f}" comes from a scene that shares words with this case`); }
+      for (const [cx, fx] of FAR_PAIRS) need(!(cx.test(text) && fx.test(f)), `"${f}" can be true of this case`);
+    }
     need(real ? /\b(1[89]\d\d|20\d\d)s?\b/.test(text) : /Invented case\./.test(text), 'a real case with no date, or an invented one not labeled');
   } else if (p.type === 'central') {
     const m = text.match(/at least ([\d,]+) people.+? up to (\d+) km.+? about ([\d,]+) square km .+? with ([\d,]+) people per square km/);

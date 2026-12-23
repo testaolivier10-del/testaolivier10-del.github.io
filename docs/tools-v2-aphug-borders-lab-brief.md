@@ -173,3 +173,22 @@ Review: `docs/tools-v2-reviews/hug3-review-2026-12-23.md` (BLOCK, five must fixe
   failing; `build-aphug --check` clean; `check-site`, `check-weight`, `check-tool-use`, `check-legibility` on both pages
   clean; sweep at 390 and 1440, light and dark, 104 states, 2,026 checks, 0 failures.
 - Open: the recheck the review asks for (must fixes 3 and 4, and the new scenes); other widths at integration.
+
+### Recheck fixes (2026-12-23)
+Recheck in the review's "Recheck (2026-12-23)" section; applied with its wording:
+- M4: the neutral-plus-verdict twin is gone; an invented case offers both of its leaning sentences and one general
+  slip. The real cases offer two near misses that name the countries but misstate the case (the recheck's four
+  sentences) and one verdict near miss that names no country, so the key is not the only option naming a country. The
+  validator rejects a wrong option that starts with the key. Measured over 1,500 seeds: key the only dated option 0%;
+  the key shares 1.5 times the case words of every other option about 45% of the time (the leaning sentences are
+  shorter than the neutral one; the recheck judged that acceptable).
+- Definitional template 10 is now a dispute over the word "watershed" (rain divide against the highest peaks), so it
+  cannot read as locational.
+- Sovereignty scenes start in 1946, so no scene names the UN before it admitted members (validator and test).
+- Unitary council questions ask who carries the task out, as the ministries direct, and the note says the councils
+  act only as the national government directs and can be overruled.
+- Tests added: no option is the key with a tail; real cases name a country in two or more options; no UN before 1946;
+  no definitional template mentions a survey. Checks: aphug tool tests, `aphug-build`, `tools-no-repeat` 96 pass;
+  content check 0 failing; `build-aphug --check` and `check-site` clean; sweeps at 390 and 1440, light and dark, 0
+  failures.
+

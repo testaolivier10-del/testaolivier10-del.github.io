@@ -150,18 +150,19 @@ test('M5 city lab central places: no second good of the key\'s order is offered'
 
 test('M4 borders lab disputes: the neutral key has no form signal (years, case words, verdict-free near misses)', () => {
   const YR = /\b(1[6-9]\d\d|20\d\d)s?\b/, words = t => new Set(t.toLowerCase().match(/[a-z]{4,}/g) || []);
-  let n = 0, onlyYear = 0, onlyCase = 0, nearSame = 0;
+  let n = 0, onlyYear = 0, onlyCase = 0, far15 = 0, nearSame = 0;
   for (const p of gen('borders-lab', 'dispute', 1500)) {
     const s = stepOf(p, 'neutral'), k = s.correct, text = p.text.replace(/<[^>]+>/g, ''), tw = words(text); n++;
     const yrs = s.options.map(o => YR.test(o)); if (yrs[k] && yrs.filter(Boolean).length === 1) onlyYear++;
     const share = s.options.map(o => [...words(o)].filter(w => tw.has(w)).length), mx = Math.max(...share);
     if (share[k] === mx && share.filter(x => x === mx).length === 1) onlyCase++;
+    if (share[k] >= 1.5 * Math.max(...share.filter((x, i) => i !== k))) far15++;
     // at least two wrong options are near misses from the same case: they share its date or its place
     const caseYear = (text.match(YR) || [])[0];
     if (s.options.filter((o, i) => i !== k && (caseYear && o.includes(caseYear.replace(/s$/, '')))).length >= 2) nearSame++;
   }
   assert.ok(onlyYear / n <= 0.1, `the key is the only option with a year ${Math.round(100 * onlyYear / n)}% of the time`);
-  assert.ok(onlyCase / n <= 0.5, `the key shares the most words with the case ${Math.round(100 * onlyCase / n)}% of the time`);
+  assert.ok(far15 / n <= 0.5, `the key shares 1.5 times the case words of every other option ${Math.round(100 * far15 / n)}% of the time`);
   assert.ok(nearSame / n >= 0.9, `two near misses from the same case only ${Math.round(100 * nearSame / n)}% of the time`);
 });
 
@@ -209,4 +210,41 @@ test('should fixes: the wording the review asked for', () => {
   const css = readFileSync(join(ROOT, 'human-geography', 'assets', 'tools', 'city-lab.css'), 'utf8');
   for (const v of ['--cl-old', '--cl-new']) for (const m of css.matchAll(new RegExp(v + ':(#[0-9A-Fa-f]{6})', 'g'))) { const h = m[1], r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
     assert.ok(!(r > g && g > b && r - b > 40), `${v} ${h} reads as a skin tone (red over green over blue)`); }
+});
+
+/* ---- Recheck fixes (2026-12-23) */
+test('recheck M4: no wrong option is the key with a tail; in real cases the key is not the only option naming a country', () => {
+  const COUNTRY = /United States|Mexico|Ethiopia|Egypt|Sudan/;
+  let real = 0;
+  for (const p of gen('borders-lab', 'dispute', 1500)) {
+    const s = stepOf(p, 'neutral'), key = s.options[s.correct], stem = key.replace(/\.$/, '');
+    s.options.forEach((o, i) => { if (i !== s.correct) assert.ok(!o.startsWith(stem), `"${o}" is the key with a tail`); });
+    if (p.given.real) { real++; assert.ok(s.options.filter(o => COUNTRY.test(o)).length >= 2, `only the key names a country: ${s.options.join(' | ')}`); }
+  }
+  assert.ok(real > 50, `${real} real cases seen`);
+});
+
+test('recheck: no governance scene names the UN before 1946', () => {
+  for (const p of gen('borders-lab', 'governance', 3000)) { const t = p.text.replace(/<[^>]+>/g, ''), y = +(t.match(/\b(19|20)\d\d\b/) || [0])[0];
+    if (/\bUN\b/.test(t)) assert.ok(y >= 1946, t); }
+  // the watershed dispute is about the treaty's word, not a survey (it would read as locational too)
+  const def = runtime('borders-lab').model.banks.DT.definitional.map(t => t[0]).join(' ');
+  assert.doesNotMatch(def, /survey/i);
+});
+
+test('recheck: the change step\'s detail from another case shares no content word with the case; facts are plain; legends show one value', () => {
+  const C = runtime('city-lab').model;
+  for (const p of gen('city-lab', 'change', 1500)) {
+    const t = p.text.replace(/<[^>]+>/g, ''), mine = C.contentWords(t), s = stepOf(p, 'both');
+    const other = C.PIDS.filter(k => k !== p.given.proc).flatMap(k => C.banks.PT[k]);
+    const far = s.options.map(o => other.find(x => [x.g, x.c].some(d => d.charAt(0).toUpperCase() + d.slice(1) === o))).filter(Boolean);
+    assert.equal(far.length, 1, s.options.join(' | '));
+    const w = C.contentWords(far[0].t + ' ' + far[0].g + ' ' + far[0].c);
+    const shared = [...w].filter(x => mine.includes(x)); assert.equal(shared.length, 0, `shared ${shared} with the case: ${t.slice(0, 60)}`);
+  }
+  for (const k of C.PIDS) for (const x of C.banks.PT[k]) assert.notEqual(x.f, 'Orchards once covered the land'), assert.notEqual(x.f, 'The land belongs to the state');
+  const { M } = runtime('city-lab');
+  for (const v of Object.keys(C.TVARS)) for (const pat of C.TVARS[v].patterns) for (let s = 1; s <= 200; s++) { const t = C.tractCity(M.rng(s), pat, v);
+    for (const c of C.classes(t.values, v)) assert.ok(!/^(.+) to \1$/.test(c.label), `legend "${c.label}"`); }
+  for (const t of C.exploreTracts(M.rng)) for (const c of t.classes) assert.ok(!/^(.+) to \1$/.test(c.label), c.label);
 });

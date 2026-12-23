@@ -172,3 +172,12 @@ Review: `docs/tools-v2-reviews/hug3-review-2026-12-23.md` (BLOCK, five must fixe
 - Checks after the fixes: as in the Borders lab brief; sweep at 390 and 1440, light and dark, 66 states, 1,204 checks,
   0 failures.
 - Open: the recheck the review asks for (must fixes 1 and 5, and the new scenes).
+
+### Recheck fixes (2026-12-23)
+- The change step's detail from another case is drawn only from scenes of other processes that share no content word
+  (over three letters, not a stop word, plural and -ed endings cut) with the case (`contentWords`); the pool is never
+  under three scenes. The validator checks the rule and the four pairs the recheck found.
+- Two plain facts that read as costs are now dates ("The change began in {y}", "The settlement began in {y}").
+- A legend class whose ends match shows one value ("12%", not "12% to 12%").
+- Tests added for the content-word rule, the facts and the legends; checks and sweeps as in the Borders lab brief.
+

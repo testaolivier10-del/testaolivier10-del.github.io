@@ -162,7 +162,7 @@
     [0.25, 0.5, 0.75].forEach(function(p){ var q = s[Math.floor(p * (s.length - 1))], last = br.length ? br[br.length - 1] : s[0];
       var c = u.filter(function(x){ return x >= q && x > last; })[0]; if(c == null) c = u.filter(function(x){ return x > last; })[0]; br.push(c); });
     var lows = [s[0]].concat(br), highs = br.map(function(b){ return b - V.step; }).concat([s[s.length - 1]]);
-    return lows.map(function(lo, i){ return { lo: lo, hi: highs[i], label: V.fmt(lo) + ' to ' + V.fmt(highs[i]) }; });
+    return lows.map(function(lo, i){ return { lo: lo, hi: highs[i], label: lo === highs[i] ? V.fmt(lo) : V.fmt(lo) + ' to ' + V.fmt(highs[i]) }; });
   }
   function classOf(v, cls){ for(var i = cls.length - 1; i >= 0; i--) if(v >= cls[i].lo) return i; return 0; }
   /* How well a model fits: the share of the differences between tracts that the model's own fixed zones explain
@@ -508,7 +508,7 @@
     informal: [
       { t: 'Since {y}, families arriving from the countryside have built homes of brick and metal sheets on empty land at the edge of {c}, on land they do not own. There are no sewers, and water comes from a few shared taps.', g: 'Families arriving from the countryside have built homes', c: 'There are no sewers', f: 'The land lies at the edge of the city' },
       { t: 'Since {y}, a hillside outside {c} that no one was building on has filled with homes that families built themselves, without permits or city water. Many walk to jobs in the city below.', g: 'Many can walk to jobs in the city below', c: 'There is no city water', f: 'The homes stand on a hillside' },
-      { t: 'Since {y}, homes built by their owners have spread over low land beside the river in {c}, close to the factories where many residents work. The land belongs to the state, and floods damage homes most years.', g: 'Residents live close to the factories where they work', c: 'Floods damage homes most years', f: 'The land belongs to the state' },
+      { t: 'Since {y}, homes built by their owners have spread over low land beside the river in {c}, close to the factories where many residents work. The land belongs to the state, and floods damage homes most years.', g: 'Residents live close to the factories where they work', c: 'Floods damage homes most years', f: 'The settlement began in {y}' },
       { t: 'Since {y}, families have built homes on the railway land along the tracks in {c}. Rents there are close to nothing, but the families have no legal title and could be moved off at any time.', g: 'Rents there are close to nothing', c: 'The families have no legal title', f: 'The homes line the railway tracks' },
       { t: 'Since {y}, people have built homes and small workshops on an old landfill outside {c}. Hundreds make a living sorting and selling what others throw away, but the ground gives off smoke and fumes.', g: 'Hundreds make a living in the workshops', c: 'The ground gives off smoke and fumes', f: 'The site was once a landfill' },
       { t: 'Since {y}, a settlement on a hillside in {c} has grown to thirty thousand people, who built their homes floor by floor as money allowed. Residents have opened their own shops and schools, but the steep lanes have no drains and slide in heavy rain.', g: 'Residents have opened their own shops and schools', c: 'The lanes have no drains and slide in heavy rain', f: 'About thirty thousand people live there' },
@@ -522,7 +522,7 @@
       { t: 'Since {y}, offices and stores have followed families out of downtown {c} to new low-density areas at the edge, reached mostly by car. Downtown has lost shops and tax money.', g: 'Offices and stores are now close to the new homes', c: 'Downtown has lost shops and tax money', f: 'The new areas lie at the edge of the city' },
       { t: 'In {y}, builders began turning farms at the edge of {c} into streets of single-family homes. New owners got space at a price they could afford, and the central city has lost people every decade since.', g: 'New owners got space at a price they could afford', c: 'The central city has lost people every decade since', f: 'The building began in {y}' },
       { t: 'Since {y}, a new highway has let thousands of workers live in quiet towns outside {c} and drive in. Traffic jams on the highway now last two hours each morning.', g: 'Workers can live in quiet towns', c: 'Traffic jams last two hours each morning', f: 'The towns lie outside the city' },
-      { t: 'Since {y}, a shopping mall and new subdivisions have spread over the orchards outside {c}. Families have bigger homes and new schools, but the orchards are gone and the old main street has emptied.', g: 'Families have bigger homes and new schools', c: 'The orchards are gone', f: 'Orchards once covered the land' },
+      { t: 'Since {y}, a shopping mall and new subdivisions have spread over the orchards outside {c}. Families have bigger homes and new schools, but the orchards are gone and the old main street has emptied.', g: 'Families have bigger homes and new schools', c: 'The orchards are gone', f: 'The change began in {y}' },
       { t: 'Since {y}, middle-income families have moved from the apartments of central {c} to the suburbs. The suburbs have parks and quiet streets, while the old central districts have lost shops, jobs and tax money.', g: 'The suburbs have parks and quiet streets', c: 'The old central districts lost shops, jobs and tax money', f: 'The families came from apartments near the center' },
       { t: 'Since {y}, factories have moved from the crowded center of {c} to industrial parks by the ring road, and workers have followed into new suburbs nearby. Land is cheap and roomy there, but workers without cars can no longer reach the jobs.', g: 'Land is cheap and roomy there', c: 'Workers without cars can no longer reach the jobs', f: 'The industrial parks lie by the ring road' },
       { t: 'Since {y}, families have built houses on large lots in the hills outside {c}. They enjoy fresh air and views, but every trip, to school or the shops, now takes a car.', g: 'Families enjoy fresh air and views', c: 'Every trip now takes a car', f: 'The houses stand in the hills' },
@@ -541,6 +541,9 @@
       g: 'New restaurants and shops opened', c: 'Many long-time residents and small businesses moved out', f: 'It happened in the 2010s' }
   ];
   var NBH = ['Millbrook', 'Eastgate', 'Ashford', 'Riverside', 'Old Town'], CITIES = ['an invented city', 'the invented city of Marlow', 'the invented city of Corvale'];
+  var STOPW = ['since', 'have', 'that', 'their', 'there', 'with', 'from', 'into', 'were', 'been', 'they', 'them', 'this', 'than', 'then', 'what', 'when', 'where', 'which', 'while', 'many', 'most', 'more', 'some', 'each', 'every', 'only', 'other', 'case', 'city', 'invented', 'near', 'over', 'under', 'made', 'make', 'built', 'build', 'homes', 'home', 'people', 'years', 'year', 'land', 'area', 'begin', 'began', 'change', 'also', 'still', 'about', 'after', 'before', 'once', 'long', 'time', 'whose', 'your', 'very', 'much', 'such', 'these', 'those', 'will', 'would', 'could', 'should', 'just', 'like', 'well', 'into', 'onto', 'upon', 'here', 'away', 'down', 'back', 'even', 'most', 'both'];
+  // content words: over three letters, not a stop word, with a plural or -ed ending cut so near forms match
+  function contentWords(t){ return (String(t).toLowerCase().replace(/<[^>]+>/g, ' ').match(/[a-z]{4,}/g) || []).filter(function(w){ return STOPW.indexOf(w) < 0; }).map(function(w){ return w.replace(/(ies|es|s|ed|ing|e)$/, ''); }).filter(function(w){ return w.length > 2 && STOPW.indexOf(w) < 0; }); }
   function genChange(r, ctx){
     var real = r() < 0.12 ? r.pick(PREAL) : null, k, text, sc, o;
     if(real){ k = real.proc; sc = real; text = real.text; o = {}; }
@@ -552,7 +555,11 @@
     var s1 = choice('process', 'Which process does the case describe?', PIDS.map(function(x){ return opt(PROC[x].name, x === k, PROC[x].def + (x === k ? '' : ' That is not what the case describes.')); }), '1.D', 'apply');
     // the gain or the cost the case names; the other one, a plain fact from the case and a detail of another case
     var gain = r() < 0.5, G = cap(fill(sc.g, o)), Cc = cap(fill(sc.c, o)), F = cap(fill(sc.f, o));
-    var ok2 = PIDS.filter(function(x){ return x !== k; }), ok3 = PT[r.pick(ok2)], far = r.pick(ok3), farT = cap(fill(gain ? far.g : far.c, { y: 1990, n: 'Hillcrest', c: 'the city' }));
+    // the detail from another case: only from scenes of other processes that share no content word with this case, so
+    // it can never be true of this case in substance
+    var mine = contentWords(text), farPool = [];
+    PIDS.forEach(function(x){ if(x !== k) PT[x].forEach(function(f2){ var w2 = contentWords(f2.t + ' ' + f2.g + ' ' + f2.c); if(!w2.some(function(w){ return mine.indexOf(w) >= 0; })) farPool.push(f2); }); });
+    var far = r.pick(farPool), farT = cap(fill(gain ? far.g : far.c, { y: 1990, n: 'Hillcrest', c: 'the city' }));
     var s2 = choice('both', 'Which detail from the case is ' + (gain ? 'a gain' : 'a cost') + ' for some of the people involved?', [
       opt(gain ? G : Cc, true, (gain ? 'A gain: ' + lc(G) + '. The case also names a cost: ' + lc(Cc) : 'A cost: ' + lc(Cc) + '. The case also names a gain: ' + lc(G)) + '. The course asks for both, with no verdict.'),
       opt(gain ? Cc : G, false, gain ? 'That is a cost in this case, not a gain.' : 'That is a gain in this case, not a cost.'),
@@ -639,7 +646,7 @@
 
   M.register('cityLab', {
     FARM: FARM, TOWN: TOWN, CUSE: CUSE, ERAS: ERAS, RENT_FLOOR: RENT_FLOOR, CITY: CITY, CITY_IDS: CITY_IDS, GOODS: GOODS, CHANGES: CHANGES, TR: TR, TVARS: TVARS, PATT: PATT, NUCLEI: NUCLEI, EXPLORE_TRACTS: EXPLORE_TRACTS, EXPLORE_NOISE: EXPLORE_NOISE, HIDES: HIDES,
-    SMART: SMART, SPRAWL: SPRAWL, PROC: PROC, PIDS: PIDS, PREAL: PREAL, DCH: DCH, banks: { PT: PT },
+    SMART: SMART, SPRAWL: SPRAWL, PROC: PROC, PIDS: PIDS, contentWords: contentWords, PREAL: PREAL, DCH: DCH, banks: { PT: PT },
     bid: bid, rings: rings, cross: cross, useBy: useBy, city: city, eraAt: eraAt, tractCity: tractCity, classes: classes, classOf: classOf, fit: fit, fitGroups: fitGroups, fitWord: fitWord, exploreTracts: exploreTracts, growthPlan: growthPlan,
     vtModel: vtModel, burgessModel: burgessModel, fmtN: fmtN, TYPES: TYPES, generate: generate
   });

@@ -98,9 +98,13 @@ export function recheck(p, c, w, errs) {
     const nk = right(stepOf(p, 'neutral'));
     need(real ? nk === neutral : rx(neutral).test(nk), `neutral key "${nk}" is not the case's neutral sentence`);
     need(!/\bright\b|rightly|broke the law|belong|illegal|plainly|clearly|obviously|fair share|owed/i.test(nk), 'the neutral key takes a side');
-    if (real) need(stepOf(p, 'neutral').options.every(o => !/United States|Mexico|Ethiopia|Egypt|Sudan/.test(o) || o === nk), 'a real country named in a wrong option');
+    // a real country named in a wrong option only in a sentence that misstates the case, never in a verdict
+    if (real) need(stepOf(p, 'neutral').options.every(o => !/United States|Mexico|Ethiopia|Egypt|Sudan/.test(o) || o === nk || real.mis.includes(o)), 'a real country named in a wrong option that is not a misstatement');
+    if (real) need(stepOf(p, 'neutral').options.filter(o => /United States|Mexico|Ethiopia|Egypt|Sudan/.test(o)).length >= 2, 'the key is the only option naming a country');
+    // no wrong option is the key with a tail added
+    stepOf(p, 'neutral').options.forEach((o, i) => { if (i !== stepOf(p, 'neutral').correct) need(!o.startsWith(nk.replace(/\.$/, '')), `wrong option "${o}" is the key with a tail`); });
     // every wrong option takes a side or misstates the case (a near miss leans one way)
-    stepOf(p, 'neutral').options.forEach((o, i) => { if (i !== stepOf(p, 'neutral').correct) need(/\bright\b|rightly|broke the law|belong|plainly|clearly|obviously|fair|owed|should|every right|true|correct|only valid|real border|legal line|wrongly|unfair|twisted|stretching|on purpose|broken the|breaking the|tried to skip|as it likes|only [a-z ]*its own|supports Country|is in the right|stronger case|claim is the fair one|should give way|drop its claim|as Country [AB] says|really meant|no good reason|weak excuse|wisely|nothing to complain|whatever|as anyone can see|for good|changed nothing|all three accepted|in favor of|no claim|has been Country|is Country [AB]'s|has had every right|must give way|drained oil that|taking groundwater|overfished|used the melting|using the earthquake|kept the pillar|done its job|never made any claims|Everyone agree|settled this long ago|settled every question|nothing left/i.test(o), `wrong option "${o}" neither takes a side nor misstates the case`); });
+    stepOf(p, 'neutral').options.forEach((o, i) => { if (i !== stepOf(p, 'neutral').correct) need(/\bright\b|rightly|broke the law|belong|plainly|clearly|obviously|fair|owed|should|every right|true|correct|only valid|real border|legal line|wrongly|unfair|twisted|stretching|on purpose|broken the|breaking the|tried to skip|as it likes|only [a-z ]*its own|supports Country|is in the right|stronger case|claim is the fair one|should give way|drop its claim|agreed in|never disagreed|upstream of the dam|nothing to negotiate|no treaty was needed|must give way|as Country [AB] says|really meant|no good reason|weak excuse|wisely|nothing to complain|whatever|as anyone can see|for good|changed nothing|all three accepted|in favor of|no claim|has been Country|is Country [AB]'s|has had every right|must give way|drained oil that|taking groundwater|overfished|used the melting|using the earthquake|kept the pillar|done its job|never made any claims|Everyone agree|settled this long ago|settled every question|nothing left/i.test(o), `wrong option "${o}" neither takes a side nor misstates the case`); });
   } else if (p.type === 'forces') {
     const body = text.replace(/^Invented case\. /, '');
     let hit = null;
@@ -126,6 +130,7 @@ export function recheck(p, c, w, errs) {
     if (q) need(right(hs) === model.HOLD[q[1]], `holder key "${right(hs)}" is not ${q[1]}`);
     need(new Set(hs.options).size === hs.options.length, 'a holder offered twice');
     if (key === 'sovereignty') need(!hs.options.includes(model.HOLD.national), 'National government offered beside the new state\'s own government');
+    const yr = +(body.match(/\b(19|20)\d\d\b/) || [0])[0]; need(!/\bUN\b/.test(body) || !yr || yr >= 1946, `the UN named in ${yr}, before it admitted members`);
   } else if (p.type === 'sea') {
     const z = g.nm <= LIMITS.ts ? 'ts' : g.nm <= LIMITS.cz ? 'cz' : g.nm <= LIMITS.eez ? 'eez' : 'hs';
     const want = [z === 'ts' ? /^Innocent passage/ : /^Freedom of navigation/, z === 'hs' ? /^No state/ : /^Country A: the fish/, z === 'ts' || z === 'cz' ? /^Stop and search/ : /^Nothing under customs law/, z === 'hs' ? /^Not Country A/ : /^Country A: the seabed/][g.ship];

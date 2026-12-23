@@ -355,8 +355,8 @@
         'The foot of the hills is where the slope begins, as Country A says, so the {y} treaty supports Country A.', 'Country B\'s line at the edge of the flood plain, {n} km out, is the one the {y} treaty really meant.'],
       ['The {y} treaty gives the town of {t} to "the country its people choose". A vote was held, but Country A says only adults born in {t} could vote, and Country B says every adult living there could.', 'The two countries disagree over who counts as "its people" in the {y} treaty, so each claims {t}.',
         'Only people born in {t} are its people under the {y} treaty, so the town is Country A\'s.', 'The vote by everyone living in {t} settled it, and Country A should accept the {y} treaty\'s result.'],
-      ['The {y} treaty says the border follows "the watershed" of the {h}, where rain runs off one way or the other. A new survey puts the watershed in a different place from the line on the treaty\'s map. Country A follows the survey; Country B follows the map.', 'Country A reads "the watershed" in the {y} treaty as the line the new survey found, and Country B as the line on the treaty\'s map.',
-        'The real watershed the survey found is what the {y} treaty means, so Country B must give way.', 'The {y} treaty map is what counts, so Country A should drop its claim to the strip.']
+      ['The {y} treaty says the border follows "the watershed" of the {h}. Country A says this means the line where rain runs off one way or the other; Country B says it means the line of the highest peaks, about {n} km away.', 'Country A reads "the watershed" in the {y} treaty as the line where rain divides, and Country B as the line of the highest peaks, about {n} km away.',
+        'The {y} treaty plainly means the line where rain divides, so Country B must give way.', 'Country B is right that "the watershed" in the {y} treaty means the line of the highest peaks.']
     ],
     locational: [
       ['After a flood in {y}, the {r} moved south, so the town of {t} now lies north of the river. Country A says the border moved with the river; Country B says it stayed on the old riverbed.', 'Both countries claim the land around {t}: Country A says the line moved with the {r} in {y}, and Country B says it did not.',
@@ -426,26 +426,27 @@
     ]
   };
   // Real cases (dated, neutral, keyed only to the dispute type; docs/aphug-needs-author.md hug-lean3-v2). Their near
-  // misses name the place and the date but never a country, so no real country is shown a verdict.
+  // misses either misstate the case while naming the countries (mis), or give a verdict naming no country (near), so no
+  // real country is shown a verdict and the key is not the only option that names a country.
   var DREAL = [
     { type: 'locational', text: 'Floods in the 1860s moved the Rio Grande south near El Paso, Texas, so a strip of land called El Chamizal ended up north of the river. The United States and Mexico disagreed over where the border lay there until a treaty in 1963.',
       neutral: 'The United States and Mexico disagreed over whether the border moved with the Rio Grande at El Chamizal, until the 1963 treaty settled it.',
-      near: ['From the 1860s, one side was plainly right about El Chamizal, as the 1963 treaty finally showed.', 'The floods of the 1860s settled the border at El Chamizal for good, so the 1963 treaty changed nothing.', 'One side took El Chamizal unfairly after the 1860s floods and kept it until 1963.'] },
+      mis: ['The United States and Mexico agreed in the 1860s that the border moved with the Rio Grande at El Chamizal, so no treaty was needed.', 'The United States and Mexico never disagreed over El Chamizal; the 1963 treaty only renamed the strip.'],
+      near: ['From the 1860s, one side was plainly right about El Chamizal, as the 1963 treaty finally showed.', 'One side took El Chamizal unfairly after the 1860s floods and kept it until 1963.'] },
     { type: 'allocational', text: 'Ethiopia began building a large dam on the Blue Nile in 2011. Egypt and Sudan, downstream, negotiated with Ethiopia on and off over how the dam is filled and run, and how much water flows on. Talks broke down in late 2023 with no agreement, and Ethiopia inaugurated the dam in 2025.',
       neutral: 'Ethiopia, Egypt and Sudan negotiated on and off from 2011 over how the Blue Nile dam is filled and run, without reaching an agreement.',
-      near: ['Since 2011, one side has had the only fair claim to the Blue Nile\'s water, whatever the others say.', 'The talks that began in 2011 ended with an agreement on the Blue Nile dam that all three accepted.', 'The dam opened in 2025 settled the Blue Nile question in favor of one side.'] }
+      mis: ['Ethiopia, Egypt and Sudan agreed in 2011 on how the Blue Nile dam would be filled and run, so there was nothing to negotiate.', 'Egypt and Sudan, upstream of the dam, negotiated with Ethiopia from 2011 over how much water reaches them.'],
+      near: ['Since 2011, one side has had the only fair claim to the Blue Nile\'s water, whatever the others say.', 'The dam opened in 2025 settled the Blue Nile question in favor of one side.'] }
   ];
   var ISLANDS = ['Kessa', 'Moran', 'Pell', 'Tovin', 'Usk'], TOWNS_B = ['Halden', 'Rocca', 'Mirow', 'Fenna', 'Galt'];
   function genDispute(r, ctx){
     var real = r() < 0.08 ? r.pick(DREAL) : null, type, text, neutral, near;
-    if(real){ type = real.type; text = real.text; neutral = real.neutral; near = shuffled(r, real.near).slice(0, 2); }
+    if(real){ type = real.type; text = real.text; neutral = real.neutral; near = real.mis.concat([r.pick(real.near)]); }
     else {
       type = r.pick(DIDS); var tp = r.pick(DT[type]), o = { r: r.pick(RIVERS) + ' River', h: r.pick(RIDGES), y: r.int(188, 201) * 10 + r.int(0, 9), i: r.pick(ISLANDS), t: r.pick(TOWNS_B), n: r.int(2, 9) * 5 };
       text = 'Invented case. ' + fill(tp[0], o); neutral = fill(tp[1], o);
-      // two near misses: the neutral sentence itself with a verdict added (the same facts, one side taken), and one of
-      // the case's two leaning sentences, so the key is never the only option that repeats the case
-      var tail = r.pick([', and Country A is in the right.', ', and Country B has the stronger case.', ', but Country A\'s claim is the fair one.', ', so Country B should give way.', ', and Country A should drop its claim.', ', but Country B is plainly right.']);
-      near = [neutral.replace(/\.$/, '') + tail, fill(tp[r() < 0.5 ? 2 : 3], o)];
+      // two near misses: the case's two leaning sentences, each with its date and words (one leans to each side)
+      near = [fill(tp[2], o), fill(tp[3], o)];
     }
     var s1 = choice('dispute', 'What type of boundary dispute is this?', DIDS.map(function(k){
       return opt(DISPUTES[k].name, k === type, DISPUTES[k].def + (k === type ? '' : ' That is not what this one is about.'));
@@ -467,8 +468,8 @@
       { t: 'Country A has the only fair claim here, because its maps and its people were there first, so Country B should stop arguing and accept whatever Country A decides about it', why: SIDE },
       { t: 'Both countries signed papers long ago that settled every question between them, so there has been nothing left to argue about between Country A and Country B for many years now', why: NONE }
     ];
-    var nearO = near.map(function(t){ return { t: t, why: real && /agreement|changed nothing|settled/.test(t) ? 'The case says otherwise, and the sentence leaves out what each side claims.' : NEAR }; });
-    var w = nearO.concat(around(r, neutral, pool, 1));
+    var nearO = near.map(function(t){ return { t: t, why: real && real.mis.indexOf(t) >= 0 ? 'The case says otherwise: it misstates what happened, though it names no side as right.' : NEAR }; });
+    var w = real ? nearO : nearO.concat(around(r, neutral, pool, 1));
     var s2 = choice('neutral', 'Which sentence describes the dispute neutrally?', [opt(neutral, true, 'It says what each side claims, with the date, and takes no side.')].concat(w.map(function(x){ return opt(x.t, false, x.why); })), '2.B', 'analyze');
     return {
       type: 'dispute', ctx: ctx.id, topic: ctx.topic, given: { type: type, real: !!real },
@@ -508,11 +509,11 @@
       { t: 'In Country A, the national government in the capital makes almost every law; the {k} provinces carry out its decisions and cannot pass laws of their own.', q: [['Who makes the laws in Country A?', 'national']] },
       { t: 'Country A\'s capital appoints every provincial governor, and the {k} provinces have no parliaments of their own.', q: [['Who chooses the governor of each province?', 'national']] },
       { t: 'In Country A, schools, police and roads in all {k} provinces are run by ministries in the capital.', q: [['Who runs the police in the provinces?', 'national'], ['Who runs the schools in the provinces?', 'national']] },
-      { t: 'In Country A, the parliament in the capital sets one school program for all {k} provinces; provincial councils hire the teachers, but only as the national ministry directs, and it can overrule them at any time.', q: [['Who decides what is taught in every province?', 'national'], ['Who hires the teachers?', 'region']] },
+      { t: 'In Country A, the parliament in the capital sets one school program for all {k} provinces; provincial councils hire the teachers, but only as the national ministry directs, and it can overrule them at any time.', q: [['Who decides what is taught in every province?', 'national'], ['Who carries out the hiring of teachers, as the ministry directs?', 'region']] },
       { t: 'In {y}, Country A\'s parliament merged its provinces into {k} larger ones and redrew their borders without asking them, as the constitution allows.', q: [['Who decides where the provinces\' borders run?', 'national']] },
-      { t: 'The elected councils of Country A\'s {k} provinces run parks and rubbish collection, but only as the national ministries direct, and a law passed in the capital can abolish the councils at any time.', q: [['Who runs the parks in the provinces?', 'region'], ['Who can abolish the provincial councils?', 'national']] },
+      { t: 'The elected councils of Country A\'s {k} provinces run parks and rubbish collection, but only as the national ministries direct, and a law passed in the capital can abolish the councils at any time.', q: [['Who does the day-to-day work of running the parks, as the ministries direct?', 'region'], ['Who can abolish the provincial councils?', 'national']] },
       { t: 'In Country A, a law passed in the capital applies the same way in all {k} provinces; provincial councils may only advise the national government.', q: [['Who has the final say on the laws in every province?', 'national']] },
-      { t: 'In Country A, the councils of the {k} provinces fix local roads, but only under rules set by the national government, which can change those rules at any time.', q: [['Who sets the rules for local roads?', 'national'], ['Who fixes the local roads?', 'region']] }
+      { t: 'In Country A, the councils of the {k} provinces fix local roads, but only under rules set by the national government, which can change those rules at any time.', q: [['Who sets the rules for local roads?', 'national'], ['Who carries out the repairs to local roads, under the national rules?', 'region']] }
     ],
     federal: [
       { t: 'Country A\'s constitution gives its {k} states their own parliaments, with power over schools and police, while the national government runs the army and money.', q: [['Who runs the police?', 'region'], ['Who runs the army?', 'national']] },
@@ -548,6 +549,7 @@
   var NEWS = ['Maren', 'Talo', 'Sefir', 'Orrin', 'Kesh', 'Lunara'];
   function genGovern(r, ctx){
     var key = r.pick(GIDS), y = r.int(194, 202) * 10 + r.int(0, 9); if(y > 2025) y = 2025;
+    if(key === 'sovereignty' && y < 1946) y = r.int(1946, 1959); // the UN admits members from 1946
     var sc = r.pick(GT[key]), o = { y: y, n: r.pick(NEWS), e: r.pick(EMPIRES), k: r.int(6, 16), p: r.pick(PROV).name };
     var text = cap(fill(sc.t, o));
     var picks = [key].concat(shuffled(r, GIDS.filter(function(x){ return x !== key; })).slice(0, 3));
@@ -559,10 +561,11 @@
     var hs = [who].concat(shuffled(r, others.filter(function(h){ return h !== who; })).slice(0, 3));
     var WHY = { national: 'The scene gives this power to the national government.', region: 'The scene gives this power to the regional government (a province or state).', union: 'The scene gives this power to the body the states joined.', own: 'The scene gives this power to the new state\'s own government.', former: 'The scene says this state ruled it before.' };
     var s2 = choice('holder', q, hs.map(function(h){
-      return opt(HOLD[h], h === who, h === who ? WHY[h] + ' ' + GOV[key].def : 'Not in this scene. ' + WHY[who]);
+      var yes = key === 'unitary' && who === 'region' ? 'The provincial councils carry this out, but only as the national government directs, and it can overrule or change them: in a unitary state, regions carry out the capital\'s decisions.' : WHY[who] + ' ' + GOV[key].def;
+      return opt(HOLD[h], h === who, h === who ? yes : 'Not in this scene. ' + (key === 'unitary' && who === 'region' ? 'The provincial councils carry this out, as the national government directs.' : WHY[who]));
     }), '1.B', 'analyze');
     return { type: 'governance', ctx: ctx.id, topic: ctx.topic, given: { key: key, holder: who }, text: '<p>Invented case. ' + text + '</p>', steps: [s1, s2],
-      solution: [GOV[key].name + '. ' + GOV[key].def, q + ' ' + HOLD[who] + '. ' + WHY[who]], figure: null };
+      solution: [GOV[key].name + '. ' + GOV[key].def, q + ' ' + HOLD[who] + '. ' + (key === 'unitary' && who === 'region' ? 'The provincial councils carry this out, but only as the national government directs, and it can overrule or change them.' : WHY[who])], figure: null };
   }
 
   /* ------------------------------------------------------------ shapes */

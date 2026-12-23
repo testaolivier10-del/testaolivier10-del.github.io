@@ -653,7 +653,8 @@ key; please check it.
 - **Governance**: sovereignty, unitary, federal, devolution, supranationalism; sovereignty scenes are independence with
   UN admission or recognition, so no second term fits. Since 2026-12-23, 40 scenes and a second step "who holds this
   power": a unitary state's elected provincial councils are keyed "Regional government" for tasks they run as the
-  ministries direct (worth a look: is that the reading a class would expect?).
+  ministries direct; since the recheck the questions ask who carries the task out, as the ministries direct, and the note
+  says the national government can overrule them.
 - **Sea zones**: UNCLOS limits 12, 24, 200 nm; oil cases avoid 200 to 350 nm (a continental shelf claim may reach 350);
   "Innocent passage" in the territorial sea against "Freedom of navigation" beyond it; customs enforcement keyed in the
   territorial sea and the contiguous zone. Explore's narrow sea: Country B 320 nm away, both EEZs from 120 to 200 nm,
