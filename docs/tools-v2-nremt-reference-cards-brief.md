@@ -112,3 +112,15 @@ Review: `docs/tools-v2-reviews/nremt3-review-2026-12-23.md` (BLOCK, five must fi
   tapered arms and legs that draw up with tone, fists and feet that take the appearance colour.
 - Depth after the fixes (20,000 seeds): vitals 6,456 problems and 11 answers; GCS 19,250 and 45; rule of nines 19,066
   and 150; stroke 12,443 and 148; the others unchanged.
+
+## Recheck fixes (2026-12-23)
+- **Must fix, the GCS hand.** Every hand is drawn at its forearm's end, turned along the forearm (it was drawn at a third
+  point, which in Withdraws (M4) left it about 30 px below the arm). The Arms chip sits below the patient's right hand,
+  and the gloved pinch for M4 sits by the withdrawn hand. The sweep now checks, in every GCS posture (M6 to M1) and the
+  stroke arms, that each hand's centre is within 3 px of its forearm's end and that no chip covers a hand (82 states a
+  width).
+- **Vitals why line.** The second chart is "the other common chart" (infant breathing 30 to 60 is the EMT text's
+  figure; PALS gives 30 to 53).
+- **Last known well.** A story told out of order (the call, the finding, "fine when her husband left for a run at
+  05:15", bedtime; key the run). The key's place from the end now varies (third from the end 80%, second 20%); the
+  test asserts no place holds more than 90%.

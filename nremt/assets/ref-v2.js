@@ -175,7 +175,7 @@
         // the stimulus: your voice (E3) or a trapezius squeeze (E2 or less, or motor below 6)
         if(g.E === 3) extra.push(bubble(F.P(M.hx - 120, M.top - 30), 'Open your eyes!', 'is-emt', 'end'));
         if(g.E <= 2 || g.M <= 5){
-          var pinch = g.M === 4 ? [390, 625] : [304, 184];
+          var pinch = g.M === 4 ? [356, 538] : [304, 184];
           extra.push('<g class="rc2-pinch" transform="translate(' + f1(F.P(pinch[0], pinch[1])[0]) + ' ' + f1(F.P(pinch[0], pinch[1])[1]) + ') scale(' + (k * 1.3).toFixed(3) + ')">' + PD.glove('ef-', 18, -10, 200, '', 1.3) + '</g>');
         }
         gFig.innerHTML = '<rect class="rc2-cot" x="' + f1(cx - 300 * k) + '" y="0" width="' + f1(600 * k) + '" height="' + G.H + '" rx="' + f1(30 * k) + '"/>' + F.svg + extra.join('');
@@ -198,10 +198,12 @@
         }
         gOv.innerHTML = h.join('');
         // the three taps: on the eyes, beside the mouth, on the arm
-        var pe = F.P(M.hx - M.r * 1.9, M.eyeY), pm = F.P(M.hx - M.r * 1.9, M.mouthY + M.r * 0.9), arm = pose.r[1], pa = F.P(arm[0] - 70, arm[1]);
+        var pe = F.P(M.hx - M.r * 1.9, M.eyeY), pm = F.P(M.hx - M.r * 1.9, M.mouthY + M.r * 0.9), arm = pose.r[1];
+        // the Arms chip sits below the patient's right hand (the hand reaches about 45 image px past the wrist), never on it
+        var low = Math.max(arm[1], pose.r[0][1]) + 60, pa = F.P(Math.min(arm[0], pose.r[0][0]) - 40, low);
         taps([{ k: 'E', label: 'Eyes <b>E' + g.E + '</b>', x: Math.max(6, pe[0] - 98), y: pe[1] - 22, aria: 'Eyes: E' + g.E + ', ' + R.GCS.E[4 - g.E][1] + '. Tap for the next level.' },
           { k: 'V', label: 'Words <b>V' + g.V + '</b>', x: Math.max(6, pm[0] - 108), y: pm[1] - 4, aria: 'Words: V' + g.V + ', ' + R.GCS.V[5 - g.V][1] + '. Tap for the next level.' },
-          { k: 'M', label: 'Arms <b>M' + g.M + '</b>', x: Math.max(6, Math.min(pa[0] - 100, G.W - 120)), y: Math.min(pa[1], G.H - 56), aria: 'Movement: M' + g.M + ', ' + R.GCS.M[6 - g.M][1] + '. Tap for the next level.' }]);
+          { k: 'M', label: 'Arms <b>M' + g.M + '</b>', x: Math.max(6, Math.min(pa[0] - 40, G.W - 120)), y: Math.min(pa[1] + 6, G.H - 56), aria: 'Movement: M' + g.M + ', ' + R.GCS.M[6 - g.M][1] + '. Tap for the next level.' }]);
         svg.setAttribute('aria-label', 'A patient on a stretcher. Eyes ' + R.GCS.E[4 - g.E][1] + ', words ' + R.GCS.V[5 - g.V][1] + ', movement ' + R.GCS.M[6 - g.M][1] + '. GCS ' + t + '.');
       },
 
@@ -411,7 +413,7 @@
     }
     function hand(e, w, palms){
       var dx = w[0] - e[0], dy = w[1] - e[1], ang = Math.atan2(dy, dx) * 180 / Math.PI - 90, sc = palms ? 1.1 : 1;
-      return '<g transform="translate(' + f1(w[0]) + ' ' + f1(w[1]) + ') rotate(' + f1(ang) + ') scale(' + sc + ')">' +
+      return '<g class="rc2-hand-g" data-x="' + f1(w[0]) + '" data-y="' + f1(w[1]) + '" transform="translate(' + f1(w[0]) + ' ' + f1(w[1]) + ') rotate(' + f1(ang) + ') scale(' + sc + ')">' +
         '<path class="rc2-hand" d="M-15 -6C-17 8 -15 26 -9 34C-4 40 6 40 11 34C16 26 17 8 15 -6Z"/>' +
         '<path class="rc2-hand" d="M13 0C22 4 26 12 24 18C22 22 17 20 14 14Z"/>' +
         '<path class="rc2-knuck" d="M-8 30v6M-2 32v7M4 32v7M9 30v6"/></g>';
@@ -421,10 +423,10 @@
       ['r', 'l'].forEach(function(side){
         var s0 = SH[side], q = p[side];
         h.push('<path class="rc2-arm-o" d="' + seg(s0, q[0], 25, 21) + seg(q[0], q[1], 21, 16) + '"/>');
-        h.push('<path class="rc2-arm" d="' + seg(s0, q[0], 23, 19) + '"/><path class="rc2-arm rc2-fore" d="' + seg(q[0], q[1], 19, 14) + '"/>');
+        h.push('<path class="rc2-arm" d="' + seg(s0, q[0], 23, 19) + '"/><path class="rc2-arm rc2-fore" data-ex="' + f1(q[1][0]) + '" data-ey="' + f1(q[1][1]) + '" d="' + seg(q[0], q[1], 19, 14) + '"/>');
         h.push('<path class="rc2-arm-hi" d="M' + f1(lerp(s0[0], q[0][0], 0.45)) + ' ' + f1(lerp(s0[1], q[0][1], 0.45)) + 'L' + f1(lerp(q[0][0], q[1][0], 0.85)) + ' ' + f1(lerp(q[0][1], q[1][1], 0.85)) + '"/>');
         h.push('<path class="rc2-sleeve-p" d="' + seg(s0, [lerp(s0[0], q[0][0], 0.45), lerp(s0[1], q[0][1], 0.45)], 27, 25) + '" style="fill:' + shirt + '"/>');
-        h.push(hand(q[1], q[2], palms));
+        h.push(hand(q[0], q[1], palms));
       });
       return '<g class="rc2-arms">' + h.join('') + '</g>';
     }

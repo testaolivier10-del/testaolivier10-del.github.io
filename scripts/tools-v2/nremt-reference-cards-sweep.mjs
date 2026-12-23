@@ -21,6 +21,11 @@ const agreeSrc = `window.__agree = function(){
     if (!has(t + '%')) out.push('total ' + t); if (!cz.includes('Total ' + t + '%')) out.push('cause ' + cz); }
   if (s.tab === 'start') { const q = s.start, k = q.walk ? 'green' : q.breath === 2 ? 'black' : q.breath === 1 || q.rr || !q.pulse || !q.cmd ? 'red' : 'yellow';
     const word = { green: 'Green: minor', yellow: 'Yellow: delayed', red: 'Red: immediate', black: 'Black: expectant' }[k]; if (!has(word)) out.push('tag ' + word); if (!cz.includes(word)) out.push('cause ' + cz); }
+  // every drawn hand sits at its forearm's end (recheck 2026-12-23), and no chip on the picture covers a hand
+  [...document.querySelectorAll('.rc2-arms')].forEach(g => { const fs = [...g.querySelectorAll('.rc2-fore')], hs = [...g.querySelectorAll('.rc2-hand-g')];
+    hs.forEach((hg, i) => { const f = fs[i]; if (!f) return out.push('a hand with no forearm'); const d = Math.hypot(+hg.dataset.x - +f.dataset.ex, +hg.dataset.y - +f.dataset.ey), px = d * (g.getScreenCTM() ? g.getScreenCTM().a : 1);
+      if (px > 3) out.push('hand ' + i + ' is ' + px.toFixed(1) + ' px from its forearm end'); });
+    hs.forEach(hg => { const hb = hg.getBoundingClientRect(); document.querySelectorAll('.rc2-tap').forEach(t => { const b = t.getBoundingClientRect(); const ix = Math.min(hb.right, b.right) - Math.max(hb.left, b.left), iy = Math.min(hb.bottom, b.bottom) - Math.max(hb.top, b.top); if (ix > 4 && iy > 4) out.push('chip "' + t.textContent.trim() + '" covers a hand'); }); }); });
   if (s.tab === 'stroke') { const n = s.stroke.face + s.stroke.arm + s.stroke.speech; if (!has(n + ' of 3')) out.push('count ' + n); }
   if (s.tab === 'o2') { const p = G.o2pct(s.o2.dev, s.o2.flow); if (s.o2.flow && !texts.some(x => x.toLowerCase().includes(p.toLowerCase()))) out.push('percent ' + p); if (!cz.includes(G.O2[s.o2.dev].name + ' ' + s.o2.flow + ' L/min')) out.push('cause ' + cz); }
   return { out, n: 4 };
@@ -28,13 +33,13 @@ const agreeSrc = `window.__agree = function(){
 const T = (o, label, wait) => ({ label, go: `window.__rc.set(${JSON.stringify(o)});`, wait: wait || 300 });
 const states = [
   T({ tab: 'vitals', age: 0 }, 'v-newborn', 500), T({ age: 2 }, 'v-9mo', 500), T({ age: 4 }, 'v-2y', 500), T({ age: 7 }, 'v-5y', 500), T({ age: 12 }, 'v-10y', 500), T({ age: 18 }, 'v-16y', 500), T({ age: 20 }, 'v-adult', 500),
-  T({ tab: 'gcs', gcs: { E: 4, V: 5, M: 6 } }, 'g-15'), T({ gcs: { E: 3, V: 4, M: 5 } }, 'g-12'), T({ gcs: { E: 2, V: 2, M: 4 } }, 'g-8'), T({ gcs: { E: 1, V: 1, M: 3 } }, 'g-5'), T({ gcs: { E: 1, V: 1, M: 2 } }, 'g-4'),
+  T({ tab: 'gcs', gcs: { E: 4, V: 5, M: 6 } }, 'g-15'), T({ gcs: { E: 3, V: 4, M: 5 } }, 'g-12'), T({ gcs: { E: 2, V: 2, M: 4 } }, 'g-8'), T({ gcs: { E: 1, V: 1, M: 3 } }, 'g-5'), T({ gcs: { E: 1, V: 1, M: 2 } }, 'g-4'), T({ gcs: { E: 4, V: 5, M: 5 } }, 'g-m5'), T({ gcs: { E: 4, V: 5, M: 4 } }, 'g-m4'), T({ gcs: { E: 4, V: 5, M: 1 } }, 'g-m1'),
   T({ tab: 'apgar', apgar: [2, 2, 2, 2, 2] }, 'a-10'), T({ apgar: [1, 2, 2, 2, 2] }, 'a-9'), T({ apgar: [0, 1, 1, 1, 1] }, 'a-4'), T({ apgar: [0, 0, 0, 0, 0] }, 'a-0'),
   T({ tab: 'pat', pat: { A: 0, B: 0, C: 0 } }, 'p-0'), T({ pat: { A: 0, B: 1, C: 0 } }, 'p-B'), T({ pat: { A: 1, B: 0, C: 1 } }, 'p-AC'), T({ pat: { A: 1, B: 1, C: 1 } }, 'p-ABC'),
   T({ tab: 'burns', burns: {}, child: false }, 'b-0', 900), T({ burns: { chest: 1, 'rarm-f': 1, 'rarm-b': 1 }, last: 'chest' }, 'b-18'), T({ child: true, burns: { 'head-f': 1, 'head-b': 1, 'lleg-f': 1 }, last: 'lleg-f' }, 'b-child', 600),
   T({ tab: 'start', start: { walk: 1, breath: 0, rr: 0, pulse: 1, cmd: 1 } }, 's-green'), T({ start: { walk: 0, breath: 0, rr: 0, pulse: 1, cmd: 1 } }, 's-yellow'), T({ start: { walk: 0, breath: 0, rr: 1, pulse: 1, cmd: 1 } }, 's-red-rr'),
   T({ start: { walk: 0, breath: 2, rr: 0, pulse: 1, cmd: 1 } }, 's-black'),
-  T({ tab: 'stroke', stroke: { face: 0, arm: 0, speech: 0 } }, 'k-0'), T({ stroke: { face: 1, arm: 1, speech: 1 } }, 'k-3'),
+  T({ tab: 'stroke', stroke: { face: 0, arm: 0, speech: 0 } }, 'k-0'), T({ stroke: { face: 1, arm: 1, speech: 1 } }, 'k-3'), T({ stroke: { face: 0, arm: 1, speech: 0 } }, 'k-arm'),
   T({ tab: 'o2', o2: { dev: 'nc', flow: 4 } }, 'o-nc4'), T({ o2: { dev: 'nc', flow: 10 } }, 'o-nc10'), T({ o2: { dev: 'nrb', flow: 6 } }, 'o-nrb6'), T({ o2: { dev: 'nrb', flow: 15 } }, 'o-nrb15'), T({ o2: { dev: 'bvm', flow: 15 } }, 'o-bvm')
 ];
 const fitNeed = `return { 'tabs': document.querySelector('.rc2 .tk2-tabs'), 'picture': document.querySelector('.rc2-scene') };`;

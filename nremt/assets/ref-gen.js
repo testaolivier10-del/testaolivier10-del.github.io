@@ -106,7 +106,7 @@
     var name = hr ? 'heart rate' : 'breathing rate';
     q = { id: 'v' + seed, kind: 'vitals', lead: 'At rest and calm, ' + who + ' has a ' + name + ' of ' + v + ' a minute.', chart: null,
       text: 'Is that low, normal or high for the age?', choices: dl2.choices, ans: dl2.ans,
-      why: row[0] + (row[1] ? ' (' + row[1].replace('–', ' to ') + ')' : '') + ': ' + name + ' ' + cLo + ' to ' + cHi + ' on the card' + (pLo !== cLo || pHi !== cHi ? ' (' + pLo + ' to ' + pHi + ' on the PALS chart)' : '') + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + (c === 1 ? ' both.' : ' both, by a clear margin.'), label: who + ', ' + name + ' ' + v };
+      why: row[0] + (row[1] ? ' (' + row[1].replace('–', ' to ') + ')' : '') + ': ' + name + ' ' + cLo + ' to ' + cHi + ' on the card' + (pLo !== cLo || pHi !== cHi ? ' (' + pLo + ' to ' + pHi + ' on the other common chart)' : '') + '. ' + v + ' is ' + ['below', 'inside', 'above'][c] + (c === 1 ? ' both.' : ' both, by a clear margin.'), label: who + ', ' + name + ' ' + v };
     return q;
   }
 
@@ -222,10 +222,16 @@
         label: 'Cincinnati: ' + age + '-year-old ' + p.man };
     }
     var t0 = int(r, 21, 23) * 60 + int(r, 0, 11) * 5, t1 = int(r, 5, 6) * 60 + int(r, 0, 11) * 5, call = t1 + int(r, 4, 12);
-    var story = pick(r, [0, 1, 2, 3]), lead, key, why;
+    var story = pick(r, [0, 1, 2, 3, 4]), lead, key, why;
     if(story === 0){ lead = 'A ' + age + '-year-old ' + p.man + ' went to bed well at ' + hm(t0) + ' and woke at ' + hm(t1) + ' unable to lift ' + p.his + ' arm. 911 was called at ' + hm(call) + '.'; key = hm(t0); why = 'Woke with it: the last time ' + p.he + ' was known well is when ' + p.he + ' went to sleep, ' + hm(t0) + '.'; }
     else if(story === 1){ var seen = int(r, 13, 16) * 60 + int(r, 0, 11) * 5, found = seen + int(r, 60, 150), c2 = found + int(r, 4, 12); lead = 'A ' + age + '-year-old ' + p.man + ' was chatting normally with a neighbor at ' + hm(seen) + '. At ' + hm(found) + ' the neighbor found ' + p.him + ' slurring. 911 was called at ' + hm(c2) + '.'; key = hm(seen); why = 'The last time ' + p.he + ' was seen normal: ' + hm(seen) + '. Not when ' + p.he + ' was found or when 911 was called.'; }
     else if(story === 2){ var start = int(r, 7, 8) * 60 + int(r, 0, 11) * 5, c3 = start + int(r, 10, 30), arr = c3 + int(r, 4, 12); lead = 'A ' + age + '-year-old ' + p.man + ', talking with family at breakfast, suddenly could not find words at ' + hm(start) + ', in front of them. 911 was called at ' + hm(c3) + ' and you arrived at ' + hm(arr) + '.'; key = hm(start); why = 'Seen to start at ' + hm(start) + ', with witnesses: that is the onset.'; }
+    else if(story === 4){
+      // told out of order, as a caller tells it: the call, the finding, the last time seen fine, then bedtime
+      var bed = int(r, 21, 23) * 60 + int(r, 0, 11) * 5, run = int(r, 5, 6) * 60 + int(r, 0, 11) * 5, fnd = run + int(r, 30, 70), c4 = fnd + int(r, 4, 12), sp = p.f ? 'husband' : 'wife';
+      lead = '911 was called at ' + hm(c4) + ' by ' + p.his + ' ' + sp + ', who found ' + p.him + ' unable to speak at ' + hm(fnd) + '. ' + p.He + ' was fine when ' + (p.f ? 'he' : 'she') + ' left for a run at ' + hm(run) + '; ' + p.he + ' went to bed at ' + hm(bed) + '. The patient is a ' + age + '-year-old ' + p.man + '.';
+      key = hm(run); why = 'Seen fine at ' + hm(run) + ', when the ' + sp + ' left for a run: later than bedtime, before the finding and the call.';
+    }
     else { var mid = int(r, 1, 3) * 60 + int(r, 0, 11) * 5; lead = 'A ' + age + '-year-old ' + p.man + ' went to bed well at ' + hm(t0) + ', got up normally to use the bathroom at ' + hm(mid) + ' and went back to bed. At ' + hm(t1) + ' ' + p.he + ' woke unable to speak. 911 was called at ' + hm(call) + '.'; key = hm(mid); why = p.He + ' was last seen normal at ' + hm(mid) + ', up in the night: that is later than bedtime, so it is the last known well.'; }
     // every choice is a time the story gives, so none can be ruled out for not being in it
     var times = lead.match(/\d\d:\d\d/g), cands = times.filter(function(x, i, a){ return x !== key && a.indexOf(x) === i; });

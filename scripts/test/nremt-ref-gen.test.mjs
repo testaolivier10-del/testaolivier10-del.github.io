@@ -76,10 +76,11 @@ test('numeric keys: the key is not the middle value more than 60% of the time; l
     console.log(`${k}: key in the middle ${(mid / n * 100).toFixed(0)}% of ${n}`);
     assert.ok(mid / n <= 0.6, k + ' key middle ' + mid / n);
   }
-  let first = 0, n = 0;
-  for (let s = 1; s <= N; s++) { const q = G.gen('stroke', s); if (!/last known well/.test(q.text)) continue; n++; if (q.lead.match(/\d\d:\d\d/)[0] === q.choices[q.ans]) first++; }
-  console.log(`last known well: key is the first time ${(first / n * 100).toFixed(0)}% of ${n}`);
+  let first = 0, n = 0; const fromEnd = {};
+  for (let s = 1; s <= N; s++) { const q = G.gen('stroke', s); if (!/last known well/.test(q.text)) continue; n++; const t = q.lead.match(/\d\d:\d\d/g); if (t[0] === q.choices[q.ans]) first++; const e = t.length - t.indexOf(q.choices[q.ans]); fromEnd[e] = (fromEnd[e] || 0) + 1; }
+  console.log(`last known well: key is the first time ${(first / n * 100).toFixed(0)}% of ${n}; place from the end ${JSON.stringify(fromEnd)}`);
   assert.ok(first / n <= 0.8);
+  assert.ok(Math.max(...Object.values(fromEnd)) / n <= 0.9, 'the key\'s place from the end does not vary');
 });
 
 test('answers recomputed from the case\'s own words', () => {
