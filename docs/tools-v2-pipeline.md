@@ -186,7 +186,7 @@ No more batches or stop lines; build every remaining tool, then one release at t
 Same quality process per group: lean builder, independent review (accuracy check for science and math), fix round, targeted content recheck, integrate. Up to 3 agents at once (2 cores).
 Queue (groups by course; tick when integrated):
 - [ ] psych1: appsych-development, appsych-conditioning-lab, appsych-memory-lab
-- [ ] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
+- [x] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
 - [ ] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
 - [ ] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
 - [ ] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
