@@ -440,7 +440,7 @@
       var g = G, f = g.f, wn = g.win, D = shownF === st.f ? niceRatio(dOf(st.f)) : sig3(dOf(shownF)), k = CM * 100 / D, Lv = lod(k), L0 = land();
       var cx = wn.x + wn.w / 2, cy = wn.y + wn.h / 2;
       ME.z.setAttribute('transform', 'translate(' + r1(cx) + ' ' + r1(cy) + ') scale(' + k.toPrecision(5) + ')');
-      ME.houses.style.opacity = Lv.house.toFixed(3); ME.houses.style.display = Lv.house > 0.001 ? '' : 'none';
+      ME.houses.style.opacity = (Lv.house >= 0.5 ? Lv.house : 0).toFixed(3); ME.houses.style.display = Lv.house >= 0.5 ? '' : 'none';
       ME.blocks.style.opacity = Lv.street.toFixed(3); ME.blocks.style.display = Lv.street > 0.001 ? '' : 'none';
       ME.riverw.style.opacity = String(clamp((k * 80 - 1.5) / 2, 0, 1)); ME.riverl.style.opacity = String(1 - clamp((k * 80 - 1.5) / 2, 0, 1));
       ME.patchG.style.opacity = String(0.25 + 0.75 * Lv.patch);

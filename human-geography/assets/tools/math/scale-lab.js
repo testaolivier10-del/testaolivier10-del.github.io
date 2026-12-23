@@ -182,7 +182,7 @@
   var CM_PX = 37.8;
   function lod(k){
     var ramp2 = function(x, a, b){ return Math.max(0, Math.min(1, (x - a) / (b - a))); };
-    return { house: ramp2(k, 0.19, 0.38), street: ramp2(k, 0.035, 0.075), patch: ramp2(k, 0.0011, 0.0021), homePx: 2050 * k };
+    return { house: ramp2(k, 0.27, 0.30), street: ramp2(k, 0.035, 0.075), patch: ramp2(k, 0.0011, 0.0021), homePx: 2050 * k };
   }
   function showsOf(L){ return L.house >= 0.5 ? 'each house shows' : L.street >= 0.5 ? 'streets and blocks show, not houses' : L.homePx >= 4 ? 'towns show as patches' : 'towns show only as dots'; }
   function showsAt(d){ return showsOf(lod(CM_PX * 100 / d)); }
@@ -288,10 +288,12 @@
       { value: ev('sub', [nat, bp.value]), why: 'That is the gap between the national figure and the ' + bp.name + '. Use the highest province minus the lowest province.' }
     ];
     // Four reasons of about the same length (within 5%), so the key is not picked out by its length.
+    // Ask about the highest or the lowest province, so the key is not the same sentence every time.
+    var low = r.pick([false, true]), fp = low ? bp : tp, hl = low ? 'low' : 'high';
     var hide = [
-      { t: 'It averages all eight provinces, weighted by their people, so the ' + tp.name + '\'s high share is pulled toward the rest.', w: 'Right. One number for the whole country is an average of its provinces (weighted by their populations), so the ' + tp.name + ' and the ' + bp.name + ' both disappear into ' + pct(nat) + '.' },
-      { t: 'It leaves the ' + tp.name + ' out of the national count, so the figure describes only the other seven provinces of Country A.', w: 'Every province is counted in the national figure. It is an average, so it hides the ' + tp.name + '\'s high value rather than leaving it out.' },
-      { t: 'It comes from a map drawn at a smaller map scale than the province map, so the ' + tp.name + '\'s value was rounded down.', w: 'Map scale is how much a map shrinks the ground; it does not change a number. The national figure is an average of the provinces.' },
+      { t: 'It averages all eight provinces, weighted by their people, so the ' + fp.name + '\'s ' + hl + ' share is pulled toward the rest.', w: 'Right. One number for the whole country is an average of its provinces (weighted by their populations), so the ' + tp.name + ' and the ' + bp.name + ' both disappear into ' + pct(nat) + '.' },
+      { t: 'It leaves the ' + fp.name + ' out of the national count, so the figure describes only the other seven provinces of Country A.', w: 'Every province is counted in the national figure. It is an average, so it hides the ' + fp.name + '\'s ' + hl + ' value rather than leaving it out.' },
+      { t: 'It comes from a map drawn at a smaller map scale than the province map, so the ' + fp.name + '\'s value was rounded off.', w: 'Map scale is how much a map shrinks the ground; it does not change a number. The national figure is an average of the provinces.' },
       { t: 'It is global-scale data that describe the whole world, so none of Country A\'s eight provinces is part of that figure.', w: 'The national figure describes one country, Country A: the national scale, not the global scale. All eight provinces are part of it.' }
     ];
     var ask = r.pick(SCALES), qs = {}, qWhy = [];
@@ -307,7 +309,7 @@
       text: '<p><b>Invented data for practice.</b> Country A reports one national figure: ' + pct(nat) + ' of its people ' + v.short + '. The table gives the same data for each of its eight provinces.</p>',
       steps: [
         { kind: 'num', key: 'gap', label: 'How many percentage points separate the highest province from the lowest?', unit: 'points', d: 0, cell: M.cell(gap, 0, mis, 0.5), practice: '3.D', hint: 'Highest province minus lowest province.' },
-        choiceStep('hide', 'Why does the national figure (' + pct(nat) + ') not describe the ' + tp.name + ' (' + pct(tp.value) + ')?', hide.map(function(h){ return h.t; }), 0, hide.map(function(h){ return h.w; }), '5.B'),
+        choiceStep('hide', 'Why does the national figure (' + pct(nat) + ') not describe the ' + fp.name + ' (' + pct(fp.value) + ')?', hide.map(function(h){ return h.t; }), 0, hide.map(function(h){ return h.w; }), '5.B'),
         choiceStep('which', 'Which question needs ' + SCALE_WORD[ask] + ' data to answer?', qOpts, SCALES.indexOf(ask), qWhy, '5.C')
       ],
       solution: [

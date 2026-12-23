@@ -1362,3 +1362,4 @@ in each tool's brief.
 | 2026-12-23 | HuG Diffusion lab | Mixed maps: one wording for both maps ("arrows, if any, show people moving"), so the map, not the text, gives the mix; the doubled "Yes. Right." is gone | Review hug1 should fix 3 | brief |
 | 2026-12-23 | HuG Population lab | Labor migration pyramids: the sex ratio now runs from about 130 to 250 (was always about 200); brackets use largest remainder rounding so they add to 100, and the town reads the printed percents | Review hug1 should fix 5, 7 | brief |
 | 2026-12-23 | HuG tools | `scripts/check-tool-use.mjs` samples Map reader as its old-frame tool (Scale lab is rebuilt) | Review hug1, integrator note | brief |
+| 2026-12-23 | HuG scale lab | Houses now appear only from about 1:13,000 (off at the 1:15,000 stop, where the words say streets but not houses), and the across drill asks about the highest or the lowest province so its key changes (recheck findings). |
