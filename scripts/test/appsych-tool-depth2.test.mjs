@@ -124,15 +124,20 @@ test('review M2: every evidence source measures what each claim it is keyed to s
 test('review M3: Part E keys cannot be found from verdict counts (thousands of seeds)', () => {
   const { M, model } = runtime('article-studio'), d = data('article-studio');
   const vOf = o => o.split(':')[0], pat = {};
-  let n = 0;
+  let n = 0, noPop = 0;
   for (const c of d.contexts) for (let s = 1; s <= 600; s++) for (const t of ['full', 'ethics']) {
-    const st = model.generate(M.rng(s), c, t).steps.find(x => x.key === 'gen'); n++;
+    const pr = model.generate(M.rng(s), c, t), st = pr.steps.find(x => x.key === 'gen'); n++;
+    // second recheck: the key is not picked out as the only option without the population phrase
+    const pop = String(pr.given.pop || '').toLowerCase(), lacks = st.options.map(o => !o.toLowerCase().includes(pop));
+    if (pop && lacks[st.correct] && lacks.filter(Boolean).length === 1) noPop++;
     const V = st.options.map(vOf), kv = V[st.correct], reason = st.options[st.correct].slice(kv.length);
     assert.ok(V.filter(v => v === kv).length >= 2, `${c.id} ${t} seed ${s}: the key's verdict ${kv} is the only one`);
     assert.ok(st.options.every((o, i) => i === st.correct || !o.endsWith(reason)), `${c.id} ${t} seed ${s}: another option repeats the key's reason`);
     const key = V.slice().sort().join(','); (pat[key] = pat[key] || { n: 0, by: {} }).n++; pat[key].by[kv] = (pat[key].by[kv] || 0) + 1;
   }
   assert.ok(n >= 6000, `${n} problems scanned`);
+  if (process.env.CUE_LOG) console.log("noPop", noPop / n);
+  assert.ok(noPop / n <= 0.25, `the key is the only option without the population phrase ${(100 * noPop / n).toFixed(0)}% of the time`);
   // the best guess that sees only the verdicts: pick the likeliest verdict for the pattern, then one option with it
   let hit = 0;
   for (const [k, p] of Object.entries(pat)) { const V = k.split(','); hit += Math.max(...Object.entries(p.by).map(([v, m]) => m / V.filter(x => x === v).length)); }

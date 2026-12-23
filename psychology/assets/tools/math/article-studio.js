@@ -393,16 +393,17 @@
   function stepGeneral(r, ctx){
     var g = ctx.generalize[Math.floor(r() * ctx.generalize.length)], P = ctx.participants;
     var og = ctx.generalize.filter(function(x){ return x.key !== g.key && x.pop !== g.pop; })[0];
-    // three wordings for each wrong option (review recheck): the key is not the only option that varies
-    var oth = og ? og.pop : 'a very different group', w = r.int(0, 2), w2 = r.int(0, 2), w3 = r.int(0, 2);
+    // four wordings for each wrong option, two of them without the population phrase (second recheck): neither the
+    // template nor the phrase picks out the key
+    var oth = og ? og.pop : 'a very different group', w = r.int(0, 3), w2 = r.int(0, 3), w3 = r.int(0, 3);
     var misread = g.key === 'yes'
-      ? ['No: the participants were ' + oth + ', who differ from ' + g.pop + '.', 'No: everyone studied was ' + oth + ', and ' + g.pop + ' are a different group.', 'No: the sample was made up of ' + oth + ', not ' + g.pop + '.'][w]
-      : ['Yes: the participants were ' + g.pop + ' themselves, so the result applies to them directly.', 'Yes: the people studied were ' + g.pop + ', so the finding carries straight over to them.', 'Yes: the sample was drawn from ' + g.pop + ', so nothing about them differs.'][w];
-    var size = ['Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Yes: with ' + P.n + ' people taking part, the sample is big enough to cover ' + g.pop + '.', 'Yes: a study of ' + P.n + ' participants has enough people to speak for ' + g.pop + '.'][w2];
+      ? ['No: the participants were ' + oth + ', who differ from ' + g.pop + '.', 'No: everyone studied was ' + oth + ', and ' + g.pop + ' are a different group.', 'No: the people studied belong to a different group from the one the question asks about.', 'No: the participants differ in age, place or culture from the group the question asks about.'][w]
+      : ['Yes: the participants were ' + g.pop + ' themselves, so the result applies to them directly.', 'Yes: the people studied were ' + g.pop + ', so the finding carries straight over to them.', 'Yes: the people studied were exactly the group the question asks about.', 'Yes: the participants match the asked-about group in every way that matters.'][w];
+    var size = ['Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Yes: with ' + P.n + ' people taking part, the sample is big enough to cover ' + g.pop + '.', 'Yes: with ' + P.n + ' people taking part, the sample is big enough to generalize.', 'Yes: ' + P.n + ' participants is plenty, so the result should hold well beyond this one study.'][w2];
     // a flaw that already ends in its own ", so ..." gets no second one
     var fl = ctx.flaw.replace(/\.$/, ''), hasSo = /, so /.test(fl);
-    var flaw = hasSo ? ['No: ' + fl + ', and the result may not hold for ' + g.pop + '.', 'No: ' + fl + '; that alone means it may not carry over to ' + g.pop + '.', 'No: ' + fl + ', which is reason enough to doubt it for ' + g.pop + '.'][w3]
-      : ['No: ' + fl + ', so the result may not hold for ' + g.pop + '.', 'No: ' + fl + ', which means it may not carry over to ' + g.pop + '.', 'No: because ' + low(fl) + ', the finding may not apply to ' + g.pop + '.'][w3];
+    var flaw = hasSo ? ['No: ' + fl + ', and the result may not hold for ' + g.pop + '.', 'No: ' + fl + '; that alone means it may not carry over to ' + g.pop + '.', 'No: ' + fl + ', and that alone means the finding may not carry over.', 'No: ' + fl + '; the finding may not carry over beyond this study.'][w3]
+      : ['No: ' + fl + ', so the result may not hold for ' + g.pop + '.', 'No: ' + fl + ', which means it may not carry over to ' + g.pop + '.', 'No: ' + fl + ', so the finding may not carry over.', 'No: ' + fl + ', which casts doubt on the finding beyond this study.'][w3];
     var opts = [opt(VERDICT[g.key] + ': ' + g.because, 'Right: it names the population and argues from who the participants were.', true),
       opt(misread, 'That misreads the Participants section: the people studied were not ' + (g.key === 'yes' ? (og ? og.pop : 'that group') : g.pop) + '. Read who took part, then argue from their traits.'),
       opt(size, 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
