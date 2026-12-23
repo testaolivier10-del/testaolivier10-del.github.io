@@ -943,6 +943,50 @@
         if(ex.ready) ex.ready(s);
       } } });
   }
+  /* econ: tools v2 pieces shared by this course's graph tools on the kit (first: AD-AS lab, Multiplier lab and
+     Policy chain, docs/tools-v2-apmacro-adas-lab-brief.md; AP® Microeconomics copies them into mic-tools.js). A
+     tool draws its whole stage as one svg whose viewBox is in CSS px (so the kit's layer scale is 1) and hangs the
+     exam's graphs in it, drawn by ApMacroGraph (the one renderer), scaled to a rect:
+       econ.graph(spec, state, r, o) -> svg string   ApMacroGraph.svg(spec, state) at r = { x, y, w } (its height is
+                     w * 300 / 320); o.label the accessible name, o.cls extra classes. Curve labels get the class
+                     ek-c-<curve id>, so a tool colours each curve and its label alike in its own css.
+       econ.map(r) -> { X(v), Y(v), gx(px), gy(py), s, h }   graph units (0 to 10) to stage px and back.
+       econ.knob(K, layer, o) -> K.handle   a knob riding a straight exam curve, dragged along its shift axis:
+                     o.shape 'down' | 'up' | 'vertical', o.level (the height, in graph units, it rides at),
+                     o.rect() the graph's rect now, o.min / o.max (the shift), o.key, o.label, o.tag(v),
+                     o.onStart, o.onInput(v), o.onEnd(v). Arrow keys move one whole step (the exam's shift); a drag
+                     is continuous and the tool snaps it on release. */
+  var econ = (function(){
+    function G(){ return window.ApMacroGraph; }
+    function map(r){
+      var B = G().BOX, s = r.w / B.W;
+      return { s: s, h: B.H * s, X: function(v){ return r.x + G().px(v) * s; }, Y: function(v){ return r.y + G().py(v) * s; },
+        gx: function(x){ return ((x - r.x) / s - B.L) / B.PW * 10; }, gy: function(y){ return 10 - ((y - r.y) / s - B.T) / B.PH * 10; } };
+    }
+    function graph(spec, state, r, o){
+      o = o || {};
+      var B = G().BOX, h = B.H * r.w / B.W;
+      var str = G().svg(spec, state, { label: o.label });
+      str = str.replace(/(<g class="mac-gr-c" data-curve="(\w+)">[\s\S]*?<\/g>)<text class="mac-gr-clabel /g, '$1<text class="mac-gr-clabel ek-c-$2 ')
+        .replace(/<path class="mac-gr-curve is-old" d="([^"]*)"\/><text class="mac-gr-clabel is-old"/g, '<path class="mac-gr-curve is-old" d="$1"/><text class="mac-gr-clabel is-old ek-old"');
+      return str.replace('<svg class="mac-graph-svg"', '<svg class="mac-graph-svg ek-graph' + (o.cls ? ' ' + o.cls : '') + '" x="' + r.x.toFixed(1) + '" y="' + r.y.toFixed(1) + '" width="' + r.w.toFixed(1) + '" height="' + h.toFixed(1) + '"');
+    }
+    /* where a straight curve shifted by v sits at height lv (graph units) */
+    function xAt(shape, v, lv){ return shape === 'down' ? 10 + v - lv : shape === 'up' ? lv + v : 5 + v; }
+    function knob(K, layer, o){
+      var lv = o.level, sh = o.shape;
+      function clampV(v){ return Math.max(o.min, Math.min(o.max, v)); }
+      return K.handle(layer, { key: o.key, label: o.label, value: o.value || 0, min: o.min, max: o.max, step: 0.01, chip: o.chip, quiet: o.quiet, hint: o.hint,
+        at: function(v){ var r = o.rect(); if(!r) return [0, 0]; var m = map(r); return [m.X(xAt(sh, v, lv)), m.Y(lv)]; },
+        pick: function(x, y){ var r = o.rect(); if(!r) return null; var m = map(r), gx = m.gx(x); return clampV(Math.round((sh === 'down' ? gx + lv - 10 : sh === 'up' ? gx - lv : gx - 5) * 100) / 100); },
+        dir: function(){ return 0; },
+        keys: function(v, key){ var d = key === 'ArrowRight' || key === 'ArrowUp' || key === 'PageUp' ? 1 : key === 'ArrowLeft' || key === 'ArrowDown' || key === 'PageDown' ? -1 : 0;
+          if(key === 'Home') return clampV(0); if(!d) return undefined; return clampV(d > 0 ? Math.floor(v + 1e-6) + 1 : Math.ceil(v - 1e-6) - 1); },
+        valuetext: o.valuetext, tag: o.tag, tagSide: o.tagSide || function(){ return 'up'; }, bounds: o.bounds, chipSide: o.chipSide,
+        onStart: o.onStart, onInput: o.onInput, onEnd: o.onEnd });
+    }
+    return { map: map, graph: graph, knob: knob, xAt: xAt };
+  })();
   /* Motion off? (site toggle or the OS setting) */
   function reduced(){
     try{ if(window.LevlMotion && window.LevlMotion.reduced) return !!window.LevlMotion.reduced(); return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; }
@@ -1256,7 +1300,7 @@
 
   window.ApMacroTools = {
     studioOf: studioOf, studioPane: studioPane, sayHead: sayHead, hintSlot: hintSlot, isStd: isStd, addMenu: addMenu, stepLadder: stepLadder, doneCard: doneCard, selectPicker: selectPicker, chipPicker: chipPicker,
-    modes: modes, kit2: kit2, reduced: reduced, cue: cue, moreHtml: moreHtml, explain: explain,
+    modes: modes, kit2: kit2, econ: econ, reduced: reduced, cue: cue, moreHtml: moreHtml, explain: explain,
     esc: esc, F: F, nid: nid, mount: mount, frame: frame, kindPicker: kindPicker, keepGoing: keepGoing, slider: slider, choiceSelect: choiceSelect, announcer: announcer,
     plot: plot, niceMax: niceMax, niceStep: niceStep, dataTable: dataTable, wrapTables: wrapTables, box: box,
     record: record, report: report, event: event, questions: questions, frq: frq, skillTool: skillTool,
