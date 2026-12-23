@@ -28,6 +28,12 @@
      studioPractice, studioGraded); lookups go through the document. ST, not
      S: S draws the pictures' SVG below. */
   var ST = window.AnpToolKit && window.AnpToolKit.studio ? window.AnpToolKit.studio() : null, bodyParts = [];
+  /* Tools v2 (docs/tools-v2-anp-calculators-brief.md): with the kit on the page (pages.json "kit2": true), Explore is
+     the eight drawn formulas of tools/calculators-explore.js, and this whole tool (every calculator, Calculate and
+     Practice, every item id) lives in Test yourself as "All 89 calculators". CX.sub stands in for the studio, so the
+     two modes here become a small switch inside Test yourself. */
+  var CX = ST && window.LevlKit2 && window.AnpCalcExplore && window.AnpToolKit.kit2 ? window.AnpCalcExplore.start(ST) : null;
+  if(CX) ST = CX.sub;
   function Q(){ return ST ? document : app; }
   if(ST){
     ST.root.classList.add('calc-ls');
@@ -1081,6 +1087,7 @@
     DATA = d;
     app.classList.remove('calc-loading');
     mount();
+    if(CX) CX.ready(DATA, { select: function(id){ select(id, false); }, byId: byId, current: function(){ return current; } });
   }).catch(function(){
     if(ST){ ST.suspend(true); app.classList.remove('kt-staging'); }
     app.classList.remove('calc-loading');

@@ -2207,3 +2207,62 @@ data/tools/anatomy-3d.json), written from its reviewed `where`.
   and the pulmonary veins blue on some branches; textbooks often draw the pulmonary arteries blue (they carry
   deoxygenated blood). The tool did not change the October colours; a reviewer may want them swapped.
 
+
+## Calculators, tools v2 (2026-12-23): items for review
+Brief: `docs/tools-v2-anp-calculators-brief.md`. Formulas and constants are the course's own; these are the choices the
+pictures and the new practice problems make.
+- **cx-fick** (decided, for review). The Oxygen use screen and one Test yourself variant name the Fick principle
+  (VO₂ = CO × (CaO₂ − CvO₂)); the course notes use the numbers (250 mL/min, 5 L/min, 20 and 15 mL per 100 mL) without the
+  name. Explore holds arterial O₂ at 20 mL/100 mL; problems use 17 to 21.
+- **cx-map-shape** (decided, for review). The monitor's wave is drawn so its time average is exactly DBP + ⅓ PP (the
+  two shaded areas equal). "?" says the one third rule fits a resting heart and that at fast rates the mean moves toward
+  the halfway point. Is that sentence right for the course's level?
+- **cx-blood-volume** (decided, for review). Blood ≈ 70 mL per kg of total weight (the course's figure); "?" says it runs
+  high with a lot of body fat. Some texts give about 65 mL/kg for women; not used.
+- **cx-dose** (closed 2026-12-23, decided for the owner after the review). Dropped from A&P: dosage by weight is not in
+  the A&P scope (spec 8.6) and was never in the old calculators. Tab 8 is now **Units**: the course's own unit work
+  (the old glucose-units and fab-calcium-units calculators): mg/dL × 10 = mg/L, ÷ the mass of 1 mmol = mmol/L, × the
+  charge = mEq/L, for calcium (40), magnesium (24.3) and glucose (180, no charge). Normal ranges shown: total calcium
+  8.5 to 10.5 mg/dL (2.1 to 2.6 mmol/L, the calculator's own), magnesium about 1.7 to 2.2 mg/dL (0.7 to 0.9 mmol/L;
+  new to the course, please check), fasting glucose 70 to 99 mg/dL (3.9 to 5.5 mmol/L). Its practice kind uses calcium
+  6 to 14 and magnesium 1 to 4 mg/dL.
+- **cx-clearance-knobs** (decided, for review). Explore moves urine creatinine and urine flow independently at a fixed
+  plasma creatinine of 1.0 mg/dL; a real kidney at steady state keeps U × V = GFR × P (plus a little secretion), so a
+  higher U at the same V means more plasma was cleared. "?" explains the calculation as a measurement. Review: misleading
+  as built (up to 1,000 mL/min). Fixed 2026-12-23: the knobs hold U × V ÷ P at or under 200 mL/min (each knob is
+  clamped against the other), the plasma column runs 0 to 200 mL, and "?" says no kidney clears creatinine faster than
+  its plasma flow (about 600 to 650 mL/min). Practice problems stay in 15 to 180 mL/min.
+- **cx-heart** (decided, for review). The ventricle keeps 50 mL after each beat (end-systolic volume fixed); the
+  stroke volume knob changes how much fills. Heart rate and stroke volume are independent knobs; above 150 beats/min the
+  takeaway says stroke volume usually falls.
+- **cx-osm-particles** (decided, for review). One drawn particle = 5 mOsm/kg; sodium drawn with an equal number of anions
+  ("each Na⁺ comes with an anion, mostly Cl⁻ and HCO₃⁻"), the reason the formula doubles sodium.
+
+## Word roots, tools v2 (2026-12-23): items for review
+Brief: `docs/tools-v2-anp-word-roots-brief.md`. Every meaning shown is the bank's; the new content is the body places.
+- **wr-body-places** (decided, for review). 27 places on the body (`body` in `data/tools/word-roots.json`) with curated
+  term lists. Left out on purpose: gastrulation (stomach), cholecystitis, blastocyst, polycystic and cystic (bladder),
+  adrenergic, adrenocorticotropic, mesonephric and paramesonephric (kidneys), myocardium, myocardial, cardiomyocyte,
+  myenteric and myometrium (muscle; the heart terms are at the heart), ectoderm, mesoderm and endoderm (skin). Adrenal is
+  kept at the kidneys ("toward the kidney"). Please read the lists.
+- **wr-tissue-spots** (decided, for review). Roots that name a tissue anywhere (derm/o, my/o, oste/o, arthr/o, ven/o and
+  arteri/o and angi/o) are placed at one example spot each: forearm skin, thigh muscle, shin bone, knee, forearm vein.
+- **wr-ending-pictures** (decided, for review). What an ending does to the organ: -itis red and throbbing, -megaly 1.3
+  times larger, -ectomy lifted out and faded, -tomy an incision, -ostomy an opening, -scopy a scope, -algia pain marks,
+  -oma a lump (the bank's meaning is "a mass or swelling", not always cancer), -gram a trace.
+- **wr-terms-on-body** (decided, for review). Glossopharyngeal is offered at the throat; nasolacrimal at the eye and the
+  nose; epigastric and hypogastric (regions named from the stomach) at the stomach. Review fix (2026-12-23): in Find it
+  on the body every place that one of the term's roots names is right (15 terms have two: nasolacrimal, myocardium,
+  osteoarthritis, bronchopulmonary, gastroenterology and others), the feedback says so, and a term with one place
+  names its root in the question.
+- **wr-synonyms** (decided, for review, 2026-12-23). The synonym groups that keep a distractor from meaning the same as
+  the key (above/over/upon/up; small/little; condition/state/process/quality/act/result/disease; making/producing/
+  formation; stomach/belly/abdomen; in/within/inside; flesh/muscle and about 30 more, `SYN` in
+  `word-roots-explore.js`), and the term pairs kept apart (tetraplegia/quadriplegia, unipolar/pseudounipolar,
+  hemolysis/hemolytic, autorhythmic/autorhythmicity, osteogenesis/ossification, myocardium/myocardial,
+  pericardium/pericardial, hypertrophy/hypertrophic, hypoxia/hypoxic, plus any term whose meaning names the other and a
+  "relating to" term built from the same parts). A part written the same way as the asked one (in- in/not, ana-,
+  de-, gastr/o stomach/belly) never gives a distractor. Add a group or a pair here if you see two options that mean
+  the same. After the recheck (2026-12-23) also: shape/form with like, bile/gall, nerve/nervous, sugar/sweet/glucose,
+  atrium/entrance hall, join/yoke, mill/molar, thread/fiber, appear/show, urine/urinate, twin/double, testis/testes,
+  receive/take, rule/control/regulate/law, fat/grease, wide/broad, shin/shinbone; and subcutaneous/hypodermic.
