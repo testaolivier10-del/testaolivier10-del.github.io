@@ -351,6 +351,115 @@ test('both tools: where a name says two molecules, two molecules are drawn', () 
   assert.ok(mixes >= 6, `only ${mixes} names that say two molecules`);
 });
 
+/* ---------------------------------------------------------------- the chemistry recheck (ochem3, 2026-12-23) */
+
+const VAL = { C: 4, N: 3, O: 2, S: 6, Br: 1, Cl: 1, I: 1, F: 1, H: 1, P: 5 };
+function overValent(f){
+  const st = built(f);
+  if(!st) return 'does not draw';
+  const sum = {};
+  st.bonds.forEach(b => { sum[b.a] = (sum[b.a] || 0) + b.order; sum[b.b] = (sum[b.b] || 0) + b.order; });
+  for(const k of Object.keys(st.atoms)){
+    const a = st.atoms[k];
+    if(!a.el || a.group || VAL[a.el] === undefined) continue;
+    const h = a.hFixed !== undefined ? a.hFixed : (a.hExplicit || 0);
+    if((sum[k] || 0) + h > VAL[a.el] + Math.abs(a.charge || 0)) return a.el + ' with ' + ((sum[k] || 0) + h) + ' bonds';
+  }
+  return null;
+}
+
+test('both tools: no drawn formula breaks a valence rule', () => {
+  // the check itself: the tert-butyl methyl ether the recheck found, written the way the builder misreads it
+  assert.ok(overValent('(CH3)3COCH3'), 'the valence check should catch (CH3)3COCH3');
+  const fs = [];
+  const take = (m, where) => { if(!m) return; if(m.f) fs.push([m.f, where + ': ' + m.name]); if(m.f2) fs.push([m.f2, where + ': ' + m.name]); };
+  for(const id of Object.keys(SD.FAMILIES)) SD.FAMILIES[id].mols.forEach(m => take(m, id));
+  for(const id of Object.keys(ROADS)) ROADS[id].forEach(x => { if(!x.s.fam) take(x.s, id); take(x.p, id); });
+  for(const it of WAY.items){
+    const w = x => typeof x === 'string' ? WAY.mol(x) : x;
+    take(w(it.s), it.id); take(w(it.key), it.id); it.rivals.forEach(r => take(w(r[0]), it.id));
+  }
+  for(const p of SY.OchemSynthesisOrder) ['start', 'target', 'mid', 'wmid', 'wend'].forEach(k => take(p[k], p.id));
+  assert.ok(fs.length > 800, `only ${fs.length} formulas checked`);
+  const bad = fs.map(([f, w]) => [overValent(f), w]).filter(x => x[0]);
+  assert.equal(bad.length, 0, bad.map(x => x[1] + ' (' + x[0] + ')').join('; '));
+});
+
+test('roadmap: a route never shows a real molecule followed by a step it cannot take', () => {
+  for(const skeleton of [true, false]){
+    for(const a of D.NODES) for(const b of D.NODES){
+      if(a.id === b.id) continue;
+      for(const r of R.routes(a.id, b.id, { skeleton }).shortest.slice(0, 40)){
+        const w = PL.routeMols(r), gen = w.mols.map(m => !!m.generic);
+        // either every molecule is real (the walk went all the way) or every one is named by its group
+        assert.ok(gen.every(x => x) || gen.every(x => !x),
+          `${a.id}>${b.id}: ${w.mols.map(m => m.name).join(' -> ')}`);
+        assert.equal(w.full, !gen[0], `${a.id}>${b.id}: the walk says full=${w.full}`);
+      }
+    }
+  }
+});
+
+test('roadmap: a rival is never told "no reagent gives it" when a reagent of the course does', () => {
+  const NONE = /^No reagent in this course gives it/;
+  // what each start molecule is shown to make anywhere in the list: if a reagent makes it there, it makes it
+  const made = {};
+  for(const spec of PL.pool('way')){
+    const q = PL.make('way', spec), s = q.step.mol.name;
+    (made[s] = made[s] || new Set()).add(q.step.prod.name);
+    q.options.filter(o => !o.right && o.from).forEach(o => made[s].add(o.text));
+  }
+  for(const spec of PL.pool('way')){
+    const q = PL.make('way', spec), s = q.step.mol.name, rxId = WAY.items[spec.w].rx;
+    for(const o of q.options.filter(x => !x.right)){
+      if(o.from || !NONE.test(o.note)) continue;
+      assert.ok(!made[s].has(o.text), `${q.id}: "${o.text}" is said to come from no reagent, but one makes it from ${s}`);
+    }
+    // the two regio partners the recheck named: Markovnikov HX against HBr, ROOR, and a small base against a bulky one
+    if(/^hx3?$/.test(rxId)) q.options.filter(o => !o.right).forEach(o =>
+      assert.ok(o.from, `${q.id}: "${o.text}" is the radical (ROOR) product and should say so`));
+    if(rxId === 'eto') q.options.filter(o => !o.right).forEach(o =>
+      assert.ok(o.from, `${q.id}: "${o.text}" is what KOC(CH₃)₃ shifts toward and should say so`));
+  }
+});
+
+test('both tools: no SNAr on a ring without an electron-withdrawing group', () => {
+  const snar = D.edge('arx-snar');
+  assert.equal(R.through(snar, ['ar']).length, 0, 'SNAr should not take a bare aryl halide');
+  assert.ok(R.through(snar, ['ewg']).length, 'SNAr should take a nitro-activated aryl halide');
+  for(const e of D.EDGES) if(e.to === 'aryl-halide')
+    assert.ok(!R.through(e, R.patternsOf(e.from)).includes('ewg'), `${e.id} makes an aryl halide SNAr could take`);
+  assert.match(PL.roadEx(snar).start.name, /nitro/, 'the SNAr road is drawn on a ring with no NO₂');
+  // the routes from the plain ring go through the diazonium salt
+  for(const to of ['phenol', 'ether']){
+    const r = R.routes('arene', to, { skeleton: true });
+    assert.ok(r.shortest.length, `no route from benzene to ${to}`);
+    for(const x of r.shortest) assert.ok(!x.hops.some(h => h.some(e => e.id === 'arx-snar')), `arene>${to} goes through SNAr`);
+    assert.equal(r.shortest[0].hops.map(h => h[0].id).slice(0, 4).join(','), 'ar-nitrate,nitro-reduce,anl-diazotize,dz-oh',
+      `arene>${to} is keyed ${r.shortest[0].hops.map(h => h[0].id).join(', ')}`);
+  }
+  // and no Synthesis Trainer bench or problem offers it on bromobenzene
+  const P = E.prepare({ id: 'x', fam: SD.FAMILIES.benz, start: { g: 'aryl-halide' }, target: { g: 'phenol' } });
+  assert.notEqual(E.apply(P, P.start, snar).kind, 'ok', 'the trainer lets bromobenzene do SNAr');
+});
+
+test('synthesis: no bench opens on a molecule nothing works on', () => {
+  for(const id of Object.keys(SD.FAMILIES)){
+    const P = E.benchOf(id);
+    if(!P) continue;
+    assert.ok(E.movesFrom(P, P.start).length > 0, `${id}: the bench opens on ${P.start.mol.name} with an empty shelf`);
+  }
+  assert.equal(E.benchOf('C5yne').start.mol.name, 'pent-2-yne');
+  assert.equal(E.benchOf('C6yne').start.mol.name, 'hex-3-yne');
+});
+
+test('roadmap: the amine reagent leads with NH₃ on the map pill too', () => {
+  for(const id of ['acl-amide', 'est-amide', 'ald-redam', 'ket-redam']){
+    const e = D.edge(id), names = e.keys.map(k => D.reagent(k).name).join(', ');
+    assert.match(names, /NH₃/, `${id}: the pill reads "${names}"`);
+  }
+});
+
 test('roadmap: the help sheet counts what the tool really holds', () => {
   const src = readFileSync('ochem/assets/tools/reagent-roadmap.js', 'utf8');
   assert.match(src, /D\.NODES\.length[^\n]*groups[^\n]*D\.EDGES\.length[^\n]*reactions/,

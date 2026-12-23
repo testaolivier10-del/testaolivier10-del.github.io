@@ -108,7 +108,10 @@
        is ArCOOH, and cannot come back down as an alcohol that eliminates. */
     acyl:    { label: 'a carbonyl like', set: { me: 'H–C(=O)–', b2: 'RCH₂–C(=O)–', b1: 'R₂CH–C(=O)–', b0: 'R₃C–C(=O)–', ar: 'Ar–C(=O)–' } },
     // Radical bromination goes to the 3° C–H if there is one.
-    alkane:  { label: 'an alkane', set: { h3: 'with a 3° C–H', none3: 'with no 3° C–H' } }
+    alkane:  { label: 'an alkane', set: { h3: 'with a 3° C–H', none3: 'with no 3° C–H' } },
+    /* SNAr needs an electron-withdrawing group ortho or para to the halogen. Halogenating benzene, or a Sandmeyer
+       on the plain diazonium salt, makes a bare aryl halide, which SNAr cannot take (recheck ochem3, N1). */
+    arx:     { label: 'an aryl halide', set: { ar: 'Ar–X with no NO₂', ewg: 'Ar–X with NO₂ ortho or para' } }
   };
 
   /* ---- The groups -------------------------------------------------------- */
@@ -173,7 +176,7 @@
       dead: [ ['Friedel–Crafts', 'Fails: the nitrogen complexes the AlCl₃. Acetylate it first.'],
               ['HNO₃, H₂SO₄', 'Protonates the NH₂ to a meta director — a mixture. Acetylate, nitrate, then hydrolyze.'] ] },
     { id: 'diazonium',    band: 'ar', name: 'Aryl diazonium', short: 'Ar–N₂⁺', topic: 'diazonium-chemistry' },
-    { id: 'aryl-halide',  band: 'ar', name: 'Aryl halide',   short: 'Ar–X',    topic: 'nucleophilic-aromatic',
+    { id: 'aryl-halide',  band: 'ar', name: 'Aryl halide',   short: 'Ar–X',    topic: 'nucleophilic-aromatic', patterns: 'arx',
       dead: [ ['NaOH, NaCN (no activating group)', 'No Sₙ2 at an sp² carbon, and SNAr needs NO₂ ortho or para.'] ] },
     { id: 'phenol',       band: 'ar', name: 'Phenol',        short: 'Ar–OH',   topic: 'phenols' }
   ];
@@ -268,7 +271,7 @@
       does: 'Carboxylic acid + alcohol ⇌ ester + water. An equilibrium, driven with excess alcohol or by removing water.' },
     { id: 'ROH', fam: 'Acyl substitution', name: 'R′OH, pyridine', full: 'an alcohol as the nucleophile', aka: ['alcohol', 'alcoholysis'],
       does: 'Acid chloride → ester, irreversibly; pyridine takes up the HCl.' },
-    { id: 'amine', fam: 'Acyl substitution', name: 'R′NH₂ or R′₂NH', full: 'an amine as the nucleophile', aka: ['amine', 'ammonia', 'NH3', 'aminolysis'],
+    { id: 'amine', fam: 'Acyl substitution', name: 'NH₃, R′NH₂ or R′₂NH', full: 'an amine as the nucleophile', aka: ['amine', 'ammonia', 'NH3', 'aminolysis'],
       does: 'Acid chloride or ester → amide (two equivalents, or one plus pyridine, for an acid chloride). With NaBH₃CN, reductive amination of an aldehyde or ketone.' },
     { id: 'acylCl', fam: 'Acyl substitution', name: 'R′COCl, pyridine', full: 'an acid chloride as the reagent', aka: ['acid chloride', 'acyl chloride', 'acetyl chloride', 'acetic anhydride', 'acylation'],
       does: 'Acylates an alcohol (to an ester) or an amine (to an amide). Your molecule becomes the O- or N-side of the product.' },
@@ -857,6 +860,7 @@
     /* The ring. */
     { id: 'ar-halogenate', from: 'arene', to: 'aryl-halide', name: 'Halogenation',
       rx: ['Br₂, FeBr₃ (or Cl₂, FeCl₃)'], keys: ['Br2FeBr3'], kind: 'ring', topic: 'eas',
+      gives: ['ar'],
       ex: ['C₆H₆', 'C₆H₅Br'] },
     { id: 'ar-nitrate', from: 'arene', to: 'nitroarene', name: 'Nitration',
       rx: ['HNO₃, H₂SO₄'], keys: ['HNO3'], kind: 'ring', topic: 'eas',
@@ -911,6 +915,7 @@
       ex: ['C₆H₅NH₂', 'C₆H₅NHCOCH₃'] },
     { id: 'dz-halide', from: 'diazonium', to: 'aryl-halide', name: 'Sandmeyer and relatives',
       rx: ['CuBr or CuCl — KI for Ar–I — HBF₄, then heat for Ar–F'], keys: ['CuX', 'KI', 'HBF4'], kind: 'ring', topic: 'diazonium-chemistry',
+      gives: ['ar'],
       ex: ['C₆H₅N₂⁺', 'C₆H₅Br'] },
     { id: 'dz-cn', from: 'diazonium', to: 'nitrile', name: 'Sandmeyer cyanation',
       rx: ['CuCN'], keys: ['CuCN'], kind: 'cc', cc: '+1 C', topic: 'diazonium-chemistry',
@@ -927,10 +932,13 @@
     { id: 'arx-snar', from: 'aryl-halide', to: 'phenol', name: 'SNAr',
       rx: ['NaOH, heat'], keys: ['NaOH'], kind: 'ring', topic: 'nucleophilic-aromatic',
       sub: 'An electron-withdrawing group (NO₂) ortho or para to the halogen.',
+      needs: ['ewg'],
       ex: ['1-chloro-4-nitrobenzene', '4-nitrophenol'] },
     { id: 'arx-benzyne', from: 'aryl-halide', to: 'aniline', name: 'Benzyne',
       rx: ['NaNH₂, NH₃(l)'], keys: ['NaNH2'], kind: 'ring', topic: 'nucleophilic-aromatic',
       note: 'Elimination, then addition: on a substituted ring the NH₂ can land on either benzyne carbon, so expect isomers.',
+      // the course's way to an aniline is nitration, then reduction; a route keys that first (recheck ochem3, N1)
+      rank: 1,
       ex: ['C₆H₅Cl', 'C₆H₅NH₂'] },
     { id: 'arx-grig', from: 'aryl-halide', to: 'acid', name: 'Grignard + CO₂',
       rx: ['Mg, THF', 'CO₂', 'H₃O⁺'], keys: ['Mg', 'RMgX', 'CO2'], kind: 'cc', cc: '+1 C', topic: 'grignard-reagents',

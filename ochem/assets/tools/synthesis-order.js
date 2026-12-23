@@ -30,7 +30,7 @@
   };
   function acyl(rcocl, nm){ return { name: 'Friedel–Crafts acylation', rx: [rcocl + ', AlCl₃'], topic: 'eas', nm: nm }; }
   var A = {
-    COCH3: acyl('CH₃COCl'), COCH2CH3: acyl('CH₃CH₂COCl'), COCH2CH2CH3: acyl('CH₃CH₂CH₂COCl'), COC6H5: acyl('C₆H₅COCl')
+    COCH3: acyl('CH₃COCl'), COCH2CH3: acyl('CH₃CH₂COCl'), COCH2CH2CH3: acyl('CH₃CH₂CH₂COCl'), 'COCH(CH3)2': acyl('(CH₃)₂CHCOCl')
   };
 
   /* Two prefixes on benzene, in alphabetical order (IUPAC): the first takes locant 1. */
@@ -56,8 +56,9 @@
       name: function(x, pos){ return '1-(' + pos + '-' + XN[x] + 'phenyl)propan-1-one'; }, what: 'C=O' },
     { k: 'COCH2CH2CH3', step: A.COCH2CH2CH3, mono: { name: '1-phenylbutan-1-one', f: ring({ 0: 'COCH2CH2CH3' }) },
       name: function(x, pos){ return '1-(' + pos + '-' + XN[x] + 'phenyl)butan-1-one'; }, what: 'C=O' },
-    { k: 'COC6H5', step: A.COC6H5, mono: { name: 'benzophenone', f: ring({ 0: 'COC6H5' }) },
-      name: function(x, pos){ return pos + '-' + XN[x] + 'benzophenone'; }, what: 'C=O' }
+    // (the builder draws a substituent as a chain, so a second benzene ring, benzophenone, cannot be drawn)
+    { k: 'COCH(CH3)2', step: A['COCH(CH3)2'], mono: { name: '2-methyl-1-phenylpropan-1-one', f: ring({ 0: 'COCH(CH3)2' }) },
+      name: function(x, pos){ return '1-(' + pos + '-' + XN[x] + 'phenyl)-2-methylpropan-1-one'; }, what: 'C=O' }
   ];
   ['Br', 'Cl'].forEach(function(x){
     var xs = S[x], halo = m(x === 'Br' ? 'bromobenzene' : 'chlorobenzene', { 0: x });
@@ -111,8 +112,8 @@
       kn: function(X){ return '1-(3-' + X + 'phenyl)butan-1-one'; } },
     { name: '2-methyl-1-phenylpropan-1-one', sub: 'COCH(CH3)2', alk: 'CH2CH(CH3)2', pre: '(2-methylpropyl)', alkName: '(2-methylpropyl)benzene',
       kn: function(X){ return '1-(3-' + X + 'phenyl)-2-methylpropan-1-one'; } },
-    { name: 'benzophenone', sub: 'COC6H5', alk: 'CH2C6H5', pre: 'benzyl', alkName: 'diphenylmethane',
-      kn: function(X){ return '3-' + X + 'benzophenone'; } }
+    { name: '1-phenylpentan-1-one', sub: 'COCH2CH2CH2CH3', alk: 'CH2CH2CH2CH2CH3', pre: 'pentyl', alkName: 'pentylbenzene',
+      kn: function(X){ return '1-(3-' + X + 'phenyl)pentan-1-one'; } }
   ];
   KET.forEach(function(k, ki){
     var start = { name: k.name, f: k.f || ring({ 0: k.sub }) }, alkM = { name: k.alkName, f: ring({ 0: k.alk }) };

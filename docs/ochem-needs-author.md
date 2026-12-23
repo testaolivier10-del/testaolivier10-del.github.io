@@ -1543,4 +1543,6 @@ Both tools decide nothing of their own: every road, product, regio and stereo no
 8. **Routes out of an ether or an ester, and routes that cross skeletons** (a 2° halide to a 3° halide) have no one
    molecule that can walk them, so the route tab names those steps by their groups. About four routes in ten are
    like this; the other six are walked on a real molecule throughout.
-- **Status:** open (review fixes made 2026-12-23; these eight points are for a person).
+   Since the recheck: such a route is named by its groups throughout, never a real molecule followed by a step it
+   cannot take.
+- **Status:** open (review and recheck fixes made 2026-12-23; these eight points are for a person).

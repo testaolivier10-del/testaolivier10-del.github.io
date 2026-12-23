@@ -170,6 +170,7 @@
   var W = [];
   function add(id, s, rx, key, rivals, rule){ W.push({ id: id, s: s, rx: rx, key: key, rivals: rivals, rule: rule }); }
 
+  var ROOR_INNER = 'The course map draws HBr with ROOR only on a terminal or 1,1 alkene, but the radical addition works here too and puts the Br on the other carbon.';
   /* 1. Markovnikov against anti-Markovnikov: the five additions on alkenes with a choice of end. */
   [ ['propene', '2-bromopropane', '1-bromopropane', 'propan-2-ol', 'propan-1-ol', '2°'],
     ['but-1-ene', '2-bromobutane', '1-bromobutane', 'butan-2-ol', 'butan-1-ol', '2°'],
@@ -192,7 +193,7 @@
     ['1-methylcyclohexene', '1-bromo-1-methylcyclohexane', '1-bromo-2-methylcyclohexane', '1-methylcyclohexan-1-ol', 'trans-2-methylcyclohexan-1-ol']
   ].forEach(function(r){
     var s = r[0];
-    add('mk-hx-' + s, s, 'hx3', r[1], [[r[2], null]], 'Markovnikov: H⁺ adds to the CH end, leaving a 3° carbocation, and Br⁻ lands on it.');
+    add('mk-hx-' + s, s, 'hx3', r[1], [[r[2], 'roor', ROOR_INNER]], 'Markovnikov: H⁺ adds to the CH end, leaving a 3° carbocation, and Br⁻ lands on it.');
     add('mk-h3o-' + s, s, 'h3o3', r[3], [[r[4], 'bh32']], 'Markovnikov: the OH goes on the 3° carbon, where the carbocation was.');
     add('mk-oxy-' + s, s, 'oxy3', r[3], [[r[4], 'bh32']], 'Markovnikov, through the mercurinium ion: OH on the 3° carbon.');
     add('mk-bh3-' + s, s, 'bh32', r[4], [[r[3], 'oxy3']].concat(s === '1-methylcyclohexene' ? [['cis-2-methylcyclohexan-1-ol', null]] : []),
@@ -202,7 +203,7 @@
   // 1-phenylpropene: both carbons are CH; the ring decides
   add('mk-h3o-1-phenylpropene', '1-phenylpropene', 'h3o', '1-phenylpropan-1-ol', [['1-phenylpropan-2-ol', 'bh32']], 'Markovnikov: the benzylic carbocation is the stable one, so the OH goes next to the ring.');
   add('mk-oxy-1-phenylpropene', '1-phenylpropene', 'oxy', '1-phenylpropan-1-ol', [['1-phenylpropan-2-ol', 'bh32']], 'Markovnikov: water opens the mercurinium ion at the benzylic carbon.');
-  add('mk-hx-1-phenylpropene', '1-phenylpropene', 'hx', '(1-bromopropyl)benzene', [['(2-bromopropyl)benzene', null]], 'Markovnikov: Br⁻ lands on the benzylic carbocation.');
+  add('mk-hx-1-phenylpropene', '1-phenylpropene', 'hx', '(1-bromopropyl)benzene', [['(2-bromopropyl)benzene', 'roor', ROOR_INNER]], 'Markovnikov: Br⁻ lands on the benzylic carbocation.');
   add('mk-bh3-1-phenylpropene', '1-phenylpropene', 'bh32', '1-phenylpropan-2-ol', [['1-phenylpropan-1-ol', 'oxy']], 'Anti-Markovnikov: boron goes to C2, away from the ring, and the OH replaces it there.');
 
   /* 2. Terminal alkynes: HgSO₄ against R₂BH. */
@@ -283,7 +284,7 @@
     add('zh-eto-' + r[0], r[0], 'eto', r[1], [[r[2], 'tbuo']], 'Zaitsev: ethoxide is small, so it takes the inner H and the more substituted alkene forms.');
     add('zh-tbuo-' + r[0], r[0], 'tbuo', r[2], [[r[1], 'eto']], 'Hofmann: tert-butoxide is too big to reach the inner H, so it takes one from the CH₃.');
   });
-  add('zh-eto-2-bromobutane', '2-bromobutane', 'eto', 'but-2-ene', [['but-1-ene', null]], 'Zaitsev: the more substituted alkene.');
+  add('zh-eto-2-bromobutane', '2-bromobutane', 'eto', 'but-2-ene', [['but-1-ene', 'tbuo', 'KOC(CH₃)₃ shifts the mixture toward it; on a 2° halide it is still a mixture, so it is no clean way to the terminal alkene.']], 'Zaitsev: the more substituted alkene.');
   [ ['butan-2-amine', 'but-1-ene', 'but-2-ene'], ['pentan-2-amine', 'pent-1-ene', 'pent-2-ene'], ['3-methylbutan-2-amine', '3-methylbut-1-ene', '2-methylbut-2-ene'] ].forEach(function(r){
     add('zh-hof-' + r[0], r[0], 'hof', r[1], [[r[2], null]], 'Hofmann: the trimethylammonium leaving group is huge, so the base takes an H from the CH₃ and the less substituted alkene forms.');
   });
@@ -356,12 +357,12 @@
                      { s: fm('C3', 'propyne'), w: 'CH₃CH₂Br', p: { name: 'pent-2-yne', f: 'CH3C#CCH2CH3' }, rc: 2 }],
     'oh-ether.alcohol-1': [{ s: fm('C4', 'butan-1-ol'), w: 'CH₃I', p: { name: '1-methoxybutane', f: 'CH3CH2CH2CH2OCH3' }, rc: 1 }],
     'oh-ether.alcohol-2': [{ s: fm('C4', 'butan-2-ol'), w: 'CH₃I', p: { name: '2-methoxybutane', f: 'CH3CH(OCH3)CH2CH3' }, rc: 1 }],
-    'oh-ether.alcohol-3': [{ s: fm('iC4', '2-methylpropan-2-ol (tert-butyl alcohol)'), w: 'CH₃I', p: { name: '2-methoxy-2-methylpropane', f: '(CH3)3COCH3' }, rc: 1 }],
+    'oh-ether.alcohol-3': [{ s: fm('iC4', '2-methylpropan-2-ol (tert-butyl alcohol)'), w: 'CH₃I', p: { name: '2-methoxy-2-methylpropane', f: 'CH3OC(CH3)3' }, rc: 1 }],
     'oh-ester.alcohol-1': [{ s: fm('C4', 'butan-1-ol'), w: 'CH₃COCl', p: { name: 'butyl acetate', f: 'CH3COOCH2CH2CH2CH3' }, rc: 2 }],
     'oh-ester.alcohol-2': [{ s: fm('C4', 'butan-2-ol'), w: 'CH₃COCl', p: { name: 'butan-2-yl acetate', f: 'CH3COOCH(CH3)CH2CH3' }, rc: 2 }],
     'oh3-ester': [{ s: fm('iC4', '2-methylpropan-2-ol (tert-butyl alcohol)'), w: 'CH₃COCl', p: { name: 'tert-butyl acetate', f: 'CH3COOC(CH3)3' }, rc: 2 }],
     'ether-cleave-1': [{ s: { g: 'ether', name: '1-methoxypropane', f: 'CH3CH2CH2OCH3' }, w: 'HI', p: { name: '1-iodopropane and iodomethane', f: 'CH3CH2CH2I', f2: 'CH3I' }, rc: 0 }],
-    'ether-cleave-3': [{ s: { g: 'ether', name: '2-methoxy-2-methylpropane', f: '(CH3)3COCH3' }, w: 'HI', p: { name: '2-iodo-2-methylpropane and methanol', f: '(CH3)3CI', f2: 'CH3OH' }, rc: 0 }],
+    'ether-cleave-3': [{ s: { g: 'ether', name: '2-methoxy-2-methylpropane', f: 'CH3OC(CH3)3' }, w: 'HI', p: { name: '2-iodo-2-methylpropane and methanol', f: '(CH3)3CI', f2: 'CH3OH' }, rc: 0 }],
     'epox-grig-2': [{ s: fm('C4', '2,3-dimethyloxirane'), w: 'CH₃MgBr', p: { name: '3-methylbutan-2-ol', f: '(CH3)2CHCH(OH)CH3' }, rc: 1 },
                     { s: fm('C3', '2-methyloxirane'), w: 'CH₃MgBr', p: { name: 'butan-2-ol', f: 'CH3CH(OH)CH2CH3' }, rc: 1 }],
     'epox-grig-3': [{ s: fm('iC4', '2,2-dimethyloxirane'), w: 'CH₃MgBr', p: { name: '2-methylbutan-2-ol', f: 'CH3C(OH)(CH3)CH2CH3' }, rc: 1 }],
@@ -387,7 +388,7 @@
     'est-dibal': [{ s: ETB, p: { name: 'butanal', f: 'CH3CH2CH2CHO' }, by: 'and ethanol', rc: 0, lost: 2 }],
     'est-amide': [{ s: ETB, w: 'NH₃', p: { name: 'butanamide', f: 'CH3CH2CH2CONH2' }, by: 'and ethanol', rc: 0, lost: 2 }],
     // bromobenzene has no nitro group, so SNAr is drawn where it works
-    'arx-snar': [{ s: { g: 'aryl-halide', name: '1-bromo-4-nitrobenzene', f: { n: 6, aromatic: true, subs: { 0: 'NO2', 3: 'Br' } } },
+    'arx-snar': [{ s: { g: 'aryl-halide', p: 'ewg', name: '1-bromo-4-nitrobenzene', f: { n: 6, aromatic: true, subs: { 0: 'NO2', 3: 'Br' } } },
       p: { name: '4-nitrophenol', f: { n: 6, aromatic: true, subs: { 0: 'NO2', 3: 'OH' } } }, rc: 0 }],
     'est-grig': [{ s: ETB, w: 'CH₃MgBr', p: { name: '2-methylpentan-2-ol', f: '(CH3)2C(OH)CH2CH2CH3' }, by: 'and ethanol', rc: 2, lost: 2 }],
     'nit-grig': [{ s: fm('C4', 'butanenitrile'), w: 'CH₃MgBr', p: { name: 'pentan-2-one', f: 'CH3COCH2CH2CH3' }, rc: 1 },

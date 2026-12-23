@@ -212,6 +212,8 @@
       r.hops.forEach(function(h){
         if(h.every(function(e){ return e.cc; })) c += 10;
         if(h.every(function(e){ return e.needs || e.sub; })) c += 1;
+        // a road the course teaches as the second way there (`rank`) is shown after the first
+        if(h.every(function(e){ return e.rank; })) c += h[0].rank;
       });
       return c;
     }
@@ -590,7 +592,9 @@
           best = { fam: fam, mols: mols, steps: steps, drawn: drawn };
       })(sd.fam, sd.m);
     });
-    if(!best) best = { fam: null, mols: [generic(r.nodes[0])], steps: [], drawn: 0 };
+    /* No molecule walks the whole route: every step is named by its group, never a real molecule followed by a
+       step it cannot take ("butane → Br₂, hν → 3° alkyl halide"; recheck ochem3, M2). */
+    if(!best || best.steps.length < r.hops.length) best = { fam: null, mols: [generic(r.nodes[0])], steps: [], drawn: 0 };
     var out = { fam: best.fam, mols: best.mols.slice(), edges: [], w: [], by: [], full: best.steps.length === r.hops.length };
     for(var i = 0; i < r.hops.length; i++){
       var st = best.steps[i];
@@ -1160,7 +1164,7 @@
       return '<p><b>' + esc(e.name) + '.</b> ' + esc(q.rule || whyText(e) || '') + '</p>' +
         '<p class="rr2-why__rx">' + esc(q.step.mol.name) + ' + <span class="rr-rx">' + rxHtml(e) + '</span> &rarr; <b>' + esc(q.step.prod.name) + '</b></p>' +
         '<ul class="rr2-why__list">' + q.options.filter(function(o){ return !o.right; }).map(function(o){
-          return '<li>' + esc(o.text) + ': ' + (o.from ? 'what ' + esc(o.from) + ' gives (' + esc(lc(o.why)) + ').' : esc(o.note)) + '</li>';
+          return '<li>' + esc(o.text) + ': ' + (o.from ? 'what ' + esc(o.from) + ' gives (' + esc(lc(o.why)) + ').' + (o.note ? ' ' + esc(o.note) : '') : esc(o.note)) + '</li>';
         }).join('') + '</ul>' + notes(e) + topicLink(e.topic);
     }
     var out = '<p><b>' + esc(e.name) + '.</b> ' + esc(whyText(e) || '') + '</p>' +

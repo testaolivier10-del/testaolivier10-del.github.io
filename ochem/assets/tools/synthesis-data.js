@@ -36,6 +36,9 @@
      The first entry that fits is the molecule. Entries with `via` come
      first, so the exception wins over the rule.
 
+   `benchStart` names the group the Explore bench opens on, where the first
+   group with a drawing would leave nothing on the shelf (pentane).
+
    `ban` names reactions that the graph allows for a general group but that
    this skeleton cannot do, each with the reason a student is given:
    cyclohexene has no room for a C≡C, and bromobenzene has no nitro group
@@ -168,7 +171,7 @@
     { g: 'nitroarene', name: 'nitrobenzene', f: 'nitrobenzene' },
     { g: 'aniline', name: 'aniline', f: 'aniline' },
     { g: 'diazonium', name: 'benzenediazonium chloride', text: 'C₆H₅–N₂⁺ Cl⁻' },
-    { g: 'aryl-halide', name: 'bromobenzene', f: { n: 6, aromatic: true, subs: { 0: 'Br' } } },
+    { g: 'aryl-halide', p: 'ar', name: 'bromobenzene', f: { n: 6, aromatic: true, subs: { 0: 'Br' } } },
     { g: 'phenol', name: 'phenol', f: 'phenol' },
     { g: 'amide', join: ['anl-acyl'], name: 'acetanilide', f: { n: 6, aromatic: true, subs: { 0: 'NHCOCH3' } } },
     { g: 'ether', join: ['phl-ether'], name: 'anisole (with CH₃I)', f: 'anisole' }
@@ -223,7 +226,7 @@
     { g: 'alkene', p: '12', name: '1-phenylpropene', f: { n: 6, aromatic: true, subs: { 0: 'CH=CHCH3' } } }
   ]};
 
-  F.C5yne = { id: 'C5yne', name: 'pentane skeleton', mols: [
+  F.C5yne = { id: 'C5yne', benchStart: 'alkyne', name: 'pentane skeleton', mols: [
     { g: 'alkyne', p: 'internal', name: 'pent-2-yne', f: 'CH3C#CCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-lindlar'], name: 'cis-pent-2-ene', stereo: 'cis', f: 'CH3CH=CHCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-na'], name: 'trans-pent-2-ene', stereo: 'trans', f: 'CH3CH=CHCH2CH3' },
@@ -231,7 +234,7 @@
     { g: 'ketone', name: 'pentan-2-one and pentan-3-one (a mixture)', f: 'CH3COCH2CH2CH3', f2: 'CH3CH2COCH2CH3' }
   ]};
 
-  F.C6yne = { id: 'C6yne', name: 'hexane skeleton', mols: [
+  F.C6yne = { id: 'C6yne', benchStart: 'alkyne', name: 'hexane skeleton', mols: [
     { g: 'alkyne', p: 'internal', name: 'hex-3-yne', f: 'CH3CH2C#CCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-lindlar'], name: 'cis-hex-3-ene', stereo: 'cis', f: 'CH3CH2CH=CHCH2CH3' },
     { g: 'alkene', p: '12', via: ['yne-na'], name: 'trans-hex-3-ene', stereo: 'trans', f: 'CH3CH2CH=CHCH2CH3' },

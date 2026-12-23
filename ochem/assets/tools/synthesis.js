@@ -970,11 +970,20 @@
     if(BENCH[famId]) return BENCH[famId];
     var fam = SD.FAMILIES[famId];
     if(!fam) return null;
-    var g = null;
-    FAM_START.forEach(function(id){ if(!g && fam.mols.some(function(m){ return m.g === id && m.f && !m.via && !m.after; })) g = id; });
-    if(!g){ var m0 = fam.mols.filter(function(m){ return m.f && !m.via && !m.after; })[0]; g = m0 ? m0.g : fam.mols[0].g; }
-    var mol = fam.mols.filter(function(m){ return m.g === g && !m.via && !m.after; })[0];
-    var P = prepare({ id: 'bench~' + famId, fam: fam, start: { g: g, p: mol && mol.p }, target: { g: g, p: mol && mol.p } });
+    /* The bench opens on a molecule that something works on: the family's own `benchStart`, else the first group of
+       FAM_START with a drawn molecule and at least one move (pentane and hexane had none; recheck ochem3, N2). */
+    var order = (fam.benchStart ? [fam.benchStart] : []).concat(FAM_START)
+      .concat(fam.mols.map(function(m){ return m.g; }));
+    var P = null, first = null;
+    for(var i = 0; i < order.length; i++){
+      var g = order[i];
+      var mol = fam.mols.filter(function(m){ return m.g === g && m.f && !m.via && !m.after && !m.join; })[0];
+      if(!mol) continue;
+      var Q = prepare({ id: 'bench~' + famId, fam: fam, start: { g: g, p: mol.p }, target: { g: g, p: mol.p } });
+      if(!first) first = Q;
+      if(movesFrom(Q, Q.start).length){ P = Q; break; }
+    }
+    P = P || first;
     BENCH[famId] = P;
     return P;
   }
@@ -1372,6 +1381,8 @@
     return '<div class="sy2-q__m">' + (structSvg(m, m.name) || '<span class="tformula">' + esc(m.text || '') + '</span>') +
       '<span class="sy2-q__nm">' + (label ? '<span class="sy2-q__k">' + esc(label) + '</span> ' : '') + esc(m.name) + '</span></div>';
   }
+  // a step's reagents on one numbered arrow: "1. KMnO₄, HO⁻, heat; then H₃O⁺", never "1. 1. …"
+  function oneRx(e){ return undash(e.rx.join('; then ')); }
   function oArrow(t){
     return '<div class="sy2-q__arrow"><span class="sy2-q__rx">' + t + '</span>' +
       '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h72M68 2.5 76 7l-8 4.5"/></svg></div>';
@@ -1385,9 +1396,9 @@
     var html = '<div class="sy2-q' + (got ? ' is-done' : '') + '"><div class="sy2-q__row">' + oMol(q.start, 'Start:') + oArrow('1. ? &nbsp; 2. ?') + oMol(q.target, 'Make:') + '</div>';
     if(got){
       html += '<p class="sy2-q__h is-good">' + esc(rxText(q.first.e)) + ' first</p><div class="sy2-q__row is-made">' +
-        oArrow('1. ' + esc(rxText(q.first.e))) + oMol(q.first.next.mol) + oArrow('2. ' + esc(rxText(q.second.e))) + oMol(q.target) + '</div>' +
+        oArrow('1. ' + esc(oneRx(q.first.e))) + oMol(q.first.next.mol) + oArrow('2. ' + esc(oneRx(q.second.e))) + oMol(q.target) + '</div>' +
         '<p class="sy2-q__h is-bad">' + esc(rxText(q.second.e)) + ' first</p><div class="sy2-q__row is-made is-wrongway">' +
-        oArrow('1. ' + esc(rxText(q.second.e))) + oMol(q.wrong.mid) + oArrow('2. ' + esc(rxText(q.first.e))) + oMol(q.wrong.end) + '</div>';
+        oArrow('1. ' + esc(oneRx(q.second.e))) + oMol(q.wrong.mid) + oArrow('2. ' + esc(oneRx(q.first.e))) + oMol(q.wrong.end) + '</div>';
     }
     stages.order.innerHTML = html + '</div>';
     var host = chipHost.order;
@@ -1483,6 +1494,7 @@
   }
   window.OchemSynthesisEngine.reason = reason;
   window.OchemSynthesisEngine.structSvg = structSvg;
+  window.OchemSynthesisEngine.benchOf = benchOf;
 
   if(!live) return;
 

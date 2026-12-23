@@ -102,6 +102,19 @@ molecule for a group, the group's own name is used and no question is built from
 - **The tBuOK example (should fix 7).** `rx1-ether`'s example halide is CH₃I, which tert-butoxide really
   substitutes.
 
+## Recheck fixes (2026-12-23)
+The recheck (review file, "Recheck (2026-12-23)") passed M3, M4, M6, M7 and found one class left in M1, M2 and M5:
+- M1: 2-methoxy-2-methylpropane is written `CH3OC(CH3)3`; a new test runs a valence check over every formula
+  either tool draws (over 800).
+- M2: when no molecule walks a route all the way, every step is named by its group (tested over every route).
+- M5: the reagent `amine` is "NH₃, R′NH₂ or R′₂NH", so the pills and the route's cause line lead with NH₃ too.
+- Which way: the three inner-alkene HBr rivals name HBr, ROOR, and 2-bromobutane's but-1-ene names KOC(CH₃)₃; a
+  test refuses "No reagent in this course gives it" where another item shows a reagent making it.
+- N1: an aryl halide carries a pattern (`ar` or `ewg`); SNAr needs `ewg`, which bromination and the Sandmeyer never
+  give, and the benzyne road ranks second, so benzene → phenol and → anisole are keyed nitrate → reduce →
+  diazotize → H₂O.
+- Minors: the Amine card's formula wraps inside the card at 1440; names in the question cards wrap rather than clip.
+
 ## Practice depth (counted by `scripts/test/ochem-roadmap-v2.test.mjs`)
 | Part | Pool | Distinct answers |
 | --- | ---: | ---: |

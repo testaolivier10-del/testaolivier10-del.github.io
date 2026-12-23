@@ -73,16 +73,24 @@ both tools read the same families, so M3, M4, M5 and M7 are fixed in `synthesis-
 - **Which order? at 1440 (should fix 8).** Before the pick the question is centered on the stage; after it, both
   orders are drawn, the one that works first.
 
+## Recheck fixes (2026-12-23)
+- The pentane and hexane benches open on pent-2-yne and hex-3-yne (`benchStart` on the family); no bench opens on
+  a molecule with an empty shelf (tested on every family).
+- Which order: a two-step reagent reads "1. KMnO₄, HO⁻, heat; then H₃O⁺", and names wrap at 390 instead of
+  clipping. The eight benzophenone problems drew the second ring as a chain (the builder has no phenyl
+  substituent), so they are replaced by isobutyrophenone and valerophenone ones: still 104.
+- The generated pool is 789 problems (the table above says so).
+
 ## Practice depth (counted by `scripts/test/ochem-roadmap-v2.test.mjs`)
 | Part | Pool | Notes |
 | --- | ---: | --- |
-| Forward | 36 curated problems + **795 generated**, 2 to 5 steps, on every one of the families' skeletons | 92 distinct targets; the old generator used six skeletons and 2 to 4 steps |
+| Forward | 36 curated problems + **789 generated**, 2 to 5 steps, on every one of the families' skeletons | 92 distinct targets; the old generator used six skeletons and 2 to 4 steps |
 | Backward | the same pool, from the target | |
 | Which order? (new) | **104** pairs where both orders are real reactions and only one makes the target | 10 first reagents, 5 kinds of trap |
 | Quiz | unchanged (the best first step of a curated problem) | |
 
 Every generated problem is proved on the roadmap's own router before it joins the pool, and the test replays all
-795 of them: the shortest route arrives, the step count matches, and the start and target are real drawn molecules.
+789 of them: the shortest route arrives, the step count matches, and the start and target are real drawn molecules.
 "Which order?" is written in `synthesis-order.js` rather than generated: every pair is two reagents that both
 react with the start, where only one order makes the target, for a reason the course teaches (which group directs
 the next one). The wrong order is drawn step by step with what it really makes, never a bare "wrong".
@@ -93,7 +101,7 @@ the next one). The wrong order is drawn step by step with what it really makes, 
 2. Which order? is a new kind: ordering is where a real synthesis goes wrong. Since the review (2026-12-23) its
    problems are written, not generated: a generated pair could only be "the other reagent does nothing here",
    which is a recognition drill, and the ordering traps a course really teaches are the directing-group ones.
-3. The generated pool now covers every skeleton in `synthesis-data.js` (795 problems, up from the six skeletons'
+3. The generated pool now covers every skeleton in `synthesis-data.js` (789 problems since the 2026-12-23 review fixes, up from the six skeletons'
    handful) and runs to five steps. It is built once, after the first picture is on screen, never before it.
 4. The problem list with its chapter filter moved into "?" and shows only in Forward and Backward.
 5. The bench offers no C–C step (`cc: []`): on one skeleton the question is which functional group comes next, and
