@@ -89,7 +89,7 @@
 
   /* ------------------------------------------------------------ goods */
   var GOODS = {
-    necessity: [{ g: 'bus passes', e: 0.4 }, { g: 'store-brand rice', e: 0.2 }, { g: 'electricity', e: 0.5 }, { g: 'haircuts', e: 0.6 }],
+    necessity: [{ g: 'toothpaste', e: 0.4 }, { g: 'milk', e: 0.2 }, { g: 'electricity', e: 0.5 }, { g: 'haircuts', e: 0.6 }],
     luxury: [{ g: 'boat rentals', e: 2 }, { g: 'concert tickets', e: 1.5 }, { g: 'restaurant meals', e: 1.6 }, { g: 'ski trips', e: 2.5 }],
     inferior: [{ g: 'instant noodles', e: -0.5 }, { g: 'used textbooks', e: -0.4 }, { g: 'bus rides', e: -0.6 }, { g: 'canned beans', e: -0.8 }],
     substitute: [{ x: 'tea', y: 'coffee', e: 0.6, p: 4 }, { x: 'scooter rentals', y: 'bike rentals', e: 1.2, p: 20 }, { x: 'butter', y: 'margarine', e: 0.8, p: 4 }, { x: 'train tickets', y: 'bus tickets', e: 0.4, p: 10 }],
@@ -124,7 +124,7 @@
       numStep('e', 'The price elasticity of demand, |Ed|.', A.e, [
         { value: R6(1 / A.e), why: 'Upside down: elasticity is the percent change in quantity divided by the percent change in price.' },
         { value: -A.e, why: 'Price elasticity of demand is reported as an absolute value: drop the minus sign, which only says price and quantity move in opposite directions.' },
-        { value: B.e, why: 'That is ' + other + ' value. This problem uses ' + (mid ? 'the midpoint method.' : 'the starting values.') }
+        { value: B.e, why: 'That is the elasticity by ' + (mid ? 'the starting values' : 'the midpoint method') + '. This problem uses ' + (mid ? 'the midpoint method.' : 'the starting values.') }
       ], '3.A'),
       choice('class', 'So between these two prices, demand is:', cls.options, cls.correct, cls.why, '2.B')
     ];
@@ -306,20 +306,21 @@
   /* -------------------------------------------- type: determinants (tools v2: real goods) */
   /* Two real goods that differ in one determinant of price elasticity of demand: which is more elastic, which
      determinant explains it, then a percent change from a given |Ed|. The wrong determinant options are things that
-     do not decide demand elasticity at all (production cost, the number of sellers, supply, weight), so no wrong
+     do not decide demand elasticity at all (production cost, factory hours, supply, weight; review fix M6 took out the number of sellers, which is the substitutes determinant), so no wrong
      option can be argued; the needs-author doc lists the pairs. */
   var DET = {
     subs: { name: 'How many close substitutes it has', pairs: [['one brand of bottled water', 'drinking water'], ['one brand of jeans', 'clothing'], ['gasoline at one station on a busy street', 'gasoline'], ['one brand of toothpaste', 'toothpaste'], ['one airline’s flights on a route many airlines fly', 'air travel'], ['one pizza place’s pizza', 'food']] },
     need: { name: 'Whether it is a necessity or a luxury', pairs: [['designer handbags', 'insulin'], ['concert tickets', 'electricity for a home'], ['cruise vacations', 'heart medicine'], ['sports cars', 'baby formula'], ['fine jewelry', 'tap water']] },
-    budget: { name: 'How large a share of the budget it takes', pairs: [['new cars', 'table salt'], ['a year of apartment rent', 'toothpicks'], ['home furniture sets', 'matches'], ['big-screen TVs', 'shoelaces']] },
-    time: { name: 'How much time buyers have to adjust', pairs: [['gasoline over five years', 'gasoline in the week after a price jump'], ['electricity over ten years', 'electricity this month'], ['heating oil over a decade', 'heating oil this winter'], ['bus rides over several years', 'bus rides tomorrow']] }
+    budget: { name: 'How large a share of the budget it takes', pairs: [['new cars', 'table salt'], ['kitchen remodels', 'toothpicks'], ['home furniture sets', 'matches'], ['big-screen TVs', 'shoelaces']] },
+    time: { name: 'How much time buyers have to adjust', pairs: [['gasoline over five years', 'gasoline in the week after a price jump', 'buy cars that use less fuel, carpool or move closer to work'], ['electricity over ten years', 'electricity this month', 'buy efficient appliances, add insulation or put in solar panels'], ['heating oil over a decade', 'heating oil this winter', 'switch to a gas or electric furnace and insulate the house'], ['bus rides over several years', 'bus rides tomorrow', 'buy a bike or a car, or move closer to work or school']] }
   };
-  var NOT_DET = ['How much it costs the sellers to produce it', 'How many different firms sell it today', 'How steep the supply curve for it is', 'How heavy it is to ship', 'How far it travels from the factory', 'How many workers it takes to make it'];
+  var NOT_DET = ['How much it costs the sellers to produce it', 'How many hours a day its factory runs', 'How steep the supply curve for it is', 'How heavy it is to ship', 'How far it travels from the factory', 'How many workers it takes to make it'];
   function genDeterminants(r, ctx){
     var keys = Object.keys(DET), dk = r.pick(keys), d = DET[dk], pair = r.pick(d.pairs), el = pair[0], inel = pair[1], first = r() < 0.5;
     var A = first ? el : inel, B = first ? inel : el;
-    var o1 = [[cap(el), 'Right: ' + cap(el) + ' ' + (dk === 'subs' ? 'has many close substitutes, so buyers switch when its price rises.' : dk === 'need' ? 'is a luxury: buyers can do without it.' : dk === 'budget' ? 'takes a large share of the budget, so a price rise hurts and buyers cut back.' : 'gives buyers time to adjust: new cars, other fuels, moving closer.')],
-      [cap(inel), cap(inel) + ' ' + (dk === 'subs' ? 'is the broad market, with few substitutes; one brand has many.' : dk === 'need' ? 'is a necessity: buyers keep buying when its price rises.' : dk === 'budget' ? 'is a tiny share of the budget, so a price rise barely matters.' : 'leaves no time to adjust, so buyers keep buying.')],
+    // the whys name the good, then the reason in brackets, so no verb has to agree with a plural name (review should fix 6)
+    var o1 = [[cap(el), 'Right: ' + cap(el) + ' ' + (dk === 'subs' ? '(many close substitutes): buyers switch when its price rises.' : dk === 'need' ? '(a luxury): buyers can go without when the price rises.' : dk === 'budget' ? '(a large share of the budget): a price rise hurts, so buyers cut back.' : '(time to adjust): buyers can ' + pair[2] + '.')],
+      [cap(inel), cap(inel) + ' ' + (dk === 'subs' ? '(the broad market): few substitutes; one brand has many.' : dk === 'need' ? '(a necessity): buyers keep buying when the price rises.' : dk === 'budget' ? '(a tiny share of the budget): a price rise barely matters.' : '(no time to adjust): buyers keep buying.')],
       ['Both are equally elastic', 'They differ in ' + d.name.toLowerCase().replace(/^how /, 'how ').replace(/^whether /, 'whether ') + ', so their elasticities differ.']];
     var c1 = deal(r, o1);
     var wrong = M.shuffle(r, NOT_DET.slice()).slice(0, 3);

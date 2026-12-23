@@ -114,6 +114,19 @@ keep), so no action word repeats (with four, "Raise" came twice and the reverse 
   `check-tool-use` with a local copy listing the three pages (each reports frame v2, nothing under automation; the
   shipped script unchanged and passing); `check-legibility` on the three pages (clean).
 
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/micro1-review-2026-12-23.md`.
+- M6: "How many different firms sell it today" is replaced by "How many hours a day its factory runs" (never a demand
+  determinant). M7: "a year of apartment rent" against toothpicks is replaced by kitchen remodels against toothpicks.
+- Should 5: each time pair names its own adjustments (gasoline: cars that use less fuel, carpools, moving closer;
+  electricity: efficient appliances, insulation, solar panels; heating oil: another furnace, insulation; bus rides: a
+  bike or a car, moving closer). Should 6: the whys put the reason in brackets after the good, so no verb agrees with a
+  plural name. Should 7: necessities are toothpaste and milk (bus passes and store-brand rice went). Should 8: "D as
+  steep as S". Should 9: the coefficient's mistake line names the other method ("the elasticity by the midpoint method").
+- The depth test deals 1,500 determinants problems and fails on any wrong option about firms, sellers, substitutes,
+  need, budget, time or income, and on a budget pair whose elastic good is a necessity.
+
 ## Not done, and what I am not happy with
 - The goods icons are small drawings; the shelf has seven goods, not a full store.
 - The queue and the basket count in fives (said on the picture and in "?").

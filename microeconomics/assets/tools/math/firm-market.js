@@ -59,9 +59,9 @@
 
   /* ------------------------------------------------------------ helpers */
   var GOODS = [
-    { what: 'tomatoes', one: 'crate of tomatoes', unit: 'crates' }, { what: 'wheat', one: 'bushel of wheat', unit: 'bushels' },
+    { what: 'tomatoes', one: 'crate of tomatoes', unit: 'crates' }, { what: 'wheat', one: 'bushel of wheat', unit: 'bushels', mass: true },
     { what: 'plain T-shirts', one: 'T-shirt', unit: 'T-shirts' }, { what: 'paper clips', one: 'box of paper clips', unit: 'boxes' },
-    { what: 'eggs', one: 'dozen eggs', unit: 'dozens' }, { what: 'copper wire', one: 'spool of wire', unit: 'spools' }
+    { what: 'eggs', one: 'dozen eggs', unit: 'dozens' }, { what: 'copper wire', one: 'spool of wire', unit: 'spools', mass: true }
   ];
   var MONO = [
     { who: 'the only water utility in a valley town', unit: 'thousand gallons', one: 'thousand gallons' },
@@ -150,7 +150,7 @@
     var q = r.pick([20, 40, 50, 80, 100]), atc = r.int(10, 30), P, avc;
     if(cse === 'profit'){ P = atc + r.int(2, 6); avc = atc - r.int(3, 6); }
     else if(cse === 'loss'){ avc = atc - r.int(4, 8); P = avc + r.int(1, atc - avc - 1); }
-    else { avc = atc - r.int(3, 6); P = avc - r.int(1, 3); }
+    else { avc = atc - r.int(3, 6); P = avc - r.int(1, 3); if(avc - P === atc - avc) P = avc - 2; } // (P − AVC) × q never equals −TFC, so both keep their mistake lines
     var tfc = ev('mul', ev('sub', atc, avc), q), prof = ev('unitProfit', P, atc, q);
     var lossShut = ev('neg', tfc);
     // The pc graph's price stays above min AVC within its steps, so a shut-down case is
@@ -166,14 +166,14 @@
     ];
     return {
       type: 'shutdown', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>A perfectly competitive firm sells ' + g.what + ' at the market price of <b>' + m0(P) + '</b>. At its profit-maximizing output, <b>' + q + ' ' + g.unit + '</b>, its average total cost is <b>' + m0(atc) + '</b> and its average variable cost is <b>' + m0(avc) + '</b>.</p>',
+      text: '<p>A perfectly competitive firm sells ' + g.what + ' at the market price of <b>' + m0(P) + '</b>. At the output where P = MC, <b>' + q + ' ' + g.unit + '</b>, its average total cost is <b>' + m0(atc) + '</b> and its average variable cost is <b>' + m0(avc) + '</b>.</p>',
       figure: { table: tableHtml(['Measure', 'Value'], [['Price (P = MR)', m0(P)], ['Output (q)', String(q)], ['ATC at q', m0(atc)], ['AVC at q', m0(avc)]], 'The firm at its output where P = MC') },
       steps: [
-        num('profit', 'What is the firm’s economic profit (a loss is negative)?', prof, [
+        num('profit', cse === 'shut' ? 'If it produces those ' + q + ' ' + g.unit + ', what is its economic profit (a loss is negative)?' : 'What is the firm’s economic profit (a loss is negative)?', prof, [
           { value: ev('neg', prof), why: 'Check the sign: profit = (P − ATC) × q, negative when P is below ATC.' },
           { value: ev('unitProfit', P, avc, q), why: 'That uses AVC. Economic profit compares P with ATC, which includes the fixed cost: (P − ATC) × q.' },
           { value: ev('sub', P, atc), why: 'That is the profit per unit. Multiply by the output, ' + q + '.' }
-        ], 0, '2.B', { unit: 'dollars', hint: 'Profit = (P − ATC) × q.' }),
+        ].concat(cse === 'shut' ? [{ value: lossShut, why: 'That is what it earns if it shuts down (−TFC), and that is what it should do. This step asks what it earns if it produces ' + q + ': (P − ATC) × q.' }] : []), 0, '2.B', { unit: 'dollars', hint: 'Profit = (P − ATC) × q.' }),
         num('tfc', 'What is the firm’s total fixed cost? (ATC − AVC is the average fixed cost.)', tfc, [{ value: ev('sub', atc, avc), why: 'That is AFC, the fixed cost per unit. Multiply by the output for the total fixed cost.' }], 0, '2.B', { unit: 'dollars' }),
         choice('decide', 'What should the firm do in the short run?', opts, ci, why, '2.A', { fixed: true }),
         cse === 'shut' ? graphStep('graph', 'On a firm’s cost curves, tap the point below which the firm shuts down.', spec, '4.A', 'The shutdown point is the minimum of AVC, where MC crosses AVC: below that price the firm makes nothing.')
@@ -183,7 +183,7 @@
       solution: [
         'Profit = (P − ATC) × q = (' + m0(P) + ' − ' + m0(atc) + ') × ' + q + ' = ' + m0(prof) + '.',
         'TFC = (ATC − AVC) × q = (' + m0(atc) + ' − ' + m0(avc) + ') × ' + q + ' = ' + m0(tfc) + '.',
-        ci === 0 ? 'P is above ATC: keep producing and earn the profit.' : ci === 1 ? 'P is between AVC and ATC: producing loses ' + m0(-prof) + ', less than the ' + m0(tfc) + ' lost by shutting down. Keep producing in the short run.' : 'P is below AVC: producing loses ' + m0(-prof) + ', more than the fixed cost of ' + m0(tfc) + '. Shut down (loss ' + m0(lossShut) + ').'
+        ci === 0 ? 'P is above ATC: keep producing and earn the profit.' : ci === 1 ? 'P is between AVC and ATC: producing loses ' + m0(-prof) + ', less than the ' + m0(tfc) + ' lost by shutting down. Keep producing in the short run.' : 'P is below AVC: producing ' + q + ' would lose ' + m0(-prof) + ', more than the fixed cost of ' + m0(tfc) + '. Shut down: output 0, loss ' + m0(lossShut) + ' (−TFC).'
       ],
       answer: { P: P, q: q, atc: atc, avc: avc, profit: prof, tfc: tfc, decide: cse }
     };
@@ -193,15 +193,15 @@
   /* Tools v2 depth pass (docs/tools-v2-apmicro-firm-market-brief.md): sixteen causes (eight each way) over twelve
      goods, and every option has two or three wordings of different lengths, picked per problem, so the key is not
      told by its length (the depth test caps the only longest and only shortest key at 40%). */
-  var LR_GOODS = GOODS.concat([{ what: 'blueberries' }, { what: 'cotton socks' }, { what: 'clay bricks' }, { what: 'cut flowers' }, { what: 'honey' }, { what: 'potatoes' }]);
-  var LR_UP = ['A popular health report says %g% are good for you, and buyers want more of them at every price.', 'Incomes rise and %g% are a normal good, so buyers want more at every price.',
+  var LR_GOODS = GOODS.concat([{ what: 'blueberries' }, { what: 'cotton socks' }, { what: 'clay bricks' }, { what: 'cut flowers' }, { what: 'honey', mass: true }, { what: 'potatoes' }]);
+  var LR_UP = ['A popular health report says %g% %are% good for you, and buyers want more at every price.', 'Incomes rise and %g% %are% a normal good, so buyers want more at every price.',
     'The price of a close substitute for %g% doubles, so buyers want more %g% at every price.', 'The town’s population grows quickly, and buyers want more %g% at every price.',
     'A new use for %g% catches on, and buyers want more at every price.', 'The price of a good bought together with %g% falls sharply, so buyers want more %g% at every price.',
     'Buyers expect %g% to cost more next year, so they want more now at every price.', 'A celebrity chef praises %g%, and buyers want more at every price.'];
-  var LR_DOWN = ['A cheaper substitute for %g% comes on the market, and buyers want fewer at every price.', 'Tastes shift away from %g%, and buyers want fewer at every price.',
-    'Incomes fall and %g% are a normal good, so buyers want fewer at every price.', 'The price of a good bought together with %g% doubles, so buyers want fewer %g% at every price.',
-    'Many buyers move away from the town, and buyers want fewer %g% at every price.', 'A study raises doubts about %g%, and buyers want fewer at every price.',
-    'Buyers expect %g% to cost less next year, so they want fewer now at every price.', 'The price of a close substitute for %g% falls by half, so buyers want fewer %g% at every price.'];
+  var LR_DOWN = ['A cheaper substitute for %g% comes on the market, and buyers want %fewer% at every price.', 'Tastes shift away from %g%, and buyers want %fewer% at every price.',
+    'Incomes fall and %g% %are% a normal good, so buyers want %fewer% at every price.', 'The price of a good bought together with %g% doubles, so buyers want %fewer% %g% at every price.',
+    'Many buyers move away from the town, and buyers want %fewer% %g% at every price.', 'A study raises doubts about %g%, and buyers want %fewer% at every price.',
+    'Buyers expect %g% to cost less next year, so they want %fewer% now at every price.', 'The price of a close substitute for %g% falls by half, so buyers want %fewer% %g% at every price.'];
   /* one wording per option, picked per problem; when the key comes out as the only longest or only shortest
      option, half the time its other wordings are tried for one that is not (so a length never tells the key) */
   function vary(r, list, key){
@@ -213,7 +213,7 @@
     return out;
   }
   function genLongRun(r, ctx){
-    var g = r.pick(LR_GOODS), up = r() < 0.5, text = r.pick(up ? LR_UP : LR_DOWN).replace(/%g%/g, g.what);
+    var g = r.pick(LR_GOODS), up = r() < 0.5, text = r.pick(up ? LR_UP : LR_DOWN).replace(/%g%/g, g.what).replace(/%are%/g, g.mass ? 'is' : 'are').replace(/%fewer%/g, g.mass ? 'less' : 'fewer');
     var dir = up ? 1 : -1;
     var spec = { kind: 'pc', show: { D: dir }, do: ['shift'], movable: ['D', 'S'],
       key: { shifts: [{ curve: 'S', dir: up ? 'right' : 'left' }], because: up ? 'firms entering the market' : 'firms leaving the market', outcome: { price: up ? 'down' : 'up' } },
@@ -222,9 +222,9 @@
     var w1 = [up ? 'Right: higher demand raises the market price, and each firm takes the new price.' : 'Lower demand lowers the market price, not raises it.', !up ? 'Right: lower demand lowers the market price, and each firm takes the new price.' : 'Higher demand raises the market price, not lowers it.', 'Demand shifted, so the equilibrium price changes in the short run.'];
     var c2 = vary(r, [['An economic profit: P is above ATC', 'A profit: P is above ATC', 'An economic profit, since the price is now above ATC'], ['An economic loss: P is below ATC', 'A loss: P is below ATC', 'An economic loss, since the price is now below ATC'], ['Zero economic profit: P equals the lowest ATC', 'Zero profit: P = min ATC', 'Zero economic profit, since P is still at min ATC']], up ? 0 : 1), i2 = up ? 0 : 1;
     var w2 = [up ? 'Right: the firm started at zero profit (P = min ATC); a higher price is now above ATC.' : 'The price fell below the lowest ATC, so the firm takes a loss.', !up ? 'Right: the firm started at zero profit (P = min ATC); a lower price is now below ATC.' : 'The price rose above the lowest ATC, so the firm earns a profit.', 'That is where the firm started and where it ends in the long run; right after the change the price is ' + (up ? 'above' : 'below') + ' ATC.'];
-    var c3 = vary(r, [['New firms enter, because existing firms earn an economic profit', 'Firms enter, drawn by the economic profit', 'New firms enter: the profit draws them in'], ['Firms exit, because they take economic losses', 'Firms exit, pushed out by the losses', 'Some firms leave the market: they take economic losses'], ['Firms enter because demand rose', 'New firms enter because demand itself rose', 'Firms enter, as the demand curve moved'], ['No firm enters or exits: the price adjusts by itself', 'No entry or exit: the price fixes itself', 'Nothing: the price returns on its own']], up ? 0 : 1), i3 = up ? 0 : 1;
-    var w3 = [up ? 'Right: economic profit, not demand itself, is the signal that draws new firms in (no barriers to entry).' : 'There are losses here, so firms leave; they do not enter.', !up ? 'Right: losses push firms out of the market in the long run.' : 'There are profits here, so firms enter; they do not leave.', 'Firms enter because of economic profit, not because demand rose. Demand matters only through the price and profit it brings.', 'The market price only returns to the lowest ATC because entry or exit shifts market supply.'];
-    var c4 = vary(r, [['At the minimum of ATC, the same price as before the change', 'At minimum ATC, as before', 'Back at the minimum of ATC'], ['Above the minimum of ATC, at the new higher price', 'Above minimum ATC', 'Above the minimum of ATC, where it rose to'], ['Below the minimum of ATC', 'Below minimum ATC, where it fell to', 'Below the minimum of ATC, for good'], ['At the minimum of AVC', 'At minimum AVC, the shutdown price', 'At the minimum of AVC, the lowest it can go']], 0), i4 = 0;
+    var c3 = vary(r, [['New firms enter, because existing firms earn an economic profit', 'Firms enter, drawn by the economic profit', 'New firms enter: the profit draws them in'], ['Firms exit, because they take economic losses', 'Firms exit, pushed out by the losses', 'Some firms leave the market: they take economic losses'], up ? ['Firms enter only because demand rose', 'New firms enter because demand itself rose', 'Firms enter only because the demand curve moved'] : ['Firms exit only because demand fell', 'Firms leave because demand itself fell', 'Firms exit only because the demand curve moved'], ['No firm enters or exits: the price adjusts by itself', 'No entry or exit: the price fixes itself', 'Nothing: the price returns on its own']], up ? 0 : 1), i3 = up ? 0 : 1;
+    var w3 = [up ? 'Right: economic profit, not demand itself, is the signal that draws new firms in (no barriers to entry).' : 'There are losses here, so firms leave; they do not enter.', !up ? 'Right: losses push firms out of the market in the long run.' : 'There are profits here, so firms enter; they do not leave.', up ? 'Firms enter because of economic profit, not because demand rose. Demand matters only through the price and profit it brings.' : 'Firms exit because of economic losses, not because demand fell. Demand matters only through the price and loss it brings.', 'The market price only returns to the lowest ATC because entry or exit shifts market supply.'];
+    var c4 = vary(r, [['At the minimum of ATC, the same price as before the change', 'At minimum ATC, as before', 'Back at the minimum of ATC'], ['Above the minimum of ATC', 'Above minimum ATC, with a profit that stays', 'Above the minimum of ATC, so firms keep a profit'], ['Below the minimum of ATC', 'Below minimum ATC, with a loss that stays', 'Below the minimum of ATC, so firms keep a loss'], ['At the minimum of AVC', 'At minimum AVC, the shutdown price', 'At the minimum of AVC, the lowest it can go']], 0), i4 = 0;
     var w4 = ['Right: ' + (up ? 'entry' : 'exit') + ' continues until profit is zero again, at P = min ATC (constant-cost industry).', 'A price above min ATC still gives profits, so more firms would enter.', 'A price below min ATC gives losses, so more firms would leave.', 'Min AVC is the shutdown price, a short-run idea. In the long run every cost is variable: firms need P = min ATC.'];
     var c5 = vary(r, [['Larger than at the start, with more firms', 'Larger: more firms', 'Larger than at the start, since there are more firms'], ['Smaller than at the start, with fewer firms', 'Smaller: fewer firms', 'Smaller than at the start, since there are fewer firms'], ['The same as at the start', 'The same: each firm makes the same', 'Exactly the same as at the start, firm for firm']], up ? 0 : 1), i5 = up ? 0 : 1;
     var w5 = [up ? 'Right: the price is back where it started but there are more firms, each making the same output, so the market quantity is larger.' : 'With fewer firms each making the same output, the market quantity is smaller.', !up ? 'Right: the price is back where it started but there are fewer firms, so the market quantity is smaller.' : 'With more firms each making the same output, the market quantity is larger.', 'Each firm makes the same output as before, but the number of firms changed.'];
@@ -233,13 +233,13 @@
       text: '<p>The perfectly competitive market for ' + g.what + ' starts in long-run equilibrium: each firm earns zero economic profit. Then: <b>' + text + '</b></p>',
       figure: {},
       steps: [
-        choice('price', 'In the short run, what happens to the market price?', c1, i1, w1, '3.A', { fixed: true }),
-        choice('profit', 'In the short run, what does a typical firm earn?', c2, i2, w2, '2.A', { fixed: true }),
+        choice('price', 'In the short run, what happens to the market price?', c1, i1, w1, '3.A'),
+        choice('profit', 'In the short run, what does a typical firm earn?', c2, i2, w2, '2.A'),
         choice('entry', 'What happens next, in the long run?', c3, i3, w3, '1.B'),
         graphStep('graph', 'The graph shows the market after the change in demand. Show the long-run adjustment: shift the curve that ' + (up ? 'entry' : 'exit') + ' moves.', spec, '4.C',
           (up ? 'Entry adds sellers: market supply shifts right' : 'Exit removes sellers: market supply shifts left') + ' until the price is back at the minimum of ATC and the firm earns zero profit.'),
         choice('lrprice', 'Where does the market price end up in the long run?', c4, i4, w4, '3.A'),
-        choice('lrq', 'Compared with the start, the market quantity in the long run is:', c5, i5, w5, '3.A', { fixed: true })
+        choice('lrq', 'Compared with the start, the market quantity in the long run is:', c5, i5, w5, '3.A')
       ],
       solution: [
         'Demand ' + (up ? 'rises' : 'falls') + ', so the market price ' + (up ? 'rises' : 'falls') + ' and each firm takes the new price.',
@@ -333,28 +333,33 @@
     var w2 = ['Right: demand ends tangent to ATC, so P = ATC and profit is zero, but P is still above MC: not allocatively efficient.', 'That is perfect competition. A monopolistically competitive firm still faces a downward-sloping demand, so P > MC and it is not at minimum ATC.', 'Entry and exit continue until profit is zero.', 'Price comes from demand; MR is below the price.'];
     var c3 = vary(r, [['To the left of the minimum of ATC: excess capacity', 'Left of minimum ATC: excess capacity', 'Less than the output at minimum ATC, so it has excess capacity'], ['At the minimum of ATC: productively efficient', 'At minimum ATC: efficient', 'Right at the minimum of ATC, so it is productively efficient'], ['To the right of the minimum of ATC', 'Right of minimum ATC', 'More than the output at minimum ATC, past its lowest point']], 0);
     var w3 = ['Right: tangent on the falling part of ATC, the firm makes less than the output with the lowest ATC: excess capacity.', 'That is perfect competition in the long run. A downward-sloping demand touches ATC on its falling part, left of the minimum.', 'Demand slopes down, so it touches ATC where ATC is still falling, left of the minimum.'];
-    var c0 = vary(r, [['A loss: P is below ATC at the output where MR = MC', 'A loss: P is below ATC', 'An economic loss, since P is under ATC at its best output'], ['A profit: P is above ATC', 'A profit: P is above ATC at the output where MR = MC', 'An economic profit, since P is over ATC at its best output'], ['Zero profit: P equals ATC', 'Zero profit: P = ATC at its best output', 'Zero economic profit, since P just equals ATC']], 0);
-    var w0 = ['Right: at the output where MR = MC the price (on demand) is below ATC, so the firm takes a loss.', 'The price is below ATC here, so there is no profit.', 'That is the long run; right now the price is below ATC.'];
-    var first = prof ? graphStep('graph', 'Shade the firm’s economic profit.', spec1, '4.B', 'Profit is the rectangle between the price (on demand, above Q where MR = MC) and ATC at that Q.')
-      : choice('now', 'What does the firm earn right now?', c0, 0, w0, '2.A', { fixed: true });
+    /* Review fix M1 (2026-12-23): the short-run case is asked as a choice for every loss and for half the profits, with
+       P and ATC given as numbers and no conclusion in the stem, and the options are shuffled. */
+    var asNum = !prof || r() < 0.5, nP = r.int(9, 24), nA = prof ? nP - r.int(1, 4) : nP + r.int(1, 4);
+    var c0 = vary(r, [['A loss: P is below ATC at the output where MR = MC', 'A loss: P is below ATC', 'An economic loss, since P is under ATC at its best output'], ['A profit: P is above ATC', 'A profit: P is above ATC at the output where MR = MC', 'An economic profit, since P is over ATC at its best output'], ['Zero profit: P equals ATC', 'Zero profit: P = ATC at its best output', 'Zero economic profit, since P just equals ATC']], prof ? 1 : 0);
+    var w0 = [!prof ? 'Right: at the output where MR = MC the price (' + m0(nP) + ', on demand) is below ATC (' + m0(nA) + '), so the firm takes a loss.' : 'The price, ' + m0(nP) + ', is above ATC, ' + m0(nA) + ', so there is no loss.',
+      prof ? 'Right: at the output where MR = MC the price (' + m0(nP) + ', on demand) is above ATC (' + m0(nA) + '), so the firm earns a profit.' : 'The price, ' + m0(nP) + ', is below ATC, ' + m0(nA) + ', so there is no profit.',
+      'Zero profit is where it ends in the long run; right now the price is ' + (prof ? 'above' : 'below') + ' ATC.'];
+    var first = !asNum ? graphStep('graph', 'Shade the firm’s economic profit.', spec1, '4.B', 'Profit is the rectangle between the price (on demand, above Q where MR = MC) and ATC at that Q.')
+      : choice('now', 'What does the firm earn right now?', c0, prof ? 1 : 0, w0, '2.A');
     return {
       type: 'monocomp', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>' + who.charAt(0).toUpperCase() + who.slice(1) + ' is one of many sellers of similar but not identical products. ' + (prof ? 'Right now it earns an economic profit, as the graph shows.' : 'Since a fall in demand for its kind of product, its price, read from its demand at the output where MR = MC, is below its average total cost.') + '</p>',
+      text: '<p>' + who.charAt(0).toUpperCase() + who.slice(1) + ' is one of many sellers of similar but not identical products. ' + (!asNum ? 'Right now it earns an economic profit, as the graph shows.' : 'At the output where its MR = MC, it charges <b>' + m0(nP) + '</b> (read from its demand), and its average total cost there is <b>' + m0(nA) + '</b>.') + '</p>',
       figure: {},
       steps: [
         first,
         choice('entry', 'What happens in the long run?', c1, i1, w1, '1.B'),
         graphStep('graph2', 'Show the long-run change on the firm’s graph: shift the curve that moves.', spec2, '4.C', prof ? 'Entry takes away customers, so the firm’s demand (and its MR) shifts left until demand just touches ATC.' : 'Exit sends customers to the firms that stay, so the firm’s demand (and its MR) shifts right until demand just touches ATC.'),
         choice('lr', 'In the long run, at the firm’s profit-maximizing output:', c2, 0, w2, '2.A'),
-        choice('cap', 'Where is the firm’s long-run output compared with the minimum of ATC?', c3, 0, w3, '2.A', { fixed: true })
+        choice('cap', 'Where is the firm’s long-run output compared with the minimum of ATC?', c3, 0, w3, '2.A')
       ],
       solution: [
-        prof ? 'Short run: Q where MR = MC, P up on demand, P above ATC: a profit, the rectangle (P − ATC) × Q.' : 'Short run: Q where MR = MC, P up on demand, P below ATC: a loss.',
+        (asNum ? 'Short run: P = ' + m0(nP) + ' against ATC = ' + m0(nA) + ': ' : 'Short run: Q where MR = MC, P up on demand, ') + (prof ? 'P above ATC: a profit, the rectangle (P − ATC) × Q.' : 'P below ATC: a loss.'),
         prof ? 'Profit draws new firms with similar products into the market (no barriers to entry).' : 'Losses push some firms out (no barriers to exit).',
         prof ? 'Each firm’s demand (and MR) shifts left as customers spread over more sellers.' : 'Each remaining firm’s demand (and MR) shifts right as the leavers’ customers come to it.',
         'Long run: demand is tangent to ATC, so P = ATC and profit is zero; P > MC and output is left of minimum ATC (excess capacity).'
       ],
-      answer: { profit: prof }
+      answer: { profit: prof, P: asNum ? nP : null, atc: asNum ? nA : null }
     };
   }
 

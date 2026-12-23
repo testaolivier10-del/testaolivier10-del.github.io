@@ -220,7 +220,9 @@
       g += '<path class="fmx-d" d="' + clip(mk, dP) + '"/><path class="fmx-s" d="' + clip(mk, sP) + '"/>';
       // the price carried across: the firm's demand d = MR = AR = P
       g += guide(mk, e.Q, e.P) + dotAt(mk, e.Q, e.P, 'is-eq');
-      g += '<path class="fmx-pline" d="M' + D.r1(mk.X(e.Q)) + ' ' + D.r1(mk.Y(e.P)) + 'H' + D.r1(fm.X(80)) + '"/>';
+      // (review should fix 10: the line stops short of the firm's price mark and starts again at its axis)
+      if(fm.r.x - 50 > mk.X(e.Q)) g += '<path class="fmx-pline" d="M' + D.r1(mk.X(e.Q)) + ' ' + D.r1(mk.Y(e.P)) + 'H' + D.r1(fm.r.x - 50) + 'M' + D.r1(fm.r.x) + ' ' + D.r1(fm.Y(e.P)) + 'H' + D.r1(fm.X(80)) + '"/>';
+      else g += '<path class="fmx-pline" d="M' + D.r1(mk.X(e.Q)) + ' ' + D.r1(mk.Y(e.P)) + 'H' + D.r1(fm.X(80)) + '"/>';
       // firm: profit or loss box, then MC, ATC, AVC, the shutdown and break-even points
       var q = e.q, atc = atcOf(PCF, q), up = e.P >= atc;
       if(q > 0.5 && Math.abs(e.P - atc) > 0.004) g += rect(fm, 0, q, atc, e.P, up ? 'fmx-profit' : 'fmx-loss');
@@ -237,7 +239,7 @@
       g += lab(mk, B, 'S', sSub, sP, 'fmx-l is-s', limM);
       if(opt.oldA != null) g += D.place([[mk.X(Math.min(9800, 1000 * (opt.oldA - 0.6))) + 6, mk.Y(0.6) - 4, 'start'], [mk.X(1000 * (opt.oldA - 1.4)) + 8, mk.Y(1.4) - 6, 'start'], [mk.X(1000 * (opt.oldA - 1.4)) - 8, mk.Y(1.4) - 6, 'end']], 'D', { cls: 'fmx-l is-d is-old', fs: 15, sub: '1' }, B, limM);
       if(opt.oldN != null) g += lab(mk, B, 'S', '1', sPts(opt.oldN), 'fmx-l is-s is-old', limM);
-      g += D.place([[fm.X(80) + 4, fm.Y(e.P) - 8, 'end'], [fm.X(80) + 4, fm.Y(e.P) + 18, 'end'], [fm.X(66), fm.Y(e.P) - 8, 'end'], [fm.X(66), fm.Y(e.P) + 18, 'end'], [fm.X(40), fm.Y(e.P) - 8, 'end'], [fm.X(40), fm.Y(e.P) + 18, 'end']], ph ? 'd = MR = P' : 'd = MR = AR = P', { cls: 'fmx-l2 is-p', fs: 12.5 }, B, limF);
+      g += D.place([[fm.X(80) + 4, fm.Y(e.P) - 10, 'end'], [fm.X(80) + 4, fm.Y(e.P) + 18, 'end'], [fm.X(66), fm.Y(e.P) - 10, 'end'], [fm.X(66), fm.Y(e.P) + 18, 'end'], [fm.X(40), fm.Y(e.P) - 10, 'end'], [fm.X(40), fm.Y(e.P) + 18, 'end']], ph ? 'd = MR = P' : 'd = MR = AR = P', { cls: 'fmx-l2 is-p', fs: 12.5 }, B, limF);
       g += lab(fm, B, 'MC', '', mcP, 'fmx-l is-mc', limF) + lab(fm, B, 'ATC', '', atcP, 'fmx-l is-atc', limF) + lab(fm, B, 'AVC', '', avcP, 'fmx-l is-avc', limF);
       function around(x, y){ return [[x - 10, y + 18, 'end'], [x, y + 22, 'middle'], [x + 10, y + 20, 'start'], [x - 10, y - 10, 'end'], [x + 10, y - 10, 'start'], [x, y + 36, 'middle'], [x - 12, y + 32, 'end'], [x + 12, y + 32, 'start'], [x, y - 24, 'middle']]; }
       g += D.place(around(fm.X(30), fm.Y(3.6)), ph ? 'shutdown' : 'shutdown point', { cls: 'fmx-l2 is-avc', fs: 12 }, B, limF);
@@ -344,7 +346,7 @@
       var bw = ph ? 96 : Math.min(200, W * 0.46), bh = ph ? 70 : Math.min(220, Hh * 0.46), bx = C.x1 - bw - 10, by = gy - bh;
       s += '<rect class="fmx-shop" x="' + D.r1(bx) + '" y="' + D.r1(by) + '" width="' + D.r1(bw) + '" height="' + D.r1(bh) + '" rx="4"/><rect class="fmx-swin" x="' + D.r1(bx + bw * 0.12) + '" y="' + D.r1(by + bh * 0.42) + '" width="' + D.r1(bw * 0.4) + '" height="' + D.r1(bh * 0.32) + '" rx="3"/><rect class="fmx-sdoor" x="' + D.r1(bx + bw * 0.62) + '" y="' + D.r1(by + bh * 0.42) + '" width="' + D.r1(bw * 0.24) + '" height="' + D.r1(bh * 0.58) + '" rx="2"/><rect class="fmx-sign" x="' + D.r1(bx + 6) + '" y="' + D.r1(by + 6) + '" width="' + D.r1(bw - 12) + '" height="' + D.r1(ph ? 22 : 32) + '" rx="4"/>';
       s += D.text(bx + bw / 2, by + 6 + (ph ? 15.5 : 21.5), 'Price ' + c2(e.P), { cls: 'fmx-signt', anchor: 'middle', fs: ph ? 12 : 15, w: 900 }, B);
-      var buy = Math.round(e.Q / 10), out = Math.round(e.Qa / 10) - buy, pk = ph ? 0.8 : 2.1, pw = 10 * pk, rowH = 24 * pk, room = bx - C.x0 - 16, per = Math.max(1, Math.floor(room / pw));
+      var buy = Math.round(e.Q / 10), out = Math.round(e.Qa / 10) - buy, pk = ph ? 1.2 : 2.1, pw = 10 * pk, rowH = 24 * pk, room = bx - C.x0 - 16, per = Math.max(1, Math.floor(room / pw));
       function person(x, y, cls){ return '<g class="fmx-person' + cls + '"><circle cx="' + D.r1(x) + '" cy="' + D.r1(y - 14 * pk) + '" r="' + D.r1(3.2 * pk) + '"/><path d="M' + D.r1(x - 3.4 * pk) + ' ' + D.r1(y) + 'v' + D.r1(-7.5 * pk) + 'a' + D.r1(3.4 * pk) + ' ' + D.r1(3.4 * pk) + ' 0 0 1 ' + D.r1(6.8 * pk) + ' 0v' + D.r1(7.5 * pk) + 'z"/></g>'; }
       for(var p = 0; p < buy; p++){ var col = p % per, row = Math.floor(p / per); s += person(bx - 10 - col * pw, gy - row * rowH, ''); }
       var rows = Math.ceil(buy / per), oy = gy - rows * rowH - (ph ? 4 : 14);
@@ -361,7 +363,7 @@
       var g = Gm;
       if(g.sw){ sw.style.left = g.sw.x + 'px'; sw.style.top = g.sw.y + 'px'; }
       if(st.tab === 'lr' && g.play){ player.el.style.left = g.play.x + 'px'; player.el.style.top = g.play.y + 'px'; }
-      if(st.tab === 'mono'){ var m = moMap(); csB.style.left = (g.strip.x0 + 10) + 'px'; csB.style.top = (g.strip.y0 + (g.phone ? 66 : 64)) + 'px'; resetB.style.left = (g.phone ? g.W - 150 : m.r.x + m.r.w - 130) + 'px'; resetB.style.top = (g.phone ? m.r.y - 30 : 2) + 'px'; kM.place(); }
+      if(st.tab === 'mono'){ var m = moMap(); csB.style.left = (g.phone ? 10 : g.strip.x0 + 10) + 'px'; csB.style.top = (g.phone ? m.r.y - 30 : g.strip.y0 + 64) + 'px'; resetB.style.left = (g.phone ? g.W - 150 : m.r.x + m.r.w - 130) + 'px'; resetB.style.top = (g.phone ? m.r.y - 30 : 2) + 'px'; kM.place(); }
       if(st.tab === 'sr'){ resetB.style.left = (g.strip.x1 - 138) + 'px'; resetB.style.top = (g.strip.y0 + 6) + 'px'; kD.place(); }
     }
 

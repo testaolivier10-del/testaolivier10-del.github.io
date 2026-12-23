@@ -308,8 +308,8 @@
 
   /* --------------------------------------------- type: fixed */
   var LUMP = [
-    { up: 1, text: 'The firm’s landlord raises its monthly rent by', because: 'a higher rent (a fixed cost)' },
-    { up: 1, text: 'The town starts charging the firm a yearly license fee, the same however much it makes:', because: 'a lump-sum fee (a fixed cost)' },
+    { up: 1, text: 'The firm’s landlord raises its rent by', because: 'a higher rent (a fixed cost)' },
+    { up: 1, text: 'The town starts charging the firm a license fee, the same however much it makes:', because: 'a lump-sum fee (a fixed cost)' },
     { up: -1, text: 'The firm refinances a loan, cutting its fixed interest payment by', because: 'a lower fixed cost' },
     { up: 1, text: 'The firm takes out insurance that costs the same however much it makes:', because: 'a higher fixed cost' }
   ];
@@ -342,8 +342,8 @@
     var newAtc = t2.atc[k];
     return {
       type: 'fixed', ctx: ctx.id, topic: ctx.topic,
-      text: '<p>A firm makes ' + f.what + '; its total cost table is below. ' + ch.text + ' <b>' + m0(amt) + '</b>' + (lump ? '.' : ' a ' + f.one + '.') + '</p>',
-      figure: { table: tableHtml([{ h: 'Output (Q)' }, { h: 'Total cost (TC)' }], outputRows(O), 'Total cost before the change', [k]), spec: spec },
+      text: '<p>A firm makes ' + f.what + '; its total cost a week is in the table below. ' + ch.text + ' <b>' + m0(amt) + '</b>' + (lump ? ' a week.' : ' a ' + f.one + '.') + '</p>',
+      figure: { table: tableHtml([{ h: 'Output (Q)' }, { h: 'Total cost (TC)' }], outputRows(O), 'Total cost a week, before the change', [k]), spec: spec },
       steps: [
         choice('mc', 'What happens to the firm’s marginal cost?', mcOpts, mcC, mcWhy, '3.A'),
         graphStep('graph', 'Show the change on the firm’s cost curves: shift each curve that moves (AVC moves with MC, AFC with ATC).', spec, '4.C',

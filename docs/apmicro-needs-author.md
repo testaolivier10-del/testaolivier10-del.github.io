@@ -173,7 +173,8 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   quantity to where demand meets MC (computed by Simpson's rule), not a straight-sided triangle.
 - **Monopolistic competition, the loss case.** A firm starting with a loss: exit shifts its demand (and MR) right until
   demand is tangent to ATC. The engine's short-run graph shows a profit, so the loss case asks what the firm earns as a
-  choice instead of shading.
+  choice instead of shading. Since the review (M1, 2026-12-23) the choice gives P and ATC as numbers with no
+  conclusion in the stem, its options are shuffled, and half the profit cases ask it too, so the key varies.
 - **Elasticity lab, the shelf's elasticities** are rounded teaching values chosen to keep a defensible order (insulin
   0.1, table salt 0.2, gasoline this week 0.25, gasoline over years 0.7, restaurant meals 1.6, cruise vacations 2.2, one
   brand of cereal 3.5), not published estimates. A teacher may prefer to show only the order.
@@ -181,11 +182,12 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   (bottled water, jeans, one station's gasoline, toothpaste, one airline on a busy route, one pizza place against food);
   a luxury against a necessity (designer handbags and insulin, concert tickets and home electricity, cruises and heart
   medicine, sports cars and baby formula, fine jewelry and tap water); a large against a tiny budget share (new cars and
-  table salt, a year of rent and toothpicks, furniture sets and matches, big-screen TVs and shoelaces); time to adjust
-  (gasoline, electricity, heating oil, bus rides, over years against now). Each pair is meant to differ in one
-  determinant; a year of rent is also a necessity, but it is the more elastic of its pair (budget share), so the two
-  determinants do not point opposite ways. The wrong determinant options are not determinants at all (production cost,
-  the number of firms, supply's steepness, shipping weight, distance from the factory, workers needed).
+  table salt, kitchen remodels and toothpicks, furniture sets and matches, big-screen TVs and shoelaces); time to adjust
+  (gasoline, electricity, heating oil, bus rides, over years against now, each with its own ways to adjust). Each pair
+  differs in one determinant. The wrong determinant options are not determinants at all (production cost, factory
+  hours, supply's steepness, shipping weight, distance from the factory, workers needed). Review fixes 2026-12-23: the
+  rent and toothpicks pair went (rent is also a necessity, so two determinants pointed opposite ways: M7), and "how
+  many firms sell it" went (the other firms are the close substitutes, so it could be defended: M6).
 - **Elasticity lab, the Price tab's method.** The card uses the midpoint method (owner's bar); income and cross-price
   changes use the starting values (the cards say which), as the drills label theirs.
 - **Elasticity lab, Tax incidence presets** label gasoline as inelastic demand and one cereal brand as elastic demand;

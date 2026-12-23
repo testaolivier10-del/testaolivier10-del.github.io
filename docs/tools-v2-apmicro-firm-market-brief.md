@@ -97,6 +97,22 @@ reverse pick, more than 40% of the time.
 - Perf (CPU x4, a continuous demand drag): 390 median 16.7 ms, p95 16.8 ms; 1440 median 16.7 ms, p95 16.7 ms.
 - Group checks: see `docs/tools-v2-apmicro-elasticity-lab-brief.md` "Checks run".
 
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/micro1-review-2026-12-23.md`.
+- M1: monopolistic competition's short run is a choice for every loss and for half the profits, with P and ATC given
+  as numbers and no conclusion in the stem; `now` and `cap` are shuffled, and so are the long run's `price`, `profit`
+  and `lrq` steps (none is a scale), so no place holds the key more than 40% of the time.
+- M2: the stem says "At the output where P = MC"; in the shut-down case the profit step asks "If it produces those q
+  units, what is its economic profit?" and −TFC has a mistake line ("that is what it earns if it shuts down"); the
+  solution says "Shut down: output 0, loss −TFC". (P − AVC) × q is kept from equalling −TFC so both keep their lines.
+- Should 3: wheat, copper wire and honey are mass nouns ("is", "less"). Should 4: the long run's wrong options carry no
+  direction words that rule them out; the demand option says "only because demand rose (fell)" both ways.
+- Should 10: the carried price line stops short of the firm's price mark and starts again at its axis; the d = MR = AR
+  = P label sits a little higher. Should 11: on a phone the monopoly's people are half as large again and "Show consumer
+  surplus" sits above the graph, off the strip.
+- Validator (`scripts/lib/apmicro-tool-checks/firm-market.mjs`) checks M1 and M2; the depth test checks both.
+
 ## Not done, and what I am not happy with
 - The monopoly's deadweight loss is computed from the curved MC (Simpson's rule), so it is not a plain triangle; "?"
   says the region lies between demand and MC.

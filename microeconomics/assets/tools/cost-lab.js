@@ -53,6 +53,52 @@
   function niceTop(v){ var c = [4, 5, 6, 8, 10, 12, 14, 16, 20]; for(var i = 0; i < c.length; i++) if(v <= c[i] - 0.25) return c[i]; return 24; }
   function usd(v, d){ var s = (Math.round(v * Math.pow(10, d == null ? 2 : d)) / Math.pow(10, d == null ? 2 : d)).toFixed(d == null ? 2 : d); return '$' + Number(s).toLocaleString('en-US', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }); }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  /* PURE-BEGIN: words and scales that must agree with the curves (review fixes M3, M4, M5, 2026-12-23); no DOM, so
+     scripts/test/apmicro-tool-micro1-depth.test.mjs runs this block as it is. */
+  /* Which way each curve moved from rent F0 and flour $0, read from the change itself: MC and AVC by m, AFC by
+     (F - F0) / Q, ATC by m + (F - F0) / Q. When a lower rent and a flour cost pull ATC opposite ways, ATC falls below
+     the output where they cancel, Q = (F0 - F) / m, and rises above it; "most outputs" is judged over the outputs
+     the bakers make (the first baker's 34 loaves to the eighth's 272). */
+  function costDirs(F, m){
+    var dF = Math.abs(F - F0) > 0.5 ? F - F0 : 0, dm = m > 0.004 ? m : 0, out = { up: [], down: [], stay: [], atc: null, qx: null };
+    if(!dF && !dm) return out;
+    (dm ? out.up : out.stay).push('MC', 'AVC');
+    var q1 = Qc(1), q8 = Qc(LMAX);
+    if(dF >= 0 || !dm) out.atc = dF > 0 || dm ? 'up' : 'down';
+    else { var qx = -dF / dm; out.qx = qx; out.atc = qx >= q8 ? 'down' : qx <= q1 ? 'up' : ((qx - q1) / (q8 - q1) >= 0.5 ? 'mostly down' : 'mostly up'); }
+    if(out.atc === 'up') out.up.push('ATC'); else if(out.atc === 'down') out.down.push('ATC');
+    (dF > 0 ? out.up : dF < 0 ? out.down : out.stay).push('AFC');
+    return out;
+  }
+  function listAnd(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  /* the card's second line on Change a cost */
+  function costCard(F, m){
+    var d = costDirs(F, m), p = [];
+    if(!d.up.length && !d.down.length && !d.atc) return 'Change the rent or the flour';
+    if(d.up.length) p.push('Up: ' + d.up.join(', '));
+    if(d.down.length) p.push((p.length ? 'down: ' : 'Down: ') + d.down.join(', '));
+    if(d.atc === 'mostly down' || d.atc === 'mostly up') p.push('ATC shifts ' + d.atc.replace('mostly ', '') + ' at most outputs');
+    if(d.stay.length) p.push(listAnd(d.stay) + (d.stay.length > 1 ? ' stay' : ' stays'));
+    return p.join(' · ');
+  }
+  /* the cause line's words for the same change */
+  function costCause(F, m, short){
+    var d = costDirs(F, m), p = [];
+    if(d.up.length) p.push(listAnd(d.up) + ' up');
+    if(d.down.length) p.push(listAnd(d.down) + ' down');
+    if(d.atc === 'mostly down' || d.atc === 'mostly up') p.push('ATC ' + d.atc.replace('mostly ', '') + ' at most outputs' + (short ? '' : (d.atc === 'mostly down' ? ', up past ' : ', down below ') + Math.round(d.qx) + ' loaves'));
+    if(d.stay.length) p.push(listAnd(d.stay) + (d.stay.length > 1 ? ' stay' : ' stays'));
+    return p;
+  }
+  /* Hire bakers: where this row's MC stands against AVC and ATC. The first baker's MC equals AVC because both start
+     from zero output, not because AVC is at its lowest. */
+  function rowTail(n, r){
+    if(n === 1) return 'First baker: MC = AVC, both from zero';
+    return r.mc < r.avc - 0.004 ? 'MC below AVC: AVC falling' : r.mc > r.avc + 0.004 ? (r.mc < r.atc - 0.004 ? 'MC above AVC, below ATC' : 'MC above ATC: both rising') : 'MC = AVC: AVC at its lowest';
+  }
+  /* the top of the price axis for a tab: per loaf on Hire and Change, total dollars on Total cost */
+  function topOf(tab, F, m){ var R = rows(F, m), mx = 0; if(tab === 'total') return Math.max(400, Math.ceil(R[LMAX].tc / 200) * 200); R.slice(1).forEach(function(r){ mx = Math.max(mx, r.mc, r.atc); }); return niceTop(mx); }
+  /* PURE-END */
   var ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
 
   function explore(host){
@@ -61,6 +107,7 @@
     var st = { tab: 'hire', mode: 'explore', L: 3, sL: 3, F: F0, m: 0, sF: F0, sm: 0, top: 8, stop: 8 };
     try{ var q0 = new URLSearchParams(location.search).get('ch'); if(['hire', 'total', 'change'].indexOf(q0) > -1) st.tab = q0; }catch(e){}
     if(st.tab === 'change'){ st.L = st.sL = LMAX; }
+    st.top = st.stop = topOf(st.tab, st.F, st.m);
     var Gm = null, lastW = 0, lastH = 0, tour = null, LS = null, onScreen = false, raf = 0, rz = 0;
     var stage = document.createElement('div'); stage.className = 'clx';
     var tabs = K.tabs({ label: 'Cost lab', value: st.tab, big: true, items: [{ value: 'hire', label: 'Hire bakers', short: 'Hire' }, { value: 'total', label: 'Total cost', short: 'Totals' }, { value: 'change', label: 'Change a cost', short: 'Change' }], onChange: function(v){ setTab(v); } });
@@ -134,7 +181,7 @@
       xfade(); layoutNow(true); refHtml(); CUES[v].show();
     }
     function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
-    function topFor(F, m){ var R = rows(F, m), mx = 0; if(st.tab === 'total') return Math.max(400, Math.ceil(R[LMAX].tc / 200) * 200); R.slice(1).forEach(function(r){ mx = Math.max(mx, r.mc, r.atc); }); return niceTop(mx); }
+    function topFor(F, m){ return topOf(st.tab, F, m); }
     function snap(){ st.sL = st.L; st.sF = st.F; st.sm = st.m; st.top = st.stop = topFor(st.F, st.m); }
     function ease(){
       st.top = topFor(st.F, st.m);
@@ -259,19 +306,17 @@
         else {
           var r1 = R[n];
           var L1 = 'The ' + ORD[n] + ' baker adds ' + r1.mp + ' loaves (MP): ' + r1.q + ' a day', L2 = 'MC = $' + (WAGE + st.sm * r1.mp).toFixed(0) + ' ÷ ' + r1.mp + ' = ' + usd(r1.mc), L3 = 'AVC ' + usd(r1.avc) + ' · ATC ' + usd(r1.atc) + ' · AFC ' + usd(r1.afc);
-          if(Gm.phone){ s += D.text(x, y0, L1, { cls: 'clx-ct', fs: cf, w: 750 }) + D.text(x, y0 + lh, L2 + '   ' + 'AVC ' + usd(r1.avc), { cls: 'clx-ct is-mc', fs: cf, w: 800 }) + D.text(x, y0 + 2 * lh, 'ATC ' + usd(r1.atc) + ' · AFC ' + usd(r1.afc), { cls: 'clx-ct', fs: cf, w: 700 }); }
+          if(Gm.phone){ s += D.text(x, y0, L1, { cls: 'clx-ct', fs: cf, w: 750 }) + D.text(x, y0 + lh, L2 + ' · ' + 'AVC ' + usd(r1.avc), { cls: 'clx-ct is-mc', fs: cf, w: 800 }) + D.text(x, y0 + 2 * lh, 'ATC ' + usd(r1.atc) + ' · AFC ' + usd(r1.afc), { cls: 'clx-ct', fs: cf, w: 700 }); }
           else { s += D.text(x, y0, L1, { cls: 'clx-ct', fs: cf, w: 800 }) + D.text(x, y0 + lh, L2 + ' (the change in cost ÷ the change in loaves)', { cls: 'clx-ct is-mc', fs: cf, w: 800 }) + D.text(x, y0 + 2 * lh, L3, { cls: 'clx-ct', fs: cf, w: 700 }); }
         }
       } else {
-        var mvd = moved();
         s += D.text(x, y0, 'Rent ' + usd(st.sF, 0) + ' a day · flour ' + usd(st.sm) + ' a loaf', { cls: 'clx-ct', fs: cf, w: 800 });
-        s += D.text(x, y0 + lh, mvd.length ? 'Moved up: ' + mvd.join(', ') + (st.sm > 0.004 ? '' : ' · MC and AVC stay') : 'Change the rent or the flour', { cls: 'clx-ct is-mc', fs: cf, w: 800 });
+        s += D.text(x, y0 + lh, costCard(st.F, st.m), { cls: 'clx-ct is-mc', fs: cf, w: 800 });
       }
       g += s;
       causeUnit(R, n, rest);
       return { g: g, label: t === 'hire' ? (n + ' bakers make ' + R[n].q + ' loaves a day' + (n ? '; marginal cost ' + usd(R[n].mc) + ', average variable cost ' + usd(R[n].avc) + ', average total cost ' + usd(R[n].atc) : '') + '. MC crosses AVC and ATC at their lowest points.') : 'Rent ' + usd(st.sF, 0) + ', flour ' + usd(st.sm) + ' a loaf: the cost curves.' };
     }
-    function moved(){ var out = []; if(Math.abs(st.F - F0) > 0.5){ out.push('ATC', 'AFC'); } if(st.m > 0.004){ out = ['MC', 'AVC', 'ATC'].concat(Math.abs(st.F - F0) > 0.5 ? ['AFC'] : []); } return out; }
     function causeUnit(R, n, rest){
       if(!rest){ cause.set([{ t: 'Moving…', role: 'muted' }]); return; }
       var ph = Gm.phone;
@@ -279,15 +324,15 @@
         var fc = Math.abs(st.F - F0) > 0.5, mc = st.m > 0.004;
         if(!fc && !mc){ cause.set([{ t: 'Rent $150, flour $0', role: 'muted' }, { t: 'drag the rent or the flour', role: 'muted' }]); return; }
         var parts = [];
-        if(fc) parts.push({ t: 'Rent ' + (st.F > F0 ? 'up' : 'down') + ' to ' + usd(st.F, 0), role: 'atc' });
-        if(mc) parts.push({ t: 'flour ' + usd(st.m) + '/loaf', role: 'mc' });
-        if(fc && !mc) parts.push({ t: 'ATC and AFC ' + (st.F > F0 ? 'up' : 'down'), role: 'atc' }, { t: 'MC and AVC stay', role: 'mc' });
-        else parts.push({ t: 'MC, AVC and ATC up' + (fc ? ' (AFC ' + (st.F > F0 ? 'up' : 'down') + ')' : ''), role: 'mc' });
+        // on a phone the change is one part and the crossing point is left to the card and the curves, so the line keeps to two rows
+        if(ph && fc && mc) parts.push({ t: 'Rent ' + usd(st.F, 0) + ', flour ' + usd(st.m), role: 'atc' });
+        else { if(fc) parts.push({ t: 'Rent ' + (st.F > F0 ? 'up' : 'down') + ' to ' + usd(st.F, 0), role: 'atc' }); if(mc) parts.push({ t: 'flour ' + usd(st.m) + '/loaf', role: 'mc' }); }
+        costCause(st.F, st.m, ph).forEach(function(t){ parts.push({ t: t, role: /^(MC|AVC)/.test(t) ? 'mc' : 'atc' }); });
         cause.set(parts); live.textContent = cause.text(); return;
       }
       if(!n){ cause.set([{ t: 'No bakers', role: 'muted' }, { t: 'drag to hire', role: 'muted' }]); return; }
       var r = R[n], prev = n > 1 ? R[n - 1] : null, rising = prev && r.mp < prev.mp, flat = prev && r.mp === prev.mp;
-      var tail = r.mc < r.avc - 0.004 ? 'MC below AVC: AVC falling' : r.mc > r.avc + 0.004 ? (r.mc < r.atc - 0.004 ? 'MC above AVC, below ATC' : 'MC above ATC: both rising') : 'MC = AVC: AVC at its lowest';
+      var tail = rowTail(n, r);
       if(st.tab === 'total'){ cause.set([{ t: (ph ? '' : 'Baker ') + n + ': +' + r.mp + ' loaves', role: 'mp' }, { t: 'TC +$' + (r.tc - R[n - 1].tc).toFixed(0), role: 'tc' }, { t: 'slope ' + usd(r.mc) + ' a loaf = MC', role: 'mc' }]); live.textContent = cause.text(); return; }
       cause.set([{ t: (ph ? '' : 'Baker ') + n + ': +' + r.mp + ' loaves', role: 'mp' }, { t: 'MC ' + usd(r.mc) + (prev ? (rising ? ' (rising)' : flat ? ' (same)' : ' (falling)') : ''), role: 'mc' }, { t: tail, role: 'avc' }]);
       live.textContent = cause.text();
@@ -397,7 +442,7 @@
       set: function(o){ cancelAnimationFrame(raf); raf = 0; if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
         if(o.L != null){ st.L = o.L; kL.value(o.L); } if(o.F != null){ st.F = o.F; kF.value(o.F); } if(o.m != null){ st.m = o.m; kM.value(o.m); }
         snap(); paint(); },
-      model: { rows: rows, curveAt: curveAt, minOf: minOf, Qc: Qc, WAGE: WAGE } };
+      model: { rows: rows, curveAt: curveAt, minOf: minOf, Qc: Qc, WAGE: WAGE, costCard: costCard, costCause: costCause, rowTail: rowTail, topOf: topOf } };
     return { stage: stage, ref: ref, shown: shownFn, ready: function(s){ LS = s; setTimeout(function(){ layoutNow(true); }, 30); } };
   }
 

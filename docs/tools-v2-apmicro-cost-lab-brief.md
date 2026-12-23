@@ -108,6 +108,21 @@ majority-vote or reverse pick finds it more than 40% of the time.
 - Perf (CPU x4, a continuous knob drag): 390 median 16.7 ms, p95 33.4 ms; 1440 median 16.7 ms, p95 33.4 ms.
 - Group checks: see `docs/tools-v2-apmicro-elasticity-lab-brief.md` "Checks run".
 
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/micro1-review-2026-12-23.md`.
+- M3: Change a cost's card and cause line come from `costDirs` in the page's pure block (`PURE-BEGIN` to `PURE-END`):
+  each curve up, down or staying, from its own change; a lower rent with a flour cost gives "ATC shifts down (or up) at
+  most outputs", judged over 34 to 272 loaves, and the cause line adds the crossing ("up past 267 loaves") on wide
+  screens. On a phone the rent and flour are one part so the line keeps to two rows.
+- M4: row 1's cause line is "First baker: MC = AVC, both from zero" (`rowTail`); "at its lowest" only at the lowest AVC.
+- M5: the price axis for the opening tab is set before the first paint (`topOf`), so `?ch=total` opens with TC in view;
+  the sweep reloads on `?ch=total` and checks it.
+- Should 1: the 390 card's second line uses " · ". Should 2: the fixed or per-unit change drill's table and change are
+  per week ("Total cost a week, before the change"; "$40 a week").
+- Tests: `apmicro-tool-micro1-depth.test.mjs` runs the page's pure block: the card and cause words against the curves
+  at all 286 knob settings (M3), row 1 (M4), the axes (M5); key place under 40% for every step (M1).
+
 ## Not done, and what I am not happy with
 - The bakers are simple figures; the racks show loaves as a pattern, not countable loaves (the MP label counts them).
 - The graph's numbers are teaching values for an invented bakery (said in "?").

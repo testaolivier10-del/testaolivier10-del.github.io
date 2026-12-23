@@ -553,7 +553,7 @@
       if(!rest) cause.set([{ t: 'Moving…', role: 'muted' }]);
       else {
         var more = Math.abs(X.d - X.s) < 1e-9 ? 'equal' : X.d > X.s ? 'buyers' : 'sellers';
-        cause.set([{ t: 'D ' + (X.d > X.s ? 'steeper' : X.d < X.s ? 'flatter' : 'as steep') + ' than S', role: 'p' }, { t: '$2 tax', role: 'q' },
+        cause.set([{ t: 'D ' + (X.d > X.s ? 'steeper than' : X.d < X.s ? 'flatter than' : 'as steep as') + ' S', role: 'p' }, { t: '$2 tax', role: 'q' },
           { t: more === 'equal' ? 'each side pays $1' : more + ' pay more: ' + (more === 'buyers' ? buyT : sellT), role: more === 'sellers' ? 'sell' : 'buy' }, { t: (ph ? 'DWL ' : 'deadweight loss ') + d0(X.dwl), role: 'lost' }]);
         live.textContent = cause.text(); cause.take(null);
       }
