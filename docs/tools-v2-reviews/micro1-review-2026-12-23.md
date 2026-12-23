@@ -204,3 +204,59 @@ No console errors. No sideways scroll at 390.
 - Show me how runs.
 - Test yourself shows the kind list (five, five and seven kinds) and Check, and "Explore" in the top bar brings the
   stage back.
+
+## Recheck (2026-12-23)
+
+Head a53258df9. Same reviewer, targeted recheck of M1 to M7 with my own scripts and reading (not the builder's tests),
+local only, Premium stubbed true for the test only.
+
+**Verdict: PASS on all seven must fixes.** Two small wording slips remain (below); neither changes a key.
+
+- **M1 PASS.** 300 monopolistic competition problems: no choice step is `fixed`. In 229 the short run is asked as a
+  choice with P and ATC as numbers (all 157 losses and about half the profits). My key from the stem's two numbers
+  agreed with the keyed option in 229 of 229, there was never a tie, and no wrong option fits the numbers. The stem
+  gives only "it charges $P … its average total cost there is $A", with no conclusion. The entry, long run and capacity
+  keys were right in 300 of 300. The key's place with my own shuffle: `now` 70/79/80, `cap` 94/100/106, `entry`
+  72/69/75/84, `lr` 86/75/69/70.
+- **M2 PASS.** 300 Profit, loss or shut down problems: profit = (P − ATC) × q and TFC = (ATC − AVC) × q agreed with
+  the keys every time. The stem says "At the output where P = MC". In all 95 shut cases the label is "If it produces
+  those q units, what is its economic profit?", −TFC has its own mistake line ("what it earns if it shuts down …"),
+  and the solution ends "Shut down: output 0, loss −TFC". In 3,000 seeds no two of the answer and its mistake values
+  were equal. The decision step was keyed right in 300 of 300 (114 profit, 91 loss, 95 shut).
+- **M3 PASS.** On Change a cost at 390 and 1440 I tried 12 settings: lower rent alone, higher rent, flour alone,
+  both up, and eight mixed (rent $0 to $140 with flour $0.05 to $1). Each time the card and the cause line agree with
+  the drawn ATC₂ against ATC₁ (I sampled 41 x-positions along the paths) and with my own ATC = (100L + mQ + F) ÷ Q at
+  the 8 rows. Examples: rent $70, flour $0.30 gives "ATC shifts down at most outputs", and on wide screens "up past
+  267 loaves" (the curve is below at 38 of 41 positions and the crossing is at Q = 80 ÷ 0.3 = 267). Rent $70, flour $1
+  gives "up at most outputs, down below 80 loaves". The words "Moved up" are gone.
+- **M4 PASS.** Baker 1: "First baker: MC = AVC, both from zero". Baker 5 still says "MC = AVC: AVC at its lowest"
+  (the tie at $2.50, accepted). Bakers 2 and 4 say "MC below AVC: AVC falling", which is right.
+- **M5 PASS.** I opened `?ch=total` fresh, and also clicked the Total cost tab and then reloaded. At 390 and 1440, in
+  light and dark, the axis runs $0 to $1000, TC, TVC and TFC sit inside the plot, and the card reads "TC $450 = TVC
+  $300 + TFC $150". (A reload needs service workers blocked in the test so that the Premium stub still applies; this is
+  a test artifact, not a page bug.)
+- **M6 and M7 PASS.** I read every pair and every option. The "det" step always deals the pair's own determinant
+  and three from `NOT_DET`, so a second real determinant can never appear among the options. The six in `NOT_DET`
+  (production cost, factory hours, supply slope, shipping weight, distance from the factory, workers to make it) are
+  none of them demand determinants. In every pair the elastic good is elastic on any other determinant too: kitchen
+  remodels against toothpicks, new cars against salt, furniture sets against matches, TVs against shoelaces. The
+  necessity pairs also differ in budget share in the same direction. "Both are equally elastic" can never be argued.
+- **Reworded long-run options (15 read).** None can be ruled out by its direction words. "Firms enter (exit) only
+  because demand rose (fell)" and its why read cleanly both ways. Mass nouns are right ("honey is", "less copper
+  wire").
+- **Time pairs.** Each good names its own adjustments: gasoline (fuel-saving cars, carpools, moving closer),
+  electricity (efficient appliances, insulation, solar), heating oil (another furnace, insulation), bus rides (a bike
+  or a car, moving closer). All fine.
+- **Income goods.** Toothpaste (+0.4) and milk (+0.2) are fair normal necessities, with no conflicting textbook label.
+- **15 problems read per changed kind:** monopolistic competition, shutdown, long run, determinants, income,
+  coefficient (the mistake line now names "the elasticity by the midpoint method / the starting values", and I checked
+  both numbers), and the cost lab's fixed or per-unit kind (weekly table and weekly change, consistent).
+
+New small problems (wording only; no key is wrong):
+1. **Income drill label, mass nouns.** `elasticity-lab.js` line 249, `'So ' + gd.g + ' are:'`, shows "So milk are:",
+   "So toothpaste are:" and "So electricity are:". Milk and toothpaste are new in this round; electricity was there
+   before and I missed it. Fix: add `mass: true` to toothpaste, milk and electricity in `GOODS.necessity` and use
+   `'So ' + gd.g + (gd.mass ? ' is:' : ' are:')`.
+2. **Determinants solution, agreement.** Line 341, `cap(el) + ' is more elastic.'`, shows "Kitchen remodels is more
+   elastic.", "Designer handbags is …" and "Concert tickets is …". Should fix 6 fixed the whys but not this line. Fix:
+   `'More elastic: ' + cap(el) + '.'`.
