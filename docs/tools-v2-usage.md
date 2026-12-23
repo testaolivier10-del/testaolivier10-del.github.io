@@ -184,3 +184,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | pcalc2 recheck | 262,998 | 9,586,843 |
 | 2026-12-23 | psych2 builder (sensation, article, evidence) | 238,320 | 9,825,163 |
 | 2026-12-23 | psych2 review | 352,003 | 10,177,166 |
+| 2026-12-23 | psych2 fix round | 435,468 | 10,612,634 |
