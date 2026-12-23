@@ -119,3 +119,11 @@ Shared for the group (2026-12-22, 2 core container, other agents running; one wi
 - The figures are small on phones (7 px wide) to fit 20 to a side in stage 2; they read as people only up close.
 - Transition's pyramid changes at once with the rates (a stable population); the lag of a real pyramid is only told.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/hug1-review-2026-12-23.md` (BLOCK). Tests: `scripts/test/aphug-tool-hug1-review.test.mjs`.
+- **M3** The road's curves, `roadAt(s)` (printed rates, RNI, doubling, stage) and `EDGES` live in the model. The stage is `transitionStage` of the printed rates, so the tag, the RNI sign and the drill agree at every position; the bands are drawn at `EDGES` (1.52, 2.53, 3.50, 4.50). New curve points put the crossing at 4.5 (9.5 and 9.5). Also should fix 14: stage 4 now starts at births 13, deaths 9.
+- **M4** `genNeed(lo, kind)`: from a band reaching 65 the cause line says "many retiring: more pensions and care" (notch "fewer retiring: less pension and care cost"); 65 and over "more care needed".
+- **Should fixes**: 1 (migrate, needs, cause, future and cause2 options of one length; key longest at most 39%); 5 (labor migration sex ratio 130 to 250; validator male bars above 1.2 times the female); 7 (`pct100` largest remainder for the three brackets; the town reads the printed percents); 10 (Generations at 1440: the years track 58 px above the card edge so the Drag chip is whole, rows up to 26 px tall so the pyramid fills its column, the town level with the pyramid's middle). Cohort floor raised to 1,000 problems and 500 answer sets.
+- Sweep states added at s = 4.45 and 4.5 and at +58 and +60 years; the probe checks the stage against the printed rates, the RNI sign, the need words and that the brackets add to 100. 390 and 1440, light and dark: 0 failures.

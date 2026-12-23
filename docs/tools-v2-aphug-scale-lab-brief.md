@@ -127,3 +127,11 @@ Shared for the group (2026-12-22, 2 core container, other agents running; one wi
 - The world map is small on phones (the world is wide); Country A takes the full width.
 - Riverton's houses and streets are a regular grid; a real town is less tidy.
 - No real phone, screen reader or student test; the chains need a teacher's read (`scale-lab-v2`).
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/hug1-review-2026-12-23.md` (BLOCK). Tests: `scripts/test/aphug-tool-hug1-review.test.mjs`.
+- **M1** Map scale `detail` step: "streets of one town" only when `showsAt(larger)` shows streets or houses and `showsAt(smaller)` does not (1:50,000 or larger against 1:200,000 or smaller); otherwise "Which of the two maps shows a smaller area in more detail?" or "covers more ground". The why quotes Explore's words. `lod`, `showsOf` and `showsAt` moved into the model; the page and the validator use them.
+- **M2** Link sentences: key, the same clauses backward, the same clauses with the last two swapped (one step apart: the cause with another step of the chain), and one short sentence (cut before the effect, or the cause with its reason). No map scale sentence. Validator: only the key ends at the effect, at most one sentence under 70% of the key. Key longest 28% (strict), was 87%.
+- **Should fixes**: 1 (hide and limit options of one length; `hide` names the provinces, so the key changes); 6 (the ladder's words are `showsAt`'s, a "Detail on this screen" column and a line on printed 1:25,000 maps in "?"); 11 ("Streets" placed 700 m west, 500 m north of the center, on the blocks); 12 (the two regional pills never touch; French Guiana noted in "?"); 13 (scale step whys read "this is about …, so it is at the … scale"; garden variable "have a vegetable garden at home", matching its caption); 15 (with the knob at Global or Regional the cue sits to its right, "Drag the scale"); 16 (Kerala node note: the move crosses borders but the unit is one state of India). Should fix 16's eleven cases stay (real dated cases).
+- Checks: aphug tests 171 pass; content check, `build-aphug --check`, check-site, check-weight, check-tool-use (Map reader is now its old-frame sample), check-legibility on the three pages: pass. Sweep 390 and 1440, light and dark: 0 failures.

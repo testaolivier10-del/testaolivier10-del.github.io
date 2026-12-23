@@ -47,7 +47,7 @@ test('population lab: every kind has its pool', () => {
   const g = p => JSON.stringify(p.given) + '|' + plain(p.text).slice(0, 40);
   floors('population-lab', {
     rates: [g, 1200, 55], growth: [g, 700, 40], dependency: [g, 250, 45],
-    stage: [g, 400, 40], shape: [g, 1100, 3], cohort: [g, 380, 80]
+    stage: [g, 400, 40], shape: [g, 1100, 3], cohort: [g, 1000, 500]
   });
   // categories: every stage and every shape is asked
   const { M, model } = runtime('population-lab'), d = data('population-lab'), st = new Set(), sh = new Set();
@@ -59,6 +59,10 @@ test('diffusion lab: every kind has its pool', () => {
   const g = p => JSON.stringify(p.given) + '|' + plain(p.text).slice(0, 60);
   floors('diffusion-lab', {
     diffusion: [g, 900, 16], mixed: [g, 900, 8, ['People who moved', 'They are the largest']],
-    migration: [g, 900, 35], kinds: [g, 800, 8], ravenstein: [g, 550, 55]
+    migration: [g, 900, 35], kinds: [g, 900, 8], ravenstein: [g, 550, 55]
   });
+  // kinds of migration: real situations, not name swaps (review 2026-12-23, should fix 2): every scene comes up
+  const { M, model } = runtime('diffusion-lab'), seen = new Set();
+  for (const c of data('diffusion-lab').contexts.filter(c => c.types.includes('kinds'))) for (let s = 1; s <= 1200; s++) seen.add(model.generate(M.rng(s), c, 'kinds').given.scene);
+  assert.ok(seen.size >= 32 && seen.size === model.MSCENES.length, `${seen.size} kinds scenes of ${model.MSCENES.length}`);
 });

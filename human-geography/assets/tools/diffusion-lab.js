@@ -174,6 +174,15 @@
       before: function(){ hideCue(true); tourDid('time'); if(st.t >= 3.99){ st.t = 1; prog.value(1); } return true; },
       onEnd: function(){ st.take = true; paint(); } });
     player.el.classList.add('is-sm');
+    /* Keyboard (review 2026-12-23, should fix 8): an arrow press moves a quarter step (the input's own step is 0.01 for
+       smooth dragging, which took 300 presses); PageUp and PageDown move a whole step. Home, End and Play stay as they are. */
+    prog.input.addEventListener('keydown', function(e){
+      var d = { ArrowRight: 0.25, ArrowUp: 0.25, ArrowLeft: -0.25, ArrowDown: -0.25, PageUp: 1, PageDown: -1 }[e.key];
+      if(!d) return;
+      e.preventDefault(); player.stop();
+      var v = Math.abs(d) === 1 ? (d > 0 ? Math.floor(st.t + 1e-6) + 1 : Math.ceil(st.t - 1e-6) - 1) : Math.round((st.t + d) * 4) / 4;
+      v = Math.max(1, Math.min(4, v)); prog.value(v); tourDid('time'); st.t = v; st.take = false; paint();
+    });
     var timeRow = document.createElement('div'); timeRow.className = 'dlx-time'; timeRow.appendChild(player.el); timeRow.appendChild(prog.el);
     var cause = K.cause({ label: 'What happens' });
     lines.appendChild(timeRow); lines.appendChild(cause.el); stage.appendChild(lines);
@@ -408,6 +417,8 @@
       put(ct[0], ct[1] - 44 * z, 'Pull: jobs, a university', 'is-pull', [[ct[0] - 40, ct[1] - 48 * z], [ct[0], ct[1] + 44 * z], [ct[0] - 30, ct[1] - 70 * z]]);
       if(st.opp) put(tn[0], tn[1] - 66 * z, 'Opportunity: new jobs', 'is-opp', [[tn[0], tn[1] + 32 * z], [tn[0], tn[1] + 56 * z], [tn[0] + 40, tn[1] - 88 * z], [tn[0] - 20, tn[1] + 78 * z]]);
       else if(st.step && pastTown) put(tn[0], tn[1] + 32 * z, 'Lived here 2 years', 'is-step', [[tn[0], tn[1] - 40 * z]]);
+      // the town tap says what it does (review 2026-12-23, should fix 9), until the jobs are on
+      if(!st.opp) put(tn[0], tn[1] - 66 * z, 'Tap: new jobs here', 'is-opp is-hint', [[tn[0], tn[1] + 32 * z], [tn[0] + 40, tn[1] - 88 * z]]);
       if(st.chain) put(ct[0], ct[1] + 40 * z, 'Relatives already here', 'is-chain', [[ct[0] - 50, ct[1] + 40 * z], [ct[0] - 60, ct[1] + 64 * z], [ct[0] - 40, ct[1] - 92 * z], [ct[0] - 110, ct[1] + 20 * z], [ct[0] - 80, ct[1] + 86 * z]]);
       EL.tags.innerHTML = tg.join('');
       G.drawn = { u: u, where: placeWord(u), tags: tg.length };

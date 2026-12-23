@@ -138,13 +138,15 @@
         else { var rh = g.phone ? 11 : 16, pyrH = 17 * rh + 40, tH = g.phone ? 132 : 170; g.pyr = box(10, low0, W - 10, low0 + pyrH); g.town = { x0: 10, x1: W - 10, y0: low0 + pyrH + 10, y1: low0 + pyrH + 10 + tH }; g.H = H = g.town.y1 + 10; }
       } else {
         var top = g.phone ? 48 : 52;
-        if(wide){ g.pyr = box(16, top, W * 0.56, H - 70); g.town = { x0: W * 0.58, x1: W - 16, y0: Math.max(top + 20, H - 70 - 250), y1: H - 70 }; g.ytrack = [W * 0.08, H - 34, W * 0.5, H - 34]; }
+        // wide (review 2026-12-23, should fix 10): the years track sits 58 px above the card's edge so the first-visit
+        // Drag chip under its knob is whole; the town is as tall as the pyramid's people and level with them
+        if(wide){ g.pyr = box(16, top, W * 0.56, H - 92, 26); var pyMid = (g.pyr.top - 28 + g.pyr.bot) / 2, tH3 = Math.min(280, H - 96 - top - 20); g.town = { x0: W * 0.58, x1: W - 16, y0: pyMid - tH3 / 2, y1: pyMid + tH3 / 2 }; g.ytrack = [W * 0.08, H - 58, W * 0.5, H - 58]; }
         else { var rh2 = g.phone ? 12 : 17, ph = 17 * rh2 + 40, tH2 = g.phone ? 132 : 170; g.pyr = box(10, top, W - 10, top + ph); g.ytrack = [W * 0.12, top + ph + 34, W * 0.88, top + ph + 34]; g.town = { x0: 10, x1: W - 10, y0: top + ph + 66, y1: top + ph + 66 + tH2 }; g.H = H = g.town.y1 + 10; }
       }
       return g;
       // a pyramid box: rows from the bottom, figures from the middle; the right part holds the three age brackets
-      function box(x0, y0, x1, y1){
-        var labW = g.phone ? 86 : 112, cx = (x0 + x1 - labW) / 2, half = (x1 - x0 - labW) / 2 - 14, rowH = Math.min(g.phone ? 12 : 22, (y1 - y0 - 40) / 17);
+      function box(x0, y0, x1, y1, rmax){
+        var labW = g.phone ? 86 : 112, cx = (x0 + x1 - labW) / 2, half = (x1 - x0 - labW) / 2 - 14, rowH = Math.min(rmax || (g.phone ? 12 : 22), (y1 - y0 - 40) / 17);
         var iw = st.tab === 'gen' ? Math.min(g.phone ? 12 : 20, half / 11) : Math.min(g.phone ? 7 : 12, half / 21);
         return { x0: x0, x1: x1, cx: cx, half: half, rowH: rowH, iw: iw, top: y1 - 4 - rowH * 17, bot: y1 - 4, labX: x1 - labW + 6 };
       }

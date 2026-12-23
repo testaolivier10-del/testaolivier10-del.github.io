@@ -165,8 +165,16 @@
       at: function(){ if(!G || !G.track) return [0, 0]; var t2 = G.track; return [t2[0] + (t2[2] - t2[0]) * st.scale / 3 - 26, t2[1]]; } });
     var cueM = K.cue(layer, { key: 'aphug-sl-units', text: 'Drag to change the scale', side: 'right',
       at: function(){ if(!G || !G.ztrack) return [0, 0]; var t = G.ztrack; return [t[0] + (t[2] - t[0]) * st.f + 26, t[1]]; } });
-    var cue = { active: function(){ return cueA.active() || cueM.active(); }, place: function(){ if(cueA.active()) cueA.place(); if(cueM.active()) cueM.place(); },
-      show: function(){ return (st.tab === 'map' ? cueM : cueA).show(); }, hide: function(u){ if(cueA.active()) cueA.hide(u); if(cueM.active()) cueM.hide(u); } };
+    // with the units knob in the left half (Global or Regional) the cue sits to its right, so it never runs off the left
+    // edge of a phone (review 2026-12-23, should fix 15)
+    var cueR = K.cue(layer, { key: 'aphug-sl-units', text: 'Drag the scale', side: 'right',
+      at: function(){ if(!G || !G.track) return [0, 0]; var t2 = G.track; return [t2[0] + (t2[2] - t2[0]) * st.scale / 3 + 26, t2[1]]; } });
+    var cues = [cueA, cueR, cueM];
+    var cue = { active: function(){ return cues.some(function(c){ return c.active(); }); },
+      place: function(){ var want = st.tab === 'map' ? cueM : st.scale < 2 ? cueR : cueA, was = cues.filter(function(c){ return c.active(); })[0];
+        if(was && was !== want && st.tab !== 'map' && was !== cueM){ was.hide(false); want.show(); }
+        cues.forEach(function(c){ if(c.active()) c.place(); }); },
+      show: function(){ return (st.tab === 'map' ? cueM : st.scale < 2 ? cueR : cueA).show(); }, hide: function(u){ cues.forEach(function(c){ if(c.active()) c.hide(u); }); } };
     function hideCue(used){ if(cue.active()) cue.hide(used); }
 
     function setTab(v){
@@ -281,7 +289,12 @@
       else if(sc === 'national'){ var af = EL.af, c0 = BASES['country-a'].features.filter(function(ft){ return ft.id === 'capital'; })[0].c; pl.push(pillSvg(af.x + c0[0] * af.k, af.y + c0[1] * af.k, 'Country A ' + S.pct(Math.round(ds.national)), f.pill, 'is-big')); }
       else if(sc === 'local'){ var af2 = EL.af; BASES['country-a'].features.forEach(function(ft){ var p = ds.provinces.filter(function(x){ return x.id === ft.id; })[0]; pl.push(pillSvg(af2.x + ft.c[0] * af2.k, af2.y + ft.c[1] * af2.k, S.pct(p.value), f.pill)); }); }
       else { var wf2 = EL.wf, tr = S.top(ds.regions), br = S.bottom(ds.regions);
-        [[tr, 'is-hi'], [br, 'is-lo']].forEach(function(x){ var c = regionC(x[0].id); pl.push(pillSvg(wf2.x + c[0] * wf2.k, wf2.y + c[1] * wf2.k, shortReg(x[0].name) + ' ' + S.pct(x[0].value), f.pill, x[1])); }); }
+        // the two pills never touch (review 2026-12-23, should fix 12): the second moves above or below the first
+        var pb = [];
+        [[tr, 'is-hi'], [br, 'is-lo']].forEach(function(x){ var c = regionC(x[0].id), t = shortReg(x[0].name) + ' ' + S.pct(x[0].value), px = wf2.x + c[0] * wf2.k, py = wf2.y + c[1] * wf2.k, w = tw(t, f.pill, 900) + 14, h = f.pill + 10;
+          var bx = function(yy){ var x0 = clamp(px - w / 2, 4, G.W - w - 4); return [x0, yy - h / 2, x0 + w, yy + h / 2]; }, hit = function(b){ return pb.some(function(o){ return !(b[2] + 6 <= o[0] || o[2] + 6 <= b[0] || b[3] + 6 <= o[1] || o[3] + 6 <= b[1]); }); };
+          if(hit(bx(py)) && pb.length){ var o = pb[0], down = py >= (o[1] + o[3]) / 2; py = down ? o[3] + 6 + h / 2 : o[1] - 6 - h / 2; }
+          pb.push(bx(py)); pl.push(pillSvg(px, py, t, f.pill, x[1])); }); }
       EL.pills.innerHTML = pl.join('');
       EL.pills.classList.remove('is-in'); void EL.pills.getBBox; EL.pills.classList.add('is-in');
       var gap = hi - lo, n = units.length;
@@ -448,8 +461,10 @@
       boxes.push(cardB); boxes.push(bar.box);
       if(Lv.street >= 0.5){
         // close in: name what each layer is
-        var nm = Lv.house >= 0.5 ? [['Houses', 0.18, 0.3], ['Park', 0.62, 0.22], ['River', 0.5, 0.62]] : [['Streets', 0.25, 0.3], ['River', 0.62, 0.6]];
-        nm.forEach(function(n){ var x = wn.x + wn.w * n[1], y = wn.y + wn.h * n[2] + 10, w = tw(n[0], fs, 900) + 14, b = [x - w / 2, y - fs - 4, x + w / 2, y + 6]; if(n[0] === 'River'){ var ry = cy + riverY((x - cx) / k) * k; y = ry - 4 * 0; b = [x - w / 2, ry - fs / 2 - 6, x + w / 2, ry + fs / 2 + 6]; y = ry + fs * 0.36; }
+        // Streets sits on the street grid itself: 700 m west and 500 m north of the town's center (review 2026-12-23,
+        // should fix 11), in ground meters, so it stays on the blocks at every ratio where it shows
+        var nm = Lv.house >= 0.5 ? [['Houses', 0.18, 0.3], ['Park', 0.62, 0.22], ['River', 0.5, 0.62]] : [['Streets', -700, -500], ['River', 0.62, 0.6]];
+        nm.forEach(function(n){ var gm = n[0] === 'Streets', x = gm ? clamp(cx + n[1] * k, wn.x + 50, wn.x + wn.w - 50) : wn.x + wn.w * n[1], y = gm ? clamp(cy + n[2] * k, wn.y + 30, wn.y + wn.h - 30) : wn.y + wn.h * n[2] + 10, w = tw(n[0], fs, 900) + 14, b = [x - w / 2, y - fs - 4, x + w / 2, y + 6]; if(n[0] === 'River'){ var ry = cy + riverY((x - cx) / k) * k; y = ry - 4 * 0; b = [x - w / 2, ry - fs / 2 - 6, x + w / 2, ry + fs / 2 + 6]; y = ry + fs * 0.36; }
           if(free(b)){ boxes.push(b); lh.push('<g class="slx-lab"><rect x="' + r1(b[0]) + '" y="' + r1(b[1]) + '" width="' + r1(b[2] - b[0]) + '" height="' + r1(b[3] - b[1]) + '" rx="' + r1((b[3] - b[1]) / 2) + '"/>' + T_(x, n[0] === 'River' ? y : y - 2, n[0], '', 'middle', fs) + '</g>'); } });
       } else {
         labs.forEach(function(l){ var w = tw(l.t, fs, 900) + 12, x = clamp(l.x, wn.x + w / 2 + 4, wn.x + wn.w - w / 2 - 4), y = l.big ? l.y : l.y - 10, b = [x - w / 2, y - fs - 3, x + w / 2, y + 5];
@@ -545,7 +560,7 @@
         '<p>1:25,000 means 1 cm on the map stands for 25,000 cm (250 m) on the ground. The fraction 1/25,000 is larger than 1/5,000,000, so 1:25,000 is the <b>larger scale</b>: it shows a <b>small area in detail</b>. A small-scale map shows a large area with little detail. Many students swap the two: the words describe the fraction, not the area. “Large” and “small” compare maps; there is no single cutoff.</p>' +
         T.dataTable(['Map scale', '1 cm on the map', 'A map 10 cm across shows', 'Detail on this screen'], lad.map(function(l){ return [S.ratio(l.denom), dist(l.kmPerCm * 1000), l.shows, l.what]; }), 'Map scale ladder') +
         '<p>A printed 1:25,000 map often shows single buildings. On a screen the same ratio draws a house only a few pixels wide, so Riverton shows streets and blocks there and each house only from about 1:13,000.</p>' +
-        '<p class="ls-sub">On a screen the ratio assumes 1 cm = 37.8 pixels (a CSS centimeter); screens differ, which is why online maps show a scale bar instead of a ratio. Riverton, its towns and Country A are invented. The data are invented for practice. ' + esc(window.ApHugMap ? window.ApHugMap.BORDER_NOTE : '') + ' Base map: Natural Earth.</p>';
+        '<p class="ls-sub">On a screen the ratio assumes 1 cm = 37.8 pixels (a CSS centimeter); screens differ, which is why online maps show a scale bar instead of a ratio. Riverton, its towns and Country A are invented. The data are invented for practice. On the regional map France’s shade includes French Guiana in South America, an overseas region of France. ' + esc(window.ApHugMap ? window.ApHugMap.BORDER_NOTE : '') + ' Base map: Natural Earth.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
 

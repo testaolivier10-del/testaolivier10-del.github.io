@@ -112,3 +112,11 @@ Shared for the group (2026-12-22, 2 core container, other agents running; one wi
 - The hearth for each carrier is fixed (one per kind, as before); choosing a hearth is not in Explore.
 - The family moves at the same speed over the pass; the obstacle is told by the tag and the cause line, not felt.
 - No real phone, screen reader or student test.
+
+## Review fixes (2026-12-23)
+
+Review: `docs/tools-v2-reviews/hug1-review-2026-12-23.md` (BLOCK). Tests: `scripts/test/aphug-tool-hug1-review.test.mjs`.
+- **M5** `EXCLUDE`: step migration and rural-to-urban are never dealt as each other's distractors (village to town to capital is both). Validator checks it on every problem.
+- **M6** The environmental intervening opportunity is plainly environmental ("the rains have not failed and the wells are full"); a test bars farmland, jobs, pay and rent from every environmental factor.
+- **Should fixes**: 2 (32 kinds scenes, four per kind, real situations; the depth test requires every scene); 3 (one text for both mixed maps, "arrows, if any, show people moving"; the four "why" reasons of one length for both maps; no "Yes. Right."); 4 (transhumance in the Western Uplands or Northern Hills, or no province); 8 (time bar: an arrow moves a quarter step, PageUp and PageDown a whole step); 9 (the town tap carries a dashed "Tap: new jobs here" label until the jobs are on); 13 (contagious Step 4 reads "still spreading outward"). The validator's scene clues now accept every new refugee and asylum wording.
+- Sweep 390 and 1440, light and dark: 0 failures; the time bar keys checked in a real browser (1 → 1.25 → 1.5 → PageUp 2 → 1.75 → PageDown 1).
