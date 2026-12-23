@@ -234,8 +234,9 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
 - **Review fixes (2026-12-23, docs/tools-v2-reviews/micro2-review-2026-12-23.md).** Test yourself's import quota says
   the licenses are given free to a few importers, so the quota rent goes to the license holders (were they auctioned,
   the government would get it, as with a tariff); its market is a table of straight-line schedules, not a graph.
-  The monopsony minimum wage problems set the minimum between the monopsony wage and the competitive wage, the range
-  where employment rises; above the competitive wage it can fall, which Explore shows and the drill does not ask.
+  The monopsony minimum wage problems set the minimum either between the monopsony wage and the competitive wage
+  (employment rises) or, in about 2 in 5 (since the recheck), above the MRP of the monopsony's last worker (employment
+  falls to the workers whose MRP is at least the minimum).
   The least-cost and incidence steps ask for the statement right "reason and all": the right input or side with a
   reason that does not decide it (the larger marginal product, who sends the tax) is graded wrong. On a phone the
   fair's signs show 9.50 without the "$" (room on the sign).

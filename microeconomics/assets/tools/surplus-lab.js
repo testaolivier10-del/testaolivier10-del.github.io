@@ -189,9 +189,9 @@
       at: function(){ if(!Gm) return null; var m = mapP(); return [m.X(93), m.Y(st.tr.sw)]; },
       pick: function(x, y){ var m = mapP(); return clamp(Math.round(m.gy(y) * 4) / 4, 1.5, 9); }, dir: vert,
       valuetext: function(v){ var r = solve(trO({ sw: v })); return 'World price ' + c2(v) + (r.exp ? ': exports ' + n0(r.exports) : ': imports ' + n0(r.imports)) + ' bottles'; },
-      // review fix M3: on a phone with a tariff or a quota the domestic price line sits just above the world line, so the
-      // tag goes beside the knob, on the green world line, not above it
-      tag: function(v){ return 'World ' + c2(v); }, tagSide: function(){ return Gm && Gm.phone && st.tab === 'trade' && st.tr.mode !== 'free' && solve(trO()).pdom > st.tr.sw + 0.05 ? 'left' : 'up'; }, bounds: bnd,
+      // review fix M3 (recheck N7: at every width): with a tariff or a quota the domestic price line sits just above the world
+      // line, so the tag goes beside the knob, on the green world line, not above it
+      tag: function(v){ return 'World ' + c2(v); }, tagSide: function(){ return Gm && st.tab === 'trade' && st.tr.mode !== 'free' && solve(trO()).pdom > st.tr.sw + 0.05 ? 'left' : 'up'; }, bounds: bnd,
       onStart: function(){ st.drag = true; }, onInput: function(v){ hideCue(true); tourDid('w'); st.tr.w = st.tr.sw = v; paint(); }, onEnd: function(){ st.drag = false; paint(); } });
     var kF = K.handle(layer, { key: 'apmicro-slx-f', label: 'The tariff per bottle: drag it up or down; arrow keys move it 25 cents', value: 1, min: 0, max: 3, step: 0.25, quiet: true,
       at: function(){ if(!Gm) return null; var m = mapP(); return [m.X(6), m.Y(Math.min(PE, st.tr.sw + st.tr.sf))]; },

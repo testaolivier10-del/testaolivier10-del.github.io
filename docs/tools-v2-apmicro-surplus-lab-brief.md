@@ -136,3 +136,23 @@ pays 1,500 / 191; subsidies 1,498 / 401; free trade 1,500 / 264 (exports alone 6
 Checks: `node --test` on the three tool tests (17 pass) and the depth test (3 pass); the apmicro content check (0
 failing); build-apmicro and build-apmacro `--check`; check-site; check-weight; check-legibility on the three pages; the
 sweeps at 390 and 1440, light and dark (56 states, 1,016 checks, 0 failures each).
+
+## Recheck fixes (2026-12-23)
+The recheck (`docs/tools-v2-reviews/micro2-review-2026-12-23.md` "Recheck") passed M1 to M3 and found N1 to N4 and N7.
+- **N1, quota "who gets the rectangle".** Every option echoes the stem: the government "which issues the import
+  licenses", domestic buyers and producers "of (competing with) the licensed imports"; the key stays the license
+  holders (the validator reads it by its opening).
+- **N2, free trade "who".** The reversed comparison ("Domestic producers gain more than domestic consumers lose" for
+  imports, the mirror for exports) and "X lose more than Y gain, so total surplus falls" replace "gain from the world":
+  three options say "lose", all four name both groups; the key and its reverse share one wording.
+- **N4, who pays a tax.** Both sides' elasticity options take one form a problem ("less elastic" or "responds less to
+  price"); the "equally" option says "split it equally" in every problem, and the even key matches the form ("equally
+  elastic" or "responds equally to price").
+- **N7.** The world price tag goes beside its knob, on the green line, at every width with a tariff or quota.
+- **Subsidy "why".** The key names the subsidy; the true-fact distractor is gone.
+- **Ceiling step.** The two quantity readings share one wording, the two curve readings another.
+- **Test.** The option-pattern test gained stem echo, odd or common opening and a word only one option has (across
+  problems; the subsidy "why" and quota "who" steps, one fixed claim each, skip that guesser).
+Worst guesser rates now (1,500 seeds): ceiling 34% (minority), who pays 27%, subsidy why 38% (common opening), free
+trade who 37% (rank 3), quota who 33% (stem echo). Pools: ceilings 1,500 / 390, who pays 1,500 / 190, subsidies
+1,497 / 369, free trade 1,500 / 469 (exports 626 / 228), tariffs 1,466 / 570 (quotas 626 / 498).

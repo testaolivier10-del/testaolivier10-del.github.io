@@ -15,6 +15,11 @@
      majority, minority        the option whose parts (split at every connector) appear most (least) often elsewhere
      rank-<k>                  the option at place k when the options are sorted by length (ties shared)
      longest, shortest         the only longest (shortest) option
+     stem-echo                 the option sharing the most words with the stem (the problem text and the step label)
+     opening-odd, -common      the options whose opening (first two words) no other option has, or the largest
+                               group of options opening alike (only when the openings are not all alike or all apart)
+     (and, across problems, uniqueWords(): a word only one option has, if it marks the key over 40% of the problems
+     where it is that rare; recheck 2026-12-23, N1 to N3)
      num-low, num-high, num-mid when every option leads with its own number: the smallest, largest or a middle one
    (when two options share a number, the number is one side of a two-by-two, a content dimension, not a rank) */
 const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ');
@@ -46,7 +51,9 @@ export function split(o) {
 }
 const parts = o => plain(o).split(ALLCUT).map(x => x.trim().toLowerCase()).filter(Boolean);
 
-export function hits(step) {
+const STOP = new Set('the a an and or of to in on at for by is are it its as be this that with from than more less what which who how does do each one their they them his her not no but so if into out per'.split(' '));
+const words = t => plain(t).toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).filter(w => w.length >= 3 && !STOP.has(w));
+export function hits(step, stem) {
   const n = step.options.length, k = step.correct, out = {};
   const pick = (name, cand) => { out[name] = !cand.length ? 1 / n : cand.includes(k) ? 1 / cand.length : 0; };
   const S = step.options.map(split), H = S.map(s => head(s.head)), A = step.options.map(o => subj(plain(o))), R = S.map(s => why(s.reason));
@@ -67,6 +74,15 @@ export function hits(step) {
   for (let r = 0; r < n; r++) out['rank-' + (r + 1)] = L[k] === sorted[r] ? 1 / L.filter(x => x === sorted[r]).length : 0;
   const longest = L.filter(x => x === sorted[0]).length === 1 ? [L.indexOf(sorted[0])] : [], shortest = L.filter(x => x === sorted[n - 1]).length === 1 ? [L.indexOf(sorted[n - 1])] : [];
   out.longest = longest.includes(k) ? 1 : 0; out.shortest = shortest.includes(k) ? 1 : 0;
+  if (stem != null) {
+    const sw = new Set(words(stem)), ec = step.options.map(o => new Set(words(o)).size ? [...new Set(words(o))].filter(w => sw.has(w)).length : 0);
+    const em = Math.max(...ec), en = Math.min(...ec);
+    pick('stem-echo', em > en ? ec.map((x, i) => x === em ? i : -1).filter(i => i >= 0) : []);
+  }
+  const op = step.options.map(o => plain(o).toLowerCase().split(/\s+/).slice(0, 2).join(' ').replace(/[,:;]$/, ''));
+  const og = op.map(x => op.filter(y => y === x).length), ogMax = Math.max(...og), ogMin = Math.min(...og);
+  pick('opening-odd', ogMax > 1 && ogMin === 1 ? og.map((x, i) => x === 1 ? i : -1).filter(i => i >= 0) : []);
+  pick('opening-common', ogMax > ogMin ? og.map((x, i) => x === ogMax ? i : -1).filter(i => i >= 0) : []);
   const N = step.options.map(o => { const m = plain(o).replace(/,(\d{3})/g, '$1').match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; });
   if (N.every(x => x != null) && new Set(N).size === n) {
     const lo = Math.min(...N), hi = Math.max(...N);
@@ -74,4 +90,23 @@ export function hits(step) {
     pick('num-mid', N.map((x, i) => x !== lo && x !== hi ? i : -1).filter(i => i >= 0));
   }
   return out;
+}
+
+/* Across problems: for each word, the problems in which exactly one option has it, and how often that option is the
+   key. add(step) per problem; worst(minShare) gives the word that marks the key most often among words rare in at
+   least minShare of the problems (a word that only the key ever has, like "lose" in N2, scores 100%). */
+export function uniqueWords() {
+  const W = {}; let n = 0;
+  return {
+    add(step) {
+      n++;
+      const sets = step.options.map(o => new Set(words(o))), seen = new Set();
+      sets.forEach((ws, i) => ws.forEach(w => { if (seen.has(w)) return; seen.add(w); const holders = sets.filter(x => x.has(w)).length; if (holders !== 1) return; const e = W[w] || (W[w] = { u: 0, k: 0 }); e.u++; if (i === step.correct) e.k++; }));
+    },
+    worst(minShare = 0.2) {
+      let best = { word: null, rate: 0, u: 0 };
+      for (const [w, e] of Object.entries(W)) if (e.u >= minShare * n && e.k / e.u > best.rate) best = { word: w, rate: e.k / e.u, u: e.u };
+      return best;
+    }
+  };
 }

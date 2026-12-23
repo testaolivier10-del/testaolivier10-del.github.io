@@ -61,14 +61,21 @@ export function recheck(p, c, w, errs) {
     need(step(p, 'hire').cell.answer === h, `hire key, own ${h}`);
     need(comp > h, 'the competitive market does not hire more');
     if (p.variant === 'minwage') {
-      // with a minimum wage: MFC is the minimum wage for every worker willing to work at it; hire while MRP >= MFC
-      const t1 = monoTable(g.m, g.mw), h1 = hires(mrp, t1.map(r => r.mfc));
-      need(g.mw > t[h - 1].w && g.mw <= g.m.a + g.m.b * comp, 'the minimum wage is not between the monopsony and the competitive wage');
-      need(step(p, 'hiremw').cell.answer === h1 && h1 > h, `minimum wage hire key ${step(p, 'hiremw').cell.answer}, own ${h1}`);
-      need(t1[h1 - 1].w <= g.mw, 'the minimum wage hire is more than will work at the minimum wage');
+      // with a minimum wage, recounted by profit: the hiring that maximizes the sum of MRP minus the wage bill, where
+      // each of L workers is paid the larger of the minimum and the supply wage (ties hired)
+      const profit = L => t.slice(0, L).reduce((a, r) => a + r.mrp, 0) - L * Math.max(g.mw, L ? t[L - 1].w : 0);
+      let h1 = 0; for (let L = 1; L <= t.length; L++) if (profit(L) >= profit(h1) - 1e-9) h1 = L;
+      need(step(p, 'hiremw').cell.answer === h1, `minimum wage hire key ${step(p, 'hiremw').cell.answer}, own ${h1}`);
+      need(t[h1 - 1].w <= g.mw, 'the minimum wage hire is more than will work at the minimum wage');
       need(close(step(p, 'billmw').cell.answer, g.mw * h1), 'minimum wage bill key');
-      const ef = step(p, 'effect'), ek = ef.options[ef.correct];
-      need(/^(Employment rises|More workers are hired|It hires more workers)/.test(ek) && /(just the minimum wage|flat minimum wage|drops to the minimum wage)/.test(ek), 'the minimum wage effect key');
+      const up = h1 > h, ef = step(p, 'effect'), ek = ef.options[ef.correct];
+      need(h1 !== h, 'the minimum wage does not change the hiring');
+      need(up === !g.high, 'the direction does not match the range of the minimum wage');
+      if (up) need(g.mw > t[h - 1].w && g.mw <= g.m.a + g.m.b * comp, 'a rising case whose minimum is not between the monopsony and the competitive wage');
+      else need(g.mw > t[h - 1].mrp, 'a falling case whose minimum is not above the MRP of the last worker hired before');
+      const rises = /^(Employment rises|More workers are hired|It hires more workers)/, mfc = /(MFC drops|costs just the minimum wage)/, above = /(above the MRP|MRP below the minimum)/;
+      need(up ? rises.test(ek) && mfc.test(ek) : !rises.test(ek) && above.test(ek), 'the minimum wage effect key');
+      need(ef.options.length === 4 && ef.options.filter(o => rises.test(o)).length === 2 && ef.options.filter(o => mfc.test(o)).length === 2, 'the effect step is not the two-by-two');
       need(!step(p, 'graph') && !step(p, 'wage'), 'a minimum wage problem still has the graph or wage step');
       return;
     }

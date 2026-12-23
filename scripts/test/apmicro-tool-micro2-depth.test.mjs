@@ -14,32 +14,42 @@
    give; majority and minority over the parts; each length rank; the only longest and shortest; the number rank), and
    none finds the key more than 40% of the time (the least-cost and incidence steps, M1 and M2, among them); and the
    kinds that gained a second form (exports in trade, the quota in tariff, the minimum wage in monopsony) have a deep
-   pool of each form (VARIANTS). */
+   pool of each form (VARIANTS).
+   Recheck (2026-12-23, N1 to N4): the attacks also guess by stem echo (the option sharing most words with the problem
+   and the step label) and by opening (the option opening unlike the others, or like the most), and, across problems,
+   by a word only one option has (uniqueWords, a word that is that rare in at least 10% of the problems; "lose" in N2
+   marked the key 100%). Two steps whose key is one fixed claim in every problem (the subsidy's "why" and the quota's
+   "who gets the rectangle") are left out of that one guesser: their keyed words are the claim itself, so it measures
+   memory of the answer, not a pattern. And the monopsony minimum wage problems key "falls" in about 2 in 5. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runtime } from '../lib/apmicro-tool-checks/_shared.mjs';
 import { ROOT } from '../lib/apmicro-build.mjs';
-import { hits } from '../lib/apmicro-tool-checks/_patterns.mjs';
+import { hits, uniqueWords } from '../lib/apmicro-tool-checks/_patterns.mjs';
 
 const N = 1500;
 const plain = s => String(s).replace(/<[^>]+>/g, '');
 // [distinct problems, distinct answer sets], each about 80% of what 1,500 seeds gave on 2026-12-23. Small answer
 // sets are kinds whose answers are ideas, not numbers (the kind of externality, which point, which way): quantity
 // has 24 (4 kinds x 2 points x the comparison's wordings), fix 30 (the per-unit amounts).
+// Derived demand's floor fell from 900 to 700 at the recheck: its two-by-two options now share one wording per part
+// (885 distinct problems from 1,500 seeds, against 1,193 with independent wordings).
 export const FLOORS = {
   'surplus-lab': { 'surplus/surplus': [900, 80], 'controls/control': [1200, 200], 'taxes/tax': [1000, 200], 'taxes/incidence': [1200, 150], 'subsidies/subsidy': [1200, 320], 'trade/trade': [1200, 110], 'trade/tariff': [1100, 60] },
   'externality-lab': { 'mill/quantity': [1100, 16], 'mill/dwl': [1100, 700], 'mill/fix': [700, 24], 'flu/quantity': [1100, 16], 'flu/dwl': [1100, 700], 'flu/fix': [700, 24],
     'bees/quantity': [1100, 16], 'bees/dwl': [1100, 700], 'bees/fix': [700, 24], 'music/quantity': [1100, 16], 'music/dwl': [1100, 700], 'music/fix': [700, 24],
     'lights/public': [1100, 450], 'fireworks/public': [1100, 450] },
-  'factor-lab': { 'bakery/hire': [1200, 430], 'bakery/leastcost': [1100, 75], 'carwash/hire': [1200, 430], 'carwash/leastcost': [1100, 75], 'orchard/derived': [900, 240], 'print/derived': [900, 240], 'mill/monopsony': [1000, 550], 'clinic/monopsony': [1000, 550] }
+  'factor-lab': { 'bakery/hire': [1200, 430], 'bakery/leastcost': [1100, 75], 'carwash/hire': [1200, 430], 'carwash/leastcost': [1100, 75], 'orchard/derived': [700, 240], 'print/derived': [700, 240], 'mill/monopsony': [1000, 550], 'clinic/monopsony': [1000, 550] }
 };
 // [distinct problems, distinct answer sets] of each second form, about 80% of what 1,500 seeds gave on 2026-12-23
 export const VARIANTS = {
   'surplus-lab': { 'trade/trade/exports': [500, 100], 'trade/tariff/quota': [500, 400] },
   'factor-lab': { 'mill/monopsony/minwage': [250, 240], 'clinic/monopsony/minwage': [250, 240] }
 };
+// the steps whose key is the same claim in every problem: no unique-word guesser (see the header)
+export const FIXED_CLAIM = { 'surplus-lab': ['why', 'rent-who'] };
 function answerOf(s) {
   if (s.kind === 'num' || s.kind === 'unit') return String(s.cell && s.cell.answer);
   if (s.kind === 'choice') return plain(s.options[s.correct]);
@@ -51,7 +61,7 @@ export function measure(slug) {
   const D = JSON.parse(readFileSync(join(ROOT, 'microeconomics', 'data', 'tools', `${slug}.json`), 'utf8'));
   const { M, model } = runtime(slug), out = {};
   for (const c of D.contexts) for (const t of c.types) {
-    const probs = new Set(), ans = new Set(), bias = {}, place = {}, pat = {}, vars = {}; let fixed = 0;
+    const probs = new Set(), ans = new Set(), bias = {}, place = {}, pat = {}, vars = {}, uniq = {}, falls = { n: 0, k: 0 }; let fixed = 0;
     for (let i = 0; i < N; i++) {
       const p = model.generate(M.rng(1000 + i * 7919), c, t);
       const pk = plain(p.text) + '|' + plain(p.table || '') + '|' + JSON.stringify(p.figure || null) + '|' + JSON.stringify(p.steps.map(s => [s.label, s.options || null, s.spec || null])), ak = p.steps.map(answerOf).join('|');
@@ -59,8 +69,10 @@ export function measure(slug) {
       if (p.variant) { const vv = vars[p.variant] || (vars[p.variant] = { probs: new Set(), ans: new Set() }); vv.probs.add(pk); vv.ans.add(ak); }
       for (const s of p.steps) if (s.kind === 'choice' && s.options.length >= 3) {
         const a = pat[s.key] || (pat[s.key] = { n: 0, h: {} }); a.n++;
-        for (const [k, v] of Object.entries(hits(s))) a.h[k] = (a.h[k] || 0) + v;
+        for (const [k, v] of Object.entries(hits(s, plain(p.text) + ' ' + plain(s.label)))) a.h[k] = (a.h[k] || 0) + v;
+        if (!(FIXED_CLAIM[slug] || []).includes(s.key)) (uniq[s.key] || (uniq[s.key] = uniqueWords())).add(s);
       }
+      if (p.variant === 'minwage') { const e = p.steps.find(x => x.key === 'effect'); falls.n++; if (/^(Employment falls|Fewer workers|It hires fewer)/.test(plain(e.options[e.correct]))) falls.k++; }
       const sr = M.rng(77 + i * 104729);
       for (const s of p.steps) if (s.kind === 'choice') {
         if (s.fixed) fixed++;
@@ -78,7 +90,7 @@ export function measure(slug) {
         if (score[s.correct] === low) b.min += 1 / lows;
       }
     }
-    out[`${c.id}/${t}`] = { problems: probs.size, answers: ans.size, bias, place, fixed, pat, vars };
+    out[`${c.id}/${t}`] = { problems: probs.size, answers: ans.size, bias, place, fixed, pat, vars, uniq: Object.fromEntries(Object.entries(uniq).map(([k, u]) => [k, u.worst(0.1)])), falls };
   }
   return out;
 }
@@ -101,6 +113,9 @@ for (const slug of Object.keys(FLOORS)) {
         assert.ok(c / pl.n <= 0.4, `${slug} ${k} step ${step}: the key is in place ${+at + 1} ${Math.round(100 * c / pl.n)}% of the time`);
       for (const [step, a] of Object.entries(g.pat)) for (const [atk, h] of Object.entries(a.h))
         assert.ok(h / a.n <= 0.4, `${slug} ${k} step ${step}: the option pattern "${atk}" finds the key ${Math.round(100 * h / a.n)}% of the time`);
+      for (const [step, w] of Object.entries(g.uniq))
+        assert.ok(w.rate <= 0.4, `${slug} ${k} step ${step}: the word "${w.word}", when only one option has it, is the key ${Math.round(100 * w.rate)}% of the time`);
+      if (g.falls.n) assert.ok(g.falls.k / g.falls.n >= 0.25 && g.falls.k / g.falls.n <= 0.55, `${slug} ${k}: the minimum wage problems key "falls" in ${g.falls.k} of ${g.falls.n}`);
     }
     for (const [kv, [fp, fa]] of Object.entries(VARIANTS[slug] || {})) {
       const [cid, t, v] = kv.split('/'), g = got[`${cid}/${t}`].vars[v];

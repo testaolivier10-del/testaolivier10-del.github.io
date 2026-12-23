@@ -100,29 +100,43 @@
      wordings that puts the key there, untied, is chosen (every combination is tried, or 512 drawn at random when there are more; with none, the nearest place).
      So neither the longest, the shortest nor any middle place finds the key more often than chance. */
   function balanceWords(r, opts, correct){
+    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; });
+    return balanceSlots(r, W, function(c){ return c.map(function(w, i){ return W[i][w]; }); }, correct);
+  }
+  /* The same, over slots (recheck 2026-12-23, N2 to N4): a slot is one part with its wordings (a head, a reason, a
+     frame) that several options share, so the options that share a part share its words and no wording word belongs
+     to one option alone. make(choice) builds the options from one wording index per slot. Also kept off: the key
+     alone in the openings (first two words) while other options open alike. */
+  function balanceSlots(r, S, make, correct){
     var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; };
-    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; }), n = W.length, combos = [], idx = W.map(function(){ return 0; });
-    var all = W.reduce(function(a, w){ return a * w.length; }, 1);
+    var n0 = S.length, combos = [], idx = S.map(function(){ return 0; });
+    var all = S.reduce(function(a, w){ return a * w.length; }, 1);
     if(all <= 512) for(;;){
       combos.push(idx.slice());
-      var j = n - 1; while(j >= 0 && ++idx[j] >= W[j].length){ idx[j] = 0; j--; }
+      var j = n0 - 1; while(j >= 0 && ++idx[j] >= S[j].length){ idx[j] = 0; j--; }
       if(j < 0) break;
-    } else for(var t = 0; t < 512; t++) combos.push(W.map(function(w){ return r.int(0, w.length - 1); }));
+    } else for(var t = 0; t < 512; t++) combos.push(S.map(function(w){ return r.int(0, w.length - 1); }));
     // and the key does not alone share the most or the fewest parts (split at the connectors) with the other options
     var cut = /\s*(?:,\s*)?\b(?:because|since)\b\s*|,\s*(?:as|which|so|and)\b\s*|\s*:\s*|\s*;\s*|\s+\u2192\s+|\s+and\s+(?:so\s+)?/i;
     var parts = function(t){ return String(t).replace(/<[^>]+>/g, '').split(cut).map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean); };
-    var target = r.int(0, n - 1), best = [], bestD = 1e9;
+    var open2 = function(t){ return String(t).replace(/<[^>]+>/g, '').toLowerCase().split(/\s+/).slice(0, 2).join(' ').replace(/[,:;]$/, ''); };
+    // the target place is drawn from the places some combination can give the key untied (with none, any place)
+    var reach = {};
+    combos.forEach(function(c){ var ls = make(c).map(L), k = ls[correct]; if(ls.filter(function(x){ return x === k; }).length === 1) reach[ls.filter(function(x){ return x > k; }).length] = 1; });
+    var n = make(combos[0]).length, places = Object.keys(reach).map(Number), target = places.length ? r.pick(places) : r.int(0, n - 1), best = [], bestD = 1e9;
     combos.forEach(function(c){
-      var ls = c.map(function(w, i){ return L(W[i][w]); }), k = ls[correct];
+      var O = make(c), ls = O.map(L), k = ls[correct];
       var above = ls.filter(function(x){ return x > k; }).length, tie = ls.filter(function(x){ return x === k; }).length > 1;
-      var P = c.map(function(w, i){ return parts(W[i][w]); }), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
+      var P = O.map(parts), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
       var hi = Math.max.apply(null, sc), lo = Math.min.apply(null, sc), alone = hi > lo && ((sc[correct] === hi && sc.filter(function(x){ return x === hi; }).length === 1) || (sc[correct] === lo && sc.filter(function(x){ return x === lo; }).length === 1));
-      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (tie ? 1 : 0);
+      var op = O.map(open2), og = op.map(function(x){ return op.filter(function(y){ return y === x; }).length; }), odd = og[correct] === 1 && Math.max.apply(null, og) > 1;
+      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (odd ? 2 : 0) + (tie ? 1 : 0);
       if(d < bestD){ bestD = d; best = [c]; } else if(d === bestD) best.push(c);
     });
-    var ch = r.pick(best);
-    return ch.map(function(w, i){ return W[i][w]; });
+    return make(r.pick(best));
   }
+
+  function slotted(r, S, make, why, correct){ return { options: balanceSlots(r, S, make, correct), why: why, correct: correct }; }
   function words(r, opts, correct){
     return { options: balanceWords(r, opts, correct), why: opts.map(function(o){ return o[1]; }), correct: correct };
   }
@@ -130,15 +144,17 @@
   var TYPE_OPTS = ['neg-prod', 'pos-prod', 'pos-cons', 'neg-cons'];
   // The kind and policy options in wordings of different lengths (review fix: each context keys the same option, so
   // one wording each kept the key at one length rank).
+  /* The kind and policy options (recheck N3): one frame for all four options in a problem, with the production and
+     the consumption phrase (or the producer and the consumer phrase) worded on their own, so the openings match and
+     the lengths still vary. The key is fixed per context, as the first review accepted. */
+  var PROD = ['in production', 'from producing the good', 'from making it'], CONS = ['in consumption', 'from consuming the good', 'from using it'];
   function typeWords(r, correct){
-    return balanceWords(r, TYPE_OPTS.map(function(t){ var nm = KINDS[t].name.split(' '); return [[cap(KINDS[t].name), 'A ' + KINDS[t].name, 'A ' + nm[0] + ' externality in ' + nm[1]]]; }), correct);
+    return balanceSlots(r, [PROD, CONS], function(c){ return TYPE_OPTS.map(function(t){ return 'A ' + KINDS[t].name.split(' ')[0] + ' externality ' + (KINDS[t].curve === 'S' ? PROD[c[0]] : CONS[c[1]]); }); }, correct);
   }
-  var POLICY_W = {
-    'neg-prod': ['A per-unit tax on producers', 'A tax on producers for each unit', 'A per-unit tax collected from producers'],
-    'pos-prod': ['A per-unit subsidy to producers', 'A subsidy to producers for each unit', 'A per-unit subsidy paid to producers'],
-    'pos-cons': ['A per-unit subsidy to consumers', 'A subsidy to consumers for each unit', 'A per-unit subsidy paid to consumers'],
-    'neg-cons': ['A per-unit tax on consumers', 'A tax on consumers for each unit', 'A per-unit tax collected from consumers']
-  };
+  var PRODS = ['producers', 'the firms that make it', 'sellers of the good', 'the producers of the good'], CONSS = ['consumers', 'the people who buy it', 'buyers of the good', 'the consumers of the good'];
+  function policyWords(r, correct){
+    return balanceSlots(r, [PRODS, CONSS], function(c){ return TYPE_OPTS.map(function(t){ var k = KINDS[t]; return 'A per-unit ' + (k.cost ? 'tax on ' : 'subsidy to ') + (k.curve === 'S' ? PRODS[c[0]] : CONSS[c[1]]); }); }, correct);
+  }
   function genQuantity(r, ctx0){
     var ctx = variant(r, ctx0), n = pickNum(r, ctx), v = nums(ctx, ctx.ext, n), K = KINDS[ctx.ext], askMarket = r() < 0.4;
     var who = ctx.who, cb = K.cost ? 'cost' : 'benefit';
@@ -148,15 +164,13 @@
     var M2 = function(d){ return 'The market makes ' + d + ' than is efficient'; }, B = cb + ' to ' + who;
     var IGN = function(d){ return [M2(d) + ' because buyers and sellers ignore the ' + B, M2(d) + ', since buyers and sellers leave out the ' + B, M2(d) + ' because the deal between buyers and sellers ignores the ' + B]; },
       INC = function(d){ return [M2(d) + ' because the price buyers and sellers agree on includes the ' + B, M2(d) + ', since buyers and sellers already count the ' + B, M2(d) + ' because the price between buyers and sellers includes the ' + B]; };
-    var cmp = words(r, [
-      [IGN(wantMore ? 'more' : 'less'),
-        'Right: buyers and sellers ignore the ' + cb + ' to ' + who + ', so they trade ' + (more ? 'too much' : 'too little') + ' (' + v.Qm + ' against an efficient ' + v.Qe + ').'],
-      [IGN(wantMore ? 'less' : 'more'),
-        'Backwards: leaving out an external ' + cb + ' makes the market trade ' + (more ? 'too much' : 'too little') + ', not ' + (more ? 'too little' : 'too much') + '.'],
-      [INC(wantMore ? 'more' : 'less'),
-        'The direction is right, but the reason is not: the price does not include the ' + cb + ' to ' + who + '. That is why the market quantity misses the efficient one.'],
-      [INC(wantMore ? 'less' : 'more'),
-        'Two slips: the price leaves the ' + cb + ' to ' + who + ' out, and leaving it out makes the market trade ' + (more ? 'too much' : 'too little') + '.']
+    // the two "ignore" options share one wording and the two "includes" options another (recheck: no wording word alone)
+    var IA = IGN(wantMore ? 'more' : 'less'), IB = IGN(wantMore ? 'less' : 'more'), NA = INC(wantMore ? 'more' : 'less'), NB = INC(wantMore ? 'less' : 'more');
+    var cmp = slotted(r, [[0, 1, 2], [0, 1, 2]], function(c){ return [IA[c[0]], IB[c[0]], NA[c[1]], NB[c[1]]]; }, [
+      'Right: buyers and sellers ignore the ' + cb + ' to ' + who + ', so they trade ' + (more ? 'too much' : 'too little') + ' (' + v.Qm + ' against an efficient ' + v.Qe + ').',
+      'Backwards: leaving out an external ' + cb + ' makes the market trade ' + (more ? 'too much' : 'too little') + ', not ' + (more ? 'too little' : 'too much') + '.',
+      'The direction is right, but the reason is not: the price does not include the ' + cb + ' to ' + who + '. That is why the market quantity misses the efficient one.',
+      'Two slips: the price leaves the ' + cb + ' to ' + who + ' out, and leaving it out makes the market trade ' + (more ? 'too much' : 'too little') + '.'
     ], 0);
     var steps = [
       { key: 'type', kind: 'choice', practice: '1.B', label: 'What kind of externality is this?', options: typeWords(r, TYPE_OPTS.indexOf(ctx.ext)), correct: TYPE_OPTS.indexOf(ctx.ext),
@@ -175,14 +189,18 @@
        quantities and one height (review fix: the old "back to zero" options named one quantity, so "the two options
        naming both quantities" held the key). */
     var full = money(v.ext), half = money(v.ext / 2);
-    function tip(a, qa, b, qb, h){ return ['Its tip is at the ' + a + ' ' + qa + u + ', and at the ' + b + ' ' + qb + u + ' it is ' + h + ' tall',
-      'It narrows to a point at the ' + a + ' ' + qa + u + ' and is ' + h + ' tall at the ' + b + ' ' + qb + u,
-      'Tip at the ' + a + ' ' + qa + u + '; ' + h + ' tall at the ' + b + ' ' + qb + u]; }
-    var dir = words(r, [
-      [tip('efficient', v.Qe, 'market', v.Qm, full), 'Right: the social and private curves meet at the efficient quantity, and the gap between them widens out to the market quantity, where it is the whole ' + full + ' a unit.'],
-      [tip('market', v.Qm, 'efficient', v.Qe, full), 'The curves that bound it cross at the efficient quantity: that is where the tip is, and it is widest (' + full + ') at the market quantity.'],
-      [tip('efficient', v.Qe, 'market', v.Qm, half), 'The tip is right, but at the market quantity the gap between the curves is the whole external ' + (K.cost ? 'cost' : 'benefit') + ', ' + full + ': the one half belongs in the area, not the height.'],
-      [tip('market', v.Qm, 'efficient', v.Qe, half), 'Two slips: the tip is at the efficient quantity, where the curves cross, and the height at the wide end is the whole ' + full + ', not half of it.']
+    // recheck N3: one frame for all four options; the height is worded on its own ("$3 tall", "as tall as $3") so the
+    // full and half pairs still trade places in length
+    var FR = [function(a, qa, b, qb, h){ return 'Its tip is at the ' + a + ' ' + qa + u + ', and at the ' + b + ' ' + qb + u + ' it is ' + h; },
+      function(a, qa, b, qb, h){ return 'It narrows to a point at the ' + a + ' ' + qa + u + ' and is ' + h + ' at the ' + b + ' ' + qb + u; }];
+    var HT = [function(x){ return x + ' tall'; }, function(x){ return 'as tall as ' + x; }];
+    var who2 = K.social === 'MSC' ? 'the social cost curve (MSC) and demand meet' : 'the social benefit curve (MSB) and supply meet';
+    var dir = slotted(r, [[0, 1], [0, 1], [0, 1]], function(c){ var f = FR[c[0]], hf = HT[c[1]](full), hh = HT[c[2]](half);
+      return [f('efficient', v.Qe, 'market', v.Qm, hf), f('market', v.Qm, 'efficient', v.Qe, hf), f('efficient', v.Qe, 'market', v.Qm, hh), f('market', v.Qm, 'efficient', v.Qe, hh)]; }, [
+      'Right: ' + who2 + ' at the efficient quantity, and the gap between the private and social curves, ' + full + ' a unit, is the triangle\u2019s height at the market quantity.',
+      'The tip is where ' + who2 + ', at the efficient quantity, and it is widest (' + full + ') at the market quantity.',
+      'The tip is right, but at the market quantity the gap between the curves is the whole external ' + (K.cost ? 'cost' : 'benefit') + ', ' + full + ': the one half belongs in the area, not the height.',
+      'Two slips: the tip is at the efficient quantity, where ' + who2 + ', and the height at the wide end is the whole ' + full + ', not half of it.'
     ], 0);
     var steps = [
       { key: 'shade', kind: 'graph', practice: '4.A', label: 'Shade the deadweight loss.', spec: { kind: 'externality', ext: { type: ctx.ext, gap: n.gap }, do: ['shade'], key: { shade: 'dwl' }, slips: { 'ext-cost': 'That is the whole external cost at the market quantity. The deadweight loss is only the triangle between the market and efficient quantities.', 'ext-benefit': 'That is the whole external benefit at the market quantity. The deadweight loss is only the triangle between the market and efficient quantities.' } },
@@ -199,7 +217,7 @@
   }
   function genFix(r, ctx0){
     var ctx = variant(r, ctx0), n = pickNum(r, ctx), v = nums(ctx, ctx.ext, n), K = KINDS[ctx.ext], pol = TYPE_OPTS.map(function(t){ return KINDS[t].policy; });
-    var opts = balanceWords(r, TYPE_OPTS.map(function(t){ return [POLICY_W[t]]; }), TYPE_OPTS.indexOf(ctx.ext));
+    var opts = policyWords(r, TYPE_OPTS.indexOf(ctx.ext));
     var amountM = [{ value: v.Pm, why: 'That is the market price. The corrective tax or subsidy equals the external ' + (K.cost ? 'cost' : 'benefit') + ' per unit.' }, { value: v.dwl, why: 'That is the deadweight loss. The corrective amount is the external ' + (K.cost ? 'cost' : 'benefit') + ' per unit, the vertical gap between the curves.' }, { value: v.ext / 2, why: 'Use the whole vertical gap between the private and social curves.' }]
       .filter(function(m, i, a){ return Math.abs(m.value - v.ext) > 1e-9 && a.findIndex(function(y){ return Math.abs(y.value - m.value) < 1e-9; }) === i; });
     var steps = [
@@ -226,11 +244,12 @@
         RV = ['One person’s use leaves less for others', 'Each use leaves less of it for the others', 'Using it uses it up for the others'],
         WAIT = [', which leaves each waiting for others to pay', ' and so each waits for someone else to pay'], COST = [', which makes it cost more for a private seller', ', which raises its cost for a private seller'];
       function cross(A, B){ var o = []; A.forEach(function(x){ B.forEach(function(y){ o.push(x + y); }); }); return o; }
-      var fr = words(r, [
-        [cross(NX, WAIT), 'Right: since no one can be kept from using it, few pay, so a private market underprovides it (the free-rider problem).'],
-        [cross(RV, WAIT), 'A public good is nonrival: one person’s use does not reduce what others get. The trouble is that no one can be kept from using it.'],
-        [cross(NX, COST), 'The cost of a unit is the same whoever pays for it. Because no one can be kept out, the trouble is collecting payment.'],
-        [cross(RV, COST), 'A public good is nonrival, and its cost does not depend on who pays: the trouble is that people use it without paying.']
+      // one wording for each part, shared by the two options that have it (recheck: no wording word of one option alone)
+      var fr = slotted(r, [NX, RV, WAIT, COST], function(c){ return [NX[c[0]] + WAIT[c[2]], RV[c[1]] + WAIT[c[2]], NX[c[0]] + COST[c[3]], RV[c[1]] + COST[c[3]]]; }, [
+        'Right: since no one can be kept from using it, few pay, so a private market underprovides it (the free-rider problem).',
+        'A public good is nonrival: one person’s use does not reduce what others get. The trouble is that no one can be kept from using it.',
+        'The cost of a unit is the same whoever pays for it. Because no one can be kept out, the trouble is collecting payment.',
+        'A public good is nonrival, and its cost does not depend on who pays: the trouble is that people use it without paying.'
       ], 0);
       var steps = [
         { key: 'sum', kind: 'num', practice: '3.A', label: 'What is the marginal social benefit of ' + unitOne.toLowerCase() + ' ' + k + '?', unit: 'dollars', cell: cell(sumK, [{ value: tb.rows[k - 1].mbs[0], why: 'That is one person’s benefit. A public good is shared: everyone enjoys the same unit, so add the benefits of all three (a vertical sum).' }, { value: Math.max.apply(null, tb.rows[k - 1].mbs), why: 'Add every person’s benefit from the unit, not just the largest.' }].filter(function(m, i, a){ return Math.abs(m.value - sumK) > 1e-9 && a.findIndex(function(y){ return Math.abs(y.value - m.value) < 1e-9; }) === i; })) },

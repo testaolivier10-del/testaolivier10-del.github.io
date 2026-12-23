@@ -119,3 +119,15 @@ Review: `docs/tools-v2-reviews/micro2-review-2026-12-23.md` (should fixes here).
 Pools now (1,500 seeds; floors unchanged): quantity 1,498 to 1,499 problems, 90 to 108 answer sets; deadweight loss
 1,482 problems, 1,063 to 1,179; fix 1,482 to 1,486 and 90; public goods 1,500 and 592. Checks: see the Surplus lab
 brief's "Review fixes"; sweeps 48 states, 810 checks, 0 failures at 390 and 1440, light and dark.
+
+## Recheck fixes (2026-12-23)
+- **N3.** The DWL step uses one frame for all four options in a problem ("Its tip is at …" or "It narrows to a point at
+  …"), with the height worded on its own ("$3 tall", "as tall as $3"); the kind and policy steps likewise ("A negative
+  externality in production / from producing the good / from making it"; "A per-unit tax on producers / the firms that
+  make it / …"), so the openings match and lengths still vary.
+- **Feedback.** The DWL step says "the social cost curve (MSC) and demand meet" (or "the social benefit curve (MSB) and
+  supply meet") at the efficient quantity; the private and social curves are parallel and never meet.
+- The comparison and public-goods options share one wording per part (no wording word of one option alone).
+Worst guesser rates now (1,500 seeds): kind 34%, comparison 36%, DWL 34%, policy 35%, free rider 27% (all length
+ranks). Pools: quantity 1,493 to 1,495 / 90 to 108; DWL 1,387 / 1,162 to 1,265; fix 1,433 to 1,440 / 120; public
+1,500 / 615.

@@ -77,28 +77,46 @@
      wordings that puts the key there, untied, is chosen (every combination is tried, or 512 drawn at random when there are more; with none, the nearest place).
      So neither the longest, the shortest nor any middle place finds the key more often than chance. */
   function balanceWords(r, opts, correct){
+    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; });
+    return balanceSlots(r, W, function(c){ return c.map(function(w, i){ return W[i][w]; }); }, correct);
+  }
+  /* The same, over slots (recheck 2026-12-23, N2 to N4): a slot is one part with its wordings (a head, a reason, a
+     frame) that several options share, so the options that share a part share its words and no wording word belongs
+     to one option alone. make(choice) builds the options from one wording index per slot. Also kept off: the key
+     alone in the openings (first two words) while other options open alike. */
+  function balanceSlots(r, S, make, correct){
     var L = function(t){ return String(t).replace(/<[^>]+>/g, '').length; };
-    var W = opts.map(function(o){ return Array.isArray(o[0]) ? o[0] : [o[0]]; }), n = W.length, combos = [], idx = W.map(function(){ return 0; });
-    var all = W.reduce(function(a, w){ return a * w.length; }, 1);
+    var n0 = S.length, combos = [], idx = S.map(function(){ return 0; });
+    var all = S.reduce(function(a, w){ return a * w.length; }, 1);
     if(all <= 512) for(;;){
       combos.push(idx.slice());
-      var j = n - 1; while(j >= 0 && ++idx[j] >= W[j].length){ idx[j] = 0; j--; }
+      var j = n0 - 1; while(j >= 0 && ++idx[j] >= S[j].length){ idx[j] = 0; j--; }
       if(j < 0) break;
-    } else for(var t = 0; t < 512; t++) combos.push(W.map(function(w){ return r.int(0, w.length - 1); }));
+    } else for(var t = 0; t < 512; t++) combos.push(S.map(function(w){ return r.int(0, w.length - 1); }));
     // and the key does not alone share the most or the fewest parts (split at the connectors) with the other options
     var cut = /\s*(?:,\s*)?\b(?:because|since)\b\s*|,\s*(?:as|which|so|and)\b\s*|\s*:\s*|\s*;\s*|\s+\u2192\s+|\s+and\s+(?:so\s+)?/i;
     var parts = function(t){ return String(t).replace(/<[^>]+>/g, '').split(cut).map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean); };
-    var target = r.int(0, n - 1), best = [], bestD = 1e9;
+    var open2 = function(t){ return String(t).replace(/<[^>]+>/g, '').toLowerCase().split(/\s+/).slice(0, 2).join(' ').replace(/[,:;]$/, ''); };
+    // the target place is drawn from the places some combination can give the key untied (with none, any place)
+    var reach = {};
+    combos.forEach(function(c){ var ls = make(c).map(L), k = ls[correct]; if(ls.filter(function(x){ return x === k; }).length === 1) reach[ls.filter(function(x){ return x > k; }).length] = 1; });
+    var n = make(combos[0]).length, places = Object.keys(reach).map(Number), target = places.length ? r.pick(places) : r.int(0, n - 1), best = [], bestD = 1e9;
     combos.forEach(function(c){
-      var ls = c.map(function(w, i){ return L(W[i][w]); }), k = ls[correct];
+      var O = make(c), ls = O.map(L), k = ls[correct];
       var above = ls.filter(function(x){ return x > k; }).length, tie = ls.filter(function(x){ return x === k; }).length > 1;
-      var P = c.map(function(w, i){ return parts(W[i][w]); }), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
+      var P = O.map(parts), sc = P.map(function(ps, i){ return ps.reduce(function(a, x){ return a + P.filter(function(q, j){ return j !== i && q.indexOf(x) > -1; }).length; }, 0); });
       var hi = Math.max.apply(null, sc), lo = Math.min.apply(null, sc), alone = hi > lo && ((sc[correct] === hi && sc.filter(function(x){ return x === hi; }).length === 1) || (sc[correct] === lo && sc.filter(function(x){ return x === lo; }).length === 1));
-      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (tie ? 1 : 0);
+      var op = O.map(open2), og = op.map(function(x){ return op.filter(function(y){ return y === x; }).length; }), odd = og[correct] === 1 && Math.max.apply(null, og) > 1;
+      var d = Math.abs(above - target) * 4 + (alone ? 2 : 0) + (odd ? 2 : 0) + (tie ? 1 : 0);
       if(d < bestD){ bestD = d; best = [c]; } else if(d === bestD) best.push(c);
     });
-    var ch = r.pick(best);
-    return ch.map(function(w, i){ return W[i][w]; });
+    return make(r.pick(best));
+  }
+
+  // options built from shared slots: recipe i lists the slot of each part of option i (a string part is kept as is)
+  function slotted(r, S, recipes, why, correct){
+    var o = balanceSlots(r, S, function(c){ return recipes.map(function(rc){ return rc.map(function(x){ return typeof x === 'string' ? x : S[x][c[x]]; }).join(''); }); }, correct);
+    return { options: o, why: why, correct: correct };
   }
   function words(r, opts, correct){
     return { options: balanceWords(r, opts, correct), why: opts.map(function(o){ return o[1]; }), correct: correct };
@@ -160,12 +178,11 @@
       var MRPW = ['the marginal revenue product (MRP) ' + w[0], 'each worker’s MRP ' + w[0]], MPW = ['each worker’s MP ' + w[0], 'marginal product (MP) ' + w[0]];
       var LDW = [' → the firm’s labor demand shifts ' + w[2], ' → its demand for labor shifts ' + w[2]], LSW = [' → the labor supply it faces shifts ' + w[2], ' → the supply of labor shifts ' + w[2]];
       function chain(A, B){ return cross(A, B).map(function(x){ return head + x + tail; }); }
-      var ch = words(r, [
-        [chain(MRPW, LDW), 'Right: every link, with MRP between the product price and labor demand.'],
-        [chain(MPW, LDW), 'The price does not change how much a worker produces: MP stays the same; MRP = MP × P is what rises or falls.'],
-        [chain(MRPW, LSW), 'MRP is the firm’s demand for labor: a change in it moves labor demand, not the supply of workers.'],
-        [chain(MPW, LSW), 'Two slips: marginal product does not change with the price (MRP does), and MRP is labor demand, not labor supply.']
-      ], 0);
+      var ch = slotted(r, [MRPW, MPW, LDW, LSW], [[head, 0, 2, tail], [head, 1, 2, tail], [head, 0, 3, tail], [head, 1, 3, tail]], [
+        'Right: every link, with MRP between the product price and labor demand.',
+        'The price does not change how much a worker produces: MP stays the same; MRP = MP × P is what rises or falls.',
+        'MRP is the firm’s demand for labor: a change in it moves labor demand, not the supply of workers.',
+        'Two slips: marginal product does not change with the price (MRP does), and MRP is labor demand, not labor supply.'], 0);
       steps.push({ key: 'chain', kind: 'choice', practice: '2.C', level: 'analyze', label: 'Which explanation earns the derived-demand point?', options: ch.options, why: ch.why, correct: ch.correct });
       sol = ['Labor demand is derived from product demand: MRP = MP × P.', 'Worker ' + k + ': ' + mp + ' × ' + money(P1) + ' = ' + money(mrp1) + '.', good];
     } else {
@@ -179,12 +196,11 @@
       // the hiring part names no direction (review fix: "hires more" beside "the wage falls" told the key apart from
       // the options whose two directions matched); the two-by-two is the wage's way by along or shift
       var ALONG = [', and it moves along its MRP curve to the new wage', ', and it slides along the same MRP curve'], SHIFT = [', and its MRP curve shifts ' + (up ? 'left' : 'right'), ', and its demand for labor (MRP) shifts ' + (up ? 'left' : 'right')];
-      var fm = words(r, [
-        [cross(WD, ALONG), 'Right: the firm takes the new wage and hires where MRP equals it, a move along MRP.'],
-        [cross(WD, SHIFT), 'MRP depends on MP and the product price, neither of which changed: the firm moves along its MRP curve.'],
-        [cross(WB, ALONG), 'Fewer workers to hire push the wage up, and more push it down: the wage moves the other way.'],
-        [cross(WB, SHIFT), 'Two slips: the wage moves the other way, and MRP (MP × P) has not changed, so it does not shift.']
-      ], 0);
+      var fm = slotted(r, [WD, WB, ALONG, SHIFT], [[0, 2], [0, 3], [1, 2], [1, 3]], [
+        'Right: the firm takes the new wage and hires where MRP equals it, a move along MRP.',
+        'MRP depends on MP and the product price, neither of which changed: the firm moves along its MRP curve.',
+        'Fewer workers to hire push the wage up, and more push it down: the wage moves the other way.',
+        'Two slips: the wage moves the other way, and MRP (MP × P) has not changed, so it does not shift.'], 0);
       steps.push({ key: 'firm', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What happens at ' + ctx.firm + '? Pick the statement that is right in every part.', options: fm.options, why: fm.why, correct: fm.correct });
       sol = ['Labor supply shifts ' + (up ? 'left' : 'right') + ': the market wage ' + (up ? 'rises' : 'falls') + ' and market employment ' + (up ? 'falls' : 'rises') + '.', 'The firm takes the new wage and hires where MRP equals it: ' + (up ? 'fewer' : 'more') + ' workers, a move along its MRP curve.'];
     }
@@ -201,15 +217,20 @@
         { key: 'hire', kind: 'num', practice: '3.B', level: 'analyze', label: 'How many workers does the monopsonist hire?', cell: cell(res.hire, [{ value: res.comp, why: 'That compares MRP with the wage, as a competitive firm would. A monopsonist hires where MRP = MFC.' }]), unit: 'workers' },
         { key: 'wage', kind: 'num', practice: '3.B', level: 'analyze', label: 'What wage does it pay?', cell: cell(rows[res.hire - 1].w, [{ value: rows[res.hire - 1].mfc, why: 'That is MFC. The wage is read from the labor supply schedule at the number hired.' }, { value: rows[res.hire - 1].mrp, why: 'That is MRP. The monopsonist pays only what workers need to supply that many hours: read the wage from labor supply.' }]), unit: 'dollars' }
       ];
-      /* Review fix (depth): about two problems in five add a minimum wage between the monopsony wage and the
-         competitive wage, as Explore's main control does: MFC becomes the flat minimum wage for every worker willing to
-         work at it, so the firm hires more. Those problems ask for the new hiring and wage bill instead of the graph. */
-      var mwLo = rows[res.hire - 1].w, mwHi = res.compWage, mws = [];
-      for(var x = mwLo + 1; x <= mwHi; x++) mws.push(x);
-      if(mws.length && r() < 0.4){
-        var mw = r.pick(mws), r1 = monopsony(mw, m), supAt = rows.filter(function(x){ return x.w <= mw; }).length;
-        var atMw = rows.filter(function(x){ return x.mrp >= mw; }).length;
-        if(r1.hire > res.hire && r1.wage === mw){
+      /* Review fix (depth): about two problems in five add a minimum wage, as Explore's main control does. In about
+         3 of 5 of them (the draw is 27% high, as fewer low draws have room) it lies between the monopsony wage and the competitive wage: MFC becomes the flat minimum wage
+         for every worker willing to work at it, so the firm hires more. In the rest (recheck 2026-12-23) it lies above
+         the MRP of the monopsony's last worker: the firm hires only the workers whose MRP is at least the minimum, so
+         it hires fewer. Those problems ask for the new hiring, the wage bill and why, instead of the wage and graph. */
+      if(r() < 0.4){
+        var high = r() < 0.27, mws = [], lastMrp = rows[res.hire - 1].mrp;
+        if(!high) for(var x = rows[res.hire - 1].w + 1; x <= res.compWage; x++) mws.push(x);
+        else for(var x2 = Math.floor(lastMrp) + 1; x2 <= rows[0].mrp; x2++){ var h2 = monopsony(x2, m).hire; if(h2 >= 1 && h2 < res.hire) mws.push(x2); }
+        // in the higher range, prefer minimums that keep at least two workers (a teaching table, not a shutdown)
+        if(high && res.hire >= 3){ var keep2 = mws.filter(function(x){ return monopsony(x, m).hire >= 2; }); if(keep2.length) mws = keep2; }
+        var mw = mws.length ? r.pick(mws) : 0, r1 = mw ? monopsony(mw, m) : null;
+        if(r1 && r1.wage === mw && (high ? r1.hire < res.hire : r1.hire > res.hire)){
+          var supAt = rows.filter(function(x){ return x.w <= mw; }).length, atMw = rows.filter(function(x){ return x.mrp >= mw; }).length;
           steps.length = 2;
           steps.push({ key: 'hiremw', kind: 'num', practice: '3.B', level: 'analyze', label: 'The government sets a minimum wage of ' + money(mw) + '. How many workers does the monopsonist hire now?', cell: cell(r1.hire,
             [{ value: res.hire, why: 'That is the hiring with no minimum wage. With it, each added worker up to ' + supAt + ' costs just ' + money(mw) + ' (MFC = the minimum wage), so the firm hires while MRP is at least ' + money(mw) + '.' },
@@ -218,25 +239,33 @@
           steps.push({ key: 'billmw', kind: 'num', practice: '3.A', label: 'What is its total wage bill with the minimum wage?', cell: cell(r1.bill,
             [{ value: rows[r1.hire - 1].w * r1.hire, why: 'Every worker is paid the minimum wage, ' + money(mw) + ', not the wage on the supply schedule.' },
              { value: res.bill, why: 'That is the wage bill with no minimum wage.' }].filter(function(q, i, A){ return Math.abs(q.value - r1.bill) > 1e-9 && A.findIndex(function(y){ return Math.abs(y.value - q.value) < 1e-9; }) === i; })), unit: 'dollars' });
+          // the same two-by-two in every minimum wage problem: rises or falls, by "MFC drops to the minimum wage" or
+          // "the minimum wage is above the MRP of some workers it hired before"; each is true in one range only
           var HU = ['Employment rises', 'More workers are hired', 'It hires more workers'], HD = ['Employment falls', 'Fewer workers are hired', 'It hires fewer workers'],
-            YM = [', because each added worker now costs just the minimum wage', ', since MFC is now the flat minimum wage', ', because MFC drops to the minimum wage'],
-            YC = [', because the minimum wage raises the cost of each worker', ', since each worker now costs the firm more', ', because labor is now more expensive'];
-          var RM = cross(HU, YM), RC = cross(HU, YC), FM = cross(HD, YM), FC = cross(HD, YC);
-          var ef = words(r, [
-            [RM, 'Right: the firm no longer raises the wage for everyone to hire one more, so MFC drops to ' + money(mw) + ' and it hires ' + r1.hire + ' instead of ' + res.hire + '.'],
-            [RC, 'It does hire more (' + r1.hire + ' instead of ' + res.hire + '), but not because labor costs more: MFC falls to the flat minimum wage.'],
-            [FM, 'The firm hires ' + r1.hire + ' instead of ' + res.hire + ': more, because MFC is now the flat minimum wage.'],
-            [FC, 'That is the competitive-market story. A monopsonist’s MFC was above the wage; a minimum wage in this range lowers MFC, so it hires more (' + r1.hire + ').']
-          ], 0);
+            YM = [', because MFC drops to the minimum wage', ', since each added worker now costs just the minimum wage (MFC)'],
+            YA = [', because the minimum wage is above the MRP of some workers it hired before', ', since some workers it hired before have an MRP below the minimum wage'];
+          var was = ' (' + r1.hire + ' instead of ' + res.hire + ')';
+          var ef = slotted(r, [HU, HD, YM, YA], [[0, 2], [0, 3], [1, 2], [1, 3]], high ? [
+            'The firm hires fewer' + was + '. MFC does not drop here: the minimum is above the MFC of its last worker before.',
+            'The firm hires fewer' + was + ', not more: it keeps only the workers whose MRP is at least ' + money(mw) + '.',
+            'The direction is right, but MFC does not drop here: ' + money(mw) + ' is above the MFC the firm paid for its last worker.',
+            'Right: ' + money(mw) + ' is above the MRP of some workers it hired before, so it hires only the ' + r1.hire + ' whose MRP is at least the minimum.'
+          ] : [
+            'Right: the firm no longer raises the wage for everyone to hire one more, so MFC drops to ' + money(mw) + ' and it hires ' + r1.hire + ' instead of ' + res.hire + '.',
+            'It does hire more' + was + ', but ' + money(mw) + ' is not above the MRP of any worker it hired before: MFC drops to the minimum wage.',
+            'The firm hires more' + was + ', not fewer: MFC drops to the flat minimum wage.',
+            'Two slips: it hires more' + was + ', and ' + money(mw) + ' is below the MRP of every worker it hired before.'
+          ], high ? 3 : 0);
           steps.push({ key: 'effect', kind: 'choice', practice: '2.B', level: 'analyze', label: 'What does this minimum wage do at ' + ctx.firm + '? Pick the statement that is right, reason and all.', options: ef.options, why: ef.why, correct: ef.correct });
           var trs1 = rows.map(function(x){ return [x.L, money(x.w), money(x.mrp)]; });
-          return { type: 'monopsony', variant: 'minwage', ctx: ctx.id, topic: ctx.topic, given: { m: m, k: k, mw: mw },
+          return { type: 'monopsony', variant: 'minwage', ctx: ctx.id, topic: ctx.topic, given: { m: m, k: k, mw: mw, high: high },
             table: tableHtml(['Workers', 'Wage needed to attract them', 'MRP'], trs1, ctx.firm + ': the labor supply it faces and its MRP'),
             text: '<p>' + ctx.firm + ' is the only employer in ' + ctx.town + ' (a monopsony). To hire one more worker it must raise the wage for all of its workers.</p>', steps: steps,
             solution: ['Without a minimum wage: MFC by worker ' + rows.map(function(x){ return money(x.mfc); }).join(', ') + '; hire while MRP ≥ MFC: ' + res.hire + ' workers at ' + money(rows[res.hire - 1].w) + '.',
               'With a minimum wage of ' + money(mw) + ', ' + supAt + ' workers will work for it, and each of them adds just ' + money(mw) + ' to the bill: MFC = ' + money(mw) + '. ' +
-                (atMw > supAt ? 'MRP is at least ' + money(mw) + ' for ' + atMw + ' workers, but only ' + supAt + ' will work at that wage, so it hires ' + r1.hire + '.' : 'MRP is at least ' + money(mw) + ' for ' + atMw + ' workers, so it hires ' + r1.hire + '.'),
-              'Wage bill = ' + money(mw) + ' × ' + r1.hire + ' = ' + money(r1.bill) + '. Employment rises from ' + res.hire + (r1.hire >= res.comp ? ' to the competitive ' + res.comp + '.' : ' toward the competitive ' + res.comp + '.')] };
+                (atMw > supAt ? 'MRP is at least ' + money(mw) + ' for ' + atMw + ' workers, but only ' + supAt + ' will work at that wage, so it hires ' + r1.hire + '.' : 'MRP is at least ' + money(mw) + ' for ' + atMw + (atMw === 1 ? ' worker' : ' workers') + ', so it hires ' + r1.hire + '.'),
+              'Wage bill = ' + money(mw) + ' × ' + r1.hire + ' = ' + money(r1.bill) + '. ' + (high ? 'Employment falls from ' + res.hire + ': the minimum is above the MRP of some workers hired before (and above the competitive wage, so ' + Math.max(0, supAt - r1.hire) + ' who would work at it find no job).'
+                : 'Employment rises from ' + res.hire + (r1.hire >= res.comp ? ' to the competitive ' + res.comp + '.' : ' toward the competitive ' + res.comp + '.'))] };
         }
       }
       steps.push(form === 'point' ? { key: 'graph', kind: 'graph', practice: '4.A', label: 'On the graph, place the point that shows the monopsonist’s wage and number of workers.', spec: { kind: 'monopsony', do: ['point'], key: { point: { at: 'hire' } }, pointLabel: 'X' }, explain: 'Go to where MRP = MFC for the number hired, then down to labor supply for the wage.' }
@@ -279,7 +308,9 @@
       [other('labor'), line + ' Compare output per dollar, not ' + (mpR ? 'marginal product' : 'price') + ' alone' + (pick === 0 ? ': labor is the right input, but not for this reason.' : '.')],
       [other('capital'), line + ' Compare output per dollar, not ' + (mpR ? 'marginal product' : 'price') + ' alone' + (pick === 1 ? ': capital is the right input, but not for this reason.' : '.')]
     ];
-    var lw = words(r, opts.map(function(o){ return [o[0], o[1]]; }), pick);
+    // the two rule options share one wording, the two other-reason options another (recheck: no wording word of one option alone)
+    var RL = rule('labor'), RK = rule('capital'), OL = other('labor'), OK = other('capital');
+    var lw = { options: balanceSlots(r, [RL, EQ, OL], function(c){ return [RL[c[0]], RK[c[0]], EQ[c[1]], OL[c[2]], OK[c[2]]]; }, pick), why: opts.map(function(o){ return o[1]; }), correct: pick };
     return { type: 'leastcost', ctx: ctx.id, topic: ctx.topic, given: { mpl: mpl, w: w, mpk: mpk, r: rr },
       text: '<p>' + ctx.firm + ' uses workers and machines. The last worker hired adds ' + mpl + ' ' + ctx.unit + ' and costs ' + money(w) + ' an hour; the last machine adds ' + mpk + ' ' + ctx.unit + ' and rents for ' + money(rr) + ' an hour.</p>',
       steps: [

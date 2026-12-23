@@ -125,3 +125,18 @@ Review: `docs/tools-v2-reviews/micro2-review-2026-12-23.md` (must fix M1 and sho
 Pools now (1,500 seeds; floors unchanged): hire 1,499 / 540; least cost 1,494 / 192; derived demand 1,193 / 306;
 monopsony 1,411 / 948 (minimum wage alone 312 / 308, floor 250 / 240). Checks: see the Surplus lab brief's "Review
 fixes"; sweeps 44 states, 734 checks, 0 failures at 390 and 1440, light and dark.
+
+## Recheck fixes (2026-12-23)
+- **Monopsony minimum wage, both ways** (as the recheck wrote it). About a quarter of monopsony problems add a minimum
+  wage (391 of 1,500 seeds); in 2 in 5 of those (155 of 391) it is above the MRP of the monopsony's last worker, so the
+  firm hires only the workers whose MRP is at least the minimum (at least two kept when the table allows) and
+  employment falls; otherwise it lies between the monopsony and the competitive wage and employment rises. The effect
+  step is the same two-by-two in all ({rises, falls} by "MFC drops to the minimum wage" or "the minimum wage is above
+  the MRP of some workers it hired before"). The validator recounts the hiring by profit (each worker paid the larger
+  of the minimum and the supply wage) and checks the direction against the range; the depth test checks "falls" is
+  keyed in 25% to 55% of these problems.
+- Two-by-twos (chain, firm, least cost) share one wording per part; derived demand's floor fell to 700 distinct
+  problems (885 now, 1,193 before) because the wordings no longer vary option by option.
+Worst guesser rates now (1,500 seeds): least cost 34% (stem echo), firm 27%, chain 28%, minimum wage effect 32% (stem
+echo). Pools: hire 1,499 / 540, least cost 1,436 / 193, derived 885 / 300, monopsony 1,419 / 998 (minimum wage 391 /
+385).

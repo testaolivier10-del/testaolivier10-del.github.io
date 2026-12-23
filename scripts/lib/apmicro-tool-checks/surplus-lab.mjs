@@ -79,7 +79,7 @@ export function recheck(p, ctx, w) {
     const rowRe = new RegExp('<th scope="row">\\$' + String(E._quota.pq).replace('.', '\\.') + '[^<]*</th><td>([\\d,.]+)</td><td>([\\d,.]+)</td>');
     const mt = (p.table || '').match(rowRe), num = x => +x.replace(/,/g, '');
     if (!mt || !close(num(mt[1]) - num(mt[2]), E._quota.Q, 1e-6, 1e-6)) errs.push(`${w}: the quota table has no row at the quota price with a gap equal to the quota`);
-    if (!/license/.test(pick('rent-who'))) errs.push(`${w}: the quota rent is not keyed to the license holders`);
+    if (!/^(The importers|The license holders)/.test(pick('rent-who'))) errs.push(`${w}: the quota rent is not keyed to the license holders`);
   }
   if (p.type === 'trade' && p.variant === 'exports' && !/^(Domestic producers gain more|Consumers lose surplus and producers gain more)/.test(pick('who'))) errs.push(`${w}: exports: the surplus key is not "producers gain more than consumers lose"`);
   // the kind key reads the quantities (never a curve said to move); only one option does, for the right side
@@ -90,8 +90,8 @@ export function recheck(p, ctx, w) {
   // (review fix M2: once with the elasticity reason, once with a reason that does not decide the burden), and only
   // the key gives the elasticity reason for that side
   if (E._who) {
-    const kw = pick('who'), side = E._who === 'evenly' ? /^(They split it evenly|Buyers and sellers bear the same share)/ : new RegExp('^' + E._who + ',');
-    const elastic = /elastic|responds less/;
+    const kw = pick('who'), side = E._who === 'evenly' ? /^They split it equally: (demand and supply are equally elastic|each quantity responds equally)/ : new RegExp('^' + E._who + ',');
+    const elastic = /less elastic|equally elastic|responds (less|equally)/;
     if (!side.test(kw) || !elastic.test(kw)) errs.push(`${w}: incidence keyed "${kw}", expected ${E._who} for its elasticity`);
     const opts = step('who').options;
     if (opts.length !== 5) errs.push(`${w}: the incidence step deals ${opts.length} options, not 5`);

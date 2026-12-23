@@ -60,10 +60,11 @@ export function recheck(p, c, w, errs) {
     const ext$ = '$' + String(+(ext).toFixed(4)).replace(/\.?0+$/, m => m.includes('.') ? '' : m), tipEff = /^(Its tip is at|It narrows to a point at|Tip at) the efficient /;
     need(tipEff.test(pk) && pk.includes(`efficient ${Qe} `) && pk.includes(`market ${Qm} `), 'the direction key');
     need(pt.options.filter(x => tipEff.test(x)).length === 2 && pt.options.every(x => x.includes(`efficient ${Qe} `) && x.includes(`market ${Qm} `)), 'the direction options are not a two-by-two naming both quantities');
-    need(new RegExp('\\' + ext$.replace('.', '\\.') + ' tall').test(pk) && pt.options.filter(x => x.includes(ext$ + ' tall')).length === 2, `the height key is not the external amount ${ext$}`);
+    const fullH = x => x.includes(ext$ + ' tall') || new RegExp('as tall as \\' + ext$.replace('.', '\\.') + '( |$)').test(x);
+    need(fullH(pk) && pt.options.filter(fullH).length === 2, `the height key is not the external amount ${ext$}`);
   } else if (p.type === 'fix') {
     const pol = step(p, 'policy');
-    need(pol.correct === EXTS.indexOf(c.ext) && new RegExp(o.policy.includes('tax') ? '\\btax\\b' : '\\bsubsidy\\b').test(pol.options[pol.correct]) && pol.options[pol.correct].includes(o.policy.split(' ').pop()) && !pol.fixed, 'the policy key (shuffled)');
+    need(pol.correct === EXTS.indexOf(c.ext) && new RegExp(o.policy.includes('tax') ? '\\btax\\b' : '\\bsubsidy\\b').test(pol.options[pol.correct]) && !pol.fixed, 'the policy key (shuffled)');
     need(close(step(p, 'amount').cell.answer, ext), 'the per-unit amount equals the external cost or benefit');
     const k = step(p, 'shift').spec.key.shifts[0];
     need(k.curve === o.curve && k.dir === o.dir, 'the shift key');
