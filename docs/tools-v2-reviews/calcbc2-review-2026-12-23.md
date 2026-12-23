@@ -130,3 +130,79 @@ Euler both tabs. The pictures read clearly at both widths.
   event per visit, nothing under automation.
 - `check-legibility` on the three pages: 3 files, 6 renders, 0 problems (the two Premium pages render their locked
   stub there).
+
+## Recheck (2026-12-23)
+
+Branch at 6f0337b46. Own code only (sympy, mpmath in Python; the page in Chromium with Premium routed open for the test;
+the model loaded in node only to dump problems, never its validator or the builder's tests). No code changed.
+
+### Must fixes
+
+1. **PASS.** Taylor lab Test yourself in the browser: 40 seeds that draw arctan (`?seed=`), walked through every step
+   (about 16 presses each) at 1440, 12 of them again at 390, 20 other seeds, and 10 cold visits pressing "Test yourself":
+   82 visits, every problem shown, no page error, no console error.
+2. **PASS** (one wording note below). 300 Lagrange problems (exp 123, ln 66, given M 59, sin 28, cos 24): trig is only
+   sin with n = 2, 4 and cos with n = 3, 5, so f^(n+1)(0) is never 0 and P_n is never P_(n+1); every given M is a true
+   maximum; every M key and bound key matches mpmath (M sampled on 2,001 points); the true error is never above the
+   bound; the verdict key is "yes" exactly when bound < ε (151 yes, 149 not guaranteed); no "not guaranteed" item where a
+   standard sharper bound (the alternating bound for sin, cos, ln at x > 0) gets under ε; the "which" key is always
+   f^(n+1). Two eˣ items key "not guaranteed" while the true error is under ε (the bound is at most e^x times the true
+   error and ε can sit only 0.1 decade under the bound); no sharper standard bound exists for eˣ and the option says "the
+   bound ... is more than ε", so this is honest.
+   Wording note (not blocking): on every trig item P_n = P_(n−1) (sin even n, cos odd n), so f^(n) with M = 1 also gives
+   a valid, weaker bound, and "Which derivative bounds the error of P_n?" read literally has that second answer. Fix:
+   label "Which derivative does the Lagrange error bound for $P_n$ use?" (`math/taylor-lab.js`, the `which` choice in
+   `genLagrange`).
+3. **PASS.** 300 known and 300 built problems: every coefficient, f^(m)(0) and P_n key equals sympy's series; 0 is never
+   accepted for a nonzero key (also checked on 2,000 seeds of known, built and table: 10,190 cells, 42 with |a| < 0.0011,
+   smallest 1/5040, none accepts 0 or a far 0.001); the key rounded to its shown places is always accepted; 3,918 typed
+   answers graded with the page's own parser and grader: the exact fraction ("1/3840", "-1/5040", "(2/15)",
+   "-1 / 5040") and three decimals when |a| ≥ 0.01 are all accepted.
+
+### New content
+
+- **Partial sums, diverging forms** (102 of 300: 5 ln(n + 4), 7√(n + 3), ...): a₁, a₃ exact (k ln((3 + j)/(2 + j)),
+  k(√(3 + j) − √(2 + j))), lim aₙ = 0 and lim Sₙ = ∞ by sympy; "Diverges, because Sₙ grows without bound" keyed in every
+  one; the converging forms still key the sum and "converges"; exact fractions in the solutions (2/5, 9/88) right.
+- **Taylor at a point, eˣ** (77 of 300): "which bound" keys Lagrange exactly when the omitted terms keep one sign (eˣ),
+  alternating for sin, cos, e⁻ˣ, arctan, ln(1 + x); the bound key (e^x x^(n+1)/(n+1)! or the first omitted nonzero term)
+  matches sympy, the true error is never above it, and the printed P_n(x) matches to six places in all 300.
+- **Alternating "above or below S"** (Taylor lab, 300): S and S_N by mpmath nsum for all five families; the keyed side is
+  right every time (166 below, 134 above); bound and number-of-terms keys right (exact ties such as 1/n² = 0.01 at n = 10
+  handled correctly: 10 terms).
+- **Ratio, reweighted** (300): L by sympy for all seven shapes including cⁿ(n!)²/(2n)! (c = 1, 2, 3, 5, 6, 7; c = 4 never
+  drawn); conclusion keys right; 104 distinct series, top 7.3%, top four 17.7%.
+- **Alternating, n/(n² + k)** (300): starts at n = 1 (k = 1, 2), 2 (k = 3, 4), 3 (k = 5 to 9); in every drawn series
+  |aₙ| does not increase from its first index (400 terms checked), the sum in the text starts there, and the error key
+  |a_(m+1)| is right. (k = 5, 6 already decrease from n = 2; starting at 3 is just cautious.)
+- **Self comparison**: 1/2ⁿ, 1/n² and 1/n are "does not apply" for direct and limit comparison with the benchmark reason.
+  Test yourself comparisons are never a series against itself. **New problem below** (1/√n, limit).
+- **Euler 16 steps**: cause line, run label and the figure's table print Δx = 0.09375 and x to five places for x + y, xy
+  and −x/y at 390 and 1440; every Δy reproduces from the printed dy/dx and Δx, every next y from y + Δy (ties at a 5 in
+  the fifth place round up). **Small problem below** ("?" table).
+- **Reworded options**: read 15 problems per changed kind (partial, alternating, ratio, absolute, interval endpoints,
+  comparison and limit comparison, Taylor alternating side, Taylor at a point, Lagrange): no option is a second right
+  answer. The six endpoint verdicts were checked against every endpoint case the generator can draw (alternating with
+  p > 1, the series of 1s, Σn, the harmonic series, p = ½): the filters remove every second true statement.
+
+### New problems (should fix, small)
+
+1. **Which test, 1/√n, limit comparison is a self comparison still marked ✓.** Board text: "With bₙ = 1/√n the limit is
+   1, and that p-series diverges." That is the same circular argument the fix removed for 1/2ⁿ, 1/n², 1/n (and the brief
+   says limit comparison was changed for that reason). Right: does not apply (the benchmark itself), as for the other
+   three. Fix: in `math/series-lab.js` give `rootn` `limit: SELF('p-series with $p = \\frac{1}{2} \\le 1$')`, and in the
+   chain (`series-lab.js` line 166) use the "bₙ = aₙ is the benchmark itself" reason when the board's limit reason is
+   that one (e.g. a `selfLimit` flag on rootn), since rootn's direct comparison against 1/n stays ✓.
+2. **"?" sheet at 16 steps prints x to four places.** `euler-logistic.js` line 471 uses `dv(r.x)`, so x = 0.28125 shows
+   as 0.2813 and dy/dx does not reproduce from the printed row: xy, rows 3, 5, 7, 9, 13, 15 (e.g. x = 0.2813, y = 1.0265
+   printed dy/dx = 0.2887, from the printed x and y 0.2888); −x/y rows 7 and 9 (x = 0.6563, y = 1.9059: printed −0.3443,
+   from the printed row −0.3444). The "?" sheet also never states Δx. Fix: `dx5(r.x)` in that cell (as the figure's
+   table already does). The number-of-steps knob's valuetext still says "of size 0.0938" (`dv(span() / n)`, line 392):
+   `dx5` there too.
+3. Cosmetic: the "harm" board reason reads "the fact it would need, that a harmonic series, a p-series with p = 1 behaves
+   as it does" (comma missing after "p = 1", or say "that the harmonic series (p = 1) diverges"). The ratio solution for
+   cⁿ(n!)²/(2n)! writes the limit unreduced ("→ 6/4", then "L = 3/2"); not wrong.
+
+### Verdict
+
+All three must fixes pass. Ship once new problem 1 is fixed (a wrong ✓ in Explore, two lines); 2 and 3 can ride along.
