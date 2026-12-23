@@ -523,7 +523,7 @@
         var p = g.path;
         out.push('<rect class="dv2-ground" x="0" y="' + r1(g.floor + 26) + '" width="' + g.W + '" height="' + r1(g.H - g.floor - 26) + '"/>');
         out.push('<line class="dv2-road" x1="' + r1(p.x0) + '" y1="' + r1(p.y) + '" x2="' + r1(p.x1) + '" y2="' + r1(p.y) + '"/>');
-        var ticks = g.ph ? [0, 2, 7, 12, 20, 40, 65, 90] : [0, 1, 2, 3, 6, 7, 12, 20, 40, 65, 90];
+        var ticks = g.W < 700 ? [0, 2, 7, 12, 20, 40, 65, 90] : [0, 1, 2, 3, 6, 7, 12, 20, 40, 65, 90];
         ticks.forEach(function(t){ var x = pathX(t); out.push('<line class="dv2-rt" x1="' + r1(x) + '" y1="' + r1(p.y - 6) + '" x2="' + r1(x) + '" y2="' + r1(p.y + 6) + '"/>' + tx(x, p.y + 22, String(t), 'dv2-tick', 'middle')); });
         out.push(tx(p.x0 - (g.ph ? 14 : 30), p.y + 5, g.ph ? '' : 'Age', 'dv2-axt', 'end'));
       }
@@ -661,7 +661,8 @@
       if(reactNow && ph === 'back' && s === 'secure') out.push('<path class="dv-heart" transform="translate(' + r1((kidX + parX) / 2) + ' ' + r1(g.floor - g.adultH * 0.7) + ') scale(' + r1(g.kidH / 90) + ')" d="M0 6 C-14 -6 -8 -16 0 -9 C8 -16 14 -6 0 6 Z"/>');
       // what the toddler is doing, named once it is drawn
       var note = !reactNow ? '' : ph === 'with' ? WITH_NOTE[s] : R.note[st.phase === 1 ? 1 : 2];
-      if(note) out.push(pill(clamp(kidX, (g.ph ? 130 : 160), g.W - (g.ph ? 130 : 160)), g.floor - g.adultH - (g.ph ? 24 : 34), note, ph === 'back' ? 'is-attach is-solid' : 'is-ink', g.ph ? 12 : 14).svg);
+      var nw = textW(note || '', g.ph ? 12 : 14, 800) / 2 + 12, nx0 = g.ph ? nw + 6 : Math.max(nw + 6, d[0] + d[2] / 2 - 6 + textW(ph === 'away' ? 'Parent returns' : ph === 'with' ? 'Parent leaves' : 'Start again', 13, 800) + nw + 12);
+      if(note) out.push(pill(clamp(kidX, nx0, g.W - nw - 6), g.floor - g.adultH - (g.ph ? 24 : 34), note, ph === 'back' ? 'is-attach is-solid' : 'is-ink', g.ph ? 12 : 14).svg);
       gDyn.innerHTML = out.join('');
       sceneBox.setAttribute('aria-label', 'A playroom: a toddler, a parent, a stranger in a chair. Pattern: ' + D.ATTACH.filter(function(x){ return x.id === s; })[0].name + '. ' + (ph === 'with' ? 'The parent is in the room.' : ph === 'away' ? 'The parent has left.' : 'The parent is back.') + (note ? ' The toddler: ' + note.toLowerCase() + '.' : ''));
     }
@@ -697,7 +698,7 @@
       var g = G, d = g.door;
       doorTap.place([d[0] - 6, d[1] - 6, d[2] + 12, d[3] + 12]);
       doorTap.el.setAttribute('aria-label', st.phase === 0 ? 'Parent leaves the room' : st.phase === 1 ? 'Parent returns' : 'Start again: the parent in the room');
-      var n = D.ATTACH.length, cw = g.ph ? (g.W - 2 * g.pad - 3 * 6) / 4 : 150, x0 = g.ph ? g.pad : g.W - g.pad - n * cw - (n - 1) * 8, y0 = g.ph ? g.H - 52 : g.pad;
+      var n = D.ATTACH.length, cw = g.ph ? (g.W - 2 * g.pad - 3 * 6) / 4 : Math.min(150, (g.W - 2 * g.pad - 24) / 4), x0 = g.ph ? g.pad : g.W - g.pad - n * cw - (n - 1) * 8, y0 = g.ph ? g.H - 52 : g.pad;
       styleTaps.forEach(function(t, i){ t.place([x0 + i * (cw + (g.ph ? 6 : 8)), y0, cw, 44]); t.pressed(D.ATTACH[i].id === st.style); t.el.textContent = ''; var sp = document.createElement('span'); sp.className = 'dv2-chipt'; sp.textContent = g.ph ? ['Secure', 'Avoidant', 'Anxious', 'Disorg.'][i] : D.ATTACH[i].name.replace(' (ambivalent)', ''); t.el.appendChild(sp); });
     }
     function causeNow(){

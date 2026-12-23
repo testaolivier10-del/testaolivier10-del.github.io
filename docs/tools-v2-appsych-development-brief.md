@@ -79,4 +79,17 @@ longest option 25% of the time.
 5. Drill depth: phrasing variants per pattern, 15 homes, claim banks.
 
 ## Checks (2026-12-22, all three tools)
-Filled in below when the runs finish.
+- Sweeps (one width per process, light and dark, 360, 390, 430, 600, 768, 820, 1024, 1280, 1440, 1920):
+  `scripts/tools-v2/appsych-memory-lab-sweep.mjs` 44 states and 644 checks a width, `appsych-conditioning-lab-sweep.mjs`
+  54 and 814, `appsych-development-sweep.mjs` 88 and 1,312: 0 failures at every width after the fixes they found (label
+  gaps, a clipped pill, narrow trays and chips, the reunion note against the door label). Each checks nothing clipped,
+  labels 4 px apart, no text under 11 px, tap targets on what is drawn, the cause line two rows at most and one height
+  on phones, no sideways scroll, the screen fit, the first visit cue whole and covering no text, Test yourself showing
+  the drill, no console errors, the tool's own agreement probe (numbers, pills and cause line against what is drawn)
+  and real pointer taps and drags after the states. Shared runner: `scripts/tools-v2/appsych-lean-sweep-lib.mjs`.
+- Perf (`--perf`, CPU x4): median 16.7 ms everywhere; p95 16.8 ms at 390 and 33.4 ms at 1440 for all three.
+- `node --test scripts/test/appsych-*.test.mjs`: 157 pass (with the new `appsych-tool-depth.test.mjs`; the fixture
+  pages.json follows the real one). `check-appsych-content --check --tools` 0 failing; `build-appsych --check`;
+  `check-weight --check` all within; `check-site` OK; `check-legibility` on the three pages clean; `check-tool-use` with
+  a local copy of its list: the three tools report one of each event, nothing under automation.
+- Not done: no real student test; the independent review and accuracy check are next.
