@@ -96,3 +96,42 @@ test('development: no psychosexual stages and no em dashes anywhere a student re
   assert.ok(!/—/.test(src), 'no em dash');
   assert.ok(!/oral stage|anal stage|phallic|latency stage|Oedipus/i.test(src), 'no psychosexual stage content');
 });
+
+/* Review fix M4 (2026-12-23): a child who cannot take another's view fails both egocentrism and theory of mind, so an
+   egocentrism story never offers theory of mind and a false-belief failure never offers egocentrism. */
+test('development M4: no twin-concept distractor on the egocentrism and false-belief failure stories', () => {
+  const fails = D.PIAGET_T.filter(t => t[1] === 'egocentrism' || (t[1] === 'theory-of-mind' && /has not yet/.test(t[3])));
+  assert.ok(fails.length >= 6);
+  for (const t of fails) {
+    const twin = t[1] === 'egocentrism' ? 'theory-of-mind' : 'egocentrism';
+    assert.ok(Array.isArray(t[4]) && !t[4].includes(twin) && !t[4].includes(t[1]), t[2]);
+  }
+  for (const c of data.contexts.filter(c => (c.types || []).includes('piaget'))) for (let s = 1; s <= 600; s++) {
+    const p = D.generate(M.rng(s), c, 'piaget'), t = D.PIAGET_T[p.given.tpl], st = p.steps.find(x => x.key === 'concept');
+    if (fails.includes(t)) assert.ok(!st.options.includes(D.CONCEPTS[t[1] === 'egocentrism' ? 'theory-of-mind' : 'egocentrism'].name), p.text);
+  }
+});
+
+/* Review fix M5: Erikson and Studying age are not menus. At least 4 scenes per Erikson stage (both resolutions
+   among them) and 8 to 12 study descriptions per design, and the drill reaches every one. */
+test('development M5: scenes per Erikson stage and study descriptions per design', () => {
+  for (const e of D.ERIKSON) {
+    const n = D.ERIKSON_T.filter(t => t[0] === e.id).length;
+    assert.ok(n >= 4 && n <= 6, `${e.id}: ${n} scenes`);
+  }
+  for (const d of ['cross', 'long']) {
+    const n = D.METHOD_T.filter(t => t.design === d).length;
+    assert.ok(n >= 8 && n <= 12, `${d}: ${n} study descriptions`);
+  }
+  const seen = { erikson: new Set(), methods: new Set() };
+  for (const type of ['erikson', 'methods']) for (const c of data.contexts.filter(c => (c.types || []).includes(type)))
+    for (let s = 1; s <= 1200; s++) seen[type].add(D.generate(M.rng(s), c, type).given.tpl);
+  assert.equal(seen.erikson.size, D.ERIKSON_T.length);
+  assert.equal(seen.methods.size, D.METHOD_T.length);
+  // every study figure's ages and every printed sample agree with the description, and ranges stay possible
+  for (const t of D.METHOD_T) {
+    assert.equal(t.ages.length, 3);
+    if (t.design === 'long') assert.match(t.text, /\bthe same (\d+ |group of )(people|children|toddlers|adults|teenagers|couples)/i);
+    else assert.match(t.text, /\bgroups of\b/);
+  }
+});

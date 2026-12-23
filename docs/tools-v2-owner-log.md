@@ -1363,3 +1363,23 @@ in each tool's brief.
 | 2026-12-23 | HuG Population lab | Labor migration pyramids: the sex ratio now runs from about 130 to 250 (was always about 200); brackets use largest remainder rounding so they add to 100, and the town reads the printed percents | Review hug1 should fix 5, 7 | brief |
 | 2026-12-23 | HuG tools | `scripts/check-tool-use.mjs` samples Map reader as its old-frame tool (Scale lab is rebuilt) | Review hug1, integrator note | brief |
 | 2026-12-23 | HuG scale lab | Houses now appear only from about 1:13,000 (off at the 1:15,000 stop, where the words say streets but not houses), and the across drill asks about the highest or the lowest province so its key changes (recheck findings). |
+| 2026-12-22 | Psych Memory lab | Three tabs (word list desk, forgetting calendar, two lockers); the class curve is the model's smooth curve (not 30 noisy learners); after recall the timer compares the class in the other condition | Lean build | brief |
+| 2026-12-22 | Psych Memory lab | Reviews snap at least 2 days apart (wider on a phone) so every card can be tapped; the "spaced wider" preset is reachable by dragging, not a button; Cram stays as the comparison | Lean build | brief |
+| 2026-12-22 | Psych Memory lab | Drill depth: new step keys `recency` and `fall`, 19 interference scenes (was 4), lists of 10 to 15 words, four filler tasks, varied plan answers | Lean build | brief |
+| 2026-12-22 | Psych Conditioning lab | Actions are things on the picture (dish, speaker, window; a dial; four things in a bedroom); schedules run 5 simulated minutes (was 10) so pauses and scallops show without a close-up | Lean build | brief |
+| 2026-12-22 | Psych Conditioning lab | Consequences tab: one bedroom, one thing per cell; the 10 old examples move to the drill (36 now); the tone is relabeled CS at association 0.25 | Lean build | brief |
+| 2026-12-22 | Psych Conditioning lab | Drill depth: new step key `after` (generalization, discrimination, extinction, recovery), 24 scenes, 24 schedule templates, extinction compares two schedules with a clear answer | Lean build | brief |
+| 2026-12-22 | Psych Development | Four tabs; the aging mind joins Thinking past 20 as two bars; relationships and body-and-roles lanes leave Explore (tabs, "?", drills) | Lean build | brief |
+| 2026-12-22 | Psych Development | Strange situation as one room played by the door, four pattern chips; Piaget's ranges as textbooks print them; object permanence from 9 months | Lean build | brief |
+| 2026-12-22 | Psych Development | Drill depth: phrasing variants per attachment pattern, 15 parenting homes (was 7), claim banks (4 right, 5 wrong) | Lean build | brief |
+
+| 2026-12-23 | Psych Memory lab | Review fix M1: day 29 distractor dropped (the model made it the best plan); every plan carries its model days and a test keeps keyed plans above distractors | Review fix | brief |
+| 2026-12-23 | Psych Memory lab | Each review adds a lasting 2 points, so cramming gives 26% on day 30 against 20% for none and 46% for days 1, 3 and 7 (was exactly 20%) | Review fix | brief |
+| 2026-12-23 | Psych Memory lab | After recall the student's dots stay on the student's own condition's curve | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Review fix M2: drops on trial n from the association before trial n; tube, record and CS label share it; "No tone yet" with no tone | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Review fix M3: a never-paired tone alone is not extinction (no phase named, "no drops yet"); food legend only with food | Review fix | brief |
+| 2026-12-23 | Psych Conditioning lab | Schedule whys name the exact error (dimension, fixed or variable, or both); candy story says the parent gives in more often | Review fix | brief |
+| 2026-12-23 | Psych Development | Review fix M4: no twin-concept distractor (egocentrism and theory of mind) on the stories where both are defensible | Review fix | brief |
+| 2026-12-23 | Psych Development | Review fix M5: five Erikson scenes a stage with both resolutions; ten study descriptions a design; depth test counts stories | Review fix | brief |
+| 2026-12-23 | Psych Development | Study data as "a sample of scores", drawn by group with the usual direction; the design figure shows each study's ages | Review fix | brief |
+| 2026-12-23 | AP Psych conditioning lab, development | Once paired to the CS level, the tone stays labeled CS through extinction and recovery; adult intelligence scenes offer crystallized, fluid and dementia (no Normal aging, a second right answer), daily-life scenes offer dementia, normal aging and crystallized; 'understaffed orphanage' replaces 'crowded care home' (recheck findings). |

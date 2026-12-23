@@ -80,9 +80,12 @@ test('conditioning-lab: the drill feedback names the slips', () => {
 test('conditioning-lab: the classical model rises, levels, extinguishes and recovers', () => {
   const t = [...Array(10).fill('pair'), ...Array(10).fill('tone'), 'rest', 'tone'];
   const { cr, v } = CL.classical(t);
-  for (let i = 1; i < 10; i++) assert.ok(cr[i] > cr[i - 1] && cr[i] - cr[i - 1] < cr[i - 1] - (i > 1 ? cr[i - 2] : 0) + 1e-9, 'acquisition rises, each gain smaller');
+  // the drops on a trial come from the association before it (review M2): 0 on the first pairing
+  assert.equal(cr[0], 0, 'the first pairing finds a neutral tone');
+  for (let i = 1; i < 10; i++) assert.ok(cr[i] > cr[i - 1] && (i < 2 || cr[i] - cr[i - 1] < cr[i - 1] - cr[i - 2] + 1e-9), 'acquisition rises, each gain smaller');
+  assert.ok(cr[10] > cr[9], 'the first tone alone shows everything learned by the last pairing');
   for (let i = 11; i < 20; i++) assert.ok(cr[i] < cr[i - 1], 'extinction falls');
-  assert.ok(cr[21] > cr[19] && cr[21] < cr[9], 'spontaneous recovery: back, but weaker');
+  assert.ok(cr[21] > cr[19] && cr[21] < cr[10], 'spontaneous recovery: back, but weaker');
   assert.ok(v.every(x => x >= 0 && x <= 1));
   assert.equal(CL.classical(['tone', 'tone']).cr.join(), '0,0', 'a tone never paired brings nothing');
 });
@@ -102,4 +105,35 @@ test('conditioning-lab: the four cumulative records keep their shapes', () => {
   // A mean of the VR requirements is close to 30 (the schedule's number).
   const vr = CL.session('vr', 4, 10), gaps = vr.rewards.map((t, i) => vr.presses.indexOf(t) - (i ? vr.presses.indexOf(vr.rewards[i - 1]) : -1));
   assert.ok(Math.abs(Stats.mean(gaps) - 30) < 5, `VR mean requirement ${Stats.mean(gaps)}`);
+});
+
+/* Review fix M2 (2026-12-23): the drops on trial n come from the association before trial n. The first pairing
+   brings 0 drops, the first tone-alone trial shows the end-of-acquisition level, the first tone after a rest the
+   recovered level; the same value decides the CS label. Every drill record keeps that shape (recordOk). */
+test('conditioning-lab M2: drops and the CS label come from the association before each trial', () => {
+  const t = [...Array(7).fill('pair'), ...Array(7).fill('tone'), 'rest', 'tone'], c = CL.classical(t);
+  c.cr.forEach((d, i) => { if (t[i] !== 'rest') assert.ok(Math.abs(d - CL.MAXCR * (i ? c.v[i - 1] : 0)) < 1e-9, `trial ${i + 1}`); });
+  assert.equal(c.cr[0], 0);
+  assert.ok(Math.abs(c.cr[7] - CL.MAXCR * c.v[6]) < 1e-9 && c.cr[7] > c.cr[6], 'first tone alone = end of acquisition');
+  assert.ok(Math.abs(c.cr[15] - CL.MAXCR * c.v[14]) < 1e-9 && c.pre[15] === c.v[14], 'first tone after the rest = the recovered level');
+  assert.ok(c.pre[0] < CL.CS_AT, 'the tone is neutral on the first pairing');
+  for (const cx of data.contexts.filter(x => (x.types || []).includes('phases'))) for (let s = 1; s <= 500; s++) {
+    const p = CL.generate(M.rng(s), cx, 'phases'), g = p.given, v = g.pts.map(q => q[1]);
+    assert.equal(v[0], 0, `${cx.id} seed ${s}: drops on trial 1, before any pairing`);
+    assert.ok(v[g.nA] >= v[g.nA - 1], `${cx.id} seed ${s}: the first tone alone shows the learning`);
+    assert.ok(v[g.restAt] > v[g.restAt - 1] && v[g.restAt] < v[g.nA], `${cx.id} seed ${s}: recovery`);
+  }
+});
+
+/* Review fix M3: a tone alone before any pairing is not extinction (no phase is named for it). */
+test('conditioning-lab M3: a never-paired tone is not extinction', () => {
+  const ph = list => CL.segments(list).map(s => s.ph).join();
+  assert.equal(ph(['tone']), 'pre');
+  assert.equal(ph(['tone', 'tone', 'pair', 'tone']), 'pre,acq,ext');
+  assert.equal(ph(['pair', 'pair', 'tone', 'rest', 'tone']), 'acq,ext,rec');
+  assert.ok(!CL.segments(['tone', 'rest', 'tone']).some(s => s.ph === 'ext' || s.ph === 'rec'));
+  // the page shows the food legend only once a pairing is drawn, and says "no drops yet" for a neutral tone
+  const page = readFileSync(join(ROOT, 'psychology', 'assets', 'tools', 'conditioning-lab.js'), 'utf8');
+  assert.match(page, /pts\.some\(function\(p\)\{ return p\[2\] === 'pair'; \}\)\) out\.push\(tx\(.{0,60}'Squares: food given'/);
+  assert.match(page, /ph === 'pre'\) return cause\.set\(\[[^\]]*no drops yet/);
 });
