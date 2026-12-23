@@ -89,7 +89,7 @@
 
   /* ------------------------------------------------------------ goods */
   var GOODS = {
-    necessity: [{ g: 'toothpaste', e: 0.4 }, { g: 'milk', e: 0.2 }, { g: 'electricity', e: 0.5 }, { g: 'haircuts', e: 0.6 }],
+    necessity: [{ g: 'toothpaste', mass: true, e: 0.4 }, { g: 'milk', mass: true, e: 0.2 }, { g: 'electricity', mass: true, e: 0.5 }, { g: 'haircuts', e: 0.6 }],
     luxury: [{ g: 'boat rentals', e: 2 }, { g: 'concert tickets', e: 1.5 }, { g: 'restaurant meals', e: 1.6 }, { g: 'ski trips', e: 2.5 }],
     inferior: [{ g: 'instant noodles', e: -0.5 }, { g: 'used textbooks', e: -0.4 }, { g: 'bus rides', e: -0.6 }, { g: 'canned beans', e: -0.8 }],
     substitute: [{ x: 'tea', y: 'coffee', e: 0.6, p: 4 }, { x: 'scooter rentals', y: 'bike rentals', e: 1.2, p: 20 }, { x: 'butter', y: 'margarine', e: 0.8, p: 4 }, { x: 'train tickets', y: 'bus tickets', e: 0.4, p: 10 }],
@@ -246,7 +246,7 @@
         { value: -e, why: 'Check the sign. Income elasticity keeps its sign: quantity and income ' + (e > 0 ? 'moved the same way, so it is positive.' : 'moved in opposite directions, so it is negative.') },
         { value: R6(1 / e), why: 'Upside down: income elasticity is the percent change in quantity divided by the percent change in income.' }
       ], '3.A', { hint: 'Income elasticity = %ΔQ ÷ %ΔIncome, keeping the sign.' }),
-      choice('class', 'So ' + gd.g + ' are:', cls.options, cls.correct, cls.why, '2.B'),
+      choice('class', 'So ' + gd.g + (gd.mass ? ' is:' : ' are:'), cls.options, cls.correct, cls.why, '2.B'),
       shiftStep('graph', 'Next year income ' + (next > 0 ? 'rises' : 'falls') + '. Show what happens in the market for ' + gd.g + ': shift the curve that moves.', dir, (next > 0 ? 'a rise in income' : 'a fall in income') + ' for ' + (e > 0 ? 'a normal good' : 'an inferior good'),
         (e > 0 ? 'A normal good: ' : 'An inferior good: ') + 'income ' + (next > 0 ? 'up' : 'down') + ' means buyers want ' + (dir === 'right' ? 'more' : 'less') + ' at every price, so demand shifts ' + dir + '.', '4.C')
     ];
@@ -338,7 +338,7 @@
           { value: pct, why: 'That assumes |Ed| = 1. Multiply the price change by |Ed|, ' + e + '.' }
         ], '2.B', { unit: '%' })
       ],
-      solution: ['The two differ in ' + d.name.toLowerCase() + '. ' + cap(el) + ' is more elastic.', '%ΔQ = |Ed| × %ΔP = ' + e + ' × ' + pct + '% = ' + M.fixed(ans, 1) + '%: the quantity demanded falls ' + M.fixed(ans, 1) + '%.'],
+      solution: ['The two differ in ' + d.name.toLowerCase() + '. More elastic: ' + cap(el) + '.', '%ΔQ = |Ed| × %ΔP = ' + e + ' × ' + pct + '% = ' + M.fixed(ans, 1) + '%: the quantity demanded falls ' + M.fixed(ans, 1) + '%.'],
       answer: { det: dk, el: el, inel: inel, e: e, pct: pct }
     };
   }
