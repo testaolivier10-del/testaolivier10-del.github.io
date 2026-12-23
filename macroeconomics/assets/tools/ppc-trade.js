@@ -65,9 +65,9 @@
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'ptx-scene';
-    sceneBox.innerHTML = '<svg class="ptx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PPC and trade picture" data-ls-text="keep"><g class="ptx-bg"></g><g class="ptx-fg"></g></svg><div class="ptx-fade" aria-hidden="true"></div>';
+    sceneBox.innerHTML = '<svg class="ptx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PPC and trade picture" data-ls-text="keep"><g class="ptx-bg"></g><g class="ptx-fg"></g><g class="ptx-gr"></g></svg><div class="ptx-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.ptx-bg'), gFg = svg.querySelector('.ptx-fg'), fade = sceneBox.querySelector('.ptx-fade');
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.ptx-bg'), gFg = svg.querySelector('.ptx-fg'), gGr = svg.querySelector('.ptx-gr'), fade = sceneBox.querySelector('.ptx-fade');
     var layer = K.layer(sceneBox);
     function segEl(label, list, cls){ var e = document.createElement('div'); e.className = 'ptx-seg ' + cls; e.setAttribute('role', 'group'); e.setAttribute('aria-label', label);
       e.innerHTML = list.map(function(it){ return '<button type="button" data-v="' + esc(String(it.value)) + '" aria-pressed="false"><span class="ptx-l">' + esc(it.label) + '</span><span class="ptx-s">' + esc(it.short || it.label) + '</span></button>'; }).join(''); layer.el.appendChild(e); return e; }
@@ -83,6 +83,10 @@
     var cause = { el: cause0.el, set: function(p){ var k = JSON.stringify(p); if(k !== lastCause){ lastCause = k; cause0.set(p); } }, take: function(t){ cause0.take(t); lastCause = ''; }, text: cause0.text };
     lines.appendChild(cause.el); stage.appendChild(lines);
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    // a layer is rebuilt only when its markup changed (a drag repaints the graph, not the whole scene); the live region
+    // and the picture's name only when their words did
+    function setH(el, h){ if(el.__h !== h){ el.__h = h; el.innerHTML = h; } }
+    function sayAll(label){ var t = cause.text(); if(live.__t !== t){ live.__t = t; live.textContent = t; } if(svg.__l !== label){ svg.__l = label; svg.setAttribute('aria-label', label); } }
     var ref = document.createElement('div'); ref.className = 'ls-sec ptx-ref';
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
@@ -92,7 +96,7 @@
     function frameG(r, xm, ym, xl, yl, xt, yt){
       var X = function(v){ return r.x + v / xm * r.w; }, Y = function(v){ return r.y + r.h - v / ym * r.h; }, o = '';
       o += '<path class="ptx-axis" d="M' + f1(r.x) + ' ' + f1(r.y - 4) + 'V' + f1(r.y + r.h) + 'H' + f1(r.x + r.w + 4) + '"/>';
-      o += tx(r.x + r.w, r.y + r.h + 38, xl, 'ptx-at', 'end', 12.5);
+      o += tx(r.x + r.w / 2, r.y + r.h + 38, xl, 'ptx-at', 'middle', 12.5);
       o += '<text class="ptx-at" transform="translate(' + f1(r.x - 40) + ' ' + f1(r.y) + ') rotate(-90)" text-anchor="end" style="font-size:12.5px">' + esc(yl) + '</text>';
       (xt || []).forEach(function(v){ o += '<path class="ptx-tk" d="M' + f1(X(v)) + ' ' + f1(r.y + r.h) + 'v5"/>' + tx(X(v), r.y + r.h + 17, n(v), 'ptx-tl', 'middle', 12); });
       (yt || []).forEach(function(v){ o += '<path class="ptx-tk" d="M' + f1(r.x - 5) + ' ' + f1(Y(v)) + 'h5"/>' + tx(r.x - 8, Y(v) + 4, n(v), 'ptx-tl', 'end', 12); });
@@ -111,7 +115,7 @@
         if(ph){ g.ctl = { y: 6 }; var gw3 = Math.min(W - 76, 340); g.plot = { x: 58, y: 66, w: gw3, h: Math.round(gw3 * 0.72) }; g.card = { x0: 8, x1: W - 8, y0: g.plot.y + g.plot.h + 46 }; g.card.y1 = g.card.y0 + 236; H = g.card.y1 + 8; }
         else { g.ctl = { y: 6 }; var gw4 = Math.min(W * 0.46, (H - 120) * 1.3, 600); g.plot = { x: 70, y: 66, w: gw4, h: Math.min(H - 120, gw4 * 0.78) }; g.card = { x0: g.plot.x + gw4 + 50, x1: W - 12, y0: 60 }; g.card.y1 = Math.max(g.card.y0 + 270, g.plot.y + g.plot.h + 40); H = Math.max(H, g.card.y1 + 10, g.plot.y + g.plot.h + 46); }
       } else {
-        if(ph){ g.ctl = { y: 6 }; var gw5 = Math.min(W - 76, 330), gh = Math.round(gw5 * 0.42); g.plots = [{ x: 58, y: 120, w: gw5, h: gh }, { x: 58, y: 120 + gh + 112, w: gw5, h: gh }]; g.ruler = { x0: 46, x1: W - 46, y: 120 + 2 * gh + 112 + 66 }; H = g.ruler.y + 62; }
+        if(ph){ g.ctl = { y: 6 }; var gw5 = Math.min(W - 76, 330), gh = Math.round(gw5 * 0.42); g.plots = [{ x: 58, y: 120, w: gw5, h: gh }, { x: 58, y: 120 + gh + 124, w: gw5, h: gh }]; g.ruler = { x0: 46, x1: W - 46, y: 120 + 2 * gh + 124 + 66 }; H = g.ruler.y + 62; }
         else { g.ctl = { y: 6 }; var gw6 = Math.min((W - 200) / 2, 460), gh2 = Math.min(H - 220, gw6 * 0.66); g.plots = [{ x: 72, y: 78, w: gw6, h: gh2 }, { x: W - gw6 - 40, y: 78, w: gw6, h: gh2 }]; g.ruler = { x0: Math.max(80, W * 0.18), x1: W - Math.max(80, W * 0.18), y: 78 + gh2 + 88 }; H = Math.max(H, g.ruler.y + 58); }
       }
       g.H = H;
@@ -196,7 +200,7 @@
       function stp(ts){
         if(!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts; var moving = false;
         function go(o, k, sk, tol, rate){ var d = o[k] - o[sk]; if(Math.abs(d) < tol){ o[sk] = o[k]; return; } moving = true; o[sk] += d * Math.min(1, rate * dt); }
-        go(st.p, 'kr', 'skr', 0.004, 9); go(st.p, 'idle', 'sidle', 0.004, 9);
+        go(st.p, 'kr', 'skr', 0.004, 13); go(st.p, 'idle', 'sidle', 0.004, 13);
         if(st.p.g == null) st.p.g = 1; if(st.p.g < 1){ st.p.g = Math.min(1, st.p.g + dt * 2.2); moving = moving || st.p.g < 1; }
         st.t.onv = st.t.on ? 1 : 0; go(st.t, 'onv', 'son', 0.004, 6); go(st.t, 't', 'sT', 0.002, 9);
         paint();
@@ -229,7 +233,7 @@
       bg += '<rect class="ptx-bench" x="' + f1(bx0) + '" y="' + f1(gy - 8) + '" width="' + f1(Math.max(8, bx1 - bx0)) + '" height="6" rx="2"/>';
       if(!ph) fg += tx((bx0 + bx1) / 2, gy - 8 - 40 * Math.max(1, (iy1 - gy) / 170), 'Bench: idle', 'ptx-bl', 'middle', 11.5);
       // the workers: robot makers in front of the factory, cooks at the kitchen, idle ones on the bench
-      var s = ph ? 0.78 : clamp((iy1 - gy) / 170, 1, 1.6), per = Math.max(3, Math.floor(bw / ((ph ? 25 : 30) * s))), rowH = (ph ? 36 : 46) * s, wy0 = gy + (ph ? 30 : 40) * s;
+      var s = ph ? 0.78 : clamp((iy1 - gy) / 200, 1, 2), per = Math.max(3, Math.floor(bw / ((ph ? 25 : 30) * s))), rowH = (ph ? 36 : 46) * s, wy0 = gy + (ph ? 30 : 40) * s;
       function slot(x0, w, idx){ var r = Math.floor(idx / per), cI = idx % per; return [x0 + (cI + 0.5) * (w / per), wy0 + r * rowH]; }
       var nI = Math.max(1, Math.ceil(c.N / 2)), bsp = (bx1 - bx0) / Math.max(1, Math.min(c.N, 5));
       var idleN = 0;
@@ -241,7 +245,15 @@
         var roomy = is > 0.5 ? bsp >= 24 : true;
         fg += person(x, y, s, rs > 0.5 ? 'is-r' : is > 0.5 ? 'is-i' : 'is-p', roomy ? nn(c.p[j] * c.k) : null);
       }
-      if(!ph) fg += tx((S.x0 + S.x1) / 2, S.y1 - 26, 'Each worker makes ' + nn(c.r) + ' robots, or the pizzas under their feet', 'ptx-cap', 'middle', 12);
+      // what the island makes: one pizza per 5 pizzas, one robot per 5 robots (wide screens, where there is room)
+      if(!ph){
+        var py0 = S.y1 - 58, nPz = Math.round(pizzas / 5), nRb = Math.round(robots / 5), sp = Math.min(14, (bw + 30) / Math.max(1, 20)), o2 = '';
+        for(var a1 = 0; a1 < nPz; a1++) o2 += '<circle class="ptx-pz" cx="' + f1(kx + 8 + (a1 % 20) * sp) + '" cy="' + f1(py0 - Math.floor(a1 / 20) * 13) + '" r="5.6"/>';
+        for(var a2 = 0; a2 < nRb; a2++) o2 += '<rect class="ptx-rb2" x="' + f1(fx + 2 + (a2 % 20) * sp) + '" y="' + f1(py0 - 6 - Math.floor(a2 / 20) * 13) + '" width="10" height="11" rx="2"/>';
+        bg += o2; fg += tx(kx, py0 + 22, 'Made: ' + pizzas + ' pizzas', 'ptx-made is-p', 'start', 12) + tx(fx, py0 + 22, 'Made: ' + robots + ' robots', 'ptx-made is-r', 'start', 12);
+        g.piles = { pz: nPz, rb: nRb };
+        fg += tx((S.x0 + S.x1) / 2, S.y1 - 14, 'Each worker makes ' + nn(c.r) + ' robots, or the pizzas under their feet (one pizza drawn per 5)', 'ptx-cap', 'middle', 12);
+      }
       // the graph: the PPC from the workers (bowed: each segment is one worker; its slope is that worker's opportunity cost)
       var o = f.svg, xmax = c.N * c.r;
       // the point's amounts on the axes (guides from the point), and the most of each good where they are clear of them
@@ -267,8 +279,8 @@
       }
       o += '<circle class="ptx-pt" cx="' + f1(f.X(pt[0])) + '" cy="' + f1(f.Y(pt[1])) + '" r="6"/>';
       if(P0.out && dragging) o += pill(f.X(pt[0]), f.Y(pt[1]) - 40, 'Out of reach with these workers', 12.5, 'ptx-outp', g.plot.x - 40, g.plot.x + g.plot.w + 20);
-      else if(set && P0.idle > 0) o += pill(f.X(pt[0]) + 10, f.Y(pt[1]) + 30, P0.idle + ' idle: inside the PPC', 12.5, 'ptx-idlep', g.plot.x - 40, g.plot.x + g.plot.w + 20);
-      gBg.innerHTML = bg; gFg.innerHTML = fg + o;
+      else if(set && P0.idle > 0) o += pill(f.X(pt[0]) - 24 - tw(P0.idle + ' idle: inside the PPC', 12.5, 900) / 2, f.Y(pt[1]) + 34, P0.idle + ' idle: inside the PPC', 12.5, 'ptx-idlep', g.plot.x - 40, g.plot.x + g.plot.w + 20);
+      setH(gBg, bg); setH(gFg, fg); setH(gGr, o);
       kP.place(); kP.value(P0.kr * 100 + P0.idle);
       segShape.style.left = ph ? '10px' : ''; segShape.style.right = ph ? '' : '10px'; segShape.style.top = g.ctl.y + 'px';
       segEv.style.left = '10px'; segEv.style.top = (ph ? g.ctl.y + 50 : g.ctl.y) + 'px'; segEv.style.right = ph ? '10px' : '';
@@ -288,8 +300,7 @@
         cause.set([{ t: robots + ' robots, ' + pizzas + ' pizzas', role: 'pt' }, { t: (ph ? 'next ' : 'next ') + nn(c.r) + ' robots cost ' + nn(c.p[P0.kr] * c.k) + ' pizzas', role: 'p' }, { t: '1 robot = ' + nn(nextCost) + ' pizzas' + (prevCost != null ? (Math.abs(nextCost - prevCost) < 1e-9 ? ' (same)' : ' (was ' + nn(prevCost) + ')') : ''), role: 'r' }]);
         if(P0.last === 'move' || P0.last === 'shape') cause.take(P0.shape === 'straight' ? 'Every worker is as good at both, so each robot costs the same ' + nn(nextCost) + ' pizzas: a straight PPC, constant opportunity cost.' : 'The workers who move last are the best cooks, so each extra robot costs more pizzas: increasing opportunity cost bows the PPC out.');
       }
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'The PPC: ' + cause.text());
+      sayAll('The PPC: ' + cause.text());
     }
 
     /* ---------------------------------------------------- tab 2: who has the advantage */
@@ -324,15 +335,14 @@
       if(!same) res.push(['Comparative advantage in ' + c0 + ': ' + caC + ' (' + nn(Math.min(cs.ac, cs.bc)) + ' < ' + nn(Math.max(cs.ac, cs.bc)) + ' ' + w0 + ')', 'ca']);
       res.forEach(function(r){ t += tx(C.x0 + 12, y, r[0], 'ptx-res is-' + r[1], 'start', fs); y += lh; });
       bg = bg.replace('height="' + f1(C.y1 - C.y0) + '"', 'height="' + f1(y - C.y0) + '"');
-      gBg.innerHTML = bg; gFg.innerHTML = o + t;
+      setH(gBg, bg); setH(gFg, t); setH(gGr, o);
       kEnd.forEach(function(k, i){ k.place(); k.value(st.a[ENDS[i][0]][ENDS[i][1]]); });
       segView.style.left = ph ? '10px' : ''; segView.style.right = ph ? '' : '12px'; segView.style.top = g.ctl.y + 'px';
       if(same) cause.set([{ t: 'Both: 1 ' + w0 + ' = ' + nn(cs.aw) + ' ' + c0, role: 'oc' }, { t: 'same cost', role: 'muted' }, { t: 'no gain from trade', role: 'muted' }]);
       else cause.set([{ t: 'Avalon 1 ' + w0 + ' = ' + nn(cs.aw) + ' ' + c0, role: 'A' }, { t: 'Brio ' + nn(cs.bw), role: 'B', say: 'Brio 1 ' + w0 + ' = ' + nn(cs.bw) + ' ' + c0 }, { t: caW + ': ' + w0 + ', ' + caC + ': ' + c0, role: 'ca', say: 'comparative advantage: ' + caW + ' in ' + w0 + ', ' + caC + ' in ' + c0 }]);
       var dom = (A.x > B.x && A.y > B.y) ? 'Avalon' : (B.x > A.x && B.y > A.y) ? 'Brio' : null;
       if(!same && st.a.last) cause.take(dom ? dom + ' makes more of both (absolute advantage in both), yet each country still has a comparative advantage: the lower opportunity cost.' : 'Comparative advantage goes to the lower opportunity cost; the flatter PPC (in ' + w0 + ' across) gives up less ' + c0 + ' for each ' + w0 + '.');
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Who has the advantage: ' + cause.text());
+      sayAll('Who has the advantage: ' + cause.text());
     }
 
     /* ---------------------------------------------------- tab 3: gains from trade */
@@ -364,7 +374,7 @@
         g['gain' + k] = on > 0.98 ? gain : 0;
       });
       // the shipments between the two countries, while trading
-      if(on > 0.98){ var xn = sc[T1.xer].name, yn = sc[T1.yer].name, sy = ph ? g.plots[1].y - 62 : g.plots[0].y + g.plots[0].h * 0.4, sx = ph ? g.W / 2 : (g.plots[0].x + g.plots[0].w + g.plots[1].x) / 2;
+      if(on > 0.98){ var xn = sc[T1.xer].name, yn = sc[T1.yer].name, sy = ph ? g.plots[1].y - 58 : g.plots[0].y + g.plots[0].h * 0.4, sx = ph ? g.W / 2 : (g.plots[0].x + g.plots[0].w + g.plots[1].x) / 2;
         o += tx(sx, sy, xn + ' ships ' + nn(T1.q) + ' ' + X + ' →', 'ptx-ship', 'middle', 12) + tx(sx, sy + 21, '← ' + yn + ' ships ' + nn(T1.q * st.t.sT) + ' ' + Y, 'ptx-ship', 'middle', 12); }
       // the ruler of terms: the band between the two opportunity costs is where both gain
       var U = g.ruler, TX = function(v){ return U.x0 + (v - R.a) / (R.b - R.a) * (U.x1 - U.x0); };
@@ -373,7 +383,7 @@
       var loN = T1.xer === 'A' ? sc.A.name : sc.B.name, hiN = T1.xer === 'A' ? sc.B.name : sc.A.name;
       o += tx(TX(R.lo), U.y + 24, loN + ' ' + nn(R.lo), 'ptx-rt', 'middle', 12) + tx(TX(R.hi), U.y + 24, hiN + ' ' + nn(R.hi), 'ptx-rt', 'middle', 12);
       o += tx((TX(R.lo) + TX(R.hi)) / 2, U.y + 46, 'both gain', 'ptx-rb', 'middle', 12);
-      gBg.innerHTML = bg; gFg.innerHTML = o;
+      setH(gBg, bg); setH(gFg, ''); setH(gGr, o);
       kT.place([U.x0, U.y, U.x1, U.y]); if(Math.abs(kT.value() - st.t.t) > 1e-6) kT.value(st.t.t);
       segSc.style.left = '10px'; segSc.style.top = g.ctl.y + 'px'; segSc.style.right = '';
       segOn.style.left = ph ? '10px' : ''; segOn.style.right = ph ? '' : '10px'; segOn.style.top = (ph ? g.ctl.y + 50 : g.ctl.y) + 'px';
@@ -387,8 +397,7 @@
           { t: sc.A.name + ' ' + (gA >= 0 ? '+' : '−') + nn(Math.abs(gA)) + ' ' + Y, role: gA > 0.01 ? 'gain' : gA < -0.01 ? 'loss' : 'muted' }, { t: sc.B.name + ' ' + (gB >= 0 ? '+' : '−') + nn(Math.abs(gB)) + ' ' + Y, role: gB > 0.01 ? 'gain' : gB < -0.01 ? 'loss' : 'muted' }]);
         cause.take(inBand ? 'Terms between the two opportunity costs: each country gets the other good for less than it would cost to make, so both consume beyond their own PPC.' : 'Outside the band one country pays more than its own opportunity cost (or gains nothing at the edge): only terms strictly between the two costs help both.');
       }
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Gains from trade: ' + cause.text());
+      sayAll('Gains from trade: ' + cause.text());
     }
 
     /* ---------------------------------------------------- paint and layout */

@@ -70,15 +70,19 @@
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'rlx-scene';
-    sceneBox.innerHTML = '<svg class="rlx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reserves lab picture" data-ls-text="keep"><g class="rlx-bg"></g><g class="rlx-fg"></g></svg><div class="rlx-fade" aria-hidden="true"></div>';
+    sceneBox.innerHTML = '<svg class="rlx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reserves lab picture" data-ls-text="keep"><g class="rlx-bg"></g><g class="rlx-fg"></g><g class="rlx-gr"></g></svg><div class="rlx-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.rlx-bg'), gFg = svg.querySelector('.rlx-fg'), fade = sceneBox.querySelector('.rlx-fade');
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.rlx-bg'), gFg = svg.querySelector('.rlx-fg'), gGr = svg.querySelector('.rlx-gr'), fade = sceneBox.querySelector('.rlx-fade');
     var layer = K.layer(sceneBox);
     var lines = document.createElement('div'); lines.className = 'rlx-lines';
     var cause0 = K.cause({ label: 'What happens' }), lastCause = '';
     var cause = { el: cause0.el, set: function(p){ var k = JSON.stringify(p); if(k !== lastCause){ lastCause = k; cause0.set(p); } }, take: function(t){ cause0.take(t); lastCause = ''; }, text: cause0.text };
     lines.appendChild(cause.el); stage.appendChild(lines);
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    // a layer is rebuilt only when its markup changed (a drag repaints the graph, not the whole scene); the live region
+    // and the picture's name only when their words did
+    function setH(el, h){ if(el.__h !== h){ el.__h = h; el.innerHTML = h; } }
+    function sayAll(label){ var t = cause.text(); if(live.__t !== t){ live.__t = t; live.textContent = t; } if(svg.__l !== label){ svg.__l = label; svg.setAttribute('aria-label', label); } }
     var ref = document.createElement('div'); ref.className = 'ls-sec rlx-ref';
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
@@ -112,13 +116,13 @@
       dir: function(){ return 90; }, tag: function(v){ return 'IORB ' + pc(v); }, tagSide: function(){ return 'up'; }, chipSide: function(){ return 'right'; },
       bounds: function(){ return Gm ? [0, 0, Gm.W, Gm.H] : null; },
       valuetext: function(v){ return 'IORB rate ' + pc(v) + '; policy rate ' + pc(rateAmple(v, st.a.R)); },
-      onStart: function(){ startDrag('iorb'); }, onInput: function(v){ hideCue(true); tourDid('iorb'); st.a.iorb = v; st.a.last = 'iorb'; ease(); }, onEnd: function(){ endDrag(); } });
+      onStart: function(){ startDrag('iorb'); }, onInput: function(v){ hideCue(true); tourDid('iorb'); st.a.iorb = v; st.a.last = 'iorb'; if(dragging){ st.a.si = v; paint(); } else ease(); }, onEnd: function(){ endDrag(); } });
     var kR = K.handle(layer, { key: 'apmacro-rlx-res', label: 'Reserves: drag reserve supply right (the central bank buys bonds) or left (it sells them); arrow keys move $0.1 trillion', value: 7, min: 1.5, max: 9, step: 0.25, quiet: true,
       at: function(v){ var r = grect(); if(!r) return null; var m = E.map(r); return [m.X(v), m.Y(2.1)]; },
       pick: function(x){ var r = grect(); if(!r) return null; var m = E.map(r); return clamp(Math.round(m.gx(x) * 4) / 4, 1.5, 9); },
       dir: function(){ return 0; }, tag: function(v){ return tril(v).replace(' trillion', 'T'); }, tagSide: function(){ return 'right'; },
       valuetext: function(v){ return 'Reserves ' + tril(v) + (v < 4 ? ': scarce, on the steep part of reserve demand' : ': ample, on the flat part') + '; policy rate ' + pc(rateAmple(st.a.iorb, v)); },
-      onStart: function(){ startDrag('R'); }, onInput: function(v){ hideCue(true); tourDid('res'); st.a.R = v; st.a.last = 'R'; ease(); }, onEnd: function(){ endDrag(); } });
+      onStart: function(){ startDrag('R'); }, onInput: function(v){ hideCue(true); tourDid('res'); st.a.R = v; st.a.last = 'R'; if(dragging){ st.a.sR = v; paint(); } else ease(); }, onEnd: function(){ endDrag(); } });
 
     /* ---------------------------------------------------- Limited: the bond desk, the window, the requirement */
     var kB = K.drag(layer, { key: 'apmacro-rlx-bonds', label: 'Bond desk: drag right to buy bonds from banks, left to sell them ($5 billion a step)', min: -30, max: 30, step: 5, value: 0, track: [0, 0, 1, 0],
@@ -222,11 +226,11 @@
         bg += bankBld(cx - bkw / 2, gy, bkw, Math.max(30, bkh));
         var vw = Math.min(bkw, g.phone ? 50 : 96);
         bg += '<rect class="rlx-vbox" x="' + f1(cx - vw / 2) + '" y="' + f1(vTop) + '" width="' + f1(vw) + '" height="' + f1(vBot - vTop) + '" rx="5"/>';
-        fg += vault(cx - vw / 2, vBot, vw, n, per, bh).svg; drawn += n;
+        bg += vault(cx - vw / 2, vBot, vw, n, per, bh).svg; drawn += n;
       }
       g.bars = drawn;
       fg += tx(g.phone ? (S.x0 + S.x1) / 2 : (b0 + b1) / 2, g.phone ? S.y1 - 8 : Math.min(S.y1 - 12, vBot + 24), (g.phone ? 'Reserves ' + tril(A.sR) + ' · 1 bar = $0.1T' : 'Bank reserves ' + tril(A.sR) + ' (1 bar = $0.1 trillion)'), 'rlx-res', 'middle', f);
-      gBg.innerHTML = bg;
+      setH(gBg, bg);
       // the reserve market: reserve demand flat at the IORB rate, reserve supply where the central bank put it
       var b = A.b, spec = { kind: 'reserves', start: { RD: b.iorb - 3, RS: b.R - 7 } }, sh = { RD: A.si - b.iorb, RS: A.sR - b.R };
       var moved = Math.abs(sh.RD) > 1e-6 || Math.abs(sh.RS) > 1e-6, st2 = { shifts: sh };
@@ -240,7 +244,7 @@
       function spot(a, z){ var best = a, bd = -1; for(var x = a; x <= z + 1e-9; x += 0.2){ var d = Math.min(Math.abs(x - A.sR), Math.abs(x - b.R)); if(d > bd){ bd = d; best = x; } } return best; }
       zone += tx(m.X(spot(0.9, 3.1)), m.Y(0) - 14, 'Scarce', 'rlx-zt', 'middle', 12) + tx(m.X(spot(4.9, 9.1)), m.Y(0) - 14, 'Ample', 'rlx-zt', 'middle', 12);
       if(!(settled && moved)){ var yx = scarce ? rate : A.si; zone += ''; gsvg += '<circle class="rlx-now" cx="' + f1(m.X(A.sR)) + '" cy="' + f1(m.Y(yx)) + '" r="5"/>'; }
-      gFg.innerHTML = fg + zone + gsvg;
+      setH(gFg, fg); setH(gGr, zone + gsvg);
       kI.place(); kR.place(); kI.value(A.iorb); kR.value(A.R);
       // the cause line, from the drawn state
       var dI = A.iorb - b.iorb, dR = A.R - b.R, r0 = rateAmple(b.iorb, b.R);
@@ -255,8 +259,7 @@
           { t: Math.abs(rate - r0) < 0.005 ? 'policy rate stays ' + pc(rate) : 'policy rate ' + pc(rate), role: 'rate' }]);
         cause.take(nowA && wasA ? 'Buying or selling bonds changes reserves, but with ample reserves the rate stays at IORB. That is why the central bank moves administered rates.' : !nowA ? 'Only when reserves are scarce does the quantity of reserves move the policy rate: the limited reserves world (tab 2).' : 'Back in the ample range the policy rate rests on IORB again.');
       } else cause.set([{ t: 'IORB ' + pc(A.iorb), role: 'iorb' }, { t: scarce ? 'supply on the steep part' : 'supply in the flat part', role: 'res', say: scarce ? 'reserve supply on the steep part' : 'reserve supply in the flat part' }, { t: 'policy rate ' + pc(rate), role: 'rate' }]);
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Ample reserves: the central bank pays ' + pc(A.si) + ' on reserves; banks hold ' + tril(A.sR) + ' of reserves; ' + cause.text());
+      sayAll('Ample reserves: the central bank pays ' + pc(A.si) + ' on reserves; banks hold ' + tril(A.sR) + ' of reserves; ' + cause.text());
     }
 
     /* ---------------------------------------------------- Limited reserves */
@@ -310,14 +313,14 @@
       }
       g.bars = drawnB; g.notes = drawnN;
       fg += tx(ph ? (S.x0 + S.x1) / 2 : (b0 + b1) / 2, S.y1 - (ph ? 7 : 12), ph ? 'Reserves ' + bn(Rd) + ' · money ' + bn(Md) : 'Gold: reserves ' + bn(Rd) + '  ·  green: deposits, the money supply ' + bn(Md) + '  ($10B each)', 'rlx-res', 'middle', f);
-      gBg.innerHTML = bg;
+      setH(gBg, bg);
       // the money market: the money supply is reserves ÷ the required ratio
       var spec = { kind: 'money', start: { MS: base.x - 5 } }, sh = { MS: L.sx - base.x }, moved = Math.abs(sh.MS) > 1e-6, st2 = { shifts: sh };
       if(settled && moved) st2.eq = G.eq(spec, sh);
       var gsvg = E.graph(spec, st2, g.graph, { label: 'Money market', cls: 'rlx-g' + (settled ? '' : ' rlx-mv') });
       var m = E.map(g.graph);
       if(!(settled && moved)) gsvg += '<circle class="rlx-now" cx="' + f1(m.X(L.sx)) + '" cy="' + f1(m.Y(10 - L.sx)) + '" r="5"/>';
-      gFg.innerHTML = fg + gsvg;
+      setH(gFg, fg); setH(gGr, gsvg);
       // the cause line, from what changed since the picture last rested
       var b = L.b, dM = now.M - base.M, dir = dM > 0 ? 'right' : 'left', iw = dM > 0 ? 'interest rate down' : 'interest rate up';
       if(!settled) cause.set([{ t: L.last === 'rr' ? 'Requirement ' + Math.round(L.rr * 100) + '%' : L.last === 'disc' ? 'Discount rate ' + L.disc.toFixed(1) + '%' : 'Bonds', role: 'tool' }, { t: 'moving…', role: 'muted' }]);
@@ -330,8 +333,7 @@
         cause.set(first.concat([{ t: 'money ' + (dM > 0 ? '+' : '−') + bn(Math.abs(dM)), role: 'money' }, { t: 'MS ' + dir + ', ' + iw, role: 'rate', say: 'the money supply shifts ' + dir + ', so the ' + iw.replace('interest', 'nominal interest') }]));
         cause.take(L.last === 'rr' ? 'The requirement works through the multiplier: each dollar of reserves supports ' + (L.rr > b.rr ? 'less' : 'more') + ' money, so the money supply shifts ' + dir + '.' : 'Every limited-reserves tool changes the quantity of reserves, and reserves × the money multiplier is the money supply: it shifts ' + dir + ', and the interest rate ' + (dM > 0 ? 'falls.' : 'rises.'));
       }
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Limited reserves: ' + cause.text());
+      sayAll('Limited reserves: ' + cause.text());
     }
 
     /* ---------------------------------------------------- paint and layout */

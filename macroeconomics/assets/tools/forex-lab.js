@@ -62,9 +62,9 @@
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'fxx-scene';
-    sceneBox.innerHTML = '<svg class="fxx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forex lab picture" data-ls-text="keep"><g class="fxx-bg"></g><g class="fxx-fg"></g></svg><div class="fxx-fade" aria-hidden="true"></div>';
+    sceneBox.innerHTML = '<svg class="fxx-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forex lab picture" data-ls-text="keep"><g class="fxx-bg"></g><g class="fxx-fg"></g><g class="fxx-gr"></g></svg><div class="fxx-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
-    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.fxx-bg'), gFg = svg.querySelector('.fxx-fg'), fade = sceneBox.querySelector('.fxx-fade');
+    var svg = sceneBox.querySelector('svg'), gBg = svg.querySelector('.fxx-bg'), gFg = svg.querySelector('.fxx-fg'), gGr = svg.querySelector('.fxx-gr'), fade = sceneBox.querySelector('.fxx-fade');
     var layer = K.layer(sceneBox);
     // the quiet picker of what changes, on the picture
     var evSel = document.createElement('label'); evSel.className = 'fxx-ev';
@@ -82,6 +82,10 @@
     var cause = { el: cause0.el, set: function(p){ var k = JSON.stringify(p); if(k !== lastCause){ lastCause = k; cause0.set(p); } }, take: function(t){ cause0.take(t); lastCause = ''; }, text: cause0.text };
     lines.appendChild(cause.el); stage.appendChild(lines);
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    // a layer is rebuilt only when its markup changed (a drag repaints the graph, not the whole scene); the live region
+    // and the picture's name only when their words did
+    function setH(el, h){ if(el.__h !== h){ el.__h = h; el.innerHTML = h; } }
+    function sayAll(label){ var t = cause.text(); if(live.__t !== t){ live.__t = t; live.textContent = t; } if(svg.__l !== label){ svg.__l = label; svg.setAttribute('aria-label', label); } }
     var ref = document.createElement('div'); ref.className = 'ls-sec fxx-ref';
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
@@ -139,7 +143,7 @@
     vSw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; hideCue(true); st.view = b.getAttribute('data-v'); [].forEach.call(vSw.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); }); xfade(); paint(); });
 
     var cueM = K.cue(layer, { key: 'apmacro-fxx', text: 'Drag a curve', side: 'right', at: function(){ var r = grect(); if(!r) return [0, 0]; var m = E.map(r); return [m.X(E.xAt('down', st.sd, 7.6)) + 24, m.Y(7.6) + 26]; } });
-    var cueB = K.cue(layer, { key: 'apmacro-fxx-b', text: 'Drag Valdor’s rate', side: 'right', at: function(){ return Gm && Gm.knob ? [Gm.knob.x0 + (Gm.knob.x1 - Gm.knob.x0) * (st.r - 1) / 4 + 22, Gm.knob.y + 26] : [0, 0]; } });
+    var cueB = K.cue(layer, { key: 'apmacro-fxx-b', text: 'Drag Valdor’s rate', side: 'left', at: function(){ return Gm && Gm.knob ? [Gm.knob.x0 + (Gm.knob.x1 - Gm.knob.x0) * (st.r - 1) / 4 - 22, Gm.knob.y + 26] : [0, 0]; } });
     function cueNow(){ return st.tab === 'market' ? cueM : cueB; }
     function hideCue(u){ [cueM, cueB].forEach(function(c){ if(c.active()) c.hide(u); }); }
 
@@ -199,6 +203,14 @@
       t += tx(S.x0 + 10 + bw / 2, sea + 20, 'Valdor', 'fxx-cn is-v', 'middle', f + 1);
       t += tx(S.x1 - 10 - bw / 2, sea + 20, 'Lumar', 'fxx-cn is-l', 'middle', f + 1);
       if(!ph){ t += tx(S.x0 + 10 + bw / 2, sea + 22 + f + 8, 'pays in vals', 'fxx-cs', 'middle', 11.5); t += tx(S.x1 - 10 - bw / 2, sea + 22 + f + 8, 'pays in lums', 'fxx-cs', 'middle', 11.5); }
+      // financial capital: notes flying from the lower-return country to the higher-return one
+      if(flow){
+        var a = flow > 0 ? S.x1 - 10 - bw / 2 : S.x0 + 10 + bw / 2, b = flow > 0 ? S.x0 + 10 + bw / 2 : S.x1 - 10 - bw / 2, top = S.y0 + (ph ? 54 : 70), y0 = sea - bh - 6;
+        var n = clamp(Math.round(Math.abs(flow)), 1, 8);
+        o += '<path class="fxx-flow" d="M' + f1(a) + ' ' + f1(y0) + 'Q' + f1((a + b) / 2) + ' ' + f1(top - 20) + ' ' + f1(b) + ' ' + f1(y0) + '" marker-end="url(#fxx-ah)"/>';
+        for(var i = 0; i < n; i++){ var tt = (i + 1) / (n + 1), qx = (1 - tt) * (1 - tt) * a + 2 * (1 - tt) * tt * (a + b) / 2 + tt * tt * b, qy = (1 - tt) * (1 - tt) * y0 + 2 * (1 - tt) * tt * (top - 20) + tt * tt * y0; o += '<rect class="fxx-cash" x="' + f1(qx - 8) + '" y="' + f1(qy - 5) + '" width="16" height="10" rx="2"/>'; }
+        t += tx(b + (flow > 0 ? bw * 0.5 + 10 : -bw * 0.5 - 10), y0 - bh * 0.15 - 30, (flow > 0 ? 'Capital into Valdor' : 'Capital out of Valdor'), 'fxx-lab is-cap', flow > 0 ? 'start' : 'end', ph ? 11.5 : f);
+      }
       // the exchange board on the pier in the middle: one rate is 1 ÷ the other
       var bx = (S.x0 + S.x1) / 2, bdw = ph ? 150 : 210, lh = f + 12, bdy = S.y0 + 6;
       o += '<rect class="fxx-board" x="' + f1(bx - bdw / 2) + '" y="' + f1(bdy) + '" width="' + f1(bdw) + '" height="' + f1(2 * lh + 10) + '" rx="8"/>';
@@ -211,14 +223,6 @@
       o += ship(cxa, lane1, len, ex, 1, 'is-v') + ship(cxb, lane2, len, im, -1, 'is-l');
       t += tx(cxa + len / 2 + 12, lane1 - 4, ph ? 'Exports ' + ex : 'Valdor exports: ' + ex + ' crates', 'fxx-lab is-v', 'start', ph ? 11.5 : f);
       t += tx(cxb - len / 2 - 12, lane2 - 4, ph ? 'Imports ' + im : 'Valdor imports: ' + im + ' crates', 'fxx-lab is-l', 'end', ph ? 11.5 : f);
-      // financial capital: notes flying from the lower-return country to the higher-return one
-      if(flow){
-        var a = flow > 0 ? S.x1 - 10 - bw / 2 : S.x0 + 10 + bw / 2, b = flow > 0 ? S.x0 + 10 + bw / 2 : S.x1 - 10 - bw / 2, top = S.y0 + (ph ? 54 : 70), y0 = sea - bh - 6;
-        var n = clamp(Math.round(Math.abs(flow)), 1, 8);
-        o += '<path class="fxx-flow" d="M' + f1(a) + ' ' + f1(y0) + 'Q' + f1((a + b) / 2) + ' ' + f1(top - 20) + ' ' + f1(b) + ' ' + f1(y0) + '" marker-end="url(#fxx-ah)"/>';
-        for(var i = 0; i < n; i++){ var tt = (i + 1) / (n + 1), qx = (1 - tt) * (1 - tt) * a + 2 * (1 - tt) * tt * (a + b) / 2 + tt * tt * b, qy = (1 - tt) * (1 - tt) * y0 + 2 * (1 - tt) * tt * (top - 20) + tt * tt * y0; o += '<rect class="fxx-cash" x="' + f1(qx - 8) + '" y="' + f1(qy - 5) + '" width="16" height="10" rx="2"/>'; }
-        t += tx(b + (flow > 0 ? bw * 0.5 + 10 : -bw * 0.5 - 10), y0 - bh * 0.15 - 30, (flow > 0 ? 'Capital into Valdor' : 'Capital out of Valdor'), 'fxx-lab is-cap', flow > 0 ? 'start' : 'end', ph ? 11.5 : f);
-      }
       g.crates = { ex: ex, im: im };
       return { bg: '<defs><marker id="fxx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fxx-ahead"/></marker></defs>' + o, fg: t };
     }
@@ -227,7 +231,7 @@
     function paintMarket(){
       var g = Gm, set = settled(), b = st.b, y = 5 + (st.sd - st.ss) / 2, p = priceVal(y), ev = EVENTS.filter(function(e){ return e.id === st.ev; })[0];
       var hb = harbour(g.scene, p, ev && ev.flow ? ev.flow * 5 * Math.min(1, Math.abs(st.sd - b.d) + Math.abs(st.ss - b.s)) : 0, g);
-      gBg.innerHTML = hb.bg;
+      setH(gBg, hb.bg);
       var specV = { kind: 'forex', names: { currency: 'val', other: 'lum' }, start: { D: b.d, S: b.s } }, shV = { D: st.sd - b.d, S: st.ss - b.s };
       var specL = { kind: 'forex', names: { currency: 'lum', other: 'val' }, start: { D: b.s, S: b.d } }, shL = { D: st.ss - b.s, S: st.sd - b.d };
       var moved = Math.abs(shV.D) > 1e-6 || Math.abs(shV.S) > 1e-6, out = '';
@@ -236,7 +240,7 @@
       if(showV) out += E.graph(specV, stV, g.gv, { label: 'Market for vals', cls: 'fxx-gv' + (set ? '' : ' fxx-mv') });
       if(showL) out += E.graph(specL, stL, g.gl, { label: 'Market for lums, the mirror', cls: 'fxx-gl' + (set ? '' : ' fxx-mv') });
       if(g.two){ var tt = 'The mirror: buying vals is selling lums'; out += tx(g.gl.x + g.gl.w / 2, g.gl.y + g.gl.w * 300 / 320 + 24, tt, 'fxx-note', 'middle', 12); }
-      gFg.innerHTML = hb.fg + out;
+      setH(gFg, hb.fg); setH(gGr, out);
       kDv.hide(!showV); kSv.hide(!showV); kR.hide(true); vSw.hidden = g.two; evSel.hidden = false;
       if(showV){ kDv.place(); kSv.place(); if(!dragging){ kDv.value(st.d); kSv.value(st.s); } }
       // the controls on the picture
@@ -257,10 +261,9 @@
         if(up || dn) parts.push({ t: ph ? 'NX ' + (up ? '↓' : '↑') : 'Valdor net exports ' + (up ? 'down' : 'up'), role: 'nx', say: 'Valdor’s net exports ' + (up ? 'fall' : 'rise') + ': its goods cost ' + (up ? 'more' : 'less') + ' abroad' });
         cause.set(parts);
         if(up || dn) cause.take('One currency’s rise is the other’s fall: 1 lum = 1 ÷ ' + r2(p) + ' = ' + r2(1 / p) + ' vals. ' + (ev ? cap(ev.why) + '.' : 'A ' + (up ? 'dearer val makes Valdor’s goods cost more abroad.' : 'cheaper val makes Valdor’s goods cost less abroad.')));
-        else cause.take('The two shifts pulled the price opposite ways and cancelled: the rate is back at ' + r2(p) + ' lums per val.');
+        else cause.take('The two shifts pulled the price opposite ways and canceled out: the rate is back at ' + r2(p) + ' lums per val.');
       }
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Currency market: ' + cause.text() + '. Valdor exports ' + g.crates.ex + ' crates, imports ' + g.crates.im + '.');
+      sayAll('Currency market: ' + cause.text() + '. Valdor exports ' + g.crates.ex + ' crates, imports ' + g.crates.im + '.');
     }
     function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -291,7 +294,7 @@
       fg += tx(cx, L.y0 + 34 + 2 * rowH + (ph ? 14 : 18), 'Sum: ' + (fa > 0 ? '+' : fa < 0 ? '−' : '') + Math.abs(Math.round(fa)) + ' ' + (ca > 0 ? '+ ' : ca < 0 ? '− ' : '+ ') + Math.abs(Math.round(ca)) + ' = 0', 'fxx-sum', 'middle', f);
       var out = '';
       if(g.gv){ var spec = { kind: 'forex', names: { currency: 'val', other: 'lum' }, start: { D: st.rb - 3 } }, sh = { D: st.sr - st.rb }, mv = Math.abs(sh.D) > 1e-6, s2 = { shifts: sh }; if(set && mv) s2.eq = G.eq(spec, sh); out = E.graph(spec, s2, g.gv, { label: 'Market for vals', cls: 'fxx-gv' + (set ? '' : ' fxx-mv') }); }
-      gBg.innerHTML = bg; gFg.innerHTML = fg + out;
+      setH(gBg, bg); setH(gFg, fg); setH(gGr, out);
       kDv.hide(true); kSv.hide(true); kR.hide(false); vSw.hidden = true; evSel.hidden = true;
       resetB.style.right = '8px'; resetB.style.left = ''; resetB.style.top = '6px';
       var up = d > 1e-6, dn = d < -1e-6;
@@ -302,8 +305,7 @@
           { t: (up ? 'val ↑ ' : 'val ↓ ') + '1 = ' + r2(p) + ' lums', role: 'a' }, { t: 'current account ' + (ca < 0 ? '−' : '+') + Math.abs(Math.round(ca)) + 'B', role: 'ca', say: 'net exports, the current account, ' + (ca < 0 ? 'down ' : 'up ') + Math.abs(Math.round(ca)) + ' billion vals' }]);
         cause.take(up ? 'Capital flowing in raises demand for vals; the dearer val cuts net exports by as much: the current account mirrors the financial account.' : 'Capital flowing out sells vals; the cheaper val raises net exports by as much: the two accounts still sum to zero.');
       }
-      live.textContent = cause.text();
-      svg.setAttribute('aria-label', 'Balance of payments: ' + cause.text());
+      sayAll('Balance of payments: ' + cause.text());
     }
 
     /* ---------------------------------------------------- paint and layout */

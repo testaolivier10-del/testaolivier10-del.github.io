@@ -57,7 +57,7 @@
     "multiplier-lab": "Follow money as it is spent again and again.",
     "policy-chain": "Follow a policy from its first step to output and prices.",
     "ppc-trade": "See opportunity cost, and why trade can help both countries.",
-    "reserves-lab": "Use the Fed’s tools and follow the rate to output and prices."
+    "reserves-lab": "See how the central bank’s tools set the policy rate."
   },
     TASK = {
     "adas-lab": "What does a shock do now, and what happens later on its own?",

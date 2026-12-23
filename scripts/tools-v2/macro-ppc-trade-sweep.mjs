@@ -15,6 +15,7 @@ const agreeSrc = `window.__agree = function(){
       if (document.querySelectorAll('.ptx-wk').length !== c.N) out.push(document.querySelectorAll('.ptx-wk').length + ' workers drawn for ' + c.N);
       if (document.querySelectorAll('.ptx-wk.is-r').length !== P.kr) out.push('robot makers ' + document.querySelectorAll('.ptx-wk.is-r').length + ' for ' + P.kr);
       if (document.querySelectorAll('.ptx-wk.is-i').length !== P.idle) out.push('idle ' + document.querySelectorAll('.ptx-wk.is-i').length + ' for ' + P.idle);
+      const g = X.G(); if (g.piles && (g.piles.pz !== Math.round(Math.round(p) / 5) || g.piles.rb !== Math.round(Math.round(r) / 5) || document.querySelectorAll('.ptx-pz').length !== g.piles.pz || document.querySelectorAll('.ptx-rb2').length !== g.piles.rb)) out.push('piles ' + JSON.stringify(g.piles) + ' for ' + p + ' pizzas and ' + r + ' robots');
       const pill = txt('.ptx-costp text').join(''); if (P.idle === 0 && P.kr < c.N) { const cost = c.p[P.kr] * c.k; if (!pill.includes('cost ' + nn(cost) + ' pizzas: ' + nn(cost / c.r) + ' each')) out.push('step pill ' + pill + ' for ' + cost); } } }
   else if (s.tab === 'adv') { const A = s.a.A, B = s.a.B, td = txt('.ptx-td'), inp = s.a.view === 'input';
     const want = [A, B].flatMap(k => [inp ? n(120 / k.x) : n(k.x), inp ? n(120 / k.y) : n(k.y)]);
