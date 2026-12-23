@@ -773,7 +773,10 @@ a.mode-card .go{font:900 14px var(--font-ui);color:var(--accent-ink, var(--accen
   .r3-focusbar-in{min-height:56px;padding-top:4px;padding-bottom:4px;box-sizing:border-box;gap:10px;}
   .r3-fb-t small{display:none;}
   .r3-fb-acts button,.r3-fb-t b{white-space:nowrap;}
-  .r3-fb-acts button{padding:9px 11px;font-size:13px;}
+  .r3-fb-t{overflow:hidden;}
+  .r3-fb-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;}
+  .r3-fb-acts{gap:6px;flex:none;}
+  .r3-fb-acts button{padding:9px 10px;font-size:13px;}
   body .r3-exams > #quizScreen:not(.nr-flat) :is(.r3-notes,.r3-kbd){display:none;}
   body .r3-exams > #quizScreen:not(.nr-flat) .quiz-side{display:contents;}
   body .r3-exams > #quizScreen:not(.nr-flat) #timerBar{order:-3;position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:19;margin:0 0 10px;padding:8px 14px;border-radius:12px;align-items:center;justify-content:space-between;gap:12px;}
