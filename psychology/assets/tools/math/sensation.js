@@ -334,7 +334,7 @@
     { id: 'bassgtr', src: 'a bass guitar’s open strings', hz: [41, 55, 73, 98] },
     { id: 'sub', src: 'a subwoofer in a car', hz: [40, 50, 60, 70, 80] },
     { id: 'dblbass', src: 'a double bass', hz: [41, 49, 55, 65, 82] },
-    { id: 'hum', src: 'an electric transformer', hz: [50, 60] },
+    { id: 'diesel', src: 'a ship’s diesel engine', hz: [50, 60] },
     { id: 'taiko', src: 'a large taiko drum', hz: [50, 60, 70, 80] },
     { id: 'idle', src: 'an idling motorcycle', hz: [35, 45, 55] },
     { id: 'didge', src: 'a didgeridoo', hz: [65, 70, 75] }

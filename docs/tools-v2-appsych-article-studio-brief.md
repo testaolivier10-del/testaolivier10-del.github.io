@@ -100,3 +100,5 @@ Review: `docs/tools-v2-reviews/psych2-review-2026-12-23.md` (BLOCK, M3 and shoul
 - Part D: the vague and design-feature options were lengthened (the key was the only longest 45% of the time in
   `ehow`). Every step now passes the per-step 40% test.
 - This brief: the Result tab claim about three buttons was stale and is corrected above.
+- **Recheck (same day).** Part E's three wrong options now come in three wordings each, and a flaw that already ends
+  in ", so ..." gets no second one.

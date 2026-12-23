@@ -113,7 +113,14 @@
     var pos = {}; srcs.forEach(function(s, k){ pos[s.id] = String(k); });
     var out = {}; for(var key in ctx) if(key !== 'pool') out[key] = ctx[key];
     out.sources = srcs; out.dealt = srcs.map(function(s){ return s.id; });
-    out.concepts = ctx.concepts.map(function(cn){ var c2 = {}; for(var k in cn) c2[k] = cn[k]; c2.links = {}; for(var id in cn.links) if(pos[id] != null) c2.links[pos[id]] = cn.links[id]; return c2; });
+    out.concepts = ctx.concepts.map(function(cn){ var c2 = {}; for(var k in cn) c2[k] = cn[k]; c2.links = {}; for(var id in cn.links) if(pos[id] != null) c2.links[pos[id]] = cn.links[id];
+      if(cn.offFor){ c2.offFor = {}; for(var id2 in cn.offFor) if(pos[id2] != null) c2.offFor[pos[id2]] = cn.offFor[id2]; }
+      // a concept the data says is too close to call for a source (notOffered) is never offered as the wrong one there
+      if(cn.notOffered){ c2.notOffered = cn.notOffered.filter(function(id4){ return pos[id4] != null; }).map(function(id4){ return pos[id4]; }); }
+      // what the concept's own linked sources (whole pool) measured: a concept is offered as wrong for a dealt source only
+      // when that source measured something else, or the data says why it still does not fit (offFor)
+      c2.measured = Object.keys(cn.links).map(function(id3){ var s3 = ctx.pool.filter(function(x){ return x.id === id3; })[0]; return s3 ? s3.measure : null; });
+      return c2; });
     var sk = Math.floor(r() * 3);
     out.claims = ctx.claims.map(function(cl){ if(!cl.summaryOf) return cl; var c2 = {}; for(var k in cl) c2[k] = cl[k]; c2.text = 'In Source ' + (sk + 1) + ', the researchers ' + srcs[sk].did + '.'; return c2; });
     return out;
@@ -132,7 +139,7 @@
     var s = ctx.sources[e.src];
     if(e.what === 'detail') return { pt: 0, why: 'That is a method or participant detail, not a result. Evidence is what the study found.', bad: 'detail' };
     if(!cl || !cl.defensible) return { pt: 0, why: 'Evidence must support a claim, and part A has no defensible claim yet.', bad: 'noclaim' };
-    if(s.supports.indexOf(cl.id) < 0) return { pt: 0, why: 'Source ' + (e.src + 1) + '\'s result does not support your claim. Evidence must be consistent with the claim.', bad: 'against' };
+    if(s.supports.indexOf(cl.id) < 0) return { pt: 0, why: 'Source ' + (e.src + 1) + '\'s result does not support your claim' + (s.against && s.against[cl.id] ? ': ' + s.against[cl.id] : '. Evidence must be consistent with the claim.'), bad: 'against' };
     if(!e.cite) return { pt: 0, why: 'Right result, but no citation: uncited evidence loses the point. Add "(Source ' + (e.src + 1) + ')".', bad: 'uncited', usable: true };
     return { pt: 1, why: 'A specific result from Source ' + (e.src + 1) + ', cited, that supports the claim.', usable: true };
   }
@@ -142,7 +149,7 @@
     if(cid === NONE) return { pt: 1, why: 'Linking the evidence to the claim earns 1 point. With no psychology concept applied to it, that is the most this part can earn.', bad: 'noconcept' };
     if(isRestricted(ctx, cid)){ var rr = restrictedOf(ctx, cid); return { pt: 1, why: cap(rr.name) + ' ' + rr.why + ', so it does not earn the concept point.', bad: 'restricted' }; }
     var c = conceptOf(ctx, cid);
-    if(!c || !c.links || !c.links[String(e.src)]) return { pt: 1, why: (c ? cap(c.name) : 'That concept') + ' does not explain Source ' + (e.src + 1) + '\'s result. ' + (c && c.off ? c.off : 'Pick a concept that fits this finding.'), bad: 'nofit' };
+    if(!c || !c.links || !c.links[String(e.src)]) return { pt: 1, why: (c ? cap(c.name) : 'That concept') + ' does not explain Source ' + (e.src + 1) + '\'s result. ' + (c && offWhy(c, e.src) ? offWhy(c, e.src) : 'Pick a concept that fits this finding.'), bad: 'nofit' };
     if(other && other === cid) return { pt: 1, why: 'You used ' + c.name + ' in B(ii). C(ii) needs a different concept; reusing it caps the part at 1 point.', bad: 'reuse' };
     var oc = other ? conceptOf(ctx, other) : null;
     /* A debatable pair (data: twinSoft, the sympathetic nervous system and the fight-flight-freeze response, a
@@ -209,6 +216,13 @@
     if(hint) s.hint = hint;
     return s;
   }
+  /* Review recheck (2026-12-23): a concept is offered as the wrong one for source k only if it does not link k and either
+     measured something else in every source it does link, or the data gives a reason it does not fit k (offFor, then also
+     its feedback). The same for a source offered as not backing a claim: its measure is not what the claim is about, or
+     the data says why (against). So a wrong option is never right, and its feedback is about this source. */
+  function offOk(ctx, c, k){ var s = ctx.sources[k]; if(c.links && c.links[String(k)]) return false; if(c.notOffered && c.notOffered.indexOf(String(k)) > -1) return false; if(c.offFor && c.offFor[String(k)]) return true; return !(c.measured || []).some(function(m){ return m === s.measure; }); }
+  function offWhy(c, k){ return (c.offFor && c.offFor[String(k)]) || c.off; }
+  function againstOk(ctx, k, cl){ var s = ctx.sources[k]; if(s.supports.indexOf(cl.id) > -1) return false; if(s.against && s.against[cl.id]) return true; return !cl.measures || cl.measures.indexOf(s.measure) < 0; }
   function supporting(ctx, id){ var out = []; ctx.sources.forEach(function(s, k){ if(s.supports.indexOf(id) > -1) out.push(k); }); return out; }
   function fits(ctx, k){ return ctx.concepts.filter(function(c){ return c.links && c.links[String(k)]; }); }
   function drillClaims(ctx){ return ctx.claims.filter(function(c){ if(!c.defensible) return false; var sup = supporting(ctx, c.id); if(sup.length < 2) return false;
@@ -245,8 +259,8 @@
     opts.push(opt('According to Source ' + (k + 1) + ', ' + low(ctx.sources[k].detail), 'This is a method or participant detail, not a result. Evidence is what the study found.'));
     if(which === 'c') opts.push(opt(evidence(ctx, nums, other, true), 'You used Source ' + (other + 1) + ' in B(i). C(i) needs evidence from a different source.'));
     else {
-      var against = ctx.sources.map(function(s, i){ return i; }).filter(function(i){ return ctx.sources[i].supports.indexOf(pl.claim.id) < 0; });
-      if(against.length) opts.push(opt(evidence(ctx, nums, against[0], true), 'Source ' + (against[0] + 1) + '\'s result does not support your claim. Evidence must be consistent with the claim.'));
+      var against = ctx.sources.map(function(s, i){ return i; }).filter(function(i){ return againstOk(ctx, i, pl.claim); });
+      if(against.length){ var ag = ctx.sources[against[0]], agWhy = ag.against && ag.against[pl.claim.id]; opts.push(opt(evidence(ctx, nums, against[0], true), 'Source ' + (against[0] + 1) + '\'s result does not support your claim' + (agWhy ? ': ' + agWhy : '. Evidence must be consistent with the claim.'))); }
       else opts.push(opt('According to Source ' + (k + 1) + ', ' + low(ctx.sources[k].vague), 'Too vague to score: give the specific result, which group did better and how.'));
     }
     var lbl = which === 'b' ? '<b>Part B(i).</b> Your claim: "' + pl.claim.text + '" Which evidence earns the point?'
@@ -270,11 +284,11 @@
     opts.push(opt(cap(resR.name), cap(resR.name) + ' ' + resR.why + '. It cannot earn the concept point.'));
     if(which === 'c') opts.push(opt(cap(pl.bc.name), 'You used ' + pl.bc.name + ' in B(ii). C(ii) needs a different concept; reusing it caps the part at 1 point.'));
     else {
-      var off = ctx.concepts.filter(function(x){ return !(x.links && x.links[String(k)]); });
+      var off = ctx.concepts.filter(function(x){ return offOk(ctx, x, k); });
       // an off concept at least as long as the key when there is one, so a long concept name is not a tell (review 2026-12-23)
       var offL = off.filter(function(x){ return x.name.length >= c.name.length; });
       var o = offL.length ? r.pick(offL) : off.length ? r.pick(off) : null;
-      if(o) opts.push(opt(cap(o.name), cap(o.name) + ' does not explain this result. ' + (o.off || '')));
+      if(o) opts.push(opt(cap(o.name), cap(o.name) + ' does not explain this result. ' + (offWhy(o, k) || '')));
     }
     var ev = which === 'b' ? 'Source ' + (pl.b + 1) : 'Source ' + (pl.c + 1);
     return choice(r, key, '<b>Part ' + P + '.</b> Which psychology concept explains the evidence from ' + ev + '?', opts, '1.A', 'Not a research or statistics word, and not the question\'s own topic.');
@@ -313,6 +327,6 @@
     TYPES: TYPES, TYPE_LABEL: TYPE_LABEL, PARTS: PARTS, NONE: NONE, rtxt: rtxt,
     sources: sources, result: result, evidence: evidence, score: score, written: written,
     claimOf: claimOf, conceptOf: conceptOf, restrictedOf: restrictedOf, isRestricted: isRestricted, nameOf: nameOf,
-    supporting: supporting, fits: fits, drillClaims: drillClaims, generate: generate, deal: deal, deals: deals
+    supporting: supporting, fits: fits, offOk: offOk, offWhy: offWhy, againstOk: againstOk, drillClaims: drillClaims, generate: generate, deal: deal, deals: deals
   });
 })(typeof window !== 'undefined' ? window : globalThis);

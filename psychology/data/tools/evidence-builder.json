@@ -106,7 +106,7 @@
      "links": {
       "s2": "the study group worked on the stressor itself, preparing for the exams, which is problem-focused coping, so the students felt less stressed."
      },
-     "off": "Problem-focused coping acts on the stressor, and nobody acted on the speech in this source."
+     "off": "Problem-focused coping acts on the stressor, and nobody in this source acted on the stressor itself."
     },
     {
      "id": "tend",
@@ -116,7 +116,10 @@
       "s0": "facing the threat of a speech with a close friend in the room is the tend-and-befriend response, turning to others under stress, and the smaller heart-rate rise with the friend present means that support calmed the body's stress response.",
       "s4": "reaching for a partner under threat is the tend-and-befriend response, and it calmed the body’s reaction, so support reduced stress."
      },
-     "off": "It describes turning to someone close during a threat to calm the stress response, and this source counted friendships or rated stress over days, not the reaction to one threat."
+     "off": "It describes turning to someone close during a threat to calm the stress response, and this source counted friendships or rated stress over days, not the reaction to one threat.",
+     "offFor": {
+      "s3": "The students did not reach out to anyone under threat; a friend’s texts simply arrived."
+     }
     }
    ],
    "restricted": [
@@ -445,7 +448,7 @@
       "s1": "lapses are failures of attention, so more lapses after 24 hours awake show that sleep loss harms the ability to focus.",
       "s4": "short sleep makes it harder to keep attention on the road, so tired teens had more lapses, showing that losing sleep harms thinking."
      },
-     "off": "This source measured recall or a memory span, not focus over time."
+     "off": "This source measured memory, not focus over time."
     },
     {
      "id": "working-memory",
@@ -746,7 +749,8 @@
      "def": "The overjustification effect is when a reward lowers interest in something a person already enjoyed.",
      "links": {
       "s0": "promising a reward for drawing, which the children already enjoyed, produced the overjustification effect: they drew less once the reward was gone, so a reward lowered their motivation.",
-      "s3": "children who already liked reading were given points for it, the overjustification effect, so once the points stopped they read less for fun."
+      "s3": "children who already liked reading were given points for it, the overjustification effect, so once the points stopped they read less for fun.",
+      "s2": "students who study mainly for outside rewards may be showing the overjustification effect, rewards crowding out enjoyment, which fits their enjoying their major less."
      },
      "off": "It applies to rewarding a task people already enjoy, and this task was not one they enjoyed."
     },
@@ -759,7 +763,7 @@
       "s2": "students who study mainly for rewards have less intrinsic motivation, which fits their enjoying their major less.",
       "s3": "points turned reading from something done for enjoyment into something done for prizes, weakening intrinsic motivation, so the children read less once the points ended."
      },
-     "off": "Copying forms is not done for its own sake, so intrinsic motivation does not explain this result."
+     "off": "A dull task is not done for its own sake, so intrinsic motivation does not explain this result."
     },
     {
      "id": "extrinsic",
@@ -768,7 +772,9 @@
      "links": {
       "s1": "pay for each form is extrinsic motivation, and on a dull task it raised effort, so rewards increased motivation when the task was not enjoyed.",
       "s2": "studying mainly for outside rewards such as grades or pay is extrinsic motivation, and students who did so tended to enjoy their major less, which fits rewards crowding out enjoyment of an activity.",
-      "s4": "pay for each bin is extrinsic motivation, and it raised output on a dull task, so rewards can raise motivation when the task is not enjoyed."
+      "s4": "pay for each bin is extrinsic motivation, and it raised output on a dull task, so rewards can raise motivation when the task is not enjoyed.",
+      "s0": "the promised reward added extrinsic motivation to drawing and crowded out drawing for fun, so the children drew less once the reward was gone and a reward lowered their motivation.",
+      "s3": "points added extrinsic motivation to reading and crowded out reading for fun, so the children read less once the points ended."
      },
      "off": "This result shows enjoyment falling, which extrinsic motivation alone does not explain."
     },
@@ -780,7 +786,7 @@
       "s1": "by incentive theory, the 5 cents per form pulled adults toward completing more forms, so a reward increased motivation for a dull task.",
       "s4": "pay per bin pulled the workers toward more sorting, as incentive theory says rewards pull behavior, so rewards raised motivation for a dull task."
      },
-     "off": "Here the reward did not pull behavior up."
+     "off": "Here the result was enjoyment or free choice of the task falling, not a reward pulling behavior up."
     },
     {
      "id": "posreinf",
@@ -790,14 +796,16 @@
       "s1": "each completed form was followed by pay, positive reinforcement, so completing forms happened more often.",
       "s4": "each sorted bin was followed by pay, positive reinforcement, so sorting increased, showing rewards can raise motivation for a dull task."
      },
-     "off": "Here a reward was followed by less of the behavior, the opposite of reinforcement."
+     "off": "Here the result was less enjoyment or less free choice of the task, not more of the rewarded behavior."
     },
     {
      "id": "sdt",
      "name": "self-determination theory",
      "def": "Self-determination theory says people need autonomy, competence and relatedness.",
      "links": {
-      "s2": "by self-determination theory, studying for outside rewards leaves students feeling less in control (autonomy), which fits their enjoying their major less."
+      "s2": "by self-determination theory, studying for outside rewards leaves students feeling less in control (autonomy), which fits their enjoying their major less.",
+      "s0": "by self-determination theory, a promised reward makes drawing feel controlled, lowering the children's sense of autonomy, so they chose to draw less later.",
+      "s3": "by self-determination theory, points for reading make it feel controlled, lowering the children's sense of autonomy, so they read less for fun once the points ended."
      },
      "off": "This source did not measure the needs the theory names."
     }
@@ -1162,7 +1170,10 @@
      "axis": "Mean words known a month later (of 40)",
      "did": "split some students’ study time into three sessions",
      "max": 40,
-     "measure": "later memory test"
+     "measure": "later memory test",
+     "against": {
+      "retrieve": "it compared spreading study out with cramming, not retrieving from memory with rereading."
+     }
     },
     {
      "id": "s2",
@@ -1279,7 +1290,10 @@
      "dec": 0,
      "axis": "Mean mistakes in one performance",
      "did": "spread some beginners’ piano practice over four sessions",
-     "measure": "later memory test"
+     "measure": "later memory test",
+     "against": {
+      "retrieve": "it compared spreading practice out with one long session, not retrieving from memory with rereading."
+     }
     }
    ],
    "concepts": [
@@ -1293,7 +1307,11 @@
      },
      "off": "This source compared schedules of study, not retrieving versus rereading.",
      "def": "The testing effect is better memory for information that has been retrieved, as on a quiz, than for information only reread.",
-     "twin": "retrieval"
+     "twin": "retrieval",
+     "offFor": {
+      "s1": "Both groups studied the words the same way; only the number of sessions differed, so recalling from memory against rereading was not compared.",
+      "s4": "Both groups practiced the same way; only how the practice was spread out differed, not recalling from memory against rereading."
+     }
     },
     {
      "id": "retrieval",
@@ -1305,7 +1323,11 @@
      },
      "off": "This source changed when practice happened, not whether students recalled from memory.",
      "def": "Retrieval practice is studying by recalling information from memory.",
-     "twin": "testing"
+     "twin": "testing",
+     "offFor": {
+      "s1": "Both groups studied the words the same way; only the number of sessions differed, so recalling from memory against rereading was not compared.",
+      "s4": "Both groups practiced the same way; only how the practice was spread out differed, not recalling from memory against rereading."
+     }
     },
     {
      "id": "spacing",
@@ -1316,7 +1338,12 @@
      },
      "off": "Everyone in this source studied in a single session, so spacing was not compared.",
      "def": "The spacing effect is better long-term memory when study is spread out over time than when it is crammed.",
-     "twin": "distributed"
+     "twin": "distributed",
+     "offFor": {
+      "s0": "Both groups studied the passage in one session; what differed was quizzing against rereading, not when study happened.",
+      "s2": "Students logged how they studied (self-testing or rereading), not how their study was spread over days.",
+      "s3": "Both groups studied in one session; what differed was explaining from memory against rereading notes."
+     }
     },
     {
      "id": "distributed",
@@ -1327,7 +1354,12 @@
      },
      "off": "This source did not spread study across sessions; it compared what students did in one session.",
      "def": "Distributed practice is practice spread across several sessions rather than packed into one.",
-     "twin": "spacing"
+     "twin": "spacing",
+     "offFor": {
+      "s0": "Both groups studied the passage in one session; what differed was quizzing against rereading, not when study happened.",
+      "s2": "Students logged how they studied (self-testing or rereading), not how their study was spread over days.",
+      "s3": "Both groups studied in one session; what differed was explaining from memory against rereading notes."
+     }
     },
     {
      "id": "elaborative",
@@ -1336,7 +1368,13 @@
       "s3": "explaining how vaccines work to a classmate makes students connect the ideas to what they know, elaborative rehearsal, so they could solve new problems later."
      },
      "off": "Nothing in this source asked students to connect the material to what they already knew.",
-     "def": "Elaborative rehearsal is connecting new information to what you already know."
+     "def": "Elaborative rehearsal is connecting new information to what you already know.",
+     "offFor": {
+      "s0": "Neither group was asked to connect the passage to what they already knew; the groups differed in quizzing against rereading.",
+      "s1": "The groups differed only in how study time was split across days, not in connecting the words to what students knew.",
+      "s2": "The log recorded time spent self-testing, not connecting material to what students already knew.",
+      "s4": "The groups differed in how practice was spread out, not in connecting the piece to what they already knew."
+     }
     }
    ],
    "restricted": [
@@ -2088,7 +2126,7 @@
      "name": "top-down processing",
      "def": "Top-down processing is perception guided by what a person already knows and expects.",
      "links": {
-      "s0": "the label set up an expectation of a fine wine, and top-down processing let that expectation shape the taste, so people rated the same wine higher; expectations changed what they tasted.",
+      "s0": "the price label around the wine set up an expectation of a fine wine, and top-down processing let that expectation shape the taste, so people rated the same wine higher; the label changed what they tasted.",
       "s1": "after a row of letters, top-down processing used what people expected next to read the middle figure as a B, so expectations changed what they saw.",
       "s2": "expecting a pain reliever, the patients' top-down processing turned down how strong the pain felt, so expectations changed what they felt.",
       "s3": "listeners who expected a tone used top-down processing that pushed them to say yes even when nothing played, so expectations changed what they heard.",
@@ -2102,9 +2140,10 @@
      "name": "perceptual set",
      "def": "A perceptual set is a mental readiness to perceive one thing and not another.",
      "links": {
-      "s0": "the expensive label created a perceptual set to taste a fine wine, and people then rated the same wine as better, so what they expected changed what they tasted.",
+      "s0": "the expensive label around the wine created a perceptual set to taste a fine wine, and people then rated the same wine as better, so the label changed what they tasted.",
       "s1": "seeing letters first created a perceptual set for letters, so people read the middle figure as a B, not 13; the expectation changed what they saw.",
-      "s3": "listeners who expected tones had a perceptual set to hear one, so they said yes more often on silent trials; the expectation changed what they heard."
+      "s3": "listeners who expected tones had a perceptual set to hear one, so they said yes more often on silent trials; the expectation changed what they heard.",
+      "s4": "the trip sentence created a perceptual set for a travel word, so people read the smudged word as went; what they expected from the setting changed what they read."
      },
      "off": "No one in this source was set up to expect a particular stimulus before perceiving it.",
      "twin": "topdown"
@@ -2114,7 +2153,7 @@
      "name": "schema",
      "def": "A schema is a mental framework that organizes knowledge and expectations about something.",
      "links": {
-      "s0": "people's schema for wine links a high price with quality, so the expensive label made the same wine taste better; their expectation changed what they tasted.",
+      "s0": "people's schema for wine links a high price with quality, so the expensive label around the wine made the same wine taste better; the label changed what they tasted.",
       "s4": "the travel sentence called up a schema for trips, so people filled in the smudged word as went; the setting changed what they read."
      },
      "off": "This source did not rely on what people already knew about the situation."
@@ -2126,7 +2165,13 @@
      "links": {
       "s2": "the sugar pill was a placebo, and patients who believed it was a pain reliever rated their pain lower, so their expectation changed what they felt."
      },
-     "off": "No one in this source received an inactive treatment."
+     "off": "No one in this source received an inactive treatment.",
+     "offFor": {
+      "s0": "No one in this source got an inactive treatment; the wine was real and only its label changed.",
+      "s1": "No one in this source got a treatment; people only read a figure.",
+      "s3": "No one in this source got a treatment; listeners only heard tones and static.",
+      "s4": "No one in this source got a treatment; students only read a word."
+     }
     },
     {
      "id": "priming",
@@ -2145,7 +2190,13 @@
      "links": {
       "s3": "by signal detection theory, expecting tones loosens the decision criterion, so the listeners said yes on more silent trials; expectation changed what they reported hearing."
      },
-     "off": "This source did not ask people to detect a faint signal."
+     "off": "This source did not ask people to detect a faint signal.",
+     "offFor": {
+      "s0": "The wine was plainly there to taste; no one had to detect a faint signal.",
+      "s1": "The figure was clearly visible; no one had to detect a faint signal.",
+      "s2": "The pain was not a faint signal to detect; patients rated how strong it felt.",
+      "s4": "The word was clearly visible; no one had to detect a faint signal."
+     }
     }
    ],
    "restricted": [
@@ -2195,7 +2246,8 @@
      "res": "The wine labeled $90 was rated a mean of {m0}, and the same wine labeled $10 was rated {m1}.",
      "ev": "adults who tasted a wine labeled $90 rated it higher ({m0}) than adults who tasted the same wine labeled $10 ({m1})",
      "supports": [
-      "expect"
+      "expect",
+      "context"
      ],
      "groups": [
       {
@@ -2300,7 +2352,10 @@
      "axis": "Mean pain rating (0 to 10)",
      "did": "gave some patients a sugar pill described as a pain reliever",
      "measure": "reported perception",
-     "max": 10
+     "max": 10,
+     "against": {
+      "context": "only what patients were told about the pill changed, not the setting around the pain."
+     }
     },
     {
      "id": "s3",
@@ -2336,7 +2391,10 @@
      },
      "direction": 1,
      "did": "related listeners’ expectations to their yes answers on silent trials",
-     "measure": "reported perception"
+     "measure": "reported perception",
+     "against": {
+      "context": "the listeners’ own expectations varied; no setting around the tone was changed."
+     }
     },
     {
      "id": "s4",
@@ -2352,7 +2410,8 @@
      "res": "{m0}% of students who saw the word in the trip sentence read it as went, compared with {m1}% of students who saw it alone.",
      "ev": "students who saw the smudged word inside a sentence about a trip read it as went more often ({m0}%) than students who saw it alone ({m1}%)",
      "supports": [
-      "context"
+      "context",
+      "expect"
      ],
      "groups": [
       {
@@ -2445,9 +2504,13 @@
      "def": "Normative social influence is going along with a group to be accepted or to avoid standing out.",
      "links": {
       "s0": "wanting to avoid standing out against the whole group is normative social influence, which explains why participants gave the group’s wrong answer, so the group changed their answers.",
-      "s4": "the card told guests what most guests do, and normative social influence pushed them to fit in, so more of them reused towels; the group’s choice changed theirs."
+      "s4": "the card told guests what most guests do, and normative social influence pushed them to fit in, so more of them reused towels; the group’s choice changed theirs.",
+      "s2": "in the discussion, students wanted to fit in with a group that favored the plan, normative social influence, so they stated stronger support afterward and talking it over made opinions more extreme."
      },
-     "off": "In this source there was no one to fit in with or to be judged by."
+     "off": "In this source there was no one to fit in with or to be judged by.",
+     "offFor": {
+      "s3": "Members only read posts; no one saw their rating or judged them for it."
+     }
     },
     {
      "id": "informational",
@@ -2455,7 +2518,9 @@
      "def": "Informational social influence is going along with others because their answers seem to be good information.",
      "links": {
       "s1": "the dot’s movement was unclear, so others’ estimates seemed like useful information, informational social influence, and participants moved toward them; the group changed their answers.",
-      "s2": "in the discussion, students heard new arguments for the side they already favored, informational social influence, so their opinions grew more extreme."
+      "s2": "in the discussion, students heard new arguments for the side they already favored, informational social influence, so their opinions grew more extreme.",
+      "s3": "the like-minded posts supplied new arguments for the members' own side, informational social influence, so members who read more held more extreme views.",
+      "s4": "the card's news that most guests reuse towels can seem like good information about the right thing to do, informational social influence, so more guests reused towels; the group's choice changed theirs."
      },
      "off": "In this source the right answer was clear, so other people’s answers gave no useful information."
     },
@@ -2474,7 +2539,7 @@
      "name": "confirmation bias",
      "def": "Confirmation bias is the tendency to search for and favor information that fits what one already believes.",
      "links": {
-      "s3": "members who kept reading posts that agreed with them were feeding their confirmation bias, and they rated their view more strongly, so discussion among people who agree made opinions more extreme."
+      "s3": "members who kept reading posts that agreed with them were feeding their confirmation bias, which fits reading agreeing views going with more extreme opinions."
      },
      "off": "No one in this source chose which information to seek out."
     },
@@ -2483,9 +2548,18 @@
      "name": "social norm",
      "def": "A social norm is an understood rule for accepted behavior in a group.",
      "links": {
-      "s4": "the card described a social norm, that most guests reuse towels, and guests who read it reused more, so the group’s behavior changed their choices."
+      "s4": "the card described a social norm, that most guests reuse towels, and guests who read it reused more, so the group’s behavior changed their choices.",
+      "s1": "the others' estimates set a social norm for how far the light moves, and participants' answers moved toward it, so the group changed their answers."
      },
-     "off": "This source did not tell people what was usual or expected in their group."
+     "off": "This source did not tell people what was usual or expected in their group.",
+     "notOffered": [
+      "s2",
+      "s3"
+     ],
+     "offFor": {
+      "s2": "A social norm may be part of this, but the result is views growing stronger through discussion; a concept about that explains it better.",
+      "s3": "A social norm may be part of this, but the result is views growing stronger as members read agreeing posts; a concept about that explains it better."
+     }
     }
    ],
    "restricted": [
@@ -2784,7 +2858,9 @@
      "def": "A conditioned response is a learned response to a once-neutral stimulus.",
      "links": {
       "s0": "after the pairings, sweating to the tone alone was a conditioned response, larger in the paired group, so the unpleasant experience taught a fear.",
-      "s4": "fear at the sight of a dentist’s chair is a conditioned response built from painful visits, so more painful visits went with more dental fear."
+      "s4": "fear at the sight of a dentist’s chair is a conditioned response built from painful visits, so more painful visits went with more dental fear.",
+      "s3": "sweating to the tone was a conditioned response, and it shrank after 20 tones with no shock, so the learned fear weakened when nothing bad followed.",
+      "s1": "the dislike of a food that once came before illness is a conditioned response to its taste, so people rated those foods lower; the bad experience taught a dislike."
      },
      "off": "This source did not measure a response to a stimulus that had been paired with something unpleasant."
     },
@@ -2805,7 +2881,7 @@
       "s3": "playing the tone again and again with no shock is extinction, and the sweating to the tone shrank, so the learned fear weakened when nothing bad followed.",
       "s2": "each safe step closer to the spider, with nothing bad happening, works by extinction, so the fear weakened and people could approach farther."
      },
-     "off": "In this source the feared thing was never met again without the bad experience."
+     "off": "This source did not test what happens when the feared or disliked thing comes again with nothing bad after it."
     },
     {
      "id": "exposure",
@@ -2898,7 +2974,10 @@
      "dec": 1,
      "axis": "Mean rise in skin sweating (units)",
      "did": "paired a tone with a mild shock for some adults",
-     "measure": "fear response"
+     "measure": "fear response",
+     "against": {
+      "unlearn": "it shows a fear being learned; no one met the tone again without the shock."
+     }
     },
     {
      "id": "s1",
@@ -2978,7 +3057,10 @@
      "axis": "Mean steps taken toward the spider (of 12)",
      "did": "gave some adults sessions of moving closer to a spider",
      "measure": "fear response",
-     "max": 12
+     "max": 12,
+     "against": {
+      "learn": "it shows a fear weakening with safe exposure, not a fear being learned."
+     }
     },
     {
      "id": "s3",
@@ -3017,7 +3099,10 @@
      "dec": 1,
      "axis": "Mean rise in skin sweating (units)",
      "did": "played the feared tone again without the shock for some adults",
-     "measure": "fear response"
+     "measure": "fear response",
+     "against": {
+      "learn": "everyone learned the fear first; the groups differed only in whether it was then weakened."
+     }
     },
     {
      "id": "s4",
@@ -3053,7 +3138,10 @@
      },
      "direction": 1,
      "did": "related adults’ painful childhood dental visits to their dental fear",
-     "measure": "fear response"
+     "measure": "fear response",
+     "against": {
+      "unlearn": "it relates painful visits to fear; it does not show a fear weakening."
+     }
     }
    ]
   },
@@ -3074,7 +3162,7 @@
     {
      "id": "heal",
      "defensible": true,
-     "text": "Ongoing stress can slow the body’s healing.",
+     "text": "Stress can slow the body’s healing and recovery.",
      "measures": [
       "healing"
      ]
@@ -3124,7 +3212,9 @@
      "links": {
       "s2": "under ongoing stress the endocrine system keeps releasing stress hormones that slow repair, so the caregivers’ wounds took longer to heal.",
       "s3": "lowering stress calms the endocrine system’s release of stress hormones, which slow repair, so the patients who learned relaxation recovered sooner; stress slows healing.",
-      "s0": "high stress keeps the endocrine system releasing stress hormones that weaken the immune response, so more of the stressed volunteers developed a cold."
+      "s0": "high stress keeps the endocrine system releasing stress hormones that weaken the immune response, so more of the stressed volunteers developed a cold.",
+      "s1": "months of piled-up hassles keep the endocrine system releasing stress hormones that weaken the immune response, so students with more hassles were sick more often.",
+      "s4": "long-lasting job strain keeps the endocrine system releasing stress hormones that weaken the immune response, so nurses with more burnout had more infections."
      },
      "off": "This source did not involve a stressor that would keep stress hormones high."
     },
@@ -3446,7 +3536,8 @@
      "def": "The law of effect says that behaviors followed by satisfying results become more likely.",
      "links": {
       "s0": "putting toys away was followed by a satisfying result, praise, and by the law of effect that behavior became more likely, so the praised children did it more.",
-      "s4": "by the law of effect, effort that is followed by praise becomes more likely, so employees praised more often took more voluntary training."
+      "s4": "by the law of effect, effort that is followed by praise becomes more likely, so employees praised more often took more voluntary training.",
+      "s1": "staying on task was followed by a satisfying result, tokens toward prizes, and by the law of effect it became more likely, so students in token classes stayed on task more."
      },
      "off": "This source compared reward schedules, not whether a satisfying result follows a behavior."
     },
@@ -3772,10 +3863,14 @@
      "def": "Inattentional blindness is failing to see an object that is in plain view because attention is elsewhere.",
      "links": {
       "s0": "with attention on counting passes, many viewers missed the person in the costume, which is inattentional blindness, so people failed to notice what they were not attending to.",
-      "s1": "drivers on the phone looked right at billboards but did not see them, inattentional blindness, so a demanding task made them notice less.",
-      "s2": "walkers talking on the phone often missed the clown in plain view, inattentional blindness, so people failed to notice what they were not attending to."
+      "s1": "drivers on the phone failed to notice billboards in plain view, inattentional blindness, so a demanding task made them notice less.",
+      "s2": "walkers talking on the phone often missed the clown in plain view, inattentional blindness, so people failed to notice what they were not attending to.",
+      "s4": "the alerts appeared in plain view, but workers busy with many tasks often missed them, inattentional blindness, so a demanding task made them notice less."
      },
-     "off": "In this source people searched for something they were told to look for."
+     "off": "In this source people searched for something they were told to look for.",
+     "offFor": {
+      "s3": "Participants were searching for the change on purpose, so it was not an unexpected object outside their attention."
+     }
     },
     {
      "id": "selective",
@@ -3784,7 +3879,8 @@
      "links": {
       "s0": "counting passes held viewers’ selective attention on the players in white, so fewer of them noticed the costumed person walking through.",
       "s2": "the phone call held the walkers’ selective attention, so fewer of them noticed the clown riding past.",
-      "s4": "juggling more tasks pulled selective attention onto those tasks, so workers noticed fewer of the unexpected alerts."
+      "s4": "juggling more tasks pulled selective attention onto those tasks, so workers noticed fewer of the unexpected alerts.",
+      "s1": "the phone call held the drivers' selective attention, so they recognized fewer of the billboards they passed; people failed to notice what they were not attending to."
      },
      "off": "This source measured how fast people found a change they were searching for."
     },
@@ -3795,7 +3891,9 @@
      "links": {
       "s1": "a phone conversation adds cognitive load while driving, so the drivers on the phone recognized fewer billboards; the demanding task made them notice less.",
       "s3": "holding seven digits in mind adds cognitive load, so participants took longer to spot the change; the demanding task slowed noticing.",
-      "s4": "more tasks at once means more cognitive load, so workers juggling more tasks noticed fewer alerts."
+      "s4": "more tasks at once means more cognitive load, so workers juggling more tasks noticed fewer alerts.",
+      "s2": "talking on the phone adds cognitive load while walking, so fewer walkers on a phone noticed the clown; a demanding task made them notice less.",
+      "s0": "counting passes adds cognitive load, so fewer of the counters noticed the costumed person; a demanding task made them notice less."
      },
      "off": "This source did not add a second task that took up mental effort."
     },
@@ -3806,7 +3904,13 @@
      "links": {
       "s3": "taking many seconds to spot a change between two flickering pictures is change blindness, and it was worse under a memory task, so the demanding task made people slower to notice."
      },
-     "off": "No scene in this source changed while people looked at it."
+     "off": "No scene in this source changed while people looked at it.",
+     "offFor": {
+      "s0": "Nothing in the video changed from one view to the next; a person walked through in plain view.",
+      "s1": "No scene was changed while the drivers looked; the billboards simply stood along the route.",
+      "s2": "Nothing in the square changed; a clown rode past in plain view.",
+      "s4": "No scene changed; the alerts simply appeared in the corner of the screen."
+     }
     },
     {
      "id": "wm",
@@ -4011,7 +4115,10 @@
      "dec": 0,
      "axis": "Mean seconds to spot the change",
      "did": "had some adults keep digits in mind while searching for a change",
-     "measure": "noticing"
+     "measure": "noticing",
+     "against": {
+      "miss": "everyone was searching for the change on purpose, so it was not outside their attention; the result is how long the search took."
+     }
     },
     {
      "id": "s4",
@@ -4027,7 +4134,8 @@
      "res": "The correlation between the number of tasks open at once and the alerts noticed was r = {r}.",
      "ev": "workers who had more tasks open at once tended to notice fewer of the unexpected alerts (r = {r})",
      "supports": [
-      "busy"
+      "busy",
+      "miss"
      ],
      "x": {
       "axis": "Tasks open at once (average)",

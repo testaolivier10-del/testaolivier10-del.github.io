@@ -99,3 +99,11 @@ Review: `docs/tools-v2-reviews/psych2-review-2026-12-23.md` (BLOCK, M2 and shoul
   a concept psychologists study."; the repeated evidence adds "That supports the claim."; the B(ii) off concept and,
   half the time, the C(ii) research word are at least as long as the key when the data has one. Every step passes the
   per-step 40% test (link steps were about 50%).
+- **Recheck (same day).** The recheck found second right answers in the new questions; all fixed in the data (the
+  listed supports and links, plus the borderline cases judged right and linked). The model now offers a concept as the
+  wrong one for a source only when it measured something else in every source it links, or the data gives a reason
+  for that source (`offFor`, which is then the feedback); never a `notOffered` pair; and offers a source as not backing
+  a claim only when its measure is not what the claim is about, or the data says why (`against`). Test: the review
+  recheck test in `appsych-tool-depth2.test.mjs` (1,500 seeds a type, every question). Generic `off` texts were reread
+  for every source they can still be shown for and corrected where false (problem-focused, attention, intrinsic,
+  incentive, positive reinforcement, extinction); that part is a reading check, not a machine one.

@@ -149,3 +149,37 @@ test('review: per step, the key is the only longest option at most 40% of the ti
     for (const [k, [a, n]] of Object.entries(by)) assert.ok(a / n <= 0.4, `${slug} ${k}: the key is the only longest option ${(100 * a / n).toFixed(0)}% of the time`);
   }
 });
+/* Review recheck (2026-12-23): no second right answer among the wrong options of the evidence builder. A concept
+   offered as wrong for a source in B(ii) never links another source that measured the same thing (by the links data)
+   unless the data says why it still does not fit this source (offFor), and is never one the data marks too close to
+   call (notOffered); a source offered as not backing the claim in B(i) never measured what the claim is about unless
+   the data says why (against). In both cases the feedback is then that source-specific reason, not the general one. */
+test('review recheck: B(ii) wrong concepts and B(i) wrong sources are wrong for that source, and say why', () => {
+  const { M, model } = runtime('evidence-builder'), d = data('evidence-builder');
+  for (const c of d.contexts) {
+    const P = Object.fromEntries(c.pool.map(s => [s.id, s]));
+    for (const k of c.concepts) for (const [sid, why] of Object.entries(k.offFor || {})) assert.ok(P[sid] && !k.links[sid] && why.length > 30, `${c.id} ${k.id}: offFor ${sid}`);
+    for (const s of c.pool) for (const [cid, why] of Object.entries(s.against || {})) assert.ok(!s.supports.includes(cid) && why.length > 20, `${c.id} ${s.id}: against ${cid}`);
+    for (let seed = 1; seed <= 1500; seed++) for (const t of ['full', 'reasoning', 'evidence']) {
+      const p = model.generate(M.rng(seed), c, t), q = p.built, g = p.given;
+      const conB = p.steps.find(x => x.key === 'conB');
+      if (conB) for (let i = 0; i < conB.options.length; i++) {
+        if (i === conB.correct) continue;
+        const k = c.concepts.find(x => x.name.toLowerCase() === conB.options[i].toLowerCase()); if (!k) continue; // a restricted word
+        const s = q.sources[g.b], same = Object.keys(k.links).some(id => P[id].measure === s.measure);
+        assert.ok(!k.links[s.id], `${c.id} seed ${seed}: ${k.id} links ${s.id} but is offered as wrong`);
+        assert.ok(!(k.notOffered || []).includes(s.id), `${c.id} seed ${seed}: ${k.id} is not to be offered for ${s.id}`);
+        if (same) { assert.ok(k.offFor && k.offFor[s.id], `${c.id} seed ${seed}: ${k.id} explains other ${s.measure} sources and is offered as wrong for ${s.id} with no reason`); assert.ok(conB.why[i].includes(k.offFor[s.id]), `${c.id} seed ${seed}: feedback for ${k.id} on ${s.id} is not its own reason`); }
+      }
+      const evB = p.steps.find(x => x.key === 'evB'), cl = c.claims.find(x => x.id === g.claim);
+      if (evB) for (let i = 0; i < evB.options.length; i++) {
+        const m = /does not support your claim/.test(evB.why[i]) && evB.options[i].match(/^According to Source (\d)/); if (!m) continue;
+        const s = q.sources[+m[1] - 1];
+        assert.ok(!s.supports.includes(cl.id), `${c.id} seed ${seed}: ${s.id} backs ${cl.id} but is offered as not backing it`);
+        if (cl.measures.includes(s.measure)) assert.ok(s.against && s.against[cl.id] && evB.why[i].includes(s.against[cl.id]), `${c.id} seed ${seed}: ${s.id} measured what ${cl.id} is about and is offered as not backing it with no reason`);
+      }
+    }
+    // every source still has a wrong concept to offer
+    for (const s of c.pool) assert.ok(c.concepts.some(k => !k.links[s.id] && !(k.notOffered || []).includes(s.id) && ((k.offFor || {})[s.id] || !Object.keys(k.links).some(id => P[id].measure === s.measure))), `${c.id} ${s.id}: no wrong concept left to offer`);
+  }
+});
