@@ -112,3 +112,77 @@ convert 180, graph 1362, rates 1473. Every kind has dozens to hundreds; solution
 ## Which must fixes touch content or numbers
 
 Both: M1 (option wording, content) and M2 (which answers are graded right). Recheck only those two items.
+
+## Recheck (2026-12-23)
+
+Recheck of the fixes at `f9fd5fef6` (fix notes: "Review fixes (2026-12-23)" in the three briefs). My own Python
+(numpy, sympy, exact fractions) and small node scripts that call the shipped grader (`ApPrecalcExpr.grade`) on the
+generated cells; not the builder's tests or validator. No code changed. The builder's 23 node tests pass.
+
+### Verdict: M1 PASS; M2 FAIL on one small point (the function the question names is not enforced)
+
+- **M1, polar `graph`: PASS.** 4000 seeds (148 distinct curves: 96 limaçons, 16 of them cardioids and 24 with an
+  inner loop; 32 roses; 20 circles). Each curve read from the problem text and drawn densely (200001 angles); each
+  option judged from the drawing alone: inner loop iff r < 0 somewhere, cardioid iff r touches 0 without going
+  negative, "never passes through the pole" iff r never reaches 0, rose petals counted as distinct lobe tips in the
+  plane, circle centre and diameter from the points. Every shape step has exactly one true option and it is the key.
+  Greatest distance keys right. The new option wording, its whys and the solutions read right in the 15 I read.
+- **M2, `trig-id` last step: the sign problem is fixed; the named function is not enforced.** 3000 problems:
+  - key accepted 3000/3000; cos(−A) accepted for every cosine (1127, e.g. cos(π/6 − x) for cos(x − π/6), cos(−3x −
+    π/3) for cos(3x + π/3)); sin(π − A) and tan(A + π) accepted;
+  - every authored slip rejected with its own why (4524), also typed the other way round, cos(−slip) (1890);
+  - the inside alone (x − π/6) rejected; the original typed back (1894 sum, difference and double-angle cosine
+    cases) refused with "not in the form the question asks for".
+  - **Side effect, FAIL:** "Rewrite cos x cos(π/6) + sin x sin(π/6) as a single cosine" accepts sin(x + π/3)
+    (shown: right; right: wrong, the question asks for a cosine). Same for every problem: an equal single cosine is
+    accepted for a sine (1156/1156), an equal sine for a cosine (1127/1127), cot(π/2 − A) for a tangent (717/717).
+    The grader does not check the function: `formProblem` case `trig` in `precalculus/assets/pcalc-expr.js` accepts
+    any of sin, cos, tan, sec, csc, cot. On the exam "a single cosine" answered with a sine does not answer the
+    question, so it should be graded wrong with the form note.
+  - **Exact fix.** No fix inside the tool file alone: no existing form names the function and allows an inside
+    other than the variable (`only` needs the bare variable), and the drill has no per-tool grading hook. Two lines,
+    tested on a scratch copy (3000 problems: the other function refused with "it asks for a single cosine", key and
+    cos(−A) still right):
+    1. `precalculus/assets/pcalc-expr.js`, `formProblem`, case `'trig'`: add `(!form.fn || m.f === form.fn) &&`
+       after `!!TRIG[m.f] &&`. Opt-in (no other item sets `fn`), so no other bank or tool changes.
+    2. `precalculus/assets/tools/math/symbolic-steps.js`, `fnStep`: `c.cell.expr.form = { type: 'trig', fn: fn,
+       say: 'a single ' + { sin: 'sine', cos: 'cosine', tan: 'tangent' }[fn] };` in place of `= ONE`.
+    Then update the brief line that logs the side effect, and the validator's last step check if it reads the form.
+- **tan-dbl, tan-pyth (deepened): PASS.** All 8 trig-id ids, 3000 problems, parsed from the problem text with sympy:
+  k·(key) equals the original at 7 points in every problem; each n and d key equals its left side; no slip equals
+  its key; k equals the factor in front; "a multiple of" appears exactly when there is a k step. 24 distinct
+  statements each for tan-dbl and tan-pyth (dbl-cos 9, the others 15).
+- **Polar `rates` (S6, 16 new limaçons): PASS.** 4000 problems (1880 distinct curve and interval pairs): no end with
+  r = 0; on each closed interval (20001 points) r keeps one sign and is strictly monotone; average rate key right;
+  exactly one reason option true and it is the key; the distance answer (|r| rising or falling) right; no slip
+  within 0.0005 of the key.
+- **Rate of change: PASS on keys and on the two changes.** 2000 problems per kind, exact fractions, functions read
+  from the text or the table: `aroc` no rate of 0 (0/2000), key right, exactly one true `means` option (the
+  "exactly ... at the moment" option checked against the true rate at b, F(b) and the total change); `estimate`
+  slope, estimate and over or under keys right, exactly one true `ou` option; `concavity` rate keys right, exactly
+  one true `conc` and `both` option. The direction slips are false in every problem.
+
+### New problems
+
+N1 (should fix). Rate of change, `estimate` step `ou` and `concavity` step `conc`: the key is now the only option with
+its verdict in 2000 of 2000 problems each (before the fix, half). E.g. "Is the estimate an overestimate or an
+underestimate of G(5)?": "An overestimate: ..." (key), "An underestimate: G is concave up ...", "An underestimate: G
+is decreasing on [4, 6], so the secant line stays below the graph of G", "Neither: ...". Two options share the wrong
+verdict, so the lone verdict is the answer without reading a reason. In `conc` (increasing, concave up) the two
+"Concave down" options say the same thing twice ("the average rates of change decrease" and "the values rise by
+smaller and smaller amounts"). Fix: let one wrong option carry the right verdict with a false reason, so verdicts
+split two and two, e.g. in `ou` `(up ? 'An overestimate' : 'An underestimate') + ': $F$ is ' + (up ? 'concave down' :
+'concave up') + ' on [p, q], so the graph of $F$ lies ' + (up ? 'above' : 'below') + ' the secant line.'` (why: the
+verdict is right but the concavity is not), and in `conc` "Concave up: the average rates of change decrease from each
+interval to the next." when the key is concave up (and the mirror). Use it in place of the new false-picture slip,
+keep the old direction slip where its verdict was already wrong.
+
+N2 (minor, not new). `trig-id` n and d steps (tan-dbl, tan-pyth) have no form, so typing the left side back is
+graded right (e.g. "Double angle on top: 2 sin(2x) =", typed 2sin(2x): right; also 1 + cos(2x), 3(1 − cos(x)^2),
+1 − sin(x)^2). The old tan-dbl had the same gap; the k and last steps still need the identity. Optional: a form that
+refuses the unexpanded double angle, or say "in terms of sin x and cos x".
+
+N3 (note). `dbl-sin` with C = 2 says "a multiple of a single sine" and asks for k = 1. True, unchanged from before.
+
+Read 15 problems per changed kind (trig-id sum/difference/double/tan forms, polar limaçon graphs, polar rates, aroc,
+estimate, concavity): no other wording or math error.
