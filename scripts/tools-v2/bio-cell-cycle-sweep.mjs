@@ -32,6 +32,9 @@ const T = {
   quiz: [
     { hash: '#find', check: 'function check(){ const o = []; if (!document.querySelector(".ccf svg .cc2-c")) o.push("no mystery dish cells"); if (document.querySelectorAll(".cc2-ask input").length !== 4) o.push("not four options"); return o; }' },
     { hash: '#practice', check: 'function check(){ const o = []; if (!document.querySelector(".ccp svg")) o.push("no practice figure"); return o; }' },
+    // review fixes 2026-12-23, must fix 1: a time problem's figure (seed 7: a squash, 9: a DNA stain) names the phases
+    // without Explore's hours, which would contradict the problem's own cycle
+    ...['?seed=7#practice', '?seed=9#practice'].map(hash => ({ hash, check: 'function check(){ const o = []; const f = document.querySelector(".ccp svg"); if (!f) return ["no practice figure"]; if (f.querySelector(".cc2-hrs")) o.push("the figure prints phase hours"); [...f.querySelectorAll("text")].forEach(t => { if (/\\d\\s*h\\b|½/.test(t.textContent) && !/cycle:/.test(t.textContent)) o.push("hours on the figure: " + t.textContent); }); if (![...f.querySelectorAll(".cc2-ph")].length) o.push("no phase names"); return o; }' })),
     { hash: '#questions', check: 'function check(){ const o = []; if (!document.querySelector(".ls-qs input, .ls-qs button")) o.push("no questions"); return o; }' }
   ],
   agreeSrc: `window.__agree = function(){

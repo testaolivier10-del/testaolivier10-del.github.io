@@ -123,3 +123,5 @@
 .cc2-ffb{margin:8px 0 0;font:700 15px/1.4 var(--font-ui);color:var(--ink);}
 .cc2-dock > .bt-buttons{margin-top:14px;}
 @media (prefers-reduced-motion:reduce){ .cc2-gbar,.cc2-cyb{transition:none;} }
+/* a gate's name fades while the riding cell passes over it (review fixes 2026-12-23) */
+.cc2-glab{transition:opacity .2s ease;} .cc2-glab.is-under{opacity:.15;}

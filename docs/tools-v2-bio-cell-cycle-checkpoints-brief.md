@@ -132,3 +132,30 @@ problems / distinct answer sets):
 - The practice figure for the gene and arrest asks is the cycle with the situation named, not a drawing of the gene.
 - With a spindle poison and damage, held cells in M are split into damaged and undamaged in proportion (the model does
   not report the held ones' damage on their own).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/bio4-review-2026-12-23.md` (BLOCK, six must fixes). Every must and should fix for this
+tool is done; owner log rows dated 2026-12-23 ("Review bio4").
+- **Must fix 1.** The Predict the cells figure names the phases without Explore's hours (`phaseLabels(g, fs, true)`), so
+  a time problem's own cycle (an onion root tip's 24 h, a 7.6 h S phase) is never contradicted by "M ½ h" or "S 10 h".
+  Explore and Find the broken checkpoint keep their hours.
+- **Must fix 5.** The gene sentence puts the copy before the change ("In one of its two copies of the Ras gene, a cell
+  in the breast has ..."); a deletion reads "has lost one of its two copies of the p53 gene to a deletion"; gene
+  amplification is worded on its own ("the Ras gene has been copied many times over, so the cell makes far more of the
+  normal protein") and asks no copies question (it is not a change in one copy). The validator fails a broken sentence
+  and expects no copies part for amplification. Answer sets for `gene`: 5 (was 4).
+- **Should fixes.** 1: the apoptosis question asks about "a damaged cell" (without p53 it is not held). 2: a lost or
+  disabled accelerator copy keys "No: it does not push the cell to divide" (the explanation says one working copy may
+  leave the cell hardly changed); cyclin D's gain reads "a mutation that stops the protein from being broken down, so it
+  builds up in the cell". 5: the DNA slip about cytokinesis shows only for copied DNA; G0, G1 and a held G1 cell get
+  "it holds the G1 amount", a daughter cell "each daughter holds as much as a G1 cell"; "In humans, 2n = 46" (plural
+  names). 6: Show me how's last step on Cyclins points at Watch it and says so (the time bar is hidden there). 9 (phone):
+  the riding cell is drawn over the gate names, a name fades while the cell passes over it, and the cell is a little
+  bigger (0.47 of the ring's width); the first visit starts at 2 h (off the spindle checkpoint bar); on Brakes the growth
+  factor dropper is on the right over the wide G1 sector, "G1 9 h" sits low on its sector, and "Normal cells" is at the
+  top left, so G2 is clear.
+- **Tests and sweep.** `scripts/test/apbio-tools-lean4.test.mjs`: must fix 1 runs `phaseLabels` from the page's own
+  source both ways and checks the practice figure calls it bare; must fix 5 draws every gene × change and checks the
+  sentence. The cell cycle sweep opens `?seed=7#practice` (a squash) and `?seed=9#practice` (a DNA stain) and fails any
+  hours on the figure. 1,008 checks a width, 0 failures at 390 and 1440, light and dark.
+- Pool sizes after the fixes (300 draws a context): time 600 / 595, dna 228 / 47, arrest 164 / 12, gene 191 / 5.

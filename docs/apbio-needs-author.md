@@ -477,7 +477,23 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   protein); IBMX and a phosphodiesterase inhibitor; H-89 and a PKA inhibitor. Off: the share of glucose release's rise
   left after washout (more than half, a twentieth to half, under a twentieth; values near 0.5 and 0.05 never asked), and
   what switches each step off in a normal cell (epinephrine leaving the receptor, GTP hydrolysis, phosphodiesterase,
-  phosphatases for both kinases). Confirm cholera toxin acting on liver cells is acceptable as a lab thought experiment.
+  phosphatases for both kinases). Cholera toxin on liver cells: acceptable as a lab case (hepatocytes carry GM1, and the
+  toxin is used to raise cAMP in them), but it needs roughly 15 to 60 minutes before it acts (uptake, transport to the ER,
+  ADP-ribosylation of Gs alpha), so since the review fixes of 2026-12-23 every problem says the cells were treated **an
+  hour beforehand** (keys unchanged; an hour of pretreatment only strengthens "higher"). The off ask's "left" part is read
+  from a figure of the model's glucose release after the washout (the share of the rise left, 0 to 180 s, capped at 100%,
+  dashed lines at half and a twentieth, the asked time marked), so the timing classes no longer rest on remembering the
+  model.
+- **sig-v2-pka-pde4** (open; Follow the signal, ask `drug`, a PKA inhibitor). The model keys cAMP "about the same" with a
+  PKA inhibitor: PKA acts only downstream. In real cells PKA also phosphorylates and activates PDE4 and desensitizes the
+  receptor (feedback), so blocking PKA would let cAMP rise somewhat above the untreated dish. Fine at AP level, where PKA
+  is taught as acting downstream only; no problem asks for the feedback. Review bio4 should fix 11.
+- **sig-v2-glucose-1-phosphate** (open; the Signal transduction page and ask `amp`). Glycogen phosphorylase releases
+  glucose 1-phosphate, not glucose; the liver turns it into glucose 6-phosphate and then glucose (glucose 6-phosphatase)
+  before it leaves for the blood. The model counts "glucose units" off glycogen, and the picture's last row is "Glucose
+  out". Where it matters the words say so: "How this model works" and the `amp` problem text say each unit comes off as
+  glucose 1-phosphate that the liver cell turns into glucose, and the practice figure's last step reads "glucose
+  1-phosphate, then glucose". Review bio4 should fix 12.
 - **sig-v2-practice-amp** (open; ask `amp`). The amplification sums use stated per-step numbers (each receptor switches
   on 10 to 100 G proteins, each cyclase makes 50 to 1,000 cAMP a second, a rod's rhodopsin switches on 100 to 500
   transducins a second, each phosphodiesterase there breaks 400 to 2,000 cGMP a second); G protein to adenylyl cyclase

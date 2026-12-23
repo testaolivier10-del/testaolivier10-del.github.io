@@ -124,3 +124,47 @@ borders written out again; a ratio near a border fails. 300 draws a context (dis
 - Epinephrine in the blood is a saturating picture (up to 16 molecules), not a count; the knob's tag gives the dose.
 - The "× N" ratios are of counts, not per-molecule rates (each receptor keeps about 29 G proteins on; each cyclase holds
   about 1,000 cAMP against phosphodiesterase); the note in "?" says they divide each row's count by the row above.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/bio4-review-2026-12-23.md` (BLOCK, six must fixes). Every must and should fix for this
+tool is done; owner log rows dated 2026-12-23 ("Review bio4").
+- **Must fix 2 (off, "left").** The practice figure for an off problem is now the model's glucose release after the
+  washout: the share of the rise still above resting, 0 to 180 s (`ApBioProblems.sigLeftCurve`, capped at 100%), with
+  dashed lines at half and a twentieth, the y axis in two linear pieces (0 to 10% on the lower 30%, so 3% and 7% sit
+  clearly either side of 5%), and the asked time marked on the curve. The question reads "Read the curve: ..."; the keys
+  are still read from the model, from the same numbers the curve draws (the validator checks the curve gives the key).
+  Steps print "x% of the rise is left" capped at 100% (should fix 4).
+- **Must fix 3.** Cholera toxin: "An hour beforehand, the cells (in the second dish) were treated with cholera toxin, ...";
+  keys unchanged. Needs-author `sig-v2-practice-drugs` records why (GM1 on hepatocytes; 15 to 60 min lag).
+- **Must fix 4.** A mutant G protein is made by the cells: "In place of the normal G protein, the cells make ...", in
+  both the drug and the off ask (the off ask used to add it "together with" the hormone).
+- **Must fix 6 (layout).** The dose knob sits lower (y 60 on a phone, 62 wide) so its tag is inside the picture; the
+  blood is taller on a phone (124); the blood's two labels ride on top of the moving layer with a dark outline, the
+  knob's track starts to their right and no epinephrine molecule is placed over them. A sweep check covers it (below).
+- **Should fixes.** 3: a drug given from the start says so before its name ("From the start, the second dish also gets
+  ..."); quantity labels are whole phrases ("Glucose released per second"). 7: the membrane's two labels are two texts,
+  the second placed past the widest the first can be; the labels sit 8 to 12 px clear of the receptors' epinephrine; the
+  receptor tap moved to the right of the membrane (its hand no longer lands on "Adenylyl cyclase"); the antagonist's red
+  name is on the receptors' label line. 8: unlit G proteins, PKA and both kinases are drawn faint (opacity 0.4); a lit
+  PKA's freed parts move 5 px. 10: the practice column's pills take the width their names need, text centred in them.
+  11 and 12: needs-author `sig-v2-pka-pde4` and `sig-v2-glucose-1-phosphate`; "How this model works", the `amp` text and
+  the practice figure say glucose 1-phosphate, then glucose.
+- **Replay speed (owner budget 50 ms p95 at 1440).** The review measured median 33.3, p95 50.1 ms. Causes found with a
+  CPU profile: every count written by replacing its text node fired the studio's observers of added nodes (Enlarge's
+  `hasPic`, chips, tidy), each measuring the page, on every frame; the kit's clock name did the same; the cause line was
+  rebuilt as HTML each frame; every molecule's colour fade ran on each change. Fixes (no kit or studio file touched):
+  counts, chips and cause chips change their text node's value (`setTxt`); the clock name and the cause line are
+  written at most about 7 times a second while playing (at once when paused); rows whose drawn count did not change are
+  not touched (rank arrays in place of `indexOf`); the back (blood, bilayer pattern, glycogen) is its own composited
+  layer; no colour fades while playing. Measured (`node scripts/tools-v2/bio-signal-sweep.mjs 1440 --perf`, CPU × 4,
+  50 nM, two cores shared with other agents, load 3 to 3.7): median 16.7 ms, p95 33.4 ms in three runs; 390: median
+  16.7, p95 16.8. Main-thread CPU per frame from a trace: median 10.0, p95 31.5 ms (the old code at a similar load:
+  median 39.5, p95 84.1).
+- **Tests and sweep.** `scripts/test/apbio-tools-lean4.test.mjs` has one test per content must fix (2 to 4 here: the
+  curve gives every off key; cholera toxin always pretreated with keys unchanged; mutant proteins made by the cells and
+  no swallowed "from the start"). The sweep's agree probe adds the must fix 6 checks (the dose tag inside the picture;
+  the blood labels whole, on top and clear of the knob, its track, every epinephrine molecule shown and the Wash out
+  buttons; no tap target on a row's words by more than 4 px) and two practice checks (`?seed=2#practice` and
+  `?seed=5#practice`: a curve, two guide lines, the mark on the asked time, the question asking that time). 1,200
+  checks a width, 0 failures at 390 and 1440, light and dark.
+- Pool sizes after the fixes (300 draws a context): amp 285 / 244, drug 268 / 33, off 269 / 12 (unchanged).

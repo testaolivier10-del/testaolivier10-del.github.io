@@ -73,7 +73,10 @@ export function checkPractice(data, n, map) {
       } else if (x.ask === 'gene') {
         const acc = ACCEL.has(x.gene), gain = GAIN.has(x.chg), push = acc ? (gain ? 0 : 2) : (gain ? 2 : 1);
         if (pt[0].correct !== (acc ? 0 : 1) || pt[1].correct !== push) errs.push(`${w}: gene keys`);
-        if ((push === 2) !== (pt.length === 2) || (pt[2] && pt[2].correct !== (push === 0 ? 0 : 1))) errs.push(`${w}: copies key`);
+        // no copies question where the change is not toward dividing, or for gene amplification (not a change in one copy)
+        if ((push === 2 || x.chg === 'amp') !== (pt.length === 2) || (pt[2] && pt[2].correct !== (push === 0 ? 0 : 1))) errs.push(`${w}: copies key`);
+        // the sentence names the copy before the change, and never puts amplification "in one of its copies"
+        if (/in one of its copies of the/.test(x.text) || (x.chg === 'amp' && /one of its two copies/.test(x.text))) errs.push(`${w}: the gene sentence breaks`);
       } else errs.push(`${w}: unknown ask ${x.ask}`);
       pt.forEach(q => { if (q.type === 'choice') (pos[x.ask + ':' + q.key] = pos[x.ask + ':' + q.key] || new Set()).add(q.correct); });
       (seen[x.ask] = seen[x.ask] || new Set()).add(x.text + JSON.stringify(x.counts || '') + '|' + pt.map(q => q.label).join('|'));

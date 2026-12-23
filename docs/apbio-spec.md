@@ -479,7 +479,8 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
 
 44. (2026-12-23, `docs/tools-v2-bio-cell-cycle-checkpoints-brief.md`, `docs/tools-v2-bio-signal-transduction-amplification-brief.md`)
    **Cell cycle checkpoints and Signal transduction and amplification rebuilt to tools v2** (lean process, branch
-   `claude/tools-v2-bio4`, waiting for the independent review; not merged). `"kit2": true` for both in `pages.json`; both
+   `claude/tools-v2-bio4`; the independent review of 2026-12-23 blocked with six must fixes, all fixed the same day with
+   every should fix (each brief's "Review fixes" section); waiting for the recheck; not merged). `"kit2": true` for both in `pages.json`; both
    pages load `bio-skill-problems.js` (new kinds `cc` and `sig`, keys recomputed in each tool's validator,
    `checkPractice`, with depth floors); Explore words in an `explore` block and practice contexts in a `practice` block.
    Every old record id (`cell-cycle-checkpoints:find-<case>:a`, the questions), `#find`, `#questions` and `#frq` kept.

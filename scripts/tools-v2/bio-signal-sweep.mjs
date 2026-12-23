@@ -26,6 +26,9 @@ const T = {
   ],
   quiz: [
     { hash: '#practice', check: 'function check(){ const o = []; if (!document.querySelector(".sgp svg")) o.push("no practice figure"); return o; }' },
+    // review fixes 2026-12-23, must fix 2: an off problem (seed 2; seed 5 has the G protein locked on) draws the model's
+    // glucose release after the washout, the dashed lines at half and a twentieth, and the asked time marked on the curve
+    ...['?seed=2#practice', '?seed=5#practice'].map(hash => ({ hash, check: 'function check(){ const o = []; const f = document.querySelector(".sgp.is-curve svg"); if (!f) return ["no washout curve"]; const dt = f.getAttribute("data-dt"); if (!f.querySelector(".sgp-curve") || !/^M/.test(f.querySelector(".sgp-curve").getAttribute("d"))) o.push("no curve"); if (f.querySelectorAll(".sgp-grid.is-guide").length !== 2 || f.querySelectorAll(".sgp-guide").length !== 2) o.push("not two guide lines"); const lab = f.querySelector(".sgp-atl"); if (!lab || !lab.textContent.includes(dt + " s")) o.push("the asked time is not marked"); const dot = f.querySelector(".sgp-dot"), at = f.querySelector(".sgp-at"); if (!dot || !at || Math.abs(+dot.getAttribute("cx") - +at.getAttribute("d").slice(1).split(" ")[0]) > 0.5) o.push("the mark is not on the asked time"); if (!document.body.textContent.includes(dt + " s after washout")) o.push("the question does not ask the marked time"); return o; }' })),
     { hash: '#questions', check: 'function check(){ const o = []; if (!document.querySelector(".ls-qs input, .ls-qs button")) o.push("no questions"); return o; }' }
   ],
   agreeSrc: `window.__agree = function(){
@@ -42,7 +45,18 @@ const T = {
     const m2 = cz.match(/([\\d,]+) cAMP/); if (m2 && num(m2[1]) !== num(fmt(o.cAMP))) out.push('cause line ' + m2[0]);
     const m3 = cz.match(/([\\d,]+) glucose a second/); if (m3 && num(m3[1]) !== num(fmt(o.rate))) out.push('cause line ' + m3[0]);
     document.querySelectorAll('.sg2 [data-chip]').forEach(e => { const t = e.textContent; if (!t) return; const k = e.getAttribute('data-chip'), up = { G: 'R', cAMP: 'AC', PhK: 'PKA', GP: 'PhK', rate: 'GP' }[k], r = o[k] / o[up], shown = num(t); if (Math.abs(shown - r) / r > 0.06) out.push('chip ' + k + ' ' + t + ' for a ratio of ' + r.toFixed(2)); });
-    return { out, n: 18 };
+    // review fixes 2026-12-23, must fix 6: the dose tag stays inside the picture; the blood's labels are whole, drawn on
+    // top, and clear of the knob, its track, every epinephrine molecule shown and the Wash out buttons; should fix 7: no
+    // tap target (dashed box or hand) sits on a row's words
+    const sc = document.querySelector('.sg2 .sg2-scene').getBoundingClientRect(), Rr = e => e.getBoundingClientRect(), hit = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+    const tag = document.querySelector('.sg2 .tk2-drag:not([hidden]) .tk2-tag:not([hidden])'); if (tag && tag.textContent) { const r = Rr(tag); if (r.top < sc.top + 1 || r.left < sc.left || r.right > sc.right) out.push('the dose tag "' + tag.textContent + '" is clipped by the picture'); }
+    const bl = [...document.querySelectorAll('.sg2 .sg2-blab text')].filter(t => t.textContent.trim());
+    if (bl.length !== 2) out.push('the blood labels are missing'); if (document.querySelector('.sg2 .sg2-move').lastElementChild.getAttribute('class') !== 'sg2-blab') out.push('the blood labels are not on top');
+    const obst = [...document.querySelectorAll('.sg2 .tk2-drag:not([hidden]) .tk2-knob, .sg2 .tk2-drag:not([hidden]) .tk2-groove, .sg2 .sg2-tap.is-wash:not([hidden]), .sg2 .sg2-mend:not([hidden])')].concat([...document.querySelectorAll('.sg2 .sg2-epimol')].filter(e => +e.style.opacity > 0.05));
+    bl.forEach(t => { const r = Rr(t); if (r.left < sc.left + 1) out.push('blood label "' + t.textContent + '" cut at the left'); obst.forEach(e => { if (hit(r, Rr(e))) out.push('blood label "' + t.textContent + '" is covered by ' + (e.getAttribute('class') || '').split(' ')[0]); }); });
+    const words = [...document.querySelectorAll('.sg2 .sg2-labs text')].filter(t => t.textContent.trim() && t.getClientRects().length);
+    [...document.querySelectorAll('.sg2 .sg2-tap:not(.is-wash):not([hidden])')].forEach(b => { const r = Rr(b); words.forEach(t => { const q = Rr(t), ov = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top), ow = Math.min(r.right, q.right) - Math.max(r.left, q.left); /* a text box carries a few px of ascent and descent: a real crossing overlaps more than 4 px */ if (ov > 4 && ow > 4) out.push('a tap target sits on "' + t.textContent.trim().slice(0, 24) + '"'); }); });
+    return { out, n: 24 };
   };`,
   perf: async page => { await page.evaluate(() => { window.__sg.setTab('amplify'); window.__sg.setL(50); window.__sg.player.start(); }); await page.waitForTimeout(6000); }
 };

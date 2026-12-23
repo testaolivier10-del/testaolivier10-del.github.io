@@ -47,7 +47,15 @@ export function checkPractice(data, n, map) {
         if (cls == null) errs.push(`${w}: ${(100 * f).toFixed(1)}% left sits near a class border`);
         else if (pt[0].options[pt[0].correct] !== FALL[cls]) errs.push(`${w}: fall keyed ${pt[0].options[pt[0].correct]}, the model gives ${FALL[cls]}`);
         if (pt[1].options[pt[1].correct] !== OFFBY[x.step]) errs.push(`${w}: the off switch for ${x.step} is wrong`);
+        // the figure draws the curve the key is read from: at the asked time it must give the same class
+        const cv = P.sigLeftCurve(p, x.L, x.agent, 120);
+        if (cv.length !== 181 || (cls != null && (cv[x.dt] > 0.6 ? 0 : (cv[x.dt] < 0.4 && cv[x.dt] > 0.07) ? 1 : cv[x.dt] < 0.035 ? 2 : null) !== cls)) errs.push(`${w}: the figure's curve does not give the key at ${x.dt} s`);
+        if (x.agent === 'on' && /at time 0, together with/.test(x.text)) errs.push(`${w}: a mutant protein or toxin is added with the hormone`);
       } else errs.push(`${w}: unknown ask ${x.ask}`);
+      // cholera toxin takes tens of minutes to act: its cells are treated an hour beforehand; a drug given "from the
+      // start" says so before its name; nothing reads "Number of glucose"
+      if (/cholera toxin/.test(x.text) && !/An hour beforehand/.test(x.text)) errs.push(`${w}: cholera toxin given without an hour's pretreatment`);
+      if (/<\/b> from the start/.test(x.text) || pt.some(q => /^Number of glucose/.test(q.label))) errs.push(`${w}: drug or quantity wording`);
       pt.forEach(q => { if (q.type === 'choice') (pos[x.ask + ':' + q.key] = pos[x.ask + ':' + q.key] || new Set()).add(q.correct); });
       (seen[x.ask] = seen[x.ask] || new Set()).add(x.text + '|' + pt.map(q => q.label).join('|'));
       (ans[x.ask] = ans[x.ask] || new Set()).add(JSON.stringify(pt.map((q, i) => [q.key, key[i]])));

@@ -104,15 +104,18 @@
       // of the G2 name beside it)
       var a = GATE[id], flip = a > 90 && a < 270, out = id === 'sp', p = pt(g, a, out ? g.R - 4 : g.r0 + 14), rot = flip ? a + 180 : a;
       var anchor = out ? (flip ? 'start' : 'end') : (flip ? 'end' : 'start');
-      L.push('<text class="cc2-glab" transform="translate(' + n1(p[0]) + ' ' + n1(p[1]) + ') rotate(' + n1(rot) + ')" x="0" y="' + n1(fs * 0.36) + '" text-anchor="' + anchor + '" style="font-size:' + fs + 'px">' + GATE_NAME[id] + '</text>');
+      L.push('<text class="cc2-glab" data-gate="' + id + '" transform="translate(' + n1(p[0]) + ' ' + n1(p[1]) + ') rotate(' + n1(rot) + ')" x="0" y="' + n1(fs * 0.36) + '" text-anchor="' + anchor + '" style="font-size:' + fs + 'px">' + GATE_NAME[id] + '</text>');
     });
     return L.join('');
   }
-  function phaseLabels(g, fs){
+  /* bare: the phase names only (the practice figure; Review fixes 2026-12-23, must fix 1: Explore's hours would contradict
+     a problem's own cycle, and a student could copy them) */
+  function phaseLabels(g, fs, bare){
     var L = [];
     SEC.forEach(function(s){
-      var am = s[0] === 'M' ? 232 : (s[1] + s[2]) / 2, rr = g.R + 13 + fs * 0.9, p = pt(g, am, rr), hrs = HRS[s[0]];
-      L.push('<text class="cc2-ph is-' + s[0] + '" x="' + n1(p[0]) + '" y="' + n1(p[1] + fs * 0.36) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + s[0] + ' <tspan class="cc2-hrs">' + (hrs === 4.5 ? '4½' : hrs === 0.5 ? '½' : hrs) + ' h</tspan></text>');
+      // on a phone G1's name sits low on its sector, clear of the growth factor dropper and the UV lamp at the top right
+      var am = s[0] === 'M' ? 232 : s[0] === 'G1' && g.phone ? 24 : (s[1] + s[2]) / 2, rr = g.R + 13 + fs * 0.9, p = pt(g, am, rr), hrs = HRS[s[0]];
+      L.push('<text class="cc2-ph is-' + s[0] + '" x="' + n1(p[0]) + '" y="' + n1(p[1] + fs * 0.36) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + s[0] + (bare ? '' : ' <tspan class="cc2-hrs">' + (hrs === 4.5 ? '4½' : hrs === 0.5 ? '½' : hrs) + ' h</tspan>') + '</text>');
     });
     return L.join('');
   }
@@ -272,7 +275,7 @@
     T.mount(SLUG, function(app, data, ctx){
       var esc = T.esc, C = M.cellCycle, P = data.model, EX = data.explore, TMAX = P.tEnd;
       var S = { tab: 'cyclins', mode: 'explore', took: false,
-        cyclins: { t: 0.25 },
+        cyclins: { t: 2 },
         damage: { dmg: 0.02, p53: true, spindle: false, t: TMAX, fresh: false },
         growth: { gf: 0, rb: false, ras: false, cycd: false, t: TMAX, fresh: false } };
       app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('How this model works', data.howItWorks) +
@@ -295,7 +298,7 @@
       var scene = document.createElement('div'); scene.className = 'cc2-scene';
       var svg = mk('svg', 'cc2-svg', { role: 'img', 'data-ls-text': 'keep' });
       svg.innerHTML = '<defs><radialGradient id="cc2-agar-x" cx=".5" cy=".45" r=".6"><stop offset="0" class="cc2-a0"/><stop offset="1" class="cc2-a1"/></radialGradient></defs>' +
-        '<g class="cc2-back"></g><g class="cc2-rays"></g><g class="cc2-gf"></g><g class="cc2-gates"></g><g class="cc2-cells"></g><g class="cc2-one"></g><g class="cc2-graph"></g><g class="cc2-props"></g><g class="cc2-labs"></g><g class="cc2-gauge"></g>';
+        '<g class="cc2-back"></g><g class="cc2-rays"></g><g class="cc2-gf"></g><g class="cc2-gates"></g><g class="cc2-cells"></g><g class="cc2-graph"></g><g class="cc2-props"></g><g class="cc2-labs"></g><g class="cc2-one"></g><g class="cc2-gauge"></g>';
       scene.appendChild(svg);
       var fade = document.createElement('div'); fade.className = 'cc2-fade'; fade.setAttribute('aria-hidden', 'true'); scene.appendChild(fade);
       stage.appendChild(scene);
@@ -378,7 +381,8 @@
         if(!G.bench){ G.lamp = null; G.drop = null; }
         else if(G.phone){
           G.lamp = { x: G.W - 64, y: 8, track: [G.W - 20, 118, G.W - 20, 22], side: 'left' };
-          G.drop = { track: [36, 128, 36, 36], side: 'right', lab: 'top' };
+          // on the right, over the wide G1 sector where growth factor acts, so the dropper and its tag leave G2 clear
+          G.drop = { track: [G.W - 36, 128, G.W - 36, 36], side: 'left', lab: 'top' };
         } else {
           var lx = G.cx + G.R * 0.8 + 46;
           G.lamp = { x: lx, y: 16, track: [lx + 70, 130, lx + 70, 24], side: 'right' };
@@ -406,7 +410,7 @@
             '<text class="cc2-plab' + (S.damage.spindle ? ' is-on' : '') + '" x="' + n1(vp[0]) + '" y="' + n1(vp[1] + 30) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + (S.damage.spindle ? 'spindle poison in' : 'spindle poison') + '</text></g>');
         } else if(S.tab === 'growth'){
           var D = G.drop.track, lw0 = tw('growth factor', fs, 800);
-          if(G.drop.lab === 'top') b.push('<g class="cc2-dropper"><rect class="cc2-dglass" x="' + n1(D[0] - 9) + '" y="' + n1(D[3] - 12) + '" width="18" height="' + n1(D[1] - D[3] + 20) + '" rx="8"/><text class="cc2-plab" x="' + n1(Math.max(D[0], lw0 / 2 + 4)) + '" y="' + n1(D[3] - 18) + '" text-anchor="middle" style="font-size:' + fs + 'px">growth factor</text></g>');
+          if(G.drop.lab === 'top') b.push('<g class="cc2-dropper"><rect class="cc2-dglass" x="' + n1(D[0] - 9) + '" y="' + n1(D[3] - 12) + '" width="18" height="' + n1(D[1] - D[3] + 20) + '" rx="8"/><text class="cc2-plab" x="' + n1(Math.min(D[0], G.W - lw0 / 2 - 4)) + '" y="' + n1(D[3] - 18) + '" text-anchor="middle" style="font-size:' + fs + 'px">growth factor</text></g>');
           else { var bx = G.drop.body; b.push('<g class="cc2-dropper"><rect class="cc2-dglass" x="' + n1(bx - 12) + '" y="16" width="24" height="44" rx="8"/><path class="cc2-dtip" d="M' + n1(bx - 5) + ' 60L' + n1(bx) + ' 76L' + n1(bx + 5) + ' 60Z"/><text class="cc2-plab" x="' + n1(bx + 18) + '" y="' + n1(42) + '" style="font-size:' + fs + 'px">growth factor</text></g>'); }
           // the brake and the accelerators beside the G1 checkpoint
           var list = [['ras', 'Ras', S.growth.ras, 'stuck on'], ['cycd', 'cyclin D', S.growth.cycd, 'too much'], ['rb', 'Rb', S.growth.rb, 'lost']], bq = benchAt(3);
@@ -467,7 +471,8 @@
         mend.hidden = !broken;
         if(!mend.hidden){
           mend.style.right = 'auto';
-          mend.style.left = (G.phone && S.tab === 'growth' ? Math.max(8, layer.el.clientWidth - (mend.offsetWidth || 126) - 8) : G.phone ? 8 : Math.max(8, G.bench.x * k - 60)) + 'px';
+          // on a phone the button sits at the top left on both dish tabs (the dropper and the UV lamp are at the top right)
+          mend.style.left = (G.phone ? 8 : Math.max(8, G.bench.x * k - 60)) + 'px';
           mend.style.top = ((G.phone ? 8 : G.H - 52) * k) + 'px'; }
       }
 
@@ -512,7 +517,7 @@
         PT.graph.innerHTML = b.join('');
         G.gcur = PT.graph.querySelector('.cc2-gcur'); G.gdots = {}; PT.graph.querySelectorAll('.cc2-gdot').forEach(function(e){ G.gdots[e.getAttribute('class').slice(-1)] = e; });
         // the cell: CDK slots and its cyclins (one element each)
-        var rc = Math.max(28, Math.min(64, (G.R - G.r0) * 0.42));
+        var rc = Math.max(28, Math.min(64, (G.R - G.r0) * (G.phone ? 0.47 : 0.42)));
         G.rc = rc;
         var h = '<g class="cc2-big"><g class="cc2-bigA"><circle class="cc2-cell is-G1" r="' + n1(rc) + '"/><circle class="cc2-nuc" r="' + n1(rc * 0.42) + '"/><path class="cc2-copy"/><g class="cc2-chrs"></g>';
         for(var i = 0; i < 8; i++){ var a = -90 + i * 45 + 22.5, px = rc * 0.7 * Math.cos(a * RAD), py = rc * 0.7 * Math.sin(a * RAD), cs = rc * 0.15;
@@ -562,6 +567,9 @@
         // the graph's cursor at this time
         var gx = G.gx(t); G.gcur.setAttribute('d', 'M' + n1(gx) + ' ' + n1(G.gy(1.1)) + 'V' + n1(G.gy(0)));
         ['E', 'A', 'B'].forEach(function(k){ var d = G.gdots[k]; d.setAttribute('cx', n1(gx)); d.setAttribute('cy', n1(G.gy(c[k]))); d.style.opacity = c[k] > 0.02 ? '1' : '0'; });
+        // a gate's name fades while the riding cell passes over it, so the cell's chromosomes stay in view
+        if(!G.glabs) G.glabs = [].slice.call(PT.labs.querySelectorAll('.cc2-glab'));
+        G.glabs.forEach(function(e){ var ga = GATE[e.getAttribute('data-gate')], da = Math.abs(((a - ga + 540) % 360) - 180) * RAD * rm, u = da < rc + 10; if(e.classList.contains('is-under') !== u) e.classList.toggle('is-under', u); });
         drawGates();
         V.drawn = { t: t, nE: G.cdks.filter(function(e){ return /is-E/.test(e.getAttribute('class')); }).length, nA: G.cdks.filter(function(e){ return /is-A/.test(e.getAttribute('class')); }).length, nB: G.cdks.filter(function(e){ return /is-B/.test(e.getAttribute('class')); }).length, label: txt };
       }
@@ -646,7 +654,9 @@
       var tour = K.tour({ key: 'apbio-cell-cycle', label: 'Show me how', steps: [
         { id: 'cell', text: EX.tour.cell, target: function(){ return S.tab === 'cyclins' && knob ? knob.knob || knob.el : tabs.el; } },
         { id: 'tap', text: EX.tour.tap, target: function(){ return S.tab === 'cyclins' ? tabs.el : taps[S.tab === 'growth' ? 'rb' : 'p53']; } },
-        { id: 'time', text: EX.tour.time, target: function(){ return prog.input; } }] });
+        // the Cyclins tab has no time bar (it is hidden there): this step points at Watch it and says so (review fixes
+        // 2026-12-23, should fix 6); the kit reads text when it shows the step
+        { id: 'time', get text(){ return S.tab === 'cyclins' ? EX.tour.timeCyc : EX.tour.time; }, target: function(){ return S.tab === 'cyclins' ? player.el : prog.input; } }] });
       function tourDid(id){ if(tour.active()) tour.did(id); }
       function startTour(){ hideCue(false); if(S.mode !== 'explore' && ctx.studio && ctx.studio.kit2) ctx.studio.kit2.go('explore'); setTimeout(function(){ tour.start(true); }, 60); }
 
@@ -748,7 +758,7 @@
       function ccStage(host, stt){
         var x = stt.input, W = Math.max(300, Math.min(560, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 520) - 12)), H = Math.round(W * 0.56);
         var g = { W: W, H: H, phone: W < 480, cx: H / 2 + 10, cy: H / 2, R: H / 2 - 40 }; g.r0 = g.R * 0.34; g.rin = g.r0 + 5; g.rout = g.R - 7;
-        var fs = g.phone ? 11.5 : 12.5, out = [dishStatic(g, { id: 'p' }), gateSvg(g, 'g1', 'shut'), gateSvg(g, 'g2', 'shut'), gateSvg(g, 'sp', 'shut'), phaseLabels(g, fs)];
+        var fs = g.phone ? 11.5 : 12.5, out = [dishStatic(g, { id: 'p' }), gateSvg(g, 'g1', 'shut'), gateSvg(g, 'g2', 'shut'), gateSvg(g, 'sp', 'shut'), phaseLabels(g, fs, true)];
         var tx = g.cx + g.R + 52, lines = [];
         if(x.ask === 'dna'){
           var at = { g0: null, g1: 4, h1: 8.8, smid: 14, g2: 21, h2: 23.3, pro: 23.55, meta: 23.7, spin: 23.7, ana: 23.84, dau: 0.3 }[x.state];

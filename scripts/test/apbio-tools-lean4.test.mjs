@@ -100,3 +100,87 @@ test('both pages opt in to kit2 and load the practice problems; the shared adapt
   const bt = src('bio-tools.js');
   assert.ok(/function unseenSeed/.test(bt) || /no-repeat/i.test(bt), 'the no-repeat block is still in bio-tools.js');
 });
+
+/* Review fixes (2026-12-23, docs/tools-v2-reviews/bio4-review-2026-12-23.md): one test per content must fix (1 to 5).
+   Must fix 6 (layout) is checked by the signal sweep's agree probe; the figures are also checked there in a browser. */
+const draws = (slug, kind, ask, n, pick) => {
+  const d = data(slug), out = [], ctxs = d.practice.contexts.filter(c => !ask || c.ask === ask);
+  for (const c of ctxs) for (let s = 1; s <= n; s++) out.push(P.generate[kind](M.rng(s * 104729 + 17), { model: d.model, ...c, ...(pick || {}) }));
+  return out;
+};
+
+test('must fix 1: the Predict the cells figure names the phases without Explore\u2019s hours', () => {
+  const js = src('cell-cycle-checkpoints.js');
+  // the figure calls phaseLabels bare; run phaseLabels itself (with the constants it reads) both ways
+  const body = js.slice(js.indexOf('function ccStage('), js.indexOf('// test hooks'));
+  assert.ok(/phaseLabels\(g, fs, true\)/.test(body) && !/phaseLabels\(g, fs\)/.test(body), 'ccStage draws bare phase labels');
+  const grab = re => { const m = js.match(re); assert.ok(m, String(re)); return m[0]; };
+  const code = [grab(/var RAD = [^;]+;/), grab(/var SEC = [^;]+;/), grab(/var HRS = [^;]+;/), grab(/function n1\(v\)\{[^}]+\}/), grab(/function pt\(g, a, r\)\{[^}]+\}/),
+    js.slice(js.indexOf('function phaseLabels('), js.indexOf('/* ----', js.indexOf('function phaseLabels(')))].join('\n') + '\nreturn phaseLabels;';
+  const phaseLabels = new Function(code)(), g = { cx: 150, cy: 150, R: 100, phone: false };
+  assert.match(phaseLabels(g, 12), /cc2-hrs/, 'Explore keeps its hours');
+  const bare = phaseLabels(g, 12, true);
+  assert.doesNotMatch(bare, /cc2-hrs|\d\s*h<|½/, 'no hours on the practice figure');
+  for (const ph of ['G1', 'S', 'G2', 'M']) assert.match(bare, new RegExp('>' + ph + '<'));
+  // and the time problems' keys come from their own data, which the figure no longer contradicts
+  for (const x of draws('cell-cycle-checkpoints', 'cc', 'time', 40)) assert.ok(x.T >= 12 && x.T <= 48 && /hours/.test(x.text), 'the cycle length is in the problem');
+});
+
+test('must fix 2: the off figure draws the curve its key is read from, with the asked time marked', () => {
+  const d = data('signal-transduction-amplification'), js = src('signal-transduction-amplification.js'), xs = draws('signal-transduction-amplification', 'sig', 'off', 120);
+  assert.ok(xs.length >= 120);
+  const seen = new Set();
+  for (const x of xs) {
+    const cv = P.sigLeftCurve(d.model, x.L, x.agent), f = cv[x.dt], key = P.solve.sig(x).parts[0];
+    assert.equal(cv.length, 181);
+    assert.ok(cv.every(v => v >= 0 && v <= 1), 'the curve is a share of the rise, capped at 100%');
+    const cls = P.sigFallClass(f);
+    assert.notEqual(cls, null, `${x.L} nM, ${x.agent}, ${x.dt} s sits near a border on the curve`);
+    assert.equal(key.correct, cls, 'the key is the class the curve gives at the asked time');
+    assert.match(key.label, new RegExp('^Read the curve: glucose release ' + x.dt + ' s after washout'));
+    assert.ok(!/(10[1-9]|1[1-9]\d)% of the rise/.test(P.solve.sig(x).steps.join(' ')), 'no more than 100% left');
+    seen.add(cls);
+  }
+  assert.equal(seen.size, 3, 'all three answers occur');
+  assert.ok(/function offFigure\(/.test(js) && /PB\.sigLeftCurve\(/.test(js) && /data-dt=/.test(js), 'the page draws ApBioProblems.sigLeftCurve and marks dt');
+  assert.ok(d.explore.pracCurve && d.explore.pracCurve.yTicks.join() === '0%,5%,10%,50%,100%', 'the curve figure has its words');
+});
+
+test('must fix 3: cholera toxin cells are treated an hour beforehand (drug and off asks)', () => {
+  const xs = draws('signal-transduction-amplification', 'sig', 'drug', 150).concat(draws('signal-transduction-amplification', 'sig', 'off', 150));
+  const ch = xs.filter(x => /cholera toxin/.test(x.text));
+  assert.ok(ch.length > 10, 'cholera toxin cases are drawn');
+  for (const x of ch) {
+    assert.match(x.text, /An hour beforehand, the cells( in the second dish)? were treated with <b>cholera toxin/);
+    assert.doesNotMatch(x.text, /cholera toxin[^<]*<\/b> from the start|at time 0, together with <b>cholera/);
+  }
+  // keys unchanged: G proteins, cAMP, PKA and glucose are higher with the toxin
+  for (const x of ch.filter(x => x.ask === 'drug')) P.solve.sig(x).parts.forEach(q => { if (q.key !== 'R') assert.equal(q.options[q.correct], 'Higher'); });
+});
+
+test('must fix 4: a mutant G protein is made by the cells, never added with the hormone', () => {
+  const xs = draws('signal-transduction-amplification', 'sig', 'off', 300).concat(draws('signal-transduction-amplification', 'sig', 'drug', 150));
+  const mut = xs.filter(x => /mutant G protein/.test(x.text));
+  assert.ok(mut.length > 5);
+  for (const x of mut) {
+    assert.match(x.text, /In place of the normal G protein, the cells( in the second dish)? make <b>a mutant G protein/);
+    assert.doesNotMatch(x.text, /together with <b>a mutant|gets <b>a mutant/);
+  }
+  for (const x of xs) assert.doesNotMatch(x.text, /<\/b> from the start/, 'the appositive does not swallow "from the start"');
+});
+
+test('must fix 5: every gene sentence reads (the copy before the change; amplification on its own)', () => {
+  for (const gn of P.CC_GENE) for (const ch of P.CC_CHG) {
+    // draw until this gene and change come up
+    let x = null; for (let s = 1; s < 4000 && !x; s++) { const y = P.generate.cc(M.rng(s), { ask: 'gene' }); if (y.gene === gn.name && y.chg === ch.id) x = y; }
+    assert.ok(x, `${gn.name} ${ch.id} drawn`);
+    const t = x.text.replace(/<[^>]+>/g, ''), parts = P.solve.cc(x).parts;
+    assert.doesNotMatch(t, /in one of its copies of the/);
+    if (ch.id === 'amp') { assert.match(t, new RegExp('the ' + gn.name + ' gene has been copied many times over')); assert.doesNotMatch(t, /one of its two copies/); assert.equal(parts.length, 2, 'no copies question for amplification'); }
+    else if (ch.id === 'del') assert.match(t, new RegExp('has lost one of its two copies of the ' + gn.name + ' gene to a deletion'));
+    else assert.match(t, new RegExp('^In one of its two copies of the ' + gn.name + ' gene, a cell in the [a-z ]+ has '));
+    if (gn.name === 'cyclin D' && ch.id === 'on') assert.doesNotMatch(t, /switched on all the time/, 'cyclin D builds up rather than being switched on');
+  }
+  // should fix 2: a lost accelerator copy "does not push the cell to divide"
+  assert.equal(P.CC_GQ.push[2], 'No: it does not push the cell to divide');
+});
