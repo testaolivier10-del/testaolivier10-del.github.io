@@ -242,3 +242,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | anp2 recheck | 314,291 | 29,347,785 |
 | 2026-12-23 | anp2 recheck fixes (resumed; 430,062 cumulative, delta logged) | 22,973 | 29,370,758 |
 | 2026-12-23 | micro2 recheck | 240,687 | 29,611,445 |
+| 2026-12-23 | micro2 recheck fixes (resumed; 489,295 cumulative, delta logged) | 98,085 | 29,709,530 |

@@ -200,7 +200,7 @@ Queue (groups by course; tick when integrated):
 - [x] hug3: aphug-borders-lab, aphug-city-lab
 - [x] micro1: apmicro-cost-lab, apmicro-firm-market, apmicro-elasticity-lab
 - [x] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
-- [ ] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab
+- [x] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab
 - [ ] macro3: apmacro-indicators-lab, apmacro-graph-studio
 - [ ] micro3: apmicro-game-lab, apmicro-graph-studio
 - [x] chem3: chem-buffer-drills — already done: buffer-drills is the AP Chem Buffers page (rebuilt, integrated 2026-11-24); the queue listed it twice. A new calculation page (`buffer-calculations`, branch claude/tools-v2-chem3, 516c2320b) was built by mistake; parked, not integrated, offered to the owner as an optional extra
