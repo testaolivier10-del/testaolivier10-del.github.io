@@ -175,3 +175,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | bio4 builder (cell cycle, signal) | 647,313 | 6,464,934 |
 | 2026-12-23 | pcalc2 builder (symbolic, rate, polar) | 671,991 | 7,136,925 |
 | 2026-12-23 | bio4 review | 298,370 | 7,435,295 |
+| 2026-12-23 | phys3 fix round | 358,338 | 7,793,633 |
