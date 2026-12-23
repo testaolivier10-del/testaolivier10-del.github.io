@@ -224,3 +224,4 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | hug3 overlap pass (resumed; 473,724 cumulative, delta logged) | 13,376 | 22,465,007 |
 | 2026-12-23 | chem3 builder (parked extra page; queue duplicate) | 602,497 | 23,067,504 |
 | 2026-12-23 | macro2 builder (reserves, forex, PPC) | 730,130 | 23,797,634 |
+| 2026-12-23 | macro2 review | 347,504 | 24,145,138 |
