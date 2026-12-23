@@ -194,7 +194,7 @@ Queue (groups by course; tick when integrated):
 - [x] psych2: appsych-article-studio, appsych-evidence-builder, appsych-sensation
 - [x] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
 - [x] hug2: aphug-model-studio, aphug-map-reader
-- [ ] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
+- [x] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
 - [ ] pcalc3: pcalc-poly-rational, pcalc-vectors-matrices
 - [ ] psych3: appsych-social-influence, appsych-stats-lab
 - [ ] hug3: aphug-borders-lab, aphug-city-lab
