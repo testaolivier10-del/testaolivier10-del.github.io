@@ -52,15 +52,15 @@
   /* ------------------------------------------------------- explore */
   var CURVES = {
     cardioid: { id: 'cardioid', name: 'Cardioid', r: '2 + 2cos(theta)', dr: '-2sin(theta)',
-      regions: [{ id: 'all', name: 'Whole curve', a: [0, 1], b: [2, 1] }] },
+      regions: [{ id: 'all', name: 'Whole curve', a: [0, 1], b: [2, 1], exact: 6 * PI, exactTex: '6\\pi' }] },
     limacon: { id: 'limacon', name: 'Limaçon', r: '1 + 2cos(theta)', dr: '-2sin(theta)',
-      regions: [{ id: 'inner', name: 'Inner loop', a: [2, 3], b: [4, 3] }, { id: 'all', name: 'Whole trace', a: [0, 1], b: [2, 1], twice: true }] },
+      regions: [{ id: 'inner', name: 'Inner loop', a: [2, 3], b: [4, 3], exact: PI - 3 * Math.sqrt(3) / 2, exactTex: '\\pi - \\frac{3\\sqrt{3}}{2}' }, { id: 'all', name: 'Whole trace', a: [0, 1], b: [2, 1], twice: true, exact: 3 * PI, exactTex: '3\\pi' }] },
     rose3: { id: 'rose3', name: 'Three petals', r: '3sin(3theta)', dr: '9cos(3theta)',
-      regions: [{ id: 'petal', name: 'One petal', a: [0, 1], b: [1, 3] }, { id: 'all', name: 'All petals', a: [0, 1], b: [1, 1] }] },
+      regions: [{ id: 'petal', name: 'One petal', a: [0, 1], b: [1, 3], exact: 3 * PI / 4, exactTex: '\\frac{3\\pi}{4}' }, { id: 'all', name: 'All petals', a: [0, 1], b: [1, 1], exact: 9 * PI / 4, exactTex: '\\frac{9\\pi}{4}' }] },
     rose4: { id: 'rose4', name: 'Four petals', r: '2cos(2theta)', dr: '-4sin(2theta)',
-      regions: [{ id: 'petal', name: 'One petal', a: [-1, 4], b: [1, 4] }, { id: 'all', name: 'All petals', a: [0, 1], b: [2, 1] }] },
+      regions: [{ id: 'petal', name: 'One petal', a: [-1, 4], b: [1, 4], exact: PI / 2, exactTex: '\\frac{\\pi}{2}' }, { id: 'all', name: 'All petals', a: [0, 1], b: [2, 1], exact: 2 * PI, exactTex: '2\\pi' }] },
     spiral: { id: 'spiral', name: 'Spiral', r: 'theta/2', dr: '1/2',
-      regions: [{ id: 'turn', name: 'First turn', a: [0, 1], b: [2, 1] }] }
+      regions: [{ id: 'turn', name: 'First turn', a: [0, 1], b: [2, 1], exact: PI * PI * PI / 3, exactTex: '\\frac{\\pi^3}{3}' }] }
   };
   var PAIRS = {
     moon: { id: 'moon', name: 'Circle and cardioid', R: '3cos(theta)', r: '1 + cos(theta)', dR: '-3sin(theta)', dr: '-sin(theta)', a: [-1, 3], b: [1, 3], exact: PI, exactTex: '\\pi' },
