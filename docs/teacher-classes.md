@@ -109,7 +109,9 @@ practice blocks the assignment), so teachers get a free trial and then pay, as I
 - **Ending email.** `runClassEnding` (every cron tick): 35 days before a paid class order ends (late May for June
   30), one email to the teacher who paid, unless a later order is queued or the class is archived; recorded in
   `class_premium.ending_reminded_at`.
-- Open from this round (task list in the readiness doc): IT note and blocked-Google message on the join page,
+- **Joining without Google (2026-12-23).** Join opens the same box as checkout (Google, or a six digit code by email, no
+  password; `codeFirst()` in `account.js`), and says so when a school blocks Google sign-in.
+- Open from this round (task list in the readiness doc): IT note,
   standard teacher tools in all 15 courses, every question type for teacher questions, Classroom/Canvas/Schoology
   tests, full live retest.
 

@@ -26,8 +26,8 @@
   function signInFirst(code){
     pendingCode = code;
     hold(code);
-    msg('Sign in first, so your work can reach your teacher. Your school Google account is the quickest way.');
-    if(A() && A().openAuthModal) A().openAuthModal('signin', { purpose: 'class' });
+    msg('Sign in first, so your work can reach your teacher. If your school blocks Google sign-in, use any email.');
+    if(A() && A().openAuthModal) A().openAuthModal('checkout', { purpose: 'class' });
   }
 
   function find(code){
