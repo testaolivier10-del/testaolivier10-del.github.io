@@ -1,0 +1,120 @@
+/* Signal transduction and amplification, tools v2 (bio/assets/tools/signal-transduction-amplification.js;
+   docs/tools-v2-bio-signal-transduction-amplification-brief.md). Loaded only by this page (bio/data/pages.json "kit2":
+   true). One colour per idea: epinephrine orange, the receptor purple, the G protein blue with GTP gold, adenylyl
+   cyclase teal, cAMP gold, PKA indigo (its freed catalytic parts bright), the kinases green with a red phosphate when
+   switched on, glucose white hexagons; a drug red with its name (never colour alone). */
+.sg2{--sg-epi:#E8731C;--sg-rec:#7B4FA8;--sg-g:#3B7DD8;--sg-gtp:#F2C230;--sg-ac:#169A8F;--sg-camp:#E3A81B;--sg-pka:#4F55B8;--sg-pkc:#8C93F0;--sg-enz:#4F9A5A;--sg-p:#D9482B;--sg-glu:#FFFFFF;
+  --sg-b0:#B8323A;--sg-b1:#8E1E2A;--sg-rbc:#E05A5F;--sg-c0:#FBF4E8;--sg-c1:#F1E6D2;--sg-head:#D9B38C;--sg-tail:#E8D3B5;--sg-off:#C4C9CE;--sg-bad:#C8302A;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .sg2{--sg-epi:#F49A4E;--sg-rec:#B48BE0;--sg-g:#7AAEF0;--sg-gtp:#F5D35A;--sg-ac:#3CC4B7;--sg-camp:#F0C04A;--sg-pka:#8E93E8;--sg-pkc:#B9BDFF;--sg-enz:#7DCB88;--sg-p:#F07A5E;--sg-glu:#F4F1EA;
+  --sg-b0:#7E1F27;--sg-b1:#55131B;--sg-rbc:#C8484E;--sg-c0:#2C2822;--sg-c1:#221F1A;--sg-head:#9C7E60;--sg-tail:#5E4D3C;--sg-off:#5A6168;--sg-bad:#F07A6E;}
+.sg2[hidden]{display:none;} .sg2 [hidden]{display:none !important;}
+.sg2-scene{position:relative;flex:1 1 auto;min-height:460px;border-radius:18px;overflow:hidden;background:var(--sg-c1);}
+.sg2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .sg2-scene{flex:none;height:min(78vw,600px);min-height:520px;} }
+@media (max-width:640px){ .sg2-scene{height:max(560px,min(150vw,600px));border-radius:14px;} .sg2{gap:8px;} }
+.sg2-move{pointer-events:none;will-change:transform;}
+.sg2-b0{stop-color:var(--sg-b0);} .sg2-b1{stop-color:var(--sg-b1);} .sg2-c0{stop-color:var(--sg-c0);} .sg2-c1{stop-color:var(--sg-c1);}
+.sg2-endo{stroke:color-mix(in srgb, var(--sg-b1) 60%, #000);stroke-width:3;}
+.sg2-heads{fill:var(--sg-head);stroke:color-mix(in srgb, #000 25%, var(--sg-head));stroke-width:.6;}
+.sg2-tails{stroke:var(--sg-tail);stroke-width:1;fill:none;}
+.sg2-rbcell{fill:var(--sg-rbc);stroke:color-mix(in srgb, #000 25%, var(--sg-rbc));stroke-width:1;opacity:.9;}
+.sg2-epimol{fill:var(--sg-epi);stroke:#fff;stroke-width:1;}
+.sg2-glyc{fill:color-mix(in srgb, var(--sg-glu) 80%, var(--sg-camp));stroke:color-mix(in srgb, var(--ink) 40%, transparent);stroke-width:1;}
+.sg2-out{fill:none;stroke:var(--sg-b0);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.sg2-glucose{fill:var(--sg-glu);stroke:color-mix(in srgb, var(--ink) 55%, transparent);stroke-width:1.2;}
+/* the molecules: dim when off, lit when on (the switch is animated) */
+.sg2-recb{fill:color-mix(in srgb, var(--sg-rec) 55%, var(--sg-off));stroke:color-mix(in srgb, #000 30%, var(--sg-rec));stroke-width:1;transition:fill .25s ease;}
+.sg2-rec.is-on .sg2-recb{fill:var(--sg-rec);}
+.sg2-repi{fill:var(--sg-epi);stroke:#fff;stroke-width:.8;opacity:0;transition:opacity .25s ease;} .sg2-rec.is-on .sg2-repi{opacity:1;}
+.sg2-rant{fill:#7A7F86;opacity:0;} .sg2-scene.is-ant .sg2-rec:not(.is-on) .sg2-rant{opacity:1;}
+.sg2-acb{fill:color-mix(in srgb, var(--sg-ac) 45%, var(--sg-off));stroke:color-mix(in srgb, #000 30%, var(--sg-ac));stroke-width:1;transition:fill .25s ease;}
+.sg2-acg{fill:var(--sg-camp);opacity:0;transition:opacity .25s ease;}
+.sg2-ac.is-on .sg2-acb{fill:var(--sg-ac);} .sg2-ac.is-on .sg2-acg{opacity:1;}
+.sg2-m circle,.sg2-m ellipse,.sg2-m rect,.sg2-m path{transition:fill .25s ease, opacity .25s ease;}
+.sg2-ga{fill:var(--sg-off);stroke:color-mix(in srgb, #000 30%, var(--sg-off));stroke-width:.8;}
+.sg2-gb,.sg2-gg{fill:color-mix(in srgb, var(--sg-off) 80%, #fff);stroke:color-mix(in srgb, #000 25%, var(--sg-off));stroke-width:.8;}
+.sg2-gtp{fill:var(--sg-gtp);opacity:0;}
+.is-G.is-on .sg2-ga{fill:var(--sg-g);} .is-G.is-on .sg2-gtp{opacity:1;} .is-G.is-on .sg2-gb,.is-G.is-on .sg2-gg{opacity:.35;}
+.sg2-camp{fill:var(--sg-camp);stroke:color-mix(in srgb, #000 30%, var(--sg-camp));stroke-width:1;opacity:0;} .is-cAMP.is-on .sg2-camp{opacity:1;}
+.sg2-pkr{fill:color-mix(in srgb, var(--sg-pka) 40%, var(--sg-off));stroke:color-mix(in srgb, #000 30%, var(--sg-pka));stroke-width:.8;}
+.sg2-pkc circle{fill:color-mix(in srgb, var(--sg-pka) 60%, var(--sg-off));stroke:color-mix(in srgb, #000 30%, var(--sg-pka));stroke-width:.8;transition:transform .25s ease, fill .25s ease;}
+.is-PKA.is-on .sg2-pkc circle{fill:var(--sg-pkc);stroke-width:1.2;} .is-PKA.is-on .sg2-pkc{transform:translateX(5px);}
+.sg2-scene.is-pkaoff .is-PKA .sg2-pkc circle{fill:color-mix(in srgb, var(--sg-pkc) 40%, var(--sg-off));stroke:var(--sg-bad);stroke-width:1.6;}
+.sg2-enz{fill:color-mix(in srgb, var(--sg-enz) 35%, var(--sg-off));stroke:color-mix(in srgb, #000 30%, var(--sg-enz));stroke-width:.8;}
+.sg2-p{fill:var(--sg-p);opacity:0;}
+.is-PhK.is-on .sg2-enz,.is-GP.is-on .sg2-enz{fill:var(--sg-enz);} .is-PhK.is-on .sg2-p,.is-GP.is-on .sg2-p{opacity:1;}
+.sg2-pdel{font-weight:800;fill:#7A5A2C;paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+:root[data-theme="dark"] .sg2-pdel{fill:#D8B27A;}
+.sg2-pdel.is-bad{fill:var(--sg-bad);}
+.sg2-pdeb{fill:#8A6A3C;stroke:color-mix(in srgb, #000 35%, #8A6A3C);stroke-width:1;}
+.sg2-scene.is-pdeoff .sg2-pdel{font-weight:800;fill:#7A5A2C;paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+:root[data-theme="dark"] .sg2-pdel{fill:#D8B27A;}
+.sg2-pdel.is-bad{fill:var(--sg-bad);}
+.sg2-pdeb{fill:var(--sg-off);stroke:var(--sg-bad);stroke-width:2;}
+.sg2-scene.is-gon .is-G .sg2-ga{stroke:var(--sg-bad);stroke-width:1.6;} .sg2-scene.is-goff .is-G .sg2-ga{stroke:var(--sg-bad);stroke-width:1.6;}
+/* words */
+.sg2-name{font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+.sg2-name.is-blood,.sg2-count.is-blood{fill:#fff;stroke:var(--sg-b1);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round;}
+.sg2-name .is-R{fill:var(--sg-rec);} .sg2-name .is-AC{fill:color-mix(in srgb, #000 20%, var(--sg-ac));}
+:root[data-theme="dark"] .sg2-name .is-AC{fill:var(--sg-ac);}
+.sg2-each{font-weight:700;fill:var(--muted);}
+.sg2-count{font-weight:900;fill:var(--ink);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+.sg2-chip{font-weight:900;fill:color-mix(in srgb, #000 25%, var(--sg-enz));paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+:root[data-theme="dark"] .sg2-chip{fill:var(--sg-enz);}
+.sg2-drug{font-weight:800;fill:var(--sg-bad);paint-order:stroke;stroke:var(--sg-c0);stroke-width:3px;stroke-linejoin:round;}
+.sg2-tap{position:absolute;border:0;padding:0;background:transparent;border-radius:10px;cursor:pointer;}
+.sg2-tap:hover{background:color-mix(in srgb, var(--sg-bad) 7%, transparent);}
+.sg2-tap:focus-visible{outline:3px solid var(--focus, #2563EB);outline-offset:2px;}
+.sg2-tap.is-wash{background:#fff;color:#8E1E2A;font:800 14px/1 var(--font-ui);border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.sg2-tap.is-wash[aria-pressed="true"]{background:#FDECEC;}
+.sg2-tap.is-wash:hover{background:#FFF4F4;}
+.sg2-mend{position:absolute;z-index:2;}
+.sg2-fade{position:absolute;inset:0;pointer-events:none;background:var(--sg-c1);opacity:0;}
+.sg2-fade.is-on{animation:sg2-fade .26s ease;}
+@keyframes sg2-fade{0%{opacity:0;}45%{opacity:.8;}100%{opacity:0;}}
+.sg2-time{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;flex:none;}
+.sg2-time .tk2-prog{flex:1 1 240px;min-width:0;}
+.sg2-time .tk2-play,.sg2-time .tk2-btn{flex:none;}
+.sg2-lines{flex:none;}
+.sg2 .tk2-cz.is-epi{--cz:var(--sg-epi);--cz-ink:color-mix(in srgb, #000 35%, var(--sg-epi));}
+.sg2 .tk2-cz.is-rec{--cz:var(--sg-rec);--cz-ink:var(--sg-rec);}
+.sg2 .tk2-cz.is-g{--cz:var(--sg-g);--cz-ink:color-mix(in srgb, #000 25%, var(--sg-g));}
+.sg2 .tk2-cz.is-camp{--cz:var(--sg-camp);--cz-ink:color-mix(in srgb, #000 45%, var(--sg-camp));}
+.sg2 .tk2-cz.is-enz{--cz:var(--sg-enz);--cz-ink:color-mix(in srgb, #000 35%, var(--sg-enz));}
+.sg2 .tk2-cz.is-glu{--cz:#8A7A5A;--cz-ink:#5E5238;}
+.sg2 .tk2-cz.is-bad{--cz:var(--sg-bad);--cz-ink:var(--sg-bad);}
+:root[data-theme="dark"] .sg2 .tk2-cz{--cz-ink:var(--cz);}
+:root[data-theme="dark"] .sg2 .tk2-cz.is-glu{--cz:#D8C9A4;}
+.sg2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+/* Test yourself: the practice figure */
+.sgp{margin:0 auto;padding:6px 4px 2px;max-width:740px;}
+.sgp svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}
+.sgp-step{fill:color-mix(in srgb, var(--brand, #2F6FD6) 8%, var(--white));stroke:color-mix(in srgb, var(--ink) 25%, transparent);}
+.sgp-step.is-hit{stroke:#C8302A;stroke-width:2;}
+.sgp-t{font-weight:800;fill:var(--ink);dominant-baseline:middle;} .sgp-n{font-weight:700;fill:var(--muted);dominant-baseline:middle;}
+.sgp-drug{font-weight:800;fill:#C8302A;dominant-baseline:middle;}
+:root[data-theme="dark"] .sgp-drug{fill:#F07A6E;}
+.sgp-ar{stroke:color-mix(in srgb, var(--ink) 40%, transparent);stroke-width:2;}
+@media (prefers-reduced-motion:reduce){ .sg2 *{transition:none !important;} }
+/* Follow the signal, "off": the washout curve (review fixes 2026-12-23) */
+.sgp.is-curve{max-width:740px;}
+.sgp-grid{stroke:color-mix(in srgb, var(--ink) 12%, transparent);stroke-width:1;}
+.sgp-grid.is-guide{stroke:color-mix(in srgb, var(--ink) 55%, transparent);stroke-dasharray:5 4;stroke-width:1.4;}
+.sgp-guide{font-weight:800;fill:var(--ink);dominant-baseline:middle;}
+.sgp-ax{stroke:color-mix(in srgb, var(--ink) 60%, transparent);stroke-width:1.4;fill:none;}
+.sgp-curve{fill:none;stroke:#B7791F;stroke-width:3;stroke-linejoin:round;}
+:root[data-theme="dark"] .sgp-curve{stroke:#F0C04A;}
+.sgp-at{stroke:#C8302A;stroke-width:1.6;stroke-dasharray:2 3;}
+.sgp-dot{fill:var(--white);stroke:#C8302A;stroke-width:3;}
+.sgp-atl{font-weight:800;fill:#C8302A;}
+:root[data-theme="dark"] .sgp-at,:root[data-theme="dark"] .sgp-dot{stroke:#F07A6E;} :root[data-theme="dark"] .sgp-atl{fill:#F07A6E;}
+/* on and off at a glance (review fixes 2026-12-23, should fix 8): a molecule that is off is drawn faint, one that is on in
+   full colour, so a student can count the lit ones on every row */
+.sg2-m.is-G,.sg2-m.is-PKA,.sg2-m.is-PhK,.sg2-m.is-GP{transition:opacity .25s ease;}
+.sg2-m.is-G:not(.is-on),.sg2-m.is-PKA:not(.is-on),.sg2-m.is-PhK:not(.is-on),.sg2-m.is-GP:not(.is-on){opacity:.4;}
+.is-G.is-on .sg2-ga{stroke-width:1.4;}
+/* perf (review fixes 2026-12-23): the back is its own composited layer, and no colour fades run while a replay plays
+   (the counts change every frame then; a fade per molecule per change cost frames) */
+.sg2-bk{pointer-events:none;will-change:transform;}
+.sg2-scene.is-playing .sg2-front *{transition:none !important;}
