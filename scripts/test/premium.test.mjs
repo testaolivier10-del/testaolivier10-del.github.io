@@ -314,3 +314,21 @@ test('every course has a Free vs Premium table, and its buttons show the price',
   assert.ok(/Unlock for \$\d/.test(premium.gate('apbio', 'exam', 'results')));
   assert.ok(/Unlock from \$\d/.test(premium.gate('ochem', 'exam', 'results')));
 });
+
+test('the first locked free-response question opened in a course is free, and only that one', () => {
+  const { premium } = fresh();
+  assert.equal(premium.freeFrq('apchem', 'frq-a'), true);
+  assert.equal(premium.freeFrq('apchem', 'frq-b'), false);
+  assert.equal(premium.freeFrq('apchem', 'frq-a'), true, 'coming back to it must stay free');
+  assert.equal(premium.freeFrq('apbio', 'frq-c'), true, 'each course has its own');
+  assert.equal(premium.freeFrq('nope', 'frq-a'), false);
+});
+
+test('every free-response page asks for the free one before it shows the card', () => {
+  for (const c of ['bio', 'chem', 'physics', 'calculus', 'statistics', 'environmental-science', 'psychology',
+    'precalculus', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics']) {
+    const s = readFileSync(`${c}/assets/pages/frq.js`, 'utf8');
+    const free = s.indexOf('P.freeFrq(Core.COURSE, id)'), card = s.indexOf("Core.gate('exams', 'frq'");
+    assert.ok(free > 0 && free < card, `${c} shows the card first`);
+  }
+});
