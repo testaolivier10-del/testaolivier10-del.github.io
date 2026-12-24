@@ -102,3 +102,9 @@ choice step: 40% (the natural monopoly reason step's length rank before its thir
 - The scenes are simple (one or a few buildings or a stall), below the flagship.
 - On phones the two-panel graphs stack and the stage is long.
 - Full ten-width sweep not run (lean round: 390 and 1440, light and dark).
+
+## Checks run (2026-12-23)
+`node --test` on the micro3 depth test (2 pass) and every apmicro tool test (60 pass); the apmicro content check (0
+failing); build-apmicro and build-apmacro `--check`; check-site; check-weight; check-legibility on both pages (clean);
+check-tool-use (Game lab reports frame v2); sweeps at 390 and 1440, light and dark: Game lab 62 states and 1,000
+checks, Graph studio 96 states and 1,432 checks, 0 failures each.

@@ -270,7 +270,6 @@
       var B = board(g.bd, P, g, { und: und, cls: cls, maxCoins: maxCoins() });
       bd += B.svg;
       R.und = [Object.keys(und[0]), Object.keys(und[1])];
-      if(st.tab === 'cart'){ var dc = B.cells['1,1']; mk += pill(dc.x + dc.w * 0.72, dc.y + 3, 'The deal', 'glx-deal', ph ? 11.5 : 12); }
       var nashShown = [];
       if(set){
         if(st.tab === 'cart'){
@@ -282,11 +281,12 @@
           if(!mv.length) nashShown = [st.sel];
         }
         if(bothShown) N.forEach(function(c){ if(!nashShown.some(function(x){ return eqCell(x, c); })) nashShown.push(c); });
-        nashShown.forEach(function(c){ var r = B.cells[c.join(',')]; mk += '<rect class="glx-nash" x="' + f1(r.x + 3) + '" y="' + f1(r.y + 3) + '" width="' + f1(r.w - 6) + '" height="' + f1(r.h - 6) + '" rx="8"/>' + pill(r.x + r.w * (st.joint || (st.tab === 'cart' && c[0] === 1 && c[1] === 1) ? 0.3 : 0.5), r.y + 3, 'Nash', 'glx-np', ph ? 11.5 : 12); });
+        nashShown.forEach(function(c){ var r = B.cells[c.join(',')]; mk += '<rect class="glx-nash" x="' + f1(r.x + 3) + '" y="' + f1(r.y + 3) + '" width="' + f1(r.w - 6) + '" height="' + f1(r.h - 6) + '" rx="8"/>' + pill(r.x + r.w * (st.joint ? 0.3 : 0.5), r.y + 3, 'Nash', 'glx-np', ph ? 11.5 : 12); });
         R.nash = nashShown;
         if(st.joint && st.tab === 'mx' && J.at.length === 1){ var jr = B.cells[J.at[0].join(',')]; mk += '<rect class="glx-jr" x="' + f1(jr.x + 8) + '" y="' + f1(jr.y + 8) + '" width="' + f1(jr.w - 16) + '" height="' + f1(jr.h - 16) + '" rx="6"/>' + pill(jr.x + jr.w * (nashShown.some(function(c){ return eqCell(c, J.at[0]); }) ? 0.72 : 0.5), jr.y + 3, 'Joint best', 'glx-jp', ph ? 11.5 : 12); R.joint = J.at[0]; }
         if(st.sel && !nashShown.some(function(c){ return eqCell(c, st.sel); })){ var sr = B.cells[st.sel.join(',')]; mk += '<rect class="glx-selr" x="' + f1(sr.x + 3) + '" y="' + f1(sr.y + 3) + '" width="' + f1(sr.w - 6) + '" height="' + f1(sr.h - 6) + '" rx="8"/>'; }
       }
+      if(st.tab === 'cart'){ var dc = B.cells['1,1']; mk += pill(dc.x + dc.w * 0.74, dc.y + dc.h - 3, 'The deal', 'glx-deal', ph ? 11.5 : 12); }
       if(st.tab === 'cart'){ mk += tx(g.ph ? 56 : g.bd.x + 80, g.knobY + 28, 'No fine', 'glx-tend', 'start', 12) + tx(g.ph ? g.W - 56 : g.bd.x + g.bd.lw + 2 * g.bd.cw - 80, g.knobY + 28, 'Fine 60', 'glx-tend', 'end', 12); }
       if(st.tab === 'mx'){ var kt = trackOf(g); mk += tx(kt[0], g.knobY + 28, 'Tax', 'glx-tend', 'start', 12) + tx(kt[1], g.knobY + 28, 'Subsidy', 'glx-tend', 'end', 12); }
       box.classList.toggle('is-used', box.classList.contains('is-used') || !!st.sel || st.br[0] >= 0 || st.br[1] >= 0 || !!st.brCur || st.joint || !!st.amt);
