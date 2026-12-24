@@ -254,3 +254,5 @@ Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M
 | 2026-12-23 | nremt3 recheck fixes (resumed builder) | 734,134 | 34,441,045 |
 | 2026-12-23 | micro3 builder (game lab, graph studio; after-restart part, pre-restart part not reported) | 678,318 | 35,119,363 |
 | 2026-12-23 | micro3 review | 321,640 | 35,441,003 |
+| 2026-12-24 | micro3 fix round (resumed builder) | 734,330 | 36,175,333 |
+| 2026-12-24 | micro3 recheck (resumed reviewer) | 374,116 | 36,549,449 |
