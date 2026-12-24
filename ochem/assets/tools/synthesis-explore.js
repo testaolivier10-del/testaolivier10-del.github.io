@@ -144,6 +144,8 @@
         el.onclick = function(){ take(i); };
         el.style.left = f1(b.x) + 'px'; el.style.top = f1(b.y - 8) + 'px';
         el.style.width = f1(b.w) + 'px'; el.style.height = f1(b.h + 10) + 'px';
+        // the name sits in the middle of the paper label (drawn from 0.42 to 0.82 of the bottle)
+        el.style.padding = f1(b.h * 0.42 + 8) + 'px 4px ' + f1(b.h * 0.18 + 2) + 'px';
         var short = H.rxShort(b.m.e);
         el.innerHTML = '<span class="sy2-bname">' + esc(short) + '</span>';
         el.firstChild.style.fontSize = f1(clamp(b.w * 0.125, 11, 14)) + 'px';
