@@ -438,9 +438,10 @@
 
   /* Where the curves start (tools v2 depth pass, as AP Macroeconomics): a drawn problem starts its market curves a step
      off the middle, so E1, E2 and the areas sit in new places. Only where the graph's key is named or follows the
-     curves (supply and demand, the policy market, labor, monopsony, externalities, a PPC a step in); never where an
+     curves (supply and demand, labor, monopsony, externalities, a PPC a step in; not the policy market, whose areas are
+     checked by hand on the centred graph); never where an
      authored start sets the case (perfect competition's profit or loss, the long run of monopolistic competition). */
-  var START = { sd: ['D', 'S'], policy: ['D', 'S'], labor: ['DL', 'SL'], monopsony: ['SL', 'MRP'], externality: ['D', 'S'] };
+  var START = { sd: ['D', 'S'], labor: ['DL', 'SL'], monopsony: ['SL', 'MRP'], externality: ['D', 'S'] };
   function startOf(r, sc){
     if(sc.spec && sc.spec.start) return null;
     if(sc.graph === 'ppc'){ return r() < 0.5 ? { PPC: -1 } : null; }

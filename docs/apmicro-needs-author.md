@@ -240,3 +240,20 @@ Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apm
   The least-cost and incidence steps ask for the statement right "reason and all": the right input or side with a
   reason that does not decide it (the larger marginal product, who sends the tax) is graded wrong. On a phone the
   fair's signs show 9.50 without the "$" (room on the sign).
+
+## micro-lean3-v2: tools v2, Game lab and Graph studio (open, 2026-12-23)
+- **Collusion payment (Game lab, Cartel tab and the cartel drill).** Modelled as a fine a cheater pays its rival, moving
+  that amount between the two firms in the two cells where one firm cheats. Price fixing is illegal in the US and no
+  court enforces such a deal; "?" says so. A textbook may instead model a fine paid to the government (only the cheater's
+  payoff falls). The verdict (holds when the fine exceeds what cheating adds both ways) is the same for a symmetric game
+  only when the fine is compared with the right gains; please confirm the rival-payment model is acceptable.
+- **Ties in Explore.** A tax or subsidy knob can make two payoffs equal; Explore treats a tie as no strict gain (weak
+  Nash, no arrow). Drills never contain ties.
+- **Moving first never hurts the leader** (sequential drill) holds because every drilled game has one Nash equilibrium in
+  the game played at once; games with two or none are not used there.
+- **Sellers' expectations (Graph studio `sd-expect-sellers`).** Sellers who expect a higher price later supply less now
+  (supply left), as in the common AP framing.
+- **Regressive tax and the Lorenz curve (`lorenz-regressive`).** Keyed as a move away from equality on the distribution
+  of income after taxes; the scenario says "income after taxes" explicitly.
+- **Reason steps' fixed claims** are left out of the cross-problem guessers in the depth test (each asks one claim of
+  its scenario); they face every per-problem guesser.

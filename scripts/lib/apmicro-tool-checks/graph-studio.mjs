@@ -174,9 +174,11 @@ export function ownPoint(G, spec, off, name, lineV) {
   if (k === 'costs' || k === 'pc') {
     if (name === 'min-atc') { const q = argmin(ATC, 0.3, 10); return [q, ATC(q)]; }
     if (name === 'min-avc') { const q = p.b / (2 * p.c); return [q, AVC(q)]; }
+    if (name === 'min-mc') { const q = p.b / (3 * p.c); return [q, MC(q)]; }
     if (name === 'mes') return [5, 3 + at(spec, off, 'LRATC', 0)];
     if (name === 'firm') { const P = lineV != null ? lineV : cross(at(spec, off, 'D', 5), at(spec, off, 'S', 5))[1]; const q = bigRoot(3 * p.c, -2 * p.b, p.a + oMC - P); return [q, P]; }
   }
+  if (k === 'labor' && name === 'market') return cross(at(spec, off, 'DL', 5), at(spec, off, 'SL', 5));
   if (k === 'labor' && name === 'firm') { const W = lineV != null ? lineV : cross(at(spec, off, 'DL', 5), at(spec, off, 'SL', 5))[1]; return [5 + at(spec, off, 'MRP', 5) - W, W]; }
   if (k === 'monopsony') {
     const aS = at(spec, off, 'SL', 4), aR = at(spec, off, 'MRP', 5);
@@ -189,7 +191,7 @@ export function ownPoint(G, spec, off, name, lineV) {
     const e = spec.ext, gap = e.gap || 2, aD = at(spec, off, 'D', 5), aS = at(spec, off, 'S', 5);
     if (name === 'market') return cross(aD, aS);
     // The social curve sits gap steps from the private one, fixed where the private curve started.
-    if (name === 'efficient') { const sign = { 'neg-prod': -1, 'pos-prod': 1, 'pos-cons': 1, 'neg-cons': -1 }[e.type]; return /prod/.test(e.type) ? cross(aD, 5 + sign * gap) : cross(5 + sign * gap, aS); }
+    if (name === 'efficient') { const sign = { 'neg-prod': -1, 'pos-prod': 1, 'pos-cons': 1, 'neg-cons': -1 }[e.type], st0 = spec.start || {}; return /prod/.test(e.type) ? cross(aD, 5 + (st0.S || 0) + sign * gap) : cross(5 + (st0.D || 0) + sign * gap, aS); }
   }
   return undefined;
 }
@@ -205,7 +207,7 @@ export function ownArea(G, spec, region) {
   if (k === 'sd-micro' && P.type === 'tax') { const t = P.amount, Q = Qe - t / 2; return { 'tax-revenue': t * Q, dwl: tri(Qe - Q, t), 'buyer-burden': (D0(Q) - Pe) * Q }[region]; }
   if (k === 'sd-micro' && P.type === 'subsidy') { const s = P.amount, Q = Qe + s / 2; return { 'subsidy-cost': s * Q, dwl: tri(Q - Qe, s) }[region]; }
   if (k === 'sd-micro' && P.type === 'world') { const w = P.at, Qd = 5 + at(spec, {}, 'D', 5) - w, Qs = w - 5 + at(spec, {}, 'S', 5); return { gain: tri(Qd - Qs, Pe - w), ps: Qs * (w - S0(0)) / 2, cs: tri(Qd, D0(0) - w) }[region]; }
-  if (k === 'sd-micro' && P.type === 'tariff') { const w = P.at, t = w + P.amount, qd = x => 5 + at(spec, {}, 'D', 5) - x, qs = x => x - 5 + at(spec, {}, 'S', 5); return { 'tariff-revenue': P.amount * (qd(t) - qs(t)), dwl: tri(qs(t) - qs(w), P.amount) + tri(qd(w) - qd(t), P.amount) }[region]; }
+  if (k === 'sd-micro' && P.type === 'tariff') { const w = P.at, t = w + P.amount, qd = x => 5 + at(spec, {}, 'D', 5) - x, qs = x => x - 5 + at(spec, {}, 'S', 5); return { 'tariff-revenue': P.amount * (qd(t) - qs(t)), dwl: tri(qs(t) - qs(w), P.amount) + tri(qd(w) - qd(t), P.amount), ps: qs(t) * (t - S0(0)) / 2 }[region]; }
   if (k === 'pc') {
     const p = cost(G, k), Pm = cross(aD, aS)[1], q = bigRoot(3 * p.c, -2 * p.b, p.a + at(spec, off, 'MC', 0) - Pm), A = ATCf(p, at(spec, off, 'MC', 0), at(spec, off, 'ATC', 0))(q);
     return { profit: (Pm - A) * q, loss: (A - Pm) * q }[region];
@@ -214,7 +216,7 @@ export function ownArea(G, spec, region) {
     const p = cost(G, k, spec.natural), pm = ownPoint(G, spec, off, 'profit-max'), al = ownPoint(G, spec, off, 'allocative'), A = ATCf(p, at(spec, off, 'MC', 0), at(spec, off, 'ATC', 0))(pm[0]);
     const Dm = x => 5 - (x - (k === 'monocomp' && spec.run === 'long' ? G.find(G.curves(spec, {}), 'D').at : aD)), MC = MCf(p, at(spec, off, 'MC', 0));
     let dwl = 0; const n = 400; for (let i = 0; i < n; i++) { const x = pm[0] + (al[0] - pm[0]) * (i + 0.5) / n; dwl += (Dm(x) - MC(x)) * (al[0] - pm[0]) / n; }
-    return { profit: (pm[1] - A) * pm[0], loss: (A - pm[1]) * pm[0], cs: tri(pm[0], Dm(0) - pm[1]), dwl }[region];
+    return { profit: (pm[1] - A) * pm[0], loss: (A - pm[1]) * pm[0], cs: tri(pm[0], Dm(0) - pm[1]), dwl, tr: pm[1] * pm[0], tc: A * pm[0] }[region];
   }
   if (k === 'monopsony') { const h = ownPoint(G, spec, off, 'hire'), c = ownPoint(G, spec, off, 'competitive'), mrpH = 5 + at(spec, off, 'MRP', 5) - h[0]; return { 'wage-bill': h[0] * h[1], dwl: tri(c[0] - h[0], mrpH - h[1]) }[region]; }
   if (k === 'externality') { const g = spec.ext.gap || 2; return { dwl: tri(g / 2, g) }[region]; }
@@ -289,7 +291,7 @@ export function recheck(p, ctx, w, data, errs = []) {
     }
     if (s.kind === 'choice' && /^check-/.test(s.key)) {
       const c = sc.check[+s.key.split('-')[1] - 1];
-      if (s.options[s.correct] !== GS.fill(c.options[c.correct || 0], p.words)) push(`${s.key}: the shuffled key is not the authored answer`);
+      if (![].concat(c.options[c.correct || 0]).map(x => GS.fill(x, p.words)).includes(s.options[s.correct])) push(`${s.key}: the shuffled key is not one of the authored answer's wordings`);
     }
   }
   return errs;
