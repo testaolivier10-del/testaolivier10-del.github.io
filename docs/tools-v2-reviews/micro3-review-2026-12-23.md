@@ -133,3 +133,90 @@ Record ids `game-lab:<context>:<step>` with every old step key (new: plan, end, 
 `graph-studio:<context>:<step>`; contexts unchanged except Lorenz losing its shade kind (its Gini shade stays in Draw
 it; a deep link to that kind falls back to a random kind). Explore plus Test yourself on both pages, "?" and Show me how
 present, feedback visible.
+
+## Recheck (2026-12-23)
+
+Head dc413aca5. Rechecked with my own scripts and a browser, plus the builder's tests and sweeps.
+
+**What was run.**
+- `node --test` on every apmicro tool test, including the micro3 depth test: 60 pass.
+- `build-apmicro --check` and `build-apmacro --check` both pass. The apmicro content check reports 0 failing.
+- The rest of the apmicro suite: 142 pass and 1 fails. The failure is `apmicro-build.test.mjs` test 5 ("the fixture
+  copies the real pages.json"), and it fails at the base cdae9a56d too. The fixture lacks `kit2` on six earlier tools,
+  so this branch did not cause it. Fix it where those tools were integrated: copy `microeconomics/data/pages.json` into
+  `scripts/test/fixtures/apmicro-data/pages.json`.
+- Sweeps at 390 and 1440, light and dark, all with 0 failures:
+  - Game lab: 128 states, 2,076 checks.
+  - Graph studio: 192 states, 2,864 checks.
+
+**Must fixes.**
+1. **Fine 20.** Done. The takeaway now reads "cheating adds nothing either way ... all four are weak Nash equilibria".
+   The between text is now written from the Nash set, and fines 15 and 25 still read right.
+2. **Deal and mover in the last sentence.** Done. In every context the caption names the deal and the cheating
+   strategy, for example "The firms agree to both play Wait (cheating is Release); nothing stops either firm from
+   cheating." The sequential caption names who moves first.
+3. **The `holds` step.** Done. I recomputed 2,800 problems, with 0 wrong keys and no slip that repeats the key's numbers.
+   - Every option now states two verdicts in two options, and each conclusion follows its own numbers.
+   - My consistency guesser drops to 25%, which is chance.
+   - A guesser that picks the option sharing the most case pairs (the four numbers of one case) with the other options
+     finds the key 41% of the time (remaining item 2).
+4. **Tree.** The labels no longer collide: I tested 4 contexts × 2 leaders at 390, 768 and 1440 with 0 overlaps. But
+   the tree is still drawn 320 px wide at 768 and 1440, and its labels are 8.7 px there (remaining item 1).
+5. **Reason steps.** I ran 1,500 draws of each scenario through `hits`, `hits2` and my own no-absolute and word-majority
+   guessers. All are now at or under 40%, except my word-majority guesser on `pc-loss` and `pc-loss-2` at 51% and 52%
+   (remaining item 3). `hits2` passes because its stop list removes the shared words.
+
+**Should fixes.**
+- Done:
+  - The drill matrix shows no underlines.
+  - Moves first now compares leading with following. I checked the numbers by hand: in Sale week Mega Mart gets 25
+    leading and 50 following, and Shop Hub gets 15 and 40. In Pick a standard the leader gets 50 against 40.
+  - The wordings are fixed.
+  - The `world-gain` slip now names both quantities; rank 2 is under 40% over 1,500 draws.
+  - The carried price line is gone from stacked panels (seen at 390), and the knob tags are gone (seen at 1440).
+  - The floors were re-measured; monopsony shade is now 286 / 18 / 4.
+  - Controls gained two causes. Monopoly gained five shift causes plus profit and total cost shade scenarios.
+- Not done, and my judgement:
+  - **Surplus starting offsets.** The reason is sound. The cells only approximate a triangle once its corners leave
+    the grid (12.0 against 12.5), so the hand-formula check would need a tolerance or the cell polygons. Accept for
+    now; it is logged in the brief.
+  - **No monopoly loss scenario.** Acceptable, not blocking. A monopoly loss (ATC above demand at the MR = MC
+    quantity) is a standard textbook case and a fair AP multiple choice graph, but the CED's free-response graphs
+    mostly ask for profit, deadweight loss and the regulated prices, which are all covered here. Keep it on the
+    owner log as a known gap. The later fix is a loss region in the monopoly areas, so that a scenario can start ATC a
+    few steps up.
+
+**`mic-grade.js` (the outcome point graded from the curves drawn).**
+- I graded 3,725 graph specs that grade an equilibrium (every micro question, FRQ and tool data file, plus generated
+  Graph studio specs). On each I tried every single-curve shift and dropped key shifts, 18,044 tries in all, and
+  compared the outcome point with the shift point.
+- The outcome point now passes with a wrong shift in two places only:
+  - The labor scenarios, when DL alone is shifted. This is the intended change.
+  - `questions/disequilibrium-changes.json`, where the key shifts D and S both right and the student shifts only one
+    of them. The price is not graded there, and quantity does rise in both cases, so the point is consistent with
+    the student's own graph. That matches how AP readers give consistency points, and the shift point is still
+    marked wrong.
+- No other course item changes. Macro uses its own grader, so it is not affected.
+
+**New content accuracy.**
+- The five monopoly causes are right: a cheaper substitute shifts D left, more buyers and a cheaper complement shift D
+  right, a wage rise shifts MC up, and a per-unit subsidy shifts MC down.
+- `mono-profit-shade`, `mono-tc-2`, the sugar tax (S left 3, with the revenue rectangle) and the local-farm subsidy
+  (S right 2, with the cost to the government) are right.
+- The reworded reason steps are right. One nit: msy-hire's "each more worker" should read "each extra worker".
+
+**Verdict: BLOCK. Three small items remain.**
+1. **The quiz tree is capped at 320 px.** The rule `mic-tools.css` `.cd-fig svg{max-width:320px}` overrides
+   `.gl-qtree{max-width:680px}`, so at 768 and 1440 the tree's labels are 8.7 px, under the 11 px floor. Fix: add
+   `.gl-qtree .glq-tree{max-width:none}` to `game-lab.css`, and add a font-size check (at least 11 px) to the sweep's
+   tree probe.
+2. **`holds`: the case-pair guesser finds the key 41% of the time.** The two swap slips and the cases-reversed slip
+   each reuse one or both of the key's case pairs, so the key's pairs recur. Fix in `genCartel` (`take`): allow at most
+   one slip per problem from {one case swapped, the other case swapped, both swapped, cases reversed}, and add this
+   guesser beside the consistency guesser in the depth test.
+3. **`pc-loss` and `pc-loss-2`: word majority (no stop list) finds the key 51%.** The two Yes options share
+   "price, covers, variable, fixed, cost", so the guesser narrows to them. Fix in `graph-studio.json`: give the No
+   options the same nouns with wrong reasons, for example "No, because the price covers its variable cost but not its
+   fixed cost, so it should shut down at once" and "No, because the price is below ATC, so it covers less than its
+   variable and fixed cost". Then rerun my guesser (`/tmp` script logic: words longer than 3 letters, no stop list)
+   or add that variant to `hits2`.
