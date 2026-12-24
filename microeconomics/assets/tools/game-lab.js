@@ -395,7 +395,7 @@
       var ph = g.ph, seq = st.tab === 'seq', cart = st.tab === 'cart';
       gPick.hidden = cart; gPick.style.left = '8px'; gPick.style.top = '6px';
       resetB.style.right = '8px'; resetB.style.top = '6px';
-      brB.forEach(function(b, p){ b.hidden = seq || cart; b.textContent = (ph ? short(names(p), true) : names(p)) + ': best replies'; b.setAttribute('aria-pressed', String(st.br[p] >= 1 || st.brCur && st.brCur.p === p));
+      brB.forEach(function(b, p){ b.hidden = seq || cart; b.textContent = (ph ? short(names(p), true) : names(p)) + ': best replies'; b.setAttribute('aria-pressed', String(!!(st.br[p] >= 1 || st.brCur && st.brCur.p === p)));
         if(seq || cart) return;
         if(ph){ b.style.left = p ? '' : '8px'; b.style.right = p ? '8px' : ''; b.style.top = g.brY + 'px'; b.style.width = ((g.W - 24) / 2) + 'px'; }
         else { var bl = g.bld[p]; b.style.left = (bl.x + 2) + 'px'; b.style.right = ''; b.style.top = (bl.y - 52) + 'px'; b.style.width = (bl.w - 4) + 'px'; } });
