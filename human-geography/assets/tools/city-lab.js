@@ -15,6 +15,7 @@
    TEST YOURSELF: ApHugTools.drill over generate() (record ids city-lab:<context>:<step>). */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApHugTools, M = window.ApHugMath;
   if(!T || !M || !M.cityLab || M.cityLab.stub) return;
   var CL = M.cityLab, fmtN = CL.fmtN;
@@ -181,15 +182,15 @@
       // the city seen from the side along one road out of its center: what is built at each distance (towers,
       // apartment blocks, houses, then farms), on the same distance axis as the graphs under it
       var top = g.city.y, gy = g.city.y + g.city.h, ch = g.city.h - 14;
-      o.push('<rect class="clx-sky" x="' + n1(a.x) + '" y="' + top + '" width="' + n1(a.x1 - a.x) + '" height="' + n1(gy - top) + '"/><rect class="clx-ground" x="' + n1(a.x) + '" y="' + n1(gy - 6) + '" width="' + n1(a.x1 - a.x) + '" height="6"/>');
+      o.push('<rect class="clx-sky" x="' + n1(a.x) + '" y="' + top + '" width="' + n1(a.x1 - a.x) + '" height="' + n1(gy - top) + '"/><rect class="clx-ground" x="' + n1(a.x) + '" y="' + n1(gy - 6) + '" width="' + n1(a.x1 - a.x) + '" height="6"/>'); o.splice(1, 0); o.push(EA.hills(a.x, a.x1, gy - 6, ch * 0.24));
       var stepKm = 30 / Math.max(40, Math.round((a.x1 - a.x) / 14)), bw = (a.x1 - a.x) * stepKm / a.km;
       for(var dd0 = 0; dd0 < a.km - 1e-9; dd0 += stepKm){
         var x0 = X(dd0), use = dd0 + stepKm / 2 > c.edge ? null : c.bands.filter(function(bd){ return dd0 + stepKm / 2 >= bd.from && dd0 + stepKm / 2 <= bd.to + 0.05; })[0], j = Math.round(dd0 / stepKm);
-        if(!use){ o.push('<rect class="clx-crop" x="' + n1(x0 + 1) + '" y="' + n1(gy - 10 - (j % 3)) + '" width="' + n1(bw - 2) + '" height="' + n1(4 + (j % 3)) + '"/>'); if(j % 9 === 4) o.push('<path class="clx-barn" d="M' + n1(x0) + ' ' + n1(gy - 6) + 'v-12l' + n1(bw / 2) + ' -7l' + n1(bw / 2) + ' 7v12z"/>'); continue; }
+        if(!use){ o.push('<rect class="clx-crop" x="' + n1(x0 + 1) + '" y="' + n1(gy - 10 - (j % 3)) + '" width="' + n1(bw - 2) + '" height="' + n1(4 + (j % 3)) + '"/>'); if(j % 9 === 4) o.push(EA.house(x0 + bw * 0.08, gy - 6, bw * 0.84, 10, { k: 0, roof: 7, bare: true })); continue; }
         var hh = use.id === 'core' ? ch * (0.62 + 0.3 * hal(j + 3, 2)) : use.id === 'flats' ? ch * (0.26 + 0.1 * hal(j + 3, 3)) : ch * 0.1;
-        if(use.id === 'houses') o.push(house(x0 + bw / 2, gy - 6 - bw * 0.3, Math.min(bw * 0.6, 9), 'clx-house'));
-        else { o.push('<rect class="' + (use.id === 'core' ? 'clx-tower' : 'clx-block') + '" x="' + n1(x0 + 1) + '" y="' + n1(gy - 6 - hh) + '" width="' + n1(bw - 2) + '" height="' + n1(hh) + '"/>');
-          for(var wy = gy - 14; wy > gy - 6 - hh + 6; wy -= 9) o.push('<rect class="clx-wn" x="' + n1(x0 + bw * 0.3) + '" y="' + n1(wy) + '" width="' + n1(bw * 0.4) + '" height="3"/>'); }
+        if(use.id === 'houses') o.push(EA.house(x0 + bw * 0.12, gy - 6, bw * 0.76, Math.min(9, bw * 0.55), { k: j, roof: Math.min(7, bw * 0.42), bare: bw < 13 }));
+        else { o.push('<rect class="' + (use.id === 'core' ? 'clx-tower' : 'clx-block') + '" x="' + n1(x0 + 0.5) + '" y="' + n1(gy - 6 - hh) + '" width="' + n1(bw - 1) + '" height="' + n1(hh) + '"/>' + EA.glyph.shade(x0 + bw * 0.78, gy - 6 - hh, bw * 0.22 - 0.5, hh) + EA.glyph.corn(x0, gy - 7 - hh, bw, 3));
+          var fl = Math.max(2, Math.floor((hh - 6) / 7)); for(var wy = 0; wy < fl; wy++) for(var wx = 0; wx < 2; wx++) o.push('<rect class="ea-win' + ((wy * 3 + wx + j) % 5 < 3 ? ' is-lit' : '') + '" x="' + n1(x0 + bw * (0.17 + wx * 0.34)) + '" y="' + n1(gy - 6 - hh + 5 + wy * 7) + '" width="' + n1(bw * 0.22) + '" height="3.6"/>'); }
       }
       // the bid-rent lines on the same distance axis, the winning edge thick
       var rp = g.rent, RY = function(v){ return rp.y + rp.h - rp.h * clamp(v, 0, 900) / 900; };
@@ -385,12 +386,15 @@
       o.push('<rect class="clx-sky" x="' + mp.x + '" y="' + mp.y + '" width="' + mp.w + '" height="' + (base - mp.y) + '" rx="12"/><rect class="clx-street" x="' + mp.x + '" y="' + base + '" width="' + mp.w + '" height="30"/>');
       for(var i = 0; i < n; i++){
         var x = mp.x + i * hw, h = s.hh[i], isShop = i === 8, hTop = top + (i % 3) * 10;
-        if(isShop){ o.push('<rect class="clx-shop' + (s.cafe ? ' is-cafe' : '') + '" x="' + n1(x + 4) + '" y="' + n1(hTop + 30) + '" width="' + n1(hw - 8) + '" height="' + n1(base - hTop - 30) + '"/><rect class="clx-awn' + (s.cafe ? ' is-cafe' : '') + '" x="' + n1(x + 2) + '" y="' + n1(hTop + 50) + '" width="' + n1(hw - 4) + '" height="12" rx="3"/>'); continue; }
-        o.push('<rect class="clx-row' + (h.fixed ? ' is-fixed' : '') + '" x="' + n1(x + 3) + '" y="' + n1(hTop) + '" width="' + n1(hw - 6) + '" height="' + n1(base - hTop) + '"/>');
-        for(var wy = 0; wy < 3; wy++) for(var wx = 0; wx < 2; wx++) o.push('<rect class="clx-win' + (h.fixed ? ' is-fixed' : '') + '" x="' + n1(x + hw * (0.22 + wx * 0.36)) + '" y="' + n1(hTop + 14 + wy * (base - hTop - 40) / 3) + '" width="' + n1(hw * 0.2) + '" height="' + n1((base - hTop - 40) / 3 * 0.55) + '"/>');
+        if(isShop){ o.push(EA.shop(x + 4, base, hw - 8, base - hTop - 30, { k: s.cafe ? 3 : 0, at: 0.2, awn: 0.12, cls: 'clx-shop' + (s.cafe ? ' is-cafe' : '') })); continue; }
+        // a row house: worn brick, or repaired and painted; three floors of windows and a door on the street
+        var rw = hw - 6, rh = base - hTop, rx0 = x + 3;
+        o.push('<rect class="clx-row' + (h.fixed ? ' is-fixed' : '') + '" x="' + n1(rx0) + '" y="' + n1(hTop) + '" width="' + n1(rw) + '" height="' + n1(rh) + '"/>' + (h.fixed ? '' : '<rect fill="url(#ea-bricks)" x="' + n1(rx0) + '" y="' + n1(hTop) + '" width="' + n1(rw) + '" height="' + n1(rh) + '"/>') + EA.glyph.shade(rx0 + rw * 0.88, hTop, rw * 0.12, rh) + EA.glyph.corn(rx0 - 1.5, hTop - 1, rw + 3, Math.max(4, rh * 0.03)) + EA.glyph.base(rx0, base - 5, rw, 5));
+        for(var wy = 0; wy < 3; wy++) for(var wx = 0; wx < 2; wx++){ if(wy === 2 && wx === 1) continue; o.push(EA.win(rx0 + rw * (0.14 + wx * 0.42), hTop + rh * (0.1 + wy * 0.29), rw * 0.28, rh * 0.17, !h.left || h.fixed)); }
+        o.push(EA.door(rx0 + rw * 0.57, base, rw * 0.26, Math.min(rh * 0.3, rw * 0.62), 'is-' + (h.fixed ? 1 : 0)));
         // the household living there: long-time (a round head) or newcomers (a square mark)
         var px = x + hw / 2, py = base + 14;
-        o.push(h.left ? '<g class="clx-new-h"><rect x="' + n1(px - 4) + '" y="' + n1(py - 13) + '" width="8" height="8"/><path d="M' + n1(px - 6) + ' ' + n1(py + 8) + 'V' + n1(py - 2) + 'H' + n1(px + 6) + 'V' + n1(py + 8) + 'Z"/></g>' : '<g class="clx-old-h"><circle cx="' + n1(px) + '" cy="' + n1(py - 9) + '" r="4.5"/><path d="M' + n1(px - 6) + ' ' + n1(py + 8) + 'Q' + n1(px) + ' ' + n1(py - 6) + ' ' + n1(px + 6) + ' ' + n1(py + 8) + 'Z"/></g>');
+        var nh = f.pill ? Math.min(34, hw * 0.5) : 30; o.push('<g class="' + (h.left ? 'clx-new-h' : 'clx-old-h') + '">' + EA.person(px - nh * 0.2, py + 12, nh, h.left ? i + 11 : i, { state: true }) + EA.person(px + nh * 0.3, py + 13, nh * 0.9, h.left ? i + 14 : i + 3, { state: true }) + '</g>');
       }
       // the rent meter: a bar that rises with the rent index
       var bw = Math.min(160, mp.w * 0.3), bh = 12, rx = mp.x + mp.w - bw - 16, ry = mp.y + 16, fr = clamp((s.rent - 100) / 120, 0, 1);
@@ -413,7 +417,7 @@
       var hillY = function(u){ return base - mp.h * (0.08 + 0.62 * u); }, X0 = mp.x + mp.w * 0.28;
       o.push('<rect class="clx-sky" x="' + mp.x + '" y="' + mp.y + '" width="' + mp.w + '" height="' + mp.h + '" rx="12"/>');
       // the city at the left, the hillside rising to the right
-      for(var b = 0; b < 7; b++){ var bx = mp.x + 10 + b * (mp.w * 0.24 / 7), bh = mp.h * (0.25 + ((b * 7) % 5) * 0.08); o.push('<rect class="clx-ctower" x="' + n1(bx) + '" y="' + n1(base - bh) + '" width="' + n1(mp.w * 0.24 / 7 - 4) + '" height="' + n1(bh) + '"/>'); }
+      for(var b = 0; b < 7; b++){ var bx = mp.x + 10 + b * (mp.w * 0.24 / 7), bh = mp.h * (0.25 + ((b * 7) % 5) * 0.08); o.push(EA.office(bx, base, mp.w * 0.24 / 7 - 4, bh, { k: b % 2 ? 2 : 0, rows: Math.max(3, Math.round(bh / 14)), cols: 3, lit: (b * 7) % 17 + 6 })); }
       o.push('<path class="clx-hill" d="M' + n1(X0) + ' ' + n1(base) + 'L' + n1(X0) + ' ' + n1(hillY(0)) + 'Q' + n1(X0 + (mp.x + mp.w - X0) * 0.5) + ' ' + n1(hillY(0.2)) + ' ' + n1(mp.x + mp.w) + ' ' + n1(hillY(1)) + 'V' + n1(base) + 'Z"/>');
       var ys = function(u){ var t = (u), xx = X0 + (mp.x + mp.w - X0) * t; var a = hillY(0), c = hillY(0.2), e = hillY(1); var y = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * e; return [xx, y]; };
       if(s.paths){ var pp = []; for(var u = 0.02; u <= 0.98; u += 0.04){ var q = ys(u); pp.push(n1(q[0]) + ' ' + n1(q[1] + 14 + 11 * Math.sin(u * 20))); /* always on the hillside, never up in the sky */ } o.push('<path class="clx-path" d="M' + pp.join('L') + '"/>'); }

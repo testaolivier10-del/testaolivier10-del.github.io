@@ -13,6 +13,7 @@
    figure from the problem's own numbers. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApEnvTools, M = window.ApEnvMath;
   if(!T || !M || !M.climateChange) return;
   var K = M.climateChange, esc = T.esc;
@@ -309,8 +310,8 @@
         '<linearGradient id="ccv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ccv-sky0"/><stop offset="1" class="ccv-sky1"/></linearGradient>' +
         '<linearGradient id="ccv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ccv-sea0"/><stop offset="1" class="ccv-sea1"/></linearGradient>' +
         '<radialGradient id="ccv-sunG"><stop offset="0" class="ccv-sun0"/><stop offset="1" class="ccv-sun1"/></radialGradient>' +
-        '<g id="ccv-house"><path class="ccv-wall" d="M-14 0 V-18 H14 V0 Z"/><path class="ccv-roof" d="M-17 -18 L0 -31 L17 -18 Z"/><rect class="ccv-win" x="-9" y="-13" width="6" height="6"/><rect class="ccv-door" x="3" y="-11" width="6" height="11"/></g>' +
-        '<g id="ccv-tree"><rect class="ccv-trunk" x="-2" y="-12" width="4" height="12"/><circle class="ccv-crown" cx="0" cy="-19" r="10"/></g>';
+        '<g id="ccv-house">' + EA.house(-14, 0, 28, 19, { k: 0, roof: 13 }) + '</g>' +
+        '<g id="ccv-tree">' + EA.tree(0, 0, 32) + '</g>';
     }
 
     /* ---------------------------------------------------- controls on the picture */

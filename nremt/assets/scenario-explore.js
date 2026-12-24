@@ -744,7 +744,7 @@
       // a wide stage whose picture is taller than wide (about 1024 px) is framed as a phone is: the monitor across the
       // top, a lying patient head up and as large as the picture allows (never a strip on an empty floor)
       var land = wide && H < W * 0.95;
-      var mw = land ? clamp(W * 0.34, 270, 330) : W - (wide ? 24 : 16), mh = land ? 170 : wide ? 150 : 104;
+      var mw = land ? clamp(W * 0.36, 290, 340) : W - (wide ? 24 : 16), mh = land ? 170 : wide ? 150 : 104;
       g.mon = { x: W - mw - 12, y: 12, w: mw, h: mh };
       var area = land ? (g.view !== 'up' ? { x: 16, y: mh + 30, w: W - 32, h: H - mh - 38 } : { x: 8, y: 8, w: W - mw - 40, h: H - 8 })
         : { x: 8, y: mh + 24, w: W - 16, h: H - mh - 28 };

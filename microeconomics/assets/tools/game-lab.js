@@ -22,6 +22,7 @@
    tries recorded as "game-lab:<context>:<step>" (the old step keys kept); ?seed= and #quiz as before. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, X = window.ApMicroMatrix;
   if(!T || !M || !M.gameLab || M.gameLab.stub || !X) return;
   var GL = M.gameLab, esc = T.esc;
@@ -174,7 +175,7 @@
       if(half){ y -= pitch / 2; o += '<rect class="' + cls + ' is-half" x="' + f1(cx - w / 2) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(pitch / 2 + 1) + '" rx="' + f1(pitch / 4 + 0.5) + '"/>'; }
       return { svg: o, top: y };
     }
-    function person(x, y, s, cls){ return '<g class="glx-pp ' + cls + '"><circle cx="' + f1(x) + '" cy="' + f1(y - s * 2.3) + '" r="' + f1(s * 0.55) + '"/><path d="M' + f1(x - s * 0.62) + ' ' + f1(y) + 'L' + f1(x - s * 0.5) + ' ' + f1(y - s * 1.5) + 'Q' + f1(x) + ' ' + f1(y - s * 1.95) + ' ' + f1(x + s * 0.5) + ' ' + f1(y - s * 1.5) + 'L' + f1(x + s * 0.62) + ' ' + f1(y) + 'Z"/></g>'; }
+    function person(x, y, s, cls, i){ return EA.person(x, y, s * 4.2, i || 0, { shirt: cls === 'is-b' ? 2 : 1 }); }
     function building(b, p, g, kind){
       var c = p ? 'is-b' : 'is-a', o = '', x = b.x, y = b.y, w = b.w, h = b.h;
       if(kind === 'cement'){
@@ -184,12 +185,14 @@
         o += '<rect class="glx-bld ' + c + '" x="' + f1(x) + '" y="' + f1(y + h * 0.12) + '" width="' + f1(w) + '" height="' + f1(h * 0.88) + '" rx="3"/>';
         o += '<path class="glx-roof ' + c + '" d="M' + f1(x - 4) + ' ' + f1(y + h * 0.14) + 'L' + f1(x + w / 2) + ' ' + f1(y) + 'L' + f1(x + w + 4) + ' ' + f1(y + h * 0.14) + 'Z"/>';
       }
+      var bx2 = kind === 'cement' ? w * 0.66 : w, by2 = y + h * (kind === 'cement' ? 0.35 : 0.14);
+      o += EA.glyph.shade(x + bx2 * 0.84, by2, bx2 * 0.16, y + h - by2) + EA.glyph.corn(x - 2, by2 - 1, bx2 + 4, Math.max(3, h * 0.02)) + EA.glyph.base(x, y + h - 6, bx2, 6);
       if(!b.small){
         var rows = Math.max(1, Math.floor((h * 0.5) / 30));
-        for(var r = 0; r < rows; r++) for(var k = 0; k < 2; k++) o += '<rect class="glx-win" x="' + f1(x + w * (0.14 + k * 0.4) * (kind === 'cement' ? 0.66 : 1)) + '" y="' + f1(y + h * 0.42 + r * 30) + '" width="' + f1(w * 0.26 * (kind === 'cement' ? 0.66 : 1)) + '" height="18" rx="2"/>';
+        for(var r = 0; r < rows; r++) for(var k = 0; k < 3; k++) if(y + h * 0.36 + r * 30 + 20 < y + h - 52) o += EA.win(x + w * (0.11 + k * 0.29) * (kind === 'cement' ? 0.66 : 1), y + h * 0.36 + r * 30, w * 0.2 * (kind === 'cement' ? 0.66 : 1), 19, (r * 3 + k + p) % 4 !== 1);
         var dx = x + (kind === 'cement' ? w * 0.2 : w * 0.38), dw = w * 0.24;
-        o += '<rect class="glx-door" x="' + f1(dx) + '" y="' + f1(y + h - 46) + '" width="' + f1(dw) + '" height="46" rx="3"/>';
-        o += person(dx + dw / 2, y + h, 8, c);
+        o += EA.door(dx, y + h, dw, 46, 'is-' + (p ? 0 : 1));
+        o += person(dx + dw / 2 + (p ? -1 : 1) * dw * 1.15, y + h + 3, 11.5, c, p + 1);
         var sw = Math.min(w - 8, tw(names(p), 13) + 18);
         o += '<rect class="glx-sign ' + c + '" x="' + f1(x + w / 2 - sw / 2) + '" y="' + f1(y + h * 0.18) + '" width="' + f1(sw) + '" height="24" rx="6"/>' + tx(x + w / 2, y + h * 0.18 + 16.5, names(p), 'glx-signt', 'middle', 13);
       } else {
@@ -246,7 +249,7 @@
     function backdrop(g){
       var W = g.W, H = g.H, o = '', ground = H - 14;
       o += '<rect class="glx-sky" x="0" y="0" width="' + W + '" height="' + H + '" rx="12"/>';
-      o += '<path class="glx-hill" d="M0 ' + f1(ground) + 'V' + f1(ground - H * 0.22) + 'Q' + f1(W * 0.3) + ' ' + f1(ground - H * 0.34) + ' ' + f1(W * 0.55) + ' ' + f1(ground - H * 0.2) + 'T' + W + ' ' + f1(ground - H * 0.26) + 'V' + f1(ground) + 'Z"/>';
+      o += EA.cloud(W * 0.24, 66, 9) + EA.cloud(W * 0.8, 84, 11) + EA.hills(0, W, ground, H * 0.24);
       o += '<rect class="glx-street" x="0" y="' + f1(ground) + '" width="' + W + '" height="14"/>';
       return o;
     }

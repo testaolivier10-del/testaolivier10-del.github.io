@@ -7,6 +7,7 @@
    pyramids are drawn by ApHugPlot (kind pyramid), the transition chart here (transSvg). */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApHugTools, M = window.ApHugMath, P = window.ApHugPlot;
   if(!T || !M || !M.populationLab) return;
   var A = M.populationLab, nf = A.nf;
@@ -253,8 +254,9 @@
       var gy = t.y1 - f.small - 14;
       o.push('<rect class="plx-sky" x="' + r1(t.x0) + '" y="' + r1(t.y0) + '" width="' + r1(t.x1 - t.x0) + '" height="' + r1(gy - t.y0) + '" rx="10"/><rect class="plx-ground" x="' + r1(t.x0) + '" y="' + r1(gy) + '" width="' + r1(t.x1 - t.x0) + '" height="' + r1(t.y1 - gy) + '" rx="6"/>');
       var cw = (t.x1 - t.x0) / 3; EL.slots = { young: [], work: [], old: [] }; EL.townGy = gy;
+      o.splice(1, 0); o.push(EA.hills(t.x0, t.x1, gy, (gy - t.y0) * 0.3));
       o.push('<circle class="plx-sun" cx="' + r1(t.x1 - 26) + '" cy="' + r1(t.y0 + 24) + '" r="12"/>');
-      for(var tr = 0; tr < 7; tr++){ var txx = t.x0 + 6 + (t.x1 - t.x0 - 12) * (tr + 0.5) / 7, th = g.phone ? 9 : 13; o.push('<path class="plx-tree" d="M' + r1(txx - th * 0.6) + ' ' + r1(gy + th * 0.9) + ' L' + r1(txx) + ' ' + r1(gy - th * 0.2) + ' L' + r1(txx + th * 0.6) + ' ' + r1(gy + th * 0.9) + ' Z"/>'); }
+      for(var tr = 0; tr < 7; tr++){ var txx = t.x0 + 6 + (t.x1 - t.x0 - 12) * (tr + 0.5) / 7, th = g.phone ? 9 : 13; o.push(EA.tree(txx, gy + 3, th * 1.9, tr)); }
       gBg.insertAdjacentHTML('beforeend', o.join(''));
       var gT = mk('g', 'plx-town'); gMid.appendChild(gT);
       [['young', 'Schools'], ['work', 'Workplaces'], ['old', 'Care homes']].forEach(function(c, ci){
@@ -265,9 +267,11 @@
       });
     }
     function building(k, x, y, w, h){
-      if(k === 'young') return '<rect class="plx-bw" x="' + r1(x) + '" y="' + r1(y - h * 0.8) + '" width="' + r1(w) + '" height="' + r1(h * 0.8) + '" rx="2"/><path class="plx-broof" d="M' + r1(x - 2) + ' ' + r1(y - h * 0.8) + ' L' + r1(x + w / 2) + ' ' + r1(y - h) + ' L' + r1(x + w + 2) + ' ' + r1(y - h * 0.8) + ' Z"/><rect class="plx-win" x="' + r1(x + w * 0.38) + '" y="' + r1(y - h * 0.34) + '" width="' + r1(w * 0.24) + '" height="' + r1(h * 0.34) + '"/><circle class="plx-bell" cx="' + r1(x + w / 2) + '" cy="' + r1(y - h * 0.62) + '" r="' + r1(w * 0.1) + '"/>';
-      if(k === 'work') return '<rect class="plx-bw" x="' + r1(x) + '" y="' + r1(y - h) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="2"/>' + [0.2, 0.45, 0.7].map(function(fy){ return '<rect class="plx-win" x="' + r1(x + w * 0.18) + '" y="' + r1(y - h + h * fy) + '" width="' + r1(w * 0.64) + '" height="' + r1(h * 0.12) + '"/>'; }).join('');
-      return '<rect class="plx-bw" x="' + r1(x) + '" y="' + r1(y - h * 0.72) + '" width="' + r1(w) + '" height="' + r1(h * 0.72) + '" rx="3"/><path class="plx-broof" d="M' + r1(x - 2) + ' ' + r1(y - h * 0.72) + ' Q' + r1(x + w / 2) + ' ' + r1(y - h * 1.02) + ' ' + r1(x + w + 2) + ' ' + r1(y - h * 0.72) + ' Z"/><path class="plx-cross" d="M' + r1(x + w / 2) + ' ' + r1(y - h * 0.58) + ' v' + r1(h * 0.3) + ' M' + r1(x + w / 2 - h * 0.15) + ' ' + r1(y - h * 0.43) + ' h' + r1(h * 0.3) + '"/>';
+      var X = function(c, a, b, cw, ch){ return '<rect class="' + c + '" x="' + r1(a) + '" y="' + r1(b) + '" width="' + r1(cw) + '" height="' + r1(ch) + '"/>'; };
+      // a school: brick, a gable with its bell, tall windows; a workplace: an office block; a care home: a low house with its cross
+      if(k === 'young') return EA.house(x + w * 0.3, y, w * 0.4, h * 0.72, { k: 3, roof: h * 0.26, bare: true }) + X('plx-bw', x, y - h * 0.56, w, h * 0.56) + EA.glyph.corn(x - 1, y - h * 0.58, w + 2, h * 0.05) + EA.win(x + w * 0.08, y - h * 0.42, w * 0.17, h * 0.22, true) + EA.win(x + w * 0.75, y - h * 0.42, w * 0.17, h * 0.22, true) + EA.door(x + w * 0.38, y, w * 0.24, h * 0.36, 'is-1') + '<circle class="ea-seal" cx="' + r1(x + w / 2) + '" cy="' + r1(y - h * 0.78) + '" r="' + r1(w * 0.075) + '"/>';
+      if(k === 'work') return EA.office(x + w * 0.08, y, w * 0.84, h, { k: 0, rows: 5, cols: 3, lit: 9 });
+      return EA.house(x, y, w, h * 0.56, { k: 4, roof: h * 0.3, bare: true }) + X('plx-bw', x, y - h * 0.56, w, h * 0.56) + EA.win(x + w * 0.09, y - h * 0.4, w * 0.18, h * 0.18, true) + EA.win(x + w * 0.73, y - h * 0.4, w * 0.18, h * 0.18, true) + '<rect class="ea-white" x="' + r1(x + w * 0.34) + '" y="' + r1(y - h * 0.5) + '" width="' + r1(w * 0.32) + '" height="' + r1(w * 0.32) + '" rx="2"/><path class="plx-cross" d="M' + r1(x + w / 2) + ' ' + r1(y - h * 0.5 + w * 0.05) + 'v' + r1(w * 0.22) + 'M' + r1(x + w * 0.39) + ' ' + r1(y - h * 0.5 + w * 0.16) + 'h' + r1(w * 0.22) + '"/>';
     }
     function paintTown(sh){
       var c = counts(sh);
@@ -303,9 +307,9 @@
     function scenery(k, x, y, s){
       var o = '<g class="plx-scen">';
       if(k === 1) o += '<path class="plx-hut" d="M' + r1(x - s * 0.9) + ' ' + r1(y) + ' l' + r1(s * 0.3) + ' ' + r1(-s * 0.4) + ' l' + r1(s * 0.3) + ' ' + r1(s * 0.4) + ' Z M' + r1(x + s * 0.2) + ' ' + r1(y) + ' l' + r1(s * 0.3) + ' ' + r1(-s * 0.45) + ' l' + r1(s * 0.3) + ' ' + r1(s * 0.45) + ' Z"/>';
-      else if(k === 2) o += '<rect class="plx-house" x="' + r1(x - s * 0.9) + '" y="' + r1(y - s * 0.4) + '" width="' + r1(s * 0.6) + '" height="' + r1(s * 0.4) + '"/><rect class="plx-clinic" x="' + r1(x + s * 0.1) + '" y="' + r1(y - s * 0.5) + '" width="' + r1(s * 0.7) + '" height="' + r1(s * 0.5) + '"/><path class="plx-cross2" d="M' + r1(x + s * 0.45) + ' ' + r1(y - s * 0.42) + ' v' + r1(s * 0.32) + ' M' + r1(x + s * 0.29) + ' ' + r1(y - s * 0.26) + ' h' + r1(s * 0.32) + '"/>';
-      else if(k === 3) o += '<rect class="plx-house" x="' + r1(x - s * 0.9) + '" y="' + r1(y - s * 0.45) + '" width="' + r1(s * 0.5) + '" height="' + r1(s * 0.45) + '"/><rect class="plx-fac" x="' + r1(x - s * 0.2) + '" y="' + r1(y - s * 0.5) + '" width="' + r1(s * 0.9) + '" height="' + r1(s * 0.5) + '"/><rect class="plx-fac" x="' + r1(x + s * 0.5) + '" y="' + r1(y - s * 0.95) + '" width="' + r1(s * 0.12) + '" height="' + r1(s * 0.45) + '"/>';
-      else { var n = k === 4 ? 3 : 4; for(var i = 0; i < n; i++){ var hh = s * (k === 4 ? 0.6 + 0.2 * (i % 2) : 0.9 + 0.35 * ((i + 1) % 3) / 2); o += '<rect class="plx-tower" x="' + r1(x - s + i * s * 2 / n) + '" y="' + r1(y - hh) + '" width="' + r1(s * 2 / n - 3) + '" height="' + r1(hh) + '"/>'; } }
+      else if(k === 2) o += EA.house(x - s * 0.95, y, s * 0.55, s * 0.36, { k: 0 }) + EA.house(x - s * 0.3, y, s * 0.42, s * 0.3, { k: 1 }) + '<rect class="plx-clinic" x="' + r1(x + s * 0.25) + '" y="' + r1(y - s * 0.5) + '" width="' + r1(s * 0.7) + '" height="' + r1(s * 0.5) + '"/><path class="plx-cross2" d="M' + r1(x + s * 0.6) + ' ' + r1(y - s * 0.42) + ' v' + r1(s * 0.32) + ' M' + r1(x + s * 0.44) + ' ' + r1(y - s * 0.26) + ' h' + r1(s * 0.32) + '"/>';
+      else if(k === 3) o += EA.house(x - s * 0.95, y, s * 0.5, s * 0.36, { k: 2 }) + EA.factory(x - s * 0.3, y, s * 1.2, s * 0.66, { stacks: [[0.72, 0.5]], cols: 3, rows: 1, lit: 3, part: 0.8 });
+      else { var n = k === 4 ? 3 : 4; for(var i = 0; i < n; i++){ var hh = s * (k === 4 ? 0.6 + 0.2 * (i % 2) : 0.9 + 0.35 * ((i + 1) % 3) / 2); o += EA.office(x - s + i * s * 2 / n, y, s * 2 / n - 3, hh, { k: i % 2 ? 2 : 0, rows: Math.max(3, Math.round(hh / 9)), cols: 2, lit: 5 + i }); } }
       return o + '</g>';
     }
     function paintTrans(){

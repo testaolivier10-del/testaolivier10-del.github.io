@@ -13,6 +13,7 @@
    drawn from each problem's own numbers. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApEnvTools, M = window.ApEnvMath;
   if(!T || !M || !M.airPollution) return;
   var A = M.airPollution, esc = T.esc;
@@ -213,7 +214,7 @@
       b.push('<path class="apv-hill" d="' + hp.left + '"/><path class="apv-hill" d="' + hp.right + '"/>');
       // the city: buildings between the hills
       var bx0 = W * 0.27, bx1 = W * 0.73, n = g.phone ? 9 : 14;
-      for(var i = 0; i < n; i++){ var bw = (bx1 - bx0) / n, x = bx0 + i * bw, hh = (g.phone ? 26 : 34) + hash(i, 2) * (g.phone ? 36 : 60); b.push('<rect class="apv-bld" x="' + r1(x + 1) + '" y="' + r1(g.ground - hh) + '" width="' + r1(bw - 2) + '" height="' + r1(hh) + '"/>'); for(var k = 0; k < Math.floor(hh / 12); k++) b.push('<rect class="apv-win" x="' + r1(x + bw * 0.3) + '" y="' + r1(g.ground - hh + 5 + k * 12) + '" width="' + r1(bw * 0.4) + '" height="4"/>'); }
+      for(var i = 0; i < n; i++){ var bw = (bx1 - bx0) / n, x = bx0 + i * bw, hh = (g.phone ? 26 : 34) + hash(i, 2) * (g.phone ? 36 : 60); var fl = Math.max(2, Math.round(hh / 11)); b.push(hash(i, 7) > 0.8 && hh < 60 ? EA.house(x + 2, g.ground, bw - 4, Math.min(hh, bw * 0.62), { k: i }) : EA.office(x + 1, g.ground, bw - 2, hh, { k: i, rows: fl, cols: bw > 26 ? 4 : 2, lit: Math.round(fl * (bw > 26 ? 4 : 2) * (0.25 + 0.5 * hash(i, 4))) })); }
       // the highway on the valley floor
       b.push('<rect class="apv-road" x="0" y="' + r1(g.ground) + '" width="' + W + '" height="' + r1(g.phone ? 20 : 24) + '"/><line class="apv-lane" x1="0" x2="' + W + '" y1="' + r1(g.ground + (g.phone ? 10 : 12)) + '" y2="' + r1(g.ground + (g.phone ? 10 : 12)) + '"/>');
       b.push('<rect class="apv-soil" x="0" y="' + r1(g.ground + (g.phone ? 20 : 24)) + '" width="' + W + '" height="' + r1(g.strip.y - g.ground - 10) + '"/>');
@@ -261,7 +262,7 @@
       g.drawnN = n; g.frac = frac; g.ppb = ppb;
       // cars on the road: as many as the traffic at that hour
       var cn = Math.round(A.trafficAt(h) * st.cars * (g.phone ? 7 : 12)), cs = [];
-      for(var c = 0; c < cn; c++){ var cx = g.W * (0.04 + 0.92 * hash(c, 5)), lane = c % 2, cy = g.ground + (lane ? (g.phone ? 14 : 17) : (g.phone ? 5 : 6)); cs.push('<g class="apv-car" transform="translate(' + r1(cx) + ' ' + r1(cy) + ')"><rect x="-9" y="-4" width="18" height="7" rx="2.5" class="apv-cb is-' + (c % 3) + '"/><rect x="-5" y="-7" width="9" height="4" rx="1.5" class="apv-cw"/></g>'); }
+      for(var c = 0; c < cn; c++){ var cx = g.W * (0.04 + 0.92 * hash(c, 5)), lane = c % 2, cy = g.ground + (lane ? (g.phone ? 14 : 17) : (g.phone ? 5 : 6)); cs.push('<g class="apv-car" transform="translate(' + r1(cx) + ' ' + r1(cy) + ')">' + EA.car(-11, 3, 22, c) + '</g>'); }
       EL.cars.innerHTML = cs.join(''); g.carsN = cn;
       // the sun (or below the hills at night) under the knob
       var sp = sunXY(h), up = s > 0;
@@ -312,7 +313,7 @@
       out.push('<path class="apv-hill" d="M0 ' + r1(L.y0 - 30) + ' Q' + r1(W * 0.2) + ' ' + r1(L.y0 - 90) + ' ' + r1(W * 0.42) + ' ' + r1(L.y0 - 20) + ' T' + r1(W) + ' ' + r1(L.y0 - 40) + ' V' + H + ' H0 Z"/>');
       var px = g.phone ? W * 0.18 : W * 0.12, py = L.y0 - (g.phone ? 40 : 30), sw = g.phone ? 9 : 12, sh = g.phone ? 70 : 96;
       g.stack = [px + (g.phone ? 26 : 36), py - sh];
-      out.push('<rect class="apv-pbld" x="' + r1(px - (g.phone ? 30 : 42)) + '" y="' + r1(py - (g.phone ? 26 : 34)) + '" width="' + r1(g.phone ? 60 : 84) + '" height="' + r1(g.phone ? 26 : 34) + '" rx="3"/><rect class="apv-pstack" x="' + r1(g.stack[0] - sw / 2) + '" y="' + r1(g.stack[1]) + '" width="' + sw + '" height="' + r1(sh) + '"/>');
+      var pbw = g.phone ? 60 : 88, pbh = g.phone ? 32 : 46; out.push('<path class="ea-chim" d="M' + r1(g.stack[0] - sw * 0.7) + ' ' + r1(py) + 'L' + r1(g.stack[0] - sw / 2) + ' ' + r1(g.stack[1]) + 'h' + sw + 'L' + r1(g.stack[0] + sw * 0.7) + ' ' + r1(py) + 'z"/><rect class="ea-chimb" x="' + r1(g.stack[0] - sw * 0.52) + '" y="' + r1(g.stack[1] + 6) + '" width="' + r1(sw * 1.04) + '" height="5"/><rect class="ea-chimb" x="' + r1(g.stack[0] - sw * 0.55) + '" y="' + r1(g.stack[1] + 17) + '" width="' + r1(sw * 1.1) + '" height="5"/>' + EA.factory(px - pbw / 2 - (g.phone ? 4 : 8), py, pbw * 0.86, pbh, { cols: 4, rows: 1, lit: 4, part: 0.8 }));
       out.push(T_(px, py + f.small + 6, 'Coal power plant', 'apv-plantn', 'middle', f.small));
       // the rock under the lake: limestone (layered) or granite (speckled)
       var rk = [L.x0, L.y1 - 6, L.x1 - L.x0, H - L.y1 + 6];

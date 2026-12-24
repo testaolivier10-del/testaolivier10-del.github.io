@@ -19,6 +19,7 @@
    elasticity-lab:<context>:<step>. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, E = M && M.elasticityLab, G = window.ApMicroGraph, C = window.ApMicroCalc;
   var app = document.getElementById('app');
   if(!T || !E || !G || !app) return;
@@ -384,6 +385,7 @@
       var gy = bot - (ph ? 10 : 18);
       s += '<rect class="elx-sky" x="' + D.r1(C.x0) + '" y="' + D.r1(top) + '" width="' + D.r1(W) + '" height="' + D.r1(gy - top) + '" rx="12"/>';
       s += '<rect class="elx-walk" x="' + D.r1(C.x0) + '" y="' + D.r1(gy) + '" width="' + D.r1(W) + '" height="' + D.r1(bot - gy) + '"/>';
+      s += EA.hills(C.x0, C.x1, gy, (gy - top) * 0.26) + (ph ? '' : EA.cloud(C.x0 + W * 0.26, top + 52, 9));
       // the theater front at the right of the picture: a marquee with the price board, the ticket window
       var tw0 = W * (ph ? 0.36 : 0.42), tx = C.x1 - tw0 - 4, th = (gy - top) * 0.9, ty = gy - th;
       s += '<rect class="elx-front" x="' + D.r1(tx) + '" y="' + D.r1(ty) + '" width="' + D.r1(tw0) + '" height="' + D.r1(th) + '" rx="4"/>';
@@ -392,11 +394,12 @@
       for(var b = 0; b < 9; b++) s += '<circle class="elx-bulb" cx="' + D.r1(tx + (b + 0.5) * tw0 / 9) + '" cy="' + D.r1(ty + 9) + '" r="1.8"/>';
       s += D.text(tx + tw0 / 2, ty + 6 + mh / 2 + fs * 0.38, 'Tickets $' + Math.round(pb), { cls: 'elx-board', anchor: 'middle', fs: fs, w: 900 }, B);
       var wx = tx + tw0 * 0.22, ww = tw0 * 0.56, wy = ty + mh + 14, wh = Math.min(th * 0.34, 70);
-      s += '<rect class="elx-window" x="' + D.r1(wx) + '" y="' + D.r1(wy) + '" width="' + D.r1(ww) + '" height="' + D.r1(wh) + '" rx="6"/><circle class="elx-clerk" cx="' + D.r1(wx + ww / 2) + '" cy="' + D.r1(wy + wh * 0.45) + '" r="' + D.r1(wh * 0.16) + '"/><path class="elx-clerk" d="M' + D.r1(wx + ww / 2 - wh * 0.28) + ' ' + D.r1(wy + wh) + 'a' + D.r1(wh * 0.28) + ' ' + D.r1(wh * 0.3) + ' 0 0 1 ' + D.r1(wh * 0.56) + ' 0z"/>';
+      s += '<rect class="elx-window" x="' + D.r1(wx) + '" y="' + D.r1(wy) + '" width="' + D.r1(ww) + '" height="' + D.r1(wh) + '" rx="6"/><svg x="' + D.r1(wx + 2) + '" y="' + D.r1(wy + 2) + '" width="' + D.r1(ww - 4) + '" height="' + D.r1(wh - 4) + '">' + EA.person((ww - 4) / 2, wh * 1.72, wh * 1.55, 8, { noshadow: true }) + '</svg><rect class="ea-corn" x="' + D.r1(wx - 5) + '" y="' + D.r1(wy + wh - 1) + '" width="' + D.r1(ww + 10) + '" height="' + (ph ? 4 : 7) + '" rx="2"/>';
       // the queue: one person for every 5 tickets sold at the price now (B)
-      var people = Math.round(qOf(pb) / 5), pk = ph ? 0.78 : 1.3, step = Math.min(10.5 * pk, (tx - C.x0 - 14) / Math.max(1, people));
-      for(var i = 0; i < people; i++){ var x = tx - 8 - i * step, y = gy + 1; s += '<g class="elx-person' + (i % 3 === 1 ? ' is-b' : i % 3 === 2 ? ' is-c' : '') + '"><circle cx="' + D.r1(x) + '" cy="' + D.r1(y - 15 * pk) + '" r="' + D.r1(3.3 * pk) + '"/><path d="M' + D.r1(x - 3.6 * pk) + ' ' + D.r1(y) + 'v' + D.r1(-7.5 * pk) + 'a' + D.r1(3.6 * pk) + ' ' + D.r1(3.6 * pk) + ' 0 0 1 ' + D.r1(7.2 * pk) + ' 0v' + D.r1(7.5 * pk) + 'z"/></g>'; }
-      s += D.text(C.x0 + 10, gy - 30 * pk - 6, people + (people === 1 ? ' person: 5 tickets' : ' people: ' + people * 5 + ' tickets'), { cls: 'elx-qtext', fs: ph ? 12 : 13 }, B);
+      var people = Math.round(qOf(pb) / 5), pk = ph ? 0.78 : 1.3, ph0 = ph ? 25 : clampH((gy - top) * 0.24), step = Math.min(ph0 * 0.44, (tx - C.x0 - 14) / Math.max(1, people));
+      function clampH(v){ return Math.max(34, Math.min(66, v)); }
+      for(var i = 0; i < people; i++){ var x = tx - ph0 * 0.26 - i * step, y = gy + 1; s += EA.person(x, y, ph0, i, { cls: 'elx-person' }); }
+      s += D.text(C.x0 + 10, gy - ph0 - (ph ? 8 : 12), people + (people === 1 ? ' person: 5 tickets' : ' people: ' + people * 5 + ' tickets'), { cls: 'elx-qtext', fs: ph ? 12 : 13 }, B);
       // the till: two stacks of bills, revenue before (A) and now (B), heights to scale ($500 is the most)
       var sx = tx + tw0 * 0.12, sw2 = tw0 * 0.28, maxH = Math.max(18, (gy - (wy + wh) - (ph ? 22 : 34))), hA = maxH * R.tra / 500, hB = maxH * R.trb / 500;
       if(!ph){

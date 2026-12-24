@@ -72,6 +72,11 @@ All 145 tools reviewed 2026-11-10: `docs/tool-review/README.md` (totals, redesig
 per course beside it. Human Geography left to do: Model Studio's five blank models and stage size (mockups first),
 the borders lab's three scenes.
 
+## Shared drawn town (2026-12-24)
+
+`docs/econ-art.md`: one art library for all sixteen economics tools and five Environmental Science and Human
+Geography tools. Two tools were never rebuilt to tools v2: AP Biology Population growth and AP Precalculus Regression lab.
+
 ## How to look at every tool
 
 A static server at the repo root, Playwright (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`) with

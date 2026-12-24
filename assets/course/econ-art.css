@@ -1,0 +1,80 @@
+/* Colors of the drawn town in the economics tools (assets/course/econ-art.js, docs/econ-art.md): light, then dark. */
+:root{--ea-sky0:#BCDFF5;--ea-sky1:#DCEEF9;--ea-sky2:#FBF3E2;--ea-land0:#A9CC82;--ea-land1:#86B262;--ea-sea0:#5FAEDB;--ea-sea1:#2F7FB4;}
+:root[data-theme="dark"]{--ea-sky0:#10203A;--ea-sky1:#1D3552;--ea-sky2:#3A4660;--ea-land0:#35502F;--ea-land1:#263D24;--ea-sea0:#1F5578;--ea-sea1:#123A56;}
+.ea-sky-0{stop-color:var(--ea-sky0);}.ea-sky-1{stop-color:var(--ea-sky1);}.ea-sky-2{stop-color:var(--ea-sky2);}
+.ea-sea-0{stop-color:var(--ea-sea0);}.ea-sea-1{stop-color:var(--ea-sea1);}
+.ea-land-0{stop-color:var(--ea-land0);}.ea-land-1{stop-color:var(--ea-land1);}
+.ea-gls-0{stop-color:#CFE9F5;}.ea-gls-1{stop-color:#8FBFD8;}
+.ea-gold-0{stop-color:#FFE48C;}.ea-gold-1{stop-color:#EDBB3C;}.ea-gold-2{stop-color:#B98414;}
+:root[data-theme="dark"] .ea-gls-0{stop-color:#F6D98A;}:root[data-theme="dark"] .ea-gls-1{stop-color:#B98A3A;}
+
+/* a drawn thing never takes a color from the group it is put in (a graph's supply curve and a scene shared a class) */
+svg .ea{stroke:none;}
+svg g.fmx-s,svg g.slx-s,svg g.xlx-s,svg g.flx-s,svg g.clx-s,svg g.elx-s{stroke:none;}
+svg .rlx-bar,svg .gsx-bar,svg .gsx-coin,svg .glx-coin:not(.is-debt),svg .slx-coin,svg .ilx-coin:not(.is-m):not(.is-out){fill:url(#ea-gold);}
+svg .gsx-ground,svg .gmx-ground{fill:url(#ea-land);}
+svg .gsx-road{fill:#8D9097;}
+svg .ea-dash{fill:none;stroke:#FFF8EA;stroke-width:2;stroke-dasharray:14 12;stroke-opacity:.85;}
+.pcx-b{opacity:1;filter:saturate(.3) brightness(1.06);}.pcx-b.is-on{filter:none;}
+svg .ptx-cap,svg .xlx-st.is-muted{fill:var(--ink);}
+
+/* the tools' own backdrops take the shared sky, land and sea */
+svg .adx-sky,svg .gsx-sky,svg .fxx-sky,svg .pcx-sky,svg .rlx-sky,svg .mlx-sky,svg .ilx-sky,svg .glx-sky,svg .gmx-sky,svg .elx-sky,svg .fmx-sky,svg .xlx-sky.is-day,svg .flx-sky.is-day,svg .slx-sky,svg .csv-sky,svg rect.clx-sky,svg .plx-sky,svg .apv-skyd{fill:url(#ea-sky);stroke:none;}
+svg .fxx-sea,svg .gsx-sea,svg .pcx-sea,svg .ptx-sea,svg .xlx-river{fill:url(#ea-sea);}
+svg .ptx-isl,svg .gsx-island,svg .gmx-island,svg .xlx-grass,svg .flx-grass,svg .csv-ground,svg .plx-ground{fill:url(#ea-land);stroke:none;}
+svg .adx-ground,svg .pcx-ground{fill:var(--ea-land1);}
+
+svg .ea.ea .ea-sk0{fill:#F6D2B4;}svg .ea.ea .ea-sk1{fill:#E3AF85;}svg .ea.ea .ea-sk2{fill:#C48A5E;}svg .ea.ea .ea-sk3{fill:#96613D;}svg .ea.ea .ea-sk4{fill:#6B4229;}
+svg .ea.ea .ea-hr0{fill:#2B2320;}svg .ea.ea .ea-hr1{fill:#5B3A24;}svg .ea.ea .ea-hr2{fill:#B98238;}svg .ea.ea .ea-hr3{fill:#8D8A88;}
+.ea-sh0{fill:#D9584A;}.ea-sh1{fill:#2F7FBF;}.ea-sh2{fill:#E8A534;}.ea-sh3{fill:#3E9A6B;}.ea-sh4{fill:#7C5BB0;}.ea-sh5{fill:#E27FA0;}.ea-sh6{fill:#34567C;}
+.ea-arm{fill:none;stroke-linecap:round;}
+.ea-sh0.ea-arm{stroke:#C04A3D;}.ea-sh1.ea-arm{stroke:#276EA8;}.ea-sh2.ea-arm{stroke:#D09026;}.ea-sh3.ea-arm{stroke:#33855B;}.ea-sh4.ea-arm{stroke:#6A4B9C;}.ea-sh5.ea-arm{stroke:#CD6A8C;}.ea-sh6.ea-arm{stroke:#2A476A;}
+svg .ea.ea .ea-tr0{fill:#3B4557;}svg .ea.ea .ea-tr1{fill:#5C4A3E;}svg .ea.ea .ea-tr2{fill:#4C6A8E;}
+svg .ea.ea .ea-shoe{fill:#2A2624;}svg .ea.ea .ea-eye{fill:#2A2220;}svg .ea.ea .ea-mouth{fill:none;stroke:#7A3E2E;stroke-linecap:round;}
+.ea-shade,svg .ea.ea .ea-shade{fill:#1B1410;fill-opacity:.11;}svg .ea.ea .ea-shadow{fill:#1B1410;fill-opacity:.16;}
+.ea-white,svg .ea.ea .ea-white,svg .ea.ea .ea-apron{fill:#FFFDF7;stroke:#CFC6B4;stroke-width:.7;}svg .ea.ea .ea-crease{stroke:#D8CFBD;stroke-width:1;fill:none;}
+svg .ea.ea .ea-hard{fill:#F2B632;}
+
+.ea-win{fill:#6F8FA6;}.ea-win.is-lit{fill:#FFD976;}.ea-sash{fill:none;stroke:#FFFDF7;stroke-width:1;stroke-opacity:.8;}.ea-sill{fill:#F3EADB;}
+.ea-frame{fill:#FBF4E6;}.ea-glass{fill:url(#ea-gls);}.ea-glint{fill:#FFFFFF;fill-opacity:.34;}
+.ea-door{fill:#7B4A2C;}.ea-door.is-1{fill:#3C5A4A;}.ea-door.is-2{fill:#8C3438;}.ea-dpane{fill:#BFE0EE;}.ea-dpan{fill:#1B1410;fill-opacity:.16;}.ea-knob{fill:#F0C64A;}
+.ea-wl0{fill:#F2D8B0;}.ea-wl1{fill:#CFE0E8;}.ea-wl2{fill:#EFC9BD;}.ea-wl3{fill:#D9E3BE;}.ea-wl4{fill:#E3D3EA;}
+.ea-corn{fill:#FFF8EA;stroke:#1B1410;stroke-opacity:.18;stroke-width:.7;}.ea-base{fill:#1B1410;fill-opacity:.24;}
+.ea-aw0{fill:#D24B3E;}.ea-aw1{fill:#2C79B4;}.ea-aw2{fill:#B0406E;}.ea-aw3{fill:#4B8A35;}.ea-aw4{fill:#7550A6;}.ea-awb{fill:#FFF8EA;}.ea-awsh{fill:#FFFFFF;fill-opacity:.2;}
+.ea-stallin{fill:#6B4E36;}.ea-post{fill:#8A6340;}.ea-plank{fill:#C99763;}.ea-plankl{stroke:#9A6D42;stroke-width:1.1;fill:none;}.ea-top{fill:#E3B67F;}
+
+.ea-stone{fill:#EFE6D4;}.ea-stoned{fill:#8F8471;}.ea-col{fill:#FFF9EC;}.ea-colsh{fill:#C9BCA3;}.ea-cap{fill:#F7EEDD;stroke:#A89B82;stroke-width:.6;}.ea-ped{fill:#F7EEDD;stroke:#A89B82;stroke-width:.8;}.ea-pedin{fill:#DCCFB6;}.ea-seal{fill:url(#ea-gold);}
+.ea-step{fill:#E2D7C1;}.ea-step2{fill:#CDC0A7;}.ea-dome{fill:#6FA393;stroke:#4F7F70;stroke-width:.8;}
+.ea-stone.is-v,.ea-cap.is-v,.ea-ped.is-v{fill:#E3EFE9;}.ea-pedin.is-v{fill:#A9CDBF;}.ea-stone.is-l,.ea-cap.is-l,.ea-ped.is-l{fill:#ECE7F3;}.ea-pedin.is-l{fill:#C6B7DD;}
+.ea-brick{fill:#B9694C;}.ea-mortar{fill:none;stroke:#E9B79D;stroke-opacity:.42;stroke-width:.9;}.ea-chim{fill:#A2573D;}.ea-chimb{fill:#F1E3D2;}.ea-saw{fill:#7D5243;}.ea-sawg{fill:#BFE0EE;}
+.ea-of0{fill:#7F9DB8;}.ea-of1{fill:#C08F73;}.ea-of2{fill:#A3A7B8;}.ea-of3{fill:#8CA893;}
+.ea-hw0{fill:#F5E3BF;}.ea-hw1{fill:#CFE1EA;}.ea-hw2{fill:#F3CFC2;}.ea-hw3{fill:#DCE6C3;}.ea-hw4{fill:#E6DAEE;}
+.ea-rf0{fill:#B5493B;}.ea-rf1{fill:#5C6F86;}.ea-rf2{fill:#8A5A3A;}.ea-rf3{fill:#4F7D69;}.ea-rfl{fill:#FFFFFF;fill-opacity:.2;}
+.ea-trunk{fill:#80583A;}.ea-leaf0{fill:#5E9E48;}.ea-leaf1{fill:#4D8F56;}.ea-leaf2{fill:#7BAA3E;}.ea-leafl{fill:#FFFFFF;fill-opacity:.2;}
+.ea-cloud{fill:#FFFFFF;fill-opacity:.88;}.ea-sun{fill:#FFD25A;}.ea-halo{fill:#FFE69A;fill-opacity:.4;}
+.ea-hill2{fill:#BCD9A8;}.ea-hill1{fill:#9DC57F;}
+.ea-hull{fill:#33475F;}.ea-keel{fill:#B7483B;}.ea-funnel{fill:#E0872F;}.ea-foam{fill:none;stroke:#FFFFFF;stroke-width:2;stroke-opacity:.75;stroke-linecap:round;}.ea-wave{fill:none;stroke:#FFFFFF;stroke-opacity:.38;stroke-width:1.6;stroke-linecap:round;}
+.ea-crl{fill:none;stroke:#1B1410;stroke-opacity:.26;stroke-width:.9;}.ea-tie{fill:none;stroke:#7A4E22;stroke-width:1.2;}
+.ea-car0{fill:#D9584A;}.ea-car1{fill:#2F7FBF;}.ea-car2{fill:#E8A534;}.ea-car3{fill:#4F9A6C;}.ea-carw{fill:#D8EEF7;}.ea-tyre{fill:#24262B;}.ea-hub{fill:#C9CDD3;}
+.ea-crane{fill:none;stroke:#E09A22;stroke-width:1.7;}.ea-cable{stroke:#4A4640;stroke-width:1.1;fill:none;}.ea-beam{fill:#8D5B46;}.ea-steel{fill:none;stroke:#8D5B46;stroke-width:2.4;}
+
+svg .ea-pave{fill:#D8D3C8;}.ea-sand{fill:#F0DDB0;}
+svg .ea-night{filter:brightness(.6) saturate(.85);}
+:root[data-theme="dark"]{
+  svg .ea-pave{fill:#4A4B50;}svg .gsx-road{fill:#2A2D33;}svg .ea-dash{stroke:#B9B09A;stroke-opacity:.5;}.pcx-b{filter:saturate(.35) brightness(.8);}
+  .ea-win{fill:#2B3A49;}.ea-win.is-lit{fill:#FFCF5C;}.ea-sash{stroke:#1B1410;stroke-opacity:.45;}.ea-sill,.ea-frame{fill:#A2957F;}.ea-glint{fill-opacity:.14;}.ea-dpane{fill:#D9A94A;}
+  .ea-wl0{fill:#8C7653;}.ea-wl1{fill:#566B78;}.ea-wl2{fill:#85594E;}.ea-wl3{fill:#66734A;}.ea-wl4{fill:#6D5C7C;}.ea-corn{fill:#B0A386;}
+  .ea-aw0{fill:#A83C32;}.ea-aw1{fill:#235F8E;}.ea-aw2{fill:#8A3257;}.ea-aw3{fill:#3C6E2B;}.ea-aw4{fill:#5C3F83;}.ea-awb{fill:#CFC4AE;}
+  .ea-stallin{fill:#33251A;}.ea-plank{fill:#7F5C3A;}.ea-plankl{stroke:#583E26;}.ea-top{fill:#9C774C;}.ea-post{fill:#5F442B;}
+  .ea-stone{fill:#81796A;}.ea-stoned{fill:#3C372E;}.ea-col{fill:#B5AA95;}.ea-colsh{fill:#7B7261;}.ea-cap,.ea-ped{fill:#9A907D;stroke:#5D5545;}.ea-pedin{fill:#6F6655;}.ea-step{fill:#7C7363;}.ea-step2{fill:#645C4D;}.ea-dome{fill:#477467;stroke:#325549;}
+  .ea-stone.is-v,.ea-cap.is-v,.ea-ped.is-v{fill:#7C9389;}.ea-pedin.is-v{fill:#4F7365;}.ea-stone.is-l,.ea-cap.is-l,.ea-ped.is-l{fill:#8B839B;}.ea-pedin.is-l{fill:#665982;}
+  .ea-brick{fill:#7A4432;}.ea-mortar{stroke:#B98467;stroke-opacity:.3;}.ea-chim{fill:#6B3A2A;}.ea-chimb{fill:#A09384;}.ea-saw{fill:#4F342A;}.ea-sawg{fill:#D9A94A;}
+  .ea-of0{fill:#445A70;}.ea-of1{fill:#6E5040;}.ea-of2{fill:#555969;}.ea-of3{fill:#4B6052;}
+  .ea-hw0{fill:#8D7D5C;}.ea-hw1{fill:#5B6F7B;}.ea-hw2{fill:#86635A;}.ea-hw3{fill:#6C764F;}.ea-hw4{fill:#706381;}
+  .ea-rf0{fill:#7E342A;}.ea-rf1{fill:#3D4B5C;}.ea-rf2{fill:#5F3E28;}.ea-rf3{fill:#365648;}.ea-rfl{fill-opacity:.1;}
+  .ea-leaf0{fill:#3B6A2E;}.ea-leaf1{fill:#315F3A;}.ea-leaf2{fill:#526F2B;}.ea-leafl{fill-opacity:.1;}.ea-trunk{fill:#53392A;}
+  .ea-cloud{fill:#5A6E89;fill-opacity:.5;}.ea-sun{fill:#F1EBD4;}.ea-halo{fill:#C8D6EE;fill-opacity:.16;}
+  .ea-hill2{fill:#2A4537;}.ea-hill1{fill:#33522F;}
+  .ea-hull{fill:#53677F;}.ea-keel{fill:#8C3A30;}svg .ea.ea .ea-white,svg .ea.ea .ea-apron{fill:#D9D3C5;stroke:#8F8775;}.ea-foam{stroke-opacity:.4;}.ea-wave{stroke-opacity:.16;}
+  svg .ea.ea .ea-tr0{fill:#5B667B;}svg .ea.ea .ea-tr1{fill:#7C6656;}svg .ea.ea .ea-shadow{fill:#000;fill-opacity:.35;}
+}

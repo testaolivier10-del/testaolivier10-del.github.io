@@ -275,7 +275,7 @@
         var band = D.BANDS.filter(function(x){ return x.id === b.id; })[0];
         var a = toScreen(0, b.y), c = toScreen(L.w, b.y + b.h);
         return '<rect class="rr2-band" x="' + f1(a[0]) + '" y="' + f1(a[1]) + '" width="' + f1(c[0] - a[0]) + '" height="' + f1(c[1] - a[1]) + '" rx="10"/>' +
-          (band ? '<text class="rr2-bandt" x="' + f1(a[0] + 10) + '" y="' + f1(a[1] + 16) + '">' + esc(band.title) + '</text>' : '');
+          (band ? '<text class="rr2-bandt" x="' + f1(a[0] + 10) + '" y="' + f1(a[1] + 16) + '">' + esc(band.id === 'ar' ? 'Aromatic' : band.title) + '</text>' : '');
       }).join('');
       // roads
       var faint = '', bold = '';

@@ -49,11 +49,11 @@
 .sy2-mols,.sy2-btns{position:absolute;inset:0;pointer-events:none;}
 /* the reagent name on a bottle: a real button over the drawn glass */
 .sy2-bbtn{
-  position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;
-  display:flex;align-items:flex-end;justify-content:center;border-radius:12px;
+  position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;box-sizing:border-box;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;border-radius:12px;
 }
 .sy2-bname{
-  display:block;max-width:100%;padding:3px 7px;margin-bottom:6%;border-radius:8px;
+  display:block;max-width:100%;padding:0 3px;border-radius:8px;
   font-weight:800;line-height:1.2;color:var(--ink);text-align:center;overflow:hidden;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
 }

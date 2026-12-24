@@ -988,8 +988,8 @@ ${toolBand({ key: 'aphug', up: '../../', slug: t.slug, title: t.name, hand: esc(
     : `<p class="hug-soon">This tool arrives with its unit. Meanwhile, read the <a href="../learn.html">free notes</a>.</p>`}</div>
 </main>
 ${footer(depth, `tool:${t.slug}`)}
-<link rel="stylesheet" href="${depth}assets/tools/hug-tools.css">${existsSync(join(ROOT, 'human-geography', 'assets', 'tools', `${t.slug}.css`)) ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">` : ''}
-${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js'] : [])] : [] })}
+<link rel="stylesheet" href="${depth}assets/tools/hug-tools.css">${existsSync(join(ROOT, 'human-geography', 'assets', 'tools', `${t.slug}.css`)) ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">` : ''}${['city-lab', 'population-lab'].includes(t.slug) ? `\n<link rel="stylesheet" href="${depth}../assets/course/econ-art.css">` : ''}
+${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js'] : []), ...(['city-lab', 'population-lab'].includes(t.slug) ? ['course/econ-art.js'] : [])] : [] })}
 </body>
 </html>
 `;

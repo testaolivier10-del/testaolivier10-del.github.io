@@ -13,6 +13,7 @@
    step is drill's "graph" kind on the stage figure, graded by ApMacroGrade.graph. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph;
   (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Both frameworks'); })();
   if(!T || !M || !M.reservesLab || M.reservesLab.stub || !G) return;
@@ -180,19 +181,10 @@
 
     /* ---------------------------------------------------- the drawn buildings */
     function fedBld(x, y1, w, h){
-      var o = '<g class="rlx-fed">', bh = h * 0.7, by = y1 - bh;
-      o += '<rect class="rlx-fed-b" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(bh) + '"/>';
-      for(var i = 0; i < 6; i++) o += '<rect class="rlx-fed-col" x="' + f1(x + w * (0.06 + i * 0.165)) + '" y="' + f1(by + bh * 0.12) + '" width="' + f1(w * 0.07) + '" height="' + f1(bh * 0.8) + '"/>';
-      o += '<path class="rlx-fed-r" d="M' + f1(x - 5) + ' ' + f1(by) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w + 5) + ' ' + f1(by) + 'Z"/>';
-      o += '<rect class="rlx-fed-st" x="' + f1(x - 8) + '" y="' + f1(y1 - 6) + '" width="' + f1(w + 16) + '" height="6"/>';
-      return o + '</g>';
+      return EA.bank(x, y1, w, h, { dome: true, n: 6 });
     }
     function bankBld(x, y1, w, h){
-      var o = '<g class="rlx-bank">', by = y1 - h * 0.74;
-      o += '<rect class="rlx-bk" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(h * 0.74) + '"/>';
-      for(var c = 0; c < 4; c++) o += '<rect class="rlx-bk-col" x="' + f1(x + w * (0.1 + c * 0.23)) + '" y="' + f1(by + h * 0.12) + '" width="' + f1(w * 0.1) + '" height="' + f1(h * 0.5) + '"/>';
-      o += '<path class="rlx-bk-r" d="M' + f1(x - 3) + ' ' + f1(by) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w + 3) + ' ' + f1(by) + 'Z"/>';
-      return o + '</g>';
+      return EA.bank(x, y1, w, h);
     }
     /* a vault of gold bars: n bars in rows of `per`; returns svg and the top of the pile */
     /* half: one more bar of half the width on top, for half a bar's worth (review S11: $105 billion is 10½ bars) */

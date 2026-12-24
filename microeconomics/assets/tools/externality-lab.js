@@ -19,6 +19,7 @@
    two kinds of externality (a positive production one, a negative consumption one) are practised there. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, G = window.ApMicroGraph;
   var app = document.getElementById('app');
   if(!T || !M || !M.externalityLab || !G || !app) return;
@@ -262,21 +263,22 @@
     function millScene(r, B){
       var C = Gm.C, ph = Gm.phone, s = sky(C, 'is-day'), W = C.x1 - C.x0, H = C.y1 - C.y0, gy = C.y1 - (ph ? 34 : 60);
       s += '<rect class="xlx-grass" x="' + D.r1(C.x0) + '" y="' + D.r1(gy) + '" width="' + D.r1(W) + '" height="' + D.r1(C.y1 - gy) + '" rx="0"/>';
+      s += EA.hills(C.x0, C.x1, gy, H * 0.2) + (ph ? '' : EA.cloud(C.x0 + W * 0.3, C.y0 + 88, 8));
       // the river along the bottom, browner with more paper made
       s += '<path class="xlx-river" style="opacity:' + (0.55 + 0.45 * clamp(r.qm / 100, 0, 1)).toFixed(2) + '" d="M' + D.r1(C.x0) + ' ' + D.r1(C.y1 - (ph ? 12 : 22)) + 'q' + D.r1(W / 4) + ' -10 ' + D.r1(W / 2) + ' 0t' + D.r1(W / 2) + ' 0V' + D.r1(C.y1) + 'H' + D.r1(C.x0) + 'z"/>';
       // the mill on the left: a building, a chimney, rolls of paper out front (one for every 10 tons a day)
       var mx = C.x0 + 14, mw = ph ? 92 : Math.min(170, W * 0.36), mh = ph ? 56 : Math.min(150, H * 0.3), my = gy - mh;
-      s += '<rect class="xlx-mill" x="' + D.r1(mx) + '" y="' + D.r1(my) + '" width="' + D.r1(mw) + '" height="' + D.r1(mh) + '" rx="3"/><path class="xlx-roof" d="M' + D.r1(mx) + ' ' + D.r1(my) + 'l' + D.r1(mw / 4) + ' -14l0 14l' + D.r1(mw / 4) + ' -14l0 14l' + D.r1(mw / 4) + ' -14l0 14z"/>';
+      var mill = EA.factory(mx, gy, mw, mh + 14, { cols: ph ? 3 : 5, rows: ph ? 1 : 2, lit: Math.round((ph ? 3 : 10) * clamp(r.qm / 60, 0, 1)), part: ph ? 0.7 : 0.8 });
       var chx = mx + mw * 0.78, chw = ph ? 12 : 20, chh = ph ? 44 : Math.min(120, H * 0.22);
-      s += '<rect class="xlx-chim" x="' + D.r1(chx) + '" y="' + D.r1(my - chh) + '" width="' + D.r1(chw) + '" height="' + D.r1(chh) + '"/>';
+      s += '<path class="ea-chim" d="M' + D.r1(chx) + ' ' + D.r1(my + 14) + 'l' + D.r1(chw * 0.12) + ' ' + D.r1(-chh - 14) + 'h' + D.r1(chw * 0.76) + 'l' + D.r1(chw * 0.12) + ' ' + D.r1(chh + 14) + 'z"/><rect class="ea-chimb" x="' + D.r1(chx + chw * 0.05) + '" y="' + D.r1(my - chh + 6) + '" width="' + D.r1(chw * 0.9) + '" height="' + D.r1(chh * 0.07) + '"/>' + mill;
       var rolls = Math.round(r.qm / 10), rr = ph ? 5 : 7;
       for(var i = 0; i < rolls; i++){ var col = i % 5, row = Math.floor(i / 5); s += '<circle class="xlx-roll" cx="' + D.r1(mx + rr + 2 + col * (rr * 2 + 2)) + '" cy="' + D.r1(gy + rr + 3 + row * (rr * 2 + 1)) + '" r="' + D.r1(rr) + '"/>'; }
       // smoke: a puff for every 5 tons, drifting over the town; its size is the harm a ton
       var puffs = Math.round(r.qm / 5), pr = (ph ? 3.2 : 6) + r.e * (ph ? 1.1 : 2.2), sx = chx + chw / 2, sy = my - chh - pr, tx = C.x1 - 20;
-      for(var k = 0; k < puffs; k++){ var f = k / Math.max(1, puffs - 1), px = sx + (tx - sx) * f, py = sy - Math.sin(f * Math.PI * 0.9) * (ph ? 18 : 60) + (k % 2 ? 8 : -6); s += '<circle class="xlx-puff" cx="' + D.r1(px) + '" cy="' + D.r1(py) + '" r="' + D.r1(pr * (0.8 + 0.25 * (k % 3))) + '"/>'; }
+      for(var k = 0; k < puffs; k++){ var f = k / Math.max(1, puffs - 1), px = sx + (tx - sx) * f, py = sy - Math.sin(f * Math.PI * 0.9) * (ph ? 18 : 60) + (k % 2 ? 8 : -6); s += EA.puff('xlx-puff', px, py, pr * (0.95 + 0.3 * (k % 3))); }
       // the town on the right, under the smoke
       var hx0 = C.x0 + W * (ph ? 0.5 : 0.52), hn = ph ? 4 : 5, hw = (C.x1 - 10 - hx0) / hn;
-      for(var h = 0; h < hn; h++){ var x = hx0 + h * hw + 3, w = hw - 8, hh = (ph ? 26 : 62) + (h % 2) * 12; s += '<g class="xlx-house"><rect x="' + D.r1(x) + '" y="' + D.r1(gy - hh) + '" width="' + D.r1(w) + '" height="' + D.r1(hh) + '"/><path d="M' + D.r1(x - 3) + ' ' + D.r1(gy - hh) + 'l' + D.r1(w / 2 + 3) + ' -12l' + D.r1(w / 2 + 3) + ' 12z"/></g>'; }
+      for(var h = 0; h < hn; h++){ var x = hx0 + h * hw + 3, w = hw - 8, hh = (ph ? 26 : 62) + (h % 2) * 12; s += EA.house(x, gy, w, ph ? 20 : 34 + (h % 2) * 8, { k: h }); }
       var fs = ph ? 11 : 12.5, harm = r.e * r.qm;
       s += D.text(C.x0 + 10, C.y0 + 17, ph ? 'Paper mill' : 'Paper mill, upwind of a town', { cls: 'xlx-st', fs: fs, w: 900 }, B);
       s += D.text(C.x1 - 10, C.y0 + 17, n0(r.qm) + ' tons a day', { cls: 'xlx-st is-mkt', anchor: 'end', fs: fs, w: 900 }, B);
@@ -295,7 +297,7 @@
         var nb = !has && ((col > 0 && done[k - 1] ? 1 : 0) + (col < 9 && done[k + 1] ? 1 : 0) + (row > 0 && done[k - 10] ? 1 : 0) + (row < 9 && done[k + 10] ? 1 : 0)) >= 2;
         if(nb) prot++;
         if(nb) s += '<circle class="xlx-halo" cx="' + D.r1(cx) + '" cy="' + D.r1(cy) + '" r="' + D.r1(cell * 0.46) + '"/>';
-        s += '<g class="xlx-pp' + (has ? ' is-shot' : nb ? ' is-prot' : '') + '"><circle cx="' + D.r1(cx) + '" cy="' + D.r1(cy - cell * 0.16) + '" r="' + D.r1(cell * 0.14) + '"/><path d="M' + D.r1(cx - cell * 0.2) + ' ' + D.r1(cy + cell * 0.3) + 'v' + D.r1(-cell * 0.16) + 'a' + D.r1(cell * 0.2) + ' ' + D.r1(cell * 0.2) + ' 0 0 1 ' + D.r1(cell * 0.4) + ' 0v' + D.r1(cell * 0.16) + 'z"/></g>';
+        s += EA.person(cx, cy + cell * 0.42, cell * 0.86, k, { cls: 'xlx-pp' + (has ? ' is-shot' : nb ? ' is-prot' : ''), state: true, noshadow: true });
       }
       // the clinic on the right: walls, a roof, a door, its cross, and the price a person pays for a shot
       var cx0 = gx + cell * 10 + 14, cw = C.x1 - 10 - cx0, ch = Math.min(H * 0.42, 120), cy0 = C.y1 - 12 - ch, pay = pC(r.qm) - r.pol;
@@ -314,7 +316,7 @@
       var C = Gm.C, ph = Gm.phone, s = sky(C, 'is-night'), W = C.x1 - C.x0, H = C.y1 - C.y0, rh = ph ? 26 : 44, ry = C.y1 - (ph ? 34 : 54) - rh;
       // three houses behind the road, each with its owner's name; the road; five posts on the near side
       var hw = (W - 40) / 3, hb = ry, hh = ph ? 40 : Math.min(130, H * 0.3);
-      PEOPLE.forEach(function(p, i){ var x = C.x0 + 14 + i * (hw + 6), w = hw - 8; s += '<g class="xlx-house is-' + i + '"><rect x="' + D.r1(x) + '" y="' + D.r1(hb - hh) + '" width="' + D.r1(w) + '" height="' + D.r1(hh) + '"/><path d="M' + D.r1(x - 4) + ' ' + D.r1(hb - hh) + 'l' + D.r1(w / 2 + 4) + ' -' + (ph ? 14 : 24) + 'l' + D.r1(w / 2 + 4) + ' ' + (ph ? 14 : 24) + 'z"/><rect class="xlx-win" x="' + D.r1(x + w * 0.18) + '" y="' + D.r1(hb - hh * 0.72) + '" width="' + D.r1(w * 0.22) + '" height="' + D.r1(hh * 0.26) + '"/><rect class="xlx-win" x="' + D.r1(x + w * 0.6) + '" y="' + D.r1(hb - hh * 0.72) + '" width="' + D.r1(w * 0.22) + '" height="' + D.r1(hh * 0.26) + '"/></g>';
+      PEOPLE.forEach(function(p, i){ var x = C.x0 + 14 + i * (hw + 6), w = hw - 8; s += '<g class="ea-night">' + EA.house(x, hb, w, hh, { k: i, roof: ph ? 14 : 24, bare: true }) + EA.door(x + w * 0.41, hb, w * 0.18, hh * 0.5, 'is-' + i) + '</g>' + [0.12, 0.68].map(function(q){ return EA.win(x + w * q, hb - hh * 0.72, w * 0.2, hh * 0.26, true); }).join('');
         s += D.text(x + w / 2, hb - hh - (ph ? 20 : 32), p.name, { cls: 'xlx-st is-p' + i, anchor: 'middle', fs: ph ? 11.5 : 13.5, w: 900 }, B); });
       s += '<rect class="xlx-road" x="' + D.r1(C.x0) + '" y="' + D.r1(ry) + '" width="' + D.r1(W) + '" height="' + D.r1(rh) + '"/>';
       var n = R.n, sn = st.pub.sn, px0 = C.x0 + 34, px1 = C.x1 - 34, py = ry + rh + (ph ? 6 : 10), ph0 = ph ? 64 : Math.min(150, H * 0.34);

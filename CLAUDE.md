@@ -262,6 +262,8 @@ decision made for him is one line in `docs/tools-v2-owner-log.md`. Second tool a
 `docs/tool-visuals-2026-11.md` is the status file: what the owner means by better tool visuals (the picture shows
 the concept; no blocks or bare charts), what is done (Country A drawn as a country) and the order for the rest.
 
+`docs/econ-art.md`: the shared drawn town (`assets/course/econ-art.js`) used by the economics tools and five others.
+
 ## Database backups
 
 `docs/backups.md` is the status file: the nightly copy the Worker makes itself (`worker/src/backup.js`, its own

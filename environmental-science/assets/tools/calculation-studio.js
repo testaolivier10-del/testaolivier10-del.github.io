@@ -19,6 +19,7 @@
    is answered. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApEnvTools, M = window.ApEnvMath, X = window.ApEnvTex;
   if(!T || !M || !M.calculationStudio) return;
   var S = M.calculationStudio, esc = T.esc, nf = S.nf;
@@ -180,11 +181,15 @@
       g.btn.forEach(function(b){ var on = b.id === st.id; out.push('<g class="csv-sb' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/>' + T_(b.x + (b.w - 34) / 2 + 2, b.y + b.h / 2 + 4.5, g.phone ? SCN_S[b.id] : SCN_ICON[b.id], 'csv-sbn' + (on ? ' is-on' : ''), 'middle', f.small) + '</g>'); });
       var a = g.top, mid = (a + gy) / 2, s = clamp(Math.min(W / 440, (gy - a) / 190), 0.8, 2.2);
       g.gy = gy; g.s = s;
+      if(id !== 'bulbs'){ var hb = EA.hills(0, W, gy, (gy - a) * 0.34); out.splice(1, 0, '<g class="csv-land">' + (g.phone ? '' : EA.cloud(W * 0.62, a + 30, 9) + EA.cloud(W * 0.88, a + 64, 7)) + hb + '</g>'); }
       var mlab = { plant: 'Electric meter', car: 'Miles a year', home: 'Water meter' }[id] || '', mw = Math.max(68 * s, tw(mlab, f.small, 800) + 18, tw(startTxt(sc.start.max), f.small, 900) + 18);
       if(id === 'plant'){
         var px = W * 0.7, bw = 120 * s, bh = 70 * s;
-        out.push('<rect class="csv-bld" x="' + r1(px - bw / 2) + '" y="' + r1(gy - bh) + '" width="' + r1(bw) + '" height="' + r1(bh) + '" rx="3"/><rect class="csv-stack" x="' + r1(px + bw * 0.28) + '" y="' + r1(gy - bh - 90 * s) + '" width="' + r1(16 * s) + '" height="' + r1(90 * s) + '"/>');
-        for(var i = 0; i < 3; i++) out.push('<rect class="csv-win" x="' + r1(px - bw / 2 + 14 * s + i * 26 * s) + '" y="' + r1(gy - bh + 16 * s) + '" width="' + r1(16 * s) + '" height="' + r1(14 * s) + '"/>');
+        var stx = px + bw * 0.28, stT = gy - bh - 90 * s;
+        // the cooling tower, the boiler house and its stack
+        out.push('<path class="ea-stone" d="M' + r1(px - bw * 0.98) + ' ' + r1(gy) + 'q' + r1(12 * s) + ' ' + r1(-46 * s) + ' ' + r1(5 * s) + ' ' + r1(-84 * s) + 'h' + r1(38 * s) + 'q' + r1(-7 * s) + ' ' + r1(38 * s) + ' ' + r1(5 * s) + ' ' + r1(84 * s) + 'z"/><ellipse class="ea-colsh" cx="' + r1(px - bw * 0.98 + 24 * s) + '" cy="' + r1(gy - 84 * s) + '" rx="' + r1(19 * s) + '" ry="' + r1(3 * s) + '"/>');
+        out.push('<path class="ea-chim" d="M' + r1(stx - 1 * s) + ' ' + r1(gy - bh + 4) + 'L' + r1(stx + 2 * s) + ' ' + r1(stT) + 'h' + r1(12 * s) + 'L' + r1(stx + 17 * s) + ' ' + r1(gy - bh + 4) + 'z"/><rect class="ea-chimb" x="' + r1(stx + 1.4 * s) + '" y="' + r1(stT + 8 * s) + '" width="' + r1(13.4 * s) + '" height="' + r1(6 * s) + '"/><rect class="ea-chimb" x="' + r1(stx + 1 * s) + '" y="' + r1(stT + 21 * s) + '" width="' + r1(14.2 * s) + '" height="' + r1(6 * s) + '"/>');
+        out.push(EA.factory(px - bw / 2, gy, bw, bh + 12 * s, { cols: 5, rows: 2, lit: 10, part: 0.84 }));
         // the meter on the fence (the start)
         g.meter = [W * 0.2, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/>');
         out.push('<line class="csv-rail" x1="0" x2="' + r1(px - bw / 2 - 8) + '" y1="' + r1(gy - 4) + '" y2="' + r1(gy - 4) + '"/>');
@@ -192,18 +197,18 @@
       } else if(id === 'car'){
         out.push('<rect class="csv-road" x="0" y="' + r1(gy - 6) + '" width="' + W + '" height="' + r1(H - gy + 6) + '"/><line class="csv-lane" x1="0" x2="' + W + '" y1="' + r1(gy + (H - gy) / 2) + '" y2="' + r1(gy + (H - gy) / 2) + '"/>');
         var cx = W * 0.5, cw = Math.min(150 * s, W * 0.36);
-        out.push('<g class="csv-car"><path d="M' + r1(cx - cw / 2) + ' ' + r1(gy - 14 * s) + ' q0 -24 ' + r1(24 * s) + ' ' + r1(-26 * s) + ' l' + r1(20 * s) + ' ' + r1(-22 * s) + ' h' + r1(60 * s) + ' l' + r1(22 * s) + ' ' + r1(22 * s) + ' q' + r1(24 * s) + ' 2 ' + r1(24 * s) + ' ' + r1(26 * s) + ' Z"/><circle cx="' + r1(cx - cw * 0.3) + '" cy="' + r1(gy - 12 * s) + '" r="' + r1(13 * s) + '" class="csv-tire"/><circle cx="' + r1(cx + cw * 0.3) + '" cy="' + r1(gy - 12 * s) + '" r="' + r1(13 * s) + '" class="csv-tire"/><path class="csv-glass" d="M' + r1(cx - cw / 2 + 30 * s) + ' ' + r1(gy - 44 * s) + ' l' + r1(16 * s) + ' ' + r1(-17 * s) + ' h' + r1(52 * s) + ' l' + r1(16 * s) + ' ' + r1(17 * s) + ' Z"/></g>');
+        out.push('<g class="csv-car">' + EA.house(W * 0.06, gy - 6, 54 * s, 32 * s, { k: 1 }) + EA.tree(W * 0.06 + 74 * s, gy - 6, 58 * s) + EA.car(cx - cw / 2, gy - 8 * s, cw, 1) + '</g>');
         g.meter = [W - mw / 2 - 10, a + (gy - a) * 0.3]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 22 * s) + '" width="' + r1(mw) + '" height="' + r1(36 * s) + '" rx="6"/>');
         g.pipe = [cx - cw / 2 - 4, gy - 16 * s]; g.cans = [cx + cw / 2 + 10, gy - 8];
       } else if(id === 'home'){
         var hx = W * 0.36, hw = 130 * s, hh = 80 * s;
-        out.push('<path class="csv-house" d="M' + r1(hx - hw / 2) + ' ' + gy + ' V' + r1(gy - hh) + ' L' + r1(hx) + ' ' + r1(gy - hh - 46 * s) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy - hh) + ' V' + gy + ' Z"/><rect class="csv-win" x="' + r1(hx - 20 * s) + '" y="' + r1(gy - hh + 20 * s) + '" width="' + r1(40 * s) + '" height="' + r1(26 * s) + '"/>');
+        out.push(EA.tree(hx - hw * 0.86, gy, 92 * s, 1) + EA.house(hx - hw / 2, gy, hw, hh, { k: 0, roof: 48 * s }));
         for(var k2 = 0; k2 < 5; k2++) out.push('<path class="csv-plantg" d="M' + r1(hx + hw / 2 + 14 + k2 * 12 * s) + ' ' + gy + ' q-4 ' + r1(-16 * s) + ' 2 ' + r1(-24 * s) + '"/>');
         g.meter = [Math.max(mw / 2 + 6, hx - hw / 2 - 40 * s), gy - 70 * s]; out.push('<rect class="csv-meterb" x="' + r1(g.meter[0] - mw / 2) + '" y="' + r1(g.meter[1] - 18 * s) + '" width="' + r1(mw) + '" height="' + r1(30 * s) + '" rx="6"/>');
         g.tank = [W * 0.82, gy];
       } else {
         // a classroom ceiling with its bulbs
-        out.push('<rect class="csv-room" x="0" y="' + r1(a) + '" width="' + W + '" height="' + r1(gy - a) + '"/><rect class="csv-ceil" x="0" y="' + r1(a) + '" width="' + W + '" height="' + r1(18 * s) + '"/>');
+        out.splice(1, 0, '<rect class="csv-room" x="0" y="0" width="' + W + '" height="' + r1(gy) + '"/><rect class="csv-floor" x="0" y="' + r1(gy) + '" width="' + W + '" height="' + r1(H - gy) + '"/><rect class="csv-ceil" x="0" y="0" width="' + W + '" height="' + r1(a + 18 * s) + '"/>');
         // the kWh meter is as wide as its longest reading (the year's kWh at the most bulbs)
         var kmax = S.chainState(sc, sc.start.max, S.keyOrder(sc)).value, kbw = Math.max(76 * s, tw('kWh meter', f.small, 900) + 18, tw(say(kmax) + ' kWh/yr', f.small, 900) + 18);
         g.bulbArea = [16, a + 18 * s, W - 16]; g.meter = [Math.min(W * 0.82, W - kbw / 2 - 8), gy - 40 * s];

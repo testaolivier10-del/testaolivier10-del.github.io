@@ -16,6 +16,7 @@
    firm-market:<context>:<step>. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, FM = M && M.firmMarket, G = window.ApMicroGraph, GR = window.ApMicroGrade;
   var app = document.getElementById('app');
   if(!T || !FM || !G || !app) return;
@@ -258,11 +259,11 @@
       var ph = Gm.phone, s = '', W = C.x1 - C.x0, H = C.y1 - C.y0, gy = C.y1 - 6;
       s += '<rect class="fmx-sky" x="' + D.r1(C.x0) + '" y="' + D.r1(C.y0) + '" width="' + D.r1(W) + '" height="' + D.r1(H) + '" rx="12"/><rect class="fmx-ground" x="' + D.r1(C.x0) + '" y="' + D.r1(gy - 4) + '" width="' + D.r1(W) + '" height="10"/>';
       var half = ph ? W * 0.6 : W / 2 - 10, ns = Math.round(n / 10), sw = Math.min(30, (half - 24) / Math.max(10, ns + 0.5)), sh = Math.min(H - 30, 46), x0 = C.x0 + 10;
-      for(var i = 0; i < ns; i++){ var x = x0 + i * (sw + 2); s += '<g class="fmx-stall"><rect class="fmx-st-b" x="' + D.r1(x) + '" y="' + D.r1(gy - sh * 0.55) + '" width="' + D.r1(sw) + '" height="' + D.r1(sh * 0.55) + '"/><path class="fmx-st-a' + (i % 2 ? ' is-b' : '') + '" d="M' + D.r1(x - 2) + ' ' + D.r1(gy - sh * 0.55) + 'l' + D.r1(sw / 2 + 2) + ' ' + D.r1(-sh * 0.4) + 'l' + D.r1(sw / 2 + 2) + ' ' + D.r1(sh * 0.4) + 'z"/></g>'; }
+      for(var i = 0; i < ns; i++){ var x = x0 + i * (sw + 2); s += EA.stall(x, gy, sw, sh * 0.92, { k: i % 2, cls: 'fmx-stall', counter: 0.36, awn: 0.26 }); }
       s += D.text(x0 + (st.tab === 'lr' && !ph ? 260 : 0), C.y0 + 16, n1(n) + ' firms · ' + ns + ' stalls shown', { cls: 'fmx-st-t', fs: ph ? 11.5 : 12.5 }, B);
       // our firm's stall, on the right half
       var fx = ph ? C.x0 + W * 0.66 : C.x0 + W / 2 + 40, crates = Math.round(e.q / 10), cw = ph ? 9 : 12;
-      s += '<rect class="fmx-st-b is-ours" x="' + D.r1(fx) + '" y="' + D.r1(gy - sh * 0.62) + '" width="' + D.r1(cw * 4 + 10) + '" height="' + D.r1(sh * 0.62) + '"/><path class="fmx-st-a is-ours" d="M' + D.r1(fx - 3) + ' ' + D.r1(gy - sh * 0.62) + 'h' + D.r1(cw * 4 + 16) + 'l-6 ' + D.r1(-sh * 0.3) + 'h' + D.r1(-(cw * 4 + 4)) + 'z"/>';
+      s += EA.stall(fx - 3, gy, cw * 4 + 16, sh * 1.02, { k: 4, counter: 0.08, awn: 0.22 });
       for(var c = 0; c < crates; c++){ var col = c % 4, row = Math.floor(c / 4); s += '<rect class="fmx-crate" x="' + D.r1(fx + 5 + col * cw) + '" y="' + D.r1(gy - 4 - (row + 1) * (cw * 0.7)) + '" width="' + D.r1(cw - 1.5) + '" height="' + D.r1(cw * 0.7 - 1.2) + '" rx="1"/>'; }
       if(!ph){
         var cash = e.profit != null ? e.profit : 0, tx = fx + cw * 4 + 26;
@@ -344,10 +345,10 @@
       // the shop at the right; its customers queue left of it in rows (one person for every 10 units bought); those
       // priced out (who value it above MC but not at this price) stand apart, behind them
       var bw = ph ? 96 : Math.min(200, W * 0.46), bh = ph ? 70 : Math.min(220, Hh * 0.46), bx = C.x1 - bw - 10, by = gy - bh;
-      s += '<rect class="fmx-shop" x="' + D.r1(bx) + '" y="' + D.r1(by) + '" width="' + D.r1(bw) + '" height="' + D.r1(bh) + '" rx="4"/><rect class="fmx-swin" x="' + D.r1(bx + bw * 0.12) + '" y="' + D.r1(by + bh * 0.42) + '" width="' + D.r1(bw * 0.4) + '" height="' + D.r1(bh * 0.32) + '" rx="3"/><rect class="fmx-sdoor" x="' + D.r1(bx + bw * 0.62) + '" y="' + D.r1(by + bh * 0.42) + '" width="' + D.r1(bw * 0.24) + '" height="' + D.r1(bh * 0.58) + '" rx="2"/><rect class="fmx-sign" x="' + D.r1(bx + 6) + '" y="' + D.r1(by + 6) + '" width="' + D.r1(bw - 12) + '" height="' + D.r1(ph ? 22 : 32) + '" rx="4"/>';
+      s += EA.shop(bx, gy, bw, bh, { k: 4, at: ph ? 0.42 : 0.24, awn: 0.14 }) + '<rect class="fmx-sign" x="' + D.r1(bx + 6) + '" y="' + D.r1(by + 6) + '" width="' + D.r1(bw - 12) + '" height="' + D.r1(ph ? 22 : 32) + '" rx="4"/>';
       s += D.text(bx + bw / 2, by + 6 + (ph ? 15.5 : 21.5), 'Price ' + c2(e.P), { cls: 'fmx-signt', anchor: 'middle', fs: ph ? 12 : 15, w: 900 }, B);
       var buy = Math.round(e.Q / 10), out = Math.round(e.Qa / 10) - buy, pk = ph ? 1.2 : 2.1, pw = 10 * pk, rowH = 24 * pk, room = bx - C.x0 - 16, per = Math.max(1, Math.floor(room / pw));
-      function person(x, y, cls){ return '<g class="fmx-person' + cls + '"><circle cx="' + D.r1(x) + '" cy="' + D.r1(y - 14 * pk) + '" r="' + D.r1(3.2 * pk) + '"/><path d="M' + D.r1(x - 3.4 * pk) + ' ' + D.r1(y) + 'v' + D.r1(-7.5 * pk) + 'a' + D.r1(3.4 * pk) + ' ' + D.r1(3.4 * pk) + ' 0 0 1 ' + D.r1(6.8 * pk) + ' 0v' + D.r1(7.5 * pk) + 'z"/></g>'; }
+      var pi = 0; function person(x, y, cls){ return EA.person(x, y, 21 * pk, pi++, { cls: 'fmx-person' + cls, state: !!cls }); }
       for(var p = 0; p < buy; p++){ var col = p % per, row = Math.floor(p / per); s += person(bx - 10 - col * pw, gy - row * rowH, ''); }
       var rows = Math.ceil(buy / per), oy = gy - rows * rowH - (ph ? 4 : 14);
       for(var q2 = 0; q2 < out; q2++){ var c3 = q2 % per, r3 = Math.floor(q2 / per); s += person(bx - 10 - c3 * pw, oy - r3 * rowH, ' is-out'); }

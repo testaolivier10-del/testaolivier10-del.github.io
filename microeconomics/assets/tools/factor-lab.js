@@ -18,6 +18,7 @@
    TEST YOURSELF: ApMicroTools.drill with the model's four kinds; record ids factor-lab:<context>:<step>. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, G = window.ApMicroGraph;
   var app = document.getElementById('app');
   if(!T || !M || !M.factorLab || !G || !app) return;
@@ -197,7 +198,7 @@
     }
     function limOf(m){ return [Math.max(4, m.r.x - 60), m.r.y - 30, Math.min(Gm.W - 4, m.r.x + m.r.w + 126), m.r.y + m.r.h + 46]; }
     function title(m, B, t, ph){ return D.place([[m.r.x + m.r.w + 4, m.Y(m.d.y0) + 62, 'end'], [m.X((m.d.x0 + m.d.x1) / 2), m.Y(m.d.y0) + 62, 'middle']], t, { cls: 'dw-title', fs: 13 }, B); }
-    function person(x, y, h, cls){ var hr = h * 0.16; return '<g class="flx-p ' + (cls || '') + '"><circle cx="' + D.r1(x) + '" cy="' + D.r1(y - h + hr) + '" r="' + D.r1(hr) + '"/><path d="M' + D.r1(x - h * 0.2) + ' ' + D.r1(y) + 'v' + D.r1(-h * 0.42) + 'a' + D.r1(h * 0.2) + ' ' + D.r1(h * 0.2) + ' 0 0 1 ' + D.r1(h * 0.4) + ' 0v' + D.r1(h * 0.42) + 'z"/></g>'; }
+    function person(x, y, h, cls, i, hat){ return EA.person(x, y, h, i || 0, { cls: 'flx-p ' + (cls || ''), state: !hat, hat: hat, apron: hat === 'baker' }); }
     function sky(C, cls){ return '<rect class="flx-sky ' + (cls || '') + '" x="' + D.r1(C.x0) + '" y="' + D.r1(C.y0) + '" width="' + D.r1(C.x1 - C.x0) + '" height="' + D.r1(C.y1 - C.y0) + '" rx="12"/>'; }
 
     /* ---------------------------------------------------- Wage taker */
@@ -242,7 +243,7 @@
       var dx = C.x1 - 8 - doorW, dh = Math.min(floorY - C.y0 - (ph ? 62 : 40), ph ? 90 : 150);
       s += '<rect class="flx-door" x="' + D.r1(dx) + '" y="' + D.r1(floorY - dh) + '" width="' + D.r1(doorW) + '" height="' + D.r1(dh) + '" rx="3"/>';
       var fs = ph ? 11 : 12, pT = C.y0 + 17;
-      s += D.text(C.x0 + 10, pT, ph ? 'Rise Bakery' : 'Rise Bakery: a station and an oven for each baker', { cls: 'flx-st', fs: fs, w: 900 }, B);
+      s += D.text(C.x0 + 10, pT, ph ? 'Rise Bakery' : 'Rise Bakery', { cls: 'flx-st', fs: fs, w: 900 }, B);
       if(ph) s += D.text(C.x1 - 10, pT, 'Wage ' + d0(mk.W) + ' · loaf ' + c2(h.P), { cls: 'flx-st is-w', anchor: 'end', fs: fs, w: 900 }, B);
       else { s += D.text(C.x1 - 10, pT, 'Wage, from the market: ' + d0(mk.W), { cls: 'flx-st is-w', anchor: 'end', fs: fs, w: 900 }, B); s += D.text(C.x1 - 10, pT + 22, 'A loaf sells for ' + c2(h.P), { cls: 'flx-st is-p', anchor: 'end', fs: fs, w: 900 }, B); }
       var out = 0;
@@ -251,7 +252,7 @@
         s += '<g class="flx-oven' + (on ? ' is-on' : '') + '"><rect x="' + D.r1(cx - ow / 2) + '" y="' + D.r1(floorY - oh) + '" width="' + D.r1(ow) + '" height="' + D.r1(oh) + '" rx="3"/><rect class="flx-ovw" x="' + D.r1(cx - ow / 2 + 4) + '" y="' + D.r1(floorY - oh + 5) + '" width="' + D.r1(ow - 8) + '" height="' + D.r1(oh * 0.45) + '" rx="2"/></g>';
         if(on){
           // the baker at the station, a rack above with a loaf for every 2 loaves this baker adds (MP)
-          s += person(cx, floorY - oh - 2, pph, 'is-on');
+          s += person(cx, floorY - oh - 2, pph, 'is-on', i, 'baker');
           var nl = Math.round(r.mp / 2), per = 3, lw = Math.min((cw - 6) / per, ph ? 9 : 15), lh = lw * 0.55, ry = floorY - oh - pph - 10;
           for(var k = 0; k < nl; k++){ var col = k % per, row = Math.floor(k / per); s += '<rect class="flx-loaf" x="' + D.r1(cx - per * lw / 2 + col * lw + 0.5) + '" y="' + D.r1(ry - (row + 1) * (lh + 1)) + '" width="' + D.r1(lw - 1) + '" height="' + D.r1(lh) + '" rx="' + D.r1(lh / 2) + '"/>'; }
           out += r.mp;
@@ -260,7 +261,7 @@
       // those not hired wait at the door: one figure for each baker the bakery could add
       var wait = 8 - h.n;
       var wp = pph * 0.62;
-      for(var j = 0; j < wait; j++){ var col2 = j % 2, row2 = Math.floor(j / 2); s += person(dx + doorW / 2 + (col2 ? 1 : -1) * doorW * 0.22, floorY - 2 - row2 * (wp + 3), wp, 'is-wait'); }
+      for(var j = 0; j < wait; j++){ var col2 = j % 2, row2 = Math.floor(j / 2); s += person(dx + doorW / 2 + (col2 ? 1 : -1) * doorW * 0.22, floorY - 2 - row2 * (wp + 3), wp, 'is-wait', j + 3); }
       s += D.text(dx + doorW / 2, floorY - dh - 8, wait ? (ph ? wait + ' waiting' : wait + ' not hired') : 'all hired', { cls: 'flx-st is-muted', anchor: 'middle', fs: 11, w: 800 }, B);
       // the table, a column under each station: the baker's number, MP, MRP (lit where hired)
       var ty = floorY + 18, rh = ph ? 21 : 22, lx = C.x0 + 8;
@@ -309,8 +310,8 @@
       // the mill at the back of its yard; a fence with a gate; inside, those hired (a figure for every 2 workers);
       // outside the gate, those who want work at this wage but are not hired
       var gate = C.x0 + W * 0.64, yardTop = gy - (ph ? 70 : 120), mh = ph ? 70 : Math.min(170, H * 0.34), mw = gate - C.x0 - 30;
-      s += '<rect class="flx-millb" x="' + D.r1(C.x0 + 14) + '" y="' + D.r1(yardTop - mh) + '" width="' + D.r1(mw) + '" height="' + D.r1(mh) + '" rx="3"/><path class="flx-roof" d="M' + D.r1(C.x0 + 10) + ' ' + D.r1(yardTop - mh) + 'l' + D.r1(mw / 2 + 4) + ' -' + (ph ? 16 : 26) + 'l' + D.r1(mw / 2 + 4) + ' ' + (ph ? 16 : 26) + 'z"/>';
-      s += '<rect class="flx-mwin" x="' + D.r1(C.x0 + 14 + mw * 0.12) + '" y="' + D.r1(yardTop - mh * 0.7) + '" width="' + D.r1(mw * 0.22) + '" height="' + D.r1(mh * 0.3) + '"/><rect class="flx-mwin" x="' + D.r1(C.x0 + 14 + mw * 0.6) + '" y="' + D.r1(yardTop - mh * 0.7) + '" width="' + D.r1(mw * 0.22) + '" height="' + D.r1(mh * 0.3) + '"/>';
+      s += EA.hills(C.x0, C.x1, yardTop, H * 0.17) + '<rect class="flx-grass" x="' + D.r1(C.x0) + '" y="' + D.r1(yardTop - 1) + '" width="' + D.r1(W) + '" height="' + D.r1(gy - yardTop + 2) + '"/>' + EA.tree(gate + (C.x1 - gate) * 0.55, yardTop + 6, ph ? 46 : 84, 1) + EA.factory(C.x0 + 14, yardTop, mw, mh + (ph ? 14 : 30), { stacks: [[0.1, 0.34], [0.26, 0.26]], cols: 5, rows: ph ? 1 : 2, lit: Math.round((ph ? 5 : 10) * clamp(r.L / 24, 0, 1)), part: 0.76 });
+      
       var fy = gy - (ph ? 18 : 26);
       s += '<path class="flx-fence" d="M' + D.r1(C.x0 + 6) + ' ' + D.r1(fy) + 'H' + D.r1(gate - 18) + 'M' + D.r1(gate + 18) + ' ' + D.r1(fy) + 'H' + D.r1(C.x1 - 6) + 'M' + D.r1(gate - 18) + ' ' + D.r1(gy) + 'V' + D.r1(fy - 14) + 'M' + D.r1(gate + 18) + ' ' + D.r1(gy) + 'V' + D.r1(fy - 14) + '"/>';
       var hired = Math.round(r.L / 2), seekers = Math.round(r.seek / 2) - hired, pp = ph ? 17 : 30, sp = pp * 0.62, perRow = Math.max(1, Math.floor((gate - 26 - C.x0 - 20) / sp));
@@ -361,7 +362,7 @@
       var ty = bayTop + pp + 20 + (ph ? 30 : 38), inset = ph ? 84 : 116; Gm.track = [C.x0 + inset, ty, C.x1 - inset, ty];
       s += D.text(C.x0 + 10, ty + 4, ph ? '← machines' : '← more machines', { cls: 'flx-st is-k', fs: 11, w: 900 }, B) + D.text(C.x1 - 10, ty + 4, ph ? 'workers →' : 'more workers →', { cls: 'flx-st is-l', anchor: 'end', fs: 11, w: 900 }, B);
       var cars = Math.round(x.q / 20), cy = C.y1 - 10, cwid = Math.min((W - 20) / 10, ph ? 32 : 44);
-      for(var k = 0; k < cars; k++){ var cx = C.x0 + 12 + k * cwid; s += '<g class="flx-car"><rect x="' + D.r1(cx) + '" y="' + D.r1(cy - cwid * 0.3) + '" width="' + D.r1(cwid - 4) + '" height="' + D.r1(cwid * 0.3) + '" rx="4"/><path d="M' + D.r1(cx + cwid * 0.18) + ' ' + D.r1(cy - cwid * 0.3) + 'l' + D.r1(cwid * 0.12) + ' ' + D.r1(-cwid * 0.18) + 'h' + D.r1(cwid * 0.3) + 'l' + D.r1(cwid * 0.12) + ' ' + D.r1(cwid * 0.18) + 'z"/></g>'; }
+      for(var k = 0; k < cars; k++){ var cx = C.x0 + 12 + k * cwid; s += '<g class="flx-car">' + EA.car(cx, cy - 4, cwid - 5, k) + '</g>'; }
       s += D.text(C.x0 + 10, cy - cwid * 0.5 - 8, x.q + (ph ? ' cars an hour' : ' cars an hour (a car for every 20)'), { cls: 'flx-st is-q', fs: 11.5, w: 900 }, B);
       return s;
     }
