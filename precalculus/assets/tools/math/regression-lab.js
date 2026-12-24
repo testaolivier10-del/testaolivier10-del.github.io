@@ -179,9 +179,11 @@
      residual plots tell the truth are used: the situation's own model is the simplest one with no pattern, and every
      model that misses the built-in data misses these too (a lucky draw could let a wave through a box's volumes pass). */
   function verdicts(id, xs, ys){ return MORDER.map(function(k){ var F = fit(k, xs, ys); return F ? pattern(xs, F.res).pattern : null; }); }
+  /* one fit at a time, the slow sinusoid last, stopping at the first that disagrees */
+  function honest(want, best, xs, ys){ return [best].concat(MORDER).every(function(k, i){ if(i && !want[i - 1]) return true; var F = fit(k, xs, ys); return !F || pattern(xs, F.res).pattern === (i > 0); }); }
   function fresh(id, seed){
     var D = DATASETS[id], d0 = data(id), want = verdicts(id, d0.xs, d0.ys);
-    for(var s = seed, n0 = 0; n0 < 400; n0++, s++){ var ys = noisy(s, D.xs, D.make, D.amp); if(D.xs.every(function(x, i){ return id === 'daylight' || ys[i] > 0; }) && simplest(id, D.xs, ys) === D.best && verdicts(id, D.xs, ys).every(function(p, i){ return !want[i] || p; })) return { xs: D.xs.slice(), ys: ys, seed: s }; }
+    for(var s = seed, n0 = 0; n0 < 400; n0++, s++){ var ys = noisy(s, D.xs, D.make, D.amp); if(D.xs.every(function(x, i){ return id === 'daylight' || ys[i] > 0; }) && honest(want, D.best, D.xs, ys) && simplest(id, D.xs, ys) === D.best) return { xs: D.xs.slice(), ys: ys, seed: s }; }
     return data(id);
   }
 

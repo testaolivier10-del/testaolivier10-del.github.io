@@ -114,12 +114,13 @@
     /* ---------------------------------------------------- the paper: grid, numbers, points, the zero line */
     function drawStatic(){
       var g = G, o = [], xt = S.id === 'daylight' ? [2, 4, 6, 8, 10, 12] : P.ticks(g.x[0], g.x[1], g.wide ? 8 : 5), yt = P.ticks(g.y[0], g.y[1], g.wide ? 5 : 4), box = function(R, c){ return '<rect class="rl2-csh" x="' + (R[0] + 1) + '" y="' + (R[1] + 3) + '" width="' + (R[2] - R[0]) + '" height="' + (R[3] - R[1]) + '" rx="12"/><rect class="rl2-card ' + c + '" x="' + R[0] + '" y="' + R[1] + '" width="' + (R[2] - R[0]) + '" height="' + (R[3] - R[1]) + '" rx="12"/>'; };
+      var falls = D0.ys[0] > (g.y[0] + g.y[1]) / 2;   // the y name keeps clear of the first points
       o.push(box(g.paper, 'is-paper'));
       xt.forEach(function(v){ var q = r1(g.sx(v)); o.push('<path class="rl2-grid" d="M' + q + ' ' + r1(g.T) + 'V' + r1(g.B) + 'M' + q + ' ' + r1(g.RT) + 'V' + r1(g.RB) + '"/><text class="rl2-tk" x="' + q + '" y="' + r1(g.B + 26) + '" text-anchor="middle">' + num(v) + '</text>'); });
       yt.forEach(function(v){ var q = r1(g.sy(v)); o.push('<path class="rl2-grid" d="M' + r1(g.L) + ' ' + q + 'H' + r1(g.R) + '"/><text class="rl2-tk is-y" data-y="' + q + '" x="' + r1(g.L - 7) + '" y="' + r1(q + 4) + '" text-anchor="end">' + num(v) + '</text>'); });
       o.push('<path class="rl2-axis" d="M' + r1(g.L) + ' ' + r1(g.T) + 'V' + r1(g.B) + 'H' + r1(g.R) + 'M' + r1(g.L) + ' ' + r1(g.RT) + 'V' + r1(g.RB) + '"/><path class="rl2-zero" d="M' + r1(g.L) + ' ' + r1((g.RT + g.RB) / 2) + 'H' + r1(g.R) + '"/>');
       o.push('<text class="rl2-tk" x="' + r1(g.L - 7) + '" y="' + r1((g.RT + g.RB) / 2 + 4) + '" text-anchor="end">0</text><text class="rl2-axl" x="' + r1(g.L) + '" y="' + r1(g.RT - 12) + '">Residuals</text>');
-      o.push('<text class="rl2-axl" x="' + r1(g.R) + '" y="' + r1(g.B + 42) + '" text-anchor="end">' + esc(D().x) + '</text><text class="rl2-axl" x="' + r1(g.L + 8) + '" y="' + r1(g.T + 12) + '">' + esc(D().y) + '</text>');
+      o.push('<text class="rl2-axl" x="' + r1(g.R) + '" y="' + r1(g.B + 42) + '" text-anchor="end">' + esc(D().x) + '</text><text class="rl2-axl" x="' + r1(falls ? g.R : g.L + 8) + '" y="' + r1(g.T + 12) + '"' + (falls ? ' text-anchor="end"' : '') + '>' + esc(D().y) + '</text>');
       gS.innerHTML = o.join('');
       var c = svg.querySelector('#rl2-clip rect'); c.setAttribute('x', r1(g.L)); c.setAttribute('y', r1(g.T)); c.setAttribute('width', r1(g.R - g.L)); c.setAttribute('height', r1(g.B - g.T));
       models.style.height = (g.strip - 14) + 'px';
