@@ -20,6 +20,7 @@
    TEST YOURSELF: ApMacroTools.drill with the model's eight kinds (record ids indicators-lab:<context>:<step>). */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath;
   (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers and formulas'); })();
   if(!T || !M || !M.indicatorsLab || M.indicatorsLab.stub) return;
@@ -179,7 +180,7 @@
       var streetH = rows * (ch + 12) + 60; g.cueY = top + rows * (ch + 12) + 22;
       bg += '<rect class="ilx-sky" x="8" y="' + top + '" width="' + f1(W - 16) + '" height="' + f1(streetH) + '" rx="12"/>';
       bg += '<rect class="ilx-road" x="8" y="' + f1(top + streetH - 18) + '" width="' + f1(W - 16) + '" height="18"/>';
-      for(var b = 0; b < Math.floor((W - 16) / 70); b++){ var bx = 14 + b * 70, bh = 30 + ((b * 29) % 4) * 10; bg += '<rect class="ilx-bld is-' + (b % 3) + '" x="' + bx + '" y="' + f1(top + streetH - 18 - bh) + '" width="56" height="' + bh + '" rx="2"/>'; }
+      for(var b = 0; b < Math.floor((W - 16) / 70); b++){ var bx = 14 + b * 70, bh = 30 + ((b * 29) % 4) * 10; bg += b % 4 === 2 ? EA.shop(bx, top + streetH - 18, 56, 34 + (b % 3) * 4, { k: b }) : b % 4 === 3 ? EA.house(bx + 6, top + streetH - 18, 44, 26, { k: b }) : EA.office(bx, top + streetH - 18, 56, bh, { k: b, rows: Math.max(2, Math.round(bh / 13)), cols: 4, lit: (b * 5) % 9 }); }
       g.cards = [];
       econ.forEach(function(t, i){
         var r = Math.floor(i / cols), c = i % cols, x = 12 + c * (cw + 10), y = top + 10 + r * (ch + 12);
@@ -268,11 +269,11 @@
       var top = 56, ch = ph ? 150 : 170, cw = ph ? W - 16 : W * 0.46;
       bg += '<rect class="ilx-wall" x="8" y="' + top + '" width="' + f1(cw) + '" height="' + f1(ch) + '" rx="12"/><rect class="ilx-counter" x="8" y="' + f1(top + ch - 34) + '" width="' + f1(cw) + '" height="34"/>';
       var gx = 20, groupW = (cw - 36) / 3, base = top + ch - 40;
-      var r = Math.min(10, groupW / 11);
+      var r = Math.min(ph ? 10 : 15, groupW / 12.5);
       for(var i = 0; i < B[0].q; i++){ var col = i % 5, row = Math.floor(i / 5); bg += pizza(gx + r + col * (r * 2 + 2), base - r - row * (r * 2 + 2), r); }
-      var tkW = Math.min(28, groupW / 4.6), gx2 = gx + groupW + 8;
+      var tkW = Math.min(ph ? 28 : 46, groupW / 4), gx2 = gx + groupW + 8;
       for(var k = 0; k < B[1].q; k++) bg += ticket(gx2 + (k % 2) * (tkW + 6), base - tkW * 0.6 - Math.floor(k / 2) * (tkW * 0.6 + 6), tkW);
-      var cnW = Math.min(20, groupW / 6), gx3 = gx + 2 * groupW + 12;
+      var cnW = Math.min(ph ? 20 : 34, groupW / 6), gx3 = gx + 2 * groupW + 12;
       for(var m = 0; m < 4; m++) bg += can(gx3 + m * (cnW + 6), base - cnW * 1.25, cnW);
       // the price tags, this year's
       [[gx, B[0]], [gx2, B[1]], [gx3, B[2]]].forEach(function(pr, j){ var label = B[j].q + ' ' + (j === 2 ? 'gal gas' : B[j].name.toLowerCase().replace('movie ', '')), price = money(B[j].p[yi], 1) + (j === 2 ? '/gal' : ' each');
@@ -395,7 +396,7 @@
       var b = S[gp], s = b.s, per = Math.max(1, Math.floor(b.w / s)), r = Math.floor(k / per), c = k % per;
       return [b.x + c * s + s / 2, b.y + b.h - r * (s * 1.5)];
     }
-    function figure(x, y, s, cls){ return '<g class="ilx-pp ' + cls + '"><circle cx="' + f1(x) + '" cy="' + f1(y - s * 1.05) + '" r="' + f1(s * 0.26) + '"/><path d="M' + f1(x - s * 0.3) + ' ' + f1(y) + 'L' + f1(x - s * 0.24) + ' ' + f1(y - s * 0.66) + 'Q' + f1(x) + ' ' + f1(y - s * 0.9) + ' ' + f1(x + s * 0.24) + ' ' + f1(y - s * 0.66) + 'L' + f1(x + s * 0.3) + ' ' + f1(y) + 'Z"/></g>'; }
+    function figure(x, y, s, cls, i){ return EA.person(x, y, s * 1.34, i || 0, { cls: 'ilx-pp ' + cls, state: true, noshadow: s < 24 }); }
     function paintJobs(){
       var g = Gm, W = g.W, ph = g.phone, f = g.f, bg = '', fg = '', S = slotsOf(g), c = counts();
       // the places
@@ -420,7 +421,7 @@
         var a = slotPos(S, p.from, order0[p.from]++), b = slotPos(S, p.to, order[p.to]++), tt = clamp((p.t - p.d / (0.7 + p.d)) / (1 - p.d / (0.7 + p.d)), 0, 1), e = tt < 0.5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2;
         pos[i] = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(Math.PI * e) * 18];
       });
-      st.people.forEach(function(p, i){ var gp = groupOf(p), cls = gp === 'E' ? 'is-e' : gp.charAt(0) === 'u' ? 'is-u' : 'is-n'; bg += figure(pos[i][0], pos[i][1], S[p.to].s * 1.05, cls + (p.t < 1 ? ' is-walk' : '')); });
+      st.people.forEach(function(p, i){ var gp = groupOf(p), cls = gp === 'E' ? 'is-e' : gp.charAt(0) === 'u' ? 'is-u' : 'is-n'; bg += figure(pos[i][0], pos[i][1], S[p.to].s * 1.05, cls + (p.t < 1 ? ' is-walk' : ''), i); });
       // the rates, from the people counted where they are
       var u = lf ? U / lf * 100 : 0, nat = lf ? (c.uF + c.uS) / lf * 100 : 0, lfpr = lf;
       var ry = S.bottom - 8, rows = ph ? [['Unemployment rate', U + ' ÷ ' + lf + ' = ' + n(u, 1) + '%'], ['Natural rate', (c.uF + c.uS) + ' ÷ ' + lf + ' = ' + n(nat, 1) + '%'], ['Participation', lf + ' ÷ 100 = ' + lfpr + '%']] : [['Unemployment rate = ' + U + ' ÷ ' + lf + ' = ' + n(u, 1) + '%', ''], ['Natural rate = ' + (c.uF + c.uS) + ' ÷ ' + lf + ' = ' + n(nat, 1) + '%', ''], ['Participation = ' + lf + ' ÷ 100 = ' + lfpr + '%', '']];

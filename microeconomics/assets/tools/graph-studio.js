@@ -17,6 +17,7 @@
    two goods on the other axes accepted. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, G = window.ApMicroGraph, GR = window.ApMicroGrade;
   if(!T || !M || !M.graphStudio || M.graphStudio.stub || !G || !GR) return;
   var GS = M.graphStudio, esc = T.esc;
@@ -287,8 +288,14 @@
       var t = word + (d ? ' ' + DIRW[d] : ''), w = tw(t, f, 800) + 20, h = f + 12;
       return { bg: '<rect class="gmx-sign" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="7"/>', fg: tx(x + w / 2, y + h / 2 + f * 0.36, t, 'gmx-sgt' + (d === 'up' ? ' is-up' : d === 'down' ? ' is-dn' : ''), 'middle', f), w: w, h: h };
     }
-    function person(x, y, s, k){ return '<g class="gmx-pp is-' + (k % 3) + '"><circle cx="' + f1(x) + '" cy="' + f1(y - s * 2.3) + '" r="' + f1(s * 0.55) + '"/><path d="M' + f1(x - s * 0.62) + ' ' + f1(y) + 'L' + f1(x - s * 0.5) + ' ' + f1(y - s * 1.5) + 'Q' + f1(x) + ' ' + f1(y - s * 1.95) + ' ' + f1(x + s * 0.5) + ' ' + f1(y - s * 1.5) + 'L' + f1(x + s * 0.62) + ' ' + f1(y) + 'Z"/></g>'; }
-    function bld(x, y1, w, h, cls){ var o = '<rect class="gmx-bld ' + (cls || '') + '" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="2"/>'; for(var r = 0; r < Math.floor((h - 14) / 16); r++) for(var c = 0; c < 2; c++) o += '<rect class="gmx-win" x="' + f1(x + w * (0.16 + c * 0.44)) + '" y="' + f1(y1 - h + 8 + r * 16) + '" width="' + f1(w * 0.26) + '" height="9" rx="1"/>'; return o; }
+    function person(x, y, s, k){ return EA.person(x, y, s * 3.5, k); }
+    function bld(x, y1, w, h, cls){
+      var t = String(cls || ''), k = +t.replace(/\D/g, '') || 0;
+      if(t === 'is-house') return h > w * 1.5 ? EA.office(x, y1, w, h, { k: 1, rows: Math.max(2, Math.floor(h / 16)), cols: 2, lit: 99 }) : EA.house(x, y1, w, Math.max(9, h * 0.72), { k: Math.round(x) % 5, roof: Math.min(w * 0.4, Math.max(6, h * 0.4)) });
+      if(t === 'is-mill' || (t === 'is-firm' && w > 60)) return EA.factory(x, y1, w, h, { cols: Math.max(3, Math.round(w / 26)), rows: h > 60 ? 2 : 1, lit: 99, stacks: t === 'is-mill' ? [] : [[0.1, 0.28]] });
+      if(t === 'is-farm') return EA.house(x, y1, w, h * 0.66, { k: 0, roof: h * 0.4 });
+      return EA.shop(x, y1, w, h, { k: t === 'is-firm' ? 0 : k });
+    }
     /* the drawn result now against the start: which way the price (wage) and the quantity moved at the crossing */
     function readoutNow(sp){
       var k = G.KINDS[sp.kind]; if(!k.out || !k.eq) return null;
@@ -299,30 +306,34 @@
     function scene(S, g, sp, ro){
       var bg = '', fg = '', f = g.ph ? 11.5 : 12.5, W = S.x1 - S.x0, Hs = S.y1 - S.y0, gid = st.g, ground = Hs > 260 ? S.y0 + Hs * 0.7 : S.y1 - clamp(Hs * 0.18, 14, 60), avail = ground - S.y0 - 30, s = clamp(avail / 80, 0.7, 2.6);
       bg += '<rect class="gmx-sky" x="' + f1(S.x0) + '" y="' + f1(S.y0) + '" width="' + f1(W) + '" height="' + f1(Hs) + '" rx="12"/>';
-      bg += '<path class="gmx-hill" d="M' + f1(S.x0) + ' ' + f1(ground) + 'V' + f1(ground - avail * 0.3) + 'Q' + f1(S.x0 + W * 0.3) + ' ' + f1(ground - avail * 0.5) + ' ' + f1(S.x0 + W * 0.55) + ' ' + f1(ground - avail * 0.28) + 'T' + f1(S.x1) + ' ' + f1(ground - avail * 0.34) + 'V' + f1(ground) + 'Z"/>';
+      bg += EA.hills(S.x0, S.x1, ground, avail * 0.42);
       bg += '<rect class="gmx-ground" x="' + f1(S.x0) + '" y="' + f1(ground) + '" width="' + f1(W) + '" height="' + f1(S.y1 - ground) + '" rx="10"/>';
-      [[0.5, 0.2], [0.78, 0.34]].forEach(function(c){ var cx = S.x0 + W * c[0], cy = S.y0 + (ground - S.y0) * c[1] + 6, r = 6 * Math.min(s, 1.8); bg += '<path class="gmx-cloud" d="M' + f1(cx - 3 * r) + ' ' + f1(cy) + 'a' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(1.6 * r) + ' ' + f1(-r) + 'a' + f1(1.3 * r) + ' ' + f1(1.3 * r) + ' 0 0 1 ' + f1(2.4 * r) + ' 0a' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(1.6 * r) + ' ' + f1(r) + 'Z"/>'; });
-      var x0 = S.x0 + 14, room = (W - 28) * (g.ph ? 0.58 : 0.62), d = ro && ro.any ? ro.o : null, signs = [], nm = words().words || {};
+      bg += EA.road(S.x0, S.x1, ground, S.y1, 2);
+      [[0.46, 0.24], [0.8, 0.42]].forEach(function(c){ bg += EA.cloud(S.x0 + W * c[0], S.y0 + (ground - S.y0) * c[1] + 6, 5.5 * Math.min(s, 1.8)); });
+      // a wide strip above two graphs: the scene stands in the middle of a town, not alone at its left end
+      var wide = W > (S.y1 - S.y0) * 5;
+      if(wide){ [0.03, 0.17, 0.235, 0.7, 0.78].forEach(function(q, i){ bg += EA.tree(S.x0 + W * q, ground, (26 + (i % 3) * 6) * Math.max(1, s), i); }); [0.06, 0.11, 0.73].forEach(function(q, i){ bg += EA.house(S.x0 + W * q, ground, 26 * Math.max(1, s), 17 * Math.max(1, s), { k: i }); }); }
+      var x0 = S.x0 + (wide ? W * 0.3 : 14), room = (W - 28) * (g.ph ? 0.58 : 0.62), d = ro && ro.any ? ro.o : null, signs = [], nm = words().words || {};
       var q = ro ? ro.e1[0] : 5, cnt = Math.max(0, Math.round(q));
       fg += tx(S.x0 + 12, S.y0 + 20, SCENE_NAME[gid] || '', 'gmx-sn', 'start', f + 0.5);
       if(gid === 'sd' || gid === 'policy' || gid === 'externality'){
         var sw = Math.min(room * 0.5, 120 * s), sh2 = Math.min(avail * 0.75, 70 * s), sx = x0 + 4;
-        bg += '<rect class="gmx-stall" x="' + f1(sx) + '" y="' + f1(ground - sh2 + 10 * s) + '" width="' + f1(sw) + '" height="' + f1(sh2 - 10 * s) + '"/>';
-        for(var i = 0; i < 6; i++) bg += '<path class="gmx-awn' + (i % 2 ? ' is-b' : '') + '" d="M' + f1(sx - 6 + i * (sw + 12) / 6) + ' ' + f1(ground - sh2) + 'h' + f1((sw + 12) / 6) + 'l-2 ' + f1(10 * s) + 'h' + f1(-(sw + 12) / 6 + 4) + 'Z"/>';
-        for(var b = 0; b < cnt; b++) bg += '<rect class="gmx-sack" x="' + f1(sx + 6 + (b % 5) * Math.min(13 * s, (sw - 12) / 5)) + '" y="' + f1(ground - 12 * s - Math.floor(b / 5) * 11 * s) + '" width="' + f1(Math.min(10 * s, (sw - 12) / 5 - 2)) + '" height="' + f1(9 * s) + '" rx="2"/>';
-        if(gid === 'externality'){ var mx = sx + sw + 30 * s; bg += bld(mx, ground, 34 * s, 46 * s, 'is-mill') + '<rect class="gmx-chim" x="' + f1(mx + 22 * s) + '" y="' + f1(ground - 64 * s) + '" width="' + f1(6 * s) + '" height="' + f1(18 * s) + '"/>'; var neg = !sp.ext || /neg/.test(sp.ext.type); if(neg) for(var p0 = 0; p0 < 3; p0++) bg += '<circle class="gmx-smoke" cx="' + f1(mx + 26 * s + p0 * 9 * s) + '" cy="' + f1(ground - 70 * s - p0 * 7 * s) + '" r="' + f1((5 + p0 * 2) * s) + '"/>'; }
-        else for(var pb = 0; pb < 3; pb++) bg += person(sx + sw + 18 * s + pb * 15 * s, ground, 6.5 * s, pb);
+        bg += EA.stall(sx, ground, sw, sh2, { k: 0, counter: 0.36, awn: 0.2 });
+        for(var b = 0; b < cnt; b++) bg += EA.sack('gmx-sack', sx + 6 + (b % 5) * Math.min(13 * s, (sw - 12) / 5), ground - sh2 * 0.4 - 10 * s - Math.floor(b / 5) * 9.4 * s, Math.min(11 * s, (sw - 12) / 5 - 1), 10 * s);
+        if(gid === 'externality'){ var mx = sx + sw + 30 * s; bg += bld(mx, ground, 34 * s, 46 * s, 'is-mill') + '<path class="ea-chim" d="M' + f1(mx + 22 * s) + ' ' + f1(ground - 36 * s) + 'v' + f1(-28 * s) + 'h' + f1(6 * s) + 'v' + f1(28 * s) + 'z"/>'; var neg = !sp.ext || /neg/.test(sp.ext.type); if(neg) for(var p0 = 0; p0 < 3; p0++) bg += EA.puff('gmx-smoke', mx + 26 * s + p0 * 9 * s, ground - 70 * s - p0 * 7 * s, (6 + p0 * 2.2) * s); }
+        if(gid !== 'externality') bg += EA.tree(S.x1 - 30 * s, ground, 62 * s);
+        if(gid !== 'externality') for(var pb = 0; pb < 3; pb++) bg += person(sx + sw + 20 * s + pb * 16 * s, ground + 4 * s, 9.5 * s, pb);
         signs.push(['Price', d ? d.price : null], [g.ph ? cnt + ' sold' : 'Sold: ' + cnt + ' sacks', d ? d.quantity : null]);
       } else if(gid === 'labor' || gid === 'monopsony'){
         var wk = gid === 'labor' ? cnt : Math.max(0, Math.round(((G.named(sp, st.ds, 'hire') || [5])[0])));
         bg += bld(x0, ground, Math.min(room * 0.36, 80 * s), Math.min(avail * 0.85, 66 * s), 'is-firm');
         var stp = Math.min(13 * s, (room - Math.min(room * 0.36, 80 * s) - 12) / Math.max(1, wk));
-        for(var u = 0; u < wk; u++) bg += person(x0 + Math.min(room * 0.36, 80 * s) + 14 + u * stp, ground, 6 * s, u);
+        for(var u = 0; u < wk; u++) bg += person(x0 + Math.min(room * 0.36, 80 * s) + 16 + u * stp, ground + 2, 8.5 * s, u);
         if(gid === 'labor') signs.push(['Wage', d ? d.wage : null], [g.ph ? cnt + ' hired' : 'Hired: ' + cnt, d ? d['quantity of labor'] : null]);
         else signs.push([g.ph ? wk + ' hired' : 'Hired: ' + wk, null]);
       } else if(gid === 'ppc'){
         var isl = Math.min(room, 220 * s), ih = Math.min(avail * 0.8, 60 * s);
-        bg += '<path class="gmx-island" d="M' + f1(x0) + ' ' + f1(ground + 4) + 'Q' + f1(x0 + isl * 0.1) + ' ' + f1(ground - ih) + ' ' + f1(x0 + isl * 0.5) + ' ' + f1(ground - ih) + 'Q' + f1(x0 + isl * 0.9) + ' ' + f1(ground - ih) + ' ' + f1(x0 + isl) + ' ' + f1(ground + 4) + 'Z"/>';
+        bg += '<rect class="gsx-sea" x="' + f1(S.x0) + '" y="' + f1(ground) + '" width="' + f1(W) + '" height="' + f1(S.y1 - ground) + '"/>' + EA.waves(S.x0, S.x1, ground + 14, S.y1) + '<path class="ea-sand" d="M' + f1(x0 - 8) + ' ' + f1(ground + 11) + 'q' + f1(isl / 2 + 8) + ' ' + f1(-14) + ' ' + f1(isl + 16) + ' 0z"/>' + '<path class="gmx-island" d="M' + f1(x0) + ' ' + f1(ground + 4) + 'Q' + f1(x0 + isl * 0.1) + ' ' + f1(ground - ih) + ' ' + f1(x0 + isl * 0.5) + ' ' + f1(ground - ih) + 'Q' + f1(x0 + isl * 0.9) + ' ' + f1(ground - ih) + ' ' + f1(x0 + isl) + ' ' + f1(ground + 4) + 'Z"/>';
         bg += bld(x0 + isl * 0.18, ground - 4, 30 * s, 34 * s, 'is-firm') + bld(x0 + isl * 0.6, ground - 4, 26 * s, 26 * s, 'is-farm');
         var pc0 = (G.curves(sp, st.ds)[0] || {}).at || 7; signs.push([(pc0 > 7.2 ? 'Grows' : pc0 < 6.8 ? 'Shrinks' : 'Today'), pc0 > 7.2 ? 'up' : pc0 < 6.8 ? 'down' : null]);
       } else if(gid === 'lorenz'){

@@ -14,6 +14,7 @@
    TEST YOURSELF: ApMicroTools.drill with the model's kinds; record ids cost-lab:<context>:<step>. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, CL = M && M.costLab, G = window.ApMicroGraph, GR = window.ApMicroGrade;
   var app = document.getElementById('app');
   if(!T || !CL || !G || !app) return;
@@ -210,7 +211,7 @@
         var w = '';
         w += '<rect class="clx-wall" x="' + D.r1(C.x0) + '" y="' + D.r1(C.y0) + '" width="' + D.r1(W) + '" height="' + D.r1(fy - C.y0) + '" rx="12"/>';
         w += '<rect class="clx-floor" x="' + D.r1(C.x0) + '" y="' + D.r1(fy) + '" width="' + D.r1(W) + '" height="' + D.r1(C.y1 - fy) + '"/>';
-        var dw = 30 * k, dh = 62 * k; w += '<rect class="clx-door" x="' + D.r1(C.x0 + 10) + '" y="' + D.r1(fy - dh) + '" width="' + D.r1(dw) + '" height="' + D.r1(dh) + '" rx="3"/><circle class="clx-knob" cx="' + D.r1(C.x0 + 10 + dw - 6) + '" cy="' + D.r1(fy - dh / 2) + '" r="2"/>';
+        var dw = 30 * k, dh = 62 * k; w += EA.door(C.x0 + 10, fy, dw, dh, 'is-1');
         var ow = 74 * k, oh = 92 * k, ox = C.x1 - ow - 10, oy = fy - oh;
         w += '<rect class="clx-oven" x="' + D.r1(ox) + '" y="' + D.r1(oy) + '" width="' + D.r1(ow) + '" height="' + D.r1(oh) + '" rx="6"/><rect class="clx-ovdoor" x="' + D.r1(ox + 8 * k) + '" y="' + D.r1(oy + oh * 0.36) + '" width="' + D.r1(ow - 16 * k) + '" height="' + D.r1(oh * 0.4) + '" rx="4"/><rect class="clx-fire" x="' + D.r1(ox + 14 * k) + '" y="' + D.r1(oy + oh * 0.62) + '" width="' + D.r1(ow - 28 * k) + '" height="' + D.r1(oh * 0.1) + '" rx="2"/><rect class="clx-flue" x="' + D.r1(ox + ow * 0.4) + '" y="' + D.r1(C.y0) + '" width="' + D.r1(ow * 0.2) + '" height="' + D.r1(oy - C.y0) + '"/>';
         w += D.text(ox + ow / 2, oy + oh * 0.24, 'Oven', { cls: 'clx-ovt', anchor: 'middle', fs: ph ? 11 : 12.5 });
@@ -226,7 +227,7 @@
         if(grow > 0){ s += '<rect class="clx-rack" x="' + D.r1(sx - rw / 2) + '" y="' + D.r1(ry) + '" width="' + D.r1(rw) + '" height="' + D.r1(rh) + '" fill="url(#clx-loaves)"/><rect class="clx-rackf" x="' + D.r1(sx - rw / 2) + '" y="' + D.r1(ry) + '" width="' + D.r1(rw) + '" height="' + D.r1(rh) + '"/>'; }
         if(grow >= 0.999 && st.tab !== 'change') s += D.text(sx, ry - 5, '+' + mp, { cls: 'clx-mp' + (i === st.L ? ' is-last' : ''), anchor: 'middle', fs: ph ? 11 : 12.5 }, B);
         // the baker: apron and hat
-        s += '<g class="clx-baker' + (i === Math.round(st.L) && p >= 1 ? ' is-last' : '') + '"><circle class="clx-head" cx="' + D.r1(bx) + '" cy="' + D.r1(fy - 27 * hk) + '" r="' + D.r1(4.6 * hk) + '"/><path class="clx-hat" d="M' + D.r1(bx - 5 * hk) + ' ' + D.r1(fy - 31 * hk) + 'h' + D.r1(10 * hk) + 'v-5a3 3 0 0 0 -10 0z"/><path class="clx-body" d="M' + D.r1(bx - 6 * hk) + ' ' + D.r1(fy) + 'v' + D.r1(-14 * hk) + 'a6 6 0 0 1 ' + D.r1(12 * hk) + ' 0v' + D.r1(14 * hk) + 'z"/><rect class="clx-apron" x="' + D.r1(bx - 3.5 * hk) + '" y="' + D.r1(fy - 17 * hk) + '" width="' + D.r1(7 * hk) + '" height="' + D.r1(16 * hk) + '" rx="1.5"/></g>';
+        s += EA.person(bx, fy + 1, 38 * hk, i, { hat: 'baker', apron: true, cls: 'clx-baker' + (i === Math.round(st.L) && p >= 1 ? ' is-last' : '') });
       }
       return s;
     }

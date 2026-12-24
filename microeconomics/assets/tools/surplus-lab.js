@@ -22,6 +22,7 @@
    surplus-lab:<context>:<step>. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMicroTools, M = window.ApMicroMath, S = M && M.surplusLab, G = window.ApMicroGraph;
   var app = document.getElementById('app');
   if(!T || !S || !G || !app) return;
@@ -370,7 +371,7 @@
     }
 
     /* ---------------------------------------------------- the fair */
-    function person(x, y, h, cls){ var hr = h * 0.16; return '<g class="slx-p ' + cls + '"><circle cx="' + D.r1(x) + '" cy="' + D.r1(y - h + hr) + '" r="' + D.r1(hr) + '"/><path d="M' + D.r1(x - h * 0.2) + ' ' + D.r1(y) + 'v' + D.r1(-h * 0.42) + 'a' + D.r1(h * 0.2) + ' ' + D.r1(h * 0.2) + ' 0 0 1 ' + D.r1(h * 0.4) + ' 0v' + D.r1(h * 0.42) + 'z"/></g>'; }
+    function person(x, y, h, cls, i){ return EA.person(x, y, h, i || 0, { cls: 'slx-p ' + cls, state: cls === 'is-short' }); }
     function bottle(x, y, s, cls){ return '<g class="slx-bt ' + (cls || '') + '"><rect x="' + D.r1(x - s * 0.22) + '" y="' + D.r1(y - s) + '" width="' + D.r1(s * 0.44) + '" height="' + D.r1(s * 0.78) + '" rx="' + D.r1(s * 0.12) + '"/><rect class="slx-btc" x="' + D.r1(x - s * 0.1) + '" y="' + D.r1(y - s * 1.16) + '" width="' + D.r1(s * 0.2) + '" height="' + D.r1(s * 0.2) + '"/></g>'; }
     function crate(x, y, w, cls){ var h = w * 0.62; return '<g class="slx-cr ' + (cls || '') + '"><rect x="' + D.r1(x - w / 2) + '" y="' + D.r1(y - h) + '" width="' + D.r1(w) + '" height="' + D.r1(h) + '" rx="2"/><path d="M' + D.r1(x - w / 2 + 2) + ' ' + D.r1(y - h / 2) + 'H' + D.r1(x + w / 2 - 2) + '"/></g>'; }
     function fair(r, B){
@@ -391,7 +392,7 @@
         var cx = x0 + i * cw, wtp = pD(mm, 10 * i + 5), cost = pS(mm, 10 * i + 5);
         // buyers: served (bottle and a green bar of surplus), wanting but none (a shortage), priced out (faded)
         var bs = i < served ? 'is-buy' : i < wantB ? 'is-short' : 'is-out', gone = wtp < 0.05;
-        if(!gone) s += person(cx, yb, ph0, bs);
+        if(!gone) s += person(cx, yb, ph0, bs, i);
         if(i < served) s += bottle(cx + ph0 * 0.32, yb - ph0 * 0.22, ph0 * 0.36, 'is-tea');
         if(bs === 'is-short') s += '<path class="slx-x" d="M' + D.r1(cx + ph0 * 0.2) + ' ' + D.r1(yb - ph0 * 0.62) + 'l7 7m0 -7l-7 7"/>';
         var sy = yb - ph0 - 4;
@@ -401,7 +402,7 @@
         if(i < served){ var hb = Math.max(0, (wtp - pb) * kpx); if(hb > 0.5) s += '<rect class="slx-bar is-cs" x="' + D.r1(cx - cw * 0.2) + '" y="' + D.r1(sy - 18 - hb) + '" width="' + D.r1(cw * 0.4) + '" height="' + D.r1(hb) + '" rx="1.5"/>'; }
         // sellers: a stand; selling (a crate out front and a gold bar), unsold crates (a surplus), or closed (cost above the price)
         var ss = i < sellDom ? 'is-sell' : i < willS ? 'is-unsold' : 'is-closed', sw0 = Math.min(cw - 6, ph ? 28 : 40), sh0 = ph0 * 0.9;
-        s += '<g class="slx-stand ' + ss + '"><rect x="' + D.r1(cx - sw0 / 2) + '" y="' + D.r1(ys - sh0 * 0.62) + '" width="' + D.r1(sw0) + '" height="' + D.r1(sh0 * 0.62) + '"/><path class="slx-aw' + (i % 2 ? ' is-b' : '') + '" d="M' + D.r1(cx - sw0 / 2 - 2) + ' ' + D.r1(ys - sh0 * 0.62) + 'l' + D.r1(sw0 / 2 + 2) + ' ' + D.r1(-sh0 * 0.34) + 'l' + D.r1(sw0 / 2 + 2) + ' ' + D.r1(sh0 * 0.34) + 'z"/></g>';
+        s += EA.stall(cx - sw0 / 2, ys, sw0, sh0 * 0.96, { cls: 'slx-stand ' + ss, k: i % 2, counter: 0.3, awn: 0.26 });
         if(ss !== 'is-closed') s += crate(cx, ys, Math.min(cw * 0.5, 18), ss === 'is-unsold' ? 'is-unsold' : '');
         var ty = ys - sh0 - 4;
         s += '<g class="slx-sign is-cost"><rect x="' + D.r1(cx - cw / 2 + 2) + '" y="' + D.r1(ty - 15) + '" width="' + D.r1(cw - 4) + '" height="15" rx="3"/></g>';
@@ -423,7 +424,7 @@
         // a ship at the dock (the bottom row: it sells beside the stands) with a crate for every 10 bottles
         var shw = Math.min(rw, 100), shx = dx - shw / 2;
         s += '<rect class="slx-water" x="' + D.r1(rx - 2) + '" y="' + D.r1(ys - 6) + '" width="' + D.r1(rw + 6) + '" height="12" rx="3"/>';
-        s += '<path class="slx-ship" d="M' + D.r1(shx) + ' ' + D.r1(dy - 22) + 'h' + D.r1(shw) + 'l-10 18h' + D.r1(-shw + 20) + 'z"/>';
+        s += EA.ship(shx, shx + shw, dy - 3, 19, -1);
         var cwd = Math.min(21, (shw - 22) / 4);
         for(var j = 0; j < n; j++){ var cc = j % 4, rr2 = Math.floor(j / 4); s += crate(shx + 10 + cwd / 2 + cc * (cwd + 1), dy - 22 - rr2 * (cwd * 0.62 + 1), cwd, r.exp ? 'is-exp' : 'is-imp'); }
         s += D.text(dx, C.y0 + 15, r.exp ? (ph ? 'Ship out' : 'Ship leaving') : (ph ? 'Ship in' : 'Ship arriving'), { cls: 'slx-st', anchor: 'middle', fs: 11, w: 800 }, B);

@@ -6,6 +6,7 @@
    figure is the stations row drawn by paint() below. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph;
   var app0 = document.getElementById('app');
   if(!T || !M || !M.policyChain || M.policyChain.stub || !G) return;
@@ -248,32 +249,23 @@
     function litAt(fam, j, n){ var L = CH.links.length; return Math.round(j * (L - 1) / Math.max(1, n - 1)); }
     function building(kind, x, y1, w, h, on){
       var o = '<g class="pcx-b' + (on ? ' is-on' : '') + '">', bw = w, by = y1 - h;
-      if(kind === 'bank-central' || kind === 'treasury' || kind === 'capitol'){
-        o += '<rect class="pcx-stone" x="' + r1(x) + '" y="' + r1(by + h * 0.3) + '" width="' + r1(bw) + '" height="' + r1(h * 0.7) + '"/>';
-        for(var i = 0; i < 5; i++) o += '<rect class="pcx-col" x="' + r1(x + bw * (0.08 + i * 0.19)) + '" y="' + r1(by + h * 0.38) + '" width="' + r1(bw * 0.08) + '" height="' + r1(h * 0.52) + '"/>';
-        o += '<path class="pcx-roof" d="M' + r1(x - 3) + ' ' + r1(by + h * 0.3) + 'L' + r1(x + bw / 2) + ' ' + r1(by + (kind === 'capitol' ? h * 0.12 : 0)) + 'L' + r1(x + bw + 3) + ' ' + r1(by + h * 0.3) + 'Z"/>';
-        if(kind === 'capitol') o += '<path class="pcx-roof" d="M' + r1(x + bw * 0.36) + ' ' + r1(by + h * 0.14) + 'A' + r1(bw * 0.14) + ' ' + r1(h * 0.14) + ' 0 0 1 ' + r1(x + bw * 0.64) + ' ' + r1(by + h * 0.14) + 'Z"/>';
-      } else if(kind === 'bank'){
-        o += '<rect class="pcx-wall is-bank" x="' + r1(x) + '" y="' + r1(by + h * 0.25) + '" width="' + r1(bw) + '" height="' + r1(h * 0.75) + '" rx="3"/><rect class="pcx-door" x="' + r1(x + bw * 0.4) + '" y="' + r1(by + h * 0.6) + '" width="' + r1(bw * 0.2) + '" height="' + r1(h * 0.4) + '"/>';
-        o += '<circle class="pcx-vault" cx="' + r1(x + bw * 0.2) + '" cy="' + r1(by + h * 0.55) + '" r="' + r1(Math.min(bw, h) * 0.12) + '"/>';
-      } else if(kind === 'site'){
-        o += '<path class="pcx-crane" d="M' + r1(x + bw * 0.2) + ' ' + r1(y1) + 'V' + r1(by) + 'H' + r1(x + bw * 0.95) + 'M' + r1(x + bw * 0.2) + ' ' + r1(by + 10) + 'L' + r1(x + bw * 0.4) + ' ' + r1(by) + 'M' + r1(x + bw * 0.8) + ' ' + r1(by) + 'V' + r1(by + h * 0.35) + '"/>';
-        o += '<rect class="pcx-beam" x="' + r1(x + bw * 0.45) + '" y="' + r1(by + h * 0.55) + '" width="' + r1(bw * 0.5) + '" height="' + r1(h * 0.45) + '"/>';
-      } else if(kind === 'shops' || kind === 'homes'){
-        for(var s = 0; s < 3; s++){ var sx = x + s * bw / 3, sh = h * (0.55 + 0.15 * (s % 2)); o += '<rect class="pcx-wall is-' + (kind === 'homes' ? 'home' : 'shop') + s + '" x="' + r1(sx + 2) + '" y="' + r1(y1 - sh) + '" width="' + r1(bw / 3 - 4) + '" height="' + r1(sh) + '" rx="2"/>' + (kind === 'homes' ? '<path class="pcx-roof" d="M' + r1(sx) + ' ' + r1(y1 - sh) + 'L' + r1(sx + bw / 6) + ' ' + r1(y1 - sh - h * 0.2) + 'L' + r1(sx + bw / 3) + ' ' + r1(y1 - sh) + 'Z"/>' : '<rect class="pcx-win" x="' + r1(sx + bw * 0.06) + '" y="' + r1(y1 - sh * 0.55) + '" width="' + r1(bw / 3 - bw * 0.12) + '" height="' + r1(sh * 0.3) + '"/>'); }
-      } else if(kind === 'factory'){
-        o += '<rect class="pcx-stack" x="' + r1(x + bw * 0.15) + '" y="' + r1(by) + '" width="' + r1(bw * 0.1) + '" height="' + r1(h * 0.5) + '"/><path class="pcx-wall is-fac" d="M' + r1(x) + ' ' + r1(y1) + 'V' + r1(by + h * 0.45) + 'l' + r1(bw / 3) + ' -' + r1(h * 0.15) + 'v' + r1(h * 0.15) + 'l' + r1(bw / 3) + ' -' + r1(h * 0.15) + 'v' + r1(h * 0.15) + 'l' + r1(bw / 3) + ' -' + r1(h * 0.15) + 'V' + r1(y1) + 'Z"/>';
-      } else if(kind === 'exchange'){
-        o += '<rect class="pcx-wall is-bank" x="' + r1(x) + '" y="' + r1(by + h * 0.2) + '" width="' + r1(bw) + '" height="' + r1(h * 0.8) + '" rx="3"/><rect class="pcx-board" x="' + r1(x + bw * 0.12) + '" y="' + r1(by + h * 0.3) + '" width="' + r1(bw * 0.76) + '" height="' + r1(h * 0.3) + '" rx="2"/>';
-      } else if(kind === 'harbor'){
-        o += '<rect class="pcx-sea" x="' + r1(x) + '" y="' + r1(y1 - h * 0.25) + '" width="' + r1(bw) + '" height="' + r1(h * 0.25) + '"/><path class="pcx-ship" d="M' + r1(x + bw * 0.15) + ' ' + r1(y1 - h * 0.25) + 'h' + r1(bw * 0.6) + 'l-' + r1(bw * 0.08) + ' ' + r1(h * 0.14) + 'h-' + r1(bw * 0.44) + 'z"/>';
-        for(var c = 0; c < 3; c++) o += '<rect class="pcx-box is-' + c + '" x="' + r1(x + bw * (0.22 + c * 0.16)) + '" y="' + r1(y1 - h * 0.25 - h * 0.18) + '" width="' + r1(bw * 0.14) + '" height="' + r1(h * 0.18) + '"/>';
+      if(kind === 'bank-central' || kind === 'treasury' || kind === 'capitol') o += EA.bank(x, y1, bw, h, { dome: kind === 'capitol' });
+      else if(kind === 'bank') o += EA.bank(x + bw * 0.08, y1, bw * 0.84, h * 0.86, { tint: 'v' });
+      else if(kind === 'site') o += EA.crane(x + bw * 0.14, y1, bw * 0.8, h * 0.88) + EA.frame(x + bw * 0.44, y1, bw * 0.42, h * 0.46);
+      else if(kind === 'shops') for(var s = 0; s < 3; s++) o += EA.shop(x + s * bw / 3 + 2, y1, bw / 3 - 4, h * (0.66 + 0.12 * (s % 2)), { k: s });
+      else if(kind === 'homes') for(var q = 0; q < 3; q++) o += EA.house(x + q * bw / 3 + 3, y1, bw / 3 - 6, h * (0.42 + 0.08 * (q % 2)), { k: q });
+      else if(kind === 'factory') o += EA.factory(x, y1, bw, h * 0.72, { stacks: [[0.12, 0.5], [0.3, 0.38]], cols: 4, rows: 1, lit: on ? 4 : 1 });
+      else if(kind === 'exchange') o += EA.shop(x, y1, bw, h * 0.86, { k: 1, plain: true, at: 0.62, awn: 0.12 }) + '<rect class="pcx-board" x="' + r1(x + bw * 0.12) + '" y="' + r1(y1 - h * 0.76) + '" width="' + r1(bw * 0.76) + '" height="' + r1(h * 0.24) + '" rx="2"/>' + EA.door(x + bw * 0.42, y1, bw * 0.16, h * 0.26, 'is-1');
+      else if(kind === 'harbor'){
+        o += '<rect class="pcx-sea" x="' + r1(x) + '" y="' + r1(y1 - h * 0.25) + '" width="' + r1(bw) + '" height="' + r1(h * 0.25) + '"/>' + EA.ship(x + bw * 0.08, x + bw * 0.86, y1 - h * 0.1, h * 0.17, 1);
+        for(var c = 0; c < 3; c++) o += EA.crate('pcx-box is-' + c, x + bw * (0.26 + c * 0.16), y1 - h * 0.27 - h * 0.17, bw * 0.14, h * 0.17);
       }
       return o + '</g>';
     }
     function town(T0, t){
       var B = BUILD[st.fam], n = B.length, W = T0.x1 - T0.x0, H = T0.y1 - T0.y0, gy = T0.y1 - 10, o = '';
       o += '<rect class="pcx-sky" x="' + r1(T0.x0) + '" y="' + r1(T0.y0) + '" width="' + r1(W) + '" height="' + r1(H) + '" rx="12"/><rect class="pcx-ground" x="' + r1(T0.x0) + '" y="' + r1(gy) + '" width="' + r1(W) + '" height="10"/>';
+      o = o.replace('<rect class="pcx-ground"', EA.hills(T0.x0, T0.x1, gy, H * 0.34) + '<rect class="pcx-ground"');
       var slot = W / n, bw = Math.min(slot * 0.5, 120), bh = H * 0.7, pos = [];
       for(var j = 0; j < n; j++){
         var x = T0.x0 + slot * j + (slot - bw) / 2 + (j === 0 ? -slot * 0.08 : 0), on = st.d && t >= litAt(st.fam, j, n) - 0.02;

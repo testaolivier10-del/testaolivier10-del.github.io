@@ -16,6 +16,7 @@
    data, terms of trade (record ids ppc-trade:<context>:<step>). */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph, P = window.ApMacroPlot;
   (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers & rules'); })();
   if(!T || !M || !M.ppcTrade || M.ppcTrade.stub || !G || !P) return;
@@ -213,7 +214,7 @@
     /* ---------------------------------------------------- tab 1: the PPC */
     function curvePts(c){ var a = []; for(var k = 0; k <= c.N; k++) a.push([k * c.r, pizzasAt(c, k, 0)]); return a; }
     function yOnPoly(pts, x){ if(x <= 0) return pts[0][1]; for(var i = 1; i < pts.length; i++) if(x <= pts[i][0] + 1e-9){ var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return 0; }
-    function person(x, y, s, cls, num){ return '<g class="ptx-wk ' + cls + '"><circle cx="' + f1(x) + '" cy="' + f1(y - 19 * s) + '" r="' + f1(4.6 * s) + '"/><path d="M' + f1(x - 6 * s) + ' ' + f1(y) + 'v' + f1(-8 * s) + 'a' + f1(6 * s) + ' ' + f1(6 * s) + ' 0 0 1 ' + f1(12 * s) + ' 0v' + f1(8 * s) + 'z"/></g>' + (num != null ? tx(x, y + 13, num, 'ptx-wn', 'middle', 11) : ''); }
+    function person(x, y, s, cls, num, i){ return EA.person(x, y, 31 * s, i || 0, { cls: 'ptx-wk ' + cls, state: true, hat: cls === 'is-r' ? 'hard' : cls === 'is-p' ? 'baker' : null }) + (num != null ? tx(x, y + 13, num, 'ptx-wn', 'middle', 11) : ''); }
     function paintPpc(){
       var g = Gm, P0 = st.p, c = crewNow(), f = fp(), S = g.scene, ph = g.phone, set = P0.skr === P0.kr && P0.sidle === P0.idle && P0.g >= 1 && !dragging;
       var oldC = P0.prevEv !== P0.ev ? crew(P0.shape, P0.prevEv) : null, newPts = curvePts(c), oldPts = oldC ? curvePts(oldC) : null;
@@ -224,8 +225,8 @@
       bg += '<rect class="ptx-isl" x="' + f1(ix0) + '" y="' + f1(iy0) + '" width="' + f1(ix1 - ix0) + '" height="' + f1(iy1 - iy0) + '" rx="' + (ph ? 26 : 40) + '"/>';
       var Wd = ix1 - ix0, bw = Wd * 0.36, bh = Math.min((iy1 - iy0) * (ph ? 0.36 : 0.34), 120), gy = iy0 + bh + (ph ? 22 : 34);
       var kx = ix0 + 12, fx = ix1 - 12 - bw;
-      bg += '<g class="ptx-kitchen"><rect x="' + f1(kx) + '" y="' + f1(gy - bh) + '" width="' + f1(bw) + '" height="' + f1(bh) + '" rx="4"/><path class="ptx-awn" d="M' + f1(kx - 3) + ' ' + f1(gy - bh * 0.7) + 'h' + f1(bw + 6) + 'l-4 ' + f1(bh * 0.14) + 'h' + f1(-(bw - 2)) + 'z"/><rect class="ptx-win" x="' + f1(kx + bw * 0.15) + '" y="' + f1(gy - bh * 0.5) + '" width="' + f1(bw * 0.7) + '" height="' + f1(bh * 0.3) + '"/></g>';
-      bg += '<g class="ptx-factory"><path d="M' + f1(fx) + ' ' + f1(gy) + 'V' + f1(gy - bh * 0.7) + 'l' + f1(bw * 0.25) + ' ' + f1(-bh * 0.18) + 'v' + f1(bh * 0.18) + 'l' + f1(bw * 0.25) + ' ' + f1(-bh * 0.18) + 'v' + f1(bh * 0.18) + 'l' + f1(bw * 0.25) + ' ' + f1(-bh * 0.18) + 'v' + f1(bh * 0.18) + 'V' + f1(gy - bh) + 'h' + f1(bw * 0.12) + 'V' + f1(gy) + 'z"/><rect class="ptx-win" x="' + f1(fx + bw * 0.1) + '" y="' + f1(gy - bh * 0.45) + '" width="' + f1(bw * 0.6) + '" height="' + f1(bh * 0.22) + '"/></g>';
+      bg += EA.shop(kx, gy, bw, bh, { k: 0 });
+      bg += EA.factory(fx, gy, bw, bh, { stacks: [[0.8, 0.3]], cols: 5, rows: 1, lit: 5, part: 0.74 });
       var pt = ptAt(c, P0.skr, P0.sidle), robots = Math.round(pt[0]), pizzas = Math.round(pt[1]);
       fg += tx(kx + bw / 2, gy - bh - 8, (ph ? 'Pizzas ' : 'Pizza kitchen: ') + pizzas, 'ptx-out is-p', 'middle', ph ? 12 : 14);
       fg += tx(fx + bw / 2, gy - bh - 8, (ph ? 'Robots ' : 'Robot factory: ') + robots, 'ptx-out is-r', 'middle', ph ? 12 : 14);
@@ -243,7 +244,7 @@
         var x = a[0] * rs + q[0] * is + b[0] * ks, y = a[1] * rs + q[1] * is + b[1] * ks;
         if(is > 0.5) idleN++;
         var roomy = is > 0.5 ? bsp >= 24 : true;
-        fg += person(x, y, s, rs > 0.5 ? 'is-r' : is > 0.5 ? 'is-i' : 'is-p', roomy ? nn(c.p[j] * c.k) : null);
+        fg += person(x, y, s, rs > 0.5 ? 'is-r' : is > 0.5 ? 'is-i' : 'is-p', roomy ? nn(c.p[j] * c.k) : null, j);
       }
       // what the island makes: one pizza per 5 pizzas, one robot per 5 robots (wide screens, where there is room)
       if(!ph){

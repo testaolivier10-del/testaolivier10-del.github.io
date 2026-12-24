@@ -18,6 +18,7 @@
    the other axes accepted (both ways are a correct PPC). */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph, GR = window.ApMacroGrade;
   if(!T || !M || !M.graphStudio || M.graphStudio.stub || !G || !GR) return;
   var GS = M.graphStudio, esc = T.esc;
@@ -280,12 +281,9 @@
       var t = word + (d ? ' ' + DIRW[d] : ''), w = tw(t, f, 800) + 20, h = f + 12;
       return { bg: '<rect class="gsx-sign ' + (cls || '') + '" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="7"/>', fg: tx(x + w / 2, y + h / 2 + f * 0.36, t, 'gsx-sgt' + (d === 'up' ? ' is-up' : d === 'down' ? ' is-dn' : ''), 'middle', f), w: w, h: h };
     }
-    function person(x, y, s, k){ var c = ['is-a', 'is-b', 'is-c', 'is-d'][k % 4]; return '<g class="gsx-pp ' + c + '"><circle cx="' + f1(x) + '" cy="' + f1(y - s * 2.3) + '" r="' + f1(s * 0.55) + '"/><path d="M' + f1(x - s * 0.62) + ' ' + f1(y) + 'L' + f1(x - s * 0.5) + ' ' + f1(y - s * 1.5) + 'Q' + f1(x) + ' ' + f1(y - s * 1.95) + ' ' + f1(x + s * 0.5) + ' ' + f1(y - s * 1.5) + 'L' + f1(x + s * 0.62) + ' ' + f1(y) + 'Z"/></g>'; }
+    function person(x, y, s, k){ return EA.person(x, y, s * 3.5, k); }
     function building(x, y1, w, h, cls, rows, cols, lit){
-      var o = '<rect class="gsx-bld ' + (cls || '') + '" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="2"/>', n = 0;
-      var ww = (w - 6) / cols, wh = Math.min(9, (h - 8) / rows);
-      for(var r = 0; r < rows; r++) for(var c = 0; c < cols; c++){ var on = n < lit; o += '<rect class="gsx-win' + (on ? ' is-lit' : '') + '" x="' + f1(x + 3 + c * ww + ww * 0.18) + '" y="' + f1(y1 - h + 5 + r * (wh + 3)) + '" width="' + f1(ww * 0.64) + '" height="' + f1(wh) + '"/>'; n++; }
-      return o;
+      return EA.office(x, y1, w, h, { k: +String(cls || '0').replace(/\D/g, '') || 0, rows: rows, cols: cols, lit: lit, wcls: 'gsx-win' });
     }
     function count(q){ return Math.max(0, Math.round(2 * q)); }
     /* the drawn crossing now (E2 when settled, the moving crossing while the curves move) and at the start (E1) */
@@ -303,27 +301,26 @@
       var ground = S.y1 - clamp(Hs * 0.2, 16, 110), avail = ground - S.y0 - 30, s = clamp(avail / 90, 0.7, 2.6), z = clamp(s, 1, 1.5);
       // the backdrop: sky, two clouds, far hills, the ground with a road
       bg += '<rect class="gsx-sky" x="' + f1(S.x0) + '" y="' + f1(S.y0) + '" width="' + f1(W) + '" height="' + f1(Hs) + '" rx="12"/>';
-      [[0.56, 0.18], [0.8, 0.3]].forEach(function(c, i){ var cx = S.x0 + W * c[0], cy = S.y0 + Hs * c[1] + 8, r = 7 * s; bg += '<path class="gsx-cloud" d="M' + f1(cx - 3 * r) + ' ' + f1(cy) + 'a' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(1.6 * r) + ' ' + f1(-r) + 'a' + f1(1.3 * r) + ' ' + f1(1.3 * r) + ' 0 0 1 ' + f1(2.4 * r) + ' 0a' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(1.6 * r) + ' ' + f1(r) + 'Z"/>'; });
-      bg += '<path class="gsx-hill" d="M' + f1(S.x0) + ' ' + f1(ground) + 'V' + f1(ground - avail * 0.32) + 'Q' + f1(S.x0 + W * 0.25) + ' ' + f1(ground - avail * 0.55) + ' ' + f1(S.x0 + W * 0.5) + ' ' + f1(ground - avail * 0.3) + 'T' + f1(S.x1) + ' ' + f1(ground - avail * 0.36) + 'V' + f1(ground) + 'Z"/>';
+      [[0.52, 0.2], [0.8, 0.42]].forEach(function(c){ bg += EA.cloud(S.x0 + W * c[0], S.y0 + Hs * c[1] + 8, 6.5 * s); });
+      bg += EA.hills(S.x0, S.x1, ground, avail * 0.44);
       bg += '<rect class="gsx-ground" x="' + f1(S.x0) + '" y="' + f1(ground) + '" width="' + f1(W) + '" height="' + f1(S.y1 - ground) + '"/>';
-      bg += '<rect class="gsx-road" x="' + f1(S.x0) + '" y="' + f1(ground + (S.y1 - ground) * 0.35) + '" width="' + f1(W) + '" height="' + f1((S.y1 - ground) * 0.4) + '"/>';
+      bg += EA.road(S.x0, S.x1, ground, S.y1, gid === 'forex' ? 0 : 3);
       var d = ro && ro.any ? ro.o : null, dy = function(w){ return d ? d[w] : null; };
       var signs = [], q = ro ? ro.e1[0] : 5;
       var title = gdef().title, name = tx(S.x0 + 12, S.y0 + 20, ph ? GS.SHORT[gid] : title, 'gsx-sn', 'start', f + 0.5);
       var cx0 = S.x0 + 14, inner = W - 28, room = inner * (ph ? 0.6 : 0.66);
-      function tree(x, h){ return '<g class="gsx-tree"><rect x="' + f1(x - 2) + '" y="' + f1(ground - h * 0.45) + '" width="4" height="' + f1(h * 0.45) + '"/><circle cx="' + f1(x) + '" cy="' + f1(ground - h * 0.62) + '" r="' + f1(h * 0.28) + '"/></g>'; }
+      function tree(x, h){ return EA.tree(x, ground, h); }
+      if(gid === 'adas' && W > Hs * 5) [0.5, 0.56, 0.61, 0.7, 0.75].forEach(function(q, i){ bg += i % 2 ? EA.house(S.x0 + W * q, ground, 34 * z, 21 * z, { k: i }) : tree(S.x0 + W * q, (30 + i * 5) * z); });
       function grid(n, x0, x1, yb, sz, gap, draw){ var per = Math.max(1, Math.floor((x1 - x0) / (sz + gap))), o = ''; for(var j = 0; j < n; j++){ var r = Math.floor(j / per), c = j % per; o += draw(x0 + c * (sz + gap), yb - (r + 1) * (sz + gap), sz); } return { svg: o, rows: Math.ceil(n / per) }; }
       var lab = function(x, y, t, a){ fg += tx(x, Math.min(y, S.y1 - 4), t, 'gsx-st', a || 'middle', f); };
       if(gid === 'sd'){
         var good = (words().words || {}).good || 'the good', sw = Math.min(room * 0.62, 150 * s), sh2 = Math.min(avail * 0.8, 92 * s), sx = cx0 + 6, top = ground - sh2, cnt = count(q);
-        bg += '<rect class="gsx-stall" x="' + f1(sx) + '" y="' + f1(top + 14 * s) + '" width="' + f1(sw) + '" height="' + f1(sh2 - 14 * s) + '"/>';
-        bg += '<rect class="gsx-counter" x="' + f1(sx - 4) + '" y="' + f1(ground - sh2 * 0.42) + '" width="' + f1(sw + 8) + '" height="' + f1(6 * s) + '"/>';
-        for(var i = 0; i < 8; i++) bg += '<path class="gsx-awn' + (i % 2 ? ' is-b' : '') + '" d="M' + f1(sx - 8 + i * (sw + 16) / 8) + ' ' + f1(top) + 'h' + f1((sw + 16) / 8) + 'l-2 ' + f1(14 * s) + 'h' + f1(-(sw + 16) / 8 + 4) + 'Z"/>';
-        var gd = grid(cnt, sx + 6, sx + sw - 6, ground - sh2 * 0.42, 11 * z, 3, function(x, y, z){ return '<rect class="gsx-sack" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(z) + '" height="' + f1(z) + '" rx="3"/>'; });
+        bg += EA.stall(sx, ground, sw, sh2, { k: 0, counter: 0.42, awn: 0.2 });
+        var gd = grid(cnt, sx + 6, sx + sw - 6, ground - sh2 * 0.45, 11 * z, 3, function(x, y, z){ return EA.sack('gsx-sack', x, y, z, z); });
         bg += gd.svg;
-        for(var b = 0; b < 3; b++) bg += person(sx + sw + 22 * s + b * 16 * s, ground, 7 * s, b);
-        bg += tree(cx0 + room * 0.95, 60 * s);
-        lab(sx + sw / 2, top + 14 * s + 15, cap(good));
+        bg += tree(S.x1 - 34 * s, 74 * s);
+        for(var b = 0; b < 3; b++) bg += person(sx + sw + 24 * s + b * 17 * s, ground + 5 * s, 10 * s, b);
+        lab(sx + sw / 2, ground - sh2 * 0.42 + (sh2 * 0.42) / 2 + 5, cap(good));
         signs.push(['Price', dy('price'), 'is-y'], [ph ? cnt + ' sold' : 'Sold: ' + cnt + ' bags', dy('quantity'), 'is-x']);
       } else if(gid === 'adas'){
         var lit = Math.round(2.4 * q), nb = ph ? 4 : 6, bw = Math.min(room / nb - 8, 52 * s), total = 0, per2 = Math.ceil(26 / nb);
@@ -334,9 +331,7 @@
         signs.push(['Price level', dy('price level'), 'is-y'], [ph ? lit + ' lit' : 'Lit windows: ' + lit, dy('output'), 'is-x']);
       } else if(gid === 'money' || gid === 'reserves'){
         var isR = gid === 'reserves', bw2 = Math.min(room * 0.48, 120 * s), bh2 = Math.min(avail * 0.92, 88 * s), bx = cx0 + 4, n3 = count(q), base = ground - bh2 * 0.72;
-        bg += '<rect class="gsx-bank" x="' + f1(bx) + '" y="' + f1(base) + '" width="' + f1(bw2) + '" height="' + f1(bh2 * 0.72) + '"/>';
-        bg += isR ? '<path class="gsx-roof" d="M' + f1(bx + bw2 * 0.14) + ' ' + f1(base) + 'A' + f1(bw2 * 0.36) + ' ' + f1(bh2 * 0.28) + ' 0 0 1 ' + f1(bx + bw2 * 0.86) + ' ' + f1(base) + 'Z"/>' : '<path class="gsx-roof" d="M' + f1(bx - 4) + ' ' + f1(base) + 'L' + f1(bx + bw2 / 2) + ' ' + f1(ground - bh2) + 'L' + f1(bx + bw2 + 4) + ' ' + f1(base) + 'Z"/>';
-        for(var c2 = 0; c2 < 4; c2++) bg += '<rect class="gsx-col" x="' + f1(bx + bw2 * (0.1 + c2 * 0.23)) + '" y="' + f1(base + bh2 * 0.1) + '" width="' + f1(bw2 * 0.09) + '" height="' + f1(bh2 * 0.56) + '"/>';
+        bg += EA.bank(bx, ground, bw2, bh2, { dome: isR });
         var vx = bx + bw2 + 16, vw = Math.min(room - bw2 - 16, 120 * s), vh = Math.min(avail * 0.8, 70 * s);
         bg += '<rect class="gsx-vault" x="' + f1(vx) + '" y="' + f1(ground - vh) + '" width="' + f1(vw) + '" height="' + f1(vh) + '" rx="6"/>';
         var gd2 = grid(n3, vx + 8, vx + vw - 8, ground - 6, 12 * z, 4, function(x, y, w){ return '<rect class="' + (isR ? 'gsx-bar' : 'gsx-bill') + '" x="' + f1(x) + '" y="' + f1(y + w * 0.4) + '" width="' + f1(w) + '" height="' + f1(w * 0.6) + '" rx="1.5"/>'; });
@@ -346,22 +341,21 @@
         signs.push([isR ? 'Policy rate' : 'Interest rate', dy(isR ? 'policy rate' : 'nominal interest rate'), 'is-y'], [ph ? n3 + (isR ? ' bars' : ' stacks') : (isR ? 'Reserves: ' + n3 + ' bars' : 'Money: ' + n3 + ' stacks'), dy(isR ? 'quantity of reserves' : 'quantity of money'), 'is-x']);
       } else if(gid === 'lf'){
         var n4 = count(q);
-        for(var p = 0; p < 3; p++) bg += person(cx0 + 10 * s + p * 16 * s, ground, 7.5 * s, p);
+        for(var p = 0; p < 3; p++) bg += person(cx0 + 10 * s + p * 16 * s, ground, 10 * s, p);
         var bk = cx0 + 62 * s, bkw = Math.min(room * 0.36, 90 * s), bkh = Math.min(avail * 0.8, 74 * s);
-        bg += '<rect class="gsx-bank" x="' + f1(bk) + '" y="' + f1(ground - bkh) + '" width="' + f1(bkw) + '" height="' + f1(bkh) + '"/>';
+        bg += '<rect class="gsx-vault" x="' + f1(bk) + '" y="' + f1(ground - bkh) + '" width="' + f1(bkw) + '" height="' + f1(bkh) + '" rx="5"/>';
         bg += grid(n4, bk + 6, bk + bkw - 6, ground - 2, 9 * z, 2, function(x, y, w){ return '<circle class="gsx-coin" cx="' + f1(x + w / 2) + '" cy="' + f1(y + w / 2) + '" r="' + f1(w / 2) + '"/>'; }).svg;
         var cr = bk + bkw + 26 * s, crh = Math.min(avail * 0.95, 96 * s);
-        bg += '<path class="gsx-crane" d="M' + f1(cr) + ' ' + f1(ground) + 'V' + f1(ground - crh) + 'H' + f1(cr + 54 * s) + 'M' + f1(cr) + ' ' + f1(ground - crh + 8) + 'L' + f1(cr + 16) + ' ' + f1(ground - crh) + 'M' + f1(cr + 48 * s) + ' ' + f1(ground - crh) + 'V' + f1(ground - crh * 0.55) + '"/>';
-        bg += building(cr + 10 * s, ground, 46 * s, crh * 0.42, 'is-1', 2, 2, 0);
+        bg += EA.crane(cr, ground, 54 * s, crh * 0.86) + EA.frame(cr + 22 * s, ground, 30 * s, crh * 0.42);
         lab(cx0 + 26 * s, ground + 15, 'Savers'); lab(bk + bkw / 2, ground - bkh + 16, 'Lent'); lab(cr + 30 * s, ground + 15, 'Borrowers');
         signs.push(['Real interest rate', dy('real interest rate'), 'is-y'], [ph ? n4 + ' lent' : 'Lent: ' + n4 + ' coins', dy('quantity of loanable funds'), 'is-x']);
       } else if(gid === 'phillips'){
         var pp = ptAt(st.dpt) || eqPh(), un = Math.max(0, Math.round(2 * pp[0])), e0p = G.eq(spec, {}) || [5, 5];
         var jc = Math.min(room * 0.36, 100 * s), jh = Math.min(avail * 0.8, 70 * s);
-        bg += '<rect class="gsx-bank is-job" x="' + f1(cx0) + '" y="' + f1(ground - jh) + '" width="' + f1(jc) + '" height="' + f1(jh) + '"/>';
+        bg += EA.shop(cx0, ground, jc, jh, { k: 1 });
         lab(cx0 + jc / 2, ground - jh - 6, 'Job center');
         var stp = Math.min(13 * s, (room - jc - 20) / Math.max(1, un));
-        for(var u = 0; u < un; u++) bg += person(cx0 + jc + 12 + u * stp, ground, 6 * s, u);
+        for(var u = 0; u < un; u++) bg += person(cx0 + jc + 14 + u * stp, ground + 2, 8.5 * s, u);
         var anyP = Math.abs(pp[0] - e0p[0]) > 1e-6 || Math.abs(pp[1] - e0p[1]) > 1e-6, dir2 = function(a, b){ return a > b + 1e-6 ? 'up' : a < b - 1e-6 ? 'down' : 'same'; };
         signs.push(['Inflation', anyP ? dir2(pp[1], e0p[1]) : null, 'is-y'], [ph ? un + ' seeking' : 'Job seekers: ' + un, anyP ? dir2(pp[0], e0p[0]) : null, 'is-x']);
       } else if(gid === 'forex'){
@@ -370,14 +364,14 @@
         var shl = Math.min(room * 0.3, 100 * s); bg += '<path class="gsx-land" d="M' + f1(S.x0) + ' ' + f1(sea - 4) + 'H' + f1(S.x0 + shl) + 'Q' + f1(S.x0 + shl + 18) + ' ' + f1(sea + 20) + ' ' + f1(S.x0 + shl - 6) + ' ' + f1(S.y1) + 'H' + f1(S.x0) + 'Z"/>';
         bg += building(S.x0 + 12, sea - 4, Math.min(shl * 0.4, 34 * s), Math.min(avail * 0.5, 46 * s), 'is-0', 2, 2, 2) + building(S.x0 + 18 + Math.min(shl * 0.4, 34 * s), sea - 4, Math.min(shl * 0.36, 30 * s), Math.min(avail * 0.4, 36 * s), 'is-1', 2, 2, 1);
         var len = Math.min(room - shl - 20, 170 * s), hx = S.x0 + shl + 22, hh = 12 * s;
-        bg += '<path class="gsx-hull" d="M' + f1(hx) + ' ' + f1(sea + 6) + 'H' + f1(hx + len) + 'L' + f1(hx + len - hh) + ' ' + f1(sea + 6 + hh) + 'H' + f1(hx + hh * 0.5) + 'Z"/>';
-        bg += grid(n5, hx + 6, hx + len - 8, sea + 6, 10 * z, 2, function(x, y, w){ return '<rect class="gsx-crate" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w) + '" rx="1.2"/>'; }).svg;
+        bg += EA.waves(S.x0 + shl + 20, S.x1, sea, S.y1) + EA.ship(hx, hx + len, sea + 6 + hh, hh, 1);
+        bg += grid(n5, hx + len * 0.17, hx + len - 4, sea + 6, 10 * z, 2, function(x, y, w){ return EA.crate('gsx-crate', x, y, w, w); }).svg;
         lab(S.x0 + shl / 2, sea + 20, nm.home || 'Home');
         signs.push(['Value of the ' + cur, dy('value of the currency'), 'is-y'], [ph ? n5 + ' crates' : 'Traded: ' + n5 + ' crates', dy('quantity of the currency'), 'is-x']);
       } else if(gid === 'ppc'){
         var px0 = ptAt(st.dpt) || [5, 5], nx = Math.max(0, Math.round(px0[0])), ny = Math.max(0, Math.round(px0[1])), rg = G.region(spec, st.ds, px0), nmz = (spec.names || {});
         var isl = Math.min(room, 240 * s), ix = cx0, ih = Math.min(avail * 0.85, 80 * s);
-        bg += '<path class="gsx-island" d="M' + f1(ix) + ' ' + f1(ground + 4) + 'Q' + f1(ix + isl * 0.08) + ' ' + f1(ground - ih) + ' ' + f1(ix + isl * 0.5) + ' ' + f1(ground - ih) + 'Q' + f1(ix + isl * 0.92) + ' ' + f1(ground - ih) + ' ' + f1(ix + isl) + ' ' + f1(ground + 4) + 'Z"/>';
+        bg += '<rect class="gsx-sea" x="' + f1(S.x0) + '" y="' + f1(ground) + '" width="' + f1(W) + '" height="' + f1(S.y1 - ground) + '"/>' + EA.waves(S.x0, S.x1, ground + 14, S.y1) + '<path class="ea-sand" d="M' + f1(ix - 8) + ' ' + f1(ground + 11) + 'q' + f1(isl / 2 + 8) + ' ' + f1(-14) + ' ' + f1(isl + 16) + ' 0z"/>' + '<path class="gsx-island" d="M' + f1(ix) + ' ' + f1(ground + 4) + 'Q' + f1(ix + isl * 0.08) + ' ' + f1(ground - ih) + ' ' + f1(ix + isl * 0.5) + ' ' + f1(ground - ih) + 'Q' + f1(ix + isl * 0.92) + ' ' + f1(ground - ih) + ' ' + f1(ix + isl) + ' ' + f1(ground + 4) + 'Z"/>';
         var hw = (isl - 40) / 2;
         bg += grid(nx, ix + 16, ix + 16 + hw, ground - 2, 11 * z, 3, function(x, y, w){ return '<rect class="gsx-gx" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(w) + '" rx="2"/>'; }).svg;
         bg += grid(ny, ix + 24 + hw, ix + 24 + 2 * hw, ground - 2, 11 * z, 3, function(x, y, w){ return '<circle class="gsx-gy" cx="' + f1(x + w / 2) + '" cy="' + f1(y + w / 2) + '" r="' + f1(w / 2) + '"/>'; }).svg;

@@ -16,6 +16,7 @@
    ids adas-lab:<context>:<step> as before; a graph step is drill's "graph" kind mounted on the stage figure. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, A = M && M.adasLab, G = window.ApMacroGraph, GR = window.ApMacroGrade;
   var app = document.getElementById('app');
   if(!T || !A || !G || !app) return;
@@ -240,36 +241,36 @@
       var W = C.x1 - C.x0, H = C.y1 - C.y0, ph = Gm.phone, gy = C.y1 - Math.max(16, H * 0.12), o = '';
       var k = clamp(H / 150, 0.75, 1.7), f = ph ? 11.5 : 12.5, n = v.n, od = '', op = '';
       o += '<rect class="adx-sky" x="' + r1(C.x0) + '" y="' + r1(C.y0) + '" width="' + r1(W) + '" height="' + r1(gy - C.y0) + '" rx="12"/>';
-      if(!ph) o += '<circle class="adx-sun" cx="' + r1(C.x1 - 46 * k) + '" cy="' + r1(C.y0 + 40 * k) + '" r="' + r1(18 * k) + '"/><path class="adx-cloud" d="M' + r1(C.x0 + W * 0.44) + ' ' + r1(C.y0 + 58 * k) + 'a' + r1(14 * k) + ' ' + r1(11 * k) + ' 0 0 1 ' + r1(26 * k) + ' -6a' + r1(12 * k) + ' ' + r1(10 * k) + ' 0 0 1 ' + r1(22 * k) + ' 6z"/>';
+      if(!ph) o += EA.sun(C.x1 - 46 * k, C.y0 + 40 * k, 17 * k) + EA.cloud(C.x0 + W * 0.5, C.y0 + 50 * k, 9 * k);
       // far hills and a row of houses (fixed), then the road
-      o += '<path class="adx-hill" d="M' + r1(C.x0) + ' ' + r1(gy - 26 * k) + 'Q' + r1(C.x0 + W * 0.25) + ' ' + r1(gy - 70 * k) + ' ' + r1(C.x0 + W * 0.5) + ' ' + r1(gy - 34 * k) + 'T' + r1(C.x1) + ' ' + r1(gy - 40 * k) + 'V' + r1(gy) + 'H' + r1(C.x0) + 'Z"/>';
+      o += EA.hills(C.x0, C.x1, gy, 62 * k);
       o += '<rect class="adx-ground" x="' + r1(C.x0) + '" y="' + r1(gy) + '" width="' + r1(W) + '" height="' + r1(C.y1 - gy) + '"/>';
       var rdY = gy + (C.y1 - gy) * 0.5;
       o += '<path class="adx-road" d="M' + r1(C.x0) + ' ' + r1(rdY) + 'H' + r1(C.x1) + '"/>';
       // cars on the road: traffic grows with real GDP
       var cars = clamp(Math.round(4 + 2 * (v.x - 5)), 0, 9);
-      for(var c = 0; c < cars; c++){ var cx = C.x0 + W * (0.06 + 0.105 * c), ck = Math.min(k, 1.6), cw = 16 * ck; od += '<g class="adx-car' + (c % 3 === 1 ? ' is-b' : c % 3 === 2 ? ' is-c' : '') + '"><rect x="' + r1(cx) + '" y="' + r1(rdY - 6 * ck) + '" width="' + r1(cw) + '" height="' + r1(8 * ck) + '" rx="' + r1(3 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.25) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/><circle class="adx-wheel" cx="' + r1(cx + cw * 0.75) + '" cy="' + r1(rdY + 2 * ck) + '" r="' + r1(2.2 * ck) + '"/></g>'; }
+      for(var c = 0; c < cars; c++){ var cx = C.x0 + W * (0.06 + 0.105 * c), ck = Math.min(k, 1.6), cw = 16 * ck; od += EA.car(cx, rdY + 2 * ck, cw * 1.35, c); }
       // factory (left): windows lit and smoke for real GDP
       var fx0 = C.x0 + W * 0.03, fw = W * 0.4, fh = Math.min((gy - C.y0) * 0.5, 120 * k), fy0 = gy - fh, chH = fh * 0.55;
-      o += '<rect class="adx-stack" x="' + r1(fx0 + fw * 0.12) + '" y="' + r1(fy0 - chH) + '" width="' + r1(fw * 0.07) + '" height="' + r1(chH) + '"/><rect class="adx-stack" x="' + r1(fx0 + fw * 0.3) + '" y="' + r1(fy0 - chH * 0.8) + '" width="' + r1(fw * 0.07) + '" height="' + r1(chH * 0.8) + '"/>';
+      
       var puffs = clamp(Math.round(2 + 2 * (v.x - 5)), 0, 5);
-      for(var i = 0; i < puffs; i++){ var px0 = fx0 + fw * (i % 2 ? 0.34 : 0.155) + i * 4 * k, py0 = fy0 - chH * (i % 2 ? 0.8 : 1) - (8 + i * 9) * k; if(py0 > C.y0 + 30 * (ph ? 0.8 : 1)) od += '<circle class="adx-smoke" cx="' + r1(px0) + '" cy="' + r1(py0) + '" r="' + r1((5 + i * 1.4) * k) + '"/>'; }
-      o += '<path class="adx-fac" d="M' + r1(fx0) + ' ' + r1(gy) + 'V' + r1(fy0) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'l' + r1(fw / 4) + ' -' + r1(fh * 0.22) + 'v' + r1(fh * 0.22) + 'H' + r1(fx0 + fw) + 'V' + r1(gy) + 'Z"/>';
+      for(var i = 0; i < puffs; i++){ var px0 = fx0 + fw * (i % 2 ? 0.34 : 0.155) + i * 4 * k, py0 = fy0 - chH * (i % 2 ? 0.8 : 1) - (8 + i * 9) * k; if(py0 > C.y0 + 30 * (ph ? 0.8 : 1)) od += EA.puff('adx-smoke', px0, py0, (6 + i * 1.6) * k); }
+      o += EA.factory(fx0, gy, fw, fh / 0.78, { stacks: [[0.12, 0.43], [0.3, 0.345]] });
       var lit = clamp(Math.round(6 + 3 * (v.x - 5)), 0, 12), cols = 6, ww = fw / cols;
-      for(var q = 0; q < 12; q++){ var row = Math.floor(q / cols), col = q % cols; od += '<rect class="adx-win' + (q < lit ? ' is-lit' : '') + '" x="' + r1(fx0 + col * ww + ww * 0.22) + '" y="' + r1(fy0 + fh * 0.14 + row * fh * 0.27) + '" width="' + r1(ww * 0.56) + '" height="' + r1(fh * 0.17) + '" rx="2"/>'; }
+      for(var q = 0; q < 12; q++){ var row = Math.floor(q / cols), col = q % cols; od += EA.win(fx0 + col * ww + ww * 0.22, fy0 + fh * 0.14 + row * fh * 0.27, ww * 0.56, fh * 0.17, q < lit, 'adx-win'); }
       // the factory gate and its wage board (Long run)
       if(opt.wage != null){ var bw = Math.min(fw - 8, tw('Wage $' + opt.wage.toFixed(2) + '/h', f) + 16), bx = fx0 + fw - bw - 6, by = fy0 + fh * 0.7; od += '<rect class="adx-board" x="' + r1(bx) + '" y="' + r1(by) + '" width="' + r1(bw) + '" height="' + r1(fh * 0.26) + '" rx="4"/>' + tx(bx + bw / 2, by + fh * 0.13 + f * 0.36, 'Wage $' + opt.wage.toFixed(2) + '/h', 'adx-wtext', 'middle', f); }
       // job center (middle): the queue, one person per point of unemployment
       var jx0 = C.x0 + W * 0.5, jw = W * 0.19, jh = Math.min((gy - C.y0) * 0.36, 86 * k);
-      o += '<rect class="adx-jobs" x="' + r1(jx0) + '" y="' + r1(gy - jh) + '" width="' + r1(jw) + '" height="' + r1(jh) + '" rx="3"/><rect class="adx-door" x="' + r1(jx0 + jw * 0.62) + '" y="' + r1(gy - jh * 0.55) + '" width="' + r1(jw * 0.24) + '" height="' + r1(jh * 0.55) + '"/>';
+      o += EA.shop(jx0, gy, jw, jh, { k: 1, plain: true, at: 0.34, awn: 0.13 }) + EA.door(jx0 + jw * 0.62, gy, jw * 0.24, jh * 0.5, 'is-1') + EA.win(jx0 + jw * 0.12, gy - jh * 0.44, jw * 0.36, jh * 0.24, true);
       if(!ph) o += tx(jx0 + jw * 0.32, gy - jh + f + 3, 'Jobs', 'adx-sign', 'middle', f);
       var people = Math.floor(n.u + 1e-9), pk = Math.min(1.8, k), pw = 8 * pk;
       for(var p = 0; p < people; p++){ var ppx = jx0 + jw * 0.62 - 4 - p * pw, ppy = gy + 1;
         if(ppx < jx0 - W * 0.1){ ppx = jx0 + jw * 0.62 - 4 - (p - Math.floor((jw * 0.62 + W * 0.1) / pw)) * pw; ppy = gy + 14 * pk; }
-        od += '<g class="adx-person"><circle cx="' + r1(ppx) + '" cy="' + r1(ppy - 13 * pk) + '" r="' + r1(2.8 * pk) + '"/><path d="M' + r1(ppx - 3 * pk) + ' ' + r1(ppy) + 'v' + r1(-6 * pk) + 'a' + r1(3 * pk) + ' ' + r1(3 * pk) + ' 0 0 1 ' + r1(6 * pk) + ' 0v' + r1(6 * pk) + 'z"/></g>'; }
+        od += EA.person(ppx, ppy, 23 * pk, p, { cls: 'adx-person' }); }
       // shop (right): the price board
       var sx0 = C.x0 + W * 0.77, sw = W * 0.2, sh = Math.min((gy - C.y0) * 0.42, 96 * k);
-      o += '<rect class="adx-shop" x="' + r1(sx0) + '" y="' + r1(gy - sh) + '" width="' + r1(sw) + '" height="' + r1(sh) + '" rx="3"/><path class="adx-awning" d="M' + r1(sx0 - 3) + ' ' + r1(gy - sh * 0.72) + 'h' + r1(sw + 6) + 'l-4 ' + r1(sh * 0.14) + 'h' + r1(-(sw - 2)) + 'z"/><rect class="adx-swin" x="' + r1(sx0 + sw * 0.15) + '" y="' + r1(gy - sh * 0.5) + '" width="' + r1(sw * 0.7) + '" height="' + r1(sh * 0.36) + '"/>';
+      o += EA.shop(sx0, gy, sw, sh, { k: 0 });
       // the three numbers: on a phone one row along the top; wide, a sign over each building (never overlapping)
       var P = [['Real GDP ' + money(n.gdp) + ' bn', 'adx-p-gdp', fx0 + fw / 2], ['Unemployment ' + n.u.toFixed(1) + '%', 'adx-p-u', jx0 + jw / 2], ['Price level ' + n.pl.toFixed(0), 'adx-p-pl', sx0 + sw / 2]];
       var ys = ph ? [C.y0 + 15, C.y0 + 15, C.y0 + 15] : [fy0 - chH - 22 * k, gy - jh - 18, gy - sh - 18];

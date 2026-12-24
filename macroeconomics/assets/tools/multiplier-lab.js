@@ -7,6 +7,7 @@
    its stage figures (cascade(), banksSvg(), the gap graph) are the helpers kept below. */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, G = window.ApMacroGraph;
   (function(){ var app = document.getElementById('app'); if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Numbers & formulas'); })();
   if(!T || !M || !M.multiplierLab || M.multiplierLab.stub || !G) return;
@@ -305,11 +306,12 @@
     function street(S, faint){
       var o = '', W = S.x1 - S.x0, gy = S.y1 - 26;
       o += '<rect class="mlx-sky" x="' + f1(S.x0) + '" y="' + f1(S.y0) + '" width="' + f1(W) + '" height="' + f1(gy - S.y0) + '" rx="12"/>';
+      o += EA.cloud(S.x0 + W * 0.62, S.y0 + 46, 11) + EA.cloud(S.x0 + W * 0.86, S.y0 + 78, 8) + EA.hills(S.x0, S.x1, gy, Math.min(80, (gy - S.y0) * 0.42));
       o += '<rect class="mlx-walk" x="' + f1(S.x0) + '" y="' + f1(gy) + '" width="' + f1(W) + '" height="' + f1(S.y1 - gy) + '"/>';
       return o;
     }
-    function shopFront(x, y1, w, h, k){ var c = ['is-a', 'is-b', 'is-c', 'is-d'][k % 4]; return '<g class="mlx-shop ' + c + '"><rect x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="3"/><path class="mlx-awn" d="M' + f1(x - 2) + ' ' + f1(y1 - h * 0.72) + 'h' + f1(w + 4) + 'l-3 ' + f1(h * 0.12) + 'h' + f1(-(w - 2)) + 'z"/><rect class="mlx-swin" x="' + f1(x + w * 0.15) + '" y="' + f1(y1 - h * 0.52) + '" width="' + f1(w * 0.7) + '" height="' + f1(h * 0.3) + '"/></g>'; }
-    function person(x, y, k, cls){ return '<g class="mlx-person ' + (cls || '') + '"><circle cx="' + f1(x) + '" cy="' + f1(y - 21 * k) + '" r="' + f1(5 * k) + '"/><path d="M' + f1(x - 6 * k) + ' ' + f1(y) + 'v' + f1(-9 * k) + 'a' + f1(6 * k) + ' ' + f1(6 * k) + ' 0 0 1 ' + f1(12 * k) + ' 0v' + f1(9 * k) + 'z"/></g>'; }
+    function shopFront(x, y1, w, h, k){ return EA.shop(x, y1, w, h, { k: k }); }
+    function person(x, y, k, cls, i){ return EA.person(x, y, 40 * k, i || 0, { cls: 'mlx-person ' + (cls || ''), shirt: cls === 'is-first' ? 3 : null }); }
     // a jar of saving; neg: saving lost to a tax rise (drawn in the lost colour)
     function jar(x, y1, w, h, frac, neg){ var fh = h * clamp(frac, 0, 1); return '<g class="mlx-jar' + (neg ? ' is-neg' : '') + '"><rect class="mlx-jar-in" x="' + f1(x + 2) + '" y="' + f1(y1 - fh) + '" width="' + f1(w - 4) + '" height="' + f1(Math.max(0, fh - 1)) + '" rx="3"/><rect class="mlx-jar-g" x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5"/><rect class="mlx-jar-lid" x="' + f1(x - 2) + '" y="' + f1(y1 - h - 4) + '" width="' + f1(w + 4) + '" height="5" rx="2"/></g>'; }
     /* One row of rounds in band [y0, y1]: sign +1 new spending, -1 spending lost (a tax rise). Returns svg and the
@@ -324,7 +326,7 @@
         var cx = BX + slot * (i + 0.55), r = R[i], hInc = maxH * r.inc / amt, hSp = hInc * mpc, x = cx - noteW / 2, yb = gy - 52 * k;
         var shown = showT >= i;
         o += shopFront(cx - slot * 0.42, gy, slot * 0.84, Math.min(78 * k, (gy - B.y0) * 0.35), i);
-        o += person(cx - noteW * 0.2, gy, k, i === 0 ? 'is-first' : '');
+        o += person(cx - noteW * 0.2, gy, k, i === 0 ? 'is-first' : '', i);
         if(!shown){ continue; }
         var isIncome = kind === 'T' && i === 0;
         // the stack: the spent share at the bottom (it walks on), the saved share on top (it drops into the jar)
@@ -425,7 +427,7 @@
       // the Capitol and its lever, and the gap meter, in the left panel
       var C = g.cap, bg = '<rect class="mlx-sky" x="' + f1(C.x0) + '" y="' + f1(C.y0) + '" width="' + f1(C.x1 - C.x0) + '" height="' + f1(C.y1 - C.y0) + '" rx="12"/>';
       var cw = g.phone ? 104 : Math.min((C.x1 - C.x0) * 0.52, 300), cx = C.x0 + (g.phone ? 8 : 24), cy1 = C.y1 - (g.phone ? 10 : 24), chh = g.phone ? 92 : Math.min((C.y1 - C.y0) * 0.5, 250);
-      bg += capitol(cx, cy1, cw, chh);
+      bg += EA.hills(C.x0, C.x1, cy1, chh * 0.42) + '<rect class="gsx-ground" x="' + f1(C.x0) + '" y="' + f1(cy1) + '" width="' + f1(C.x1 - C.x0) + '" height="' + f1(C.y1 - cy1) + '"/>' + capitol(cx, cy1, cw, chh);
       var lx = cx + cw + (g.phone ? 62 : 84), ly0 = g.phone ? C.y0 + 16 : cy1 - chh * 1.15, ly1 = cy1 - 8; g.lev = { x: lx, y0: ly0, y1: ly1, max: 200 };
       var need = Math.abs(gp.need), ny = ly1 - (ly1 - ly0) * need / 200;
       bg += '<path class="mlx-needtick" d="M' + f1(lx - 12) + ' ' + f1(ny) + 'h24"/>';
@@ -454,12 +456,7 @@
       svg.setAttribute('aria-label', 'Close a gap: ' + cause.text());
     }
     function capitol(x, y1, w, h){
-      var o = '<g class="mlx-cap">', bw = w, bh = h * 0.46, by = y1 - bh;
-      o += '<rect class="mlx-cap-b" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(bw) + '" height="' + f1(bh) + '"/>';
-      for(var i = 0; i < 6; i++) o += '<rect class="mlx-cap-col" x="' + f1(x + bw * (0.07 + i * 0.155)) + '" y="' + f1(by + bh * 0.16) + '" width="' + f1(bw * 0.06) + '" height="' + f1(bh * 0.74) + '"/>';
-      o += '<path class="mlx-cap-r" d="M' + f1(x - 4) + ' ' + f1(by) + 'L' + f1(x + bw / 2) + ' ' + f1(by - h * 0.14) + 'L' + f1(x + bw + 4) + ' ' + f1(by) + 'Z"/>';
-      o += '<rect class="mlx-cap-b" x="' + f1(x + bw * 0.34) + '" y="' + f1(by - h * 0.3) + '" width="' + f1(bw * 0.32) + '" height="' + f1(h * 0.18) + '"/><path class="mlx-cap-d" d="M' + f1(x + bw * 0.3) + ' ' + f1(by - h * 0.3) + 'A' + f1(bw * 0.2) + ' ' + f1(h * 0.24) + ' 0 0 1 ' + f1(x + bw * 0.7) + ' ' + f1(by - h * 0.3) + 'Z"/>';
-      return o + '</g>';
+      return EA.bank(x, y1, w, h, { dome: true, n: 6, cls: 'mlx-cap' });
     }
 
     /* ---------------------------------------------------- Money */
@@ -511,9 +508,7 @@
       live.textContent = cause.text();
       svg.setAttribute('aria-label', 'Money creation: ' + cause.text());
     }
-    function bankBld(x, y1, w, h, i){ var o = '<g class="mlx-bank">', by = y1 - h * 0.78; o += '<rect class="mlx-bk" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(h * 0.78) + '"/>';
-      for(var c = 0; c < 4; c++) o += '<rect class="mlx-bk-col" x="' + f1(x + w * (0.12 + c * 0.22)) + '" y="' + f1(by + h * 0.1) + '" width="' + f1(w * 0.09) + '" height="' + f1(h * 0.6) + '"/>';
-      o += '<path class="mlx-bk-r" d="M' + f1(x - 3) + ' ' + f1(by) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w + 3) + ' ' + f1(by) + 'Z"/>'; return o + '</g>'; }
+    function bankBld(x, y1, w, h, i){ return EA.bank(x, y1, w, h, { tint: i % 2 ? 'v' : '' }); }
 
     /* ---------------------------------------------------- paint and layout */
     function paint(){

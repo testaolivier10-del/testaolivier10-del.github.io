@@ -13,6 +13,7 @@
    figure (graphHost), recorded as "forex-lab:<context>:graph". */
 (function(){
   'use strict';
+  var EA = window.EconArt;   // the drawn people, buildings and landscape (assets/course/econ-art.js)
   var T = window.ApMacroTools, M = window.ApMacroMath, F = M && M.forexLab, G = window.ApMacroGraph, GR = window.ApMacroGrade;
   var app = document.getElementById('app');
   if(!T || !F || !G || !app) return;
@@ -187,13 +188,9 @@
 
     /* ---------------------------------------------------- the harbour */
     function bank(x, y1, w, h, cls){
-      var o = '<g class="fxx-bank ' + (cls || '') + '">', by = y1 - h * 0.72;
-      o += '<rect class="fxx-bk" x="' + f1(x) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(h * 0.72) + '"/>';
-      for(var c = 0; c < 4; c++) o += '<rect class="fxx-bk-col" x="' + f1(x + w * (0.1 + c * 0.23)) + '" y="' + f1(by + h * 0.12) + '" width="' + f1(w * 0.1) + '" height="' + f1(h * 0.5) + '"/>';
-      o += '<path class="fxx-bk-r" d="M' + f1(x - 3) + ' ' + f1(by) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w + 3) + ' ' + f1(by) + 'Z"/>';
-      return o + '</g>';
+      return EA.bank(x, y1, w, h, { tint: String(cls || '').slice(-1) });
     }
-    function house(x, y1, w, h, k){ var c = ['is-a', 'is-b', 'is-c'][k % 3]; return '<g class="fxx-house ' + c + '"><rect x="' + f1(x) + '" y="' + f1(y1 - h) + '" width="' + f1(w) + '" height="' + f1(h) + '"/><path d="M' + f1(x - 2) + ' ' + f1(y1 - h) + 'L' + f1(x + w / 2) + ' ' + f1(y1 - h - w * 0.45) + 'L' + f1(x + w + 2) + ' ' + f1(y1 - h) + 'Z"/></g>'; }
+    function house(x, y1, w, h, k){ return EA.house(x, y1, w, h, { k: k }); }
     /* a ship heading right (dir 1) or left (-1) with n crates on deck; returns svg and its deck box */
     /* the crates' story when a change starts in trade (review M1): n0 at the start, n1 after the change itself at the old
        rate, n2 after the rate moved. Kinds: plain, 'e' added by the change, 'r' added by the rate, and outlines (not
@@ -210,9 +207,9 @@
     function ship(cx, yw, len, kinds, dir, cls){
       var n = kinds.length, o = '<g class="fxx-ship ' + cls + '">', hh = len * 0.16, x0 = cx - len / 2, x1 = cx + len / 2;
       var bow = dir > 0 ? x1 : x0, stern = dir > 0 ? x0 : x1;
-      o += '<path class="fxx-hull" d="M' + f1(stern) + ' ' + f1(yw - hh) + 'L' + f1(bow + dir * hh * 0.9) + ' ' + f1(yw - hh) + 'L' + f1(bow - dir * hh * 0.2) + ' ' + f1(yw) + 'L' + f1(stern + dir * hh * 0.3) + ' ' + f1(yw) + 'Z"/>';
+      o += EA.ship(x0, x1, yw, hh, dir);
       var per = Math.max(Math.floor((len * 0.78) / 13), Math.ceil(n / 3)), cs = Math.min(11, (len * 0.78) / per - 1.6);   // at most 3 rows, clear of the board (recheck)
-      for(var i = 0; i < n; i++){ var r = Math.floor(i / per), c = i % per, xx = (dir > 0 ? x0 + 4 : x1 - 4 - (per) * (cs + 1.6)) + c * (cs + 1.6); var kd = kinds[i]; o += '<rect class="' + (kd.charAt(0) === 'g' ? 'fxx-ghost is-' + kd.charAt(1) : 'fxx-crate' + (kd ? ' is-' + kd : '')) + '" x="' + f1(xx) + '" y="' + f1(yw - hh - (r + 1) * (cs + 1.4)) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="1.2"/>'; }
+      for(var i = 0; i < n; i++){ var r = Math.floor(i / per), c = i % per, xx = (dir > 0 ? x0 + len * 0.17 : x1 - len * 0.17 - per * (cs + 1.6)) + c * (cs + 1.6); var kd = kinds[i]; o += '<rect class="' + (kd.charAt(0) === 'g' ? 'fxx-ghost is-' + kd.charAt(1) : 'fxx-crate' + (kd ? ' is-' + kd : '')) + '" x="' + f1(xx) + '" y="' + f1(yw - hh - (r + 1) * (cs + 1.4)) + '" width="' + f1(cs) + '" height="' + f1(cs) + '" rx="1.2"/>'; }
       return o + '</g>';
     }
     function harbour(S, p, flow, g, tr){
@@ -223,6 +220,8 @@
       o += '<rect class="fxx-sea" x="' + f1(S.x0) + '" y="' + f1(sea) + '" width="' + f1(W) + '" height="' + f1(S.y1 - sea) + '" rx="0"/>';
       o += '<path class="fxx-land is-v" d="M' + f1(S.x0) + ' ' + f1(sea - 4) + 'H' + f1(S.x0 + shore) + 'Q' + f1(S.x0 + shore + 24) + ' ' + f1((sea + S.y1) / 2) + ' ' + f1(S.x0 + shore - 6) + ' ' + f1(S.y1) + 'H' + f1(S.x0) + 'Z"/>';
       o += '<path class="fxx-land is-l" d="M' + f1(S.x1) + ' ' + f1(sea - 4) + 'H' + f1(S.x1 - shore) + 'Q' + f1(S.x1 - shore - 24) + ' ' + f1((sea + S.y1) / 2) + ' ' + f1(S.x1 - shore + 6) + ' ' + f1(S.y1) + 'H' + f1(S.x1) + 'Z"/>';
+      o = EA.hills(S.x0, S.x1, sea, (sea - S.y0) * 0.34).replace(/^/, o.slice(0, o.indexOf('<rect class="fxx-sea"'))) + o.slice(o.indexOf('<rect class="fxx-sea"'));
+      o += EA.waves(S.x0 + shore + 24, S.x1 - shore - 24, sea, S.y1);
       // each country: its central bank and a few houses on the shore, its name
       var bw = Math.min(shore * 0.5, ph ? 44 : 90), bh = Math.min(sea - S.y0 - 30, ph ? 42 : 78);
       o += bank(S.x0 + 10, sea - 2, bw, bh, 'is-v') + bank(S.x1 - 10 - bw, sea - 2, bw, bh, 'is-l');
@@ -252,8 +251,8 @@
       var ksE = tr.ex ? crateKinds(10, exportsAt(BASE, tr.ex), ex) : kEx(ex), ksI = tr.im ? crateKinds(10, importsAt(BASE, tr.im), im) : kEx(im);
       var cxa = S.x0 + shore + 30 + len / 2, cxb = S.x1 - shore - 30 - len / 2;
       o += ship(cxa, lane1, len, ksE, 1, 'is-v') + ship(cxb, lane2, len, ksI, -1, 'is-l');
-      t += tx(cxa + len / 2 + 12, lane1 - 4, ph ? 'Exports ' + ex : 'Valdor exports: ' + ex + ' crates', 'fxx-lab is-v', 'start', ph ? 11.5 : f);
-      t += tx(cxb - len / 2 - 12, lane2 - 4, ph ? 'Imports ' + im : 'Valdor imports: ' + im + ' crates', 'fxx-lab is-l', 'end', ph ? 11.5 : f);
+      t += tx(cxa + len / 2 + (ph ? 14 : 34), lane1 - 4, ph ? 'Exports ' + ex : 'Valdor exports: ' + ex + ' crates', 'fxx-lab is-v', 'start', ph ? 11.5 : f);
+      t += tx(cxb - len / 2 - (ph ? 14 : 34), lane2 - 4, ph ? 'Imports ' + im : 'Valdor imports: ' + im + ' crates', 'fxx-lab is-l', 'end', ph ? 11.5 : f);
       g.crates = { ex: ex, im: im };
       return { bg: '<defs><marker id="fxx-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fxx-ahead"/></marker></defs>' + o, fg: t };
     }
