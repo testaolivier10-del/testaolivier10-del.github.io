@@ -75,7 +75,7 @@ test('stats-lab: the drill feedback names the slips', () => {
   const o = SL.generate(M.rng(23), ctx('texts'), 'outlier');
   const nm = o.steps.find(s => s.key === 'newmean');
   assert.match(M.diagnose(nm.cell, E('div', E('sum', o.given.data.concat([o.given.out])), o.given.data.length)).why, /there are now/);
-  const s = SL.generate(M.rng(24), ctx('screens-sleep'), 'scatter');
+  let s = null; for (let k = 24; k < 400 && !(s && s.steps.find(x => x.key === 'cause').label === ctx('screens-sleep').claim); k++) s = SL.generate(M.rng(k), ctx('screens-sleep'), 'scatter');
   const r = s.steps.find(x => x.key === 'r');
   assert.ok(r.why.some((w, i) => i !== r.correct && /sign/.test(w)), 'the opposite-sign r is offered and its slip named');
   const cause = s.steps.find(x => x.key === 'cause');
@@ -108,4 +108,82 @@ test('stats-lab: the model\'s numbers are their ApPsychStats recipes', () => {
     assert.ok(Math.abs(r - t) < 0.25, `aim ${t} got ${r}`);
     assert.ok(pts.every(q => q[0] >= pair.xs[0] && q[0] <= pair.xs[1] && q[1] >= pair.ys[0] && q[1] <= pair.ys[1]));
   }
+});
+
+test('stats-lab: the tools v2 kinds (spread, skew, significance) are sound and caught when planted', () => {
+  const plant = (id, t, seed, f, re) => {
+    const p = SL.generate(M.rng(seed), ctx(id), t), e = [];
+    f(p); recheck(p, ctx(id), 'planted', e);
+    assert.ok(e.some(x => re.test(x)), `${id} ${t}: ${e.join('; ') || 'nothing caught'}`);
+  };
+  plant('two-classes', 'spread', 5, p => { p.steps.find(s => s.key === 'rangeA').cell.answer += 1; }, /range key/);
+  plant('two-classes', 'spread', 6, p => { const s = p.steps.find(x => x.key === 'sd'); s.correct = (s.correct + 1) % 4; }, /SD key/);
+  plant('reaction-times', 'skew', 7, p => { const s = p.steps.find(x => x.key === 'shape'); s.correct = (s.correct + 1) % 4; }, /shape key/);
+  plant('music-recall', 'signif', 8, p => { const s = p.steps.find(x => x.key === 'sig'); s.correct = (s.correct + 1) % 4; }, /significance key/);
+  plant('music-recall', 'signif', 9, p => { const s = p.steps.find(x => x.key === 'size'); s.correct = (s.correct + 1) % 4; }, /size key/);
+  // the science behind the keys
+  const st = SL.sigStats(4, 20, 10); assert.ok(Math.abs(st.se - 10 * Math.sqrt(0.1)) < 1e-12 && st.p > 0.05, 'a 4-point gap with 20 a group is not significant');
+  assert.ok(SL.sigStats(4, 80, 10).p < 0.05, 'the same gap with 80 a group is');
+  const r = SL.skewValues(1, 40, 50, 10, 5), l = SL.skewValues(-1, 40, 50, 10, 5), n0 = SL.skewValues(0, 40, 50, 10, 5);
+  assert.ok(E('mean', r) > E('median', r) && E('mean', l) < E('median', l) && Math.abs(E('mean', n0) - E('median', n0)) < 1, 'the tail pulls the mean');
+  for (const t of [-0.9, -0.3, 0, 0.6, 1]) assert.ok(Math.abs(E('r', SL.corrRaw(t, 20, 9, SL.PAIRS[0])) - t) < 1e-9, 'Explore\'s points have exactly the r they show');
+  const g = SL.sigGroups(40, 3); assert.ok(Math.abs(E('mean', g.a)) < 1e-9 && Math.abs(E('sd', g.a) - 1) < 1e-9, 'the groups are exact standard scores');
+  const tok = SL.tokens(200); assert.equal(tok.filter(z => z < 1).length, 168); assert.equal(tok.filter(z => z < 0).length, 100); assert.equal(tok.filter(z => z < -2).length, 5);
+});
+
+/* ---------------------------------------------------------------- review 2026-12-23 (M5, S11, S12, S14) */
+test('M5: the third-variable step appears only when r is clearly nonzero, and its key fits the sign', () => {
+  let seen = 0;
+  for (const c of data.contexts.filter(c => (c.types || []).includes('scatter'))) for (let s = 1; s <= 3000; s++) {
+    const p = SL.generate(M.rng(s), c, 'scatter'), st = p.steps.find(x => x.key === 'cause');
+    if (!/third variable/.test(st.label)) continue;
+    seen++;
+    const t = p.given.target, key = st.options[st.correct], th = c.thirds.find(x => x[0] === key);
+    assert.ok(Math.abs(t) >= 0.3, `${c.id} seed ${s}: a third variable asked with r = ${t}`);
+    assert.ok(th, `${c.id} seed ${s}: the key is not one of the context's third variables`);
+    assert.ok(!th[2] || th[2] === Math.sign(t), `${c.id} seed ${s}: "${key}" runs the wrong way for r = ${t}`);
+    st.options.forEach((o, i) => { if (i !== st.correct) assert.ok(c.notThird.some(x => x[0] === o), `${c.id} seed ${s}: a distractor that is not a one-sided variable`); });
+  }
+  assert.ok(seen > 500, 'the variant is still asked');
+  // every third variable says its direction; adults' shoe size never leans on a mixed sample of children
+  for (const c of data.contexts.filter(c => c.thirds)) for (const t of c.thirds) assert.ok([-1, 0, 1].includes(t[2]), `${c.id}: "${t[0]}" has no direction`);
+  assert.ok(!JSON.stringify(ctx('shoe-memory').thirds).includes('children'), 'shoe-memory is an adult sample');
+});
+
+test('S12: the wrong third variables are variables of the people (no dot colors, fonts or printing days)', () => {
+  for (const c of data.contexts.filter(c => c.notThird)) for (const [o] of c.notThird) assert.ok(!/\b(dots?|font|printed|scatterplot|graph|axis|paper)\b/i.test(o), `${c.id}: "${o}"`);
+});
+
+test('S11: significance leads give n per group, and the size feedback says "under 0.5"', () => {
+  for (const c of data.contexts.filter(c => (c.types || []).includes('signif'))) {
+    assert.match(c.lead, /\{n\} per group/, c.id);
+    for (let s = 1; s <= 200; s++) { const p = SL.generate(M.rng(s), c, 'signif'); assert.ok(!/about 0\.2\)/.test(p.steps.find(x => x.key === 'size').why.join(' ')), `${c.id} seed ${s}`); }
+  }
+});
+
+test('S14: most skew contexts give more than one shape, so the story does not give the answer', () => {
+  const ctxs = data.contexts.filter(c => (c.types || []).includes('skew')), mixed = ctxs.filter(c => (c.shapes || []).length >= 2);
+  assert.ok(mixed.length >= 3, `${mixed.length} of ${ctxs.length} skew contexts mix shapes`);
+  for (const c of mixed) { const seen = new Set(); for (let s = 1; s <= 300; s++) seen.add(SL.generate(M.rng(s), c, 'skew').given.shape); assert.equal(seen.size, c.shapes.length, `${c.id} draws each of its shapes`); }
+});
+
+test('no option\'s verdict, template or form picks out the key in any stats choice step (odd one out at most 40%)', () => {
+  const ABS = /\b(every|never|always|no one|only|completely|exactly|entirely|fully|none|all|any)\b/i;
+  const feats = { 'first word': o => o.replace(/<[^>]+>/g, '').split(/[\s,:]+/)[0].toLowerCase(), 'absolute word': o => ABS.test(o), 'because': o => /\bbecause\b/i.test(o) };
+  const types = [...new Set(data.contexts.flatMap(c => c.types || []))];
+  for (const t of types) {
+    const odd = {}, n = {};
+    for (const c of data.contexts.filter(c => (c.types || []).includes(t))) for (let s = 1; s <= 300; s++) for (const st of SL.generate(M.rng(s), c, t).steps.filter(x => x.kind === 'choice')) {
+      n[st.key] = (n[st.key] || 0) + 1;
+      for (const [f, fn] of Object.entries(feats)) { const v = st.options.map(fn), o = v.filter((_, i) => i !== st.correct); if (o.length >= 2 && o.every(x => x === o[0]) && v[st.correct] !== o[0]) { const k = st.key + ' / ' + f; odd[k] = (odd[k] || 0) + 1; } }
+    }
+    for (const [k, c] of Object.entries(odd)) assert.ok(c / n[k.split(' / ')[0]] <= 0.4, `${t} step ${k}: the key is the odd one out ${Math.round(100 * c / n[k.split(' / ')[0]])}% of the time`);
+  }
+});
+
+test('recheck: the Age third variable for adults\' shoe size runs positive (younger adults taller and better at recall)', () => {
+  const age = ctx('shoe-memory').thirds.find(t => /^Age/.test(t[0]));
+  assert.ok(age && age[2] === 1 && /positive/.test(age[1]), 'Age is keyed +1');
+  assert.ok(!ctx('shoe-memory').thirds.some(t => t[2] === -1), 'no negative third variable for shoe size');
+  assert.ok(!JSON.stringify(ctx('study-scores')).includes('Prior knowledge') && /interest or motivation/.test(ctx('study-scores').rightWhy));
 });

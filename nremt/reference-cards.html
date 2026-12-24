@@ -36,9 +36,12 @@
 <!-- tool-studio:start -->
 <link rel="stylesheet" href="../assets/course/tool-studio.css">
 <link rel="stylesheet" href="assets/nremt-studio.css">
+<link rel="stylesheet" href="../assets/course/tool-kit2.css">
 <link rel="stylesheet" href="assets/studio/reference-cards.css">
 <script src="../assets/course/tool-studio.js" defer></script>
+<script src="../assets/course/tool-kit2.js" defer></script>
 <script src="assets/nremt-studio.js" defer></script>
+<script src="assets/nremt-kit2.js" defer></script>
 <!-- tool-studio:end -->
 <!-- levlprep-structured-data -->
 <script type="application/ld+json">
@@ -205,7 +208,7 @@
   <div class="page-head">
   <div class="eyebrow">Tools</div>
   <h1>EMT Reference Cards</h1>
-  <p class="lede">The tables worth looking up rather than half-remembering: type a vital sign to check it.</p>
+  <p class="lede">The quick references an EMT uses, each on a drawn patient: vitals by age, GCS, APGAR, the pediatric triangle, the Rule of Nines, START, the stroke scale and oxygen devices.</p>
   </div>
 
   <nav class="ref-jump" aria-label="Jump to a card">
@@ -308,60 +311,126 @@
 <script src="assets/nav.js" defer></script>
 <script src="assets/vitals-check.js" defer></script>
 <script src="assets/tool-results.js" defer></script>
-<script src="assets/ref-cards.js" defer></script>
+<script src="assets/patient-draw.js" defer></script>
+<script src="assets/body-figures.js" defer></script>
+<script src="assets/emt-figure.js" defer></script>
+<script src="assets/case-round.js" defer></script>
+<script src="assets/ref-gen.js" defer></script>
+<script src="assets/ref-v2.js" defer></script>
 <script>
-/* ---- Tool Studio (docs/tools-calm.md; assets/nremt-studio.js) ------------
-   Audit 2026-10: this was a scrolling article with one interactive card. It
-   is now a tool: four modes, one per card. Vitals: the age slider and the
-   check. GCS: three tap columns with a live total. APGAR: five signs, 0 to
-   2 each, with a live total. PAT: a triangle whose sides you tap. Each of
-   the last three has "Score a patient" practice (assets/ref-cards.js). Why:
-   the card's line and its notes for the mode showing. Details: all four
-   tables, unchanged (the flashcard builder reads them from this file).
-   reference-cards.html#gcs (or #apgar, #pat, #pedsVitals) opens that card.
-   With ?studio=0 the page stays the four cards, with a sticky jump row. */
+/* Tools v2 (docs/tools-v2-nremt-reference-cards-brief.md). EXPLORE: eight tabs, each quick reference used on a drawn
+   patient (assets/ref-v2.js): Vitals by age, GCS, APGAR, Pediatric triangle, Rule of nines, START triage, Stroke
+   scale, Oxygen devices. TEST YOURSELF through NremtStudio.kit2, one part per tab (generated cases, assets/ref-gen.js
+   and case-round.js; the old "Score a patient" cases dealt among them with their record ids gcs:, apgar:, pat:),
+   plus "Check a reading" (the vitals check this page always had, assets/vitals-check.js). "?" holds what you are
+   looking at and the four tables (the flashcard builder and search still read them from this file).
+   Deep links: #pedsVitals, #gcs, #apgar, #pat (and #burns, #start, #stroke, #oxygen) open that Explore tab;
+   #test-<part> opens that part; ?rc=<id>#test-<part> a generated case (Review). With ?studio=0 the page stays the four
+   cards, with a sticky jump row. */
 document.addEventListener('DOMContentLoaded', function(){
-  var MODES = [{ value: 'vitals', label: 'Vitals', card: 'pedsVitals' }, { value: 'gcs', label: 'GCS', card: 'gcs' },
-    { value: 'apgar', label: 'APGAR', card: 'apgar' }, { value: 'pat', label: 'Triangle', card: 'pat' }];
-  var fromHash = function(){ var h = location.hash.slice(1); var m = MODES.filter(function(x){ return x.card === h || x.value === h; })[0]; return m ? m.value : null; };
-  var tool = null, studio = null;
-  if(window.NremtStudio && window.NremtRefCards){
-    studio = window.NremtStudio.mount({ title: 'Reference cards', slug: 'reference-cards', detailsTitle: 'All four tables',
-      modes: { items: MODES.map(function(m){ return { value: m.value, label: m.label }; }), value: fromHash() || 'vitals', onChange: function(v){ go(v, true); } } });
-  }
+  var v2 = !!(window.NremtStudio && window.LevlKit2 && window.NremtStudio.kit2 && window.NremtRefV2 && window.NremtCaseRound && window.NremtRefGen);
+  var studio = v2 ? window.NremtStudio.mount({ title: 'Reference cards', slug: 'reference-cards', detailsTitle: 'All the tables', enlarge: false }) : null;
   if(studio){
-    tool = window.NremtRefCards.mount(studio);
-    studio.add('stage', tool.stage);
-    window.NremtStudio.scrollable(tool.stage, 'Card');
-    studio.add('dock', tool.dock);
-    // Why, per mode: the card's own lead line and its notes (moved, not copied).
-    MODES.forEach(function(m){
-      var card = document.getElementById(m.card), why = document.createElement('div'); why.className = 'rc-why';
-      why.innerHTML = '<h3 class="ls-title-l">' + card.querySelector('h2').textContent + '</h3>';
-      why.appendChild(card.querySelector('.sub'));
-      var notes = card.querySelector('.ref-notes'); if(notes){ notes.open = true; why.appendChild(notes); }
-      studio.add('why', why, { mode: m.value });
-    });
-    // Details: every table, under its card's name.
+    var G = window.NremtRefGen, RC = null;
+    /* fetched when first needed, so the page does not pay for them up front: burns.js (the Rule of Nines regions and
+       the body map's own case generator) for the Burns tab and part; ref-cards.js (the old "Score a patient" cases) for
+       the GCS, APGAR and triangle parts */
+    var loaded = {};
+    function need(file, cb){
+      if(loaded[file] === true){ cb(); return; }
+      (loaded[file] = loaded[file] || []).push(cb);
+      if(loaded[file].length > 1) return;
+      var t = document.createElement('script'); t.src = 'assets/' + file;
+      t.onload = function(){ var w = loaded[file]; loaded[file] = true; w.forEach(function(f){ f(); }); };
+      document.head.appendChild(t);
+    }
+    var ex = window.NremtRefV2.build({ studio: studio, need: need, onTab: function(id, user){ if(user && history.replaceState) history.replaceState(null, '', '#' + cardOf(id)); } });
+    function cardOf(id){ return { vitals: 'pedsVitals', o2: 'oxygen' }[id] || id; }
+    // "?": what you are looking at, then every table under its card's name (moved, not copied)
+    var refBox = document.createElement('div'); refBox.className = 'rc2-refbox'; refBox.appendChild(ex.ref);
     var tables = document.createElement('div'); tables.className = 'ls-sec rc-tables';
-    MODES.forEach(function(m){
-      var card = document.getElementById(m.card), h = document.createElement('h3'); h.className = 'ls-h'; h.textContent = card.querySelector('h2').textContent;
-      tables.append(h, card.querySelector('.table-scroll'));
+    ['pedsVitals', 'gcs', 'apgar', 'pat'].forEach(function(id){
+      var card = document.getElementById(id), h = document.createElement('h3'); h.className = 'ls-h'; h.textContent = card.querySelector('h2').textContent;
+      tables.append(h, card.querySelector('.sub'), card.querySelector('.table-scroll'));
+      var notes = card.querySelector('.ref-notes'); if(notes){ notes.open = true; tables.appendChild(notes); }
     });
     var foot = document.querySelector('.xshell footer > p');
     if(foot){ var src = document.createElement('p'); src.className = 'ls-sub'; src.textContent = foot.textContent; tables.appendChild(src); }
-    studio.add('details', tables);
+    refBox.appendChild(tables);
     var jump = document.querySelector('.ref-jump'); if(jump) jump.hidden = true;
+    // the old "Score a patient" cases, as multiple choice with their old record ids
+    function gcsStr(a){ return 'E' + a.E + ' V' + a.V + ' M' + a.M + ' = ' + (a.E + a.V + a.M); }
+    function fixed(kind){
+      if(!RC) return [];
+      var list = kind === 'gcs' ? RC.GCS_CASES : kind === 'apgar' ? RC.APGAR_CASES : RC.PAT_CASES;
+      return list.map(function(c, i){
+        var ch, key;
+        if(kind === 'gcs'){ key = gcsStr(c.a); ch = [key, gcsStr({ E: c.a.E, V: c.a.V, M: Math.max(1, c.a.M - 1) }), gcsStr({ E: Math.min(4, c.a.E + 1), V: c.a.V, M: c.a.M }), gcsStr({ E: c.a.E, V: c.a.V === 5 ? 4 : c.a.V + 1, M: c.a.M })]; }
+        else if(kind === 'apgar'){ var t = c.a.reduce(function(x, y){ return x + y; }, 0); key = String(t); ch = [key, String(t === 10 ? 9 : t + 1), String(Math.max(0, t - 1) === t ? t + 2 : t - 1), String(t >= 8 ? t - 2 : t + 2)]; }
+        else { key = G.PAT[c.a]; ch = [key].concat(Object.keys(G.PAT).filter(function(k){ return k !== c.a; }).slice(i, i + 3).map(function(k){ return G.PAT[k]; })); }
+        ch = ch.filter(function(x, j){ return ch.indexOf(x) === j; });
+        var order = ch.slice().sort(), q = { id: kind + 'f' + i, kind: kind, lead: c.t, chart: null, text: kind === 'gcs' ? 'Score the Glasgow Coma Scale.' : kind === 'apgar' ? 'What is the APGAR score?' : 'What does the triangle suggest?',
+          choices: order, ans: order.indexOf(key), why: kind === 'gcs' ? [c.hint.E, c.hint.V, c.hint.M].join(' ') : kind === 'apgar' ? c.hint.join(' ') : c.hint,
+          recordId: kind + ':' + c.t.slice(0, 40), href: 'reference-cards.html#' + kind, label: (kind === 'gcs' ? 'GCS' : kind === 'apgar' ? 'APGAR' : 'Pediatric triangle') + ': score a patient' };
+        return q;
+      });
+    }
+    var PARTS = [
+      { value: 'vitals', label: 'Vitals: low, normal or high', kind: 'vitals', how: 'A child’s age and a reading: is it low, normal or high? Or the lowest systolic for the age.' },
+      { value: 'gcs', label: 'Score the GCS', kind: 'gcs', how: 'Eyes, words and movement in words: score each and add them.' },
+      { value: 'apgar', label: 'Score the APGAR', kind: 'apgar', how: 'Five signs of a newborn, each 0, 1 or 2.' },
+      { value: 'pat', label: 'Read the triangle', kind: 'pat', how: 'What you see from the doorway: which sides are abnormal, and what that suggests.' },
+      { value: 'burns', label: 'Rule of nines', kind: 'burns', how: 'The burned areas in words: estimate the total by the Rule of Nines (or the child chart).' },
+      { value: 'start', label: 'START triage', kind: 'start', how: 'One casualty at a time: which tag?' },
+      { value: 'stroke', label: 'Stroke scale', kind: 'stroke', how: 'The Cincinnati scale, and the time last known well.' },
+      { value: 'o2', label: 'Oxygen devices', kind: 'o2', how: 'Which device and flow, and what goes wrong outside its range.' }
+    ];
+    var params = new URLSearchParams(location.search), rcId = params.get('rc'), first = null;
+    // a Rule of nines id needs burns.js, fetched later: keep its kind now and build the case once burns.js is in
+    if(rcId && /^[vgapbskx]\d{1,9}$/.test(rcId)) first = rcId.charAt(0) === 'b' ? { kind: 'burns', lazy: rcId } : G.byId(rcId);
+    var rounds = {};
+    PARTS.forEach(function(p){
+      rounds[p.value] = window.NremtCaseRound.build({ key: 'rc-' + p.value, title: p.label, kinds: [{ value: p.kind, label: p.label }], gen: G.gen, studio: studio,
+        fixed: [],
+        record: { tool: 'reference-cards', href: function(id){ return 'reference-cards.html?rc=' + encodeURIComponent(id) + '#test-' + p.value; } },
+        how: p.how + ' Ten a round, new ones each round.',
+        links: [{ label: 'Back to Explore', onClick: function(){ studio.kit2.go('explore'); } }] });
+    });
+    // Check a reading: the vitals check this page always had (type a value; it says in range, low or high)
+    var chk = document.getElementById('vitalsCheck'), chkStage = document.createElement('div'); chkStage.className = 'rc2-check';
+    chkStage.innerHTML = '<p class="ls-sub">Pick an age, type a heart rate, breathing rate or systolic pressure, and see where it sits on the card’s table.</p>'; if(chk) chkStage.appendChild(chk);
+    var chkDock = document.createElement('div'); chkDock.innerHTML = '<p class="ls-sub">Not graded: a quick check against the table. The ranges are the card’s own.</p>';
+    var parts = PARTS.map(function(p){ var r = rounds[p.value]; return { value: p.value, label: p.label, stage: r.stage, dock: r.dock, task: r.task }; })
+      .concat([{ value: 'check', label: 'Check a reading', stage: chkStage, dock: chkDock, task: { kicker: 'Check a reading', title: 'Type a vital sign for an age.', todo: 'It says where the value sits.' } }]);
+    var TAB_OF = { pedsVitals: 'vitals', gcs: 'gcs', apgar: 'apgar', pat: 'pat', burns: 'burns', start: 'start', stroke: 'stroke', oxygen: 'o2', vitals: 'vitals', o2: 'o2' };
+    window.NremtStudio.kit2(studio, { stage: ex.stage, ref: refBox, parts: parts,
+      start: function(h){
+        var m = /^#test-([a-z0-9]+)/.exec(h || '');
+        if(m && rounds[m[1]] || (m && m[1] === 'check')) return { mode: 'quiz', part: m[1] };
+        if(first) return { mode: 'quiz', part: first.kind };
+        if(/^#test\b/.test(h || '')) return { mode: 'quiz', part: TAB_OF[ex.tab()] || 'vitals' };
+        var t = TAB_OF[(h || '').slice(1)]; if(t){ ex.tab(t); return { mode: 'explore' }; }
+        return null;
+      },
+      onShow: function(m, part, user){
+        studio.root.toggleAttribute('data-q-on-stage', m === 'quiz' && part !== 'check');
+        if(m === 'explore'){ if(user && rounds[part] && part !== ex.tab()) ex.tab(part); ex.shown(); return; }
+        ex.hidden();
+        if(rounds[part]){
+          var go = function(){ if(first && first.kind === part){ var q = first.lazy ? G.byId(first.lazy) : first; first = null; if(q) rounds[part].start(q); else rounds[part].shown(); } else rounds[part].shown(); };
+          if(part === 'burns') need('burns.js', go);
+          else if(part === 'gcs' || part === 'apgar' || part === 'pat') need('ref-cards.js', function(){ RC = window.NremtRefCards && window.NremtRefCards.pure; var r = rounds[part]; if(!r.state.fixedSet){ r.state.fixedSet = 1; r.state.fixed = fixed(part); } go(); });
+          else go();
+        }
+        if(user && history.replaceState) history.replaceState(null, '', location.pathname + '#test-' + part);
+      } });
+    // Test yourself opens on the part of the tab you were exploring
+    studio.root.addEventListener('click', function(e){ var b = e.target.closest('[data-value="quiz"], .ls-seg button'); if(b && /Test yourself/.test(b.textContent) && studio.kit2.mode() === 'explore') setTimeout(function(){ if(rounds[ex.tab()]) studio.kit2.go('quiz', ex.tab()); }, 0); }, true);
+    window.addEventListener('hashchange', function(){ var t = TAB_OF[location.hash.slice(1)]; if(t){ ex.tab(t); studio.kit2.go('explore'); } });
+    return;
   }
-  function go(v, push){
-    if(!tool) return;
-    studio.mode(v); tool.show(v);
-    if(push){ try{ history.replaceState(null, '', '#' + MODES.filter(function(m){ return m.value === v; })[0].card); }catch(e){} }
-  }
-  if(tool){ go(fromHash() || 'vitals'); window.addEventListener('hashchange', function(){ var m = fromHash(); if(m){ studio.modes && studio.mode(m); go(m); } }); return; }
 
-  /* No studio: the slim reference page, with the jump row kept in view and
-     marking the card you are reading. */
+  /* No studio: the slim reference page, with the jump row kept in view and marking the card you are reading. */
   if(window.NremtStudio) window.NremtStudio.slim({ title: 'Reference cards', back: 'tools.html', backLabel: 'Back to all tools' });
   var links = [].slice.call(document.querySelectorAll('.ref-jump a'));
   var cards = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });

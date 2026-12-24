@@ -388,6 +388,117 @@ Raised while writing Unit 1 (2026-10-03, branch `claude/apbio-u1`):
   attenuation (the second, graded trp control) is beyond the course and left out. Graded levels were not added; trp
   depth comes from the time course questions instead. A graded model (repressor occupancy against tryptophan, plus
   attenuation) would need an author's numbers.
+- **graph-builder-v2-generated-tables** (open, tools v2, 2026-12-22; `bio/data/tools/graph-builder.json` "templates",
+  `graphData` in `bio/assets/tools/bio-skill-problems.js`). Plot the data now makes a new table every time from 23
+  experiment templates (9 line, 7 bar, 7 scatter). The numbers come from simple shapes with parameter ranges and a
+  little noise (a temperature peak between 32 and 45 °C, a saturating substrate curve, a straight sucrose line crossing
+  zero, logistic broth growth, a cube's percent reached falling with size, power-law fish mass, category means in set
+  ranges such as stomata 50 to 500 per mm² on five plants) and error bars of 3 to 20% of the mean. They are plausible
+  classroom values, not measured data, and the reference scale is checked for full credit, not for realism. Teacher:
+  spot check a few tables per template (stomata counts by species and clear-zone diameters by antibiotic are the least
+  certain) and confirm the "±2 SE" wording on generated tables. Review fixes 2026-12-22: each seed has its own mass
+  range (bean 0.35 to 0.8 g, pea 0.15 to 0.35 g, sunflower 0.05 to 0.1 g) and each amylase its own optimum (saliva pH
+  6.6 to 7.0, fungal 4.8 to 5.4, barley 4.8 to 5.6); an error bar never goes below what the quantity can be (0; the
+  6 mm disc) or above 100%, so a reading of 0 at time 0 has ±0 and the reference scale starts at 0.
+- **graph-builder-v2-which-graph** (open, tools v2, 2026-12-22; contexts `gt-*`). Which graph? keys a line graph for
+  means at set values of a continuous variable ("shows these data best"), as the authored sets do; a scatter plot is
+  accepted there by many rubrics (graph-line-vs-scatter) but is marked as not the best choice in this part: since the
+  review fixes (2026-12-22) that pick gets "Not the best" with "Accepted by many rubrics ... a line graph shows more",
+  never a plain wrong. The `gt-numbered-plots` context keys bars for field plots numbered 1 to 4 ("labels, not
+  amounts"); confirm. Every scatter context now names which variable is to predict the other ("to see whether arm span
+  can be used to predict height"); `gt-nests` keys the female's body mass on x.
+- **hwd-v2-practice** (open, tools v2, 2026-12-22; kind `hwd`, `bio/data/tools/hardy-weinberg-drift.json` "practice").
+  Predict the population: (a) one generation of selection uses the textbook recursion q′ = (pq·w_Aa + q²·w_aa) / w̄
+  with random mating and no drift; (b) gene flow is the one-way island model p′ = (1 − m)p + m·p_m and its closed
+  form after t generations, drawn only where p′ moves and the exact answer differs from the linear slip by more than
+  twice the tolerance (review 2026-12-22); (c) inbreeding uses AA = p²(1 − F) + pF, Aa = 2pq(1 − F), stated in the
+  problem, with F defined as the chance an individual's two copies are identical by descent, marked beyond the AP®
+  exam; (d) heterozygote advantage q* = s / (s + t), stated in the problem, marked beyond the AP® exam; (e) founders: the chance that
+  n diploid founders carry no copy of an allele of frequency q, (1 − q)^(2n), assuming independent copies (no
+  relatives among the founders); the follow-up compares one copy in 2n with q only where the ratio is at least 2, at
+  most 0.5, or within 0.8 to 1.25 ("about the same"), not marked (the product rule on the founder effect, 7.3); (f)
+  which force: sexual selection was left out on purpose (some texts list it under non-random mating, others under
+  natural selection); since the review fixes, 18 scenes, each with its own second question (what follows in that
+  population), and `mate-geese` uses assortative mating (each goose pairs with its own color, equal young per pair)
+  as non-random mating. Guess N has four sizes (10, 30, 100, 1,000; each kept only when clear cut by how many of 8
+  islands lost an allele) and a second question, how many islands lost an allele. The organisms, fitness values and
+  migration rates are invented for practice. Teacher: confirm (c) to (e) are worth keeping at this level.
+- **hwd-v2-explore** (open, tools v2, 2026-12-22). Explore draws one beetle per adult up to 50 and apportions to 50
+  above that ("each beetle 10"); Selection runs at N = 500 (a little drift remains, so lines spread slightly); Gene
+  flow at N = 20; Inbreeding (F) at a very large population with the model's genotype shares (100 beetles drawn,
+  apportioned). Since the review fixes (2026-12-22) the picture rings round(100F) single beetles as "identical by
+  descent", all homozygous (AA and aa as p : q, the pF and qF of the formulas); no pairs are drawn, since F is not a
+  share of matings. The cause line on Selection names which allele's copies fall from the lowest fitness and
+  reads the direction from the run. Mutation has no tab (too slow to see in 100 generations; in "?").
+
+### bio-lean4-v2 (tools v2, 2026-12-23: Cell cycle checkpoints, Signal transduction and amplification)
+
+- **cc-v2-cyclin-model** (open; `bio/tools/cell-cycle-checkpoints.html`, Cyclins tab). The cyclin curves are a teaching
+  model, not data: cyclin E rises from 4 h and peaks at the G1/S boundary (9 h), cyclin A rises through S and is broken
+  down early in M, cyclin B rises from late S to a peak at G2/M and is destroyed once every chromosome is attached. The
+  cell holds 4 CDK2 (shared by cyclins E and A, which never add up to more than 4) and 4 CDK1 (cyclin B); a gate opens
+  when its 4 CDKs carry their cyclin. Cyclin D, CDK inhibitors, Cdc25 and Wee1 (the switch-like activation of
+  cyclin B–CDK1) are left out; "CDK always there" is a simplification (CDK levels change little). Confirm it does not
+  mislead at AP level.
+- **cc-v2-dish-picture** (open). The dish's sectors are sized to hold the drawn cells (G1 150°, S 100°, G2 60°, M 50°),
+  not by hours; each phase name carries its hours. One drawn cell is 100 cells of ApBioMath.cellCycle, apportioned by
+  largest remainder; held cells sit at their gate with an amber ring. With a spindle poison and damage, the held cells
+  in M are split into damaged and undamaged in proportion. Without p53 the G1 gate is drawn broken and the G2 gate shut,
+  since the model still holds damaged cells at G2 for a while (half leave each hour).
+- **cc-v2-practice-time** (open; Predict the cells, ask `time`). Time in a stage = share of cells × cycle length assumes
+  cells divide at random times (the usual AP method; in a growing population young cells are over-represented, so the
+  estimate for late stages runs a little high). Cycle lengths used: root tips 16 to 24 h, human cells 20 to 28 h,
+  hamster ovary 12 to 16 h, mouse fibroblasts 16 to 20 h.
+- **cc-v2-practice-dna** (open; ask `dna`). G1 DNA amounts are rounded values close to published 2C values (human 6.4 pg,
+  mouse 6.0, dog 5.8, cat 5.8, chicken 2.5, African clawed frog 6.3, fruit fly 0.36, onion 33.5, maize 5.5, pea 9.1,
+  tomato 2.0, rice 0.86); the problem states the amount it uses. Chromosomes are counted as centromeres (anaphase twice
+  2n); chromatids are not asked for a cell halfway through S or in anaphase.
+- **cc-v2-practice-arrest** (open; ask `arrest`). Keys by rule: no growth factor and a CDK2 blocker stop cells in G0/G1
+  (2 units, cyclin B–CDK1 low); a CDK1 blocker at the G2 checkpoint (4 units, low); a spindle poison (colchicine,
+  nocodazole, vinblastine) and a cyclin B that cannot be broken down in mitosis (4 units, high; a non-degradable cyclin B
+  actually lets sisters separate and blocks exit later, so the option says only "Stuck in mitosis"); Rb lost, Ras stuck on
+  or too much cyclin D keep dividing without growth factor; DNA damage with p53: damaged cells rarely divide and die by
+  apoptosis if not repaired; without p53 they often divide. Losing Rb also weakens the p53 G1 hold in real cells (the
+  model keeps it).
+- **cc-v2-practice-gene** (open; ask `gene`). A gain in a proto-oncogene (Ras, Myc, cyclin D, CDK4, HER2) pushes toward
+  cancer with one copy; a loss in a tumor suppressor (p53, Rb, p21, p16) needs both copies (two hits); the opposite
+  changes do not push toward dividing. Real exceptions: some tumor suppressors act with one copy lost
+  (haploinsufficiency) and some p53 mutants block the normal copy (dominant negative).
+- **sig-v2-scales** (open; `bio/tools/signal-transduction-amplification.html`). Each row draws molecules at a fixed scale
+  (receptor 100, adenylyl cyclase 500, G protein 2,000, cAMP 100,000 or 1,000,000 for a run that would not fit, PKA 1,000,
+  phosphorylase kinase 10,000, glycogen phosphorylase 100,000, glucose 200,000 a second). The "× N" between rows is the
+  count of a row over the row above, shown only where an enzyme multiplies the signal and hidden after a washout. At rest
+  the model's basal counts draw as zero. Epinephrine in the blood is drawn as up to 16 molecules (16L / (L + 20)), a
+  picture, not a count.
+- **sig-v2-practice-drugs** (open; Follow the signal, asks `drug` and `off`). Keys come from ApBioMath.signal: higher
+  when the second dish's count is at least 1.4 times the first, lower at 0.7 or less, about the same between 0.92 and 1.08;
+  ratios in between are never asked. Agents: a receptor antagonist; cholera toxin and a mutant G protein that cannot
+  break down GTP (locked on); a mutant G protein that cannot pick up GTP (locked off, applied to the stimulatory G
+  protein); IBMX and a phosphodiesterase inhibitor; H-89 and a PKA inhibitor. Off: the share of glucose release's rise
+  left after washout (more than half, a twentieth to half, under a twentieth; values near 0.5 and 0.05 never asked), and
+  what switches each step off in a normal cell (epinephrine leaving the receptor, GTP hydrolysis, phosphodiesterase,
+  phosphatases for both kinases). Cholera toxin on liver cells: acceptable as a lab case (hepatocytes carry GM1, and the
+  toxin is used to raise cAMP in them), but it needs roughly 15 to 60 minutes before it acts (uptake, transport to the ER,
+  ADP-ribosylation of Gs alpha), so since the review fixes of 2026-12-23 every problem says the cells were treated **an
+  hour beforehand** (keys unchanged; an hour of pretreatment only strengthens "higher"). The off ask's "left" part is read
+  from a figure of the model's glucose release after the washout (the share of the rise left, 0 to 180 s, capped at 100%,
+  dashed lines at half and a twentieth, the asked time marked), so the timing classes no longer rest on remembering the
+  model.
+- **sig-v2-pka-pde4** (open; Follow the signal, ask `drug`, a PKA inhibitor). The model keys cAMP "about the same" with a
+  PKA inhibitor: PKA acts only downstream. In real cells PKA also phosphorylates and activates PDE4 and desensitizes the
+  receptor (feedback), so blocking PKA would let cAMP rise somewhat above the untreated dish. Fine at AP level, where PKA
+  is taught as acting downstream only; no problem asks for the feedback. Review bio4 should fix 11.
+- **sig-v2-glucose-1-phosphate** (open; the Signal transduction page and ask `amp`). Glycogen phosphorylase releases
+  glucose 1-phosphate, not glucose; the liver turns it into glucose 6-phosphate and then glucose (glucose 6-phosphatase)
+  before it leaves for the blood. The model counts "glucose units" off glycogen, and the picture's last row is "Glucose
+  out". Where it matters the words say so: "How this model works" and the `amp` problem text say each unit comes off as
+  glucose 1-phosphate that the liver cell turns into glucose, and the practice figure's last step reads "glucose
+  1-phosphate, then glucose". Review bio4 should fix 12.
+- **sig-v2-practice-amp** (open; ask `amp`). The amplification sums use stated per-step numbers (each receptor switches
+  on 10 to 100 G proteins, each cyclase makes 50 to 1,000 cAMP a second, a rod's rhodopsin switches on 100 to 500
+  transducins a second, each phosphodiesterase there breaks 400 to 2,000 cGMP a second); G protein to adenylyl cyclase
+  and transducin to phosphodiesterase are one to one. Realistic orders of magnitude; the problem states every number.
+
 - **lens-induction** (open, 6.6, `bio-cell-specialization-19`). The optic-cup transplant and filter result are the
   classic textbook account; lens induction actually involves several earlier signals, and transplant results differ by
   species. Kept as a simplified example of induction by a diffusing signal.

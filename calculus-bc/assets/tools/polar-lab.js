@@ -1,22 +1,20 @@
-/* Polar lab (Unit 9, Premium; docs/apcalcbc-spec.md section 6). Job: polar
-   curves drawn as θ sweeps, with the area being swept shaded slice by slice
-   and the setup ½∫ r² dθ built beside it, the area between two curves, dy/dx
-   in polar, and what the sign of dr/dθ says (9.7-9.9). OWNED BY THIS TOOL ONLY
-   (builder T2). Runs on calculus-bc/tools/polar-lab.html on top of AB's
-   framework (ApCalcTools) and plots (ApCalcPlot), with its own model
-   ApCalcMath.polarLab (calculus-bc/assets/tools/math/polar-lab.js).
+/* Polar lab, tools v2 (docs/tools-v2-calcbc-polar-lab-brief.md; the standard: docs/tools-v2-standard.md). On the shared
+   kit (assets/course/tool-kit2.js) through AB's course adapter ApCalcTools.studioKit2 (BC runs AB's runtime). OWNED BY
+   THIS TOOL ONLY. Model: ApCalcMath.polarLab (calculus-bc/assets/tools/math/polar-lab.js).
 
-   Explore: one curve (a region of it: one petal, an inner loop, a whole
-   trace) or two curves (the region between them). Press Play, drag around
-   the curve, drag on the r(θ) graph, or use the θ slider. The swept area is
-   shaded in thin sectors, so a stretch traced twice shows darker; the current
-   slice ½r²Δθ is highlighted; where r < 0 the point sits on the opposite ray.
-   The r(θ) graph below is tinted where the point moves away from the origin
-   (r and dr/dθ share a sign) and hatched where it moves toward it.
+   EXPLORE (free play, nothing graded, no side panel), two tabs:
+   1. Sweep the area: a lawn sprinkler at the pole of a polar grid. Its arm points along θ (the knob on the stone ring
+      around the lawn) and its jet reaches exactly r (on the opposite side when r < 0). The lawn it has watered from α
+      to θ darkens: that is ½∫ r² dθ so far; grass watered twice (a stretch traced twice) is darker still. Under it (or
+      beside it), r against θ on graph paper with the same θ, tinted where the point moves away from the pole (r and
+      dr/dθ share a sign) or toward it. "Sweep" turns the arm from α to β and ends on the exact area.
+   2. Between two curves: two reaches, the outer R and the inner r (a dry stone patio); only the strip between them
+      is watered, ½∫ (R² − r²) dθ between the angles where they meet.
+   The cause line names θ, r, the slice ½r² dθ and the area so far at the angle as drawn; "?" holds the setup, the
+   numbers now (dr/dθ, x, y, dy/dx, toward or away) and the keys.
 
-   Test yourself: seeded problems (points, dr/dθ, toward or away, dy/dx; the
-   area inside a curve: limits, setup, value; the area between two curves:
-   where they meet, setup, value), each with its curve. */
+   TEST YOURSELF (unchanged frame): seeded problems (coordinates, rates and slopes; area inside a curve; area between
+   two curves), each with its figure; records polar-lab:<context>:<step>; ?seed= and #quiz. */
 (function(){
   'use strict';
   var T = window.ApCalcTools, M = window.ApCalcMath, P = window.ApCalcPlot, X = window.ApCalcTex;
@@ -25,376 +23,531 @@
     if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Formulas & numbers');
   })();
   if(!T || !M || !M.polarLab || !P) return;
-  var PL = M.polarLab, F = T.F, esc = T.esc, PI = Math.PI;
-  function tex(s){ return X ? X.render(s) : esc(s); }
+  var PL = M.polarLab, esc = T.esc, PI = Math.PI, NS = 'http://www.w3.org/2000/svg';
   function html(s){ return X ? X.html(s) : s; }
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
   function r1(v){ return Math.round(v * 10) / 10; }
   function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-  /* θ as the page prints it: a multiple of π/12 when it is one, else 2 places. */
-  function thTxt(v){
-    var k = Math.round(v / (PI / 12));
-    if(Math.abs(v - k * PI / 12) > 1e-6) return F(v, 2);
-    if(!k) return '0';
-    var g = (function gcd(a, b){ return b ? gcd(b, a % b) : a; })(Math.abs(k), 12), n = k / g, d = 12 / g;
-    return (n < 0 ? '−' : '') + (Math.abs(n) === 1 ? '' : Math.abs(n)) + 'π' + (d === 1 ? '' : '/' + d);
-  }
-
-  function thTex(v){ var k = Math.round(v / (PI / 12)); return Math.abs(v - k * PI / 12) < 1e-6 ? PL.piT(k, 12).tex : M.fixed(v, 2); }
 
   T.mount('polar-lab', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'polar-lab',
-      explore: function(host){ ex = explore(host, data); },
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+    var md = T.modes(app, { slug: 'polar-lab', labels: ['Explore', 'Test yourself'],
+      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest) window.ApCalcBCPolarLab = ex._t; },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
+    return md;
   });
 
-  /* ============================================================ explore */
-  function explore(host, data){
-    var LS = null;
-    var ids = (data.curves || []).map(function(c){ return c.id; });
-    var ones = ids.filter(function(id){ return PL.CURVES[id]; }), twos = ids.filter(function(id){ return PL.PAIRS[id]; });
-    if(!ones.length) ones = PL.ORDER.slice();
-    var st = { mode: 'one', id: ones[0], reg: null, th: 0, playing: false, touched: false, show: { slice: true, tan: false } };
-    try{ var sv = JSON.parse(storeGet('apcalcbc_polar-lab_pick') || 'null'); if(sv && (PL.CURVES[sv.id] && ones.indexOf(sv.id) > -1 || PL.PAIRS[sv.id] && twos.indexOf(sv.id) > -1)){ st.mode = PL.PAIRS[sv.id] ? 'two' : 'one'; st.id = sv.id; st.reg = sv.reg || null; } }catch(e){}
-    var cache = {};
-    function cur(){ return st.mode === 'two' ? PL.PAIRS[st.id] : PL.CURVES[st.id]; }
-    function region(){ var c = cur(); if(st.mode === 'two') return c; return c.regions.filter(function(g){ return g.id === st.reg; })[0] || c.regions[0]; }
-    function lims(){ var L = PL.limits(region()); return [L[0].v, L[1].v, L[0], L[1]]; }
-    function key(){ return st.id + ':' + (st.mode === 'two' ? '' : region().id); }
-    function info(){
-      var k = key();
-      if(!cache[k]){
-        var c = cur(), L = lims(), Fc = PL.compiled(c), N = 480, tb = { th: [], r: [], dr: [], R: [], A: [] }, A = 0;
-        for(var i = 0; i <= N; i++){
-          var th = L[0] + (L[1] - L[0]) * i / N;
-          if(i) A += PL.area(c, L[0] + (L[1] - L[0]) * (i - 1) / N, th);
-          tb.th.push(th); tb.r.push(Fc.r(th)); tb.dr.push(Fc.dr(th)); tb.A.push(A);
-          if(c.R) tb.R.push(Fc.R(th));
-        }
-        // the whole curve(s) for the faint outline and the scale
-        var full = PL.trace(Fc.r, 0, 2 * PI, 480), fullR = c.R ? PL.trace(Fc.R, 0, 2 * PI, 480) : null;
-        var zeros = M.roots(Fc.r, L[0], L[1], 900);
-        cache[k] = { tb: tb, full: full, fullR: fullR, zeros: zeros, total: A };
-      }
-      return cache[k];
-    }
-    // The area swept up to θ itself, not the table's nearest sample (480 steps), so the three-decimal value
-    // matches the upper limit shown in the set-up (θ = 1.88 gave 9.165, the area to 1.885; it is 9.160).
-    function areaTo(th){ var L = lims(); return th <= L[0] ? 0 : PL.area(cur(), L[0], th); }
-    var cue = T.cue('Press Play, or drag around the curve to sweep θ.');
-    host.innerHTML =
-      '<section class="bt-problem pl-card" aria-label="Polar lab explorer">' +
-        '<div class="pl-stage">' +
-          '<div class="pl-plane-wrap" tabindex="0" role="slider" aria-label="The angle θ: drag around the curve or use the arrow keys"><svg class="pl-plane" aria-hidden="true"></svg><div class="pl-setup" aria-hidden="true"></div></div>' +
-          '<div class="pl-r-wrap"><svg class="pl-rg" aria-hidden="true"></svg></div>' +
-          '<p class="pl-legend" aria-hidden="true"><span class="pl-lg pl-lg-r">r = f(θ)</span><span class="pl-lg pl-lg-R">outer R</span><span class="pl-lg pl-lg-A">area swept</span><span class="pl-lg pl-lg-s">this slice</span><span class="pl-lg pl-lg-up">moving away</span><span class="pl-lg pl-lg-dn">moving toward</span></p>' +
-        '</div>' +
-        '<div class="pl-ctl">' +
-          (twos.length ? '<div class="pl-modes ls-seg" role="group" aria-label="Curves"><button type="button" class="bt-mode" data-m="one">One curve</button><button type="button" class="bt-mode" data-m="two">Between two</button></div>' : '') +
-          '<details class="bt-more pl-pick"><summary><span class="pl-pick-l">Curve</span> <b class="pl-pick-v"></b></summary><div class="pl-chips ls-scroll" role="group" aria-label="Curve"></div></details>' +
-          '<div class="pl-regs ls-seg" role="group" aria-label="Region"></div>' +
-          '<div class="pl-time"><button type="button" class="bt-btn ls-btn ls-pri pl-play">Play</button><div class="pl-slot"></div></div>' +
-          '<div class="pl-show ls-seg" role="group" aria-label="Show"><button type="button" class="bt-mode" data-k="slice">Slice</button><button type="button" class="bt-mode" data-k="tan">Tangent line</button></div>' +
-        '</div>' +
-        '<div class="pl-say"></div>' +
-        '<div class="pl-det"></div>' +
-        '<p class="sr-only pl-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.pl-card');
-    card.insertBefore(cue.el, card.querySelector('.pl-say'));
-    var plane = host.querySelector('.pl-plane'), pwrap = host.querySelector('.pl-plane-wrap'), rg = host.querySelector('.pl-rg'), rwrap = host.querySelector('.pl-r-wrap'), setupEl = host.querySelector('.pl-setup');
-    var chips = host.querySelector('.pl-chips'), regs = host.querySelector('.pl-regs'), modesEl = host.querySelector('.pl-modes'), showEl = host.querySelector('.pl-show'), playBtn = host.querySelector('.pl-play'), legend = host.querySelector('.pl-legend');
-    var say = T.announcer(host.querySelector('.pl-live'));
-    var so = { label: 'Angle θ', min: 0, max: 1, step: 0.005, value: 0, decimals: 2, onInput: function(v){ pause(); setTh(v); } }, slider = T.slider(so);
-    host.querySelector('.pl-slot').appendChild(slider.el);
-    var loop = null, pl = null, gl = null;
+  /* ============================================================ explore (tools v2) */
+  var uid2 = 0;
+  function el2(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
+  function sv(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, o){ for(var k in o) e.setAttribute(k, typeof o[k] === 'number' ? (Math.round(o[k] * 10) / 10) : o[k]); }
+  function f1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+  /* Rounding half away from zero, a true minus sign, no "−0". */
+  function rnd(v, d){ var p = Math.pow(10, d), a = Math.round(Math.abs(v) * p + 1e-7) / p; return v < 0 ? -a : a; }
+  function nv(v, d){ var r = rnd(v, d == null ? 2 : d); if(r === 0) r = 0; return r.toFixed(d == null ? 2 : d).replace('-', '−'); }
+  function textW(s, px){ var c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = '800 ' + px + 'px Nunito, system-ui, sans-serif'; return c.measureText(s).width; }
+  /* An angle as the page prints it: a multiple of π/48 exactly (every stop of the knob), else two decimals. */
+  var Q48 = PI / 48;
+  function onGrid(v){ return Math.abs(v - Math.round(v / Q48) * Q48) < 1e-9; }
+  function thTxt(v){ if(!onGrid(v)) return nv(v); var k = Math.round(v / Q48); return k ? PL.piT(k, 48).plain.replace('-', '−') : '0'; }
+  function thTex(v){ if(!onGrid(v)) return nv(v).replace('−', '-'); var k = Math.round(v / Q48); return k ? PL.piT(k, 48).tex : '0'; }
+  function piLab(v){ var k = Math.round(v / (PI / 12)); return k ? PL.piT(k, 12).plain.replace('-', '−') : '0'; }
+  /* "2 + 2cos θ" from the model's string, as it reads on the page. */
+  function rTxt(s){ return String(s).replace(/theta/g, 'θ').replace(/\*/g, '').replace(/cos\(([^()]*)\)/g, 'cos $1').replace(/sin\(([^()]*)\)/g, 'sin $1').replace(/-/g, '−'); }
 
-    function syncShow(){ showEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(!!st.show[b.getAttribute('data-k')])); }); }
-    syncShow();
-    showEl.addEventListener('click', function(e){ var b = e.target.closest('.bt-mode'); if(!b) return; var k = b.getAttribute('data-k'); st.show[k] = !st.show[k]; touch(); syncShow(); draw(false); });
-    function controls(){
-      if(modesEl) modesEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === st.mode)); });
-      var list = st.mode === 'two' ? twos : ones, src = st.mode === 'two' ? PL.PAIRS : PL.CURVES;
-      chips.innerHTML = list.map(function(id){ return '<button type="button" class="bt-btn pl-chip" data-id="' + id + '" aria-pressed="' + (id === st.id) + '">' + esc(src[id].name) + '</button>'; }).join('');
-      var pv = host.querySelector('.pl-pick-v') || document.querySelector('.pl-pick-v'); if(pv && src[st.id]) pv.textContent = src[st.id].name;
-      var on = chips.querySelector('[aria-pressed="true"]'); if(on) chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 16);
-      var rs = st.mode === 'one' ? cur().regions : [];
-      regs.hidden = rs.length < 2;
-      regs.innerHTML = rs.map(function(g){ return '<button type="button" class="bt-mode" data-r="' + g.id + '" aria-pressed="' + (g.id === region().id) + '">' + esc(g.name) + '</button>'; }).join('');
-      legend.classList.toggle('is-two', st.mode === 'two');
-    }
-    function setPick(mode, id, reg){
-      pause(); st.mode = mode; st.id = id; st.reg = reg || null;
-      storeSet('apcalcbc_polar-lab_pick', JSON.stringify({ id: st.id, reg: st.reg }));
-      var L = lims(); st.th = Math.round((L[0] + (L[1] - L[0]) * 0.3) * 100) / 100;   // on a slider step, so its readout and the θ pill agree
-      so.min = L[0]; so.max = L[1]; slider.input.min = String(L[0]); slider.input.max = String(L[1]); slider.set(st.th);
-      pwrap.setAttribute('aria-valuemin', M.fixed(L[0], 2)); pwrap.setAttribute('aria-valuemax', M.fixed(L[1], 2));
-      controls(); pl = null; gl = null; draw(true);
-    }
-    chips.addEventListener('click', function(e){ var b = e.target.closest('.pl-chip'); if(b){ touch(); setPick(st.mode, b.getAttribute('data-id')); var d = chips.closest('details'); if(d) d.open = false; } });
-    regs.addEventListener('click', function(e){ var b = e.target.closest('.bt-mode'); if(b){ touch(); setPick('one', st.id, b.getAttribute('data-r')); } });
-    if(modesEl) modesEl.addEventListener('click', function(e){ var b = e.target.closest('.bt-mode'); if(!b) return; var m = b.getAttribute('data-m'); if(m === st.mode) return; touch(); setPick(m, (m === 'two' ? twos : ones)[0]); });
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    // Pass 3 (judge c): the area set-up and its two legend keys appear once theta moves (Play, the slider or a drag).
-    function swept(){ if(st.swept) return; st.swept = true; setupEl.classList.remove('pl-pre'); legend.classList.remove('pl-pre'); }
-    setupEl.classList.add('pl-pre'); legend.classList.add('pl-pre');
-    function setTh(v){ var L = lims(); st.th = clamp(v, L[0], L[1]); touch(); swept(); draw(true); }
-    function idx(th){ var L = lims(), n = info().tb.th.length - 1; return clamp(Math.round((th - L[0]) / (L[1] - L[0]) * n), 0, n); }
-
-    /* ------------------------------------------------ the polar plane */
-    function planeLayout(){
-      var w = Math.max(260, Math.round(pwrap.clientWidth || 600)), h = Math.max(200, Math.round(pwrap.clientHeight || 420)), I = info();
-      var pts = I.full.concat(I.fullR || []), xs = pts.map(function(q){ return q[0]; }).concat([0]), ys = pts.map(function(q){ return q[1]; }).concat([0]);
-      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-      var span = Math.max(x1 - x0, y1 - y0, 1), pad = span * 0.12; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-      var top = 52, k = Math.min((w - 24) / (x1 - x0), (h - top - 12) / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      var X0 = cx - (w / 2) / k, Y1 = cy + ((h + top) / 2 - 6) / k;
-      var rmax = Math.max.apply(null, pts.map(function(q){ return Math.hypot(q[0], q[1]); }));
-      return { w: w, h: h, k: k, rmax: rmax, sx: function(x){ return (x - X0) * k; }, sy: function(y){ return (Y1 - y) * k; },
-        ix: function(px){ return X0 + px / k; }, iy: function(py){ return Y1 - py / k; } };
-    }
-    function polyPts(g, list){ return list.map(function(q){ return r1(g.sx(q[0])) + ',' + r1(g.sy(q[1])); }).join(' '); }
-    function drawPlane(){
-      if(!pl) pl = planeLayout();
-      var g = pl, c = cur(), I = info(), tb = I.tb, th = st.th, i = idx(th), L = lims(), o = [], two = st.mode === 'two';
-      var ox = g.sx(0), oy = g.sy(0);
-      plane.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      o.push('<rect class="pl-bg" x="0" y="0" width="' + g.w + '" height="' + g.h + '" rx="12"/>');
-      // the polar grid: circles at nice radii, rays every π/6
-      var rt = P.ticks(0, g.rmax * 1.05, 4).filter(function(v){ return v > 0; }), R0 = rt[rt.length - 1] || g.rmax;
-      o.push('<g class="pl-grid">' + rt.map(function(v){ return '<circle cx="' + r1(ox) + '" cy="' + r1(oy) + '" r="' + r1(v * g.k) + '"/>'; }).join('') +
-        Array.apply(null, Array(12)).map(function(_, j){ var a = j * PI / 6; return '<line x1="' + r1(ox) + '" y1="' + r1(oy) + '" x2="' + r1(ox + Math.cos(a) * R0 * g.k * 1.04) + '" y2="' + r1(oy - Math.sin(a) * R0 * g.k * 1.04) + '"/>'; }).join('') + '</g>');
-      o.push('<g class="pl-tk">' + rt.map(function(v){ return '<text x="' + r1(ox + v * g.k * Math.cos(-0.18) + 2) + '" y="' + r1(oy - v * g.k * Math.sin(-0.18) + 4) + '">' + F(v, v % 1 ? 1 : 0) + '</text>'; }).join('') +
-        Array.apply(null, Array(12)).map(function(_, j){ var a = j * PI / 6, px = ox + Math.cos(a) * R0 * g.k * 1.13, py = oy - Math.sin(a) * R0 * g.k * 1.13; if(px < 10 || px > g.w - 10 || py < 54 || py > g.h - 6) return ''; return '<text class="pl-ang" x="' + r1(px) + '" y="' + r1(py + 4) + '" text-anchor="middle">' + thTxt(a) + '</text>'; }).join('') + '</g>');
-      // the swept area: thin sectors in groups (a stretch traced twice shows darker)
-      var fans = [], step = 8;
-      if(two){
-        if(i > 0){
-          var outer = [], inner = [];
-          for(var j = 0; j <= i; j++){ var a1 = tb.th[j]; outer.push([tb.R[j] * Math.cos(a1), tb.R[j] * Math.sin(a1)]); inner.push([tb.r[j] * Math.cos(a1), tb.r[j] * Math.sin(a1)]); }
-          fans.push('<polygon class="pl-area" points="' + polyPts(g, outer.concat(inner.reverse())) + '"/>');
-        }
-      } else for(var s0 = 0; s0 < i; s0 += step){
-        var fan = [[0, 0]];
-        for(var j2 = s0; j2 <= Math.min(i, s0 + step); j2++){ var a2 = tb.th[j2]; fan.push([tb.r[j2] * Math.cos(a2), tb.r[j2] * Math.sin(a2)]); }
-        fans.push('<polygon class="pl-area" points="' + polyPts(g, fan) + '"/>');
-      }
-      o.push('<g class="pl-areas">' + fans.join('') + '</g>');
-      // the curves: faint whole, strong swept part
-      o.push('<polyline class="pl-curve-all" points="' + polyPts(g, I.full) + '"/>');
-      if(two) o.push('<polyline class="pl-curve-all is-R" points="' + polyPts(g, I.fullR) + '"/>');
-      var sw = [], swR = [];
-      for(var j3 = 0; j3 <= i; j3++){ var a3 = tb.th[j3]; sw.push([tb.r[j3] * Math.cos(a3), tb.r[j3] * Math.sin(a3)]); if(two) swR.push([tb.R[j3] * Math.cos(a3), tb.R[j3] * Math.sin(a3)]); }
-      if(i > 0){ o.push('<polyline class="pl-curve-on" points="' + polyPts(g, sw) + '"/>'); if(two) o.push('<polyline class="pl-curve-on is-R" points="' + polyPts(g, swR) + '"/>'); }
-      // the slice at θ
-      var Fc = PL.compiled(c), rr = Fc.r(th), dth = (L[1] - L[0]) / 28;
-      if(st.show.slice){
-        var b0 = Math.max(L[0], th - dth), wedge = [];
-        var outerF = two ? Fc.R : Fc.r;
-        for(var q = 0; q <= 6; q++){ var a4 = b0 + (th - b0) * q / 6, rv = outerF(a4); wedge.push([rv * Math.cos(a4), rv * Math.sin(a4)]); }
-        if(two){ for(var q2 = 6; q2 >= 0; q2--){ var a5 = b0 + (th - b0) * q2 / 6, rv2 = Fc.r(a5); wedge.push([rv2 * Math.cos(a5), rv2 * Math.sin(a5)]); } }
-        else wedge.unshift([0, 0]);
-        if(th - b0 > 1e-6) o.push('<polygon class="pl-slice" points="' + polyPts(g, wedge) + '"/>');
-      }
-      // the ray at θ (and, where r < 0, the opposite ray the point sits on)
-      var ca = Math.cos(th), sa = Math.sin(th), Rr = R0 * g.k * 1.04;
-      o.push('<line class="pl-ray" x1="' + r1(ox) + '" y1="' + r1(oy) + '" x2="' + r1(ox + ca * Rr) + '" y2="' + r1(oy - sa * Rr) + '"/>');
-      if(rr < -1e-9) o.push('<line class="pl-ray-neg" x1="' + r1(ox) + '" y1="' + r1(oy) + '" x2="' + r1(ox - ca * Rr * 0.9) + '" y2="' + r1(oy + sa * Rr * 0.9) + '"/>');
-      // the angle arc
-      var arcR = Math.min(26, R0 * g.k * 0.18), arcN = Math.max(2, Math.round(Math.abs(th) / 0.1)), arc = [];
-      for(var q3 = 0; q3 <= arcN; q3++){ var a6 = th * q3 / arcN; arc.push(r1(ox + Math.cos(a6) * arcR) + ',' + r1(oy - Math.sin(a6) * arcR)); }
-      o.push('<polyline class="pl-arc" points="' + arc.join(' ') + '"/><text class="pl-arcl" x="' + r1(ox + Math.cos(th / 2) * (arcR + 11)) + '" y="' + r1(oy - Math.sin(th / 2) * (arcR + 11) + 4) + '" text-anchor="middle">θ</text>');
-      // tangent line
-      var s = PL.at(c, th);
-      if(st.show.tan && Math.hypot(s.dx, s.dy) > 1e-6){
-        var Lt = Math.max(g.w, g.h) * 0.2, un = Math.hypot(s.dx, s.dy), ux = s.dx / un, uy = s.dy / un, px = g.sx(s.x), py = g.sy(s.y);
-        o.push('<line class="pl-tan" x1="' + r1(px - ux * Lt) + '" y1="' + r1(py + uy * Lt) + '" x2="' + r1(px + ux * Lt) + '" y2="' + r1(py - uy * Lt) + '"/>');
-      }
-      if(two){ var sR = PL.at(c, th, 'R'); o.push('<circle class="pl-dot is-R" cx="' + r1(g.sx(sR.x)) + '" cy="' + r1(g.sy(sR.y)) + '" r="6.5"/>'); }
-      o.push('<circle class="pl-origin" cx="' + r1(ox) + '" cy="' + r1(oy) + '" r="3"/>');
-      o.push('<circle class="pl-dot" cx="' + r1(g.sx(s.x)) + '" cy="' + r1(g.sy(s.y)) + '" r="7.5"/>');
-      plane.innerHTML = o.join('');
-      pwrap.setAttribute('aria-valuenow', M.fixed(th, 2));
-      pwrap.setAttribute('aria-valuetext', 'θ = ' + thTxt(th) + ': r = ' + F(rr, 2) + ', area swept ' + F(areaTo(th), 2));
-    }
-
-    /* ------------------------------------------------ r against θ */
-    function rLayout(){
-      var w = Math.max(260, Math.round(rwrap.clientWidth || 600)), h = Math.max(70, Math.round(rwrap.clientHeight || 112)), tb = info().tb, L = lims();
-      var all = tb.r.concat(tb.R), lo = Math.min(0, Math.min.apply(null, all)), hi = Math.max(0, Math.max.apply(null, all)), pad = (hi - lo) * 0.12 || 1;
-      lo -= pad; hi += pad;
-      if(h < 96) hi += (hi - lo) * 0.28;   // on a phone's short panel the curves stay under the panel's name
-      var Lm = w < 420 ? 34 : 40, R = 10, top = 6, bot = 20;
-      return { w: w, h: h, L: Lm, R: R, top: top, bot: bot, pw: w - Lm - R, ph: h - top - bot, lo: lo, hi: hi,
-        gx: function(t){ return Lm + (t - L[0]) / (L[1] - L[0]) * (w - Lm - R); }, gy: function(v){ return top + (hi - v) / (hi - lo) * (h - top - bot); } };
-    }
-    function drawR(){
-      if(!gl) gl = rLayout();
-      var g = gl, I = info(), tb = I.tb, th = st.th, i = idx(th), L = lims(), N = tb.th.length - 1, o = [], two = st.mode === 'two';
-      rg.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      o.push('<defs><pattern id="pl-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="pl-hatch-l"/></pattern></defs>');
-      o.push('<rect class="pl-panel" x="' + g.L + '" y="' + g.top + '" width="' + g.pw + '" height="' + g.ph + '" rx="6"/>');
-      // away (r·r′ > 0) tinted, toward hatched
-      var j = 0;
-      while(j < N){
-        var k0 = j, m0 = PL.motion(tb.r[j], tb.dr[j]);
-        while(j < N && PL.motion(tb.r[j + 1], tb.dr[j + 1]) === m0) j++;
-        j++;
-        if(m0 === 'away' || m0 === 'toward') o.push('<rect class="pl-band ' + (m0 === 'away' ? 'is-up' : 'is-dn') + '" x="' + r1(g.gx(tb.th[k0])) + '" y="' + g.top + '" width="' + r1(g.gx(tb.th[Math.min(N, j)]) - g.gx(tb.th[k0])) + '" height="' + g.ph + '"' + (m0 === 'toward' ? ' fill="url(#pl-hatch)"' : '') + '/>');
-      }
-      P.ticks(g.lo, g.hi, 3).forEach(function(v){ var py = r1(g.gy(v)); o.push('<line class="pl-rgrid' + (Math.abs(v) < 1e-12 ? ' is-zero' : '') + '" x1="' + g.L + '" y1="' + py + '" x2="' + (g.L + g.pw) + '" y2="' + py + '"/><text class="pl-tk2" x="' + (g.L - 5) + '" y="' + (+py + 3.5) + '" text-anchor="end">' + F(v, v % 1 ? 1 : 0) + '</text>'); });
-      function line(arr, cls){ var a = []; for(var q = 0; q <= N; q++) a.push(r1(g.gx(tb.th[q])) + ',' + r1(g.gy(arr[q]))); o.push('<polyline class="pl-rcurve ' + cls + '" points="' + a.join(' ') + '"/>'); }
-      if(two) line(tb.R, 'is-R');
-      line(tb.r, '');
-      I.zeros.forEach(function(z){ o.push('<circle class="pl-zero" cx="' + r1(g.gx(z)) + '" cy="' + r1(g.gy(0)) + '" r="4"/>'); });
-      // θ ticks: multiples of π/4 (π/6 on a short interval)
-      var span = L[1] - L[0], unit = span <= PI / 1.4 ? PI / 12 : span <= 1.6 * PI ? PI / 6 : PI / 4, tt = [];
-      for(var v = Math.ceil(L[0] / unit - 1e-9) * unit; v <= L[1] + 1e-9; v += unit) tt.push(v);
-      while(tt.length > Math.max(4, Math.min(9, g.pw / 52))) tt = tt.filter(function(x, q){ return q % 2 === 0; });
-      o.push('<g class="pl-taxis">' + tt.map(function(v){ return '<text x="' + r1(g.gx(v)) + '" y="' + (g.h - 5) + '" text-anchor="middle">' + thTxt(v) + '</text>'; }).join('') + '</g>');
-      o.push('<text class="pl-rl" x="' + (g.L + 6) + '" y="' + (g.top + 13) + '">' + (two ? 'R and r' : 'r') + ' against θ</text>');
-      var cx = r1(g.gx(th));
-      o.push('<line class="pl-cur" x1="' + cx + '" y1="' + g.top + '" x2="' + cx + '" y2="' + (g.top + g.ph) + '"/><circle class="pl-cur-pt" cx="' + cx + '" cy="' + r1(g.gy(tb.r[i])) + '" r="4.5"/>');
-      if(two) o.push('<circle class="pl-cur-pt is-R" cx="' + cx + '" cy="' + r1(g.gy(tb.R[i])) + '" r="4.5"/>');
-      rg.innerHTML = o.join('');
-    }
-
-    /* ---------------------------------------------------- words */
-    var lastCap = '', lastSetup = '';
-    function setupTex(){
-      var c = cur(), L = lims(), lo = L[2].tex, two = st.mode === 'two';
-      var body = two ? '\\left[\\left(' + PL.tx(c.R) + '\\right)^2 - \\left(' + PL.tx(c.r) + '\\right)^2\\right]' : '\\left(' + PL.tx(c.r) + '\\right)^2';
-      return { lo: lo, body: body, full: '\\frac{1}{2}\\int_{' + lo + '}^{' + L[3].tex + '} ' + body + '\\,d\\theta' };
-    }
-    function words(full){
-      var c = cur(), th = st.th, I = info(), i = idx(th), A = areaTo(th), d = PL.describe(c, th), s = d.s, two = st.mode === 'two', reg = region(), S = setupTex();
-      // the setup line under the plane: built to the current θ
-      var sKey = key() + ':' + M.fixed(th, 2);
-      if(sKey !== lastSetup){
-        lastSetup = sKey;
-        // the integral and its value are two pieces, so on a phone the value drops to the next line instead of off the edge
-        setupEl.innerHTML = '<span class="pl-su-k">Area swept</span> <span class="pl-su-p">' + tex('\\frac{1}{2}\\int_{' + S.lo + '}^{' + thTex(th) + '} ' + S.body + '\\,d\\theta') + '</span> <span class="pl-su-p">' + tex('\\approx ' + M.fixed(A, 3)) + '</span>';
-        setupEl.classList.toggle('is-long', st.mode === 'two');
-      }
-      var Lm = lims(), whole = M.fixed(I.total, 3);
-      var body = '<ul class="pl-why">' +
-        '<li><b>The point:</b> $x = r\\cos\\theta \\approx ' + F(s.x, 2) + '$ and $y = r\\sin\\theta \\approx ' + F(s.y, 2) + '$, with $r \\approx ' + F(s.r, 2) + '$.' + (s.r < -1e-9 ? ' Since $r < 0$, the point is on the opposite ray, $|r|$ from the origin.' : '') + '</li>' +
-        '<li><b>Toward or away:</b> the distance from the origin is $|r|$. Here $r ' + (s.r > 0 ? '> 0' : s.r < 0 ? '< 0' : '= 0') + '$ and $\\frac{dr}{d\\theta} \\approx ' + F(s.dr, 2) + '$, so the point moves ' + (d.state === 'away' ? 'away from' : d.state === 'toward' ? 'toward' : 'neither toward nor away from') + ' the origin. The sign of $\\frac{dr}{d\\theta}$ alone decides only when $r > 0$.</li>' +
-        '<li><b>Slope:</b> $\\frac{dy}{dx} = \\frac{dr/d\\theta\\,\\sin\\theta + r\\cos\\theta}{dr/d\\theta\\,\\cos\\theta - r\\sin\\theta}' + (isFinite(s.slope) ? ' \\approx ' + F(s.slope, 2) + '$.' : '$, whose denominator is $0$ here: a vertical tangent.') + ' It is not $\\frac{dr}{d\\theta}$.</li>' +
-        '<li><b>Area:</b> each thin slice is a sector of area about $\\frac{1}{2}r^2\\,\\Delta\\theta$' + (two ? ', and between two curves the slice is $\\frac{1}{2}(R^2 - r^2)\\,\\Delta\\theta$, outer minus inner' : '') + '. Adding the slices: $' + S.full + ' \\approx ' + whole + '$. So far, to this $\\theta$: $' + M.fixed(A, 3) + '$.</li>' +
-        (reg.twice ? '<li><b>Traced twice:</b> from $0$ to $2\\pi$ the inner loop is swept twice (it shows darker), so this integral counts it twice. One loop runs between consecutive zeros of $r$.</li>' : '') +
-        (!two && I.zeros.length ? '<li><b>Limits:</b> $r = 0$ at $\\theta \\approx ' + I.zeros.map(function(z){ return M.fixed(z, 3); }).join(', ') + '$. A petal or loop runs between consecutive zeros.</li>' : '') +
-        '</ul>';
-      T.explain(host.querySelector('.pl-say') || (LS && LS.root.querySelector('.pl-say')), d.head, html(body));
-      details(c, th, s, A, Lm);
-      if(LS && d.head !== lastCap){ LS.caption(esc(d.head), 'explore'); lastCap = d.head; }
-      pills();
-      if(full) say(d.head + ' Area swept so far ' + F(A, 2) + '.');
-    }
-    function pills(){
-      if(!LS) return;
-      var c = cur(), th = st.th, s = PL.at(c, th), A = areaTo(th), narrow = false;
-      try{ narrow = LS.root.classList.contains('ls-phone') || matchMedia('(max-width: 599.98px)').matches; }catch(e){}
-      LS.pills(narrow ? [{ html: '<span class="pl-pk">r</span> ' + F(s.r, 2) + ' · <span class="pl-pk">dr/dθ</span> ' + F(s.dr, 2), tone: 'ghost' }]
-        : [{ k: 'r', html: F(s.r, 2), tone: 'readout' }, { k: 'dr/dθ', html: F(s.dr, 2), tone: 'readout' }], 'left', 'explore');   // pass 2: the area is in the set-up on the picture
-      LS.pills([{ html: 'θ = ' + thTxt(th), tone: st.playing ? 'accent' : 'ghost' }], 'right', 'explore');
-    }
-    function details(c, th, s, A, Lm){
-      var two = st.mode === 'two', S = setupTex();
-      var rows = two ? [['Outer', '$R = ' + PL.tx(c.R) + '$'], ['Inner', '$r = ' + PL.tx(c.r) + '$'], ['They meet at', '$\\theta = ' + Lm[2].tex + '$ and $\\theta = ' + Lm[3].tex + '$'], ['Area', '$' + S.full + ' = ' + c.exactTex + '$']]
-        : [['Curve', '$r = ' + PL.tx(c.r) + '$'], ['Rate', '$\\frac{dr}{d\\theta} = ' + PL.tx(c.dr) + '$'], ['Region', esc(region().name) + ': $' + Lm[2].tex + ' \\le \\theta \\le ' + Lm[3].tex + '$'], ['Area', '$' + S.full + '$']];
-      var el = host.querySelector('.pl-det') || (LS && LS.root.querySelector('.pl-det'));
-      el.innerHTML = '<h3 class="ls-title-l">' + esc(c.name) + '</h3><table class="ls-tbl pl-ftbl"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + html(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<h3 class="ls-title-l">At θ = ' + thTxt(th) + ' (' + F(th, 3) + ' rad)</h3><table class="ls-tbl"><tbody>' +
-        [['r', F(s.r, 3)], ['dr/dθ', F(s.dr, 3)], ['(x, y)', '(' + F(s.x, 3) + ', ' + F(s.y, 3) + ')'], ['dx/dθ', F(s.dx, 3)], ['dy/dθ', F(s.dy, 3)], ['dy/dx', isFinite(s.slope) ? F(s.slope, 3) : 'does not exist (dx/dθ = 0)'],
-          ['Area swept so far', F(A, 3)], ['Area of the whole region', F(info().total, 3)]].map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td class="r">' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="bt-small">Areas are integrated numerically (adaptive Simpson) from the formula shown.' + (two ? ' The exact value above comes from the double-angle identities.' : '') + '</p>';
-    }
-
-    /* ---------------------------------------------------- the sweep */
-    function draw(full){
-      drawPlane(); drawR();
-      if(full || !st.playing || (st.th * 6 | 0) !== draw.q){ draw.q = st.th * 6 | 0; words(full); }
-      else pills();
-      if(Math.abs(slider.value() - st.th) > 1e-6) slider.set(st.th);
-    }
-    function play(){
-      var L = lims();
-      if(st.th >= L[1] - 1e-6) st.th = L[0];
-      st.playing = true; touch(); swept(); playBtn.textContent = 'Pause';
-      var rate = (L[1] - L[0]) / 6;
-      loop = P.loop(function(dt){ var Q = lims(); st.th = Math.min(Q[1], st.th + dt * rate); draw(false); if(st.th >= Q[1]) return false; },
-        { still: function(){ st.th = lims()[1]; }, onEnd: function(){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } });
-      loop.start();
-    }
-    function pause(){ if(loop) loop.stop(); if(st.playing){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } }
-    playBtn.addEventListener('click', function(){ if(st.playing) pause(); else play(); });
-    (function(){
-      // drag on the plane: the nearest point of the region's curve, preferring nearby θ
-      function nearest(e){
-        var b = plane.getBoundingClientRect(); if(!pl) return st.th;
-        var px = (e.clientX - b.left) * pl.w / b.width, py = (e.clientY - b.top) * pl.h / b.height, tb = info().tb, best = 0, bd = Infinity, i0 = idx(st.th), N = tb.th.length - 1;
-        for(var j = 0; j <= N; j++){
-          var a = tb.th[j], rr = st.mode === 'two' ? tb.R[j] : tb.r[j];
-          var d = Math.hypot(pl.sx(rr * Math.cos(a)) - px, pl.sy(rr * Math.sin(a)) - py) + Math.abs(j - i0) * 0.03;
-          if(d < bd){ bd = d; best = j; }
-        }
-        return tb.th[best];
-      }
-      var on = false;
-      plane.addEventListener('pointerdown', function(e){ pause(); on = true; try{ plane.setPointerCapture(e.pointerId); }catch(er){} setTh(nearest(e)); });
-      plane.addEventListener('pointermove', function(e){ if(on) setTh(nearest(e)); });
-      plane.addEventListener('pointerup', function(){ on = false; });
-      plane.addEventListener('pointercancel', function(){ on = false; });
-      function toTh(e){ var b = rg.getBoundingClientRect(); if(!gl) return st.th; var px = (e.clientX - b.left) * gl.w / b.width, L = lims(); return clamp(L[0] + (px - gl.L) / gl.pw * (L[1] - L[0]), L[0], L[1]); }
-      var on2 = false;
-      rg.addEventListener('pointerdown', function(e){ pause(); on2 = true; try{ rg.setPointerCapture(e.pointerId); }catch(er){} setTh(toTh(e)); });
-      rg.addEventListener('pointermove', function(e){ if(on2) setTh(toTh(e)); });
-      rg.addEventListener('pointerup', function(){ on2 = false; });
-      rg.addEventListener('pointercancel', function(){ on2 = false; });
-      pwrap.addEventListener('keydown', function(e){
-        var L = lims(), k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
-        if(k === 'Home'){ e.preventDefault(); pause(); return setTh(L[0]); }
-        if(k === 'End'){ e.preventDefault(); pause(); return setTh(L[1]); }
-        if(!d) return;
-        e.preventDefault(); pause(); setTh(st.th + d * (e.shiftKey ? PI / 12 : PI / 180));
-      });
-    })();
-    if(window.ResizeObserver){
-      var ro = new ResizeObserver(function(){
-        var w1 = Math.round(pwrap.clientWidth), h1 = Math.round(pwrap.clientHeight), w2 = Math.round(rwrap.clientWidth), h2 = Math.round(rwrap.clientHeight);
-        if(pl && w1 === pl.w && h1 === pl.h && gl && w2 === gl.w && h2 === gl.h) return;
-        pl = null; gl = null; draw(false);
-      });
-      ro.observe(pwrap); ro.observe(rwrap);
-    }
-
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'calc-ls-stage pl-ls-stage'; stage.appendChild(host.querySelector('.pl-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'calc-ls-dock pl-ls-dock'; dock.appendChild(host.querySelector('.pl-ctl'));
-      s.add('dock', dock, o);
-      // The standard frame: the scenario is the stage's dropdown (the chips stay, hidden, and keep driving the tool).
-      if(T.isStd(s)) T.chipPick(s, chips, { label: function(){ return st.mode === 'two' ? 'Two curves' : 'Curve'; }, mode: 'explore', chip: '.pl-chip' });
-      if(T.isStd(s) && chips.closest('.pl-pick')) chips.closest('.pl-pick').classList.add('ls-std-moved');
-      var why = document.createElement('div'); why.className = 'ls-sec calc-ls-why pl-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.pl-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec calc-ls-det pl-ls-det'; det.appendChild(host.querySelector('.pl-det'));
-      s.add('details', det, o);
-      lastCap = ''; lastSetup = ''; pl = null; gl = null;
-      draw(true);
-      if(s.mode() === 'explore') s.hint({ target: playBtn, text: 'Press Play to sweep θ', key: 'apcalcbc-polar-lab-play' });
-    }
-    setPick(st.mode, st.id, st.reg);
-    return { pause: pause, studio: studio };
+  /* The trace of a whole curve (its faint outline): a closed curve's period, a spiral's region. */
+  var FULL = { cardioid: [0, 2 * PI], limacon: [0, 2 * PI], rose3: [0, PI], rose4: [0, 2 * PI], spiral: [0, 2 * PI] };
+  /* TeX of an exact area as plain text: "\frac{3\sqrt{3}}{2}" -> "3√3/2". */
+  function plainTex(s){
+    var t = String(s), g = 0;
+    while(/\\frac\{/.test(t) && g++ < 9) t = t.replace(/\\frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*)\}/, function(m, a, b){ return (/\s/.test(a) ? '(' + a + ')' : a) + '/' + b; });
+    return t.replace(/\\sqrt\{([^{}]*)\}/g, '√$1').replace(/\\pi/g, 'π').replace(/\^3/g, '³').replace(/\^2/g, '²').replace(/ - /g, ' − ').replace(/\\,/g, '').replace(/[{}]/g, '');
   }
+
+  function explore2(host, data){
+    var K = window.LevlKit2, nid = 'pl2-' + (++uid2), KEY = 'apcalcbc-polar-lab';
+    var avail = (data.curves || []).map(function(c){ return c.id; });
+    var ones = PL.ORDER.filter(function(id){ return !avail.length || avail.indexOf(id) > -1; }), twos = PL.PORDER.filter(function(id){ return !avail.length || avail.indexOf(id) > -1; });
+    if(!ones.length) ones = PL.ORDER.slice();
+    /* The items of each tab: one entry per curve and region (tab 1), one per pair (tab 2). */
+    var ITEMS = { sweep: [], between: [] };
+    ones.forEach(function(id){ var c = PL.CURVES[id]; c.regions.forEach(function(g){ ITEMS.sweep.push({ key: id + ':' + g.id, id: id, reg: g.id, c: c, g: g, two: false, name: c.regions.length > 1 ? c.name + ', ' + g.name.toLowerCase() : c.name }); }); });
+    twos.forEach(function(id){ var c = PL.PAIRS[id]; ITEMS.between.push({ key: id, id: id, reg: null, c: c, g: c, two: true, name: c.name }); });
+    var hasTwo = ITEMS.between.length > 0;
+    var st = { tab: 'sweep', key: ITEMS.sweep[0].key, th: 0, thd: 0, mode: 'explore', fresh: true, last: { sweep: ITEMS.sweep[0].key, between: hasTwo ? ITEMS.between[0].key : null } };
+    try{
+      var sv0 = JSON.parse(storeGet('apcalcbc_polar-lab_pick') || 'null');
+      if(sv0 && sv0.id){
+        var hit = ITEMS.sweep.filter(function(it){ return it.id === sv0.id && (!sv0.reg || it.reg === sv0.reg); })[0] || ITEMS.between.filter(function(it){ return it.id === sv0.id; })[0];
+        if(hit){ st.tab = hit.two ? 'between' : 'sweep'; st.key = hit.key; st.last[st.tab] = hit.key; }
+      }
+    }catch(e){}
+    var G = null, lastWH = '', E = {}, tw = null, raf = 0, cache = {};
+    function item(){ return ITEMS[st.tab].filter(function(it){ return it.key === st.key; })[0] || ITEMS[st.tab][0]; }
+    var DT = 2 * PI / 720;
+    /* Everything fixed for an item: its limits, a sample every half degree (jet direction bin and reach), the running
+       area at each sample (adaptive Simpson, so a frame adds one short piece), the bands, the scale. */
+    function info(){
+      var it = item();
+      if(cache[it.key]) return cache[it.key];
+      var c = it.c, L = PL.limits(it.g), a = L[0].v, b = L[1].v, F = PL.compiled(c), n = Math.round((b - a) / DT), S = [], cum = [0];
+      for(var k = 0; k <= n; k++){
+        var t = a + k * DT, r = it.two ? F.R(t) : F.r(t), q = it.two ? F.r(t) : 0;
+        var dir = r >= 0 ? t : t + PI, bin = ((Math.round(dir / DT) % 720) + 720) % 720;
+        S.push({ t: t, r: r, q: q, bin: bin, reach: Math.abs(r) });
+        if(k) cum.push(cum[k - 1] + PL.area(c, a + (k - 1) * DT, t));
+      }
+      var full = it.two ? [0, 2 * PI] : FULL[it.id] || [a, b], rmax = 0;
+      for(var j = 0; j <= 720; j++){ var tt = full[0] + (full[1] - full[0]) * j / 720; rmax = Math.max(rmax, Math.abs(F.r(tt)), it.two ? Math.abs(F.R(tt)) : 0); }
+      // r against θ over the region: its range, and (one curve) the stretches moving away from or toward the pole
+      var lo = 0, hi = 0, bands = [], N = 480, cur = null;
+      for(var i = 0; i <= N; i++){
+        var u = a + (b - a) * i / N, rr = F.r(u); lo = Math.min(lo, rr); hi = Math.max(hi, rr);
+        if(it.two){ var RR = F.R(u); lo = Math.min(lo, RR); hi = Math.max(hi, RR); continue; }
+        var m = PL.motion(rr, F.dr(u)), kind = m === 'away' || m === 'toward' ? m : null;
+        if(kind !== (cur && cur.kind)){ if(cur) cur.b = u; cur = kind ? { kind: kind, a: u, b: b } : null; if(cur) bands.push(cur); }
+      }
+      cache[it.key] = { it: it, a: a, b: b, aT: L[0], bT: L[1], S: S, cum: cum, n: n, rmax: rmax || 1, full: full, lo: lo, hi: hi, bands: bands, exact: it.g.exact, exactTex: it.g.exactTex };
+      return cache[it.key];
+    }
+
+    /* ---------------------------------------------------- the stage */
+    var stage = el2('div', 'pl2');
+    var tabItems = [{ value: 'sweep', label: 'Sweep the area', short: 'Sweep' }];
+    if(hasTwo) tabItems.push({ value: 'between', label: 'Between two curves', short: 'Between' });
+    var tabs = K.tabs({ label: 'What to explore', big: true, value: st.tab, items: tabItems, onChange: function(v){ userActs(); tourDid('tab'); setTab(v); } });
+    if(tabItems.length > 1) stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el2('label', 'pl2-pick'), pick = el2('select', 'pl2-sel');
+    pickWrap.innerHTML = '<span class="pl2-pick-k">Curve</span>';
+    pick.setAttribute('aria-label', 'Curve');
+    pickWrap.appendChild(pick); head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var scene = el2('div', 'pl2-scene'); scene.id = nid + '-scene';
+    scene.innerHTML = '<svg class="pl2-svg" role="img" aria-label="" xmlns="' + NS + '"><defs>' +
+      '<radialGradient id="' + nid + '-lawn" cx="50%" cy="45%" r="70%"><stop offset="0" class="pl2s-l0"/><stop offset="1" class="pl2s-l1"/></radialGradient>' +
+      '<pattern id="' + nid + '-blades" width="14" height="12" patternUnits="userSpaceOnUse"><path class="pl2-blade" d="M2 11l1.2-5M7 12l-.8-6M11 10l1-4.5M4.5 5l.7-3.5M10 4.5l-.6-3"/></pattern>' +
+      '<pattern id="' + nid + '-stone" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" class="pl2-stone0"/><path class="pl2-stone1" d="M0 8h16M8 0v8M4 8v8M12 8v8"/></pattern>' +
+      '<linearGradient id="' + nid + '-jet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="pl2s-j0"/><stop offset="1" class="pl2s-j1"/></linearGradient>' +
+      '</defs><g class="pl2-back"></g><g class="pl2-dyn"></g><g class="pl2-labs"></g></svg>';
+    stage.appendChild(scene);
+    [].slice.call(tabs.el.querySelectorAll('.tk2-tab')).forEach(function(b){ b.setAttribute('aria-controls', scene.id); });
+    var svg = scene.querySelector('svg'), gBack = svg.querySelector('.pl2-back'), gD = svg.querySelector('.pl2-dyn'), gT = svg.querySelector('.pl2-labs');
+    var layer = K.layer(scene);
+    var lines = el2('div', 'pl2-lines'), cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el);
+    var player = K.player({ min: 0, max: 1, speed: function(){ return 1 / 6; }, labels: { play: 'Sweep', pause: 'Pause', again: 'Sweep again', rest: 'To the end', next: 'To the end' },
+      get: function(){ var I = info(); return (st.thd - I.a) / (I.b - I.a); }, set: function(v){ runSet(v); },
+      before: function(){ return runStart(); }, onEnd: function(){ runEnd(); } });
+    player.el.classList.add('is-sm');
+    lines.appendChild(player.el);
+    stage.appendChild(lines);
+    var live = el2('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+    function part(key, tag, cls, parent){ if(!E[key]) E[key] = sv(tag, { 'class': cls }, parent || gD); return E[key]; }
+
+    /* ---------------------------------------------------- the angle as drawn */
+    /* Review lesson (2026-12-18): every number on screen is computed at the angle as drawn. The knob stops on
+       multiples of π/48 (the limits are among them), so θ prints exactly; a Sweep moves smoothly and its numbers are
+       those of the angle drawn on that frame. r and R print to two places; the slice is worked from the printed
+       values; the area so far is ½∫ r² dθ (or ½∫ (R² − r²) dθ) from α to θ. */
+    function snapTh(v){ var I = info(); if(Math.abs(v - I.a) < 1e-9) return I.a; if(Math.abs(v - I.b) < 1e-9) return I.b; return clamp(Math.round(v / Q48) * Q48, I.a, I.b); }
+    function moment(th){
+      var I = info(), it = I.it, F = PL.compiled(it.c), k = Math.min(I.n, Math.max(0, Math.floor((th - I.a) / DT + 1e-9)));
+      var area = I.cum[k] + (th > I.a + k * DT + 1e-12 ? PL.area(it.c, I.a + k * DT, th) : 0);
+      var o = { th: th, area: area, ap: rnd(area, 2) };
+      if(it.two){ o.R = F.R(th); o.r = F.r(th); o.Rp = rnd(o.R, 2); o.rp = rnd(o.r, 2); o.slice = rnd((o.Rp * o.Rp - o.rp * o.rp) / 2, 2); }
+      else { o.r = F.r(th); o.dr = F.dr(th); o.rp = rnd(o.r, 2); o.slice = rnd(o.rp * o.rp / 2, 2); o.move = PL.motion(o.r, o.dr); }
+      return o;
+    }
+
+    /* ---------------------------------------------------- layout */
+    function geo(W, H){
+      var phone = W <= 640, side = W >= 700 && W / H >= 1.3, fs = phone ? 12 : 13, lawn, gr;
+      if(side){
+        var s = Math.min(H - 12, Math.round(W * 0.56));
+        lawn = { x: 6, y: Math.round((H - s) / 2), s: s };
+        var gx = lawn.x + s + 64, gh = Math.min(Math.round(H * 0.7), Math.round((W - gx - 24) * 0.72));
+        gr = { l: gx, r: W - 24, t: Math.round((H - gh) / 2), b: Math.round((H + gh) / 2) };
+      } else {
+        var gh2 = clamp(Math.round(H * 0.25), 104, 170), s2 = Math.min(W - 8, H - gh2 - 58);
+        lawn = { x: Math.round((W - s2) / 2), y: 4, s: s2 };
+        gr = { l: phone ? 46 : 58, r: W - (phone ? 16 : 24), t: lawn.y + s2 + 32, b: H - 30 };
+      }
+      var I = info(), ringR = lawn.s / 2 - (phone ? 13 : 16);
+      G = { W: W, H: H, phone: phone, side: side, fs: fs, lawn: lawn, gr: gr, cx: lawn.x + lawn.s / 2, cy: lawn.y + lawn.s / 2, ringR: ringR };
+      G.k = (ringR - (phone ? 26 : 32)) / I.rmax;
+      G.px = function(x, y){ return [G.cx + x * G.k, G.cy - y * G.k]; };
+      G.pol = function(r, t){ return G.px(r * Math.cos(t), r * Math.sin(t)); };
+      G.st = function(t){ return gr.l + (t - I.a) / (I.b - I.a) * (gr.r - gr.l); };
+      var lo = I.lo, hi = I.hi, pad = (hi - lo) * 0.1 || 0.5; lo -= pad; hi += pad;
+      G.sr = function(v){ return gr.b - (v - lo) / (hi - lo) * (gr.b - gr.t); };
+      G.rlo = lo; G.rhi = hi;
+    }
+    function niceStep(span, n){ var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+    var statics = [];
+    function drawBack(){
+      E = {}; gD.innerHTML = ''; gT.innerHTML = ''; LB = {};
+      var I = info(), it = I.it, lw = G.lawn, o = [], fs = G.fs, cx = G.cx, cy = G.cy, F = PL.compiled(it.c);
+      statics = [];
+      // the lawn: a square of grass with a stone ring round the sprinkler (the knob runs on the ring)
+      o.push('<rect class="pl2-lawn" x="' + lw.x + '" y="' + lw.y + '" width="' + lw.s + '" height="' + lw.s + '" rx="18" fill="url(#' + nid + '-lawn)"/>');
+      o.push('<rect class="pl2-blades" x="' + lw.x + '" y="' + lw.y + '" width="' + lw.s + '" height="' + lw.s + '" rx="18" fill="url(#' + nid + '-blades)"/>');
+      o.push('<circle class="pl2-ring" cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(G.ringR) + '"/>');
+      gBack.innerHTML = o.join('');
+      // wet grass, then the polar grid over it, so the grid reads on both
+      part('patio', 'path', 'pl2-patio'); part('wet1', 'path', 'pl2-wet'); part('wet2', 'path', 'pl2-wet2');
+      var gg = part('grid', 'g', 'pl2-grid'), gs = '';
+      var rs = niceStep(I.rmax, 4);
+      for(var rr = rs; rr <= I.rmax * 1.02 + 1e-9; rr += rs){ gs += '<circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(rr * G.k) + '"/>'; var lp = G.px(rr, 0); statics.push(['rr' + rr, nv(rr, rs < 1 ? 1 : 0).replace('.0', ''), lp[0], lp[1] + fs + 3, 'middle', 'pl2-tick']); }
+      for(var j = 0; j < 12; j++){ var t = j * PI / 6, e = G.pol(I.rmax * 1.04, t); gs += '<line x1="' + f1(cx) + '" y1="' + f1(cy) + '" x2="' + f1(e[0]) + '" y2="' + f1(e[1]) + '"' + (j % 3 ? '' : ' class="is-axis"') + '/>'; }
+      gg.innerHTML = gs;
+      // the angle ticks on the ring, every π/12; names at the quarter turns, inside the ring
+      var tk = '';
+      for(var q = 0; q < 24; q++){ var tq = q * PI / 12, c = Math.cos(tq), s = Math.sin(tq), l = q % 6 ? 5 : 9; tk += '<line x1="' + f1(cx + (G.ringR - 7 - l) * c) + '" y1="' + f1(cy - (G.ringR - 7 - l) * s) + '" x2="' + f1(cx + (G.ringR - 7) * c) + '" y2="' + f1(cy - (G.ringR - 7) * s) + '"/>'; }
+      part('ticks', 'g', 'pl2-rt').innerHTML = tk;
+      [[0, '0', 'end', -1, -6], [PI / 2, 'π/2', 'middle', 0, 0], [PI, 'π', 'start', 1, 4], [3 * PI / 2, '3π/2', 'middle', 0, 0]].forEach(function(z){
+        var rad = G.ringR - 22, x = cx + rad * Math.cos(z[0]), y = cy - rad * Math.sin(z[0]) + (z[0] === PI / 2 ? fs + 2 : z[0] === 3 * PI / 2 ? -4 : z[4]);
+        // "0" may sit on an outer curve that reaches the edge at θ = 0 (a phone, review 2026-12-23): each angle name
+        // can move out to the ticks or beside its axis, and keeps off the curves (curveFree in draw)
+        var alt = z[0] === 0 ? [[x, y, 'end'], [cx + G.ringR - 4, cy - 9, 'end'], [cx + G.ringR - 4, cy + fs + 7, 'end'], [x, cy + fs + 5, 'end']]
+          : z[0] === PI ? [[x, y, 'start'], [cx - G.ringR + 4, cy - 9, 'start'], [cx - G.ringR + 4, cy + fs + 7, 'start']]
+          : z[0] === PI / 2 ? [[x, y, 'middle'], [cx + 8, cy - G.ringR + 5 + fs, 'start'], [cx + 8, y, 'start'], [cx - 8, y, 'end']]
+          : [[x, y, 'middle'], [cx + 8, cy + G.ringR - 6, 'start'], [cx + 8, y, 'start'], [cx - 8, y, 'end']];
+        statics.push(['ang' + z[1], z[1], x, y, z[2], 'pl2-ang', alt]);
+      });
+      // the whole curve, faint; the part traced so far is drawn over it
+      var full = '', fl = I.full; G.cpts = [];
+      ['r'].concat(it.two ? ['R'] : []).forEach(function(w){
+        var fn = w === 'R' ? F.R : F.r, d = '';
+        for(var i = 0; i <= 720; i++){ var tt = fl[0] + (fl[1] - fl[0]) * i / 720, p = G.pol(fn(tt), tt); G.cpts.push(p); d += (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+        at(part('full' + w, 'path', 'pl2-full is-' + (w === 'R' ? 'R' : 'r')), { d: d });
+      });
+      if(it.two){
+        // the inner reach is a stone patio: dry, whatever the sweep does
+        var pd = '';
+        for(var m2 = 0; m2 <= 720; m2++){ var t2 = m2 * DT, p2 = G.pol(F.r(t2), t2); pd += (m2 ? 'L' : 'M') + f1(p2[0]) + ' ' + f1(p2[1]); }
+        at(E.patio, { d: pd + 'Z', fill: 'url(#' + nid + '-stone)' });
+      }
+      part('trR', 'path', 'pl2-trace is-R'); part('tr', 'path', 'pl2-trace is-r');
+      part('ray', 'line', 'pl2-ray'); part('jet', 'path', 'pl2-jet'); part('drops', 'g', 'pl2-drops'); part('tip', 'circle', 'pl2-tip');
+      if(it.two) part('tipR', 'circle', 'pl2-tip is-R');
+      var hd = part('head', 'g', 'pl2-head');
+      hd.innerHTML = '<circle class="pl2-hd0" r="9"/><circle class="pl2-hd1" r="5"/><path class="pl2-noz" d="M0 -2.6H13V2.6H0Z"/>';
+      // r against θ on graph paper
+      var g = G.gr, ob = [], tkStep = (I.b - I.a) / (PI / 12) > 12 ? ((I.b - I.a) / (PI / 6) > 12 ? PI / 2 : PI / 6) : PI / 12;
+      if(G.phone && (I.b - I.a) / tkStep > 6) tkStep *= 2;
+      ob.push('<rect class="pl2-paper" x="' + g.l + '" y="' + g.t + '" width="' + (g.r - g.l) + '" height="' + (g.b - g.t) + '" rx="4"/>');
+      part('bands', 'g', 'pl2-bands');
+      var gl = '';
+      for(var tv = Math.ceil(I.a / tkStep - 1e-9) * tkStep; tv <= I.b + 1e-9; tv += tkStep){ var x = G.st(tv); gl += '<line x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + g.t + '" y2="' + g.b + '"/>'; statics.push(['tt' + tv.toFixed(4), piLab(tv), x, g.b + fs + 5, 'middle', 'pl2-tick']); }
+      var ys = niceStep(G.rhi - G.rlo, G.phone ? 3 : 4);
+      for(var yv = Math.ceil(G.rlo / ys) * ys; yv <= G.rhi + 1e-9; yv += ys){ var y = G.sr(yv); gl += '<line x1="' + g.l + '" x2="' + g.r + '" y1="' + f1(y) + '" y2="' + f1(y) + '"/>'; statics.push(['ry' + yv.toFixed(3), nv(yv, ys < 1 ? 1 : 0).replace(/\.0$/, ''), g.l - 6, y + 4, 'end', 'pl2-tick']); }
+      part('ggrid', 'g', 'pl2-ggrid').innerHTML = gl;
+      at(part('gzero', 'line', 'pl2-gzero'), { x1: g.l, x2: g.r, y1: G.sr(0), y2: G.sr(0) });
+      ['r'].concat(it.two ? ['R'] : []).forEach(function(w){
+        var fn = w === 'R' ? F.R : F.r, d = '';
+        for(var i2 = 0; i2 <= 360; i2++){ var u = I.a + (I.b - I.a) * i2 / 360; d += (i2 ? 'L' : 'M') + f1(G.st(u)) + ' ' + f1(G.sr(fn(u))); }
+        at(part('gc' + w, 'path', 'pl2-gcurve is-' + w), { d: d });
+      });
+      part('gtrR', 'path', 'pl2-gtrace is-R'); part('gtr', 'path', 'pl2-gtrace is-r');
+      part('gcur', 'line', 'pl2-gcur'); part('gdot', 'circle', 'pl2-gdot is-r'); if(it.two) part('gdotR', 'circle', 'pl2-gdot is-R');
+      gBack.insertAdjacentHTML('beforeend', ob.join(''));
+      var title = it.two ? 'R = ' + rTxt(it.c.R) + ',  r = ' + rTxt(it.c.r) : 'r = ' + rTxt(it.c.r);
+      statics.push(['gtitle', title, g.l, g.t - 9, 'start', 'pl2-gtitle', [[g.l, g.t - 9, 'start'], [g.r, g.t - 9, 'end']]]);
+      statics.push(['gth', 'θ', g.r + (G.side ? 12 : 9), g.b + 4, 'middle', 'pl2-axl', [[g.r + (G.side ? 12 : 9), g.b + 4, 'middle'], [g.r - 4, g.b + G.fs + 5, 'end']]]);
+      if(scrub) scrub.place([g.l, g.t, g.r, g.b], I.a, I.b);
+    }
+
+    /* ---------------------------------------------------- labels (kept 4 px apart, inside the scene) */
+    var LB = {}, boxes = [];
+    function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.W - 3 && b[1] >= 3 && b[3] <= G.H - 3; }
+    /* The candidates whose box no point of a drawn curve falls in (the last one stays if none is free). */
+    function curveFree(text, cands, px){
+      var w = textW(text, px) * 1.05 + 6, P = G.cpts || [];
+      var ok = cands.filter(function(c){ var an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, y0 = c[1] - px - 1.5, y1 = c[1] + Math.ceil(px * 0.38);
+        return !P.some(function(p){ return p[0] >= x0 - 1 && p[0] <= x0 + w + 1 && p[1] >= y0 - 1 && p[1] <= y1 + 1; }); });
+      return ok.length ? ok : cands.slice(-1);
+    }
+    function put(key, cls, text, cands, px){
+      var t = LB[key] || (LB[key] = sv('text', { 'class': 'pl2-lab ' + cls }, gT)), w = textW(text, px) * 1.05 + 6, h = px;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
+        if(!free(b)) continue;
+        boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
+      }
+      t.style.display = 'none'; return null;
+    }
+
+    /* ---------------------------------------------------- one frame */
+    /* The watered lawn: every half degree swept so far is a slice in the jet's direction (θ, or θ + π when r < 0)
+       reaching |r|. Per direction the farthest reach is watered once, the second farthest twice, so the two paths
+       are the regions watered at least once and at least twice (both star shaped from the sprinkler). */
+    function wetPaths(th){
+      var I = info(), S = I.S, n = Math.min(I.n, Math.floor((th - I.a) / DT + 1e-9)), r1a = new Float64Array(720), r2a = new Float64Array(720);
+      function add(bin, reach){ if(reach > r1a[bin]){ r2a[bin] = r1a[bin]; r1a[bin] = reach; } else if(reach > r2a[bin]) r2a[bin] = reach; }
+      for(var k = 0; k <= n; k++) add(S[k].bin, S[k].reach);
+      if(th > I.a + n * DT + 1e-9){ var F = PL.compiled(I.it.c), r = F.r(th), dir = r >= 0 ? th : th + PI; add(((Math.round(dir / DT) % 720) + 720) % 720, Math.abs(r)); }
+      function path(arr){
+        var d = '', any = false;
+        for(var b = 0; b < 720; b++){ if(arr[b] > 1e-9) any = true; var p = G.pol(arr[b], b * DT); d += (b ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+        return any ? d + 'Z' : '';
+      }
+      var best = 0, bb = -1; for(var q = 0; q < 720; q++) if(r2a[q] > best){ best = r2a[q]; bb = q; }
+      return { one: path(r1a), two: best * G.k > 6 ? path(r2a) : '', twoAt: bb >= 0 ? G.pol(best * 0.55, bb * DT) : null, twoR: best * G.k };
+    }
+    function stripPath(th){
+      var I = info(), S = I.S, n = Math.min(I.n, Math.floor((th - I.a) / DT + 1e-9)), out = [], inn = [], F = PL.compiled(I.it.c);
+      for(var k = 0; k <= n; k++){ out.push(G.pol(S[k].r, S[k].t)); inn.push(G.pol(S[k].q, S[k].t)); }
+      if(th > I.a + n * DT + 1e-9){ out.push(G.pol(F.R(th), th)); inn.push(G.pol(F.r(th), th)); }
+      if(out.length < 2) return '';
+      var all = out.concat(inn.reverse());
+      return all.map(function(p, i){ return (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }).join('') + 'Z';
+    }
+    function tracePath(fn, th, gph){
+      var I = info(), N = Math.max(2, Math.ceil((th - I.a) / DT)), d = '';
+      for(var i = 0; i <= N; i++){ var t = I.a + (th - I.a) * i / N, v = fn(t), p = gph ? [G.st(t), G.sr(v)] : G.pol(v, t); d += (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+      return th > I.a + 1e-9 ? d : '';
+    }
+    function draw(){
+      if(!G) return;
+      var I = info(), it = I.it, F = PL.compiled(it.c), th = st.thd, A = moment(th), cx = G.cx, cy = G.cy, fs = G.fs;
+      boxes = [];
+      for(var k0 in LB) LB[k0].style.display = 'none';
+      // the knob first (nothing is written under it), then the sprinkler, then the statics
+      var kp = [cx + G.ringR * Math.cos(th), cy - G.ringR * Math.sin(th)];
+      boxes.push([kp[0] - 20, kp[1] - 20, kp[0] + 20, kp[1] + 20], [cx - 12, cy - 12, cx + 12, cy + 12]);
+      // the jet and its tip (drawn first in the box list, so no word sits on the tip)
+      var tip = G.pol(A.r, th);
+      boxes.push([tip[0] - 7, tip[1] - 7, tip[0] + 7, tip[1] + 7]);
+      if(it.two){ var tipR = G.pol(A.R, th); boxes.push([tipR[0] - 7, tipR[1] - 7, tipR[0] + 7, tipR[1] + 7]); }
+      statics.forEach(function(s){ var c = s[6] || [[s[2], s[3], s[4]]]; if(/^ang/.test(s[0])) c = curveFree(s[1], c, fs); put(s[0], s[5], s[1], c, fs); });
+      // watered grass
+      if(it.two){ at(E.wet1, { d: stripPath(th) }); at(E.wet2, { d: '' }); }
+      else { var w = wetPaths(th); at(E.wet1, { d: w.one }); at(E.wet2, { d: w.two }); E.wetInfo = w; }
+      // the traced part of each curve
+      at(E.tr, { d: tracePath(F.r, th) }); at(E.trR, { d: it.two ? tracePath(F.R, th) : '' });
+      // the arm's ray to the knob, the jet to |r| in the jet's direction, the drops along it
+      at(E.ray, { x1: cx, y1: cy, x2: kp[0], y2: kp[1] });
+      var reach = it.two ? A.R : A.r, jt = G.pol(reach, th), jx = jt[0] - cx, jy = jt[1] - cy, jl = Math.hypot(jx, jy);
+      if(jl > 2){ var ux = jx / jl, uy = jy / jl, wv = 3.2; at(E.jet, { d: 'M' + f1(cx + uy * wv) + ' ' + f1(cy - ux * wv) + 'L' + f1(jt[0]) + ' ' + f1(jt[1]) + 'L' + f1(cx - uy * wv) + ' ' + f1(cy + ux * wv) + 'Z' }); }
+      else at(E.jet, { d: '' });
+      var dr = '';
+      if(jl > 14) for(var q = 1; q <= 4; q++){ var fq = q / 4.6, ox = (q % 2 ? 1 : -1) * 2.2; dr += '<circle cx="' + f1(cx + jx * fq + (jy / jl) * ox) + '" cy="' + f1(cy + jy * fq - (jx / jl) * ox) + '" r="' + (1.4 + q * 0.25).toFixed(2) + '"/>'; }
+      if(E.drops.innerHTML !== dr) E.drops.innerHTML = dr;
+      at(E.tip, { cx: tip[0], cy: tip[1], r: 5.5 });
+      if(it.two) at(E.tipR, { cx: G.pol(A.R, th)[0], cy: G.pol(A.R, th)[1], r: 5.5 });
+      var noz = (it.two ? A.R : A.r) >= 0 ? th : th + PI;
+      E.head.setAttribute('transform', 'translate(' + f1(cx) + ' ' + f1(cy) + ') rotate(' + f1(-noz * 180 / PI) + ')');
+      // r against θ: the bands reached so far, the traced part, the cursor
+      var g = G.gr, bd = '';
+      if(!it.two) I.bands.forEach(function(bq){ var b0 = Math.min(bq.b, th); if(b0 <= bq.a) return; bd += '<rect class="pl2-band is-' + bq.kind + '" x="' + f1(G.st(bq.a)) + '" y="' + g.t + '" width="' + f1(Math.max(0, G.st(b0) - G.st(bq.a))) + '" height="' + (g.b - g.t) + '"/>'; });
+      if(E.bands.innerHTML !== bd) E.bands.innerHTML = bd;
+      at(E.gtr, { d: tracePath(F.r, th, true) }); at(E.gtrR, { d: it.two ? tracePath(F.R, th, true) : '' });
+      var gx = G.st(th);
+      at(E.gcur, { x1: gx, x2: gx, y1: g.t, y2: g.b });
+      at(E.gdot, { cx: gx, cy: G.sr(A.r), r: 5 }); if(it.two) at(E.gdotR, { cx: gx, cy: G.sr(A.R), r: 5 });
+      boxes.push([gx - 6, G.sr(A.r) - 6, gx + 6, G.sr(A.r) + 6]);
+      // words on the picture
+      if(!it.two && A.rp < 0) put('neg', 'is-neg', 'r < 0: opposite side', [[tip[0], tip[1] - 12], [tip[0], tip[1] + fs + 10], [tip[0] + 12, tip[1] + 4, 'start'], [tip[0] - 12, tip[1] + 4, 'end']], fs);
+      if(!it.two && A.rp === 0) put('zero', 'is-r', 'r = 0', [[cx + 16, cy - 12, 'start'], [cx - 16, cy - 12, 'end'], [cx, cy + fs + 14]], fs);
+      if(!it.two && E.wetInfo && E.wetInfo.two && E.wetInfo.twoAt){ var tp = E.wetInfo.twoAt; put('twice', 'is-twice', 'watered twice', [[tp[0], tp[1] + 4], [tp[0], tp[1] - 16], [tp[0], tp[1] + fs + 8], [tp[0] + 30, tp[1] - 24], [tp[0] - 30, tp[1] - 24], [tp[0] + 30, tp[1] + fs + 20], [tp[0] - 30, tp[1] + fs + 20]], fs); }
+      if(it.two){
+        // name the two reaches where the sweep has drawn them
+        var pR = G.pol(F.R(I.a + (I.b - I.a) * 0.5), I.a + (I.b - I.a) * 0.5), pr = G.pol(F.r(I.a + (I.b - I.a) * 0.5), I.a + (I.b - I.a) * 0.5);
+        put('nR', 'is-R', 'R', [[pR[0] + 10, pR[1] - 8, 'start'], [pR[0] - 10, pR[1] - 8, 'end'], [pR[0], pR[1] - 14], [pR[0], pR[1] + fs + 10]], fs);
+        put('nr', 'is-r', 'r', [[pr[0] - 10, pr[1] - 8, 'end'], [pr[0] + 10, pr[1] - 8, 'start'], [pr[0], pr[1] + fs + 10], [pr[0], pr[1] - 14]], fs);
+      }
+      if(!it.two){
+        var named = {};
+        I.bands.forEach(function(bq){
+          if(named[bq.kind]) return;
+          var a0 = G.st(bq.a), b0 = G.st(Math.min(bq.b, th)), txt = bq.kind === 'away' ? 'moving away' : 'moving toward';
+          if(b0 - a0 < textW(txt, fs) + 10) return;
+          if(put('band' + bq.kind, 'is-' + bq.kind, txt, [[(a0 + b0) / 2, g.t + fs + 4], [(a0 + b0) / 2, g.b - 6]], fs)) named[bq.kind] = 1;
+        });
+      } else {
+        var mid = I.a + (I.b - I.a) * 0.3;
+        put('gR', 'is-R', 'R', [[G.st(mid), G.sr(F.R(mid)) - 8], [G.st(mid), G.sr(F.R(mid)) + fs + 8]], fs);
+        put('gr', 'is-r', 'r', [[G.st(mid), G.sr(F.r(mid)) + fs + 8], [G.st(mid), G.sr(F.r(mid)) - 8]], fs);
+      }
+      Ht.place(); if(Math.abs(scrub.value() - st.thd) > 1e-9) scrub.value(st.thd);
+      words(A);
+    }
+
+    /* ---------------------------------------------------- the cause line */
+    function partsOf(A){
+      var I = info(), it = I.it, th = { t: 'θ = ' + thTxt(A.th), role: 'th' };
+      if(it.two) return [th, { t: 'R = ' + nv(A.Rp) + ', r = ' + nv(A.rp), role: 'r', say: 'R = ' + nv(A.Rp) + ', r = ' + nv(A.rp) }, { t: '½(R² − r²) dθ = ' + nv(A.slice) + ' dθ', role: 'slice', say: 'strip one half of R squared minus r squared, d theta, = ' + nv(A.slice) + ' d theta' }, { t: 'area so far ' + nv(A.ap), role: 'area' }];
+      return [th, { t: 'r = ' + nv(A.rp), role: 'r' }, { t: 'slice ½r² dθ = ' + nv(A.slice) + ' dθ', role: 'slice', say: 'slice one half r squared d theta = ' + nv(A.slice) + ' d theta' }, { t: 'area so far ' + nv(A.ap), role: 'area' }];
+    }
+    function partsText(parts){ return parts.map(function(x, i){ return (i ? ', then ' : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function words(A){
+      cause.set(partsOf(A));
+      var it = item();
+      svg.setAttribute('aria-label', 'A sprinkler at the pole waters the lawn as θ turns: ' + (it.two ? 'R = ' + rTxt(it.c.R) + ' outside, r = ' + rTxt(it.c.r) + ' inside. ' : 'r = ' + rTxt(it.c.r) + '. ') + cause.text());
+      refLater();
+    }
+
+    /* ---------------------------------------------------- the arm's knob on the ring (main control) */
+    function angleOf(x, y){ return Math.atan2(G.cy - y, x - G.cx); }
+    var htO = { key: KEY, label: 'Angle θ: drag the sprinkler arm around the ring', value: 0, min: 0, max: 1, step: PI / 24, hint: 'Drag', chip: false,
+      at: function(v){ return G ? [G.cx + G.ringR * Math.cos(v), G.cy - G.ringR * Math.sin(v)] : null; },
+      dir: function(v){ return Math.atan2(-Math.cos(v), -Math.sin(v)) * 180 / PI; },
+      pick: function(x, y, v){
+        if(!G) return null;
+        var I = info(), a = angleOf(x, y), best = a + 2 * PI * Math.round((v - a) / (2 * PI));
+        if(Math.hypot(x - G.cx, y - G.cy) < 10) return null;
+        return snapTh(clamp(best, I.a, I.b));
+      },
+      keys: function(v, k, big){
+        var I = info(), s = big ? PI / 6 : PI / 24, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + PI / 6 : k === 'PageDown' ? v - PI / 6 : k === 'Home' ? I.a : k === 'End' ? I.b : null;
+        if(to == null) return null;
+        return snapTh(clamp(to, I.a, I.b));
+      },
+      // built from this angle, not read from the cause line (which still shows the last one)
+      valuetext: function(v){ return partsText(partsOf(moment(snapTh(v)))); }, chipSide: function(v){ return Math.sin(v) > 0.3 ? 'down' : 'up'; },
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.fresh = false; st.th = v; glide(v); tourDid('drag'); } };
+    var Ht = K.handle(layer, htO);
+    var scrub = K.scrub(scene, { label: 'Angle θ on the graph of r', min: 0, max: 1, step: 0.001, value: 0, rect: [0, 0, 1, 1], knob: false,
+      onStart: function(){ userActs(); player.stop(); tourDid('graph'); },
+      onInput: function(v){ var t = snapTh(v); st.fresh = false; st.th = t; Ht.value(t); tw = null; st.thd = t; draw(); } });
+    function glide(v){
+      if(Ht.dragging() || K.reduced()){ tw = null; st.thd = v; draw(); return; }
+      var I = info();
+      tw = { from: st.thd, to: v, t0: performance.now(), dur: Math.min(460, 140 + Math.abs(v - st.thd) / (I.b - I.a) * 700) }; if(!raf) raf = requestAnimationFrame(step);
+    }
+    function step(now){ raf = 0; if(!tw) return; var u = Math.min(1, (now - tw.t0) / tw.dur); st.thd = tw.from + (tw.to - tw.from) * (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if(u >= 1){ st.thd = tw.to; tw = null; } draw(); if(tw) raf = requestAnimationFrame(step); }
+    /* A press on the lawn turns the arm to that direction (and drags on). */
+    scene.addEventListener('pointerdown', function(e){
+      if(e.target.closest('.tk2-handle, .tk2-knob, .tk2-scrub, button, .tk2-cue') || !G) return;
+      var r = scene.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, lw = G.lawn;
+      if(px < lw.x || px > lw.x + lw.s || py < lw.y || py > lw.y + lw.s) return;
+      userActs(); Ht.grab(e);
+    });
+
+    /* ---------------------------------------------------- Sweep */
+    function runSet(v){ var I = info(), t = I.a + clamp(v, 0, 1) * (I.b - I.a); if(v >= 1) t = I.b; st.thd = t; st.th = t; Ht.value(t); draw(); }
+    function runStart(){ userActs(); tourDid('sweep'); tw = null; if(st.fresh){ st.fresh = false; var I = info(); st.thd = st.th = I.a; Ht.value(I.a); draw(); } if(window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); return true; }
+    function takeaway(){
+      var I = info(), it = I.it, ex = plainTex(I.exactTex), lim = 'from ' + thTxt(I.a) + ' to ' + thTxt(I.b), val = ' = ' + ex + ' ≈ ' + nv(I.exact);
+      if(it.two) return 'Area = ½∫ (R² − r²) dθ ' + lim + val + ': outer minus inner, between the angles where they meet.';
+      return 'Area = ½∫ r² dθ ' + lim + val + (it.g.twice ? ': the grass watered twice counts twice.' : ': θ traces this region once.');
+    }
+    function runEnd(){ var I = info(); st.thd = st.th = I.b; Ht.value(I.b); draw(); cause.take(takeaway()); say(cause.el.textContent); }
+
+    /* ---------------------------------------------------- tabs, items, layout */
+    function fillPick(){
+      pick.innerHTML = '';
+      ITEMS[st.tab].forEach(function(it){ var op = document.createElement('option'); op.value = it.key; op.textContent = it.name; pick.appendChild(op); });
+      pick.value = st.key;
+    }
+    function purpose(){ head.purpose(st.tab === 'sweep' ? 'Each slice is ½r² dθ: adding them is the area.' : 'Outer slices minus inner slices: ½∫ (R² − r²) dθ.'); }
+    function setTab(v){
+      if(v === st.tab) return;
+      player.stop(); tour.stop(); tw = null; st.tab = v; st.key = st.last[v] || ITEMS[v][0].key;
+      stage.setAttribute('data-tab', v); fillPick(); purpose(); load(st.key, true);
+    }
+    function load(key, anim){
+      st.key = key; st.last[st.tab] = key;
+      var it = item(); storeSet('apcalcbc_polar-lab_pick', JSON.stringify({ id: it.id, reg: it.reg }));
+      var I = info();
+      // opens part way round (the watered lawn shows at once); the first Sweep starts from α
+      st.th = st.thd = snapTh(I.a + 0.4 * (I.b - I.a)); st.fresh = true;
+      htO.min = I.a; htO.max = I.b; Ht.knob.setAttribute('aria-valuemin', String(+I.a.toFixed(4))); Ht.knob.setAttribute('aria-valuemax', String(+I.b.toFixed(4)));
+      Ht.value(st.th);
+      layout(true);
+      if(anim && !K.reduced() && svg.animate) svg.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    }
+    pick.addEventListener('change', function(){ userActs(); tourDid('pick'); player.stop(); tw = null; load(pick.value, true); say(item().name + '. ' + cause.text()); });
+    function layout(force){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), Hh = Math.round(r.height);
+      if(W < 200 || Hh < 200) return;
+      if(!force && W + 'x' + Hh === lastWH && G) return;
+      lastWH = W + 'x' + Hh;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('width', W); svg.setAttribute('height', Hh);
+      for(var k in LB) LB[k].remove(); LB = {};
+      geo(W, Hh); drawBack(); scrub.value(st.th); draw();
+      refLater();
+      if(cue.active()) cue.place();
+    }
+    if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
+
+    /* ---------------------------------------------------- cue, tour */
+    var touched = false;
+    function userActs(){ if(!touched){ touched = true; hideCue(true); } }
+    var cueSide = 'right', cueDy = 0, cue = K.cue(layer, { key: KEY, text: 'Drag the sprinkler arm', side: 'right', at: function(){ if(!G) return [0, 0]; var c = Math.cos(st.thd), x = G.cx + G.ringR * c, y = G.cy - G.ringR * Math.sin(st.thd); var dx = cueSide === 'right' ? 24 : cueSide === 'left' ? -24 : 0, dy = cueSide === 'below' ? 24 : cueSide === 'above' ? -24 : 0; return [x + dx, y + dy + (cueSide === 'right' || cueSide === 'left' ? cueDy : 0)]; } });
+    function hideCue(u){ if(cue.active()) cue.hide(u); }
+    function tourOf(tab){
+      var steps = [{ id: 'drag', text: tab === 'sweep' ? 'Drag the knob on the ring: the arm turns to θ, the jet reaches r, and the lawn it has watered is the area so far.' : 'Drag the knob on the ring: the jet reaches the outer curve R, and only the strip outside the stone patio r gets watered.', target: function(){ return Ht.knob; } },
+        { id: 'graph', text: tab === 'sweep' ? 'The graph of r against θ, at the same θ. Green: the point moves away from the sprinkler (r and dr/dθ share a sign); gray: toward it.' : 'R and r against θ, at the same θ: between the meeting angles R stays above r.', target: function(){ var rr = scene.getBoundingClientRect(); return G ? { left: rr.left + G.gr.l, top: rr.top + G.gr.t, width: G.gr.r - G.gr.l, height: G.gr.b - G.gr.t } : scene; } },
+        { id: 'sweep', text: 'Sweep turns the arm from the first limit to the last and ends on the exact area.', target: function(){ return player.el; } }];
+      return K.tour({ key: KEY + (tab === 'sweep' ? '' : '-between'), label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    }
+    var tours = { sweep: tourOf('sweep'), between: tourOf('between') }, tour = { active: function(){ return tours.sweep.active() || tours.between.active(); }, stop: function(){ tours.sweep.stop(); tours.between.stop(); } };
+    function tourDid(x){ var t = tours[st.tab]; if(t && t.active()) t.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.stop(); tours[st.tab].start(true); }
+
+    /* ---------------------------------------------------- "?" (follows the angle; settles 300 ms after a change) */
+    var ref = el2('div', 'ls-sec pl2-ref'), refT = 0, LS = null;
+    function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 300); }
+    function refHtml(){
+      var I = info(), it = I.it, th = snapTh(st.thd), A = moment(th), F = PL.compiled(it.c), row = function(k, v){ return '<tr><th scope="row">' + k + '</th><td class="r">' + v + '</td></tr>'; };
+      var a = I.aT.tex, b = I.bT.tex, o = '<p class="pl2-howref"><button type="button" class="tk2-how">Show me how</button></p><h3 class="ls-title-l">' + esc(it.name) + '</h3>';
+      if(it.two){
+        o += '<p>' + html('Outer curve $R = ' + PL.tx(it.c.R) + '$, inner curve $r = ' + PL.tx(it.c.r) + '$. They meet at $\\theta = ' + a + '$ and $\\theta = ' + b + '$, and between those angles $R \\ge r$.') + '</p>';
+        o += '<p>' + html('$$\\text{Area} = \\frac{1}{2}\\int_{' + a + '}^{' + b + '} \\left(R^2 - r^2\\right)d\\theta = ' + I.exactTex + ' \\approx ' + nv(I.exact, 3).replace('−', '-') + '$$') + '</p>';
+      } else {
+        o += '<p>' + html('$r = ' + PL.tx(it.c.r) + '$, swept from $\\theta = ' + a + '$ to $\\theta = ' + b + '$.' + (it.g.twice ? ' This trace covers the inner loop twice, and the integral counts it twice.' : '')) + '</p>';
+        o += '<p>' + html('$$\\text{Area} = \\frac{1}{2}\\int_{' + a + '}^{' + b + '} \\left(' + PL.tx(it.c.r) + '\\right)^2 d\\theta = ' + I.exactTex + ' \\approx ' + nv(I.exact, 3).replace('−', '-') + '$$') + '</p>';
+      }
+      o += '<h3 class="ls-h">Now (θ = ' + esc(thTxt(th)) + ')</h3><table class="pl2-nums"><tbody>';
+      if(it.two) o += row('R', nv(A.R, 3)) + row('r', nv(A.r, 3)) + row('Area so far, ½∫(R² − r²) dθ', nv(A.area, 3));
+      else {
+        var p = PL.at(it.c, th), mv = A.move === 'away' ? 'away from the pole (same signs)' : A.move === 'toward' ? 'toward the pole (opposite signs)' : A.move === 'origin' ? 'at the pole' : 'neither, for an instant';
+        o += row('r', nv(A.r, 3)) + row('dr/dθ', nv(A.dr, 3)) + row('Moving', mv) + row('x = r cos θ', nv(p.x, 3)) + row('y = r sin θ', nv(p.y, 3)) + row('dy/dx', isFinite(p.slope) ? nv(p.slope, 3) : 'undefined (dx/dθ = 0)') + row('Area so far, ½∫ r² dθ', nv(A.area, 3));
+      }
+      o += '</tbody></table>';
+      o += '<h3 class="ls-h">How to read it</h3><p>' + html('A thin slice of angle $d\\theta$ is almost a sector of radius $|r|$, so its area is $\\frac{1}{2}r^2\\,d\\theta$; adding the slices from $\\alpha$ to $\\beta$ gives $\\frac{1}{2}\\int_\\alpha^\\beta r^2\\,d\\theta$. When $r < 0$ the jet points the opposite way, but $r^2$ is still positive. The limits are where the region starts and ends: one petal or loop runs between consecutive zeros of $r$. Between two curves, the outer reach minus the inner: $R^2 - r^2$, not $(R - r)^2$.') + '</p>';
+      if(!it.two) o += '<p>' + html('Toward or away: the distance from the pole is $|r|$, so it grows when $r$ and $\\frac{dr}{d\\theta}$ share a sign (green on the graph) and shrinks when they differ (gray). The slope of the curve is $\\frac{dy}{dx} = \\frac{dr/d\\theta \\, \\sin\\theta + r\\cos\\theta}{dr/d\\theta \\, \\cos\\theta - r\\sin\\theta}$.') + '</p>';
+      o += '<h3 class="ls-h">Keys</h3><p class="bt-small">On the arm\'s knob: arrows turn θ by π/24 (Shift: π/6); Home and End go to the two limits. A press on the lawn turns the arm there; a press on the graph sets θ too.</p>';
+      ref.innerHTML = o;
+      var bt = ref.querySelector('.tk2-how'); if(bt) bt.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
+    }
+    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.key, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched && cue.show()) placeCue(); }, 80); }
+    /* The cue goes on the side of the knob where it covers no word and stays inside the picture. */
+    function placeCue(){
+      var b = layer.el.querySelector('.tk2-cue'); if(!b) return;
+      b.style.transition = 'none';   // measured at once (the site's reduced-motion rule gives transitions 1e-5 s, so a rect read could lag)
+      var labs = [].slice.call(gT.querySelectorAll('text')).filter(function(t){ return t.style.display !== 'none'; }).map(function(t){ return t.getBoundingClientRect(); }), sc = scene.getBoundingClientRect();
+      var sides = Math.cos(st.thd) < 0 ? ['right', 'below', 'above', 'left'] : ['left', 'below', 'above', 'right'];
+      for(var i = 0; i < sides.length * 3; i++){
+        cueSide = sides[i % sides.length]; cueDy = [0, 14, -14][Math.floor(i / sides.length)]; b.className = 'tk2-cue is-' + cueSide; cue.place();
+        var r = b.getBoundingClientRect(), ok = r.left >= sc.left + 2 && r.right <= sc.right - 2 && r.top >= sc.top + 2 && r.bottom <= sc.bottom - 2 && !labs.some(function(l){ return !(l.right + 4 < r.left || r.right + 4 < l.left || l.bottom + 4 < r.top || r.bottom + 4 < l.top); });
+        if(ok){ b.style.transition = ''; return; }
+      }
+      b.style.transition = '';
+      cueSide = sides[0]; cueDy = 0; b.className = 'tk2-cue is-' + cueSide; cue.place();
+    }
+    function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); tw = null; if(st.tab !== 'sweep'){ tabs.value('sweep'); setTab('sweep'); } fillPick(); load(ITEMS.sweep[0].key, true); pick.value = st.key; }
+    function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.thd = st.th; tour.stop(); if(cue.active()) cue.hide(false); if(G) draw(); }
+    function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }
+    return {
+      kit2: function(pane, s){ LS = s; if(s.startOver) s.startOver(startOver); boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, stop: stopAll,
+      _t: { st: st, G: function(){ return G; }, info: info, item: item, moment: moment, snapTh: snapTh, thTxt: thTxt, cause: cause, Ht: Ht, player: player, ITEMS: ITEMS, wetPaths: wetPaths,
+        setTab: function(v){ tabs.value(v); setTab(v); }, setItem: function(k){ pick.value = k; pick.dispatchEvent(new Event('change')); },
+        at: function(t){ tw = null; st.th = st.thd = t; Ht.value(t); draw(); }, settle: function(){ tw = null; st.thd = st.th; draw(); }, takeaway: takeaway }
+    };
+  }
+
 
   /* ============================================================ test yourself */
   function figSize(w, h){

@@ -167,27 +167,33 @@
       "slug": "calculators",
       "name": "Worked-example calculators",
       "tag": "Every number, every step, every unit.",
-      "blurb": "Cardiac output, MAP, flow and resistance, and capillary filtration, every step shown.",
-      "lede": "Move the numbers and watch each physiology formula work, step by step.",
+      "blurb": "Cardiac output, MAP, oxygen use, ventilation, clearance, BMI, osmolality and lab units, each drawn with its numbers.",
+      "lede": "Move a number in a body formula and watch the picture change with it.",
       "title": "Calculators with every step shown",
-      "desc": "Physiology calculators that show every step: cardiac output, mean arterial pressure, flow and resistance, filtration pressure and total peripheral resistance.",
+      "desc": "A&P calculators drawn as the body: cardiac output, MAP, oxygen use, ventilation, renal clearance, BMI, osmolality and lab units, with every step.",
       "script": "tools/calculators.js",
       "css": "tools/calculators.css",
       "data": "calculators.json",
-      "studio": true
+      "studio": true,
+      "kit2": true,
+      "extraScripts": ["tools/calculators-explore.js"],
+      "extraCss": ["tools/calculators-explore.css"]
     },
     {
       "slug": "word-roots",
       "name": "Word root builder",
       "tag": "Split any term into parts you already know.",
-      "blurb": "Decode medical terms from their parts, or build a term from its meaning.",
-      "lede": "Break medical terms into parts to work out what they mean.",
+      "blurb": "Snap prefixes, roots and endings together on a drawn body and watch the meaning build, then decode real terms.",
+      "lede": "Build medical words from their parts and see what each part means.",
       "title": "Medical word root builder",
-      "desc": "Decode anatomy and medical terms from their prefixes, roots and suffixes, or build a term from its meaning. Linked to the course glossary.",
+      "desc": "Build anatomy and medical terms from prefixes, roots and suffixes on a drawn body, watch the meaning assemble, then decode real terms.",
       "script": "tools/word-roots.js",
       "css": "tools/word-roots.css",
       "data": "word-roots.json",
-      "studio": true
+      "studio": true,
+      "kit2": true,
+      "extraScripts": ["tools/word-roots-explore.js"],
+      "extraCss": ["tools/word-roots-explore.css"]
     }
   ]
 }

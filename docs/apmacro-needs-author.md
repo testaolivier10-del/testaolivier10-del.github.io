@@ -628,3 +628,130 @@ but says graded content never has a real central bank do something. Either the r
 ample-reserves framework (which is the Federal Reserve's) or the limited-reserves drills should say "the central
 bank". Not changed in the audit.
 
+
+## macro-lean1-v2: tools v2, AD-AS lab, Multiplier lab, Policy chain (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmacro-{adas-lab,multiplier-lab,policy-chain}-brief.md`).
+
+- **New technology in the AD-AS lab's Explore** moves LRAS one step right and SRAS two, so the economy lands on its new
+  full employment at a lower price level. Some texts shift only LRAS (leaving a gap until SRAS follows), others shift
+  LRAS and SRAS by the same amount. The growth drill grades the LRAS shift alone (the exam's usual graph).
+- **Growth drill: the price level with AD unchanged** falls when LRAS shifts right (AD meets the new LRAS lower down).
+  Correct in the model; in practice AD usually grows too, so the drill says "with AD unchanged".
+- **Phillips link, cost shocks in the long run**: a one-time cost shock (oil, wages, a drought) fades and inflation
+  returns to its starting rate; a change in expected inflation (up or down) moves the long-run point on LRPC. A nominal
+  wage rise is treated as a one-time cost shock.
+- **Transfers** use the tax multiplier's size with the opposite sign (more transfers raise real GDP by MPC ÷ MPS times
+  the change). Standard, but not in the CED's own list.
+- **Limited reserves, the discount rate and the reserve ratio**: "Banks borrow more from the central bank, so the money
+  supply increases" (was "more reserves"; review S3) and "Banks can lend more of each deposit, so the money supply increases" as the second links.
+- **Rates abroad rise (open economy)**: the key is "the supply of the home currency increases" (home savers buy foreign
+  assets). "The demand for the home currency decreases" is also true (foreigners buy fewer home assets); it is never an
+  option, and Explore draws the supply shift only.
+- **Investment demand in the Policy chain** is drawn against the real interest rate while the money market gives the
+  nominal rate (and the reserve market the policy rate): the rate is carried across as one level, which assumes
+  expected inflation is unchanged (said in "?").
+- **The town's numbers** in the AD-AS lab are teaching values (real GDP $100 billion per graph unit, unemployment 2
+  points per unit, the price level index 4 per unit, the wage 80 cents per step of SRAS); the queue is one person per
+  point of unemployment.
+- **Invented names** Tavria (the tav), Orvia, Kestan (the kes), Zelor, Pellar (the pel), Calvor, Ostrel (the ost) and
+  Varnia are the Policy chain's own (searched in `macroeconomics/data` and the tool models first).
+- **"Fed buys"** in the Multiplier lab's Money creation: the independent review (2026-12-23) judged it acceptable (the
+  AP® course teaches the Federal Reserve), so `tool-audit-2026-11` can close for this tool. The Policy chain's links say
+  "the central bank", and its ample-reserves link calls the policy rate "the overnight interbank rate" (was "the
+  federal funds rate", a US name in invented countries; review S4).
+- **Review fixes (2026-12-23)**: self-adjustment no longer uses nominal wage or expected-inflation shocks as causes
+  (review S5); Gaps in numbers ties cyclical unemployment to the output gap at 0.3 to 0.8 of the gap in percent (a
+  teaching rule loosely after Okun's, review S8); the self-adjust drill asks for the long-run price level against the
+  start (higher or lower after an AD shock, the same after an SRAS shock; review S10).
+
+## macro-lean2-v2: tools v2, Reserves lab, Forex lab, PPC and trade (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmacro-{reserves-lab,forex-lab,ppc-trade}-brief.md`).
+
+- **Reserves lab, the policy rate on the flat part.** Explore draws the policy rate equal to the IORB rate wherever
+  reserve supply sits in the flat part (the AP® graph). In practice the federal funds rate trades a little below IORB,
+  inside the target range, with the ON RRP rate as its floor; "?" says the ON RRP rate is set below IORB as the floor for
+  lenders that cannot earn IORB and the discount rate above it. The drills' new number step asks for the new IORB rate
+  that moves the policy rate by a given amount (point for point).
+- **Reserves lab, teaching values.** Reserves $0.4 trillion per graph unit (ample at $1.6 trillion and up); the steep part
+  rises 1.5 points per unit; a bank loan (prime) rate 3 points above the policy rate. Limited reserves: $90 billion of
+  non-borrowed reserves, $10 billion borrowed at a 3.5% discount rate and $5 billion more per half point lower; the money
+  supply drawn as reserves ÷ the required ratio (the simple model's most: no excess reserves, no cash held), so a bond
+  trade of $X moves it by X ÷ ratio, the same figure as the multiplier drill.
+- **Reserves lab, drill situations as numbers.** The stance is told by unemployment against its natural rate (below:
+  inflationary gap, contractionary; above: recessionary, expansionary) with inflation beside it; no named country.
+- **Reserves lab, ratios.** The drills now use 5%, 10%, 20% and 25% (multipliers 20, 10, 5, 4); the multiplier kind
+  includes open market sales (the money supply can fall by up to X ÷ ratio).
+- **Forex lab, Explore's invented pair.** Valdor (the val) and Lumar (the lum), searched in `macroeconomics/data` and the
+  tool models first; the rate is a teaching curve (1 val = 1.20 lums at the start, 1.20 × e^(0.1 × (height − 5))), so the
+  board's two rates are exact inverses at every frame.
+- **Forex lab, the ships.** Exports and imports start at 10 crates each way and follow the rate: × (1.20 ÷ rate)^1.6
+  for exports, its inverse for imports. When the change itself starts in trade (tastes, incomes, tourists, prices), it
+  plays in two labeled steps (owner log 2026-12-23, review M1): first the ship it acts on moves its way at the old rate
+  (30% more or less: Lumar's higher incomes take Valdor's exports from 10 to 13), then the rate's effect trims or adds to
+  that (13 → 12, imports 10 → 11). The appreciation trims the rise; it does not reverse it. Interest rate changes and
+  curve drags show the rate's effect alone, other things equal. The 30% and the 1.6 are teaching values.
+- **Forex lab, relative prices move both curves in Explore** ("prices rise faster in Valdor": demand for vals left and
+  supply right). The drills' shift kind names the actor and keys that one curve (`t4-one-curve-forex`), and since review
+  M2 also accepts both curves (the other side pushing the same way); the mirror step names whose change it asks about.
+- **Forex lab, balance of payments.** Current account + capital account + financial account = 0, the financial account
+  counted as net inflows (positive when foreigners buy more of its assets); the capital account is set at zero. Explore:
+  20 billion vals of capital per point of real-rate difference, and the current account falls by as much. The drill's
+  transactions: bonds, shares, a factory (direct investment), an office tower, a bank loan abroad in the financial account;
+  goods, tourism, shipping, royalties, interest and dividends (primary income), remittances and aid (transfers) in the
+  current account, each "money coming in" or "going out".
+- **PPC and trade, the island's workers.** The bowed PPC is ten line segments, one per worker (5 robots, or 4 to 18
+  pizzas each); its slope at each segment is that worker's opportunity cost, so the cost rises in steps rather than
+  smoothly. Better robot technology (6 robots a worker) pivots the curve out along the robot axis.
+- **PPC and trade, hours.** The input table uses 120 hours per country (hours per unit = 120 ÷ the most it can make), so
+  the output and input tables describe the same countries and give the same opportunity costs.
+- **PPC and trade, new drill steps.** Absolute advantage (more output, or fewer hours; "neither" when equal) and the gains
+  step (at the keyed terms the exporter gets q × the terms, more than the q × its own cost it could make alone, a point
+  outside its PPC).
+
+## macro-lean3-v2: tools v2, Indicators lab and Graph studio (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmacro-{indicators-lab,graph-studio}-brief.md`).
+
+- **Graph studio, a capital flow on either side of the currency market.** Real interest rates rising at home are keyed
+  as more demand for the home currency (foreign investors buy its bonds) and now also accept less supply of it (home
+  investors buy fewer foreign bonds); rates rising abroad are keyed as more supply and also accept less demand. Prices
+  rising faster at home are keyed as both shifts (demand left, supply right) and accept either alone; the quantity of
+  the currency is not graded then (it depends on the sizes). Before, home rates accepted only demand right. Review
+  (2026-12-23): both capital-flow shifts at once are accepted too (rates at home or abroad, and a budget deficit or
+  surplus on loanable funds as demand and supply together).
+- **Graph studio, long-run growth on AD-AS.** New technology and more labor and capital (and capital destroyed) are
+  drilled now, keyed as LRAS and SRAS shifting together; the scenario says the economy can produce more "at every price
+  level, today and at full employment" so the SRAS shift is stated. Review (2026-12-23): LRAS alone, the right way,
+  now earns the shift point too (as readers usually score growth), with a note that SRAS usually shifts with it; the
+  E2 and result steps then follow the keyed graph (both curves).
+- **Graph studio, the natural rate on the Phillips curves** stays out of the drills (LRPC alone or LRPC with SRPC are
+  both seen in textbooks).
+- **Graph studio, starting curves a step off the middle.** Drawn problems start their curves (D, S, MD, MS, DLF, SLF,
+  the currency's D and S) a whole step apart at random, and AD-AS and the Phillips curves move together so the economy
+  still starts at long-run equilibrium; the reserve market keeps its supply on the flat part.
+- **Graph studio, the result step's wording.** The four statements use one verb set per problem ("rises / falls / stays
+  the same", "increases / decreases / stays put", "goes up / goes down / is unchanged", "is higher / is lower / is the
+  same", "moves up / moves down / stays put") so no length rank finds the key; each axis's key value is in exactly two
+  of the four options.
+- **Graph studio, a PPC with its goods on the other axes** is graded as correct labels (a PPC is right either way); the
+  shift is unchanged (the PPC shifts out or in as a whole).
+- **Graph studio, no result step on the Phillips curves or where only one axis is graded** (review 2026-12-23):
+  an expectations shift always ends at the natural rate, so the result has two possible answers, and a two-curve
+  currency shift grades only the value (two answers): any wording leaves the key at 50%. E2 is still marked and graded.
+  The other graphs' result options are now the graph's own possible outcomes, and every draw or shift problem picks
+  its keyed answer first, so each comes up equally often.
+- **Indicators lab, what counts in GDP.** Options name the reason ("Not counted: a used good", "An import: in C or I,
+  then subtracted as M"); an import and "made in another country" are never offered together when either is the key,
+  nor a transfer and "a financial transaction" (some AP® texts file transfers as purely financial; review 2026-12-23).
+  A gift from a grandparent is a private transfer; a family buying a 1995 house from its owner is a used good (any
+  realtor's fee would count, the house does not); unsold output this year is inventory investment.
+- **Indicators lab, who counts.** A part-time worker who wants full-time work, and a graduate working below their
+  degree, are employed; seasonal unemployment is not used (textbooks file it differently).
+- **Indicators lab, real interest rates.** Real = nominal − inflation (the exam's formula, an approximation); the
+  Explore ruler and every drill use it exactly, so no dollar amounts are printed that would show the exact
+  (1 + i) ÷ (1 + π) difference.
+- **Indicators lab, teaching values.** A goods economy for real GDP (loaves at $2.00 to $2.60, bikes at $100 to $130,
+  2021 the base year; 2024 has nominal GDP up 5.4% and real GDP down 6.0%); one coin is $10 billion; the CPI basket is
+  the existing one (10 pizzas, 4 movie tickets, 20 gallons of gas).

@@ -3,7 +3,7 @@
  "slug": "scaling-drills",
  "kind": "skill",
  "topic": "math-proportional",
- "intro": "<p>How does one quantity change when another is doubled, tripled or halved? Pick a relation, drag the factor and see the change: the picture and the bars resize as you go. Then practice: functional-dependence questions from the units you have reached, unit checks in kg, m and s, and SI conversions.</p>",
+ "intro": "<p>How does one quantity change when another is doubled, tripled or halved? Drag the quantity in the picture and watch the result in the before and now strip: the now bar is made of before sized units, so the factor is seen. Then practice: functional-dependence questions from the units you have reached, unit checks in kg, m and s, and SI conversions.</p>",
  "howItWorksTitle": "Functional dependence in three steps",
  "howItWorks": "<ol><li><b>Find the power.</b> Write the relation and read the power of the variable that changes: K = ½mv² has v², so K ∝ v². A square root is a power of ½ (T = 2π√(L/g), so T ∝ √L); a variable in the denominator has a negative power (F<sub>g</sub> ∝ 1/r²).</li><li><b>Raise the factor to that power.</b> If v triples, K changes by 3² = 9. If L is 4 times as long, T changes by √4 = 2. If r doubles, F<sub>g</sub> changes by 1/2² = ¼.</li><li><b>Multiply independent changes.</b> Double m and triple v: K changes by 2 × 9 = 18.</li></ol><p>Unit checks: write every quantity in kg, m and s (N = kg·m/s², J = kg·m²/s², W = kg·m²/s³, Pa = kg/(m·s²)) and add the powers. Conversions: an area converts with the square of the length factor and a volume with its cube (1 m³ = 10⁶ cm³).</p><p>Factors count within about 1%; conversions within 0.6%.</p>",
  "contexts": [
@@ -18,7 +18,9 @@
     "dt",
     "dvdt",
     "rho",
-    "lw"
+    "lw",
+    "vt",
+    "ah"
    ],
    "convs": [
     "kmh",
@@ -61,7 +63,15 @@
     "vat"
    ],
    "exprs": [
-    "halfat2"
+    "halfat2",
+    "at",
+    "v2a",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "vt",
+    "ah"
    ]
   },
   {
@@ -88,7 +98,18 @@
     "newton"
    ],
    "exprs": [
-    "ma"
+    "ma",
+    "mg",
+    "fm",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "vt",
+    "ah",
+    "at",
+    "v2a"
    ]
   },
   {
@@ -115,7 +136,21 @@
     "spring"
    ],
    "exprs": [
-    "kx"
+    "kx",
+    "mgk",
+    "kxm",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm"
    ]
   },
   {
@@ -130,7 +165,23 @@
     "centripetal"
    ],
    "exprs": [
-    "v2r"
+    "v2r",
+    "mv2r",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "kx",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm"
    ]
   },
   {
@@ -145,7 +196,26 @@
     "ke"
    ],
    "exprs": [
-    "halfmv2"
+    "halfmv2",
+    "fd",
+    "sqrt2km",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "kx",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r"
    ]
   },
   {
@@ -162,7 +232,27 @@
    ],
    "exprs": [
     "mgh",
-    "halfkx2"
+    "halfkx2",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "kx",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km"
    ]
   },
   {
@@ -178,7 +268,31 @@
    ],
    "exprs": [
     "fv",
-    "wt"
+    "wt",
+    "pt",
+    "pv",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km"
    ]
   },
   {
@@ -193,7 +307,34 @@
     "momentum"
    ],
    "exprs": [
-    "mv"
+    "mv",
+    "pm",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv"
    ]
   },
   {
@@ -207,7 +348,37 @@
     "impulse"
    ],
    "exprs": [
-    "ft"
+    "ft",
+    "ftm",
+    "jt",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm"
    ]
   },
   {
@@ -233,7 +404,38 @@
     "inertia"
    ],
    "exprs": [
-    "mr2"
+    "mr2",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt"
    ]
   },
   {
@@ -241,10 +443,46 @@
    "topic": "rotational-kinetic-energy",
    "types": [
     "factor",
-    "combo"
+    "combo",
+    "units"
    ],
    "relations": [
     "rotke"
+   ],
+   "exprs": [
+    "iw2",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "mr2",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt"
    ]
   },
   {
@@ -272,7 +510,40 @@
    ],
    "exprs": [
     "pend",
-    "springT"
+    "springT",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "mr2",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt",
+    "iw2"
    ]
   },
   {
@@ -299,7 +570,43 @@
    ],
    "exprs": [
     "rhogh",
-    "fa"
+    "fa",
+    "pa",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "mr2",
+    "pend",
+    "springT",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt",
+    "iw2"
    ]
   },
   {
@@ -314,7 +621,47 @@
     "buoyant"
    ],
    "exprs": [
-    "rhovg"
+    "rhovg",
+    "mrho",
+    "rhov",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "mr2",
+    "pend",
+    "springT",
+    "rhogh",
+    "fa",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt",
+    "iw2",
+    "pa"
    ]
   },
   {
@@ -330,7 +677,49 @@
    ],
    "exprs": [
     "av",
-    "sqrt2gh"
+    "sqrt2gh",
+    "vdt",
+    "dt",
+    "dvdt",
+    "rho",
+    "lw",
+    "halfat2",
+    "ma",
+    "v2r",
+    "halfmv2",
+    "mgh",
+    "kx",
+    "halfkx2",
+    "fv",
+    "wt",
+    "mv",
+    "ft",
+    "mr2",
+    "pend",
+    "springT",
+    "rhogh",
+    "fa",
+    "rhovg",
+    "vt",
+    "ah",
+    "at",
+    "v2a",
+    "mg",
+    "fm",
+    "mgk",
+    "kxm",
+    "mv2r",
+    "fd",
+    "sqrt2km",
+    "pt",
+    "pv",
+    "pm",
+    "ftm",
+    "jt",
+    "iw2",
+    "pa",
+    "mrho",
+    "rhov"
    ]
   }
  ]

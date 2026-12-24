@@ -42,3 +42,82 @@
 .ls-root .cd-step.is-right.is-right input[type=text]{box-shadow:inset 0 0 0 2px var(--good-text);border-color:var(--good-text);}
 .hug-mr-ckd summary{cursor:pointer;font:700 13px/1.3 var(--font-ui);color:var(--muted);min-height:32px;display:flex;align-items:center;}
 .hug-mr-ckd[open] summary{margin-bottom:4px;}
+
+/* ===================================================== tools v2 Explore (.mrx-*), docs/tools-v2-aphug-map-reader-brief.md
+   One color per idea: the data blue to deep teal (classes light to dark, dots, circles, squares), what a map hides
+   and the stretched badges vermillion, true badges green, Greenland red, Africa blue, the route purple, equal ground
+   circles orange. Drawn at the page's pixel size, so text stays 12 to 14 px. */
+.mrx{--mr-paper:#F4F0E6;--mr-ink:#22201C;--mr-card:#FFFDF7;--mr-land:#EDE4CC;--mr-sea:#B9D7EA;--mr-river:#5E98C4;--mr-line:rgba(60,52,40,.45);
+  --mr-c0:#E3F1F2;--mr-c1:#9ED0D4;--mr-c2:#3F97A3;--mr-c3:#0E4E5A;--mr-data:#0E4E5A;--mr-hide:#B5451B;--mr-true:#2E7D32;--mr-green:#C8553D;--mr-afr:#2E6FAE;--mr-route:#7B3FA0;--mr-tis:#E3A33B;--mr-tisl:#8A5A12;
+  display:flex;flex-direction:column;gap:8px;--cz:var(--mr-card);}
+:root[data-theme="dark"] .mrx{--mr-paper:#1D2224;--mr-ink:#ECE8DE;--mr-card:#262B2D;--mr-land:#3A3528;--mr-sea:#1F4660;--mr-river:#5D9BC8;--mr-line:rgba(230,222,205,.38);
+  --mr-c0:#23393C;--mr-c1:#2F6F78;--mr-c2:#55AEB9;--mr-c3:#B5E6EC;--mr-data:#8FD3DC;--mr-hide:#FF9A6B;--mr-true:#7ED38A;--mr-green:#F08A70;--mr-afr:#79AEE6;--mr-route:#D29BF2;--mr-tis:#E9B456;--mr-tisl:#F4D290;}
+.mrx-scene{position:relative;flex:none;width:100%;min-height:430px;border-radius:14px;overflow:hidden;background:var(--mr-paper);color:var(--mr-ink);}
+.mrx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.mrx-svg text{font-family:var(--font-ui);font-weight:800;fill:var(--mr-ink);}
+.mrx-load{position:absolute;left:16px;top:12px;margin:0;font:700 14px var(--font-ui);color:var(--mr-ink);}
+.mrx-fade{position:absolute;inset:0;pointer-events:none;background:var(--mr-paper);opacity:0;}
+.mrx-fade.is-on{animation:mrx-fade .3s ease-out;}
+@keyframes mrx-fade{from{opacity:.8}to{opacity:0}}
+.mrx-paper{fill:var(--mr-paper);}
+.mrx-sea{fill:var(--mr-sea);} .mrx-lake{fill:var(--mr-sea);}
+.mrx-nbr{fill:none;stroke:var(--mr-line);stroke-width:1.2;vector-effect:non-scaling-stroke;}
+.mrx-prov path{fill:var(--mr-land);stroke:var(--mr-line);stroke-width:1.1;vector-effect:non-scaling-stroke;}
+.mrx-river{fill:none;stroke:var(--mr-river);stroke-width:2.2;vector-effect:non-scaling-stroke;}
+.mrx-star{fill:#D9A21B;stroke:color-mix(in srgb,var(--mr-ink) 70%,transparent);stroke-width:1;}
+.mrx-ch{stroke:var(--mr-line);stroke-width:1.1;vector-effect:non-scaling-stroke;transition:fill .35s ease;}
+.mrx-ch.c0{fill:var(--mr-c0);} .mrx-ch.c1{fill:var(--mr-c1);} .mrx-ch.c2{fill:var(--mr-c2);} .mrx-ch.c3{fill:var(--mr-c3);}
+.mrx-dot{fill:var(--mr-data);}
+.mrx-sym{fill:color-mix(in srgb,var(--mr-data) 55%,transparent);stroke:var(--mr-data);stroke-width:1.6;}
+.mrx-iso{fill:none;stroke:var(--mr-hide);stroke-width:2.2;}
+.mrx-sheet{fill:var(--mr-paper);stroke:var(--mr-line);stroke-width:1;}
+.mrx-sq{fill:color-mix(in srgb,var(--mr-data) 60%,var(--mr-card));stroke:var(--mr-data);stroke-width:1.6;}
+.mrx-sw{stroke:var(--mr-line);stroke-width:1;} .mrx-swe{fill:var(--mr-land);stroke:var(--mr-ink);stroke-width:1.4;}
+.mrx-legt{font-weight:900 !important;} .mrx-legi{font-weight:700 !important;}
+.mrx-cards{position:absolute;inset:0;pointer-events:none;}
+.mrx-card{position:absolute;pointer-events:auto;border:0;background:transparent;border-radius:12px;cursor:pointer;padding:0;}
+.mrx-card:focus-visible,.mrx-togs button:focus-visible{outline:3px solid var(--mr-data);outline-offset:2px;}
+.mrx-cards[hidden],.mrx-togs[hidden]{display:none;}
+.mrx-cardbg{fill:var(--mr-card);stroke:color-mix(in srgb,var(--mr-ink) 22%,transparent);stroke-width:1.5;}
+.mrx-cardg.is-sel .mrx-cardbg{stroke:var(--mr-data);stroke-width:3.5;fill:color-mix(in srgb,var(--mr-data) 12%,var(--mr-card));}
+.mrx-cardl{font-weight:900 !important;}
+.mrx-art .a-land{fill:var(--mr-land);stroke:var(--mr-line);stroke-width:1.2;} .mrx-art .a-edge{fill:none;stroke:var(--mr-line);stroke-width:1.2;}
+.mrx-art .a-riv{fill:none;stroke:var(--mr-river);stroke-width:2;} .mrx-art .a-star{fill:#D9A21B;}
+.mrx-art .a-c0{fill:var(--mr-c0);} .mrx-art .a-c1{fill:var(--mr-c1);} .mrx-art .a-c2{fill:var(--mr-c2);} .mrx-art .a-c3{fill:var(--mr-c3);}
+.mrx-art .a-dot{fill:var(--mr-data);} .mrx-art .a-sym{fill:color-mix(in srgb,var(--mr-data) 55%,transparent);stroke:var(--mr-data);stroke-width:1.4;}
+.mrx-art .a-iso{fill:none;stroke:var(--mr-hide);stroke-width:1.8;} .mrx-art .a-sq{fill:color-mix(in srgb,var(--mr-data) 60%,var(--mr-card));stroke:var(--mr-data);stroke-width:1.4;}
+.mrx-art .a-sea{fill:var(--mr-sea);stroke:var(--mr-line);stroke-width:1.2;} .mrx-art .a-g{fill:none;stroke:color-mix(in srgb,var(--mr-ink) 35%,transparent);stroke-width:1;}
+.mrx-art .a-t{fill:var(--mr-tis);stroke:var(--mr-tisl);stroke-width:1;} .mrx-art .a-pole{fill:var(--mr-ink);}
+.mrx-pill rect{fill:var(--mr-card);stroke:var(--mr-ink);stroke-opacity:.45;stroke-width:1.6;} .mrx-pill text{font-weight:900 !important;}
+.mrx-pill.is-hide rect{stroke:var(--mr-hide);stroke-opacity:1;stroke-width:2.2;} .mrx-pill.is-hide text{fill:var(--mr-hide);}
+.mrx-pill.is-iso rect{stroke:var(--mr-hide);stroke-opacity:1;}
+.mrx-pill.is-green rect{stroke:var(--mr-green);stroke-opacity:1;stroke-width:2.2;} .mrx-pill.is-afr rect{stroke:var(--mr-afr);stroke-opacity:1;stroke-width:2.2;}
+.mrx-pill.is-route rect{stroke:var(--mr-route);stroke-opacity:1;}
+.mrx-ocean{fill:var(--mr-sea);opacity:.55;}
+.mrx-grat{fill:none;stroke:color-mix(in srgb,var(--mr-ink) 22%,transparent);stroke-width:.8;}
+.mrx-land{fill:var(--mr-land);stroke:var(--mr-line);stroke-width:.6;}
+.mrx-land.is-green{fill:color-mix(in srgb,var(--mr-green) 70%,var(--mr-land));stroke:var(--mr-green);}
+.mrx-land.is-afr{fill:color-mix(in srgb,var(--mr-afr) 45%,var(--mr-land));}
+.mrx-tis{fill:var(--mr-tis);fill-opacity:.6;stroke:var(--mr-tisl);stroke-width:1;}
+.mrx-route{fill:none;stroke:var(--mr-route);stroke-width:3;stroke-linecap:round;}
+.mrx-ends circle{fill:var(--mr-route);stroke:var(--mr-card);stroke-width:1.5;}
+.mrx-badge rect{fill:var(--mr-card);stroke-width:2;} .mrx-badge.is-true rect{stroke:var(--mr-true);} .mrx-badge.is-off rect{stroke:var(--mr-hide);}
+.mrx-badge .mrx-bk{font-weight:900 !important;} .mrx-badge.is-true .mrx-bv{fill:var(--mr-true);} .mrx-badge.is-off .mrx-bv{fill:var(--mr-hide);}
+.mrx-band{stroke:none !important;} .mrx-barline{fill:none;stroke:var(--mr-ink);stroke-opacity:.5;stroke-width:1.2;}
+.mrx-tick{stroke:var(--mr-ink);stroke-opacity:.7;stroke-width:1.4;} .mrx-tickd{fill:var(--mr-ink);}
+.mrx-togs{position:absolute;inset:0;pointer-events:none;}
+.mrx-togs button{position:absolute;pointer-events:auto;border:0;border-radius:999px;background:var(--mr-card);color:var(--mr-ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mr-ink) 30%,transparent);font:800 13px var(--font-ui);cursor:pointer;}
+.mrx-togs button[aria-pressed="true"]{background:var(--mr-hide);color:#fff;box-shadow:none;}
+.mrx .tk2-cause{--cz:var(--mr-card);}
+.mrx .tk2-cz.is-kind{--cz:color-mix(in srgb,var(--mr-data) 16%,var(--mr-card));--cz-ink:var(--mr-data);}
+.mrx .tk2-cz.is-show{--cz:color-mix(in srgb,var(--mr-true) 14%,var(--mr-card));--cz-ink:var(--mr-true);}
+.mrx .tk2-cz.is-hide{--cz:color-mix(in srgb,var(--mr-hide) 14%,var(--mr-card));--cz-ink:var(--mr-hide);}
+.mrx .tk2-cz.is-route{--cz:color-mix(in srgb,var(--mr-route) 14%,var(--mr-card));--cz-ink:var(--mr-route);}
+.mrx-ref h4{margin:14px 0 4px;font:800 15px var(--font-ui);}
+.mrx-ref ul{margin:0 0 6px;padding-left:20px;} .mrx-ref li{margin:3px 0;}
+.hug-mr-projfig svg{display:block;width:100%;height:auto;}
+.hug-mr-three{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.hug-mr-maptitle{margin:0 0 4px;font:900 15px var(--font-ui);color:var(--ink);}
+.mrx-cv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.mrx-scene .mrx-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.mrx-scene svg.mrx-kind{will-change:opacity;}

@@ -70,3 +70,66 @@
 .ls-phone .fl-g{height:100%;overflow:hidden;}
 .ls-phone .fl-fig[data-view="comp"] .fl-g .mic-gr-panels{display:flex;flex-direction:column;flex-wrap:nowrap;height:100%;align-items:center;gap:2px;}
 .ls-phone .fl-fig[data-view="comp"] .fl-g .mic-gr-panels > svg{flex:1 1 0;min-height:0;width:auto;max-width:100%;height:50%;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-apmicro-factor-lab-brief.md)
+   One color per idea: the wage (and W = MRC) teal, labor supply blue, labor demand the course ink, MRP and the bakery's
+   MRP column green, MFC orange, the minimum wage purple, the hire point and those hired the ink, job seekers amber,
+   the wage bill pale teal; least cost: labor green, capital (machines) blue, the best mix gold. */
+.flx{--flx-w:#0F766E;--flx-sl:#0B67A6;--flx-mrp:#2F7D32;--flx-mfc:#C0621B;--flx-mw:#6A3FA0;--flx-wait:#B5651D;--flx-l:#2F7D32;--flx-k:#0B67A6;--flx-best:#B7860B;}
+:root[data-theme="dark"] .flx{--flx-w:#6FD3C6;--flx-sl:#8CC8F2;--flx-mrp:#8BD48E;--flx-mfc:#F2A766;--flx-mw:#C9A9F0;--flx-wait:#F2B26B;--flx-l:#8BD48E;--flx-k:#8CC8F2;--flx-best:#E8C25A;}
+.flx{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.flx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.flx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.flx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.flx-fade.is-on{animation:flx-fade .32s ease-out;}
+@keyframes flx-fade{from{opacity:.55;}to{opacity:0;}}
+.flx .dw-axis{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.flx .dw-tick,.flx-tick{stroke:var(--ink);stroke-width:1.4;}
+.flx .dw-num,.flx .flx-num{fill:var(--muted);font-variant-numeric:tabular-nums;}
+.flx .dw-title{fill:var(--ink);font-weight:800;} .flx .flx-ptitle{fill:var(--ink);font-weight:900;}
+.flx text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.flx-dl{fill:none;stroke:var(--cink);stroke-width:3;stroke-linecap:round;} .flx-sl{fill:none;stroke:var(--flx-sl);stroke-width:3;stroke-linecap:round;}
+.flx-mrp{fill:none;stroke:var(--flx-mrp);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;} .flx-mfc{fill:none;stroke:var(--flx-mfc);stroke-width:3;stroke-linecap:round;}
+.flx-mrpd{fill:var(--paper);stroke:var(--flx-mrp);stroke-width:2;} .flx-mrpd.is-on{fill:var(--flx-mrp);}
+.flx-wcarry{fill:none;stroke:var(--flx-w);stroke-width:2.6;} .flx-mw{fill:none;stroke:var(--flx-mw);stroke-width:2.6;}
+.flx-guide{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.6;} .flx-lead{fill:none;stroke:var(--muted);stroke-width:1.1;}
+.flx-down{fill:none;stroke:var(--ink);stroke-width:1.8;} .flx-downh{fill:var(--ink);}
+.flx-dot{stroke:var(--paper);stroke-width:2;} .flx-dot.is-w{fill:var(--flx-w);} .flx-dot.is-hire{fill:var(--ink);} .flx-dot.is-mfc{fill:var(--flx-mfc);}
+.flx-comp{fill:var(--paper);stroke:var(--muted);stroke-width:2;}
+.flx-bill{fill:var(--flx-w);fill-opacity:.16;}
+.flx .flx-l{font-weight:900;} .flx .flx-l.is-d{fill:var(--cink);} .flx .flx-l.is-sl{fill:var(--flx-sl);} .flx .flx-l.is-mrp{fill:var(--flx-mrp);} .flx .flx-l.is-mfc{fill:var(--flx-mfc);}
+.flx .flx-l2{font-weight:800;fill:var(--ink);} .flx .flx-l2.is-w,.flx .flx-num.is-w{fill:var(--flx-w);} .flx .flx-l2.is-mfc,.flx .flx-num.is-mfc{fill:var(--flx-mfc);} .flx .flx-l2.is-mw{fill:var(--flx-mw);}
+.flx .flx-l2.is-muted,.flx .flx-num.is-muted{fill:var(--muted);} .flx .flx-l2.is-bill{fill:var(--flx-w);} .flx .flx-num.is-hire{fill:var(--ink);} .flx .flx-l2.is-cur{fill:var(--cink);}
+.flx .flx-num.is-k{fill:var(--flx-k);}
+/* scenes */
+.flx-sky.is-in{fill:color-mix(in srgb, #E8C9A0 26%, var(--paper));stroke:var(--line);} :root[data-theme="dark"] .flx-sky.is-in{fill:#2A231C;}
+.flx-sky.is-day{fill:color-mix(in srgb, #8EC3E6 24%, var(--paper));stroke:var(--line);} :root[data-theme="dark"] .flx-sky.is-day{fill:#1B2A3A;}
+.flx-floor{fill:#8C6E4E;} .flx-door{fill:#7A5A3A;stroke:#4E3B2E;stroke-width:1.2;}
+.flx-oven rect{fill:#9AA3AE;stroke:#5A6370;stroke-width:1;} .flx-oven .flx-ovw{fill:#3A3F48;} .flx-oven.is-on .flx-ovw{fill:#E0823A;}
+.flx-loaf{fill:#C98A4A;stroke:#6E4A2A;stroke-width:.8;}
+.flx-p{fill:var(--ink);} .flx-p.is-wait{fill:var(--flx-wait);} .flx-p.is-l{fill:var(--flx-l);}
+.flx .flx-st{fill:var(--ink);font-weight:800;} .flx .flx-st.is-w{fill:var(--flx-w);} .flx .flx-st.is-p{fill:var(--flx-mrp);} .flx .flx-st.is-muted{fill:var(--muted);}
+.flx .flx-st.is-hire{fill:var(--ink);} .flx .flx-st.is-wait{fill:var(--flx-wait);} .flx .flx-st.is-l{fill:var(--flx-l);} .flx .flx-st.is-k{fill:var(--flx-k);} .flx .flx-st.is-q{fill:var(--ink);}
+.flx .flx-st.is-mutedG{fill:var(--muted);}
+.flx .flx-th{fill:var(--muted);font-weight:900;} .flx .flx-td{fill:var(--ink);} .flx .flx-td.is-mrp{fill:var(--flx-mrp);}
+.flx-col{fill:var(--flx-mrp);fill-opacity:.14;stroke:var(--flx-mrp);stroke-width:1;}
+.flx-grass{fill:color-mix(in srgb, #7DB55A 40%, var(--paper));} :root[data-theme="dark"] .flx-grass{fill:#2B3E24;}
+.flx-millb{fill:#8C6E5A;stroke:#4E3B2E;stroke-width:1.2;} .flx-roof{fill:#6B5242;} .flx-fence{fill:none;stroke:#6E5A44;stroke-width:4;stroke-linecap:round;}
+.flx-stand,.flx-beam{fill:none;stroke:#6E5A44;stroke-width:4;stroke-linecap:round;} .flx-pivot{fill:#3A2E24;} .flx-string{fill:none;stroke:#8C7A5E;stroke-width:1.4;}
+:root[data-theme="dark"] .flx-stand,:root[data-theme="dark"] .flx-beam{stroke:#C3A27E;}
+.flx-pan{stroke-width:1.5;} .flx-pan.is-l{fill:var(--flx-l);stroke:var(--flx-l);fill-opacity:.35;} .flx-pan.is-k{fill:var(--flx-k);stroke:var(--flx-k);fill-opacity:.35;}
+.flx-bay{fill:color-mix(in srgb, #9AA3AE 30%, var(--paper));stroke:#5A6370;stroke-width:1;}
+.flx-mach rect{fill:var(--flx-k);fill-opacity:.85;} .flx-mach circle{fill:#E3F1FC;}
+.flx-car rect,.flx-car path{fill:#C2412D;} :root[data-theme="dark"] .flx-car rect,:root[data-theme="dark"] .flx-car path{fill:#F2927F;}
+.flx-qbar{fill:color-mix(in srgb, var(--ink) 20%, transparent);} .flx-qbar.is-best{fill:var(--flx-best);fill-opacity:.55;} .flx-qbar.is-cur{stroke:var(--cink);stroke-width:2.5;}
+.flx-rt{max-width:360px;}
+/* controls */
+.flx-reset{position:absolute;min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);font:800 12.5px var(--font-ui);cursor:pointer;}
+.flx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.flx .tk2-cz.is-w{--cz:var(--flx-w);--cz-ink:var(--flx-w);} .flx .tk2-cz.is-mrp,.flx .tk2-cz.is-eq{--cz:var(--flx-mrp);--cz-ink:var(--flx-mrp);} .flx .tk2-cz.is-mfc{--cz:var(--flx-mfc);--cz-ink:var(--flx-mfc);}
+.flx .tk2-cz.is-mw{--cz:var(--flx-mw);--cz-ink:var(--flx-mw);} .flx .tk2-cz.is-wait{--cz:var(--flx-wait);--cz-ink:var(--flx-wait);} .flx .tk2-cz.is-l{--cz:var(--flx-l);--cz-ink:var(--flx-l);} .flx .tk2-cz.is-k{--cz:var(--flx-k);--cz-ink:var(--flx-k);}
+.flx .tk2-cz.is-hire,.flx .tk2-cz.is-q{--cz:var(--ink);--cz-ink:var(--ink);} .flx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);border-style:solid;}
+.flx-lines{min-height:56px;}
+.flx-howref{margin:0 0 .6em;}
+@media (prefers-reduced-motion: reduce){.flx-fade.is-on{animation-duration:.2s;}}
+.flx-mwin{fill:#F3E6C8;stroke:#4E3B2E;stroke-width:1;}

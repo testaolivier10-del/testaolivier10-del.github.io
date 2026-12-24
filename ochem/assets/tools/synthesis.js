@@ -76,10 +76,19 @@
         if(!ok) continue;
       }
       if(m.after && !(prevSet && inter(prevSet, m.after).length)) continue;
+      if(!joinOk(m, e)) continue;
       if(m.p && set.indexOf(m.p) < 0 && set.indexOf('*') < 0) continue;
       return { i: i, m: m };
     }
     return { i: -1, m: { g: g, name: lc(node(g).name), text: node(g).short, generic: true } };
+  }
+
+  /* A step that fastens a second molecule on (`final`) makes the molecule an entry names in `join` or `via`, and
+     nothing else: propan-1-amine and CH₃COCl give N-propylacetamide, never the family's propanamide (review
+     ochem3, M3). An entry with `join` is only ever the product of those steps. */
+  function joinOk(m, e){
+    if(e && e.final) return inList(m.join, e) || inList(m.via, e);
+    return !(e && m.join);
   }
 
   function famOf(P, cc){ return P.fams[P.two && cc ? 1 : 0]; }
@@ -470,30 +479,79 @@
      A random start and target on one skeleton, 2 to 4 steps apart, kept only
      if the roadmap's router finds a route between the two groups AND the
      exact walk reaches the molecule. */
-  var FAM_LIST = Object.keys(SD.FAMILIES).map(function(k){ return SD.FAMILIES[k]; })
-    .filter(function(f){ return ['C3', 'C4', 'iC4', 'cyc', 'benz', 'PhEt'].indexOf(f.id) >= 0; });
+  /* Every skeleton the families describe, not the six the first version used: the generated pool is what makes
+     practice unlimited (docs/tools-v2-builder-brief.md, "Depth, not just breadth"), and each skeleton brings its
+     own chemistry (a ring has no room for a C≡C, a benzene ring has the EAS roads). */
+  var FAM_LIST = Object.keys(SD.FAMILIES).map(function(k){ return SD.FAMILIES[k]; });
+
+  /* The whole generated pool, worked out once and kept as SPECS: a problem is prepared from a spec only when it
+     is asked for. Every spec is proved on the roadmap's own router before it joins the pool, so every problem in
+     it has a route. */
+  var GEN = null;
+  function genPool(){
+    if(GEN) return GEN;
+    GEN = [];
+    FAM_LIST.forEach(function(fam){
+      var mols = fam.mols.filter(function(m){ return !m.via && !m.after && (m.f || m.text) && !/^an? /.test(m.name); });
+      mols.forEach(function(a){
+        mols.forEach(function(b){
+          if(a.g === b.g) return;
+          if(fam.mols.filter(function(m){ return m.g === b.g; }).length > 1 && !b.p) return;
+          var def = genDef(fam, a, b), P;
+          try{ P = prepare(def); }catch(err){ return; }
+          if(P.start.mol !== a || P.targetMol.m !== b) return;
+          var proof = R.routes(a.g, b.g, { skeleton: true, set: P.start.set, end: b.p ? [b.p] : null,
+            edgeOk: function(e){ return !P.ban[base(e.id)]; } });
+          if(!proof.shortest.length) return;
+          var d = dist(P, P.start);
+          if(d < 2 || d > 5) return;
+          GEN.push({ fam: fam.id, a: fam.mols.indexOf(a), b: fam.mols.indexOf(b), steps: d });
+        });
+      });
+    });
+    return GEN;
+  }
+  function genDef(fam, a, b){
+    return { id: 'r~' + fam.id + '~' + a.g + (a.p ? '.' + a.p : '') + '~' + b.g + (b.p ? '.' + b.p : ''), fam: fam,
+      start: { g: a.g, p: a.p }, target: { g: b.g, p: b.p }, random: true };
+  }
+  function genProblem(spec){
+    var fam = SD.FAMILIES[spec.fam];
+    if(!fam) return null;
+    var P = prepare(genDef(fam, fam.mols[spec.a], fam.mols[spec.b]));
+    P.gen = true;
+    return P;
+  }
 
   function randomProblem(rand, okFn){
     rand = rand || Math.random;
+    var pool = genPool();
     for(var tries = 0; tries < 400; tries++){
-      var fam = FAM_LIST[Math.floor(rand() * FAM_LIST.length)];
-      var mols = fam.mols.filter(function(m){ return !m.via && !m.after && (m.f || m.text) && !/^an? /.test(m.name); });
-      var a = mols[Math.floor(rand() * mols.length)], b = mols[Math.floor(rand() * mols.length)];
-      if(!a || !b || a.g === b.g) continue;
-      if(fam.mols.filter(function(m){ return m.g === b.g; }).length > 1 && !b.p) continue;
-      var def = { id: 'r-' + fam.id + '-' + a.g + (a.p ? '.' + a.p : '') + '-' + b.g + (b.p ? '.' + b.p : ''), fam: fam,
-        start: { g: a.g, p: a.p }, target: { g: b.g, p: b.p }, random: true };
-      var P = prepare(def);
-      if(P.start.mol !== a || P.targetMol.m !== b) continue;
-      var proof = R.routes(a.g, b.g, { skeleton: true, set: P.start.set, end: b.p ? [b.p] : null,
-        edgeOk: function(e){ return !P.ban[base(e.id)]; } });
-      if(!proof.shortest.length) continue;
-      var d = dist(P, P.start);
-      if(d < 2 || d > 4) continue;
+      var P = genProblem(pool[Math.floor(rand() * pool.length)]);
+      if(!P) continue;
       if(okFn && !okFn(P)) continue;
       return P;
     }
     return null;
+  }
+
+  /* ---- "Which order?" -----------------------------------------------------
+     Order is where a real synthesis goes wrong, so it gets its own practice: two reagents that both work in either
+     order, where only one order makes the target, for a reason the course teaches (which group directs the next
+     one). The problems are synthesis-order.js; the wrong order is drawn step by step, so a wrong pick sees what it
+     really made (review ochem3, should fix 2: the old pool only asked which reagent reacts at all). */
+  var ORDER = null;
+  function orderPool(){
+    if(ORDER) return ORDER;
+    var list = window.OchemSynthesisOrder || [];
+    ORDER = list.map(function(p, i){ return { o: i, id: p.id }; });
+    return ORDER;
+  }
+  function orderProblem(spec){
+    var p = (window.OchemSynthesisOrder || [])[spec.o];
+    if(!p) return null;
+    return { id: p.id, start: p.start, target: p.target, why: p.why,
+      first: { e: p.first, next: { mol: p.mid } }, second: { e: p.second, next: { mol: p.wmid } }, wrong: { mid: p.wmid, end: p.wend } };
   }
 
   /* The topics a problem's shortest route teaches, and the latest chapter
@@ -509,6 +567,7 @@
 
   window.OchemSynthesisEngine = {
     prepare: prepare, apply: apply, judge: judge, dist: dist, shortest: shortest, isGoal: isGoal,
+    genPool: genPool, genProblem: genProblem, orderPool: orderPool, orderProblem: orderProblem,
     choices: choices, movesFrom: movesFrom, forwardGraph: forwardGraph, backDist: backDist,
     backJudge: backJudge, backChoices: backChoices, randomProblem: randomProblem, topicsOf: topicsOf,
     rxText: rxText, base: base, lookup: lookup
@@ -590,7 +649,14 @@
   }
 
   var drawCache = {};
+  /* Two structures when the name is two molecules ("pentan-2-one and pentan-3-one (a mixture)"): both drawn,
+     side by side (review ochem3, M7). */
   function structSvg(m, label){
+    if(m && m.f2){
+      var a1 = structSvg({ f: m.f, stereo: m.stereo, name: m.name }, (label || m.name)),
+        a2 = structSvg({ f: m.f2, name: m.name }, (label || m.name));
+      return a1 && a2 ? '<span class="sy-mix">' + a1 + '<span class="sy-mix__and" aria-hidden="true">+</span>' + a2 + '</span>' : a1;
+    }
     if(!m || !m.f || !B || !MolR || !Chem) return '';
     var key = JSON.stringify(m.f) + '|' + (m.stereo || '');
     if(drawCache[key] === undefined){
@@ -891,7 +957,71 @@
   /* ---- Rendering ----------------------------------------------------------- */
 
   var studio = window.OchemStudio || null;
-  var el = {};
+  var Kit = window.OchemStudioKit, K2 = window.LevlKit2;
+  var el = {}, X = null, kitApi = null, docks = {}, stages = {}, chipHost = {};
+  function mkEl(tag, cls, html){ var d = document.createElement(tag); if(cls) d.className = cls; if(html != null) d.innerHTML = html; return d; }
+
+  /* What Explore (the bench, synthesis-explore.js) is given: it draws, this decides. Every bottle on its shelf
+     is a move the engine allows from the molecule in the last flask, and every molecule it draws is the one the
+     family says that group is on this skeleton. */
+  var BENCH = {}, BENCH_GOAL = {};
+  var FAM_START = ['alkene', 'alcohol-1', 'alcohol-2', 'alkane', 'halide-1', 'arene', 'alkylbenzene', 'alkyne', 'acid'];
+  function benchOf(famId){
+    if(BENCH[famId]) return BENCH[famId];
+    var fam = SD.FAMILIES[famId];
+    if(!fam) return null;
+    /* The bench opens on a molecule that something works on: the family's own `benchStart`, else the first group of
+       FAM_START with a drawn molecule and at least one move (pentane and hexane had none; recheck ochem3, N2). */
+    var order = (fam.benchStart ? [fam.benchStart] : []).concat(FAM_START)
+      .concat(fam.mols.map(function(m){ return m.g; }));
+    var P = null, first = null;
+    for(var i = 0; i < order.length; i++){
+      var g = order[i];
+      var mol = fam.mols.filter(function(m){ return m.g === g && m.f && !m.via && !m.after && !m.join; })[0];
+      if(!mol) continue;
+      var Q = prepare({ id: 'bench~' + famId, fam: fam, start: { g: g, p: mol.p }, target: { g: g, p: mol.p } });
+      if(!first) first = Q;
+      if(movesFrom(Q, Q.start).length){ P = Q; break; }
+    }
+    P = P || first;
+    BENCH[famId] = P;
+    return P;
+  }
+  // the one optional goal (flagship rule 10): a molecule two real steps from the bench's start, named not graded
+  function benchGoal(famId){
+    if(BENCH_GOAL[famId] !== undefined) return BENCH_GOAL[famId];
+    var P = benchOf(famId), out = null;
+    if(P){
+      var a = movesFrom(P, P.start)[0];
+      var b = a && movesFrom(P, a.next)[0];
+      if(b && !b.next.mol.generic && b.next.mol.name !== P.start.mol.name) out = { name: b.next.mol.name };
+    }
+    BENCH_GOAL[famId] = out;
+    return out;
+  }
+  var HELP = {
+    families: function(){
+      return Object.keys(SD.FAMILIES).map(function(k){ return SD.FAMILIES[k]; })
+        .filter(function(f){ return !!benchOf(f.id); })
+        .map(function(f){ return { id: f.id, name: f.name }; });
+    },
+    family: function(id){ return SD.FAMILIES[id]; },
+    bench: function(famId){ var P = benchOf(famId); return { start: P.start }; },
+    moves: function(famId, st){ return movesFrom(benchOf(famId), st); },
+    goal: benchGoal,
+    mol: function(m){ return m && m.f ? structSvg(m, m.name) : ''; },
+    rxText: rxText,
+    rxShort: function(e){ var t = rxText(e); return t.length > 26 ? t.slice(0, 25) + '…' : t; },
+    why: function(e){ return [e.regio, e.stereo, e.sub, e.note].filter(Boolean)[0] || ''; },
+    shortWhy: function(e){
+      var t = e.regio || e.stereo || '';
+      if(!t) return '';
+      var head = String(t).split(/[:.;]/)[0].trim();
+      if(head.length > 26) head = head.slice(0, 25).replace(/[,\s]+$/, '') + '…';
+      return head;
+    },
+    lc: lc
+  };
 
   function build(){
     root.innerHTML =
@@ -907,16 +1037,53 @@
       '<div class="sy-why" id="syWhy"></div>' +
       '<div class="sy-probs" id="syProbs"></div>';
     ['Stage', 'Dock', 'Ask', 'Tiles', 'Note', 'Acts', 'Why', 'Probs'].forEach(function(k){ el[k] = document.getElementById('sy' + k); });
-    if(studio){
+    if(studio && Kit && Kit.kit2 && K2 && window.OchemSynthesisExplore){
+      /* Tools v2 (docs/tools-v2-ochem-synthesis-brief.md). Explore is the bench in synthesis-explore.js; Test
+         yourself keeps Forward and Backward exactly as they were (same ids, same records, same reasoning), adds
+         Which order?, and ends with the page's quiz. The old mode switch is gone: the parts dropdown picks. */
       studio.root.classList.add('sy-ls');
-      studio.modes({ items: [{ value: 'fwd', label: 'Forward' }, { value: 'back', label: 'Backward' }], value: S.mode,
-        onChange: function(v){ if(v !== S.mode){ setProblem(S.P, v); render(); sync(); } } });
+      X = window.OchemSynthesisExplore(K2, HELP);
+      // one dock, moved into whichever part is showing (so every id and listener in it keeps working)
+      ['fwd', 'back'].forEach(function(k){ docks[k] = mkEl('div', 'sy2-dock'); });
+      docks.order = mkEl('div', 'sy2-dock');
+      stages.order = mkEl('div', 'sy2-qstage');
+      X.test.appendChild(el.Stage);
+      X.test.appendChild(stages.order);
+      studio.add('why', el.Why, { mode: 'quiz' });
+      var ref = mkEl('div', 'sy2-refbox');
+      ref.appendChild(el.Probs);
+      studio.add('details', ref);
+      buildOrderDock();
+      kitApi = Kit.kit2({
+        stage: X.stage, ref: ref,
+        parts: [
+          { value: 'fwd', label: 'Forward', dock: docks.fwd, task: function(){ return syTask('fwd'); } },
+          { value: 'back', label: 'Backward', dock: docks.back, task: function(){ return syTask('back'); } },
+          { value: 'order', label: 'Which order?', dock: docks.order, task: function(){ return orderTask(); } }],
+        check: { label: 'Quiz: 5 questions', task: { kicker: 'Test yourself', title: 'Quiz: 5 questions',
+          todo: 'Pick the best first step of a route.' } },
+        onShow: function(mode, part){
+          var q = mode === 'quiz';
+          X.show(mode, part);
+          el.Stage.hidden = !(q && (part === 'fwd' || part === 'back'));
+          stages.order.hidden = !(q && part === 'order');
+          if(q && (part === 'fwd' || part === 'back')){
+            if(docks[part] && el.Dock.parentNode !== docks[part]) docks[part].appendChild(el.Dock);
+            if(part !== S.mode){ setProblem(S.P, part); }
+            render();
+          }
+          if(q && part === 'order'){ if(!ORD.q) newOrder(); else renderOrder(); }
+          if(stdPick && stdPick.el) stdPick.el.hidden = !(q && (part === 'fwd' || part === 'back'));
+          if(!q) el.Why.innerHTML = '';
+          sync();
+        }
+      });
+      root.hidden = true;
+    } else if(studio){
       studio.add('stage', el.Stage);
       studio.add('dock', el.Dock);
       studio.add('why', el.Why);
       studio.add('details', el.Probs);
-      // The problem list first in its sheet, above Check yourself and Keep going.
-      if(el.Probs.parentNode) el.Probs.parentNode.insertBefore(el.Probs, el.Probs.parentNode.firstChild);
       root.hidden = true;
     } else {
       root.insertAdjacentHTML('afterbegin', '<div class="tseg sy-seg" role="group" aria-label="Direction"><button type="button" data-m="fwd">Forward</button><button type="button" data-m="back">Backward</button></div>');
@@ -960,8 +1127,11 @@
   }
 
   function sync(){
-    if(!window.OchemToolState || !S.P) return;
-    window.OchemToolState.write({ p: S.P.id, m: S.mode === 'back' ? 'back' : null });
+    if(!window.OchemToolState) return;
+    var part = kitApi && kitApi.mode() === 'quiz' ? kitApi.part() : null;
+    if(part === 'order'){ window.OchemToolState.write({ p: null, m: 'order' }); return; }
+    if(!part || !S.P){ window.OchemToolState.write({ p: null, m: null }); return; }
+    window.OchemToolState.write({ p: S.P.id, m: part === 'back' ? 'back' : null });
   }
 
   function trailHtml(){
@@ -1134,50 +1304,153 @@
         '<button type="button" class="btn-press" data-random="1">Random route</button></div>';
   }
 
+  function syTask(mode){
+    var P = S.P;
+    if(!P) return { kicker: 'Test yourself', title: 'Forward', todo: 'Pick a problem.' };
+    var n = 'Problem ' + (P.n || '');
+    if(mode === 'fwd'){
+      if(S.done) return { kicker: 'Test yourself', count: n, title: 'Made it.', tone: 'good',
+        todo: P.targetMol.m.name + ' in ' + plural(S.steps.length, 'step') + '.' };
+      if(S.dead) return { kicker: 'Test yourself', count: n, title: 'Dead end.', tone: 'bad', todo: S.dead.text };
+      return { kicker: 'Test yourself', count: n, title: 'Make ' + P.targetMol.m.name + ' from ' + P.start.mol.name,
+        todo: S.steps.length ? 'Step ' + (S.steps.length + 1) + ': pick the next reagents.' : 'Pick the reagents for the first step.' };
+    }
+    if(S.bdone) return { kicker: 'Test yourself', count: n, title: 'Back to the start.', tone: 'good',
+      todo: 'Explanation has the route read forward.' };
+    return { kicker: 'Test yourself', count: n, title: 'Work back from ' + P.targetMol.m.name + ' to ' + P.start.mol.name,
+      todo: 'Pick what the molecule on the right was made from.' };
+  }
   function caption(){
     if(!studio) return;
-    var P = S.P, cap, pills = [];
-    if(S.mode === 'fwd'){
-      if(S.done){ cap = '<b>Made it.</b> ' + esc(P.targetMol.m.name) + ' in ' + plural(S.steps.length, 'step') + '. Explanation has the route, step by step.'; pills.push({ html: 'Solved', tone: 'good' }); }
-      else if(S.dead){ cap = '<b>Dead end.</b> ' + esc(S.dead.text); pills.push({ html: 'Dead end', tone: 'bad' }); }
-      else {
-        cap = '<b>Make ' + esc(P.targetMol.m.name) + ' from ' + esc(P.start.mol.name) + '.</b> ' + (S.steps.length ? 'Step ' + (S.steps.length + 1) + ': pick the next reagents.' : 'Pick the reagents for the first step.');
-        pills.push({ html: plural(S.steps.length, 'step') + ' so far', tone: 'ghost' });
-      }
-    } else {
-      if(S.bdone){ cap = '<b>Back to the start.</b> Explanation has the route read forward.'; pills.push({ html: 'Solved', tone: 'good' }); }
-      else { cap = '<b>Work back from ' + esc(P.targetMol.m.name) + ' to ' + esc(P.start.mol.name) + '.</b> Pick what the molecule on the right was made from.'; pills.push({ html: 'Backward', tone: 'ghost' }); }
-    }
-    studio.caption(cap, S.mode);
-    studio.pills(pills, 'left', S.mode);
-    studio.pills(S.misses ? [{ html: S.misses + (S.misses === 1 ? ' miss' : ' misses'), tone: 'ghost' }] : [], 'right', S.mode);
+    if(kitApi){ studio.task(syTask(S.mode), 'quiz'); return; }
   }
 
   /* The standard frame (F1): the problem in one dropdown on the stage (by chapter; the Problems sheet keeps
      the chapter filter, the ticks and Random route), and the finished card after a solve. */
   var stdPick = null;
   function studioStd(){
-    if(!studio || !studio.picker) return;
+    if(!studio || !studio.picker || !S.P) return;
+    var mode = kitApi ? 'quiz' : S.mode;
+    if(kitApi && kitApi.part() !== 'fwd' && kitApi.part() !== 'back') return;
     var groups = [], d = load();
     pool().forEach(function(P){
       var g = groups.filter(function(x){ return x.ch === P.ch; })[0];
       if(!g){ g = { ch: P.ch, label: 'Chapter ' + P.ch, items: [] }; groups.push(g); }
       g.items.push({ value: P.id, label: P.start.mol.name + ' to ' + P.targetMol.m.name + (d.solved[P.id] ? ' ✓' : '') });
     });
-    if(!byId(S.P.id)) groups.unshift({ label: 'Random', items: [{ value: S.P.id, label: S.P.start.mol.name + ' to ' + S.P.targetMol.m.name }] });
+    if(!byId(S.P.id)) groups.unshift({ label: 'Made for you', items: [{ value: S.P.id, label: S.P.start.mol.name + ' to ' + S.P.targetMol.m.name }] });
     var o = { label: 'Problem', groups: groups, value: S.P.id, onChange: function(v){ var P = byId(v); if(P){ setProblem(P); render(); sync(); } } };
-    if(stdPick) stdPick.set(o); else stdPick = studio.picker(o);
-    var fin = S.mode === 'fwd' ? S.done : S.bdone, Kit = window.OchemStudioKit;
+    if(stdPick) stdPick.set(o); else stdPick = studio.picker(o, mode);
+    var fin = S.mode === 'fwd' ? S.done : S.bdone, Kit2 = window.OchemStudioKit;
     if(fin){
       var n = S.mode === 'fwd' ? S.steps.length : S.bsteps.length, best = dist(S.P, S.P.start);
-      studio.done({ kicker: 'Solved', title: esc(S.P.targetMol.m.name) + ' in ' + plural(n, 'step') + '.',
+      studio.done({ kicker: 'Test yourself', count: 'Problem ' + (S.P.n || ''), title: S.P.targetMol.m.name + ' in ' + plural(n, 'step') + '.',
         text: (n === best ? 'That is the shortest route.' : 'The shortest route takes ' + plural(best, 'step') + '; the full explanation has it.') +
           (S.misses ? ' ' + S.misses + (S.misses === 1 ? ' miss' : ' misses') + ' on the way.' : ' No misses.'),
         next: { label: 'Next problem', onClick: nextProblem },
-        links: (S.mode === 'fwd' ? [{ label: 'Solve it backward', onClick: function(){ setProblem(S.P, 'back'); studio.mode('back'); render(); sync(); } }] : [])
-          .concat([{ label: 'All problems', open: 'details' }]).concat(Kit ? Kit.extras() : [])
-      }, S.mode);
-    } else studio.done(false, S.mode);
+        links: (S.mode === 'fwd' ? [{ label: 'Solve it backward', onClick: function(){ setProblem(S.P, 'back'); if(kitApi) kitApi.go('quiz', 'back'); else studio.mode('back'); render(); sync(); } }] : [])
+          .concat([{ label: 'All problems', open: 'details' }]).concat(Kit2 ? Kit2.extras({ rounds: 5 }) : [])
+      }, mode);
+    } else studio.done(false, mode);
+  }
+
+  /* ---- Which order? (generated) ------------------------------------------------------------------------
+     A two step route whose steps cannot be swapped: which reagent goes first? A wrong pick is told what that
+     reagent really does to the starting molecule, in the engine's own words. */
+  var ORD = { q: null, got: null, n: 0, deck: [] };
+  function newOrder(){
+    var pool2 = orderPool();
+    if(!pool2.length) return;
+    if(!ORD.deck.length){ ORD.deck = pool2.slice(); for(var i = ORD.deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = ORD.deck[i]; ORD.deck[i] = ORD.deck[j]; ORD.deck[j] = t; } }
+    var q = null, guard = 0;
+    while(!q && guard++ < 30 && ORD.deck.length) q = orderProblem(ORD.deck.shift());
+    if(!q) return;
+    ORD.q = q; ORD.got = null; ORD.n++;
+    ORD.shown = Math.random() < 0.5 ? [q.first, q.second] : [q.second, q.first];
+    renderOrder();
+  }
+  function orderTask(){
+    if(!ORD.q) return { kicker: 'Test yourself', title: 'Which order?', todo: 'Press New problem to start.' };
+    var q = ORD.q;
+    if(!ORD.got) return { kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: 'Which reagent goes first?',
+      todo: 'Both reagents work on ' + q.start.name + ', in either order. Only one order makes ' + q.target.name + '.' };
+    return { kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: ORD.got.ok ? 'Right.' : 'Not this time.',
+      tone: ORD.got.ok ? 'good' : 'bad', todo: rxText(q.first.e) + ' goes first.' };
+  }
+  function oMol(m, label){
+    return '<div class="sy2-q__m">' + (structSvg(m, m.name) || '<span class="tformula">' + esc(m.text || '') + '</span>') +
+      '<span class="sy2-q__nm">' + (label ? '<span class="sy2-q__k">' + esc(label) + '</span> ' : '') + esc(m.name) + '</span></div>';
+  }
+  // a step's reagents on one numbered arrow: "1. KMnO₄, HO⁻, heat; then H₃O⁺", never "1. 1. …"
+  function oneRx(e){ return undash(e.rx.join('; then ')); }
+  function oArrow(t){
+    return '<div class="sy2-q__arrow"><span class="sy2-q__rx">' + t + '</span>' +
+      '<svg viewBox="0 0 80 14" aria-hidden="true"><path d="M2 7h72M68 2.5 76 7l-8 4.5"/></svg></div>';
+  }
+  /* Before the pick: the start, "1. ? 2. ?", the target. After it: both orders, each drawn step by step, the one
+     that works first (review ochem3, should fix 8: no empty panel, and the step-1 molecule of BOTH orders). */
+  function renderOrder(){
+    var q = ORD.q;
+    if(!q || !stages.order) return;
+    var got = ORD.got;
+    var html = '<div class="sy2-q' + (got ? ' is-done' : '') + '"><div class="sy2-q__row">' + oMol(q.start, 'Start:') + oArrow('1. ? &nbsp; 2. ?') + oMol(q.target, 'Make:') + '</div>';
+    if(got){
+      html += '<p class="sy2-q__h is-good">' + esc(rxText(q.first.e)) + ' first</p><div class="sy2-q__row is-made">' +
+        oArrow('1. ' + esc(oneRx(q.first.e))) + oMol(q.first.next.mol) + oArrow('2. ' + esc(oneRx(q.second.e))) + oMol(q.target) + '</div>' +
+        '<p class="sy2-q__h is-bad">' + esc(rxText(q.second.e)) + ' first</p><div class="sy2-q__row is-made is-wrongway">' +
+        oArrow('1. ' + esc(oneRx(q.second.e))) + oMol(q.wrong.mid) + oArrow('2. ' + esc(oneRx(q.first.e))) + oMol(q.wrong.end) + '</div>';
+    }
+    stages.order.innerHTML = html + '</div>';
+    var host = chipHost.order;
+    host.innerHTML = '';
+    ORD.shown.forEach(function(st){
+      var right = st === q.first;
+      var b = mkEl('button', 'tchip sy2-choice' + (got ? (right ? ' is-right' : (got.e === st.e ? ' is-wrong' : '')) : ''));
+      b.type = 'button';
+      b.innerHTML = '<span class="rr-rx">' + esc(rxText(st.e)) + '</span>';
+      if(got) b.setAttribute('aria-disabled', 'true');
+      else b.addEventListener('click', function(){ answerOrder(st); });
+      host.appendChild(b);
+    });
+    if(studio){
+      studio.task(orderTask(), 'quiz');
+      if(got){
+        el.Why.innerHTML = orderWhy();
+        studio.done({ kicker: 'Test yourself', count: 'Problem ' + ORD.n, title: got.ok ? 'Right.' : 'Not this time.',
+          tone: got.ok ? 'good' : 'bad',
+          text: rxText(q.first.e) + ' first gives ' + q.first.next.mol.name + '; then ' + rxText(q.second.e) + ' gives ' + q.target.name + '. The other order makes ' + q.wrong.end.name + '.',
+          next: { label: 'Next problem', onClick: newOrder },
+          links: [{ label: 'Try this one again', onClick: function(){ ORD.got = null; renderOrder(); } }]
+            .concat(window.OchemStudioKit ? window.OchemStudioKit.extras({ topic: 'multistep-synthesis', rounds: 5 }) : []) }, 'quiz');
+      } else { el.Why.innerHTML = ''; studio.done(false, 'quiz'); }
+    }
+  }
+  function orderWhy(){
+    var q = ORD.q;
+    return '<div class="ls-sec"><p class="ls-h">Why the order matters</p><p>' + esc(q.why) + '</p></div>' +
+      '<div class="ls-sec"><p class="ls-h">The order that works</p><ol class="sy-steps">' +
+      stepCard(q.first.e, q.first.next.mol.name, 0) + stepCard(q.second.e, q.target.name, 1) + '</ol></div>' +
+      '<div class="ls-sec"><p class="ls-h">The other way round</p><p>' +
+      esc(rxText(q.second.e)) + ' on ' + esc(q.start.name) + ' gives ' + esc(q.wrong.mid.name) + '; then ' + esc(rxText(q.first.e)) +
+      ' gives ' + esc(q.wrong.end.name) + ', not ' + esc(q.target.name) + '.</p></div>';
+  }
+  function answerOrder(st){
+    if(ORD.got) return;
+    ORD.got = { e: st.e, ok: st === ORD.q.first };
+    notePick(st.e, ORD.got.ok);
+    if(window.HubProgress && window.HubProgress.recordActivity) window.HubProgress.recordActivity('ochem', 1);
+    renderOrder();
+  }
+  function buildOrderDock(){
+    chipHost.order = mkEl('div', 'tchips');
+    chipHost.order.setAttribute('role', 'group');
+    chipHost.order.setAttribute('aria-label', 'Which reagent goes first?');
+    docks.order.appendChild(chipHost.order);
+    var row = mkEl('div', 'trow ls-act');
+    var nb = mkEl('button', 'tchip'); nb.type = 'button'; nb.textContent = 'New problem';
+    nb.addEventListener('click', newOrder);
+    row.appendChild(nb);
+    docks.order.appendChild(row);
   }
 
   function render(moved){
@@ -1221,6 +1494,7 @@
   }
   window.OchemSynthesisEngine.reason = reason;
   window.OchemSynthesisEngine.structSvg = structSvg;
+  window.OchemSynthesisEngine.benchOf = benchOf;
 
   if(!live) return;
 
@@ -1233,7 +1507,16 @@
   }
   setProblem(first, q0.m === 'back' ? 'back' : 'fwd');
   build();
-  render();
+  if(X){
+    X.start(HELP.families()[0] && HELP.families()[0].id);
+    // a link opens the tool where it points; with no key, Explore
+    if(q0.m === 'order') kitApi.go('quiz', 'order');
+    else if(q0.p || q0.m === 'back') kitApi.go('quiz', q0.m === 'back' ? 'back' : 'fwd');
+    else render();
+    // the generated pools take a moment to prove: build them once the picture is up, not before it
+    setTimeout(function(){ try{ genPool(); }catch(e){} }, 900);
+  } else {
+    render();
+  }
   sync();
-  if(studio) studio.hint({ target: '#syTiles .sy-tile', text: S.mode === 'fwd' ? 'Pick a reagent' : 'Pick a precursor' });
 })();

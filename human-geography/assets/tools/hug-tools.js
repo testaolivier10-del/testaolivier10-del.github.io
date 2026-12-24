@@ -52,12 +52,12 @@
   /* The standard frame (docs/tools-frame-2026-11.md): each tool's one line in the bar (LEDE) and the question its
      Explore task asks (TASK). The shared lock screen reads the line too (LevlStudio.stdKit, tool-studio.js adopt). */
   var LEDE = {
-    "borders-lab": "See how boundaries form, how states are shaped, and the zones at sea.",
-    "city-lab": "See land use rings, city models, central places and rank size.",
+    "borders-lab": "Watch a border's history, a state's reach, the forces on it and the zones at sea.",
+    "city-lab": "Watch a city spread, read its census tracts, and see sprawl and neighborhood change.",
     "diffusion-lab": "Watch an idea spread and people move across Country A.",
     "frq-coach": "Practice writing what each task verb asks for.",
     "map-reader": "Read six kinds of maps and see what each one can hide.",
-    "model-studio": "See each model built one place at a time, then build it yourself.",
+    "model-studio": "See each model drawn, then a real place, then where it fails.",
     "population-lab": "Steer a country through the demographic transition.",
     "scale-lab": "See what changes with the scale of analysis, and what map scale means."
   },

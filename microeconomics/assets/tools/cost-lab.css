@@ -102,3 +102,58 @@
 /* On a phone the graph and the table stack (see firm-market.css; tools review 2026-11-10). */
 @media (max-width:640px){.cl-qfig{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;}.cl-qgraph{flex:0 0 auto;width:100%;max-width:100%;}.cl-qfig .cl-qtw{align-self:center;}}
 .cl-hire-row[hidden],.cl-sliders[hidden]{display:none;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-apmicro-cost-lab-brief.md)
+   One colour per curve everywhere (curve, dots, label, cause pill): MC red, ATC blue, AVC green, AFC grey, TC blue,
+   TVC green, TFC grey; marginal product (the racks, ΔQ) brown. */
+.clx{--clx-mc:#B23A2A;--clx-atc:#0B67A6;--clx-avc:#2F7D32;--clx-afc:#6B7480;--clx-mp:#8C5A2E;}
+:root[data-theme="dark"] .clx{--clx-mc:#F29A8A;--clx-atc:#8CC8F2;--clx-avc:#8BD48E;--clx-afc:#B7C2CC;--clx-mp:#E3B98A;}
+.clx{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.clx-scene{position:relative;width:100%;min-height:300px;}
+.clx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.clx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.clx-fade.is-on{animation:clx-fade .32s ease-out;}
+@keyframes clx-fade{from{opacity:.55;}to{opacity:0;}}
+.clx .dw-axis{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.clx .dw-tick{stroke:var(--ink);stroke-width:1.4;}
+.clx .dw-num{fill:var(--muted);font-variant-numeric:tabular-nums;}
+.clx .dw-title{fill:var(--ink);font-weight:800;}
+.clx text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.clx-c{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.clx-c.is-faint{opacity:.28;stroke-width:2.2;}
+.clx-c.is-old{opacity:.38;stroke-width:2.2;}
+.clx-c.is-mc{stroke:var(--clx-mc);} .clx-c.is-atc,.clx-c.is-tc{stroke:var(--clx-atc);} .clx-c.is-avc,.clx-c.is-tvc{stroke:var(--clx-avc);} .clx-c.is-afc,.clx-c.is-tfc{stroke:var(--clx-afc);}
+.clx-dot{stroke:var(--paper);stroke-width:1.8;}
+.clx-dot.is-mc{fill:var(--clx-mc);} .clx-dot.is-atc,.clx-dot.is-tc{fill:var(--clx-atc);} .clx-dot.is-avc,.clx-dot.is-tvc{fill:var(--clx-avc);} .clx-dot.is-afc{fill:var(--clx-afc);}
+.clx-min{fill:none;stroke:var(--ink);stroke-width:2;}
+.clx-step{fill:none;stroke:var(--clx-mp);stroke-width:2.6;}
+.clx .clx-l{font-weight:900;} .clx .clx-l.is-old{opacity:.65;}
+.clx .clx-l.is-mc,.clx .clx-l2.is-mc{fill:var(--clx-mc);} .clx .clx-l.is-atc,.clx .clx-l.is-tc,.clx .clx-l2.is-atc,.clx .clx-l2.is-tc{fill:var(--clx-atc);} .clx .clx-l.is-avc,.clx .clx-l.is-tvc,.clx .clx-l2.is-avc{fill:var(--clx-avc);} .clx .clx-l.is-afc,.clx .clx-l.is-tfc{fill:var(--clx-afc);}
+.clx .clx-l2{font-weight:800;} .clx .clx-l2.is-mp{fill:var(--clx-mp);}
+.clx-card{fill:var(--white);stroke:var(--line);stroke-width:1.5;}
+.clx .clx-ct{fill:var(--ink);stroke:var(--white);font-variant-numeric:tabular-nums;} .clx .clx-ct.is-mc{fill:var(--clx-mc);} .clx .clx-ct.is-tc{fill:var(--clx-atc);}
+.clx .clx-tick{fill:var(--muted);font-weight:800;}
+/* the bakery */
+.clx-wall{fill:color-mix(in srgb, #E9D8C2 55%, var(--paper));stroke:var(--line);stroke-width:1.2;}
+:root[data-theme="dark"] .clx-wall{fill:#3A3128;}
+.clx-floor{fill:color-mix(in srgb, #9A7A5A 45%, var(--paper));}
+:root[data-theme="dark"] .clx-floor{fill:#4A3A2C;}
+.clx-door{fill:#8C6E4E;stroke:#5E4A34;stroke-width:1.2;} .clx-knob{fill:#E8C45A;}
+.clx-oven{fill:#6E6158;stroke:#3E3530;stroke-width:1.5;} .clx-ovdoor{fill:#2E2A28;} .clx-fire{fill:#F08A2E;} .clx-flue{fill:#6E6158;}
+.clx .clx-ovt{fill:#F6E7C9;stroke:#3E3530;font-weight:900;}
+.clx-lp-bg{fill:#F3E3C4;} .clx-lp{fill:#C98A4A;stroke:#8C5A2E;stroke-width:.6;} .clx-lp-cut{stroke:#F3E3C4;stroke-width:.7;fill:none;}
+.clx-rackf{fill:none;stroke:#6E4A2A;stroke-width:1.4;}
+.clx .clx-mp{fill:var(--clx-mp);font-weight:900;} .clx .clx-mp.is-last{fill:var(--ink);}
+.clx-baker .clx-head{fill:#C99A72;} .clx-baker .clx-hat{fill:#fff;stroke:#9A8A7A;stroke-width:1;} .clx-baker .clx-body{fill:#3B4A5A;} .clx-baker .clx-apron{fill:#fff;}
+.clx-baker.is-last .clx-body{fill:var(--cink);}
+.clx-sign{fill:var(--white);stroke:var(--clx-atc);stroke-width:2;}
+.clx .clx-signt{fill:var(--clx-atc);} .clx .clx-signt.is-flour{fill:var(--clx-mc);}
+.clx-sack{fill:color-mix(in srgb, #E9D8C2 40%, var(--paper));stroke:var(--line);stroke-width:1;} .clx-sack.is-on{fill:#F2E6CF;stroke:var(--clx-mc);stroke-width:1.6;}
+.clx-reset{position:absolute;min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--muted);font:800 12.5px var(--font-ui);cursor:pointer;}
+.clx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.clx .tk2-cz.is-mc{--cz:var(--clx-mc);--cz-ink:var(--clx-mc);} .clx .tk2-cz.is-atc,.clx .tk2-cz.is-tc{--cz:var(--clx-atc);--cz-ink:var(--clx-atc);} .clx .tk2-cz.is-avc{--cz:var(--clx-avc);--cz-ink:var(--clx-avc);} .clx .tk2-cz.is-mp{--cz:var(--clx-mp);--cz-ink:var(--clx-mp);}
+.clx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);border-style:solid;}
+.clx-lines{min-height:56px;}
+.clx-howref{margin:0 0 .6em;}
+.clx-table td,.clx-table th{font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion: reduce){.clx-fade.is-on{animation-duration:.2s;}}

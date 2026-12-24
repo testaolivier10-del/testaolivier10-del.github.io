@@ -8,8 +8,71 @@
    is unbiased, reproducible from its seed, and fixes alleles sooner in small
    populations; a bottleneck shrinks the population only while it lasts.
    Every number in the stimulus tables (seeded runs included) and the numeric
-   answer is recomputed from the model. */
-import { runtime, base, question, frq } from './_shared.mjs';
+   answer is recomputed from the model.
+   Tools v2 (2026-12-22, docs/tools-v2-bio-hardy-weinberg-drift-brief.md): Predict the population (kind hwd), every
+   context drawn 300 times, every key recomputed here from its own formula (not the page's solver), with floors on
+   distinct problems and distinct answers per kind; Explore's words block. */
+import { runtime, base, question, frq, topicOk } from './_shared.mjs';
+
+/* Floors (300 draws a context, 2026-12-22). force: 18 scenes, each with its own second question in a new order. */
+export const FLOORS = {
+  problems: { sel: 200, flow: 250, mate: 180, het: 120, found: 120, force: 100 },
+  answers: { sel: 120, flow: 250, mate: 100, het: 30, found: 50, force: 15 }
+};
+const WHAT = { 'Genetic drift': 0, 'Natural selection': 1, 'Gene flow': 2, 'Non-random mating': 3, 'Mutation': 4 };
+/* every force has at least two scenes whose second part asks something different (2026-12-22) */
+/* Each draw's keys, recomputed by hand: one generation of selection from p², 2pq, q²; the island model; the
+   inbreeding genotypes; q* = s / (s + t); (1 − q)^(2n). */
+export function checkPractice(data, n, map) {
+  const { M, P } = runtime(), errs = [], seen = {}, ans = {}, near = (a, b, t) => Math.abs(a - b) <= t;
+  const ids = new Set(), pos = {};
+  for (const c of (data.practice && data.practice.contexts) || []) {
+    if (!c.id || ids.has(c.id)) errs.push(`practice ${c.id}: missing or duplicate id`); ids.add(c.id);
+    if (map !== undefined && !topicOk(c.topic, map)) errs.push(`practice ${c.id}: unknown topic`);
+    for (let s = 1; s <= n; s++) {
+      const x = P.generate.hwd(M.rng(s * 7919 + c.id.length), c), sol = P.solve.hwd(x), pt = sol.parts, w = `practice ${c.id} draw ${s}`;
+      if (/\{\w+\}/.test(x.text)) errs.push(`${w}: a {placeholder} was left unfilled`);
+      const key = pt.map(q => q.type === 'num' ? q.answer : q.correct);
+      if (x.ask === 'sel') {
+        const p = x.p, q = 1 - p, wv = x.wv, mean = p * p * wv[0] + 2 * p * q * wv[1] + q * q * wv[2], q1 = (p * q * wv[1] + q * q * wv[2]) / mean;
+        if (!near(pt[0].answer, q1, 0.0006)) errs.push(`${w}: q′ ${pt[0].answer}, by hand ${q1.toFixed(4)}`);
+        const dir = q1 < q - 1e-9 ? 1 : q1 > q + 1e-9 ? 0 : 2;
+        if (pt[1].correct !== dir) errs.push(`${w}: the direction key is wrong`);
+        if (x.rec ? !(wv[2] < 1 && wv[0] === 1) : !(wv[0] < 1 && wv[0] === wv[1])) errs.push(`${w}: the fitnesses do not match the phenotype selected against`);
+      } else if (x.ask === 'flow') {
+        const p1 = (1 - x.m) * x.p + x.m * x.pm, pt2 = x.pm + (x.p - x.pm) * Math.pow(1 - x.m, x.t);
+        if (!near(pt[0].answer, p1, 0.0006) || !near(pt[1].answer, pt2, 0.0006)) errs.push(`${w}: gene flow keys ${key}, by hand ${p1.toFixed(4)}, ${pt2.toFixed(4)}`);
+      } else if (x.ask === 'mate') {
+        const q = 1 - x.p, het = 2 * x.p * q * (1 - x.F), AA = x.p * x.p * (1 - x.F) + x.p * x.F;
+        if (!near(pt[0].answer, het, 0.0006) || !near(pt[1].answer, AA, 0.0006) || pt[2].correct !== 2) errs.push(`${w}: inbreeding keys ${key}`);
+      } else if (x.ask === 'het') {
+        const qs = x.s / (x.s + x.t);
+        if (!near(pt[0].answer, qs, 0.0006) || pt[1].correct !== 0) errs.push(`${w}: heterozygote advantage keys ${key}, by hand ${qs.toFixed(4)}`);
+        if (!(x.s > 0 && x.t > 0)) errs.push(`${w}: both homozygotes must be less fit than Aa`);
+      } else if (x.ask === 'found') {
+        const none = Math.pow(1 - x.q, 2 * x.n), r = 1 / (2 * x.n) / x.q, cmp = r >= 2 - 1e-9 ? 0 : r <= 0.5 + 1e-9 ? 2 : r >= 0.8 && r <= 1.25 ? 1 : -1;
+        if (!near(pt[0].answer, none, 0.0006)) errs.push(`${w}: founders key ${pt[0].answer}, by hand ${none.toFixed(4)}`);
+        if (cmp < 0) errs.push(`${w}: one copy in 2n against q is a borderline comparison (ratio ${r.toFixed(2)})`);
+        else if (pt[1].correct !== cmp) errs.push(`${w}: the comparison key is wrong`);
+      } else if (x.ask === 'force') {
+        // review 2026-12-22: the second part is the scene's own question; its key is the scene's authored answer, the
+        // scene's text must not contain it, and its place changes from draw to draw
+        const sc = c.scenes.find(z => z.id === x.sc), right = sc && P.fill(sc.what.options[sc.what.correct], x.vv || {});
+        if (!(x.force in WHAT)) errs.push(`${w}: unknown force ${x.force}`);
+        else if (pt[0].options[pt[0].correct] !== x.force || !sc || pt[1].options[pt[1].correct] !== right || pt[1].options.length !== sc.what.options.length) errs.push(`${w}: the force and what it changes do not match`);
+        if (right && x.text.toLowerCase().includes(right.toLowerCase())) errs.push(`${w}: the scene states the answer to its second part`);
+        if (/\{\w+\}/.test(pt[1].label + pt[1].options.join(' '))) errs.push(`${w}: a {placeholder} was left unfilled in the second part`);
+        (pos[x.sc] = pos[x.sc] || new Set()).add(pt[1].correct);
+      } else errs.push(`${w}: unknown ask ${x.ask}`);
+      (seen[x.ask] = seen[x.ask] || new Set()).add(x.text);
+      (ans[x.ask] = ans[x.ask] || new Set()).add(JSON.stringify(key));
+    }
+  }
+  for (const k in pos) if (pos[k].size < 3) errs.push(`practice force ${k}: the second part's answer sits in only ${pos[k].size} places`);
+  const count = {}, answers = {};
+  for (const k in seen) { count[k] = seen[k].size; answers[k] = ans[k].size; }
+  return { errs, count, answers };
+}
 
 const SLUG = 'hardy-weinberg-drift';
 const NOFORCE = { p0: 0.5, N: 0, gens: 50, reps: 1, seed: 1, w: [1, 1, 1], u: 0, v: 0, m: 0, pm: 0.5, F: 0, event: null };
@@ -100,5 +163,15 @@ export function check(data, map) {
     if (x.small || p.small) errs.push('Table 3: an expected count is below 5');
   }
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  const pr = checkPractice(data, 300, map);
+  errs.push(...pr.errs.slice(0, 20));
+  if (data.practice) for (const k in FLOORS.problems) {
+    if (!(pr.count[k] >= FLOORS.problems[k])) errs.push(`Predict the population too thin in ${k}: ${pr.count[k]} problems (floor ${FLOORS.problems[k]})`);
+    if (!(pr.answers[k] >= FLOORS.answers[k])) errs.push(`Predict the population too thin in ${k}: ${pr.answers[k]} answer sets (floor ${FLOORS.answers[k]})`);
+  }
+  const EX = data.explore;
+  if (!EX) errs.push('no "explore" block');
+  else for (const k of ['drift', 'sel', 'flow', 'mate']) if (!EX.tabs?.[k] || !EX.purpose?.[k]) errs.push(`explore: tab ${k} needs a name and a purpose line`);
+  if (!(data.sizes || []).includes(4) || !(data.sizes || []).includes(1000)) errs.push('"sizes" must run from 4 to 1000 (the shoreline)');
   return errs;
 }

@@ -172,6 +172,34 @@ Tools v2 rebuild (`docs/tools-v2-phys-torque-balance-brief.md`, 2026-11-23). For
 - The angle marked at the hook is the acute angle between the stick and the pull; τ = r F sin θ uses the angle
   between r and F. "?" says sin θ = sin(180° − θ), so either gives the torque.
 
+## fluids-tank-v2: the rebuilt fluids tank (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-fluids-tank-brief.md`, 2026-12-22). For a physics teacher to confirm:
+- The plan said "oil about 900 kg/m³"; the tool keeps its "light oil" at 800 kg/m³ (the drill's figures and keys use
+  it). Fine, or rename it (light oil, kerosene)?
+- Explore's pressure tank is kept full by a tap so v = √(2gh) holds for the level shown; the drill keeps "a wide tank
+  whose level barely drops". Both fine?
+- Hole in a tank now asks where the jet lands (x = v√(2y/g), a horizontal launch). In scope for Unit 8 practice?
+- The bobbing after Let go uses the model's drag term, not to scale (said in "?").
+
+## collision-lab-v2: the rebuilt collision lab (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-collision-lab-brief.md`, 2026-12-22). For a physics teacher to confirm:
+- Rubber bumpers are given a coefficient of restitution of 0.5 (Velcro 0, springs 1). The CED does not name e; "?"
+  only says rubber gives back part of the push. Fine?
+- The Impulse graph plots the size of the bumper's force on the glider ("to the left" in its axis title); the impulse
+  is printed as a size with "left", and the momentum goes +p to −p. Clear enough, or plot it below the axis?
+- The kinetic energy lost is said to become "thermal energy (and sound)" in the bumpers, the phrase Test yourself uses
+  (reviewer 2026-12-22 asked for one phrase in both). Fine?
+
+## oscillator-lab-v2: the rebuilt oscillator lab (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-oscillator-lab-brief.md`, 2026-12-22). For a physics teacher to confirm:
+- The pendulum moves in the small angle model (x = A cos(2πt/T) with T = 2π√(L/g)), pull capped at 15°; "?" says a
+  real pendulum is about 0.4% slower at 15°. Acceptable simplification (the printed period is the equation sheet's)?
+- The paper tape runs down (or sideways for the hanging spring), so earlier marks are farther from the pen ("earlier
+  ↓"). Is the orientation clear to students used to x against t graphs with time to the right?
+
 ## Resolved
 
 - **og-image** (2026-10-12): `physics/assets/og-image.png` rendered with
@@ -244,3 +272,26 @@ Tools v2 rebuild (`docs/tools-v2-phys-energy-bar-charts-brief.md`, 2026-12-17). 
 - Test yourself now names a BMX rider and a scooter rider on a "frictionless track", and a city bus speeding up.
   Acceptable idealisations?
 - Thermal energy on the rough floor is shown as a tube with no temperature (the CED leaves heat out). Fine?
+
+## phys-lean3-v2: lab design, rotation lab and scaling drills rebuilt (open, review)
+
+Tools v2 rebuilds (`docs/tools-v2-phys-lab-design-brief.md`, `docs/tools-v2-phys-rotation-lab-brief.md`,
+`docs/tools-v2-phys-scaling-drills-brief.md`, 2026-12-23). For a physics teacher to confirm:
+- Lab design's pendulum is released from 8°, so g from the slope comes out about 0.2% low (the honest small angle
+  series, plus 2 ms timing scatter). Fine, or release from 5° so the bias disappears into the scatter?
+- The spring bench includes the spring's own mass (30 g, a third of it added to m), so T² against m has an intercept.
+  Real and worth seeing, or a distraction at this level?
+- Slips in Explore: "Big swing" (45°) makes each period about 4% longer; "Timer 3% slow"; "Balance 10% high";
+  "Two bounces". Are these the slips teachers see? Test yourself now has six per experiment (offsets, scale errors, a
+  heavier cart or bob, a tilted track, a higher table): each direction is checked by simulation in the validator.
+- Rotation lab's skater counts each arm as 3.0 kg at the hand and the body as 1.20 kg·m² (I from 1.44 to 5.04 kg·m²,
+  ω from about 3 to 10 rad/s). A fair model, or should the arms be rods from the shoulder?
+- Spin it up pushes along the rim for 1.0 s (a hand brushing a bike wheel) and shows L = τt. Is a steady tangential push
+  on a turning rim a clear enough picture, or use a string wound on the hub (Torque balance already does)?
+- The race: a light rim (0.50 kg) with four 0.375 kg weights gives β from 0.25 (weights at the axle, faster than a disk)
+  to 0.86 (18 cm out). The spokes are taken as massless. Fine?
+- Scaling drills' torque scene assumes the push at 90° to the wrench (τ = rF sin θ with sin θ = 1). Say so on the
+  picture, or is "?" enough?
+- New unit check expressions include ½Iω² with ω in rad/s (the radian treated as unitless) and J/Δt (impulse over a
+  time, a force). Fine at AP level?
+

@@ -74,9 +74,15 @@ export function check(data, map) {
   if (!model) { errs.push('the model ApPrecalcMath.polyRational is not registered (precalculus/assets/tools/math/poly-rational.js)'); return errs; }
   if (model.stub) { errs.push('the model is still the Phase 0 stub: build it before adding data (docs/apprecalc-briefs/t2.md)'); return errs; }
   for (const p of data.presets || []) {
-    if (!model.PRESETS[p.id]) errs.push(`preset ${p.id}: unknown preset`);
+    if (!model.PRESETS[p.id]) { errs.push(`preset ${p.id}: unknown preset`); continue; }
     if (!topicOk(p.topic, map)) errs.push(`preset ${p.id}: unknown topic "${p.topic}"`);
+    // tools v2: each preset belongs to one Explore tab; the zeros tab holds polynomials, the other two rational functions
+    if (!['zeros', 'rational', 'ends'].includes(p.tab)) errs.push(`preset ${p.id}: tab "${p.tab}" is not zeros, rational or ends`);
+    const R = model.analyze(model.PRESETS[p.id].spec);
+    if (p.tab === 'zeros' && R.rational) errs.push(`preset ${p.id}: the zeros tab takes a polynomial`);
+    if (p.tab !== 'zeros' && !R.rational) errs.push(`preset ${p.id}: the ${p.tab} tab takes a rational function`);
   }
+  for (const t of ['zeros', 'rational', 'ends']) if ((data.presets || []).length && !(data.presets || []).some(p => p.tab === t)) errs.push(`no preset for the ${t} tab`);
   if (!(data.presets || []).length) errs.push('no presets for Explore');
   for (const c of data.contexts || []) if (!model.KINDS.includes(c.kind)) errs.push(`context ${c.id}: unknown kind "${c.kind}"`);
   errs.push(...presetProblems(model));
@@ -87,6 +93,11 @@ export function check(data, map) {
     if (errs.length > before) return;
     const S = Object.fromEntries(p.steps.map(s => [s.key, s]));
     const pick = s => s.options[s.correct];
+    // a limit step: the key's value is the true one (checked below) and no other option states the same value
+    for (const s of p.steps) if (s.kind === 'choice' && s.options.every(o => limOf(o) !== null)) {
+      const vals = s.options.map(limOf);
+      if (new Set(vals.map(String)).size !== vals.length) errs.push(`${w}: step ${s.key}: two options state the same limit`);
+    }
     const spec = p.fig;
     if (p.type === 'zeros') {
       const ms = spec.factors.map(f => f.m), even = spec.factors.filter(f => f.m % 2 === 0);
@@ -96,7 +107,30 @@ export function check(data, map) {
       // the sign really changes across an odd zero (and a multiplicity-3 zero is flat: small values beside it)
       const sl = evalSpec(spec, x - 1e-3), sr = evalSpec(spec, x + 1e-3);
       if (!f || f.m % 2 === 0 || Math.sign(sl) === Math.sign(sr)) errs.push(`${w}: the zero asked about does not cross`);
-      if (!/crosses/.test(pick(S.pass)) || (f.m === 3) !== /flattening/.test(pick(S.pass))) errs.push(`${w}: the crossing answer is wrong`);
+      // each option judged from the multiplicity: exactly one describes this zero
+      const truth = o => /like a line/.test(o) ? f.m === 1 : /crosses the axis and flattens/.test(o) ? f.m === 3 : /touches and turns back|stays on one side/.test(o) ? f.m % 2 === 0 : null;
+      const tv = S.pass.options.map(truth);
+      if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[S.pass.correct]) errs.push(`${w}: the crossing answer is wrong or not the only true option`);
+      if (!close(S.yint.cell.answer, evalSpec(spec, 0), 1e-9, 1e-9)) errs.push(`${w}: f(0) is wrong`);
+    } else if (p.type === 'rates') {
+      const { p: a0, q: b0, z1, z2 } = p.values;
+      if (!close(S.avg.cell.answer, (evalSpec(spec, b0) - evalSpec(spec, a0)) / (b0 - a0), 1e-9, 1e-9)) errs.push(`${w}: the average rate is wrong`);
+      if (!spec.factors.some(f => f.r === z1) || !spec.factors.some(f => f.r === z2) || spec.factors.some(f => f.r > z1 && f.r < z2)) errs.push(`${w}: the two zeros are not consecutive zeros`);
+      // the shape between the zeros, read from a dense scan: the sign, and rising-then-falling or the reverse with one turn
+      const N = 4000, ys = []; for (let i = 1; i < N; i++) ys.push(evalSpec(spec, z1 + (z2 - z1) * i / N));
+      const sg = Math.sign(ys[N >> 1]), dirs = []; for (let i = 1; i < ys.length; i++) { const d = Math.sign(ys[i] - ys[i - 1]); if (d && d !== dirs[dirs.length - 1]) dirs.push(d); }
+      if (ys.some(y => Math.sign(y) !== sg) || dirs.length !== 2) errs.push(`${w}: the graph between the zeros does not keep one sign and turn once`);
+      const truth = o => { const m = /f\(x\) (&gt;|>|&lt;|<) 0\$ there, and \$f\$ (increases|decreases), then/.exec(o); return m ? (/>|gt/.test(m[1]) ? 1 : -1) === sg && (m[2] === 'increases' ? 1 : -1) === dirs[0] : null; };
+      const tv = S.between.options.map(truth);
+      if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[S.between.correct]) errs.push(`${w}: the between step's key is wrong or not the only true option`);
+    } else if (p.type === 'slant') {
+      const { num, den } = p.poly, ev = (c, x) => c.reduce((a, k, i) => a + k * x ** i, 0), r = x => ev(num, x) / ev(den, x);
+      const { Expr } = runtime('poly-rational'), line = Expr.fn(S.line.cell.expr.answer);
+      // the slant line: r(x) minus the line goes to 0 at both ends
+      for (const x of [1e4, -1e4]) if (Math.abs(r(x) - line(x)) > 1e-2) { errs.push(`${w}: the slant line is wrong`); break; }
+      if (Math.abs(ev(den, S.va.cell.answer)) > 1e-12 || Math.abs(ev(num, S.va.cell.answer)) < 1e-9) errs.push(`${w}: the vertical asymptote is wrong`);
+      if (limOf(pick(S.right)) !== Math.sign(r(1e5)) * Infinity) errs.push(`${w}: the limit at ∞ is wrong`);
+      if (limOf(pick(S.left)) !== Math.sign(r(-1e5)) * Infinity) errs.push(`${w}: the limit at -∞ is wrong`);
     } else if (p.type === 'end') {
       const deg = spec.factors.reduce((a, f) => a + f.m, 0);
       if (S.deg.cell.answer !== deg) errs.push(`${w}: the degree is wrong`);
@@ -123,17 +157,28 @@ export function check(data, map) {
     } else if (p.type === 'rzeros') {
       const zeros = [-4, -3, -2, -1, 0, 1, 2, 3, 4].filter(x => Number.isFinite(evalSpec(spec, x)) && evalSpec(spec, x) === 0);
       if (zeros.length !== 1 || S.zero.cell.answer !== zeros[0]) errs.push(`${w}: the zero is wrong`);
-      const iv = /^\$\((-?[\d.]+|-\\infty), (-?[\d.]+|\\infty)\)\$$/.exec(pick(S.sign));
-      const lo = iv[1] === '-\\infty' ? -1e3 : Number(iv[1]), hi = iv[2] === '\\infty' ? 1e3 : Number(iv[2]);
-      const want = /positive/.test(S.sign.label) ? 1 : -1;
-      for (let i = 1; i < 20; i++) { const x = lo + (hi - lo) * i / 20, v = evalSpec(spec, x); if (Number.isFinite(v) && Math.sign(v) !== want) { errs.push(`${w}: the sign on the chosen interval is wrong`); break; } }
-      const h = p.values.h;
-      if (!/hole/.test(pick(S.at)) || Number.isFinite(evalSpec(spec, h)) || !Number.isFinite(near(spec, h, 1e-6))) errs.push(`${w}: the canceled factor is not a hole`);
+      // every sign statement judged by a scan of its interval: exactly one is true, and it is the key
+      const truth = o => {
+        const m = /^\$r\(x\) (>|<) 0\$ on \$\((-?[\d.]+|-\\infty), (-?[\d.]+|\\infty)\)\$$/.exec(o);
+        if (!m) return null;
+        const lo = m[2] === '-\\infty' ? -1e3 : Number(m[2]), hi = m[3] === '\\infty' ? 1e3 : Number(m[3]), want = m[1] === '>' ? 1 : -1;
+        for (let i = 1; i < 200; i++) { const x = lo + (hi - lo) * i / 200, v = evalSpec(spec, x); if (Number.isFinite(v) && Math.sign(v) !== want) return false; }
+        return true;
+      };
+      const tv = S.sign.options.map(truth);
+      if (tv.includes(null) || tv.filter(Boolean).length !== 1 || !tv[S.sign.correct]) errs.push(`${w}: the sign key is wrong or not the only true statement`);
+      // the "at" step asks at the hole, the asymptote or the zero: judge the key from the function itself
+      const q = p.values.q, at = pick(S.at), fq = evalSpec(spec, q), nq = near(spec, q, 1e-6);
+      const kind = Number.isFinite(fq) ? (fq === 0 ? 'zero' : 'none') : Math.abs(nq) > 1e4 ? 'va' : Number.isFinite(nq) ? 'hole' : 'none';
+      if (!({ hole: /hole/, va: /vertical asymptote/, zero: /zero/ }[kind] || /^$/).test(at)) errs.push(`${w}: at x = ${q} the graph has a ${kind}, the key says "${at}"`);
+      const ivs = S.sign.options.map(o => (/on \$\(([^)]*)\)\$/.exec(o) || [])[1]);
+      if (new Set(ivs).size !== ivs.length) errs.push(`${w}: an interval is printed twice in the sign step`);
     } else if (p.type === 'va') {
       const x0 = S.x.cell.answer, L = near(spec, x0, -1e-6), Rv = near(spec, x0, 1e-6);
       if (!(Math.abs(L) > 1e4 && Math.abs(Rv) > 1e4)) errs.push(`${w}: x = ${x0} is not a vertical asymptote`);
       if (limOf(pick(S.left)) !== Math.sign(L) * Infinity) errs.push(`${w}: the left limit is wrong`);
       if (limOf(pick(S.right)) !== Math.sign(Rv) * Infinity) errs.push(`${w}: the right limit is wrong`);
+      if (evalSpec(spec, S.zero.cell.answer) !== 0) errs.push(`${w}: the zero is wrong`);
     } else if (p.type === 'hole') {
       const h = S.hx.cell.answer;
       if (Number.isFinite(evalSpec(spec, h)) || !Number.isFinite(near(spec, h, 1e-6))) errs.push(`${w}: x = ${h} is not a hole`);

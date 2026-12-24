@@ -17,7 +17,7 @@ import { frame, sweep } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 import { ROOT } from '../aphug-build.mjs';
 
-export const TYPES = ['kind', 'legend', 'pattern', 'breaks', 'limits', 'isoline'];
+export const TYPES = ['kind', 'legend', 'pattern', 'breaks', 'limits', 'isoline', 'projection', 'scale'];
 const step = (p, k) => p.steps.find(s => s.key === k);
 const plain = s => String(s).replace(/<[^>]+>/g, ' ');
 const right = (p, k) => { const s = step(p, k); return s ? plain(s.options[s.correct]) : ''; };
@@ -64,6 +64,12 @@ export function recheck(p, c, w, errs) {
     }
     for (const a of sq) if (a.x - a.s / 2 < 0 || a.x + a.s / 2 > 600 || a.y - a.s / 2 < 0 || a.y + a.s / 2 > 400) bad(`cartogram square ${a.id} leaves the frame`);
     for (const a of sq) for (const b of sq) if (a.value > b.value * 1.0001 && a.s < b.s) bad('a larger value has a smaller square');
+  } else if (f.kind === 'svg') {
+    if (!/^<svg [^>]*role="img" aria-label="[^"]+"/.test(f.svg)) bad('a drawn figure without its label');
+    if (/<text/.test(f.svg)) bad('words inside the drawn figure');
+  } else if (f.kind === 'maps') {
+    if (!Array.isArray(f.specs) || f.specs.length !== 3) bad('the scale figure has three maps');
+    for (const sp of f.specs || []) B = mapProblems(sp, w, bad) || B;
   } else bad(`unknown figure kind ${f.kind}`);
   const disputedNames = B ? B.features.filter(x => x.disputed).map(x => x.name) : [];
   const allText = plain([p.text, ...p.solution, ...p.steps.flatMap(s => [s.label, ...(s.options || [])])].join(' '));
@@ -157,6 +163,30 @@ export function recheck(p, c, w, errs) {
       const fastA = gap(iA) < gap(iB);
       if (!right(p, 'fast').startsWith('Near ' + (fastA ? 'A' : 'B'))) bad('fast key');
       if (!(Math.max(gap(iA), gap(iB)) > 1.5 * Math.min(gap(iA), gap(iB)))) bad('isoline: the two spacings are too alike to compare');
+      break;
+    }
+    case 'projection': {
+      // tools v2 (2026-12-23): the projection from the drawing, what it keeps, and both size keys recomputed
+      // from the outlines: drawn area on that projection, true area on Equal Earth (an equal-area projection).
+      const P = model.PROJ_ORDER;
+      if (step(p, 'which').correct !== P.indexOf(g.proj)) bad('projection key');
+      if (right(p, 'keep') !== model.PROJS[g.proj].keeps) bad('keeps key');
+      const look = model.drawnArea(g.a, g.proj) / model.drawnArea(g.b, g.proj), real = model.drawnArea(g.a) / model.drawnArea(g.b);
+      if (Math.abs(Math.log(look)) < Math.log(1.25) || Math.abs(Math.log(real)) < Math.log(1.25)) bad('a pair too close to call');
+      if (step(p, 'looks').correct !== (look > 1 ? 0 : 1)) bad('looks key');
+      if (step(p, 'truth').correct !== (real > 1 ? 0 : 1)) bad('truth key');
+      if (!f.svg.includes('#C8553D') || !f.svg.includes('#2E7D8C')) bad('the pair is not shaded');
+      break;
+    }
+    case 'scale': {
+      const units = { world: 'country', 'country-a': 'province', metro: 'neighborhood' };
+      const k = step(p, 'which').correct, sp = f.specs[k];
+      if (sp.base !== g.want) bad(`the keyed map is by ${units[sp.base]}, the question asks for ${units[g.want]}`);
+      if (sp.values[g.top] !== 3) bad('the top key is not in the highest class');
+      if (right(p, 'top') !== Map.feature(loadBase(g.want), g.top).name) bad('top key name');
+      const st = step(p, 'top');
+      st.options.forEach((o, i) => { if (i !== st.correct) { const ft = loadBase(g.want).features.find(x => x.name === plain(o)); if (!ft || sp.values[ft.id] === 3) bad(`a second place in the top class: ${o}`); } });
+      if (g.want !== 'world' && !step(p, 'infer')) bad('no step on the larger unit');
       break;
     }
     default: bad(`unknown type ${p.type}`);

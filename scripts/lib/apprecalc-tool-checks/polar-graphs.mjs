@@ -120,7 +120,7 @@ export function check(data, map) {
       const shape = opt0(p, 'shape');
       if (v.spec.fam === 'rose') { const P = petals(f); if (shape !== `A rose with ${P} petals`) errs.push(`${w}: shape key "${shape}", the curve has ${P} petal tips`); }
       else if (v.spec.fam === 'limacon') {
-        const want = neg ? 'A limaçon with an inner loop' : mn < 1e-6 ? 'A cardioid' : 'A limaçon without an inner loop';
+        const want = neg ? 'A limaçon with an inner loop' : mn < 1e-6 ? 'A cardioid' : 'A limaçon that never passes through the pole';
         if (shape !== want) errs.push(`${w}: shape key "${shape}", r says "${want}"`);
       } else {
         // a circle: every point is |a|/2 from the centre

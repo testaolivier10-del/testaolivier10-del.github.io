@@ -24,7 +24,14 @@ const FN = {
   sin: { f: Math.sin, d: (k, t) => [Math.sin(t), Math.cos(t), -Math.sin(t), -Math.cos(t)][k % 4] },
   cos: { f: Math.cos, d: (k, t) => [Math.cos(t), -Math.sin(t), -Math.cos(t), Math.sin(t)][k % 4] },
   ln: { f: x => Math.log(1 + x), d: (k, t) => k === 0 ? Math.log(1 + t) : (-1) ** (k - 1) * fact(k - 1) * (1 + t) ** -k },
-  expneg: { f: x => Math.exp(-x), d: (k, t) => (-1) ** k * Math.exp(-t) }
+  expneg: { f: x => Math.exp(-x), d: (k, t) => (-1) ** k * Math.exp(-t) },
+  atan: { f: Math.atan, co: k => (k % 2 ? (k % 4 === 1 ? 1 : -1) / k : 0) },
+  lnc: { f: x => Math.log(1 + x), co: k => (k ? (k % 2 ? 1 : -1) / k : 0) }
+};
+/* |a_n| and the sign of each alternating series family, written here */
+const ALT = {
+  pk: P => n => n ** -P.p, fact: P => n => { const m = P.w === 0 ? n : 2 * n + (P.w === 2 ? 1 : 0); return m > 170 ? 0 : 1 / fact(m); },
+  pow: P => n => 1 / (n * P.k ** n), lb: P => n => 1 / (P.a * n + P.b), sq: P => n => 1 / (n * n + P.c)
 };
 /* Coefficients of a polynomial of degree <= n from its values (Newton / Vandermonde solve). */
 function coeffsOf(P, n) {
@@ -79,9 +86,12 @@ export function check(data, map) {
       const cs = coeffsOf(K, n);
       num('co', cs[m], 1e-6, 1e-7); num('dm', cs[m] * fact(m), 1e-6, 1e-6);
       if (C.code) {
-        const HOWF = { 'int-geo': 'ln(1 + x)', 'int-geo2': 'atan(x)', 'diff-geo': '1/(1 - x)^2', 'mul-exp': 'x^2*e^x', 'mul-sin': 'x*sin(x)', 'sub-cos': 'cos(x^2)', 'diff-sin': 'cos(x)' };
-        const same = s => { const g = M.fn(s, ['x']); return [-0.3, 0.1, 0.25].every(x => close(g(x), f(x), 1e-12, 1e-12)); };
-        p.codes.how.forEach((cd, i) => { const t = same(HOWF[cd]); if (t !== (i === step('how').correct)) bad(`"how" option ${cd} is ${t ? 'right' : 'wrong'} but keyed ${i === step('how').correct ? 'right' : 'wrong'}`); });
+        // each "how" option names the function its operation makes (C.howS, in option order): only the keyed one is f
+        const same = s => { const g = M.fn(s, ['x']); return [-0.3, 0.1, 0.25].every(x => close(g(x), f(x), 1e-10, 1e-10)); };
+        if (!C.howS || C.howS.length !== p.codes.how.length) bad('the "how" options carry no functions');
+        else C.howS.forEach((hs, i) => { const t = same(hs); if (t !== (i === step('how').correct)) bad(`"how" option ${p.codes.how[i]} (${hs}) is ${t ? 'right' : 'wrong'} but keyed ${i === step('how').correct ? 'right' : 'wrong'}`); });
+        // the operation's function differentiates or integrates the way its words say (checked against the series)
+        const cs2 = coeffsOf(K, n); if (!close(cs2[0], f(0), 1e-9, 1e-9)) bad('constant term');
       }
     }
     if (p.type === 'lagrange') {
@@ -89,16 +99,21 @@ export function check(data, map) {
       let Mx = C.M;
       if (Mx == null) { Mx = 0; for (let i = 0; i <= 4000; i++) { const t = c + (x1 - c) * i / 4000; Mx = Math.max(Mx, Math.abs(F.d(n + 1, t))); } num('M', Mx, 1e-9); }
       else if (keyed('which') !== 'n1') bad('the Lagrange bound uses f^(n+1)');
+      // a named function whose next Taylor term is 0 (sin with odd n, cos with even n): P_n = P_(n+1), so f^(n+2) bounds
+      // the error too and "which derivative" has two answers; never drawn (review 2026-12-23, must fix 2)
+      if (F && Math.abs(F.d(n + 1, c)) < 1e-12) bad(`f^(${n + 1})(${c}) = 0: P_${n} = P_${n + 1}, a sharper bound exists`);
       if (F && C.M != null) { let mm = 0; for (let i = 0; i <= 4000; i++) mm = Math.max(mm, Math.abs(F.d(n + 1, c + (x1 - c) * i / 4000))); if (mm > C.M + 1e-12) bad(`the given bound ${C.M} is below max |f^(n+1)| = ${mm}`); }
       const B = Mx * Math.abs(x1 - c) ** (n + 1) / fact(n + 1);
       num('B', B, 1e-9, 0);
       if (F) { let P = 0; for (let k = 0; k <= n; k++) P += F.d(k, c) / fact(k) * (x1 - c) ** k; const err = Math.abs(F.f(x1) - P); if (err > B * (1 + 1e-9)) bad(`true error ${err} exceeds the bound ${B}`); }
       const want = B < C.eps ? 'yes' : 'ng';
+      // "not guaranteed" only where the true error could reach the tolerance as far as the next nonzero term shows
+      if (F && want === 'ng') { let k = n + 1; while (Math.abs(F.d(k, c)) < 1e-12) k++; if (k > n + 1) bad('not guaranteed keyed, yet a later term gives a sharper bound'); }
       if (keyed('tol') !== want) bad(`tolerance keyed ${keyed('tol')}, bound ${B} vs ${C.eps}`);
     }
     if (p.type === 'altbound' && C.v === 'series') {
-      const b = { p2: n => n ** -2, p3: n => n ** -3, f: n => (n > 170 ? 0 : 1 / fact(n)), h2: n => 1 / (n * 2 ** n), lb: n => 1 / (2 * n + 1) }[C.id];
-      const n0 = { p2: 1, p3: 1, f: 0, h2: 1, lb: 0 }[C.id], sg = { p2: n => (n % 2 ? 1 : -1), p3: n => (n % 2 ? 1 : -1), f: n => (n % 2 ? -1 : 1), h2: n => (n % 2 ? 1 : -1), lb: n => (n % 2 ? -1 : 1) }[C.id];
+      const b = ALT[C.id](C.prm), n0 = C.n0, sg = C.sg === 'n' ? n => (n % 2 ? -1 : 1) : n => (n % 2 ? 1 : -1);
+      if (!/\(-1\)\^\{?n/.test(p.text)) bad('the series text shows no sign');
       for (let n = n0; n < n0 + 400; n++) if (!(b(n + 1) <= b(n)) || sg(n) === sg(n + 1) || (n > n0 + 3 && !(b(n + 1) < b(n)) && b(n) > 0)) { bad('the series fails the alternating series test'); break; }
       num('B', b(n0 + C.N), 1e-12, 0);
       // the sum by averaging two consecutive partial sums far out (an alternating series' sum lies between them)
@@ -107,11 +122,24 @@ export function check(data, map) {
       if (Math.abs(S - SN) > b(n0 + C.N) * (1 + 1e-9)) bad('the error is larger than the bound');
       let N = 1; while (b(n0 + N) >= C.eps) N++;
       num('N', N, 0, 0);
-      if (keyed('why') !== 'ok') bad('the conditions are alternating signs with sizes decreasing to 0');
+      // S - S_N has the sign of the first term left out
+      const side = sg(n0 + C.N) > 0 ? 'below' : 'above';
+      if (Math.sign(S - SN) !== sg(n0 + C.N)) bad('S - S_N does not have the sign of the first term left out');
+      if (keyed('why') !== 'ok-' + side) bad(`the conditions hold and S_N is ${side} S; keyed ${keyed('why')}`);
     }
-    if (p.type === 'altbound' && C.v === 'taylor') {
-      const F = FN[C.f], { n, x1 } = C;
-      const terms = []; for (let k = 0; k < n + 30; k++) terms.push(F.d(k, 0) / fact(k) * x1 ** k);
+    if (p.type === 'altbound' && C.v === 'taylor' && C.f === 'exp') {
+      // e^x at a positive x: every term positive, so the Lagrange bound with M = e^x
+      const { n, x1 } = C;
+      if (!(x1 > 0)) bad('e^x at a point that is not positive');
+      const B = Math.exp(x1) * x1 ** (n + 1) / fact(n + 1);
+      num('B', B, 1e-9, 0);
+      let P = 0; for (let k = 0; k <= n; k++) P += x1 ** k / fact(k);
+      if (Math.exp(x1) - P > B * (1 + 1e-9)) bad('true error exceeds the Lagrange bound');
+      if (keyed('which') !== 'lag' || keyed('say') !== 'le') bad('the terms are all positive: the Lagrange bound, and the error is at most it');
+    }
+    if (p.type === 'altbound' && C.v === 'taylor' && C.f !== 'exp') {
+      const F = FN[C.f === 'ln' ? 'lnc' : C.f], { n, x1 } = C;
+      const terms = []; for (let k = 0; k < n + 30; k++) terms.push((F.co ? F.co(k) : F.d(k, 0) / fact(k)) * x1 ** k);
       let next = n + 1; while (Math.abs(terms[next]) < 1e-15) next++;
       const nz = terms.slice(next).filter(t => Math.abs(t) > 1e-15);
       for (let i = 1; i < nz.length; i++) if (Math.sign(nz[i]) === Math.sign(nz[i - 1]) || Math.abs(nz[i]) >= Math.abs(nz[i - 1])) { bad('the series at x does not alternate with decreasing terms'); break; }

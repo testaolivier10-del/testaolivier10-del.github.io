@@ -129,3 +129,44 @@ test('dose and response: every kind has its pool and its spread of answers', () 
     compare: [p => stepKey(p, 'times'), 600, 20]
   });
 });
+
+/* Lean group 3 (Energy chain, Air pollution, Calculation studio), same rule: floors on distinct problems and distinct
+   final answers per kind, from the briefs' "Pool sizes" tables. A choice-only kind's final answer is its key (the
+   smog day counts the set of keyed answers; the fix counts the six fixes and the five pollutants named back). */
+test('energy chain: every kind has its pool and its spread of answers', () => {
+  floors2('energy-chain', {
+    chain: [p => stepKey(p, 'total'), 600, 150],
+    fuel: [p => stepKey(p, 'btu'), 800, 600],
+    heatrate: [p => stepKey(p, 'eff'), 350, 150],
+    co2: [p => stepKey(p, 'tons'), 350, 350],
+    power: [p => stepKey(p, 'cost'), 800, 500]
+  });
+  // "where is the least lost" is asked only with one clear answer, and the most and the least are both asked
+  const { M, model } = runtime('energy-chain'), c = data('energy-chain').contexts.find(x => x.id === 'chain'); let most = 0, least = 0;
+  for (let s = 1; s <= 600; s++) { const w = model.generate(M.rng(s), c, 'chain').steps.find(x => x.key === 'where'); if (w.least) least++; else most++; }
+  assert.ok(most > 150 && least > 150, `most ${most}, least ${least}`);
+});
+
+test('air pollution: every kind has its pool and its spread of answers', () => {
+  floors2('air-pollution', {
+    smog: [p => p.steps.map(s => s.options[s.correct]).join('|'), 900, 500],
+    inversion: [p => stepKey(p, 'layer'), 900, 13],
+    ph: [p => stepKey(p, 'times'), 550, 20],
+    reduce: [p => stepKey(p, 'fix'), 200, 11],
+    pct: [p => stepKey(p, 'pct'), 650, 400]
+  });
+  // the curve asked for is not always ozone, and the keyed curve number is spread over 1, 2 and 3
+  const { M, model } = runtime('air-pollution'), c = data('air-pollution').contexts.find(x => x.id === 'smog'), ask = new Set(), pos = new Set();
+  for (let s = 1; s <= 300; s++) { const p = model.generate(M.rng(s), c, 'smog'); ask.add(p.given.ask); pos.add(p.given.order.indexOf(p.given.ask)); }
+  assert.equal(ask.size, 3); assert.equal(pos.size, 3);
+});
+
+test('calculation studio: every kind has its pool and its spread of answers', () => {
+  const ans = p => stepKey(p, 'answer'), yr = p => { const y = p.steps.find(s => s.key === 'year'); return stepKey(p, 'answer') + '|' + (y ? y.cell.answer : ''); };
+  floors2('calculation-studio', {
+    'pct-change': [ans, 3000, 1500], 'pct-of': [ans, 1000, 800], doubling: [yr, 2000, 80], growth: [ans, 900, 700], projection: [ans, 1000, 700],
+    'ten-percent': [ans, 250, 200], npp: [ans, 1200, 400], 'half-life': [ans, 250, 150], convert: [ans, 150, 150], 'per-capita': [ans, 900, 700],
+    efficiency: [ans, 1000, 300], cost: [ans, 1500, 350], emissions: [ans, 80, 80], dose: [ans, 500, 250], biomag: [ans, 200, 180], tfr: [ans, 1500, 150],
+    water: [ans, 700, 600], scale: [ans, 900, 700]
+  });
+});

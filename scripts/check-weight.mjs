@@ -117,7 +117,18 @@ const SHELL_BUDGETS = [
   ['nremt/scenario-explore', 48], // 36 -> 41.4 (rechecks 1 to 3; measured 41.1; recheck 3 added the profile face, the call's pose fetched before its opening and the repeated-word filter): postures drawn from posed figures (side, seated: the seat, the turned face), laid flat then up, the newborn after a birth, the 3:1 sequence. The posed figures themselves (body-figs/pose.js and its images) load on demand, like case.js
   /* The NREMT v2 shared pieces: nremt-kit2.js (the adapter) and patient-draw.js (the drawn patient, review round 1 of the
      scenario simulator). Measured 6.1 KB. */
-  ['nremt/kit2', 6.2],
+  /* 6.2 -> 14.5 (tools v2 formulary and reference cards, 2026-12-23): emt-figure.js (the drawn patient on the
+     stretcher, from the rendered figures, with clothes, hair, the shared face and the states) and case-round.js (a
+     round of generated cases in Test yourself) are shared NREMT v2 pieces too; measured 13.9 KB. */
+  ['nremt/kit2', 14.5],
+  /* NREMT formulary and reference cards, tools v2 Explore and their generated cases (formulary-gen.js and
+     formulary-v2.js; ref-gen.js and ref-v2.js): each loads only on its own page, so each is its own shell, as the
+     scenario simulator's is. Measured 24.9 KB and 26.9 KB (2026-12-23). Review fixes the same day: 25.5 -> 26.3 (a
+     glucose hold case, give-worded wrong choices, same-drug dose choices, the sheet and the nosebleed; measured 25.7)
+     and 27.5 -> 30.6 (vitals against two charts, even key places, a fourth stroke story, the GCS scale at 1440, the
+     drawn arms and the redrawn newborn; measured 30.0). */
+  ['nremt/formulary-v2', 26.3],
+  ['nremt/ref-v2', 30.6],
   /* 249 -> 253 for cross-device sync (audit 2026-10, Fix-first 5). A sync
      used to replace whole namespaces and pull only on sign-in, so two signed-in
      devices erased each other's progress. account.js now carries a per-key
@@ -517,7 +528,7 @@ const SHELL_BUDGETS = [
   /* 69 -> 70 (new user audit fixes 2026-12, docs/tools-v2-audit-2026-12.md sections 1, 11, 13, 17): sure finger taps
      on the pathway and lab figures (AnpToolKit.tapPick; the loupe itself is tools/loupe.js, loaded on first use), Test
      yourself opening on its test, plain words for the blank label boxes. Lab practical measured 69.9 KB. */
-  ['anatomy-physiology', 70],
+  ['anatomy-physiology', 70.3], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom
   /* AP® Biology (bio/, a fork of the A&P runtime): bio-core, questions, nav,
      glossary tooltips, bio.css, the generated curriculum, plus the app script
      a page loads (exams.js, the largest, with pages.css and frq-kit.js).
@@ -607,7 +618,7 @@ const SHELL_BUDGETS = [
      curriculum now lists all five chapters, and Phases 3-4 added form-aware
      expr grading (decision 15), the exam config and the "Make it specific"
      builder; measured 70.9 KB. */
-  ['precalculus', 72.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['precalculus', 72.8], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom. Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Calculus BC (calculus-bc/, docs/apcalcbc-architecture.md): its own files only, the
      curriculum, the accent (cbc.css) and the interval grader (cbc-interval.js); the runtime it
      runs is AB's and counts in the calculus shell above. Measured 8.1 KB before any unit is published
@@ -625,7 +636,7 @@ const SHELL_BUDGETS = [
      gzipped; measured 87.1, with the same room for the curriculum. */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['macroeconomics', 90.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['macroeconomics', 90.8], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom. Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Microeconomics (microeconomics/, a fork of the AP® Macroeconomics runtime, docs/apmicro-spec.md
      decision 1): ApMicroCalc in place of ApMacroCalc, the graph engine extended with areas, curved
      curves, lines and two panels (mic-graph.js), and the payoff matrix (mic-matrix.js). Measured 111.1 KB at Phase 0 (2026-11-09): mic-graph.js alone is
@@ -820,6 +831,9 @@ const BUDGETS = [
   // Search. Both build a large index at runtime; this is the shell, not the
   // corpus, for the same reason as practice.html above.
   ['nremt/search.html', 6],
+  /* tools v2 formulary and reference cards (2026-12-23): measured with their own shells (nremt/formulary-v2, nremt/ref-v2). */
+  ['nremt/formulary.html', 13.2], // measured 12.6
+  ['nremt/reference-cards.html', 12.3], // measured 11.7; burns.js and ref-cards.js fetched when first needed
   ['ochem/search.html', 8],
 
   // One lesson and one mechanism, standing in for the 68 pages built on the
@@ -1267,6 +1281,14 @@ const DATA_BUDGETS = [
      the wider tables (substrates, rings, reagents) and the rules that keep the combinations real; 37 is that plus the
      usual tenth and room for a few more tables. */
   ['ochem/assets/tools/arrow-pusher-mechs.js', 37],
+  /* The Reagent Roadmap's written examples (review ochem3, 2026-12-23): the start molecule and real product of
+     every road one carbon skeleton cannot say ("1-bromobutane + Mg, CO₂ gives pentanoic acid"), and the 123
+     regio and stereo problems of "Which way does it go?". Measured 10.0 KB gzipped; 12 is that plus the usual
+     tenth. A new road or a new regio call is a line or two. */
+  ['ochem/assets/tools/reagent-roadmap-examples.js', 12],
+  /* The Synthesis Trainer's ordering problems (same review): 104 pairs where both orders react and only one
+     makes the target, written from templates. Measured 3.3 KB gzipped. */
+  ['ochem/assets/tools/synthesis-order.js', 5],
 ];
 
 const REF_RE = /(?:href|src)="([^"]+)"/g;
@@ -1305,7 +1327,10 @@ function bucketOf(relPath) {
   if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(scenario-explore\.|scenario-vary\.js$)/.test(parts[2] || '')) return 'nremt/scenario-explore';
   // The NREMT tools v2 shared pieces (the kit2 adapter nremt-kit2.js and the drawn patient patient-draw.js) load only
   // on the NREMT pages rebuilt to v2, so they are their own shell, not part of every NREMT page's.
-  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw|emt-figure|case-round)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
+  // The NREMT formulary's and reference cards' v2 Explore and generated cases load only on their own page.
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^formulary-(gen|v2)\.js$/.test(parts[2] || '')) return 'nremt/formulary-v2';
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^ref-(gen|v2)\.js$/.test(parts[2] || '')) return 'nremt/ref-v2';
   // The shared 3D body (assets/body3d/viewer.js) loads only on the NREMT body
   // map and the A&P 3D anatomy tool, so it is its own shell too.
   if (parts[0] === 'assets' && parts[1] === 'body3d') return 'assets/body3d';

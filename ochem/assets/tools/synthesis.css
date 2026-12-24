@@ -1,0 +1,108 @@
+/* Synthesis Trainer, tools v2 (ochem/assets/tools/synthesis-explore.js and synthesis.js;
+   docs/tools-v2-ochem-synthesis-brief.md). Loaded only by the synthesis page (`kit2: true` in tools-registry.js),
+   after the shared board look (push-board.css).
+
+   Explore is a bench: a shelf of reagent bottles over a row of round bottom flasks, each flask holding the real
+   molecule at that step. Glass is drawn as glass, the bench as wood, the liquid as liquid. */
+.sy2{--glass:#CFE3EA;--liq:#9FD6C7;--wood:#B98B5E;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .sy2{--glass:#44606B;--liq:#2F6D5C;--wood:#6E5339;}
+.sy2[hidden],.sy2 [hidden]{display:none !important;}
+.sy2-ex{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.sy2-scene{position:relative;flex:1 1 auto;min-height:520px;border-radius:18px;overflow:hidden;background:var(--bg1);}
+.sy2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .sy2-scene{flex:none;height:clamp(500px, calc(100vh - 320px), 720px);min-height:0;} }
+@media (max-width:640px){ .sy2-scene{height:clamp(450px, calc(100svh - 340px), 580px);border-radius:14px;} .sy2,.sy2-ex{gap:8px;} }
+.sy2-lines{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.sy2-acts{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;flex:none;}
+.sy2-pick{display:inline-flex;align-items:center;gap:6px;font:800 12.5px var(--font-ui);color:var(--muted);}
+.sy2-pick select{font:700 13px var(--font-ui);padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);}
+.sy2-goal{margin:0;font:700 12.5px var(--font-ui);color:var(--muted);}
+.sy2-goal.is-met{color:var(--good);}
+.sy2 .tk2-cz.is-rx{--cz:var(--accent);--cz-ink:var(--accent-text);}
+.sy2 .tk2-cz.is-how{--cz:var(--minor);--cz-ink:var(--minor-ink);}
+.sy2 .tk2-cz.is-prod{--cz:#2E7D6F;--cz-ink:#1F5A50;}
+:root[data-theme="dark"] .sy2 .tk2-cz.is-prod{--cz:#58C5B0;--cz-ink:#9FE6DA;}
+/* the bench and the shelf */
+.sy2s-g0{stop-color:#FFFFFF;stop-opacity:.75;} .sy2s-g1{stop-color:var(--glass);stop-opacity:.45;} .sy2s-g2{stop-color:var(--glass);stop-opacity:.8;}
+.sy2s-w0{stop-color:var(--wood);} .sy2s-w1{stop-color:#8E6A45;}
+:root[data-theme="dark"] .sy2s-w1{stop-color:#4C3927;}
+.sy2-benchtop,.sy2-shelfb{stroke:rgba(0,0,0,.18);stroke-width:1;}
+.sy2-bulb,.sy2-neck{stroke:var(--glass);stroke-width:1.6;}
+.sy2-lip{fill:var(--glass);}
+.sy2-liq{fill:var(--liq);fill-opacity:.75;}
+.sy2-flask.is-live .sy2-bulb{stroke:var(--accent);stroke-width:2.4;}
+.sy2-shadow{fill:rgba(0,0,0,.18);}
+.sy2-arrow line{stroke:var(--ink);stroke-width:2;stroke-linecap:round;}
+.sy2-arrow path{fill:var(--ink);}
+.sy2-earlier{font:700 11.5px var(--font-ui);fill:var(--muted);}
+/* the bottles */
+.sy2-bbody{stroke:var(--glass);stroke-width:1.4;}
+.sy2-bgl{fill:var(--glass);fill-opacity:.6;}
+.sy2-bcap{fill:var(--wood);}
+.sy2-bliq{fill:var(--liq);fill-opacity:.55;}
+.sy2-blab{fill:var(--card);stroke:var(--card-edge);stroke-width:1;}
+.sy2-bottle.is-pour{transform-box:fill-box;transform-origin:50% 100%;animation:sy2tip .5s ease;}
+@keyframes sy2tip{ 0%{transform:rotate(0);} 45%{transform:rotate(-24deg);} 100%{transform:rotate(0);} }
+@media (prefers-reduced-motion: reduce){ .sy2-bottle.is-pour{animation:none;} }
+:root[data-motion="reduce"] .sy2-bottle.is-pour{animation:none;}
+.sy2-drop{fill:var(--liq);stroke:var(--accent);stroke-width:1.2;}
+.sy2-mols,.sy2-btns{position:absolute;inset:0;pointer-events:none;}
+/* the reagent name on a bottle: a real button over the drawn glass */
+.sy2-bbtn{
+  position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;
+  display:flex;align-items:flex-end;justify-content:center;border-radius:12px;
+}
+.sy2-bname{
+  display:block;max-width:100%;padding:3px 7px;margin-bottom:6%;border-radius:8px;
+  font-weight:800;line-height:1.2;color:var(--ink);text-align:center;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+}
+.sy2-bbtn:hover .sy2-bname{color:var(--accent-text);}
+.sy2-bbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+/* the molecule in a flask */
+.sy2-mol{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;}
+.sy2-mol__pic{display:flex;align-items:center;justify-content:center;width:100%;flex:1 1 auto;min-height:0;}
+.sy2-mol__pic .scene{margin:0;padding:0;background:none;border:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.sy2-mol__pic svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;}
+.sy2-mol__t{font:800 13px var(--font-mono);color:var(--accent-text);}
+.sy2-mol__n{font:800 12px/1.2 var(--font-ui);text-align:center;margin-top:4px;white-space:nowrap;overflow:visible;flex:none;
+  padding:1px 6px;border-radius:8px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.12);}
+.sy2-mol.is-live .sy2-mol__n{color:var(--accent-text);}
+.sy2-rx{position:absolute;text-align:center;font-weight:800;color:var(--accent-text);line-height:1.25;pointer-events:none;}
+/* Test yourself */
+.sy2-test{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;padding:4px 2px;}
+.sy2-qstage{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0;}
+.sy2-q{display:flex;flex-direction:column;gap:14px;padding:14px 10px;border-radius:16px;background:var(--bg1);flex:1 1 auto;}
+.sy2-q__row{display:flex;align-items:center;justify-content:center;gap:10px;}
+.sy2-q__row.is-made{border-top:1px solid var(--line-soft);padding-top:10px;}
+.sy2-q__m{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;min-width:0;max-width:300px;}
+.sy2-q__m .scene{margin:0;padding:0;background:none;border:0;width:100%;}
+.sy2-q__m svg{display:block;width:100%;height:auto;max-height:170px;}
+.sy2-q__nm{font:800 12.5px/1.25 var(--font-ui);text-align:center;overflow-wrap:anywhere;max-width:100%;}
+.sy2-q__arrow{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto;}
+.sy2-q__arrow svg{width:72px;height:14px;}
+.sy2-q__arrow path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.sy2-q__rx{font:800 12px var(--font-ui);color:var(--accent-text);text-align:center;max-width:120px;}
+/* Which order?: the question sits in the middle of the stage; after the pick, both orders, step by step */
+.sy2-q:not(.is-done){justify-content:center;}
+.sy2-q.is-done{gap:8px;}
+.sy2-q.is-done > .sy2-q__row:first-child .sy2-q__m svg{max-height:120px;}
+.sy2-q__row.is-made .sy2-q__m svg{max-height:110px;}
+.sy2-q__h{margin:4px 0 0;font:900 12.5px var(--font-ui);}
+.sy2-q__h.is-good{color:var(--good-text, var(--good));}
+.sy2-q__h.is-bad{color:var(--bad-text, var(--bad));}
+.sy2-q__k{font-weight:700;color:var(--muted);}
+.sy2-q__row.is-wrongway{opacity:.92;}
+.sy-mix{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;}
+.sy-mix > .scene,.sy-mix > svg{flex:1 1 0;min-width:0;}
+.sy-mix__and{flex:none;font:900 14px var(--font-ui);color:var(--muted);}
+.sy2-dock{display:flex;flex-direction:column;gap:10px;}
+.sy2-dock .tchips{display:flex;flex-wrap:wrap;gap:8px;}
+.sy2-dock .tchip{white-space:normal;text-align:left;max-width:100%;line-height:1.35;}
+.sy2-choice.is-right{border-color:var(--good);background:var(--tint-good);}
+.sy2-choice.is-wrong{border-color:var(--bad);background:var(--tint-bad);}
+.sy2-refbox{display:flex;flex-direction:column;gap:10px;}
+@media (max-width:640px){
+  .sy2-q__row{gap:4px;}
+  .sy2-q__arrow svg{width:44px;}
+}

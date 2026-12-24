@@ -1,0 +1,266 @@
+/* A&P Calculators, tools v2 (tools/calculators-explore.js; docs/tools-v2-anp-calculators-brief.md). One color per
+   idea: a part of the picture, its label and its pill on the cause line share it. */
+.cx{
+  --cx-hr:#7A3FB0; --cx-hr-ink:#63308F;
+  --cx-sv:#C0392B; --cx-sv-ink:#A12F24;
+  --cx-co:#9A2A1A; --cx-co-ink:#842315;
+  --cx-o2:#D35400; --cx-o2-ink:#A84300;
+  --cx-take:#B9770E; --cx-take-ink:#8A5806;
+  --cx-vo2:#B03A2E; --cx-vo2-ink:#922F25;
+  --cx-dbp:#2C6E9E; --cx-dbp-ink:#245C85;
+  --cx-pp:#7A3FB0; --cx-pp-ink:#63308F;
+  --cx-map:#0F7A5A; --cx-map-ink:#0B6049;
+  --cx-tv:#2F7DB4; --cx-tv-ink:#245F8C;
+  --cx-rr:#6A4FB0; --cx-rr-ink:#563C98;
+  --cx-ve:#3E5C76; --cx-ve-ink:#2F4A60;
+  --cx-dead:#7B8794; --cx-dead-ink:#56606B;
+  --cx-fresh:#1E88C8; --cx-fresh-ink:#176C9F;
+  --cx-u:#A97A00; --cx-u-ink:#7F5C00;
+  --cx-v:#C28A00; --cx-v-ink:#8F6600;
+  --cx-p:#B84A62; --cx-p-ink:#963A50;
+  --cx-c:#0F7A5A; --cx-c-ink:#0B6049;
+  --cx-kg:#3F51B5; --cx-kg-ink:#33429A;
+  --cx-h:#6A4FB0; --cx-h-ink:#563C98;
+  --cx-bmi:#0F7A5A; --cx-bmi-ink:#0B6049;
+  --cx-bv:#B03A2E; --cx-bv-ink:#922F25;
+  --cx-na:#7A3FB0; --cx-na-ink:#63308F;
+  --cx-an:#2E8B57; --cx-an-ink:#1F6B42;
+  --cx-gl:#C28A00; --cx-gl-ink:#8F6600;
+  --cx-ur:#2C6E9E; --cx-ur-ink:#245C85;
+  --cx-osm:#B84A62; --cx-osm-ink:#963A50;
+  --cx-per:#7A3FB0; --cx-per-ink:#63308F;
+  --cx-mg:#B03A2E; --cx-mg-ink:#922F25;
+  --cx-conc:#5D6470; --cx-conc-ink:#4B515C;
+  --cx-ml:#2C6E9E; --cx-ml-ink:#245C85;
+  --cx-q:#5D6470; --cx-q-ink:#3E434B;
+  --cx-bg:#FBF6F0; --cx-paper:#FFFFFF; --cx-line:#3B4240; --cx-soft:#E9E2D8;
+  --cx-blood:#C8352A; --cx-blood-dk:#8E1F16; --cx-muscle:#D98C7A; --cx-muscle-dk:#B4614E;
+  display:flex;flex-direction:column;gap:8px;min-height:0;
+}
+:root[data-theme="dark"] .cx{
+  --cx-hr:#C9A2EE; --cx-hr-ink:#D6B8F2; --cx-sv:#FF8A75; --cx-sv-ink:#FFA391; --cx-co:#FF9C85; --cx-co-ink:#FFB4A2;
+  --cx-o2:#FFA45C; --cx-o2-ink:#FFB87F; --cx-take:#F0C14F; --cx-take-ink:#F4D07A; --cx-vo2:#FF8A75; --cx-vo2-ink:#FFA391;
+  --cx-dbp:#86C0E8; --cx-dbp-ink:#9ACFF2; --cx-pp:#C9A2EE; --cx-pp-ink:#D6B8F2; --cx-map:#5FD3AE; --cx-map-ink:#7CDDBE;
+  --cx-tv:#86C0E8; --cx-tv-ink:#9ACFF2; --cx-rr:#B9A3F0; --cx-rr-ink:#C8B6F4; --cx-ve:#A9C3D9; --cx-ve-ink:#BCD1E3;
+  --cx-dead:#AEB6C0; --cx-dead-ink:#C2C9D1; --cx-fresh:#6CC2F0; --cx-fresh-ink:#8ED0F4;
+  --cx-u:#E8C35A; --cx-u-ink:#F0D27E; --cx-v:#F0C14F; --cx-v-ink:#F4D07A; --cx-p:#F09AB0; --cx-p-ink:#F4B0C2; --cx-c:#5FD3AE; --cx-c-ink:#7CDDBE;
+  --cx-kg:#A9B5F2; --cx-kg-ink:#BBC5F5; --cx-h:#B9A3F0; --cx-h-ink:#C8B6F4; --cx-bmi:#5FD3AE; --cx-bmi-ink:#7CDDBE; --cx-bv:#FF8A75; --cx-bv-ink:#FFA391;
+  --cx-na:#C9A2EE; --cx-na-ink:#D6B8F2; --cx-an:#6FD39B; --cx-an-ink:#8BDDAF; --cx-gl:#F0C14F; --cx-gl-ink:#F4D07A; --cx-ur:#86C0E8; --cx-ur-ink:#9ACFF2;
+  --cx-osm:#F09AB0; --cx-osm-ink:#F4B0C2; --cx-per:#C9A2EE; --cx-per-ink:#D6B8F2; --cx-mg:#FF8A75; --cx-mg-ink:#FFA391; --cx-conc:#AEB4BE; --cx-conc-ink:#C2C7CF;
+  --cx-ml:#86C0E8; --cx-ml-ink:#9ACFF2; --cx-q:#C2C7CF; --cx-q-ink:#D8DCE2;
+  --cx-bg:#1D2427; --cx-paper:#262E32; --cx-line:#C9D1CF; --cx-soft:#323B40;
+  --cx-blood:#E0574A; --cx-blood-dk:#9C2C22; --cx-muscle:#B8705F; --cx-muscle-dk:#8E4F40;
+}
+.cx .tk2-cz{--cz:var(--cink);--cz-ink:var(--cink);}
+.cx .tk2-cz.is-hr,.cx-svg .is-hr{--cz:var(--cx-hr);--cz-ink:var(--cx-hr-ink);color:var(--cx-hr-ink);}
+.cx .tk2-cz.is-sv,.cx-svg .is-sv{--cz:var(--cx-sv);--cz-ink:var(--cx-sv-ink);color:var(--cx-sv-ink);}
+.cx .tk2-cz.is-co,.cx-svg .is-co{--cz:var(--cx-co);--cz-ink:var(--cx-co-ink);color:var(--cx-co-ink);}
+.cx .tk2-cz.is-o2,.cx-svg .is-o2{--cz:var(--cx-o2);--cz-ink:var(--cx-o2-ink);color:var(--cx-o2-ink);}
+.cx .tk2-cz.is-take,.cx-svg .is-take{--cz:var(--cx-take);--cz-ink:var(--cx-take-ink);color:var(--cx-take-ink);}
+.cx .tk2-cz.is-vo2,.cx-svg .is-vo2{--cz:var(--cx-vo2);--cz-ink:var(--cx-vo2-ink);color:var(--cx-vo2-ink);}
+.cx .tk2-cz.is-dbp,.cx-svg .is-dbp{--cz:var(--cx-dbp);--cz-ink:var(--cx-dbp-ink);color:var(--cx-dbp-ink);}
+.cx .tk2-cz.is-pp,.cx-svg .is-pp{--cz:var(--cx-pp);--cz-ink:var(--cx-pp-ink);color:var(--cx-pp-ink);}
+.cx .tk2-cz.is-map,.cx-svg .is-map{--cz:var(--cx-map);--cz-ink:var(--cx-map-ink);color:var(--cx-map-ink);}
+.cx .tk2-cz.is-now,.cx-svg .is-now{--cz:var(--cx-sv);--cz-ink:var(--cx-sv-ink);color:var(--cx-sv-ink);}
+.cx .tk2-cz.is-tv,.cx-svg .is-tv{--cz:var(--cx-tv);--cz-ink:var(--cx-tv-ink);color:var(--cx-tv-ink);}
+.cx .tk2-cz.is-rr,.cx-svg .is-rr{--cz:var(--cx-rr);--cz-ink:var(--cx-rr-ink);color:var(--cx-rr-ink);}
+.cx .tk2-cz.is-ve,.cx-svg .is-ve{--cz:var(--cx-ve);--cz-ink:var(--cx-ve-ink);color:var(--cx-ve-ink);}
+.cx .tk2-cz.is-dead,.cx-svg .is-dead{--cz:var(--cx-dead);--cz-ink:var(--cx-dead-ink);color:var(--cx-dead-ink);}
+.cx .tk2-cz.is-fresh,.cx-svg .is-fresh{--cz:var(--cx-fresh);--cz-ink:var(--cx-fresh-ink);color:var(--cx-fresh-ink);}
+.cx .tk2-cz.is-u,.cx-svg .is-u{--cz:var(--cx-u);--cz-ink:var(--cx-u-ink);color:var(--cx-u-ink);}
+.cx .tk2-cz.is-v,.cx-svg .is-v{--cz:var(--cx-v);--cz-ink:var(--cx-v-ink);color:var(--cx-v-ink);}
+.cx .tk2-cz.is-p,.cx-svg .is-p{--cz:var(--cx-p);--cz-ink:var(--cx-p-ink);color:var(--cx-p-ink);}
+.cx .tk2-cz.is-c,.cx-svg .is-c{--cz:var(--cx-c);--cz-ink:var(--cx-c-ink);color:var(--cx-c-ink);}
+.cx .tk2-cz.is-kg,.cx-svg .is-kg{--cz:var(--cx-kg);--cz-ink:var(--cx-kg-ink);color:var(--cx-kg-ink);}
+.cx .tk2-cz.is-h,.cx-svg .is-h{--cz:var(--cx-h);--cz-ink:var(--cx-h-ink);color:var(--cx-h-ink);}
+.cx .tk2-cz.is-bmi,.cx-svg .is-bmi{--cz:var(--cx-bmi);--cz-ink:var(--cx-bmi-ink);color:var(--cx-bmi-ink);}
+.cx .tk2-cz.is-bv,.cx-svg .is-bv{--cz:var(--cx-bv);--cz-ink:var(--cx-bv-ink);color:var(--cx-bv-ink);}
+.cx .tk2-cz.is-na,.cx-svg .is-na{--cz:var(--cx-na);--cz-ink:var(--cx-na-ink);color:var(--cx-na-ink);}
+.cx .tk2-cz.is-an,.cx-svg .is-an{--cz:var(--cx-an);--cz-ink:var(--cx-an-ink);color:var(--cx-an-ink);}
+.cx .tk2-cz.is-gl,.cx-svg .is-gl{--cz:var(--cx-gl);--cz-ink:var(--cx-gl-ink);color:var(--cx-gl-ink);}
+.cx .tk2-cz.is-ur,.cx-svg .is-ur{--cz:var(--cx-ur);--cz-ink:var(--cx-ur-ink);color:var(--cx-ur-ink);}
+.cx .tk2-cz.is-osm,.cx-svg .is-osm{--cz:var(--cx-osm);--cz-ink:var(--cx-osm-ink);color:var(--cx-osm-ink);}
+.cx .tk2-cz.is-per,.cx-svg .is-per{--cz:var(--cx-per);--cz-ink:var(--cx-per-ink);color:var(--cx-per-ink);}
+.cx .tk2-cz.is-mg,.cx-svg .is-mg{--cz:var(--cx-mg);--cz-ink:var(--cx-mg-ink);color:var(--cx-mg-ink);}
+.cx .tk2-cz.is-conc,.cx-svg .is-conc{--cz:var(--cx-conc);--cz-ink:var(--cx-conc-ink);color:var(--cx-conc-ink);}
+.cx .tk2-cz.is-ml,.cx-svg .is-ml{--cz:var(--cx-ml);--cz-ink:var(--cx-ml-ink);color:var(--cx-ml-ink);}
+.cx .tk2-cz.is-q,.cx-svg .is-q{--cz:var(--cx-q);--cz-ink:var(--cx-q-ink);color:var(--cx-q-ink);}
+.cx-cause .tk2-cz-a{min-width:.6em;text-align:center;}
+
+/* eight tabs: two rows of four on a phone, nothing hidden */
+.cx-tabs{flex-wrap:wrap;overflow:visible;border-radius:18px;}
+.cx-tabs .tk2-tab{flex:1 1 auto;justify-content:center;}
+@media (max-width:640px){ .cx-tabs .tk2-tab{flex:1 1 22%;min-width:0;padding-left:4px;padding-right:4px;} }
+
+/* the picture, full stage width */
+.cx-main{display:flex;flex-direction:column;gap:6px;min-height:0;}
+.cx-pic{position:relative;border-radius:18px;overflow:hidden;background:var(--cx-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);width:100%;align-self:center;}
+.cx-svg{display:block;width:100%;height:auto;touch-action:none;}
+.cx-fxsvg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;}
+.cx-fxsvg.cx-xf{animation:cx-xf .32s ease-out;}
+@keyframes cx-xf{from{opacity:.25;}to{opacity:1;}}
+.cx-over{position:absolute;inset:0;pointer-events:none;}
+.cx-over > *{pointer-events:auto;}
+.cx-lines{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px;}
+@media (max-width:640px){ .cx-lines{min-height:80px;align-items:flex-start;} }
+@media (min-width:640.02px) and (max-width:1100px){ .cx-lines{min-height:84px;align-items:flex-start;} }
+.cx-reset{font:inherit;position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:800;line-height:1;
+  white-space:nowrap;min-height:32px;padding:0 11px 0 9px;background:color-mix(in srgb, var(--white) 88%, transparent);color:var(--ink);border:1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);}
+.cx-reset svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.cx-reset:hover{border-color:var(--ink);}
+.cx-reset:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+@media (max-width:640px){ .cx-reset span{display:none;} .cx-reset{padding:0 8px;min-width:34px;justify-content:center;} }
+.cx-q .cx-reset{display:none;}
+
+/* labels: a white pill with the idea's color */
+.cx-svg text{font-family:var(--font-ui);}
+.cx-lab rect{fill:var(--cx-paper);stroke:currentColor;stroke-width:1.6px;vector-effect:non-scaling-stroke;}
+.cx-lab text{fill:currentColor;font-weight:900;text-anchor:middle;}
+.cx-lab{color:var(--ink);}
+.cx-btitle{fill:var(--muted);font-weight:800;text-anchor:middle;}
+.cx-scr-t{fill:var(--muted);font-weight:700;text-anchor:end;}
+.cx-scr-t.is-l{text-anchor:start;} .cx-scr-t.is-m{text-anchor:middle;}
+.cx-scr-u{fill:var(--muted);font-weight:700;text-anchor:start;}
+
+/* shared pieces */
+.cx-bg{fill:var(--cx-bg);}
+.cx-bottle{fill:color-mix(in srgb, var(--cx-paper) 70%, transparent);stroke:color-mix(in srgb, var(--cx-line) 55%, transparent);stroke-width:1.3px;vector-effect:non-scaling-stroke;}
+.cx-bmark{fill:none;stroke:color-mix(in srgb, var(--cx-line) 35%, transparent);stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-fill.is-blood{fill:var(--cx-blood);}
+.cx-fill.is-f,.cx-fill.is-fresh{fill:var(--cx-fresh);}
+.cx-fill.is-dead{fill:color-mix(in srgb, var(--cx-dead) 70%, var(--cx-paper));}
+.cx-stripes{fill:none;stroke:var(--cx-paper);stroke-width:1.1px;vector-effect:non-scaling-stroke;opacity:.85;}
+.cx-strip{fill:#13201D;stroke:color-mix(in srgb, var(--cx-line) 40%, transparent);}
+.cx-strip-grid{stroke:rgba(120,220,170,.14);stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-ecg,.cx-spiro{fill:none;stroke:#5BE39A;stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+.cx-spiro{stroke:#7FC8F5;}
+.cx-ecg-cur{stroke:rgba(255,255,255,.55);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-vscale{fill:none;stroke:color-mix(in srgb, var(--cx-line) 45%, transparent);stroke-width:2px;vector-effect:non-scaling-stroke;}
+
+/* heart */
+.cx-heart-sac{fill:color-mix(in srgb, var(--cx-muscle) 22%, var(--cx-bg));}
+.cx-heart-wall{fill:var(--cx-muscle);stroke:var(--cx-muscle-dk);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-atrium{fill:color-mix(in srgb, var(--cx-blood) 80%, var(--cx-muscle));stroke:var(--cx-muscle-dk);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-pulm{fill:none;stroke:var(--cx-blood);stroke-width:12px;stroke-linecap:round;}
+.cx-aorta{fill:none;stroke:var(--cx-muscle-dk);stroke-width:42px;stroke-linecap:round;stroke-linejoin:round;}
+.cx-aorta-in{fill:none;stroke:var(--cx-blood-dk);stroke-width:32px;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}
+.cx-cavity{fill:var(--cx-blood);stroke:var(--cx-blood-dk);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-valve{fill:none;stroke:#F4E1C9;stroke-width:5px;stroke-linecap:round;}
+.cx-bolus{fill:var(--cx-blood);stroke:#FFD9D0;stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+
+/* oxygen */
+.cx-tissue{fill:color-mix(in srgb, var(--cx-muscle) 30%, var(--cx-bg));stroke:color-mix(in srgb, var(--cx-muscle-dk) 50%, transparent);}
+.cx-fiber{fill:var(--cx-muscle);} .cx-stria{stroke:var(--cx-muscle-dk);stroke-width:1px;opacity:.45;vector-effect:non-scaling-stroke;}
+.cx-vessel{stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-vessel.is-art{fill:color-mix(in srgb, var(--cx-blood) 35%, var(--cx-paper));stroke:var(--cx-blood-dk);}
+.cx-vessel.is-cap{fill:color-mix(in srgb, var(--cx-blood) 22%, var(--cx-paper));stroke:var(--cx-blood-dk);}
+.cx-vessel.is-ven{fill:color-mix(in srgb, #4D5FA8 30%, var(--cx-paper));stroke:#3A477F;}
+.cx-packet{fill:color-mix(in srgb, var(--cx-blood) calc(var(--k, 1) * 100%), #5A4C9C);stroke:rgba(0,0,0,.2);}
+.cx-o2{fill:#FFB25C;}
+.cx-o2fly{fill:var(--cx-o2);opacity:.85;}
+.cx-tiles{fill:color-mix(in srgb, var(--cx-blood) 18%, var(--cx-paper));stroke:color-mix(in srgb, var(--cx-blood) 45%, transparent);stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-tilebar{fill:var(--cx-o2);}
+
+/* pressure */
+.cx-mon{fill:#2B3235;} .cx-scr{fill:#0E1513;} .cx-mon-panel{fill:#161E1C;}
+.cx-scr-g{fill:none;stroke:rgba(150,200,190,.14);stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-mon .cx-scr-t,.cx-pic[data-scene] .cx-scr-t{fill:var(--muted);}
+.cx-main[data-scene="pressure"] .cx-scr-t,.cx-main[data-scene="pressure"] .cx-scr-u{fill:#9FB4AE;}
+.cx-wave{fill:none;stroke:#FF5A4A;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+.cx-map-hi{fill:rgba(255,120,100,.28);} .cx-map-lo{fill:rgba(90,180,240,.22);}
+.cx-mapline{stroke:#5FD3AE;stroke-width:2.5px;vector-effect:non-scaling-stroke;}
+.cx-pp{fill:none;stroke:#C9A2EE;stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-sweep{stroke:rgba(255,255,255,.22);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-sweep-dot{fill:#FFD2C8;}
+.cx-mon-num{fill:#FF7A6A;font-weight:900;text-anchor:middle;font-variant-numeric:tabular-nums;}
+.cx-art-out{fill:color-mix(in srgb, var(--cx-muscle) 45%, var(--cx-paper));stroke:var(--cx-muscle-dk);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-art-mid{fill:var(--cx-muscle);} .cx-art-lum{fill:var(--cx-blood);}
+
+/* breathing */
+.cx-chest{fill:color-mix(in srgb, #E9C9B0 40%, var(--cx-bg));stroke:color-mix(in srgb, var(--cx-line) 25%, transparent);}
+.cx-ribs{fill:none;stroke:color-mix(in srgb, var(--cx-line) 22%, transparent);stroke-width:7px;stroke-linecap:round;}
+.cx-lung{fill:#E8A2A8;stroke:#B9646E;stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-sacs{fill:var(--cx-fresh);}
+.cx-airway{fill:none;stroke:#C8D3DC;stroke-width:16px;stroke-linecap:round;stroke-linejoin:round;}
+.cx-airfill{fill:none;stroke:var(--cx-dead);stroke-width:10px;stroke-linecap:round;stroke-linejoin:round;}
+.cx-diaph{fill:none;stroke:#B4614E;stroke-width:9px;stroke-linecap:round;}
+
+/* kidney */
+.cx-capsule{fill:color-mix(in srgb, #E4B98F 55%, var(--cx-paper));stroke:#A87A4E;stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-glom{fill:var(--cx-blood);stroke:var(--cx-blood-dk);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-tubule{fill:none;stroke:#D9B07A;stroke-width:16px;stroke-linecap:round;stroke-linejoin:round;}
+.cx-duct{fill:none;stroke:#C99A5E;stroke-width:20px;stroke-linecap:round;}
+.cx-cup{fill:color-mix(in srgb, var(--cx-paper) 60%, transparent);stroke:var(--cx-line);stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+.cx-cupmarks{stroke:color-mix(in srgb, var(--cx-line) 45%, transparent);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-urine{fill:color-mix(in srgb, #E2B21C calc(var(--u, .5) * 75% + 20%), var(--cx-paper));}
+.cx-dots{fill:var(--cx-p);}
+.cx-cyl{fill:none;stroke:var(--cx-line);stroke-width:2.2px;vector-effect:non-scaling-stroke;}
+.cx-cylt{stroke:color-mix(in srgb, var(--cx-line) 55%, transparent);stroke-width:1.4px;vector-effect:non-scaling-stroke;}
+.cx-plasma{fill:#F3DC8F;}
+:root[data-theme="dark"] .cx-plasma{fill:#8C7A3B;}
+
+/* body */
+.cx-floor{fill:color-mix(in srgb, var(--cx-line) 10%, var(--cx-bg));}
+.cx-rule{fill:#E8D7B5;stroke:#A88B55;} .cx-rulet{stroke:#6B5A38;stroke-width:1.4px;vector-effect:non-scaling-stroke;}
+.cx-scale{fill:#9AA5A9;stroke:#5F696D;} .cx-beam{stroke:color-mix(in srgb, var(--cx-line) 30%, transparent);stroke-width:4px;stroke-linecap:round;}
+.cx-skin{fill:#E3B391;stroke:#B98463;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.cx-shirt{fill:#5C7FA8;stroke:#3F5C80;stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.cx-headbar{stroke:var(--cx-h);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-band{fill:none;stroke-width:24px;}
+.cx-band.is-lo{stroke:#7FB3D5;} .cx-band.is-ok{stroke:#66BB8A;} .cx-band.is-hi{stroke:#E9B44C;} .cx-band.is-ob{stroke:#E07B5F;}
+.cx-needle{stroke:var(--ink);stroke-width:4px;stroke-linecap:round;} .cx-pin{fill:var(--ink);}
+
+/* solutes */
+.cx-drop{fill:color-mix(in srgb, #F3DC8F 45%, var(--cx-paper));stroke:#C9A646;stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-drop-hi{fill:rgba(255,255,255,.35);}
+:root[data-theme="dark"] .cx-drop-hi{fill:rgba(255,255,255,.08);}
+.cx-ion.is-na{fill:var(--cx-na);} .cx-ion.is-an{fill:var(--cx-an);opacity:.9;} .cx-ion.is-gl{fill:var(--cx-gl);stroke:#7F5C00;stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-ion.is-ur{fill:var(--cx-ur);stroke:var(--cx-ur);stroke-width:3px;stroke-linecap:round;}
+.cx-ogauge{fill:color-mix(in srgb, var(--cx-line) 10%, var(--cx-paper));stroke:color-mix(in srgb, var(--cx-line) 40%, transparent);}
+.cx-onorm{fill:#9ED8B8;}
+.cx-optr{fill:var(--cx-osm);stroke:var(--cx-osm);stroke-width:2.5px;vector-effect:non-scaling-stroke;}
+.cx-ostack.is-na{fill:var(--cx-na);} .cx-ostack.is-gl{fill:var(--cx-gl);} .cx-ostack.is-ur{fill:var(--cx-ur);}
+
+/* units (review fix 2026-12-23: replaces doses) */
+.cx .tk2-cz.is-sub,.cx-svg .is-sub{--cz:var(--cx-kg);--cz-ink:var(--cx-kg-ink);color:var(--cx-kg-ink);}
+.cx-ufill{fill:color-mix(in srgb, #F3DC8F 40%, var(--cx-paper));}
+.cx-udl{fill:color-mix(in srgb, var(--cx-mg) 22%, transparent);stroke:var(--cx-mg);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-ubands{stroke:color-mix(in srgb, #C9A646 70%, transparent);stroke-width:1.2px;vector-effect:non-scaling-stroke;}
+.cx-ubeak{fill:none;stroke:var(--cx-line);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-ubrace{fill:none;stroke:var(--cx-per);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-pslot{fill:color-mix(in srgb, var(--cx-line) 6%, var(--cx-paper));stroke:color-mix(in srgb, var(--cx-line) 40%, transparent);stroke-width:1.2px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;}
+.cx-pfill{fill:color-mix(in srgb, var(--cx-conc) 45%, var(--cx-paper));stroke:var(--cx-conc);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-pchg{fill:none;stroke:var(--cx-ml);stroke-width:3.5px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.cx-pchg.is-part{stroke-width:1.5px;stroke-dasharray:3 2;}
+:root[data-theme="dark"] .cx-ufill{fill:color-mix(in srgb, #8C7A3B 50%, var(--cx-paper));}
+
+/* knobs: a clear ring so the part under it stays in sight */
+.cx .tk2-drag > .tk2-knob .tk2-dot{background:color-mix(in srgb, var(--white) 40%, transparent);}
+
+/* Test yourself */
+.cx-off{display:none !important;}
+.cx-qbox{display:flex;flex-direction:column;gap:10px;}
+.cx-qtext{margin:0;font-weight:700;font-size:16px;line-height:1.45;}
+.cx-ans{display:flex;flex-direction:column;gap:4px;font-weight:800;}
+.cx-ans-l{font-size:13px;color:var(--muted);}
+.cx-ans-row{display:flex;align-items:center;gap:8px;}
+.cx-in{font:inherit;font-size:18px;font-weight:800;min-width:0;width:9em;max-width:60%;padding:8px 10px;border-radius:10px;border:2px solid color-mix(in srgb, var(--ink) 30%, transparent);background:var(--white);color:var(--ink);}
+.cx-in:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.cx-unit{font-weight:800;color:var(--muted);}
+.cx-fb{margin:0;min-height:0;font-size:14.5px;}
+.cx-fb:empty{display:none;}
+.cx-fb.is-bad{padding:8px 10px;border-radius:10px;background:color-mix(in srgb, #C0392B 12%, var(--white));color:var(--ink);border-left:4px solid #C0392B;}
+.cx-fb.is-warn{padding:8px 10px;border-radius:10px;background:color-mix(in srgb, #B9770E 14%, var(--white));border-left:4px solid #B9770E;}
+.cx-steps{margin:0 0 8px;padding-left:1.3em;line-height:1.6;}
+.cx-sub{margin:0 0 8px;}
+/* heart (front view, a window cut into the left ventricle) */
+.cx-vein{fill:none;stroke:#4D5FA8;stroke-width:34px;stroke-linecap:round;}
+.cx-pulmtr{fill:none;stroke:#5B6EB5;stroke-width:30px;stroke-linecap:round;}
+.cx-heart-wall{fill:var(--cx-muscle);stroke:var(--cx-muscle-dk);stroke-width:2px;vector-effect:non-scaling-stroke;}
+.cx-ra{fill:color-mix(in srgb, var(--cx-muscle) 70%, #6E5BA8);stroke:var(--cx-muscle-dk);stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-groove{fill:none;stroke:#E8C56A;stroke-width:5px;stroke-linecap:round;opacity:.8;}
+.cx-lvwall{fill:var(--cx-muscle-dk);stroke:#7E3426;stroke-width:1.5px;vector-effect:non-scaling-stroke;}
+.cx-pants{fill:#3E4A5C;stroke:#2A3340;stroke-width:1px;vector-effect:non-scaling-stroke;}
+.cx-shoe{fill:#2A2F35;}
+.cx-hair{fill:#5A3B28;}
+.cx .tk2-cz.is-sbp,.cx-svg .is-sbp{--cz:var(--cx-sv);--cz-ink:var(--cx-sv-ink);color:var(--cx-sv-ink);}

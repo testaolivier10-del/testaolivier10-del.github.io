@@ -220,6 +220,7 @@ slip is named). FRQs self-scored with one rubric line per point and full-credit 
     keep climbing and a convergent series to stay at its sum. Up to 40 the bars view is unchanged.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams. The hand-picked list, calculus-bc/data/unit-tests.json, and its loader and checker are gone with them.
+- 2026-12-23 (tools v2 review fixes, lean round 1): Integration methods, Polar lab and Parametric motion fixed per `docs/tools-v2-reviews/calcbc1-review-2026-12-23.md` (4 must fixes in Integration methods, every should fix); details in each `docs/tools-v2-calcbc-<tool>-brief.md`, "Review fixes (2026-12-23)".
 
 ## 9. Open items for the owner
 

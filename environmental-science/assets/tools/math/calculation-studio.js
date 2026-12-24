@@ -74,13 +74,18 @@
   var CHAINS = {
     plant: { id: 'plant', label: 'Power plant', scene: 'plant',
       title: 'A coal power plant',
-      ask: 'How many metric tons of CO₂ does it release?',
+      ask: 'How many tons of CO₂ does it release?',
       start: { min: 1000000, max: 10000000, step: 500000, value: 5000000, unit: 'kWh', what: 'electricity generated in a year' },
-      target: 'tonne CO2',
+      target: 'ton CO2',
+      // EIA: heat rate 10,777 BTU of coal per kWh (Electric Power Annual 2024, table 8.1); coal for power holds about
+      // 18.7 million BTU per short ton, and burning a ton releases about 2.0 tons of CO2 (97 kg CO2 per million BTU,
+      // EIA's factor for coal). Together: 1.15 lb of coal and 2.31 lb (1.05 kg) of CO2 per kWh, the same U.S. fleet
+      // figure Energy chain and the coal-plant drill use (review M1, 2026-12-23; scripts/test/apenv-tool-lean3-review)
       tray: [
-        { id: 'ef', f: [0.9, 'kg CO2', 1, 'kWh'], flip: true, note: 'The plant releases 0.9 kg of CO₂ for each kWh.' },
-        { id: 't', f: [1, 'tonne CO2', 1000, 'kg CO2'], flip: true, note: 'One metric ton is 1,000 kg.' },
-        { id: 'btu', f: [3412, 'BTU', 1, 'kWh'], decoy: true, note: '1 kWh is 3,412 BTU. True, but it does not lead to CO₂.' }
+        { id: 'hr', f: [10777, 'BTU', 1, 'kWh'], flip: true, note: 'The plant burns 10,777 BTU of coal for each kWh it makes (its heat rate).' },
+        { id: 'coal', f: [1, 'ton coal', 18700000, 'BTU'], flip: false, note: 'A ton of coal holds about 18.7 million BTU.' },
+        { id: 'co2', f: [2.0, 'ton CO2', 1, 'ton coal'], flip: true, note: 'Burning a ton of coal releases about 2.0 tons of CO₂.' },
+        { id: 'btu', f: [3412, 'BTU', 1, 'kWh'], decoy: true, note: 'A kWh of electricity holds 3,412 BTU, true, but the plant burns 10,777 BTU of coal to make it: use the heat rate.' }
       ] },
     car: { id: 'car', label: 'Commute', scene: 'car',
       title: 'A commuter car',
@@ -114,7 +119,7 @@
         { id: 'k', f: [1, 'kW', 1000, 'W'], flip: true, note: '1 kW is 1,000 W.' }
       ] }
   };
-  var PRETTY = { 'kg CO2': 'kg CO₂', 'tonne CO2': 'metric ton CO₂', 'm2': 'm²', 'km2': 'km²', 'mi/yr': 'mi/yr', 'kW*h': 'kWh', 'kW*h/yr': 'kWh/yr', 'gal/day': 'gal/day', 'L/yr': 'L/yr', 'kg CO2/yr': 'kg CO₂/yr' };
+  var PRETTY = { 'kg CO2': 'kg CO₂', 'tonne CO2': 'metric ton CO₂', 'ton CO2': 'ton CO₂', 'ton coal': 'ton coal', 'm2': 'm²', 'km2': 'km²', 'mi/yr': 'mi/yr', 'kW*h': 'kWh', 'kW*h/yr': 'kWh/yr', 'gal/day': 'gal/day', 'L/yr': 'L/yr', 'kg CO2/yr': 'kg CO₂/yr' };
   function pretty(u){ return PRETTY[u] || String(u).replace(/CO2/g, 'CO₂'); }
   // Setup spelling of a token (ApEnvExpr reads tonne, kg CO2, bulbs ...).
   var TYPED = { 'tonne CO2': 'tonne CO2', bulb: 'bulbs' };
@@ -132,7 +137,16 @@
   function unitText(ts){
     var top = [], bot = [];
     ts.forEach(function(t){ (t.s > 0 ? top : bot).push(t.u); });
-    var join = function(a){ var s = a.join('·'); return s === 'kW·h' ? 'kWh' : s.replace('kW·h', 'kWh'); };
+    // kW and h pair into kWh wherever they stand (review M5: "kWkWhh" from a replace of the first pair only); a unit
+    // left twice reads as a square ("kWh²/BTU", "mi²/yr·gal").
+    var join = function(a){
+      var l = a.slice(), out = [];
+      while(l.indexOf('kW') >= 0 && l.indexOf('h') >= 0){ l.splice(l.indexOf('kW'), 1); l.splice(l.indexOf('h'), 1); out.push('kWh'); }
+      out = out.concat(l);
+      var seen = [], cnt = {};
+      out.forEach(function(u){ if(!cnt[u]){ cnt[u] = 0; seen.push(u); } cnt[u]++; });
+      return seen.map(function(u){ return u + (cnt[u] === 2 ? '²' : cnt[u] === 3 ? '³' : cnt[u] > 3 ? '^' + cnt[u] : ''); }).join('·');
+    };
     return (top.length ? pretty(join(top)) : '1') + (bot.length ? '/' + pretty(join(bot)) : '');
   }
   /* The chain as the student built it: start, then tiles in order. Units
@@ -499,7 +513,7 @@
     var overall = calc('chainEfficiency', es);
     if(c.form === 'input'){
       var out = between(r, c.out, c.outStep || 10), need = calc('inputNeeded', [out, overall]);
-      var text = '<p>' + c.lead + ' ' + c.stages.map(function(s, i){ return s.name + ' ' + es[i] + '%'; }).join(', ') + '.</p><p><b>Overall efficiency</b>, then <b>' + c.ask.replace('{out}', nf(out)) + '</b></p>';
+      var text = '<p>' + c.lead + ' ' + c.stages.map(function(s, i){ return s.name + ' ' + es[i] + '%'; }).join(', ') + '.</p><p><b>Overall efficiency</b>, then <b>' + (function(t){ return t.charAt(0).toLowerCase() + t.slice(1); })(c.ask.replace('{out}', nf(out))) + '</b></p>';
       var steps = [
         setupStep(es.map(function(e){ return raw(e / 100); }).join(' * ') + ' * 100', { mustUse: es.map(function(e){ return raw(e / 100); }), hint: 'Multiply the efficiencies as decimals, then × 100 for a percent.',
           mistakes: [{ expr: '(' + es.join(' + ') + ') / ' + es.length, why: 'Efficiencies in a chain multiply; they do not average.' }] }),
@@ -566,7 +580,7 @@
 
   /* Biomagnification: concentration × factor^steps */
   GEN.biomag = function(r, c){
-    var c0 = pick(r, c.c0), f = pick(r, c.factor || [10]), n = between(r, [2, Math.min(4, c.chain.length - 1)], 1);
+    var c0 = +(pick(r, c.c0) * pick(r, [1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9])).toPrecision(9), f = pick(r, c.factor || [10]), n = between(r, [2, Math.min(4, c.chain.length - 1)], 1);
     var ans = calc('biomagnify', [c0, f, n]);
     var text = '<p>' + c.lead.replace('{c0}', nf(c0, 6)) + ' At each step up the food chain the concentration is about ' + f + ' times higher.</p><p>Food chain: ' + c.chain.join(' → ') + '. <b>Estimate the concentration in the ' + c.chain[n] + '.</b></p>';
     var steps = [
@@ -574,7 +588,7 @@
         mistakes: [{ expr: raw(c0) + ' ppm * ' + f + ' * ' + n, why: 'The factor multiplies at every step: × ' + f + '^' + n + ', not × ' + f + ' × ' + n + '.' }, { expr: raw(c0) + ' ppm * ' + f + '^' + (n + 1), why: 'Count the steps from the ' + c.chain[0] + ': ' + n + '.' }] }),
       answerStep(ans, 'ppm', { units: ['parts per million'], mistakes: [{ value: c0 * f * n, why: 'Biomagnification multiplies at each step: × ' + f + '^' + n + '.' }, { value: c0 * Math.pow(f, n + 1), why: 'One step too many. Count from the ' + c.chain[0] + '.' }] }),
       choice('why', 'Why does the concentration rise up the food chain?', [
-        ['The toxin is fat-soluble and not excreted, and each predator eats many prey that each carry it.', 'Right. Persistent, fat-soluble toxins stay in tissue, so each level takes in the load of many organisms below it.'],
+        ['The toxin is persistent: it stays in tissue and is not excreted, and each predator eats many prey that each carry it.', 'Right. Persistent toxins stay in the body (DDT in fat, methylmercury bound to protein in muscle), so each level takes in the load of many organisms below it.'],
         ['Each organism makes more of the toxin as it grows.', 'Organisms do not make the toxin; they take it in and keep it.'],
         ['Top predators drink more contaminated water.', 'Most of the dose comes from food, not water: the prey already hold it.'],
         ['The toxin gets more concentrated as it breaks down.', 'Persistent toxins break down slowly; their concentration rises because they build up, not because they break down.']
@@ -587,8 +601,9 @@
   /* Total fertility rate from age-specific rates */
   var BANDS = ['15–19', '20–24', '25–29', '30–34', '35–39', '40–44', '45–49'];
   GEN.tfr = function(r, c){
-    var shape = c.shape || [0.25, 1, 1.1, 0.85, 0.5, 0.15, 0.03], level = between(r, c.level, 5);
-    var asfr = shape.map(function(s){ return Math.max(1, Math.round(s * level / 5) * 5); });
+    // three shapes of a fertility schedule (early, middle, late peak) and a little spread per age group
+    var shape = c.shape || pick(r, [[0.25, 1, 1.1, 0.85, 0.5, 0.15, 0.03], [0.45, 1.15, 1, 0.7, 0.4, 0.12, 0.02], [0.12, 0.7, 1.1, 1.05, 0.65, 0.2, 0.04]]), level = between(r, c.level, 5);
+    var asfr = shape.map(function(s){ return Math.max(1, Math.round(s * level / 5 + (r() - 0.5) * 1.6) * 5); });
     var t = calc('tfr', [asfr, 5]), above = calc('aboveReplacement', [t]);
     var text = '<p>' + c.lead + ' The table gives births per 1,000 women in each 5-year age group (invented data for practice).</p>' +
       '<table class="env-data cs-tbl"><caption>Births per 1,000 women per year</caption><thead><tr><th scope="col">Age</th>' + BANDS.map(function(b){ return '<td>' + b + '</td>'; }).join('') + '</tr></thead><tbody><tr><th scope="row">Rate</th>' + asfr.map(function(v){ return '<td>' + v + '</td>'; }).join('') + '</tr></tbody></table>' +
@@ -628,14 +643,17 @@
         mistakes: [{ expr: raw(tm) + ' ' + c.tu + ' / ' + raw(pm) + ' people', why: 'Write out the scale words: ' + nf(tm, 2) + ' ' + c.totalWord + ' is ' + raw(tm) + ' × 10^' + Math.round(Math.log10(c.totalScale)) + ', and ' + nf(pm, 1) + ' ' + c.popWord + ' is ' + raw(pm) + ' × 10^' + Math.round(Math.log10(c.popScale)) + '.' }] }),
       answerStep(ans, c.tu + '/person', { units: c.units, mistakes: [{ value: tm / pm, why: 'The scale words do not cancel: a ' + c.totalWord + ' over a ' + c.popWord + ' is 10^' + Math.round(Math.log10(c.totalScale / c.popScale)) + '.' }] }),
       choice('sci', 'Which is ' + nf(ans, 0) + ' ' + c.tShow + ' per person in scientific notation (3 figures)?', (function(){
-        var e = Math.floor(Math.log10(ans) + 1e-12), m = +(ans / Math.pow(10, e)).toPrecision(3);
+        // three figures written out, trailing zeros kept: 9.80 × 10², not 9.8 × 10² (review should fix 6)
+        var e = Math.floor(Math.log10(ans) + 1e-12), m = (ans / Math.pow(10, e)).toPrecision(3);
+        if(+m >= 10){ e++; m = (ans / Math.pow(10, e)).toPrecision(3); }
+        var m10 = (+m * 10).toPrecision(3);
         return [[m + ' × 10' + sup(e), 'Right. Move the decimal point ' + e + ' places.'],
           [m + ' × 10' + sup(e + 1), 'One power of ten too many: count the places the decimal point moves (' + e + ').'],
           [m + ' × 10' + sup(e - 1), 'One power of ten too few: count the places the decimal point moves (' + e + ').'],
-          [String(+(m * 10).toPrecision(4)) + ' × 10' + sup(e - 2), 'That is 10 times too small: ' + String(+(m * 10).toPrecision(4)) + ' × 10' + sup(e - 2) + ' = ' + m + ' × 10' + sup(e - 1) + '.']];
+          [m10 + ' × 10' + sup(e - 2), 'That is 10 times too small: ' + m10 + ' × 10' + sup(e - 2) + ' = ' + m + ' × 10' + sup(e - 1) + '.']];
       })())
     ];
-    var sol = [nf(tm, 2) + ' ' + c.totalWord + ' = ' + nf(tot) + ' = ' + sci(tot) + '; ' + nf(pm, 1) + ' ' + c.popWord + ' = ' + nf(N) + ' = ' + sci(N) + '.', 'Per person = ' + sci(tot) + ' / ' + sci(N) + ' = ' + nf(ans, 0) + ' ' + c.tShow + '.', 'Calculator-free: divide the numbers, subtract the powers of ten.'];
+    var sol = [nf(tm, 2) + ' ' + c.totalWord + ' = ' + nf(tot) + ' = ' + sci(tot) + '; ' + nf(pm, 1) + ' ' + c.popWord + ' = ' + nf(N) + ' = ' + sci(N) + '.', 'Per person = (' + sci(tot) + ') / (' + sci(N) + ') = ' + nf(ans, 0) + ' ' + c.tShow + '.', 'Calculator-free: divide the numbers, subtract the powers of ten.'];
     return { text: text, steps: steps, solution: sol, figure: { kind: 'scale', tot: tot, N: N, ans: ans, tu: c.tShow }, given: { tot: tot, N: N } };
   };
 

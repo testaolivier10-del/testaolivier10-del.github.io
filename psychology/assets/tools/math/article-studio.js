@@ -105,14 +105,14 @@
       sig: variant !== 'null', higher: means[hi] > means[lo] ? hi : lo };
   }
   function corrStudy(ctx, variant, r){
-    var X = ctx.x, Y = ctx.y, n = ctx.participants.n, pts, rv, guard = 0;
+    var X = ctx.x, Y = ctx.y, n = ctx.participants.n, pts, rv, guard = 0, spread = r.pick([0.12, 0.18, 0.26]);
     var dir = variant === 'reverse' ? -ctx.direction : ctx.direction;
     var xm = (X.range[0] + X.range[1]) / 2, ym = (Y.range[0] + Y.range[1]) / 2, k = (Y.range[1] - Y.range[0]) / (X.range[1] - X.range[0]);
     do {
       pts = [];
       for(var i = 0; i < n; i++){
         var x = M.round(r.between(X.range[0], X.range[1], 6), X.dec || 0);
-        var noise = M.normal(r, 0, (Y.range[1] - Y.range[0]) * (variant === 'null' ? 0.22 : 0.13));
+        var noise = M.normal(r, 0, (Y.range[1] - Y.range[0]) * (variant === 'null' ? 0.22 : spread));
         var y = variant === 'null' ? ym + noise : ym + dir * 0.75 * k * (x - xm) + noise;
         y = Math.min(Y.range[1], Math.max(Y.range[0], M.round(y, Y.dec || 0)));
         pts.push([x, y]);
@@ -123,6 +123,91 @@
     var r2 = M.round(rv, 2);
     return { kind: 'r', variant: variant, points: pts, r: rv, r2: r2, n: n, dir: Math.abs(r2) < 0.1 ? 0 : r2 > 0 ? 1 : -1,
       slope: S().evaluate({ fn: 'slope', args: [pts] }), intercept: S().evaluate({ fn: 'intercept', args: [pts] }), describe: S().describe(r2) };
+  }
+
+
+  /* ------------------------------------------------------------ the study factory (tools v2 depth pass, 2026-12-23) */
+  /* A factory context (data: factory: true, templates: [...]) builds a new invented study for every problem: a
+     template (the topic, its experiment, correlational or naturalistic version, two operational definitions of the
+     outcome), one of its samples (below), the sample size, and the ethical safeguards the summary then describes.
+     The built study has every field an authored context has, so summary(), parts() and generate() treat both alike;
+     generate() returns it as p.built. Record ids stay article-studio:<factory id>:<step>. */
+  var PLACES = { city: ['Columbus, Ohio', 'Austin, Texas', 'Portland, Oregon', 'Atlanta, Georgia', 'Denver, Colorado', 'Milwaukee, Wisconsin', 'Raleigh, North Carolina', 'Sacramento, California'],
+    school: ['a public university in Ohio', 'a state university in Texas', 'a college in Oregon', 'a university in Georgia', 'a state university in Arizona', 'a college in Vermont'] };
+  var SAMPLES = {
+    college: { ages: [18, 22], who: 'university students', person: 'student', minor: false, reward: 'their course credit', via: ['an introductory psychology course', 'flyers in the student center', 'a campus email list'], where: 'school',
+      gen: [{ key: 'yes', pop: 'first-year students at other US universities', because: 'the participants were 18- to 22-year-old university students, much like first-year students at other US universities.' },
+        { key: 'no', pop: 'adults over 65', because: 'every participant was a university student aged 18 to 22, and adults over 65 differ from them in age and daily routines.' }] },
+    teens: { ages: [14, 17], who: 'high school students', person: 'student', minor: true, reward: 'a $10 gift card', via: ['a letter sent home from school', 'an announcement at a school assembly'], where: 'hs',
+      gen: [{ key: 'yes', pop: 'high school students in other US cities', because: 'the participants were 14- to 17-year-old high school students in a US city, much like high school students in other US cities.' },
+        { key: 'no', pop: 'adults in their 50s', because: 'every participant was a teenager aged 14 to 17, and adults in their 50s differ from them in age and development.' }] },
+    adults: { ages: [25, 60], who: 'adults', person: 'participant', minor: false, reward: 'a $25 gift card', via: ['online ads', 'a community newsletter', 'posters at public libraries'], where: 'city',
+      gen: [{ key: 'yes', pop: 'working-age adults in other large US cities', because: 'the participants were adults aged 25 to 60 living in a large US city, like working-age adults in other large US cities.' },
+        { key: 'no', pop: 'children under 10', because: 'every participant was an adult aged 25 to 60, and children under 10 differ from them in age and development.' }] },
+    older: { ages: [65, 85], who: 'older adults', person: 'participant', minor: false, reward: 'a $25 gift card', via: ['senior center newsletters', 'notices at three senior centers'], where: 'city',
+      gen: [{ key: 'yes', pop: 'adults over 65 in other US communities', because: 'the participants were adults aged 65 to 85 living in a US city, like older adults in other US communities.' },
+        { key: 'no', pop: 'teenagers', because: 'every participant was 65 to 85 years old, and teenagers differ from them in age and development.' }] },
+    kids: { ages: [8, 11], who: 'children', person: 'child', minor: true, reward: 'a small prize', via: ['letters sent home from four elementary schools'], where: 'elem',
+      gen: [{ key: 'yes', pop: 'children aged 8 to 11 at other US elementary schools', because: 'the participants were 8- to 11-year-olds at US elementary schools, like children the same age at other US schools.' },
+        { key: 'no', pop: 'adults', because: 'every participant was a child aged 8 to 11, and adults differ from them in age and development.' }] },
+    young: { ages: [4, 6], who: 'preschool children', person: 'child', minor: true, reward: 'a sticker', via: ['letters sent home from three preschools'], where: 'pre',
+      gen: [{ key: 'yes', pop: 'preschool children in other US cities', because: 'the participants were 4- to 6-year-olds at US preschools, like preschool children in other US cities.' },
+        { key: 'no', pop: 'teenagers', because: 'every participant was a child aged 4 to 6, and teenagers differ from them in age and development.' }] }
+  };
+  function nWord(n){ return n; }
+  function buildStudy(fctx, r){
+    var tpl = r.pick(fctx.templates), designs = ['exp', 'cor', 'nat'].filter(function(k){ return tpl[k]; }), dk = r.pick(designs), D = tpl[dk];
+    var dvs = tpl.dvs.filter(function(v){ return dk !== 'cor' || (v.y && !v.noCor); }), v = r.pick(dvs);
+    var sk = r.pick(tpl.samples), SA = SAMPLES[sk];
+    var n = dk === 'cor' ? r.pick([30, 36, 40, 45, 50]) : r.pick([40, 48, 60, 72, 80, 90, 100]);
+    var place = r.pick(PLACES.city), girls = Math.round(n * r.between(0.42, 0.58, 3)), boys = n - girls;
+    var where = SA.where === 'school' ? r.pick(PLACES.school) : SA.where === 'hs' ? 'two high schools in ' + place : SA.where === 'elem' ? 'four elementary schools in ' + place : SA.where === 'pre' ? 'three preschools in ' + place : place;
+    var via = r.pick(SA.via), meanAge = M.fixed(r.between(SA.ages[0] + 0.6, SA.ages[1] - 0.6, 3), 1);
+    var gw = SA.minor ? ['Girls and boys', 'girls', 'boys'] : ['Women and men', 'women', 'men'];
+    var ctx = { id: fctx.id, topic: tpl.topic, built: tpl.id, design0: dk, title: tpl.title, intro: tpl.intro, concept: tpl.concept, variants: tpl.variants };
+    ctx.participants = { n: n,
+      html: (dk === 'nat' ? 'Observers watched ' : '') + n + ' ' + SA.who + ' (ages ' + SA.ages[0] + ' to ' + SA.ages[1] + ') ' + (SA.where === 'city' ? 'living in ' : 'at ') + where + (dk === 'nat' && tpl.nat.public ? '' : ', recruited through ' + via) + '; ' + girls + ' ' + gw[1] + ' and ' + boys + ' ' + gw[2] + '.',
+      table: [['Ages', SA.ages[0] + ' to ' + SA.ages[1] + ' (mean ' + meanAge + ')'], [gw[0], girls + ' and ' + boys], [dk === 'nat' && tpl.nat.public ? 'Where' : 'Recruited from', dk === 'nat' && tpl.nat.public ? cap(where) : cap(via) + ', ' + where]] };
+    if(dk === 'nat' && tpl.nat.public){ var pw = tpl.nat.pubWho.replace('{where}', where); ctx.participants.html = 'Observers recorded ' + n + ' ' + pw + ' (ages ' + SA.ages[0] + ' to ' + SA.ages[1] + ', as judged by the observers); about ' + girls + ' ' + gw[1] + ' and ' + boys + ' ' + gw[2] + '.'; ctx.participants.table = [['Who', cap(pw)], ['Ages', SA.ages[0] + ' to ' + SA.ages[1] + ' (judged by the observers)'], [gw[0], girls + ' and ' + boys]]; }
+    var cor = dk === 'cor';
+    ctx.dv = { name: v.name, what: v.what, how: cor && v.howCor ? v.howCor : v.how, howNear: cor && v.howNearCor ? v.howNearCor : v.howNear, vague: v.vague, near: v.near, sentence: cor && v.sentenceCor ? v.sentenceCor : v.sentence,
+      res: v.res, more: v.more, axis: v.axis, max: v.max, base: v.base, gap: v.gap, nullGap: v.nullGap, dec: v.dec };
+    ctx.design = D.design; ctx.procedure = D.procedure; ctx.flaw = D.flaw;
+    if(cor){
+      ctx.kind = 'r'; ctx.method = 'correlational'; ctx.x = D.x; ctx.y = v.y; ctx.direction = v.dir; ctx.iv = D.x.name; ctx.ivWhat = D.x.what;
+      ctx.methodWhy = 'The researchers measured ' + D.x.name + ' and ' + v.y.name + ' in each participant without changing anything, then computed r.';
+      ctx.hypothesis = 'participants who ' + D.x.more + ' would also ' + (v.dir > 0 ? v.y.up : v.y.down);
+      ctx.dv.res = ''; ctx.dv.more = '';
+    } else {
+      ctx.kind = 'means'; ctx.method = dk === 'exp' ? 'experiment' : 'naturalistic'; ctx.iv = D.iv; ctx.ivWhat = D.ivWhat;
+      ctx.groups = D.groups.map(function(g){ return { name: g.name, short: g.short, label: g.label, who: g.who }; });
+      var hi = v.hi, lo = 1 - hi; ctx.predict = [hi, lo];
+      ctx.methodWhy = dk === 'exp' ? 'The researchers manipulated ' + D.iv + ' and randomly assigned participants to the groups.' : 'The researchers watched and recorded behavior in its natural setting without stepping in or assigning anyone to a group.';
+      var noun = dk === 'exp' ? 'participants' : SA.minor ? 'children' : 'people';
+      // the hypothesis names the group the researchers changed first (the "less" wording when it is predicted lower)
+      ctx.hypothesis = hi === 1 && v.lessInf ? noun + ' who ' + D.groups[0].who + ' would ' + v.lessInf + ' than ' + noun + ' who ' + D.groups[1].who
+        : noun + ' who ' + D.groups[hi].who + ' would ' + v.moreInf + ' than ' + noun + ' who ' + D.groups[lo].who;
+    }
+    // ethics the summary describes, and the ones it does not (never a twin of a described one: no assent or parental
+    // consent offered against an adult's informed consent, no informed consent against a parent's, no protection
+    // from harm, which every reviewed study claims)
+    var E2 = [], pub = dk === 'nat' && tpl.nat.public, task = D.task || tpl.task;
+    var T2 = { consent: 'Before the study, each participant signed a consent form explaining that they would ' + task + '.',
+      parent: 'A parent or guardian of each ' + SA.person + ' signed a permission form describing the study before it began.',
+      assent: sk === 'young' ? 'Each child was asked, in simple words, whether they wanted to take part, and only children who said yes did.' : 'Each ' + SA.person + ' was told in plain words that they would ' + task + ', and agreed before starting.',
+      withdraw: (SA.minor ? 'Each ' + SA.person + ' was told they could stop at any time and still get ' : 'Participants were told they could stop at any time and still receive ') + SA.reward + '.',
+      confidential: pub ? 'Observers recorded no names, faces or other details that could identify anyone.' : dk === 'nat' ? 'Observers recorded each child by a number, never by name.' : 'Each participant’s answers were stored under a code number, never a name.',
+      irb: 'A university institutional review board approved the study before it began.',
+      debrief: tpl.debrief };
+    var pool;
+    if(pub){ E2 = ['irb', 'confidential']; pool = ['consent', 'debrief', 'withdraw']; }
+    else if(dk === 'nat'){ E2 = ['parent', 'irb', 'confidential']; pool = ['debrief', 'withdraw']; }
+    else if(SA.minor){ E2 = ['parent', 'assent'].concat(M.shuffle(r, ['withdraw', 'confidential', 'irb']).slice(0, r.int(0, 1))); pool = ['debrief', 'withdraw', 'confidential', 'irb']; }
+    else { E2 = ['consent'].concat(M.shuffle(r, ['withdraw', 'confidential', 'irb']).slice(0, tpl.deceive ? 1 : r.int(1, 2))); if(tpl.deceive) E2.push('debrief'); pool = ['debrief', 'withdraw', 'confidential', 'irb']; }
+    ctx.ethics = E2.map(function(g){ return { g: g, how: T2[g] }; });
+    ctx.ethicsAbsent = pool.filter(function(g){ return E2.indexOf(g) < 0; });
+    ctx.generalize = SA.gen.map(function(g){ return { key: g.key, pop: g.pop, because: g.because }; });
+    return ctx;
   }
 
   /* ------------------------------------------------------------ the summary */
@@ -231,7 +316,7 @@
     var dv = ctx.dv;
     var opts = [
       opt(cap(dv.what), 'Right: this is what the researchers counted or scored for ' + dv.name + '.', true),
-      opt(cap(dv.vague), 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
+      opt(cap(dv.vague) + r.pick([', as the participants experienced it during the study', ', however each participant understood it during the study', ', in the everyday sense that most people would give it', ', as each person happened to feel it at the time of the study']), 'That describes ' + dv.name + ' in general. An operational definition says how this study measured it: what was counted or scored.'),
       opt(cap(ctx.ivWhat), ctx.method === 'experiment' ? 'That is the independent variable, the one the researchers manipulated. Part B asks how the outcome, ' + dv.name + ', was measured.' : 'That is how the other variable, ' + ctx.iv + ', was measured. This part asks about ' + dv.name + '.'),
       opt(cap(dv.near), 'The summary never measured this. Use the measure the Method describes.')
     ];
@@ -262,25 +347,25 @@
       cell: M.cell(st.diff, 0, mistakes, step / 10), d: d, practice: '3.B', level: 'apply' };
   }
   function stepStat(r, ctx, st){
-    var right = statRight(ctx, st), opts = [opt(right, 'Right: it names the groups, the direction and what the result shows' + (st.kind === 'r' ? ', without claiming cause.' : ', including what the significance means.'), true)];
+    var right = statRight(ctx, st), opts = [opt(right, st.kind === 'r' ? (st.dir === 0 ? 'Right: it names the two variables and reads an r near 0 as little or no relationship in this sample.' : 'Right: it names the two variables, the direction and the strength, without claiming cause.') : 'Right: it names the groups, the direction and what the result shows, including what the significance means.', true)];
     if(st.kind === 'r'){
       var rr = '<i>r</i> = ' + rtxt(st.r2), dirW = st.dir > 0 ? ctx.y.up : ctx.y.down, other = st.dir > 0 ? ctx.y.down : ctx.y.up;
       if(st.dir !== 0){
-        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' causes participants to ' + dirW + '.', 'A correlation cannot show cause: a third variable or the reverse direction could explain it. Say what r shows: how the two variables go together.'));
-        opts.push(opt(rr + ' shows that participants who ' + ctx.x.more + ' tended to ' + other + '.', 'The direction is reversed. A ' + (st.dir > 0 ? 'positive' : 'negative') + ' r means the two rise ' + (st.dir > 0 ? 'together' : 'and fall in opposite directions') + '.'));
-        opts.push(opt(rr + ' means ' + M.fixed(Math.abs(st.r2) * 100, 0) + '% of the participants ' + dirW.replace(/^tended to /, '') + '.', 'r is not a percent of people. It runs from −1 to 1 and gives the direction and strength of a relationship.'));
+        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' causes participants to ' + dirW + ', because the two moved together in this sample.', 'A correlation cannot show cause: a third variable or the reverse direction could explain it. Say what r shows: how the two variables go together.'));
+        opts.push(opt(rr + ' is ' + st.describe + ': participants who ' + ctx.x.more + ' tended to ' + other + '. A correlation does not show that one causes the other.', 'The direction is reversed. A ' + (st.dir > 0 ? 'positive' : 'negative') + ' r means the two rise ' + (st.dir > 0 ? 'together' : 'and fall in opposite directions') + '.'));
+        opts.push(opt(rr + ' means that ' + M.fixed(Math.abs(st.r2) * 100, 0) + '% of the participants in this study ' + dirW.replace(/^tended to /, '') + ', and the rest did not.', 'r is not a percent of people. It runs from −1 to 1 and gives the direction and strength of a relationship.'));
       } else {
-        opts.push(opt(rr + ' shows a strong relationship between ' + ctx.x.name + ' and ' + ctx.y.name + '.', 'An r this close to 0 is little or no correlation. Strength is how far r is from 0.'));
-        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' has no effect on anything.', 'Too far: the study looked at ' + ctx.y.name + ' only, and a correlational study cannot test effects. Say what r shows for these two variables.'));
-        opts.push(opt('The correlation coefficient is a number between −1 and 1.', 'That defines r in general. The point is for what r shows in this study.'));
+        opts.push(opt(rr + ' shows a strong relationship between ' + ctx.x.name + ' and ' + ctx.y.name + ' in these participants, so the two go together closely.', 'An r this close to 0 is little or no correlation. Strength is how far r is from 0.'));
+        opts.push(opt(rr + ' shows that ' + ctx.x.name + ' has no effect on anything, so changing it would never change how people do.', 'Too far: the study looked at ' + ctx.y.name + ' only, and a correlational study cannot test effects. Say what r shows for these two variables.'));
+        opts.push(opt('The correlation coefficient is a number between −1 and 1 that tells how two variables go together in a set of data.', 'That defines r in general. The point is for what r shows in this study.'));
       }
     } else {
       var H = ctx.groups[st.higher].name, otherI = st.higher === st.hi ? st.lo : st.hi, Lw = ctx.groups[otherI].name;
       var mH = fx(st.means[st.higher], st.dec), mL = fx(st.means[otherI], st.dec);
-      opts.push(opt(cap(Lw) + ' ' + ctx.dv.more + ' on average (' + mL + ') than ' + H + ' (' + mH + ').', 'The direction is reversed: ' + H + ' had the higher mean. Read the Results again.'));
-      opts.push(opt('The mean of ' + H + ' was ' + mH + ' and the mean of ' + Lw + ' was ' + mL + '.', 'This restates the numbers. Part C needs what they show: which group was higher, and whether the difference is likely due to chance.'));
-      if(st.sig) opts.push(opt('Statistically significant means the difference is large and important.', 'Significance is not size. It means the difference is unlikely to be due to chance alone; and the answer must be about these groups.'));
-      else opts.push(opt(cap(H) + ' ' + ctx.dv.more + ', so ' + ctx.groups[st.higher].short + ' made a real difference.', 'Not statistically significant means the difference could plausibly be due to chance, so it is not evidence of a real difference.'));
+      opts.push(opt(cap(Lw) + ' ' + ctx.dv.more + ' on average (' + mL + ') than ' + H + ' (' + mH + '). ' + (st.sig ? 'The difference is statistically significant, so it is unlikely to be due to chance alone.' : 'The difference is not statistically significant, so it could plausibly be due to chance.'), 'The direction is reversed: ' + H + ' had the higher mean. Read the Results again.'));
+      opts.push(opt('The mean of ' + H + ' was ' + mH + ' and the mean of ' + Lw + ' was ' + mL + ', the average scores of the two groups in this study.', 'This restates the numbers. Part C needs what they show: which group was higher, and whether the difference is likely due to chance.'));
+      if(st.sig) opts.push(opt('Statistically significant means the difference between ' + H + ' and ' + Lw + ' is large and important, so the groups differ by a lot.', 'Significance is not size. It means the difference is unlikely to be due to chance alone; and the answer must be about these groups.'));
+      else opts.push(opt(cap(H) + ' ' + ctx.dv.more + ' on average (' + mH + ' against ' + mL + '), so ' + ctx.groups[st.higher].short + ' made a real difference for these participants.', 'Not statistically significant means the difference could plausibly be due to chance, so it is not evidence of a real difference.'));
     }
     return choice(r, st.kind === 'r' ? 'rstat' : 'stat', '<b>Part C.</b> Explain what the result' + (st.kind === 'r' ? ' (<i>r</i>)' : '') + ' shows for these participants.', opts, st.kind === 'r' ? '3.A' : '3.C', st.kind === 'r' ? 'Sign gives the direction; distance from 0 gives the strength.' : 'Which group was higher, and was the difference statistically significant?');
   }
@@ -296,19 +381,33 @@
     var others = ctx.ethics.filter(function(x){ return x.g !== e.g; });
     var opts = [opt(e.how, 'Right: that is how this study applied ' + low(GUIDE[e.g].name) + '.', true),
       opt(GUIDE[e.g].def, 'That is the general definition. Part D needs how these researchers applied it, from the summary.'),
-      opt('They made sure the study was ethical and safe for everyone.', 'Too vague to score: describe the specific step the researchers took.')];
+      opt('They made sure the study was ethical and safe for everyone who took part in it, from start to finish.', 'Too vague to score: describe the specific step the researchers took.')];
     if(others.length) opts.push(opt(others[0].how, 'True, but that is how they applied ' + low(GUIDE[others[0].g].name) + ', not ' + low(GUIDE[e.g].name) + '.'));
-    else opts.push(opt('They randomly assigned participants to the conditions.', 'That is a design feature, not how an ethical guideline was applied.'));
+    else opts.push(opt('They randomly assigned participants to the conditions, so the groups started out alike in every other way.', 'That is a design feature, not how an ethical guideline was applied.'));
     return choice(r, 'ehow', 'Describe how the researchers applied ' + low(GUIDE[e.g].name) + '.', opts, '2.D');
   }
   var VERDICT = { yes: 'Yes', no: 'No', partly: 'Partly' };
+  /* Part E (review M3, 2026-12-23): no option repeats the key's reason with the other verdict, and the verdicts are
+     always two Yes and two No (the key, a misreading of who took part with the other verdict, a sample-size Yes and a
+     design-flaw No), so the key's verdict is never the odd one out and counting verdicts finds nothing. */
   function stepGeneral(r, ctx){
     var g = ctx.generalize[Math.floor(r() * ctx.generalize.length)], P = ctx.participants;
-    var other = g.key === 'no' ? 'yes' : 'no';
+    var og = ctx.generalize.filter(function(x){ return x.key !== g.key && x.pop !== g.pop; })[0];
+    // four wordings for each wrong option, two of them without the population phrase (second recheck): neither the
+    // template nor the phrase picks out the key
+    var oth = og ? og.pop : 'a very different group', w = r.int(0, 3), w2 = r.int(0, 3), w3 = r.int(0, 3);
+    var misread = g.key === 'yes'
+      ? ['No: the participants were ' + oth + ', who differ from ' + g.pop + '.', 'No: everyone studied was ' + oth + ', and ' + g.pop + ' are a different group.', 'No: the people studied belong to a different group from the one the question asks about.', 'No: the participants differ in age, place or culture from the group the question asks about.'][w]
+      : ['Yes: the participants were ' + g.pop + ' themselves, so the result applies to them directly.', 'Yes: the people studied were ' + g.pop + ', so the finding carries straight over to them.', 'Yes: the people studied were exactly the group the question asks about.', 'Yes: the participants match the asked-about group in every way that matters.'][w];
+    var size = ['Yes: ' + P.n + ' participants is a large enough sample to say the result holds for ' + g.pop + '.', 'Yes: with ' + P.n + ' people taking part, the sample is big enough to cover ' + g.pop + '.', 'Yes: with ' + P.n + ' people taking part, the sample is big enough to generalize.', 'Yes: ' + P.n + ' participants is plenty, so the result should hold well beyond this one study.'][w2];
+    // a flaw that already ends in its own ", so ..." gets no second one
+    var fl = ctx.flaw.replace(/\.$/, ''), hasSo = /, so /.test(fl);
+    var flaw = hasSo ? ['No: ' + fl + ', and the result may not hold for ' + g.pop + '.', 'No: ' + fl + '; that alone means it may not carry over to ' + g.pop + '.', 'No: ' + fl + ', and that alone means the finding may not carry over.', 'No: ' + fl + '; the finding may not carry over beyond this study.'][w3]
+      : ['No: ' + fl + ', so the result may not hold for ' + g.pop + '.', 'No: ' + fl + ', which means it may not carry over to ' + g.pop + '.', 'No: ' + fl + ', so the finding may not carry over.', 'No: ' + fl + ', which casts doubt on the finding beyond this study.'][w3];
     var opts = [opt(VERDICT[g.key] + ': ' + g.because, 'Right: it names the population and argues from who the participants were.', true),
-      opt(VERDICT[other] + ': ' + g.because, 'The trait you cite points the other way. Match the verdict to the participants\' characteristics.'),
-      opt(g.key === 'yes' ? 'No: only ' + P.n + ' people took part, too few to generalize.' : 'Yes: ' + P.n + ' participants is a large enough sample to generalize.', 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
-      opt((g.key === 'no' ? 'Partly' : 'No') + ': ' + ctx.flaw, 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
+      opt(misread, 'That misreads the Participants section: the people studied were not ' + (g.key === 'yes' ? (og ? og.pop : 'that group') : g.pop) + '. Read who took part, then argue from their traits.'),
+      opt(size, 'Sample size is not the point here. Generalizability is argued from participant characteristics (age, place, culture), not from how many took part.'),
+      opt(flaw, 'That is a design flaw, not a participant characteristic. Part E is about who was studied.')];
     return { step: choice(r, 'gen', '<b>Part E.</b> Could the results generalize to ' + g.pop + '? Support your answer with the participants\' characteristics.', opts, '2.A', 'Read the Participants: age, place, culture, recruitment.'), g: g };
   }
   function stepArgue(r, ctx, st){
@@ -325,6 +424,8 @@
   function generate(r, ctx, type){
     type = type || 'full';
     if(TYPES.indexOf(type) < 0) throw new Error('articleStudio: unknown type ' + type);
+    var built = ctx.factory ? buildStudy(ctx, r) : null;
+    if(built) ctx = built;
     var variant = variantOf(r, ctx), st = study(ctx, variant, r), steps = [], solution = [], extra = {};
     var A = type === 'full' || type === 'design', C = type === 'full' || type === 'results', D = type === 'full' || type === 'ethics';
     if(A){
@@ -355,13 +456,13 @@
       solution.push('<b>F.</b> ' + argueRight(ctx, st));
     }
     var text = '<p><b>' + esc(ctx.title) + '.</b> Read the study, then answer ' + (type === 'full' ? 'each part as the AAQ asks' : 'the parts below') + '.</p>';
-    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: solution, study: st,
-      given: { variant: variant, kind: st.kind, means: st.means, hi: st.hi, lo: st.lo, points: st.points, r: st.r, ethic: extra.ethic, pop: extra.pop } };
+    return { type: type, ctx: ctx.id, topic: ctx.topic, text: text, steps: steps, solution: solution, study: st, built: built || undefined,
+      given: { tpl: built ? built.built + '/' + built.design0 : ctx.id, design: built ? built.design0 : ctx.method, variant: variant, kind: st.kind, means: st.means, hi: st.hi, lo: st.lo, points: st.points, r: st.r, ethic: extra.ethic, pop: extra.pop } };
   }
 
   M.register('articleStudio', {
     TYPES: TYPES, TYPE_LABEL: TYPE_LABEL, PARTS: PARTS, METHODS: METHODS, GUIDE: GUIDE, VARIANTS: VARIANTS, VERDICT: VERDICT,
     variantOf: variantOf, study: study, summary: summary, parts: parts, statRight: statRight, argueRight: argueRight, supportsWord: supportsWord,
-    rtxt: rtxt, generate: generate
+    rtxt: rtxt, generate: generate, buildStudy: buildStudy, SAMPLES: SAMPLES
   });
 })(typeof window !== 'undefined' ? window : globalThis);

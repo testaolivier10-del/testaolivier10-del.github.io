@@ -19,9 +19,12 @@ const ERIKSON = [[0, 1, 'Trust vs. mistrust'], [1, 3, 'Autonomy vs. shame and do
 const PERIOD = [[0, 10, 'Childhood'], [10, 18, 'Adolescence'], [18, 25, 'Emerging adulthood'], [25, 65, 'Adulthood']];
 const at = (list, a) => (list.find(([lo, hi]) => a >= lo && a < hi) || [])[2];
 // The concept a Piaget scene shows, from its own words.
-const PIAGET_CUE = [[/marble|thinks it.s still/i, 'Theory of mind'], [/hides a rattle|out of sight|behind the couch|peekaboo|cloth off/i, 'Object permanence'], [/glass|coins|clay/i, 'Conservation'], [/video call|present for Mom/i, 'Egocentrism'], [/debate|pendulum/i, 'Abstract (hypothetical) reasoning'], [/tie shoes|long division/i, 'Scaffolding'], [/banana/i, 'Pretend play']];
-const TEEN_CUE = [[/stare|remember it for years/i, 'Imaginary audience'], [/not me|felt pain like mine/i, 'Personal fable'], [/family bakery/i, 'Identity foreclosure'], [/switched majors/i, 'Identity moratorium'], [/chosen social work/i, 'Identity achievement'], [/don.t really care/i, 'Identity diffusion'], [/full adult yet/i, 'Emerging adulthood'], [/feels behind/i, 'Social clock']];
-const ADULT_CUE = [[/vocabulary game|grammar errors/i, 'Crystallized intelligence'], [/puzzle game|pattern problems/i, 'Fluid intelligence'], [/getting lost|pay bills/i, 'Dementia (a disease)'], [/moment to recall/i, 'Normal aging']];
+const PIAGET_CUE = [[/marble|thinks it.s still|crayon box|candy box/i, 'Theory of mind'], [/hides a rattle|out of sight|behind the couch|peekaboo|cloth off|cloth is dropped/i, 'Object permanence'], [/glass|coins|clay/i, 'Conservation'], [/video call|present for Mom|own eyes|three mountains/i, 'Egocentrism'], [/debate|pendulum|blork/i, 'Abstract (hypothetical) reasoning'], [/tie shoes|long division|bike seat/i, 'Scaffolding'], [/banana|pretend tickets/i, 'Pretend play']];
+// The twin concepts (a child who cannot take another's view fails both): an egocentrism story never offers theory of
+// mind, a false-belief failure never offers egocentrism (review M4, 2026-12-23).
+const TWIN_FAIL = /video call|present for Mom|own eyes|three mountains|marble|candy box/i;
+const TEEN_CUE = [[/stare|remember it for years|comment on every detail/i, 'Imaginary audience'], [/not me|felt pain like mine|happens to other people/i, 'Personal fable'], [/family bakery|never questioned/i, 'Identity foreclosure'], [/switched majors|gap year/i, 'Identity moratorium'], [/chosen social work|settled on beliefs/i, 'Identity achievement'], [/don.t really care|not trying to figure it out/i, 'Identity diffusion'], [/full adult yet|not really an adult/i, 'Emerging adulthood'], [/feels behind|settle down/i, 'Social clock']];
+const ADULT_CUE = [[/vocabulary game|grammar errors|decades of reading|crossword/i, 'Crystallized intelligence'], [/puzzle game|pattern problems|logic puzzles|shape patterns/i, 'Fluid intelligence'], [/getting lost|pay bills|same questions|confused about the year/i, 'Dementia (a disease)'], [/moment to recall|misplaces|forgets why/i, 'Normal aging']];
 const ATTACH_CUE = [[/comfort, calms quickly/i, 'Secure'], [/ignoring the return/i, 'Avoidant'], [/pushes away angrily/i, 'Anxious (ambivalent)'], [/head turned away, then freezes/i, 'Disorganized']];
 const PARENT_CUE = [[/explain why|talks through why/i, 'Authoritative'], [/Because I said so|obedience without discussion/i, 'Authoritarian'], [/set .{0,4} own bedtime|be your friend/i, 'Permissive'], [/rarely home/i, 'Uninvolved']];
 const cue = (list, text) => (list.find(([re]) => re.test(text)) || [])[1];
@@ -42,19 +45,24 @@ export function recheck(p, c, w, errs) {
   if (p.type === 'piaget') {
     need(right(stepOf(p, 'stage')) === at(PIAGET, g.age), `stage key "${right(stepOf(p, 'stage'))}" is not ${at(PIAGET, g.age)} at age ${g.age}`);
     need(right(stepOf(p, 'concept')) === cue(PIAGET_CUE, text), `concept key "${right(stepOf(p, 'concept'))}" is not what the scene shows (${cue(PIAGET_CUE, text)})`);
-    if (/conserve|conservation/i.test(p.solution[1]) && /tall glass now has more|longer row has more/.test(text)) need(g.age < 7, 'a child who fails conservation should be preoperational');
+    if (/conserve|conservation/i.test(p.solution[1]) && /tall glass now has more|longer row has more|pancake has more/.test(text)) need(g.age < 7, 'a child who fails conservation should be preoperational');
+    if (TWIN_FAIL.test(text)) need(!stepOf(p, 'concept').options.some(o => o === (cue(PIAGET_CUE, text) === 'Egocentrism' ? 'Theory of mind' : 'Egocentrism')), 'the twin concept is offered on a story where it is also defensible');
   } else if (p.type === 'erikson') {
     const k = at(ERIKSON, g.age), i = ERIKSON.findIndex(e => e[2] === k);
     need(right(stepOf(p, 'stage')) === k, `stage key "${right(stepOf(p, 'stage'))}" is not ${k} at age ${g.age}`);
     const want = i < ERIKSON.length - 1 ? ERIKSON[i + 1][2] : ERIKSON[i - 1][2];
     need(right(stepOf(p, 'next')) === want, `next key "${right(stepOf(p, 'next'))}" is not ${want}`);
   } else if (p.type === 'attachment') {
-    need(right(stepOf(p, 'style')) === cue(ATTACH_CUE, text), `style key "${right(stepOf(p, 'style'))}" does not match the reunion`);
-    need(/correlational/.test(right(stepOf(p, 'claim'))), 'the claim key does not say the evidence is correlational');
+    // the reunion phrase in the story belongs to exactly one pattern, and that pattern is the key
+    const { model } = runtime('development');
+    const hits = Object.entries(model.ATTACH_V).filter(([, v]) => v.back.some(b => text.includes(b))).map(([k]) => model.ATTACH.find(a => a.id === k).name);
+    need(hits.length === 1 && right(stepOf(p, 'style')) === hits[0], `style key "${right(stepOf(p, 'style'))}" does not match the reunion (${hits.join(', ')})`);
+    need(model.ATTACH_CLAIM_RIGHTS.includes(right(stepOf(p, 'claim'))) && stepOf(p, 'claim').options.filter(o => model.ATTACH_CLAIM_RIGHTS.includes(o)).length === 1, 'the claim key is not one accurate claim among wrong ones');
     need(g.age >= 1 && g.age < 2, 'the strange situation is for children of about 1 to 2');
   } else if (p.type === 'parenting') {
-    need(right(stepOf(p, 'style')) === cue(PARENT_CUE, text), `style key "${right(stepOf(p, 'style'))}" does not match the home`);
-    need(/correlational/.test(right(stepOf(p, 'claim'))), 'the claim key does not say the research is correlational');
+    const { model } = runtime('development'), tp = model.PARENT_T[g.tpl];
+    need(tp && right(stepOf(p, 'style')) === model.PARENT.find(x => x.id === tp[0]).name && (g.tpl > 6 || right(stepOf(p, 'style')) === cue(PARENT_CUE, text)), `style key "${right(stepOf(p, 'style'))}" does not match the home`);
+    need(model.PARENT_CLAIM_RIGHTS.includes(right(stepOf(p, 'claim'))) && stepOf(p, 'claim').options.filter(o => model.PARENT_CLAIM_RIGHTS.includes(o)).length === 1, 'the claim key is not one accurate claim among wrong ones');
   } else if (p.type === 'adolescence') {
     need(right(stepOf(p, 'concept')) === cue(TEEN_CUE, text), `concept key "${right(stepOf(p, 'concept'))}" does not match the scene (${cue(TEEN_CUE, text)})`);
     need(right(stepOf(p, 'period')) === at(PERIOD, g.age), `period key "${right(stepOf(p, 'period'))}" is not ${at(PERIOD, g.age)} at ${g.age}`);
@@ -65,7 +73,7 @@ export function recheck(p, c, w, errs) {
     need(want && want.test(tr), `trend key "${tr}" is wrong for ${cue(ADULT_CUE, text)}`);
     need(g.age >= 55, 'an aging scene needs an older adult');
   } else if (p.type === 'methods') {
-    const design = /same group of people|same 200 children/.test(text) ? 'Longitudinal study' : /groups of|age groups/.test(text) ? 'Cross-sectional study' : null;
+    const design = /\bthe same (\d+ |group of )(people|children|toddlers|adults|teenagers|couples)/i.test(text) ? 'Longitudinal study' : /\bgroups of\b|age groups/.test(text) ? 'Cross-sectional study' : null;
     need(right(stepOf(p, 'method')) === design, `method key "${right(stepOf(p, 'method'))}" is not ${design}`);
     need(design === 'Cross-sectional study' ? /cohort/i.test(right(stepOf(p, 'limit'))) : /drop out/i.test(right(stepOf(p, 'limit'))), 'limit key is not the weakness of this design');
     const nums = (text.match(/\(([a-z ]+)\):\s*([\d, ]+)\./) || [])[2];

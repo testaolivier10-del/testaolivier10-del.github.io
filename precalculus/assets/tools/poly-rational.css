@@ -105,3 +105,85 @@
 .pr-svg text.pr-mark-t{fill:#B34700;paint-order:stroke;stroke:var(--pr-bgp);stroke-width:3px;}
 :root[data-theme="dark"] .pr-svg line.pr-mark,:root[data-theme="dark"] .pr-svg circle.pr-mark{stroke:#F29A5C;}
 :root[data-theme="dark"] .pr-svg text.pr-mark-t{fill:#F29A5C;}
+
+/* ======================================================= tools v2 Explore (docs/tools-v2-pcalc-poly-rational-brief.md)
+   A sheet of graph paper on a desk with the formula card on it; under it a wooden ruler on which each factor is a pin.
+   One color per factor (formula, pin, its zero, pole or hole); the graph blue where it rises and orange where it falls
+   (Zeros and ends), one ink elsewhere; asymptote lines thin and solid; the sign strip blue (f > 0) and orange (f < 0). */
+.pr2,.pr2-ref{--pr2-c1:#7A3FB8;--pr2-c2:#0F7F73;--pr2-c3:#B3366F;--pr2-c4:#6B7A1F;--pr2-c5:#8A5A2B;--pr2-up:#0B6BCB;--pr2-down:#C2410C;
+  --pr2-ink:#1E2A36;--pr2-desk:#E9E2D6;--pr2-paper:#FFFDF8;--pr2-grid:rgba(40,80,140,.13);--pr2-lab:#FFFFFF;--pr2-ha:#55606E;--pr2-pos:rgba(11,107,203,.22);--pr2-neg:rgba(194,65,12,.22);
+  --pr2-w0:#D9B27C;--pr2-w1:#B8884F;--pr2-one:#11592F;}
+:root[data-theme="dark"] .pr2,:root[data-theme="dark"] .pr2-ref{--pr2-c1:#C9A3F2;--pr2-c2:#5FD3C4;--pr2-c3:#F29CC3;--pr2-c4:#C8D86A;--pr2-c5:#E2B48A;--pr2-up:#5AB0F5;--pr2-down:#FF9A5C;
+  --pr2-ink:#E8EDF2;--pr2-desk:#1C2027;--pr2-paper:#2A3038;--pr2-grid:rgba(160,200,255,.12);--pr2-lab:#1A2230;--pr2-ha:#B4BECA;--pr2-pos:rgba(90,176,245,.26);--pr2-neg:rgba(255,154,92,.26);
+  --pr2-w0:#6B5034;--pr2-w1:#4E3A24;--pr2-one:#7FE0A6;}
+.pr2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.pr2[hidden],.pr2 [hidden]{display:none !important;}
+.pr2 .tk2-head{gap:6px 12px;}
+.pr2-opt{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;}
+.pr2-sel{min-height:38px;max-width:240px;padding:4px 30px 4px 10px;border:1.5px solid var(--line);border-radius:10px;background-color:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.pr2-add{min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;}
+.pr2-add:disabled{opacity:.5;cursor:default;}
+.pr2-sel:focus-visible,.pr2-add:focus-visible,.pr2-lead:focus-visible{outline:3px solid var(--cink);outline-offset:-2px;}
+.pr2-scene{position:relative;flex:1 1 auto;min-height:440px;border-radius:16px;overflow:hidden;background:var(--pr2-desk);box-shadow:0 2px 4px rgba(40,30,15,.14),0 10px 26px rgba(40,30,15,.12);}
+.pr2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+.pr2-svg.is-fade .pr2-dyn,.pr2-svg.is-fade .pr2-labs{animation:pr2-fade .24s ease-out;}
+@keyframes pr2-fade{from{opacity:.2;}to{opacity:1;}}
+.pr2-desk{fill:var(--pr2-desk);} .pr2-paper{fill:var(--pr2-paper);stroke:rgba(0,0,0,.08);}
+.pr2-grid line{stroke:var(--pr2-grid);stroke-width:1;}
+.pr2-axis{stroke:var(--pr2-ink);stroke-width:1.6;opacity:.7;}
+.pr2-tk{font:700 11.5px var(--font-ui);fill:var(--pr2-ink);opacity:.75;font-variant-numeric:tabular-nums;}
+.pr2-c1{--pc:var(--pr2-c1);} .pr2-c2{--pc:var(--pr2-c2);} .pr2-c3{--pc:var(--pr2-c3);} .pr2-c4{--pc:var(--pr2-c4);} .pr2-c5{--pc:var(--pr2-c5);} .pr2-c0{--pc:var(--pr2-ink);}
+.pr2-curve{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--pr2-one);}
+.pr2-curve.is-up{stroke:var(--pr2-up);} .pr2-curve.is-down{stroke:var(--pr2-down);}
+.pr2-ha{stroke:var(--pr2-ha);stroke-width:1.6;opacity:.85;}
+.pr2-pole{stroke:var(--pc);stroke-width:2.4;opacity:.85;}
+.pr2-zero{fill:var(--pc);stroke:var(--pr2-paper);stroke-width:2;}
+.pr2-hole{fill:var(--pr2-paper);stroke:var(--pc);stroke-width:2.8;}
+.pr2-turn{fill:var(--pr2-paper);stroke:var(--pr2-ink);stroke-width:2;opacity:.85;}
+.pr2-endar{fill:none;stroke:var(--pr2-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;} .pr2-endar.is-cur{opacity:1;}
+.pr2-vaar{fill:none;stroke:var(--pc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.pr2-guide{stroke:var(--pc);stroke-width:1.4;opacity:.55;}
+.pr2-rail{stroke:rgba(60,40,20,.35);stroke-width:1;}
+.pr2s-w0{stop-color:var(--pr2-w0);} .pr2s-w1{stop-color:var(--pr2-w1);}
+.pr2-rtk{stroke:rgba(40,25,10,.55);stroke-width:1.2;}
+.pr2-sg.is-pos{stroke:var(--pr2-up);stroke-width:1.2;} .pr2-sg.is-neg{stroke:var(--pr2-down);stroke-width:1.2;}
+.pr2-sg.is-pos{fill:color-mix(in srgb,var(--pr2-up) 30%,var(--pr2-paper));} .pr2-sg.is-neg{fill:color-mix(in srgb,var(--pr2-down) 30%,var(--pr2-paper));}
+.pr2-lt{font:800 13px var(--font-ui);fill:var(--pr2-ink);paint-order:stroke;stroke:var(--pr2-paper);stroke-width:3.5px;stroke-linejoin:round;}
+.pr2-lab rect{fill:var(--pr2-lab);stroke:currentColor;stroke-width:1.5;} .pr2-lab rect + .pr2-lt{stroke:none;}
+.pr2-lab[class*="pr2-c"] .pr2-lt{fill:var(--pc);} .pr2-lab[class*="pr2-c"]{color:var(--pc);}
+.pr2-lab.is-cur .pr2-lt{font-weight:900;}
+.pr2-lab.is-turn .pr2-lt{opacity:.75;}
+.pr2-lab.is-end{color:var(--pr2-ink);} .pr2-lab.is-ha .pr2-lt{fill:var(--pr2-ha);}
+.pr2-lab.is-sgn .pr2-lt{font-weight:900;stroke:none;}
+.pr2-formula{position:absolute;left:18px;top:18px;max-width:calc(100% - 36px);padding:6px 12px;border-radius:10px;background:var(--pr2-paper);box-shadow:0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:2px;pointer-events:none;color:var(--pr2-ink);font-size:17px;}
+.pr2-fl{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap;}
+.pr2-note{font:800 12.5px var(--font-ui);opacity:.75;}
+.pr2-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;}
+.pr2-num{padding:0 .25em .1em;border-bottom:1.6px solid currentColor;} .pr2-den{padding:.1em .25em 0;}
+.pr2-fx{color:var(--pc);font-weight:700;border-radius:6px;} .pr2-fx math{color:inherit;}
+.pr2-fx.is-cur{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--pc) 55%,transparent);}
+.pr2-pin .tk2-dot{box-shadow:0 0 0 4px var(--cink),0 3px 8px rgba(11,26,51,.32);}
+.pr2-ch{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:calc(100% - 16px);padding:6px;border-radius:12px;background:var(--white);box-shadow:0 0 0 1.5px var(--line),0 8px 22px rgba(11,26,51,.22);z-index:5;}
+.pr2-ch-h{font:800 12.5px var(--font-ui);color:var(--muted);padding:0 4px;}
+.pr2-ch-gap{width:6px;}
+.pr2-ch button{min-width:44px;min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;}
+.pr2-ch button[aria-pressed="true"]{background:var(--cink);border-color:var(--cink);color:var(--white);}
+.pr2-ch button:disabled{opacity:.45;cursor:default;}
+.pr2-ch button:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.pr2-lines{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;flex:none;}
+.pr2-acts{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;}
+.pr2 .tk2-cz.is-f1{--cz:var(--pr2-c1);--cz-ink:var(--pr2-c1);} .pr2 .tk2-cz.is-f2{--cz:var(--pr2-c2);--cz-ink:var(--pr2-c2);} .pr2 .tk2-cz.is-f3{--cz:var(--pr2-c3);--cz-ink:var(--pr2-c3);}
+.pr2 .tk2-cz.is-f4{--cz:var(--pr2-c4);--cz-ink:var(--pr2-c4);} .pr2 .tk2-cz.is-f5{--cz:var(--pr2-c5);--cz-ink:var(--pr2-c5);}
+.pr2 .tk2-cz.is-odd,.pr2 .tk2-cz.is-zero{--cz:var(--pr2-up);--cz-ink:var(--pr2-up);} .pr2 .tk2-cz.is-even{--cz:var(--pr2-down);--cz-ink:var(--pr2-down);}
+.pr2 .tk2-cz.is-va,.pr2 .tk2-cz.is-hole,.pr2 .tk2-cz.is-ha,.pr2 .tk2-cz.is-end{--cz:var(--pr2-ink);--cz-ink:var(--pr2-ink);}
+:root[data-theme="dark"] .pr2 .tk2-tag{color:#10170F;}
+.pr2-ref h3{margin:14px 0 6px;font:900 15px var(--font-ui);}
+@media (max-width:999.98px){ .pr2-scene{flex:none;min-height:0;height:clamp(500px,calc(100svh - 300px),760px);} }
+@media (max-width:640px){ .pr2-scene{border-radius:12px;height:clamp(430px,calc(100svh - 400px),700px);} .pr2{gap:8px;} .pr2-sel{max-width:190px;font-size:13.5px;} .pr2 .tk2-purpose{font-size:14.5px;} .pr2-formula{font-size:15px;left:14px;top:14px;} .pr2-add{font-size:13.5px;padding:4px 9px;} }
+/* the drill's figure: asymptotes solid, as in Explore (tools v2) */
+.pr-ha,.pr-va,.pr-scut-va{stroke-dasharray:none;}
+.pr2-lead{position:absolute;min-height:36px;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;box-shadow:0 2px 6px rgba(11,26,51,.12);}
+.tk2-play.pr2-zoomplay{position:absolute;}
+@media (max-width:640px){ .pr2-sel{max-width:160px;} }
+/* a phone: the chooser's choices in one row (no heading; the group is named for screen readers) */
+@media (max-width: 640px){ .pr2-ch{gap:3px;padding:5px;} .pr2-ch-h{display:none;} .pr2-ch-gap{width:0;} .pr2-ch button{min-width:34px;padding:0 6px;font-size:13px;} }

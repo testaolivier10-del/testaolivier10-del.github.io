@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /* The "was the tool used" events in a real browser (docs/analytics-plan.md, "Tool use"; the code is watchUse in
    assets/course/tool-studio.js). Three tools, one of each kind of mount:
-     - an old-frame course tool (AP Human Geography, Scale lab, free; rebuilt late in the rollout, so tool branches never touch this list),
+     - a course tool in a tools/ folder (AP Microeconomics, Game lab, free). It was the old-frame sample (Scale lab,
+       then Map reader, then Borders lab, then Factor lab before it) until Game lab, the last course tool on the old
+       frame, was rebuilt on tools v2 (2026-12-23): no old-frame course tool remains, so no old-frame sample is
+       required, and Game lab now reports frame v2,
      - the tools v2 flagship (AP Environmental Science, Water pollution, with Premium answered "yes" here only),
      - an NREMT tool (Formulary, rebuilt late in the rollout; the body map draws in 3D, too slow for a headless check), which is not in a tools/ folder.
    For each: a visitor opens it, presses on the stage several times, switches mode when the tool has modes, and
@@ -25,9 +28,9 @@ const MIME = {
   '.mp3': 'audio/mpeg', '.ico': 'image/x-icon',
 };
 const TOOLS = [
-  { path: '/human-geography/tools/scale-lab.html', tool: 'aphug/scale-lab', frame: 'old' },
+  { path: '/microeconomics/tools/game-lab.html', tool: 'apmicro/game-lab', frame: 'v2' },
   { path: '/environmental-science/tools/water-pollution.html', tool: 'apenv/water-pollution', frame: 'v2', premium: true },
-  { path: '/nremt/formulary.html', tool: 'nremt/formulary', frame: 'old' },
+  { path: '/nremt/formulary.html', tool: 'nremt/formulary', frame: 'v2' },
 ];
 const FIELDS = { 'tool-open': ['tool', 'course', 'frame', 'locked'], 'tool-touch': ['tool', 'course', 'frame', 'mode'],
   'tool-mode': ['tool', 'course', 'frame', 'mode', 'row'], 'tool-use': ['tool', 'course', 'frame', 'touched', 'time', 'mode', 'locked', 'row'] };

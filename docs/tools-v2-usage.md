@@ -139,3 +139,121 @@ Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop l
 
 | Date | Agent (task) | Tokens | Batch 7 total |
 |---|---|---|---|
+| 2026-12-22 | AP Physics lean builder group 2 (fluids tank, collision lab, oscillator lab) | 670,557 | 670,557 |
+| 2026-12-22 | AP Physics group 2 review | 323,259 | 993,816 |
+| 2026-12-22 | AP Bio lean builder group 3 (graph builder, Hardy-Weinberg drift) | 667,269 | 1,661,085 |
+| 2026-12-22 | AP Physics group 2 fix round | 337,035 | 1,998,120 |
+| 2026-12-22 | AP Bio group 3 review | 279,899 | 2,278,019 |
+| 2026-12-22 | AP Physics group 2 content recheck | 263,331 | 2,541,350 |
+| 2026-12-22 | AP Bio group 3 fix round | 353,551 | 2,894,901 |
+| 2026-12-22 | AP Bio group 3 content recheck | 271,407 | 3,166,308 |
+| 2026-12-23 | APES lean builder group 3 (energy chain, calculation studio, air pollution) | 679,724 | 3,846,032 |
+| 2026-12-23 | APES group 3 review | 347,552 | 4,193,584 |
+| 2026-12-23 | APES group 3 fix round (resumed after a restart) | 383,643 | 4,577,227 |
+| 2026-12-23 | APES group 3 content recheck | 208,449 | 4,785,676 |
+
+Batch 7 ended 2026-12-23 at 4,785,676 counted (another group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: AP Physics 1 fluids tank, collision lab, oscillator lab; AP Bio graph builder, Hardy-Weinberg and the forces of evolution; APES energy chain, air pollution, calculation studio. Done: 90 of 145 (82 live, 8 integrated on claude/tools-v2-all waiting for the owner's OK).
+
+## Finish everything (from 2026-12-22, no batch cap)
+
+| Date | Agent (task) | Tokens | Running total |
+|---|---|---|---|
+| 2026-12-23 | hug1 builder (scale, population, diffusion) | 648,595 | 648,595 |
+| 2026-12-23 | calcbc1 builder (integration methods, parametric, polar) | 691,887 | 1,340,482 |
+| 2026-12-23 | hug1 review | 373,053 | 1,713,535 |
+| 2026-12-23 | psych1 builder (memory, conditioning, development) | 703,192 | 2,416,727 |
+| 2026-12-23 | calcbc1 review | 408,972 | 2,825,699 |
+| 2026-12-23 | psych1 review | 349,917 | 3,175,616 |
+| 2026-12-23 | hug1 fix round | 396,351 | 3,571,967 |
+| 2026-12-23 | hug1 recheck | 234,653 | 3,806,620 |
+| 2026-12-23 | psych1 fix round | 317,187 | 4,123,807 |
+| 2026-12-23 | calcbc1 fix round | 299,392 | 4,423,199 |
+| 2026-12-23 | psych1 recheck | 219,244 | 4,642,443 |
+| 2026-12-23 | calcbc1 recheck | 217,962 | 4,860,405 |
+| 2026-12-23 | phys3 builder (lab design, rotation, scaling) | 644,398 | 5,504,803 |
+| 2026-12-23 | phys3 review | 312,818 | 5,817,621 |
+| 2026-12-23 | bio4 builder (cell cycle, signal) | 647,313 | 6,464,934 |
+| 2026-12-23 | pcalc2 builder (symbolic, rate, polar) | 671,991 | 7,136,925 |
+| 2026-12-23 | bio4 review | 298,370 | 7,435,295 |
+| 2026-12-23 | phys3 fix round | 358,338 | 7,793,633 |
+| 2026-12-23 | phys3 recheck | 211,933 | 8,005,566 |
+| 2026-12-23 | pcalc2 review | 331,198 | 8,336,764 |
+| 2026-12-23 | bio4 fix round | 375,428 | 8,712,192 |
+| 2026-12-23 | pcalc2 fix round | 345,630 | 9,057,822 |
+| 2026-12-23 | bio4 recheck | 266,023 | 9,323,845 |
+| 2026-12-23 | pcalc2 recheck | 262,998 | 9,586,843 |
+| 2026-12-23 | psych2 builder (sensation, article, evidence) | 238,320 | 9,825,163 |
+| 2026-12-23 | psych2 review | 352,003 | 10,177,166 |
+| 2026-12-23 | psych2 fix round | 435,468 | 10,612,634 |
+| 2026-12-23 | calcbc2 builder (series, Taylor, Euler) | 785,974 | 11,398,608 |
+| 2026-12-23 | hug2 builder (model studio, map reader) | 692,938 | 12,091,546 |
+| 2026-12-23 | psych2 recheck | 270,503 | 12,362,049 |
+| 2026-12-23 | psych2 second fix (resumed; 474,154 cumulative, delta logged) | 38,686 | 12,400,735 |
+| 2026-12-23 | psych2 second recheck (resumed; 294,890 cumulative, delta logged) | 24,387 | 12,425,122 |
+| 2026-12-23 | hug2 review | 297,946 | 12,723,068 |
+| 2026-12-23 | calcbc2 review | 549,534 | 13,272,602 |
+| 2026-12-23 | hug2 fix round | 465,774 | 13,738,376 |
+| 2026-12-23 | hug2 recheck | 243,571 | 13,981,947 |
+| 2026-12-23 | hug2 recheck fixes (resumed; 476,819 cumulative, delta logged) | 11,045 | 13,992,992 |
+| 2026-12-23 | calcbc2 fix round | 401,646 | 14,394,638 |
+| 2026-12-23 | macro1 builder (AD-AS, multiplier, policy chain) | 730,264 | 15,124,902 |
+| 2026-12-23 | calcbc2 recheck | 288,628 | 15,413,530 |
+| 2026-12-23 | macro1 review | 330,822 | 15,744,352 |
+| 2026-12-23 | pcalc3 builder (poly-rational, vectors-matrices) | 695,553 | 16,439,905 |
+| 2026-12-23 | macro1 fix round | 406,741 | 16,846,646 |
+| 2026-12-23 | macro1 recheck | 237,655 | 17,084,301 |
+| 2026-12-23 | pcalc3 review | 344,161 | 17,428,462 |
+| 2026-12-23 | macro1 recheck fixes (resumed; 424,240 cumulative, delta logged) | 17,499 | 17,445,961 |
+| 2026-12-23 | psych3 builder (social influence, stats lab) | 147,398 | 17,593,359 |
+| 2026-12-23 | pcalc3 fix round | 353,104 | 17,946,463 |
+| 2026-12-23 | pcalc3 recheck | 250,991 | 18,197,454 |
+| 2026-12-23 | psych3 review | 332,886 | 18,530,340 |
+| 2026-12-23 | pcalc3 recheck fixes (resumed; 373,941 cumulative, delta logged) | 20,837 | 18,551,177 |
+| 2026-12-23 | hug3 builder (borders, city) | 681,329 | 19,232,506 |
+| 2026-12-23 | psych3 fix round | 458,760 | 19,691,266 |
+| 2026-12-23 | psych3 recheck | 236,344 | 19,927,610 |
+| 2026-12-23 | hug3 review | 307,418 | 20,235,028 |
+| 2026-12-23 | psych3 recheck fixes (resumed; 475,321 cumulative, delta logged) | 16,561 | 20,251,589 |
+| 2026-12-23 | micro1 builder (cost, firm-market, elasticity) | 686,443 | 20,938,032 |
+| 2026-12-23 | micro1 review | 325,127 | 21,263,159 |
+| 2026-12-23 | hug3 fix round | 437,094 | 21,700,253 |
+| 2026-12-23 | micro1 fix round | 264,633 | 21,964,886 |
+| 2026-12-23 | hug3 recheck | 222,356 | 22,187,242 |
+| 2026-12-23 | micro1 recheck | 241,135 | 22,428,377 |
+| 2026-12-23 | hug3 recheck fixes (resumed; 460,348 cumulative, delta logged) | 23,254 | 22,451,631 |
+| 2026-12-23 | hug3 overlap pass (resumed; 473,724 cumulative, delta logged) | 13,376 | 22,465,007 |
+| 2026-12-23 | chem3 builder (parked extra page; queue duplicate) | 602,497 | 23,067,504 |
+| 2026-12-23 | macro2 builder (reserves, forex, PPC) | 730,130 | 23,797,634 |
+| 2026-12-23 | macro2 review | 347,504 | 24,145,138 |
+| 2026-12-23 | ochem3 builder (roadmap, synthesis) | 639,360 | 24,784,498 |
+| 2026-12-23 | macro2 fix round | 374,990 | 24,520,128 |
+| 2026-12-23 | macro2 recheck | 256,981 | 24,777,109 |
+| 2026-12-23 | ochem3 review | 333,466 | 25,110,575 |
+| 2026-12-23 | anp2 builder (calculators, word roots) | 744,390 | 25,854,965 |
+| 2026-12-23 | anp2 review | 393,779 | 26,248,744 |
+| 2026-12-23 | ochem3 fix round | 437,088 | 26,685,832 |
+| 2026-12-23 | micro2 builder (surplus, externality, factor) | 689,893 | 27,375,725 |
+| 2026-12-23 | ochem3 recheck | 412,106 | 27,787,831 |
+| 2026-12-23 | ochem3 recheck fixes (resumed; 553,232 cumulative, delta logged) | 116,144 | 27,903,975 |
+| 2026-12-23 | micro2 review | 307,706 | 28,211,681 |
+| 2026-12-23 | ochem3 final check (resumed; 435,620 cumulative, delta logged) | 23,514 | 28,235,195 |
+| 2026-12-23 | anp2 fix round | 407,089 | 28,642,284 |
+| 2026-12-23 | micro2 fix round | 391,210 | 29,033,494 |
+| 2026-12-23 | anp2 recheck | 314,291 | 29,347,785 |
+| 2026-12-23 | anp2 recheck fixes (resumed; 430,062 cumulative, delta logged) | 22,973 | 29,370,758 |
+| 2026-12-23 | micro2 recheck | 240,687 | 29,611,445 |
+| 2026-12-23 | micro2 recheck fixes (resumed; 489,295 cumulative, delta logged) | 98,085 | 29,709,530 |
+| 2026-12-23 | nremt3 builder (formulary, reference cards) | 734,428 | 30,443,958 |
+| 2026-12-23 | macro3 builder (indicators lab, graph studio) | 638,441 | 31,082,399 |
+| 2026-12-23 | nremt3 review (resumed after restart) | 290,915 | 31,373,314 |
+| 2026-12-23 | macro3 review (resumed after restart) | 278,422 | 31,651,736 |
+| 2026-12-23 | nremt3 fix round (resumed builder) | 719,222 | 32,370,958 |
+| 2026-12-23 | macro3 fix round (resumed builder) | 705,491 | 33,076,449 |
+| 2026-12-23 | macro3 recheck (resumed reviewer) | 305,751 | 33,382,200 |
+| 2026-12-23 | nremt3 recheck (resumed reviewer) | 324,711 | 33,706,911 |
+| 2026-12-23 | nremt3 recheck fixes (resumed builder) | 734,134 | 34,441,045 |
+| 2026-12-23 | micro3 builder (game lab, graph studio; after-restart part, pre-restart part not reported) | 678,318 | 35,119,363 |
+| 2026-12-23 | micro3 review | 321,640 | 35,441,003 |
+| 2026-12-24 | micro3 fix round (resumed builder) | 734,330 | 36,175,333 |
+| 2026-12-24 | micro3 recheck (resumed reviewer) | 374,116 | 36,549,449 |
+| 2026-12-24 | micro3 recheck fixes (resumed builder) | 759,697 | 37,309,146 |

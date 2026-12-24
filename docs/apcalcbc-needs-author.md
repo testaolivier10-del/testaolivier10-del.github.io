@@ -175,3 +175,55 @@ explanations rewritten (`cbc-exam-1-08`, `cbc-exam-1-10`), no key changed.
 
 - **te-abs-bars** (lead, shared, cosmetic): bare `|a_n|` renders with a gap after the first bar in the shared TeX
   renderer (AB and BC). A shared fix, not done here.
+
+## Tools v2, lean round 1 (2026-12-22)
+
+Briefs: `docs/tools-v2-calcbc-{integration-methods,parametric-motion,polar-lab}-brief.md`. For the independent math check:
+
+- **tv2-polar-meet** (polar lab, between): the "smallest positive θ where they meet" step means where the two equations
+  are equal; curves can also cross at the pole with different θ (circle 3cos θ and the cardioid both pass through it).
+  The step's wording names the equation, so it is kept; a person may prefer "the meeting angle in [0, π/2]".
+- **tv2-polar-limacon-pairs** (between): limaçon a ± b cos θ (or sin θ) against r = a is generated only for b ≤ a, so the
+  limaçon has no inner loop that could poke outside the circle; area 2ab + πb²/4 by a numeric and an exact check.
+- **tv2-param-steep** (parametric Explore): where x′ prints as 0.00 but is not 0 (near a cusp), the cause line says
+  "nearly vertical" instead of a slope worked from a printed 0.
+- **tv2-im-improper-print** (integration Explore): the running area prints with extra places near a limit (0.9999)
+  so it never prints as the limit before it is reached.
+  Review 2026-12-23: right, but it failed for e^(−x) past b = 12 (five places round to 1); fixed by ending that axis at
+  b = 12 (tested for every stop of every converging item).
+
+## Tools v2, lean round 2 (tv2-bc2, 2026-12-23)
+
+Briefs: `docs/tools-v2-calcbc-{series-lab,taylor-lab,euler-logistic}-brief.md`. For the independent math check:
+
+- **tv2-bc2-series-p-board** (series lab, Which test): the p-series check on an alternating series is marked "settles it"
+  for (−1)ⁿ⁺¹/n² (its absolute values form a p-series with p = 2, so it converges absolutely) and "does not apply" for
+  the alternating harmonic and Leibniz series (their absolute values behave like p = 1: not absolute). A person may prefer
+  "does not apply" for all three, since a p-series has positive terms.
+- **tv2-bc2-series-direct-self** (series lab, Which test): direct and limit comparison on a series that is itself the
+  benchmark (1/2ⁿ, 1/n², 1/n) draw bₙ = aₙ and say "settles it", as the old board did ("compared with itself").
+  **Changed 2026-12-23 (review: circular):** both now say "does not apply", with the reason (use the benchmark fact
+  itself); 1/√n against 1/n stays "settles it".
+- **tv2-bc2-integral-start** (series lab, Test yourself, integral): kn/(n² + c) starts at n = ⌈√c⌉ so f decreases from the
+  first n; ln n/n² starts at 2 or 3 (decreasing past √e), ln n/n at 3 or 4 (past e). The condition step's right option
+  says "decreasing for x ≥ n₀" for that start.
+- **tv2-bc2-alt-error** (series lab, Test yourself, alternating): the new error step keys |a(m+1)| for S_m through n = m
+  (exact as a fraction where it is one, else three decimal places; the bound 1/(an + b) can be as small as 1/(6·13 + 9)).
+- **tv2-bc2-ratio-ae** (series lab, ratio): aⁿn!/nⁿ with a = 2 (L = 2/e, converges) and a = 3 (L = 3/e > 1, diverges);
+  a = e is never drawn.
+- **tv2-bc2-taylor-band** (Taylor lab, How far off): the band at each t between c and x uses M = max |f^(n+1)| on [c, t]
+  (Lagrange) or, where the series at t alternates with shrinking terms, the first term left out; both are bounds at t, so
+  the band is a bound wherever it is drawn. For arctan the maximum is sampled (800 points), as the model's Lagrange
+  problems already do.
+- **tv2-bc2-taylor-fit** (Taylor lab, More terms): "fits within 0.01" is the stretch around the center where
+  |f − Pₙ| < 0.01, walked outward in steps of 1/1,200 of the view; it stops at the first point that fails (a polynomial
+  that re-enters the band farther out is not counted).
+- **tv2-bc2-built-how** (Taylor lab, Test yourself, built): the "how" distractors are the other moves on the same base
+  series (e.g. for x²e^(2x): differentiate, integrate from 0, put x² for x, multiply by x); each is checked numerically to
+  give a different function.
+- **tv2-bc2-euler-rounding** (Euler Explore): the table rounds every value to four decimal places and each step starts
+  from the rounded values (as a calculator user would); with 16 steps the end value can differ from the unrounded Euler
+  value in the fourth place. Over or under is claimed from concavity only when d²y/dx² keeps one sign at every Euler
+  point and along the true solution; otherwise the line names the comparison and says the concavity changes.
+- **tv2-bc2-fish** (logistic Explore): one fish stands for L/40 (25 when L = 1000); the count is round(P/(L/40)) of the
+  printed P.

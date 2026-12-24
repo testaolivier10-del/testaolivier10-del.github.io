@@ -153,3 +153,107 @@ From `docs/apmicro-reviews/launch.md`.
    graph and a faded dashed curve can cross one; readable, not clean.
 2. **Shared, for the lead**: Macro's `mac-graph.js` has the same label width estimate (9 px a character) and no
    phone sizing; not changed (Macro stays byte-identical).
+
+## micro-lean1-v2: tools v2, Cost lab, Firm and market, Elasticity lab (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmicro-{cost-lab,firm-market,elasticity-lab}-brief.md`).
+
+- **Cost lab, where a row's MC is drawn.** The table's MC (ΔTC ÷ ΔQ for the rise to that row) is drawn on the smooth MC
+  curve where the curve has that value, which is inside the row's quantities but not at their midpoint. Many texts
+  plot it at the midpoint quantity; then the dot sits a pixel or two off the curve. Either is defensible.
+- **Cost lab, the bakery's numbers.** Output Q = L(60 + 9L − L²) ÷ 2 gives marginal products 34, 40, 43, 43, 40, 34, 25,
+  13: rising, level for one baker, then falling. The tie (43, 43) makes the lowest MC row a tie in Explore; the drills
+  keep their own tables with one lowest row.
+- **Firm and market, market supply** is drawn as 100 identical firms' MC above minimum AVC (so the firm and the market
+  agree), not as a straight line. With that model the market price cannot fall below minimum AVC in Explore, so the
+  shutdown point is marked and explained there and shutting down is practiced in Test yourself.
+- **Firm and market, the long run** is a constant-cost industry (the price returns to minimum ATC, $6.00, and only the
+  number of firms changes). Increasing- or decreasing-cost industries are not shown.
+- **Firm and market, the monopoly's deadweight loss** is the region between demand and the curved MC from the monopoly
+  quantity to where demand meets MC (computed by Simpson's rule), not a straight-sided triangle.
+- **Monopolistic competition, the loss case.** A firm starting with a loss: exit shifts its demand (and MR) right until
+  demand is tangent to ATC. The engine's short-run graph shows a profit, so the loss case asks what the firm earns as a
+  choice instead of shading. Since the review (M1, 2026-12-23) the choice gives P and ATC as numbers with no
+  conclusion in the stem, its options are shuffled, and half the profit cases ask it too, so the key varies.
+- **Elasticity lab, the shelf's elasticities** are rounded teaching values chosen to keep a defensible order (insulin
+  0.1, table salt 0.2, gasoline this week 0.25, gasoline over years 0.7, restaurant meals 1.6, cruise vacations 2.2, one
+  brand of cereal 3.5), not published estimates. A teacher may prefer to show only the order.
+- **Elasticity lab, the Determinants drill pairs** (which is more elastic): one brand against the broad market
+  (bottled water, jeans, one station's gasoline, toothpaste, one airline on a busy route, one pizza place against food);
+  a luxury against a necessity (designer handbags and insulin, concert tickets and home electricity, cruises and heart
+  medicine, sports cars and baby formula, fine jewelry and tap water); a large against a tiny budget share (new cars and
+  table salt, kitchen remodels and toothpicks, furniture sets and matches, big-screen TVs and shoelaces); time to adjust
+  (gasoline, electricity, heating oil, bus rides, over years against now, each with its own ways to adjust). Each pair
+  differs in one determinant. The wrong determinant options are not determinants at all (production cost, factory
+  hours, supply's steepness, shipping weight, distance from the factory, workers needed). Review fixes 2026-12-23: the
+  rent and toothpicks pair went (rent is also a necessity, so two determinants pointed opposite ways: M7), and "how
+  many firms sell it" went (the other firms are the close substitutes, so it could be defended: M6).
+- **Elasticity lab, the Price tab's method.** The card uses the midpoint method (owner's bar); income and cross-price
+  changes use the starting values (the cards say which), as the drills label theirs.
+- **Elasticity lab, Tax incidence presets** label gasoline as inelastic demand and one cereal brand as elastic demand;
+  the slopes are teaching values (steeper means less elastic at the same point).
+
+## micro-lean2-v2: tools v2, Surplus lab, Externality lab, Factor lab (open, 2026-12-23)
+
+Points the rebuild decided that a teacher should read (briefs `docs/tools-v2-apmicro-{surplus-lab,externality-lab,factor-lab}-brief.md`).
+
+- **Surplus lab, the fair's people.** Each buyer and each stand stands for 10 bottles; the buyer's sign is the demand
+  price of that block's middle bottle and the bar is that price minus the price paid. The counts are the quantities
+  rounded to tens, so a shortage of 34 bottles shows 4 empty-handed buyers (the rounded quantity demanded, 7 buyers, minus the rounded quantity supplied, 3). The areas and numbers on the graph are exact.
+- **Surplus lab, who gets the bottles under a ceiling.** The consumer surplus drawn under a binding ceiling assumes the
+  buyers who value the bottles most get them (the exam's convention). With random rationing it would be smaller.
+- **Surplus lab, the steepness knob** turns demand about the market point ($5, 50 bottles), so incidence changes with the
+  tax while the starting point does not. At its steepest, demand reaches zero before the tenth buyer, who is then not
+  drawn.
+- **Surplus lab, a quota** is drawn as the price at home rising until imports equal the quota, with the rectangle going
+  to the license holders (quota rent). Some courses call it a gain to foreign sellers when they hold the licenses; "?"
+  says "whoever holds the licenses to import".
+- **Surplus lab, the gain from trade** is drawn (hatched over consumer surplus) only in Free trade and with exports; with
+  a tariff or quota the screen shows the revenue or rent and the two lost triangles instead.
+- **Externality lab, protected neighbors.** On Vaccines a person without a shot is ringed as protected when at least
+  two of their four neighbors on the grid have one. It illustrates the external benefit; it is not a model of
+  disease spread, and no number is computed from it or shown (review 2026-12-23: the count of the ringed was dropped).
+- **Externality lab, the smoke** is a puff for every 5 tons and its size grows with the harm a ton; the harm to the town
+  shown is harm a ton × tons. The scene shows what the numbers mean, not a measured damage.
+- **Externality lab, Explore draws two of the four kinds** (a negative production externality, a positive consumption
+  one); the other two are practiced in Test yourself.
+- **Factor lab, the market for bakers** is drawn in tens of bakers with straight lines; the bakery is one of many
+  employers, so its loaf price (the quiet knob) moves its own MRP but not the town's demand for bakers. If every
+  bakery's price rose, market demand for bakers would shift too.
+- **Factor lab, the least-cost screen** uses a table whose outputs add (each worker and each machine adds a fixed
+  amount whatever the other input), a common teaching simplification; with $200 an hour, 4 workers and 3 machines wash
+  the most cars, where MP per dollar is 0.70 for both.
+- **Factor lab, the minimum wage** knob's first arrow-key step from none is $10 (below the monopsony wage of $14 a
+  minimum changes nothing), then 50 cents a step up to $26.
+- **Test yourself, choice wordings.** Several choice steps now use two-by-two option sets (for example "too much or too
+  little" by "the right reason or a wrong one"). A wrong option may state the right direction with a wrong reason, so
+  those stems ask for the statement that is right "reason and all" (or "in every part"); each such option's feedback
+  says which part is wrong. Since the review fixes (below) the least-cost and incidence
+  steps name each input or side twice, once with a reason that does not decide it, under a "reason and all" stem (the
+  old rule, never the keyed side twice, told the key apart).
+- **Review fixes (2026-12-23, docs/tools-v2-reviews/micro2-review-2026-12-23.md).** Test yourself's import quota says
+  the licenses are given free to a few importers, so the quota rent goes to the license holders (were they auctioned,
+  the government would get it, as with a tariff); its market is a table of straight-line schedules, not a graph.
+  The monopsony minimum wage problems set the minimum either between the monopsony wage and the competitive wage
+  (employment rises) or, in about 2 in 5 (since the recheck), above the MRP of the monopsony's last worker (employment
+  falls to the workers whose MRP is at least the minimum).
+  The least-cost and incidence steps ask for the statement right "reason and all": the right input or side with a
+  reason that does not decide it (the larger marginal product, who sends the tax) is graded wrong. On a phone the
+  fair's signs show 9.50 without the "$" (room on the sign).
+
+## micro-lean3-v2: tools v2, Game lab and Graph studio (open, 2026-12-23)
+- **Collusion payment (Game lab, Cartel tab and the cartel drill).** Modelled as a fine a cheater pays its rival, moving
+  that amount between the two firms in the two cells where one firm cheats. Price fixing is illegal in the US and no
+  court enforces such a deal; "?" says so. A textbook may instead model a fine paid to the government (only the cheater's
+  payoff falls). The verdict (holds when the fine exceeds what cheating adds both ways) is the same for a symmetric game
+  only when the fine is compared with the right gains; please confirm the rival-payment model is acceptable.
+- **Ties in Explore.** A tax or subsidy knob can make two payoffs equal; Explore treats a tie as no strict gain (weak
+  Nash, no arrow). Drills never contain ties.
+- **Moving first never hurts the leader** (sequential drill) holds because every drilled game has one Nash equilibrium in
+  the game played at once; games with two or none are not used there.
+- **Sellers' expectations (Graph studio `sd-expect-sellers`).** Sellers who expect a higher price later supply less now
+  (supply left), as in the common AP framing.
+- **Regressive tax and the Lorenz curve (`lorenz-regressive`).** Keyed as a move away from equality on the distribution
+  of income after taxes; the scenario says "income after taxes" explicitly.
+- **Reason steps' fixed claims** are left out of the cross-problem guessers in the depth test (each asks one claim of
+  its scenario); they face every per-problem guesser.

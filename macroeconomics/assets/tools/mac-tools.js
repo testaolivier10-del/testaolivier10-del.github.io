@@ -57,7 +57,7 @@
     "multiplier-lab": "Follow money as it is spent again and again.",
     "policy-chain": "Follow a policy from its first step to output and prices.",
     "ppc-trade": "See opportunity cost, and why trade can help both countries.",
-    "reserves-lab": "Use the Fed’s tools and follow the rate to output and prices."
+    "reserves-lab": "See how the central bank’s tools set the policy rate."
   },
     TASK = {
     "adas-lab": "What does a shock do now, and what happens later on its own?",
@@ -901,6 +901,155 @@
     show(start, false);
     return { explore: ex, quiz: qz, show: show, bar: bar };
   }
+  /* kit2(app, o): tools v2 (docs/tools-v2-standard.md), this course's adapter for the shared kit
+     (assets/course/tool-kit2.js, loaded by a page with "kit2": true in macroeconomics/data/pages.json; first:
+     AD-AS lab, Multiplier lab, Policy chain, docs/tools-v2-apmacro-adas-lab-brief.md). A copy of ApHugTools.kit2
+     (itself a copy of ApPsychTools.kit2); AP® Microeconomics takes it into mic-tools.js unchanged: the same two modes as modes()
+     (its switch, its stored choice, ?seed= and #quiz open Test yourself), with the v2 arrangement in Explore:
+       o.explore(host) -> { stage, ref, shown(mode), ready(s) }   the tool builds its own stage with the kit: the
+                     picture with its controls on it and the lines around it. EXPLORE shows it alone, full width
+                     (no side panel, nothing graded); ref is the reference behind "?"; ready(s) runs once both
+                     are placed in the frame; shown(mode) after every switch (once at the start too).
+       o.quiz(host)  TEST YOURSELF, built the first time it opens (the course's step drill, T.drill, as before).
+     Returns what modes() returns. A cached copy of an old page may not load the kit: then kit2 loads
+     tool-kit2.css and .js itself and sets up once they arrive. Only pages that call it change. */
+  function kit2(app, o){
+    if(window.LevlKit2) return kit2Now(app, o);
+    var api = { explore: null, quiz: null, bar: null, pending: null, show: function(m, user){ if(api.real) api.real.show(m, user); else api.pending = [m, user]; } };
+    var up = base() + '../assets/course/';
+    if(!document.querySelector('link[href$="tool-kit2.css"]')){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l); }
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js';
+    sc.onload = function(){
+      var r = kit2Now(app, o); api.real = r; api.explore = r.explore; api.quiz = r.quiz; api.bar = r.bar;
+      var st = studioOf(app); if(st && st.mode) st.mode(st.mode());
+      if(api.pending) r.show(api.pending[0], api.pending[1]);
+    };
+    sc.onerror = function(){ api.real = kit2Now(app, o); };
+    document.head.appendChild(sc);
+    return api;
+  }
+  function kit2Now(app, o){
+    var K = window.LevlKit2, ex = null;
+    return modes(app, { slug: o.slug, labels: o.labels,
+      explore: function(host){ ex = o.explore(host) || {}; },
+      quiz: o.quiz,
+      onShow: function(m){ if(ex && ex.shown) ex.shown(m); if(o.onShow) o.onShow(m); },
+      studio: { explore: function(pane, s){
+        if(!ex || !ex.stage) return;
+        if(K) K.on(s);
+        s.add('stage', ex.stage, { mode: 'explore' }); ex.stage.setAttribute('data-ls-only', 'explore');
+        if(ex.ref){ s.add('details', ex.ref, { mode: 'explore' }); ex.ref.setAttribute('data-ls-only', 'explore'); }
+        s.mode(s.mode());
+        if(ex.ready) ex.ready(s);
+      } } });
+  }
+  /* econ: tools v2 pieces shared by this course's graph tools on the kit (first: AD-AS lab, Multiplier lab and
+     Policy chain, docs/tools-v2-apmacro-adas-lab-brief.md; AP® Microeconomics copies them into mic-tools.js). A
+     tool draws its whole stage as one svg whose viewBox is in CSS px (so the kit's layer scale is 1) and hangs the
+     exam's graphs in it, drawn by ApMacroGraph (the one renderer), scaled to a rect:
+       econ.graph(spec, state, r, o) -> svg string   ApMacroGraph.svg(spec, state) at r = { x, y, w } (its height is
+                     w * 300 / 320); o.label the accessible name, o.cls extra classes. Curve labels get the class
+                     ek-c-<curve id>, so a tool colours each curve and its label alike in its own css.
+       econ.map(r) -> { X(v), Y(v), gx(px), gy(py), s, h }   graph units (0 to 10) to stage px and back.
+       econ.knob(K, layer, o) -> K.handle   a knob riding a straight exam curve, dragged along its shift axis:
+                     o.shape 'down' | 'up' | 'vertical', o.level (the height, in graph units, it rides at; or a function),
+                     o.rect() the graph's rect now, o.min / o.max (the shift), o.key, o.label, o.tag(v),
+                     o.onStart, o.onInput(v), o.onEnd(v). Arrow keys move one whole step (the exam's shift); a drag
+                     is continuous and the tool snaps it on release. */
+  var econ = (function(){
+    function G(){ return window.ApMacroGraph; }
+    function map(r){
+      var B = G().BOX, s = r.w / B.W;
+      return { s: s, h: B.H * s, X: function(v){ return r.x + G().px(v) * s; }, Y: function(v){ return r.y + G().py(v) * s; },
+        gx: function(x){ return ((x - r.x) / s - B.L) / B.PW * 10; }, gy: function(y){ return 10 - ((y - r.y) / s - B.T) / B.PH * 10; } };
+    }
+    function graph(spec, state, r, o){
+      o = o || {};
+      var B = G().BOX, h = B.H * r.w / B.W;
+      var str = G().svg(spec, state, { label: o.label });
+      str = str.replace(/(<g class="mac-gr-c" data-curve="(\w+)">[\s\S]*?<\/g>)<text class="mac-gr-clabel /g, '$1<text class="mac-gr-clabel ek-c-$2 ')
+        .replace(/<path class="mac-gr-curve is-old" d="([^"]*)"\/><text class="mac-gr-clabel is-old"/g, '<path class="mac-gr-curve is-old" d="$1"/><text class="mac-gr-clabel is-old ek-old"');
+      str = spread(str, r.w / B.W);
+      // An axis mark's subscript is smaller and lower than its letter (u with subscript N, Y with subscript F, PL with
+      // subscript 2): the renderer gives both 12 px, so a capital subscript read as a second full-size letter (review
+      // S14). As the tools' curve labels: the letter 13, the subscript 11 (the legibility floor), dropped 4.
+      str = str.replace(/<text class="mac-gr-mark([^"]*)"([^>]*)>([^<]*)<tspan class="mac-gr-sub" dy="3">/g, '<text class="mac-gr-mark$1"$2 style="font-size:13px">$3<tspan class="mac-gr-sub ek-msub" dy="4" style="font-size:11px">')
+        .replace(/<text class="mac-gr-mark([^"]*)"([^>]*?)>([^<]*)<\/text>/g, function(m0, c, at, t){ return /style=/.test(at) ? m0 : '<text class="mac-gr-mark' + c + '"' + at + ' style="font-size:13px">' + t + '</text>'; });
+      return str.replace('<svg class="mac-graph-svg"', '<svg class="mac-graph-svg ek-graph' + (o.cls ? ' ' + o.cls : '') + '" x="' + r.x.toFixed(1) + '" y="' + r.y.toFixed(1) + '" width="' + r.w.toFixed(1) + '" height="' + h.toFixed(1) + '"');
+    }
+    /* The axis marks (PL1 and PL2, Y1 and Y2) of a shift of one step sit next to each other in the renderer; on a
+       tool's stage every label keeps 4 px from every other at any width, so two marks on one axis are moved apart
+       about their middle (the dashed guides still meet the axis at the true values), and an x axis title moves down
+       when a mark is under it. s: px per graph unit. Only econ.graph does this; the renderer is unchanged. */
+    function spread(str, s){
+      var B = G().BOX, gapU = 4 / s, re = /<text class="mac-gr-mark([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, marks = [];
+      while((m = re.exec(str))) marks.push({ all: m[0], cls: m[1], x: +m[2], y: +m[3], anc: m[4], body: m[5] });
+      var ys = marks.filter(function(k){ return k.anc === 'end' && Math.abs(k.x - (B.L - 4)) < 0.6; }).sort(function(a, b){ return a.y - b.y; });
+      for(var i = 1; i < ys.length; i++){ var need = 23.5 + gapU, d = ys[i].y - ys[i - 1].y; if(d < need){ var mv = (need - d) / 2; ys[i - 1].ny = (ys[i - 1].ny != null ? ys[i - 1].ny : ys[i - 1].y) - mv; ys[i].ny = ys[i].y + mv; } }
+      var xs = marks.filter(function(k){ return Math.abs(k.y - (B.T + B.PH + 13)) < 0.6; });
+      xs.forEach(function(k){ if(k.anc === 'end') k.nx = k.x - gapU / 2; else if(k.anc === 'start') k.nx = k.x + gapU / 2; });
+      marks.forEach(function(k){ if(k.ny == null && k.nx == null) return; str = str.replace(k.all, '<text class="mac-gr-mark' + k.cls + '" x="' + (k.nx != null ? k.nx : k.x).toFixed(1) + '" y="' + (k.ny != null ? k.ny : k.y).toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>'); });
+      // curve labels: one within 4 px of another label (SRAS2 under LRAS at the top) moves a line down or up
+      var lre = /<text class="mac-gr-(clabel|plabel)([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, labs = [];
+      while((m = lre.exec(str))) labs.push({ all: m[0], kind: m[1], cls: m[2], x: +m[3], y: +m[4], anc: m[5], body: m[6] });
+      function boxOf(k, y){ var main = k.body.replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(k.body) || [0, ''])[1], w = main.length * (k.kind === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x0 = k.anc === 'end' ? k.x - w : k.anc === 'middle' ? k.x - w / 2 : k.x; return [x0, y - 14, x0 + w, y + 7]; }
+      function near(a, b){ return a[0] < b[2] + gapU && b[0] < a[2] + gapU && a[1] < b[3] + gapU && b[1] < a[3] + gapU; }
+      // the point labels: the current one stays; an old one (E1) within 4 px of it moves aside
+      var placed = [];
+      labs.filter(function(k){ return k.kind === 'plabel'; }).sort(function(a, b){ return (/is-old/.test(a.cls) ? 1 : 0) - (/is-old/.test(b.cls) ? 1 : 0); }).forEach(function(k){
+        var tries = [[0, 0], [0, 14], [0, -14], [-14, 0], [14, 0], [-14, 14], [-14, -14], [14, 14], [14, -14], [0, 26], [0, -26]], ok = null, kx = k.x;
+        for(var t = 0; t < tries.length && ok == null; t++){ var y = k.y + tries[t][1], k2 = { body: k.body, kind: k.kind, anc: k.anc, x: k.x + tries[t][0] }, bx = boxOf(k2, y); if(!placed.some(function(p){ return near(p, bx); })){ ok = y; kx = k2.x; } }
+        if(ok == null){ ok = k.y; kx = k.x; }
+        placed.push(boxOf({ body: k.body, kind: k.kind, anc: k.anc, x: kx }, ok));
+        if(ok !== k.y || kx !== k.x) str = str.replace(k.all, '<text class="mac-gr-' + k.kind + k.cls + '" x="' + kx + '" y="' + ok.toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>');
+      });
+      labs.filter(function(k){ return k.kind === 'clabel'; }).sort(function(a, b){ return a.y - b.y; }).forEach(function(k){
+        // a line down or up first, then sideways (dx), the nearest clear spot wins
+        var tries = [[0, 0], [0, 13], [0, -13], [0, 26], [0, -26], [0, 39], [0, -39], [-24, 0], [24, 0], [-24, 13], [24, 13], [-24, -13], [24, -13], [-48, 0], [48, 0]], ok = null, kx = k.x;
+        for(var t = 0; t < tries.length && ok == null; t++){ var y = k.y + tries[t][1], k2 = { body: k.body, kind: k.kind, anc: k.anc, x: k.x + tries[t][0] }; if(y < 16 || y > B.T + B.PH - 2) continue; var bx = boxOf(k2, y); if(bx[0] < 2 || bx[2] > B.W - 2) continue; if(!placed.some(function(p){ return near(p, bx); })){ ok = y; kx = k2.x; } }
+        if(ok == null){ ok = k.y; kx = k.x; }
+        placed.push(boxOf({ body: k.body, kind: k.kind, anc: k.anc, x: kx }, ok));
+        if(ok !== k.y || kx !== k.x) str = str.replace(k.all, '<text class="mac-gr-' + k.kind + k.cls + '" x="' + kx + '" y="' + ok.toFixed(1) + '" text-anchor="' + k.anc + '">' + k.body + '</text>');
+      });
+      // the y axis title: further left when a wide mark (XR2) would sit within 4 px of it
+      var wideY = ys.some(function(k){ return k.body.replace(/<[^>]+>/g, '').length >= 3; });
+      if(wideY) str = str.replace(/<text class="mac-gr-alabel" transform="translate\(([\d.]+) ([\d.]+)\) rotate\(-90\)"/, function(m0, tx0, ty0){ return '<text class="mac-gr-alabel" transform="translate(' + (+tx0 - 7) + ' ' + ty0 + ') rotate(-90)"'; });
+      // the x axis title: down a line when it would sit within 4 px of a mark under the axis (u_N under "Unemployment rate")
+      var ax = /<text class="mac-gr-alabel" x="([\d.]+)" y="([\d.]+)" text-anchor="end">([^<]*)<\/text>/.exec(str);
+      if(ax){ var tw0 = ax[3].length * 7.2, left = +ax[1] - tw0; if(xs.some(function(k){ var kx = k.nx != null ? k.nx : k.x; return kx + 16 > left - gapU; })) str = str.replace(ax[0], '<text class="mac-gr-alabel" x="' + ax[1] + '" y="' + (+ax[2] + 9).toFixed(1) + '" text-anchor="end">' + ax[3] + '</text>'); }
+      return str;
+    }
+    /* where a straight curve shifted by v sits at height lv (graph units) */
+    function xAt(shape, v, lv){ return shape === 'down' ? 10 + v - lv : shape === 'up' ? lv + v : 5 + v; }
+    function knob(K, layer, o){
+      // o.level may be a function (a phone rides the knob lower, clear of the curve's label)
+      var sh = o.shape, LV = function(){ return typeof o.level === 'function' ? o.level() : o.level; };
+      function clampV(v){ return Math.max(o.min, Math.min(o.max, v)); }
+      return K.handle(layer, { key: o.key, label: o.label, value: o.value || 0, min: o.min, max: o.max, step: 0.01, chip: o.chip, quiet: o.quiet, hint: o.hint,
+        at: function(v){ var r = o.rect(); if(!r) return [0, 0]; var m = map(r), lv = LV(); return [m.X(xAt(sh, v, lv)), m.Y(lv)]; },
+        pick: function(x, y){ var r = o.rect(); if(!r) return null; var m = map(r), gx = m.gx(x), lv = LV(); return clampV(Math.round((sh === 'down' ? gx + lv - 10 : sh === 'up' ? gx - lv : gx - 5) * 100) / 100); },
+        dir: function(){ return 0; },
+        keys: function(v, key){ var d = key === 'ArrowRight' || key === 'ArrowUp' || key === 'PageUp' ? 1 : key === 'ArrowLeft' || key === 'ArrowDown' || key === 'PageDown' ? -1 : 0;
+          if(key === 'Home') return clampV(0); if(!d) return undefined; return clampV(d > 0 ? Math.floor(v + 1e-6) + 1 : Math.ceil(v - 1e-6) - 1); },
+        valuetext: o.valuetext, tag: o.tag, tagSide: o.tagSide || function(){ return 'up'; }, bounds: o.bounds, chipSide: o.chipSide,
+        onStart: o.onStart, onInput: o.onInput, onEnd: o.onEnd });
+    }
+    /* boxes(str, r) -> [[x0, y0, x1, y1]] in stage px: where the labels of a graph econ.graph drew (curve labels,
+       point labels, axis marks and both axis titles) sit, estimated as spread() does, so a tool keeps its own words
+       and lines clear of them (the axis titles were missing: review S13). */
+    function boxes(str, r){
+      var s = r.w / G().BOX.W, re = /<text class="mac-gr-(clabel|plabel|mark)[^"]*" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g, m, out = [];
+      while((m = re.exec(str))){ var main = m[5].replace(/<tspan[\s\S]*$/, '').replace(/<[^>]+>/g, ''), sub = (/<tspan[^>]*>([^<]*)/.exec(m[5]) || [0, ''])[1], w = main.length * (m[1] === 'clabel' ? 9.4 : 8.6) + sub.length * 7.4, x = +m[2], y = +m[3], x0 = m[4] === 'end' ? x - w : m[4] === 'middle' ? x - w / 2 : x;
+        out.push([r.x + x0 * s, r.y + (y - 14) * s, r.x + (x0 + w) * s, r.y + (y + 7) * s]); }
+      // the x axis title (anchored at its end) and the y axis title (rotated, its end at the top of the axis)
+      var ax = /<text class="mac-gr-alabel" x="([\d.]+)" y="([\d.]+)" text-anchor="end">([^<]*)<\/text>/.exec(str);
+      if(ax){ var aw = ax[3].length * 7.2; out.push([r.x + (+ax[1] - aw) * s, r.y + (+ax[2] - 12) * s, r.x + +ax[1] * s, r.y + (+ax[2] + 4) * s]); }
+      var ay = /<text class="mac-gr-alabel" transform="translate\(([\d.-]+) ([\d.-]+)\) rotate\(-90\)"[^>]*>([^<]*)<\/text>/.exec(str);
+      if(ay){ var ah = ay[3].length * 7.2, tx = +ay[1], ty = +ay[2]; out.push([r.x + (tx - 12) * s, r.y + ty * s, r.x + (tx + 4) * s, r.y + (ty + ah) * s]); }
+      return out;
+    }
+    return { map: map, graph: graph, knob: knob, xAt: xAt, boxes: boxes };
+  })();
   /* Motion off? (site toggle or the OS setting) */
   function reduced(){
     try{ if(window.LevlMotion && window.LevlMotion.reduced) return !!window.LevlMotion.reduced(); return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; }
@@ -1214,7 +1363,7 @@
 
   window.ApMacroTools = {
     studioOf: studioOf, studioPane: studioPane, sayHead: sayHead, hintSlot: hintSlot, isStd: isStd, addMenu: addMenu, stepLadder: stepLadder, doneCard: doneCard, selectPicker: selectPicker, chipPicker: chipPicker,
-    modes: modes, reduced: reduced, cue: cue, moreHtml: moreHtml, explain: explain,
+    modes: modes, kit2: kit2, econ: econ, reduced: reduced, cue: cue, moreHtml: moreHtml, explain: explain,
     esc: esc, F: F, nid: nid, mount: mount, frame: frame, kindPicker: kindPicker, keepGoing: keepGoing, slider: slider, choiceSelect: choiceSelect, announcer: announcer,
     plot: plot, niceMax: niceMax, niceStep: niceStep, dataTable: dataTable, wrapTables: wrapTables, box: box,
     record: record, report: report, event: event, questions: questions, frq: frq, skillTool: skillTool,

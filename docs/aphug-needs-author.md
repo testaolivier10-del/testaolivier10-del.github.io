@@ -494,3 +494,185 @@ piece per verb (name, features, because, second side, degree). For a teacher to 
   were lakes, peat or marsh, not sea floor); the city ladder names the pattern ("Suburban sprawl.") instead of a cause;
   the degree lines are one short sentence and their qualifiers sit in the because piece (boundaries: "though poverty
   and politics matter too"; the HDI: "although it hides inequality inside a country").
+
+## scale-lab-v2: Scale lab chains and map scale words (tools v2, 2026-12-22)
+
+For a teacher to read (`human-geography/data/tools/scale-lab.json`, contexts `chain-*`): each case is a chain of
+links across scales, and a problem asks for any two links at different scales, so every sentence between them must be
+true. Facts written for it (please check): Indonesia the largest palm oil producer from the 2000s, Riau fires and the
+2015 haze over Singapore and Malaysia; Flint's population about 197,000 in 1960 and about 81,000 in 2020 (US Census),
+offshoring one cause among several; Miami Beach raising streets and pumps since 2014; Brasília (1960) and its satellite
+towns; Poland in the EU from 2004, Boston, Lincolnshire, and farm and food packing work; Chernobyl (April 1986), the
+first detection outside the Soviet Union in Sweden, Italy's 1987 referendums and plant closures by 1990; Kerala's
+workers in the Gulf states from the 1970s and remittance-built houses; the Aral Sea and Moynaq; Bangladesh's garments
+over 80% of exports (Export Promotion Bureau, 2023); Punjab's Green Revolution and falling groundwater; the Ever Given
+(March 2021, six days) and about 12% of world trade through the Suez Canal. The chain clauses simplify causes (for
+Flint, automation and moves within the US also cut jobs; for the 2015 haze, El Niño dryness mattered).
+Map scale: Explore draws no cutoff between large and small scale (the old tool called 1:100,000 large); the drills
+compare two maps. Confirm that wording.
+
+## population-lab-v2: Population lab Explore (tools v2, 2026-12-22)
+
+Transition draws the stable pyramid for each stage's teaching fertility and life expectancy (`STAGES`), so the pyramid
+changes as soon as the rates do; "?" says a real pyramid lags by decades. The town's building counts are a drawn
+rule (5% under 15 a school, 8% aged 15 to 64 a workplace, 2.5% aged 65 and over a care home), not a planning ratio.
+Generations scales one ten-year cohort by +50% (boom) or −40% (notch) on a stage 4 style pyramid (TFR 1.9, life
+expectancy 78). Stage 5 is shown on the road and called debated in "?".
+
+## diffusion-lab-v2: Diffusion lab Explore and the mixed drill (tools v2, 2026-12-22)
+
+Migration's journey uses Lee (1966) for push, pull and intervening obstacles and Stouffer (1940) for intervening
+opportunities, both named in "?"; the definitions of refugee, asylum seeker and internally displaced person in "?"
+follow CED 2.11 in our words (please check against the CED). "?" mentions reverse hierarchical diffusion as a term
+some sources use (not drawn). The mixed drill now also draws relocation then contagious (movers carry the trait to
+one or two far cities, then it spreads around those, while the places by the hearth never get it).
+
+## hug-lean2-v2: Model studio cases and Map reader projections (tools v2, 2026-12-23)
+
+Model studio's "Where it fails" step and its Explore lens rest on real, dated cases written from memory (no live
+source was opened in this build). Each case is meant to break exactly one of the model's four assumptions; please
+check the facts and that no second assumption is also broken:
+- von Thünen: roses from Lake Naivasha, Kenya, flown to Dutch auctions (more than 6,000 km); the Explore real place is
+  Montevideo, Uruguay, from a 1973 study that found rough rings (E. Griffin, Geographical Review, from memory).
+- Burgess: Chicago and Lake Michigan (half rings); Los Angeles' many centers; Lima's edge settlements from the 1950s;
+  Detroit's car suburbs after 1950.
+- Hoyt: Chicago in the 1930s (wealthy along the lakeshore, industry along rail lines); Paris (wealthy center, poorer
+  suburbs at the edge, a common critique); Houston's several job centers.
+- Multiple nuclei: Los Angeles (downtown, port, Century City); Tysons, Virginia, as an edge city from the 1960s.
+- Latin American city: Mexico City's Paseo de la Reforma as the spine; Rio's Rocinha beside wealthy districts;
+  São Paulo's offices moving to Avenida Paulista and farther southwest.
+- African city: Johannesburg (grid CBD, mine belt, Soweto beyond the edge); Lagos' several business districts
+  (Lagos Island, Victoria Island, Ikeja); Kibera about 5 km from Nairobi's center.
+- Southeast Asian city: Jakarta (Kota and Glodok); Singapore's public housing and squatter areas cleared by the
+  1980s; Bangkok's offices along Sukhumvit Road.
+- Central place: the Noordoostpolder (Emmeloord and its villages; village shops closing as cars spread); the Swiss
+  Alps' valley towns.
+- Weber: smelting at Chuquicamata, Chile; chips shipped by air from Taiwan; US state tax breaks for car and battery
+  plants in the 2010s and 2020s.
+- Gravity: Toronto and Montreal (about 500 km); Seoul and Pyongyang (about 195 km, closed border); Vatican City (about
+  800 residents, millions of visitors).
+- Ravenstein: England's 1881 census; Syrians fleeing from 2011; Kerala to the Gulf since the 1970s; more than 700,000
+  Rohingya to Bangladesh in 2017.
+- Rostow: South Korea as a take-off example; Ghana and colonial trade ties (a critique, attributed); Bhutan's Gross
+  National Happiness; Qatar's oil and gas.
+- World system: Shanghai and rural Guizhou; North Korea's small trade; South Korea "often classed as" periphery in
+  the 1950s and core today (a critique that tiers change slowly is attributed to critics).
+- Demographic transition: Japan's deaths above births since the mid 2000s; Bangladesh's fertility from more than 6
+  to about 2 while mostly rural.
+- Epidemiologic transition: COVID-19 in 2020 and 2021; HIV/AIDS in Southern Africa; US county life expectancy gaps of
+  more than ten years; Japan's life expectancy about 84 (2023).
+Points of judgment: "Medicine, not daily life, decides the stage" and "Countries change tier only slowly" are
+assumptions as critics frame them, not as the authors wrote them; "Most people travel by foot, tram or train" is
+the Burgess model's period setting, used as an assumption. The cities in Explore and in "Read the map" are drawn as
+the model expects (not maps of the real places), and the real place is only named on the picture.
+
+Map reader: the projections are computed, not drawn by hand (Natural Earth outlines turned back from Equal Earth).
+Africa is about 14 times Greenland on the equal-area base (checked against 30.37 and 2.17 million km²); Mercator draws
+them about equal; Robinson uses its published table. The badges' words (Mercator keeps shape and compass direction,
+Gall-Peters keeps area, Robinson a compromise, the polar azimuthal equidistant map true distance and direction from
+the pole only) follow standard cartography texts; "Robinson keeps nothing exactly" is a simplification for students.
+The "data at the right scale" drill uses invented values on the world, Country A and the invented metro area.
+
+## hug-lean2-v3: Model studio review fixes (2026-12-23), new cases to check
+
+The review (`docs/tools-v2-reviews/hug2-review-2026-12-23.md`) asked for 8 "Where it fails" cases a model, two for each
+assumption, at least half real and dated. The new real cases below were written from memory (no live source opened);
+each is meant to break exactly one assumption. Please check the facts, the dates and that no second assumption breaks:
+- Changed by the review: Paris dropped from Hoyt (a sector city, not a fail; Houston is now the Explore fail);
+  "Medicine, not daily life, decides the stage" replaced (it reversed Omran's classical model) by "Getting richer moves
+  a country through the stages", and "Chronic diseases become the main killers" by "The change takes a century, as
+  in Western Europe" (pace, as the demographic transition's "England's pace"); "Infectious diseases fade and do not
+  return" reworded "Infections that fade do not come back". Lagos reworded (districts far apart). Japan "every year
+  since 2007"; Rohingya "from August 2017"; Kibera "a few km"; Singapore's squatters "cleared and rehoused by the end
+  of the 1980s"; South Korea "semi-periphery or core today (classifications differ)". Montevideo's study: Ernst
+  Griffin, "Testing the von Thünen theory in Uruguay", Geographical Review 63 (1973), per the reviewer's memory.
+- Demographic transition: Germany more deaths than births every year since 1972; South Korea's fertility about 6
+  (1960) to under 2 (mid 1980s); Kerala about 2 children per woman by about 1990, mostly rural, little industry.
+- Epidemiological: Japan's life expectancy about 52 (1947) to about 72 (1970); Sri Lanka about 70 by 1990 while
+  low-income; Costa Rica about 80 in 2019, close to the United States on a far lower income; US county gaps "in the
+  2010s".
+- Ravenstein: about 2 million Filipinos working abroad in 2022. (Rohingya now keys "economic reasons", since fleeing
+  violence breaks it; the counterflow wording was dropped.)
+- Von Thünen: frozen meat shipped from New Zealand to Britain from 1882; Egypt's farms in the Nile Valley and Delta
+  (2020s); the Randstad's farms near several big cities (2020s); Kenya's roses "since the 1990s".
+- Gravity: Lourdes (about 13,000 people, millions of visitors, 2010s); Manila call centers serving US customers since
+  the 2010s; Nicosia's dividing line closed to crossing until 2003; Seoul and Pyongyang "since 1953".
+- Central place: discount stores on rural US highways from the 1980s and main street closures; Sears, Roebuck's mail
+  order catalogs in the 1890s and early 1900s; most Australians in a few coastal cities (2020s); the Alps case now
+  dated by Christaller's 1933 book.
+- Burgess: Pittsburgh's rivers and hills (1800s); Dallas and Fort Worth, about 50 km apart, one metro since the 1950s;
+  immigrants settling first in suburbs of metros such as Atlanta and Washington, D.C., since the 1990s; Phoenix
+  growing after 1950 along roads and freeways.
+- Hoyt: Rocinha beside wealthy coastal districts (since the mid 1900s); most Singapore residents of many incomes in
+  public housing since the 1980s; Atlanta's offices spreading to Midtown, Buckhead and Perimeter Center since the 1980s.
+- Multiple nuclei: office work spread out by working from home in 2021 and 2022; HafenCity, Hamburg (from the 2000s)
+  facing the working port; La Défense built from 1958 outside Paris's city limits. The assumption now reads "The
+  business centers sit inside the city" (review should fix 12).
+- Latin American city: Santa Fe, Mexico City, on old sand mines and a dump, a business district from the 1990s;
+  Brasília (built 1956 to 1960) with satellite towns, not rings; São Paulo's offices "from the 1960s".
+- Southeast Asian city: Kuala Lumpur founded in 1857 as a tin mining town about 40 km inland; Manila's informal
+  settlers near the center (Tondo, 2010s); farmland around Bangkok built over, Suvarnabhumi Airport opened in 2006.
+- African city: Abuja, capital since 1991, planned around one central business district; Makoko in the Lagos Lagoon.
+- Weber: US scrap-based minimills such as Nucor's since the 1970s; Tesla's Nevada battery plant (2014) after more
+  than $1 billion in tax breaks; Taiwan's chips "since the 2000s".
+- Rostow: Andre Gunder Frank and dependency theory (1960s, attributed); Ghana's colonial rule until 1957 and cocoa
+  (attributed); Bhutan's constitution of 2008 and Gross National Happiness; Qatar since the 1990s; Botswana's
+  diamond-led growth from the 1970s.
+- World system: São Paulo state against the Northeast of Brazil (2010s); Singapore poor at independence in 1965 and
+  among the richest by the 2000s; Albania almost cut off from world trade in the 1980s, foreign loans banned.
+Map reader: Saudi Arabia and Somalia left out of the projections drill (their outlines measure about 10% and 24%
+under their true areas). Explore's travel time lines are invented and drawn as closed loops around the capital.
+
+## hug-lean3-v2: Borders lab and City lab, tools v2 (2026-12-23)
+
+Written from memory on a shared machine, no live source opened. Each point is used in Explore, "?" or a Test yourself
+key; please check it.
+- **Boundary types**: consequent taught as a kind of subsequent (course wording); a superimposed line is never paired
+  with antecedent (the course's "forced on an existing cultural landscape"), though some texts call colonial lines over
+  thinly settled desert superimposed. Forms: geometric, physical, cultural. Explore's histories and every generated
+  story carry at most one extra origin type, so the "other type" key stays single.
+- **Real boundaries in "?"** (never keyed): the 49th parallel (1818, 1846; geometric and antecedent), the Pyrenees
+  (crest since the Treaty of the Pyrenees, 1659; physical), the inner German border (1945 to 1990; relict), the
+  Chad and Libya line (Britain and France, 1899; geometric and superimposed), Punjab 1947 (superimposed and
+  consequent), Hadrian's Wall (from about AD 122; relict).
+- **Boundary dispute types** (definitional, locational, operational, allocational) are keyed in Test yourself. They come
+  from the textbook tradition (de Blij); please confirm the course uses them, or say to keep them out of keys.
+  Real cases (keyed only to the type, worded with no verdict, and no real country ever shown a verdict as a wrong
+  option): El Chamizal (the Rio Grande moved in floods of the 1860s; settled by a treaty in 1963; locational); Ethiopia's
+  dam on the Blue Nile (building began 2011; Ethiopia, Egypt and Sudan negotiated on and off; talks broke down in late
+  2023 with no agreement; the dam was inaugurated in 2025; allocational). Updated 2026-12-23 after the review. The real
+  cases' near misses name the place and the date but no country.
+- **State shapes, "often classed as"** (a Test yourself step): compact Poland, Uruguay, Zimbabwe; elongated Chile,
+  Norway, Malawi, Viet Nam; prorupted Thailand, Namibia, Afghanistan, the Democratic Republic of the Congo; perforated
+  South Africa (Lesotho, said in the explanation only); fragmented Indonesia, the Philippines, Malaysia. Distractors are always another shape's
+  example; check none is also classed as the key's shape (Italy is left out for that reason).
+- **Forces**: centripetal consequences from CED 4.10 (better transportation and communication, cultural cohesion,
+  greater equality, ethnonationalism, defined as "a strong sense of national identity tied to a shared ethnicity");
+  cohesion and ethnonationalism are never offered together. Devolution factors from CED 4.8; ethnic cleansing is named
+  in "?" but kept out of the invented scenes on purpose (decide whether a scene should key it).
+- **Governance**: sovereignty, unitary, federal, devolution, supranationalism; sovereignty scenes are independence with
+  UN admission or recognition, so no second term fits. Since 2026-12-23, 40 scenes and a second step "who holds this
+  power": a unitary state's elected provincial councils are keyed "Regional government" for tasks they run as the
+  ministries direct; since the recheck the questions ask who carries the task out, as the ministries direct, and the note
+  says the national government can overrule them.
+- **Sea zones**: UNCLOS limits 12, 24, 200 nm; oil cases avoid 200 to 350 nm (a continental shelf claim may reach 350);
+  "Innocent passage" in the territorial sea against "Freedom of navigation" beyond it; customs enforcement keyed in the
+  territorial sea and the contiguous zone. Explore's narrow sea: Country B 320 nm away, both EEZs from 120 to 200 nm,
+  the halfway line at 160.
+- **City lab Explore numbers** are invented: three eras of travel cost (1, 0.5, 0.4 of the streetcar city's), the edge
+  10, 20, 25 km, center densities 24,000, 15,000, 13,000 per km² on a negative exponential gradient (Clark's form).
+  Alonso (1964) named for urban bid rent in "?".
+- **Census tracts**: "in the United States, usually about 1,200 to 8,000 people" (Census Bureau guidance, from memory).
+- **Real urban examples** ("?" and four Test yourself cases, dated): Portland, Oregon's urban growth boundary (1979);
+  Curitiba's bus rapid transit (1974); Medellín's first Metrocable line (2004); Dharavi, Mumbai (grew from the late 1800s
+  into one of Asia's largest informal settlements); Levittown, New York (from 1947, on Long Island potato fields); US
+  urban renewal: cities used the Housing Act of 1949 to clear neighborhoods and, from 1956, the Federal-Aid Highway Act
+  paid for highways through many of them, moving out many families, many of them Black families (corrected 2026-12-23:
+  highways came mostly with the 1956 act); Dharavi now also says many homes share public toilets and many residents have
+  no legal title to their land, and the Mission District that new restaurants and shops opened; the Mission
+  District of San Francisco in the 2010s (rents rose fast; many long-time residents, many of them Latino families, and
+  small businesses moved out).
+- **City model zones** (Test yourself "where would you expect"): the Latin American zone of maturity as "older,
+  well-built homes in the ring just past the downtown" and owner-built homes in the outer ring; the Southeast Asian
+  merchant zones "near the port, with no single strong downtown". Smart growth policies include buying farmland's
+  building rights (purchase of development rights).

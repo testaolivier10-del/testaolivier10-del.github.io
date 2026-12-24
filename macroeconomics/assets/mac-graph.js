@@ -524,11 +524,13 @@
       if(two){ var a1 = eAt(e0, e1Left, flatAt(e0) ? state.eq[1] > e0[1] : Math.abs(state.eq[0] - e0[0]) < 1e-6 && state.eq[1] > e0[1]); g.push('<text class="mac-gr-plabel is-old" x="' + f1(a1[0]) + '" y="' + f1(a1[1]) + '" text-anchor="' + (e1Left ? 'end' : 'start') + '">' + eName(n0) + '</text>'); } }
     if(state.eq){
       var vNear = now.some(function(c){ return c.shape === 'vertical' && c.at > state.eq[0] + 0.05 && c.at - state.eq[0] < 1.4; });
-      var right = !vNear, ea = eAt(state.eq, !right), lx = ea[0], ly = ea[1];
+      var right = !vNear, ea = eAt(state.eq, !right), lx = ea[0], ly = ea[1], mid = false;
+      // E2 to the left would sit by E1 (long-run growth: E2 just below and right of E1, LRAS2 beside it): straight below it instead, between the two lines
+      if(!right && e0 && Math.hypot(lx - px(e0[0]), ly - py(e0[1])) < 24){ lx = px(state.eq[0]); ly = py(state.eq[1]) + 21; mid = true; }
       // E2's label goes left if it would sit on a curve label (DR beside E2 on the flat part).
       if(right){ var eb = [lx, ly - 11, lx + 18, ly + 4]; if(placed.some(function(q){ return hit(q, eb); })){ right = false; ea = eAt(state.eq, true); lx = ea[0]; ly = ea[1]; } }
       g.push(guides(state.eq)); if(two && !askLabels) g.push(marks(spec.kind, state.eq, n1, '', e0));
-      g.push('<g class="mac-gr-pt" data-pt="eq"><circle class="mac-gr-eq" cx="' + f1(px(state.eq[0])) + '" cy="' + f1(py(state.eq[1])) + '" r="6"/><text class="mac-gr-plabel" x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + eName(n1) + '</text></g>'); }
+      g.push('<g class="mac-gr-pt" data-pt="eq"><circle class="mac-gr-eq" cx="' + f1(px(state.eq[0])) + '" cy="' + f1(py(state.eq[1])) + '" r="6"/><text class="mac-gr-plabel" x="' + f1(lx) + '" y="' + f1(ly) + '" text-anchor="' + (mid ? 'middle' : right ? 'start' : 'end') + '">' + eName(n1) + '</text></g>'); }
     if(state.point){
       var pNear = now.some(function(c){ return c.shape === 'vertical' && c.at > state.point[0] + 0.05 && c.at - state.point[0] < 1.4; });
       g.push('<g class="mac-gr-pt" data-pt="point"><circle class="mac-gr-eq is-point" cx="' + f1(px(state.point[0])) + '" cy="' + f1(py(state.point[1])) + '" r="6"/><text class="mac-gr-plabel" x="' + f1(px(state.point[0]) + (pNear ? -9 : 9)) + '" y="' + f1(py(state.point[1]) - 8) + '" text-anchor="' + (pNear ? 'end' : 'start') + '">' + esc(spec.pointLabel || 'X') + '</text></g>'); }

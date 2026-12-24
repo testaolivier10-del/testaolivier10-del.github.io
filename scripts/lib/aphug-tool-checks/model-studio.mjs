@@ -41,6 +41,26 @@ export function check(data, map) {
     for (const k of ['name', 'short', 'claim', 'origin', 'unit']) if (!c[k] || typeof c[k] !== 'string') errs.push(`${w}: "${k}" is required`);
     if (!Array.isArray(c.assumes) || !c.assumes.length) errs.push(`${w}: say what the model assumes (assumes)`);
     if (!MS.APPLY[c.apply && c.apply.kind]) errs.push(`${w}: unknown apply kind "${c.apply && c.apply.kind}"`);
+    if (c.fails) {
+      const F = c.fails;
+      if (!Array.isArray(F.assume) || F.assume.length !== 4) errs.push(`${w}: fails needs four assumptions`);
+      if (!Array.isArray(F.tags) || F.tags.length !== 4 || F.tags.some(t => t.split(/\s+/).length > 4)) errs.push(`${w}: fails needs four short tags`);
+      if (!Array.isArray(F.wrong) || F.wrong.length !== 4) errs.push(`${w}: fails needs a line for each assumption`);
+      // depth (review 2026-12-23): 8 cases, two for each assumption, at least half real and dated
+      if (!Array.isArray(F.cases) || F.cases.length < 8) errs.push(`${w}: fails needs at least eight cases`);
+      for (let i = 0; i < 4; i++) if ((F.cases || []).filter(x => x.breaks === i).length < 2) errs.push(`${w}: assumption ${i} ("${(F.assume || [])[i]}") is keyed by fewer than two cases`);
+      const realDated = (F.cases || []).filter(x => !/invented/i.test(x.text) && /\b1[6-9]\d\d|\b20\d\d/.test(x.text)).length;
+      if (realDated * 2 < (F.cases || []).length) errs.push(`${w}: only ${realDated} of ${(F.cases || []).length} cases are real and dated (at least half)`);
+      const ids = new Set();
+      for (const cs of F.cases || []) {
+        if (ids.has(cs.id)) errs.push(`${w}: fails case ${cs.id} twice`); ids.add(cs.id);
+        if (!(cs.breaks >= 0 && cs.breaks < 4)) errs.push(`${w}: fails case ${cs.id} breaks no listed assumption`);
+        if (!cs.text || !cs.why || /[—–]/.test(cs.text + cs.why)) errs.push(`${w}: fails case ${cs.id} text`);
+        if (/invented/i.test(cs.text) === false && !/\b1[6-9]\d\d|\b20\d\d/.test(cs.text)) errs.push(`${w}: fails case ${cs.id} is not marked invented and gives no date`);
+        if (cs.clash && (!Array.isArray(cs.clash) || cs.clash.some(x => typeof x !== 'string' || !x))) errs.push(`${w}: fails case ${cs.id} clash must be a list of words`);
+      }
+      if (!c.explore || !c.explore.fit || !c.explore.fail || !Array.isArray(c.explore.c0)) errs.push(`${w}: explore block missing`);
+    }
     if (c.free && c.id !== 'dtm') errs.push(`${w}: only the demographic transition drills are free (spec section 6)`);
     // The model (generated ones are checked in the sweep).
     if (!c.build) {
@@ -104,7 +124,33 @@ export function recheck(p, c, w, errs = []) {
   // Apply.
   const a = p.apply, k = c.apply.kind, s1 = steps.apply;
   if (!s1) push('no apply step');
-  else if (k === 'choice') {
+  else if (a.fig && a.fig.kind === 'scene') {
+    // tools v2 read-the-map step: the zone under A, recomputed from the drawing's own zones
+    const MS = runtime(SLUG).model, z = MS.zoneAt(a.fig.id, { rot: a.fig.rot, widths: a.fig.widths }, a.fig.mark[0], a.fig.mark[1]);
+    if (!z || z.name !== pick(s1)) push(`read the map: A is in ${z && z.name}, keyed ${pick(s1)}`);
+    if (new Set(s1.options).size !== s1.options.length) push('read the map: repeated options');
+    [[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]].forEach(q => { const n = MS.zoneAt(a.fig.id, { rot: a.fig.rot, widths: a.fig.widths }, a.fig.mark[0] + q[0], a.fig.mark[1] + q[1]); if (!n || n.name !== pick(s1)) { if (!MS.zones(a.fig.id, { rot: a.fig.rot }).some(x => x.kind === 'patch' && x.name === pick(s1))) push('read the map: A sits on a zone edge'); } });
+  } else if (c.id === 'rostow' && a.fig && a.fig.kind === 'table') {
+    const v = Object.fromEntries(a.fig.rows.map(r => [r[0], parseFloat(r[1])])), f = v['Workers in farming'], ind = v['Workers in industry'], inv = v['Share of output invested'];
+    const st = f >= 75 ? 1 : f >= 55 ? 2 : f >= 35 ? 3 : f >= 10 ? 4 : 5;
+    if (s1.correct !== st - 1) push(`rostow data ${f}/${ind}/${inv}: stage should be ${st}`);
+    if (Math.abs(f + ind + v['Workers in services'] - 100) > 0.01) push('rostow shares do not add to 100');
+  } else if (a.gen === 'diffusion') {
+    const g = a.given, NB = runtime(SLUG).model.CA_NB, want = { hierarchical: 'Hierarchical', contagious: 'Contagious', relocation: 'Relocation', stimulus: 'Stimulus' }[g.type];
+    if (pick(s1) !== want) push(`diffusion: keyed ${pick(s1)}, the case is ${g.type}`);
+    if (g.type === 'hierarchical') { if (!g.second.some(x => !NB[g.A].includes(x))) push('hierarchical: the second places are all next door, so it reads as contagious'); if (!NB[g.A].includes(g.last)) push('hierarchical: the last place must border the first (it was skipped)'); if (g.last === 'capital') push('hierarchical: the rural last place cannot be the Capital Region (the map draws the capital there)'); }
+    if (g.type === 'contagious') { if (JSON.stringify([...g.ring].sort()) !== JSON.stringify([...NB[g.S]].sort())) push('contagious: the second ring must be the bordering provinces'); if (NB[g.S].includes(g.T) || g.T === g.S) push('contagious: the third place must lie beyond the ring'); }
+    if (new Set(s1.options).size !== 4) push('diffusion: four different types');
+    if (Map.check(a.fig.map, base(a.fig.map.base)).length) push('the diffusion map fails ApHugMap.check');
+  } else if (a.gen === 'boundary') {
+    const t = a.given.type, A = a.given.a, fits = { Antecedent: A.before, Geometric: A.straight, Relict: !A.works, Consequent: A.culture, Superimposed: A.outside };
+    const T = { antecedent: 'Antecedent', geometric: 'Geometric', relict: 'Relict', consequent: 'Consequent', superimposed: 'Superimposed' }[t];
+    if (pick(s1) !== T || !fits[T]) push(`boundary: keyed ${pick(s1)}, the case is ${t}`);
+    s1.options.forEach((o, i) => { if (i !== s1.correct && (fits[o] || o === 'Subsequent')) push(`boundary: "${o}" also fits the case`); });
+  } else if (a.gen === 'galactic') {
+    if (!/meets the beltway|crosses the beltway/.test(pick(s1))) push('galactic: the key is not a beltway junction');
+    s1.options.forEach((o, i) => { if (i !== s1.correct && /meets the beltway|crosses the beltway/.test(o)) push('galactic: two junctions'); });
+  } else if (k === 'choice') {
     const it = c.apply.pool.find(x => x.right.t === pick(s1));
     if (!it) push('the apply key is not an authored right answer');
     if (a.fig && a.fig.kind === 'map' && Map.check(a.fig.map, base(a.fig.map.base)).length) push('the apply map fails ApHugMap.check');
@@ -120,6 +166,7 @@ export function recheck(p, c, w, errs = []) {
     const [pp, ff] = a.last;
     if ((pp > ff) !== /^Yes: population/.test(pick(s1))) push('malthus key does not match the data');
     if (Math.abs(pp - ff) < 10) push('malthus lines end too close to read');
+    if (!steps.gap || !close(steps.gap.cell.answer, Math.abs(pp - ff))) push('malthus gap should be the difference of the two lines in 2020');
   } else if (k === 'ravenstein') {
     if (a.data.kind === 'distance') { if (!a.data.v.every((x, i, v) => !i || x < v[i - 1])) push('distance bars must fall'); if (!/short distance/.test(pick(s1))) push('distance key'); }
     else { if (!a.data.out.every((x, i) => x > 0 && x < a.data.inn[i])) push('counterflow data'); if (!/counterflow/.test(pick(s1))) push('counterflow key'); }
@@ -152,7 +199,13 @@ export function recheck(p, c, w, errs = []) {
   if (!lim) push('no limits step');
   else {
     const rights = new Set(c.limits.right.map(x => x.t));
-    if (!rights.has(pick(lim))) push('the limits key is not a limit');
+    if (lim.caseId) {
+      // where it fails: the key is the one assumption the case breaks
+      const cs = (c.fails.cases || []).find(x => x.id === lim.caseId);
+      if (!cs) push('unknown fails case');
+      else if (pick(lim) !== c.fails.assume[cs.breaks]) push(`fails case ${cs.id}: key should be "${c.fails.assume[cs.breaks]}"`);
+      if (lim.options.length !== 4 || lim.options.some(o => !c.fails.assume.includes(o))) push('fails options are the four assumptions');
+    } else if (!rights.has(pick(lim))) push('the limits key is not a limit');
     lim.options.forEach((o, i) => { if (i !== lim.correct && rights.has(o)) push('two limits in one question'); });
   }
   return errs;

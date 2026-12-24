@@ -144,3 +144,51 @@
 .ls-phone .rl-next{min-height:40px;font-size:14px;}
 /* phone: the numbered tabs are the steps; a Next button would take the graph's height */
 .ls-phone .rl-step{display:none;}
+
+/* ============================================================ tools v2 Explore (reserves-lab.js explore()) */
+/* One colour per idea: the IORB rate and the flat part it holds up (teal), reserves and their supply (gold), the
+   policy or interest rate (rust), deposits, the money supply (green), the central bank's tools (blue). */
+.rlx{--rlx-iorb:#0E7C7B;--rlx-res:#A57A12;--rlx-rate:#A84400;--rlx-money:#3F7F1E;--rlx-tool:#2A5DA8;display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .rlx{--rlx-iorb:#4FC3BF;--rlx-res:#E2B84A;--rlx-rate:#F6A06A;--rlx-money:#8BCB63;--rlx-tool:#8AB4F0;}
+.rlx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.rlx-svg{display:block;width:100%;height:100%;font-family:var(--font-ui);overflow:visible;}
+.rlx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.rlx-fade.is-on{animation:rlx-fade .32s ease-out;}
+@keyframes rlx-fade{from{opacity:.75;}to{opacity:0;}}
+@media (prefers-reduced-motion:reduce){.rlx-fade.is-on{animation-duration:.2s;}}
+.rlx-sky{fill:color-mix(in srgb, #8EC3E6 22%, var(--paper));} :root[data-theme="dark"] .rlx-sky{fill:#1B2A3A;}
+.rlx-ground{fill:color-mix(in srgb, #A08F78 30%, var(--paper));} :root[data-theme="dark"] .rlx-ground{fill:#3A342C;}
+.rlx-fed-b{fill:#EDE7DC;stroke:#8C8273;stroke-width:1.3;} .rlx-fed-col{fill:#D6CDBD;} .rlx-fed-r{fill:#DCD3C3;stroke:#8C8273;stroke-width:1.3;} .rlx-fed-st{fill:#B9AE9C;}
+:root[data-theme="dark"] .rlx-fed-b{fill:#4A463F;stroke:#9A9080;} :root[data-theme="dark"] .rlx-fed-col{fill:#5E584E;} :root[data-theme="dark"] .rlx-fed-r{fill:#55504A;stroke:#9A9080;} :root[data-theme="dark"] .rlx-fed-st{fill:#6B6458;}
+.rlx-bk{fill:#E6E1D6;stroke:#8C8273;stroke-width:1.3;} .rlx-bk-col{fill:#CFC6B6;} .rlx-bk-r{fill:#DCD3C3;stroke:#8C8273;stroke-width:1.3;}
+:root[data-theme="dark"] .rlx-bk{fill:#45413B;stroke:#9A9080;} :root[data-theme="dark"] .rlx-bk-col{fill:#5A544B;} :root[data-theme="dark"] .rlx-bk-r{fill:#504B44;stroke:#9A9080;}
+.rlx-vbox{fill:color-mix(in srgb, #5B5146 26%, var(--paper));stroke:#7A6E60;stroke-width:1.3;} :root[data-theme="dark"] .rlx-vbox{fill:#2A2622;stroke:#8C8273;}
+.rlx-bar{fill:#D9A92A;stroke:#8C6A0E;stroke-width:.8;} :root[data-theme="dark"] .rlx-bar{fill:#E2B84A;stroke:#9C7A1E;}
+.rlx-note{fill:var(--rlx-money);opacity:.9;}
+.rlx-board{fill:#23313B;stroke:#4E6272;stroke-width:1.5;} :root[data-theme="dark"] .rlx-board{fill:#0F171D;stroke:#5E7484;}
+.rlx-bl{fill:#C9D6DF;font-weight:700;} .rlx-bv{fill:#FFFFFF;font-weight:900;font-variant-numeric:tabular-nums;}
+.rlx-bv.is-iorb{fill:#7FE0DC;} .rlx-bv.is-rate,.rlx-bl.is-rate{fill:#FFC79E;}
+.rlx-name,.rlx-key,.rlx-sgn{fill:var(--muted);font-weight:800;}
+.rlx-res{fill:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--paper);stroke-width:3px;}
+.rlx-sub{fill:var(--muted);font-weight:800;}
+.rlx-desk{fill:#9B7B55;stroke:#6E5436;stroke-width:1.3;} .rlx-bond{fill:#F4EFE3;stroke:#8C8273;stroke-width:.6;}
+.rlx-sign{fill:var(--white);stroke:var(--line);stroke-width:1.5;} .rlx-slot{fill:var(--line);}
+.rlx-pill rect{fill:var(--white);stroke:var(--line);stroke-width:1.5;} .rlx-pill text{fill:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;}
+.rlx-banner rect{stroke:var(--rlx-money);stroke-width:2;}
+.rlx-zone.is-scarce{fill:var(--rlx-rate);fill-opacity:.07;} .rlx-zone.is-ample{fill:var(--rlx-iorb);fill-opacity:.06;}
+.rlx-zt{fill:var(--muted);font-weight:800;paint-order:stroke;stroke:var(--paper);stroke-width:3px;}
+.rlx-now{fill:var(--ink);stroke:var(--paper);stroke-width:2;}
+.rlx .mac-graph-svg{font:700 12px var(--font-ui);overflow:visible;}
+.rlx .mac-gr-curve.is-old{stroke-dasharray:none;opacity:.42;stroke-width:2.2;}
+.rlx .mac-gr-c[data-curve="RD"] .mac-gr-curve{stroke:var(--rlx-iorb);} .rlx .mac-gr-clabel.ek-c-RD{fill:var(--rlx-iorb);}
+.rlx .mac-gr-c[data-curve="RS"] .mac-gr-curve{stroke:var(--rlx-res);} .rlx .mac-gr-clabel.ek-c-RS{fill:var(--rlx-res);}
+.rlx .mac-gr-c[data-curve="MS"] .mac-gr-curve{stroke:var(--rlx-money);} .rlx .mac-gr-clabel.ek-c-MS{fill:var(--rlx-money);}
+.rlx .mac-gr-guide:not(.is-old){stroke:var(--rlx-rate);}
+.rlx .mac-gr-clabel,.rlx .mac-gr-mark,.rlx .mac-gr-plabel{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round;}
+.rlx .mac-gr-grab{pointer-events:none;}
+.rlx .mac-gr-clabel{font-size:13px;} .rlx .mac-gr-clabel .mac-gr-sub{font-size:11px;}
+.rlx-mv .mac-gr-clabel.ek-c-RD,.rlx-mv .mac-gr-clabel.ek-c-RS,.rlx-mv .mac-gr-clabel.ek-c-MS{visibility:hidden;}
+.rlx .tk2-cz.is-iorb{--cz:var(--rlx-iorb);--cz-ink:var(--rlx-iorb);} .rlx .tk2-cz.is-res{--cz:var(--rlx-res);--cz-ink:var(--rlx-res);}
+.rlx .tk2-cz.is-rate{--cz:var(--rlx-rate);--cz-ink:var(--rlx-rate);} .rlx .tk2-cz.is-money{--cz:var(--rlx-money);--cz-ink:var(--rlx-money);}
+.rlx .tk2-cz.is-tool{--cz:var(--rlx-tool);--cz-ink:var(--rlx-tool);} .rlx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);}
+.rlx-lines{min-height:56px;}

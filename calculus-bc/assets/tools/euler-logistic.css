@@ -103,3 +103,57 @@
 /* Phones: keep the lower-right corner of the plot (an axis label, the last tick) clear of the Enlarge button,
    which sits 8px from the stage corner (BC review, tools-exams). */
 @media (max-width:640px){.ls-root .el-fig{padding-bottom:40px;}}
+
+/* ===================================================== tools v2 Explore (.el2; docs/tools-v2-calcbc-euler-logistic-brief.md) */
+.el2{--el2-ink:#22303D;--el2-tick:#2F3B47;--el2-halo:rgba(255,255,255,.92);--el2-r0:#CFE6F2;--el2-r1:#A9D2E8;--el2-streak:rgba(20,80,120,.5);--el2-grid:rgba(20,70,110,.12);
+  --el2-leaf:#1F7A3A;--el2-boat:#B4410C;--el2-boatk:#7A2A06;--el2-run:#5B6472;--el2-gap:#6D28D9;--el2-card:#FFFEFA;--el2-cardk:rgba(80,70,50,.2);
+  --el2-bank:#C9B98E;--el2-p0:#7CC3E0;--el2-p1:#3C8DB5;--el2-fish:#E8862A;--el2-fishk:#8A4A0E;--el2-reed:#5E8A3A;--el2-paper:#FFFEFA;--el2-ggrid:rgba(60,110,160,.13);
+  --el2-L:#0B6E4F;--el2-h:#6D28D9;--el2-p:#0B5FA5;--el2-r:#B4410C;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .el2{--el2-ink:#E2EAF2;--el2-tick:#D3DDE7;--el2-halo:rgba(16,24,34,.92);--el2-r0:#173447;--el2-r1:#10283A;--el2-streak:rgba(160,210,240,.45);--el2-grid:rgba(160,210,240,.1);
+  --el2-leaf:#7FE3A2;--el2-boat:#FDBA74;--el2-boatk:#FFE2B8;--el2-run:#B7C3CF;--el2-gap:#C2A6FF;--el2-card:#1C2733;--el2-cardk:rgba(200,180,140,.22);
+  --el2-bank:#5A5240;--el2-p0:#1E5873;--el2-p1:#123A4F;--el2-fish:#F5A85A;--el2-fishk:#FFD9A8;--el2-reed:#7FB05A;--el2-paper:#1C2733;--el2-ggrid:rgba(160,200,240,.12);
+  --el2-L:#7FE3B6;--el2-h:#C2A6FF;--el2-p:#7DB6F0;--el2-r:#FDBA74;}
+.el2[hidden],.el2 [hidden]{display:none !important;}
+.el2 .tk2-head{gap:6px 12px;}
+.el2-pick{display:inline-flex;align-items:center;gap:8px;flex:none;font:800 14px var(--font-ui);color:var(--muted);}
+.el2-sel{min-height:38px;max-width:280px;padding:4px 30px 4px 10px;border:1.5px solid var(--line);border-radius:10px;background-color:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.el2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.el2-scene{position:relative;flex:1 1 auto;min-height:460px;border-radius:18px;overflow:hidden;background:var(--surface2);}
+.el2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+@media (max-width:1023px){ .el2-scene{flex:none;height:min(110vw,680px,calc(100svh - 230px));min-height:520px;} }
+@media (max-width:640px){ .el2-scene{height:max(560px,min(150vw,640px));min-height:0;border-radius:14px;} .el2{gap:8px;} .el2-pick-k{display:none;} .el2-sel{max-width:210px;font-size:13.5px;} }
+.el2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.el2-lines .tk2-play{margin-left:auto;}
+.el2 .tk2-cz.is-n,.el2 .tk2-cz.is-t{--cz:var(--el2-ink);--cz-ink:var(--el2-ink);}
+.el2 .tk2-cz.is-boat,.el2 .tk2-cz.is-over,.el2 .tk2-cz.is-r{--cz:var(--el2-boat);--cz-ink:var(--el2-boat);}
+.el2 .tk2-cz.is-leaf,.el2 .tk2-cz.is-under,.el2 .tk2-cz.is-w{--cz:var(--el2-leaf);--cz-ink:var(--el2-leaf);}
+.el2 .tk2-cz.is-p{--cz:var(--el2-p);--cz-ink:var(--el2-p);}
+@media (min-width:641px){ .el2 .tk2-cause{min-height:52px;align-content:center;} }
+.el2s-r0{stop-color:var(--el2-r0);} .el2s-r1{stop-color:var(--el2-r1);} .el2s-p0{stop-color:var(--el2-p0);} .el2s-p1{stop-color:var(--el2-p1);}
+.el2-river{stroke:rgba(20,70,110,.25);stroke-width:1.2;}
+.el2-grid line{stroke:var(--el2-grid);stroke-width:1;} .el2-ggrid line{stroke:var(--el2-ggrid);stroke-width:1;}
+.el2-field path{stroke:var(--el2-streak);stroke-width:1.6;stroke-linecap:round;fill:none;}
+.el2-leaf{fill:none;stroke:var(--el2-leaf);stroke-width:2.6;}
+.el2-leg{stroke:var(--el2-boat);stroke-width:3.4;stroke-linecap:round;}
+.el2-rr path{fill:none;stroke:var(--el2-run);stroke-width:1.6;}
+.el2-dots circle{fill:var(--el2-boat);stroke:var(--el2-halo);stroke-width:1.5;} .el2-dots circle.is-start{fill:var(--el2-ink);}
+.el2-gap{fill:none;stroke:var(--el2-gap);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.el2-groove{stroke:var(--el2-cardk);stroke-width:8;stroke-linecap:round;}
+.el2-card{fill:var(--el2-card);stroke:var(--el2-cardk);stroke-width:1.2;}
+.el2-trule{stroke:var(--el2-cardk);stroke-width:1.2;}
+.el2-svg .el2-tc{font:700 13px var(--font-ui);fill:var(--el2-ink);font-variant-numeric:tabular-nums;}
+.el2-svg .el2-tc.is-h{font-weight:800;fill:var(--el2-tick);} .el2-svg .el2-tc.is-i{fill:var(--el2-boat);font-weight:800;} .el2-svg .el2-tc.is-end{fill:var(--el2-boat);font-weight:800;} .el2-svg .el2-tc.is-gap{fill:var(--el2-tick);}
+.el2-bank{fill:var(--el2-bank);} .el2-water{stroke:rgba(20,70,110,.35);stroke-width:1.5;}
+.el2-reed{fill:none;stroke:var(--el2-reed);stroke-width:2.2;stroke-linecap:round;}
+.el2-fish path{fill:var(--el2-fish);stroke:var(--el2-fishk);stroke-width:.8;}
+.el2-paper{fill:var(--el2-paper);stroke:rgba(80,70,50,.18);stroke-width:1;}
+.el2-Lline{stroke:var(--el2-L);stroke-width:2.2;} .el2-hline{stroke:var(--el2-h);stroke-width:1.6;}
+.el2-pcurve{fill:none;stroke:var(--el2-p);stroke-width:1.8;opacity:.4;} .el2-ptrace{fill:none;stroke:var(--el2-p);stroke-width:3;}
+.el2-pdot{fill:var(--el2-p);stroke:var(--el2-halo);stroke-width:2;}
+.el2-arch{fill:none;stroke:var(--el2-r);stroke-width:2.6;} .el2-rdot{fill:var(--el2-r);stroke:var(--el2-halo);stroke-width:2;} .el2-rzero{stroke:var(--el2-tick);stroke-width:1.2;opacity:.6;}
+.el2-svg .el2-tick{font:700 12px var(--font-ui);fill:var(--el2-tick);}
+.el2-lab{font:800 13px var(--font-ui);paint-order:stroke;stroke:var(--el2-halo);stroke-width:4px;stroke-linejoin:round;fill:var(--el2-ink);}
+.el2-svg .el2-lab.el2-tick{font-weight:700;} .el2-svg .el2-lab.el2-axl{fill:var(--el2-tick);font-style:italic;} .el2-svg .el2-lab.el2-de{fill:var(--el2-ink);}
+.el2-svg .el2-lab.is-leaf{fill:var(--el2-leaf);} .el2-svg .el2-lab.is-boat{fill:var(--el2-boat);} .el2-svg .el2-lab.is-run,.el2-svg .el2-lab.is-rise{fill:var(--el2-run);}
+.el2-svg .el2-lab.is-L{fill:var(--el2-L);} .el2-svg .el2-lab.is-h{fill:var(--el2-h);} .el2-svg .el2-lab.is-p{fill:var(--el2-p);} .el2-svg .el2-lab.is-r{fill:var(--el2-r);}
+.el2-ref .el2-howref{margin:0 0 10px;} .el2-nums td.r{text-align:right;}

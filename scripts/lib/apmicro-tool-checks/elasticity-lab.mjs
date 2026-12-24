@@ -12,7 +12,7 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const TYPES = ['coef', 'trtest', 'range', 'income', 'cross'];
+export const TYPES = ['coef', 'trtest', 'range', 'income', 'cross', 'determinants', 'incidence'];
 const pct = (a, b) => (b - a) / a * 100;
 const mpct = (a, b) => (b - a) / ((a + b) / 2) * 100;
 
@@ -28,7 +28,7 @@ export function recheck(p, ctx, w) {
     const q1 = qOf(a.s, a.p1), q2 = qOf(a.s, a.p2), f = a.method === 'midpoint' ? mpct : pct;
     const pq = f(q1, q2), pp = f(a.p1, a.p2), e = Math.abs(pq / pp);
     want('pq', pq); want('pp', pp); want('e', e);
-    if (pick('class') !== (e > 1 ? 'Elastic: |Ed| is greater than 1' : 'Inelastic: |Ed| is less than 1')) errs.push(`${w}: class keyed "${pick('class')}" for |Ed| ${e}`);
+    if (pick('class') !== (e > 1 ? 'Elastic: |Ed| is above 1' : 'Inelastic: |Ed| is below 1')) errs.push(`${w}: class keyed "${pick('class')}" for |Ed| ${e}`);
     const e2 = Math.abs((a.method === 'midpoint' ? pct : mpct)(q1, q2) / (a.method === 'midpoint' ? pct : mpct)(a.p1, a.p2));
     if ((e > 1) !== (e2 > 1)) errs.push(`${w}: the two methods disagree on the class`);
     // Above the midpoint price both points: elastic (a straight line).
@@ -40,13 +40,29 @@ export function recheck(p, ctx, w) {
     want('tr1', tr1); want('tr2', tr2);
     if (!pick('dir').includes(tr2 > tr1 ? 'rises' : 'falls')) errs.push(`${w}: direction keyed "${pick('dir')}"`);
     const opposite = (a.pb - a.pa) * (tr2 - tr1) < 0;
-    if (pick('class') !== (opposite ? 'Elastic: price and total revenue move in opposite directions' : 'Inelastic: price and total revenue move in the same direction')) errs.push(`${w}: class keyed "${pick('class')}"`);
+    if (pick('class') !== (opposite ? 'Elastic: price and total revenue move opposite ways' : 'Inelastic: price and total revenue move the same way')) errs.push(`${w}: class keyed "${pick('class')}"`);
   }
   if (p.type === 'range') {
     want('mid', 5 * a.s.kP); want('qmax', 5 * a.s.kQ);
     const P = a.ask === 'A' ? a.pA : a.pB, el = P > 5 * a.s.kP;
-    if (pick('class') !== (el ? 'Elastic: |Ed| is greater than 1' : 'Inelastic: |Ed| is less than 1')) errs.push(`${w}: class keyed "${pick('class')}"`);
+    if (pick('class') !== (el ? 'Elastic: |Ed| is above 1' : 'Inelastic: |Ed| is below 1')) errs.push(`${w}: class keyed "${pick('class')}"`);
     if (!pick('advice').startsWith(el ? 'Cut' : 'Raise')) errs.push(`${w}: advice keyed "${pick('advice')}"`);
+  }
+  if (p.type === 'determinants') {
+    // tools v2: the more elastic good is the one on the elastic side of its pair's determinant; the wrong determinant
+    // options are never determinants of demand elasticity; %ΔQ = |Ed| x %ΔP
+    const DETS = ['How many close substitutes it has', 'Whether it is a necessity or a luxury', 'How large a share of the budget it takes', 'How much time buyers have to adjust'];
+    if (pick('which').toLowerCase() !== a.el.toLowerCase()) errs.push(`${w}: which keyed "${pick('which')}", expected ${a.el}`);
+    const ds = step('det'); if (!DETS.includes(ds.options[ds.correct])) errs.push(`${w}: determinant keyed "${ds.options[ds.correct]}"`);
+    if (ds.options.filter(o => DETS.includes(o)).length !== 1) errs.push(`${w}: more than one determinant offered`);
+    want('q', a.e * a.pct);
+  }
+  if (p.type === 'incidence') {
+    const buy = a.pb - a.p0, sell = a.t - buy;
+    want('ps', a.pb - a.t); want('buy', buy); want('rev', a.t * a.q1); want('dwl', a.t * (a.q0 - a.q1) / 2);
+    const k = pick('who'), exp = Math.abs(buy - sell) < 1e-9 ? 'Equally' : buy > sell ? 'Buyers' : 'Sellers: supply';
+    if (!k.startsWith(exp)) errs.push(`${w}: who keyed "${k}" for buyers ${buy}, sellers ${sell}`);
+    if (!(a.pb - a.t < a.p0 && a.pb > a.p0)) errs.push(`${w}: both sides do not share the tax`);
   }
   if (p.type === 'income' || p.type === 'cross') {
     const e = p.type === 'income' ? pct(a.q1, a.q2) / pct(a.i1, a.i2) : pct(a.q1, a.q2) / pct(a.py1, a.py2);

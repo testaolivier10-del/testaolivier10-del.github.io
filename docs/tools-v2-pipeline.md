@@ -175,3 +175,36 @@ Open: Chem radius set differs from the notes and two questions (needs-author tre
 ## Release 5 (2026-12-21)
 
 Live via PR #280 (owner "do all that", 2026-12-21): AP Stats sampling lab, sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab; no-repeat guard in every course drill; Chem radii match the periodic trends tool (tin 163 pm metallic, bronze option reworded). 76 of 145 tools live.
+
+## Release 6 (2026-12-22)
+
+Live via PR #289 (owner "Yep do that"): APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics; ICE tables depth floors and N2O4 small K fix. 82 of 145 tools live.
+
+## Finish everything (owner 2026-12-22: "dont do a batch just complete them all and then make them live")
+
+No more batches or stop lines; build every remaining tool, then one release at the end (the 8 integrated tools wait for it).
+Same quality process per group: lean builder, independent review (accuracy check for science and math), fix round, targeted content recheck, integrate. Up to 3 agents at once (2 cores).
+Queue (groups by course; tick when integrated):
+- [x] psych1: appsych-development, appsych-conditioning-lab, appsych-memory-lab
+- [x] hug1: aphug-scale-lab, aphug-population-lab, aphug-diffusion-lab
+- [x] calcbc1: calcbc-integration-methods, calcbc-parametric-motion, calcbc-polar-lab
+- [x] bio4: bio-cell-cycle-checkpoints, bio-signal-transduction-amplification
+- [x] phys3: phys-lab-design, phys-rotation-lab, phys-scaling-drills
+- [x] pcalc2: pcalc-symbolic-steps, pcalc-rate-of-change, pcalc-polar-graphs
+- [x] psych2: appsych-article-studio, appsych-evidence-builder, appsych-sensation
+- [x] calcbc2: calcbc-series-lab, calcbc-taylor-lab, calcbc-euler-logistic
+- [x] hug2: aphug-model-studio, aphug-map-reader
+- [x] macro1: apmacro-adas-lab, apmacro-multiplier-lab, apmacro-policy-chain
+- [x] pcalc3: pcalc-poly-rational, pcalc-vectors-matrices
+- [x] psych3: appsych-social-influence, appsych-stats-lab
+- [x] hug3: aphug-borders-lab, aphug-city-lab
+- [x] micro1: apmicro-cost-lab, apmicro-firm-market, apmicro-elasticity-lab
+- [x] macro2: apmacro-reserves-lab, apmacro-forex-lab, apmacro-ppc-trade
+- [x] micro2: apmicro-surplus-lab, apmicro-externality-lab, apmicro-factor-lab
+- [x] macro3: apmacro-indicators-lab, apmacro-graph-studio
+- [x] micro3: apmicro-game-lab, apmicro-graph-studio
+- [x] chem3: chem-buffer-drills — already done: buffer-drills is the AP Chem Buffers page (rebuilt, integrated 2026-11-24); the queue listed it twice. A new calculation page (`buffer-calculations`, branch claude/tools-v2-chem3, 516c2320b) was built by mistake; parked, not integrated, offered to the owner as an optional extra
+- [x] ochem3: ochem-reagent-roadmap, ochem-synthesis
+- [x] anp2: anp-calculators, anp-word-roots
+- [x] nremt3: nremt-formulary, nremt-reference-cards
+Macro and micro groups never run at the same time (shared econ code, byte-identical builds).

@@ -39,8 +39,8 @@
   function usd(x, unit){ return (x < 0 ? '−' : '') + '$' + n(Math.abs(x)) + (unit ? ' ' + unit : ''); }
   function money2(x){ return '$' + M.fixed(x, 2); }
 
-  var TYPES = ['gdp-count', 'gdp-calc', 'cpi', 'real', 'unemp', 'utype'];
-  var TITLE = { 'gdp-count': 'What counts in GDP', 'gdp-calc': 'GDP by expenditure', cpi: 'CPI and inflation', real: 'Real versus nominal GDP', unemp: 'Unemployment and participation rates', utype: 'Types of unemployment' };
+  var TYPES = ['gdp-count', 'gdp-calc', 'cpi', 'real', 'unemp', 'utype', 'natural', 'irate'];
+  var TITLE = { 'gdp-count': 'What counts in GDP', 'gdp-calc': 'GDP by expenditure', cpi: 'CPI and inflation', real: 'Real versus nominal GDP', unemp: 'Unemployment and participation rates', utype: 'Who counts as unemployed', natural: 'The natural rate and cyclical unemployment', irate: 'Real and nominal interest rates' };
   var CAT = { C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'Net exports (X − M)', none: 'Not counted in this year\'s US GDP' };
   var CAT_WHY = {
     C: 'Consumption is households buying new final goods and services.',
@@ -79,7 +79,8 @@
     { id: 'mexico', cat: 'none', text: 'A US-owned factory in Mexico makes cars sold in Mexico.', why: 'GDP counts production inside the country: these cars are in Mexico\'s GDP.', trap: { X: 'Nothing crosses the border from the US: the cars are made and sold in Mexico.' } }
   ];
   var byCat = function(c){ return TX.filter(function(t){ return t.cat === c; }); };
-  var AMT = { C: [40, 60, 80, 120], I: [30, 40, 50, 70], G: [20, 30, 40, 50], X: [20, 25, 30, 40], CM: [15, 20, 25], IM: [10, 15, 20], none: [10, 20, 30, 50] };
+  // whole $10 billion amounts, so the Explore jars draw exactly one coin per $10 billion (review must fix 1)
+  var AMT = { C: [40, 60, 80, 120], I: [30, 40, 50, 70], G: [20, 30, 40, 50], X: [20, 30, 40], CM: [10, 20, 30], IM: [10, 20], none: [10, 20, 30, 50] };
 
   function economy(r){
     var pick = function(cat){ return r.pick(byCat(cat)); };
@@ -175,21 +176,6 @@
   function table(caption, head, rows){
     return '<table class="ind-tbl"><caption>' + caption + '</caption><thead><tr>' + head.map(function(h, i){ return '<th scope="col"' + (i ? ' class="r"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return i ? '<td class="r">' + c + '</td>' : '<th scope="row">' + c + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-  }
-
-  function genCount(r){
-    var pool = TX.filter(function(t){ return CAT[t.cat]; });
-    var picks = [], cats = ['C', 'I', 'G', 'X', 'none'];
-    // three transactions, three different answers
-    M.shuffle(r, cats).slice(0, 3).forEach(function(c){ picks.push(r.pick(pool.filter(function(t){ return t.cat === c; }))); });
-    var steps = picks.map(function(t, i){
-      var others = cats.filter(function(c){ return c !== t.cat; });
-      var opts = [t.cat].concat(others);
-      return choice('t' + (i + 1), '“' + t.text + '” Where does it go?', opts.map(function(c){ return CAT[c]; }),
-        opts.map(function(c, k){ return k === 0 ? 'Right. ' + t.why : ((t.trap && t.trap[c]) || CAT_WHY[c] + ' Here: ' + t.why.charAt(0).toLowerCase() + t.why.slice(1)); }), { practice: '2.A' });
-    });
-    return { type: 'gdp-count', values: { ids: picks.map(function(t){ return t.id; }) }, text: '<p>GDP adds up spending on final goods and services produced in the country this year: C + I + G + (X − M). Sort each transaction.</p>', steps: steps,
-      solution: picks.map(function(t){ return '<b>' + CAT[t.cat] + ':</b> ' + t.text + ' ' + t.why; }) };
   }
 
   function genCalc(r){
@@ -344,38 +330,203 @@
       ] };
   }
 
-  var UTYPE = { frictional: 'Frictional', structural: 'Structural', cyclical: 'Cyclical', none: 'Not unemployed: out of the labor force' };
-  var UWHY = {
-    frictional: 'Frictional unemployment is the time spent searching between jobs or for a first job, while jobs that fit exist.',
-    structural: 'Structural unemployment is a mismatch: the worker\'s skills or location no longer fit the jobs available, often after a change in technology or industry.',
-    cyclical: 'Cyclical unemployment comes from a downturn in the business cycle: less spending, so firms need fewer workers.',
-    none: 'Someone who is not working and not looking for work is out of the labor force, not unemployed.'
+  /* ---------------------------------------- what counts in GDP (tools v2 depth pass) */
+  /* Each transaction kind is a template with its own words, so a student sorting "used goods" meets a new one each
+     time (a car from a neighbor, a textbook from a senior, a guitar online, a 1995 house), and every option names
+     the reason, not just "not counted": where it goes (C, I, G, exports, an import) or why GDP leaves it out (used,
+     transfer, financial, intermediate, unpaid home work, made abroad). An import and "made in another country" are
+     never offered together (both describe a good made abroad), nor two answers that could both be argued. */
+  var WHY2 = {
+    C: 'Consumption (C)', I: 'Investment (I)', G: 'Government purchases (G)', X: 'An export: adds to net exports',
+    M: 'An import: in C or I, then subtracted as M',
+    used: 'Not counted: a used good', transfer: 'Not counted: a transfer payment', fin: 'Not counted: a financial transaction',
+    inter: 'Not counted: an intermediate good', home: 'Not counted: unpaid work at home', abroad: 'Not counted: made in another country'
   };
-  var USCN = [
-    { t: 'frictional', s: 'A nurse quits her job to move to another city and is looking for work there.' },
-    { t: 'frictional', s: 'A new college graduate is searching for a first job in her field.' },
-    { t: 'frictional', s: 'A worker left a job he disliked and is interviewing for a better one.' },
-    { t: 'structural', s: 'A typesetter loses his job because printing is now done digitally, and his skills are no longer in demand.' },
-    { t: 'structural', s: 'A coal miner is laid off as the region\'s mines close for good; the open jobs nearby need computer skills.' },
-    { t: 'structural', s: 'Bank tellers lose their jobs to apps and kiosks and look for work that needs different skills.' },
-    { t: 'cyclical', s: 'In a recession, car sales fall and an auto plant lays off workers until sales recover.' },
-    { t: 'cyclical', s: 'During a downturn, a restaurant lays off servers because fewer people eat out.' },
-    { t: 'cyclical', s: 'Construction workers lose their jobs when spending falls across the economy.' },
-    { t: 'none', s: 'After a long search, a laid-off worker stops looking because she believes no jobs are available.' },
-    { t: 'none', s: 'A retired teacher is not working and not looking for work.' }
+  var COUNTED = ['C', 'I', 'G', 'X', 'M'], LEFT_OUT = ['used', 'transfer', 'fin', 'inter', 'home', 'abroad'];
+  var EXPLAIN2 = {
+    C: 'Consumption is households buying new final goods and services made this year.',
+    I: 'Investment is firms buying new capital (machines, buildings), newly built homes, and output added to inventories.',
+    G: 'Government purchases are goods and services a government buys: salaries, roads, equipment. Transfers are not purchases.',
+    X: 'An export is made here and bought by someone abroad: it adds to net exports, X − M.',
+    M: 'An import is counted where it is bought (C or I) and subtracted as M, so GDP, which counts only what is made here, does not change.',
+    used: 'A used good was counted the year it was made; selling it again makes nothing new.',
+    transfer: 'A transfer payment buys nothing: no good or service is produced for it.',
+    fin: 'Buying stocks, bonds or other financial assets moves ownership; nothing new is produced.',
+    inter: 'An intermediate good is used up making another good, whose price already includes it; counting both would count it twice.',
+    home: 'Unpaid work at home is not bought or sold, so GDP leaves it out.',
+    abroad: 'GDP counts production inside the country, whoever owns the factory.'
+  };
+  var CT = [
+    { k: 'C', t: 'A family buys a new {item} made in {state} this year.', w: { item: ['refrigerator', 'sofa', 'bicycle', 'television', 'washing machine', 'mattress'], state: ['Ohio', 'Texas', 'Michigan', 'Georgia', 'Oregon'] } },
+    { k: 'C', t: 'You pay a {who} for {what}.', w: { pair: [['barber', 'a haircut'], ['dentist', 'a checkup'], ['plumber', 'fixing your sink'], ['tutor', 'a math lesson'], ['mechanic', 'an oil change']] } },
+    { k: 'C', t: 'A student pays rent on an apartment in {city}.', w: { city: ['Denver', 'Boston', 'Austin', 'Fresno', 'Tampa'] } },
+    { k: 'C', t: 'Households buy {food} at the supermarket.', w: { food: ['groceries', 'fresh fruit', 'bread and milk', 'frozen dinners'] } },
+    { k: 'I', t: 'A {firm} buys {n} new {cap} built in the US this year.', w: { pair: [['trucking company', 'trucks'], ['bakery', 'ovens'], ['farm', 'tractors'], ['print shop', 'printing presses'], ['taxi company', 'cars']], n: ['three', 'five', 'six', 'ten'] } },
+    { k: 'I', t: 'A family buys a house that was built this year in {city}.', trap: { C: 'A newly built home is the exception: GDP counts it as investment, not consumption.', used: 'The house is new: it was built this year, so it counts.' }, w: { city: ['Denver', 'Boston', 'Austin', 'Fresno', 'Tampa'] } },
+    { k: 'I', t: 'A {maker}\'s {goods} made this year sit unsold in its warehouse at year end.', trap: { used: 'They were made this year and never sold: unsold output is added to inventories, which counts as investment.', inter: 'They are finished goods, not inputs: unsold output is inventory investment.' }, w: { pair: [['furniture maker', 'sofas'], ['bike maker', 'bicycles'], ['toy maker', 'toys'], ['shoe maker', 'shoes']] } },
+    { k: 'I', t: 'A {firm} builds a new {bld}.', w: { pair: [['tech firm', 'data center'], ['grocery chain', 'warehouse'], ['carmaker', 'factory'], ['hotel chain', 'hotel']] } },
+    { k: 'G', t: 'A {gov} pays the salaries of its {jobs}.', trap: { transfer: 'Salaries pay for work done: the government buys a service, so it is a purchase, not a transfer.' }, w: { gov: ['city', 'town', 'county', 'state'], jobs: ['firefighters', 'teachers', 'police officers', 'park rangers'] } },
+    { k: 'G', t: 'The state builds a new {thing}.', w: { thing: ['bridge', 'highway', 'school', 'courthouse'] } },
+    { k: 'G', t: 'The navy buys a new {ship} from a US shipyard.', w: { ship: ['ship', 'submarine', 'patrol boat'] } },
+    { k: 'X', t: 'A farm in {farm} sells {crop} to a buyer in {country}.', w: { farm: ['Iowa', 'Kansas', 'Nebraska'], crop: ['soybeans', 'wheat', 'corn'], country: ['Japan', 'Mexico', 'Egypt', 'Korea'] } },
+    { k: 'X', t: 'A tourist from {country} pays for a hotel stay in {city}.', trap: { C: 'The buyer is a foreign household, so this is an export, not US consumption.' }, w: { country: ['Mexico', 'France', 'Brazil', 'India'], city: ['Texas', 'Florida', 'New York', 'California'] } },
+    { k: 'X', t: 'A US aircraft maker sells a new airplane to an airline in {country}.', w: { country: ['India', 'Chile', 'Kenya', 'Poland'] } },
+    { k: 'M', t: 'US households buy new {good} made in {country}.', trap: { C: 'It is counted in consumption, but it was made abroad, so it is also subtracted as an import: GDP does not change.' }, w: { good: ['laptops', 'phones', 'sneakers', 'toys'], country: ['China', 'Vietnam', 'Korea', 'Mexico'] } },
+    { k: 'M', t: 'A US {firm} buys new {cap} made in {country}.', trap: { I: 'It is counted in investment, but it was made abroad, so it is also subtracted as an import: GDP does not change.' }, w: { pair: [['hospital', 'medical scanners'], ['factory', 'robots'], ['airline', 'jets']], country: ['Germany', 'Japan', 'France'] } },
+    { k: 'used', t: 'You buy a {thing} that {seller} bought new {yrs} years ago.', trap: { C: 'It was counted when it was new. Only new production counts.' }, w: { pair: [['car', 'your neighbor'], ['textbook', 'an older student'], ['guitar', 'an online seller'], ['bike', 'a coworker']], yrs: ['two', 'three', 'five'] } },
+    { k: 'used', t: 'A family buys a house built in {year} from its owner.', trap: { I: 'Only newly built homes are investment. This house was counted in GDP the year it was built.' }, w: { year: ['1995', '1980', '2008', '1972'] } },
+    { k: 'transfer', t: 'The government sends {pay} to {whom}.', trap: { G: 'This is a transfer payment: the government buys no good or service with it, so it is not in G.' }, w: { pair: [['Social Security checks', 'retirees'], ['unemployment benefits', 'laid-off workers'], ['food assistance', 'low-income families'], ['disability payments', 'disabled workers']] } },
+    { k: 'transfer', t: 'A grandparent gives a grandchild ${amt} for a birthday.', trap: { C: 'The gift buys nothing: it is a private transfer. If the grandchild later buys something new, that purchase counts.' }, w: { amt: ['50', '100', '200'] } },
+    { k: 'fin', t: 'You buy {asset}.', trap: { I: 'In GDP, investment means new capital goods. This is a financial asset changing hands.' }, w: { asset: ['shares of stock in a company', 'a government savings bond', 'a corporate bond', 'shares of a mutual fund'] } },
+    { k: 'inter', t: 'A {firm} buys {input} to make the {out} it sells this year.', trap: { I: 'The input is used up in the final good, not kept as capital: counting it would count it twice.', C: 'A firm, not a household, buys it, and it ends up inside another good: counting it would count it twice.' }, w: { pair: [['bakery', 'flour', 'bread'], ['carmaker', 'steel', 'cars'], ['pizza shop', 'cheese', 'pizzas'], ['furniture maker', 'wood', 'tables']] } },
+    { k: 'home', t: '{who} for the family, and no one is paid for it.', trap: { C: 'Nothing is bought or sold, so GDP leaves it out.' }, w: { who: ['A parent cooks dinner', 'A teenager babysits a younger brother', 'A parent mows the lawn', 'A grandparent sews new curtains'] } },
+    { k: 'abroad', t: 'A US-owned {plant} in {country} makes {goods} sold in {country}.', trap: { X: 'Nothing crosses the US border: it is made and sold abroad, so it is in that country\'s GDP.', I: 'The plant and its output are abroad: GDP counts production inside the country.' }, w: { pair: [['car plant', 'cars'], ['drug factory', 'medicine'], ['clothing factory', 'shirts']], country: ['Mexico', 'Ireland', 'Vietnam'] } }
   ];
-  function genUtype(r){
-    var a = r.pick(USCN), b = r.pick(USCN.filter(function(x){ return x.t !== a.t; }));
-    var steps = [a, b].map(function(sc, i){
-      var opts = [sc.t].concat(Object.keys(UTYPE).filter(function(k){ return k !== sc.t; }));
-      return choice('s' + (i + 1), '“' + sc.s + '” What kind of unemployment is this?', opts.map(function(k){ return UTYPE[k]; }),
-        opts.map(function(k, j){ return j === 0 ? 'Right. ' + UWHY[k] : (k === 'none' ? 'This person is looking for work, so they are in the labor force and unemployed. ' : 'Not ' + k + '. ') + UWHY[sc.t]; }), { practice: '2.A' });
+  function fillTx(r, tpl){
+    var w = tpl.w || {}, v = {};
+    Object.keys(w).forEach(function(k){ var x = r.pick(w[k]); if(k === 'pair'){ var names = { C: ['who', 'what'], I: tpl.t.indexOf('{bld}') > -1 ? ['firm', 'bld'] : tpl.t.indexOf('{goods}') > -1 ? ['maker', 'goods'] : ['firm', 'cap'], M: ['firm', 'cap'], used: ['thing', 'seller'], transfer: ['pay', 'whom'], inter: ['firm', 'input', 'out'], abroad: ['plant', 'goods'] }[tpl.k]; names.forEach(function(nm, i){ v[nm] = x[i]; }); } else v[k] = x; });
+    return tpl.t.replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? v[k] : m; });
+  }
+  /* the four options of a step: two answers where it is counted, two where it is not, the key among them, the
+     traps first, never an import beside "made in another country" */
+  function optsFor(r, key, tpl){
+    var traps = Object.keys(tpl.trap || {}), keyIn = COUNTED.indexOf(key) > -1;
+    // pairs that could both be argued are never offered together: an import and "made in another country"; a
+    // transfer and "a financial transaction" (some texts file transfers as purely financial; review must fix 2)
+    var ok = function(c){ return c !== key && !((key === 'M' && c === 'abroad') || (key === 'abroad' && c === 'M') || (key === 'transfer' && c === 'fin') || (key === 'fin' && c === 'transfer')); };
+    var pickFrom = function(list, n, have){ var a = M.shuffle(r, list.filter(function(c){ return ok(c) && have.indexOf(c) < 0; })); return a.slice(0, n); };
+    var have = [key], tc = traps.filter(function(c){ return ok(c) && COUNTED.indexOf(c) > -1; }), tl = traps.filter(function(c){ return ok(c) && LEFT_OUT.indexOf(c) > -1; });
+    var needIn = keyIn ? 1 : 2, needOut = keyIn ? 2 : 1;
+    var cin = tc.slice(0, needIn); cin = cin.concat(pickFrom(COUNTED, needIn - cin.length, have.concat(cin)));
+    var cout = tl.slice(0, needOut); cout = cout.concat(pickFrom(LEFT_OUT, needOut - cout.length, have.concat(cin, cout)));
+    return [key].concat(cin, cout);
+  }
+  function genCount(r){
+    var kinds = M.shuffle(r, COUNTED.concat(LEFT_OUT)).slice(0, 3), picks = kinds.map(function(k){ var tpl = r.pick(CT.filter(function(t){ return t.k === k; })); return { tpl: tpl, text: fillTx(r, tpl) }; });
+    var steps = picks.map(function(pk, i){
+      var key = pk.tpl.k, opts = optsFor(r, key, pk.tpl);
+      return choice('t' + (i + 1), '“' + pk.text + '” How does GDP treat it?', opts.map(function(c){ return WHY2[c]; }),
+        opts.map(function(c, j){ return j === 0 ? 'Right. ' + EXPLAIN2[key] : ((pk.tpl.trap && pk.tpl.trap[c]) || 'Not here. ' + EXPLAIN2[key]); }), { practice: '2.A' });
     });
-    return { type: 'utype', values: { a: a.t, b: b.t }, text: '<p>Name the kind of unemployment in each case. The natural rate is frictional plus structural; cyclical is on top of it in a downturn.</p>', steps: steps,
-      solution: [a, b].map(function(sc){ return '<b>' + UTYPE[sc.t] + ':</b> ' + sc.s + ' ' + UWHY[sc.t]; }) };
+    return { type: 'gdp-count', values: { kinds: kinds, texts: picks.map(function(p){ return p.text; }) }, text: '<p>GDP = C + I + G + (X − M), for what this economy produces this year. Sort each one below.</p>', steps: steps,
+      solution: picks.map(function(pk){ return '<b>' + WHY2[pk.tpl.k] + ':</b> ' + pk.text + ' ' + EXPLAIN2[pk.tpl.k]; }) };
   }
 
-  var GEN = { 'gdp-count': genCount, 'gdp-calc': genCalc, cpi: genCpi, real: genReal, unemp: genUnemp, utype: genUtype };
+  /* ---------------------------------------- kinds of unemployment and who counts (tools v2 depth pass) */
+  var UT = { frictional: 'Frictional unemployment', structural: 'Structural unemployment', cyclical: 'Cyclical unemployment', out: 'Not unemployed: out of the labor force', employed: 'Not unemployed: employed' };
+  var UW = {
+    frictional: 'Frictional unemployment is the time spent searching between jobs or for a first job, while jobs that fit exist.',
+    structural: 'Structural unemployment is a mismatch: the worker\'s skills or place no longer fit the jobs available, after a change in technology or industry.',
+    cyclical: 'Cyclical unemployment comes from a downturn: less spending, so firms need fewer workers until spending recovers.',
+    out: 'Someone who is not working and not looking for work is out of the labor force, so not counted as unemployed (a discouraged worker too).',
+    employed: 'Anyone who did any paid work is employed, even part time or below their skills; they are not counted as unemployed.'
+  };
+  var NAMES = ['Ana', 'Ben', 'Chen', 'Dana', 'Eli', 'Farah', 'Gabe', 'Hana', 'Ivan', 'Jada', 'Kofi', 'Lena', 'Marco', 'Nia', 'Omar', 'Priya', 'Quinn', 'Rosa', 'Sam', 'Tariq', 'Uma', 'Vera', 'Wes', 'Yuki', 'Zoe'];
+  var US = [
+    { k: 'frictional', t: '{n} quit a job as a {job} to move to {city} and is looking for work there.', w: { job: ['nurse', 'cook', 'mechanic', 'teacher'], city: ['Denver', 'Atlanta', 'Seattle', 'Omaha'] } },
+    { k: 'frictional', t: '{n}, who just finished a degree in {field}, is searching for a first job in that field.', w: { field: ['nursing', 'accounting', 'chemistry', 'design'] } },
+    { k: 'frictional', t: '{n} left a {job} job they disliked and is interviewing for a better one; such jobs are open nearby.', w: { job: ['retail', 'warehouse', 'office', 'restaurant'] } },
+    { k: 'structural', t: '{n} lost a job as a {pair0} because {pair1}, and the open jobs nearby need skills {n} does not have.', w: { pair: [['typesetter', 'printing is now done digitally'], ['bank teller', 'customers now use apps and kiosks'], ['travel agent', 'booking moved online'], ['cashier', 'stores installed self-checkout machines'], ['coal miner', 'the region\'s mines closed for good'], ['film developer', 'cameras went digital']] } },
+    { k: 'cyclical', t: 'In a recession, {ind}, and {n} is laid off from a job at {job} until spending recovers.', w: { pair: [['car sales fall', 'an auto plant'], ['fewer people eat out', 'a restaurant'], ['spending on new buildings falls', 'a construction firm'], ['furniture sales fall', 'a furniture factory'], ['travel falls', 'a hotel']] } },
+    { k: 'out', t: 'After months of searching, {n} has stopped looking for work, believing no jobs are available.', w: {} },
+    { k: 'out', t: '{n}, a retired {job}, is not working and not looking for work.', w: { job: ['teacher', 'pilot', 'nurse', 'electrician'] } },
+    { k: 'out', t: '{n} is a full-time {school} student who is not working and not looking for work.', w: { school: ['college', 'high school', 'graduate'] } },
+    { k: 'out', t: '{n} stays home to care for {who} and is not looking for paid work.', w: { who: ['a young child', 'an aging parent', 'a sick partner'] } },
+    { k: 'employed', t: '{n} works {h} hours a week at a {place} but wants a full-time job.', w: { h: ['10', '15', '20'], place: ['grocery store', 'coffee shop', 'library'] } },
+    { k: 'employed', t: '{n}, who has a degree in {field}, works full time as a {job}, below the skills the degree taught.', w: { field: ['engineering', 'biology', 'law'], job: ['delivery driver', 'barista', 'store clerk'] } }
+  ];
+  function fillU(r, tpl, name){
+    var v = { n: name };
+    Object.keys(tpl.w).forEach(function(k){ var x = r.pick(tpl.w[k]); if(k === 'pair'){ if(tpl.k === 'cyclical'){ v.ind = x[0]; v.job = x[1]; } else { v.pair0 = x[0]; v.pair1 = x[1]; } } else v[k] = x; });
+    return tpl.t.replace(/\{(\w+)\}/g, function(m, k){ return v[k] != null ? v[k] : m; });
+  }
+  function genUtype(r){
+    var ks = M.shuffle(r, Object.keys(UT)).slice(0, 2), names = M.shuffle(r, NAMES).slice(0, 2);
+    var picks = ks.map(function(k, i){ var tpl = r.pick(US.filter(function(x){ return x.k === k; })); return { k: k, text: fillU(r, tpl, names[i]) }; });
+    var steps = picks.map(function(sc, i){
+      var others = M.shuffle(r, Object.keys(UT).filter(function(k){ return k !== sc.k; })).slice(0, 3), opts = [sc.k].concat(others);
+      return choice('s' + (i + 1), '“' + sc.text + '” How is this person counted?', opts.map(function(k){ return UT[k]; }),
+        opts.map(function(k, j){ return j === 0 ? 'Right. ' + UW[k] : (k === 'out' || k === 'employed' ? (sc.k === 'out' || sc.k === 'employed' ? '' : 'This person has no job and is looking for one, so they are in the labor force and unemployed. ') : '') + UW[sc.k]; }), { practice: '2.A' });
+    });
+    return { type: 'utype', values: { a: picks[0].k, b: picks[1].k, texts: picks.map(function(p){ return p.text; }) }, text: '<p>Say how each person is counted: one kind of unemployment, or not unemployed at all. The natural rate is frictional plus structural; cyclical is on top of it in a downturn.</p>', steps: steps,
+      solution: picks.map(function(sc){ return '<b>' + UT[sc.k] + ':</b> ' + sc.text + ' ' + UW[sc.k]; }) };
+  }
+
+  /* ---------------------------------------- the natural rate (tools v2: new kind) */
+  var GAP = ['Below full employment: a recessionary gap', 'At full employment', 'Above full employment: an inflationary gap'];
+  function genNatural(r){
+    var F = r.pick([1.5, 2, 2.5, 3, 3.5]), S = r.pick([1, 1.5, 2, 2.5]), side = r.pick([0, 1, 2]);
+    var C = side === 1 ? 0 : side === 0 ? r.pick([0.5, 1, 1.5, 2, 2.5, 3]) : -r.pick([0.5, 1, 1.5]);
+    var nat = calc('naturalRate', F, S), u = calc('add', nat, C), cyc = calc('cyclicalRate', u, nat);
+    var fig = table('This year (percent of the labor force)', ['Measure', 'Rate'], M.shuffle(r, [['Frictional unemployment rate', n(F, 1) + '%'], ['Structural unemployment rate', n(S, 1) + '%'], ['Actual unemployment rate', n(u, 1) + '%']]));
+    var steps = [
+      num('nat', 'The natural rate of unemployment', nat, [
+        { value: u, why: 'That is the actual rate. The natural rate leaves out cyclical unemployment: frictional + structural.' },
+        { value: F, why: 'Add structural unemployment too: natural = frictional + structural.' }
+      ], { d: 1, unit: '%', practice: '3.A' }),
+      num('cyc', 'The cyclical unemployment rate (negative when the actual rate is below the natural rate)', cyc, [
+        { value: calc('sub', nat, u), why: 'The sign is backwards: cyclical = actual − natural.' },
+        { value: calc('sub', u, F), why: 'Subtract the whole natural rate, frictional and structural: cyclical = actual − natural.' }
+      ], { d: 1, unit: '%', practice: '3.A' }),
+      { key: 'gap', kind: 'choice', label: 'Compared with full-employment output, where is the economy?', options: GAP.slice(), fixed: true, correct: side, practice: '2.B', level: 'analyze',
+        why: GAP.map(function(g, i){ return i === side ? 'Right. ' + (side === 0 ? 'Cyclical unemployment is positive: the actual rate is above the natural rate, so output is below full employment.' : side === 1 ? 'Cyclical unemployment is zero: the actual rate equals the natural rate, so output is at full employment.' : 'The actual rate is below the natural rate (cyclical unemployment is negative), so output is above full employment.') : 'Compare the actual rate (' + n(u, 1) + '%) with the natural rate (' + n(nat, 1) + '%): ' + (side === 0 ? 'it is higher, so there is cyclical unemployment: a recessionary gap.' : side === 1 ? 'they are equal, so output is at full employment.' : 'it is lower, so output is above full employment: an inflationary gap.'); }) }
+    ];
+    return { type: 'natural', fig: { html: fig }, values: { F: F, S: S, u: u, nat: nat, cyc: cyc, side: side }, text: '<p>Use the rates to find the natural rate and cyclical unemployment, then say where the economy is.</p>', steps: steps,
+      solution: ['Natural rate = frictional + structural = ' + n(F, 1) + '% + ' + n(S, 1) + '% = <b>' + n(nat, 1) + '%</b>.', 'Cyclical = actual − natural = ' + n(u, 1) + '% − ' + n(nat, 1) + '% = <b>' + n(cyc, 1) + '%</b>.', '<b>' + GAP[side] + '</b>.'] };
+  }
+
+  /* ---------------------------------------- real and nominal interest rates (tools v2: new kind, topic nominal-real-rates) */
+  var GAIN = ['The borrower gains: the dollars repaid buy less than both expected', 'The lender gains: the dollars repaid buy more than both expected', 'Neither gains: the real rate is the one both expected'];
+  function genIrate(r){
+    var v = r() < 0.5 ? 'loan' : 'set', pe = r.pick([1, 1.5, 2, 2.5, 3, 4, 5]), side = r.pick([0, 1, 2]);
+    var pi = side === 2 ? pe : side === 0 ? calc('add', pe, r.pick([1, 1.5, 2, 3, 4])) : Math.max(-1, calc('sub', pe, r.pick([0.5, 1, 1.5, 2, 3])));
+    if(side === 1 && pi === pe) pi = calc('sub', pe, 1);
+    var steps = [], fig, rr, i, rExp, rAct, text;
+    if(v === 'loan'){
+      i = r.pick([3, 4, 5, 6, 7, 8, 9, 10]); rExp = calc('sub', i, pe); rAct = calc('sub', i, pi);
+      text = '<p>A bank lends to a family for one year at a nominal interest rate of ' + n(i, 1) + '%. When they sign, both expect inflation of ' + n(pe, 1) + '%. Over the year, inflation turns out to be ' + n(pi, 1) + '%.</p>';
+      steps.push(num('rexp', 'The real interest rate both expected when they signed', rExp, [
+        { value: calc('add', i, pe), why: 'Inflation is subtracted, not added: real = nominal − expected inflation.' },
+        { value: calc('sub', pe, i), why: 'The order is backwards: real = nominal − inflation.' }
+      ], { d: 1, unit: '%', practice: '3.A', hint: 'Real rate = nominal rate − expected inflation' }));
+    } else {
+      rr = r.pick([1, 1.5, 2, 2.5, 3, 4]); i = calc('add', rr, pe); rAct = calc('sub', i, pi);
+      text = '<p>A lender wants a real return of ' + n(rr, 1) + '% on a one-year loan and expects inflation of ' + n(pe, 1) + '%. Over the year, inflation turns out to be ' + n(pi, 1) + '%.</p>';
+      steps.push(num('nom', 'The nominal interest rate the lender should charge', i, [
+        { value: calc('sub', rr, pe), why: 'Add expected inflation to the real rate: nominal = real + expected inflation.' },
+        { value: rr, why: 'That is the real rate. To keep it after prices rise, add expected inflation: nominal = real + expected inflation.' }
+      ], { d: 1, unit: '%', practice: '3.A', hint: 'Nominal rate = real rate + expected inflation' }));
+    }
+    steps.push(num('ract', 'The real interest rate the lender actually earned', rAct, [
+      { value: calc('sub', i, pe), why: 'That uses expected inflation. What was earned uses the inflation that happened: nominal − actual inflation.' },
+      { value: calc('add', i, pi), why: 'Subtract inflation: real = nominal − inflation.' }
+    ], { d: 1, unit: '%', practice: '3.A', level: 'analyze', hint: 'Real rate earned = nominal rate − the inflation that happened' }));
+    steps.push(choice('who', 'Who gains from the inflation that actually happened?', GAIN.slice(), GAIN.map(function(g, k){ return k === side ? 'Right. ' + (side === 0 ? 'Inflation was higher than expected, so the real rate earned (' + n(rAct, 1) + '%) is below the expected one: the borrower repays in dollars that buy less.' : side === 1 ? 'Inflation was lower than expected, so the real rate earned (' + n(rAct, 1) + '%) is above the expected one: the lender gains.' : 'Inflation was what both expected, so the real rate is the one they planned on.') : 'Compare the inflation that happened (' + n(pi, 1) + '%) with what both expected (' + n(pe, 1) + '%): ' + (side === 0 ? 'higher, so the borrower gains.' : side === 1 ? 'lower, so the lender gains.' : 'the same, so neither gains.'); }), { practice: '2.B', level: 'analyze' }));
+    steps[steps.length - 1].fixed = true; steps[steps.length - 1].correct = side;
+    return { type: 'irate', values: { variant: v, i: i, pe: pe, pi: pi, r: rr, rAct: rAct, side: side }, text: text, steps: steps,
+      solution: [v === 'loan' ? 'Expected real rate = nominal − expected inflation = ' + n(i, 1) + '% − ' + n(pe, 1) + '% = <b>' + n(calc('sub', i, pe), 1) + '%</b>.' : 'Nominal rate = real + expected inflation = ' + n(rr, 1) + '% + ' + n(pe, 1) + '% = <b>' + n(i, 1) + '%</b>.',
+        'Real rate earned = nominal − actual inflation = ' + n(i, 1) + '% − ' + n(pi, 1) + '% = <b>' + n(rAct, 1) + '%</b>.', '<b>' + GAIN[side] + '</b>. Inflation that is higher than expected helps borrowers and hurts lenders; lower than expected does the reverse.'] };
+  }
+
+  /* ---------------------------------------- Explore: real GDP from goods, and interest rates */
+  // Two goods an economy makes, five years: real GDP values every year's output at the base year's prices.
+  var GOODS2 = [
+    { id: 'bread', name: 'Loaves', q: [1000, 1040, 1060, 1030, 1100], p: [2, 2.1, 2.3, 2.5, 2.6] },
+    { id: 'bike', name: 'Bikes', q: [20, 21, 22, 20, 23], p: [100, 102, 108, 125, 130] }
+  ];
+  function realEcon(base){
+    base = base || 0;
+    var nom = YEARS.map(function(_, t){ return calc('add', calc('mul', GOODS2[0].q[t], GOODS2[0].p[t]), calc('mul', GOODS2[1].q[t], GOODS2[1].p[t])); });
+    var real = YEARS.map(function(_, t){ return calc('add', calc('mul', GOODS2[0].q[t], GOODS2[0].p[base]), calc('mul', GOODS2[1].q[t], GOODS2[1].p[base])); });
+    var defl = nom.map(function(x, t){ return calc('deflator', x, real[t]); });
+    return { nominal: nom, real: real, deflator: defl, base: base,
+      gNom: nom.map(function(x, t){ return t ? calc('growth', nom[t - 1], x) : null; }), gReal: real.map(function(x, t){ return t ? calc('growth', real[t - 1], x) : null; }),
+      infl: defl.map(function(x, t){ return t ? calc('inflation', defl[t - 1], x) : null; }) };
+  }
+  // nominal rate, inflation (actual and expected): the real rate earned and the one planned
+  function realRate(i, pi, pe){ var re = calc('sub', i, pi), rp = calc('sub', i, pe == null ? pi : pe); return { real: re, planned: rp, gain: re < rp - 1e-9 ? 'borrower' : re > rp + 1e-9 ? 'lender' : 'neither' }; }
+
+  var GEN = { 'gdp-count': genCount, 'gdp-calc': genCalc, cpi: genCpi, real: genReal, unemp: genUnemp, utype: genUtype, natural: genNatural, irate: genIrate };
   function generate(r, ctx, type){
     var list = (ctx && ctx.types) || TYPES;
     var t = type && list.indexOf(type) > -1 ? type : r.pick(list);
@@ -388,5 +539,6 @@
 
   root.ApMacroMath.register('indicatorsLab', { TYPES: TYPES, TITLE: TITLE, CAT: CAT, CAT_WHY: CAT_WHY, TX: TX, n: n, usd: usd, money2: money2,
     economy: economy, totals: totals, YEARS: YEARS, BASKET: BASKET, WAGE: WAGE, prices: prices, NOMINAL: NOMINAL, realGdp: realGdp,
-    JOBS0: JOBS0, GROUPS: GROUPS, EVENTS: EVENTS, jobEvent: jobEvent, rates: rates, UTYPE: UTYPE, USCN: USCN, generate: generate });
+    JOBS0: JOBS0, GROUPS: GROUPS, EVENTS: EVENTS, jobEvent: jobEvent, rates: rates, UT: UT, US: US, CT: CT, WHY2: WHY2, GAP: GAP, GAIN: GAIN,
+    GOODS2: GOODS2, realEcon: realEcon, realRate: realRate, generate: generate });
 })(typeof window !== 'undefined' ? window : globalThis);

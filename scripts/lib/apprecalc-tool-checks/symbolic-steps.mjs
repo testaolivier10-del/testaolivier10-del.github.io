@@ -67,20 +67,26 @@ export function check(data, map) {
       if (!close(a * base ** (k * A('x')) + cc, d, 1e-9, 1e-9)) errs.push(`${w}: x does not solve the equation`);
       if (!close(A('iso'), base ** (k * A('x')), 1e-9)) errs.push(`${w}: the isolated power is wrong`);
     } else if (p.type === 'log-eq') {
-      const { b, c: cc, d } = V, lg = x => Math.log(x) / Math.log(b), f = x => lg(x) + lg(x + d) - cc;
+      const { form, b, c: cc } = V, lg = x => Math.log(x) / Math.log(b);
+      const f = form === 'sum' ? x => lg(x + V.p) + lg(x + V.q) - cc : x => lg(x * x + V.s * x + V.t) - cc;
       if (!close(f(A('x')), 0, 0, 1e-9)) errs.push(`${w}: x does not solve the equation`);
       if (A('N') !== b ** cc) errs.push(`${w}: the exponential form is wrong`);
-      // count: solutions of the original on its domain
-      let n = 0; const lo = Math.max(0, -d), xs = pts(lo + 1e-6, 200, 20000); for (let i = 0; i + 1 < xs.length; i++) { const y0 = f(xs[i]), y1 = f(xs[i + 1]); if (y0 === 0 || y0 * y1 < 0) n++; }
-      if (A('count') !== n) errs.push(`${w}: ${n} solutions, not ${A('count')}`);
+      // count: solutions of the original on its domain (a scan for sign changes and exact zeros)
+      const sols = [], xs = pts(-60, 200, 52000);
+      for (let i = 0; i + 1 < xs.length; i++) { const y0 = f(xs[i]), y1 = f(xs[i + 1]); if (Number.isFinite(y0) && Number.isFinite(y1) && y0 * y1 < 0) sols.push((xs[i] + xs[i + 1]) / 2); }
+      for (const x of [V.x1, V.x2]) if (close(f(x), 0, 0, 1e-12) && !sols.some(s => Math.abs(s - x) < 0.02)) sols.push(x);
+      if (A('count') !== sols.length) errs.push(`${w}: ${sols.length} solutions, not ${A('count')}`);
+      if (A('x') !== Math.max(...sols.map(Math.round))) errs.push(`${w}: the asked solution is not the largest one`);
     } else if (p.type === 'quad-ex') {
-      const { p: pp, c: cc } = V, f = x => Math.exp(2 * x) + pp * Math.exp(x) + cc;
+      const { B, p: pp, c: cc } = V, base = B === 'e' ? Math.E : B, f = x => base ** (2 * x) + pp * base ** x + cc;
       same(u => key('u')(u), u => u * u + pp * u + cc, pts(-3, 3), 'the quadratic in u');
-      let n = 0; const sols = []; const xs = pts(-12, 6, 36000);
-      for (let i = 0; i + 1 < xs.length; i++) if (f(xs[i]) * f(xs[i + 1]) < 0) { n++; sols.push((xs[i] + xs[i + 1]) / 2); }
-      if (A('count') !== n) errs.push(`${w}: ${n} real solutions, not ${A('count')}`);
-      if (!close(A('x1'), sols[0], 0, 1e-3) || (S.x2 && !close(A('x2'), sols[1], 0, 1e-3))) errs.push(`${w}: the solutions are wrong`);
-      if (!close(f(A('x1')), 0, 0, 1e-9)) errs.push(`${w}: x1 does not solve the equation`);
+      const sols = []; const xs = pts(-12, 6, 36000);
+      for (let i = 0; i + 1 < xs.length; i++) if (f(xs[i]) * f(xs[i + 1]) < 0) sols.push((xs[i] + xs[i + 1]) / 2);
+      for (const u of [V.u1, V.u2]) if (u === 1 && !sols.some(s => Math.abs(s) < 0.01)) sols.push(0);
+      sols.sort((a, b) => a - b);
+      if (A('count') !== sols.length) errs.push(`${w}: ${sols.length} real solutions, not ${A('count')}`);
+      if ((S.x1 && !close(A('x1'), sols[0], 0, 1e-3)) || (S.x2 && !close(A('x2'), sols[1], 0, 1e-3)) || (!S.x1 && sols.length)) errs.push(`${w}: the solutions are wrong`);
+      if (S.x1 && !close(f(A('x1')), 0, 0, 1e-9)) errs.push(`${w}: x1 does not solve the equation`);
     } else if (p.type === 'inv-trig') {
       const F = { arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan }[V.fn];
       const arg = { arcsin: Math.sin, arccos: Math.cos, arctan: Math.tan }[V.fn](A('v'));
@@ -88,28 +94,58 @@ export function check(data, map) {
       if (!close(F(arg), V.ang, 0, 1e-9)) errs.push(`${w}: the inverse value is wrong`);
       const th = { arcsin: Math.asin, arccos: Math.acos }[V.inner](V.x), out = { sin: Math.sin, cos: Math.cos, tan: Math.tan }[V.outer](th);
       if (!close(A('comp'), out, 1e-9, 1e-12)) errs.push(`${w}: the composition is wrong`);
-    } else if (p.type === 'trig-eq') {
-      const f = { sin: Math.sin, cos: Math.cos, tan: Math.tan }[V.f];
-      // the equation from its TeX: k·f(x) + c = 0 read off the text
-      const m = /^(\\sqrt\{(\d)\}|(\d*))\\(sin|cos|tan) x ([+-]) (\\sqrt\{(\d)\}|(\d+)) = 0$/.exec(V.eq);
-      const kk = m[2] ? Math.sqrt(+m[2]) : m[3] ? +m[3] : 1, cc = (m[5] === '-' ? -1 : 1) * (m[7] ? Math.sqrt(+m[7]) : +m[8]);
-      if (m[4] !== V.f) errs.push(`${w}: the equation's function is not ${V.f}`);
-      if (!close(A('iso'), -cc / kk, 1e-9, 1e-12)) errs.push(`${w}: the isolated value is wrong`);
-      const g = x => kk * f(x) + cc, roots = [], xs = pts(0, 2 * Math.PI, 72000);
-      for (let i = 0; i + 1 < xs.length; i++) { const y0 = g(xs[i]), y1 = g(xs[i + 1]); if (Number.isFinite(y0) && Number.isFinite(y1) && y0 * y1 < 0 && Math.abs(y0 - y1) < 1) roots.push((xs[i] + xs[i + 1]) / 2); }
+    } else if (p.type === 'trig-eq' || p.type === 'trig-factor') {
+      const T = { sin: Math.sin, cos: Math.cos, tan: Math.tan };
+      let g;
+      if (p.type === 'trig-eq') {
+        const f = T[V.f];
+        if (!p.text.includes('\\' + V.f)) errs.push(`${w}: the equation's function is not ${V.f}`);
+        if (!close(V.A * V.v + V.Bv, V.Cv, 1e-9, 1e-9)) errs.push(`${w}: the equation does not hold at the isolated value`);
+        if (!close(A('iso'), V.v, 1e-9, 1e-12)) errs.push(`${w}: the isolated value is wrong`);
+        g = x => V.A * f(V.k * x) + V.Bv - V.Cv;
+      } else {
+        const f = T[V.f], o = T[V.f === 'sin' ? 'cos' : 'sin'], { a, b, c } = V;
+        g = V.form === 'pyth' ? x => -a * o(x) ** 2 + b * f(x) + a + c : V.form === 'dbl' ? x => (V.f === 'cos' ? 1 : -1) * Math.cos(2 * x) + b * f(x) + c + 1 : x => a * f(x) ** 2 + b * f(x) + c;
+        for (const u of V.roots) if (!close(a * u * u + b * u + c, 0, 0, 1e-9)) errs.push(`${w}: a root of the quadratic is wrong`);
+        if (!close(A('r1'), Math.min(...V.roots), 0, 1e-12) || !close(A('r2'), Math.max(...V.roots), 0, 1e-12)) errs.push(`${w}: the roots in u are wrong`);
+      }
+      // every root in [0, 2π): sign changes (not across an asymptote), plus touching roots (a double root of sin or cos at ±1)
+      const roots = [], N = 96000, h = 2 * Math.PI / N;
+      if (Math.abs(g(0)) < 1e-9) roots.push(0);
+      let prev = g(h / 2), px = h / 2;
+      for (let i = 1; i < N; i++) {
+        const x = (i + 0.5) * h, y = g(x);
+        if (Number.isFinite(prev) && Number.isFinite(y) && prev * y < 0 && Math.abs(prev - y) < 1) roots.push((px + x) / 2);
+        prev = y; px = x;
+      }
+      for (let k = 1; k < 48; k++) { const x = k * Math.PI / 24; if (Math.abs(g(x)) < 1e-9 && !roots.some(r => Math.abs(r - x) < 1e-3)) roots.push(x); }
+      roots.sort((a, b) => a - b);
       if (A('count') !== roots.length) errs.push(`${w}: ${roots.length} solutions in [0, 2π), not ${A('count')}`);
-      if (!close(A('x1'), roots[0], 0, 1e-3) || !close(A('x2'), roots[1], 0, 1e-3)) errs.push(`${w}: the solutions are wrong`);
+      if ((S.x1 && !close(A('x1'), roots[0], 0, 1e-3)) || (S.x2 && !close(A('x2'), roots[roots.length - 1], 0, 1e-3))) errs.push(`${w}: the solutions are wrong`);
+      for (const k of ['x1', 'x2']) if (S[k] && !close(g(A(k)), 0, 0, 1e-9)) errs.push(`${w}: ${k} does not solve the equation`);
     } else if (p.type === 'trig-id') {
-      const { id, K, C } = V, s = Math.sin, co = Math.cos, t = Math.PI / K, xs = pts(-1.2, 1.2);
-      const orig = { 'sum-sin': x => s(x) * co(t) + co(x) * s(t), 'dif-sin': x => s(x) * co(t) - co(x) * s(t), 'sum-cos': x => co(x) * co(t) - s(x) * s(t),
-        'dbl-sin': x => C * s(x) * co(x), 'tan-dbl': x => s(2 * x) / (1 + co(2 * x)), 'tan-pyth': x => (1 - co(x) ** 2) / (s(x) * co(x)) }[id];
-      if (id === 'dbl-sin') same(x => A('k') * s(key('A')(x)), orig, xs, 'k sin(A)');
-      else if (id.startsWith('tan')) {
-        same(x => Math.tan(key('A')(x)), orig, xs, 'the single tangent');
-        if (S.n && id === 'tan-dbl') same(key('n'), x => s(2 * x), xs, 'sin(2x)');
-        if (S.d) same(key('d'), x => 1 + co(2 * x), xs, '1 + cos(2x)');
-        if (S.n && id === 'tan-pyth') same(key('n'), x => 1 - co(x) ** 2, xs, '1 - cos²x');
-      } else same(x => (id === 'sum-cos' ? co : s)(key('A')(x)), orig, xs, 'the single ' + (id === 'sum-cos' ? 'cosine' : 'sine'));
+      // the last step is the whole single function (review fix M2): its key equals the original over the window
+      const { id, K, C, a, dv } = V, m = V.m || 1, s = Math.sin, co = Math.cos, t = Math.PI / K, xs = pts(-1.2 / a, 1.2 / a), two = dv === 1;
+      const orig = { 'sum-sin': x => s(a * x) * co(t) + co(a * x) * s(t), 'dif-sin': x => s(a * x) * co(t) - co(a * x) * s(t), 'sum-cos': x => co(a * x) * co(t) - s(a * x) * s(t), 'dif-cos': x => co(a * x) * co(t) + s(a * x) * s(t),
+        'dbl-sin': x => C * s(a * x) * co(a * x), 'dbl-cos': [x => co(a * x) ** 2 - s(a * x) ** 2, x => 1 - 2 * s(a * x) ** 2, x => 2 * co(a * x) ** 2 - 1][dv],
+        'tan-dbl': two ? x => m * (1 - co(2 * a * x)) / s(2 * a * x) : x => m * s(2 * a * x) / (1 + co(2 * a * x)),
+        'tan-pyth': two ? x => m * s(a * x) * co(a * x) / (1 - s(a * x) ** 2) : x => m * (1 - co(a * x) ** 2) / (s(a * x) * co(a * x)) }[id];
+      const fnName = /^(\w+)\(/.exec(S.A.cell.expr.answer), want = id.startsWith('tan') ? 'tan' : id === 'dbl-sin' || id.endsWith('sin') ? 'sin' : 'cos';
+      if (!fnName || fnName[1] !== want || !S.A.cell.expr.form || S.A.cell.expr.form.type !== 'trig') errs.push(`${w}: the last step is not a single ${want} typed whole`);
+      const k = S.k ? A('k') : 1;
+      same(x => k * key('A')(x), orig, xs, 'k times the single function');
+      if (id === 'tan-dbl') {
+        if (S.n) same(key('n'), two ? x => m * (1 - co(2 * a * x)) : x => m * s(2 * a * x), xs, 'the top');
+        if (S.d) same(key('d'), two ? x => s(2 * a * x) : x => 1 + co(2 * a * x), xs, 'the bottom');
+      }
+      if (id === 'tan-pyth') {
+        if (S.n) same(key('n'), x => m * (1 - co(a * x) ** 2), xs, 'the top');
+        if (S.d) same(key('d'), x => 1 - s(a * x) ** 2, xs, 'the bottom');
+      }
+      // no slip is itself a right answer
+      for (const st of p.steps) if (st.cell && st.cell.expr) for (const mi of st.cell.expr.mistakes || []) {
+        const g = Expr.grade(st.cell, mi.expr); if (g.correct) errs.push(`${w}: the slip ${mi.expr} is graded right`);
+      }
     } else errs.push(`${w}: unknown kind ${p.type}`);
   };
   sweep(data, errs, (r, c, t) => model.generate(r, c, t), recheck);

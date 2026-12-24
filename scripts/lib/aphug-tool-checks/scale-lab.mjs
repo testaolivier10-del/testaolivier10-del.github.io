@@ -41,14 +41,20 @@ function contextProblems(c, errs) {
   const w = `context ${c.id}`, need = (ok, m) => { if (!ok) errs.push(`${w}: ${m}`); };
   need(Array.isArray(c.types) && c.types.length && c.types.every(t => TYPES.includes(t)), `types must list kinds from ${TYPES.join(', ')}`);
   if ((c.types || []).includes('chain')) {
+    // a chain of links: nodes (text, scale, unit; why for every node a problem can start from) and the steps between
     const ch = c.chain || {};
     need(typeof ch.setup === 'string' && ch.setup.length > 60, 'chain.setup (the case, with a place and a date)');
     need(/\b(1[89]|20)\d\ds?\b/.test(ch.setup || ''), 'chain.setup dates the case (accuracy-risks.md rule 1)');
-    for (const k of ['cause', 'effect']) need(ch[k] && ch[k].text && SCALES.includes(ch[k].scale) && ch[k].unit, `chain.${k}: text, scale and unit`);
-    need(ch.cause && ch.effect && ch.cause.scale !== ch.effect.scale, 'the cause and the effect are at different scales');
-    need(typeof ch.link === 'string' && /\b(so|because|which)\b/.test(ch.link), 'chain.link states its links (so, because)');
-    need(typeof ch.linkWhy === 'string' && ch.linkWhy.length > 20, 'chain.linkWhy');
-    need(Array.isArray(ch.wrong) && ch.wrong.length === 3 && ch.wrong.every(x => x.text && x.why && x.why.length > 20), 'three wrong links, each with why');
+    need(typeof ch.place === 'string' && ch.place.length > 2, 'chain.place (the place the case is about)');
+    need(Array.isArray(ch.nodes) && ch.nodes.length >= 3, 'three or more nodes');
+    need(Array.isArray(ch.steps) && ch.steps.length === (ch.nodes || []).length - 1, 'one step between each pair of neighboring nodes');
+    for (const [k, n] of (ch.nodes || []).entries()) {
+      need(n.text && /^[A-Za-z]/.test(n.text) && !/\.$/.test(n.text) && SCALES.includes(n.scale) && n.unit, `node ${k}: text (a clause, no full stop), scale and unit`);
+      if (k < ch.nodes.length - 1) need(typeof n.why === 'string' && n.why.length > 10, `node ${k}: why (a reason for it, for the "only the cause" sentence)`);
+    }
+    for (const st of ch.steps || []) need(typeof st === 'string' && /^[A-Za-z]/.test(st) && !/\.$/.test(st), 'each step a clause without a full stop');
+    const { model } = runtime('scale-lab');
+    need(ch.nodes && model.pairs(ch).length >= 2, 'two or more pairs of nodes at different scales');
   }
   if ((c.types || []).includes('limit')) {
     need(Array.isArray(c.questions) && c.questions.length >= 3, 'three or more questions');
@@ -70,13 +76,13 @@ function recheck(p, c, w, errs) {
     // shade per region, per country, per province or none.
     const vals = p.map.values || {}, base = B[p.map.base];
     let data;
-    if (p.map.render === 'reference') data = 'global';
+    if (p.map.render === 'reference') data = p.map.base === 'world' ? 'global' : 'regional';
     else if (p.map.base === 'country-a') data = new Set(Object.values(vals)).size === 1 && (p.map.marks || []).length === 1 ? 'national' : 'local';
     else if (p.map.disputedOk) data = 'regional';
     else data = 'national';
     if (data !== cs.data || data !== p.data) bad(`the data are ${data}, the key says ${p.data}`);
     if (p.map.base === 'country-a' && data === 'local' && (p.map.marks || []).length !== 8) bad('a province map labels all eight provinces');
-    if (data === 'regional') for (const f of base.features) { if (f.r && vals[f.id] == null) bad(`regional map: ${f.id} has no shade`); }
+    if (data === 'regional' && p.map.base === 'world') for (const f of base.features) { if (f.r && vals[f.id] == null) bad(`regional map: ${f.id} has no shade`); }
     if (data === 'national' && p.map.base !== 'country-a') for (const f of base.features) if (f.disputed && vals[f.id] != null) bad(`by-country map: disputed ${f.id} has a value`);
     if (SCALES[stepOf(p, 'unit').correct] !== data) bad('unit step key');
     if (right(stepOf(p, 'scale')) !== model.SCALE_NAME[data]) bad('scale step key');
@@ -92,12 +98,24 @@ function recheck(p, c, w, errs) {
     if (!asked || SCALES[wh.correct] !== asked) bad('which step key');
     if (p.table.rows.length !== 8) bad('table has every province');
   } else if (p.type === 'chain') {
-    const ch = c.chain;
-    if (SCALES[stepOf(p, 'from').correct] !== ch.cause.scale) bad('from key');
-    if (SCALES[stepOf(p, 'to').correct] !== ch.effect.scale) bad('to key');
-    if (right(stepOf(p, 'link')) !== ch.link) bad('link key');
+    const ch = c.chain, [i, j] = p.pair, A = ch.nodes[i], B2 = ch.nodes[j];
+    if (A.scale === B2.scale) bad('a pair at one scale');
+    if (SCALES[stepOf(p, 'from').correct] !== A.scale) bad('from key');
+    if (SCALES[stepOf(p, 'to').correct] !== B2.scale) bad('to key');
+    const want = A.text.charAt(0).toUpperCase() + A.text.slice(1) + ', so ' + ch.steps.slice(i, j).join(', so ') + '.';
+    const lk = stepOf(p, 'link');
+    if (right(lk) !== want) bad('link key');
+    if (new Set(lk.options).size !== 4) bad('four different link sentences');
+    // only the key ends at the effect: no other sentence ends on the last step (the backward and swapped sentences
+    // hold it, but not at the end)
+    if (lk.options.filter(o => o.endsWith(ch.steps[j - 1] + '.')).length !== 1) bad('a wrong sentence also ends at the effect');
+    // no stock map scale sentence (review 2026-12-23, M2), and at most one short sentence
+    if (lk.options.some(o => /map scale/.test(o))) bad('a map scale sentence among the links');
+    const kl = right(lk).length;
+    if (lk.options.filter(o => o.length < 0.7 * kl).length > 1) bad('more than one short wrong link sentence');
   } else if (p.type === 'limit') {
-    const q = c.questions.find(x => p.text.includes(x.text)), src = model.SOURCES.find(s => s.id === p.source);
+    const q = c.questions.find(x => x.text === p.question), src = model.SOURCES.find(s => s.id === p.source), v = model.VARIABLES.find(x => x.id === p.variable);
+    if (q && v && !p.text.includes(q.text.replace('{v}', v.short))) bad('the question as shown');
     if (!q || !src) return bad('question or source not found');
     if (src.scale === q.scale) bad('a source at the question\'s own scale');
     const coarse = SCALES.indexOf(src.scale) < SCALES.indexOf(q.scale), partial = src.cover < q.cover;
@@ -111,8 +129,13 @@ function recheck(p, c, w, errs) {
     if (!close(Calc.evaluate({ fn: 'mapToGround', args: [p.cm, p.denom] }), km)) bad('ApHugCalc.mapToGround disagrees');
     const larger = p.m1 < p.m2 ? 0 : 1;
     if (stepOf(p, 'larger').correct !== larger) bad('larger key');
-    const d = stepOf(p, 'detail'), wantsDetail = /streets/.test(d.label);
+    const d = stepOf(p, 'detail'), wantsDetail = /streets|more detail/.test(d.label);
     if (d.correct !== (wantsDetail ? larger : 1 - larger)) bad('detail key');
+    // streets only where Explore's own words show streets on the larger map and not on the other (review M1)
+    if (/streets/.test(d.label)) {
+      const lo = Math.min(p.m1, p.m2), hi = Math.max(p.m1, p.m2);
+      if (!/street|house/.test(model.showsAt(lo)) || /street|house/.test(model.showsAt(hi))) bad(`streets asked for 1:${lo} against 1:${hi}`);
+    }
   } else bad(`unknown type ${p.type}`);
   for (const s of p.steps) if (s.kind === 'choice') for (const x of [s.label, ...s.options, ...s.why]) if (EMDASH.test(x)) bad(`step ${s.key}: an em dash`);
 }

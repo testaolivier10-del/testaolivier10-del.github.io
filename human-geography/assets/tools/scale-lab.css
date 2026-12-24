@@ -63,3 +63,94 @@
 .ls-root.ls-phone .hug-sl-map .hug-lg-title{display:none;}
 .ls-root.ls-phone .hug-sl-rax{display:none;}
 .ls-root.ls-phone .hug-sl-range{margin:4px 0 8px;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-aphug-scale-lab-brief.md)
+   .slx-*: the kit2 stage. One color per idea: the data ramp (sand to teal) is the map's fill, the dots and the bar
+   under the map; the unit pill (blue) names how many values; the value pill (teal); what is hidden (orange). Map
+   scale: the ratio (blue), 1 cm on the ground (teal), what shows (green). Text is ink on a card, so it reads in light
+   and dark. */
+.slx{--sl-paper:#F6F1E4;--sl-ocean:#CFE3EE;--sl-land:#EFE6CF;--sl-line:rgba(60,52,40,.42);--sl-ink:#22201C;--sl-card:#FFFDF7;
+  --sl-sea:#A9CFE6;--sl-river:#6FA9D2;--sl-hill:#8E7A57;--sl-tree:#5E9A5E;--sl-house:#C9895B;--sl-block:#E4DCCB;--sl-park:#A8CF94;--sl-school:#E2B97C;
+  --sl-patch:#D9B892;--sl-road:#B8662E;--sl-unit:#1F63B5;--sl-val:#127A62;--sl-hide:#B35500;--sl-shows:#3B7D2A;
+  display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .slx{--sl-paper:#1D2224;--sl-ocean:#17303E;--sl-land:#34372F;--sl-line:rgba(230,222,205,.38);--sl-ink:#ECE8DE;--sl-card:#262B2D;
+  --sl-sea:#1F4660;--sl-river:#4F8DBA;--sl-hill:#B5A27C;--sl-tree:#4E8A4E;--sl-house:#B07650;--sl-block:#4C4B44;--sl-park:#3F6638;--sl-school:#8A6A3A;
+  --sl-patch:#6A5640;--sl-road:#D08850;--sl-unit:#8DB8F0;--sl-val:#5FD0AE;--sl-hide:#F2A35C;--sl-shows:#8FCF7A;}
+.slx-scene{position:relative;flex:none;width:100%;min-height:420px;border-radius:14px;overflow:hidden;background:var(--sl-paper);color:var(--sl-ink);}
+.slx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.slx-svg text{font-family:var(--font-ui);font-weight:800;fill:var(--sl-ink);}
+.slx-fade{position:absolute;inset:0;pointer-events:none;background:var(--sl-paper);opacity:0;}
+.slx-fade.is-on{animation:slx-fade .34s ease-out;}
+@keyframes slx-fade{from{opacity:.85}to{opacity:0}}
+.slx-paper{fill:var(--sl-paper);}
+.slx-ocean{fill:var(--sl-ocean);}
+.slx-reg path{stroke:var(--sl-line);stroke-width:.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+.slx-world.is-one .slx-reg path{stroke-opacity:.35;}
+.slx-nbr{fill:color-mix(in srgb,var(--sl-land) 70%,var(--sl-paper));}
+.slx-sea{fill:var(--sl-sea);}
+.slx-nbrline{fill:none;stroke:var(--sl-line);stroke-width:1.4;stroke-dasharray:none;vector-effect:non-scaling-stroke;}
+.slx-prov{stroke:none;}
+.slx-provlines path{fill:none;stroke:var(--sl-ink);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-opacity:.6;}
+.slx-lake{fill:var(--sl-sea);stroke:var(--sl-line);stroke-width:.8;vector-effect:non-scaling-stroke;}
+.slx-river{fill:none;stroke:var(--sl-river);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;}
+.slx-hill{fill:none;stroke:var(--sl-hill);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.55;}
+.slx-tree{fill:var(--sl-tree);opacity:.55;}
+.slx-ramp{stroke:var(--sl-line);stroke-width:1;}
+.slx-span{fill:color-mix(in srgb,var(--sl-ink) 10%,transparent);stroke:color-mix(in srgb,var(--sl-ink) 40%,transparent);stroke-width:1.2;transition:opacity .2s;}
+.slx-dot{stroke:var(--sl-ink);stroke-width:2;}
+.slx-tk{fill:color-mix(in srgb,var(--sl-ink) 78%,transparent) !important;}
+.slx-mt{font-weight:900 !important;}
+.slx-ms{fill:color-mix(in srgb,var(--sl-ink) 78%,transparent) !important;}
+.slx-title{transition:opacity .2s;} .slx-title.is-dim{opacity:.35;}
+.slx-pill rect{fill:var(--sl-card);stroke:var(--sl-ink);stroke-opacity:.55;stroke-width:1.4;}
+.slx-pill text{font-weight:900 !important;}
+.slx-pill.is-big rect{stroke-width:2;stroke-opacity:.8;}
+.slx-pill.is-hi rect,.slx-pill.is-lo rect{stroke:var(--sl-val);stroke-opacity:1;stroke-width:2;}
+.slx-top > g.is-in, .slx-top g.is-in{animation:slx-in .3s ease-out;}
+@keyframes slx-in{from{opacity:0}to{opacity:1}}
+.slx-stops{position:absolute;inset:0;pointer-events:none;}
+.slx-stop{position:absolute;transform:translate(-50%,0);pointer-events:auto;min-height:32px;min-width:44px;padding:4px 8px;border:0;border-radius:999px;background:transparent;
+  color:var(--sl-ink);font:800 13.5px/1.2 var(--font-ui);cursor:pointer;white-space:nowrap;}
+.slx-stop.is-on{background:var(--sl-unit);color:#fff;}
+:root[data-theme="dark"] .slx-stop.is-on{color:#111;}
+.slx-stop:focus-visible,.slx-other:focus-visible{outline:3px solid var(--sl-unit);outline-offset:2px;}
+.slx-other{position:absolute;transform:translate(-100%,0);display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px 0 9px;border:1.5px solid color-mix(in srgb,var(--sl-ink) 25%,transparent);
+  border-radius:999px;background:var(--sl-card);color:var(--sl-ink);font:800 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap;}
+.slx-other svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.slx-other[hidden],.slx-stops[hidden]{display:none;}
+@media (max-width:640px){ .slx-stop{font-size:12.5px;padding:4px 5px;} .slx-other{font-size:12.5px;} }
+/* map scale */
+.slx-land{fill:color-mix(in srgb,var(--sl-land) 85%,var(--sl-paper));}
+.slx-frame{fill:none;stroke:color-mix(in srgb,var(--sl-ink) 35%,transparent);stroke-width:1.5;}
+.slx-sea2{fill:var(--sl-sea);}
+.slx-lake2{fill:var(--sl-sea);}
+.slx-border2{fill:none;stroke:var(--sl-line);stroke-width:1.4;vector-effect:non-scaling-stroke;}
+.slx-fields rect{stroke:none;} .slx-fields .is-0{fill:#E6DDB5;} .slx-fields .is-1{fill:#D6DFAE;} .slx-fields .is-2{fill:#EADFC6;}
+:root[data-theme="dark"] .slx-fields .is-0{fill:#45412F;} :root[data-theme="dark"] .slx-fields .is-1{fill:#3C4430;} :root[data-theme="dark"] .slx-fields .is-2{fill:#48423A;}
+.slx-woods path{fill:#9CC48C;stroke:none;} :root[data-theme="dark"] .slx-woods path{fill:#2F4E2E;}
+.slx-patch path{fill:var(--sl-patch);stroke:color-mix(in srgb,var(--sl-patch) 70%,#000);stroke-width:1;vector-effect:non-scaling-stroke;}
+.slx-roads path{fill:none;stroke:var(--sl-road);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.slx-riverw{fill:none;stroke:var(--sl-river);stroke-width:80;stroke-linecap:round;stroke-linejoin:round;}
+.slx-riverl{fill:none;stroke:var(--sl-river);stroke-width:2;vector-effect:non-scaling-stroke;}
+.slx-blocks rect{fill:var(--sl-block);stroke:color-mix(in srgb,var(--sl-ink) 18%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;}
+.slx-blocks rect.is-park{fill:var(--sl-park);} .slx-blocks rect.is-school{fill:var(--sl-school);}
+.slx-houses rect{fill:var(--sl-house);stroke:color-mix(in srgb,var(--sl-house) 60%,#000);stroke-width:1;vector-effect:non-scaling-stroke;}
+.slx-tdot{fill:var(--sl-road);stroke:var(--sl-card);stroke-width:1.5;} .slx-tdot.is-home{fill:var(--sl-ink);}
+.slx-lab rect{fill:var(--sl-card);fill-opacity:.94;stroke:color-mix(in srgb,var(--sl-ink) 30%,transparent);stroke-width:1;}
+.slx-lab.is-home rect{stroke:var(--sl-ink);stroke-width:1.6;} .slx-lab.is-home text{font-weight:900 !important;}
+.slx-barbg{fill:var(--sl-card);fill-opacity:.95;stroke:color-mix(in srgb,var(--sl-ink) 30%,transparent);}
+.slx-barA{fill:var(--sl-ink);} .slx-barB{fill:var(--sl-card);stroke:var(--sl-ink);stroke-width:1;}
+.slx-bart{stroke:var(--sl-ink);stroke-width:1.5;}
+.slx-barl{font-weight:900 !important;}
+.slx-card rect{fill:var(--sl-card);fill-opacity:.96;stroke:color-mix(in srgb,var(--sl-unit) 60%,transparent);stroke-width:2;}
+.slx-ratio{font-weight:900 !important;fill:var(--sl-unit) !important;font-variant-numeric:tabular-nums;}
+.slx-per{fill:var(--sl-val) !important;font-weight:900 !important;}
+.slx-end{font-weight:900 !important;} .slx-end.is-large{fill:var(--sl-unit) !important;} .slx-end.is-small{fill:color-mix(in srgb,var(--sl-ink) 78%,transparent) !important;}
+.slx-err{position:absolute;left:16px;right:16px;top:40%;text-align:center;}
+.slx .tk2-cause .is-unit{--cz:var(--sl-unit);--cz-ink:var(--ink);}
+.slx .tk2-cause .is-val{--cz:var(--sl-val);--cz-ink:var(--ink);}
+.slx .tk2-cause .is-hide{--cz:var(--sl-hide);--cz-ink:var(--ink);}
+.slx .tk2-cause .is-ratio{--cz:var(--sl-unit);--cz-ink:var(--ink);}
+.slx .tk2-cause .is-per{--cz:var(--sl-val);--cz-ink:var(--ink);}
+.slx .tk2-cause .is-shows{--cz:var(--sl-shows);--cz-ink:var(--ink);}
+.slx-ref .ls-h{margin-top:14px;}

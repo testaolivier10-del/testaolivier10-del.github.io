@@ -51,6 +51,14 @@ export function effects(model, errs) {
   }
 }
 
+/* The number steps, recomputed: the new IORB rate for an ample-reserves move (point for point), the most the money
+   supply can change for a limited-reserves action (reserves ÷ ratio), or the new money multiplier (1 ÷ new ratio). */
+function numbers(p, g, tight, need) {
+  if (g.fw === 'ample') { const s = stepOf(p, 'size'); need(!!s && close(s.cell.answer, g.r1) && Math.abs(g.r1 - g.r0) > 0 && (g.r1 > g.r0) === tight, 'the new IORB rate key is wrong'); return; }
+  const s = stepOf(p, 'amount');
+  if (g.tool === 'rr') need(!!s && close(s.cell.answer, 1 / g.b) && (g.b > g.a) === tight, 'the new money multiplier key is wrong');
+  else need(!!s && close(s.cell.answer, g.X / g.rr) && (s.label + p.text).includes('$' + g.X + ' billion'), 'the most the money supply can change is wrong');
+}
 export function recheck(p, c, w, errs) {
   const { Graph, Grade, model } = runtime('reserves-lab');
   const need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
@@ -58,7 +66,8 @@ export function recheck(p, c, w, errs) {
   if (c.framework) need(g.fw === c.framework, `framework ${g.fw}, the context sets ${c.framework}`);
   if (p.type === 'tool') {
     const sit = p.text.replace(/<[^>]+>/g, '');
-    need(model.SITUATION[tight ? 'tight' : 'ease'].some(x => sit.includes(x)), 'the situation does not match the stance');
+    // the stance read back from the numbers: unemployment below its natural rate is an inflationary gap
+    need(sit.includes(g.u + '%') && sit.includes(g.un + '%') && (g.u < g.un) === tight, 'the situation does not match the stance');
     need(/ample reserves|limited reserves/.test(sit) && sit.includes(g.fw === 'ample' ? 'ample reserves' : 'limited reserves'), 'the text does not name the framework');
     need(right(stepOf(p, 'stance')).startsWith(tight ? 'Contractionary: raise' : 'Expansionary: lower'), 'the stance key is wrong');
     need(FW_OF[g.tool] === g.fw, `the keyed tool ${g.tool} is not a ${g.fw}-reserves tool`);
@@ -70,6 +79,7 @@ export function recheck(p, c, w, errs) {
     need(g.fw === 'ample' ? gr.startsWith('The reserve market: the flat part of reserve demand shifts ' + (tight ? 'up' : 'down')) : gr.startsWith('The money market: the money supply shifts ' + (tight ? 'left' : 'right')), 'the graph key is wrong');
     const ch = right(stepOf(p, 'chain'));
     need(ch.includes('investment ' + (tight ? 'falls' : 'rises')) && ch.includes('AD shifts ' + (tight ? 'left' : 'right')), 'the chain key is wrong');
+    numbers(p, g, tight, need);
   } else if (p.type === 'shift') {
     const st = p.steps.find(s => s.kind === 'graph');
     need(!!st, 'no graph step');
@@ -95,9 +105,11 @@ export function recheck(p, c, w, errs) {
     need(right(stepOf(p, 'rate')) === want, `the rate key is not "${want}"`);
     if (d === 'same') need(right(stepOf(p, 'next')).startsWith(ACTS.iorb[tight ? 0 : 1]), 'the "instead" key is not the IORB rate');
     else need(right(stepOf(p, 'chain')).includes('investment ' + (tight ? 'falls' : 'rises')), 'the chain key is wrong');
+    if (g.fw === 'ample') need(close(stepOf(p, 'policy').cell.answer, g.tool === 'iorb' ? g.r0 + (tight ? 1 : -1) * Math.abs(g.r1 - g.r0) : g.r0) && (g.tool !== 'iorb' || g.r1 !== g.r0), 'the new policy rate key is wrong');
+    else numbers(p, g, tight, need);
   } else if (p.type === 'multiplier') {
     const { x, rr } = g;
-    need([0.1, 0.2, 0.25].includes(rr), `ratio ${rr} is not four-function friendly`);
+    need([0.05, 0.1, 0.2, 0.25].includes(rr), `ratio ${rr} is not four-function friendly`);
     need(close(stepOf(p, 'mm').cell.answer, 1 / rr), 'the money multiplier key is wrong');
     need(close(stepOf(p, 'max').cell.answer, x * (1 / rr)), 'the maximum change key is wrong');
     need(p.text.includes('$' + x + ' million') && p.text.includes(Math.round(rr * 100) + ' percent'), 'the text does not state the numbers');

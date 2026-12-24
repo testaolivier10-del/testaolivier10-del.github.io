@@ -62,7 +62,12 @@ export function recheck(p, ctx, w) {
     if (!close(val('qavc'), q[argmin(avc)])) errs.push(`${w}: min AVC output ${val('qavc')} != ${q[argmin(avc)]}`);
     if (!close(val('qatc'), q[argmin(atc)])) errs.push(`${w}: min ATC output ${val('qatc')} != ${q[argmin(atc)]}`);
     if (!(argmin(atc) > argmin(avc))) errs.push(`${w}: ATC bottoms out before AVC`);
-    if (step('why').correct !== 0 || !/below ATC/.test(step('why').options[0])) errs.push(`${w}: the reason is keyed wrong`);
+    // the why step: before the lowest point MC is below that average (pulling it down), past it MC is above (pulling it up)
+    { const ws = step('why'), m = /^(Up to|Past) its lowest point, why does (ATC|AVC) (fall|rise)\?$/.exec(ws.label || ''), k = ws.options[ws.correct];
+      if (!m) errs.push(`${w}: the reason step asks "${ws.label}"`);
+      else { const before = m[1] === 'Up to', want = 'MC is ' + (before ? 'below ' : 'above ') + m[2] + ', so each extra unit pulls the average ' + (before ? 'down' : 'up');
+        if (k !== want || (before !== (m[3] === 'fall'))) errs.push(`${w}: the reason is keyed wrong`);
+        if (ws.options.filter(o => o === want).length !== 1) errs.push(`${w}: the reason appears twice`); } }
     graded(Graph, Grade, step('graph').spec, w, errs, { 'the minimum of AVC': { point: pt('min-avc') }, 'the minimum of MC': { point: pt('min-mc') } });
   } else if (p.type === 'shutdown') {
     const q = a.q, tc = a.tc, avc = tc.map((c, i) => i ? (c - tc[0]) / q[i] : null), atc = tc.map((c, i) => i ? c / q[i] : null);

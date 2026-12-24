@@ -483,3 +483,87 @@ right, half as wide", "h = 2, k = −1 → every point right 2, down 1". Show th
 "Flipped upside down" in a drag is a reflection over y = k (and "left to right" over x = h), so the axis words would not
 match the picture there. Confirm the plain words are acceptable beside the CED terms, or give the wording to use. No
 calculus words are used.
+
+## pcalc-lean2-v2 (tools v2, 2026-12-22: Symbolic steps, Rate of change, Polar graphs)
+
+Open points from the lean batch 2 rebuild (briefs `docs/tools-v2-pcalc-symbolic-steps-brief.md`,
+`docs/tools-v2-pcalc-rate-of-change-brief.md`, `docs/tools-v2-pcalc-polar-graphs-brief.md`).
+
+### rate-of-a-rate-wording: "increasing at an increasing rate" (closed 2026-12-23: split wording kept)
+
+Closed by the lead after the review (`docs/tools-v2-reviews/pcalc2-review-2026-12-23.md`): the merged phrase came from
+the lead's prompt, not the owner, and this guide refuses it; the tool keeps the split wording.
+
+The owner's bar for Rate of change names "increasing or decreasing at an increasing rate". This guide and the content
+check refuse the merged phrase (calculus wording), so the tool says the two halves apart: "h is increasing and its rate
+of change is decreasing", "T is decreasing and its rate of change is increasing". The concavity drill's new step `both`
+uses the same words. Confirm the split wording, or allow the merged phrase in this tool.
+
+### symbolic-solutions-shown: Solve shows the crossings from the first line (open)
+
+In Solve step by step the original equation's two sides are drawn from the start, so its solutions are visible as
+crossings before any move. That is the point of the tab (every move must keep them), but a student could read the
+answer off the graph. Confirm, or hide the pins until the check.
+
+### symbolic-extraneous-word: "extraneous" at the move that creates it (open)
+
+After the product rule the new crossing x = −2 is labelled "extraneous: not a solution of the original" at once (it
+solves the new line, not the original), and the check later rejects it. Most texts say "extraneous" only for a candidate
+found at the end. Confirm the early label.
+
+### trig-eq-double-angle-scope: f(2x) = v on [0, 2π) in 3.10 (open)
+
+The trig-eq drill now includes sin(2x), cos(2x) and tan(2x) equations with four solutions in [0, 2π) (30% of problems),
+with the slip "forgot the second turn". Confirm 3.10 covers an argument bx, or limit the kind to f(x).
+
+### trig-factor-topic: the new drill kind sits under trig-identities (3.12) (decided, confirm)
+
+`trig-factor` (a trig equation quadratic in sin x or cos x, some written with cos²x or cos(2x) first) uses the
+Pythagorean and double-angle identities, so its context topic is `trig-identities`, not `trig-equations`. Confirm.
+
+### polar-odd-rose-retrace: the sweep runs 0 to 2π for every curve (open)
+
+An odd rose (r = 3 cos 3θ) is traced once on [0, π]; the sweep continues to 2π and retraces it (with r < 0 where it
+was positive). The cause line stays right, but "?" does not say why the ink goes over itself. Confirm, or stop odd roses
+at π.
+
+## pcalc-lean3-v2 (tools v2, 2026-12-23: Polynomials and rationals, Vectors and matrices)
+
+Open points from the lean batch 3 rebuild (briefs `docs/tools-v2-pcalc-poly-rational-brief.md`,
+`docs/tools-v2-pcalc-vectors-matrices-brief.md`).
+
+### dot-projection-scope: the dot product drawn and drilled as a projection (open)
+
+The owner asked for "dot product as projection". Explore draws the shadow of u on the line of v with its signed length
+(u · v)/‖v‖, and the new `dotangle` drill asks for that length (the step defines it in the label). The CED for 4.8 is not
+read here; it may name the dot product and the angle between vectors but not projections. Unit 4 is beyond the exam
+either way. Confirm, or keep the shadow in Explore and drop the drill step.
+
+### poly-turns-once: "between consecutive zeros f increases, then decreases" (open)
+
+The new `rates` drill (1.4) uses only polynomials that are products of linear factors with real zeros; then between two
+consecutive zeros the graph turns exactly once (its rate of change has one zero there), so "f(x) > 0 there, and f
+increases, then decreases" is exactly true. "?" says a polynomial turns at least once between consecutive zeros, and
+exactly once when every zero is real. Confirm the wording, or ask only for the sign.
+
+### slant-drill-topic: the slant drill sits under equivalent-representations (1.11) (decided, confirm)
+
+`slant` asks for the exact line by division, which `u1-slant-1-7` places in 1.11.B.2; its context topic is
+`equivalent-representations`. The "Far ends" tab shows the slant line for 1.7 without asking for the division.
+
+### asymptotes-solid: asymptote lines drawn solid (decided, confirm)
+
+The tools v2 standard avoids dashed shapes; Explore draws horizontal, slant and vertical asymptotes as thin solid lines
+(vertical ones in their factor's color), and the drill's figure was changed to match. The exam and most books draw them
+dashed. Confirm, or dash them in the drill's figure only.
+
+### end-words-options: the words options left the end-behavior steps (decided)
+
+`end` (right, left) and `ha` (lim) had an option in words ("As x gets large, f(x) gets large") that was also true and
+was graded wrong; it is gone and every option is in limit notation (the exam's notation). Closed unless a teacher wants
+a words step back as its own question.
+
+### direction-radians: direction angles in radians in [0, 2π) (open)
+
+`direction` asks for the direction angle in radians, measured counterclockwise from the positive x-axis, in [0, 2π); the
+degree value is a named slip. Some classes give direction angles in degrees. Confirm.

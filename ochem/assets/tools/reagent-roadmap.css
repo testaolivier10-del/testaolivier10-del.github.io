@@ -1,0 +1,180 @@
+/* Reagent Roadmap, tools v2 (ochem/assets/tools/reagent-roadmap-explore.js and reagent-roadmap.js;
+   docs/tools-v2-ochem-reagent-roadmap-brief.md). Loaded only by the reagent-roadmap page (`kit2: true` in
+   tools-registry.js), after the shared board look (push-board.css: the wall, the shadows, the cause line colours).
+
+   The picture is a map: the groups are places (cards carrying their structure), the reactions are roads with the
+   reagent on a pill. One colour per family of groups, the same colour on the card, its roads and the cause line. */
+.rr2{
+  --road:#8E94A6;--lit:var(--accent);--done:#2E8B57;--dead:#C2453C;
+  --fam-acyl:#C25A2A;--fam-carbonyl:#C58B14;--fam-oh:#1F7A8C;--fam-oxy:#2E7D6F;
+  --fam-x:#4A72C4;--fam-n:#7A4FD0;--fam-unsat:#3FA34D;--fam-ring:#8E5A9E;--fam-plain:#6B7280;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;
+}
+:root[data-theme="dark"] .rr2{--road:#6B7488;--done:#53C08A;--dead:#F08076;}
+.rr2[hidden],.rr2 [hidden]{display:none !important;}
+.rr2-ex{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.rr2-scene{position:relative;flex:1 1 auto;min-height:520px;border-radius:18px;overflow:hidden;background:var(--bg1);}
+.rr2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .rr2-scene{flex:none;height:clamp(520px, calc(100vh - 300px), 760px);min-height:0;} }
+@media (max-width:640px){ .rr2-scene{height:clamp(480px, calc(100svh - 320px), 600px);border-radius:14px;} .rr2,.rr2-ex{gap:8px;} }
+@media (max-width:430px){ .rr2 .tk2-tab-n{display:none;} }
+.rr2-lines{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.rr2-routerow{display:flex;flex-direction:column;gap:8px;flex:none;}
+.rr2-rsets{display:flex;gap:8px;flex-wrap:wrap;}
+.rr2 .tk2-cz.is-here{--cz:var(--fam-oh);--cz-ink:var(--fam-oh);}
+.rr2 .tk2-cz.is-rx{--cz:var(--accent);--cz-ink:var(--accent-text);}
+.rr2 .tk2-cz.is-how{--cz:var(--minor);--cz-ink:var(--minor-ink);}
+.rr2 .tk2-cz.is-prod{--cz:var(--fam-unsat);--cz-ink:var(--fam-unsat);}
+
+/* the bands of the oxidation ladder */
+.rr2-band{fill:var(--bg0);fill-opacity:.55;stroke:var(--line-soft);stroke-width:1;}
+:root[data-theme="dark"] .rr2-band{fill-opacity:.35;}
+.rr2-bandt{font-size:11.5px;font-weight:800;fill:var(--muted);}
+/* the roads */
+.rr2-road{fill:none;stroke:var(--road);stroke-opacity:.26;stroke-width:1.6;stroke-linecap:round;}
+.rr2-road.is-out,.rr2-road.is-open{stroke:var(--lit);stroke-opacity:.8;stroke-width:3;}
+.rr2-road.is-in{stroke:var(--road);stroke-opacity:.5;stroke-width:2;stroke-dasharray:none;}
+.rr2-road.is-on{stroke:var(--lit);stroke-opacity:1;stroke-width:4.5;}
+.rr2-road.is-route{stroke:var(--lit);stroke-opacity:.65;stroke-width:3.5;}
+.rr2-road.is-done{stroke:var(--done);stroke-opacity:.95;stroke-width:4;}
+.rr2-road.is-dead{stroke:var(--dead);stroke-opacity:.95;stroke-width:4;}
+.rr2-headp{fill:var(--lit);fill-opacity:.85;}
+.rr2-headp.is-in{fill:var(--road);fill-opacity:.5;}
+.rr2-headp.is-done{fill:var(--done);} .rr2-headp.is-dead{fill:var(--dead);}
+.rr2-lead{stroke:var(--lit);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:3 3;}
+.rr2-tok{fill:var(--lit);stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3));}
+:root[data-theme="dark"] .rr2-lead{stroke:var(--lit);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:3 3;}
+.rr2-tok{stroke:#12142A;}
+/* the station cards: a place on the map, carrying its structure */
+/* the map pans: what is past the edge of the picture fades out, so a half card reads as "the map goes on" */
+.rr2-cards,.rr2-pills{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-composite:intersect;}
+.rr2-card{
+  position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  pointer-events:auto;padding:3px 4px;border-radius:12px;cursor:pointer;overflow:hidden;
+  background:var(--card);border:2px solid var(--card-edge);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.rr2-card[data-fam="acyl"]{border-color:var(--fam-acyl);} .rr2-card[data-fam="carbonyl"]{border-color:var(--fam-carbonyl);}
+.rr2-card[data-fam="oh"]{border-color:var(--fam-oh);} .rr2-card[data-fam="oxy"]{border-color:var(--fam-oxy);}
+.rr2-card[data-fam="x"]{border-color:var(--fam-x);} .rr2-card[data-fam="n"]{border-color:var(--fam-n);}
+.rr2-card[data-fam="unsat"]{border-color:var(--fam-unsat);} .rr2-card[data-fam="ring"]{border-color:var(--fam-ring);}
+.rr2-card[data-fam="plain"]{border-color:var(--fam-plain);}
+.rr2-card:disabled{cursor:default;}
+.rr2-card__pic{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;}
+.rr2-card__pic .scene{margin:0;padding:0;background:none;border:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.rr2-card__pic .scene figcaption,.rr2-card__pic .scene .omol__cap{display:none;}
+.rr2-card__pic svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;}
+.rr2-card__f{font:800 13px var(--font-mono);color:var(--accent-text);white-space:nowrap;}
+.rr2-card__n{font:800 12px/1.1 var(--font-ui);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:none;}
+.rr2-card__n.is-2{white-space:normal;line-height:1.05;text-overflow:clip;overflow:visible;}
+.rr2-card__f.is-2{white-space:normal;text-align:center;line-height:1.1;max-width:100%;min-width:0;}
+.rr2-q__nm,.rr2-opt__nm,.rr2-rx__nm{overflow-wrap:anywhere;}
+.rr2-card.is-here{background:var(--tint-accent);box-shadow:0 0 0 3px var(--lit), 0 2px 6px rgba(0,0,0,.2);z-index:3;}
+.rr2-card.is-next{box-shadow:0 0 0 2px var(--lit);}
+.rr2-card.is-prev{opacity:.92;}
+.rr2-card.is-start{background:var(--tint-good);box-shadow:0 0 0 3px var(--good);}
+.rr2-card.is-end{background:var(--tint-accent);box-shadow:0 0 0 3px var(--accent);}
+.rr2-card:focus-visible{outline:3px solid var(--lit);outline-offset:2px;z-index:4;}
+/* the reagent on a road: the road's handle */
+.rr2-pill{
+  position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;z-index:2;
+  font:800 12px var(--font-ui);padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:min(42vw, 230px);
+  overflow:hidden;text-overflow:ellipsis;background:var(--card);border:1.5px solid var(--lit);color:var(--accent-text);
+  box-shadow:0 1px 3px rgba(0,0,0,.14);
+}
+.rr2-pill.is-on{background:var(--lit);color:#fff;}
+.rr2-pill.is-done{border-color:var(--done);color:var(--done);}
+.rr2-pill.is-dead{border-color:var(--dead);color:var(--dead);}
+.rr2-pill:disabled{cursor:default;}
+.rr2-pill:focus-visible{outline:3px solid var(--lit);outline-offset:2px;}
+/* Whole map / Zoom in: quiet, on the picture */
+.rr2-zoom{
+  position:absolute;right:8px;top:8px;z-index:4;pointer-events:auto;cursor:pointer;
+  font:800 12px var(--font-ui);padding:5px 10px;border-radius:999px;
+  background:var(--card);border:1px solid var(--card-edge);color:var(--muted);
+}
+.rr2-zoom:hover{color:var(--ink);}
+.rr2-zoom:focus-visible{outline:3px solid var(--lit);outline-offset:2px;}
+/* the reaction, drawn on the road it came from */
+.rr2-rx{
+  position:absolute;z-index:5;pointer-events:auto;width:min(420px, 92%);
+  background:var(--card);border:1.5px solid var(--card-edge);border-radius:14px;padding:8px 10px 10px;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.rr2-rx.is-in{animation:rr2grow .28s ease-out;}
+@keyframes rr2grow{ from{ transform:scale(.9); opacity:0; } to{ transform:scale(1); opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .rr2-rx.is-in{animation:none;} }
+:root[data-motion="reduce"] .rr2-rx.is-in{animation:none;}
+.rr2-rx__head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rr2-rx__t{font:900 13.5px var(--font-ui);}
+.rr2-rx__x{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px;}
+.rr2-rx__x:focus-visible{outline:3px solid var(--lit);outline-offset:2px;}
+.rr2-rx__row,.rr2-q__row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;}
+.rr2-rx__m,.rr2-q__m{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;min-width:0;}
+.rr2-rx__m .scene,.rr2-q__m .scene{margin:0;padding:0;background:none;border:0;width:100%;}
+.rr2-rx__m svg{display:block;width:100%;height:auto;max-height:110px;}
+.rr2-q__m svg{display:block;width:100%;height:auto;max-height:180px;}
+.rr2-rx__nm,.rr2-q__nm{font:800 12px/1.2 var(--font-ui);text-align:center;}
+.rr2-rx__arrow,.rr2-q__arrow{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;max-width:44%;}
+.rr2-rx__arrow svg,.rr2-q__arrow svg{width:72px;height:14px;}
+.rr2-rx__arrow path,.rr2-q__arrow path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.rr2-rx__rx,.rr2-q__rx{font:800 11.5px/1.3 var(--font-ui);color:var(--accent-text);text-align:center;}
+.rr2-rx__why{margin:6px 0 0;font:600 12px/1.45 var(--font-ui);color:var(--muted);}
+.rr2-rx__txt,.rr2-q__txt{font:800 13px var(--font-mono);color:var(--accent-text);}
+/* two molecules under one name (a mixture, or a reaction that gives two): side by side */
+.rr-mix{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;}
+.rr-mix > .scene,.rr-mix > svg{flex:1 1 0;min-width:0;}
+.rr-mix__and{flex:none;font:900 14px var(--font-ui);color:var(--muted);}
+.rr2-rx__w{font:700 11px/1.2 var(--font-ui);color:var(--muted);text-align:center;}
+.rr2-rx__more{margin-left:auto;min-height:32px;padding:4px 10px;font-size:12px;}
+.rr2-rx__nm small{font-weight:700;color:var(--muted);}
+.rr2-opt__txt{font:700 12px/1.3 var(--font-ui);color:var(--muted);text-align:center;padding:10px 4px;}
+/* Test yourself */
+.rr2-test{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;padding:4px 2px;}
+.rr2-qstage{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0;}
+.rr2-q{display:flex;flex-direction:column;gap:14px;padding:14px 10px;border-radius:16px;background:var(--bg1);flex:1 1 auto;}
+.rr2-q__ask{font:900 30px var(--font-ui);color:var(--muted);}
+.rr2-q__opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.rr2-opt{
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+  width:clamp(130px, 28vw, 230px);background:var(--card);border:2px solid var(--card-edge);border-radius:14px;padding:8px;
+}
+.rr2-opt svg{display:block;width:100%;height:auto;max-height:140px;}
+.rr2-opt .scene{margin:0;padding:0;background:none;border:0;width:100%;}
+.rr2-opt__nm{font:800 12.5px/1.25 var(--font-ui);text-align:center;}
+.rr2-opt.is-right{border-color:var(--good);background:var(--tint-good);}
+.rr2-opt.is-wrong{border-color:var(--bad);background:var(--tint-bad);}
+.rr2-opt[aria-disabled="true"]{cursor:default;}
+.rr2-opt:focus-visible{outline:3px solid var(--lit);outline-offset:2px;}
+.rr2-choice.is-right{border-color:var(--good);background:var(--tint-good);}
+.rr2-choice.is-wrong{border-color:var(--bad);background:var(--tint-bad);}
+.rr2-dock{display:flex;flex-direction:column;gap:10px;}
+.rr2-tiles{display:flex;flex-wrap:wrap;gap:8px;}
+.rr2-tile{text-align:left;white-space:normal;max-width:100%;line-height:1.35;}
+.rr2-dock .tchips .tchip{white-space:normal;text-align:left;max-width:100%;line-height:1.35;}
+.rr2-note{margin:0;font:600 12.5px/1.45 var(--font-ui);color:var(--muted);}
+.rr2-note.is-bad{color:var(--bad);}
+.rr2-note b{color:var(--ink);}
+.rr2-why{display:flex;flex-direction:column;gap:8px;}
+.rr2-why__rx{font:700 13px var(--font-ui);}
+.rr2-why__list{margin:0;padding-left:18px;}
+.rr2-why__list li{line-height:1.5;margin-bottom:4px;}
+.rr2-steps{margin:0;padding-left:20px;}
+.rr2-steps li{line-height:1.5;margin-bottom:10px;}
+.rr2-steps li.is-dead{color:var(--bad);}
+.rr2-refbox h3{font:900 15px var(--font-ui);margin:12px 0 6px;}
+.rr2-refbox p,.rr2-refbox li{line-height:1.5;margin:0 0 8px;}
+.rr2-ref__dl{margin:0;}
+.rr2-ref__dl > div{padding:6px 0;border-top:1px solid var(--line-soft);}
+.rr2-ref__dl dt{font:800 13px var(--font-ui);}
+.rr2-ref__dl dd{margin:2px 0 0;font:600 12.5px/1.45 var(--font-ui);color:var(--muted);}
+@media (max-width:640px){
+  .rr2-rx{width:min(340px, 94%);}
+  .rr2-rx__row,.rr2-q__row{gap:4px;}
+  .rr2-rx__arrow svg,.rr2-q__arrow svg{width:46px;}
+}

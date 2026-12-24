@@ -16,6 +16,7 @@ const uk = s => s.cell.numeric.answer;
 const right = s => String(s.options[s.correct]).replace(/<[^>]+>/g, ' ');
 
 export function recheck(p, c, w, errs) {
+  const { model } = runtime('energy-chain');
   const { Calc, M, Expr } = runtime();
   const g = p.given, bad = m => errs.push(`${w}: ${m}`);
   if (!g) return bad('no givens on the problem');
@@ -27,7 +28,15 @@ export function recheck(p, c, w, errs) {
     if (!close(sv('setup').value, tot)) bad('setup value');
     if (!close(uk(step(p, 'delivered')), E('percentOf', [tot, g.E0]))) bad('delivered key');
     if (!(tot < Math.min(...g.effs) * 100)) bad('the chain must be below its weakest step');
-    if (!/turbine/i.test(right(step(p, 'where')))) bad('the biggest loss is the turbine');
+    // the most or the least lost, recomputed from the problem's own efficiencies (lean group 3)
+    const ws = step(p, 'where'), L = []; let e = 100; for (const x of g.effs) { L.push(e * (1 - x)); e *= x; }
+    const sorted = [...L].sort((a, b) => a - b), want = ws.least ? L.indexOf(sorted[0]) : L.indexOf(sorted[sorted.length - 1]);
+    if (ws.least && sorted[1] - sorted[0] < 0.3) bad('a least-loss question without a clear answer');
+    if (!ws.least && want !== 1) bad('the biggest loss is the turbine');
+    const names = model.SOURCES[g.source].stages.map(x => x.name.toLowerCase()).concat(['power lines']);
+    if (ws.keyStep !== want || right(ws) !== 'At the ' + names[want]) bad('where key');
+    const other = ws.options.filter((o, i) => i !== ws.correct);
+    if (other.some(o => o === right(ws))) bad('where options repeat');
   } else if (p.type === 'fuel') {
     const fuel = E('inputNeeded', [g.kwh, g.eff]);
     if (!close(uk(step(p, 'fuel')), fuel)) bad('fuel key');
@@ -53,7 +62,7 @@ export function recheck(p, c, w, errs) {
     const eff = E('efficiency', [3412, g.hr]);
     if (!close(uk(step(p, 'eff')), eff)) bad('efficiency key');
     if (!close(sv('setup').value, eff)) bad('setup value');
-    if (!/^Is more efficient/.test(right(step(p, 'lower')))) bad('lower heat rate key');
+    if (!(g.newer ? /^Is more efficient/ : /^Is less efficient/).test(right(step(p, 'lower')))) bad('heat rate direction key');
   } else bad(`unknown type ${p.type}`);
 }
 

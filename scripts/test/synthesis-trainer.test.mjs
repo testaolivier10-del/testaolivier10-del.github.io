@@ -288,7 +288,8 @@ test('random routes are only offered when the roadmap router proves them', () =>
     if(!P) continue;
     made++;
     const d = E.dist(P, P.start);
-    assert.ok(d >= 2 && d <= 4, `${P.id}: ${d} steps`);
+    // the v2 generated pool runs to five steps (docs/tools-v2-ochem-synthesis-brief.md, decision 3)
+    assert.ok(d >= 2 && d <= 5, `${P.id}: ${d} steps`);
     const proof = R.routes(P.start.g, P.def.target.g, { skeleton: true, set: P.start.set, end: P.def.target.p ? [P.def.target.p] : null });
     assert.ok(proof.shortest.length, `${P.id}: offered without a router proof`);
     assert.ok(E.shortest(P, P.start).length === d);

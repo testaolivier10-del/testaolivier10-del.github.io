@@ -74,7 +74,9 @@ test('graph-studio: the key earns every point, and each slip loses its own point
 test('graph-studio: the result and shift-or-movement steps', () => {
   const p = GS.generate(M.rng(7), { ...ctx('adas'), only: ['adas-oil'] }, 'shift', DATA);
   const s = p.steps.find(x => x.key === 'outcome');
-  assert.equal(s.options[s.correct], 'The price level rises and real output falls.');
+  // the verbs are drawn from a set per problem (tools v2 depth pass: no length rank finds the key)
+  assert.equal(s.options[s.correct], GS.outcomeText('adas', { 'price level': 'up', output: 'down' }, undefined, s.vocab));
+  assert.match(s.options[s.correct], /^The price level (rises|increases|moves up|goes up|is higher) and real output (falls|decreases|moves down|goes down|is lower)\.$/);
   assert.equal(new Set(s.options).size, 4);
   const m = GS.generate(M.rng(7), { ...ctx('move'), only: ['sd-along-d'] }, 'move', DATA);
   assert.deepEqual(J(m.steps.map(x => x.key)), ['move']);
@@ -83,7 +85,7 @@ test('graph-studio: the result and shift-or-movement steps', () => {
   assert.deepEqual(J(m2.steps.map(x => x.key)), ['move', 'shift']);
   assert.equal(m2.steps[0].options[m2.steps[0].correct], 'A shift of supply');
   const fx = GS.generate(M.rng(7), { ...ctx('forex'), only: ['fx-imports'] }, 'shift', DATA), o = fx.steps.find(x => x.key === 'outcome');
-  assert.match(o.options[o.correct], /^The (garv|omb|esto) depreciates and the quantity of \w+s traded rises\.$/);
+  assert.match(o.options[o.correct], /^The (garv|omb|esto) depreciates and the quantity of \w+s traded (rises|increases|moves up|goes up|is higher)\.$/);
 });
 
 test('graph-studio: planted economics mistakes are caught', () => {

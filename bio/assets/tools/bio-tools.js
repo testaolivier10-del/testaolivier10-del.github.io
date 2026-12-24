@@ -784,14 +784,19 @@
           }
           if(tries === 1) first[p.key] = false;
           el.classList.add('is-wrong');
-          var why = '';
+          var why = '', mark = 'Not yet';
+          // a wrong option with its own meaning (graph builder, review 2026-12-22): the slip for the option picked
+          if(p.type === 'choice' && p.slips){
+            var picked = el.querySelector('input:checked'), ci = picked ? +picked.value : -1;
+            p.slips.some(function(sl){ if(sl.value === ci){ why = sl.why; if(sl.mark) mark = sl.mark; return true; } return false; });
+          }
           if(p.type === 'num' && p.slips){
             var x = Q.parseNumber(el.querySelector('input').value);
             p.slips.some(function(sl){ var t = Math.max(p.tol, Math.abs(sl.value) * 0.01); if(Math.abs(x - sl.value) <= t + 1e-9){ why = sl.why; return true; } return false; });
           }
           // A right number rounded the wrong way: say so (it is not a method slip).
           if(!why && p.type === 'num'){ var xx = Q.parseNumber(el.querySelector('input').value); if(Math.abs(xx - p.answer) <= Math.max(p.tol * 10, Math.abs(p.answer) * 0.03)) why = 'Close. Recheck the arithmetic and round only at the end, to ' + (p.d === 0 ? 'a whole number' : p.d + ' decimal place' + (p.d === 1 ? '' : 's')) + '.'; }
-          fb.innerHTML = '<span class="bio-mark no">Not yet</span>' + (why ? ' ' + escLabel(why) : '') +
+          fb.innerHTML = '<span class="bio-mark no">' + esc(mark) + '</span>' + (why ? ' ' + escLabel(why) : '') +
             (p.hint && !(lad && lad.shown()) ? '<p class="bt-hint-m"><b>Method:</b> ' + escLabel(p.hint) + '</p>' : '') +
             (lad ? '' : '<div class="bt-actions"><button type="button" class="bt-btn bt-show">Show the answer</button></div>');
           if(lad) lad.attempt(); else fb.querySelector('.bt-show').addEventListener('click', reveal);

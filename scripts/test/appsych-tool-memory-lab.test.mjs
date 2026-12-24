@@ -103,3 +103,23 @@ test('memory-lab: the models keep the published shapes', () => {
   assert.ok(ML.retention(P('massed'), 30) >= ML.retention([], 30) - 1e-9);
   for (const t of [0, 5, 30]) for (const k of ['none', 'massed', 'spaced', 'wide']) { const v = ML.retention(P(k), t); assert.ok(v >= ML.FLOOR && v <= 100); }
 });
+
+/* Review fix M1 (2026-12-23): the forgetting plan question has one best answer in the tool's own model. Every keyed
+   plan keeps more on day 30 than every distractor plan, no distractor reviews in the last week before the test, and
+   the drill only deals plans from these lists. Also should fix 4: crammed reviews help a little, far less than spaced. */
+test('memory-lab M1: every keyed plan beats every distractor plan in the Explore model on day 30', () => {
+  const keyed = Math.min(...ML.FIX_DAYS.map(d => ML.retention(d, 30)));
+  const worst = Math.max(...ML.NOFIX.map(x => ML.retention(x[2], 30)));
+  assert.ok(keyed > worst + 10, `keyed plans ${keyed.toFixed(1)}% vs best distractor ${worst.toFixed(1)}%`);
+  assert.ok(ML.NOFIX.every(x => x[2].every(d => d < 23)) && !ML.NOFIX.some(x => /day 2[3-9]/.test(x[0])), 'a distractor reviews right before the test');
+  assert.equal(ML.FIXES.length, ML.FIX_DAYS.length);
+  ML.FIXES.forEach((f, i) => assert.ok(f.includes('days ' + ML.FIX_DAYS[i][0] + ', '), `${f} and ${ML.FIX_DAYS[i]}`));
+  const texts = new Set([...ML.FIXES, ...ML.NOFIX.map(x => x[0])]);
+  for (let s = 1; s <= 400; s++) {
+    const p = ML.generate(M.rng(s), ctx(data.contexts.find(c => (c.types || ['forgetting']).includes('forgetting')).id), 'forgetting');
+    const fx = p.steps.find(x => x.key === 'fix');
+    assert.ok(fx.options.every(o => texts.has(o)) && ML.FIXES.includes(fx.options[fx.correct]));
+  }
+  const none = ML.retention([], 30), cram = ML.retention([1, 1.04, 1.08], 30), spaced = ML.retention([1, 3, 7], 30);
+  assert.ok(cram > none + 2 && spaced > cram + 10, `none ${none}, cram ${cram}, spaced ${spaced}`);
+});

@@ -35,6 +35,11 @@
   var F = function(x, d){ return M.minus(M.fixed(x, d)); };
   var fmt = function(x, n){ return M.fmt(x, n || 3); };
   var sgn = function(x){ return (x > 0 ? '+' : '') + fmt(x, 3); };
+  /* a − b as printed: the printed a (3 figures) minus the printed b, so "1.23 − 0.988 = 0.242" holds as written. */
+  function drop3(a, b){
+    var as = fmt(a, 3), bs = fmt(b, 3), dec = function(t){ var i = t.indexOf('.'); return i < 0 ? 0 : t.length - i - 1; };
+    return /×/.test(as + bs) ? fmt(a - b, 3) : M.minus((Number(as.replace('−', '-')) - Number(bs.replace('−', '-'))).toFixed(Math.max(dec(as), dec(bs))));
+  }
 
   function outcome(m1, m2, v1, v2, e){
     var Mt = m1 + m2, p = m1 * v1 + m2 * v2;
@@ -123,18 +128,19 @@
       solution: ['System: both carts. The track is level with low friction, so the net external force during the collision is (nearly) zero and the system\'s momentum is constant.',
         'p = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub> = ' + fmt(m1, 2) + '(' + F(v1, 2) + ') + ' + fmt(m2, 2) + '(' + F(v2, 2) + ') = ' + fmt(p, 3) + ' kg·m/s.',
         'Stuck together: v = p/(m<sub>A</sub> + m<sub>B</sub>) = ' + fmt(p, 3) + ' / ' + fmt(m1 + m2, 3) + ' = ' + fmt(vf, 3) + ' m/s.',
-        'K before = ' + fmt(K0, 3) + ' J; K after = ½(m<sub>A</sub> + m<sub>B</sub>)v² = ' + fmt(K1, 3) + ' J. ' + fmt(K0 - K1, 3) + ' J became thermal energy and deformation of the Velcro.'],
+        'K before = ' + fmt(K0, 3) + ' J; K after = ½(m<sub>A</sub> + m<sub>B</sub>)v² = ' + fmt(K1, 3) + ' J. ' + fmt(K0, 3) + ' − ' + fmt(K1, 3) + ' = ' + drop3(K0, K1) + ' J became thermal energy and deformation of the Velcro.'],
       values: { m1: m1, m2: m2, v1: v1, v2: v2 } };
   }
   function genOneFinal(r, ctx){
     // Cart A's final velocity is given to 2 decimals; a setup where that
     // rounding would create kinetic energy (more than 0.5%) is drawn again.
     var m1, m2, v1, v2, e, v1f, v2f, K0, K1;
-    for(var tries = 0; tries < 40; tries++){
+    // Review 2026-12-22: an elastic one prints the same K before and after (so "the same, so elastic" holds as written).
+    for(var tries = 0; tries < 300; tries++){
       m1 = mass(r); m2 = mass(r); v1 = speed(r, 0.8, 2.5); v2 = r() < 0.5 ? 0 : -speed(r, 0.3, 1.2); e = r.pick([0.3, 0.5, 0.7, 1]);
       v1f = M.round(outcome(m1, m2, v1, v2, e).v1, 2); v2f = (m1 * v1 + m2 * v2 - m1 * v1f) / m2;
       K0 = energy(m1, m2, v1, v2); K1 = energy(m1, m2, v1f, v2f);
-      if(K1 <= K0 * 1.005 && v2f >= v1f) break;
+      if(K1 <= K0 * 1.005 && v2f >= v1f && (Math.abs(K1 - K0) > 0.03 * K0 || fmt(K0, 3) === fmt(K1, 3))) break;
     }
     var el = Math.abs(K1 - K0) <= 0.03 * K0;
     var text = '<p>' + cartText(m1, v1, m2, v2) + ' They collide through a bumper. Just after, cart A moves at ' + (v1f === 0 ? '0 m/s' : F(v1f, 2) + ' m/s') + '.</p>' + DIR;
@@ -145,7 +151,7 @@
         { value: m1 * (v1 - v1f) / m1 + v2, why: 'Momentum, not velocity, is shared: multiply each velocity by its own mass.' }].filter(function(x){ return v2 !== 0 || !/Cart B\'s momentum before/.test(x.why); }) }),
       STEP({ kind: 'choice', key: 'type', practice: '3.B', label: 'Kinetic energy before: ' + fmt(K0, 3) + ' J. After: ' + fmt(K1, 3) + ' J. What kind of collision is this?', fixed: true,
         options: ['Elastic: total kinetic energy is unchanged', 'Inelastic: total kinetic energy decreased', 'Perfectly inelastic: the carts stuck together', 'Impossible: kinetic energy increased'], correct: el ? 0 : 1,
-        why: [el ? 'Right. Total K is the same before and after (within rounding), so no energy went into deformation or heating.' : 'Total K went down by ' + fmt(K0 - K1, 3) + ' J, so it is not elastic.',
+        why: [el ? 'Right. Total K is the same before and after (within rounding), so no energy went into deformation or heating.' : 'Total K went down by ' + drop3(K0, K1) + ' J, so it is not elastic.',
           !el ? 'Right. Momentum is conserved, but some kinetic energy became thermal energy and deformation in the bumper.' : 'Total K is unchanged (within rounding): nothing was lost, so it is elastic.',
           'The carts move apart at different velocities, so they did not stick.',
           'Kinetic energy did not go up here; an increase would need stored energy released, as in an explosion.'] })
@@ -181,15 +187,19 @@
     // The final velocities are printed to 3 figures; a setup where that
     // rounding visibly changes the total momentum (more than 0.5%, as when
     // the total is near zero) is drawn again, so "conserved" reads true.
+    // Review 2026-12-22: the momenta before and after are also the same to the printed 3 figures (no "5.00 before,
+    // 5.01 after: conserved"), and in an elastic collision K before and after print the same.
     var m1, m2, v1, v2, e, f, a1, a2;
-    for(var tries = 0; tries < 60; tries++){
+    for(var tries = 0; tries < 400; tries++){
       m1 = mass(r); m2 = mass(r); v1 = speed(r, 0.8, 2.5); v2 = r() < 0.5 ? 0 : -speed(r, 0.3, 1.2); e = r.pick([0, 0.4, 0.6, 1, 1]);
       f = outcome(m1, m2, v1, v2, e); a1 = M.sig(f.v1, 3); a2 = M.sig(f.v2, 3);
       var P0 = m1 * v1 + m2 * v2;
-      if(Math.abs(P0) >= 0.1 && Math.abs(m1 * a1 + m2 * a2 - P0) <= 0.005 * Math.abs(P0)) break;
+      if(Math.abs(P0) >= 0.1 && fmt(P0, 3) === fmt(m1 * a1 + m2 * a2, 3) && (e < 1 || fmt(energy(m1, m2, v1, v2), 3) === fmt(energy(m1, m2, a1, a2), 3))) break;
     }
     var K0 = energy(m1, m2, v1, v2), K1 = energy(m1, m2, a1, a2), cons = Math.abs(K1 - K0) <= 0.01 * K0;
-    var text = '<p>' + cartText(m1, v1, m2, v2) + ' After they collide, cart A moves at ' + F(a1, 3) + ' m/s and cart B at ' + F(a2, 3) + ' m/s.</p>' + DIR;
+    // The drop in K is the printed K before minus the printed K after.
+    var k0s = fmt(K0, 3), k1s = fmt(K1, 3), drop = drop3(K0, K1);
+    var text = '<p>' + cartText(m1, v1, m2, v2) + ' After they collide, cart A moves at ' + fmt(a1, 3) + ' m/s and cart B at ' + fmt(a2, 3) + ' m/s.</p>' + DIR;
     var steps = [
       num({ key: 'K0', label: 'What is the total kinetic energy before the collision?', unit: 'J', answer: K0, abs: 0.0005, mistakes: [
         { value: 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2 * (v2 ? 1 : 0) - (v2 ? m2 * v2 * v2 : 0), why: 'Kinetic energy is never negative, even for a cart moving left: v² is positive.' },
@@ -197,23 +207,29 @@
       num({ key: 'K1', label: 'What is the total kinetic energy after?', unit: 'J', answer: K1, abs: 0.0005 }),
       STEP({ kind: 'choice', key: 'cons', practice: '3.B', label: 'Is kinetic energy conserved in this collision?', fixed: true, options: ['Yes: elastic', 'No: inelastic'], correct: cons ? 0 : 1,
         why: [cons ? 'Right. K before and after agree, so the collision is elastic.' : 'K after (' + fmt(K1, 3) + ' J) is less than K before (' + fmt(K0, 3) + ' J): some kinetic energy became thermal energy.',
-          !cons ? 'Right. Total K dropped by ' + fmt(K0 - K1, 3) + ' J. Momentum is still conserved; kinetic energy is not.' : 'K before and after agree (within rounding), so nothing was lost: elastic.'] }),
+          !cons ? 'Right. Total K dropped by ' + drop + ' J. Momentum is still conserved; kinetic energy is not.' : 'K before and after agree (within rounding), so nothing was lost: elastic.'] }),
       STEP({ kind: 'choice', key: 'p', practice: '3.C', label: 'Is the total momentum the same before and after?', fixed: true, options: ['Yes, in every collision with no net external force', 'Only if the collision is elastic', 'No, momentum is lost when kinetic energy is lost'], correct: 0,
         why: ['Right. ' + fmt(m1 * v1 + m2 * v2, 3) + ' kg·m/s before and ' + fmt(m1 * a1 + m2 * a2, 3) + ' kg·m/s after: the carts push on each other with equal and opposite forces for the same time.', 'Momentum is conserved in elastic and inelastic collisions alike when the net external force is zero; only kinetic energy depends on the kind.', 'Kinetic energy and momentum are separate: K can turn into thermal energy, but the internal impulses still cancel.'] })
     ];
     return { ctx: ctx.id, topic: ctx.topic, type: 'ke', text: text, steps: steps,
       figure: { kind: 'carts', m1: m1, m2: m2, v1: v1, v2: v2, bumper: e === 0 ? 'velcro' : 'spring' },
       solution: ['K before = ½m<sub>A</sub>v<sub>A</sub>² + ½m<sub>B</sub>v<sub>B</sub>² = ' + fmt(K0, 3) + ' J (a velocity to the left still gives positive K).',
-        'K after = ' + fmt(K1, 3) + ' J.', cons ? 'They agree: elastic.' : 'K went down by ' + fmt(K0 - K1, 3) + ' J: inelastic.',
+        'K after = ' + fmt(K1, 3) + ' J.', cons ? 'They agree: elastic.' : 'K went down by ' + k0s + ' − ' + k1s + ' = ' + drop + ' J: inelastic.',
         'Momentum: ' + fmt(m1 * v1 + m2 * v2, 3) + ' kg·m/s before, ' + fmt(m1 * a1 + m2 * a2, 3) + ' kg·m/s after: conserved, because the net external force on the two-cart system is zero.'],
       values: { m1: m1, m2: m2, v1: v1, v2: v2, a1: a1, a2: a2 } };
   }
   /* A force-time pulse drawn as a triangle or a trapezoid, so its area is
      read with geometry. */
   function genImpulse(r, ctx){
-    var shape = r.pick(['tri', 'trap', 'rect']), Fm = r.pick([20, 30, 40, 50, 60, 80, 100, 120, 150, 200]), dt = r.pick([0.02, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12]);
-    var ramp = shape === 'trap' ? dt / 4 : 0, J = shape === 'tri' ? 0.5 * Fm * dt : shape === 'rect' ? Fm * dt : Fm * (dt - ramp);
-    var m = mass(r), v0 = r() < 0.5 ? 0 : speed(r, 0.3, 1.5), dir = r() < 0.5 ? 1 : -1, vf = v0 + dir * J / m;
+    // A lab cart: the push changes its speed by at most 4 m/s and it ends at 4 m/s or less (review 2026-12-22: no
+    // 24 m/s carts from a bumper). A setup past that is drawn again.
+    var shape, Fm, dt, ramp, J, m, v0, dir, vf;
+    for(var tries = 0; tries < 200; tries++){
+      shape = r.pick(['tri', 'trap', 'rect']); Fm = r.pick([20, 30, 40, 50, 60, 80, 100, 120, 150, 200]); dt = r.pick([0.02, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12]);
+      ramp = shape === 'trap' ? dt / 4 : 0; J = shape === 'tri' ? 0.5 * Fm * dt : shape === 'rect' ? Fm * dt : Fm * (dt - ramp);
+      m = mass(r); v0 = r() < 0.5 ? 0 : speed(r, 0.3, 1.5); dir = r() < 0.5 ? 1 : -1; vf = v0 + dir * J / m;
+      if(J / m <= 4 && Math.abs(vf) <= 4) break;
+    }
     var text = '<p>A ' + fmt(m, 2) + ' kg cart ' + (v0 ? 'moving right at ' + fmt(v0, 2) + ' m/s' : 'at rest') + ' is pushed by a bumper. The graph shows the force on the cart, which points ' + (dir > 0 ? 'right' : 'left') + ', against time.</p>' + DIR;
     var steps = [
       num({ key: 'J', label: 'What impulse does the bumper give the cart? (Give the sign.)', unit: 'N·s', answer: dir * J, abs: 0.0005, mistakes: [
@@ -249,16 +265,76 @@
         'The net external force on the two-cart system is zero, so its momentum, and v<sub>cm</sub> = p/M, stay the same through any collision.'],
       values: { m1: m1, m2: m2, v1: v1, v2: v2 } };
   }
-  /* Momentum or energy? Situations a student must sort. */
+  /* Momentum or energy? Situations a student must sort. Depth (2026-12-22, docs/tools-v2-phys-collision-lab-brief.md):
+     each kind of situation is told with several different objects, so the pool of pairs runs to thousands. The first
+     seven are the original situations, kept first and unchanged. */
+  var WM = {
+    stick: 'Momentum: the net external force is zero during the collision, and a sticky collision does not conserve kinetic energy.',
+    swing: 'Momentum for the impact (it is sticky, so K is not conserved there). Energy only for the swing afterwards.',
+    push: 'Momentum: the push is internal, so the total stays 0. The energy they used came from their muscles, which you are not given.',
+    through: 'Momentum: the forces between bullet and block are internal; heating means kinetic energy is not conserved.',
+    split: 'Momentum: the forces that split it are internal, so the total momentum stays 0; the energy released is not given.',
+    catch: 'Momentum: the catch is a sticky collision (kinetic energy is lost), and nothing outside pushes sideways during it.'
+  };
+  var WE = {
+    ramp: 'Energy: gravity (an external force on the object) changes its momentum, but in the object-Earth system with no friction, K + U<sub>g</sub> is constant.',
+    spring: 'Energy: the wall holds the spring, an external force, so momentum is not conserved; in the object-spring system with no friction, U<sub>s</sub> becomes K.',
+    rough: 'Energy (work): friction is an external force, so momentum is not conserved; the work done by friction removes the kinetic energy.',
+    pend: 'Energy: the string pulls at right angles to the motion and does no work, so K + U<sub>g</sub> stays the same; momentum changes direction all the time.',
+    drop: 'Energy: gravity and the spring change the momentum, but with no friction K + U<sub>g</sub> + U<sub>s</sub> stays the same.'
+  };
   var CHOOSE = [
-    { t: 'Two carts collide and stick. You know both masses and both velocities before. Find their speed after.', c: 0, w: 'Momentum: the net external force is zero during the collision, and a sticky collision does not conserve kinetic energy.' },
-    { t: 'A cart rolls down a frictionless ramp from a known height. Find its speed at the bottom.', c: 1, w: 'Energy: gravity (an external force on the cart) changes its momentum, but in the cart-Earth system with no friction, K + U<sub>g</sub> is constant.' },
-    { t: 'A ball of clay hits a block hanging from a string and sticks; the pair swings up. Find the speed just after impact.', c: 0, w: 'Momentum for the impact (it is sticky, so K is not conserved there). Energy only for the swing afterwards.' },
-    { t: 'A compressed spring launches a block across a frictionless floor. Find the block\'s speed.', c: 1, w: 'Energy: the wall holds the spring, an external force, so momentum is not conserved; in the block-spring system with no friction, U<sub>s</sub> becomes K.' },
-    { t: 'An ice skater pushes off from another skater; both start at rest. Find the second skater\'s speed from the first one\'s.', c: 0, w: 'Momentum: the push is internal, so the total stays 0. The energy they used came from their muscles, which you are not given.' },
-    { t: 'A sled slides to a stop on rough snow. Find how far it goes from its starting speed and the friction force.', c: 1, w: 'Energy (work): friction is an external force, so momentum is not conserved; the work done by friction removes the kinetic energy.' },
-    { t: 'A bullet passes through a block on a frictionless table. Find the block\'s speed from the bullet\'s speeds before and after.', c: 0, w: 'Momentum: the forces between bullet and block are internal; heating means kinetic energy is not conserved.' }
-  ];
+    { t: 'Two carts collide and stick. You know both masses and both velocities before. Find their speed after.', c: 0, w: WM.stick },
+    { t: 'A cart rolls down a frictionless ramp from a known height. Find its speed at the bottom.', c: 1, w: WE.ramp },
+    { t: 'A ball of clay hits a block hanging from a string and sticks; the pair swings up. Find the speed just after impact.', c: 0, w: WM.swing },
+    { t: 'A compressed spring launches a block across a frictionless floor. Find the block\'s speed.', c: 1, w: WE.spring },
+    { t: 'An ice skater pushes off from another skater; both start at rest. Find the second skater\'s speed from the first one\'s.', c: 0, w: WM.push },
+    { t: 'A sled slides to a stop on rough snow. Find how far it goes from its starting speed and the friction force.', c: 1, w: WE.rough },
+    { t: 'A bullet passes through a block on a frictionless table. Find the block\'s speed from the bullet\'s speeds before and after.', c: 0, w: WM.through }
+  ].concat([
+    ['Two railroad cars couple together on a level track. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['Two bumper cars lock bumpers when they hit. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['Two hockey players collide on the ice and hold on to each other. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['A puck with putty on its face slides into a second puck on an air table and sticks. You know both masses and velocities before. Find their speed after.', 'stick'],
+    ['Two lumps of clay fly toward each other and stick in midair. You know both masses and both velocities before. Find their velocity just after.', 'stick'],
+    ['A dart hits a wooden block hanging from a cord and sticks; the pair swings up. Find the speed just after impact.', 'swing'],
+    ['A lump of wet snow hits a sack hanging from a rope and sticks; the pair swings up. Find the speed just after impact.', 'swing'],
+    ['A bullet embeds in a block hanging from two strings (a ballistic pendulum). Find the speed just after impact.', 'swing'],
+    ['An astronaut floating at rest pushes off from a satellite also at rest. Find the satellite\'s speed from the astronaut\'s.', 'push'],
+    ['A skateboarder standing on a board throws a heavy ball forward; both start at rest. Find the skateboarder\'s speed from the ball\'s.', 'push'],
+    ['Two carts at rest on a track are pushed apart by a spring released between them. Find one cart\'s speed from the other\'s.', 'push',
+      'Momentum: the spring\'s push is internal, so the total stays 0. The energy came from the spring\'s stored elastic energy, which you are not given.'],
+    ['A person at rest in a rowboat steps toward the front of the boat. Find the boat\'s speed from the person\'s.', 'push'],
+    ['A cannon at rest on frictionless wheels fires a cannonball. Find the cannon\'s recoil speed from the ball\'s speed.', 'push',
+      'Momentum: the push of the burning gunpowder is internal, so the total stays 0. The energy came from the gunpowder\'s chemical energy, which you are not given.'],
+    ['An arrow passes through an apple on a frictionless table. Find the apple\'s speed from the arrow\'s speeds before and after.', 'through'],
+    ['A pellet passes through a foam block on an air track. Find the block\'s speed from the pellet\'s speeds before and after.', 'through'],
+    ['A firework shell at rest in the air bursts into two pieces. You know both masses and one piece\'s speed. Find the other\'s.', 'split',
+      'Momentum: the forces that split it are internal, so the total momentum stays 0 just after the burst; the chemical energy of the explosive is not given.'],
+    ['A rocket stage at rest in deep space separates into two parts. You know both masses and one part\'s speed. Find the other\'s.', 'split',
+      'Momentum: the forces that separate the parts are internal, so the total momentum stays 0; the energy of the separation (from springs or small charges) is not given.'],
+    ['A radioactive nucleus at rest splits into two fragments. You know both masses and one fragment\'s speed. Find the other\'s.', 'split',
+      'Momentum: the forces between the fragments are internal, so the total momentum stays 0; the nuclear energy released is not given.'],
+    ['A skater at rest catches a heavy ball thrown at a known speed. Find the skater\'s speed just after the catch.', 'catch'],
+    ['A person on a frictionless cart catches a sandbag thrown at a known speed. Find their speed just after the catch.', 'catch'],
+    ['A goalie at rest on the ice catches a puck moving at a known speed. Find the goalie\'s speed just after the catch.', 'catch'],
+    ['A block slides down a frictionless incline from a known height. Find its speed at the bottom.', 'ramp'],
+    ['A skateboarder rolls down a smooth half pipe from a known height. Find the skateboarder\'s speed at the bottom.', 'ramp'],
+    ['A roller coaster car rolls from rest at a known height along a frictionless track. Find its speed at a lower point.', 'ramp'],
+    ['A marble rolls from rest down a smooth curved track from a known height. Find its speed at the bottom.', 'ramp'],
+    ['A bead slides along a frictionless wire from rest at a known height. Find its speed where the wire is lowest.', 'ramp'],
+    ['A compressed spring launches a toy car across a frictionless table. Find the car\'s speed.', 'spring'],
+    ['A spring gun fires a ball straight up. Find how high the ball rises from the spring\'s compression.', 'drop'],
+    ['A block on a frictionless floor runs into a spring fixed to a wall. Find how far the spring is squeezed.', 'spring'],
+    ['A box slides to a stop on a rough concrete floor. Find how far it goes from its starting speed and the friction force.', 'rough'],
+    ['A hockey puck slides to a stop on rough ice. Find how far it goes from its starting speed and the friction force.', 'rough'],
+    ['A car skids to a stop on a dry road. Find how far it skids from its starting speed and the friction force.', 'rough'],
+    ['A pendulum bob is released from a known height above its lowest point. Find its speed at the bottom.', 'pend'],
+    ['A child on a swing starts from rest at a known height above the lowest point. Find the speed at the bottom.', 'pend'],
+    ['A wrecking ball swings down from a known height above its lowest point. Find its speed at the bottom.', 'pend'],
+    ['A ball is dropped from a known height onto a vertical spring. Find how far the spring compresses.', 'drop'],
+    ['A block is dropped from a known height onto a spring standing on the floor. Find the most the spring is squeezed.', 'drop']
+  ].map(function(x){ var mom = !!WM[x[1]]; return { t: x[0], c: mom ? 0 : 1, w: x[2] || (mom ? WM[x[1]] : WE[x[1]]), kind: x[1] }; }));
   function genChoose(r, ctx){
     var pick = [], pool = CHOOSE.slice();
     while(pick.length < 2){ var i = r.int(0, pool.length - 1); pick.push(pool.splice(i, 1)[0]); }
@@ -326,8 +402,13 @@
 
   var GEN = { sticky: genSticky, onefinal: genOneFinal, explode: genExplode, ke: genKE, impulse: genImpulse, cm: genCM, choose: genChoose, bars: genBars };
   var TYPES = ['sticky', 'onefinal', 'explode', 'ke', 'impulse', 'cm', 'choose', 'bars'];
+  /* Explore's Explode takeaway (review 2026-12-22, must fix 4): equal and opposite momenta, so equal masses leave at
+     the same speed and only unequal ones split the speeds, the lighter faster. */
+  function explodeTake(m1, m2){
+    return 'The total stays zero: the gliders get equal and opposite momenta; ' + (Math.abs(m1 - m2) < 1e-9 ? 'with equal masses they leave at the same speed.' : 'the lighter one moves faster.');
+  }
   M.register('collisionLab', {
-    TYPES: TYPES, CHOOSE: CHOOSE, outcome: outcome, energy: energy, run: run, area: area,
+    TYPES: TYPES, CHOOSE: CHOOSE, outcome: outcome, energy: energy, run: run, area: area, explodeTake: explodeTake,
     generate: function(r, ctx, type){
       var list = (ctx.types || TYPES).filter(function(t){ return GEN[t]; });
       var t = type && list.indexOf(type) > -1 ? type : r.pick(list);

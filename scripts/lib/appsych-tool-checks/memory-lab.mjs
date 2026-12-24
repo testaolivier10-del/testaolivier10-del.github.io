@@ -22,15 +22,19 @@ export function recheck(p, c, w, errs) {
   const need = (cond, msg) => { if (!cond) errs.push(`${w}: ${msg}`); };
   const key = k => { const s = stepOf(p, k); if (!s) { errs.push(`${w}: no step ${k}`); return NaN; } return s.cell.answer; };
   if (p.type === 'serial') {
-    const { imm, del, k } = g;
-    need(imm.length === 10 && del.length === 10, 'ten positions per group');
+    const { imm, del, k } = g, n = imm.length;
+    need([10, 12, 15].includes(n) && del.length === n && g.n === n, 'a list of 10, 12 or 15 positions per group');
     need([...imm, ...del].every(v => Number.isInteger(Math.round(v * k / 100 * 1e9) / 1e9) && v >= 0 && v <= 100), 'a percent is not a whole count of the group');
-    const first = a => E('mean', a.slice(0, 3)), mid = a => E('mean', a.slice(3, 7)), last = a => E('mean', a.slice(7));
+    const first = a => E('mean', a.slice(0, 3)), mid = a => E('mean', a.slice(3, n - 3)), last = a => E('mean', a.slice(n - 3));
     need(first(imm) > mid(imm) && last(imm) > mid(imm), 'the immediate curve is not U-shaped');
     need(last(imm) - last(del) >= 20, 'the delay does not remove the recency effect');
     need(first(del) > mid(del), 'the delayed curve lost its primacy effect');
     need(close(key('lastmean'), last(imm)), `lastmean key is not ${last(imm)}`);
-    need(/^Positions 1 to 3/.test(rightText(stepOf(p, 'primacy'))), 'the primacy key is not the start of the list');
+    if (stepOf(p, 'fall')) need(close(key('fall'), E('sub', last(imm), last(del))), 'the fall key is not the drop of the last three means');
+    const pr = stepOf(p, 'primacy'), rc = stepOf(p, 'recency');
+    need(!!pr !== !!rc, 'one of primacy or recency is asked');
+    if (pr) need(/^Positions 1 to 3/.test(rightText(pr)), 'the primacy key is not the start of the list');
+    if (rc) need(rightText(rc).startsWith(`Positions ${n - 2} to ${n},`), 'the recency key is not the end of the list');
     need(/removed the recency effect/.test(rightText(stepOf(p, 'delay'))), 'the delay key is not the recency effect');
   } else if (p.type === 'spacing') {
     const ms = E('mean', g.massed), ss = E('mean', g.spaced);
@@ -46,13 +50,16 @@ export function recheck(p, c, w, errs) {
     const sc = runtime('memory-lab').model.SCENES.find(s => s.k === g.scene);
     need(sc && p.text.includes(`instead of ${g.testOld ? sc.old : sc.nw}`), 'the story does not say which memory is wanted');
   } else if (p.type === 'forgetting') {
-    const v = g.pts.map(q => q[1]);
-    need(g.pts.map(q => q[0]).join() === '0,1,2,7,14,30' && v[0] === 100, 'the delays are not 0, 1, 2, 7, 14, 30 days from 100%');
+    const v = g.pts.map(q => q[1]), D = g.pts.map(q => q[0]), [dA, dB] = g.late || [7, 14];
+    need(D.join() === '0,1,2,7,14,30' && v[0] === 100, 'the delays are not 0, 1, 2, 7, 14, 30 days from 100%');
     need(v.every((x, i) => !i || x < v[i - 1]), 'retention does not fall at every delay');
-    const d1 = E('sub', v[0], v[1]), d2 = E('sub', v[3], v[4]);
+    need((dA === 7 && dB === 14) || (dA === 14 && dB === 30), 'the second drop is not days 7 to 14 or 14 to 30');
+    const d1 = E('sub', v[0], v[1]), d2 = E('sub', v[D.indexOf(dA)], v[D.indexOf(dB)]);
     need(close(key('drop1'), d1) && close(key('drop2'), d2), 'a drop key is wrong');
     need(d1 > 2 * d2, 'the early drop is not clearly the larger one (the shape key would not hold)');
-    need(/soon after learning/.test(rightText(stepOf(p, 'shape'))) && /days 1, 3 and 7/.test(rightText(stepOf(p, 'fix'))), 'a forgetting key is wrong');
+    const { model } = runtime('memory-lab');
+    need(/soon after learning/.test(rightText(stepOf(p, 'shape'))) && model.FIXES.includes(rightText(stepOf(p, 'fix'))), 'a forgetting key is wrong');
+    need(stepOf(p, 'fix').options.filter(o => model.FIXES.includes(o)).length === 1, 'two spaced retrieval plans are offered');
   } else errs.push(`${w}: unknown type ${p.type}`);
 }
 

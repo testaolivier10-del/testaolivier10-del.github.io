@@ -45,8 +45,11 @@ test('article-studio: the same seed gives the same problem, for every type', () 
   }
 });
 
+// a factory context stands for the studies it builds: a spread of them, by seed
+const studies = () => data.contexts.flatMap(c => c.factory ? Array.from({ length: 24 }, (_, i) => A.buildStudy(c, M.rng(101 * i + 7))) : [c]);
+
 test('article-studio: every number comes from ApPsychStats and the picture agrees with it', () => {
-  for (const c of data.contexts) for (const v of c.variants || A.VARIANTS) for (let s = 1; s < 40; s++) {
+  for (const c of studies()) for (const v of c.variants || A.VARIANTS) for (let s = 1; s < 40; s++) {
     const st = A.study(c, v, M.rng(s));
     if (st.kind === 'means') {
       assert.equal(st.diff, Stats.evaluate({ fn: 'abs', args: [{ fn: 'sub', args: [st.means[st.hi], st.means[st.lo]] }] }));
@@ -67,7 +70,7 @@ test('article-studio: every number comes from ApPsychStats and the picture agree
 });
 
 test('article-studio: the summary tags every AAQ part, and each part has an answer and a named slip', () => {
-  for (const c of data.contexts) {
+  for (const c of studies()) {
     const st = A.study(c, 'support', M.rng(3)), html = A.summary(c, st).map(s => s.html).join('');
     for (const p of A.PARTS) {
       assert.ok(html.includes(`data-part="${p.k}"`), `${c.id}: part ${p.k} is tagged`);

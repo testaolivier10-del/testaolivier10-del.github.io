@@ -84,7 +84,11 @@
     '12':  'RCH=CHR′',
     '11':  'R₂C=CH₂',
     tri:   'R₂C=CHR′',
-    tetra: 'R₂C=CR′₂'
+    tetra: 'R₂C=CR′₂',
+    /* The Birch product, cyclohexa-1,4-diene, is its own pattern: the course takes it on only to cyclohexane
+       (H₂, Pd/C). No other road takes it, so no route reaches an alkyne, a 3° halide or a 3° alcohol from an
+       unsubstituted ring through it (review ochem3, M6). */
+    ring:  'cyclohexa-1,4-diene'
   };
   var PATTERNS = {
     alkene:  { label: 'an alkene like', set: ALKENE },
@@ -104,7 +108,10 @@
        is ArCOOH, and cannot come back down as an alcohol that eliminates. */
     acyl:    { label: 'a carbonyl like', set: { me: 'H–C(=O)–', b2: 'RCH₂–C(=O)–', b1: 'R₂CH–C(=O)–', b0: 'R₃C–C(=O)–', ar: 'Ar–C(=O)–' } },
     // Radical bromination goes to the 3° C–H if there is one.
-    alkane:  { label: 'an alkane', set: { h3: 'with a 3° C–H', none3: 'with no 3° C–H' } }
+    alkane:  { label: 'an alkane', set: { h3: 'with a 3° C–H', none3: 'with no 3° C–H' } },
+    /* SNAr needs an electron-withdrawing group ortho or para to the halogen. Halogenating benzene, or a Sandmeyer
+       on the plain diazonium salt, makes a bare aryl halide, which SNAr cannot take (recheck ochem3, N1). */
+    arx:     { label: 'an aryl halide', set: { ar: 'Ar–X with no NO₂', ewg: 'Ar–X with NO₂ ortho or para' } }
   };
 
   /* ---- The groups -------------------------------------------------------- */
@@ -169,7 +176,7 @@
       dead: [ ['Friedel–Crafts', 'Fails: the nitrogen complexes the AlCl₃. Acetylate it first.'],
               ['HNO₃, H₂SO₄', 'Protonates the NH₂ to a meta director — a mixture. Acetylate, nitrate, then hydrolyze.'] ] },
     { id: 'diazonium',    band: 'ar', name: 'Aryl diazonium', short: 'Ar–N₂⁺', topic: 'diazonium-chemistry' },
-    { id: 'aryl-halide',  band: 'ar', name: 'Aryl halide',   short: 'Ar–X',    topic: 'nucleophilic-aromatic',
+    { id: 'aryl-halide',  band: 'ar', name: 'Aryl halide',   short: 'Ar–X',    topic: 'nucleophilic-aromatic', patterns: 'arx',
       dead: [ ['NaOH, NaCN (no activating group)', 'No Sₙ2 at an sp² carbon, and SNAr needs NO₂ ortho or para.'] ] },
     { id: 'phenol',       band: 'ar', name: 'Phenol',        short: 'Ar–OH',   topic: 'phenols' }
   ];
@@ -264,7 +271,7 @@
       does: 'Carboxylic acid + alcohol ⇌ ester + water. An equilibrium, driven with excess alcohol or by removing water.' },
     { id: 'ROH', fam: 'Acyl substitution', name: 'R′OH, pyridine', full: 'an alcohol as the nucleophile', aka: ['alcohol', 'alcoholysis'],
       does: 'Acid chloride → ester, irreversibly; pyridine takes up the HCl.' },
-    { id: 'amine', fam: 'Acyl substitution', name: 'R′NH₂ or R′₂NH', full: 'an amine as the nucleophile', aka: ['amine', 'ammonia', 'NH3', 'aminolysis'],
+    { id: 'amine', fam: 'Acyl substitution', name: 'NH₃, R′NH₂ or R′₂NH', full: 'an amine as the nucleophile', aka: ['amine', 'ammonia', 'NH3', 'aminolysis'],
       does: 'Acid chloride or ester → amide (two equivalents, or one plus pyridine, for an acid chloride). With NaBH₃CN, reductive amination of an aldehyde or ketone.' },
     { id: 'acylCl', fam: 'Acyl substitution', name: 'R′COCl, pyridine', full: 'an acid chloride as the reagent', aka: ['acid chloride', 'acyl chloride', 'acetyl chloride', 'acetic anhydride', 'acylation'],
       does: 'Acylates an alcohol (to an ester) or an amine (to an amide). Your molecule becomes the O- or N-side of the product.' },
@@ -384,7 +391,7 @@
       rx: ['R′O⁻ Na⁺ (from R′OH and NaH)'], keys: ['NaH'], kind: 'join', final: true, topic: 'ether-chemistry',
       note: 'Put the bulk on the alkoxide and keep the halide methyl or 1°.',
       needs: ['me', 'b2', 'b1', 'ar'],
-      ex: ['CH₃CH₂Br', 'CH₃CH₂OC(CH₃)₃'], with: '(CH₃)₃CO⁻ K⁺' },
+      ex: ['CH₃I', 'CH₃OC(CH₃)₃'], with: '(CH₃)₃CO⁻ K⁺' },
     { id: 'rx1-gilman', from: 'halide-1', to: 'alkane', name: 'Corey–House coupling',
       rx: ['R′₂CuLi'], keys: ['R2CuLi'], kind: 'cc', cc: '+R′', topic: 'gilman-reagents',
       sub: 'Methyl, 1°, vinyl or aryl halide.',
@@ -441,7 +448,7 @@
     { id: 'ene-h2', from: 'alkene', to: 'alkane', name: 'Catalytic hydrogenation',
       rx: ['H₂, Pd/C'], keys: ['H2Pd'], kind: 'down', topic: 'hydrogenation',
       stereo: 'Syn: both H come from the metal surface, so cis on a ring.',
-      map: { mono: ['h3', 'none3'], '12': ['h3', 'none3'], '11': ['h3'], tri: ['h3'], tetra: ['h3'] },
+      map: { mono: ['h3', 'none3'], '12': ['h3', 'none3'], '11': ['h3'], tri: ['h3'], tetra: ['h3'], ring: ['none3'] },
       ex: ['CH₃CH=CH₂', 'CH₃CH₂CH₃'] },
     { id: 'ene-hx-2', from: 'alkene', to: 'halide-2', name: 'Hydrohalogenation',
       rx: ['HBr (or HCl, HI)'], keys: ['HX'], kind: 'across', topic: 'addition-reactions',
@@ -508,6 +515,7 @@
       rx: ['OsO₄, NMO (or cold, dilute KMnO₄, HO⁻)'], keys: ['OsO4', 'KMnO4'], kind: 'up', topic: 'alkene-oxidation',
       stereo: 'Syn: cis-but-2-ene gives the meso diol, trans-but-2-ene the racemate.',
       note: 'For the anti diol, go through the epoxide: mCPBA, then H₃O⁺.',
+      needs: ['mono', '12', '11', 'tri', 'tetra'],
       ex: ['cis-CH₃CH=CHCH₃', 'meso-CH₃CH(OH)CH(OH)CH₃'] },
     { id: 'ene-o3-ald', from: 'alkene', to: 'aldehyde', name: 'Ozonolysis, reductive workup',
       rx: ['O₃', 'Me₂S (or Zn, AcOH)'], keys: ['O3'], kind: 'up', cc: 'C=C cut', topic: 'alkene-oxidation',
@@ -534,6 +542,7 @@
       rx: ['Hg(OAc)₂, R′OH', 'NaBH₄'], keys: ['HgOAc2', 'NaBH4'], kind: 'across', final: true, topic: 'ether-chemistry',
       regio: 'Markovnikov: OR′ on the more substituted carbon.',
       note: 'No rearrangement, and it can put an OR′ on a 3° carbon, where a Williamson would give only elimination.',
+      needs: ['mono', '12', '11', 'tri', 'tetra'],
       ex: ['(CH₃)₂C=CH₂', '(CH₃)₃COCH₃'], with: 'CH₃OH' },
 
     /* The alkyne. */
@@ -686,7 +695,7 @@
       note: 'Base or acid: pick the one the rest of the molecule survives.',
       ex: ['CH₃CH₂CH₂CHO', 'CH₃CH₂CH₂CH₃'] },
     { id: 'ald-redam', from: 'aldehyde', to: 'amine', name: 'Reductive amination',
-      rx: ['R′NH₂ (or NH₃), NaBH₃CN'], keys: ['NaBH3CN', 'amine'], kind: 'down', topic: 'amine-synthesis',
+      rx: ['NH₃ (or R′NH₂), NaBH₃CN'], keys: ['NaBH3CN', 'amine'], kind: 'down', topic: 'amine-synthesis',
       keep: true,
       note: 'NaBH₃CN reduces the iminium ion far faster than the C=O; NaBH₄ would just give the alcohol.',
       ex: ['CH₃CH₂CHO', 'CH₃CH₂CH₂NHCH₃'], with: 'CH₃NH₂' },
@@ -707,7 +716,7 @@
       note: 'Base or acid: pick the one the rest of the molecule survives.',
       ex: ['CH₃COCH₂CH₃', 'CH₃CH₂CH₂CH₃'] },
     { id: 'ket-redam', from: 'ketone', to: 'amine', name: 'Reductive amination',
-      rx: ['R′NH₂ (or NH₃), NaBH₃CN'], keys: ['NaBH3CN', 'amine'], kind: 'down', topic: 'amine-synthesis',
+      rx: ['NH₃ (or R′NH₂), NaBH₃CN'], keys: ['NaBH3CN', 'amine'], kind: 'down', topic: 'amine-synthesis',
       note: 'The nitrogen lands on the old carbonyl carbon.',
       gives: ['sec'],
       ex: ['(CH₃)₂C=O', '(CH₃)₂CHNHCH₃'], with: 'CH₃NH₂' },
@@ -745,9 +754,9 @@
       note: 'Irreversible, unlike Fischer.',
       ex: ['CH₃CH₂CH₂COCl', 'CH₃CH₂CH₂COOCH(CH₃)₂'], with: '(CH₃)₂CHOH' },
     { id: 'acl-amide', from: 'acid-chloride', to: 'amide', name: 'Aminolysis',
-      rx: ['R′₂NH (2 equiv, or 1 equiv + pyridine)'], keys: ['amine'], kind: 'across', topic: 'acyl-chlorides-anhydrides',
+      rx: ['NH₃ (or R′NH₂, R′₂NH), 2 equiv or 1 equiv + pyridine'], keys: ['amine'], kind: 'across', topic: 'acyl-chlorides-anhydrides',
       keep: true,
-      note: 'One equivalent of amine alone caps the yield near 50%: the other half is protonated by the HCl.',
+      note: 'NH₃ gives the 1° amide RCONH₂; R′NH₂ and R′₂NH give the N-substituted ones. One equivalent of amine alone caps the yield near 50%: the other half is protonated by the HCl.',
       ex: ['CH₃CH₂CH₂COCl', 'CH₃CH₂CH₂CON(CH₂CH₃)₂'], with: '(CH₃CH₂)₂NH' },
     { id: 'acl-h2o', from: 'acid-chloride', to: 'acid', name: 'Hydrolysis',
       rx: ['H₂O'], keys: ['H2O'], kind: 'across', topic: 'acyl-chlorides-anhydrides',
@@ -793,7 +802,7 @@
       note: 'Two identical R′ groups on the old carbonyl carbon.',
       ex: ['CH₃COOCH₂CH₃', '(CH₃)₃COH'], with: 'CH₃MgBr' },
     { id: 'est-amide', from: 'ester', to: 'amide', name: 'Aminolysis',
-      rx: ['R′NH₂ (excess), heat'], keys: ['amine'], kind: 'across', topic: 'esters-amides',
+      rx: ['NH₃ or R′NH₂ (excess), heat'], keys: ['amine'], kind: 'across', topic: 'esters-amides',
       keep: true,
       ex: ['C₆H₅COOCH₂CH₃', 'C₆H₅CONHCH₃'], with: 'CH₃NH₂' },
     { id: 'amd-lah', from: 'amide', to: 'amine', name: 'Amide reduction', spec: 'the amine with the same carbons',
@@ -814,7 +823,7 @@
     { id: 'amd-dehydrate', from: 'amide', to: 'nitrile', name: 'Dehydration',
       rx: ['SOCl₂ (or P₂O₅)'], keys: ['SOCl2', 'P2O5'], kind: 'across', topic: 'nitriles',
       keep: true,
-      sub: 'A 1° amide, RCONH₂.',
+      sub: 'A 1° amide, RCONH₂: the two N–H are what leave. An N,N-disubstituted amide has none and cannot dehydrate.',
       ex: ['CH₃CH₂CONH₂', 'CH₃CH₂C≡N'] },
     { id: 'nit-hydrolysis', from: 'nitrile', to: 'acid', name: 'Hydrolysis',
       rx: ['H₃O⁺, heat (or NaOH, heat, then H₃O⁺)'], keys: ['H3O', 'NaOH'], kind: 'across', topic: 'nitriles',
@@ -851,6 +860,7 @@
     /* The ring. */
     { id: 'ar-halogenate', from: 'arene', to: 'aryl-halide', name: 'Halogenation',
       rx: ['Br₂, FeBr₃ (or Cl₂, FeCl₃)'], keys: ['Br2FeBr3'], kind: 'ring', topic: 'eas',
+      gives: ['ar'],
       ex: ['C₆H₆', 'C₆H₅Br'] },
     { id: 'ar-nitrate', from: 'arene', to: 'nitroarene', name: 'Nitration',
       rx: ['HNO₃, H₂SO₄'], keys: ['HNO3'], kind: 'ring', topic: 'eas',
@@ -866,7 +876,7 @@
     { id: 'ar-birch', from: 'arene', to: 'alkene', name: 'Birch reduction',
       rx: ['Na, NH₃(l), CH₃CH₂OH'], keys: ['NaNH3'], kind: 'down', topic: 'birch-reduction',
       note: 'Stops at the unconjugated 1,4-cyclohexadiene — kinetic control.',
-      gives: ['12', 'tri'],
+      gives: ['ring'],
       ex: ['C₆H₆', 'cyclohexa-1,4-diene'] },
     { id: 'ark-ch2', from: 'aryl-ketone', to: 'alkylbenzene', name: 'C=O to CH₂',
       rx: ['Zn(Hg), HCl (Clemmensen) — or H₂NNH₂, KOH, heat (Wolff–Kishner)'], keys: ['ZnHg', 'N2H4'], kind: 'down', topic: 'eas',
@@ -905,6 +915,7 @@
       ex: ['C₆H₅NH₂', 'C₆H₅NHCOCH₃'] },
     { id: 'dz-halide', from: 'diazonium', to: 'aryl-halide', name: 'Sandmeyer and relatives',
       rx: ['CuBr or CuCl — KI for Ar–I — HBF₄, then heat for Ar–F'], keys: ['CuX', 'KI', 'HBF4'], kind: 'ring', topic: 'diazonium-chemistry',
+      gives: ['ar'],
       ex: ['C₆H₅N₂⁺', 'C₆H₅Br'] },
     { id: 'dz-cn', from: 'diazonium', to: 'nitrile', name: 'Sandmeyer cyanation',
       rx: ['CuCN'], keys: ['CuCN'], kind: 'cc', cc: '+1 C', topic: 'diazonium-chemistry',
@@ -921,10 +932,13 @@
     { id: 'arx-snar', from: 'aryl-halide', to: 'phenol', name: 'SNAr',
       rx: ['NaOH, heat'], keys: ['NaOH'], kind: 'ring', topic: 'nucleophilic-aromatic',
       sub: 'An electron-withdrawing group (NO₂) ortho or para to the halogen.',
+      needs: ['ewg'],
       ex: ['1-chloro-4-nitrobenzene', '4-nitrophenol'] },
     { id: 'arx-benzyne', from: 'aryl-halide', to: 'aniline', name: 'Benzyne',
       rx: ['NaNH₂, NH₃(l)'], keys: ['NaNH2'], kind: 'ring', topic: 'nucleophilic-aromatic',
       note: 'Elimination, then addition: on a substituted ring the NH₂ can land on either benzyne carbon, so expect isomers.',
+      // the course's way to an aniline is nitration, then reduction; a route keys that first (recheck ochem3, N1)
+      rank: 1,
       ex: ['C₆H₅Cl', 'C₆H₅NH₂'] },
     { id: 'arx-grig', from: 'aryl-halide', to: 'acid', name: 'Grignard + CO₂',
       rx: ['Mg, THF', 'CO₂', 'H₃O⁺'], keys: ['Mg', 'RMgX', 'CO2'], kind: 'cc', cc: '+1 C', topic: 'grignard-reagents',
