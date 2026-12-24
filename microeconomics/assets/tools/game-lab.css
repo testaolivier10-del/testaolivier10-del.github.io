@@ -1,32 +1,98 @@
-/* Game Theory Lab (builder T4): scoped to .gl-* on top of mic-tools.css and the matrix styles in mic.css. */
-.gl-fig{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:0;}
-.ls-root .mic-ls-stage .gl-fig{flex:1;}
-.gl-story{margin:0;max-width:40em;text-align:center;font:600 14px/1.45 var(--font-ui);color:var(--muted);}
-.gl-story b{color:var(--ink);}
-.gl-mx{width:100%;}
-
-.gl-mx .mic-mx{font-size:15px;}
-.gl-mx .mic-mx-cell{min-width:104px;transition:background-color .2s, box-shadow .2s;}
-.gl-mx .mic-mx-btn{min-height:64px;position:relative;padding:10px 8px 22px;}
-.gl-mx .mic-mx-a,.gl-mx .mic-mx-b{display:inline-block;padding:1px 6px;border-radius:999px;border:2px solid transparent;}
-.gl-mx .gl-br{border-color:currentColor;background:color-mix(in srgb, currentColor 12%, transparent);}
-.gl-mx .gl-cmp{box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--cink) 45%, transparent);background:color-mix(in srgb, var(--cink) 6%, var(--white));}
-.gl-mx .gl-nash{border-color:var(--good-text,#1F6E3E);box-shadow:inset 0 0 0 2px var(--good-text,#1F6E3E);}
-.gl-mx .gl-to{border-style:dashed;border-color:var(--accent,#C24E00);}
-.gl-tag{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;font:800 10.5px var(--font-ui);letter-spacing:.02em;color:var(--good-text,#1F6E3E);}
-.gl-tag.is-to{color:var(--accent,#C24E00);}
-.gl-read{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;max-width:44em;}
-.gl-r{padding:5px 12px;border-radius:999px;background:var(--ctint);color:var(--ink);font:600 13px/1.35 var(--font-ui);}
-.gl-r.is-none{background:var(--track,#eee);}
-.gl-r.is-nash{box-shadow:inset 0 0 0 2px var(--good-text,#1F6E3E);background:transparent;}
-.gl-r.is-warn{background:transparent;box-shadow:inset 0 0 0 2px var(--accent,#C24E00);}
-.gl-rk{font-weight:800;color:var(--cink);margin-right:4px;}
-.gl-ctl{display:flex;flex-direction:column;gap:12px;}
-.gl-target{display:flex;flex-wrap:wrap;gap:8px;}
-.gl-etbl td{white-space:nowrap;}
-.gl-in{width:4.2em;min-height:40px;margin:2px;padding:0 6px;border:1.5px solid var(--line);border-radius:8px;font:700 14px var(--font-mono);background:var(--white,#fff);color:var(--ink);}
-.gl-in.is-a{color:var(--cink);}
-.gl-tie{color:var(--accent,#C24E00);}
+/* Game Theory Lab (microeconomics/assets/tools/game-lab.js; tools v2: docs/tools-v2-apmicro-game-lab-brief.md).
+   .glx-* the Explore stage (one svg in CSS px: the street, two firms, the board with coin stacks, the tree);
+   .gl-q* and .glq-* Test yourself's figure (the matrix from ApMicroMatrix, the tree of a sequential problem).
+   One colour per idea everywhere: the row firm blue, the column firm orange, Nash green, the joint best purple,
+   "not Nash" red. */
+.glx{--gla:#1F5FB8;--glb:#B4560E;--gln:#1D7F45;--glj:#6B44B8;--glx:#B0303A;--glcoin:#E2B33C;--glcoin-e:#9A7417;display:flex;flex-direction:column;gap:8px;min-width:0;}
+:root[data-theme="dark"] .glx{--gla:#86B6F5;--glb:#F3A866;--gln:#7FD6A0;--glj:#C3A6F5;--glx:#FF8F96;--glcoin:#E9C25A;--glcoin-e:#7A5C12;}
+.glx-scene{position:relative;width:100%;min-height:300px;flex:none;}
+.glx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.glx-fade{position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;}
+.glx-fade.is-on{animation:glx-fade .32s ease-out;}
+@keyframes glx-fade{from{opacity:.55;}to{opacity:0;}}
+@media (prefers-reduced-motion:reduce){.glx-fade.is-on{animation-duration:.2s;}}
+.glx-sky{fill:color-mix(in srgb, #8EC3E6 18%, var(--paper));} :root[data-theme="dark"] .glx-sky{fill:#1B2A3A;}
+.glx-hill{fill:color-mix(in srgb, #7FA36A 22%, var(--paper));} :root[data-theme="dark"] .glx-hill{fill:#22302A;}
+.glx-street{fill:color-mix(in srgb, #6F6A62 35%, var(--paper));} :root[data-theme="dark"] .glx-street{fill:#2A2925;}
+.glx-bld.is-a{fill:color-mix(in srgb, var(--gla) 22%, var(--paper));stroke:var(--gla);stroke-width:1.5;}
+.glx-bld.is-b{fill:color-mix(in srgb, var(--glb) 22%, var(--paper));stroke:var(--glb);stroke-width:1.5;}
+.glx-roof.is-a{fill:var(--gla);} .glx-roof.is-b{fill:var(--glb);}
+.glx-silo.is-a{fill:color-mix(in srgb, var(--gla) 12%, #B9B4AA);stroke:var(--gla);stroke-width:1.5;} .glx-silo.is-b{fill:color-mix(in srgb, var(--glb) 12%, #B9B4AA);stroke:var(--glb);stroke-width:1.5;}
+:root[data-theme="dark"] .glx-silo.is-a,:root[data-theme="dark"] .glx-silo.is-b{fill:#4A4740;}
+.glx-win{fill:color-mix(in srgb, #F4C542 55%, var(--paper));} :root[data-theme="dark"] .glx-win{fill:#6A5A2A;}
+.glx-door{fill:color-mix(in srgb, #5B4B3A 70%, var(--paper));}
+.glx-pp.is-a circle,.glx-pp.is-a path{fill:var(--gla);} .glx-pp.is-b circle,.glx-pp.is-b path{fill:var(--glb);}
+.glx-sign.is-a{fill:var(--gla);} .glx-sign.is-b{fill:var(--glb);}
+.glx-signt{fill:#fff;font-family:var(--font-ui);font-weight:800;} :root[data-theme="dark"] .glx-signt{fill:#10141a;}
+.glx-name{font-family:var(--font-ui);} .glx-name.is-a{fill:var(--gla);} .glx-name.is-b{fill:var(--glb);}
+.glx-board{fill:var(--white,#fff);stroke:color-mix(in srgb, var(--ink) 35%, transparent);stroke-width:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));}
+:root[data-theme="dark"] .glx-board{fill:#151b22;}
+.glx-post{fill:color-mix(in srgb, #5B4B3A 60%, var(--paper));}
+.glx-grid{stroke:var(--line);stroke-width:1.5;fill:none;}
+.glx-cell{fill:transparent;transition:fill .2s;}
+.glx-cell.is-cmp{fill:color-mix(in srgb, var(--cink) 10%, transparent);}
+.glx-who,.glx-sth,.glx-num,.glx-note,.glx-brt,.glx-nodet{font-family:var(--font-ui);}
+.glx-who.is-a,.glx-sth.is-a,.glx-num.is-a,.glx-brt.is-a{fill:var(--gla);} .glx-who.is-b,.glx-sth.is-b,.glx-num.is-b,.glx-brt.is-b{fill:var(--glb);}
+.glx-num{font-variant-numeric:tabular-nums;}
+.glx-und.is-a{fill:var(--gla);} .glx-und.is-b{fill:var(--glb);}
+.glx-note{fill:var(--muted);}
+.glx-coin{fill:var(--glcoin);stroke:var(--glcoin-e);stroke-width:1;}
+.glx-coin.is-debt{fill:color-mix(in srgb, var(--glx) 55%, var(--paper));stroke:var(--glx);}
+.glx-arr{stroke-width:3.4;fill:none;stroke-linecap:round;} .glx-arr.is-a{stroke:var(--gla);} .glx-arr.is-b{stroke:var(--glb);}
+.glx-ah.is-a{fill:var(--gla);} .glx-ah.is-b{fill:var(--glb);}
+.glx-pill rect{stroke-width:1.5;} .glx-pill text{font-family:var(--font-ui);}
+.glx-gain.is-a rect{fill:var(--gla);stroke:var(--gla);} .glx-gain.is-b rect{fill:var(--glb);stroke:var(--glb);} .glx-gain text{fill:#fff;}
+:root[data-theme="dark"] .glx-gain text{fill:#10141a;}
+.glx-nash{fill:color-mix(in srgb, var(--gln) 10%, transparent);stroke:var(--gln);stroke-width:3;}
+.glx-np rect{fill:var(--gln);stroke:var(--gln);} .glx-np text{fill:#fff;} :root[data-theme="dark"] .glx-np text{fill:#0d1a12;}
+.glx-jr{fill:none;stroke:var(--glj);stroke-width:2.5;}
+.glx-jp rect{fill:var(--glj);stroke:var(--glj);} .glx-jp text{fill:#fff;} :root[data-theme="dark"] .glx-jp text{fill:#160d25;}
+.glx-selr{fill:none;stroke:var(--glx);stroke-width:2.5;}
+.glx-endr{fill:none;stroke:var(--glj);stroke-width:2.5;}
+.glx-deal rect{fill:var(--white,#fff);stroke:var(--ink);} .glx-deal text{fill:var(--ink);} :root[data-theme="dark"] .glx-deal rect{fill:#151b22;}
+.glx-node.is-a{fill:var(--gla);} .glx-node.is-b{fill:var(--glb);} .glx-nodet{fill:#fff;} :root[data-theme="dark"] .glx-nodet{fill:#10141a;}
+.glx-br2{stroke-width:3;stroke-linecap:round;fill:none;transition:opacity .25s, stroke-width .25s;} .glx-br2.is-a{stroke:var(--gla);} .glx-br2.is-b{stroke:var(--glb);}
+.glx-br2.is-on{stroke-width:5.5;} .glx-br2.is-off{opacity:.22;} .glx-br2.is-dim{opacity:.5;}
+.glx-brl{fill:var(--paper);stroke:var(--line);stroke-width:1;} .glx-brl.is-off{opacity:.4;}
+.glx-brt.is-off{opacity:.45;}
+.glx-leaf{fill:var(--white,#fff);stroke:var(--line);stroke-width:1.5;transition:opacity .25s;} :root[data-theme="dark"] .glx-leaf{fill:#151b22;}
+.glx-leaf.is-off{opacity:.45;} .glx-leaf.is-end{stroke:var(--gln);stroke-width:3;}
+.glx-num.is-off{opacity:.45;}
+@media (prefers-reduced-motion:reduce){.glx-br2,.glx-leaf,.glx-cell{transition:none;}}
+.glx-pk{position:absolute;display:flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.glx-pk[hidden]{display:none;}
+.glx-pk select{min-height:44px;max-width:220px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);}
+.glx-pk select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.glx-pk.is-ph .glx-pk-l{display:none;} .glx-pk.is-ph select{max-width:200px;font-size:12.5px;}
+.glx-btn,.glx-seg button{position:absolute;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 13px var(--font-ui);cursor:pointer;}
+.glx-btn[hidden],.glx-seg[hidden]{display:none;}
+.glx-br{white-space:normal;line-height:1.15;padding:4px 10px;}
+.glx-br.is-a{color:var(--gla);border-color:color-mix(in srgb, var(--gla) 45%, var(--line));} .glx-br.is-b{color:var(--glb);border-color:color-mix(in srgb, var(--glb) 45%, var(--line));}
+.glx-br.is-a[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gla);background:color-mix(in srgb, var(--gla) 10%, var(--white));}
+.glx-br.is-b[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--glb);background:color-mix(in srgb, var(--glb) 10%, var(--white));}
+.glx-joint{color:var(--glj);} .glx-joint[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--glj);background:color-mix(in srgb, var(--glj) 10%, var(--white));}
+.glx-solve.is-main{background:var(--cink);border-color:var(--cink);color:var(--white,#fff);} :root[data-theme="dark"] .glx-solve.is-main{color:#1a0e18;}
+.glx-seg{position:absolute;display:flex;gap:6px;align-items:center;}
+.glx-seg-l{font:800 13px var(--font-ui);color:var(--muted);}
+.glx-seg button{position:relative;white-space:nowrap;}
+.glx-seg button[aria-pressed="true"]{border-color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);background:var(--ctint);color:var(--cink);}
+.glx-btn:focus-visible,.glx-seg button:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.glx-btn.is-ph,.glx-seg.is-ph button{padding:0 10px;font-size:12.5px;}
+.glx-br.is-ph{padding:2px 8px;}
+.glx .tk2-cz.is-a{--cz:var(--gla);--cz-ink:var(--gla);} .glx .tk2-cz.is-b{--cz:var(--glb);--cz-ink:var(--glb);}
+.glx .tk2-cz.is-n{--cz:var(--gln);--cz-ink:var(--gln);} .glx .tk2-cz.is-j{--cz:var(--glj);--cz-ink:var(--glj);}
+.glx .tk2-cz.is-x{--cz:var(--glx);--cz-ink:var(--glx);} .glx .tk2-cz.is-muted{--cz:var(--line);--cz-ink:var(--muted);}
+.glx-lines{min-height:56px;}
+/* Test yourself: the figure (matrix and, for a first mover, the tree) */
+.gl-qfig{--gla:#1F5FB8;--glb:#B4560E;} :root[data-theme="dark"] .gl-qfig{--gla:#86B6F5;--glb:#F3A866;}
+.gl-qtree{max-width:680px;margin:0 auto;width:100%;}
+.glq-tree{display:block;width:100%;height:auto;}
+.glq-br{stroke-width:2.5;fill:none;} .glq-br.is-a{stroke:var(--gla);} .glq-br.is-b{stroke:var(--glb);}
+.glq-bt{font:700 15px var(--font-ui);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;}
+.glq-node.is-a{fill:var(--gla);} .glq-node.is-b{fill:var(--glb);} .glq-nt{font:800 15px var(--font-ui);fill:#fff;} :root[data-theme="dark"] .glq-nt{fill:#10141a;}
+.glq-v{font:800 17px var(--font-ui);} .glq-v.is-a{fill:var(--gla);} .glq-v.is-b{fill:var(--glb);}
+.glq-key{margin:0;text-align:center;font:700 12.5px var(--font-ui);color:var(--muted);} .glq-key .is-a{color:var(--gla);} .glq-key .is-b{color:var(--glb);}
+.gl-qmx .mic-mx-b,.gl-qmx .mic-mx-st.is-b,.gl-qmx .mic-mx-pl.is-b{color:var(--glb);}
 .gl-qcap{max-width:36em;margin:0 auto;text-align:center;font:600 14px/1.4 var(--font-ui) !important;}
 .gl-qfig{display:flex;flex-direction:column;gap:8px;justify-content:center;}
 .gl-qmx{display:flex;flex-direction:column;justify-content:center;}
@@ -34,66 +100,15 @@
 .gl-qnote li{padding:4px 10px;border-radius:999px;font:700 12.5px var(--font-ui);background:var(--ctint);color:var(--cink);}
 .gl-qnote li.is-shown{background:var(--track,#eee);color:var(--muted);}
 .gl-qnote:empty{display:none;}
-@media (max-width:420px){
-  .gl-mx .mic-mx-cell{min-width:86px;}
-  .gl-mx .mic-mx{font-size:14px;border-spacing:3px;}
-  .gl-story{font-size:13px;}
-}
-@media (prefers-reduced-motion:reduce){ .gl-mx .mic-mx-cell{transition:none;} }
-@media (min-width:1000px){
-  .gl-mx .mic-mx,.gl-qmx .mic-mx{font-size:18px;border-spacing:6px;}
   .gl-qmx .mic-mx-cell{min-width:120px;}
   .gl-qmx .mic-mx-btn{min-height:72px;}
   .gl-qmx .mic-mx-cell:not(:has(button)){padding:22px 16px;}
-  .gl-mx .mic-mx-cell{min-width:140px;}
-  .gl-mx .mic-mx-btn{min-height:84px;}
-  .gl-mx .mic-mx-st{font-size:15px;}
-  .gl-mx .mic-mx-pl{font-size:13px;}
-  .gl-story{font-size:15px;}
-}
-/* The matrix as the main thing, with each firm's switch drawn as an arrow (tools review 2026-11-10):
-   the row firm (first payoff) in the course color, the column firm (second payoff) in blue. */
 .gl-fig,.gl-qfig{--gl-a:var(--cink);--gl-b:#2563B8;}
 :root[data-theme="dark"] .gl-fig,:root[data-theme="dark"] .gl-qfig{--gl-b:#7FB2F5;}
-.gl-mx{position:relative;width:auto;max-width:100%;}
-.gl-mx .mic-mx-b,.gl-mx .mic-mx-st.is-b,.gl-mx .mic-mx-pl.is-b{color:var(--gl-b);}
-.gl-arrows{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;}
-.gl-arr{fill:none;stroke-width:4.5;stroke-linecap:round;opacity:.85;}
-.gl-arr0{stroke:var(--gl-a);} .gl-arr1{stroke:var(--gl-b);}
-.gl-arr.is-hot{stroke-width:6;opacity:1;}
-.gl-ah0{fill:var(--gl-a);} .gl-ah1{fill:var(--gl-b);}
-.gl-mx .gl-stay{box-shadow:inset 0 0 0 3px var(--good-text,#1F6E3E);}
-.gl-key{margin:0;max-width:100%;flex-shrink:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font:700 13px var(--font-ui);color:var(--ink);min-height:1.2em;}
-.gl-key:empty{display:none;}
-.gl-k::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:currentColor;}
-.gl-k0{color:var(--gl-a);} .gl-k1{color:var(--gl-b);}
-.gl-kn{color:var(--good-text,#1F6E3E);}
-.gl-kn::before{width:12px;height:12px;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 2.5px currentColor;vertical-align:-1px;}
-.gl-mx .gl-tag{bottom:6px;}
-/* size: the stage is the matrix */
-.ls-root .mic-ls-stage .gl-mx .mic-mx{font-size:30px;border-spacing:8px;}
-.ls-root .mic-ls-stage .gl-mx .mic-mx-cell{min-width:200px;}
-.ls-root .mic-ls-stage .gl-mx .mic-mx-btn{min-height:128px;padding:12px 10px 26px;}
-.ls-root .mic-ls-stage .gl-mx .mic-mx-st{font-size:17px;max-width:9em;}
-.ls-root .mic-ls-stage .gl-mx .mic-mx-pl{font-size:15px;}
-.ls-root .mic-ls-stage .gl-mx .mic-mx-cap{font-size:13.5px;}
-.ls-root .mic-ls-stage .gl-mx .gl-tag{font-size:12.5px;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .mic-mx{font-size:20px;border-spacing:4px;}
-.ls-root.ls-phone .gl-key{font-size:12px;gap:2px 12px;}
-.ls-root.ls-phone .gl-fig{gap:6px;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .mic-mx-cell{min-width:118px;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .mic-mx-btn{min-height:84px;padding:8px 20px 22px 2px;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .mic-mx-st{font-size:14px;max-width:5.5em;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .mic-mx-pl{font-size:13px;}
-.ls-root.ls-phone .mic-ls-stage .gl-mx .gl-tag{font-size:10.5px;}
-@media (prefers-reduced-motion:reduce){ .gl-arr{transition:none;} }
-.gl-mx .gl-tag.is-to{bottom:auto;top:6px;}
-.gl-show-l{margin:6px 0 -2px;font:700 12.5px var(--font-ui);color:var(--muted);}
-/* The first-run halo rings one cell, square like the cell (pass 2: a pill-shaped ring round the whole matrix cut through its labels). */
-.ls-halo{border-radius:16px !important;}
-
-/* Pass 3: Beta Jet in teal with no underline (blue and underlined, its payoffs and headers read as links).
-   Order still tells the players apart without colour: Alpha Air first, Beta Jet second, as the caption says. */
 .gl-fig,.gl-qfig{--gl-b:#0E7268;}
 :root[data-theme="dark"] .gl-fig,:root[data-theme="dark"] .gl-qfig{--gl-b:#5FCDBE;}
-.gl-mx .mic-mx-b,.gl-mx .mic-mx-st.is-b,.gl-mx .mic-mx-pl.is-b{text-decoration:none;}
+.glx .tk2-badge{right:auto;left:calc(50% - 11px);top:4px;width:22px;height:22px;}
+.glx-scene.is-used .tk2-badge{display:none;}
+.glx-tend{font:800 12px var(--font-ui);fill:var(--muted);}
+.gl-qfig .mic-mx-b,.gl-qfig .mic-mx-pl.is-b,.gl-qfig .mic-mx-st.is-b{text-decoration:none;color:var(--glb);}
+.gl-qtree .glq-tree{max-width:none;}
