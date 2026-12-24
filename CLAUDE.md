@@ -284,6 +284,10 @@ or the deploy fails.
 `docs/site-health.md` is the status file: why Google indexes slowly, the sitemap rules (no Premium stubs, `<lastmod>`
 from page text in `scripts/sitemap-dates.json`), cache headers, plan limits and the owner's open steps.
 
+## Free Anki decks (2026-12-24)
+
+`docs/anki-decks.md` is the status file: the decks in `anki/`, `scripts/anki/build.py` and `pages.py`, and when to rerun them.
+
 ## Study reminders
 
 `docs/reminders.md` is the status file for who is offered reminders (every course's score card, the all-course due

@@ -236,7 +236,8 @@
      Read once, reported only if known, stripped from the address bar.
      Video links carry their own tag, <platform>-<topic> (tt-sn2, yt-nremt-cardiac),
      so Umami can tell which TikTok or YouTube video a visit came from. */
-  var REFS = { push: 1, email: 1, share: 1 };
+  // pin: Pinterest pins; anki: the link on every card of the free decks (docs/anki-decks.md).
+  var REFS = { push: 1, email: 1, share: 1, pin: 1, anki: 1 };
   var VIDEO_REF = /^(tt|yt|ig)-[a-z0-9-]{1,40}$/;
   var landedRef = takeRef();
 
