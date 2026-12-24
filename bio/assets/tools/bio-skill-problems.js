@@ -1403,7 +1403,7 @@
        findk  a measured dN/dt back to the carrying capacity
        factor deaths at three densities: density-dependent or density-independent, read from the data */
   var POP_DO = ['Growing, and speeding up', 'Growing, but slowing down', 'Shrinking toward K'];
-  var POP_MOVE = ['A larger population', 'A smaller population'];
+  var POP_MOVE = ['A slightly larger population', 'A slightly smaller population'];
   var POP_TYPE = ['Density-dependent', 'Density-independent'];
   function popN(v){ return Math.round(v).toLocaleString('en-US'); }
   function genPop(r, c){
@@ -1472,8 +1472,8 @@ x.text = '<p>' + v.say + ' Three study areas of the same size hold <b>' + popN(x
       parts = [help(num('pc', 'Per-capita growth rate', pc, 3, pu, '5.A'), 'r<sub>max</sub> × (K − N)/K: the share of K still unused, times r<sub>max</sub>.', [slip(x.r, 'That is r<sub>max</sub>, the rate with nothing in short supply. Multiply it by (K − N)/K.'), slip(x.r * x.N / x.K, 'That uses the share of K already filled, N/K. Use the share still free, (K − N)/K.'), slip(-pc, 'K − N, in that order: above K it is negative.')]),
         help(num('g', 'dN/dt', g, 1, pl + ' ' + pu, '5.A'), 'dN/dt = per-capita rate × N.', [slip(x.r * x.N, 'That is exponential growth. Multiply by (K − N)/K.'), slip(x.r * (x.K - x.N), 'Multiply by N and divide by K as well.'), slip(-g, 'K − N, in that order: above K it is negative.')]),
         help(choice('do', 'What is the population doing right now?', POP_DO, x.N > x.K ? 2 : x.N < x.K / 2 ? 0 : 1, '6.E'), 'dN/dt is largest at N = K/2. Compare N with K/2 = ' + popN(x.K / 2) + ' and with K.')];
-      steps = ['<b>Share of K still free:</b> (K − N)/K = (' + popN(x.K) + ' − ' + popN(x.N) + ') / ' + popN(x.K) + ' = ' + F(left, 3) + '.', '<b>Per-capita rate:</b> ' + F(x.r, 2) + ' × ' + F(left, 3) + ' = <b>' + F(pc, 3) + ' ' + pu + '</b>.',
-        '<b>dN/dt:</b> ' + F(pc, 3) + ' × ' + popN(x.N) + ' = <b>' + F(g, 1) + ' ' + pl + ' ' + pu + '</b>.',
+      steps = ['<b>Share of K still free:</b> (K − N)/K = (' + popN(x.K) + ' − ' + popN(x.N) + ') / ' + popN(x.K) + ' = ' + F(left, 3) + '.', '<b>Per-capita rate:</b> ' + F(x.r, 2) + ' × ' + F(left, 3) + ' = <b>' + F(pc, 4).replace(/0$/, '') + ' ' + pu + '</b>.',
+        '<b>dN/dt:</b> ' + F(pc, 4).replace(/0$/, '') + ' × ' + popN(x.N) + ' = <b>' + F(g, 1) + ' ' + pl + ' ' + pu + '</b>.',
         x.N > x.K ? 'N is above K, so deaths outnumber births and the population shrinks toward K.' : x.N < x.K / 2 ? 'N is below K/2 = ' + popN(x.K / 2) + ', so dN/dt is still rising: growth is speeding up.' : 'N is between K/2 = ' + popN(x.K / 2) + ' and K, so dN/dt is falling: the population still grows, but more slowly.'];
       return { parts: parts, steps: steps };
     }
@@ -1481,7 +1481,7 @@ x.text = '<p>' + v.say + ' Three study areas of the same size hold <b>' + popN(x
       var pk = P.peak(x.r, x.K), low = x.N < pk.N;
       parts = [help(num('nk', 'Population size where dN/dt is largest', pk.N, 0, pl, '5.A', { exact: true }), 'The graph of dN/dt against N is a hump that is zero at 0 and at K. Its top is halfway.', [slip(x.K, 'At K, births equal deaths and dN/dt is 0.')]),
         help(num('gm', 'The largest dN/dt', pk.dNdt, 1, pl + ' ' + pu, '5.A'), 'Put N = K/2 into dN/dt = r<sub>max</sub>N(K − N)/K.', [slip(x.r * x.K / 2, 'That leaves out (K − N)/K, which is ½ at N = K/2.'), slip(x.r * x.K, 'Use N = K/2, then multiply by (K − N)/K = ½.')]),
-        help(choice('mv', 'Which would grow faster (larger dN/dt) than the population does now?', POP_MOVE, low ? 0 : 1, '6.E'), 'Is N below or above K/2 now? Moving toward K/2 raises dN/dt.')];
+        help(choice('mv', 'Which would have a larger dN/dt than the population does now?', POP_MOVE, low ? 0 : 1, '6.E'), 'Is N below or above K/2 now? Moving toward K/2 raises dN/dt.')];
       steps = ['<b>Top of the hump:</b> N = K/2 = ' + popN(x.K) + ' / 2 = <b>' + popN(pk.N) + '</b>.', '<b>dN/dt there:</b> ' + F(x.r, 2) + ' × ' + popN(pk.N) + ' × ½ = <b>' + F(pk.dNdt, 1) + ' ' + pl + ' ' + pu + '</b>.',
         '<b>Now:</b> N = ' + popN(x.N) + ' is ' + (low ? 'below' : 'above') + ' K/2, so dN/dt is only ' + F(P.rate('log', x.r, x.K, x.N), 1) + '. ' + (low ? 'There are few individuals adding young; a larger population would add more in total.' : 'Each individual adds little because resources are short; a smaller population would add more in total.')];
       return { parts: parts, steps: steps };
@@ -1489,7 +1489,7 @@ x.text = '<p>' + v.say + ' Three study areas of the same size hold <b>' + popN(x
     pc = x.g / x.N; var share = pc / x.r;
     parts = [help(num('pc', 'Per-capita growth rate', pc, 3, pu, '5.A'), 'Divide the measured dN/dt by N.', [slip(x.r, 'That is r<sub>max</sub>. Divide the measured growth by N.')]),
       help(num('k', 'Carrying capacity, K', x.K, 0, pl, '5.A'), 'Per-capita rate = r<sub>max</sub>(K − N)/K. Find the share of K still free, then the share already filled, N/K.', [slip(x.N / share, 'That treats N as the free share. N fills the rest: N/K = 1 − (K − N)/K.'), slip(x.N, 'The population is still growing, so K is above N.')])];
-    steps = ['<b>Per-capita rate:</b> ' + x.g.toLocaleString('en-US') + ' / ' + popN(x.N) + ' = <b>' + F(pc, 3) + ' ' + pu + '</b>.', '<b>Share of K still free:</b> ' + F(pc, 3) + ' / ' + F(x.r, 2) + ' = ' + F(share, 2) + ', so N fills ' + F(1 - share, 2) + ' of K.', '<b>K</b> = ' + popN(x.N) + ' / ' + F(1 - share, 2) + ' = <b>' + popN(x.K) + ' ' + pl + '</b>.'];
+    steps = ['<b>Per-capita rate:</b> ' + x.g.toLocaleString('en-US') + ' / ' + popN(x.N) + ' = <b>' + F(pc, 4).replace(/0$/, '') + ' ' + pu + '</b>.', '<b>Share of K still free:</b> ' + F(pc, 4).replace(/0$/, '') + ' / ' + F(x.r, 2) + ' = ' + F(share, 2) + ', so N fills ' + F(1 - share, 2) + ' of K.', '<b>K</b> = ' + popN(x.N) + ' / ' + F(1 - share, 2) + ' = <b>' + popN(x.K) + ' ' + pl + '</b>.'];
     return { parts: parts, steps: steps };
   }
 

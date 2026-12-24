@@ -29,10 +29,19 @@ function check(T) {
   if (V.simpler ? !/is simpler/.test(t) : !V.pattern && !/a good fit/.test(t)) out.push('cause line on the simplest model: ' + t);
   if (V.pattern !== document.querySelectorAll('.rl2-run').length > 0) out.push('runs shaded without a pattern, or a pattern without them');
   const p = F.f(S.x), s = (Math.round(Math.abs(p) * 1000 + 1e-7) / 1000).toFixed(3); if (!lab.some(l => l.includes(s))) out.push('no prediction ' + p + ' in ' + lab.join('|'));
+  const kb = document.querySelector('.rl2 .tk2-dot').getBoundingClientRect(), sb = document.querySelector('.rl2-scene').getBoundingClientRect(); if (Math.abs(kb.left + kb.width / 2 - sb.left - G.sx(S.x) * sb.width / G.W) > 1.5) out.push('the knob is off its line');
+  const ax = [...document.querySelectorAll('.rl2-dyn text')].map(e => +e.textContent.replace('−', '-').replace(/,/g, '')); if (Math.abs(ax[0] - m) > Math.max(0.5, m * 0.02)) out.push('residual axis says ' + ax[0] + ', the largest is ' + m);
   const eq = document.querySelector('.rl2-eq'); if (eq.scrollWidth > eq.clientWidth + 1) out.push('the equation is cut off by ' + (eq.scrollWidth - eq.clientWidth) + ' px at ' + eq.style.fontSize);
   [...document.querySelectorAll('.rl2-m span')].forEach(e => { if (e.scrollWidth > e.parentNode.clientWidth) out.push('model name cut: ' + e.textContent); });
   return out;
 }
 await sweep({ page: '/precalculus/tools/regression-lab.html', root: '.rl2', scene: '.rl2-scene', ready: '.rl2-svg .rl2-dyn *', premium: true,
   labels: '.rl2-labs .rl2-lab', ticks: '.rl2-static text', knob: '.rl2 .tk2-handle:not([hidden]) .tk2-dot', play: '.rl2-m', ref: '.rl2-ref',
-  keys: ['tk2c:apprecalc-regression-lab', 'tk2t:apprecalc-regression-lab', 'tk2h:apprecalc-regression-lab-x'], hook: 'ApPrecalcRegressionLab', states: st, check });
+  keys: ['tk2c:apprecalc-regression-lab', 'tk2t:apprecalc-regression-lab', 'tk2h:apprecalc-regression-lab-x'], hook: 'ApPrecalcRegressionLab', states: st, check,
+  after: async (page, run, fail, ok) => {
+    // Home then End: the knob, its line and the prediction move together (review 2026-12-24)
+    await page.evaluate(() => ApPrecalcRegressionLab.set({ id: 'stopping', kind: 'quadratic', at: 0.5 }));
+    await page.focus('.rl2 .tk2-knob'); await page.keyboard.press('Home'); await page.keyboard.press('End'); await page.waitForTimeout(80);
+    const off = await page.evaluate(() => { const T = ApPrecalcRegressionLab, G = T.G(), k = document.querySelector('.rl2 .tk2-dot').getBoundingClientRect(), s = document.querySelector('.rl2-scene').getBoundingClientRect(); return Math.abs(k.left + k.width / 2 - s.left - G.sx(T.S.x) * s.width / G.W); });
+    ok(); if (off > 1.5) fail('keys', ['the knob is ' + off.toFixed(0) + ' px from its line after End ']);
+  } });

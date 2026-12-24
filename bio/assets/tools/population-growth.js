@@ -215,7 +215,7 @@
         // a doe and more young beside her as each rabbit adds more
         var g = svg.querySelector('.pg2-family'); if(!g) return;
         if(S.tab === 'half'){ g.innerHTML = ''; return; }
-        var k = Math.max(1, Math.round(S.r * 5)), F = Gm.family, s = Gm.phone ? 0.9 : 1.15, o = '<image href="' + ADULT + '" x="-15" y="-16" width="30" height="26" transform="translate(' + F.x + ' ' + n1(F.y) + ') scale(' + s + ')"/>';
+        var k = Math.max(1, Math.round(S.r * 3)), F = Gm.family, s = Gm.phone ? 0.9 : 1.15, o = '<image href="' + ADULT + '" x="-15" y="-16" width="30" height="26" transform="translate(' + F.x + ' ' + n1(F.y) + ') scale(' + s + ')"/>';
         for(var i = 0; i < k; i++) o += '<image href="' + YOUNG + '" x="-15" y="-16" width="30" height="26" transform="translate(' + n1(F.x + 26 * s + i * 14 * s) + ' ' + n1(F.y + 4 * s) + ') scale(' + n1(s * 0.55) + ')"/>';
         g.innerHTML = o;
       }
@@ -227,7 +227,7 @@
         if(tab !== 'half'){
           var y = bk + (B.h - bk) * (Gm.phone ? 0.68 : 0.7), xR = B.w - (Gm.phone ? 26 : 34), x0 = Math.max(Gm.phone ? 128 : 160, B.w * 0.48);
           ctl.r = K.drag(layer, { key: 'apbio-pg-r', label: 'How many each rabbit adds a year with nothing in short supply (r max)', min: 0.1, max: 1, step: 0.05, value: S.r, quiet: tab !== 'exp', chip: false, track: [x0, y, xR, y],
-            valuetext: function(v){ return 'each rabbit adds ' + T.F(v, 2) + ' a year'; }, tag: function(v){ return 'Each adds ' + T.F(v, 2) + ' a year'; }, tagSide: 'up', onInput: function(v){ touch(tab === 'exp' ? 'main' : 'r'); player.stop(); S.r = v; changed(); } });
+            valuetext: function(v){ return 'each rabbit adds ' + T.F(v, 2) + ' a year with nothing in short supply'; }, tag: function(v){ return tab === 'exp' ? 'Each adds ' + T.F(v, 2) + ' a year' : 'With room, each adds ' + T.F(v, 2); }, tagSide: 'up', onInput: function(v){ touch(tab === 'exp' ? 'main' : 'r'); player.stop(); S.r = v; changed(); } });
           ctl.r.el.classList.add('pg2-rk');
         }
         if(tab === 'log'){
@@ -248,7 +248,9 @@
 
       /* ---------------------------------------------------- changes */
       function changed(){ if(ctl.K) ctl.K.value(S.K); S.took = false; if(S.tab !== 'half') S.t[S.tab] = clamp(S.t[S.tab], 0, lastT()); paint(); refSoon(); }
-      function setT(v, playing){ S.t[S.tab] = clamp(Math.round(v * 10) / 10, 0, lastT()); paint(); if(!playing) refSoon(); }
+      /* playing: the clock keeps every fraction of a year (a frame adds less than a model step, so rounding here would stop
+         it); what is drawn is always the model's last step reached */
+      function setT(v, playing){ S.t[S.tab] = clamp(playing ? v : Math.round(v * 10) / 10, 0, lastT()); paint(); if(!playing) refSoon(); }
       function setTab(v){
         if(cue.active()) cue.hide(false); if(tour.active()) tour.stop();
         player.stop(); S.tab = v; S.took = false; head.purpose(EX.purpose[v]); if(v === 'half') S.N = clamp(S.N, 0, S.K * 1.2);
@@ -351,7 +353,7 @@
       function sgn(v, d){ var s = T.F(Math.abs(v), d); return (v < 0 ? '−' : '+') + s; }
       function words(p, isWin, isDry){
         var tab = S.tab, N = int(p.N), g = Math.round(p.dNdt), parts;
-        if(S.took && EX.takeaway[tab] && !S.winter && !S.drought && !(tab === 'log' && S.N0 >= S.K)){ cause.take(EX.takeaway[tab]); return; }
+        if(S.took && EX.takeaway[tab] && !S.winter && !S.drought && !(tab === 'log' && (S.N0 >= S.K / 2 || p.N < p.K * 0.95))){ cause.take(EX.takeaway[tab]); return; }
         if(tab === 'exp') parts = [{ t: N + ' rabbits', role: 'n' }, { t: 'each adds ' + T.F(p.perCap, 2), role: 'pc' }, { t: '+' + int(g) + ' a year, speeding up', role: 'res' }];
         else {
           var level = Math.abs(p.perCap) < 0.005, f = p.N / p.K;
@@ -410,14 +412,14 @@
          are the share of K still free. Animals above K have no place and stand outside. Finding K: the size of the field is
          the question, so only the animals are drawn. After the last part the hump is drawn beside it. */
       function popStage(host, s){
-        var x = s.input, done = s.phase === 'checked', W = Math.max(300, Math.min(760, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 600) - 8)), H = W < 460 ? 270 : 330, fs = W < 460 ? 12 : 13.5, o = [];
+        var x = s.input, done = s.phase === 'checked', W = Math.max(300, Math.min(980, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 600) - 8)), H = W < 460 ? 270 : Math.round(Math.max(330, Math.min(W * 0.56, (window.innerHeight || 800) - 330))), fs = W < 460 ? 12 : 13.5, o = [];
         function t(cls, xx, yy, tx, an){ return '<text class="' + cls + '" x="' + n1(xx) + '" y="' + n1(yy) + '" text-anchor="' + (an || 'middle') + '" style="font-size:' + fs + 'px">' + esc(tx) + '</text>'; }
         function animal(cx, cy, r, cls){ return '<g class="pg2-an ' + (cls || '') + '" transform="translate(' + n1(cx) + ' ' + n1(cy) + ') scale(' + (r / 10).toFixed(2) + ')"><ellipse class="b" cx="-1.4" cy="1" rx="8" ry="5.6"/><circle class="b" cx="6.4" cy="-2.6" r="4"/><circle class="b" cx="4.6" cy="-6.4" r="1.7"/><circle class="b" cx="8.2" cy="-6.4" r="1.7"/><circle class="e" cx="7.6" cy="-3" r=".9"/></g>'; }
         function field(x0, y0, w, h){ return '<rect class="pg2-field" x="' + n1(x0) + '" y="' + n1(y0) + '" width="' + n1(w) + '" height="' + n1(h) + '" rx="10"/>'; }
         o.push('<defs><linearGradient id="pg2-fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pg2-gr0"/><stop offset="1" class="pg2-gr1"/></linearGradient></defs><rect class="pg2-page" x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="12"/>');
         var i, j;
         if(x.ask === 'bd'){
-          var cx = W / 2, cy = H * 0.47, rx = W * 0.2, ry = H * 0.27, R = M.rng(9), nB = Math.max(1, Math.round(x.B / x.N * 24)), nD = Math.max(1, Math.round(x.D / x.N * 24)), ar = W < 460 ? 7 : 9.5;
+          var cx = W / 2, cy = H * 0.47, rx = W * 0.2, ry = H * 0.27, R = M.rng(9), nB = Math.max(1, Math.round(x.B / x.N * 24)), nD = Math.max(1, Math.round(x.D / x.N * 24)), ar = W < 460 ? 7 : Math.max(9.5, H / 34);
           o.push('<ellipse class="pg2-field" cx="' + n1(cx) + '" cy="' + n1(cy) + '" rx="' + n1(rx) + '" ry="' + n1(ry) + '"/>');
           for(i = 0; i < 24; i++){ var a = i * 2.39996, f = Math.sqrt((i + 0.5) / 24) * 0.82; o.push(animal(cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f, ar)); }
           function side(n, x0, cls){ for(var q = 0; q < n; q++) o.push(animal(x0 + ((q % 3) - 1) * ar * 2.4, cy - Math.ceil(n / 3) * ar * 0.95 + Math.floor(q / 3) * ar * 1.95, ar * 0.78, cls)); }
@@ -431,11 +433,11 @@
             var n = Math.round(x.N[i] / per), x0 = gap + i * (w + gap), cols = Math.ceil(Math.sqrt(n * w / h)), rows = Math.ceil(n / cols), dead = Math.round(n * x.S[i] / 100), ord = M.rng(31 + i).shuffle(Array.apply(null, { length: n }).map(function(z, q){ return q; })), gone = {};
             ord.slice(0, dead).forEach(function(q){ gone[q] = 1; });
             o.push(field(x0, top, w, h) + t('pg2-ct', x0 + w / 2, 30, 'ABC'[i] + ': ' + int(x.N[i])) + t('pg2-ct', x0 + w / 2, H - 38, x.S[i] + '% die'));
-            for(j = 0; j < n; j++) o.push(animal(x0 + w * ((j % cols) + 0.5 + (Math.floor(j / cols) % 2 ? 0.12 : -0.12)) / cols, top + h * (Math.floor(j / cols) + 0.5) / rows, W < 460 ? 4.6 : 7, gone[j] ? 'is-dead' : ''));
+            for(j = 0; j < n; j++) o.push(animal(x0 + w * ((j % cols) + 0.5 + (Math.floor(j / cols) % 2 ? 0.12 : -0.12)) / cols, top + h * (Math.floor(j / cols) + 0.5) / rows, W < 460 ? 4.6 : Math.max(7, H / 50), gone[j] ? 'is-dead' : ''));
           }
           o.push(t(done ? 'pg2-ct' : 'pg2-axn', W / 2, H - 13, done ? (x.dep ? 'The share climbs with density' : 'The same share at any density') : 'Gray: died'));
         } else {
-          var both = done && W >= 560, showField = !done || both, fw = both ? W * 0.44 : Math.min(W - 40, 470), over = x.N > x.K;
+          var both = done && W >= 560, showField = !done || both, fw = both ? W * 0.44 : Math.min(W - 40, H * 1.6), over = x.N > x.K;
           if(showField){
             var find = x.ask === 'findk' && !done, C = 8, Rw = 5, xf = both ? 16 : (W - fw) / 2, yf = 46, inW = over ? fw * 0.78 : fw, hf = H - yf - 56, fill = Math.round(x.N / x.K * 40), ar2 = Math.min(inW / C, hf / Rw) * 0.29;
             o.push(field(xf, yf, inW, hf));

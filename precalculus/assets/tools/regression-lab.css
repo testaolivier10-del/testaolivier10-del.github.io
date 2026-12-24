@@ -30,7 +30,7 @@
 .rl2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:-2px;}
 .rl2-scene{position:relative;flex:1 1 auto;min-height:430px;border-radius:16px;overflow:hidden;background:var(--l2-desk);box-shadow:0 2px 4px rgba(40,30,15,.14),0 10px 26px rgba(40,30,15,.12);}
 @media (max-width:1023px){ .rl2-scene{flex:none;height:560px;} }
-@media (max-width:719px){ .rl2-scene{height:548px;border-radius:14px;} .rl2{gap:8px;} .rl2 .tk2-head > :first-child{flex:1 1 100%;} .rl2-opt{flex:1 1 auto;flex-wrap:nowrap;gap:6px;min-width:0;} .rl2-sel{flex:0 1 142px;min-width:0;padding:4px 22px 4px 8px;font-size:13px;} .rl2-opt .rl2-new{white-space:nowrap;padding:0 11px;font-size:13px;} .rl2 .tk2-how{white-space:nowrap;} }
+@media (max-width:719px){ .rl2-scene{height:548px;border-radius:14px;} .rl2{gap:8px;} .rl2 .tk2-head > :first-child{flex:1 1 100%;} .rl2-opt{flex:1 1 auto;flex-wrap:nowrap;gap:6px;min-width:0;} .rl2-sel{flex:0 1 158px;min-width:0;padding:4px 20px 4px 8px;font-size:13px;} .rl2-opt .rl2-new{white-space:nowrap;padding:0 8px;font-size:13px;} .rl2 .tk2-how{white-space:nowrap;} }
 .rl2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
 .rl2-svg.is-fade .rl2-dyn,.rl2-svg.is-fade .rl2-story{animation:rl2-fade .24s ease-out;} @keyframes rl2-fade{from{opacity:.2;}to{opacity:1;}}
 /* the model cards, the main control */
@@ -66,5 +66,5 @@
 .rl2-skin{fill:#D9A27A;stroke:#8E5F3E;stroke-width:1.4;} .rl2-hair{fill:#4A3022;} .rl2-shirt{fill:#EAF1F7;} .rl2-caf{fill:var(--l2-caf);} .rl2-line{fill:none;stroke:#44525F;stroke-width:2.2;} .rl2-cup{fill:#FFFFFF;stroke:#44525F;stroke-width:2;} .rl2-cuph{fill:none;stroke:#44525F;stroke-width:3;}
 .rl2-mon{fill:#2B333C;} .rl2-stand{fill:#4B5661;} .rl2-scr{fill:#F6FAFD;} .rl2-word{fill:#D5DEE6;} .rl2-word.is-on{fill:#2C7A4B;} .rl2-kbd{fill:#E6EBEF;stroke:#8592A0;stroke-width:1.4;} .rl2-key{fill:#FFFFFF;stroke:#B4BFCA;stroke-width:.8;}
 .rl2-dark{fill:#22375A;} .rl2-day{fill:#FFD667;} .rl2-ring{fill:none;stroke:#5A4A2A;stroke-width:3;} .rl2-hr{stroke:#5A4A2A;stroke-width:1.6;opacity:.6;} .rl2-sun{fill:#F29B1D;stroke:#C06F05;stroke-width:1.4;} .rl2-moon{fill:#EFE9CF;}
-:root[data-theme="dark"] .rl2-s0{stop-color:#1B3046;} :root[data-theme="dark"] .rl2-s1{stop-color:#3C566B;} :root[data-theme="dark"] .rl2-hill{fill:#3C5B3B;} :root[data-theme="dark"] .rl2-desk{fill:#6B5234;} :root[data-theme="dark"] .rl2-hr,:root[data-theme="dark"] .rl2-ring{stroke:#D9C68F;}
+:root[data-theme="dark"] .rl2-s0{stop-color:#1B3046;} :root[data-theme="dark"] .rl2-s1{stop-color:#3C566B;} :root[data-theme="dark"] .rl2-hill{fill:#3C5B3B;} :root[data-theme="dark"] .rl2-sun.is-sky{fill:#E9E3C8;stroke:#B9B08A;} :root[data-theme="dark"] .rl2-cloud{fill:#6F859A;} :root[data-theme="dark"] .rl2-leaf{fill:#33603A;} :root[data-theme="dark"] .rl2-desk{fill:#6B5234;} :root[data-theme="dark"] .rl2-hr,:root[data-theme="dark"] .rl2-ring{stroke:#D9C68F;}
 @media (prefers-reduced-motion:reduce){ .rl2-svg.is-fade .rl2-dyn,.rl2-svg.is-fade .rl2-story{animation-duration:.18s;} }

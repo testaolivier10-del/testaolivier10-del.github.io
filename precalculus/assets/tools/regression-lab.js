@@ -109,7 +109,7 @@
       at: function(){ return G ? [G.sx(S.x), G.B] : null; }, dir: function(){ return 0; }, pick: function(x){ return snap(G.ix(x)); },
       keys: function(v, k, sh){ var s = SIT[S.id].step * (sh ? 10 : 1), r = range(); if(k === 'ArrowRight' || k === 'ArrowUp') return snap(S.x + s); if(k === 'ArrowLeft' || k === 'ArrowDown') return snap(S.x - s); if(k === 'Home') return snap(r[0]); if(k === 'End') return snap(r[1]); return null; },
       valuetext: function(){ return 'x = ' + num(S.x) + ' ' + SIT[S.id].xl + ', the model predicts ' + fix3(drawn(S.x)) + ' ' + SIT[S.id].yu; },
-      onStart: function(){ touch('x'); }, onInput: function(v){ S.x = v; touch('x'); draw(); refSoon(); } });
+      onStart: function(){ touch('x'); }, onInput: function(v){ S.x = v; xK.place(); touch('x'); draw(); refSoon(); } });
 
     /* ---------------------------------------------------- the paper: grid, numbers, points, the zero line */
     function drawStatic(){
@@ -119,7 +119,7 @@
       yt.forEach(function(v){ var q = r1(g.sy(v)); o.push('<path class="rl2-grid" d="M' + r1(g.L) + ' ' + q + 'H' + r1(g.R) + '"/><text class="rl2-tk is-y" data-y="' + q + '" x="' + r1(g.L - 7) + '" y="' + r1(q + 4) + '" text-anchor="end">' + num(v) + '</text>'); });
       o.push('<path class="rl2-axis" d="M' + r1(g.L) + ' ' + r1(g.T) + 'V' + r1(g.B) + 'H' + r1(g.R) + 'M' + r1(g.L) + ' ' + r1(g.RT) + 'V' + r1(g.RB) + '"/><path class="rl2-zero" d="M' + r1(g.L) + ' ' + r1((g.RT + g.RB) / 2) + 'H' + r1(g.R) + '"/>');
       o.push('<text class="rl2-tk" x="' + r1(g.L - 7) + '" y="' + r1((g.RT + g.RB) / 2 + 4) + '" text-anchor="end">0</text><text class="rl2-axl" x="' + r1(g.L) + '" y="' + r1(g.RT - 12) + '">Residuals</text>');
-      o.push('<text class="rl2-axl" x="' + r1(g.R) + '" y="' + r1(g.B + 42) + '" text-anchor="end">' + esc(D().x) + '</text>');
+      o.push('<text class="rl2-axl" x="' + r1(g.R) + '" y="' + r1(g.B + 42) + '" text-anchor="end">' + esc(D().x) + '</text><text class="rl2-axl" x="' + r1(g.L + 8) + '" y="' + r1(g.T + 12) + '">' + esc(D().y) + '</text>');
       gS.innerHTML = o.join('');
       var c = svg.querySelector('#rl2-clip rect'); c.setAttribute('x', r1(g.L)); c.setAttribute('y', r1(g.T)); c.setAttribute('width', r1(g.R - g.L)); c.setAttribute('height', r1(g.B - g.T));
       models.style.height = (g.strip - 14) + 'px';
@@ -154,7 +154,8 @@
       var lo = [];
       if(V) lo.push(pill(g.L + textW('Residuals', 12.5) + 10, g.RT - 16, V.pattern ? 'A pattern' : 'No pattern', V.pattern ? 'is-bad' : 'is-good', 'start'));
       gL.innerHTML = lo.join('') + STORYL;
-      eqText(); causeLine(V);
+      if(set) eqText(); else if(eq._k){ eq._k = ''; eq.innerHTML = ''; }   // no equation while the curve is between two models
+      causeLine(V);
       svg.setAttribute('aria-label', words());
     }
     var eqT = 0;
@@ -189,7 +190,7 @@
         o.push(thermo(x0 + w * 0.84, y0 + h * (wide ? 0.36 : 0.3), gy - 4, clamp((v - 40) / 60, 0.03, 1)));
       } else if(id === 'stopping'){
         o.push('<path class="rl2-hill" d="M' + x0 + ' ' + r1(gy - 6) + 'q' + r1(w * 0.25) + ' ' + r1(-h * 0.28) + ' ' + r1(w * 0.5) + ' ' + r1(-h * 0.04) + 't' + r1(w * 0.5) + ' ' + r1(-h * 0.05) + 'V' + bot + 'H' + x0 + 'Z"/><rect class="rl2-road" x="' + x0 + '" y="' + r1(gy - 8) + '" width="' + w + '" height="' + r1(bot - gy + 8) + '"/>');
-        if(wide) o.push('<circle class="rl2-sun" cx="' + r1(x0 + w * 0.76) + '" cy="' + r1(y0 + h * 0.2) + '" r="20"/><path class="rl2-cloud" d="M' + r1(x0 + w * 0.16) + ' ' + r1(y0 + h * 0.3) + 'a13 13 0 0 1 14 -15a17 17 0 0 1 32 2a12 12 0 0 1 8 23h-46a9 9 0 0 1 -8 -10z"/>');
+        if(wide) o.push('<circle class="rl2-sun is-sky" cx="' + r1(x0 + w * 0.76) + '" cy="' + r1(y0 + h * 0.2) + '" r="20"/><path class="rl2-cloud" d="M' + r1(x0 + w * 0.16) + ' ' + r1(y0 + h * 0.3) + 'a13 13 0 0 1 14 -15a17 17 0 0 1 32 2a12 12 0 0 1 8 23h-46a9 9 0 0 1 -8 -10z"/>');
         [0.12, 0.34, 0.62, 0.9].forEach(function(q, n){ var tx = x0 + w * q, th = (wide ? 46 : 24) * (n % 2 ? 0.8 : 1); o.push('<path class="rl2-trunk" d="M' + r1(tx) + ' ' + r1(gy - 6) + 'v' + r1(-th * 0.5) + '"/><ellipse class="rl2-leaf" cx="' + r1(tx) + '" cy="' + r1(gy - 6 - th * 0.75) + '" rx="' + r1(th * 0.34) + '" ry="' + r1(th * 0.45) + '"/>'); });
         // the road from where the brakes went on (left post) to where the car stops: its length is the prediction, 340 ft across
         var a = x0 + 22, e = x0 + w - 22, car = wide ? 78 : 52, stopX = a + (e - a - car) * clamp(v / 340, 0, 1), ry0 = gy + (wide ? 26 : 2), mk = function(q){ return a + (e - a - car) * q / 340; };
@@ -198,7 +199,7 @@
         o.push('<g transform="translate(' + r1(stopX) + ' ' + r1(ry0 + 4) + ') scale(' + car / 62 + ')"><path class="rl2-car" d="M2 -8V-17Q3 -21 9 -22L18 -34Q20 -36 24 -36H41Q45 -36 47 -33L53 -23Q60 -21 60 -15V-8Q60 -5 57 -5H5Q2 -5 2 -8Z"/><path class="rl2-glass" d="M15 -23L22 -32H29V-23ZM32 -23V-32H41L47 -23Z"/><circle class="rl2-tire" cx="15" cy="-5" r="6.5"/><circle class="rl2-tire" cx="47" cy="-5" r="6.5"/><circle class="rl2-hub" cx="15" cy="-5" r="2.6"/><circle class="rl2-hub" cx="47" cy="-5" r="2.6"/><rect x="0" y="-19" width="4" height="5" rx="1" fill="#E23B2E"/></g>');
       } else if(id === 'box'){
         // the folded box to scale: 20 − 2x by 14 − 2x by x, seen from above one corner
-        var c = clamp(S.x, 0.05, 6.9), A = 20 - 2 * c, B = 14 - 2 * c, k = Math.min(w / 34, h / (wide ? 22 : 15)) * (wide ? 0.92 : 0.86), ax = 0.87 * k, ay = 0.42 * k, ox = cx - (A - B) * ax / 2, oy = gy + (wide ? -h * 0.06 : 6), q = function(a1, b1, z){ return r1(ox + (a1 - b1) * ax) + ' ' + r1(oy - (a1 + b1) * ay - z * k); };
+        var c = clamp(S.x, 0.05, 6.9), A = 20 - 2 * c, B = 14 - 2 * c, k = Math.min(w / (wide ? 31 : 34), h / (wide ? 22 : 15)) * (wide ? 0.99 : 0.86), ax = 0.87 * k, ay = 0.42 * k, ox = cx - (A - B) * ax / 2, oy = gy + (wide ? -h * 0.06 : 6), q = function(a1, b1, z){ return r1(ox + (a1 - b1) * ax) + ' ' + r1(oy - (a1 + b1) * ay - z * k); };
         o.push('<rect class="rl2-desk" x="' + x0 + '" y="' + r1(bot - h * 0.5) + '" width="' + w + '" height="' + r1(h * 0.5) + '"/><path class="rl2-bsh" d="M' + q(-0.6, -0.6, -0.3) + 'L' + q(A + 0.8, -0.6, -0.3) + 'L' + q(A + 0.8, B, -0.3) + 'L' + q(-0.6, B, -0.3) + 'Z"/>');
         o.push('<path class="rl2-b1" d="M' + q(A, 0, 0) + 'L' + q(A, B, 0) + 'L' + q(A, B, c) + 'L' + q(A, 0, c) + 'Z"/><path class="rl2-b1" d="M' + q(0, B, 0) + 'L' + q(A, B, 0) + 'L' + q(A, B, c) + 'L' + q(0, B, c) + 'Z"/><path class="rl2-b0" d="M' + q(0, 0, 0) + 'L' + q(A, 0, 0) + 'L' + q(A, B, 0) + 'L' + q(0, B, 0) + 'Z"/><path class="rl2-b2" d="M' + q(0, 0, 0) + 'L' + q(A, 0, 0) + 'L' + q(A, 0, c) + 'L' + q(0, 0, c) + 'Z"/><path class="rl2-b3" d="M' + q(0, 0, 0) + 'L' + q(0, B, 0) + 'L' + q(0, B, c) + 'L' + q(0, 0, c) + 'Z"/>');
       } else if(id === 'caffeine'){
@@ -249,7 +250,7 @@
     var cue = K.cue(layer, { key: 'apprecalc-regression-lab', text: 'Tap another model', side: 'below', at: function(){ if(!G) return [0, 0]; var b = models.querySelector('[data-k="exponential"]').getBoundingClientRect(), s = scene.getBoundingClientRect(), k = s.width / G.W || 1; return [G.wide ? (b.left + b.width / 2 - s.left) / k : G.W * 0.46, G.strip + 26]; } });
     function touch(id){ if(cue.active()) cue.hide(true); if(tour.active()) tour.did(id); }
     var tour = K.tour({ key: 'apprecalc-regression-lab', label: 'Show me how', steps: [
-      { id: 'model', text: 'Tap a model. The curve is the least squares fit, and each colored line is a residual: actual minus predicted.', target: function(){ return models; } },
+      { id: 'model', text: 'Tap a model. The curve is that regression, and each colored line is a residual: actual minus predicted.', target: function(){ return models; } },
       { id: 'res', text: 'The same residuals stand on zero down here. Long runs on one side mean the model has the wrong shape.', target: function(){ var s = scene.getBoundingClientRect(), k = s.width / G.W || 1; return { left: s.left + G.L * k, right: s.left + G.R * k, top: s.top + G.RT * k, bottom: s.top + G.RB * k, width: (G.R - G.L) * k, height: (G.RB - G.RT) * k }; } },
       { id: 'x', text: 'Drag this along the axis to predict. The picture shows what the model says.', target: function(){ return xK.el.querySelector('.tk2-dot'); } },
       { id: 'data', text: 'Pick another situation, or New data to measure this one again.', target: function(){ return sel; } }],

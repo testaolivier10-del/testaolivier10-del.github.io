@@ -95,9 +95,14 @@ test('regression-lab: New data always tells the truth (tools v2)', () => {
       const d = model.fresh(id, s); seen.add(d.ys.join());
       assert.ok(d.seed >= s, id + ': no honest draw near seed ' + s);
       assert.equal(model.pattern(d.xs, model.fit(best, d.xs, d.ys).res).pattern, false, id);
-      // no model with fewer constants leaves scatter too
+      // no model with fewer constants leaves scatter too, nor any model that misses the built-in data
+      const d0 = model.data(id); for (const k of model.MORDER) { const A = model.fit(k, d0.xs, d0.ys), F = model.fit(k, d.xs, d.ys); if (A && F && model.pattern(d0.xs, A.res).pattern) assert.ok(model.pattern(d.xs, F.res).pattern, id + ' ' + k + ' passes on fresh data'); }
       for (const k of model.MORDER) { const F = model.fit(k, d.xs, d.ys); if (F && model.MODELS[k].letters.length < model.MODELS[best].letters.length) assert.ok(model.pattern(d.xs, F.res).pattern, id + ' ' + k); }
     }
     assert.ok(seen.size > 25, id + ': only ' + seen.size + ' different data sets');
   }
+});
+
+test('regression-lab: whole numbers keep their zeros', () => {
+  assert.equal(model.n(169.7, 0), '170'); assert.equal(model.n(-1200.4, 0), '-1200'); assert.equal(model.n(2.5, 3), '2.5');
 });

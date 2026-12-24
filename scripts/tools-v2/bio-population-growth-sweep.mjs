@@ -50,7 +50,15 @@ const T = {
     for (let i = 1; i <= 10; i++) { await page.mouse.move(b[0] - i * o.w * 0.02, b[1]); const a = await page.evaluate(() => __agree().out); if (a.length) { out.push('while the fence is dragged: ' + a[0]); break; } }
     await page.mouse.up();
     if (await page.evaluate(() => __pg.S.K) >= 1000) out.push('dragging the fence did not lower K');
-    return { out, n: 12 };
+    // Watch it really plays, at the screen's own speed (review 2026-12-24: rounding the clock froze it at 60 frames a second)
+    for (const tab of ['exp', 'log']) {
+      const t = await page.evaluate(async tab => { __pg.setTab(tab); __pg.set({ r: 0.5, K: 500, N0: 10, winter: false, drought: false }); __pg.setT(0); __pg.player.start(); await new Promise(r => setTimeout(r, 1500)); const t = __pg.S.t[tab]; __pg.player.stop(); return t; }, tab);
+      if (!(t > 2)) out.push('Watch it reached only year ' + t + ' in 1.5 s on ' + tab);
+    }
+    // the takeaway never claims a level the run did not reach
+    const tk = await page.evaluate(() => { __pg.setTab('log'); __pg.set({ r: 0.1, K: 1000, N0: 10 }); __pg.finish(); return document.querySelector('.pg2 .tk2-cause').textContent; });
+    if (/levels off/.test(tk)) out.push('says it levels off at ' + tk);
+    return { out, n: 15 };
   },
   perf: async page => { await page.evaluate(() => { __pg.setTab('log'); __pg.set({ K: 1000 }); __pg.setT(0); __pg.player.start(); }); await page.waitForTimeout(6500); }
 };
