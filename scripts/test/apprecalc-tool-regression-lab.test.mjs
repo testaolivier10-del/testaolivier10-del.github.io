@@ -86,3 +86,18 @@ test('regression-lab: the validator catches planted mistakes', () => {
     assert.ok(exploreProblems(model).some(e => /QR gives/.test(e)));
   } finally { model.fit = f0; }
 });
+
+test('regression-lab: New data always tells the truth (tools v2)', () => {
+  for (const id of model.DORDER) {
+    const best = model.DATASETS[id].best, seen = new Set();
+    assert.equal(model.simplest(id, model.data(id).xs, model.data(id).ys), best, id);
+    for (let s = 1; s < 4000; s += 97) {
+      const d = model.fresh(id, s); seen.add(d.ys.join());
+      assert.ok(d.seed >= s, id + ': no honest draw near seed ' + s);
+      assert.equal(model.pattern(d.xs, model.fit(best, d.xs, d.ys).res).pattern, false, id);
+      // no model with fewer constants leaves scatter too
+      for (const k of model.MORDER) { const F = model.fit(k, d.xs, d.ys); if (F && model.MODELS[k].letters.length < model.MODELS[best].letters.length) assert.ok(model.pattern(d.xs, F.res).pattern, id + ' ' + k); }
+    }
+    assert.ok(seen.size > 25, id + ': only ' + seen.size + ' different data sets');
+  }
+});

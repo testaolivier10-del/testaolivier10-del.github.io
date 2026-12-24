@@ -1697,3 +1697,5 @@ in each tool's brief.
 | 2026-12-23 | Micro Game lab (recheck fixes) | Cartel drill: a breakdown problem always has a fine below both gains (the no-fine breakdown stays in Explore); no verdict slip reorders the key's own numbers |
 | 2026-12-24 | All economics tools, five Env Sci and Human Geography tools | Redrawn with one shared art library (`docs/econ-art.md`); economics, numbers and grading unchanged |
 | 2026-12-24 | Reagent roadmap | The last band is titled "Aromatic" on the map, because "On a benzene ring" was cut off |
+| 2026-12-24 | AP Biology Population growth | Rebuilt: a meadow of rabbits, three tabs; event years, run length and time step sliders removed from Explore; five kinds of endless practice added |
+| 2026-12-24 | AP Precalculus Regression lab | Rebuilt: seven model cards as the main control, New data button added, prediction slider replaced by a knob on the axis |

@@ -29,13 +29,16 @@
   function tw(t, fs, wt){ if(!MC) MC = document.createElement('canvas').getContext('2d'); if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(String(t)).width; }
   var PER = 10, POOL = 130, KMAX = 1000, YTOP = 1200, STOP = 1000, WINTER = 14, DROUGHT = 20, END = { exp: 20, log: 30 };
 
-  function rabbit(id){
-    return '<symbol id="pg2-rab-' + id + '" viewBox="-15 -16 30 26" overflow="visible"><ellipse class="pg2-sh" cx="0" cy="8.6" rx="12" ry="2"/>' +
-      '<circle class="pg2-tail" cx="-11.6" cy="1.6" r="3"/><ellipse class="pg2-fur" cx="3" cy="3.2" rx="7" ry="4.8"/><ellipse class="pg2-fur" cx="-4" cy="1.8" rx="8.2" ry="6.6"/>' +
-      '<path class="pg2-haunch" d="M-9 6.4a5.6 5.6 0 0 1 9.4-4.2"/><ellipse class="pg2-foot" cx="-4" cy="8" rx="4.6" ry="1.5"/><ellipse class="pg2-foot" cx="7" cy="8" rx="3" ry="1.3"/>' +
-      '<ellipse class="pg2-fur" cx="6.2" cy="-9.4" rx="1.9" ry="5.4" transform="rotate(-20 6.2 -9.4)"/><ellipse class="pg2-fur" cx="9" cy="-9.8" rx="1.9" ry="5.4" transform="rotate(4 9 -9.8)"/><ellipse class="pg2-ear" cx="9" cy="-9.6" rx=".8" ry="3.8" transform="rotate(4 9 -9.6)"/>' +
-      '<circle class="pg2-fur" cx="9" cy="-2.2" r="4.4"/><circle class="pg2-eye" cx="10.4" cy="-3" r=".95"/><circle class="pg2-nose" cx="13.2" cy="-1.6" r=".7"/></symbol>';
+  /* the rabbit, one cached picture (a data URI) shared by every rabbit drawn: a hundred of them repaint cheaply */
+  function sprite(fur, edge){
+    var f = ' fill="' + fur + '" stroke="' + edge + '" stroke-width=".7"';
+    return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -16 30 26" width="90" height="78"><ellipse cx="0" cy="8.3" rx="12" ry="1.6" fill="#17300B" opacity=".25"/>' +
+      '<circle cx="-11.6" cy="1.6" r="2.9" fill="#FFFDF8" stroke="#D8CDBB" stroke-width=".5"/><ellipse' + f + ' cx="3" cy="3.2" rx="7" ry="4.8"/><ellipse' + f + ' cx="-4" cy="1.8" rx="7.8" ry="6.4"/>' +
+      '<path d="M-9 6.4a5.6 5.6 0 0 1 9.4-4.2" fill="none" stroke="' + edge + '" stroke-width=".9" opacity=".7"/><ellipse' + f + ' cx="-4" cy="8" rx="4.6" ry="1.5"/><ellipse' + f + ' cx="7" cy="8" rx="3" ry="1.3"/>' +
+      '<ellipse' + f + ' cx="6.2" cy="-9.4" rx="1.9" ry="5.4" transform="rotate(-20 6.2 -9.4)"/><ellipse' + f + ' cx="9" cy="-9.8" rx="1.9" ry="5.4" transform="rotate(4 9 -9.8)"/><ellipse cx="9" cy="-9.6" rx=".8" ry="3.8" transform="rotate(4 9 -9.6)" fill="#F0B9A6"/>' +
+      '<circle' + f + ' cx="9" cy="-2.2" r="4.4"/><circle cx="10.4" cy="-3" r=".95" fill="#1E1510"/><circle cx="13.2" cy="-1.6" r=".7" fill="#7A3E34"/></svg>');
   }
+  var ADULT = sprite('#A9774A', '#7C5230'), YOUNG = sprite('#E2A94F', '#A8741E');
 
   function boot(){
     var K = window.LevlKit2;
@@ -65,7 +68,12 @@
       stage.appendChild(head.el);
       var scene = document.createElement('div'); scene.className = 'pg2-scene';
       var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'pg2-svg'); svg.setAttribute('role', 'img'); svg.setAttribute('data-ls-text', 'keep');
-      scene.appendChild(svg); stage.appendChild(scene);
+      scene.appendChild(svg);
+      // the animals (and the snow and the signs) are their own svg over the land, for the same reason
+      var svgA = document.createElementNS(NS, 'svg'); svgA.setAttribute('class', 'pg2-svg pg2-gsvg'); svgA.setAttribute('aria-hidden', 'true'); svgA.setAttribute('data-ls-text', 'keep'); scene.appendChild(svgA);
+      // the graph is its own svg: a moving cursor never repaints the meadow, and a hopping rabbit never repaints the graph
+      var svg2 = document.createElementNS(NS, 'svg'); svg2.setAttribute('class', 'pg2-svg pg2-gsvg'); svg2.setAttribute('aria-hidden', 'true'); svg2.setAttribute('data-ls-text', 'keep');
+      scene.appendChild(svg2); stage.appendChild(scene);
       var layer = K.layer(scene);
       var timeRow = document.createElement('div'); timeRow.className = 'pg2-time';
       // one time bar per tab (20 years, 30 years): a bar's length is fixed when it is made
@@ -112,17 +120,19 @@
       function fenceAt(k, y){ return fenceX(k) + Gm.slant * (2 * (y - Gm.hz) / (Gm.bank - Gm.hz) - 1); }
 
       function el(tag, cls){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); return e; }
-      var gScene, gRabs, gSigns, gCard, grass, dry, snow, tufts, rabs = [], ctl = {};
+      var gScene, gRabs, gSigns, gCard, grass, dry, snow, tuftG, rabs = [], ctl = {};
       function drawStatic(){
-        var W = Math.max(300, Math.round(scene.clientWidth || 600)), H = Math.max(300, Math.round(scene.clientHeight || 480));
+        lastSet = {}; var W = Math.max(300, Math.round(scene.clientWidth || 600)), H = Math.max(300, Math.round(scene.clientHeight || 480));
         Gm = geometry(W, H); cardKey = ''; drawnN = -1;
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        svg.innerHTML = '<defs>' + rabbit('e') + '<linearGradient id="pg2-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pg2-sky0"/><stop offset="1" class="pg2-sky1"/></linearGradient>' +
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg2.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svgA.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.innerHTML = '<defs><linearGradient id="pg2-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pg2-sky0"/><stop offset="1" class="pg2-sky1"/></linearGradient>' +
           '<linearGradient id="pg2-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pg2-gr0"/><stop offset="1" class="pg2-gr1"/></linearGradient>' +
           '<linearGradient id="pg2-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pg2-soil0"/><stop offset="1" class="pg2-soil1"/></linearGradient>' +
-          '<clipPath id="pg2-land"><rect x="' + Gm.B.x + '" y="0" width="' + Gm.B.w + '" height="' + Gm.B.h + '"/></clipPath><clipPath id="pg2-past"><path/></clipPath><clipPath id="pg2-gone"><rect/></clipPath><clipPath id="pg2-plot"><rect x="' + n1(Gm.P.x) + '" y="' + n1(Gm.P.y - 1) + '" width="' + n1(Gm.P.w + 1) + '" height="' + n1(Gm.P.h + 2) + '"/></clipPath></defs>' +
-          '<g class="pg2-land" clip-path="url(#pg2-land)"></g><g class="pg2-rabs"></g><g class="pg2-fence"></g><g class="pg2-snowing"></g><g class="pg2-front"></g><g class="pg2-signs"></g><g class="pg2-card"></g>';
-        gScene = svg.querySelector('.pg2-land'); gRabs = svg.querySelector('.pg2-rabs'); gSigns = svg.querySelector('.pg2-signs'); gCard = svg.querySelector('.pg2-card');
+          '<clipPath id="pg2-land"><rect x="' + Gm.B.x + '" y="0" width="' + Gm.B.w + '" height="' + Gm.B.h + '"/></clipPath><clipPath id="pg2-past"><path/></clipPath></defs>' +
+          '<g class="pg2-land" clip-path="url(#pg2-land)"></g><g class="pg2-fence"></g><g class="pg2-front"></g>';
+        svgA.innerHTML = '<g class="pg2-rabs"></g><g class="pg2-snowing"></g><g class="pg2-signs"></g>';
+        svg2.innerHTML = '<defs><clipPath id="pg2-gone"><rect/></clipPath><clipPath id="pg2-plot"><rect x="' + n1(Gm.P.x) + '" y="' + n1(Gm.P.y - 1) + '" width="' + n1(Gm.P.w + 1) + '" height="' + n1(Gm.P.h + 2) + '"/></clipPath>' + '</defs><g class="pg2-card"></g>';
+        gScene = svg.querySelector('.pg2-land'); gRabs = svgA.querySelector('.pg2-rabs'); gSigns = svgA.querySelector('.pg2-signs'); gCard = svg2.querySelector('.pg2-card');
         drawLand(); makeRabbits(); controls(); placeFence(); paint(true);
       }
       function drawLand(){
@@ -142,15 +152,15 @@
         var nT = Gm.phone ? 60 : 110;
         for(i = 0; i < nT; i++){
           var u = (0.5 + i * 0.7548776662) % 1, v = (0.5 + i * 0.5698402910) % 1, sc = 0.7 + v * 0.7; x = 6 + u * (B.w - 12); y = hz + 14 + v * (bk - hz - 14);
-          o.push('<path class="pg2-tuft" transform="translate(' + n1(x) + ' ' + n1(y) + ') scale(' + n1(sc) + ')" d="M-3.6 0Q-5 -6 -6.4 -8Q-3 -6 -1.6 0ZM-1.6 0Q-1 -8 0 -12Q1.2 -7 1.4 0ZM1.2 0Q3 -6 6.4 -9Q5 -4 3.6 0Z' + (i % 9 === 0 ? '" data-fl="1' : '') + '"/>');
+          o.push('<path class="pg2-tuft" transform="translate(' + n1(x) + ' ' + n1(y) + ') scale(' + n1(sc) + ')" d="M-3.6 0Q-5 -6 -6.4 -8Q-3 -6 -1.6 0ZM-1.6 0Q-1 -8 0 -12Q1.2 -7 1.4 0ZM1.2 0Q3 -6 6.4 -9Q5 -4 3.6 0Z' + '"/>');
           if(i % 9 === 0) o.push('<circle class="pg2-flower" cx="' + n1(x + 7) + '" cy="' + n1(y - 8 * sc) + '" r="' + n1(1.8 * sc) + '"/>');
         }
         o.push('</g><rect class="pg2-snow" x="' + B.x + '" y="' + hz + '" width="' + B.w + '" height="' + (B.h - hz) + '"/></g>');
         gScene.innerHTML = o.join('');
-        grass = gScene.querySelector('.pg2-bare'); dry = gScene.querySelector('.pg2-dry'); snow = gScene.querySelector('.pg2-snow'); tufts = gScene.querySelectorAll('.pg2-tuft');
+        grass = gScene.querySelector('.pg2-bare'); dry = gScene.querySelector('.pg2-dry'); snow = gScene.querySelector('.pg2-snow'); tuftG = gScene.querySelector('.pg2-tufts');
         // falling snow (shown in the winter's year)
         var f = ''; for(i = 0; i < 46; i++) f += '<circle cx="' + n1(((i * 0.7549) % 1) * B.w) + '" cy="' + n1(((i * 0.5698) % 1) * bk) + '" r="' + n1(1.4 + (i % 3) * 0.7) + '"/>';
-        svg.querySelector('.pg2-snowing').innerHTML = f;
+        svgA.querySelector('.pg2-snowing').innerHTML = f;
         // the near bank: a doe and her young beside "how many each rabbit adds"
         var bankH = B.h - bk, out = '<path class="pg2-bank" d="M0 ' + (bk + 5) + 'Q' + n1(B.w * 0.25) + ' ' + (bk - 3) + ' ' + n1(B.w * 0.5) + ' ' + (bk + 3) + 'T' + B.w + ' ' + bk + 'V' + B.h + 'H0Z"/>';
         out += '<g class="pg2-family"></g>';
@@ -162,8 +172,8 @@
         gRabs.textContent = ''; rabs = [];
         var ord = [];
         for(var i = 0; i < POOL + 30; i++){
-          var g = el('g', 'pg2-r'), u = el('use');
-          u.setAttribute('href', '#pg2-rab-e'); u.setAttribute('x', -15); u.setAttribute('y', -16); u.setAttribute('width', 30); u.setAttribute('height', 26);
+          var g = el('g', 'pg2-r'), u = el('image');
+          u.setAttribute('href', ADULT); u.setAttribute('x', -15); u.setAttribute('y', -16); u.setAttribute('width', 30); u.setAttribute('height', 26);
           g.appendChild(u);
           rabs.push({ g: g, u: u, a: (0.31 + i * 0.7548776662) % 1, b: (0.17 + i * 0.5698402910) % 1, flip: (i * 7) % 5 < 2, on: false, kit: false });
           ord.push(rabs[i]);
@@ -171,7 +181,7 @@
         ord.sort(function(p, q){ return p.b - q.b; }).forEach(function(p){ gRabs.appendChild(p.g); });
       }
       function placeRabbits(){
-        var y0 = Gm.hz + 17, y1 = Gm.bank - 8, s0 = Gm.phone ? 0.62 : 0.86;
+        var y0 = Gm.hz + 17, y1 = Gm.bank - 8, s0 = Gm.phone ? 0.62 : clamp(Math.min(Gm.B.w / 620, Gm.B.h / 440), 0.95, 1.7) * 0.9;   // bigger rabbits on a bigger meadow
         rabs.forEach(function(p){
           var y = y0 + p.b * (y1 - y0), xr = S.tab === 'exp' ? Gm.B.w - 14 : fenceAt(S.K, y) - 13, s = s0 * (0.82 + 0.36 * p.b), x = 12 + p.a * (xr - 12);
           p.x = x; p.y = y;
@@ -186,7 +196,7 @@
         rabs.forEach(function(p, i){
           var on = i < n + kits, kit = on && i >= n;
           if(on !== p.on){ p.on = on; p.g.classList.toggle('is-on', on); }
-          if(kit !== p.kit){ p.kit = kit; p.g.classList.toggle('is-kit', kit); }
+          if(kit !== p.kit){ p.kit = kit; p.g.classList.toggle('is-kit', kit); p.u.setAttribute('href', kit ? YOUNG : ADULT); }
         });
       }
       function placeFence(){
@@ -205,8 +215,8 @@
         // a doe and more young beside her as each rabbit adds more
         var g = svg.querySelector('.pg2-family'); if(!g) return;
         if(S.tab === 'half'){ g.innerHTML = ''; return; }
-        var k = Math.max(1, Math.round(S.r * 5)), F = Gm.family, s = Gm.phone ? 0.9 : 1.15, o = '<use href="#pg2-rab-e" x="-15" y="-16" width="30" height="26" transform="translate(' + F.x + ' ' + n1(F.y) + ') scale(' + s + ')"/>';
-        for(var i = 0; i < k; i++) o += '<use class="is-kit" href="#pg2-rab-e" x="-15" y="-16" width="30" height="26" transform="translate(' + n1(F.x + 26 * s + i * 14 * s) + ' ' + n1(F.y + 4 * s) + ') scale(' + n1(s * 0.55) + ')"/>';
+        var k = Math.max(1, Math.round(S.r * 5)), F = Gm.family, s = Gm.phone ? 0.9 : 1.15, o = '<image href="' + ADULT + '" x="-15" y="-16" width="30" height="26" transform="translate(' + F.x + ' ' + n1(F.y) + ') scale(' + s + ')"/>';
+        for(var i = 0; i < k; i++) o += '<image href="' + YOUNG + '" x="-15" y="-16" width="30" height="26" transform="translate(' + n1(F.x + 26 * s + i * 14 * s) + ' ' + n1(F.y + 4 * s) + ') scale(' + n1(s * 0.55) + ')"/>';
         g.innerHTML = o;
       }
 
@@ -249,18 +259,20 @@
       }
 
       /* ---------------------------------------------------- paint: one moment, read from the model */
+      var lastSet = {};
+      function once(key, v, fn){ if(lastSet[key] !== v){ lastSet[key] = v; fn(v); } }   // a frame only touches what changed
       function drawnCount(N){ return N <= 0 ? 0 : Math.max(1, Math.round(N / PER)); }
       function paint(){
         if(!Gm) return;
         var p = cur(), tab = S.tab, t = p.t, room = tab === 'exp' ? 1 : clamp((p.K - p.N) / p.K, 0, 1);
         showRabbits(drawnCount(p.N), tab === 'half' && p.dNdt > 0 ? Math.round(p.dNdt / PER) : 0);
-        grass.style.opacity = ((1 - room) * 0.78).toFixed(3);
-        var gs = (0.28 + 0.72 * room).toFixed(2); svg.style.setProperty('--pg-g', gs);
+        once('bare', (Math.round((1 - room) * 14) / 14 * 0.78).toFixed(3), function(v){ grass.style.opacity = v; });
+        once('tuft', (0.28 + 0.72 * Math.round(room * 14) / 14).toFixed(2), function(v){ tuftG.style.opacity = v; });
         var isDry = tab === 'log' && S.drought && t >= DROUGHT - 1e-9, isWin = tab === 'log' && S.winter && t >= WINTER - 1e-9 && t < WINTER + 1 - 1e-9;
-        dry.style.opacity = isDry ? 0.55 : 0; snow.style.opacity = isWin ? 0.86 : 0; svg.classList.toggle('is-winter', isWin);
-        family(); signs(p); card(p); words(p, isWin, isDry);
+        once('dry', isDry, function(v){ dry.style.opacity = v ? 0.55 : 0; }); once('win', isWin, function(v){ snow.style.opacity = v ? 0.86 : 0; svgA.classList.toggle('is-winter', v); });
+        once('fam', S.tab + S.r, family); signs(p); card(p); words(p, isWin, isDry);
         if(tab !== 'half'){ prog.value(Math.floor(t + 1e-9)); prog.name('Year ' + Math.floor(t + 1e-9)); }
-        svg.setAttribute('aria-label', aria(p));
+        once('aria', aria(p), function(v){ svg.setAttribute('aria-label', v); });
       }
       function sign(x, y, txt, cls, right){
         var fs = Gm.fs, w = tw(txt, fs) + 18, X = right ? x - w : x;
@@ -274,7 +286,7 @@
           out += sign(x, y, txt, 'is-k');
         }
         if(S.tab === 'half') out += sign(B.w / 2 + (tw(gainText(p), Gm.fs) + 18) / 2, Gm.bank + 5, gainText(p), 'is-gain', true);
-        gSigns.innerHTML = out;
+        once('signs', out, function(v){ gSigns.innerHTML = v; });
       }
       function gainText(p){ var g = Math.round(p.dNdt); return g > 0 ? 'Gains ' + int(g) + ' rabbits a year' : g < 0 ? 'Loses ' + int(-g) + ' rabbits a year' : 'Gains 0 a year'; }
 
@@ -306,7 +318,7 @@
           o.push('<path class="pg2-all" d="' + line(pts) + '"/><g clip-path="url(#pg2-gone)"><path class="pg2-n" d="' + line(pts) + '"/></g><line class="pg2-cur"/><circle class="pg2-dot" r="6"/>');
           if(exp && sm.stopped != null) o.push('<text class="pg2-stop" style="font-size:' + fs + 'px" text-anchor="' + (X(sm.stopped) > P.x + P.w * 0.55 ? 'end' : 'start') + '" x="' + n1(X(sm.stopped) + (X(sm.stopped) > P.x + P.w * 0.55 ? -16 : 14)) + '" y="' + n1(P.y + 15) + '">still speeding up</text>');
           gCard.innerHTML = o.join('');
-          ck = { clip: svg.querySelector('#pg2-gone rect'), cur: gCard.querySelector('.pg2-cur'), dot: gCard.querySelector('.pg2-dot') };
+          ck = { clip: svg2.querySelector('#pg2-gone rect'), cur: gCard.querySelector('.pg2-cur'), dot: gCard.querySelector('.pg2-dot') };
           ck.clip.setAttribute('x', n1(P.x - 6)); ck.clip.setAttribute('y', n1(P.y - 8)); ck.clip.setAttribute('height', n1(P.h + 14));
           if(ck.stop = gCard.querySelector('.pg2-stop')) ck.stopT = sm.stopped;
         }

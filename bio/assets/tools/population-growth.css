@@ -8,6 +8,8 @@
 .pg2[hidden],.pg2 [hidden]{display:none !important;}
 .pg2-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:18px;overflow:hidden;background:color-mix(in srgb, var(--pg-k) 12%, var(--pg-paper));}
 .pg2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+/* each svg its own layer: the graph and the meadow repaint apart */
+.pg2-svg{will-change:transform;} .pg2-gsvg{pointer-events:none;}
 @media (max-width:1023px){ .pg2-scene{flex:none;height:min(62vw,540px);min-height:440px;} }
 @media (max-width:759px){ .pg2-scene{height:560px;border-radius:14px;} .pg2{gap:8px;} }
 /* the land */
@@ -17,8 +19,8 @@
 .pg2-hill{fill:#A5C79C;} .pg2-tree0{fill:#4F8A57;} .pg2-tree1{fill:#35703F;}
 .pg2-furrow{fill:none;stroke:#77563A;stroke-width:2;opacity:.45;}
 .pg2-bare{fill:#B99A62;} .pg2-dry{fill:#D9A441;transition:opacity .4s ease;} .pg2-snow{fill:#F2F8FF;transition:opacity .35s ease;}
-.pg2-tuft{fill:#3F7F28;} .pg2-tufts{opacity:calc(.25 + .75 * var(--pg-g, 1));}
-.pg2-flower{fill:#FFF3C4;stroke:#E0B63A;stroke-width:1;opacity:var(--pg-g, 1);}
+.pg2-tuft{fill:#3F7F28;}
+.pg2-flower{fill:#FFF3C4;stroke:#E0B63A;stroke-width:1;}
 .pg2-snowing{fill:#fff;opacity:0;transition:opacity .35s ease;} .pg2-svg.is-winter .pg2-snowing{opacity:.95;}
 .pg2-svg.is-winter .pg2-snowing circle{animation:pg2-snow 2.4s linear infinite;}
 .pg2-svg.is-winter .pg2-snowing circle:nth-child(3n){animation-duration:3.1s;animation-delay:-1s;}
@@ -31,12 +33,9 @@
 :root[data-theme="dark"] .pg2-hill{fill:#35523F;} :root[data-theme="dark"] .pg2-tree0{fill:#27492F;} :root[data-theme="dark"] .pg2-tree1{fill:#1A3522;}
 :root[data-theme="dark"] .pg2-tuft{fill:#6FA84E;} :root[data-theme="dark"] .pg2-bare{fill:#75603C;} :root[data-theme="dark"] .pg2-dry{fill:#8F6A2B;} :root[data-theme="dark"] .pg2-snow{fill:#9FB4CC;} :root[data-theme="dark"] .pg2-bank{fill:#27471B;}
 /* the rabbits */
-.pg2-fur{fill:var(--rb,var(--pg-fur));stroke:var(--rb2,var(--pg-fur2));stroke-width:.7;} .pg2-foot{fill:var(--rb,var(--pg-fur));stroke:var(--rb2,var(--pg-fur2));stroke-width:.5;}
-.pg2-haunch{fill:none;stroke:var(--rb2,var(--pg-fur2));stroke-width:.9;opacity:.7;} .pg2-ear{fill:#F0B9A6;} .pg2-tail{fill:#FFFDF8;stroke:#D8CDBB;stroke-width:.5;}
-.pg2-eye{fill:#1E1510;} .pg2-nose{fill:#7A3E34;} .pg2-sh{fill:#17300B;opacity:.25;}
-.pg2-r > use{opacity:0;transform:translateY(-9px) scale(.35);transition:opacity .22s ease, transform .26s cubic-bezier(.3,1.5,.6,1);}
-.pg2-r.is-on > use{opacity:1;transform:none;}
-.is-kit{--rb:var(--pg-kit);--rb2:var(--pg-kit2);} .pg2-r.is-kit.is-on > use{transform:scale(.72);}
+.pg2-r > image{opacity:0;transform:translateY(-9px);transition:opacity .16s linear, transform .18s ease-out;}
+.pg2-r.is-on > image{opacity:1;transform:none;}
+.pg2-r.is-kit.is-on > image{transform:scale(.72);}
 /* the words on the picture */
 .pg2-sign rect{fill:var(--pg-paper);opacity:.95;stroke:color-mix(in srgb, var(--pg-ink) 18%, transparent);} .pg2-sign text{font-weight:800;fill:var(--pg-ink);}
 .pg2-sign.is-n text{fill:var(--pg-n);} .pg2-sign.is-k text{fill:var(--pg-k);} .pg2-sign.is-k rect{stroke:var(--pg-k);stroke-width:1.4;} .pg2-sign.is-gain text{fill:var(--pg-pc);}
@@ -62,4 +61,4 @@
 .pg2-field{fill:url(#pg2-fg);stroke:#8E6438;stroke-width:3;} .pg2-place{fill:#2F5E1C;opacity:.32;} .pg2-in,.pg2-out{fill:none;stroke:var(--pg-k);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;} .pg2-out{stroke:var(--pg-dry);}
 .pg2-an .b{fill:var(--pg-fur);stroke:var(--pg-fur2);stroke-width:.9;} .pg2-an .e{fill:#1E1510;} .pg2-an.is-new .b{fill:var(--pg-kit);stroke:var(--pg-kit2);} .pg2-an.is-dead .b{fill:#C9CED3;stroke:#7C858E;} .pg2-an.is-out .b{fill:#E58A57;stroke:#A64A17;}
 :root[data-theme="dark"] .pg2-an.is-dead .b{fill:#79828B;stroke:#AEB7C0;}
-@media (prefers-reduced-motion:reduce){ .pg2-r > use,.pg2-dry,.pg2-snow,.pg2-snowing{transition:none;} .pg2-svg.is-winter .pg2-snowing circle{animation:none;} }
+@media (prefers-reduced-motion:reduce){ .pg2-r > image,.pg2-dry,.pg2-snow,.pg2-snowing{transition:none;} .pg2-svg.is-winter .pg2-snowing circle{animation:none;} }
