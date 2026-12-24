@@ -871,7 +871,8 @@ const BUDGETS = [
      NREMT deck can share them; since the course shell (W-C) they are part of
      /assets/course/study.css with the other study-page styles. Its page carries only the deck-view panels
      ochem gets from ochem.css; the scheduler it shares is in ochem/assets. */
-  ['nremt/flashcards.html', 3],
+  // 3 -> 3.1: one link to the downloadable Anki deck (docs/anki-decks.md, 2026-12-24).
+  ['nremt/flashcards.html', 3.1],
   // The glossary page is a shell plus every term's name (the definitions are
   // the JSON file below). Measured 8.3 KB at 502 terms.
   ['ochem/glossary.html', 10],
