@@ -47,7 +47,7 @@ const states = [
   S({ g: 'ads', amt: 0, br: [1, 1], joint: true }, 'ads-br'), S({ g: 'standard', br: [1, 1], joint: true }, 'standard-br'), S({ g: 'chase', br: [1, 1], joint: false, sel: null }, 'chase-br'), S({ g: 'chase', br: [-1, -1], sel: [1, 1] }, 'chase-tap'),
   S({ tab: 'seq', g: 'price-war', leader: 0, step: 0 }, 'seq-0'), S({ step: 1 }, 'seq-1'), S({ step: 2 }, 'seq-2'), S({ step: 3 }, 'seq-3'),
   S({ g: 'ads', leader: 1, step: 3 }, 'seq-ads-b'), S({ g: 'standard', leader: 0, step: 3 }, 'seq-std'), S({ g: 'chase', leader: 1, step: 2 }, 'seq-chase'),
-  S({ tab: 'cart', fine: 0 }, 'cart-0'), S({ fine: 15 }, 'cart-15'), S({ fine: 25 }, 'cart-25'), S({ fine: 45 }, 'cart-45'), S({ fine: 60 }, 'cart-60'),
+  S({ tab: 'cart', fine: 0 }, 'cart-0'), S({ fine: 15 }, 'cart-15'), S({ fine: 20 }, 'cart-20-tie'), S({ fine: 25 }, 'cart-25'), S({ fine: 45 }, 'cart-45'), S({ fine: 60 }, 'cart-60'),
   S({ tab: 'mx', g: 'price-war', sel: null, br: [-1, -1], amt: 0 }, 'back-mx')
 ];
 const fitNeed = `const s = window.__glx.S(); return { 'board or tree': document.querySelector('.glx-svg .glx-board'), 'a cell': document.querySelector('.glx .tk2-tap:not([hidden])') || document.querySelector('.glx-solve:not([hidden])') };`;
@@ -75,6 +75,14 @@ async function after(page, o) {
     return o2; });
   bad.forEach(m => out.push('first visit: ' + m)); n++;
   await page.evaluate(() => localStorage.setItem('tk2c:apmicro-glx', '1'));
+  // the Test yourself tree: every text at least 4 px clear of every other, at this width, for every game and leader
+  const tb = await page.evaluate(() => { const M = window.ApMicroMath.gameLab, o2 = [], W = document.querySelector('.glx-scene').getBoundingClientRect().width;
+    const d = document.createElement('div'); d.className = 'gl-qfig gl-qtree'; d.style.width = Math.min(680, W) + 'px'; document.body.appendChild(d);
+    M.GAMES.concat([M.CARTEL]).forEach(g => [0, 1].forEach(L => { d.innerHTML = window.__glqTree(M.spec(g), L); const T = [...d.querySelectorAll('text')].map(t => [t.textContent, t.getBoundingClientRect()]);
+      T.forEach((a, i) => T.slice(i + 1).forEach(b => { const r = a[1], q = b[1]; if (r.left < q.right + 4 && q.left < r.right + 4 && r.top < q.bottom + 4 && q.top < r.bottom + 4) o2.push(g.id + ' leader ' + L + ': "' + a[0] + '" and "' + b[0] + '"'); }));
+      T.forEach(a => { if (parseFloat(getComputedStyle(d.querySelector('text')).fontSize) && a[1].height < 10) o2.push(g.id + ': text under 11 px "' + a[0] + '"'); }); }));
+    d.remove(); return o2; });
+  tb.forEach(m => out.push('quiz tree: ' + m)); n++;
   return { out, n };
 }
 await run({ name: 'Game lab', page: '/microeconomics/tools/game-lab.html', api: '__glx', premium: false, sceneSel: '.glx-scene', rootSel: '.glx', agreeSrc, states, fitNeed, after,

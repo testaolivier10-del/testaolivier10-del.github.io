@@ -110,3 +110,21 @@ export function uniqueWords() {
     }
   };
 }
+
+/* Two more guessers (micro3 review 2026-12-23, must fix 5), kept out of hits() so the earlier groups' tests are
+   unchanged; the micro3 depth test runs them on every reason step:
+     no-absolute   skip the options with an absolute word (all, every, any, only, at once, never) when some options
+                   have one and some do not
+     word-majority the option sharing the most distinct words with the other options */
+const ABS = /\b(all|every|any|only|never)\b|\bat once\b/i;
+export function hits2(step) {
+  const n = step.options.length, k = step.correct, out = {};
+  const pick = (name, cand) => { out[name] = !cand.length ? 1 / n : cand.includes(k) ? 1 / cand.length : 0; };
+  const abs = step.options.map(o => ABS.test(plain(o)));
+  pick('no-absolute', abs.some(Boolean) && !abs.every(Boolean) ? abs.map((a, i) => a ? -1 : i).filter(i => i >= 0) : []);
+  const W = step.options.map(o => new Set(words(o)));
+  const sh = W.map((ws, i) => [...ws].filter(w => W.some((v, j) => j !== i && v.has(w))).length);
+  const mx = Math.max(...sh), mn = Math.min(...sh);
+  pick('word-majority', mx > mn ? sh.map((x, i) => x === mx ? i : -1).filter(i => i >= 0) : []);
+  return out;
+}

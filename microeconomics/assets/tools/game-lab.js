@@ -307,8 +307,11 @@
           take = 'Whatever its rival does, each firm earns more by cheating (' + G2.keep + ' more if the rival keeps the deal, ' + G2.cheat + ' more if it cheats), so both cheat and the deal breaks down at ' + cellName([0, 0]) + ', though both would earn more keeping it. ' + (st.fine ? 'The fine is too small.' : 'Nothing stops them: that is why cartels break down.'); }
         else if(hold){ parts = [{ t: 'keeping adds ' + (-G2.keep) + ' and ' + (-G2.cheat), role: 'n' }, { t: 'deal holds', role: 'n' }];
           take = 'With a fine of ' + st.fine + ', keeping the deal pays more whatever the rival does, so the deal is the Nash equilibrium. A fine larger than what cheating adds holds a cartel; real cartels have no such enforcement, so they break down.'; }
-        else { parts = [{ t: 'no dominant choice', role: 'muted' }, { t: N.length === 2 ? 'two Nash: both cheat, or both keep' : 'Nash: ' + N.map(cellName).join(', '), role: 'j' }];
-          take = 'The fine is bigger than one gain and smaller than the other, so each firm keeps the deal only if its rival does: both cheating and both keeping are Nash equilibria.'; }
+        else if(G2.keep === 0 || G2.cheat === 0){ var tieBoth = G2.keep === 0 && G2.cheat === 0;
+          parts = [{ t: tieBoth ? 'cheating adds nothing' : 'one comparison ties', role: 'muted' }, { t: 'Nash: ' + (N.length === 4 ? 'all four cells' : N.map(cellName).join(', ')), role: 'j' }];
+          take = tieBoth ? 'At a fine of ' + st.fine + ' cheating adds nothing either way: neither firm gains by switching from any cell, so all four are weak Nash equilibria.' : 'At a fine of ' + st.fine + ' one of the comparisons is a tie, so a firm there gains nothing by switching: the Nash equilibria are ' + N.map(cellName).join(' and ') + '.'; }
+        else { parts = [{ t: 'no dominant choice', role: 'muted' }, { t: (N.length === 2 ? 'two Nash: ' : 'Nash: ') + N.map(cellName).join(', '), role: 'j' }];
+          take = 'The fine is bigger than one gain and smaller than the other, so neither choice is dominant: the Nash equilibria are ' + (N.length ? N.map(cellName).join(' and ') : 'none in pure strategies') + '.'; }
         R.cart = { gains: G2, hold: hold, brk: brk };
       } else {
         if(st.amt) pre = (st.amt < 0 ? 'Tax ' + (-st.amt) : 'Subsidy ' + st.amt) + ' on ' + short(names(pol().player), ph) + ', ' + strat(pol().player, pol().strategy) + ':';
@@ -379,7 +382,7 @@
       if(st.step >= 2) parts.push({ t: short(names(L), ph) + ' picks ' + lead(b.pick) + ' (' + b.values[b.pick] + ' > ' + b.values[1 - b.pick] + ')', role: L ? 'b' : 'a' });
       if(st.step >= 3){ parts = [{ t: 'ends at ' + cellName(b.end), role: 'n' }, { t: 'at once: ' + (N.length ? N.map(cellName).join(' or ') : 'no Nash'), role: 'muted' }];
         var vE = GL.own(P, L, L === 0 ? b.end[0] : b.end[1], L === 0 ? b.end[1] : b.end[0]);
-        take = N.length === 1 ? (eqCell(N[0], b.end) ? 'Moving first changes nothing here: the tree ends at the same cell as the game played at once, ' + cellName(b.end) + '.' : 'Moving first earns ' + names(L) + ' ' + (vE - GL.own(P, L, L === 0 ? N[0][0] : N[0][1], L === 0 ? N[0][1] : N[0][0])) + ' more: it commits to ' + lead(b.pick) + ', and ' + names(F) + '’s best answer is ' + foll(b.replies[b.pick]) + '.') : 'Played at once the game has ' + (N.length ? 'two Nash equilibria' : 'no Nash equilibrium') + '; moving first settles it at ' + cellName(b.end) + '.'; }
+        take = N.length === 1 ? (eqCell(N[0], b.end) ? 'Moving first changes nothing here: the tree ends at the same cell as the game played at once, ' + cellName(b.end) + '.' : 'Moving first earns ' + names(L) + ' ' + (vE - GL.own(P, L, L === 0 ? N[0][0] : N[0][1], L === 0 ? N[0][1] : N[0][0])) + ' more: it commits to ' + lead(b.pick) + ', and ' + names(F) + '’s best answer is ' + foll(b.replies[b.pick]) + '.') : 'Played at once the game has ' + (N.length ? 'two Nash equilibria' : 'no Nash equilibrium') + '; moving first settles it at ' + cellName(b.end) + '. ' + (function(){ var b2 = GL.backward(s, F), vF = GL.own(P, L, L === 0 ? b2.end[0] : b2.end[1], L === 0 ? b2.end[1] : b2.end[0]); return vF > vE ? 'Here moving second pays: ' + names(L) + ' gets ' + vE + ' leading but ' + vF + ' if ' + names(F) + ' leads, because the follower can answer the leader’s choice.' : vF < vE ? names(L) + ' gets ' + vE + ' leading and ' + vF + ' following: here moving first pays.' : 'Leading or following, ' + names(L) + ' gets ' + vE + '.'; })(); }
       cause.set(parts, null);
       if(take) cause.take(take);
       say();
@@ -521,17 +524,20 @@
   /* A static tree for a sequential problem's figure (the leader at the top, the four ends at the bottom), the row
      firm's payoff first at each end, as in the matrix under it. */
   function treeSvg(s, leader){
-    var W = 360, H = 250, L = leader, F = 1 - L, P = X.payoffs(s), o = '';
+    var W = 480, H = 318, L = leader, F = 1 - L, P = X.payoffs(s), o = '';
     var nm = function(p){ return s.players[p].name; }, sn = function(p, i){ return s.players[p].strategies[i]; };
-    var root = [180, 26], mid = [[90, 112], [270, 112]], leaf = [45, 135, 225, 315].map(function(x){ return [x, 196]; });
-    function line(a, z, t, p){ var mx = (a[0] + z[0]) / 2, my = (a[1] + z[1]) / 2; return '<path class="glq-br ' + (p ? 'is-b' : 'is-a') + '" d="M' + a[0] + ' ' + a[1] + 'L' + z[0] + ' ' + z[1] + '"/><text class="glq-bt" x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle">' + esc(t) + '</text>'; }
-    [0, 1].forEach(function(a){ o += line(root, mid[a], sn(L, a), L); [0, 1].forEach(function(r){ o += line(mid[a], leaf[a * 2 + r], sn(F, r), F); }); });
-    function node(xy, p){ var t = nm(p); return '<rect class="glq-node ' + (p ? 'is-b' : 'is-a') + '" x="' + (xy[0] - 52) + '" y="' + (xy[1] - 13) + '" width="104" height="26" rx="7"/><text class="glq-nt" x="' + xy[0] + '" y="' + (xy[1] + 5) + '" text-anchor="middle">' + esc(t) + '</text>'; }
+    var root = [240, 26], mid = [[120, 118], [360, 118]], leaf = [55, 185, 295, 425].map(function(x){ return [x, 228]; });
+    // a choice's words on its branch: the leader's at the middle, the follower's two staggered (one high, one low) so
+    // they never meet under the node
+    function line(a, z, t, p, at){ var mx = a[0] + (z[0] - a[0]) * at, my = a[1] + (z[1] - a[1]) * at; return '<path class="glq-br ' + (p ? 'is-b' : 'is-a') + '" d="M' + a[0] + ' ' + a[1] + 'L' + z[0] + ' ' + z[1] + '"/><text class="glq-bt" x="' + mx.toFixed(1) + '" y="' + (my + 4).toFixed(1) + '" text-anchor="middle">' + esc(t) + '</text>'; }
+    [0, 1].forEach(function(a){ o += line(root, mid[a], sn(L, a), L, 0.5); [0, 1].forEach(function(r){ o += line(mid[a], leaf[a * 2 + r], sn(F, r), F, r ? 0.8 : 0.42); }); });
+    function node(xy, p){ var t = nm(p); return '<rect class="glq-node ' + (p ? 'is-b' : 'is-a') + '" x="' + (xy[0] - 60) + '" y="' + (xy[1] - 14) + '" width="120" height="28" rx="7"/><text class="glq-nt" x="' + xy[0] + '" y="' + (xy[1] + 5) + '" text-anchor="middle">' + esc(t) + '</text>'; }
     o += node(root, L) + node(mid[0], F) + node(mid[1], F);
     [0, 1].forEach(function(a){ [0, 1].forEach(function(r){ var c = L === 0 ? [a, r] : [r, a], v = P[c[0]][c[1]], lf = leaf[a * 2 + r];
-      o += '<text class="glq-v is-a" x="' + lf[0] + '" y="' + (lf[1] + 18) + '" text-anchor="middle">' + v[0] + '</text><text class="glq-v is-b" x="' + lf[0] + '" y="' + (lf[1] + 36) + '" text-anchor="middle">' + v[1] + '</text>'; }); });
+      o += '<text class="glq-v is-a" x="' + lf[0] + '" y="' + (lf[1] + 22) + '" text-anchor="middle">' + v[0] + '</text><text class="glq-v is-b" x="' + lf[0] + '" y="' + (lf[1] + 54) + '" text-anchor="middle">' + v[1] + '</text>'; }); });
     return '<svg class="glq-tree" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Game tree: ' + esc(nm(L)) + ' moves first, then ' + esc(nm(F)) + '. At each end the top number is ' + esc(nm(0)) + '’s payoff, the bottom ' + esc(nm(1)) + '’s.">' + o + '</svg><p class="glq-key"><span class="is-a">' + esc(nm(0)) + '</span> top, <span class="is-b">' + esc(nm(1)) + '</span> bottom at each end.</p>';
   }
+  window.__glqTree = treeSvg;
   var TITLES = { dominant: 'Dominant strategies, proved', nash: 'Every Nash equilibrium', best: 'Best responses', change: 'A tax or subsidy changes the game', sequential: 'One firm moves first', cartel: 'Does the cartel hold?' };
   function quiz(host, data){
     T.drill(host, data, { slug: 'game-lab', noun: 'drill', studioAsk: true,

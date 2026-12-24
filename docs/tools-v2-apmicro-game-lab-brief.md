@@ -104,3 +104,21 @@ Floors are 80% of these (four contexts each).
 failing); build-apmicro and build-apmacro `--check`; check-site; check-weight; check-legibility on both pages (clean);
 check-tool-use (Game lab reports frame v2); sweeps at 390 and 1440, light and dark: Game lab 62 states and 1,000
 checks, Graph studio 96 states and 1,432 checks, 0 failures each.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/micro3-review-2026-12-23.md` (BLOCK, five must fixes; three here).
+- **M1, Cartel at a fine of 20.** Both gains of the Explore cartel are 20, so a fine of 20 ties every comparison: the
+  takeaway now says cheating adds nothing either way and all four cells are weak Nash equilibria; the band between two
+  gains is written from the Nash set drawn. Fine 20 is a sweep state.
+- **M2, the deal in the drill.** The caption is the problem's last sentence, so it now carries the deal and the fine
+  ("The firms agree to both play Wait (cheating is Release), and a firm that cheats pays the other 25 thousand
+  dollars." / "...; nothing stops either firm from cheating."); the sequential problem ends with who moves first.
+- **M3, does the cartel hold.** Built as the proof step: the key and up to three slips' numbers (before the fine, the
+  rival's payoffs, the fine the wrong way, the fine with no payment to the rival, the wrong line of the matrix, the
+  combined payoffs, a swapped pair), each option drawing the conclusion its own numbers give (holds, breaks down, or
+  neither choice dominant), clear verdicts first. The depth test gained a consistency guesser for this step.
+- **M4, the Test yourself tree.** The follower's choice words sit staggered on their branches (one high, one low), the
+  tree is drawn at up to 680 px with 13 px labels, and the sweep checks every game and leader's tree for text overlap.
+- **Should fixes.** The drill matrix colours the second firm's payoffs without the underline (in Explore an underline
+  is a best reply). Where the game played at once has no or two Nash equilibria, Moves first compares the leader's
+  payoff leading and following (from both trees) and says when moving second pays, as in Sale week.

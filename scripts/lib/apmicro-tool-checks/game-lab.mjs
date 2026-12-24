@@ -92,6 +92,7 @@ export function recheck(p, c, w, errs) {
     const n = nashOf(Q); need(n.length === 1 && n[0][0] === d && n[0][1] === d, 'cartel: the Nash equilibrium is not where both play the dominant strategy');
     const r = right(p.steps.find(x => x.key === 'holds'));
     need(r.includes(` ${Q[1][1][0]} by keeping it and ${Q[0][1][0]} by cheating`) && r.includes(` ${Q[1][0][0]} by keeping and ${Q[0][0][0]} by cheating`) && r.endsWith(holds ? 'the cartel holds.' : 'the cartel breaks down.'), 'cartel: the holds key is wrong');
+    for (const o of p.steps.find(x => x.key === 'holds').options) { const m = o.match(/(-?\d+) by keeping it and (-?\d+) by cheating; .* (-?\d+) by keeping and (-?\d+) by cheating, so (.*)$/); const k1 = +m[1] > +m[2], k2 = +m[3] > +m[4]; need(k1 && k2 ? /holds\.$/.test(m[5]) : !k1 && !k2 ? /breaks down\.$/.test(m[5]) : /by the rival\.$/.test(m[5]), 'cartel: an option whose verdict does not follow its own numbers'); }
   }
   if (p.type === 'change') {
     const ch = p.change, s1 = p.steps.find(x => x.key === 'nash').spec, P1 = paysOf(s1);

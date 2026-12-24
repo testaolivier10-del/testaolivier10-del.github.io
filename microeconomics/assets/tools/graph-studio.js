@@ -100,7 +100,10 @@
     var orig = G.svg;
     for(var i = 0; i < n; i++){
       G.svg = function(sp, st0, o){ var all = orig(sp, st0, o), parts = all.replace(/^<div class="mic-gr-panels">/, '').replace(/<\/div>$/, '').split(/(?=<svg class="mic-graph-svg")/); return parts[i] || parts[0]; };
-      try{ out += E.graph(spec, state, rects[i] || rects[0], { label: label, cls: cls }); } finally { G.svg = orig; }
+      try{ var one = E.graph(spec, state, rects[i] || rects[0], { label: label, cls: cls });
+        // stacked (the firm under the market), the price carried to the firm's panel has nowhere to go to the right
+        if(i === 0 && rects[1] && rects[1].y > rects[0].y + 1) one = one.replace(/<path class="mic-gr-guide is-carry"[^>]*\/>/g, '');
+        out += one; } finally { G.svg = orig; }
     }
     return out;
   }
@@ -221,7 +224,7 @@
           dir: function(v){ var a = knobPt(id, v - 0.2), b = knobPt(id, v + 0.2); if(!a || !b) return 0; return Math.atan2(-(b[1] - a[1]), b[0] - a[0]) * 180 / Math.PI; },
           keys: function(v, key){ var d = key === 'ArrowRight' || key === 'ArrowUp' || key === 'PageUp' ? 1 : key === 'ArrowLeft' || key === 'ArrowDown' || key === 'PageDown' ? -1 : 0; if(key === 'Home') return 0; if(!d) return undefined; return clamp(d > 0 ? Math.floor(v + 1e-6) + 1 : Math.ceil(v - 1e-6) - 1, -2, 2); },
           valuetext: function(v){ var c = curveNow(id, 0); return capFirst(nm) + ' shifted ' + (Math.abs(v) < 0.05 ? 'none' : G.dirWord(c ? c.shape : 'down', v > 0 ? 1 : -1) + ' ' + Math.abs(f1(v)) + (Math.abs(f1(v)) === 1 ? ' step' : ' steps')); },
-          tag: function(){ return curveShort(id, baseSpec()); }, tagSide: function(){ return 'up'; },
+          // no tag: the curve's own label names it (a tag beside it labelled MC twice, half under the knob: review)
           onStart: function(){ dragging = true; cancelAnimationFrame(raf); raf = 0; snap(); }, onInput: function(v){ setCurve(id, v); }, onEnd: function(){ dragging = false; Object.keys(st.sh).forEach(function(c){ st.sh[c] = Math.round(st.sh[c]); }); paint(); ease(); } });
         set[id] = o;
       });

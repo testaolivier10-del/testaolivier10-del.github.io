@@ -108,3 +108,28 @@ choice step: 40% (the natural monopoly reason step's length rank before its thir
 failing); build-apmicro and build-apmacro `--check`; check-site; check-weight; check-legibility on both pages (clean);
 check-tool-use (Game lab reports frame v2); sweeps at 390 and 1440, light and dark: Game lab 62 states and 1,000
 checks, Graph studio 96 states and 1,432 checks, 0 failures each.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/micro3-review-2026-12-23.md` (BLOCK; must fix 5 here, and the should fixes).
+- **M5, reason steps.** `pc-loss` (and `pc-loss-2`), `msy-hire`, `natural-fair` and `ceiling-cs` rewritten: every
+  pc-loss option has an absolute word or none asks for one ("all of its variable cost" in the key), the msy-hire slips
+  reuse the key's nouns (one more worker, the wage of every worker) with wrong reasons, natural-fair's key no longer
+  shares the most words, and ceiling-cs's four options pair two verdicts with two readings. `_patterns.mjs` gained
+  `hits2` (no-absolute, word-majority), kept out of `hits()` so the earlier groups' tests are unchanged; the micro3
+  depth test runs it on every reason step (and the cartel verdict) at 40%.
+- **Should fixes.**
+  - Monopoly: five shift causes (a cheaper substitute, more buyers, a cheaper complement, higher wages, a per-unit
+    subsidy) and shade-only profit and total cost scenarios. A shade-only loss scenario is not added: the monopoly
+    graph's cost curves give a profit at its profit maximum, so its areas have no loss region.
+  - Surplus keeps the centred graph: the shaded cells only approximate a triangle whose corners leave the grid (12.0
+    against 12.5 for consumer surplus one step off), so a general area check against the hand formula is not sound
+    without the cell polygons; it has 7 scenarios and its 3 areas.
+  - Controls: two more causes (a sugar tax, a subsidy for local farms). The stale monopsony shade floor is now 80% of
+    286 / 18 / 4, and every floor was re-measured.
+  - Wording: `costs-min-mc` "Diminishing marginal returns set in."; `mono-revenue-2` "earn as much revenue as it can";
+    the `world-gain` reason step's slip "the old equilibrium quantity demanded and supplied" names both quantities.
+  - Layout: stacked perfect competition (and labor) panels drop the market's price line carried right toward a firm
+    panel that is now below; the knobs carry no tag (the curve's own label names it, so MC is no longer labelled twice).
+  - Labor: `ApMicroGrade.graph`'s outcome point is graded from the curves drawn, as E2 is (`mic-grade.js`, one line;
+    the apmicro graph and core tests pass), so labor demand alone keeps it when the market result is right.
+- Scenarios now 176.

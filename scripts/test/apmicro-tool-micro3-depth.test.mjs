@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runtime } from '../lib/apmicro-tool-checks/_shared.mjs';
 import { ROOT } from '../lib/apmicro-build.mjs';
-import { hits, uniqueWords } from '../lib/apmicro-tool-checks/_patterns.mjs';
+import { hits, hits2, uniqueWords } from '../lib/apmicro-tool-checks/_patterns.mjs';
 
 const plain = s => String(s).replace(/<[^>]+>/g, '');
 // Seeds per tool: game lab's generators search for games of a wanted shape (slower), graph studio's are quick.
@@ -23,7 +23,7 @@ const SEEDS = { 'game-lab': +(process.env.GL_N || 800), 'graph-studio': +(proces
 // [distinct problems, distinct answer sets(, distinct scenarios)], about 80% of what the seeds gave on 2026-12-23.
 export const FLOORS = {
   'game-lab': { 'fares/dominant': [640, 640], 'fares/nash': [640, 640], 'fares/best': [640, 640], 'fares/change': [640, 640], 'fares/sequential': [640, 76], 'fares/cartel': [640, 618], 'ads/dominant': [640, 640], 'ads/nash': [640, 640], 'ads/best': [640, 640], 'ads/change': [640, 640], 'ads/sequential': [640, 76], 'ads/cartel': [640, 618], 'output/dominant': [640, 640], 'output/nash': [640, 640], 'output/best': [640, 640], 'output/change': [640, 640], 'output/sequential': [640, 76], 'output/cartel': [640, 618], 'launch/dominant': [640, 640], 'launch/nash': [640, 640], 'launch/best': [640, 640], 'launch/change': [640, 640], 'launch/sequential': [640, 76], 'launch/cartel': [640, 618] },
-  'graph-studio': { 'ppc/draw': [228, 19, 12], 'ppc/shift': [129, 14, 7], 'ppc/mark': [100, 4, 5], 'sd/draw': [1192, 549, 15], 'sd/shift': [1192, 549, 15], 'sd/move': [165, 16, 18], 'surplus/draw': [50, 2, 5], 'surplus/shade': [50, 2, 5], 'controls/draw': [211, 11, 13], 'controls/shift': [43, 4, 4], 'controls/shade': [304, 4, 4], 'controls/mark': [43, 3, 4], 'trade/draw': [169, 5, 6], 'trade/shade': [169, 5, 6], 'costs/draw': [84, 7, 11], 'costs/shift': [51, 4, 6], 'costs/mark': [32, 3, 4], 'pc/draw': [222, 7, 10], 'pc/shift': [44, 3, 5], 'pc/mark': [337, 4, 4], 'monopoly/draw': [176, 12, 12], 'monopoly/shift': [25, 3, 3], 'monopoly/shade': [25, 3, 3], 'monopoly/mark': [253, 5, 5], 'monocomp/draw': [134, 8, 8], 'monocomp/shade': [32, 3, 4], 'monocomp/mark': [170, 4, 4], 'labor/draw': [488, 64, 7], 'labor/shift': [317, 36, 4], 'labor/mark': [421, 28, 2], 'monopsony/draw': [552, 77, 8], 'monopsony/shift': [227, 28, 3], 'monopsony/shade': [115, 14, 1], 'monopsony/mark': [416, 36, 4], 'externality/draw': [93, 50, 10], 'externality/shift': [43, 28, 4], 'externality/mark': [50, 21, 5], 'lorenz/draw': [51, 6, 6], 'lorenz/shift': [44, 5, 5] }
+  'graph-studio': { 'ppc/draw': [228, 19, 12], 'ppc/shift': [129, 14, 7], 'ppc/mark': [100, 4, 5], 'sd/draw': [1192, 549, 15], 'sd/shift': [1192, 549, 15], 'sd/move': [165, 16, 18], 'surplus/draw': [50, 2, 5], 'surplus/shade': [50, 2, 5], 'controls/draw': [227, 11, 15], 'controls/shift': [57, 4, 6], 'controls/shade': [302, 4, 4], 'controls/mark': [43, 3, 4], 'trade/draw': [171, 5, 6], 'trade/shade': [171, 5, 6], 'costs/draw': [84, 7, 11], 'costs/shift': [51, 4, 6], 'costs/mark': [32, 3, 4], 'pc/draw': [224, 7, 10], 'pc/shift': [44, 3, 5], 'pc/mark': [329, 4, 4], 'monopoly/draw': [204, 15, 17], 'monopoly/shift': [57, 6, 7], 'monopoly/shade': [38, 4, 4], 'monopoly/mark': [189, 4, 5], 'monocomp/draw': [134, 8, 8], 'monocomp/shade': [32, 3, 4], 'monocomp/mark': [170, 4, 4], 'labor/draw': [488, 64, 7], 'labor/shift': [317, 36, 4], 'labor/mark': [421, 28, 2], 'monopsony/draw': [610, 78, 10], 'monopsony/shift': [227, 28, 3], 'monopsony/shade': [228, 14, 3], 'monopsony/mark': [415, 36, 4], 'externality/draw': [93, 50, 10], 'externality/shift': [43, 28, 4], 'externality/mark': [50, 21, 5], 'lorenz/draw': [51, 6, 6], 'lorenz/shift': [44, 5, 5] }
 };
 function answerOf(p, s) {
   if (s.kind === 'num') return String(s.cell && s.cell.answer);
@@ -62,6 +62,11 @@ export function measure(slug, only) {
         if (s.options.length < 3) continue;
         const a = pat[s.key] || (pat[s.key] = { n: 0, h: {} }); a.n++;
         for (const [k, v] of Object.entries(hits(s, plain(p.text) + ' ' + plain(s.label)))) a.h[k] = (a.h[k] || 0) + v;
+        // the reason steps (and the cartel verdict) also face the no-absolute and word-majority guessers (review must fix 5)
+        if (/^check-|^holds$/.test(s.key)) for (const [k, v] of Object.entries(hits2(s))) a.h[k] = (a.h[k] || 0) + v;
+        // the cartel verdict: a student who knows the rule keeps only the options whose verdict follows their own numbers
+        if (s.key === 'holds') { const cons = s.options.map((o, i) => { const m = plain(o).match(/(-?\d+) by keeping it and (-?\d+) by cheating; .* (-?\d+) by keeping and (-?\d+) by cheating, so (.*)$/); if (!m) return -1; const k1 = +m[1] > +m[2], k2 = +m[3] > +m[4], v = k1 && k2 ? /holds\.$/ : !k1 && !k2 ? /breaks down\.$/ : /by the rival\.$/; return v.test(m[5]) ? i : -1; }).filter(i => i >= 0);
+          a.h.consistency = (a.h.consistency || 0) + (!cons.length ? 1 / s.options.length : cons.includes(s.correct) ? 1 / cons.length : 0); }
         // A reason step (Graph studio's check-n) asks for one fixed claim of its scenario: its keyed words are the claim
         // itself, so the across-problem guessers would measure memory of the answer, not a pattern (as micro2's two
         // fixed-claim steps); it faces every per-problem guesser above, and its wordings vary.

@@ -425,7 +425,9 @@
         var hold = key.hold || [], ind = M.indeterminate(spec, key.shifts).concat(M.indeterminate(spec, sh));
         var o = M.outcome(spec, sh) || {}, ws = Object.keys(key.outcome).filter(function(w){ return ind.indexOf(w) < 0 || hold.indexOf(w) > -1; }), off = ws.filter(function(w){ return o[w] !== key.outcome[w]; });
         var word = function(d){ return d === 'up' ? 'rises' : d === 'down' ? 'falls' : 'stays the same'; };
-        pts.push({ id: 'outcome', ok: shiftOk && !!near && !off.length, note: !shiftOk ? 'The new equilibrium follows from the right shift.' : !near ? 'Mark the new equilibrium to show what happens.' :
+        // graded from the curves drawn, as E2 is (micro3 review): a shift that is not the key's but gives the same
+        // result at E2 (labor demand alone for demand and MRP) keeps this point
+        pts.push({ id: 'outcome', ok: !!near && !off.length, note: !near ? 'Mark the new equilibrium to show what happens.' :
           off.length ? 'At the new equilibrium the ' + off[0] + ' ' + word(key.outcome[off[0]]) + '.' : '' });
       }
     }

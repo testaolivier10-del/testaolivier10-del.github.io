@@ -343,7 +343,7 @@
       { key: 'edge', kind: 'num', practice: '3.A', label: 'If the firms chose at the same time, the Nash equilibrium would be ' + cellName(s, n0) + '. How much more does ' + L.name + ' earn by moving first (thousands of dollars; 0 if nothing changes)?', cell: M.cell(edge, 0.001, mistakes, 0.01), unit: 'thousand dollars' }
     ];
     return { type: 'sequential', ctx: ctx.id, topic: ctx.topic, leader: leader,
-      text: '<p>' + ctx.story + ' This time ' + L.name + ' moves first, and ' + F.name + ' sees its choice before choosing. The tree and the matrix show the same payoffs, ' + s.players[0].name + '’s first.</p>',
+      text: '<p>' + ctx.story + ' The tree and the matrix show the same payoffs, ' + s.players[0].name + '’s first. This time ' + L.name + ' moves first, and ' + F.name + ' sees its choice before choosing.</p>',
       matrix: s, tree: { leader: leader }, steps: steps,
       solution: ['At the end of the tree: ' + fWhy + '. ' + planText(s, leader, b.replies), lWhy, 'Played at the same time, ' + nashWords(s, [n0]) + '. Moving first ' + (edge ? 'earns ' + L.name + ' ' + edge + ' more: it commits first, and ' + F.name + ' answers.' : 'changes nothing here.')] };
   }
@@ -368,7 +368,7 @@
     var g = { players: ctx.players, payoffs: base, unitLabel: 'thousands of dollars' };
     var s0 = spec(g, null, ['nash']), s1 = cartelSpec(g, fine, ['nash']), G = cartelGains(g, fine), G0 = cartelGains(g, 0);
     var me = ctx.players[0], ch = me.strategies[0], kp = me.strategies[1];
-    var fineText = fine ? 'They also agree that a firm that cheats pays the other ' + fine + ' thousand dollars.' : 'Nothing stops either firm from cheating.';
+    var fineText = 'The firms agree to both play ' + kp + ' (cheating is ' + ch + ')' + (fine ? ', and a firm that cheats pays the other ' + fine + ' thousand dollars.' : '; nothing stops either firm from cheating.');
     var P1 = s1.payoffs;
     // step 1: a payoff after the fine, or (no fine) what cheating adds when the rival keeps the deal
     var s1step;
@@ -386,19 +386,35 @@
     // the fine the wrong way round, or one comparison swapped.
     var tb = function(Q){ return [[Q[1][1][0], Q[0][1][0]], [Q[1][0][0], Q[0][0][0]]]; }; // [rival keeps: [keep, cheat]], [rival cheats: [keep, cheat]]
     var K0 = tb(P1), rivalQ = [[P1[1][1][1], P1[1][0][1]], [P1[0][1][1], P1[0][0][1]]];
+    var gov = copyP(base); gov[0][1][0] -= fine; gov[1][0][1] -= fine;
     var cands = [
       { n: tb(base), why: 'Those are the payoffs before the fine.' },
       { n: rivalQ, why: 'Those numbers mix up the two firms’ payoffs: read one firm’s own payoffs in each case.' },
       { n: tb(cartelPays(base, -fine)), why: 'The fine goes from the cheater to the rival, not the other way.' },
+      { n: tb(gov), why: 'The rival receives the fine the cheater pays: add it to the rival’s payoff as well.' },
+      { n: tb(cartelPays(base, 2 * fine)), why: 'The fine is counted twice there: move it once, from the cheater to the rival.' },
+      { n: tb(cartelPays(base, Math.round(fine / 10) * 5)), why: 'Only part of the fine is moved there: the whole fine goes from the cheater to the rival.' },
+      { n: [[P1[1][1][0], P1[1][0][0]], [P1[0][1][0], P1[0][0][0]]], why: 'Those numbers come from the wrong line of the matrix: hold the RIVAL’s choice fixed and compare this firm’s two payoffs.' },
       { n: [K0[0].slice(), [K0[1][1], K0[1][0]]], why: 'Read the second case again: the two payoffs are the other way round.' },
-      { n: [[K0[0][1], K0[0][0]], K0[1].slice()], why: 'Read the first case again: the two payoffs are the other way round.' }
+      { n: [[K0[0][1], K0[0][0]], K0[1].slice()], why: 'Read the first case again: the two payoffs are the other way round.' },
+      { n: [[K0[0][1], K0[0][0]], [K0[1][1], K0[1][0]]], why: 'Keeping and cheating are the other way round in both cases.' },
+      { n: [K0[1].slice(), K0[0].slice()], why: 'The two cases are the other way round: the first is when the rival keeps the deal.' }
     ];
-    // a two by two: the right numbers or a slip's, and the verdict the right numbers give or the other one
-    var slip = M.shuffle(r, cands).filter(function(x){ return x.n.every(function(c){ return c[0] !== c[1]; }) && JSON.stringify(x.n) !== JSON.stringify(K0); })[0];
-    var holdsText = function(n, h, v){ var E = v ? 'earns' : 'makes'; return 'When its rival keeps the deal, a firm ' + E + ' ' + n[0][0] + ' by keeping it and ' + n[0][1] + ' by cheating; when its rival cheats, it ' + E + ' ' + n[1][0] + ' by keeping and ' + n[1][1] + ' by cheating, so the cartel ' + (h ? 'holds' : 'breaks down') + '.'; };
-    var four = [[K0, holds], [K0, !holds], [slip.n, holds], [slip.n, !holds]], vv = [r.int(0, 1), r.int(0, 1)];
-    var texts = four.map(function(x){ return holdsText(x[0], x[1], r.int(0, 1)); }); void vv;
-    var idx = M.shuffle(r, [0, 1, 2, 3]), picked = [null, { why: 'Those numbers are right, but they do not lead there: compare keeping and cheating in each case.' }, slip, slip];
+    /* As the proof step: four number sets (the key and three slips), each option drawing the conclusion its own numbers
+       give, so no option can be dropped for disagreeing with itself; slips with a clear verdict first. */
+    var verdictOf = function(n){ var k1 = n[0][0] > n[0][1], k2 = n[1][0] > n[1][1]; return k1 && k2 ? 'h' : !k1 && !k2 ? 'b' : 'm'; };
+    var ok = M.shuffle(r, cands).filter(function(x){ return x.n.every(function(c){ return c[0] !== c[1]; }); });
+    // aim at two options per verdict (the key's and the other), so no verdict word marks the key; a slip with no clear
+    // verdict only when nothing else is left
+    var kv = verdictOf(K0), ov = kv === 'h' ? 'b' : 'h', used = [JSON.stringify(K0)], picked0 = [];
+    function take(f, n){ ok.forEach(function(x){ if(n > 0 && picked0.length < 3 && f(verdictOf(x.n)) && used.indexOf(JSON.stringify(x.n)) < 0){ used.push(JSON.stringify(x.n)); picked0.push(x); n--; } }); }
+    take(function(v){ return v === ov; }, 2); take(function(v){ return v === kv; }, 1); take(function(v){ return v === 'm'; }, 1); take(function(){ return true; }, 3);
+    var CON = { h: 'keeping pays more both times, so each firm keeps the deal and the cartel holds', b: 'cheating pays more both times, so each firm cheats and the cartel breaks down', m: 'neither choice pays more both times, so the cartel holds or breaks down by the rival' };
+    var holdsText = function(n, v, rr){ var E = ['earns', 'makes', 'gets', 'takes in', 'ends up with'][rr.int(0, 4)], W = rr() < 0.5 ? 'When' : 'If'; return W + ' its rival keeps the deal, a firm ' + E + ' ' + n[0][0] + ' by keeping it and ' + n[0][1] + ' by cheating; ' + (W === 'When' ? 'when' : 'if') + ' its rival cheats, it ' + E + ' ' + n[1][0] + ' by keeping and ' + n[1][1] + ' by cheating, so ' + CON[verdictOf(n)] + '.'; };
+    var sets = [K0].concat(picked0.map(function(x){ return x.n; }));
+    var bw = balanced(r, function(rr){ return { opts: sets.map(function(n){ return holdsText(n, 0, rr); }) }; }, 0, sets.length);
+    var texts = bw.opts;
+    var idx = M.shuffle(r, sets.map(function(x, i){ return i; })), picked = [null].concat(picked0);
     var gx = Math.abs(G.keep), gy = Math.abs(G.cheat);
     var reason = holds ? 'With the fine, keeping the deal pays more whatever the rival does (' + gx + ' and ' + gy + ' more), so keeping is dominant for both and (' + kp + ', ' + kp + ') is the Nash equilibrium.' : (fine ? 'Even after the fine, ' : '') + 'cheating pays more whatever the rival does (' + gx + ' and ' + gy + ' more), so cheating is dominant for both: each firm cheats and the cartel breaks down at (' + ch + ', ' + ch + '), though both would earn more keeping the deal.';
     var why = idx.map(function(i){ return i === 0 ? 'Right. ' + cap(reason) : picked[i].why + ' ' + cap(reason); });
@@ -408,7 +424,7 @@
       { key: 'holds', kind: 'choice', practice: '2.B', level: 'analyze', label: 'Does the cartel hold? Pick the argument that is right, numbers and all.', options: idx.map(function(i){ return texts[i]; }), why: why, correct: idx.indexOf(0) }
     ];
     return { type: 'cartel', ctx: ctx.id, topic: ctx.topic, fine: fine, holds: holds,
-      text: intro(ctx, s0) + '<p>The two firms agree to both play ' + kp + ', the cell with the largest combined payoff. ' + fineText + '</p>',
+      text: intro(ctx, s0) + '<p>Both playing ' + kp + ' is the cell with the largest combined payoff. ' + fineText + '</p>',
       matrix: s0, after: fine ? s1 : null, change: fine ? { fine: fine } : null, steps: steps,
       solution: [fine ? 'The fine moves ' + fine + ' from the cheater to the rival in the two cells where one firm cheats; the other two cells do not change.' : 'Without a fine the payoffs stay as they are.', cap(reason), 'Each firm compares only its own payoffs, so a deal that is best for both together breaks down unless cheating stops paying.'] };
   }
