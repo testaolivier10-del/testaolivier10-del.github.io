@@ -75,11 +75,18 @@
   /* ================================================================== the body (380 x 640) */
   /* A person in anatomical position (palms forward), drawn with the torso opened to show the organs. Every organ that a
      place names is its own shape (data-org) so the built word can act on it. */
+  /* The body's two gradients live once in a hidden shared SVG, so drawing the body in more than one place never
+     repeats an id. */
+  function wrDefs(){
+    if(typeof document === 'undefined' || document.getElementById('wr2-skin')) return;
+    var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0" focusable="false" xmlns="http://www.w3.org/2000/svg">' + '<defs><radialGradient id="wr2-skin" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#F2CDB0"/><stop offset="1" stop-color="#D9A27F"/></radialGradient><linearGradient id="wr2-cav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3B34"/><stop offset="1" stop-color="#5E2A25"/></linearGradient></defs>' + '</svg>';
+    document.body.appendChild(d);
+  }
   function bodyArt(){
     var skin = 'M190,10 C222,10 238,34 238,62 C238,92 224,112 208,118 L208,138 C232,142 262,146 276,156 C290,166 294,190 298,228 L306,330 L318,410 C322,430 320,446 314,452 C306,456 300,444 300,430 L286,334 L276,250 L268,300 C266,340 268,370 262,404 L246,620 C246,630 238,636 226,636 L212,636 C204,636 202,628 204,620 L198,440 L182,440 L176,620 C178,628 176,636 168,636 L154,636 C142,636 134,630 134,620 L118,404 C112,370 114,340 112,300 L104,250 L94,334 L80,430 C80,444 74,456 66,452 C60,446 58,430 62,410 L74,330 L82,228 C86,190 90,166 104,156 C118,146 148,142 172,138 L172,118 C156,112 142,92 142,62 C142,34 158,10 190,10 Z';
     var h = '';
-    h += '<defs><radialGradient id="wr2-skin" cx="0.45" cy="0.3" r="0.8"><stop offset="0" stop-color="#F2CDB0"/><stop offset="1" stop-color="#D9A27F"/></radialGradient>' +
-      '<linearGradient id="wr2-cav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3B34"/><stop offset="1" stop-color="#5E2A25"/></linearGradient></defs>';
+    wrDefs();
     h += '<path class="wr2-skin" d="' + skin + '"/>';
     // ears and the face
     h += '<path class="wr2-skin2" data-org="ear" d="M142,60 C132,58 130,82 142,86 Z M238,60 C248,58 250,82 238,86 Z"/>';
