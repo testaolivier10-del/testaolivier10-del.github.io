@@ -301,3 +301,4 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
 - [ ] Optional: an AP® Precalculus teacher reviews the course (the "not yet reviewed" note stays until then).
 
 - 2026-11-16 (tools frame F4): every tool uses the standard tool frame (stage dropdown, hint ladder, finished card) from its course kit; notes in `docs/tools-frame-notes/`.
+- 2026-12-24 (tools v2): Regression lab rebuilt; brief `docs/tools-v2-pcalc-regression-lab-brief.md`. No tool of the course is on the old layout now.
