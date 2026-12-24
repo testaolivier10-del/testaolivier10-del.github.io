@@ -133,3 +133,9 @@ Review: `docs/tools-v2-reviews/micro3-review-2026-12-23.md` (BLOCK; must fix 5 h
   - Labor: `ApMicroGrade.graph`'s outcome point is graded from the curves drawn, as E2 is (`mic-grade.js`, one line;
     the apmicro graph and core tests pass), so labor demand alone keeps it when the market result is right.
 - Scenarios now 176.
+
+## Recheck fixes (2026-12-23)
+- `pc-loss` and `pc-loss-2`: the No options use the key's nouns (variable cost, fixed cost) with wrong reasons;
+  `labor-hire` reworded the same way; `msy-hire` "each extra worker". `hits2` also runs without its stop list on
+  every reason step (`hits2(step, { stop: false })`).
+- The test fixture `scripts/test/fixtures/apmicro-data/pages.json` is a copy of `microeconomics/data/pages.json`.

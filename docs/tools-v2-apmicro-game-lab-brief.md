@@ -122,3 +122,12 @@ Review: `docs/tools-v2-reviews/micro3-review-2026-12-23.md` (BLOCK, five must fi
 - **Should fixes.** The drill matrix colours the second firm's payoffs without the underline (in Explore an underline
   is a best reply). Where the game played at once has no or two Nash equilibria, Moves first compares the leader's
   payoff leading and following (from both trees) and says when moving second pays, as in Sale week.
+
+## Recheck fixes (2026-12-23)
+- The quiz tree is no longer capped at 320 px by the shared figure rule (`.gl-qtree .glq-tree{max-width:none}`); its
+  labels are 15 px in the drawing, and the sweep's tree probe checks every rendered text is at least 11 px and 4 px
+  clear of every other.
+- "Does the cartel hold": no slip reorders the key's own numbers (a swapped pair, both swapped, the cases swapped, the
+  wrong line), and none shares three numbers with it, unless nothing else is left; a breakdown problem always has a
+  fine below both gains (with no fine every slip would reorder the key's numbers). The depth test gained the
+  case-pairs guesser. Explore's Cartel still starts at no fine.

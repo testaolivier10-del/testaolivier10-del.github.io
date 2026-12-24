@@ -63,10 +63,14 @@ export function measure(slug, only) {
         const a = pat[s.key] || (pat[s.key] = { n: 0, h: {} }); a.n++;
         for (const [k, v] of Object.entries(hits(s, plain(p.text) + ' ' + plain(s.label)))) a.h[k] = (a.h[k] || 0) + v;
         // the reason steps (and the cartel verdict) also face the no-absolute and word-majority guessers (review must fix 5)
-        if (/^check-|^holds$/.test(s.key)) for (const [k, v] of Object.entries(hits2(s))) a.h[k] = (a.h[k] || 0) + v;
+        if (/^check-|^holds$/.test(s.key)) { for (const [k, v] of Object.entries(hits2(s))) a.h[k] = (a.h[k] || 0) + v; for (const [k, v] of Object.entries(hits2(s, { stop: false }))) a.h[k + '-nostop'] = (a.h[k + '-nostop'] || 0) + v; }
         // the cartel verdict: a student who knows the rule keeps only the options whose verdict follows their own numbers
         if (s.key === 'holds') { const cons = s.options.map((o, i) => { const m = plain(o).match(/(-?\d+) by keeping it and (-?\d+) by cheating; .* (-?\d+) by keeping and (-?\d+) by cheating, so (.*)$/); if (!m) return -1; const k1 = +m[1] > +m[2], k2 = +m[3] > +m[4], v = k1 && k2 ? /holds\.$/ : !k1 && !k2 ? /breaks down\.$/ : /by the rival\.$/; return v.test(m[5]) ? i : -1; }).filter(i => i >= 0);
-          a.h.consistency = (a.h.consistency || 0) + (!cons.length ? 1 / s.options.length : cons.includes(s.correct) ? 1 / cons.length : 0); }
+          a.h.consistency = (a.h.consistency || 0) + (!cons.length ? 1 / s.options.length : cons.includes(s.correct) ? 1 / cons.length : 0); 
+          // and one that picks the option sharing the most case pairs (the two numbers of a case, either order) with the others
+          const pairs = s.options.map(o => { const m = plain(o).match(/(-?\d+) by keeping it and (-?\d+) by cheating; .* (-?\d+) by keeping and (-?\d+) by cheating/); return m ? [[+m[1], +m[2]].sort().join(','), [+m[3], +m[4]].sort().join(',')] : []; });
+          const shared = pairs.map((ps, i) => ps.reduce((acc, q) => acc + pairs.filter((qs, j) => j !== i && qs.includes(q)).length, 0)), mx = Math.max(...shared), mn = Math.min(...shared), top = shared.map((x, i) => x === mx ? i : -1).filter(i => i >= 0);
+          a.h['case-pairs'] = (a.h['case-pairs'] || 0) + (mx === mn ? 1 / s.options.length : top.includes(s.correct) ? 1 / top.length : 0); }
         // A reason step (Graph studio's check-n) asks for one fixed claim of its scenario: its keyed words are the claim
         // itself, so the across-problem guessers would measure memory of the answer, not a pattern (as micro2's two
         // fixed-claim steps); it faces every per-problem guesser above, and its wordings vary.

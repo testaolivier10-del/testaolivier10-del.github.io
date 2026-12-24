@@ -77,10 +77,12 @@ async function after(page, o) {
   await page.evaluate(() => localStorage.setItem('tk2c:apmicro-glx', '1'));
   // the Test yourself tree: every text at least 4 px clear of every other, at this width, for every game and leader
   const tb = await page.evaluate(() => { const M = window.ApMicroMath.gameLab, o2 = [], W = document.querySelector('.glx-scene').getBoundingClientRect().width;
-    const d = document.createElement('div'); d.className = 'gl-qfig gl-qtree'; d.style.width = Math.min(680, W) + 'px'; document.body.appendChild(d);
-    M.GAMES.concat([M.CARTEL]).forEach(g => [0, 1].forEach(L => { d.innerHTML = window.__glqTree(M.spec(g), L); const T = [...d.querySelectorAll('text')].map(t => [t.textContent, t.getBoundingClientRect()]);
+    const d = document.createElement('div'); d.className = 'gl-qfig'; const cf = document.createElement('figure'); cf.className = 'cd-fig'; const qt = document.createElement('div'); qt.className = 'gl-qtree'; cf.appendChild(qt); d.appendChild(cf); d.style.width = Math.min(680, W) + 'px'; document.body.appendChild(d);
+    M.GAMES.concat([M.CARTEL]).forEach(g => [0, 1].forEach(L => { qt.innerHTML = window.__glqTree(M.spec(g), L); const T = [...d.querySelectorAll('text')].map(t => [t.textContent, t.getBoundingClientRect()]);
       T.forEach((a, i) => T.slice(i + 1).forEach(b => { const r = a[1], q = b[1]; if (r.left < q.right + 4 && q.left < r.right + 4 && r.top < q.bottom + 4 && q.top < r.bottom + 4) o2.push(g.id + ' leader ' + L + ': "' + a[0] + '" and "' + b[0] + '"'); }));
-      T.forEach(a => { if (parseFloat(getComputedStyle(d.querySelector('text')).fontSize) && a[1].height < 10) o2.push(g.id + ': text under 11 px "' + a[0] + '"'); }); }));
+      // rendered size: the font size times the svg's scale on screen, at least 11 px (recheck item 1)
+      const sv = d.querySelector('svg'), sc = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width;
+      [...d.querySelectorAll('svg text')].forEach(t => { const px = parseFloat(getComputedStyle(t).fontSize) * sc; if (px < 11) o2.push(g.id + ': text rendered at ' + px.toFixed(1) + ' px "' + t.textContent + '"'); }); }));
     d.remove(); return o2; });
   tb.forEach(m => out.push('quiz tree: ' + m)); n++;
   return { out, n };

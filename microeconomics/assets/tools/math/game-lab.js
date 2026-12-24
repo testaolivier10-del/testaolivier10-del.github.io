@@ -363,7 +363,9 @@
     for(var t = 0; t < 4000 && !base; t++){
       var P = makeCartel(r), g1 = P[0][1][0] - P[1][1][0], g2 = P[0][0][0] - P[1][0][0], lo = Math.min(g1, g2), hi = Math.max(g1, g2);
       if(holds){ var f = 5 * r.int(Math.floor(hi / 5) + 1, Math.floor(hi / 5) + 4); fine = f; base = P; }
-      else { var fs = []; for(var q = 0; q < lo; q += 5) fs.push(q); fine = r() < 0.4 ? 0 : r.pick(fs); base = P; }
+      // a fine below both gains (never none: with no fine every slip of the verdict step would reorder the key's own
+      // numbers, recheck item 2; Explore's Cartel starts at no fine)
+      else { var fs = []; for(var q = 5; q < lo; q += 5) fs.push(q); if(!fs.length) continue; fine = r.pick(fs); base = P; }
     }
     var g = { players: ctx.players, payoffs: base, unitLabel: 'thousands of dollars' };
     var s0 = spec(g, null, ['nash']), s1 = cartelSpec(g, fine, ['nash']), G = cartelGains(g, fine), G0 = cartelGains(g, 0);
@@ -391,10 +393,8 @@
       { n: tb(base), why: 'Those are the payoffs before the fine.' },
       { n: rivalQ, why: 'Those numbers mix up the two firms’ payoffs: read one firm’s own payoffs in each case.' },
       { n: tb(cartelPays(base, -fine)), why: 'The fine goes from the cheater to the rival, not the other way.' },
-      { n: tb(gov), why: 'The rival receives the fine the cheater pays: add it to the rival’s payoff as well.' },
       { n: tb(cartelPays(base, 2 * fine)), why: 'The fine is counted twice there: move it once, from the cheater to the rival.' },
       { n: tb(cartelPays(base, Math.round(fine / 10) * 5)), why: 'Only part of the fine is moved there: the whole fine goes from the cheater to the rival.' },
-      { n: [[P1[1][1][0], P1[1][0][0]], [P1[0][1][0], P1[0][0][0]]], why: 'Those numbers come from the wrong line of the matrix: hold the RIVAL’s choice fixed and compare this firm’s two payoffs.' },
       { n: [K0[0].slice(), [K0[1][1], K0[1][0]]], why: 'Read the second case again: the two payoffs are the other way round.' },
       { n: [[K0[0][1], K0[0][0]], K0[1].slice()], why: 'Read the first case again: the two payoffs are the other way round.' },
       { n: [[K0[0][1], K0[0][0]], [K0[1][1], K0[1][0]]], why: 'Keeping and cheating are the other way round in both cases.' },
@@ -407,8 +407,14 @@
     // aim at two options per verdict (the key's and the other), so no verdict word marks the key; a slip with no clear
     // verdict only when nothing else is left
     var kv = verdictOf(K0), ov = kv === 'h' ? 'b' : 'h', used = [JSON.stringify(K0)], picked0 = [];
-    function take(f, n){ ok.forEach(function(x){ if(n > 0 && picked0.length < 3 && f(verdictOf(x.n)) && used.indexOf(JSON.stringify(x.n)) < 0){ used.push(JSON.stringify(x.n)); picked0.push(x); n--; } }); }
+    // at most one slip made by reordering the key's own numbers (a swapped pair, both swapped, the cases swapped), so no
+    // option shares the most case pairs with the others (recheck item 2)
+    var reorder = function(x){ return x.n.every(function(c){ return K0.some(function(k){ return (k[0] === c[0] && k[1] === c[1]) || (k[0] === c[1] && k[1] === c[0]); }); }); }, hadRe = false;
+    function take(f, n){ ok.forEach(function(x){ if(n > 0 && picked0.length < 3 && f(verdictOf(x.n)) && used.indexOf(JSON.stringify(x.n)) < 0 && !(hadRe && reorder(x))){ used.push(JSON.stringify(x.n)); picked0.push(x); if(reorder(x)) hadRe = true; n--; } }); }
+    // the key's own numbers reordered share both case pairs with it, so they come only when nothing else is left
+    hadRe = true;
     take(function(v){ return v === ov; }, 2); take(function(v){ return v === kv; }, 1); take(function(v){ return v === 'm'; }, 1); take(function(){ return true; }, 3);
+    hadRe = false; take(function(){ return true; }, 3);
     var CON = { h: 'keeping pays more both times, so each firm keeps the deal and the cartel holds', b: 'cheating pays more both times, so each firm cheats and the cartel breaks down', m: 'neither choice pays more both times, so the cartel holds or breaks down by the rival' };
     var holdsText = function(n, v, rr){ var E = ['earns', 'makes', 'gets', 'takes in', 'ends up with'][rr.int(0, 4)], W = rr() < 0.5 ? 'When' : 'If'; return W + ' its rival keeps the deal, a firm ' + E + ' ' + n[0][0] + ' by keeping it and ' + n[0][1] + ' by cheating; ' + (W === 'When' ? 'when' : 'if') + ' its rival cheats, it ' + E + ' ' + n[1][0] + ' by keeping and ' + n[1][1] + ' by cheating, so ' + CON[verdictOf(n)] + '.'; };
     var sets = [K0].concat(picked0.map(function(x){ return x.n; }));
