@@ -528,7 +528,7 @@ const SHELL_BUDGETS = [
   /* 69 -> 70 (new user audit fixes 2026-12, docs/tools-v2-audit-2026-12.md sections 1, 11, 13, 17): sure finger taps
      on the pathway and lab figures (AnpToolKit.tapPick; the loupe itself is tools/loupe.js, loaded on first use), Test
      yourself opening on its test, plain words for the blank label boxes. Lab practical measured 69.9 KB. */
-  ['anatomy-physiology', 70],
+  ['anatomy-physiology', 70.3], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom
   /* AP® Biology (bio/, a fork of the A&P runtime): bio-core, questions, nav,
      glossary tooltips, bio.css, the generated curriculum, plus the app script
      a page loads (exams.js, the largest, with pages.css and frq-kit.js).
@@ -618,7 +618,7 @@ const SHELL_BUDGETS = [
      curriculum now lists all five chapters, and Phases 3-4 added form-aware
      expr grading (decision 15), the exam config and the "Make it specific"
      builder; measured 70.9 KB. */
-  ['precalculus', 72.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['precalculus', 72.8], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom. Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Calculus BC (calculus-bc/, docs/apcalcbc-architecture.md): its own files only, the
      curriculum, the accent (cbc.css) and the interval grader (cbc-interval.js); the runtime it
      runs is AB's and counts in the calculus shell above. Measured 8.1 KB before any unit is published
@@ -636,7 +636,7 @@ const SHELL_BUDGETS = [
      gzipped; measured 87.1, with the same room for the curriculum. */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['macroeconomics', 90.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['macroeconomics', 90.8], // Tools v2 release merge (2026-12-23): main's student-test fixes plus the tools branch together measured just over (under 0.05 KB); +0.3 KB headroom. Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Microeconomics (microeconomics/, a fork of the AP® Macroeconomics runtime, docs/apmicro-spec.md
      decision 1): ApMicroCalc in place of ApMacroCalc, the graph engine extended with areas, curved
      curves, lines and two panels (mic-graph.js), and the payoff matrix (mic-matrix.js). Measured 111.1 KB at Phase 0 (2026-11-09): mic-graph.js alone is
