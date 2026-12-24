@@ -174,6 +174,10 @@ locally (`BROWSER=1` adds the browser checks). New check-site rules go in `scrip
 checkout), 3 days of Premium for a new account (`2026-12g-signup-trial.sql`), invites in the score card and the limit
 card, and the owner step at merge.
 
+## First free-response question free (2026-12-24)
+
+`docs/first-frq-free.md` is the status file: `LevlPremium.freeFrq`, why, and what to watch.
+
 ## Invite friends
 
 `docs/invites.md` is the status file: owner decisions (7-day gift since 2026-12-19, 7-day reward after 20 answers, 8 a year),
