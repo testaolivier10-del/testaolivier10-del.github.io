@@ -124,6 +124,8 @@
   function one(K, id){
     var unit = app.getAttribute('data-unit'), topic = app.getAttribute('data-topic');
     var locked = Core && Core.locked && Core.locked(unit, topic);
+    var P = window.LevlPremium;
+    if(locked && P && P.freeFrq && P.freeFrq(Core.COURSE, id)) locked = false; // the first one is free (docs/first-frq-free.md)
     if(locked){ app.innerHTML = Core.gate('exams', 'frq', topic) || ''; return; }
     app.innerHTML = '<p class="stat-small">Loading…</p>';
     K.load(BASE, id).then(function(f){

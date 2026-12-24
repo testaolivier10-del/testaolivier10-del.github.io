@@ -1190,6 +1190,20 @@
     };
   }
 
+  /* The first locked free-response question opened in each course is free, whichever unit it is in
+     (docs/first-frq-free.md): most people who land on one come from ChatGPT or Bing for that exact question.
+     It stays free in this browser; every other locked one shows the Premium card. */
+  var FRQ_KEY = 'levlprep_free_frq_v1';
+  function freeFrq(course, id) {
+    if (!COURSES[course] || !id) return false;
+    if (has(course)) return true;
+    var s = readJson(FRQ_KEY);
+    if (s[course]) return s[course] === id;
+    s[course] = id;
+    writeJson(FRQ_KEY, s);
+    return readJson(FRQ_KEY)[course] === id;
+  }
+
   /* ---- what a page renders ---------------------------------------------- */
 
   function openAttrs(course, source) {
@@ -2054,6 +2068,7 @@
     courseTally: courseTally,
     todayScore: todayScore,
     freeExam: freeExam,
+    freeFrq: freeFrq,
     onChange: onChange,
     refresh: refresh,
     lastSynced: lastSynced,

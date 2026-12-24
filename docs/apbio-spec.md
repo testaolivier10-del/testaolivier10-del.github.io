@@ -557,3 +557,8 @@ step 5 turns the sale on.
       (Units 3+, every simulator but osmosis, FRQ rubrics outside Units 1-2, more than one exam,
       more than 15 questions a day).
 
+
+## Printable practice sets (2026-12-23)
+
+`bio/print/biology-practice-set-1.pdf` (Units 1 to 4, 20 questions from the bank, key with reasons) is linked from the
+teachers page. Built by `scripts/print-sets/apbio-set-1.py`; rerun it and reprint the PDF if one of its questions changes.
