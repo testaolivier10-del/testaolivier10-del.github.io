@@ -14,7 +14,7 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 6. fixed: numeric-answer items skipped (AP courses about 3,100; most of Calc AB, BC, Precalc, Physics).
 7. fixed (1.2.0): typed-expression items (Calc AB, BC, Precalc, 382) graded in the card by the site's own graders (calc-expr.js, pcalc-expr.js), with the common-mistake notes.
 8. fixed (1.2.0): ordering (393, NREMT and AP and A&P) and predict items (396) have card controls. Still later: drag, table, graph, matrix and model items (the site's own tools do these).
-9. flag (1.2.0): A&P picture questions (337, the pinned-label kind) built, with covers and the pin; shown when CHATGPT_APP_V2 is on because the card must load images from levlprep.com (a CSP change OpenAI reviews). Drawn graphs (inline SVG) were already in.
+9. flag (1.2.0): A&P picture questions (337, the pinned-label kind) built, with covers and the pin; shown when CHATGPT_APP_PICS is on (after the 1.4.0 scan) because the card must load images from levlprep.com (a CSP change OpenAI reviews). Drawn graphs (inline SVG) were already in.
 10. fixed: questions with stray spacing from stripped tags ("prefix , the part").
 
 ## Search
