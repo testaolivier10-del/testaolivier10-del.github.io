@@ -5236,13 +5236,15 @@ async function classPublicRoute(request, env, path) {
    only). Nothing about the person is stored: the daily count is keyed by ChatGPT's anonymous subject id in the
    edge cache for one day. */
 
-const APP_VERSION = '1.3.0';
-const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v1.html';
+const APP_VERSION = '1.4.0';
+const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v2.html';
+// The address OpenAI approved with 1.3.0. Still served: ChatGPT keeps asking for it until its scan takes the new one.
+const APP_WIDGET_OLD = 'ui://widget/levlprep-practice-v1.html';
 const APP_WIDGET_MIME = 'text/html;profile=mcp-app';
 const APP_FREE_PER_DAY = 15;
 const APP_MAX_PER_CALL = 5;
 const APP_PH_KEY = 'phc_kj6qUemB9mJAmPtpLF7TqAubBYksUsc5aTs2vXEg685x';   // public project key (assets/analytics.js)
-const APP_COURSE_KEYS = ['nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug'];
+const APP_COURSE_KEYS = ['nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics'];
 const APP_COURSE_WORDS = {
   nremt: ['nremt', 'emt', 'ems', 'paramedic', 'emergency medical', 'prehospital'],
   ochem: ['ochem', 'organic chemistry', 'organic chem', 'orgo', 'o chem'],
@@ -5258,6 +5260,8 @@ const APP_COURSE_WORDS = {
   apcalcbc: ['calc bc', 'calculus bc', 'ap calc bc'],
   apmacro: ['macro', 'macroeconomics', 'ap macro', 'macroecon'],
   apmicro: ['micro', 'microeconomics', 'ap micro', 'microecon'],
+  // Not the bare word: "AP Bio genetics" is AP Biology, and "genetics" alone should offer every course that has it.
+  genetics: ['college genetics', 'genetics course', 'genetics class', 'intro genetics', 'introductory genetics'],
   aphug: ['aphg', 'aphug', 'human geography', 'ap human geo', 'ap hug'],
 };
 /* Words students use that the notes do not (seen in the 2026-12-14 search test). Each adds words to the query. */
@@ -5524,8 +5528,8 @@ function appPick(pool, n, seen, diff) {
   return { picked: out, reset };
 }
 
-function appPool(bank, topic, v2) {
-  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || [], v2 ? bank.q[topic.t + '#pic'] || [] : []];
+function appPool(bank, topic, pics) {
+  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || [], pics ? bank.q[topic.t + '#pic'] || [] : []];
   let pool = lists.flat();
   if (topic.ids) { const ids = new Set(topic.ids); pool = pool.filter((q) => ids.has(q.id)); }
   return pool;
@@ -5539,7 +5543,7 @@ function appTrack(ctx, user, event, props) {
   ctx.waitUntil(fetch('https://us.i.posthog.com/i/v0/e/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {}));
 }
 
-/* Tools. The reviewed set (version 1.0.0) stays as it was until OpenAI approves; with CHATGPT_APP_V2 = "on" the
+/* Tools. OpenAI approved 1.3.0 on 2026-12-24; with CHATGPT_APP_V2 = "on" (1.4.0) the
    practice tool also takes a difficulty and specific question ids, and the card can ask for more (docs/chatgpt-app.md). */
 function appTools(v2) {
   const practice = {
@@ -5576,7 +5580,7 @@ function appTools(v2) {
     {
       name: 'search_topics',
       title: 'Find LevlPrep topics',
-      description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
+      description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', minLength: 1, description: 'What the student wants to study, e.g. "SN1 vs SN2" or "AP Bio cellular respiration".' }, course: { type: 'string', enum: APP_COURSE_KEYS, description: 'Optional course key when it is known.' } }, required: ['query'], additionalProperties: false },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
@@ -5605,6 +5609,7 @@ function appMin(s) { const m = Math.round((s || 0) / 60); return m ? m + ' min' 
 async function appCall(env, name, args, reqMeta, ctx, session) {
   args = args || {};
   const v2 = env.CHATGPT_APP_V2 === 'on';
+  const pics = v2 && env.CHATGPT_APP_PICS === 'on';
   const index = await appIndex(env);
   const user = await appUserKey(reqMeta, session);
   const findTopic = (c, t) => index.topics.find((x) => x.c === c && x.t === t);
@@ -5612,7 +5617,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     const course = appGuessCourse(args.course, args.query);
     const found = appSearch(index, args.query, course, 8);
     appTrack(ctx, user, 'app_search', { course: course || 'any', results: found.length, top_course: found[0] ? found[0].c : null, top_topic: found[0] ? found[0].t : null });
-    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses: try the course name with the topic, or answer from your own knowledge without LevlPrep.', { topics: [] });
+    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics and 12 AP courses: try the course name with the topic, or answer from your own knowledge without LevlPrep.', { topics: [] });
     const topics = found.slice(0, 6).map((t) => ({ course: t.c, course_name: (appCourse(index, t.c) || {}).name, topic: t.t, title: t.n, questions: t.q, notes_url: appLink(t.u, 'search'), video: t.v ? true : undefined }));
     const courses = [...new Set(topics.map((t) => t.course))];
     const note = !course && courses.length > 1 ? `\n\nThese match in ${courses.length} courses. If you do not know which course the student is taking, ask before choosing.` : '';
@@ -5698,7 +5703,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     if (topic.x) return appText(`That is ${topic.n}, an information page. Use get_notes with course ${topic.c} and topic ${topic.t} to explain it, or practice a topic of the course.`, null);
     const c = appCourse(index, course);
     const bank = await appBank(env, course);
-    const pool = appPool(bank, topic, v2);
+    const pool = appPool(bank, topic, pics);
     const links = { notes: appLink(topic.u, 'practice'), practice: appLink(topic.p || c.practice, 'practice'), path: appLink(c.path, 'practice'), report: 'mailto:hello@levlprep.com' };
     if (topic.v) links.video = appLink('https://www.youtube.com/watch?v=' + topic.v.id, 'practice');
     const next = (topic.nx || []).map((id) => findTopic(course, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n, url: appLink(x.u, 'practice') }));
@@ -5708,7 +5713,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     if (wantIds && wantIds.length) {
       const all = Object.values(bank.q).flat();
       const byId = new Map(all.map((q) => [q.id, q]));
-      chosen = wantIds.map((id) => byId.get(id)).filter((q) => q && (v2 || !q.f)).slice(0, count);
+      chosen = wantIds.map((id) => byId.get(id)).filter((q) => q && (pics || !q.f)).slice(0, count);
       if (reviewRows) { base.review = true; base.topic_title = 'Review: questions you missed'; }
     }
     const quota = await appQuota(user, Math.min(count, (chosen || pool).length));
@@ -5730,7 +5735,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
       if (q.a) o.a = q.a;
       if (q.v) o.v = q.v;
       if (q.x) { o.x = q.x; o.g = q.g; }
-      if (q.f && v2) o.f = q.f;
+      if (q.f && pics) o.f = q.f;
       if (q.sk && bank.s && bank.s[q.sk]) o.st = bank.s[q.sk];
       return o;
     });
@@ -5766,7 +5771,7 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .top{background:var(--band);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .top b{font-size:14px}.top span{font-size:12px;opacity:.85}.brand{font-weight:800;letter-spacing:.01em}
 .bar{height:4px;background:rgba(255,255,255,.18)}.bar i{display:block;height:100%;background:var(--gold);transition:width .25s}
-.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto;max-height:420px;overflow-y:auto}
+.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto;max-height:560px;overflow-y:auto}
 .stim table{border-collapse:collapse;font-size:13px}.stim td,.stim th{border:1px solid var(--line);padding:4px 8px;text-align:left}
 .stim svg{display:block;max-width:100%;height:auto;margin:6px auto;font:600 12px system-ui,sans-serif;--s1:#B0123A;--s2:#0072B2;--s3:#009E73;--s4:#D55E00;--s5:#7A4F9E}
 @media (prefers-color-scheme:dark){.stim svg{--s1:#F590AC;--s2:#6BB4E8;--s3:#52CFA6;--s4:#F29A5C;--s5:#C3A3E0}}
@@ -5779,6 +5784,9 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .stim svg .s1.s1{stroke:var(--s1);color:var(--s1)}.stim svg .s2.s2{stroke:var(--s2);color:var(--s2)}.stim svg .s3.s3{stroke:var(--s3);color:var(--s3)}.stim svg .s4.s4{stroke:var(--s4);color:var(--s4)}.stim svg .s5.s5{stroke:var(--s5);color:var(--s5)}
 .stim svg [class*=-pt].s1,.stim svg .pt.s1,.stim svg .bar.s1{fill:var(--s1)}.stim svg [class*=-pt].s2,.stim svg .pt.s2,.stim svg .bar.s2{fill:var(--s2)}.stim svg [class*=-pt].s3,.stim svg .pt.s3,.stim svg .bar.s3{fill:var(--s3)}.stim svg [class*=-pt].s4,.stim svg .pt.s4{fill:var(--s4)}
 .stim svg .is-open{fill:var(--card)!important}.stim svg text.s1,.stim svg text.s2,.stim svg text.s3,.stim svg text.s4{stroke:none;fill:currentColor}
+.stim svg{min-width:0!important;max-width:100%!important}.stim svg .gen-ped-off.gen-ped-off,.stim svg .gen-ped-on.gen-ped-on,.stim svg .gen-ped-mark.gen-ped-mark{stroke:var(--ink);stroke-width:2;fill:var(--card)}.stim svg .gen-ped-on.gen-ped-on,.stim svg .gen-ped-mark.gen-ped-mark{fill:#7A4F9E}
+.stim li svg{display:inline-block;vertical-align:middle;margin:0 6px 0 0;width:22px}.stim li:has(>svg){list-style:none;margin-left:-20px}
+.stim pre{margin:8px 0;overflow-x:auto;font:600 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .res:focus{outline:none}
 .ord{display:grid;gap:8px}.ord li{list-style:none;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}.ord{padding:0;margin:0}
 .ord li.ok{border-color:var(--ok);background:var(--okbg)}.ord li.no{border-color:var(--no);background:var(--nobg)}.ord .pos{font-weight:800;color:var(--muted);min-width:18px}.ord .txt{flex:1}
@@ -5787,7 +5795,7 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .pred .pn{font-weight:600;margin-bottom:6px}.pred .seg{display:flex;gap:6px;flex-wrap:wrap}.pred .seg button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
 .pred .seg button[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}.pred .seg button[disabled]{cursor:default}
 .fig{position:relative;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.fig img{display:block;width:100%;height:auto}
-.fig .cov{position:absolute;background:#fff;border-radius:3px}.fig .pin{position:absolute;border:3px solid #e8590c;border-radius:6px;background:rgba(232,89,12,.18);display:flex;align-items:center;justify-content:center;font-weight:900;color:#e8590c}
+.fig .cov{position:absolute;background:#fff;border-radius:3px}.fig .pin{position:absolute;border:3px solid #e8590c;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#e8590c}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}.expr .lhs{color:var(--muted);margin-right:6px}.expr input{width:min(100%,360px)}.err{color:var(--no);font-size:13px;margin-top:6px}.stim>b:first-child{display:block;margin-bottom:6px}
 .q{font-weight:600;margin:0 0 6px}.kind{font-size:12px;color:var(--muted);margin:0 0 10px}.opts{display:grid;gap:8px}
 button.o{all:unset;box-sizing:border-box;display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 10px 40px;cursor:pointer;background:var(--card);color:var(--ink);position:relative}
@@ -6024,7 +6032,7 @@ async function appHandle(env, msg, ctx, session) {
         protocolVersion: typeof p.protocolVersion === 'string' ? p.protocolVersion : '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'levlprep', title: 'LevlPrep', version: APP_VERSION },
-        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.' +
+        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology, college Genetics and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.' +
           (v2 ? ' When the card reports a score, offer to explain the missed questions or to repeat them with practice_questions and their question_ids.' : ''),
       });
     case 'ping':
@@ -6043,7 +6051,7 @@ async function appHandle(env, msg, ctx, session) {
     case 'resources/templates/list':
       return appRpcResult(id, { resourceTemplates: [] });
     case 'resources/read': {
-      if (p.uri !== APP_WIDGET_URI) return appRpcError(id, -32602, 'Unknown resource');
+      if (p.uri !== APP_WIDGET_URI && p.uri !== APP_WIDGET_OLD) return appRpcError(id, -32602, 'Unknown resource');
       // The site's own expression graders (calculus, precalculus) for typed answers, read from the app data.
       let graders = '';
       try { graders = (await Promise.all(['calc-expr.js', 'pcalc-expr.js'].map((f) => env.VAULT.fetch(new Request('https://vault.internal/_app/' + f)).then((r) => (r.ok ? r.text() : ''))))).join('\n'); } catch { /* typed expressions then say they need the site */ }
@@ -6051,7 +6059,7 @@ async function appHandle(env, msg, ctx, session) {
       const csp = { connectDomains: [], resourceDomains: v2 ? ['https://levlprep.com'] : [] };
       const meta = { ui: { prefersBorder: false, csp }, 'openai/widgetDescription': 'An interactive LevlPrep practice card: the student picks an answer, checks it and reads why each choice is right or wrong.', 'openai/widgetPrefersBorder': false };
       if (v2) meta['openai/widgetCSP'] = { connect_domains: [], resource_domains: ['https://levlprep.com'] };
-      return appRpcResult(id, { contents: [{ uri: APP_WIDGET_URI, mimeType: APP_WIDGET_MIME, text, _meta: meta }] });
+      return appRpcResult(id, { contents: [{ uri: p.uri, mimeType: APP_WIDGET_MIME, text, _meta: meta }] });
     }
     default:
       if (id === undefined) return null;   // a notification we do not need

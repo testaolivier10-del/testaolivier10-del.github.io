@@ -22,14 +22,13 @@ Status file. Read this, not the chat history.
 - Tools (all read-only): `search_topics` {query, course?}, `get_notes` {course, topic}, `practice_questions`
   {course?, topic?, query?, count 1-5} with the widget. Answers go only in the result's `_meta` (the card), never
   in the text or `structuredContent` the model reads.
-- Widget: `ui://widget/levlprep-practice-v1.html` (`text/html;profile=mcp-app`), MCP Apps bridge with a
+- Widget: `ui://widget/levlprep-practice-v2.html` (v1 still served) (`text/html;profile=mcp-app`), MCP Apps bridge with a
   `window.openai` fallback. One question at a time, select then Check, every option's explanation, end screen with
   the three links. MathML (calculus, precalculus) renders natively; table and text stimuli are kept as simple HTML.
 - Daily limit: 15 questions per ChatGPT user per day when ChatGPT sends `openai/subject`, counted in the edge cache
   (approximate, nothing stored). Without a subject id there is no count.
-- Genetics (live on the site since 2026-12-16) is NOT in the app: it is left out of `APP_COURSE_KEYS` in
-  `worker/src/chatgpt-app.js` and filtered out in `scripts/build-chatgpt-app.mjs`, so the listing under review does
-  not change. Add it with the next batch of listing changes.
+- Courses: every live course, Genetics included since 1.4.0. A new course needs its key and words in `APP_COURSE_KEYS`
+  and `APP_COURSE_WORDS` (a test compares them with the built data).
 - Data: `scripts/build-chatgpt-app.mjs` writes `_app/topics.json` and `_app/q/<course>.json` into
   `.deploy/vault/_app` in the deploy workflow (the API Worker's private assets; the vault route only serves lesson
   pages). 2026-12-14: 1,203 topics, 12,446 questions. Left out: questions needing a figure or picture, non single
@@ -58,15 +57,22 @@ Status file. Read this, not the chat history.
       brings back missed questions, and new sets skip anything already answered. ChatGPT's anonymous user id makes
       it last across chats; clients without one (Claude) keep it per connection. Resubmitted with a new listing,
       test cases and a new demo video (unlisted: https://youtu.be/wgjgMac-Fjk).
-- [ ] After OpenAI approves: set `CHATGPT_APP_V2 = "on"` in `worker/wrangler.toml` (difficulty and question_ids
-      options, More questions button, A&P picture questions with the levlprep.com image permission), then rescan in the OpenAI portal. That changes the tool schemas, so it may
-      need another review; do it as one batch.
+- [x] OpenAI approved 1.3.0 (seen 2026-12-25: "Version 1.3.0, Ready to publish"). Approval does not publish: someone
+      presses Publish in the portal. Publish 1.3.0 BEFORE merging 1.4.0, so what goes live is what was reviewed.
+- [ ] 1.4.0 (branch `claude/app-1.4`): `CHATGPT_APP_V2 = "on"` (difficulty, question_ids, More questions), Genetics
+      (1,205 questions), 696 questions with italics or subscripts that the data build used to drop (495 Genetics, 139
+      AP Chem, 47 AP Bio and others), pedigrees and lined-up DNA sequences drawn right, the picture pin hides the
+      label under it. The card has a new address (`...-v2.html`); the approved one is still served.
+- [ ] After OpenAI's daily scan has taken the 1.4.0 tools and card (portal, MCP tab: nothing held): set
+      `CHATGPT_APP_PICS = "on"` for the 337 A&P picture questions. Not before: the approved card may not load images.
 - [ ] Later (docs/chatgpt-app-gaps.md): picture questions, typed expressions, ordering items, sign-in, teacher
       "Assign this set", Claude directory listing (needs carousel screenshots).
 - [x] Privacy page: the app paragraph covers ChatGPT and Claude, the hashed id, the seen list and the counts.
 
-The card's address stays `ui://widget/levlprep-practice-v1.html` (the reviewed tool metadata names it). ChatGPT
-may keep the old card for a while; a reconnect or rescan loads the new one.
+How updates reach ChatGPT once published (developers.openai.com/plugins/deploy/submission): OpenAI scans the server
+daily. A tool change that passes its checks goes live by itself; a flagged one is held and the approved version of that
+tool stays. A new zip and review are needed only for the listing text and the skill. The listing still says 12 AP
+courses without Genetics: add it with the next zip.
 
 ## Test prompts for review
 

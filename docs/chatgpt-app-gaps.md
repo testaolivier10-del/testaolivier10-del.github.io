@@ -34,8 +34,8 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 22. fixed: two questions sharing one data table could appear in one set.
 23. fixed: asking for 5 when a topic has 3 gave 3 with no word why.
 24. fixed: questions with an explanation for every option were not preferred.
-25. flag: no way to ask for "the ones I missed" or a mixed review (needs a new tool option).
-26. flag: no difficulty option in the tool schema (the query-word reading in 20 covers it until then).
+25. fixed (1.4.0): no way to ask for "the ones I missed" or a mixed review (needs a new tool option).
+26. fixed (1.4.0): no difficulty option in the tool schema (the query-word reading in 20 covers it until then).
 
 ## The card
 27. fixed: the chat never learned the score or which questions were missed ("explain the one I missed" failed).
@@ -51,7 +51,7 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 37. fixed: "study path" link went to the course home, not path.html.
 38. fixed: no video link when the topic has a LevlPrep video.
 39. fixed: no "report a problem with this question" link.
-40. flag: no "More questions" button in the card (needs the card to call the tool, a tool metadata change).
+40. fixed (1.4.0): no "More questions" button in the card (needs the card to call the tool, a tool metadata change).
 
 ## Notes answers
 41. fixed: no Quick Answer text used (docs/quick-answers.json).
@@ -74,6 +74,10 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 56. fixed: a table title with math showed raw MathML tags.
 57. fixed: the number box lost what was typed (a shared variable in the card).
 58. fixed: notes answers repeated the Quick Answer as the summary.
+
+59. fixed (1.4.0): questions with <i>, <sub> or <sup> were dropped (696 across six courses).
+60. fixed (1.4.0): pedigrees had no styles in the card (no male symbols, everyone filled in); DNA lines ran together.
+61. fixed (1.4.0): the "?" pin on picture questions was see-through and showed the answer.
 
 ## Larger builds (later, after approval)
 49. later: sign in with a LevlPrep account so app practice counts on the site. Needs an OAuth 2.1 server on the Worker over Supabase accounts (authorization, token, dynamic client registration, PKCE), a consent page, and a re-review by OpenAI and Anthropic. Its own project, with the owner deciding what app practice writes to an account.
