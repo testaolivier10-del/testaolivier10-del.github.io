@@ -26,15 +26,21 @@
     cards.forEach(function(c){
       var heads = document.querySelectorAll(c.at);
       for(var i = 0; i < heads.length; i++){
-        var h = heads[i], next = h.nextElementSibling;
+        var h = heads[i];
         if(h.closest('.print-chapter')) continue;
-        if(next && next.getAttribute('data-video') === c.id) continue;
+        // Several videos can share a header: they sit in a run right after it, in the JSON's order.
+        var last = h, next = h.nextElementSibling, have = false;
+        while(next && next.hasAttribute('data-video')){
+          if(next.getAttribute('data-video') === c.id){ have = true; break; }
+          last = next; next = next.nextElementSibling;
+        }
+        if(have) continue;
         var box = document.createElement('div');
         box.innerHTML = c.html;
         var card = box.firstElementChild;
         if(!card) continue;
         assets();
-        h.parentNode.insertBefore(card, h.nextSibling);
+        h.parentNode.insertBefore(card, last.nextSibling);
       }
     });
   }

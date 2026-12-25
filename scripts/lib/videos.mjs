@@ -67,7 +67,7 @@ export function validate(data, root = ROOT) {
       const dir = COURSE_DIRS[v.course];
       if (!new RegExp(`^${dir}/(notes|lessons)/[a-z0-9-]+\\.html$`).test(p)) errs.push(`${where}: page ${p} is not a ${dir}/notes or ${dir}/lessons page`);
       else if (!existsSync(join(root, p))) errs.push(`${where}: page ${p} does not exist`);
-      if (seenPage.has(p)) errs.push(`${where}: page ${p} already shows ${seenPage.get(p)} (one video per page)`);
+      if (seenPage.get(p) === v.id) errs.push(`${where}: page ${p} listed twice`);
       seenPage.set(p, v.id);
     }
     const ch = v.chapters || [];
@@ -90,7 +90,8 @@ export function loadVideos(root = ROOT) {
   if (cached && root === ROOT) return cached;
   const data = JSON.parse(readFileSync(join(root, DATA_FILE), 'utf8'));
   const byPage = new Map();
-  for (const v of data.videos || []) for (const p of v.pages || []) byPage.set(p, v);
+  // A page can show several videos (owner, 2026-12-24): stacked in the data file's order, which is posting order.
+  for (const v of data.videos || []) for (const p of v.pages || []) byPage.set(p, [...(byPage.get(p) || []), v]);
   const out = { data, byPage };
   if (root === ROOT) cached = out;
   return out;
@@ -244,14 +245,15 @@ function placeReader(rel, html, videos) {
 
 function placeVideo(rel, html, videos) {
   const stripped = html.replace(BLOCK_RE, '');
-  const v = videos.byPage.get(rel);
-  if (!v) return stripped;
+  const got = videos.byPage.get(rel);
+  const list = !got ? [] : Array.isArray(got) ? got : [got];
+  if (!list.length) return stripped;
   const spot = SPOTS.find((s) => s.test.test(rel));
   if (!spot) throw new Error(`${rel}: ${DATA_FILE} lists a video for a page that has no video spot`);
   const m = stripped.match(spot.re);
   if (!m) throw new Error(`${rel}: the page has no place for its video (scripts/lib/videos.mjs SPOTS)`);
   const at = m.index + m[0].length;
-  return stripped.slice(0, at) + videoBlock(v, { compact: spot.compact, strip: !!spot.strip, kind: spot.kind }) + stripped.slice(at);
+  return stripped.slice(0, at) + list.map((v) => videoBlock(v, { compact: spot.compact, strip: !!spot.strip, kind: spot.kind })).join('') + stripped.slice(at);
 }
 
 /* Chapters from a YouTube description: lines that start with m:ss or h:mm:ss. */
