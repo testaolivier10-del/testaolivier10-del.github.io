@@ -13,10 +13,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 // Only courses students can open: a hidden or unpublished one has no app data.
 import { OPEN as LIVE } from './lib/courses.mjs';
-/* And only the courses the app offers: the Worker's APP_COURSE_KEYS (worker/src/chatgpt-app.js). A newly launched
-   course joins the app in its own batch, after the ChatGPT listing is reviewed again (docs/chatgpt-app.md), so
-   Genetics is left out here even though it is live on the site. */
-const COURSES = LIVE.filter((c) => c.key !== 'genetics');
+/* Every live course is in the app, Genetics since 1.4.0. A new course also needs its key and words in the Worker
+   (APP_COURSE_KEYS, APP_COURSE_WORDS in worker/src/chatgpt-app.js); the test fails when the two lists differ. */
+const COURSES = LIVE;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.find((a) => a.startsWith('--out='));
@@ -77,6 +76,7 @@ function notesOf(dir) {
 /* A stimulus (table, passage, drawn graph or math) kept as simple HTML for the practice card: text, table and emphasis
    tags with no attributes but colspan, rowspan and scope; MathML through mathHtml; inline SVG drawings (the site's own
    files) with scripts, event attributes and outside links removed. Pictures from files are left out. */
+const BLOCK = new Set(['div', 'section', 'blockquote', 'details', 'figure', 'h2', 'h3', 'h4', 'hr']);
 const KEEP = new Set(['p', 'b', 'strong', 'i', 'em', 'sub', 'sup', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'caption', 'ul', 'ol', 'li']);
 function svgSafe(svg) {
   if (/<(script|foreignobject|iframe|image|use)\b/i.test(svg)) return null;
@@ -92,9 +92,15 @@ function stimulusHtml(st) {
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, (m) => { const v = svgSafe(m); if (v == null) bad = true; keep.push(v); return `\u0000${keep.length - 1}\u0000`; })
     .replace(/<math\b[\s\S]*?<\/math>/gi, (m) => { const v = mathHtml(m); if (v == null) bad = true; keep.push(v); return `\u0000${keep.length - 1}\u0000`; });
   if (bad) return null;
-  html = html.replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (m, tag, attrs) => {
+  // Lined-up text (DNA over protein) keeps its spaces and lines.
+  html = html.replace(/<(span|pre)\b([^>]*)>((?:(?!<\/?(?:span|pre)\b)[\s\S])*)<\/\1>/gi, (m, tag, attrs, inner) => {
+    if (tag.toLowerCase() !== 'pre' && !/white-space:\s*pre/i.test(attrs)) return m;
+    keep.push('<pre>' + inner.replace(/<[^>]*>/g, '').replace(/^\n+|\s+$/g, '') + '</pre>');
+    return `\u0000${keep.length - 1}\u0000`;
+  });
+  html = html.replace(/<(\/?)(?:summary|figcaption)\b[^>]*>/gi, '<$1p>').replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (m, tag, attrs) => {
       const t = tag.toLowerCase();
-      if (!KEEP.has(t)) return '';
+      if (!KEEP.has(t)) return BLOCK.has(t) ? ' ' : '';
       if (m[1] === '/') return `</${t}>`;
       const ok = [...String(attrs).matchAll(/\b(colspan|rowspan|scope)="([a-z0-9]+)"/gi)].map((x) => ` ${x[1].toLowerCase()}="${x[2]}"`).join('');
       return `<${t}${ok}>`;
@@ -127,15 +133,27 @@ function mathHtml(str) {
   return bad ? null : out.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '').replace(/<\/?semantics>/g, '').replace(/\s+/g, ' ').trim();
 }
 
-/* Text fields of a question in card form: MathML kept (and the question marked m: 1), plain text escaped. Null when
-   some field carries markup the card cannot show safely. */
+/* Simple text markup in a question: italics (gene and variable names), bold, subscripts and superscripts (F<sub>2</sub>).
+   Kept with every attribute dropped; null when any other tag, a stray "<" or TeX is left. */
+const TEXT_TAG = /<\/?(?:i|em|b|strong|sub|sup)(?:\s[^<>]*)?>|<br\s*\/?>/gi;
+function textHtml(str) {
+  if (str.length > 4000 || /\\|\$\$|\{\}/.test(str) || str.replace(TEXT_TAG, '').includes('<')) return null;
+  return str.replace(TEXT_TAG, (m) => m.toLowerCase().replace(/^(<\/?[a-z]+)[^>]*>$/, '$1>')).replace(/&(?![a-z#0-9]+;)/gi, '&amp;');
+}
+
+/* Text fields of a question in card form: MathML and simple markup kept (and the question marked m: 1, so the card
+   shows its text as HTML), plain text escaped. Null when some field carries markup the card cannot show safely. */
 function cardText(q, fields) {
-  const anyMath = fields.some((f) => /<math\b/.test(f));
+  const html = fields.some((f) => /<math\b/.test(f) || f.search(TEXT_TAG) >= 0);
   const esc = (t) => String(t).replace(/&(?![a-z#0-9]+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const conv = (t) => (/<math\b/.test(t) ? mathHtml(t) : (anyMath ? (/[<>]/.test(t) ? null : esc(t)) : (plain(t) || t === '' ? t : null)));
+  const conv = (t) => {
+    if (/<math\b/.test(t)) return mathHtml(t);
+    if (!html) return plain(t) || t === '' ? t : null;
+    return t.search(TEXT_TAG) >= 0 ? textHtml(t) : (/[<>]/.test(t) ? null : esc(t));
+  };
   const out = fields.map((t) => conv(tidy(t)));
   if (out.some((x) => x == null)) return null;
-  if (anyMath) q.m = 1;
+  if (html) q.m = 1;
   return out;
 }
 
@@ -205,7 +223,7 @@ function apBank(dir) {
       let type = it.type || 'single';
       let fig = null;
       if (it.fig || it.figure || it.img) {
-        // Picture questions: only the site's own files with a known source, shown when CHATGPT_APP_V2 is on.
+        // Picture questions: only the site's own files with a known source, shown when CHATGPT_APP_PICS is on.
         if (!it.fig || !it.fig.src || /^https?:/.test(it.fig.src)) continue;
         fig = { src: `${SITE}/${dir}/${it.fig.src.replace(/^\.?\//, '')}`, alt: clean(it.fig.alt || ''), covers: it.fig.covers || undefined, pin: it.fig.pin || undefined };
         if (it.fig.fixes) { const fx = svgSafe(String(it.fig.fixes)); if (fx == null) continue; fig.fixes = fx; }
