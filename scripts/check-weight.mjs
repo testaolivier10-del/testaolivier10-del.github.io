@@ -776,7 +776,7 @@ const BUDGETS = [
   // is an 18 KB shell and the chapters are 144 KB of JSON fetched alongside
   // it, budgeted under DATA_BUDGETS below. First paint no longer waits on
   // thirty-nine chapters nobody asked for.
-  ['nremt/study-notes.html', 22.6], // +1 (2026-10-26): inline JSON for the chapter video cards (#lpv-reader, docs/video-lessons.md); +0.5 (r4 Part C): the Learn band and strip cards
+  ['nremt/study-notes.html', 23.2], // +0.6 (2026-12-24): two more chapter 1 video cards (stacked videos); +1 (2026-10-26): inline JSON for the chapter video cards (#lpv-reader, docs/video-lessons.md); +0.5 (r4 Part C): the Learn band and strip cards
   // 21.5 -> 22.6 (2026-11-10): 76 more interactive lessons (4 -> 80), each a section id and a lesson id in
   // window.NREMT_LESSONS for the Read | Interactive switch. The map was first cut to those two strings (it carried
   // an unused title and a spelled-out href and premium flag: 23.6 KB before, 22.4 after); the rest is inherent.
