@@ -24,7 +24,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/theme.css">
-<script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add("ss-embed");</script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site-pages.css">
 <style>
@@ -45,7 +44,7 @@
   .ss-help kbd{font:800 11.5px var(--font-ui);background:var(--white);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--muted);}
   @media (hover:none) and (pointer:coarse){.ss-help{display:none;}}
   /* Wide screens: no key hints at all (owner 2026-12-12 removed the Keys panel); the keys still work. */
-  @media (min-width:901px){html:not(.ss-embed) .ss-help{display:none;}}
+  @media (min-width:901px){.ss-help{display:none;}}
   .ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
   .ss-chip{min-height:40px;padding:8px 14px;border-radius:var(--radius-pill);border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
   .ss-chip span{color:var(--muted);font-weight:700;margin-left:4px;font-size:12.5px;}
@@ -105,13 +104,6 @@
   :root[data-theme="dark"] [data-c="apmicro"]{--c-tint:rgba(230,120,190,0.16);--c-ink:#F3B9DD;}
   :root[data-theme="dark"] [data-c="aphug"]{--c-tint:rgba(80,190,205,0.16);--c-ink:#A8DEE6;}
   :root[data-theme="dark"] [data-c="genetics"]{--c-tint:rgba(190,160,210,0.16);--c-ink:#DDCFE4;}
-  /* ?embed=1: this page inside the "/" search overlay every page opens
-     (site-chrome.js), so only the box, chips and results show. */
-  .ss-embed #site-header,.ss-embed .skip-link,.ss-embed .ss-hero,.ss-embed .ss-help,.ss-embed .xsection:has(> footer),.ss-embed .ss-side{display:none;}
-  .ss-embed .ss-layout{display:block;}
-  .ss-embed body{background-image:none;}
-  .ss-embed body{background:var(--white);}
-  .ss-embed .xshell{padding-top:6px;padding-bottom:24px;}.ss-embed .xsection{margin-top:0;padding-top:0;}
 </style>
 </head>
 <body class="sp-page">
@@ -175,11 +167,6 @@ document.addEventListener('DOMContentLoaded', function(){
   // wait for data-content-ready: results arrive over the network.
   document.documentElement.setAttribute('data-content-async', '');
   var S = window.LevlSearch, A = window.LevlSearchAll;
-  // In the overlay, a result opens in the page that opened the overlay, and
-  // Esc from an empty box closes the overlay.
-  var EMBED = document.documentElement.classList.contains('ss-embed') && window.parent !== window;
-  if(EMBED){ var baseEl = document.createElement('base'); baseEl.target = '_top'; document.head.appendChild(baseEl); }
-  function closeEmbed(){ try{ window.parent.postMessage({ levl: 'close-search' }, location.origin); }catch(e){} }
   var box = document.getElementById('ssQ');
   var chipsEl = document.getElementById('ssChips');
   var statusEl = document.getElementById('ssStatus');
@@ -360,9 +347,8 @@ document.addEventListener('DOMContentLoaded', function(){
   function focusables(){ return Array.prototype.slice.call(resultsEl.querySelectorAll('.ss-hit, .ss-more')); }
   box.addEventListener('keydown', function(e){
     if(e.key === 'ArrowDown'){ var h = focusables(); if(h[0]){ e.preventDefault(); h[0].focus(); } }
-    else if(e.key === 'Enter'){ clearTimeout(timer); run(); var f = focusables()[0]; if(f && f.tagName === 'A'){ e.preventDefault(); (EMBED ? window.top : window).location.href = f.href; } }
+    else if(e.key === 'Enter'){ clearTimeout(timer); run(); var f = focusables()[0]; if(f && f.tagName === 'A'){ e.preventDefault(); window.location.href = f.href; } }
     else if(e.key === 'Escape' && box.value){ e.preventDefault(); box.value = ''; run(); }
-    else if(e.key === 'Escape' && EMBED){ e.preventDefault(); closeEmbed(); }
   });
   resultsEl.addEventListener('keydown', function(e){
     var h = focusables(), i = h.indexOf(document.activeElement);

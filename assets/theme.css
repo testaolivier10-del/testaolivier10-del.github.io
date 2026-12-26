@@ -1969,21 +1969,6 @@ html body .premium-card.premium-limit .premium-limit__invite:focus-visible{outli
 .notes-figure .fg-fill-warn{fill:var(--coral);}
 .notes-figure .fg-fill-good{fill:var(--good);}
 
-/* The "/" search overlay (site-chrome.js): search.html?embed=1 in a modal. */
-.lso{position:fixed;inset:0;z-index:1100;}
-.lso-scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);}
-.lso-panel{
-  position:absolute;left:50%;top:max(16px,6vh);transform:translateX(-50%);
-  width:min(760px,calc(100vw - 24px));height:min(720px,calc(100vh - 32px));height:min(720px,calc(100dvh - 32px));
-  display:flex;flex-direction:column;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);overflow:hidden;
-}
-.lso-bar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-bottom:var(--bw) solid var(--line);font:800 14px var(--font-ui);}
-.lso-bar b{margin-right:auto;font-weight:900;}
-.lso-bar a{color:var(--accent-text);}
-.lso-close{min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;}
-.lso iframe{flex:1;width:100%;border:0;background:var(--white);}
-html.lso-open{overflow:hidden;}
-
 /* Right and wrong are never colour alone (audit 2026-10, WCAG 1.4.1): a
    graded option carries a check or a cross and a word. One rule for the ochem
    choice buttons and the A&P options, so the courses mark answers alike.
