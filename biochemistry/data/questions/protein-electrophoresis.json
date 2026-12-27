@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "protein-electrophoresis-s1": {
+   "kind": "quantitative",
+   "title": "One protein, two gels and a column",
+   "text": "On this SDS gel, chains of known mass gave the positions in the table. Position is the distance the band moved divided by the distance the dye moved. A plot of log(mass) against position is a straight line, and here the mass halves for each 0.20. A purified protein gives one band at 0.50 when its disulfide bonds are broken first, and one band at 0.30 when they are left alone.",
+   "invented": true,
+   "table": {
+    "caption": "Known chains on the gel (invented data for practice)",
+    "cols": [
+     "Known chain (kDa)",
+     "Position"
+    ],
+    "rows": [
+     [
+      "100",
+      "0.20"
+     ],
+     [
+      "50",
+      "0.40"
+     ],
+     [
+      "25",
+      "0.60"
+     ],
+     [
+      "12.5",
+      "0.80"
+     ]
+    ]
+   }
+  },
+  "protein-electrophoresis-s2": {
+   "kind": "quantitative",
+   "title": "The same spot, moved sideways",
+   "text": "Cells were kept with or without a growth signal. Their proteins were spread out by pI and then by mass. Antibody marked one protein, which showed up as up to three spots.",
+   "invented": true,
+   "table": {
+    "caption": "Three spots from one protein (invented data for practice)",
+    "cols": [
+     "Spot",
+     "pI",
+     "Mass (kDa)",
+     "No signal (% of the protein)",
+     "With signal (% of the protein)"
+    ],
+    "rows": [
+     [
+      "1",
+      "6.1",
+      "45",
+      "90",
+      "30"
+     ],
+     [
+      "2",
+      "5.8",
+      "45",
+      "10",
+      "45"
+     ],
+     [
+      "3",
+      "5.5",
+      "45",
+      "0",
+      "25"
+     ]
+    ]
+   }
+  },
+  "protein-electrophoresis-s3": {
+   "kind": "quantitative",
+   "title": "Three variants of one enzyme",
+   "text": "Each variant was run by isoelectric focusing and on an SDS gel.",
+   "invented": true,
+   "table": {
+    "caption": "Focusing position and chain mass (invented data for practice)",
+    "cols": [
+     "Protein",
+     "pI",
+     "Chain mass (kDa)"
+    ],
+    "rows": [
+     [
+      "Original",
+      "6.8",
+      "30"
+     ],
+     [
+      "Variant 1",
+      "7.1",
+      "30"
+     ],
+     [
+      "Variant 2",
+      "6.8",
+      "30"
+     ],
+     [
+      "Variant 3",
+      "6.5",
+      "22"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-electrophoresis-1",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of the band at 0.50?",
+   "stimulus": "protein-electrophoresis-s1",
+   "why": {
+    "correct": "From 0.20 to 0.50 is 1.5 halvings: $\\frac{100}{2^{1.5}} = 35$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            0.2,
+            0.5
+           ]
+          },
+          0.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is halfway between 50 and 25. Halfway in position means halfway in log(mass), which is 35."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          -3
+         ]
+        }
+       ]
+      },
+      "why": "That counts a halving for each 0.10. The mass halves for each 0.20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-2",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of the band at 0.30, when the disulfide bonds are left alone?",
+   "stimulus": "protein-electrophoresis-s1",
+   "why": {
+    "correct": "From 0.20 to 0.30 is half a halving: $\\frac{100}{2^{0.5}} = 71$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        -0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is halfway between 100 and 50 on a straight scale. The scale is a log scale."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-3",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two gels together say?",
+   "stimulus": "protein-electrophoresis-s1",
+   "options": [
+    "The protein is one 71 kDa chain that folds back on itself",
+    "Two 35 kDa chains are joined by at least one disulfide bond",
+    "Two 35 kDa chains are held together by salt bridges",
+    "The treatment cut a peptide bond in the middle of the chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "SDS breaks noncovalent contacts. It takes a separate compound to break S–S bonds.",
+    "options": [
+     "Then breaking disulfide bonds would still leave one 71 kDa chain.",
+     "Right: SDS leaves disulfide bonds whole, so the pair stays together until they are broken.",
+     "SDS pulls apart chains that are held by noncovalent interactions, so both gels would show 35 kDa.",
+     "Compounds that break disulfide bonds do not cut peptide bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-4",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A size-exclusion column, run without SDS, gives 141 kDa for the same protein. What is the simplest picture of the native protein?",
+   "stimulus": "protein-electrophoresis-s1",
+   "options": [
+    "One pair of 35 kDa chains with a disulfide bond",
+    "Four separate chains that do not touch each other",
+    "Four chains joined in a row by disulfide bonds",
+    "Two disulfide-linked pairs held by noncovalent contacts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the three numbers: whole assembly 141, held by S–S 71, single chain 35.",
+    "options": [
+     "That adds up to 71 kDa, half of what the column reports.",
+     "Then the column would report 35 kDa.",
+     "Then the gel with intact disulfide bonds would show a band near 141 kDa.",
+     "Right: four chains of 35 kDa make 141 kDa, and SDS splits them only into pairs."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-5",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change to the protein fits these data best?",
+   "stimulus": "protein-electrophoresis-s2",
+   "options": [
+    "Part of the chain is cut off",
+    "Lysines are added at one end",
+    "Phosphate groups are added",
+    "The protein unfolds in the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same mass, lower pI: the protein has gained negative charge or lost positive charge.",
+    "options": [
+     "The mass would fall. Each spot is at 45 kDa.",
+     "Extra positive charge raises the pI, and the pI falls here.",
+     "Right: each one adds negative charge, so the pI falls in steps, and the mass hardly changes.",
+     "The proteins in both samples are unfolded before the gel anyway, so folding would not show."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-6",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose spot 1 carries no phosphate, spot 2 one, and spot 3 two. How many phosphates does this protein carry on average after the signal?",
+   "stimulus": "protein-electrophoresis-s2",
+   "why": {
+    "correct": "$0.30 \\times 0 + 0.45 \\times 1 + 0.25 \\times 2 = 0.95$ for each molecule."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.45,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        3
+       ]
+      },
+      "why": "That averages 0, 1 and 2 as if the three spots held equal amounts. Weight each by its share."
+     },
+     {
+      "value": 0.7,
+      "why": "That is the share of molecules that carry at least one phosphate. Spot 3 counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-7",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You treat the \"with signal\" sample with an enzyme that removes phosphate groups. What should the gel show?",
+   "stimulus": "protein-electrophoresis-s2",
+   "options": [
+    "Nearly everything in spot 1",
+    "Nearly everything in spot 3",
+    "Three spots at a lower mass",
+    "The same three spots as before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a common control: remove the group and see if the shift goes away.",
+    "options": [
+     "Right: without its phosphates the protein goes back to pI 6.1.",
+     "That would mean more phosphate, not less.",
+     "A phosphate weighs about 0.08 kDa, far too little to see on this gel.",
+     "They would stay only if the differences came from something other than phosphate."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-8",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would an ordinary SDS gel, with no focusing step, have shown the change?",
+   "stimulus": "protein-electrophoresis-s2",
+   "options": [
+    "Yes, because SDS makes the extra charge easier to see",
+    "Probably not, because the three forms have nearly the same mass",
+    "Yes, because each phosphate slows a chain by a third",
+    "Probably not, because the antibody would be lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use a method that senses the property that changed. Some proteins with phosphate do shift a little on SDS gels, but you cannot count on it.",
+    "options": [
+     "SDS adds so much negative charge that one or two more make almost no difference.",
+     "Right: they would run as one band near 45 kDa.",
+     "A phosphate adds about 0.2% to the mass of this chain.",
+     "The antibody works on proteins from SDS gels too."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-9",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which variant could have an aspartate replaced by asparagine?",
+   "stimulus": "protein-electrophoresis-s3",
+   "options": [
+    "Variant 1",
+    "Variant 2",
+    "Variant 3",
+    "Not one of the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Asp is negative near pH 7. Asn has no charge.",
+    "options": [
+     "Right: losing one negative charge raises the pI, and the mass hardly changes.",
+     "Its pI has not moved, so its charge at that pH has not changed.",
+     "Its pI went down and its chain is 8 kDa shorter. One replaced side chain does not do that.",
+     "A lost negative charge should raise the pI, and one variant shows just that."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-10",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Variant 2 is known to have one amino acid replaced. Which swap would look like this?",
+   "stimulus": "protein-electrophoresis-s3",
+   "options": [
+    "Lysine to glutamate",
+    "Glutamate to glutamine",
+    "Arginine to serine",
+    "Leucine to isoleucine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These two methods sense charge and mass. A change that alters neither is invisible to them.",
+    "options": [
+     "That trades a positive charge for a negative one, so the pI would fall.",
+     "That removes a negative charge, so the pI would rise.",
+     "That removes a positive charge, so the pI would fall.",
+     "Right: neither side chain has a charge, and the two have the same mass."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-11",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You place variant 1 in the focusing gel at the point where the pH is 8.5. What does it do?",
+   "stimulus": "protein-electrophoresis-s3",
+   "options": [
+    "It stays there, because focusing starts at high pH",
+    "It moves toward higher pH, because it is positive",
+    "It moves toward lower pH until it reaches pH 7.1",
+    "It runs through pH 7.1 and off the acidic end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wherever a protein starts, the field pushes it toward its own pI. That is why the bands stay sharp.",
+    "options": [
+     "It has a net charge at pH 8.5, so the field moves it.",
+     "At pH 8.5 it is above its pI of 7.1, so it is negative.",
+     "Right: it is negative, and the positive electrode is at the acidic end.",
+     "Past pH 7.1 it would turn positive and be pulled back."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-12",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does SDS make mass the main thing that decides how far a chain moves?",
+   "options": [
+    "It cuts each chain into pieces of equal length",
+    "It unfolds chains and gives them similar charge for their length",
+    "It removes the charge from the side chains",
+    "It keeps the proteins in their native shape"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About one SDS binds for every two amino acids, so long and short chains have nearly the same charge for each unit of length.",
+    "options": [
+     "SDS breaks no covalent bonds.",
+     "Right: shape and natural charge stop mattering much, so the gel sorts by size.",
+     "It adds a large negative charge, which hides the natural one.",
+     "It does the reverse. Native shape would make mass harder to read."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-13",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chain of 360 amino acids has a natural net charge of −6. If one SDS, with one negative charge, binds for every two amino acids, what is the total charge?",
+   "why": {
+    "correct": "SDS adds $\\frac{360}{2} = 180$ negative charges: $-180 - 6 = -186$. The natural charge is about 3% of the total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -6,
+      {
+       "fn": "div",
+       "args": [
+        360,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": -180,
+      "why": "That leaves out the natural charge of −6. It is small, which is the point, but it is still there."
+     },
+     {
+      "value": -366,
+      "why": "That counts one SDS for each amino acid. There is one for every two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-14",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would you see as a clear change on an ordinary reducing SDS gel? Select all that apply.",
+   "options": [
+    "A valine replaced by an alanine",
+    "A protein that has lost its folded shape",
+    "A 50 kDa chain cut into 30 and 20 kDa pieces",
+    "Two identical chains that have come apart in the cell"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The gel reports the length of single chains, and small changes in mass are lost.",
+    "options": [
+     "Not right: the mass changes by 28 out of tens of thousands.",
+     "Not right: SDS unfolds the chains in both samples.",
+     "Right: one band turns into two that move farther.",
+     "Not right: SDS separates them before the run, so both samples show one chain."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-15",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to compare two chains of 9 and 12 kDa. The gel you have has wide pores, and both ran near the dye. What should you change?",
+   "options": [
+    "Use a gel with more acrylamide",
+    "Use a gel with less acrylamide",
+    "Leave SDS out of the sample",
+    "Run the same gel for half the time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High percent gels are for small chains. Low percent gels are for large ones.",
+    "options": [
+     "Right: smaller pores slow small chains enough to spread them out.",
+     "Wider pores would let both run even faster.",
+     "Then charge and shape would matter too, and the masses would be harder to read.",
+     "They would have moved less and would be closer together."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-16",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Your purified protein gives one sharp band at 48 kDa on a reducing SDS gel. What can you conclude?",
+   "options": [
+    "The tube holds one protein, with a native mass of 48 kDa",
+    "The tube holds one protein, but its native mass is unknown",
+    "Any protein in the tube in quantity has chains near 48 kDa",
+    "The tube holds two chains of 24 kDa joined by S–S"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One band is good evidence of purity, not proof. A second method that sorts by another property makes the case.",
+    "options": [
+     "The gel shows chains. The native protein could be several of them together.",
+     "Close, but a second protein with a chain of the same mass would hide under the same band.",
+     "Right: that is all one band shows. Focusing or mass spectrometry can test if it is a single protein.",
+     "A reducing gel breaks S–S bonds, so the band would be at 24 kDa."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-17",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein has a pI of 4.6. In a focusing gel that runs from pH 3 to pH 10, where does it stop?",
+   "options": [
+    "In the middle, where most proteins are neutral",
+    "Near the acidic, positive end",
+    "Near the basic, negative end",
+    "At pH 7, where water is neutral"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A low pI means many acidic side chains, and the protein stops at that low pH.",
+    "options": [
+     "Each protein has its own stopping point.",
+     "Right: it stops at pH 4.6, close to the acidic end.",
+     "That is where proteins with a high pI, rich in lysine and arginine, stop.",
+     "Neutral water and a neutral protein are different things. This protein is negative at pH 7."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-electrophoresis-18",
+   "unit": "studying-proteins",
+   "topic": "protein-electrophoresis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about finding one protein in a crude extract with a western blot.",
+   "why": {
+    "correct": "The gel gives the mass and the antibody gives the identity. Together they are stronger than either alone."
+   },
+   "specific": {
+    "frame": "The proteins are first separated by ___, then moved to a ___, where an ___ marks the one protein.",
+    "slots": {
+     "a": {
+      "label": "Separated by",
+      "options": [
+       "mass",
+       "solubility"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first step is an SDS gel, which sorts by mass."
+      }
+     },
+     "b": {
+      "label": "Moved to",
+      "options": [
+       "membrane",
+       "nickel column"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That belongs to affinity chromatography. A thin membrane holds the proteins in the pattern of the gel."
+      }
+     },
+     "c": {
+      "label": "Marked by",
+      "options": [
+       "antibody",
+       "SDS molecule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SDS coats nearly any protein, so it cannot point out one."
+      }
+     }
+    },
+    "model": "The proteins are first separated by mass, then moved to a membrane, where an antibody marks the one protein."
+   }
+  }
+ ]
+}

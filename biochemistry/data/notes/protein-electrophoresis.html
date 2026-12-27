@@ -1,0 +1,60 @@
+<p>You have run a column and collected a tube of protein. Is it one protein or twenty? You cannot tell by looking at a clear liquid. But if you pull the proteins through a gel with an electric field and stain them, each one shows up as a band.</p>
+
+<h2>Pulling proteins through a gel</h2>
+<p><b>Electrophoresis</b> moves charged molecules with an electric field. Negative molecules move toward the positive electrode. The gel is a mesh of polyacrylamide, a polymer with fine pores, and it slows large molecules more than small ones.</p>
+<p>With native proteins, three things affect the speed at once: charge, size and shape. A band in the middle of the gel could mean many things. So most of the time we take two of the three away.</p>
+
+<h2>SDS leaves only mass</h2>
+<p><b>SDS</b> is a detergent with a long nonpolar tail and a negative head. Heat a protein with it and two things happen.</p>
+<ul>
+<li><b>Shape goes.</b> The tails cover the nonpolar parts and the protein unfolds. Subunits come apart.</li>
+<li><b>Natural charge is hidden.</b> About one SDS binds for every two amino acids. A chain of 400 amino acids gains about 200 negative charges, so its own −5 or +8 hardly matters.</li>
+</ul>
+<p>Long and short chains now have about the same charge for each unit of length. The gel sorts them by mass, and short chains move farther. This is <b>SDS-PAGE</b>.</p>
+<figure id="fig-gel" data-fig="protein-electrophoresis-gel"><figcaption>Left: SDS makes two very different proteins alike except in length. Right: the same sample with its disulfide bonds (S–S) kept and cut.</figcaption></figure>
+<p>As on a size-exclusion column, log(mass) falls in a nearly straight line with distance. Run chains of known mass beside yours and read off the answer.</p>
+<div class="worked">
+<p><b>Worked problem: read a gel.</b> A 66 kDa chain moved 21 mm and a 22 kDa chain moved 45 mm. Your band moved 33 mm. What is its mass?</p>
+<p><b>1. Place it.</b> 33 mm is exactly halfway between 21 and 45.</p>
+<p><b>2. Average the logs, not the masses.</b> $\frac{\log 66 + \log 22}{2} = \frac{1.82 + 1.34}{2} = 1.58$.</p>
+<p><b>3. Undo the log.</b> $10^{1.58} = 38$ kDa.</p>
+<p><b>4. Compare.</b> The plain average would be 44 kDa, which is too high.</p>
+</div>
+
+<h2>With and without disulfide bonds</h2>
+<p>SDS breaks noncovalent contacts. It does not break disulfide bonds. For that you add a compound such as DTT or 2-mercaptoethanol, and the result is called a <b>reducing gel</b>. Run the sample both ways and compare.</p>
+<div class="worked">
+<p><b>Worked problem: put a protein together.</b> Size exclusion gives 180 kDa. The gel with disulfide bonds left alone gives one band at 90 kDa. The reducing gel gives bands at 60 and 30 kDa. What does the protein look like?</p>
+<p><b>1. Start with the single chains.</b> There are two kinds, 60 and 30 kDa.</p>
+<p><b>2. Add the disulfide bonds back.</b> 60 + 30 = 90, so one of each is joined by S–S.</p>
+<p><b>3. Add the noncovalent contacts back.</b> The whole is 180 kDa, which is two units of 90.</p>
+<p><b>4. Answer.</b> Four chains: two pairs, each a 60 joined to a 30, and the pairs held together by noncovalent contacts.</p>
+</div>
+
+<h2>Isoelectric focusing: sort by pI</h2>
+<p>In <b>isoelectric focusing</b> the gel has a pH gradient, acidic at the positive end and basic at the negative end. Put a protein anywhere. If the pH there is above its pI, it is negative and moves toward the positive, acidic end. If the pH is below its pI, it is positive and moves the other way. Either way it ends up where the pH equals its pI. There its net charge is zero, and it stops.</p>
+<p>The bands stay sharp because any protein that drifts off gains a charge and is pulled back.</p>
+
+<h2>Both at once</h2>
+<p><b>Two-dimensional electrophoresis</b> first spreads proteins by pI, then turns the strip and runs it into an SDS gel. Two proteins now overlap only if both their pI and their mass match.</p>
+<figure id="fig-two" data-fig="protein-electrophoresis-two"><figcaption>Each spot is a protein. The three orange spots are one protein with zero, one and two added phosphate groups: the mass is the same and the pI falls step by step.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Method</th><th>Protein is</th><th>Sorts by</th><th>Tells you</th></tr></thead>
+<tbody>
+<tr><th>Size exclusion</th><td>Folded</td><td>Size and shape</td><td>Mass of the whole assembly</td></tr>
+<tr><th>SDS-PAGE, S–S kept</th><td>Unfolded</td><td>Mass</td><td>Chains, plus any joined by disulfide bonds</td></tr>
+<tr><th>SDS-PAGE, reducing</th><td>Unfolded</td><td>Mass</td><td>Single chains</td></tr>
+<tr><th>Isoelectric focusing</th><td>Usually unfolded, with no SDS</td><td>pI</td><td>Changes in charge</td></tr>
+</tbody>
+</table>
+
+<h2>Finding one protein among thousands</h2>
+<p>A stain shows nearly every protein. To see just one, move the proteins from the gel onto a thin membrane and add an antibody that binds your protein. This is a <b>western blot</b>. It tells you that the protein is there, about how much, and the mass of its chain.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the native size from an SDS gel.</b> The subunits have come apart.</li>
+<li><b>Mixing up the two orders.</b> In a gel, small chains go farthest. From a size-exclusion column, large proteins come out first.</li>
+<li><b>Taking one band as proof of purity.</b> Two proteins of the same chain mass make one band.</li>
+<li><b>Expecting exact masses.</b> Sugars, many acidic side chains or an odd shape can shift a band by 10% or more. Mass spectrometry, two topics from here, is far more exact.</li>
+</ul>

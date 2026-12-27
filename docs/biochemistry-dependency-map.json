@@ -1906,6 +1906,87 @@
    ]
   },
   {
+   "id": "electrophoresis",
+   "term": "electrophoresis",
+   "aliases": [
+    "electrophoretic"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": []
+  },
+  {
+   "id": "sds",
+   "term": "sodium dodecyl sulfate",
+   "aliases": [
+    "SDS"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "amphipathic"
+   ]
+  },
+  {
+   "id": "sds-page",
+   "term": "SDS-PAGE",
+   "aliases": [
+    "polyacrylamide",
+    "SDS gel",
+    "SDS gels"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "electrophoresis",
+    "sds"
+   ]
+  },
+  {
+   "id": "reducing-agent-gel",
+   "term": "reducing gel",
+   "aliases": [
+    "reducing gels",
+    "nonreducing gel"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "sds-page"
+   ]
+  },
+  {
+   "id": "isoelectric-focusing",
+   "term": "isoelectric focusing",
+   "aliases": [],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "electrophoresis",
+    "ph"
+   ]
+  },
+  {
+   "id": "two-dimensional-electrophoresis",
+   "term": "two-dimensional electrophoresis",
+   "aliases": [
+    "two-dimensional gel",
+    "two-dimensional gels"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "isoelectric-focusing",
+    "sds-page"
+   ]
+  },
+  {
+   "id": "western-blot",
+   "term": "western blot",
+   "aliases": [
+    "western blots",
+    "immunoblot"
+   ],
+   "taughtIn": "protein-electrophoresis",
+   "dependsOn": [
+    "sds-page"
+   ]
+  },
+  {
    "id": "active-site",
    "term": "active site",
    "aliases": [
@@ -1985,6 +2066,69 @@
    ],
    "taughtIn": "enzyme-basics",
    "dependsOn": []
+  },
+  {
+   "id": "transition-state",
+   "term": "transition state",
+   "aliases": [
+    "transition states"
+   ],
+   "taughtIn": "transition-state",
+   "dependsOn": []
+  },
+  {
+   "id": "activation-energy",
+   "term": "activation energy",
+   "aliases": [
+    "activation energies"
+   ],
+   "taughtIn": "transition-state",
+   "dependsOn": [
+    "transition-state"
+   ]
+  },
+  {
+   "id": "reaction-intermediate",
+   "term": "reaction intermediate",
+   "aliases": [
+    "reaction intermediates"
+   ],
+   "taughtIn": "transition-state",
+   "dependsOn": [
+    "transition-state"
+   ]
+  },
+  {
+   "id": "rate-enhancement",
+   "term": "rate enhancement",
+   "aliases": [
+    "rate enhancements"
+   ],
+   "taughtIn": "transition-state",
+   "dependsOn": [
+    "activation-energy"
+   ]
+  },
+  {
+   "id": "binding-energy",
+   "term": "binding energy",
+   "aliases": [],
+   "taughtIn": "transition-state",
+   "dependsOn": [
+    "transition-state",
+    "noncovalent-interaction"
+   ]
+  },
+  {
+   "id": "transition-state-analog",
+   "term": "transition state analog",
+   "aliases": [
+    "transition state analogs"
+   ],
+   "taughtIn": "transition-state",
+   "dependsOn": [
+    "transition-state"
+   ]
   },
   {
    "id": "monosaccharide",
