@@ -1,0 +1,72 @@
+{
+ "topic": "protein-stability",
+ "hook": "Boil an egg, and its clear liquid turns white and firm. Not one peptide bond had to break. The proteins of the egg white were folded all along by a margin so small that hot water is enough to undo it.",
+ "prereq": [
+  {
+   "q": "What drives oily side chains into the core of a protein?",
+   "options": [
+    "The hydrophobic effect",
+    "Disulfide bonds",
+    "Peptide bonds"
+   ],
+   "correct": 0,
+   "why": "Water does better with less oily surface.",
+   "review": "tertiary-structure"
+  },
+  {
+   "q": "Unfolding has a negative ΔG. What does that mean?",
+   "options": [
+    "The unfolded state is favored",
+    "The native state is favored",
+    "Both states are equally common"
+   ],
+   "correct": 0,
+   "why": "A negative ΔG means that the change goes forward by itself.",
+   "review": "water-hydrophobic-effect"
+  }
+ ],
+ "figure": {
+  "figure": "protein-stability-urea",
+  "caption": "Half of the molecules are unfolded at the midpoint."
+ },
+ "chain": [
+  {
+   "cause": "Folding hides oily surface and makes many weak contacts",
+   "effect": "the native state gains stability"
+  },
+  {
+   "cause": "Folding takes away the freedom of the chain",
+   "effect": "the native state pays a price"
+  },
+  {
+   "cause": "The gain is only a little larger than the price",
+   "effect": "ΔG of unfolding is just 20 to 60 kJ/mol"
+  },
+  {
+   "cause": "Heat, acid or urea shifts the balance a little",
+   "effect": "the whole protein unfolds over a narrow range"
+  }
+ ],
+ "ideas": [
+  "<b>Denatured</b> means unfolded, with the chain still whole.",
+  "<b>Heat</b> favors the state with more freedom. <b>pH</b> changes charges. <b>Urea</b> and detergents make the unfolded chain feel at home.",
+  "<b>Midpoint:</b> half unfolded, <i>K</i> = 1, ΔG = 0.",
+  "<b>In water:</b> draw the line of ΔG against urea back to zero urea.",
+  "<b>All or nothing:</b> small proteins unfold with hardly any half-folded molecules."
+ ],
+ "misconception": {
+  "wrong": "Proteins are very stable, because thousands of weak contacts hold them.",
+  "right": "The contacts add up to a large number, but so does the lost freedom of the chain. The difference is only about as much as a few hydrogen bonds."
+ },
+ "check": [
+  "bch-protein-stability-1",
+  "bch-protein-stability-2",
+  "bch-protein-stability-3",
+  "bch-protein-stability-4",
+  "bch-protein-stability-6",
+  "bch-protein-stability-7",
+  "bch-protein-stability-13",
+  "bch-protein-stability-16"
+ ],
+ "summary": "The native state is only slightly more stable than the unfolded one. Heat, extreme pH, denaturants and detergents tip the balance, and small proteins unfold all at once. From the share unfolded you get K and ΔG, and a straight line back to zero urea gives the stability in water."
+}
