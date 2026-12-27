@@ -1,0 +1,52 @@
+<p>Aspirin is gone from your blood within hours. Its effect on platelets, the cell pieces that start a clot, lasts about a week. The drug leaves an acetyl group bonded to a serine in an enzyme called cyclooxygenase, and the group blocks the way to the active site. Platelets have no nucleus, so they cannot make a new copy. The effect fades only as new platelets replace the old ones.</p>
+
+<h2>A bond that does not let go</h2>
+<p>An <b>irreversible inhibitor</b> switches an enzyme off for good, most often with a covalent bond. The inhibitors of the last topic come and go, and an equilibrium describes them. Here there is no equilibrium. Each enzyme molecule is either untouched or finished, and the number of finished ones grows with time.</p>
+<figure id="fig-time" data-fig="irreversible-inhibition-time"><figcaption>A reversible inhibitor settles in a moment. An irreversible one takes the same share of what is left in every interval.</figcaption></figure>
+<p>How do you tell them apart in the lab?</p>
+<table class="compare">
+<thead><tr><th>Test</th><th>Reversible</th><th>Irreversible</th></tr></thead>
+<tbody>
+<tr><th>Dialysis or a large dilution</th><td>Activity returns</td><td>Activity stays low</td></tr>
+<tr><th>Longer time together before the test</th><td>Usually no change</td><td>More activity is lost</td></tr>
+<tr><th>Mass of the enzyme</th><td>Unchanged after washing</td><td>Often larger, by the piece that is bonded</td></tr>
+<tr><th>What is needed to recover</th><td>Remove the inhibitor</td><td>Make new enzyme</td></tr>
+</tbody>
+</table>
+<p>A single plot of rates can fool you. If half of the molecules are dead, the tube behaves as if it held half as much enzyme: <i>V</i><sub>max</sub> is halved and <i>K</i><sub>m</sub> is the same. That is just what a noncompetitive inhibitor does. Time and washing settle the question. (A few reversible inhibitors bind so tightly that they hardly leave, so a slow return does not prove a covalent bond.)</p>
+
+<h2>Following the loss over time</h2>
+<div class="worked">
+<p><b>Worked problem: how much is left?</b> With a certain inhibitor, 60% of the activity is left after 6.0 minutes. How much is left after 18 minutes?</p>
+<p><b>1. Use equal steps.</b> 18 minutes is three steps of 6.0 minutes.</p>
+<p><b>2. Multiply the share that survives.</b> 0.60 × 0.60 × 0.60 = 0.22.</p>
+<p><b>3. Answer.</b> 22% is left. A straight line would have predicted less than zero, which cannot be right.</p>
+</div>
+<p>Most of these drugs act in two steps. First they bind loosely, with a <i>K</i><sub>i</sub>. Then the bond forms, with a rate constant called <b><i>k</i><sub>inact</sub></b>:</p>
+<p>$$k = \frac{k_{inact}[I]}{K_i + [I]}$$</p>
+<p>It has the shape of the Michaelis-Menten equation. At low doses the drug with the higher <i>k</i><sub>inact</sub>/<i>K</i><sub>i</sub> works faster.</p>
+<div class="worked">
+<p><b>Worked problem: time to lose half.</b> A drug has a <i>k</i><sub>inact</sub> of 0.20 min<sup>−1</sup> and a <i>K</i><sub>i</sub> of 4.0 μM. How long does it take to stop half of the enzyme at 1.0 μM?</p>
+<p><b>1. Rate constant.</b> $k = \frac{0.20 \times 1.0}{4.0 + 1.0} = 0.040$ min<sup>−1</sup>.</p>
+<p><b>2. Half-life.</b> $\frac{0.693}{0.040} = 17$ minutes.</p>
+<p><b>3. Compare.</b> At a very high dose it would take $\frac{0.693}{0.20} = 3.5$ minutes, and no dose could make it faster.</p>
+</div>
+
+<h2>Three kinds, from blunt to clever</h2>
+<p>A <b>group-specific reagent</b> bonds to one kind of side chain. Iodoacetamide bonds to Cys. PMSF bonds to the active serine of many serine proteases, and labs add it to keep proteins from being cut during purification. These tools show which residues matter.</p>
+<p>An <b>affinity label</b> resembles the substrate and carries a reactive group. It is held in the active site first, so it reacts there and seldom elsewhere.</p>
+<p>A <b>mechanism-based inhibitor</b> is not reactive at all when it arrives. The enzyme starts to treat it as a substrate, and the first steps turn it into something that bonds to the site.</p>
+<figure id="fig-suicide" data-fig="irreversible-inhibition-suicide"><figcaption>The orange dot is a side chain in the active site. No other protein carries out the first step, so few others are hit.</figcaption></figure>
+<p>Eflornithine, used against a form of sleeping sickness, works like this. Its target is an enzyme that uses PLP to remove CO<sub>2</sub> from an amino acid. The enzyme begins on the drug as usual and ends up bonded to it.</p>
+<p>Penicillin also ends in a covalent bond. It resembles the end of a peptide that bacteria link into their cell walls. The linking enzyme attacks penicillin with its active serine and is left with an acyl group that hardly comes off.</p>
+
+<h2>Proving where the bond is</h2>
+<p>Three findings together make a strong case that an inhibitor reacts in the active site. One molecule of it stops one site. Substrate protects the enzyme. And the labeled residue, found by mass spectrometry, turns out to be needed when you change it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting the same amount in each interval.</b> The same <i>share</i> is lost, so multiply.</li>
+<li><b>Calling a drug irreversible because it is strong.</b> Strength is about dose. Reversibility is about washing out.</li>
+<li><b>Tying the length of the effect to the drug in the blood.</b> It depends on how fast new enzyme is made.</li>
+<li><b>Assuming that a labeled residue must be catalytic.</b> The label may simply be in the way.</li>
+</ul>

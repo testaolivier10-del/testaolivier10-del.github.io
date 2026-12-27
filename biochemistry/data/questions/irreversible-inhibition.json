@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "irreversible-inhibition-s1": {
+   "kind": "quantitative",
+   "title": "Two inhibitors, washed away",
+   "text": "Samples of one enzyme were mixed with inhibitor M or N. Activity was measured, then again after overnight dialysis. Some samples spent less time with N.",
+   "invented": true,
+   "table": {
+    "caption": "Activity before and after dialysis (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Activity before dialysis (%)",
+     "Activity after dialysis (%)"
+    ],
+    "rows": [
+     [
+      "No inhibitor",
+      "100",
+      "98"
+     ],
+     [
+      "20 min with M",
+      "25",
+      "97"
+     ],
+     [
+      "20 min with N",
+      "25",
+      "25"
+     ],
+     [
+      "10 min with N",
+      "50",
+      "50"
+     ],
+     [
+      "5 min with N",
+      "71",
+      "70"
+     ]
+    ]
+   }
+  },
+  "irreversible-inhibition-s2": {
+   "kind": "quantitative",
+   "title": "Counting the bonds",
+   "text": "A reagent that bonds to Cys was added in small amounts to 20 nmol of an enzyme with one active site. Each tube was left until nothing more happened. The enzyme has 8 Cys.",
+   "invented": true,
+   "table": {
+    "caption": "Activity after the reagent has reacted (invented data for practice)",
+    "cols": [
+     "Reagent added (nmol)",
+     "Activity left (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100"
+     ],
+     [
+      "5",
+      "75"
+     ],
+     [
+      "10",
+      "50"
+     ],
+     [
+      "20",
+      "0"
+     ],
+     [
+      "40",
+      "0"
+     ]
+    ]
+   }
+  },
+  "irreversible-inhibition-s3": {
+   "kind": "quantitative",
+   "title": "Two irreversible drug candidates",
+   "text": "Each drug first binds loosely (<i>K</i><sub>i</sub>) and then bonds to the enzyme. The rate constant for losing activity is <i>k</i> = <i>k</i><sub>inact</sub>[I]/(<i>K</i><sub>i</sub> + [I]).",
+   "invented": true,
+   "table": {
+    "caption": "Constants of the two drugs (invented data for practice)",
+    "cols": [
+     "Drug",
+     "<i>k</i><sub>inact</sub> (min<sup>−1</sup>)",
+     "<i>K</i><sub>i</sub> (μM)"
+    ],
+    "rows": [
+     [
+      "Q",
+      "0.30",
+      "6.0"
+     ],
+     [
+      "V",
+      "0.050",
+      "0.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-irreversible-inhibition-1",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets an irreversible inhibitor apart from a reversible one?",
+   "options": [
+    "It lowers <i>V</i><sub>max</sub>, and a reversible inhibitor does not",
+    "The activity does not return when the free inhibitor is removed",
+    "It binds outside the active site",
+    "It works at any concentration, however low, once it has been mixed with the enzyme"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wash and measure again. That is the basic test.",
+    "options": [
+     "Several reversible inhibitors lower <i>V</i><sub>max</sub> too.",
+     "Right: the enzyme is changed for good, usually by a covalent bond.",
+     "Many bind right inside it.",
+     "There must be enough to reach every enzyme molecule."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-2",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the dialysis results show?",
+   "stimulus": "irreversible-inhibition-s1",
+   "options": [
+    "M and N are both irreversible",
+    "M destroys the enzyme and N protects it",
+    "N is a stronger competitive inhibitor than M",
+    "M can leave the enzyme and N cannot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What dialysis takes out was held by weak interactions.",
+    "options": [
+     "M was washed away and the activity came back to 97%.",
+     "After M is removed, the enzyme works as well as the untreated sample.",
+     "A competitive inhibitor would leave during dialysis.",
+     "Right: M is reversible and N acts as an irreversible inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-3",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the activity will be left after 40 minutes with N?",
+   "stimulus": "irreversible-inhibition-s1",
+   "why": {
+    "correct": "The activity halves every 10 minutes: 100, 50, 25, 12.5, 6.25. Four halvings leave 6.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The loss is not a straight line. The same share is lost in each 10 minutes."
+     },
+     {
+      "value": 12.5,
+      "why": "That is after 30 minutes. Halve it once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-4",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If plenty of substrate is present during the 20 minutes with N, 80% of the activity survives. What does this suggest?",
+   "stimulus": "irreversible-inhibition-s1",
+   "options": [
+    "N reacts at the active site",
+    "N reacts with the substrate instead of the enzyme",
+    "N reacts on the far side of the enzyme",
+    "N turns into a reversible inhibitor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protection by substrate is the standard sign of a reaction at the active site.",
+    "options": [
+     "Right: substrate that sits there keeps N out.",
+     "N would then also be used up in a tube without enzyme. The simplest reading is protection of the site.",
+     "Then substrate in the active site would seldom protect it.",
+     "The remaining loss would still not wash out."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-5",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After 20 minutes with N and dialysis, the enzyme has a quarter of its <i>V</i><sub>max</sub> and its usual <i>K</i><sub>m</sub>. Why is <i>K</i><sub>m</sub> unchanged?",
+   "stimulus": "irreversible-inhibition-s1",
+   "options": [
+    "N raised <i>K</i><sub>m</sub> and dialysis lowered it again",
+    "N binds the free enzyme and ES equally well",
+    "A quarter of the molecules are untouched and work as usual",
+    "Each molecule still works, but at about a quarter of its usual speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Less enzyme means a lower <i>V</i><sub>max</sub> and the same <i>K</i><sub>m</sub>. Only a time course and a wash tell it from a noncompetitive inhibitor.",
+    "options": [
+     "Dialysis does nothing to the bonded N.",
+     "That explains a reversible noncompetitive inhibitor. Here N has been washed out.",
+     "Right: the rest are dead, so it is as if the tube held less enzyme.",
+     "Then each would be partly blocked. N either has bonded to a molecule or has not."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-6",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many molecules of reagent does it take to stop one enzyme molecule?",
+   "stimulus": "irreversible-inhibition-s2",
+   "why": {
+    "correct": "All activity is gone at 20 nmol of reagent for 20 nmol of enzyme: $\\frac{20}{20} = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The activity was already zero at 20 nmol. The extra 20 nmol did nothing more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-7",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the activity is left after adding 8 nmol?",
+   "stimulus": "irreversible-inhibition-s2",
+   "why": {
+    "correct": "8 of the 20 nmol of enzyme are stopped, so $\\frac{12}{20} = 60\\%$ is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the share that has been stopped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-8",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does one Cys react and the other 7 do not?",
+   "stimulus": "irreversible-inhibition-s2",
+   "options": [
+    "The other 7 are less common in the protein than that one Cys",
+    "That Cys is open to the reagent and has a lowered p<i>K</i><sub>a</sub>",
+    "The other 7 are on a different chain",
+    "The reagent is destroyed after one reaction with a Cys"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "S<sup>−</sup> is a far better nucleophile than SH. A low p<i>K</i><sub>a</sub> marks a Cys that does chemistry.",
+    "options": [
+     "There are seven of them for each one that reacts, so they are more common.",
+     "Right: much of it is S<sup>−</sup> at neutral pH, which is a strong nucleophile.",
+     "The enzyme is described as one molecule with 8 Cys, and nothing puts them elsewhere.",
+     "At 40 nmol there was twice as much reagent as enzyme, so some was left over."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-9",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 20 nmol of reagent, mass spectrometry finds one extra group on Cys 112. Which mutant would best support its role?",
+   "stimulus": "irreversible-inhibition-s2",
+   "options": [
+    "Cys 112 changed to Ser, with full activity kept",
+    "Another Cys changed to Ala, with full activity kept",
+    "Cys 112 changed to Ala, with the activity gone",
+    "His 80 changed to Ala, with the activity gone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A bulky label can also block a site by getting in the way. The mutant removes that doubt.",
+    "options": [
+     "That would argue against a role in catalysis.",
+     "That says something about the other Cys. It leaves Cys 112 open.",
+     "Right: the reagent and the mutant then point to the same residue.",
+     "That shows a role for His 80."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-10",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>k</i> for drug Q at 3.0 μM, in min<sup>−1</sup>?",
+   "stimulus": "irreversible-inhibition-s3",
+   "why": {
+    "correct": "$k = \\frac{0.30 \\times 3.0}{6.0 + 3.0} = 0.10$ min<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      0.3,
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "min-1",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "Half of the top value is reached at 6.0 μM, not at 3.0. Use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-11",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At that <i>k</i>, how many minutes does it take to lose half of the activity? (Half-life is 0.693/<i>k</i>.)",
+   "stimulus": "irreversible-inhibition-s3",
+   "why": {
+    "correct": "$\\frac{0.693}{0.10} = 6.9$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.693,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.693,
+        0.1
+       ]
+      },
+      "why": "Divide 0.693 by k. A larger k must give a shorter time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-12",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the body both drugs would be at about 0.010 μM. Which one stops the enzyme faster?",
+   "stimulus": "irreversible-inhibition-s3",
+   "options": [
+    "Q, because its <i>k</i><sub>inact</sub> is six times higher",
+    "V, because its <i>k</i><sub>inact</sub>/<i>K</i><sub>i</sub> is ten times higher",
+    "Both alike, because the dose is the same",
+    "Neither, because the dose is below both <i>K</i><sub>i</sub> values"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the same logic as <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> at low substrate.",
+    "options": [
+     "At 0.010 μM almost no enzyme holds Q, so its fast second step hardly gets a chance.",
+     "Right: 0.050/0.10 = 0.50 against 0.30/6.0 = 0.050, in μM<sup>−1</sup> min<sup>−1</sup>.",
+     "At low dose the rate follows <i>k</i><sub>inact</sub>/<i>K</i><sub>i</sub>, and the two values differ.",
+     "Both still react, though slowly. Given time, bonded enzyme adds up."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-13",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Aspirin bonds to an enzyme in platelets, which have no nucleus. One small dose affects them for about a week. Why so long?",
+   "options": [
+    "Platelets make no new enzyme, so new platelets are needed",
+    "Aspirin stays in the blood for about a week",
+    "Aspirin lowers the <i>K</i><sub>m</sub> of the enzyme for a week",
+    "The covalent bond needs a week to form"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With an irreversible inhibitor, recovery depends on making new enzyme, not on clearing the drug.",
+    "options": [
+     "Right: platelets live for about 7 to 10 days.",
+     "Aspirin itself is gone from the blood within hours.",
+     "A stopped enzyme molecule has no working site.",
+     "It forms soon after the dose. The effect starts within an hour."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-14",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three irreversible inhibitors.",
+   "why": {
+    "correct": "They go from least to most selective."
+   },
+   "specific": {
+    "frame": "A small molecule that bonds to any open Cys is a ___. One that looks like the substrate and carries a reactive group is an ___. One that is harmless until the enzyme starts to work on it is a ___.",
+    "slots": {
+     "a": {
+      "label": "Bonds to any Cys",
+      "options": [
+       "group-specific reagent",
+       "affinity label",
+       "mechanism-based inhibitor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An affinity label is guided by its likeness to the substrate.",
+       "2": "That one needs the enzyme to make it reactive."
+      }
+     },
+     "b": {
+      "label": "Looks like the substrate",
+      "options": [
+       "affinity label",
+       "group-specific reagent",
+       "competitive inhibitor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one has no likeness to the substrate.",
+       "2": "That is reversible. This one ends in a covalent bond."
+      }
+     },
+     "c": {
+      "label": "Needs the enzyme",
+      "options": [
+       "mechanism-based inhibitor",
+       "affinity label",
+       "group-specific reagent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An affinity label is reactive from the start.",
+       "2": "A group-specific reagent is reactive from the start."
+      }
+     }
+    },
+    "model": "The first is a group-specific reagent, the second is an affinity label, and the third is a mechanism-based inhibitor."
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-15",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a mechanism-based inhibitor be a safer drug than an affinity label?",
+   "options": [
+    "It binds more weakly, so it washes out sooner",
+    "It is used up before it reaches the enzyme",
+    "It blocks many enzymes a little instead of one enzyme fully",
+    "It turns reactive inside its target and not on the way there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The target makes its own poison, so few other proteins are hit.",
+    "options": [
+     "It ends in a covalent bond, so it does not wash out.",
+     "Then it would not work as a drug.",
+     "Hitting many enzymes is what causes side effects.",
+     "Right: other proteins meet the harmless form."
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-16",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug stops all of one enzyme in a tissue and is then cleared. New enzyme brings the amount back toward the usual level, and the gap halves every 2.0 days. What percent of the usual amount is there after 6.0 days?",
+   "why": {
+    "correct": "Six days are three halvings of the gap: 100, 50, 25, 12.5%. So $100 - 12.5 = 87.5\\%$ is back."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is the gap that is left. Take it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-irreversible-inhibition-17",
+   "unit": "enzyme-kinetics",
+   "topic": "irreversible-inhibition",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which results point to an irreversible inhibitor? Select all that apply.",
+   "options": [
+    "Activity keeps falling the longer enzyme and inhibitor are together",
+    "Activity returns after a hundredfold dilution",
+    "Adding much more substrate at the end restores the full rate",
+    "The enzyme has gained the mass of the inhibitor"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Time, washing and mass are the three tests.",
+    "options": [
+     "Right: bonding takes time.",
+     "Not right: that is what a reversible inhibitor does.",
+     "Not right: that fits a competitive inhibitor.",
+     "Right: mass spectrometry can show the covalent bond."
+    ]
+   }
+  }
+ ]
+}
