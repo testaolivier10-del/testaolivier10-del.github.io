@@ -620,6 +620,46 @@
      "Right: the last amino acid holds the whole chain, and its tRNA has moved to the P site."
     ]
    }
+  },
+  {
+   "id": "cel-ribosome-cycle-17",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An mRNA has 600 codons, and ribosomes move at 5 codons per second. A new ribosome starts every 4 seconds. How many ribosomes are on the mRNA at a steady state?",
+   "why": {
+    "correct": "Each ribosome needs $\\frac{600}{5} = 120$ seconds to cross. In that time $\\frac{120}{4} = 30$ new ones get on, so 30 ribosomes share the mRNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        600,
+        5
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the time to cross, in seconds. Divide it by the time between two starts."
+     },
+     {
+      "value": 150,
+      "why": "You divided the codons by 4. First turn the length into a time."
+     }
+    ]
+   }
   }
  ]
 }
