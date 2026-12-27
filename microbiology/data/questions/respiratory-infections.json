@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "respiratory-infections-s1": {
+   "kind": "quantitative",
+   "title": "Four people with a cough",
+   "text": "Each person has fever and a cough. A sputum sample, or urine in one case, went to the laboratory.",
+   "invented": true,
+   "table": {
+    "caption": "Lung findings (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happened",
+     "Laboratory result"
+    ],
+    "rows": [
+     [
+      "Rosa, 71",
+      "Sudden chill, chest pain, rust-colored sputum",
+      "Gram-positive cocci in pairs with a capsule; stopped by optochin"
+     ],
+     [
+      "Will, 20, lives in a dormitory",
+      "Two weeks of dry cough; still goes to class",
+      "Gram stain: no bacteria; PCR: <i>Mycoplasma pneumoniae</i>"
+     ],
+     [
+      "Hugh, 64, a smoker",
+      "High fever and confusion a week after a cruise with a hot tub",
+      "Urine antigen: <i>Legionella pneumophila</i>"
+     ],
+     [
+      "Mina, 35",
+      "Fever and dry cough 12 days after exploring a cave full of bats",
+      "Small yeast cells inside macrophages"
+     ]
+    ]
+   }
+  },
+  "respiratory-infections-s2": {
+   "kind": "quantitative",
+   "title": "After a case of tuberculosis",
+   "text": "A teacher has tuberculosis of the lungs. The health department tests four people who shared the classroom for months.",
+   "invented": true,
+   "table": {
+    "caption": "Contacts of one person with tuberculosis (invented data for practice)",
+    "cols": [
+     "Person",
+     "Interferon-gamma release assay",
+     "Chest X-ray",
+     "Symptoms",
+     "Sputum culture"
+    ],
+    "rows": [
+     [
+      "K",
+      "Negative twice, 10 weeks apart",
+      "Clear",
+      "None",
+      "Not done"
+     ],
+     [
+      "L",
+      "Positive",
+      "Clear",
+      "None",
+      "No growth"
+     ],
+     [
+      "M",
+      "Positive",
+      "Cavity at the top of one lung",
+      "Cough for 5 weeks, night sweats, weight loss",
+      "Acid-fast rods grew"
+     ],
+     [
+      "N",
+      "Positive",
+      "Clear",
+      "None; takes a drug that blocks TNF for arthritis",
+      "No growth"
+     ]
+    ]
+   }
+  },
+  "respiratory-infections-s3": {
+   "kind": "quantitative",
+   "title": "Why tuberculosis is treated with several drugs",
+   "text": "A lung cavity holds 4.0 × 10<sup>8</sup> tuberculosis bacteria. Resistant mutants are already there by chance, before any drug is given.",
+   "invented": true,
+   "table": {
+    "caption": "Resistant mutants (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Share of bacteria that resist it by chance"
+    ],
+    "rows": [
+     [
+      "Drug H",
+      "2.0 × 10<sup>−6</sup>"
+     ],
+     [
+      "Drug R",
+      "1.0 × 10<sup>−8</sup>"
+     ]
+    ]
+   }
+  },
+  "respiratory-infections-s4": {
+   "kind": "quantitative",
+   "title": "Pneumonia after a conference",
+   "text": "Nine days after a hotel conference, 24 of 240 guests have Legionnaires' disease. Investigators ask everyone where they spent time.",
+   "invented": true,
+   "table": {
+    "caption": "Exposure and illness (invented data for practice)",
+    "cols": [
+     "Place",
+     "Guests who were there",
+     "Ill among them",
+     "Guests who were not there",
+     "Ill among them "
+    ],
+    "rows": [
+     [
+      "Lobby with a fountain",
+      "160",
+      "22",
+      "80",
+      "2"
+     ],
+     [
+      "Breakfast room",
+      "200",
+      "20",
+      "40",
+      "4"
+     ],
+     [
+      "Pool changing room",
+      "60",
+      "6",
+      "180",
+      "18"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-respiratory-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which microbe gave Rosa pneumonia?",
+   "stimulus": "respiratory-infections-s1",
+   "options": [
+    "<i>Haemophilus influenzae</i>",
+    "<i>Streptococcus pneumoniae</i>",
+    "<i>Klebsiella pneumoniae</i>",
+    "<i>Staphylococcus aureus</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The capsule keeps phagocytes from holding on. It is also what the pneumococcal vaccines are made from.",
+    "options": [
+     "It is a tiny gram-negative rod.",
+     "Right: gram-positive cocci in pairs, a capsule, and growth stopped by optochin.",
+     "It has a large capsule, but it is a gram-negative rod.",
+     "Its cocci sit in clusters, and optochin does not stop it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug would fail against Will's infection, and why?",
+   "stimulus": "respiratory-infections-s1",
+   "options": [
+    "Azithromycin, since the microbe has no ribosomes",
+    "Doxycycline, since the microbe is a virus",
+    "Azithromycin, since the drug stays in the blood",
+    "Amoxicillin, since the microbe has no wall"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No wall also explains the empty Gram stain. The illness is often called walking pneumonia, because many people stay on their feet.",
+    "options": [
+     "Every bacterium has ribosomes. Macrolides are a usual choice here.",
+     "<i>Mycoplasma</i> is a bacterium, and doxycycline can work on it.",
+     "It reaches lung tissue well.",
+     "Right: amoxicillin blocks peptidoglycan synthesis, and <i>Mycoplasma</i> makes none."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hugh shares a cabin with his partner. What is the partner's risk?",
+   "stimulus": "respiratory-infections-s1",
+   "options": [
+    "Any risk came from the hot tub, not from Hugh",
+    "High, because Hugh coughs the bacteria into the cabin",
+    "High, because they ate the same meals",
+    "Zero, because the partner is a lifelong non-smoker"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Prevention is a job for the building: water kept hot or cold enough, and treated.",
+    "options": [
+     "Right: people breathe in <i>Legionella</i> with fine water droplets. It does not usually pass from person to person.",
+     "Coughing hardly spreads this one. Water systems do.",
+     "It is caught by breathing in droplets of water, not by eating.",
+     "Smoking raises the risk. A person who does not smoke can still get ill."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What type of microbe infected Mina?",
+   "stimulus": "respiratory-infections-s1",
+   "options": [
+    "A virus carried by bats",
+    "An acid-fast bacterium",
+    "A fungus from the soil",
+    "A protozoan from cave water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Histoplasmosis comes from the place, not from other people. Severe cases need an antifungal drug.",
+    "options": [
+     "A virus is too small to be seen as cells inside macrophages.",
+     "Those are thin rods. The laboratory saw yeast cells.",
+     "Right: <i>Histoplasma</i> grows in soil with bat or bird droppings. Its spores are breathed in and become yeast in the body.",
+     "She breathed it in. The cells in her macrophages are yeast."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who has latent tuberculosis infection?",
+   "stimulus": "respiratory-infections-s2",
+   "options": [
+    "K",
+    "L and N",
+    "L and M",
+    "L, M and N"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The blood test shows infection. The X-ray, the symptoms and the culture show whether it is active.",
+    "options": [
+     "K's T cells did not respond, even after 10 weeks. K was probably not infected.",
+     "Right: their T cells have met the bacterium, and they have no symptoms, no X-ray changes and no growth.",
+     "M has active disease: symptoms, a cavity and a positive culture.",
+     "M belongs in another group, because the bacteria are growing and causing disease."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who can pass tuberculosis on to other people at this moment?",
+   "stimulus": "respiratory-infections-s2",
+   "options": [
+    "L",
+    "N",
+    "M",
+    "K"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Spread needs living bacteria in the airways. Treatment quickly makes a person less contagious.",
+    "options": [
+     "The bacteria are held in granulomas, and none are coughed out.",
+     "N has a higher risk of active disease later, but is not contagious now.",
+     "Right: a cavity in the lung opens to the airways, so coughing sends bacteria into the air.",
+     "There is no sign that K is infected."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does N have a higher risk of active disease than L?",
+   "stimulus": "respiratory-infections-s2",
+   "options": [
+    "TNF helps to hold granulomas together",
+    "The drug serves as food for the bacteria",
+    "Arthritis makes the lungs leak",
+    "N was infected with a stronger strain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why people are tested for tuberculosis before they start such a medicine.",
+    "options": [
+     "Right: TNF is a cytokine that keeps the ring of macrophages working. Block it, and the bacteria can break out.",
+     "The drug is a protein that binds TNF. It is not food for them.",
+     "Arthritis affects joints. The risk comes from the medicine.",
+     "All of them met the same teacher's strain."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Without treatment, take 7% as the lifetime chance that latent infection becomes active disease. Among 300 people like L, how many would be expected to become ill?",
+   "stimulus": "respiratory-infections-s2",
+   "why": {
+    "correct": "$300 \\times 0.07 = 21$ people. CDC gives a range of 5% to 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      0.07
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 279,
+      "why": "That is the number who would stay well. The question asks who becomes ill."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bacteria in the cavity resist drug H before treatment?",
+   "stimulus": "respiratory-infections-s3",
+   "why": {
+    "correct": "$4.0 \\times 10^8 \\times 2.0 \\times 10^{-6} = 800$ bacteria."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400000000.0,
+      2e-06
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You used the share for drug R. Drug H is in the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mutations are independent. Write the setup for the expected number of bacteria that resist both drugs. Then give the number.",
+   "stimulus": "respiratory-infections-s3",
+   "why": {
+    "correct": "$4.0 \\times 10^8 \\times 2.0 \\times 10^{-6} \\times 1.0 \\times 10^{-8} = 8 \\times 10^{-6}$. Practically no cavity holds a double mutant."
+   },
+   "setup": {
+    "answer": "4.0e8 * 2.0e-6 * 1.0e-8",
+    "mistakes": [
+     {
+      "expr": "4.0e8 * (2.0e-6 + 1.0e-8)",
+      "why": "You added the shares. Resisting both is an \"and\", so multiply them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       400000000.0,
+       2e-06,
+       1e-08
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is likely if this person takes drug H alone for months?",
+   "stimulus": "respiratory-infections-s3",
+   "options": [
+    "The person is cured, because 800 is a small number",
+    "The person becomes resistant to the drug",
+    "Drug H causes the mutations it needs",
+    "Symptoms ease, then a resistant strain takes over"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Taking several drugs for the full course closes that door. Rifampin plus isoniazid is the core of the standard 6-month treatment.",
+    "options": [
+     "Those 800 survive the drug and keep dividing.",
+     "Bacteria become resistant, not people.",
+     "The mutants were there before the drug. The drug selects them.",
+     "Right: the drug kills nearly all, and the 800 resistant cells are left to multiply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher was the risk for guests who spent time in the lobby, compared with guests who did not?",
+   "stimulus": "respiratory-infections-s4",
+   "why": {
+    "correct": "$\\frac{22}{160} = 13.75\\%$ and $\\frac{2}{80} = 2.5\\%$. The ratio is 5.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        22,
+        160
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "You compared the counts, 22 and 2. The groups differ in size, so compare the risks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which place is the likely source?",
+   "stimulus": "respiratory-infections-s4",
+   "options": [
+    "The lobby with the fountain",
+    "The breakfast room",
+    "The pool changing room",
+    "The breakfast room and the lobby alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A place with many ill visitors is not a suspect unless the risk is higher than elsewhere.",
+    "options": [
+     "Right: the risk there is 5.5 times higher, and a fountain throws fine droplets into the air.",
+     "Risk was 10% with and 10% without. The room makes no difference.",
+     "Risk was 10% in both groups here too.",
+     "Many ill guests ate breakfast because nearly all guests did."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would tie the fountain to the patients most firmly?",
+   "stimulus": "respiratory-infections-s4",
+   "options": [
+    "Finding bacteria of some kind in the water",
+    "Guests who remember the fountain",
+    "One strain in both water and patients",
+    "A fountain that looked dirty"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why doctors ask for a sputum culture as well as the urine test. The antigen test gives no bacteria to compare.",
+    "options": [
+     "Nearly all standing water holds bacteria.",
+     "They remember many things about the hotel.",
+     "Right: matching genome sequences show that the patients' bacteria came from this water.",
+     "Water can look clear and hold <i>Legionella</i>, or look dirty without it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs point toward a virus rather than strep throat? Select all that apply.",
+   "options": [
+    "A runny nose and a cough",
+    "Swollen, sore lymph nodes at the front of the neck",
+    "A hoarse voice",
+    "A sudden fever with pain on swallowing"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Signs only shift the odds. A rapid antigen test or a culture decides, and a positive one is treated with penicillin or amoxicillin.",
+    "options": [
+     "Right: strep throat usually comes without them.",
+     "Not right: this is typical of strep throat.",
+     "Right: hoarseness suggests a virus.",
+     "Not right: strep throat often starts this way."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does the influenza vaccine change nearly every year?",
+   "options": [
+    "The old vaccine becomes harmful after a year",
+    "Small mutations keep changing its surface proteins",
+    "People stop making any antibodies after a month",
+    "Influenza turns into a different kind of virus each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rarely, whole genome segments are swapped between strains. That larger jump, antigenic shift, can start a pandemic.",
+    "options": [
+     "It becomes a worse match, not harmful.",
+     "Right: this is antigenic drift, so older antibodies fit less well.",
+     "Protection fades over months, but it does not vanish that fast.",
+     "It stays influenza. Its hemagglutinin and neuraminidase change."
+    ]
+   }
+  },
+  {
+   "id": "mbi-respiratory-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "respiratory-infections",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 3-week-old has whooping cough. Which statement is right? Select all that apply.",
+   "options": [
+    "Young infants make the loudest whoop",
+    "Antibiotics end the cough within a day",
+    "The infection comes from spoiled milk",
+    "A vaccine in pregnancy could have given antibodies"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Babies have the highest risk of dying from pertussis, which is why people around them are vaccinated.",
+    "options": [
+     "Not right: many do not whoop. They may stop breathing instead.",
+     "Not right: they stop the spread, but the cough goes on, because the toxins have already done damage.",
+     "Not right: <i>Bordetella pertussis</i> spreads from person to person by coughs and sneezes.",
+     "Right: IgG crosses the placenta and covers the first weeks, before the baby's own doses."
+    ]
+   }
+  }
+ ]
+}
