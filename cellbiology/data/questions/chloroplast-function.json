@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "chloroplast-function-s1": {
+   "kind": "quantitative",
+   "title": "ATP in the dark",
+   "text": "Thylakoids are kept in the dark. They soak in a first bath for one minute, so that the space inside them takes on its pH. Then they are moved to a second bath with ADP and phosphate. ATP is measured after 15 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "ATP made by thylakoids in the dark (invented data for practice)",
+    "cols": [
+     "First bath",
+     "Second bath",
+     "Added",
+     "ATP made (relative)"
+    ],
+    "rows": [
+     [
+      "pH 4",
+      "pH 8",
+      "None",
+      "100"
+     ],
+     [
+      "pH 4",
+      "pH 4",
+      "None",
+      "3"
+     ],
+     [
+      "pH 8",
+      "pH 8",
+      "None",
+      "2"
+     ],
+     [
+      "pH 4",
+      "pH 8",
+      "Uncoupler",
+      "6"
+     ],
+     [
+      "pH 4",
+      "pH 8",
+      "DCMU",
+      "98"
+     ]
+    ]
+   }
+  },
+  "chloroplast-function-s2": {
+   "kind": "quantitative",
+   "title": "Taking photosynthesis apart",
+   "text": "Chloroplasts are broken open and split into thylakoids and stroma. Each part is given carbon dioxide with a radioactive carbon. The table shows how much sugar and oxygen each makes, compared with whole chloroplasts.",
+   "invented": true,
+   "table": {
+    "caption": "Sugar and oxygen (relative) (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Light",
+     "Added",
+     "Sugar",
+     "Oxygen"
+    ],
+    "rows": [
+     [
+      "Whole chloroplasts",
+      "On",
+      "None",
+      "100",
+      "100"
+     ],
+     [
+      "Thylakoids",
+      "On",
+      "A molecule that takes electrons",
+      "0",
+      "88"
+     ],
+     [
+      "Stroma",
+      "Off",
+      "None",
+      "1",
+      "0"
+     ],
+     [
+      "Stroma",
+      "Off",
+      "ATP",
+      "3",
+      "0"
+     ],
+     [
+      "Stroma",
+      "Off",
+      "ATP and NADPH",
+      "81",
+      "0"
+     ]
+    ]
+   }
+  },
+  "chloroplast-function-s3": {
+   "kind": "quantitative",
+   "title": "Two colors at once",
+   "text": "Algae are lit with red light (650 nm), with far-red light (710 nm) or with both together. The strength of each beam stays the same.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in two colors of light (invented data for practice)",
+    "cols": [
+     "Light",
+     "Oxygen given off (relative)"
+    ],
+    "rows": [
+     [
+      "650 nm",
+      "42"
+     ],
+     [
+      "710 nm",
+      "9"
+     ],
+     [
+      "Both together",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-chloroplast-function-1",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was it important to do all of this in the dark?",
+   "stimulus": "chloroplast-function-s1",
+   "options": [
+    "Light would warm the baths and change their pH",
+    "ATP is broken down by light within seconds",
+    "In the light the thylakoids pump protons",
+    "ATP synthase of chloroplasts works best in the dark"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dark conditions switch off electron flow. If ATP is still made, the pH difference is enough.",
+    "options": [
+     "A small change in warmth would not matter much here.",
+     "ATP is stable in ordinary light.",
+     "Right: then you could not tell whether the baths or the electron flow gave the gradient.",
+     "In leaves it works in the light."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-2",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Just after the move from pH 4 to pH 8, how many times more concentrated are protons inside the thylakoids than outside?",
+   "stimulus": "chloroplast-function-s1",
+   "why": {
+    "correct": "The difference is 4 units, and each is a factor of 10: $10^4 = 10{,}000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the difference in pH units. Raise 10 to that power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-3",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with DCMU tell you?",
+   "stimulus": "chloroplast-function-s1",
+   "options": [
+    "Electron flow is not needed once a gradient is there",
+    "DCMU makes the thylakoid membrane leak protons",
+    "DCMU blocks the proton path of ATP synthase",
+    "Electron flow takes over as soon as the gradient is lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Together the rows say: a gradient is needed and enough, and it does not matter how it was made.",
+    "options": [
+     "Right: DCMU blocks electrons from photosystem II, and the ATP stays the same.",
+     "Then ATP would fall, as it does with the uncoupler.",
+     "Then hardly any ATP would be made.",
+     "There is no light and DCMU blocks the electrons, so no flow can take over."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-4",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much free energy does 1 mol of protons give off when it flows from pH 4 to pH 8 at 25 °C, with no voltage? Give the size in kJ/mol.",
+   "stimulus": "chloroplast-function-s1",
+   "why": {
+    "correct": "$RT \\ln(10^4) = 2.479 \\times 9.21 = 22.8$ kJ/mol. That is 5.7 kJ/mol for each unit of pH."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "transportDG",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          8
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          4
+         ]
+        },
+        0,
+        0,
+        298.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "transportDG",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            5
+           ]
+          },
+          {
+           "fn": "hFromPh",
+           "args": [
+            4
+           ]
+          },
+          0,
+          0,
+          298.15
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for one unit of pH. The difference here is four units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-5",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do thylakoids need carbon dioxide for, according to these data?",
+   "stimulus": "chloroplast-function-s2",
+   "options": [
+    "For giving off oxygen in the light",
+    "For nothing that is measured here",
+    "For making ATP in the stroma",
+    "For passing electrons to the stroma"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Light, water and something to take the electrons are enough for oxygen. This was an early hint that the oxygen does not come from carbon dioxide.",
+    "options": [
+     "They give off 88% of the usual oxygen without making any sugar.",
+     "Right: they use light to split water, and any molecule that takes the electrons will do.",
+     "ATP is made at the thylakoid membrane. Carbon dioxide is not part of that step.",
+     "NADP<sup>+</sup> does that job in a leaf."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-6",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The stroma makes sugar in the dark when it gets ATP and NADPH. What does this show?",
+   "stimulus": "chloroplast-function-s2",
+   "options": [
+    "Leaves make most of their sugar at night",
+    "Light is caught in the stroma and stored there for use in the dark",
+    "Oxygen is needed for making sugar in the stroma",
+    "Light is needed for ATP and NADPH and not for the cycle itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Dark reactions\" is an old name for the Calvin cycle. It means that light is not used directly. In a leaf it runs by day, and some of its enzymes are switched on by light.",
+    "options": [
+     "At night a leaf soon runs out of ATP and NADPH from the light reactions.",
+     "The stroma has no chlorophyll to catch light with.",
+     "No oxygen was given off or added in this test.",
+     "Right: hand over both products, and the cycle runs without light."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-7",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You add ATP and NADPH to stroma and leave out carbon dioxide. What happens to the five-carbon sugar that rubisco uses?",
+   "stimulus": "chloroplast-function-s2",
+   "options": [
+    "It builds up",
+    "It is used up",
+    "It turns into oxygen",
+    "It leaves for the thylakoids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a step stops, its starting material piles up.",
+    "options": [
+     "Right: the cycle keeps remaking it for a while, and rubisco has nothing to join to it.",
+     "It is used up when carbon dioxide is there and the ATP runs out.",
+     "Oxygen comes from water, at photosystem II.",
+     "The cycle runs in the stroma, and its sugars are not used in the thylakoid."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-8",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row is the best control for the claim that NADPH is needed?",
+   "stimulus": "chloroplast-function-s2",
+   "options": [
+    "Whole chloroplasts in the light",
+    "Thylakoids in the light",
+    "Stroma with ATP",
+    "Stroma with nothing added"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick the pair that differs in one thing.",
+    "options": [
+     "They make their own ATP and NADPH, so nothing is left out.",
+     "They lack the enzymes of the stroma, so they do not test it.",
+     "Right: it differs from the last row only in NADPH, and sugar is 3 against 81.",
+     "It differs from the last row in two things, ATP and NADPH."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-9",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more oxygen is given off with both beams than you would expect from adding up the two?",
+   "stimulus": "chloroplast-function-s3",
+   "why": {
+    "correct": "Expected: 42 + 9 = 51. $\\frac{78}{51} = 1.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      {
+       "fn": "add",
+       "args": [
+        42,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        42
+       ]
+      },
+      "why": "That compares with the red beam alone. Add the far-red beam to it first."
+     },
+     {
+      "value": 27,
+      "why": "That is the extra oxygen, 78 − 51. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-10",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best explanation?",
+   "stimulus": "chloroplast-function-s3",
+   "options": [
+    "The far-red light warms the algae, which speeds up the enzymes",
+    "Two photosystems in a row prefer different colors",
+    "The two beams merge into light with a shorter wavelength",
+    "Oxygen is made by one photosystem that needs both colors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If two machines work one after the other, feeding both lifts the output more than feeding either one twice.",
+    "options": [
+     "A little warmth would not add 53% to the output.",
+     "Right: each beam alone leaves one of them short of light, and together they keep pace.",
+     "Beams that cross do not change their color.",
+     "Then red light alone would give no oxygen, but it gives 42."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-11",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "DCMU blocks electrons leaving photosystem II. What happens to oxygen output with both beams on?",
+   "stimulus": "chloroplast-function-s3",
+   "options": [
+    "It stays at 78, because photosystem I still gets plenty of light",
+    "It falls to 42, the value for red light alone",
+    "It falls to 9, the value for far-red light alone",
+    "It falls to nearly zero, because water is no longer split"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Oxygen comes from photosystem II. Block it and oxygen stops at any color.",
+    "options": [
+     "Photosystem I does not split water.",
+     "Red light alone also relies on photosystem II.",
+     "That small output also comes from photosystem II.",
+     "Right: photosystem II cannot take new electrons from water if it cannot pass the old ones on."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-12",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Calvin cycle uses 3 ATP and 2 NADPH for each carbon dioxide. How many ATP does it use to fix the 6 carbons of one glucose?",
+   "why": {
+    "correct": "6 × 3 = 18 ATP, along with 6 × 2 = 12 NADPH."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of NADPH."
+     },
+     {
+      "value": 3,
+      "why": "That is the cost of one carbon dioxide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-13",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each step to its place.",
+   "why": {
+    "correct": "The membrane does the light work. The stroma does the carbon work."
+   },
+   "specific": {
+    "frame": "Water is split at ___. Protons collect in the ___. Carbon dioxide is fixed in the ___.",
+    "slots": {
+     "a": {
+      "label": "Water splitting",
+      "options": [
+       "photosystem II",
+       "photosystem I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Photosystem I lifts the electrons a second time. They come to it from photosystem II."
+      }
+     },
+     "b": {
+      "label": "Where protons collect",
+      "options": [
+       "thylakoid lumen",
+       "stroma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Protons are taken away from the stroma, so it becomes slightly basic."
+      }
+     },
+     "c": {
+      "label": "Carbon fixing",
+      "options": [
+       "stroma",
+       "thylakoid membrane",
+       "cytosol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The enzymes of the Calvin cycle are in the fluid of the stroma.",
+       "2": "Sugar is exported to the cytosol after it is made."
+      }
+     }
+    },
+    "model": "Water is split at photosystem II. Protons collect in the thylakoid lumen. Carbon dioxide is fixed in the stroma."
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-14",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do chloroplasts and mitochondria compare? Choose the statements that are right. Select all that apply.",
+   "options": [
+    "In both, protons are pumped toward the cytosol",
+    "In both, a proton gradient drives ATP synthase",
+    "In both, electrons end up on oxygen",
+    "In both, an electron carrier in the membrane is oily"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The same plan is used in opposite directions: one spends electrons to make water, and the other takes electrons from water.",
+    "options": [
+     "Not right: chloroplasts pump protons into the thylakoid lumen, deep inside the organelle.",
+     "Right: the machines are close relatives.",
+     "Not right: in chloroplasts they come from water and end up on NADP<sup>+</sup>.",
+     "Right: ubiquinone in mitochondria and a close relative in thylakoids."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-15",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Algae get water with a heavy form of oxygen, and ordinary carbon dioxide. The first oxygen gas they give off is heavy. What does this show?",
+   "options": [
+    "The oxygen gas comes from water",
+    "The oxygen gas comes from carbon dioxide",
+    "Water is made in the Calvin cycle",
+    "Heavy water is split faster than light water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Label one source at a time and see where the label turns up. Do it early, because the oxygen atoms in water and carbon dioxide swap slowly.",
+    "options": [
+     "Right: only the water carried the heavy atoms.",
+     "The carbon dioxide was ordinary, so its oxygen would be light.",
+     "This may be so, but the test followed oxygen gas.",
+     "The test shows where the oxygen comes from, not how fast the water is split."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-16",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An uncoupler is added to chloroplasts in bright light. Which changes do you expect in the first seconds? Select all that apply.",
+   "options": [
+    "Water splitting stops",
+    "The lumen becomes more acidic",
+    "Less ATP is made",
+    "Light is no longer caught"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The same rule as in mitochondria: electrons flow and ATP synthesis stops.",
+    "options": [
+     "Not right: electrons still flow, often faster.",
+     "Not right: protons leak out of the lumen.",
+     "Right: without a gradient ATP synthase has no drive.",
+     "Not right: chlorophyll does not depend on the gradient."
+    ]
+   }
+  },
+  {
+   "id": "cel-chloroplast-function-17",
+   "unit": "energy-organelles",
+   "topic": "chloroplast-function",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in a chloroplast is ATP synthase?",
+   "options": [
+    "In the inner of the two outer membranes",
+    "Floating in the stroma",
+    "In the thylakoid membrane",
+    "In the outermost membrane, next to the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Its head points into the stroma, so ATP appears where the Calvin cycle needs it.",
+    "options": [
+     "Those two membranes let material in and out. They do not hold the light machinery.",
+     "It must sit in a membrane that holds a gradient.",
+     "Right: protons flow from the lumen through it to the stroma.",
+     "That membrane has wide pores and cannot hold a proton gradient."
+    ]
+   }
+  }
+ ]
+}

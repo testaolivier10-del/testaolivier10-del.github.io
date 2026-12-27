@@ -1,0 +1,76 @@
+{
+ "topic": "chloroplast-function",
+ "hook": "In 1966 André Jagendorf and Ernest Uribe made chloroplast membranes produce ATP in complete darkness. They used no light, no sugar and no electron flow. They only moved the membranes from an acidic bath to a basic one.",
+ "prereq": [
+  {
+   "q": "In mitochondria, what drives ATP synthase directly?",
+   "options": [
+    "Protons flowing back across the inner membrane",
+    "Electrons from NADH",
+    "Oxygen binding to the enzyme"
+   ],
+   "correct": 0,
+   "why": "Electron flow makes the gradient, and the gradient drives the synthase.",
+   "review": "electron-transport-cell"
+  },
+  {
+   "q": "What is the fluid inside a chloroplast, around its green sacs, called?",
+   "options": [
+    "Stroma",
+    "Matrix",
+    "Cytosol"
+   ],
+   "correct": 0,
+   "why": "The stroma of a chloroplast is the counterpart of the mitochondrial matrix.",
+   "review": "mitochondrial-import"
+  }
+ ],
+ "figure": {
+  "figure": "chloroplast-function-membrane",
+  "caption": "Water gives the electrons, light lifts them twice, and protons collect in the lumen."
+ },
+ "chain": [
+  {
+   "cause": "Light excites photosystem II",
+   "effect": "it takes electrons from water, and oxygen is given off"
+  },
+  {
+   "cause": "Electrons pass along the membrane to photosystem I",
+   "effect": "protons collect in the thylakoid lumen"
+  },
+  {
+   "cause": "Light lifts the electrons a second time",
+   "effect": "NADP<sup>+</sup> becomes NADPH in the stroma"
+  },
+  {
+   "cause": "Protons flow back through ATP synthase",
+   "effect": "ATP is made in the stroma"
+  },
+  {
+   "cause": "ATP and NADPH are ready in the stroma",
+   "effect": "the Calvin cycle builds sugar from carbon dioxide"
+  }
+ ],
+ "ideas": [
+  "<b>Light reactions:</b> thylakoid membrane. In: light, water. Out: oxygen, ATP, NADPH.",
+  "<b>Calvin cycle:</b> stroma. In: carbon dioxide, ATP, NADPH. Out: sugar.",
+  "The oxygen you breathe came from water.",
+  "A pH difference alone can drive ATP synthase, even in the dark.",
+  "Two photosystems work in a row, so light for both gives more than the sum of the two."
+ ],
+ "misconception": {
+  "wrong": "Plants have chloroplasts in place of mitochondria.",
+  "right": "Plant cells have both. Chloroplasts make sugar in the light. Mitochondria break it down, day and night, to supply the rest of the cell with ATP."
+ },
+ "check": [
+  "cel-chloroplast-function-1",
+  "cel-chloroplast-function-2",
+  "cel-chloroplast-function-3",
+  "cel-chloroplast-function-5",
+  "cel-chloroplast-function-6",
+  "cel-chloroplast-function-8",
+  "cel-chloroplast-function-12",
+  "cel-chloroplast-function-13"
+ ],
+ "summary": "In the thylakoid membrane, light drives electrons from water to NADPH and fills the lumen with protons, which then drive ATP synthase. In the stroma, the Calvin cycle spends the ATP and NADPH to build sugar. Splitting the chloroplast into parts, and a simple change of bath, showed which part does what."
+}
