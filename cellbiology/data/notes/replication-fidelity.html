@@ -1,0 +1,51 @@
+<p>A cell with 6 billion base pairs adds about 12 billion nucleotides when it copies them. After all the checks, about 1 error is left in every billion to ten billion. No typist comes close. This accuracy is built from three steps, each of which works on what the one before missed.</p>
+
+<h2>Step 1: choose the right nucleotide</h2>
+<p>The active site of DNA polymerase closes around a new base pair. A-T and G-C pairs have the same outer shape and fit. A <b>mispair</b>, such as G opposite T, does not, and it is joined much more slowly. This leaves about 1 error in 100,000.</p>
+
+<h2>Step 2: proofreading</h2>
+<p>A mispaired end is a poor starting point for the next nucleotide, so the enzyme pauses. The end of the new strand then swings into a second site, which cuts off the last nucleotide. The strand swings back and polymerase tries again. This is <b>proofreading</b>, and it removes about 99 of 100 errors.</p>
+<figure id="fig-proof" data-fig="replication-fidelity-proofreading"><figcaption>One enzyme, two sites. A good end is extended, and a bad end is trimmed.</figcaption></figure>
+<p>This may also explain why DNA grows from 5′ to 3′. The energy for each step comes in with the new nucleotide. So after a wrong one has been cut off, the next one can go on as usual.</p>
+
+<h2>Step 3: mismatch repair</h2>
+<p>Errors that slip through are caught behind the fork. In <b>mismatch repair</b>, proteins slide along the new DNA and stop where a mispair makes it bend. A stretch of one strand is removed, polymerase fills the gap, and ligase seals it.</p>
+<figure id="fig-mismatch" data-fig="replication-fidelity-mismatch"><figcaption>Mismatch repair removes a stretch of the new strand, not just one base.</figcaption></figure>
+<p>But which strand? A mispair shows that something is wrong, not which base is the mistake. The old strand has the original sequence, so the new one must be cut. In <i>E. coli</i>, old strands carry methyl tags at certain sites, and new strands get them only after a few minutes. Until then the two can be told apart. Our cells do not use these tags for this purpose. They use the breaks in the new strand, such as those between Okazaki fragments.</p>
+<table class="compare">
+<thead><tr><th>Step</th><th>When</th><th>What it does</th><th>Errors left after it</th></tr></thead>
+<tbody>
+<tr><th>Choosing</th><td>As the nucleotide goes in</td><td>Fits shape to template</td><td>About 1 in 10<sup>5</sup></td></tr>
+<tr><th>Proofreading</th><td>Right after</td><td>Cuts the last nucleotide off the 3′ end</td><td>About 1 in 10<sup>7</sup></td></tr>
+<tr><th>Mismatch repair</th><td>Behind the fork</td><td>Replaces a stretch of the new strand</td><td>About 1 in 10<sup>9</sup> or fewer</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: what one lost step costs.</b> A yeast cell adds 2.4 × 10<sup>7</sup> nucleotides in one round. With all three steps the error rate is 1 in 10<sup>9</sup>. How many errors does a round leave, and how many without proofreading?</p>
+<p><b>1. Usual cell.</b> $2.4 \times 10^7 \times 10^{-9} = 0.024$. That is about one error in 42 rounds.</p>
+<p><b>2. Without proofreading.</b> The step lets through all errors in place of 1 in 100, so the rate is 100 times higher: 1 in 10<sup>7</sup>.</p>
+<p><b>3. Errors now.</b> $2.4 \times 10^7 \times 10^{-7} = 2.4$ in each round.</p>
+<p><b>4. Say it in words.</b> Most daughter cells now carry a new mutation.</p>
+</div>
+
+<h2>Measuring the mutation rate</h2>
+<p>Single mutations are too rare to see by reading DNA from a few cells. So researchers count cells that a mutation has made resistant to a drug. Spread a known, large number of bacteria on plates with the drug, and each colony marks a mutant. The drug does not cause the mutations. It reveals those that were already there.</p>
+<div class="worked">
+<p><b>Worked problem: which step is broken?</b> The usual strain gives 20 resistant colonies from a billion cells. Mutator M gives 2,600. When M gets a working copy of a gene for mismatch repair, it still gives 2,500. With a working copy of the proofreading gene it gives 22. What is wrong with M?</p>
+<p><b>1. Size of the effect.</b> $\frac{2600}{20} = 130$ times more mutants. Both steps could give such a number.</p>
+<p><b>2. First gene.</b> Adding mismatch repair changes almost nothing, so that was not missing.</p>
+<p><b>3. Second gene.</b> Adding proofreading brings the count back to the usual level.</p>
+<p><b>4. Answer.</b> M lacks proofreading.</p>
+</div>
+
+<h2>When repair is lost in people</h2>
+<p>About 1 person in 279 inherits a broken copy of a mismatch repair gene, such as <i>MLH1</i> or <i>MSH2</i>. This is Lynch syndrome. Their cells repair DNA well with the other copy. If one cell loses that copy too, it becomes a <b>mutator</b>, and the risk of cancer, above all of the colon and the uterus, is much higher. Regular checks find many of these cancers early.</p>
+<p>Such tumors leave a clue. Polymerase tends to slip on short tandem repeats and to add or skip a unit. Mismatch repair normally fixes these loops. Without it, the number of units varies from cell to cell. This is <b>microsatellite instability</b>.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding factors that should be multiplied.</b> The steps are in series, so losing two multiplies both effects.</li>
+<li><b>Calling a mispair a mutation.</b> A mispair can still be fixed. After the next round of copying it is a proper pair, and permanent.</li>
+<li><b>Mixing up the two kinds of correction.</b> Proofreading is done by the polymerase at the 3′ end. Mismatch repair is done by other proteins, later.</li>
+<li><b>Thinking that a mutator is any mutant.</b> It is one whose <i>rate</i> of new mutations is high.</li>
+</ul>

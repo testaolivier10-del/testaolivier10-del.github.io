@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "replication-fidelity-s1": {
+   "kind": "quantitative",
+   "title": "Three forms of one polymerase",
+   "text": "A bacterial DNA polymerase has one site that adds nucleotides and another that cuts them off the 3′ end. Researchers changed one amino acid at a time and let each form copy the same template.",
+   "invented": true,
+   "table": {
+    "caption": "Speed and errors of three forms (invented data for practice)",
+    "cols": [
+     "Form",
+     "Cutting activity (%)",
+     "Speed (%)",
+     "Errors in 10 million nucleotides"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "100",
+      "100",
+      "8"
+     ],
+     [
+      "Change in the cutting site",
+      "0",
+      "97",
+      "640"
+     ],
+     [
+      "Change in the adding site",
+      "98",
+      "55",
+      "96"
+     ]
+    ]
+   }
+  },
+  "replication-fidelity-s2": {
+   "kind": "quantitative",
+   "title": "Counting mutants",
+   "text": "A drug kills bacteria unless one gene has mutated. For each strain, 1 billion cells were spread on plates with the drug, and the colonies were counted. Each strain was also grown without the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Resistant colonies (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Resistant colonies from 1 billion cells",
+     "Growth without the drug"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "15",
+      "Normal"
+     ],
+     [
+      "No mismatch repair",
+      "2,100",
+      "Normal"
+     ],
+     [
+      "No proofreading",
+      "6,000",
+      "Slightly slow"
+     ],
+     [
+      "No mismatch repair, with the gene put back",
+      "17",
+      "Normal"
+     ]
+    ]
+   }
+  },
+  "replication-fidelity-s3": {
+   "kind": "quantitative",
+   "title": "Which strand gets fixed?",
+   "text": "DNA circles were made with one mispair, G on strand X opposite T on strand Y. In <i>E. coli</i>, an old strand carries methyl tags, and a new strand does not have them yet. Circles with different tags were put into cells, and the sequence was read after repair.",
+   "invented": true,
+   "table": {
+    "caption": "Outcome of repair (invented data for practice)",
+    "cols": [
+     "Tags on",
+     "Repaired to match X (%)",
+     "Repaired to match Y (%)",
+     "Not repaired (%)"
+    ],
+    "rows": [
+     [
+      "X only",
+      "93",
+      "4",
+      "3"
+     ],
+     [
+      "Y only",
+      "5",
+      "92",
+      "3"
+     ],
+     [
+      "Neither strand",
+      "47",
+      "46",
+      "7"
+     ],
+     [
+      "Both strands",
+      "6",
+      "5",
+      "89"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-replication-fidelity-1",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more errors does the form with a dead cutting site make than the usual form?",
+   "stimulus": "replication-fidelity-s1",
+   "why": {
+    "correct": "$\\frac{640}{8} = 80$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      640,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 632,
+      "why": "That is the difference. Ask for the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-2",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the errors made at the adding site does proofreading normally remove?",
+   "stimulus": "replication-fidelity-s1",
+   "why": {
+    "correct": "Without cutting, 640 errors are left. With it, 8. So 632 of 640 are removed: 98.75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          640
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          640
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that escapes. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-3",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the form with a change in the adding site making more errors for?",
+   "stimulus": "replication-fidelity-s1",
+   "options": [
+    "Its cutting site no longer works",
+    "It has less time to check, since it is faster",
+    "It copies a harder template than the others",
+    "It picks wrong nucleotides more often"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Accuracy has two parts here: choosing well, and removing what was chosen badly.",
+    "options": [
+     "The table gives 98% of the usual cutting.",
+     "It is slower than the usual form.",
+     "All three copied the same one.",
+     "Right: more mistakes go in at the start, and proofreading removes its usual share."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-4",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the polymerase \"know\" that the last nucleotide is wrong?",
+   "stimulus": "replication-fidelity-s1",
+   "options": [
+    "It compares the new strand with the finished chromosome",
+    "A mispaired end fits badly and slips into the cutting site",
+    "Mismatch repair proteins behind the fork signal it to turn back",
+    "Wrong nucleotides carry a chemical tag"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good pair is extended at once. A bad one stalls, and the pause gives the cutting site its chance.",
+    "options": [
+     "There is nothing to compare with but the template.",
+     "Right: shape and time do the sorting.",
+     "They act later, behind the fork.",
+     "They are ordinary nucleotides in the wrong place."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-5",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the number of mutants without mismatch repair?",
+   "stimulus": "replication-fidelity-s2",
+   "why": {
+    "correct": "$\\frac{2100}{15} = 140$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2100,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 2085,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-6",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the strain with the gene put back show?",
+   "stimulus": "replication-fidelity-s2",
+   "options": [
+    "That losing the repair gene raised the number of mutants",
+    "That the drug causes mutations in strains without repair",
+    "That mutants lose their resistance when repair comes back",
+    "That the strain without repair grows poorly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strain can pick up other mutations while it is being made. Putting the gene back checks for that.",
+    "options": [
+     "Right: replace it and the number falls back to the usual level.",
+     "The drug was the same for all strains. It selects mutants that are there.",
+     "They were never there. The cells made fewer mutations.",
+     "It grows normally without the drug."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-7",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the two systems work one after the other, each removing its share of errors. How many resistant colonies would you expect from 1 billion cells that lack both?",
+   "stimulus": "replication-fidelity-s2",
+   "why": {
+    "correct": "Losing mismatch repair multiplies by 140 and losing proofreading by 400. In series the factors multiply: $15 \\times 140 \\times 400 = 840{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      {
+       "fn": "div",
+       "args": [
+        2100,
+        15
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6000,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 8100,
+      "why": "That adds the two numbers. Errors that one system misses go on to the next, so the factors multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-8",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Real strains that lack both have fewer resistant colonies than this estimate, and grow very badly. What is the likely reason?",
+   "stimulus": "replication-fidelity-s2",
+   "options": [
+    "Proofreading comes back when mismatch repair is lost",
+    "The drug no longer kills cells of these strains",
+    "So many genes are hit that many cells die",
+    "The two systems remove the same errors twice over"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mutations hit all genes, not just the one you are counting.",
+    "options": [
+     "The gene for it is broken in these strains.",
+     "Then there would be more colonies.",
+     "Right: there is a limit to how many mutations a cell can bear.",
+     "Then losing one would hardly matter, and each loss matters a lot."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-9",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What rule do the first two rows show?",
+   "stimulus": "replication-fidelity-s3",
+   "options": [
+    "The strand with G is taken as correct",
+    "The strand with tags is taken as correct",
+    "The strand without tags is taken as correct",
+    "The strand that is kept is picked at random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The tags say which strand is old. The old strand holds the original sequence.",
+    "options": [
+     "In the second row the strand with T is kept.",
+     "Right: the untagged strand is cut and remade.",
+     "Then X would be changed in the first row.",
+     "That happens in the third row, with no tags at all."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-10",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is choosing the right strand so important?",
+   "stimulus": "replication-fidelity-s3",
+   "options": [
+    "Cutting the old strand would stop the fork",
+    "The new strand is easier to cut",
+    "The old strand has no enzymes to repair it",
+    "Repairing the old one makes the error permanent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mispair says that something is wrong. It does not say which base is the mistake.",
+    "options": [
+     "The fork has passed by the time of this repair.",
+     "The reason is about information, not ease.",
+     "The same enzymes could remake either strand.",
+     "Right: both strands would then agree on the wrong base pair."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-11",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant cells put tags on new strands within seconds. What do you expect?",
+   "stimulus": "replication-fidelity-s3",
+   "options": [
+    "More mutations, since more mispairs are left",
+    "Fewer mutations, since more DNA carries tags",
+    "No change, since the sequence is not affected",
+    "More repair, but toward the wrong strand"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Repair has to act in the short time in which the two strands can be told apart.",
+    "options": [
+     "Right: this is the state in the last row, with 89% not repaired.",
+     "Tags do not repair anything. The gap between old and new is what counts.",
+     "The sequence of new DNA has errors that must be found in time.",
+     "With both strands tagged, repair hardly starts."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-12",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order do the three steps guard the accuracy of copying?",
+   "options": [
+    "Mismatch repair, choosing the nucleotide, proofreading",
+    "Proofreading, choosing the nucleotide, mismatch repair",
+    "Choosing the nucleotide, proofreading, mismatch repair",
+    "Choosing the nucleotide, mismatch repair, proofreading"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each step works on what the one before let through.",
+    "options": [
+     "Mismatch repair works on DNA that has already been made.",
+     "Nothing can be proofread before it is added.",
+     "Right: pick, check at once, check again behind the fork.",
+     "Proofreading happens while the nucleotide is still at the 3′ end."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-13",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "To copy its genome, a human cell adds 1.2 × 10<sup>10</sup> nucleotides. Polymerase picks a wrong one about once in 10<sup>5</sup>. Proofreading leaves 1 in 100 of these errors, and mismatch repair leaves 1 in 100 of the rest. Write the setup for the errors left. Then give the number.",
+   "why": {
+    "correct": "$1.2 \\times 10^{10} \\times 10^{-5} = 120{,}000$ errors go in. Proofreading leaves 1,200, and mismatch repair leaves 12."
+   },
+   "setup": {
+    "answer": "1.2 * 10^10 * 10^(-5) * 0.01 * 0.01",
+    "mistakes": [
+     {
+      "expr": "1.2 * 10^10 * 10^(-5) * 0.99 * 0.99",
+      "why": "That counts what is removed. The errors left are 1 in 100 at each step, or 0.01."
+     },
+     {
+      "expr": "1.2 * 10^10 * 10^(-5) * 0.01",
+      "why": "That stops before mismatch repair has acted."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       12000000000.0,
+       1e-05,
+       0.01,
+       0.01
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-14",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A G-T mispair escapes all repair. The DNA is copied once more. What are the two daughter helices?",
+   "options": [
+    "Both have a G-T mispair",
+    "One has G-C and the other has A-T",
+    "Both have the original pair",
+    "Both have the mutant pair"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After this round there is no mispair left to find. Both helices look perfect, and one is wrong.",
+    "options": [
+     "Each strand gets a proper new partner.",
+     "Right: G is copied to C, and T to A. One of the two now carries a mutation.",
+     "One strand holds the wrong base and passes it on.",
+     "The other strand still has the original base."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-15",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Imagine an enzyme that builds DNA from 3′ to 5′. The energy for the next step would sit on the growing end, not on the new nucleotide. Why would proofreading be a problem?",
+   "options": [
+    "The enzyme could not tell good pairs from bad ones",
+    "Cutting off the last nucleotide would remove the energy source too",
+    "The template would have to be read twice for each new nucleotide",
+    "The new strand would have no partner to pair with as it grew longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In real cells, each new nucleotide brings its own energy. So trimming the end does no harm.",
+    "options": [
+     "Pairs have the same shapes in whichever direction the strand grows.",
+     "Right: the strand would then be stuck, with nothing to power the next step.",
+     "It would still be read once.",
+     "It would pair with the template as usual."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-16",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tumor has repeats such as CACACACA with different numbers of units in different cells. The person's blood cells do not. What does this suggest? Select all that apply.",
+   "options": [
+    "The tumor cells lack the enzyme telomerase",
+    "The tumor cells have faster replication forks than blood cells do",
+    "The person has inherited two broken copies of a repair gene in each cell",
+    "The tumor cells have lost mismatch repair"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This pattern is microsatellite instability. It helps doctors choose treatment, and it can point to an inherited cause.",
+    "options": [
+     "That would shorten the ends of chromosomes. It does not affect short repeats inside them.",
+     "Speed does not change the number of units.",
+     "Then the blood cells would show it too.",
+     "Right: polymerase slips on short repeats, and mismatch repair normally fixes the loops."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fidelity-17",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fidelity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 person in 279 has Lynch syndrome: they inherited one broken copy of a mismatch repair gene. How many people is that in a city of 1.5 million?",
+   "why": {
+    "correct": "$\\frac{1{,}500{,}000}{279} = 5400$ people. Most do not know it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1500000.0,
+      279
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500000.0,
+        0.279
+       ]
+      },
+      "why": "1 in 279 is 0.0036, not 0.279."
+     }
+    ]
+   }
+  }
+ ]
+}
