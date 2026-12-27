@@ -1,0 +1,72 @@
+{
+ "topic": "cell-wall-antibiotics",
+ "hook": "Penicillin does not poke holes in bacteria. It waits while they grow. Each time the cell opens its wall to make it longer, the repair fails, until water rushing in tears the cell apart.",
+ "prereq": [
+  {
+   "q": "What gives peptidoglycan its strength?",
+   "options": [
+    "Peptide links between the sugar chains",
+    "A layer of protein around it",
+    "Sterols in the chains"
+   ],
+   "correct": 0,
+   "why": "The cross-links turn separate chains into one net.",
+   "review": "bacterial-cell-walls"
+  },
+  {
+   "q": "Why do human cells tolerate drugs that hit peptidoglycan?",
+   "options": [
+    "They have none",
+    "They repair it quickly",
+    "Their peptidoglycan is thicker"
+   ],
+   "correct": 0,
+   "why": "A target that is missing in us is a good one.",
+   "review": "selective-toxicity"
+  }
+ ],
+ "figure": {
+  "figure": "wall-drugs-block-linking",
+  "caption": "In each panel, look for the link between the two chains."
+ },
+ "chain": [
+  {
+   "cause": "A growing cell cuts its wall open to add new pieces",
+   "effect": "the new pieces must be linked right away"
+  },
+  {
+   "cause": "Penicillin jams the transpeptidase, or vancomycin covers the peptide ends",
+   "effect": "the new pieces stay unlinked"
+  },
+  {
+   "cause": "The cutting goes on",
+   "effect": "the wall gets weaker and weaker"
+  },
+  {
+   "cause": "Water keeps flowing in",
+   "effect": "the membrane bulges through the gaps, and the cell bursts"
+  }
+ ],
+ "ideas": [
+  "<b>Beta-lactams</b> bind to the enzyme (PBP). <b>Vancomycin</b> binds to the peptide end, D-Ala-D-Ala.",
+  "Penicillins, cephalosporins, carbapenems and monobactams share the four-membered ring.",
+  "These drugs need growing cells and a cell wall. <i>Mycoplasma</i> has none.",
+  "Vancomycin is too large for porins, so ordinary gram-negative cells are not stopped by it.",
+  "<b>Isoniazid</b> blocks mycolic acids and works on mycobacteria."
+ ],
+ "misconception": {
+  "wrong": "Penicillin dissolves the bacterial cell wall.",
+  "right": "It blocks the enzyme that links new wall. A cell that is not growing keeps its old wall and survives."
+ },
+ "check": [
+  "mbi-cell-wall-antibiotics-1",
+  "mbi-cell-wall-antibiotics-2",
+  "mbi-cell-wall-antibiotics-3",
+  "mbi-cell-wall-antibiotics-4",
+  "mbi-cell-wall-antibiotics-6",
+  "mbi-cell-wall-antibiotics-7",
+  "mbi-cell-wall-antibiotics-8",
+  "mbi-cell-wall-antibiotics-17"
+ ],
+ "summary": "Wall drugs stop bacteria from linking new peptidoglycan. Beta-lactams react with the transpeptidases, also called penicillin-binding proteins, while vancomycin covers the end of the wall peptide. Growing cells weaken and burst. The drugs spare human cells, which have no wall. Gram-negative cells are protected from large drugs by their outer membrane."
+}

@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "cell-wall-antibiotics-s1": {
+   "kind": "quantitative",
+   "title": "Growing cells and resting cells",
+   "text": "<i>Escherichia coli</i> cells, 1.0 × 10<sup>7</sup> CFU per mL, get a penicillin for 2 hours under different conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of a penicillin (invented data for practice)",
+    "cols": [
+     "Condition",
+     "CFU per mL after 2 h",
+     "What the cells look like"
+    ],
+    "rows": [
+     [
+      "Growing in broth",
+      "1.0 × 10<sup>4</sup>",
+      "Mostly burst"
+     ],
+     [
+      "Resting in salt solution without food",
+      "9.0 × 10<sup>6</sup>",
+      "Rods"
+     ],
+     [
+      "Growing in broth with a lot of sucrose",
+      "8.0 × 10<sup>6</sup>",
+      "Round, whole"
+     ]
+    ]
+   }
+  },
+  "cell-wall-antibiotics-s2": {
+   "kind": "quantitative",
+   "title": "Which drug holds on to what?",
+   "text": "Two wall drugs are tested on <i>Staphylococcus aureus</i>. The clear zone around a paper disk shows how well a drug stops growth. In the second test, free peptide ending in D-Ala-D-Ala, the end of the wall peptide, is mixed into the agar.",
+   "invented": true,
+   "table": {
+    "caption": "Clear zones around disks (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Zone on plain agar",
+     "Zone with free peptide"
+    ],
+    "rows": [
+     [
+      "P",
+      "24 mm",
+      "24 mm"
+     ],
+     [
+      "V",
+      "18 mm",
+      "7 mm"
+     ]
+    ]
+   }
+  },
+  "cell-wall-antibiotics-s3": {
+   "kind": "quantitative",
+   "title": "Getting through the outer membrane",
+   "text": "Three strains of <i>Escherichia coli</i> are grown with rising amounts of drug. The table gives the lowest amount that stops growth.",
+   "invented": true,
+   "table": {
+    "caption": "Lowest amount that stops growth (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Ampicillin (mg/L)",
+     "Vancomycin (mg/L)"
+    ],
+    "rows": [
+     [
+      "Ordinary strain",
+      "4",
+      "256"
+     ],
+     [
+      "Strain that lacks its main porin",
+      "32",
+      "256"
+     ],
+     [
+      "Strain with a leaky outer membrane",
+      "1",
+      "2"
+     ]
+    ]
+   }
+  },
+  "cell-wall-antibiotics-s4": {
+   "kind": "quantitative",
+   "title": "Links and bursting",
+   "text": "Growing cells get different amounts of a penicillin for 1 hour. The lab then measures how many wall peptides are linked and how many cells have burst.",
+   "invented": true,
+   "table": {
+    "caption": "Cross-links and burst cells (invented data for practice)",
+    "cols": [
+     "Drug (mg/L)",
+     "Peptides linked (%)",
+     "Cells burst (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "44",
+      "1"
+     ],
+     [
+      "0.1",
+      "40",
+      "2"
+     ],
+     [
+      "1",
+      "22",
+      "48"
+     ],
+     [
+      "10",
+      "6",
+      "93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-cell-wall-antibiotics-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do all beta-lactam drugs have in common?",
+   "options": [
+    "They bind to the end of the wall peptides",
+    "They come from the same mold",
+    "A four-membered ring that reacts with transpeptidases",
+    "They work about equally well on the bacteria that infect people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ring looks to the enzyme like the end of the wall peptide, so the enzyme picks it up by mistake.",
+    "options": [
+     "Vancomycin does that. Beta-lactams bind to the enzyme.",
+     "Some come from molds, some from bacteria, and many are changed or made in the lab.",
+     "Right: the strained ring opens and stays attached to the enzyme.",
+     "Their spectra differ a lot, and bacteria without a wall are not touched."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many log reductions did the drug give in growing cells?",
+   "stimulus": "cell-wall-antibiotics-s1",
+   "why": {
+    "correct": "The count fell 1,000 times, which is 3 log reductions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10000000.0,
+        10000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is the factor. Its log is the number of log reductions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the resting cells survive?",
+   "stimulus": "cell-wall-antibiotics-s1",
+   "options": [
+    "Their walls have no peptidoglycan",
+    "They were hardly building any wall",
+    "The salt solution destroyed the drug",
+    "They formed endospores"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Penicillin does not dissolve a finished wall. It stops the repairs and additions that a growing cell needs.",
+    "options": [
+     "They are the same species with the same wall.",
+     "Right: the drug blocks the building of new wall. A cell that is not growing has little to block.",
+     "The table does not test that, and the simpler reason fits what the drug does.",
+     "<i>E. coli</i> does not make endospores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In sucrose the cells lost their rod shape but did not burst. Why not?",
+   "stimulus": "cell-wall-antibiotics-s1",
+   "options": [
+    "Sucrose feeds the cells, so that they repair the wall",
+    "Sucrose blocks the drug from binding to its enzyme",
+    "Sucrose makes the membrane as strong as a wall",
+    "Less water flowed in, so the membrane held"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The wall resists the inward flow of water. Without it, a cell in ordinary broth swells and bursts.",
+    "options": [
+     "The round shape shows that the wall is not doing its job.",
+     "Then the cells would have stayed rods.",
+     "A membrane stays soft whatever is around it.",
+     "Right: the outside was about as concentrated as the inside, so little pressure pushed outward."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second drug that stops growth without killing is added to growing cells 10 minutes before the penicillin. What will probably happen?",
+   "stimulus": "cell-wall-antibiotics-s1",
+   "options": [
+    "Fewer cells die than with penicillin alone",
+    "More cells die, because two drugs beat one",
+    "The cells turn round and burst even faster",
+    "Nothing changes, because the targets differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When one drug weakens another, the pair is called antagonistic.",
+    "options": [
+     "Right: cells that have stopped growing build little wall, so penicillin has less to work on.",
+     "That is often true, but here one drug takes away what the other needs.",
+     "That needs growth without new wall. Growth has stopped.",
+     "The targets differ, but penicillin depends on growth."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug is vancomycin, and how can you tell?",
+   "stimulus": "cell-wall-antibiotics-s2",
+   "options": [
+    "P, because it has the larger zone",
+    "P, because free peptide does not affect it",
+    "V, because the free peptide soaked it up",
+    "V, because it has the smaller zone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A penicillin binds to the enzyme, so extra peptide leaves it alone.",
+    "options": [
+     "Zones of different drugs cannot be ranked like that. The change between the two tests is the clue.",
+     "Vancomycin binds to that peptide, so it should be affected.",
+     "Right: vancomycin stuck to the loose peptide and little was left for the cells.",
+     "The zone alone does not tell you what a drug binds to."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The free peptide is replaced by a large amount of purified transpeptidase. Which result fits?",
+   "stimulus": "cell-wall-antibiotics-s2",
+   "options": [
+    "The zone of P shrinks",
+    "The zone of V shrinks to nothing",
+    "Both zones get larger",
+    "The bacteria grow without peptidoglycan"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adding extra target to see whether it soaks up a drug is a common way to find out what the drug binds.",
+    "options": [
+     "Right: P binds to the enzyme, so extra enzyme in the agar uses it up.",
+     "V binds to the end of the peptide, not to the enzyme.",
+     "Extra target soaks up a drug. It does not help it.",
+     "They still build their wall as before."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both drugs leave the peptidoglycan with the same fault. What is it?",
+   "stimulus": "cell-wall-antibiotics-s2",
+   "options": [
+    "Chains made of the wrong sugars",
+    "Too few links between the chains",
+    "Holes cut by an enzyme from the drug",
+    "Teichoic acids in place of peptides"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two different routes lead to the same weak wall.",
+    "options": [
+     "Neither drug changes the sugars.",
+     "Right: one drug blocks the enzyme and the other covers the peptide. Either way the link is not made.",
+     "Neither drug is an enzyme.",
+     "Teichoic acids are not made from the missing links."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more ampicillin does it take to stop the strain without its main porin than to stop the ordinary strain?",
+   "stimulus": "cell-wall-antibiotics-s3",
+   "why": {
+    "correct": "32 / 4 = 8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      32,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the difference. The question asks how many times more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Losing the porin changed the result for ampicillin but not for vancomycin. Why?",
+   "stimulus": "cell-wall-antibiotics-s3",
+   "options": [
+    "Vancomycin acts on the porin itself",
+    "Ampicillin has no target in the ordinary strain",
+    "Vancomycin needs a different porin",
+    "Vancomycin is too large for porins in any case"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ampicillin is small and carries charges, so it slips through porins. Vancomycin is about four times heavier.",
+    "options": [
+     "Then the strain without the porin would be hard to stop.",
+     "It stops the ordinary strain at 4 mg/L.",
+     "A porin that let it in would make the ordinary strain easy to stop.",
+     "Right: it did not use that door before, so closing it changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the leaky outer membrane lower the amount of vancomycin needed?",
+   "stimulus": "cell-wall-antibiotics-s3",
+   "why": {
+    "correct": "256 / 2 = 128 times. The target was there all along."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      256,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the factor for ampicillin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results say about why vancomycin is used against gram-positive bacteria?",
+   "stimulus": "cell-wall-antibiotics-s3",
+   "options": [
+    "Gram-positive cells have no outer membrane to keep it out",
+    "Gram-negative cells build their wall without D-Ala-D-Ala",
+    "Gram-positive cells have more porins",
+    "Gram-negative cells have no wall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spectrum of a drug depends on its target and on whether it can reach it.",
+    "options": [
+     "Right: once the barrier is leaky, even <i>E. coli</i> is stopped by a small amount.",
+     "Then a leaky membrane would not have helped.",
+     "Porins belong to the outer membrane, which gram-positive cells lack.",
+     "They have a thin layer of peptidoglycan."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the links is missing at 1 mg/L, compared with no drug?",
+   "stimulus": "cell-wall-antibiotics-s4",
+   "why": {
+    "correct": "(44 − 22) / 44 = 0.50, so 50% of the links are missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        44,
+        22
+       ]
+      },
+      44
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the difference in percentage points. Divide it by the 44 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the two columns show?",
+   "stimulus": "cell-wall-antibiotics-s4",
+   "options": [
+    "Cells burst before any links are lost",
+    "Cells can lose a few links, but many burst when half are gone",
+    "Each lost link bursts the same number of cells",
+    "The number of links has nothing to do with bursting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A wall has some strength to spare. Past a certain point it fails.",
+    "options": [
+     "At 0.1 mg/L some links are gone and hardly any cells have burst.",
+     "Right: from 40% to 22% linked, burst cells go from 2% to 48%.",
+     "The first 4 points cost 1% of the cells. The next 18 cost 46%.",
+     "The two change together over the whole range."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The test is repeated with <i>Mycoplasma pneumoniae</i>, a bacterium with no cell wall. What should the last column show?",
+   "stimulus": "cell-wall-antibiotics-s4",
+   "options": [
+    "About 93% burst at 10 mg/L, as before",
+    "More than 93%, because there is no wall to protect it",
+    "About 1% at each amount of drug",
+    "Bursting at 0.1 mg/L but not at 10 mg/L"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pneumonia caused by this species is not helped by penicillin, for just this reason.",
+    "options": [
+     "The drug has nothing to act on in this species.",
+     "Its membrane is stiffened by sterols, and it lives without a wall all the time.",
+     "Right: no wall is being built, so a wall drug does nothing.",
+     "More drug would not have less effect, and here there is no target at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each drug to its step in wall building.",
+   "why": {
+    "correct": "All three end in a weak wall, each at a different step."
+   },
+   "specific": {
+    "frame": "Penicillin blocks ___. Vancomycin covers ___. Bacitracin blocks ___.",
+    "slots": {
+     "a": {
+      "label": "Penicillin",
+      "options": [
+       "the enzyme that links the peptides",
+       "the end of the wall peptide",
+       "the ribosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what vancomycin sticks to.",
+       "2": "That would stop protein making, not wall building."
+      }
+     },
+     "b": {
+      "label": "Vancomycin",
+      "options": [
+       "the D-Ala-D-Ala end of the peptide",
+       "the four-membered ring of penicillin",
+       "the porin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vancomycin and penicillin do not bind each other.",
+       "2": "Vancomycin cannot get through porins, but it does not block them."
+      }
+     },
+     "c": {
+      "label": "Bacitracin",
+      "options": [
+       "the lipid that carries wall pieces outward",
+       "the making of mycolic acids",
+       "the outer membrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is isoniazid.",
+       "2": "Bacitracin acts on the lipid carrier in the inner membrane."
+      }
+     }
+    },
+    "model": "Penicillin blocks the linking enzyme, vancomycin covers the end of the peptide, and bacitracin blocks the lipid carrier."
+   }
+  },
+  {
+   "id": "mbi-cell-wall-antibiotics-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "cell-wall-antibiotics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about wall drugs are right? Select all that apply.",
+   "options": [
+    "They have a wide safety margin, because human cells have no peptidoglycan",
+    "Isoniazid works on <i>S. aureus</i> as well as on mycobacteria",
+    "Penicillins work best on cells that have stopped growing",
+    "A change in the side chain of a penicillin can change its spectrum"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ampicillin is penicillin with one extra amino group on the side chain, and it reaches more gram-negative species.",
+    "options": [
+     "Right: the main risk of penicillins is an allergic reaction, not harm to a similar target.",
+     "Not right: it blocks the making of mycolic acids, which <i>S. aureus</i> does not have.",
+     "Not right: they need cells that are building wall.",
+     "Right: the ring stays, and the side chain decides how well it enters and holds on."
+    ]
+   }
+  }
+ ]
+}
