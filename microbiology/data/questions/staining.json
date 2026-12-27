@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "staining-s1": {
+   "kind": "quantitative",
+   "title": "Four student slides",
+   "text": "Four students stain the same mixture of <i>Staphylococcus aureus</i>, a gram-positive sphere, and <i>Escherichia coli</i>, a gram-negative rod.",
+   "invented": true,
+   "table": {
+    "caption": "Colors under the microscope (invented data for practice)",
+    "cols": [
+     "Student",
+     "Spheres",
+     "Rods"
+    ],
+    "rows": [
+     [
+      "1",
+      "Purple",
+      "Pink"
+     ],
+     [
+      "2",
+      "Purple",
+      "Purple"
+     ],
+     [
+      "3",
+      "Pink",
+      "Pink"
+     ],
+     [
+      "4",
+      "Purple",
+      "Colorless"
+     ]
+    ]
+   }
+  },
+  "staining-s2": {
+   "kind": "quantitative",
+   "title": "An old culture",
+   "text": "A lab stains the same gram-positive species at different ages and looks at 400 cells each time.",
+   "invented": true,
+   "table": {
+    "caption": "Purple cells and age (invented data for practice)",
+    "cols": [
+     "Age of the culture (hours)",
+     "Cells that stain purple (of 400)"
+    ],
+    "rows": [
+     [
+      "8",
+      "392"
+     ],
+     [
+      "24",
+      "364"
+     ],
+     [
+      "48",
+      "248"
+     ],
+     [
+      "96",
+      "120"
+     ]
+    ]
+   }
+  },
+  "staining-s3": {
+   "kind": "quantitative",
+   "title": "Rods in a smear",
+   "text": "A drop of 0.010 mL of sputum is spread over 200 mm<sup>2</sup> of a slide, dried and given the acid-fast stain. One field of view covers 0.020 mm<sup>2</sup>. A technician sees 3 red rods in 100 fields.",
+   "invented": true,
+   "table": {
+    "caption": "One smear (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume on the slide",
+      "0.010 mL"
+     ],
+     [
+      "Area of the smear",
+      "200 mm<sup>2</sup>"
+     ],
+     [
+      "Area of one field",
+      "0.020 mm<sup>2</sup>"
+     ],
+     [
+      "Red rods seen in 100 fields",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-staining-1",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order are the reagents of the gram stain used?",
+   "options": [
+    "Crystal violet, iodine, alcohol, safranin",
+    "Safranin, iodine, alcohol, crystal violet",
+    "Crystal violet, alcohol, iodine, safranin",
+    "Iodine, crystal violet, safranin, alcohol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Purple goes in, iodine fixes it, alcohol tests which cells can hold it, and pink shows the ones that could not.",
+    "options": [
+     "Right: dye, fix, wash, second dye.",
+     "Then the purple dye would come last and color everything.",
+     "Iodine has to form clumps with the dye before the wash.",
+     "The wash comes before the pink dye, or it would take that out too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-2",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which slip explains the slide of student 2?",
+   "stimulus": "staining-s1",
+   "options": [
+    "The iodine step was left out",
+    "The alcohol wash was too short",
+    "The safranin step was left out",
+    "The crystal violet was left out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The wash is the step that tells the two kinds apart. Too little of it, and all cells stay purple.",
+    "options": [
+     "Then the dye washes out easily, and both kinds end up pink.",
+     "Right: with too little washing, the rods keep the purple dye as well.",
+     "Then the rods would be colorless, as on another slide in the table.",
+     "Then nothing on the slide would be purple."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-3",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which slip explains the slide of student 3?",
+   "stimulus": "staining-s1",
+   "options": [
+    "The safranin step was left out",
+    "The alcohol wash was too short",
+    "The iodine was left on for too long",
+    "The alcohol wash was too long"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leaving out the iodine would give the same picture. One slide can have more than one possible cause.",
+    "options": [
+     "Both kinds are pink, so safranin was used.",
+     "That leaves everything purple.",
+     "Extra time with iodine does not take the dye out.",
+     "Right: after enough washing, even thick walls let the dye go."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-4",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did student 4 leave out?",
+   "stimulus": "staining-s1",
+   "options": [
+    "The crystal violet",
+    "The alcohol",
+    "The safranin",
+    "The iodine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Colorless cells are easy to overlook. That is the reason for a counterstain.",
+    "options": [
+     "The spheres are purple, so it was used.",
+     "The rods lost their purple, so the wash worked.",
+     "Right: the rods lost the first dye and never got the second.",
+     "Without it the spheres would have lost their purple too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-5",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient sample stained by student 2, in the same batch and in the same way, shows purple rods. What should the lab do?",
+   "stimulus": "staining-s1",
+   "options": [
+    "Repeat it, since the known rods came out wrong",
+    "Report gram-positive rods, since they are purple",
+    "Report gram-negative rods, since the color is wrong",
+    "Report a mixture of both kinds of rod"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Known cells on the slide are the check. If they fail, no other result on that slide counts.",
+    "options": [
+     "Right: the known gram-negative cells were purple, so a purple result from this batch means nothing.",
+     "<i>E. coli</i> was purple too, and it is gram-negative.",
+     "The batch cannot show which it is. The rods may really be gram-positive.",
+     "Nothing here shows two kinds."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-6",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cells look gram-negative at 48 hours?",
+   "stimulus": "staining-s2",
+   "why": {
+    "correct": "$400 - 248 = 152$ cells are pink, and $\\frac{152}{400} = 38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        400,
+        248
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the percent that stays purple. The others look gram-negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-7",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the trend?",
+   "stimulus": "staining-s2",
+   "options": [
+    "A gram-negative species slowly takes over the culture",
+    "Old cells make a pink dye of their own",
+    "The walls of old and dying cells break down",
+    "The cells change into another species with age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gram-positive is a statement about the wall. Damage the wall, and the color changes.",
+    "options": [
+     "It is a pure culture of one species.",
+     "Then they would look pink before any stain is added.",
+     "Right: a damaged wall cannot hold the purple dye through the wash.",
+     "Age does not change the species."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-8",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student stains one 4-day-old culture, sees mostly pink cells and writes \"gram-negative\". What is the best advice?",
+   "stimulus": "staining-s2",
+   "options": [
+    "Look at more cells on the same slide",
+    "Stain a fresh culture of the same microbe",
+    "Wash with alcohol for a longer time",
+    "Trust the result, as most cells agree"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Labs use cultures less than about a day old for this reason.",
+    "options": [
+     "That slide will keep showing mostly pink cells.",
+     "Right: at 8 hours 98% of the cells gave the right color.",
+     "That would take the dye out of even more cells.",
+     "The table shows that most old cells of this species give the wrong color."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-9",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many fields would cover the whole smear?",
+   "stimulus": "staining-s3",
+   "why": {
+    "correct": "$\\frac{200}{0.020} = 10{,}000$ fields. Nobody looks at them all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200,
+      0.02
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.02
+       ]
+      },
+      "why": "You multiplied. Ask how many small areas fit into the large one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-10",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of rods per mL of sputum. Then give the number.",
+   "stimulus": "staining-s3",
+   "why": {
+    "correct": "0.03 rods in each field times 10,000 fields is 300 rods on the slide. They came from 0.010 mL, so there are 30,000 per mL."
+   },
+   "setup": {
+    "answer": "(3/100) * (200/0.020) / 0.010",
+    "mistakes": [
+     {
+      "expr": "(3/100) * (200/0.020)",
+      "why": "That is the number on the slide. Divide by the volume of the drop."
+     },
+     {
+      "expr": "3 * (200/0.020) / 0.010",
+      "why": "The 3 rods were seen in 100 fields. Divide by 100 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.03,
+         {
+          "fn": "div",
+          "args": [
+           200,
+           0.02
+          ]
+         }
+        ]
+       },
+       0.01
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "mbi-staining-11",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another patient's smear shows no red rods in 100 fields. What follows?",
+   "stimulus": "staining-s3",
+   "options": [
+    "The patient does not have tuberculosis",
+    "The stain did not work on this slide",
+    "The rods in the sputum are gram-negative",
+    "The number of rods is low or zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test that looks at a small part can miss what is rare. \"Not seen\" is weaker than \"not there\".",
+    "options": [
+     "A few thousand rods per mL would often be missed in 100 fields.",
+     "It may have worked well. A known positive slide would tell.",
+     "This stain says nothing about that.",
+     "Right: with 1% of the smear seen, small numbers can be missed. A culture or a gene test finds fewer cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-12",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the explanation of the gram stain.",
+   "why": {
+    "correct": "All cells are purple after the iodine. The difference appears in the wash."
+   },
+   "specific": {
+    "frame": "Iodine and crystal violet form ___. A thick wall ___ during the wash. A thin wall under a second membrane ___.",
+    "slots": {
+     "a": {
+      "label": "Iodine and dye",
+      "options": [
+       "large clumps",
+       "a colorless gas"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The clumps keep the purple color. That is the point of the step."
+      }
+     },
+     "b": {
+      "label": "Thick wall",
+      "options": [
+       "shrinks and traps them",
+       "dissolves and frees them"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then gram-positive cells would lose their color."
+      }
+     },
+     "c": {
+      "label": "Thin wall",
+      "options": [
+       "lets them wash out",
+       "holds them even better"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A thin layer has little to hold them with, and alcohol damages the membrane around it."
+      }
+     }
+    },
+    "model": "Iodine and crystal violet form large clumps. A thick wall dries, shrinks and traps them during the wash. A thin wall under a second membrane lets them wash out."
+   }
+  },
+  {
+   "id": "mbi-staining-13",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rods from a patient's sputum take up the gram stain poorly. With the acid-fast stain they are red, and everything else on the slide is blue. Which group fits?",
+   "options": [
+    "<i>Escherichia</i>, with a thin wall",
+    "<i>Mycobacterium</i>, with a waxy wall",
+    "<i>Staphylococcus</i>, with a thick wall",
+    "<i>Bacillus</i>, with a thick wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Red means that the cell held the first dye through acid and alcohol.",
+    "options": [
+     "It would lose the red dye in the acid wash and turn blue.",
+     "Right: the wax keeps most dyes out, and once heat drives the red dye in, acid does not remove it.",
+     "It is a sphere, and it does not hold the red dye through the acid.",
+     "It takes the gram stain well and turns blue in this one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-14",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the gram stain are right? Select all that apply.",
+   "options": [
+    "It shows whether a bacterium causes disease",
+    "It gives a clear result with any bacterium",
+    "It gives a first clue to the cause within minutes",
+    "It names the species of a pure culture"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is a first sorting step, and a fast one.",
+    "options": [
+     "Not right: harmless and harmful species are found in both groups.",
+     "Not right: some have a waxy wall and some have no wall, and those need other methods.",
+     "Right: the color, shape and grouping of the cells narrow the list long before a culture has grown.",
+     "Not right: thousands of species share a color and a shape."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-15",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A few bacteria have no wall at all, only a membrane. What do you expect after a gram stain?",
+   "options": [
+    "Pink or very faint cells",
+    "Deep purple cells",
+    "Red cells on a blue background",
+    "Clear cells on a dark background"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Mycoplasma</i> is an example. In a gram stain they are often not seen at all, since they are also very small.",
+    "options": [
+     "Right: there is no wall to hold the purple dye through the alcohol.",
+     "That takes a thick wall.",
+     "Those are the colors of the acid-fast stain.",
+     "That is what a negative stain gives."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-16",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "India ink is made of black grains that do not enter cells. A yeast from a patient's spinal fluid is mixed with it. Each cell sits in a wide clear ring. What does the ring show?",
+   "options": [
+    "The size of the nucleus inside the cell",
+    "A zone where the ink has been digested",
+    "A cell that has burst and lost its contents",
+    "A thick coat that keeps the ink away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a negative stain. It shows a soft coat that would shrink if it were dried and heated.",
+    "options": [
+     "The ring lies around the cell. The nucleus is inside it.",
+     "The grains are not digested. They are kept at a distance.",
+     "The cells inside the rings are whole.",
+     "Right: the coat itself is colorless and shows up as a gap in the black."
+    ]
+   }
+  },
+  {
+   "id": "mbi-staining-17",
+   "unit": "microbial-world",
+   "topic": "staining",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student puts far too many cells on the slide, so they lie in a thick heap. Known gram-negative rods come out purple in the middle of the heap and pink at its edge. Why?",
+   "options": [
+    "The rods in the middle have grown a thicker wall",
+    "The rods at the edge got more crystal violet",
+    "The alcohol hardly reached the rods in the middle",
+    "The rods in the middle belong to another species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Spread the cells in a thin layer, and read the stain where cells lie singly.",
+    "options": [
+     "They are dried and fixed, so they no longer grow.",
+     "More purple dye would not make them pink.",
+     "Right: buried cells are washed less, so they keep the purple dye.",
+     "The student used one known species."
+    ]
+   }
+  }
+ ]
+}

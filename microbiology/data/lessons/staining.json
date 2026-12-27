@@ -1,0 +1,72 @@
+{
+ "topic": "staining",
+ "hook": "A sample of spinal fluid reaches the lab at night. A culture would take a day. Ten minutes later the lab calls: \"Purple spheres, in pairs.\" Four liquids and a microscope have already changed the treatment.",
+ "prereq": [
+  {
+   "q": "Why are live bacteria hard to see in ordinary light?",
+   "options": [
+    "They have almost no contrast",
+    "They are smaller than light waves",
+    "They move too fast"
+   ],
+   "correct": 0,
+   "why": "They are nearly colorless. A stain adds the contrast.",
+   "review": "microscopy"
+  },
+  {
+   "q": "Which objective do you use to look at stained bacteria?",
+   "options": [
+    "100× with oil",
+    "4× in air",
+    "10× in air"
+   ],
+   "correct": 0,
+   "why": "Its numerical aperture is high enough to show cells 1 µm wide clearly.",
+   "review": "microscopy"
+  }
+ ],
+ "figure": {
+  "figure": "staining-gram-steps",
+  "caption": "Look at the third row. That is where the two kinds part."
+ },
+ "chain": [
+  {
+   "cause": "Crystal violet and iodine form clumps in all of the cells",
+   "effect": "every cell is purple"
+  },
+  {
+   "cause": "Alcohol shrinks a thick wall",
+   "effect": "the clumps are trapped, and the cell stays purple"
+  },
+  {
+   "cause": "Alcohol opens the outer layer around a thin wall",
+   "effect": "the clumps wash out, and the cell is colorless"
+  },
+  {
+   "cause": "Safranin is added",
+   "effect": "the colorless cells turn pink, so you can see them"
+  }
+ ],
+ "ideas": [
+  "Order: crystal violet, iodine, alcohol, safranin.",
+  "<b>Gram-positive:</b> purple, thick wall. <b>Gram-negative:</b> pink, thin wall with a second membrane outside.",
+  "Too much wash: all pink. Too little wash: all purple.",
+  "<b>Acid-fast:</b> red after an acid wash, because of a waxy wall. Others are blue.",
+  "Always stain known cells next to the unknown, and use a young culture."
+ ],
+ "misconception": {
+  "wrong": "Gram-negative bacteria are pink because the purple dye cannot get in.",
+  "right": "They do turn purple. The alcohol wash then takes the purple out, and the pink dye makes them visible."
+ },
+ "check": [
+  "mbi-staining-1",
+  "mbi-staining-2",
+  "mbi-staining-3",
+  "mbi-staining-4",
+  "mbi-staining-5",
+  "mbi-staining-12",
+  "mbi-staining-13",
+  "mbi-staining-15"
+ ],
+ "summary": "Stains add contrast, and differential stains also sort cells. In the gram stain, a thick wall holds the purple dye and iodine through an alcohol wash, and a thin wall does not. The acid-fast stain finds waxy walls, such as those of mycobacteria. Known cells, a young culture and a careful wash make the result trustworthy."
+}
