@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "immune-memory-s1": {
+   "kind": "quantitative",
+   "title": "Two injections, six weeks apart",
+   "text": "A volunteer gets the same harmless protein on day 0 and again on day 42. A lab measures antibody against it in the blood, in units.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody against the protein (invented data for practice)",
+    "cols": [
+     "Day",
+     "IgM",
+     "IgG"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "7",
+      "40",
+      "5"
+     ],
+     [
+      "14",
+      "60",
+      "80"
+     ],
+     [
+      "28",
+      "10",
+      "160"
+     ],
+     [
+      "42, just before the second injection",
+      "2",
+      "100"
+     ],
+     [
+      "45",
+      "5",
+      "900"
+     ],
+     [
+      "49",
+      "20",
+      "6,400"
+     ],
+     [
+      "70",
+      "3",
+      "3,200"
+     ]
+    ]
+   }
+  },
+  "immune-memory-s2": {
+   "kind": "quantitative",
+   "title": "Antibodies that get better",
+   "text": "From one person, a lab collects B cells that bind a viral protein at three times after an infection. For each, it measures the <i>K</i><sub>d</sub>, the concentration of the protein at which half of the binding sites are filled. A lower <i>K</i><sub>d</sub> means tighter binding. It also counts mutations in the antibody genes.",
+   "invented": true,
+   "table": {
+    "caption": "B cells against one protein (invented data for practice)",
+    "cols": [
+     "Days after infection",
+     "<i>K</i><sub>d</sub> (nM)",
+     "Mutations in the variable region",
+     "Mutations in the constant region"
+    ],
+    "rows": [
+     [
+      "10",
+      "500",
+      "1",
+      "0"
+     ],
+     [
+      "30",
+      "40",
+      "6",
+      "0"
+     ],
+     [
+      "120",
+      "2",
+      "14",
+      "0"
+     ]
+    ]
+   }
+  },
+  "immune-memory-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of protection",
+   "text": "Person M gets an injection of ready-made antibodies against a toxin. Person N gets an injection of a harmless form of the toxin. The table shows antitoxin in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "Antitoxin in the blood (invented data for practice)",
+    "cols": [
+     "Day",
+     "Person M (units)",
+     "Person N (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "800",
+      "0"
+     ],
+     [
+      "22",
+      "400",
+      "150"
+     ],
+     [
+      "43",
+      "200",
+      "300"
+     ],
+     [
+      "85",
+      "50",
+      "210"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-immune-memory-1",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a secondary response faster than a primary one?",
+   "options": [
+    "More cells that fit the antigen are ready, and they react sooner",
+    "The antigen enters the blood more quickly the second time around",
+    "Neutrophils have learned to recognize this antigen by its exact shape",
+    "The antigen from the first meeting is still being shown"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Memory means a larger and better prepared group of cells.",
+    "options": [
+     "Right: the first response left memory cells behind.",
+     "Nothing about the antigen has changed. The body has.",
+     "Neutrophils do not learn. Memory belongs to B cells and T cells.",
+     "Memory does not depend on leftover antigen in most cases."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-2",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the peak IgG after the second injection than after the first?",
+   "stimulus": "immune-memory-s1",
+   "why": {
+    "correct": "The peaks in the table are 6,400 and 160: $\\frac{6400}{160} = 40$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      6400,
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "You used the value on day 42. The peak after the first injection is 160, on day 28."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-3",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose IgG fell steadily from day 28 to day 42. What was its half-life, in days?",
+   "stimulus": "immune-memory-s1",
+   "why": {
+    "correct": "The level fell by a factor of $\\frac{160}{100} = 1.6$ in 14 days. That is $\\frac{\\log 1.6}{\\log 2} = 0.68$ half-lives, so one half-life is $\\frac{14}{0.68} = 21$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      14,
+      100,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That would be right if 14 days were half of a half-life. Find how many halvings give a factor of 1.6."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.678
+       ]
+      },
+      "why": "Divide the time by the number of half-lives. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-4",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sign tells you that the second response came from memory?",
+   "stimulus": "immune-memory-s1",
+   "options": [
+    "IgM was found after both injections",
+    "IgG rose ninefold within 3 days",
+    "Antibody was still in the blood on day 42",
+    "IgG was falling by day 70"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Speed, size and IgG together mark a memory response.",
+    "options": [
+     "IgM shows up both times, and more of it the first time.",
+     "Right: after the first injection, IgG had barely started by day 7.",
+     "That comes from plasma cells that are still working. It does not show how the body answers a new meeting.",
+     "Levels fall after any response."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-5",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the injection on day 42 had been a protein with no epitopes in common with the first. What would IgG against the new protein look like on day 49?",
+   "stimulus": "immune-memory-s1",
+   "options": [
+    "About 6,400 units, because the immune system is already awake",
+    "About 900 units, partway between the two",
+    "About 5 units, as in any first response after 7 days",
+    "Zero forever, because the clones are used up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Memory is as exact as the response that left it.",
+    "options": [
+     "Memory belongs to one antigen. A general state of alarm does not give it.",
+     "There is no partial memory for an unrelated antigen.",
+     "Right: for the new protein this is day 7 of a primary response.",
+     "Other clones fit the new protein, and they need time to grow."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-6",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the first response IgM comes before IgG. Which event in the B cells explains the change?",
+   "stimulus": "immune-memory-s1",
+   "options": [
+    "IgM is cut into five IgG molecules",
+    "New B cells with other targets take over",
+    "The variable region is replaced by a new one",
+    "The gene for the constant region is swapped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same target, new stem, new abilities.",
+    "options": [
+     "The two have different constant regions. One is not cut from the other.",
+     "The antibodies still bind the same protein.",
+     "Then the target would change.",
+     "Right: this is class switching. The tips stay and the stem changes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-7",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times tighter is the binding on day 120 than on day 10?",
+   "stimulus": "immune-memory-s2",
+   "why": {
+    "correct": "$\\frac{500}{2} = 250$ times. The lower value is the tighter one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      500,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 498,
+      "why": "That is the difference. How many times calls for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-8",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The protein is present at 6 nM. What percentage of the binding sites of the day 120 antibody are filled? Use <i>L</i>/(<i>L</i> + <i>K</i><sub>d</sub>).",
+   "stimulus": "immune-memory-s2",
+   "why": {
+    "correct": "$\\frac{6}{6 + 2} = 75\\%$. For the day 10 antibody it would be $\\frac{6}{506} = 1.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          2,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "You swapped the two. The concentration of the protein goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-9",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do mutations that remain in these cells pile up in one region?",
+   "stimulus": "immune-memory-s2",
+   "options": [
+    "The constant region has no genes",
+    "Mutation strikes there, and better binders are kept",
+    "The virus damages that region",
+    "Mutations in the constant region make the antibody bind much too tightly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is evolution in miniature, inside a lymph node, in a few weeks.",
+    "options": [
+     "It has genes. They are just not the target of this process.",
+     "Right: an enzyme mutates mainly the variable region genes, and selection keeps the cells with the better grip.",
+     "The virus does not touch the B cell's antibody genes.",
+     "The constant region is not what binds the epitope."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-10",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person's B cells cannot mutate their variable region genes, but everything else works. What do you expect after a second infection with the same virus?",
+   "stimulus": "immune-memory-s2",
+   "options": [
+    "So little antibody that a test could not find it, as if the clones had been lost",
+    "Antibody against a different virus",
+    "A quick rise in antibody that binds no better than the first",
+    "A slow response, as if the virus were new"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Speed and quality come from two different processes.",
+    "options": [
+     "Clones can still be selected and can become plasma cells.",
+     "Without mutations the target does not drift.",
+     "Right: memory gives the speed, but the improvement in binding is missing.",
+     "Memory cells can still form and respond quickly."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-11",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of the injected antibodies in person M, in days?",
+   "stimulus": "immune-memory-s3",
+   "why": {
+    "correct": "The level falls from 800 to 400 between day 1 and day 22, and halves again by day 43: 21 days for each halving."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      42,
+      200,
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "Two halvings happen in 42 days, from 800 to 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-12",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of immunity does person M have?",
+   "stimulus": "immune-memory-s3",
+   "options": [
+    "Passive, because the antibodies were made elsewhere",
+    "Active, because antibodies were found in the blood",
+    "Active, because an injection was used",
+    "Innate, because it worked within a single day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who did the work. Borrowed antibodies are passive.",
+    "options": [
+     "Right: M's own lymphocytes did not build this protection.",
+     "What counts is who made them.",
+     "Both people had an injection. What was in it makes the difference.",
+     "Antibodies belong to adaptive immunity, whoever made them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-13",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both people meet the toxin a year later. Who is better off, and why?",
+   "stimulus": "immune-memory-s3",
+   "options": [
+    "Person M, who had the higher level at first",
+    "Person M, whose antibodies turned into memory cells",
+    "Neither, because both levels will have reached zero",
+    "Person N, who has memory cells against the toxin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Passive is fast and short. Active is slow to start and long.",
+    "options": [
+     "After a year, more than 17 half-lives, almost nothing is left.",
+     "Antibodies are proteins. They cannot become cells.",
+     "N's level fell slowly, and memory cells can raise it again.",
+     "Right: active immunity leaves cells that respond quickly."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-14",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person was bitten an hour ago by an animal that may have rabies. Why does treatment for someone never vaccinated include both ready-made antibodies and a vaccine?",
+   "stimulus": "immune-memory-s3",
+   "options": [
+    "Two injections hurt the virus twice as much",
+    "The antibodies help the virus in the vaccine to grow in the body",
+    "The antibodies protect now, and the vaccine protects later",
+    "The vaccine works at once, and the antibodies give memory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Passive immunity buys time for active immunity to grow.",
+    "options": [
+     "The two do different things. They are not a double dose of one thing.",
+     "The rabies vaccine is inactivated, so nothing grows.",
+     "Right: they cover the gap of a week or more before the person's own antibody appears.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-15",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort these ways of gaining immunity.",
+   "why": {
+    "correct": "Active or passive depends on who made the antibody, not on whether it came naturally."
+   },
+   "specific": {
+    "frame": "Recovering from chickenpox gives ___ immunity. Getting IgG through the placenta gives ___ immunity. After the second kind, memory cells ___.",
+    "slots": {
+     "a": {
+      "label": "After an infection",
+      "options": [
+       "active",
+       "passive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The person's own lymphocytes did the work, so it is active."
+      }
+     },
+     "b": {
+      "label": "Through the placenta",
+      "options": [
+       "passive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The mother's cells made the antibody, so for the baby it is passive."
+      }
+     },
+     "c": {
+      "label": "Memory after borrowed antibody",
+      "options": [
+       "do not form",
+       "form as usual"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No clone of the baby was selected, so nothing remains when the antibody is gone."
+      }
+     }
+    },
+    "model": "Recovering from chickenpox gives active immunity. Getting IgG through the placenta gives passive immunity. After the second kind, memory cells do not form."
+   }
+  },
+  {
+   "id": "mbi-immune-memory-16",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these give active immunity? Select all that apply.",
+   "options": [
+    "Drinking breast milk",
+    "Having the flu and getting well",
+    "Getting a tetanus shot that contains a harmless form of the toxin",
+    "Being given antivenom after a snakebite"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "If you were given an antigen it is active. If you were given antibody it is passive.",
+    "options": [
+     "Not right: the IgA in milk was made by the mother.",
+     "Right: your own lymphocytes responded.",
+     "Right: your own lymphocytes respond to it.",
+     "Not right: antivenom is made of antibodies from an animal."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immune-memory-17",
+   "unit": "adaptive-immunity",
+   "topic": "immune-memory",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Measles infects memory cells. A 2019 study of unvaccinated children found that measles wiped out part of their antibodies against other microbes. What follows? Select all that apply.",
+   "options": [
+    "The children lost their memory of measles itself",
+    "The children became immune to more microbes than before",
+    "For a time they could catch infections that they were once protected from",
+    "The loss was passed on to their brothers and sisters"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Preventing measles also protects the memory of everything else.",
+    "options": [
+     "Not right: recovery from measles leaves strong memory of measles.",
+     "Not right: they lost protection that they had.",
+     "Right: with memory cells gone, old infections meet a body that has partly forgotten them.",
+     "Not right: memory cells are not passed on. The virus can be."
+    ]
+   }
+  }
+ ]
+}
