@@ -1,0 +1,72 @@
+{
+ "topic": "actin-dynamics",
+ "hook": "A death cap mushroom contains a small ring-shaped toxin, phalloidin, that grips one kind of protein rope in your cells and will not let it fall apart. With a dye attached, that same grip lets biologists light up the ropes and see how a cell holds its shape.",
+ "prereq": [
+  {
+   "q": "What does it mean when a protein \"splits ATP\"?",
+   "options": [
+    "It cuts ATP to ADP and a phosphate, which releases energy",
+    "It breaks ATP into two equal halves",
+    "It joins two ATP molecules"
+   ],
+   "correct": 0,
+   "why": "Actin subunits do this after they join a filament.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "Why do two proteins with matching surfaces stick together?",
+   "options": [
+    "Many weak bonds form across the surfaces that fit",
+    "A single covalent bond forms between them",
+    "Their DNA pairs up"
+   ],
+   "correct": 0,
+   "why": "Weak bonds can form and break, so filaments can grow and shrink.",
+   "review": "protein-shape"
+  }
+ ],
+ "figure": {
+  "figure": "actin-dynamics-treadmill",
+  "caption": "Follow one subunit: in on the right, along the filament, out on the left."
+ },
+ "chain": [
+  {
+   "cause": "A few subunits come together slowly",
+   "effect": "a seed forms, and that is nucleation"
+  },
+  {
+   "cause": "ATP-actin adds to the seed, mostly at the plus end",
+   "effect": "the filament grows"
+  },
+  {
+   "cause": "Subunits split their ATP inside the filament",
+   "effect": "older parts hold ADP and let go more easily"
+  },
+  {
+   "cause": "Free actin settles between the two critical concentrations",
+   "effect": "the plus end gains while the minus end loses"
+  }
+ ],
+ "ideas": [
+  "Growth rate of an end = <i>k</i><sub>on</sub>[actin] − <i>k</i><sub>off</sub>.",
+  "Critical concentration = <i>k</i><sub>off</sub>/<i>k</i><sub>on</sub>. Above it an end grows, and below it an end shrinks.",
+  "The <b>plus end</b> is fast and has the lower critical concentration.",
+  "<b>Nucleation</b> is slow, so whatever makes seeds decides where filaments appear.",
+  "Latrunculin holds subunits back. Phalloidin locks filaments in place."
+ ],
+ "misconception": {
+  "wrong": "The more actin you add, the more stays free as single subunits.",
+  "right": "Free actin rises only up to the critical concentration. Everything you add beyond that goes into filaments."
+ },
+ "check": [
+  "cel-actin-dynamics-1",
+  "cel-actin-dynamics-2",
+  "cel-actin-dynamics-4",
+  "cel-actin-dynamics-6",
+  "cel-actin-dynamics-8",
+  "cel-actin-dynamics-9",
+  "cel-actin-dynamics-12",
+  "cel-actin-dynamics-16"
+ ],
+ "summary": "Actin filaments are ropes with a fast plus end and a slow minus end. Starting one is slow, and growing one is fast. Each end has a critical concentration. When free actin lies between the two, subunits stream in at the plus end and out at the minus end."
+}

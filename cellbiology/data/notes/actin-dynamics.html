@@ -1,0 +1,60 @@
+<p>A cell can put up a set of protein ropes in seconds, push with them, and take them down again. The ropes are actin filaments, and the trick is that they are built from loose parts that are held together by weak bonds. This page shows what sets their growth, and how we know.</p>
+
+<h2>A rope with a direction</h2>
+<p>An <b>actin filament</b> is about 7 nm wide. It is made of small round subunits in two rows that twist around each other. Every subunit points the same way, so the two ends are not alike:</p>
+<ul>
+<li>the <b>plus end</b> (also called the barbed end), where subunits join and leave quickly</li>
+<li>the <b>minus end</b> (the pointed end), where both happen slowly</li>
+</ul>
+<p>The odd names come from a picture. When filaments are coated with pieces of a certain muscle protein, they look like a row of arrowheads. One end looks pointed, and the other looks barbed. That experiment also proved that filaments have a direction.</p>
+
+<h2>Starting is hard, growing is easy</h2>
+<p>Put pure actin with salt and ATP in a tube and nothing seems to happen for minutes. Then filaments appear quickly. The delay is <b>nucleation</b>. Two subunits stuck together fall apart almost at once. A group of three or four lasts long enough to grow.</p>
+<p>The test for this idea is simple. Add short pieces of ready-made filament, and the delay goes away, because their ends can grow at once. The final amount of filament does not change. So seeds change <i>how soon</i>, not <i>how much</i>.</p>
+<p>Cells make use of the delay. They keep plenty of subunits in reserve, held by binding proteins, and switch on a nucleating protein where a rope is needed.</p>
+
+<h2>Each end has a break-even point</h2>
+<p>Subunits join an end more often when more of them are around. They leave at a rate that does not depend on how many are free. So</p>
+<p>$$growth = k_{on}[actin] - k_{off}$$</p>
+<p>The free concentration where growth is zero is the <b>critical concentration</b>, $C_c = k_{off}/k_{on}$. Above it an end grows. Below it an end shrinks.</p>
+<figure id="fig-ends" data-fig="actin-dynamics-two-ends"><figcaption>Growth of each end for actin that carries ATP, computed from measured rate constants (Pollard 1986).</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: which way does each end go?</b> For ATP-actin, the plus end has <i>k</i><sub>on</sub> 11.6 per µM per second and <i>k</i><sub>off</sub> 1.4 per second. The minus end has 1.3 and 0.8. What happens at 0.40 µM free actin?</p>
+<p><b>1. Plus end:</b> $11.6 \times 0.40 - 1.4 = 3.2$ subunits per second. It grows.</p>
+<p><b>2. Minus end:</b> $1.3 \times 0.40 - 0.8 = -0.28$ subunits per second. It shrinks.</p>
+<p><b>3. Check with the break-even points:</b> $\frac{1.4}{11.6} = 0.12$ µM and $\frac{0.8}{1.3} = 0.62$ µM. The value 0.40 lies between them, so the ends should go opposite ways. They do.</p>
+</div>
+
+<h2>Treadmilling</h2>
+<p>Each free subunit carries ATP. Soon after it joins, it splits the ATP, and later the phosphate leaves. So the young part of a filament holds ATP and the old part holds ADP. Subunits with ADP let go more easily.</p>
+<p>When free actin settles between the two break-even points, subunits join at the plus end, travel along the filament and leave at the minus end. This is <b>treadmilling</b>. The filament keeps its length while its parts are replaced. The energy comes from ATP. If actin did not split ATP, both ends would have the same critical concentration, and the flow would stop.</p>
+<figure id="fig-treadmill" data-fig="actin-dynamics-treadmill"><figcaption>A steady state is not a standstill. Subunits keep moving through the filament.</figcaption></figure>
+
+<h2>Measuring it with a centrifuge</h2>
+<p>Filaments are heavy and single subunits are light. Let actin sit until nothing changes, spin it hard, and measure what is in the pellet and what stays in the liquid.</p>
+<div class="worked">
+<p><b>Worked problem: reading a spin-down.</b> Three tubes hold 0.2, 1.5 and 4.0 µM actin. The pellets hold 0, 1.2 and 3.7 µM. Find the critical concentration, and predict the pellet for 2.5 µM.</p>
+<p><b>1. Find what stays free:</b> 1.5 − 1.2 = 0.3 µM, and 4.0 − 3.7 = 0.3 µM. Both agree, so <i>C</i><sub>c</sub> is 0.3 µM under these conditions.</p>
+<p><b>2. Check the low tube:</b> 0.2 µM is under 0.3, so no filaments form. The pellet is empty, as it should be.</p>
+<p><b>3. Predict:</b> 2.5 − 0.3 = 2.2 µM in the pellet.</p>
+<p><b>4. Name the control.</b> A tube without salt, in which actin stays as single subunits, should give an empty pellet. If it does not, the actin is clumping and the pellet is not a measure of filaments.</p>
+</div>
+
+<h2>Drugs that act on actin</h2>
+<table class="compare">
+<thead><tr><th>Drug</th><th>Where it binds</th><th>Effect on filaments that turn over</th></tr></thead>
+<tbody>
+<tr><th>Latrunculin</th><td>Single subunits</td><td>They shrink, because the supply is cut off</td></tr>
+<tr><th>Cytochalasin</th><td>Mainly plus ends</td><td>Growth at the plus end stops, and networks break down</td></tr>
+<tr><th>Phalloidin</th><td>Along the filament</td><td>They are locked in place</td></tr>
+</tbody>
+</table>
+<p>Phalloidin does not cross most cell membranes well, so cells are usually fixed and made leaky before staining. Drugs dissolved in DMSO need a partner dish that gets the same amount of DMSO without the drug. Otherwise you cannot say which of the two caused the change.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that more actin means more free subunits.</b> Above the critical concentration, the extra goes into filaments.</li>
+<li><b>Mixing up speed and end point.</b> Seeds change the speed. The critical concentration sets the end point.</li>
+<li><b>Calling treadmilling "growth".</b> The length stays the same. The parts move through.</li>
+<li><b>Forgetting to subtract <i>k</i><sub>off</sub>.</b> Subunits leave at the same time as others join.</li>
+</ul>
