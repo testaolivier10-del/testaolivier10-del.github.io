@@ -1,0 +1,72 @@
+{
+ "topic": "chemical-control",
+ "hook": "A bathroom cleaner says it kills 99.9% of germs. Read the small print and you may find \"surface must remain visibly wet for 10 minutes\". Hardly anyone waits that long.",
+ "prereq": [
+  {
+   "q": "How many log reductions is 99.9%?",
+   "options": [
+    "3",
+    "2",
+    "9"
+   ],
+   "correct": 0,
+   "why": "99.9% dead leaves 1 in 1,000, which is 3 tenfold drops.",
+   "review": "heat-killing-kinetics"
+  },
+  {
+   "q": "Which goes on living skin?",
+   "options": [
+    "An antiseptic",
+    "A disinfectant",
+    "A sterilizing gas"
+   ],
+   "correct": 0,
+   "why": "Antisepsis is for living tissue, so the chemical has to be mild enough.",
+   "review": "sterilization-disinfection"
+  }
+ ],
+ "figure": {
+  "figure": "disinfectant-resistance-ladder",
+  "caption": "Read each column from the bottom up. How far does each product reach?"
+ },
+ "chain": [
+  {
+   "cause": "A chemical touches a cell",
+   "effect": "it unfolds proteins, opens membranes or changes DNA"
+  },
+  {
+   "cause": "The microbe has a tough coat, a waxy wall or no envelope",
+   "effect": "the chemical gets in slowly or finds nothing to dissolve"
+  },
+  {
+   "cause": "Dirt covers the surface",
+   "effect": "proteins in the dirt use up the chemical first"
+  },
+  {
+   "cause": "The surface dries too soon",
+   "effect": "killing stops before the labeled result is reached"
+  }
+ ],
+ "ideas": [
+  "From easy to hard: enveloped viruses, growing bacteria, fungi, nonenveloped viruses, mycobacteria, endospores.",
+  "<b>Alcohol</b> (60% to 90%) unfolds proteins and dissolves membranes. It leaves endospores alive.",
+  "<b>Bleach</b> and other oxidizers reach nearly everything, but <b>organic load</b> uses them up.",
+  "<b>Quats</b> break membranes. They are gentle on floors and weak on nonenveloped viruses.",
+  "Aldehydes and <b>ethylene oxide</b> can sterilize, given enough time."
+ ],
+ "misconception": {
+  "wrong": "Pure alcohol is stronger than 70% alcohol, so it disinfects better.",
+  "right": "Alcohol needs some water to unfold proteins. Around 70% kills far better than 100%."
+ },
+ "check": [
+  "mbi-chemical-control-1",
+  "mbi-chemical-control-2",
+  "mbi-chemical-control-3",
+  "mbi-chemical-control-4",
+  "mbi-chemical-control-10",
+  "mbi-chemical-control-11",
+  "mbi-chemical-control-12",
+  "mbi-chemical-control-17"
+ ],
+ "summary": "Disinfectants and antiseptics kill by damaging proteins, membranes or nucleic acids. How well they work depends on the microbe, the strength, the contact time and the organic load. Enveloped viruses are easy targets and endospores are the hardest. Clean first, keep the surface wet for the labeled time, and choose a product that reaches your target."
+}
