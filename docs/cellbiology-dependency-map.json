@@ -5207,6 +5207,97 @@
    ]
   },
   {
+   "id": "autophagy",
+   "term": "autophagy",
+   "aliases": [
+    "autophagic",
+    "macroautophagy"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": []
+  },
+  {
+   "id": "phagophore",
+   "term": "phagophore",
+   "aliases": [
+    "isolation membrane"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "autophagy"
+   ]
+  },
+  {
+   "id": "autophagosome",
+   "term": "autophagosome",
+   "aliases": [],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "phagophore"
+   ]
+  },
+  {
+   "id": "atg-gene",
+   "term": "ATG gene",
+   "aliases": [
+    "ATG genes",
+    "Atg protein",
+    "Atg proteins",
+    "ATG"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "autophagy"
+   ]
+  },
+  {
+   "id": "lc3",
+   "term": "LC3",
+   "aliases": [
+    "LC3-I",
+    "LC3-II"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "autophagosome"
+   ]
+  },
+  {
+   "id": "autophagy-receptor",
+   "term": "autophagy receptor",
+   "aliases": [
+    "autophagy receptors",
+    "p62"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "lc3"
+   ]
+  },
+  {
+   "id": "autophagic-flux",
+   "term": "autophagic flux",
+   "aliases": [
+    "flux through autophagy"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "lc3"
+   ]
+  },
+  {
+   "id": "mitophagy",
+   "term": "mitophagy",
+   "aliases": [
+    "PINK1",
+    "Parkin"
+   ],
+   "taughtIn": "autophagy",
+   "dependsOn": [
+    "autophagy-receptor"
+   ]
+  },
+  {
    "id": "actin-filament",
    "term": "actin filament",
    "aliases": [

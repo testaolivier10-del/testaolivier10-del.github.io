@@ -1,0 +1,788 @@
+{
+ "stimuli": {
+  "rna-export-decay-s1": {
+   "kind": "quantitative",
+   "title": "Watching two mRNAs disappear",
+   "text": "Cells are given actinomycin D at time 0, and the amount of two mRNAs is measured.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA left after actinomycin D (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "mRNA J (%)",
+     "mRNA K (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100"
+     ],
+     [
+      "2",
+      "50",
+      "87"
+     ],
+     [
+      "4",
+      "25",
+      "76"
+     ],
+     [
+      "8",
+      "6.3",
+      "57"
+     ]
+    ]
+   }
+  },
+  "rna-export-decay-s2": {
+   "kind": "quantitative",
+   "title": "Moving a piece of RNA",
+   "text": "The end part of an mRNA for an immune signal, which comes after the protein-coding part, holds an AU-rich element. It is moved into the same place in the mRNA for β-globin, which is long-lived.",
+   "invented": true,
+   "table": {
+    "caption": "Half-life of changed β-globin mRNAs (invented data for practice)",
+    "cols": [
+     "mRNA in the cells",
+     "Half-life (h)"
+    ],
+    "rows": [
+     [
+      "β-Globin",
+      "12"
+     ],
+     [
+      "β-Globin + AU-rich element",
+      "1"
+     ],
+     [
+      "β-Globin + the element with its AUUUA repeats changed",
+      "11"
+     ],
+     [
+      "β-Globin + AU-rich element, cells short of the deadenylase",
+      "6"
+     ]
+    ]
+   }
+  },
+  "rna-export-decay-s3": {
+   "kind": "quantitative",
+   "title": "Where translation stops",
+   "text": "A gene has four exons. In its mRNA the last junction, between exons 3 and 4, lies at nucleotide 900, and translation normally stops at nucleotide 1,040. Changes that stop translation earlier are tested.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA level and early stops (invented data for practice)",
+    "cols": [
+     "Stop at nucleotide",
+     "Version",
+     "mRNA level (%)"
+    ],
+    "rows": [
+     [
+      "1,040",
+      "Usual",
+      "100"
+     ],
+     [
+      "300",
+      "With introns in the gene",
+      "12"
+     ],
+     [
+      "780",
+      "With introns in the gene",
+      "15"
+     ],
+     [
+      "860",
+      "With introns in the gene",
+      "94"
+     ],
+     [
+      "300",
+      "Same gene built without introns",
+      "97"
+     ],
+     [
+      "300",
+      "With introns, translation blocked",
+      "90"
+     ]
+    ]
+   }
+  },
+  "rna-export-decay-s4": {
+   "kind": "quantitative",
+   "title": "Ready to leave the nucleus?",
+   "text": "RNAs are injected into the nuclei of frog egg cells. After one hour, nucleus and cytosol are separated by hand, and the share of each RNA in the cytosol is measured. U6, a small RNA that stays in the nucleus, is injected with every one of them.",
+   "invented": true,
+   "table": {
+    "caption": "RNA that left the nucleus (invented data for practice)",
+    "cols": [
+     "RNA",
+     "In the cytosol (%)",
+     "U6 in the cytosol (%)"
+    ],
+    "rows": [
+     [
+      "Pre-mRNA that can be spliced (its mRNA is measured)",
+      "74",
+      "1"
+     ],
+     [
+      "Pre-mRNA with a broken splice site",
+      "3",
+      "1"
+     ],
+     [
+      "Pre-mRNA that can be spliced, export receptor blocked",
+      "6",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-rna-export-decay-1",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of mRNA J, in hours?",
+   "stimulus": "rna-export-decay-s1",
+   "why": {
+    "correct": "It falls by half from 0 to 2 hours, and by half again from 2 to 4. The half-life is 2 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      4,
+      25,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "At 4 hours a quarter is left. That is two half-lives."
+     },
+     {
+      "value": 8,
+      "why": "That is when the experiment ended."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-2",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of mRNA K would be left after 20 hours, if it keeps falling at the same rate?",
+   "stimulus": "rna-export-decay-s1",
+   "why": {
+    "correct": "After 8 hours 57% is left. Twenty hours is 2.5 times as long: $0.57^{2.5} = 0.25$, or 25%. That fits a half-life of 10 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          57,
+          100
+         ]
+        },
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          43,
+          2.5
+         ]
+        }
+       ]
+      },
+      "why": "You took off the same number of points each hour. Decay takes the same share of what is left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        57,
+        2.5
+       ]
+      },
+      "why": "You divided. Raise 0.57 to the power 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-3",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is actinomycin D added?",
+   "stimulus": "rna-export-decay-s1",
+   "options": [
+    "It destroys the mRNA, so that decay can be measured",
+    "It stops new mRNA, so that just decay is seen",
+    "It stops translation, so that mRNA is not used up",
+    "It keeps the mRNA inside the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A steady level is a balance of making and losing. Block one side to see the other.",
+    "options": [
+     "The cell's own enzymes destroy the RNA. The drug stops new RNA.",
+     "Right: without it, new copies would replace the old ones and the amount would hardly change.",
+     "Actinomycin D acts on DNA. It does not act on ribosomes.",
+     "The drug sits in DNA. Finished mRNA is not held back by it."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-4",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before the drug, the cells make J and K at the same rate, and both are at a steady level. How many copies of K are there for each copy of J? Use half-lives of 2 and 10 hours.",
+   "stimulus": "rna-export-decay-s1",
+   "why": {
+    "correct": "At a steady level, the amount is the rate of making times the half-life, divided by 0.69. With equal rates, the ratio is $\\frac{10}{2} = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Equal rates of making do not give equal amounts. The one that lasts longer builds up more."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        10
+       ]
+      },
+      "why": "Upside down: K lives longer, so there is more of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-5",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "rna-export-decay-s2",
+   "options": [
+    "The element is enough to shorten the life of another mRNA",
+    "The element is needed before β-globin mRNA can decay in a cell",
+    "β-Globin mRNA has an AU-rich element of its own",
+    "The element lowers the rate at which the gene is copied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Moving a piece into a new setting asks whether it is enough by itself.",
+    "options": [
+     "Right: the rest of the mRNA is unchanged, and it now lasts 1 hour instead of 12.",
+     "β-Globin mRNA decays without it too, just more slowly.",
+     "Its half-life is long, and the element had to be added.",
+     "A half-life measures loss. It does not depend on the rate of copying."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-6",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the third mRNA made?",
+   "stimulus": "rna-export-decay-s2",
+   "options": [
+    "To see how much more often AUUUA repeats are found",
+    "To give the cells an mRNA that does not decay",
+    "To check that the cells can translate β-globin",
+    "To rule out that extra length alone makes it unstable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each piece that is added brings length as well as sequence. The changed version tells them apart.",
+    "options": [
+     "The test measures decay. It does not count sequences.",
+     "It decays with a half-life of 11 hours.",
+     "No protein is measured here.",
+     "Right: it has the same extra length, but without the repeats it lasts nearly as long as before."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-7",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the β-globin mRNA with the AU-rich element is left 3 hours after transcription stops?",
+   "stimulus": "rna-export-decay-s2",
+   "why": {
+    "correct": "Three hours is 3 half-lives: 100, 50, 25, 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "That uses the half-life of 12 hours, for the mRNA without the element."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "You divided by 3. Halve it three times instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-8",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row suggest about how the element works?",
+   "stimulus": "rna-export-decay-s2",
+   "options": [
+    "It protects the poly(A) tail from the deadenylase",
+    "It pairs with β-globin mRNA and blocks its ribosomes",
+    "It works largely by speeding up the loss of the tail",
+    "It cuts the mRNA by itself and needs no enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a signal needs an enzyme to have its effect, it probably works by calling in that enzyme.",
+    "options": [
+     "Then losing the enzyme would not lengthen the life of this mRNA.",
+     "Nothing in the table points to pairing or to ribosomes.",
+     "Right: with less of the enzyme that shortens tails, the element does much less.",
+     "Then losing an enzyme would make no difference."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-9",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nucleotides lie between the early stop at 780 and the last junction?",
+   "stimulus": "rna-export-decay-s3",
+   "why": {
+    "correct": "$900 - 780 = 120$ nucleotides. That is more than about 50 to 55, so the mRNA is destroyed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      900,
+      780
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1040,
+        780
+       ]
+      },
+      "why": "That is the distance to the usual stop. Measure to the last junction, at 900."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-10",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mRNA with the early stop at 860 survive?",
+   "stimulus": "rna-export-decay-s3",
+   "options": [
+    "Ribosomes do not notice a stop signal so far along",
+    "It is so close to the junction that the ribosome clears the marker",
+    "Its protein has nearly the usual length and works well",
+    "Exon 4 has been left out of this mRNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rule of thumb: a stop more than about 50 to 55 nucleotides before the last junction leads to decay.",
+    "options": [
+     "Translation does stop there. What differs is what lies ahead.",
+     "Right: the marker sits 20 to 24 nucleotides before the junction, at about 878. A ribosome that stops at 860 covers or removes it.",
+     "The check looks at the mRNA. It does not test the protein.",
+     "Nothing suggests that. The stop lies in exon 3."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-11",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the last two rows show together?",
+   "stimulus": "rna-export-decay-s3",
+   "options": [
+    "Early stops are harmless in cells that grow slowly",
+    "An early stop makes RNA polymerase fall off the gene",
+    "Introns contain a sequence that attacks the finished mRNA",
+    "The check needs both a splicing mark and a moving ribosome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cell compares two things: where splicing took place, and where translation ended.",
+    "options": [
+     "Growth is not measured.",
+     "Then blocking translation would not bring the mRNA back.",
+     "Introns are gone from the finished mRNA. Something they leave behind counts.",
+     "Right: without introns no marks are left, and without translation nobody notices the stop."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-12",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new change stops translation at nucleotide 960. What mRNA level do you expect?",
+   "stimulus": "rna-export-decay-s3",
+   "options": [
+    "About 12%, because the stop comes too early",
+    "About 50%, because the stop is near the usual one",
+    "About 100%, because it lies in the last exon",
+    "About 0%, because exon 4 is no longer translated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An early stop in the last exon usually escapes the check, so a shortened protein is made.",
+    "options": [
+     "It comes early, but no junction lies beyond it.",
+     "The check gives a clear answer here, not a half measure.",
+     "Right: there is no marker after nucleotide 900, so the stop looks normal.",
+     "Part of exon 4 is still translated, and that does not decide the fate of the mRNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-13",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does U6 tell you in this experiment?",
+   "stimulus": "rna-export-decay-s4",
+   "options": [
+    "That the nuclei did not leak during the work",
+    "That the splicing of the injected RNA is complete",
+    "That U6 competes with the mRNA on its way out",
+    "That the export receptor carries U6 as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Whenever cells are taken apart, measure something that should stay put.",
+    "options": [
+     "Right: U6 would show up in the cytosol if nuclei had burst, and it stays at 1%.",
+     "The amount of U6 outside the nucleus says nothing about splicing.",
+     "It hardly leaves, so it does not compete.",
+     "U6 stays inside whether the receptor is blocked or not."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-14",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion fits the first two rows?",
+   "stimulus": "rna-export-decay-s4",
+   "options": [
+    "RNA leaves the nucleus as soon as it has a cap",
+    "RNA that still holds its intron is kept in the nucleus",
+    "RNA with an intron is destroyed in the cytosol",
+    "RNA leaves by moving freely through any opening"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Splicing loads the mRNA with proteins that call in the export receptor. The mRNA is checked before it leaves.",
+    "options": [
+     "Both RNAs would then leave.",
+     "Right: the two differ in whether splicing can be finished, and the unspliced one stays.",
+     "Then it would be missing from the nucleus too, and the table shows where RNA is, not how much is lost.",
+     "Then blocking the receptor would change nothing."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-15",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells with a blocked export receptor are given a pulse of labeled nucleotides. Where will the new poly(A) tails be found?",
+   "stimulus": "rna-export-decay-s4",
+   "options": [
+    "In the cytosol, as in untreated cells",
+    "Nowhere, because no tails are added",
+    "Mostly in the nucleus, on finished mRNAs",
+    "On ribosomes that have moved into the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block a step, and the thing made just before it piles up.",
+    "options": [
+     "mRNA can hardly get out without the receptor.",
+     "Tails are added in the nucleus, before export.",
+     "Right: capping, splicing and tail addition go on, but the products pile up inside.",
+     "Translation takes place in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-16",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the usual order in which an mRNA is destroyed.",
+   "why": {
+    "correct": "Some mRNAs take other routes, such as a cut in the middle."
+   },
+   "specific": {
+    "frame": "First the ___ is shortened. Then the ___ is removed. The rest is chewed from the ___ end by one enzyme, and from the other end by a complex called the exosome.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "poly(A) tail",
+       "protein-coding part"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Enzymes that chew RNA cannot start in the middle unless the RNA is cut there."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "cap",
+       "first exon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The exons are joined by then and are not taken off as units."
+      }
+     },
+     "c": {
+      "label": "Chewed from",
+      "options": [
+       "5′",
+       "3′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where the exosome works. Taking off the cap opens the 5′ end."
+      }
+     }
+    },
+    "model": "First the poly(A) tail is shortened. Then the cap is removed. The rest is chewed from the 5′ end by one enzyme, and from the other end by the exosome."
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-17",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell makes 12 copies of an mRNA per hour, and its half-life is 5 hours. How many copies does the cell hold at a steady level?",
+   "why": {
+    "correct": "At a steady level, loss equals making. $N = \\frac{12 \\times 5}{0.693} = 87$ copies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        5
+       ]
+      },
+      0.693147
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That leaves out the factor 0.693. An average mRNA lasts a bit longer than one half-life."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        5
+       ]
+      },
+      "why": "Multiply: a longer half-life lets more copies build up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-export-decay-18",
+   "unit": "transcription-rna",
+   "topic": "rna-export-decay",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two genes are switched off at the same moment. The mRNA of gene Q has a half-life of 20 minutes, and that of gene R has one of 10 hours. Which statements are right? Select all that apply.",
+   "options": [
+    "The protein made from Q disappears within 20 minutes",
+    "After 2 hours less than 2% of the Q mRNA is left",
+    "R mRNA falls faster at first because there is more of it",
+    "The amount of R falls to zero after 20 hours"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Genes that must respond quickly tend to have short-lived mRNAs.",
+    "options": [
+     "Not right: the protein has a half-life of its own, which is not given.",
+     "Right: 2 hours is 6 half-lives, and $\\frac{1}{64} = 1.6\\%$.",
+     "Not right: the share lost each hour is set by the half-life, and it is small for R.",
+     "Not right: 20 hours is 2 half-lives, so a quarter is left."
+    ]
+   }
+  }
+ ]
+}

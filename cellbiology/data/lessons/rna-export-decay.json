@@ -1,0 +1,75 @@
+{
+ "topic": "rna-export-decay",
+ "hook": "A cell that fights an infection needs a strong signal protein right now and none of it tomorrow. Switching the gene off is not enough, because old mRNA would go on making protein. So the mRNA carries its own order to self-destruct.",
+ "prereq": [
+  {
+   "q": "What do the cap and the tail do for an mRNA?",
+   "options": [
+    "They protect its ends from enzymes",
+    "They hold the exons together",
+    "They code for the start of the protein"
+   ],
+   "correct": 0,
+   "why": "Destroying an mRNA starts by taking these away.",
+   "review": "rna-splicing"
+  },
+  {
+   "q": "Where are introns removed?",
+   "options": [
+    "In the nucleus",
+    "In the cytosol",
+    "On the ribosome"
+   ],
+   "correct": 0,
+   "why": "So splicing is finished before the mRNA is translated.",
+   "review": "rna-splicing"
+  }
+ ],
+ "figure": {
+  "figure": "rna-export-decay-early-stop",
+  "caption": "Marks from splicing meet a ribosome that stopped too soon."
+ },
+ "chain": [
+  {
+   "cause": "Splicing joins two exons",
+   "effect": "an exon junction complex stays behind on the mRNA"
+  },
+  {
+   "cause": "Proteins from capping, splicing and tail addition cover the mRNA",
+   "effect": "the export receptor binds and carries it out"
+  },
+  {
+   "cause": "The first ribosome runs along the mRNA",
+   "effect": "it knocks off the marks until it stops"
+  },
+  {
+   "cause": "A mark is left beyond the stop",
+   "effect": "the mRNA is destroyed"
+  },
+  {
+   "cause": "A good mRNA slowly loses its tail",
+   "effect": "then the cap goes, and the rest is chewed up"
+  }
+ ],
+ "ideas": [
+  "Amount at a steady level = rate of making × half-life / 0.693.",
+  "After <i>n</i> half-lives, (1/2)<sup><i>n</i></sup> is left. Decay takes the same share each hour, not the same number.",
+  "<b>Rule of 50 to 55:</b> a stop more than about 50 to 55 nucleotides before the last junction usually leads to decay.",
+  "AU-rich elements shorten the life of an mRNA. Moving one into another mRNA is enough."
+ ],
+ "misconception": {
+  "wrong": "A cell controls the amount of an mRNA by turning its gene on or off, and nothing else.",
+  "right": "The amount depends on making and on losing. Two genes that are copied equally often can differ many times in mRNA, because one mRNA lasts longer."
+ },
+ "check": [
+  "cel-rna-export-decay-1",
+  "cel-rna-export-decay-3",
+  "cel-rna-export-decay-5",
+  "cel-rna-export-decay-7",
+  "cel-rna-export-decay-9",
+  "cel-rna-export-decay-10",
+  "cel-rna-export-decay-12",
+  "cel-rna-export-decay-17"
+ ],
+ "summary": "Finished mRNA leaves the nucleus with an export receptor that is called in by the proteins of capping, splicing and tail addition. In the cytosol it lives for minutes to days. Decay usually starts with the tail, then the cap. Signals such as AU-rich elements speed it up, and nonsense-mediated decay removes mRNAs whose translation stops too early."
+}

@@ -1,0 +1,194 @@
+{
+ "id": "frq-rna-splicing-base-in-an-intron",
+ "type": "problem",
+ "points": 9,
+ "title": "One base deep inside an intron",
+ "units": [
+  "transcription-rna"
+ ],
+ "topics": [
+  "rna-splicing",
+  "alternative-splicing",
+  "rna-export-decay"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two mRNAs from one gene",
+  "invented": true,
+  "text": "A person has a rare liver condition. Both copies of one gene carry the same change, a single base far inside intron 2. It turns the sequence GC into GU in the RNA. Some of the mRNA now holds an extra piece of 62 nucleotides from intron 2, between exons 2 and 3. The two kinds of mRNA are counted in cells grown in a dish.",
+  "table": {
+   "caption": "mRNA copies per cell (invented data for practice)",
+   "cols": [
+    "Cells",
+    "Treatment",
+    "Usual mRNA",
+    "mRNA with the extra piece"
+   ],
+   "rows": [
+    [
+     "Unaffected person",
+     "None",
+     "200",
+     "0"
+    ],
+    [
+     "Affected person",
+     "None",
+     "30",
+     "10"
+    ],
+    [
+     "Affected person",
+     "Translation blocked",
+     "32",
+     "158"
+    ],
+    [
+     "Affected person",
+     "Oligonucleotide that covers the new GU",
+     "170",
+     "3"
+    ],
+    [
+     "Affected person",
+     "Same bases in scrambled order",
+     "31",
+     "11"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain how a change of one base deep inside an intron can put 62 extra nucleotides into the mRNA.",
+   "rubric": [
+    {
+     "point": "The new GU works as the start of an intron (a new splice site), so U1 can pair there.",
+     "accept": [
+      "creates a new 5′ splice site"
+     ]
+    },
+    {
+     "point": "The spliceosome joins a stretch that lies between an AG already present in the intron and the new GU as if it were an exon.",
+     "accept": [
+      "the piece is treated as an exon",
+      "a piece of the intron is spliced in on both sides"
+     ]
+    }
+   ],
+   "sample": "The change creates a new GU that U1 can pair with, so it works as the start of an intron. An AG that was already there, 62 nucleotides before it, serves as the end of the intron in front. The spliceosome treats the piece between them as an exon and joins it to exons 2 and 3."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the percent spliced in (PSI) of the extra piece in the affected person's cells, without treatment and with translation blocked.",
+   "rubric": [
+    {
+     "point": "Without treatment: 10/(30 + 10) = 25%.",
+     "accept": [
+      "25%"
+     ]
+    },
+    {
+     "point": "With translation blocked: 158/(32 + 158) = 83%.",
+     "accept": [
+      "83.2%",
+      "about 83%"
+     ]
+    }
+   ],
+   "sample": "Without treatment: $\\frac{10}{30 + 10} = 25\\%$. With translation blocked: $\\frac{158}{32 + 158} = 83\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       158,
+       190
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         10,
+         40
+        ]
+       },
+       "why": "That is the value without treatment. This box checks the value with translation blocked."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         158,
+         200
+        ]
+       },
+       "why": "Divide by all the mRNA of this gene in the same cells, 32 + 158, not by the unaffected cells."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Blocking translation does not change splicing. Explain why the mRNA with the extra piece rises about 16 times when translation is blocked, and say which of the two PSI values shows better how the RNA is really spliced.",
+   "rubric": [
+    {
+     "point": "62 is not a multiple of three, so the code after the piece is read out of step and an early stop is likely.",
+     "accept": [
+      "the extra piece leads to a premature stop"
+     ]
+    },
+    {
+     "point": "Nonsense-mediated decay destroys the mRNA, and it needs translation, so blocking translation saves the mRNA.",
+     "accept": [
+      "NMD needs a ribosome"
+     ]
+    },
+    {
+     "point": "The value with translation blocked, 83%, is closer to the real splicing choice.",
+     "accept": [
+      "83%"
+     ]
+    }
+   ],
+   "sample": "The piece has 62 nucleotides, which is not a multiple of three. The ribosome reads the rest out of step and soon meets a premature stop, with exon junctions still ahead. Nonsense-mediated decay then destroys the mRNA. The check needs translation, so blocking translation lets this mRNA build up. The 83% therefore shows the real splicing choice, and the 25% shows what is left after decay."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain how the oligonucleotide helps, and what the last row of the table adds.",
+   "rubric": [
+    {
+     "point": "It pairs with the RNA and covers the new GU, so U1 cannot use it and the usual splice sites are used.",
+     "accept": [
+      "blocks the new splice site"
+     ]
+    },
+    {
+     "point": "The scrambled strand has the same size and chemistry but does not match. It has no effect, so the match to the target is what counts.",
+     "accept": [
+      "control for effects that do not depend on the sequence"
+     ]
+    }
+   ],
+   "sample": "The oligonucleotide pairs with the RNA around the new GU. U1 can no longer bind there, so exon 2 is joined to exon 3 as usual, and the usual mRNA rises from 30 to 170. The scrambled strand is the control. It has the same bases and chemistry but no match, and it changes nothing, so the effect depends on pairing with the target."
+  }
+ ]
+}
