@@ -1,0 +1,45 @@
+/* Gram Stain Lab (microbiology/assets/tools/gram-stain-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: purple the first dye, brown iodine, blue alcohol, pink safranin, green the mesh. */
+.gs-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .gs-stage{flex:1;}
+.gs-stage [hidden]{display:none !important;}
+.gs-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCE7EC;font-family:var(--font-ui);}
+:root[data-theme="dark"] .gs-scene{background:#17242C;}
+.gs-size{position:absolute;left:0;top:0;pointer-events:none;}
+.gs-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.gs-b{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;width:138px;padding:0 13px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 14.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.gs-b:hover{background:#EDF3F7;} .gs-b .tk2-i{flex:none;width:18px;height:18px;} .gs-b:disabled{color:#5F6D78;border-color:#A7B3BB;box-shadow:none;cursor:default;}
+.gs-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.gs-sw{flex:none;position:relative;width:30px;height:18px;border-radius:9px;background:#8896A1;} .gs-sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;}
+.gs-b[aria-pressed="true"] .gs-sw{background:#2B6A2F;} .gs-b[aria-pressed="true"] .gs-sw::after{left:14px;}
+/* the bottles are drawn; these are the buttons over them */
+.tk2-tap.gs-tap,.tk2-tap.gs-tap[aria-pressed="true"]{border:0;background:transparent;border-radius:13px;} @media (hover:hover){ .tk2-tap.gs-tap:hover{background:transparent;box-shadow:0 0 0 2px rgba(11,27,51,.4);} }
+.gs-tap .tk2-badge,.gs-tap .tk2-chip{display:none;} .tk2-tap.gs-tap::after{content:none;}
+.tk2-tap.gs-tap:focus-visible{outline:3px solid #0B1B33;outline-offset:0;box-shadow:inset 0 0 0 3px #fff;}
+.gs-scene .tk2-drag{--white:#fff;--card:#fff;} .gs-scene .is-cv{--cink:#5B2A86;} .gs-scene .is-iod{--cink:#8A4F10;} .gs-scene .is-alc{--cink:#1F6F8B;} .gs-scene .is-saf{--cink:#B02F5E;}
+:root[data-theme="dark"] .gs-scene .tk2-dot{background:#fff;} :root[data-theme="dark"] .gs-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 6px,transparent 6px 10px);}
+/* why */
+.gs-why{flex:none;min-height:43px;} .gs-why .tk2-cz{background:var(--cz);}
+.gs-why .is-cv,.gs-why .is-purple{--cz:#EFE8F9;--cz-ink:#4B2470;} .gs-why .is-iod{--cz:#FBEBD8;--cz-ink:#74400B;} .gs-why .is-alc{--cz:#E0F2F8;--cz-ink:#14566C;} .gs-why .is-saf,.gs-why .is-pink{--cz:#FCE4EC;--cz-ink:#9A2450;} .gs-why .is-pos,.gs-why .is-neg,.gs-why .is-trust{--cz:#E2F4E6;--cz-ink:#22603C;} .gs-why .is-off,.gs-why .is-colorless,.gs-why .is-mixed{--cz:#EDEFEE;--cz-ink:#3D4643;} .gs-why .is-wrong{--cz:#FCE6DF;--cz-ink:#A32A0A;}
+:root[data-theme="dark"] .gs-why .is-cv,:root[data-theme="dark"] .gs-why .is-purple{--cz:rgba(201,176,240,.17);--cz-ink:#DCCBF6;} :root[data-theme="dark"] .gs-why .is-iod{--cz:rgba(243,201,150,.14);--cz-ink:#F3C996;} :root[data-theme="dark"] .gs-why .is-alc{--cz:rgba(150,215,235,.14);--cz-ink:#A6DDEE;} :root[data-theme="dark"] .gs-why .is-saf,:root[data-theme="dark"] .gs-why .is-pink{--cz:rgba(250,160,190,.15);--cz-ink:#FBBCD0;} :root[data-theme="dark"] .gs-why .is-pos,:root[data-theme="dark"] .gs-why .is-neg,:root[data-theme="dark"] .gs-why .is-trust{--cz:rgba(150,220,175,.14);--cz-ink:#A9E0BD;} :root[data-theme="dark"] .gs-why .is-off,:root[data-theme="dark"] .gs-why .is-colorless,:root[data-theme="dark"] .gs-why .is-mixed{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;} :root[data-theme="dark"] .gs-why .is-wrong{--cz:rgba(255,154,122,.15);--cz-ink:#FFB59C;}
+/* Test yourself */
+.gs-q,.gs-form,.gs-msg,.gs-act{display:flex;flex-direction:column;gap:12px;}
+.gs-msg:empty,.gs-act:empty,.gs-sol:empty,.gs-q:empty,.gs-below:empty{display:none;}
+.gs-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.gs-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.gs-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15.5px/1.3 var(--font-ui);cursor:pointer;}
+.gs-op:hover{border-color:var(--cink);} .gs-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .gs-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.gs-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);} :root[data-theme="dark"] .gs-op input{color-scheme:dark;}
+.gs-op.is-no{border-color:var(--bad);} .gs-op.is-ok{border-color:var(--good);} .gs-op.is-off{opacity:.55;cursor:default;}
+.gs-below .tk2-ok-t{margin-top:4px;} .gs-below .gs-msg:has(.tk2-ok-t) ~ .gs-form .gs-ops{display:none;}
+.gs-check{align-self:flex-start;min-width:130px;} .gs-check[hidden]{display:none;} .gs-msg .tk2-ok-t{margin:0;}
+.gs-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.gs-act .tk2-btn{align-self:stretch;} .gs-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.gs-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.gs-ref p{margin:0 0 10px;} .gs-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .gs-scene{min-height:430px;} }
+@media (max-width:640px){
+  .gs-scene{border-radius:14px;min-height:0;} .gs-b{width:auto;min-width:44px;padding:0 9px;} .gs-b.is-new-slide,.gs-b.is-undo{width:44px;padding:0;justify-content:center;} .gs-b.is-new-slide span,.gs-b.is-undo span{display:none;}
+  .gs-b.is-old{flex-direction:column;justify-content:center;gap:3px;min-height:50px;border-radius:14px;font-size:12px;}
+}
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
