@@ -1,0 +1,655 @@
+{
+ "stimuli": {
+  "capsules-appendages-s1": {
+   "kind": "quantitative",
+   "title": "Tracks of swimming cells",
+   "text": "Cells are filmed as they swim in a liquid. They swim at 24 µm per second during a run. Amino acid X is a food.",
+   "invented": true,
+   "table": {
+    "caption": "Length of the runs (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Mean length of a run (s)"
+    ],
+    "rows": [
+     [
+      "Parent, no X",
+      "0.90"
+     ],
+     [
+      "Parent, swimming toward more X",
+      "1.70"
+     ],
+     [
+      "Parent, swimming toward less X",
+      "0.85"
+     ],
+     [
+      "Mutant 1, any direction",
+      "15"
+     ],
+     [
+      "Mutant 2, any direction",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "capsules-appendages-s2": {
+   "kind": "quantitative",
+   "title": "Holding on",
+   "text": "Bacteria from a bladder infection are added to human bladder cells in a dish. The dish is rinsed, and the bacteria that still hold on are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria that stay after the rinse (invented data for practice)",
+    "cols": [
+     "Bacteria",
+     "Added to the dish",
+     "Bacteria per human cell"
+    ],
+    "rows": [
+     [
+      "Parent",
+      "nothing",
+      "48"
+     ],
+     [
+      "Mutant without fimbriae",
+      "nothing",
+      "3"
+     ],
+     [
+      "Mutant without flagella",
+      "nothing",
+      "43"
+     ],
+     [
+      "Parent",
+      "the sugar mannose",
+      "5"
+     ],
+     [
+      "Parent",
+      "the sugar glucose",
+      "47"
+     ]
+    ]
+   }
+  },
+  "capsules-appendages-s3": {
+   "kind": "quantitative",
+   "title": "White blood cells at work",
+   "text": "Bacteria are mixed with human white blood cells for one hour. The table shows how many are still alive.",
+   "invented": true,
+   "table": {
+    "caption": "Survival with white blood cells (invented data for practice)",
+    "cols": [
+     "Bacteria",
+     "Alive at the start",
+     "Alive after 1 hour"
+    ],
+    "rows": [
+     [
+      "Parent with a capsule",
+      "5.0 × 10<sup>5</sup>",
+      "4.1 × 10<sup>5</sup>"
+     ],
+     [
+      "Mutant without a capsule",
+      "5.0 × 10<sup>5</sup>",
+      "1.5 × 10<sup>4</sup>"
+     ],
+     [
+      "Parent, capsule removed by an enzyme",
+      "5.0 × 10<sup>5</sup>",
+      "2.0 × 10<sup>4</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-capsules-appendages-1",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which structure does a bacterium turn like a propeller?",
+   "options": [
+    "Its capsule",
+    "Its fimbriae",
+    "Its flagellum",
+    "Its teichoic acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A flagellum does not beat or bend by itself. It rotates.",
+    "options": [
+     "That is a coat. It does not move.",
+     "They hold on to surfaces and do not turn.",
+     "Right: a motor in the envelope turns the thread.",
+     "They are part of a gram-positive wall."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-2",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far does a parent cell travel in a mean run toward more X, in µm?",
+   "stimulus": "capsules-appendages-s1",
+   "why": {
+    "correct": "$24 \\times 1.70 = 41$ µm, about 20 times its own length."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      1.7
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        1.7
+       ]
+      },
+      "why": "You divided. Distance is speed times time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-3",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the parent end up where there is more X?",
+   "stimulus": "capsules-appendages-s1",
+   "options": [
+    "It steers straight toward the source of X",
+    "It turns less often while X increases",
+    "It swims faster while X is increasing",
+    "It swims in circles around the source of X"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell this small cannot compare its two ends well. It compares now with a moment ago.",
+    "options": [
+     "After each tumble it heads off in a random direction.",
+     "Right: runs in a good direction last twice as long, so the random steps add up to a drift.",
+     "The speed is the same in every run.",
+     "Runs are nearly straight, and nothing here shows circles."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-4",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant 1 hardly ever tumbles. What happens when a capillary with X is held into its liquid?",
+   "stimulus": "capsules-appendages-s1",
+   "options": [
+    "It gathers there faster than the parent",
+    "It stays in one place and spins",
+    "It swims away from X in a straight line",
+    "It gathers there less than the parent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turning at random looks useless, and it is what makes the search work.",
+    "options": [
+     "It cannot change direction when it swims the wrong way.",
+     "That describes a cell that tumbles all the time.",
+     "It does not sense X in any useful way, neither toward nor away.",
+     "Right: without tumbles it cannot try a new direction."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-5",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mutant 2 tumbles nearly all the time. How does it spread from the center of a soft plate?",
+   "stimulus": "capsules-appendages-s1",
+   "options": [
+    "Far less than the parent does",
+    "Farther than the parent does",
+    "In one straight line outward",
+    "As fast as the parent does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both extremes fail: never turning, and always turning.",
+    "options": [
+     "Right: a run of 0.10 s covers 2.4 µm, and then it turns again.",
+     "More tumbles mean shorter runs and less ground covered.",
+     "It changes direction all the time.",
+     "Speed in a run is equal, but the runs are nine times shorter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-6",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the binding depends on fimbriae?",
+   "stimulus": "capsules-appendages-s2",
+   "why": {
+    "correct": "Without fimbriae it falls from 48 to 3: $\\frac{45}{48} = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        48,
+        3
+       ]
+      },
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        48
+       ]
+      },
+      "why": "That is the binding that is left without fimbriae."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-7",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two rows with sugar suggest?",
+   "stimulus": "capsules-appendages-s2",
+   "options": [
+    "Any sugar feeds the bacteria, so they let go",
+    "Mannose dissolves the fimbriae of the bacteria",
+    "The fimbriae hold on to mannose on human cells",
+    "Glucose is the sugar that the fimbriae hold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A free copy of the target blocks the grip. The control with glucose shows that not just any sugar does it.",
+    "options": [
+     "Glucose is a food too, and it changes nothing.",
+     "Nothing shows that. It could simply fill the binding site.",
+     "Right: free mannose fills the tips of the fimbriae, so they cannot grip the mannose on the cell surface.",
+     "Then free glucose would have blocked the binding."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-8",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a dish, the mutant without flagella holds on nearly as well as the parent. Why might it still do worse in a real bladder infection?",
+   "stimulus": "capsules-appendages-s2",
+   "options": [
+    "It cannot swim up to the bladder",
+    "It fails to make a wall without flagella",
+    "It has lost its fimbriae as well",
+    "It would be washed out of the dish"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An experiment tests the step it contains. This one leaves out the way to the cells.",
+    "options": [
+     "Right: in the dish the bacteria were put on the cells. In the body they have to get there.",
+     "The two are built separately.",
+     "Then its count in the dish would be near 3.",
+     "It held on well in the dish, with 43 per cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-9",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bacteria with a capsule survive the hour?",
+   "stimulus": "capsules-appendages-s3",
+   "why": {
+    "correct": "$\\frac{4.1 \\times 10^5}{5.0 \\times 10^5} = 82\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      410000.0,
+      500000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the percent that was killed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-10",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for how many times better the parent with a capsule survives than the mutant. Then give the number.",
+   "stimulus": "capsules-appendages-s3",
+   "why": {
+    "correct": "$\\frac{0.82}{0.030} = 27$ times."
+   },
+   "setup": {
+    "answer": "(4.1e5/5.0e5) / (1.5e4/5.0e5)",
+    "mistakes": [
+     {
+      "expr": "(1.5e4/5.0e5) / (4.1e5/5.0e5)",
+      "why": "That is upside down. The parent goes on top."
+     },
+     {
+      "expr": "(4.1e5 - 1.5e4) / 5.0e5",
+      "why": "That is a difference in survival. \"How many times\" asks for a ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       410000.0,
+       15000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-11",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add to the first two?",
+   "stimulus": "capsules-appendages-s3",
+   "options": [
+    "It shows that the enzyme kills the bacteria",
+    "It shows that the capsule itself protects",
+    "It shows that the mutant has a second defect",
+    "It shows that white blood cells make the enzyme"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Removing the part in two different ways, by a mutation and by an enzyme, makes the case stronger.",
+    "options": [
+     "Nothing here tests the enzyme without white blood cells. The match with the mutant points to the capsule.",
+     "Right: these cells have all the genes of the parent. Just the coat is gone, and so is the protection.",
+     "The two rows are alike, which argues against another defect.",
+     "The enzyme was added by the experimenter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-12",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Books differ in how strictly they separate the words pili and fimbriae. Go by the function."
+   },
+   "specific": {
+    "frame": "To hold on to a surface, a cell uses many short ___. To drag itself along a surface, it may use ___ that pull back. To swim through a liquid, it turns its ___.",
+    "slots": {
+     "a": {
+      "label": "Hold on",
+      "options": [
+       "fimbriae",
+       "flagella"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are few, long and made to turn."
+      }
+     },
+     "b": {
+      "label": "Drag",
+      "options": [
+       "pili",
+       "capsules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A capsule is a coat. It cannot be pulled in."
+      }
+     },
+     "c": {
+      "label": "Swim",
+      "options": [
+       "flagella",
+       "fimbriae",
+       "teichoic acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have no motor.",
+       "2": "They are chains in the wall."
+      }
+     }
+    },
+    "model": "Many short fimbriae hold on. Some pili pull back and drag the cell along. Flagella turn and make it swim."
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-13",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clear zone surrounds each cell in India ink, and the colonies look wet and shiny. A mutant of the same species has no clear zone and gives small, dull colonies. What did the mutant lose?",
+   "options": [
+    "Its flagella",
+    "Its fimbriae",
+    "Its cell wall",
+    "Its capsule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pneumonia bacteria show this difference. Those with a capsule form smooth colonies, and those without form rough ones.",
+    "options": [
+     "They are too thin to make a clear zone in ink.",
+     "They are thin threads and do not hold back ink.",
+     "Without a wall the cells would hardly grow into colonies on a normal plate.",
+     "Right: the thick, watery coat keeps the ink away and makes colonies shiny."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-14",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where are the flagella of a spirochete, and what do they do?",
+   "options": [
+    "Around the cell, where they form one bundle",
+    "In the periplasm, where they twist the whole cell",
+    "At one end of the cell, where they push it",
+    "Inside the cytoplasm, where they stir its contents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A corkscrew does well in thick material such as mucus, where a propeller slips.",
+    "options": [
+     "That is how <i>E. coli</i> swims.",
+     "Right: they form axial filaments under the outer membrane, and the cell turns like a corkscrew.",
+     "That is how <i>Vibrio cholerae</i> swims.",
+     "Flagella start in the envelope and do not reach into the cytoplasm."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-15",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about bacterial flagella are right? Select all that apply.",
+   "options": [
+    "They beat back and forth like a whip",
+    "Each one is a thin tail covered by the cell membrane",
+    "Their motor is driven directly by ATP",
+    "They grow at the tip, far from the cell"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The word flagellum is used for two quite different machines, one in bacteria and one in eukaryotes.",
+    "options": [
+     "Not right: they rotate. The flagella of sperm cells beat.",
+     "Not right: that describes eukaryotic flagella. The bacterial thread is bare protein.",
+     "Not right: a flow of protons or sodium ions through the motor turns it.",
+     "Right: the protein units travel through the hollow thread and join at its end."
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-16",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell 2.0 µm long swims 30 µm in one second. How many of its own lengths is that?",
+   "why": {
+    "correct": "$\\frac{30}{2.0} = 15$ body lengths each second. For a person of 1.8 m that would be 27 m per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You multiplied. Ask how many lengths of 2.0 µm fit into 30 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-capsules-appendages-17",
+   "unit": "prokaryotic-cells",
+   "topic": "capsules-appendages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About 1,000 protons flow through one motor for each turn. A cell has 5 motors that each turn 120 times per second. How many protons enter through them in one second? You may type it as 6e5.",
+   "why": {
+    "correct": "$1000 \\times 5 \\times 120 = 6.0 \\times 10^5$ protons. The cell must pump as many back out to keep swimming."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      5,
+      120
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        120
+       ]
+      },
+      "why": "That is for one motor. The cell has 5."
+     }
+    ]
+   }
+  }
+ ]
+}
