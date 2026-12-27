@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "archaeal-cells-s1": {
+   "kind": "quantitative",
+   "title": "Three lipid types",
+   "text": "Three microbes from a hot spring are compared. The table shows how much of a tracer dye leaks out of their membranes in one hour at 85 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Leakage at 85 °C (invented data for practice)",
+    "cols": [
+     "Microbe",
+     "Membrane",
+     "Dye lost (%)"
+    ],
+    "rows": [
+     [
+      "A",
+      "ester lipids, two layers",
+      "71"
+     ],
+     [
+      "B",
+      "ether lipids, two layers",
+      "24"
+     ],
+     [
+      "C",
+      "ether lipids, one layer",
+      "3"
+     ]
+    ]
+   }
+  },
+  "archaeal-cells-s2": {
+   "kind": "quantitative",
+   "title": "Four treatments",
+   "text": "Four microbes are grown and then given one of four treatments. A plus means that growth stopped.",
+   "invented": true,
+   "table": {
+    "caption": "Growth stopped (+) or not (−) (invented data for practice)",
+    "cols": [
+     "Microbe",
+     "Penicillin",
+     "Lysozyme",
+     "A drug that blocks bacterial ribosomes",
+     "Heat, 95 °C for 1 hour"
+    ],
+    "rows": [
+     [
+      "<i>E. coli</i>",
+      "+",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "<i>Bacillus</i>, growing cells",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "Archaeon D",
+      "−",
+      "−",
+      "−",
+      "−"
+     ],
+     [
+      "Archaeon E",
+      "−",
+      "−",
+      "−",
+      "+"
+     ]
+    ]
+   }
+  },
+  "archaeal-cells-s3": {
+   "kind": "quantitative",
+   "title": "Methane in a cow",
+   "text": "A cow eats plants, and microbes in its rumen break them down. Methanogens there make methane from hydrogen and carbon dioxide: 4 H<sub>2</sub> + CO<sub>2</sub> gives CH<sub>4</sub> + 2 H<sub>2</sub>O. One cow releases about 110 kg of methane a year.",
+   "invented": true,
+   "table": {
+    "caption": "One cow in a year (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Methane from one cow",
+      "110 kg per year"
+     ],
+     [
+      "Mass of 1 mol of methane",
+      "16 g"
+     ],
+     [
+      "Hydrogen used for each methane",
+      "4 mol"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-archaeal-cells-1",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do the membrane lipids of archaea differ from ours?",
+   "options": [
+    "Ether bonds join their chains to glycerol",
+    "They hold no glycerol",
+    "Their chains are made of sugars and not of carbon",
+    "They form a wall instead of a membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ether bonds and branched chains are two of the oldest clues that archaea are a group of their own.",
+    "options": [
+     "Right: an ether bond holds up better in heat and acid than the ester bond in our lipids.",
+     "Glycerol is there. The bond to it is the difference.",
+     "The chains are hydrocarbons, as ours are.",
+     "They form a membrane. Walls are made of other material."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-2",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results suggest about the two changes?",
+   "stimulus": "archaeal-cells-s1",
+   "options": [
+    "The ether bonds explain the whole difference",
+    "Each change makes the membrane tighter",
+    "The number of layers explains the whole difference",
+    "Neither change affects leakage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read down the column and change one thing at a time.",
+    "options": [
+     "Going from two layers to one lowers the loss from 24% to 3%, so that helps too.",
+     "Right: ether bonds cut the loss from 71% to 24%, and a single layer cuts it to 3%.",
+     "The first two microbes have the same number of layers and differ threefold.",
+     "The three values run from 71% down to 3%."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-3",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a membrane of one layer hold together so well in heat?",
+   "stimulus": "archaeal-cells-s1",
+   "options": [
+    "It is thicker than a membrane of two layers",
+    "It is made of protein instead of lipid",
+    "Its halves stay joined",
+    "It has no water on either side of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One long molecule across the whole width is a strong design.",
+    "options": [
+     "It is about as thick, or thinner. Thickness is not the point.",
+     "It is made of lipids whose chains reach across.",
+     "Right: in a membrane of two layers, heat can pull the halves apart. Here each molecule is anchored on both sides.",
+     "Water is on both sides of any cell membrane."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-4",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more dye does microbe A lose than microbe C?",
+   "stimulus": "archaeal-cells-s1",
+   "why": {
+    "correct": "$\\frac{71}{3} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      71,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "That is the difference in points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-5",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The three microbes are compared again at 60 °C, where microbe A loses 14%. Suppose that each feature helps by the same factor as at 85 °C. Write the setup for the loss of microbe C at 60 °C, in percent. Then give the number.",
+   "stimulus": "archaeal-cells-s1",
+   "why": {
+    "correct": "Ether bonds cut the loss to $\\frac{24}{71}$ of what it was, and a single layer to $\\frac{3}{24}$ of that: $14 \\times 0.338 \\times 0.125 = 0.59\\%$."
+   },
+   "setup": {
+    "answer": "14 * (24/71) * (3/24)",
+    "mistakes": [
+     {
+      "expr": "14 * (24/71)",
+      "why": "That is microbe B. Apply the second factor as well."
+     },
+     {
+      "expr": "14 * (71/24) * (24/3)",
+      "why": "Those are upside down. Each change lowers the loss."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       14,
+       {
+        "fn": "div",
+        "args": [
+         24,
+         71
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         3,
+         24
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-6",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do penicillin and lysozyme leave both archaea untouched?",
+   "stimulus": "archaeal-cells-s2",
+   "options": [
+    "Archaea have no wall of any kind",
+    "Archaea break both of them down with enzymes",
+    "Archaea grow too slowly to be affected",
+    "Their walls are not made of peptidoglycan"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A drug needs its target to be present. S-layers and pseudomurein are not that target.",
+    "options": [
+     "Most have a wall. It is made of other material.",
+     "Nothing here points to that, and it would be a different mechanism for each.",
+     "Many archaea grow quickly in good conditions.",
+     "Right: both act on peptidoglycan, which archaea do not make."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-7",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drug blocks bacterial ribosomes and not archaeal ones, although both are 70S. What does that suggest?",
+   "stimulus": "archaeal-cells-s2",
+   "options": [
+    "Archaeal ribosomes are the same size as ours",
+    "The two 70S ribosomes differ in detail",
+    "Archaea make no protein during the test",
+    "The drug fails to cross archaeal membranes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Archaea look like bacteria and work in many ways more like eukaryotes.",
+    "options": [
+     "Ours in the cytoplasm are 80S.",
+     "Right: the sites that the drug grips differ, and in several of them archaea are closer to us than to bacteria.",
+     "Then they would not grow, and they did.",
+     "That would be another explanation, and the table cannot test it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-8",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best next step to describe archaeon D more fully?",
+   "stimulus": "archaeal-cells-s2",
+   "options": [
+    "Test it at higher temperatures",
+    "Test whether penicillin works at a lower dose",
+    "Repeat the lysozyme test with more enzyme",
+    "Check whether it is a gram-positive bacterium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A result of \"no effect\" for three treatments points you toward the one that did something.",
+    "options": [
+     "Right: it survived 95 °C, so the question is how far it goes.",
+     "It has no target for penicillin at any dose.",
+     "There is no peptidoglycan for it to cut.",
+     "Its lack of peptidoglycan already argues against that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-9",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mol of methane does one cow release in a year? You may type it as 6.9e3.",
+   "stimulus": "archaeal-cells-s3",
+   "why": {
+    "correct": "110 kg is 110,000 g, and $\\frac{110000}{16} = 6875$ mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110000,
+      16
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        16
+       ]
+      },
+      "why": "That is in kg. Turn 110 kg into 110,000 g first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-10",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mol of hydrogen gas do the methanogens use in that year? You may type it as 2.8e4.",
+   "stimulus": "archaeal-cells-s3",
+   "why": {
+    "correct": "Each methane takes 4 hydrogen: $4 \\times 6875 = 27{,}500$ mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        110000,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          110000,
+          16
+         ]
+        },
+        4
+       ]
+      },
+      "why": "You divided by 4. Four hydrogen go into one methane, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-11",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Methanogens keep the hydrogen in the rumen very low. Why does that help the other microbes there?",
+   "stimulus": "archaeal-cells-s3",
+   "options": [
+    "Hydrogen is a poison for bacterial cells",
+    "Low hydrogen keeps the rumen warm",
+    "Reactions that make hydrogen run better",
+    "Hydrogen would feed the plants in the rumen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The methanogens are paid in hydrogen, and the others are paid by being rid of it.",
+    "options": [
+     "It is not a poison. It is a product that piles up.",
+     "Temperature comes from the animal.",
+     "Right: a reaction slows as its product builds up. Removing it keeps the breakdown of plant material going.",
+     "There are no living plants in a rumen, only plant material."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-12",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A feed additive cuts a cow's methane sharply without harming it. What should researchers check before calling it a success?",
+   "stimulus": "archaeal-cells-s3",
+   "options": [
+    "Whether cows like the taste of the additive",
+    "Whether hydrogen builds up",
+    "Whether the additive makes the cow grow faster",
+    "Whether methane is made in the cow's lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove one member of a community and the others feel it. Real additives of this kind are tested in just this way.",
+    "options": [
+     "It is worth knowing, and it is not the first scientific question here.",
+     "Right: methanogens remove hydrogen, so blocking them could back up the reactions that feed the cow.",
+     "That would be a bonus, not a check on the side effects.",
+     "It comes from microbes in the rumen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-13",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of three cells.",
+   "why": {
+    "correct": "Archaea are a mixture: bacterial in size and shape, eukaryotic in how they read genes, and their own in their membranes."
+   },
+   "specific": {
+    "frame": "All three have ribosomes, but the archaeal one is ___ like a bacterium. Only the archaeon has ___ in its membrane. Peptidoglycan is found in ___.",
+    "slots": {
+     "a": {
+      "label": "Ribosome size",
+      "options": [
+       "70S",
+       "80S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the size in the cytoplasm of eukaryotes."
+      }
+     },
+     "b": {
+      "label": "Membrane",
+      "options": [
+       "ether bonds",
+       "ester bonds",
+       "no lipids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bacteria and we use those.",
+       "2": "Every cell membrane is built from lipids."
+      }
+     },
+     "c": {
+      "label": "Peptidoglycan",
+      "options": [
+       "the bacterium alone",
+       "the archaeon alone",
+       "all three"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Archaea make other wall materials.",
+       "2": "Our own cells have no wall."
+      }
+     }
+    },
+    "model": "The archaeal ribosome is 70S like a bacterium. Only the archaeon has ether bonds in its membrane, and peptidoglycan is found in the bacterium alone."
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-14",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about archaea are right? Select all that apply.",
+   "options": [
+    "Many live in ordinary places such as soil and the gut",
+    "They cause several common human diseases",
+    "Some of them make the methane in swamps and rice fields",
+    "They have a nucleus, which is why they resist antibiotics"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The early name \"archaebacteria\" and the early focus on hot springs both left wrong impressions.",
+    "options": [
+     "Right: the first ones found came from extreme places, and most known species do not.",
+     "Not right: no archaeon is established as a cause of human disease.",
+     "Right: methanogens do, and they are all archaea.",
+     "Not right: they have no nucleus. Their walls and ribosomes differ from bacterial ones."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-15",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What covers the surface of many archaea in place of a thick wall?",
+   "options": [
+    "A double layer of peptidoglycan",
+    "A layer of mycolic acids",
+    "A sheet of identical protein units",
+    "A sheet of DNA bound to the membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The S-layer gives shape and some protection, and it lets small molecules through between its units.",
+    "options": [
+     "They make no peptidoglycan.",
+     "That waxy coat belongs to mycobacteria.",
+     "Right: an S-layer, packed like tiles, which some bacteria have as well.",
+     "DNA stays in the nucleoid."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-16",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The archaellum looks like a bacterial flagellum and is built from different proteins and driven by ATP. What does that suggest?",
+   "options": [
+    "The two are the same machine with different names",
+    "The archaellum came from a bacterial flagellum",
+    "Neither one actually turns",
+    "Two machines arose that turn a thread"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The archaellum is built more like a pilus that was made to spin.",
+    "options": [
+     "Different parts and a different fuel mean different machines.",
+     "Shared ancestry would show in the proteins, and it does not.",
+     "Both turn. That is the similarity.",
+     "Right: a similar job led to similar designs along separate paths."
+    ]
+   }
+  },
+  {
+   "id": "mbi-archaeal-cells-17",
+   "unit": "prokaryotic-cells",
+   "topic": "archaeal-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The highest growth temperature yet recorded is 122 °C, for a methanogen. Water boils at 100 °C at sea level. How many degrees above that is the record?",
+   "why": {
+    "correct": "$122 - 100 = 22$ degrees. Such archaea live under pressure at the sea floor, where water stays liquid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      122,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 222,
+      "why": "You added. The question asks how far above 100 °C the record lies."
+     }
+    ]
+   }
+  }
+ ]
+}
