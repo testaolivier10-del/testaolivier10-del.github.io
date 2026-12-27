@@ -1,0 +1,72 @@
+{
+ "topic": "cell-fractionation",
+ "hook": "Two organelles in your liver cells were found without anyone seeing them first. Christian de Duve noticed that some enzymes always ended up in the same tube, and concluded that they must travel in a package nobody knew about.",
+ "prereq": [
+  {
+   "q": "About how large is an animal cell next to a ribosome?",
+   "options": [
+    "Hundreds of times wider",
+    "About twice as wide",
+    "About the same"
+   ],
+   "correct": 0,
+   "why": "A cell is 10 to 20 µm and a ribosome 25 nm. Such differences in size are what a centrifuge uses.",
+   "review": "cell-size"
+  },
+  {
+   "q": "What is the ER in a living cell?",
+   "options": [
+    "A connected network of sacs",
+    "Thousands of separate small balls",
+    "A layer outside the cell"
+   ],
+   "correct": 0,
+   "why": "Keep that in mind when you meet the small sacs that form from it in a tube.",
+   "review": "cell-types"
+  }
+ ],
+ "figure": {
+  "figure": "cell-fractionation-spins",
+  "caption": "Large parts need little force. Small parts need a lot."
+ },
+ "chain": [
+  {
+   "cause": "Cells are broken open gently, cold and in sugar solution",
+   "effect": "most organelles stay whole"
+  },
+  {
+   "cause": "The mixture is spun slowly, then faster and faster",
+   "effect": "large parts sink first and small parts last"
+  },
+  {
+   "cause": "A pellet is spun through a density gradient",
+   "effect": "organelles of similar size part by density"
+  },
+  {
+   "cause": "Marker enzymes are measured in each sample",
+   "effect": "you know which organelle is where, and how pure it is"
+  }
+ ],
+ "ideas": [
+  "Speed of sinking goes with diameter squared and with the force.",
+  "Order of pellets: nuclei, mitochondria (with lysosomes and peroxisomes), microsomes, ribosomes. The cytosol stays in the supernatant.",
+  "<b>Yield</b> = units in the sample / units at the start.",
+  "<b>Purification</b> = units per mg in the sample / units per mg at the start.",
+  "At equilibrium in a gradient, only density matters."
+ ],
+ "misconception": {
+  "wrong": "A pellet named after an organelle contains that organelle and nothing else.",
+  "right": "Every pellet is a mixture. The name tells you what it is richest in, and marker enzymes tell you how rich."
+ },
+ "check": [
+  "cel-cell-fractionation-1",
+  "cel-cell-fractionation-2",
+  "cel-cell-fractionation-3",
+  "cel-cell-fractionation-5",
+  "cel-cell-fractionation-6",
+  "cel-cell-fractionation-8",
+  "cel-cell-fractionation-10",
+  "cel-cell-fractionation-14"
+ ],
+ "summary": "To study one organelle, break cells gently and spin the mixture faster and faster. Size sorts the parts first, and density sorts them more finely. Marker enzymes keep you honest: they show where each organelle went, how much you lost and how pure the rest is."
+}

@@ -1,0 +1,845 @@
+{
+ "stimuli": {
+  "cell-fractionation-s1": {
+   "kind": "quantitative",
+   "title": "Following the parts of a liver sample",
+   "text": "A liver sample is broken open and spun three times, each time faster. Cytochrome oxidase is found in mitochondria and lactate dehydrogenase in the cytosol.",
+   "invented": true,
+   "table": {
+    "caption": "Protein and enzyme activity (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Protein (mg)",
+     "Cytochrome oxidase (units)",
+     "Lactate dehydrogenase (units)"
+    ],
+    "rows": [
+     [
+      "Homogenate",
+      "1000",
+      "2000",
+      "5000"
+     ],
+     [
+      "Pellet 1 (1,000 <i>g</i>)",
+      "200",
+      "300",
+      "250"
+     ],
+     [
+      "Pellet 2 (20,000 <i>g</i>)",
+      "160",
+      "1440",
+      "100"
+     ],
+     [
+      "Pellet 3 (100,000 <i>g</i>)",
+      "180",
+      "100",
+      "150"
+     ],
+     [
+      "Final supernatant",
+      "440",
+      "60",
+      "4400"
+     ]
+    ]
+   }
+  },
+  "cell-fractionation-s2": {
+   "kind": "quantitative",
+   "title": "A gradient that sorts by density",
+   "text": "Pellet 2 from a liver sample is spun for a long time in a sucrose gradient, until nothing moves any more. Catalase marks peroxisomes, acid phosphatase marks lysosomes, and cytochrome oxidase marks mitochondria. X is a protein nobody has placed yet.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of each at each density (invented data for practice)",
+    "cols": [
+     "Density (g/mL)",
+     "Catalase",
+     "Acid phosphatase",
+     "Cytochrome oxidase",
+     "X"
+    ],
+    "rows": [
+     [
+      "1.25",
+      "12",
+      "3",
+      "1",
+      "10"
+     ],
+     [
+      "1.23",
+      "66",
+      "14",
+      "5",
+      "64"
+     ],
+     [
+      "1.21",
+      "14",
+      "58",
+      "19",
+      "15"
+     ],
+     [
+      "1.19",
+      "5",
+      "20",
+      "65",
+      "7"
+     ],
+     [
+      "1.17",
+      "3",
+      "5",
+      "10",
+      "4"
+     ]
+    ]
+   }
+  },
+  "cell-fractionation-s3": {
+   "kind": "quantitative",
+   "title": "An enzyme that hides",
+   "text": "A fraction rich in lysosomes is tested for acid phosphatase. The test substance cannot cross membranes. Detergent dissolves membranes.",
+   "invented": true,
+   "table": {
+    "caption": "Acid phosphatase activity (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Activity (units)"
+    ],
+    "rows": [
+     [
+      "None",
+      "12"
+     ],
+     [
+      "Detergent",
+      "95"
+     ],
+     [
+      "Frozen and thawed ten times",
+      "88"
+     ],
+     [
+      "Detergent, then boiled",
+      "1"
+     ]
+    ]
+   }
+  },
+  "cell-fractionation-s4": {
+   "kind": "quantitative",
+   "title": "How long must it spin?",
+   "text": "Take particles of the same density. The speed of sinking goes with the square of the diameter and with the force (<i>g</i>).",
+   "invented": true,
+   "table": {
+    "caption": "Rounded sizes for a model (invented data for practice)",
+    "cols": [
+     "Particle",
+     "Diameter (µm)"
+    ],
+    "rows": [
+     [
+      "Nucleus",
+      "6"
+     ],
+     [
+      "Mitochondrion",
+      "1"
+     ],
+     [
+      "Microsome",
+      "0.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-fractionation-1",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main reason that nuclei reach the bottom of the tube before mitochondria do?",
+   "options": [
+    "They are larger",
+    "They hold DNA, which is attracted to the bottom of the tube",
+    "They have two membranes and mitochondria have one",
+    "They are alive for longer after the cell has been broken"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speed of sinking goes with the square of the diameter, so size matters most.",
+    "options": [
+     "Right: at the same speed, large particles sink much faster.",
+     "Nothing in the bottom of the tube attracts DNA.",
+     "Both are surrounded by two membranes.",
+     "Sinking is physics. It does not depend on being alive."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-2",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cytochrome oxidase ended up in pellet 2?",
+   "stimulus": "cell-fractionation-s1",
+   "why": {
+    "correct": "$\\frac{1440}{2000} = 72\\%$. That is the yield of mitochondria in pellet 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1440,
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1440,
+        1900
+       ]
+      },
+      "why": "Divide by the homogenate, which is what you started with."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        160,
+        1000
+       ]
+      },
+      "why": "That is the share of the protein, not of the enzyme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-3",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times purer are the mitochondria in pellet 2 than in the homogenate? Use units of cytochrome oxidase for each mg of protein.",
+   "stimulus": "cell-fractionation-s1",
+   "why": {
+    "correct": "Pellet 2 has $\\frac{1440}{160} = 9.0$ units per mg and the homogenate has 2.0. $\\frac{9.0}{2.0} = 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      {
+       "fn": "specificActivity",
+       "args": [
+        1440,
+        160
+       ]
+      },
+      {
+       "fn": "specificActivity",
+       "args": [
+        2000,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the value in pellet 2. Divide it by the value in the homogenate."
+     },
+     {
+      "value": 0.72,
+      "why": "That is the yield. Purity compares units for each mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-4",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pellet 1 should hold nuclei. Why does it contain 300 units of cytochrome oxidase?",
+   "stimulus": "cell-fractionation-s1",
+   "options": [
+    "Nuclei make a small amount of cytochrome oxidase for their own use",
+    "The enzyme changes its place when it is spun",
+    "Mitochondria are larger than nuclei, so many of them sink first",
+    "Unbroken cells and trapped mitochondria sank with the nuclei"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A first pellet is seldom pure. Washing it and spinning again helps.",
+    "options": [
+     "The enzyme belongs to mitochondria.",
+     "It sits in the inner membrane of mitochondria and stays there.",
+     "They are smaller. Most of them sank in the second spin.",
+     "Right: whole cells sink even faster than nuclei and take their mitochondria along."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-5",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about lactate dehydrogenase fits the data?",
+   "stimulus": "cell-fractionation-s1",
+   "options": [
+    "It is attached to mitochondria, since pellet 2 contains it",
+    "It is dissolved in the cytosol, since most of it never sinks",
+    "It is destroyed by the spins, since each pellet has little",
+    "It is spread evenly, since each sample has some"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add up the parts first. If they match the homogenate, you know where the enzyme is.",
+    "options": [
+     "Pellet 2 has only 2% of it, which is leftover liquid between the particles.",
+     "Right: 88% stays in the final supernatant.",
+     "The parts add up to 4900 of 5000 units, so hardly any was lost.",
+     "4400 of 5000 units are in one sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-6",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is protein X?",
+   "stimulus": "cell-fractionation-s2",
+   "options": [
+    "In mitochondria",
+    "In lysosomes",
+    "In peroxisomes",
+    "Dissolved in the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the whole pattern, not one number. X and catalase rise and fall together.",
+    "options": [
+     "Cytochrome oxidase peaks at 1.19, where only 7% of X is found.",
+     "Acid phosphatase peaks at 1.21, where X has 15%.",
+     "Right: X follows catalase at every density.",
+     "The cytosol was left behind in the supernatant before this gradient."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-7",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You take only the fraction at 1.19. What percent of the lysosomes in the sample come along with the mitochondria?",
+   "stimulus": "cell-fractionation-s2",
+   "why": {
+    "correct": "Acid phosphatase at 1.19 is 20% of the total. One gradient does not give pure mitochondria."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        3,
+        14,
+        58,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the share of the mitochondria."
+     },
+     {
+      "value": 58,
+      "why": "That is the share of the lysosomes at their own peak, 1.21."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-8",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab repeats the spin for twice as long. What happens to the bands?",
+   "stimulus": "cell-fractionation-s2",
+   "options": [
+    "They stay where they are",
+    "They sink on until they reach the bottom",
+    "They move twice as far",
+    "They swap places, because small parts catch up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a spin to equilibrium. Time matters only until the bands have arrived.",
+    "options": [
+     "Right: each part already floats at its own density, so there is no force left to move it.",
+     "That happens in plain buffer. Here the liquid below is denser than they are.",
+     "They moved only until they reached their own density.",
+     "The order depends on density, not on size."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-9",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone suggests a gene mutation that swells lysosomes with undigested fat. Fat is less dense than water. Where would the peak of acid phosphatase move?",
+   "stimulus": "cell-fractionation-s2",
+   "options": [
+    "To a higher density, because the lysosomes are larger",
+    "To a lower density, because they hold more light material",
+    "Nowhere, because the enzyme itself is the same",
+    "To the bottom, because the lysosomes are heavier"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Density is what counts at equilibrium. Loading an organelle with something light or heavy moves its band.",
+    "options": [
+     "Size changes how fast they travel, not where they stop.",
+     "Right: the average density falls, so they float higher in the tube.",
+     "You are measuring where the organelle floats. The enzyme only reports it.",
+     "Heavier is not denser. Density is mass divided by volume."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-10",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does detergent raise the activity?",
+   "stimulus": "cell-fractionation-s3",
+   "options": [
+    "Detergent is a helper molecule that the enzyme needs to do its work",
+    "Detergent makes the ribosomes in the fraction build new enzyme",
+    "Detergent keeps the enzyme cold",
+    "Detergent opens the membrane, so the enzyme and the substance can meet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two treatments with one thing in common point to that thing: a membrane around the enzyme.",
+    "options": [
+     "Freezing and thawing works almost as well, and it adds no detergent.",
+     "There are no ribosomes at work here, and freezing works too.",
+     "Temperature did not change with detergent.",
+     "Right: two different ways of breaking membranes give the same result."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-11",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the enzyme was closed off inside membranes before any treatment?",
+   "stimulus": "cell-fractionation-s3",
+   "why": {
+    "correct": "All of the enzyme gives 95 units and 12 were in reach. $\\frac{95 - 12}{95} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        12
+       ]
+      },
+      95
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        95
+       ]
+      },
+      "why": "That is the share that was in reach."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          88,
+          12
+         ]
+        },
+        88
+       ]
+      },
+      "why": "Use detergent for the total, since it frees the most."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-12",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lysosomal enzymes can break down most parts of a cell. What do these data suggest about why they do not?",
+   "stimulus": "cell-fractionation-s3",
+   "options": [
+    "The enzymes are not made until a cell is broken open",
+    "The enzymes are too weak to do any harm to the parts of a cell",
+    "A membrane keeps the enzymes away from the rest of the cell",
+    "The cytosol boils the enzymes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The acid inside lysosomes is a second safeguard: these enzymes work poorly at the pH of the cytosol.",
+    "options": [
+     "The enzyme was there all along. The treatments uncovered it.",
+     "With the membrane gone they are quite active.",
+     "Right: 87% of the activity is out of reach until the membrane breaks.",
+     "Cells are at 37 °C. Only the boiled sample lost its activity."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-13",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In this model, how many times faster does the nucleus sink than the mitochondrion at the same force?",
+   "stimulus": "cell-fractionation-s4",
+   "why": {
+    "correct": "$6^2 = 36$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Speed goes with the square of the diameter."
+     },
+     {
+      "value": 216,
+      "why": "That is the cube, which gives the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-14",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mitochondria need 15 min at 10,000 <i>g</i> to reach the bottom. How many minutes do microsomes need at 100,000 <i>g</i> in the same tube?",
+   "stimulus": "cell-fractionation-s4",
+   "why": {
+    "correct": "Microsomes are 10 times smaller, so they are 100 times slower: 1500 min at 10,000 <i>g</i>. Ten times more force cuts that to 150 min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          2
+         ]
+        }
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1500,
+      "why": "That is the time at 10,000 <i>g</i>. The force is ten times larger now."
+     },
+     {
+      "value": 15,
+      "why": "A tenth of the diameter costs a factor of 100, and ten times more force gives back only 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-15",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student goes straight to 100,000 <i>g</i> with the homogenate. What is in the pellet?",
+   "stimulus": "cell-fractionation-s4",
+   "options": [
+    "Microsomes, clean and alone",
+    "Nuclei, mitochondria and microsomes together",
+    "The cytosol",
+    "Nuclei and mitochondria, while microsomes stay above"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why the spins go from slow to fast, with a new tube each time.",
+    "options": [
+     "They need this force, but larger parts sink too.",
+     "Right: everything that sinks at a lower force sinks here as well.",
+     "Dissolved proteins stay in the supernatant.",
+     "Microsomes sink at this force if the spin is long enough."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-16",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps help to keep organelles whole while the cells are being broken? Select all that apply.",
+   "options": [
+    "Working in a sugar solution as concentrated as the cytosol",
+    "Using pure water, so that nothing disturbs the test",
+    "Keeping everything on ice",
+    "Adding detergent before the first spin"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Break the outer membrane, and be gentle with the rest: cold, buffered, and with the right amount of sugar.",
+    "options": [
+     "Right: water then neither rushes in nor drains out.",
+     "Not right: water rushes into the organelles and they burst.",
+     "Right: cold slows the enzymes that would digest the sample.",
+     "Not right: detergent dissolves the membranes you want to keep."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-17",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The force in a centrifuge, in <i>g</i>, is 1.118 × 10<sup>−5</sup> × radius (cm) × (turns per minute)<sup>2</sup>. A rotor has a radius of 8.0 cm and runs at 12,000 turns per minute. Write the setup for the force. Then give it.",
+   "why": {
+    "correct": "$1.118 \\times 10^{-5} \\times 8.0 \\times 12000^2 = 12900$ <i>g</i>."
+   },
+   "setup": {
+    "answer": "1.118*10^(-5) * 8 * 12000^2",
+    "mistakes": [
+     {
+      "expr": "1.118*10^(-5) * 8 * 12000",
+      "why": "The number of turns is squared. Doubling the speed gives four times the force."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.118e-05,
+       8,
+       {
+        "fn": "pow",
+        "args": [
+         12000,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-18",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two ways to spin. Complete the statement.",
+   "why": {
+    "correct": "Rough sort first, fine sort second."
+   },
+   "specific": {
+    "frame": "Differential centrifugation separates mainly by ___. A long spin in a density gradient separates by ___. You use them in this order: ___.",
+    "slots": {
+     "a": {
+      "label": "Several spins, each faster",
+      "options": [
+       "size",
+       "density"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Density plays a part, but the large differences in speed come from size."
+      }
+     },
+     "b": {
+      "label": "Long spin in a gradient",
+      "options": [
+       "density",
+       "size"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Size sets how soon a part arrives, not where it stops."
+      }
+     },
+     "c": {
+      "label": "Order",
+      "options": [
+       "several spins first, then the gradient",
+       "gradient first, then several spins"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gradient holds little material, so you start with the rough sort."
+      }
+     }
+    },
+    "model": "Differential centrifugation separates mainly by size. A long spin in a density gradient separates by density. You use them in this order: several spins first, then the gradient."
+   }
+  },
+  {
+   "id": "cel-cell-fractionation-19",
+   "unit": "cells-and-methods",
+   "topic": "cell-fractionation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a microscope show no microsomes in a living liver cell?",
+   "options": [
+    "They are too small to be seen, even with electrons",
+    "They are found in other organs, such as the pancreas, but not in the liver",
+    "They form when the ER is broken into pieces that close up",
+    "They sink to the bottom of the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even so they are useful: microsomes with ribosomes on them can still make and take up proteins in a tube.",
+    "options": [
+     "At about 100 nm they would be easy to see in an electron micrograph.",
+     "Liver is a rich source of microsomes once it has been broken open.",
+     "Right: they come from the method. In the cell the ER is one connected network.",
+     "Nothing in a cell is spun at 100,000 <i>g</i>."
+    ]
+   }
+  }
+ ]
+}
