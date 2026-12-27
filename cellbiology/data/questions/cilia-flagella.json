@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "cilia-flagella-s1": {
+   "kind": "quantitative",
+   "title": "Cilia taken apart",
+   "text": "Axonemes 10 µm long are cut off cells and stripped of their membrane. A brief treatment with a protein-cutting enzyme destroys the links between neighboring pairs of microtubules. High salt removes the dynein arms.",
+   "invented": true,
+   "table": {
+    "caption": "What each part does (invented data for practice)",
+    "cols": [
+     "Axonemes",
+     "ATP",
+     "What is seen",
+     "Length after (µm)"
+    ],
+    "rows": [
+     [
+      "Whole",
+      "no",
+      "straight and still",
+      "10"
+     ],
+     [
+      "Whole",
+      "yes",
+      "bend back and forth",
+      "10"
+     ],
+     [
+      "Links cut",
+      "no",
+      "straight and still",
+      "10"
+     ],
+     [
+      "Links cut",
+      "yes",
+      "pairs slide out past each other",
+      "36"
+     ],
+     [
+      "Links cut, arms removed",
+      "yes",
+      "straight and still",
+      "10"
+     ],
+     [
+      "Links cut, arms removed, dynein added back",
+      "yes",
+      "pairs slide out again",
+      "31"
+     ]
+    ]
+   }
+  },
+  "cilia-flagella-s2": {
+   "kind": "quantitative",
+   "title": "Growing a new flagellum",
+   "text": "A green alga is shaken so that it drops its two flagella, each 12 µm long. It grows new ones. Cycloheximide stops protein synthesis. The mutant has a kinesin that stops working in the warm.",
+   "invented": true,
+   "table": {
+    "caption": "Length of the new flagella (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Untreated (µm)",
+     "With cycloheximide (µm)",
+     "Kinesin mutant, warm (µm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "15",
+      "4.5",
+      "3.3",
+      "0.2"
+     ],
+     [
+      "30",
+      "7.5",
+      "5.0",
+      "0.3"
+     ],
+     [
+      "60",
+      "10.5",
+      "6.0",
+      "0.3"
+     ],
+     [
+      "120",
+      "12.0",
+      "6.0",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "cilia-flagella-s3": {
+   "kind": "quantitative",
+   "title": "Four people",
+   "text": "Doctors examine people with signs of a cilia problem.",
+   "invented": true,
+   "table": {
+    "caption": "Findings (invented data for practice)",
+    "cols": [
+     "Person",
+     "Airway cilia",
+     "Electron microscope",
+     "Heart"
+    ],
+    "rows": [
+     [
+      "1",
+      "still",
+      "dynein arms missing",
+      "on the right"
+     ],
+     [
+      "2",
+      "still",
+      "dynein arms missing",
+      "on the left"
+     ],
+     [
+      "3",
+      "stiff, weak beat",
+      "center pair missing",
+      "on the left"
+     ],
+     [
+      "4",
+      "beat well",
+      "9 + 2 looks as expected; a protein for traffic into primary cilia is changed",
+      "on the left"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cilia-flagella-1",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by a \"9 + 2\" axoneme?",
+   "options": [
+    "Nine cilia with two basal bodies on each cell",
+    "Nine single microtubules in a ring around two pairs",
+    "Nine pairs of microtubules around two single ones",
+    "Nine dynein arms on each of two microtubules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most primary cilia are \"9 + 0\": the ring without the center.",
+    "options": [
+     "The numbers describe the inside of one cilium.",
+     "It is the other way round: the outer ones are pairs.",
+     "Right: this is the core of most cilia that beat.",
+     "Arms sit all along the outer pairs, many more than nine."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-2",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the job of the links between the pairs?",
+   "stimulus": "cilia-flagella-s1",
+   "options": [
+    "They turn sliding into bending",
+    "They turn ATP into movement",
+    "They hold the dynein arms in place",
+    "They stop the axoneme from moving"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If two strips are held together and one pushes along the other, the pair has to bend.",
+    "options": [
+     "Right: with links the axoneme bends, and without them the pairs slide apart.",
+     "Movement goes on after the links are cut, so something else uses the ATP.",
+     "The pairs still slide after the links are cut, so the arms are there and at work.",
+     "The whole axoneme has its links, and it bends."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-3",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows that dynein makes the pairs slide?",
+   "stimulus": "cilia-flagella-s1",
+   "options": [
+    "Whole axonemes with ATP against whole axonemes without ATP",
+    "Links cut with ATP against whole axonemes with ATP",
+    "Links cut without ATP against links cut and arms removed with ATP",
+    "Links cut, arms removed, with dynein added back or not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take it away and the function goes. Put it back and the function returns.",
+    "options": [
+     "This shows that ATP is needed. It does not say what uses it.",
+     "This shows what the links do.",
+     "Two things differ, the ATP and the arms, so it cannot settle the question.",
+     "Right: the same axonemes slide once dynein is put back."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-4",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times longer did the axonemes with cut links become after ATP was added?",
+   "stimulus": "cilia-flagella-s1",
+   "why": {
+    "correct": "$\\frac{36}{10} = 3.6$ times. The microtubules did not grow. They moved past each other."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36,
+        10
+       ]
+      },
+      "why": "That is the gain in µm. Divide the new length by the old one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-5",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whole axonemes get ATP and a drug that blocks dynein. What do you expect?",
+   "stimulus": "cilia-flagella-s1",
+   "options": [
+    "They slide apart, because the drug frees the pairs from each other",
+    "They stay straight and still, like axonemes without ATP",
+    "They bend to one side and then back, but more slowly than before",
+    "They grow longer, because the ATP is used for adding tubulin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two ways to the same result: remove the fuel or stop the engine.",
+    "options": [
+     "The links are still there, so the pairs are held together.",
+     "Right: without working dynein, ATP has no way to cause movement.",
+     "Bending comes from dynein. If it is blocked, there is nothing to slow down.",
+     "Tubulin uses GTP, and there is no free tubulin in this test."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-6",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast do untreated flagella grow in the first 15 minutes, in µm per minute?",
+   "stimulus": "cilia-flagella-s2",
+   "why": {
+    "correct": "$\\frac{4.5}{15} = 0.30$ µm per minute. Later the growth slows as the flagellum nears its full length."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.5,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "µm/min",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        120
+       ]
+      },
+      "why": "That is the average over two hours, most of which is slow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-7",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the column with cycloheximide suggest?",
+   "stimulus": "cilia-flagella-s2",
+   "options": [
+    "Flagella are built without the use of any protein by the cell",
+    "The cell keeps enough finished parts for about half a flagellum",
+    "Cycloheximide stops the transport of parts to the tip",
+    "Growth from the store is faster than growth with new protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blocking synthesis is a way to see how much was in store.",
+    "options": [
+     "Cycloheximide stops new protein. It does not remove protein made before.",
+     "Right: with no new protein, growth stops at 6 of 12 µm.",
+     "Then the column would look like the mutant, stuck near zero.",
+     "It is a little slower from the start and stops early."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-8",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before you blame the kinesin for the missing flagella, which controls do you need?",
+   "stimulus": "cilia-flagella-s2",
+   "options": [
+    "The mutant in the cool, and normal cells in the warm",
+    "The mutant with cycloheximide, and normal cells with cycloheximide",
+    "Normal cells in the cool, and normal cells left with their old flagella",
+    "The mutant in the warm a second time, with more cells counted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things changed at once, the gene and the temperature. Each needs its own control.",
+    "options": [
+     "Right: the first shows that the mutant can build flagella, and the second that warmth alone does not stop them.",
+     "That tests stored protein, and it leaves the question of temperature open.",
+     "Neither of these looks at the mutant.",
+     "Repeating makes the number surer. It does not test the warmth."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-9",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Persons 1 and 2 have the same defect. Why is the heart of only one of them on the right?",
+   "stimulus": "cilia-flagella-s3",
+   "options": [
+    "Person 1 probably has a second defect in a gene for the heart",
+    "Person 2 has some cilia that beat, and they were missed",
+    "Without beating cilia in the early embryo, the side is left to chance",
+    "The heart moves to the right when the airways are infected"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About half of the people with still cilia have their organs mirrored. That is what a coin toss would give.",
+    "options": [
+     "One cause is enough to explain both.",
+     "Nothing in the table suggests this.",
+     "Right: a small group of beating cilia sets a flow that tells left from right.",
+     "The side of the heart is set in the embryo, long before any infection."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-10",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mirrored organs are not seen in people whose cilia lack only the center pair, such as person 3. What is the best explanation?",
+   "stimulus": "cilia-flagella-s3",
+   "options": [
+    "The center pair is found in the heart and in no other organ",
+    "The center pair is needed for the heart to form in the embryo",
+    "People without a center pair have cilia that beat as well as others",
+    "The cilia that set left and right have no center pair to begin with"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Structure explains the symptoms: airway cilia are 9 + 2, and the cilia in question are 9 + 0.",
+    "options": [
+     "The table is about airway cilia, which normally have a center pair.",
+     "Person 3 has a heart, and it is on the usual side.",
+     "Their airway cilia have a weak beat.",
+     "Right: they are 9 + 0 and still beat, so they lose nothing."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-11",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a group of 46 people born with still cilia, how many would you expect to have mirrored organs?",
+   "stimulus": "cilia-flagella-s3",
+   "why": {
+    "correct": "Left or right is a coin toss here: $46 \\times \\frac{1}{2} = 23$. A real group may differ by a few."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      46,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "Without the flow the side is random. It is not reversed each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-12",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person 4 has beating cilia, and yet has kidney and eye problems. What fits best?",
+   "stimulus": "cilia-flagella-s3",
+   "options": [
+    "The airway cilia beat too fast and damage the kidney",
+    "The sensing cilia in the kidney and the eye do not work",
+    "The dynein arms in the kidney are missing as in person 1",
+    "The basal bodies have taken the place of the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cilia do two jobs. Airway trouble points to beating, and kidney or eye trouble points to sensing.",
+    "options": [
+     "Airway cilia are in the airways, and their beat is as expected.",
+     "Right: they depend on traffic of proteins into them, and they do not beat.",
+     "Kidney cilia sense and do not beat, so they do not need arms.",
+     "Basal bodies sit under the membrane, at the foot of each cilium."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-13",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an algal flagellum 12 µm long, cargo travels to the tip at about 2.0 µm/s and back at about 3.0 µm/s. How long is one round trip, in seconds?",
+   "why": {
+    "correct": "Out: $\\frac{12}{2.0} = 6.0$ s. Back: $\\frac{12}{3.0} = 4.0$ s. Together: 10 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        12,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        2.5
+       ]
+      },
+      "why": "You cannot average the two speeds, because the cargo spends more time on the slow part. Add the two times."
+     },
+     {
+      "value": 6,
+      "why": "That is the trip out. Add the 4 seconds for the way back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-14",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of traffic and beating.",
+   "why": {
+    "correct": "Minus ends are at the basal body and plus ends at the tip, so the usual rules for motors apply."
+   },
+   "specific": {
+    "frame": "Building parts reach the tip of a cilium with ___. The motor that brings material back is ___. The beat comes from another dynein, which is fixed to ___.",
+    "slots": {
+     "a": {
+      "label": "To the tip",
+      "options": [
+       "kinesin",
+       "myosin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Myosins walk on actin, and the core of a cilium is microtubules."
+      }
+     },
+     "b": {
+      "label": "Back",
+      "options": [
+       "dynein",
+       "kinesin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plus ends are at the tip, so going back means going toward the minus end."
+      }
+     },
+     "c": {
+      "label": "Fixed to",
+      "options": [
+       "the microtubule pairs of the axoneme",
+       "the inside of the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The beating motor sits all along the cilium."
+      }
+     }
+    },
+    "model": "Building parts reach the tip of a cilium with kinesin. The motor that brings material back is dynein. The beat comes from another dynein, which is fixed to the microtubule pairs of the axoneme."
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-15",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Count each pair as two microtubules. How many microtubules would you see in a cross section of a 9 + 2 cilium?",
+   "why": {
+    "correct": "Nine pairs make $9 \\times 2 = 18$, and the two single ones in the center make 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That counts each pair as one. A pair has two microtubules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-16",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Algae that have just dropped their flagella are put into colchicine, which binds free tubulin and stops it from assembling. What happens?",
+   "options": [
+    "New flagella grow twice as fast, because more tubulin is free",
+    "New flagella grow to full length but have no dynein arms",
+    "New flagella grow from the tip of the old ones as usual",
+    "No new flagella grow, because the core cannot be built"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The finished axoneme is very stable, and growing a new one still depends on free tubulin.",
+    "options": [
+     "The free tubulin is held by the drug and cannot join.",
+     "The arms need a microtubule core to sit on, and no core is built.",
+     "The old flagella are gone, and new ones need fresh microtubules.",
+     "Right: the axoneme is made of microtubules, so it needs tubulin that can assemble."
+    ]
+   }
+  },
+  {
+   "id": "cel-cilia-flagella-17",
+   "unit": "cytoskeleton",
+   "topic": "cilia-flagella",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the flagellum of a sperm differ from the flagellum of a bacterium? Select all that apply.",
+   "options": [
+    "The sperm flagellum has no membrane, and the bacterial one does",
+    "The sperm flagellum bends along its length, and the bacterial one turns like a propeller",
+    "The sperm flagellum is built from flagellin, and the bacterial one from tubulin",
+    "The sperm flagellum runs on ATP, and the bacterial one on ions flowing into the cell"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The same name was given before anyone knew the structures.",
+    "options": [
+     "Not right: the sperm flagellum lies inside the cell membrane. The bacterial filament is bare in most species.",
+     "Right: one is full of motors, and the other is turned by a motor at its foot.",
+     "Not right: it is the reverse.",
+     "Right: most bacterial motors use a flow of protons, and some use sodium ions."
+    ]
+   }
+  }
+ ]
+}
