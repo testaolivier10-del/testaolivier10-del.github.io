@@ -1,0 +1,152 @@
+{
+ "id": "frq-gluconeogenesis-drug-and-glycerol",
+ "type": "problem",
+ "points": 8,
+ "title": "A drug that blocks part of gluconeogenesis",
+ "units": [
+  "glucose-metabolism"
+ ],
+ "topics": [
+  "gluconeogenesis",
+  "glycolysis-preparatory",
+  "other-sugars"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Liver cells, three fuels and a drug",
+  "invented": true,
+  "text": "Liver cells from a fasted animal are given one fuel at a time, with or without drug M. The table gives the glucose they release.",
+  "table": {
+   "caption": "Glucose released (nmol per million cells each hour) (invented data for practice)",
+   "cols": [
+    "Fuel",
+    "No drug",
+    "Drug M"
+   ],
+   "rows": [
+    [
+     "Lactate",
+     "48",
+     "3"
+    ],
+    [
+     "Glycerol",
+     "36",
+     "35"
+    ],
+    [
+     "Fructose",
+     "71",
+     "70"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which part of gluconeogenesis does drug M block? Name two enzymes it could act on, and explain how the table shows this.",
+   "rubric": [
+    {
+     "point": "It blocks the part between pyruvate and PEP: pyruvate carboxylase or PEPCK.",
+     "accept": [
+      "both enzymes named"
+     ]
+    },
+    {
+     "point": "Lactate has to pass this part, while glycerol and fructose join above it as three carbon sugars and are not affected.",
+     "accept": [
+      "lactate joins as pyruvate and the others join at DHAP or GAP"
+     ]
+    }
+   ],
+   "sample": "Drug M blocks the step from pyruvate to PEP, so it could act on pyruvate carboxylase or PEPCK. Lactate joins as pyruvate and needs both enzymes. Glycerol and fructose join as DHAP and GAP, above the block, so they still give glucose."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much ATP and GTP together would the cells spend each hour to make the 48 nmol of glucose from lactate, for each million cells?",
+   "rubric": [
+    {
+     "point": "Each glucose costs 6: two each at pyruvate carboxylase, PEPCK and phosphoglycerate kinase.",
+     "accept": [
+      "4 ATP and 2 GTP for each glucose"
+     ]
+    },
+    {
+     "point": "48 × 6 = 288 nmol each hour.",
+     "accept": [
+      "288"
+     ]
+    }
+   ],
+   "sample": "Each glucose needs two pyruvate, with 2 ATP at pyruvate carboxylase, 2 GTP at PEPCK and 2 ATP at phosphoglycerate kinase, 6 in all. $48 \\times 6 = 288$ nmol each hour.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       48,
+       6
+      ]
+     },
+     "prob": false,
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "value": 96,
+       "why": "That is the cost from glycerol, 2 for each glucose. Lactate costs 6."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Glycerol is labeled at its middle carbon. Which carbons of the new glucose carry the label? Show your reasoning.",
+   "rubric": [
+    {
+     "point": "The middle carbon of glycerol becomes the carbonyl (middle) carbon of DHAP, and after the isomerase the middle carbon of GAP.",
+     "accept": [
+      "middle carbon stays in the middle"
+     ]
+    },
+    {
+     "point": "Aldolase joins them, so the label is on C2 (from DHAP) and C5 (from GAP).",
+     "accept": [
+      "C2 and C5"
+     ]
+    }
+   ],
+   "sample": "Glycerol becomes DHAP with the label on the middle carbon. The isomerase turns some DHAP into GAP, still labeled in the middle. Aldolase joins one of each: DHAP gives C1 to C3 and GAP gives C4 to C6, so the label is on C2 and C5."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The cells are now given a lot of ethanol, which fills the cytosol with NADH. Predict what happens to the glucose made from glycerol and to the glucose made from fructose (no drug). Explain.",
+   "rubric": [
+    {
+     "point": "Glucose from glycerol falls, because glycerol 3-phosphate needs NAD<sup>+</sup> to become DHAP.",
+     "accept": [
+      "glycerol needs NAD+ on its way in"
+     ]
+    },
+    {
+     "point": "Glucose from fructose changes little, because fructose reaches DHAP and GAP with no oxidation.",
+     "accept": [
+      "no step from fructose to glucose needs NAD+"
+     ]
+    }
+   ],
+   "sample": "Glycerol is first given a phosphate and then oxidized to DHAP by an enzyme that needs NAD<sup>+</sup>. With NADH high and NAD<sup>+</sup> low, that step slows and less glucose forms. Fructose is split into DHAP and glyceraldehyde without any oxidation, so its path to glucose hardly changes."
+  }
+ ]
+}
