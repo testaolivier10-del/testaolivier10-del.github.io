@@ -1,0 +1,72 @@
+{
+ "topic": "nucleotide-metabolism",
+ "hook": "In 1948 a doctor in Boston gave children with leukemia a compound that looks like folate. For the first time, the disease went into remission in some of them, though not for long. A close relative of that compound, methotrexate, is still in use. To see why it works, follow what a dividing cell needs to copy its DNA.",
+ "prereq": [
+  {
+   "q": "Which pathway makes ribose 5-phosphate?",
+   "options": [
+    "The pentose phosphate pathway",
+    "The urea cycle",
+    "Beta oxidation"
+   ],
+   "correct": 0,
+   "why": "It is the sugar part of every nucleotide.",
+   "review": "pentose-phosphate"
+  },
+  {
+   "q": "What does serine give to tetrahydrofolate?",
+   "options": [
+    "One carbon",
+    "An amino group",
+    "A phosphate"
+   ],
+   "correct": 0,
+   "why": "This carbon is used to make thymine and purines.",
+   "review": "amino-acid-synthesis"
+  }
+ ],
+ "figure": {
+  "figure": "nucleotide-metabolism-thymine",
+  "caption": "This is the only common reaction in which folate leaves as DHF, so it has to be brought back each time."
+ },
+ "chain": [
+  {
+   "cause": "Ribose 5-phosphate is activated to PRPP",
+   "effect": "it is ready to carry a base"
+  },
+  {
+   "cause": "A purine is built on it, or a finished pyrimidine ring is joined to it",
+   "effect": "ATP, GTP, UTP and CTP can be made"
+  },
+  {
+   "cause": "Ribonucleotide reductase removes one OH",
+   "effect": "the building blocks for DNA appear"
+  },
+  {
+   "cause": "Thymidylate synthase adds a CH<sub>3</sub> to dUMP",
+   "effect": "dTMP completes the set"
+  }
+ ],
+ "ideas": [
+  "<b>Purines</b> (A, G): two rings, built on ribose. First product: IMP.",
+  "<b>Pyrimidines</b> (C, T, U): one ring, built first, then joined to PRPP.",
+  "<b>Salvage</b> joins a used base to PRPP and saves most of the ATP.",
+  "<b>DNA needs two extra steps:</b> ribonucleotide reductase and thymidylate synthase. Many cancer drugs act here.",
+  "Purines end as <b>uric acid</b>. Pyrimidines end as small compounds that dissolve easily."
+ ],
+ "misconception": {
+  "wrong": "Most of the bases in our cells come from the DNA and RNA that we eat.",
+  "right": "Little of it is used that way. Our cells build their own bases or reuse those from their own nucleotides. Most purines from food are broken down to uric acid."
+ },
+ "check": [
+  "bch-nucleotide-metabolism-1",
+  "bch-nucleotide-metabolism-3",
+  "bch-nucleotide-metabolism-4",
+  "bch-nucleotide-metabolism-5",
+  "bch-nucleotide-metabolism-6",
+  "bch-nucleotide-metabolism-8",
+  "bch-nucleotide-metabolism-9",
+  "bch-nucleotide-metabolism-13"
+ ],
+ "summary": "Cells build purines on ribose and make pyrimidine rings before adding ribose. They also salvage bases, which is much cheaper. For DNA, ribonucleotide reductase removes an OH, and thymidylate synthase makes dTMP with a folate that dihydrofolate reductase must restore. Purines are broken down to uric acid, which can form crystals."
+}

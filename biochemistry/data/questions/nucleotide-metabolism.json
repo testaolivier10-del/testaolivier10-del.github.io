@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "nucleotide-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "Where the atoms of a purine come from",
+   "text": "The ring of IMP, the first purine made, has 5 carbons and 4 nitrogens.",
+   "source": "Classic isotope tracing of purine synthesis, established in the 1940s and 1950s",
+   "table": {
+    "caption": "Sources of the ring atoms",
+    "cols": [
+     "Source",
+     "Atoms of the ring"
+    ],
+    "rows": [
+     [
+      "Glycine",
+      "C4, C5, N7"
+     ],
+     [
+      "Glutamine, side chain",
+      "N3, N9"
+     ],
+     [
+      "Aspartate",
+      "N1"
+     ],
+     [
+      "Folate with one carbon",
+      "C2, C8"
+     ],
+     [
+      "CO<sub>2</sub>",
+      "C6"
+     ]
+    ]
+   }
+  },
+  "nucleotide-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "Rescuing cells from three drugs",
+   "text": "Dividing human cells are grown for three days with a drug. Thymidine or hypoxanthine (a purine base) is added to some dishes. Cells can use both by salvage.",
+   "invented": true,
+   "table": {
+    "caption": "Growth, percent of cells without drug (invented data for practice)",
+    "cols": [
+     "Drug",
+     "No addition",
+     "+ thymidine",
+     "+ hypoxanthine",
+     "+ both"
+    ],
+    "rows": [
+     [
+      "A",
+      "5",
+      "8",
+      "10",
+      "92"
+     ],
+     [
+      "B",
+      "8",
+      "90",
+      "9",
+      "93"
+     ],
+     [
+      "C",
+      "6",
+      "10",
+      "7",
+      "12"
+     ]
+    ]
+   }
+  },
+  "nucleotide-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "Uric acid in three adults",
+   "text": "Uric acid has a molar mass of 168 g/mol and a p<i>K</i><sub>a</sub> of about 5.35. The charged form, urate, dissolves better in urine than the uncharged acid.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and urine (invented data for practice)",
+    "cols": [
+     "Person",
+     "Urate in blood (mg/dL)",
+     "Uric acid in urine (mg/day)",
+     "Urine pH"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "5.2",
+      "450",
+      "6.2"
+     ],
+     [
+      "S",
+      "9.4",
+      "330",
+      "6.0"
+     ],
+     [
+      "U",
+      "10.8",
+      "1150",
+      "5.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-nucleotide-metabolism-1",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the nitrogen in the ring comes from glutamine?",
+   "stimulus": "nucleotide-metabolism-s1",
+   "why": {
+    "correct": "The ring has N1, N3, N7 and N9. Glutamine gives N3 and N9: $\\frac{2}{4} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "That divides by all 9 atoms of the ring. The question asks about its 4 nitrogens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-2",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "GMP is made from IMP by adding an NH<sub>2</sub> group from the side chain of glutamine. A cell is given glutamine with <sup>15</sup>N in the side chain only. Counting only what glutamine gives directly, how many labeled nitrogens can the guanine base have?",
+   "stimulus": "nucleotide-metabolism-s1",
+   "why": {
+    "correct": "N3 and N9 of the ring, plus the new NH<sub>2</sub>: 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the ring of IMP. GMP gets one more nitrogen from glutamine."
+     },
+     {
+      "value": 5,
+      "why": "Guanine has 5 nitrogens, but one comes from aspartate and one from glycine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-3",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells are short of folate. Which atoms of the purine ring are hardest to supply?",
+   "stimulus": "nucleotide-metabolism-s1",
+   "options": [
+    "N3 and N9",
+    "C4 and C5",
+    "C2 and C8",
+    "N1 and C6"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Folate is needed twice for each purine, and once more to make thymine.",
+    "options": [
+     "These come from glutamine.",
+     "These come from glycine.",
+     "Right: both arrive as one-carbon groups on folate.",
+     "These come from aspartate and CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-4",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which enzyme does drug A most likely block?",
+   "stimulus": "nucleotide-metabolism-s2",
+   "options": [
+    "Dihydrofolate reductase",
+    "Thymidylate synthase",
+    "Ribonucleotide reductase",
+    "Xanthine oxidase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read what the cells need to grow again. That is what the drug took away.",
+    "options": [
+     "Right: without usable folate, cells lack both thymine and purines, so they need both additions.",
+     "Then thymidine alone would be enough, as with drug B.",
+     "Then adding both would not be enough, as with drug C.",
+     "That enzyme breaks purines down. Blocking it does not stop growth."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-5",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step does drug B block?",
+   "stimulus": "nucleotide-metabolism-s2",
+   "options": [
+    "IMP to AMP",
+    "CTP to dCTP",
+    "Orotic acid to UMP",
+    "dUMP to dTMP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only thymidine is needed, so only the making of dTMP has stopped.",
+    "options": [
+     "Then a purine would help, and thymidine would not.",
+     "Then thymidine alone would not be enough.",
+     "Then cells would need uridine, for RNA as well as DNA.",
+     "Right: thymidine supplies dTMP by salvage and goes around the block."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-6",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do neither thymidine nor hypoxanthine rescue cells from drug C?",
+   "stimulus": "nucleotide-metabolism-s2",
+   "options": [
+    "Drug C breaks both of them down in the dish",
+    "Cells lack the other deoxynucleotides too",
+    "Drug C blocks the salvage of hypoxanthine",
+    "Cells have used up their glutamine by day three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One enzyme makes the deoxy form of all four building blocks. Supplying one or two does not replace it.",
+    "options": [
+     "With drug A the same additions work, and nothing suggests that drug C attacks them.",
+     "Right: if ribonucleotide reductase is blocked, dATP, dGTP and dCTP run out as well.",
+     "Then thymidine and the cell's own purines should still help.",
+     "The other cells grow in the same medium."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-7",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Cells that lack the salvage enzyme HGPRT are given drug A with both additions. What happens?",
+   "stimulus": "nucleotide-metabolism-s2",
+   "options": [
+    "They grow well, because thymidine is enough",
+    "They grow well, because hypoxanthine enters DNA directly",
+    "They stop growing, because hypoxanthine is not used",
+    "They stop growing, because thymidine is not used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two routes lead to purines. Close both, and the cell cannot divide. This is used to select cells in the lab.",
+    "options": [
+     "Drug A stops purine synthesis too.",
+     "A base has to become a nucleotide first, and that is the step they lack.",
+     "Right: drug A has closed the building path, and the missing enzyme closes the other.",
+     "Thymidine is salvaged by a different enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-8",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the urate concentration in the blood of person S, in µM? (1 dL is 0.1 L.)",
+   "stimulus": "nucleotide-metabolism-s3",
+   "why": {
+    "correct": "$9.4$ mg/dL is 94 mg/L. $\\frac{94}{168} = 0.560$ mmol/L, which is 560 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.4,
+          10
+         ]
+        },
+        168
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          9.4,
+          168
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That uses mg per dL as if it were mg per L. Multiply by 10 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-9",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the high urate of person S?",
+   "stimulus": "nucleotide-metabolism-s3",
+   "options": [
+    "The body makes too much of it",
+    "The kidneys remove too little",
+    "The diet has too little purine",
+    "Xanthine oxidase is missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare input with output. This is the more common cause of high urate.",
+    "options": [
+     "Then the urine would hold more than usual, as in person U.",
+     "Right: the blood level is high while the daily amount in urine is low.",
+     "That would lower urate.",
+     "Then urate would be very low."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-10",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person U takes a drug that blocks xanthine oxidase. What happens to the compounds in the urine?",
+   "stimulus": "nucleotide-metabolism-s3",
+   "options": [
+    "Uric acid rises, and hypoxanthine falls",
+    "Uric acid falls, and urea rises to replace it",
+    "Uric acid falls, and nothing takes its place",
+    "Uric acid falls, and its precursors rise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A blocked step lowers its product and raises its substrates.",
+    "options": [
+     "The enzyme makes uric acid, so uric acid falls.",
+     "Purine nitrogen does not become urea in humans.",
+     "The purines still have to leave the body in some form.",
+     "Right: hypoxanthine and xanthine are the substrates of the enzyme. With the load split over three compounds, each one stays lower."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-11",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the uric acid in the urine of person U is in the uncharged form?",
+   "stimulus": "nucleotide-metabolism-s3",
+   "why": {
+    "correct": "The ratio of charged to uncharged is $10^{5.0 - 5.35} = 0.447$. The uncharged share is $\\frac{1}{1.447} = 69\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionAcid",
+       "args": [
+        5.0,
+        5.35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionBase",
+         "args": [
+          5.0,
+          5.35
+         ]
+        }
+       ]
+      },
+      "why": "That is the charged form, urate. The question asks for the uncharged acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-12",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of making CTP in order.",
+   "options": [
+    "Glutamine and bicarbonate make carbamoyl phosphate in the cytosol",
+    "Aspartate joins it, and the ring closes",
+    "Orotic acid is made",
+    "PRPP adds ribose and phosphate, which leads to UMP",
+    "UTP takes an amino group from glutamine to become CTP"
+   ],
+   "why": {
+    "correct": "For pyrimidines the ring is built first and joined to ribose afterward."
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-13",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does ribonucleotide reductase remove?",
+   "options": [
+    "The OH on carbon 2 of ribose",
+    "The OH on carbon 3 of ribose",
+    "The phosphate on carbon 5 of ribose",
+    "The amino group of the base"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Deoxy\" means that one oxygen is gone.",
+    "options": [
+     "Right: this turns a building block for RNA into one for DNA.",
+     "DNA needs that OH to join to the next nucleotide.",
+     "The phosphates stay in place.",
+     "The base does not change."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-14",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Making one IMP from ribose 5-phosphate costs 6 ATP equivalents. Salvage costs 2, for making PRPP. A cell needs 3.0 µmol of IMP and salvages 80% of it. What is the total cost, in µmol of ATP equivalents?",
+   "why": {
+    "correct": "$3.0 \\times (0.80 \\times 2 + 0.20 \\times 6) = 3.0 \\times 2.8 = 8.4$ µmol. Building all of it would cost 18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.0,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the cost if all of it is built from small parts."
+     },
+     {
+      "value": 6,
+      "why": "That is the cost if all of it is salvaged."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-15",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Babies who lack HGPRT make far too much uric acid. What is the best explanation?",
+   "options": [
+    "Their kidneys do not make the enzyme that removes uric acid",
+    "Their cells turn pyrimidines into uric acid",
+    "Purines are not reused, and unused PRPP speeds up new synthesis",
+    "Their xanthine oxidase works on DNA itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without salvage, bases are lost to breakdown, and the signal to build gets stronger.",
+    "options": [
+     "The problem starts with too much being made.",
+     "Pyrimidines are broken down to small compounds that dissolve well.",
+     "Right: more is built and more is broken down.",
+     "The enzyme works on free bases."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-16",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of pyrimidine synthesis but not of purine synthesis? Select all that apply.",
+   "options": [
+    "It uses PRPP",
+    "The ring is finished before ribose is added",
+    "It uses glutamine as a source of nitrogen",
+    "It uses aspartate"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Purines start on ribose. Pyrimidines meet ribose later.",
+    "options": [
+     "Not right: both paths use it.",
+     "Right: a purine is built piece by piece on the ribose.",
+     "Not right: both do.",
+     "Not right: aspartate gives one nitrogen to the purine ring as well."
+    ]
+   }
+  },
+  {
+   "id": "bch-nucleotide-metabolism-17",
+   "unit": "nitrogen-metabolism",
+   "topic": "nucleotide-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has too little of the enzyme that breaks down deoxyadenosine. dATP rises in white blood cells. Why do these cells fail to divide?",
+   "options": [
+    "dATP turns off ribonucleotide reductase",
+    "dATP is a poison for the ribosomes that make protein",
+    "dATP is changed to uric acid, which forms crystals in the cells",
+    "dATP takes the place of ATP in muscle and stops movement"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The reductase has a site that senses dATP. High dATP is read as \"enough DNA building blocks\".",
+    "options": [
+     "Right: the cell then lacks the other deoxynucleotides for DNA.",
+     "The main effect is on the supply of building blocks for DNA.",
+     "The missing enzyme lies on that path, so less uric acid forms.",
+     "The cells affected most are white blood cells."
+    ]
+   }
+  }
+ ]
+}
