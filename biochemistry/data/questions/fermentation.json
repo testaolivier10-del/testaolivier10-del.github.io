@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "fermentation-s1": {
+   "kind": "quantitative",
+   "title": "Yeast with a trap for acetaldehyde",
+   "text": "Two flasks of yeast grow without oxygen, each with 10.0 mmol of glucose. Flask 2 also holds a chemical that binds acetaldehyde as soon as it forms, so it cannot react further. Glycerol is made from DHAP: one NADH is used, and then the phosphate is removed.",
+   "invented": true,
+   "table": {
+    "caption": "Products from 10.0 mmol of glucose (invented data for practice)",
+    "cols": [
+     "Product (mmol)",
+     "Flask 1",
+     "Flask 2"
+    ],
+    "rows": [
+     [
+      "CO<sub>2</sub>",
+      "20.0",
+      "10.0"
+     ],
+     [
+      "Ethanol",
+      "20.0",
+      "0"
+     ],
+     [
+      "Acetaldehyde, trapped",
+      "0",
+      "10.0"
+     ],
+     [
+      "Glycerol",
+      "0",
+      "10.0"
+     ]
+    ]
+   }
+  },
+  "fermentation-s2": {
+   "kind": "quantitative",
+   "title": "Muscle strips without oxygen",
+   "text": "Strips of muscle are kept in a dish without oxygen and made to contract. They use only glucose from the dish. Half of the strips get a drug that blocks lactate dehydrogenase. Amounts are for each gram of muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Lactate in muscle strips (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Lactate, no drug (µmol)",
+     "Lactate, drug (µmol)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "20",
+      "9.0",
+      "1.1"
+     ],
+     [
+      "40",
+      "17.0",
+      "1.1"
+     ],
+     [
+      "60",
+      "25.0",
+      "1.1"
+     ]
+    ]
+   }
+  },
+  "fermentation-s3": {
+   "kind": "quantitative",
+   "title": "Label in a brewing test",
+   "text": "Yeast without oxygen turns labeled glucose completely into ethanol and CO<sub>2</sub>. Each batch starts with glucose that carries 600 units of radioactivity, placed as shown.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled glucose (invented data for practice)",
+    "cols": [
+     "Batch",
+     "Where the 600 units are"
+    ],
+    "rows": [
+     [
+      "1",
+      "all at C1"
+     ],
+     [
+      "2",
+      "all at C3"
+     ],
+     [
+      "3",
+      "all at C2"
+     ],
+     [
+      "4",
+      "spread evenly over the six carbons"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fermentation-1",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a muscle cell gain by turning pyruvate into lactate?",
+   "options": [
+    "Two more ATP for each glucose",
+    "NAD<sup>+</sup>, so step 6 of glycolysis can go on",
+    "A smaller molecule that is easier to store",
+    "Oxygen, set free from the pyruvate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gain is not in the product. It is in the carrier that is set free.",
+    "options": [
+     "Lactate dehydrogenase makes no ATP.",
+     "Right: GAPDH needs it, and the cell has only a little.",
+     "Lactate has three carbons, as pyruvate does, and is not stored.",
+     "No oxygen is released."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-2",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the yeast in flask 2 make glycerol?",
+   "stimulus": "fermentation-s1",
+   "options": [
+    "Glycerol gives the ATP that ethanol would have given",
+    "The trap turns acetaldehyde into glycerol",
+    "It turns NADH back into NAD<sup>+</sup> when ethanol cannot",
+    "Glycerol gives back the CO<sub>2</sub> that was lost"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Something has to take the electrons from NADH. In flask 2 that job falls to DHAP.",
+    "options": [
+     "Making ethanol gives no ATP, and making glycerol gives none either.",
+     "Glycerol comes from DHAP, before acetaldehyde is made.",
+     "Right: with acetaldehyde gone, the electrons need another place to go.",
+     "Glycerol is made without any CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-3",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the net ATP for each glucose in flask 2?",
+   "stimulus": "fermentation-s1",
+   "why": {
+    "correct": "Half of each glucose leaves as glycerol, so one GAP goes through the payoff phase and makes 2 ATP. $-2 + 2 = 0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the yield when both halves reach pyruvate. Here one half becomes glycerol."
+     },
+     {
+      "value": 1,
+      "why": "The cost is still 2 ATP. One GAP pays back exactly 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-4",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mmol of NADH does GAPDH make in flask 2?",
+   "stimulus": "fermentation-s1",
+   "why": {
+    "correct": "Each glucose sends one three carbon unit past GAPDH, so 10.0 mmol of NADH forms. Making 10.0 mmol of glycerol uses it all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That would need both halves of each glucose to pass GAPDH. One half becomes glycerol first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-5",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Will flask 2 grow as fast as flask 1 on the same glucose?",
+   "stimulus": "fermentation-s1",
+   "options": [
+    "No, because it gains no ATP from the glucose",
+    "No, because its NADH has nowhere to go",
+    "Yes, because both flasks use up their glucose",
+    "Yes, because glycerol holds as much energy as ethanol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two separate tests: are the electrons balanced, and is there ATP left over?",
+    "options": [
+     "Right: the pathway is in balance for electrons but pays nothing.",
+     "Its NADH is used to make glycerol.",
+     "Using glucose is not the same as gaining ATP.",
+     "Energy left in a product is energy the cell did not get."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-6",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without the drug, how much ATP does glycolysis make for each gram of muscle in 60 s (net)?",
+   "stimulus": "fermentation-s2",
+   "why": {
+    "correct": "24.0 µmol of lactate is made. Each glucose gives 2 lactate and 2 net ATP, so ATP equals lactate: 24.0 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "Each glucose gives 2 lactate and 2 ATP, so the two are one to one."
+     },
+     {
+      "value": 25,
+      "why": "Take away the 1.0 that was there at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-7",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do the strips without the drug use glucose, in µmol per gram each minute?",
+   "stimulus": "fermentation-s2",
+   "why": {
+    "correct": "24.0 µmol of lactate in one minute comes from 12.0 µmol of glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        25,
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the lactate. Each glucose makes two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-8",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The strips with the drug stop contracting early. Which change comes first and leads to the rest?",
+   "stimulus": "fermentation-s2",
+   "options": [
+    "Lactate rises and poisons the enzymes",
+    "Pyruvate kinase stops, because pyruvate has run out",
+    "Glucose stops entering, because the drug blocks its transporter",
+    "NAD<sup>+</sup> runs out, so GAPDH stops and ATP falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the chain: no lactate, no NAD<sup>+</sup>, no step 6, no ATP.",
+    "options": [
+     "Lactate hardly changes in these strips.",
+     "Pyruvate builds up when it cannot become lactate.",
+     "The drug blocks lactate dehydrogenase, not the transporter.",
+     "Right: the carriers fill up with electrons and step 6 halts."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-9",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which batch gives off radioactive CO<sub>2</sub> and leaves ethanol with no label?",
+   "stimulus": "fermentation-s3",
+   "options": [
+    "Batch 1",
+    "Batch 2",
+    "Batch 3",
+    "Batch 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CO<sub>2</sub> comes from the carboxylate of pyruvate, which was C3 or C4 of glucose.",
+    "options": [
+     "C1 becomes the methyl carbon, which ends in ethanol.",
+     "Right: C3 becomes the carboxylate of pyruvate, which leaves as CO<sub>2</sub>.",
+     "C2 becomes the keto carbon, which ends in the CH<sub>2</sub>OH of ethanol.",
+     "Two of its carbons leave as CO<sub>2</sub>, but the other four stay in ethanol."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-10",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many units are in the ethanol from batch 4?",
+   "stimulus": "fermentation-s3",
+   "why": {
+    "correct": "C3 and C4 leave as CO<sub>2</sub> and the other four carbons stay: $600 \\times \\frac{4}{6} = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the part in CO<sub>2</sub>."
+     },
+     {
+      "value": 300,
+      "why": "The carbons do not split evenly: 2 leave and 4 stay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-11",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Batch 3 held 3.0 mmol of glucose. How many units are there in each mmol of ethanol at the end?",
+   "stimulus": "fermentation-s3",
+   "why": {
+    "correct": "All of the C2 label ends in ethanol: 600 units in 6.0 mmol, or 100 units in each mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Each glucose gives 2 ethanol, so 3.0 mmol of glucose gives 6.0 mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-12",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In batch 1, where in ethanol is the label?",
+   "stimulus": "fermentation-s3",
+   "options": [
+    "On the carbon that holds the OH",
+    "On both carbons, in equal amounts",
+    "On the methyl carbon",
+    "On no carbon, because it left as CO<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pyruvate loses its carboxylate. The methyl group stays a methyl group.",
+    "options": [
+     "That carbon was C2 or C5 of glucose.",
+     "The two carbons stay distinct all the way.",
+     "Right: C1 and C6 become the methyl of pyruvate and then of ethanol.",
+     "The carbons that leave were C3 and C4."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-13",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell holds 0.60 mM of NAD<sup>+</sup> and uses glucose at 0.15 mM each second. If no NADH were turned back, how many seconds would the NAD<sup>+</sup> last?",
+   "why": {
+    "correct": "Each glucose uses 2 NAD<sup>+</sup>: $\\frac{0.60}{2 \\times 0.15} = 2.0$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Each glucose fills two carriers, because step 6 happens twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-14",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The reduction potentials (<i>E</i>′°) are −0.185 V for pyruvate/lactate and −0.320 V for NAD<sup>+</sup>/NADH. What is Δ<i>G</i>′° when NADH reduces pyruvate?",
+   "why": {
+    "correct": "$\\Delta E = -0.185 - (-0.320) = 0.135$ V. $\\Delta G = -(2)(96.5)(0.135) = -26$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        -0.185,
+        -0.32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        1,
+        0.135
+       ]
+      },
+      "why": "Two electrons move, not one."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        -0.135
+       ]
+      },
+      "why": "Take acceptor minus donor. Pyruvate accepts the electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-15",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baker's dough holds 9.0 g of glucose (180 g/mol) that yeast turns completely into ethanol and CO<sub>2</sub>. Write the setup for the moles of CO<sub>2</sub>. Then give the number.",
+   "why": {
+    "correct": "$\\frac{9.0}{180} \\times 2 = 0.10$ mol. At room temperature that is more than 2 L of gas."
+   },
+   "setup": {
+    "answer": "9.0 / 180 * 2",
+    "mistakes": [
+     {
+      "expr": "9.0 / 180 * 6",
+      "why": "Only 2 of the 6 carbons leave as CO<sub>2</sub>. The other 4 stay in ethanol."
+     },
+     {
+      "expr": "9.0 * 180 * 2",
+      "why": "Divide grams by grams per mole to get moles."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         9,
+         180
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "askUnit": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bch-fermentation-16",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of both lactate fermentation and ethanol fermentation? Select all that apply.",
+   "options": [
+    "The net yield is 2 ATP for each glucose",
+    "One CO<sub>2</sub> is given off for each pyruvate",
+    "No NADH is left over at the end",
+    "Animals have the enzymes to carry it out"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Both end by putting the electrons back on something made from pyruvate.",
+    "options": [
+     "Right: the ATP comes from glycolysis alone.",
+     "Not right: that happens on the way to ethanol but not to lactate.",
+     "Right: two are made at step 6 and two are used at the end.",
+     "Not right: animals lack pyruvate decarboxylase, so they cannot make ethanol this way."
+    ]
+   }
+  },
+  {
+   "id": "bch-fermentation-17",
+   "unit": "glucose-metabolism",
+   "topic": "fermentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oxygen is let into a flask of fermenting yeast. The cells keep the same ATP level but use glucose much more slowly. Why?",
+   "options": [
+    "Each glucose now gives far more ATP, so fewer are needed",
+    "Oxygen blocks glucose transporters in the membrane",
+    "Oxygen turns the ethanol back into glucose, which the cells use",
+    "Pyruvate kinase needs a low oxygen level to work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pasteur saw this in the 1800s. A cell needs a certain rate of ATP, not a certain rate of glucose.",
+    "options": [
+     "Right: mitochondria can pass the electrons to oxygen and get much more from each glucose.",
+     "Nothing about oxygen closes the transporters.",
+     "Yeast can burn ethanol, but that is not why glucose use falls.",
+     "It works with or without oxygen."
+    ]
+   }
+  }
+ ]
+}

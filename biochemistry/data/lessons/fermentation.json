@@ -1,0 +1,72 @@
+{
+ "topic": "fermentation",
+ "hook": "Bread rises because yeast cells are short of one small molecule. They make gas and alcohol, and want neither. What they need is NAD<sup>+</sup>, and dumping electrons on acetaldehyde is how they get it back.",
+ "prereq": [
+  {
+   "q": "Which step of glycolysis uses NAD<sup>+</sup>?",
+   "options": [
+    "Step 6, GAPDH",
+    "Step 3, PFK-1",
+    "Step 10, pyruvate kinase"
+   ],
+   "correct": 0,
+   "why": "It is the one oxidation of the pathway, and it happens twice for each glucose.",
+   "review": "glycolysis-payoff"
+  },
+  {
+   "q": "NADH passes electrons to pyruvate. Which has the higher reduction potential?",
+   "options": [
+    "Pyruvate",
+    "NADH",
+    "They must be equal"
+   ],
+   "correct": 0,
+   "why": "Electrons flow on their own toward the higher reduction potential.",
+   "review": "biological-redox"
+  }
+ ],
+ "figure": {
+  "figure": "fermentation-nad-loop",
+  "caption": "Carbon passes through once. The green carrier goes around again and again."
+ },
+ "chain": [
+  {
+   "cause": "Step 6 turns NAD<sup>+</sup> into NADH",
+   "effect": "the small supply of NAD<sup>+</sup> starts to run down"
+  },
+  {
+   "cause": "Without oxygen, mitochondria cannot take the electrons",
+   "effect": "the cell needs another place to put them"
+  },
+  {
+   "cause": "Pyruvate, or acetaldehyde made from it, takes them",
+   "effect": "NAD<sup>+</sup> is free again"
+  },
+  {
+   "cause": "Step 6 can go on",
+   "effect": "glycolysis keeps making 2 ATP for each glucose"
+  }
+ ],
+ "ideas": [
+  "<b>Lactate:</b> pyruvate + NADH + H<sup>+</sup> ⇌ lactate + NAD<sup>+</sup>, by lactate dehydrogenase.",
+  "<b>Ethanol:</b> pyruvate decarboxylase takes off CO<sub>2</sub>, then alcohol dehydrogenase uses the NADH.",
+  "<b>Yield:</b> 2 ATP for each glucose, both from glycolysis. The last steps add none.",
+  "<b>Redox balance:</b> 2 NADH made, 2 NADH used.",
+  "<b>Carbon:</b> the CO<sub>2</sub> of brewing comes from C3 and C4 of glucose."
+ ],
+ "misconception": {
+  "wrong": "Fermentation makes the ATP that cells live on without oxygen.",
+  "right": "Glycolysis makes the ATP. The added steps make none. They give back the NAD<sup>+</sup> that glycolysis needs."
+ },
+ "check": [
+  "bch-fermentation-1",
+  "bch-fermentation-2",
+  "bch-fermentation-3",
+  "bch-fermentation-4",
+  "bch-fermentation-8",
+  "bch-fermentation-9",
+  "bch-fermentation-13",
+  "bch-fermentation-16"
+ ],
+ "summary": "GAPDH needs NAD<sup>+</sup>, and cells hold little of it. Without oxygen, muscle gets it back by turning pyruvate into lactate, and yeast by turning pyruvate into CO<sub>2</sub> and ethanol. The yield stays at two ATP for each glucose, with no NADH left over."
+}
