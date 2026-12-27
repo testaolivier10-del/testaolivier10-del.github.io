@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "bacterial-gene-expression-s1": {
+   "kind": "quantitative",
+   "title": "Enzyme in four broths",
+   "text": "<i>Escherichia coli</i> K-12, a harmless lab strain, grows for an hour in four broths. Then the activity of β-galactosidase, the enzyme that splits lactose, is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Activity of the lactose enzyme (invented data for practice)",
+    "cols": [
+     "Sugar in the broth",
+     "Enzyme activity (units per mg of protein)"
+    ],
+    "rows": [
+     [
+      "None (amino acids as food)",
+      "2"
+     ],
+     [
+      "Glucose",
+      "1"
+     ],
+     [
+      "Lactose",
+      "900"
+     ],
+     [
+      "Glucose and lactose",
+      "30"
+     ]
+    ]
+   }
+  },
+  "bacterial-gene-expression-s2": {
+   "kind": "quantitative",
+   "title": "Three broken switches",
+   "text": "Three mutants of the same strain are compared with the original. In the last two columns, a working copy of the repressor gene has been added elsewhere in the cell. No glucose is present.",
+   "invented": true,
+   "table": {
+    "caption": "β-galactosidase activity (units per mg) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "No lactose",
+     "Lactose",
+     "No lactose, extra repressor gene",
+     "Lactose, extra repressor gene"
+    ],
+    "rows": [
+     [
+      "Original",
+      "2",
+      "900",
+      "2",
+      "890"
+     ],
+     [
+      "Mutant 1",
+      "870",
+      "900",
+      "3",
+      "880"
+     ],
+     [
+      "Mutant 2",
+      "880",
+      "910",
+      "870",
+      "900"
+     ],
+     [
+      "Mutant 3",
+      "2",
+      "3",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  },
+  "bacterial-gene-expression-s3": {
+   "kind": "quantitative",
+   "title": "A culture with two sugars",
+   "text": "A culture of <i>E. coli</i> starts with 5 mM glucose and 10 mM lactose in the same broth.",
+   "invented": true,
+   "table": {
+    "caption": "Growth and sugars (invented data for practice)",
+    "cols": [
+     "Time (hours)",
+     "Cells per mL",
+     "Glucose (mM)",
+     "Lactose (mM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>7</sup>",
+      "5",
+      "10"
+     ],
+     [
+      "1",
+      "4.0 × 10<sup>7</sup>",
+      "4",
+      "10"
+     ],
+     [
+      "2",
+      "1.6 × 10<sup>8</sup>",
+      "0",
+      "10"
+     ],
+     [
+      "2.75",
+      "1.6 × 10<sup>8</sup>",
+      "0",
+      "10"
+     ],
+     [
+      "4.25",
+      "6.4 × 10<sup>8</sup>",
+      "0",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-gene-expression-1",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an operon?",
+   "options": [
+    "A protein that switches a single gene off when food runs out",
+    "A group of genes copied together from one promoter",
+    "A piece of DNA where a ribosome attaches and starts to work",
+    "A second chromosome that carries spare copies of genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Genes for one job sit side by side and are switched on and off as a unit.",
+    "options": [
+     "Proteins such as repressors act on operons. The operon itself is DNA.",
+     "Right: one promoter, one mRNA, several proteins.",
+     "Ribosomes attach to mRNA, not to DNA.",
+     "An operon is a stretch of the ordinary chromosome or of another DNA molecule in the cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-2",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more active is the enzyme with lactose alone than with no sugar?",
+   "stimulus": "bacterial-gene-expression-s1",
+   "why": {
+    "correct": "$\\frac{900}{2} = 450$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "mistakes": [
+     {
+      "value": 898,
+      "why": "That is the difference. \"How many times\" asks for a division."
+     },
+     {
+      "value": 30,
+      "why": "You divided by the activity with both sugars. Compare with no sugar, 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-3",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two broths show best that lactose switches the operon on?",
+   "stimulus": "bacterial-gene-expression-s1",
+   "options": [
+    "Glucose, and glucose with lactose",
+    "Lactose, and glucose with lactose",
+    "No sugar, and lactose",
+    "No sugar, and glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing, and keep everything that could hide its effect out of the way.",
+    "options": [
+     "These differ by lactose too, but glucose holds both values low, so the effect looks small.",
+     "Both contain lactose. This pair shows what glucose does.",
+     "Right: the one difference is lactose, and nothing else holds the operon back.",
+     "Neither contains lactose."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-4",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With both sugars the activity is 30, not 900. What explains it best?",
+   "stimulus": "bacterial-gene-expression-s1",
+   "options": [
+    "Glucose keeps lactose out and the activator off",
+    "Glucose binds the operator and blocks the polymerase",
+    "Glucose destroys the genes for using lactose",
+    "Lactose is turned into glucose before it can act"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is catabolite repression: the preferred sugar first.",
+    "options": [
+     "Right: a cell fed glucose blocks lactose entry and has little cAMP, so the operon is hardly used.",
+     "Glucose is not a DNA-binding protein. The repressor is what binds the operator.",
+     "The genes are intact. The same cells switch them on once glucose is gone.",
+     "A little lactose must be processed for the switch, but this would not explain why added glucose lowers the activity."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-5",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cells in lactose alone are washed and moved to broth with no sugar. What happens to the activity per mg of protein over the next few hours of growth?",
+   "stimulus": "bacterial-gene-expression-s1",
+   "options": [
+    "It stays near 900, because the genes were switched on",
+    "It rises, because the enzyme has nothing left to split",
+    "It drops to 2 within a second or two",
+    "It falls slowly as cells divide and share the old enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Switching off stops new mRNA fast, because bacterial mRNA lasts only minutes. The protein is diluted by growth.",
+    "options": [
+     "The switch depends on lactose being there. It is not permanent.",
+     "Enzyme activity is measured with added substrate. A lack of food does not make more enzyme.",
+     "The enzyme already made is stable. Stopping new mRNA does not remove it.",
+     "Right: no more enzyme is made, and growth dilutes what is there."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-6",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do mutant 1 and mutant 2 have in common before the extra gene is added?",
+   "stimulus": "bacterial-gene-expression-s2",
+   "options": [
+    "The enzyme is missing in both broths",
+    "The operon is on even without lactose",
+    "The operon responds to glucose instead of lactose",
+    "The operon is switched off by lactose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An operon that is on with or without its signal has lost its off switch.",
+    "options": [
+     "Both make plenty of enzyme.",
+     "Right: about 870 to 880 units with no lactose, close to the full level.",
+     "No glucose was used, so the table cannot show this.",
+     "Activity with lactose is as high as in the original."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-7",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An extra repressor gene repairs mutant 1 but not mutant 2. Where is the damage in mutant 2?",
+   "stimulus": "bacterial-gene-expression-s2",
+   "options": [
+    "In its own repressor gene",
+    "In the gene for the enzyme",
+    "In the operator",
+    "In the gene for the lactose carrier"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A repressor is a protein that drifts through the cell, so an extra gene can supply it. An operator is a piece of DNA that works on its own neighbors, so an extra repressor gene cannot replace it.",
+    "options": [
+     "Then a working repressor from the extra gene would repair it, as in mutant 1.",
+     "The enzyme is made at full activity.",
+     "Right: a good repressor is present, but the site where it should bind is damaged.",
+     "That would lower the response to lactose. It would not switch the operon on without lactose."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-8",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which single change could explain mutant 3?",
+   "stimulus": "bacterial-gene-expression-s2",
+   "options": [
+    "A promoter that RNA polymerase can no longer bind",
+    "A repressor that can no longer bind DNA",
+    "An operator with a changed sequence",
+    "A repressor gene that is missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Another change would fit too: a repressor that cannot hold the inducer stays on the DNA for good. The extra normal repressor would not help, because the faulty one still blocks the operator.",
+    "options": [
+     "Right: with no start, there is no mRNA, whatever the repressor does.",
+     "That leaves the operon on without lactose, as in mutant 1.",
+     "That leaves the operon on without lactose, as in mutant 2.",
+     "With no repressor, the operon would be on."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-9",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does lactose raise the activity in mutant 1 once it has the extra gene?",
+   "stimulus": "bacterial-gene-expression-s2",
+   "why": {
+    "correct": "$\\frac{880}{3} = 293$ times, so the switch works again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      880,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        900,
+        870
+       ]
+      },
+      "why": "Those are the values without the extra gene. Use the last two columns."
+     },
+     {
+      "value": 877,
+      "why": "That is the difference. A factor is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-10",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the generation time while the cells use glucose, in minutes?",
+   "stimulus": "bacterial-gene-expression-s3",
+   "why": {
+    "correct": "From 0 to 2 hours the count rises 16 times, or 4 doublings: $\\frac{120}{4} = 30$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      120,
+      10000000.0,
+      160000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "You divided by the fold increase, 16. Divide by the 4 doublings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-11",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the generation time from 2.75 to 4.25 hours, in minutes?",
+   "stimulus": "bacterial-gene-expression-s3",
+   "why": {
+    "correct": "The count rises 4 times in 90 minutes. That is 2 doublings of 45 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      90,
+      160000000.0,
+      640000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 22.5,
+      "why": "You divided by the fold increase, 4. That is 2 doublings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-12",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does growth stop from 2 to 2.75 hours?",
+   "stimulus": "bacterial-gene-expression-s3",
+   "options": [
+    "The broth has run out of sugar of any kind",
+    "The cells have been killed by their own waste",
+    "The cells are copying the genes for using lactose",
+    "The cells are making the proteins for using lactose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two growth phases with a pause between them are the mark of catabolite repression.",
+    "options": [
+     "Lactose is still at 10 mM.",
+     "The count holds steady and then rises again.",
+     "Every cell already has these genes. They are read into mRNA, not copied into more DNA.",
+     "Right: the operon was low while glucose lasted, so the carrier and the enzyme must first be made."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-13",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same broth gets cells that have been growing on lactose alone. They still switch to glucose first. What is different about the pause?",
+   "stimulus": "bacterial-gene-expression-s3",
+   "options": [
+    "The pause gets longer, because the old enzyme gets in the way",
+    "The pause gets shorter, because some enzyme is still there",
+    "The pause stays the same, because glucose destroys the enzyme",
+    "The pause moves to the start, before the glucose is used"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protein outlasts the signal that made it.",
+    "options": [
+     "Having enzyme already does no harm. It saves time.",
+     "Right: the old enzyme is diluted by the doublings on glucose, but the cells do not start from zero.",
+     "Glucose lowers the making of new enzyme. It does not destroy what is there.",
+     "Cells can use glucose at once. No new operon is needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-14",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Lactose enters a cell that has no glucose. Complete the account.",
+   "why": {
+    "correct": "The signal removes a block. This is the logic of an operon that is switched on by its food."
+   },
+   "specific": {
+    "frame": "Allolactose binds the ___, which then ___ the operator, and transcription ___.",
+    "slots": {
+     "a": {
+      "label": "What it binds",
+      "options": [
+       "repressor",
+       "promoter",
+       "ribosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The promoter is DNA where RNA polymerase binds.",
+       "2": "Ribosomes work later, on the mRNA."
+      }
+     },
+     "b": {
+      "label": "What happens there",
+      "options": [
+       "lets go of",
+       "locks onto"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what it does without lactose."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "starts",
+       "stops"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The road is now clear for RNA polymerase."
+      }
+     }
+    },
+    "model": "Allolactose binds the repressor, which then lets go of the operator, and transcription starts."
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-15",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An mRNA has a half-life of 3 minutes. A cell holds 80 copies when transcription stops. How many copies are left after 12 minutes?",
+   "why": {
+    "correct": "Twelve minutes is 4 half-lives: 80, 40, 20, 10, 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "copies",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "You divided by 4. Each half-life halves what is left, so four of them divide by 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-16",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "RNA polymerase copies about 50 bases a second in this cell. An operon of three genes is 5,400 bases long. How many minutes does it take to copy it once?",
+   "why": {
+    "correct": "$\\frac{5400}{50} = 108$ seconds, which is 1.8 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5400,
+        50
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 108,
+      "why": "That is in seconds. Divide by 60."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5400,
+          150
+         ]
+        },
+        60
+       ]
+      },
+      "why": "You divided by 3 as well. The three genes sit on one mRNA and are copied one after another."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-17",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The operon for making the amino acid tryptophan has a repressor that binds DNA only when it holds tryptophan. When is this operon on?",
+   "options": [
+    "When tryptophan is scarce",
+    "When tryptophan is plentiful",
+    "When lactose is present",
+    "When glucose runs out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Operons that break something down are switched on by the food. Operons that build something are switched off by the product.",
+    "options": [
+     "Right: without tryptophan the repressor cannot bind, so the cell makes its own.",
+     "Then the repressor holds tryptophan, binds the operator and stops transcription.",
+     "Lactose acts on a different repressor and a different operon.",
+     "That matters for operons that break down other foods."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-18",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about bacterial genes are right? Select all that apply.",
+   "options": [
+    "Each mRNA in a bacterium carries the message for a single protein",
+    "Ribosomes can start on an mRNA while it is still being made",
+    "An operon stays silent unless a repressor binds it",
+    "A different sigma factor sends RNA polymerase to different promoters"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Sharing one mRNA and skipping the nucleus make bacterial responses quick and coordinated.",
+    "options": [
+     "Not right: many bacterial mRNAs carry several messages, one after another.",
+     "Right: there is no nucleus, so both steps happen in the same place.",
+     "Not right: a bound repressor is what silences it.",
+     "Right: this is how a cell switches on many genes at once, for heat stress or for making spores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-gene-expression-19",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-gene-expression",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a sudden rise in temperature, a cell makes more of a sigma factor that recognizes heat-response promoters. What follows directly? Select all that apply.",
+   "options": [
+    "The sequence of the heat-response genes changes",
+    "Heat-response mRNA becomes longer than before",
+    "RNA polymerase starts at heat-response promoters more often",
+    "The repressor of the lac operon lets go of the DNA"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One new protein can turn on dozens of genes that are far apart, because all their promoters carry the same signal.",
+    "options": [
+     "Not right: which genes are read changes. The DNA stays the same.",
+     "Not right: more copies are made. The genes set the length.",
+     "Right: the sigma factor decides which promoters the polymerase finds.",
+     "Not right: that takes the inducer, not heat."
+    ]
+   }
+  }
+ ]
+}

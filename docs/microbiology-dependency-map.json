@@ -2064,6 +2064,83 @@
    ]
   },
   {
+   "id": "hypha",
+   "term": "hypha",
+   "aliases": [
+    "hyphae"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": []
+  },
+  {
+   "id": "mycelium",
+   "term": "mycelium",
+   "aliases": [
+    "mycelia"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": [
+    "hypha"
+   ]
+  },
+  {
+   "id": "mold",
+   "term": "mold",
+   "aliases": [
+    "molds"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": [
+    "hypha",
+    "mycelium"
+   ]
+  },
+  {
+   "id": "yeast-form",
+   "term": "yeast",
+   "aliases": [
+    "yeasts",
+    "budding"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": []
+  },
+  {
+   "id": "dimorphic-fungus",
+   "term": "dimorphic fungus",
+   "aliases": [
+    "dimorphic",
+    "dimorphism"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": [
+    "mold",
+    "yeast-form"
+   ]
+  },
+  {
+   "id": "fungal-spore",
+   "term": "fungal spore",
+   "aliases": [
+    "fungal spores"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": [
+    "hypha"
+   ]
+  },
+  {
+   "id": "mycosis",
+   "term": "mycosis",
+   "aliases": [
+    "mycoses"
+   ],
+   "taughtIn": "fungi",
+   "dependsOn": [
+    "fungal-spore"
+   ]
+  },
+  {
    "id": "phototroph",
    "term": "phototroph",
    "aliases": [
@@ -2125,6 +2202,62 @@
     "heterotrophic"
    ],
    "taughtIn": "metabolic-diversity",
+   "dependsOn": []
+  },
+  {
+   "id": "electron-transport-chain",
+   "term": "electron transport chain",
+   "aliases": [
+    "electron transport chains"
+   ],
+   "taughtIn": "bacterial-respiration",
+   "dependsOn": []
+  },
+  {
+   "id": "terminal-electron-acceptor",
+   "term": "terminal electron acceptor",
+   "aliases": [
+    "final electron acceptor"
+   ],
+   "taughtIn": "bacterial-respiration",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "aerobic-respiration",
+   "term": "aerobic respiration",
+   "aliases": [],
+   "taughtIn": "bacterial-respiration",
+   "dependsOn": [
+    "terminal-electron-acceptor"
+   ]
+  },
+  {
+   "id": "anaerobic-respiration",
+   "term": "anaerobic respiration",
+   "aliases": [],
+   "taughtIn": "bacterial-respiration",
+   "dependsOn": [
+    "terminal-electron-acceptor"
+   ]
+  },
+  {
+   "id": "proton-motive-force",
+   "term": "proton motive force",
+   "aliases": [],
+   "taughtIn": "bacterial-respiration",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "reduction-potential",
+   "term": "reduction potential",
+   "aliases": [
+    "reduction potentials"
+   ],
+   "taughtIn": "bacterial-respiration",
    "dependsOn": []
   },
   {
@@ -3473,6 +3606,47 @@
    "dependsOn": [
     "diagnostic-sensitivity",
     "prevalence"
+   ]
+  },
+  {
+   "id": "impetigo",
+   "term": "impetigo",
+   "aliases": [],
+   "taughtIn": "skin-eye-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "cellulitis",
+   "term": "cellulitis",
+   "aliases": [],
+   "taughtIn": "skin-eye-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "necrotizing-fasciitis",
+   "term": "necrotizing fasciitis",
+   "aliases": [],
+   "taughtIn": "skin-eye-infections",
+   "dependsOn": [
+    "cellulitis"
+   ]
+  },
+  {
+   "id": "conjunctivitis",
+   "term": "conjunctivitis",
+   "aliases": [
+    "pink eye"
+   ],
+   "taughtIn": "skin-eye-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "trachoma",
+   "term": "trachoma",
+   "aliases": [],
+   "taughtIn": "skin-eye-infections",
+   "dependsOn": [
+    "conjunctivitis"
    ]
   }
  ],

@@ -1,0 +1,56 @@
+<p>Give <i>Escherichia coli</i> glucose and it grows at once. Give it lactose, the sugar in milk, and it must first make two proteins: a carrier to bring lactose in and an enzyme to split it. Making them all the time would waste energy, so the cell keeps their genes switched off until lactose shows up. This section is about that switch.</p>
+
+<h2>Genes that share a start</h2>
+<p>RNA polymerase begins at a <b>promoter</b>, a stretch of DNA in front of a gene. In our own cells each gene usually has its own. In bacteria, genes for one job often stand side by side behind a single promoter. Such a group is an <b>operon</b>. The polymerase copies the whole group into one long message, a <b>polycistronic mRNA</b>, and ribosomes make a separate protein from each part of it.</p>
+<p>Two things make this fast. All the proteins for the job appear together. And because there is no nucleus, ribosomes start on the front of the mRNA while the back is still being made. The mRNA also breaks down within minutes, so when transcription stops, the message soon fades.</p>
+
+<h2>The lac operon: a switch with two inputs</h2>
+<figure id="fig-lac" data-fig="lac-operon-off-on"><figcaption>Top: the repressor sits on the operator. Bottom: allolactose has pulled it off, and the genes are read.</figcaption></figure>
+<p>The lac operon has three genes. <i>lacZ</i> codes for β-galactosidase, the enzyme that splits lactose. <i>lacY</i> codes for the carrier. <i>lacA</i> codes for a third enzyme that is not needed for growth on lactose.</p>
+<p><b>Input 1: is there lactose?</b> A separate gene makes a <b>repressor</b>, a protein that binds a short DNA site called the <b>operator</b>, right next to the promoter. While it sits there, the polymerase cannot get going. When lactose enters, the few enzyme molecules already in the cell turn some of it into allolactose. That is the <b>inducer</b>: it binds the repressor, the repressor changes shape and lets go.</p>
+<p>A few molecules of carrier and enzyme are always present, because the repressor falls off now and then. Without that small leak, lactose could never get in to give the signal.</p>
+<p><b>Input 2: is there glucose?</b> While glucose is flowing in, the cell keeps the operon low. It blocks the lactose carrier, and it holds down cAMP, a small signal molecule. When glucose runs out, cAMP rises and binds an activator protein (CAP, also called CRP) that helps the polymerase bind the promoter. Holding back other foods while a better one lasts is <b>catabolite repression</b>.</p>
+<table class="compare">
+<thead><tr><th>Glucose</th><th>Lactose</th><th>Repressor on the DNA?</th><th>Activator on the DNA?</th><th>Operon</th></tr></thead>
+<tbody>
+<tr><th>yes</th><td>no</td><td>yes</td><td>no</td><td>off</td></tr>
+<tr><th>no</th><td>no</td><td>yes</td><td>yes</td><td>off</td></tr>
+<tr><th>yes</th><td>yes</td><td>mostly</td><td>no</td><td>low</td></tr>
+<tr><th>no</th><td>yes</td><td>no</td><td>yes</td><td>fully on</td></tr>
+</tbody>
+</table>
+<p>Many textbooks explain the third row with the missing activator alone. Keeping lactose out of the cell matters at least as much.</p>
+
+<h2>What it looks like in a flask</h2>
+<figure id="fig-phases" data-fig="lac-two-phase-growth"><figcaption>Cells given both sugars. The pause is the time it takes to switch on the lac operon.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: reading two phases.</b> A culture has both sugars. It grows from 2.0 × 10<sup>6</sup> to 6.4 × 10<sup>7</sup> cells per mL in 100 minutes, holds still for 40 minutes, then doubles twice in the next 80 minutes. Compare the two phases.</p>
+<p><b>1. First phase:</b> the fold is 32, which is 5 doublings. $\frac{100}{5} = 20$ minutes each.</p>
+<p><b>2. Second phase:</b> 2 doublings in 80 minutes are 40 minutes each.</p>
+<p><b>3. Meaning:</b> glucose is used first and feeds faster growth. The 40 flat minutes are spent making the carrier and the enzyme.</p>
+</div>
+
+<h2>Finding the broken part</h2>
+<p>Mutants show how the switch works. Ask two questions in order.</p>
+<ol>
+<li><b>Is the operon on without lactose?</b> Then the off switch is broken: the repressor or the operator.</li>
+<li><b>Does an extra, working repressor gene repair it?</b> The repressor is a protein. It can be made anywhere in the cell and drift to the operator. So if the extra gene helps, the old repressor gene was at fault. If it does not help, the operator itself is damaged.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: which part is broken?</b> A mutant makes 640 units of enzyme without lactose and 650 with it. An added repressor gene brings the first number down to 4. What is broken?</p>
+<p><b>1.</b> It is on without lactose, so the off switch has failed.</p>
+<p><b>2.</b> A repressor made elsewhere restores control, so the operator can still be bound.</p>
+<p><b>3.</b> The fault is in the mutant's own repressor gene. With the extra gene, lactose now raises the activity $\frac{650}{4} \approx 160$ times.</p>
+</div>
+
+<h2>The opposite logic, and a master switch</h2>
+<p>The operon for making the amino acid tryptophan should be on when tryptophan is <i>scarce</i>. Its repressor binds DNA only while it holds tryptophan. Plenty of product means the operon is off. So operons that break something down are switched on by the food, and operons that build something are switched off by the product.</p>
+<p>Sometimes a cell must change many operons together. The part of RNA polymerase that recognizes promoters is the <b>sigma factor</b>. After a heat shock, <i>E. coli</i> makes more of a second sigma factor that recognizes the promoters of heat-response genes, and dozens of them come on at once.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the operator and the repressor.</b> The operator is DNA. The repressor is a protein.</li>
+<li><b>Saying that lactose binds the DNA.</b> Allolactose binds the repressor.</li>
+<li><b>Thinking glucose switches the genes on.</b> Glucose keeps the lac operon low.</li>
+<li><b>Saying the genes appear when they are needed.</b> The DNA is there all along. What changes is whether it is read.</li>
+</ul>
