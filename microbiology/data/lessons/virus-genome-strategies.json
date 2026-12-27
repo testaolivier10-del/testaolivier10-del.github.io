@@ -1,0 +1,73 @@
+{
+ "topic": "virus-genome-strategies",
+ "hook": "Purify the genome of one RNA virus, put it into cells with no particle around it, and new virus appears. Do the same with another RNA virus and nothing happens at all. The difference is not how fragile the genome is. It is whether the cell can read it.",
+ "prereq": [
+  {
+   "q": "What has a cell got that a virus particle has not?",
+   "options": [
+    "Ribosomes for making protein",
+    "A genome",
+    "A protein shell"
+   ],
+   "correct": 0,
+   "why": "No virus carries ribosomes, which is why every virus has to supply a message the host can read.",
+   "review": "virus-structure"
+  },
+  {
+   "q": "What does uncoating do?",
+   "options": [
+    "It frees the genome from the capsid inside the cell",
+    "It removes the envelope outside the cell",
+    "It inserts the genome into a chromosome"
+   ],
+   "correct": 0,
+   "why": "Uncoating releases the genome so that it can be copied or read.",
+   "review": "animal-virus-replication"
+  }
+ ],
+ "figure": {
+  "figure": "routes-to-mrna",
+  "caption": "Four genome types, four routes, one destination."
+ },
+ "chain": [
+  {
+   "cause": "Host ribosomes read messenger RNA and nothing else",
+   "effect": "every virus needs a route from its genome to a messenger RNA"
+  },
+  {
+   "cause": "A DNA genome can use the host enzymes that read the cell's own genes",
+   "effect": "the particle only has to deliver it"
+  },
+  {
+   "cause": "An RNA genome that is not readable needs an enzyme no animal cell has",
+   "effect": "the virus carries that enzyme inside the particle"
+  },
+  {
+   "cause": "A retrovirus copies its RNA into DNA and inserts it",
+   "effect": "the provirus is copied with the chromosome for the life of the cell"
+  }
+ ],
+ "ideas": [
+  "The Baltimore groups sort viruses by what the genome is made of and how it reaches a messenger RNA.",
+  "A positive sense RNA genome is readable at once; its purified genome alone can start an infection.",
+  "A negative sense RNA genome has to be copied first, by an enzyme the particle carries, because no animal cell copies RNA into RNA.",
+  "A retrovirus carries reverse transcriptase, makes a DNA copy and inserts it as a provirus that stays for the life of the cell.",
+  "A segmented genome lets two strains in one cell swap whole segments, which changes a virus in one step.",
+  "RNA viruses copy their genomes with many errors, so a population is a mixture of slightly different genomes."
+ ],
+ "misconception": {
+  "wrong": "A virus genome is infectious on its own, since it carries all the information needed.",
+  "right": "Information is not enough. If the cell has no enzyme that can read or copy that kind of genome, the particle has to bring one, and the purified genome does nothing."
+ },
+ "check": [
+  "mbi-virus-genome-strategies-1",
+  "mbi-virus-genome-strategies-2",
+  "mbi-virus-genome-strategies-5",
+  "mbi-virus-genome-strategies-7",
+  "mbi-virus-genome-strategies-9",
+  "mbi-virus-genome-strategies-11",
+  "mbi-virus-genome-strategies-14",
+  "mbi-virus-genome-strategies-17"
+ ],
+ "summary": "Host ribosomes read only messenger RNA, so every virus needs a route from its genome to one, and the Baltimore groups sort viruses by exactly that. DNA genomes use enzymes the cell already has. A positive sense RNA genome is itself a readable message, while a negative sense genome must be copied first by an enzyme the particle carries, because animal cells cannot copy RNA into RNA. Retroviruses carry reverse transcriptase, make a DNA copy of their RNA and insert it as a provirus that is copied with the chromosome, which is why treatment controls the infection without ending it. Segmented genomes allow whole pieces to swap between strains that meet in one cell, and sloppy copying of RNA genomes keeps the population varied."
+}

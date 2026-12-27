@@ -1,0 +1,51 @@
+<p>Purify the genome of one RNA virus, put it into cells with no particle around it, and within a day there is new virus in the dish. Do the same with another RNA virus and nothing happens at all. Both genomes are intact. Both carry everything the virus needs to know. The difference is whether the cell can read what it has been handed, and that question is the whole subject of this topic.</p>
+
+<h2>One problem every virus has</h2>
+<p>Host ribosomes read messenger RNA and nothing else, and no virus carries ribosomes. So whatever a virus genome is made of, the infection cannot start until there is a messenger RNA in the cell. The seven <b>Baltimore groups</b> sort viruses by what their genome is made of and by the route it takes to that message. The groups cut across size, shape and host: two viruses in the same group may look nothing alike.</p>
+<figure id="fig-routes" data-fig="routes-to-mrna"><figcaption>Four common genome types and how each one reaches a readable message.</figcaption></figure>
+
+<h2>The four routes worth knowing well</h2>
+<p><b>Double-stranded DNA.</b> The cell reads DNA into RNA every day for its own genes, so the host enzymes can do the job. The particle only has to deliver the genome, and the purified genome alone can start an infection.</p>
+<p><b>Positive sense RNA.</b> A <b>positive sense</b> genome reads like a messenger RNA. Ribosomes translate it as soon as it is free, and one of the first proteins made is the enzyme that will copy the genome. Again the purified genome works on its own.</p>
+<p><b>Negative sense RNA.</b> A <b>negative sense</b> genome is the complement of the message, so it has to be copied into the readable strand before anything can be translated. No animal cell has an enzyme that copies RNA into RNA, so the virus carries one inside the particle. Hand the cell the genome alone and nothing happens.</p>
+<p><b>Retroviruses.</b> A <b>retrovirus</b> carries an RNA genome and an enzyme for <b>reverse transcription</b>, which copies RNA into DNA, the opposite of the usual direction. The DNA copy is then inserted into a host chromosome, where it is called a <b>provirus</b>. From then on it is copied whenever the cell divides, and every daughter cell carries it.</p>
+<table class="compare">
+<thead><tr><th>Genome</th><th>What the particle must bring</th><th>Purified genome infectious?</th></tr></thead>
+<tbody>
+<tr><th>Double-stranded DNA</th><td>Nothing extra</td><td>Yes</td></tr>
+<tr><th>Positive sense RNA</th><td>Nothing extra</td><td>Yes</td></tr>
+<tr><th>Negative sense RNA</th><td>An enzyme that copies RNA into RNA</td><td>No</td></tr>
+<tr><th>Retrovirus RNA</th><td>Reverse transcriptase</td><td>No</td></tr>
+</tbody>
+</table>
+
+<h2>What a provirus means for treatment</h2>
+<div class="worked">
+<p><b>Worked problem: reading a treatment course.</b> A patient on a compound that blocks reverse transcriptase has 120,000 viral RNA copies per mL of blood at week 0 and 200 at week 12, while the number of blood cells carrying inserted viral DNA runs 900, 880 and 870 per million. Treatment stops at week 48, and at week 52 the blood holds 90,000 copies per mL. What do the numbers say?</p>
+<p><b>1. Fall in RNA:</b> $\frac{120{,}000 - 200}{120{,}000} \times 100 = 99.83\%$.</p>
+<p><b>2. Change in inserted DNA:</b> almost none. The compound blocks the step before insertion, so copies already in chromosomes are untouched.</p>
+<p><b>3. After stopping:</b> production restarts from those proviruses, so the blood figure climbs back.</p>
+<p><b>4. The lesson:</b> blocking one step controls the infection while the compound is taken. It does not remove what has already been inserted.</p>
+</div>
+<p>The reason such a compound is tolerable for a patient at all is worth saying plainly: human cells have no enzyme that copies RNA into DNA for their own use, so the target belongs to the virus alone.</p>
+
+<h2>Segments, and change in one step</h2>
+<p>Some viruses carry a <b>segmented genome</b>: the genes are split across several separate pieces packed into one particle. When two strains infect the same cell, new particles take one copy of each segment from whatever is present, so whole genes can swap between strains in a single step.</p>
+<figure id="fig-mix" data-fig="segment-mixing"><figcaption>Eight segments, two sources, and a great many possible particles.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how many kinds of particle?</b> A virus has 8 segments. Two strains infect one cell, and each segment of a new particle comes at random from either strain. How many combinations are possible, how many of 4,000 particles are expected to be all strain 1, and how many carry segments 4 and 7 from strain 2?</p>
+<p><b>1. Combinations:</b> two choices for each of 8 segments, so $2^8 = 256$.</p>
+<p><b>2. All from strain 1:</b> one combination in 256, so $\frac{4000}{256} = 15.6$, about 16 particles.</p>
+<p><b>3. Two named segments from strain 2:</b> the other six do not matter, so $4000 \times \frac{1}{2} \times \frac{1}{2} = 1000$ particles.</p>
+<p><b>4. Watch the trap:</b> fixing two segments is not the same question as fixing all eight. Multiply only the probabilities you are actually constraining.</p>
+</div>
+<p>Copying errors give small changes; swapping segments gives large ones. RNA viruses do plenty of the first kind as well, because they copy their genomes with little or no proofreading. At about 1 error in 10,000 nucleotides, a 30,000 nucleotide genome picks up roughly 3 changes every time it is copied, so a virus population is a mixture of slightly different genomes rather than a set of identical twins.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Assuming any genome is infectious on its own.</b> It depends on what the cell can read or copy.</li>
+<li><b>Mixing up the two copying enzymes.</b> One copies RNA into RNA for negative sense viruses; reverse transcriptase copies RNA into DNA.</li>
+<li><b>Adding choices instead of multiplying them.</b> Eight segments with two sources give 2<sup>8</sup>, not 16.</li>
+<li><b>Expecting a blocked step to clear a provirus.</b> Inserted DNA stays in the chromosome.</li>
+<li><b>Treating a virus population as identical particles.</b> With that error rate it is a mixture.</li>
+</ul>
