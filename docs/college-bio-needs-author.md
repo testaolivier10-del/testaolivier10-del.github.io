@@ -14,3 +14,5 @@
 - Cell biology 1.5: lysosome density varies by source (1.21 to 1.23 g/mL in untreated rat liver, 1.15 to 1.20 in human liver, 1.12 in one textbook figure and after Triton WR-1339). We show 1.21 and say rat liver; confirm that is the value to teach.
 - Biochemistry, `nucleotide-metabolism`: building one IMP is counted as 6 ATP equivalents (animals). Each step was checked in part, but no source with the total was opened; confirm in a textbook (item 14 depends on the number, which it states).
 - Biochemistry, peptide-charge notes: "about one in five" histone residues being lysine or arginine is from memory; confirm it against the UniProt sequences.
+- Cell biology, `extracellular-matrix`: collagen half unwound near 40 °C with OH groups and 25 °C without is the usual pair of values, but no page the reviewer opened prints it; confirm in a textbook.
+- Cell biology, `stem-cells`: Japan's two conditional approvals (March 2026) are dated in the notes; refresh them, and the diabetes and eye trials, before launch.
