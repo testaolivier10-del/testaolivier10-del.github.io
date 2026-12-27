@@ -1,0 +1,711 @@
+{
+ "stimuli": {
+  "growth-curve-s1": {
+   "kind": "quantitative",
+   "title": "One flask for 30 hours",
+   "text": "A flask of broth gets a few cells and is kept warm. Nothing is added or removed. Living cells are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Counts in a closed flask (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "Living cells per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>5</sup>"
+     ],
+     [
+      "2",
+      "1.0 × 10<sup>5</sup>"
+     ],
+     [
+      "4",
+      "1.6 × 10<sup>6</sup>"
+     ],
+     [
+      "6",
+      "2.6 × 10<sup>7</sup>"
+     ],
+     [
+      "8",
+      "4.1 × 10<sup>8</sup>"
+     ],
+     [
+      "10",
+      "2.0 × 10<sup>9</sup>"
+     ],
+     [
+      "16",
+      "2.0 × 10<sup>9</sup>"
+     ],
+     [
+      "24",
+      "4.0 × 10<sup>8</sup>"
+     ],
+     [
+      "30",
+      "8.0 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  },
+  "growth-curve-s2": {
+   "kind": "quantitative",
+   "title": "How long is the lag?",
+   "text": "The same strain is moved into new flasks in four ways. The time before the count starts to rise is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Length of the lag (invented data for practice)",
+    "cols": [
+     "Cells taken from",
+     "Moved to",
+     "Lag (hours)"
+    ],
+    "rows": [
+     [
+      "rich broth, log phase",
+      "rich broth",
+      "0.1"
+     ],
+     [
+      "rich broth, stationary phase",
+      "rich broth",
+      "1.4"
+     ],
+     [
+      "rich broth, log phase",
+      "glucose and salts",
+      "3.2"
+     ],
+     [
+      "rich broth, log phase, then 15 min of mild heat",
+      "rich broth",
+      "4.6"
+     ]
+    ]
+   }
+  },
+  "growth-curve-s3": {
+   "kind": "quantitative",
+   "title": "Living cells and all cells",
+   "text": "A closed flask has reached its peak. Living cells are counted by growing them. All cells, living and dead, are counted under a microscope.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to count one flask (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "All cells per mL",
+     "Living cells per mL"
+    ],
+    "rows": [
+     [
+      "10",
+      "2.0 × 10<sup>9</sup>",
+      "1.9 × 10<sup>9</sup>"
+     ],
+     [
+      "24",
+      "2.0 × 10<sup>9</sup>",
+      "1.2 × 10<sup>9</sup>"
+     ],
+     [
+      "48",
+      "1.9 × 10<sup>9</sup>",
+      "1.9 × 10<sup>8</sup>"
+     ],
+     [
+      "72",
+      "1.7 × 10<sup>9</sup>",
+      "2.5 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-growth-curve-1",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are cells doing in lag phase?",
+   "options": [
+    "Dying faster than they divide",
+    "Doubling at their fastest rate",
+    "Resting, with their reactions switched off",
+    "Making the enzymes and parts that they need for growth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number stays flat, but the cells grow in size and change what is inside them.",
+    "options": [
+     "That is death phase, at the other end of the curve.",
+     "That is log phase.",
+     "They are busy. They just do not divide yet.",
+     "Right: they adjust to the new medium before they start to divide."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-2",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which stretch are the cells in lag phase?",
+   "stimulus": "growth-curve-s1",
+   "options": [
+    "0 to 2 hours",
+    "4 to 8 hours",
+    "10 to 16 hours",
+    "24 to 30 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two stretches are flat. Lag is the one before the rise.",
+    "options": [
+     "Right: the count has not changed yet.",
+     "The count rises about 16 times in each 2 hours here. That is log phase.",
+     "The count is also flat here, but at its top. That is stationary phase.",
+     "The count is falling. That is death phase."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-3",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many times do the cells double between 2 and 4 hours?",
+   "stimulus": "growth-curve-s1",
+   "why": {
+    "correct": "The count rises 16 times, and $16 = 2 \\times 2 \\times 2 \\times 2$. That is 4 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      100000.0,
+      1600000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is how many times larger the count became. Count how often you double 1 to reach 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-4",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From 8 to 10 hours the count rises 5 times. From 6 to 8 hours it rose 16 times. What does this show?",
+   "stimulus": "growth-curve-s1",
+   "options": [
+    "The cells doubled at the same speed throughout",
+    "The cells began to die at 8 hours",
+    "Growth had begun to slow before 10 hours",
+    "The cells grew faster near the end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Phases blend into each other. Use only the part with a constant rate to measure growth.",
+    "options": [
+     "Then the rise would have been 16 times again.",
+     "The count was still rising after 8 hours.",
+     "Right: the culture was leaving log phase as food ran short.",
+     "A rise of 5 times is slower than one of 16 times."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-5",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the peak number of living cells is left at 30 hours?",
+   "stimulus": "growth-curve-s1",
+   "why": {
+    "correct": "$\\frac{8.0 \\times 10^7}{2.0 \\times 10^9} = 0.04$, or 4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      80000000.0,
+      2000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        80000000.0,
+        400000000.0
+       ]
+      },
+      "why": "That compares with 24 hours. The peak was 2.0 × 10<sup>9</sup>."
+     },
+     {
+      "value": 96,
+      "why": "That is the share that has died."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-6",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 16 hours, 1 mL of the culture is moved to 100 mL of fresh warm broth. What will the count in the new flask do?",
+   "stimulus": "growth-curve-s1",
+   "options": [
+    "Fall at once, because the cells are old",
+    "Stay flat for a while and then rise",
+    "Rise at once at top speed",
+    "Stay flat for good"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Stationary phase is a pause. A new lag phase comes first, then growth.",
+    "options": [
+     "Most of the cells are alive at 16 hours. Fresh food lets them grow again.",
+     "Right: cells from stationary phase need time to rebuild before they divide.",
+     "That is more likely with cells that were in log phase.",
+     "They stopped for lack of food, and the new flask has plenty."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-7",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the lag so short in the first row?",
+   "stimulus": "growth-curve-s2",
+   "options": [
+    "The cells already have what they need for this broth",
+    "Rich broth has more oxygen than the other media",
+    "Moving cells makes them divide more quickly",
+    "There were more cells at the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The lag measures how much a cell must change before it can divide.",
+    "options": [
+     "Right: they were growing in the same medium a moment ago.",
+     "Nothing in the table is about oxygen, and rows two and four use rich broth too.",
+     "All four groups were moved.",
+     "The table does not say so, and more cells would not shorten the lag of each one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-8",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours of lag are due to the change from rich broth to glucose and salts?",
+   "stimulus": "growth-curve-s2",
+   "why": {
+    "correct": "Compare rows that differ only in the new medium: 3.2 − 0.1 = 3.1 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.2,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.2,
+        1.4
+       ]
+      },
+      "why": "Those rows also differ in the state of the cells. Compare the two rows with log phase cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-9",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What must cells do in glucose and salts that they did not have to do in rich broth?",
+   "stimulus": "growth-curve-s2",
+   "options": [
+    "Take up water through the membrane",
+    "Copy their DNA before they divide",
+    "Make their own amino acids and vitamins",
+    "Give off waste into the medium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Making a whole set of new enzymes takes hours. That is most of this lag.",
+    "options": [
+     "They do this in both.",
+     "They do this in both.",
+     "Right: rich broth supplied these. Now the cells need the enzymes to build them.",
+     "They do this in both."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-10",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Food is heated gently, which kills some cells and injures the rest. What does the last row suggest for a test done one hour later?",
+   "stimulus": "growth-curve-s2",
+   "options": [
+    "The count will be too high, since the heat feeds the cells",
+    "Few or no cells may show, although living ones remain",
+    "The test will be right, because dead cells do not grow",
+    "The count will double, because injured cells break in two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Labs often let food samples rest in rich broth before they test them, so injured cells can recover.",
+    "options": [
+     "Heat damages cells. It does not feed them.",
+     "Right: injured cells can take hours to repair themselves and start to divide.",
+     "The dead ones are not the problem. The injured ones are.",
+     "Division starts only after repair."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-11",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cells are alive at 24 hours?",
+   "stimulus": "growth-curve-s3",
+   "why": {
+    "correct": "$\\frac{1.2 \\times 10^9}{2.0 \\times 10^9} = 0.60$, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.2,
+      2.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the share that is dead or no longer divides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-12",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the count of all cells hardly change while living cells fall?",
+   "stimulus": "growth-curve-s3",
+   "options": [
+    "New cells replace the dead ones exactly",
+    "The microscope shows dead cells but misses living ones",
+    "The dead cells go on dividing for a day or two",
+    "Dead cells stay whole for a long time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"How many cells?\" has two answers. Always ask how they were counted.",
+    "options": [
+     "Then the living count would not fall.",
+     "It sees living and dead cells alike.",
+     "Dead cells do not divide.",
+     "Right: they are still there to be seen, though they no longer grow. Some break open late."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-13",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times fewer living cells are there at 72 hours than at 48 hours?",
+   "stimulus": "growth-curve-s3",
+   "why": {
+    "correct": "$\\frac{1.9 \\times 10^8}{2.5 \\times 10^7} = 7.6$ times fewer in one day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190000000.0,
+      25000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25000000.0,
+        190000000.0
+       ]
+      },
+      "why": "Upside down: put the earlier, larger count on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-14",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug kills cells only while they are building new cell wall. When would it work best on this strain?",
+   "stimulus": "growth-curve-s3",
+   "options": [
+    "In log phase",
+    "In stationary phase",
+    "In death phase",
+    "Equally in each of the phases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is one reason why slow-growing germs are hard to treat. Penicillin acts in this way.",
+    "options": [
+     "Right: every cell is building wall as fast as it can.",
+     "Little new wall is made then, so many cells survive the drug.",
+     "Most of the cells that are left are not growing.",
+     "The drug needs wall building, and that differs between phases."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-15",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the story of a closed flask.",
+   "why": {
+    "correct": "Death phase follows if nothing changes."
+   },
+   "specific": {
+    "frame": "First the cells adjust in ___. Then they double steadily in ___. When food runs short or waste builds up, they enter ___.",
+    "slots": {
+     "a": {
+      "label": "Beginning",
+      "options": [
+       "lag phase",
+       "death phase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes last, when more cells die than form."
+      }
+     },
+     "b": {
+      "label": "Middle",
+      "options": [
+       "log phase",
+       "stationary phase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number stays level then. It does not double."
+      }
+     },
+     "c": {
+      "label": "Next",
+      "options": [
+       "stationary phase",
+       "lag phase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the start in a new medium."
+      }
+     }
+    },
+    "model": "First the cells adjust in lag phase. Then they double steadily in log phase. When food runs short or waste builds up, they enter stationary phase."
+   }
+  },
+  {
+   "id": "mbi-growth-curve-16",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemostat holds 400 mL. Fresh medium flows in at 100 mL per hour, and culture flows out at the same rate. What fraction of the culture is replaced each hour?",
+   "why": {
+    "correct": "$\\frac{100}{400} = 0.25$ per hour. In a steady state the cells must grow just fast enough to replace a quarter of themselves each hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "1/h",
+    "askUnit": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        100
+       ]
+      },
+      "why": "That is how many hours it takes for one full volume to flow in. Divide the flow by the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-17",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which could end log phase in a closed flask that is kept warm? Select all that apply.",
+   "options": [
+    "Glucose runs out",
+    "Acid from fermentation lowers the pH",
+    "The cells have divided a fixed number of times",
+    "The cells have grown used to the warmth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Whatever runs out first, or builds up first, sets the end. In a dense culture that is often oxygen.",
+    "options": [
+     "Right: without energy and carbon, cells stop dividing.",
+     "Right: waste can stop growth while food is still left.",
+     "Not right: bacteria have no such limit. Move them to fresh broth and they go on.",
+     "Not right: a steady, suitable temperature lets them go on."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-curve-18",
+   "unit": "microbial-growth",
+   "topic": "growth-curve",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A broth has 3.0 g of glucose per liter and plenty of everything else. This strain forms 0.40 g of dry cells per gram of glucose. What is the most dry cells it can form per liter?",
+   "why": {
+    "correct": "$3.0 \\times 0.40 = 1.2$ g per liter. More starting cells would get there sooner, but would not add much to the total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.0,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.0,
+        0.4
+       ]
+      },
+      "why": "Each gram of glucose gives less than a gram of cells. Multiply."
+     }
+    ]
+   }
+  }
+ ]
+}
