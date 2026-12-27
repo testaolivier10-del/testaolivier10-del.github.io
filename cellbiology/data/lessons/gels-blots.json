@@ -1,0 +1,72 @@
+{
+ "topic": "gels-blots",
+ "hook": "A lab once cut up human DNA with an enzyme and got about a million pieces. On a gel they look like one long smear. A blot finds the single piece that you want.",
+ "prereq": [
+  {
+   "q": "Which part of DNA carries negative charge?",
+   "options": [
+    "The phosphates in the backbone",
+    "The bases",
+    "The hydrogen bonds"
+   ],
+   "correct": 0,
+   "why": "Each nucleotide adds one negative charge.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "A circular plasmid is cut at two sites. How many pieces form?",
+   "options": [
+    "Two",
+    "Three",
+    "One"
+   ],
+   "correct": 0,
+   "why": "In a circle, pieces equal cuts.",
+   "review": "restriction-cloning"
+  }
+ ],
+ "figure": {
+  "figure": "gels-blots-western",
+  "caption": "Look at the actin band before you believe the other one."
+ },
+ "chain": [
+  {
+   "cause": "An electric field pulls the molecules through a gel",
+   "effect": "small ones move farther"
+  },
+  {
+   "cause": "The sorted molecules are moved onto a thin sheet",
+   "effect": "they can be reached by a probe"
+  },
+  {
+   "cause": "A probe pairs with one sequence, or an antibody holds one protein",
+   "effect": "one band appears among thousands"
+  },
+  {
+   "cause": "The band is divided by a loading control",
+   "effect": "lanes can be compared"
+  }
+ ],
+ "ideas": [
+  "<b>Gel:</b> sorts by size. Distance follows the log of the size.",
+  "<b>Southern:</b> DNA. <b>Northern:</b> RNA. <b>Western:</b> protein.",
+  "Position of a band = size. Strength of a band = amount.",
+  "<b>Loading control:</b> compare ratios, not bands.",
+  "Follow a gene from DNA to RNA to protein. The first step that looks different is where the problem is."
+ ],
+ "misconception": {
+  "wrong": "A weaker band means that the cells have less of the protein.",
+  "right": "It may mean that less sample was loaded. Divide by the loading control first."
+ },
+ "check": [
+  "cel-gels-blots-1",
+  "cel-gels-blots-2",
+  "cel-gels-blots-6",
+  "cel-gels-blots-7",
+  "cel-gels-blots-8",
+  "cel-gels-blots-10",
+  "cel-gels-blots-11",
+  "cel-gels-blots-13"
+ ],
+ "summary": "Gels sort molecules by size, and blots pick out one of them. Read a band twice: where it is tells you the size, and how strong it is tells you the amount. Correct the amount with a loading control. Then ask what the band can prove: it shows how much is there, not why."
+}

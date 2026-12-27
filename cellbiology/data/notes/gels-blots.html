@@ -1,0 +1,58 @@
+<p>Take all the proteins of a cell, thousands of kinds, and ask how much there is of one. Or take all of its DNA and ask how long the piece with your gene is. The plan is the same in both cases: sort everything by size, then light up the one you want.</p>
+
+<h2>Sorting by size</h2>
+<p>In <b>gel electrophoresis</b>, samples go into small wells at one end of a gel, and an electric field is switched on. DNA is negative, so it moves toward the positive end. The gel is full of tiny pores. Short pieces slip through, and long ones are held back.</p>
+<p>A <b>size ladder</b> with known pieces runs in its own lane. Compare your band with it to read the size.</p>
+<figure id="fig-gel" data-fig="gels-blots-gel"><figcaption>The long pieces crowd together near the wells, because distance follows the log of the size.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: read a size between two ladder bands.</b> Ladder bands of 3,000 and 1,000 bp are at 32 and 50 mm. Your band is at 41 mm. How long is it?</p>
+<p><b>1. Where is it?</b> Halfway: 41 is the middle of 32 and 50.</p>
+<p><b>2. Go halfway on the log scale.</b> log 3,000 = 3.48 and log 1,000 = 3.00. The middle is 3.24.</p>
+<p><b>3. Go back.</b> $10^{3.24} = 1,700$ bp.</p>
+<p><b>4. Compare with a plain average.</b> 2,000 bp would be too long. Gels do not work on an ordinary scale.</p>
+</div>
+<p>Proteins need an extra step, since they come in all shapes and charges. Heating them with the detergent SDS unfolds the chains and coats them with negative charge. Then size is the main thing left to sort by.</p>
+
+<h2>Finding one among thousands</h2>
+<p>A <b>blot</b> moves the sorted molecules from the gel onto a thin sheet, where a probe can reach them. The probe holds one target and carries a label.</p>
+<table class="compare">
+<thead><tr><th>Blot</th><th>Sorted molecule</th><th>Probe</th><th>What it answers</th></tr></thead>
+<tbody>
+<tr><th>Southern</th><td>DNA pieces cut by an enzyme</td><td>A labeled strand that pairs with the gene</td><td>Is the gene there, and in a piece of what size?</td></tr>
+<tr><th>Northern</th><td>RNA</td><td>A labeled strand that pairs with the RNA</td><td>How long is the RNA, and how much is there?</td></tr>
+<tr><th>Western</th><td>Protein</td><td>An antibody</td><td>How large is the protein, and how much is there?</td></tr>
+</tbody>
+</table>
+<p>For many questions, PCR has replaced the <b>Southern blot</b> and qPCR the <b>northern blot</b>. Both blots still show something that a short amplicon cannot: the size of the whole piece. The <b>western blot</b> is used every day.</p>
+
+<h2>How much is there?</h2>
+<p>A stronger band means more of the target, but only if each lane got the same amount of sample. To check, probe the same lanes for a protein with a steady level, such as actin. This is the <b>loading control</b>. Divide, then compare.</p>
+<figure id="fig-western" data-fig="gels-blots-western"><figcaption>The band at 4 hours looks very weak. Half of that is the drug, and half is less sample.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: correct a blot.</b> In normal cells a protein band reads 640 and actin 800. In cells from a patient they read 480 and 1,200. How much of the protein do the patient's cells have, as a percent of normal?</p>
+<p><b>1. Normal.</b> $\frac{640}{800} = 0.80$.</p>
+<p><b>2. Patient.</b> $\frac{480}{1200} = 0.40$.</p>
+<p><b>3. Compare.</b> $\frac{0.40}{0.80} = 50\%$.</p>
+<p><b>4. Look back.</b> The bands alone gave 75%. The patient's lane had more sample, and this hid part of the loss.</p>
+</div>
+
+<h2>Following a gene from DNA to protein</h2>
+<p>The three blots together tell you at which step a mutation acts. Start with the DNA and stop at the first level that looks different.</p>
+<ul>
+<li><b>DNA piece shorter.</b> Part of the gene region is missing.</li>
+<li><b>DNA normal, no mRNA.</b> The gene is not copied, or the RNA is lost at once.</li>
+<li><b>mRNA normal, protein short.</b> An early stop codon is likely.</li>
+<li><b>mRNA normal, protein weak.</b> The protein is made slowly or broken down fast.</li>
+</ul>
+<p>A small change, such as one base, can leave all three blots looking normal. The protein may still not work.</p>
+
+<h2>Is it the right band?</h2>
+<p>Antibodies sometimes hold the wrong protein. The best check is a sample that lacks the protein, such as cells without its gene. The band should be gone there. A band at about the right size is not enough, because thousands of proteins share the same range.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the top of the gel as small.</b> The wells are at the top. What stays near them is large.</li>
+<li><b>Comparing bands without the loading control.</b> Compare ratios.</li>
+<li><b>Turning an amount into a cause.</b> Less protein can come from less mRNA, slower translation or faster breakdown.</li>
+<li><b>Measuring an uncut plasmid against a linear ladder.</b> Circles run at their own speed. Cut them once first.</li>
+</ul>

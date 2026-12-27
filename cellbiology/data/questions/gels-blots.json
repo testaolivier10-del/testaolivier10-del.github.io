@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "gels-blots-s1": {
+   "kind": "quantitative",
+   "title": "Reading a ladder",
+   "text": "A gel was run with a ladder of DNA pieces of known size. The distances were measured from the wells. Next to it, a linear piece of virus DNA had been cut once by a restriction enzyme.",
+   "invented": true,
+   "table": {
+    "caption": "Distances on a gel (invented data for practice)",
+    "cols": [
+     "Lane",
+     "Size (bp)",
+     "Distance (mm)"
+    ],
+    "rows": [
+     [
+      "Ladder",
+      "4,000",
+      "30"
+     ],
+     [
+      "Ladder",
+      "2,000",
+      "40"
+     ],
+     [
+      "Ladder",
+      "1,000",
+      "50"
+     ],
+     [
+      "Ladder",
+      "500",
+      "60"
+     ],
+     [
+      "Cut virus DNA, band 1",
+      "?",
+      "35"
+     ],
+     [
+      "Cut virus DNA, band 2",
+      "?",
+      "60"
+     ]
+    ]
+   }
+  },
+  "gels-blots-s2": {
+   "kind": "quantitative",
+   "title": "Does the protein really fall?",
+   "text": "Cells were treated with a drug. At several times, their proteins were sorted on a gel and probed with an antibody against protein V. The same lanes were then probed for actin as a loading control. Band strength was measured by a camera.",
+   "invented": true,
+   "table": {
+    "caption": "Band strength on a western blot (invented data for practice)",
+    "cols": [
+     "Hours with the drug",
+     "Protein V band",
+     "Actin band"
+    ],
+    "rows": [
+     [
+      "0",
+      "900",
+      "1,000"
+     ],
+     [
+      "2",
+      "450",
+      "500"
+     ],
+     [
+      "8",
+      "270",
+      "900"
+     ],
+     [
+      "24",
+      "90",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "gels-blots-s3": {
+   "kind": "quantitative",
+   "title": "DNA, RNA, protein",
+   "text": "Three cell lines have a mutation in the same gene. Each was tested with a Southern blot (one piece of DNA that holds the gene), a northern blot and a western blot. The antibody holds the front end of the protein.",
+   "invented": true,
+   "table": {
+    "caption": "Size of the band in each blot (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Southern",
+     "Northern",
+     "Western"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "5.0 kb",
+      "2.2 kb",
+      "48 kDa"
+     ],
+     [
+      "Line 1",
+      "5.0 kb",
+      "2.2 kb",
+      "31 kDa"
+     ],
+     [
+      "Line 2",
+      "5.0 kb",
+      "No band",
+      "No band"
+     ],
+     [
+      "Line 3",
+      "3.6 kb",
+      "1.3 kb",
+      "20 kDa"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-gels-blots-1",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does DNA move toward the positive end of a gel?",
+   "options": [
+    "Its phosphate groups are negative",
+    "Its bases are positive",
+    "The gel is thicker at the negative end",
+    "It is carried there by proteins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Long and short DNA have the same charge for each unit of length. The gel is what separates them, because long molecules are slowed more.",
+    "options": [
+     "Right: each nucleotide has one, so all DNA is pulled the same way.",
+     "The bases are mostly uncharged at this pH. The charge is in the backbone.",
+     "The gel is the same throughout. The electric field does the pulling.",
+     "No proteins are needed. DNA moves by its own charge."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-2",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What pattern do the ladder bands follow?",
+   "stimulus": "gels-blots-s1",
+   "options": [
+    "Each 1,000 bp takes 10 mm off the distance",
+    "Distance is twice the size",
+    "Each halving of the size adds 10 mm",
+    "Distance does not depend on size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why the bands of a ladder crowd together at the top.",
+    "options": [
+     "From 4,000 to 2,000 is a step of 2,000 bp and also costs 10 mm.",
+     "A larger piece moves less, not more.",
+     "Right: distance follows the log of the size, so equal ratios give equal steps.",
+     "The table shows 30 mm for 4,000 bp and 60 mm for 500 bp."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-3",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long is the piece in band 1, in bp? Use the log pattern of the ladder.",
+   "stimulus": "gels-blots-s1",
+   "why": {
+    "correct": "35 mm lies halfway between 30 and 40 mm. On a log scale, halfway between 4,000 and 2,000 is $\\sqrt{4000 \\times 2000} = 2,830$ bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "mean",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          4000
+         ]
+        },
+        {
+         "fn": "log10",
+         "args": [
+          2000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "value": 3000,
+      "why": "That is halfway on an ordinary scale. The gel works on a log scale, so take the log of each size first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-4",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how long was the virus DNA before it was cut, in bp?",
+   "stimulus": "gels-blots-s1",
+   "why": {
+    "correct": "It was linear and cut once, so it gave two pieces: 2,830 + 500 = 3,330 bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "mean",
+         "args": [
+          {
+           "fn": "log10",
+           "args": [
+            4000
+           ]
+          },
+          {
+           "fn": "log10",
+           "args": [
+            2000
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 80,
+    "mistakes": [
+     {
+      "value": 2830,
+      "why": "That is the larger piece alone. Add the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-5",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two bands hold equal <i>numbers</i> of molecules. How do they look with a dye that binds all along the DNA?",
+   "stimulus": "gels-blots-s1",
+   "options": [
+    "Equally bright",
+    "Band 1 is brighter",
+    "Band 2 is brighter",
+    "Band 2 is too faint for a gel to show"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Brightness follows the mass of DNA. Divide by the length to compare numbers of molecules.",
+    "options": [
+     "Equal numbers do not mean equal amounts of DNA.",
+     "Right: each of its molecules is almost six times longer, so it holds more dye.",
+     "Short molecules hold less dye each.",
+     "It is weaker, but it can show up if enough DNA was loaded."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-6",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to protein V in the first 2 hours?",
+   "stimulus": "gels-blots-s2",
+   "options": [
+    "It fell by half",
+    "It doubled",
+    "The drug destroyed actin and protein V alike",
+    "It did not change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the ratios, not the bands.",
+    "options": [
+     "The band halved, and so did actin. Less sample was put in this lane.",
+     "Neither band rose.",
+     "Actin is back at 1,000 by 24 hours. A lane with less sample explains both bands.",
+     "Right: 900/1,000 and 450/500 are both 0.9."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-7",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the corrected level of protein V at 8 hours, as a percent of the level at 0 hours. Then give the number.",
+   "stimulus": "gels-blots-s2",
+   "why": {
+    "correct": "The ratios are 0.30 and 0.90: $100 \\times \\frac{0.30}{0.90} = 33\\%$."
+   },
+   "setup": {
+    "answer": "100 * (270 / 900) / (900 / 1000)",
+    "mistakes": [
+     {
+      "expr": "100 * 270 / 900 / 1",
+      "why": "That compares V with actin at 8 hours. Now divide by the same ratio at 0 hours."
+     },
+     {
+      "expr": "100 * (900 / 1000) / (270 / 900)",
+      "why": "Upside down. The level at 0 hours is the reference, so it goes at the bottom."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           270,
+           900
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           900,
+           1000
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "cel-gels-blots-8",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the drug also lowers actin itself. Why would that be a problem?",
+   "stimulus": "gels-blots-s2",
+   "options": [
+    "The fall of protein V would look too small",
+    "The fall of protein V would look too large",
+    "The antibody against V would stop working",
+    "The proteins would no longer be sorted by size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A loading control must be steady in the conditions of the experiment. That has to be checked.",
+    "options": [
+     "Right: you would divide by a number that is falling too, and part of the loss would be hidden.",
+     "A smaller number at the bottom of the ratio makes the result larger, so the loss looks smaller.",
+     "That antibody does not depend on actin.",
+     "The gel sorts them just as before."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-9",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The blot shows less protein V at 24 hours. Which conclusion goes beyond the data?",
+   "stimulus": "gels-blots-s2",
+   "options": [
+    "The amount of protein V is lower than at the start",
+    "The change in protein V is larger than the change in actin",
+    "The drug switches off the gene for protein V",
+    "Less protein V was found in the lane at 24 hours than at 8 hours"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A western blot tells you how much is there. It does not tell you why.",
+    "options": [
+     "The corrected values show this: 0.09 against 0.9.",
+     "The actin band is the same at 0 and 24 hours.",
+     "Right: the blot shows an amount. Faster breakdown or slower translation could lower it as well.",
+     "The table shows 90 against 270, with similar actin."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-10",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of mutation fits line 1?",
+   "stimulus": "gels-blots-s3",
+   "options": [
+    "A large deletion of DNA",
+    "A stop codon that comes too early",
+    "A change that destroys the promoter",
+    "A change that makes the mRNA longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go from DNA to RNA to protein and find the first step that looks different.",
+    "options": [
+     "The Southern band has the normal size.",
+     "Right: gene and mRNA have the normal size, and the protein ends too soon.",
+     "The mRNA is there, at its normal size.",
+     "The northern band is at 2.2 kb, as in normal cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-11",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely problem in line 2?",
+   "stimulus": "gels-blots-s3",
+   "options": [
+    "The protein is broken down too fast",
+    "The gene has been lost",
+    "Ribosomes skip the start codon",
+    "The gene is not copied into stable mRNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No mRNA, no protein. The first missing step is the one to explain.",
+    "options": [
+     "Then the mRNA would still be there.",
+     "The Southern blot shows it, in a piece of the normal size.",
+     "That would leave the mRNA band in place.",
+     "Right: the DNA looks fine and the mRNA is missing. A broken promoter would do this."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-12",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many amino acids long is the protein in line 1? Use 0.110 kDa for each amino acid.",
+   "stimulus": "gels-blots-s3",
+   "why": {
+    "correct": "$\\frac{31}{0.110} = 282$ amino acids, against 436 for the normal protein."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      31,
+      0.11
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        31,
+        0.11
+       ]
+      },
+      "why": "Divide the mass of the protein by the mass of one amino acid. Many amino acids fit into 31 kDa."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        0.11
+       ]
+      },
+      "why": "That is the normal protein. Line 1 makes one of 31 kDa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-13",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new antibody that holds the <i>back</i> end of the protein is used on line 1. What do you expect?",
+   "stimulus": "gels-blots-s3",
+   "options": [
+    "A band at 31 kDa",
+    "A band at 48 kDa",
+    "No band",
+    "A band at 17 kDa, for the missing part"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An empty lane can mean \"no protein\" or \"not the part I am looking for\". Know what your antibody sees.",
+    "options": [
+     "The short protein lacks its back end, so this antibody has nothing to hold.",
+     "No protein of normal length is made in this line.",
+     "Right: the part that the antibody recognizes was never made.",
+     "The part after the stop codon is not translated."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-14",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each blot with its target and its probe.",
+   "why": {
+    "correct": "Southern is the name of the person who invented the first one. The other two names are a play on it."
+   },
+   "specific": {
+    "frame": "A Southern blot finds ___. A northern blot finds ___. A western blot finds protein with ___.",
+    "slots": {
+     "a": {
+      "label": "Southern",
+      "options": [
+       "DNA",
+       "RNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the northern blot."
+      }
+     },
+     "b": {
+      "label": "Northern",
+      "options": [
+       "RNA",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the Southern blot."
+      }
+     },
+     "c": {
+      "label": "Western probe",
+      "options": [
+       "an antibody",
+       "a labeled DNA strand"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA strands pair with nucleic acids. A protein needs an antibody."
+      }
+     }
+    },
+    "model": "A Southern blot finds DNA. A northern blot finds RNA. A western blot finds protein with an antibody."
+   }
+  },
+  {
+   "id": "cel-gels-blots-15",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before proteins are sorted by size, they are heated with the detergent SDS. What does this do? Select all that apply.",
+   "options": [
+    "It unfolds the proteins",
+    "It cuts the proteins to one common length",
+    "It coats them with negative charge",
+    "It labels the protein that you are looking for"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Shape and charge are taken out of the picture. Size is left.",
+    "options": [
+     "Right: a compact ball and a long thread of the same mass would move differently.",
+     "Not right: the chains keep their lengths. That is what the gel measures.",
+     "Right: they all move the same way, and their own charge matters little.",
+     "Not right: SDS binds nearly all proteins alike. The antibody comes later."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-16",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A western blot shows a band at the expected size. Which control best shows that the band is the right protein? Select all that apply.",
+   "options": [
+    "A ladder with a band at that size",
+    "A strong actin band in the same lane",
+    "A second film with a longer exposure",
+    "A lane of cells that lack the gene for the protein"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Antibodies can hold the wrong protein. A sample without the right one is the test.",
+    "options": [
+     "Not right: many proteins share a size.",
+     "Not right: that shows there was enough sample.",
+     "Not right: the same band would just be darker.",
+     "Right: if the band is still there, the antibody holds something else."
+    ]
+   }
+  },
+  {
+   "id": "cel-gels-blots-17",
+   "unit": "molecular-techniques",
+   "topic": "gels-blots",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An uncut plasmid of 4 kb runs as two bands on a gel, and neither lines up with 4 kb on the ladder. Why?",
+   "options": [
+    "Circles move differently from linear DNA",
+    "The plasmid is really two plasmids",
+    "The gel sorts DNA by its sequence",
+    "The plasmid has no negative charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cut the circle once before you measure its size.",
+    "options": [
+     "Right: a tightly twisted circle runs fast, and a relaxed one runs slowly. The ladder is linear.",
+     "Cut it with an enzyme that has one site, and it becomes one band at 4 kb.",
+     "It sorts by size and shape.",
+     "Any DNA has negative phosphates."
+    ]
+   }
+  }
+ ]
+}
