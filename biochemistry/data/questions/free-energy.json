@@ -1,0 +1,895 @@
+{
+ "stimuli": {
+  "free-energy-s1": {
+   "kind": "quantitative",
+   "title": "Four reactions",
+   "text": "Each reaction turns one compound into one other compound, at 25 °C and pH 7. (<i>RT</i> = 2.48 kJ/mol.)",
+   "invented": true,
+   "table": {
+    "caption": "Equilibrium constants (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "<i>K</i>′<sub>eq</sub>"
+    ],
+    "rows": [
+     [
+      "A → B",
+      "250"
+     ],
+     [
+      "C → D",
+      "4.0"
+     ],
+     [
+      "B → E",
+      "0.020"
+     ],
+     [
+      "M → N",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "free-energy-s2": {
+   "kind": "quantitative",
+   "title": "Coming from both sides",
+   "text": "You start a reaction, X ⇌ Y, in three tubes at 25 °C and wait until nothing changes.",
+   "invented": true,
+   "table": {
+    "caption": "Start and end of the reaction (invented data for practice)",
+    "cols": [
+     "Tube",
+     "X at start (mM)",
+     "Y at start (mM)",
+     "X at the end (mM)",
+     "Y at the end (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "10.0",
+      "0",
+      "1.6",
+      "8.4"
+     ],
+     [
+      "2",
+      "0",
+      "10.0",
+      "1.6",
+      "8.4"
+     ],
+     [
+      "3, twice the enzyme",
+      "10.0",
+      "0",
+      "1.6",
+      "8.4"
+     ]
+    ]
+   }
+  },
+  "free-energy-s3": {
+   "kind": "quantitative",
+   "title": "Heat and order",
+   "text": "Four reactions have these standard changes in enthalpy and entropy, taken as the same at all the temperatures here.",
+   "invented": true,
+   "table": {
+    "caption": "Enthalpy and entropy changes (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "Δ<i>H</i>°′ (kJ/mol)",
+     "Δ<i>S</i>°′ (J/mol per K)"
+    ],
+    "rows": [
+     [
+      "1",
+      "−40",
+      "−90"
+     ],
+     [
+      "2",
+      "+25",
+      "+110"
+     ],
+     [
+      "3",
+      "−15",
+      "+30"
+     ],
+     [
+      "4",
+      "+12",
+      "−20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-free-energy-1",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Δ<i>G</i>°′ tell you about a reaction?",
+   "options": [
+    "How fast it goes with an enzyme",
+    "How far it is from equilibrium in a cell",
+    "Where its equilibrium lies",
+    "How much heat it gives off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\Delta G^{\\circ\\prime} = -RT \\ln K'_{eq}$. One number fixes the other.",
+    "options": [
+     "Speed depends on the activation energy and the enzyme, not on Δ<i>G</i>°′.",
+     "That depends on the concentrations in the cell, which Δ<i>G</i>°′ does not include.",
+     "Right: Δ<i>G</i>°′ and <i>K</i>′<sub>eq</sub> are two ways to state the same fact.",
+     "Heat is the enthalpy change, which is only one part of free energy."
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-2",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for A → B, in kJ/mol?",
+   "stimulus": "free-energy-s1",
+   "why": {
+    "correct": "$\\Delta G^{\\circ\\prime} = -2.48 \\ln(250) = -2.48 \\times 5.52 = -13.7$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG0",
+     "args": [
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "dG0",
+         "args": [
+          250
+         ]
+        }
+       ]
+      },
+      "why": "Mind the minus sign. A constant above 1 gives a negative value."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -2.479,
+        {
+         "fn": "log10",
+         "args": [
+          250
+         ]
+        }
+       ]
+      },
+      "why": "That uses the log to base 10. The equation has the natural log, ln."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-3",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for B → E, in kJ/mol?",
+   "stimulus": "free-energy-s1",
+   "why": {
+    "correct": "$\\Delta G^{\\circ\\prime} = -2.48 \\ln(0.020) = -2.48 \\times (-3.91) = +9.7$ kJ/mol. A constant below 1 gives a positive value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG0",
+     "args": [
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "dG0",
+         "args": [
+          0.02
+         ]
+        }
+       ]
+      },
+      "why": "The log of 0.020 is negative, and the minus sign in front makes the answer positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-4",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is <i>K</i>′<sub>eq</sub> for the whole path A → E?",
+   "stimulus": "free-energy-s1",
+   "why": {
+    "correct": "The constants of steps in a row multiply: $250 \\times 0.020 = 5.0$. The free energies add: $-13.7 + 9.7 = -4.0$ kJ/mol, which also gives 5.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 250.02,
+      "why": "Free energies add, but equilibrium constants multiply."
+     },
+     {
+      "value": 12500,
+      "why": "Dividing gives the constant for A → B with B → E reversed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-5",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You mix equal amounts of M and N, each 1 M, and add an enzyme. What happens to the concentrations?",
+   "stimulus": "free-energy-s1",
+   "options": [
+    "They stay the same",
+    "M falls to nearly zero",
+    "N falls to nearly zero",
+    "Both rise as the enzyme works"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Δ<i>G</i>°′ = 0 means that the two are equal at equilibrium.",
+    "options": [
+     "Right: <i>K</i>′<sub>eq</sub> is 1.0, so equal amounts are already at equilibrium.",
+     "That would need a large constant.",
+     "That would need a very small constant.",
+     "The total of M and N does not change when one turns into the other."
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-6",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You start with 1.0 mM D and no C, and add an enzyme for C → D. How much C is there at equilibrium, in mM?",
+   "stimulus": "free-energy-s1",
+   "why": {
+    "correct": "At equilibrium $\\frac{[D]}{[C]} = 4.0$, so C is 1 part in 5: 0.20 mM. The reaction runs in reverse to get there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "The ratio of C to D is 1 to 4, so C is 1 part out of 5."
+     },
+     {
+      "value": 0.8,
+      "why": "That is what is left of D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-7",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>K</i>′<sub>eq</sub> for X → Y?",
+   "stimulus": "free-energy-s2",
+   "why": {
+    "correct": "$K'_{eq} = \\frac{[Y]}{[X]} = \\frac{8.4}{1.6} = 5.25$, using the values at the end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.4,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.6,
+        8.4
+       ]
+      },
+      "why": "That is upside down. Product goes on top."
+     },
+     {
+      "value": 0.84,
+      "why": "That is the share of Y in the total. The constant is Y divided by X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-8",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′, in kJ/mol?",
+   "stimulus": "free-energy-s2",
+   "why": {
+    "correct": "$\\Delta G^{\\circ\\prime} = -2.48 \\ln(5.25) = -4.1$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG0",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8.4,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "dG0",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            8.4,
+            1.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Y is favored, so the value is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-9",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does tube 3 show?",
+   "stimulus": "free-energy-s2",
+   "options": [
+    "The enzyme was used up before the reaction was over",
+    "The enzyme makes Δ<i>G</i>°′ more negative",
+    "The enzyme works in the forward direction and not in reverse",
+    "The enzyme changes the speed but not the end point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A catalyst speeds up both directions equally. Equilibrium is set by the free energies of X and Y.",
+    "options": [
+     "Then the end point would be different from that in tube 2.",
+     "A more negative value would give more Y at the end.",
+     "Tube 2 started from Y and reached the same mix, so it works both ways.",
+     "Right: twice the enzyme gives the same final mix."
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-10",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You start a fourth tube with 4.0 mM X and 1.0 mM Y. What is Y at the end, in mM?",
+   "stimulus": "free-energy-s2",
+   "why": {
+    "correct": "The total is 5.0 mM. At equilibrium the share of Y is $\\frac{5.25}{6.25} = 0.84$, so Y is $0.84 \\times 5.0 = 4.2$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          8.4,
+          1.6
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            8.4,
+            1.6
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        0.84
+       ]
+      },
+      "why": "Count the Y that was there at the start: the total is 5.0 mM."
+     },
+     {
+      "value": 5.25,
+      "why": "That is the constant, not a concentration. Y cannot be more than the total of 5.0 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-11",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for reaction 1 at 25 °C (298 K), in kJ/mol?",
+   "stimulus": "free-energy-s3",
+   "why": {
+    "correct": "Change J to kJ first: −90 J is −0.090 kJ. $\\Delta G^{\\circ\\prime} = -40 - (298)(-0.090) = -40 + 26.8 = -13.2$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -40,
+      {
+       "fn": "mul",
+       "args": [
+        298,
+        -0.09
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -40,
+        {
+         "fn": "mul",
+         "args": [
+          298,
+          -90
+         ]
+        }
+       ]
+      },
+      "why": "The entropy is in J and the enthalpy is in kJ. Divide the entropy by 1000."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -40,
+        {
+         "fn": "mul",
+         "args": [
+          298,
+          -0.09
+         ]
+        }
+       ]
+      },
+      "why": "The entropy change is negative, and minus a negative is a plus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-12",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Above what temperature does reaction 2 have a negative Δ<i>G</i>°′? Give it in kelvin.",
+   "stimulus": "free-energy-s3",
+   "why": {
+    "correct": "Δ<i>G</i>°′ is zero when Δ<i>H</i>°′ = <i>T</i>Δ<i>S</i>°′: $T = \\frac{25}{0.110} = 227$ K. At body temperature the reaction is well above that, so it is favorable although it takes up heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      0.11
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        25
+       ]
+      },
+      "why": "Divide the enthalpy by the entropy, in the same energy unit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-13",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reaction has a positive Δ<i>G</i>°′ at any temperature?",
+   "stimulus": "free-energy-s3",
+   "options": [
+    "Reaction 1",
+    "Reaction 4",
+    "Reaction 2",
+    "Reaction 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the two signs. When they work against each other, temperature decides.",
+    "options": [
+     "It gives off heat, so it is favorable when the temperature is low enough.",
+     "Right: it takes up heat and lowers entropy, so both terms are unfavorable.",
+     "Its entropy rises, so it is favorable when the temperature is high enough.",
+     "It gives off heat and raises entropy, so it is favorable at any temperature."
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-14",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A reaction has Δ<i>G</i>°′ = −17.1 kJ/mol at 25 °C. What is <i>K</i>′<sub>eq</sub>?",
+   "why": {
+    "correct": "$K'_{eq} = e^{17.1/2.48} = e^{6.9} = 990$, close to 1000. Each factor of 10 is worth 5.7 kJ/mol, and 17.1 is three of them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      -17.1
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        17.1
+       ]
+      },
+      "why": "A negative standard value means a constant above 1. Check the sign in the exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-15",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One compound turns into another with Δ<i>G</i>°′ = +3.0 kJ/mol at 25 °C. What percent is product at equilibrium?",
+   "why": {
+    "correct": "$K'_{eq} = e^{-3.0/2.48} = 0.30$. The share of product is $\\frac{0.30}{1.30} = 23\\%$. A small positive value still leaves a good deal of product."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "keq",
+         "args": [
+          3
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "keq",
+           "args": [
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "keq",
+         "args": [
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is product divided by reactant. Divide by the total, 1 + 0.30."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "keq",
+           "args": [
+            -3
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            1,
+            {
+             "fn": "keq",
+             "args": [
+              -3
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Check the sign: a positive value favors the reactant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-16",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A path has three steps with Δ<i>G</i>°′ values of +6.2, −21.4 and +3.8 kJ/mol. Write the setup for Δ<i>G</i>°′ of the whole path run <b>backward</b>. Then give the number, in kJ/mol.",
+   "why": {
+    "correct": "Forward: $6.2 - 21.4 + 3.8 = -11.4$ kJ/mol. Running it backward changes the sign: +11.4 kJ/mol."
+   },
+   "setup": {
+    "answer": "-(6.2 - 21.4 + 3.8)",
+    "mistakes": [
+     {
+      "expr": "6.2 - 21.4 + 3.8",
+      "why": "That is the forward direction. Reversing a reaction changes the sign."
+     },
+     {
+      "expr": "6.2 + 21.4 + 3.8",
+      "why": "Keep the minus sign of the middle step."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -1,
+       {
+        "fn": "add",
+        "args": [
+         6.2,
+         -21.4,
+         3.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bch-free-energy-17",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Paper left in air does not burn, although burning it releases a great deal of free energy. Why?",
+   "options": [
+    "The free energy change is positive",
+    "The activation energy is high",
+    "The reaction is at equilibrium",
+    "The entropy change is negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Favorable is not the same as fast. Cells use enzymes to choose which favorable reactions actually happen.",
+    "options": [
+     "It is strongly negative, as the statement says.",
+     "Right: free energy says that it can happen. The barrier decides how fast.",
+     "At equilibrium there would be mostly carbon dioxide and water.",
+     "Turning a solid into gases raises entropy, and that is not what holds it back."
+    ]
+   }
+  },
+  {
+   "id": "bch-free-energy-18",
+   "unit": "bioenergetics",
+   "topic": "free-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are right for a reaction that has reached equilibrium? Select all that apply.",
+   "options": [
+    "The forward and reverse reactions go at the same rate",
+    "Δ<i>G</i>°′ has become zero",
+    "The concentrations of reactants and products are equal",
+    "The enzyme has stopped working"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "What reaches zero at equilibrium is the actual free energy change, the subject of the next topic. Δ<i>G</i>°′ does not move.",
+    "options": [
+     "Right: that is why nothing seems to change.",
+     "Not right: Δ<i>G</i>°′ is a constant. It is zero only if <i>K</i>′<sub>eq</sub> is 1.",
+     "Not right: their ratio is <i>K</i>′<sub>eq</sub>, which is rarely 1.",
+     "Not right: it still speeds up both directions."
+    ]
+   }
+  }
+ ]
+}

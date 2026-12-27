@@ -1,0 +1,61 @@
+<p>Table sugar can sit in a bowl for years, although its reaction with oxygen releases a lot of free energy. In a cell the same sugar is gone within minutes. Two questions are hidden here. Can the reaction happen? And how fast does it go? Free energy answers the first one only.</p>
+
+<h2>Free energy decides the direction</h2>
+<p>The free energy change of a reaction combines heat and disorder:</p>
+<p>$$\Delta G = \Delta H - T\Delta S$$</p>
+<p>Δ<i>H</i> is the heat taken up, Δ<i>S</i> is the change in entropy, and <i>T</i> is the temperature in kelvin. At constant temperature and pressure:</p>
+<ul>
+<li><b>Negative:</b> the reaction can go forward. It is <b>exergonic</b>.</li>
+<li><b>Positive:</b> it does not go forward by itself. It is <b>endergonic</b>, and the reverse is favorable.</li>
+<li><b>Zero:</b> the reaction is at equilibrium.</li>
+</ul>
+<p>Think of the free energy of the whole mix as a valley. Start with only X or with only Y, and the mix rolls down to the same lowest point.</p>
+<figure id="fig-valley" data-fig="free-energy-valley"><figcaption>The curve was computed for <i>K</i>′<sub>eq</sub> = 5.25. The lowest point is at 84% Y, wherever you start.</figcaption></figure>
+
+<h2>The biochemical standard state</h2>
+<p>To compare reactions, everyone has to start from the same place. In the <b>biochemical standard state</b> each solute is at 1 M, the pH is 7, the temperature is 25 °C, and water is left out of the ratio. The change from that start is the <b>standard free energy change</b>, Δ<i>G</i>°′. The small prime marks pH 7.</p>
+<p>No cell looks like this. That is fine, because Δ<i>G</i>°′ is not meant to describe a cell. It is a label for the reaction, and it carries the same information as the equilibrium constant:</p>
+<p>$$\Delta G^{\circ\prime} = -RT \ln K'_{eq}$$</p>
+<p>At 25 °C, <i>RT</i> is 2.48 kJ/mol. Each factor of 10 in <i>K</i>′<sub>eq</sub> is worth $2.48 \times \ln(10) = 5.7$ kJ/mol.</p>
+<table class="compare">
+<thead><tr><th><i>K</i>′<sub>eq</sub></th><th>Δ<i>G</i>°′ at 25 °C (kJ/mol)</th><th>Product at equilibrium (one reactant, one product)</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>+11.4</td><td>1%</td></tr>
+<tr><td>0.1</td><td>+5.7</td><td>9%</td></tr>
+<tr><td>1</td><td>0</td><td>50%</td></tr>
+<tr><td>10</td><td>−5.7</td><td>91%</td></tr>
+<tr><td>1000</td><td>−17.1</td><td>99.9%</td></tr>
+</tbody>
+</table>
+<figure id="fig-hundred" data-fig="free-energy-hundred"><figcaption>A few kJ/mol matter. The first step of 5.7 takes the product from 50 to 91 of 100 molecules.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from a test tube to Δ<i>G</i>°′.</b> You start with 20 mM of a compound and an enzyme that changes its shape. At the end, 3.0 mM is left and 17.0 mM is product. Find <i>K</i>′<sub>eq</sub> and Δ<i>G</i>°′ at 25 °C.</p>
+<p><b>1. Product over reactant, at equilibrium.</b> $K'_{eq} = \frac{17.0}{3.0} = 5.7$.</p>
+<p><b>2. Take the natural log.</b> $\ln(5.7) = 1.73$.</p>
+<p><b>3. Multiply.</b> $\Delta G^{\circ\prime} = -2.48 \times 1.73 = -4.3$ kJ/mol.</p>
+<p><b>4. Check the sign.</b> Product is favored, so the value should be negative. It is.</p>
+</div>
+
+<h2>Linking reactions</h2>
+<p>Free energy depends only on where you start and where you end. So for steps in a row, the Δ<i>G</i>°′ values <b>add</b>. Since a sum of logs is the log of a product, the equilibrium constants <b>multiply</b>. Turn a reaction around, and Δ<i>G</i>°′ changes its sign while <i>K</i>′<sub>eq</sub> becomes 1/<i>K</i>′<sub>eq</sub>.</p>
+<div class="worked">
+<p><b>Worked problem: an uphill step in a path.</b> Step 1 has Δ<i>G</i>°′ = +8.0 kJ/mol. Step 2, which uses the product of step 1, has Δ<i>G</i>°′ = −19.4 kJ/mol. Is the path as a whole favored in the standard state?</p>
+<p><b>1. Add.</b> $8.0 - 19.4 = -11.4$ kJ/mol.</p>
+<p><b>2. Turn it into a constant.</b> $K'_{eq} = e^{11.4/2.48} = 99$.</p>
+<p><b>3. Check by multiplying.</b> Step 1: $e^{-8.0/2.48} = 0.040$. Step 2: $e^{19.4/2.48} = 2500$. The product is 100, which agrees after rounding.</p>
+<p><b>4. Read it.</b> The second step pulls the first one along by using up its product.</p>
+</div>
+
+<h2>When temperature decides</h2>
+<p>If a reaction gives off heat and raises entropy, both terms help it. If it takes up heat but raises entropy, it is favored only when <i>T</i> is high enough. Unfolding a protein is like that: it takes up heat, the chain gains freedom, and above a certain temperature the unfolded form wins. When you use the equation, watch the units: Δ<i>S</i> is often given in J and Δ<i>H</i> in kJ.</p>
+
+<h2>What free energy does not say</h2>
+<p>It says nothing about speed. That depends on the activation energy. An enzyme lowers this barrier for both directions, so equilibrium comes sooner, at the same place. This is how a cell keeps control: thousands of favorable reactions are possible, and they go at a useful rate only where the right enzyme is active.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using log in place of ln.</b> The equation with <i>RT</i> needs the natural log.</li>
+<li><b>Thinking that Δ<i>G</i>°′ becomes zero at equilibrium.</b> It is a constant. The <i>actual</i> change is what reaches zero.</li>
+<li><b>Mixing J and kJ.</b> <i>R</i> is 8.314 J, or 0.008314 kJ, per mol per K.</li>
+<li><b>Adding equilibrium constants.</b> Add the energies, multiply the constants.</li>
+</ul>

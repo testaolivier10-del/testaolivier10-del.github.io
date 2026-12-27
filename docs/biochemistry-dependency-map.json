@@ -3370,21 +3370,10 @@
   {
    "id": "biochemical-standard-state",
    "term": "biochemical standard state",
-   "aliases": [
-    "standard conditions"
-   ],
-   "taughtIn": "free-energy",
-   "dependsOn": [
-    "ph"
-   ]
-  },
-  {
-   "id": "standard-free-energy-change",
-   "term": "standard free energy change",
    "aliases": [],
    "taughtIn": "free-energy",
    "dependsOn": [
-    "biochemical-standard-state"
+    "ph"
    ]
   },
   {
@@ -3392,18 +3381,14 @@
    "term": "exergonic",
    "aliases": [],
    "taughtIn": "free-energy",
-   "dependsOn": [
-    "standard-free-energy-change"
-   ]
+   "dependsOn": []
   },
   {
    "id": "endergonic",
    "term": "endergonic",
    "aliases": [],
    "taughtIn": "free-energy",
-   "dependsOn": [
-    "standard-free-energy-change"
-   ]
+   "dependsOn": []
   },
   {
    "id": "free-energy-additivity",
@@ -3413,7 +3398,7 @@
    ],
    "taughtIn": "free-energy",
    "dependsOn": [
-    "standard-free-energy-change"
+    "biochemical-standard-state"
    ]
   },
   {
@@ -4301,6 +4286,72 @@
    "taughtIn": "special-fatty-acids",
    "dependsOn": [
     "beta-oxidation"
+   ]
+  },
+  {
+   "id": "ketone-body",
+   "term": "ketone body",
+   "aliases": [
+    "ketone bodies",
+    "ketones"
+   ],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "beta-oxidation"
+   ]
+  },
+  {
+   "id": "ketogenesis",
+   "term": "ketogenesis",
+   "aliases": [],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "acetoacetate",
+   "term": "acetoacetate",
+   "aliases": [],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "beta-hydroxybutyrate",
+   "term": "β-hydroxybutyrate",
+   "aliases": [
+    "beta-hydroxybutyrate",
+    "D-β-hydroxybutyrate"
+   ],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "acetoacetate"
+   ]
+  },
+  {
+   "id": "hmg-coa",
+   "term": "HMG-CoA",
+   "aliases": [
+    "HMG-CoA synthase",
+    "HMG-CoA lyase"
+   ],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "ketogenesis"
+   ]
+  },
+  {
+   "id": "coa-transferase",
+   "term": "ketoacyl-CoA transferase",
+   "aliases": [
+    "CoA transferase",
+    "thiophorase"
+   ],
+   "taughtIn": "ketone-bodies",
+   "dependsOn": [
+    "acetoacetate"
    ]
   }
  ],

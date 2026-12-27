@@ -1,0 +1,72 @@
+{
+ "topic": "free-energy",
+ "hook": "Sugar in a bowl can sit for years. Sugar in a cell is gone in minutes. Free energy tells you that both could react. It does not tell you when.",
+ "prereq": [
+  {
+   "q": "What does an enzyme change about a reaction?",
+   "options": [
+    "Its activation energy",
+    "Its equilibrium constant",
+    "Its products"
+   ],
+   "correct": 0,
+   "why": "A lower barrier speeds up both directions.",
+   "review": "transition-state"
+  },
+  {
+   "q": "At equilibrium, half of a protein is bound at 5 µM ligand. What is <i>K</i><sub>d</sub>?",
+   "options": [
+    "5 µM",
+    "10 µM",
+    "2.5 µM"
+   ],
+   "correct": 0,
+   "why": "<i>K</i><sub>d</sub> is an equilibrium constant too: the one for letting go.",
+   "review": "binding-equilibria"
+  }
+ ],
+ "figure": {
+  "figure": "free-energy-valley",
+  "caption": "The curve is computed for <i>K</i>′<sub>eq</sub> = 5.25. A mix rolls down to the lowest point from either side."
+ },
+ "chain": [
+  {
+   "cause": "A reaction can lower the free energy of the mix",
+   "effect": "it goes in that direction"
+  },
+  {
+   "cause": "The mix reaches its lowest free energy",
+   "effect": "the forward and reverse rates are equal: equilibrium"
+  },
+  {
+   "cause": "The ratio of product to reactant there is <i>K</i>′<sub>eq</sub>",
+   "effect": "$\\Delta G^{\\circ\\prime} = -RT \\ln K'_{eq}$ turns it into an energy"
+  },
+  {
+   "cause": "Steps are linked in a path",
+   "effect": "their Δ<i>G</i>°′ values add and their <i>K</i>′<sub>eq</sub> values multiply"
+  }
+ ],
+ "ideas": [
+  "<b>Δ<i>G</i>°′ is a constant.</b> It describes one agreed starting point: 1 M of each solute, pH 7, 25 °C.",
+  "$\\Delta G^{\\circ\\prime} = -RT \\ln K'_{eq}$. Negative means <i>K</i>′<sub>eq</sub> above 1. Each factor of 10 is worth 5.7 kJ/mol at 25 °C.",
+  "Reverse the reaction: change the sign of Δ<i>G</i>°′ and turn <i>K</i>′<sub>eq</sub> upside down.",
+  "Add reactions: add Δ<i>G</i>°′, multiply <i>K</i>′<sub>eq</sub>.",
+  "Free energy says <b>whether</b>. Activation energy says <b>how fast</b>."
+ ],
+ "misconception": {
+  "wrong": "A reaction with a negative Δ<i>G</i>°′ happens quickly.",
+  "right": "The sign says which side is favored at equilibrium. The speed depends on the activation energy, which an enzyme can lower."
+ },
+ "check": [
+  "bch-free-energy-1",
+  "bch-free-energy-2",
+  "bch-free-energy-3",
+  "bch-free-energy-4",
+  "bch-free-energy-7",
+  "bch-free-energy-8",
+  "bch-free-energy-9",
+  "bch-free-energy-16"
+ ],
+ "summary": "Free energy decides which way a reaction can go, and Δ<i>G</i>°′ states where its equilibrium lies. It is another way to write <i>K</i>′<sub>eq</sub>: each factor of 10 is worth 5.7 kJ/mol at 25 °C. When reactions are linked, the values add. None of this says how fast a reaction goes."
+}
