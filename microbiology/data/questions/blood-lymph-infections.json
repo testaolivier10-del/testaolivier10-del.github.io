@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "blood-lymph-infections-s1": {
+   "kind": "visual",
+   "title": "A fever after a journey",
+   "text": "A nurse has fever and shaking chills two weeks after working in West Africa. The drawing shows one field of the blood smear. The red blood cell count is 4.0 million per µL.",
+   "invented": true,
+   "figure": "malaria-blood-smear"
+  },
+  "blood-lymph-infections-s2": {
+   "kind": "quantitative",
+   "title": "Living with HIV",
+   "text": "A person has blood tests over several years. CD4 T cells are helper T cells; most healthy adults have 500 to 1,500 per µL. Viral load is the number of HIV RNA copies in 1 mL of blood.",
+   "invented": true,
+   "table": {
+    "caption": "CD4 count and viral load (invented data for practice)",
+    "cols": [
+     "Time after infection",
+     "CD4 T cells per µL",
+     "Viral load (copies per mL)"
+    ],
+    "rows": [
+     [
+      "4 weeks",
+      "480",
+      "1,200,000"
+     ],
+     [
+      "1 year",
+      "610",
+      "30,000"
+     ],
+     [
+      "8 years",
+      "170",
+      "400,000"
+     ],
+     [
+      "9 years, after 1 year of treatment",
+      "340",
+      "40"
+     ]
+    ]
+   }
+  },
+  "blood-lymph-infections-s3": {
+   "kind": "quantitative",
+   "title": "Which bottle grew?",
+   "text": "A laboratory takes blood from two places on the body and fills two bottles from each, four in all.",
+   "invented": true,
+   "table": {
+    "caption": "Blood cultures (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Signs",
+     "Bottles with growth",
+     "Bacterium"
+    ],
+    "rows": [
+     [
+      "Gus",
+      "Fever of 39.6 °C, low blood pressure, infected wound",
+      "4 of 4",
+      "<i>Staphylococcus aureus</i>"
+     ],
+     [
+      "Hana",
+      "Broken wrist, slight fever for a day",
+      "1 of 4",
+      "<i>Staphylococcus epidermidis</i>"
+     ],
+     [
+      "Ivo",
+      "Low fever for 5 weeks, new heart murmur",
+      "4 of 4",
+      "Alpha-hemolytic streptococci from the mouth"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-blood-lymph-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the parasitemia in this field, the percentage of red blood cells that are infected?",
+   "stimulus": "blood-lymph-infections-s1",
+   "why": {
+    "correct": "3 of 40 cells hold parasites. $\\frac{3}{40} = 7.5\\%$. One cell with two rings still counts as one cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        40
+       ]
+      },
+      "why": "You counted 4 rings. Count infected cells: one of them holds two rings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If this field is typical, how many infected red blood cells are there in 1 µL of blood? You may type it as 3e5.",
+   "stimulus": "blood-lymph-infections-s1",
+   "why": {
+    "correct": "$4.0 \\times 10^6 \\times 0.075 = 3.0 \\times 10^5$ infected cells per µL. A field of 40 cells is small, so a laboratory counts many fields."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000000.0,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000000.0,
+        7.5
+       ]
+      },
+      "why": "You used 7.5 instead of 7.5%. Write the percentage as 0.075."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of microbe is this?",
+   "stimulus": "blood-lymph-infections-s1",
+   "options": [
+    "A gram-negative bacterium",
+    "A virus that infects red blood cells",
+    "A protozoan, <i>Plasmodium</i>",
+    "A yeast with a capsule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More than 5% infected cells is one sign of severe malaria. Severe malaria is treated with artesunate into a vein.",
+    "options": [
+     "Bacteria are smaller and do not form rings inside red blood cells.",
+     "A virus cannot be seen with a light microscope.",
+     "Right: rings inside red blood cells are young malaria parasites.",
+     "Yeast cells are round and thick, and grow outside red blood cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the first smear had shown no parasites. What is the right next step?",
+   "stimulus": "blood-lymph-infections-s1",
+   "options": [
+    "Rule out malaria and send the nurse home",
+    "Repeat the smear over the next days",
+    "Give an antibiotic for a throat infection",
+    "Test the nurse's mosquito net for parasites"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fever after travel to a region with malaria is malaria until it has been ruled out.",
+    "options": [
+     "One negative smear is not enough, because the number in the blood goes up and down.",
+     "Right: parasites hide in small vessels or are too few at first, so several smears are needed.",
+     "Nothing points to the throat.",
+     "The net tells nothing about the nurse's blood."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many powers of ten did treatment lower the viral load?",
+   "stimulus": "blood-lymph-infections-s2",
+   "why": {
+    "correct": "$\\frac{400{,}000}{40} = 10{,}000 = 10^4$, so 4 powers of ten, or 4 logs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        400000,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10000,
+      "why": "That is the fold drop. The question asks for the power of ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which time did this person's results meet the definition of AIDS, the late stage of HIV infection?",
+   "stimulus": "blood-lymph-infections-s2",
+   "options": [
+    "At 4 weeks",
+    "At 1 year",
+    "At 9 years",
+    "At 8 years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Below 200, microbes that healthy people hold in check can cause disease, such as <i>Pneumocystis</i> pneumonia.",
+    "options": [
+     "The viral load is high, but the CD4 count is 480.",
+     "The CD4 count is back above 500.",
+     "The count has risen to 340 with treatment.",
+     "Right: the CD4 count has fallen below 200 per µL."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With treatment the viral load is 40. If the person stopped the drugs, what would happen?",
+   "stimulus": "blood-lymph-infections-s2",
+   "options": [
+    "The virus would return within weeks",
+    "The virus would stay away for good",
+    "The virus would turn into a milder one",
+    "The CD4 cells would double in a week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So treatment is lifelong. A person whose viral load stays undetectable does not pass HIV to sexual partners.",
+    "options": [
+     "Right: HIV DNA sits in the chromosomes of long-lived memory T cells, out of reach of the drugs.",
+     "The drugs block new rounds of infection. They do not remove DNA from the cells.",
+     "Nothing about stopping makes a virus milder.",
+     "They would begin to fall as the virus returned."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 2 weeks, an antibody test for HIV was negative and a test for HIV RNA was positive. Which reading fits?",
+   "stimulus": "blood-lymph-infections-s2",
+   "options": [
+    "The RNA test was wrong, because antibodies come first",
+    "The person was immune to HIV",
+    "A recent infection, too early for antibodies",
+    "An old infection that had been cured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After a possible contact, the choice of test and the day of the test both matter. A test that is too early has to be repeated.",
+    "options": [
+     "The virus comes first. Antibodies follow weeks later.",
+     "Then no virus would be multiplying.",
+     "Right: RNA can be found from about 10 to 33 days, antibodies from about 23 to 90 days.",
+     "Antibodies would remain after an old infection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose result is most likely contamination from the skin?",
+   "stimulus": "blood-lymph-infections-s3",
+   "options": [
+    "Gus",
+    "Hana",
+    "Ivo",
+    "Gus and Ivo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blood is taken from two places for this reason. The same contaminant rarely gets into both.",
+    "options": [
+     "Four of four bottles and a very ill patient: this is real.",
+     "Right: one bottle of four, a skin bacterium and few signs.",
+     "All bottles grew the same bacterium, and the signs fit.",
+     "Two of them have strong evidence for a true infection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Ivo most likely have?",
+   "stimulus": "blood-lymph-infections-s3",
+   "options": [
+    "An infection of the blood by a virus",
+    "Rheumatic fever after strep throat",
+    "A contaminated sample from the skin",
+    "Endocarditis on a heart valve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bacteria in the clump on a valve are hard to reach, so antibiotics go into a vein for weeks.",
+    "options": [
+     "Bacteria grew in all bottles.",
+     "That is an immune reaction, and bacteria are not in the blood.",
+     "The same mouth bacterium grew in all four bottles.",
+     "Right: bacteria from the mouth settled on a valve and keep entering the blood."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gus has signs of sepsis. In which order should things happen?",
+   "stimulus": "blood-lymph-infections-s3",
+   "options": [
+    "Blood cultures, then broad antibiotics at once",
+    "Blood cultures, then antibiotics after the result",
+    "Antibiotics for a week, then blood cultures",
+    "Fluids for two days, then a decision"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the laboratory names the bacterium and tests the drugs, the doctors change to a narrower one.",
+    "options": [
+     "Right: the cultures take minutes, and the drugs start without waiting for them.",
+     "The result takes a day or more. Each hour of delay raises the risk of death.",
+     "The drugs would stop growth in the bottles.",
+     "Fluids are needed, but so are antibiotics on the first day."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In one month the laboratory gets 750 sets of blood cultures, and 18 of them are judged contaminated. What is the contamination rate, in percent?",
+   "stimulus": "blood-lymph-infections-s3",
+   "why": {
+    "correct": "$\\frac{18}{750} = 2.4\\%$. A common goal is to stay under 3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      750
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        750,
+        18
+       ]
+      },
+      "why": "You divided the total by the contaminated sets. Turn it over, then multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hiker has a red patch 9 cm wide around a tick bite that is a week old. A Lyme antibody test is negative. What is the best reading?",
+   "options": [
+    "The hiker does not have Lyme disease",
+    "The test is too early, and the patch itself is enough",
+    "The patch is a sign of a virus from the tick",
+    "The hiker had Lyme disease long ago and is immune"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early Lyme disease is usually cured by 10 to 14 days of an antibiotic such as doxycycline.",
+    "options": [
+     "The test often misses the first weeks.",
+     "Right: antibodies take weeks to appear. In a region with Lyme disease, this patch is treated without a test.",
+     "Lyme disease is caused by a spirochete.",
+     "Then antibodies would be likely, and one infection does not protect for life."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement on Rocky Mountain spotted fever.",
+   "why": {
+    "correct": "Doxycycline works best in the first 5 days. Waiting for antibodies would take longer than that."
+   },
+   "specific": {
+    "frame": "The bacterium is passed on by a ___ and grows inside cells that line ___. Treatment with ___ should start before the test result is back.",
+    "slots": {
+     "a": {
+      "label": "Vector",
+      "options": [
+       "tick",
+       "mosquito",
+       "flea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mosquitoes carry malaria and dengue. <i>Rickettsia rickettsii</i> comes with a tick.",
+       "2": "Fleas carry plague."
+      }
+     },
+     "b": {
+      "label": "Where it grows",
+      "options": [
+       "blood vessels",
+       "the gut"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The rash comes from leaking vessels, not from the gut."
+      }
+     },
+     "c": {
+      "label": "Drug",
+      "options": [
+       "doxycycline",
+       "penicillin",
+       "artesunate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Penicillin does not work on this bacterium inside cells.",
+       "2": "That is a drug for severe malaria."
+      }
+     }
+    },
+    "model": "It is passed on by a tick, grows in the cells that line blood vessels, and is treated with doxycycline at any age."
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 19-year-old has had fever, sore throat and swollen neck nodes for 10 days. Which findings fit infectious mononucleosis from Epstein-Barr virus? Select all that apply.",
+   "options": [
+    "Many large, unusual lymphocytes in the blood",
+    "Gram-positive cocci in chains in the blood",
+    "A rash after taking amoxicillin",
+    "Rings inside the red blood cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The spleen swells and can tear, so people avoid contact sports for at least 3 weeks.",
+    "options": [
+     "Right: these are mostly T cells that attack infected B cells.",
+     "Not right: this is a viral illness.",
+     "Right: it is common in mononucleosis and usually not a true allergy.",
+     "Not right: those are malaria parasites."
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By September 23, 2026, the Democratic Republic of the Congo had reported 7,890 confirmed cases of Ebola disease from Bundibugyo virus, and 3,799 of these people had died (WHO). What percentage had died by that date?",
+   "why": {
+    "correct": "$\\frac{3{,}799}{7{,}890} = 0.481$, or 48.1%. Some people were still ill on that day, so the final share can differ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3799,
+      7890
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3799,
+        11689
+       ]
+      },
+      "why": "You added the deaths to the cases. The deaths are already among the 7,890."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-blood-lymph-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "blood-lymph-infections",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step lowers the spread of dengue in a town? Select all that apply.",
+   "options": [
+    "Isolating patients in separate rooms",
+    "Boiling the drinking water",
+    "Giving antibiotics to families",
+    "Emptying containers that hold rainwater"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "No vaccine is available in the United States in late 2026, though other countries use one. Control of the mosquito remains the main tool.",
+    "options": [
+     "Not right: dengue does not pass from person to person by contact.",
+     "Not right: people do not catch it by drinking.",
+     "Not right: it is a virus.",
+     "Right: <i>Aedes</i> mosquitoes breed in small amounts of clean water near houses."
+    ]
+   }
+  }
+ ]
+}

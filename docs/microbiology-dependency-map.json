@@ -2513,6 +2513,86 @@
    ]
   },
   {
+   "id": "psychrophile",
+   "term": "psychrophile",
+   "aliases": [
+    "psychrophilic"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": []
+  },
+  {
+   "id": "mesophile",
+   "term": "mesophile",
+   "aliases": [
+    "mesophilic"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": []
+  },
+  {
+   "id": "thermophile",
+   "term": "thermophile",
+   "aliases": [
+    "thermophilic",
+    "hyperthermophile"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": []
+  },
+  {
+   "id": "obligate-aerobe",
+   "term": "obligate aerobe",
+   "aliases": [
+    "strict aerobe"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": [
+    "aerobic-respiration"
+   ]
+  },
+  {
+   "id": "obligate-anaerobe",
+   "term": "obligate anaerobe",
+   "aliases": [
+    "strict anaerobe"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": [
+    "catalase"
+   ]
+  },
+  {
+   "id": "facultative-anaerobe",
+   "term": "facultative anaerobe",
+   "aliases": [
+    "facultative"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": [
+    "aerobic-respiration",
+    "fermentation"
+   ]
+  },
+  {
+   "id": "microaerophile",
+   "term": "microaerophile",
+   "aliases": [
+    "microaerophilic"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": []
+  },
+  {
+   "id": "halophile",
+   "term": "halophile",
+   "aliases": [
+    "halophilic"
+   ],
+   "taughtIn": "growth-requirements",
+   "dependsOn": []
+  },
+  {
    "id": "binary-fission",
    "term": "binary fission",
    "aliases": [],
@@ -3397,6 +3477,75 @@
    "dependsOn": [
     "sequencing-read"
    ]
+  },
+  {
+   "id": "biogeochemical-cycle",
+   "term": "biogeochemical cycle",
+   "aliases": [],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "nitrogen-fixation",
+   "term": "nitrogen fixation",
+   "aliases": [
+    "nitrogen-fixing",
+    "fixed nitrogen"
+   ],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "nitrogenase",
+   "term": "nitrogenase",
+   "aliases": [],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": [
+    "nitrogen-fixation"
+   ]
+  },
+  {
+   "id": "ammonification",
+   "term": "ammonification",
+   "aliases": [],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "nitrification",
+   "term": "nitrification",
+   "aliases": [
+    "nitrifier",
+    "nitrifying"
+   ],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "denitrification",
+   "term": "denitrification",
+   "aliases": [
+    "denitrifier",
+    "denitrifying"
+   ],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "anammox",
+   "term": "anammox",
+   "aliases": [],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "methanotroph",
+   "term": "methanotroph",
+   "aliases": [
+    "methanotrophic"
+   ],
+   "taughtIn": "biogeochemical-cycles",
+   "dependsOn": []
   },
   {
    "id": "colonization",
@@ -4777,6 +4926,45 @@
    "term": "post-exposure prophylaxis",
    "aliases": [],
    "taughtIn": "nervous-system-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "bacteremia",
+   "term": "bacteremia",
+   "aliases": [],
+   "taughtIn": "blood-lymph-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "endocarditis",
+   "term": "endocarditis",
+   "aliases": [],
+   "taughtIn": "blood-lymph-infections",
+   "dependsOn": [
+    "bacteremia"
+   ]
+  },
+  {
+   "id": "erythema-migrans",
+   "term": "erythema migrans",
+   "aliases": [],
+   "taughtIn": "blood-lymph-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "infectious-mononucleosis",
+   "term": "infectious mononucleosis",
+   "aliases": [],
+   "taughtIn": "blood-lymph-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "viral-hemorrhagic-fever",
+   "term": "viral hemorrhagic fever",
+   "aliases": [
+    "hemorrhagic fever"
+   ],
+   "taughtIn": "blood-lymph-infections",
    "dependsOn": []
   }
  ],
