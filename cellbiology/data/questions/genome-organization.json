@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "genome-organization-s1": {
+   "kind": "quantitative",
+   "title": "Five genomes",
+   "text": "Sizes are for one copy of each genome and are rounded. One Mb is a million base pairs.",
+   "source": "Rounded from published genome assemblies; human values from the complete assembly of 2022",
+   "table": {
+    "caption": "Genome size and number of genes",
+    "cols": [
+     "Organism",
+     "Genome (Mb)",
+     "Genes that code for proteins"
+    ],
+    "rows": [
+     [
+      "<i>E. coli</i>, a bacterium",
+      "4.6",
+      "4,300"
+     ],
+     [
+      "Baker's yeast",
+      "12",
+      "6,000"
+     ],
+     [
+      "<i>C. elegans</i>, a roundworm",
+      "100",
+      "20,000"
+     ],
+     [
+      "<i>Arabidopsis</i>, a small plant",
+      "135",
+      "27,000"
+     ],
+     [
+      "Human",
+      "3,050",
+      "20,000"
+     ]
+    ]
+   }
+  },
+  "genome-organization-s2": {
+   "kind": "quantitative",
+   "title": "Mobile DNA in the human genome",
+   "text": "L1 and Alu elements spread through an RNA copy. A full-length L1 is about 6,000 bp and carries the gene for its own reverse transcriptase. A full-length Alu is about 300 bp and has no genes.",
+   "source": "Table 1 of a 2002 review by Deininger and Batzer, using the 2001 draft genome",
+   "table": {
+    "caption": "Three kinds of transposable element",
+    "cols": [
+     "Element",
+     "Copies",
+     "Share of the genome (%)"
+    ],
+    "rows": [
+     [
+      "L1",
+      "500,000",
+      "16.9"
+     ],
+     [
+      "Alu",
+      "1,100,000",
+      "10.6"
+     ],
+     [
+      "Elements that move as DNA",
+      "300,000",
+      "2.8"
+     ]
+    ]
+   }
+  },
+  "genome-organization-s3": {
+   "kind": "quantitative",
+   "title": "Caught in the act",
+   "text": "Yeast cells carry an engineered transposable element. Its DNA holds an extra piece that cells cut out of RNA, but not out of DNA. After growth, new copies elsewhere in the genome were counted and checked for the extra piece.",
+   "invented": true,
+   "table": {
+    "caption": "New copies of two elements (invented data for practice)",
+    "cols": [
+     "Element",
+     "New copies per million cells",
+     "Extra piece in the new copies?"
+    ],
+    "rows": [
+     [
+      "Element 1",
+      "240",
+      "Missing"
+     ],
+     [
+      "Element 1, reverse transcriptase gene broken",
+      "0",
+      "No copies"
+     ],
+     [
+      "Element 1, with a drug that blocks reverse transcriptase",
+      "6",
+      "Missing"
+     ],
+     [
+      "Element 2",
+      "85",
+      "Present"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-genome-organization-1",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many protein-coding genes does yeast have for each Mb of its genome?",
+   "stimulus": "genome-organization-s1",
+   "why": {
+    "correct": "$\\frac{6000}{12} = 500$ genes in each Mb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 0.002,
+      "why": "Upside down: that is Mb for each gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-2",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more densely packed are genes in <i>E. coli</i> than in the human genome?",
+   "stimulus": "genome-organization-s1",
+   "why": {
+    "correct": "<i>E. coli</i>: $\\frac{4300}{4.6} = 935$ genes in each Mb. Human: $\\frac{20{,}000}{3050} = 6.6$. The ratio is about 140."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4300,
+        4.6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        20000,
+        3050
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3050,
+        4.6
+       ]
+      },
+      "why": "That compares genome sizes. Divide genes by Mb for each one first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20000,
+        4300
+       ]
+      },
+      "why": "That compares gene numbers without the sizes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-3",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table?",
+   "stimulus": "genome-organization-s1",
+   "options": [
+    "Larger genomes have more genes, in proportion to their size",
+    "The plant is simpler than the worm because its genome is larger",
+    "Among these animals, more DNA does not mean more genes",
+    "Bacteria have a lot of DNA between their genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Genome size and gene number rise together in small genomes and part ways in large ones.",
+    "options": [
+     "The human genome is 30 times larger than the worm genome and has about as many genes.",
+     "Neither size nor gene number measures how complex an organism is.",
+     "Right: the human and the worm have about 20,000 each.",
+     "Their genes are packed tightly, with little between them."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-4",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The average gene in <i>E. coli</i> uses about 950 bp to code for its protein. What percent of the genome codes for protein?",
+   "stimulus": "genome-organization-s1",
+   "why": {
+    "correct": "$4300 \\times 950 = 4.1 \\times 10^6$ bp, and $\\frac{4.1}{4.6} = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4300,
+          950
+         ]
+        },
+        4600000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          950,
+          4300
+         ]
+        }
+       ]
+      },
+      "why": "That divides the length of one gene by the number of genes, which has no meaning here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-5",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The genome is about 3.05 × 10<sup>9</sup> bp. What is the average length of an L1 copy, in bp?",
+   "stimulus": "genome-organization-s2",
+   "why": {
+    "correct": "L1 DNA: $0.169 \\times 3.05 \\times 10^9 = 5.15 \\times 10^8$ bp. Divide by $5 \\times 10^5$ copies: about 1,030 bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.169,
+        3050000000.0
+       ]
+      },
+      500000.0
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "That is a complete L1. The data let you find the average of the copies that are really there."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3050000000.0,
+        500000.0
+       ]
+      },
+      "why": "That spreads the whole genome over the copies. L1 is 16.9% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-6",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does that average tell you about most L1 copies?",
+   "stimulus": "genome-organization-s2",
+   "options": [
+    "They are complete and can still move",
+    "They are broken and cannot move on their own",
+    "They have grown longer since they were made",
+    "They are Alu elements that were counted as L1 by mistake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Copying often stops early, and mutations pile up. Fewer than about 100 L1 copies in a person can still move.",
+    "options": [
+     "A complete copy is about 6,000 bp, far above the average.",
+     "Right: most copies are cut short, so they lack a working reverse transcriptase.",
+     "The average is shorter than a full copy.",
+     "Alu is counted in its own row and averages near 300 bp."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-7",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Alu elements have no genes, and yet they have been copied more than a million times. How?",
+   "stimulus": "genome-organization-s2",
+   "options": [
+    "They are copied by the enzyme that copies the whole genome",
+    "They move as DNA, cutting themselves out and in",
+    "They are so short that they copy themselves",
+    "They use the reverse transcriptase that L1 makes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sequence can spread without coding for anything, as long as something else in the cell copies it.",
+    "options": [
+     "That keeps their number in step with the genome. It does not add extra copies.",
+     "Alu spreads through RNA, and cutting DNA would need an enzyme too.",
+     "No DNA copies itself without an enzyme.",
+     "Right: an Alu RNA borrows the enzyme of another element."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-8",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the missing piece in the new copies of element 1 show?",
+   "stimulus": "genome-organization-s3",
+   "options": [
+    "That the new copies were made from RNA",
+    "That the yeast cells repaired the element",
+    "That the element lost its reverse transcriptase gene",
+    "That new copies land inside other genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The extra piece is a tag that reveals whether the path went through RNA.",
+    "options": [
+     "Right: the piece is cut out only from RNA, so the DNA copy must have come from an RNA.",
+     "Repair would not remove the same piece from each copy.",
+     "The new copies depend on that gene, as the second row shows.",
+     "The piece says how a copy was made, not where it landed."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-9",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does element 2 most likely move?",
+   "stimulus": "genome-organization-s3",
+   "options": [
+    "Through an RNA copy made by its own enzyme",
+    "Through the reverse transcriptase of element 1",
+    "As DNA, moved or copied without an RNA step",
+    "It does not move, and the 85 copies are mistakes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Elements that cut themselves out and move as DNA keep all of their sequence.",
+    "options": [
+     "Then the extra piece would be missing.",
+     "That would also go through RNA and lose the piece.",
+     "Right: the piece is still there, so no RNA was in between.",
+     "85 in a million is well above the 0 seen when movement is blocked."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-10",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the drug reduce the number of new copies of element 1?",
+   "stimulus": "genome-organization-s3",
+   "why": {
+    "correct": "$\\frac{240 - 6}{240} = 97.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          240,
+          6
+         ]
+        },
+        240
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the share that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-11",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "About how much of the human genome codes for protein?",
+   "options": [
+    "About 0.01%",
+    "About 1 to 2%",
+    "About 20%",
+    "About 90%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gene can be long and its coding part short.",
+    "options": [
+     "20,000 genes need far more than that.",
+     "Right: the rest includes controls, parts cut out of RNA, repeats and more.",
+     "That is closer to the share taken up by L1 and its relatives.",
+     "That describes bacteria such as <i>E. coli</i>."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-12",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The human genome has 3.05 × 10<sup>9</sup> bp, 1.2% of it codes for protein, and there are 20,000 protein-coding genes. Write the setup for the average coding length of a gene in bp. Then give the number.",
+   "why": {
+    "correct": "$0.012 \\times 3.05 \\times 10^9 = 3.66 \\times 10^7$ bp of coding DNA. $\\frac{3.66 \\times 10^7}{20{,}000} = 1830$ bp."
+   },
+   "setup": {
+    "answer": "(0.012 * 3050000000) / 20000",
+    "mistakes": [
+     {
+      "expr": "(1 * 3050000000) / 20000",
+      "why": "That is the average space for each gene, with all the noncoding DNA in it."
+     },
+     {
+      "expr": "(1.2 * 3050000000) / 20000",
+      "why": "1.2% is 0.012, not 1.2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.012,
+         3050000000.0
+        ]
+       },
+       20000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-genome-organization-13",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mouse gene has a relative elsewhere in the genome. The relative is 91% identical, but it lacks the start of the gene and has several early stop signals. No protein is made from it. What is it?",
+   "options": [
+    "A transposable element",
+    "A tandem repeat",
+    "A second working member of a gene family",
+    "A pseudogene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A copied gene has three common fates: it keeps the old job, takes on a new one, or breaks.",
+    "options": [
+     "Nothing here says that it moves.",
+     "Those are short units end to end, not a single copy of a gene.",
+     "It belongs to the family by descent, but it no longer works.",
+     "Right: a copy of a gene that has been broken by mutations."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-14",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene is duplicated by accident. Millions of years later one copy still does the old job, and the other makes a protein that works in a different tissue. Why was the second copy free to change?",
+   "options": [
+    "The first copy still did the old job",
+    "Copied genes mutate faster because they have no histones",
+    "The second copy lost its stop signal and kept growing",
+    "The cell chose the changes that it needed for the new tissue"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how families such as the hemoglobin genes grew.",
+    "options": [
+     "Right: a spare copy can collect mutations that would be fatal in a single gene.",
+     "New copies are packed in nucleosomes like other DNA.",
+     "Growing longer is not needed for a new job.",
+     "Mutations happen without a goal. Useful ones are kept."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-15",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At one site, people have different numbers of a 4 bp unit in a row. A piece of DNA that holds the site plus 60 bp of ordinary sequence is 176 bp long. How many units does it have?",
+   "why": {
+    "correct": "Take away the ordinary sequence: $176 - 60 = 116$ bp of repeats. $\\frac{116}{4} = 29$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        176,
+        60
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That divides the whole piece. 60 bp of it are not repeats."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-16",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about noncoding DNA are right? Select all that apply.",
+   "options": [
+    "It is another name for DNA that has no function",
+    "A change in it can cause disease",
+    "Humans have more of it than other living things do",
+    "Some of it is kept nearly the same across distant species"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "\"Noncoding\" says what the DNA does not do. It does not say that it does nothing.",
+    "options": [
+     "Some of it controls genes, holds chromosomes together or is copied into useful RNA.",
+     "Right: for example, by breaking a sequence that turns a gene on.",
+     "An onion has a genome about five times larger, mostly noncoding.",
+     "Right: that is a sign that it does something."
+    ]
+   }
+  },
+  {
+   "id": "cel-genome-organization-17",
+   "unit": "chromosomes-chromatin",
+   "topic": "genome-organization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A retrotransposon lands in the coding part of a blood-clotting gene in a sperm cell. What is the likely result in a child from that sperm?",
+   "options": [
+    "No effect, since most of the genome is noncoding",
+    "That copy of the gene is broken in all cells",
+    "The element jumps out and restores the gene",
+    "The gene makes twice as much of its protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where an element lands matters. In a sperm or egg, the change passes to the whole child.",
+    "options": [
+     "This one landed in coding DNA.",
+     "Right: rare cases of hemophilia have arisen in this way.",
+     "Elements that spread through RNA leave the original copy where it is.",
+     "Extra DNA in the middle of a coding sequence garbles it."
+    ]
+   }
+  }
+ ]
+}
