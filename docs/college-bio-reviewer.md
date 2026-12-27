@@ -11,6 +11,12 @@ You check chapters you did not write. Same folder, branch and working rules as `
 4. Teaching: could a sophomore whose lecture went too fast follow it? Fix jumps, filler, silly distractors, items that repeat one another.
 5. Look at every figure (`png(...)`): correct, readable, no touching labels, matches its caption and alt text.
 
+Rules for looking things up: use WebSearch and WebFetch. If a site is blocked or refused, use another source or list the fact as
+unconfirmed; never reach a refused site through another tool, cache or mirror. Write "checked" only for a source you opened in this session
+and name it; anything from memory or a result title goes under "could not be confirmed". The author's self report is not evidence.
+Several reviewers work at once: keep your scripts in `/tmp/rev-<course>-<chapter>/`, edit the committed files directly (never rerun an
+author's script), and commit with explicit paths (`git add <paths>; git commit -m ... -- <paths>`).
+
 Fix problems yourself with the smallest edit to the JSON, HTML or SVG. Keep ids, option order and item count. A shared alt text lives in the
 figure's JSON and in the SVG's `<desc>`. Content check and map check clean at the end. Commit only your paths, do not push. Doubts for a person:
 one line each in `docs/college-bio-needs-author.md`.
