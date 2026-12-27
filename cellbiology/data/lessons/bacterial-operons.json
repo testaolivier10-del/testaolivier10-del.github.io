@@ -1,0 +1,72 @@
+{
+ "topic": "bacterial-operons",
+ "hook": "Bacteria in your gut meet milk sugar a few times a day. Making the enzymes for it all day would waste energy, so <i>E. coli</i> keeps those genes off until lactose arrives.",
+ "prereq": [
+  {
+   "q": "Where does RNA polymerase bind to start copying a bacterial gene?",
+   "options": [
+    "The promoter",
+    "The start codon",
+    "The terminator"
+   ],
+   "correct": 0,
+   "why": "The sigma factor recognizes the promoter sequence.",
+   "review": "bacterial-transcription"
+  },
+  {
+   "q": "What brings a bacterial ribosome to the right start codon?",
+   "options": [
+    "The Shine-Dalgarno sequence",
+    "A cap on the mRNA",
+    "The poly(A) tail"
+   ],
+   "correct": 0,
+   "why": "Each coding region can have its own, so one mRNA can make several proteins.",
+   "review": "ribosome-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "bacterial-operons-switch",
+  "caption": "The repressor protein holds the operator until an inducer binds it."
+ },
+ "chain": [
+  {
+   "cause": "With no inducer, a repressor protein sits on the operator",
+   "effect": "RNA polymerase cannot start, and the genes are off"
+  },
+  {
+   "cause": "An inducer binds the repressor protein",
+   "effect": "it changes shape and lets go of the DNA"
+  },
+  {
+   "cause": "The operator is free",
+   "effect": "RNA polymerase copies all the genes into one mRNA"
+  },
+  {
+   "cause": "The inducer is used up",
+   "effect": "the repressor protein binds again, and the operon goes off"
+  }
+ ],
+ "ideas": [
+  "An <b>operon</b> is several genes with one promoter and one mRNA.",
+  "A <b>repressor protein</b> lowers transcription. An <b>activator protein</b> raises it.",
+  "<b>Inducer:</b> makes a repressor protein let go. <b>Corepressor:</b> helps it hold on.",
+  "<b>Trans-acting:</b> a product that moves, such as a protein. A second copy can fix a broken one.",
+  "<b>Cis-acting:</b> a place on the DNA. A good copy elsewhere does not help."
+ ],
+ "misconception": {
+  "wrong": "If deleting a regulator gene turns an operon on, the regulator is an activator protein.",
+  "right": "Losing a repressor protein turns genes on. Losing an activator protein leaves them off. Ask what the cell can no longer do."
+ },
+ "check": [
+  "cel-bacterial-operons-1",
+  "cel-bacterial-operons-2",
+  "cel-bacterial-operons-3",
+  "cel-bacterial-operons-4",
+  "cel-bacterial-operons-6",
+  "cel-bacterial-operons-7",
+  "cel-bacterial-operons-9",
+  "cel-bacterial-operons-12"
+ ],
+ "summary": "An operon puts several genes under one switch. Repressor proteins hold it off and activator proteins push it on, and small molecules tell them what the cell needs. To find out what a part does, remove it and see which way the genes go. Then add a second copy: proteins can help from another DNA molecule, and DNA sites cannot."
+}

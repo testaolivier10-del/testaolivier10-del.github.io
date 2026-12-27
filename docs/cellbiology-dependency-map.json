@@ -4572,6 +4572,82 @@
    ]
   },
   {
+   "id": "rab-gtpase",
+   "term": "Rab",
+   "aliases": [
+    "Rabs",
+    "Rab protein",
+    "Rab GTPase"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": []
+  },
+  {
+   "id": "tether",
+   "term": "tether",
+   "aliases": [
+    "tethers",
+    "tethering"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": [
+    "rab-gtpase"
+   ]
+  },
+  {
+   "id": "snare",
+   "term": "SNARE",
+   "aliases": [
+    "SNAREs",
+    "SNARE protein"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": []
+  },
+  {
+   "id": "v-snare",
+   "term": "v-SNARE",
+   "aliases": [
+    "v-SNAREs"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": [
+    "snare"
+   ]
+  },
+  {
+   "id": "t-snare",
+   "term": "t-SNARE",
+   "aliases": [
+    "t-SNAREs"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": [
+    "snare"
+   ]
+  },
+  {
+   "id": "trans-snare-complex",
+   "term": "SNARE complex",
+   "aliases": [
+    "SNARE bundle"
+   ],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": [
+    "v-snare",
+    "t-snare"
+   ]
+  },
+  {
+   "id": "nsf",
+   "term": "NSF",
+   "aliases": [],
+   "taughtIn": "vesicle-fusion",
+   "dependsOn": [
+    "trans-snare-complex"
+   ]
+  },
+  {
    "id": "actin-filament",
    "term": "actin filament",
    "aliases": [
