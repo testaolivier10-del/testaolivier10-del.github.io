@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "protein-sequencing-s1": {
+   "kind": "quantitative",
+   "title": "Two sets of pieces from one peptide",
+   "text": "A peptide was cut in two separate tubes. Trypsin cuts after K and R. Chymotrypsin here cuts after F, W and Y. Each piece was sequenced. The pieces are listed in no particular order, with the amino end on the left.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of the peptide (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Pieces"
+    ],
+    "rows": [
+     [
+      "Trypsin",
+      "LMER, VD, YSWK, GFAK"
+     ],
+     [
+      "Chymotrypsin",
+      "KVD, GF, SW, AKLMERY"
+     ]
+    ]
+   }
+  },
+  "protein-sequencing-s2": {
+   "kind": "quantitative",
+   "title": "Weighing a protein with several charges",
+   "text": "A pure protein was sprayed into a mass spectrometer. The same protein shows up several times because its molecules pick up different numbers of protons. Each proton adds 1.007 to the mass and one charge. Neighboring peaks differ by one proton.",
+   "invented": true,
+   "table": {
+    "caption": "Peaks from one protein (invented data for practice)",
+    "cols": [
+     "Peak",
+     "<i>m/z</i>"
+    ],
+    "rows": [
+     [
+      "P",
+      "1249.01"
+     ],
+     [
+      "Q",
+      "1135.55"
+     ],
+     [
+      "R",
+      "1041.01"
+     ],
+     [
+      "S",
+      "961.01"
+     ]
+    ]
+   }
+  },
+  "protein-sequencing-s3": {
+   "kind": "quantitative",
+   "title": "Reading a peptide from its fragments",
+   "text": "One peptide was picked and broken in the spectrometer. The table lists fragments that all start at its amino end and carry one charge. Residue masses in Da: G 57.02, A 71.04, S 87.03, V 99.07, L and I 113.08, D 115.03, Q 128.06, K 128.09, E 129.04, F 147.07. The smallest fragment is A followed by V.",
+   "invented": true,
+   "table": {
+    "caption": "Fragments that share the amino end (invented data for practice)",
+    "cols": [
+     "Fragment",
+     "<i>m/z</i>"
+    ],
+    "rows": [
+     [
+      "1",
+      "171.11"
+     ],
+     [
+      "2",
+      "258.14"
+     ],
+     [
+      "3",
+      "387.19"
+     ],
+     [
+      "4",
+      "500.27"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-sequencing-1",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tryptic piece comes from the carboxyl end of the peptide?",
+   "stimulus": "protein-sequencing-s1",
+   "options": [
+    "LMER",
+    "VD",
+    "YSWK",
+    "GFAK"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the piece whose last amino acid does not fit the enzyme.",
+    "options": [
+     "It ends in R, so trypsin cut there and more chain followed.",
+     "Right: it does not end in K or R, so trypsin did not make its right end. That end was already there.",
+     "It ends in K, a place where trypsin cuts.",
+     "It ends in K, a place where trypsin cuts."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-2",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the sequence of the whole peptide?",
+   "stimulus": "protein-sequencing-s1",
+   "options": [
+    "GFAKYSWKLMERVD",
+    "LMERGFAKYSWKVD",
+    "GFAKLMERYSWKVD",
+    "YSWKGFAKLMERVD"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use one set to bridge the cuts in the other. Each chymotrypsin piece that contains K or R in its middle joins two tryptic pieces.",
+    "options": [
+     "Then chymotrypsin would give AKY, and the list has AKLMERY.",
+     "Then R would be followed by G. The piece AKLMERY shows R followed by Y.",
+     "Right: AKLMERY joins GFAK to LMER to Y, and KVD joins YSWK to VD.",
+     "Then R would be followed by V, and AKLMERY would not be possible."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-3",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cyanogen bromide cuts after methionine. How many amino acids are in the longer of the two pieces it makes from this peptide?",
+   "stimulus": "protein-sequencing-s1",
+   "why": {
+    "correct": "GFAKLM has 6 and ERYSWKVD has 8. The peptide has 14 in all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the shorter piece, GFAKLM."
+     },
+     {
+      "value": 9,
+      "why": "That puts the cut before the M. It falls after it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-4",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A variant of the peptide has Q in place of the first K. What does trypsin make from it?",
+   "stimulus": "protein-sequencing-s1",
+   "options": [
+    "GFAQLMER, YSWK and VD",
+    "GFAQ, LMER, YSWK and VD",
+    "GFA, QLMER, YSWK and VD",
+    "GFAQLMERYSWKVD, uncut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A change at a cutting site changes the pattern of pieces. That is one way to spot a variant.",
+    "options": [
+     "Right: the first cut is lost, so two pieces stay joined. The rest is as before.",
+     "Trypsin does not cut after Q, which has no positive charge.",
+     "That puts a cut before Q. Trypsin needs K or R on the left of the cut.",
+     "The R and the second K are still there and still cut."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-5",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many charges does peak P carry? Use the peak next to it.",
+   "stimulus": "protein-sequencing-s2",
+   "why": {
+    "correct": "Let P carry <i>z</i> and Q carry <i>z</i> + 1. Both give the same mass: $z(1249.01 - 1.007) = (z+1)(1135.55 - 1.007)$. So $z = \\frac{1134.54}{113.46} = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1135.55,
+          1.007
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1249.01,
+          1135.55
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the charge on peak Q. A smaller <i>m/z</i> means more charge."
+     },
+     {
+      "value": 1,
+      "why": "If P had one charge, Q would have two, and its <i>m/z</i> would be about half as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-6",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of the protein, in Da?",
+   "stimulus": "protein-sequencing-s2",
+   "why": {
+    "correct": "$10 \\times (1249.01 - 1.007) = 12{,}480$ Da."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        1249.01,
+        1.007
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Da",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        1249.01
+       ]
+      },
+      "why": "That still includes the ten protons. Take away 1.007 for each charge."
+     },
+     {
+      "value": 1249.01,
+      "why": "That is mass divided by charge. Multiply by the 10 charges."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-7",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sequence predicts 12,484 Da with every cysteine as –SH. What explains the measured value best?",
+   "stimulus": "protein-sequencing-s2",
+   "options": [
+    "One amino acid is missing from the end",
+    "The protein lost four water molecules",
+    "The protein carries a phosphate group",
+    "The protein has two disulfide bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Four hydrogens fewer means two bonds. Breaking them should bring the mass up to 12,484.",
+    "options": [
+     "The lightest one, glycine, would take away 57 Da.",
+     "That would take away 72 Da.",
+     "That would add 80 Da.",
+     "Right: each S–S bond forms with the loss of two hydrogens, about 2 Da."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-8",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second sample of this protein, from cells given a hormone, weighs 12,560 Da. What is the most likely change?",
+   "stimulus": "protein-sequencing-s2",
+   "options": [
+    "A glycine was added",
+    "One phosphate group was added",
+    "Two disulfide bonds were broken",
+    "One lysine was removed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small groups have known masses. A shift of 80 is the mark of a phosphate, although a sulfate adds nearly the same.",
+    "options": [
+     "Glycine adds 57 Da, and the difference is 80.",
+     "Right: the difference is 80 Da, the mass a phosphate adds.",
+     "That adds only 4 Da.",
+     "That would take away 128 Da."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-9",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acid comes third in the peptide?",
+   "stimulus": "protein-sequencing-s3",
+   "options": [
+    "Serine",
+    "Valine",
+    "Alanine",
+    "Glycine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each step from one fragment to the next is one residue. Match the difference to the list.",
+    "options": [
+     "Right: 258.14 − 171.11 = 87.03, the residue mass of S.",
+     "V adds 99.07. It is already in the first fragment.",
+     "A adds 71.04, and the step is 87.03.",
+     "G adds 57.02, and the step is 87.03."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-10",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the next two steps say about positions 4 and 5?",
+   "stimulus": "protein-sequencing-s3",
+   "options": [
+    "Position 4 is Q and position 5 is D",
+    "Position 4 is L or I and position 5 is E",
+    "Position 4 is E and position 5 is L or I",
+    "Position 4 is E and position 5 is D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "387.19 − 258.14 = 129.05 and 500.27 − 387.19 = 113.08. Small differences in the last digit are rounding.",
+    "options": [
+     "The steps would be 128.06 and 115.03.",
+     "That is the right pair in the wrong order. The step of 129.05 comes first.",
+     "Right: the steps are 129.05 and 113.08. L and I weigh the same.",
+     "D would add 115.03. The second step is 113.08."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-11",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The peptide ends with one more residue, K. What is the mass of the whole peptide with no charge, in Da? (One water is 18.01 and one proton is 1.007.)",
+   "stimulus": "protein-sequencing-s3",
+   "why": {
+    "correct": "The largest fragment without its proton is $500.27 - 1.01 = 499.26$. Add K and one water for the two ends: $499.26 + 128.09 + 18.01 = 645.36$ Da."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      500.27,
+      -1.007,
+      128.09,
+      18.01
+     ]
+    },
+    "prob": false,
+    "unit": "Da",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        500.27,
+        -1.007,
+        128.09
+       ]
+      },
+      "why": "That leaves out the water. A whole peptide has H at one end and OH at the other."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        500.27,
+        128.09,
+        18.01
+       ]
+      },
+      "why": "That keeps the proton that gave the fragment its charge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-12",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a sample from treated cells, fragment 1 is the same, but fragments 2, 3 and 4 are each 79.97 heavier. What does that show?",
+   "stimulus": "protein-sequencing-s3",
+   "options": [
+    "A phosphate on A or V",
+    "A phosphate on E",
+    "Three phosphates, one on each of the last three residues",
+    "A phosphate on S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first fragment that shifts shows where the added group sits.",
+    "options": [
+     "Then fragment 1 would be heavier too.",
+     "Then fragment 2 would not change. The shift would start at fragment 3.",
+     "The shift would grow with each step. It stays at 79.97.",
+     "Right: the shift appears when S joins the fragment and stays the same after that."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-13",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does one round of Edman degradation do?",
+   "options": [
+    "It cuts the chain after each lysine",
+    "It breaks the chain into single amino acids at once",
+    "It removes and names the amino acid at the amino end",
+    "It removes the amino acid at the carboxyl end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Repeat it and you read the sequence from the amino end.",
+    "options": [
+     "That is what trypsin does.",
+     "Strong acid does that, and the order is lost.",
+     "Right: the rest of the chain stays whole and is ready for the next round.",
+     "The chemistry starts from the free amino group."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-14",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each round of an Edman run works on 97% of the chains that are still in step. What percent is still in step after 30 rounds?",
+   "why": {
+    "correct": "$0.97^{30} = 0.40$, so 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.97,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That takes away 3 percentage points each time. Each round works on 97% of what is left, so multiply."
+     },
+     {
+      "value": 97,
+      "why": "That is after one round only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-15",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An intact protein gives no result in Edman degradation, but its tryptic pieces do. What is the likely reason?",
+   "options": [
+    "The protein has no lysine or arginine",
+    "Its amino end is blocked, for example by an acetyl group",
+    "Its carboxyl end is missing",
+    "It is too pure for the method"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many proteins in human cells carry an acetyl group on the amino end.",
+    "options": [
+     "Then trypsin would not have cut it.",
+     "Right: the method needs a free amino group. New pieces have one after the cut.",
+     "The method works from the amino end and does not need the other.",
+     "Purity helps. A mixture would give several amino acids each round."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-16",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these bonds does trypsin cut readily? Select all that apply.",
+   "options": [
+    "Lys–Ala",
+    "Ala–Lys",
+    "Arg–Pro",
+    "Arg–Glu"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Trypsin holds the long positive side chain of K or R and cuts the bond on its carboxyl side.",
+    "options": [
+     "Right: lysine is on the left side of the bond.",
+     "Not right: here lysine is on the right. Trypsin cuts after it, not before it.",
+     "Not right: proline on the right side blocks the cut in most cases.",
+     "Right: arginine is on the left side of the bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-17",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You need to know which side chains of a protein carry sugar groups. Why is the DNA sequence of its gene not enough?",
+   "options": [
+    "The gene lists the amino acids in the reverse order",
+    "The gene leaves out amino acids with charged side chains",
+    "The gene can be read for the first 50 amino acids",
+    "The sugars are added after the chain has been made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mass spectrometry of the pieces shows which ones are heavier than the sequence predicts.",
+    "options": [
+     "The gene gives the order correctly.",
+     "Each amino acid of the chain is coded.",
+     "That limit belongs to Edman degradation, not to DNA.",
+     "Right: the gene codes the chain. What is added later has to be found on the protein itself."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-sequencing-18",
+   "unit": "studying-proteins",
+   "topic": "protein-sequencing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A peptide has the residues G, F and K. Their residue masses are 57.02, 147.07 and 128.09 Da. Write the setup for the <i>m/z</i> of the peptide with two extra protons (1.007 each). One water is 18.01. Then give the number.",
+   "why": {
+    "correct": "The mass is $57.02 + 147.07 + 128.09 + 18.01 = 350.19$ Da. With two protons, $\\frac{350.19 + 2.01}{2} = 176.10$."
+   },
+   "setup": {
+    "answer": "(57.02 + 147.07 + 128.09 + 18.01 + 2*1.007) / 2",
+    "mistakes": [
+     {
+      "expr": "57.02 + 147.07 + 128.09 + 18.01 + 2*1.007",
+      "why": "That is the mass of the ion. Divide by its two charges."
+     },
+     {
+      "expr": "(57.02 + 147.07 + 128.09 + 2*1.007) / 2",
+      "why": "The water is missing. Residue masses leave out the H and OH at the two ends."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         57.02,
+         147.07,
+         128.09,
+         18.01,
+         2.014
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}

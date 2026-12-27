@@ -1,0 +1,54 @@
+<p>You have a pure protein, one clean band on a gel, and you know the mass of its chain to within a few percent. A cell has hundreds of proteins near that mass. Which protein is it? If you can read even ten or fifteen amino acids in a row, you can usually find it in a database of known genes. This topic is about how to read them.</p>
+
+<h2>Reading from one end</h2>
+<p><b>Edman degradation</b> uses a compound that attaches to the free amino group at the start of a chain. A mild acid then cuts off that one amino acid, which is identified. The rest of the chain is whole, with a new amino end, so you can start the next round.</p>
+<p>No round works on every chain. If each works on 98%, then after 50 rounds only $0.98^{50} = 36\%$ of the chains are still in step, and the signal drowns. So about 50 amino acids is the usual limit, and longer proteins must be cut first. A chain whose amino end is blocked gives nothing at all.</p>
+
+<h2>Cutting at known places</h2>
+<p>A <b>protease</b> is an enzyme that cuts peptide bonds. Some cut only next to certain side chains.</p>
+<table class="compare">
+<thead><tr><th>Tool</th><th>Cuts after</th><th>Note</th></tr></thead>
+<tbody>
+<tr><th>Trypsin</th><td>Lys, Arg</td><td>Not when Pro comes next</td></tr>
+<tr><th>Chymotrypsin</th><td>Phe, Trp, Tyr</td><td>More slowly after Leu and some others</td></tr>
+<tr><th>Cyanogen bromide</th><td>Met</td><td>A chemical, not an enzyme</td></tr>
+</tbody>
+</table>
+<p>"After" means on the carboxyl side. <b>Trypsin</b> is the usual first choice, because its pieces are a good length and each ends in a positive side chain.</p>
+<p>One set of pieces does not tell you their order. A second set, cut at other places, does, because its pieces run across the first cuts.</p>
+<figure id="fig-overlap" data-fig="protein-sequencing-overlap"><figcaption>AKLMERY holds two trypsin cutting sites, so it joins three trypsin pieces in the right order.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: order the pieces.</b> Trypsin gives EWR, TIF and AGYK. Chymotrypsin gives KEW, AGY and RTIF. What is the peptide?</p>
+<p><b>1. Find the end.</b> TIF does not end in K or R, so it is the carboxyl end.</p>
+<p><b>2. Bridge a cut.</b> KEW starts with K and runs into EW, so AGYK comes before EWR.</p>
+<p><b>3. Bridge the next.</b> RTIF joins EWR to TIF.</p>
+<p><b>4. Write it:</b> AGYKEWRTIF. Check: chymotrypsin cuts it after Y and W, which gives AGY, KEW and RTIF.</p>
+</div>
+
+<h2>Weighing proteins</h2>
+<p><b>Mass spectrometry</b> puts charge on molecules, sends them through a vacuum and measures the <b>mass-to-charge ratio</b>, <i>m/z</i>. A protein sprayed from an acidic solution picks up many protons, so one protein gives a row of peaks. With <i>z</i> protons on a mass <i>M</i>:</p>
+<p>$$m/z = \frac{M + 1.007z}{z} \qquad M = z(m/z - 1.007)$$</p>
+<div class="worked">
+<p><b>Worked problem: find the charge, then the mass.</b> Two neighboring peaks lie at <i>m/z</i> 1601.01 and 1334.34. What is the mass?</p>
+<p><b>1. Name the charges.</b> The peak at larger <i>m/z</i> has <i>z</i>, and its neighbor has <i>z</i> + 1.</p>
+<p><b>2. Same mass from both.</b> $z(1600.00) = (z + 1)(1333.33)$.</p>
+<p><b>3. Solve.</b> $z = \frac{1333.33}{1600.00 - 1333.33} = 5$.</p>
+<p><b>4. Mass.</b> $5 \times 1600.00 = 8000$ Da.</p>
+</div>
+<p>Exact masses show things that a gel cannot. A phosphate adds 80 Da. A disulfide bond takes away 2 Da, because two –SH groups lose their hydrogens.</p>
+
+<h2>Reading a sequence by weighing</h2>
+<p>In <b>tandem mass spectrometry</b> the machine picks one peptide, breaks it, and weighs the fragments. Peptides tend to break at the peptide bonds. Fragments that share the same end make a ladder, and each step of the ladder is one <b>residue mass</b>: the amino acid minus the water lost when its bond formed.</p>
+<figure id="fig-ladder" data-fig="protein-sequencing-ladder"><figcaption>Subtract neighbors to read the sequence. A real spectrum also has a second ladder from the other end.</figcaption></figure>
+<p>In practice a computer does the matching. A whole mixture of proteins is cut with trypsin, thousands of peptides are weighed and broken, and the fragments are compared with those expected from every gene of the organism. This can name thousands of proteins from one sample.</p>
+
+<h2>Why not just read the DNA?</h2>
+<p>Most protein sequences in databases do come from genes. But the gene does not show where a chain is trimmed, which cysteines pair up, or which side chains carry phosphate or sugar. For that you must look at the protein itself.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Cutting on the wrong side.</b> Trypsin pieces end in K or R. They do not start with them, unless two come in a row.</li>
+<li><b>Reading <i>m/z</i> as mass.</b> Multiply by the charge after you take off the proton.</li>
+<li><b>Forgetting the water.</b> A whole peptide weighs its residues plus one water, 18 Da.</li>
+<li><b>Claiming leucine or isoleucine from mass.</b> They have the same formula.</li>
+</ul>
