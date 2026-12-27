@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "fungi-s1": {
+   "kind": "quantitative",
+   "title": "Four soil isolates",
+   "text": "A student plates four fungal isolates on the same medium, two plates each, and holds one plate of each at 25 °C and the other at 37 °C. After 5 days she records the growth form under the microscope.",
+   "invented": true,
+   "table": {
+    "caption": "Growth form after 5 days (invented data for practice)",
+    "cols": [
+     "Isolate",
+     "25 °C",
+     "37 °C"
+    ],
+    "rows": [
+     [
+      "W",
+      "threads with cross walls",
+      "threads with cross walls"
+     ],
+     [
+      "X",
+      "threads with cross walls",
+      "single budding cells"
+     ],
+     [
+      "Y",
+      "single budding cells",
+      "single budding cells"
+     ],
+     [
+      "Z",
+      "threads with cross walls",
+      "no growth"
+     ]
+    ]
+   }
+  },
+  "fungi-s2": {
+   "kind": "quantitative",
+   "title": "A colony spreading on a plate",
+   "text": "A mold is grown at the center of a plate and the colony diameter is measured each day once growth has become steady.",
+   "invented": true,
+   "table": {
+    "caption": "Colony diameter (invented data for practice)",
+    "cols": [
+     "Day",
+     "Colony diameter (mm)"
+    ],
+    "rows": [
+     [
+      "2",
+      "8"
+     ],
+     [
+      "3",
+      "14"
+     ],
+     [
+      "4",
+      "20"
+     ],
+     [
+      "5",
+      "26"
+     ]
+    ]
+   }
+  },
+  "fungi-s3": {
+   "kind": "quantitative",
+   "title": "A yeast culture in a fermenter",
+   "text": "A brewery pitches 2.0 × 10<sup>6</sup> yeast cells per mL into fresh wort. While the cells are budding steadily the count doubles every 2 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Yeast count (invented data for practice)",
+    "cols": [
+     "Hours after pitching",
+     "Cells per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0 × 10<sup>6</sup>"
+     ],
+     [
+      "2",
+      "4.0 × 10<sup>6</sup>"
+     ],
+     [
+      "4",
+      "8.0 × 10<sup>6</sup>"
+     ],
+     [
+      "8",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-fungi-1",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which isolate behaves as a dimorphic fungus?",
+   "stimulus": "fungi-s1",
+   "options": [
+    "Isolate W",
+    "Isolate X",
+    "Isolate Y",
+    "Isolate Z"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test is two forms in two conditions, not growth in two conditions.",
+    "options": [
+     "It grows as threads at both temperatures, so its form does not change.",
+     "Right: threads at 25 °C and budding cells at 37 °C is the switch that defines dimorphism.",
+     "It is single budding cells at both temperatures, so there is no switch.",
+     "It makes threads at 25 °C and nothing at 37 °C. Failing to grow is not a second form."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-2",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Isolate Z grows well at 25 °C and not at all at 37 °C. What does that suggest about the risk it poses to a person with a healthy immune system?",
+   "stimulus": "fungi-s1",
+   "options": [
+    "It is unlikely to grow in deep tissue, which sits near 37 °C",
+    "It is the most dangerous of the four isolates for a healthy person",
+    "It will grow fastest in the lung, where it is warmest",
+    "Its spores are too heavy to travel in air, so it has no route into a person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being able to grow at 37 °C is one thing that separates the few fungi which cause deep infections from the thousands in soil that do not.",
+    "options": [
+     "Right: a fungus that stops growing at body temperature cannot establish itself in warm tissue.",
+     "Growth stopped at body temperature, which works against this isolate rather than for it.",
+     "The lung is close to body temperature, and this isolate did not grow at 37 °C.",
+     "Nothing in the table is about spores. Many molds that stop at 37 °C still make plenty of light spores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-3",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second student looks at isolate Y and says it must be a bacterium, because the cells are single and round. How would you settle the question with the microscope you already have?",
+   "stimulus": "fungi-s1",
+   "options": [
+    "Count the cells: a fungal culture reaches lower numbers than a bacterial culture does",
+    "Check whether the cells move: these cells are not motile",
+    "Compare the cell size, and look for buds swelling off the parent cells",
+    "Warm the plate to 37 °C and see whether growth continues"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Size is the quickest clue. A budding cell about 5 micrometers across is a fungus; a coccus is about ten times smaller in diameter.",
+    "options": [
+     "Numbers depend on the medium and the time, not on which group the microbe belongs to.",
+     "Plenty of bacteria are not motile either, so this separates nothing.",
+     "Right: these cells are several micrometers across, far larger than most bacteria, and budding is visible.",
+     "Both groups have members that grow at 37 °C, so this tells you nothing about the group."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-4",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many millimeters does the radius of the colony grow each day?",
+   "stimulus": "fungi-s2",
+   "why": {
+    "correct": "The diameter grows 6 mm a day. The radius is half the diameter, so the edge of the mycelium moves outward 3 mm a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mm/day",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the growth in diameter. The edge advances half as far as the diameter grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-5",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the colony keeps spreading at the same rate, what diameter will it have on day 9?",
+   "stimulus": "fungi-s2",
+   "why": {
+    "correct": "Four more days at 6 mm a day adds 24 mm to the 26 mm measured on day 5, giving 50 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      26,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26,
+        {
+         "fn": "div",
+         "args": [
+          9,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "You scaled the diameter in proportion to the day. The colony grows by addition here, not by multiplication, so add 6 mm for each extra day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-6",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "setup",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hypha extends at the colony edge at 2.1 micrometers per minute. Write the setup for how far one tip advances in a day, in millimeters. Then give the number.",
+   "stimulus": "fungi-s2",
+   "why": {
+    "correct": "In a day there are $60 \\times 24 = 1440$ minutes, so the tip advances $2.1 \\times 1440 = 3024$ micrometers, which is about 3.0 mm."
+   },
+   "setup": {
+    "answer": "2.1 * 60 * 24 / 1000",
+    "mistakes": [
+     {
+      "expr": "2.1 * 24 / 1000",
+      "why": "That uses 24 minutes in a day. Change hours to minutes first, so 60 times 24."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2.1,
+         60,
+         24
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-fungi-7",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The measured colony widens by about 6 mm a day, and a single tip advances about 3 mm a day. Why do the two numbers fit together?",
+   "stimulus": "fungi-s2",
+   "options": [
+    "The hyphae inside the colony stretch along their whole length",
+    "Each hypha branches in two during a day, which doubles the distance the front covers",
+    "The measurement counts the plate as well as the colony",
+    "Tips advance on both sides, so the diameter gains twice what one tip covers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A diameter always grows at twice the speed of the edge that makes it.",
+    "options": [
+     "Growth happens at the tips. The older parts of a hypha do not lengthen.",
+     "Hyphae do branch, but a branch starts where the parent hypha already is. It does not add to how far the front has reached.",
+     "The diameter was measured across the colony itself.",
+     "Right: one edge moves 3 mm one way and the opposite edge moves 3 mm the other way."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-8",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells per mL are there 8 hours after pitching? You may type it as 3.2e7.",
+   "stimulus": "fungi-s3",
+   "why": {
+    "correct": "Eight hours is four doublings: $2.0 \\times 10^6 \\times 2^4 = 3.2 \\times 10^7$ cells per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grow",
+     "args": [
+      2000000.0,
+      8,
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000000.0,
+        8
+       ]
+      },
+      "why": "You multiplied by the number of hours. Each doubling multiplies by 2, and 8 hours holds four of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-9",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sample taken at 8 hours is spread on a slide and 24 of the 300 cells counted carry a visible bud. What percentage of the cells are budding?",
+   "stimulus": "fungi-s3",
+   "why": {
+    "correct": "$\\frac{24}{300} \\times 100 = 8\\%$ of the cells show a bud."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        24
+       ]
+      },
+      "why": "That is how many cells there are for each budding one. The question asks for a percentage of the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-10",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The brewer chills the fermenter to 4 °C once the beer is finished. What happens to the yeast?",
+   "stimulus": "fungi-s3",
+   "options": [
+    "The cells burst, because cold breaks the fungal cell wall",
+    "The cells mostly stay alive but stop budding, and many settle out",
+    "The cells turn into threads, since cooler conditions favor that form",
+    "The cells keep budding at the same rate, because they are already in liquid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chilling is how a brewer stops fermentation without killing the culture.",
+    "options": [
+     "A fungal wall is strong, and chilling does not burst it. Brewers reuse chilled yeast.",
+     "Right: cold slows the whole cell down, so the count stops rising and the cells sink.",
+     "Brewing yeast grows as single cells. Switching form with temperature is a feature of a few other species.",
+     "Temperature sets the pace of growth, and 4 °C is far below what this yeast prefers."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-11",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a mycelium?",
+   "options": [
+    "A single long fungal cell that holds many nuclei in one shared compartment",
+    "The ball of spores that forms at the top of a stalk",
+    "The mat of branching hyphae that makes up the body of a fungus",
+    "The outer wall of a fungal cell, built from chitin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most of a fungus is a mycelium spread through whatever it feeds on. The part you notice is usually just the spore-making structure.",
+    "options": [
+     "Some fungi do have long cells with many nuclei, but a mycelium is the whole network, not one cell.",
+     "That structure releases spores. It sits on top of the mycelium.",
+     "Right: the hyphae branch and weave into the mat we call a mycelium.",
+     "That is the wall of one cell, not the body of the fungus."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-12",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fungus digests its food outside itself, by releasing enzymes into the material around it and taking up what comes loose. Which feature of a mycelium fits that way of feeding?",
+   "options": [
+    "It spreads thin threads through the food, giving a large contact surface",
+    "It stores digested food in a thick central stalk until the fungus needs to grow",
+    "It swims through liquid to reach fresh patches of food",
+    "It swallows pieces of food into a pocket inside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A hypha is only a few micrometers wide, so a gram of soil can hold hundreds of meters of it.",
+    "options": [
+     "Right: digestion happens across the hyphal surface, so a thin branching mat beats a compact lump.",
+     "A mycelium has no central stalk. The threads themselves take up the nutrients.",
+     "Hyphae do not swim. The mycelium grows toward food by extending its tips.",
+     "That is how some single-celled microbes eat. A fungus digests outside and absorbs the products."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-13",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about fungal cell walls follow from the fact that the wall is built mainly from chitin and other sugars, not from the material in a bacterial wall? Select all that apply.",
+   "options": [
+    "A drug that blocks bacterial wall building is a poor choice against a fungus",
+    "A fungus has no wall to lose, so it is easy to break open",
+    "The wall is a target worth looking for in an antifungal drug, since human cells have no wall at all",
+    "A stain that sticks to a bacterial wall will stain a fungal wall just as well"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Fungi are eukaryotes, so much of their machinery matches ours. The wall is one of the few parts that is both essential to them and absent from us.",
+    "options": [
+     "Right: the two walls are made of different material, so the target is not there.",
+     "A fungal wall is strong. It is simply made of different material.",
+     "Right: a structure the patient does not have is a good thing for a drug to attack.",
+     "Those stains were chosen for bacterial wall chemistry, which is not what a fungal wall is made of."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-14",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do fungal spores spread so easily through the air in a building?",
+   "options": [
+    "They are motile and swim toward people",
+    "They are small, dry and light, so air currents lift and carry them",
+    "They are warm, so they rise with the air in a room",
+    "They are heavier than the dust in a room, so they settle quickly into cracks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Settled spores get back into the air whenever the surface is disturbed, which is why repair work on an old ceiling matters in a hospital.",
+    "options": [
+     "Fungal spores do not swim. Air currents carry them.",
+     "Right: a dry spore a few micrometers across stays airborne for a long time.",
+     "A spore has the temperature of the air around it.",
+     "Light is what keeps them airborne, and a spore is in the same size range as fine dust."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-15",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient who has had a kidney transplant, and takes drugs that hold back the immune system, develops a lung infection caused by a common soil mold. Many people breathe in the same spores every day without becoming ill. What explains the difference?",
+   "options": [
+    "The mold mutated into a form that can grow in a lung",
+    "The patient breathed in far more spores than other people in the same city do",
+    "The immune response that usually clears inhaled spores is weakened",
+    "Transplant surgery leaves an opening in the lung"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many fungi cause disease only when they meet a weakened host. That is why such infections cluster in transplant and cancer wards.",
+    "options": [
+     "Nothing suggests a change in the mold. The same spores are in everyone's air.",
+     "The spore count in ordinary air was the same. What changed was the response to it.",
+     "Right: most mycoses of this kind begin when the defenses that normally kill germinating spores are held back.",
+     "A kidney transplant does not open the airway. The drugs taken afterward are what matters here."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-16",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A loaf of bread kept in a warm kitchen grows a patch of fuzz with black dots on top, and the fuzz reaches well beyond the visible patch into the loaf. What are the black dots?",
+   "options": [
+    "Dead hyphae near the center of the patch that have dried out and darkened",
+    "Colonies of bacteria growing on top of the mold",
+    "Food that the fungus has digested and stored",
+    "Spore-making structures held above the surface on stalks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Throwing away the slice you can see does not help much, because the hyphae reach further into the loaf than the patch you see.",
+    "options": [
+     "The dots appear at the growing edge of the patch as well, not only on the oldest part.",
+     "Bacteria do not form raised dots on stalks above a surface.",
+     "A fungus does not pile its food above the surface.",
+     "Right: the fuzz is the mycelium and the dots are packets of spores, raised so that air can carry them away."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-17",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a dimorphic fungus that lives in soil benefit from switching to single budding cells at 37 °C?",
+   "options": [
+    "Single cells travel in body fluids, while a mycelium stays anchored",
+    "Single cells no longer need any nutrients from the host",
+    "Single cells have no wall, so the immune system does not notice them",
+    "Hyphae fall apart above 30 °C, so threads could not hold together in a host"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same genome builds either form. Temperature is the signal that decides which one.",
+    "options": [
+     "Right: a round cell a few micrometers across travels and is taken up far more easily than a mat of threads.",
+     "Every growing cell needs nutrients, and host tissue is where it gets them.",
+     "The wall stays. Switching form does not remove it.",
+     "Many molds grow well above 30 °C. This is about which form is built, not an upper limit for fungi."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-18",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plate of soil fungus is examined and described. Complete the description.",
+   "why": {
+    "correct": "Body plan first, then the thread it is made of, then how the fungus feeds."
+   },
+   "specific": {
+    "frame": "The body of the fungus is a ___ of branching ___. Food is taken in ___.",
+    "slots": {
+     "a": {
+      "label": "Structure",
+      "options": [
+       "mycelium",
+       "spore",
+       "bud"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A spore is a single cell for spreading, not the body.",
+       "2": "A bud is the new cell swelling off a yeast."
+      }
+     },
+     "b": {
+      "label": "Threads",
+      "options": [
+       "hyphae",
+       "capsules",
+       "stalks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A capsule is a layer around one cell.",
+       "2": "A stalk holds spores up. The mat is made of threads."
+      }
+     },
+     "c": {
+      "label": "Feeding",
+      "options": [
+       "by absorbing what its enzymes digest outside the cell",
+       "by swallowing solid pieces into the cell",
+       "by making its own food from sunlight"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how some single-celled microbes feed. A fungus digests outside itself.",
+       "2": "Fungi have no way to capture light energy."
+      }
+     }
+    },
+    "model": "The body of the fungus is a mycelium of branching hyphae. Food is taken in by absorbing what its enzymes digest outside the cell."
+   }
+  },
+  {
+   "id": "mbi-fungi-19",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hospital plans building work in a corridor next to a ward of transplant patients. Which measures follow from what you know about how molds spread? Select all that apply.",
+   "options": [
+    "Seal the work area so that dust does not move into the ward",
+    "Move the beds to the far end of the ward, since spores settle within a meter or two of where they are raised",
+    "Lower the ward temperature to 25 °C to slow the germination of spores",
+    "Filter the air entering the ward"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Construction dust is a known cause of mold infections in wards full of patients whose defenses are down.",
+    "options": [
+     "Right: the spores travel on dust, so the dust is what has to be stopped.",
+     "Airborne spores drift the length of a building, so a few extra meters buys very little.",
+     "25 °C is a temperature at which soil molds grow well. Cooling the ward would not help.",
+     "Right: a filter catches particles in the size range of spores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-fungi-20",
+   "unit": "eukaryotic-microbes",
+   "topic": "fungi",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about where fungi fit among living things is correct?",
+   "options": [
+    "Fungi are a kind of plant that has lost the ability to use light",
+    "Fungi are eukaryotes, with a nucleus in each cell",
+    "Fungi have no nucleus, which is why they grow as threads",
+    "Fungi make their own food from carbon dioxide and light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Being eukaryotes is the practical problem with treating fungal infections: there is less that is different from us to attack.",
+    "options": [
+     "Fungi are not plants. Their closest relatives are animals, not plants.",
+     "Right: that is why so many drugs that harm a fungus also harm us.",
+     "Threads are a body plan. Fungal cells do have a nucleus.",
+     "Fungi take in organic food from their surroundings."
+    ]
+   }
+  }
+ ]
+}

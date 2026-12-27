@@ -2484,6 +2484,78 @@
    ]
   },
   {
+   "id": "autoclave",
+   "term": "autoclave",
+   "aliases": [
+    "autoclaves",
+    "autoclaved"
+   ],
+   "taughtIn": "physical-control",
+   "dependsOn": [
+    "sterilization"
+   ]
+  },
+  {
+   "id": "dry-heat",
+   "term": "dry heat",
+   "aliases": [],
+   "taughtIn": "physical-control",
+   "dependsOn": [
+    "sterilization"
+   ]
+  },
+  {
+   "id": "pasteurization",
+   "term": "pasteurization",
+   "aliases": [
+    "pasteurized",
+    "pasteurize"
+   ],
+   "taughtIn": "physical-control",
+   "dependsOn": [
+    "d-value"
+   ]
+  },
+  {
+   "id": "membrane-filter",
+   "term": "membrane filter",
+   "aliases": [
+    "membrane filters"
+   ],
+   "taughtIn": "physical-control",
+   "dependsOn": []
+  },
+  {
+   "id": "hepa-filter",
+   "term": "HEPA filter",
+   "aliases": [
+    "HEPA filters",
+    "HEPA"
+   ],
+   "taughtIn": "physical-control",
+   "dependsOn": []
+  },
+  {
+   "id": "ionizing-radiation",
+   "term": "ionizing radiation",
+   "aliases": [],
+   "taughtIn": "physical-control",
+   "dependsOn": [
+    "sterilization"
+   ]
+  },
+  {
+   "id": "pyrimidine-dimer",
+   "term": "thymine dimer",
+   "aliases": [
+    "thymine dimers",
+    "pyrimidine dimer",
+    "pyrimidine dimers"
+   ],
+   "taughtIn": "physical-control",
+   "dependsOn": []
+  },
+  {
    "id": "promoter",
    "term": "promoter",
    "aliases": [],
@@ -2626,6 +2698,88 @@
    "dependsOn": [
     "mutagen",
     "auxotroph"
+   ]
+  },
+  {
+   "id": "horizontal-gene-transfer",
+   "term": "horizontal gene transfer",
+   "aliases": [
+    "lateral gene transfer"
+   ],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": []
+  },
+  {
+   "id": "transformation",
+   "term": "transformation",
+   "aliases": [],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "horizontal-gene-transfer"
+   ]
+  },
+  {
+   "id": "competence",
+   "term": "competence",
+   "aliases": [
+    "competent cell",
+    "competent cells"
+   ],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "transformation"
+   ]
+  },
+  {
+   "id": "transduction",
+   "term": "transduction",
+   "aliases": [
+    "generalized transduction",
+    "specialized transduction"
+   ],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "horizontal-gene-transfer"
+   ]
+  },
+  {
+   "id": "conjugation",
+   "term": "conjugation",
+   "aliases": [],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "horizontal-gene-transfer"
+   ]
+  },
+  {
+   "id": "plasmid",
+   "term": "plasmid",
+   "aliases": [],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": []
+  },
+  {
+   "id": "f-plasmid",
+   "term": "F plasmid",
+   "aliases": [
+    "F factor"
+   ],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "plasmid",
+    "conjugation"
+   ]
+  },
+  {
+   "id": "hfr-cell",
+   "term": "Hfr cell",
+   "aliases": [
+    "Hfr",
+    "Hfr strain"
+   ],
+   "taughtIn": "horizontal-gene-transfer",
+   "dependsOn": [
+    "f-plasmid"
    ]
   },
   {
