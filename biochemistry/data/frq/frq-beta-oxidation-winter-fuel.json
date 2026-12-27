@@ -1,0 +1,208 @@
+{
+ "id": "frq-beta-oxidation-winter-fuel",
+ "type": "problem",
+ "points": 9,
+ "title": "One fat, two ways to burn it",
+ "units": [
+  "lipid-metabolism"
+ ],
+ "topics": [
+  "beta-oxidation",
+  "fat-mobilization",
+  "ketone-bodies"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Fuel for a sleeping bear",
+  "invented": true,
+  "text": "A hibernating bear lives on its fat. Take one molecule of myristate (14 carbons, saturated) freed from a fat cell. Tissue 1, heart muscle, burns it completely. The liver instead turns another molecule into acetoacetate, which the brain burns. The numbers are for practice.",
+  "table": {
+   "caption": "Values to use (invented setting, standard ATP values)",
+   "cols": [
+    "Item",
+    "ATP equivalents"
+   ],
+   "rows": [
+    [
+     "NADH",
+     "2.5"
+    ],
+    [
+     "FADH<sub>2</sub>",
+     "1.5"
+    ],
+    [
+     "Acetyl-CoA in the citric acid cycle",
+     "10"
+    ],
+    [
+     "Activating one fatty acid",
+     "−2"
+    ],
+    [
+     "Joining CoA to one acetoacetate",
+     "−1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Trace myristate from the cytosol of a heart muscle cell into the matrix. Name the two enzymes and the carrier molecule that make it possible for a long chain to enter.",
+   "rubric": [
+    {
+     "point": "Acyl-CoA synthetase joins it to CoA, using ATP, and CPT1 then moves the chain to carnitine.",
+     "accept": [
+      "names activation to acyl-CoA and CPT1"
+     ]
+    },
+    {
+     "point": "Acylcarnitine crosses the inner membrane by a translocase, and CPT2 moves the chain back to CoA in the matrix.",
+     "accept": [
+      "carnitine carries the chain in, then acyl-CoA forms again"
+     ]
+    }
+   ],
+   "sample": "Acyl-CoA synthetase uses ATP to make myristoyl-CoA. CPT1 moves the chain from CoA to carnitine. Acylcarnitine crosses the inner membrane on the translocase, and CPT2 moves the chain back to a CoA in the matrix."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the net ATP when heart muscle burns one myristate completely. Show the number of cycles and of acetyl-CoA.",
+   "rubric": [
+    {
+     "point": "6 cycles and 7 acetyl-CoA.",
+     "accept": [
+      "14/2 = 7 and 7 − 1 = 6"
+     ]
+    },
+    {
+     "point": "Carriers give 6 × 4 = 24 and acetyl-CoA gives 7 × 10 = 70.",
+     "accept": [
+      "15 from NADH, 9 from FADH<sub>2</sub> and 70"
+     ]
+    },
+    {
+     "point": "Takes away 2 for activation: 92 ATP.",
+     "accept": [
+      "24 + 70 − 2 = 92"
+     ]
+    }
+   ],
+   "sample": "14 carbons give 7 acetyl-CoA in 6 cycles. The cycles give 6 × (2.5 + 1.5) = 24, and the acetyl-CoA give 70. After taking away 2 for activation, the net is 92 ATP.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           6,
+           4
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           7,
+           10
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 94,
+       "why": "Activation costs 2 ATP equivalents. Take them away once."
+      },
+      {
+       "value": 96,
+       "why": "A 14-carbon chain needs 6 cycles, not 7."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In the liver, all 7 acetyl-CoA from one myristate end up in acetoacetate. How much ATP does the liver keep, and how much does the brain gain from that acetoacetate?",
+   "rubric": [
+    {
+     "point": "The liver keeps 24 − 2 = 22 ATP.",
+     "accept": [
+      "22"
+     ]
+    },
+    {
+     "point": "7 acetyl-CoA make 3.5 acetoacetate, each worth 20 − 1 = 19, so the brain gains 66.5 ATP.",
+     "accept": [
+      "3.5 × 19 = 66.5"
+     ]
+    }
+   ],
+   "sample": "The liver gets 24 from the 6 cycles and pays 2 for activation, so it keeps 22. The 7 acetyl-CoA make 3.5 acetoacetate. Each gives 2 × 10 − 1 = 19, so the brain gains 66.5.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3.5,
+       19
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 70,
+       "why": "Joining CoA to each acetoacetate costs 1. Use 19 for each, not 20."
+      },
+      {
+       "value": 133,
+       "why": "Each acetoacetate holds 2 acetyl units, so 7 acetyl-CoA make 3.5 of them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The two routes do not give the same total. Explain the difference, and give one reason why the route through the liver is still useful.",
+   "rubric": [
+    {
+     "point": "The total is 88.5, which is 3.5 less than 92, because each of the 3.5 acetoacetate costs 1 ATP equivalent to join to CoA.",
+     "accept": [
+      "the CoA transferase step uses succinyl-CoA that would have given GTP"
+     ]
+    },
+    {
+     "point": "Ketone bodies can enter the brain, and fatty acids on albumin hardly can, so less glucose and less muscle protein are needed.",
+     "accept": [
+      "ketone bodies dissolve in blood and cross into the brain"
+     ]
+    }
+   ],
+   "sample": "22 + 66.5 = 88.5, which is 3.5 less than 92. Each acetoacetate takes its CoA from succinyl-CoA, which then gives no GTP. The route is useful because ketone bodies dissolve in blood and enter the brain, while fatty acids on albumin hardly do. The brain then needs less glucose."
+  }
+ ]
+}
