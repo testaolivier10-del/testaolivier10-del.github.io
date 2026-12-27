@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "er-translocation-s1": {
+   "kind": "quantitative",
+   "title": "Making a hormone with and without microsomes",
+   "text": "The mRNA of a secreted hormone is translated in a cell-free mix with labeled amino acids. Microsomes, sealed bits of ER with the cytosolic face outside, are added at different times. A protease is then added to half of each sample.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled hormone on a gel (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Band",
+     "After protease",
+     "After protease and detergent"
+    ],
+    "rows": [
+     [
+      "1. No microsomes",
+      "27 kDa",
+      "none",
+      "none"
+     ],
+     [
+      "2. Microsomes during translation",
+      "24.5 kDa",
+      "24.5 kDa",
+      "none"
+     ],
+     [
+      "3. Microsomes added after translation has ended",
+      "27 kDa",
+      "none",
+      "none"
+     ]
+    ]
+   }
+  },
+  "er-translocation-s2": {
+   "kind": "quantitative",
+   "title": "Which parts bring the ribosome to the ER?",
+   "text": "Microsomes washed with strong salt lose SRP but keep the SRP receptor. A mild protease takes the receptor off as well. The mix makes a secreted protein from its mRNA.",
+   "invented": true,
+   "table": {
+    "caption": "Rebuilding the system from its parts (invented data for practice)",
+    "cols": [
+     "SRP added",
+     "Microsomes",
+     "Protein made (% of the full amount)",
+     "Protein inside microsomes (%)"
+    ],
+    "rows": [
+     [
+      "no",
+      "none",
+      "100",
+      "0"
+     ],
+     [
+      "yes",
+      "none",
+      "20",
+      "0"
+     ],
+     [
+      "yes",
+      "salt-washed",
+      "95",
+      "83"
+     ],
+     [
+      "no",
+      "salt-washed",
+      "97",
+      "3"
+     ],
+     [
+      "yes",
+      "without SRP receptor",
+      "22",
+      "2"
+     ]
+    ]
+   }
+  },
+  "er-translocation-s3": {
+   "kind": "quantitative",
+   "title": "Counting sugars on a gel",
+   "text": "A protein has four Asn-X-Ser/Thr sites, at positions 60, 118, 205 and 260. Each block of sugars adds about 2.5 kDa. The protein and mutants are made with microsomes. An enzyme can then remove all the sugars.",
+   "invented": true,
+   "table": {
+    "caption": "Sizes of a protein made with microsomes (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Size (kDa)",
+     "Size after sugars are removed (kDa)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "51.5",
+      "44.0"
+     ],
+     [
+      "Asn 60 changed to Gln",
+      "49.0",
+      "44.0"
+     ],
+     [
+      "Asn 118 changed to Gln",
+      "49.0",
+      "44.0"
+     ],
+     [
+      "Asn 205 changed to Gln",
+      "51.5",
+      "44.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-er-translocation-1",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the hormone in sample 2?",
+   "stimulus": "er-translocation-s1",
+   "options": [
+    "It was cut by the added protease and left outside",
+    "It entered the microsomes, and its signal sequence was cut off",
+    "It was made from a shorter mRNA than the hormone in the other samples",
+    "It stuck to the outer face of the microsomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shorter means cut. Protected means inside.",
+    "options": [
+     "The band is 24.5 kDa before any protease is added.",
+     "Right: it is shorter, and the membrane protects it.",
+     "All samples get the same mRNA.",
+     "Then the protease would destroy it."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-2",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does sample 3 add to sample 2?",
+   "stimulus": "er-translocation-s1",
+   "options": [
+    "That microsomes lose their signal peptidase with time",
+    "That the hormone is broken down once it is finished",
+    "That microsomes need labeled amino acids",
+    "That this protein has to enter while it is being made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the evidence for entry during translation. A finished chain has folded, and its signal is hidden.",
+    "options": [
+     "In sample 2 the same microsomes cut the signal well.",
+     "The full 27 kDa band is there before the protease is added.",
+     "The label only makes the new protein visible.",
+     "Right: the finished protein cannot get in, though everything else is present."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-3",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 110 Da for each amino acid, about how long is the signal sequence that was cut off?",
+   "stimulus": "er-translocation-s1",
+   "why": {
+    "correct": "$\\frac{27{,}000 - 24{,}500}{110} = 23$ amino acids. Most ER signal sequences have 16 to 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        27000,
+        24500
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24500,
+        110
+       ]
+      },
+      "why": "That is the length of the part that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-4",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does SRP do when no microsomes are there?",
+   "stimulus": "er-translocation-s2",
+   "options": [
+    "It speeds up translation of the protein until a membrane is found",
+    "It destroys the mRNA of the protein",
+    "It holds back translation of the protein",
+    "It cuts the signal sequence off the chain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pause keeps a protein that belongs in the ER from being finished in the cytosol. It is strong in this wheat germ type of mix and weaker in others.",
+    "options": [
+     "Production falls from 100 to 20.",
+     "With microsomes the same mRNA is translated well.",
+     "Right: the ribosome waits until it has found a membrane.",
+     "That enzyme is in the ER membrane, and there is no membrane here."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-5",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What lets translation start again?",
+   "stimulus": "er-translocation-s2",
+   "options": [
+    "Binding of SRP to its receptor on the ER membrane",
+    "Any piece of ER membrane",
+    "Removing SRP from the mix by a salt wash",
+    "Finishing the protein in the cytosol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "SRP hands the ribosome to the channel and lets go. Both SRP and its receptor hold GTP, and splitting it sets them free.",
+    "options": [
+     "Right: with the receptor present, production returns to 95%. Without it, production stays at 22%.",
+     "Microsomes without the receptor do not help.",
+     "SRP was added in the row that gives 95%.",
+     "The pause comes before the protein is finished."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-6",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same parts are used with mRNA for an enzyme of the cytosol, with SRP and no microsomes. How much is made?",
+   "stimulus": "er-translocation-s2",
+   "options": [
+    "About 20%, because SRP stops ribosomes in general",
+    "About 100%",
+    "About 0%, because the enzyme has no way into the ER",
+    "About 95%, inside the microsomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the control that shows that SRP is choosy, and not simply a poison for ribosomes.",
+    "options": [
+     "SRP needs a signal sequence to bind tightly.",
+     "Right: with no signal sequence, SRP leaves the ribosome alone.",
+     "It is made in the cytosol and does not need to enter.",
+     "No microsomes were added."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-7",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many blocks of sugar does the natural protein carry?",
+   "stimulus": "er-translocation-s3",
+   "why": {
+    "correct": "$\\frac{51.5 - 44.0}{2.5} = 3$ blocks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        51.5,
+        44
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of possible sites. The sizes tell you how many are used."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-8",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which site carries no sugar in the natural protein?",
+   "stimulus": "er-translocation-s3",
+   "options": [
+    "Asn 60",
+    "Asn 118",
+    "Asn 205",
+    "Asn 260"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A site can be there in the sequence and stay empty, for example when it lies very close to the membrane or gets folded away too soon.",
+    "options": [
+     "Changing it makes the protein 2.5 kDa smaller, so it carries a block.",
+     "Changing it takes one block away.",
+     "Right: changing it does nothing to the size.",
+     "Three blocks are present and 205 has none, so 260 must have one."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-9",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What size do you expect, in kDa, for a protein with both Asn 60 and Asn 260 changed, before the sugars are removed?",
+   "stimulus": "er-translocation-s3",
+   "why": {
+    "correct": "Both sites carry a block, so two blocks are lost: $51.5 - 2 \\times 2.5 = 46.5$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      51.5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 49,
+      "why": "That is the loss of one block. Work out first whether Asn 260 carries one."
+     },
+     {
+      "value": 44,
+      "why": "One block, on Asn 118, is still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-10",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does SRP recognize?",
+   "options": [
+    "The start codon of an mRNA",
+    "Sugars on the new protein",
+    "A row of lysines and arginines",
+    "A hydrophobic signal sequence as it leaves the ribosome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal is read while the rest of the protein does not yet exist.",
+    "options": [
+     "Ribosomes find that by themselves.",
+     "Sugars are added later, inside the ER.",
+     "That kind of patch leads to the nucleus.",
+     "Right: it fits a flexible, oily groove in SRP."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-11",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 40 amino acids of a growing chain are hidden inside the ribosome. A signal sequence ends at amino acid 25. The ribosome adds 5.0 amino acids each second. How many seconds after the start of translation is the whole signal sequence outside?",
+   "why": {
+    "correct": "The chain must be $25 + 40 = 65$ amino acids long. $\\frac{65}{5.0} = 13$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      65,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "At 25 amino acids the signal is made but still inside the ribosome. Add the 40 that are hidden."
+     },
+     {
+      "value": 8,
+      "why": "That leaves out the 25 amino acids of the signal itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-12",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chain of 460 amino acids is made at 5.0 amino acids each second. SRP binds when the chain is 70 long. Without a pause, write the setup for the seconds left to reach the ER before the protein is finished. Then give the number.",
+   "why": {
+    "correct": "$\\frac{460 - 70}{5.0} = 78$ s. A pause widens this window, which matters most for short proteins."
+   },
+   "setup": {
+    "answer": "(460 - 70) / 5.0",
+    "mistakes": [
+     {
+      "expr": "(460 + 70) / 5.0",
+      "why": "The 70 amino acids are already made when SRP binds, so subtract them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         460,
+         70
+        ]
+       },
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "cel-er-translocation-13",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ribosomes on the ER and ribosomes free in the cytosol: how do they differ?",
+   "options": [
+    "They do not differ, and what they are making decides where they are",
+    "ER ribosomes are built with an extra part that sticks to lipid",
+    "ER ribosomes read a different genetic code",
+    "Free ribosomes are young ones that have not yet found the ER"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After each protein the two parts of the ribosome come apart and return to a common pool.",
+    "options": [
+     "Right: a signal sequence on the new chain brings any ribosome to the ER.",
+     "They bind to the channel, not to lipid, and they come off when the chain is finished.",
+     "The code is the same in both places.",
+     "A ribosome can work in either place many times over."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-14",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation puts an arginine in the middle of the hydrophobic stretch of a signal sequence. Where does most of the protein end up?",
+   "options": [
+    "In the ER, since the rest of the signal is intact",
+    "In the cytosol",
+    "In the nucleus, since arginine is part of nuclear signals",
+    "Outside the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It also keeps its signal sequence, because signal peptidase is in the ER.",
+    "options": [
+     "The unbroken hydrophobic stretch is what SRP binds.",
+     "Right: SRP binds poorly, so the protein is finished on a free ribosome.",
+     "One arginine in an oily stretch does not make a nuclear signal.",
+     "To be secreted it would have to enter the ER first."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-15",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A compound blocks signal peptidase in a cell and nothing else. What happens to a secreted protein that carries no sugars?",
+   "options": [
+    "It stays in the cytosol at its full length",
+    "It is secreted at its normal size",
+    "It enters the ER, about 2.5 kDa too large, and is held to the membrane",
+    "It enters the ER and is cut by the translocon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A signal sequence that is not cut can act as an anchor. Some natural membrane proteins are built in this way.",
+    "options": [
+     "Entry does not depend on cutting. SRP and the channel still work.",
+     "The signal is still attached, so the protein is larger.",
+     "Right: the uncut hydrophobic signal stays in the bilayer and ties it down.",
+     "The translocon is a channel and does not cut."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-translocation-16",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the order of events.",
+   "why": {
+    "correct": "Reader, channel, scissors."
+   },
+   "specific": {
+    "frame": "The signal sequence is bound by ___. The ribosome is then passed to the ___. Inside the ER, ___ cuts the signal off.",
+    "slots": {
+     "a": {
+      "label": "Binds first",
+      "options": [
+       "SRP",
+       "the translocon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SRP comes first and brings the ribosome to the channel."
+      }
+     },
+     "b": {
+      "label": "Channel",
+      "options": [
+       "translocon",
+       "TOM complex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That gate is in the outer membrane of mitochondria."
+      }
+     },
+     "c": {
+      "label": "Enzyme",
+      "options": [
+       "signal peptidase",
+       "SRP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SRP has let go by then and does not cut anything."
+      }
+     }
+    },
+    "model": "The signal sequence is bound by SRP. The ribosome is then passed to the translocon. Inside the ER, signal peptidase cuts the signal off."
+   }
+  },
+  {
+   "id": "cel-er-translocation-17",
+   "unit": "protein-sorting",
+   "topic": "er-translocation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the sugars added to proteins in the ER are right? Select all that apply.",
+   "options": [
+    "They are added one at a time in the cytosol",
+    "A sugar block on a protein shows that this part of the protein has been inside the ER",
+    "Each Asn in a protein receives a block",
+    "They make the protein run as if it were smaller on a gel"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This makes sugar a useful marker for sides of a membrane. The next topics use it again and again.",
+    "options": [
+     "The block is transferred whole, inside the ER.",
+     "Right: the enzyme works only on that side of the membrane.",
+     "It needs Asn-X-Ser or Asn-X-Thr, and some of those stay empty.",
+     "Each block makes the band move up, by about 2.5 kDa."
+    ]
+   }
+  }
+ ]
+}
