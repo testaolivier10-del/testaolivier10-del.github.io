@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "noncoding-rna-s1": {
+   "kind": "quantitative",
+   "title": "Is this mRNA a target?",
+   "text": "The end of a mouse mRNA, after its stop codon, contains 7 nucleotides that match the seed region of a microRNA, miR-x. Researchers joined this part to luciferase and added miR-x to cells that have none.",
+   "invented": true,
+   "table": {
+    "caption": "Luciferase light (percent of the first row) (invented data for practice)",
+    "cols": [
+     "Attached to luciferase",
+     "Small RNA added",
+     "Light"
+    ],
+    "rows": [
+     [
+      "Normal mRNA end",
+      "None",
+      "100"
+     ],
+     [
+      "Normal mRNA end",
+      "miR-x",
+      "32"
+     ],
+     [
+      "End with 3 changed nucleotides in the match",
+      "miR-x",
+      "97"
+     ],
+     [
+      "End with 3 changed nucleotides in the match",
+      "miR-x with 3 changes that restore pairing",
+      "35"
+     ],
+     [
+      "No mRNA end",
+      "miR-x",
+      "99"
+     ]
+    ]
+   }
+  },
+  "noncoding-rna-s2": {
+   "kind": "quantitative",
+   "title": "Two siRNAs against one gene",
+   "text": "Researchers think that protein TRK2 is needed for cells to divide. They used two siRNAs that match different parts of its mRNA, and a control siRNA that matches no gene.",
+   "invented": true,
+   "table": {
+    "caption": "Results after 3 days (percent of the control) (invented data for practice)",
+    "cols": [
+     "siRNA",
+     "TRK2 mRNA",
+     "TRK2 protein",
+     "Cells dividing"
+    ],
+    "rows": [
+     [
+      "Control",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "Number 1",
+      "15",
+      "18",
+      "40"
+     ],
+     [
+      "Number 2",
+      "12",
+      "15",
+      "95"
+     ]
+    ]
+   }
+  },
+  "noncoding-rna-s3": {
+   "kind": "quantitative",
+   "title": "What falls first?",
+   "text": "A microRNA was added to cells at time 0. For one of its targets, researchers measured the amount of mRNA and the rate at which the protein was made.",
+   "invented": true,
+   "table": {
+    "caption": "One target after adding a microRNA (percent of the start) (invented data for practice)",
+    "cols": [
+     "Hours",
+     "mRNA",
+     "Protein made per hour"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100"
+     ],
+     [
+      "4",
+      "95",
+      "60"
+     ],
+     [
+      "24",
+      "45",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-noncoding-rna-1",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the small RNA inside RISC do?",
+   "options": [
+    "It codes for a short protein that blocks ribosomes",
+    "It finds the target mRNA by base pairing",
+    "It cuts DNA at a matching gene",
+    "It joins two exons of the target"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change the RNA, and the same protein goes to a different mRNA.",
+    "options": [
+     "A 22 nucleotide RNA is far too short for that, and it is not translated.",
+     "Right: the protein does the work, and the RNA is the address.",
+     "RISC acts on mRNA. The gene itself is unharmed.",
+     "That is the work of the spliceosome."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-2",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does miR-x lower the light from the reporter with the normal mRNA end?",
+   "stimulus": "noncoding-rna-s1",
+   "why": {
+    "correct": "$\\frac{100 - 32}{100} = 68\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          32
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the light that remains. The question asks how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-3",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row, with no mRNA end, rule out?",
+   "stimulus": "noncoding-rna-s1",
+   "options": [
+    "That miR-x harms luciferase or the cells",
+    "That miR-x got into the cells",
+    "That the reporter gives light in these cells",
+    "That other microRNAs act on this mRNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A control asks what else could explain the drop. Here the answer is: nothing about the cells.",
+    "options": [
+     "Right: without the mRNA end, the same microRNA has no effect.",
+     "This row alone cannot tell you that. The second row shows that it did.",
+     "It does give light, 99. That is not in doubt.",
+     "This row has no mRNA end, so it says nothing about other sites there."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-4",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row gives the strongest evidence that miR-x acts by direct pairing?",
+   "stimulus": "noncoding-rna-s1",
+   "options": [
+    "Normal end with miR-x",
+    "Normal end with nothing added",
+    "Changed end with miR-x",
+    "Changed end with changed miR-x"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Break the match on one side, then repair it by changing the other side. If the effect returns, pairing is what counts.",
+    "options": [
+     "This shows a drop, but miR-x could act through another gene.",
+     "This is the starting point for the comparison.",
+     "Strong, but the change might have damaged the site for some protein instead.",
+     "Right: both sequences are new, and just the pairing is restored. The effect comes back with it."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-5",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The three changed nucleotides are moved so that they lie outside the seed match, near the other end of the microRNA. What light do you expect with miR-x?",
+   "stimulus": "noncoding-rna-s1",
+   "options": [
+    "About 97, because three pairs are lost",
+    "About 35, because the seed still pairs",
+    "About 0, because the pairing is now stronger",
+    "About 200, because the mRNA is protected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pairing of the rest of the microRNA helps a little. The seed decides.",
+    "options": [
+     "Those three were in the seed match. Elsewhere, lost pairs cost much less.",
+     "Right: nucleotides 2 to 8 do most of the work of finding the target.",
+     "Pairs were removed, so the pairing is not stronger.",
+     "Nothing protects it. The seed match is intact."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-6",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best reading of these results?",
+   "stimulus": "noncoding-rna-s2",
+   "options": [
+    "TRK2 is needed for division, because number 1 slowed it",
+    "Number 2 failed to enter the cells",
+    "Number 1 probably lowers another gene too",
+    "TRK2 protein is made without its mRNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two siRNAs against one gene should give the same result. When they do not, suspect effects on other genes.",
+    "options": [
+     "Number 2 removed even more TRK2, and the cells kept dividing.",
+     "It lowered the mRNA to 12%, so it did get in.",
+     "Right: both remove TRK2, but one of them slows division. The extra effect has another cause.",
+     "Protein falls together with the mRNA in both cases."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-7",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why use a control siRNA instead of leaving the cells alone?",
+   "stimulus": "noncoding-rna-s2",
+   "options": [
+    "Adding any small RNA can disturb cells",
+    "The control siRNA helps the others get into the cells",
+    "The control siRNA raises TRK2 to its full level",
+    "Untreated cells have no TRK2 to measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good control differs from the test in one thing.",
+    "options": [
+     "Right: the control goes through the same treatment, so what differs is the match to TRK2.",
+     "Each siRNA went into its own dish.",
+     "It leaves the level as it is. It does not raise it.",
+     "They have it. They would just be a poorer comparison."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-8",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would best test whether number 1 slows division through TRK2?",
+   "stimulus": "noncoding-rna-s2",
+   "options": [
+    "Use ten times more of number 1",
+    "Measure TRK2 mRNA again with number 1",
+    "Repeat the experiment with number 2",
+    "Add a TRK2 gene that number 1 cannot match"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Silent changes in the codons can remove the match and keep the protein the same.",
+    "options": [
+     "More of it would also raise its effects on other genes.",
+     "You already know that it falls.",
+     "You already have that result. It does not explain number 1.",
+     "Right: if the cells still divide slowly with TRK2 back, then TRK2 was not the reason."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-9",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 4 hours, how much protein does each mRNA make, as a percent of the start?",
+   "stimulus": "noncoding-rna-s3",
+   "why": {
+    "correct": "Divide the protein rate by the mRNA left: $\\frac{60}{95} = 63\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        60,
+        95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the total rate. Some of the drop comes from the lost mRNA, so divide by 95%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          95,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. You want protein for each mRNA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-10",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about how the microRNA works on this target?",
+   "stimulus": "noncoding-rna-s3",
+   "options": [
+    "It works by destroying mRNA, and translation is not touched",
+    "It first slows translation, and later the mRNA is lost",
+    "It stops transcription of the gene right away",
+    "It speeds up the breakdown of the finished protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For many targets, loss of the mRNA explains most of the effect in the end. The early time points show the first step.",
+    "options": [
+     "At 4 hours the mRNA is nearly unchanged, and protein output has already dropped.",
+     "Right: output per mRNA drops early, and the mRNA itself goes down by 24 hours.",
+     "Then the mRNA would be the first to fall.",
+     "The table shows how fast protein is made, not how fast it is broken down."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-11",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 24 hours, by what factor has the total rate of protein production fallen?",
+   "stimulus": "noncoding-rna-s3",
+   "why": {
+    "correct": "$\\frac{100}{30} = 3.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      100,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the drop in percentage points. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-12",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps from a microRNA gene to a silenced mRNA in order.",
+   "options": [
+    "RNA polymerase II copies the microRNA gene",
+    "The RNA folds back on itself, and an enzyme in the nucleus trims it to a short hairpin",
+    "The hairpin leaves the nucleus, and Dicer cuts off its loop",
+    "One strand is loaded into RISC",
+    "RISC pairs with an mRNA and lowers its output"
+   ],
+   "why": {
+    "correct": "Copy, fold and trim, cut by Dicer, load, pair. The other strand of the small RNA is thrown away."
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-13",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 7 nucleotide match to a seed turns up by chance once in 4<sup>7</sup> nucleotides. Suppose that 20,000 kinds of human mRNA each have about 1,000 nucleotides after the stop codon. Write the setup for how many matches you expect by chance in all of them. Then give the number.",
+   "why": {
+    "correct": "$4^7 = 16,384$, and there are $2 \\times 10^7$ nucleotides to search: $\\frac{2 \\times 10^7}{16384} = 1,220$ matches."
+   },
+   "setup": {
+    "answer": "20000 * 1000 / 4^7",
+    "mistakes": [
+     {
+      "expr": "20000 / 4^7",
+      "why": "That searches one nucleotide in each mRNA. Multiply by the 1,000 nucleotides."
+     },
+     {
+      "expr": "20000 * 1000 / 7^4",
+      "why": "The base is the number of choices, 4. The exponent is the length, 7."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20000,
+         1000
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         4,
+         7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-14",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One microRNA can affect hundreds of mRNAs, but one siRNA is designed to hit one. What accounts for the difference?",
+   "options": [
+    "A microRNA is much longer, so it reaches more places",
+    "A microRNA is used by a different protein complex",
+    "A microRNA needs a match of just a few nucleotides",
+    "A microRNA copies itself in the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is also why an siRNA can hit unplanned mRNAs: its own seed can act like that of a microRNA.",
+    "options": [
+     "Both are about 21 to 22 nucleotides long.",
+     "Both are loaded into RISC.",
+     "Right: a short match is found in many mRNAs. A match of 21 nucleotides is close to unique.",
+     "It is made from its gene. It does not multiply."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-15",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit long noncoding RNAs? Select all that apply.",
+   "options": [
+    "They are cut into pieces of 22 nucleotides before they can work",
+    "Some hold several proteins at one place on a chromosome",
+    "Many are capped, spliced and given a poly(A) tail",
+    "Each one has been shown to have an important job in the cell"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Being copied from DNA does not prove that an RNA does something. That takes an experiment.",
+    "options": [
+     "Not right: that is the path of microRNAs. The long ones work at full length.",
+     "Right: their length lets them carry different proteins in different parts.",
+     "Right: RNA polymerase II makes most of them, as it does mRNAs.",
+     "Not right: for most of them, no job is known yet."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-16",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells lose Dicer. What do you expect? Select all that apply.",
+   "options": [
+    "Most mRNAs lose their caps",
+    "Messenger RNAs are no longer translated",
+    "Proteins that microRNAs hold down go up",
+    "An siRNA of 21 nucleotides added from outside stops working"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Find the step that the missing part does. What lies after it fails, and what enters later still works.",
+    "options": [
+     "Not right: Dicer does not act on caps.",
+     "Not right: ribosomes do not need Dicer.",
+     "Right: without Dicer, hairpins are not turned into microRNAs, so their targets are free.",
+     "Not right: it is already the right size, so it can go straight into RISC."
+    ]
+   }
+  },
+  {
+   "id": "cel-noncoding-rna-17",
+   "unit": "controlling-genes",
+   "topic": "noncoding-rna",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A medicine for a rare disease is an siRNA that lowers a harmful protein made in the liver. Patients get it as an injection again and again. Why is one dose not enough?",
+   "options": [
+    "The gene is intact and keeps making mRNA",
+    "The siRNA enters the genome and has to be replaced",
+    "The liver learns to translate the mRNA without ribosomes",
+    "The siRNA blocks the protein, and new protein differs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several siRNA medicines are approved. The first, patisiran, came in 2018 for a disease caused by a protein called transthyretin.",
+    "options": [
+     "Right: siRNA removes mRNA, not the gene. When it is used up, the protein returns.",
+     "It is RNA in the cytoplasm. It does not enter the genome.",
+     "There is no such route. Translation needs ribosomes.",
+     "It acts on the mRNA. The protein stays the same."
+    ]
+   }
+  }
+ ]
+}

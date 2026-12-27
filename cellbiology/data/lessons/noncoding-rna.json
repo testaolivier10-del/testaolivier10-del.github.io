@@ -1,0 +1,72 @@
+{
+ "topic": "noncoding-rna",
+ "hook": "In 1998, researchers injected worms with double-stranded RNA that matched one of their genes. The gene fell silent, though its DNA was untouched. Later work showed why: the cells had cut the RNA into small guides that pick out mRNAs.",
+ "prereq": [
+  {
+   "q": "Where on an mRNA do many control sequences lie that affect its lifetime?",
+   "options": [
+    "After the stop codon",
+    "In the start codon",
+    "In the introns"
+   ],
+   "correct": 0,
+   "why": "The end of the mRNA is not translated, so sites there do not change the protein.",
+   "review": "rna-export-decay"
+  },
+  {
+   "q": "What does a reporter such as luciferase measure?",
+   "options": [
+    "How active the attached control sequence is",
+    "How many genes a cell has",
+    "Which bases a protein covers"
+   ],
+   "correct": 0,
+   "why": "It can carry the end of an mRNA just as well as a promoter.",
+   "review": "promoter-analysis"
+  }
+ ],
+ "figure": {
+  "figure": "noncoding-rna-path",
+  "caption": "The small RNA is a guide. RISC does the work."
+ },
+ "chain": [
+  {
+   "cause": "An RNA folds into a hairpin",
+   "effect": "Dicer cuts it to a short double strand"
+  },
+  {
+   "cause": "RISC keeps one strand",
+   "effect": "the complex can now recognize matching mRNAs"
+  },
+  {
+   "cause": "A microRNA pairs through its seed",
+   "effect": "the mRNA is translated less and lost sooner"
+  },
+  {
+   "cause": "An siRNA pairs along its whole length",
+   "effect": "the mRNA is cut"
+  }
+ ],
+ "ideas": [
+  "<b>microRNA:</b> from the cell's own genes, about 22 nucleotides, partial match, many targets.",
+  "<b>siRNA:</b> matches one mRNA fully, and the mRNA is cut. This is <b>RNA interference</b>.",
+  "The <b>seed region</b>, nucleotides 2 to 8, decides which mRNAs a microRNA finds.",
+  "<b>RISC</b> holds the guide strand. The gene itself is not changed.",
+  "<b>Long noncoding RNAs</b> (over about 200 nucleotides) work in other ways, such as bringing proteins to chromosomes."
+ ],
+ "misconception": {
+  "wrong": "An siRNA switches a gene off, so transcription stops.",
+  "right": "An siRNA acts on the mRNA in the cytoplasm. The gene is still copied, and the effect fades when the siRNA is gone."
+ },
+ "check": [
+  "cel-noncoding-rna-1",
+  "cel-noncoding-rna-2",
+  "cel-noncoding-rna-4",
+  "cel-noncoding-rna-5",
+  "cel-noncoding-rna-6",
+  "cel-noncoding-rna-8",
+  "cel-noncoding-rna-12",
+  "cel-noncoding-rna-14"
+ ],
+ "summary": "Small RNAs guide RISC to matching mRNAs. A microRNA needs little more than its seed, so it tones down many genes. An siRNA matches fully and leads to cutting. To prove a direct effect, break the match and then restore it from the other side. With siRNAs, use at least two for each gene and check that they agree."
+}

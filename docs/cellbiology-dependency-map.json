@@ -1580,6 +1580,91 @@
    ]
   },
   {
+   "id": "homogenate",
+   "term": "homogenate",
+   "aliases": [
+    "homogenize",
+    "homogenized"
+   ],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "cytosol"
+   ]
+  },
+  {
+   "id": "supernatant",
+   "term": "supernatant",
+   "aliases": [],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "homogenate"
+   ]
+  },
+  {
+   "id": "differential-centrifugation",
+   "term": "differential centrifugation",
+   "aliases": [],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "homogenate",
+    "supernatant"
+   ]
+  },
+  {
+   "id": "density-gradient-centrifugation",
+   "term": "density gradient centrifugation",
+   "aliases": [
+    "density gradient",
+    "sucrose gradient"
+   ],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "differential-centrifugation"
+   ]
+  },
+  {
+   "id": "marker-enzyme",
+   "term": "marker enzyme",
+   "aliases": [],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "homogenate"
+   ]
+  },
+  {
+   "id": "microsome",
+   "term": "microsome",
+   "aliases": [
+    "microsomal"
+   ],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "endoplasmic-reticulum"
+   ]
+  },
+  {
+   "id": "lysosome",
+   "term": "lysosome",
+   "aliases": [
+    "lysosomal"
+   ],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "marker-enzyme"
+   ]
+  },
+  {
+   "id": "peroxisome",
+   "term": "peroxisome",
+   "aliases": [
+    "peroxisomal"
+   ],
+   "taughtIn": "cell-fractionation",
+   "dependsOn": [
+    "marker-enzyme"
+   ]
+  },
+  {
    "id": "chromatin",
    "term": "chromatin",
    "aliases": [],

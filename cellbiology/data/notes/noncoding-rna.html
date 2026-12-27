@@ -1,0 +1,55 @@
+<p>Most of your genome does not code for protein, yet much of it is copied into RNA. Some of these RNAs are workers you know, such as tRNA and rRNA. Others control genes. The best understood are tiny, only about 22 nucleotides long, and more than half of your protein-coding genes are thought to be targets of them.</p>
+
+<h2>Small RNAs are guides</h2>
+<p>A <b>microRNA</b> starts as a longer RNA from one of the cell's own genes. It folds back on itself into a hairpin. An enzyme in the nucleus trims it, and in the cytoplasm the enzyme Dicer cuts off the loop. That leaves a short double strand. One strand is loaded into a protein complex called <b>RISC</b>, and the other is thrown away.</p>
+<p>RISC now has an address. It moves among mRNAs, and where the small RNA pairs well, it stays.</p>
+<figure id="fig-path" data-fig="noncoding-rna-path"><figcaption>One strand of the small RNA leads RISC to its targets.</figcaption></figure>
+
+<h2>How good is the match?</h2>
+<p>What happens next depends on the pairing.</p>
+<ul>
+<li><b>A partial match.</b> This is the usual case for animal microRNAs. The key part is the <b>seed region</b>, nucleotides 2 to 8 from the 5′ end. The site is often after the stop codon of the mRNA. RISC slows translation and brings in the enzymes that shorten the poly(A) tail, so the mRNA is lost sooner.</li>
+<li><b>A full match.</b> The Argonaute protein in RISC can then cut the mRNA. The pieces are broken down quickly. RNAs that work this way are called <b>siRNAs</b>, and the process is <b>RNA interference</b>.</li>
+</ul>
+<figure id="fig-match" data-fig="noncoding-rna-match"><figcaption>The same small RNA with two mRNAs. The sequences are invented.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>microRNA</th><th>siRNA</th></tr></thead>
+<tbody>
+<tr><th>Comes from</th><td>The cell's own genes</td><td>Long double-stranded RNA, such as from a virus, or a lab</td></tr>
+<tr><th>Match to the mRNA</th><td>Seed, plus a little more</td><td>Whole length</td></tr>
+<tr><th>Effect</th><td>Less translation, faster decay</td><td>The mRNA is cut</td></tr>
+<tr><th>Number of targets</th><td>Often hundreds, each a little</td><td>One planned, strongly</td></tr>
+</tbody>
+</table>
+
+<h2>Showing that a microRNA hits a target directly</h2>
+<p>Computers find seed matches easily, and many of them mean nothing. A 7 nucleotide match turns up by chance once in 4<sup>7</sup>, or about 16,000, nucleotides. So you need an experiment. Join the end of the mRNA to luciferase, add the microRNA, and see if the light falls. Then change the site.</p>
+<div class="worked">
+<p><b>Worked problem: direct or not?</b> A reporter with the end of a fly mRNA gives 100 units of light. With a microRNA it gives 40. With a changed site and the same microRNA it gives 98. With the changed site and a microRNA changed to match it, it gives 44. What can you conclude?</p>
+<p><b>1. Is there an effect?</b> Yes, a loss of 60%.</p>
+<p><b>2. Does it need the site?</b> Yes. With the site changed, the effect is gone.</p>
+<p><b>3. Is it the pairing?</b> The last test changes both partners. The sequences are new, but they fit again, and the effect is back.</p>
+<p><b>4. Conclude.</b> The microRNA acts on this mRNA by direct base pairing.</p>
+</div>
+
+<h2>Turning down a gene on purpose</h2>
+<p>Because an siRNA can be made for almost any mRNA, it is a quick way to ask what a gene does. Add the siRNA, wait for the protein to fall, and look at the cells. The gene is still there, and usually some protein is too.</p>
+<p>The main risk is hitting other mRNAs. The seed of an siRNA can act like the seed of a microRNA. That is why a careful study uses two or more siRNAs with different sequences.</p>
+<div class="worked">
+<p><b>Worked problem: do two siRNAs agree?</b> Both siRNAs lower a protein to 20%. With the first, cells move at 45% of normal speed. With the second, they move at 48%. When a version of the gene that neither siRNA can match is added, speed goes back to 97%. Does the protein matter for movement?</p>
+<p><b>1. Compare the two.</b> Two different sequences give nearly the same result. Both hitting the same wrong gene is unlikely.</p>
+<p><b>2. Read the last test.</b> Bringing the protein back repairs the movement, even with the siRNA still there.</p>
+<p><b>3. Conclude.</b> Yes. The slow movement comes from the loss of this protein.</p>
+</div>
+<p>The same idea has become medicine. The first siRNA drug, patisiran, was approved in 2018. It lowers a protein from the liver that forms harmful deposits in nerves and the heart.</p>
+
+<h2>Long noncoding RNAs</h2>
+<p>RNAs longer than about 200 nucleotides that do not code for protein are called <b>long noncoding RNAs</b>. The cutoff is a convention. Many are capped and spliced like mRNAs. A few have well-known jobs. One of them, Xist, spreads over a whole X chromosome and brings in proteins that shut it down. You will meet it in the next topic. For most of the thousands on the lists, nobody has yet shown a job.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that RNA interference changes the gene.</b> It acts on mRNA. The DNA stays as it was.</li>
+<li><b>Expecting a microRNA to switch a gene fully off.</b> Most targets fall by less than half. MicroRNAs tune more than they switch.</li>
+<li><b>Counting from the wrong end.</b> The seed is near the 5′ end of the microRNA, and it pairs with the mRNA running in the opposite direction.</li>
+<li><b>Trusting a single siRNA.</b> Agreement between different ones is the evidence.</li>
+</ul>
