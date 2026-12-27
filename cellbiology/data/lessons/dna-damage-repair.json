@@ -1,0 +1,72 @@
+{
+ "topic": "dna-damage-repair",
+ "hook": "Your DNA is under attack while you read this, mostly by the water around it. Each of your cells loses about 10,000 bases a day. You do not notice, because almost all of the damage is found and fixed within hours.",
+ "prereq": [
+  {
+   "q": "What must mismatch repair know before it cuts?",
+   "options": [
+    "Which strand is new",
+    "Which base is larger",
+    "Which gene it is in"
+   ],
+   "correct": 0,
+   "why": "Damage is different: the damaged base itself shows which strand to cut.",
+   "review": "replication-fidelity"
+  },
+  {
+   "q": "What closes the last break after a gap has been filled?",
+   "options": [
+    "DNA ligase",
+    "Helicase",
+    "Primase"
+   ],
+   "correct": 0,
+   "why": "The same enzyme finishes most kinds of repair.",
+   "review": "replication-fork"
+  }
+ ],
+ "figure": {
+  "figure": "dna-damage-repair-paths",
+  "caption": "Two ways to find damage, one way to restore the sequence."
+ },
+ "chain": [
+  {
+   "cause": "Water, light and chemicals change bases",
+   "effect": "the helix carries small or large damage"
+  },
+  {
+   "cause": "Glycosylases find small changes, and other proteins find bends",
+   "effect": "the damaged part is cut out of one strand"
+  },
+  {
+   "cause": "The other strand is still good",
+   "effect": "polymerase copies it and ligase seals the break"
+  },
+  {
+   "cause": "Damage that is not fixed before copying",
+   "effect": "can become a permanent mutation"
+  }
+ ],
+ "ideas": [
+  "<b>Damage</b> is a chemical change that enzymes can see. A <b>mutation</b> is a change of sequence with normal bases. Only damage can be repaired.",
+  "<b>Base excision repair:</b> small changes, one glycosylase for each kind.",
+  "<b>Nucleotide excision repair:</b> anything that bends the helix, about 30 nucleotides removed.",
+  "<b>Translesion synthesis</b> gets past damage and does not remove it.",
+  "Two recessive cell lines that repair each other when fused have different genes broken."
+ ],
+ "misconception": {
+  "wrong": "A pyrimidine dimer joins the two strands of DNA.",
+  "right": "It joins two neighbors on the same strand. That is why the other strand can still serve as the template for repair."
+ },
+ "check": [
+  "cel-dna-damage-repair-1",
+  "cel-dna-damage-repair-2",
+  "cel-dna-damage-repair-3",
+  "cel-dna-damage-repair-5",
+  "cel-dna-damage-repair-6",
+  "cel-dna-damage-repair-7",
+  "cel-dna-damage-repair-9",
+  "cel-dna-damage-repair-13"
+ ],
+ "summary": "DNA is damaged all the time. Base excision repair fixes small changes, and nucleotide excision repair cuts out pieces that bend the helix. Both copy the undamaged strand. Damage that is copied first can turn into a mutation."
+}

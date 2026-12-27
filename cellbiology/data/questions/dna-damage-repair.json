@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "dna-damage-repair-s1": {
+   "kind": "quantitative",
+   "title": "Repair step by step",
+   "text": "A DNA of 60 bp has one uracil, opposite a G, at position 22 of the top strand. The top strand is labeled at its 5′ end. Purified proteins were added one after another, and the length of the labeled strand was measured after each.",
+   "invented": true,
+   "table": {
+    "caption": "A repair path built from its parts (invented data for practice)",
+    "cols": [
+     "Proteins present",
+     "Uracil still there?",
+     "Length of the labeled strand (nucleotides)"
+    ],
+    "rows": [
+     [
+      "None",
+      "Yes",
+      "60"
+     ],
+     [
+      "Glycosylase",
+      "No",
+      "60"
+     ],
+     [
+      "Glycosylase and a cutter for empty sugars",
+      "No",
+      "21"
+     ],
+     [
+      "Those two and DNA polymerase, with nucleotides",
+      "No",
+      "22"
+     ],
+     [
+      "Those three and DNA ligase",
+      "No",
+      "60"
+     ]
+    ]
+   }
+  },
+  "dna-damage-repair-s2": {
+   "kind": "quantitative",
+   "title": "Fusing cells from four people",
+   "text": "Cells from four people with xeroderma pigmentosum repair UV damage poorly. The disorder is recessive. Cells from two people can be fused, so that they share one cytoplasm. Repair after UV light was then measured, as a percent of cells from people without the disorder.",
+   "invented": true,
+   "table": {
+    "caption": "Repair in fused cells (invented data for practice)",
+    "cols": [
+     "Fused cells",
+     "Repair (%)"
+    ],
+    "rows": [
+     [
+      "P with P",
+      "5"
+     ],
+     [
+      "P with Q",
+      "87"
+     ],
+     [
+      "P with R",
+      "6"
+     ],
+     [
+      "P with S",
+      "91"
+     ],
+     [
+      "Q with R",
+      "85"
+     ],
+     [
+      "Q with S",
+      "7"
+     ],
+     [
+      "R with S",
+      "89"
+     ]
+    ]
+   }
+  },
+  "dna-damage-repair-s3": {
+   "kind": "quantitative",
+   "title": "How fast do dimers go?",
+   "text": "Skin cells were given one dose of ultraviolet light and then kept in the dark. The share of pyrimidine dimers left was measured. Line X lacks a protein needed for nucleotide excision repair.",
+   "invented": true,
+   "table": {
+    "caption": "Pyrimidine dimers left (invented data for practice)",
+    "cols": [
+     "Hours",
+     "Usual cells (%)",
+     "Line X (%)",
+     "Line X with the gene put back (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "8",
+      "52",
+      "98",
+      "54"
+     ],
+     [
+      "16",
+      "27",
+      "97",
+      "28"
+     ],
+     [
+      "24",
+      "14",
+      "95",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-dna-damage-repair-1",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After the glycosylase has acted, the strand is still 60 nucleotides long. What has it done?",
+   "stimulus": "dna-damage-repair-s1",
+   "options": [
+    "Cut the strand on both sides of the uracil",
+    "Removed the base and left the sugar in the chain",
+    "Turned the uracil back into cytosine by adding an amino group",
+    "Nothing, since the length has not changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A glycosylase cuts the bond between base and sugar. The chain itself is cut by the next enzyme.",
+    "options": [
+     "Then the labeled piece would be shorter.",
+     "Right: the backbone is whole, with an empty place at 22.",
+     "The later steps would not be needed then.",
+     "The uracil is gone."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-2",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The uracil sits at position 35 in another DNA of the same kind. How long is the labeled piece after glycosylase and the cutter?",
+   "stimulus": "dna-damage-repair-s1",
+   "why": {
+    "correct": "The cut is just before the empty sugar, so positions 1 to 34 are left on the label."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "The empty sugar at 35 is not on the labeled piece. In the table, position 22 gave 21."
+     },
+     {
+      "value": 25,
+      "why": "That is the length on the other side of the cut. The label is at the 5′ end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-3",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Polymerase adds one nucleotide. Which one, and why?",
+   "stimulus": "dna-damage-repair-s1",
+   "options": [
+    "U, because it replaces what was there",
+    "A, because U pairs with A",
+    "C, because the template has G",
+    "T, because uracil came from thymine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Excision repair works because DNA has two strands. The good one is the template.",
+    "options": [
+     "DNA polymerase is given DNA nucleotides, and U was the damage.",
+     "The template at this place is G, not U.",
+     "Right: the undamaged strand tells the enzyme what belongs there.",
+     "The U came from a C, which is why it sits opposite G."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-4",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ligase is left out in a living cell. What builds up?",
+   "stimulus": "dna-damage-repair-s1",
+   "options": [
+    "DNA with uracil in it",
+    "DNA with empty sugars",
+    "DNA with gaps of 30 nucleotides",
+    "DNA with breaks in one strand"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each missing enzyme leaves its own substrate behind.",
+    "options": [
+     "Glycosylase still takes the uracil out.",
+     "The cutter still removes them.",
+     "This path leaves a gap of one or a few.",
+     "Right: the last bond is not made."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-5",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do cells of P and Q repair well once they are fused?",
+   "stimulus": "dna-damage-repair-s2",
+   "options": [
+    "Each brings the working protein that the other lacks",
+    "The two broken genes recombine into a working one",
+    "Fused cells have twice as many copies of the same broken gene",
+    "Fusion itself turns on DNA repair"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If two recessive defects make up for each other, they are in different genes.",
+    "options": [
+     "Right: so their broken genes are different ones.",
+     "That is rare, and repair would not reach 87% in a few hours.",
+     "P with P has that too, and it repairs 5%.",
+     "Then P with P would repair well."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-6",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many different genes are broken in these four people, at the least?",
+   "stimulus": "dna-damage-repair-s2",
+   "why": {
+    "correct": "P and R fail to help each other, so they share a broken gene. The same goes for Q and S. The two pairs help each other: two genes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "People who do not help each other have the same gene broken. Group them first."
+     },
+     {
+      "value": 3,
+      "why": "Check each pair: P with R and Q with S both fail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-7",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells of a fifth person repair 90% when fused with P and 88% when fused with Q. What follows?",
+   "stimulus": "dna-damage-repair-s2",
+   "options": [
+    "This person has the same broken gene as P",
+    "This person has a third gene broken",
+    "This person has no broken repair gene",
+    "This person has both of the genes broken"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seven such groups with poor excision repair have been found in this way, each with its own gene.",
+    "options": [
+     "Then the fused cells would repair about 6%.",
+     "Right: neither the gene of P nor that of Q is the one at fault.",
+     "They have the disorder, so some gene is broken.",
+     "Then fusion with P or with Q would not help."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-8",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of the row \"P with P\"?",
+   "stimulus": "dna-damage-repair-s2",
+   "options": [
+    "To show how much two different people have in common",
+    "To show the repair in cells of people without the disorder",
+    "To show that P has more than one broken gene",
+    "To show that fusing cells does not restore repair by itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the control for the act of fusing.",
+    "options": [
+     "It has cells of a single person.",
+     "That is the 100% that all values are compared with.",
+     "One row cannot show how many genes are broken.",
+     "Right: same treatment, no new gene."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-9",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more dimers does line X remove in 24 hours when the gene is put back?",
+   "stimulus": "dna-damage-repair-s3",
+   "why": {
+    "correct": "With the gene, $100 - 15 = 85\\%$ are removed. Without it, 5%. $\\frac{85}{5} = 17$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        15
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        95,
+        15
+       ]
+      },
+      "why": "That compares what is left. The question is about what was removed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-10",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the usual cells, each 8 hours leaves about the same share of what was there. What percent would you expect to be left after 32 hours?",
+   "stimulus": "dna-damage-repair-s3",
+   "why": {
+    "correct": "Each 8 hours leaves 52%: $0.52^4 = 0.073$, or about 7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.52,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A straight line would reach 0. Here each period removes a share of what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-11",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Line X copies its DNA while dimers are still there. What is the most likely result?",
+   "stimulus": "dna-damage-repair-s3",
+   "options": [
+    "The dimers are removed by the forks",
+    "Copying goes on with no effect",
+    "More mutations in its daughter cells",
+    "Fewer mutations, since old DNA is replaced"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Damage becomes a mutation when it is copied. The less that is repaired before copying, the more mutations.",
+    "options": [
+     "A fork does not cut out damage.",
+     "A dimer blocks the usual polymerase.",
+     "Right: special polymerases copy past the dimers and make more errors.",
+     "The old strands stay, dimers included."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-12",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does ultraviolet light mostly do to DNA?",
+   "options": [
+    "It links neighboring pyrimidines on one strand",
+    "It breaks both strands at the same place",
+    "It takes amino groups off cytosines",
+    "It joins the two strands of the helix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The product is a pyrimidine dimer, and it bends the helix.",
+    "options": [
+     "Right: most often two Ts, or a T and a C.",
+     "X-rays do that far more than UV does.",
+     "That happens on its own, in water.",
+     "Some drugs do that."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-13",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match damage and repair.",
+   "why": {
+    "correct": "Both cut out the damage and use the good strand. They differ in how they find it and how much they cut."
+   },
+   "specific": {
+    "frame": "A cytosine that has turned into uracil is a small change, so it is fixed by ___. A dimer bends the helix, so it is fixed by ___. In both, the missing piece is copied from ___.",
+    "slots": {
+     "a": {
+      "label": "Small change",
+      "options": [
+       "base excision repair",
+       "nucleotide excision repair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That path looks for a bent helix. A uracil hardly changes the shape."
+      }
+     },
+     "b": {
+      "label": "Bent helix",
+      "options": [
+       "nucleotide excision repair",
+       "base excision repair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No glycosylase in our cells removes a dimer. The whole piece is cut out."
+      }
+     },
+     "c": {
+      "label": "Copied from",
+      "options": [
+       "the undamaged strand",
+       "an RNA in the enzyme",
+       "the other chromosome of the pair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how telomerase works.",
+       "2": "Not needed: the good strand is right there."
+      }
+     }
+    },
+    "model": "A cytosine that has turned into uracil is a small change, so it is fixed by base excision repair. A dimer bends the helix, so it is fixed by nucleotide excision repair. In both, the missing piece is copied from the undamaged strand."
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-14",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "DNA uses T where RNA uses U. How does this help repair?",
+   "options": [
+    "T pairs with A more tightly than U does",
+    "T is not damaged by water or by light",
+    "A U in DNA can be read as damage",
+    "T lets the helix bend at damaged places"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The extra methyl group on T is a label that says \"I belong here\".",
+    "options": [
+     "They pair with A about equally well.",
+     "T is the main target of UV light.",
+     "Right: if U were a normal letter, a U made from C could not be told apart.",
+     "The helix bends because of the damage."
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-15",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human cell loses about 10,000 purine bases a day by reaction with water, out of about 6 × 10<sup>9</sup> purines. What percent of its purines would be lost in a year without repair?",
+   "why": {
+    "correct": "$\\frac{10^4 \\times 365}{6 \\times 10^9} = 6.1 \\times 10^{-4}$, or 0.061%. That is 3.65 million empty places."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10000.0,
+          365
+         ]
+        },
+        6000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10000.0,
+          365
+         ]
+        },
+        6000000000.0
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-16",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Skin cells that are not copying their DNA remove 120,000 pyrimidine dimers in a day. Each repair puts in 30 new nucleotides. How many million nucleotides are built in?",
+   "why": {
+    "correct": "$120{,}000 \\times 30 = 3.6 \\times 10^6$. Researchers can follow repair this way: in cells that are not copying DNA, new nucleotides go into repaired places."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120000,
+        30
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "That counts one nucleotide for each dimer. The whole piece of about 30 is replaced."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-dna-damage-repair-17",
+   "unit": "dna-replication-repair",
+   "topic": "dna-damage-repair",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A C in a C-G pair turns into U and is not repaired. The DNA is copied twice. Which statements are right? Select all that apply.",
+   "options": [
+    "One daughter helix from the first round has a U-A pair",
+    "Both daughter helices from the first round have the change",
+    "A quarter of the original pairs are lost from the DNA",
+    "After the second round a T-A pair stands where a C-G pair was"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "C-G to T-A is one of the most common changes in all genomes, and this is a main cause.",
+    "options": [
+     "Right: the strand with U takes an A as its partner.",
+     "The other strand has its G and takes a C.",
+     "No pairs are lost. One is replaced by another.",
+     "Right: A is now a template and takes a T."
+    ]
+   }
+  }
+ ]
+}
