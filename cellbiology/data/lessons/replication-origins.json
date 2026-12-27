@@ -1,0 +1,72 @@
+{
+ "topic": "replication-origins",
+ "hook": "With one starting point, your largest chromosome would take almost two months to copy. Your cells do it in about eight hours. They start in thousands of places, and that creates a new problem: how to be sure that nothing is copied twice.",
+ "prereq": [
+  {
+   "q": "Which protein pulls the strands apart at a fork?",
+   "options": [
+    "Helicase",
+    "Primase",
+    "DNA ligase"
+   ],
+   "correct": 0,
+   "why": "The helicase of our forks is called MCM, and this topic shows how it gets onto the DNA.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "What do kinases do?",
+   "options": [
+    "They add phosphate groups to proteins",
+    "They cut proteins",
+    "They add acetyl groups to histones"
+   ],
+   "correct": 0,
+   "why": "A phosphate can switch a protein on or off, and here it switches off the loader.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "replication-origins-licensing",
+  "caption": "Rings are loaded before copying and are not replaced during it."
+ },
+ "chain": [
+  {
+   "cause": "ORC binds origins",
+   "effect": "it marks where MCM can be loaded"
+  },
+  {
+   "cause": "MCM rings are loaded before copying",
+   "effect": "the origins are licensed, many more than are needed"
+  },
+  {
+   "cause": "Kinases turn on",
+   "effect": "some origins start, and the loader is switched off"
+  },
+  {
+   "cause": "Forks move out and meet",
+   "effect": "each stretch has been copied once, and no more"
+  }
+ ],
+ "ideas": [
+  "An <b>origin</b> sends out two forks. <i>E. coli</i> has one origin. A human cell uses 30,000 to 50,000.",
+  "<b>ORC</b> marks origins. <b>MCM</b> is the helicase that is loaded on them.",
+  "<b>Licensing</b> happens only before copying. Starting happens only after. The same kinases control both.",
+  "<b>Dormant origins</b> are spares that start if forks slow down.",
+  "Fork speed = length of the labeled track ÷ time of the label."
+ ],
+ "misconception": {
+  "wrong": "A cell copies its DNA faster by making its forks move faster.",
+  "right": "Forks in our cells run at about 1 to 2 kb a minute. Cells copy a genome in time mainly by using more origins at once."
+ },
+ "check": [
+  "cel-replication-origins-1",
+  "cel-replication-origins-2",
+  "cel-replication-origins-4",
+  "cel-replication-origins-5",
+  "cel-replication-origins-6",
+  "cel-replication-origins-8",
+  "cel-replication-origins-9",
+  "cel-replication-origins-12"
+ ],
+ "summary": "Copying starts at origins, each with two forks. ORC and a loader place MCM rings on origins before copying begins. Kinases then start some origins and block new loading, so that DNA is copied once. Unused origins serve as spares."
+}

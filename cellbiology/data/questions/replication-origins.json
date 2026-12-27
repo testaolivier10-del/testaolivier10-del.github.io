@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "replication-origins-s1": {
+   "kind": "quantitative",
+   "title": "Which piece of DNA is an origin?",
+   "text": "Yeast cells that cannot make the amino acid leucine were given small DNA circles. Each circle carries the gene for making leucine and one piece of a yeast chromosome. A circle is passed on only if the cell can copy it. The cells were then grown without leucine.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies that grew without leucine (invented data for practice)",
+    "cols": [
+     "Piece in the circle",
+     "Colonies for each µg of DNA"
+    ],
+    "rows": [
+     [
+      "None",
+      "2"
+     ],
+     [
+      "Piece 1",
+      "2,400"
+     ],
+     [
+      "Piece 2",
+      "3"
+     ],
+     [
+      "Piece 1, with 11 bp changed",
+      "4"
+     ],
+     [
+      "Piece 1, with a different 11 bp changed",
+      "2,150"
+     ]
+    ]
+   }
+  },
+  "replication-origins-s2": {
+   "kind": "quantitative",
+   "title": "Measuring forks on single fibers",
+   "text": "Human cells were given a labeled nucleotide for 20 minutes. Their DNA was stretched on glass, where 1 µm holds 2.6 kb. The labeled track of each fork was measured, and so was the distance between neighboring origins that had started. Drug N lowers the supply of nucleotides.",
+   "invented": true,
+   "table": {
+    "caption": "Forks and origins on stretched DNA (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Track for 20 min (µm)",
+     "Distance between origins in use (kb)"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "12.0",
+      "120"
+     ],
+     [
+      "Drug N",
+      "4.0",
+      "48"
+     ],
+     [
+      "Low MCM, untreated",
+      "11.8",
+      "124"
+     ],
+     [
+      "Low MCM, drug N",
+      "4.1",
+      "117"
+     ]
+    ]
+   }
+  },
+  "replication-origins-s3": {
+   "kind": "quantitative",
+   "title": "Once and only once",
+   "text": "Nuclei were followed through copying. \"Loader\" is a protein that puts MCM on origins. A group of kinases becomes active as copying starts. It switches the loader off.",
+   "invented": true,
+   "table": {
+    "caption": "What is on origins and how much DNA there is (invented data for practice)",
+    "cols": [
+     "Condition",
+     "ORC on origins",
+     "MCM on origins",
+     "DNA after 6 hours (copies)"
+    ],
+    "rows": [
+     [
+      "Before copying starts",
+      "Yes",
+      "Yes",
+      "Not measured"
+     ],
+     [
+      "Normal",
+      "Yes",
+      "Gone from copied DNA",
+      "2.0"
+     ],
+     [
+      "Loader removed at the start",
+      "Yes",
+      "No",
+      "1.0"
+     ],
+     [
+      "Kinases blocked halfway through",
+      "Yes",
+      "Back on copied DNA",
+      "2.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-replication-origins-1",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do cells with a circle that lacks an origin fail to form colonies?",
+   "stimulus": "replication-origins-s1",
+   "options": [
+    "They do not take up the circle",
+    "The circle is not copied as the cells divide",
+    "The circle carries a gene for leucine that does not work",
+    "The circle is copied too often and harms the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A colony grows only if the leucine gene is copied along with the cell. So colonies report on copying.",
+    "options": [
+     "All circles went in the same way, and uptake does not depend on the piece.",
+     "Right: nearly all daughters lack the leucine gene, since one circle cannot supply a colony of millions of cells.",
+     "The same gene works in the circle with piece 1.",
+     "Without an origin it is not copied at all."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-2",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "replication-origins-s1",
+   "options": [
+    "It shows that piece 1 holds two origins",
+    "It shows that piece 1 has no job in the cell",
+    "It shows that 11 bp is the length of a yeast origin",
+    "It shows that it matters which 11 bp are changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A change of the same size in another place is the control for making a change at all.",
+    "options": [
+     "One change alone destroys the activity, so there is one key site.",
+     "2,150 colonies say that it still works.",
+     "An origin needs more DNA than its best-known short sequence.",
+     "Right: changing 11 bp elsewhere does little harm."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-3",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more colonies does piece 1 give than the circle with no added piece?",
+   "stimulus": "replication-origins-s1",
+   "why": {
+    "correct": "$\\frac{2400}{2} = 1200$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2400,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 2398,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-4",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do forks move in untreated cells, in kb per minute?",
+   "stimulus": "replication-origins-s2",
+   "why": {
+    "correct": "$12.0 \\times 2.6 = 31.2$ kb in 20 minutes, so $\\frac{31.2}{20} = 1.56$ kb/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        2.6
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "kb/min",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is µm per minute. Turn µm into kb with 2.6 kb in each µm."
+     },
+     {
+      "value": 31.2,
+      "why": "That is the distance in 20 minutes. Divide by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-5",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do cells with the usual amount of MCM respond to drug N?",
+   "stimulus": "replication-origins-s2",
+   "options": [
+    "Forks slow down, and more origins start",
+    "Forks slow down, and fewer origins start",
+    "Forks speed up to make up for lost origins",
+    "Forks stop, and new ones start from the ends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slow forks leave more DNA to copy in the same hours. Extra origins share the work.",
+    "options": [
+     "Right: the distance between origins falls from 120 to 48 kb.",
+     "A shorter distance means more origins on the same DNA.",
+     "Tracks shrink to a third of their length.",
+     "Tracks of 4.0 µm show that forks still move."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-6",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells with low MCM look healthy until the drug is added. What do they lack?",
+   "stimulus": "replication-origins-s2",
+   "options": [
+    "A helicase at each of their moving forks",
+    "The nucleotides that forks need",
+    "Spare origins to start when forks slow",
+    "Proteins that find origins in the first place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cells load far more MCM than they need on a good day. The extra is a safety margin.",
+    "options": [
+     "Their forks move at the usual speed without the drug.",
+     "Drug N lowers those in both kinds of cells.",
+     "Right: with the drug, the distance stays near 117 kb and does not shrink.",
+     "They use as many origins as other cells do without the drug."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-7",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With drug N, forks move at 0.52 kb/min. How many minutes do two forks need to copy the 48 kb between neighboring origins?",
+   "stimulus": "replication-origins-s2",
+   "why": {
+    "correct": "The forks come from both sides and meet in the middle, so each covers 24 kb: $\\frac{24}{0.52} = 46$ min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        48,
+        2
+       ]
+      },
+      0.52
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        0.52
+       ]
+      },
+      "why": "That sends one fork the whole way. Two forks share the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-8",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row with no loader show about ORC?",
+   "stimulus": "replication-origins-s3",
+   "options": [
+    "ORC alone can open DNA and start copying",
+    "ORC is not enough to start copying",
+    "ORC falls off when MCM is missing",
+    "ORC and the loader are the same protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ORC finds the place. MCM does the work.",
+    "options": [
+     "ORC is on the origins and no DNA is copied.",
+     "Right: MCM has to be loaded as well.",
+     "The table says that it stays.",
+     "One is present while the other is gone."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-9",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does blocking the kinases halfway through lead to 2.9 copies?",
+   "stimulus": "replication-origins-s3",
+   "options": [
+    "Forks move faster without the kinases",
+    "The DNA already copied is broken down and made again",
+    "ORC leaves the origins and copies DNA elsewhere",
+    "MCM is loaded again, so parts are copied twice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loading and starting must not happen in the same hours. The kinases that allow starting also forbid loading.",
+    "options": [
+     "Speed would change how soon 2.0 is reached, not how far it goes.",
+     "Then the amount would not rise above 2.0.",
+     "ORC is still on the origins, and it copies nothing by itself.",
+     "Right: the loader is back on at a time when it should be off."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-10",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When can an origin be licensed in a normal cell?",
+   "stimulus": "replication-origins-s3",
+   "options": [
+    "Before copying starts, while the kinases are low",
+    "During copying, as each fork passes by",
+    "After its own fork has left, to get ready to start again",
+    "At any time at which ORC is bound to it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Load first, then start, and do not load again until the cell has divided.",
+    "options": [
+     "Right: then the loader is active.",
+     "That would allow a second round.",
+     "Loading again at that time leads to extra copies.",
+     "ORC is bound in all four conditions, and MCM is not."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-11",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many forks leave one origin, and where do they go?",
+   "options": [
+    "One, around the whole chromosome",
+    "Two, side by side in the same direction",
+    "Two, in opposite directions",
+    "Four, two on each old strand"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One bubble has a fork at each end.",
+    "options": [
+     "Each origin gives two.",
+     "They would copy the same DNA.",
+     "Right: the bubble between them grows at both ends.",
+     "Each fork copies both strands."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-12",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Human chromosome 1 has 248 million bp. Suppose it had one origin in the middle, with forks that move 1500 bp per minute. Write the setup for the days needed to copy it. Then give the number. (1 day is 1440 minutes.)",
+   "why": {
+    "correct": "Each fork covers half: $\\frac{1.24 \\times 10^8}{1500} = 82{,}700$ minutes, or 57 days. The cell does it in about 8 hours with many origins."
+   },
+   "setup": {
+    "answer": "248000000 / 2 / 1500 / 1440",
+    "mistakes": [
+     {
+      "expr": "248000000 / 1500 / 1440",
+      "why": "Two forks leave the origin, so each has half the distance."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           248000000.0,
+           2
+          ]
+         },
+         1500
+        ]
+       },
+       1440
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "cel-replication-origins-13",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 40,000 origins start in one round of copying in a human cell with 6.2 × 10<sup>9</sup> bp. What is the average distance between them, in kb?",
+   "why": {
+    "correct": "$\\frac{6.2 \\times 10^9}{40{,}000} = 155{,}000$ bp, or 155 kb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6200000000.0,
+        40000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 155000,
+      "why": "That is in bp. Divide by 1000 to get kb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-14",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two forks leave one origin, each at 1.5 kb per minute. How long is the replication bubble after 30 minutes, in kb?",
+   "why": {
+    "correct": "Each fork covers $1.5 \\times 30 = 45$ kb, and they move apart: 90 kb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1.5,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the path of one fork. The bubble grows at both ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-15",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements compare origins in <i>E. coli</i> and in human cells correctly? Select all that apply.",
+   "options": [
+    "Both start copying at one origin on each chromosome",
+    "Both send out two forks from an origin",
+    "Both mark an origin with the same 11 bp sequence",
+    "Both start the origins at one moment and then finish together"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The plan is the same. The number and the timing differ.",
+    "options": [
+     "<i>E. coli</i> uses one. A human chromosome uses hundreds or more.",
+     "Right: copying goes both ways in each.",
+     "That short sequence belongs to baker's yeast. Human origins share no simple sequence.",
+     "Human origins start at different times over several hours."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-16",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many origins are rich in A and T. How does that help?",
+   "options": [
+    "A and T bind the ORC proteins by covalent bonds",
+    "A-T pairs come apart more easily",
+    "A and T are copied first by DNA polymerase",
+    "A-T pairs hold no histones, so the DNA is bare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Starting means pulling strands apart, and that costs least where the pairs are weakest.",
+    "options": [
+     "Proteins hold origins by weak bonds.",
+     "Right: two hydrogen bonds instead of the three of G-C, and weaker stacking.",
+     "It copies whatever base comes next.",
+     "Nucleosomes form on many sequences."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-origins-17",
+   "unit": "dna-replication-repair",
+   "topic": "replication-origins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Genes in open chromatin are mostly copied early, and packed regions late. A region is packed tighter by an added protein. What do you predict?",
+   "options": [
+    "It is copied later than before",
+    "It is copied twice",
+    "It is no longer copied",
+    "It is copied by forks that move faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Origins start in a rough order, and open regions tend to go first.",
+    "options": [
+     "Right: its origins are harder to reach, so they start late.",
+     "Packing does not change the rule that each region is copied once.",
+     "Even heterochromatin is copied before the cell divides.",
+     "Packed DNA is not easier to pass through."
+    ]
+   }
+  }
+ ]
+}

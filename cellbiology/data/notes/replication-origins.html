@@ -1,0 +1,53 @@
+<p>Forks in <i>E. coli</i> move close to 1,000 bp a second. Forks in your cells move about 1,000 to 2,000 bp a <i>minute</i>, and you have more than 1,000 times as much DNA. Speed cannot solve that. More starting points can.</p>
+
+<h2>Origins and bubbles</h2>
+<p>Copying starts at an <b>origin of replication</b>. The strands are opened there, and two forks move apart. The copied region between them is a <b>replication bubble</b>. Bubbles grow until they meet their neighbors.</p>
+<figure id="fig-bubbles" data-fig="replication-origins-bubbles"><figcaption>Many origins share the work. Forks from neighbors meet in the middle.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th><i>E. coli</i></th><th>Baker's yeast</th><th>Human cell</th></tr></thead>
+<tbody>
+<tr><th>Genome copied</th><td>4.6 Mb</td><td>12 Mb</td><td>6,200 Mb</td></tr>
+<tr><th>Origins used</th><td>1</td><td>A few hundred</td><td>30,000 to 50,000</td></tr>
+<tr><th>What marks an origin</th><td>A set sequence</td><td>A short sequence</td><td>Mostly open chromatin, with no simple shared sequence</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: how many origins at least?</b> A cell has 6.2 × 10<sup>9</sup> bp to copy in 8 hours. Each fork moves 1,500 bp a minute. If all origins started at the beginning, how many would be enough?</p>
+<p><b>1. One fork in 8 hours.</b> $1500 \times 480 = 720{,}000$ bp.</p>
+<p><b>2. One origin has two forks.</b> $2 \times 720{,}000 = 1.44 \times 10^6$ bp.</p>
+<p><b>3. Divide.</b> $\frac{6.2 \times 10^9}{1.44 \times 10^6} = 4300$ origins.</p>
+<p><b>4. Compare.</b> Real cells use about ten times more. Origins start at different times over the 8 hours, so most forks run for less than an hour before they meet another.</p>
+</div>
+
+<h2>How to find an origin</h2>
+<p>Yeast gives a neat test. Put a gene that the cells need on a small DNA circle, and add a piece of a chromosome. If the piece holds an origin, the circle is copied and passed on, and the cells form colonies. If not, the gene is lost as the cells divide. By changing the piece a few bp at a time, researchers found the short sequence that yeast origins need.</p>
+
+<h2>Licensing: load once</h2>
+<p>With so many origins, a cell needs a rule. Each one may start once, and copied DNA must not start again. The rule comes from splitting the job into two steps that happen at different times.</p>
+<figure id="fig-licensing" data-fig="replication-origins-licensing"><figcaption>MCM rings are loaded only before copying. During copying the loader is off.</figcaption></figure>
+<ol>
+<li><b>Load.</b> The <b>origin recognition complex</b> (ORC) binds origins. With the help of loader proteins, it places two rings of <b>MCM helicase</b> around the DNA. The rings are not yet active. The origin is now licensed. This is possible only while certain kinases are low.</li>
+<li><b>Start.</b> The kinases rise. They help switch on the MCM rings, which move apart as the helicases of two forks. The same kinases switch the loaders off.</li>
+</ol>
+<p>So the signal that says "start" also says "stop loading". New rings can go on only after the cell has divided and the kinases have dropped. If the loaders are kept on by mistake, parts of the genome are copied more than once, and the DNA is damaged.</p>
+
+<h2>Spares for bad days</h2>
+<p>Cells license far more origins than they use. The extra ones are <b>dormant origins</b>. If a fork slows or stops, a spare between it and the next fork can start and finish the job. Cells with little MCM grow well until their forks are slowed. Then regions are left uncopied, and chromosomes break.</p>
+<div class="worked">
+<p><b>Worked problem: fork speed from a fiber.</b> Cells get a labeled nucleotide for 15 minutes. The tracks on stretched DNA are 8.0 µm long, and 1 µm holds 2.6 kb. How fast are the forks?</p>
+<p><b>1. Length in kb.</b> $8.0 \times 2.6 = 20.8$ kb.</p>
+<p><b>2. Divide by the time.</b> $\frac{20.8}{15} = 1.4$ kb/min.</p>
+<p><b>3. Check that it is one fork.</b> A track with an unlabeled gap in the middle belongs to two forks that left one origin. Measure each side on its own.</p>
+<p><b>4. Compare.</b> 1 to 2 kb/min is usual for human cells, so nothing is slowing these forks.</p>
+</div>
+
+<h2>Early and late</h2>
+<p>Origins do not start together. Open chromatin with genes in use is mostly copied early. Heterochromatin is mostly copied late. The likely reason is access: proteins that start origins reach open DNA first.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the second fork.</b> Each origin has two, so divide the distance by 2.</li>
+<li><b>Mixing up licensed and started.</b> Most licensed origins never start.</li>
+<li><b>Thinking that ORC opens the DNA.</b> ORC marks the place. The MCM helicase opens the strands as the forks move.</li>
+<li><b>Reading a shorter distance between origins as fewer origins.</b> Shorter spacing means more of them.</li>
+</ul>
