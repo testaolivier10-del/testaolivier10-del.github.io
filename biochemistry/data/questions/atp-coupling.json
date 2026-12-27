@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "atp-coupling-s1": {
+   "kind": "quantitative",
+   "title": "Donors and acceptors of phosphate",
+   "text": "The table gives Δ<i>G</i>°′ for the hydrolysis of four compounds at pH 7. (At 25 °C, <i>RT</i> = 2.48 kJ/mol.)",
+   "source": "Commonly tabulated biochemical values, rounded",
+   "table": {
+    "caption": "Standard free energies of hydrolysis",
+    "cols": [
+     "Compound",
+     "Δ<i>G</i>°′ of hydrolysis (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Phosphocreatine",
+      "−43.0"
+     ],
+     [
+      "ATP (to ADP and P<sub>i</sub>)",
+      "−30.5"
+     ],
+     [
+      "Glucose 6-phosphate",
+      "−13.8"
+     ],
+     [
+      "Glycerol 3-phosphate",
+      "−9.2"
+     ]
+    ]
+   }
+  },
+  "atp-coupling-s2": {
+   "kind": "quantitative",
+   "title": "What ATP is worth in a muscle",
+   "text": "You estimate free concentrations in a muscle at rest and in hard work, at 37 °C. Δ<i>G</i>°′ for ATP hydrolysis is −30.5 kJ/mol and <i>RT</i> is 2.58 kJ/mol.",
+   "invented": true,
+   "table": {
+    "caption": "Free concentrations in muscle (invented data for practice)",
+    "cols": [
+     "State",
+     "ATP (mM)",
+     "ADP (mM)",
+     "P<sub>i</sub> (mM)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "5.0",
+      "0.050",
+      "3.0"
+     ],
+     [
+      "Hard work",
+      "4.0",
+      "0.50",
+      "12"
+     ]
+    ]
+   }
+  },
+  "atp-coupling-s3": {
+   "kind": "quantitative",
+   "title": "Joining a building block",
+   "text": "A cell joins a building block Y to a chain. Joining with plain Y has Δ<i>G</i>°′ = +18 kJ/mol. In the cell, ATP is first split to AMP and PP<sub>i</sub>, and Y is attached to the AMP. Then Y moves to the chain and AMP leaves. An enzyme splits PP<sub>i</sub>.",
+   "source": "Commonly tabulated biochemical values, rounded; the building block Y is invented",
+   "table": {
+    "caption": "Standard free energies for ATP and pyrophosphate",
+    "cols": [
+     "Reaction",
+     "Δ<i>G</i>°′ (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "ATP → AMP + PP<sub>i</sub>",
+      "−45.6"
+     ],
+     [
+      "PP<sub>i</sub> → 2 P<sub>i</sub>",
+      "−19.2"
+     ],
+     [
+      "ATP → ADP + P<sub>i</sub>",
+      "−30.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-atp-coupling-1",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a reason why ATP hydrolysis is so favorable?",
+   "options": [
+    "The bond that breaks holds an unusually large amount of energy inside it",
+    "The enzyme that splits ATP adds free energy of its own to the reaction",
+    "The products repel each other less and are better stabilized",
+    "Water is made in the reaction, and making water releases energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two sides: ADP and P<sub>i</sub> together are more stable in water than ATP.",
+    "options": [
+     "Breaking a bond costs energy. The gain comes from the more stable products.",
+     "An enzyme changes the speed and not the free energy change.",
+     "Right: three or four negative charges sit close together in ATP, and P<sub>i</sub> has more resonance forms.",
+     "Water is used up in a hydrolysis."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-2",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for glucose + ATP → glucose 6-phosphate + ADP, in kJ/mol?",
+   "stimulus": "atp-coupling-s1",
+   "why": {
+    "correct": "Making glucose 6-phosphate from P<sub>i</sub> is the reverse of its hydrolysis: +13.8. Add ATP hydrolysis: $13.8 - 30.5 = -16.7$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -30.5,
+      -13.8
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -44.3,
+      "why": "Making the sugar phosphate reverses its hydrolysis, so its sign changes to plus."
+     },
+     {
+      "value": 16.7,
+      "why": "ATP gives more than the sugar needs, so the sum is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-3",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i>′<sub>eq</sub> for that reaction at 25 °C?",
+   "stimulus": "atp-coupling-s1",
+   "why": {
+    "correct": "$K'_{eq} = e^{16.7/2.48} = 840$. Without ATP, glucose + P<sub>i</sub> has a constant of only $e^{-13.8/2.48} = 0.0038$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      -16.7
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        13.8
+       ]
+      },
+      "why": "That is the constant for glucose with phosphate alone, without ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-4",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which transfer is favorable in the standard state?",
+   "stimulus": "atp-coupling-s1",
+   "options": [
+    "From phosphocreatine to ADP",
+    "From glucose 6-phosphate to ADP",
+    "From glycerol 3-phosphate to glucose",
+    "From ATP to creatine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Phosphate moves down the list: from a compound with a more negative value to the product of one with a less negative value.",
+    "options": [
+     "Right: −43.0 + 30.5 = −12.5 kJ/mol.",
+     "−13.8 + 30.5 = +16.7 kJ/mol.",
+     "−9.2 + 13.8 = +4.6 kJ/mol.",
+     "−30.5 + 43.0 = +12.5 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-5",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Phosphocreatine + ADP ⇌ creatine + ATP is at equilibrium at 25 °C, with equal amounts of phosphocreatine and creatine. What is the ratio of ATP to ADP?",
+   "stimulus": "atp-coupling-s1",
+   "why": {
+    "correct": "$\\Delta G^{\\circ\\prime} = -43.0 + 30.5 = -12.5$ kJ/mol, so $K'_{eq} = e^{12.5/2.48} = 155$. With phosphocreatine equal to creatine, the ratio of ATP to ADP equals <i>K</i>′<sub>eq</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      -12.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        12.5
+       ]
+      },
+      "why": "That is ADP over ATP. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-6",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Δ<i>G</i>°′ of glycerol + phosphocreatine → glycerol 3-phosphate + creatine. Then give the number, in kJ/mol.",
+   "stimulus": "atp-coupling-s1",
+   "why": {
+    "correct": "Making glycerol 3-phosphate costs +9.2, and phosphocreatine releases 43.0: $9.2 - 43.0 = -33.8$ kJ/mol. It would be favorable, but cells have no enzyme for it. They go through ATP."
+   },
+   "setup": {
+    "answer": "9.2 - 43.0",
+    "mistakes": [
+     {
+      "expr": "-9.2 - 43.0",
+      "why": "Glycerol 3-phosphate is made here, not split, so its sign changes to plus."
+     },
+     {
+      "expr": "43.0 - 9.2",
+      "why": "Phosphocreatine is split, so its value stays negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       9.2,
+       43
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bch-atp-coupling-7",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is Δ<i>G</i> for ATP hydrolysis at rest, in kJ/mol?",
+   "stimulus": "atp-coupling-s2",
+   "why": {
+    "correct": "$Q = \\frac{[ADP][P_i]}{[ATP]} = \\frac{(5.0 \\times 10^{-5})(3.0 \\times 10^{-3})}{5.0 \\times 10^{-3}} = 3.0 \\times 10^{-5}$. $\\Delta G = -30.5 + 2.58 \\ln(3.0 \\times 10^{-5}) = -30.5 - 26.9 = -57.4$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      -30.5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5e-05,
+          0.003
+         ]
+        },
+        0.005
+       ]
+      },
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": -30.5,
+      "why": "That is the standard value. The cell keeps ADP and phosphate far below 1 M."
+     },
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        -30.5,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.05,
+            3
+           ]
+          },
+          5
+         ]
+        },
+        310.15
+       ]
+      },
+      "why": "Two products and one reactant: the units do not cancel, so use M and not mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-8",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is Δ<i>G</i> for ATP hydrolysis in hard work, in kJ/mol?",
+   "stimulus": "atp-coupling-s2",
+   "why": {
+    "correct": "$Q = \\frac{(5.0 \\times 10^{-4})(0.012)}{0.0040} = 1.5 \\times 10^{-3}$. $\\Delta G = -30.5 - 16.8 = -47.3$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      -30.5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.0005,
+          0.012
+         ]
+        },
+        0.004
+       ]
+      },
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        -30.5,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            12
+           ]
+          },
+          4
+         ]
+        },
+        310.15
+       ]
+      },
+      "why": "Change mM to M before you find Q."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-9",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "ATP itself falls by only a fifth in hard work. Why does Δ<i>G</i> change by 10 kJ/mol?",
+   "stimulus": "atp-coupling-s2",
+   "options": [
+    "Δ<i>G</i>°′ of ATP hydrolysis becomes less negative in hard work",
+    "A fall in ATP by a fifth is worth about 10 kJ/mol by itself",
+    "The muscle becomes much warmer, which raises <i>RT</i>",
+    "ADP and P<sub>i</sub> rise many times, and they are in <i>Q</i> too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "ADP is normally so low that breaking down a little ATP multiplies it. That makes it a sensitive sign of trouble.",
+    "options": [
+     "The standard value is a constant.",
+     "$2.58 \\ln(1.25)$ is only 0.6 kJ/mol.",
+     "A few degrees change <i>RT</i> by about 1%.",
+     "Right: ADP rises 10 times and P<sub>i</sub> 4 times. Together that is 40 times."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-10",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pump in this muscle needs at least 50 kJ per mole of ATP. What happens in hard work?",
+   "stimulus": "atp-coupling-s2",
+   "options": [
+    "It works as before, since ATP is still at 4 mM",
+    "It can no longer move its ion the full way uphill",
+    "It works better, since P<sub>i</sub> is more plentiful",
+    "It uses 3 ATP for a cycle in place of 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The energy available sets a limit on the work. This is one reason why tired muscle works less well.",
+    "options": [
+     "What counts is the free energy change, not ATP alone.",
+     "Right: only 47.3 kJ/mol is available, less than it needs.",
+     "More phosphate makes ATP hydrolysis less favorable.",
+     "The number of ATP per cycle is built into the pump."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-11",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for joining Y with ATP split to AMP and PP<sub>i</sub>, before PP<sub>i</sub> is split, in kJ/mol?",
+   "stimulus": "atp-coupling-s3",
+   "why": {
+    "correct": "$18 - 45.6 = -27.6$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      18,
+      -45.6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        18,
+        -30.5
+       ]
+      },
+      "why": "Here ATP is split to AMP and pyrophosphate, not to ADP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-12",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is it after PP<sub>i</sub> is split as well, in kJ/mol?",
+   "stimulus": "atp-coupling-s3",
+   "why": {
+    "correct": "$18 - 45.6 - 19.2 = -46.8$ kJ/mol. At 25 °C that is a constant above 10<sup>8</sup>, so the step runs one way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      18,
+      -45.6,
+      -19.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        18,
+        -19.2
+       ]
+      },
+      "why": "Keep the split of ATP in the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-13",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To make the AMP back into ADP, a kinase uses one more ATP: AMP + ATP → 2 ADP. How many ATP → ADP steps does one building block cost in the end?",
+   "stimulus": "atp-coupling-s3",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count phosphates to put back. AMP needs two. That is why we say it costs two ATP equivalents.",
+    "options": [
+     "One ATP molecule was split, but two of its phosphates were removed.",
+     "Right: two ATP have become two ADP, and each ADP needs one phosphate back.",
+     "The split of PP<sub>i</sub> uses water, not a further ATP.",
+     "AMP has to get two phosphates back to be ATP again."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-14",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person at rest makes 65 mol of ATP in a day. ATP has a mass of 507 g/mol. How many kilograms is that?",
+   "why": {
+    "correct": "$65 \\times 507 = 33000$ g, or 33 kg. The body holds only about 0.1 kg at any moment, so each molecule is used and remade hundreds of times a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        65,
+        507
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        65,
+        507
+       ]
+      },
+      "why": "Moles times grams per mole gives grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-15",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "ATP hydrolysis is strongly favorable. Why does ATP not simply fall apart in the cell?",
+   "options": [
+    "Its hydrolysis is at equilibrium in the cell",
+    "Its bonds are too weak for water to break",
+    "Its charges hold the phosphates tightly together",
+    "Its activation energy is high without an enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Unstable in energy, stable in time. That combination makes ATP useful.",
+    "options": [
+     "The cell keeps it far from equilibrium, by about ten factors of 10.",
+     "Weak bonds would break more easily.",
+     "Like charges push the phosphates apart.",
+     "Right: water attacks it very slowly on its own, so enzymes decide where it is spent."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-16",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the energy of ATP reach an unfavorable reaction in most enzymes?",
+   "options": [
+    "A phosphate is moved to a reactant or to the enzyme",
+    "ATP is split in water, and the heat drives the reaction",
+    "ATP lowers Δ<i>G</i>°′ of the unfavorable reaction itself",
+    "ATP is split elsewhere, and the reaction senses it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Coupling needs a link: a compound that the first step makes and the second one uses.",
+    "options": [
+     "Right: the new group makes the next step favorable.",
+     "A cell has one temperature, so heat cannot do work there.",
+     "That value is fixed. A different, coupled reaction happens instead.",
+     "Without a shared intermediate, the two reactions do not affect each other."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-coupling-17",
+   "unit": "bioenergetics",
+   "topic": "atp-coupling",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell suddenly stops making ATP but keeps using it. Which changes help it for the first seconds? Select all that apply.",
+   "options": [
+    "Phosphocreatine gives its phosphate to ADP",
+    "Δ<i>G</i>°′ of ATP hydrolysis becomes more negative",
+    "Creatine takes phosphate from ATP",
+    "ATP hydrolysis becomes more favorable as ADP rises"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Phosphocreatine is a buffer for ATP. In a sprint it lasts for several seconds.",
+    "options": [
+     "Right: creatine kinase refills ATP within moments.",
+     "Not right: it is a constant.",
+     "Not right: that is the direction in rest, when ATP is plentiful.",
+     "Not right: more ADP makes it less favorable."
+    ]
+   }
+  }
+ ]
+}

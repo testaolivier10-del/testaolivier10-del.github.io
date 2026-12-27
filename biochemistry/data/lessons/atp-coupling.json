@@ -1,0 +1,71 @@
+{
+ "topic": "atp-coupling",
+ "hook": "You will make and use about half your body weight in ATP today, and yet you hold only about a hundred grams of it. ATP is not a store. It is a coin that keeps changing hands.",
+ "prereq": [
+  {
+   "q": "Two reactions in a row have Δ<i>G</i>°′ of +10 and −25 kJ/mol. What is Δ<i>G</i>°′ for the whole?",
+   "options": [
+    "−15 kJ/mol",
+    "−35 kJ/mol",
+    "+35 kJ/mol"
+   ],
+   "correct": 0,
+   "why": "The values of linked steps add.",
+   "review": "free-energy"
+  },
+  {
+   "q": "In a cell, the product of a reaction is kept very low. What does that do to Δ<i>G</i>?",
+   "options": [
+    "It makes it more negative",
+    "It makes it more positive",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "A small <i>Q</i> gives a negative log term.",
+   "review": "actual-free-energy"
+  }
+ ],
+ "figure": {
+  "figure": "atp-coupling-ladder",
+  "caption": "Compounds higher on the ladder can give phosphate to the products below them."
+ },
+ "chain": [
+  {
+   "cause": "ATP has several negative charges close together, and its products are more stable",
+   "effect": "its hydrolysis has a large negative Δ<i>G</i>°′"
+  },
+  {
+   "cause": "The cell keeps ATP high and ADP and P<sub>i</sub> low",
+   "effect": "the actual Δ<i>G</i> is even more negative, about −50 to −60 kJ/mol"
+  },
+  {
+   "cause": "An enzyme moves phosphate from ATP to a reactant",
+   "effect": "an uphill reaction becomes part of a downhill one"
+  },
+  {
+   "cause": "ATP is used up",
+   "effect": "phosphocreatine and the breakdown of food refill it"
+  }
+ ],
+ "ideas": [
+  "ATP → ADP + P<sub>i</sub>: <b>Δ<i>G</i>°′ = −30.5 kJ/mol</b>. In cells the actual <b>Δ<i>G</i> is about −50 to −60 kJ/mol</b>.",
+  "<b>Coupling</b> needs a shared intermediate, usually a phosphate moved from ATP to a reactant.",
+  "A compound can give phosphate to the products of those below it on the ladder. ATP stands in the middle, so it can take and give.",
+  "Splitting ATP to AMP and PP<sub>i</sub>, and then PP<sub>i</sub> to 2 P<sub>i</sub>, costs <b>two ATP equivalents</b> and pulls a reaction strongly forward."
+ ],
+ "misconception": {
+  "wrong": "Energy is stored in the last phosphate bond of ATP and is released when the bond breaks.",
+  "right": "Breaking a bond costs energy. The release comes from the whole reaction, because ADP and P<sub>i</sub> in water are more stable than ATP."
+ },
+ "check": [
+  "bch-atp-coupling-1",
+  "bch-atp-coupling-2",
+  "bch-atp-coupling-3",
+  "bch-atp-coupling-4",
+  "bch-atp-coupling-7",
+  "bch-atp-coupling-8",
+  "bch-atp-coupling-9",
+  "bch-atp-coupling-15"
+ ],
+ "summary": "ATP hydrolysis is strongly favorable because its products are more stable, and cells make it more so by keeping ADP low. Enzymes couple it to uphill reactions by moving a phosphate. ATP stands in the middle of the ladder of phosphate donors, so it can be refilled from above and can pass phosphate down."
+}
