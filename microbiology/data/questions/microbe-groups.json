@@ -1,0 +1,749 @@
+{
+ "stimuli": {
+  "microbe-groups-s1": {
+   "kind": "quantitative",
+   "title": "Six unknown samples",
+   "text": "A student looks at six samples and writes down what each one shows.",
+   "invented": true,
+   "table": {
+    "caption": "What each sample shows (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Nucleus",
+     "Cell wall",
+     "Length",
+     "How it gets what it needs"
+    ],
+    "rows": [
+     [
+      "P",
+      "Yes",
+      "Yes",
+      "8 µm",
+      "Absorbs dissolved food"
+     ],
+     [
+      "Q",
+      "No",
+      "Yes",
+      "1.5 µm",
+      "Absorbs dissolved food"
+     ],
+     [
+      "R",
+      "Yes",
+      "No",
+      "60 µm",
+      "Swallows bacteria"
+     ],
+     [
+      "S",
+      "Not a cell",
+      "Not a cell",
+      "0.09 µm",
+      "Multiplies inside living cells"
+     ],
+     [
+      "T",
+      "Yes",
+      "Yes",
+      "25 µm",
+      "Makes sugar from light"
+     ],
+     [
+      "U",
+      "Yes",
+      "No",
+      "9 mm, many cells",
+      "Feeds inside an animal's gut"
+     ]
+    ]
+   }
+  },
+  "microbe-groups-s2": {
+   "kind": "quantitative",
+   "title": "Who weighs what",
+   "text": "One way to compare groups of living things is by the carbon they contain, added up over the whole Earth. One gigaton (Gt) is a billion metric tons.",
+   "source": "Bar-On, Phillips and Milo, PNAS 2018 (rounded estimates)",
+   "table": {
+    "caption": "Estimated carbon in living things and viruses",
+    "cols": [
+     "Group",
+     "Carbon (Gt)"
+    ],
+    "rows": [
+     [
+      "Plants",
+      "450"
+     ],
+     [
+      "Bacteria",
+      "70"
+     ],
+     [
+      "Fungi",
+      "12"
+     ],
+     [
+      "Archaea",
+      "7"
+     ],
+     [
+      "Protists (algae, protozoa and relatives)",
+      "4"
+     ],
+     [
+      "Animals",
+      "2"
+     ],
+     [
+      "Viruses",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  "microbe-groups-s3": {
+   "kind": "quantitative",
+   "title": "Life in a gram of soil",
+   "text": "A lab counts the microbes in one gram of garden soil. Treat every cell as a ball.",
+   "invented": true,
+   "table": {
+    "caption": "One gram of soil (invented data for practice)",
+    "cols": [
+     "Group",
+     "Cells per gram",
+     "Typical width (µm)"
+    ],
+    "rows": [
+     [
+      "Bacteria",
+      "2.0 × 10<sup>9</sup>",
+      "1"
+     ],
+     [
+      "Protozoa",
+      "3.0 × 10<sup>4</sup>",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-microbe-groups-1",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates every prokaryote from every eukaryote?",
+   "options": [
+    "Prokaryotes have a cell wall and eukaryotes do not",
+    "Prokaryotes cause disease and eukaryotes do not",
+    "Prokaryotes have no nucleus and eukaryotes do",
+    "Prokaryotes live alone and eukaryotes live as many cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The nucleus is the dividing line. Size, walls and lifestyle overlap between the two groups.",
+    "options": [
+     "Fungi, algae and plants are eukaryotes with walls.",
+     "Most prokaryotes are harmless, and some eukaryotes cause disease, such as the one behind malaria.",
+     "Right: bacteria and archaea have no nucleus. Eukaryotic cells have one.",
+     "Many eukaryotes, such as baker's yeast, are single cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-2",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample is most likely a protozoan?",
+   "stimulus": "microbe-groups-s1",
+   "options": [
+    "Sample P",
+    "Sample R",
+    "Sample T",
+    "Sample U"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check the nucleus first, then the wall, then how it feeds.",
+    "options": [
+     "It has a wall and absorbs its food, which fits a fungus.",
+     "Right: one cell with a nucleus, no wall, and it swallows its food.",
+     "It makes sugar from light, which fits an alga.",
+     "It is made of many cells and lives in a gut, which fits a parasitic worm."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-3",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sample P has a nucleus and a wall and absorbs its food. Complete the reasoning.",
+   "stimulus": "microbe-groups-s1",
+   "why": {
+    "correct": "Two features together are stronger evidence than one."
+   },
+   "specific": {
+    "frame": "A nucleus means sample P is a ___. A wall plus absorbed food points to a ___. Sample T also has a wall, but it differs because it ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of cell",
+      "options": [
+       "eukaryote",
+       "prokaryote"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A prokaryote has no nucleus, and sample P has one."
+      }
+     },
+     "b": {
+      "label": "Group",
+      "options": [
+       "fungus",
+       "protozoan",
+       "bacterium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Protozoa usually have no wall and usually swallow their food.",
+       "2": "Bacteria have no nucleus."
+      }
+     },
+     "c": {
+      "label": "What sets T apart",
+      "options": [
+       "makes its own food from light",
+       "has no nucleus",
+       "is not made of cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The table says that T has a nucleus.",
+       "2": "T is a cell 25 µm long. Sample S is the one that is not a cell."
+      }
+     }
+    },
+    "model": "Sample P is a eukaryote. A wall and absorbed food point to a fungus. Sample T also has a wall, but it makes its own food from light, so it is an alga."
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-4",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you conclude about sample Q from the table alone?",
+   "stimulus": "microbe-groups-s1",
+   "options": [
+    "It is a bacterium, because it is so small",
+    "It is an archaeon, because it has a wall",
+    "It is a small fungus, because it absorbs food",
+    "It is a prokaryote of unknown group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good identification also says what the evidence cannot settle.",
+    "options": [
+     "Archaea are the same size and also have no nucleus.",
+     "Most bacteria have a wall as well.",
+     "A fungus has a nucleus, and sample Q has none.",
+     "Right: no nucleus fits both bacteria and archaea. Their membranes or genes would tell them apart."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-5",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which samples are eukaryotes? Select all that apply.",
+   "stimulus": "microbe-groups-s1",
+   "options": [
+    "Sample P",
+    "Sample Q",
+    "Sample U",
+    "Sample S"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Worms count: they are animals. A virus is outside both groups because it is not a cell.",
+    "options": [
+     "Right: it has a nucleus.",
+     "Not right: it is a cell without a nucleus.",
+     "Right: it is an animal, and animal cells have a nucleus.",
+     "Not right: it is not a cell at all, so it is neither kind."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-6",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much carbon do the two prokaryotic groups hold together as all animals?",
+   "stimulus": "microbe-groups-s2",
+   "why": {
+    "correct": "Bacteria and archaea are the prokaryotes: $\\frac{70 + 7}{2} = 38.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        70,
+        7
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "You counted bacteria and left out archaea, which are prokaryotes too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-7",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the carbon that is <i>not</i> in plants is in bacteria?",
+   "stimulus": "microbe-groups-s2",
+   "why": {
+    "correct": "Everything but plants adds up to 95.2 Gt, and $\\frac{70}{95.2} = 74\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      70,
+      {
+       "fn": "add",
+       "args": [
+        70,
+        12,
+        7,
+        4,
+        2,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        70,
+        {
+         "fn": "add",
+         "args": [
+          450,
+          70,
+          12,
+          7,
+          4,
+          2,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the total with plants. The question leaves plants out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-8",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Viruses outnumber every other group in the table, yet they come last. What explains both facts?",
+   "stimulus": "microbe-groups-s2",
+   "options": [
+    "Each virus particle holds little carbon",
+    "Viruses are made mostly of other elements",
+    "Viruses are found in just a few places",
+    "Viruses were left out of the estimate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Number and mass are different questions. A tiny size can hide an enormous count.",
+    "options": [
+     "Right: a typical virus is about a tenth as wide as a bacterium, so a huge number of them weighs little.",
+     "Viruses are protein and DNA or RNA, which are full of carbon.",
+     "They are found wherever there are cells to infect.",
+     "They have their own row, with 0.2 Gt."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-9",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is the volume of one protozoan than the volume of one bacterium?",
+   "stimulus": "microbe-groups-s3",
+   "why": {
+    "correct": "Volume grows with the cube of the width: $20^3 = 8000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        20,
+        1
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the ratio of the widths. Volume needs the cube of it."
+     },
+     {
+      "value": 400,
+      "why": "You squared the ratio, which compares surfaces. Volume needs the cube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-10",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the total volume of the bacteria divided by the total volume of the protozoa. Then give the number.",
+   "stimulus": "microbe-groups-s3",
+   "why": {
+    "correct": "Count times volume for each group: $\\frac{2.0 \\times 10^9 \\times 1^3}{3.0 \\times 10^4 \\times 20^3} = 8.3$. The bacteria win by number, although each one is tiny."
+   },
+   "setup": {
+    "answer": "(2.0e9 * 1^3) / (3.0e4 * 20^3)",
+    "mistakes": [
+     {
+      "expr": "(2.0e9 * 1) / (3.0e4 * 20)",
+      "why": "You used the widths. Each volume needs the width cubed."
+     },
+     {
+      "expr": "2.0e9 / (3.0e4 * 20^2)",
+      "why": "You squared the width, which compares surfaces. Volume needs the cube."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2000000000.0,
+         1
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         30000.0,
+         8000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-11",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Each protozoan eats 5,000 bacteria a day. What percent of the bacteria in the gram are eaten in one day?",
+   "stimulus": "microbe-groups-s3",
+   "why": {
+    "correct": "$3.0 \\times 10^4 \\times 5000 = 1.5 \\times 10^8$ bacteria a day, and $\\frac{1.5 \\times 10^8}{2.0 \\times 10^9} = 7.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30000.0,
+        5000
+       ]
+      },
+      2000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.075,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-12",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The soil is treated so that most of its protozoa die and the bacteria are unharmed. What do you expect over the next days?",
+   "stimulus": "microbe-groups-s3",
+   "options": [
+    "The bacteria fall, since protozoa feed them",
+    "The bacteria stay the same, since groups live apart",
+    "The bacteria rise, since fewer of them are eaten",
+    "The bacteria turn into protozoa to fill the gap"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Microbes live in food webs. Remove the hunter and the hunted increase, at least until something else limits them.",
+    "options": [
+     "The protozoa eat the bacteria. They do not feed them.",
+     "The two groups meet all the time: one is food for the other.",
+     "Right: a loss of 7.5% a day has nearly stopped, so more bacteria survive.",
+     "One group does not turn into the other."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-13",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An adult beef tapeworm can be several meters long. Why does a microbiology course cover it?",
+   "options": [
+    "Its cells have no nucleus, as in bacteria",
+    "Its eggs are found with a microscope",
+    "It is a chain of many bacteria joined end to end",
+    "It belongs to the fungi, which are microbes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Helminths are in the course because of how they infect people and how they are recognized, not because of the size of the adult.",
+    "options": [
+     "It is an animal, and its cells have a nucleus.",
+     "Right: the infection is recognized from microscopic eggs, and the worm causes an infectious disease.",
+     "It is one animal with a body made of segments.",
+     "It is an animal, and many fungi are visible too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-14",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a virus not counted as a prokaryote, although it has no nucleus?",
+   "options": [
+    "It is not a cell of any kind",
+    "It carries its genes as RNA and not as DNA",
+    "It is much too large to be a prokaryote",
+    "It has a nucleus that a microscope does not show"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Having no nucleus is not enough. A prokaryote is a <i>cell</i> with no nucleus.",
+    "options": [
+     "Right: prokaryote is a kind of cell. A virus is a packet of genes that needs a living cell to copy it.",
+     "Many viruses carry DNA, and either way this is not the reason.",
+     "Most viruses are far smaller than a bacterium.",
+     "It has no nucleus and no other parts of a cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-15",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about archaea are right? Select all that apply.",
+   "options": [
+    "They are bacteria that live in very hot places",
+    "They have no nucleus, as bacteria have none",
+    "They are a common cause of throat infections",
+    "They are larger than most eukaryotic cells"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Archaea look like bacteria. The differences are in their membranes, walls and genes.",
+    "options": [
+     "Not right: they are a separate group, and many live in mild places such as the ocean and the gut.",
+     "Right: both groups are prokaryotes.",
+     "Not right: no archaeon is known for certain to cause a human disease.",
+     "Not right: they are about the size of bacteria."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-16",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 2016 estimate gives a typical adult about 3.8 × 10<sup>13</sup> bacteria and 3.0 × 10<sup>13</sup> human cells. An old saying claims ten bacteria for each human cell. What do the new numbers suggest?",
+   "options": [
+    "The old claim is right, since bacteria are more numerous",
+    "There are ten human cells for each bacterium",
+    "Bacteria make up more than half of the body's mass",
+    "The two numbers are close to one to one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Often repeated numbers deserve a check. The estimate is from Sender, Fuchs and Milo (2016).",
+    "options": [
+     "More numerous, yes, but nowhere near ten times.",
+     "The human cells are the slightly smaller number.",
+     "A bacterium is far smaller than a human cell. All of them weigh about 0.2 kg.",
+     "Right: 3.8/3.0 is about 1.3."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-17",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A virus is 90 nm wide and a bacterium is 1.8 µm wide. How many times wider is the bacterium?",
+   "why": {
+    "correct": "Use one unit: 1.8 µm is 1800 nm, and $\\frac{1800}{90} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.8,
+        1000
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "You divided 1.8 µm by 90 nm without changing units. Turn 1.8 µm into 1800 nm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbe-groups-18",
+   "unit": "microbial-world",
+   "topic": "microbe-groups",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small cell from a salty lake has no nucleus. Which further finding would best show whether it is an archaeon or a bacterium?",
+   "options": [
+    "Whether it has a cell wall",
+    "What its membrane is built from",
+    "Whether it is shorter than 3 µm",
+    "Whether it multiplies in salty water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for a trait that differs between the groups, not one that they share.",
+    "options": [
+     "Nearly all members of both groups have one.",
+     "Right: the membranes of archaea are made of different molecules from those of bacteria.",
+     "Both groups come in the same sizes.",
+     "Some bacteria also grow in very salty water."
+    ]
+   }
+  }
+ ]
+}
