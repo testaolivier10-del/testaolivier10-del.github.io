@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "fibrous-proteins-s1": {
+   "kind": "quantitative",
+   "title": "Three fibers, three recipes",
+   "text": "The table shows how much of each protein is made of a few selected residues.",
+   "source": "Published compositions of tendon collagen, silk fibroin and wool keratin, rounded",
+   "table": {
+    "caption": "Composition of three fibers",
+    "cols": [
+     "Fiber",
+     "Glycine (%)",
+     "Alanine (%)",
+     "Proline and hydroxyproline (%)",
+     "Cysteine (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "33",
+      "12",
+      "22",
+      "0"
+     ],
+     [
+      "2",
+      "45",
+      "29",
+      "less than 1",
+      "0"
+     ],
+     [
+      "3",
+      "8",
+      "5",
+      "8",
+      "11"
+     ]
+    ]
+   }
+  },
+  "fibrous-proteins-s2": {
+   "kind": "quantitative",
+   "title": "Collagen from cold and warm animals",
+   "text": "Collagen comes apart when it is heated: the three chains separate and coil at random. The table gives the temperature at which half of the triple helix is gone.",
+   "invented": true,
+   "table": {
+    "caption": "Collagen from three animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Hydroxyproline (residues in 100)",
+     "Half apart at (°C)"
+    ],
+    "rows": [
+     [
+      "Fish from icy water",
+      "5.0",
+      "15"
+     ],
+     [
+      "Fish from warm water",
+      "7.5",
+      "29"
+     ],
+     [
+      "Mammal",
+      "9.5",
+      "39"
+     ]
+    ]
+   }
+  },
+  "fibrous-proteins-s3": {
+   "kind": "quantitative",
+   "title": "Seven residues that repeat",
+   "text": "Two α helices lie side by side as a coiled coil. The seven positions of the repeat are called <i>a</i> to <i>g</i>. In one protein the repeat reads as follows.",
+   "invented": true,
+   "table": {
+    "caption": "One repeat of a coiled coil (invented data for practice)",
+    "cols": [
+     "Position",
+     "<i>a</i>",
+     "<i>b</i>",
+     "<i>c</i>",
+     "<i>d</i>",
+     "<i>e</i>",
+     "<i>f</i>",
+     "<i>g</i>"
+    ],
+    "rows": [
+     [
+      "Residue",
+      "V",
+      "S",
+      "E",
+      "L",
+      "K",
+      "Q",
+      "E"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fibrous-proteins-1",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do most fibrous proteins have in common?",
+   "options": [
+    "A repeating sequence and one main secondary structure",
+    "A compact, round shape with a large oily core",
+    "A binding pocket for a small molecule in each chain",
+    "A sequence in which each residue appears about equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Repeat the sequence, and the shape repeats too.",
+    "options": [
+     "Right: a simple pattern, repeated, makes a long and regular shape.",
+     "That describes globular proteins.",
+     "That is typical of enzymes and carriers.",
+     "The opposite is true: a few residues make up most of the chain."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-2",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fiber is collagen?",
+   "stimulus": "fibrous-proteins-s1",
+   "options": [
+    "Fiber 1",
+    "Fiber 2",
+    "Fiber 3",
+    "Fibers 1 and 2 equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One-third glycine is the mark of a triple helix.",
+    "options": [
+     "Right: glycine at every third place gives 33%, and there is a lot of proline and hydroxyproline.",
+     "It has too much glycine and hardly any proline. This is silk fibroin.",
+     "It has little glycine and much cysteine. This is keratin.",
+     "Proline tells them apart: 22% against less than 1%."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-3",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fiber 3 has 11% cysteine. What does this do for the fiber?",
+   "stimulus": "fibrous-proteins-s1",
+   "options": [
+    "It makes the fiber dissolve easily in water",
+    "It lets the chains stretch out into long β sheets",
+    "It links neighboring chains through disulfide bonds",
+    "It gives the fiber a strong negative charge at pH 7"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Horn and nails have more disulfide bonds than skin, and they are harder.",
+    "options": [
+     "Many links between chains make it harder to dissolve.",
+     "Cysteine is not needed for sheets, and silk has none.",
+     "Right: the more of these links, the harder the fiber.",
+     "Most cysteines are paired in disulfide bonds and carry no charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-4",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glycine and alanine make up 74% of fiber 2. Why does that suit stacked β sheets?",
+   "stimulus": "fibrous-proteins-s1",
+   "options": [
+    "Both residues carry charges that hold neighboring sheets together",
+    "Both have small side chains, so the sheets can lie close together",
+    "Both have large rings that slide in between the sheets",
+    "Both form disulfide bonds from one sheet to the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small side chains, close layers.",
+    "options": [
+     "Neither side chain has a charge.",
+     "Right: the sheets pack tightly, with many van der Waals contacts.",
+     "Neither has a ring.",
+     "Only cysteine does that, and this fiber has none."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-5",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the data suggest?",
+   "stimulus": "fibrous-proteins-s2",
+   "options": [
+    "Hydroxyproline makes the triple helix come apart sooner",
+    "Warm animals need less collagen in their bodies than cold ones do",
+    "The collagen of fish does not form a triple helix",
+    "More hydroxyproline goes with a more heat-resistant triple helix"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the two columns together: both rise.",
+    "options": [
+     "The animals with more hydroxyproline have the more heat-resistant collagen.",
+     "The table is not about the amount of collagen.",
+     "It does. It just comes apart at a lower temperature.",
+     "Right: and each collagen is stable at the temperature its owner lives at."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-6",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between the icy-water fish and the mammal, by how many °C does the temperature rise for each added hydroxyproline in 100 residues?",
+   "stimulus": "fibrous-proteins-s2",
+   "why": {
+    "correct": "$\\frac{39 - 15}{9.5 - 5.0} = \\frac{24}{4.5} = 5.3$ °C for each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        39,
+        15
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9.5,
+        5.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the whole rise. Divide it by the difference in hydroxyproline, 4.5."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39,
+        9.5
+       ]
+      },
+      "why": "Use the differences between the two animals, not the values of one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-7",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The enzyme that turns proline into hydroxyproline needs vitamin C. What happens to new collagen in a person who has had none for months?",
+   "stimulus": "fibrous-proteins-s2",
+   "options": [
+    "It is made with more hydroxyproline than before, and it becomes stiff",
+    "It has too little hydroxyproline and is unstable at body temperature",
+    "It is made with cysteine in place of proline and forms disulfide bonds",
+    "It is as strong as before, but the body makes it at a slower rate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The change is made after the chain is built. Without it, body temperature is close to the point where the helix comes apart.",
+    "options": [
+     "Without vitamin C, less hydroxyproline is made.",
+     "Right: gums bleed and wounds heal poorly. The disease is called scurvy.",
+     "The sequence is set by the gene. A vitamin does not change it.",
+     "The collagen itself is weaker, because the triple helix comes apart too easily."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-8",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which positions face the other helix?",
+   "stimulus": "fibrous-proteins-s3",
+   "options": [
+    "<i>b</i> and <i>f</i>",
+    "<i>c</i> and <i>g</i>",
+    "<i>a</i> and <i>d</i>",
+    "<i>e</i> and <i>f</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Steps of 3 and 4 put residues on the same side of a helix. Here that side is the seam.",
+    "options": [
+     "S and Q are polar and face the water.",
+     "Both hold E. They are not next to each other on the helix surface in the middle of the contact.",
+     "Right: V and L are the oily residues, 3 and 4 places apart, so they line up on one side.",
+     "K and Q are polar."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-9",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a straight α helix, each residue is 100 degrees further around than the one before. How many degrees short of two full turns are 7 residues?",
+   "stimulus": "fibrous-proteins-s3",
+   "why": {
+    "correct": "$7 \\times 100 = 700$ degrees, and two full turns are 720. The oily stripe falls behind by 20 degrees in each repeat, so the two helices must wind around each other to stay in touch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      720,
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "degrees",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "That is the angle covered. Subtract it from 720."
+     },
+     {
+      "value": 340,
+      "why": "Two full turns are 720 degrees, not 1040. Compare 700 with 720."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-10",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The leucine at <i>d</i> is changed to aspartate in every repeat. What do you expect?",
+   "stimulus": "fibrous-proteins-s3",
+   "options": [
+    "The two helices no longer hold together well",
+    "The two helices hold together more strongly",
+    "Nothing changes, because the backbone stays the same",
+    "The helices turn into a collagen triple helix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The seam of a coiled coil is like the core of a globular protein: oily and closely packed.",
+    "options": [
+     "Right: negative charges face each other across a seam that used to be oily.",
+     "Like charges repel, and the oily contact is lost.",
+     "The seam is made by side chains, so the change matters.",
+     "A triple helix needs a glycine at every third place."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-11",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the triple helix, each residue adds 0.29 nm to the length. A collagen chain has about 1000 residues in this part. Write the setup for its length. Then give it in nm.",
+   "why": {
+    "correct": "$1000 \\times 0.29 = 290$ nm, about 1/300 of the width of a hair. An α helix of the same chain would be 150 nm."
+   },
+   "setup": {
+    "answer": "1000 * 0.29",
+    "mistakes": [
+     {
+      "expr": "1000 * 2.9",
+      "why": "2.9 is the value in Å. In nm it is 0.29."
+     },
+     {
+      "expr": "3 * 1000 * 0.29",
+      "why": "The three chains lie side by side, not end to end."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       0.29
+      ]
+     },
+     "prob": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-12",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In some people with brittle bones, one glycine in a collagen chain is replaced by a larger residue. Why can this single change do so much harm?",
+   "options": [
+    "The new residue makes the chain too short to reach its partners",
+    "The new residue uses up the vitamin C that the bone cells need",
+    "Glycine forms the disulfide bonds between the three chains",
+    "Every third residue sits in the middle, where just glycine fits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The center of the triple helix has room for a hydrogen and nothing more.",
+    "options": [
+     "The chain has the same number of residues.",
+     "Vitamin C works with the enzyme that changes proline.",
+     "Glycine has no sulfur.",
+     "Right: a larger residue bulges there and slows the winding of all three chains."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-13",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the fiber to its structure.",
+   "why": {
+    "correct": "Three materials, three secondary structures."
+   },
+   "specific": {
+    "frame": "Hair is built from ___. Tendon is built from ___. Silk thread is built from ___.",
+    "slots": {
+     "a": {
+      "label": "Hair",
+      "options": [
+       "coiled coils of α helices",
+       "stacked β sheets"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is silk. Hair keratin is helical."
+      }
+     },
+     "b": {
+      "label": "Tendon",
+      "options": [
+       "triple helices",
+       "coiled coils of α helices"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Collagen has too much proline and glycine for α helices."
+      }
+     },
+     "c": {
+      "label": "Silk",
+      "options": [
+       "stacked β sheets",
+       "triple helices"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is collagen, which has much more proline."
+      }
+     }
+    },
+    "model": "Hair is built from coiled coils of α helices. Tendon is built from triple helices. Silk thread is built from stacked β sheets."
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-14",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Damp, warm hair can be stretched a lot, and it springs back. A silk thread stretches far less. What explains the difference?",
+   "options": [
+    "Hair has more hydrogen bonds than silk, so it is weaker",
+    "Helices can be pulled out, but strands are already nearly straight",
+    "Silk is held by disulfide bonds in its sheets, and hair is not",
+    "Hair is made of collagen, which works like a rubber band"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A coiled spring has length in reserve. A straight cord does not.",
+    "options": [
+     "Both have very many. Their number does not explain the stretch.",
+     "Right: to stretch silk further you would have to stretch covalent bonds.",
+     "Hair has many disulfide bonds. Silk fibroin sheets have none.",
+     "Hair is keratin, and collagen hardly stretches."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-15",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A salon treatment breaks disulfide bonds in hair with a reagent, sets the hair on curlers, and then forms new disulfide bonds. Which statements are right? Select all that apply.",
+   "options": [
+    "The treatment changes the primary structure of keratin",
+    "The new disulfide bonds join other pairs of cysteines than before",
+    "The curls last just until the hair gets wet",
+    "New hair grows from the root already curled"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Hydrogen bonds set a hairstyle for a day. Disulfide bonds set it for months.",
+    "options": [
+     "Not right: the order of residues stays the same.",
+     "Right: that is what fixes the new shape.",
+     "Not right: water disturbs hydrogen bonds. Disulfide bonds stay.",
+     "Not right: the root makes keratin as it did before."
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-16",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coiled coil in a muscle protein is 45 nm long. About how many residues does each of its two helices have? Use 0.15 nm for each residue.",
+   "why": {
+    "correct": "$\\frac{45}{0.15} = 300$ residues in each helix. The slight winding hardly changes the length."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          45,
+          0.15
+         ]
+        }
+       ]
+      },
+      "why": "That counts both helices. They lie side by side, and the question asks for one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        0.29
+       ]
+      },
+      "why": "0.29 nm for each residue is the value for collagen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fibrous-proteins-17",
+   "unit": "protein-structure",
+   "topic": "fibrous-proteins",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The triple helix part of one collagen chain has 1014 residues in Gly–X–Y repeats. How many of them are glycine?",
+   "why": {
+    "correct": "One residue in three: $\\frac{1014}{3} = 338$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1014,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1014,
+      "why": "Glycine is every third residue, not every one."
+     }
+    ]
+   }
+  }
+ ]
+}
