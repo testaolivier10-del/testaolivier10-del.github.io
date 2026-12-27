@@ -215,6 +215,13 @@ const CARDS = [
     title: 'College genetics, one cross at a time',
     sub: 'Free notes for every topic, and crosses, pedigrees and probability worked by hand and checked step by step.',
   },
+  {
+    out: 'biochemistry/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College biochemistry, one reaction at a time',
+    sub: 'A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

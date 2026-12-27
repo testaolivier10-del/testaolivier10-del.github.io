@@ -1,0 +1,895 @@
+{
+ "stimuli": {
+  "buffers-s1": {
+   "kind": "quantitative",
+   "title": "Five buffers on the shelf",
+   "source": "Published pKa values at 25 °C, rounded",
+   "text": "A lab keeps five buffers. In each one, the acid form gives up one proton to become the base form.",
+   "table": {
+    "caption": "Buffers and their p<i>K</i><sub>a</sub> values at 25 °C",
+    "cols": [
+     "Buffer",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Acetate",
+      "4.76"
+     ],
+     [
+      "MES",
+      "6.10"
+     ],
+     [
+      "Phosphate (second proton)",
+      "6.86"
+     ],
+     [
+      "HEPES",
+      "7.50"
+     ],
+     [
+      "Tris",
+      "8.07"
+     ]
+    ]
+   }
+  },
+  "buffers-s2": {
+   "kind": "quantitative",
+   "title": "Adding acid to three solutions",
+   "invented": true,
+   "text": "Each beaker holds 1.0 L. Both phosphate solutions start at pH 6.86, the p<i>K</i><sub>a</sub>, so half the phosphate is in the base form. HCl is added in two equal doses. The volume change is too small to matter.",
+   "table": {
+    "caption": "pH after adding HCl (invented data for practice)",
+    "cols": [
+     "Solution",
+     "Start",
+     "After 4 mmol HCl",
+     "After 8 mmol HCl in total"
+    ],
+    "rows": [
+     [
+      "Pure water",
+      "7.00",
+      "2.40",
+      "2.10"
+     ],
+     [
+      "10 mM phosphate",
+      "6.86",
+      "5.91",
+      "2.9"
+     ],
+     [
+      "100 mM phosphate",
+      "6.86",
+      "6.79",
+      "6.72"
+     ]
+    ]
+   }
+  },
+  "buffers-s3": {
+   "kind": "quantitative",
+   "title": "Three blood samples",
+   "invented": true,
+   "text": "For blood plasma at 37 °C, use a p<i>K</i><sub>a</sub> of 6.1 and [CO<sub>2</sub>] in mM = 0.03 × the CO<sub>2</sub> pressure in mmHg. Typical arterial values are 24 mM bicarbonate, 40 mmHg CO<sub>2</sub> and pH 7.40.",
+   "table": {
+    "caption": "Arterial blood from three people (invented data for practice)",
+    "cols": [
+     "Person",
+     "Bicarbonate (mM)",
+     "CO<sub>2</sub> pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "A",
+      "24",
+      "40"
+     ],
+     [
+      "B",
+      "12",
+      "26"
+     ],
+     [
+      "C",
+      "26",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-buffers-1",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must a solution contain to work as a buffer?",
+   "options": [
+    "A strong acid together with its salt",
+    "A weak acid and its conjugate base",
+    "Equal amounts of a strong acid and base",
+    "A weak acid without its conjugate base"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One partner takes up added protons and the other replaces lost ones, so both have to be there.",
+    "options": [
+     "A strong acid has already given up its protons, and its conjugate base will not take them back.",
+     "Right: the base form meets added acid, and the acid form meets added base.",
+     "These neutralize each other and leave salt water, which holds pH no better than water does.",
+     "Added base would be met, but there is almost nothing to take up added acid."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-2",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You need to hold an enzyme assay at pH 6.0. Which buffer from the table is the best choice?",
+   "stimulus": "buffers-s1",
+   "options": [
+    "Acetate",
+    "HEPES",
+    "MES",
+    "Tris"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Choose the buffer whose p<i>K</i><sub>a</sub> is closest to the pH you want, and within about one unit of it.",
+    "options": [
+     "Its p<i>K</i><sub>a</sub> is 1.24 units below pH 6.0, so only about 5% is left in the acid form.",
+     "Its p<i>K</i><sub>a</sub> is 1.5 units above pH 6.0, so only about 3% is in the base form.",
+     "Right: its p<i>K</i><sub>a</sub> is 6.10, so both forms are plentiful at pH 6.0.",
+     "Its p<i>K</i><sub>a</sub> is about 2 units above pH 6.0, so almost all of it is in the acid form."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-3",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What ratio of base form to acid form, [A<sup>-</sup>]/[HA], does phosphate need at pH 7.16? Give one number.",
+   "stimulus": "buffers-s1",
+   "why": {
+    "correct": "Rearrange: $\\log\\frac{[A^-]}{[HA]} = 7.16 - 6.86 = 0.30$, so the ratio is $10^{0.30} = 2.0$. There are two base forms for every acid form."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      7.16,
+      6.86
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratio",
+       "args": [
+        6.86,
+        7.16
+       ]
+      },
+      "why": "That is acid over base. The pH is above the pKa, so the base form must be the larger one."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the log of the ratio. Raise 10 to that power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-4",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You make 100 mM Tris buffer at pH 7.50. What is the concentration of the base form, in mM?",
+   "stimulus": "buffers-s1",
+   "why": {
+    "correct": "The ratio of base to acid is $10^{7.50 - 8.07} = 0.27$. The base form is then $\\frac{0.27}{1 + 0.27} = 0.21$ of the total, or about 21 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.5,
+        8.07
+       ]
+      }
+     ]
+    },
+    "unit": "mM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "ratio",
+         "args": [
+          7.5,
+          8.07
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio times 100. The ratio compares base with acid, not with the total. Divide by 1 + the ratio."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          7.5,
+          8.07
+         ]
+        }
+       ]
+      },
+      "why": "That is the acid form. Below the pKa, the base form is the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-5",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An enzyme releases acid as it works. You will start the assay at pH 7.2 with 50 mM buffer. Which buffer can take up the most acid?",
+   "stimulus": "buffers-s1",
+   "options": [
+    "Phosphate, because most of it is in the base form at pH 7.2",
+    "HEPES, because its p<i>K</i><sub>a</sub> is above the starting pH",
+    "Tris, because it has the highest p<i>K</i><sub>a</sub> of the five",
+    "It makes no difference, because each would be 50 mM"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only the base form takes up protons. At pH 7.2 phosphate is about 69% base (34 mM) and HEPES is about 33% base (17 mM).",
+    "options": [
+     "Right: its p<i>K</i><sub>a</sub> is just below the starting pH, so it begins with more base form to use.",
+     "A p<i>K</i><sub>a</sub> above the pH means less than half of it is in the base form.",
+     "That high p<i>K</i><sub>a</sub> leaves only about 12% of it in the base form at pH 7.2.",
+     "The totals match, but only the base form takes up protons, and that share differs."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-6",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why did the first dose change the pH of pure water far more than the pH of either phosphate solution?",
+   "stimulus": "buffers-s2",
+   "options": [
+    "Water is a stronger acid than phosphate",
+    "Water has nothing that takes up protons well at this pH",
+    "HCl breaks apart in water but not in phosphate",
+    "Phosphate turns HCl into a gas that leaves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the phosphate solutions, most added protons end up attached to the base form instead of staying free. Water has no such partner.",
+    "options": [
+     "Water is a far weaker acid than H<sub>2</sub>PO<sub>4</sub><sup>-</sup>.",
+     "Right: nearly all 4 mmol stays as free acid, so [H<sup>+</sup>] is 4 mM and the pH is 2.40.",
+     "HCl is a strong acid and breaks apart fully in all three beakers.",
+     "Nothing leaves. The protons are held by HPO<sub>4</sub><sup>2-</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-7",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the pH of the 100 mM phosphate solution after 20 mmol of HCl in total.",
+   "stimulus": "buffers-s2",
+   "why": {
+    "correct": "It starts with 50 mmol of each form. The acid turns 20 mmol of base form into acid form: 30 and 70 mmol. Then $pH = 6.86 + \\log\\frac{30}{70} = 6.49$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "addAcid",
+     "args": [
+      6.86,
+      50,
+      50,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "addBase",
+       "args": [
+        6.86,
+        50,
+        50,
+        20
+       ]
+      },
+      "why": "You moved the amounts the wrong way. Added acid turns the base form into the acid form, so the pH falls."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.86,
+        30,
+        50
+       ]
+      },
+      "why": "You took 20 mmol from the base form but did not add it to the acid form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-8",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 10 mM phosphate solution held up fairly well after the first dose but not after the second. What happened?",
+   "stimulus": "buffers-s2",
+   "options": [
+    "The second dose lowered the p<i>K</i><sub>a</sub> of phosphate",
+    "The second dose was a stronger acid than the first",
+    "The first dose had diluted the phosphate too far",
+    "The second dose used up the base form"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One liter of 10 mM phosphate at its p<i>K</i><sub>a</sub> holds 5 mmol of base form. Eight mmol of acid is more than it can take up.",
+    "options": [
+     "The p<i>K</i><sub>a</sub> belongs to the acid itself. Adding HCl does not reset it.",
+     "Both doses were the same amount of the same acid.",
+     "The volume barely changed. The amounts of the two forms are what changed.",
+     "Right: 5 mmol of base form took up 5 mmol of acid, and the rest was left mostly free."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-9",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements do the data support? Select all that apply.",
+   "stimulus": "buffers-s2",
+   "options": [
+    "The two phosphate solutions have different buffer capacities",
+    "A higher phosphate concentration gives a higher starting pH",
+    "The first dose changed the pH of both phosphate solutions by the same amount",
+    "Going from no acid to 8 mmol lowered the pH of the 100 mM solution by 0.14"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Starting pH depends on the ratio of the two forms. Capacity depends on how much of them there is.",
+    "options": [
+     "Right: the same acid moved the 10 mM solution much further.",
+     "Not supported: both start at pH 6.86.",
+     "Not supported: the changes are 0.95 and 0.07.",
+     "Right: 6.86 − 6.72 = 0.14."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-10",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the pH of person A's blood. Then give the pH.",
+   "stimulus": "buffers-s3",
+   "why": {
+    "correct": "The acid partner is dissolved CO<sub>2</sub>: $0.03 \\times 40 = 1.2$ mM. Then $pH = 6.1 + \\log\\frac{24}{1.2} = 6.1 + \\log 20 = 7.40$."
+   },
+   "setup": {
+    "answer": "6.1 + log(24 / (0.03 * 40))",
+    "mistakes": [
+     {
+      "expr": "6.1 + log((0.03 * 40) / 24)",
+      "why": "The ratio is upside down. Bicarbonate is the base form, so it goes on top."
+     },
+     {
+      "expr": "6.1 + log(24 / 40)",
+      "why": "40 is a pressure in mmHg. Multiply by 0.03 to get the concentration of dissolved CO2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "bicarbonatePh",
+      "args": [
+       24,
+       40
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-buffers-11",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of person B's blood?",
+   "stimulus": "buffers-s3",
+   "why": {
+    "correct": "Dissolved CO<sub>2</sub> is $0.03 \\times 26 = 0.78$ mM. Then $pH = 6.1 + \\log\\frac{12}{0.78} = 6.1 + 1.19 = 7.29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      12,
+      26
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        12,
+        26
+       ]
+      },
+      "why": "26 is a pressure in mmHg. Multiply by 0.03 to get the concentration of dissolved CO2."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        6.1,
+        0.78,
+        12
+       ]
+      },
+      "why": "The ratio is upside down. Bicarbonate is the base form, so it goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-12",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Persons B and C both have blood that is too acidic. What sets C apart?",
+   "stimulus": "buffers-s3",
+   "options": [
+    "C has too little bicarbonate, and B has too much CO<sub>2</sub>",
+    "C has too much CO<sub>2</sub>, and B has too little bicarbonate",
+    "C has too much of both, and B has the usual amount of both",
+    "C has a higher p<i>K</i><sub>a</sub> for the buffer than B has"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pH depends on the ratio of bicarbonate to CO<sub>2</sub>. It falls when the top is small or when the bottom is large.",
+    "options": [
+     "This swaps them. Compare each column with 24 mM and 40 mmHg.",
+     "Right: C has 60 mmHg of CO<sub>2</sub>, and B has 12 mM bicarbonate.",
+     "B's bicarbonate is half the typical value, and its CO<sub>2</sub> is low too.",
+     "The p<i>K</i><sub>a</sub> is 6.1 for all three. Only the amounts differ."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-13",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person C starts to breathe faster and more deeply, and CO<sub>2</sub> pressure falls from 60 to 45 mmHg. Bicarbonate barely changes. What happens to the blood pH?",
+   "stimulus": "buffers-s3",
+   "options": [
+    "It rises, because the ratio of bicarbonate to CO<sub>2</sub> goes up",
+    "It falls, because breathing out CO<sub>2</sub> takes a base away from the blood",
+    "It stays the same, because a buffer keeps pH constant",
+    "It falls, because the total amount of buffer goes down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CO<sub>2</sub> is the acid partner. Breathing it out makes the ratio larger: from 26/1.8 to 26/1.35, so the pH goes from 7.26 to 7.38.",
+    "options": [
+     "Right: a smaller bottom number makes a larger ratio.",
+     "CO<sub>2</sub> acts as the acid here, since it makes protons with water. Losing it raises the pH.",
+     "A buffer resists change. If the ratio changes, so does the pH.",
+     "The total does go down, but pH follows the ratio, and the ratio rises."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-14",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You mix 30 mL of 0.20 M sodium acetate with 20 mL of 0.10 M acetic acid (p<i>K</i><sub>a</sub> 4.76). Write the setup for the pH. Then give the pH.",
+   "why": {
+    "correct": "Acetate: 30 × 0.20 = 6.0 mmol. Acetic acid: 20 × 0.10 = 2.0 mmol. Both are in the same volume, so the ratio of amounts is the ratio of concentrations: $pH = 4.76 + \\log\\frac{6.0}{2.0} = 5.24$."
+   },
+   "setup": {
+    "answer": "4.76 + log((30 * 0.20) / (20 * 0.10))",
+    "mistakes": [
+     {
+      "expr": "4.76 + log((20 * 0.10) / (30 * 0.20))",
+      "why": "The ratio is upside down. Acetate is the base form, so it goes on top."
+     },
+     {
+      "expr": "4.76 + log(0.20 / 0.10)",
+      "why": "Those are the concentrations before mixing, and the volumes differ. Work out the mmol of each form."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hh",
+      "args": [
+       4.76,
+       6,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-buffers-15",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 500 mL bottle holds 100 mM HEPES at pH 7.50, which equals its p<i>K</i><sub>a</sub>. You add 5.0 mmol of NaOH. What is the new pH? Ignore the change in volume.",
+   "why": {
+    "correct": "There are 50 mmol of HEPES, 25 mmol in each form. NaOH turns 5 mmol of acid form into base form: 30 and 20 mmol. Then $pH = 7.50 + \\log\\frac{30}{20} = 7.68$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "addBase",
+     "args": [
+      7.5,
+      25,
+      25,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "addAcid",
+       "args": [
+        7.5,
+        25,
+        25,
+        5
+       ]
+      },
+      "why": "You moved the amounts the wrong way. Added base turns the acid form into the base form, so the pH rises."
+     },
+     {
+      "from": {
+       "fn": "addBase",
+       "args": [
+        7.5,
+        50,
+        50,
+        5
+       ]
+      },
+      "why": "That treats 100 mM as 100 mmol. There is only half a liter, so there are 50 mmol in all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-16",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You dilute a phosphate buffer tenfold with pure water. What is the main effect?",
+   "options": [
+    "The pH rises by one unit, and the capacity stays the same",
+    "The pH falls by one unit, and the capacity falls about tenfold",
+    "The pH barely changes, and the capacity falls about tenfold",
+    "The pH and the capacity both stay about the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dilution lowers both forms by the same factor, so their ratio is unchanged. There is just less of each to use up. Real buffers do shift a little, because p<i>K</i><sub>a</sub> depends slightly on salt concentration.",
+    "options": [
+     "A tenfold dilution moves the pH of a strong acid by one unit. A buffer's pH follows a ratio.",
+     "The capacity part is right, but the ratio of the two forms has not changed.",
+     "Right: same ratio, one tenth of the amount.",
+     "The same volume now holds one tenth of each form, so it can take up far less acid or base."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-17",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a pH one unit below its p<i>K</i><sub>a</sub>, what percent of a weak acid is in the acid form, HA?",
+   "why": {
+    "correct": "The ratio of base to acid is $10^{-1}$, or 1 to 10. Out of 11 parts, 10 are acid: $\\frac{10}{11} = 91\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionAcid",
+       "args": [
+        3.76,
+        4.76
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionBase",
+         "args": [
+          3.76,
+          4.76
+         ]
+        }
+       ]
+      },
+      "why": "That is the base form. Below the pKa, the acid form is the larger one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-18",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A Tris buffer is set to pH 8.00 at 25 °C and then used in a cold room at 4 °C. The p<i>K</i><sub>a</sub> of Tris goes down by 0.028 for each degree of warming. What is the pH in the cold room?",
+   "why": {
+    "correct": "Cooling by 21 degrees raises the p<i>K</i><sub>a</sub> by $21 \\times 0.028 = 0.59$. The ratio of the two forms stays the same, so the pH rises by the same amount, to about 8.59."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      {
+       "fn": "mul",
+       "args": [
+        21,
+        0.028
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8,
+        {
+         "fn": "mul",
+         "args": [
+          21,
+          0.028
+         ]
+        }
+       ]
+      },
+      "why": "The sign is reversed. Warming lowers the pKa, so cooling raises it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-19",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A little strong acid is added to a buffer. Complete the statement.",
+   "why": {
+    "correct": "Follow the protons first. Then read the pH from the ratio."
+   },
+   "specific": {
+    "frame": "The added protons join ___. The ratio [A<sup>-</sup>]/[HA] ___, so the pH ___.",
+    "slots": {
+     "a": {
+      "label": "Partner",
+      "options": [
+       "the conjugate base",
+       "the weak acid",
+       "the water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The weak acid already carries its proton.",
+       "2": "Some protons do stay on water, but the conjugate base takes up most of them."
+      }
+     },
+     "b": {
+      "label": "Ratio",
+      "options": [
+       "falls",
+       "rises",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The base form is being used up and the acid form is being made.",
+       "2": "Each proton moves one unit from the top of the ratio to the bottom."
+      }
+     },
+     "c": {
+      "label": "pH",
+      "options": [
+       "falls slightly",
+       "rises slightly",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller ratio has a smaller log, so the pH goes down.",
+       "2": "A buffer makes the change small, but it does not make it zero."
+      }
+     }
+    },
+    "model": "The added protons join the conjugate base. The ratio falls, so the pH falls slightly."
+   }
+  },
+  {
+   "id": "bch-buffers-20",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A buffer has p<i>K</i><sub>a</sub> 6.4 and holds three times as much base form as acid form. A student works out a pH of 5.9. Which check shows that this must be wrong?",
+   "options": [
+    "A working buffer has a pH equal to its p<i>K</i><sub>a</sub>",
+    "More base form than acid form means a pH above the p<i>K</i><sub>a</sub>",
+    "A buffer works poorly at a pH below 6",
+    "The pH of a working buffer is at least one unit away from its p<i>K</i><sub>a</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the ratio is above 1 its log is positive, so the pH is above the p<i>K</i><sub>a</sub>. Here it is $6.4 + \\log 3 = 6.88$. The student turned the ratio upside down.",
+    "options": [
+     "That is true only when the two forms are equal.",
+     "Right: a quick check of direction catches an upside-down ratio every time.",
+     "Acetate works well near pH 4.8. The range depends on the p<i>K</i><sub>a</sub>.",
+     "It is the other way around: a buffer works best within about one unit."
+    ]
+   }
+  },
+  {
+   "id": "bch-buffers-21",
+   "unit": "water-ph-buffers",
+   "topic": "buffers",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each mixture is made in 100 mL of water. Which will act as a buffer near pH 4.8? Acetic acid has a p<i>K</i><sub>a</sub> of 4.76. Select all that apply.",
+   "options": [
+    "10 mmol of acetic acid and 5 mmol of NaOH",
+    "10 mmol of acetic acid and 10 mmol of NaOH",
+    "10 mmol of acetic acid and 5 mmol of HCl",
+    "5 mmol of HCl and 5 mmol of NaOH"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look for a mixture that ends with plenty of both acetic acid and acetate. Strong base can make the acetate for you.",
+    "options": [
+     "Right: NaOH turns half the acid into acetate, leaving 5 mmol of each.",
+     "Not a buffer near 4.8: all the acid is turned into acetate, with almost none left.",
+     "Not a buffer: HCl does not make acetate, so there is almost no base form.",
+     "Not a buffer: these neutralize each other and leave salt water."
+    ]
+   }
+  }
+ ]
+}

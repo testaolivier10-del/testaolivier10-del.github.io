@@ -98,6 +98,8 @@
   // Genetics reads its path file too, but its units are chapters (docs/genetics-architecture.md).
   COURSES.genetics = { name: 'Genetics', home: '/genetics/', dash: '/genetics/dashboard.html', path: '/assets/path/genetics.json',
     blurb: 'A college genetics course, free to start: lessons from scratch, free notes, and crosses, pedigrees and probability worked by hand.' };
+  COURSES.biochemistry = { name: 'Biochemistry', home: '/biochemistry/', dash: '/biochemistry/dashboard.html', path: '/assets/path/biochemistry.json',
+    blurb: 'A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.' };
   var PATHS = {};
 
   function esc(s){

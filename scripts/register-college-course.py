@@ -1,0 +1,153 @@
+"""Registers a forked college course as hidden and unpaid, everywhere the site keeps a course list
+(docs/college-bio-courses.md). Run once per course, right after scripts/fork-college-course.mjs:
+
+    python3 scripts/register-college-course.py biochemistry
+
+Every edit copies the Genetics entry, so a missing anchor stops the script before anything is written. Unpaid means no
+database, Worker sales or premium.js entry is needed until launch (one migration then covers all three courses)."""
+import json, re, sys, collections
+
+COURSES = {
+ 'biochemistry': dict(name='Biochemistry', px='bch', G='Bch', order=17, short='Biochem', aliases=['biochem', 'bch'],
+  ink='#7A4A12', tint='#FBF1E2', dink='#F0CD9B', dtint='rgba(230,180,110,0.12)', bg='#4A2C0A', ac='#FFC46B',
+  hand='follow every electron', h1b='one reaction at a time.', first='Water, pH and buffers',
+  ranks=['Proton Counter', 'Buffer Maker', 'Protein Folder', 'Enzyme Timer', 'Pathway Tracer', 'Metabolism Mapper', 'Biochemistry Legend'],
+  lede='A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.',
+  covers='water and buffers, amino acids, protein structure, binding, enzymes and kinetics, carbohydrates, lipids and membranes, signaling, bioenergetics, and metabolism from glycolysis to the fed and fasted body.',
+  drill='Drill a chapter, a topic or a skill, with calculations, graphs and pathways. 15 a day are free.',
+  ask=['How do I use the Henderson-Hasselbalch equation?', 'What does Km tell me about an enzyme?', 'How do I tell competitive from mixed inhibition?', 'Why is the actual free energy different from the standard one?'],
+  greet='explain a pathway or a calculation step by step',
+  rules=['Work a calculation step by step with units, and say whether a free energy is standard (delta G prime naught) or actual (delta G).',
+         'In a buffer problem, let strong acid or base react in moles first, then use the Henderson-Hasselbalch equation, and check the direction against the pKa.',
+         'For a pathway, name the enzyme, the substrate and the product, and say where electrons, carbons and phosphate go. Say which steps are regulated and by what.',
+         'Do not give medical, diet or drug advice about a real person; explain the concept and suggest a doctor or pharmacist.']),
+}
+key = sys.argv[1]; c = COURSES[key]; N, px, G = c['name'], c['px'], c['G']
+edits = collections.OrderedDict()
+def load(p):
+    if p not in edits: edits[p] = open(p, encoding='utf8').read()
+    return edits[p]
+def sub(p, old, new, count=1):
+    s = load(p)
+    if old not in s: sys.exit(f'{p}: anchor not found: {old[:90]!r}')
+    edits[p] = s.replace(old, new, count)
+def swap(s):
+    s = re.sub(r'\bGen(?=[A-Z])', G, s.replace('Genetics', N).replace('genetics', key))
+    return re.sub(r"(?<![A-Za-z])gen(?=[-'.])", px, s)
+def line_after(p, pattern, make=swap):
+    """Copies the line that matches, changed, under itself."""
+    s = load(p); m = re.search(pattern, s, re.M)
+    if not m: sys.exit(f'{p}: no line matches {pattern}')
+    a = s.rfind('\n', 0, m.start()) + 1; b = s.index('\n', m.end()) + 1
+    edits[p] = s[:b] + make(s[a:b]) + s[b:]
+def block_after(p, start, end, make):
+    s = load(p); a = s.index(start); b = s.index(end, a) + len(end)
+    edits[p] = s[:b] + make(s[a:b]) + s[b:]
+def obj_entry(p, entry, new):   # "genetics: 'x'" inside a one line object
+    sub(p, entry, entry + ', ' + new)
+
+# --- the registry
+s = load('assets/courses.js')
+sub('assets/courses.js', "\n  ];\n\n  var list = LIST", f"""
+    {{
+      // A college course on the Genetics engine (docs/{key}-spec.md). Hidden, and unpaid until its launch.
+      key: '{key}', short: '{c['short']}', name: '{N}', productName: '{N}',
+      path: '/{key}/', dir: '{key}', storagePrefix: '{key}_', rankLabel: '{N} rank',
+      searchLabel: '{N}', aliases: {json.dumps(c['aliases']).replace('"', "'")}, paid: false, status: 'hidden', order: {c['order']},
+    }},
+  ];
+
+  var list = LIST""")
+
+# --- browser scripts
+q = lambda v: "'" + v.replace("'", "\\'") + "'"
+steps = [1, 3, 6, 10, 15, 20, 30]
+sub('assets/hub-progress.js', "title: 'Genetics Legend' },\n    ],\n", "title: 'Genetics Legend' },\n    ],\n    // Provisional (docs/" + key + "-spec.md).\n    " + key + ": [\n" + ''.join(f"      {{ min: {m}, title: {q(t)} }},\n" for m, t in zip(steps, c['ranks'])) + "    ],\n")
+T = 'assets/tutor.js'
+block_after(T, "  // Genetics's, the same way", "  }\n\n", lambda b: swap(b).replace('genPages', px + 'Pages'))
+line_after(T, r"if\(k === 'genetics'\) return genPages", lambda l: swap(l).replace('genPages', px + 'Pages'))
+line_after(T, r"if\(k === 'genetics'\) return '<a")
+sub(T, "      'How do I read a chi-square result against the critical value?'\n    ]", "      'How do I read a chi-square result against the critical value?'\n    ],\n    " + key + ": [\n" + ',\n'.join('      ' + q(a) for a in c['ask']) + "\n    ]")
+line_after(T, r"^    genetics: 'Ask me anything", lambda l: swap(l).replace('work a cross or a probability step by step', c['greet']))
+block_after('assets/site-search-all.js', "    // Genetics: the same", "      }],\n    ],\n", swap)
+block_after('sw.js', "COURSE_URLS['genetics'] = [", "];\n", swap)
+sub('assets/milestones.js', "  var PATHS = {};", f"  COURSES.{key} = {{ name: '{N}', home: '/{key}/', dash: '/{key}/dashboard.html', path: '/assets/path/{key}.json',\n    blurb: {q(c['lede'])} }};\n  var PATHS = {{}};")
+obj_entry('assets/account-page.js', "genetics: '/genetics/'", f"{key}: '/{key}/'")
+obj_entry('assets/profile-badges.js', 'genetics: false', f'{key}: false')
+obj_entry('assets/profile-badges.js', "genetics: ['#463A52', '#FFD0A1']", f"{key}: ['{c['bg']}', '{c['ac']}']")
+obj_entry('assets/class/class-run.js', "genetics: 'gen'", f"{key}: '{px}'")
+s = load('assets/course/study.js'); m = re.search(r"genetics: 'genetics'", s)
+if m: obj_entry('assets/course/study.js', m.group(0), f"{key}: '{key}'")
+sub('assets/site-chrome.js', '|human-geography|genetics|', f'|human-geography|genetics|{key}|')
+
+# --- colors and covers
+hexes = [('#574A5E', c['ink']), ('#F0EBF2', c['tint']), ('#DDCFE4', c['dink']), ('rgba(190,160,210,0.12)', c['dtint']), ('#463A52', c['bg']), ('#FFD0A1', c['ac'])]
+def paint(s):
+    s = swap(s)
+    for a, b in hexes: s = s.replace(a, b)
+    return s
+for p in ['assets/theme.css', 'assets/home.css', 'assets/class/teach.css', 'assets/class/class.css', 'assets/course/r3-reading.css', 'assets/course/r3.css', 'assets/course/book.css', 'assets/course/reading.css', 'assets/course/hub.css', 'assets/course/path.css', 'assets/course/glossary.css']:
+    out = []
+    for l in load(p).splitlines(True):
+        l2 = re.sub(r'\[data-course="genetics"\](?=[,)][^{]*\{|,\.)', lambda m: m.group(0) + f',[data-course="{key}"]', l) if ':is(' in l else l
+        out.append(l2)
+        if ':is(' in l or 'genetics' not in l or l.lstrip().startswith('/*'): continue
+        rules = re.findall(r'(?:^|(?<=\}))[^{}]*genetics[^{}]*\{[^{}]*\}', l)
+        out += [paint(r).strip('\n') + '\n' for r in rules]
+    edits[p] = ''.join(out)
+
+# shared styles that name each course's classes
+s = load('assets/course/study.css'); edits['assets/course/study.css'] = s.replace(':not(.gen-mark)', f':not(.gen-mark):not(.{px}-mark)').replace(',.gen-mark', f',.gen-mark,.{px}-mark')
+sub('assets/course/tool-studio.css', 'body.ls-on .gen-crumb,', f'body.ls-on .gen-crumb, body.ls-on .{px}-crumb,')
+
+# --- generators
+s = load('worker/src/index.js'); i = s.index('  genetics: ['); j = s.index("  ].join('\\n'),\n", i) + len("  ].join('\\n'),\n")
+rules = ["", f"This student is taking a college {N.lower()} course. Additional guidance:"] + ['- ' + r for r in c['rules']] + ['- Do not state a value that is not in the passages; say it is not in their material instead.', '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.']
+edits['worker/src/index.js'] = s[:j] + f"  {key}: [\n" + ''.join('    ' + q(r) + ',\n' for r in rules) + "  ].join('\\n'),\n" + s[j:]
+line_after('scripts/lib/covers.mjs', r"^  genetics: \{", lambda l: f"  {key}: {{ t1: 'College', t2: '{N}', hand: {q(c['hand'])} }},\n")
+line_after('scripts/lib/r3-inner.mjs', r"^  genetics: \{")
+line_after('scripts/build-from-video.mjs', r"^  genetics: 'Genetics'")
+for f in ['dashboard', 'review', 'search', 'path']: line_after('scripts/lib/app-pages.mjs', rf"^  'genetics/{f}\.html'")
+for p in ['scripts/lib/r3-home.mjs', 'scripts/lib/r3-tools.mjs', 'scripts/lib/videos.mjs']: obj_entry(p, "genetics: 'genetics'", f"{key}: '{key}'")
+obj_entry('scripts/lib/r3-tools.mjs', "genetics: 'Genetics'", f"{key}: '{N}'")
+for p in ['scripts/lib/r3-reading.mjs', 'scripts/lib/videos.mjs']:
+    m = re.search(r"genetics: 'gen(-nav-ref)?'", load(p)); obj_entry(p, m.group(0), f"{key}: '{px}{m.group(1) or ''}'")
+line_after('scripts/vault/rules.mjs', r"^  genetics: 'genetics'")
+s = load('scripts/lib/practice-panel.mjs')
+block_after('scripts/lib/practice-panel.mjs', "  if (key === 'genetics') return {", "  };\n", swap)
+sub('scripts/build-paths.mjs', "c.key === 'genetics' ? buildGenetics(c)", f"c.key === 'genetics' || c.key === '{key}' ? buildCollege(c)") if 'buildGenetics' in load('scripts/build-paths.mjs') else sub('scripts/build-paths.mjs', "? buildCollege(c)", f"|| c.key === '{key}' ? buildCollege(c)")
+s = load('scripts/build-paths.mjs')
+if 'function buildGenetics' in s:
+    a = s.index('function buildGenetics(c) {'); b = s.index('\n}\n', a)
+    f = s[a:b].replace('buildGenetics', 'buildCollege').replace("runBrowser('genetics/assets/gen-curriculum.js').GenCurriculum", "runBrowser(`${c.dir}/assets/${COLLEGE[c.key][0]}-curriculum.js`)[`${COLLEGE[c.key][1]}Curriculum`]")
+    f = f.replace("freeChapters('genetics')", "c.paid ? freeChapters(c.key) : COLLEGE[c.key][2]").replace("'docs/genetics-dependency-map.json'", "`docs/${c.key}-dependency-map.json`").replace("'genetics/assets/frq/index.json'", "`${c.dir}/assets/frq/index.json`").replace("'genetics_progress_v1'", "`${c.storagePrefix}progress_v1`")
+    edits['scripts/build-paths.mjs'] = s[:a] + "// File prefix, browser global, free chapters while the course is unpaid (then premium.js says).\nconst COLLEGE = {\n  genetics: ['gen', 'Gen'],\n};\n" + f + s[b:]
+free = re.search(r"FREE_CHAPTERS = (\[.*?\]);", open(f'scripts/lib/{key}-build.mjs').read()).group(1)
+sub('scripts/build-paths.mjs', "  genetics: ['gen', 'Gen'],\n", f"  genetics: ['gen', 'Gen'],\n  {key}: ['{px}', '{G}', {free}],\n")
+sub('scripts/build-og-images.mjs', "\n];\n// ONLY=", f"\n  {{\n    out: '{key}/assets/og-image.png',\n    badge: 'Free notes',\n    brand: 'LevlPrep',\n    title: {q('College ' + N.lower() + ', ' + c['h1b'].rstrip('.'))},\n    sub: {q(c['lede'])},\n  }},\n];\n// ONLY=")
+line_after('scripts/build-og-tags.mjs', r"if \(file\.startsWith\('genetics/'\)\)")
+for p in ['scripts/build-og-tags.mjs', 'scripts/build-sitemap.mjs', 'scripts/check-console.mjs']:
+    sub(p, "!full.endsWith(join('genetics', 'data'))", f"!full.endsWith(join('genetics', 'data')) && !full.endsWith(join('{key}', 'data'))")
+s = load('scripts/check-site.mjs'); edits['scripts/check-site.mjs'] = s.replace("'genetics/data'", f"'genetics/data', '{key}/data'").replace("'human-geography', 'genetics']", f"'human-geography', 'genetics', '{key}']").replace("rel.startsWith('genetics/')", f"rel.startsWith('genetics/') || rel.startsWith('{key}/')")
+s = load('scripts/build-sitemap.mjs'); edits['scripts/build-sitemap.mjs'] = re.sub(r'\|genetics(?=[\\)|])', f'|genetics|{key}', s)
+sub('scripts/check-overlap.mjs', "'genetics']", f"'genetics', '{key}']")
+line_after('scripts/check-weight.mjs', r"^  \['genetics', GEN_SHELL\]")
+for f in ['index', 'practice', 'exams', 'frq', 'glossary', 'tools']: line_after('scripts/check-weight.mjs', rf"^  \['genetics/{f}\.html'")
+hold = json.load(open('scripts/sitemap-hold.json'))
+homes = json.loads(load('scripts/lib/course-homes.json'), object_pairs_hook=collections.OrderedDict)
+m = json.load(open(f'docs/{key}-dependency-map.json')); n = len(m['chapters'])
+h = json.loads(json.dumps(homes['genetics']), object_pairs_hook=collections.OrderedDict)
+h.update(name=N, short=c['short'], tabname=c['short'], pill=f'{N} · free to start', h1a=f'{N},', h1b=c['h1b'], hand=c['hand'], lede=c['lede'], btn3='', ink=c['ink'], tint=c['tint'], bbg=c['bg'], bac=c['ac'], t2=N, coverhand=c['hand'], tools=[], tools_lede='', hidden=True)
+h['strip'][0] = ['Chapters', str(n), 'in teaching order']; h['start'][1] = c['first']; h['level'][0] = c['ranks'][0]
+h['steps'][1][1] = c['drill']; h['map_h'][0] = f'{n} chapters,'
+h['covers'] = [f'{n} chapters in an order where nothing is used before it is taught: {c["covers"]}', 'Each topic has an interactive lesson, a free notes page and practice problems where every option explains why.']
+if 'units' in h:
+    row = h['units'][0]; h['units'] = []
+    for ch in m['chapters']:
+        k = sum(t['chapter'] == ch['id'] for t in m['topics']); r = list(row); r[0] = f"{ch['n']:02d}" if str(row[0]).startswith('0') else row[0]; r[1] = ch['title']; r[2] = f'{k} topics'; h['units'].append(r)
+homes[key] = h
+raw = load('scripts/lib/course-homes.json')
+new = json.dumps(homes, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else '')
+edits['scripts/lib/course-homes.json'] = new
+for p, s in edits.items(): open(p, 'w', encoding='utf8').write(s)
+print(f'{N}: {len(edits)} files edited.', 'left over from Genetics in the home copy:', re.findall(r'[^"]*(?:cross|pedigree|enetic|Mendel)[^"]*', json.dumps(h, ensure_ascii=False))[:12])

@@ -1,0 +1,497 @@
+/* Biochemistry course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/biochemistry-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed bch-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.bch; docs/biochemistry-spec.md decision 5, provisional), the
+   same values as body[data-course="biochemistry"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/biochemistry-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from bch-math.js), data figures (bch-plot.js), pedigrees
+   (bch-pedigree.js), typed setups and numbers. */
+body.bch{--ctint:#FBF1E2;--cink:#7A4A12;}
+:root[data-theme="dark"] body.bch{--ctint:rgba(230,180,110,0.12);--cink:#F0CD9B;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.bch-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.bch-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.bch-m mtext{font-family:var(--font-body,inherit);}
+.bch-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (bch-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.bch-plot-wrap{overflow-x:auto;max-width:100%;}
+.bch-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.bch-plot text{fill:var(--ink-2,var(--ink));}
+.bch-plot .bch-plot-axlabel,.bch-plot .bch-plot-label{font-weight:800;fill:var(--ink);}
+.bch-plot-grid line{stroke:var(--line);stroke-width:1;}
+.bch-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.bch-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.bch-plot-curve.is-dashed,.bch-plot-line.is-dashed{stroke-dasharray:6 5;}
+.bch-plot-line{stroke-width:1.8;}
+.bch-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.bch-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.bch-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.bch-plot-pt{stroke-width:2;}
+.bch-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.bch-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.bch-plot-bar.is-box{fill-opacity:.12;}
+.bch-plot-bar.is-shaded{fill-opacity:.6;}
+.bch-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.bch-plot .bch-plot-legend .bch-plot-bar{fill-opacity:.5;}
+.bch-plot text.bch-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.bch-plot .s1{stroke:#574A5E;color:#574A5E;} .bch-plot .s2{stroke:#0072B2;color:#0072B2;} .bch-plot .s3{stroke:#009E73;color:#009E73;}
+.bch-plot .s4{stroke:#D55E00;color:#D55E00;} .bch-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.bch-plot .bch-plot-pt.s1:not(.is-open){fill:#574A5E;} .bch-plot .bch-plot-pt.s2:not(.is-open){fill:#0072B2;} .bch-plot .bch-plot-pt.s3:not(.is-open){fill:#009E73;}
+.bch-plot .bch-plot-pt.s4:not(.is-open){fill:#D55E00;} .bch-plot .bch-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.bch-plot text.s1{fill:#574A5E;stroke:none;} .bch-plot text.s2{fill:#0072B2;stroke:none;} .bch-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .bch-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .bch-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .bch-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .bch-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .bch-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .bch-plot .bch-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .bch-plot .bch-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .bch-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .bch-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .bch-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.bch-plot text.s4,.bch-plot text.s5,:root[data-theme="dark"] .bch-plot text.s1,:root[data-theme="dark"] .bch-plot text.s2,:root[data-theme="dark"] .bch-plot text.s3,:root[data-theme="dark"] .bch-plot text.s4,:root[data-theme="dark"] .bch-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.bch-expr{display:grid;gap:6px;}
+.bch-expr label{font:800 14px var(--font-ui);}
+.bch-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bch-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.bch-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.bch-expr-lhs{font-size:18px;white-space:nowrap;}
+.bch-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.bch-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.bch-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --bch-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --bch-o2-fill:#F6D2BD;
+  --bch-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --bch-deo2-fill:#C3DDF0;
+  --bch-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --bch-symp-fill:#F1DAE7;
+  --bch-para:#009E73;      /* parasympathetic: bluish green */
+  --bch-para-fill:#C4E8DC;
+  --bch-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --bch-aff-fill:#F8E3B8;
+  --bch-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --bch-eff-fill:#D2EAF8;
+  --bch-hi:#8E3B2E;        /* the high side of a gradient */
+  --bch-hi-fill:#EFD5CF;
+  --bch-lo:#5B6B8C;        /* the low side */
+  --bch-lo-fill:#E1E6F0;
+  --bch-memb:#6B5E3C;      /* membranes */
+  --bch-shape:#5D6B69;     /* neutral structure */
+  --bch-shape-fill:#EEF2F1;
+  --bch-causes:#1F2A28;    /* "causes" arrows */
+  --bch-flows:#1F2A28;     /* "flows to" arrows */
+  --bch-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --bch-o2:#FF9A5C;  --bch-o2-fill:rgba(213,94,0,0.28);
+  --bch-deo2:#6CB8EC; --bch-deo2-fill:rgba(0,114,178,0.30);
+  --bch-symp:#E7A5CA; --bch-symp-fill:rgba(204,121,167,0.26);
+  --bch-para:#4FD1AA; --bch-para-fill:rgba(0,158,115,0.26);
+  --bch-aff:#F3C04F;  --bch-aff-fill:rgba(230,159,0,0.26);
+  --bch-eff:#8FD0F5;  --bch-eff-fill:rgba(86,180,233,0.24);
+  --bch-hi:#F0A08F;   --bch-hi-fill:rgba(142,59,46,0.34);
+  --bch-lo:#AEBBD6;   --bch-lo-fill:rgba(91,107,140,0.30);
+  --bch-memb:#D8C58F;
+  --bch-shape:#B7C4C1; --bch-shape-fill:rgba(183,196,193,0.10);
+  --bch-causes:#E6EEEC; --bch-flows:#E6EEEC;
+  --bch-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.bch-fig svg, svg.bch-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.bch-stim-html svg{max-width:100%;height:auto;}
+.bch-fig .shape{fill:var(--bch-shape-fill);stroke:var(--bch-shape);stroke-width:2;}
+.bch-fig .o2{fill:var(--bch-o2-fill);stroke:var(--bch-o2);stroke-width:2;}
+.bch-fig .deo2{fill:var(--bch-deo2-fill);stroke:var(--bch-deo2);stroke-width:2;}
+.bch-fig .symp{fill:var(--bch-symp-fill);stroke:var(--bch-symp);stroke-width:2;}
+.bch-fig .para{fill:var(--bch-para-fill);stroke:var(--bch-para);stroke-width:2;}
+.bch-fig .aff{fill:var(--bch-aff-fill);stroke:var(--bch-aff);stroke-width:2;}
+.bch-fig .eff{fill:var(--bch-eff-fill);stroke:var(--bch-eff);stroke-width:2;}
+.bch-fig .hi{fill:var(--bch-hi-fill);stroke:var(--bch-hi);stroke-width:2;}
+.bch-fig .lo{fill:var(--bch-lo-fill);stroke:var(--bch-lo);stroke-width:2;}
+.bch-fig .memb{fill:none;stroke:var(--bch-memb);stroke-width:3;}
+.bch-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.bch-fig .line{fill:none !important;}
+.bch-fig .o2.line{stroke:var(--bch-o2);} .bch-fig .deo2.line{stroke:var(--bch-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   bch-core.js, so an author only writes class="causes" or class="flows". */
+.bch-fig .causes{fill:none;stroke:var(--bch-causes);stroke-width:2.5;marker-end:url(#bch-head-causes);}
+.bch-fig .flows{fill:none;stroke:var(--bch-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#bch-head-flows);}
+.bch-fig .o2.flows{stroke:var(--bch-o2);} .bch-fig .deo2.flows{stroke:var(--bch-deo2);}
+.bch-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.bch-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.bch-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#bch-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.bch-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.bch-crumb a{color:var(--muted);text-decoration:none;}
+.bch-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.bch-hero{padding-top:22px;}
+.bch-hero h1{max-width:24ch;}
+.bch-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.bch-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.bch-tag:hover{text-decoration:underline;}
+.bch-part{margin:0 0 30px;max-width:760px;}
+.bch-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.bch-part p,.bch-prose p,.bch-prose li{font-weight:600;line-height:1.7;}
+.bch-hint{color:var(--muted);font-size:14px;}
+.bch-small{color:var(--muted);font:700 14px var(--font-ui);}
+.bch-unbuilt{color:var(--muted);}
+.bch-links{margin:0;padding-left:20px;}
+.bch-links li{margin:4px 0;}
+.bch-plain{margin:6px 0 14px;padding-left:20px;}
+.bch-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.bch-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.bch-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.bch-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.bch-chain .bch-arrow{color:var(--cink);font-weight:900;}
+.bch-chain .bch-cause{font-weight:700;}
+.bch-ideas{margin:0;padding-left:20px;}.bch-ideas li{margin:0 0 10px;}
+.bch-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.bch-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.bch-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.bch-wrong b{color:var(--bad-text, #B3261E);}
+.bch-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.bch-figure{margin:18px 0 24px;}
+.bch-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.bch-credit{display:block;font-size:12px;margin-top:3px;}
+.bch-figimg{position:relative;display:inline-block;max-width:100%;}
+.bch-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .bch-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .bch-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.bch-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.bch-mask span{position:absolute;left:-9999px;}
+.bch-labels-hidden .bch-mask{background:var(--bch-mask);outline:2px solid var(--cink);cursor:pointer;}
+.bch-labels-hidden .bch-mask:focus-visible{outline:3px solid var(--accent);}
+.bch-labels-hidden .bch-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.bch-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.bch-prose{max-width:760px;}
+.bch-prose h2{font-size:26px;margin:34px 0 10px;}
+.bch-prose h3{font-size:18px;margin:24px 0 8px;}
+.bch-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.bch-prose table.compare th,.bch-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.bch-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.bch-prose table.compare tbody th{font-weight:800;}
+.bch-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.bch-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.bch-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.bch-preview{border:2px dashed var(--cink);}
+.bch-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.bch-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.bch-foot{padding:26px 0 40px;}
+.bch-gate{margin:0 0 18px;}.bch-gate .premium-card{margin:0;}.bch-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.bch-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.bch-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.bch-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; bch-lesson.js adds .bch-stepped (one part a step). */
+.bch-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.bch-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.bch-ls-main{min-width:0;}
+.bch-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.bch-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.bch-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.bch-ls-links a:hover,.bch-ls-chips a:hover{color:var(--cink);}
+.bch-ls-prog{display:flex;align-items:center;gap:12px;}
+.bch-ls-prog[hidden]{display:none;}
+.bch-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.bch-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.bch-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.bch-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.bch-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.bch-ls-steps a:hover{background:var(--hover-tint);}
+.bch-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.bch-ls-steps .done a{color:var(--ink);}
+.bch-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.bch-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.bch-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.bch-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.bch-ls-hint:empty{display:none;}
+.bch-ls-hint + .bch-ls-go{margin-left:0;}
+.bch-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.bch-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.bch-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.bch-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.bch-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.bch-ls-hero .eyebrow{color:var(--cink);}
+.bch-ls-hero .bch-tag{background:var(--white);}
+.bch-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.bch-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.bch-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.bch-ls [id],.bch-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.bch-ls [id],.bch-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.bch-stepped .bch-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.bch-ls-card .bch-part{max-width:72ch;}
+.bch-ls-card #figure{max-width:none;}
+.bch-stepped .bch-step{display:none;flex:1;margin:0;}
+.bch-stepped .bch-step.is-on{display:block;}
+.bch-step .bch-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.bch-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.bch-step h2:focus{outline:none;}
+.bch-step-body > :first-child{margin-top:0;}
+.bch-step-body > :last-child{margin-bottom:0;}
+.bch-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.bch-ls-actions[hidden],.bch-ls-actions [hidden]{display:none;}
+.bch-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.bch-ls-back:hover{color:var(--ink);}
+.bch-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.bch-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.bch-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.bch-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.bch-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.bch-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.bch-ls-chips a,.bch-ls-chips .bch-unbuilt,.bch-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.bch-ls-chips details{display:contents;}
+.bch-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.bch-stepped .bch-step.is-on{animation:bch-step-in .25s ease both;}}
+@keyframes bch-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .bch-ls{display:block;}
+  .bch-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .bch-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .bch-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .bch-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .bch-stepped .bch-ls-steps .t{display:none;}
+  .bch-stepped .bch-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.bch-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.bch-stepped .bch-step{display:block;margin:0 0 28px;}.bch-ls-prog,.bch-ls-actions{display:none;}.bch-stepped .bch-ls-steps .t{display:inline;}}
+@media print{.bch-ls{display:block;}.bch-ls-rail,.bch-ls-actions{display:none !important;}.bch-stepped .bch-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (bch-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.bch-qs{display:grid;gap:14px;}
+.bch-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.bch-q-stem{margin:0 0 10px;font-weight:700;}
+.bch-q-n{color:var(--cink);font-weight:900;}
+.bch-opts{margin:0;padding-left:20px;}
+.bch-opt-btns{display:grid;gap:8px;}
+.bch-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.bch-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.bch-opt[aria-disabled="true"]{cursor:default;}
+.bch-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.bch-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.bch-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.bch-opt .bch-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.bch-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.bch-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.bch-q-feedback .bch-verdict{font-weight:900;}
+.bch-q-feedback .ok{color:var(--good-text, #1B7B5B);} .bch-q-feedback .no{color:var(--bad-text, #B3261E);}
+.bch-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.bch-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.bch-order li.pos-ok{border-color:var(--good, #1B7B5B);} .bch-order li.pos-no{border-color:var(--bad, #B3261E);}
+.bch-order .bch-order-text{flex:1;font-weight:700;}
+.bch-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.bch-predict{width:100%;border-collapse:collapse;}
+.bch-predict th,.bch-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.bch-predict .bch-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.bch-predict .bch-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.bch-predict .bch-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.bch-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .bch-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.bch-predict .bch-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.bch-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .bch-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.bch-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.bch-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.bch-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.bch-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.bch-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.bch-filter input,.bch-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .bch-part h2{font-size:20px;}
+}
+@media print{
+  .bch-toggle-labels,.bch-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .bch-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.bch .table-wrap table.compare{display:table;overflow:visible;}
+.bch-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.bch-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bch-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.bch-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (bch-book.js), so nothing on screen moves. */
+#bch-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.bch-opt,.bch-ls-go,.bch-ls-back,.bk-btn,.bch-check,.bch-dir button,.bch-order button,.bch-num input{min-height:44px;}
+.bch-order button{min-width:44px;}
+.bch-foot .report-btn,.bch-report-page .report-btn{min-height:44px;}
+.bch-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.bch-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.bch-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.bch-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.bch-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.bch-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.bch-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.bch-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.bch-mark.ok::before{content:"\2713  ";}.bch-mark.no::before{content:"\2715  ";}
+.bch-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.bch-predict .bch-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.bch-predict .bch-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.bch-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.bch-set>*,.bch-qs>*{min-width:0;}
+.bch-qs{grid-template-columns:minmax(0,1fr);}
+.bch-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.bch-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.bch-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.bch-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.bch-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.bch-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.bch-data th,table.bch-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.bch-data thead th{background:var(--ctint);color:var(--cink);}
+table.bch-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/biochemistry-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--bch-s1:#0072B2;--bch-s2:#D55E00;--bch-s3:#009E73;--bch-s4:#CC79A7;--bch-s5:#5E5E5E;}
+:root[data-theme="dark"]{--bch-s1:#6CB8EC;--bch-s2:#FF9A5C;--bch-s3:#4FD1AA;--bch-s4:#E7A5CA;--bch-s5:#C9C9C9;}
+.bch-chart{margin:4px 0;}
+.bch-svg{width:100%;max-width:560px;height:auto;display:block;}
+.bch-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.bch-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.bch-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.bch-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.bch-svg .series{fill:none;stroke-width:2.5;}
+.bch-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.bch-svg .s1{stroke:var(--bch-s1);} .bch-svg .s2{stroke:var(--bch-s2);} .bch-svg .s3{stroke:var(--bch-s3);} .bch-svg .s4{stroke:var(--bch-s4);} .bch-svg .s5{stroke:var(--bch-s5);} .bch-svg .series.s5{stroke-dasharray:7 4;}
+.bch-svg .pt.s1,.bch-svg .bar.s1{fill:var(--bch-s1);} .bch-svg .pt.s2,.bch-svg .bar.s2{fill:var(--bch-s2);} .bch-svg .pt.s3,.bch-svg .bar.s3{fill:var(--bch-s3);} .bch-svg .pt.s4,.bch-svg .bar.s4{fill:var(--bch-s4);} .bch-svg .pt.s5,.bch-svg .bar.s5{fill:var(--bch-s5);}
+.bch-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.bch-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.bch-legend .s1 i{background:var(--bch-s1);} .bch-legend .s2 i{background:var(--bch-s2);} .bch-legend .s3 i{background:var(--bch-s3);} .bch-legend .s4 i{background:var(--bch-s4);} .bch-legend .s5 i{background:var(--bch-s5);}
+.bch-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.bch-num{display:flex;flex-direction:column;gap:6px;}
+.bch-num label{font:800 14px var(--font-ui);}
+.bch-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bch-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.bch-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bch-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.bch-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.bch-num input.bch-num-u{width:10ch;}
+.bch-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.bch-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.bch-num-parts li{display:flex;align-items:center;gap:6px;}
+.bch-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.bch-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in bch-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.bch-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.bch-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.bch-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.bch-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bch-cl-slot .bch-mark{margin-left:0;}
+.bch-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.bch-cl-write label{font:800 14px var(--font-ui);}
+.bch-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in biochemistry/glossary.html (build-biochemistry.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.bch-sheet-head h1{margin:6px 0 10px;}
+.bch-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.bch-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.bch-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.bch-sheet-topic h2 span{color:var(--cink);}
+.bch-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.bch-sheet-chain{color:var(--muted);}
+.bch-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.bch-sheet-terms dt{display:inline;font-weight:900;}
+.bch-sheet-terms dt::after{content:": ";}
+.bch-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.bch{background:#fff;color:#000;}
+  .bch-foot .privacy-link,.bch-crumb,.bch-nav-ref .btn-press,.report-btn{display:none !important;}
+  .bch-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .bch-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .bch-sheet-head h1{font-size:16pt;}
+  .bch-set{border-color:#999;}
+}
+@media (max-width:560px){.bch-sheet-grid{grid-template-columns:minmax(0,1fr);}.bch-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-biochemistry.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.bch-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.bch-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.bch-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.bch-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.bch-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/bch-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.bch-ped{margin:10px 0 4px;}
+.bch-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.bch-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bch-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.bch-ped-off,.bch-ped-on,.bch-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.bch-ped-line{fill:none;}
+.bch-ped-off{fill:var(--white,#fff);}
+.bch-ped-on,.bch-ped-mark{fill:var(--cink);}
+.bch-ped-mark{stroke:var(--ink);stroke-width:2;}
+.bch-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.bch-ped-svg .bch-ped-bch{font-weight:900;font-size:15px;fill:var(--cink);}
+.bch-ped-svg .bch-ped-label{font-weight:600;font-style:italic;}
+.bch-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.bch-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.bch-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.bch-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.bch-stim-src{margin:6px 0 0;}

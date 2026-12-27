@@ -436,6 +436,25 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['biochemistry'] = [
+  // The Biochemistry shell: the recipes, the expression parser and the grader every question page loads.
+  'biochemistry/index.html',
+  'biochemistry/learn.html',
+  'biochemistry/search.html',
+  'biochemistry/tools.html',
+  'biochemistry/dashboard.html',
+  'biochemistry/manifest.json',
+  'biochemistry/assets/bch.css',
+  'biochemistry/assets/bch-curriculum.js',
+  'biochemistry/assets/bch-core.js',
+  'biochemistry/assets/bch-math.js',
+  'biochemistry/assets/bch-calc.js',
+  'biochemistry/assets/bch-expr.js',
+  'biochemistry/assets/bch-grade.js',
+  'biochemistry/assets/bch-questions.js',
+  'biochemistry/assets/bch-nav.js',
+  'biochemistry/assets/glossary.json',
+];
 COURSE_URLS['precalculus'] = [
   // The AP® Precalculus shell (key apprecalc, folder precalculus), as Calculus AB:
   // the parser and the math renderer every question page loads.

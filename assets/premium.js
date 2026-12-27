@@ -756,6 +756,7 @@
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
     { key: 'genetics', path: '/genetics/' },
+    { key: 'biochemistry', path: '/biochemistry/' },
   ];
   // courses:end
 

@@ -51,6 +51,7 @@
     { key: 'apmicro', dir: 'microeconomics' },
     { key: 'aphug', dir: 'human-geography' },
     { key: 'genetics', dir: 'genetics' },
+    { key: 'biochemistry', dir: 'biochemistry' },
   ];
   // courses:end
   function courseKey(){
@@ -217,6 +218,14 @@
       .catch(function(){ return []; });
   }
 
+  // Biochemistry's, the same way (scripts/build-biochemistry.mjs).
+  function bchPages(){
+    return fetch('/biochemistry/assets/notes-index.json')
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(list){ return list.length ? list.concat([{ file: '/biochemistry/glossary.html', title: 'Glossary', data: '/biochemistry/assets/glossary.json' }]) : list; })
+      .catch(function(){ return []; });
+  }
+
   function resolvePages(){
     var k = courseKey();
     if(k === 'ochem') return ochemPages();
@@ -234,6 +243,7 @@
     if(k === 'apmicro') return micPages();
     if(k === 'aphug') return hugPages();
     if(k === 'genetics') return genPages();
+    if(k === 'biochemistry') return bchPages();
     return Promise.resolve(NREMT_PAGES);
   }
 
@@ -255,6 +265,7 @@
     if(k === 'apmicro') return '<a href="/microeconomics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'aphug') return '<a href="/human-geography/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'genetics') return '<a href="/genetics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'biochemistry') return '<a href="/biochemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     return '<a href="/nremt/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
   }
 
@@ -1223,6 +1234,12 @@
       'When do I multiply probabilities and when do I add them?',
       'What does a test cross tell me?',
       'How do I read a chi-square result against the critical value?'
+    ],
+    biochemistry: [
+      'How do I use the Henderson-Hasselbalch equation?',
+      'What does Km tell me about an enzyme?',
+      'How do I tell competitive from mixed inhibition?',
+      'Why is the actual free energy different from the standard one?'
     ]
   };
 
@@ -1242,6 +1259,7 @@
     apmicro: 'Ask me anything from this course: every published Microeconomics notes page and the glossary are indexed. I can define a term, walk a graph through its shift or its areas, or point you at the page it came from.',
     aphug: 'Ask me anything from this course: every published Human Geography notes page and the glossary are indexed. I can define a term, apply a model to a real place, or point you at the page it came from.',
     genetics: 'Ask me anything from this course: every published Genetics notes page and the glossary are indexed. I can define a term, work a cross or a probability step by step, or point you at the page it came from.',
+    biochemistry: 'Ask me anything from this course: every published Biochemistry notes page and the glossary are indexed. I can define a term, explain a pathway or a calculation step by step, or point you at the page it came from.',
     apprecalc: 'Ask me anything from this course: every published Precalculus notes page and the glossary are indexed. I can define a term, work through a function step by step, or point you at the page it came from.'
   };
 

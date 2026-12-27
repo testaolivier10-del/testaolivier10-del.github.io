@@ -131,6 +131,17 @@ export function panelConfig(key) {
     exam: '50 questions from every chapter, timed at 108 seconds a question',
     frqN: countOf('genetics', 'frq/index.json', d => d),
   };
+  if (key === 'biochemistry') return {
+    course: 'biochemistry', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'biochemistry', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'biochemistry_prefs_v1', cards: 'biochemistry_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'BchFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('biochemistry', 'frq/index.json', d => d),
+  };
   /* The flashcard domains are the deck's own (nremt/assets/flashcards.json "domains"). */
   if (key === 'nremt') return {
     course: 'nremt', family: 'nremt', explained: 'every option explained', note: 'The study notes stay open.', dir: 'nremt',

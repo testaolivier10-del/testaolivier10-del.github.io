@@ -53,6 +53,7 @@
     { key: 'apmicro', dir: 'microeconomics' },
     { key: 'aphug', dir: 'human-geography' },
     { key: 'genetics', dir: 'genetics' },
+    { key: 'biochemistry', dir: 'biochemistry' },
   ];
   // courses:end
 

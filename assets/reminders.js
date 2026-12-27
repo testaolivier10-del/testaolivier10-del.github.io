@@ -85,6 +85,7 @@
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', storagePrefix: 'apmicro_' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', storagePrefix: 'aphug_' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/', storagePrefix: 'genetics_' },
+    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', storagePrefix: 'biochemistry_' },
   ];
   // courses:end
 

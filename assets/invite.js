@@ -41,6 +41,7 @@
     { key: 'apmicro', path: '/microeconomics/', productName: 'AP® Microeconomics' },
     { key: 'aphug', path: '/human-geography/', productName: 'AP® Human Geography' },
     { key: 'genetics', path: '/genetics/', productName: 'Genetics' },
+    { key: 'biochemistry', path: '/biochemistry/', productName: 'Biochemistry' },
   ];
   // courses:end
 

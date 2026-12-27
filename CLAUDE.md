@@ -146,6 +146,11 @@ database that day as Supabase migration `2026_12e_genetics` (its header still re
 migration's does). Premium on sale since 2026-12-16 (spec section 8: Polar products, Worker setting and the flag all done). Out of the sitemap (`scripts/sitemap-hold.json`).
 Topic 8.5 `phage-genetics` is not written: see `docs/genetics-needs-author.md`.
 
+## Biochemistry, Microbiology, Cell and Molecular Biology (college, started 2026-12-27)
+
+`docs/college-bio-courses.md` is the status file for all three (owner brief, how a course is forked and registered, next
+steps); read it first. Biochemistry: `docs/biochemistry-spec.md`. Hidden and unpaid; nothing goes live without the owner's word.
+
 ## AI FRQ grader (AP® courses)
 
 `docs/frq-grader.md` is the status file (owner decisions, design, setup, eval and launch rule). Worker:

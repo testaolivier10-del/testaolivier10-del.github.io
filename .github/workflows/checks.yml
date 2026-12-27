@@ -274,6 +274,16 @@ jobs:
         run: node scripts/build-genetics.mjs --check
       - name: the Genetics content follows its rules
         run: node scripts/check-genetics-content.mjs --check
+      # Biochemistry, the same three checks (docs/biochemistry-architecture.md): the
+      # ordering rule, the generated pages against biochemistry/data, and the
+      # authored data against its rules (keys recomputed by GenCalc, pedigrees
+      # checked and drawn by GenPedigree). Only published chapters fail.
+      - name: the Biochemistry course uses no concept before it is taught
+        run: node scripts/check-biochemistry-map.mjs --check
+      - name: the Biochemistry pages match their data
+        run: node scripts/build-biochemistry.mjs --check
+      - name: the Biochemistry content follows its rules
+        run: node scripts/check-biochemistry-content.mjs --check
       # The ochem homepage lists the chapters twice (the path of nodes and the
       # JSON-LD syllabus). Both are generated from curriculum.js; a stale copy
       # would show a reader, and a search engine, the wrong course.

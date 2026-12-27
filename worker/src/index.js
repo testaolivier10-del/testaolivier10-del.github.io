@@ -260,6 +260,16 @@ const COURSE_RULES = {
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
+  biochemistry: [
+    '',
+    'This student is taking a college biochemistry course. Additional guidance:',
+    '- Work a calculation step by step with units, and say whether a free energy is standard (delta G prime naught) or actual (delta G).',
+    '- In a buffer problem, let strong acid or base react in moles first, then use the Henderson-Hasselbalch equation, and check the direction against the pKa.',
+    '- For a pathway, name the enzyme, the substrate and the product, and say where electrons, carbons and phosphate go. Say which steps are regulated and by what.',
+    '- Do not give medical, diet or drug advice about a real person; explain the concept and suggest a doctor or pharmacist.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
 };
 
 function systemPrompt(course){

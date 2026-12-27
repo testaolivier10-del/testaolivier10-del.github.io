@@ -47,6 +47,7 @@
     { storagePrefix: 'apmicro_' },
     { storagePrefix: 'aphug_' },
     { storagePrefix: 'genetics_' },
+    { storagePrefix: 'biochemistry_' },
   ];
   // courses:end
   var PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }));

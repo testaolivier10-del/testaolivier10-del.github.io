@@ -656,6 +656,7 @@ const SHELL_BUDGETS = [
      GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
      gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
   ['genetics', GEN_SHELL],
+  ['biochemistry', GEN_SHELL],
 ];
 
 /* One entry per page whose weight is worth defending, which is not the same as
@@ -1018,11 +1019,17 @@ const BUDGETS = [
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
   ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['biochemistry/index.html', 8.5], // as environmental-science/index.html
   ['genetics/practice.html', 3.8],
+  ['biochemistry/practice.html', 3.8],
   ['genetics/exams.html', 3],
+  ['biochemistry/exams.html', 3],
   ['genetics/frq.html', 3],
+  ['biochemistry/frq.html', 3],
   ['genetics/glossary.html', 30],
+  ['biochemistry/glossary.html', 30],
   ['genetics/tools.html', 5],
+  ['biochemistry/tools.html', 5],
 
   // The privacy policy: the page that has to load well for somebody who has
   // not decided yet whether to trust the site.

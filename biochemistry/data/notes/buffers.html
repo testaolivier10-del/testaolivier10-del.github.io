@@ -1,0 +1,79 @@
+<p>Pour 4 mmol of strong acid into a liter of pure water and the pH drops from 7 to 2.4. Pour the same amount into a liter of 100 mM phosphate at pH 6.86 and it drops by 0.07. Most proteins work only in a narrow range of pH, so cells, blood and test tubes all depend on that difference.</p>
+
+<h2>A buffer holds both partners</h2>
+<p>A <b>buffer</b> is a solution with useful amounts of a weak acid (HA) and its conjugate base (A<sup>-</sup>). Each partner has a job.</p>
+<ul>
+<li><b>Acid is added.</b> The new protons join A<sup>-</sup> and make HA. Few of them stay free.</li>
+<li><b>Base is added.</b> HA gives up protons to neutralize it and becomes A<sup>-</sup>.</li>
+</ul>
+<p>In both cases a big change in free protons is traded for a small change in the ratio of A<sup>-</sup> to HA. A strong acid cannot do this, because its conjugate base will not take protons back.</p>
+
+<h2>The equation that links ratio and pH</h2>
+<p>The <b>Henderson-Hasselbalch equation</b> is the definition of <i>K</i><sub>a</sub> with logs taken on both sides:</p>
+<p>$$pH = pK_a + \log\frac{[A^-]}{[HA]}$$</p>
+<p>Base goes on top. Two facts follow at once. When the two forms are equal, the log of 1 is 0 and pH equals p<i>K</i><sub>a</sub>. And each tenfold change in the ratio moves the pH by one unit.</p>
+<table class="compare">
+<thead><tr><th>pH compared with p<i>K</i><sub>a</sub></th><th>[A<sup>-</sup>] : [HA]</th><th>Share in the base form</th></tr></thead>
+<tbody>
+<tr><th>2 below</th><td>1 : 100</td><td>1%</td></tr>
+<tr><th>1 below</th><td>1 : 10</td><td>9%</td></tr>
+<tr><th>Equal</th><td>1 : 1</td><td>50%</td></tr>
+<tr><th>1 above</th><td>10 : 1</td><td>91%</td></tr>
+<tr><th>2 above</th><td>100 : 1</td><td>99%</td></tr>
+</tbody>
+</table>
+<figure id="fig-ratio-curve" data-fig="buffers-ratio-curve"><figcaption>Each unit of pH changes the ratio tenfold. In the shaded band there is plenty of both forms.</figcaption></figure>
+<p>The table also gives you a check for every answer. More base form than acid form means a pH above the p<i>K</i><sub>a</sub>. If your number points the other way, the ratio is upside down.</p>
+<div class="worked">
+<p><b>Worked problem: from amounts to pH.</b> You mix 40 mL of 0.15 M sodium lactate with 10 mL of 0.20 M lactic acid (p<i>K</i><sub>a</sub> 3.86). What is the pH?</p>
+<p><b>1. Find the amount of each form.</b> Lactate: 40 × 0.15 = 6.0 mmol. Lactic acid: 10 × 0.20 = 2.0 mmol.</p>
+<p><b>2. Put base over acid.</b> Both are in the same 50 mL, so the volume cancels and the ratio is $\frac{6.0}{2.0} = 3.0$.</p>
+<p><b>3. Use the equation.</b> $pH = 3.86 + \log 3.0 = 3.86 + 0.48 = 4.34$.</p>
+<p><b>4. Check the direction.</b> There is more base form, and 4.34 is above 3.86. Good.</p>
+</div>
+
+<h2>Adding strong acid or base</h2>
+<p>Do this in two steps, always in the same order. First let the strong acid or base react completely, in mmol. Then use the equation on what is left.</p>
+<div class="worked">
+<p><b>Worked problem: a buffer takes a hit.</b> One liter of buffer holds 60 mmol of MES in the base form and 40 mmol in the acid form (p<i>K</i><sub>a</sub> 6.10). You add 10 mmol of HCl. How far does the pH move?</p>
+<p><b>1. Before.</b> $pH = 6.10 + \log\frac{60}{40} = 6.28$.</p>
+<p><b>2. React.</b> The acid turns 10 mmol of base form into acid form: 60 − 10 = 50 and 40 + 10 = 50.</p>
+<p><b>3. After.</b> $pH = 6.10 + \log\frac{50}{50} = 6.10$.</p>
+<p><b>4. Compare.</b> The pH fell by 0.18. In pure water the same acid would give pH 2.</p>
+</div>
+<p>The slip to avoid is changing only one of the two numbers. Every mmol that leaves one form arrives in the other.</p>
+
+<h2>Range and capacity are different things</h2>
+<p>The <b>buffering region</b> is the range of pH where a buffer works well: about one unit on either side of the p<i>K</i><sub>a</sub>. Outside it, one of the two forms is nearly gone.</p>
+<p><b>Buffer capacity</b> is how much acid or base the buffer can take. It depends on the total concentration, and it is greatest when pH equals p<i>K</i><sub>a</sub>. Two buffers can share the same pH and have very different capacities.</p>
+<table class="compare">
+<thead><tr><th>Change</th><th>pH</th><th>Capacity</th></tr></thead>
+<tbody>
+<tr><th>Change the ratio of the two forms</th><td>Changes</td><td>Falls as you move away from 1 : 1</td></tr>
+<tr><th>Dilute with water</th><td>Barely changes</td><td>Falls</td></tr>
+<tr><th>Use twice the concentration, same ratio</th><td>Barely changes</td><td>Doubles</td></tr>
+</tbody>
+</table>
+<p>If you know which way the pH will be pushed, lean the other way. A reaction that makes acid needs plenty of base form, so a p<i>K</i><sub>a</sub> a little below the working pH helps.</p>
+
+<h2>Choosing a buffer in the lab</h2>
+<p>Start with p<i>K</i><sub>a</sub>. Common choices near 25 °C are acetate (4.76), MES (6.10), phosphate (6.86), HEPES (7.50) and Tris (8.07). Then check two things:</p>
+<ul>
+<li><b>Temperature.</b> The p<i>K</i><sub>a</sub> of Tris falls by about 0.028 for each degree of warming. A Tris buffer set to pH 8.0 at room temperature is well above 8.5 in a cold room. Set the pH at the temperature you will use.</li>
+<li><b>Salt and concentration.</b> Tables do not always agree, because p<i>K</i><sub>a</sub> depends on the salt in the solution. For phosphate you will see 6.86 for typical lab buffers and about 7.2 for very dilute ones. Use the value your course gives.</li>
+</ul>
+
+<h2>Blood: a buffer with two exits</h2>
+<p>The main buffer of blood plasma is the <b>bicarbonate buffer</b>. Dissolved CO<sub>2</sub> reacts with water to give a proton and bicarbonate, so CO<sub>2</sub> plays the part of the acid:</p>
+<p>$$pH = 6.1 + \log\frac{[HCO_3^-]}{0.03 \times P_{CO_2}}$$</p>
+<p>Bicarbonate is in mM and the CO<sub>2</sub> pressure is in mmHg. With typical values, 24 mM and 40 mmHg, the ratio is 20 and the pH is 7.40.</p>
+<p>That should look strange. The p<i>K</i><sub>a</sub> is 1.3 units below the pH, outside the usual region. It works because the system is open. In a closed flask, added acid would build up as CO<sub>2</sub>. In the body the lungs breathe it out, and the kidneys can add or remove bicarbonate. Both numbers in the ratio can be corrected.</p>
+<p>So blood that is too acidic can come from either side: too much CO<sub>2</sub> (the lungs are not clearing it) or too little bicarbonate (it was lost, or used up by another acid).</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio upside down.</b> Base over acid, then check the direction.</li>
+<li><b>Mixing volumes and forgetting them.</b> Work in mmol, not in the concentrations on the bottles.</li>
+<li><b>Using the pressure of CO<sub>2</sub> as a concentration.</b> Multiply by 0.03 first.</li>
+<li><b>Using the equation after one form has run out.</b> If more strong acid is added than there is A<sup>-</sup>, the equation no longer applies.</li>
+</ul>

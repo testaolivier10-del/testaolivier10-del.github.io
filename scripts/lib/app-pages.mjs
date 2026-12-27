@@ -54,8 +54,11 @@ export const APP_STATE_PAGES = [
   'human-geography/review.html',
   'human-geography/search.html',
   'genetics/dashboard.html',
+  'biochemistry/dashboard.html',
   'genetics/review.html',
+  'biochemistry/review.html',
   'genetics/search.html',
+  'biochemistry/search.html',
   // The guided study path (docs/guided-path.md): one per course, the student's own path.
   'nremt/path.html',
   'ochem/path.html',
@@ -73,6 +76,7 @@ export const APP_STATE_PAGES = [
   'microeconomics/path.html',
   'human-geography/path.html',
   'genetics/path.html',
+  'biochemistry/path.html',
 ];
 
 export const NOINDEX = '<meta name="robots" content="noindex, follow">';

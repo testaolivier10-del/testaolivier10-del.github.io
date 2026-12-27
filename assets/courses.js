@@ -165,6 +165,12 @@
       path: '/genetics/', dir: 'genetics', storagePrefix: 'genetics_', rankLabel: 'Genetics rank',
       searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'live', order: 16,
     },
+    {
+      // A college course on the Genetics engine (docs/biochemistry-spec.md). Hidden, and unpaid until its launch.
+      key: 'biochemistry', short: 'Biochem', name: 'Biochemistry', productName: 'Biochemistry',
+      path: '/biochemistry/', dir: 'biochemistry', storagePrefix: 'biochemistry_', rankLabel: 'Biochemistry rank',
+      searchLabel: 'Biochemistry', aliases: ['biochem', 'bch'], paid: false, status: 'hidden', order: 17,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

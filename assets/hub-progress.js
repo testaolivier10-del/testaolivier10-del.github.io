@@ -250,6 +250,16 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/biochemistry-spec.md).
+    biochemistry: [
+      { min: 1, title: 'Proton Counter' },
+      { min: 3, title: 'Buffer Maker' },
+      { min: 6, title: 'Protein Folder' },
+      { min: 10, title: 'Enzyme Timer' },
+      { min: 15, title: 'Pathway Tracer' },
+      { min: 20, title: 'Metabolism Mapper' },
+      { min: 30, title: 'Biochemistry Legend' },
+    ],
   };
 
   // Each course names its ranks differently, so a rank shown on its own says
@@ -272,6 +282,7 @@
     { key: 'apmicro', rankLabel: 'Microeconomics rank' },
     { key: 'aphug', rankLabel: 'Human Geography rank' },
     { key: 'genetics', rankLabel: 'Genetics rank' },
+    { key: 'biochemistry', rankLabel: 'Biochemistry rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };
