@@ -1,6 +1,6 @@
 # Biochemistry Chapter 4, Studying proteins: author's own check (2026-12-27)
 
-5 topics, 90 questions (18 each), 9 figures, 38 concepts, 2 written problems (9 and 8 points). All pass the content and map checks.
+5 topics, 90 questions (18 each), 10 figures, 38 concepts, 2 written problems (9 and 8 points). All pass the content and map checks.
 Every calculated key was recomputed in plain Python without the course calculator. Each figure was looked at as a PNG.
 
 | Topic | Items | In sets | Figures |
