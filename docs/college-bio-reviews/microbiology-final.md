@@ -11,12 +11,7 @@ Essential Biochemistry problem 48 on Vaia (TB resistance, same classic method), 
 sucrose; replica plating), Arizona ELISA, Southampton test quiz, NSTA bioreactors, College of the Canyons plate counts, OUP meningitis case.
 
 **Never searched by anyone:**
-- Data sets, Chapters 8 to 14 (set numbers; the 52 of Chapters 1, 2, 5, 6 and 7 are done, see section 4): selective-toxicity 1/2/3/4; cell-wall-antibiotics 1/3/4;
-  other-antibiotics 2/3/4; susceptibility-testing 1/2/3; antibiotic-resistance 2/3/4; antifungal-antiviral 1/2; bacterial-gene-expression 1;
-  quorum-sensing 1/3; microbial-genomics 1; biogeochemical-cycles 2/3; symbiosis 2/3; human-microbiome 2/3/4; applied-microbiology 1;
-  antigens-lymphocytes 1/2/3; antibodies 2/3; antigen-presentation 3; immune-memory 2/3; vaccines 2/3; hypersensitivity-autoimmunity 1/2/3;
-  immunoassays 2; skin-eye 1/2/3; respiratory 1; urinary-reproductive 1/2; nervous-system 1/2/3; blood-lymph 1/2/3; diagnosing 2/3/4.
-- Written problems: cluster of cases, compound from a cave, three resistances in one step, three travelers.
+- Data sets, Chapters 8 to 14 (set numbers; the 52 of Chapters 1, 2, 5, 6 and 7 are done, see section 4): vaccines 3; skin-eye 3; diagnosing 2 (the rest is done, see section 5).
 - The worked problems in the notes: read; none searched in Chapters 8 to 14, 48 of 55 not searched in Chapters 1, 2, 5, 6 and 7.
 
 ## 2. Second read of what reviewers rewrote: done
@@ -39,8 +34,7 @@ Reworded: malaria ("5% or more", in the United States); West Nile (8 in 10 feel 
 not a claim; biofilm drug doses ("sometimes hundreds of times"); cloudy broth ("millions of cells per mL").
 
 **Not confirmed, still from memory:**
-- Health: when whooping cough is most contagious; plague row (CDC page did not open); CSF table; pneumococcus row; week of the group B strep
-  test; tetanus booster every 10 years; the 95% measles goal; sorbitol agar and food sources for Shiga toxin *E. coli*.
+- Health: the list that stood here is settled, see section 5.
 - Other: IgG half-life of 21 days (the items
   state it or give the data); vancomycin's five hydrogen bonds. Chapters 1, 2, 5, 6 and 7: see section 4. For the other chapters, the remaining facts under "could not be
   confirmed" in the chapter reports were not looked up either.
@@ -78,3 +72,21 @@ details; vaccinia and the 0.22 µm filter; dates in the history table; the 2015 
 
 **For the author.** River isolate part c (NADH to nitrate, −143 kJ/mol) is the same calculation as the worked problem in the notes of
 `bacterial-respiration`, so a student who read the notes has seen the answer. Not changed.
+
+## 5. Closing pass, Chapters 8, 9, 10, 13 and 14 (70 searches, the limit)
+**Originality.** 56 of 59 open data sets and the 4 written problems searched (59 searches, 11 more went to facts). Mostly result titles only.
+Opened, different in data: Pearson (resistant mutants, superinfection, FIC index, herd threshold, titers), BU drug problem, MIT 7.01SC lac,
+Portland State exam, LSU serology, UW syphilis, Pitt predictive values, urine counts (Open Exam Prep).
+**Rewritten:** `nervous-system` set 1. A published assignment (academe-microbiology) had the same design, 2,400 cells and a glucose of 18. New
+values for P, Q and S, and S is now a transplant patient. Keys recomputed in plain Python: 0.20 and 0.70.
+
+**Facts confirmed on an opened page.** Plague row (CDC testing page and Yellow Book); group B strep, week 36 or 37 (CDC); tetanus booster every 10
+years (CDC, September 2026); 95% measles goal (CDC); sorbitol agar and sources of Shiga toxin *E. coli* (MMWR 2009); C-reactive protein, about
+19 hours (PMC161431); CSF table (MSD Manual, PMC7123921, PMC6707491); pneumococcus signs, tests and vaccines (CDC).
+
+**Facts changed.** Whooping cough spreads most in the cold-like stage and the first two weeks of coughing (Iowa HHS; CDC's Pink Book gives only
+the whole infectious period). CSF in tuberculosis is often mixed. Pneumococcus drugs: "adjusted after testing", since "often a beta-lactam" was
+not on the CDC pages opened. Prion cycle: CDC's 1 hour at 134 °C; the table in the notes is marked as made-up numbers; "most of the infectivity" corrected, since the data
+say a tenth.
+**Dated figures.** Measles 9,210 by December 17 is still the newest (CDC). Ebola 13,759 cases and 6,917 deaths by December 21 (ECDC), also in
+`blood-lymph` item 16, key now 50.3%. Polio: Pakistan 12 cases by December 22 (GPEI); no December total for Afghanistan was found.
