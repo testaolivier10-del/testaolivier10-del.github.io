@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "biofilms-s1": {
+   "kind": "quantitative",
+   "title": "Which part does which job?",
+   "text": "Four strains of one species flow over glass for 2 days. Three of them are mutants that lack one structure. The glass is rinsed gently before each measurement.",
+   "invented": true,
+   "table": {
+    "caption": "Attachment and thickness (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Cells stuck after 2 h (per mm<sup>2</sup>)",
+     "Thickness after 48 h (µm)"
+    ],
+    "rows": [
+     [
+      "Parent strain",
+      "4,000",
+      "60"
+     ],
+     [
+      "No pili",
+      "100",
+      "2"
+     ],
+     [
+      "No flagella",
+      "600",
+      "48"
+     ],
+     [
+      "No matrix",
+      "3,800",
+      "3"
+     ]
+    ]
+   }
+  },
+  "biofilms-s2": {
+   "kind": "quantitative",
+   "title": "Oxygen in a thick biofilm",
+   "text": "A thin probe is pushed into a biofilm that is 300 µm thick. Water with oxygen flows over the top.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen at each depth (invented data for practice)",
+    "cols": [
+     "Depth from the top (µm)",
+     "Oxygen (mg/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "8.0"
+     ],
+     [
+      "50",
+      "4.5"
+     ],
+     [
+      "100",
+      "2.0"
+     ],
+     [
+      "150",
+      "0.5"
+     ],
+     [
+      "200",
+      "0"
+     ],
+     [
+      "300",
+      "0"
+     ]
+    ]
+   }
+  },
+  "biofilms-s3": {
+   "kind": "quantitative",
+   "title": "A drug against floating and attached cells",
+   "text": "A drug is added to cells of one strain for a day. \"Floating\" cells are in broth. \"Attached\" cells are in a biofilm. \"Shaken loose\" cells came out of the biofilm and then grew in broth for some hours.",
+   "invented": true,
+   "table": {
+    "caption": "Cells alive after one day (invented data for practice)",
+    "cols": [
+     "Drug (mg/L)",
+     "Floating, % alive",
+     "Attached, % alive",
+     "Shaken loose, % alive"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "4",
+      "0.1",
+      "85",
+      "0.1"
+     ],
+     [
+      "16",
+      "0",
+      "56",
+      "0"
+     ],
+     [
+      "64",
+      "0",
+      "20",
+      "0"
+     ],
+     [
+      "256",
+      "0",
+      "5",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-biofilms-1",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds the cells of a biofilm together?",
+   "options": [
+    "Shared cell walls between neighbors",
+    "Agar from the surface below them",
+    "A sticky layer of sugars, proteins and DNA",
+    "Flagella that are knotted together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of the matrix as mortar that the cells make for themselves.",
+    "options": [
+     "Each cell keeps its own wall. They do not grow into each other.",
+     "Agar is used in the lab. Cells of a biofilm bring their own material.",
+     "Right: the cells make this matrix themselves.",
+     "Flagella help cells to arrive. Many cells lose them after they settle."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-2",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the 2 hour counts say about pili?",
+   "stimulus": "biofilms-s1",
+   "options": [
+    "Pili are important for sticking to the glass",
+    "Pili are important for making the sticky matrix",
+    "Pili slow the cells down before they land",
+    "Pili have no clear effect on early sticking"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A biofilm begins with cells that hold on. Lose the holding tool and little follows.",
+    "options": [
+     "Right: without them just 100 cells per mm<sup>2</sup> hold on, against 4,000.",
+     "The strain without a matrix sticks well at 2 hours, so this is another job.",
+     "Without them more cells would then have landed.",
+     "The count falls 40 times without them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-3",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times fewer cells stick after 2 hours without flagella than in the parent strain?",
+   "stimulus": "biofilms-s1",
+   "why": {
+    "correct": "$\\frac{4000}{600} = 6.7$ times fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4000,
+      600
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000,
+        100
+       ]
+      },
+      "why": "That is the strain without pili."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        4000
+       ]
+      },
+      "why": "Upside down: \"how many times fewer\" puts the larger number on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-4",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The strain without flagella starts slowly but is 48 µm thick after 2 days. What is the best reading?",
+   "stimulus": "biofilms-s1",
+   "options": [
+    "Flagella hold the biofilm together",
+    "Flagella are needed at each stage",
+    "Flagella make most of the matrix",
+    "Flagella help cells to reach the surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A slow start can be made up by growth. A missing matrix cannot.",
+    "options": [
+     "Then the finished layer would be thin or loose.",
+     "The layer grew to 80% of the parent, so later stages work.",
+     "A strain without matrix stays thin. This one does not.",
+     "Right: fewer arrive, but those that do can divide and build."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-5",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The strain without a matrix sticks almost as well at first. Why is it so thin after 48 hours?",
+   "stimulus": "biofilms-s1",
+   "options": [
+    "Its cells are unable to divide on glass",
+    "Nothing holds the new cells in place",
+    "Its cells swim away with their pili",
+    "It uses up the glass below it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pili hold a cell to the surface. The matrix holds cells to each other.",
+    "options": [
+     "Nothing suggests this. New cells form, but they are lost.",
+     "Right: only the cells that touch the glass stay.",
+     "Pili hold on. They do not drive swimming.",
+     "Glass is not food."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-6",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the thickness has no oxygen?",
+   "stimulus": "biofilms-s2",
+   "why": {
+    "correct": "Oxygen reaches 0 at 200 µm. The lowest 100 of 300 µm have none: 33%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        300,
+        200
+       ]
+      },
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        300
+       ]
+      },
+      "why": "That is the part with oxygen, or at its limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-7",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the oxygen fall with depth?",
+   "stimulus": "biofilms-s2",
+   "options": [
+    "Cells near the top use it up first",
+    "The matrix is too thick to let any oxygen in",
+    "Oxygen floats upward out of the biofilm",
+    "Cells near the bottom make a gas that pushes it out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Supply from above and use along the way give a steady fall.",
+    "options": [
+     "Right: oxygen moves in slowly, and each layer of cells takes some.",
+     "It does get in. At 50 µm there is still more than half.",
+     "Dissolved oxygen does not float. It spreads from high to low.",
+     "Nothing like this is needed. Use by the cells explains the curve."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-8",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Obligate anaerobes are found in this biofilm, although the water above is full of oxygen. Where do they live, and why?",
+   "stimulus": "biofilms-s2",
+   "options": [
+    "At the top, where most food arrives",
+    "At 100 µm, where oxygen is half used up",
+    "Below 200 µm, where no oxygen is left",
+    "At no depth, so the finding is probably a mistake"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is how anaerobes can live in the mouth. A biofilm holds many small worlds a hair apart.",
+    "options": [
+     "They would meet 8 mg/L of oxygen there.",
+     "There are still 2 mg/L, which harms them.",
+     "Right: the cells above protect them by breathing.",
+     "The table shows a layer without any oxygen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-9",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The water is now stirred so that the top of the biofilm holds 8.0 mg/L as before, but the cells are given less food. What would you expect?",
+   "stimulus": "biofilms-s2",
+   "options": [
+    "Oxygen reaches less deep",
+    "Oxygen reaches deeper",
+    "Oxygen stays the same at each depth",
+    "Oxygen appears at the bottom first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Depth is set by a balance between supply and use. Change either one and the line moves.",
+    "options": [
+     "That would happen if the cells breathed faster.",
+     "Right: with less food the cells respire less, so more oxygen gets past them.",
+     "Its depth depends on how fast the cells use it.",
+     "It enters from the top."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-10",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A biofilm holds 6.0 × 10<sup>7</sup> living cells. How many are alive after a day at 64 mg/L? You may type it as 1e7.",
+   "stimulus": "biofilms-s3",
+   "why": {
+    "correct": "20% of 6.0 × 10<sup>7</sup> is 1.2 × 10<sup>7</sup> cells. That is plenty to start again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60000000.0,
+      0.2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60000000.0,
+        0.8
+       ]
+      },
+      "why": "That is the number killed. 20% are still alive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-11",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last column show?",
+   "stimulus": "biofilms-s3",
+   "options": [
+    "The drug breaks down when it is shaken",
+    "Cells from a biofilm are weaker than others",
+    "The biofilm cells had changed their genes for good",
+    "The protection comes from living in the biofilm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same cells are hard to kill in one place and easy in another. The way of life matters, and no new gene is needed.",
+    "options": [
+     "The drug was added after the cells had grown in broth.",
+     "They are killed just as easily as floating cells, not more easily.",
+     "Then they would have stayed hard to kill in broth.",
+     "Right: once the cells leave it, 4 mg/L kills 99.9% of them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-12",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which would help to explain why attached cells survive? Select all that apply.",
+   "stimulus": "biofilms-s3",
+   "options": [
+    "Many cells deep inside grow slowly or not at all",
+    "The drug dissolves the matrix before it reaches them",
+    "The matrix slows or binds some drugs",
+    "Attached cells have no targets for the drug"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Slow growth is often the larger part. No single reason explains all cases.",
+    "options": [
+     "Right: most drugs act on cells that are growing.",
+     "Not right: losing the matrix would leave the cells with less protection.",
+     "Right: how much depends on the drug. Some pass through easily.",
+     "Not right: the same cells are killed once they are loose."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-13",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has an infected plastic tube in a vein. The drug brings the fever down, and a week after the last dose it returns. What fits the data best?",
+   "stimulus": "biofilms-s3",
+   "options": [
+    "Cells on the tube survived and spread again",
+    "The drug had been too strong for the bacteria",
+    "The person caught an unrelated new infection",
+    "The bacteria had moved into the drug itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why infected tubes and implants often have to be taken out or exchanged.",
+    "options": [
+     "Right: floating cells in the blood were killed, and the biofilm on the plastic was not.",
+     "A stronger effect would have left fewer survivors.",
+     "This is possible, but the tube explains the timing better.",
+     "Bacteria do not live in the drug."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-14",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the life of a biofilm.",
+   "why": {
+    "correct": "Then the cycle starts again somewhere else."
+   },
+   "specific": {
+    "frame": "A ___ cell lands on a surface and holds on. It divides and makes a ___. Later some cells leave and settle elsewhere, which is called ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "planktonic",
+       "sporulating"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An endospore is a resting form. Biofilms usually start with active cells."
+      }
+     },
+     "b": {
+      "label": "Builds",
+      "options": [
+       "matrix",
+       "second cell wall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each cell keeps its one wall. The material lies outside it."
+      }
+     },
+     "c": {
+      "label": "End",
+      "options": [
+       "dispersal",
+       "lag phase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the wait before growth in a new medium."
+      }
+     }
+    },
+    "model": "A planktonic cell lands on a surface and holds on. It divides and makes a matrix. Later some cells leave and settle elsewhere, which is called dispersal."
+   }
+  },
+  {
+   "id": "mbi-biofilms-15",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take dental plaque to hold 2.0 × 10<sup>8</sup> bacteria per mg. Brushing removes 9.0 of 10 mg. How many bacteria are left on the teeth? You may type it as 1e8.",
+   "why": {
+    "correct": "1.0 mg is left, with 2.0 × 10<sup>8</sup> bacteria. They grow back, so brushing has to be repeated."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200000000.0,
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200000000.0,
+        9
+       ]
+      },
+      "why": "That is the number removed. 1.0 mg is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-16",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a sugary diet with table sugar make dental plaque worse?",
+   "options": [
+    "Table sugar is a drug that kills the harmless bacteria",
+    "Bacteria make both acid and sticky matrix from it",
+    "Table sugar hardens into a layer over the teeth",
+    "Saliva stops flowing when there is sugar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The matrix keeps the acid close to the tooth, where it dissolves the mineral.",
+    "options": [
+     "It feeds bacteria. It does not kill them at the levels in the mouth.",
+     "Right: <i>Streptococcus mutans</i> builds long, sticky sugars from sucrose and ferments the rest.",
+     "Sugar dissolves in saliva. The sticky layer is made by bacteria.",
+     "Eating brings more saliva, not less."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biofilms-17",
+   "unit": "microbial-growth",
+   "topic": "biofilms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan is most likely to clean a slimy water pipe?",
+   "options": [
+    "Rinse it with cold water overnight",
+    "Add a drug that acts on growing cells",
+    "Scrub it and then treat it with bleach",
+    "Raise the flow of water a little"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Break the layer first and kill second. Brushing your teeth follows the same rule.",
+    "options": [
+     "Cold slows growth. The matrix holds the cells in place.",
+     "Many cells in the slime grow slowly, so such a drug works poorly.",
+     "Right: scrubbing breaks the matrix, and the bleach then reaches the cells.",
+     "Biofilms form under flow and stand it well."
+    ]
+   }
+  }
+ ]
+}
