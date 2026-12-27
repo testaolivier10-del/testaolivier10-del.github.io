@@ -1,0 +1,183 @@
+{
+ "id": "frq-sodium-driven-uptake",
+ "type": "problem",
+ "points": 9,
+ "title": "What drives an amino acid into vesicles?",
+ "units": [
+  "membranes"
+ ],
+ "topics": [
+  "pumps-gradients",
+  "membrane-potential",
+  "transporters-channels"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Uptake with chosen gradients",
+  "invented": true,
+  "text": "Sealed vesicles are made from kidney cell membranes, with the outer face still outside. They hold no ATP. They are placed in an amino acid that has no net charge, and uptake is measured after 1 minute at 37 °C. An uptake of 1.0 means that inside and outside are equal. In some samples a K<sup>+</sup> gradient and a K<sup>+</sup> channel are used to hold the voltage at −90 mV (inside minus outside).",
+  "table": {
+   "caption": "Uptake after 1 minute (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Na<sup>+</sup>",
+    "Voltage (mV)",
+    "Uptake"
+   ],
+   "rows": [
+    [
+     "1",
+     "high outside, none inside",
+     "0",
+     "4.2"
+    ],
+    [
+     "2",
+     "high outside, none inside",
+     "−90",
+     "9.6"
+    ],
+    [
+     "3",
+     "equal on both sides",
+     "0",
+     "0.8"
+    ],
+    [
+     "4",
+     "equal on both sides",
+     "−90",
+     "2.5"
+    ],
+    [
+     "5",
+     "none (Li<sup>+</sup> outside instead)",
+     "0",
+     "0.3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which samples show that a Na<sup>+</sup> gradient can drive uptake against the gradient of the amino acid? Explain.",
+   "rubric": [
+    {
+     "point": "Compares samples 1 and 3, which differ only in the Na<sup>+</sup> gradient.",
+     "accept": [
+      "1 with 3"
+     ]
+    },
+    {
+     "point": "Uptake goes above 1.0 (4.2) with the gradient and stays below 1.0 (0.8) without it, so the gradient supplies the energy.",
+     "accept": [
+      "the amino acid is more concentrated inside only when Na<sup>+</sup> can run in"
+     ]
+    }
+   ],
+   "sample": "Compare samples 1 and 3. Both have Na<sup>+</sup> and no voltage, and only sample 1 has a Na<sup>+</sup> gradient. Uptake reaches 4.2 in sample 1, so the amino acid is more concentrated inside than outside. In sample 3 it stays at 0.8. There is no ATP, so the Na<sup>+</sup> gradient supplies the energy."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What does the voltage do to uptake, and what does this say about the charge that moves with each amino acid?",
+   "rubric": [
+    {
+     "point": "A negative inside raises uptake (4.2 to 9.6, or 0.8 to 2.5).",
+     "accept": [
+      "uptake goes up at −90 mV"
+     ]
+    },
+    {
+     "point": "Net positive charge moves in with each amino acid, which fits Na<sup>+</sup> entering with an uncharged amino acid.",
+     "accept": [
+      "the transporter carries positive charge inward"
+     ]
+    }
+   ],
+   "sample": "Uptake is higher at −90 mV, with a Na<sup>+</sup> gradient (4.2 to 9.6) and without one (0.8 to 2.5). A negative inside can pull the load in only if the load has a net positive charge. The amino acid has none, so the charge comes from the Na<sup>+</sup> that enters with it."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "In a living cell at 37 °C, Na<sup>+</sup> is 140 mM outside and 14 mM inside, and the voltage is −60 mV (inside minus outside). One Na<sup>+</sup> enters with each amino acid. Find the largest ratio of amino acid, inside to outside. (<i>RT</i> = 2.58 kJ/mol, <i>F</i> = 96.5 kJ/(V·mol).)",
+   "rubric": [
+    {
+     "point": "Concentration part for Na<sup>+</sup> going in: 2.58 ln(14/140) = −5.9 kJ/mol.",
+     "accept": [
+      "−5.94 kJ/mol"
+     ]
+    },
+    {
+     "point": "Voltage part: 1 × 96.5 × (−0.060) = −5.8 kJ/mol, for a total of −11.7 kJ/mol.",
+     "accept": [
+      "total −11.7 kJ/mol"
+     ]
+    },
+    {
+     "point": "Ratio = e<sup>11.7/2.58</sup>, about 94.",
+     "accept": [
+      "any value from 90 to 98 with the work shown"
+     ]
+    }
+   ],
+   "sample": "For Na<sup>+</sup> going in, the concentration part is $2.58 \\ln\\frac{14}{140} = -5.9$ kJ/mol and the voltage part is $96.5 \\times (-0.060) = -5.8$ kJ/mol. The total is −11.7 kJ/mol. At the limit, $2.58 \\ln(\\text{ratio}) = 11.7$, so the ratio is about 94.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "keq",
+      "args": [
+       {
+        "fn": "transportDG",
+        "args": [
+         14,
+         140,
+         1,
+         -0.06,
+         310.15
+        ]
+       },
+       310.15
+      ]
+     },
+     "prob": false,
+     "tol": 4,
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "That uses the concentration part alone. The voltage pulls Na+ in as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Cells are given ouabain. Predict what happens to uptake of the amino acid after 1 minute and after several hours, and explain the difference.",
+   "rubric": [
+    {
+     "point": "After 1 minute there is little change, because the Na<sup>+</sup> gradient is still there and the transporter does not use ATP.",
+     "accept": [
+      "almost normal at first"
+     ]
+    },
+    {
+     "point": "After hours uptake against the gradient fails, because the stopped pump no longer removes Na<sup>+</sup> and the gradient runs down.",
+     "accept": [
+      "the gradient fades, so nothing drives uptake"
+     ]
+    }
+   ],
+   "sample": "At first uptake is almost unchanged. Ouabain stops the sodium-potassium pump, not the amino acid transporter, and the Na<sup>+</sup> gradient is still there. Over hours Na<sup>+</sup> leaks in and is not removed. The gradient and the voltage fade, so the amino acid can no longer be built up inside."
+  }
+ ]
+}

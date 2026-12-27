@@ -1,0 +1,183 @@
+{
+ "id": "frq-one-receptor-two-anchors",
+ "type": "problem",
+ "points": 9,
+ "title": "One receptor, two ways to hold on",
+ "units": [
+  "membranes"
+ ],
+ "topics": [
+  "frap-mobility",
+  "membrane-protein-types",
+  "lipid-bilayer"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Swapping the anchor",
+  "invented": true,
+  "text": "A receptor is made in two forms, each with a glowing tag outside the cell. Form 1 is the natural protein. In form 2 the outside part is the same, and the rest of the protein has been replaced. Both are studied by FRAP at 37 °C with a bleached spot of radius 1.2 µm. Membranes are also washed, and the protein set free is measured.",
+  "table": {
+   "caption": "Two forms of one receptor (invented data for practice)",
+   "cols": [
+    "",
+    "Form 1",
+    "Form 2"
+   ],
+   "rows": [
+    [
+     "Glow before bleaching",
+     "100",
+     "100"
+    ],
+    [
+     "Glow just after",
+     "25",
+     "25"
+    ],
+    [
+     "Final glow",
+     "52",
+     "94"
+    ],
+    [
+     "Time to half of the final rise (s)",
+     "9.0",
+     "1.5"
+    ],
+    [
+     "Freed by 1 M salt (%)",
+     "3",
+     "2"
+    ],
+    [
+     "Freed by PI-PLC (%)",
+     "4",
+     "91"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the mobile share of form 1, in percent. Show your work.",
+   "rubric": [
+    {
+     "point": "Subtracts the glow just after bleaching from both: 52 − 25 = 27 and 100 − 25 = 75.",
+     "accept": [
+      "27 over 75"
+     ]
+    },
+    {
+     "point": "27/75 = 36%.",
+     "accept": [
+      "0.36"
+     ]
+    }
+   ],
+   "sample": "The spot lost 100 − 25 = 75 and regained 52 − 25 = 27. $\\frac{27}{75} = 36\\%$ is mobile.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "frap",
+        "args": [
+         100,
+         25,
+         52
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 52,
+       "why": "That is the final glow. Subtract the 25 that was left after the bleach."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How is form 2 held to the membrane, and on which face? Give the evidence.",
+   "rubric": [
+    {
+     "point": "By a GPI anchor, because PI-PLC, which cuts such anchors, frees 91%, and salt frees almost none.",
+     "accept": [
+      "a lipid anchor that PI-PLC cuts"
+     ]
+    },
+    {
+     "point": "On the outer face, where GPI anchors sit and where the glowing part is.",
+     "accept": [
+      "the outer leaflet"
+     ]
+    }
+   ],
+   "sample": "Form 2 has a GPI anchor. PI-PLC cuts such anchors and frees 91% of it, while salt frees 2%, so it is not held by charge alone. GPI anchors sit in the outer leaflet, and the tag is outside the cell as well."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give a reason why form 2 recovers further than form 1, and a reason why it recovers faster.",
+   "rubric": [
+    {
+     "point": "Further: form 1 has a part in the cytosol that can be tied to fixed structures there, and form 2 has none.",
+     "accept": [
+      "form 1 is tethered under the membrane"
+     ]
+    },
+    {
+     "point": "Faster: form 2 is held by a lipid in one leaflet, so it meets less resistance than a protein that spans the bilayer and is not slowed by partners inside.",
+     "accept": [
+      "a lipid anchor moves more easily than a spanning protein",
+      "form 1 is slowed by binding partners in the cytosol"
+     ]
+    }
+   ],
+   "sample": "Form 1 crosses the membrane and has a part in the cytosol. If that part binds to fixed structures, many copies cannot move, and the final glow stays low. Form 2 has nothing on the cytosolic side to be tied down. It also recovers faster because it is held by a lipid in one leaflet and not by a protein segment through both."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Design a test of the idea that the cytosolic part of form 1 ties it down. Name the new sample, a control, and the result you expect if the idea is right.",
+   "rubric": [
+    {
+     "point": "New sample: form 1 without its cytosolic part, or cells in which the binding partner inside has been removed.",
+     "accept": [
+      "delete the tail",
+      "remove the partner"
+     ]
+    },
+    {
+     "point": "Control: natural form 1, measured in the same way in the same kind of cell.",
+     "accept": [
+      "any control that keeps everything else the same"
+     ]
+    },
+    {
+     "point": "Expected result: the mobile share rises well above 36%, toward that of form 2.",
+     "accept": [
+      "the final glow comes much closer to 100"
+     ]
+    }
+   ],
+   "sample": "Make form 1 without its cytosolic part and measure FRAP. As a control, measure natural form 1 in the same kind of cell on the same day, and follow an unbleached region to correct for dimming. If the cytosolic part ties the receptor down, the mobile share of the shortened form rises from 36% toward the 92% of form 2, while the control stays near 36%."
+  }
+ ]
+}
