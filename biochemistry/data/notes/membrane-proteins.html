@@ -1,0 +1,51 @@
+<p>Lipids make the wall, but proteins do the work: they let things in, pass on signals and hold cells together. To live in a membrane, a protein has to solve one problem. The middle of the membrane is oil, and a protein chain is full of polar groups.</p>
+
+<h2>Three ways to be attached</h2>
+<figure id="fig-kinds" data-fig="membrane-proteins-kinds"><figcaption>Two integral proteins, one peripheral protein and one with a lipid anchor.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Held by</th><th>What sets it free</th></tr></thead>
+<tbody>
+<tr><th>Integral</th><td>The hydrophobic effect, in the core</td><td>Detergent, which breaks up the membrane</td></tr>
+<tr><th>Peripheral</th><td>Charges and hydrogen bonds at the surface</td><td>High salt or a change of pH</td></tr>
+<tr><th>Lipid-anchored</th><td>A covalent bond to a lipid in one leaflet</td><td>An enzyme that cuts the link, or detergent</td></tr>
+</tbody>
+</table>
+<p>A detergent is soap-like: one tail and a polar head. Its tails cover the oily belt of an <b>integral membrane protein</b>, so the protein can stay in solution without lipids.</p>
+
+<h2>Crossing the oil</h2>
+<p>Side chains are easy to fix: use nonpolar ones where the chain touches lipid. The backbone is harder. Each residue has an N–H and a C=O that want hydrogen bonds, and there is no water in the core to supply them. So they must bond to each other. Two folds do that for every residue.</p>
+<ul>
+<li>An <b>α helix</b>. All of its backbone hydrogen bonds are inside. About 20 nonpolar residues are enough to cross. This is by far the most common way.</li>
+<li>A <b>β barrel</b>. A flat sheet has open edges, but a sheet rolled into a closed ring has none. Barrels are found in the outer membranes of some bacteria, mitochondria and chloroplasts. Many are pores.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: how long must it be?</b> A membrane has an oily core of 3.2 nm. How many residues does a straight helix need? How many does a β strand need, at 0.34 nm for each residue?</p>
+<p><b>1. Helix.</b> It rises 0.15 nm for each residue: $\frac{3.2}{0.15} = 21$.</p>
+<p><b>2. Strand.</b> $\frac{3.2}{0.34} = 9.4$, so about 10.</p>
+<p><b>3. What follows?</b> A run of about 20 nonpolar residues points to a helix. Strands are too short, and only half nonpolar, to stand out in the same way.</p>
+</div>
+
+<h2>Hydropathy plots</h2>
+<p>Give each amino acid a number for how oily its side chain is. On the common Kyte-Doolittle scale, Ile is highest at +4.5 and Arg lowest at −4.5. Average the numbers over a window of about 19 residues, move along by one, and average again. The graph is a <b>hydropathy plot</b>.</p>
+<figure id="fig-one" data-fig="membrane-proteins-one"><figcaption>The plot is computed from an invented sequence. The peak marks one likely helix.</figcaption></figure>
+<p>A peak above about 1.6 with this window is a likely <b>transmembrane helix</b>. Why 19? It is close to the length of a helix that just crosses. A much shorter window also picks up oily stretches in the middle of ordinary proteins.</p>
+<div class="worked">
+<p><b>Worked problem: does it cross?</b> A stretch of 19 residues has 6 Leu, 4 Ala, 3 Val, 2 Phe, 2 Gly, 1 Ser and 1 Lys. Values: Leu 3.8, Ala 1.8, Val 4.2, Phe 2.8, Gly −0.4, Ser −0.8, Lys −3.9.</p>
+<p><b>1. Add.</b> $22.8 + 7.2 + 12.6 + 5.6 - 0.8 - 0.8 - 3.9 = 42.7$.</p>
+<p><b>2. Average.</b> $\frac{42.7}{19} = 2.2$.</p>
+<p><b>3. Compare.</b> That is above 1.6, so it is a likely crossing, even with one Lys.</p>
+<p><b>4. Limits.</b> It is a prediction. Oily helices buried in a water-soluble protein can fool it, and it misses β barrels.</p>
+</div>
+
+<h2>Which side is which?</h2>
+<p>The <b>membrane topology</b> of a protein tells how often it crosses and which loops are on which side. Each crossing takes the chain to the other side. So with an even number of helices both ends are on the same side, and with an odd number they are on opposite sides.</p>
+<p>To choose which side is the cytosol, look for Lys and Arg next to the helices. Loops on the cytosolic side have more of them. This is the <b>positive-inside rule</b>. Sugars point the other way: they mark the outside. To test a prediction, a lab can add a protease to sealed vesicles and see which parts are cut.</p>
+<p>Once a protein is made, its arrangement stays. Turning over would drag its polar parts through the oil.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting every bump.</b> Only peaks above the cutoff count, and a very wide one may hide two helices.</li>
+<li><b>Ruling out a membrane protein because the plot is flat.</b> It may be a β barrel, or it may have a lipid anchor.</li>
+<li><b>Thinking that salt frees integral proteins.</b> Salt weakens charges. It makes the hydrophobic effect no weaker.</li>
+<li><b>Forgetting the backbone.</b> Nonpolar side chains alone are not enough. The hydrogen bonds must be made too.</li>
+</ul>
