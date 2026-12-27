@@ -1,0 +1,56 @@
+<p>Burning food comes down to moving electrons. Sugar and fat hold them loosely, and oxygen pulls on them hard. In a fire they go straight across and give heat. In a cell they go in small steps, through carriers, so that some of the free energy can be caught.</p>
+
+<h2>Two halves that need each other</h2>
+<p><b>Oxidation</b> is the loss of electrons, and <b>reduction</b> is the gain. Electrons do not float around alone, so one compound is oxidized while another is reduced. We often write the two halves apart, as <b>half-reactions</b>:</p>
+<p>$$pyruvate + 2H^+ + 2e^- \rightarrow lactate$$</p>
+<p>$$NADH \rightarrow NAD^+ + H^+ + 2e^-$$</p>
+<p>The two forms of one compound, such as NAD<sup>+</sup> and NADH, are a <b>redox couple</b>.</p>
+
+<h2>The carriers</h2>
+<figure id="fig-nad" data-fig="biological-redox-nad"><figcaption>The ring of NAD<sup>+</sup> takes up a hydride (red H): one proton with two electrons. The change lets the reduced form absorb light at 340 nm, which makes it easy to measure.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>NAD<sup>+</sup> / NADH</th><th>NADP<sup>+</sup> / NADPH</th><th>FAD / FADH<sub>2</sub></th></tr></thead>
+<tbody>
+<tr><th>Takes up</th><td>2 electrons, 1 proton</td><td>2 electrons, 1 proton</td><td>2 electrons, 2 protons, also one at a time</td></tr>
+<tr><th>Moves between enzymes?</th><td>Yes</td><td>Yes</td><td>No, usually bound tightly</td></tr>
+<tr><th>Main use</th><td>Taking electrons from food</td><td>Giving electrons for building</td><td>Oxidations that are too hard for NAD<sup>+</sup></td></tr>
+<tr><th>Kept in the cytosol as</th><td>Mostly oxidized</td><td>Mostly reduced</td><td>Depends on the enzyme</td></tr>
+</tbody>
+</table>
+
+<h2>Who pulls harder? The reduction potential</h2>
+<p>The <b>reduction potential</b> of a couple says how strongly it pulls on electrons. The standard value <i>E</i>°′ is measured at pH 7, in volts. Electrons go from the couple with the lower value to the couple with the higher one.</p>
+<figure id="fig-tower" data-fig="biological-redox-tower"><figcaption>Low potentials are at the top. Electrons fall down the page, and the length of the fall sets the free energy.</figcaption></figure>
+<p>Take the two values as they stand in the table, and subtract:</p>
+<p>$$\Delta E^{\circ\prime} = E^{\circ\prime}_{acceptor} - E^{\circ\prime}_{donor} \qquad \Delta G^{\circ\prime} = -nF\Delta E^{\circ\prime}$$</p>
+<p><i>n</i> is the number of electrons moved, and <i>F</i> is 96.5 kJ per V per mol. A positive Δ<i>E</i>°′ gives a negative Δ<i>G</i>°′.</p>
+<div class="worked">
+<p><b>Worked problem: can NADH reduce acetaldehyde?</b> <i>E</i>°′ is −0.197 V for acetaldehyde/ethanol and −0.320 V for NAD<sup>+</sup>/NADH.</p>
+<p><b>1. Who takes the electrons?</b> Acetaldehyde, so it is the acceptor. NADH is the donor.</p>
+<p><b>2. Subtract.</b> $\Delta E^{\circ\prime} = -0.197 - (-0.320) = +0.123$ V.</p>
+<p><b>3. Turn it into energy.</b> $\Delta G^{\circ\prime} = -(2)(96.5)(0.123) = -23.7$ kJ/mol.</p>
+<p><b>4. Read it.</b> Favorable in the standard state. Yeast does this when it makes alcohol. In the liver the reaction runs the other way, because NAD<sup>+</sup> and ethanol are plentiful there and the product is removed.</p>
+</div>
+
+<h2>Real concentrations change the potential</h2>
+<p><i>E</i>°′ is a constant, like Δ<i>G</i>°′. The actual potential depends on how much of the couple is oxidized:</p>
+<p>$$E = E^{\circ\prime} + \frac{RT}{nF} \ln \frac{[oxidized]}{[reduced]}$$</p>
+<p>At 25 °C with <i>n</i> = 2, <i>RT</i>/<i>nF</i> is 0.0128 V. Use <i>E</i>, not <i>E</i>°′, when you want the actual Δ<i>G</i>.</p>
+<div class="worked">
+<p><b>Worked problem: the same step in a cell.</b> In a cytosol at 25 °C, NAD<sup>+</sup>/NADH is 500 and acetaldehyde/ethanol is 0.0010. What is Δ<i>G</i> for acetaldehyde + NADH → ethanol + NAD<sup>+</sup>?</p>
+<p><b>1. Donor couple.</b> $-0.320 + 0.0128 \ln(500) = -0.320 + 0.080 = -0.240$ V.</p>
+<p><b>2. Acceptor couple.</b> $-0.197 + 0.0128 \ln(0.0010) = -0.197 - 0.088 = -0.285$ V.</p>
+<p><b>3. Subtract.</b> $\Delta E = -0.285 - (-0.240) = -0.045$ V.</p>
+<p><b>4. Energy.</b> $\Delta G = -(2)(96.5)(-0.045) = +8.7$ kJ/mol. With these ratios the reaction runs in reverse, and ethanol is oxidized, although Δ<i>G</i>°′ is −23.7 kJ/mol.</p>
+</div>
+
+<h2>Why cells need two pools</h2>
+<p>NAD<sup>+</sup> and NADP<sup>+</sup> have almost the same <i>E</i>°′. One phosphate, far from the ring, tells them apart, and enzymes read it. So the cell can keep NAD<sup>+</sup> mostly oxidized, ready to take electrons from food, and NADPH mostly reduced, ready to give them. If there were a single pool, the two jobs would work against each other.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Changing the sign of the donor and then subtracting.</b> That does it twice. Leave the table as it is.</li>
+<li><b>Multiplying <i>E</i>°′ when you balance a reaction.</b> Potentials stay the same. Only <i>n</i> changes.</li>
+<li><b>Using <i>n</i> = 1 for NADH.</b> It gives two electrons.</li>
+<li><b>Mixing <i>E</i>°′ with an actual Δ<i>G</i>.</b> <i>E</i>°′ goes with Δ<i>G</i>°′, and <i>E</i> goes with Δ<i>G</i>.</li>
+</ul>

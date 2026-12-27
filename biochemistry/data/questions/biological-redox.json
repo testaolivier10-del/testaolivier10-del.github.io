@@ -1,0 +1,786 @@
+{
+ "stimuli": {
+  "biological-redox-s1": {
+   "kind": "quantitative",
+   "title": "Six redox couples",
+   "text": "Each row is written as a gain of electrons. (<i>F</i> = 96.5 kJ per V per mol.)",
+   "source": "Commonly tabulated biochemical values; other tables differ by up to about 0.01 V",
+   "table": {
+    "caption": "Standard reduction potentials at pH 7 and 25 °C",
+    "cols": [
+     "Oxidized form → reduced form",
+     "Electrons",
+     "<i>E</i>°′ (V)"
+    ],
+    "rows": [
+     [
+      "½ O<sub>2</sub> → H<sub>2</sub>O",
+      "2",
+      "+0.816"
+     ],
+     [
+      "Fumarate → succinate",
+      "2",
+      "+0.031"
+     ],
+     [
+      "Oxaloacetate → malate",
+      "2",
+      "−0.166"
+     ],
+     [
+      "Pyruvate → lactate",
+      "2",
+      "−0.185"
+     ],
+     [
+      "Acetaldehyde → ethanol",
+      "2",
+      "−0.197"
+     ],
+     [
+      "NAD<sup>+</sup> → NADH",
+      "2",
+      "−0.320"
+     ]
+    ]
+   }
+  },
+  "biological-redox-s2": {
+   "kind": "quantitative",
+   "title": "The same couple in three places",
+   "text": "The ratio of oxidized to reduced form differs between compartments of a liver cell. Take <i>E</i>°′ = −0.320 V for both NAD<sup>+</sup>/NADH and NADP<sup>+</sup>/NADPH, and 25 °C, where <i>RT</i>/2<i>F</i> = 0.0128 V.",
+   "invented": true,
+   "table": {
+    "caption": "Ratios of free forms (modeled on liver) (invented data for practice)",
+    "cols": [
+     "Place and couple",
+     "Oxidized/reduced"
+    ],
+    "rows": [
+     [
+      "Cytosol, NAD<sup>+</sup>/NADH",
+      "700"
+     ],
+     [
+      "Mitochondrial matrix, NAD<sup>+</sup>/NADH",
+      "8.0"
+     ],
+     [
+      "Cytosol, NADP<sup>+</sup>/NADPH",
+      "0.014"
+     ]
+    ]
+   }
+  },
+  "biological-redox-s3": {
+   "kind": "quantitative",
+   "title": "Watching NADH appear",
+   "text": "NADH absorbs light at 340 nm and NAD<sup>+</sup> does not. You mix ethanol, NAD<sup>+</sup> and an enzyme in a 1.0 cm cuvette. NADH has a molar absorptivity of 6.22 per mM per cm at 340 nm.",
+   "invented": true,
+   "table": {
+    "caption": "An enzyme assay with NADH (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Absorbance at 340 nm"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.050"
+     ],
+     [
+      "1.0",
+      "0.174"
+     ],
+     [
+      "2.0",
+      "0.298"
+     ],
+     [
+      "3.0",
+      "0.422"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-biological-redox-1",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "NADH turns into NAD<sup>+</sup> in a reaction. What has happened to it?",
+   "options": [
+    "It was reduced, by giving away its two electrons",
+    "It was oxidized, by taking up two electrons",
+    "It was oxidized, by giving away two electrons",
+    "It was reduced, by taking up two electrons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Oxidation is loss of electrons and reduction is gain.",
+    "options": [
+     "Losing electrons is oxidation.",
+     "Taking up electrons is reduction.",
+     "Right: it loses a hydride, which is a proton with two electrons.",
+     "NADH is already the form that carries the electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-2",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which compound in the table gives electrons away most readily?",
+   "stimulus": "biological-redox-s1",
+   "options": [
+    "NADH",
+    "NAD<sup>+</sup>",
+    "H<sub>2</sub>O",
+    "O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best donor is the reduced form of the couple at the bottom. The best acceptor is the oxidized form of the couple at the top.",
+    "options": [
+     "Right: its couple has the lowest potential, so it holds its electrons least tightly.",
+     "This is the form without the extra electrons. It takes them.",
+     "Its couple has the highest potential, so it holds its electrons most tightly.",
+     "Oxygen is the best taker of electrons in the table."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-3",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for pyruvate + NADH + H<sup>+</sup> → lactate + NAD<sup>+</sup>, in kJ/mol?",
+   "stimulus": "biological-redox-s1",
+   "why": {
+    "correct": "$\\Delta E^{\\circ\\prime} = E_{acceptor} - E_{donor} = -0.185 - (-0.320) = +0.135$ V. $\\Delta G^{\\circ\\prime} = -nF\\Delta E^{\\circ\\prime} = -(2)(96.5)(0.135) = -26.1$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        -0.185,
+        -0.32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        1,
+        0.135
+       ]
+      },
+      "why": "Two electrons move, so n is 2."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        -0.505
+       ]
+      },
+      "why": "Subtract the donor value. Minus a negative number is a plus."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        -0.135
+       ]
+      },
+      "why": "Acceptor minus donor: pyruvate takes the electrons, so its value comes first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-4",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Δ<i>G</i>°′ of malate + NAD<sup>+</sup> → oxaloacetate + NADH + H<sup>+</sup>. Then give the number, in kJ/mol.",
+   "stimulus": "biological-redox-s1",
+   "why": {
+    "correct": "NAD<sup>+</sup> is the acceptor and malate the donor: $\\Delta E^{\\circ\\prime} = -0.320 + 0.166 = -0.154$ V, and $\\Delta G^{\\circ\\prime} = +29.7$ kJ/mol. In the standard state the reaction runs the other way."
+   },
+   "setup": {
+    "answer": "-2 * 96.5 * (-0.320 - (-0.166))",
+    "mistakes": [
+     {
+      "expr": "-2 * 96.5 * (-0.166 - (-0.320))",
+      "why": "NAD+ takes the electrons here, so its potential comes first."
+     },
+     {
+      "expr": "-1 * 96.5 * (-0.320 - (-0.166))",
+      "why": "Two electrons move, so n is 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       2,
+       {
+        "fn": "sub",
+        "args": [
+         -0.32,
+         -0.166
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bch-biological-redox-5",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for moving two electrons from NADH all the way to oxygen, in kJ/mol?",
+   "stimulus": "biological-redox-s1",
+   "why": {
+    "correct": "$\\Delta E^{\\circ\\prime} = 0.816 - (-0.320) = 1.136$ V. $\\Delta G^{\\circ\\prime} = -(2)(96.5)(1.136) = -219$ kJ/mol, about seven times the standard value for ATP hydrolysis."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.816,
+        -0.32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        0.496
+       ]
+      },
+      "why": "The donor value is negative, and subtracting it makes the gap larger."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        1,
+        1.136
+       ]
+      },
+      "why": "Each NADH gives two electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-6",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new compound belongs to a couple with <i>E</i>°′ = −0.10 V. Which compound from the table can take electrons from it in the standard state?",
+   "stimulus": "biological-redox-s1",
+   "options": [
+    "Pyruvate",
+    "Oxaloacetate",
+    "NAD<sup>+</sup>",
+    "Fumarate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An acceptor has to belong to a couple with a higher potential than the donor.",
+    "options": [
+     "−0.185 V is lower than −0.10 V, so the electrons would go the other way.",
+     "−0.166 V is lower than −0.10 V.",
+     "−0.320 V is the lowest value in the table.",
+     "Right: +0.031 V is higher than −0.10 V."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-7",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the actual potential of NAD<sup>+</sup>/NADH in the cytosol, in volts?",
+   "stimulus": "biological-redox-s2",
+   "why": {
+    "correct": "$E = E^{\\circ\\prime} + \\frac{RT}{nF} \\ln \\frac{[ox]}{[red]} = -0.320 + 0.0128 \\ln(700) = -0.320 + 0.084 = -0.236$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      -0.32,
+      2,
+      700,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        -0.32,
+        2,
+        1,
+        700
+       ]
+      },
+      "why": "The ratio is upside down. Oxidized form goes on top."
+     },
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        -0.32,
+        1,
+        700,
+        1
+       ]
+      },
+      "why": "Two electrons move, so divide RT/F by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-8",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the actual potential of NADP<sup>+</sup>/NADPH in the cytosol, in volts?",
+   "stimulus": "biological-redox-s2",
+   "why": {
+    "correct": "$E = -0.320 + 0.0128 \\ln(0.014) = -0.320 - 0.055 = -0.375$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      -0.32,
+      2,
+      0.014,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        -0.32,
+        2,
+        1,
+        0.014
+       ]
+      },
+      "why": "The log of 0.014 is negative, so the potential goes down."
+     },
+     {
+      "value": -0.236,
+      "why": "That is the other couple in the cytosol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-9",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the actual Δ<i>G</i> for moving two electrons from NADPH to NAD<sup>+</sup> in the cytosol, in kJ/mol?",
+   "stimulus": "biological-redox-s2",
+   "why": {
+    "correct": "$\\Delta E = -0.236 - (-0.375) = 0.139$ V, so $\\Delta G = -(2)(96.5)(0.139) = -27$ kJ/mol. The standard value is zero. The whole drive comes from the ratios."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "nernst",
+         "args": [
+          -0.32,
+          2,
+          700,
+          1
+         ]
+        },
+        {
+         "fn": "nernst",
+         "args": [
+          -0.32,
+          2,
+          0.014,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": -0.5,
+      "why": "The standard potentials are equal, but the actual ones are not. Use the values with the ratios."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        -0.139
+       ]
+      },
+      "why": "Acceptor minus donor: NAD+ takes the electrons here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-10",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the cytosol keep one pool mostly oxidized and the other mostly reduced?",
+   "stimulus": "biological-redox-s2",
+   "options": [
+    "NAD<sup>+</sup> gives electrons for building while NADPH takes them from food",
+    "NAD<sup>+</sup> can take electrons from food while NADPH gives them for building",
+    "The two have different standard potentials, so their ratios have to differ",
+    "NADPH has an extra phosphate group that makes it a far better donor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The extra phosphate is a label. Enzymes that break down food mostly use NAD<sup>+</sup>, and enzymes that build mostly use NADPH.",
+    "options": [
+     "These jobs are swapped. A high share of NAD<sup>+</sup> is ready to take electrons.",
+     "Right: two carriers let both jobs go on in the same place.",
+     "Their standard potentials are nearly the same.",
+     "The phosphate lets enzymes tell the two apart. It hardly changes the ring that carries electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-11",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does NADH form, in µM per min?",
+   "stimulus": "biological-redox-s3",
+   "why": {
+    "correct": "The absorbance rises by 0.124 each minute: $\\frac{0.124}{6.22 \\times 1.0} = 0.0199$ mM per min, or 19.9 µM per min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "beerLambert",
+       "args": [
+        0.124,
+        6.22,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM/min",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "beerLambert",
+         "args": [
+          0.174,
+          6.22,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Take away the reading at time zero. Use the change per minute."
+     },
+     {
+      "value": 0.0199,
+      "why": "That is in mM per min. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-12",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the ethanol in this cuvette?",
+   "stimulus": "biological-redox-s3",
+   "options": [
+    "It is reduced further, to acetaldehyde",
+    "It is oxidized to acetaldehyde",
+    "It is reduced to ethane",
+    "It is split by water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NADH appears, so something else loses electrons.",
+    "options": [
+     "Acetaldehyde has fewer electrons than ethanol, so making it is an oxidation.",
+     "Right: NAD<sup>+</sup> takes the electrons, so ethanol must give them.",
+     "No electrons are given to ethanol here.",
+     "The rise in NADH shows a transfer of electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-13",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Δ<i>G</i>°′ for this reaction is +24 kJ/mol. Why does it run forward here?",
+   "stimulus": "biological-redox-s3",
+   "options": [
+    "The enzyme lowers Δ<i>G</i>°′ until the value becomes negative",
+    "NADH absorbs light, and the light supplies the energy",
+    "A positive Δ<i>G</i>°′ means that a reaction runs forward",
+    "With hardly any product at first, Δ<i>G</i> is negative"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the lab, people also trap the acetaldehyde or raise the pH to pull the reaction forward.",
+    "options": [
+     "An enzyme does not change Δ<i>G</i>°′.",
+     "The light only measures NADH.",
+     "A positive value means that the reactants are favored at equilibrium.",
+     "Right: <i>Q</i> is far below <i>K</i>′<sub>eq</sub> at first."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-14",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Succinate is oxidized to fumarate (<i>E</i>°′ of the couple +0.031 V). What would Δ<i>G</i>°′ be if NAD<sup>+</sup> took the electrons (<i>E</i>°′ = −0.320 V), in kJ/mol?",
+   "why": {
+    "correct": "$\\Delta E^{\\circ\\prime} = -0.320 - 0.031 = -0.351$ V, so $\\Delta G^{\\circ\\prime} = +67.7$ kJ/mol. That is far too uphill, so the enzyme uses FAD, which holds its electrons more tightly than NAD<sup>+</sup> does."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        -0.32,
+        0.031
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        0.351
+       ]
+      },
+      "why": "NAD+ is the acceptor, so its value comes first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-15",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How does an enzyme tell NADPH from NADH?",
+   "options": [
+    "By a phosphate on one ribose",
+    "By the ring that carries the electrons",
+    "By the number of electrons carried",
+    "By the color of the reduced form"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The phosphate sits far from the ring, so it changes which enzymes bind and hardly changes the chemistry.",
+    "options": [
+     "Right: positive side chains in the site hold it, or its place is blocked.",
+     "That ring is the same in both.",
+     "Each of them carries two.",
+     "Both absorb light at 340 nm, and an enzyme does not see color."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-16",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about carriers of electrons are right? Select all that apply.",
+   "options": [
+    "NAD<sup>+</sup> takes up two electrons and one proton as a hydride",
+    "FAD can take up two electrons and two protons",
+    "NADH holds its electrons more tightly than water does",
+    "NAD<sup>+</sup> usually stays bound to one enzyme for good"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "NADH carries electrons from place to place. A bound FAD takes them from one compound and hands them to the next.",
+    "options": [
+     "Right: a hydride is H<sup>−</sup>.",
+     "Right: that gives FADH<sub>2</sub>.",
+     "Not right: water's couple has a far higher potential.",
+     "Not right: it moves from enzyme to enzyme. FAD is the one that is usually bound tightly."
+    ]
+   }
+  },
+  {
+   "id": "bch-biological-redox-17",
+   "unit": "bioenergetics",
+   "topic": "biological-redox",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple has <i>E</i>°′ = −0.10 V. Which change moves its actual potential up? Select all that apply.",
+   "options": [
+    "More of the reduced form",
+    "More of the oxidized form",
+    "More of the enzyme",
+    "Equal amounts of both forms, starting from mostly oxidized"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "More oxidized form means a stronger pull on electrons.",
+    "options": [
+     "Not right: that lowers the potential.",
+     "Right: the log of oxidized over reduced gets larger.",
+     "Not right: an enzyme changes the speed only.",
+     "Not right: the ratio falls to 1, so the potential goes down to the standard value."
+    ]
+   }
+  }
+ ]
+}
