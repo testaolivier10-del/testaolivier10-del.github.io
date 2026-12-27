@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "membrane-topology-s1": {
+   "kind": "quantitative",
+   "title": "One protein, two tags",
+   "text": "A protein of 60 kDa has one hydrophobic stretch and carries no sugars. It has a small tag at each end: tag N at the start and tag C at the end. It is made with microsomes, whose cytosolic face is outside. Each antibody shows the pieces that still carry its tag.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of a membrane protein (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Seen with antibody to tag N",
+     "Seen with antibody to tag C"
+    ],
+    "rows": [
+     [
+      "None",
+      "60 kDa",
+      "60 kDa"
+     ],
+     [
+      "Protease",
+      "38 kDa",
+      "nothing"
+     ],
+     [
+      "Protease and detergent",
+      "nothing",
+      "nothing"
+     ]
+    ]
+   }
+  },
+  "membrane-topology-s2": {
+   "kind": "quantitative",
+   "title": "Sugars as flags",
+   "text": "A protein has several hydrophobic stretches. One Asn-X-Ser site at a time is placed in the parts between them, each at least 20 amino acids from the membrane. The protein is made with microsomes, and its size is compared with that of the protein without a site.",
+   "invented": true,
+   "table": {
+    "caption": "Five versions of one protein (invented data for practice)",
+    "cols": [
+     "Site near amino acid",
+     "Change in size (kDa)"
+    ],
+    "rows": [
+     [
+      "12",
+      "0"
+     ],
+     [
+      "70",
+      "+2.5"
+     ],
+     [
+      "135",
+      "0"
+     ],
+     [
+      "205",
+      "+2.5"
+     ],
+     [
+      "290",
+      "0"
+     ]
+    ]
+   }
+  },
+  "membrane-topology-s3": {
+   "kind": "quantitative",
+   "title": "Turning a protein around",
+   "text": "A protein crosses the membrane once and starts with an uncut signal-anchor sequence. The charged amino acids on each side of it are changed. The share of molecules that end up with their end inside the ER is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Four constructs (invented data for practice)",
+    "cols": [
+     "Construct",
+     "Charge before the stretch",
+     "Charge after the stretch",
+     "End inside the ER (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+4",
+      "0",
+      "94"
+     ],
+     [
+      "2",
+      "+4",
+      "+4",
+      "56"
+     ],
+     [
+      "3",
+      "0",
+      "+4",
+      "11"
+     ],
+     [
+      "4",
+      "0",
+      "0",
+      "62"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-membrane-topology-1",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does this protein sit in the ER membrane?",
+   "stimulus": "membrane-topology-s1",
+   "options": [
+    "Start inside the ER, end in the cytosol",
+    "Start in the cytosol, end inside the ER, crossing once",
+    "Both ends inside the ER",
+    "Both ends in the cytosol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Survives the protease: inside the microsome. Lost: outside, which is the cytosolic side.",
+    "options": [
+     "Right: the start is protected, and the end is digested.",
+     "Then tag C would survive the protease, not tag N.",
+     "Both tags would be protected.",
+     "Both tags would be lost."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-2",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many amino acids lie in the cytosol? (Use 110 Da for each.)",
+   "stimulus": "membrane-topology-s1",
+   "why": {
+    "correct": "The protease removes $60 - 38 = 22$ kDa. $\\frac{22{,}000}{110} = 200$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        60000,
+        38000
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38000,
+        110
+       ]
+      },
+      "why": "That is the part that was protected, which lies inside the ER or in the membrane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-3",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Its signal sequence was cut off, and tag N was placed just after the cut. Which signals explain the final arrangement?",
+   "stimulus": "membrane-topology-s1",
+   "options": [
+    "A signal sequence and nothing else",
+    "A signal-anchor sequence near the start, not cut",
+    "A cut signal sequence and then a stop-transfer sequence",
+    "A hydrophobic stretch at the very end of the protein, set in last"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Start and stop: the part between them is inside the ER, and the part after the stop is in the cytosol.",
+    "options": [
+     "Then the whole chain would pass into the ER and none would be left in the cytosol.",
+     "The signal was cut off here.",
+     "Right: the first starts the transfer, and the second ends it.",
+     "200 amino acids follow the stretch, so it is not at the end."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-4",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of times the chain crosses the membrane between amino acid 12 and amino acid 290?",
+   "stimulus": "membrane-topology-s2",
+   "why": {
+    "correct": "The sites read cytosol, ER, cytosol, ER, cytosol. Each change of side is one crossing: 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of sites tested. Count the changes between them."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of parts inside the ER. The chain has to go in and out each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-5",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says that the site near 135 proves that this part is in the cytosol. What is a fair answer?",
+   "stimulus": "membrane-topology-s2",
+   "options": [
+    "Correct, because sugar is added in the cytosol",
+    "It fits, but a missing sugar has other possible causes",
+    "Wrong, because parts without sugar are the ones inside the ER",
+    "Wrong, because sugars are added in the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sugar is strong evidence. No sugar is weak evidence. Add a test that marks the cytosolic side, such as a protease.",
+    "options": [
+     "Sugar is added inside the ER. That is why its absence hints at the cytosol.",
+     "Right: the site could be hidden by folding or be used poorly.",
+     "The parts with sugar are the ones that have been inside.",
+     "They are added in the ER."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-6",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The site near 70 is moved so that it lies 5 amino acids from the membrane. The part is still inside the ER. What is the likely result?",
+   "stimulus": "membrane-topology-s2",
+   "options": [
+    "+2.5 kDa, because the side of the membrane has not changed",
+    "+5 kDa, because the site is closer to the enzyme",
+    "−2.5 kDa, because the site is cut off",
+    "No change in size, because the enzyme cannot reach it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The working part of the enzyme stands off from the membrane. This fixed distance can even be used to measure where a helix begins.",
+    "options": [
+     "The side is right, but the enzyme has to reach the site.",
+     "One site takes one block.",
+     "Nothing here cuts the chain.",
+     "Right: the site has to be about 12 or more amino acids away from the membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-7",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What rule do constructs 1 and 3 show?",
+   "stimulus": "membrane-topology-s3",
+   "options": [
+    "Positive charges are pulled into the ER",
+    "The more positive side stays in the cytosol",
+    "The start of the protein stays in the cytosol",
+    "Charges decide whether the protein enters the membrane or not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Inside\" in the name of the rule means inside the cell: the cytosol.",
+    "options": [
+     "In construct 1 the side with +4 stays in the cytosol.",
+     "Right: this is the positive-inside rule.",
+     "In construct 3 the start is inside the ER in 89% of the molecules.",
+     "All constructs are in the membrane. The charges decide which way round."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-8",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do constructs 2 and 4 add?",
+   "stimulus": "membrane-topology-s3",
+   "options": [
+    "Without a difference in charge there is no strong preference",
+    "A total of +8 pushes the protein out of the membrane",
+    "The rule works for proteins without any charge",
+    "The number of charges before the stretch is what decides the direction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both controls remove the difference, one by adding charge and one by taking it away.",
+    "options": [
+     "Right: what counts is the difference between the two sides, not the total.",
+     "56% have the usual direction, and the rest face the other way.",
+     "With no charge, the result is close to a coin toss.",
+     "Constructs 1 and 2 both have +4 there and give 94% and 56%."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-9",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In construct 3, what percent of the molecules have their start inside the ER?",
+   "stimulus": "membrane-topology-s3",
+   "why": {
+    "correct": "The protein crosses once, so the two ends lie on opposite sides: $100 - 11 = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the share with the end inside. The start is on the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-10",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the translocon do when a stop-transfer sequence enters it?",
+   "options": [
+    "It cuts the chain at that point",
+    "It pushes the whole chain back into the cytosol",
+    "It opens sideways and lets the stretch move into the bilayer",
+    "It closes for good and is broken down"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The side door sorts by oiliness. Stretches that are hydrophobic enough slip into the lipid.",
+    "options": [
+     "Cutting is the work of signal peptidase, and it acts on signal sequences.",
+     "The part that has passed through stays inside the ER.",
+     "Right: the oily stretch is more at home among lipids.",
+     "The channel is used again and again."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-11",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A part of a protein lies inside the ER. Where will that part be after the protein has traveled to the plasma membrane in small sacs of membrane?",
+   "options": [
+    "In the cytosol",
+    "In the middle of the bilayer",
+    "Inside a lysosome",
+    "Outside the cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So sugars on proteins of the plasma membrane point away from the cytosol.",
+    "options": [
+     "Membrane sacs bud and fuse without turning proteins over.",
+     "Only its helices are there, and they stay as they are.",
+     "That is another place, reached by another route.",
+     "Right: the inside of the ER matches the outside of the cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-12",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A single-pass protein is made with microsomes and treated with protease from outside. The protected piece has 150 amino acids inside the ER and 25 in the membrane, and it carries 2 blocks of sugar. Write the setup for its size in kDa (0.11 kDa for each amino acid, 2.5 kDa for each block). Then give the number.",
+   "why": {
+    "correct": "$(150 + 25) \\times 0.11 = 19.25$ kDa, and $2 \\times 2.5 = 5$ kDa. Together 24.3 kDa."
+   },
+   "setup": {
+    "answer": "(150 + 25) * 0.11 + 2 * 2.5",
+    "mistakes": [
+     {
+      "expr": "150 * 0.11 + 2 * 2.5",
+      "why": "The part in the membrane is protected as well. Add its 25 amino acids."
+     },
+     {
+      "expr": "(150 + 25) * 0.11",
+      "why": "The sugars add to the size on a gel."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         175,
+         0.11
+        ]
+       },
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "kDa",
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "cel-membrane-topology-13",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The only hydrophobic stretch of a protein is its last 22 amino acids. About 40 amino acids of a growing chain are hidden in the ribosome. Why can this protein not enter the ER in the usual way?",
+   "options": [
+    "Its stretch is too short to cross a bilayer",
+    "Translation ends before the stretch has come out of the ribosome",
+    "The ribosome is too large to come near the ER",
+    "Its start is already folded inside the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such a tail-anchored protein is caught by chaperones after it is finished and set into the membrane by a separate machine that uses ATP.",
+    "options": [
+     "22 amino acids make 3.3 nm of helix, which is enough.",
+     "Right: SRP has nothing to bind while the chain is still growing.",
+     "Ribosomes sit on the ER all the time.",
+     "Nothing here sends it to the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-14",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein has a signal sequence that is cut off, followed by 7 hydrophobic stretches that all cross. Its start is inside the ER. How many of its loops, not counting the two ends, lie in the cytosol?",
+   "why": {
+    "correct": "Seven crossings give 6 loops. The start is inside the ER, so the first loop is in the cytosol, the next is inside the ER, and so on: 3 and 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That counts the loops on both sides."
+     },
+     {
+      "value": 4,
+      "why": "That counts the end of the chain as a loop. With 7 crossings the end is in the cytosol, but it is not a loop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-15",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A receptor in the plasma membrane is tagged at its start. A protease is added outside whole, living cells, and the tag is lost. Microsomes made from the same cells, with the cytosolic face outside, are treated with the same protease, and the tag survives. What is the best reading?",
+   "options": [
+    "The start is outside the cell, and so inside the microsome",
+    "The two results contradict each other, so one of them is wrong",
+    "The start is in the cytosol, and the protease enters living cells",
+    "The protein turns around when microsomes are made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before you read a protease test, ask which face is turned toward the protease.",
+    "options": [
+     "Right: the two results agree, because the inside of the ER matches the outside of the cell.",
+     "Whole cells and microsomes expose opposite faces.",
+     "A protease does not cross the membrane of a living cell.",
+     "Proteins keep their direction in the membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-16",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would you expect to turn a single-pass protein with a signal-anchor sequence around? Select all that apply.",
+   "options": [
+    "Adding ten sugar sites to its end",
+    "Making the hydrophobic stretch two amino acids longer",
+    "Moving the lysines from one side of the stretch to the other",
+    "Adding more SRP to the cell"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Change what the machinery reads when it sets the direction: the charges at both ends of the stretch.",
+    "options": [
+     "Sugars mark the side. They are added after the side has been chosen.",
+     "A slightly longer helix still fits in either direction.",
+     "Right: the more positive side tends to stay in the cytosol.",
+     "SRP brings the protein to the membrane. It does not choose the direction."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-topology-17",
+   "unit": "protein-sorting",
+   "topic": "membrane-topology",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Follow the chain from its start and change sides at each crossing."
+   },
+   "specific": {
+    "frame": "A cut signal sequence and one stop-transfer sequence leave the start of the protein ___ and its end ___. A signal-anchor sequence with more positive charge before it leaves the start ___.",
+    "slots": {
+     "a": {
+      "label": "Start, first protein",
+      "options": [
+       "inside the ER",
+       "in the cytosol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The start went through the channel before the transfer was stopped."
+      }
+     },
+     "b": {
+      "label": "End, first protein",
+      "options": [
+       "in the cytosol",
+       "inside the ER"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "After the stop, the rest of the chain is made outside the channel."
+      }
+     },
+     "c": {
+      "label": "Start, second protein",
+      "options": [
+       "in the cytosol",
+       "inside the ER"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The more positive side stays in the cytosol."
+      }
+     }
+    },
+    "model": "The first protein has its start inside the ER and its end in the cytosol. The second has its start in the cytosol."
+   }
+  }
+ ]
+}
