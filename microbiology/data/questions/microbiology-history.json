@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "microbiology-history-s1": {
+   "kind": "quantitative",
+   "title": "Jars of broth",
+   "text": "A class repeats an old argument with 80 jars of meat broth, 20 for each treatment. Clear broth turns cloudy when microbes grow in it.",
+   "invented": true,
+   "table": {
+    "caption": "Cloudy jars (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Cloudy after 10 days (of 20)"
+    ],
+    "rows": [
+     [
+      "Boiled, left open",
+      "19"
+     ],
+     [
+      "Boiled, closed with a cotton plug",
+      "1"
+     ],
+     [
+      "Boiled, closed with a plug, and the used plug pushed into the broth on day 3",
+      "20"
+     ],
+     [
+      "Not boiled, closed with a cotton plug",
+      "20"
+     ]
+    ]
+   }
+  },
+  "microbiology-history-s2": {
+   "kind": "quantitative",
+   "title": "Two clinics in Vienna",
+   "text": "In the 1840s Ignaz Semmelweis worked in a Vienna hospital with two maternity clinics. Medical students, who also dissected bodies, worked in the first. Midwives worked in the second. From mid-May 1847 he had everyone in the first clinic wash their hands in a chlorine solution.",
+   "source": "Semmelweis 1861, hospital records",
+   "table": {
+    "caption": "Births and deaths in the clinics",
+    "cols": [
+     "Clinic and year",
+     "Births",
+     "Deaths of mothers"
+    ],
+    "rows": [
+     [
+      "First, 1846",
+      "4,010",
+      "459"
+     ],
+     [
+      "Second, 1846",
+      "3,754",
+      "105"
+     ],
+     [
+      "First, 1847",
+      "3,490",
+      "176"
+     ],
+     [
+      "First, 1848",
+      "3,556",
+      "45"
+     ]
+    ]
+   }
+  },
+  "microbiology-history-s3": {
+   "kind": "quantitative",
+   "title": "Fish in a hatchery",
+   "text": "Fish in a hatchery develop skin sores. A biologist rubs skin samples from 10 sick and 10 healthy fish onto agar plates and notes which kinds of colony grow.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies from fish skin (invented data for practice)",
+    "cols": [
+     "Colony",
+     "Found on sick fish (of 10)",
+     "Found on healthy fish (of 10)"
+    ],
+    "rows": [
+     [
+      "White, flat",
+      "10",
+      "10"
+     ],
+     [
+      "Yellow, domed",
+      "9",
+      "0"
+     ],
+     [
+      "Pink, wrinkled",
+      "3",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-microbiology-history-1",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did the germ theory of disease claim?",
+   "options": [
+    "Microbes arise from dead matter when it decays",
+    "Particular microbes cause particular diseases",
+    "Any microbe that enters the body causes disease",
+    "Bad air rising from waste causes most diseases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word \"particular\" matters: it turned a vague fear of dirt into a claim that could be tested.",
+    "options": [
+     "That is spontaneous generation, an older and different idea.",
+     "Right: a given disease has a given microbe behind it, which can be found and tested.",
+     "Most microbes harm no one. The theory is about particular ones.",
+     "That is the older idea of bad air, which germ theory replaced."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-2",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison tests whether something carried by the air starts the growth?",
+   "stimulus": "microbiology-history-s1",
+   "options": [
+    "Boiled and plugged against not boiled and plugged",
+    "Boiled and open against not boiled and plugged",
+    "Not boiled and plugged against the plug pushed in",
+    "Boiled and open against boiled and plugged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the pair that differs in one thing.",
+    "options": [
+     "That tests what boiling does. Both kinds of jar are closed.",
+     "Two things differ here, so the result has two explanations.",
+     "Boiling differs, and so does the plug.",
+     "Right: the broth is the same, and the plug that filters the air is the one difference."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-3",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says that boiling ruined the broth, so nothing could have grown in it anyway. Which result answers this best?",
+   "stimulus": "microbiology-history-s1",
+   "options": [
+    "The 20 jars that were not boiled turned cloudy",
+    "One of the boiled and plugged jars turned cloudy",
+    "The jars with the plug pushed in turned cloudy",
+    "Most jars that were left open kept some broth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pasteur faced the same objection and answered it the same way: he let dust reach boiled broth, and it teemed with life.",
+    "options": [
+     "That broth was never boiled, so it says nothing about boiled broth.",
+     "One jar of 20 is weak evidence, and it might have leaked.",
+     "Right: that broth was boiled, and it fed microbes well once some got in.",
+     "How much broth was left does not show what can grow in it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-4",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the boiled jars with a plug stayed clear?",
+   "stimulus": "microbiology-history-s1",
+   "why": {
+    "correct": "19 of 20 stayed clear: $\\frac{19}{20} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        1
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the percent that turned cloudy. The question asks for the clear ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-5",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Complete the conclusion of the experiment.",
+   "stimulus": "microbiology-history-s1",
+   "why": {
+    "correct": "Microbes come from microbes. That is the end of spontaneous generation as an explanation for spoiled food."
+   },
+   "specific": {
+    "frame": "The plug lets ___ through and stops ___. Growth in the boiled broth therefore came from ___.",
+    "slots": {
+     "a": {
+      "label": "What passes",
+      "options": [
+       "air",
+       "dust with microbes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If dust came through, the plugged jars would have turned cloudy."
+      }
+     },
+     "b": {
+      "label": "What is stopped",
+      "options": [
+       "dust that carries microbes",
+       "oxygen",
+       "all air"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cotton does not stop gases.",
+       "2": "The plug is full of small spaces, and air moves through them."
+      }
+     },
+     "c": {
+      "label": "Where growth came from",
+      "options": [
+       "microbes that were already alive",
+       "the broth itself"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the plugged jars would have turned cloudy too."
+      }
+     }
+    },
+    "model": "The plug lets air through and stops dust that carries microbes. Growth therefore came from microbes that were already alive."
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-6",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the death rate in the first clinic in 1846, in deaths per 100 births?",
+   "stimulus": "microbiology-history-s2",
+   "why": {
+    "correct": "$\\frac{459}{4010} \\times 100 = 11.4$ deaths for each 100 births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      459,
+      4010,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rate",
+       "args": [
+        4010,
+        459
+       ]
+      },
+      "why": "You divided births by deaths. Deaths go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-7",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1846, how many times higher was the death rate in the first clinic than in the second?",
+   "stimulus": "microbiology-history-s2",
+   "why": {
+    "correct": "$\\frac{11.4}{2.80} = 4.1$ times. The rates have to be compared, because the clinics had different numbers of births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "rate",
+       "args": [
+        459,
+        4010,
+        100
+       ]
+      },
+      {
+       "fn": "rate",
+       "args": [
+        105,
+        3754,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        459,
+        105
+       ]
+      },
+      "why": "That compares the numbers of deaths. Divide each by its births first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-8",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the 1846 rate had continued in the first clinic, how many deaths would there have been in 1848?",
+   "stimulus": "microbiology-history-s2",
+   "why": {
+    "correct": "$3556 \\times \\frac{459}{4010} = 407$ deaths. There were 45, so about 360 fewer women died."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3556,
+      {
+       "fn": "div",
+       "args": [
+        459,
+        4010
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3556,
+          {
+           "fn": "div",
+           "args": [
+            459,
+            4010
+           ]
+          }
+         ]
+        },
+        45
+       ]
+      },
+      "why": "That is how many fewer deaths there were. The question asks for the number expected at the old rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-9",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which other fact would most strengthen the claim that hands carried the cause?",
+   "stimulus": "microbiology-history-s2",
+   "options": [
+    "The second clinic did no dissections and stayed low",
+    "The hospital had stood in the same city for 60 years",
+    "The first clinic had more births than the second in 1846",
+    "Chlorine solution also removes the smell of dissection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good explanation accounts for the difference between the clinics and for the drop after washing. Semmelweis did not know about bacteria, and many colleagues rejected his results.",
+    "options": [
+     "Right: the group without the suspected cause has a low rate, as the claim predicts.",
+     "Both clinics were in the same city, so this explains no difference.",
+     "The rate already takes the number of births into account.",
+     "Smell was why he chose it. It does not show what caused the deaths."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-10",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kind of colony is the best suspect for the cause of the sores?",
+   "stimulus": "microbiology-history-s3",
+   "options": [
+    "White and flat, found on each of the ten sick fish",
+    "Yellow and domed, found on nine sick fish",
+    "Pink and wrinkled, found on just a few fish",
+    "White and pink together, found on 3 sick fish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A suspect should go with the disease, not just be present in it.",
+    "options": [
+     "It is on all of the healthy fish too, so it does not separate the groups.",
+     "Right: it is common on sick fish and missing from healthy ones.",
+     "It is slightly more common on the healthy fish.",
+     "Seven sick fish lack this pair."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-11",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of all the fish that carried pink, wrinkled colonies, what percent were sick?",
+   "stimulus": "microbiology-history-s3",
+   "why": {
+    "correct": "Seven fish carried them and 3 were sick: $\\frac{3}{7} = 43\\%$. That is close to half, as you would expect if the microbe had nothing to do with the sores."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      {
+       "fn": "add",
+       "args": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the share of the sick fish that carried it. Divide by all carriers instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-12",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the biologist need a pure culture of the yellow microbe before testing whether it causes sores?",
+   "stimulus": "microbiology-history-s3",
+   "options": [
+    "A pure culture grows faster than a mixed one",
+    "A pure culture is safe to touch with bare hands",
+    "A mixture would not stick to the skin of a fish",
+    "With a mixture, any member could be the cause"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test of one suspect needs one suspect.",
+    "options": [
+     "Speed is not the point, and it may even be slower.",
+     "A pure culture of a pathogen is no safer than a mixed one.",
+     "A mixture sticks as well as a single kind.",
+     "Right: one kind in, one possible cause out."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-13",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One yellow colony is spread on a fresh plate. Yellow and white colonies grow. What is the best next step?",
+   "stimulus": "microbiology-history-s3",
+   "options": [
+    "Pick one yellow colony and spread it again",
+    "Use the plate, since most colonies are yellow",
+    "Conclude that yellow microbes turn into white ones",
+    "Throw the plate away and blame the agar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Labs repeat this step until one kind of colony comes back each time.",
+    "options": [
+     "Right: the first pick was mixed. Repeating from a single colony separates the kinds.",
+     "Mostly yellow is still a mixture.",
+     "A mixed pick is far more likely, and a repeat would show it.",
+     "The agar is fine. It grew what was put on it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-14",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Early workers grew microbes on gelatin, which melts below 30 °C. In the 1880s Fanny Hesse suggested agar, which stays solid far above 37 °C once it has set. Why did this matter for the study of human disease?",
+   "options": [
+    "Agar feeds microbes better than gelatin does",
+    "Agar kills the harmless microbes in a sample",
+    "Agar plates stay solid at body temperature",
+    "Agar makes the colonies of pathogens turn yellow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A solid surface keeps the descendants of each cell in one place. That is what makes a colony, and a pure culture.",
+    "options": [
+     "Few microbes can eat agar at all. The food is added to it.",
+     "Agar does not choose. Harmless ones grow on it too.",
+     "Right: microbes from people often grow best near 37 °C, where gelatin is a liquid and colonies run together.",
+     "Color comes from the microbe or from added dyes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-15",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements match what these people showed? Select all that apply.",
+   "options": [
+    "Antonie van Leeuwenhoek proved that microbes cause disease",
+    "Joseph Lister cut infections by treating wounds with carbolic acid",
+    "Louis Pasteur discovered that boiled broth makes its own microbes",
+    "Robert Koch linked one kind of bacterium to tuberculosis"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Seeing microbes, showing where they come from and linking them to a disease were three separate steps.",
+    "options": [
+     "Not right: in the 1670s he saw and drew them. The link to disease came some 200 years later.",
+     "Right: in the 1860s he took up the idea that microbes make wounds fester.",
+     "Not right: he showed the opposite.",
+     "Right: he announced it in 1882."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-16",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pasteur's flask has a long neck bent like an S and open at the end. Boiled broth in it stays clear for months. What happens if the flask is tipped so that broth runs into the bend and back?",
+   "options": [
+    "It stays clear, because boiling protects it",
+    "It turns cloudy, as dust lies in the bend",
+    "It turns cloudy, because fresh air gets in",
+    "It stays clear, because broth in glass is dead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The flask was open to air but not to dust. That is why the result was so hard to argue with.",
+    "options": [
+     "Boiling killed what was in the broth. It does not protect against what comes later.",
+     "Right: the bend had trapped dust with microbes on it, and tipping washes them into the broth.",
+     "Air could reach the broth all along through the open end.",
+     "The same broth supports growth once a microbe gets in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbiology-history-17",
+   "unit": "microbial-world",
+   "topic": "microbiology-history",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hospital tries a new way of cleaning tools. Before it, 54 of 900 wounds became infected. After it, 18 of 1,200 did. Write the setup for how many times higher the rate was before. Then give the number.",
+   "why": {
+    "correct": "$\\frac{54/900}{18/1200} = \\frac{0.060}{0.015} = 4.0$ times. These numbers are invented."
+   },
+   "setup": {
+    "answer": "(54/900) / (18/1200)",
+    "mistakes": [
+     {
+      "expr": "(54*1) / (18*1)",
+      "why": "That compares counts. Divide each by its number of wounds first."
+     },
+     {
+      "expr": "(18/1200) / (54/900)",
+      "why": "That is upside down. The question asks how many times higher the rate was before."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         54,
+         900
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         18,
+         1200
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}
