@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "lineweaver-burk-s1": {
+   "kind": "quantitative",
+   "title": "Four points on a line",
+   "text": "An enzyme was measured at four substrate concentrations. The table gives the reciprocals. Rates are in μM/min.",
+   "invented": true,
+   "table": {
+    "caption": "Reciprocals of the data (invented data for practice)",
+    "cols": [
+     "1/[S] (mM<sup>−1</sup>)",
+     "1/<i>v</i><sub>0</sub> (min/μM)"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "0.035"
+     ],
+     [
+      "1.0",
+      "0.045"
+     ],
+     [
+      "2.0",
+      "0.065"
+     ],
+     [
+      "4.0",
+      "0.105"
+     ]
+    ]
+   }
+  },
+  "lineweaver-burk-s2": {
+   "kind": "quantitative",
+   "title": "What a small error does",
+   "text": "Two tubes are each misread by the same small amount, 0.5 μM/min.",
+   "invented": true,
+   "table": {
+    "caption": "Rates in μM/min and their reciprocals (invented data for practice)",
+    "cols": [
+     "Tube",
+     "True rate",
+     "Measured rate",
+     "1/true",
+     "1/measured"
+    ],
+    "rows": [
+     [
+      "Low substrate",
+      "2.0",
+      "1.5",
+      "0.500",
+      "0.667"
+     ],
+     [
+      "High substrate",
+      "40.0",
+      "39.5",
+      "0.0250",
+      "0.0253"
+     ]
+    ]
+   }
+  },
+  "lineweaver-burk-s3": {
+   "kind": "quantitative",
+   "title": "Two substrates, two patterns",
+   "text": "Two enzymes each need two substrates, F and G. For each enzyme, 1/<i>v</i><sub>0</sub> was plotted against 1/[F] at three fixed concentrations of G.",
+   "invented": true,
+   "table": {
+    "caption": "Lines for the two enzymes (relative units) (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "[G]",
+     "Slope",
+     "Crosses the upright axis at"
+    ],
+    "rows": [
+     [
+      "1",
+      "Low",
+      "2.0",
+      "4.0"
+     ],
+     [
+      "1",
+      "Medium",
+      "2.0",
+      "2.0"
+     ],
+     [
+      "1",
+      "High",
+      "2.0",
+      "1.0"
+     ],
+     [
+      "2",
+      "Low",
+      "6.0",
+      "4.0"
+     ],
+     [
+      "2",
+      "Medium",
+      "3.0",
+      "2.0"
+     ],
+     [
+      "2",
+      "High",
+      "1.5",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-lineweaver-burk-1",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a Lineweaver-Burk plot show?",
+   "options": [
+    "1/<i>v</i><sub>0</sub> against 1/[S]",
+    "<i>v</i><sub>0</sub> against [S]",
+    "Product against time",
+    "log <i>v</i><sub>0</sub> against log [S]"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Turn both sides of the equation upside down and you get the equation of a line.",
+    "options": [
+     "Right: both axes are reciprocals, which gives a straight line.",
+     "That is the usual curve, which bends.",
+     "That is a progress curve.",
+     "Logs do not turn the Michaelis-Menten equation into a straight line."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-2",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>V</i><sub>max</sub>, in μM per minute?",
+   "stimulus": "lineweaver-burk-s1",
+   "why": {
+    "correct": "The slope is $\\frac{0.105 - 0.045}{4.0 - 1.0} = 0.020$. Going back from 0.5 to 0: 0.035 − 0.5 × 0.020 = 0.025. Then $\\frac{1}{0.025} = 40$ μM/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.025
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.035
+       ]
+      },
+      "why": "That is the reciprocal of the lowest reading. Extend the line to 1/[S] = 0 first."
+     },
+     {
+      "value": 0.025,
+      "why": "That is 1/Vmax. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-3",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>m</sub>, in mM?",
+   "stimulus": "lineweaver-burk-s1",
+   "why": {
+    "correct": "The slope is <i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>, so $K_m = 0.020 \\times 40 = 0.80$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.02,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "That is the slope. Multiply it by Vmax."
+     },
+     {
+      "value": 1.25,
+      "why": "That is 1/Km. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-4",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the line cross the horizontal axis, in mM<sup>−1</sup>? Include the sign.",
+   "stimulus": "lineweaver-burk-s1",
+   "why": {
+    "correct": "It crosses at $-\\frac{1}{K_m} = -\\frac{1}{0.80} = -1.25$ mM<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "The crossing lies to the left of zero, so it is negative."
+     },
+     {
+      "value": -0.8,
+      "why": "Turn the Km over: the crossing is at −1/Km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-5",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rate was measured at the last point of the table, in μM per minute?",
+   "stimulus": "lineweaver-burk-s1",
+   "why": {
+    "correct": "$\\frac{1}{0.105} = 9.5$ μM/min, at a substrate concentration of 1/4.0 = 0.25 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.105
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.105,
+      "why": "That is the reciprocal of the rate. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-6",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the reciprocal too high for the low substrate tube?",
+   "stimulus": "lineweaver-burk-s2",
+   "why": {
+    "correct": "$\\frac{0.667}{0.500} = 1.33$, so it is 33% too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          1.5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the error in the rate itself, 0.5 out of 2.0. The question asks about the reciprocal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-7",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And for the high substrate tube?",
+   "stimulus": "lineweaver-burk-s2",
+   "why": {
+    "correct": "$\\frac{40.0}{39.5} = 1.013$, so it is 1.3% too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          40,
+          39.5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 33.3,
+      "why": "That is the low substrate tube. Use the second row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-8",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this mean for a line drawn through the reciprocals?",
+   "stimulus": "lineweaver-burk-s2",
+   "options": [
+    "The points on the left are the least certain ones",
+    "Each point deserves the same trust",
+    "Points far to the right are the least certain",
+    "The errors cancel when both axes are turned over"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The far right of the plot is the low substrate end, where rates are small and hard to measure.",
+    "options": [
+     "The left side is high substrate, where the error was just 1.3%.",
+     "The errors differ by about 25 times.",
+     "Right: low substrate gives a large 1/[S] and a large error, and those points tilt the line.",
+     "They grow at low rates instead."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-9",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should a lab get its final values for <i>V</i><sub>max</sub> and <i>K</i><sub>m</sub> today?",
+   "stimulus": "lineweaver-burk-s2",
+   "options": [
+    "Draw the best line by eye through the reciprocals",
+    "Take the highest rate measured as <i>V</i><sub>max</sub>",
+    "Average <i>V</i><sub>max</sub> and <i>K</i><sub>m</sub> from pairs of points",
+    "Fit the curve to the raw rates by computer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use the straight line to look at patterns. Use curve fitting to get numbers.",
+    "options": [
+     "A few bad points at low substrate would pull it off.",
+     "The curve may still be climbing there.",
+     "Pairs with a low rate carry large errors.",
+     "Right: every rate keeps its own error, and nothing is stretched."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-10",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three lines look like for enzyme 1?",
+   "stimulus": "lineweaver-burk-s3",
+   "options": [
+    "They meet at one point on the upright axis",
+    "They are parallel",
+    "They meet at one point left of the upright axis",
+    "They lie on top of each other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal slopes mean parallel lines.",
+    "options": [
+     "They cross that axis at 4.0, 2.0 and 1.0.",
+     "Right: the slopes are equal and the lines are shifted.",
+     "Lines with equal slopes do not meet.",
+     "The crossing points differ."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-11",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does that pattern suggest about enzyme 1?",
+   "stimulus": "lineweaver-burk-s3",
+   "options": [
+    "A product leaves before the second substrate binds",
+    "F and G are both bound before the first product leaves",
+    "G is not needed for the reaction",
+    "F and G bind to two separate enzymes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a ping-pong mechanism the first half of the reaction is finished before G arrives.",
+    "options": [
+     "Right: parallel lines are the mark of a ping-pong mechanism.",
+     "That gives lines that meet, as for enzyme 2.",
+     "The lines shift with [G], so it matters.",
+     "One enzyme is in the tube."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-12",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You mix enzyme 1 with F alone, with no G. What do you expect?",
+   "stimulus": "lineweaver-burk-s3",
+   "options": [
+    "No product, since both substrates have to be bound at the same time",
+    "A steady flow of product for hours",
+    "A small amount of the first product, about one for each site",
+    "G forms from F, and the reaction goes on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Finding the enzyme with a piece of F bonded to it would be strong support.",
+    "options": [
+     "That is what a sequential mechanism would give.",
+     "Without G the enzyme cannot be reset.",
+     "Right: each enzyme does the first half and then waits, carrying a group from F.",
+     "The enzyme does not turn one substrate into the other."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-13",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where do the three lines of enzyme 2 meet?",
+   "stimulus": "lineweaver-burk-s3",
+   "options": [
+    "On the upright axis, at 1.0",
+    "Nowhere, since the three lines are parallel",
+    "To the right of the upright axis",
+    "On the horizontal axis, near −0.67"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lines that meet mean that F and G are on the enzyme at the same time.",
+    "options": [
+     "They cross that axis at three different points.",
+     "Their slopes are 6.0, 3.0 and 1.5.",
+     "At positive 1/[F] the steeper line lies higher and higher above the others.",
+     "Right: −4.0/6.0, −2.0/3.0 and −1.0/1.5 are all −0.67."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-14",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line on a Lineweaver-Burk plot has a slope of 0.030 mM·min/μM and crosses the upright axis at 0.0050 min/μM. Write the setup for <i>K</i><sub>m</sub>. Then give the number in mM.",
+   "why": {
+    "correct": "$K_m = \\frac{slope}{1/V_{max}} = \\frac{0.030}{0.0050} = 6.0$ mM."
+   },
+   "setup": {
+    "answer": "0.030/0.0050",
+    "mistakes": [
+     {
+      "expr": "0.0050/0.030",
+      "why": "Upside down: that is 1/Km."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.03,
+       0.005
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-15",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a Lineweaver-Burk plot, where is the tube with the most substrate?",
+   "options": [
+    "Farthest from the upright axis, on the right",
+    "Closest to the upright axis",
+    "On the horizontal axis",
+    "At the left end, where 1/[S] is negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The upright axis itself stands for endless substrate, which is why it gives <i>V</i><sub>max</sub>.",
+    "options": [
+     "A large 1/[S] means little substrate.",
+     "Right: 1/[S] is small when [S] is large.",
+     "There 1/<i>v</i><sub>0</sub> would be zero, and no real rate gives that.",
+     "Concentrations are positive, so there are no measured points there."
+    ]
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-16",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Read the changes in a line.",
+   "why": {
+    "correct": "Everything on this plot is upside down: high on the axis means a small maximum."
+   },
+   "specific": {
+    "frame": "A mutant gives a line that crosses the upright axis at a higher point, so its <i>V</i><sub>max</sub> is ___. It crosses the horizontal axis at the same point, so its <i>K</i><sub>m</sub> is ___. Its line is therefore ___.",
+    "slots": {
+     "a": {
+      "label": "<i>V</i><sub>max</sub>",
+      "options": [
+       "lower",
+       "higher",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The axis shows 1/<i>V</i><sub>max</sub>. A higher point means a smaller maximum.",
+       "2": "The crossing point has moved."
+      }
+     },
+     "b": {
+      "label": "<i>K</i><sub>m</sub>",
+      "options": [
+       "the same",
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would move the crossing point closer to zero.",
+       "2": "That would move the crossing point further left."
+      }
+     },
+     "c": {
+      "label": "Slope",
+      "options": [
+       "steeper",
+       "flatter",
+       "unchanged"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is <i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>, and <i>V</i><sub>max</sub> has dropped.",
+       "2": "<i>K</i><sub>m</sub> is the same, but <i>V</i><sub>max</sub> has dropped."
+      }
+     }
+    },
+    "model": "The mutant has a lower Vmax and the same Km, so its line is steeper."
+   }
+  },
+  {
+   "id": "bch-lineweaver-burk-17",
+   "unit": "enzyme-kinetics",
+   "topic": "lineweaver-burk",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Lineweaver-Burk plot good for today? Select all that apply.",
+   "options": [
+    "Giving the most accurate <i>V</i><sub>max</sub> and <i>K</i><sub>m</sub>",
+    "Showing at a glance what kind of inhibitor is present",
+    "Telling mechanisms with two substrates apart",
+    "Measuring how fast ES forms in the first milliseconds"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "It is a picture for the eye, not a tool for exact numbers.",
+    "options": [
+     "Not right: it stretches the errors at low substrate. Curve fitting does better.",
+     "Right: each kind gives its own pattern of lines.",
+     "Right: parallel lines and lines that meet mean different things.",
+     "Not right: the plot uses initial rates in the steady state."
+    ]
+   }
+  }
+ ]
+}
