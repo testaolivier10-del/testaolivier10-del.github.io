@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "nervous-system-infections-s1": {
+   "kind": "quantitative",
+   "title": "Four samples of cerebrospinal fluid",
+   "text": "Four people have a lumbar puncture. Three of them have fever, headache and a stiff neck. Healthy fluid holds up to 5 white blood cells per µL and a glucose level above half of that in blood.",
+   "invented": true,
+   "table": {
+    "caption": "Cerebrospinal fluid (invented data for practice)",
+    "cols": [
+     "Person",
+     "Look",
+     "White blood cells per µL",
+     "Glucose in fluid / in blood (mg/dL)",
+     "Other result"
+    ],
+    "rows": [
+     [
+      "P, 19, lives in a dormitory",
+      "Cloudy",
+      "2,400, mostly neutrophils",
+      "18 / 95",
+      "Gram-negative cocci in pairs"
+     ],
+     [
+      "Q, 8",
+      "Clear",
+      "140, mostly lymphocytes",
+      "60 / 90",
+      "Enterovirus RNA"
+     ],
+     [
+      "S, 41, has untreated HIV",
+      "Clear",
+      "90, mostly lymphocytes",
+      "26 / 88",
+      "Negative stain: round cells with a wide halo"
+     ],
+     [
+      "T, 30, had a severe headache",
+      "Clear",
+      "2",
+      "62 / 94",
+      "No microbe found"
+     ]
+    ]
+   }
+  },
+  "nervous-system-infections-s2": {
+   "kind": "quantitative",
+   "title": "Two toxins, two opposite pictures",
+   "text": "Researchers record signals at a nerve and muscle after adding one of two bacterial toxins.",
+   "invented": true,
+   "table": {
+    "caption": "Signals with and without toxin (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Inhibitory signal released in the spinal cord",
+     "Acetylcholine released at the muscle",
+     "Muscle"
+    ],
+    "rows": [
+     [
+      "No toxin",
+      "100%",
+      "100%",
+      "Contracts and relaxes"
+     ],
+     [
+      "Toxin 1",
+      "4%",
+      "100%",
+      "Locked in contraction"
+     ],
+     [
+      "Toxin 2",
+      "100%",
+      "3%",
+      "Limp"
+     ]
+    ]
+   }
+  },
+  "nervous-system-infections-s3": {
+   "kind": "quantitative",
+   "title": "Rabies: a race along a nerve",
+   "text": "A bite leaves rabies virus in a muscle. It travels up a nerve to the brain. Suppose that it moves 25 mm a day. After a first dose of vaccine, a person's own antibodies need about 10 days to appear.",
+   "invented": true,
+   "table": {
+    "caption": "Three bites (invented data for practice)",
+    "cols": [
+     "Person",
+     "Place of the bite",
+     "Distance to the brain (mm)"
+    ],
+    "rows": [
+     [
+      "Ben",
+      "Foot",
+      "1,500"
+     ],
+     [
+      "Carla",
+      "Hand",
+      "900"
+     ],
+     [
+      "Dov",
+      "Cheek",
+      "150"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-nervous-system-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of glucose in the fluid to glucose in the blood for P?",
+   "stimulus": "nervous-system-infections-s1",
+   "why": {
+    "correct": "$\\frac{18}{95} = 0.19$. A healthy ratio is above 0.5, so glucose is very low."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      95
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        95,
+        18
+       ]
+      },
+      "why": "That is upside down. Put the fluid on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which microbe did P most likely have?",
+   "stimulus": "nervous-system-infections-s1",
+   "options": [
+    "<i>Streptococcus pneumoniae</i>",
+    "<i>Neisseria meningitidis</i>",
+    "<i>Listeria monocytogenes</i>",
+    "<i>Haemophilus influenzae</i> type b"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antibiotics are started at once, often before all results are back. People who lived close to P are offered an antibiotic too.",
+    "options": [
+     "It is a common cause, but it is gram-positive.",
+     "Right: gram-negative cocci in pairs, neutrophils, low glucose, and an age and home that fit.",
+     "It is a gram-positive rod.",
+     "It is a gram-negative rod, and rare now because of the vaccine."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do Q's results suggest?",
+   "stimulus": "nervous-system-infections-s1",
+   "options": [
+    "Bacterial meningitis that needs surgery",
+    "Fungal meningitis from the soil",
+    "A healthy sample with no infection",
+    "Viral meningitis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most people with enteroviral meningitis get well with rest and fluids. No antibiotic helps.",
+    "options": [
+     "Neutrophils and a low glucose would be expected.",
+     "Glucose is usually low, and enterovirus RNA was found.",
+     "140 white blood cells is far above 5.",
+     "Right: lymphocytes, a normal glucose ratio of 0.67, and viral RNA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the round cells with a halo in S's fluid?",
+   "stimulus": "nervous-system-infections-s1",
+   "options": [
+    "<i>Cryptococcus</i>, a yeast",
+    "White blood cells that have swollen",
+    "<i>Streptococcus pneumoniae</i>",
+    "Poliovirus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This fungus from soil and bird droppings rarely harms people with strong T cells. Treatment uses antifungals such as amphotericin B with flucytosine, then fluconazole, and treatment of HIV.",
+    "options": [
+     "Right: the capsule keeps the dark background away, so a clear ring shows.",
+     "White blood cells have no capsule and show no halo in a negative stain.",
+     "It has a capsule too, but its cells are tiny cocci in pairs.",
+     "A virus is far too small to be seen like this."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bacterium makes toxin 1?",
+   "stimulus": "nervous-system-infections-s2",
+   "options": [
+    "<i>Clostridium botulinum</i>",
+    "<i>Vibrio cholerae</i>",
+    "<i>Clostridium tetani</i>",
+    "<i>Corynebacterium diphtheriae</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The jaw muscles are often the first to lock, which gave the disease the name lockjaw.",
+    "options": [
+     "Its toxin stops acetylcholine, so the muscle would be limp.",
+     "Its toxin acts on the gut, not on nerves.",
+     "Right: tetanus toxin blocks the inhibitory signal, so nothing tells the muscle to relax.",
+     "Its toxin stops protein synthesis in many kinds of cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does toxin 2 leave the muscle limp?",
+   "stimulus": "nervous-system-infections-s2",
+   "options": [
+    "It destroys the muscle fibers",
+    "It gets no order to contract",
+    "It makes the inhibitory signal stronger",
+    "It uses up the calcium in the muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is botulism. When the breathing muscles go limp, the person needs a ventilator.",
+    "options": [
+     "The fibers are intact. They get no signal.",
+     "Right: the nerve ending cannot release acetylcholine, which carries the order.",
+     "That signal stays at 100%.",
+     "The table shows a loss of acetylcholine, not of calcium."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Antitoxin is given for both diseases. Why must it come early?",
+   "stimulus": "nervous-system-infections-s2",
+   "options": [
+    "It breaks down after one hour in the body",
+    "It kills the bacteria while they are few",
+    "It works in children and not in adults",
+    "It binds free toxin, not toxin inside a nerve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After that, care supports breathing until new nerve endings work.",
+    "options": [
+     "Antibodies last for weeks.",
+     "It binds toxin. Antibiotics act on bacteria.",
+     "Age is not the reason.",
+     "Right: once inside, the toxin is out of reach, and the nerve needs weeks to recover."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who has recovered from tetanus asks whether the vaccine is still needed. What is right?",
+   "stimulus": "nervous-system-infections-s2",
+   "options": [
+    "Yes, the illness leaves no lasting immunity",
+    "No, because antibodies from the illness last for life",
+    "No, because the bacterium has left the soil",
+    "Yes, because the vaccine kills endospores in the wound"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The toxoid is harmless and given in a much larger amount, so memory cells form. Boosters are advised every 10 years.",
+    "options": [
+     "Right: the amount of toxin that makes a person ill is too small to train the immune system.",
+     "That is true of measles, not of tetanus.",
+     "Endospores are in soil everywhere.",
+     "The vaccine is a toxoid. It trains antibodies against the toxin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days would the virus need to reach Carla's brain?",
+   "stimulus": "nervous-system-infections-s3",
+   "why": {
+    "correct": "$\\frac{900}{25} = 36$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        900,
+        25
+       ]
+      },
+      "why": "You multiplied. Divide the distance by the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For whom would the vaccine alone come too late in this model?",
+   "stimulus": "nervous-system-infections-s3",
+   "options": [
+    "Ben",
+    "Carla",
+    "Dov",
+    "Ben and Carla"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real incubation varies a lot, usually from weeks to months, so nobody waits to see.",
+    "options": [
+     "He has about 60 days.",
+     "She has more than a month.",
+     "Right: 150/25 = 6 days, and his own antibodies need about 10.",
+     "Both have more time than the vaccine needs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rabies immune globulin is put into and around the wound on the first day. What does it do?",
+   "stimulus": "nervous-system-infections-s3",
+   "options": [
+    "It trains memory cells for the next bite",
+    "It gives ready-made antibodies at once",
+    "It kills nerve cells to block the way",
+    "It turns the virus into a vaccine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Post-exposure prophylaxis has three parts: washing the wound well, immune globulin, and a series of vaccine doses. A person who was vaccinated before does not need the globulin.",
+    "options": [
+     "That is the job of the vaccine.",
+     "Right: this is passive immunity, and it covers the first days.",
+     "It does not harm nerves.",
+     "It neutralizes virus. The vaccine is a separate injection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person wakes up with a bat in the bedroom and sees no bite. What is the reason to call a health professional?",
+   "stimulus": "nervous-system-infections-s3",
+   "options": [
+    "Bats carry a virus that spreads through the house",
+    "Most bats in North America have rabies",
+    "Rabies can be cured in the first week of signs",
+    "A bat bite can be too small to notice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fewer than 10 people a year die of rabies in the United States, and about 100,000 get this treatment after a possible contact.",
+    "options": [
+     "Rabies does not spread from rooms or furniture.",
+     "Few bats do, which is why the bat is tested if possible.",
+     "After signs begin, rabies is nearly always fatal.",
+     "Right: the teeth are tiny, and treatment works only before signs begin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 in 200 infections with poliovirus leads to lasting paralysis. A district finds 4 children with paralysis from polio. About how many infections does that suggest?",
+   "why": {
+    "correct": "$4 \\times 200 = 800$ infections. Most of them passed without notice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      200
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        4
+       ]
+      },
+      "why": "You divided. Each paralyzed child stands for about 200 infections."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Health workers test sewage for poliovirus in cities where nobody is paralyzed. Why?",
+   "options": [
+    "Infected people without signs shed the virus in stool",
+    "The virus multiplies in sewage pipes",
+    "Sewage shows who has had the vaccine",
+    "Paralysis is caused by a toxin in the water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In December 2026, wild poliovirus still spreads in Afghanistan and Pakistan.",
+    "options": [
+     "Right: the virus grows in the gut, so sewage shows it before a case of paralysis does.",
+     "Viruses multiply inside living cells.",
+     "It cannot show who is protected.",
+     "Poliovirus destroys motor neurons itself. No toxin is involved."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about West Nile virus are right? Select all that apply.",
+   "options": [
+    "Most infected people feel no illness",
+    "Mosquitoes carry it from birds to people",
+    "An antibiotic cures it in the early days",
+    "People are protected by a yearly vaccine"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Prevention means fewer bites: repellent, long sleeves and no standing water.",
+    "options": [
+     "Right: a small share gets fever, and fewer than 1 in 100 get a severe brain or nerve infection.",
+     "Right: birds are the reservoir. People do not have enough virus in the blood to pass it to a mosquito.",
+     "Not right: it is a virus, and there is no specific drug.",
+     "Not right: there is a vaccine for horses and none for people."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person with a fast loss of memory dies. The brain tissue is full of tiny holes, and no DNA, RNA or microbe is found. Which cause fits? Select all that apply.",
+   "options": [
+    "Herpes simplex virus",
+    "<i>Neisseria meningitidis</i>",
+    "A prion",
+    "A tapeworm larva"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "This is Creutzfeldt-Jakob disease. Most cases arise by chance, not from another person or from food.",
+    "options": [
+     "Not right: it would leave viral DNA.",
+     "Not right: it would leave neutrophils and bacterial DNA.",
+     "Right: a misfolded protein with no nucleic acid leaves spongy holes.",
+     "Not right: it would leave a cyst that can be seen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-nervous-system-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "nervous-system-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are pregnant women tested for group B <i>Streptococcus</i> near the end of pregnancy?",
+   "options": [
+    "It causes lasting harm to the mother's spine",
+    "It has to be removed before labor may begin",
+    "It can infect the baby's blood and brain at birth",
+    "It makes the mother's milk unsafe to drink"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cause of meningitis depends on age: group B <i>Streptococcus</i> in newborns, pneumococcus and meningococcus later.",
+    "options": [
+     "It usually lives in the gut and vagina without harm.",
+     "Testing is done to plan antibiotics, not to delay birth.",
+     "Right: an antibiotic during labor lowers this risk for the newborn.",
+     "Breastfeeding is not the problem."
+    ]
+   }
+  }
+ ]
+}
