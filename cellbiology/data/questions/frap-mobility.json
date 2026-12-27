@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "frap-mobility-s1": {
+   "kind": "quantitative",
+   "title": "One protein, three FRAP tests",
+   "text": "A laser bleaches a round spot with a radius of 1.0 µm on the surface of a cell. The glow in the spot is followed until it stops changing. For a round spot, <i>D</i> = 0.224 <i>w</i><sup>2</sup> / <i>t</i><sub>1/2</sub>, where <i>w</i> is the radius and <i>t</i><sub>1/2</sub> is the time to half of the final recovery.",
+   "invented": true,
+   "table": {
+    "caption": "Glow in the bleached spot (invented data for practice)",
+    "cols": [
+     "Glowing molecule",
+     "Before",
+     "Just after bleaching",
+     "Final",
+     "<i>t</i><sub>1/2</sub> (s)"
+    ],
+    "rows": [
+     [
+      "Lipid",
+      "100",
+      "20",
+      "97",
+      "0.40"
+     ],
+     [
+      "Protein J",
+      "100",
+      "20",
+      "52",
+      "8.0"
+     ],
+     [
+      "Protein J without its cytosolic part",
+      "100",
+      "20",
+      "92",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "frap-mobility-s2": {
+   "kind": "quantitative",
+   "title": "Bacteria in the cold and in the heat",
+   "text": "One species of bacterium is grown for many generations at three temperatures. Its lipids are then taken out and tested.",
+   "invented": true,
+   "table": {
+    "caption": "Lipids of the same species (invented data for practice)",
+    "cols": [
+     "Growth temperature (°C)",
+     "Unsaturated tails (%)",
+     "Transition temperature of the lipids (°C)"
+    ],
+    "rows": [
+     [
+      "15",
+      "64",
+      "1"
+     ],
+     [
+      "28",
+      "47",
+      "13"
+     ],
+     [
+      "42",
+      "25",
+      "27"
+     ]
+    ]
+   }
+  },
+  "frap-mobility-s3": {
+   "kind": "quantitative",
+   "title": "What cholesterol does",
+   "text": "Bilayers are made from one phospholipid, with and without cholesterol. A probe reports how freely the tails move. A higher number means more movement.",
+   "invented": true,
+   "table": {
+    "caption": "Movement of lipid tails (invented data for practice)",
+    "cols": [
+     "Cholesterol (% of the lipids)",
+     "Movement at 8 °C",
+     "Movement at 37 °C"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.2",
+      "9.6"
+     ],
+     [
+      "30",
+      "3.0",
+      "5.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-frap-mobility-1",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of protein J is mobile?",
+   "stimulus": "frap-mobility-s1",
+   "why": {
+    "correct": "Recovered: $52 - 20 = 32$. Lost: $100 - 20 = 80$. $\\frac{32}{80} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "frap",
+       "args": [
+        100,
+        20,
+        52
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "That is the final glow. Subtract the 20 that was never bleached, from the top and from the bottom."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          32,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The laser removed 80, not 100. Divide by what was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-2",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the diffusion coefficient of the lipid?",
+   "stimulus": "frap-mobility-s1",
+   "why": {
+    "correct": "$D = \\frac{0.224 \\times 1.0^2}{0.40} = 0.56$ µm<sup>2</sup>/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.224,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "µm^2/s",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.224,
+        0.4
+       ]
+      },
+      "why": "That multiplies by the half time. A shorter time must give a larger value, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-3",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does removing the cytosolic part of protein J show?",
+   "stimulus": "frap-mobility-s1",
+   "options": [
+    "That the cytosolic part drives J along the membrane with ATP",
+    "That the cytosolic part ties many copies of J to something fixed",
+    "That J without its cytosolic part has left the membrane",
+    "That J is slowed by its size, since proteins are larger than lipids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Speed and mobile share are two separate results. Tethering shows up mainly in the share.",
+    "options": [
+     "Without it, J moves more freely, not less.",
+     "Right: the mobile share rises from 40% to 90% when that part is gone.",
+     "A free protein would recover far faster, in well under a second.",
+     "Size lowers the speed. It does not create a group that never moves."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-4",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "While the pictures are taken, an unbleached region of the same cell falls from 100 to 90. What does this do to the measured mobile share?",
+   "stimulus": "frap-mobility-s1",
+   "options": [
+    "Nothing, because the bleached spot is measured by itself",
+    "It makes the mobile share look larger than it is",
+    "It turns mobile molecules into tethered ones",
+    "It makes the mobile share look smaller than it is"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The unbleached region is the control for bleaching by the camera light.",
+    "options": [
+     "The same light also dims the molecules that move into the spot.",
+     "Extra dimming lowers the final glow, so the share looks smaller.",
+     "Bleaching ends the glow of a molecule. It does not hold it in place.",
+     "Right: taking pictures bleaches a little, so the final glow is too low. Divide by the unbleached region to correct it."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-5",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For cells grown at 42 °C, how many degrees lie between the growth temperature and the transition temperature?",
+   "stimulus": "frap-mobility-s2",
+   "why": {
+    "correct": "$42 - 27 = 15$ °C. The other two rows give 14 and 15 °C, so the gap hardly changes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      42,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 69,
+      "why": "That adds the two. The question asks for the gap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-6",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three rows show together?",
+   "stimulus": "frap-mobility-s2",
+   "options": [
+    "Cells change their lipids so that the membrane is equally fluid where they live",
+    "Cells keep the same lipids and let the temperature set the fluidity",
+    "Warm cells have the most fluid lipids when tested side by side at 15 °C",
+    "Cold cells use unsaturated tails to make their membranes stiffer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cold makes tails pack. More kinks undo that.",
+    "options": [
+     "Right: each group stays about 15 °C above its transition temperature.",
+     "The share of unsaturated tails changes from 25% to 64%.",
+     "They have the least fluid ones. At 15 °C their lipids would be a gel.",
+     "A kink keeps tails from packing, which makes a membrane more fluid."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-7",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells grown at 42 °C are moved suddenly to 15 °C. What happens first to their membranes?",
+   "stimulus": "frap-mobility-s2",
+   "options": [
+    "They become more fluid and start to leak",
+    "Nothing, because the lipids were made at 42 °C and keep that heat",
+    "They turn into a gel, and proteins in them slow down",
+    "They fill with cholesterol to stay fluid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth can start again once enzymes add double bonds or new lipids are made.",
+    "options": [
+     "Cooling slows the tails and lets them pack.",
+     "The lipids take on the new temperature within moments.",
+     "Right: 15 °C is below the 27 °C transition temperature of these lipids.",
+     "Most bacteria do not make cholesterol."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-8",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutant cannot make double bonds in its lipid tails. Where should it have the most trouble growing?",
+   "stimulus": "frap-mobility-s2",
+   "options": [
+    "At 42 °C, where tails need the most kinks",
+    "At 15 °C",
+    "Equally at the three temperatures",
+    "Nowhere, because fluidity matters in animal cells and not in bacteria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the row where the missing thing is needed most. Bacteria can also use short or branched tails.",
+    "options": [
+     "Warm cells have the fewest unsaturated tails, so they need them least.",
+     "Right: without kinks, its membrane becomes a gel in the cold.",
+     "The need for unsaturated tails rises from 25% to 64% as it gets colder.",
+     "Every cell needs its membrane proteins to move and change shape."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-9",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Without cholesterol, by what factor does movement rise between 8 and 37 °C?",
+   "stimulus": "frap-mobility-s3",
+   "why": {
+    "correct": "$\\frac{9.6}{1.2} = 8.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.6,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8.4,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-10",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does cholesterol do in this experiment?",
+   "stimulus": "frap-mobility-s3",
+   "options": [
+    "It makes the bilayer more fluid at both temperatures",
+    "It makes the bilayer stiffer at both temperatures",
+    "It melts the bilayer at 8 °C and freezes it at 37 °C",
+    "It evens out the effect of temperature"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Its stiff rings slow the tails that move, and its bulk stops the tails from packing in the cold.",
+    "options": [
+     "At 37 °C movement falls from 9.6 to 5.4.",
+     "At 8 °C movement rises from 1.2 to 3.0.",
+     "Both values with cholesterol lie between the extremes.",
+     "Right: with cholesterol, warming raises movement 1.8 times instead of 8 times."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-11",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which extra test would best show that cholesterol causes the change, and not simply any added lipid?",
+   "stimulus": "frap-mobility-s3",
+   "options": [
+    "Add 30% of a second phospholipid in place of cholesterol",
+    "Repeat the test at 37 °C with a larger volume of water",
+    "Repeat the test with 0% cholesterol and a brighter probe",
+    "Leave cholesterol out and measure at 60 °C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A control should copy everything except the part you are asking about.",
+    "options": [
+     "Right: if that leaves the numbers alone, the effect belongs to cholesterol.",
+     "The volume of water does not change what is in the bilayer.",
+     "This repeats the baseline and tells you nothing about added lipid.",
+     "This tests temperature again."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-12",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein in a membrane has <i>D</i> = 0.050 µm<sup>2</sup>/s. On average, distance<sup>2</sup> = 4<i>Dt</i>. Write the setup for the time in seconds to spread 10 µm. Then give the number.",
+   "why": {
+    "correct": "$t = \\frac{10^2}{4 \\times 0.050} = 500$ s, a little over 8 minutes."
+   },
+   "setup": {
+    "answer": "10^2 / (4 * 0.05)",
+    "mistakes": [
+     {
+      "expr": "10 / (4 * 0.05)",
+      "why": "The distance has to be squared."
+     },
+     {
+      "expr": "10^2 * 4 * 0.05",
+      "why": "That multiplies by 4D. Solve for the time first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       100,
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "cel-frap-mobility-13",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lipid spreads 2.0 µm along a cell in 1.0 s on average. How long would it take to spread 20 µm, in seconds?",
+   "why": {
+    "correct": "Time goes with the square of the distance. Ten times as far takes $10^2 = 100$ times as long: 100 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20,
+          2
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That would be right for steady movement in a line. A random path takes longer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-14",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the laser do in a FRAP experiment?",
+   "options": [
+    "It cuts a hole in the membrane, which then heals over a few seconds",
+    "It pushes the glowing molecules out of the spot",
+    "It destroys the glow of the molecules in the spot for good",
+    "It switches the glow off for a while, and it comes back by itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the whole cell is bleached, no glow should return. That is a good control.",
+    "options": [
+     "The membrane stays whole. The light affects the dye.",
+     "The molecules stay where they are and stop glowing.",
+     "Right: so new glow in the spot must come from molecules that moved in.",
+     "If it did, recovery would say nothing about movement."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-15",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which change makes a pure phospholipid bilayer more fluid at 20 °C?",
+   "options": [
+    "Swapping saturated tails for tails with one cis double bond",
+    "Swapping tails of 16 carbons for tails of 20 carbons",
+    "Cooling the bilayer to 5 °C",
+    "Taking the double bonds out of the tails"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Short, bent tails pack badly. Long, straight tails pack well.",
+    "options": [
+     "Right: the bend keeps neighbors from packing tightly.",
+     "Longer tails touch along more of their length and hold together better.",
+     "Tails move less in the cold.",
+     "Straight tails pack well, so the bilayer becomes stiffer."
+    ]
+   }
+  },
+  {
+   "id": "cel-frap-mobility-16",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A FRAP curve rises quickly but stops at half of the starting glow. A second curve rises slowly and returns to nearly all of it. Complete the statement.",
+   "why": {
+    "correct": "Read the height at the end for the share and the time to half of it for the speed."
+   },
+   "specific": {
+    "frame": "The first protein has a ___ mobile share and moves ___. The second has a ___ mobile share.",
+    "slots": {
+     "a": {
+      "label": "First share",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The final level sets the share, and the first curve stops low."
+      }
+     },
+     "b": {
+      "label": "First speed",
+      "options": [
+       "faster",
+       "slower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The early rise shows the speed, and the first curve rises quickly."
+      }
+     },
+     "c": {
+      "label": "Second share",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second curve returns to nearly all of the starting glow."
+      }
+     }
+    },
+    "model": "The first protein has a smaller mobile share and moves faster. The second has a larger mobile share."
+   }
+  },
+  {
+   "id": "cel-frap-mobility-17",
+   "unit": "membranes",
+   "topic": "frap-mobility",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After fusing a cell with green surface proteins to one with red surface proteins, the colors mix within an hour at 37 °C. Which results support mixing by diffusion within the membrane? Select all that apply.",
+   "options": [
+    "Mixing stops when the cells are kept in brighter light",
+    "Mixing hardly happens at 4 °C",
+    "Mixing needs new proteins to be made",
+    "Mixing goes on when ATP production is blocked"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Rule out the other ideas one at a time: new proteins, or transport that spends ATP.",
+    "options": [
+     "Light has no part in the idea of diffusion.",
+     "Right: in the cold, lipid tails are stiff and movement nearly stops.",
+     "If it did, new proteins would be arriving, and old ones need not move.",
+     "Right: diffusion needs no ATP."
+    ]
+   }
+  }
+ ]
+}
