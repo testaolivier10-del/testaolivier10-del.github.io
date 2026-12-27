@@ -1298,6 +1298,87 @@
  },
  "concepts": [
   {
+   "id": "prokaryote",
+   "term": "prokaryote",
+   "aliases": [
+    "prokaryotic"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": []
+  },
+  {
+   "id": "eukaryote",
+   "term": "eukaryote",
+   "aliases": [
+    "eukaryotic"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": []
+  },
+  {
+   "id": "nucleoid",
+   "term": "nucleoid",
+   "aliases": [],
+   "taughtIn": "cell-types",
+   "dependsOn": [
+    "prokaryote"
+   ]
+  },
+  {
+   "id": "cytosol",
+   "term": "cytosol",
+   "aliases": [
+    "cytosolic"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": []
+  },
+  {
+   "id": "endoplasmic-reticulum",
+   "term": "endoplasmic reticulum",
+   "aliases": [
+    "ER"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "mitochondrion",
+   "term": "mitochondrion",
+   "aliases": [
+    "mitochondria",
+    "mitochondrial"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "chloroplast",
+   "term": "chloroplast",
+   "aliases": [],
+   "taughtIn": "cell-types",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "endosymbiotic-theory",
+   "term": "endosymbiotic theory",
+   "aliases": [
+    "endosymbiosis",
+    "endosymbiont"
+   ],
+   "taughtIn": "cell-types",
+   "dependsOn": [
+    "mitochondrion",
+    "chloroplast"
+   ]
+  },
+  {
    "id": "micrometer",
    "term": "micrometer",
    "aliases": [
@@ -4416,6 +4497,78 @@
    "taughtIn": "er-quality-control",
    "dependsOn": [
     "n-linked-glycosylation"
+   ]
+  },
+  {
+   "id": "coat-protein",
+   "term": "coat protein",
+   "aliases": [
+    "coat proteins",
+    "protein coat"
+   ],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": []
+  },
+  {
+   "id": "clathrin",
+   "term": "clathrin",
+   "aliases": [],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "coat-protein"
+   ]
+  },
+  {
+   "id": "cargo-adaptor",
+   "term": "adaptor protein",
+   "aliases": [
+    "adaptor",
+    "cargo adaptor",
+    "AP2"
+   ],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "clathrin"
+   ]
+  },
+  {
+   "id": "copii",
+   "term": "COPII",
+   "aliases": [
+    "Sar1"
+   ],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "coat-protein"
+   ]
+  },
+  {
+   "id": "copi",
+   "term": "COPI",
+   "aliases": [
+    "Arf1"
+   ],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "coat-protein"
+   ]
+  },
+  {
+   "id": "coated-pit",
+   "term": "coated pit",
+   "aliases": [],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "clathrin"
+   ]
+  },
+  {
+   "id": "dynamin",
+   "term": "dynamin",
+   "aliases": [],
+   "taughtIn": "vesicle-coats",
+   "dependsOn": [
+    "coated-pit"
    ]
   },
   {

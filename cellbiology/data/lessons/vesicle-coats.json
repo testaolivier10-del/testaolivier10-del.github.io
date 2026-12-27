@@ -1,0 +1,76 @@
+{
+ "topic": "vesicle-coats",
+ "hook": "In 1970s flies with one changed gene walked about happily in a cool room and dropped paralyzed when it warmed up. Their nerve endings were full of half-finished vesicles, stuck to the membrane by a thin neck. That gene turned out to encode the protein that does the cutting.",
+ "prereq": [
+  {
+   "q": "A GTP switch such as Ras-like proteins is \"on\" when it holds what?",
+   "options": [
+    "GTP",
+    "GDP",
+    "No nucleotide"
+   ],
+   "correct": 0,
+   "why": "GTP bound means on. Splitting it to GDP turns the switch off.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "A soluble protein is made with an ER signal sequence. Where is it when its synthesis ends?",
+   "options": [
+    "Inside the ER",
+    "In the cytosol",
+    "In the outer half of the ER membrane"
+   ],
+   "correct": 0,
+   "why": "The signal takes the growing chain across the ER membrane, so it ends up inside.",
+   "review": "er-translocation"
+  }
+ ],
+ "figure": {
+  "figure": "vesicle-coats-budding",
+  "caption": "The coat bends the membrane and picks the cargo. Dynamin cuts the neck, and the coat then falls off."
+ },
+ "chain": [
+  {
+   "cause": "A GTP switch or a lipid marks one membrane",
+   "effect": "coat proteins gather there and not elsewhere"
+  },
+  {
+   "cause": "Coat proteins link to one another",
+   "effect": "the membrane under them bends into a bud"
+  },
+  {
+   "cause": "Adaptors hold signals in cargo tails",
+   "effect": "the right cargo collects in the bud"
+  },
+  {
+   "cause": "The neck is cut",
+   "effect": "a free vesicle leaves with a patch of the old membrane"
+  },
+  {
+   "cause": "The coat comes off",
+   "effect": "the bare vesicle can fuse with its target"
+  }
+ ],
+ "ideas": [
+  "A coat has two jobs: it bends the membrane, and it chooses the cargo.",
+  "<b>COPII:</b> ER to Golgi. <b>COPI:</b> Golgi back to ER. <b>Clathrin:</b> in from the plasma membrane, and from the Golgi to endosomes.",
+  "Sar1 (COPII) and Arf1 (COPI) are GTP switches. Holding GTP builds the coat. Splitting GTP lets it fall apart.",
+  "Dynamin cuts the neck of clathrin-coated pits. Without it, pits pile up.",
+  "When a step is blocked, look for what piles up just before it."
+ ],
+ "misconception": {
+  "wrong": "A vesicle keeps its coat until it reaches its target, so that the target can recognize it.",
+  "right": "The coat comes off soon after budding. A vesicle that cannot lose its coat cannot fuse. Other proteins, under the coat, mark the vesicle for its target."
+ },
+ "check": [
+  "cel-vesicle-coats-1",
+  "cel-vesicle-coats-3",
+  "cel-vesicle-coats-5",
+  "cel-vesicle-coats-7",
+  "cel-vesicle-coats-9",
+  "cel-vesicle-coats-11",
+  "cel-vesicle-coats-12",
+  "cel-vesicle-coats-15"
+ ],
+ "summary": "Coat proteins gather on the cytosolic side of a membrane, bend it and collect cargo. COPII leaves the ER, COPI goes back to it, and clathrin works at the plasma membrane and the far side of the Golgi. A cut frees the vesicle, and the coat has to come off before the vesicle can fuse."
+}

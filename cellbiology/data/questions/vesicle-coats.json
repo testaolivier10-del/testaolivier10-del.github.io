@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "vesicle-coats-s1": {
+   "kind": "quantitative",
+   "title": "A budding reaction in a tube",
+   "text": "ER membranes that hold a labeled cargo protein are mixed with purified proteins, energy and GTP. After 20 minutes the heavy ER is spun out. Cargo left in the liquid is inside small vesicles. \"Locked GTP\" is a form of GTP that Sar1 can bind but cannot split.",
+   "invented": true,
+   "table": {
+    "caption": "Cargo released from ER membranes (invented data for practice)",
+    "cols": [
+     "Mix",
+     "Cargo in vesicles (%)",
+     "Coat still on the vesicles?"
+    ],
+    "rows": [
+     [
+      "Complete, with GTP",
+      "26",
+      "No"
+     ],
+     [
+      "Complete, kept on ice",
+      "2",
+      "No vesicles seen"
+     ],
+     [
+      "No Sar1",
+      "3",
+      "No vesicles seen"
+     ],
+     [
+      "No Sec23/24 (inner coat)",
+      "2",
+      "No vesicles seen"
+     ],
+     [
+      "Complete, with locked GTP",
+      "23",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "vesicle-coats-s2": {
+   "kind": "quantitative",
+   "title": "What gets a protein into the bud?",
+   "text": "A membrane protein called Tarn leaves the ER quickly. Its short tail points into the cytosol. Researchers change the tail and also move it onto Moss, a protein that normally stays in the ER. They measure how much of each protein enters COPII vesicles in a tube.",
+   "invented": true,
+   "table": {
+    "caption": "Entry into COPII vesicles (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Share in vesicles (%)"
+    ],
+    "rows": [
+     [
+      "Tarn, unchanged",
+      "21"
+     ],
+     [
+      "Tarn without its tail",
+      "3"
+     ],
+     [
+      "Tarn with two acidic amino acids in the tail changed to alanine",
+      "4"
+     ],
+     [
+      "Moss, unchanged",
+      "1"
+     ],
+     [
+      "Moss with the tail of Tarn",
+      "17"
+     ]
+    ]
+   }
+  },
+  "vesicle-coats-s3": {
+   "kind": "quantitative",
+   "title": "Flies that freeze when warm",
+   "text": "Fly cells with a heat-sensitive dynamin work well at 20 °C. At 30 °C the changed dynamin stops working within minutes. Cells take up a dye from the fluid outside. Electron microscopy counts coated pits.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake and coated pits (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Temperature",
+     "Dye taken up (relative)",
+     "Coated pits per 10 µm of membrane"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "20 °C",
+      "100",
+      "1.9"
+     ],
+     [
+      "Unchanged",
+      "30 °C",
+      "128",
+      "2.0"
+     ],
+     [
+      "Heat-sensitive dynamin",
+      "20 °C",
+      "97",
+      "2.1"
+     ],
+     [
+      "Heat-sensitive dynamin",
+      "30 °C",
+      "7",
+      "9.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-vesicle-coats-1",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why was one complete mix kept on ice?",
+   "stimulus": "vesicle-coats-s1",
+   "options": [
+    "To keep the cargo folded so that it can be measured",
+    "To show how much cargo leaks out without any budding",
+    "To show that the coat proteins still work in the cold",
+    "To slow budding so that single vesicles can be counted"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A background control tells you what the method reports when the process you study is off.",
+    "options": [
+     "All the tubes had the same cargo, and it is measured the same way in each.",
+     "Right: budding needs warmth, so the 2% is leftover ER or broken membrane, not vesicles.",
+     "It shows the reverse. Almost nothing is released on ice.",
+     "Vesicles are not counted here, and almost none form on ice."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-2",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the cargo was released by real budding in the complete mix with GTP? Correct for the background on ice.",
+   "stimulus": "vesicle-coats-s1",
+   "why": {
+    "correct": "26% − 2% = 24%. The 2% on ice was not released by budding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      26,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That still contains the 2% that appears without budding."
+     },
+     {
+      "value": 28,
+      "why": "The background is taken away, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-3",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results with locked GTP show about the splitting of GTP by Sar1?",
+   "stimulus": "vesicle-coats-s1",
+   "options": [
+    "It is needed to bend the membrane into a bud",
+    "It is needed to bring the inner coat to the ER",
+    "It is needed to take the coat off the vesicle",
+    "It is needed to load the cargo into the buds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Binding GTP switches Sar1 on and builds the coat. Splitting GTP switches Sar1 off and the coat falls apart.",
+    "options": [
+     "Vesicles formed nearly as well when GTP could not be split.",
+     "The coat did arrive. It was still on the finished vesicles.",
+     "Right: vesicles form, but without splitting GTP the coat stays on.",
+     "Cargo release fell only from 26% to 23%."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-4",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Golgi membranes are now added to the finished vesicles. Which vesicles should deliver the least cargo to the Golgi?",
+   "stimulus": "vesicle-coats-s1",
+   "options": [
+    "Those made with locked GTP, since a coat covers their surface",
+    "Those made with GTP, since they have lost their coats",
+    "Those made with GTP, since Sar1 has gone back to its off state",
+    "Both kinds equally, since they carry similar amounts of cargo"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A coat is needed to bud and is in the way for fusion.",
+    "options": [
+     "Right: the coat keeps the two membranes apart, so a vesicle has to shed it before it can fuse.",
+     "Losing the coat is what gets a vesicle ready to fuse.",
+     "Sar1 has done its work by then. Fusion does not need it.",
+     "They carry similar cargo, but only one kind has a bare membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-5",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comparison shows that the tail is enough to send a protein into vesicles?",
+   "stimulus": "vesicle-coats-s2",
+   "options": [
+    "Tarn unchanged against Tarn without its tail",
+    "Tarn without its tail against Moss unchanged",
+    "Tarn unchanged against Moss with the tail of Tarn",
+    "Moss unchanged against Moss with the tail of Tarn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take it away to test whether it is needed. Move it somewhere new to test whether it is enough.",
+    "options": [
+     "That shows that Tarn needs its tail. It does not show that the tail works alone.",
+     "Both lack the tail, so this says nothing about what the tail can do.",
+     "Both have the tail. You need a partner that differs only in the tail.",
+     "Right: adding only the tail raised entry from 1% to 17%."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-6",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of the unchanged Tarn enters vesicles than Tarn without its tail?",
+   "stimulus": "vesicle-coats-s2",
+   "why": {
+    "correct": "$\\frac{21}{3} = 7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      21,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the difference in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-7",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two acidic amino acids matter almost as much as the whole tail. What is the best explanation?",
+   "stimulus": "vesicle-coats-s2",
+   "options": [
+    "They hold the lipid tails inside the membrane",
+    "They fit a site on the inner coat protein Sec24",
+    "They let Tarn split GTP when the bud is complete",
+    "They keep the tail from folding inside the ER"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coat proteins sort as well as bend. The inner layer has pockets for signals in cargo tails.",
+    "options": [
+     "They sit in the cytosol, and charged groups avoid the oily center.",
+     "Right: Sec24 reads short signals like this one in cargo tails.",
+     "Sar1 is the protein that splits GTP, with help from the coat.",
+     "The tail is on the cytosolic side, so it never folds inside the ER."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-8",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A soluble protein sits inside the ER, with no part in the cytosol. It still enters COPII vesicles well. How can the coat select it?",
+   "stimulus": "vesicle-coats-s2",
+   "options": [
+    "The coat reaches through the membrane to hold it",
+    "The protein crosses into the cytosol before budding",
+    "It binds a membrane protein whose tail holds the coat",
+    "It splits GTP and so brings in the coat by itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A receptor that spans the membrane passes the message from the inside to the coat.",
+    "options": [
+     "The coat stays on the cytosolic side.",
+     "Then it would be left outside the vesicle.",
+     "Right: a cargo receptor spans the membrane and links the two sides.",
+     "Nothing inside the ER can reach the GTP switches in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-9",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step needs dynamin?",
+   "stimulus": "vesicle-coats-s3",
+   "options": [
+    "The gathering of clathrin on the membrane",
+    "The pinching off of a finished pit",
+    "The removal of the coat from a free vesicle",
+    "The curving of flat membrane into a pit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When one step stops, whatever comes just before it piles up.",
+    "options": [
+     "Pits with a clathrin coat still form at 30 °C. They pile up.",
+     "Right: coated pits build up and dye does not get in, so the block comes after the pit forms and before a vesicle is free.",
+     "Then coated vesicles inside the cell would build up, not pits still joined to the membrane.",
+     "Then there would be fewer pits, not nearly five times more."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-10",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the use of testing unchanged cells at 30 °C?",
+   "stimulus": "vesicle-coats-s3",
+   "options": [
+    "It rules out the heat itself as the cause of the block",
+    "It shows that dynamin is present in the cells at 20 °C",
+    "It measures how much dye sticks to the glass dish",
+    "It proves that both kinds of cell have the same size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things changed in the last row: the dynamin and the temperature. The control keeps the heat and removes the mutation.",
+    "options": [
+     "Right: the same heat raises uptake a little in unchanged cells.",
+     "The amount of dynamin is not measured here.",
+     "That would need a dish with no cells.",
+     "Cell size is not measured in this test."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-11",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In cells with heat-sensitive dynamin, how many times do coated pits rise when the cells are warmed?",
+   "stimulus": "vesicle-coats-s3",
+   "why": {
+    "correct": "$\\frac{9.8}{2.1} = 4.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      9.8,
+      2.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        9.8,
+        1.9
+       ]
+      },
+      "why": "That compares with unchanged cells at 20 °C. Compare the same cells before and after warming."
+     },
+     {
+      "value": 7.7,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-12",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The warmed mutant cells are cooled back to 20 °C, and dynamin works again. What do you expect in the first minutes?",
+   "stimulus": "vesicle-coats-s3",
+   "options": [
+    "Pits stay as they are and uptake stays near 7",
+    "Pits rise further and uptake falls to zero",
+    "Pits fall and uptake stays near 7",
+    "Pits fall quickly and uptake rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A block that can be lifted shows that the piled-up pits are a real step on the path and not a dead end.",
+    "options": [
+     "The pits are finished and waiting. Working dynamin can cut them off.",
+     "That would be a stronger block, but the block has been lifted.",
+     "Each pit that pinches off carries dye in, so uptake must rise too.",
+     "Right: the waiting pits are released as vesicles full of dye."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-13",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each coat with its route.",
+   "why": {
+    "correct": "Each coat works at its own membrane, so the coat tells you where a vesicle came from."
+   },
+   "specific": {
+    "frame": "COPII carries cargo ___. COPI carries proteins ___. At the plasma membrane, vesicles that bring material in are coated with ___.",
+    "slots": {
+     "a": {
+      "label": "COPII route",
+      "options": [
+       "from the ER toward the Golgi",
+       "from the Golgi back to the ER"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the work of COPI. COPII starts at the ER."
+      }
+     },
+     "b": {
+      "label": "COPI route",
+      "options": [
+       "from the Golgi back to the ER",
+       "from the ER toward the Golgi",
+       "from the outside into endosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the forward trip, made with COPII.",
+       "2": "That trip uses clathrin."
+      }
+     },
+     "c": {
+      "label": "Coat for entry",
+      "options": [
+       "clathrin",
+       "COPII"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "COPII works at the ER, not at the plasma membrane."
+      }
+     }
+    },
+    "model": "COPII carries cargo from the ER toward the Golgi. COPI carries proteins from the Golgi back to the ER. At the plasma membrane, vesicles that bring material in are coated with clathrin."
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-14",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vesicle with a diameter of 0.10 µm pinches off the plasma membrane. How many such vesicles would take in 300 µm<sup>2</sup> of membrane? (The surface of a sphere is 4πr<sup>2</sup>.)",
+   "why": {
+    "correct": "The radius is 0.050 µm, so one vesicle has $4 \\pi (0.050)^2 = 0.0314$ µm<sup>2</sup>. Then $\\frac{300}{0.0314} = 9550$ vesicles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3.14159265,
+        0.05,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          3.14159265,
+          0.1,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "That uses the diameter in place of the radius. Halve 0.10 µm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-15",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about adaptor proteins at a clathrin-coated pit are right? Select all that apply.",
+   "options": [
+    "They hold sorting signals in the tails of cargo proteins",
+    "They form the three-legged pieces of the outer cage",
+    "They squeeze the neck of the pit until it breaks",
+    "They link clathrin to the membrane"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Adaptors are the middle layer: cargo and lipid on one side, clathrin on the other.",
+    "options": [
+     "Right: this is how the pit collects some proteins and leaves others out.",
+     "Not right: those are made of clathrin itself.",
+     "Not right: dynamin does that.",
+     "Right: clathrin does not bind the membrane or the cargo directly."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-16",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell makes a Sar1 that binds GDP tightly and cannot take up GTP. What happens to a protein bound for secretion?",
+   "options": [
+    "It reaches the Golgi and then returns to the ER",
+    "It leaves the ER in vesicles that keep their coats",
+    "It stays in the ER, because no COPII coat forms there",
+    "It is secreted faster, because no GTP is used up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Locked with GDP: no coat, no bud. Locked with GTP: a bud forms, but the coat stays.",
+    "options": [
+     "It never leaves the ER, because no COPII coat can form.",
+     "That is the effect of a Sar1 locked with GTP.",
+     "Right: Sar1 stays in its off state, so nothing calls the coat to the membrane.",
+     "GTP is needed to switch Sar1 on and start the bud."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-17",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has 1200 µm<sup>2</sup> of plasma membrane. It takes in 2.0% of that area each minute in vesicles that each carry 0.030 µm<sup>2</sup>. Write the setup for the number of vesicles that form in one minute. Then give the number.",
+   "why": {
+    "correct": "The area taken in is 1200 × 0.020 = 24 µm<sup>2</sup> each minute. At 0.030 µm<sup>2</sup> each, that is 800 vesicles."
+   },
+   "setup": {
+    "answer": "1200 * 0.02 / 0.03",
+    "mistakes": [
+     {
+      "expr": "1200 * 0.02 * 0.03",
+      "why": "Multiplying by the area of one vesicle gives a tiny number. Divide the total area by the area of one."
+     },
+     {
+      "expr": "1200 / 0.03",
+      "why": "That is the number needed for the whole surface. Only 2.0% goes in each minute."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1200,
+         0.02
+        ]
+       },
+       0.03
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-vesicle-coats-18",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-coats",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "On which side of a membrane does a coat form?",
+   "options": [
+    "On the side that faces the inside of the ER or Golgi",
+    "On the cytosolic side",
+    "Between the two layers of lipid",
+    "On both sides at once, like a sandwich"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coats, adaptors and GTP switches all work from the cytosol.",
+    "options": [
+     "Coat proteins are made in the cytosol and stay there.",
+     "Right: coat proteins and their GTP switches are cytosolic proteins.",
+     "That space is oily, and coat proteins are water-soluble.",
+     "Only the cytosol holds the coat proteins."
+    ]
+   }
+  }
+ ]
+}
