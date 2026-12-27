@@ -1,0 +1,253 @@
+{
+ "id": "frq-placing-an-unknown-protein",
+ "type": "problem",
+ "points": 10,
+ "title": "Where does protein T sit?",
+ "units": [
+  "cells-and-methods"
+ ],
+ "topics": [
+  "cell-fractionation",
+  "fluorescent-proteins",
+  "light-electron-microscopy"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to place one protein",
+  "invented": true,
+  "text": "Protein T is new. A lab breaks mouse kidney cells open and spins the mixture at rising speeds. Cytochrome oxidase marks mitochondria, catalase marks peroxisomes, and lactate dehydrogenase marks the cytosol. The lab then tags T with GFP and looks at living cells with green light of 510 nm and a lens of numerical aperture 1.3.",
+  "table": {
+   "caption": "Total protein and activity in each sample (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Protein (mg)",
+    "Cytochrome oxidase (units)",
+    "Catalase (units)",
+    "Lactate dehydrogenase (units)",
+    "Protein T (units)"
+   ],
+   "rows": [
+    [
+     "Homogenate",
+     "800",
+     "1600",
+     "400",
+     "4000",
+     "240"
+    ],
+    [
+     "Pellet at 1,000 g",
+     "170",
+     "260",
+     "50",
+     "240",
+     "36"
+    ],
+    [
+     "Pellet at 20,000 g",
+     "120",
+     "1220",
+     "300",
+     "90",
+     "178"
+    ],
+    [
+     "Pellet at 100,000 g",
+     "130",
+     "70",
+     "30",
+     "110",
+     "12"
+    ],
+    [
+     "Supernatant",
+     "360",
+     "20",
+     "14",
+     "3500",
+     "8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the yield of protein T in the pellet at 20,000 <i>g</i>, and how many times it is purified there compared with the homogenate.",
+   "rubric": [
+    {
+     "point": "Yield: 178/240 = 74%.",
+     "accept": [
+      "74 to 75%"
+     ]
+    },
+    {
+     "point": "Purification: (178/120) / (240/800) = 4.9 times.",
+     "accept": [
+      "4.9 to 5 times"
+     ]
+    }
+   ],
+   "sample": "The yield is $\\frac{178}{240} = 74\\%$. The pellet has $\\frac{178}{120} = 1.48$ units per mg and the homogenate $\\frac{240}{800} = 0.30$, so T is purified $\\frac{1.48}{0.30} = 4.9$ times.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       {
+        "fn": "specificActivity",
+        "args": [
+         178,
+         120
+        ]
+       },
+       {
+        "fn": "specificActivity",
+        "args": [
+         240,
+         800
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "specificActivity",
+        "args": [
+         178,
+         120
+        ]
+       },
+       "why": "That is the value in the pellet, in units per mg. Divide it by the value in the homogenate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which places does the table rule out for most of protein T, and which two does it leave open? Explain.",
+   "rubric": [
+    {
+     "point": "Not the cytosol: only 8 of 240 units (3%) stay in the supernatant, where lactate dehydrogenase is.",
+     "accept": [
+      "T does not follow lactate dehydrogenase"
+     ]
+    },
+    {
+     "point": "Mitochondria and peroxisomes both stay possible, because both markers are richest in the same pellet as T.",
+     "accept": [
+      "the pellet at 20,000 <i>g</i> holds both organelles"
+     ]
+    }
+   ],
+   "sample": "T is not free in the cytosol, because only 3% of it stays in the supernatant with lactate dehydrogenase. It is richest in the pellet at 20,000 <i>g</i>. Cytochrome oxidase and catalase are both richest there too, so T could be in mitochondria or in peroxisomes."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe one more experiment with a centrifuge that would tell these two apart, and say what each outcome would look like.",
+   "rubric": [
+    {
+     "point": "Spin the 20,000 <i>g</i> pellet in a sucrose density gradient until the bands stop moving, and measure T and both markers in each fraction.",
+     "accept": [
+      "density gradient centrifugation with marker enzymes"
+     ]
+    },
+    {
+     "point": "T peaks with cytochrome oxidase if it is in mitochondria, and with catalase, at a higher density, if it is in peroxisomes.",
+     "accept": [
+      "T follows one marker or the other"
+     ]
+    }
+   ],
+   "sample": "Spin the pellet for a long time in a sucrose gradient and collect fractions. Measure T, cytochrome oxidase and catalase in each one. If T is in mitochondria, its peak matches cytochrome oxidase. If it is in peroxisomes, it matches catalase, which bands at a higher density."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In living cells, T with GFP on its end forms small green dots. A red marker for peroxisomes overlaps with 94% of them. Find the resolution of the lens, and say what the overlap does and does not show.",
+   "rubric": [
+    {
+     "point": "Resolution = 510/(2 × 1.3) = 196 nm.",
+     "accept": [
+      "about 200 nm; 239 nm with 0.61 × wavelength / NA"
+     ]
+    },
+    {
+     "point": "T and the marker are within about 200 nm of each other, which fits T being in peroxisomes. It does not show that T binds the marker protein.",
+     "accept": [
+      "same place, not contact"
+     ]
+    }
+   ],
+   "sample": "The resolution is $\\frac{510}{2 \\times 1.3} = 196$ nm. The overlap shows that T and the marker are in the same small region, so T is most likely in or on peroxisomes. It does not show that the two proteins touch, because many proteins fit into a spot of 200 nm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       510,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         1.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         510,
+         1.3
+        ]
+       },
+       "why": "Divide by twice the numerical aperture."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "When GFP is put on the start of T instead, the whole cytosol glows. A student concludes that T is really a protein of the cytosol. Give a better explanation, and a test of which tagged version to trust.",
+   "rubric": [
+    {
+     "point": "GFP at the start may hide the part of T that takes it to its organelle. The table also shows that untagged T is not in the cytosol.",
+     "accept": [
+      "the tag blocks targeting"
+     ]
+    },
+    {
+     "point": "Put each version into cells that lack T and see which one restores the job of T.",
+     "accept": [
+      "test the function of each version in cells without T"
+     ]
+    }
+   ],
+   "sample": "The tag at the start probably covers the part of T that brings it to the organelle. That fits the table, where untagged T hardly appears in the supernatant. To decide, put each version into cells that lack T. The version that restores the missing function is the one to trust."
+  }
+ ]
+}

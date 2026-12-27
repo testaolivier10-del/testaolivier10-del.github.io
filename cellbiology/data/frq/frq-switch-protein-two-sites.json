@@ -1,0 +1,241 @@
+{
+ "id": "frq-switch-protein-two-sites",
+ "type": "problem",
+ "points": 10,
+ "title": "A switch protein and its partner",
+ "units": [
+  "molecules-of-cells"
+ ],
+ "topics": [
+  "protein-regulation",
+  "cell-chemistry",
+  "protein-shape"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "How a phosphate changes the grip",
+  "invented": true,
+  "text": "Protein W holds on to a partner protein, Y, only after a kinase has worked on W. W has two sites where a phosphate could go: serine 30 and tyrosine 115. In each mutant, one site is replaced by an amino acid without an –OH group (alanine for serine, phenylalanine for tyrosine). The lab measures the concentration of free Y that fills half of the W molecules.",
+  "table": {
+   "caption": "Free Y needed to fill half of W (invented data for practice)",
+   "cols": [
+    "Protein W",
+    "Without kinase (nM)",
+    "With kinase (nM)"
+   ],
+   "rows": [
+    [
+     "Ordinary",
+     "6000",
+     "40"
+    ],
+    [
+     "Serine 30 to alanine",
+     "6200",
+     "42"
+    ],
+    [
+     "Tyrosine 115 to phenylalanine",
+     "5900",
+     "5800"
+    ],
+    [
+     "Leucine 70 to aspartate (in the core of W)",
+     "No binding seen",
+     "No binding seen"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the measured concentration called, and how many times tighter does ordinary W bind Y once the kinase has worked?",
+   "rubric": [
+    {
+     "point": "The dissociation constant.",
+     "accept": [
+      "<i>K</i><sub>d</sub>"
+     ]
+    },
+    {
+     "point": "6000/40 = 150 times tighter.",
+     "accept": [
+      "150"
+     ]
+    }
+   ],
+   "sample": "It is the dissociation constant, the free concentration that fills half of the sites. It falls from 6000 to 40 nM, so binding is $\\frac{6000}{40} = 150$ times tighter.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6000,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "askUnit": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         40,
+         6000
+        ]
+       },
+       "why": "Upside down. A smaller dissociation constant means tighter binding, so divide 6000 by 40."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which site carries the phosphate that matters? Use both mutants in your answer.",
+   "rubric": [
+    {
+     "point": "Tyrosine 115: without its –OH the kinase makes no difference (5900 against 5800 nM).",
+     "accept": [
+      "loss of the effect in the tyrosine mutant"
+     ]
+    },
+    {
+     "point": "Not serine 30: its mutant responds just like ordinary W (6200 to 42 nM).",
+     "accept": [
+      "the serine mutant is unchanged"
+     ]
+    }
+   ],
+   "sample": "Tyrosine 115 matters. When it is replaced, the kinase no longer changes binding. Serine 30 does not matter for this, because W without it still goes from 6200 to 42 nM."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The cell holds free Y at 160 nM. What percent of W is bound to Y before and after the kinase has worked on all of it?",
+   "rubric": [
+    {
+     "point": "Before: 160/(6000 + 160) = 2.6%.",
+     "accept": [
+      "2.6%, about 3%"
+     ]
+    },
+    {
+     "point": "After: 160/(40 + 160) = 80%.",
+     "accept": [
+      "80%"
+     ]
+    }
+   ],
+   "sample": "Before: $\\frac{160}{6000 + 160} = 2.6\\%$. After: $\\frac{160}{40 + 160} = 80\\%$. At this level of Y the phosphate works as an on switch.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "bound",
+        "args": [
+         160,
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "bound",
+          "args": [
+           40,
+           160
+          ]
+         }
+        ]
+       },
+       "why": "That puts the two concentrations the wrong way round. The free partner goes on top."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "bound",
+          "args": [
+           160,
+           6000
+          ]
+         }
+        ]
+       },
+       "why": "That is the value before the kinase has worked. Use 40 nM."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain why changing leucine 70 to aspartate can end binding, even though leucine 70 lies in the core and never touches Y.",
+   "rubric": [
+    {
+     "point": "Leucine is oily. Aspartate puts a charge into the oily core, which is unstable there.",
+     "accept": [
+      "loss of the hydrophobic effect in the core"
+     ]
+    },
+    {
+     "point": "W unfolds or changes shape, so the surface that fits Y is lost.",
+     "accept": [
+      "denatured or misfolded W cannot bind"
+     ]
+    }
+   ],
+   "sample": "The core is held together by the hydrophobic effect. Aspartate brings a negative charge into it, and a charge belongs in water. W then does not fold properly. The surface that fits Y is lost, although the changed amino acid is not part of it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In the cell the kinase adds phosphate to W at 0.60 per minute, and a phosphatase removes it at 0.20 per minute. What percent of W carries the phosphate? What happens to the binding of Y if a drug blocks the phosphatase?",
+   "rubric": [
+    {
+     "point": "0.60/(0.60 + 0.20) = 75%.",
+     "accept": [
+      "75%"
+     ]
+    },
+    {
+     "point": "The share with a phosphate rises toward 100%, so more W is bound to Y.",
+     "accept": [
+      "binding goes up because nothing removes the phosphate"
+     ]
+    }
+   ],
+   "sample": "$\\frac{0.60}{0.60 + 0.20} = 75\\%$ carries the phosphate. With the phosphatase blocked, nothing takes the phosphate off while the kinase goes on. Nearly all of W ends up phosphorylated, and more of it is bound to Y."
+  }
+ ]
+}
