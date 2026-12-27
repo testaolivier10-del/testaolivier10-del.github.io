@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "electron-transport-cell-s1": {
+   "kind": "quantitative",
+   "title": "Reading an oxygen electrode",
+   "text": "Mitochondria sit in a sealed, stirred chamber with fuel and phosphate. An electrode follows the oxygen. Additions are made one after another, and each stays in the chamber.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use after each addition (invented data for practice)",
+    "cols": [
+     "Step",
+     "Added",
+     "Oxygen use (nmol/min per mg)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Fuel only",
+      "14"
+     ],
+     [
+      "2",
+      "ADP",
+      "98"
+     ],
+     [
+      "3",
+      "Oligomycin",
+      "15"
+     ],
+     [
+      "4",
+      "An uncoupler",
+      "126"
+     ],
+     [
+      "5",
+      "Cyanide",
+      "2"
+     ]
+    ]
+   }
+  },
+  "electron-transport-cell-s2": {
+   "kind": "quantitative",
+   "title": "Where is the block?",
+   "text": "Mitochondria are given one of three sources of electrons. Source 1 feeds complex I through NADH. Source 2 feeds complex II. Source 3 is a dye that hands electrons straight to cytochrome c. The table shows oxygen use as a percent of the rate without inhibitor.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use with three electron sources (invented data for practice)",
+    "cols": [
+     "Inhibitor",
+     "Source 1",
+     "Source 2",
+     "Source 3"
+    ],
+    "rows": [
+     [
+      "Rotenone",
+      "3",
+      "98",
+      "99"
+     ],
+     [
+      "Antimycin",
+      "2",
+      "4",
+      "96"
+     ],
+     [
+      "Cyanide",
+      "1",
+      "2",
+      "3"
+     ],
+     [
+      "Compound K",
+      "4",
+      "5",
+      "97"
+     ]
+    ]
+   }
+  },
+  "electron-transport-cell-s3": {
+   "kind": "quantitative",
+   "title": "Two proteins in an artificial bubble",
+   "text": "Liposomes are built with a bacterial pump that moves protons inward when light shines on it, with ATP synthase from cow hearts, or with both. ADP and phosphate are in the liquid outside. There is no electron transport chain in the bubble.",
+   "invented": true,
+   "table": {
+    "caption": "ATP made by liposomes (invented data for practice)",
+    "cols": [
+     "In the membrane",
+     "Light",
+     "Added",
+     "ATP made (relative)"
+    ],
+    "rows": [
+     [
+      "Pump and synthase",
+      "On",
+      "None",
+      "100"
+     ],
+     [
+      "Pump and synthase",
+      "Off",
+      "None",
+      "1"
+     ],
+     [
+      "Pump alone",
+      "On",
+      "None",
+      "1"
+     ],
+     [
+      "Synthase alone",
+      "On",
+      "None",
+      "2"
+     ],
+     [
+      "Pump and synthase",
+      "On",
+      "Uncoupler",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-electron-transport-cell-1",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times does oxygen use rise when ADP is added?",
+   "stimulus": "electron-transport-cell-s1",
+   "why": {
+    "correct": "$\\frac{98}{14} = 7.0$ times. A high ratio shows that the inner membrane is tight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      98,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "That is the difference in rate. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-2",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oligomycin blocks ATP synthase and not the electron transport chain. Why does oxygen use fall in step 3?",
+   "stimulus": "electron-transport-cell-s1",
+   "options": [
+    "Oligomycin takes the place of oxygen at complex IV",
+    "Protons cannot flow back, so pumping slows",
+    "The matrix runs out of fuel once ATP is made",
+    "ADP is pumped out and carries the oxygen away"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Electron flow and ATP synthesis are tied through the gradient. Hold one and the other slows.",
+    "options": [
+     "In step 4 oxygen use is high again with oligomycin still there.",
+     "Right: the gradient gets so steep that the pumps stall, and electrons stall with them.",
+     "Fuel was not used up: step 4 is the fastest of all.",
+     "Oxygen is not carried by ADP."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-3",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much ATP is made during step 4, compared with step 2?",
+   "stimulus": "electron-transport-cell-s1",
+   "options": [
+    "More, because oxygen use is higher",
+    "The same, because the amount of fuel has not changed",
+    "A little less, because some ADP is used up",
+    "Almost none, since protons skip the synthase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fast oxygen use shows that electrons are flowing. It does not show that ATP is being made.",
+    "options": [
+     "Higher oxygen use usually means more ATP, but not when protons take a shortcut.",
+     "The same fuel can be burned with or without making ATP.",
+     "ATP synthase is blocked, and the gradient is gone as well.",
+     "Right: the uncoupler lets them leak back, and the energy leaves as heat."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-4",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyanide is added last. What does step 5 prove about the oxygen use in the earlier steps?",
+   "stimulus": "electron-transport-cell-s1",
+   "options": [
+    "Most of it went through complex IV",
+    "Most of it made ATP",
+    "Most of it was a leak of the electrode",
+    "Most of it came from complex I"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A last block with a specific inhibitor tells you how much of the signal is real.",
+    "options": [
+     "Right: with complex IV blocked only 2 of 126 is left.",
+     "Step 4 used the most oxygen and made almost no ATP.",
+     "A leak would go on after cyanide. It is no more than 2.",
+     "Fuel can enter at other places, and cyanide does not act there."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-5",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does compound K act?",
+   "stimulus": "electron-transport-cell-s2",
+   "options": [
+    "At complex I",
+    "At complex II, before ubiquinone",
+    "At or near complex III",
+    "At complex IV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the first point after which electrons still get through.",
+    "options": [
+     "Then source 2 would still work, as it does with rotenone.",
+     "Then source 1 would still work.",
+     "Right: both sources that pass complex III fail, and the one that enters after it works.",
+     "Then the dye would fail as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-6",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mitochondria are treated with rotenone. Which source of electrons brings back a proton gradient?",
+   "stimulus": "electron-transport-cell-s2",
+   "options": [
+    "Source 1, since NADH holds the most energy",
+    "Source 2, since its electrons go on to complexes III and IV",
+    "Source 1 and source 2 equally, since both end on oxygen",
+    "Source 1 with a double dose of NADH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Entering after the block saves the rest of the chain. Less is pumped for each pair of electrons, because complex I is skipped.",
+    "options": [
+     "Its electrons enter at complex I, which is blocked.",
+     "Right: these two still pump, although complex I does not.",
+     "Source 1 cannot pass its electrons on, so none of them reach oxygen.",
+     "More NADH does not open a blocked complex."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-7",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mitochondria from a person’s muscle use source 2 and source 3 well and source 1 at only 12% of the usual rate. What is the best explanation?",
+   "stimulus": "electron-transport-cell-s2",
+   "options": [
+    "Complex I works poorly",
+    "Complex III works poorly",
+    "Cytochrome c is missing",
+    "The outer membrane is torn"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same table that sorts inhibitors also sorts faults in patients.",
+    "options": [
+     "Right: source 1 is the only one that needs it.",
+     "Source 2 passes complex III and is used well.",
+     "Then sources 1 and 2 would both fail.",
+     "Then cytochrome c could be lost, and source 2 would suffer too."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-8",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With antimycin and source 3, oxygen use is 96% of the usual rate. If the usual rate with source 3 is 150 nmol/min per mg, what is the rate, in the same unit?",
+   "stimulus": "electron-transport-cell-s2",
+   "why": {
+    "correct": "150 × 0.96 = 144 nmol/min per mg. The block is upstream, so it hardly matters for this source."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      0.96
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.04
+       ]
+      },
+      "why": "That is the part that is lost, not the part that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-9",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before this kind of test, many people thought that the chain passes a high-energy chemical directly to ATP synthase. What argues against that idea here?",
+   "stimulus": "electron-transport-cell-s3",
+   "options": [
+    "ATP is made in the light, and light is a high-energy chemical",
+    "The synthase alone makes almost no ATP in the light",
+    "The liposomes contain lipid that could be burned as a fuel for the synthase",
+    "The pump is bacterial and shares only protons with the synthase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two proteins come from very different organisms. All they have in common is a membrane and protons.",
+    "options": [
+     "Light is not a chemical, and it does not reach the synthase directly.",
+     "This is a needed control, but both ideas predict it.",
+     "No enzyme for burning lipid is in the bubble.",
+     "Right: two proteins that never meet in nature work together, so the link must be the gradient."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-10",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row with the uncoupler show?",
+   "stimulus": "electron-transport-cell-s3",
+   "options": [
+    "The uncoupler breaks the light-driven pump",
+    "A gradient has to build up for ATP to be made",
+    "The uncoupler uses up the ADP",
+    "ATP synthase works better without a gradient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pump and a synthase are not enough. The membrane between them has to hold the gradient.",
+    "options": [
+     "The pump could still run. Its protons just leak away.",
+     "Right: with protons leaking back, ATP falls from 100 to 4.",
+     "It carries protons across the membrane and does not react with ADP.",
+     "Then the uncoupler would raise the amount of ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-11",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a new batch, half of the pumps are built in backward, so they pump protons outward. What happens to the ATP that is made?",
+   "stimulus": "electron-transport-cell-s3",
+   "options": [
+    "It doubles, since protons move in both directions",
+    "It stays the same, since each of the pumps still gets light",
+    "It falls sharply, since the two kinds cancel out",
+    "It is made from protons outside the bubble"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction matters. In a real mitochondrion all the pumps face the same way.",
+    "options": [
+     "Moving both ways cancels the gradient.",
+     "They all pump, but against one another.",
+     "Right: the inward and outward flows leave little or no gradient.",
+     "Protons drive the synthase but are not turned into ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-12",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The matrix of a cell is at pH 7.8 and the intermembrane space at pH 7.0. The matrix is 150 mV more negative. What is the free energy change for moving 1 mol of protons into the matrix, in kJ/mol, at 37 °C?",
+   "why": {
+    "correct": "pH part: $RT \\ln\\frac{10^{-7.8}}{10^{-7.0}} = 2.58 \\times (-1.84) = -4.8$ kJ/mol. Voltage part: $96.5 \\times (-0.150) = -14.5$ kJ/mol. Together −19.2 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.8
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.0
+       ]
+      },
+      1,
+      -0.15,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.8
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.0
+         ]
+        },
+        0,
+        0,
+        310.15
+       ]
+      },
+      "why": "That is the pH part alone. The voltage pulls protons in as well."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        96.485,
+        -0.15
+       ]
+      },
+      "why": "That is the voltage part alone. The pH difference adds to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-13",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Making 1 mol of ATP in this cell takes 52 kJ. Each mole of protons that flows in gives 19 kJ. What is the smallest average number of protons needed for each ATP?",
+   "why": {
+    "correct": "$\\frac{52}{19} = 2.7$. The number does not have to be whole, because a full turn of the rotor makes 3 ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52,
+      19
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        19,
+        52
+       ]
+      },
+      "why": "That is upside down. Divide the need by what one proton gives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-14",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the energy.",
+   "why": {
+    "correct": "Electrons, then protons, then ATP."
+   },
+   "specific": {
+    "frame": "Electrons from NADH end up on ___. Their energy pumps protons from the matrix into the ___. Protons flow back through ___, which makes ATP.",
+    "slots": {
+     "a": {
+      "label": "Final place of the electrons",
+      "options": [
+       "oxygen",
+       "ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ATP receives energy, not these electrons."
+      }
+     },
+     "b": {
+      "label": "Where protons go",
+      "options": [
+       "intermembrane space",
+       "matrix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where they come from."
+      }
+     },
+     "c": {
+      "label": "The way back",
+      "options": [
+       "ATP synthase",
+       "complex IV",
+       "porins"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Complex IV pumps protons out.",
+       "2": "Porins are in the outer membrane."
+      }
+     }
+    },
+    "model": "Electrons from NADH end up on oxygen. Their energy pumps protons from the matrix into the intermembrane space. Protons flow back through ATP synthase, which makes ATP."
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-15",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Brown fat cells contain UCP1, a protein that lets protons back into the matrix without making ATP. What do you expect when UCP1 is switched on? Select all that apply.",
+   "options": [
+    "Oxygen use rises",
+    "ATP is made faster",
+    "The matrix becomes more negative",
+    "Heat is given off"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "This is how newborns and hibernating animals make heat without shivering.",
+    "options": [
+     "Right: the gradient falls, so the pumps run faster.",
+     "Not right: protons take the shortcut past ATP synthase.",
+     "Not right: positive charge flows in, so the voltage gets smaller.",
+     "Right: the energy of the gradient is not stored in ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-16",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers fixed ATP synthase to glass, tied a long glowing rod to its rotor and added ATP. Under the microscope the rod turned in one direction. What does this show?",
+   "options": [
+    "Splitting ATP can drive the rotor, so the machine runs in reverse",
+    "The rotor turns when bright light from the microscope hits the glowing rod",
+    "The enzyme pumps the rod through a membrane",
+    "ATP is made whenever the rod turns by chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Turning is part of the mechanism. In cells the proton flow turns the rotor, and that makes ATP.",
+    "options": [
+     "Right: with no proton gradient, ATP pushes the rotor the other way.",
+     "Without ATP the rod does not keep turning in one direction.",
+     "There was no membrane in this test.",
+     "Here ATP was split and not made."
+    ]
+   }
+  },
+  {
+   "id": "cel-electron-transport-cell-17",
+   "unit": "energy-organelles",
+   "topic": "electron-transport-cell",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes up the proton-motive force?",
+   "options": [
+    "The energy in ATP and the energy in NADH",
+    "A voltage and a pH difference across the inner membrane",
+    "A difference in oxygen between the matrix and the cytosol",
+    "The pressure of water on the two sides of the outer membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The matrix is negative and slightly basic, so a proton is drawn in for two reasons.",
+    "options": [
+     "Those are other forms of energy. The force acts on protons at the inner membrane.",
+     "Right: both pull protons into the matrix.",
+     "Oxygen crosses membranes easily and has no charge.",
+     "The outer membrane is open to small molecules, and pressure is not what drives the synthase."
+    ]
+   }
+  }
+ ]
+}

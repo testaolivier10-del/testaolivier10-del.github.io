@@ -1,0 +1,72 @@
+{
+ "topic": "electron-transport-cell",
+ "hook": "In 1961 Peter Mitchell proposed that cells link the burning of food to the making of ATP by nothing more than protons on one side of a membrane. Many experts did not believe it. The tests that changed their minds are the ones in this topic.",
+ "prereq": [
+  {
+   "q": "Which mitochondrial membrane can hold a gradient of protons?",
+   "options": [
+    "The inner one",
+    "The outer one",
+    "Both equally well"
+   ],
+   "correct": 0,
+   "why": "The outer membrane is full of porins.",
+   "review": "mitochondria-structure"
+  },
+  {
+   "q": "The inside of a membrane is negative. Which way does the voltage pull a proton?",
+   "options": [
+    "Inward",
+    "Outward",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "A proton is positive, so a negative inside attracts it.",
+   "review": "membrane-potential"
+  }
+ ],
+ "figure": {
+  "figure": "electron-transport-cell-chain",
+  "caption": "Red: electrons. Blue: protons. The two flows meet only through the gradient."
+ },
+ "chain": [
+  {
+   "cause": "Electrons pass from NADH to oxygen",
+   "effect": "complexes I, III and IV pump protons out of the matrix"
+  },
+  {
+   "cause": "Protons collect outside",
+   "effect": "a voltage and a pH difference build up: the proton-motive force"
+  },
+  {
+   "cause": "Protons flow back through ATP synthase",
+   "effect": "a rotor turns and ATP is made"
+  },
+  {
+   "cause": "No ADP, or a blocked synthase",
+   "effect": "the gradient gets too steep, and electron flow slows down"
+  }
+ ],
+ "ideas": [
+  "<b>Order:</b> I or II, ubiquinone, III, cytochrome c, IV, oxygen.",
+  "<b>Pumps:</b> I, III and IV. Complex II does not pump.",
+  "The voltage gives most of the proton-motive force and the pH gives the rest.",
+  "<b>Oligomycin</b> blocks the synthase: oxygen use falls. An <b>uncoupler</b> opens a leak: oxygen use rises, ATP falls.",
+  "To find a block, feed in electrons before and after it."
+ ],
+ "misconception": {
+  "wrong": "If mitochondria use a lot of oxygen, they must be making a lot of ATP.",
+  "right": "Oxygen use shows electron flow. With an uncoupler the flow is at its fastest while hardly any ATP is made."
+ },
+ "check": [
+  "cel-electron-transport-cell-1",
+  "cel-electron-transport-cell-2",
+  "cel-electron-transport-cell-3",
+  "cel-electron-transport-cell-5",
+  "cel-electron-transport-cell-6",
+  "cel-electron-transport-cell-12",
+  "cel-electron-transport-cell-13",
+  "cel-electron-transport-cell-14"
+ ],
+ "summary": "The electron transport chain passes electrons from NADH to oxygen and pumps protons out of the matrix. The proton-motive force that builds up drives ATP synthase. Inhibitors, uncouplers and artificial membranes all point to the same link between the two: the gradient itself."
+}
