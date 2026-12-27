@@ -52,12 +52,12 @@
      [
       "W",
       "Acid",
-      "3.5"
+      "4.6"
      ],
      [
       "Z",
       "Base",
-      "9.0"
+      "8.8"
      ]
     ]
    }
@@ -276,10 +276,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In stomach fluid at pH 1.5, what percent of drug W is in the uncharged form?",
+   "q": "After a meal, the fluid in a person’s stomach is at pH 4.0. What percent of drug W is in the uncharged form there?",
    "stimulus": "acids-ph-pka-s2",
    "why": {
-    "correct": "The pH is 2 units below the p<i>K</i><sub>a</sub>, so HA outnumbers A<sup>−</sup> by 100 to 1: $\\frac{100}{101} = 99\\%$."
+    "correct": "The pH is 0.6 units below the p<i>K</i><sub>a</sub>, so HA outnumbers A<sup>−</sup> by 10<sup>0.6</sup> = 4.0 to 1: $\\frac{4.0}{5.0} = 80\\%$."
    },
    "numeric": {
     "from": {
@@ -289,15 +289,15 @@
       {
        "fn": "fractionAcid",
        "args": [
-        1.5,
-        3.5
+        4.0,
+        4.6
        ]
       }
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
       "from": {
@@ -307,8 +307,8 @@
         {
          "fn": "fractionBase",
          "args": [
-          1.5,
-          3.5
+          4.0,
+          4.6
          ]
         }
        ]
@@ -329,19 +329,19 @@
    "q": "In the intestine at pH 6.5, which drug has the larger share in the form that crosses membranes?",
    "stimulus": "acids-ph-pka-s2",
    "options": [
-    "Drug Z, with about 0.3%, against 0.1% for drug W",
-    "Drug W, with about 99.9%, against about 0.3% for drug Z",
-    "Drug W, because acids lose their charge at high pH",
+    "Drug W, with about 1.2%, against 0.5% for drug Z",
+    "Drug Z, with about 99.5%, against about 1.2% for drug W",
+    "Drug Z, because bases lose their charge at low pH",
     "Neither, because the shares are equal at pH 6.5"
    ],
    "correct": 0,
    "why": {
     "correct": "Find the uncharged form first: HA for the acid, B for the base. Then count the units between pH and p<i>K</i><sub>a</sub>.",
     "options": [
-     "Right: Z is 2.5 units on the charged side and W is 3 units on the charged side.",
-     "99.9% is the charged share of W at this pH.",
-     "Acids gain a negative charge as they lose their protons.",
-     "The pH is 3.0 units from one p<i>K</i><sub>a</sub> and 2.5 from the other, so the shares differ."
+     "Right: W is 1.9 units on the charged side and Z is 2.3 units on the charged side.",
+     "99.5% is the charged share of Z at this pH.",
+     "Bases like Z pick up a proton at low pH, and that gives them their charge.",
+     "The pH is 1.9 units from one p<i>K</i><sub>a</sub> and 2.3 from the other, so the shares differ."
     ]
    }
   },
@@ -359,7 +359,7 @@
     "It falls about tenfold",
     "It rises about tenfold",
     "It rises by about 10 percentage points",
-    "It does not change until the pH passes 9.0"
+    "It does not change until the pH passes 8.8"
    ],
    "correct": 1,
    "why": {
@@ -367,8 +367,8 @@
     "options": [
      "That would happen to the uncharged share of an acid.",
      "Right: each unit of pH changes the ratio tenfold, and higher pH favors the form without the extra proton.",
-     "The ratio changes tenfold. The share goes from about 0.3% to about 3%.",
-     "The ratio changes at every pH. At 9.0 the two forms are simply equal."
+     "The ratio changes tenfold. The share goes from about 0.5% to about 5%.",
+     "The ratio changes at every pH. At 8.8 the two forms are simply equal."
     ]
    }
   },

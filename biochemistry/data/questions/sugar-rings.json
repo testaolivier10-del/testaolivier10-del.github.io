@@ -583,16 +583,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "A blood sample has 5.0 mM glucose. If 0.02% of it is in the open form, what is the concentration of the open form, in µM?",
+   "q": "A blood sample has 5.0 mM glucose. If 0.01% of it is in the open form, what is the concentration of the open form, in µM?",
    "why": {
-    "correct": "5.0 mM is 5000 µM, and $5000 \\times 0.0002 = 1.0$ µM."
+    "correct": "5.0 mM is 5000 µM, and $5000 \\times 0.0001 = 0.50$ µM."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       5000,
-      0.0002
+      0.0001
      ]
     },
     "prob": false,
@@ -600,11 +600,11 @@
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 100,
-      "why": "0.02% is 0.0002, not 0.02. Divide a percent by 100."
+      "value": 50,
+      "why": "0.01% is 0.0001, not 0.01. Divide a percent by 100."
      },
      {
-      "value": 0.001,
+      "value": 0.0005,
       "why": "That is the answer in mM. Multiply by 1000 for µM."
      }
     ]

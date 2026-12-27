@@ -2,36 +2,36 @@
  "stimuli": {
   "protein-chromatography-s1": {
    "kind": "quantitative",
-   "title": "Four proteins in one extract",
-   "text": "You want the target protein. The table lists what is known about it and about three other proteins that are plentiful in the same extract.",
+   "title": "Trying out beads in small tubes",
+   "text": "You do not know the pI of your enzyme. You mix small samples of an extract with beads at four pH values, all with little salt. Then you spin the beads down and measure how much of the enzyme is still in the liquid.",
    "invented": true,
    "table": {
-    "caption": "Mass and isoelectric point (invented data for practice)",
+    "caption": "Enzyme left in the liquid (invented data for practice)",
     "cols": [
-     "Protein",
-     "Mass (kDa)",
-     "pI"
+     "pH",
+     "With positive beads (%)",
+     "With negative beads (%)"
     ],
     "rows": [
      [
-      "Target",
-      "62",
-      "5.4"
+      "5.5",
+      "97",
+      "4"
      ],
      [
-      "W",
-      "60",
-      "8.9"
+      "6.5",
+      "93",
+      "91"
      ],
      [
-      "X",
-      "21",
-      "5.5"
+      "7.5",
+      "12",
+      "96"
      ],
      [
-      "Y",
-      "240",
-      "5.2"
+      "8.5",
+      "2",
+      "98"
      ]
     ]
    }
@@ -118,22 +118,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "You load the extract at pH 7.5 onto beads that carry positive charges. Which protein flows straight through?",
+   "q": "What is the pI of the enzyme, judging from the table?",
    "stimulus": "protein-chromatography-s1",
    "options": [
-    "Target",
-    "W",
-    "X",
-    "Y"
+    "Below 5.5",
+    "Near 6.5",
+    "Near 7.5",
+    "Above 8.5"
    ],
    "correct": 1,
    "why": {
-    "correct": "Compare the pH with the pI. pH above the pI: net negative. pH below the pI: net positive.",
+    "correct": "A protein at its pI has no net charge, so neither kind of bead holds it well. pH above the pI: net negative. pH below the pI: net positive.",
     "options": [
-     "Its pI is 5.4, so at pH 7.5 it is negative and sticks to positive beads.",
-     "Right: pH 7.5 is below its pI of 8.9, so it is positive and the positive beads do not hold it.",
-     "Its pI of 5.5 is below the pH, so it is negative and binds.",
-     "Its pI of 5.2 is far below the pH, so it is negative and binds."
+     "At pH 5.5 it sticks to negative beads, so it is positive there and the pI must be higher.",
+     "Right: at pH 6.5 almost all of it stays in the liquid with both kinds of beads.",
+     "At pH 7.5 the positive beads take out 88% of it, so it is already negative.",
+     "At pH 8.5 it sticks to positive beads, so it is negative there and the pI must be lower."
     ]
    }
   },
@@ -145,22 +145,22 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "The target, X and Y all bound and came off together. Which column should come next?",
+   "q": "You load the extract on positive beads at pH 8.5. Two other proteins with nearly the same pI as the enzyme bind and come off together with it. Which column should come next?",
    "stimulus": "protein-chromatography-s1",
    "options": [
     "The same positive beads again, at the same pH",
-    "Negative beads, still at pH 7.5",
+    "Negative beads, still at pH 8.5",
     "Beads with pores that sort by size",
-    "A second round on beads that hold W"
+    "Negative beads at pH 5.5, where all three are positive"
    ],
    "correct": 2,
    "why": {
-    "correct": "Pick a property in which the proteins still differ. Here that is size, not charge.",
+    "correct": "Pick a property in which the proteins can still differ. Charge has been used, and size has not.",
     "options": [
      "They bound and came off together once. The same step would give the same result.",
-     "All three are negative at pH 7.5, so all three would flow through together.",
-     "Right: the three have nearly the same pI, but their masses are 21, 62 and 240 kDa.",
-     "W is already gone. This would not separate the other three."
+     "All three are negative at pH 8.5, so all three would flow through together.",
+     "Right: the three are alike in charge, so sort them by something else.",
+     "Proteins with nearly the same pI would all bind there too, and probably come off close together."
     ]
    }
   },
@@ -172,12 +172,12 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "In what order do those three proteins leave a size-exclusion column?",
+   "q": "The enzyme is 45 kDa and the two proteins that came along are 18 and 190 kDa. All three are compact. In what order do they leave a size-exclusion column?",
    "stimulus": "protein-chromatography-s1",
    "options": [
-    "Y, target, X",
-    "X, target, Y",
-    "Target, X, Y",
+    "190 kDa, 45 kDa, 18 kDa",
+    "18 kDa, 45 kDa, 190 kDa",
+    "45 kDa, 18 kDa, 190 kDa",
     "The three together"
    ],
    "correct": 0,
@@ -186,7 +186,7 @@
     "options": [
      "Right: the largest stays outside the beads and takes the shortest way out.",
      "That is the order in a gel, where small molecules run ahead. Here the small ones take detours through the pores.",
-     "The order follows size, and the target is in the middle.",
+     "The order follows size, and the enzyme is in the middle.",
      "They would come out together only if none of them, or each of them equally, could enter the pores."
     ]
    }
@@ -199,22 +199,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A coworker wants the target to stick to negatively charged beads instead. Which buffer could work?",
+   "q": "Another extract has the same enzyme and one main contaminant with a pI of 4.6. At which pH, with little salt, would negative beads hold the enzyme and let the contaminant through?",
    "stimulus": "protein-chromatography-s1",
    "options": [
-    "pH 8.5 with little salt",
-    "pH 7.0 with little salt",
-    "pH 5.4 with little salt",
-    "pH 4.4 with little salt"
+    "pH 8.5",
+    "pH 7.0",
+    "pH 3.8",
+    "pH 5.5"
    ],
    "correct": 3,
    "why": {
-    "correct": "Negative beads hold positive proteins, so the pH has to be below the pI. In practice you would also check that the protein stays folded at that pH.",
+    "correct": "The pH has to lie between the two pI values. Then the enzyme is positive and the contaminant is negative.",
     "options": [
-     "The target is more negative at pH 8.5, and negative beads push it away.",
-     "pH 7.0 is still above the pI of 5.4, so the target is negative.",
-     "At its pI the target has no net charge, so it is held weakly at best.",
-     "Right: the pH is now one unit below the pI, so the target has a net positive charge."
+     "Both proteins are negative at pH 8.5, so negative beads hold neither.",
+     "pH 7.0 is still above the pI of the enzyme, so it is slightly negative and flows through.",
+     "That is below both pI values, so both are positive and both bind.",
+     "Right: 5.5 is below the pI of the enzyme and above that of the contaminant. The table shows that the enzyme binds."
     ]
    }
   },

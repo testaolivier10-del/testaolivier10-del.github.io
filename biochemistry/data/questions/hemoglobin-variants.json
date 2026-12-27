@@ -49,7 +49,7 @@
   "hemoglobin-variants-s2": {
    "kind": "quantitative",
    "title": "How long until fibers form",
-   "text": "Oxygen was removed from hemoglobin solutions, and the time until fibers appeared was measured. In this model the delay changes with the 20th power of the concentration.",
+   "text": "Oxygen was removed from hemoglobin solutions, and the time until fibers appeared was measured. In this model the delay changes with the 30th power of the concentration.",
    "invented": true,
    "table": {
     "caption": "Delay before fibers form (invented data for practice)",
@@ -67,7 +67,7 @@
      [
       "HbS",
       "30",
-      "12"
+      "43"
      ],
      [
       "80% HbS, 20% HbF",
@@ -258,7 +258,7 @@
    "q": "What delay does the model give for pure HbS at 32 g/dL, in seconds?",
    "stimulus": "hemoglobin-variants-s2",
    "why": {
-    "correct": "$\\left(\\frac{34}{32}\\right)^{20} = 3.4$, so the delay is 1.0 s × 3.4 = 3.4 s."
+    "correct": "$\\left(\\frac{34}{32}\\right)^{30} = 6.2$, so the delay is 1.0 s × 6.2 = 6.2 s."
    },
    "numeric": {
     "from": {
@@ -271,16 +271,16 @@
         32
        ]
       },
-      20
+      30
      ]
     },
     "prob": false,
     "unit": "s",
-    "tol": 0.15,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 6.5,
-      "why": "That is halfway between 1.0 and 12. The delay follows a very steep power, not a straight line."
+      "value": 22,
+      "why": "That is halfway between 1.0 and 43. The delay follows a very steep power, not a straight line."
      },
      {
       "from": {
@@ -290,7 +290,7 @@
         32
        ]
       },
-      "why": "Raise the ratio to the 20th power."
+      "why": "Raise the ratio to the 30th power."
      }
     ]
    }
@@ -313,7 +313,7 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "A drop from 34 to 30 g/dL lengthens the delay twelvefold, and the reverse holds too.",
+    "correct": "A drop from 34 to 30 g/dL lengthens the delay about 43 times, and the reverse holds too.",
     "options": [
      "More water makes the red cells less concentrated, which lengthens the delay.",
      "Nothing here lowers oxygen or water in the cells.",
