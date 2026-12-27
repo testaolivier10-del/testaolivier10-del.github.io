@@ -27,7 +27,7 @@ sucrose; replica plating), Arizona ELISA, Southampton test quiz, NSTA bioreactor
 Every item changed in the reviewers' commits, the items in changed sets, both changed written problems and the new worked problem in
 `diagnosing-infections` were read and solved again; the numbers were recomputed in plain Python, a few by hand. All keys hold. The solving
 was not blind: the keys were in view.
-- Typing hints: 14 hints said "You may type it as 3e8" with a number that is not the answer, and `blood-lymph-infections-2` gave the answer
+- Typing hints: 13 hints said "You may type it as 3e8" with a number that is not the answer, and `blood-lymph-infections-2` gave the answer
   itself (3e5). All now read "a large number in the form 1.5e3" or "a small number in the form 1.5e-3".
 
 ## 3. Facts: health guidance first
