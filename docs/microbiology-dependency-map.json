@@ -1145,6 +1145,925 @@
  },
  "concepts": [
   {
+   "id": "microbe",
+   "term": "microbe",
+   "aliases": [
+    "microbes",
+    "microorganism",
+    "microorganisms"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": []
+  },
+  {
+   "id": "prokaryote",
+   "term": "prokaryote",
+   "aliases": [
+    "prokaryotes",
+    "prokaryotic"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "microbe"
+   ]
+  },
+  {
+   "id": "eukaryote",
+   "term": "eukaryote",
+   "aliases": [
+    "eukaryotes",
+    "eukaryotic"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "microbe"
+   ]
+  },
+  {
+   "id": "archaea",
+   "term": "archaea",
+   "aliases": [
+    "archaeon",
+    "archaeal"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "prokaryote"
+   ]
+  },
+  {
+   "id": "fungus",
+   "term": "fungus",
+   "aliases": [
+    "fungi",
+    "fungal"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "protozoan",
+   "term": "protozoan",
+   "aliases": [
+    "protozoa",
+    "protozoans"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "alga",
+   "term": "alga",
+   "aliases": [
+    "algae",
+    "algal"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "helminth",
+   "term": "helminth",
+   "aliases": [
+    "helminths"
+   ],
+   "taughtIn": "microbe-groups",
+   "dependsOn": [
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "spontaneous-generation",
+   "term": "spontaneous generation",
+   "aliases": [],
+   "taughtIn": "microbiology-history",
+   "dependsOn": [
+    "microbe"
+   ]
+  },
+  {
+   "id": "germ-theory",
+   "term": "germ theory",
+   "aliases": [
+    "germ theory of disease"
+   ],
+   "taughtIn": "microbiology-history",
+   "dependsOn": [
+    "microbe"
+   ]
+  },
+  {
+   "id": "pathogen",
+   "term": "pathogen",
+   "aliases": [
+    "pathogens",
+    "pathogenic"
+   ],
+   "taughtIn": "microbiology-history",
+   "dependsOn": [
+    "germ-theory"
+   ]
+  },
+  {
+   "id": "agar",
+   "term": "agar",
+   "aliases": [],
+   "taughtIn": "microbiology-history",
+   "dependsOn": []
+  },
+  {
+   "id": "colony",
+   "term": "colony",
+   "aliases": [
+    "colonies"
+   ],
+   "taughtIn": "microbiology-history",
+   "dependsOn": [
+    "agar"
+   ]
+  },
+  {
+   "id": "pure-culture",
+   "term": "pure culture",
+   "aliases": [
+    "pure cultures"
+   ],
+   "taughtIn": "microbiology-history",
+   "dependsOn": [
+    "colony"
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "term": "taxonomy",
+   "aliases": [],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": []
+  },
+  {
+   "id": "genus",
+   "term": "genus",
+   "aliases": [
+    "genera"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "taxonomy"
+   ]
+  },
+  {
+   "id": "binomial-name",
+   "term": "binomial name",
+   "aliases": [
+    "binomial names",
+    "binomial"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "genus"
+   ]
+  },
+  {
+   "id": "strain",
+   "term": "strain",
+   "aliases": [
+    "strains"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "binomial-name"
+   ]
+  },
+  {
+   "id": "domain",
+   "term": "domain (of life)",
+   "aliases": [
+    "three domains",
+    "three-domain system"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "taxonomy",
+    "archaea"
+   ]
+  },
+  {
+   "id": "ssu-rrna",
+   "term": "16S rRNA",
+   "aliases": [
+    "small-subunit rRNA"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "domain"
+   ]
+  },
+  {
+   "id": "phylogenetic-tree",
+   "term": "phylogenetic tree",
+   "aliases": [
+    "phylogenetic trees"
+   ],
+   "taughtIn": "microbial-taxonomy",
+   "dependsOn": [
+    "ssu-rrna"
+   ]
+  },
+  {
+   "id": "magnification",
+   "term": "magnification",
+   "aliases": [
+    "magnify",
+    "magnified"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": []
+  },
+  {
+   "id": "resolution",
+   "term": "resolution",
+   "aliases": [
+    "resolving power"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "magnification"
+   ]
+  },
+  {
+   "id": "numerical-aperture",
+   "term": "numerical aperture",
+   "aliases": [],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "resolution"
+   ]
+  },
+  {
+   "id": "immersion-oil",
+   "term": "immersion oil",
+   "aliases": [
+    "oil immersion"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "numerical-aperture"
+   ]
+  },
+  {
+   "id": "contrast",
+   "term": "contrast",
+   "aliases": [],
+   "taughtIn": "microscopy",
+   "dependsOn": []
+  },
+  {
+   "id": "phase-contrast",
+   "term": "phase-contrast microscope",
+   "aliases": [
+    "phase contrast",
+    "phase-contrast"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "fluorescence-microscope",
+   "term": "fluorescence microscope",
+   "aliases": [
+    "fluorescence microscopy"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "electron-microscope",
+   "term": "electron microscope",
+   "aliases": [
+    "electron microscopes",
+    "electron microscopy"
+   ],
+   "taughtIn": "microscopy",
+   "dependsOn": [
+    "resolution"
+   ]
+  },
+  {
+   "id": "differential-stain",
+   "term": "differential stain",
+   "aliases": [
+    "differential staining"
+   ],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "gram-stain",
+   "term": "gram stain",
+   "aliases": [
+    "gram staining"
+   ],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "differential-stain"
+   ]
+  },
+  {
+   "id": "gram-positive",
+   "term": "gram-positive",
+   "aliases": [],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "gram-stain"
+   ]
+  },
+  {
+   "id": "gram-negative",
+   "term": "gram-negative",
+   "aliases": [],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "gram-stain"
+   ]
+  },
+  {
+   "id": "mordant",
+   "term": "mordant",
+   "aliases": [],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "gram-stain"
+   ]
+  },
+  {
+   "id": "counterstain",
+   "term": "counterstain",
+   "aliases": [],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "gram-stain"
+   ]
+  },
+  {
+   "id": "acid-fast",
+   "term": "acid-fast",
+   "aliases": [
+    "acid-fastness"
+   ],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "differential-stain"
+   ]
+  },
+  {
+   "id": "negative-stain",
+   "term": "negative stain",
+   "aliases": [
+    "negative staining"
+   ],
+   "taughtIn": "staining",
+   "dependsOn": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "coccus",
+   "term": "coccus",
+   "aliases": [
+    "cocci"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "bacillus-shape",
+   "term": "bacillus (rod shape)",
+   "aliases": [
+    "bacilli (rod shape)"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "spirillum",
+   "term": "spirillum",
+   "aliases": [
+    "spirilla"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "spirochete",
+   "term": "spirochete",
+   "aliases": [
+    "spirochetes"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "pleomorphic",
+   "term": "pleomorphic",
+   "aliases": [],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "cell-arrangement",
+   "term": "cell arrangement",
+   "aliases": [
+    "cell arrangements"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": [
+    "coccus"
+   ]
+  },
+  {
+   "id": "surface-to-volume",
+   "term": "surface-to-volume ratio",
+   "aliases": [
+    "surface-to-volume"
+   ],
+   "taughtIn": "bacterial-shapes",
+   "dependsOn": []
+  },
+  {
+   "id": "peptidoglycan",
+   "term": "peptidoglycan",
+   "aliases": [
+    "murein"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "gram-stain"
+   ]
+  },
+  {
+   "id": "cross-link",
+   "term": "cross-link (cell wall)",
+   "aliases": [
+    "peptide cross-link",
+    "peptide cross-links"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "teichoic-acid",
+   "term": "teichoic acid",
+   "aliases": [
+    "teichoic acids",
+    "lipoteichoic acid",
+    "lipoteichoic acids"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "peptidoglycan",
+    "gram-positive"
+   ]
+  },
+  {
+   "id": "outer-membrane",
+   "term": "outer membrane",
+   "aliases": [
+    "outer membranes"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "gram-negative"
+   ]
+  },
+  {
+   "id": "periplasm",
+   "term": "periplasm",
+   "aliases": [
+    "periplasmic",
+    "periplasmic space"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "outer-membrane"
+   ]
+  },
+  {
+   "id": "turgor-pressure",
+   "term": "turgor pressure",
+   "aliases": [
+    "turgor"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "lysozyme",
+   "term": "lysozyme",
+   "aliases": [],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "mycolic-acid",
+   "term": "mycolic acid",
+   "aliases": [
+    "mycolic acids"
+   ],
+   "taughtIn": "bacterial-cell-walls",
+   "dependsOn": [
+    "acid-fast",
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "lipopolysaccharide",
+   "term": "lipopolysaccharide",
+   "aliases": [
+    "LPS",
+    "lipopolysaccharides"
+   ],
+   "taughtIn": "outer-membrane",
+   "dependsOn": [
+    "outer-membrane"
+   ]
+  },
+  {
+   "id": "lipid-a",
+   "term": "lipid A",
+   "aliases": [],
+   "taughtIn": "outer-membrane",
+   "dependsOn": [
+    "lipopolysaccharide"
+   ]
+  },
+  {
+   "id": "o-antigen",
+   "term": "O antigen",
+   "aliases": [
+    "O antigens",
+    "O polysaccharide"
+   ],
+   "taughtIn": "outer-membrane",
+   "dependsOn": [
+    "lipopolysaccharide"
+   ]
+  },
+  {
+   "id": "porin",
+   "term": "porin",
+   "aliases": [
+    "porins"
+   ],
+   "taughtIn": "outer-membrane",
+   "dependsOn": [
+    "outer-membrane"
+   ]
+  },
+  {
+   "id": "glycocalyx",
+   "term": "glycocalyx",
+   "aliases": [
+    "slime layer"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": []
+  },
+  {
+   "id": "capsule",
+   "term": "capsule",
+   "aliases": [
+    "capsules",
+    "encapsulated"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": [
+    "glycocalyx",
+    "negative-stain"
+   ]
+  },
+  {
+   "id": "fimbria",
+   "term": "fimbria",
+   "aliases": [
+    "fimbriae"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": []
+  },
+  {
+   "id": "pilus",
+   "term": "pilus",
+   "aliases": [
+    "pili"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": [
+    "fimbria"
+   ]
+  },
+  {
+   "id": "flagellum",
+   "term": "flagellum",
+   "aliases": [
+    "flagella",
+    "flagellar",
+    "flagellin"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": []
+  },
+  {
+   "id": "axial-filament",
+   "term": "axial filament",
+   "aliases": [
+    "endoflagella",
+    "axial filaments"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": [
+    "flagellum",
+    "spirochete",
+    "periplasm"
+   ]
+  },
+  {
+   "id": "chemotaxis",
+   "term": "chemotaxis",
+   "aliases": [],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": [
+    "flagellum"
+   ]
+  },
+  {
+   "id": "tumble",
+   "term": "tumble",
+   "aliases": [
+    "tumbles",
+    "tumbling"
+   ],
+   "taughtIn": "capsules-appendages",
+   "dependsOn": [
+    "flagellum"
+   ]
+  },
+  {
+   "id": "nucleoid",
+   "term": "nucleoid",
+   "aliases": [
+    "nucleoids"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": [
+    "prokaryote"
+   ]
+  },
+  {
+   "id": "supercoiling",
+   "term": "supercoiling",
+   "aliases": [
+    "supercoiled",
+    "supercoils"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": [
+    "nucleoid"
+   ]
+  },
+  {
+   "id": "70s-ribosome",
+   "term": "70S ribosome",
+   "aliases": [
+    "70S ribosomes",
+    "70S"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": []
+  },
+  {
+   "id": "polyribosome",
+   "term": "polyribosome",
+   "aliases": [
+    "polyribosomes",
+    "polysome",
+    "polysomes"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": [
+    "70s-ribosome"
+   ]
+  },
+  {
+   "id": "inclusion",
+   "term": "inclusion (cell)",
+   "aliases": [
+    "inclusion bodies",
+    "storage granule",
+    "storage granules"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": []
+  },
+  {
+   "id": "carboxysome",
+   "term": "carboxysome",
+   "aliases": [
+    "carboxysomes"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": [
+    "inclusion"
+   ]
+  },
+  {
+   "id": "gas-vesicle",
+   "term": "gas vesicle",
+   "aliases": [
+    "gas vesicles"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": [
+    "inclusion"
+   ]
+  },
+  {
+   "id": "bacterial-cytoskeleton",
+   "term": "bacterial cytoskeleton",
+   "aliases": [
+    "FtsZ",
+    "MreB"
+   ],
+   "taughtIn": "bacterial-cytoplasm",
+   "dependsOn": []
+  },
+  {
+   "id": "endospore",
+   "term": "endospore",
+   "aliases": [
+    "endospores"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": []
+  },
+  {
+   "id": "vegetative-cell",
+   "term": "vegetative cell",
+   "aliases": [
+    "vegetative cells"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": [
+    "endospore"
+   ]
+  },
+  {
+   "id": "sporulation",
+   "term": "sporulation",
+   "aliases": [
+    "sporulate",
+    "sporulates"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": [
+    "endospore"
+   ]
+  },
+  {
+   "id": "germination",
+   "term": "germination",
+   "aliases": [
+    "germinate",
+    "germinates"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": [
+    "endospore"
+   ]
+  },
+  {
+   "id": "dipicolinic-acid",
+   "term": "dipicolinic acid",
+   "aliases": [
+    "calcium dipicolinate"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": [
+    "endospore"
+   ]
+  },
+  {
+   "id": "endospore-stain",
+   "term": "endospore stain",
+   "aliases": [
+    "endospore staining"
+   ],
+   "taughtIn": "endospores",
+   "dependsOn": [
+    "endospore",
+    "differential-stain"
+   ]
+  },
+  {
+   "id": "ether-lipid",
+   "term": "ether lipid",
+   "aliases": [
+    "ether lipids",
+    "ether bond",
+    "ether bonds"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
+   "id": "lipid-monolayer",
+   "term": "lipid monolayer",
+   "aliases": [
+    "lipid monolayers",
+    "monolayer"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "ether-lipid"
+   ]
+  },
+  {
+   "id": "s-layer",
+   "term": "S-layer",
+   "aliases": [
+    "S-layers"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
+   "id": "pseudomurein",
+   "term": "pseudomurein",
+   "aliases": [
+    "pseudopeptidoglycan"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "peptidoglycan",
+    "archaea"
+   ]
+  },
+  {
+   "id": "archaellum",
+   "term": "archaellum",
+   "aliases": [
+    "archaella"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "flagellum",
+    "archaea"
+   ]
+  },
+  {
+   "id": "extremophile",
+   "term": "extremophile",
+   "aliases": [
+    "extremophiles"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
+   "id": "methanogen",
+   "term": "methanogen",
+   "aliases": [
+    "methanogens"
+   ],
+   "taughtIn": "archaeal-cells",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
    "id": "binary-fission",
    "term": "binary fission",
    "aliases": [],
