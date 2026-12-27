@@ -145,7 +145,7 @@
     "options": [
      "Antibodies hold proteins, and they are not used here.",
      "In this system the protein does not read the sequence.",
-     "Right: about 20 nucleotides of the guide RNA pair with one strand.",
+     "Right: about 20 of its nucleotides pair with one strand.",
      "Methyl marks are not what Cas9 reads."
     ]
    }
@@ -161,7 +161,7 @@
    "q": "Why does g3 fail?",
    "stimulus": "crispr-knockouts-s1",
    "options": [
-    "Its guide is too short",
+    "Its guide pairs with too few nucleotides",
     "Its neighbor sequence is not NGG",
     "It pairs with the wrong strand",
     "It has mismatches to the target"
@@ -171,7 +171,7 @@
     "correct": "No PAM, no cut, however well the guide pairs.",
     "options": [
      "All five guides pair with 20 nucleotides.",
-     "Right: TGA has no GG after the first base, so Cas9 does not stay.",
+     "Right: TGA has no GG, so Cas9 does not stay.",
      "A guide may pair with either strand, as long as a PAM follows.",
      "That describes g5."
     ]
@@ -190,14 +190,14 @@
    "options": [
     "The PAM has to sit right next to the guide sequence",
     "CGG is not a usable PAM",
-    "The guide must be longer when the PAM is far away",
-    "Cas9 cuts only in genes"
+    "A guide has to be lengthened when its PAM lies farther away",
+    "Cas9 makes its cuts inside genes and nowhere else"
    ],
    "correct": 0,
    "why": {
     "correct": "The PAM is the handle that Cas9 grips before it checks the pairing.",
     "options": [
-     "Right: it must follow the 20 nucleotides at once. Six bases away is too far.",
+     "Right: six bases away is too far.",
      "In NGG, the N can be any base, so CGG works when it is in the right place.",
      "Length is not the problem here. Position is.",
      "Cas9 cuts wherever a guide and a PAM fit, inside genes or not."
@@ -217,7 +217,7 @@
    "options": [
     "Use more Cas9 and more guide",
     "Use a longer version of g5",
-    "Cut with g5 and then repair the other places",
+    "Cut with g5 and then repair the other places that were cut",
     "Choose a guide with a perfect match and a unique sequence"
    ],
    "correct": 3,
@@ -276,12 +276,12 @@
          "fn": "pow",
          "args": [
           4,
-          22
+          20
          ]
         }
        ]
       },
-      "why": "The N of NGG can be any base, so only 22 of the positions are fixed. The N is free."
+      "why": "The GG of the PAM must match too, which divides by another 16."
      },
      {
       "from": {
@@ -292,12 +292,12 @@
          "fn": "pow",
          "args": [
           4,
-          20
+          23
          ]
         }
        ]
       },
-      "why": "The GG must match too, which divides by another 16."
+      "why": "The N of NGG can be anything, so 22 positions are fixed, not 23."
      }
     ]
    }
@@ -316,7 +316,7 @@
     "That gene N is on two chromosomes",
     "That the cells were counted correctly",
     "That the slow movement is not a one-line accident",
-    "That the guide cut no other place in the genome"
+    "That the guide made no cut anywhere else in the genome"
    ],
    "correct": 2,
    "why": {
@@ -324,7 +324,7 @@
     "options": [
      "Both copies were destroyed in each line, which is why no protein is left.",
      "The counting does not depend on these lines.",
-     "Right: independent lines that agree make an accidental extra change unlikely.",
+     "Right: two lines that agree make a stray extra change unlikely.",
      "Two lines made with the same guide could share the same off-target cut."
     ]
    }
@@ -350,7 +350,7 @@
     "correct": "One line that disagrees is a clue, not a nuisance.",
     "options": [
      "It has no protein N, so it is a knockout. Something else about it differs.",
-     "Right: an extra change that makes up for the loss, or a different cut, would explain it.",
+     "Right: a second change may make up for the loss.",
      "Gene N is already destroyed in it.",
      "Two other lines without protein N move at about 40%."
     ]
@@ -369,7 +369,7 @@
    "options": [
     "Parent cells at 100%",
     "Knockout 2 at 41%",
-    "Parent cells with gene N added, at 103%",
+    "Parent cells that received an extra copy of gene N, at 103%",
     "Knockout 1 with gene N added back, at 97%"
    ],
    "correct": 3,
@@ -440,7 +440,7 @@
    "why": {
     "correct": "Amount and activity are different measurements. Choose the one that fits your question.",
     "options": [
-     "Right: the blot still finds it. Its activity is what changed.",
+     "Right: the blot still finds it, and its activity is what changed.",
      "Then the protein level would fall.",
      "An antibody holds the protein whether or not a drug sits in it.",
      "Nothing here shows a rise."
@@ -468,7 +468,7 @@
     "correct": "A conditional knockout does the same thing in an animal: let it grow up, then remove the gene in one tissue.",
     "options": [
      "The cells die, and you learn little about the job of the protein.",
-     "Right: lowering it part way often shows the job without killing the cells.",
+     "Right: part way down often shows the job without killing the cells.",
      "It would act like a long knockout and kill the cells as well.",
      "A conditional knockout or a knockdown both work here."
     ]
@@ -497,7 +497,7 @@
      "The siRNA acts on mRNA, and the protein sequence plays no part.",
      "The table says that the gene was not changed.",
      "They keep making it. That is why the protein comes back.",
-     "Right: no new siRNA is made, so each division leaves less in each cell."
+     "Right: no new siRNA is made, so each cell gets less."
     ]
    }
   },

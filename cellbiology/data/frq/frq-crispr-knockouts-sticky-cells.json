@@ -1,0 +1,204 @@
+{
+ "id": "frq-crispr-knockouts-sticky-cells",
+ "type": "problem",
+ "points": 9,
+ "title": "Testing a candidate gene for cell sticking",
+ "units": [
+  "molecular-techniques"
+ ],
+ "topics": [
+  "crispr-knockouts",
+  "pcr-qpcr",
+  "gels-blots",
+  "expression-profiling"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gene found by RNA-seq",
+  "invented": true,
+  "text": "Cultured cells stick to a dish. RNA-seq of sticky and non-sticky cells pointed to gene <i>adh7</i>, whose mRNA was 9 times higher in sticky cells. A lab then made two knockout lines of the sticky cells with two different guide RNAs, measured <i>adh7</i> mRNA by qPCR against a reference gene, ran a western blot with a loading control, and counted the cells that stayed on the dish after washing.",
+  "table": {
+   "caption": "Four cell lines (invented data for practice)",
+   "cols": [
+    "Line",
+    "Ct, <i>adh7</i>",
+    "Ct, reference gene",
+    "Adh7 band",
+    "Loading control band",
+    "Cells left after washing (%)"
+   ],
+   "rows": [
+    [
+     "Parent cells",
+     "22.0",
+     "18.0",
+     "1,200",
+     "1,000",
+     "82"
+    ],
+    [
+     "Knockout A",
+     "25.0",
+     "18.0",
+     "0",
+     "1,000",
+     "31"
+    ],
+    [
+     "Knockout B",
+     "25.5",
+     "19.5",
+     "0",
+     "500",
+     "29"
+    ],
+    [
+     "Knockout A with <i>adh7</i> added back",
+     "21.0",
+     "18.0",
+     "1,350",
+     "1,050",
+     "79"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the fold change in <i>adh7</i> mRNA in knockout A compared with the parent cells, corrected with the reference gene. Show the two differences you used.",
+   "rubric": [
+    {
+     "point": "ΔCt values are 22.0 − 18.0 = 4.0 and 25.0 − 18.0 = 7.0, so ΔΔCt = 3.0.",
+     "accept": [
+      "4.0 and 7.0, difference 3"
+     ]
+    },
+    {
+     "point": "2 to the power −3.0, which is 1/8 of the parent level.",
+     "accept": [
+      "0.125",
+      "eight times less"
+     ]
+    }
+   ],
+   "sample": "The ΔCt of the parent cells is 22.0 − 18.0 = 4.0, and of knockout A 25.0 − 18.0 = 7.0. ΔΔCt is 3.0, so the level is $2^{-3.0} = 0.125$, an eighth of the parent level.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ddCt",
+      "args": [
+       25.0,
+       18.0,
+       22.0,
+       18.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pow",
+        "args": [
+         2,
+         3
+        ]
+       },
+       "why": "That is the change upside down. The knockout needs more cycles, so it has less mRNA."
+      },
+      {
+       "value": 3,
+       "why": "That is the difference in cycles. Each cycle is a doubling, so raise 2 to that power."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The western blot of knockout B gives a weaker loading control than the other lines. Explain what this means and how it changes the reading of its Adh7 band.",
+   "rubric": [
+    {
+     "point": "Less sample went into that lane, so every band in it is weaker.",
+     "accept": [
+      "the lane was underloaded"
+     ]
+    },
+    {
+     "point": "The Adh7 band is 0, which is not explained by loading: 0 divided by any loading value is still 0.",
+     "accept": [
+      "zero stays zero after correction"
+     ]
+    }
+   ],
+   "sample": "A loading control of 500 against 1,000 means that about half as much sample was loaded in that lane. Each band in it is weaker for that reason alone. It does not change the conclusion here, because the Adh7 band is 0, and correcting 0 for loading still gives 0."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Knockout A still has an eighth of the parent mRNA, yet no protein at all. Explain how both results can be true.",
+   "rubric": [
+    {
+     "point": "The cut shifted the reading frame, so the mRNA is still made but codes no working protein.",
+     "accept": [
+      "frameshift",
+      "early stop codon"
+     ]
+    },
+    {
+     "point": "The remaining mRNA is lower because an mRNA with a premature stop codon is broken down faster, and the antibody finds no full-length protein.",
+     "accept": [
+      "the shortened protein is not seen by the antibody",
+      "the mRNA is less stable"
+     ]
+    }
+   ],
+   "sample": "The guide RNA led to a cut that the cell repaired badly, losing a few bases. The gene is still copied, so qPCR still finds mRNA. The reading frame is shifted, an early stop codon follows, and the cell breaks such mRNAs down faster, which explains the lower level. No full-length protein is made, so the antibody finds nothing."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Two further results are needed before the lab can claim that the loss of Adh7 causes the cells to come off the dish. Name them and say what each one rules out.",
+   "rubric": [
+    {
+     "point": "The second knockout line, made with a different guide, behaves the same (31% and 29%), which makes a shared off-target cut unlikely.",
+     "accept": [
+      "two guides agree"
+     ]
+    },
+    {
+     "point": "Adding the gene back to knockout A restores the sticking to 79%, which rules out another change made during the editing.",
+     "accept": [
+      "the rescue works"
+     ]
+    }
+   ],
+   "sample": "First, the two knockout lines were made with different guides and give almost the same result, 31% and 29%. Two guides rarely cut the same wrong place, so an off-target cut is unlikely to explain it. Second, putting <i>adh7</i> back into knockout A brings the sticking to 79%, close to the parent line. That rules out some other change made while the line was built."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The lab writes that <i>adh7</i> is \"the gene for cell sticking\". Give one reason to be careful with that claim.",
+   "rubric": [
+    {
+     "point": "The study is in one cell line in a dish, and other genes also matter: 29 to 31% of the cells still stick without Adh7.",
+     "accept": [
+      "other genes are involved",
+      "one cell line only",
+      "not tested in an animal"
+     ]
+    }
+   ],
+   "sample": "About 30% of the cells still stick with no Adh7 at all, so other proteins do part of the job. The work was also done in one cell line in a dish, and nothing was tested in a tissue or an animal."
+  }
+ ]
+}
