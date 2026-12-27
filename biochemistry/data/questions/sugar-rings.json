@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "sugar-rings-s1": {
+   "kind": "visual",
+   "title": "Four rings",
+   "text": "The figure shows four sugars as Haworth projections. Hydrogens on the ring are left out.",
+   "invented": true,
+   "figure": "sugar-rings-four"
+  },
+  "sugar-rings-s2": {
+   "kind": "quantitative",
+   "title": "A sugar settles down",
+   "text": "A chemist dissolves the pure α form of a new sugar at time 0. The pure forms have specific rotations of +90° (α) and +10° (β). The rotation of the solution is the average of the two, weighted by how much of each is there. The open chain is too rare to matter.",
+   "invented": true,
+   "table": {
+    "caption": "Rotation after dissolving the α form (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Specific rotation (degrees)"
+    ],
+    "rows": [
+     [
+      "0",
+      "+90"
+     ],
+     [
+      "10",
+      "+62"
+     ],
+     [
+      "20",
+      "+48"
+     ],
+     [
+      "40",
+      "+37.5"
+     ],
+     [
+      "240",
+      "+34"
+     ],
+     [
+      "300",
+      "+34"
+     ]
+    ]
+   }
+  },
+  "sugar-rings-s3": {
+   "kind": "quantitative",
+   "title": "A copper test",
+   "text": "A lab heats 5.0 µmol of each sugar with extra Cu<sup>2+</sup> in base. Under the conditions of this test, each sugar molecule that can open gives electrons to two Cu<sup>2+</sup> ions, which become Cu<sup>+</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "Results for three samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Cu<sup>+</sup> formed (µmol)",
+     "Rotation drifts after dissolving?"
+    ],
+    "rows": [
+     [
+      "1",
+      "10.0",
+      "Yes"
+     ],
+     [
+      "2",
+      "0",
+      "No"
+     ],
+     [
+      "3",
+      "5.0",
+      "Yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-sugar-rings-1",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is ring W?",
+   "stimulus": "sugar-rings-s1",
+   "options": [
+    "α-D-Glucopyranose",
+    "β-D-Glucopyranose",
+    "α-D-Galactopyranose",
+    "β-D-Mannopyranose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read carbon 1 for α or β, then carbons 2, 3 and 4 for the name: down, up, down is glucose.",
+    "options": [
+     "Right: the –OH on carbon 1 is down, opposite the CH<sub>2</sub>OH.",
+     "In the β form the –OH on carbon 1 points up.",
+     "Galactose has its carbon 4 –OH up. Here it is down.",
+     "Mannose has its carbon 2 –OH up. Here it is down."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-2",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ring is a form of galactose?",
+   "stimulus": "sugar-rings-s1",
+   "options": [
+    "Ring W",
+    "Ring X",
+    "Ring Y",
+    "Ring Z"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Galactose is glucose turned over at carbon 4.",
+    "options": [
+     "Its –OH on carbon 4 is down, as in glucose.",
+     "Right: carbon 4 has its –OH up, and carbon 2 has it down.",
+     "Its –OH on carbon 2 is up and on carbon 4 is down. That is mannose.",
+     "Its –OH on carbon 4 is down, as in glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-3",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which ring stays closed in neutral water?",
+   "stimulus": "sugar-rings-s1",
+   "options": [
+    "Ring W",
+    "Ring X",
+    "Ring Y",
+    "Ring Z"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ring opens by giving the hydrogen of the carbon 1 –OH away as the C=O forms again. With –OCH<sub>3</sub> there, it cannot.",
+    "options": [
+     "Carbon 1 has a free –OH, so the ring can open.",
+     "Carbon 1 has a free –OH, so the ring can open.",
+     "Carbon 1 has a free –OH, so the ring can open.",
+     "Right: its carbon 1 carries –OCH<sub>3</sub> and has no free –OH."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-4",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ring Y is dissolved and left for a day. Which new form appears in the largest amount?",
+   "stimulus": "sugar-rings-s1",
+   "options": [
+    "The open chain, at about half of the total",
+    "The mirror image, L-mannose",
+    "The same ring with carbon 1 –OH up",
+    "The same ring with carbon 2 –OH down"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In water, only the anomeric carbon changes. Ring Y is α, so β appears.",
+    "options": [
+     "For six-carbon aldoses the open chain is well under 1%.",
+     "That needs all the chiral carbons to change.",
+     "Right: the ring opens and closes with the –OH on the other side.",
+     "That would be glucose. Opening the ring does not touch carbon 2."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-5",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At equilibrium, what percent of the sugar is in the β form?",
+   "stimulus": "sugar-rings-s2",
+   "why": {
+    "correct": "Let <i>f</i> be the β share: $90(1 - f) + 10f = 34$. So $f = \\frac{90 - 34}{90 - 10} = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          34
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the share of the α form."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          34,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "Dividing by the starting value treats the β form as if it had no rotation. It has +10°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-6",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard free energy change, Δ<i>G</i>°, for α turning into β? Use 298 K.",
+   "stimulus": "sugar-rings-s2",
+   "why": {
+    "correct": "$K_{eq} = \\frac{70}{30} = 2.33$, and $-RT \\ln 2.33 = -2.48 \\times 0.847 = -2.1$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG0",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        70,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG0",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          30,
+          70
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for β turning into α. Put the product, β, on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-7",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The distance from the final rotation halves every 10 minutes. What rotation do you expect at 30 minutes, in degrees?",
+   "stimulus": "sugar-rings-s2",
+   "why": {
+    "correct": "The distance starts at 90 − 34 = 56. After three halvings it is 7, so the rotation is 34 + 7 = +41°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      34,
+      {
+       "fn": "div",
+       "args": [
+        56,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        8
+       ]
+      },
+      "why": "It is the distance from +34 that halves, not the rotation itself."
+     },
+     {
+      "value": 7,
+      "why": "That is the distance left. Add it to the final value, 34."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-8",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The chemist repeats the experiment with the pure β form. What happens to the rotation?",
+   "stimulus": "sugar-rings-s2",
+   "options": [
+    "It stays at +10°, because β is the more stable form",
+    "It rises from +10° and ends at +34°",
+    "It rises from +10° and ends at +90°",
+    "It falls from +10° and ends at −34°"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An equilibrium does not depend on where you start.",
+    "options": [
+     "β is favored, but 30% of α still forms.",
+     "Right: the same equilibrium is reached from the other side.",
+     "That would mean turning fully into α.",
+     "No mix of forms at +90° and +10° can give a negative value."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-9",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sample could be pure methyl glucoside, glucose with –OCH<sub>3</sub> in place of its –OH on carbon 1?",
+   "stimulus": "sugar-rings-s3",
+   "options": [
+    "Sample 1",
+    "Sample 2",
+    "Sample 3",
+    "Any of them, since each contains glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A blocked anomeric carbon stops both the copper reaction and the drift.",
+    "options": [
+     "Every molecule in it can open, so carbon 1 is free.",
+     "Right: no copper is reduced and the rotation does not drift.",
+     "Part of it can open and give electrons to copper.",
+     "Glucose must have a free anomeric carbon to react here."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-10",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of sample 3?",
+   "stimulus": "sugar-rings-s3",
+   "options": [
+    "A sugar with half of an anomeric carbon",
+    "Pure glucose that opened just halfway",
+    "A pure sugar in which nothing can open",
+    "A mix: half can open and half cannot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turn copper into moles of sugar first: 5.0 ÷ 2 = 2.5 µmol out of 5.0.",
+    "options": [
+     "A molecule has an anomeric carbon that is free or blocked.",
+     "A ring that opens keeps doing so until all of it has reacted.",
+     "Then no copper would react, as in sample 2.",
+     "Right: 2.5 µmol reacting with 5.0 µmol of copper leaves 2.5 µmol that did not react."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-11",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab tests 2.0 mL of a glucose solution and finds 3.4 µmol of Cu<sup>+</sup>. What is the glucose concentration, in mM?",
+   "stimulus": "sugar-rings-s3",
+   "why": {
+    "correct": "$\\frac{3.4}{2} = 1.7$ µmol of glucose. $\\frac{1.7}{2.0} = 0.85$ mM, because 1 µmol in 1 mL is 1 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3.4,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.7,
+      "why": "Each glucose reduces two copper ions, or you forgot to divide by the volume. Do both steps."
+     },
+     {
+      "value": 3.4,
+      "why": "Convert copper to glucose, then divide by the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-12",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two groups of glucose join to close its six-membered ring?",
+   "options": [
+    "The –OH on carbon 6 and the –OH on carbon 1",
+    "The –OH on carbon 4 and the C=O on carbon 1",
+    "The –OH on carbon 5 and the C=O on carbon 1",
+    "The –OH on carbon 2 and the C=O on carbon 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Five carbons and one oxygen make six members.",
+    "options": [
+     "The open chain has a C=O at carbon 1, not an –OH.",
+     "That gives a ring of five, which glucose forms only in traces.",
+     "Right: the oxygen of carbon 5 becomes the ring oxygen.",
+     "They sit on neighboring carbons, too close to close a ring."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-13",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which carbon is the anomeric carbon of fructose?",
+   "options": [
+    "Carbon 1",
+    "Carbon 2",
+    "Carbon 5",
+    "Carbon 6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the ring carbon with two oxygens on it.",
+    "options": [
+     "Carbon 1 of fructose is a CH<sub>2</sub>OH. It is the anomeric carbon in aldoses.",
+     "Right: it was the C=O, and in the ring it is bonded to two oxygens.",
+     "Its –OH closes the ring, and it is bonded to one oxygen.",
+     "It carries two hydrogens and lies outside the usual five-membered ring."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-14",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You change a D-aldohexose from a Fischer projection to a standard Haworth projection. Where does an –OH on the right end up?",
+   "options": [
+    "Below the ring",
+    "Above the ring",
+    "In the plane of the ring",
+    "On the ring oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Right is down. For a D sugar, the last CH<sub>2</sub>OH points up.",
+    "options": [
+     "Right: right becomes down, and left becomes up.",
+     "That is where groups on the left go.",
+     "Haworth drawings show groups up or down.",
+     "That oxygen comes from the –OH of carbon 5."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-15",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Less than 0.1% of glucose in water is in the open form. How can a copper test still use up all of it?",
+   "options": [
+    "Copper reacts with the closed ring as well as the open form",
+    "Heating changes glucose into another sugar that stays open",
+    "More rings open as the open form is used up",
+    "The test measures the ring oxygen and not the aldehyde"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rare form can carry a whole reaction if it is quickly replaced.",
+    "options": [
+     "The ring has no aldehyde for copper to take electrons from.",
+     "No such change is needed.",
+     "Right: taking away one side of an equilibrium pulls the rest over.",
+     "It measures electrons given up by the open form."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-16",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A blood sample has 5.0 mM glucose. If 0.02% of it is in the open form, what is the concentration of the open form, in µM?",
+   "why": {
+    "correct": "5.0 mM is 5000 µM, and $5000 \\times 0.0002 = 1.0$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      0.0002
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "0.02% is 0.0002, not 0.02. Divide a percent by 100."
+     },
+     {
+      "value": 0.001,
+      "why": "That is the answer in mM. Multiply by 1000 for µM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-17",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A test strip uses an enzyme that reacts with β-D-glucose but not with α. Fresh α-D-glucose is dissolved and tested at once, then again after some hours. What do you expect?",
+   "options": [
+    "A high reading at first, then a low one",
+    "A low reading at first, then a higher one",
+    "Two equal readings, since the sugar is the same",
+    "No reading either time, since α does not react"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow the β form. It starts near zero and rises to about 64% for glucose.",
+    "options": [
+     "At first nearly all of it is α, which the enzyme does not use.",
+     "Right: β forms as the solution moves toward equilibrium.",
+     "The enzyme tells the two forms apart.",
+     "α turns into β in water."
+    ]
+   }
+  },
+  {
+   "id": "bch-sugar-rings-18",
+   "unit": "carbohydrates",
+   "topic": "sugar-rings",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about α-D-glucose and β-D-glucose are right? Select all that apply.",
+   "options": [
+    "They differ at one carbon",
+    "They are mirror images",
+    "They are present in equal amounts at equilibrium",
+    "Each can turn into the other through the open form"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Anomers are a special kind of epimer: they differ at the anomeric carbon alone.",
+    "options": [
+     "Right: at carbon 1, the anomeric carbon.",
+     "Not right: carbons 2 to 5 are the same in both.",
+     "Not right: β leads, about 64 to 36.",
+     "Right: the ring opens and closes again."
+    ]
+   }
+  }
+ ]
+}
