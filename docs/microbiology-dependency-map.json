@@ -3989,6 +3989,88 @@
    ]
   },
   {
+   "id": "microbiota",
+   "term": "microbiota",
+   "aliases": [
+    "gut microbiota"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": []
+  },
+  {
+   "id": "microbiome",
+   "term": "microbiome",
+   "aliases": [
+    "gut microbiome"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "relative-abundance",
+   "term": "relative abundance",
+   "aliases": [],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "diversity-index",
+   "term": "diversity index",
+   "aliases": [
+    "Simpson index"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
+   "id": "short-chain-fatty-acid",
+   "term": "short-chain fatty acid",
+   "aliases": [
+    "butyrate"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "germ-free-animal",
+   "term": "germ-free animal",
+   "aliases": [
+    "germ-free",
+    "germ-free mouse",
+    "germ-free mice"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "fecal-microbiota-transplant",
+   "term": "fecal microbiota transplant",
+   "aliases": [
+    "fecal transplant"
+   ],
+   "taughtIn": "human-microbiome",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "probiotic",
+   "term": "probiotic",
+   "aliases": [],
+   "taughtIn": "human-microbiome",
+   "dependsOn": []
+  },
+  {
    "id": "colonization",
    "term": "colonization",
    "aliases": [
