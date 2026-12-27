@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "cancer-cell-biology-s1": {
+   "kind": "quantitative",
+   "title": "How a tumor grows and what it meets",
+   "text": "A tumor is estimated to hold 10<sup>9</sup> cells when it first reaches about 1 cm across. A doctor follows one that doubles in size every 80 days.",
+   "source": "Widely used estimate; some authors argue for about 10 times fewer",
+   "table": {
+    "caption": "Cells in a tumor",
+    "cols": [
+     "Size",
+     "Cells (about)"
+    ],
+    "rows": [
+     [
+      "1 mm",
+      "10<sup>6</sup>"
+     ],
+     [
+      "1 cm",
+      "10<sup>9</sup>"
+     ],
+     [
+      "2 cm",
+      "8 × 10<sup>9</sup>"
+     ]
+    ]
+   }
+  },
+  "cancer-cell-biology-s2": {
+   "kind": "quantitative",
+   "title": "Cells without a vessel",
+   "text": "Tumor cells are grown as balls in a dish, with no blood supply. Each ball is cut into slices and stained: one stain marks cells in S phase, another marks dead cells.",
+   "invented": true,
+   "table": {
+    "caption": "Inside a ball of tumor cells (invented data for practice)",
+    "cols": [
+     "Depth below the surface (µm)",
+     "Cells in S phase (%)",
+     "Dead cells (%)"
+    ],
+    "rows": [
+     [
+      "0 to 50",
+      "31",
+      "1"
+     ],
+     [
+      "50 to 100",
+      "18",
+      "3"
+     ],
+     [
+      "100 to 150",
+      "5",
+      "14"
+     ],
+     [
+      "150 to 200",
+      "1",
+      "62"
+     ]
+    ]
+   }
+  },
+  "cancer-cell-biology-s3": {
+   "kind": "quantitative",
+   "title": "Where do the cells end up?",
+   "text": "Cancer cells with a glowing marker are put into the bloodstream of mice. The researchers count cells and later tumors in the lungs.",
+   "invented": true,
+   "table": {
+    "caption": "Cells and tumors in the lung (invented data for practice)",
+    "cols": [
+     "Time after injection",
+     "Glowing cells in the lungs",
+     "Tumors over 50 cells"
+    ],
+    "rows": [
+     [
+      "1 hour",
+      "31,000",
+      "0"
+     ],
+     [
+      "1 day",
+      "2,600",
+      "0"
+     ],
+     [
+      "3 days",
+      "900",
+      "0"
+     ],
+     [
+      "14 days",
+      "320",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cancer-cell-biology-1",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a growth cancer rather than a harmless lump?",
+   "options": [
+    "Its cells divide faster than any healthy cell",
+    "Its cells invade nearby tissue and can spread",
+    "Its cells are larger than the cells around them",
+    "Its cells have twice as much DNA as healthy cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Invasion and spread cause most of the harm.",
+    "options": [
+     "Some cancers divide more slowly than healthy gut lining.",
+     "Right: a lump that stays inside its own border is called benign.",
+     "Size varies. It is not what sets cancer apart.",
+     "Many cancer cells do have odd amounts of DNA, and so do some healthy ones."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-2",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Starting from one cell, how many doublings give 10<sup>9</sup> cells?",
+   "stimulus": "cancer-cell-biology-s1",
+   "why": {
+    "correct": "$\\frac{\\log(10^9)}{\\log 2} = 30$ doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      1,
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the number of powers of ten. Each doubling multiplies by 2, not by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-3",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 80 days for each doubling, how many years pass between one cell and a 1 cm tumor?",
+   "stimulus": "cancer-cell-biology-s1",
+   "why": {
+    "correct": "$30 \\times 80 = 2393$ days, which is 6.6 years. By the time a lump can be felt, most of its history is over."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "generations",
+         "args": [
+          1,
+          1000000000.0
+         ]
+        }
+       ]
+      },
+      365
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          9
+         ]
+        },
+        365
+       ]
+      },
+      "why": "You used 9 doublings. Count doublings, not powers of ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-4",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more doublings take it from 1 cm to 2 cm across?",
+   "stimulus": "cancer-cell-biology-s1",
+   "why": {
+    "correct": "Twice the width is 8 times the volume, and $8 = 2^3$: 3 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      1000000000.0,
+      8000000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Twice across is not twice the number of cells. Volume goes with the cube of the width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-5",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this arithmetic say about treating a tumor that has just been found?",
+   "stimulus": "cancer-cell-biology-s1",
+   "options": [
+    "It carries few changes, since it grew quickly",
+    "It will need the same number of doublings again to double in size",
+    "Cells may have left it long before it could be seen",
+    "Killing 99% of its cells leaves fewer than 1,000 behind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why tests look for spread even when a tumor seems small, and why treatment often follows surgery.",
+    "options": [
+     "It has been dividing for years, with changes building up.",
+     "Three more doublings take it from 1 cm to 2 cm.",
+     "Right: a tumor of 10<sup>9</sup> cells has had a long time to shed them.",
+     "99% of 10<sup>9</sup> still leaves 10<sup>7</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-6",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest explanation for the pattern?",
+   "stimulus": "cancer-cell-biology-s2",
+   "options": [
+    "Oxygen and food run out with depth",
+    "Cells at the surface are a different kind",
+    "The stain fails to reach the middle of the ball",
+    "Cells in the middle are older than those outside"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Diffusion is quick over a few cell widths and hopeless over a millimeter.",
+    "options": [
+     "Right: they come in by diffusion from the liquid outside.",
+     "The ball grew from one kind of cell.",
+     "Then the middle would show less of both stains. It shows much more of one.",
+     "Cells move as the ball grows, and the slices are taken at one time."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-7",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the share of cells in S phase at the surface than at 100 to 150 µm?",
+   "stimulus": "cancer-cell-biology-s2",
+   "why": {
+    "correct": "$\\frac{31}{5} = 6.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      31,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-8",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should happen to such a ball if new blood vessels could grow into it?",
+   "stimulus": "cancer-cell-biology-s2",
+   "options": [
+    "It would stay the same size, because its cells are at their limit",
+    "Its cells would stop dividing, because vessels bring signals to stop",
+    "Its surface cells would die first, because they are oldest",
+    "It could keep growing well past 1 mm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells short of oxygen switch on a transcription factor that leads to signals calling vessels in.",
+    "options": [
+     "The limit comes from supply, and vessels would raise it.",
+     "Vessels bring oxygen and food.",
+     "Supply reaches them best.",
+     "Right: that is why angiogenesis is a step a tumor has to take."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-9",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the main signal that calls in vessels. Tumors in mice grow more slowly but are not cured. Which conclusion is best supported?",
+   "stimulus": "cancer-cell-biology-s2",
+   "options": [
+    "The drug fails to reach the tumor",
+    "Angiogenesis is one step among others",
+    "Tumors can do without new blood vessels",
+    "The drug acts on healthy vessels instead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Partial effects are common. Say what the data support and no more.",
+    "options": [
+     "Then growth would not slow down.",
+     "Right: blocking it slows growth, so other routes or signals remain.",
+     "They grow more slowly without new ones, which argues that they do.",
+     "Then healthy tissue would suffer and the tumor would not slow."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-10",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the cells found at 1 hour had become tumors over 50 cells by 14 days?",
+   "stimulus": "cancer-cell-biology-s3",
+   "why": {
+    "correct": "$\\frac{11}{31{,}000} = 0.035\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        11,
+        31000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        320
+       ]
+      },
+      "why": "You used the cells still present at 14 days. The question starts from the cells at 1 hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-11",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step of spreading do these numbers show to be the hardest?",
+   "stimulus": "cancer-cell-biology-s3",
+   "options": [
+    "Getting into the bloodstream",
+    "Reaching the lungs",
+    "Growing once they have arrived",
+    "Surviving the first hour in the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most cells that leave a tumor get nowhere. The few that do cause most of the harm.",
+    "options": [
+     "The cells were injected, so that step was skipped here.",
+     "31,000 cells were there within an hour.",
+     "Right: nearly all of the cells that arrived failed to form a tumor.",
+     "The count at 1 hour is the starting point of the table."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-12",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is missing from this experiment if you want to call it metastasis?",
+   "stimulus": "cancer-cell-biology-s3",
+   "options": [
+    "The cells never left a tumor by themselves",
+    "The cells were not from a cancer",
+    "The lungs were not examined",
+    "The cells carried a marker that healthy cells lack"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A model that skips steps answers questions about the steps that are left.",
+    "options": [
+     "Right: injection skips invasion and entry into the blood.",
+     "Cancer cells were used.",
+     "They were, at four times.",
+     "The marker is how they were found, and it does not change the steps."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-13",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells of one tumor type are found in the lung in most patients and in the knee in almost none, although blood reaches both. What does that suggest?",
+   "stimulus": "cancer-cell-biology-s3",
+   "options": [
+    "Cells fail to survive the journey to a knee",
+    "Knee tissue has no blood vessels",
+    "Lung tissue draws in each kind of cancer cell",
+    "Growth depends on the tissue they land in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stephen Paget called this seed and soil in 1889, long before anyone could test it.",
+    "options": [
+     "The blood carries them everywhere.",
+     "It has them, and bone nearby is well supplied.",
+     "Different cancers settle in different places.",
+     "Right: the surroundings have to suit them."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-14",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of spreading in order.",
+   "why": {
+    "correct": "Each step is passed by few cells, so the whole chain is rare."
+   },
+   "specific": {
+    "frame": "A cell loosens its junctions by lowering ___. It crosses the basal lamina using ___ to cut the matrix. It enters a vessel, travels, leaves, and must then ___ in the new tissue.",
+    "slots": {
+     "a": {
+      "label": "Junction protein",
+      "options": [
+       "E-cadherin",
+       "connexin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gap junction channels are not what holds cells together."
+      }
+     },
+     "b": {
+      "label": "Enzymes",
+      "options": [
+       "proteases",
+       "integrins"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those grip the matrix. Cutting it takes an enzyme."
+      }
+     },
+     "c": {
+      "label": "Last step",
+      "options": [
+       "grow into a new tumor",
+       "return to the first tumor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cells that come back do not form a new growth elsewhere."
+      }
+     }
+    },
+    "model": "A cell loosens its junctions by lowering E-cadherin. It crosses the basal lamina using proteases to cut the matrix. It enters a vessel, travels, leaves, and must then grow into a new tumor in the new tissue."
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-15",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells in an EMT lower E-cadherin and raise N-cadherin. Why does swapping one cadherin for another help a cell leave?",
+   "options": [
+    "N-cadherin binds the matrix instead of other cells",
+    "It lets go of neighbors and holds the cells it moves past",
+    "N-cadherin needs no calcium, so it works in blood",
+    "A cell with two cadherins makes twice as many junctions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same swap happens in healthy development, when cells leave a sheet to form other tissue.",
+    "options": [
+     "Cadherins bind cadherins. Integrins bind matrix.",
+     "Right: like binds like, so the cell leaves one group and can hold another.",
+     "Cadherins need calcium, and blood has plenty of it.",
+     "The point is which partners it can hold."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-16",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are abilities that cancer cells usually gain? Select all that apply.",
+   "options": [
+    "Growing without a signal from outside",
+    "Avoiding the cell death that damage would trigger",
+    "Dividing without copying their DNA first",
+    "Living with no oxygen or food"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Most lists of these abilities also include endless division, calling in vessels, invasion and avoiding the immune system.",
+    "options": [
+     "Right: for example through a Ras that is always on.",
+     "Right: often through the loss of p53.",
+     "Not right: they still need S phase.",
+     "Not right: that is why they need blood vessels."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-17",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Samples from one tumor and from its spread in the liver share 18 mutations. The tumor has 7 more of its own, and the liver growth has 9 of its own. What does this say?",
+   "options": [
+    "They share an ancestor and changed after parting",
+    "The liver growth is a second, unrelated cancer",
+    "The liver growth came first and seeded the other tumor",
+    "The first cancer cell held the full set of 34"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is clonal evolution read backward, like a family tree.",
+    "options": [
+     "Right: the shared 18 came first, and the rest came later in each place.",
+     "Two unrelated cancers would not share 18 mutations.",
+     "The data give the order of the branching, not which way the cells traveled.",
+     "Then both samples would carry all of them."
+    ]
+   }
+  },
+  {
+   "id": "cel-cancer-cell-biology-18",
+   "unit": "cells-in-tissues",
+   "topic": "cancer-cell-biology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drug kills cells with a particular change. The tumor shrinks for months and then grows again, and the new cells lack the change's effect through a second mutation. What does this show?",
+   "options": [
+    "The drug stopped working because it broke down in the body",
+    "The growth was made of something other than cancer cells",
+    "Treatment selected rare resistant cells",
+    "The drug caused the second mutation on purpose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Measuring tumor DNA in blood over time can show resistant lines rising before a scan does.",
+    "options": [
+     "Then cells with the change would return, and these cells differ.",
+     "It shrank and regrew, and its cells carry the first change.",
+     "Right: a tumor is a mixed population, and the drug clears the rest.",
+     "Most such drugs do not damage DNA. Selection explains it without that."
+    ]
+   }
+  }
+ ]
+}

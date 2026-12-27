@@ -1,0 +1,50 @@
+<p>Take a tumor 1 cm across. By a widely used estimate it holds about 10<sup>9</sup> cells. Working from one cell, that is 30 doublings. At 80 days for each, more than six years passed before the lump could be felt. In that time its cells changed, competed and spread.</p>
+
+<h2>What makes it cancer</h2>
+<p>A growth that stays inside its border is called benign. A cancer invades nearby tissue, and its cells can spread to other parts of the body. That spread, <b>metastasis</b>, causes most deaths from cancer.</p>
+<p>Along the way a line of cells gains a set of abilities: it grows without the usual signal, ignores signals to stop, avoids death, divides without limit, calls in blood vessels, invades, and hides from the immune system. Changes in metabolism and in the tissue around the tumor matter too.</p>
+
+<h2>Years of quiet change</h2>
+<div class="worked">
+<p><b>Worked problem: how old is the tumor?</b> A lung tumor is 1.5 cm across and doubles in volume every 120 days. About how long has it been growing, and how many cells does it hold?</p>
+<p><b>1. Volume.</b> Compared with 1 cm, 1.5 cm is $1.5^3 = 3.4$ times the volume, so about $3.4 \times 10^9$ cells.</p>
+<p><b>2. Doublings.</b> $\frac{\log(3.4 \times 10^9)}{\log 2} = 31.7$.</p>
+<p><b>3. Time.</b> $31.7 \times 120 = 3800$ days, about 10 years.</p>
+<p><b>4. Be careful.</b> Growth is often faster early and slower later, so this is a rough figure. It still makes the point: the tumor is old.</p>
+</div>
+<p>Each division can add mutations. Most do nothing: they are <b>passenger mutations</b>. A few help the cell and are <b>driver mutations</b>. A cell with a driver leaves more descendants, and its line takes over. Then the next change appears inside that line. This is <b>clonal evolution</b>.</p>
+<figure id="fig-clonal" data-fig="cancer-cell-biology-clonal"><figcaption>Selection, not a plan. Most changes lead nowhere, and the few that help spread through the tumor.</figcaption></figure>
+<p>One consequence: a tumor is not one kind of cell. Samples from two sides of the same tumor share some mutations and differ in others, which lets researchers draw its family tree. A mixed population is also why a drug can clear most cells and leave a resistant few that grow back.</p>
+
+<h2>The millimeter limit</h2>
+<p>Oxygen diffuses only about 100 to 200 µm through tissue. A tumor ball thicker than that has a starved, dying center. Cells short of oxygen stabilize a transcription factor that turns on genes for signals such as VEGF, and nearby vessels grow toward the tumor. That is <b>angiogenesis</b>. Tumor vessels are leaky and badly built, which makes it harder for drugs to reach every part.</p>
+
+<h2>Leaving home</h2>
+<figure id="fig-steps" data-fig="cancer-cell-biology-steps"><figcaption>Invasion and spread are a chain. A cell that fails at any link does not form a new tumor.</figcaption></figure>
+<p>An epithelial cell that spreads goes through steps that look like an <b>epithelial-mesenchymal transition</b>, which healthy embryos use too. E-cadherin falls, junctions loosen, and the cell takes on a loose, crawling shape. Proteases cut the basal lamina and the matrix. The cell enters a blood or lymph vessel, survives the journey, leaves at some point, and then has to grow.</p>
+<div class="worked">
+<p><b>Worked problem: where is the bottleneck?</b> Marked cells are injected. At 1 hour 50,000 are in the liver. At 3 days 1,200 are alive. At 21 days 25 tumors have formed.</p>
+<p><b>1. Survival in place.</b> $\frac{1200}{50{,}000} = 2.4\%$ live 3 days.</p>
+<p><b>2. Growing.</b> $\frac{25}{1200} = 2.1\%$ of the survivors form a tumor.</p>
+<p><b>3. Whole chain.</b> $\frac{25}{50{,}000} = 0.05\%$.</p>
+<p><b>4. Read it.</b> Both steps are costly. Note what the model leaves out: these cells never had to leave a tumor or enter a vessel.</p>
+</div>
+<p>Where cells settle is not only a matter of plumbing. Different cancers favor different tissues, which fits the old "seed and soil" idea: a cell grows where the surroundings suit it.</p>
+
+<h2>What treatments aim at</h2>
+<table class="compare">
+<thead><tr><th>Treatment</th><th>Aims at</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><th>Surgery</th><td>The tumor you can see</td><td>Cells may have left already</td></tr>
+<tr><th>Chemotherapy, radiation</th><td>Dividing cells</td><td>Harms healthy dividing tissue</td></tr>
+<tr><th>Targeted drugs</th><td>One changed protein</td><td>Resistant cells are selected</td></tr>
+<tr><th>Immune therapy</th><td>Takes a brake off the body's own T cells</td><td>Works well in some cancers and not others</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Equating cancer with fast division.</b> The problem is division at the wrong time, and failure to stop or die.</li>
+<li><b>Treating an injection into the blood as metastasis.</b> It skips the first steps.</li>
+<li><b>Reading a tumor as one kind of cell.</b> It is a mixed and changing population.</li>
+</ul>
