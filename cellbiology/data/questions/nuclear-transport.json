@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "nuclear-transport-s1": {
+   "kind": "quantitative",
+   "title": "Rebuilding import in opened cells",
+   "text": "A mild detergent makes holes in the plasma membrane of cells and leaves the nuclear envelope whole. The cytosol washes out. A glowing protein with a nuclear localization signal (NLS) is added with different mixtures. After 20 minutes the glow in the nuclei is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Import into nuclei of opened cells (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Glow in nuclei"
+    ],
+    "rows": [
+     [
+      "Buffer and GTP",
+      "5"
+     ],
+     [
+      "Cytosol and GTP",
+      "100"
+     ],
+     [
+      "Importin and GTP",
+      "14"
+     ],
+     [
+      "Importin, Ran and GTP",
+      "93"
+     ],
+     [
+      "Importin, Ran and a GTP look-alike that cannot be split",
+      "11"
+     ],
+     [
+      "Importin, Ran and GTP; NLS changed at one lysine",
+      "6"
+     ]
+    ]
+   }
+  },
+  "nuclear-transport-s2": {
+   "kind": "quantitative",
+   "title": "Size and signals",
+   "text": "Glowing proteins are injected into the cytosol. After 30 minutes the glow in the nucleus is divided by the glow in the cytosol. Each protein is tested with and without an NLS.",
+   "invented": true,
+   "table": {
+    "caption": "Glow in the nucleus divided by glow in the cytosol (invented data for practice)",
+    "cols": [
+     "Mass (kDa)",
+     "Ratio without NLS",
+     "Ratio with NLS"
+    ],
+    "rows": [
+     [
+      "12",
+      "1.0",
+      "2.6"
+     ],
+     [
+      "28",
+      "0.8",
+      "3.4"
+     ],
+     [
+      "68",
+      "0.06",
+      "3.7"
+     ],
+     [
+      "150",
+      "0.01",
+      "3.5"
+     ]
+    ]
+   }
+  },
+  "nuclear-transport-s3": {
+   "kind": "quantitative",
+   "title": "A protein that seems to stay outside",
+   "text": "A gene regulator is watched in living cells. Drug L blocks the receptor that carries proteins out of the nucleus. The NLS and the NES (nuclear export signal) of the regulator are also changed, one at a time.",
+   "invented": true,
+   "table": {
+    "caption": "Share of the regulator found in the nucleus (invented data for practice)",
+    "cols": [
+     "Regulator",
+     "Drug L",
+     "In the nucleus (%)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "no",
+      "12"
+     ],
+     [
+      "Natural",
+      "yes, 30 min",
+      "91"
+     ],
+     [
+      "NLS changed",
+      "yes, 30 min",
+      "9"
+     ],
+     [
+      "NES changed",
+      "no",
+      "94"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-nuclear-transport-1",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the comparison of the first two rows show?",
+   "stimulus": "nuclear-transport-s1",
+   "options": [
+    "Import needs no more than an intact nuclear envelope",
+    "Import needs something that washes out with the cytosol",
+    "The detergent has destroyed the nuclear pores",
+    "GTP enters the nucleus by itself and pulls the glowing protein along with it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take a mixture away, lose the activity, then add back pure parts until it returns.",
+    "options": [
+     "With buffer alone, hardly anything gets in.",
+     "Right: adding cytosol back restores it.",
+     "With cytosol the pores work well.",
+     "GTP is in both mixtures, so it cannot explain the difference."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-2",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion do the third, fourth and fifth rows support?",
+   "stimulus": "nuclear-transport-s1",
+   "options": [
+    "Importin brings in the protein by itself, and Ran speeds it up a little",
+    "Ran is needed, but GTP is not",
+    "Import that keeps going needs Ran and the splitting of GTP",
+    "GTP is needed to make ATP for the pore"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The look-alike lets you separate \"GTP must bind\" from \"GTP must be split\".",
+    "options": [
+     "14 against 93 is not a small effect.",
+     "GTP is in every row that works, and an uncuttable form of it fails.",
+     "Right: without the splitting, import stops near the level without Ran.",
+     "Nothing here tests ATP. The look-alike shows that GTP itself has to be split."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-3",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the last row needed?",
+   "stimulus": "nuclear-transport-s1",
+   "options": [
+    "It shows that the protein enters by its signal and not by leaking in",
+    "It shows that importin has lost its activity",
+    "It shows that lysine is needed to split GTP",
+    "It shows that the protein is too small to stay in the nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A torn envelope would let both forms in, and all the other rows would then mean nothing.",
+    "options": [
+     "Right: the same protein with one lysine changed stays out, so the envelope is whole.",
+     "The importin is the same as in the row that gives 93.",
+     "The change is in the cargo, not in Ran.",
+     "One lysine hardly changes its size."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-4",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the column without an NLS show?",
+   "stimulus": "nuclear-transport-s2",
+   "options": [
+    "Proteins of any size are kept out unless they have a signal that a receptor can read",
+    "Large proteins enter first and then leave again",
+    "Small proteins are pumped into the nucleus",
+    "Small proteins leak through the pores, and large ones hardly do"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is no sharp limit. Proteins below about 40 kDa pass fairly easily, and the barrier grows with size.",
+    "options": [
+     "The two small ones get in without one.",
+     "Nothing here suggests that they were ever inside.",
+     "A ratio of 1.0 is what simple spreading gives. A pump would go above 1.",
+     "Right: the opening holds back proteins more as they get larger."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-5",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which value is the best evidence that import can work against a concentration gradient?",
+   "stimulus": "nuclear-transport-s2",
+   "options": [
+    "0.01, for 150 kDa without an NLS",
+    "3.7, for 68 kDa with an NLS",
+    "1.0, for 12 kDa without an NLS",
+    "0.8, for 28 kDa without an NLS"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Above 1 means uphill. That needs energy, and the Ran system supplies it.",
+    "options": [
+     "That shows how well the pore keeps things out.",
+     "Right: the protein is more concentrated in the nucleus than where it came from, and it cannot simply leak.",
+     "Equal amounts on both sides are what spreading gives.",
+     "This protein has nearly evened out by leaking."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-6",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the 68 kDa protein with an NLS, the nucleus takes up 10% of the volume of the cell and the cytosol 90%. What percent of the protein is in the nucleus?",
+   "stimulus": "nuclear-transport-s2",
+   "why": {
+    "correct": "Give the cytosol a concentration of 1 and the nucleus 3.7. Amounts: $3.7 \\times 10 = 37$ and $1 \\times 90 = 90$. $\\frac{37}{127} = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.7,
+          10
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.7,
+            10
+           ]
+          },
+          90
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 79,
+      "why": "That compares concentrations and forgets that the nucleus is much smaller."
+     },
+     {
+      "value": 41,
+      "why": "That divides by the cytosol alone. Divide by the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-7",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the first two rows show about the natural regulator in cells without the drug?",
+   "stimulus": "nuclear-transport-s3",
+   "options": [
+    "It keeps entering the nucleus and leaving again",
+    "It stays in the cytosol, where its genes are not, until it is broken down",
+    "It is made in the nucleus and sent out once",
+    "It enters once drug L has bound to it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A steady picture can hide constant traffic. 12% is a balance between two flows.",
+    "options": [
+     "Right: block the exit, and it piles up inside within 30 minutes.",
+     "Then blocking export would change nothing.",
+     "Proteins are made in the cytosol. Changing the NLS keeps it out even with the drug.",
+     "The drug acts on the export receptor, and changing the NES has the same effect without any drug."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-8",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you expect if both the NLS and the NES are changed and no drug is given? The regulator has a mass of 95 kDa.",
+   "stimulus": "nuclear-transport-s3",
+   "options": [
+    "Nearly the whole amount in the nucleus",
+    "An equal concentration on both sides",
+    "Almost all of it in the cytosol",
+    "It goes back and forth faster than before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask first where the protein starts. Then ask which doors are open to it.",
+    "options": [
+     "It could not get in without a working NLS.",
+     "At 95 kDa it is too large to leak through in a short time.",
+     "Right: it is made there, and it has no way in.",
+     "Both signals are gone, so neither receptor carries it."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-9",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug L could simply poison the cells. Which row argues against that?",
+   "stimulus": "nuclear-transport-s3",
+   "options": [
+    "Natural regulator, no drug",
+    "Regulator with a changed NES, no drug",
+    "Regulator with a changed NLS, with the drug",
+    "No row in the table tests this"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mutation and a drug that agree are stronger than either one alone.",
+    "options": [
+     "This is the starting point and does not involve the drug.",
+     "Right: it gives the same picture as the drug, without any drug.",
+     "This shows that the pile-up depends on import. It is also given the drug.",
+     "One row reaches the same result by a second path."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-10",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in the cell is Ran mostly bound to GTP?",
+   "options": [
+    "In the cytosol, near the ribosomes",
+    "In the ER, next to the nuclear envelope",
+    "Equally on both sides of the envelope",
+    "In the nucleus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loading in the nucleus and splitting in the cytosol keep the difference going.",
+    "options": [
+     "The protein that makes Ran split its GTP works in the cytosol, so there it is mostly Ran-GDP.",
+     "Ran is found in the nucleus and the cytosol, not inside the ER.",
+     "Then receptors could not tell the sides apart.",
+     "Right: the protein that loads Ran with GTP sits on the chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-11",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You move the protein that loads Ran with GTP from the nucleus to the cytosol, and the protein that makes Ran split GTP into the nucleus. What happens to a cargo with an NLS?",
+   "options": [
+    "It is imported as before, because importin still binds it",
+    "It is imported twice as fast",
+    "It ends up mostly in the cytosol",
+    "It gets stuck to the pore for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pore has no direction of its own. Ran-GTP gives the direction.",
+    "options": [
+     "Importin meets Ran-GTP in the cytosol now, and that makes it let go.",
+     "The step that drops cargo in the nucleus is missing.",
+     "Right: the gradient is turned around, so importin lets go on the cytosolic side.",
+     "Receptors pass through pores in both directions with little trouble."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-12",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens right after importin and its cargo reach the nucleus?",
+   "options": [
+    "Ran-GTP binds importin, and the cargo is released",
+    "Importin splits the GTP that it brought along",
+    "The cargo unfolds and is refolded by chaperones",
+    "The signal is cut off the cargo"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the cytosol, Ran splits its GTP and falls off, and importin is free for the next cargo.",
+    "options": [
+     "Right: importin then goes back out with Ran-GTP on it.",
+     "Importin has no GTP. Ran does, and it splits it in the cytosol.",
+     "Proteins cross the pore folded.",
+     "An NLS stays on the protein and can be used again."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-13",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a cell divides it must bring 4.8 × 10<sup>8</sup> histone proteins into the nucleus in 8.0 hours. It has 4,000 nuclear pores. Write the setup for the number of histones that pass each pore every second. Then give the number.",
+   "why": {
+    "correct": "8.0 h is 28,800 s. $\\frac{4.8 \\times 10^8}{4000 \\times 28{,}800} = 4.2$ histones per pore each second. A pore can handle hundreds of molecules a second, so there is room to spare."
+   },
+   "setup": {
+    "answer": "4.8 * 10^8 / (4000 * 8.0 * 3600)",
+    "mistakes": [
+     {
+      "expr": "4.8 * 10^8 / (4000 * 8.0)",
+      "why": "That is the number for each hour. Multiply 8.0 by 3600 to get seconds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       480000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         4000,
+         8,
+         3600
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-14",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Splitting GTP gives 50 kJ/mol in the cell. What is the least energy, in kJ/mol, needed to concentrate an uncharged cargo 20 times in the nucleus at 37 °C? (<i>RT</i> = 2.58 kJ/mol.)",
+   "why": {
+    "correct": "$\\Delta G = 2.58 \\ln 20 = 7.7$ kJ/mol. One GTP is far more than enough. There is no voltage term, since the pores are open to small ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      20,
+      1,
+      0,
+      0,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5787,
+        20
+       ]
+      },
+      "why": "Take the natural log of the ratio before you multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5787,
+        {
+         "fn": "log10",
+         "args": [
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That uses the log to base 10. The equation needs the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-15",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A regulator of immune cells has its NLS covered by phosphate groups. A signal turns on an enzyme that removes them. What happens?",
+   "options": [
+    "The regulator is broken down, because it has lost its phosphates",
+    "The NLS is uncovered, and the regulator enters the nucleus",
+    "The regulator leaks into the nucleus, since it is lighter",
+    "The regulator leaves the nucleus faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Covering a signal is a common way to keep a ready-made protein waiting. Some drugs that prevent organ rejection block this very step.",
+    "options": [
+     "Removing phosphate is not a signal for breakdown here.",
+     "Right: importin can now bind, and genes can be turned on within minutes.",
+     "A few phosphates hardly change its mass.",
+     "Uncovering an NLS helps entry, not exit."
+    ]
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-16",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of import and export.",
+   "why": {
+    "correct": "One signal, opposite effects. That is how the same gradient drives both directions."
+   },
+   "specific": {
+    "frame": "In the nucleus, Ran-GTP makes importin ___ its cargo. In the same place, Ran-GTP makes exportin ___ its cargo. In both cases the GTP is split in the ___.",
+    "slots": {
+     "a": {
+      "label": "Importin",
+      "options": [
+       "drop",
+       "hold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Importin holds cargo in the cytosol, where Ran-GTP is rare."
+      }
+     },
+     "b": {
+      "label": "Exportin",
+      "options": [
+       "hold",
+       "drop"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exportin needs Ran-GTP to hold cargo. It drops it in the cytosol."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "cytosol",
+       "nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The protein that makes Ran split GTP is in the cytosol."
+      }
+     }
+    },
+    "model": "In the nucleus, Ran-GTP makes importin drop its cargo. In the same place, Ran-GTP makes exportin hold its cargo. In both cases the GTP is split in the cytosol."
+   }
+  },
+  {
+   "id": "cel-nuclear-transport-17",
+   "unit": "protein-sorting",
+   "topic": "nuclear-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about nuclear pore complexes are right? Select all that apply.",
+   "options": [
+    "Each pore works in one direction, in or out",
+    "Proteins can pass through them folded",
+    "Flexible protein chains in the opening hold back large molecules",
+    "They are closed by a lipid bilayer that cargo has to cross"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "This is different from entry into the ER or mitochondria, where proteins thread through a membrane.",
+    "options": [
+     "Not right: import and export go on through the same pore.",
+     "Right: even ribosomal subunits go through whole.",
+     "Right: receptors get through because they bind weakly to these chains.",
+     "Not right: the opening is filled with water and protein, with no lipid."
+    ]
+   }
+  }
+ ]
+}

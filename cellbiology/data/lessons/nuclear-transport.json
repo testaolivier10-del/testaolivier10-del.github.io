@@ -1,0 +1,72 @@
+{
+ "topic": "nuclear-transport",
+ "hook": "In a cell getting ready to divide, each nuclear pore lets in several histones every second, while finished ribosome parts stream out through the same openings. There are no traffic lights. One small protein, Ran, tells each carrier which side it is on.",
+ "prereq": [
+  {
+   "q": "What does it take to show that a signal is enough?",
+   "options": [
+    "Move it to another protein and see where that goes",
+    "Remove it and see what is lost",
+    "Count how many copies are made"
+   ],
+   "correct": 0,
+   "why": "That is how the nuclear signal was defined too.",
+   "review": "sorting-signals"
+  },
+  {
+   "q": "How does a switch protein that holds GTP turn itself off?",
+   "options": [
+    "It splits its GTP to GDP",
+    "It breaks itself down",
+    "It leaves the cell"
+   ],
+   "correct": 0,
+   "why": "Ran works the same way: GTP form and GDP form have different shapes.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "nuclear-transport-ran",
+  "caption": "The GTP form of Ran is common only in the nucleus."
+ },
+ "chain": [
+  {
+   "cause": "Importin binds an NLS in the cytosol",
+   "effect": "the pair moves through the pore"
+  },
+  {
+   "cause": "Ran-GTP meets importin in the nucleus",
+   "effect": "importin changes shape and drops the cargo"
+  },
+  {
+   "cause": "Importin leaves with Ran-GTP",
+   "effect": "in the cytosol the GTP is split and importin is free again"
+  },
+  {
+   "cause": "Loading in the nucleus, splitting in the cytosol",
+   "effect": "the difference in Ran-GTP lasts, and traffic keeps its direction"
+  }
+ ],
+ "ideas": [
+  "Small proteins leak through pores. Above about 40 kDa most need a signal, and the change is gradual.",
+  "<b>NLS:</b> lysine and arginine, way in. <b>NES:</b> spaced hydrophobic amino acids, way out.",
+  "<b>Importin</b> drops cargo when Ran-GTP binds. <b>Exportin</b> holds cargo only with Ran-GTP.",
+  "The energy comes from splitting GTP. The pore itself has no direction.",
+  "A protein that looks still may be going back and forth. Block one way to find out."
+ ],
+ "misconception": {
+  "wrong": "Proteins are pushed through the pore by GTP that is split inside it.",
+  "right": "Receptors drift through in both directions. GTP is split by Ran in the cytosol. That keeps the two sides different, so cargo is picked up on one side and dropped on the other."
+ },
+ "check": [
+  "cel-nuclear-transport-1",
+  "cel-nuclear-transport-2",
+  "cel-nuclear-transport-4",
+  "cel-nuclear-transport-5",
+  "cel-nuclear-transport-7",
+  "cel-nuclear-transport-8",
+  "cel-nuclear-transport-11",
+  "cel-nuclear-transport-13"
+ ],
+ "summary": "Receptors carry proteins through nuclear pores by their signals. Ran-GTP, common in the nucleus and rare in the cytosol, makes importins let go and exportins hold on. That gives direction to a pore that has none, at the cost of splitting GTP."
+}
