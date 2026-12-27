@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "rna-splicing-s1": {
+   "kind": "quantitative",
+   "title": "Splicing in a tube",
+   "text": "A radioactive RNA with exon 1 (160 nucleotides), an intron (230) and exon 2 (210) is mixed with nuclear extract and ATP. The share of the RNA molecules in each state is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Splicing time course (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Uncut RNA (%)",
+     "Exon 1 alone, plus intron still joined to exon 2 (%)",
+     "Exons joined, intron released (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "0",
+      "0"
+     ],
+     [
+      "15",
+      "70",
+      "18",
+      "12"
+     ],
+     [
+      "30",
+      "45",
+      "20",
+      "35"
+     ],
+     [
+      "60",
+      "15",
+      "8",
+      "77"
+     ]
+    ]
+   }
+  },
+  "rna-splicing-s2": {
+   "kind": "quantitative",
+   "title": "A mutant that is cured by a second mutant",
+   "text": "The intron of a test gene begins with a sequence that can pair with the end of U1 small RNA. One base there is changed, and cells are given extra U1 genes. The cells keep their own U1 as well.",
+   "invented": true,
+   "table": {
+    "caption": "Splicing with changed U1 (invented data for practice)",
+    "cols": [
+     "Start of the intron",
+     "Extra U1",
+     "Splicing (%)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "None",
+      "100"
+     ],
+     [
+      "One base changed",
+      "None",
+      "5"
+     ],
+     [
+      "One base changed",
+      "U1 with the matching change",
+      "70"
+     ],
+     [
+      "One base changed",
+      "U1 with a change that does not match",
+      "5"
+     ],
+     [
+      "Usual",
+      "U1 with the matching change",
+      "98"
+     ]
+    ]
+   }
+  },
+  "rna-splicing-s3": {
+   "kind": "quantitative",
+   "title": "One gene, measured from end to end",
+   "text": "A gene has three exons of 140, 220 and 410 base pairs and two introns of 900 and 2,400 base pairs. Its mRNA has a tail of 200 A.",
+   "invented": true,
+   "table": {
+    "caption": "Parts of the gene in order (invented data for practice)",
+    "cols": [
+     "Part",
+     "Length (bp)"
+    ],
+    "rows": [
+     [
+      "Exon 1",
+      "140"
+     ],
+     [
+      "Intron 1",
+      "900"
+     ],
+     [
+      "Exon 2",
+      "220"
+     ],
+     [
+      "Intron 2",
+      "2,400"
+     ],
+     [
+      "Exon 3",
+      "410"
+     ]
+    ]
+   }
+  },
+  "rna-splicing-s4": {
+   "kind": "quantitative",
+   "title": "What the two ends do",
+   "text": "Four versions of an mRNA are placed in cells in equal amounts. Six hours later the protein made and the RNA left are measured.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA with and without its ends (invented data for practice)",
+    "cols": [
+     "mRNA",
+     "Protein made (%)",
+     "RNA left (%)"
+    ],
+    "rows": [
+     [
+      "Cap and tail",
+      "100",
+      "80"
+     ],
+     [
+      "No cap",
+      "5",
+      "20"
+     ],
+     [
+      "No tail",
+      "12",
+      "40"
+     ],
+     [
+      "Neither",
+      "0.5",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-rna-splicing-1",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the finished RNA with both exons joined, in nucleotides?",
+   "stimulus": "rna-splicing-s1",
+   "why": {
+    "correct": "$160 + 210 = 370$ nucleotides. The 230 of the intron are gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      160,
+      210
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the RNA before splicing. Leave out the intron."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        230,
+        210
+       ]
+      },
+      "why": "That is the intron still joined to exon 2, which is a halfway product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-2",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the table show that splicing takes two steps?",
+   "stimulus": "rna-splicing-s1",
+   "options": [
+    "Uncut RNA disappears without any delay",
+    "A halfway product rises first and falls later",
+    "The finished RNA keeps rising up to 60 minutes",
+    "The three columns add up to 100% at each time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Something that rises and then falls is made and then used: an intermediate.",
+    "options": [
+     "That would happen with one step as well.",
+     "Right: exon 1 comes free before it is joined to exon 2. The halfway form builds up and is then used up.",
+     "The product of any reaction rises, however many steps it has.",
+     "That shows that no RNA was lost. It says nothing about the steps."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-3",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The released intron has 230 nucleotides but moves strangely slowly on the gel. An enzyme that cuts just 2′–5′ bonds makes it move like a normal RNA of 230. What does this show?",
+   "stimulus": "rna-splicing-s1",
+   "options": [
+    "The intron still carries exon 2 at its end",
+    "The intron has been copied twice into one long RNA",
+    "The intron is held by proteins of the extract",
+    "The intron is a loop closed by a 2′–5′ bond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A loop slips through a gel more slowly than a straight chain with the same number of nucleotides.",
+    "options": [
+     "Then its length after the treatment would be 440.",
+     "After the treatment it has its usual length of 230.",
+     "The enzyme cuts a bond in RNA. It would not remove proteins.",
+     "Right: opening that one bond turns the lariat into a straight RNA of the same length."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-4",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tube is prepared without ATP. What do you expect after 60 minutes?",
+   "stimulus": "rna-splicing-s1",
+   "options": [
+    "Most of the RNA is still uncut",
+    "Most of the RNA is in the halfway state",
+    "The exons are joined but the intron stays bound",
+    "The result is the same, since bonds are just swapped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The chemistry of splicing breaks and makes the same number of bonds. ATP pays for the moving parts.",
+    "options": [
+     "Right: the spliceosome needs ATP to assemble and to change its shape, so the first cut does not happen.",
+     "ATP is needed before the first cut, so this state is not reached.",
+     "Joining needs the earlier steps, and those need ATP.",
+     "The two reactions do swap bonds, but the machine that lines them up needs ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-5",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "rna-splicing-s2",
+   "options": [
+    "U1 can be replaced by any other RNA",
+    "The mutation was in U1 and not in the intron",
+    "U1 finds the intron by base pairing with it",
+    "The intron is spliced better without U1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a rescue by a matching change. It is the best evidence for base pairing between two RNAs.",
+    "options": [
+     "The U1 with a non-matching change does not help.",
+     "The mutation was made in the intron. The cells' own U1 is unchanged.",
+     "Right: breaking a pair stops splicing, and restoring the pair with a different base brings it back.",
+     "Splicing depends on a U1 that fits."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-6",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row shows that the rescue is not simply due to having more U1 in the cell?",
+   "stimulus": "rna-splicing-s2",
+   "options": [
+    "Usual intron with no extra U1",
+    "Changed intron with no extra U1",
+    "Usual intron with the matching U1 gene added",
+    "Changed intron with a U1 that does not match"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The control has everything except the one feature you are testing, the match.",
+    "options": [
+     "This is the starting point. It holds no extra U1.",
+     "This shows the damage. It has no extra U1 either.",
+     "Splicing was already complete there, so more U1 could not show an effect.",
+     "Right: there is just as much extra U1, but it does not fit and does not help."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-7",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The changed base is the G in the GU that starts the intron, and it becomes A. In a patient with this change in one gene copy, and usual U1, what happens to RNA from that copy?",
+   "stimulus": "rna-splicing-s2",
+   "options": [
+    "It is spliced as usual, because the exons are intact",
+    "The usual cut is lost, so wrong RNA is made",
+    "It is no longer copied from the gene",
+    "It loses its cap, because the cap is made by U1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many inherited diseases come from changes at the ends of introns, not in the protein-coding part.",
+    "options": [
+     "The exons are whole, but the start of the intron is no longer recognized.",
+     "Right: the intron may stay in, or the cell may use another site or leave out an exon.",
+     "The promoter is not changed, so transcription goes on.",
+     "The cap is added by other enzymes long before."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-8",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the finished mRNA with its tail, in nucleotides? Leave out the cap.",
+   "stimulus": "rna-splicing-s3",
+   "why": {
+    "correct": "$140 + 220 + 410 + 200 = 970$ nucleotides."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      140,
+      220,
+      410,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 770,
+      "why": "You left out the tail of 200 A."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        140,
+        900,
+        220,
+        2400,
+        410,
+        200
+       ]
+      },
+      "why": "That still contains the two introns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-9",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the RNA copied from the DNA, from the start of exon 1 to the end of exon 3, is cut out as introns?",
+   "stimulus": "rna-splicing-s3",
+   "why": {
+    "correct": "The introns add up to 3,300, and the whole copy is $140 + 900 + 220 + 2400 + 410 = 4070$. $\\frac{3300}{4070} = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3300,
+      4070
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3300,
+        4270
+       ]
+      },
+      "why": "You counted the tail. It is added later and is not copied from the DNA."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2400,
+        4070
+       ]
+      },
+      "why": "That is the larger intron alone. Add both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-10",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The finished mRNA is paired with one strand of the gene's DNA and looked at in an electron microscope. What is seen?",
+   "stimulus": "rna-splicing-s3",
+   "options": [
+    "Two loops of single-stranded DNA between paired stretches",
+    "Two loops of RNA between the paired stretches",
+    "Three loops of DNA, one for each of the exons",
+    "One long paired stretch without loops, since both came from one gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This kind of picture is how introns were discovered in 1977.",
+    "options": [
+     "Right: the introns are in the DNA and not in the mRNA, so they bulge out as loops.",
+     "The RNA has nothing that the DNA lacks, except its tail at the end.",
+     "The exons are the parts that pair. The introns make the loops.",
+     "That would mean that the gene has no introns."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-11",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best control to show that the loops are not caused by damage during preparation?",
+   "stimulus": "rna-splicing-s3",
+   "options": [
+    "Pair the mRNA with the DNA at a higher temperature",
+    "Look at more pictures of the same mixture",
+    "Pair the DNA with RNA that was not yet spliced",
+    "Pair the mRNA with DNA from another gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change the one thing that should remove the loops, and treat the rest in the same way.",
+    "options": [
+     "That changes the conditions but does not say what a gene without introns looks like.",
+     "More pictures improve the counting, but a fault in the method would show in all of them.",
+     "Right: this RNA contains the introns, so the loops should be missing.",
+     "They would not pair, so there would be nothing to compare."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-12",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare the protein made for each unit of RNA left. What percent of the full mRNA's value does the mRNA without a cap reach?",
+   "stimulus": "rna-splicing-s4",
+   "why": {
+    "correct": "Full mRNA: $\\frac{100}{80} = 1.25$. No cap: $\\frac{5}{20} = 0.25$. $\\frac{0.25}{1.25} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          20
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          100,
+          80
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That compares the protein alone. Divide each by its RNA first."
+     },
+     {
+      "value": 25,
+      "why": "That compares the RNA left. The question asks for protein for each unit of RNA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-13",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does that comparison show about the cap?",
+   "stimulus": "rna-splicing-s4",
+   "options": [
+    "The cap protects the RNA and has no other job",
+    "The cap also helps the RNA that is left to be translated",
+    "The cap makes the RNA last a shorter time",
+    "The cap is needed for the tail to be added"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dividing by the amount of RNA separates two effects that both lower the protein.",
+    "options": [
+     "If so, protein for each RNA would be the same with and without it.",
+     "Right: even after correcting for lost RNA, an mRNA without a cap makes far less protein.",
+     "RNA with a cap lasts longer: 80% is left, against 20%.",
+     "These RNAs were made outside the cell, with or without each end."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-14",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does an RNA without a cap disappear faster?",
+   "stimulus": "rna-splicing-s4",
+   "options": [
+    "It is copied back into DNA by an enzyme of the cell",
+    "It is spliced again and again until it is gone",
+    "It leaves the cell through the membrane",
+    "Its bare 5′ end is open to enzymes that chew RNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both ends of a linear RNA are weak points. The cap guards one, and the tail with its proteins guards the other.",
+    "options": [
+     "Ordinary cells do not do this with their mRNA.",
+     "It has no introns, and splicing does not start from the end.",
+     "RNA is large and charged. It does not cross the membrane.",
+     "Right: the cap is joined backward, 5′ to 5′, and those enzymes cannot start on it."
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-15",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events of making an mRNA in order, from first to last.",
+   "options": [
+    "RNA polymerase II starts to copy the gene",
+    "The cap is added to the new 5′ end",
+    "The intron's branch point A attacks the start of the intron",
+    "The free end of exon 1 attacks the start of exon 2"
+   ],
+   "why": {
+    "correct": "The cap goes on when the RNA is only about 20 to 30 nucleotides long. In splicing, the branch point attacks first and frees exon 1, whose end then attacks at exon 2."
+   }
+  },
+  {
+   "id": "cel-rna-splicing-16",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The human dystrophin gene is about 2,300 kb long, and copying it takes about 16 hours. What is the average speed of RNA polymerase II, in kb per minute?",
+   "why": {
+    "correct": "16 hours is 960 minutes: $\\frac{2300}{960} = 2.4$ kb per minute, or about 40 nucleotides per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2300,
+      {
+       "fn": "mul",
+       "args": [
+        16,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kb/min",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2300,
+        16
+       ]
+      },
+      "why": "That is per hour. Divide by 60 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rna-splicing-17",
+   "unit": "transcription-rna",
+   "topic": "rna-splicing",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation changes the AAUAAA signal near the end of a gene to AAGAAA. What do you expect? Select all that apply.",
+   "options": [
+    "The RNA is cut poorly at the usual place, and less mRNA is made",
+    "Transcription starts at a new place",
+    "The first intron is no longer cut out",
+    "The tail is copied from the DNA instead"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Each finishing step reads its own signal in the RNA. Find out which signal has changed.",
+    "options": [
+     "Right: proteins read AAUAAA, cut 10 to 30 nucleotides after it and add the tail there.",
+     "Not right: starting depends on the promoter, far away at the other end.",
+     "Not right: its ends and its branch point are unchanged.",
+     "Not right: no gene carries the tail. An enzyme adds the A nucleotides without a template."
+    ]
+   }
+  }
+ ]
+}
