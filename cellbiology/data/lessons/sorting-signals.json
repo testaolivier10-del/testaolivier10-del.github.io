@@ -1,0 +1,72 @@
+{
+ "topic": "sorting-signals",
+ "hook": "Take three amino acids from the end of one protein, join them to the end of another, and the second protein moves to a different part of the cell. Proteins carry their address inside their own chain.",
+ "prereq": [
+  {
+   "q": "How can you follow one protein in a living cell?",
+   "options": [
+    "Join it to a protein that glows, such as GFP",
+    "Stain all proteins blue",
+    "Weigh the cell"
+   ],
+   "correct": 0,
+   "why": "The rest of this chapter leans on fusions with GFP.",
+   "review": "fluorescent-proteins"
+  },
+  {
+   "q": "Can a folded protein slip through a lipid bilayer by itself?",
+   "options": [
+    "No, it is large and mostly polar outside",
+    "Yes, if it is small enough to see",
+    "Yes, if it has a signal"
+   ],
+   "correct": 0,
+   "why": "So each organelle needs a way to let its proteins in.",
+   "review": "transporters-channels"
+  }
+ ],
+ "figure": {
+  "figure": "sorting-signals-swap",
+  "caption": "Add a signal to see if it is enough. Remove it to see if it is needed."
+ },
+ "chain": [
+  {
+   "cause": "Nearly all proteins start on ribosomes in the cytosol",
+   "effect": "each one needs a way to its place of work"
+  },
+  {
+   "cause": "A short stretch or patch acts as a signal",
+   "effect": "a receptor for one place binds it"
+  },
+  {
+   "cause": "The receptor brings the protein to an entry point",
+   "effect": "it goes through a pore, across a membrane or into a sac"
+  },
+  {
+   "cause": "No signal is found",
+   "effect": "the protein stays in the cytosol"
+  }
+ ],
+ "ideas": [
+  "<b>Needed:</b> remove the signal, and the protein is lost. <b>Enough:</b> add it to another protein, and that one goes too.",
+  "<b>ER:</b> 8 or more hydrophobic amino acids near the start, usually cut off.",
+  "<b>Peroxisome:</b> SKL at the end. <b>Stay in the ER:</b> KDEL at the end.",
+  "Receptors can be filled. Too much cargo spills into the cytosol.",
+  "Three routes: through pores, across a membrane, inside sacs of membrane."
+ ],
+ "misconception": {
+  "wrong": "If removing a stretch stops sorting, that stretch must be the signal.",
+  "right": "It may simply be needed for folding. Move the stretch to a protein such as GFP. If it takes GFP to the same place, it is a signal."
+ },
+ "check": [
+  "cel-sorting-signals-1",
+  "cel-sorting-signals-2",
+  "cel-sorting-signals-3",
+  "cel-sorting-signals-5",
+  "cel-sorting-signals-6",
+  "cel-sorting-signals-8",
+  "cel-sorting-signals-9",
+  "cel-sorting-signals-14"
+ ],
+ "summary": "Proteins carry signals that receptors read. A signal is shown to be needed by removing it, and enough by moving it to a neutral protein. With no signal a protein stays in the cytosol. Signals differ in their character and place, and receptors are limited in number."
+}

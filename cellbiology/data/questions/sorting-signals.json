@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "sorting-signals-s1": {
+   "kind": "quantitative",
+   "title": "Moving three amino acids",
+   "text": "An enzyme of peroxisomes ends in Ser-Lys-Leu (SKL). Constructs are made in cells, and their glow is compared with a red marker for peroxisomes.",
+   "invented": true,
+   "table": {
+    "caption": "Location of five constructs (invented data for practice)",
+    "cols": [
+     "Construct",
+     "Where the glow is"
+    ],
+    "rows": [
+     [
+      "1. GFP alone",
+      "spread through cytosol and nucleus"
+     ],
+     [
+      "2. GFP with SKL at the end",
+      "peroxisomes"
+     ],
+     [
+      "3. GFP with SKL at the start",
+      "spread through cytosol and nucleus"
+     ],
+     [
+      "4. Enzyme with GFP at its start",
+      "peroxisomes"
+     ],
+     [
+      "5. Construct 4 without the final SKL",
+      "spread through cytosol"
+     ]
+    ]
+   }
+  },
+  "sorting-signals-s2": {
+   "kind": "quantitative",
+   "title": "Staying in the ER",
+   "text": "Cells are pulsed with labeled amino acids. After 4 hours the share of each labeled protein that has left the cell is measured. Protein M normally stays in the ER and ends in KDEL.",
+   "invented": true,
+   "table": {
+    "caption": "Protein outside the cell after 4 hours (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Ends in",
+     "Found outside the cell (%)"
+    ],
+    "rows": [
+     [
+      "Protein M",
+      "KDEL",
+      "3"
+     ],
+     [
+      "Protein M, shortened",
+      "last four removed",
+      "58"
+     ],
+     [
+      "A digestive enzyme",
+      "its own end",
+      "90"
+     ],
+     [
+      "The enzyme, extended",
+      "KDEL",
+      "8"
+     ],
+     [
+      "The enzyme, extended",
+      "KDAS",
+      "87"
+     ]
+    ]
+   }
+  },
+  "sorting-signals-s3": {
+   "kind": "quantitative",
+   "title": "Too much cargo",
+   "text": "Cells are made to produce different amounts of a glowing protein that ends in SKL. The share inside peroxisomes is measured. So is the share of catalase, a natural enzyme that uses the same receptor.",
+   "invented": true,
+   "table": {
+    "caption": "Sorting at three levels of cargo (invented data for practice)",
+    "cols": [
+     "Copies made per cell",
+     "Glowing protein in peroxisomes (%)",
+     "Catalase in peroxisomes (%)"
+    ],
+    "rows": [
+     [
+      "10,000",
+      "96",
+      "95"
+     ],
+     [
+      "100,000",
+      "60",
+      "71"
+     ],
+     [
+      "500,000",
+      "13",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-sorting-signals-1",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair shows that SKL at the end is enough to send a protein to peroxisomes?",
+   "stimulus": "sorting-signals-s1",
+   "options": [
+    "Constructs 4 and 5",
+    "Constructs 1 and 2",
+    "Constructs 1 and 5",
+    "Constructs 2 and 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To show \"enough\", add the signal to a protein that does not go there.",
+    "options": [
+     "They show that the enzyme needs SKL. That is a different question.",
+     "Right: GFP does not go there by itself, and adding SKL is all it takes.",
+     "Both are spread out, so nothing here is sent anywhere.",
+     "Both reach peroxisomes. Without a comparison that fails, you cannot say why."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-2",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair shows that the enzyme needs its SKL?",
+   "stimulus": "sorting-signals-s1",
+   "options": [
+    "Constructs 1 and 2",
+    "Constructs 2 and 3",
+    "Constructs 1 and 4",
+    "Constructs 4 and 5"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To show \"needed\", remove the signal from a protein that does go there.",
+    "options": [
+     "They show that SKL is enough for GFP.",
+     "They show that the position of SKL matters.",
+     "Two things differ here: the whole enzyme is added or left out.",
+     "Right: taking SKL away from the enzyme leaves it in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-3",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does construct 3 add?",
+   "stimulus": "sorting-signals-s1",
+   "options": [
+    "The receptor reads SKL only at the free end of the chain",
+    "GFP hides any signal placed next to it",
+    "SKL at the start sends proteins into the nucleus",
+    "SKL is cut off when it is made at the start of a chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A signal is a shape at a place, not simply a set of letters.",
+    "options": [
+     "Right: the same three amino acids at the start do nothing.",
+     "Construct 2 also has SKL next to GFP, and it works.",
+     "GFP alone is found there too, because it is small enough to leak in.",
+     "Nothing in the table shows cutting."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-4",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell line lacks the receptor for SKL. What do you expect for construct 2 and for a glowing protein with a signal for mitochondria?",
+   "stimulus": "sorting-signals-s1",
+   "options": [
+    "Both spread through the cytosol",
+    "Construct 2 in peroxisomes, the other protein in the cytosol",
+    "Construct 2 in the cytosol, the other protein in mitochondria",
+    "Construct 2 in mitochondria, the other protein in mitochondria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People born without a working receptor of this kind have a peroxisome biogenesis disorder, a rare and serious condition.",
+    "options": [
+     "Mitochondria use other receptors, which these cells still have.",
+     "That is what you would see if the mitochondrial receptor were missing.",
+     "Right: each kind of signal has its own receptor.",
+     "A protein without a working route stays in the cytosol. It does not go to another organelle."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-5",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the job of the KDAS row?",
+   "stimulus": "sorting-signals-s2",
+   "options": [
+    "To show that the enzyme can be made in these cells",
+    "To show that adding just any four amino acids does not hold the enzyme back",
+    "To show that KDAS is a signal for leaving the cell",
+    "To show that protein M is found in the ER"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good control has the same size and position and changes the part you think matters.",
+    "options": [
+     "The row with its own end already shows that.",
+     "Right: the length is the same and the effect is gone, so the exact sequence matters.",
+     "The enzyme leaves just as well without it, 90% against 87%.",
+     "No row here looks inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-6",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does KDEL lower the share of the enzyme that leaves the cell, compared with KDAS?",
+   "stimulus": "sorting-signals-s2",
+   "why": {
+    "correct": "$\\frac{87}{8} = 10.9$ times. KDAS is the right comparison, since both proteins are four amino acids longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      87,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        90,
+        8
+       ]
+      },
+      "why": "That compares with the enzyme that has no extension. Use the one with the same length."
+     },
+     {
+      "value": 79,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-7",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein M with KDEL is sometimes found carrying sugar changes that are made only in the Golgi. How can a protein that \"stays in the ER\" have them?",
+   "stimulus": "sorting-signals-s2",
+   "options": [
+    "KDEL proteins are made in the Golgi and sent to the ER",
+    "The changes were made outside the cell",
+    "The sugars moved to the ER by themselves",
+    "It leaves for the Golgi now and then, and a receptor brings it back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Staying put can mean going out and being returned each time.",
+    "options": [
+     "They are made at the ER, like other proteins of this pathway.",
+     "Only 3% of the protein is outside the cell.",
+     "Finished sugars do not hop from one protein to another in this way.",
+     "Right: KDEL is a signal for return."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-8",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many copies of the glowing protein are in peroxisomes in the last row, in thousands?",
+   "stimulus": "sorting-signals-s3",
+   "why": {
+    "correct": "$500{,}000 \\times 0.13 = 65{,}000$, or 65 thousand. In the middle row it is $100{,}000 \\times 0.60 = 60{,}000$, nearly the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      0.13
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.24
+       ]
+      },
+      "why": "That uses the share of catalase. Use the column for the glowing protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-9",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does it mean that 60,000 and 65,000 copies get in, although five times more was made?",
+   "stimulus": "sorting-signals-s3",
+   "options": [
+    "Something that carries the protein in is fully used",
+    "The protein is destroyed in the cytosol when there is too much",
+    "The signal stops working when there are many copies",
+    "Peroxisomes shrink when more protein is made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sorting depends on receptors, and a cell has a limited number of them.",
+    "options": [
+     "Right: the number that gets in has leveled off, as with any limited set of binding sites.",
+     "Then the copies in the cytosol would be missing. They are there, outside peroxisomes.",
+     "Each copy still has the same signal. About 65,000 of them do get in.",
+     "The table does not measure size, and the number inside did not fall."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-10",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does catalase leave peroxisomes as more glowing protein is made?",
+   "stimulus": "sorting-signals-s3",
+   "options": [
+    "The glowing protein breaks peroxisomes open",
+    "Catalase loses its signal",
+    "The two compete for the same receptor",
+    "The cell makes less catalase and more glowing protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Competition is strong evidence for a shared receptor. A protein with a mitochondrial signal should not be affected, and that is the control to run.",
+    "options": [
+     "Then both proteins would be lost at once, and 65,000 copies would not be found inside.",
+     "Nothing changes the catalase gene in these cells.",
+     "Right: new catalase finds the receptors busy and stays in the cytosol.",
+     "The table gives a share of the catalase. Making less would not move it."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-11",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A protein is made on a free ribosome and has no sorting signal. Where does it end up?",
+   "options": [
+    "It stays in the cytosol",
+    "It goes into the ER and out of the cell",
+    "It is broken down at once",
+    "It is divided equally among the organelles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cytosol is the default. Small ones may also leak into the nucleus.",
+    "options": [
+     "Right: with no signal, nothing takes it anywhere else.",
+     "That needs a signal sequence.",
+     "Many cytosolic enzymes have no signal and last for days.",
+     "Large proteins do not cross membranes without help."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-12",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein travels folded, through a large opening filled with water, and never crosses a lipid bilayer. Where is it going?",
+   "options": [
+    "Into a mitochondrion",
+    "Into the nucleus",
+    "Into the ER",
+    "Out of the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three routes: through pores, across a membrane, or inside a sac of membrane.",
+    "options": [
+     "Proteins cross both membranes there, and they have to unfold.",
+     "Right: the pores of the nuclear envelope let folded proteins through.",
+     "Proteins thread through a narrow channel in the ER membrane, mostly unfolded.",
+     "Proteins leave inside small membrane sacs that fuse with the plasma membrane."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-13",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the last three amino acids of proteins were random, with all 20 equally likely, how many of 20,000 human proteins would end in SKL by chance?",
+   "why": {
+    "correct": "The chance is $\\left(\\frac{1}{20}\\right)^3 = \\frac{1}{8000}$, so $\\frac{20{,}000}{8000} = 2.5$ proteins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20000,
+      {
+       "fn": "pow",
+       "args": [
+        20,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20000,
+        60
+       ]
+      },
+      "why": "The three positions multiply: 20 × 20 × 20, not 20 + 20 + 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-14",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student cuts a protein into pieces and joins each piece to GFP. No single piece goes to the right place, though the whole protein does. Taking out any of three distant pieces stops the sorting. What fits best?",
+   "options": [
+    "The protein has no signal and arrives by chance",
+    "GFP blocks the signals of most proteins that it is joined to",
+    "Each of the three pieces is a full signal",
+    "The signal is a patch that forms when the protein folds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A signal in one short stretch can be moved to GFP. A signal patch cannot be moved so easily.",
+    "options": [
+     "Removing certain pieces stops the sorting, so they matter.",
+     "GFP fusions with short signals work well in many tests.",
+     "Then each piece alone would be enough to send GFP there.",
+     "Right: its parts lie far apart in the chain and side by side in the fold."
+    ]
+   }
+  },
+  {
+   "id": "cel-sorting-signals-15",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell makes 4.0 million proteins each hour, and 30% of them have a signal sequence. Each of its ER channels handles 2 proteins each minute. Write the setup for the smallest number of channels that must work at once. Then give the number, in thousands.",
+   "why": {
+    "correct": "$4.0 \\times 10^6 \\times 0.30 = 1.2 \\times 10^6$ proteins an hour. Each channel handles $2 \\times 60 = 120$ an hour, so $\\frac{1.2 \\times 10^6}{120} = 10{,}000$, or 10 thousand."
+   },
+   "setup": {
+    "answer": "4.0 * 10^6 * 0.30 / (2 * 60) / 1000",
+    "mistakes": [
+     {
+      "expr": "4.0 * 10^6 * 0.30 / 2 / 1000",
+      "why": "The channel rate is for each minute, and the cell makes proteins by the hour. Multiply 2 by 60."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4000000.0,
+           0.3
+          ]
+         },
+         120
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "cel-sorting-signals-16",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each signal to its place.",
+   "why": {
+    "correct": "Learn the character of each signal and its place in the chain."
+   },
+   "specific": {
+    "frame": "A stretch of 10 hydrophobic amino acids near the start leads to the ___. Ser-Lys-Leu at the end leads to ___. KDEL at the end keeps a protein in the ___.",
+    "slots": {
+     "a": {
+      "label": "Hydrophobic start",
+      "options": [
+       "ER",
+       "nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Signals for the nucleus are rich in lysine and arginine, not hydrophobic."
+      }
+     },
+     "b": {
+      "label": "SKL",
+      "options": [
+       "peroxisomes",
+       "mitochondria"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Signals for mitochondria are at the start of the chain."
+      }
+     },
+     "c": {
+      "label": "KDEL",
+      "options": [
+       "ER",
+       "plasma membrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A protein with KDEL is returned before it can get that far."
+      }
+     }
+    },
+    "model": "A stretch of 10 hydrophobic amino acids near the start leads to the ER. Ser-Lys-Leu at the end leads to peroxisomes. KDEL at the end keeps a protein in the ER."
+   }
+  },
+  {
+   "id": "cel-sorting-signals-17",
+   "unit": "protein-sorting",
+   "topic": "sorting-signals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about signal sequences for the ER are right? Select all that apply.",
+   "options": [
+    "Very different sequences work, as long as the middle is hydrophobic",
+    "Most are cut off, so the finished protein lacks them",
+    "They are folded into the active site of the finished protein",
+    "Bacterial ones differ so much that they fail in animal cells"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A receptor with a flexible, oily groove can accept many sequences.",
+    "options": [
+     "Right: the general character counts more than the exact letters.",
+     "Right: an enzyme in the ER removes them.",
+     "Not right: most are gone before the protein is finished.",
+     "Not right: many work across species, which shows how old this system is."
+    ]
+   }
+  }
+ ]
+}
