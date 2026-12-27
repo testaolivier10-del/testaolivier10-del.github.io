@@ -1,0 +1,72 @@
+{
+ "topic": "membrane-protein-types",
+ "hook": "About a quarter of your genes encode proteins that sit in or on membranes, and more than half of all drugs act on such proteins. To study one, you first have to get it out of the membrane, and how it comes out tells you how it was held.",
+ "prereq": [
+  {
+   "q": "Why do lipid tails gather in the middle of a bilayer?",
+   "options": [
+    "Packing them together keeps them away from water",
+    "They are joined by covalent bonds",
+    "They carry opposite charges"
+   ],
+   "correct": 0,
+   "why": "Hydrophobic parts of a protein are held there for the same reason.",
+   "review": "lipid-bilayer"
+  },
+  {
+   "q": "What repeats along an α helix?",
+   "options": [
+    "Hydrogen bonds between parts of the backbone",
+    "Bonds between R groups and DNA",
+    "Sulfur bridges at every turn"
+   ],
+   "correct": 0,
+   "why": "With its backbone bonded to itself, a helix can sit in oil.",
+   "review": "protein-shape"
+  }
+ ],
+ "figure": {
+  "figure": "membrane-protein-types-six",
+  "caption": "Six ways for a protein to be held on a membrane."
+ },
+ "chain": [
+  {
+   "cause": "The middle of the bilayer is oily",
+   "effect": "a chain that crosses must cover its polar backbone"
+  },
+  {
+   "cause": "An α helix bonds its backbone to itself",
+   "effect": "about 20 hydrophobic amino acids can cross"
+  },
+  {
+   "cause": "Other proteins only touch the surface",
+   "effect": "salt or high pH washes them off"
+  },
+  {
+   "cause": "Spanning proteins hold on by hydrophobic contact",
+   "effect": "only a detergent takes them out whole"
+  }
+ ],
+ "ideas": [
+  "<b>Peripheral:</b> comes off with salt or high pH.",
+  "<b>Lipid anchor:</b> needs detergent, or an enzyme that cuts the anchor (PI-PLC for GPI).",
+  "<b>Transmembrane:</b> needs detergent.",
+  "A helix rises 0.15 nm for each amino acid, so about 20 cross the 3 nm middle.",
+  "Hydropathy plots find helices and miss β barrels."
+ ],
+ "misconception": {
+  "wrong": "A protein that shows up on one side of a membrane must sit only on that side.",
+  "right": "It may cross with nothing on the other side that your reagent can find. Combine tests: tags from both sides, washes and sequence."
+ },
+ "check": [
+  "cel-membrane-protein-types-1",
+  "cel-membrane-protein-types-2",
+  "cel-membrane-protein-types-3",
+  "cel-membrane-protein-types-6",
+  "cel-membrane-protein-types-7",
+  "cel-membrane-protein-types-10",
+  "cel-membrane-protein-types-13",
+  "cel-membrane-protein-types-16"
+ ],
+ "summary": "What it takes to free a protein tells you how it is held. Weak surface contacts give way to salt. A lipid anchor can be cut. A protein that crosses the bilayer comes out only when a detergent replaces the lipid around it."
+}

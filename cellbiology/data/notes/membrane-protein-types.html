@@ -1,0 +1,51 @@
+<p>You have a tube of plasma membranes from liver cells and a protein you care about. You add 1 M salt, spin the tube, and find the protein still in the pellet. You try pH 11. Still in the pellet. You add a mild detergent, and the protein is in the liquid at last. You have learned a lot about the protein without seeing it: something hydrophobic was holding it.</p>
+
+<h2>Six ways to be held</h2>
+<figure id="fig-six" data-fig="membrane-protein-types-six"><figcaption>Ways for a protein to stay on a membrane. Numbers 1, 2 and 6 cross the bilayer. Numbers 3 and 4 use a lipid. Number 5 rests on the surface.</figcaption></figure>
+<p>A <b>transmembrane protein</b> crosses the bilayer and has parts on both sides. Most do so with one or more α helices. A <b>peripheral membrane protein</b> never enters the oily middle. It holds on to lipid heads or to another protein by weak bonds, many of them between charges. In between are proteins with a <b>lipid anchor</b>, a lipid joined to the protein by a covalent bond.</p>
+<p>The kind of anchor tells you the side. A <b>GPI anchor</b> is a whole phospholipid with a short chain of sugars, and it holds proteins on the outer face of the cell. Fatty acids and prenyl groups are added in the cytosol and hold proteins on the inner face.</p>
+
+<h2>Wash, spin, look</h2>
+<p>Each treatment breaks one kind of attachment. After the treatment, spin hard. What was freed stays in the liquid.</p>
+<table class="compare">
+<thead><tr><th>Treatment</th><th>What it does</th><th>What it frees</th></tr></thead>
+<tbody>
+<tr><th>High salt</th><td>Weakens attraction between charges</td><td>Many peripheral proteins</td></tr>
+<tr><th>pH 11</th><td>Changes charges and opens sealed vesicles into sheets</td><td>Nearly all peripheral proteins, and proteins trapped inside</td></tr>
+<tr><th>PI-PLC</th><td>Cuts the GPI anchor</td><td>Proteins held by GPI</td></tr>
+<tr><th>Mild detergent</th><td>Replaces the lipid around the protein</td><td>All kinds, often still folded</td></tr>
+</tbody>
+</table>
+<p>A mild detergent forms micelles, and a micelle can wrap around the hydrophobic belt of a protein like a life ring. SDS goes further. It coats the whole chain and unfolds it, which is what you want for a gel and not for a working enzyme.</p>
+<div class="worked">
+<p><b>Worked problem: name the attachment.</b> A protein gives these values in the liquid: buffer alone 3%, 1 M salt 5%, pH 11 6%, PI-PLC 4%, mild detergent 91%. How is it held?</p>
+<p><b>1. Start with the control.</b> 3% comes off in buffer. The values 4 to 6% are close to that, so three treatments did nothing.</p>
+<p><b>2. Cross out.</b> Salt and high pH fail, so it is not peripheral. PI-PLC fails, so it has no GPI anchor.</p>
+<p><b>3. Say what is left.</b> It either crosses the bilayer or has a lipid anchor of another kind, such as a fatty acid.</p>
+<p><b>4. Choose the next test.</b> Look for a stretch of about 20 hydrophobic amino acids in the sequence, or tag the protein from each side.</p>
+</div>
+
+<h2>Why a helix, and why about 20?</h2>
+<p>The backbone of a protein is polar. In water it can bond with water. In the oily middle there is no water, so the backbone has to bond with itself. An α helix does exactly that. Put hydrophobic side chains on its outside, and it is at home among the tails. This is a <b>transmembrane helix</b>.</p>
+<p>A helix rises 0.15 nm for each amino acid, and the hydrophobic middle is about 3 nm thick:</p>
+<p>$$\frac{3.0}{0.15} = 20$$</p>
+<p>So you can search a sequence for helices. Give each amino acid a score for how hydrophobic it is, average the scores over a sliding window of 19, and plot the average along the chain. This is a <b>hydropathy plot</b>.</p>
+<figure id="fig-hydropathy" data-fig="membrane-protein-types-hydropathy"><figcaption>A hydropathy plot of an invented protein, calculated with the Kyte and Doolittle scores. Peaks above about 1.6 are likely helices.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: count the helices.</b> A protein of 350 amino acids has three peaks above the cutoff. The hydrophobic stretches are 21, 8 and 23 amino acids long. How many times does it probably cross?</p>
+<p><b>1. Test each stretch.</b> 21 × 0.15 = 3.2 nm, long enough. 8 × 0.15 = 1.2 nm, too short. 23 × 0.15 = 3.5 nm, long enough.</p>
+<p><b>2. Count.</b> Two crossings are likely.</p>
+<p><b>3. Follow the ends.</b> With an even number of crossings, both ends of the chain lie on the same side.</p>
+<p><b>4. Stay careful.</b> This is a prediction. A buried helix in a protein that lives in water can also be hydrophobic.</p>
+</div>
+
+<h2>Barrels break the rule</h2>
+<p>There is a second way to bond the backbone to itself: roll a sheet of β strands into a closed tube. That is a <b>β barrel</b>. A strand rises about 0.35 nm for each amino acid, so 9 to 11 are enough to cross. Side chains point in turn to the lipid and to the inside of the tube, so only every second one has to be hydrophobic. A hydropathy plot shows nothing special. Barrels are found in the outer membranes of bacteria, mitochondria and chloroplasts, and many of them are pores.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling everything on a membrane "transmembrane".</b> Ask what frees it first.</li>
+<li><b>Reading "needs detergent" as "crosses".</b> A protein with a fatty acid also needs detergent, and it stays on one side.</li>
+<li><b>Trusting a missing signal.</b> If a tag finds nothing outside, the protein may have nothing there for the tag to hold. Check that the tag works once the membrane is open.</li>
+<li><b>Putting GPI anchors in the cytosol.</b> They are on the outer face.</li>
+</ul>
