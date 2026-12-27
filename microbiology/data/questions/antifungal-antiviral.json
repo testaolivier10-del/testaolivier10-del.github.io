@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "antifungal-antiviral-s1": {
+   "kind": "quantitative",
+   "title": "What does each drug do to a yeast?",
+   "text": "A yeast grows for 6 hours with one of three antifungal drugs. The lab measures its sterols, its wall glucan and how much potassium leaks out.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of three antifungal drugs (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Ergosterol (% of sterols)",
+     "Building steps before ergosterol (% of sterols)",
+     "Wall glucan (% of untreated)",
+     "Potassium lost (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "95",
+      "3",
+      "100",
+      "2"
+     ],
+     [
+      "A",
+      "12",
+      "80",
+      "97",
+      "9"
+     ],
+     [
+      "B",
+      "94",
+      "4",
+      "15",
+      "11"
+     ],
+     [
+      "C",
+      "95",
+      "3",
+      "98",
+      "85"
+     ]
+    ]
+   }
+  },
+  "antifungal-antiviral-s2": {
+   "kind": "quantitative",
+   "title": "A drug that waits for the virus",
+   "text": "Acyclovir has to be switched on by adding phosphate groups. The first one is added by a herpesvirus enzyme. A lab measures the active form in cells and the virus they release.",
+   "invented": true,
+   "table": {
+    "caption": "Acyclovir in three kinds of cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Active drug (pmol per million cells)",
+     "Virus released with drug (PFU per mL)",
+     "Virus released without drug (PFU per mL)"
+    ],
+    "rows": [
+     [
+      "Not infected",
+      "0.5",
+      "0",
+      "0"
+     ],
+     [
+      "Infected with ordinary herpesvirus",
+      "50",
+      "2.0 × 10<sup>3</sup>",
+      "2.0 × 10<sup>6</sup>"
+     ],
+     [
+      "Infected with a mutant that lacks the enzyme",
+      "0.6",
+      "1.5 × 10<sup>6</sup>",
+      "2.0 × 10<sup>6</sup>"
+     ]
+    ]
+   }
+  },
+  "antifungal-antiviral-s3": {
+   "kind": "quantitative",
+   "title": "One, two or three drugs",
+   "text": "In a model of an untreated HIV infection, 10<sup>10</sup> new viruses form each day. HIV copies its genome with many errors. The table gives the chance that a new virus resists a drug by luck. The chances are independent.",
+   "invented": true,
+   "table": {
+    "caption": "Chance of resistance (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Chance that a new virus is resistant"
+    ],
+    "rows": [
+     [
+      "A",
+      "1 in 10,000"
+     ],
+     [
+      "B",
+      "1 in 10,000"
+     ],
+     [
+      "C",
+      "1 in 100,000"
+     ]
+    ]
+   }
+  },
+  "antifungal-antiviral-s4": {
+   "kind": "quantitative",
+   "title": "Fast drug, slow drug",
+   "text": "In a model of malaria, a patient carries 10<sup>11</sup> parasites. The parasites go through one cycle in red blood cells every 2 days.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites left (invented data for practice)",
+    "cols": [
+     "Cycles of treatment",
+     "Parasites with drug K",
+     "Parasites with drug L"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>11</sup>",
+      "1.0 × 10<sup>11</sup>"
+     ],
+     [
+      "1",
+      "1.0 × 10<sup>7</sup>",
+      "1.0 × 10<sup>9</sup>"
+     ],
+     [
+      "2",
+      "1.0 × 10<sup>3</sup>",
+      "1.0 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-antifungal-antiviral-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does fluconazole harm a fungus more than a person?",
+   "options": [
+    "Human cells have no membranes for it to act on",
+    "Fungi are prokaryotes, so their ribosomes differ",
+    "It blocks the making of ergosterol",
+    "It covers the ends of the peptides in the fungal wall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ergosterol is one of the few clear differences between a fungal cell and ours.",
+    "options": [
+     "Our cells have membranes. They contain cholesterol, not ergosterol.",
+     "Fungi are eukaryotes with 80S ribosomes, and this drug does not act on ribosomes.",
+     "Right: a fungal membrane without enough ergosterol does not work well.",
+     "A fungal wall is made of chitin and glucans, without peptidoglycan."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of drug is A?",
+   "stimulus": "antifungal-antiviral-s1",
+   "options": [
+    "An echinocandin",
+    "An azole",
+    "Amphotericin B",
+    "A sulfonamide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When an enzyme is blocked, what comes before it piles up.",
+    "options": [
+     "The wall glucan is nearly untouched.",
+     "Right: earlier steps pile up and ergosterol runs low, so an enzyme between them is blocked.",
+     "The cells kept most of their potassium, and amphotericin B does not change how much ergosterol is made.",
+     "That would affect folate, which the table does not show."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drug C left the sterols and the wall as they were. What does it do?",
+   "stimulus": "antifungal-antiviral-s1",
+   "options": [
+    "Nothing, because the sterols and the wall are unchanged",
+    "It blocks the making of glucan",
+    "It stops ribosomes from making protein",
+    "It binds ergosterol and makes the membrane leak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Azoles act on the making of ergosterol. Amphotericin B acts on the ergosterol that is already there.",
+    "options": [
+     "The cells lost 85% of their potassium. That is a badly leaking membrane.",
+     "The glucan is at 98%.",
+     "The leak appears without any sign of that, and protein making was not measured.",
+     "Right: this is what amphotericin B does. The ergosterol is still there, but the membrane has failed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did drug B lower the wall glucan?",
+   "stimulus": "antifungal-antiviral-s1",
+   "why": {
+    "correct": "From 100 to 15 is a drop of 85%. Drug B is an echinocandin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant yeast makes a different sterol and has no ergosterol at all. It grows slowly but survives. How will it respond?",
+   "stimulus": "antifungal-antiviral-s1",
+   "options": [
+    "It resists drug C",
+    "It is killed by drug C faster than before",
+    "It resists drug B",
+    "It makes more glucan when drug A is added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing the target is a way to resist. Here it costs the yeast some of its growth.",
+    "options": [
+     "Right: with no ergosterol, amphotericin B has little to hold on to.",
+     "Drug C needs ergosterol as its target.",
+     "The glucan enzyme has not changed.",
+     "Nothing links the sterol change to glucan."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more active drug do infected cells (ordinary virus) contain than uninfected ones?",
+   "stimulus": "antifungal-antiviral-s2",
+   "why": {
+    "correct": "50 / 0.5 = 100 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      50,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        50,
+        0.6
+       ]
+      },
+      "why": "That compares with the cells that hold the mutant virus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many log reductions of ordinary virus did the drug give?",
+   "stimulus": "antifungal-antiviral-s2",
+   "why": {
+    "correct": "2.0 × 10<sup>6</sup> / 2.0 × 10<sup>3</sup> = 1,000, which is 3 log reductions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2000000.0,
+        2000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is the factor. Its log is the number of log reductions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes acyclovir so selective?",
+   "stimulus": "antifungal-antiviral-s2",
+   "options": [
+    "It is too large to get into uninfected cells",
+    "It destroys herpesviruses in the blood before they infect",
+    "The virus itself switches the drug on",
+    "It blocks a ribosome found in infected cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two layers of selectivity here: where the drug is switched on, and which enzyme uses it.",
+    "options": [
+     "It gets in. It is just not switched on there.",
+     "It acts inside cells, while viral DNA is being copied.",
+     "Right: active drug builds up where the virus is. The viral DNA polymerase also takes it up more readily than ours does.",
+     "Viruses use the ordinary ribosomes of the cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mutant virus resist the drug?",
+   "stimulus": "antifungal-antiviral-s2",
+   "options": [
+    "It pumps the drug out of the cell",
+    "Hardly any drug is switched on",
+    "Its envelope keeps the drug out",
+    "It copies its DNA without a polymerase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A drug that acts on a later step without needing this enzyme could still work.",
+    "options": [
+     "A virus has no pumps and no membrane machinery of its own at work here.",
+     "Right: without the viral enzyme the level is about the same as in uninfected cells.",
+     "The drug enters the cell, not the virus particle.",
+     "It needs one. The active drug just never reaches it in useful amounts."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many new viruses a day resist drug A?",
+   "stimulus": "antifungal-antiviral-s3",
+   "why": {
+    "correct": "10<sup>10</sup> / 10<sup>4</sup> = 10<sup>6</sup>, a million a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000000000.0,
+      10000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10000.0,
+      "why": "That is the number of viruses for each resistant one. Divide the 10 billion by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the number of new viruses a day that resist both A and B. Then give the number.",
+   "stimulus": "antifungal-antiviral-s3",
+   "why": {
+    "correct": "The chances multiply: 10<sup>10</sup> × 10<sup>−4</sup> × 10<sup>−4</sup> = 100 a day."
+   },
+   "setup": {
+    "answer": "1e10 * (1/10000) * (1/10000)",
+    "mistakes": [
+     {
+      "expr": "1e10 * (1/10000 + 1/10000)",
+      "why": "Adding gives those that resist one or the other. For both, multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       10000000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         0.0001,
+         0.0001
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On average, how many days pass before one virus forms that resists all three drugs?",
+   "stimulus": "antifungal-antiviral-s3",
+   "why": {
+    "correct": "10<sup>10</sup> × 10<sup>−13</sup> = 0.001 such viruses a day, so one in 1,000 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        10000000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          0.0001,
+          {
+           "fn": "mul",
+           "args": [
+            0.0001,
+            1e-05
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 0.001,
+      "why": "That is the number per day. Turn it over to get days per virus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The real situation is even better than 1,000 days. Why?",
+   "stimulus": "antifungal-antiviral-s3",
+   "options": [
+    "Three drugs also mean fewer new viruses",
+    "HIV copies its genome with fewer errors under treatment",
+    "The drugs repair errors in the viral genome",
+    "Resistant viruses are killed by the immune system first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is the case for combination therapy: less copying, and several locks to pick at once.",
+    "options": [
+     "Right: with far fewer copies made each day, there are far fewer chances for errors.",
+     "The enzyme still makes errors at its usual rate whenever it copies.",
+     "None of these drugs repairs anything.",
+     "The immune system does not pick out viruses by their drug resistance."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many parasites are expected after a third cycle with drug K?",
+   "stimulus": "antifungal-antiviral-s4",
+   "why": {
+    "correct": "Drug K divides the number by 10,000 in each cycle: 1,000 / 10,000 = 0.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000.0,
+      10000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Drug L divides by 100 per cycle. Drug K divides by 10,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug K acts like an artemisinin and leaves the blood within hours of the last dose. Drug L stays for weeks. In the model, both are given for one cycle and then stopped. Why does the pair do better than K alone?",
+   "stimulus": "antifungal-antiviral-s4",
+   "options": [
+    "L makes K stay in the blood for weeks",
+    "K and L have the same target, so the effect doubles",
+    "L alone is faster than K",
+    "K removes most parasites, and L clears those that are left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fast partner lowers the number, and a lasting partner finishes the job.",
+    "options": [
+     "Each drug is cleared at its own speed.",
+     "Partners are chosen because their targets differ.",
+     "L removes 100-fold per cycle, and K removes 10,000-fold.",
+     "Right: 10<sup>7</sup> parasites survive one cycle of K, and L is still there to deal with them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What else does the pair do?",
+   "stimulus": "antifungal-antiviral-s4",
+   "options": [
+    "It turns malaria parasites into bacteria",
+    "It lowers the chance that resistant parasites take over",
+    "It protects against mosquito bites",
+    "It makes both drugs work on viruses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For this reason the World Health Organization recommends artemisinin drugs in combinations for uncomplicated <i>Plasmodium falciparum</i> malaria.",
+    "options": [
+     "A drug does not change what kind of organism the parasite is.",
+     "Right: a parasite that resists K still has to survive L.",
+     "The drugs act on parasites in the blood.",
+     "Neither drug has a target in a virus."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each drug to the step it stops.",
+   "why": {
+    "correct": "Albendazole binds the tubulin of worms far more tightly than ours."
+   },
+   "specific": {
+    "frame": "Oseltamivir stops influenza viruses from ___. An HIV protease inhibitor stops ___. Albendazole stops a worm from ___.",
+    "slots": {
+     "a": {
+      "label": "Oseltamivir",
+      "options": [
+       "leaving the infected cell",
+       "copying their genome",
+       "making ergosterol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a nucleoside analog does.",
+       "2": "Viruses have no sterol making of their own."
+      }
+     },
+     "b": {
+      "label": "Protease inhibitor",
+      "options": [
+       "the cutting of long viral proteins into working parts",
+       "the cutting of viral RNA into genes",
+       "the entry of the virus into the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A protease cuts proteins.",
+       "2": "Other drugs block entry. A protease works late, as new viruses mature."
+      }
+     },
+     "c": {
+      "label": "Albendazole",
+      "options": [
+       "building its microtubules",
+       "building its peptidoglycan",
+       "digesting hemoglobin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Worms are animals and have no cell wall.",
+       "2": "Some malaria drugs act on that process."
+      }
+     }
+    },
+    "model": "Oseltamivir keeps new viruses stuck to the cell, a protease inhibitor leaves viral proteins uncut, and albendazole keeps a worm from building microtubules."
+   }
+  },
+  {
+   "id": "mbi-antifungal-antiviral-18",
+   "unit": "antimicrobial-drugs",
+   "topic": "antifungal-antiviral",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are there fewer drugs against viruses than against bacteria? Select all that apply.",
+   "options": [
+    "Viruses use the ribosomes and much of the machinery of our own cells",
+    "Viruses are too small for a drug to bind to",
+    "Viruses are killed by antibiotics, so other drugs are not needed",
+    "A drug often works on one virus or a small group"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The successful drugs aim at what is truly viral, such as a polymerase, a protease or a surface protein.",
+    "options": [
+     "Right: most of what they need is ours, so few targets belong to the virus.",
+     "Not right: drugs bind to single proteins, and viruses have those.",
+     "Not right: antibiotics have no target in a virus.",
+     "Right: viral enzymes differ a lot, so there is no broad drug like ampicillin."
+    ]
+   }
+  }
+ ]
+}
