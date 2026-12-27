@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "proteasome-s1": {
+   "kind": "quantitative",
+   "title": "Following one protein to its end",
+   "text": "Cells get radioactive amino acids for 5 minutes and then a large excess of unlabeled ones. Protein C is pulled out with an antibody at several times, and its radioactivity is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled protein C left (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "No drug (%)",
+     "Proteasome inhibitor (%)",
+     "Lysosome inhibitor (%)",
+     "Protein C without lysines, no drug (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "20",
+      "50",
+      "96",
+      "51",
+      "97"
+     ],
+     [
+      "40",
+      "25",
+      "91",
+      "24",
+      "95"
+     ],
+     [
+      "60",
+      "12.5",
+      "87",
+      "13",
+      "92"
+     ]
+    ]
+   }
+  },
+  "proteasome-s2": {
+   "kind": "quantitative",
+   "title": "Tagging in a tube",
+   "text": "A protein of 40 kDa is mixed with purified parts. Tagged forms show up on a gel as a ladder above 40 kDa. In a second test, proteasomes are added as well.",
+   "invented": true,
+   "table": {
+    "caption": "Tagging and destruction with purified parts (invented data for practice)",
+    "cols": [
+     "Mix",
+     "Ladder above 40 kDa",
+     "Protein destroyed after proteasomes are added (%)"
+    ],
+    "rows": [
+     [
+      "E1, E2, E3, ubiquitin, ATP",
+      "Long",
+      "90"
+     ],
+     [
+      "Same without E3",
+      "None",
+      "3"
+     ],
+     [
+      "Same without ATP",
+      "None",
+      "2"
+     ],
+     [
+      "Same, ubiquitin whose lysine 48 is changed",
+      "Short",
+      "9"
+     ],
+     [
+      "Same, with ligase E3 for another protein",
+      "None",
+      "3"
+     ]
+    ]
+   }
+  },
+  "proteasome-s3": {
+   "kind": "quantitative",
+   "title": "The first amino acid can seal a protein's fate",
+   "text": "Versions of one enzyme were made in yeast that differ in their first amino acid alone.",
+   "source": "A. Bachmair, D. Finley and A. Varshavsky, 1986; last row after B. Bartel and coworkers, 1990. Values rounded",
+   "table": {
+    "caption": "Half-lives of one enzyme with different first amino acids",
+    "cols": [
+     "First amino acid",
+     "Half-life in yeast"
+    ],
+    "rows": [
+     [
+      "Methionine",
+      "more than 20 hours"
+     ],
+     [
+      "Isoleucine",
+      "about 30 minutes"
+     ],
+     [
+      "Arginine",
+      "about 2 minutes"
+     ],
+     [
+      "Arginine, in cells without the ligase Ubr1",
+      "more than 20 hours"
+     ]
+    ]
+   }
+  },
+  "proteasome-s4": {
+   "kind": "quantitative",
+   "title": "A drug that brings two proteins together",
+   "text": "A two-headed drug binds a target protein with one end and a ubiquitin ligase with the other. Cells are treated for 6 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Target protein after treatment (invented data for practice)",
+    "cols": [
+     "Drug (µM)",
+     "Target protein left (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100"
+     ],
+     [
+      "0.1",
+      "38"
+     ],
+     [
+      "1",
+      "7"
+     ],
+     [
+      "10",
+      "24"
+     ],
+     [
+      "100",
+      "71"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-proteasome-1",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of protein C without a drug, in minutes?",
+   "stimulus": "proteasome-s1",
+   "why": {
+    "correct": "100 to 50 to 25 to 12.5 is three halvings in 60 minutes: 20 minutes each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      60,
+      12.5,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "At 40 minutes a quarter is left. That is two half-lives."
+     },
+     {
+      "value": 60,
+      "why": "That is three half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-2",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which system destroys protein C?",
+   "stimulus": "proteasome-s1",
+   "options": [
+    "The lysosome, because its inhibitor slows the loss",
+    "The proteasome, because its inhibitor stops the loss",
+    "Both of them, each destroying about half",
+    "Neither, because the protein just leaves the cell in time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test each route with its own inhibitor and see which one saves the protein.",
+    "options": [
+     "The values with this inhibitor match those without a drug.",
+     "Right: with it, 87% is left after an hour instead of 12.5%.",
+     "Then each inhibitor would save a part. One of them does nothing.",
+     "Then a proteasome inhibitor would not keep it."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-3",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are unlabeled amino acids added after 5 minutes?",
+   "stimulus": "proteasome-s1",
+   "options": [
+    "To make the cells produce protein C faster",
+    "To wash the radioactive protein out of the cells",
+    "To slow the proteasome down while samples are taken",
+    "To make sure that no more labeled protein is made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pulse marks one group of molecules. The chase lets you watch that group and no other.",
+    "options": [
+     "The amount made does not matter here. The label does.",
+     "It stays in the cells until it is destroyed.",
+     "Amino acids do not block the proteasome.",
+     "Right: from then on, new protein is unlabeled, so a falling signal shows loss alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-4",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last column suggest?",
+   "stimulus": "proteasome-s1",
+   "options": [
+    "Protein C is tagged on its lysines before it is destroyed",
+    "Protein C needs its lysines in order to be made on the ribosome",
+    "Protein C without lysines is destroyed in the lysosome",
+    "The proteasome cuts right after each lysine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A control is still needed: the changed protein should fold and work as usual.",
+    "options": [
+     "Right: ubiquitin is usually joined to lysine side chains. Without them the tag has nowhere to go.",
+     "It was made and labeled as usual.",
+     "It is hardly destroyed at all.",
+     "It cuts at several kinds of places, and it does not get to see an untagged protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-5",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each ubiquitin adds about 8.5 kDa. How heavy is the protein with a chain of four ubiquitins, in kDa?",
+   "stimulus": "proteasome-s2",
+   "why": {
+    "correct": "$40 + 4 \\times 8.5 = 74$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        8.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "That is the chain alone. Add the protein."
+     },
+     {
+      "value": 48.5,
+      "why": "That is with a single ubiquitin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-6",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show about E3?",
+   "stimulus": "proteasome-s2",
+   "options": [
+    "Any E3 can tag any protein if there is enough ATP",
+    "E3 is needed to hand the ubiquitin on to E1",
+    "E3 decides which protein is tagged",
+    "E3 cuts the protein into short pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two E1 enzymes in humans, a few dozen E2s and about 600 E3s. The choice lies with the many.",
+    "options": [
+     "This E3 does not tag the protein, although ATP is there.",
+     "E1 is the first enzyme and gets its ubiquitin with the help of ATP.",
+     "Right: the right E3 gives a long ladder, and the E3 for another protein gives none.",
+     "Without proteasomes the protein is not cut."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-7",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ubiquitin with a changed lysine 48 is still joined to the protein, but the protein is hardly destroyed. Why?",
+   "stimulus": "proteasome-s2",
+   "options": [
+    "The changed ubiquitin blocks the proteasome",
+    "The changed ubiquitin does not fit any lysine of the protein",
+    "The changed ubiquitin falls off within seconds",
+    "The next ubiquitin is usually joined to lysine 48"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One ubiquitin is rarely enough. The type and the length of the chain carry the message.",
+    "options": [
+     "Nothing here shows a block. There is a simpler reason.",
+     "A short ladder shows that it is joined.",
+     "Then no ladder would be seen at all.",
+     "Right: without it no long chain of the needed kind forms, and the proteasome binds such chains best."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-8",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mix with a complete ladder is made, and then all ATP is removed before proteasomes are added. What do you expect?",
+   "stimulus": "proteasome-s2",
+   "options": [
+    "Little destruction, because the proteasome itself needs ATP",
+    "Full destruction, because the tag is already in place",
+    "Full destruction, because cutting peptide bonds releases energy",
+    "No ladder, because the ubiquitin falls off without ATP"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "ATP is used twice: by E1 at the start of the tagging and by the cap of the proteasome.",
+    "options": [
+     "Right: its cap uses ATP to unfold the protein and to feed it into the barrel.",
+     "The tag gets the protein to the proteasome. Unfolding and feeding still cost energy.",
+     "It does, but a folded protein does not fit through the narrow entrance.",
+     "The bond is stable. It takes an enzyme to cut it."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-9",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "proteasome-s3",
+   "options": [
+    "It shows that arginine makes the enzyme fold badly",
+    "It shows that Ubr1 reads the first amino acid as a signal",
+    "It shows that Ubr1 is the proteasome of yeast",
+    "It shows that yeast cells can live and grow without any arginine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A degron is a signal that one ligase can read. Take the ligase away, and the signal means nothing.",
+    "options": [
+     "The enzyme is stable in these cells, so its fold is not the reason.",
+     "Right: without this ligase the arginine has no effect. The signal needs its reader.",
+     "Ubr1 is one ligase of many. Other proteins are still destroyed.",
+     "The cells have arginine. They lack a ligase."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-10",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the enzyme that begins with isoleucine is left 2 hours after its making is stopped?",
+   "stimulus": "proteasome-s3",
+   "why": {
+    "correct": "Two hours is 4 half-lives of 30 minutes: $\\left(\\frac{1}{2}\\right)^4 = 6.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after two half-lives, or one hour."
+     },
+     {
+      "value": 0,
+      "why": "Half of what is left goes each time. After 2 hours some remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-11",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it important that the versions differ in one amino acid alone?",
+   "stimulus": "proteasome-s3",
+   "options": [
+    "So that they can be translated from the same copy of the mRNA",
+    "So that the proteasome can hold them at the same time",
+    "So that a difference in half-life has one possible cause",
+    "So that the enzyme loses its activity in each of the versions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing, and the result has one explanation.",
+    "options": [
+     "Each version has an mRNA of its own.",
+     "The versions are tested in separate cultures.",
+     "Right: size, fold and the rest of the sequence are the same.",
+     "They all kept their activity, which made them easy to measure."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-12",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the drug work less well at 100 µM than at 1 µM?",
+   "stimulus": "proteasome-s4",
+   "options": [
+    "The cells pump the drug out faster than it gets in",
+    "The proteasome is full and stops taking in proteins",
+    "The cells have made a target protein that resists the drug",
+    "Each protein is covered by a drug molecule of its own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The drug works as a bridge. A bridge needs both ends to share one molecule.",
+    "options": [
+     "That would lower the effect at each dose, not turn it around.",
+     "At 1 µM more protein is destroyed, and the proteasome keeps up.",
+     "Six hours is far too short for that, and the lower dose still works.",
+     "Right: with too much drug, the target holds one molecule and the ligase another, so few drugs join the two."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-13",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which control shows that the loss of the target depends on the ligase?",
+   "stimulus": "proteasome-s4",
+   "options": [
+    "A drug that binds the target but not the ligase",
+    "A drug that binds neither of the two proteins",
+    "The same drug for a longer or a shorter time",
+    "The same drug in cells that lack the target"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Break one arm of the bridge and leave the other in place.",
+    "options": [
+     "Right: it still grips the target, so any loss that remains is not due to the ligase.",
+     "It would do nothing, but it would not say which half matters.",
+     "Time changes the amount of loss. It does not test the ligase.",
+     "There would be no target to measure."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-14",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An older kind of drug blocks the active site of the target. What can the two-headed drug do that the older kind cannot?",
+   "stimulus": "proteasome-s4",
+   "options": [
+    "Work without binding to the target protein",
+    "Remove the target, then act again on the next copy",
+    "Lower the amount of mRNA for the target protein",
+    "Work in cells that have no proteasomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It also takes away jobs of the target that have nothing to do with its active site.",
+    "options": [
+     "It has to bind the target in order to bring the ligase.",
+     "Right: the drug is set free when the target is destroyed. One molecule can remove many.",
+     "It acts on the protein. The mRNA is untouched.",
+     "Without proteasomes the tagged target would stay."
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-15",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the tagging enzymes.",
+   "why": {
+    "correct": "A relay: E1 to E2, then with the help of E3 to the target."
+   },
+   "specific": {
+    "frame": "E1 uses ___ to activate ubiquitin and hands it to ___. E3 brings this enzyme together with ___.",
+    "slots": {
+     "a": {
+      "label": "Energy",
+      "options": [
+       "ATP",
+       "light"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No light is involved in this reaction."
+      }
+     },
+     "b": {
+      "label": "Next",
+      "options": [
+       "E2",
+       "the proteasome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The proteasome comes last, after the chain has been built."
+      }
+     },
+     "c": {
+      "label": "Together with",
+      "options": [
+       "the protein to be tagged",
+       "the ribosome that made it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The protein may have been finished long ago."
+      }
+     }
+    },
+    "model": "E1 uses ATP to activate ubiquitin and hands it to E2. E3 brings this enzyme together with the protein to be tagged."
+   }
+  },
+  {
+   "id": "cel-proteasome-16",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell makes 200 copies of a protein per minute. Its half-life falls from 60 minutes to 10 minutes, and the making stays the same. How many copies does the cell hold at the new steady level?",
+   "why": {
+    "correct": "$N = \\frac{200 \\times 10}{0.693} = 2{,}900$ copies, one sixth of the 17,300 before."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        10
+       ]
+      },
+      0.693147
+     ]
+    },
+    "prob": false,
+    "tol": 40,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          60
+         ]
+        },
+        0.693147
+       ]
+      },
+      "why": "That is the level before the change, with a half-life of 60 minutes."
+     },
+     {
+      "value": 2000,
+      "why": "That leaves out the factor 0.693."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-proteasome-17",
+   "unit": "translation-proteins",
+   "topic": "proteasome",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells are treated with a proteasome inhibitor for 4 hours. Which changes do you expect? Select all that apply.",
+   "options": [
+    "Proteins that carry ubiquitin chains build up",
+    "Long-lived proteins rise the most in percent",
+    "The making of chaperones goes up",
+    "Transcription in the nucleus stops at once"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Block the exit, and see what collects in front of it.",
+    "options": [
+     "Right: tagging goes on, but the last step is blocked.",
+     "Not right: a protein that is hardly destroyed gains little. Short-lived ones rise the most.",
+     "Right: proteins that should have been destroyed pile up, some of them misfolded, and that triggers the heat shock response.",
+     "Not right: the drug blocks the proteasome. It does not block RNA polymerases."
+    ]
+   }
+  }
+ ]
+}

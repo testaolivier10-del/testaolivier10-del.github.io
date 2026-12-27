@@ -1,0 +1,54 @@
+<p>In the 1970s it was known that cells need energy to break down their own proteins. That was strange. Cutting peptide bonds releases energy, and the enzymes of the stomach do it without ATP. Aaron Ciechanover, Avram Hershko and Irwin Rose took an extract of young red blood cells apart to find out where the ATP goes. They found a small protein that is joined to others before those are destroyed. It turned out to be <b>ubiquitin</b>. The ATP pays for choosing.</p>
+
+<h2>Putting on the tag</h2>
+<p>Three kinds of enzymes work as a relay. <b>E1</b> activates ubiquitin with ATP. <b>E2</b> takes it over. <b>E3</b>, the <b>ubiquitin ligase</b>, holds E2 and the target side by side, so that ubiquitin is joined to a lysine of the target. More ubiquitins follow, each joined to lysine 48 of the one before. A <b>polyubiquitin chain</b> of about four or more is a strong signal for destruction.</p>
+<figure id="fig-tagging" data-fig="proteasome-tagging"><figcaption>U stands for ubiquitin. Humans have about 600 kinds of E3, so each can look after a few targets.</figcaption></figure>
+<p>What the E3 recognizes is called a <b>degron</b>. It can be a short sequence, a phosphate that was added by a kinase, or a patch that shows only when the protein is misfolded. That is how a cell can destroy one protein on command and spare the rest.</p>
+<p>Not each ubiquitin means death. A single one, or a chain linked at lysine 63, often changes where a protein goes or what it binds.</p>
+
+<h2>The proteasome</h2>
+<p>The <b>proteasome</b> is a barrel of four rings with a cap at one or both ends. The cutting sites are <i>inside</i>, where folded proteins cannot reach them. The cap holds the ubiquitin chain, pulls the protein apart with ATP and feeds it in. Ubiquitin is cut off and used again. What comes out are peptides of about 3 to 25 amino acids, which other enzymes cut into single amino acids.</p>
+<figure id="fig-barrel" data-fig="proteasome-barrel"><figcaption>A protein has to be unfolded to get in. This keeps the cutters away from everything that is not tagged.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Proteasome</th><th>Lysosome</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>Cytosol and nucleus</td><td>An organelle with an acid inside</td></tr>
+<tr><th>Takes</th><td>Single proteins that carry a tag</td><td>Material from outside, membrane proteins, whole parts of the cell</td></tr>
+<tr><th>Blocked by</th><td>MG132, bortezomib</td><td>Drugs that raise its pH</td></tr>
+</tbody>
+</table>
+
+<h2>Measuring how long a protein lasts</h2>
+<p>The level of a protein does not tell you how fast it is replaced. A <b>pulse-chase</b> does. Label for a few minutes (the pulse), flood the cells with unlabeled amino acids (the chase), and pull out the protein at several times.</p>
+<div class="worked">
+<p><b>Worked problem: read a pulse-chase.</b> Labeled protein F falls to 71% after 15 minutes, 50% after 30 and 25% after 60. With MG132 it is still at 94% after 60 minutes. What is the half-life, how much is left after 2 hours, and how is F destroyed?</p>
+<p><b>1. Half-life:</b> 50% at 30 minutes and 25% at 60. So 30 minutes.</p>
+<p><b>2. After 2 hours:</b> 4 half-lives, $\frac{1}{16} = 6\%$.</p>
+<p><b>3. Route:</b> a proteasome inhibitor saves it, so the proteasome does it.</p>
+<p><b>4. Missing control:</b> cells with the liquid that MG132 was dissolved in, but without MG132. Its curve should match the one without a drug.</p>
+</div>
+<p>A quicker way is to block translation with cycloheximide and measure what is left. But that stops <i>all</i> new proteins, and if the E3 itself is short-lived, the result can mislead. Pulse-chase disturbs the cell less.</p>
+
+<h2>Why short lives pay off</h2>
+<div class="worked">
+<p><b>Worked problem: how fast can a level rise?</b> Protein S is made at 500 copies per minute and has a half-life of 7 minutes. Then a signal stops its destruction, and its half-life becomes 70 minutes. By how much does the level rise in the end?</p>
+<p><b>1. Before:</b> $\frac{500 \times 7}{0.693} = 5{,}050$ copies.</p>
+<p><b>2. After:</b> $\frac{500 \times 70}{0.693} = 50{,}500$ copies.</p>
+<p><b>3. So</b> the level rises tenfold with no change in transcription or translation.</p>
+<p><b>4. And how soon?</b> With almost no loss, 500 new copies are added each minute. After 10 minutes the level has about doubled. The cell did not have to wait for a gene to be copied.</p>
+</div>
+<p>The cost is steady: the cell makes and destroys S all day long, to be ready when the signal comes. Many proteins that control growth and stress responses work this way.</p>
+
+<h2>Drugs that use the system</h2>
+<ul>
+<li><b>Blocking it.</b> Bortezomib blocks a cutting site of the proteasome. It was approved in the United States in 2003 for multiple myeloma. Myeloma cells make huge amounts of antibody, so they depend heavily on getting rid of faulty protein.</li>
+<li><b>Steering it.</b> Lenalidomide, another myeloma drug, sticks to an E3 and gives it new targets. Newer two-headed drugs hold an E3 with one end and a chosen protein with the other.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up E1, E2 and E3.</b> The number of kinds goes up from E1 to E3, and so does the choosiness.</li>
+<li><b>Thinking that the proteasome looks for damage.</b> It looks for the tag. The E3s look for damage.</li>
+<li><b>Reading a high level as fast making.</b> It may be slow loss.</li>
+<li><b>Expecting ATP from protein breakdown by the proteasome.</b> It costs ATP.</li>
+</ul>

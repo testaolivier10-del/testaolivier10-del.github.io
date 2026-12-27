@@ -1,0 +1,75 @@
+{
+ "topic": "proteasome",
+ "hook": "Your cells destroy many of their own proteins on purpose, some just minutes after making them. It costs energy each time. In return, a cell can get rid of one protein within minutes and leave the ten thousand others alone.",
+ "prereq": [
+  {
+   "q": "What does the half-life of an mRNA tell you?",
+   "options": [
+    "How long it takes for half of the copies to be lost",
+    "How long it takes to make one copy",
+    "How long its poly(A) tail is"
+   ],
+   "correct": 0,
+   "why": "Proteins have half-lives too, and the same math works.",
+   "review": "rna-export-decay"
+  },
+  {
+   "q": "What do chaperones use ATP for?",
+   "options": [
+    "Mainly to change shape and let go of a chain",
+    "To join amino acids",
+    "To cut damaged proteins"
+   ],
+   "correct": 0,
+   "why": "The cap of the proteasome also uses ATP to handle chains.",
+   "review": "chaperones-quality"
+  }
+ ],
+ "figure": {
+  "figure": "proteasome-tagging",
+  "caption": "E3 is the enzyme that makes the choice."
+ },
+ "chain": [
+  {
+   "cause": "E1 uses ATP to activate ubiquitin",
+   "effect": "ubiquitin is passed on to E2"
+  },
+  {
+   "cause": "An E3 recognizes a degron on a protein",
+   "effect": "ubiquitin is joined to one of its lysines"
+  },
+  {
+   "cause": "More ubiquitins are added at lysine 48",
+   "effect": "a chain forms that the proteasome can hold"
+  },
+  {
+   "cause": "The cap unfolds the protein with ATP",
+   "effect": "the chain is fed into the barrel"
+  },
+  {
+   "cause": "The barrel cuts it into short peptides",
+   "effect": "ubiquitin is taken off and used again"
+  }
+ ],
+ "ideas": [
+  "Level at steady state = rate of making × half-life / 0.693, for proteins as for mRNA.",
+  "<b>Pulse-chase:</b> label for a short time, then follow that group alone.",
+  "<b>Inhibitor test:</b> if a proteasome inhibitor saves the protein, the proteasome destroys it.",
+  "Many E3s, few E1s: the choice of target lies with E3 and the degron."
+ ],
+ "misconception": {
+  "wrong": "Destroying a protein releases energy, so the cell gets ATP out of it.",
+  "right": "Cutting the bonds does release energy, but none of it is caught as ATP. The cell spends ATP to tag, unfold and feed the protein in. It pays for control."
+ },
+ "check": [
+  "cel-proteasome-1",
+  "cel-proteasome-2",
+  "cel-proteasome-3",
+  "cel-proteasome-5",
+  "cel-proteasome-6",
+  "cel-proteasome-9",
+  "cel-proteasome-12",
+  "cel-proteasome-16"
+ ],
+ "summary": "Cells mark proteins for destruction with chains of ubiquitin. E1 and E2 carry the ubiquitin, and one of about 600 E3 ligases picks the target by its degron. The proteasome holds the chain, unfolds the protein with ATP and cuts it into peptides. Pulse-chase and inhibitors show which proteins go this way, and drugs can now send chosen proteins there."
+}
