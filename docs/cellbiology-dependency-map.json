@@ -1358,9 +1358,7 @@
   {
    "id": "linker-dna",
    "term": "linker DNA",
-   "aliases": [
-    "linker"
-   ],
+   "aliases": [],
    "taughtIn": "nucleosomes",
    "dependsOn": [
     "nucleosome"
@@ -1443,17 +1441,6 @@
    "term": "position effect",
    "aliases": [
     "position effect variegation"
-   ],
-   "taughtIn": "chromatin-states",
-   "dependsOn": [
-    "heterochromatin"
-   ]
-  },
-  {
-   "id": "x-inactivation",
-   "term": "X inactivation",
-   "aliases": [
-    "X chromosome inactivation"
    ],
    "taughtIn": "chromatin-states",
    "dependsOn": [
@@ -1809,8 +1796,7 @@
    "term": "mispair",
    "aliases": [
     "mispaired",
-    "mismatched base",
-    "mismatch"
+    "mismatched base"
    ],
    "taughtIn": "replication-fidelity",
    "dependsOn": [
@@ -4430,6 +4416,788 @@
    "taughtIn": "er-quality-control",
    "dependsOn": [
     "n-linked-glycosylation"
+   ]
+  },
+  {
+   "id": "actin-filament",
+   "term": "actin filament",
+   "aliases": [
+    "F-actin"
+   ],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": []
+  },
+  {
+   "id": "plus-end",
+   "term": "plus end",
+   "aliases": [
+    "barbed end"
+   ],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "minus-end",
+   "term": "minus end",
+   "aliases": [
+    "pointed end"
+   ],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "nucleation",
+   "term": "nucleation",
+   "aliases": [],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "critical-concentration",
+   "term": "critical concentration",
+   "aliases": [],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "treadmilling",
+   "term": "treadmilling",
+   "aliases": [],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "plus-end",
+    "minus-end",
+    "critical-concentration"
+   ]
+  },
+  {
+   "id": "phalloidin",
+   "term": "phalloidin",
+   "aliases": [],
+   "taughtIn": "actin-dynamics",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "microtubule",
+   "term": "microtubule",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": []
+  },
+  {
+   "id": "tubulin",
+   "term": "tubulin",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "microtubule"
+   ]
+  },
+  {
+   "id": "dynamic-instability",
+   "term": "dynamic instability",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "microtubule",
+    "tubulin"
+   ]
+  },
+  {
+   "id": "microtubule-catastrophe",
+   "term": "catastrophe",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "dynamic-instability"
+   ]
+  },
+  {
+   "id": "microtubule-rescue",
+   "term": "microtubule rescue",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "dynamic-instability"
+   ]
+  },
+  {
+   "id": "gtp-cap",
+   "term": "GTP cap",
+   "aliases": [],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "tubulin"
+   ]
+  },
+  {
+   "id": "centrosome",
+   "term": "centrosome",
+   "aliases": [
+    "microtubule-organizing center"
+   ],
+   "taughtIn": "microtubule-dynamics",
+   "dependsOn": [
+    "microtubule",
+    "nucleation"
+   ]
+  },
+  {
+   "id": "intermediate-filament",
+   "term": "intermediate filament",
+   "aliases": [],
+   "taughtIn": "intermediate-filaments",
+   "dependsOn": []
+  },
+  {
+   "id": "keratin",
+   "term": "keratin",
+   "aliases": [],
+   "taughtIn": "intermediate-filaments",
+   "dependsOn": [
+    "intermediate-filament"
+   ]
+  },
+  {
+   "id": "vimentin",
+   "term": "vimentin",
+   "aliases": [],
+   "taughtIn": "intermediate-filaments",
+   "dependsOn": [
+    "intermediate-filament"
+   ]
+  },
+  {
+   "id": "lamin",
+   "term": "lamin",
+   "aliases": [],
+   "taughtIn": "intermediate-filaments",
+   "dependsOn": [
+    "intermediate-filament"
+   ]
+  },
+  {
+   "id": "neurofilament",
+   "term": "neurofilament",
+   "aliases": [],
+   "taughtIn": "intermediate-filaments",
+   "dependsOn": [
+    "intermediate-filament"
+   ]
+  },
+  {
+   "id": "motor-protein",
+   "term": "motor protein",
+   "aliases": [],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "actin-filament",
+    "microtubule"
+   ]
+  },
+  {
+   "id": "myosin",
+   "term": "myosin",
+   "aliases": [],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "motor-protein"
+   ]
+  },
+  {
+   "id": "kinesin",
+   "term": "kinesin",
+   "aliases": [],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "motor-protein",
+    "plus-end"
+   ]
+  },
+  {
+   "id": "dynein",
+   "term": "dynein",
+   "aliases": [],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "motor-protein",
+    "minus-end"
+   ]
+  },
+  {
+   "id": "processivity-motor",
+   "term": "processive motor",
+   "aliases": [
+    "processive motors"
+   ],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "motor-protein"
+   ]
+  },
+  {
+   "id": "gliding-assay",
+   "term": "gliding assay",
+   "aliases": [],
+   "taughtIn": "motor-proteins",
+   "dependsOn": [
+    "motor-protein"
+   ]
+  },
+  {
+   "id": "lamellipodium",
+   "term": "lamellipodium",
+   "aliases": [
+    "lamellipodia"
+   ],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "filopodium",
+   "term": "filopodium",
+   "aliases": [
+    "filopodia"
+   ],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "arp23-complex",
+   "term": "Arp2/3 complex",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "nucleation"
+   ]
+  },
+  {
+   "id": "focal-adhesion",
+   "term": "focal adhesion",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "actin-filament"
+   ]
+  },
+  {
+   "id": "integrin",
+   "term": "integrin",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "focal-adhesion"
+   ]
+  },
+  {
+   "id": "stress-fiber",
+   "term": "stress fiber",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": [
+    "myosin"
+   ]
+  },
+  {
+   "id": "rho-family",
+   "term": "Rho family",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": []
+  },
+  {
+   "id": "chemotaxis",
+   "term": "chemotaxis",
+   "aliases": [],
+   "taughtIn": "cell-migration",
+   "dependsOn": []
+  },
+  {
+   "id": "cilium",
+   "term": "cilium",
+   "aliases": [
+    "cilia"
+   ],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "microtubule"
+   ]
+  },
+  {
+   "id": "flagellum",
+   "term": "flagellum",
+   "aliases": [
+    "flagella"
+   ],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "cilium"
+   ]
+  },
+  {
+   "id": "axoneme",
+   "term": "axoneme",
+   "aliases": [],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "cilium"
+   ]
+  },
+  {
+   "id": "axonemal-dynein",
+   "term": "axonemal dynein",
+   "aliases": [],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "axoneme",
+    "dynein"
+   ]
+  },
+  {
+   "id": "basal-body",
+   "term": "basal body",
+   "aliases": [
+    "basal bodies"
+   ],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "cilium",
+    "centrosome"
+   ]
+  },
+  {
+   "id": "primary-cilium",
+   "term": "primary cilium",
+   "aliases": [
+    "primary cilia"
+   ],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "cilium"
+   ]
+  },
+  {
+   "id": "intraflagellar-transport",
+   "term": "intraflagellar transport",
+   "aliases": [
+    "IFT"
+   ],
+   "taughtIn": "cilia-flagella",
+   "dependsOn": [
+    "cilium",
+    "kinesin",
+    "dynein"
+   ]
+  },
+  {
+   "id": "signal-transduction",
+   "term": "signal transduction",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "paracrine",
+   "term": "paracrine",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "endocrine",
+   "term": "endocrine",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "autocrine",
+   "term": "autocrine",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "nuclear-receptor",
+   "term": "nuclear receptor",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "second-messenger",
+   "term": "second messenger",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "signal-amplification",
+   "term": "signal amplification",
+   "aliases": [],
+   "taughtIn": "signaling-basics",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "specific-binding",
+   "term": "specific binding",
+   "aliases": [
+    "nonspecific binding"
+   ],
+   "taughtIn": "signaling-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "gpcr",
+   "term": "G protein-coupled receptor",
+   "aliases": [
+    "GPCR"
+   ],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": []
+  },
+  {
+   "id": "heterotrimeric-g-protein",
+   "term": "heterotrimeric G protein",
+   "aliases": [],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "gpcr"
+   ]
+  },
+  {
+   "id": "adenylyl-cyclase",
+   "term": "adenylyl cyclase",
+   "aliases": [],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "protein-kinase-a",
+   "term": "protein kinase A",
+   "aliases": [
+    "PKA"
+   ],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "adenylyl-cyclase"
+   ]
+  },
+  {
+   "id": "phospholipase-c",
+   "term": "phospholipase C",
+   "aliases": [
+    "PLC"
+   ],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "heterotrimeric-g-protein"
+   ]
+  },
+  {
+   "id": "ip3",
+   "term": "IP₃",
+   "aliases": [
+    "IP3",
+    "inositol trisphosphate"
+   ],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "phospholipase-c",
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "arrestin",
+   "term": "arrestin",
+   "aliases": [],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "gpcr"
+   ]
+  },
+  {
+   "id": "forskolin",
+   "term": "forskolin",
+   "aliases": [],
+   "taughtIn": "gpcr-signaling",
+   "dependsOn": [
+    "adenylyl-cyclase"
+   ]
+  },
+  {
+   "id": "receptor-tyrosine-kinase",
+   "term": "receptor tyrosine kinase",
+   "aliases": [
+    "RTK"
+   ],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": []
+  },
+  {
+   "id": "sh2-domain",
+   "term": "SH2 domain",
+   "aliases": [],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": [
+    "receptor-tyrosine-kinase"
+   ]
+  },
+  {
+   "id": "ras",
+   "term": "Ras",
+   "aliases": [],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": [
+    "receptor-tyrosine-kinase"
+   ]
+  },
+  {
+   "id": "map-kinase-cascade",
+   "term": "MAP kinase cascade",
+   "aliases": [
+    "MAP kinase",
+    "MAPK"
+   ],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": [
+    "ras"
+   ]
+  },
+  {
+   "id": "erk",
+   "term": "ERK",
+   "aliases": [],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": [
+    "map-kinase-cascade"
+   ]
+  },
+  {
+   "id": "dominant-negative",
+   "term": "dominant negative",
+   "aliases": [
+    "dominant-negative"
+   ],
+   "taughtIn": "rtk-ras-mapk",
+   "dependsOn": []
+  },
+  {
+   "id": "pi3k",
+   "term": "PI3K",
+   "aliases": [
+    "PI 3-kinase"
+   ],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "receptor-tyrosine-kinase"
+   ]
+  },
+  {
+   "id": "pip3",
+   "term": "PIP₃",
+   "aliases": [
+    "PIP3"
+   ],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "pi3k"
+   ]
+  },
+  {
+   "id": "ph-domain",
+   "term": "PH domain",
+   "aliases": [],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "pip3"
+   ]
+  },
+  {
+   "id": "pten",
+   "term": "PTEN",
+   "aliases": [],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "pip3"
+   ]
+  },
+  {
+   "id": "akt",
+   "term": "Akt",
+   "aliases": [
+    "protein kinase B"
+   ],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "pip3",
+    "ph-domain"
+   ]
+  },
+  {
+   "id": "mtorc1",
+   "term": "mTORC1",
+   "aliases": [
+    "mTOR"
+   ],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "akt"
+   ]
+  },
+  {
+   "id": "tsc-complex",
+   "term": "TSC complex",
+   "aliases": [],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "mtorc1",
+    "akt"
+   ]
+  },
+  {
+   "id": "rapamycin",
+   "term": "rapamycin",
+   "aliases": [],
+   "taughtIn": "pi3k-akt",
+   "dependsOn": [
+    "mtorc1"
+   ]
+  },
+  {
+   "id": "wnt",
+   "term": "Wnt",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": []
+  },
+  {
+   "id": "beta-catenin",
+   "term": "β-catenin",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": [
+    "wnt"
+   ]
+  },
+  {
+   "id": "destruction-complex",
+   "term": "destruction complex",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": [
+    "beta-catenin"
+   ]
+  },
+  {
+   "id": "notch",
+   "term": "Notch",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": []
+  },
+  {
+   "id": "gamma-secretase",
+   "term": "γ-secretase",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": [
+    "notch"
+   ]
+  },
+  {
+   "id": "hedgehog",
+   "term": "Hedgehog",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": []
+  },
+  {
+   "id": "patched",
+   "term": "Patched",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": [
+    "hedgehog"
+   ]
+  },
+  {
+   "id": "smoothened",
+   "term": "Smoothened",
+   "aliases": [],
+   "taughtIn": "developmental-pathways",
+   "dependsOn": [
+    "hedgehog",
+    "patched"
+   ]
+  },
+  {
+   "id": "epistasis",
+   "term": "epistasis",
+   "aliases": [
+    "epistatic"
+   ],
+   "taughtIn": "pathway-epistasis",
+   "dependsOn": []
+  },
+  {
+   "id": "loss-of-function",
+   "term": "loss-of-function mutation",
+   "aliases": [
+    "loss of function",
+    "loss-of-function"
+   ],
+   "taughtIn": "pathway-epistasis",
+   "dependsOn": []
+  },
+  {
+   "id": "gain-of-function",
+   "term": "gain-of-function mutation",
+   "aliases": [
+    "gain of function",
+    "gain-of-function"
+   ],
+   "taughtIn": "pathway-epistasis",
+   "dependsOn": []
+  },
+  {
+   "id": "double-mutant",
+   "term": "double mutant",
+   "aliases": [],
+   "taughtIn": "pathway-epistasis",
+   "dependsOn": [
+    "epistasis"
+   ]
+  },
+  {
+   "id": "negative-regulator",
+   "term": "negative regulator",
+   "aliases": [],
+   "taughtIn": "pathway-epistasis",
+   "dependsOn": [
+    "epistasis"
    ]
   },
   {
