@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "endospores-s1": {
+   "kind": "quantitative",
+   "title": "Boiling a soup",
+   "text": "Two species are counted in a soup, which is then held at 100 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Living cells during boiling (invented data for practice)",
+    "cols": [
+     "Minutes at 100 °C",
+     "<i>Pseudomonas</i> (per mL)",
+     "<i>Bacillus</i> (per mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>7</sup>",
+      "1.0 × 10<sup>7</sup>"
+     ],
+     [
+      "5",
+      "1.0 × 10<sup>2</sup>",
+      "2.0 × 10<sup>5</sup>"
+     ],
+     [
+      "15",
+      "0",
+      "2.0 × 10<sup>5</sup>"
+     ],
+     [
+      "60",
+      "0",
+      "1.9 × 10<sup>5</sup>"
+     ]
+    ]
+   }
+  },
+  "endospores-s2": {
+   "kind": "quantitative",
+   "title": "What makes a spore tough",
+   "text": "Four mutants of a spore-forming species are compared with their parent. Each number is the time at 90 °C that leaves one tenth of the spores alive.",
+   "invented": true,
+   "table": {
+    "caption": "Heat resistance of spores (invented data for practice)",
+    "cols": [
+     "Strain",
+     "What it lacks",
+     "Time for a tenfold loss (min)"
+    ],
+    "rows": [
+     [
+      "Parent",
+      "nothing",
+      "30"
+     ],
+     [
+      "Mutant A",
+      "dipicolinic acid",
+      "3"
+     ],
+     [
+      "Mutant B",
+      "the small proteins that coat the DNA",
+      "5"
+     ],
+     [
+      "Mutant C",
+      "the outer coat",
+      "28"
+     ],
+     [
+      "Mutant D",
+      "nothing (parent grown at 20 °C)",
+      "11"
+     ]
+    ]
+   }
+  },
+  "endospores-s3": {
+   "kind": "quantitative",
+   "title": "Who makes spores?",
+   "text": "Four species from a hospital are heated to 80 °C for 10 minutes, and then put on fresh plates.",
+   "invented": true,
+   "table": {
+    "caption": "Growth after a heat step (invented data for practice)",
+    "cols": [
+     "Species",
+     "Gram stain",
+     "Growth after the heating"
+    ],
+    "rows": [
+     [
+      "W",
+      "positive rods",
+      "Heavy"
+     ],
+     [
+      "X",
+      "positive cocci in clusters",
+      "None"
+     ],
+     [
+      "Y",
+      "negative rods",
+      "None"
+     ],
+     [
+      "Z",
+      "positive rods",
+      "None"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-endospores-1",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an endospore?",
+   "options": [
+    "A seed that grows into many new bacteria",
+    "A spore that a mold releases into the air",
+    "A dormant body built inside one cell",
+    "A thick capsule around a growing cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One cell in, one cell out, much later.",
+    "options": [
+     "One spore gives one cell. It is not a way of multiplying.",
+     "A mold sheds a different kind of spore, and a mold is not a bacterium.",
+     "Right: one cell builds one spore inside itself and then breaks open.",
+     "A capsule is a soft outer coat on a living, growing cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-2",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the <i>Bacillus</i> count survives 60 minutes of boiling?",
+   "stimulus": "endospores-s1",
+   "why": {
+    "correct": "$\\frac{1.9 \\times 10^5}{1.0 \\times 10^7} = 1.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      190000.0,
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 98,
+      "why": "That is the percent that was killed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-3",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the shape of the <i>Bacillus</i> curve?",
+   "stimulus": "endospores-s1",
+   "options": [
+    "Its cells slowly get used to the heat",
+    "About 2% were spores from the start",
+    "Its cells build spores during the boiling",
+    "Heat makes <i>Bacillus</i> cells multiply"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A curve that drops and then flattens points to two populations, one sensitive and one not.",
+    "options": [
+     "Then the count would keep falling, slowly.",
+     "Right: the growing cells died in the first minutes and the spores did not die at all.",
+     "Building a spore takes hours, and a boiling cell cannot do it.",
+     "The count fell by a factor of 50 and then stayed flat."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-4",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The soup is boiled for 15 minutes, cooled and left at room temperature overnight. What do you expect in the morning?",
+   "stimulus": "endospores-s1",
+   "options": [
+    "It is sterile, since boiling killed everything",
+    "<i>Pseudomonas</i> alone grows back",
+    "Both species grow back to their first numbers",
+    "<i>Bacillus</i> grows back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Boiling leaves spores alive. That is why canning uses a pressure vessel at 121 °C, which later chapters cover.",
+    "options": [
+     "The table shows 2.0 × 10<sup>5</sup> <i>Bacillus</i> per mL after 15 minutes.",
+     "Its count was zero, and it makes no spores.",
+     "<i>Pseudomonas</i> was wiped out.",
+     "Right: the spores wake in warm soup with food and multiply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-5",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The surviving spores wake and double every 25 minutes. How many hours until they reach 1.0 × 10<sup>8</sup> per mL? Start from 2.0 × 10<sup>5</sup>.",
+   "stimulus": "endospores-s1",
+   "why": {
+    "correct": "The count must rise 500 times, which is $\\frac{\\log 500}{\\log 2} = 8.97$ doublings. At 25 minutes each that is 224 minutes, or 3.7 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        25,
+        {
+         "fn": "generations",
+         "args": [
+          200000.0,
+          100000000.0
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "generations",
+       "args": [
+        200000.0,
+        100000000.0
+       ]
+      },
+      "why": "That is the number of doublings. Multiply by 25 minutes and change to hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-6",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two features matter most for surviving heat?",
+   "stimulus": "endospores-s2",
+   "options": [
+    "Dipicolinic acid and the DNA proteins",
+    "The outer coat and dipicolinic acid",
+    "The outer coat alone",
+    "The growth temperature alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The coat is a shield against chemicals and enzymes, and heat is another matter.",
+    "options": [
+     "Right: losing either one cuts the time from 30 minutes to 5 or less.",
+     "Without the outer coat the time is 28 minutes, nearly the same as the parent.",
+     "It barely changes the result.",
+     "It matters, but less than the two missing parts."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-7",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times longer does the parent last at 90 °C than mutant A?",
+   "stimulus": "endospores-s2",
+   "why": {
+    "correct": "$\\frac{30}{3} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the difference in minutes. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-8",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many minutes at 90 °C would leave one in a million of the parent's spores alive?",
+   "stimulus": "endospores-s2",
+   "why": {
+    "correct": "Each 30 minutes takes away nine tenths, so a millionfold loss needs 6 steps: $6 \\times 30 = 180$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "div",
+         "args": [
+          1000000,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "Each step divides by 10, not by a million at once. Count the steps: 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-9",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant D is the parent grown at a lower temperature. What does its result suggest for a lab that tests heat treatments?",
+   "stimulus": "endospores-s2",
+   "options": [
+    "Spores lose their resistance within a few days",
+    "Spores from any lab are equally resistant",
+    "Sporulation conditions must be stated",
+    "Growing spores at 20 °C suits any test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When a result depends on how the cells were raised, the method has to say how.",
+    "options": [
+     "Nothing here is about age.",
+     "The two rows for the parent differ by nearly three times.",
+     "Right: the same strain gave 30 and 11 minutes, so a test is only as good as its description.",
+     "That gives the easier spores, so a treatment would look better than it is."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-10",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which species almost certainly makes endospores?",
+   "stimulus": "endospores-s3",
+   "options": [
+    "W",
+    "X",
+    "Y",
+    "Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heating first and then growing is a quick way to select spores. Species Z shows that shape alone is not enough.",
+    "options": [
+     "Right: it survived a heat step that kills growing cells.",
+     "Staphylococci are tough on dry surfaces, and they do not survive this.",
+     "No gram-negative species is known to make endospores.",
+     "It is a gram-positive rod, which fits, but it did not survive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-11",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ward has repeated cases of severe diarrhea from a spore-forming bacterium. Which measure fits best?",
+   "stimulus": "endospores-s3",
+   "options": [
+    "An alcohol hand rub after each patient",
+    "Soap, water and rubbing",
+    "A warm air dryer in each room",
+    "Keeping the ward below 20 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>Clostridioides difficile</i> is the usual cause. Surfaces there are cleaned with a chlorine product, which does act on spores.",
+    "options": [
+     "Alcohol does little to spores.",
+     "Right: rubbing and rinsing carry the spores away, since killing them on skin is hardly possible.",
+     "Drying does not harm a spore.",
+     "Spores last for years at room temperature."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-12",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fifth species gave light growth after the heat step, far less than species W. What is the most careful reading?",
+   "stimulus": "endospores-s3",
+   "options": [
+    "It makes spores as readily as species W does",
+    "It lacks the genes for sporulation",
+    "Its growing cells survive 80 °C",
+    "A small part of its cells were spores"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How much grows back after heating is a clue to how many spores there were.",
+    "options": [
+     "Then its growth would have been as heavy.",
+     "Some of its cells survived the heat, so something in them resisted it.",
+     "Growing cells of these species die within minutes at that temperature.",
+     "Right: light growth fits a culture in which few cells had sporulated."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-13",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of sporulation.",
+   "why": {
+    "correct": "The whole process takes about 8 hours, and once it has begun the cell carries it through."
+   },
+   "specific": {
+    "frame": "Sporulation starts when ___. The cell divides into ___, and the larger part ___. At the end the outer cell ___.",
+    "slots": {
+     "a": {
+      "label": "Trigger",
+      "options": [
+       "food runs short",
+       "food is plentiful"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A well fed cell goes on dividing instead."
+      }
+     },
+     "b": {
+      "label": "First step",
+      "options": [
+       "two unequal parts",
+       "two equal cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An equal division is ordinary growth."
+      }
+     },
+     "c": {
+      "label": "What the larger part does",
+      "options": [
+       "takes the smaller part inside itself",
+       "swims away from the smaller part"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing swims here. One part engulfs the other."
+      }
+     },
+     "d": {
+      "label": "The end",
+      "options": [
+       "breaks open and frees the spore",
+       "turns into a second spore"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only one spore comes from one cell."
+      }
+     }
+    },
+    "model": "Sporulation starts when food runs short. The cell divides into two unequal parts, and the larger takes the smaller inside itself. At the end the outer cell breaks open and frees the spore."
+   }
+  },
+  {
+   "id": "mbi-endospores-14",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The core of a spore holds very little free water. Why does that protect it from heat?",
+   "options": [
+    "No protein is made in the dry core",
+    "Proteins unfold much more slowly without water",
+    "Heat stays outside a dry object",
+    "Dry DNA is not copied by enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dried food keeps for the same reason: little water, slow damage.",
+    "options": [
+     "Stopping protein production is a result of dormancy, not the protection.",
+     "Right: heat damages proteins by letting them move and unfold, and water makes that easier.",
+     "Heat passes into a dry spore as well.",
+     "That is true in a spore, and it is not what protects it from heat."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-15",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about endospores are right? Select all that apply.",
+   "options": [
+    "One cell gives one spore",
+    "They are made by many gram-negative species",
+    "A spore takes up food slowly while it waits",
+    "Germination can begin within minutes of a signal"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Molds shed their own kind of spore in thousands, and for them that is a way of spreading.",
+    "options": [
+     "Right: this is survival, not a way of multiplying.",
+     "Not right: the known makers are gram-positive, such as <i>Bacillus</i> and <i>Clostridium</i>.",
+     "Not right: it has no measurable activity.",
+     "Right: the spore takes up water, loses its dipicolinic acid and starts up again."
+    ]
+   }
+  },
+  {
+   "id": "mbi-endospores-16",
+   "unit": "prokaryotic-cells",
+   "topic": "endospores",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A food is treated at 121 °C under pressure, which kills spores. The same temperature cannot be reached in an open pot. Why not?",
+   "options": [
+    "Pressure lets water get hotter than steam does",
+    "Steam carries no heat at normal pressure",
+    "Open pots lose their water as vapor and cool",
+    "Water boils at 100 °C unless pressure rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is the idea behind the steam vessels used on lab glassware and on canned food.",
+    "options": [
+     "The water and its steam are at the same temperature there.",
+     "Steam at 100 °C carries a great deal of heat.",
+     "Water does carry heat away, and the temperature is set by something else.",
+     "Right: the boiling point rises with pressure, so a closed vessel reaches 121 °C."
+    ]
+   }
+  }
+ ]
+}
