@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "developmental-pathways-s1": {
+   "kind": "quantitative",
+   "title": "Too much β-catenin",
+   "text": "The amount of free β-catenin and the activity of a reporter gene that responds to it are measured. The mRNA for β-catenin is the same in all samples. \"Short APC\" lacks the parts that hold β-catenin.",
+   "invented": true,
+   "table": {
+    "caption": "Wnt and β-catenin (% of normal cells with Wnt) (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Free β-catenin",
+     "Reporter"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "8",
+      "3"
+     ],
+     [
+      "Normal + Wnt",
+      "100",
+      "100"
+     ],
+     [
+      "Normal + Wnt + blocker of the Wnt receptor",
+      "9",
+      "4"
+     ],
+     [
+      "Normal + blocker of the kinase GSK3",
+      "94",
+      "91"
+     ],
+     [
+      "Short APC",
+      "109",
+      "104"
+     ],
+     [
+      "Short APC + blocker of the Wnt receptor",
+      "107",
+      "103"
+     ]
+    ]
+   }
+  },
+  "developmental-pathways-s2": {
+   "kind": "quantitative",
+   "title": "Talking by touch",
+   "text": "Sender cells carry the protein Delta on their surface. Receiver cells carry Notch and a luciferase reporter for the Notch signal.",
+   "invented": true,
+   "table": {
+    "caption": "Notch signal in receiver cells (invented data for practice)",
+    "cols": [
+     "Receivers with",
+     "Reporter"
+    ],
+    "rows": [
+     [
+      "nothing added",
+      "4"
+     ],
+     [
+      "sender cells",
+      "100"
+     ],
+     [
+      "cells like the senders, without Delta",
+      "5"
+     ],
+     [
+      "liquid taken from sender cells",
+      "6"
+     ],
+     [
+      "sender cells + γ-secretase blocker",
+      "7"
+     ],
+     [
+      "nothing added; receivers make the inner part of Notch",
+      "142"
+     ],
+     [
+      "the same + γ-secretase blocker",
+      "139"
+     ]
+    ]
+   }
+  },
+  "developmental-pathways-s3": {
+   "kind": "quantitative",
+   "title": "A signal by blocking a blocker",
+   "text": "The activity of Hedgehog target genes is measured. Drug V binds Smoothened and holds it off. \"Changed Smoothened\" has one different amino acid.",
+   "invented": true,
+   "table": {
+    "caption": "Hedgehog signaling (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Hedgehog",
+     "Drug V",
+     "Target genes"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "no",
+      "no",
+      "5"
+     ],
+     [
+      "Normal",
+      "yes",
+      "no",
+      "100"
+     ],
+     [
+      "Normal",
+      "yes",
+      "yes",
+      "6"
+     ],
+     [
+      "No Patched",
+      "no",
+      "no",
+      "108"
+     ],
+     [
+      "No Patched",
+      "no",
+      "yes",
+      "8"
+     ],
+     [
+      "No Patched, changed Smoothened",
+      "no",
+      "yes",
+      "97"
+     ],
+     [
+      "No primary cilium",
+      "yes",
+      "no",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-developmental-pathways-1",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do Wnt, Notch and Hedgehog signaling have in common?",
+   "options": [
+    "In each, few steps lead from membrane to genes",
+    "In each, the signal enters the cell and binds DNA itself",
+    "In each, the receptor puts phosphates on its own tyrosines",
+    "In each, cyclic AMP is the messenger that starts the response"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They return again and again in the embryo, and they stay in use in adult tissues that renew themselves.",
+    "options": [
+     "Right: they mostly tell a cell what to become, and that means new gene activity.",
+     "The signals stay outside or on the neighboring cell.",
+     "That describes receptor tyrosine kinases.",
+     "None of the three relies on a rise in cyclic AMP to start."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-2",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does Wnt raise the amount of β-catenin?",
+   "stimulus": "developmental-pathways-s1",
+   "options": [
+    "By turning on the gene for β-catenin",
+    "By carrying β-catenin into the cell",
+    "By keeping β-catenin from being destroyed",
+    "By making the ribosomes read the mRNA for β-catenin faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cell makes β-catenin all the time and throws it away. Wnt stops the throwing away.",
+    "options": [
+     "The mRNA is the same in all samples.",
+     "β-catenin is made inside the cell, and Wnt acts on a receptor outside.",
+     "Right: the same mRNA and much more protein points to slower destruction.",
+     "The GSK3 blocker has the same effect, and GSK3 is part of the group that marks β-catenin for destruction."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-3",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the blocker of the Wnt receptor do nothing in cells with short APC?",
+   "stimulus": "developmental-pathways-s1",
+   "options": [
+    "Short APC destroys the blocker before it can act",
+    "The fault lies below the receptor, so β-catenin is safe without a signal",
+    "Short APC makes the cells release much more Wnt",
+    "The receptor has changed its shape in cells with short APC, so the drug does not fit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gene for APC is changed in most tumors of the colon. A drug for such tumors would have to act below APC.",
+    "options": [
+     "The table does not suggest this, and APC does not work on drugs.",
+     "Right: the destruction complex cannot do its work, whatever the receptor says.",
+     "Then the blocker of the receptor would help.",
+     "A simpler reading is that the receptor no longer matters."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-4",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without Wnt, half of the β-catenin is destroyed every 20 minutes. With Wnt it takes 4 hours. The cell makes it at the same rate in both cases. How many times higher is the steady level with Wnt?",
+   "stimulus": "developmental-pathways-s1",
+   "why": {
+    "correct": "The steady level rises in step with the lifetime: $\\frac{240}{20} = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        60
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        20
+       ]
+      },
+      "why": "Use the same unit for both times: 4 hours are 240 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-5",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells without Wnt get a proteasome inhibitor for two hours. What happens to β-catenin?",
+   "stimulus": "developmental-pathways-s1",
+   "options": [
+    "It falls, because the proteasome is what makes it active",
+    "It stays low, because the destruction complex still works",
+    "It stays low, because there is no Wnt to turn it on",
+    "It rises, and much of it carries ubiquitin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ubiquitin gives the place of the block away. With Wnt, β-catenin rises without being marked.",
+    "options": [
+     "The proteasome destroys it.",
+     "The complex marks β-catenin. The proteasome is what takes it apart.",
+     "β-catenin is made all the time, with or without Wnt.",
+     "Right: it is marked for destruction, and the last step is missing."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-6",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with liquid from sender cells show?",
+   "stimulus": "developmental-pathways-s2",
+   "options": [
+    "The signal does not travel through the fluid",
+    "The senders release too much of the signal into the liquid",
+    "The receivers are not able to respond to Delta",
+    "The liquid damages the reporter gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Together with the row without Delta, it says: Delta is needed, and it has to be on a cell that touches.",
+    "options": [
+     "Right: if the senders released it, the liquid would work.",
+     "6 is no more than the background of 4 to 5.",
+     "They do respond when senders are next to them.",
+     "A damaged reporter would also fail with sender cells, and there is no sign of damage."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-7",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the last two rows tell you?",
+   "stimulus": "developmental-pathways-s2",
+   "options": [
+    "γ-Secretase acts after the inner part of Notch has reached the nucleus",
+    "γ-Secretase is not needed for the signal from sender cells",
+    "γ-Secretase is needed only to free the inner part of Notch",
+    "γ-Secretase is needed to make the reporter gene work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The last row is also a control: the blocker does not harm the cell or the reporter.",
+    "options": [
+     "Then the blocker would lower the signal in the last row.",
+     "With senders, the blocker takes the signal from 100 to 7.",
+     "Right: if the inner part is made ready-cut, the blocker has no effect.",
+     "The reporter works at 139 with the blocker there."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-8",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the γ-secretase blocker lower the signal that is due to senders? Subtract the background of 4 first.",
+   "stimulus": "developmental-pathways-s2",
+   "why": {
+    "correct": "Signal due to senders: $100 - 4 = 96$. With the blocker: $7 - 4 = 3$. $\\frac{96 - 3}{96} = 97\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          96,
+          3
+         ]
+        },
+        96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 93,
+      "why": "Take the background of 4 away from both values before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-9",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Target genes are on in cells without Patched. What is the normal job of Patched?",
+   "stimulus": "developmental-pathways-s3",
+   "options": [
+    "To turn on Smoothened when Hedgehog is there",
+    "To hold Smoothened back when Hedgehog is absent",
+    "To bring Hedgehog into the nucleus",
+    "To cut the target genes out of the DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hedgehog blocks Patched, and Patched blocks Smoothened. The signal works by removing a brake.",
+    "options": [
+     "Then losing Patched would keep the genes off.",
+     "Right: without Patched, Smoothened is free, and no signal is needed.",
+     "Without Hedgehog in the dish, the genes are on.",
+     "Patched is a membrane protein. It does not act on DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-10",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A skin tumor without Patched shrinks on drug V and then grows back. Its cells now have the changed Smoothened. What is the best next idea?",
+   "stimulus": "developmental-pathways-s3",
+   "options": [
+    "A higher dose of an antibody that binds Hedgehog",
+    "A drug that brings Smoothened into its active form",
+    "A drug that blocks what is left of Patched",
+    "A drug that acts below Smoothened in the path"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such changes in Smoothened have been found in people whose tumors came back during treatment.",
+    "options": [
+     "The tumor grows without Hedgehog.",
+     "The changed Smoothened is active already.",
+     "Patched is gone, and it was the brake.",
+     "Right: the block has to come after the protein that has escaped."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-11",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "developmental-pathways-s3",
+   "options": [
+    "The path needs the primary cilium",
+    "The primary cilium makes Hedgehog",
+    "The path needs moving cilia to stir the fluid",
+    "The primary cilium holds the genes that are turned on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In vertebrates, Smoothened has to enter the primary cilium to pass on the signal. That is why cilia defects can cause extra fingers.",
+    "options": [
+     "Right: the signal is there, and without a cilium the genes stay off.",
+     "Hedgehog was added to the dish.",
+     "Primary cilia usually do not beat.",
+     "Genes are in the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-12",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a sheet of equal cells, each cell shows some Delta and some Notch. A cell whose Notch is active makes less Delta. What pattern comes out?",
+   "options": [
+    "The cells end up with the same high level of Delta",
+    "Cells on one side have much Delta, and cells on the other side have very little of it",
+    "Single cells with much Delta, each surrounded by cells with little",
+    "Cells switch between high and low Delta in step with each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called lateral inhibition. It spaces out sense organs, nerve cells and hairs.",
+    "options": [
+     "A cell with a little more Delta pushes its neighbors down, so equality does not last.",
+     "Each cell acts on its direct neighbors, so there is no long-range side.",
+     "Right: a small lead grows, and the winner holds back the cells it touches.",
+     "The feedback makes neighbors differ. It does not keep them in step."
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-13",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hedgehog spreads from a strip of cells. Its concentration falls by half with each 30 µm of distance. Write the setup for the share that is left at 90 µm. Then give the number.",
+   "why": {
+    "correct": "90 µm are three steps of 30 µm: $0.5^3 = 0.125$, or 12.5%."
+   },
+   "setup": {
+    "answer": "0.5^(90/30)",
+    "mistakes": [
+     {
+      "expr": "0.5 * 90 / 30",
+      "why": "Halve once for each step of 30 µm. Use the number of steps as a power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       {
+        "fn": "div",
+        "args": [
+         90,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-14",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the same tissue, cells turn on gene G if Hedgehog is at least 25% of its level at the source. Cells are 10 µm wide. How many cells in a row, counted from the source, turn on G?",
+   "why": {
+    "correct": "25% is reached after two steps of 30 µm, at 60 µm. $\\frac{60}{10} = 6$ cells. One signal can so give several cell types, at several distances."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        2
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the distance in µm. Divide by the width of a cell."
+     },
+     {
+      "value": 3,
+      "why": "That is the distance at which half is left. The limit is 25%, two halvings away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-15",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Save a protein, cut a protein, lift a brake."
+   },
+   "specific": {
+    "frame": "Wnt works by saving ___ from destruction. Notch works by being ___. Hedgehog works by blocking ___.",
+    "slots": {
+     "a": {
+      "label": "Saved",
+      "options": [
+       "β-catenin",
+       "Smoothened"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Smoothened belongs to the Hedgehog path."
+      }
+     },
+     "b": {
+      "label": "Notch is",
+      "options": [
+       "cut, so that its inner part is free",
+       "marked with ubiquitin and kept outside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its inner part has to reach the nucleus."
+      }
+     },
+     "c": {
+      "label": "Blocked",
+      "options": [
+       "Patched",
+       "γ-secretase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "γ-Secretase cuts Notch."
+      }
+     }
+    },
+    "model": "Wnt works by saving β-catenin from destruction. Notch works by being cut, so that its inner part is free. Hedgehog works by blocking Patched."
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-16",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One Notch receptor gives one inner part. In a cell, 5,000 receptors are cut, and 12% of the inner parts reach a target gene region. How many is that?",
+   "why": {
+    "correct": "$5000 \\times 0.12 = 600$. There is no messenger that multiplies the signal, so the number of cut receptors sets its strength."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      0.12
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        0.12
+       ]
+      },
+      "why": "12% is a part of 5,000, so the answer has to be smaller. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-developmental-pathways-17",
+   "unit": "cell-signaling",
+   "topic": "developmental-pathways",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would turn a path on without its signal? Select all that apply.",
+   "options": [
+    "Loss of APC in the Wnt path",
+    "Loss of Smoothened in the Hedgehog path",
+    "Loss of γ-secretase in the Notch path",
+    "Loss of Patched in the Hedgehog path"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Losing a brake turns a path on. Losing a carrier of the signal turns it off.",
+    "options": [
+     "Right: β-catenin is no longer marked for destruction.",
+     "Not right: without it the signal cannot go on.",
+     "Not right: the inner part is not freed.",
+     "Right: the brake on Smoothened is gone."
+    ]
+   }
+  }
+ ]
+}
