@@ -532,7 +532,7 @@
             var x = g.bx0 + g.BW * (i + 0.5) / k;
             return '<g class="hw2-sign ' + GC[sg.g] + '" data-g="' + sg.g + '"><path class="hw2-stake" d="M' + n1(x) + ' ' + n1(y - g.signH / 2 - 7) + 'V' + n1(y) + '"/><rect y="' + n1(y - g.signH / 2) + '" height="' + g.signH + '" rx="7"/>' +
               '<circle class="hw2-sdot" cy="' + n1(y) + '" r="' + n1(dot) + '"/><text y="' + n1(y + fs * 0.36) + '" style="font-size:' + fs + 'px"><tspan class="hw2-sg">' + esc(sg.lab) + '</tspan> </text></g>';
-          }).join('') + '<g class="hw2-car"><rect class="hw2-carbox"/><rect class="hw2-carbox"/>' + pill(0, 0, 'carriers', 'is-car', g.fs) + pill(0, 0, 'carriers', 'is-car', g.fs) + '</g>';
+          }).join('') + '<g class="hw2-car" visibility="hidden"><rect class="hw2-carbox"/><rect class="hw2-carbox"/>' + pill(0, 0, 'carriers', 'is-car', g.fs) + pill(0, 0, 'carriers', 'is-car', g.fs) + '</g>';
         }
         var on = c[3] < NN, kids = gSigns.children;
         set.forEach(function(sg, i){
@@ -551,6 +551,7 @@
         var show = on && SP.dom && !c[3] && !busy() && n > 0 && n < N;
         var plots = [[g.bx0, g.rows + n * g.rh, n * g.cw, (N - n) * g.rh], [g.bx0 + n * g.cw, g.rows, (N - n) * g.cw, n * g.rh]];
         var texts = [GN[1] + ': carriers (2pq)', GN[1] + ' (2pq)'];
+        if(show) cg.setAttribute('visibility', 'visible');
         plots.forEach(function(pl, j){
           var at = null, x = pl[0], y = pl[1], w = pl[2], h = pl[3], cx = x + w / 2;
           if(show) for(var ti = 0; ti < texts.length && !at; ti++){
