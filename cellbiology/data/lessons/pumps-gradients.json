@@ -1,0 +1,72 @@
+{
+ "topic": "pumps-gradients",
+ "hook": "A drink of water, salt and sugar has saved millions of people with severe diarrhea. Salt alone or sugar alone does much less. The gut has a protein that takes up the two only together, and water follows.",
+ "prereq": [
+  {
+   "q": "What makes transport \"active\"?",
+   "options": [
+    "It moves something against its gradient",
+    "It uses a protein",
+    "It is fast"
+   ],
+   "correct": 0,
+   "why": "Then energy has to come from somewhere.",
+   "review": "transporters-channels"
+  },
+  {
+   "q": "What does ATP often leave on a protein when it is split?",
+   "options": [
+    "A phosphate, which changes the shape",
+    "A lipid, which anchors it",
+    "A sugar, which marks it"
+   ],
+   "correct": 0,
+   "why": "That is how ATP turns this pump.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "pumps-gradients-gut-cell",
+  "caption": "ATP keeps sodium low. Sodium running back in pulls glucose along."
+ },
+ "chain": [
+  {
+   "cause": "A pump splits ATP and pushes Na<sup>+</sup> out",
+   "effect": "Na<sup>+</sup> is low inside and \"wants\" to come back"
+  },
+  {
+   "cause": "The inside is also negative",
+   "effect": "concentration and voltage both pull Na<sup>+</sup> in"
+  },
+  {
+   "cause": "A cotransporter lets Na<sup>+</sup> in only together with glucose",
+   "effect": "glucose is dragged up its own gradient"
+  },
+  {
+   "cause": "Stop the pump",
+   "effect": "the Na<sup>+</sup> gradient runs down, and glucose uptake fails too"
+  }
+ ],
+ "ideas": [
+  "<b>Sodium-potassium pump:</b> 3 Na<sup>+</sup> out, 2 K<sup>+</sup> in, 1 ATP. Ouabain blocks it from outside.",
+  "<b>Electrochemical gradient</b> = concentration part + voltage part.",
+  "$\\Delta G = RT \\ln\\frac{c_{to}}{c_{from}} + zF\\Delta V$, with Δ<i>V</i> = the side moved to minus the side left.",
+  "<b>Cotransporter:</b> both go the same way. <b>Exchanger:</b> opposite ways.",
+  "Two Na<sup>+</sup> square the ratio that one Na<sup>+</sup> can build."
+ ],
+ "misconception": {
+  "wrong": "The glucose transporter in the gut must use ATP, because it moves glucose uphill.",
+  "right": "It uses the Na<sup>+</sup> gradient. ATP is spent by the pump that keeps Na<sup>+</sup> low. Vesicles with no ATP still pile up glucose while a Na<sup>+</sup> gradient lasts."
+ },
+ "check": [
+  "cel-pumps-gradients-1",
+  "cel-pumps-gradients-3",
+  "cel-pumps-gradients-4",
+  "cel-pumps-gradients-5",
+  "cel-pumps-gradients-8",
+  "cel-pumps-gradients-9",
+  "cel-pumps-gradients-12",
+  "cel-pumps-gradients-16"
+ ],
+ "summary": "Pumps turn ATP into gradients, and other transporters turn gradients into work. The push on an ion has two parts, concentration and voltage. In animal cells both pull Na<sup>+</sup> inward, and cotransporters and exchangers live off that pull."
+}

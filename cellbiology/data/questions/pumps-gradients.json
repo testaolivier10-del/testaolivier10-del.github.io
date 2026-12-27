@@ -1,0 +1,794 @@
+{
+ "stimuli": {
+  "pumps-gradients-s1": {
+   "kind": "quantitative",
+   "title": "Which side does each part work from?",
+   "text": "Red blood cells are opened, emptied and sealed again, so that you choose what is inside and outside. All samples hold Na<sup>+</sup> inside. The rate at which Na<sup>+</sup> leaves is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Na<sup>+</sup> leaving resealed cells (µmol per hour) (invented data for practice)",
+    "cols": [
+     "Sample",
+     "ATP",
+     "K<sup>+</sup> outside",
+     "Ouabain",
+     "Na<sup>+</sup> leaving"
+    ],
+    "rows": [
+     [
+      "1",
+      "inside",
+      "yes",
+      "none",
+      "90"
+     ],
+     [
+      "2",
+      "outside",
+      "yes",
+      "none",
+      "2"
+     ],
+     [
+      "3",
+      "inside",
+      "no",
+      "none",
+      "4"
+     ],
+     [
+      "4",
+      "inside",
+      "yes",
+      "outside",
+      "3"
+     ],
+     [
+      "5",
+      "inside",
+      "yes",
+      "inside",
+      "88"
+     ]
+    ]
+   }
+  },
+  "pumps-gradients-s2": {
+   "kind": "quantitative",
+   "title": "Paying with sodium",
+   "text": "A cell in the gut wall takes in glucose together with Na<sup>+</sup>. The temperature is 37 °C. The voltage is the inside minus the outside. Use <i>RT</i> = 2.58 kJ/mol and <i>F</i> = 96.5 kJ/(V·mol).",
+   "invented": true,
+   "table": {
+    "caption": "A gut cell at 37 °C (invented data for practice)",
+    "cols": [
+     "",
+     "Outside",
+     "Inside"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup> (mM)",
+      "140",
+      "14"
+     ],
+     [
+      "Voltage",
+      "0 (reference)",
+      "−50 mV"
+     ]
+    ]
+   }
+  },
+  "pumps-gradients-s3": {
+   "kind": "quantitative",
+   "title": "Glucose uptake by sealed vesicles",
+   "text": "Vesicles are made from the membrane that faces the inside of the gut. They hold no ATP. At time zero they are put into glucose with different salts. An uptake of 1.0 means that inside and outside are equal.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose in the vesicles (invented data for practice)",
+    "cols": [
+     "Salt at time zero",
+     "Uptake at 1 min",
+     "Uptake at 60 min"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup> outside, none inside",
+      "7.5",
+      "1.0"
+     ],
+     [
+      "K<sup>+</sup> outside, none inside",
+      "0.4",
+      "1.0"
+     ],
+     [
+      "Na<sup>+</sup> equal on both sides",
+      "0.9",
+      "1.0"
+     ],
+     [
+      "Na<sup>+</sup> outside, plus a drug that fits the glucose site",
+      "0.3",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-pumps-gradients-1",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two samples show that the pump uses ATP from the cytosol?",
+   "stimulus": "pumps-gradients-s1",
+   "options": [
+    "1 and 2",
+    "1 and 3",
+    "2 and 4",
+    "3 and 5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair comparison changes one thing.",
+    "options": [
+     "Right: they differ in the side of the ATP and in nothing else.",
+     "They differ in K<sup>+</sup> outside.",
+     "They differ in the side of the ATP and also in ouabain, so the cause is unclear.",
+     "They differ in both K<sup>+</sup> and ouabain."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-2",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug company wants to block this pump in living cells with a compound that cannot cross membranes. Which result says that this could work?",
+   "stimulus": "pumps-gradients-s1",
+   "options": [
+    "Samples 1 and 3: the pump needs K<sup>+</sup> outside",
+    "Samples 1 and 5: ouabain inside the cells does nothing",
+    "Samples 1 and 4: ouabain outside stops the pump",
+    "Samples 1 and 2: ATP outside does nothing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ouabain binds from the outside and hardly crosses the membrane by itself.",
+    "options": [
+     "That shows a need for K<sup>+</sup>, not a place where a drug binds.",
+     "This shows where a drug would fail.",
+     "Right: the binding site for the blocker faces the outside.",
+     "That is about where the fuel binds, which is in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-3",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In sample 1, how much K<sup>+</sup> do you expect to enter in one hour, in µmol?",
+   "stimulus": "pumps-gradients-s1",
+   "why": {
+    "correct": "The pump moves 2 K<sup>+</sup> in for every 3 Na<sup>+</sup> out: $90 \\times \\frac{2}{3} = 60$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 135,
+      "why": "That is turned over. Fewer K+ enter than Na+ leave."
+     },
+     {
+      "value": 90,
+      "why": "The exchange is 3 for 2, not one for one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-4",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Na<sup>+</sup> almost stop leaving when there is no K<sup>+</sup> outside?",
+   "stimulus": "pumps-gradients-s1",
+   "options": [
+    "K<sup>+</sup> outside splits the ATP that drives the pump",
+    "The pump needs to bind K<sup>+</sup> to turn back and pick up more Na<sup>+</sup>",
+    "Without K<sup>+</sup> outside, more of the Na<sup>+</sup> can leave through open channels",
+    "The resealed cells leak ATP when K<sup>+</sup> is missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cycle is a loop. Block any step and all of it stops.",
+    "options": [
+     "The ATP is split inside, by the pump.",
+     "Right: without K<sup>+</sup> it gets stuck facing outward.",
+     "Then more Na<sup>+</sup> would leave, not less.",
+     "Nothing in the table points to a leak, and the seal does not depend on K<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-5",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is Δ<i>G</i> for moving 1 mole of Na<sup>+</sup> into the cell? Include the sign.",
+   "stimulus": "pumps-gradients-s2",
+   "why": {
+    "correct": "$2.58 \\ln\\frac{14}{140} = -5.94$ kJ/mol for the concentration. $1 \\times 96.5 \\times (-0.050) = -4.83$ kJ/mol for the voltage. Together −10.8 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      14,
+      140,
+      1,
+      -0.05,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        140,
+        14,
+        1,
+        0.05,
+        310.15
+       ]
+      },
+      "why": "That is the cost of moving Na+ out. Going in, both parts are negative."
+     },
+     {
+      "value": -1.1,
+      "why": "The voltage of an animal cell pulls Na+ in, so its part has the same sign as the concentration part. Add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-6",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two Na<sup>+</sup> enter with each glucose. What is the largest ratio of glucose inside to outside that this can build, in thousands?",
+   "stimulus": "pumps-gradients-s2",
+   "why": {
+    "correct": "Two Na<sup>+</sup> give $2 \\times 10.8 = 21.5$ kJ. The ratio is $e^{21.5/2.58} = 4.2 \\times 10^3$, or 4.2 thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "keq",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "transportDG",
+           "args": [
+            14,
+            140,
+            1,
+            -0.05,
+            310.15
+           ]
+          }
+         ]
+        },
+        310.15
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "keq",
+         "args": [
+          {
+           "fn": "transportDG",
+           "args": [
+            14,
+            140,
+            1,
+            -0.05,
+            310.15
+           ]
+          },
+          310.15
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That uses one Na+. Two enter, so double the energy before you take the exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-7",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the push on Na<sup>+</sup> comes from the voltage?",
+   "stimulus": "pumps-gradients-s2",
+   "why": {
+    "correct": "$\\frac{4.8}{10.8} = 45\\%$. The rest comes from the difference in concentration."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          96.48533,
+          -0.05
+         ]
+        },
+        {
+         "fn": "transportDG",
+         "args": [
+          14,
+          140,
+          1,
+          -0.05,
+          310.15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          4.824,
+          5.938
+         ]
+        }
+       ]
+      },
+      "why": "That divides by the concentration part. A percent of the push needs the total, 10.8, below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-8",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the largest ratio if one Na<sup>+</sup> enters with each glucose, instead of two?",
+   "stimulus": "pumps-gradients-s2",
+   "options": [
+    "It is cut in half, because half as much Na<sup>+</sup> enters",
+    "It doubles, because each Na<sup>+</sup> has more room",
+    "It stays the same, because the gradient of Na<sup>+</sup> has not changed yet",
+    "It falls to its square root, from thousands to about 65"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doubling the ions squares the ratio. That is why some cells use two Na<sup>+</sup> when food is scarce.",
+    "options": [
+     "The energy is cut in half. The ratio depends on the energy through an exponent.",
+     "Each Na<sup>+</sup> still brings the same energy.",
+     "The push from each Na<sup>+</sup> is the same, but fewer push at once.",
+     "Right: $e^{x/2}$ is the square root of $e^{x}$."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-9",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion do the first three rows support?",
+   "stimulus": "pumps-gradients-s3",
+   "options": [
+    "Glucose is pulled in by ATP",
+    "A gradient of Na<sup>+</sup> drives glucose uptake against its gradient",
+    "Any ion gradient drives glucose uptake against its own gradient",
+    "Na<sup>+</sup> drives uptake even without a gradient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The second row shows that it has to be Na<sup>+</sup>. The third shows that it has to be a gradient.",
+    "options": [
+     "The vesicles hold no ATP.",
+     "Right: uptake goes above 1.0 only when Na<sup>+</sup> can run in.",
+     "The K<sup>+</sup> gradient gives 0.4.",
+     "With equal Na<sup>+</sup>, uptake reaches 0.9 and stays below equal."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-10",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the first row, why does uptake fall from 7.5 back to 1.0?",
+   "stimulus": "pumps-gradients-s3",
+   "options": [
+    "The vesicles use up the glucose as food",
+    "The drug in the solution slowly blocks the glucose site",
+    "Na<sup>+</sup> runs in until its gradient is gone, and glucose then leaks back out",
+    "ATP runs out after the first few minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a living cell the sodium-potassium pump keeps the gradient fresh.",
+    "options": [
+     "They hold no working metabolism, and the final value is exactly equal to outside.",
+     "The drug is in the last row only.",
+     "Right: with no pump to remove Na<sup>+</sup>, the push runs down.",
+     "There was none at the start."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-11",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add a compound that lets Na<sup>+</sup> cross the bilayer freely, together with the Na<sup>+</sup> outside. What uptake do you expect at 1 min?",
+   "stimulus": "pumps-gradients-s3",
+   "options": [
+    "Close to 0.9",
+    "Close to 7.5",
+    "Above 15",
+    "Exactly 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A leak wastes the gradient. The transporter gains only from Na<sup>+</sup> that passes through it.",
+    "options": [
+     "Right: the gradient collapses at once, so the vesicles behave as if Na<sup>+</sup> were equal.",
+     "That needs a Na<sup>+</sup> gradient that lasts for at least a minute.",
+     "More Na<sup>+</sup> runs in, but not through the transporter with glucose.",
+     "Glucose can still enter passively down its own gradient."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-12",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the sodium-potassium pump do for each ATP?",
+   "options": [
+    "It moves 2 Na<sup>+</sup> out and 3 K<sup>+</sup> in",
+    "It moves 3 Na<sup>+</sup> in and 2 K<sup>+</sup> out",
+    "It moves 1 Na<sup>+</sup> out and 1 K<sup>+</sup> in",
+    "It moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three out, two in, one ATP.",
+    "options": [
+     "The numbers are the other way round.",
+     "The directions are reversed. Na<sup>+</sup> is low inside the cell.",
+     "The exchange is uneven, which also moves one net charge out.",
+     "Right: one more positive charge leaves than enters."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-13",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A Ca<sup>2+</sup> pump moves Ca<sup>2+</sup> from 0.10 µM in the cytosol to 1.5 mM outside. The voltage is −60 mV (inside minus outside) and the temperature is 37 °C. What is Δ<i>G</i> for 1 mole of Ca<sup>2+</sup>, in kJ? (<i>RT</i> = 2.58 kJ/mol, <i>F</i> = 96.5 kJ/(V·mol).)",
+   "why": {
+    "correct": "$2.58 \\ln\\frac{1.5 \\times 10^{-3}}{1.0 \\times 10^{-7}} = 24.8$ kJ. The ion leaves a side that is 60 mV more negative, so the voltage adds $2 \\times 96.5 \\times 0.060 = 11.6$ kJ. The total is +36.4 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      0.0015,
+      1e-07,
+      2,
+      0.06,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0015,
+        1e-07,
+        1,
+        0.06,
+        310.15
+       ]
+      },
+      "why": "The ion carries two charges, so the voltage part counts twice."
+     },
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0015,
+        1e-07,
+        2,
+        -0.06,
+        310.15
+       ]
+      },
+      "why": "The outside is positive compared with the inside. Pushing a positive ion there costs energy, so add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-14",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell splits 5.0 × 10<sup>8</sup> ATP each second, and its sodium-potassium pumps use 60% of that. Write the setup for the number of Na<sup>+</sup> pumped out each second. Then give the number, in units of 10<sup>8</sup>.",
+   "why": {
+    "correct": "$5.0 \\times 10^8 \\times 0.60 \\times 3 = 9.0 \\times 10^8$ Na<sup>+</sup> each second."
+   },
+   "setup": {
+    "answer": "5.0 * 0.60 * 3",
+    "mistakes": [
+     {
+      "expr": "5.0 * 0.60 * 2",
+      "why": "Two is the number of K+ that enter. Three Na+ leave for each ATP."
+     },
+     {
+      "expr": "5.0 * 3",
+      "why": "Only 60% of the ATP goes to these pumps."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5,
+       0.6,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-15",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heart muscle cells remove Ca<sup>2+</sup> with an exchanger that lets Na<sup>+</sup> in. A drug slows the sodium-potassium pump a little. What happens to Ca<sup>2+</sup> in the cytosol?",
+   "options": [
+    "It rises, because Na<sup>+</sup> has a weaker push inward",
+    "It falls, because the exchanger now has more Na<sup>+</sup> to use",
+    "It stays the same, because the pump does not carry Ca<sup>2+</sup>",
+    "It falls, because less ATP is spent"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how digoxin makes the heart beat more strongly. A small change is useful, and a larger one is dangerous.",
+    "options": [
+     "Right: Na<sup>+</sup> builds up inside, and the exchanger removes less Ca<sup>2+</sup>.",
+     "The Na<sup>+</sup> is on the wrong side. What counts is the push from outside to inside.",
+     "The pump sets the Na<sup>+</sup> gradient, and the exchanger lives off it.",
+     "The exchanger does not use ATP, so saved ATP does not help it."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-16",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Yeast cells have no sodium-potassium pump. They pump H<sup>+</sup> out with ATP and take up many sugars and amino acids together with H<sup>+</sup>. A compound lets H<sup>+</sup> cross their membrane freely. What happens?",
+   "options": [
+    "Uptake speeds up, because more H<sup>+</sup> comes in",
+    "Uptake goes on as before, because the pump still has ATP",
+    "Uptake against a gradient stops",
+    "The transporters switch to using ATP directly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Animals use Na<sup>+</sup>. Plants, fungi and most bacteria mainly use H<sup>+</sup>. The logic is the same.",
+    "options": [
+     "That H<sup>+</sup> comes in by itself and brings nothing with it.",
+     "The pump runs, but its H<sup>+</sup> leaks straight back.",
+     "Right: the H<sup>+</sup> gradient is what drives it.",
+     "A cotransporter has no site that splits ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-17",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell lining the gut takes glucose from food on one side and passes it to the blood on the other. Which statements are right? Select all that apply.",
+   "options": [
+    "Glucose enters from the gut together with Na<sup>+</sup>",
+    "Glucose leaves to the blood by an ATP-driven pump",
+    "Na<sup>+</sup> leaves to the blood down its gradient",
+    "ATP is spent on the pump, not on the glucose transporters"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Different proteins on the two sides make the sugar move one way through the cell.",
+    "options": [
+     "Right: that lets the cell take it up even when the gut holds little.",
+     "Not right: it runs down its gradient through a passive transporter.",
+     "Not right: Na<sup>+</sup> is low inside, so it has to be pumped out.",
+     "Right: the Na<sup>+</sup> gradient carries the energy from one to the other."
+    ]
+   }
+  },
+  {
+   "id": "cel-pumps-gradients-18",
+   "unit": "membranes",
+   "topic": "pumps-gradients",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "The words tell you the direction. The gradient pays."
+   },
+   "specific": {
+    "frame": "An ATP-driven pump stores energy in a gradient. A ___ spends that energy to carry a second substance the same way, and an ___ carries it the other way. Both are kinds of ___ transport.",
+    "slots": {
+     "a": {
+      "label": "Same way",
+      "options": [
+       "cotransporter",
+       "channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A channel cannot link two flows."
+      }
+     },
+     "b": {
+      "label": "Other way",
+      "options": [
+       "exchanger",
+       "aquaporin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An aquaporin passes water and spends no gradient on anything else."
+      }
+     },
+     "c": {
+      "label": "Energy",
+      "options": [
+       "active",
+       "passive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second substance goes against its gradient, so this is active."
+      }
+     }
+    },
+    "model": "A cotransporter spends that energy to carry a second substance the same way, and an exchanger carries it the other way. Both are kinds of active transport."
+   }
+  }
+ ]
+}

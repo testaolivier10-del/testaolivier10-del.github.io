@@ -1,0 +1,48 @@
+<p>In severe diarrhea a person can lose liters of water in a day. A solution of glucose and salt in the right amounts, taken by mouth, brings much of it back. It works because a protein in the gut takes up glucose and Na<sup>+</sup> only together, and water follows them. The glucose climbs its gradient. The Na<sup>+</sup> runs down one. And the Na<sup>+</sup> gradient was built by a pump that spends ATP.</p>
+
+<h2>The pump that pays</h2>
+<p>An <b>ATP-driven pump</b> splits ATP and moves its load against a gradient. The most important one in animal cells is the <b>sodium-potassium pump</b>. For each ATP it moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in. It is common for a cell to spend a quarter of its ATP on this pump, and nerve cells can spend more than half.</p>
+<figure id="fig-cycle" data-fig="pumps-gradients-cycle"><figcaption>The phosphate from ATP makes the pump open outward. Losing it makes the pump open inward again.</figcaption></figure>
+<p>How do we know which part works from which side? Red blood cells can be opened, emptied and sealed again with contents of your choice. The pump runs with ATP inside and not with ATP outside. It needs Na<sup>+</sup> inside and K<sup>+</sup> outside. <b>Ouabain</b>, a plant poison, stops it from the outside only.</p>
+
+<h2>Two parts to the push on an ion</h2>
+<p>An uncharged molecule feels its concentration difference and nothing else. An ion also feels voltage. Together they make the <b>electrochemical gradient</b>. For moving 1 mole:</p>
+<p>$$\Delta G = RT \ln\frac{c_{to}}{c_{from}} + zF\Delta V$$</p>
+<p>Here <i>z</i> is the charge and Δ<i>V</i> is the voltage of the side the ion goes to, minus the voltage of the side it leaves. The voltage of a cell is given as inside minus outside, so for an ion going <i>out</i> you must flip the sign. At 37 °C, <i>RT</i> = 2.58 kJ/mol. <i>F</i> is 96.5 kJ for each volt and mole.</p>
+<div class="worked">
+<p><b>Worked problem: can one ATP pay for one turn?</b> A cell at 37 °C has 145 mM Na<sup>+</sup> and 5 mM K<sup>+</sup> outside, 12 mM Na<sup>+</sup> and 140 mM K<sup>+</sup> inside, and a voltage of −70 mV (inside minus outside).</p>
+<p><b>1. One Na<sup>+</sup> out.</b> Concentration: $2.58 \ln\frac{145}{12} = +6.4$ kJ/mol. The ion goes to the side that is 70 mV more positive: $96.5 \times 0.070 = +6.8$ kJ/mol. Total +13.2.</p>
+<p><b>2. One K<sup>+</sup> in.</b> Concentration: $2.58 \ln\frac{140}{5} = +8.6$ kJ/mol. Voltage helps: −6.8 kJ/mol. Total +1.8.</p>
+<p><b>3. Add up one turn.</b> $3 \times 13.2 + 2 \times 1.8 = 43$ kJ/mol.</p>
+<p><b>4. Compare.</b> Splitting ATP in a cell gives roughly 50 to 55 kJ/mol. One ATP is enough, with little to spare.</p>
+</div>
+<p>Look at step 2 again. K<sup>+</sup> has a steep concentration difference, and the voltage nearly cancels it. For Na<sup>+</sup> the two parts add. That is why Na<sup>+</sup> is the ion that animal cells use to drive other work.</p>
+
+<h2>Spending the gradient</h2>
+<table class="compare">
+<thead><tr><th></th><th>What goes where</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Cotransporter (symporter)</th><td>Both the same way</td><td>2 Na<sup>+</sup> and 1 glucose into gut cells</td></tr>
+<tr><th>Exchanger (antiporter)</th><td>Opposite ways</td><td>3 Na<sup>+</sup> into and 1 Ca<sup>2+</sup> out of heart cells</td></tr>
+<tr><th>ATP-driven pump</th><td>Its load, against the gradient</td><td>Na<sup>+</sup> and K<sup>+</sup>, Ca<sup>2+</sup>, H<sup>+</sup></td></tr>
+</tbody>
+</table>
+<figure id="fig-gut" data-fig="pumps-gradients-gut-cell"><figcaption>Different proteins sit on the two sides of the cell, so glucose moves one way, from food to blood.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how steep can the sugar gradient get?</b> With the cell above, one Na<sup>+</sup> going in gives −13.2 kJ/mol. A transporter in the kidney lets 1 Na<sup>+</sup> in with 1 glucose. What is the largest ratio of glucose, inside to outside?</p>
+<p><b>1. Set the limit.</b> Uptake stops when the cost of glucose equals the gain from Na<sup>+</sup>: $RT \ln(\text{ratio}) = 13.2$.</p>
+<p><b>2. Solve.</b> $\ln(\text{ratio}) = \frac{13.2}{2.58} = 5.1$, so the ratio is about 170.</p>
+<p><b>3. Try two Na<sup>+</sup>.</b> The energy doubles, so the ratio is squared: 170<sup>2</sup> is nearly 30,000.</p>
+<p><b>4. Say what it means.</b> These are upper limits. Real cells stay below them, because glucose also leaves.</p>
+</div>
+
+<h2>How to show that a gradient drives uptake</h2>
+<p>Use sealed vesicles with no ATP. If glucose piles up when Na<sup>+</sup> is high outside, but not with K<sup>+</sup> or with equal Na<sup>+</sup> on both sides, the Na<sup>+</sup> gradient is the source of energy. The pile then drains away as Na<sup>+</sup> runs in, because nothing pumps it out. That rise and fall is typical of a flow driven by a gradient.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the voltage.</b> It is about half of the push on Na<sup>+</sup>.</li>
+<li><b>Losing the sign.</b> Write down "to minus from" before you put in a number.</li>
+<li><b>Halving the ratio when you halve the ions.</b> Energy is halved. The ratio goes to its square root.</li>
+<li><b>Saying the cotransporter uses ATP.</b> It would stop without the pump, but not at once.</li>
+</ul>
