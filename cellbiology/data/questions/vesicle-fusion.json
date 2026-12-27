@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "vesicle-fusion-s1": {
+   "kind": "quantitative",
+   "title": "Liposomes that light up",
+   "text": "Liposomes are made with a dye and a quencher packed close together in their membrane, so they glow only weakly. When one fuses with a plain liposome, the two spread out and the glow rises. Detergent mixes everything and gives the highest possible glow. The readings after 60 minutes are in arbitrary units.",
+   "invented": true,
+   "table": {
+    "caption": "Mixing of lipids (invented data for practice)",
+    "cols": [
+     "Dye liposomes carry",
+     "Plain liposomes carry",
+     "Glow"
+    ],
+    "rows": [
+     [
+      "v-SNARE",
+      "t-SNAREs",
+      "38"
+     ],
+     [
+      "v-SNARE",
+      "No protein",
+      "5"
+     ],
+     [
+      "No protein",
+      "t-SNAREs",
+      "5"
+     ],
+     [
+      "v-SNARE",
+      "t-SNAREs, plus loose pieces of v-SNARE without a membrane anchor",
+      "8"
+     ],
+     [
+      "v-SNARE",
+      "t-SNAREs, then detergent",
+      "60"
+     ]
+    ]
+   }
+  },
+  "vesicle-fusion-s2": {
+   "kind": "quantitative",
+   "title": "A yeast protein that recycles SNAREs",
+   "text": "Yeast cells with a heat-sensitive form of NSF grow well at 24 °C. After a shift to 37 °C the changed NSF stops working. Membranes are collected, and the share of SNAREs locked in bundles is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Bundles and vesicles (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Temperature",
+     "SNAREs in bundles (%)",
+     "Vesicles per cell section"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "24 °C",
+      "12",
+      "6"
+     ],
+     [
+      "Unchanged",
+      "37 °C",
+      "13",
+      "7"
+     ],
+     [
+      "Heat-sensitive NSF",
+      "24 °C",
+      "14",
+      "8"
+     ],
+     [
+      "Heat-sensitive NSF",
+      "37 °C",
+      "71",
+      "94"
+     ]
+    ]
+   }
+  },
+  "vesicle-fusion-s3": {
+   "kind": "quantitative",
+   "title": "Which Rab, which membrane?",
+   "text": "Rab5 works at early endosomes. Researchers put three forms of it into cells and measure the average width of early endosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Early endosomes and Rab5 (invented data for practice)",
+    "cols": [
+     "Form of Rab5",
+     "State of the switch",
+     "Width of early endosomes (µm)"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "Turns on and off",
+      "0.4"
+     ],
+     [
+      "Q79L",
+      "Stuck with GTP",
+      "2.1"
+     ],
+     [
+      "S34N",
+      "Stuck with GDP",
+      "0.15"
+     ],
+     [
+      "None added",
+      "(cell’s own Rab5)",
+      "0.35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-vesicle-fusion-1",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the highest possible rise in glow did the pair with v-SNARE and t-SNAREs reach? Take 5 as the starting glow.",
+   "stimulus": "vesicle-fusion-s1",
+   "why": {
+    "correct": "The rise is 38 − 5 = 33. The highest rise is 60 − 5 = 55. $\\frac{33}{55} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        38,
+        5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38,
+        60
+       ]
+      },
+      "why": "Take the starting glow of 5 away from both numbers first."
+     },
+     {
+      "value": 33,
+      "why": "That is the rise itself. Divide it by the highest possible rise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-2",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do these data show about SNAREs?",
+   "stimulus": "vesicle-fusion-s1",
+   "options": [
+    "SNAREs need ATP to fuse two membranes",
+    "Matching SNAREs on both membranes are enough for fusion",
+    "SNAREs on one membrane can fuse it with a bare membrane",
+    "SNAREs work best when their membrane anchors are cut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A system built from purified parts shows what is enough. It does not show that a cell uses nothing else.",
+    "options": [
+     "No ATP was added, and fusion still happened.",
+     "Right: nothing else was in the tube, and either side alone gave only the background.",
+     "With SNAREs on one side only, the glow stayed at 5.",
+     "The pieces without an anchor blocked fusion."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-3",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the loose pieces of v-SNARE stop fusion?",
+   "stimulus": "vesicle-fusion-s1",
+   "options": [
+    "They break open the liposomes, and the dye leaks away",
+    "They dissolve the t-SNAREs out of the membrane",
+    "They use up the energy that fusion needs",
+    "They fill the t-SNAREs without pulling on a membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A SNARE does its work because its helix is tied to a membrane. Without the tie it only blocks the site.",
+    "options": [
+     "A leak would free the dye from the quencher and raise the glow.",
+     "The t-SNAREs stay in the membrane. Their helices are now taken.",
+     "The energy comes from the winding itself, so there is no supply to use up.",
+     "Right: the helices wind up, but there is no vesicle on the other end."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-4",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says: \"The liposomes may only be sticking together, and the lipids jump across.\" Which extra test answers this best?",
+   "stimulus": "vesicle-fusion-s1",
+   "options": [
+    "Check whether contents sealed inside the two kinds mix",
+    "Repeat the test with twice as much detergent",
+    "Measure the glow of the dye liposomes alone",
+    "Add more of the plain liposomes with no protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lipid mixing can come from partial fusion of the outer leaflets. Mixing of contents shows that a pore has opened all the way.",
+    "options": [
+     "Right: true fusion joins the two inner spaces. Sticking does not.",
+     "Detergent only sets the top of the scale.",
+     "That gives the background, which you already have.",
+     "They have no t-SNAREs, so they would show the background again."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-5",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does NSF do to SNARE bundles?",
+   "stimulus": "vesicle-fusion-s2",
+   "options": [
+    "It helps them form",
+    "It carries them back to the ER",
+    "It takes them apart",
+    "It cuts the SNARE proteins in two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The bundle is very stable, so taking it apart costs ATP. NSF does that job.",
+    "options": [
+     "Then bundles would become rarer when NSF fails, not more common.",
+     "The data show how many bundles there are, not where they are.",
+     "Right: without working NSF, bundles pile up from 14% to 71%.",
+     "Cutting would destroy them. NSF frees them so they can be used again."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-6",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do vesicles pile up when NSF fails?",
+   "stimulus": "vesicle-fusion-s2",
+   "options": [
+    "Vesicles bud faster when it is warm",
+    "No free SNAREs are left for new fusions",
+    "NSF joins the two membranes by itself",
+    "The vesicles still wear their coats and are held back"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NSF does not push membranes together. It resets the machine for the next round.",
+    "options": [
+     "Unchanged cells at 37 °C have only 7 vesicles per section.",
+     "Right: the used ones stay wound together, so arriving vesicles find no partners.",
+     "Liposomes with SNAREs fuse without any NSF.",
+     "NSF acts on SNAREs. Coats come off by other means."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-7",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times did vesicles rise when the cells with heat-sensitive NSF were warmed?",
+   "stimulus": "vesicle-fusion-s2",
+   "why": {
+    "correct": "$\\frac{94}{8} = 11.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      94,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        94,
+        7
+       ]
+      },
+      "why": "That compares with unchanged cells at 37 °C. Compare the same cells at the two temperatures."
+     },
+     {
+      "value": 86,
+      "why": "That is the difference, not the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-8",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The warmed mutant cells get a short pulse of labeled secretory protein. Where should most of the label be an hour later?",
+   "stimulus": "vesicle-fusion-s2",
+   "options": [
+    "Outside the cell, as in unchanged cells",
+    "In the plasma membrane, waiting to be released",
+    "Inside the ER and nearby small vesicles",
+    "In the nucleus, because the ER is full"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "NSF works for many different fusion steps, so the cargo stops at the first one.",
+    "options": [
+     "Fusion with each membrane on the way needs free SNAREs.",
+     "A soluble cargo cannot sit in a membrane, and the last fusion is blocked too.",
+     "Right: the first fusion on the way to the Golgi already fails.",
+     "Secretory proteins cross into the ER. They do not return to the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-9",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Rab5 with GTP do to early endosomes?",
+   "stimulus": "vesicle-fusion-s3",
+   "options": [
+    "It makes them fuse with one another",
+    "It makes them bud into small vesicles",
+    "It moves them out to the plasma membrane",
+    "It breaks them down in the lysosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rab with GTP is on. It attracts tethers and other helpers, so membranes with that Rab meet and fuse.",
+    "options": [
+     "Right: stuck in the on state, Rab5 gives a few very wide endosomes.",
+     "Then the stuck-on form would give small endosomes.",
+     "Their position was not measured.",
+     "Then there would be fewer and not wider endosomes."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-10",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The S34N form is stuck with GDP. Why does it shrink endosomes even though the cell still has its own Rab5?",
+   "stimulus": "vesicle-fusion-s3",
+   "options": [
+    "It uses up the GTP that the cell’s own Rab5 would need",
+    "It cuts the gene for the cell’s own Rab5",
+    "It fuses endosomes with the ER",
+    "It ties up the proteins that turn Rab5 on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A broken copy that gets in the way of the good copy can have a strong effect.",
+    "options": [
+     "One protein cannot use up the GTP of a cell, and S34N does not hold GTP.",
+     "A protein switch does not cut DNA.",
+     "Nothing in the data suggests this, and a switch that is off attracts no fusion proteins.",
+     "Right: it holds on to the activator, so the normal Rab5 stays off too."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-11",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two round endosomes that are each 0.40 µm wide fuse, and the membrane area stays the same. How wide is the new round endosome, in µm?",
+   "stimulus": "vesicle-fusion-s3",
+   "why": {
+    "correct": "Area goes with the square of the width. Twice the area means a width $\\sqrt{2} = 1.41$ times larger: 0.40 × 1.41 = 0.57 µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "Adding the widths would give four times the area. Only the areas add up."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          0.3333333333333333
+         ]
+        }
+       ]
+      },
+      "why": "That keeps the volume the same. Here the membrane area is what is shared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-12",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the players in order.",
+   "why": {
+    "correct": "Catch, pull, fuse, reset."
+   },
+   "specific": {
+    "frame": "First a vesicle is caught from a distance by ___. Then ___ wind together and pull the membranes into contact. After fusion, ___ uses ATP to reset them.",
+    "slots": {
+     "a": {
+      "label": "First contact",
+      "options": [
+       "a tether",
+       "a v-SNARE"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SNAREs are short. They act once the vesicle is already close."
+      }
+     },
+     "b": {
+      "label": "Fusion",
+      "options": [
+       "the v-SNARE and t-SNAREs",
+       "two Rabs",
+       "clathrin and AP2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rabs mark membranes and attract helpers. They do not fuse membranes.",
+       "2": "Those are coat proteins and have gone by this time."
+      }
+     },
+     "c": {
+      "label": "Reset",
+      "options": [
+       "NSF",
+       "dynamin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dynamin pinches vesicles off. It does not take SNAREs apart."
+      }
+     }
+    },
+    "model": "First a vesicle is caught from a distance by a tether. Then the v-SNARE and t-SNAREs wind together and pull the membranes into contact. After fusion, NSF uses ATP to reset them."
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-13",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Botulinum toxin gets into certain nerve endings and cuts SNARE proteins there. Which results do you expect at those nerve endings? Select all that apply.",
+   "options": [
+    "Vesicles can no longer form from the membrane",
+    "Vesicles pile up near the membrane without fusing",
+    "The muscle contracts and stays tight",
+    "The nerve ending loses its membrane potential"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The toxin stops release. That is why tiny medical doses can relax an overactive muscle.",
+    "options": [
+     "Not right: budding uses coats and not SNAREs.",
+     "Right: they arrive, but the machine that fuses them is broken.",
+     "Not right: the signal to the muscle is not released, so the muscle goes slack.",
+     "Not right: pumps and channels do not need SNAREs."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-14",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two membranes repel each other when they are very close. Where does the energy to push them together come from?",
+   "options": [
+    "From GTP that the t-SNAREs split",
+    "From the helices winding into a stable bundle",
+    "From ATP that NSF splits during fusion",
+    "From the vesicle moving at high speed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The winding pays for fusion. ATP then pays to unwind, so ATP is the energy source in the end.",
+    "options": [
+     "SNAREs do not bind GTP. Rabs do.",
+     "Right: the bundle is much more stable than the separate helices, and winding gives off energy.",
+     "NSF splits ATP afterward, when it takes the bundle apart.",
+     "At this scale, water stops a drifting vesicle at once."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-15",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does a vesicle end up fusing with the right membrane? Choose the statements that are right. Select all that apply.",
+   "options": [
+    "Its Rab is recognized by tethers on that membrane",
+    "Its coat is read by receptors on that membrane",
+    "Its v-SNARE pairs well only with certain t-SNAREs",
+    "Its cargo binds the target through the membrane"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two checks in a row, Rab with tether and then SNARE with SNARE, make mistakes rare.",
+    "options": [
+     "Right: this is the first check, made at a distance.",
+     "Not right: the coat has come off by then.",
+     "Right: this is a second check, made close up.",
+     "Not right: soluble cargo is sealed inside the vesicle."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-16",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A vesicle carries 70 copies of its v-SNARE. If 3 of them take part in one fusion, what percent of the copies is used?",
+   "why": {
+    "correct": "$\\frac{3}{70} \\times 100 = 4.3\\%$. Most copies take no part in that fusion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        3
+       ]
+      },
+      "why": "That is upside down. The part that is used goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-17",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab makes one SNARE glow green on vesicles and another glow red on the target membrane. In living cells, which result best shows that the two wind together?",
+   "options": [
+    "Both colors are found in the same cell",
+    "Both colors get brighter when the cell is warmed",
+    "Both colors disappear when the cell is treated with detergent",
+    "Energy passes from green to red as vesicles arrive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two dyes that sit within about 10 nm can pass energy from one to the other. That makes them a ruler for very short distances.",
+    "options": [
+     "Many proteins share a cell without touching.",
+     "Brightness alone says nothing about contact.",
+     "Detergent dissolves membranes whether or not the proteins touch.",
+     "Right: this transfer happens only within about 10 nm, so the two proteins must be side by side."
+    ]
+   }
+  },
+  {
+   "id": "cel-vesicle-fusion-18",
+   "unit": "vesicle-traffic",
+   "topic": "vesicle-fusion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a Rab do when it holds GTP?",
+   "options": [
+    "It sits in its membrane and attracts helpers such as tethers",
+    "It winds together with t-SNAREs to fuse two membranes",
+    "It cuts the neck of a budding vesicle at the plasma membrane",
+    "It carries cargo proteins through the inside of the vesicle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rab proteins mark which membrane is which.",
+    "options": [
+     "Right: with GTP the switch is on.",
+     "That is the job of the v-SNARE.",
+     "Dynamin does that, with GTP of its own.",
+     "Rabs sit on the cytosolic side."
+    ]
+   }
+  }
+ ]
+}

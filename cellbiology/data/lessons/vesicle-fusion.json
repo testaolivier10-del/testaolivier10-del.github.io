@@ -1,0 +1,72 @@
+{
+ "topic": "vesicle-fusion",
+ "hook": "A nerve ending can fuse a waiting vesicle within a thousandth of a second of a signal. Botulinum toxin, one of the most powerful poisons known, stops this by cutting one small set of proteins. Those proteins turned out to be the ones that pull membranes together.",
+ "prereq": [
+  {
+   "q": "A coat has formed a vesicle. What has to happen before the vesicle can fuse?",
+   "options": [
+    "The coat has to come off",
+    "The vesicle has to bind GTP",
+    "The vesicle has to be cut in half"
+   ],
+   "correct": 0,
+   "why": "The coat stands between the two membranes.",
+   "review": "vesicle-coats"
+  },
+  {
+   "q": "What is a liposome?",
+   "options": [
+    "A small sphere of lipid bilayer made in the lab",
+    "A digestive organelle",
+    "A protein that carries lipids"
+   ],
+   "correct": 0,
+   "why": "It lets you test a membrane protein with nothing else around.",
+   "review": "lipid-bilayer"
+  }
+ ],
+ "figure": {
+  "figure": "vesicle-fusion-steps",
+  "caption": "A tether catches the vesicle, SNAREs wind together, and the two membranes become one."
+ },
+ "chain": [
+  {
+   "cause": "A Rab with GTP marks the vesicle",
+   "effect": "a tether on the right membrane catches it"
+  },
+  {
+   "cause": "The vesicle is held close",
+   "effect": "v-SNARE and t-SNAREs can meet"
+  },
+  {
+   "cause": "Their helices wind into a tight bundle",
+   "effect": "the two membranes are pulled into contact and fuse"
+  },
+  {
+   "cause": "The used bundle stays wound up",
+   "effect": "NSF spends ATP to take it apart for the next round"
+  }
+ ],
+ "ideas": [
+  "<b>Rab</b> plus tether: which membrane? <b>SNAREs:</b> pull and fuse.",
+  "One helix from the v-SNARE and three from the t-SNAREs make the bundle.",
+  "Winding gives off the energy for fusion. NSF and ATP reset the SNAREs afterward.",
+  "Purified SNAREs are enough to fuse liposomes. Cells add tethers, Rabs and other helpers for speed and accuracy.",
+  "NSF fails: used bundles and unfused vesicles both pile up."
+ ],
+ "misconception": {
+  "wrong": "NSF pushes the two membranes together, because fusion needs ATP.",
+  "right": "SNAREs do the pushing, with energy from their own winding. NSF works afterward and uses ATP to separate them."
+ },
+ "check": [
+  "cel-vesicle-fusion-1",
+  "cel-vesicle-fusion-2",
+  "cel-vesicle-fusion-3",
+  "cel-vesicle-fusion-5",
+  "cel-vesicle-fusion-6",
+  "cel-vesicle-fusion-9",
+  "cel-vesicle-fusion-10",
+  "cel-vesicle-fusion-14"
+ ],
+ "summary": "A vesicle finds its target in two steps. A Rab on its surface is caught by a tether, and then its v-SNARE winds together with matching t-SNAREs. The winding pulls the membranes into one. NSF then uses ATP to take the bundle apart so that the SNAREs can be used again."
+}
