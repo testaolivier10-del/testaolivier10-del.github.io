@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "complement-interferon-s1": {
+   "kind": "quantitative",
+   "title": "Killing bacteria with serum",
+   "text": "Serum is the liquid part of blood with the cells removed. Four treatments are tested on two bacteria. The table gives the percent of bacteria killed in one hour.",
+   "invented": true,
+   "table": {
+    "caption": "Percent killed in one hour (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Gram-negative strain killed (%)",
+     "Gram-positive strain killed (%)"
+    ],
+    "rows": [
+     [
+      "Fresh serum",
+      "96",
+      "14"
+     ],
+     [
+      "Serum heated to 56 °C for 30 min",
+      "6",
+      "5"
+     ],
+     [
+      "Fresh serum with complement protein C3 removed",
+      "9",
+      "4"
+     ],
+     [
+      "Salt solution (control)",
+      "4",
+      "3"
+     ]
+    ]
+   }
+  },
+  "complement-interferon-s2": {
+   "kind": "quantitative",
+   "title": "A patient with a missing protein",
+   "text": "A patient has repeated infections. Tests compare their serum with serum from a healthy donor.",
+   "invented": true,
+   "table": {
+    "caption": "Complement tests (invented data for practice)",
+    "cols": [
+     "Test",
+     "Patient",
+     "Healthy donor"
+    ],
+    "rows": [
+     [
+      "Coating of bacteria by complement (units)",
+      "104",
+      "110"
+     ],
+     [
+      "Killing of a gram-negative strain by pores (%)",
+      "5",
+      "94"
+     ],
+     [
+      "C3 level (mg/dL)",
+      "118",
+      "125"
+     ],
+     [
+      "Level of a late protein of the pore (mg/dL)",
+      "Below 2",
+      "22"
+     ]
+    ]
+   }
+  },
+  "complement-interferon-s3": {
+   "kind": "quantitative",
+   "title": "Testing an interferon",
+   "text": "Layers of cells in dishes are treated for 12 hours before a virus is added. New virus particles are counted 24 hours later.",
+   "invented": true,
+   "table": {
+    "caption": "New virus after each treatment (invented data for practice)",
+    "cols": [
+     "Treatment before the virus",
+     "New virus particles per mL"
+    ],
+    "rows": [
+     [
+      "None",
+      "4.0 × 10<sup>7</sup>"
+     ],
+     [
+      "Interferon",
+      "8.0 × 10<sup>4</sup>"
+     ],
+     [
+      "Interferon, added 6 h after the virus",
+      "6.0 × 10<sup>6</sup>"
+     ],
+     [
+      "Interferon plus a drug that blocks new protein synthesis in the cells",
+      "3.6 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-complement-interferon-1",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the complement system consist of?",
+   "options": [
+    "A single large protein that punches holes in membranes",
+    "Blood proteins that act in a chain",
+    "Cells of the blood that swallow microbes",
+    "Enzymes released by neutrophils as they die"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chain means that one trigger leads to thousands of finished molecules.",
+    "options": [
+     "Many proteins act in a chain here, and the pore is built from several.",
+     "Right: once the first is triggered, the rest follow in order.",
+     "Those are the eating cells; complement is made of proteins.",
+     "Complement circulates in blood, ready before any cell arrives."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-2",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is opsonization?",
+   "options": [
+    "Building a ring of proteins in a membrane",
+    "Calling eating cells toward the place of an infection",
+    "Breaking a bacterial cell wall with an enzyme",
+    "Coating a microbe for eating cells to grip"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A capsule hides what an eating cell would grip. A coat of complement gives it back.",
+    "options": [
+     "That is the membrane attack complex.",
+     "That is the work of other complement pieces, and not what this word means.",
+     "That is lysozyme.",
+     "Right: the coat gives the eating cell a handle."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-3",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of the gram-negative strain is killed by fresh serum than by the salt solution?",
+   "stimulus": "complement-interferon-s1",
+   "why": {
+    "correct": "$\\frac{96}{4} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        96,
+        4
+       ]
+      },
+      "why": "That is the difference in percentage points, not the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-4",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What do the heated serum and the C3 row show together?",
+   "stimulus": "complement-interferon-s1",
+   "options": [
+    "The killing depends on complement",
+    "The killing is done by white blood cells",
+    "Heating makes serum poisonous to both strains",
+    "C3 is able to kill bacteria on its own, without the rest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heating serum to 56 °C for half an hour is the standard way to switch complement off.",
+    "options": [
+     "Right: remove one of them, or heat the lot, and the killing goes.",
+     "Serum has had the cells removed.",
+     "Killing falls to the level of the salt control, not above it.",
+     "Removing it stops the chain, which does not show that it acts alone."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-5",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the gram-positive strain barely touched by fresh serum?",
+   "stimulus": "complement-interferon-s1",
+   "options": [
+    "Gram-positive bacteria have no membrane for a pore to form in",
+    "Complement passes gram-positive bacteria by",
+    "Its thick wall blocks the pore",
+    "The gram-positive strain grows too fast to be killed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Complement still helps against gram-positive bacteria, by coating them and by calling cells in.",
+    "options": [
+     "They do have a membrane, inside the wall.",
+     "It can coat them, which helps eating cells take them in.",
+     "Right: the layer of peptidoglycan stands in the way.",
+     "Growth in an hour does not explain a drop from 96% to 14%."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-6",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eating cells are now added to each tube. Which strain gains most from the coating that complement leaves behind?",
+   "stimulus": "complement-interferon-s1",
+   "options": [
+    "The gram-negative strain, since it is already killed",
+    "The gram-positive strain",
+    "Neither, because the coat is removed by heating",
+    "Both equally, because coating does not depend on the wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One system, three jobs: coat, call and pierce. Which job matters most depends on the microbe.",
+    "options": [
+     "Little is left for the eating cells to do.",
+     "Right: killing by pores fails for it, so the coat is what helps.: coating gives the eating cells a grip, which is complement’s main contribution here.",
+     "Nothing was heated in this new step.",
+     "Even if coating is similar, the benefit is larger where the pores fail."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-7",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where in the chain is this patient’s fault?",
+   "stimulus": "complement-interferon-s2",
+   "options": [
+    "At the very start, before C3",
+    "In the eating cells",
+    "In the production of C3",
+    "In the late proteins of the pore"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fault late in the chain leaves the earlier jobs intact.",
+    "options": [
+     "Coating depends on C3 and is normal.",
+     "This panel measures proteins of the serum, not cells.",
+     "The C3 level is close to the donor’s.",
+     "Right: coating is normal, pore killing is gone, a late protein is missing."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-8",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the patient’s pore killing lower than the donor’s?",
+   "stimulus": "complement-interferon-s2",
+   "why": {
+    "correct": "$\\frac{94 - 5}{94} = 95\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        94,
+        5
+       ]
+      },
+      94
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        94
+       ]
+      },
+      "why": "That is how much is left, not the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-9",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What kind of infection would you expect this patient to have most trouble with?",
+   "stimulus": "complement-interferon-s2",
+   "options": [
+    "Gram-negative bacteria that complement pores normally kill",
+    "Infections with gram-positive bacteria before any other kind",
+    "Viral infections before any other kind",
+    "Few infections, given the normal C3 level"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People missing late complement proteins are known to be prone to certain gram-negative infections.",
+    "options": [
+     "Right: that is the job the missing protein is needed for.",
+     "Those depend on coating and on eating cells, which both work here.",
+     "Interferons and other defenses deal with viruses.",
+     "The missing late protein removes a defense that is needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-10",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell infected by a virus releases interferon. What does the interferon do?",
+   "options": [
+    "It kills the virus particles in the fluid around the cell",
+    "It rescues the infected cell and clears the virus out of it",
+    "It switches on defenses in nearby cells",
+    "It coats the virus so that eating cells can grip it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a warning to the neighbors rather than a rescue of the sender.",
+    "options": [
+     "It does not attack particles directly.",
+     "The cell that sends the warning is usually lost.",
+     "Right: those cells become much harder for the virus to use.",
+     "Coating is the job of complement."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-11",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does interferon given before the virus reduce the number of new particles?",
+   "stimulus": "complement-interferon-s3",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^7}{8.0 \\times 10^4} = 500$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40000000.0,
+      80000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000000.0,
+        6000000.0
+       ]
+      },
+      "why": "That is the row where interferon came after the virus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-12",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the percent of the untreated amount that is left when interferon is given 6 hours after the virus. Then give the number.",
+   "stimulus": "complement-interferon-s3",
+   "why": {
+    "correct": "$\\frac{6.0 \\times 10^6}{4.0 \\times 10^7} = 0.15$, so 15% is left."
+   },
+   "setup": {
+    "answer": "100 * (6.0e6 / 4.0e7)",
+    "mistakes": [
+     {
+      "expr": "100 * (4.0e7 / 6.0e6)",
+      "why": "That is upside down. Put the treated amount on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       6000000.0,
+       40000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-13",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show about how interferon works?",
+   "stimulus": "complement-interferon-s3",
+   "options": [
+    "Interferon is a protein, so this drug breaks it down",
+    "Interferon works through proteins the cells make",
+    "Interferon kills virus particles directly",
+    "The drug helps the virus to enter cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The warning only works if the neighbor can act on it.",
+    "options": [
+     "The drug blocks the cells from making proteins and does not break interferon down.",
+     "Right: block protein synthesis in the cells and the protection is lost.",
+     "Then blocking cell protein synthesis would not matter.",
+     "The count is close to the untreated level, not above it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-14",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does interferon given 6 hours after the virus work less well?",
+   "stimulus": "complement-interferon-s3",
+   "options": [
+    "Many cells are already infected",
+    "Interferon breaks down within 6 hours",
+    "The virus destroys interferon as it replicates",
+    "Cells stop responding to interferon once a virus has arrived"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Even late, it cuts the count sevenfold, because the cells not yet infected are protected.",
+    "options": [
+     "Right: the protection is a preparation rather than a cure.",
+     "Nothing here measures how long it lasts.",
+     "Nothing here shows that, and the count still falls well below the untreated level.",
+     "The count does fall, so the cells are still responding."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-15",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about complement are right? Select all that apply.",
+   "options": [
+    "Its pieces call eating cells toward the infection",
+    "Its targets are viruses rather than bacteria",
+    "A coat of complement makes a microbe far easier to swallow",
+    "It is made by neutrophils as they arrive"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Coat, call and pierce: three jobs from one chain of proteins.",
+    "options": [
+     "Right: that is one of its three jobs.",
+     "Its targets are mostly bacteria and other cells, not free virus particles.",
+     "Right: that is opsonization.",
+     "It circulates in blood, ready before the cells arrive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-16",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterium makes a surface protein that breaks down C3 pieces as fast as they land. Which defenses does it weaken?",
+   "options": [
+    "The pores and nothing else",
+    "The coating and nothing else",
+    "Interferon responses",
+    "Coating, calling and pores alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several bacteria carry proteins that attack this step, which shows how important it is.",
+    "options": [
+     "Coating and calling depend on those same pieces.",
+     "The chain carries on to the pores from the same step.",
+     "Those concern viruses in cells, not complement on a surface.",
+     "Right: all three jobs run through that step of the chain."
+    ]
+   }
+  },
+  {
+   "id": "mbi-complement-interferon-17",
+   "unit": "innate-immunity",
+   "topic": "complement-interferon",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about interferon are right? Select all that apply.",
+   "options": [
+    "It makes the cell that releases it immune to the virus",
+    "It is a cytokine, so it carries a message between cells",
+    "It is used up when it kills a virus particle",
+    "It protects best when cells meet it before the virus"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Think of it as an alarm that tells neighbors to lock their doors.",
+    "options": [
+     "The sending cell is usually lost; the warning is for the neighbors.",
+     "Right: that is what cytokines do.",
+     "It does not act on particles at all.",
+     "Right: the defenses have to be switched on in advance."
+    ]
+   }
+  }
+ ]
+}
