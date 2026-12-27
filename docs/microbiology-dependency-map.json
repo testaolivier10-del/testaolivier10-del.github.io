@@ -2262,6 +2262,65 @@
    ]
   },
   {
+   "id": "helminth",
+   "term": "helminth",
+   "aliases": [
+    "helminths"
+   ],
+   "taughtIn": "helminths",
+   "dependsOn": []
+  },
+  {
+   "id": "definitive-host",
+   "term": "definitive host",
+   "aliases": [],
+   "taughtIn": "helminths",
+   "dependsOn": [
+    "helminth"
+   ]
+  },
+  {
+   "id": "intermediate-host",
+   "term": "intermediate host",
+   "aliases": [],
+   "taughtIn": "helminths",
+   "dependsOn": [
+    "helminth"
+   ]
+  },
+  {
+   "id": "larva",
+   "term": "larva",
+   "aliases": [
+    "larvae",
+    "larval"
+   ],
+   "taughtIn": "helminths",
+   "dependsOn": [
+    "helminth"
+   ]
+  },
+  {
+   "id": "egg-count",
+   "term": "egg count",
+   "aliases": [
+    "eggs per gram"
+   ],
+   "taughtIn": "helminths",
+   "dependsOn": [
+    "helminth"
+   ]
+  },
+  {
+   "id": "worm-burden",
+   "term": "worm burden",
+   "aliases": [],
+   "taughtIn": "helminths",
+   "dependsOn": [
+    "egg-count"
+   ]
+  },
+  {
    "id": "phototroph",
    "term": "phototroph",
    "aliases": [
@@ -2882,6 +2941,58 @@
    "taughtIn": "counting-cells",
    "dependsOn": [
     "turbidity"
+   ]
+  },
+  {
+   "id": "biofilm",
+   "term": "biofilm",
+   "aliases": [
+    "biofilms"
+   ],
+   "taughtIn": "biofilms",
+   "dependsOn": []
+  },
+  {
+   "id": "planktonic",
+   "term": "planktonic",
+   "aliases": [
+    "planktonic cells"
+   ],
+   "taughtIn": "biofilms",
+   "dependsOn": [
+    "biofilm"
+   ]
+  },
+  {
+   "id": "biofilm-matrix",
+   "term": "biofilm matrix",
+   "aliases": [
+    "extracellular polymeric substances",
+    "EPS"
+   ],
+   "taughtIn": "biofilms",
+   "dependsOn": [
+    "biofilm"
+   ]
+  },
+  {
+   "id": "biofilm-dispersal",
+   "term": "biofilm dispersal",
+   "aliases": [
+    "dispersal"
+   ],
+   "taughtIn": "biofilms",
+   "dependsOn": [
+    "biofilm"
+   ]
+  },
+  {
+   "id": "dental-plaque",
+   "term": "dental plaque",
+   "aliases": [],
+   "taughtIn": "biofilms",
+   "dependsOn": [
+    "biofilm"
    ]
   },
   {
@@ -4224,6 +4335,83 @@
    "term": "probiotic",
    "aliases": [],
    "taughtIn": "human-microbiome",
+   "dependsOn": []
+  },
+  {
+   "id": "starter-culture",
+   "term": "starter culture",
+   "aliases": [
+    "starter cultures"
+   ],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "bioreactor",
+   "term": "bioreactor",
+   "aliases": [
+    "fermenter"
+   ],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": []
+  },
+  {
+   "id": "secondary-metabolite",
+   "term": "secondary metabolite",
+   "aliases": [],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": [
+    "bioreactor"
+   ]
+  },
+  {
+   "id": "biochemical-oxygen-demand",
+   "term": "biochemical oxygen demand",
+   "aliases": [
+    "BOD",
+    "biological oxygen demand"
+   ],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": []
+  },
+  {
+   "id": "activated-sludge",
+   "term": "activated sludge",
+   "aliases": [],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": [
+    "biochemical-oxygen-demand"
+   ]
+  },
+  {
+   "id": "anaerobic-digestion",
+   "term": "anaerobic digestion",
+   "aliases": [
+    "anaerobic digester",
+    "biogas"
+   ],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": [
+    "methanogen"
+   ]
+  },
+  {
+   "id": "indicator-organism",
+   "term": "indicator organism",
+   "aliases": [
+    "coliform",
+    "coliforms"
+   ],
+   "taughtIn": "applied-microbiology",
+   "dependsOn": []
+  },
+  {
+   "id": "bioremediation",
+   "term": "bioremediation",
+   "aliases": [],
+   "taughtIn": "applied-microbiology",
    "dependsOn": []
   },
   {

@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "applied-microbiology-s1": {
+   "kind": "quantitative",
+   "title": "A tank of yogurt",
+   "text": "Heated milk at 42 °C gets a starter culture of two species of lactic acid bacteria.",
+   "invented": true,
+   "table": {
+    "caption": "Milk turning into yogurt (invented data for practice)",
+    "cols": [
+     "Time (hours)",
+     "pH",
+     "Lactose (g/L)",
+     "Lactic acid (g/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "6.6",
+      "48",
+      "0"
+     ],
+     [
+      "2",
+      "6.2",
+      "46",
+      "2"
+     ],
+     [
+      "4",
+      "5.1",
+      "41",
+      "7"
+     ],
+     [
+      "6",
+      "4.6",
+      "38",
+      "10"
+     ]
+    ]
+   }
+  },
+  "applied-microbiology-s2": {
+   "kind": "quantitative",
+   "title": "Through a treatment plant",
+   "text": "Waste water is sampled at four points. BOD is the biochemical oxygen demand.",
+   "invented": true,
+   "table": {
+    "caption": "Water quality along the way (invented data for practice)",
+    "cols": [
+     "After",
+     "BOD (mg/L)",
+     "Ammonium nitrogen (mg/L)",
+     "<i>E. coli</i> per 100 mL"
+    ],
+    "rows": [
+     [
+      "Arrival",
+      "240",
+      "30",
+      "1 × 10<sup>7</sup>"
+     ],
+     [
+      "First settling tank",
+      "160",
+      "30",
+      "5 × 10<sup>6</sup>"
+     ],
+     [
+      "Aerated tank and second settling",
+      "16",
+      "2",
+      "1 × 10<sup>5</sup>"
+     ],
+     [
+      "Ultraviolet light",
+      "16",
+      "2",
+      "1 × 10<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "applied-microbiology-s3": {
+   "kind": "quantitative",
+   "title": "Oil in the sand",
+   "text": "Jars of beach sand get 1,000 mg of oil per kg. They stand for 60 days, open to the air.",
+   "invented": true,
+   "table": {
+    "caption": "Oil after 60 days (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Oil left (mg/kg)"
+    ],
+    "rows": [
+     [
+      "Nothing added",
+      "900"
+     ],
+     [
+      "Nitrogen and phosphorus",
+      "420"
+     ],
+     [
+      "Nitrogen and phosphorus, sand sterilized first",
+      "890"
+     ],
+     [
+      "Oil-eating bacteria from a bottle, no nutrients",
+      "880"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-applied-microbiology-1",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is a starter culture added to milk for yogurt, when milk left in a warm place turns sour by itself?",
+   "options": [
+    "It makes the result safe and reliable",
+    "It removes the lactose from the milk",
+    "It kills the milk proteins so that they thicken",
+    "It lets the milk ferment without any warmth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large numbers of the right microbes at the start leave little room for others.",
+    "options": [
+     "Right: known species take over quickly, so chance plays a small part.",
+     "A good part of the lactose is still there in finished yogurt.",
+     "Proteins are not alive. Acid is what makes them clump.",
+     "The usual yogurt species work best at about 42 °C."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-2",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the concentration of H<sup>+</sup> rise in 6 hours?",
+   "stimulus": "applied-microbiology-s1",
+   "why": {
+    "correct": "The pH falls by 2.0, and each unit is a factor of ten: $10^{2.0} = 100$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        6.6,
+        4.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in pH. Each unit means a factor of ten."
+     },
+     {
+      "value": 20,
+      "why": "The factors multiply: 10 times 10, not 10 plus 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-3",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the lactose has been used after 6 hours?",
+   "stimulus": "applied-microbiology-s1",
+   "why": {
+    "correct": "$\\frac{48 - 38}{48} \\times 100 = 21\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        48,
+        38
+       ]
+      },
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38,
+        48
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "value": 10,
+      "why": "That is in grams per liter. Divide by the 48 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-4",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bacteria slow down after 6 hours, although most of the lactose is left. Why?",
+   "stimulus": "applied-microbiology-s1",
+   "options": [
+    "They have used up the oxygen in the milk",
+    "They have used up the proteins in the milk",
+    "They are held back by the acid they have made",
+    "They have turned into endospores in the warm milk"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same acid protects the yogurt from many other microbes.",
+    "options": [
+     "Lactic acid fermentation needs none.",
+     "Protein is still there. It forms the gel.",
+     "Right: at pH 4.6 even these bacteria grow slowly.",
+     "Lactic acid bacteria do not form endospores."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-5",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One batch stays at pH 6.5. The milk came from cows that were being treated with penicillin. What is the likely cause?",
+   "stimulus": "applied-microbiology-s1",
+   "options": [
+    "The penicillin turned the lactic acid into sugar",
+    "The penicillin used up the lactose before the start",
+    "The penicillin made the milk too warm to ferment",
+    "The penicillin stopped the starter bacteria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No acid means no working bacteria. A phage in the dairy can cause the same trouble.",
+    "options": [
+     "It does nothing of the kind.",
+     "An antibiotic does not digest sugar.",
+     "It has no effect on temperature.",
+     "Right: they are gram-positive and easily stopped by it. Dairies test milk for this reason."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-6",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the BOD has been removed at the end?",
+   "stimulus": "applied-microbiology-s2",
+   "why": {
+    "correct": "$\\frac{240 - 16}{240} \\times 100 = 93\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        240,
+        16
+       ]
+      },
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          160,
+          16
+         ]
+        },
+        160
+       ]
+      },
+      "why": "That is the aerated step alone. Start from the water on arrival, 240."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        240
+       ]
+      },
+      "why": "That is the percent that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-7",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What removes most of the BOD in the aerated tank?",
+   "stimulus": "applied-microbiology-s2",
+   "options": [
+    "The air bubbles carry the organic matter away as foam",
+    "Microbes eat it, breathe with oxygen and grow",
+    "Heavy particles sink because the water is still",
+    "Oxygen gas burns the organic matter without cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The plant does what a river does, but fast and in a small space.",
+    "options": [
+     "Air is there to supply oxygen.",
+     "Right: some leaves as carbon dioxide, and some becomes new cells that settle out.",
+     "That is the first tank. This one is stirred.",
+     "Without cells this would take far too long."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-8",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many powers of ten does the number of <i>E. coli</i> fall from arrival to the end?",
+   "stimulus": "applied-microbiology-s2",
+   "why": {
+    "correct": "$\\log \\frac{10^7}{10^2} = 5$, a 5 log reduction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10000000.0,
+        100.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the ultraviolet step alone. Start from arrival."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-9",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ultraviolet light leaves BOD unchanged. Why?",
+   "stimulus": "applied-microbiology-s2",
+   "options": [
+    "It damages DNA but leaves organic matter in the water",
+    "It works on ammonium first and has no energy left for the BOD",
+    "It adds as much organic matter as it removes from the water",
+    "It is switched off when the BOD is lower than about 20 mg/L"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each step has its own job: settling, eating and killing.",
+    "options": [
+     "Right: killing a cell does not remove its carbon.",
+     "Ammonium does not change in this step either.",
+     "Light adds no matter.",
+     "The fall in <i>E. coli</i> shows that it was on."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-10",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The air pumps fail for two days. What changes first in the water that leaves the plant?",
+   "stimulus": "applied-microbiology-s2",
+   "options": [
+    "Its BOD and ammonium fall, because fewer cells are present",
+    "Its nitrate rises, because nitrification speeds up",
+    "Its BOD and ammonium rise, because oxygen runs out",
+    "Its <i>E. coli</i> count falls, because gut bacteria need air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Air is the largest energy cost of most plants, and this is why it cannot be saved.",
+    "options": [
+     "The cells are what removes them.",
+     "Nitrification needs oxygen and stops.",
+     "Right: both respiration of the waste and nitrification depend on air.",
+     "<i>E. coli</i> can live without oxygen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-11",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the oil is gone in the jar with nitrogen and phosphorus?",
+   "stimulus": "applied-microbiology-s3",
+   "why": {
+    "correct": "$\\frac{1000 - 420}{1000} \\times 100 = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        420
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the percent that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-12",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What held back the breakdown of oil in untreated sand?",
+   "stimulus": "applied-microbiology-s3",
+   "options": [
+    "A lack of bacteria that can use oil",
+    "A lack of nitrogen and phosphorus",
+    "A lack of oxygen in the jars",
+    "A lack of time for oil to evaporate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oil is rich in carbon and nearly free of nitrogen and phosphorus. The cells starve for the parts that oil lacks.",
+    "options": [
+     "Adding such bacteria hardly helped, 880 against 900.",
+     "Right: with these added, the microbes already in the sand did the work.",
+     "The jars were open, and nothing about air was changed between them.",
+     "Evaporation is the same in all jars. It explains about 100 mg at most."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-13",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the jar with sterilized sand add to the experiment?",
+   "stimulus": "applied-microbiology-s3",
+   "options": [
+    "It shows that nutrients are harmful to living cells",
+    "It shows that oil is poisonous to microbes",
+    "It shows how fast sterile oil turns into sand",
+    "It shows that nutrients alone do not remove the oil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A killed control separates what living cells do from what happens anyway.",
+    "options": [
+     "There were no living cells to harm.",
+     "Microbes in other jars used the oil.",
+     "Oil does not turn into sand.",
+     "Right: living microbes are needed, so the loss is not simply chemical."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-14",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "To measure BOD, 6 mL of waste water is made up to 300 mL with clean water full of oxygen. The oxygen falls from 8.6 to 3.2 mg/L in 5 days. Write the setup for the BOD of the waste water, then give it in mg/L.",
+   "why": {
+    "correct": "The sample is diluted 50 times: $5.4 \\times 50 = 270$ mg/L."
+   },
+   "setup": {
+    "answer": "(8.6 - 3.2) / (6 / 300)",
+    "mistakes": [
+     {
+      "expr": "(8.6 - 3.2) * (6 / 300)",
+      "why": "The waste water is stronger than the mixture. Divide by the dilution, do not multiply."
+     },
+     {
+      "expr": "8.6 / (6 / 300)",
+      "why": "Use the oxygen that was used up, 8.6 minus 3.2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         8.6,
+         3.2
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         6,
+         300
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg/L",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-15",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drinking water is tested for <i>E. coli</i>, although most strains are harmless. Why?",
+   "options": [
+    "Because it is the most dangerous microbe in water",
+    "Because it makes other microbes in water grow",
+    "Because it points to feces, which may carry pathogens",
+    "Because it survives in water longer than viruses do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It would take hundreds of tests to look for each possible pathogen. One good indicator covers many.",
+    "options": [
+     "Most strains do no harm.",
+     "It has no such effect.",
+     "Right: it lives in the gut in large numbers and is easy to test for.",
+     "Many viruses last longer, which is a weakness of the test."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-16",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Microbes in a digester turn each gram of organic matter, measured as oxygen demand, into about 0.35 L of methane. How many liters come from 200 kg?",
+   "why": {
+    "correct": "200 kg is 200,000 g, and $200{,}000 \\times 0.35 = 70{,}000$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      1000,
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "You left the mass in kilograms. Turn it into grams first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-17",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mold makes penicillin mostly after its fast growth has ended. How should the tank be run?",
+   "options": [
+    "Grow many cells first, then feed them slowly",
+    "Harvest as soon as the cells start to divide",
+    "Keep the cells at their fastest growth to the end",
+    "Empty the tank when the sugar is half used"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Substances needed for growth appear along with it. Penicillin is a secondary metabolite and comes later.",
+    "options": [
+     "Right: slow feeding keeps the cells alive and hungry enough to go on making the product.",
+     "Hardly any product has been made by then.",
+     "Then they would make cells and little penicillin.",
+     "At that point growth is still in full swing."
+    ]
+   }
+  },
+  {
+   "id": "mbi-applied-microbiology-18",
+   "unit": "microbial-ecology",
+   "topic": "applied-microbiology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about microbes at work are right? Select all that apply.",
+   "options": [
+    "Waste water treatment aims to remove microbes from start to finish",
+    "Methane from a digester can supply part of a plant's energy",
+    "Bioremediation works best with bacteria bought from outside",
+    "Fermented food keeps longer because it holds no microbes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In each case people set the conditions, and the right microbes do the rest.",
+    "options": [
+     "Not right: the main step grows them on purpose.",
+     "Right: many plants burn it for heat and electricity.",
+     "Not right: suitable microbes are usually there and lack nutrients or oxygen.",
+     "Not right: it holds many. Their acid or alcohol stops others."
+    ]
+   }
+  }
+ ]
+}
