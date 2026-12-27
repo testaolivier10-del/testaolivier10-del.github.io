@@ -1,0 +1,60 @@
+<p>Take a photo of a page across the room and zoom in on your phone. The letters grow, and then they stay blurred however far you zoom. The camera never caught the detail, so enlarging cannot bring it back. A microscope works under the same rule. To see a bacterium well you need three things: magnification, resolution and contrast.</p>
+
+<h2>Magnification: how much larger</h2>
+<p><b>Magnification</b> is the size of the image divided by the real size. A common light microscope enlarges twice, first in the objective and then in the eyepiece, so you multiply: a 100× objective with a 10× eyepiece gives 1000×. Each step up in magnification shows a smaller circle of the sample.</p>
+<div class="worked">
+<p><b>Worked problem: real size from a photograph.</b> A cell is 27 mm long on a print marked 18,000×. How long is the real cell?</p>
+<p><b>1. Rule:</b> real size = image size / magnification.</p>
+<p><b>2. One unit:</b> 27 mm = 27,000 µm.</p>
+<p><b>3. Divide:</b> $\frac{27000}{18000} = 1.5$ µm.</p>
+<p><b>4. Does it make sense?</b> Yes, 1.5 µm is a common length for a bacterium. An answer of 1.5 mm or 1.5 nm would point to a slip with units.</p>
+</div>
+
+<h2>Resolution: how fine</h2>
+<p>Light spreads slightly when it passes a lens, so a point becomes a small disc. When two points are too close, their discs merge. The <b>resolution</b> is the shortest distance at which you still see two:</p>
+<p>$$d = \frac{0.61\lambda}{NA}$$</p>
+<p>Here λ is the wavelength of the light and NA is the <b>numerical aperture</b>, a number printed on the lens. It tells how wide a cone of light the lens collects. Some books use 0.5 in place of 0.61. The two come from slightly different definitions of "just separate", so use the one your course gives.</p>
+<figure id="fig-resolution" data-fig="microscopy-resolution"><figcaption>Computed images of the same two dots in green light. The better lens does not enlarge more. It blurs less.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: what can this lens separate?</b> A 40× objective has NA 0.75 and is used with light of 500 nm. Can it separate two granules 0.35 µm apart?</p>
+<p><b>1. Resolution:</b> $d = \frac{0.61 \times 500}{0.75} = 407$ nm.</p>
+<p><b>2. Compare in one unit:</b> 0.35 µm is 350 nm, which is less than 407 nm.</p>
+<p><b>3. Answer:</b> no, they look like one. A lens with NA 1.25 gives 244 nm and would separate them.</p>
+</div>
+<p>With the best lenses and blue light, <i>d</i> is about 0.2 µm. So a light microscope shows the shape of a bacterium but not a ribosome, and most viruses are out of reach.</p>
+
+<h2>Why the 100× lens needs oil</h2>
+<p>Light bends when it goes from glass into air. Rays that leave the slide at a steep angle bend so far that they miss the lens. <b>Immersion oil</b> bends light about as much as glass does. With oil in the gap, the steep rays go straight on into the lens. In air the NA cannot pass 1. With oil it reaches about 1.25 to 1.4.</p>
+<figure id="fig-oil" data-fig="microscopy-oil"><figcaption>Oil does not enlarge the image. It lets the lens catch more light.</figcaption></figure>
+
+<h2>Contrast: standing out</h2>
+<p>A live bacterium is mostly water, and it is nearly colorless. In ordinary light it is a ghost. <b>Contrast</b> is the difference between the object and its background, and there are several ways to raise it:</p>
+<ul>
+<li><b>Stains</b> color the cells. Most stained cells are dead. The next page is about stains.</li>
+<li><b>Phase contrast</b> uses the fact that light is slowed a little inside a cell. It turns the delay into dark and bright, so live cells can be watched.</li>
+<li><b>Dark field</b> lights the sample from the side. Cells shine on a black background, which helps with very thin ones.</li>
+<li><b>Fluorescence</b> shows only what carries a glowing dye or protein. You choose what to tag, such as DNA or one protein.</li>
+</ul>
+<figure id="fig-looks" data-fig="microscopy-four-looks"><figcaption>Each method answers a different question about the same cell.</figcaption></figure>
+
+<h2>Electron microscopes</h2>
+<p>A beam of electrons has a far shorter wavelength than light, so an <b>electron microscope</b> shows details of a few nanometers or less. The price is that the beam needs a vacuum. Samples are dead, and dried or frozen.</p>
+<table class="compare">
+<thead><tr><th>Microscope</th><th>Finest detail</th><th>Live cells</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Bright field, stained</th><td>about 0.2 µm</td><td>Usually not</td><td>Shape, and how a stain divides groups</td></tr>
+<tr><th>Phase contrast</th><td>about 0.2 µm</td><td>Yes</td><td>Watching cells swim and divide</td></tr>
+<tr><th>Fluorescence</th><td>about 0.2 µm</td><td>Often</td><td>Finding one kind of molecule</td></tr>
+<tr><th>Transmission (TEM)</th><td>1 to 2 nm for cells</td><td>No</td><td>Layers and parts inside, viruses</td></tr>
+<tr><th>Scanning (SEM)</th><td>A few nm</td><td>No</td><td>The surface, in depth</td></tr>
+</tbody>
+</table>
+<p>Newer light methods can place single glowing molecules to within tens of nanometers. They work around the limit by lighting only a few molecules at a time.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding the lenses.</b> 10× and 40× give 400×, not 50×.</li>
+<li><b>Calling a large <i>d</i> good resolution.</b> A smaller distance is better.</li>
+<li><b>Mixing mm, µm and nm.</b> Convert before you divide. 1 mm is 1,000 µm, and 1 µm is 1,000 nm.</li>
+<li><b>Trusting "×" on a copied picture.</b> The scale bar survives resizing. The magnification does not.</li>
+</ul>

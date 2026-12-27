@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "microscopy-s1": {
+   "kind": "quantitative",
+   "title": "A teaching microscope",
+   "text": "A microscope has a 10× eyepiece and four objectives. NA stands for numerical aperture. With the 4× objective, the circle you see is 4.4 mm across.",
+   "invented": true,
+   "table": {
+    "caption": "The four objectives (invented data for practice)",
+    "cols": [
+     "Objective",
+     "NA",
+     "Used with"
+    ],
+    "rows": [
+     [
+      "4×",
+      "0.10",
+      "air"
+     ],
+     [
+      "10×",
+      "0.25",
+      "air"
+     ],
+     [
+      "40×",
+      "0.65",
+      "air"
+     ],
+     [
+      "100×",
+      "1.25",
+      "oil"
+     ]
+    ]
+   }
+  },
+  "microscopy-s2": {
+   "kind": "quantitative",
+   "title": "Measuring on a photograph",
+   "text": "A photograph from an electron microscope is printed at 30,000×.",
+   "invented": true,
+   "table": {
+    "caption": "Sizes on the print (invented data for practice)",
+    "cols": [
+     "Part of the cell",
+     "Size on the print (mm)"
+    ],
+    "rows": [
+     [
+      "Length of the cell",
+      "66"
+     ],
+     [
+      "Width of the cell",
+      "21"
+     ],
+     [
+      "Thickness of the wall",
+      "1.2"
+     ]
+    ]
+   }
+  },
+  "microscopy-s3": {
+   "kind": "quantitative",
+   "title": "Which microscope?",
+   "text": "A lab has four microscopes.",
+   "source": "typical values for routine instruments",
+   "table": {
+    "caption": "Four microscopes, typical values",
+    "cols": [
+     "Microscope",
+     "Smallest detail",
+     "Live cells?",
+     "What the image shows"
+    ],
+    "rows": [
+     [
+      "Phase-contrast",
+      "about 250 nm",
+      "Yes",
+      "Whole cells, no stain needed"
+     ],
+     [
+      "Fluorescence",
+      "about 250 nm",
+      "Often",
+      "Only the parts that carry a glowing tag"
+     ],
+     [
+      "Transmission electron (TEM)",
+      "1 to 2 nm",
+      "No",
+      "A very thin slice through the cell"
+     ],
+     [
+      "Scanning electron (SEM)",
+      "a few nm",
+      "No",
+      "The surface of the cell"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-microscopy-1",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the resolution of a microscope tell you?",
+   "options": [
+    "How many times larger the image is than the object",
+    "How bright the object is against its background",
+    "How wide the area is that you can see at one time",
+    "How close two points can lie and still look separate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Magnification makes the image larger. Resolution decides whether the larger image shows anything new.",
+    "options": [
+     "That is magnification.",
+     "That is contrast.",
+     "That is the field of view.",
+     "Right: it is a distance, and a smaller one means finer detail."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-2",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total magnification with the 40× objective?",
+   "stimulus": "microscopy-s1",
+   "why": {
+    "correct": "Multiply the eyepiece by the objective: $10 \\times 40 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "magnify",
+     "args": [
+      10,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "You added. Each lens enlarges the image of the one before it, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-3",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is the circle you see with the 40× objective, in µm?",
+   "stimulus": "microscopy-s1",
+   "why": {
+    "correct": "Going from 4× to 40× enlarges everything 10 times, so you see a circle 10 times narrower: $\\frac{4400}{10} = 440$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4400,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 44000,
+      "why": "You multiplied. Higher magnification shows a smaller piece of the sample."
+     },
+     {
+      "value": 0.44,
+      "why": "That is in mm. The question asks for µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-4",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resolution of the 100× objective in green light of 550 nm? Use $d = \\frac{0.61\\lambda}{NA}$ and give the answer in nm.",
+   "stimulus": "microscopy-s1",
+   "why": {
+    "correct": "$\\frac{0.61 \\times 550}{1.25} = 268$ nm, or about 0.27 µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.61,
+        550
+       ]
+      },
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.61,
+        550,
+        1.25
+       ]
+      },
+      "why": "You multiplied by the numerical aperture. A larger aperture gives a smaller distance, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.61,
+          550
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You divided by the magnification. The formula uses the numerical aperture, 1.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-5",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two dots on a cell are 0.20 µm apart. What do you see with the 100× objective in green light?",
+   "stimulus": "microscopy-s1",
+   "options": [
+    "One dot, since they are closer than 0.27 µm",
+    "Two dots, since the image is enlarged 1000 times",
+    "Two dots, since bacteria can be seen at this size",
+    "No dots, since nothing under 1 µm shows up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the distance with the resolution, not with the magnification.",
+    "options": [
+     "Right: the distance is below the resolution, so their images run together.",
+     "Enlarging a blur gives a larger blur.",
+     "A bacterium is 1 µm or more. The dots are much closer than that.",
+     "A small object can still be seen as a spot. It just has no detail."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-6",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the real cell, in µm?",
+   "stimulus": "microscopy-s2",
+   "why": {
+    "correct": "66 mm is 66,000 µm, and $\\frac{66000}{30000} = 2.2$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realSize",
+     "args": [
+      66000,
+      30000
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.0022,
+      "why": "That is in mm. Turn 66 mm into 66,000 µm before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-7",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How thick is the real wall, in nm?",
+   "stimulus": "microscopy-s2",
+   "why": {
+    "correct": "1.2 mm is 1,200,000 nm, and $\\frac{1200000}{30000} = 40$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realSize",
+     "args": [
+      1200000,
+      30000
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "That is in µm. Multiply by 1,000 for nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-8",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The editor wants a bar on the print that stands for 500 nm. Write the setup for its length in mm. Then give the number.",
+   "stimulus": "microscopy-s2",
+   "why": {
+    "correct": "Real size times magnification: $500 \\times 30000 = 1.5 \\times 10^7$ nm, and there are $10^6$ nm in a mm, so 15 mm."
+   },
+   "setup": {
+    "answer": "500 * 30000 / 1e6",
+    "mistakes": [
+     {
+      "expr": "500 / 30000 / 1e6 * 1",
+      "why": "You divided by the magnification. The image is larger than the real thing, so multiply."
+     },
+     {
+      "expr": "500 * 30000 / 1e3",
+      "why": "That is in µm. There are a million nm in a mm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         500,
+         30000
+        ]
+       },
+       1000000
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "mbi-microscopy-9",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The print is copied at half its size. The label \"30,000×\" and the 500 nm bar are copied with it. What is now true?",
+   "stimulus": "microscopy-s2",
+   "options": [
+    "Both the label and the bar are still right",
+    "The label is right and the bar is wrong",
+    "The bar is right and the label is wrong",
+    "Both the label and the bar are now wrong"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why journals ask for scale bars and not for a magnification.",
+    "options": [
+     "The image shrank, so it is no longer 30,000 times larger than the cell.",
+     "It is the other way around.",
+     "Right: the bar shrank with the cell. The magnification is now 15,000×.",
+     "The bar and the cell shrank together, so the bar still fits."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-10",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You want to watch unstained bacteria swim. Which one do you choose?",
+   "stimulus": "microscopy-s3",
+   "options": [
+    "The fluorescence microscope",
+    "The phase-contrast microscope",
+    "The transmission electron microscope",
+    "The scanning electron microscope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start from what the sample must be: here it must be alive.",
+    "options": [
+     "The cells carry no glowing tag, so the image would be dark.",
+     "Right: it shows live cells without a stain.",
+     "The sample sits in a vacuum. The cells would be dead.",
+     "The sample is dried and coated, so nothing swims."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-11",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know whether a 7 nm layer lies inside or outside the wall. Which one do you choose?",
+   "stimulus": "microscopy-s3",
+   "options": [
+    "The phase-contrast microscope",
+    "The scanning electron microscope",
+    "The transmission electron microscope",
+    "The fluorescence microscope"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two needs decide it: the size of the detail, and a view into the cell.",
+    "options": [
+     "A layer of 7 nm is far below its 250 nm limit.",
+     "It shows the surface. The order of the layers is seen in a slice.",
+     "Right: it resolves a few nm and shows a slice through all the layers.",
+     "The layer would glow, but its place would be blurred over about 250 nm."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-12",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein is tagged so that it glows. In the fluorescence microscope each cell shows one bright spot 250 nm wide at its middle. What can you conclude about the size of the real cluster?",
+   "stimulus": "microscopy-s3",
+   "options": [
+    "It is 250 nm wide, as the image shows",
+    "It is wider than 250 nm, since light spreads",
+    "It is a single protein, since there is one spot in it",
+    "It is at most 250 nm wide, perhaps far less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When an object looks exactly as large as the resolution limit, suspect the limit.",
+    "options": [
+     "Any object smaller than the limit makes a spot about this wide.",
+     "Spreading makes the spot wider than the object, not narrower.",
+     "One spot could hold hundreds of proteins close together.",
+     "Right: 250 nm is the limit of the microscope, so the spot sets an upper bound."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-13",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the explanation of oil.",
+   "why": {
+    "correct": "More light at steep angles carries the fine detail."
+   },
+   "specific": {
+    "frame": "Light that leaves the slide into air ___. Oil bends light about as much as ___ does. So more light enters the lens, the numerical aperture ___, and finer detail can be seen.",
+    "slots": {
+     "a": {
+      "label": "Glass to air",
+      "options": [
+       "bends away from the lens",
+       "is absorbed by the air"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Air absorbs almost no light. The loss comes from bending."
+      }
+     },
+     "b": {
+      "label": "Oil matches",
+      "options": [
+       "glass",
+       "air",
+       "the bacterium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If oil matched air, it would change nothing.",
+       "2": "What counts is the path from the slide to the lens."
+      }
+     },
+     "c": {
+      "label": "Numerical aperture",
+      "options": [
+       "can go above 1",
+       "falls below 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the limit with air. Oil raises it."
+      }
+     }
+    },
+    "model": "Light that leaves glass into air bends away from the lens. Oil bends light about as much as glass, so the light keeps going straight, and the numerical aperture can go above 1."
+   }
+  },
+  {
+   "id": "mbi-microscopy-14",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make finer detail visible in a light microscope? Select all that apply.",
+   "options": [
+    "Changing from red light to blue light",
+    "Changing from a 10× to a 20× eyepiece",
+    "Changing to an objective with a higher numerical aperture",
+    "Changing to a brighter lamp of the same color"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The formula $d = 0.61\\lambda / NA$ has two things you can change: the wavelength and the aperture.",
+    "options": [
+     "Right: a shorter wavelength gives a smaller distance d.",
+     "Not right: the image gets larger and shows no new detail.",
+     "Right: d gets smaller as the aperture gets larger.",
+     "Not right: brightness is not in the formula."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-15",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You must separate two points 220 nm apart with blue light of 450 nm. What is the lowest numerical aperture that will do? Use $d = \\frac{0.61\\lambda}{NA}$.",
+   "why": {
+    "correct": "$NA = \\frac{0.61 \\times 450}{220} = 1.25$. That needs oil, since a lens in air cannot go above 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.61,
+        450
+       ]
+      },
+      220
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        220,
+        {
+         "fn": "mul",
+         "args": [
+          0.61,
+          450
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. Solve the formula for NA: 0.61 times the wavelength, divided by d."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-16",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Bacteria in a drop of water are hard to see in an ordinary light microscope, even at 1000×. What is the main reason?",
+   "options": [
+    "They are nearly colorless in water",
+    "They are smaller than the wavelength of light",
+    "They swim too fast for the eye to follow",
+    "They need a vacuum to become visible"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Magnification, resolution and contrast are three separate needs. Here the third is missing.",
+    "options": [
+     "Right: they absorb almost no light. A stain or phase contrast fixes that.",
+     "Most are 1 to 5 µm long, larger than the 0.4 to 0.7 µm waves of visible light.",
+     "Many do not swim at all, and those are hard to see as well.",
+     "That is a need of electron microscopes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microscopy-17",
+   "unit": "microbial-world",
+   "topic": "microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You focus on cells with the 100× objective and find that somebody wiped the oil off. What do you expect to see?",
+   "options": [
+    "A sharper image, since oil blurs the light",
+    "A dim and blurred image of the same cells",
+    "The same image at a tenth of the size",
+    "No image, since air blocks the light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oil changes how much light gets into the lens. It does not enlarge anything.",
+    "options": [
+     "This objective is built for oil. Without it, light is lost.",
+     "Right: much of the light bends past the lens, and the fine detail goes with it.",
+     "The glass in the lens sets the magnification, and it has not changed.",
+     "Air lets light through. It just bends more on the way out of the glass."
+    ]
+   }
+  }
+ ]
+}
