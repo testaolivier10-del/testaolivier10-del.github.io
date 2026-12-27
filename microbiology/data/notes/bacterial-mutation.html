@@ -1,0 +1,54 @@
+<p>In 1943 Salvador Luria and Max Delbrück asked a simple question. When a few bacteria survive an attack that kills all the others, had they already changed before the attack, or did the attack change them? Their answer still guides how we think about antibiotic resistance.</p>
+
+<h2>Rare errors, huge numbers</h2>
+<p>Each time a cell divides it copies its DNA, about 4.6 million base pairs in <i>Escherichia coli</i>. The copying is extremely accurate, and repair enzymes fix most slips. What gets through is a <b>spontaneous mutation</b>. Sequencing puts the rate in <i>E. coli</i> near 2 × 10<sup>−10</sup> per base pair, or one new mutation in about 1,000 divisions.</p>
+<p>That sounds like almost nothing. But one milliliter of an overnight culture holds more than a billion cells. So nearly any single-base change you can name has probably happened in it somewhere.</p>
+<div class="worked">
+<p><b>Worked problem: how many new mutants?</b> A certain resistance mutation arises once in 10<sup>8</sup> divisions. A culture grows from 1 cell to 8 × 10<sup>9</sup> cells. About how many times did this mutation arise?</p>
+<p><b>1. Count divisions.</b> Every division adds one cell, so there were about 8 × 10<sup>9</sup> divisions.</p>
+<p><b>2. Multiply by the rate:</b> $8 \times 10^9 \times 10^{-8} = 80$ separate events.</p>
+<p><b>3. Think about families.</b> An event early in growth leaves many offspring, so there are far more than 80 mutant <i>cells</i>.</p>
+</div>
+
+<h2>Rate and frequency</h2>
+<table class="compare">
+<thead><tr><th></th><th>Mutation rate</th><th>Mutant frequency</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>How likely is the mutation in one division?</td><td>What share of cells carry it now?</td></tr>
+<tr><th>Depends on</th><td>copying errors, repair, mutagens</td><td>the rate, the timing and selection</td></tr>
+<tr><th>After a drug</th><td>about the same for most drugs</td><td>can jump from one in a million to nearly all</td></tr>
+</tbody>
+</table>
+
+<h2>The fluctuation test</h2>
+<p>Luria and Delbrück grew many small cultures, each from a few cells. Then they spread each on a plate full of a virus that kills <i>E. coli</i> and counted survivors.</p>
+<ul>
+<li>If the virus <i>caused</i> the change, every plate would have the same chance at the same moment. Counts would be similar.</li>
+<li>If the change came <i>before</i>, its timing would differ. A mutation in an early generation leaves a large family. A late one leaves a single cell.</li>
+</ul>
+<figure id="fig-jackpot" data-fig="mutation-timing-jackpots"><figcaption>Each tube starts from one cell. The time of the mutation decides how many colonies grow.</figcaption></figure>
+<p>The counts jumped about wildly, with many zeros and a few "jackpots". The mutations came first. This design is the <b>fluctuation test</b>, and the part to remember is its control: many samples from <i>one</i> culture give similar counts, so the plating itself is not what varies.</p>
+
+<h2>Finding mutants that lost an ability</h2>
+<p>A resistant cell is easy to find, because it is the one that grows. How do you find a cell that can no longer make an amino acid? Such a mutant is an <b>auxotroph</b>. It will not show itself on a minimal plate.</p>
+<p>Joshua and Esther Lederberg's answer, in 1952, was <b>replica plating</b>. Colonies grow on a full plate. A velvet pad pressed onto it picks up some cells from each colony and stamps them, in the same pattern, onto new plates. A colony that is on the full plate and missing on the minimal one is your mutant, alive and waiting on the first plate.</p>
+<div class="worked">
+<p><b>Worked problem: what does it need?</b> A colony grows on full medium and on minimal medium plus arginine and proline together. It does not grow on minimal plus arginine or on minimal plus proline. What is wrong?</p>
+<p><b>1.</b> No growth on minimal medium: it is an auxotroph.</p>
+<p><b>2.</b> One amino acid at a time is not enough. Both together are.</p>
+<p><b>3.</b> It cannot make arginine <i>and</i> it cannot make proline. Two changes, or one change that hits both.</p>
+</div>
+<p>The Lederbergs also used the stamp to answer the first question again. Resistant colonies appeared at the same spots on several drug plates. So the resistant cells were already sitting at those spots on the original plate, which had never seen the drug.</p>
+
+<h2>Mutagens and the Ames test</h2>
+<p>A <b>mutagen</b> raises the mutation rate. Ultraviolet light makes neighboring thymine bases stick together. Some chemicals change a base so that it pairs wrongly, and others slide between the base pairs.</p>
+<p>The <b>Ames test</b> turns this into a screen. The test bacteria cannot make histidine. They are weakened lab strains made for this purpose. Spread them on a plate with hardly any histidine and only cells that mutate <i>back</i> form colonies. Add a chemical, and see whether the number goes up. Liver enzymes are added on some plates, because the body can turn a harmless chemical into a harmful one.</p>
+<p>A positive result means that the chemical damages DNA in bacteria. It is a warning that it may cause cancer, not proof. A negative result is not proof of safety either.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that cells mutate in order to survive.</b> They mutate, and some of them survive.</li>
+<li><b>Mixing up rate and frequency.</b> A drug can change the frequency in hours without touching the rate.</li>
+<li><b>Looking at the mean in a fluctuation test.</b> The spread is the evidence.</li>
+<li><b>Forgetting the background.</b> Colonies on the water plate come from spontaneous mutations.</li>
+</ul>

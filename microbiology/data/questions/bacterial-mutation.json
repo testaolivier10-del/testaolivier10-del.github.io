@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "bacterial-mutation-s1": {
+   "kind": "quantitative",
+   "title": "Five small cultures and one large one",
+   "text": "A harmless strain of <i>E. coli</i> is killed by a virus called T1 unless it carries a rare mutation. Cells grow without the virus in five small tubes and in one large flask. Then equal samples are spread on plates covered with the virus, and the surviving colonies are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Resistant colonies per plate (invented data for practice)",
+    "cols": [
+     "Sample",
+     "From five separate tubes",
+     "Five samples of the one flask"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "14"
+     ],
+     [
+      "2",
+      "0",
+      "17"
+     ],
+     [
+      "3",
+      "62",
+      "15"
+     ],
+     [
+      "4",
+      "4",
+      "13"
+     ],
+     [
+      "5",
+      "3",
+      "16"
+     ]
+    ]
+   }
+  },
+  "bacterial-mutation-s2": {
+   "kind": "quantitative",
+   "title": "Finding mutants with a stamp",
+   "text": "Colonies grow on a full medium that contains the amino acids. A velvet pad copies them onto three other plates. The pattern is: + for growth, − for none.",
+   "invented": true,
+   "table": {
+    "caption": "Growth after copying (invented data for practice)",
+    "cols": [
+     "Colony",
+     "Full medium",
+     "Minimal medium",
+     "Minimal plus leucine",
+     "Minimal plus histidine"
+    ],
+    "rows": [
+     [
+      "1",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "2",
+      "+",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "3",
+      "+",
+      "−",
+      "−",
+      "+"
+     ],
+     [
+      "4",
+      "+",
+      "−",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  },
+  "bacterial-mutation-s3": {
+   "kind": "quantitative",
+   "title": "Testing three samples",
+   "text": "A test strain cannot make histidine. Each plate gets 1 × 10<sup>8</sup> cells and a sample, with or without an extract of liver enzymes. Colonies are cells that mutated back.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies per plate (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Without liver extract",
+     "With liver extract"
+    ],
+    "rows": [
+     [
+      "Water",
+      "20",
+      "24"
+     ],
+     [
+      "Dye J",
+      "23",
+      "25"
+     ],
+     [
+      "Dye K",
+      "28",
+      "240"
+     ],
+     [
+      "Dye L",
+      "180",
+      "90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-mutation-1",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A dish holds an antibiotic, and a few cells form colonies. Where did the resistance mutations in these cells come from?",
+   "options": [
+    "The antibiotic changed the right gene in each cell",
+    "The cells sensed the danger and changed their DNA",
+    "The dish supplied resistance genes in the broth",
+    "Copying errors made them before the drug was added"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mutation comes first and is blind. Selection comes second and is not.",
+    "options": [
+     "Most antibiotics do not act on DNA at all, and none picks out a useful gene.",
+     "Cells cannot see which change would help.",
+     "Plain broth holds no such genes, and the question is about mutations.",
+     "Right: rare errors happen in any growing culture. The drug only shows which cells carry one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-2",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean number of colonies for the five separate tubes?",
+   "stimulus": "bacterial-mutation-s1",
+   "why": {
+    "correct": "$\\frac{1 + 0 + 62 + 4 + 3}{5} = \\frac{70}{5} = 14$ colonies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      1,
+      0,
+      62,
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "colonies",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the middle value. The mean is the total divided by 5."
+     },
+     {
+      "value": 17.5,
+      "why": "You divided by 4. The tube with no colonies counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-3",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two columns have nearly the same mean. What is the important difference?",
+   "stimulus": "bacterial-mutation-s1",
+   "options": [
+    "The separate tubes vary far more from one to the next",
+    "The separate tubes hold more resistant cells in total",
+    "The flask samples were exposed to the virus for longer",
+    "The flask samples show hardly any resistant cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The flask column shows how much sampling alone makes counts differ. The tubes differ far more than that.",
+    "options": [
+     "Right: 0 to 62 against 13 to 17.",
+     "The totals are 70 and 75, almost the same.",
+     "All plates were treated the same way.",
+     "Each flask sample has 13 or more."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-4",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the plate with 62 colonies tell you about its tube?",
+   "stimulus": "bacterial-mutation-s1",
+   "options": [
+    "The virus caused more mutations there",
+    "The plate was spread with a larger sample",
+    "A mutation happened early, and the cell had many offspring",
+    "The cells in that tube copied their DNA with more errors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Early mutation, big family. Late mutation, small family. That is why the counts jump about.",
+    "options": [
+     "The virus was the same on each plate. A cause at plating would give similar counts.",
+     "The samples were equal.",
+     "Right: an early mutant doubles along with everyone else and leaves a large family.",
+     "One jackpot among five tubes is what chance timing gives. No special tube is needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-5",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the virus itself caused the mutations, at the moment of plating. What would the tube column look like?",
+   "stimulus": "bacterial-mutation-s1",
+   "options": [
+    "Most tubes at 0 and one tube at several hundred",
+    "Similar counts, about as even as the flask column",
+    "No colonies in the tubes and many from the flask",
+    "Counts that rise steadily from tube 1 to tube 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two ideas predict different spreads, not different means. That is what makes the test work.",
+    "options": [
+     "That is even more uneven, which points to mutations before plating.",
+     "Right: each plate would get the same chance at the same moment.",
+     "Equal samples with equal exposure would behave alike.",
+     "Nothing in the experiment changes in order from tube to tube."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-6",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What can colony 2 no longer do?",
+   "stimulus": "bacterial-mutation-s2",
+   "options": [
+    "Take up leucine from the medium",
+    "Make its own leucine",
+    "Make its own histidine",
+    "Use the sugar in minimal medium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nutrient that repairs growth is the one the cell cannot make.",
+    "options": [
+     "It grows when leucine is given, so it takes leucine up.",
+     "Right: it grows on minimal medium once leucine is added.",
+     "Adding histidine does not help it.",
+     "It grows on minimal medium plus leucine, which has the same sugar."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-7",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best next step for colony 4?",
+   "stimulus": "bacterial-mutation-s2",
+   "options": [
+    "Discard it, because it is dead",
+    "Give it more leucine than before",
+    "Record that it can make its own amino acids",
+    "Test other nutrients, and pairs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growth on full medium and nowhere else means that the missing thing has not been found yet.",
+    "options": [
+     "It grows on the full medium, so it is alive.",
+     "Leucine alone did not help, and a cell needs only a small amount.",
+     "Then it would grow on minimal medium.",
+     "Right: it needs something else, or both leucine and histidine together."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-8",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must the colonies be copied from a full medium?",
+   "stimulus": "bacterial-mutation-s2",
+   "options": [
+    "Mutants grow faster there than other cells do",
+    "The full medium causes the mutations of interest",
+    "The mutants would not form a colony without the nutrient",
+    "The velvet pad picks up cells from full medium better"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A mutant defined by what it cannot do is found by comparing a plate where it grows with one where it does not.",
+    "options": [
+     "They grow about as well as the rest. The point is that they grow at all.",
+     "It feeds cells. It does not aim changes at genes.",
+     "Right: you cannot pick a colony that never appeared.",
+     "The pad works on any plate with colonies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-9",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 600 colonies on the full medium, 594 grow on minimal medium. What do the other 6 have in common?",
+   "stimulus": "bacterial-mutation-s2",
+   "options": [
+    "Each needs something in the full medium",
+    "Each has a mutation in the same gene",
+    "Each was damaged when the pad touched it",
+    "Each is resistant to an antibiotic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Copying a second time from the original plate would rule out a bad transfer.",
+    "options": [
+     "Right: that is what the comparison shows, and the added nutrients then sort them.",
+     "They may have different needs, so different genes can be hit.",
+     "Six colonies that failed for that reason would fail at random. Check by copying again.",
+     "No antibiotic was used."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-10",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does dye K raise the count over water, with liver extract?",
+   "stimulus": "bacterial-mutation-s3",
+   "why": {
+    "correct": "$\\frac{240}{24} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      240,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        240,
+        28
+       ]
+      },
+      "why": "That compares dye K with and without the extract. Compare it with water on the same kind of plate."
+     },
+     {
+      "value": 216,
+      "why": "That is the difference. A factor is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-11",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about dye K?",
+   "stimulus": "bacterial-mutation-s3",
+   "options": [
+    "It is a mutagen as it is, and the liver makes it harmless",
+    "It becomes a mutagen after liver enzymes change it",
+    "It is harmless, because water also gives colonies",
+    "It supplies histidine, so the cells do not need to mutate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some chemicals become dangerous only inside the body. That is why the test includes liver enzymes.",
+    "options": [
+     "Without the extract it is close to water, 28 against 20.",
+     "Right: 28 without the extract, 240 with it.",
+     "Water gives 24, ten times fewer.",
+     "Then the count would be high without the extract as well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-12",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion about dye L fits the data?",
+   "stimulus": "bacterial-mutation-s3",
+   "options": [
+    "It has no effect on DNA in either condition",
+    "It kills the bacteria without the extract",
+    "It acts as a mutagen once liver enzymes change it",
+    "It is a mutagen that liver enzymes partly disarm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare each number with water in the same column.",
+    "options": [
+     "Both counts are well above water.",
+     "It gives more colonies there, not fewer.",
+     "It is strongest without the extract.",
+     "Right: 180 drops to 90, still about 4 times the water count."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-13",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How often does a cell mutate back on the plate with water and no extract? Write the setup, then give the number as cells that mutated back per cell plated. You may type it as 3e-6.",
+   "stimulus": "bacterial-mutation-s3",
+   "why": {
+    "correct": "$\\frac{20}{1 \\times 10^8} = 2 \\times 10^{-7}$, or one cell in 5 million."
+   },
+   "setup": {
+    "answer": "20 / (1 * 10^8)",
+    "mistakes": [
+     {
+      "expr": "10^8 / 20",
+      "why": "That is upside down. It says how many cells there are for each one that mutated back."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       20,
+       100000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-14",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are there any colonies on the plates with water?",
+   "stimulus": "bacterial-mutation-s3",
+   "options": [
+    "Some cells mutate back without any help",
+    "Water contains enough histidine for a few cells",
+    "The liver extract makes histidine for the cells",
+    "The test strain grows slowly without histidine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No test for mutagens makes sense without the background count.",
+    "options": [
+     "Right: this is the background that each sample is compared with.",
+     "Pure water holds none.",
+     "The first column had no extract and still gave 20.",
+     "It needs histidine. A trace in the agar allows a few divisions, but not a colony."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-15",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>E. coli</i> makes about 1 × 10<sup>−3</sup> new mutations per genome in each division. A culture has just gone from 5 × 10<sup>8</sup> to 1 × 10<sup>9</sup> cells. About how many new mutations arose in that last doubling?",
+   "why": {
+    "correct": "The 5 × 10<sup>8</sup> cells each divided once: $5 \\times 10^8 \\times 10^{-3} = 5 \\times 10^5$ new mutations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500000000.0,
+      0.001
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 1000000.0,
+      "why": "You used the number of cells at the end. Only 5 × 10<sup>8</sup> divisions took place."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-16",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about selection in bacteria are right? Select all that apply.",
+   "options": [
+    "Selection changes how common a mutation is",
+    "Selection raises the chance that a useful mutation happens",
+    "A mutant that is favored with a drug is also favored without it",
+    "A population with no mutants to start with will survive a strong drug"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Mutation supplies the differences. Selection decides which ones spread.",
+    "options": [
+     "Right: it lets some cells multiply while others do not.",
+     "Not right: it acts on the mutations that are already there.",
+     "Not right: a resistance mutation often has a cost and can be lost when the drug is gone.",
+     "Not right: with nobody able to grow, there is nothing to select."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-17",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In many small cultures of 2 × 10<sup>7</sup> cells, 37% of the tubes have no mutant at all. That share means an average of 1.0 mutation per tube. What is the mutation rate per cell?",
+   "why": {
+    "correct": "$\\frac{1.0}{2 \\times 10^7} = 5 \\times 10^{-8}$ per cell. If mutations fall at random with a mean of 1, the share of tubes with none is $e^{-1} = 0.37$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      20000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.37,
+        20000000.0
+       ]
+      },
+      "why": "The 37% is the share of tubes with none. Use the mean number of mutations per tube, 1.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-mutation-18",
+   "unit": "microbial-genetics",
+   "topic": "bacterial-mutation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A strain has lost the system that repairs copying errors, and its mutation rate is 100 times higher. What do you expect? Select all that apply.",
+   "options": [
+    "Its mutations will mostly be helpful ones",
+    "More of its cells will carry a given resistance mutation",
+    "It will slowly collect harmful changes as well",
+    "Its DNA will be copied 100 times faster"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Such strains can gain when conditions change quickly and pay for it when they are steady.",
+    "options": [
+     "Not right: a higher rate brings more of all kinds, and few are helpful.",
+     "Right: more errors in each gene mean more mutants before any drug is used.",
+     "Right: most changes that matter do harm.",
+     "Not right: accuracy is what changed."
+    ]
+   }
+  }
+ ]
+}
