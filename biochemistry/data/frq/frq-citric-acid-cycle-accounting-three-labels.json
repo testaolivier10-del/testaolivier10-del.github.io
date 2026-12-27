@@ -1,0 +1,219 @@
+{
+ "id": "frq-citric-acid-cycle-accounting-three-labels",
+ "type": "problem",
+ "points": 10,
+ "title": "One pyruvate, three labels",
+ "units": [
+  "citric-acid-cycle"
+ ],
+ "topics": [
+  "citric-acid-cycle-accounting",
+  "citric-acid-cycle-steps",
+  "pyruvate-dehydrogenase"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three batches of mitochondria",
+  "invented": true,
+  "text": "Mitochondria get a small pulse of pyruvate labeled with <sup>14</sup>C at one carbon, followed by plenty of pyruvate without label. Carbon 1 is the carboxylate, carbon 2 the C=O carbon and carbon 3 the CH<sub>3</sub>. The <sup>14</sup>C released as CO<sub>2</sub> is measured after each turn of the cycle. Assume that no intermediate leaves the cycle.",
+  "table": {
+   "caption": "<sup>14</sup>C released as CO<sub>2</sub>, % of the label given (invented data for practice)",
+   "cols": [
+    "Labeled carbon",
+    "Before the cycle",
+    "Turn 1",
+    "Turn 2",
+    "Turn 3"
+   ],
+   "rows": [
+    [
+     "X",
+     "0",
+     "0",
+     "100",
+     "0"
+    ],
+    [
+     "Y",
+     "100",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Z",
+     "0",
+     "0",
+     "0",
+     "50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Match X, Y and Z to carbons 1, 2 and 3 of pyruvate. Explain how you know Y.",
+   "rubric": [
+    {
+     "point": "Y is carbon 1, because the pyruvate dehydrogenase complex releases the carboxylate as CO<sub>2</sub>.",
+     "accept": [
+      "\"C1 is lost as pyruvate becomes acetyl-CoA\""
+     ]
+    },
+    {
+     "point": "X is carbon 2 and Z is carbon 3.",
+     "accept": [
+      "X is the C=O carbon of the acetyl group and Z its CH<sub>3</sub> carbon"
+     ]
+    }
+   ],
+   "sample": "Y is carbon 1: all of it leaves before the cycle, in the step from pyruvate to acetyl-CoA. X is carbon 2, which becomes the C=O carbon of the acetyl group and leaves in turn 2. Z is carbon 3, the CH<sub>3</sub> carbon."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Two CO<sub>2</sub> leave in turn 1, but no label from X or Z does. Explain why.",
+   "rubric": [
+    {
+     "point": "The two CO<sub>2</sub> of a turn come from oxaloacetate carbons that were already in the cycle.",
+     "accept": [
+      "\"they are the two carboxylates of oxaloacetate\""
+     ]
+    },
+    {
+     "point": "Aconitase acts on the arm of citrate that came from oxaloacetate, so the acetyl arm is not cut.",
+     "accept": [
+      "the enzyme can tell the two arms of citrate apart (citrate is prochiral)"
+     ]
+    }
+   ],
+   "sample": "Aconitase moves the –OH onto the arm that came from oxaloacetate. The cuts in steps 3 and 4 therefore remove the two carboxylates of oxaloacetate, and both acetyl carbons stay in."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the label from Z is still in the cycle after turn 5?",
+   "rubric": [
+    {
+     "point": "Half of the remaining label leaves in each turn from turn 3 on.",
+     "accept": [
+      "shows 50%, then 25%, then 12.5%"
+     ]
+    },
+    {
+     "point": "12.5% is left.",
+     "accept": [
+      "1/8"
+     ]
+    }
+   ],
+   "sample": "After turn 2 all of it is left. After turn 3: 50%. After turn 4: 25%. After turn 5: 12.5%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "That is what is left after turn 4. Take half once more."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How many ATP does one pyruvate give when it is oxidized completely? Show the count, with 2.5 ATP for NADH and 1.5 for FADH<sub>2</sub>.",
+   "rubric": [
+    {
+     "point": "4 NADH, 1 FADH<sub>2</sub> and 1 GTP.",
+     "accept": [
+      "1 NADH before the cycle and 3 in it"
+     ]
+    },
+    {
+     "point": "10 + 1.5 + 1 = 12.5 ATP.",
+     "accept": [
+      "12.5"
+     ]
+    }
+   ],
+   "sample": "One NADH from the pyruvate dehydrogenase complex and three from the cycle make 4 × 2.5 = 10. Add 1.5 for FADH<sub>2</sub> and 1 for GTP: 12.5 ATP.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         2.5
+        ]
+       },
+       1.5,
+       1
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "That is for acetyl-CoA. Pyruvate gives one more NADH before the cycle."
+      },
+      {
+       "value": 15,
+       "why": "That uses the older values of 3 and 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A new batch gets malonate, which blocks succinate dehydrogenase, together with some oxaloacetate and pyruvate labeled as in X. Which molecule collects the label, and at what kind of position?",
+   "rubric": [
+    {
+     "point": "Succinate builds up and holds the label.",
+     "accept": [
+      "\"succinate, because the next enzyme is blocked\""
+     ]
+    },
+    {
+     "point": "The label is in a carboxylate carbon of succinate.",
+     "accept": [
+      "the carboxylate that came from the acetyl group"
+     ]
+    }
+   ],
+   "sample": "The acetyl group joins oxaloacetate and goes as far as succinate, which cannot be oxidized. The C=O carbon of the acetyl group is now one of the two carboxylates of succinate, so the label sits there and none leaves as CO<sub>2</sub>."
+  }
+ ]
+}

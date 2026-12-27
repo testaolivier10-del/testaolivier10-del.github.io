@@ -1,0 +1,71 @@
+{
+ "topic": "citric-acid-cycle-regulation",
+ "hook": "When you sprint, the citric acid cycle in your leg muscles can speed up many times over within seconds. Nobody builds new enzyme that fast. A few small molecules, already in the matrix, do the talking.",
+ "prereq": [
+  {
+   "q": "Which kind of step is the best place to control a pathway?",
+   "options": [
+    "One that is far from equilibrium",
+    "One that is close to equilibrium",
+    "The one with the smallest substrate"
+   ],
+   "correct": 0,
+   "why": "Changing the enzyme then changes the flow, and the step does not simply run back.",
+   "review": "metabolic-control"
+  },
+  {
+   "q": "What does phosphate added to an enzyme by a kinase do?",
+   "options": [
+    "It can turn the enzyme on or off",
+    "It always turns the enzyme on",
+    "It is used up as fuel"
+   ],
+   "correct": 0,
+   "why": "The effect depends on the enzyme.",
+   "review": "covalent-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "citric-acid-cycle-regulation-switch",
+  "caption": "The products of the complex turn on the enzyme that switches it off."
+ },
+ "chain": [
+  {
+   "cause": "Muscle works and splits ATP",
+   "effect": "ADP and calcium rise"
+  },
+  {
+   "cause": "The respiratory chain runs faster",
+   "effect": "NADH falls and NAD<sup>+</sup> rises"
+  },
+  {
+   "cause": "Calcium turns on the phosphatase",
+   "effect": "the pyruvate dehydrogenase complex is switched on"
+  },
+  {
+   "cause": "ADP and calcium turn on steps 3 and 4",
+   "effect": "the cycle runs faster and supplies more NADH"
+  }
+ ],
+ "ideas": [
+  "<b>Gate before the cycle:</b> the pyruvate dehydrogenase complex. Phosphate on E1 means off.",
+  "<b>Three gates in the cycle:</b> steps 1, 3 and 4.",
+  "<b>Slow down:</b> NADH, ATP, acetyl-CoA (at the gate), citrate, succinyl-CoA.",
+  "<b>Speed up:</b> ADP, NAD<sup>+</sup>, calcium, and more substrate."
+ ],
+ "misconception": {
+  "wrong": "Phosphorylation switches the pyruvate dehydrogenase complex on.",
+  "right": "Here phosphate means off. The kinase turns the complex off, and the phosphatase turns it on."
+ },
+ "check": [
+  "bch-citric-acid-cycle-regulation-1",
+  "bch-citric-acid-cycle-regulation-3",
+  "bch-citric-acid-cycle-regulation-4",
+  "bch-citric-acid-cycle-regulation-5",
+  "bch-citric-acid-cycle-regulation-6",
+  "bch-citric-acid-cycle-regulation-11",
+  "bch-citric-acid-cycle-regulation-13",
+  "bch-citric-acid-cycle-regulation-15"
+ ],
+ "summary": "The cycle follows the cell's need for ATP. The pyruvate dehydrogenase complex is slowed by its products and switched off by a kinase. Citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase respond to NADH, ADP, calcium and their own products."
+}
