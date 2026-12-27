@@ -65,7 +65,7 @@
   "polysaccharides-s3": {
    "kind": "quantitative",
    "title": "Many ends, fast release",
-   "text": "An enzyme takes glucose off nonreducing ends, one unit at a time, at 15 units per second for each end. Three polymers have 6000 glucose units each. There is enough enzyme for every end.",
+   "text": "An enzyme takes glucose off nonreducing ends, one unit at a time, at 4 units per second for each end. Three polymers have 6000 glucose units each. There is enough enzyme for every end.",
    "invented": true,
    "table": {
     "caption": "Ends in three polymers of the same size (invented data for practice)",
@@ -314,21 +314,21 @@
    "q": "How many glucose units come off the polymer with many branches in the first second?",
    "stimulus": "polysaccharides-s3",
    "why": {
-    "correct": "$500 \\times 15 = 7500$ per second at the start. That is more than the molecule holds, so it would be used up in under a second if nothing slowed it."
+    "correct": "$500 \\times 4 = 2000$ units, a third of the molecule in one second. The straight polymer gives up 4."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       500,
-      15
+      4
      ]
     },
     "prob": false,
     "tol": 10,
     "mistakes": [
      {
-      "value": 15,
+      "value": 4,
       "why": "That is the rate at one end. All 500 ends are used at once."
      },
      {
@@ -336,7 +336,7 @@
        "fn": "mul",
        "args": [
         240,
-        15
+        4
        ]
       },
       "why": "That is the polymer with few branches."
@@ -355,17 +355,17 @@
    "q": "Write the setup for the time, in seconds, to take 5% of the units off the straight polymer. Then give the number.",
    "stimulus": "polysaccharides-s3",
    "why": {
-    "correct": "5% of 6000 is 300 units, and one end gives 15 per second: 20 s."
+    "correct": "5% of 6000 is 300 units, and one end gives 4 per second: 75 s."
    },
    "setup": {
-    "answer": "0.05 * 6000 / 15",
+    "answer": "0.05 * 6000 / 4",
     "mistakes": [
      {
-      "expr": "0.05 * 6000 / (15 * 240)",
+      "expr": "0.05 * 6000 / (4 * 240)",
       "why": "That uses the ends of the polymer with few branches. The straight one has a single nonreducing end."
      },
      {
-      "expr": "0.05 * 6000 * 15",
+      "expr": "0.05 * 6000 * 4",
       "why": "Divide the units by the rate. Multiplying gives units that are not seconds."
      }
     ],
@@ -380,7 +380,7 @@
          6000
         ]
        },
-       15
+       4
       ]
      },
      "prob": false,
@@ -396,7 +396,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "In a real cell, a person has glycogen with very few branches. What do you predict during sudden exercise?",
+   "q": "Suppose a person’s muscle glycogen has very few branches. What do you predict during sudden exercise?",
    "stimulus": "polysaccharides-s3",
    "options": [
     "Glucose is released more slowly than usual",

@@ -16,3 +16,4 @@
 - Biochemistry, peptide-charge notes: "about one in five" histone residues being lysine or arginine is from memory; confirm it against the UniProt sequences.
 - Cell biology, `extracellular-matrix`: collagen half unwound near 40 °C with OH groups and 25 °C without is the usual pair of values, but no page the reviewer opened prints it; confirm in a textbook.
 - Cell biology, `stem-cells`: Japan's two conditional approvals (March 2026) are dated in the notes; refresh them, and the diabetes and eye trials, before launch.
+- Biochemistry, `sugar-rings`: open-chain glucose is given as "under 0.1%". Wikipedia prints both 0.02% and 0.25%; compare with the assigned textbook.
