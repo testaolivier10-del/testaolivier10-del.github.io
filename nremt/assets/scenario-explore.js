@@ -617,6 +617,7 @@
     function poseFig(pose){
       var w = WEAR[St.id], old = St.months >= 660, who = St.kind === 'adult' ? (old ? 'adultold' : 'adult') : St.kind === 'female' ? (old ? 'femaleold' : 'female') : St.kind;
       var o = Array.isArray(w) ? w[St.kind === 'female' ? 1 : 0] : w || ANY[who], young = who.replace('old', '');
+      if(St.female && (St.kind === 'child' || St.kind === 'toddler' && St.months >= 36) && has('girl', o, pose)) return has('girl', o, pose);
       return has(who, o, pose) || has(young, o, pose) || (St.kind === 'child' || St.kind === 'toddler' ? has('toddler', o, pose) || has('child', o, pose) : null) || (pose === 'back' ? has(who, ANY[who], pose) || has(young, ANY[young], pose) : null) || (pose ? null : has(who, ANY[who]) || has(young, ANY[young]));
     }
     function fig(){
