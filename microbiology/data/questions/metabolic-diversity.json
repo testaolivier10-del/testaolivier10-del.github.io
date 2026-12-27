@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "metabolic-diversity-s1": {
+   "kind": "quantitative",
+   "title": "Four isolates from a pond",
+   "text": "A student puts four microbes from a pond into tubes of the same mineral solution. Each tube also gets the additions in its column and nothing else. The tubes with acetate, a small organic acid, hold no oxygen. The other tubes hold air.",
+   "invented": true,
+   "table": {
+    "caption": "Growth after 10 days (invented data for practice)",
+    "cols": [
+     "Isolate",
+     "Dark, glucose",
+     "Dark, CO<sub>2</sub> and H<sub>2</sub>",
+     "Light, CO<sub>2</sub>",
+     "Light, acetate"
+    ],
+    "rows": [
+     [
+      "1",
+      "grows",
+      "no growth",
+      "no growth",
+      "no growth"
+     ],
+     [
+      "2",
+      "no growth",
+      "grows",
+      "no growth",
+      "no growth"
+     ],
+     [
+      "3",
+      "no growth",
+      "no growth",
+      "grows",
+      "no growth"
+     ],
+     [
+      "4",
+      "grows",
+      "no growth",
+      "no growth",
+      "grows"
+     ]
+    ]
+   }
+  },
+  "metabolic-diversity-s2": {
+   "kind": "quantitative",
+   "title": "Following labeled carbon",
+   "text": "Three isolates grow with acetate and with CO<sub>2</sub> whose carbon carries a label that can be measured. The label shows how much of the carbon in the new cells came from CO<sub>2</sub>. The rest came from acetate.",
+   "invented": true,
+   "table": {
+    "caption": "Source of cell carbon (invented data for practice)",
+    "cols": [
+     "Isolate",
+     "Carbon from CO<sub>2</sub> (µg)",
+     "Total carbon in new cells (µg)"
+    ],
+    "rows": [
+     [
+      "P",
+      "240",
+      "250"
+     ],
+     [
+      "Q",
+      "9",
+      "300"
+     ],
+     [
+      "R",
+      "126",
+      "280"
+     ]
+    ]
+   }
+  },
+  "metabolic-diversity-s3": {
+   "kind": "quantitative",
+   "title": "Where the sugar goes",
+   "text": "A chemoorganoheterotroph grows with plenty of oxygen on glucose, its only food. It releases no waste except CO<sub>2</sub> and water.",
+   "invented": true,
+   "table": {
+    "caption": "One liter of culture (invented data for practice)",
+    "cols": [
+     "Material",
+     "Mass (g)",
+     "Carbon in it"
+    ],
+    "rows": [
+     [
+      "Glucose used",
+      "5.0",
+      "40%"
+     ],
+     [
+      "Dry cells formed",
+      "2.4",
+      "50%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-metabolic-diversity-1",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a microbe an autotroph?",
+   "options": [
+    "It gets its energy from sunlight",
+    "It can live without any oxygen gas",
+    "It builds its cells from carbon dioxide",
+    "It takes electrons from minerals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Auto\" and \"hetero\" answer one question: where does the carbon come from?",
+    "options": [
+     "That is a phototroph. Many autotrophs live in the dark and use chemicals for energy.",
+     "Oxygen use is a separate matter. Autotrophs are found with oxygen and without it.",
+     "Right: the word is about the carbon source, and an autotroph uses CO<sub>2</sub>.",
+     "That is a lithotroph. The word autotroph says nothing about electrons."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-2",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does isolate 2 get its energy?",
+   "stimulus": "metabolic-diversity-s1",
+   "options": [
+    "From carbon dioxide",
+    "From hydrogen gas",
+    "From light",
+    "From glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the dark, energy must come from a chemical that can give up electrons. H<sub>2</sub> can, and CO<sub>2</sub> cannot.",
+    "options": [
+     "CO<sub>2</sub> has no electrons left to give. Here it is the carbon source.",
+     "Right: it grows in the dark, so not from light, and H<sub>2</sub> is the only electron-rich substance in that tube.",
+     "It grows in the dark tube, and it does not grow in light with CO<sub>2</sub>.",
+     "It does not grow in the glucose tube."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-3",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Isolate 3 takes its electrons from water. What is its full name?",
+   "stimulus": "metabolic-diversity-s1",
+   "options": [
+    "Photolithoautotroph",
+    "Photoorganoheterotroph",
+    "Chemolithoautotroph",
+    "Chemoorganoheterotroph"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the name in three parts: energy, electrons, carbon. Cyanobacteria live this way.",
+    "options": [
+     "Right: light for energy, an inorganic electron source and CO<sub>2</sub> for carbon.",
+     "That would need organic compounds for electrons and carbon. Its tube has none.",
+     "It grows only with light, so its energy does not come from a chemical.",
+     "That fits the glucose tube, where isolate 3 did not grow."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-4",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Isolate 4 grows in two tubes. What is the best reading?",
+   "stimulus": "metabolic-diversity-s1",
+   "options": [
+    "It is a mixture, because one microbe has one way of life",
+    "It uses carbon dioxide as its carbon source in light and glucose in the dark",
+    "It uses light as its carbon source when there is no glucose",
+    "It is a heterotroph that can use light or a chemical for energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both tubes hold organic carbon. What changes between them is the energy source.",
+    "options": [
+     "Some microbes can switch. Certain purple bacteria use light when there is no oxygen and respire in the dark.",
+     "In light with CO<sub>2</sub> alone it did not grow. It needed the acetate.",
+     "Light carries energy and no atoms, so it cannot be a carbon source.",
+     "Right: both tubes give it organic carbon, and only the energy source changes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-5",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The light and acetate tube of isolate 4 is wrapped in foil. There is still no oxygen, and this isolate cannot ferment acetate. What happens?",
+   "stimulus": "metabolic-diversity-s1",
+   "options": [
+    "It keeps growing, because acetate is food",
+    "It stops growing, because it has lost its energy source",
+    "It switches to carbon dioxide as its carbon source",
+    "It grows faster, because light damages cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carbon and energy are two separate needs. Taking away either one stops growth.",
+    "options": [
+     "Acetate is its carbon source here. Without oxygen or light it has no way to get energy.",
+     "Right: carbon is still there, but a cell also needs energy to build with it.",
+     "That would cost even more energy, and it now has none.",
+     "For this isolate the light was its energy supply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-6",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the carbon in isolate P came from CO<sub>2</sub>?",
+   "stimulus": "metabolic-diversity-s2",
+   "why": {
+    "correct": "$\\frac{240}{250} = 0.96$, or 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      240,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        250
+       ]
+      },
+      "why": "That is the share from acetate. The question asks about CO<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-7",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many micrograms of carbon did isolate R take from acetate?",
+   "stimulus": "metabolic-diversity-s2",
+   "why": {
+    "correct": "All the carbon that did not come from CO<sub>2</sub> came from acetate: 280 − 126 = 154 µg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      280,
+      126
+     ]
+    },
+    "prob": false,
+    "unit": "µg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 126,
+      "why": "That is the carbon from CO<sub>2</sub>. Subtract it from the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-8",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Isolate Q took 3% of its carbon from CO<sub>2</sub>. How should it be named?",
+   "stimulus": "metabolic-diversity-s2",
+   "options": [
+    "An autotroph, because it can use CO<sub>2</sub>",
+    "A phototroph, because it can build with some CO<sub>2</sub>",
+    "A heterotroph, because it lives on acetate",
+    "A lithotroph, because CO<sub>2</sub> is inorganic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even your own cells attach some CO<sub>2</sub> to other molecules. What counts is the main source of carbon.",
+    "options": [
+     "The name follows the main carbon source, which here is acetate.",
+     "That word is about light, which this test did not look at.",
+     "Right: heterotrophs add a little CO<sub>2</sub> in a few reactions, but they cannot live on it.",
+     "That word is about the source of electrons, and CO<sub>2</sub> gives none."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-9",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three isolates are moved to a solution with CO<sub>2</sub> as the only carbon source, with their usual energy source. Which prediction fits the data best?",
+   "stimulus": "metabolic-diversity-s2",
+   "options": [
+    "P grows well and Q does not grow",
+    "Q grows well and P does not grow",
+    "Neither grows, because acetate is gone",
+    "Q and P grow equally well on CO<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The label shows what a cell can already do. R is harder to predict, because it used both sources at once.",
+    "options": [
+     "Right: P already built 96% of itself from CO<sub>2</sub>, and Q took almost all its carbon from acetate.",
+     "This is the reverse of what the labels show.",
+     "P hardly used acetate, so losing it matters little.",
+     "Their carbon sources were very different: 96% and 3% from CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-10",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of carbon were in the glucose?",
+   "stimulus": "metabolic-diversity-s3",
+   "why": {
+    "correct": "$5.0 \\times 0.40 = 2.0$ g of carbon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5.0,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the whole mass of glucose. Only 40% of it is carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-11",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the fraction of the carbon in the glucose that ended up in cells. Then give the number.",
+   "stimulus": "metabolic-diversity-s3",
+   "why": {
+    "correct": "$\\frac{2.4 \\times 0.50}{5.0 \\times 0.40} = \\frac{1.2}{2.0} = 0.60$, so 60% of the carbon was built into cells."
+   },
+   "setup": {
+    "answer": "(2.4 * 0.50) / (5.0 * 0.40)",
+    "mistakes": [
+     {
+      "expr": "(2.4 * 0.40) / (5.0 * 0.50)",
+      "why": "The two carbon shares are swapped. Cells are 50% carbon and glucose is 40%."
+     },
+     {
+      "expr": "(5.0 * 0.40) / (2.4 * 0.50)",
+      "why": "Upside down: the question asks what part of the food became cells, so the cells go on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2.4,
+         0.5
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-12",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of carbon left as CO<sub>2</sub>?",
+   "stimulus": "metabolic-diversity-s3",
+   "why": {
+    "correct": "2.0 g of carbon went in and 1.2 g is in cells. The other 0.8 g left as CO<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        0.4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2.4,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.6,
+      "why": "You subtracted the whole masses. Work out the carbon in each one first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-13",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did some of the glucose carbon end up as CO<sub>2</sub> instead of in cells?",
+   "stimulus": "metabolic-diversity-s3",
+   "options": [
+    "The cells already had more carbon than they could use",
+    "Autotrophs in the culture changed it into CO<sub>2</sub>",
+    "Glucose turns into CO<sub>2</sub> by itself in water",
+    "Part of the glucose was broken down for energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a chemoorganoheterotroph the same sugar is fuel and building material, so part of it is always lost as CO<sub>2</sub> when it respires.",
+    "options": [
+     "If that were the reason, there would be glucose left over. Growth on food is limited by more than carbon.",
+     "Autotrophs do the opposite: they take up CO<sub>2</sub>. The culture also holds just one kind of microbe.",
+     "Glucose is stable in water. The cells changed it.",
+     "Right: for this kind of microbe one food does two jobs, energy and building material."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-14",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "<i>Escherichia coli</i> in the gut lives on sugars and other organic compounds. Complete its description.",
+   "why": {
+    "correct": "That makes it a chemoorganoheterotroph, like you."
+   },
+   "specific": {
+    "frame": "For energy it uses ___, its electrons come from ___, and its carbon comes from ___.",
+    "slots": {
+     "a": {
+      "label": "Energy source",
+      "options": [
+       "chemicals",
+       "light"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has no light-catching pigments, and the gut is dark."
+      }
+     },
+     "b": {
+      "label": "Electron source",
+      "options": [
+       "organic compounds",
+       "inorganic minerals",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make it a lithotroph. It takes electrons from food such as sugar.",
+       "2": "CO<sub>2</sub> has no electrons to give."
+      }
+     },
+     "c": {
+      "label": "Carbon source",
+      "options": [
+       "organic compounds",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make it an autotroph. It cannot live on CO<sub>2</sub> alone."
+      }
+     }
+    },
+    "model": "For energy it uses chemicals, its electrons come from organic compounds, and its carbon comes from organic compounds."
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-15",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the names are right? Select all that apply.",
+   "options": [
+    "If a microbe is a phototroph, it is also an autotroph",
+    "A chemotroph may be an autotroph or a heterotroph",
+    "A lithotroph gets its carbon from rocks",
+    "A heterotroph lives on food without needing energy"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Take the parts one at a time: photo or chemo for energy, litho or organo for electrons, auto or hetero for carbon.",
+    "options": [
+     "Not right: photoheterotrophs use light for energy and organic compounds for carbon.",
+     "Right: energy and carbon are separate questions.",
+     "Not right: the word is about electrons. Most lithotrophs get carbon from CO<sub>2</sub>.",
+     "Not right: it needs energy too, and it often gets it from the same food."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-16",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nearly all bacteria that cause human disease are chemoorganoheterotrophs. What explains this best?",
+   "options": [
+    "They evolved from cells of the human body",
+    "The body is dark and rich in organic compounds",
+    "Autotrophs need oxygen, and most of the body has very little",
+    "Lithotrophs are killed by contact with skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A way of life fits a place. Inside a body, organic food is plentiful and light is absent.",
+    "options": [
+     "Bacteria are far older than animals and did not come from them.",
+     "Right: tissue offers sugars and amino acids but no light, so this way of life fits.",
+     "Many autotrophs live without oxygen, and much of the body has oxygen anyway.",
+     "There is no such general effect. They simply find little to live on."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-17",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample from a dark cave wall grows on ammonia, oxygen and CO<sub>2</sub>, with no organic compounds at all. What is it?",
+   "options": [
+    "A photoautotroph",
+    "A photoheterotroph",
+    "A chemolithoautotroph",
+    "A chemoorganoheterotroph"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dark means chemo. Ammonia is inorganic, so litho. Carbon from CO<sub>2</sub> means auto.",
+    "options": [
+     "There is no light in a dark cave.",
+     "It has neither light nor organic carbon.",
+     "Right: ammonia gives energy and electrons, and CO<sub>2</sub> gives carbon.",
+     "It was given no organic compounds."
+    ]
+   }
+  },
+  {
+   "id": "mbi-metabolic-diversity-18",
+   "unit": "microbial-metabolism",
+   "topic": "metabolic-diversity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All light is cut off from a lake for months. Which group in the lake is hurt first, and which later?",
+   "options": [
+    "Phototrophs first, then heterotrophs that eat what they made",
+    "Heterotrophs first, then the phototrophs that they were feeding",
+    "Chemotrophs first, then the phototrophs around them",
+    "Both at the same time, since each one needs light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Autotrophs make the organic matter that heterotrophs live on. Without them the food runs out.",
+    "options": [
+     "Right: phototrophs lose their energy at once. Heterotrophs last until the organic matter runs out.",
+     "The feeding goes the other way: phototrophs make the organic matter.",
+     "Chemotrophs do not use light directly, so they are not hurt first.",
+     "Heterotrophs need organic food. They do not need light themselves."
+    ]
+   }
+  }
+ ]
+}

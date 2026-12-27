@@ -2829,6 +2829,515 @@
    "dependsOn": [
     "cytokine"
    ]
+  },
+  {
+   "id": "adaptive-immunity",
+   "term": "adaptive immunity",
+   "aliases": [
+    "adaptive immune response",
+    "adaptive response"
+   ],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": []
+  },
+  {
+   "id": "antigen",
+   "term": "antigen",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": []
+  },
+  {
+   "id": "epitope",
+   "term": "epitope",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": [
+    "antigen"
+   ]
+  },
+  {
+   "id": "lymphocyte",
+   "term": "lymphocyte",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": []
+  },
+  {
+   "id": "b-cell",
+   "term": "B cell",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": [
+    "lymphocyte",
+    "antigen"
+   ]
+  },
+  {
+   "id": "t-cell",
+   "term": "T cell",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": [
+    "lymphocyte",
+    "antigen"
+   ]
+  },
+  {
+   "id": "antibody",
+   "term": "antibody",
+   "aliases": [],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": [
+    "b-cell",
+    "antigen"
+   ]
+  },
+  {
+   "id": "clonal-selection",
+   "term": "clonal selection",
+   "aliases": [
+    "clonal expansion"
+   ],
+   "taughtIn": "antigens-lymphocytes",
+   "dependsOn": [
+    "lymphocyte",
+    "antigen"
+   ]
+  },
+  {
+   "id": "plasma-cell",
+   "term": "plasma cell",
+   "aliases": [],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "b-cell",
+    "antibody"
+   ]
+  },
+  {
+   "id": "variable-region",
+   "term": "variable region",
+   "aliases": [],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "constant-region",
+   "term": "constant region",
+   "aliases": [],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "antibody-class",
+   "term": "antibody class",
+   "aliases": [
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE",
+    "IgD",
+    "immunoglobulin"
+   ],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "constant-region"
+   ]
+  },
+  {
+   "id": "neutralizing-antibody",
+   "term": "neutralizing antibody",
+   "aliases": [],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "agglutination",
+   "term": "agglutination",
+   "aliases": [
+    "agglutinate"
+   ],
+   "taughtIn": "antibodies",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "mhc",
+   "term": "MHC molecule",
+   "aliases": [
+    "MHC",
+    "MHC class I",
+    "MHC class II"
+   ],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "antigen"
+   ]
+  },
+  {
+   "id": "antigen-presentation",
+   "term": "antigen presentation",
+   "aliases": [],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "mhc"
+   ]
+  },
+  {
+   "id": "antigen-presenting-cell",
+   "term": "antigen-presenting cell",
+   "aliases": [],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "antigen-presentation"
+   ]
+  },
+  {
+   "id": "t-cell-receptor",
+   "term": "T cell receptor",
+   "aliases": [],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "t-cell",
+    "mhc"
+   ]
+  },
+  {
+   "id": "helper-t-cell",
+   "term": "helper T cell",
+   "aliases": [
+    "CD4 T cell"
+   ],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "t-cell",
+    "mhc"
+   ]
+  },
+  {
+   "id": "cytotoxic-t-cell",
+   "term": "cytotoxic T cell",
+   "aliases": [
+    "CD8 T cell"
+   ],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "t-cell",
+    "mhc"
+   ]
+  },
+  {
+   "id": "costimulation",
+   "term": "costimulation",
+   "aliases": [
+    "costimulatory signal"
+   ],
+   "taughtIn": "antigen-presentation",
+   "dependsOn": [
+    "antigen-presenting-cell"
+   ]
+  },
+  {
+   "id": "memory-cell",
+   "term": "memory cell",
+   "aliases": [
+    "memory B cell",
+    "memory T cell"
+   ],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "clonal-selection"
+   ]
+  },
+  {
+   "id": "primary-response",
+   "term": "primary response",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "secondary-response",
+   "term": "secondary response",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "memory-cell",
+    "primary-response"
+   ]
+  },
+  {
+   "id": "class-switching",
+   "term": "class switching",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "antibody-class",
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "affinity-maturation",
+   "term": "affinity maturation",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "variable-region",
+    "clonal-selection"
+   ]
+  },
+  {
+   "id": "active-immunity",
+   "term": "active immunity",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "memory-cell"
+   ]
+  },
+  {
+   "id": "passive-immunity",
+   "term": "passive immunity",
+   "aliases": [],
+   "taughtIn": "immune-memory",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "live-attenuated-vaccine",
+   "term": "live attenuated vaccine",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "active-immunity"
+   ]
+  },
+  {
+   "id": "inactivated-vaccine",
+   "term": "inactivated vaccine",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "active-immunity"
+   ]
+  },
+  {
+   "id": "subunit-vaccine",
+   "term": "subunit vaccine",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "epitope"
+   ]
+  },
+  {
+   "id": "conjugate-vaccine",
+   "term": "conjugate vaccine",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "mrna-vaccine",
+   "term": "mRNA vaccine",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "antigen-presentation"
+   ]
+  },
+  {
+   "id": "adjuvant",
+   "term": "adjuvant",
+   "aliases": [],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "costimulation"
+   ]
+  },
+  {
+   "id": "vaccine-effectiveness",
+   "term": "vaccine effectiveness",
+   "aliases": [
+    "vaccine efficacy"
+   ],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "attack-rate"
+   ]
+  },
+  {
+   "id": "herd-immunity",
+   "term": "herd immunity",
+   "aliases": [
+    "herd immunity threshold"
+   ],
+   "taughtIn": "vaccines",
+   "dependsOn": [
+    "basic-reproduction-number"
+   ]
+  },
+  {
+   "id": "hypersensitivity",
+   "term": "hypersensitivity",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "allergen",
+   "term": "allergen",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "antigen"
+   ]
+  },
+  {
+   "id": "anaphylaxis",
+   "term": "anaphylaxis",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "allergen",
+    "mast-cell"
+   ]
+  },
+  {
+   "id": "immune-complex",
+   "term": "immune complex",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "contact-dermatitis",
+   "term": "contact dermatitis",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "t-cell"
+   ]
+  },
+  {
+   "id": "self-tolerance",
+   "term": "self-tolerance",
+   "aliases": [],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "clonal-selection"
+   ]
+  },
+  {
+   "id": "autoimmune-disease",
+   "term": "autoimmune disease",
+   "aliases": [
+    "autoimmunity"
+   ],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "self-tolerance"
+   ]
+  },
+  {
+   "id": "immunodeficiency",
+   "term": "immunodeficiency disorder",
+   "aliases": [
+    "immunodeficiencies"
+   ],
+   "taughtIn": "hypersensitivity-autoimmunity",
+   "dependsOn": [
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "immunoassay",
+   "term": "immunoassay",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "antibody",
+    "antigen"
+   ]
+  },
+  {
+   "id": "elisa",
+   "term": "ELISA",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "immunoassay"
+   ]
+  },
+  {
+   "id": "monoclonal-antibody",
+   "term": "monoclonal antibody",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "clonal-selection"
+   ]
+  },
+  {
+   "id": "lateral-flow-test",
+   "term": "lateral flow test",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "immunoassay"
+   ]
+  },
+  {
+   "id": "antibody-titer",
+   "term": "antibody titer",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "antibody"
+   ]
+  },
+  {
+   "id": "diagnostic-sensitivity",
+   "term": "diagnostic sensitivity",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": []
+  },
+  {
+   "id": "diagnostic-specificity",
+   "term": "diagnostic specificity",
+   "aliases": [],
+   "taughtIn": "immunoassays",
+   "dependsOn": []
+  },
+  {
+   "id": "positive-predictive-value",
+   "term": "positive predictive value",
+   "aliases": [
+    "predictive value"
+   ],
+   "taughtIn": "immunoassays",
+   "dependsOn": [
+    "diagnostic-sensitivity",
+    "prevalence"
+   ]
   }
  ],
  "circularDependencies": []
