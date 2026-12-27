@@ -13,7 +13,7 @@
 <p>An <b>attack rate</b> is a special case used in outbreaks: the percent of one defined exposed group who fell ill. It is what you calculate for the guests at a wedding or the children in one classroom.</p>
 
 <h2>Endemic, epidemic, pandemic</h2>
-<p><b>Endemic</b> means present all the time at a fairly steady level in that population. <b>Epidemic</b> means clearly more cases than usual there. <b>Pandemic</b> means an epidemic that has spread across several countries or continents. None of the three says anything about how severe the illness is, and what counts as an epidemic depends on what is usual in that place. Ten cases of measles is an epidemic in a country that has not seen it in years, and nothing unusual where it is endemic.</p>
+<p><b>Endemic</b> means present all the time at a fairly steady level in that population. <b>Epidemic</b> means clearly more cases than usual there. <b>Pandemic</b> means an epidemic that has spread across several countries or continents. An <b>outbreak</b> is the same idea as an epidemic, usually in a smaller area or group. None of these words says anything about how severe the illness is, and what counts as an epidemic depends on what is usual in that place. Ten linked cases of measles are an outbreak in a country that has not seen it in years, and nothing unusual where it is endemic.</p>
 
 <h2>The epidemic curve</h2>
 <p>An <b>epidemic curve</b> is a bar chart of cases by the date they fell ill. Its shape is evidence.</p>
@@ -22,7 +22,9 @@
 <p>The curve also dates the exposure. Count back from the peak by one typical incubation period and you have an estimate of when it happened, which narrows the list of suspect meals or events.</p>
 
 <h2>R<sub>0</sub> and what it takes to stop a disease</h2>
-<p>The <b>basic reproduction number</b>, R<sub>0</sub>, is the average number of new cases one case causes in a population where nobody is protected. Above 1 the disease can grow; below 1 it fades out. Once some people are protected, what matters is the effective reproduction number, which counts only the contacts that can still be infected.</p>
+<p>The <b>basic reproduction number</b>, R<sub>0</sub>, is the average number of new cases one case causes in a population where nobody is protected. Above 1 the disease can grow; below 1 it fades out. Once some people are protected, what matters is the effective reproduction number, which counts only the contacts that can still be infected:</p>
+<p>$R_0 \times (1 - \text{share protected})$</p>
+<p>With R<sub>0</sub> = 5 and 60% protected, each case causes $5 \times 0.40 = 2$ new ones, so the outbreak still grows.</p>
 <p>That gives a useful formula. To push the effective number below 1, the share of the population that has to be protected is</p>
 <p>$1 - \frac{1}{R_0}$</p>
 <figure id="fig-threshold" data-fig="epidemiology-herd-threshold"><figcaption>The curve rises steeply at first and then flattens near the top. Every extra point of R<sub>0</sub> costs less coverage than the one before.</figcaption></figure>

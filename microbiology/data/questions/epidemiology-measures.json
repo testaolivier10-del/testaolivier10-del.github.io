@@ -10,7 +10,7 @@
     "cols": [
      "Year",
      "New cases",
-     "People with the disease on 30 June",
+     "People with the disease at the end of the year",
      "Cured or died during the year"
     ],
     "rows": [
@@ -18,19 +18,19 @@
       "1",
       "400",
       "1,200",
-      "260"
+      "240"
      ],
      [
       "2",
       "450",
       "1,390",
-      "300"
+      "260"
      ],
      [
       "3",
       "300",
       "1,390",
-      "320"
+      "300"
      ]
     ]
    }
@@ -56,12 +56,12 @@
      [
       "2",
       "26",
-      "2"
+      "3"
      ],
      [
       "3",
       "31",
-      "3"
+      "2"
      ],
      [
       "4",
@@ -76,7 +76,7 @@
      [
       "6",
       "0",
-      "9"
+      "5"
      ],
      [
       "7",
@@ -107,7 +107,7 @@
      [
       "1",
       "21",
-      "1"
+      "0"
      ],
      [
       "2",
@@ -230,7 +230,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What was the prevalence on 30 June of year 3, as a percent of the town?",
+   "q": "What was the prevalence at the end of year 3, as a percent of the town?",
    "stimulus": "epidemiology-measures-s1",
    "why": {
     "correct": "$\\frac{1390}{50{,}000} = 2.78\\%$."
@@ -269,7 +269,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Prevalence is the same in years 2 and 3 although fewer people fell ill in year 3. How is that possible?",
+   "q": "Prevalence is the same at the end of years 2 and 3, although fewer people fell ill in year 3. How is that possible?",
    "stimulus": "epidemiology-measures-s1",
    "options": [
     "As many people left the pool as entered it",
@@ -281,7 +281,7 @@
    "why": {
     "correct": "A level stays put when the inflow and the outflow are equal, whatever their size.",
     "options": [
-     "Right: 300 new cases arrived and 320 left, so the level barely moved.",
+     "Right: 300 new cases arrived and 300 left, so the level did not move.",
      "New cases are exactly what fills it.",
      "The question says the population stays at 50,000.",
      "Both can be reported either way, and that is not what changed here."
@@ -668,15 +668,15 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Measles is often given an R<sub>0</sub> of 15. Write the setup for the percent that must be protected, then give the number.",
+   "q": "Teaching values of R<sub>0</sub> for measles run from 12 to 18. Write the setup for the percent that must be protected at the highest value, then give the number.",
    "why": {
-    "correct": "$1 - \\frac{1}{15} = 0.933$, so about 93%. That is why measles needs such high vaccine coverage."
+    "correct": "$1 - \\frac{1}{18} = 0.944$, so about 94%. That is why measles needs such high vaccine coverage."
    },
    "setup": {
-    "answer": "100 * (1 - 1/15)",
+    "answer": "100 * (1 - 1/18)",
     "mistakes": [
      {
-      "expr": "100 * (1/15)",
+      "expr": "100 * (1/18)",
       "why": "That is the percent that could stay unprotected, not the percent that must be protected."
      }
     ],
@@ -688,7 +688,7 @@
        {
         "fn": "herd",
         "args": [
-         15
+         18
         ]
        }
       ]
@@ -708,43 +708,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What share of the population must be protected against disease Y? Give a percent.",
+   "q": "In one town, 90% of people are protected against disease Z. What is the effective reproduction number there?",
    "stimulus": "epidemiology-measures-s4",
    "why": {
-    "correct": "$1 - \\frac{1}{6} = 0.833$, so 83%."
+    "correct": "One contact in ten can still be infected, so $12 \\times (1 - 0.90) = 1.2$. That is still above 1, so the disease can spread even with 90% protected."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      100,
+      12,
       {
-       "fn": "herd",
+       "fn": "sub",
        "args": [
-        6
+        1,
+        0.9
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.02,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        100,
-        {
-         "fn": "herd",
-         "args": [
-          12
-         ]
-        }
+        12,
+        0.9
        ]
       },
-      "why": "That is disease Z, with R<sub>0</sub> = 12."
+      "why": "That counts the contacts who are protected. Use the share who are not."
      }
     ]
    }

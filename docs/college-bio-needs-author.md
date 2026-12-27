@@ -21,3 +21,6 @@
 - Biochemistry 3.2: our allowed-angle map opens 32% to alanine; published hard-ball values are about 20 to 30%. The page says so. Keep our map, or redraw it with stricter limits?
 - Biochemistry, light-reactions: the course uses 14/3 protons per ATP (14 c subunits), so 2.6 ATP per O<sub>2</sub>; a measurement on the spinach enzyme gives 4.0 (Steigmiller 2008), which would give 3. Keep the structural count?
 - Microbiology, whole course: "gram stain" is written with a small g in running text. CDC style is "Gram stain" but "gram-negative". Change it everywhere?
+- Microbiology 12.3 `inflammation-fever`: C-reactive protein half-life is given as about 19 hours. The reviewer confirmed the 4-6 hour rise and 36-50 hour peak but found no page printing the half-life; confirm in the assigned textbook.
+- Microbiology 12.4 `complement-interferon`: complement is called "about thirty proteins". Counts in print run from about 30 to over 50 depending on what is counted; keep thirty?
+- Microbiology 11.5 `epidemiology-measures`: the notes say a review found measles R0 estimates varying more widely than 12 to 18 (Guerra 2017). Only the citation sentence was readable; add the review's own range if the paper is available.
