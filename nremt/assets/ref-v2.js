@@ -414,11 +414,12 @@
        the hands and feet alone), the face by grimace and cry, the clamped cord */
     function newborn(a){
       var B = window.LevlBodyFigs, f = B.figs['infant.base.nb' + a[3]], L = f.landmarks, u = L.umbilicus, dx = (f.w - 560) / 2;
-      var ends = [L.handR, L.handL, L.toeR, L.toeL].map(function(p, i){ return '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1] - (i > 1 ? 24 : 0)) + '" r="86" fill="url(#rc2-nbblue)"/>'; }).join('');
-      return '<defs><clipPath id="rc2-nbskin"><path d="' + f.skinOutline + '"/></clipPath><radialGradient id="rc2-nbblue"><stop offset="0" stop-color="#5B6FB8" stop-opacity=".75"/><stop offset=".6" stop-color="#5B6FB8" stop-opacity=".6"/><stop offset="1" stop-color="#5B6FB8" stop-opacity="0"/></radialGradient></defs>' +
-        '<g transform="scale(.4) translate(' + f1(-f.w / 2) + ' -480)"><path class="ef-shadow" d="' + f.outline + '" transform="translate(10 14)" filter="url(#ef-blur)"/><image href="' + B.url(f) + '" width="' + f.w + '" height="' + f.h + '"/>' +
+      var ends = [L.handR, L.handL, L.toeR, L.toeL].map(function(p, i){ return '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1] - (i > 1 ? 24 : 0)) + '" r="' + (i > 1 ? 96 : 84) + '" fill="url(#rc2-nbends)"/>'; }).join('');
+      var ys = f.outline.match(/-?[\d.]+[ ,]-?[\d.]+/g).map(function(q){ return +q.split(/[ ,]/)[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), sc = Math.min(0.4, 372 / (y1 - y0));
+      return '<defs><radialGradient id="rc2-nbends"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="rc2-nbm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + f.w + '" height="' + f.h + '">' + ends + '</mask></defs>' +
+        '<g transform="scale(' + sc.toFixed(3) + ') translate(' + f1(-f.w / 2) + ' ' + f1(sc < 0.4 ? -(y0 + y1) / 2 : -480) + ')"><path class="ef-shadow" d="' + f.outline + '" transform="translate(10 14)" filter="url(#ef-blur)"/><image href="' + B.url(f) + '" width="' + f.w + '" height="' + f.h + '"/>' +
         B.face('ef-', f, [[a[4] === 2 || a[2] === 2 ? 'talk' : a[2] === 1 ? 'grim' : 'none', 'rc2-nb-face']], dx) +
-        '<g class="rc2-nb-tint" clip-path="url(#rc2-nbskin)">' + (a[0] === 0 ? '<path d="' + f.skinOutline + '" fill="#6F82BE" fill-opacity=".5"/>' : a[0] === 1 ? ends : '') + '</g>' +
+        '<g class="rc2-nb-tint">' + (a[0] < 2 ? '<image href="' + B.url(f).replace('.webp', '-blue.webp') + '" width="' + f.w + '" height="' + f.h + '"' + (a[0] === 1 ? ' mask="url(#rc2-nbm)"' : '') + '/>' : '') + '</g>' +
         '<path d="M' + f1(u[0]) + ' ' + f1(u[1]) + 'q22 -34 8 -64" fill="none" stroke="#B99A6A" stroke-width="15" stroke-linecap="round"/><path d="M' + f1(u[0]) + ' ' + f1(u[1]) + 'q22 -34 8 -64" fill="none" stroke="#E3D2AE" stroke-width="9" stroke-linecap="round"/><rect x="' + f1(u[0] - 22) + '" y="' + f1(u[1] - 72) + '" width="60" height="17" rx="7" fill="#2F6FB5" stroke="#1C4D86" stroke-width="2.5"/></g>';
     }
     function startTag(s){

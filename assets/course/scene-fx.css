@@ -5,7 +5,7 @@
 .fx-drift,.fx-sway,.fx-bob,.fx-swim,.fx-tail,.fx-fin,.fx-weed,.fx-wave,.fx-glow,.fx-twinkle,.fx-spin,.fx-breathe,.fx-flow,.fx-rise,.fx-blink,.fx-shake,.fx-wing,.fx-hop,.fx-strip,.fx-flash{animation-duration:var(--fx-d,6s);animation-delay:var(--fx-l,0s);animation-iteration-count:infinite;animation-timing-function:ease-in-out;}
 .fx-drift{animation-name:fx-drift;animation-direction:alternate;}
 .fx-sway{animation-name:fx-sway;animation-direction:alternate;transform-origin:0 0;}
-.fx-bob{animation-name:fx-bob;animation-direction:alternate;}
+.fx-bob{animation-name:fx-bob;animation-direction:alternate;transform-box:fill-box;transform-origin:50% 100%;}
 .fx-swim{animation-name:fx-swim;--fx-d:11s;}
 .fx-tail{animation-name:fx-tail;--fx-d:.9s;animation-direction:alternate;transform-origin:0 0;}
 .fx-fin{animation-name:fx-fin;--fx-d:.7s;animation-direction:alternate;}

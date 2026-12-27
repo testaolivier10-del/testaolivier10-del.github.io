@@ -148,7 +148,7 @@
   A.CROWD = CROWD;
   A.person = function(x, y, h, i, o){
     o = o || {}; var n = o.who || CROWD[((i || 0) % CROWD.length + CROWD.length) % CROWD.length], w = n.split('-')[0], k = o.exact ? 1 : SIZE[w] || 1, H = h * k * 1.02, W = H * ({ child: 530, girl: 530, toddler: 548 }[w] || 480) / 1200;
-    return '<g class="fx-person"><ellipse cx="' + f(x) + '" cy="' + f(y - H * 0.008) + '" rx="' + f(W * 0.3) + '" ry="' + f(H * 0.02) + '" fill="#0E1E18" opacity=".2"/><image href="' + HERE + 'people/' + n + '.webp" x="' + f(x - W / 2) + '" y="' + f(y - H) + '" width="' + f(W) + '" height="' + f(H) + '"/></g>';
+    return '<g class="fx-person">' + (o.noShade ? '' : '<ellipse cx="' + f(x) + '" cy="' + f(y - H * 0.008) + '" rx="' + f(W * 0.3) + '" ry="' + f(H * 0.02) + '" fill="#0E1E18" opacity=".2"/>') + '<image href="' + HERE + 'people/' + n + '.webp" x="' + f(x - W / 2) + '" y="' + f(y - H) + '" width="' + f(W) + '" height="' + f(H) + '"/></g>';
   };
   /* an animal facing left (flip: facing right), feet at (x, y), h tall (its whole picture). 'deer-graze', 'deer-walk',
      'wolf-walk' and 'cow-graze' are moving strips. Rendered from Quaternius's models (CC0): scripts/scene-art/animals.py */
