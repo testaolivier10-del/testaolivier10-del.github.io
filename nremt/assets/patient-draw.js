@@ -87,6 +87,14 @@
     mouthO: 'M231 117Q240 113 249 117Q248 128 240 129Q232 128 231 117Z',
     sweat: 'M222 40q-3 6 0 9q3 -3 0 -9zM252 36q-3 6 0 9q3 -3 0 -9zM268 52q-3 6 0 9q3 -3 0 -9zM212 88q-3 6 0 9q3 -3 0 -9zM270 94q-3 6 0 9q3 -3 0 -9z'
   };
+  /* a rendered person's face (body-figures.js people): the eyes and mouth are pictures; what is drawn is the pupils,
+     so they can be pinpoint, and the marks. under: the pictures, which go below any tint of the skin; over: the rest */
+  function person(p, f){
+    var B = window.LevlBodyFigs, L = f.landmarks, a = L.eyeR, b = L.eyeL, m = L.mouth, s = (b[0] - a[0]) / 32, S = function(v){ return q(v * s); };
+    function pup(e){ return '<circle class="' + p + 'pic" cx="' + q(e[0]) + '" cy="' + q(e[1]) + '" r="' + S(2.7) + '" fill="#4A3324"/><circle class="' + p + 'pupil" cx="' + q(e[0]) + '" cy="' + q(e[1]) + '" r="' + S(1.5) + '"/><circle cx="' + q(e[0] - 1 * s) + '" cy="' + q(e[1] - 1.1 * s) + '" r="' + S(0.6) + '" fill="#fff" fill-opacity=".85"/>'; }
+    return { under: '<g class="' + p + 'face"><g class="' + p + 'eo">' + pup(a) + pup(b) + '</g>' + B.face(p, f, [['half', p + 'eh'], ['closed', p + 'ec'], ['talk', p + 'mo']]) + '</g>',
+      over: '<g class="' + p + 'face ' + p + 'faceo"><ellipse class="' + p + 'lips" cx="' + q(m[0]) + '" cy="' + q(m[1]) + '" rx="' + S(11.5) + '" ry="' + S(4.6) + '"/><path class="' + p + 'sweat" d="' + tp(FACE.sweat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, s, 240, 77) + '"/></g>' };
+  }
   function face(p, cx, cy, s, o){
     o = o || {};
     var P = function(d){ return tp(d, cx, cy, s, 240, 77); }, X = function(x){ return q(cx + (x - 240) * s); }, Y = function(y){ return q(cy + (y - 77) * s); }, S = function(v){ return q(v * s); };
@@ -167,6 +175,6 @@
     return best;
   }
 
-  window.NremtPatientDraw = { shapes: shapes, glove: glove, cpr: cpr, face: face, bvm: bvm, pads: pads, aed: aed, grads: grads, tp: tp,
+  window.NremtPatientDraw = { shapes: shapes, glove: glove, cpr: cpr, face: face, person: person, bvm: bvm, pads: pads, aed: aed, grads: grads, tp: tp,
     DRAWN: DRAWN, drawnBoxes: drawnBoxes, place: place, FACE: FACE, KEEP_PARTS: KEEP_PARTS };
 })();

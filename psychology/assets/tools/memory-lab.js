@@ -618,6 +618,8 @@
     }
     function takeInterf(){ return I.want === 'old' ? 'Retro means backward: the new code reaches back and disrupts the old one.' : 'Pro means forward: the old code reaches forward and disrupts the new one.'; }
     function kidSvg(x, y, h){
+      var rk = window.LevlFx.art.cast({ x: x, y: y, h: h, age: 16, who: 'adult3', pose: 'phone', facing: 1 });
+      if(rk) return { svg: '<g class="ml2-kid">' + rk.svg + '</g>', top: y - h * 1.02 };
       // a student seen from the front, backpack straps, thinking
       var hr = h * 0.12, out = [];
       out.push('<g class="ml2-kid"><path class="ml2-kid-leg" d="M' + r1(x - h * 0.08) + ' ' + r1(y) + ' L' + r1(x - h * 0.07) + ' ' + r1(y - h * 0.42) + ' M' + r1(x + h * 0.08) + ' ' + r1(y) + ' L' + r1(x + h * 0.07) + ' ' + r1(y - h * 0.42) + '"/>');

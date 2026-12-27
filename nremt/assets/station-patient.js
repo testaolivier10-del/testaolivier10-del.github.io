@@ -36,7 +36,7 @@
   'use strict';
   if(window.NremtStationPatient) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var FIG = 'adult-front';
+  var FIG = 'adult.base';
 
   function el(tag, attrs, parent){
     var n = document.createElementNS(NS, tag);
@@ -64,7 +64,7 @@
   var L = {
     wound: [186, 792],            // laceration, anterior right mid-thigh
     thighTop: 690,                // where the right thigh separates from the groin
-    kneeTop: 848, kneeBottom: 900,// the knee joint (patella) on the right leg
+    kneeTop: 832, kneeBottom: 884,// the knee joint (patella) on the right leg
     mouth: [240, 124], chin: [240, 150], forehead: [240, 46],
     carotid: [224, 176], shoulderR: [146, 214], shoulderL: [334, 214],
     stomach: [268, 372], sternum: [240, 280]
@@ -494,12 +494,6 @@
 
     build:function(P){
       var o = P.over, u = P.uid;
-      // a face, lightly: closed lids, the nose's shadow, lips (the figure is a faceless mannequin)
-      var face = el('g', { opacity:0.8 }, o);
-      el('path', { d:'M216 80 Q224 84 232 80 M248 80 Q256 84 264 80', stroke:'#a8705a', 'stroke-width':1.6, fill:'none', 'stroke-linecap':'round' }, face);
-      el('path', { d:'M240 86 Q236 100 234 106 Q240 110 246 106', stroke:'#c08a70', 'stroke-width':1.6, fill:'none', 'stroke-linecap':'round' }, face);
-      el('ellipse', { cx:240, cy:105, rx:8, ry:3.5, fill:'#b98068', opacity:0.35, filter:'url(#' + u + 'Soft)' }, face);
-      el('path', { d:'M229 123 Q240 119 251 123 Q240 128 229 123 Z', fill:'#c7826e', opacity:0.75 }, face);
       // the chest rising: the upper trunk lit from inside on each breath
       // the chest rising: a soft swell of light over the upper chest, both sides together
       P.rise = el('g', { opacity:0, class:'sp-rise', 'clip-path':'url(#' + u + 'Body)' }, o);
@@ -1695,14 +1689,14 @@
       '<ol class="sp-misses" hidden></ol>' +
       '<details class="sp-notes"><summary>What varies by program</summary><ul>' +
         def.notes.map(function(n){ return '<li>' + n + '</li>'; }).join('') + '</ul></details>' +
-      '<p class="sp-credit">Patient figure rendered from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>.</p>';
+      '<p class="sp-credit">Patient rendered from the MakeHuman model (CC0).</p>';
     this.svg = host.querySelector('.sp-svg');
     this.stage = host.querySelector('.sp-stage');
     this.cue = host.querySelector('.sp-cue');
     this.chips = host.querySelector('.sp-chips');
     this.placeBox = host.querySelector('.sp-place');
     this.sq = host.querySelector('.sp-squeeze');
-    if(window.LevlBodyFigs) window.LevlBodyFigs.load('body', function(F){ if(F && F.figs[FIG]) self.draw(F); else self.fail(); });
+    if(window.LevlBodyFigs) window.LevlBodyFigs.load('people/skills', function(F){ if(F && F.figs[FIG]) self.draw(F); else self.fail(); });
     else this.fail();
   }
 
@@ -1734,7 +1728,6 @@
     if(!parts){
       el('path', { d:f.outline, fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + this.uid + 'Soft)' }, this.shadowLayer);
       // clipped to the traced outline, so the edge stays smooth when the camera is close
-      this.skinLayer.setAttribute('clip-path', 'url(#' + this.uid + 'Body)');
       el('image', { href:this.url, width:f.w, height:f.h, 'aria-hidden':'true' }, this.skinLayer);
     } else {
       /* A posed body (pose()): each part is the same rendered image, clipped to the part and to the outline, then
@@ -1749,6 +1742,8 @@
         });
       });
     }
+    // unresponsive or collapsed: his eyes are shut
+    if(/unresponsive|collapsed/.test(this.def.intro)){ var fg = el('g', { 'aria-hidden':'true' }, this.skinLayer); fg.innerHTML = F.face('sp-', f, [['closed', 'sp-shut']]); }
     /* What is put on the patient and the marks draw on a second svg over the first, on its own layer: an item
        coming in repaints only that layer, never the body, its image and its filters (performance, tools v2). */
     this.svg2 = document.createElementNS(NS, 'svg');

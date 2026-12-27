@@ -183,3 +183,22 @@
 /* review fixes 2026-12-23: the weather station's label on a chip, readable over the buildings in both themes */
 .apv-svg .apv-wsbg{fill:#FFFFFF;stroke:var(--apv-warm);stroke-width:1.5;} :root[data-theme="dark"] .apv-svg .apv-wsbg{fill:#14202C;}
 .apv-svg .apv-wsn{stroke:none;} .apv-svg .apv-wsn.is-on{fill:#A4400F;} :root[data-theme="dark"] .apv-svg .apv-wsn.is-on{fill:#FFB27A;}
+
+/* ---- redraw 2026-12-27 (docs/scene-fx.md): molecules, haze, a real city, a real lake. The picture keeps its colors in dark mode */
+.apv-over{pointer-events:none;}
+.apv-dots .apv-d{opacity:1;stroke:none;fill:none;transition:opacity .35s;}
+.apv-dots .apv-d.is-off{opacity:0;} .apv-dm{transition:transform .4s cubic-bezier(.3,1.5,.5,1);} .apv-d.is-off .apv-dm{transform:scale(.2);}
+.apv-dots .apv-d.is-off .fx-float{animation-play-state:paused;}
+.apv-car{transition:opacity .4s;}
+.apv-svg .apv-lidn{fill:#8A3A06;stroke:#FFF1E2;stroke-width:4px;}
+.apv-lid0{stop-opacity:.1;} .apv-lid1{stop-opacity:.9;}
+.apv-lakew{stroke:#1D5B86;stroke-width:1.6;}
+.apv-plantl rect{fill:#fff;opacity:.88;} .apv-svg .apv-plantl text,.apv-svg .apv-rockn{fill:#14202C;stroke:none;font-weight:900;}
+:root[data-theme="dark"] .apv-svg .apv-rockn{stroke:none;}
+.apv-an{transition:none;} .apv-ani{transition:opacity .6s,transform .9s;} .apv-an.is-gone{opacity:1;} .apv-an.is-gone .apv-ani{opacity:0;transform:translateY(-16px);}
+.apv-svg .apv-an.is-gone .apv-ann{opacity:.62;text-decoration:line-through;}
+.apv-weeds,.apv-wtint{transition:opacity .4s;}
+@media (prefers-reduced-motion: reduce){ .apv-dots .apv-d,.apv-dm,.apv-ani,.apv-car{transition:none;} }
+.apv-soil{fill:#7FAE58;} :root[data-theme="dark"] .apv-soil{fill:#55793C;}
+.apv-rcard{fill:var(--apv-card);stroke:var(--line);stroke-width:1.2;} .apv-ruler{fill:var(--surface2);}
+.apv-pill.is-clean rect{stroke:var(--apv-rain);stroke-dasharray:4 3;}

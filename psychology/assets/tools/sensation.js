@@ -375,6 +375,10 @@
     function paperRect(x, y, w, h, cls){ return '<rect class="' + (cls || 'sn2-paper') + '" x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="12" filter="url(#sn2f-sh)"/>'; }
     function personSvg(x, y, s, o){
       o = o || {};
+      // the listener, head and shoulders: a rendered figure (assets/course/people/act-hear.webp), hand up when he hears a beep
+      var id = 'sn2-pc' + (personSvg.n = (personSvg.n || 0) + 1), m = 242 * s, yb = y - 8 * s + 1.645 * m;
+      return '<g class="sn2-person' + (o.cls ? ' ' + o.cls : '') + '"><clipPath id="' + id + '"><rect x="' + r1(x - 90 * s) + '" y="' + r1(y - 110 * s) + '" width="' + r1(180 * s) + '" height="' + r1((o.cut || 172) * s) + '"/></clipPath><g clip-path="url(#' + id + ')">' + window.LevlFx.art.act('hear', [328, 760, 2, 2, 0.5, 0.8263], x, yb, 1.75 / [328, 760, 2, 2, 0.5, 0.8263][5] * m, { f: o.up ? 1 : 0 }) + '</g></g>';
+      o = o || {};
       var out = '<g class="sn2-person' + (o.cls ? ' ' + o.cls : '') + '">';
       out += '<path class="sn2-shirt" d="M' + r1(x - 34 * s) + ' ' + r1(y + 60 * s) + ' Q' + r1(x - 34 * s) + ' ' + r1(y + 18 * s) + ' ' + r1(x) + ' ' + r1(y + 16 * s) + ' Q' + r1(x + 34 * s) + ' ' + r1(y + 18 * s) + ' ' + r1(x + 34 * s) + ' ' + r1(y + 60 * s) + ' Z"/>';
       out += '<circle class="sn2-skin" cx="' + r1(x) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(20 * s) + '"/><circle class="sn2-eyes" cx="' + r1(x - 7 * s) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(2.2 * s) + '"/><circle class="sn2-eyes" cx="' + r1(x + 7 * s) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(2.2 * s) + '"/><path class="sn2-mouth" d="M' + r1(x - 6 * s) + ' ' + r1(y + 2 * s) + ' q' + r1(6 * s) + ' ' + r1(4 * s) + ' ' + r1(12 * s) + ' 0"/><path class="sn2-hairp" d="M' + r1(x - 20 * s) + ' ' + r1(y - 12 * s) + ' Q' + r1(x - 18 * s) + ' ' + r1(y - 32 * s) + ' ' + r1(x) + ' ' + r1(y - 30 * s) + ' Q' + r1(x + 20 * s) + ' ' + r1(y - 30 * s) + ' ' + r1(x + 20 * s) + ' ' + r1(y - 10 * s) + ' Q' + r1(x + 8 * s) + ' ' + r1(y - 22 * s) + ' ' + r1(x - 20 * s) + ' ' + r1(y - 12 * s) + ' Z"/>';
@@ -558,15 +562,15 @@
       var g = G, b = g.booth, tp = g.tp, out = [], I = Th.I, pd = X.detect(I, TH.T, TH.s);
       var cx = b[0] + b[2] * 0.5, cy = b[1] + b[3] * (g.ph ? 0.58 : 0.5), s = g.ph ? 1.05 : Math.min(2.1, b[3] / 220);
       var beep = Th.i >= 0 && Th.beeps[Th.i], heard = beep && beep.heard, on = beep && beep.on;
-      out.push(personSvg(cx, cy, s, { cls: 'is-listen' }));
+      out.push(personSvg(cx, cy, s, { cls: 'is-listen', up: on && heard, cut: 190 }));
       // headphones
-      out.push('<path class="sn2-band" d="M' + r1(cx - 24 * s) + ' ' + r1(cy - 8 * s) + ' Q' + r1(cx) + ' ' + r1(cy - 52 * s) + ' ' + r1(cx + 24 * s) + ' ' + r1(cy - 8 * s) + '"/><rect class="sn2-cup" x="' + r1(cx - 30 * s) + '" y="' + r1(cy - 18 * s) + '" width="' + r1(11 * s) + '" height="' + r1(20 * s) + '" rx="4"/><rect class="sn2-cup" x="' + r1(cx + 19 * s) + '" y="' + r1(cy - 18 * s) + '" width="' + r1(11 * s) + '" height="' + r1(20 * s) + '" rx="4"/>');
+      out.push('<path class="sn2-band" d="M' + r1(cx - 21 * s) + ' ' + r1(cy - 12 * s) + ' C' + r1(cx - 25 * s) + ' ' + r1(cy - 68 * s) + ' ' + r1(cx + 25 * s) + ' ' + r1(cy - 68 * s) + ' ' + r1(cx + 21 * s) + ' ' + r1(cy - 12 * s) + '"/><rect class="sn2-cup" x="' + r1(cx - 27 * s) + '" y="' + r1(cy - 23 * s) + '" width="' + r1(9 * s) + '" height="' + r1(20 * s) + '" rx="4"/><rect class="sn2-cup" x="' + r1(cx + 18 * s) + '" y="' + r1(cy - 23 * s) + '" width="' + r1(9 * s) + '" height="' + r1(20 * s) + '" rx="4"/>');
       // sound rings sized by loudness (only while a beep plays, or faint as a still mark of the setting)
       var n = Math.max(1, Math.round(I / 8)), amp = 0.2 + 0.8 * I / TH.max;
       for(var k = 0; k < n; k++) out.push('<path class="sn2-ring' + (on ? ' is-on' : '') + '" style="opacity:' + r1((on ? 0.9 : 0.35) * amp * 100) / 100 + '" d="M' + r1(cx + (34 + k * 9) * s) + ' ' + r1(cy - (14 + k * 4) * s) + ' q' + r1(7 * s) + ' ' + r1((10 + k * 4) * s) + ' 0 ' + r1((20 + k * 8) * s) + '"/>');
       // the hand: up for a beep heard
       var hx = cx - 30 * s, up = on && heard;
-      out.push('<path class="sn2-armr" d="M' + r1(cx - 26 * s) + ' ' + r1(cy + 36 * s) + ' L' + r1(hx - 8 * s) + ' ' + r1(up ? cy - 34 * s : cy + 56 * s) + '"/>' + (up ? '<circle class="sn2-skin" cx="' + r1(hx - 9 * s) + '" cy="' + r1(cy - 38 * s) + '" r="' + r1(6 * s) + '"/>' : ''));
+      void up; void hx;
       // tally of this run
       if(Th.beeps.length){
         var heardN = Th.beeps.filter(function(q, i){ return i <= Th.i && q.heard; }).length, done = Th.i + 1;

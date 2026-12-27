@@ -6,6 +6,7 @@
    color of a person means something (hired, idle, with a shot). */
 (function(root){
   'use strict';
+  var HERE = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
   function f(v){ return String(Math.round(v * 10) / 10); }
   function g(cls, s){ return '<g class="ea' + (cls ? ' ' + cls : '') + '">' + s + '</g>'; }
   function R(c, x, y, w, h, r){ return w > 0 && h > 0 ? '<rect class="' + c + '" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (r ? ' rx="' + f(r) + '"' : '') + '/>' : ''; }
@@ -13,10 +14,24 @@
   function C(c, x, y, r){ return '<circle class="' + c + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '"/>'; }
   function hash(i){ return ((i * 2654435761) >>> 0) % 997; }
 
+  /* the same person as one of the rendered people (assets/course/people/, scripts/people/). A state person wears the white
+     shirt picture with the group's fill multiplied through the shirt's own mask, so the folds stay and the color still
+     carries the state; a hat or an apron is drawn on. */
+  var FOLK = ['adult-cA', 'female2-cG', 'adult3-cE', 'female-cF', 'adult2-cC', 'adultold-cE', 'female2-cF', 'adult3-cD', 'femaleold-cH', 'adult-cB', 'female-cH', 'adult2-cJ'],
+    STATE = ['adult-cW', 'female2-cX', 'adult2-cW', 'female-cX'], CREW = ['adult-cP', 'adult3-cP'], KITCHEN = ['adult-cW', 'female2-cX', 'adult2-cW', 'female-cX'];
+  function real(x, y, h, i, o){
+    var list = o.state ? STATE : o.hat === 'hard' ? CREW : o.hat === 'baker' ? KITCHEN : FOLK, who = list[i % list.length], H = h * 1.02, w = H * 0.4, u = h / 100, s = root.LevlFx.art.person(x, y, h, 0, { who: who, exact: 1, noShade: o.noshadow });
+    if(o.state) s = '<g style="isolation:isolate">' + s + '<rect class="ea-shs" style="mix-blend-mode:multiply" mask="url(#ea-m-' + who.split('-')[0] + ')" x="' + f(x - w / 2) + '" y="' + f(y - H) + '" width="' + f(w) + '" height="' + f(H) + '"/></g>';
+    if(o.apron) s += P('ea-apron', 'M' + f(x - 7.5 * u) + ' ' + f(y - 76 * u) + 'h' + f(15 * u) + 'l' + f(4.5 * u) + ' ' + f(38 * u) + 'q' + f(-12 * u) + ' ' + f(4 * u) + ' ' + f(-24 * u) + ' 0z');
+    if(o.hat) s += hat(o.hat, x, y - 93 * u, 7 * u);
+    return g(o.cls, s);
+  }
+
   /* feet at (x, y), h tall. i picks skin, hair and clothes. o: cls, state (shirt takes the group's fill), hat 'baker'
      or 'hard', apron, bag, face (dir -1 left, 1 right) */
   function person(x, y, h, i, o){
     o = o || {}; i = Math.abs(i || 0);
+    if(h >= 20 && root.LevlFx && root.LevlFx.art && root.LevlFx.art.person) return real(x, y, h, i, o);
     var k = hash(i + 3), sk = 'ea-sk' + [0, 2, 1, 3, 4][i % 5], hr = 'ea-hr' + [0, 1, 0, 2, 0, 3, 1][k % 7], sh = o.state ? 'ea-shs' : 'ea-sh' + (o.shirt != null ? o.shirt : (i * 3 + 1) % 7), tr = 'ea-tr' + (i % 3), long = k % 3 === 1;
     var u = h / 100, s = '', hy = y - 86 * u, r = 12.5 * u;
     if(h < 20){
@@ -100,7 +115,8 @@
   /* a brick factory with a sawtooth glass roof. o: cls, stacks [[at, height share]], rows/cols/lit windows, bare (no windows) */
   function factory(x, y1, w, h, o){
     o = o || {}; var saw = h * 0.22, y = y1 - h + saw, n = o.teeth || 3, tw = w / n, s = '', i;
-    (o.stacks || []).forEach(function(q){ var cw = Math.max(4, w * 0.075), ch = h * q[1], cx = x + w * q[0]; s += P('ea-chim', 'M' + f(cx) + ' ' + f(y + 2) + 'l' + f(cw * 0.12) + ' ' + f(-ch) + 'h' + f(cw * 0.76) + 'l' + f(cw * 0.12) + ' ' + f(ch) + 'z') + R('ea-chimb', cx + cw * 0.04, y - ch + ch * 0.1, cw * 0.92, Math.max(2, ch * 0.07)) + R('ea-chimb', cx + cw * 0.02, y - ch - 0.5, cw * 0.96, Math.max(1.6, ch * 0.045)); });
+    (o.stacks || []).forEach(function(q){ var cw = Math.max(4, w * 0.075), ch = h * q[1], cx = x + w * q[0]; s += P('ea-chim', 'M' + f(cx) + ' ' + f(y + 2) + 'l' + f(cw * 0.12) + ' ' + f(-ch) + 'h' + f(cw * 0.76) + 'l' + f(cw * 0.12) + ' ' + f(ch) + 'z') + R('ea-chimb', cx + cw * 0.04, y - ch + ch * 0.1, cw * 0.92, Math.max(2, ch * 0.07)) + R('ea-chimb', cx + cw * 0.02, y - ch - 0.5, cw * 0.96, Math.max(1.6, ch * 0.045));
+      if(FX() && o.smoke) for(var z = 0; z < 4; z++) s += '<circle class="fx-rise ea-smoke" style="--fx-d:4s;--fx-l:-' + z + 's;--fx-x:' + f(-ch * 0.7 - 10) + 'px;--fx-o:.6" cx="' + f(cx + cw * 0.5 + z * cw * 0.25) + '" cy="' + f(y - ch - cw * 0.4) + '" r="' + f(cw * (0.42 + 0.14 * (z % 3))) + '"/>'; });
     for(i = 0; i < n; i++){ var tx = x + i * tw; s += P('ea-saw', 'M' + f(tx) + ' ' + f(y + 1) + 'V' + f(y - saw) + 'L' + f(tx + tw) + ' ' + f(y + 1) + 'z') + P('ea-sawg', 'M' + f(tx + tw * 0.03) + ' ' + f(y - saw * 0.12) + 'v' + f(-saw * 0.7) + 'l' + f(tw * 0.07) + ' ' + f(saw * 0.07) + 'v' + f(saw * 0.63) + 'z'); }
     s += '<rect class="ea-brick" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(y1 - y) + '"/><rect fill="url(#ea-bricks)" x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(y1 - y) + '"/>' + R('ea-shade', x + w * 0.9, y, w * 0.1, y1 - y) + R('ea-corn', x - 1.5, y - 1, w + 3, Math.max(2, h * 0.03)) + R('ea-base', x, y1 - Math.max(2, h * 0.05), w, Math.max(2, h * 0.05));
     if(o.cols){ var ww = w / o.cols, rh = (y1 - y) * (o.part || 0.86) / o.rows, c = 0; for(var r = 0; r < o.rows; r++) for(var q = 0; q < o.cols; q++) s += win(x + q * ww + ww * 0.22, y + rh * (r + 0.24), ww * 0.56, rh * 0.62, c++ < o.lit, o.wcls); }
@@ -122,12 +138,13 @@
       else { var dh = Math.min(h * 0.6, w * 0.62), dw = Math.min(w * 0.24, dh * 0.5); s += door(x + w * 0.5 - dw / 2, y1, dw, dh, 'is-' + (k % 3)) + win(x + w * 0.1, y1 - Math.min(h * 0.72, w * 0.72), w * 0.2, Math.min(h * 0.3, w * 0.26), true) + win(x + w * 0.7, y1 - Math.min(h * 0.72, w * 0.72), w * 0.2, Math.min(h * 0.3, w * 0.26), k % 2 === 0); } }
     return g(o.cls, s);
   }
-  function tree(x, y1, h, k){ var r = h * 0.24, s = P('ea-trunk', 'M' + f(x - h * 0.035) + ' ' + f(y1) + 'l' + f(h * 0.015) + ' ' + f(-h * 0.5) + 'h' + f(h * 0.04) + 'l' + f(h * 0.015) + ' ' + f(h * 0.5) + 'z');
+  function tree(x, y1, h, k){ if(FX()) return g('', FX().tree(x, y1, h, (k || 0) % 3 === 2 ? 'pine' : 'oak', 1, Math.round(x) % 17)); var r = h * 0.24, s = P('ea-trunk', 'M' + f(x - h * 0.035) + ' ' + f(y1) + 'l' + f(h * 0.015) + ' ' + f(-h * 0.5) + 'h' + f(h * 0.04) + 'l' + f(h * 0.015) + ' ' + f(h * 0.5) + 'z');
     s += P('ea-leaf' + ((k || 0) % 3), 'M' + f(x - r * 1.35) + ' ' + f(y1 - h * 0.42) + 'a' + f(r * 0.72) + ' ' + f(r * 0.72) + ' 0 0 1 ' + f(-r * 0.05) + ' ' + f(-r * 1.25) + 'a' + f(r * 0.95) + ' ' + f(r * 0.95) + ' 0 0 1 ' + f(r * 1.4) + ' ' + f(-r * 0.92) + 'a' + f(r * 0.95) + ' ' + f(r * 0.95) + ' 0 0 1 ' + f(r * 1.4) + ' ' + f(r * 0.92) + 'a' + f(r * 0.72) + ' ' + f(r * 0.72) + ' 0 0 1 ' + f(-r * 0.05) + ' ' + f(r * 1.25) + 'z');
     s += P('ea-leafl', 'M' + f(x - r * 1.1) + ' ' + f(y1 - h * 0.42 - r * 1.1) + 'a' + f(r * 0.95) + ' ' + f(r * 0.95) + ' 0 0 1 ' + f(r * 1.2) + ' ' + f(-r * 0.85) + 'a' + f(r * 1.1) + ' ' + f(r * 1.1) + ' 0 0 0 ' + f(-r * 1.2) + ' ' + f(r * 0.85) + 'z');
     return g('', s); }
-  function cloud(x, y, r){ return P('ea-cloud', 'M' + f(x - 3 * r) + ' ' + f(y) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(1.2 * r) + ' ' + f(-r) + 'a' + f(1.5 * r) + ' ' + f(1.5 * r) + ' 0 0 1 ' + f(2.7 * r) + ' ' + f(-0.3 * r) + 'a' + f(r * 1.1) + ' ' + f(r * 1.1) + ' 0 0 1 ' + f(1.7 * r) + ' ' + f(1.3 * r) + 'z'); }
-  function sun(x, y, r){ return C('ea-halo', x, y, r * 2.1) + C('ea-sun', x, y, r); }
+  function FX(){ return root.LevlFx && root.LevlFx.art; }
+  function cloud(x, y, r){ if(FX()) return FX().cloud(x - 3 * r, y, 5.8 * r, { i: Math.round(x) % 4, op: 0.92 }); return P('ea-cloud', 'M' + f(x - 3 * r) + ' ' + f(y) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(1.2 * r) + ' ' + f(-r) + 'a' + f(1.5 * r) + ' ' + f(1.5 * r) + ' 0 0 1 ' + f(2.7 * r) + ' ' + f(-0.3 * r) + 'a' + f(r * 1.1) + ' ' + f(r * 1.1) + ' 0 0 1 ' + f(1.7 * r) + ' ' + f(1.3 * r) + 'z'); }
+  function sun(x, y, r){ if(FX()) return FX().sun(x, y, r, { glow: 2.6 }); return C('ea-halo', x, y, r * 2.1) + C('ea-sun', x, y, r); }
   /* rolling land from x0 to x1 standing on yb: a far and a near line of hills, h tall, with a few far trees */
   function hills(x0, x1, yb, h){
     var W = x1 - x0, s = P('ea-hill2', 'M' + f(x0) + ' ' + f(yb) + 'V' + f(yb - h * 0.62) + 'C' + f(x0 + W * 0.16) + ' ' + f(yb - h * 1.12) + ' ' + f(x0 + W * 0.3) + ' ' + f(yb - h * 0.95) + ' ' + f(x0 + W * 0.46) + ' ' + f(yb - h * 0.6) + 'S' + f(x0 + W * 0.82) + ' ' + f(yb - h * 1.1) + ' ' + f(x1) + ' ' + f(yb - h * 0.7) + 'V' + f(yb) + 'z');
@@ -139,13 +156,13 @@
     s += R('ea-white', bx, yd - bh, bw, bh + 1, 1) + R('ea-win', bx + bw * 0.12, yd - bh * 0.86, bw * 0.76, bh * 0.2) + R('ea-win', bx + bw * 0.12, yd - bh * 0.5, bw * 0.76, bh * 0.14) + R('ea-funnel', bx + bw * 0.3, yd - bh * 1.38, bw * 0.4, bh * 0.4, 1);
     s += P('ea-hull', 'M' + f(st) + ' ' + f(yd) + 'L' + f(bow + dir * hh * 0.95) + ' ' + f(yd - hh * 0.16) + 'Q' + f(bow + dir * hh * 0.35) + ' ' + f(yw - hh * 0.35) + ' ' + f(bow - dir * hh * 0.1) + ' ' + f(yw) + 'L' + f(st + dir * hh * 0.28) + ' ' + f(yw) + 'z');
     s += P('ea-keel', 'M' + f(st + dir * hh * 0.19) + ' ' + f(yw - hh * 0.32) + 'L' + f(bow + dir * hh * 0.24) + ' ' + f(yw - hh * 0.32) + 'Q' + f(bow) + ' ' + f(yw - hh * 0.1) + ' ' + f(bow - dir * hh * 0.1) + ' ' + f(yw) + 'L' + f(st + dir * hh * 0.28) + ' ' + f(yw) + 'z') + P('ea-foam', 'M' + f(x0 - hh * 0.3) + ' ' + f(yw) + 'q' + f(L * 0.06) + ' ' + f(-hh * 0.14) + ' ' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0t' + f(L * 0.13) + ' 0');
-    return g(cls, s);
+    return g(cls, '<g class="fx-bob" style="--fx-x:2.5px;--fx-d:4.5s">' + s + '</g>');
   }
-  function waves(x0, x1, y0, y1){ var d = '', W = x1 - x0, i = 0; for(var y = y0 + 12; y < y1 - 3; y += 15, i++) for(var x = x0 + 14 + (i * 53) % 70; x < x1 - 34; x += 92) d += 'M' + f(x) + ' ' + f(y) + 'q6 -4 12 0t12 0'; return P('ea-wave', d); }
+  function waves(x0, x1, y0, y1){ var d = '', W = x1 - x0, i = 0; for(var y = y0 + 12; y < y1 - 3; y += 15, i++) for(var x = x0 + 14 + (i * 53) % 70; x < x1 - 34; x += 92) d += 'M' + f(x) + ' ' + f(y) + 'q6 -4 12 0t12 0'; return P('ea-wave fx-drift', d); }
   function crate(cls, x, y, w, h){ return R(cls, x, y, w, h, 1) + (w > 7 ? P('ea-crl', 'M' + f(x + w * 0.33) + ' ' + f(y + 1) + 'v' + f(h - 2) + 'M' + f(x + w * 0.67) + ' ' + f(y + 1) + 'v' + f(h - 2)) : ''); }
   function sack(cls, x, y, w, h){ return P(cls, 'M' + f(x + w * 0.3) + ' ' + f(y) + 'q' + f(w * 0.2) + ' ' + f(h * 0.14) + ' ' + f(w * 0.4) + ' 0q' + f(-w * 0.06) + ' ' + f(h * 0.18) + ' ' + f(w * 0.12) + ' ' + f(h * 0.28) + 'Q' + f(x + w * 1.08) + ' ' + f(y + h) + ' ' + f(x + w * 0.8) + ' ' + f(y + h) + 'H' + f(x + w * 0.2) + 'Q' + f(x - w * 0.08) + ' ' + f(y + h) + ' ' + f(x + w * 0.18) + ' ' + f(y + h * 0.28) + 'q' + f(w * 0.18) + ' ' + f(-h * 0.1) + ' ' + f(w * 0.12) + ' ' + f(-h * 0.28) + 'z') + P('ea-tie', 'M' + f(x + w * 0.27) + ' ' + f(y + h * 0.2) + 'h' + f(w * 0.46)); }
   function car(x, y, w, k){ var h = w * 0.3; return P('ea-car' + (k % 4), 'M' + f(x) + ' ' + f(y) + 'v' + f(-h * 0.75) + 'q' + f(w * 0.02) + ' ' + f(-h * 0.25) + ' ' + f(w * 0.12) + ' ' + f(-h * 0.3) + 'l' + f(w * 0.12) + ' ' + f(-h * 0.62) + 'q' + f(w * 0.03) + ' ' + f(-h * 0.13) + ' ' + f(w * 0.1) + ' ' + f(-h * 0.13) + 'h' + f(w * 0.26) + 'q' + f(w * 0.06) + ' 0 ' + f(w * 0.1) + ' ' + f(h * 0.13) + 'l' + f(w * 0.13) + ' ' + f(h * 0.62) + 'q' + f(w * 0.15) + ' ' + f(h * 0.06) + ' ' + f(w * 0.17) + ' ' + f(h * 0.35) + 'V' + f(y) + 'z') + P('ea-carw', 'M' + f(x + w * 0.2) + ' ' + f(y - h * 1.05) + 'l' + f(w * 0.09) + ' ' + f(-h * 0.52) + 'h' + f(w * 0.14) + 'v' + f(h * 0.52) + 'zM' + f(x + w * 0.47) + ' ' + f(y - h * 1.05) + 'v' + f(-h * 0.52) + 'h' + f(w * 0.15) + 'l' + f(w * 0.11) + ' ' + f(h * 0.52) + 'z') + C('ea-tyre', x + w * 0.22, y, w * 0.1) + C('ea-hub', x + w * 0.22, y, w * 0.045) + C('ea-tyre', x + w * 0.79, y, w * 0.1) + C('ea-hub', x + w * 0.79, y, w * 0.045); }
-  function puff(cls, x, y, r){ return P(cls, 'M' + f(x - r) + ' ' + f(y + r * 0.45) + 'a' + f(r * 0.55) + ' ' + f(r * 0.55) + ' 0 0 1 ' + f(r * 0.12) + ' ' + f(-r * 0.98) + 'a' + f(r * 0.66) + ' ' + f(r * 0.66) + ' 0 0 1 ' + f(r * 1.2) + ' ' + f(-r * 0.2) + 'a' + f(r * 0.6) + ' ' + f(r * 0.6) + ' 0 0 1 ' + f(r * 0.55) + ' ' + f(r * 1.18) + 'z'); }
+  function puff(cls, x, y, r){ return P(cls + ' fx-drift', 'M' + f(x - r) + ' ' + f(y + r * 0.45) + 'a' + f(r * 0.55) + ' ' + f(r * 0.55) + ' 0 0 1 ' + f(r * 0.12) + ' ' + f(-r * 0.98) + 'a' + f(r * 0.66) + ' ' + f(r * 0.66) + ' 0 0 1 ' + f(r * 1.2) + ' ' + f(-r * 0.2) + 'a' + f(r * 0.6) + ' ' + f(r * 0.6) + ' 0 0 1 ' + f(r * 0.55) + ' ' + f(r * 1.18) + 'z'); }
   function crane(x, y1, w, h){ var y = y1 - h, m = w * 0.16, s = '', d = '', n = Math.max(3, Math.round(h / 16)); for(var i = 0; i < n; i++){ var a = y1 - i * h / n, b = y1 - (i + 1) * h / n; d += 'M' + f(x) + ' ' + f(a) + 'L' + f(x + m) + ' ' + f(b); } s += P('ea-crane', 'M' + f(x) + ' ' + f(y1) + 'V' + f(y) + 'M' + f(x + m) + ' ' + f(y1) + 'V' + f(y) + d + 'M' + f(x - w * 0.18) + ' ' + f(y) + 'H' + f(x + w) + 'M' + f(x + m / 2) + ' ' + f(y - h * 0.13) + 'L' + f(x + w * 0.92) + ' ' + f(y) + 'M' + f(x + m / 2) + ' ' + f(y - h * 0.13) + 'L' + f(x - w * 0.16) + ' ' + f(y)) + R('ea-hard', x - w * 0.02, y, m * 1.25, h * 0.11, 1) + P('ea-cable', 'M' + f(x + w * 0.8) + ' ' + f(y) + 'V' + f(y + h * 0.3)) + R('ea-beam', x + w * 0.66, y + h * 0.3, w * 0.28, Math.max(2.5, h * 0.045)); return s; }
   /* the street in front of the buildings: a pavement, a road with a dashed line and cars (n), from y0 to y1; a shallow
      strip stays pavement only */
@@ -163,7 +180,7 @@
     if(typeof document === 'undefined' || document.getElementById('ea-sky')) return;
     var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
     function lg(id, a){ return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' + a.map(function(s, i){ return '<stop offset="' + s + '" class="' + id + '-' + i + '"/>'; }).join('') + '</linearGradient>'; }
-    d.innerHTML = '<svg width="0" height="0" focusable="false"><defs>' + lg('ea-sky', [0, 0.7, 1]) + lg('ea-sea', [0, 1]) + lg('ea-land', [0, 1]) + lg('ea-gls', [0, 1]) + lg('ea-gold', [0, 0.5, 1]) + '<pattern id="ea-bricks" width="14" height="9" patternUnits="userSpaceOnUse"><path class="ea-mortar" d="M0 .5H14M0 5H14M3.5 .5V5M10.5 5V9.5"/></pattern></defs></svg>';
+    d.innerHTML = '<svg width="0" height="0" focusable="false"><defs>' + lg('ea-sky', [0, 0.7, 1]) + lg('ea-sea', [0, 1]) + lg('ea-land', [0, 1]) + lg('ea-gls', [0, 1]) + lg('ea-gold', [0, 0.5, 1]) + '<pattern id="ea-bricks" width="14" height="9" patternUnits="userSpaceOnUse"><path class="ea-mortar" d="M0 .5H14M0 5H14M3.5 .5V5M10.5 5V9.5"/></pattern>' + ['adult', 'female2', 'adult2', 'female'].map(function(w){ return '<mask id="ea-m-' + w + '" maskUnits="objectBoundingBox" x="0" y="0" width="1" height="1" maskContentUnits="objectBoundingBox"><image href="' + HERE + 'people/' + w + '-shirt.webp" width="1" height="1" preserveAspectRatio="none"/></mask>'; }).join('') + '</defs></svg>';
     document.body.appendChild(d);
   }
   if(typeof document !== 'undefined'){ if(document.body) defs(); else document.addEventListener('DOMContentLoaded', defs); }

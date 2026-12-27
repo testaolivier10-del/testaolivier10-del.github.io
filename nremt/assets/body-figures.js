@@ -21,13 +21,24 @@
     for(var k in d.figs) F.figs[k] = d.figs[k];
     F.credit = d.credit;
   };
+  /* The people (people/<tool>.js, scripts/people/): patients rendered from the MakeHuman model (CC0), dressed and posed.
+     A person's key is who.outfit[.pose], such as 'adult.tee' or 'femaleold.frose.sit'. Each carries what the older
+     figures carry, plus skinOutline (bare skin only) and, by who, its face pictures. */
+  F.people = function(d){ for(var k in d.figs){ F.figs[k] = d.figs[k]; F.figs[k].who = k.split('.')[0]; F.figs[k].key = k; } for(k in d.faces) F.faces[k] = d.faces[k]; };
+  F.faces = {};
+  /* a face over the picture: states a list of 'closed', 'half', 'grim' (whole faces or eyes), 'talk', 'smile', 'droop'
+     (mouths), each an image with the class p + state, the tool's CSS showing the one that holds */
+  F.face = function(p, fig, states, dx){
+    var fc = F.faces[fig.who]; if(!fc) return '';
+    return states.map(function(s){ var st = s[0], b = fc[st]; return b ? '<image class="' + s[1] + '" href="' + base + 'people/' + fig.who + '-face-' + st + '.webp" x="' + (b[0] + (dx || 0)) + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="none"/>' : ''; }).join('');
+  };
   F.load = function(set, cb){
     if(F.sets[set] === 'done'){ cb(F); return; }
     (F.waiting[set] = F.waiting[set] || []).push(cb);
     if(F.sets[set]) return;
     F.sets[set] = 'loading';
     var t = document.createElement('script');
-    t.src = base + 'body-figs/' + set + '.js';
+    t.src = base + (/\//.test(set) ? '' : 'body-figs/') + set + '.js';
     t.onload = function(){ F.sets[set] = 'done'; var w = F.waiting[set]; F.waiting[set] = []; w.forEach(function(f){ f(F); }); };
     t.onerror = function(){ F.sets[set] = null; var w = F.waiting[set]; F.waiting[set] = []; w.forEach(function(f){ f(null); }); };
     document.head.appendChild(t);

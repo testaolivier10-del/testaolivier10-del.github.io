@@ -33,7 +33,7 @@
      at: the point on the body (image px; the patient's left is the image's right). label: 1 to 3 words, names
      what is drawn. find: the cause line's last pill. ask / say: the EMT's question and the patient's answer. */
   var TABS = [
-    { id: 'dcap', card: 'm-dcap-btls', name: 'DCAP-BTLS', fig: 'adult-front', set: 'body', scene: 'road', kind: 'marks',
+    { id: 'dcap', card: 'm-dcap-btls', name: 'DCAP-BTLS', fig: 'adult.base', set: 'people/mnemonics', scene: 'road', kind: 'marks',
       purpose: 'Each letter is one injury you look and feel for.',
       who: 'Rider after a motorcycle crash',
       idle: [{ t: '8 letters', role: 'key' }, { t: '8 things to look and feel for', role: 'word' }],
@@ -48,7 +48,7 @@
         { k: 'L', word: 'Laceration', label: 'Laceration', at: [244, 50], find: 'cut on the forehead' },
         { k: 'S', word: 'Swelling', label: 'Swelling', at: [180, 1118], find: 'right ankle puffed up' }
       ] },
-    { id: 'avpu', card: 'm-avpu', name: 'AVPU', fig: 'adult-front', set: 'body', scene: 'walk', kind: 'ladder',
+    { id: 'avpu', card: 'm-avpu', name: 'AVPU', fig: 'adult.hoodie', set: 'people/mnemonics', scene: 'walk', kind: 'ladder',
       purpose: 'Each letter is how much it takes to get a response.',
       who: 'Man found on the sidewalk',
       idle: [{ t: '4 letters', role: 'key' }, { t: 'voice first, then pain', role: 'word' }],
@@ -59,7 +59,7 @@
         { k: 'P', word: 'Pain', find: 'responds only to pain', steps: ['voice', 'none', 'squeeze', 'grimace'] },
         { k: 'U', word: 'Unresponsive', find: 'no response to voice or pain', steps: ['voice', 'none', 'squeeze', 'none2'] }
       ] },
-    { id: 'opqrst', card: 'm-opqrst', name: 'OPQRST', fig: 'female-front', set: 'case', scene: 'store', kind: 'talk',
+    { id: 'opqrst', card: 'm-opqrst', name: 'OPQRST', fig: 'femaleold.flilac', set: 'people/mnemonics', scene: 'store', kind: 'talk',
       purpose: 'Each letter is one question about her pain.',
       who: 'Woman, 58, with chest pain',
       idle: [{ t: '6 letters', role: 'key' }, { t: '6 questions about one pain', role: 'word' }],
@@ -72,7 +72,7 @@
         { k: 'S', word: 'Severity', ask: 'From 0 to 10, how bad is it?', say: 'An 8.', find: '8 out of 10', mark: 'scale', label: '8 of 10' },
         { k: 'T', word: 'Time', ask: 'How long has it been going on?', say: 'About 20 minutes. It hasn’t let up.', find: '20 minutes, constant', mark: 'watch', label: '20 minutes' }
       ] },
-    { id: 'sample', card: 'm-sample', name: 'SAMPLE', fig: 'female-front', set: 'case', scene: 'store', kind: 'talk',
+    { id: 'sample', card: 'm-sample', name: 'SAMPLE', fig: 'femaleold.flilac', set: 'people/mnemonics', scene: 'store', kind: 'talk',
       purpose: 'Each letter is one part of her history.',
       who: 'Woman, 58, with chest pain',
       idle: [{ t: '6 letters', role: 'key' }, { t: 'her whole history', role: 'word' }],
@@ -88,16 +88,6 @@
   ];
   var BY = {}; TABS.forEach(function(t){ BY[t.id] = t; });
 
-  /* the face, in image px (the head is about 200..282 across, 8..150 down) */
-  var FACE = {
-    browN: 'M215 66Q224 60 233 64M247 64Q256 60 265 66',
-    browG: 'M215 62Q225 63 234 69M246 69Q255 63 265 62',
-    lidC: 'M216 77Q224 81 232 77M248 77Q256 81 264 77',
-    lidG: 'M215 76Q224 80 233 75M247 75Q256 80 265 76M214 72L218 74M266 72L262 74',
-    nose: 'M240 80Q237 92 236 99Q240 103 245 99',
-    mouthN: 'M230 119Q240 123 250 119',
-    mouthG: 'M228 120Q234 113 240 115Q246 113 252 120Q240 125 228 120Z'
-  };
   var HAND = 'M-17 -34C-19 -22 -16 -8 -9 -2C-4 2 4 2 9 -2C16 -8 19 -22 17 -34L15 -64L-15 -64Z';
 
   function build(o){
@@ -233,7 +223,7 @@
     function figure(t){
       var F = FIGS[t.set] && FIGS[t.set].figs[t.fig], h = [];
       if(!F){ gFig.innerHTML = ''; return; }
-      var url = FIGS[t.set].url(F), female = t.fig === 'female-front';
+      var url = FIGS[t.set].url(F), female = t.scene === 'store';
       h.push('<defs><clipPath id="mn2-body-' + t.id + '"><path d="' + F.outline + '"/></clipPath>' +
         '<clipPath id="mn2-headc-' + t.id + '"><ellipse cx="240" cy="105" rx="38" ry="47"/></clipPath></defs>');
       if(t.scene === 'store'){
@@ -241,28 +231,13 @@
         h.push('<rect class="mn2-cot" x="62" y="-60" width="356" height="1300" rx="34"/><rect class="mn2-mat" x="76" y="-46" width="328" height="1272" rx="28"/>' +
           '<ellipse class="mn2-pillow" cx="240" cy="60" rx="110" ry="74"/>');
       } else h.push('<path class="mn2-shadow" d="' + F.outline + '" transform="translate(10 14)" filter="url(#mn2-blur)"/>');
-      if(female) h.push('<path class="mn2-hairb" d="M170 92C150 40 186 -18 240 -16C296 -18 332 40 310 94C306 128 290 150 282 156L282 70L198 70L198 156C188 148 172 126 170 92Z"/>');
-      if(t.scene === 'walk') h.push('<path class="mn2-hood" d="M140 214Q150 150 240 140Q330 150 340 214Q300 186 240 184Q180 186 140 214Z"/>');
       h.push('<image href="' + url + '" x="0" y="0" width="' + F.w + '" height="' + F.h + '"/>');
-      // clothes, clipped to the body: shorts (rider; shirt cut away for the exam), hoodie and jeans, a blouse
-      var c = [];
-      if(t.scene === 'road') c.push('<path class="mn2-cl mn2-denim" d="M110 526Q240 542 370 526L356 772L258 778L243 716L237 716L222 778L124 772Z"/><path class="mn2-cl mn2-belt" d="M110 526Q240 542 370 526L370 536Q240 552 110 536Z"/>');
-      if(t.scene === 'walk') c.push('<path class="mn2-cl mn2-hood" d="M0 168L480 168L480 590L0 590Z"/><path class="mn2-cl mn2-denim" d="M110 590L370 590L384 1130L96 1130Z"/>');
-      if(female) c.push('<path class="mn2-cl mn2-blouse" d="M0 176L480 176L480 440L360 440L360 580L120 580L120 440L0 440Z"/>');
-      if(c.length) h.push('<g clip-path="url(#mn2-body-' + t.id + ')">' + c.join('') + '</g>');
-      if(t.scene === 'walk') h.push('<path class="mn2-pocket" d="M196 470Q240 486 284 470L292 548Q240 560 188 548Z"/>' + shoe(168) + shoe(312));
       if(female){
         // the sheet over her legs, with folds
         h.push('<path class="mn2-sheet" d="M96 560C160 540 320 540 384 560L392 1196C320 1214 160 1214 88 1196Z"/><path class="mn2-fold" d="M150 640C190 700 170 860 200 1000M330 620C300 760 320 900 290 1120M240 600C246 720 230 860 244 1180"/>');
-        h.push('<path class="mn2-hairf" d="M197 66C198 30 214 8 240 6C268 8 284 32 283 66C276 46 262 34 240 33C220 34 205 46 197 66Z"/>');
-      } else h.push('<path class="mn2-hair" d="M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z"/>');
-      // the face: brows, eyes (open or closed), nose, mouth; each state a group that fades
-      h.push('<g class="mn2-face">' +
-        '<path class="mn2-nose" d="' + FACE.nose + '"/>' +
-        '<g class="mn2-f is-open"><path class="mn2-brow" d="' + FACE.browN + '"/>' + eye(224) + eye(256) + '<path class="mn2-mouth" d="' + FACE.mouthN + '"/></g>' +
-        '<g class="mn2-f is-closed"><path class="mn2-brow" d="' + FACE.browN + '"/><path class="mn2-lid" d="' + FACE.lidC + '"/><path class="mn2-mouth" d="' + FACE.mouthN + '"/></g>' +
-        '<g class="mn2-f is-grim"><path class="mn2-brow" d="' + FACE.browG + '"/><path class="mn2-lid" d="' + FACE.lidG + '"/><path class="mn2-mouthg" d="' + FACE.mouthG + '"/></g>' +
-        '</g>');
+      }
+      // the face: the picture's own is open and calm; closed eyes, a grimace, and talking are pictures that fade over it
+      h.push('<g class="mn2-face"><g class="mn2-f is-open"></g><g class="mn2-f is-closed">' + FIGS[t.set].face('mn2-', F, [['closed', 'mn2-fc']]) + '</g><g class="mn2-f is-grim">' + FIGS[t.set].face('mn2-', F, [['grim', 'mn2-fg']]) + '</g></g>');
       h.push(marksSvg(t));
       // the EMT's gloved hand pinching the trapezius ridge (thumb in front, fingers round the back), the arm reaching
       // in from the EMT at his left side
@@ -275,8 +250,6 @@
         '<path class="mn2-sqz" d="M292 160q-8 8 0 16M282 196q-10 4 -12 14M300 234q4 8 12 10"/></g>');
       gFig.innerHTML = '<g class="mn2-body" transform="' + G.tf + '">' + h.join('') + '</g>';
     }
-    function shoe(x){ return '<path class="mn2-shoe" d="M' + (x - 19) + ' 1150C' + (x - 22) + ' 1180 ' + (x - 14) + ' 1198 ' + x + ' 1198C' + (x + 14) + ' 1198 ' + (x + 22) + ' 1180 ' + (x + 19) + ' 1150C' + (x + 12) + ' 1140 ' + (x - 12) + ' 1140 ' + (x - 19) + ' 1150Z"/><path class="mn2-lace" d="M' + (x - 7) + ' 1156h14M' + (x - 7) + ' 1164h14M' + (x - 7) + ' 1172h14"/>'; }
-    function eye(x){ return '<ellipse class="mn2-white" cx="' + x + '" cy="77" rx="7.5" ry="4.2"/><circle class="mn2-iris" cx="' + x + '" cy="77" r="3.4"/><circle class="mn2-pupil" cx="' + x + '" cy="77" r="1.5"/><path class="mn2-lidu" d="M' + (x - 8) + ' 76Q' + x + ' 71 ' + (x + 8) + ' 76"/>'; }
 
     // what each letter draws on the body (image px); shown by state, each its own group
     function marksSvg(t){
@@ -729,7 +702,7 @@
       '</ul>' +
       '<p>The other 15 mnemonics and scales on this page (Cincinnati, FAST, BE-FAST, AEIOU-TIPS, CUPS, APGAR, SLUDGEM, RPM, GCS, PERRL, the rules of nines and palm, scene size up, the pediatric assessment triangle) are in <button type="button" class="tk2-link mn2-ref-test">Test yourself</button>, with every card and its Fill the letters check.</p>' +
       '<p class="mn2-ref-p"><button type="button" class="tk2-how mn2-ref-how">Show me how</button></p>' +
-      '<p class="mn2-ref-s">The patients are made up for practice. Body figure derived from BodyParts3D, © 2008 Life Science Integrated Database Center, CC BY-SA 2.1 Japan. For exam study only. Follow your local protocols and medical direction.</p>';
+      '<p class="mn2-ref-s">The patients are made up for practice. The people are rendered from the MakeHuman model (CC0). For exam study only. Follow your local protocols and medical direction.</p>';
     ref.querySelector('.mn2-ref-how').addEventListener('click', function(){ if(studio){ if(studio.kit2 && studio.kit2.mode() !== 'explore') studio.kit2.go('explore'); if(studio.close) studio.close(); } setTimeout(startTour, 60); });
     ref.querySelector('.mn2-ref-test').addEventListener('click', function(){ if(studio && studio.kit2){ if(studio.close) studio.close(); studio.kit2.go('quiz'); } });
 

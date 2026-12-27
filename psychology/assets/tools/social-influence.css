@@ -35,7 +35,10 @@
 .si-booth.is-me{stroke:var(--cink);stroke-dasharray:none;stroke-width:2.5;opacity:1;}
 .si-intercom rect{fill:#5B6670;} .si-intercom path{fill:none;stroke:#5B6670;stroke-width:1.6;}
 .si-headset{fill:none;stroke:#2B2F36;stroke-width:2.4;}
-.si-blind{fill:#2B2F36;}
+.si-blind{fill:#F1E8D6;stroke:#A08E6C;stroke-width:.8;}
+.si-cup{fill:#2B2F36;}
+.si-stool{fill:#B07A45;stroke:#7A5230;stroke-width:1;}
+.si-stool-l{fill:none;stroke:#7A5230;stroke-width:3;stroke-linecap:round;}
 .si-mask{fill:#7A4F9E;}
 /* people (shared drawing code; classes renamed per tool) */
 .si-shoe{fill:#2B2B33;} :root[data-theme="dark"] .si-shoe{fill:#0E1117;}
@@ -69,6 +72,7 @@
 @media (max-width:640px){ .si2 .tk2-tabs.is-big .tk2-tab{flex:1 1 18%;min-width:0;padding:0 4px;min-height:40px;} .si2 .tk2-tabs.is-big .tk2-tab-n{display:none;} }
 /* five tabs a row on a phone: the longest label ("Dissonance") must fit inside its pill (review S10) */
 @media (max-width:440px){ .si2 .tk2-tabs.is-big{gap:4px;row-gap:5px;} .si2 .tk2-tabs.is-big .tk2-tab{padding:0 2px;font-size:12.5px;letter-spacing:-.01em;} }
+@media (max-width:380px){ .si2 .tk2-tabs.is-big .tk2-tab{font-size:11.5px;letter-spacing:-.02em;} }
 .si2-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:var(--si2-k0);}
 .si2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
 @media (max-width:1023px){ .si2-scene{flex:none;height:min(66vw,560px);min-height:460px;} }

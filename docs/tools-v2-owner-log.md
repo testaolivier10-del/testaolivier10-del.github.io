@@ -1697,3 +1697,5 @@ in each tool's brief.
 | 2026-12-23 | Micro Game lab (recheck fixes) | Cartel drill: a breakdown problem always has a fine below both gains (the no-fine breakdown stays in Explore); no verdict slip reorders the key's own numbers |
 | 2026-12-24 | All economics tools, five Env Sci and Human Geography tools | Redrawn with one shared art library (`docs/econ-art.md`); economics, numbers and grading unchanged |
 | 2026-12-24 | Reagent roadmap | The last band is titled "Aromatic" on the map, because "On a benzene ring" was cut off |
+| 2026-12-27 | All tools, look and motion | The drawn people he called goofy are gone: rendered people (MakeHuman, CC0) in EMT, Psychology, Physics, economics, Env Sci, Statistics; scenes and motion per `docs/scene-fx.md`; numbers, controls and grading unchanged |
+| 2026-12-27 | EMT Reference cards, Scenario simulator | Burns shade on the back view of the adult; the not-feeding baby lies on a blanket on his mother's lap instead of between drawn arms |

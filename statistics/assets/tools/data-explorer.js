@@ -296,10 +296,10 @@
       var p = { id: uid++, v: v, d: v, lv: 0, lt: 0, a: come ? 0 : 1, st: come ? 'come' : 'in', t0: now(), tw: null, el: null, out: false };
       var g = mk('g', 'dx2-p sk' + (hash(p.id, 1) % 4) + ' sh' + (hash(p.id, 2) % 6) + ' hr' + (hash(p.id, 3) % 4), null, gPeople);
       mk('ellipse', 'dx2-ring', { cx: 0, cy: -11.2, rx: 7.6, ry: 13.6 }, g);
-      mk('path', 'dx2-legs', { d: 'M-2.4 -0.6 V-7.6 M2.4 -0.6 V-7.6' }, g);
-      mk('rect', 'dx2-body', { x: -4.4, y: -15.6, width: 8.8, height: 8.8, rx: 3 }, g);
-      mk('circle', 'dx2-head', { cx: 0, cy: -18.9, r: 3.5 }, g);
-      mk('path', 'dx2-hair', { d: 'M-3.6 -19.2 A3.6 3.6 0 0 1 3.6 -19.2 Q0 -21 -3.6 -19.2 Z' }, g);
+      // one of the rendered people (assets/course/people/), feet on the ruler
+      var who = ['adult-cA', 'female2-cG', 'adult3-cE', 'female-cF', 'adult2-cC', 'female-cH', 'adult-cB', 'female2-cF', 'adult3-cD', 'adult2-cJ'][(p.id * 7) % 10];
+      mk('ellipse', 'dx2-foot', { cx: 0, cy: -0.4, rx: 3.6, ry: 0.8, fill: '#0E1E18', opacity: 0.2 }, g);
+      mk('image', 'dx2-real', { href: '../../assets/course/people/' + who + '.webp', x: -4.9, y: -24.2, width: 9.8, height: 24.5 }, g);
       p.el = g;
       return p;
     }

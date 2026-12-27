@@ -163,7 +163,7 @@
         bg += '<rect x="0" y="0" width="' + W + '" height="' + (hz - 30) + '" class="rl2-stands"/><rect x="0" y="' + (hz - 34) + '" width="' + W + '" height="38" class="rl2-boards"/><rect x="0" y="' + (hz - 30) + '" width="' + W + '" height="4" class="rl2-bline"/>';
         bg += '<ellipse cx="' + g.cx + '" cy="' + g.ice + '" rx="' + (W * 0.62) + '" ry="' + (W * 0.62 * g.tilt) + '" fill="url(#rl2-ice)"/>';
       } else {
-        bg += '<rect width="' + W + '" height="' + H + '" fill="url(#rl2-wall)"/><rect y="' + g.floor + '" width="' + W + '" height="' + (H - g.floor) + '" fill="url(#rl2-wood)"/><line class="rl2-edge" x1="0" x2="' + W + '" y1="' + (g.floor + 0.5) + '" y2="' + (g.floor + 0.5) + '"/>';
+        bg += '<rect width="' + W + '" height="' + H + '" fill="url(#rl2-wall)"/>' + window.LevlFx.art.lab(W, g.floor, { win: st.tab === 'race' ? 0.6 : 0.05, shelf: null }) + '<rect y="' + g.floor + '" width="' + W + '" height="' + (H - g.floor) + '" fill="url(#rl2-wood)"/><line class="rl2-edge" x1="0" x2="' + W + '" y1="' + (g.floor + 0.5) + '" y2="' + (g.floor + 0.5) + '"/>';
       }
       if(st.tab === 'spin'){
         // the stand: two legs to the axle, a base on the bench. On a phone the graph's card sits under the wheel, so
@@ -302,25 +302,17 @@
     }
 
     /* ------------------------------------------------------------ paint: skater */
+    function clampN(v, a, b){ return Math.max(a, Math.min(b, v)); }
     function paintSkater(){
       var g = G3, c = st.skater, s = EXM.skater(c.r), out = '', ar = '', labs = [], phi = st.phi, ppm = g.ppm, tilt = g.tilt;
       var feetY = g.ice, hipY = feetY - 0.95 * ppm, shY = feetY - 1.45 * ppm, headY = feetY - 1.68 * ppm, rp = c.r * ppm;
       // the hands' path, drawn on the ice under them (an ellipse: the ice is seen from a little above)
       out += '<ellipse cx="' + g.cx + '" cy="' + feetY + '" rx="' + rp.toFixed(1) + '" ry="' + (rp * tilt).toFixed(1) + '" class="rl2-path"/>';
       out += '<ellipse cx="' + g.cx + '" cy="' + (feetY + 2) + '" rx="' + (0.16 * ppm).toFixed(1) + '" ry="' + (0.16 * ppm * tilt).toFixed(1) + '" class="rl2-shadow"/>';
-      // arms: shoulders to the hands at r, turned by phi; the far arm first
-      var arms = [0, Math.PI].map(function(o){ var a = phi + o; return { hx: g.cx + rp * Math.cos(a), hy: shY + 0.05 * ppm + rp * tilt * Math.sin(a), sx: g.cx + 0.17 * ppm * Math.cos(a), sy: shY + 0.17 * ppm * tilt * Math.sin(a), front: Math.sin(a) > 0 }; });
-      function arm(q){ return '<line x1="' + q.sx.toFixed(1) + '" y1="' + q.sy.toFixed(1) + '" x2="' + q.hx.toFixed(1) + '" y2="' + q.hy.toFixed(1) + '" class="rl2-armln" stroke-width="' + Math.max(6, 0.07 * ppm).toFixed(1) + '"/><circle cx="' + q.hx.toFixed(1) + '" cy="' + q.hy.toFixed(1) + '" r="' + Math.max(5, 0.05 * ppm).toFixed(1) + '" class="rl2-handc"/>'; }
-      arms.filter(function(q){ return !q.front; }).forEach(function(q){ out += arm(q); });
-      var sh = Math.cos(phi);
-      out += '<path d="M' + (g.cx - 0.08 * ppm).toFixed(1) + ' ' + feetY + 'h' + (0.22 * ppm).toFixed(1) + '" class="rl2-blade"/>';
-      // two legs from the hips to the one skate (a spin on one foot: the free leg tucked beside it)
-      out += '<path d="M' + (g.cx - 0.10 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'L' + (g.cx - 0.035 * ppm).toFixed(1) + ' ' + (feetY - 0.03 * ppm).toFixed(1) + 'h' + (0.05 * ppm).toFixed(1) + 'L' + (g.cx - 0.01 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'z" class="rl2-leg"/>';
-      out += '<path d="M' + (g.cx + 0.01 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'L' + (g.cx + 0.075 * ppm).toFixed(1) + ' ' + (feetY - 0.34 * ppm).toFixed(1) + 'L' + (g.cx + 0.025 * ppm).toFixed(1) + ' ' + (feetY - 0.12 * ppm).toFixed(1) + 'h' + (0.045 * ppm).toFixed(1) + 'L' + (g.cx + 0.125 * ppm).toFixed(1) + ' ' + (feetY - 0.34 * ppm).toFixed(1) + 'L' + (g.cx + 0.10 * ppm).toFixed(1) + ' ' + hipY.toFixed(1) + 'z" class="rl2-leg"/>';
-      out += '<path d="M' + (g.cx - 0.17 * ppm).toFixed(1) + ' ' + shY.toFixed(1) + 'Q' + g.cx + ' ' + (shY - 0.05 * ppm).toFixed(1) + ' ' + (g.cx + 0.17 * ppm).toFixed(1) + ' ' + shY.toFixed(1) + 'L' + (g.cx + 0.12 * ppm).toFixed(1) + ' ' + (hipY + 0.03 * ppm).toFixed(1) + 'h' + (-0.24 * ppm).toFixed(1) + 'z" class="rl2-torso"/>';
-      out += '<path d="M' + (g.cx + 0.17 * ppm * sh).toFixed(1) + ' ' + (shY + 0.02 * ppm).toFixed(1) + 'L' + (g.cx + 0.12 * ppm * sh).toFixed(1) + ' ' + (hipY + 0.03 * ppm).toFixed(1) + '" class="rl2-seam"/>';
-      out += '<circle cx="' + g.cx + '" cy="' + headY.toFixed(1) + '" r="' + (0.1 * ppm).toFixed(1) + '" class="rl2-head"/><path d="M' + (g.cx - 0.1 * ppm).toFixed(1) + ' ' + (headY - 0.01 * ppm).toFixed(1) + 'a' + (0.1 * ppm).toFixed(1) + ' ' + (0.1 * ppm).toFixed(1) + ' 0 0 1 ' + (0.2 * ppm).toFixed(1) + ' 0z" class="rl2-hair"/>';
-      arms.filter(function(q){ return q.front; }).forEach(function(q){ out += arm(q); });
+      // the skater: a rendered figure, 5 arm positions by 8 turns of the body (assets/course/people/act-spin.webp). The
+      // arms come from the hands' distance, the turn from phi; the picture is 1.76 m tall with its hair
+      var yaw = ((Math.round(phi / (Math.PI / 4)) % 8) + 8) % 8, row = Math.round(clampN((c.r - SKM.rMin) / (SKM.rMax - SKM.rMin), 0, 1) * 4);
+      out += '<path d="M' + (g.cx - 0.13 * ppm).toFixed(1) + ' ' + (feetY + 2) + 'h' + (0.26 * ppm).toFixed(1) + '" class="rl2-blade"/>' + window.LevlFx.art.act('spin', [176, 190, 40, 8, 0.5], g.cx, feetY - 0.02 * ppm, 1.9 * ppm, { f: row * 8 + yaw });
       // the axis; L over the head (its sweep never changes) and ω round the skate (sweep ∝ ω)
       ar += '<line x1="' + g.cx + '" x2="' + g.cx + '" y1="' + (headY - 0.4 * ppm).toFixed(1) + '" y2="' + (feetY + 12).toFixed(1) + '" class="rl2-axis"/>';
       var Ls = 1.5 * Math.PI * s.L / 20, Ws = 1.6 * Math.PI * s.om / EXM.skater(SKM.rMin).om;

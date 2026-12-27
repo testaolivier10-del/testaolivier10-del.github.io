@@ -68,6 +68,8 @@
   function n1(v){ return Math.round(v * 10) / 10; }
   function person(o){
     var a = o.age == null ? 30 : o.age, h = o.h, x = o.x, y = o.y, fc = o.facing || 1, pose = o.pose || 'stand';
+    var real = window.LevlFx && window.LevlFx.art.cast({ x: x, y: y, h: h, age: a, pose: pose, face: o.face, facing: fc, look: o.look, floor: o.floor, gray: o.gray, who: o.who, long: o.hairStyle === 'long' || o.hairStyle === 'bun', si: Math.max(0, SKIN.indexOf(o.skin || SKIN[1])) });
+    if(real) return '<g class="dv-person">' + real.svg + (o.prop ? o.prop(real.geo) : '') + '</g>';
     if(pose === 'baby') return baby(o);
     var heads = a < 3 ? 4.4 : a < 7 ? 5.1 : a < 12 ? 5.9 : a < 16 ? 6.8 : 7.4;
     var onFloor = !!o.floor, seated = pose === 'sit' || pose === 'write' || onFloor;
@@ -668,7 +670,7 @@
     }
     function paintParent(){
       var g = G, out = [], w = st.w, d = st.d, P = D.parentStyle(w, d), k = g.kitchen, ph = g.ph, fl = k[3] - (ph ? 26 : 40);
-      var hh = Math.min(k[3] * (ph ? 0.6 : 0.58), k[2] * 0.6), px = k[0] + k[2] * 0.3, tx2 = k[0] + k[2] * 0.68;
+      var hh = Math.min(k[3] * (ph ? 0.6 : 0.58), k[2] * 0.6, ph ? k[3] - 26 - 96 : 9999), px = k[0] + k[2] * 0.3, tx2 = k[0] + k[2] * 0.68;
       // the table
       out.push('<rect class="dv2-table" x="' + r1(k[0] + k[2] * 0.36) + '" y="' + r1(fl - hh * 0.42) + '" width="' + r1(k[2] * 0.24) + '" height="10" rx="3"/><line class="dv2-tleg" x1="' + r1(k[0] + k[2] * 0.48) + '" y1="' + r1(fl - hh * 0.42) + '" x2="' + r1(k[0] + k[2] * 0.48) + '" y2="' + r1(fl) + '"/>');
       out.push(person({ x: px, y: fl, h: hh, age: 42, skin: SKIN[0], hair: '#6B4A2E', hairStyle: 'bun', shirt: 'var(--dv-shirt2)', pose: P.id === 'uninvolved' ? 'phone' : P.id === 'authoritarian' ? 'point' : P.id === 'permissive' ? 'reach' : 'hold', facing: 1, face: P.warm ? 'smile' : 'neutral',

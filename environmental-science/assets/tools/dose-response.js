@@ -126,6 +126,7 @@
     var sceneBox = document.createElement('div'); sceneBox.className = 'drv-scene';
     sceneBox.innerHTML = '<svg class="drv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="drv-bg"></g><g class="drv-mid"></g><g class="drv-top"></g></svg><div class="drv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
+    if(window.LevlFx) window.LevlFx.live(sceneBox);
     var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.drv-bg'), gMid = svg.querySelector('.drv-mid'), gTop = svg.querySelector('.drv-top'), fade = sceneBox.querySelector('.drv-fade');
     var layer = K.layer(sceneBox);
     var lines = document.createElement('div'); lines.className = 'drv-lines';
@@ -202,10 +203,14 @@
         '<linearGradient id="drv-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="drv-wood0"/><stop offset="1" class="drv-wood1"/></linearGradient>' +
         // a mouse (side view, facing right, about 22 x 12, feet at 0)
         '<g id="drv-mouse"><path class="drv-m-tail" d="M-8 -4 C-13 -3 -14 -8 -18 -7"/><ellipse class="drv-m-b" cx="0" cy="-4.5" rx="8.5" ry="4.6"/><circle class="drv-m-b" cx="8" cy="-6" r="3.4"/><circle class="drv-m-ear" cx="6.8" cy="-9" r="2.1"/><circle class="drv-m-e" cx="9.6" cy="-6.6" r="0.75"/><path class="drv-m-l" d="M-4 -0.5 L-4.5 0.6 M3 -0.5 L3.4 0.6"/></g>' +
-        '<g id="drv-zoo"><ellipse class="drv-zoo-b" cx="0" cy="0" rx="7" ry="10"/><path class="drv-zoo-a" d="M-5 -7 q-12 -6 -14 -14 M5 -7 q12 -6 14 -14 M-4 8 l-4 8 M4 8 l4 8"/><circle class="drv-eye" cx="0" cy="-5" r="1.8"/></g>' +
+        // a water flea (Daphnia): the clear shell with its gut and eggs, one dark eye, branched antennae that beat, a tail spine
+        '<g id="drv-zoo"><g class="fx-fin"><path d="M-3 -8C-9 -12 -13 -16 -15 -21M-9 -13l-7 -1M-12 -17l-6 1" fill="none" stroke="#7FA08A" stroke-width="1.3" stroke-linecap="round"/><path d="M3 -8C9 -12 12 -17 13 -22M8 -13l7 -2M11 -17l6 0" fill="none" stroke="#7FA08A" stroke-width="1.3" stroke-linecap="round"/></g><path d="M0 -12C7 -12 9 -4 8 2C7 8 3 11 1 12L0 18L-1.5 12C-6 10 -9 5 -8.5 0C-8 -7 -5 -12 0 -12Z" fill="#CFE6CF" fill-opacity=".88" stroke="#6F9079" stroke-width="1.1"/><path d="M1 -7C6 -2 4 6 0 9" fill="none" stroke="#6B8E3A" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="-4" cy="2" r="1.6" fill="#E5B45C"/><circle cx="-4.500" cy="5.5" r="1.500" fill="#E5B45C"/><circle cx="1.500" cy="-9" r="1.700" fill="#1D2226"/><circle cx="1" cy="-9.500" r=".5" fill="#fff"/></g>' +
         '<g id="drv-minnow"><path class="drv-mn-b" d="M-14 0 Q-2 -9 12 0 Q-2 9 -14 0 Z M-14 0 L-22 -6 L-22 6 Z"/><circle class="drv-eye" cx="7" cy="-1.6" r="1.4"/></g>' +
         '<g id="drv-trout"><path class="drv-tr-b" d="M-46 0 C-30 -17 10 -21 40 -6 C46 -3 48 2 40 6 C10 21 -30 17 -46 0 Z"/><path class="drv-tr-t" d="M-44 0 L-62 -15 L-58 0 L-62 15 Z"/><path class="drv-tr-f" d="M-6 -15 L4 -24 L12 -14 Z M-4 14 L6 21 L10 13 Z"/><path class="drv-tr-s" d="M-30 1 C-12 6 18 6 38 1"/><circle class="drv-eye" cx="33" cy="-3" r="2.4"/></g>' +
-        '<g id="drv-osprey"><path class="drv-os-w" d="M-6 -4 C-24 -30 -52 -30 -66 -18 C-46 -18 -28 -10 -12 4 Z M6 -4 C24 -30 52 -30 66 -18 C46 -18 28 -10 12 4 Z"/><ellipse class="drv-os-b" cx="0" cy="2" rx="10" ry="16"/><circle class="drv-os-h" cx="0" cy="-14" r="7.5"/><path class="drv-os-k" d="M-1 -10 L0 -4 L2 -10 Z"/><path class="drv-os-m" d="M-7 -15 L7 -15"/><path class="drv-os-tl" d="M-6 16 L0 26 L6 16 Z"/></g>';
+        // an osprey from the front, wings beating: dark wings with paler flight feathers, white breast, the dark eye stripe, talons
+        '<g id="drv-osprey"><g class="fx-wing" style="--fx-d:1.6s"><path d="M-6 -6C-18 -26 -40 -34 -68 -24C-64 -20 -62 -18 -60 -15C-55 -15 -53 -13 -50 -9C-45 -10 -42 -7 -40 -3C-34 -5 -30 -2 -28 2C-22 0 -15 2 -8 6Z" fill="#5C4636"/><path d="M-10 -4C-24 -18 -40 -24 -58 -20C-44 -16 -28 -8 -10 3Z" fill="#8B7059"/><path d="M-60 -15L-46 -19M-50 -9L-38 -15M-40 -3L-29 -10M-28 2L-19 -4" stroke="#3E2E24" stroke-width="1.2" fill="none"/></g><g transform="scale(-1 1)"><g class="fx-wing" style="--fx-d:1.6s"><path d="M-6 -6C-18 -26 -40 -34 -68 -24C-64 -20 -62 -18 -60 -15C-55 -15 -53 -13 -50 -9C-45 -10 -42 -7 -40 -3C-34 -5 -30 -2 -28 2C-22 0 -15 2 -8 6Z" fill="#5C4636"/><path d="M-10 -4C-24 -18 -40 -24 -58 -20C-44 -16 -28 -8 -10 3Z" fill="#8B7059"/><path d="M-60 -15L-46 -19M-50 -9L-38 -15M-40 -3L-29 -10M-28 2L-19 -4" stroke="#3E2E24" stroke-width="1.2" fill="none"/></g></g>' +
+        '<path d="M-6 13L-9 27H9L6 13Z" fill="#6B5241"/><path d="M-4 26v-9M0 27v-10M4 26v-9" stroke="#3E2E24" stroke-width="1"/><path d="M0 -15C9 -15 11 -4 10 4C9 13 4 18 0 18C-4 18 -9 13 -10 4C-11 -4 -9 -15 0 -15Z" fill="#F7F3EA" stroke="#B9AA94" stroke-width="1"/><path d="M-6 -2q6 4 12 0" stroke="#B89B78" stroke-width="2" fill="none" opacity=".7"/><path d="M-4 17l-2 6M-4 17l1 7M4 17l-1 7M4 17l2 6" stroke="#5E564B" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<circle cx="0" cy="-17" r="8" fill="#FBF8F1" stroke="#B9AA94" stroke-width="1"/><path d="M-8 -18Q-4 -20 -2 -17L-7 -12ZM8 -18Q4 -20 2 -17L7 -12Z" fill="#4A372B"/><circle cx="-3.400" cy="-17.500" r="1.600" fill="#F2C230"/><circle cx="3.400" cy="-17.500" r="1.600" fill="#F2C230"/><circle cx="-3.400" cy="-17.500" r=".8" fill="#14100D"/><circle cx="3.400" cy="-17.500" r=".8" fill="#14100D"/><path d="M-2 -15.500Q0 -17 2 -15.500Q1.5 -11 0 -9.500Q-1.5 -11 -2 -15.500Z" fill="#33383D"/></g>';
     }
 
     /* ---------------------------------------------------- controls on the picture */
@@ -332,11 +337,21 @@
     function drawChainStatic(){
       var W = G.W, H = G.H, sk = G.sky, out = [];
       out.push('<rect x="0" y="0" width="' + W + '" height="' + (sk + 2) + '" fill="url(#drv-sky)"/>');
-      out.push('<path class="drv-hills" d="M0 ' + r1(sk) + ' C' + r1(W * 0.2) + ' ' + r1(sk - 30) + ' ' + r1(W * 0.45) + ' ' + r1(sk - 12) + ' ' + r1(W * 0.6) + ' ' + r1(sk - 26) + ' C' + r1(W * 0.75) + ' ' + r1(sk - 38) + ' ' + r1(W * 0.9) + ' ' + r1(sk - 18) + ' ' + W + ' ' + r1(sk - 24) + ' V' + r1(sk + 2) + ' H0Z"/>');
-      out.push('<rect x="0" y="' + r1(sk) + '" width="' + W + '" height="' + r1(H - sk) + '" fill="url(#drv-lake)"/>');
-      out.push('<path class="drv-bed" d="M0 ' + r1(H - 12) + ' C' + r1(W * 0.3) + ' ' + r1(H - 22) + ' ' + r1(W * 0.6) + ' ' + r1(H - 8) + ' ' + W + ' ' + r1(H - 16) + ' V' + H + ' H0Z"/>');
-      for(var w = 0; w < 10; w++){ var wx = hash(w, 3) * W, wy = sk + 10 + hash(w, 5) * 18; out.push('<path class="drv-wave" d="M' + r1(wx) + ' ' + r1(wy) + ' q6 -3 12 0 t12 0"/>'); }
-      for(var p = 0; p < 7; p++){ var px = hash(p, 8) * W; out.push('<path class="drv-weed" d="M' + r1(px) + ' ' + r1(H - 12) + ' q-6 -24 2 -44 q6 -14 0 -30"/>'); }
+      var A = window.LevlFx.art, C = window.LevlFx, lake = H - sk, y1 = r1(sk + 1), n;
+      out.push(A.sun(W * 0.2, sk * 0.4, Math.min(17, sk * 0.24)));
+      out.push(A.cloud(W * 0.36, sk * 0.5, Math.min(120, W * 0.2), { i: 0 }) + A.cloud(W * 0.66, sk * 0.36, Math.min(84, W * 0.16), { i: 2, op: 0.85 }));
+      out.push('<path d="' + A.ridge(0, W, sk, Math.min(46, sk * 0.62), 9, 4, sk + 2) + '" fill="#9DB9C9"/><path d="' + A.ridge(0, W, sk, Math.min(24, sk * 0.34), 7, 9, sk + 2, true) + '" fill="#6E9F72"/>');
+      for(n = 0; n < Math.round(W / 34); n++){ var tx = (n + 0.2 + hash(n, 41) * 0.6) * 34; if(tx > W * 0.4 && tx < W * 0.52 || hash(n, 43) < 0.28) continue; out.push(A.tree(tx, sk + 1, Math.min(sk * 0.62, 26 + hash(n, 42) * 20), hash(n, 44) < 0.75 ? 'pine' : 'birch', 1, n)); }
+      out.push('<path d="M0 ' + r1(sk - 3) + ' Q' + r1(W * 0.25) + ' ' + r1(sk - 7) + ' ' + r1(W * 0.5) + ' ' + r1(sk - 3) + ' T' + W + ' ' + r1(sk - 4) + ' V' + r1(sk + 3) + ' H0Z" fill="#8FA35B"/>');
+      // the water: light at the top, shafts of it slanting down, a bed of sand, stones and plants
+      out.push('<rect x="0" y="' + y1 + '" width="' + W + '" height="' + r1(lake) + '" fill="url(#drv-lake)"/>');
+      out.push('<defs>' + A.grad('drv-shaft', [[0, '#E9FBFF', 0.34], [1, '#E9FBFF', 0]]) + '</defs>');
+      for(n = 0; n < 5; n++){ var sx = W * (0.08 + n * 0.2 + hash(n, 51) * 0.06), sw = W * (0.03 + hash(n, 52) * 0.04), sl = lake * (0.6 + hash(n, 53) * 0.3); out.push('<g opacity=".55"><path class="fx-sway" style="--fx-d:' + (7 + n) + 's" d="M' + r1(sx) + ' ' + y1 + 'h' + r1(sw) + 'l' + r1(-lake * 0.22 + sw) + ' ' + r1(sl) + 'h' + r1(-sw * 2.4) + 'z" fill="url(#drv-shaft)"/></g>'); }
+      out.push('<path class="drv-far" d="' + A.ridge(0, W, H - 14, lake * 0.16, 6, 21, H, true) + '"/>');
+      out.push('<path d="M0 ' + r1(H - 13) + ' C' + r1(W * 0.3) + ' ' + r1(H - 24) + ' ' + r1(W * 0.6) + ' ' + r1(H - 9) + ' ' + W + ' ' + r1(H - 18) + ' V' + H + ' H0Z" fill="#C9B27F"/><path d="M0 ' + r1(H - 6) + ' C' + r1(W * 0.3) + ' ' + r1(H - 14) + ' ' + r1(W * 0.7) + ' ' + r1(H - 3) + ' ' + W + ' ' + r1(H - 9) + ' V' + H + ' H0Z" fill="#A98F5E"/>');
+      for(n = 0; n < 16; n++){ var qx = hash(n, 61) * W, qr = 3 + hash(n, 62) * 7; out.push('<ellipse cx="' + r1(qx) + '" cy="' + r1(H - 9 + hash(n, 63) * 5) + '" rx="' + r1(qr) + '" ry="' + r1(qr * 0.55) + '" fill="' + ['#8C8577', '#A39B8A', '#757063'][n % 3] + '"/><ellipse cx="' + r1(qx - qr * 0.25) + '" cy="' + r1(H - 11 + hash(n, 63) * 5) + '" rx="' + r1(qr * 0.5) + '" ry="' + r1(qr * 0.2) + '" fill="#fff" opacity=".25"/>'); }
+      for(n = 0; n < 9; n++) out.push(A.weed(hash(n, 8) * W, H - 10, Math.min(lake * 0.3, 34 + hash(n, 9) * 40), n));
+      out.push(A.wave(0, W, sk + 1, 1.8, 34, sk + 5, 'fill="#CDEFF8" opacity=".7"'));
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
       E.links = mk('g'); gMid.appendChild(E.links);
@@ -362,10 +377,12 @@
       var cls = 'drv-org' + (reached ? '' : ' is-ahead'), s;
       if(i === 0) return '<g class="' + cls + '"><circle class="drv-sample" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '"/></g>';
       if(i === 1){ s = r / 14; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-zoo"/></g>'; }
-      if(i === 2){ s = r / 18; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-minnow"/></g>'; }
-      if(i === 3){ s = r / 50; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-trout"/></g>'; }
+      if(i === 2){ s = r / 18; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')">' + trout('silver', 36, i) + '</g>'; }
+      if(i === 3){ s = r / 50; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')">' + trout('trout', 108, i) + '</g>'; }
       s = r / 56; return '<g class="' + cls + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + s.toFixed(3) + ')"><use href="#drv-osprey"/></g>';
     }
+    /* a fish swimming to the right, holding its place against the water, its tail beating */
+    function trout(kind, len, i){ return '<g class="fx-bob" style="--fx-d:' + (3.2 + i * 0.7) + 's;--fx-x:2px"><g transform="scale(-1 1)">' + window.LevlFx.art.fish(kind, len, { plain: 1 }) + '</g></g>'; }
     /* where an organism's dots go (its body) */
     function bodyOf(i){ var p = G.lvXY[i], r = G.lvR[i]; if(i === 0) return [p[0], p[1], r * 0.8, r * 0.8]; if(i === 1) return [p[0], p[1], r * 0.42, r * 0.62]; if(i === 2) return [p[0] - r * 0.12, p[1], r * 0.52, r * 0.28]; if(i === 3) return [p[0] - r * 0.1, p[1], r * 0.62, r * 0.24]; return [p[0], p[1] + r * 0.06, r * 0.17, r * 0.26]; }
     var shownLv = 0;
@@ -451,7 +468,7 @@
     }
     function paintFish(){
       var f = G.f, a = st.age, c = fishC(a), n = Math.round(c / FISH_DOT), s = 0.6 + 0.6 * a / AGE_MAX, fx = G.fish.x, fy = G.fish.y, sc = fishScale(s);
-      E.fishg.innerHTML = '<g transform="translate(' + r1(fx) + ' ' + r1(fy) + ') scale(' + sc.toFixed(3) + ')"><use href="#drv-trout"/></g>';
+      E.fishg.innerHTML = '<g transform="translate(' + r1(fx) + ' ' + r1(fy) + ') scale(' + sc.toFixed(3) + ')">' + trout('trout', 108, 3) + '</g>';
       E.orgs.innerHTML = ''; E.links.innerHTML = '';
       // mercury dots in its body: 1 dot = 0.02 ppm
       var rx = 30 * sc, ry = 10 * sc, ds = [];

@@ -379,16 +379,23 @@
       pts.push(clip(xa, ya)); pts.push(clip(xb, yb));
       return pts;
     }
-    function lineLabel(o, F, x0, y0, m, t, cls, px, py){
+    function lineLabel(o, F, x0, y0, m, t, cls, px, py, other){
       var e = endsIn(F, x0, y0, m), c = [];
       e.sort(function(p, q){ return Math.hypot(q[0] - px, q[1] - py) - Math.hypot(p[0] - px, p[1] - py); });
       e.forEach(function(p){
-        var f = 0.86, x = px + (p[0] - px) * f, y = py + (p[1] - py) * f, right = p[0] > px;
-        c.push([x, y - 8, right ? 'end' : 'start'], [x, y + 18, right ? 'end' : 'start']);
-        f = 0.6; x = px + (p[0] - px) * f; y = py + (p[1] - py) * f;
-        c.push([x, y - 8, right ? 'end' : 'start'], [x, y + 18, right ? 'end' : 'start']);
+        // clear of the line along the whole word: the line climbs or falls under it
+        var right = p[0] > px, dy = Math.abs(p[0] - px) < 1 ? 0 : (p[1] - py) / (p[0] - px) * (right ? -1 : 1) * (t.length * 7.4 + 4);
+        [0.86, 0.6].forEach(function(f){
+          var x = px + (p[0] - px) * f, y = py + (p[1] - py) * f, an = right ? 'end' : 'start';
+          // then beside it, on the side the line leaves free; then under it
+          c.push([x, y - 8 + Math.min(0, dy), an], [x + (right ? 7 : -7), y + (m > 0 === right ? 18 : -8), right ? 'start' : 'end'], [x, y + 18 + Math.max(0, dy), an]);
+        });
       });
-      return label(o, t, cls, c, F);
+      // a spot on the road, or on the other line, is the last choice
+      var line2 = function(v){ return y0 + other * (v - x0); }, w = t.length * 7.4 + 6, sp = F.x[1] - F.x[0], wide = F.sx(F.x[1]) - F.sx(F.x[0]);
+      var on = function(q, fn, half){ var lo = q[2] === 'end' ? q[0] - w : q[0] - 3; for(var i = 0; i <= 8; i++){ var X = lo + (w + 3) * i / 8, v = fn(F.x[0] + (X - F.sx(F.x[0])) / wide * sp), Y = isFinite(v) ? F.sy(v) : NaN; if(Y > q[1] - 16 - half && Y < q[1] + 5 + half) return 1; } return 0; }, onRoad = function(q){ return on(q, S.F.f, G.rw / 2 + 2) || other != null && on(q, line2, 1); };
+      var ok = c.filter(function(q){ return !onRoad(q); });
+      return label(o, t, cls, ok.concat(c.filter(onRoad)), F);
     }
     function arrowHead(x, y, ang, s){
       var a1 = ang + Math.PI * 0.83, a2 = ang - Math.PI * 0.83;
@@ -667,8 +674,8 @@
         var cc = defs.querySelector('#' + id + '-cL circle'); if(cc){ cc.setAttribute('cx', r1(Lg.cx)); cc.setAttribute('cy', r1(Lg.cy)); cc.setAttribute('r', r1(R)); }
       }
       // labels last
-      if(q.ok && isFinite(sec)) lineLabel(o, A, a, y0, sec, 'secant', 'tt2-c5', Px, Py);
-      if(smooth) lineLabel(o, A, a, y0, m, 'tangent', 'tt2-c4', Px, Py);
+      if(q.ok && isFinite(sec)) lineLabel(o, A, a, y0, sec, 'secant', 'tt2-c5', Px, Py, smooth ? m : null);
+      if(smooth) lineLabel(o, A, a, y0, m, 'tangent', 'tt2-c4', Px, Py, q.ok && isFinite(sec) ? sec : null);
       roadLabel(o);
     }
     /* Q's first-time chip: on a side of Q that keeps clear of Q's tag (side ts), the labels and P, and in the

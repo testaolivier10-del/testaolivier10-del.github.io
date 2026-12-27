@@ -314,7 +314,7 @@
     '<radialGradient id="scx-belly" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></radialGradient>' +
     '<radialGradient id="scx-sheen"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
     '<radialGradient id="scx-light" cx=".42" cy=".45" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#000000" stop-opacity=".16"/></radialGradient>' +
-    '<pattern id="scx-mot" width="44" height="40" patternUnits="userSpaceOnUse"><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#7A5C9C" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></pattern>';
+    '<pattern id="scx-mot" width="44" height="40" patternUnits="userSpaceOnUse"><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#8A5F96" stroke-width="9" stroke-linecap="round" opacity=".16"/><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#85588F" stroke-width="3.4" stroke-linecap="round" opacity=".24"/></pattern>';
 
   /* what is behind someone sitting or standing: the scene's wall or street, with the ground as a band at the foot */
   function back(kind, W, H, gnd){
@@ -399,19 +399,7 @@
     return out.join('');
   }
   /* ---- the patient -------------------------------------------------------------------------------------------- */
-  var HAIR = { s1: ['#3B2A20', 0], s2: ['#8D8378', 0], s3: ['#B98A4E', 1], s4: ['#4A3426', 0], s5: ['#C9A363', 0], s6: ['#9A948C', 0], s7: ['#E4E0D8', 1],
-    s8: ['#1F1B1A', 0], s9: ['#A7774A', 1], s10: ['#5A3E2B', 0], s11: ['#2B1F1A', 1], s12: ['#6B5544', 0], s13: ['#3A2C24', 0], s14: ['#D7B66E', 1],
-    s15: ['#2A1E1A', 1], s16: ['#8C4A2C', 1], s17: ['#1E1A19', 1], s18: null, s19: ['#2F2520', 0], s20: ['#5B4232', 1], s21: ['#22201F', 0],
-    s22: ['#7D766C', 0], s23: ['#6B4E36', 0], s24: ['#ECE9E2', 0], s25: ['#4F3B2C', 0] };
-  var SHOES = { s1: '#3A2A22', s6: '#E9ECEF', s8: '#2B2B2B', s19: '#2B2B2B', s21: '#2B2B2B', s23: '#E9ECEF' };
-  var CLOTH = { jacket: ['#2B2F36', '#4A515C'], jeans: ['#3C5A80', '#5878A4'], blouse: ['#C26D82', '#DD90A4'], slacks: ['#3E4450', '#5C6472'],
-    dress: ['#E07A9A', '#F4A0BA'], tee: ['#4F7F6E', '#6FA08D'], tee2: ['#E2A93B', '#F4C866'], shorts: ['#33465E', '#4F6684'], tank: ['#C0392B', '#DC5A4C'],
-    gown: ['#B9C7E8', '#D6E0F6'], hoodie: ['#56606B', '#76818D'], pjs: ['#F2B8C8', '#FAD6E0'], pjs2: ['#8DB7E0', '#B2D3F2'], tee3: ['#7E62B5', '#A086D2'],
-    leggings: ['#2F3542', '#4A5264'], onesie: ['#BFE0D2', '#DCF1E8'], onesie2: ['#F6D58A', '#FCE8B6'], diaper: ['#ECECEA', '#FFFFFF'], swim: ['#E8546E', '#F57E94'],
-    maternity: ['#5C8FB0', '#7EAFCF'], maternity2: ['#A07CC0', '#BD9CD8'], maternity3: ['#3E8E8A', '#5FB0AA'], jacket2: ['#4C5A3E', '#6A7A52'],
-    sweater: ['#9AA6B3', '#B8C3CE'], shirt: ['#D8D2C4', '#EEE9DE'], singlet: ['#1E88C8', '#4AA8E2'], cardigan: ['#8C6C9C', '#A98BB8'], flannel: ['#A33B32', '#C4564B'] };
   var PD = window.NremtPatientDraw, DUMMY = { classList: { toggle: function(){} } };
-  function clothGrad(name, w){ var c = CLOTH[name]; return c ? PD.grads('scx-', [name + ':' + c[0] + ':' + c[1]], { x1: 0, x2: w || 480 }) : ''; }
   /* the figure's measures: head, face lines, the clothes' edges and centimetres to pixels */
   function measure(f, kind, months){
     var lm = f.landmarks, an = f.anchors, ln = f.lines || {};
@@ -424,43 +412,12 @@
     var legW = legA[2];
     return {
       hx: hx, hy: hy, r: r, chin: chin, top: top, hcy: hcy, hry: hry, hrx: r * 1.0, kid: kid, cm: cm,
-      eyeY: hy + (chin - hy) * (kid ? 0.16 : 0.04), eyeDx: r * (kid ? 0.34 : 0.36), noseY: hy + (chin - hy) * 0.4, mouthY: hy + (chin - hy) * 0.64,
+      eyeY: lm.eye ? lm.eye[1] : hy, eyeDx: r * (kid ? 0.34 : 0.36), noseY: lm.eye ? lm.eye[1] + (lm.mouth[1] - lm.eye[1]) * 0.62 : hy, mouthY: hy + (chin - hy) * 0.64,
       notch: lm.sternalNotch[1], sAngle: lm.sternalAngle[1], xiph: lm.xiphoid[1], umb: lm.umbilicus[1], asis: lm.asisR[1], pubis: lm.pubis[1],
       torsoL: Math.min(lm.midaxR[0], lm.midaxL[0]) - 6, torsoR: Math.max(lm.midaxR[0], lm.midaxL[0]) + 6, legL: Math.min(legA[0], legB[0]) - legW * 1.05, legR: Math.max(legA[0], legB[0]) + legW * 1.05,
       groin: groin, knee: knee, ankle: f.h * 0.93, wrist: groin - f.h * 0.02, sleeve: lm.sternalNotch[1] + (an.armL[1] - lm.sternalNotch[1]) * 0.75,
       neckR: an.simNeck[2], neckY: an.simNeck[1], w: f.w, h: f.h
     };
-  }
-  function clothes(M, top, bot){
-    var out = [], shY = M.notch - (M.notch - M.chin) * 0.32, nw = M.neckR * 1.25, dip = M.notch + M.r * 0.12, waist = M.asis + M.r * 0.15;
-    var neckline = 'M-40 ' + f1(shY) + 'L' + f1(M.hx - nw) + ' ' + f1(shY) + 'Q' + f1(M.hx) + ' ' + f1(dip + M.r * 0.25) + ' ' + f1(M.hx + nw) + ' ' + f1(shY) + 'L' + f1(M.w + 40) + ' ' + f1(shY);
-    function P(d, name){ return '<path class="scx-cl" d="' + d + '" fill="url(#scx-g-' + name + ')"/>'; }
-    if(bot && bot !== 'none' && bot !== top){
-      var end = bot === 'shorts' ? M.groin + (M.knee - M.groin) * 0.5 : bot === 'diaper' ? M.groin + (M.knee - M.groin) * 0.22 : M.ankle;
-      out.push(P('M' + f1(M.legL) + ' ' + f1(waist - M.r * 0.3) + 'L' + f1(M.legR) + ' ' + f1(waist - M.r * 0.3) + 'L' + f1(M.legR + 6) + ' ' + f1(end) + 'L' + f1(M.legL - 6) + ' ' + f1(end) + 'Z', bot));
-      if(bot === 'jeans' || bot === 'slacks') out.push('<path d="M' + f1(M.hx) + ' ' + f1(M.pubis) + 'L' + f1(M.hx) + ' ' + f1(end) + '" stroke="rgba(0,0,0,.18)" stroke-width="3"/>');
-    }
-    if(!top || top === 'none') return out.join('');
-    var long = /jacket|hoodie|pjs|onesie|sweater|cardigan|flannel|gown|maternity|shirt|blouse/.test(top) && top !== 'tee';
-    var sleeveless = top === 'tank' || top === 'singlet' || top === 'swim';
-    if(sleeveless){
-      var t0 = top === 'swim' ? M.notch + M.r * 0.35 : M.notch + M.r * 0.15, t1 = top === 'swim' ? M.groin : waist;
-      out.push(P('M' + f1(M.torsoL + 10) + ' ' + f1(t0) + 'Q' + f1(M.hx) + ' ' + f1(t0 + M.r * 0.6) + ' ' + f1(M.torsoR - 10) + ' ' + f1(t0) + 'L' + f1(M.torsoR) + ' ' + f1(t1) + 'L' + f1(M.torsoL) + ' ' + f1(t1) + 'Z', top));
-      if(top === 'singlet') out.push('<rect x="' + f1(M.hx - M.r * 0.9) + '" y="' + f1(M.xiph) + '" width="' + f1(M.r * 1.8) + '" height="' + f1(M.r * 1.1) + '" rx="4" fill="#FFFFFF"/><text x="' + f1(M.hx) + '" y="' + f1(M.xiph + M.r * 0.82) + '" text-anchor="middle" font-size="' + f1(M.r * 0.75) + '" font-weight="900" fill="#1E2A3A" font-family="var(--font-ui)">417</text>');
-      return out.join('');
-    }
-    var sl = long ? M.wrist : M.sleeve;
-    var bodyEnd = top === 'dress' ? M.knee - M.r * 0.2 : top === 'gown' ? M.ankle - M.r * 0.6 : /onesie/.test(top) ? (top === 'onesie' ? M.ankle : M.groin + M.r * 0.4) : /maternity/.test(top) ? M.groin - M.r * 0.1 : waist;
-    var d = neckline + 'L' + f1(M.w + 40) + ' ' + f1(sl) + 'L' + f1(M.torsoR) + ' ' + f1(sl) + 'L' + f1(M.torsoR) + ' ' + f1(Math.min(sl, waist)) + 'L-40 ' + f1(Math.min(sl, waist)) + 'Z';
-    if(long){
-      d = neckline + 'L' + f1(M.w + 40) + ' ' + f1(sl) + 'L' + f1(M.legR + 4) + ' ' + f1(sl) + 'L' + f1(M.legR + 4) + ' ' + f1(waist) + 'L' + f1(M.legL - 4) + ' ' + f1(waist) + 'L' + f1(M.legL - 4) + ' ' + f1(sl) + 'L-40 ' + f1(sl) + 'Z';
-    }
-    out.push(P(d, top));
-    var skirtW = top === 'dress' || top === 'gown' ? 12 : 0;
-    out.push(P('M' + f1(M.torsoL) + ' ' + f1(M.notch) + 'L' + f1(M.torsoR) + ' ' + f1(M.notch) + 'L' + f1(Math.max(M.torsoR, M.legR) + skirtW) + ' ' + f1(bodyEnd) + 'L' + f1(Math.min(M.torsoL, M.legL) - skirtW) + ' ' + f1(bodyEnd) + 'Z', top));
-    if(/jacket|hoodie|cardigan|flannel|shirt/.test(top)) out.push('<path d="M' + f1(M.hx) + ' ' + f1(dip + M.r * 0.25) + 'L' + f1(M.hx) + ' ' + f1(bodyEnd) + '" stroke="rgba(0,0,0,.22)" stroke-width="3"/>');
-    if(top === 'flannel') for(var y = M.notch; y < bodyEnd; y += M.r * 0.55) out.push('<path d="M-40 ' + f1(y) + 'H' + f1(M.w + 40) + '" stroke="rgba(30,10,10,.25)" stroke-width="4"/>');
-    return out.join('');
   }
   /* what a seated patient sits on, under the posed figure (three quarter view, from its own hip, knee and foot points):
      a chair (seat, legs and back), a bench (a long seat) or the edge of a bed (mattress and frame) */
@@ -485,24 +442,6 @@
       '<path d="M' + P(p) + 'Z" fill="' + top + '" stroke="rgba(0,0,0,.2)" stroke-width="2"/><path d="M' + P(p) + 'Z" fill="url(#scx-light)"/>');
     return '<g class="scx-seat">' + out.join('') + '</g>';
   }
-  function hair(M, h, kind, look){
-    if(!h) return '';
-    var a = M.hrx * 1.07, b = M.hry * 1.04, cy = M.hcy, x = M.hx, col = h[0];
-    if(kind === 'infant') return '<path class="scx-hair" d="M' + f1(x - a * 0.6) + ' ' + f1(cy - b * 0.72) + 'Q' + f1(x) + ' ' + f1(cy - b * 1.02) + ' ' + f1(x + a * 0.6) + ' ' + f1(cy - b * 0.72) + 'Q' + f1(x) + ' ' + f1(cy - b * 0.84) + ' ' + f1(x - a * 0.6) + ' ' + f1(cy - b * 0.72) + 'Z" fill="' + col + '" opacity=".75"/>';
-    var line = cy - b * (kind === 'toddler' ? 0.42 : 0.5);
-    var cap = 'M' + f1(x - a) + ' ' + f1(cy - b * 0.05) + 'A' + f1(a) + ' ' + f1(b) + ' 0 0 1 ' + f1(x + a) + ' ' + f1(cy - b * 0.05) +
-      'L' + f1(x + a * 0.9) + ' ' + f1(cy - b * 0.1) + 'Q' + f1(x + a * 0.55) + ' ' + f1(line - b * 0.04) + ' ' + f1(x) + ' ' + f1(line) + 'Q' + f1(x - a * 0.55) + ' ' + f1(line - b * 0.04) + ' ' + f1(x - a * 0.9) + ' ' + f1(cy - b * 0.1) + 'Z';
-    var out = '';
-    if(h[1]){
-      var y1 = M.chin + M.r * 0.75;
-      out += '<path class="scx-hair" d="M' + f1(x - a) + ' ' + f1(cy - b * 0.1) + 'C' + f1(x - a * 1.15) + ' ' + f1(cy + b * 0.5) + ' ' + f1(x - a * 1.25) + ' ' + f1(y1 - M.r * 0.2) + ' ' + f1(x - a * 1.05) + ' ' + f1(y1) +
-        'Q' + f1(x - a * 0.85) + ' ' + f1(y1 + M.r * 0.12) + ' ' + f1(x - a * 0.78) + ' ' + f1(cy + b * 0.35) + 'Z" fill="' + col + '"/>';
-      out += '<path class="scx-hair" d="M' + f1(x + a) + ' ' + f1(cy - b * 0.1) + 'C' + f1(x + a * 1.15) + ' ' + f1(cy + b * 0.5) + ' ' + f1(x + a * 1.25) + ' ' + f1(y1 - M.r * 0.2) + ' ' + f1(x + a * 1.05) + ' ' + f1(y1) +
-        'Q' + f1(x + a * 0.85) + ' ' + f1(y1 + M.r * 0.12) + ' ' + f1(x + a * 0.78) + ' ' + f1(cy + b * 0.35) + 'Z" fill="' + col + '"/>';
-    }
-    return out + '<path class="scx-hair" d="' + cap + '" fill="' + col + '"/><path d="' + cap + '" fill="url(#scx-light)"/>';
-  }
-  function face(M){ return PD.face('scx-', M.hx, M.eyeY, M.r / 44.3, { half: true }); }
   function glove(x, y, rot, cm, cls){ return PD.glove('scx-', f1(x), f1(y), f1(rot), cls || '', (1.45 * cm / 6.9).toFixed(3)); }
 
   /* the care on the patient, each item its own group (shown with is-on). site: the limb with the wound. */
@@ -669,15 +608,25 @@
     /* ------------------------------------------------------------------ the patient and the picture */
     var G = null, M = null, monitor = null, figLoaded = false;
     function look(){ return LOOK[St.id] || { v: 'floor', set: 'living', top: 'tee', bot: 'jeans' }; }
-    function fig(){ var F = St.F; if(!F) return null; var pz = (St.view === 'side' || St.view === 'sit') && F.figs[St.id + '-' + St.view]; if(pz) return pz; if((St.view === 'prone' || St.view === 'side') && F.figs[St.kind + '-back']) return F.figs[St.kind + '-back']; return F.figs[St.kind + '-front'] || F.figs[(St.kind === 'female' ? 'adult' : St.months != null && St.months < 144 ? 'child' : 'adult') + '-front'] || F.figs['adult-front']; }
-    // the posed figures (body-figs/pose.js) are fetched only for the calls that use one, before their first drawing
-    var POSED = { s2: 1, s8: 1, s9: 1, s10: 1, s11: 1, s16: 1, s17: 1, s20: 1 };
-    function loadFigs(cb, id){
+    /* who the patient is and what they wear in each call: [a man or a child, a woman or a girl] (body-figures.js people) */
+    var WEAR = { s1: ['jacket', 'fjeans'], s2: ['shirt', 'frose'], s4: ['tee', 'fjeans'], s5: ['tee-gold', 'fshorts'], s6: ['gym', 'fsport'], s7: ['flannel', 'fgown'], s8: ['hoodie', 'fknit'],
+      s15: ['tee', 'fteal'], s16: ['tee', 'fteal'], s17: ['tee', 'fteal'], s19: ['olive', 'fjeans'], s20: ['hoodie', 'fknit'], s21: ['jeans', 'fjeans'], s22: ['shirt-tan', 'frose'], s23: ['run', 'fsport'], s24: ['shirt-tan', 'flilac'], s25: ['flannel', 'fjeans'],
+      s3: 'ktee', s9: 'kpjs', s10: 'kblue', s11: 'ktee', s12: 'kgreen', s13: 'kblue', s14: 'kswim', s18: 'base' };
+    var ANY = { adult: 'tee', adultold: 'shirt', female: 'fjeans', femaleold: 'flilac', child: 'ktee', toddler: 'ktee', infant: 'kgreen' };
+    function has(who, wear, pose){ return St.F && St.F.figs[who + '.' + wear + (pose ? '.' + pose : '')] || null; }
+    function poseFig(pose){
+      var w = WEAR[St.id], old = St.months >= 660, who = St.kind === 'adult' ? (old ? 'adultold' : 'adult') : St.kind === 'female' ? (old ? 'femaleold' : 'female') : St.kind;
+      var o = Array.isArray(w) ? w[St.kind === 'female' ? 1 : 0] : w || ANY[who], young = who.replace('old', '');
+      if(St.female && (St.kind === 'child' || St.kind === 'toddler' && St.months >= 36) && has('girl', o, pose)) return has('girl', o, pose);
+      return has(who, o, pose) || has(young, o, pose) || (St.kind === 'child' || St.kind === 'toddler' ? has('toddler', o, pose) || has('child', o, pose) : null) || (pose === 'back' ? has(who, ANY[who], pose) || has(young, ANY[young], pose) : null) || (pose ? null : has(who, ANY[who]) || has(young, ANY[young]));
+    }
+    function fig(){
+      if(!St.F) return null;
+      return St.view === 'side' && (poseFig('side') || poseFig('back')) || St.view === 'sit' && (poseFig('trip') || poseFig('sit')) || St.view === 'prone' && poseFig('back') || poseFig('') || has('adult', 'tee');
+    }
+    function loadFigs(cb){
       if(!window.LevlBodyFigs) return;
-      var B = window.LevlBodyFigs;
-      B.load('body', function(F){ B.load('case', function(F2){
-        if(!POSED[id]){ St.F = F2 || F; figLoaded = true; cb(); return; }
-        B.load('pose', function(F3){ St.F = F3 || F2 || F; figLoaded = true; cb(); }); }); });
+      window.LevlBodyFigs.load('people/scenario', function(F){ St.F = F; figLoaded = true; cb(); });
     }
     /* an ending's words mostly look back over the call; only its sentences about the patient now ("he's unresponsive")
        set the picture and the words */
@@ -720,7 +669,7 @@
       if(ps === 'sit') v = look().v === 'up' ? 'up' : v;
       if(v === 'up' && care && (care.on.cpr || care.on.pads)) v = 'floor';
       // a posture is drawn where its posed figure exists (scripts/build-pose-figures.mjs)
-      var has = function(k){ return !!(St.F && St.F.figs[St.id + '-' + k]); };
+      var has = function(k){ return !!(poseFig(k) || k === 'sit' && poseFig('trip')); };
       if(v === 'up' && (ps === 'trip' || SEATED.test(call().nodes[call().startNode].text)) && has('sit')) v = 'sit';
       if(ps === 'side' && !(care && (care.on.cpr || care.on.bvm)) && has('side')) v = 'side';
       if(prone() && !(care && care.on.cpr)) v = 'prone';
@@ -772,8 +721,7 @@
       var f = G.f, c = call(), L = look(), set = SET[L.set] || SET.living;
       M = measure(f, St.kind, St.months);
       svgs.forEach(function(v){ v.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H); v.setAttribute('width', G.W); v.setAttribute('height', G.H); });
-      var top = L.top, bot = L.bot;
-      defs.innerHTML = DEFS + clothGrad(top, f.w) + clothGrad(bot, f.w) + '<clipPath id="scx-body"><path d="' + f.outline + '"/></clipPath>';
+      defs.innerHTML = DEFS + '<clipPath id="scx-body"><path d="' + f.outline + '"/></clipPath>';
       gBg.innerHTML = G.view !== 'up'
         ? ground(set.g, G.W, G.H, 0, 0, { wet: St.id === 's24', rug: L.set === 'living' || L.set === 'couch' }) + '<rect width="' + G.W + '" height="' + G.H + '" fill="url(#scx-light)"/>'
         : back(set.b, G.W, G.H, set.g);
@@ -787,21 +735,13 @@
         '<rect x="-' + f1(M.cm * 0.15) + '" y="' + f1(M.cm * 3) + '" width="' + f1(M.cm * 0.3) + '" height="' + f1(M.cm * 3) + '" fill="#9AA4AA"/><rect x="-' + f1(M.cm * 1.1) + '" y="-' + f1(M.cm * 6) + '" width="' + f1(M.cm * 2.2) + '" height="' + f1(M.cm * 1) + '" fill="#E07A2E"/></g></g>');
       var mom = '';
       if(L.set === 'arms' && G.view !== 'up'){
-        var ac = M.cm, w5 = ac * 7.5, sk = '#D9A383', sl = '#B65A6E';
-        // the mother's arms: a darker edge, the colour, and a soft light down the middle, so they read round
-        var limb = function(x0, y0, x1, y1, w, col){ var d = 'M' + f1(x0) + ' ' + f1(y0) + 'L' + f1(x1) + ' ' + f1(y1);
-          return '<path d="' + d + '" stroke="rgba(60,30,20,.3)" stroke-width="' + f1(w + ac * 0.8) + '" stroke-linecap="round"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + f1(w) + '" stroke-linecap="round"/>' +
-            '<path d="' + d + '" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="' + f1(w * 0.4) + '" stroke-linecap="round"/>'; };
-        var hand = function(x, y, rot){ var e = 'stroke="rgba(60,30,20,.3)" stroke-width="' + f1(ac * 0.35) + '"';
-          return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + rot + ')"><ellipse rx="' + f1(ac * 4.8) + '" ry="' + f1(ac * 4) + '" fill="' + sk + '" ' + e + '/>' +
-            '<path d="M' + f1(ac * 2) + ' ' + f1(-ac * 3.4) + 'Q' + f1(ac * 9) + ' ' + f1(-ac * 3.6) + ' ' + f1(ac * 9) + ' 0Q' + f1(ac * 9) + ' ' + f1(ac * 3.6) + ' ' + f1(ac * 2) + ' ' + f1(ac * 3.4) + 'Z" fill="' + sk + '" ' + e + '/>' +
-            [-1.15, 0, 1.15].map(function(k){ return '<path d="M' + f1(ac * 4.5) + ' ' + f1(k * ac * 1.15) + 'L' + f1(ac * 8.2) + ' ' + f1(k * ac * 1.15) + '" stroke="rgba(120,70,50,.35)" stroke-width="' + f1(ac * 0.25) + '" stroke-linecap="round"/>'; }).join('') +
-            '<ellipse cx="' + f1(ac * 1) + '" cy="' + f1(-ac * 4) + '" rx="' + f1(ac * 3) + '" ry="' + f1(ac * 1.4) + '" fill="' + sk + '" ' + e + ' transform="rotate(25 ' + f1(ac) + ' ' + f1(-ac * 4) + ')"/>' +
-            '<ellipse cx="' + f1(ac * 1.5) + '" cy="' + f1(-ac * 1) + '" rx="' + f1(ac * 3) + '" ry="' + f1(ac * 2) + '" fill="#FFFFFF" fill-opacity=".14"/></g>'; };
-        var ey0 = M.top - ac * 6;
-        under.push('<g transform="' + T + '"><rect x="' + f1(-ac * 30) + '" y="' + f1(M.top - ac * 20) + '" width="' + f1(f.w + ac * 60) + '" height="' + f1(f.h + ac * 30) + '" rx="' + f1(ac * 16) + '" fill="url(#scx-denim)" opacity=".9"/>' +
-          limb(M.hx - ac * 40, ey0 - ac * 10, M.hx, ey0, w5 * 1.25, sl) + limb(M.hx, ey0, M.hx, M.groin + ac * 2, w5, sk) + hand(M.hx, M.groin + ac * 6, 90) + '</g>');
-        mom = limb(f.w + ac * 34, M.umb + ac * 8, f.w + ac * 8, M.umb + ac * 5, w5 * 1.25, sl) + limb(f.w + ac * 8, M.umb + ac * 5, M.hx + ac * 6, M.umb + ac * 1, w5, sk) + hand(M.hx + ac * 2, M.umb, 180);
+        // on his mother's lap, on a soft folded blanket (drawn arms beside a rendered baby looked wrong)
+        var ac = M.cm, bl = -ac * 13, bt = M.top - ac * 7, bw = f.w + ac * 26, bh = f.h + ac * 13, q = function(x, y){ return f1(bl + bw * x) + ' ' + f1(bt + bh * y); };
+        var sheet = 'M' + q(0.06, 0.03) + 'Q' + q(0.5, -0.025) + ' ' + q(0.93, 0.02) + 'Q' + q(1.02, 0.3) + ' ' + q(0.97, 0.55) + 'Q' + q(0.95, 0.8) + ' ' + q(0.985, 0.97) + 'Q' + q(0.6, 1.03) + ' ' + q(0.05, 0.985) + 'Q' + q(-0.02, 0.7) + ' ' + q(0.03, 0.45) + 'Q' + q(0.06, 0.2) + ' ' + q(0.06, 0.03) + 'Z';
+        under.push('<g transform="' + T + '"><path d="' + sheet + '" transform="translate(' + f1(-ac * 0.8) + ' ' + f1(ac * 0.8) + ')" fill="#1C2A3A" opacity=".3"/><path d="' + sheet + '" fill="#F3E9D6"/>' +
+          '<path d="M' + q(0.72, 0.01) + 'Q' + q(0.86, 0.09) + ' ' + q(0.985, 0.2) + 'L' + q(0.93, 0.02) + 'Z" fill="#E2D2B4"/>' +
+          '<path d="M' + q(0.1, 0.12) + 'Q' + q(0.2, 0.3) + ' ' + q(0.09, 0.55) + 'M' + q(0.16, 0.62) + 'Q' + q(0.1, 0.8) + ' ' + q(0.2, 0.94) + 'M' + q(0.9, 0.34) + 'Q' + q(0.82, 0.55) + ' ' + q(0.9, 0.74) + 'M' + q(0.83, 0.82) + 'Q' + q(0.86, 0.9) + ' ' + q(0.78, 0.97) + '" fill="none" stroke="#CDBB99" stroke-width="' + f1(ac * 0.9) + '" stroke-linecap="round" opacity=".55"/>' +
+          '<path d="' + sheet + '" fill="none" stroke="#8FB8C9" stroke-width="' + f1(ac * 0.8) + '"/></g>');
       }
       var fnd0 = J.pure.findings(seen(), { preg: !!St.preg }), site = limbSite(f, fnd0);
       St.site = site;
@@ -811,42 +751,19 @@
       // the pool lies in the patient's layer, so the setting's layer never repaints
       gUnder.innerHTML = under.join('');
       gPool.innerHTML = poolSvg;
-      var shoe = SHOES[St.id], h = [], posed = !!f.pose;
-      if(posed){
-        // a posed figure (on the side, seated): rendered from the same 3D body with its clothes and hair, so the
-        // drawing adds only what it sits on, the colour of the bare skin and (seated) the face
-        if(St.view === 'sit') h.push(seat(f, L.set));
-        if(G.view !== 'up') h.push('<path d="' + f.outline + '" fill="rgba(20,20,20,.2)" transform="translate(' + f1(-M.cm * 1.2) + ' ' + f1(M.cm * 1.5) + ')"/>');
-        h.push('<image href="' + St.F.url(f) + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '"/>');
-        defs.innerHTML += '<clipPath id="scx-skin"><path d="' + (f.skinOutline || f.outline) + '"/></clipPath>';
-        var so = f.skinOutline || f.outline;
-        h.push('<g clip-path="url(#scx-skin)"><path class="scx-sk scx-hot" d="' + so + '"/><path class="scx-sk scx-mot" d="' + so + '"/><path class="scx-sk scx-pale" d="' + so + '"/><path class="scx-sk scx-blue" d="' + so + '"/></g>');
-      } else {
-      if(G.view !== 'up') h.push('<path d="' + f.outline + '" fill="rgba(20,20,20,.2)" transform="translate(' + f1(-M.cm * 1.2) + ' ' + f1(M.cm * 1.5) + ')"/>');
+      var h = [], posed = !!f.pose;
+      // the person: a picture, dressed and posed; the drawing adds what they sit on, the skin's colour (bare skin only),
+      // the breath and, face on, the eyes that open, half close and close
+      if(St.view === 'sit' && posed) h.push(seat(f, L.set));
+      if(G.view !== 'up') h.push('<path d="' + f.outline + '" fill="rgba(20,20,20,.28)" filter="url(#scx-soft)" transform="translate(' + f1(-M.cm * 1.2) + ' ' + f1(M.cm * 1.5) + ')"/>');
       h.push('<image href="' + St.F.url(f) + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '"/>');
-      h.push('<g clip-path="url(#scx-body)">' +
-        '<path class="scx-sk scx-hot" d="' + f.outline + '"/><rect class="scx-sk scx-mot" x="-40" y="' + f1(M.notch - M.neckR * 0.3) + '" width="' + f1(f.w + 80) + '" height="' + f1(f.h) + '"/><path class="scx-sk scx-pale" d="' + f.outline + '"/><path class="scx-sk scx-blue" d="' + f.outline + '"/>' +
-        '<g class="scx-hives">' + hives(f, M) + '</g>' +
-        clothes(M, top, bot) +
-        (shoe ? '<rect x="0" y="' + f1(f.h * 0.94) + '" width="' + f.w + '" height="' + f1(f.h * 0.06) + '" fill="' + shoe + '"/>' : '') +
-        '<ellipse class="scx-breath" cx="' + f1(M.hx) + '" cy="' + f1((M.sAngle + M.xiph) / 2) + '" rx="' + f1(Math.abs(f.landmarks.midaxL[0] - f.landmarks.midaxR[0]) * 0.4) + '" ry="' + f1((M.xiph - M.notch) * 0.6) + '"/>' +
-        (St.preg ? '<ellipse class="scx-belly" cx="' + f1(M.hx) + '" cy="' + f1(M.umb) + '" rx="' + f1(Math.abs(f.landmarks.asisL[0] - f.landmarks.asisR[0]) * 0.62) + '" ry="' + f1((M.pubis - M.xiph) * 0.55) + '" fill="url(#scx-belly)"/>' : '') +
-        '</g>');
-      }
-      // seated, a three quarter view: the face turned with the head (narrower across)
-      if(posed && St.view === 'side'){
-        // the face in profile, looking to the front: one eye (open, half or closed, as the drawn faces) and the mouth
-        var e = f.landmarks.eye, mo2 = f.landmarks.mouth, q = M.r * 0.085, E = function(x, y){ return f1(e[0] + x * q) + ' ' + f1(e[1] + y * q); };
-        h.push('<g class="scx-face scx-pf"><g class="scx-eo"><path d="M' + E(-1.6, 0) + 'Q' + E(0, -1.5) + ' ' + E(1.8, -0.2) + 'Q' + E(0.2, 1) + ' ' + E(-1.6, 0) + 'Z" fill="#FBF7F2" stroke="#4A3428" stroke-width="' + f1(q * 0.35) + '"/><circle cx="' + f1(e[0] + q * 0.6) + '" cy="' + f1(e[1] - q * 0.15) + '" r="' + f1(q * 0.62) + '" fill="#3B2A20"/><path d="M' + E(-1.8, -1.6) + 'Q' + E(0, -2.6) + ' ' + E(1.8, -1.7) + '" stroke="#4A3428" stroke-width="' + f1(q * 0.45) + '" fill="none" stroke-linecap="round"/></g>' +
-          '<g class="scx-eh"><path d="M' + E(-1.6, 0) + 'Q' + E(0.2, 0.9) + ' ' + E(1.8, -0.1) + 'L' + E(1.6, -0.5) + 'Q' + E(0, -0.6) + ' ' + E(-1.6, 0) + 'Z" fill="#FBF7F2" stroke="#4A3428" stroke-width="' + f1(q * 0.35) + '"/></g>' +
-          '<g class="scx-ec"><path d="M' + E(-1.6, -0.1) + 'Q' + E(0.1, 0.9) + ' ' + E(1.8, -0.1) + '" stroke="#4A3428" stroke-width="' + f1(q * 0.45) + '" fill="none" stroke-linecap="round"/></g>' +
-          '<path d="M' + f1(mo2[0] - q * 1.6) + ' ' + f1(mo2[1] + q * 0.2) + 'Q' + f1(mo2[0] - q * 0.4) + ' ' + f1(mo2[1] + q * 0.7) + ' ' + f1(mo2[0] + q * 0.6) + ' ' + f1(mo2[1]) + '" stroke="#9A4A44" stroke-width="' + f1(q * 0.55) + '" fill="none" stroke-linecap="round"/></g>');
-      }
-      if(posed){ if(St.view === 'sit') h.push('<g class="scx-q3" transform="translate(' + f1(M.hx) + ' ' + f1(M.eyeY) + ') scale(.8 .84) translate(' + f1(-M.hx) + ' ' + f1(-M.eyeY) + ')">' + face(M) + '</g>'); }
-      else if(St.view === 'prone'){
-        var hcol = (HAIR[St.id] || ['#2B2B2B'])[0];
-        h.push('<ellipse cx="' + f1(M.hx) + '" cy="' + f1(M.hcy) + '" rx="' + f1(M.hrx * 1.04) + '" ry="' + f1(M.hry * 1.02) + '" fill="' + hcol + '"/><ellipse cx="' + f1(M.hx) + '" cy="' + f1(M.hcy) + '" rx="' + f1(M.hrx * 1.04) + '" ry="' + f1(M.hry * 1.02) + '" fill="url(#scx-light)"/>');
-      } else h.push(face(M), hair(M, HAIR[St.id], St.kind, L));
+      var so = f.skinOutline, front = !posed && !/\.back$/.test(f.key), P = front ? PD.person('scx-', f) : null;
+      defs.innerHTML += '<clipPath id="scx-skin"><path d="' + so + '"/></clipPath><filter id="scx-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>';
+      if(P) h.push(P.under);
+      h.push('<g clip-path="url(#scx-skin)"><path class="scx-sk scx-hot" d="' + so + '"/><path class="scx-sk scx-mot" d="' + so + '"/><path class="scx-sk scx-pale" d="' + so + '"/><path class="scx-sk scx-blue" d="' + so + '"/>' +
+        '<g class="scx-hives">' + (posed ? '' : hives(f, M)) + '</g></g>');
+      if(front) h.push('<g clip-path="url(#scx-body)"><ellipse class="scx-breath" cx="' + f1(M.hx) + '" cy="' + f1((M.sAngle + M.xiph) / 2) + '" rx="' + f1(Math.abs(f.landmarks.midaxL[0] - f.landmarks.midaxR[0]) * 0.4) + '" ry="' + f1((M.xiph - M.notch) * 0.6) + '"/></g>');
+      if(P) h.push(P.over);
       gFig.setAttribute('transform', T);
       gFig.innerHTML = h.join('');
       var isBack = St.view === 'prone', onSide = St.view === 'side', it = isBack ? {} : items(M, f, St.kind, site, G.view, 12.5 / G.k);
@@ -1100,7 +1017,7 @@
       // the words are placed on the next frame, once the new drawing's geometry is in (a new call's boxes)
       var go = function(){ if(St.id !== id) return; St.view = viewFor(S.careObj); layout(); draw(); paint(S, false); rates(); var ll = labelList(null); St.labs = ll; St.labsOn = true; if(!St.path.length) cause.set(openCause());
         cancelAnimationFrame(St.labFrame); St.labFrame = requestAnimationFrame(function(){ St.labFrame = 0; placeLabels(ll); if(cue && cue.active()) cue.place(); }); };
-      if(St.F && (!POSED[id] || window.LevlBodyFigs.sets.pose === 'done')) go(); else loadFigs(go, id);
+      if(St.F) go(); else loadFigs(go, id);
       renderBoard(false);
       cause.set(openCause(S));
       if(user && o.onAct) o.onAct('call', id);
@@ -1311,7 +1228,7 @@
       '</ul>' +
       '<p class="scx-ref-p"><button type="button" class="tk2-how scx-ref-how">Show me how</button></p>' +
       '<div class="scx-ref-more"></div>' +
-      '<p class="scx-ref-s">Patient figure rendered from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Clothes, faces, settings and equipment are drawn for this site. The calls are made up; the monitor is simulated.</p>';
+      '<p class="scx-ref-s">The people are rendered from the MakeHuman model (CC0). The calls are made up; the monitor is simulated.</p>';
     ref.querySelector('.scx-ref-how').addEventListener('click', function(){ if(studio){ if(studio.kit2 && studio.kit2.mode() !== 'explore') studio.kit2.go('explore'); if(studio.close) studio.close(); } setTimeout(startTour, 60); });
     ref.querySelector('.scx-ref-test').addEventListener('click', function(){ if(studio && studio.kit2){ if(studio.close) studio.close(); studio.kit2.go('quiz'); } });
     if(o.more) ref.querySelector('.scx-ref-more').appendChild(o.more);

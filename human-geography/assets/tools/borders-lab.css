@@ -139,3 +139,7 @@
 :root[data-theme="dark"] .blx-qfig{--bl-paper:#1D2224;--bl-ink:#ECE8DE;--bl-card:#262B2D;--bl-land:#3A3528;--bl-wood:#55704A;--bl-hill:#8C7656;--bl-river:#5D9BC8;--bl-edge:rgba(230,222,205,.38);--bl-line:#E3A6EA;--bl-old:#A9A397;--bl-town:#D6A374;--bl-p0:#79AEE6;--bl-p1:#F2B64E;--bl-state:#4A4430;--bl-eez:#22476A;--bl-out:#FF9A6B;--bl-type:#8FD3DC;--bl-ring:#8FD3DC;}
 @media (prefers-reduced-motion: reduce){ .blx-town.is-pop,.blx-border.is-draw,.blx-post.is-pop,.blx-rings.is-grow,.blx-shape.is-in *,.blx-ar.is-new{animation:none !important;stroke-dashoffset:0;} }
 :root[data-motion="reduce"] .blx-town.is-pop,:root[data-motion="reduce"] .blx-border.is-draw,:root[data-motion="reduce"] .blx-rings.is-grow,:root[data-motion="reduce"] .blx-shape.is-in *,:root[data-motion="reduce"] .blx-ar.is-new{animation:none !important;stroke-dashoffset:0;}
+
+/* 2026-12-27, the look (docs/scene-fx.md) */
+.blx{--bl-land:#DCE2B0;} :root[data-theme="dark"] .blx{--bl-land:#3E4B33;}
+.blx-run{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:12 28;}

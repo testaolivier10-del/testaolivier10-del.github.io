@@ -63,8 +63,21 @@
     away: [[-0.16, 0.48, -0.1, 0.96], [0.16, 0.48, 0.22, 0.92]]
   };
   function n1(v){ return Math.round(v * 10) / 10; }
+  function stool(x, y, h, fc){
+    var t = y - h * 0.248, a = x - fc * h * 0.085, b = x + fc * h * 0.095, l = Math.min(a, b), w = Math.abs(b - a);
+    return '<path class="si-stool-l" d="M' + n1(l + w * 0.16) + ' ' + n1(t) + 'L' + n1(l + w * 0.06) + ' ' + n1(y) + 'M' + n1(l + w * 0.84) + ' ' + n1(t) + 'L' + n1(l + w * 0.94) + ' ' + n1(y) + 'M' + n1(l + w * 0.11) + ' ' + n1(y - h * 0.09) + 'H' + n1(l + w * 0.89) + '"/><rect class="si-stool" x="' + n1(l) + '" y="' + n1(t - h * 0.008) + '" width="' + n1(w) + '" height="' + n1(h * 0.026) + '" rx="' + n1(h * 0.01) + '"/>';
+  }
+  /* headphones (and a blindfold) on a head: the band runs over the hair, a cup on each ear; from the side, one cup */
+  function headgear(p, blind, side){
+    var R = p.R, top = p.hy != null ? p.hy - R * 1.42 : p.shY - R * 2.6, ey = top + R * 1.2, w = R * 0.8, cup = function(x){ return '<rect class="si-cup" x="' + n1(x - R * 0.2) + '" y="' + n1(ey - R * 0.36) + '" width="' + n1(R * 0.4) + '" height="' + n1(R * 0.78) + '" rx="' + n1(R * 0.18) + '"/>'; };
+    if(side){ var ex = p.hx - (p.fc || 1) * R * 0.22; return '<path class="si-headset" d="M' + n1(ex) + ' ' + n1(ey) + 'Q' + n1(ex - (p.fc || 1) * R * 0.1) + ' ' + n1(top) + ' ' + n1(p.hx + (p.fc || 1) * R * 0.06) + ' ' + n1(top + R * 0.16) + '"/>' + cup(ex); }
+    return (blind ? '<rect class="si-blind" x="' + n1(p.hx - w * 0.94) + '" y="' + n1(ey - R * 0.24) + '" width="' + n1(w * 1.88) + '" height="' + n1(R * 0.42) + '" rx="' + n1(R * 0.12) + '"/>' : '') +
+      '<path class="si-headset" d="M' + n1(p.hx - w) + ' ' + n1(ey) + 'C' + n1(p.hx - w * 1.1) + ' ' + n1(top - R * 0.42) + ' ' + n1(p.hx + w * 1.1) + ' ' + n1(top - R * 0.42) + ' ' + n1(p.hx + w) + ' ' + n1(ey) + '"/>' + cup(p.hx - w) + cup(p.hx + w);
+  }
   function person(o){
     var a = o.age == null ? 30 : o.age, h = o.h, x = o.x, y = o.y, fc = o.facing || 1, pose = o.pose || 'stand';
+    var real = window.LevlFx && window.LevlFx.art.cast({ x: x, y: y, h: h, age: a, pose: pose, face: o.face, facing: fc, look: o.look, floor: o.floor, gray: o.gray, who: o.who, long: o.hairStyle === 'long' || o.hairStyle === 'bun', si: Math.max(0, SKIN.indexOf(o.skin || SKIN[1])) });
+    if(real) return '<g class="si-person">' + (o.seat ? stool(x, y, h, fc) : '') + real.svg + (o.prop ? o.prop(real.geo) : '') + '</g>';
     if(pose === 'baby') return baby(o);
     var heads = a < 3 ? 4.4 : a < 7 ? 5.1 : a < 12 ? 5.9 : a < 16 ? 6.8 : 7.4;
     var seated = pose === 'sit' || pose === 'write';
@@ -515,7 +528,7 @@
       var tx = gx + gw * 0.5;
       o.push(person({ x: tx, y: floor, h: hh, age: 35, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: st.ob.p === 3 && pf > 2.9 ? 'reach' : 'write', facing: 1, face: 'worried' }));
       // the learner, an actor (never drawn in pain beyond a worried face)
-      o.push(person({ x: lxNow, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', pose: 'sit', facing: -1, face: pf < 0.5 ? 'neutral' : 'worried' }));
+      o.push(person({ x: lxNow, y: floor, h: hh, age: 47, skin: SKIN[0], hair: '#B3ACA2', gray: true, hairStyle: 'bald', shirt: 'var(--si-s4)', seat: 1, pose: 'sit', facing: -1, face: pf < 0.5 ? 'neutral' : 'worried' }));
       if(pf > 2.6) o.push('<rect x="' + r1(lxNow - hh * 0.46) + '" y="' + r1(floor - hh * 0.5) + '" width="' + r1(hh * 0.22) + '" height="' + r1(hh * 0.045) + '" rx="2" class="si-plate"/>');
       // the learner's words: on a phone, behind the wall they are three short lines kept clear of the wall
       var lls = pf < 1.5 ? (ph ? ['Learner', pf < 0.5 ? 'pounds on' : 'protests', pf < 0.5 ? 'the wall' : 'aloud'] : ['Learner (an actor)', pf < 0.5 ? 'pounds on the wall' : 'protests aloud']) : ['Learner (an actor)'];
@@ -550,7 +563,7 @@
         if(vic){ o.push(tlines(x + bw / 2, btop + 44, ['Recorded', 'voice:', '"seizure"'], 'si2-bad', 'middle', 12)); o.push('<path class="si-wave" d="M' + r1(x + bw / 2 - 8) + ' ' + r1(btop + 96) + ' q-6 8 0 16 M' + r1(x + bw / 2 + 8) + ' ' + r1(btop + 96) + ' q6 8 0 16"/>'); continue; }
         if(lit <= 0.02) continue;
         var cc = me ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[(i + 3) % 8];
-        o.push('<g opacity="' + r1(lit * 100) / 100 + '">' + person({ x: x + bw / 2, y: floor, h: hh, age: 20, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: me ? 'var(--cink)' : SHIRTS[i % 4], pose: 'sit', face: 'worried', facing: 1, prop: function(p){ return '<path d="M' + r1(p.hx - p.R * 1.05) + ' ' + r1(p.shY - p.R * 1.5) + ' q' + r1(p.R * 1.05) + ' ' + r1(-p.R * 1.6) + ' ' + r1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }) + '</g>');
+        o.push('<g opacity="' + r1(lit * 100) / 100 + '">' + person({ x: x + bw / 2, y: floor, h: hh, age: 20, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: me ? 'var(--cink)' : SHIRTS[i % 4], seat: 1, pose: 'sit', face: 'worried', facing: 1, prop: function(p){ return headgear(p, false, true); } }) + '</g>');
       }
       // the intercom line from the speaker to every booth that hears it
       var ly = btop - 12, lit2 = 1 + c; o.push('<line class="si2-wire" x1="' + r1(bx(0) + bw / 2) + '" x2="' + r1(bx(nB - 1) + bw / 2) + '" y1="' + r1(ly) + '" y2="' + r1(ly) + '"/>');
@@ -610,7 +623,7 @@
       for(var i = 0; i < n; i++){
         var a = i === 0 ? 1 : clamp(c - (i - 1), 0, 1); if(a <= 0.02) continue;
         var cc = i === 0 ? { skin: SKIN[1], hair: '#3B2A20' } : CREW[i % 8];
-        o.push('<g opacity="' + r1(a * 100) / 100 + '">' + person({ x: px(i), y: floor, h: hh, age: 22, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: i === 0 ? 'var(--cink)' : SHIRTS[i % 4], pose: 'stand', face: 'cry', prop: function(p){ return '<rect x="' + r1(p.hx - p.R * 0.95) + '" y="' + r1(p.shY - p.R * 1.95) + '" width="' + r1(p.R * 1.9) + '" height="' + r1(p.R * 0.36) + '" rx="' + r1(p.R * 0.16) + '" class="si-blind"/><path d="M' + r1(p.hx - p.R * 1.05) + ' ' + r1(p.shY - p.R * 1.4) + ' q' + r1(p.R * 1.05) + ' ' + r1(-p.R * 1.7) + ' ' + r1(p.R * 2.1) + ' 0" class="si-headset"/>'; } }) + '</g>');
+        o.push('<g opacity="' + r1(a * 100) / 100 + '">' + person({ x: px(i), y: floor, h: hh, age: 22, skin: cc.skin, hair: cc.hair, hairStyle: cc.hairStyle || 'short', shirt: i === 0 ? 'var(--cink)' : SHIRTS[i % 4], pose: 'stand', face: 'cry', prop: function(p){ return headgear(p, true); } }) + '</g>');
       }
       // your sound: arcs whose reach is your effort
       var mx = px(0), my = floor - hh * 1.02, reach = hh * 0.42 * eff + hh * 0.06;
@@ -707,8 +720,8 @@
       var pbw = Math.min(S.w * 0.24, 150), pbx = tx + hh * 0.2, pby = floor - hh * 0.48;
       o.push('<rect class="si-table" x="' + r1(pbx - 10) + '" y="' + r1(pby + pbw * 0.36) + '" width="' + r1(pbw + 20) + '" height="10" rx="3"/><rect class="si2-pegb" x="' + r1(pbx) + '" y="' + r1(pby) + '" width="' + r1(pbw) + '" height="' + r1(pbw * 0.36) + '" rx="4"/>');
       for(var r = 0; r < 3; r++) for(var c = 0; c < 8; c++) o.push('<rect class="si2-peg" x="' + r1(pbx + 8 + c * (pbw - 16) / 8) + '" y="' + r1(pby + 6 + r * pbw * 0.1) + '" width="' + r1(pbw * 0.05) + '" height="' + r1(pbw * 0.05) + '" transform="rotate(' + ((r + c) % 2 ? 45 : 0) + ' ' + r1(pbx + 8 + c * (pbw - 16) / 8 + pbw * 0.025) + ' ' + r1(pby + 6 + r * pbw * 0.1 + pbw * 0.025) + ')"/>');
-      o.push(person({ x: tx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'sit', facing: 1, face: 'neutral' }));
-      o.push(txt(pbx + pbw / 2, pby + pbw * 0.36 + 30, 'An hour of turning pegs', 'si2-note', 'middle', 12));
+      o.push(person({ x: tx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', seat: 1, pose: 'sit', facing: 1, face: 'neutral' }));
+      o.push(txt(pbx + pbw / 2 + (G.ph ? -4 : 14), pby - 10, G.ph ? 'An hour of pegs' : 'An hour of turning pegs', 'si2-note', 'middle', 12));
       // then: telling the next student it was fun (or not)
       var sx = S.x + S.w * 0.7, lie = clamp(pay, 0, 1);
       o.push(person({ x: sx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'stand', facing: 1, face: 'worried', prop: kNow > 0 ? function(p){ return '<rect class="si2-bill" x="' + r1(p.far[0] - p.HH * 1.0) + '" y="' + r1(p.far[1] - p.HH * 0.25) + '" width="' + r1(p.HH * 0.95) + '" height="' + r1(p.HH * 0.48) + '" rx="2"/>' + txt(p.far[0] - p.HH * 1.12, p.far[1] + p.HH * 0.1, kNow === 1 ? '$1' : '$20', 'si2-money', 'end', 15); } : null }));

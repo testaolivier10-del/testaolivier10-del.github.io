@@ -163,26 +163,9 @@
   }
   /* the mother and a child on the square: drawn figures with a face, hair and clothes (box w × h, feet at y + h) */
   function figure2(x, y, w, h, o){
-    var s = h / 100, cx = x + w / 2;
-    var g = '<g transform="translate(' + n1(cx - 50 * s) + ' ' + n1(y) + ') scale(' + s.toFixed(4) + ')">';
-    if(o.kind === 'mom'){
-      g += '<path d="M40 64 L36 98 H45 L48 68Z M60 64 L64 98 H55 L52 68Z" fill="#3B3F4A"/>' +
-        '<path d="M30 70 C30 44 38 34 50 34 C62 34 70 44 70 70 L74 74 H26Z" class="agv-dress"/>' +
-        '<path d="M32 48 C24 56 22 64 26 70" stroke="' + o.skin + '" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M68 48 C76 56 78 64 74 70" stroke="' + o.skin + '" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-        '<path d="M35 21 C35 5 65 5 65 21 L67 44 C63 46 60 44 59 40 L59 24 H41 L41 40 C40 44 37 46 33 44Z" fill="#3A2A20"/>' +
-        '<circle cx="50" cy="22" r="13" fill="' + o.skin + '"/><path d="M37 19 C40 9 60 8 63 19 C56 14 44 14 37 19Z" fill="#3A2A20"/>' +
-        '<circle cx="45.5" cy="23" r="1.6" fill="#1b1b1b"/><circle cx="54.5" cy="23" r="1.6" fill="#1b1b1b"/><path d="M46 28 Q50 31 54 28" stroke="#7a3b2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-    } else {
-      g += '<rect x="38" y="66" width="10" height="32" rx="5" fill="#3B3F4A"/><rect x="52" y="66" width="10" height="32" rx="5" fill="#33363F"/>' +
-        '<path d="M28 76 C28 46 37 38 50 38 C63 38 72 46 72 76Z" class="' + o.cls + '"/>' +
-        '<circle cx="50" cy="24" r="15" fill="' + o.skin + '"/><path d="M35 22 C37 8 63 7 65 21 C58 15 43 15 35 22Z" fill="' + o.hair + '"/>' +
-        '<circle cx="45" cy="25" r="1.8" fill="#1b1b1b"/><circle cx="55" cy="25" r="1.8" fill="#1b1b1b"/>';
-    }
-    return g + '</g>';
+    var KID = ['child-cK', 'girl-cL', 'toddler-cK'], who = o.kind === 'mom' ? 'female-cF' : KID[o.k % 3];
+    return window.LevlFx.art.person(x + w / 2, y + h, h * (o.kind === 'mom' ? 1.16 : 1.12 * [1, 1, 0.86][o.k % 3]), 0, { who: who, exact: 1 });
   }
-  var SKIN = ['#E8B994', '#C68B62', '#8D5B3E', '#F0C8A8', '#B67A50', '#DDA57E', '#7A4A30'];
-  var HAIR = ['#3A2A20', '#1F1A17', '#6B4423', '#2B211B', '#8A5A2B', '#3A2A20', '#151210'];
-
   function explore(host, data){
     var S = { t: 5, e: 60, T: [], E: 60, mode: 'explore', side: 0, take: false };
     for(var i0 = 0; i0 < NB; i0++) S.T.push(S.t);
@@ -190,7 +173,7 @@
     var stage = document.createElement('div'); stage.className = 'agv';
     var head = K.head({ purpose: PURPOSE, how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'agv-scene'; sceneBox.id = nid + '-sc';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'agv-scene'; window.LevlFx.live(sceneBox); sceneBox.id = nid + '-sc';
     sceneBox.innerHTML = '<svg class="agv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="agv-static"></g><g class="agv-rows"></g><g class="agv-dyn"></g></svg><div class="agv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
     var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gStatic = svg.querySelector('.agv-static'), gRows = svg.querySelector('.agv-rows'), gDyn = svg.querySelector('.agv-dyn'), fade = sceneBox.querySelector('.agv-fade');
@@ -296,7 +279,11 @@
       // the square: paving, a curb at its back edge; on wide screens a lamp and a planter at each end, clear of the
       // track (decoration kept quiet, nothing that could read as data); two pale clouds in the sky
       var hz = g.plazaTop;
-      [[0.16, 0.3], [0.8, 0.22]].forEach(function(c, k){ var cx0 = W * c[0], cy0 = g.headH + (g.rowBot - g.headH) * c[1], sc = g.phone ? 0.6 : 1; o.push('<path class="agv-cloud" transform="translate(' + n1(cx0) + ' ' + n1(cy0) + ') scale(' + sc + ')" d="M-46 10 C-50 -4 -32 -10 -24 -4 C-20 -20 6 -22 12 -8 C22 -16 40 -10 38 4 C50 4 52 16 40 18 H-38 C-52 18 -54 10 -46 10Z"/>'); });
+      var FA = window.LevlFx.art, sky = '', nb = Math.round(W / 46);
+      [[0.1, 0.32], [0.76, 0.24]].forEach(function(c, k){ o.push(FA.cloud(W * c[0], g.headH + (g.rowBot - g.headH) * c[1], g.phone ? 60 : 104, { i: k + 1, op: 0.9 })); });
+      // the town behind the square: quiet, low and pale, so the rows stay the picture
+      for(var hb = 0; hb < nb; hb++){ var bx = hb * W / nb, bh0 = 14 + ((hb * 37) % 23) * (g.phone ? 0.7 : 1.3), bw0 = W / nb - 3; sky += '<path d="M' + n1(bx) + ' ' + n1(hz) + 'v' + n1(-bh0) + (hb % 3 ? 'h' + n1(bw0) : 'l' + n1(bw0 / 2) + ' ' + n1(-bw0 * 0.32) + 'l' + n1(bw0 / 2) + ' ' + n1(bw0 * 0.32)) + 'v' + n1(bh0) + 'z"/>'; }
+      o.push('<g class="agv-town">' + sky + '</g>');
       o.push('<rect x="0" y="' + n1(hz) + '" width="' + W + '" height="' + n1(H - hz) + '" fill="url(#' + nid + '-pl)"/>');
       o.push('<path class="agv-curb" d="M0 ' + n1(hz) + 'H' + W + '"/>');
       for(var ty = hz + 18; ty < H; ty += 18) o.push('<path class="agv-tile" d="M0 ' + n1(ty) + 'H' + W + '"/>');
@@ -307,7 +294,7 @@
           var top = hz - 6 - g.momH * 1.5, base = g.yN + 4;
           o.push('<g class="agv-lamp"><rect x="' + n1(lx - 2.5) + '" y="' + n1(top) + '" width="5" height="' + n1(base - top) + '" rx="2"/><rect x="' + n1(lx - 9) + '" y="' + n1(base - 6) + '" width="18" height="7" rx="2"/><path d="M' + n1(lx - 10) + ' ' + n1(top + 2) + 'h20l-4 -14h-12Z"/></g><circle class="agv-glow" cx="' + n1(lx) + '" cy="' + n1(top - 5) + '" r="5"/>');
           var px = lx + (k ? -44 : 44);
-          o.push('<g class="agv-planter"><circle cx="' + n1(px - 9) + '" cy="' + n1(base - 30) + '" r="12"/><circle cx="' + n1(px + 8) + '" cy="' + n1(base - 33) + '" r="14"/><circle cx="' + n1(px) + '" cy="' + n1(base - 42) + '" r="12"/></g><rect class="agv-pot" x="' + n1(px - 20) + '" y="' + n1(base - 22) + '" width="40" height="22" rx="4"/>');
+          o.push(FA.tree(px, base - 18, g.momH * 1.25, 'oak', 1, k + 1) + '<rect class="agv-pot" x="' + n1(px - 20) + '" y="' + n1(base - 22) + '" width="40" height="22" rx="4"/>');
         });
       }
       // the pyramid's grid: 5%, 10%, 15% each side, with ticks under the rows
@@ -366,13 +353,13 @@
       if(kk !== kidsKey){
         kidsKey = kk;
         var h = '';
-        for(var k = 1; k <= n; k++){ var cw = g.u * 0.78; h += figure2(g.x(k - 0.5) - cw / 2, g.yG - g.kidH, cw, g.kidH, { kind: 'kid', cls: k % 2 ? 'agv-kid-f' : 'agv-kid-m', skin: SKIN[(k * 3) % 7], hair: HAIR[(k * 5) % 7] }); }
+        for(var k = 1; k <= n; k++){ var cw = g.u * 0.78; h += figure2(g.x(k - 0.5) - cw / 2, g.yG - g.kidH, cw, g.kidH, { kind: 'kid', k: k }); }
         kids.innerHTML = '<clipPath id="' + nid + '-kc"><rect class="agv-kclip" x="0" y="0" height="' + n1(g.H) + '"/></clipPath><g clip-path="url(#' + nid + '-kc)">' + h + '</g>';
       }
       var cr = kids.querySelector('.agv-kclip'); cr.setAttribute('x', n1(g.x(0) - 4)); cr.setAttribute('width', n1(Math.max(0, xs - g.x(0) + 4)));
       var mom = gDyn.querySelector('.agv-mom');
       var mk = g.W + '/' + g.H;
-      if(mk !== momKey){ momKey = mk; mom.innerHTML = '<ellipse class="agv-shadow" cx="0" cy="' + n1(g.yG) + '" rx="' + n1(g.momH * 0.26) + '" ry="3"/>' + figure2(-g.momH * 0.45, g.yG - g.momH, g.momH * 0.9, g.momH, { kind: 'mom', skin: SKIN[1] }); }
+      if(mk !== momKey){ momKey = mk; mom.innerHTML = '<ellipse class="agv-shadow" cx="0" cy="' + n1(g.yG) + '" rx="' + n1(g.momH * 0.26) + '" ry="3"/>' + figure2(-g.momH * 0.45, g.yG - g.momH, g.momH * 0.9, g.momH, { kind: 'mom' }); }
       mom.setAttribute('transform', 'translate(' + n1(g.momX(t)) + ' 0)');
       // the numbers under the track, and replacement where this life expectancy puts it
       var rp = d.repl, rx = g.x(rp), rt = 'replacement ' + n1(rp), rw = tw(rt, g.f.num, 800), nums = '';

@@ -449,6 +449,7 @@
       if(!box) return s;
       list(els).forEach(function(el){
         box.appendChild(el);
+        if(region === 'stage' && window.LevlFx) window.LevlFx.live(el); // one clock, and motion off, for the scene's fx-* motion
         if(o && o.mode){ el.setAttribute('data-ls-only', o.mode); modeOnly.push(el); }
       });
       if(region === 'about') aboutS.hidden = !aboutB.children.length;

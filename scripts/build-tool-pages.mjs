@@ -70,7 +70,7 @@ const STUDIO_HTML = '<link rel="stylesheet" href="../../assets/course/tool-studi
    shared stylesheets it names in `css` (ochem/assets/tools/<name>.css: `push-board`, the electron pushing board), and
    its own stylesheet (ochem/assets/tools/<slug>.css) when it has one. */
 const studioHtml = (tool) => STUDIO_HTML + (tool.kit2
-  ? '\n<link rel="stylesheet" href="../../assets/course/tool-kit2.css">\n<script src="../../assets/course/tool-kit2.js" defer></script>' +
+  ? '\n<link rel="stylesheet" href="../../assets/course/tool-kit2.css">\n<link rel="stylesheet" href="../../assets/course/scene-fx.css">\n<script src="../../assets/course/tool-kit2.js" defer></script>\n<script src="../../assets/course/scene-fx.js" defer></script>' +
     (tool.css || []).map((n) => `\n<link rel="stylesheet" href="../assets/tools/${n}.css">`).join('') +
     (existsSync(join(ROOT, 'ochem', 'assets', 'tools', `${tool.slug}.css`)) ? `\n<link rel="stylesheet" href="../assets/tools/${tool.slug}.css">` : '')
   : '');

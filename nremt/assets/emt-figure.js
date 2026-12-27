@@ -16,20 +16,20 @@
   if(window.NremtFigure) return;
   var PD = window.NremtPatientDraw;
   function f1(v){ return (Math.round(v * 10) / 10).toString(); }
-  var FIGS = null, wait = [];
+  var FIGS = null, wait = [], SET = 'cards';
   function load(cb){
     if(FIGS){ cb(FIGS); return; }
     wait.push(cb);
     if(wait.length > 1 || !window.LevlBodyFigs) return;
-    // two sets: body (adult, child) and case (woman, toddler, infant)
-    window.LevlBodyFigs.load('body', function(F){ window.LevlBodyFigs.load('case', function(F2){ FIGS = F2 || F; var w = wait; wait = []; w.forEach(function(f){ f(FIGS); }); }); });
+    // the tool's own people (NremtFigure.use('formulary') before the first load)
+    window.LevlBodyFigs.load('people/' + SET, function(F){ FIGS = F; var w = wait; wait = []; w.forEach(function(f){ f(FIGS); }); });
   }
   function fig(name){ return FIGS && FIGS.figs[name] || null; }
   function measure(f, kid){
     var lm = f.landmarks, an = f.anchors, hd = an.simHead || an.head, hx = hd[0], hy = hd[1], r = hd[2], chin = lm.chin[1];
     var top = hy - r * (kid ? 1.55 : 1.62), legA = an.simLegL || an.legL, legB = an.simLegR || an.legR;
     return { hx: hx, hy: hy, r: r, chin: chin, top: top, hcy: (top + chin) / 2, hry: (chin - top) / 2, hrx: r, kid: kid,
-      eyeY: hy + (chin - hy) * (kid ? 0.16 : 0.04), noseY: hy + (chin - hy) * 0.4, mouthY: hy + (chin - hy) * 0.64,
+      eyeY: f.who ? lm.eye[1] : hy + (chin - hy) * (kid ? 0.16 : 0.04), noseY: f.who ? lm.eye[1] + (lm.mouth[1] - lm.eye[1]) * 0.62 : hy + (chin - hy) * 0.4, mouthY: hy + (chin - hy) * 0.64,
       notch: lm.sternalNotch[1], xiph: lm.xiphoid[1], umb: lm.umbilicus[1], asis: lm.asisR[1], pubis: lm.pubis[1], groin: (f.lines && f.lines.groinY) || lm.pubis[1],
       torsoL: Math.min(lm.midaxR[0], lm.midaxL[0]) - 6, torsoR: Math.max(lm.midaxR[0], lm.midaxL[0]) + 6,
       legL: Math.min(legA[0], legB[0]) - legA[2] * 1.05, legR: Math.max(legA[0], legB[0]) + legA[2] * 1.05, knee: legA[1], thigh: [Math.min(legA[0], legB[0]) - legA[2] * 0.55, legA[1] - legA[2] * 1.6],
@@ -59,6 +59,7 @@
   function svg(id, name, o){
     o = o || {};
     var f = fig(name); if(!f) return '';
+    if(f.who) return person(id, f, o);
     var kid = /child|infant/.test(name), M = measure(f, kid), url = FIGS.url(o.anat && f.anat ? { src: f.anat } : f), h = [];
     // o.noArms: the arms are left out (the tool draws them in a pose): the body's own regions without armL and armR
     var keep = o.noArms ? ['head', 'upper', 'lower', 'legL', 'legR', 'genitals'].map(function(k){ return f.regions[k] ? '<path d="' + f.regions[k] + '"/>' : ''; }).join('') : '';
@@ -79,6 +80,18 @@
     if(o.hair) h.push(hair(M, o.hair[0], o.hair[1]));
     h.push(PD.face('ef-', M.hx, M.eyeY, M.r / 44.3, { half: true }));
     if(o.over) h.push(o.over);
+    return { svg: h.join(''), M: M, f: f };
+  }
+  /* a rendered person (body-figures.js people): already dressed, with hair and a face; the skin's states land on the
+     bare skin only */
+  function person(id, f, o){
+    var M = measure(f, /child|girl|toddler|infant/.test(f.who)), P = PD.person('ef-', f), h = [];
+    h.push('<defs><clipPath id="ef-skin-' + id + '"><path d="' + f.skinOutline + '"/></clipPath></defs>');
+    h.push('<path class="ef-shadow" d="' + f.outline + '" transform="translate(10 14)" filter="url(#ef-blur)"/>');
+    if(o.under) h.push(o.under);
+    h.push('<image href="' + FIGS.url(f) + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '" preserveAspectRatio="none"/>' + P.under + (o.face || ''));
+    h.push('<g clip-path="url(#ef-skin-' + id + ')"><path class="ef-tint" d="' + f.skinOutline + '"/><g class="ef-hives">' + hives(M) + '</g><g class="ef-mot">' + mottle(M) + '</g></g>');
+    h.push(P.over); if(o.over) h.push(o.over);
     return { svg: h.join(''), M: M, f: f };
   }
   /* hives: raised pale-centred welts over the chest, neck and arms (fixed places, so a redraw never moves them) */
@@ -118,6 +131,6 @@
       ':root[data-motion="reduce"] .ef-eo,:root[data-motion="reduce"] .ef-eh,:root[data-motion="reduce"] .ef-ec,:root[data-motion="reduce"] .ef-lips,:root[data-motion="reduce"] .ef-hives{transition-duration:.15s;}';
     document.head.appendChild(s);
   }
-  window.NremtFigure = { load: load, fig: fig, measure: measure, svg: function(id, name, o){ style(); return svg(id, name, o); }, defs: defs, hair: hair,
-    CREDIT: 'Body figures derived from BodyParts3D, © 2008 Life Science Integrated Database Center, CC BY-SA 2.1 Japan.' };
+  window.NremtFigure = { use: function(set){ SET = set; }, load: load, fig: fig, measure: measure, svg: function(id, name, o){ style(); return svg(id, name, o); }, defs: defs, hair: hair,
+    CREDIT: 'People rendered from the MakeHuman model (CC0).' };
 })();
