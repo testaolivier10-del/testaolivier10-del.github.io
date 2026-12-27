@@ -1,0 +1,59 @@
+<p>In most people with cystic fibrosis, the protein that lets chloride out of certain cells lacks a single residue, a phenylalanine at position 508. It could still work fairly well. But it folds poorly, and the cell takes most of it apart before it reaches the membrane. Since 2019, a combination of drugs that help it fold and work has changed the lives of many people. Folding is not only a problem for textbooks.</p>
+
+<h2>The plan is in the sequence</h2>
+<p>Around 1960, Christian Anfinsen and his colleagues unfolded the enzyme ribonuclease with urea and a reagent that opens its four disulfide bonds. Then they removed both. The chains folded again, the right cysteines found each other, and nearly all of the activity came back. Nothing in the tube had told the chain what to do.</p>
+<p>From this came the <b>thermodynamic hypothesis</b>: under the conditions of the cell, the native state is the shape with the lowest free energy, so the sequence decides the shape.</p>
+<div class="worked">
+<p><b>Worked problem: chance or plan?</b> A protein has 6 cysteines, which form 3 disulfide bonds. After unfolding and refolding, 90% of the molecules have the native set. Could that be chance?</p>
+<p><b>1. Count the sets.</b> The first cysteine has 5 possible partners, the next free one has 3, and the last pair is fixed: 5 × 3 × 1 = 15.</p>
+<p><b>2. Chance of the native set.</b> $\frac{1}{15} = 6.7\%$.</p>
+<p><b>3. Compare.</b> 90% is far above 6.7%.</p>
+<p><b>4. Conclude.</b> The fold brought the right cysteines together first, and the bonds then locked it.</p>
+</div>
+
+<h2>Why folding is not a search</h2>
+<p>If each residue had only 3 shapes, a chain of 100 residues would have $3^{100}$, about $5 \times 10^{47}$. Trying them one at a time would take far longer than the age of the universe. Yet many proteins fold in seconds, and small ones in thousandths of a second. This is the <b>Levinthal paradox</b>.</p>
+<p>The way out: the chain does not try everything. Each good contact lowers the free energy, tends to last, and makes the next one easier.</p>
+<figure id="fig-funnel" data-fig="protein-folding-funnel"><figcaption>A folding funnel. Different molecules take different paths down. A dent in the wall is a trap, where a chain can get stuck for a while.</figcaption></figure>
+<p>A common order of events:</p>
+<ol>
+<li>Oily side chains gather, and parts of helices and sheets form. This takes thousandths of a second.</li>
+<li>The chain is compact, but the side chains are not yet closely packed. This state is called a <b>molten globule</b>.</li>
+<li>The core packs, water leaves it, and the native state is reached.</li>
+</ol>
+<p>Large proteins fold domain by domain. Many begin while the ribosome is still building the rest.</p>
+
+<h2>Help in a crowded cell</h2>
+<p>In a tube with little protein, a chain has time. In a cell, protein makes up a fifth or more of the weight. Unfolded chains with exposed oily parts stick to each other. <b>Chaperones</b> prevent that.</p>
+<table class="compare">
+<thead><tr><th></th><th>Hsp70 type</th><th>Chaperonin (such as GroEL)</th></tr></thead>
+<tbody>
+<tr><th>Holds</th><td>A short oily stretch of an open chain</td><td>A whole chain inside a barrel</td></tr>
+<tr><th>When</th><td>Early, even on the ribosome</td><td>Later, for chains that need a private space</td></tr>
+<tr><th>ATP is used to</th><td>Bind and let go in turns</td><td>Close, let the chain fold, and open</td></tr>
+<tr><th>Size limit</th><td>None for the chain</td><td>About 60 kDa for GroEL</td></tr>
+</tbody>
+</table>
+<figure id="fig-chaperonin" data-fig="protein-folding-chaperonin"><figcaption>One round takes seconds. A chain that has not made it can go in again. In <i>E. coli</i>, about one protein in ten uses this route.</figcaption></figure>
+<p>Cells make more chaperones when they are too warm, because more proteins begin to unfold. That is where the name heat shock protein (Hsp) comes from.</p>
+<div class="worked">
+<p><b>Worked problem: race against clumping.</b> A chain folds with a half-life of 10 s. Clumping needs two chains to meet, so its rate for each chain grows with concentration. At 1 µM, clumping is 10 times slower than folding. What happens at 100 µM?</p>
+<p><b>1. Folding.</b> It involves one chain, so its rate does not change.</p>
+<p><b>2. Clumping.</b> For each chain it goes 100 times faster than before.</p>
+<p><b>3. Compare.</b> It was 10 times slower than folding. Now it is 10 times faster.</p>
+<p><b>4. Share that folds at first.</b> At 1 µM: $\frac{10}{11} = 91\%$. At 100 µM: $\frac{1}{11} = 9\%$. A chaperone turns this around by keeping chains apart.</p>
+</div>
+
+<h2>When folding goes wrong</h2>
+<p><b>Too little protein.</b> The cell destroys chains that fail to fold. In cystic fibrosis, too few copies reach the membrane.</p>
+<p><b>Protein in the wrong place.</b> Some proteins form <b>amyloid</b>: long fibers in which β strands from thousands of copies stack like the rungs of a ladder, 4.7 Å apart. Clumps of this kind are found in the brains of people with Alzheimer's disease (Aβ and tau) and Parkinson's disease (α-synuclein). How much of the harm comes from the fibers and how much from smaller clumps is still being studied.</p>
+<p><b>A shape that spreads.</b> A <b>prion</b> is a misfolded form of a protein called PrP. When it meets a normal copy, that copy changes shape as well. Creutzfeldt-Jakob disease in people and "mad cow disease" in cattle are prion diseases. They are rare. What is passed on is a shape and not a gene.</p>
+<p>Many proteins can form amyloid if they stay unfolded for long enough. Evolution, chaperones and quick removal keep it uncommon.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving chaperones the plan.</b> The plan is in the sequence.</li>
+<li><b>Saying that ATP powers folding.</b> Folding is downhill. ATP powers the chaperone's cycle.</li>
+<li><b>Calling amyloid unfolded.</b> It is highly ordered, just not native.</li>
+<li><b>Taking the sequence rule too far.</b> It holds for a given set of conditions. Some proteins need help to get there, and a few can settle into more than one shape.</li>
+</ul>

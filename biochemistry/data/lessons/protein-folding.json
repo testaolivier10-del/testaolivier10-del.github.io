@@ -1,0 +1,72 @@
+{
+ "topic": "protein-folding",
+ "hook": "A new chain leaves the ribosome into a cell as crowded as a packed subway car. It has a few seconds to fold before its oily parts stick to a neighbor. Most chains make it. This topic shows how, and what happens when they do not.",
+ "prereq": [
+  {
+   "q": "What happens to the primary structure of a protein when urea unfolds it?",
+   "options": [
+    "It stays the same",
+    "It is cut into pieces",
+    "It is turned around"
+   ],
+   "correct": 0,
+   "why": "Urea undoes weak contacts, not peptide bonds.",
+   "review": "protein-stability"
+  },
+  {
+   "q": "How much more stable is a typical native state than the unfolded state?",
+   "options": [
+    "About 20 to 60 kJ/mol",
+    "About 2000 kJ/mol",
+    "The two are equal"
+   ],
+   "correct": 0,
+   "why": "It is a narrow win.",
+   "review": "protein-stability"
+  }
+ ],
+ "figure": {
+  "figure": "protein-folding-funnel",
+  "caption": "Many ways in, one way out."
+ },
+ "chain": [
+  {
+   "cause": "Oily side chains leave the water",
+   "effect": "the chain collapses within thousandths of a second"
+  },
+  {
+   "cause": "Good contacts are kept",
+   "effect": "the chain has fewer shapes left to try"
+  },
+  {
+   "cause": "Side chains pack closely",
+   "effect": "the native state forms"
+  },
+  {
+   "cause": "Oily parts stay exposed too long",
+   "effect": "chains clump, unless a chaperone holds them apart"
+  }
+ ],
+ "ideas": [
+  "<b>Sequence decides shape:</b> the native state is the one with the lowest free energy.",
+  "<b>Not a random search:</b> good contacts are kept, so folding runs downhill.",
+  "<b>Chaperones</b> prevent clumping. They do not carry a plan of the final shape.",
+  "<b>Amyloid:</b> β strands from many copies, stacked into a fiber.",
+  "<b>Prion:</b> a wrong shape that spreads by contact."
+ ],
+ "misconception": {
+  "wrong": "Chaperones tell a protein which shape to take.",
+  "right": "They only give the chain time and space. The same chaperone helps hundreds of different proteins, and each finds its own shape."
+ },
+ "check": [
+  "bch-protein-folding-1",
+  "bch-protein-folding-2",
+  "bch-protein-folding-3",
+  "bch-protein-folding-8",
+  "bch-protein-folding-9",
+  "bch-protein-folding-10",
+  "bch-protein-folding-13",
+  "bch-protein-folding-14"
+ ],
+ "summary": "The sequence of a protein holds the plan of its shape, and the chain gets there by keeping good contacts and not by trying every shape. In the crowded cell, chaperones keep unfolded chains from clumping. When folding fails, a protein may be missing, or it may pile up as amyloid."
+}
