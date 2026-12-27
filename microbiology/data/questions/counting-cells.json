@@ -1,0 +1,765 @@
+{
+ "stimuli": {
+  "counting-cells-s1": {
+   "kind": "quantitative",
+   "title": "Compost tea on plates",
+   "text": "A gardener soaks compost in water and wants to know how many bacteria are in it. One mL of the liquid goes into 99 mL of water. From there, 1 mL goes into 9 mL of water, three times in a row. Then 0.1 mL of each tube is spread on a plate, two plates for each tube.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies after two days (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Total dilution",
+     "Plate 1 (colonies)",
+     "Plate 2 (colonies)"
+    ],
+    "rows": [
+     [
+      "1",
+      "10<sup>−2</sup>",
+      "too many to count",
+      "too many to count"
+     ],
+     [
+      "2",
+      "10<sup>−3</sup>",
+      "too many to count",
+      "too many to count"
+     ],
+     [
+      "3",
+      "10<sup>−4</sup>",
+      "212",
+      "198"
+     ],
+     [
+      "4",
+      "?",
+      "17",
+      "24"
+     ]
+    ]
+   }
+  },
+  "counting-cells-s2": {
+   "kind": "quantitative",
+   "title": "Light through a culture",
+   "text": "A lab measures the optical density of one species at 600 nm and does plate counts on the same samples.",
+   "invented": true,
+   "table": {
+    "caption": "Optical density and plate counts (invented data for practice)",
+    "cols": [
+     "Optical density",
+     "CFU per mL"
+    ],
+    "rows": [
+     [
+      "0.10",
+      "0.80 × 10<sup>8</sup>"
+     ],
+     [
+      "0.20",
+      "1.6 × 10<sup>8</sup>"
+     ],
+     [
+      "0.40",
+      "3.2 × 10<sup>8</sup>"
+     ],
+     [
+      "0.80",
+      "8.0 × 10<sup>8</sup>"
+     ],
+     [
+      "1.10",
+      "16 × 10<sup>8</sup>"
+     ]
+    ]
+   }
+  },
+  "counting-cells-s3": {
+   "kind": "quantitative",
+   "title": "Two counts of one yogurt",
+   "text": "The bacteria in a yogurt drink are counted in two ways. In the counting chamber, one large square holds 0.0001 mL. The drink is diluted 1 in 100 for the chamber. Many of the cells lie in short chains.",
+   "invented": true,
+   "table": {
+    "caption": "Two methods (invented data for practice)",
+    "cols": [
+     "Method",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Counting chamber",
+      "84 cells in one large square (mean of 10)"
+     ],
+     [
+      "Plate count",
+      "2.1 × 10<sup>7</sup> CFU per mL"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-counting-cells-1",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a plate count measure?",
+   "options": [
+    "Living and dead cells together",
+    "The dry mass of the cells",
+    "Cells that can grow into colonies on that plate",
+    "The amount of light that the cells scatter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The count is given as colony-forming units, because one colony may come from one cell or from a clump.",
+    "options": [
+     "Dead cells form no colonies. A microscope count would include them.",
+     "Mass is found by drying and weighing the cells.",
+     "Right: only these become visible, and only under the conditions given.",
+     "That is turbidity."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-2",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total dilution of tube 4? You may type it as 1e-4.",
+   "stimulus": "counting-cells-s1",
+   "why": {
+    "correct": "1 mL in a total of 100 mL is 10<sup>−2</sup>. Three steps of 1 in 10 follow: $10^{-2} \\times 10^{-3} = 10^{-5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        100
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          10
+         ]
+        },
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          10
+         ]
+        },
+        4
+       ]
+      },
+      "why": "The first step is 1 in 100, not 1 in 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-3",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plates should be used for the count?",
+   "stimulus": "counting-cells-s1",
+   "options": [
+    "The two plates of tube 2",
+    "The two plates of tube 3",
+    "The two plates of tube 4",
+    "One plate from each of the tubes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two plates at the same dilution also let you check that the numbers agree.",
+    "options": [
+     "They hold too many colonies to count, and crowded colonies merge.",
+     "Right: about 200 colonies is inside the countable range of 30 to 300.",
+     "17 and 24 are below 30, so chance has a large effect.",
+     "The first two tubes cannot be counted at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-4",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the number of CFU per mL in the undiluted liquid, using the mean of the two plates of tube 3. Then give the number.",
+   "stimulus": "counting-cells-s1",
+   "why": {
+    "correct": "The mean is 205. $\\frac{205}{10^{-4} \\times 0.1} = 2.05 \\times 10^7$ CFU per mL."
+   },
+   "setup": {
+    "answer": "(212 + 198) / 2 / (10^(-4) * 0.1)",
+    "mistakes": [
+     {
+      "expr": "(212 + 198) / 2 / 10^(-4)",
+      "why": "That leaves out the volume. Only 0.1 mL was spread, so divide by 0.1 as well."
+     },
+     {
+      "expr": "(212 + 198) / 2 * (10^(-4) * 0.1)",
+      "why": "The liquid was thinned out, so the undiluted number is larger. Divide by the dilution."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "cfu",
+      "args": [
+       {
+        "fn": "mean",
+        "args": [
+         212,
+         198
+        ]
+       },
+       0.0001,
+       0.1
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-counting-cells-5",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many CFU are there in the whole 2.0 liters of compost tea, if each mL holds 2.05 × 10<sup>7</sup>? You may type it as 1e10.",
+   "stimulus": "counting-cells-s1",
+   "why": {
+    "correct": "2.0 L is 2,000 mL: $2.05 \\times 10^7 \\times 2000 = 4.1 \\times 10^{10}$ CFU."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20500000.0,
+      2000
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20500000.0,
+        2
+       ]
+      },
+      "why": "Turn liters into mL first: 2.0 L is 2,000 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-6",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By mistake, the student spread 1 mL of tube 3 and not 0.1 mL, and did not notice. How would this change the result?",
+   "stimulus": "counting-cells-s1",
+   "options": [
+    "The CFU per mL would come out 10 times too high",
+    "The CFU per mL would come out 10 times too low",
+    "Nothing would change, since the dilution is the same",
+    "The colonies would be larger but the same in number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In practice about 2,000 colonies would merge, and the plate could not be counted. That is a warning sign in itself.",
+    "options": [
+     "Right: 10 times the colonies would grow, but the sum would still divide by 0.1.",
+     "More liquid brings more colonies, so the result goes up.",
+     "The number of colonies depends on the volume as well as the dilution.",
+     "More cells are spread, so more colonies grow, and crowded ones stay smaller."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-7",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new sample of this species reads 0.30. How many CFU per mL does it hold? You may type it as 1e8.",
+   "stimulus": "counting-cells-s2",
+   "why": {
+    "correct": "Up to 0.40, each 0.10 stands for 0.80 × 10<sup>8</sup>. So 0.30 stands for $3 \\times 0.80 \\times 10^8 = 2.4 \\times 10^8$ CFU per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        160000000.0,
+        0.2
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1600000000.0,
+          1.1
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "You used the last row, where the reading no longer keeps up with the cells. Use the straight part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-8",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the reading above about 0.40?",
+   "stimulus": "counting-cells-s2",
+   "options": [
+    "It rises faster than the number of cells",
+    "It stops, because no light is left",
+    "It falls, because the cells have settled",
+    "It rises more slowly than the number of cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a dense culture some light is scattered back into the beam, so the instrument sees too few cells.",
+    "options": [
+     "From 0.40 to 0.80 the reading doubles, and the cells rise 2.5 times.",
+     "It still rises, but by less.",
+     "The readings go up from row to row.",
+     "Right: from 0.80 to 1.10 it gains 0.30, while the cells double."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-9",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A thick culture is diluted 1 in 5 and then reads 0.25. How many CFU per mL were in the thick culture? You may type it as 1e8.",
+   "stimulus": "counting-cells-s2",
+   "why": {
+    "correct": "0.25 stands for 2.0 × 10<sup>8</sup>. The thick culture held 5 times as many: 1.0 × 10<sup>9</sup> CFU per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          160000000.0,
+          0.2
+         ]
+        },
+        0.25
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          160000000.0,
+          0.2
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "That is the diluted sample. Multiply by 5 for the thick culture."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-10",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A culture reads 0.40. It is heated until all cells are dead, but they stay whole. What will the two methods show?",
+   "stimulus": "counting-cells-s2",
+   "options": [
+    "Reading near 0, no colonies",
+    "Reading near 0, as many colonies as before",
+    "Reading near 0.40, no colonies",
+    "Reading near 0.40, as many colonies as before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Turbidity is quick and does not harm the cells, but it cannot tell living from dead.",
+    "options": [
+     "Whole dead cells still scatter light.",
+     "Dead cells form no colonies.",
+     "Right: the light beam sees cells of any kind, and the plate shows only living ones.",
+     "Dead cells form no colonies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-11",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells per mL of the undiluted drink does the chamber show? You may type it as 1e7.",
+   "stimulus": "counting-cells-s3",
+   "why": {
+    "correct": "$\\frac{84}{0.0001} = 8.4 \\times 10^5$ per mL in the chamber. The drink was diluted 100 times, so it holds 8.4 × 10<sup>7</sup> per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      {
+       "fn": "mul",
+       "args": [
+        0.0001,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        0.0001
+       ]
+      },
+      "why": "That is the diluted sample. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-12",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells were there for each colony-forming unit?",
+   "stimulus": "counting-cells-s3",
+   "why": {
+    "correct": "$\\frac{8.4 \\times 10^7}{2.1 \\times 10^7} = 4.0$ cells for each CFU."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84000000.0,
+      21000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21000000.0,
+        84000000.0
+       ]
+      },
+      "why": "Upside down: divide the cells by the colony-forming units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-13",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which could help to explain why the plate count is lower? Select all that apply.",
+   "stimulus": "counting-cells-s3",
+   "options": [
+    "Some of the cells in the drink are dead",
+    "The chamber misses cells that are too small to grow",
+    "A chain of four cells forms one colony",
+    "Colonies on the plate contain millions of cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Shaking a sample breaks up some chains and raises the plate count. That test would tell the two reasons apart.",
+    "options": [
+     "Right: the chamber counts them, and the plate does not.",
+     "Not right: this would make the chamber count lower, not higher.",
+     "Right: that alone could give 4 cells for each CFU.",
+     "Not right: that is true of any colony, and each is still counted once."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-14",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another lab counts the same drink on plates kept in air and finds just 3 × 10<sup>4</sup> CFU per mL. What is the most likely reason?",
+   "stimulus": "counting-cells-s3",
+   "options": [
+    "The drink had grown in the meantime",
+    "Most of these cells do not form colonies in air",
+    "Air makes the long chains of cells break up into single cells",
+    "The agar was too thin for so few cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A viable count depends on the medium, the temperature and the gas. Report them with the number.",
+    "options": [
+     "Growth would raise the count.",
+     "Right: many yogurt bacteria grow best with little or no oxygen.",
+     "Then there would be more colonies.",
+     "Thin agar does not hide a thousandfold of the cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-15",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the plan for counting bacteria in a sample that is thought to hold about 5 × 10<sup>6</sup> CFU per mL.",
+   "why": {
+    "correct": "Here the 10<sup>−4</sup> plate, with about 50 colonies, will be the one to count. That is why labs plate several dilutions at once."
+   },
+   "specific": {
+    "frame": "Spread 0.1 mL of the ___ dilution. Expect about ___ colonies. If there are more than 300, count a plate from a ___ dilution.",
+    "slots": {
+     "a": {
+      "label": "Dilution",
+      "options": [
+       "10<sup>−3</sup>",
+       "10<sup>−1</sup>",
+       "10<sup>−6</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That plate would carry 50,000 cells.",
+       "2": "That plate would carry less than one cell on average."
+      }
+     },
+     "b": {
+      "label": "Colonies",
+      "options": [
+       "500",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "5 × 10<sup>6</sup> × 10<sup>−3</sup> × 0.1 is 500."
+      }
+     },
+     "c": {
+      "label": "Next plate",
+      "options": [
+       "10<sup>−4</sup>",
+       "10<sup>−2</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That plate would hold ten times more colonies, not fewer."
+      }
+     }
+    },
+    "model": "Spread 0.1 mL of the 10<sup>−3</sup> dilution. Expect about 500 colonies. If there are more than 300, count a plate from a 10<sup>−4</sup> dilution."
+   }
+  },
+  {
+   "id": "mbi-counting-cells-16",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "To test bathing water, 250 mL is pulled through a filter that holds back bacteria. The filter is laid on a selective medium and 45 colonies grow. How many CFU would be found in 100 mL?",
+   "why": {
+    "correct": "$\\frac{45}{250} \\times 100 = 18$ CFU in 100 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        45,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the number in 250 mL. Scale it to 100 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-17",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a plate with 8 colonies a poor basis for a count?",
+   "options": [
+    "A few colonies more or less change the result a lot",
+    "The colonies are so far apart that they have not grown well",
+    "Eight cells are too few to form colonies",
+    "Such a plate has too much agar for its cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chance matters less as numbers grow. With 200 colonies, a few more or less hardly show.",
+    "options": [
+     "Right: by chance alone, 8 could easily have been 5 or 12.",
+     "Colonies that stand apart grow well.",
+     "Each colony began with one cell or one clump. Eight did form.",
+     "The amount of agar does not matter here."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-cells-18",
+   "unit": "microbial-growth",
+   "topic": "counting-cells",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lab needs to follow a growing culture every 10 minutes and use it afterwards. Which method fits best?",
+   "options": [
+    "Plate count",
+    "Counting chamber",
+    "Dry weight",
+    "Optical density"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the method to the question: speed, living cells only, or a true number.",
+    "options": [
+     "The colonies appear the next day, far too late.",
+     "It is slow work, and it cannot be done well every 10 minutes for hours.",
+     "The cells would have to be dried, so they could not be used.",
+     "Right: a reading takes seconds and does no harm to the cells."
+    ]
+   }
+  }
+ ]
+}
