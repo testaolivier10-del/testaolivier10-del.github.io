@@ -1,0 +1,72 @@
+{
+ "topic": "lipid-bilayer",
+ "hook": "Take all the lipid from a red blood cell, spread it on water one molecule deep, and it covers twice the area of the cell. That simple measurement was the first sign that every membrane is a double sheet.",
+ "prereq": [
+  {
+   "q": "Why does oil separate from water?",
+   "options": [
+    "Water makes fewer hydrogen bonds around oil, so oil is pushed together",
+    "Oil molecules carry charges that repel water",
+    "Oil bonds covalently to itself in water"
+   ],
+   "correct": 0,
+   "why": "The same effect gathers the tails of lipids.",
+   "review": "cell-chemistry"
+  },
+  {
+   "q": "What does a positive control tell you?",
+   "options": [
+    "That the method can detect the thing when it is there",
+    "That the result happens by chance",
+    "That nothing was added"
+   ],
+   "correct": 0,
+   "why": "Without one, a blank result might only mean that the method failed.",
+   "review": "fluorescent-proteins"
+  }
+ ],
+ "figure": {
+  "figure": "lipid-bilayer-movement",
+  "caption": "A lipid slides freely but hardly ever flips by itself."
+ },
+ "chain": [
+  {
+   "cause": "Lipids have a head that likes water and tails that do not",
+   "effect": "tails pack together and heads face the water"
+  },
+  {
+   "cause": "Open edges would expose tails",
+   "effect": "the sheet closes into a sealed ball"
+  },
+  {
+   "cause": "A head cannot easily cross the oily middle",
+   "effect": "each lipid stays in its own leaflet"
+  },
+  {
+   "cause": "Flippases spend ATP to move chosen lipids",
+   "effect": "the two leaflets keep different lipids"
+  }
+ ],
+ "ideas": [
+  "A bilayer forms by itself. The hydrophobic effect drives it, and no covalent bond joins the lipids.",
+  "It is about 5 nm thick, and the two leaflets hold different lipids.",
+  "<b>Sideways:</b> fast. <b>Across:</b> hours to days without a protein.",
+  "<b>Flippase:</b> one way, with ATP. <b>Scramblase:</b> both ways, no ATP.",
+  "To find which side a lipid is on, use a reagent that cannot cross, and compare whole cells with opened ones."
+ ],
+ "misconception": {
+  "wrong": "The two sides of a membrane are the same, because it is a double sheet of the same lipids.",
+  "right": "The leaflets differ. In a red blood cell nearly all the PS faces the cytosol, and flippases spend ATP to keep it there."
+ },
+ "check": [
+  "cel-lipid-bilayer-1",
+  "cel-lipid-bilayer-2",
+  "cel-lipid-bilayer-5",
+  "cel-lipid-bilayer-6",
+  "cel-lipid-bilayer-9",
+  "cel-lipid-bilayer-10",
+  "cel-lipid-bilayer-13",
+  "cel-lipid-bilayer-16"
+ ],
+ "summary": "Phospholipids gather into a bilayer because water pushes their tails together. Lipids slide fast within a leaflet and rarely cross to the other. Cells use that: flippases sort lipids with ATP, and scramblases let them mix when a cell needs to show a signal on its surface."
+}
