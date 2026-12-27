@@ -3139,6 +3139,42 @@
    ]
   },
   {
+   "id": "kcat",
+   "term": "kcat",
+   "aliases": [
+    "turnover number",
+    "turnover numbers"
+   ],
+   "taughtIn": "kcat-efficiency",
+   "dependsOn": [
+    "vmax"
+   ]
+  },
+  {
+   "id": "catalytic-efficiency",
+   "term": "catalytic efficiency",
+   "aliases": [
+    "kcat/Km",
+    "specificity constant"
+   ],
+   "taughtIn": "kcat-efficiency",
+   "dependsOn": [
+    "kcat",
+    "km"
+   ]
+  },
+  {
+   "id": "diffusion-limit",
+   "term": "diffusion limit",
+   "aliases": [
+    "diffusion-limited"
+   ],
+   "taughtIn": "kcat-efficiency",
+   "dependsOn": [
+    "catalytic-efficiency"
+   ]
+  },
+  {
    "id": "monosaccharide",
    "term": "monosaccharide",
    "aliases": [

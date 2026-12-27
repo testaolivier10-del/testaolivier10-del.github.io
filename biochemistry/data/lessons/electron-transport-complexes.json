@@ -1,0 +1,71 @@
+{
+ "topic": "electron-transport-complexes",
+ "hook": "Hydrogen and oxygen burn with a bang. Your mitochondria let the same two elements meet all day long, and nothing explodes. The trick is to pass the electrons down a set of small steps and catch the energy at each one.",
+ "prereq": [
+  {
+   "q": "Two carriers meet. Which one takes the electrons?",
+   "options": [
+    "The one with the higher reduction potential",
+    "The one with the lower reduction potential",
+    "The one with more electrons already"
+   ],
+   "correct": 0,
+   "why": "Electrons move toward the higher value on their own.",
+   "review": "biological-redox"
+  },
+  {
+   "q": "What does one turn of the citric acid cycle put on carriers?",
+   "options": [
+    "3 NADH and 1 FADH<sub>2</sub>",
+    "1 NADH and 3 FADH<sub>2</sub>",
+    "2 NADH and 2 O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": "Eight electrons in all.",
+   "review": "citric-acid-cycle-accounting"
+  }
+ ],
+ "figure": {
+  "figure": "electron-transport-complexes-map",
+  "caption": "Follow the blue arrows for electrons and the red ones for protons."
+ },
+ "chain": [
+  {
+   "cause": "NADH gives two electrons to Complex I",
+   "effect": "Q picks them up, and 4 protons are moved"
+  },
+  {
+   "cause": "Succinate gives two electrons to Complex II",
+   "effect": "Q picks them up, and no protons are moved"
+  },
+  {
+   "cause": "QH<sub>2</sub> unloads at Complex III",
+   "effect": "cytochrome c is reduced, and 4 protons are moved"
+  },
+  {
+   "cause": "Cytochrome c unloads at Complex IV",
+   "effect": "O<sub>2</sub> becomes water, and 2 protons are moved"
+  }
+ ],
+ "ideas": [
+  "<b>Path:</b> I or II → Q → III → cytochrome c → IV → O<sub>2</sub>.",
+  "<b>Mobile carriers:</b> Q in the membrane (two electrons), cytochrome c on its outer face (one electron).",
+  "<b>Protons per pair:</b> NADH 4 + 4 + 2 = 10. Succinate 4 + 2 = 6.",
+  "<b>Free energy:</b> Δ<i>G</i>°′ = −<i>nF</i>Δ<i>E</i>°′. NADH to O<sub>2</sub> gives −219 kJ/mol."
+ ],
+ "misconception": {
+  "wrong": "Electrons go through the complexes in the order I, II, III, IV.",
+  "right": "I and II are two separate entrances. Both lead to Q."
+ },
+ "check": [
+  "bch-electron-transport-complexes-1",
+  "bch-electron-transport-complexes-2",
+  "bch-electron-transport-complexes-4",
+  "bch-electron-transport-complexes-5",
+  "bch-electron-transport-complexes-6",
+  "bch-electron-transport-complexes-8",
+  "bch-electron-transport-complexes-9",
+  "bch-electron-transport-complexes-14"
+ ],
+ "summary": "NADH enters at Complex I and succinate at Complex II. Q collects the electrons from both, Complex III passes them to cytochrome c, and Complex IV gives them to O<sub>2</sub>. The energy moves 10 protons for each NADH and 6 for each succinate."
+}
