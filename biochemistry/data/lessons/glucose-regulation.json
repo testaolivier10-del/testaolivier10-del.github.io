@@ -1,0 +1,72 @@
+{
+ "topic": "glucose-regulation",
+ "hook": "After lunch your liver takes glucose out of the blood. At four in the morning it puts glucose back. The same cells hold the enzymes for both jobs all the time, and running both at once would only burn ATP. A tiny amount of one signal molecule decides.",
+ "prereq": [
+  {
+   "q": "Which enzyme of gluconeogenesis undoes the PFK-1 step?",
+   "options": [
+    "Fructose 1,6-bisphosphatase",
+    "PEP carboxykinase",
+    "Phosphoglycerate kinase"
+   ],
+   "correct": 0,
+   "why": "It takes the phosphate off C1 with water.",
+   "review": "gluconeogenesis"
+  },
+  {
+   "q": "What does cAMP do inside a liver cell?",
+   "options": [
+    "It turns on protein kinase A",
+    "It blocks the hormone receptor",
+    "It carries glucose out of the cell"
+   ],
+   "correct": 0,
+   "why": "PKA then adds phosphate to its target proteins.",
+   "review": "g-protein-coupled-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "glucose-regulation-switch",
+  "caption": "The phosphate decides which of the two sites works."
+ },
+ "chain": [
+  {
+   "cause": "Blood glucose falls and glucagon rises",
+   "effect": "cAMP goes up in the liver, and PKA turns on"
+  },
+  {
+   "cause": "PKA puts a phosphate on PFK-2/FBPase-2",
+   "effect": "the site that breaks down fructose 2,6-bisphosphate takes over"
+  },
+  {
+   "cause": "Fructose 2,6-bisphosphate falls",
+   "effect": "PFK-1 loses its activator, and fructose 1,6-bisphosphatase is set free"
+  },
+  {
+   "cause": "Gluconeogenesis wins",
+   "effect": "the liver sends glucose to the blood"
+  }
+ ],
+ "ideas": [
+  "<b>Fructose 2,6-bisphosphate</b> is the main switch in liver: PFK-1 on, fructose 1,6-bisphosphatase off.",
+  "<b>AMP</b> pushes the same way as fructose 2,6-bisphosphate. <b>ATP and citrate</b> slow PFK-1.",
+  "<b>Pyruvate kinase in liver:</b> on with fructose 1,6-bisphosphate, off with ATP, alanine or a phosphate from PKA.",
+  "<b>Pyruvate carboxylase</b> needs acetyl-CoA, which is high when fat is burned.",
+  "<b>Glucokinase</b> follows blood glucose. Muscle hexokinase is full at any normal level and is slowed by glucose 6-phosphate."
+ ],
+ "misconception": {
+  "wrong": "Fructose 2,6-bisphosphate is a step of glycolysis.",
+  "right": "It is a signal made by a separate enzyme, PFK-2. The step of glycolysis is fructose 1,6-bisphosphate."
+ },
+ "check": [
+  "bch-glucose-regulation-1",
+  "bch-glucose-regulation-2",
+  "bch-glucose-regulation-3",
+  "bch-glucose-regulation-6",
+  "bch-glucose-regulation-7",
+  "bch-glucose-regulation-9",
+  "bch-glucose-regulation-10",
+  "bch-glucose-regulation-14"
+ ],
+ "summary": "Glycolysis and gluconeogenesis are controlled in opposite ways at the three one way steps. In the liver, glucagon acts through PKA to lower fructose 2,6-bisphosphate, which slows PFK-1 and frees fructose 1,6-bisphosphatase. Insulin does the reverse. AMP, ATP, citrate and acetyl-CoA report on the energy inside the cell."
+}

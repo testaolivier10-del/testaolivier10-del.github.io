@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "glucose-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Two enzymes that take up glucose",
+   "text": "A muscle hexokinase follows the Michaelis-Menten equation with <i>K</i><sub>m</sub> = 0.05 mM. Liver glucokinase follows a sigmoid curve with half its top speed at 8.0 mM and a Hill coefficient of 1.7. Before a meal the blood reaching the liver has 5.0 mM glucose. After a meal it has 12 mM.",
+   "source": "Rounded from published values; reported half-speed levels for glucokinase run from about 6 to 10 mM",
+   "table": {
+    "caption": "Kinetic constants",
+    "cols": [
+     "Enzyme",
+     "Glucose at half speed (mM)",
+     "Hill coefficient"
+    ],
+    "rows": [
+     [
+      "Muscle hexokinase",
+      "0.05",
+      "1"
+     ],
+     [
+      "Glucokinase",
+      "8.0",
+      "1.7"
+     ]
+    ]
+   }
+  },
+  "glucose-regulation-s2": {
+   "kind": "quantitative",
+   "title": "A test of two enzymes",
+   "text": "PFK-1 and fructose 1,6-bisphosphatase from liver are tested in separate tubes, with ATP and substrate at the levels found in a cell. Speeds are percent of the highest speed.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of each enzyme (invented data for practice)",
+    "cols": [
+     "Added",
+     "PFK-1 (%)",
+     "Fructose 1,6-bisphosphatase (%)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "6",
+      "88"
+     ],
+     [
+      "AMP",
+      "35",
+      "31"
+     ],
+     [
+      "Fructose 2,6-bisphosphate",
+      "78",
+      "14"
+     ],
+     [
+      "Both",
+      "90",
+      "3"
+     ]
+    ]
+   }
+  },
+  "glucose-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Liver cells and a fasting hormone",
+   "text": "Glucagon is the hormone the pancreas releases when blood glucose is low. In liver it raises cAMP. Cells are given glucagon, or glucagon with a drug that blocks protein kinase A (PKA). A mutant line makes a PFK-2/FBPase-2 that has lost the serine PKA acts on.",
+   "invented": true,
+   "table": {
+    "caption": "Response to glucagon (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Fructose 2,6-bisphosphate (µM)",
+     "Glucose released (relative)"
+    ],
+    "rows": [
+     [
+      "Healthy, no hormone",
+      "10",
+      "1.0"
+     ],
+     [
+      "Healthy, glucagon",
+      "1.2",
+      "4.1"
+     ],
+     [
+      "Healthy, glucagon + PKA blocker",
+      "9.6",
+      "1.1"
+     ],
+     [
+      "Mutant, no hormone",
+      "10",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glucose-regulation-1",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does fructose 2,6-bisphosphate do in the liver?",
+   "options": [
+    "It is split by aldolase to make GAP and DHAP",
+    "It turns on fructose 1,6-bisphosphatase and slows PFK-1",
+    "It turns on glycolysis and turns off gluconeogenesis",
+    "It stores phosphate for the kinases to use"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High fructose 2,6-bisphosphate means glycolysis. Low means gluconeogenesis.",
+    "options": [
+     "That is fructose 1,6-bisphosphate.",
+     "It does the reverse.",
+     "Right: one signal, two opposite effects.",
+     "Its level is far too low for that. It is a signal."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-2",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 5.0 mM glucose, at what percent of its top speed does glucokinase run?",
+   "stimulus": "glucose-regulation-s1",
+   "why": {
+    "correct": "$\\frac{5^{1.7}}{8^{1.7} + 5^{1.7}} = \\frac{15.4}{34.3 + 15.4} = 31\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        5,
+        8,
+        1.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mm",
+         "args": [
+          1,
+          8,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the Hill coefficient. Raise both numbers to the power 1.7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-3",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times faster does glucokinase run after the meal than before it?",
+   "stimulus": "glucose-regulation-s1",
+   "why": {
+    "correct": "At 12 mM it runs at 67% and at 5.0 mM at 31%: $\\frac{0.67}{0.31} = 2.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hill",
+       "args": [
+        12,
+        8,
+        1.7
+       ]
+      },
+      {
+       "fn": "hill",
+       "args": [
+        5,
+        8,
+        1.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the ratio of the glucose levels. The enzyme starts to level off at the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-4",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much does the speed of muscle hexokinase change over the same range?",
+   "stimulus": "glucose-regulation-s1",
+   "options": [
+    "It more than doubles, as glucokinase does",
+    "Hardly at all, since it is near its top speed",
+    "It falls, since high glucose inhibits it",
+    "It rises in step with glucose, by the ratio of 12 to 5.0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Muscle takes what it needs at any normal blood level. The liver responds to how much there is.",
+    "options": [
+     "It is already full at 5.0 mM.",
+     "Right: 5.0 mM is 100 times its <i>K</i><sub>m</sub>.",
+     "Glucose 6-phosphate inhibits it, not glucose.",
+     "That would be true far below the <i>K</i><sub>m</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-5",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A test drug lowers the glucose level for half speed of glucokinase from 8.0 to 4.0 mM. At what percent of top speed does the enzyme now run at 5.0 mM glucose?",
+   "stimulus": "glucose-regulation-s1",
+   "why": {
+    "correct": "$\\frac{1}{1 + (4/5)^{1.7}} = \\frac{1}{1 + 0.68} = 59\\%$, up from 31%. Drugs like this have been tested for type 2 diabetes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        5,
+        4,
+        1.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mm",
+         "args": [
+          1,
+          4,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the Hill coefficient of 1.7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-6",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table say about AMP?",
+   "stimulus": "glucose-regulation-s2",
+   "options": [
+    "It speeds up both enzymes",
+    "It slows both enzymes",
+    "It acts on PFK-1 and leaves the phosphatase alone",
+    "It speeds up PFK-1 and slows the phosphatase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High AMP is a sign that ATP is being used faster than it is made.",
+    "options": [
+     "The phosphatase falls from 88% to 31%.",
+     "PFK-1 rises from 6% to 35%.",
+     "The phosphatase changes a lot too.",
+     "Right: a cell short of ATP should burn glucose, not make it."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-7",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With nothing added, PFK-1 is almost idle at normal cell levels of ATP. What follows for a liver cell?",
+   "stimulus": "glucose-regulation-s2",
+   "options": [
+    "Glycolysis needs an activating signal to run fast",
+    "Glycolysis runs fast unless a signal turns it off",
+    "PFK-1 is short of ATP and waits for more to arrive",
+    "The phosphatase uses up the substrate of PFK-1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "ATP is both a substrate and an inhibitor of PFK-1. The inhibitor site is a separate one.",
+    "options": [
+     "Right: ATP holds PFK-1 back until something such as fructose 2,6-bisphosphate lifts the brake.",
+     "6% is close to off.",
+     "ATP is plentiful, and at a second site it inhibits the enzyme.",
+     "The two were tested in separate tubes."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-8",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does fructose 2,6-bisphosphate change the ratio of PFK-1 speed to phosphatase speed?",
+   "stimulus": "glucose-regulation-s2",
+   "why": {
+    "correct": "Before: $\\frac{6}{88} = 0.068$. After: $\\frac{78}{14} = 5.6$. The ratio rises $\\frac{5.6}{0.068} = 82$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        78,
+        14
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6,
+        88
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the change in PFK-1 alone. The phosphatase falls at the same time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        14
+       ]
+      },
+      "why": "That is the ratio after. Divide it by the ratio before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-9",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the PKA blocker show?",
+   "stimulus": "glucose-regulation-s3",
+   "options": [
+    "Glucagon fails to reach its receptor on the cell when the drug is there",
+    "Glucagon lowers fructose 2,6-bisphosphate by way of PKA",
+    "PKA breaks down fructose 2,6-bisphosphate itself",
+    "PKA has no role in how much glucose the cell releases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glucagon raises cAMP, cAMP turns on PKA, and PKA changes the enzyme that sets the level.",
+    "options": [
+     "The table cannot show that. The drug acts further down.",
+     "Right: without PKA the hormone has almost no effect.",
+     "PKA adds phosphate to proteins. FBPase-2 does the breaking down.",
+     "Release falls from 4.1 to 1.1 when PKA is blocked."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-10",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict fructose 2,6-bisphosphate in the mutant line after glucagon.",
+   "stimulus": "glucose-regulation-s3",
+   "options": [
+    "Close to 10 µM, because the switch is gone",
+    "Close to 1.2 µM, because cAMP still rises as before",
+    "Close to 0, because the mutant enzyme has lost its activity",
+    "Well above 10 µM, because the phosphatase is lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the mutant with the drug: both break the same link in the chain.",
+    "options": [
+     "Right: PKA is on, but the serine it would change is missing.",
+     "cAMP rises and PKA is on, but it has lost its target site.",
+     "The mutant line has 10 µM with no hormone, so it makes it well.",
+     "FBPase-2 is still there. It is just not switched up."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-11",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In healthy cells, glucagon also makes PKA put a phosphate on liver pyruvate kinase, which slows it. How does this help?",
+   "stimulus": "glucose-regulation-s3",
+   "options": [
+    "It keeps PEP from being made, which saves GTP",
+    "It sends more of the pyruvate to lactate for export",
+    "It keeps PEP from going back to pyruvate",
+    "It frees phosphate for glucose 6-phosphatase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each place where two one way enzymes face each other needs a switch.",
+    "options": [
+     "PEP is still made. That is the goal.",
+     "The liver is taking lactate in at this time.",
+     "Right: otherwise the cell would spend ATP and GTP to go in a circle.",
+     "That enzyme gives off phosphate. It needs none."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-12",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a liver cell PFK-1 runs at 9.0 µmol per minute and fructose 1,6-bisphosphatase at 7.5. Then a signal makes PFK-1 20% faster and the phosphatase 20% slower. How many times does the net flow toward pyruvate rise?",
+   "why": {
+    "correct": "Before: $9.0 - 7.5 = 1.5$. After: $10.8 - 6.0 = 4.8$. That is $\\frac{4.8}{1.5} = 3.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          1.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          7.5,
+          0.8
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        7.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the change in PFK-1 alone. The net flow is a difference, so small changes count for more."
+     },
+     {
+      "value": 4.8,
+      "why": "That is the new net flow. Divide it by the old one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-13",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood glucose is low and glucagon is high. Complete the statement about a liver cell.",
+   "why": {
+    "correct": "Work down the chain: hormone, cAMP, PKA, phosphate on the enzyme, signal level, pathway."
+   },
+   "specific": {
+    "frame": "PKA adds a phosphate to the two-way enzyme, so its ___ site is active. Fructose 2,6-bisphosphate ___, and the cell favors ___.",
+    "slots": {
+     "a": {
+      "label": "Active site",
+      "options": [
+       "FBPase-2",
+       "PFK-2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That site is active without the phosphate, in the fed state."
+      }
+     },
+     "b": {
+      "label": "Signal level",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The active site now breaks it down."
+      }
+     },
+     "c": {
+      "label": "Pathway",
+      "options": [
+       "gluconeogenesis",
+       "glycolysis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The liver has to supply glucose now, not burn it."
+      }
+     }
+    },
+    "model": "PKA adds a phosphate to the two-way enzyme, so its FBPase-2 site is active. Fructose 2,6-bisphosphate falls, and the cell favors gluconeogenesis."
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-14",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pyruvate carboxylase works only when acetyl-CoA is bound to it. In a fast, acetyl-CoA is high because the liver burns fat. Why does this control make sense?",
+   "options": [
+    "Acetyl-CoA supplies the carbon for the new glucose",
+    "Acetyl-CoA gives its energy straight to PEPCK",
+    "Acetyl-CoA slows fat burning, so the liver has to make glucose",
+    "It shows that there is other fuel, so pyruvate can be spared"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High acetyl-CoA also slows the enzyme that would turn pyruvate into more of it, so pyruvate goes to oxaloacetate.",
+    "options": [
+     "Animals cannot make net glucose from acetyl-CoA.",
+     "PEPCK uses GTP.",
+     "The control described is on the carboxylase, not on fat burning.",
+     "Right: with fat to burn, pyruvate is not needed as fuel."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-15",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glucokinase also tells the insulin-releasing cells of the pancreas how much glucose is in the blood. Someone inherits a form that works at half the normal speed. What do you expect?",
+   "options": [
+    "Blood glucose is a little high, even before meals",
+    "Blood glucose is low, because too much insulin is released",
+    "Blood glucose is normal, because muscle hexokinase fills in",
+    "Blood glucose rises after meals but falls to very low levels in a fast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a known mild and stable form of diabetes, called GCK-MODY.",
+    "options": [
+     "Right: it takes more glucose to give the same signal, so insulin is released later.",
+     "That would fit an overactive enzyme.",
+     "Muscle hexokinase does not tell the pancreas anything.",
+     "A higher set point keeps the fasting level up, not down."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-16",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would speed up glycolysis in a working muscle cell? Select all that apply.",
+   "options": [
+    "A rise in AMP",
+    "A rise in citrate",
+    "A rise in fructose 2,6-bisphosphate",
+    "A rise in glucose 6-phosphate"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Signs of low energy speed the pathway up. Signs of plenty slow it down.",
+    "options": [
+     "Right: AMP lifts the brake that ATP puts on PFK-1.",
+     "Not right: citrate says that building blocks and fuel are plentiful, and it slows PFK-1.",
+     "Right: it is the strongest activator of PFK-1.",
+     "Not right: it slows muscle hexokinase, the first step."
+    ]
+   }
+  },
+  {
+   "id": "bch-glucose-regulation-17",
+   "unit": "glucose-metabolism",
+   "topic": "glucose-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glucokinase is not slowed by glucose 6-phosphate. Why does this suit the liver after a meal?",
+   "options": [
+    "The liver has no need to stop, since it burns the glucose it takes up",
+    "It can go on taking up glucose to store it",
+    "It keeps blood glucose from rising after a meal",
+    "It lets glucose 6-phosphate leave the cell as fast as it forms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Muscle hexokinase answers the question \"do I need more?\". Glucokinase answers \"is there a lot in the blood?\".",
+    "options": [
+     "It burns part of it. Much is stored.",
+     "Right: the product builds up on the way to glycogen, and uptake does not stop.",
+     "Blood glucose does rise. The liver limits how far.",
+     "It leaves as free glucose after its phosphate is removed, and mostly in a fast."
+    ]
+   }
+  }
+ ]
+}
