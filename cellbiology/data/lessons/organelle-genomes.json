@@ -1,0 +1,76 @@
+{
+ "topic": "organelle-genomes",
+ "hook": "Your DNA is not all in the nucleus. A tiny ring inside each mitochondrion carries 37 genes, and you got it from your mother, who got it from hers. When that ring has a mutation, the usual rules of inheritance do not apply.",
+ "prereq": [
+  {
+   "q": "Which complex of the electron transport chain does not pump protons?",
+   "options": [
+    "Complex II",
+    "Complex III",
+    "Complex IV"
+   ],
+   "correct": 0,
+   "why": "It passes electrons to ubiquinone without moving protons.",
+   "review": "electron-transport-cell"
+  },
+  {
+   "q": "Which drug stops bacterial ribosomes and leaves those of the human cytosol alone?",
+   "options": [
+    "Chloramphenicol",
+    "Cycloheximide",
+    "Puromycin"
+   ],
+   "correct": 0,
+   "why": "Cycloheximide does the reverse. Puromycin stops both kinds.",
+   "review": "translation-inhibitors"
+  }
+ ],
+ "figure": {
+  "figure": "organelle-genomes-segregation",
+  "caption": "Copies are shared out at random when cells divide, so the mutant share can drift up or down."
+ },
+ "chain": [
+  {
+   "cause": "Mitochondria descend from bacteria",
+   "effect": "they keep a small genome and ribosomes of their own"
+  },
+  {
+   "cause": "Most genes have moved to the nucleus",
+   "effect": "about 99% of mitochondrial proteins are imported"
+  },
+  {
+   "cause": "Each cell has many copies of mitochondrial DNA",
+   "effect": "mutant and unchanged copies can live side by side"
+  },
+  {
+   "cause": "Copies are dealt out by chance",
+   "effect": "some cells pass the threshold and fail"
+  },
+  {
+   "cause": "Mitochondria fuse and split",
+   "effect": "they share contents, and damaged parts can be cut off"
+  }
+ ],
+ "ideas": [
+  "<b>Human mitochondrial DNA:</b> 16,569 base pairs, 37 genes, 13 proteins. All 13 belong to the machinery that makes ATP.",
+  "Four of the five complexes need both genomes. Complex II needs only the nucleus.",
+  "<b>Heteroplasmy:</b> a mix of copies. <b>Threshold:</b> trouble starts when the mutant share is high, often above 60 to 80%.",
+  "<b>Mitofusins and OPA1</b> join mitochondria. <b>Drp1</b> splits them.",
+  "Affected fathers do not pass on mitochondrial DNA. Affected mothers can."
+ ],
+ "misconception": {
+  "wrong": "Every mitochondrial disease is inherited from the mother.",
+  "right": "Only those caused by mitochondrial DNA are. Most mitochondrial proteins are coded in the nucleus, so many of these diseases follow the usual rules and can come from either parent."
+ },
+ "check": [
+  "cel-organelle-genomes-1",
+  "cel-organelle-genomes-2",
+  "cel-organelle-genomes-3",
+  "cel-organelle-genomes-5",
+  "cel-organelle-genomes-6",
+  "cel-organelle-genomes-9",
+  "cel-organelle-genomes-10",
+  "cel-organelle-genomes-15"
+ ],
+ "summary": "Mitochondria and chloroplasts keep small genomes from their bacterial past. In humans, 13 proteins are made inside mitochondria and joined to partners from the nucleus. Each cell has many copies, so the share of mutant ones matters, and chance can change it. Mitochondria also fuse and split all the time, and this lets them share what they have."
+}
