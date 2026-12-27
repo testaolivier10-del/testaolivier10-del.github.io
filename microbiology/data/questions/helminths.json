@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "helminths-s1": {
+   "kind": "quantitative",
+   "title": "A school deworming round",
+   "text": "A district treats every child in a school with a single dose of deworming medicine. A laboratory counts roundworm eggs per gram of stool before the dose and two weeks after it. The World Health Organization calls an infection heavy at 50,000 eggs per gram or more for this worm, and light below 5,000.",
+   "invented": true,
+   "table": {
+    "caption": "Egg counts before and after one dose (invented data for practice)",
+    "cols": [
+     "Child",
+     "Eggs per gram, before",
+     "Eggs per gram, after"
+    ],
+    "rows": [
+     [
+      "A",
+      "64,000",
+      "1,200"
+     ],
+     [
+      "B",
+      "9,000",
+      "0"
+     ],
+     [
+      "C",
+      "21,000",
+      "600"
+     ],
+     [
+      "D",
+      "2,000",
+      "0"
+     ]
+    ]
+   }
+  },
+  "helminths-s2": {
+   "kind": "quantitative",
+   "title": "A worm with two hosts",
+   "text": "A tapeworm lives as an adult in the human gut. Eggs leave in the stool. Cattle grazing on pasture watered with untreated sewage swallow the eggs, and larvae settle in the muscle of the cattle as small cysts. A person who eats undercooked beef takes in a larva, which grows into an adult in the gut.",
+   "invented": true,
+   "table": {
+    "caption": "One turn of the cycle (invented data for practice)",
+    "cols": [
+     "Step",
+     "Where it happens"
+    ],
+    "rows": [
+     [
+      "Adult worm, eggs produced",
+      "human gut"
+     ],
+     [
+      "Eggs in the environment",
+      "sewage, pasture, grass"
+     ],
+     [
+      "Larvae in muscle",
+      "cattle"
+     ],
+     [
+      "Larva swallowed",
+      "person eating undercooked beef"
+     ]
+    ]
+   }
+  },
+  "helminths-s3": {
+   "kind": "quantitative",
+   "title": "A village survey",
+   "text": "A survey tests 400 people in a village for a worm whose larvae enter through the skin during contact with stream water. People are grouped by how often they are in the stream.",
+   "invented": true,
+   "table": {
+    "caption": "Survey results (invented data for practice)",
+    "cols": [
+     "Water contact",
+     "People tested",
+     "People with eggs in the stool"
+    ],
+    "rows": [
+     [
+      "Daily (fishing, washing)",
+      "150",
+      "96"
+     ],
+     [
+      "A few times a month",
+      "150",
+      "30"
+     ],
+     [
+      "Rarely or never",
+      "100",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-helminths-1",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did child A's egg count fall?",
+   "stimulus": "helminths-s1",
+   "why": {
+    "correct": "The fall is $64{,}000 - 1{,}200 = 62{,}800$, and $\\frac{62{,}800}{64{,}000} \\times 100 = 98.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64000,
+        1200
+       ]
+      },
+      64000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1200,
+        64000
+       ]
+      },
+      "why": "That is the share still being passed. The question asks how much the count fell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-2",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean egg count of the four children before treatment?",
+   "stimulus": "helminths-s1",
+   "why": {
+    "correct": "$\\frac{64{,}000 + 9{,}000 + 21{,}000 + 2{,}000}{4} = 24{,}000$ eggs per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      64000,
+      9000,
+      21000,
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "eggs/g",
+    "askUnit": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          9000,
+          21000
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the mean of the two middle children. Add all four counts and divide by four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-3",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Only child A was in the heavy class before treatment. After treatment child A still passes 1,200 eggs per gram, more than child C. What does that say about the dose?",
+   "stimulus": "helminths-s1",
+   "options": [
+    "The dose failed in child A and worked in the others",
+    "The dose worked in each child, and the highest start leaves the most",
+    "Child A was given a smaller dose than the others",
+    "Child A was infected again during the two weeks between the two measurements"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Judge a treatment by the percentage drop, then ask separately whether what is left still matters.",
+    "options": [
+     "A drop of 98% is not a failure. Some worms survived in a child who started with many.",
+     "Right: a large percentage drop from a large starting count still leaves a measurable number.",
+     "Nothing points to that, and the same single dose was given to every child.",
+     "Possible in principle, but a big drop from a big start explains the figures without it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-4",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children B and D are at zero eggs per gram after treatment. A health worker says they are now worm free. What is wrong with that claim?",
+   "stimulus": "helminths-s1",
+   "options": [
+    "No eggs found is not the same as no worms",
+    "Eggs are passed in the evening, so a sample taken in the morning misses them",
+    "A single dose is too little to kill a worm, so the counts have to be wrong",
+    "The laboratory is unable to read counts below 5,000 eggs per gram of stool"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An egg count is a stand-in for the worm burden, and it is a weak one near zero.",
+    "options": [
+     "Right: a few worms, immature worms, or worms of one sex produce too few eggs to find.",
+     "Egg passing is not tied to a time of day in that way.",
+     "The dose does kill worms. That is why the counts fell.",
+     "Child C was reported at 600 eggs per gram, so lower counts are being read."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-5",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which host is the definitive host for this worm?",
+   "stimulus": "helminths-s2",
+   "options": [
+    "The pasture, because that is where the eggs wait",
+    "Cattle, because the larvae grow there",
+    "The person, because the adult worm reproduces there",
+    "Both hosts equally, since the worm needs each of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the adult worm. Wherever it reproduces, that host is the definitive one.",
+    "options": [
+     "A pasture is not a host. No stage of the worm lives inside it.",
+     "Larval growth without sexual reproduction makes a host the intermediate one.",
+     "Right: the definitive host is where the parasite becomes an adult and reproduces sexually.",
+     "The worm does need both, but the two have different names for a reason."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-6",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measures would break this cycle? Pick the ones supported by the steps in the table. Select all that apply.",
+   "stimulus": "helminths-s2",
+   "options": [
+    "Cooking beef until the center is hot enough to kill the larvae",
+    "Keeping untreated sewage off the pasture",
+    "Treating the cattle for tapeworm so that they stop passing eggs",
+    "Spraying the pasture to kill the flies around the cattle"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A cycle with several steps gives you several places to cut it, and the cheapest cut usually wins.",
+    "options": [
+     "Right: that cuts the step where a person takes in a larva.",
+     "Right: that cuts the step where cattle meet the eggs.",
+     "Cattle do not carry the adult worm here, so they pass no eggs of it.",
+     "No fly appears anywhere in this cycle, so spraying changes none of the steps."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-7",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A region treats everyone for this worm each year but changes nothing about sewage or cooking. What do you expect over several years?",
+   "stimulus": "helminths-s2",
+   "options": [
+    "The worm disappears from the region within two years",
+    "Egg counts rise steadily between rounds and end higher each year",
+    "Cattle stop carrying larvae in their muscle once the people have been treated once",
+    "Counts drop after a round and climb back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treatment lowers the burden. Water, sewage and food handling are what close the cycle.",
+    "options": [
+     "Each round only clears the adults present at the time.",
+     "Treatment does pull the counts down, so they do not simply climb.",
+     "Larvae already in cattle stay there, and new eggs reach the pasture after each round.",
+     "Right: with the route intact, people are infected again, so treatment holds the burden down without ending it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-8",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another worm uses a freshwater snail as its intermediate host, and its larvae leave the snail and bore through the skin of people standing in the water. Which control measure follows most directly?",
+   "stimulus": "helminths-s2",
+   "options": [
+    "Reduce contact with the infested water, and control the snails in it",
+    "Ask people to boil drinking water from the stream",
+    "Cook fish from the stream thoroughly before eating it",
+    "Screen windows to keep out the insects that carry the larvae"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the control measure to the step in the cycle that it blocks.",
+    "options": [
+     "Right: both steps attack the part of the cycle that happens outside a person.",
+     "That helps with other infections, though these larvae enter through the skin rather than the mouth.",
+     "The route here is through skin in the water, not through food.",
+     "No insect carries this worm. The snail is the host in between."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-9",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the daily-contact group has eggs in the stool?",
+   "stimulus": "helminths-s3",
+   "why": {
+    "correct": "$\\frac{96}{150} \\times 100 = 64\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      96,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        96,
+        400
+       ]
+      },
+      "why": "You divided by everyone tested. The question asks within the daily-contact group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-10",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times more likely a daily-contact person is to be infected than someone with rare contact, then give the number.",
+   "stimulus": "helminths-s3",
+   "why": {
+    "correct": "The shares are $\\frac{96}{150} = 0.64$ and $\\frac{6}{100} = 0.06$, and $\\frac{0.64}{0.06} = 10.7$ times."
+   },
+   "setup": {
+    "answer": "(96 / 150) / (6 / 100)",
+    "mistakes": [
+     {
+      "expr": "(96 / 150) / (6 / 150)",
+      "why": "You used 150 people for both groups. The rare-contact group had 100 people in it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         96,
+         150
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         6,
+         100
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "mbi-helminths-11",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percentage of all the infected people in the survey come from the daily-contact group?",
+   "stimulus": "helminths-s3",
+   "why": {
+    "correct": "There are $96 + 30 + 6 = 132$ infected people, and $\\frac{96}{132} \\times 100 = 72.7\\%$ of them are in the daily-contact group."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      96,
+      {
+       "fn": "add",
+       "args": [
+        96,
+        30,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        96,
+        400
+       ]
+      },
+      "why": "That is the share of everyone tested. The question asks for a share of the infected people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-12",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Six people with rare water contact are infected. Which explanation fits the biology of this worm best?",
+   "stimulus": "helminths-s3",
+   "options": [
+    "They caught it from someone in their household who is infected",
+    "Their water contact was rarer, not absent, and a short exposure can be enough",
+    "They drank stream water, which is the main route for this worm",
+    "The laboratory confused these eggs with another worm's eggs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A group labeled rarely is not a group with zero exposure.",
+    "options": [
+     "This worm does not pass from person to person. It has to go through the snail stage.",
+     "Right: larvae enter through skin in minutes, so even occasional contact carries risk.",
+     "The route here is through the skin, not the mouth.",
+     "Possible in principle, but six cases in a group with some contact needs no such explanation."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-13",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a microbiology laboratory deal with helminths at all, when a worm is not a microbe?",
+   "options": [
+    "Worms are single-celled, like the other organisms in this chapter",
+    "Worms are classed as very large bacteria by most laboratories",
+    "Worms are grown on the same kind of plate that bacteria are grown on",
+    "The stages identified are microscopic eggs and larvae"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An adult worm can be 20 cm long. What arrives in the sample pot is an egg 60 micrometers across.",
+    "options": [
+     "Helminths are many-celled animals.",
+     "They are animals, and no laboratory classes them with bacteria.",
+     "Worms are not grown on plates at all.",
+     "Right: the diagnosis is made at the microscope, which is where this work belongs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-14",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A single female roundworm of one common species can release on the order of 200,000 eggs a day. What does that number help explain?",
+   "options": [
+    "Why one infected person usually carries thousands of adult worms",
+    "Why the eggs hatch within minutes of leaving the body",
+    "Why egg counts in stool are high enough to measure",
+    "Why the worms reach their full length so quickly inside the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Huge egg numbers are what make a smear of stool a usable test.",
+    "options": [
+     "The egg output is per worm, and most people carry only a few.",
+     "Output says nothing about how quickly an egg develops.",
+     "Right: a handful of worms can put tens of thousands of eggs into every gram of stool.",
+     "Growth rate and egg output are different things."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-15",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does an egg count stand in for the worm burden rather than measuring it?",
+   "options": [
+    "The adults cannot be counted in a living patient, but their eggs can",
+    "Eggs are easier to kill with medicine than adult worms are",
+    "Worm burden is measured in grams, while eggs are counted as numbers",
+    "Eggs are counted by machine, while the worms themselves would have to be counted by hand"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every indirect measure has a weak spot. Near zero, this one stops being informative.",
+    "options": [
+     "Right: the count is an indirect measure, and that is the point of it.",
+     "Ease of killing has nothing to do with what the count measures.",
+     "Worm burden means the number of adults, not their weight.",
+     "Egg counts are read under a microscope by a person."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-16",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which features of helminths follow from the fact that they are many-celled animals rather than microbes? Select all that apply.",
+   "options": [
+    "They can be grown on a plate as a pure culture for identification",
+    "They have organs, including a reproductive system that pours out eggs",
+    "Drugs that work against them target animal tissue, which is closer to our own than a bacterium is",
+    "They multiply inside the gut, so one swallowed egg becomes a heavy infection"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Treating a parasite that is an animal is a harder problem than treating a bacterium, for the same reason that treating a fungus is.",
+    "options": [
+     "Growing them needs hosts, which is one reason identification is done on eggs.",
+     "Right: that is animal anatomy, and the egg output is what a laboratory counts.",
+     "Right: the gap between parasite and patient is narrower, so the choice of drug matters more.",
+     "For most of these worms the number of adults depends on how many larvae were taken in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-17",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child has a light infection with no symptoms. Why do programs treat whole schools rather than only children who feel unwell?",
+   "options": [
+    "Children without symptoms carry a different, more dangerous worm",
+    "Light infections still shed eggs and can grow heavier",
+    "The medicine works in children who have no symptoms yet and not in the others",
+    "Symptoms appear before the eggs do, so symptoms are the earlier sign"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most people infected with these worms feel nothing. The burden sits in the group, not only in the patients who come in.",
+    "options": [
+     "It is usually the same worm, carried in smaller numbers.",
+     "Right: treating everyone lowers both the individual burden and what reaches the soil.",
+     "The medicine works whether or not there are symptoms.",
+     "Eggs appear once the worms are mature, often before anything is felt."
+    ]
+   }
+  },
+  {
+   "id": "mbi-helminths-18",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A worm matures in people and spends its larval stage in cattle. Complete the summary.",
+   "why": {
+    "correct": "Name the host where the adult lives, then the one where the larva lives, then the step cooking blocks."
+   },
+   "specific": {
+    "frame": "The person is the ___ host and the cattle are the ___ host. Cooking beef properly cuts the cycle at the step where ___.",
+    "slots": {
+     "a": {
+      "label": "Human role",
+      "options": [
+       "definitive",
+       "intermediate",
+       "accidental"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The adult worm reproduces in the person, which makes that host definitive.",
+       "2": "An accidental host is one outside the usual cycle."
+      }
+     },
+     "b": {
+      "label": "Cattle role",
+      "options": [
+       "intermediate",
+       "definitive",
+       "accidental"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No adult worm reproduces in the cattle here.",
+       "2": "An accidental host is one outside the usual cycle, which cattle are not here."
+      }
+     },
+     "c": {
+      "label": "Where cooking cuts",
+      "options": [
+       "a person takes in a larva from the meat",
+       "eggs reach the pasture",
+       "the adult worm sheds eggs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cooking happens in a kitchen, long after the pasture step.",
+       "2": "Cooking does not reach the adult worm, which is inside a person."
+      }
+     }
+    },
+    "model": "The person is the definitive host and the cattle are the intermediate host. Cooking beef cuts the cycle where a person takes in a larva from the meat."
+   }
+  },
+  {
+   "id": "mbi-helminths-19",
+   "unit": "eukaryotic-microbes",
+   "topic": "helminths",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a larva, in the life cycle of a worm?",
+   "options": [
+    "An immature stage between the egg and the adult",
+    "A resting stage with a thick wall, like a protozoan cyst",
+    "The stage that reproduces sexually in the definitive host",
+    "A cluster of eggs held together inside the female worm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many control measures aim at the larva, because that is the stage in the water, the soil or the meat.",
+    "options": [
+     "Right: the stage that often does the moving between hosts or through tissue.",
+     "A cyst is a protozoan stage. A larva is a young worm.",
+     "That is the adult worm.",
+     "Eggs are eggs. A larva has already hatched from one."
+    ]
+   }
+  }
+ ]
+}
