@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "secondary-structure-s1": {
+   "kind": "quantitative",
+   "title": "Measuring helices and strands",
+   "text": "Use these average sizes.",
+   "source": "Standard values from crystal structures, rounded",
+   "table": {
+    "caption": "Average sizes of two regular shapes",
+    "cols": [
+     "Shape",
+     "Length along the axis for each residue (Å)",
+     "Residues in each turn"
+    ],
+    "rows": [
+     [
+      "α helix",
+      "1.5",
+      "3.6"
+     ],
+     [
+      "β strand (antiparallel)",
+      "3.5",
+      "none"
+     ]
+    ]
+   }
+  },
+  "secondary-structure-s2": {
+   "kind": "quantitative",
+   "title": "How well does each residue fit a helix?",
+   "text": "Alanine is set to zero. A higher number means that a helix with that residue is less stable.",
+   "source": "Pace and Scholtz, Biophysical Journal, 1998, converted from kcal/mol",
+   "table": {
+    "caption": "Helix propensity at a position facing water",
+    "cols": [
+     "Residue",
+     "Cost in a helix (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Alanine",
+      "0"
+     ],
+     [
+      "Leucine",
+      "0.9"
+     ],
+     [
+      "Lysine",
+      "1.1"
+     ],
+     [
+      "Serine",
+      "2.1"
+     ],
+     [
+      "Valine",
+      "2.6"
+     ],
+     [
+      "Glycine",
+      "4.2"
+     ]
+    ]
+   }
+  },
+  "secondary-structure-s3": {
+   "kind": "quantitative",
+   "title": "Where are the oily residues?",
+   "text": "Three stretches of protein are taken from different places. The table gives the positions of their oily residues. All of the other residues are polar or charged.",
+   "invented": true,
+   "table": {
+    "caption": "Patterns of oily residues (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "Length",
+     "Oily positions"
+    ],
+    "rows": [
+     [
+      "A",
+      "15",
+      "1, 4, 5, 8, 11, 12, 15"
+     ],
+     [
+      "B",
+      "9",
+      "1, 3, 5, 7, 9"
+     ],
+     [
+      "C",
+      "21",
+      "1 to 21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-secondary-structure-1",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds an α helix together?",
+   "options": [
+    "Hydrogen bonds between backbone groups",
+    "Hydrogen bonds between side chains",
+    "Disulfide bonds between turns of the helix",
+    "Peptide bonds from one turn to the next"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Secondary structure is a matter of the backbone, so many different sequences can form it.",
+    "options": [
+     "Right: each C=O pairs with the N–H four residues later.",
+     "The side chains stick out from the helix. They can help or hurt, but they do not make it.",
+     "A helix needs no cysteine at all.",
+     "Peptide bonds run along the chain. They do not link one turn to the next."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-2",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is an α helix of 26 residues, in Å?",
+   "stimulus": "secondary-structure-s1",
+   "why": {
+    "correct": "$26 \\times 1.5 = 39$ Å."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      26,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "Å",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26,
+        3.5
+       ]
+      },
+      "why": "That is the length of a β strand of 26 residues."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26,
+        3.6
+       ]
+      },
+      "why": "3.6 is the number of residues in a turn, not a length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-3",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The oily core of a cell membrane is about 30 Å thick. Write the setup for the number of residues a straight α helix needs to cross it. Then give the number.",
+   "stimulus": "secondary-structure-s1",
+   "why": {
+    "correct": "$\\frac{30}{1.5} = 20$ residues."
+   },
+   "setup": {
+    "answer": "30/1.5",
+    "mistakes": [
+     {
+      "expr": "30/3.6",
+      "why": "3.6 is the number of residues in a turn. Divide by the length for each residue."
+     },
+     {
+      "expr": "30*1.5",
+      "why": "Divide the distance by the length that each residue covers."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30,
+       1.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-secondary-structure-4",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A stretch of 12 residues changes from α helix to β strand. By how many Å does it get longer?",
+   "stimulus": "secondary-structure-s1",
+   "why": {
+    "correct": "The strand is $12 \\times 3.5 = 42$ Å and the helix is $12 \\times 1.5 = 18$ Å. The difference is 24 Å."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "sub",
+       "args": [
+        3.5,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Å",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the length of the strand. Subtract the length of the helix."
+     },
+     {
+      "value": 18,
+      "why": "That is the length of the helix."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-5",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Around a helix, neighbors are 360/3.6 = 100 degrees apart. You look down the axis of a helix. How many degrees apart are residues 3 and 7? Give the smaller angle.",
+   "stimulus": "secondary-structure-s1",
+   "why": {
+    "correct": "They are 4 residues apart: $4 \\times 100 = 400$ degrees. That is one full turn of 360 and another 40. They are on nearly the same side."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        100
+       ]
+      },
+      360
+     ]
+    },
+    "prob": false,
+    "unit": "degrees",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "Take away the full turn of 360 degrees."
+     },
+     {
+      "value": 100,
+      "why": "That is the angle between direct neighbors. These two are 4 apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-6",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two alanines in a helix are both changed to glycine. Predict how much stability the helix loses, in kJ/mol, if the effects add.",
+   "stimulus": "secondary-structure-s2",
+   "why": {
+    "correct": "Each change costs 4.2 kJ/mol: $2 \\times 4.2 = 8.4$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4.2,
+      "why": "That is the cost of one change. There are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-7",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glycine has no side chain that could bump into anything. Why does it fit a helix so poorly?",
+   "stimulus": "secondary-structure-s2",
+   "options": [
+    "It has no backbone group that can form a hydrogen bond",
+    "It is too large to fit in the narrow space inside the helix",
+    "It is so flexible that fixing it in one shape costs a lot",
+    "It carries a charge that pushes on its neighbors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The price of order is lost freedom. Glycine has the most to lose.",
+    "options": [
+     "Its backbone has both an N–H and a C=O, like that of alanine.",
+     "Glycine is the smallest residue, and side chains point outward.",
+     "Right: the free chain can take many shapes, and all of that freedom is lost.",
+     "Glycine has no charge in the middle of a chain."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-8",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Proline is not in the table, because its cost is far higher than that of glycine. What makes it so bad in the middle of a helix?",
+   "stimulus": "secondary-structure-s2",
+   "options": [
+    "Its side chain is so long that it reaches into the next turn",
+    "It has no N–H to give, and its ring bumps into the turn before it",
+    "It is too flexible to be held in the shape of a helix",
+    "Its ring is aromatic and stacks on the backbone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Proline breaks helices in the middle. At the first turn it fits well, because no N–H is needed there.",
+    "options": [
+     "The side chain of proline is short. It loops back to its own nitrogen.",
+     "Right: one hydrogen bond is lost, and the ring crowds the backbone.",
+     "Proline is the stiffest residue, not the most flexible.",
+     "The ring of proline is not aromatic."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-9",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which shape and place fits stretch A best?",
+   "stimulus": "secondary-structure-s3",
+   "options": [
+    "A β strand with one side facing water and one the core",
+    "An α helix that crosses the oily core of a membrane",
+    "A β turn on the surface of the protein",
+    "An α helix with one side facing the oily core"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Steps of 3 or 4: a helix with an oily side.",
+    "options": [
+     "In a strand, every second residue faces the same way. The steps here are 3 and 4.",
+     "Such a helix needs oily residues all around, not on one side.",
+     "A turn has 4 residues, and this stretch has 15.",
+     "Right: steps of 3 and 4 match 3.6 residues in a turn, so the oily residues line up on one side."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-10",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which shape fits stretch B best?",
+   "stimulus": "secondary-structure-s3",
+   "options": [
+    "A β strand with one side facing the oily core",
+    "An α helix with one side that faces the oily core",
+    "An α helix that crosses a membrane",
+    "Two β turns, one after the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steps of 2: a strand with an oily side.",
+    "options": [
+     "Right: side chains in a strand point to alternate sides, so every second one faces the core.",
+     "Positions 1, 3 and 5 are at 0, 200 and 40 degrees around a helix, which is not one side.",
+     "Nine residues make a helix 14 Å long, which is too short, and half are polar.",
+     "Turns are usually rich in glycine, proline and polar residues."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-11",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would you expect to find stretch C?",
+   "stimulus": "secondary-structure-s3",
+   "options": [
+    "On the surface of a protein in the cytosol",
+    "Across a cell membrane, as an α helix",
+    "In a watery cleft of an enzyme, beside its substrate",
+    "In a turn that joins two strands"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About 20 oily residues in a row is the mark of a helix that crosses a membrane.",
+    "options": [
+     "Twenty-one oily residues in water would be very unfavorable.",
+     "Right: 21 residues are about 32 Å long, enough to cross the oily core, and all sides are oily.",
+     "A cleft that binds molecules from water has polar residues too.",
+     "Turns are short and mostly polar."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-12",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a perfect α helix of 18 residues, how many C=O groups have an N–H partner four residues later within the helix?",
+   "why": {
+    "correct": "The C=O of residue 1 pairs with the N–H of residue 5, and the last pair is 14 with 18. That makes 14 hydrogen bonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "The last four C=O groups have no residue four places later."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        3.6
+       ]
+      },
+      "why": "That is the number of turns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-13",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two ways of building a β sheet.",
+   "why": {
+    "correct": "Think of a hairpin: down one side, a sharp turn, and back up the other."
+   },
+   "specific": {
+    "frame": "In ___ sheet, neighboring strands run in opposite directions. Its hydrogen bonds are ___. The chain can go from one strand to the next with ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "an antiparallel",
+       "a parallel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a parallel sheet, neighboring strands run the same way."
+      }
+     },
+     "b": {
+      "label": "Hydrogen bonds",
+      "options": [
+       "nearly straight",
+       "slanted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the picture in a parallel sheet."
+      }
+     },
+     "c": {
+      "label": "Connection",
+      "options": [
+       "a tight turn",
+       "a long crossover"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is needed between parallel strands, to get back to the starting end."
+      }
+     }
+    },
+    "model": "In an antiparallel sheet, neighboring strands run in opposite directions. Its hydrogen bonds are nearly straight. The chain can go from one strand to the next with a tight turn."
+   }
+  },
+  {
+   "id": "bch-secondary-structure-14",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A helix in water has glutamates at positions 5 and 12. You may place a lysine to steady it through an ionic interaction with the glutamate at 5. Which position is best?",
+   "options": [
+    "Position 6",
+    "Position 7",
+    "Position 9",
+    "Position 14"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Residues 3 or 4 apart are neighbors on the surface of a helix.",
+    "options": [
+     "Direct neighbors point 100 degrees apart, so the charges are not close.",
+     "Two places on is 200 degrees around, nearly the opposite side.",
+     "Right: four places on is only 40 degrees around and one turn up, so the side chains are close.",
+     "Nine places on is 14 Å along the helix, too far to reach."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-15",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about β turns are right? Select all that apply.",
+   "options": [
+    "They often sit on the surface of a protein",
+    "They are found just in membrane proteins",
+    "Glycine is common in them, because it can take shapes that others cannot",
+    "They need about 20 residues to reverse the direction of the chain"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Four residues, one sharp bend, often with proline second and glycine third.",
+    "options": [
+     "Right: the backbone groups in the middle of the turn have no partners there, except water.",
+     "Not right: they are common in proteins of every kind that fold up tightly.",
+     "Right: with only a hydrogen as its side chain it fits where others bump.",
+     "Not right: four residues are enough."
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-16",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a β sheet, neighboring strands are about 4.8 Å apart. How far is it from the first strand to the last in a flat sheet of 6 strands, in Å?",
+   "why": {
+    "correct": "Six strands have 5 gaps between them: $5 \\times 4.8 = 24$ Å."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      4.8
+     ]
+    },
+    "prob": false,
+    "unit": "Å",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        4.8
+       ]
+      },
+      "why": "Count the gaps, not the strands. Six strands have five gaps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-secondary-structure-17",
+   "unit": "protein-structure",
+   "topic": "secondary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tighter kind of helix is often found in short pieces. It has 3.0 residues in each turn, and each residue adds 2.0 Å. By how many Å is one of its turns taller than a turn of an α helix?",
+   "why": {
+    "correct": "One turn is $3.0 \\times 2.0 = 6.0$ Å, and a turn of an α helix is $3.6 \\times 1.5 = 5.4$ Å. The difference is 0.6 Å."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.0,
+        2.0
+       ]
+      },
+      5.4
+     ]
+    },
+    "prob": false,
+    "unit": "Å",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6.0,
+      "why": "That is the height of the turn. Subtract the 5.4 Å of an α helix."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the difference for each residue. The question asks about a whole turn."
+     }
+    ]
+   }
+  }
+ ]
+}
