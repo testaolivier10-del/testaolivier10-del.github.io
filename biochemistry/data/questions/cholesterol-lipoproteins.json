@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "cholesterol-lipoproteins-s1": {
+   "kind": "quantitative",
+   "title": "Four particles from one blood sample",
+   "text": "Spinning blood plasma at high speed sorts its lipoproteins by density. Cholesterol here includes cholesterol esters.",
+   "invented": true,
+   "table": {
+    "caption": "Make-up of each particle, by mass (invented data for practice)",
+    "cols": [
+     "Particle",
+     "Density (g/mL)",
+     "Triacylglycerol (%)",
+     "Cholesterol (%)",
+     "Phospholipid (%)",
+     "Protein (%)"
+    ],
+    "rows": [
+     [
+      "W",
+      "0.94",
+      "86",
+      "5",
+      "7",
+      "2"
+     ],
+     [
+      "X",
+      "1.00",
+      "54",
+      "20",
+      "18",
+      "8"
+     ],
+     [
+      "Y",
+      "1.04",
+      "8",
+      "47",
+      "22",
+      "23"
+     ],
+     [
+      "Z",
+      "1.12",
+      "5",
+      "20",
+      "26",
+      "49"
+     ]
+    ]
+   }
+  },
+  "cholesterol-lipoproteins-s2": {
+   "kind": "quantitative",
+   "title": "Blood lipids of three adults",
+   "text": "Many reports estimate LDL cholesterol from the other values: LDL = total − HDL − triacylglycerol/5, all in mg/dL after fasting. The rule fails when triacylglycerol is above about 400.",
+   "invented": true,
+   "table": {
+    "caption": "Fasting values, mg/dL (invented data for practice)",
+    "cols": [
+     "Person",
+     "Total cholesterol",
+     "HDL cholesterol",
+     "Triacylglycerol"
+    ],
+    "rows": [
+     [
+      "P",
+      "212",
+      "48",
+      "120"
+     ],
+     [
+      "Q",
+      "338",
+      "44",
+      "110"
+     ],
+     [
+      "R",
+      "190",
+      "62",
+      "90"
+     ]
+    ]
+   }
+  },
+  "cholesterol-lipoproteins-s3": {
+   "kind": "quantitative",
+   "title": "Four lines of liver cells",
+   "text": "Labeled LDL is added. Binding is measured in the cold, when nothing moves into the cell. Uptake is measured when the cells are warm. Reductase activity is measured after a day with LDL.",
+   "invented": true,
+   "table": {
+    "caption": "Results, as percent of the highest or of line 1 (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "LDL bound at the surface (%)",
+     "LDL taken in (%)",
+     "HMG-CoA reductase activity (%)"
+    ],
+    "rows": [
+     [
+      "1 (unaffected)",
+      "100",
+      "100",
+      "10"
+     ],
+     [
+      "2",
+      "4",
+      "3",
+      "98"
+     ],
+     [
+      "3",
+      "102",
+      "5",
+      "96"
+     ],
+     [
+      "4",
+      "35",
+      "36",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-cholesterol-lipoproteins-1",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which particle is LDL?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "options": [
+    "Particle W",
+    "Particle X",
+    "Particle Y",
+    "Particle Z"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "LDL is VLDL that has given up its triacylglycerol. Cholesterol is what remains.",
+    "options": [
+     "This is almost all triacylglycerol, as in a chylomicron.",
+     "This is rich in triacylglycerol, as in VLDL.",
+     "Right: nearly half of it is cholesterol, and little triacylglycerol is left.",
+     "Half of this is protein, as in HDL."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-2",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does density rise from W to Z?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "options": [
+    "The particles get larger",
+    "The share of protein goes up and the share of fat goes down",
+    "Cholesterol goes up at each step",
+    "Phospholipid is the heaviest part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The names say it: very low, low and high <i>density</i> lipoprotein.",
+    "options": [
+     "They get smaller in this order.",
+     "Right: protein is denser than water, and fat is less dense.",
+     "It is highest in Y and lower again in Z.",
+     "Protein is denser. The phospholipid share also changes much less."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-3",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person has 2.5 g of particle Y in each liter of plasma. How much cholesterol does it carry, in g/L?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "why": {
+    "correct": "47% of the mass is cholesterol: $2.5 \\times 0.47 = 1.2$ g/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5,
+      0.47
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5,
+        0.2
+       ]
+      },
+      "why": "That uses the share in particle X or Z. For Y it is 47%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-4",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A liver cannot attach fat to newly made apoB-100. Which particle falls first in the blood, and what builds up in the liver?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "options": [
+    "X falls, and fat builds up in the liver",
+    "W falls, and triacylglycerol builds up in the liver",
+    "Z falls, and protein builds up in the liver",
+    "Y falls, and glycogen builds up in the liver"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fat that cannot leave stays behind.",
+    "options": [
+     "Right: VLDL is how the liver exports fat. Y falls later, because it is made from X.",
+     "W is made by the intestine, with a shorter form of the protein.",
+     "HDL uses other proteins, not apoB-100.",
+     "LDL is made from VLDL in blood, and glycogen is not part of this path."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-5",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the LDL cholesterol of person P, in mg/dL.",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "why": {
+    "correct": "$212 - 48 - \\frac{120}{5} = 140$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        212,
+        48
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        120,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        212,
+        48
+       ]
+      },
+      "why": "Take away the cholesterol in VLDL too, which is estimated as triacylglycerol divided by 5."
+     },
+     {
+      "value": 44,
+      "why": "Divide the triacylglycerol by 5 before you take it away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-6",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person Q is 24, eats a varied diet, and has a parent with the same results. What fits best?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "options": [
+    "Too little lipoprotein lipase, so chylomicrons stay in the blood",
+    "Too much HDL, which carries most of the cholesterol",
+    "Fatty acids from fat cells are counted as cholesterol",
+    "Too few working LDL receptors, so LDL stays in the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This pattern is typical of familial hypercholesterolemia, which affects about 1 person in 250 to 300.",
+    "options": [
+     "Then triacylglycerol would be very high. It is 110.",
+     "HDL holds 44 of the 338 mg/dL.",
+     "The test measures cholesterol, not fatty acids.",
+     "Right: the estimate for LDL is 272 mg/dL, with normal triacylglycerol, and it runs in the family."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-7",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A statin lowers the LDL cholesterol of person P by 45%. What is the new value, in mg/dL?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "why": {
+    "correct": "If 45% is removed, 55% stays: $140 \\times 0.55 = 77$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          212,
+          48
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          120,
+          5
+         ]
+        }
+       ]
+      },
+      0.55
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the amount removed. The question asks what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-8",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why would the same statin help much less in a person who has no working LDL receptors at all?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "options": [
+    "Most of its effect comes from making more receptors",
+    "A statin has to bind to LDL receptors to enter the liver",
+    "The liver of such a person makes no cholesterol to block",
+    "The reductase of such a person has a different active site"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A statin lowers blood LDL mainly by raising uptake, not by lowering output.",
+    "options": [
+     "Right: with less cholesterol inside, liver cells put out more LDL receptors. Here they would not work.",
+     "Statins enter liver cells through other transporters.",
+     "These cells make a lot, because no cholesterol arrives with LDL.",
+     "The problem is in the receptor gene, not in the enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-9",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest explanation for line 2?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "options": [
+    "The receptor binds LDL but stays outside",
+    "No working receptor is at the surface",
+    "The cells have no HMG-CoA reductase",
+    "LDL is destroyed before it can bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the steps in order: bind first, then take in, then respond.",
+    "options": [
+     "Then binding would be close to 100%.",
+     "Right: LDL hardly binds, so hardly any comes in.",
+     "Its activity is high here.",
+     "The other lines bind the same LDL well."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-10",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is most likely wrong with the receptor in line 3?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "options": [
+    "The part that binds LDL, outside the cell",
+    "The amount made by the cell",
+    "The tail that gathers it into pits",
+    "The part that is broken down by statins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tail inside the cell connects the receptor to the machinery that brings pieces of membrane in.",
+    "options": [
+     "Binding is normal.",
+     "With too few receptors, binding would be low.",
+     "Right: LDL binds, but the receptor is not pulled in.",
+     "Statins act on the reductase, not on the receptor protein."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-11",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Line 4 has a normal receptor gene. It makes too much PCSK9, a protein that sends receptors to be broken down. What would an antibody against PCSK9 do?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "options": [
+    "Lower both binding and uptake",
+    "Raise binding but leave uptake as it is",
+    "Raise reductase activity and lower uptake",
+    "Raise binding and uptake, and lower reductase activity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such antibodies are used as drugs to lower LDL.",
+    "options": [
+     "That is what PCSK9 itself does.",
+     "The receptors work, so uptake rises with binding.",
+     "More LDL comes in, which lowers the reductase.",
+     "Right: more receptors survive, more LDL enters, and the cell makes less of its own."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-12",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Squalene is built from 6 five-carbon units, and each unit comes from one mevalonate. How many acetyl-CoA are needed?",
+   "why": {
+    "correct": "Each mevalonate takes 3 acetyl-CoA. $6 \\times 3 = 18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Squalene has 30 carbons, but carbon is lost as CO2 on the way. Count 3 acetyl-CoA for each mevalonate."
+     },
+     {
+      "value": 12,
+      "why": "HMG-CoA is made from 3 acetyl-CoA, not 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-13",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many carbons leave as CO<sub>2</sub> between those acetyl-CoA and squalene, which has 30 carbons?",
+   "why": {
+    "correct": "18 acetyl-CoA bring 36 carbons. $36 - 30 = 6$, one for each mevalonate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        18,
+        2
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the loss as far as cholesterol, which has 27 carbons. The question stops at squalene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-14",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the stages of cholesterol synthesis in order.",
+   "options": [
+    "Acetyl-CoA",
+    "HMG-CoA",
+    "Mevalonate",
+    "Five-carbon units with PP<sub>i</sub>",
+    "Squalene, 30 carbons",
+    "Cholesterol, 27 carbons"
+   ],
+   "why": {
+    "correct": "Two-carbon units make a six-carbon one, which loses a carbon to give five. Six of those make squalene, which is folded into rings and trimmed."
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-15",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A resin in the intestine binds bile salts so that they leave the body. Why does LDL in the blood fall?",
+   "options": [
+    "The resin pulls LDL out of the blood into the intestine",
+    "The liver uses cholesterol to make new bile salts",
+    "Without bile salts the body stops making cholesterol",
+    "Bile salts are the main fat in LDL"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bile salts are made from cholesterol. Losing them opens a way out for it.",
+    "options": [
+     "The resin stays in the intestine and does not touch LDL.",
+     "Right: with less cholesterol inside, liver cells make more LDL receptors and take up more LDL.",
+     "The liver makes more, not less.",
+     "LDL carries cholesterol esters, not bile salts."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-16",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of HDL?",
+   "options": [
+    "Picking up cholesterol from tissues",
+    "Carrying fat from a meal to fat cells",
+    "Carrying the liver's triacylglycerol to muscle",
+    "Carrying fatty acids from fat cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tissues cannot break the rings of cholesterol down. It has to go back to the liver to leave the body.",
+    "options": [
+     "Right: it helps to bring cholesterol back to the liver.",
+     "That is what chylomicrons do.",
+     "VLDL does that.",
+     "Albumin does that."
+    ]
+   }
+  },
+  {
+   "id": "bch-cholesterol-lipoproteins-17",
+   "unit": "lipid-metabolism",
+   "topic": "cholesterol-lipoproteins",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell has plenty of cholesterol. Which changes follow? Select all that apply.",
+   "options": [
+    "Less SREBP reaches the nucleus",
+    "More LDL receptors are made",
+    "HMG-CoA reductase is broken down faster",
+    "More mevalonate is made"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "High cholesterol shuts both supply lines: making it and taking it in.",
+    "options": [
+     "Right: it stays in the endoplasmic reticulum when cholesterol is high.",
+     "Not right: the receptor gene needs SREBP, so fewer are made.",
+     "Right: sterols mark the enzyme for destruction.",
+     "Not right: with less reductase, there is less mevalonate."
+    ]
+   }
+  }
+ ]
+}

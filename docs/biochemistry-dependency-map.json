@@ -3844,6 +3844,109 @@
    ]
   },
   {
+   "id": "phospholipid",
+   "term": "phospholipid",
+   "aliases": [
+    "phospholipids"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "fatty-acid"
+   ]
+  },
+  {
+   "id": "glycerophospholipid",
+   "term": "glycerophospholipid",
+   "aliases": [
+    "glycerophospholipids",
+    "phosphatidylcholine",
+    "phosphatidylserine",
+    "phosphatidylethanolamine"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "phospholipid"
+   ]
+  },
+  {
+   "id": "head-group",
+   "term": "head group",
+   "aliases": [
+    "head groups"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "phospholipid"
+   ]
+  },
+  {
+   "id": "sphingolipid",
+   "term": "sphingolipid",
+   "aliases": [
+    "sphingolipids",
+    "sphingosine"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "fatty-acid"
+   ]
+  },
+  {
+   "id": "ceramide",
+   "term": "ceramide",
+   "aliases": [
+    "ceramides"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "sphingolipid"
+   ]
+  },
+  {
+   "id": "sphingomyelin",
+   "term": "sphingomyelin",
+   "aliases": [],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "ceramide"
+   ]
+  },
+  {
+   "id": "glycolipid",
+   "term": "glycolipid",
+   "aliases": [
+    "glycolipids",
+    "glycosphingolipid",
+    "glycosphingolipids",
+    "ganglioside",
+    "gangliosides"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "ceramide"
+   ]
+  },
+  {
+   "id": "sterol",
+   "term": "sterol",
+   "aliases": [
+    "sterols"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": []
+  },
+  {
+   "id": "phospholipase",
+   "term": "phospholipase",
+   "aliases": [
+    "phospholipases"
+   ],
+   "taughtIn": "membrane-lipids",
+   "dependsOn": [
+    "phospholipid"
+   ]
+  },
+  {
    "id": "signal-transduction",
    "term": "signal transduction",
    "aliases": [],
@@ -4340,6 +4443,77 @@
    "taughtIn": "biological-redox",
    "dependsOn": [
     "reduction-potential"
+   ]
+  },
+  {
+   "id": "catabolism",
+   "term": "catabolism",
+   "aliases": [
+    "catabolic"
+   ],
+   "taughtIn": "metabolic-control",
+   "dependsOn": []
+  },
+  {
+   "id": "anabolism",
+   "term": "anabolism",
+   "aliases": [
+    "anabolic"
+   ],
+   "taughtIn": "metabolic-control",
+   "dependsOn": []
+  },
+  {
+   "id": "metabolic-flux",
+   "term": "flux",
+   "aliases": [
+    "fluxes"
+   ],
+   "taughtIn": "metabolic-control",
+   "dependsOn": [
+    "far-from-equilibrium"
+   ]
+  },
+  {
+   "id": "committed-step",
+   "term": "committed step",
+   "aliases": [
+    "committed steps"
+   ],
+   "taughtIn": "metabolic-control",
+   "dependsOn": [
+    "metabolic-flux"
+   ]
+  },
+  {
+   "id": "feedback-inhibition",
+   "term": "feedback inhibition",
+   "aliases": [],
+   "taughtIn": "metabolic-control",
+   "dependsOn": [
+    "committed-step"
+   ]
+  },
+  {
+   "id": "substrate-cycle",
+   "term": "substrate cycle",
+   "aliases": [
+    "substrate cycles",
+    "futile cycle",
+    "futile cycles"
+   ],
+   "taughtIn": "metabolic-control",
+   "dependsOn": [
+    "metabolic-flux"
+   ]
+  },
+  {
+   "id": "energy-charge",
+   "term": "energy charge",
+   "aliases": [],
+   "taughtIn": "metabolic-control",
+   "dependsOn": [
+    "phosphoanhydride"
    ]
   },
   {
@@ -5592,6 +5766,87 @@
    "taughtIn": "fatty-acid-regulation",
    "dependsOn": [
     "beta-oxidation"
+   ]
+  },
+  {
+   "id": "hmg-coa-reductase",
+   "term": "HMG-CoA reductase",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "hmg-coa"
+   ]
+  },
+  {
+   "id": "mevalonate",
+   "term": "mevalonate",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "hmg-coa-reductase"
+   ]
+  },
+  {
+   "id": "statin",
+   "term": "statin",
+   "aliases": [
+    "statins"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "hmg-coa-reductase"
+   ]
+  },
+  {
+   "id": "apolipoprotein",
+   "term": "apolipoprotein",
+   "aliases": [
+    "apolipoproteins",
+    "apoB",
+    "apoB-100",
+    "apoB-48"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "lipoprotein"
+   ]
+  },
+  {
+   "id": "vldl",
+   "term": "VLDL",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "lipoprotein"
+   ]
+  },
+  {
+   "id": "ldl",
+   "term": "LDL",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "vldl"
+   ]
+  },
+  {
+   "id": "hdl",
+   "term": "HDL",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "lipoprotein"
+   ]
+  },
+  {
+   "id": "ldl-receptor",
+   "term": "LDL receptor",
+   "aliases": [
+    "LDL receptors"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "ldl"
    ]
   }
  ],
