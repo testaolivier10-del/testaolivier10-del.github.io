@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "gpcr-signaling-s1": {
+   "kind": "quantitative",
+   "title": "Four faulty cell lines",
+   "text": "Cyclic AMP is measured in normal cells and in four mutant lines after different treatments. Cholera toxin keeps the α part of G<sub>s</sub> from splitting GTP. Forskolin acts on adenylyl cyclase itself.",
+   "invented": true,
+   "table": {
+    "caption": "Cyclic AMP (pmol per mg of protein) (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Nothing",
+     "Hormone",
+     "Cholera toxin",
+     "Forskolin"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "10",
+      "240",
+      "260",
+      "300"
+     ],
+     [
+      "Line 1",
+      "11",
+      "12",
+      "255",
+      "290"
+     ],
+     [
+      "Line 2",
+      "9",
+      "10",
+      "11",
+      "75"
+     ],
+     [
+      "Line 3",
+      "2",
+      "2",
+      "3",
+      "3"
+     ],
+     [
+      "Line 4",
+      "215",
+      "250",
+      "255",
+      "310"
+     ]
+    ]
+   }
+  },
+  "gpcr-signaling-s2": {
+   "kind": "quantitative",
+   "title": "A hormone that says less",
+   "text": "Pertussis toxin keeps G<sub>i</sub> from being activated by receptors. Cells are treated with forskolin to raise cyclic AMP, and then with hormone W.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of hormone W (invented data for practice)",
+    "cols": [
+     "Pretreatment",
+     "Forskolin",
+     "Hormone W",
+     "Cyclic AMP (pmol per mg)"
+    ],
+    "rows": [
+     [
+      "none",
+      "no",
+      "no",
+      "8"
+     ],
+     [
+      "none",
+      "yes",
+      "no",
+      "200"
+     ],
+     [
+      "none",
+      "yes",
+      "yes",
+      "56"
+     ],
+     [
+      "pertussis toxin",
+      "yes",
+      "no",
+      "204"
+     ],
+     [
+      "pertussis toxin",
+      "yes",
+      "yes",
+      "198"
+     ]
+    ]
+   }
+  },
+  "gpcr-signaling-s3": {
+   "kind": "quantitative",
+   "title": "Where does the calcium come from?",
+   "text": "Hormone V acts through G<sub>q</sub>. The free calcium in the cytosol is followed with a dye. At rest it is about 100 nM.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium after each treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Highest calcium (nM)"
+    ],
+    "rows": [
+     [
+      "Hormone V",
+      "810"
+     ],
+     [
+      "Hormone V, no calcium outside the cell",
+      "760"
+     ],
+     [
+      "Hormone V, ER emptied first",
+      "130"
+     ],
+     [
+      "Hormone V, phospholipase C blocked",
+      "105"
+     ],
+     [
+      "IP<sub>3</sub> injected, phospholipase C blocked",
+      "790"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-gpcr-signaling-1",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an active G protein-coupled receptor do to its G protein?",
+   "options": [
+    "It adds a phosphate to the α part of the G protein, which turns it on",
+    "It makes the α part let go of GDP, so that GTP can bind",
+    "It splits the GTP that the α part is holding",
+    "It cuts the G protein into three smaller pieces"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor works like a GEF, the kind of protein that swaps GDP for GTP.",
+    "options": [
+     "That would be a kinase. The receptor has no such activity.",
+     "Right: the receptor opens the pocket, and GTP is plentiful in the cell.",
+     "The α part splits its own GTP, and that turns it off.",
+     "The three parts separate. They are not cut."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-2",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is most likely wrong in line 1?",
+   "stimulus": "gpcr-signaling-s1",
+   "options": [
+    "The receptor does not work",
+    "The α part of G<sub>s</sub> is missing",
+    "Adenylyl cyclase is missing",
+    "The enzyme that breaks down cyclic AMP is overactive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start from the bottom of the path and move up until the answer disappears.",
+    "options": [
+     "Right: everything after the receptor still answers to the toxin and to forskolin.",
+     "Then cholera toxin would have no effect.",
+     "Then neither the toxin nor forskolin would raise cyclic AMP.",
+     "Then all of the treatments would give low values."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-3",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part is most likely missing in line 2?",
+   "stimulus": "gpcr-signaling-s1",
+   "options": [
+    "The receptor",
+    "Adenylyl cyclase",
+    "The α part of G<sub>s</sub>",
+    "The hormone itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Forskolin works less well here than in normal cells, because adenylyl cyclase is most active with forskolin and G<sub>s</sub> together.",
+    "options": [
+     "A missing receptor would leave the response to cholera toxin in place.",
+     "Forskolin still raises cyclic AMP about eightfold, so the enzyme is there.",
+     "Right: neither the hormone nor the toxin works, and forskolin still does.",
+     "The hormone is added by hand, and it is the same in each dish."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-4",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyclic AMP is high in line 4 even with nothing added. Which change explains this best?",
+   "stimulus": "gpcr-signaling-s1",
+   "options": [
+    "A receptor that is unable to bind the hormone",
+    "An adenylyl cyclase that is unable to bind ATP",
+    "A PKA that is unable to bind cyclic AMP",
+    "An α part of G<sub>s</sub> that is unable to split GTP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The untreated mutant looks like a normal cell with the toxin. That comparison gives the answer.",
+    "options": [
+     "Then cyclic AMP would stay low, as in line 1.",
+     "Without its starting material the enzyme would make nothing.",
+     "PKA acts after cyclic AMP has been made.",
+     "Right: once on, it stays on. That is just what cholera toxin does to normal cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-5",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many times does the hormone raise cyclic AMP in normal cells?",
+   "stimulus": "gpcr-signaling-s1",
+   "why": {
+    "correct": "$\\frac{240}{10} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 230,
+      "why": "That is the increase in pmol per mg. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-6",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Membranes of line 2 are mixed with purified, normal G<sub>s</sub>, GTP and ATP. What should happen when the hormone is added?",
+   "stimulus": "gpcr-signaling-s1",
+   "options": [
+    "Nothing, because the receptor of line 2 is damaged as well",
+    "Cyclic AMP rises, because the missing part has been replaced",
+    "Cyclic AMP falls, because G<sub>s</sub> uses up the ATP",
+    "Cyclic AMP rises to the same level with or without the hormone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adding a purified part back is a rescue in a test tube.",
+    "options": [
+     "Nothing in the table says so, and this test would find out.",
+     "Right: receptor and adenylyl cyclase are there and only lacked the link.",
+     "G<sub>s</sub> binds GTP. ATP is used by adenylyl cyclase, to make cyclic AMP.",
+     "Added G<sub>s</sub> still needs an active receptor to load it with GTP."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-7",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does hormone W lower cyclic AMP in cells without the toxin?",
+   "stimulus": "gpcr-signaling-s2",
+   "why": {
+    "correct": "$\\frac{200 - 56}{200} = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          200,
+          56
+         ]
+        },
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-8",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows with pertussis toxin show together?",
+   "stimulus": "gpcr-signaling-s2",
+   "options": [
+    "The toxin itself lowers cyclic AMP in these cells",
+    "The toxin takes the place of hormone W on its receptor",
+    "Hormone W works by breaking down the forskolin",
+    "Hormone W works through G<sub>i</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The row with toxin and no hormone is needed. It shows that the toxin does nothing by itself.",
+    "options": [
+     "204 is about the same as 200.",
+     "The toxin acts on G<sub>i</sub>, and it does not copy the effect of the hormone.",
+     "Then the toxin would not matter.",
+     "Right: with G<sub>i</sub> cut off, the hormone no longer lowers cyclic AMP."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-9",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the cells treated with forskolin in the first place?",
+   "stimulus": "gpcr-signaling-s2",
+   "options": [
+    "Cyclic AMP is so low at rest that a further drop would be hard to see",
+    "Hormone W needs forskolin in order to find and to bind its own receptor",
+    "Forskolin turns on G<sub>i</sub>, and hormone W then turns it off",
+    "Forskolin keeps the cells alive during the treatment with the toxin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To see something go down, first bring it up.",
+    "options": [
+     "Right: 8 pmol leaves little room to go down. From 200, a fall is clear.",
+     "Forskolin acts on adenylyl cyclase, not on receptors.",
+     "Hormone W uses G<sub>i</sub> to lower cyclic AMP.",
+     "The untreated cells do well without it."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-10",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does most of the calcium in this first peak come from?",
+   "stimulus": "gpcr-signaling-s3",
+   "options": [
+    "From outside the cell",
+    "From the endoplasmic reticulum",
+    "From the mitochondria",
+    "From the hormone that was added"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away one source at a time, and see which one matters.",
+    "options": [
+     "Without calcium outside, the peak is still 760 nM.",
+     "Right: with an empty ER the peak nearly disappears.",
+     "Emptying the ER alone removes the peak, so no other store is needed to explain it.",
+     "The hormone carries no such amount of calcium."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-11",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "gpcr-signaling-s3",
+   "options": [
+    "Phospholipase C is needed for IP<sub>3</sub> to act on the ER, even when IP<sub>3</sub> is injected",
+    "The blocker of phospholipase C does not work",
+    "IP<sub>3</sub> acts after phospholipase C, and the blocker does not harm the later steps",
+    "IP<sub>3</sub> works by opening channels in the cell membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A bypass does two jobs: it puts the steps in order, and it shows that the drug did not poison the cell.",
+    "options": [
+     "IP<sub>3</sub> acts here while phospholipase C is blocked.",
+     "The row above shows that it stops the hormone.",
+     "Right: skipping the blocked step brings the answer back.",
+     "The test does not look at the cell membrane, and the second row speaks against it."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-12",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much of the rise above the resting level is lost when phospholipase C is blocked? Answer in percent.",
+   "stimulus": "gpcr-signaling-s3",
+   "why": {
+    "correct": "The hormone raises calcium by $810 - 100 = 710$ nM. With the blocker the rise is 5 nM. $\\frac{710 - 5}{710} = 99\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          710,
+          5
+         ]
+        },
+        710
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            810,
+            105
+           ]
+          },
+          810
+         ]
+        }
+       ]
+      },
+      "why": "Take the resting 100 nM away from both values first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-13",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the cycle of a G protein.",
+   "why": {
+    "correct": "The time until GTP is split sets how long one activation lasts."
+   },
+   "specific": {
+    "frame": "The active receptor makes the α part release ___. The α part binds ___ and separates from βγ. It turns itself off by ___, and the three parts come together again.",
+    "slots": {
+     "a": {
+      "label": "Releases",
+      "options": [
+       "GDP",
+       "GTP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "GTP is what binds next."
+      }
+     },
+     "b": {
+      "label": "Binds",
+      "options": [
+       "GTP",
+       "cyclic AMP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cyclic AMP is made later, by an enzyme that the α part turns on."
+      }
+     },
+     "c": {
+      "label": "Off switch",
+      "options": [
+       "splitting its GTP",
+       "leaving the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The α part stays under the membrane."
+      }
+     }
+    },
+    "model": "The active receptor makes the α part release GDP. The α part binds GTP and separates from βγ. It turns itself off by splitting its GTP, and the three parts come together again."
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-14",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An active receptor switches on one G protein every 25 ms. It stays active for 0.80 s, until arrestin binds. How many G proteins does it switch on?",
+   "why": {
+    "correct": "0.80 s is 800 ms, and $\\frac{800}{25} = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      800,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        0.8
+       ]
+      },
+      "why": "Turn seconds into ms, then divide the total time by the time for one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-15",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A cell makes 300 cyclic AMP molecules per second. Each second, 6% of those present are destroyed. Write the setup for the steady number of molecules, when as many are destroyed as made. Then give the number.",
+   "why": {
+    "correct": "At the steady level, $300 = 0.06 \\times N$, so $N = \\frac{300}{0.06} = 5000$ molecules."
+   },
+   "setup": {
+    "answer": "300 / 0.06",
+    "mistakes": [
+     {
+      "expr": "300 * 0.06 * 1",
+      "why": "That is 6% of what is made in one second. Set \"made\" equal to \"destroyed\" and solve for the number."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       300,
+       0.06
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-16",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell lacks the arrestin that normally acts on a receptor. How does its response to a steady dose of the hormone change?",
+   "options": [
+    "It does not start, because arrestin is what switches the receptor on",
+    "It is weaker, because arrestin carries the hormone to the receptor",
+    "It stays the same, because the G protein turns itself off",
+    "It lasts longer, because the receptor keeps on loading G proteins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is a brake at each level: receptor, G protein, second messenger and phosphates.",
+    "options": [
+     "Arrestin switches the receptor off.",
+     "The hormone reaches the receptor from outside without help.",
+     "The G protein does, but a receptor that is still active loads it again.",
+     "Right: one of the brakes is missing."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-17",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which treatments would raise cyclic AMP in a cell with a normal G<sub>s</sub> path? Select all that apply.",
+   "options": [
+    "A drug that sits on the receptor and does not activate it",
+    "A drug that makes the α part of G<sub>s</sub> split its GTP faster",
+    "A drug that blocks the enzyme that breaks down cyclic AMP",
+    "A drug that empties calcium from the ER"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The level of a messenger depends on how fast it is made <i>and</i> on how fast it is destroyed.",
+    "options": [
+     "Not right: such a blocker keeps the hormone away.",
+     "Not right: G<sub>s</sub> would be on for a shorter time, so less cyclic AMP is made.",
+     "Right: less is destroyed, so more is there.",
+     "Not right: calcium belongs to the G<sub>q</sub> path."
+    ]
+   }
+  }
+ ]
+}

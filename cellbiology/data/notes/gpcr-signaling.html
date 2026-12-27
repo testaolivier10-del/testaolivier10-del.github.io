@@ -1,0 +1,57 @@
+<p>You see, smell and feel your heart race through the same kind of receptor. Humans have around 800 genes for them, about half for smell. In a count published in 2017, about a third of all drugs approved in the United States acted on receptors of this family.</p>
+
+<h2>Receptor, switch, enzyme</h2>
+<p>A <b>G protein-coupled receptor</b> (GPCR) crosses the membrane seven times. Its partner inside is a <b>heterotrimeric G protein</b>, with three parts: α, β and γ. The α part holds GDP at rest.</p>
+<ol>
+<li>A signal binds from outside, and the receptor changes shape on the inside.</li>
+<li>This makes the α part let go of GDP. GTP, which is plentiful, takes its place.</li>
+<li>The α part leaves βγ. Both can now act on targets in the membrane.</li>
+<li>The α part splits its GTP to GDP and goes back to βγ. The switch is off.</li>
+</ol>
+<figure id="fig-cycle" data-fig="gpcr-signaling-cycle"><figcaption>The receptor stays where it is and can load many G proteins, one after another.</figcaption></figure>
+
+<h2>Which G protein, which messenger?</h2>
+<table class="compare">
+<thead><tr><th>G protein</th><th>Target</th><th>Messenger</th><th>Then</th></tr></thead>
+<tbody>
+<tr><th>G<sub>s</sub></th><td>Turns on <b>adenylyl cyclase</b></td><td>Cyclic AMP up</td><td>Frees <b>protein kinase A</b> (PKA)</td></tr>
+<tr><th>G<sub>i</sub></th><td>Turns down adenylyl cyclase</td><td>Cyclic AMP down</td><td>Less PKA activity</td></tr>
+<tr><th>G<sub>q</sub></th><td>Turns on <b>phospholipase C</b></td><td>IP<sub>3</sub> and diacylglycerol</td><td>Calcium leaves the ER, and protein kinase C turns on</td></tr>
+</tbody>
+</table>
+<p>PKA is held silent by partner subunits. When cyclic AMP binds the partners, they let go, and the kinase is free. In the G<sub>q</sub> branch, phospholipase C cuts a membrane lipid in two. One piece, <b>IP<sub>3</sub></b>, floats away and opens calcium channels in the ER. The other, diacylglycerol, stays in the membrane and helps to turn on protein kinase C.</p>
+<figure id="fig-branches" data-fig="gpcr-signaling-branches"><figcaption>The receptor decides which G protein is used, and so which messenger appears.</figcaption></figure>
+
+<h2>Four tools for taking the path apart</h2>
+<ul>
+<li><b>Cholera toxin</b> changes the α part of G<sub>s</sub> so that it cannot split GTP. G<sub>s</sub> stays on. In the gut this drives salt out of the cells, and water follows. Drinking a solution of sugar and salts replaces what is lost and saves most patients.</li>
+<li><b>Pertussis toxin</b>, from the bacterium that causes whooping cough, keeps receptors from reaching G<sub>i</sub>. The brake on cyclic AMP is gone.</li>
+<li><b>Forskolin</b>, from a plant, turns on adenylyl cyclase directly.</li>
+<li><b>Blockers of phosphodiesterase</b>, the enzyme that destroys cyclic AMP, keep the messenger around for longer. Caffeine does this at high doses. At the doses in coffee it mainly blocks another receptor, the one for adenosine.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: find the broken step.</b> A mutant cell line does not make cyclic AMP when it gets a hormone. Cholera toxin has no effect. Forskolin raises cyclic AMP. Which part is broken?</p>
+<p><b>1. Write the path:</b> hormone, receptor, G<sub>s</sub>, adenylyl cyclase, cyclic AMP.</p>
+<p><b>2. Start at the bottom.</b> Forskolin works, so adenylyl cyclase is present.</p>
+<p><b>3. One step up.</b> Cholera toxin acts on G<sub>s</sub> and fails. The path is broken at G<sub>s</sub>.</p>
+<p><b>4. Can you say anything about the receptor?</b> No. A broken G<sub>s</sub> hides it. You would have to add normal G<sub>s</sub> and test the hormone again.</p>
+</div>
+
+<h2>How the signal ends</h2>
+<p>Each level has its own brake. The α part splits its GTP, often within seconds and with help from other proteins. Phosphodiesterase destroys cyclic AMP. Pumps clear calcium from the cytosol. Phosphatases remove the phosphates.</p>
+<p>The receptor has a brake too. While it is active, a kinase adds phosphates to its inner side. Then <b>arrestin</b> binds, blocks the G protein and links the receptor to the machinery that pulls it into the cell. That is one reason why some drugs lose their effect when they are used again and again.</p>
+<div class="worked">
+<p><b>Worked problem: made and destroyed.</b> A cell makes 200 cyclic AMP molecules per second, and phosphodiesterase destroys 5% of those present each second. What is the steady level? What happens if a drug cuts the destruction to 1%?</p>
+<p><b>1. Steady state:</b> made = destroyed, so $200 = 0.05 \times N$.</p>
+<p><b>2. Solve:</b> $N = \frac{200}{0.05} = 4000$ molecules.</p>
+<p><b>3. With the drug:</b> $N = \frac{200}{0.01} = 20000$ molecules, 5 times more.</p>
+<p><b>4. Read it.</b> The receptor and G<sub>s</sub> did not change. A slower drain is enough to raise the level.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that splitting GTP turns the switch on.</b> Binding GTP turns it on, and splitting it turns it off.</li>
+<li><b>Mixing up the toxins.</b> Cholera: G<sub>s</sub> stuck on. Pertussis: G<sub>i</sub> cut off. Both can raise cyclic AMP.</li>
+<li><b>Forgetting the control for the toxin.</b> Test the toxin without the hormone as well.</li>
+<li><b>Blaming the first broken step you find on everything above it.</b> A block hides the state of the earlier steps.</li>
+</ul>

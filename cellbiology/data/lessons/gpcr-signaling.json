@@ -1,0 +1,72 @@
+{
+ "topic": "gpcr-signaling",
+ "hook": "Cholera can drain liters of water a day from a person. The toxin does not poke holes in the gut. It changes one amino acid in one switch, a G protein, so that the switch cannot turn off.",
+ "prereq": [
+  {
+   "q": "What does a GEF do for a GTP-binding switch?",
+   "options": [
+    "It makes the switch drop GDP, so GTP can bind",
+    "It splits the GTP",
+    "It destroys the switch"
+   ],
+   "correct": 0,
+   "why": "An active receptor does this job for its G protein.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "What is a second messenger?",
+   "options": [
+    "A small molecule or ion inside the cell that passes a signal on",
+    "The second hormone in the blood",
+    "A copy of the receptor"
+   ],
+   "correct": 0,
+   "why": "Cyclic AMP, IP<sub>3</sub> and calcium all do this.",
+   "review": "signaling-basics"
+  }
+ ],
+ "figure": {
+  "figure": "gpcr-signaling-cycle",
+  "caption": "Watch what the α part is holding."
+ },
+ "chain": [
+  {
+   "cause": "A signal binds a receptor with seven helices",
+   "effect": "the receptor changes shape on the inside"
+  },
+  {
+   "cause": "The α part swaps GDP for GTP",
+   "effect": "it leaves βγ and finds its target"
+  },
+  {
+   "cause": "The target makes a second messenger",
+   "effect": "cyclic AMP rises, or IP<sub>3</sub> releases calcium"
+  },
+  {
+   "cause": "The α part splits its GTP, and arrestin blocks the receptor",
+   "effect": "the signal ends"
+  }
+ ],
+ "ideas": [
+  "<b>G<sub>s</sub></b>: adenylyl cyclase on, cyclic AMP up, PKA active. <b>G<sub>i</sub></b>: cyclic AMP down.",
+  "<b>G<sub>q</sub></b>: phospholipase C, then IP<sub>3</sub> (calcium from the ER) and diacylglycerol (protein kinase C).",
+  "Cholera toxin keeps G<sub>s</sub> on. Pertussis toxin keeps receptors from using G<sub>i</sub>.",
+  "Forskolin skips the receptor and G<sub>s</sub>. Use it to test the lower part of the path.",
+  "To find a broken step, start each step by hand and see which ones still work."
+ ],
+ "misconception": {
+  "wrong": "The receptor splits the GTP to turn the G protein on.",
+  "right": "GTP bound means on. Splitting GTP turns the G protein off, and the α part does it itself."
+ },
+ "check": [
+  "cel-gpcr-signaling-1",
+  "cel-gpcr-signaling-2",
+  "cel-gpcr-signaling-3",
+  "cel-gpcr-signaling-4",
+  "cel-gpcr-signaling-7",
+  "cel-gpcr-signaling-8",
+  "cel-gpcr-signaling-10",
+  "cel-gpcr-signaling-16"
+ ],
+ "summary": "A G protein-coupled receptor makes its G protein swap GDP for GTP. The α part then turns on an enzyme that makes a second messenger: cyclic AMP, or IP<sub>3</sub> and calcium. Toxins, forskolin and mutant cells let you test the path step by step."
+}
