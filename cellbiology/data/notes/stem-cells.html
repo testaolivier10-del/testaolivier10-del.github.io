@@ -1,0 +1,52 @@
+<p>Pick a gut cell at random. In less than a week it will be gone, shed into the gut and digested. Yet the lining is there next year. Some cells must keep supplying new ones without using themselves up. They look like nothing special, so you have to find them by what they do.</p>
+
+<h2>Two abilities</h2>
+<p>A <b>stem cell</b> can do two things. It <b>renews itself</b>: when it divides, at least one daughter can stay a stem cell. And it <b>gives rise to</b> cells that specialize. A division can give one of each, or two stem cells, or none. A tissue holds steady as long as the gains and losses of stem cells balance.</p>
+
+<h2>Finding them: follow the family</h2>
+<p>In <b>lineage tracing</b> a cell gets a permanent mark in its DNA, often a gene for a fluorescent protein that is switched on by cutting out a stop signal. All of its descendants inherit it. In 2007 Hans Clevers's group marked slender cells at the bottom of the crypts in the mouse gut. Months later whole stripes of the lining carried the mark.</p>
+<figure id="fig-crypt" data-fig="stem-cells-crypt"><figcaption>The upper cells were replaced many times in 60 days. The stripe stays because the cell at the base is still dividing.</figcaption></figure>
+<p>Cells higher up divide too, and faster. Marked there, the color moves up and is gone within days.</p>
+
+<h2>Counting them: dilute until it fails</h2>
+<p>Blood stem cells cannot be seen in ordinary bone marrow. What can be seen is whether a mouse without its own blood-forming cells recovers. Give smaller and smaller doses, and some mice fail because their dose held no stem cell.</p>
+<div class="worked">
+<p><b>Worked problem: limiting dilution.</b> At 8,000 cells per mouse, 70% fail. At 24,000 cells, 34% fail. At 48,000 cells, 12% fail. How common are the stem cells?</p>
+<p><b>1. Use the chance rule.</b> When a dose holds one stem cell on average, $e^{-1} = 37\%$ of the doses hold none.</p>
+<p><b>2. Find that dose.</b> 34% fail at 24,000 cells, which is close to 37%. So there is about 1 stem cell in 24,000, or slightly more.</p>
+<p><b>3. Check with another dose.</b> 48,000 cells should hold about 2, and $0.37^2 = 14\%$ should fail. The result was 12%.</p>
+<p><b>4. Check the low dose.</b> A third of a stem cell on average: $0.37^{1/3} = 72\%$. The result was 70%. The numbers fit.</p>
+</div>
+<p>To test self-renewal, take marrow from a mouse that recovered and transplant it again.</p>
+
+<h2>The niche</h2>
+<p>A stem cell often stays one because of where it sits. In the fly ovary, niche cells send a signal that reaches about one cell. The daughter that stays in touch remains a stem cell. The one that is pushed away starts to specialize. In the gut the <b>niche</b> includes neighbors that make Wnt and Notch signals.</p>
+
+<h2>How much can a cell become?</h2>
+<table class="compare">
+<thead><tr><th>Word</th><th>Can form</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Totipotent</th><td>The body and the placenta</td><td>Fertilized egg</td></tr>
+<tr><th>Pluripotent</th><td>All cell types of the body</td><td>Embryonic stem cell</td></tr>
+<tr><th>Multipotent</th><td>Several types, usually of one tissue</td><td>Blood stem cell</td></tr>
+</tbody>
+</table>
+<p>Embryonic stem cells are grown from an embryo about five days after fertilization, when it is a ball of roughly 100 to 200 cells. Human lines come from embryos that were made for fertility treatment and donated. Rules on this research differ from country to country.</p>
+
+<h2>Turning a cell back</h2>
+<p>In 2006 Kazutoshi Takahashi and Shinya Yamanaka began with 24 genes that are active in embryonic stem cells. All together they could turn a few mouse skin cells into cells like embryonic ones. Leaving out one gene at a time brought the list down to four: Oct4, Sox2, Klf4 and c-Myc. Human cells followed in 2007. The results are called <b>induced pluripotent stem cells</b>.</p>
+<div class="worked">
+<p><b>Worked problem: which factors matter?</b> Five factors together give 60 colonies. Leaving out one at a time gives: without P 58, without Q 0, without R 21, without S 61, without T 0. Which would you keep?</p>
+<p><b>1. Needed.</b> Q and T: without either there are no colonies.</p>
+<p><b>2. Helpful.</b> R: without it $\frac{21}{60} = 35\%$ of the colonies are left.</p>
+<p><b>3. Not needed.</b> P and S: 58 and 61 are close to 60.</p>
+<p><b>4. Next test.</b> Try Q, R and T alone. P and S might cover for each other, and leaving out one at a time would miss that.</p>
+</div>
+<p>Such cells let researchers grow nerve or heart cells from a person with a disease and study them in a dish. Treatments made from pluripotent cells are being tested in people for eye disease, Parkinson disease and type 1 diabetes, among others. One risk is that any pluripotent cell left in the mix can form a tumor.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling each dividing cell a stem cell.</b> Ask whether it is still there after the tissue has turned over.</li>
+<li><b>Mixing up needed and enough.</b> Leaving out shows need. Adding alone shows that something is enough.</li>
+<li><b>Thinking that specialized cells have lost genes.</b> With a few exceptions, such as some immune cells, they have the full set.</li>
+</ul>
