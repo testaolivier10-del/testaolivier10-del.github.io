@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "membrane-structure-s1": {
+   "kind": "quantitative",
+   "title": "Bacteria in three water baths",
+   "text": "The same bacteria grow for a day at three temperatures. A lab then measures the fatty acids in their membranes. The fluidity of each membrane, tested at the temperature where the cells grew, is about the same.",
+   "invented": true,
+   "table": {
+    "caption": "Fatty acids after growth at three temperatures (invented data for practice)",
+    "cols": [
+     "Growth temperature (°C)",
+     "Saturated (%)",
+     "Cis unsaturated (%)"
+    ],
+    "rows": [
+     [
+      "15",
+      "30",
+      "70"
+     ],
+     [
+      "28",
+      "44",
+      "56"
+     ],
+     [
+      "41",
+      "62",
+      "38"
+     ]
+    ]
+   }
+  },
+  "membrane-structure-s2": {
+   "kind": "quantitative",
+   "title": "A bleached spot",
+   "text": "A lab attaches a glowing dye to one kind of membrane protein. A laser bleaches a spot with a radius of 1.0 µm, and a camera follows the light from the spot. Before the flash it read 100.",
+   "invented": true,
+   "table": {
+    "caption": "Light coming back into a bleached spot (invented data for practice)",
+    "cols": [
+     "Time after the flash (s)",
+     "Light from the spot"
+    ],
+    "rows": [
+     [
+      "0",
+      "20"
+     ],
+     [
+      "4",
+      "48"
+     ],
+     [
+      "8",
+      "62"
+     ],
+     [
+      "12",
+      "69"
+     ],
+     [
+      "40",
+      "76"
+     ],
+     [
+      "60",
+      "76"
+     ]
+    ]
+   }
+  },
+  "membrane-structure-s3": {
+   "kind": "quantitative",
+   "title": "Choosing a lipid for a drug carrier",
+   "text": "A small bubble made of a bilayer can carry a drug inside. It leaks little when its lipids are ordered and more when they are fluid, and most of all near the transition temperature. Both tails of each lipid are the same.",
+   "source": "Published values, rounded",
+   "table": {
+    "caption": "Transition temperatures of four pure lipids",
+    "cols": [
+     "Phosphatidylcholine with",
+     "Transition temperature (°C)"
+    ],
+    "rows": [
+     [
+      "14:0 tails",
+      "24"
+     ],
+     [
+      "16:0 tails",
+      "41"
+     ],
+     [
+      "18:0 tails",
+      "55"
+     ],
+     [
+      "Cis 18:1 tails",
+      "−17"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-membrane-structure-1",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the cells do when they grow in the cold?",
+   "stimulus": "membrane-structure-s1",
+   "options": [
+    "They make more saturated tails, which hold heat better",
+    "They make more bent tails, which keep the membrane fluid",
+    "They make fewer fatty acids, so the membrane gets thinner",
+    "They change nothing, since the fluidity stays the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cell changes the lipids so that the fluidity stays steady.",
+    "options": [
+     "The table shows fewer of them, and tails do not hold heat for a cell.",
+     "Right: bends stop the tails from packing in the cold.",
+     "The table gives percents and says nothing about the amount.",
+     "The fluidity stays the same because the tails change."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-2",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells grown at 41 °C are moved suddenly to 15 °C. What is their membrane like in the first minutes?",
+   "stimulus": "membrane-structure-s1",
+   "options": [
+    "Too stiff, since most tails are straight",
+    "Too fluid, since most tails are straight",
+    "Just right, since cells keep fluidity constant",
+    "Broken open, since cold cuts the ester bonds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The response needs new or changed lipids. Until then the old ones are there.",
+    "options": [
+     "Right: the lipids suited to 41 °C pack tightly at 15 °C.",
+     "Straight tails make a membrane stiffer.",
+     "They do that by making new lipids, which takes time.",
+     "Cold does not cut covalent bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-3",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutant cannot make unsaturated fatty acids. At which temperature will it need them most in its food?",
+   "stimulus": "membrane-structure-s1",
+   "options": [
+    "At 41 °C, since heat destroys the tails",
+    "At 28 °C, since that is the middle value",
+    "At 15 °C, since straight tails stiffen there",
+    "At each temperature by the same amount"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The colder it is, the more bent tails the membrane needs.",
+    "options": [
+     "Heat at this level does not destroy fatty acids.",
+     "The need rises steadily as it gets colder. It does not peak in the middle.",
+     "Right: without bent tails the membrane would turn stiff in the cold.",
+     "The share of cis tails goes from 38% to 70%, so the need differs."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-4",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of unsaturated to saturated fatty acids at 15 °C?",
+   "stimulus": "membrane-structure-s1",
+   "why": {
+    "correct": "$\\frac{70}{30} = 2.3$. At 41 °C it is only 0.61."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      70,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        70
+       ]
+      },
+      "why": "That is upside down: saturated over unsaturated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-5",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the protein is free to move?",
+   "stimulus": "membrane-structure-s2",
+   "why": {
+    "correct": "The flash took away 80 units, and 56 came back: $\\frac{76 - 20}{100 - 20} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          76,
+          20
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 76,
+      "why": "Subtract the 20 units that were left after the flash, on the top and on the bottom."
+     },
+     {
+      "value": 56,
+      "why": "That is the number of units that came back. Divide by the 80 that were lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-6",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How long does it take for half of the recovery to happen, in seconds?",
+   "stimulus": "membrane-structure-s2",
+   "why": {
+    "correct": "The light goes from 20 to 76 in the end. Halfway is $20 + 28 = 48$, which is the value at 4 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is when the recovery is finished."
+     },
+     {
+      "value": 2,
+      "why": "The value halfway between 20 and 76 is 48, and it is reached at 4 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-7",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a round spot, the diffusion constant is about 0.22 times the radius squared, divided by the time for half recovery. Write the setup and give the value in µm²/s.",
+   "stimulus": "membrane-structure-s2",
+   "why": {
+    "correct": "$\\frac{0.22 \\times 1.0^2}{4.0} = 0.055$ µm²/s. Lipids are about ten or more times faster."
+   },
+   "setup": {
+    "answer": "0.22 * 1.0^2 / 4",
+    "mistakes": [
+     {
+      "expr": "0.22 * 4 / 1.0^2",
+      "why": "The time goes on the bottom: a slow recovery means a small constant."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.22,
+       4
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-membrane-structure-8",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best reading of the 30% that does not come back?",
+   "stimulus": "membrane-structure-s2",
+   "options": [
+    "Those proteins moved to the other leaflet",
+    "Those proteins move at half the usual speed",
+    "The laser destroyed 30% of the membrane",
+    "Those proteins are held in place by something"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A flat line below 100 means that some molecules do not trade places.",
+    "options": [
+     "A protein that spans the membrane does not turn over.",
+     "Slow proteins would still come back in time. The light is flat from 40 s.",
+     "Then lipids and the other 70% could not flow through the spot.",
+     "Right: bleached ones that cannot leave keep the spot darker. The cell skeleton may be holding them."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-9",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lab repeats the experiment on a pure lipid bilayer, cooled to below its transition temperature. What changes?",
+   "stimulus": "membrane-structure-s2",
+   "options": [
+    "The light comes back far more slowly",
+    "The light comes back at once",
+    "The laser no longer bleaches the dye",
+    "The spot gets darker as time goes on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ordered lipids hold still, and so does what sits among them.",
+    "options": [
+     "Right: in the ordered state molecules hardly drift.",
+     "Drift gets slower in the cold, not faster.",
+     "Bleaching depends on the light, not on the lipid state.",
+     "Nothing keeps bleaching the dye after the flash."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-10",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pure lipid is fluid in a refrigerator at 4 °C?",
+   "stimulus": "membrane-structure-s3",
+   "options": [
+    "The one with 14:0 tails",
+    "The one with 16:0 tails",
+    "The one with 18:0 tails",
+    "The one with cis 18:1 tails"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Above the transition temperature a bilayer is fluid.",
+    "options": [
+     "It melts at 24 °C, so at 4 °C it is ordered.",
+     "It melts at 41 °C, so at 4 °C it is ordered.",
+     "It melts at 55 °C, so at 4 °C it is ordered.",
+     "Right: 4 °C is above its transition at −17 °C."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-11",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Doctors want a carrier that holds the drug at 37 °C and lets it go in tissue warmed to about 42 °C. Which lipid is the best main ingredient?",
+   "stimulus": "membrane-structure-s3",
+   "options": [
+    "The one with 14:0 tails",
+    "The one with 16:0 tails",
+    "The one with 18:0 tails",
+    "The one with cis 18:1 tails"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pick a transition between the two temperatures.",
+    "options": [
+     "It is already fluid at 37 °C, so it would leak early.",
+     "Right: ordered at 37 °C, and melting at 41 °C in the warmed tissue.",
+     "It would stay ordered at 42 °C and keep the drug.",
+     "It is fluid at both temperatures."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-12",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would a large share of cholesterol do to such a carrier?",
+   "stimulus": "membrane-structure-s3",
+   "options": [
+    "Raise its transition temperature to above 55 °C",
+    "Turn it from a bilayer into small round micelles",
+    "Smooth out the change, so heat has less effect",
+    "Make the change sharper, so heat has more effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cholesterol makes the ordered state looser and the fluid state tighter, so they become alike.",
+    "options": [
+     "Cholesterol blurs the transition. It does not simply move it up.",
+     "Cholesterol fits between the lipids of a bilayer.",
+     "Right: with much cholesterol there is no sharp melting.",
+     "The transition gets broader and weaker."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-13",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do phospholipids in water form a closed bilayer without any help?",
+   "options": [
+    "It hides their tails from water with no open edges",
+    "Their heads form covalent bonds with one another",
+    "Their tails attract water, which pulls the sheet flat",
+    "An enzyme in water folds them into two layers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same effect heals small tears: an open edge would expose tails.",
+    "options": [
+     "Right: the hydrophobic effect drives it, and a closed shape leaves no tails exposed.",
+     "The sheet is held by noncovalent forces.",
+     "Tails do not mix with water.",
+     "Pure lipids do it in pure water."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-14",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lipid drifts across a cell in seconds but takes hours or days to turn over to the other leaflet by itself. Why?",
+   "options": [
+    "The other leaflet is too full to take one more lipid",
+    "Its polar head would have to cross the oily core",
+    "Its tails would have to pass through the water outside",
+    "The two leaflets are held apart by a layer of water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sideways costs nothing, since the head stays in water all the way.",
+    "options": [
+     "Lipids can trade places, so space is not the limit.",
+     "Right: that costs a great deal of energy.",
+     "The tails can stay in the core as it turns.",
+     "The tails of the two leaflets touch. There is no water between them."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-15",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lipid drifts with a diffusion constant of 2.0 µm²/s. The average time to cover a distance <i>x</i> is <i>x</i>² divided by 4 times the constant. How many seconds does it take to cover 12 µm?",
+   "why": {
+    "correct": "$\\frac{12^2}{4 \\times 2.0} = \\frac{144}{8.0} = 18$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      144,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "Square the distance: 12 × 12 = 144."
+     },
+     {
+      "value": 72,
+      "why": "Do not leave out the 4 on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-16",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A round vesicle has a radius of 50 nm, and each lipid covers 0.65 nm² in its leaflet. About how many lipids does the vesicle hold? Treat both leaflets as equal, and use 4π<i>r</i>² for the surface.",
+   "why": {
+    "correct": "$4 \\pi \\times 50^2 = 31400$ nm². Two leaflets make 62800 nm², and $\\frac{62800}{0.65} = 97000$ lipids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3.14159265,
+        {
+         "fn": "pow",
+         "args": [
+          50,
+          2
+         ]
+        },
+        2
+       ]
+      },
+      0.65
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          3.14159265,
+          {
+           "fn": "pow",
+           "args": [
+            50,
+            2
+           ]
+          }
+         ]
+        },
+        0.65
+       ]
+      },
+      "why": "That is one leaflet. A bilayer has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-structure-17",
+   "unit": "lipids-membranes",
+   "topic": "membrane-structure",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens when a cell loses the flippase that keeps phosphatidylserine (PS) on the inner side and a scramblase opens? Select all that apply.",
+   "options": [
+    "PS appears on the outer leaflet",
+    "PS loses its negative charge",
+    "The bilayer comes apart",
+    "Cells that eat dying cells can find it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A healthy cell spends ATP to keep PS inside. A dying cell stops.",
+    "options": [
+     "Right: the lipids mix, and nothing puts PS back.",
+     "Not so: its head does not change by moving.",
+     "Not so: both leaflets still have enough lipid.",
+     "Right: PS on the outside is an \"eat me\" sign."
+    ]
+   }
+  }
+ ]
+}
