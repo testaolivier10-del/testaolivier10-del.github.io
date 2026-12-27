@@ -154,7 +154,7 @@
       var L = {};
       function defs(){ return '<defs><linearGradient id="pd2g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pd2s-w0"/><stop offset="1" class="pd2s-w1"/></linearGradient><linearGradient id="pd2g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pd2s-b0"/><stop offset="1" class="pd2s-b1"/></linearGradient><linearGradient id="pd2g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="pd2s-g0"/><stop offset=".5" class="pd2s-g1"/><stop offset="1" class="pd2s-g0"/></linearGradient></defs>'; }
       function wallBench(){
-        var g = G, h = ['<rect class="pd2-wall" x="0" y="0" width="' + g.W + '" height="' + g.benchY + '"/>'], tl = [];
+        var g = G, h = ['<rect class="pd2-wall" x="0" y="0" width="' + g.W + '" height="' + g.benchY + '"/>', window.LevlFx.art.lab(g.W, g.benchY, { win: S.tab === 'react' ? null : 0.04, shelf: null })], tl = [];
         for(var y = 46; y < g.benchY; y += 46) tl.push('M0 ' + y + 'H' + g.W);
         for(var r0 = 0, yy = 0; yy < g.benchY; yy += 46, r0++) for(var x = (r0 % 2) * 46; x < g.W; x += 92) tl.push('M' + x + ' ' + yy + 'V' + Math.min(g.benchY, yy + 46));
         h.push('<path class="pd2-grout" d="' + tl.join('') + '"/><rect class="pd2-bench" x="0" y="' + g.benchY + '" width="' + g.W + '" height="' + (g.H - g.benchY) + '"/><path class="pd2-benchedge" d="M0 ' + (g.benchY + 0.75) + 'H' + g.W + '"/>');

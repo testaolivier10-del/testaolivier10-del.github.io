@@ -375,6 +375,8 @@
     function paperRect(x, y, w, h, cls){ return '<rect class="' + (cls || 'sn2-paper') + '" x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="12" filter="url(#sn2f-sh)"/>'; }
     function personSvg(x, y, s, o){
       o = o || {};
+      return '<g class="sn2-person' + (o.cls ? ' ' + o.cls : '') + '"><image href="../../assets/course/people/bust.webp" x="' + r1(x - 52 * s) + '" y="' + r1(y - 36 * s) + '" width="' + r1(104 * s) + '" height="' + r1(104 * s * 1.0500) + '"/></g>';
+      o = o || {};
       var out = '<g class="sn2-person' + (o.cls ? ' ' + o.cls : '') + '">';
       out += '<path class="sn2-shirt" d="M' + r1(x - 34 * s) + ' ' + r1(y + 60 * s) + ' Q' + r1(x - 34 * s) + ' ' + r1(y + 18 * s) + ' ' + r1(x) + ' ' + r1(y + 16 * s) + ' Q' + r1(x + 34 * s) + ' ' + r1(y + 18 * s) + ' ' + r1(x + 34 * s) + ' ' + r1(y + 60 * s) + ' Z"/>';
       out += '<circle class="sn2-skin" cx="' + r1(x) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(20 * s) + '"/><circle class="sn2-eyes" cx="' + r1(x - 7 * s) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(2.2 * s) + '"/><circle class="sn2-eyes" cx="' + r1(x + 7 * s) + '" cy="' + r1(y - 8 * s) + '" r="' + r1(2.2 * s) + '"/><path class="sn2-mouth" d="M' + r1(x - 6 * s) + ' ' + r1(y + 2 * s) + ' q' + r1(6 * s) + ' ' + r1(4 * s) + ' ' + r1(12 * s) + ' 0"/><path class="sn2-hairp" d="M' + r1(x - 20 * s) + ' ' + r1(y - 12 * s) + ' Q' + r1(x - 18 * s) + ' ' + r1(y - 32 * s) + ' ' + r1(x) + ' ' + r1(y - 30 * s) + ' Q' + r1(x + 20 * s) + ' ' + r1(y - 30 * s) + ' ' + r1(x + 20 * s) + ' ' + r1(y - 10 * s) + ' Q' + r1(x + 8 * s) + ' ' + r1(y - 22 * s) + ' ' + r1(x - 20 * s) + ' ' + r1(y - 12 * s) + ' Z"/>';

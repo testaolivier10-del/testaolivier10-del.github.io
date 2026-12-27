@@ -370,33 +370,14 @@
     }
     /* A warehouse worker (hard hat, high-visibility vest, gloves), drawn in meters from his hands at (hx, hy):
        'push' faces right and leans into the crate; 'pull' faces left and leans back on the rope. walk: stride phase. */
-    function workerArt(){
-      return '<path class="fb2-leg fb2-leg-b"/><path class="fb2-leg fb2-leg-f"/><path class="fb2-boot fb2-boot-b"/><path class="fb2-boot fb2-boot-f"/>' +
-        '<path class="fb2-arm fb2-arm-b"/><path class="fb2-torso"/><path class="fb2-vestp" fill="url(#fb2-vest)"/><path class="fb2-vstrip"/><path class="fb2-arm"/>' +
-        '<circle class="fb2-head"/><path class="fb2-hat"/><rect class="fb2-glove"/>';
-    }
+    function workerArt(){ return '<g class="fb2-real"></g>'; }
+    // a rendered worker (assets/course/people/act-push.webp, act-pull.webp): feet on the floor, hands on the crate or the
+    // rope; his step follows how far he has walked
+    var WORKER = { push: PUSHINFO, pull: PULLINFO };
     function paintWorker(el, hx, hy, u, walk, mode){
-      var s = mode === 'pull' ? -1 : 1, P = function(q){ return n1(hx + s * q[0] * u) + ' ' + n1(hy - q[1] * u); };
-      var gY = -(G.gy - hy) / u, sw = Math.sin(walk) * 0.16, lf = Math.max(0, Math.cos(walk)) * 0.05, lb = Math.max(0, -Math.cos(walk)) * 0.05;
-      var J = mode === 'pull' ? { sh: [-0.30, 0.28], hd: [-0.40, 0.48], hip: [-0.50, -0.22], fF: [-0.12, gY], fB: [-0.66, gY], kF: [-0.26, (gY - 0.22) / 2], kB: [-0.62, (gY - 0.22) / 2] }
-        : { sh: [-0.42, 0.58], hd: [-0.30, 0.78], hip: [-0.82, 0.30], fF: [-0.62 + sw, gY + lf], fB: [-1.18 - sw, gY + lb], kF: [-0.62 + sw * 0.5, 0.30 + (gY - 0.30) * 0.5 + 0.06], kB: [-1.02 - sw * 0.5, 0.30 + (gY - 0.30) * 0.5] };
-      var q = function(sel){ return el.querySelector(sel); }, lw = n1(0.12 * u), aw = n1(0.095 * u);
-      q('.fb2-leg-f').setAttribute('d', 'M' + P(J.hip) + ' L' + P(J.kF) + ' L' + P([J.fF[0], J.fF[1] + 0.06])); q('.fb2-leg-f').setAttribute('stroke-width', lw);
-      q('.fb2-leg-b').setAttribute('d', 'M' + P(J.hip) + ' L' + P(J.kB) + ' L' + P([J.fB[0], J.fB[1] + 0.06])); q('.fb2-leg-b').setAttribute('stroke-width', lw);
-      [['.fb2-boot-f', J.fF], ['.fb2-boot-b', J.fB]].forEach(function(b){ var f = b[1]; q(b[0]).setAttribute('d', 'M' + P([f[0] - 0.07, f[1] + 0.07]) + ' L' + P([f[0] + 0.12, f[1] + 0.06]) + ' L' + P([f[0] + 0.15, f[1]]) + ' L' + P([f[0] - 0.08, f[1]]) + ' Z'); });
-      var ax = J.sh[0] - J.hip[0], ay = J.sh[1] - J.hip[1], L = Math.hypot(ax, ay), nx = -ay / L * 0.15, ny = ax / L * 0.15;
-      q('.fb2-torso').setAttribute('d', 'M' + P([J.sh[0] + nx, J.sh[1] + ny]) + ' L' + P([J.sh[0] - nx, J.sh[1] - ny]) + ' L' + P([J.hip[0] - nx * 0.9, J.hip[1] - ny * 0.9]) + ' L' + P([J.hip[0] + nx * 0.9, J.hip[1] + ny * 0.9]) + ' Z');
-      q('.fb2-vestp').setAttribute('d', 'M' + P([J.sh[0] + nx * 0.62 - ax * 0.16, J.sh[1] + ny * 0.62 - ay * 0.16]) + ' L' + P([J.sh[0] - nx * 0.62 - ax * 0.16, J.sh[1] - ny * 0.62 - ay * 0.16]) + ' L' + P([J.hip[0] - nx * 0.7 + ax * 0.12, J.hip[1] - ny * 0.7 + ay * 0.12]) + ' L' + P([J.hip[0] + nx * 0.7 + ax * 0.12, J.hip[1] + ny * 0.7 + ay * 0.12]) + ' Z');
-      var mid = [J.hip[0] + ax * 0.45, J.hip[1] + ay * 0.45];
-      q('.fb2-vstrip').setAttribute('d', 'M' + P([mid[0] + nx * 0.8, mid[1] + ny * 0.8]) + ' L' + P([mid[0] - nx * 0.8, mid[1] - ny * 0.8])); q('.fb2-vstrip').setAttribute('stroke-width', n1(0.04 * u));
-      var el2 = [(J.sh[0]) / 2 - 0.02, J.sh[1] / 2 - 0.08];
-      q('.fb2-arm').setAttribute('d', 'M' + P(J.sh) + ' Q' + P(el2) + ' ' + P([-0.05, 0])); q('.fb2-arm').setAttribute('stroke-width', aw);
-      q('.fb2-arm-b').setAttribute('d', 'M' + P([J.sh[0] - 0.04, J.sh[1] - 0.02]) + ' Q' + P([el2[0] - 0.06, el2[1] - 0.04]) + ' ' + P([-0.08, -0.06])); q('.fb2-arm-b').setAttribute('stroke-width', aw);
-      var gx = hx + s * -0.09 * u, gw = 0.1 * u;
-      attrs(q('.fb2-glove'), { x: s > 0 ? gx : gx - gw, y: hy - 0.06 * u, width: gw, height: 0.14 * u, rx: 0.03 * u });
-      attrs(q('.fb2-head'), { cx: hx + s * J.hd[0] * u, cy: hy - J.hd[1] * u, r: 0.105 * u });
-      var hd = J.hd;
-      q('.fb2-hat').setAttribute('d', 'M' + P([hd[0] - 0.12, hd[1] + 0.03]) + ' Q' + P([hd[0], hd[1] + 0.2]) + ' ' + P([hd[0] + 0.12, hd[1] + 0.03]) + ' L' + P([hd[0] + 0.16, hd[1] + 0.02]) + ' L' + P([hd[0] - 0.13, hd[1] + 0.02]) + ' Z');
+      var I = WORKER[mode], f = Math.floor((((walk / (Math.PI * 2)) % 1) + 1) % 1 * 8) % 8, h = 1.76 / I[5] * u, key = [f, n1(hx), n1(G.gy), n1(h), mode].join();
+      if(el.getAttribute('data-k') === key) return; el.setAttribute('data-k', key);
+      el.innerHTML = window.LevlFx.art.act(mode, I, hx, G.gy + 2, h, { f: f });
     }
 
     /* ---------------------------------------------------------------- arrows and pills */

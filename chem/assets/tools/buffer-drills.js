@@ -429,7 +429,7 @@
           '<linearGradient id="bx2g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="bx2s-gl0"/><stop offset=".5" class="bx2s-gl1"/><stop offset="1" class="bx2s-gl0"/></linearGradient>' +
           '<linearGradient id="bx2g-bulbA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="bx2s-ba0"/><stop offset="1" class="bx2s-ba1"/></linearGradient>' +
           '<linearGradient id="bx2g-bulbB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="bx2s-bb0"/><stop offset="1" class="bx2s-bb1"/></linearGradient></defs>');
-        p.push('<rect class="bx2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>');
+        p.push('<rect class="bx2-wall" x="0" y="0" width="' + W + '" height="' + g.yb + '"/>'); p.push(window.LevlFx.art.lab(W, g.yb, { win: 0.42, shelf: null }));
         for(var ty = 46; ty < g.yb; ty += 58) p.push('<path class="bx2-grout" d="M0 ' + ty + 'H' + W + '"/>');
         p.push('<rect class="bx2-bench" x="0" y="' + g.yb + '" width="' + W + '" height="' + (H - g.yb) + '"/><path class="bx2-benchedge" d="M0 ' + (g.yb + 0.5) + 'H' + W + '"/>');
         // the dropper rack: a rod on two posts, across all four droppers

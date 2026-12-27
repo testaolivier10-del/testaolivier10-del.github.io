@@ -345,7 +345,7 @@
       }
       function drawBack(){
         var g = G, W = g.W, H = g.H, h = ['<defs><linearGradient id="ek2g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ek2s-wall0"/><stop offset="1" class="ek2s-wall1"/></linearGradient><linearGradient id="ek2g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ek2s-bn0"/><stop offset="1" class="ek2s-bn1"/></linearGradient></defs>'];
-        h.push('<rect class="ek2-wall" x="0" y="0" width="' + W + '" height="' + g.benchY + '"/>');
+        h.push('<rect class="ek2-wall" x="0" y="0" width="' + W + '" height="' + g.benchY + '"/>'); h.push(window.LevlFx.art.lab(W, g.benchY, { win: 0.36, shelf: null }));
         var tl = [];
         for(var y = 46; y < g.benchY; y += 46) tl.push('M0 ' + y + 'H' + W);
         for(var r0 = 0, yy = 0; yy < g.benchY; yy += 46, r0++) for(var x = (r0 % 2) * 46; x < W; x += 92) tl.push('M' + x + ' ' + yy + 'V' + Math.min(g.benchY, yy + 46));

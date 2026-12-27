@@ -50,3 +50,8 @@
 /* a molecule wandering in air or water */
 .fx-float{animation:fx-float var(--fx-d,12s) ease-in-out var(--fx-l,0s) infinite;}
 @keyframes fx-float{0%,100%{transform:translate(0,0) rotate(0deg);}22%{transform:translate(calc(var(--fx-x,14px) * .7),calc(var(--fx-x,14px) * -.35)) rotate(50deg);}48%{transform:translate(calc(var(--fx-x,14px) * .2),calc(var(--fx-x,14px) * .3)) rotate(-30deg);}74%{transform:translate(calc(var(--fx-x,14px) * -.7),calc(var(--fx-x,14px) * -.1)) rotate(-80deg);}}
+
+/* the quiet classroom (A.lab) */
+.fx-lab{opacity:.62;} .fx-labw{fill:#EEF3F7;} .fx-labd{fill:#D9E3EA;} .fx-labr{fill:#C3A98A;} .fx-labs{fill:#BFE0F5;} .fx-labh{fill:#8DBB86;} .fx-labf{fill:none;stroke:#fff;}
+:root[data-theme="dark"] .fx-lab{opacity:.34;} :root[data-theme="dark"] .fx-labw{fill:#33475C;} :root[data-theme="dark"] .fx-labd{fill:#2A3B4D;} :root[data-theme="dark"] .fx-labr{fill:#7C684F;} :root[data-theme="dark"] .fx-labs{fill:#3E6C8E;} :root[data-theme="dark"] .fx-labf{stroke:#8FA3B5;}
+.fx-grain{fill:none;stroke:#000;stroke-opacity:.13;stroke-width:1.4;stroke-linecap:round;}

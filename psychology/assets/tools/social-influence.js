@@ -65,6 +65,8 @@
   function n1(v){ return Math.round(v * 10) / 10; }
   function person(o){
     var a = o.age == null ? 30 : o.age, h = o.h, x = o.x, y = o.y, fc = o.facing || 1, pose = o.pose || 'stand';
+    var real = window.LevlFx && window.LevlFx.art.cast({ x: x, y: y, h: h, age: a, pose: pose, face: o.face, facing: fc, look: o.look, floor: o.floor, gray: o.gray, who: o.who, long: o.hairStyle === 'long' || o.hairStyle === 'bun', si: Math.max(0, SKIN.indexOf(o.skin || SKIN[1])) });
+    if(real) return '<g class="si-person">' + real.svg + (o.prop ? o.prop(real.geo) : '') + '</g>';
     if(pose === 'baby') return baby(o);
     var heads = a < 3 ? 4.4 : a < 7 ? 5.1 : a < 12 ? 5.9 : a < 16 ? 6.8 : 7.4;
     var seated = pose === 'sit' || pose === 'write';
