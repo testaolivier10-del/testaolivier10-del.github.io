@@ -1,0 +1,72 @@
+{
+ "topic": "michaelis-menten",
+ "hook": "Raise the substrate tenfold and an enzyme may work ten times faster, or hardly faster at all. One number tells you which: how the concentration compares with the <i>K</i><sub>m</sub> of the enzyme.",
+ "prereq": [
+  {
+   "q": "What is the initial rate?",
+   "options": [
+    "The slope at the start of the progress curve",
+    "The average rate over the whole reaction",
+    "The amount of product at the end"
+   ],
+   "correct": 0,
+   "why": "At the start you know the substrate concentration.",
+   "review": "initial-rates"
+  },
+  {
+   "q": "A site has a dissociation constant of 2 μM. What share is filled at 2 μM of free ligand?",
+   "options": [
+    "Half",
+    "A quarter",
+    "All of it"
+   ],
+   "correct": 0,
+   "why": "The enzyme equation has the same shape as the binding equation.",
+   "review": "binding-equilibria"
+  }
+ ],
+ "figure": {
+  "figure": "michaelis-menten-curve",
+  "caption": "Half of the maximum rate is reached at the Km."
+ },
+ "chain": [
+  {
+   "cause": "More substrate is added",
+   "effect": "more active sites are full"
+  },
+  {
+   "cause": "More full sites",
+   "effect": "more product forms each second"
+  },
+  {
+   "cause": "Nearly all sites are full",
+   "effect": "extra substrate hardly helps: the rate nears <i>V</i><sub>max</sub>"
+  },
+  {
+   "cause": "Half of the sites are full",
+   "effect": "the rate is <i>V</i><sub>max</sub>/2 and [S] equals <i>K</i><sub>m</sub>"
+  }
+ ],
+ "ideas": [
+  "<i>v</i><sub>0</sub> = <i>V</i><sub>max</sub>[S]/(<i>K</i><sub>m</sub> + [S])",
+  "<b>[S] = <i>K</i><sub>m</sub>:</b> half of the maximum. <b>9 times <i>K</i><sub>m</sub>:</b> 90%. <b>A ninth of <i>K</i><sub>m</sub>:</b> 10%.",
+  "<i>V</i><sub>max</sub> depends on how much enzyme there is. <i>K</i><sub>m</sub> does not.",
+  "<i>K</i><sub>m</sub> = (<i>k</i><sub>−1</sub> + <i>k</i><sub>2</sub>)/<i>k</i><sub>1</sub>. It is close to <i>K</i><sub>d</sub> only if <i>k</i><sub>2</sub> is small.",
+  "A high <i>K</i><sub>m</sub> can be made up for with more substrate. A low <i>V</i><sub>max</sub> cannot."
+ ],
+ "misconception": {
+  "wrong": "A high <i>K</i><sub>m</sub> means a fast enzyme.",
+  "right": "<i>K</i><sub>m</sub> is a concentration. A high value means that the enzyme needs more substrate to get half full. Speed is a separate number."
+ },
+ "check": [
+  "bch-michaelis-menten-1",
+  "bch-michaelis-menten-3",
+  "bch-michaelis-menten-4",
+  "bch-michaelis-menten-6",
+  "bch-michaelis-menten-8",
+  "bch-michaelis-menten-11",
+  "bch-michaelis-menten-15",
+  "bch-michaelis-menten-17"
+ ],
+ "summary": "An enzyme fills with substrate the way any protein fills with ligand, and its rate follows. The curve climbs, bends and levels off at <i>V</i><sub>max</sub>. <i>K</i><sub>m</sub> is the substrate concentration at half of that height. Compare the concentration in the cell with <i>K</i><sub>m</sub> and you know whether substrate or enzyme sets the pace."
+}

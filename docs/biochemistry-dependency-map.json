@@ -2133,6 +2133,68 @@
    ]
   },
   {
+   "id": "dihedral-angle",
+   "term": "dihedral angle",
+   "aliases": [
+    "dihedral angles",
+    "torsion angle",
+    "torsion angles"
+   ],
+   "taughtIn": "ramachandran",
+   "dependsOn": [
+    "peptide-backbone"
+   ]
+  },
+  {
+   "id": "phi",
+   "term": "phi",
+   "aliases": [
+    "φ"
+   ],
+   "taughtIn": "ramachandran",
+   "dependsOn": [
+    "dihedral-angle"
+   ]
+  },
+  {
+   "id": "psi",
+   "term": "psi",
+   "aliases": [
+    "ψ"
+   ],
+   "taughtIn": "ramachandran",
+   "dependsOn": [
+    "dihedral-angle"
+   ]
+  },
+  {
+   "id": "steric-clash",
+   "term": "steric clash",
+   "aliases": [
+    "steric clashes"
+   ],
+   "taughtIn": "ramachandran",
+   "dependsOn": [
+    "van-der-waals"
+   ]
+  },
+  {
+   "id": "ramachandran-plot",
+   "term": "Ramachandran plot",
+   "aliases": [
+    "Ramachandran plots",
+    "Ramachandran",
+    "allowed region",
+    "allowed regions"
+   ],
+   "taughtIn": "ramachandran",
+   "dependsOn": [
+    "phi",
+    "psi",
+    "steric-clash"
+   ]
+  },
+  {
    "id": "crude-extract",
    "term": "crude extract",
    "aliases": [
@@ -2555,6 +2617,82 @@
    ],
    "taughtIn": "protein-structure-methods",
    "dependsOn": []
+  },
+  {
+   "id": "ligand",
+   "term": "ligand",
+   "aliases": [
+    "ligands"
+   ],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": []
+  },
+  {
+   "id": "dissociation-constant",
+   "term": "dissociation constant",
+   "aliases": [
+    "Kd"
+   ],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "fractional-saturation",
+   "term": "fractional saturation",
+   "aliases": [
+    "fraction bound"
+   ],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "ligand"
+   ]
+  },
+  {
+   "id": "binding-curve",
+   "term": "binding curve",
+   "aliases": [
+    "binding curves",
+    "hyperbolic"
+   ],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "fractional-saturation",
+    "dissociation-constant"
+   ]
+  },
+  {
+   "id": "binding-affinity",
+   "term": "binding affinity",
+   "aliases": [],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "dissociation-constant"
+   ]
+  },
+  {
+   "id": "binding-specificity",
+   "term": "binding specificity",
+   "aliases": [],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "dissociation-constant"
+   ]
+  },
+  {
+   "id": "rate-constants-binding",
+   "term": "association and dissociation rate constants",
+   "aliases": [
+    "off rate",
+    "on rate",
+    "off rates",
+    "on rates"
+   ],
+   "taughtIn": "binding-equilibria",
+   "dependsOn": [
+    "dissociation-constant"
+   ]
   },
   {
    "id": "active-site",
@@ -3396,6 +3534,81 @@
    ]
   },
   {
+   "id": "fatty-acid",
+   "term": "fatty acid",
+   "aliases": [
+    "fatty acids"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": []
+  },
+  {
+   "id": "saturated-fatty-acid",
+   "term": "saturated fatty acid",
+   "aliases": [
+    "saturated fatty acids",
+    "saturated fat",
+    "saturated fats"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "fatty-acid"
+   ]
+  },
+  {
+   "id": "unsaturated-fatty-acid",
+   "term": "unsaturated fatty acid",
+   "aliases": [
+    "unsaturated fatty acids",
+    "unsaturated fat",
+    "monounsaturated",
+    "polyunsaturated"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "fatty-acid"
+   ]
+  },
+  {
+   "id": "trans-fat",
+   "term": "trans fatty acid",
+   "aliases": [
+    "trans fatty acids",
+    "trans fat",
+    "trans fats"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "unsaturated-fatty-acid"
+   ]
+  },
+  {
+   "id": "omega-carbon",
+   "term": "omega-3 fatty acid",
+   "aliases": [
+    "omega-3",
+    "omega-6",
+    "omega-3 fatty acids"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "unsaturated-fatty-acid"
+   ]
+  },
+  {
+   "id": "triacylglycerol",
+   "term": "triacylglycerol",
+   "aliases": [
+    "triacylglycerols",
+    "triglyceride",
+    "triglycerides"
+   ],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "fatty-acid"
+   ]
+  },
+  {
    "id": "signal-transduction",
    "term": "signal transduction",
    "aliases": [],
@@ -3849,6 +4062,49 @@
    "taughtIn": "atp-coupling",
    "dependsOn": [
     "phosphoanhydride"
+   ]
+  },
+  {
+   "id": "half-reaction",
+   "term": "half-reaction",
+   "aliases": [
+    "half-reactions"
+   ],
+   "taughtIn": "biological-redox",
+   "dependsOn": []
+  },
+  {
+   "id": "redox-couple",
+   "term": "redox couple",
+   "aliases": [
+    "redox couples"
+   ],
+   "taughtIn": "biological-redox",
+   "dependsOn": [
+    "half-reaction"
+   ]
+  },
+  {
+   "id": "reduction-potential",
+   "term": "reduction potential",
+   "aliases": [
+    "reduction potentials",
+    "standard reduction potential",
+    "redox potential"
+   ],
+   "taughtIn": "biological-redox",
+   "dependsOn": [
+    "redox-couple",
+    "biochemical-standard-state"
+   ]
+  },
+  {
+   "id": "redox-free-energy",
+   "term": "free energy of electron transfer",
+   "aliases": [],
+   "taughtIn": "biological-redox",
+   "dependsOn": [
+    "reduction-potential"
    ]
   },
   {
@@ -4591,6 +4847,78 @@
    ]
   },
   {
+   "id": "complex-i",
+   "term": "Complex I",
+   "aliases": [
+    "NADH dehydrogenase complex"
+   ],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": []
+  },
+  {
+   "id": "complex-ii",
+   "term": "Complex II",
+   "aliases": [],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": [
+    "complex-i"
+   ]
+  },
+  {
+   "id": "complex-iii",
+   "term": "Complex III",
+   "aliases": [
+    "cytochrome bc1"
+   ],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": [
+    "complex-i"
+   ]
+  },
+  {
+   "id": "complex-iv",
+   "term": "Complex IV",
+   "aliases": [
+    "cytochrome oxidase",
+    "cytochrome c oxidase"
+   ],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": [
+    "complex-iii"
+   ]
+  },
+  {
+   "id": "ubiquinone",
+   "term": "ubiquinone",
+   "aliases": [
+    "ubiquinol",
+    "coenzyme Q"
+   ],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": [
+    "complex-i"
+   ]
+  },
+  {
+   "id": "iron-sulfur-cluster",
+   "term": "iron-sulfur cluster",
+   "aliases": [
+    "iron-sulfur clusters"
+   ],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": []
+  },
+  {
+   "id": "q-cycle",
+   "term": "Q cycle",
+   "aliases": [],
+   "taughtIn": "electron-transport-complexes",
+   "dependsOn": [
+    "complex-iii",
+    "ubiquinone"
+   ]
+  },
+  {
    "id": "lipoprotein",
    "term": "lipoprotein",
    "aliases": [
@@ -4894,6 +5222,58 @@
    "taughtIn": "fatty-acid-synthesis",
    "dependsOn": [
     "fatty-acid-synthase"
+   ]
+  },
+  {
+   "id": "ampk",
+   "term": "AMP-activated protein kinase",
+   "aliases": [
+    "AMPK"
+   ],
+   "taughtIn": "fatty-acid-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "acc-isoforms",
+   "term": "ACC2",
+   "aliases": [
+    "ACC1"
+   ],
+   "taughtIn": "fatty-acid-regulation",
+   "dependsOn": [
+    "acetyl-coa-carboxylase"
+   ]
+  },
+  {
+   "id": "futile-cycle",
+   "term": "futile cycle",
+   "aliases": [
+    "futile cycles"
+   ],
+   "taughtIn": "fatty-acid-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "srebp",
+   "term": "SREBP",
+   "aliases": [
+    "SREBPs",
+    "SREBP-1c"
+   ],
+   "taughtIn": "fatty-acid-regulation",
+   "dependsOn": [
+    "fatty-acid-synthase"
+   ]
+  },
+  {
+   "id": "ppar-alpha",
+   "term": "PPARα",
+   "aliases": [
+    "PPAR-alpha"
+   ],
+   "taughtIn": "fatty-acid-regulation",
+   "dependsOn": [
+    "beta-oxidation"
    ]
   }
  ],

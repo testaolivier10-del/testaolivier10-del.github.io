@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "michaelis-menten-s1": {
+   "kind": "quantitative",
+   "title": "Finding the constants",
+   "text": "Initial rates were measured with the same amount of enzyme in each tube.",
+   "invented": true,
+   "table": {
+    "caption": "Initial rates (invented data for practice)",
+    "cols": [
+     "[S] (mM)",
+     "<i>v</i><sub>0</sub> (μM/min)"
+    ],
+    "rows": [
+     [
+      "1.0",
+      "22.5"
+     ],
+     [
+      "3.0",
+      "45.0"
+     ],
+     [
+      "6.0",
+      "60.0"
+     ],
+     [
+      "12",
+      "72.0"
+     ],
+     [
+      "300",
+      "89.1"
+     ],
+     [
+      "600",
+      "89.6"
+     ]
+    ]
+   }
+  },
+  "michaelis-menten-s2": {
+   "kind": "quantitative",
+   "title": "Two enzymes for one compound",
+   "text": "Two enzymes in a cell clear the same compound.",
+   "invented": true,
+   "table": {
+    "caption": "The two enzymes (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "<i>K</i><sub>m</sub> (μM)",
+     "<i>V</i><sub>max</sub> (nmol/min)"
+    ],
+    "rows": [
+     [
+      "X",
+      "5.0",
+      "20"
+     ],
+     [
+      "Y",
+      "2000",
+      "200"
+     ]
+    ]
+   }
+  },
+  "michaelis-menten-s3": {
+   "kind": "quantitative",
+   "title": "Three versions of an enzyme",
+   "text": "Two mutations change an enzyme in different ways. In the cell, the substrate is at 0.20 mM, and the amount of enzyme is the same in all three.",
+   "invented": true,
+   "table": {
+    "caption": "Constants of the three versions (invented data for practice)",
+    "cols": [
+     "Version",
+     "<i>K</i><sub>m</sub> (mM)",
+     "<i>V</i><sub>max</sub> (units)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "0.20",
+      "60"
+     ],
+     [
+      "Variant 1",
+      "2.0",
+      "60"
+     ],
+     [
+      "Variant 2",
+      "0.20",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-michaelis-menten-1",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does <i>K</i><sub>m</sub> tell you?",
+   "options": [
+    "The highest rate that the enzyme can reach",
+    "The time it takes to use half of the substrate",
+    "The substrate concentration that gives half of <i>V</i><sub>max</sub>",
+    "The substrate concentration at which the active sites are full"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>K</i><sub>m</sub> has the units of a concentration, such as mM or μM.",
+    "options": [
+     "That is <i>V</i><sub>max</sub>.",
+     "<i>K</i><sub>m</sub> is a concentration, not a time.",
+     "Right: put [S] = <i>K</i><sub>m</sub> into the equation and the rate is <i>V</i><sub>max</sub>/2.",
+     "No concentration fills them completely. At 9 times <i>K</i><sub>m</sub>, 90% are full."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-2",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "To the nearest 10, what is <i>V</i><sub>max</sub>, in μM per minute?",
+   "stimulus": "michaelis-menten-s1",
+   "why": {
+    "correct": "Doubling [S] from 300 to 600 mM hardly changes the rate, so it is close to its limit: 90 μM/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          89.1,
+          303
+         ]
+        },
+        300
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the rate at 3.0 mM, where the curve is still climbing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-3",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>m</sub>, in mM?",
+   "stimulus": "michaelis-menten-s1",
+   "why": {
+    "correct": "Half of 90 is 45, and that rate is reached at 3.0 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is half of the maximum rate. The Km is the substrate concentration that gives it."
+     },
+     {
+      "value": 150,
+      "why": "That is half of 300 mM. Halve the rate, not the concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-4",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What rate do you expect at 27 mM, in μM per minute?",
+   "stimulus": "michaelis-menten-s1",
+   "why": {
+    "correct": "$\\frac{90 \\times 27}{3 + 27} = 81$ μM/min, which is 90% of the maximum."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      90,
+      3,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        22.5,
+        27
+       ]
+      },
+      "why": "The rate does not rise in a straight line. Use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-5",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 12 to 300 mM, [S] rises 25 times and the rate by only about a quarter. Why?",
+   "stimulus": "michaelis-menten-s1",
+   "options": [
+    "Most active sites are already full at 12 mM",
+    "Most of the enzyme has unfolded at 300 mM",
+    "The value of <i>K</i><sub>m</sub> has risen 25 times as well",
+    "The substrate has run out in the tube at 300 mM"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "12 mM is four times <i>K</i><sub>m</sub>, and 4/(1 + 4) = 80%.",
+    "options": [
+     "Right: 80% are full, so there is little left to gain.",
+     "Then the rate would fall. It keeps rising slowly.",
+     "<i>K</i><sub>m</sub> is a constant of the enzyme and its substrate.",
+     "These are initial rates, taken before much is used."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-6",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does X work at 10 μM, in nmol per minute?",
+   "stimulus": "michaelis-menten-s2",
+   "why": {
+    "correct": "$\\frac{20 \\times 10}{5 + 10} = 13$ nmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      20,
+      5,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.5
+       ]
+      },
+      "why": "The rate is half the maximum at 5.0 μM, not at 10. Use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-7",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does Y work at 1000 μM, in nmol per minute?",
+   "stimulus": "michaelis-menten-s2",
+   "why": {
+    "correct": "$\\frac{200 \\times 1000}{2000 + 1000} = 67$ nmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      200,
+      2000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        2
+       ]
+      },
+      "why": "Half of the maximum comes at 2000 μM. At 1000 μM a third of the sites are full."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-8",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The compound doubles from 1000 to 2000 μM. How do the two enzymes respond?",
+   "stimulus": "michaelis-menten-s2",
+   "options": [
+    "X doubles its rate and Y hardly changes",
+    "Both of them double their rates",
+    "Neither rate changes, since both are full",
+    "Y speeds up by half and X hardly changes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An enzyme responds best to changes near or below its <i>K</i><sub>m</sub>.",
+    "options": [
+     "It is the other way round: X was already full at 1000 μM.",
+     "X has no room left, and Y rises less than twofold.",
+     "Y is only a third full at 1000 μM.",
+     "Right: Y goes from 67 to 100, and X stays at 20."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-9",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what concentration of the compound do X and Y work at the same rate, in μM?",
+   "stimulus": "michaelis-menten-s2",
+   "why": {
+    "correct": "Set $\\frac{20}{5 + S} = \\frac{200}{2000 + S}$. Then $40000 + 20S = 1000 + 200S$, so $S = \\frac{39000}{180} = 217$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          2000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        200,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        5,
+        2000
+       ]
+      },
+      "why": "The midpoint of the two Km values has no special meaning. Set the two rates equal and solve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-10",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate of variant 1 in the cell, in units?",
+   "stimulus": "michaelis-menten-s3",
+   "why": {
+    "correct": "$\\frac{60 \\times 0.20}{2.0 + 0.20} = 5.5$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      60,
+      2,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the usual enzyme, whose Km equals the cell concentration. Use 2.0 mM for variant 1."
+     },
+     {
+      "value": 6,
+      "why": "The rate is not quite a tenth of the maximum. Add [S] to the Km in the bottom of the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-11",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A treatment raises the substrate in the cell to 2.0 mM. Which variant then works as fast as the usual enzyme did at 0.20 mM?",
+   "stimulus": "michaelis-menten-s3",
+   "options": [
+    "Variant 2, which reaches 60 units",
+    "Variant 1, which reaches 30 units",
+    "Both of them, at 30 units",
+    "Neither, since a mutation is permanent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More substrate can make up for a high <i>K</i><sub>m</sub>. It cannot raise <i>V</i><sub>max</sub>.",
+    "options": [
+     "Its maximum is 12 units, however much substrate there is.",
+     "Right: 2.0 mM equals its <i>K</i><sub>m</sub>, so half of 60 units.",
+     "Variant 2 reaches 10.9 units and stops near 12.",
+     "The mutation stays, but more substrate can make up for weak binding."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-12",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in the protein best fits variant 2?",
+   "stimulus": "michaelis-menten-s3",
+   "options": [
+    "A side chain that holds the substrate is lost",
+    "The gene now makes ten times more enzyme",
+    "A side chain that moves a proton in the reaction is lost",
+    "The substrate now fits into the pocket better than before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same <i>K</i><sub>m</sub> with a lower <i>V</i><sub>max</sub> points to the chemistry, not to binding.",
+    "options": [
+     "That would raise <i>K</i><sub>m</sub>, as in variant 1.",
+     "That would raise <i>V</i><sub>max</sub>, and the amount is stated to be the same.",
+     "Right: binding looks the same, but each full site works more slowly.",
+     "That would lower <i>K</i><sub>m</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-13",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enzyme has <i>k</i><sub>1</sub> = 4.0 μM<sup>−1</sup> s<sup>−1</sup>, <i>k</i><sub>−1</sub> = 100 s<sup>−1</sup> and <i>k</i><sub>2</sub> = 60 s<sup>−1</sup>. What is its <i>K</i><sub>m</sub>, in μM?",
+   "why": {
+    "correct": "$K_m = \\frac{k_{-1} + k_2}{k_1} = \\frac{160}{4.0} = 40$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        100,
+        60
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        4
+       ]
+      },
+      "why": "That is the dissociation constant. The Km includes both ways out of ES."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-14",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For that enzyme, how does <i>K</i><sub>m</sub> compare with the <i>K</i><sub>d</sub> of the substrate?",
+   "options": [
+    "<i>K</i><sub>m</sub> is larger, because ES also breaks down to product",
+    "They are equal, because both describe binding",
+    "<i>K</i><sub>m</sub> is smaller, because the reaction pulls substrate in",
+    "It makes no sense to compare them, because their units differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a low <i>K</i><sub>m</sub> often means tight binding, but not in every case.",
+    "options": [
+     "Right: <i>K</i><sub>d</sub> is 100/4.0 = 25 μM and <i>K</i><sub>m</sub> is 40 μM.",
+     "They are close only when <i>k</i><sub>2</sub> is far smaller than <i>k</i><sub>−1</sub>.",
+     "<i>k</i><sub>2</sub> is added in the top of the fraction, so it raises <i>K</i><sub>m</sub>.",
+     "Both are concentrations."
+    ]
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-15",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An enzyme has a <i>K</i><sub>m</sub> of 0.15 mM. Write the setup for the substrate concentration that gives 80% of <i>V</i><sub>max</sub>. Then give the number in mM.",
+   "why": {
+    "correct": "From $0.80 = \\frac{S}{0.15 + S}$ you get $S = \\frac{0.80 \\times 0.15}{0.20} = 0.60$ mM, four times the <i>K</i><sub>m</sub>."
+   },
+   "setup": {
+    "answer": "0.8*0.15/(1 - 0.8)",
+    "mistakes": [
+     {
+      "expr": "0.8*0.15",
+      "why": "That takes 80% of the Km. Solve the equation for [S]."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4,
+       0.15
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-16",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the two ends of the curve.",
+   "why": {
+    "correct": "Below <i>K</i><sub>m</sub>, substrate is the limit. Above it, enzyme is."
+   },
+   "specific": {
+    "frame": "When [S] is far below <i>K</i><sub>m</sub>, doubling [S] ___ the rate. When [S] is far above <i>K</i><sub>m</sub>, doubling [S] ___ the rate, and doubling the enzyme ___ it.",
+    "slots": {
+     "a": {
+      "label": "Low [S]",
+      "options": [
+       "nearly doubles",
+       "hardly changes",
+       "halves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the other end of the curve, where the sites are full.",
+       "2": "More substrate does not slow a simple enzyme."
+      }
+     },
+     "b": {
+      "label": "High [S]",
+      "options": [
+       "hardly changes",
+       "nearly doubles",
+       "halves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sites are already full, so extra substrate has nowhere to go.",
+       "2": "More substrate does not slow a simple enzyme."
+      }
+     },
+     "c": {
+      "label": "More enzyme",
+      "options": [
+       "doubles",
+       "hardly changes",
+       "halves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Twice as many sites give twice the rate.",
+       "2": "More sites mean more product, not less."
+      }
+     }
+    },
+    "model": "When [S] is far below Km, doubling [S] nearly doubles the rate. Far above Km, doubling [S] hardly changes the rate, and doubling the enzyme doubles it."
+   }
+  },
+  {
+   "id": "bch-michaelis-menten-17",
+   "unit": "enzyme-kinetics",
+   "topic": "michaelis-menten",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You use twice as much enzyme in every tube. What happens? Select all that apply.",
+   "options": [
+    "<i>K</i><sub>m</sub> doubles",
+    "<i>V</i><sub>max</sub> doubles",
+    "<i>K</i><sub>m</sub> is cut in half",
+    "The curve reaches half of its height at a higher [S]"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The whole curve is stretched upward. Its half point stays over the same [S].",
+    "options": [
+     "Not right: <i>K</i><sub>m</sub> is a property of the enzyme and its substrate.",
+     "Right: there are twice as many sites.",
+     "Not right: half of the sites are full at the same [S] as before.",
+     "Not right: the curve is taller, but it reaches half of its height at the same [S]."
+    ]
+   }
+  }
+ ]
+}
