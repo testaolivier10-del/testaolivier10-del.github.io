@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "microbial-taxonomy-s1": {
+   "kind": "quantitative",
+   "title": "Three isolates",
+   "text": "A lab reads 1,500 bases of the 16S rRNA gene from three microbes found in a stream and compares each with its closest match in a database.",
+   "invented": true,
+   "table": {
+    "caption": "16S rRNA comparison (invented data for practice)",
+    "cols": [
+     "Isolate",
+     "Closest match",
+     "Bases that differ (of 1,500)"
+    ],
+    "rows": [
+     [
+      "K1",
+      "<i>Pseudomonas</i> species 1",
+      "6"
+     ],
+     [
+      "K2",
+      "<i>Bacillus</i> species 4",
+      "42"
+     ],
+     [
+      "K3",
+      "an archaeon from the sea floor",
+      "270"
+     ]
+    ]
+   }
+  },
+  "microbial-taxonomy-s2": {
+   "kind": "quantitative",
+   "title": "Building a tree",
+   "text": "The numbers of differences in the same 200 bases are counted for four microbes.",
+   "invented": true,
+   "table": {
+    "caption": "Differences between pairs (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Differences"
+    ],
+    "rows": [
+     [
+      "1 and 2",
+      "4"
+     ],
+     [
+      "3 and 4",
+      "10"
+     ],
+     [
+      "1 and 3",
+      "38"
+     ],
+     [
+      "1 and 4",
+      "40"
+     ],
+     [
+      "2 and 3",
+      "39"
+     ],
+     [
+      "2 and 4",
+      "41"
+     ]
+    ]
+   }
+  },
+  "microbial-taxonomy-s3": {
+   "kind": "quantitative",
+   "title": "Two strains, one species",
+   "text": "Two strains of one species are sequenced. Strain G is a harmless gut resident. Strain H came from a patient.",
+   "invented": true,
+   "table": {
+    "caption": "Genes in the two strains (invented data for practice)",
+    "cols": [
+     "Set of genes",
+     "Number"
+    ],
+    "rows": [
+     [
+      "In strain G",
+      "4,200"
+     ],
+     [
+      "In strain H",
+      "5,100"
+     ],
+     [
+      "In both",
+      "3,600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-microbial-taxonomy-1",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which name is written correctly for the first time it appears in a report?",
+   "options": [
+    "Escherichia Coli, with two capital letters",
+    "<i>E. coli</i>, with the genus as one letter",
+    "<i>Escherichia coli</i>, in italics",
+    "<i>escherichia coli</i>, in small letters"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After the first use, <i>E. coli</i> is fine.",
+    "options": [
+     "The species word starts with a small letter, and the name goes in italics.",
+     "The short form is for later uses. Write the genus in full the first time.",
+     "Right: genus with a capital, species with a small letter, both in italics.",
+     "The genus takes a capital letter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-2",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the percent identity between K1 and its closest match?",
+   "stimulus": "microbial-taxonomy-s1",
+   "why": {
+    "correct": "1,494 of 1,500 bases are the same: $\\frac{1494}{1500} = 99.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1500,
+        6
+       ]
+      },
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the percent that differ. Identity counts the bases that match."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-3",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A common rule of thumb says that two microbes with less than 98.7% identity in this gene are different species. How many differences in 1,500 bases does that allow at most? Give a whole number.",
+   "stimulus": "microbial-taxonomy-s1",
+   "why": {
+    "correct": "$1500 \\times 0.013 = 19.5$, so up to 19 differences keep the identity at or above 98.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1500,
+          0.013
+         ]
+        },
+        0.5
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.13
+       ]
+      },
+      "why": "You used 13%. The gap from 98.7% to 100% is 1.3%, or 0.013."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-4",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "K1 is 99.6% identical to its match. What is the most careful conclusion?",
+   "stimulus": "microbial-taxonomy-s1",
+   "options": [
+    "K1 is the same strain as the match",
+    "K1 is a new species in the same genus",
+    "K1 causes the same diseases as the match",
+    "K1 may be the same species as the match"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rule can show that two microbes are <i>different</i> species. It cannot prove that they are the same.",
+    "options": [
+     "Strains differ in genes that 16S rRNA does not show.",
+     "A new species would usually show more differences than this.",
+     "The gene says nothing about disease.",
+     "Right: it passes the rule, but some different species share nearly the same 16S rRNA. Whole genomes would settle it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-5",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result for K3 show best?",
+   "stimulus": "microbial-taxonomy-s1",
+   "options": [
+    "Its closest match is a distant relative",
+    "It is a eukaryote, since no close match was found",
+    "It came from the sea floor as well",
+    "The gene was read badly and should be ignored"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many microbes in nature have no close relative that anyone has grown and named.",
+    "options": [
+     "Right: 270 of 1,500 bases differ, so the identity is 82%.",
+     "Its closest relative in the database is an archaeon, which is a prokaryote.",
+     "A distant relative lives there. That does not show where K3 comes from.",
+     "A large difference is what you expect from a little studied group."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-6",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement describes the tree that fits these numbers?",
+   "stimulus": "microbial-taxonomy-s2",
+   "options": [
+    "Microbes 1 and 3 pair up, and 2 and 4 pair up",
+    "Microbes 1 and 2 pair up, and 3 and 4 pair up",
+    "Microbe 4 splits off first, then 3, then 1 and 2",
+    "The four branch from one point at the same time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the smallest number first and join that pair. Then look for the next.",
+    "options": [
+     "Those pairs differ at 38 and 41 bases, far more than the closest pairs.",
+     "Right: the two small numbers mark the two pairs. Every number between the pairs is about 40.",
+     "Then 3 would be closer to 1 than to 4. It is not.",
+     "Then the six numbers would be about equal."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-7",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that this stretch gathers 1 difference between two lines for every 25 million years since they split. How many million years ago did microbes 3 and 4 split?",
+   "stimulus": "microbial-taxonomy-s2",
+   "why": {
+    "correct": "$10 \\times 25 = 250$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        10
+       ]
+      },
+      "why": "You divided. Each difference stands for 25 million years, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-8",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the calculation of the age take for granted?",
+   "stimulus": "microbial-taxonomy-s2",
+   "options": [
+    "That the four microbes live in the same place",
+    "That the four microbes have the same shape",
+    "That changes build up at a steady rate",
+    "That microbes 1 and 2 died out long ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real estimates check the rate with fossils or other dated events, and they come with wide ranges.",
+    "options": [
+     "Where they live does not enter the calculation.",
+     "Shape is not used here.",
+     "Right: if one line changed faster than another, the ages would be off.",
+     "They are alive. Their genes were read."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-9",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the genes of strain H are missing from strain G?",
+   "stimulus": "microbial-taxonomy-s3",
+   "why": {
+    "correct": "$5100 - 3600 = 1500$ genes, and $\\frac{1500}{5100} = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5100,
+        3600
+       ]
+      },
+      5100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3600,
+        5100
+       ]
+      },
+      "why": "That is the percent they share. Subtract the shared genes first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-10",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of different genes found in the two strains together. Then give the number.",
+   "stimulus": "microbial-taxonomy-s3",
+   "why": {
+    "correct": "Adding counts the shared genes twice, so take them off once: $4200 + 5100 - 3600 = 5700$."
+   },
+   "setup": {
+    "answer": "4200 + 5100 - 3600",
+    "mistakes": [
+     {
+      "expr": "4200 + 5100",
+      "why": "That counts each shared gene twice. Subtract the 3,600 once."
+     },
+     {
+      "expr": "4200 + 5100 + 3600",
+      "why": "The shared genes are already inside both numbers. Subtract them once."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         4200,
+         5100
+        ]
+       },
+       3600
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-11",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the name of the species not enough for a lab that traces an outbreak?",
+   "stimulus": "microbial-taxonomy-s3",
+   "options": [
+    "Species names change too often to be useful",
+    "Strains of a species can differ in harm",
+    "A species name gives no clue about a microbe",
+    "Two species may be given the same name"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reports therefore add the strain. <i>E. coli</i> O157:H7 can cause severe illness, while <i>E. coli</i> K-12 is used in teaching labs.",
+    "options": [
+     "Names do change now and then, but that is not the problem here.",
+     "Right: strain G is harmless and H is not, and both have the same species name.",
+     "It tells you a great deal. It just does not separate G from H.",
+     "The rules allow each name to be used once."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-12",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why did biologists choose a ribosomal RNA to compare all living things?",
+   "options": [
+    "Every cell has one, and it changes slowly",
+    "It is the longest molecule found in any cell",
+    "It differs between the cells of one species",
+    "It is found in viruses as well as in cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A useful molecule must be present in everyone and change at a pace you can read.",
+    "options": [
+     "Right: all cells make proteins on ribosomes, so the same molecule can be lined up across all life.",
+     "DNA is far longer. Length is not the reason.",
+     "Then it could not group cells at all.",
+     "Viruses have no ribosomes, so this method leaves them out."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-13",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has no nucleus. Its ribosomal RNA is about as different from that of <i>E. coli</i> as yours is. Complete the reasoning.",
+   "why": {
+    "correct": "Carl Woese reasoned in this way in 1977, when he found that some \"bacteria\" were not bacteria."
+   },
+   "specific": {
+    "frame": "No nucleus rules out ___. The large difference from <i>E. coli</i> suggests that it is not a member of ___. It most likely belongs to ___.",
+    "slots": {
+     "a": {
+      "label": "Ruled out first",
+      "options": [
+       "Eukarya",
+       "Archaea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Archaea have no nucleus, so this finding does not rule them out."
+      }
+     },
+     "b": {
+      "label": "Ruled out next",
+      "options": [
+       "Bacteria",
+       "Eukarya"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one went out with the first clue."
+      }
+     },
+     "c": {
+      "label": "Domain",
+      "options": [
+       "Archaea",
+       "Bacteria",
+       "a fourth domain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>E. coli</i> is a bacterium, and other bacteria are closer to it than you are.",
+       "2": "A few candidates have been discussed, but none is accepted."
+      }
+     }
+    },
+    "model": "No nucleus rules out Eukarya, and the difference from <i>E. coli</i> argues against Bacteria. The cell most likely belongs to Archaea."
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-14",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic's older records use names that have since changed. Which older and newer names are matched correctly? Select all that apply.",
+   "options": [
+    "<i>Clostridium difficile</i> is now <i>Clostridioides difficile</i>",
+    "<i>Escherichia coli</i> is now <i>Klebsiella coli</i>",
+    "<i>Propionibacterium acnes</i> is now <i>Cutibacterium acnes</i>",
+    "<i>Enterobacter aerogenes</i> is now <i>Pseudomonas aerogenes</i>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A name changes when genes show that a species sits closer to another group. The microbe itself is the same.",
+    "options": [
+     "Right: it was moved to a new genus in 2016.",
+     "Not right: <i>Escherichia coli</i> keeps its name.",
+     "Right: the skin species were moved to a new genus in 2016.",
+     "Not right: since 2017 it is <i>Klebsiella aerogenes</i>."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-15",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the three domains are right? Select all that apply.",
+   "options": [
+    "Bacteria and Archaea are grouped together because they share a recent ancestor",
+    "Eukarya holds the plants and animals but not the single cells",
+    "Viruses form one of the three domains",
+    "A yeast is a closer relative of yours than of a bacterium"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The word prokaryote describes a kind of cell. It is not a branch of the tree.",
+    "options": [
+     "Not right: they share having no nucleus. Archaea are closer relatives of eukaryotes.",
+     "Not right: protozoa, algae and yeasts are in it too.",
+     "Not right: they have no cells and no ribosomes, and they are classified separately.",
+     "Right: both of you are in Eukarya."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-16",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report compares <i>Staphylococcus aureus</i> with <i>Streptococcus agalactiae</i>. Why is \"<i>S.</i>\" a poor short form here?",
+   "options": [
+    "Short forms are not allowed in the names of pathogens",
+    "Both genera begin with S, so readers may mix them up",
+    "The two species belong to one genus with a single name",
+    "The letter S is kept for the word species in taxonomy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A short form is there to help the reader. If it hides which genus you mean, write the word out.",
+    "options": [
+     "They are allowed for any species after its first use.",
+     "Right: spell out the genus, or use a longer short form, when two of them share a letter.",
+     "They belong to two genera, and the full names show it.",
+     "That is written \"sp.\" and is a different thing."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-taxonomy-17",
+   "unit": "microbial-world",
+   "topic": "microbial-taxonomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Average identity across shared genes is 94.2% between microbes 5 and 6 and 98.8% between 5 and 7. With a cutoff of 95%, how many species do the three make, if 6 and 7 are 94.0% identical?",
+   "why": {
+    "correct": "Microbes 5 and 7 pass the cutoff and form one species. Microbe 6 is below it with both, so it is a second species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Microbes 5 and 7 are 98.8% identical, above the cutoff, so they count as one species."
+     },
+     {
+      "value": 1,
+      "why": "Microbe 6 is below 95% with both of the others, so it stands apart."
+     }
+    ]
+   }
+  }
+ ]
+}
