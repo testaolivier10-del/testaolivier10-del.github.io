@@ -1,0 +1,811 @@
+{
+ "stimuli": {
+  "transport-energetics-s1": {
+   "kind": "quantitative",
+   "title": "One cell, four ions",
+   "text": "A muscle cell has a membrane potential of −80 mV (−0.080 V), inside minus outside, at 310 K. At this temperature <i>RT</i> is 2.58 kJ/mol. Use <i>F</i> = 96.5 kJ/(V·mol).",
+   "invented": true,
+   "table": {
+    "caption": "Free ions inside and outside (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Inside (mM)",
+     "Outside (mM)"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup>",
+      "12",
+      "150"
+     ],
+     [
+      "K<sup>+</sup>",
+      "155",
+      "4.0"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "6.0",
+      "120"
+     ],
+     [
+      "Ca<sup>2+</sup>",
+      "0.00010",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "transport-energetics-s2": {
+   "kind": "quantitative",
+   "title": "How many Na<sup>+</sup> for each glucose?",
+   "text": "A lab puts an unknown Na<sup>+</sup> and glucose symporter into vesicles. The Na<sup>+</sup> outside is always 10 times the Na<sup>+</sup> inside. The lab sets the voltage and waits until glucose stops moving. Then it measures how many times more concentrated glucose is inside.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose built up by the symporter at 310 K (invented data for practice)",
+    "cols": [
+     "Voltage, inside minus outside (mV)",
+     "Glucose inside ÷ outside"
+    ],
+    "rows": [
+     [
+      "0",
+      "98"
+     ],
+     [
+      "−61.5",
+      "9800"
+     ]
+    ]
+   }
+  },
+  "transport-energetics-s3": {
+   "kind": "quantitative",
+   "title": "Can the pump afford it?",
+   "text": "A nerve cell has a membrane potential of −60 mV at 310 K. In this cell, splitting ATP gives −52 kJ/mol. The sodium-potassium pump moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in for each ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Cost of moving each ion (invented data for practice)",
+    "cols": [
+     "Move",
+     "Free energy change (kJ per mole of ion)"
+    ],
+    "rows": [
+     [
+      "Na<sup>+</sup> out, 15 to 145 mM",
+      "+11.6"
+     ],
+     [
+      "K<sup>+</sup> in, 4.5 to 140 mM",
+      "+3.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-transport-energetics-1",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the free energy change when Na<sup>+</sup> enters the cell, in kJ/mol?",
+   "stimulus": "transport-energetics-s1",
+   "why": {
+    "correct": "$2.58 \\ln\\frac{12}{150} + (1)(96.5)(-0.080) = -6.5 - 7.7 = -14.2$ kJ/mol. Both pushes point inward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      12,
+      150,
+      1,
+      -0.08,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        12,
+        150,
+        0,
+        0,
+        310
+       ]
+      },
+      "why": "That is the concentration part alone. Na+ is charged, so add the voltage part."
+     },
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        12,
+        150,
+        1,
+        0.08,
+        310
+       ]
+      },
+      "why": "Check the sign of the voltage. Moving in, the ion goes to the negative side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-2",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the free energy change when Ca<sup>2+</sup> enters the cell, in kJ/mol?",
+   "stimulus": "transport-energetics-s1",
+   "why": {
+    "correct": "$2.58 \\ln\\frac{0.00010}{1.5} + (2)(96.5)(-0.080) = -24.8 - 15.4 = -40.2$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      0.0001,
+      1.5,
+      2,
+      -0.08,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0001,
+        1.5,
+        1,
+        -0.08,
+        310
+       ]
+      },
+      "why": "The charge of Ca2+ is 2, so the voltage part counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-3",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which ion has almost no net push across this membrane?",
+   "stimulus": "transport-energetics-s1",
+   "options": [
+    "Na<sup>+</sup>",
+    "K<sup>+</sup>",
+    "Cl<sup>−</sup>",
+    "Ca<sup>2+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For Cl<sup>−</sup>: $2.58 \\ln\\frac{6.0}{120} = -7.7$, and $(-1)(96.5)(-0.080) = +7.7$. They cancel.",
+    "options": [
+     "Both parts push it in.",
+     "Its concentration pushes it out harder than the voltage pulls it in.",
+     "Right: its concentration pushes it in, and the negative inside pushes it back just as hard.",
+     "Both parts push it in, and very strongly."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-4",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A K<sup>+</sup> channel opens and nothing else changes. Which way does K<sup>+</sup> flow, and what does that do to the voltage?",
+   "stimulus": "transport-energetics-s1",
+   "options": [
+    "Out, and the inside becomes more negative",
+    "Out, and the inside becomes less negative",
+    "In, and the inside becomes less negative",
+    "In, and the inside becomes more negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Entry of K<sup>+</sup> costs $2.58 \\ln\\frac{155}{4.0} - 7.7 = +1.7$ kJ/mol, so it runs outward.",
+    "options": [
+     "Right: each K<sup>+</sup> that leaves takes a positive charge with it.",
+     "Losing positive charge makes the inside more negative.",
+     "The voltage pulls K<sup>+</sup> in, but the concentration push is larger.",
+     "Positive charge coming in would make it less negative."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-5",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many Na<sup>+</sup> move with each glucose?",
+   "stimulus": "transport-energetics-s2",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "Ten"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At 0 mV, the largest glucose ratio is the Na<sup>+</sup> ratio to the power of the number of Na<sup>+</sup>.",
+    "options": [
+     "At 0 mV one Na<sup>+</sup> with a tenfold gradient could build up glucose 10 times.",
+     "Right: two tenfold gradients multiply to 100, close to the 98 measured.",
+     "Three would allow up to 1000 times at 0 mV.",
+     "The gradient is tenfold. That is not the number of ions."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-6",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With this symporter at 0 mV, what is the largest glucose ratio that a Na<sup>+</sup> ratio of 15 could give?",
+   "stimulus": "transport-energetics-s2",
+   "why": {
+    "correct": "$15^2 = 225$. The free energy of two Na<sup>+</sup> moving in is used for one glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      15,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is for one Na+ with each glucose. This symporter uses two."
+     },
+     {
+      "value": 30,
+      "why": "The two gradients multiply. They do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-7",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a voltage of −61.5 mV raise the ratio by 100 times?",
+   "stimulus": "transport-energetics-s2",
+   "options": [
+    "Glucose is pulled in by the negative inside",
+    "The voltage makes the Na<sup>+</sup> gradient 100 times larger",
+    "The voltage makes the symporter turn 100 times faster",
+    "Each of two positive charges gains a factor of 10"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Voltage acts on the charges that move, and two Na<sup>+</sup> move with each glucose.",
+    "options": [
+     "Glucose has no charge.",
+     "The lab keeps the Na<sup>+</sup> ratio at 10.",
+     "Speed does not change where the balance lies.",
+     "Right: at 310 K, 61.5 mV is worth a factor of 10 for each charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-8",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a real gut cell the ratio stays far below the largest one possible. What is a good reason?",
+   "stimulus": "transport-energetics-s2",
+   "options": [
+    "The free energy equation holds for vesicles but not for cells",
+    "Glucose keeps leaving on the blood side of the cell",
+    "The symporter breaks down some of the glucose",
+    "The gut cell has no voltage across its membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The limit describes equilibrium. A working cell is not at equilibrium.",
+    "options": [
+     "It holds for both.",
+     "Right: the ratio would reach its limit only if glucose had no other way out.",
+     "A symporter moves glucose and does not change it.",
+     "It does, and the inside is negative."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-9",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total cost of one turn of the pump, in kJ for each mole of ATP?",
+   "stimulus": "transport-energetics-s3",
+   "why": {
+    "correct": "$3 \\times 11.6 + 2 \\times 3.1 = 41$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "transportDG",
+         "args": [
+          145,
+          15,
+          1,
+          0.06,
+          310
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "transportDG",
+         "args": [
+          140,
+          4.5,
+          1,
+          -0.06,
+          310
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "transportDG",
+         "args": [
+          145,
+          15,
+          1,
+          0.06,
+          310
+         ]
+        },
+        {
+         "fn": "transportDG",
+         "args": [
+          140,
+          4.5,
+          1,
+          -0.06,
+          310
+         ]
+        }
+       ]
+      },
+      "why": "That is for one ion of each kind. Multiply by 3 and by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-10",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the free energy of ATP is stored in the two gradients?",
+   "stimulus": "transport-energetics-s3",
+   "why": {
+    "correct": "$\\frac{41}{52} = 79\\%$. The rest leaves as heat and keeps the pump running forward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          {
+           "fn": "transportDG",
+           "args": [
+            145,
+            15,
+            1,
+            0.06,
+            310
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "transportDG",
+           "args": [
+            140,
+            4.5,
+            1,
+            -0.06,
+            310
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          41.05,
+          52
+         ]
+        }
+       ]
+      },
+      "why": "That is the part not stored."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-11",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cell runs short of oxygen, and splitting ATP now gives only −38 kJ/mol. What follows for these gradients?",
+   "stimulus": "transport-energetics-s3",
+   "options": [
+    "They stay, since the pump uses the same number of ATP",
+    "They grow, since each ATP is used with less waste",
+    "They shrink until one turn costs less than 38 kJ",
+    "They vanish at once, since the pump starts to leak"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The payment sets a ceiling on the gradients. As they shrink, the cost of a turn falls.",
+    "options": [
+     "The count is the same, but each ATP is worth less.",
+     "A payment of 38 cannot cover a cost of 41.",
+     "Right: the pump cannot run against a cost larger than its payment.",
+     "Ions leak down slowly through other proteins."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-12",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Glucose is 5.0 mM in the blood and 0.50 mM in a cell. What is the free energy change for entry at 310 K, in kJ/mol?",
+   "why": {
+    "correct": "Glucose has no charge, so $2.58 \\ln\\frac{0.50}{5.0} = -5.9$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      0.5,
+      5,
+      0,
+      0,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        5,
+        0.5,
+        0,
+        0,
+        310
+       ]
+      },
+      "why": "That is the move out of the cell. Put the side it goes to on top."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.577,
+        {
+         "fn": "log10",
+         "args": [
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "That uses the log to base 10. The equation needs the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-13",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells in the stomach lining pump H<sup>+</sup> from pH 7.2 inside to pH 1.0 outside. Leave out the voltage. What does it cost at 310 K, in kJ/mol?",
+   "why": {
+    "correct": "The ratio is $\\frac{10^{-1.0}}{10^{-7.2}} = 10^{6.2}$. Then $2.58 \\times \\ln(10^{6.2}) = 2.58 \\times 14.3 = 36.8$ kJ/mol. One ATP can pay for one H<sup>+</sup>, but hardly for two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        1
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.2
+       ]
+      },
+      0,
+      0,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.577,
+        6.2
+       ]
+      },
+      "why": "A pH unit is a factor of 10, so multiply by 2.303 as well to get the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-14",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "K<sup>+</sup> is 150 mM inside and 5.0 mM outside. At 310 K its equilibrium potential in mV is 61.5 times the log (base 10) of outside over inside. Write the setup and give the value.",
+   "why": {
+    "correct": "$61.5 \\log\\frac{5.0}{150} = 61.5 \\times (-1.48) = -91$ mV. At that voltage the pull inward balances the push outward."
+   },
+   "setup": {
+    "answer": "61.5 * log(5.0 / 150)",
+    "mistakes": [
+     {
+      "expr": "61.5 * log(150 / 5.0)",
+      "why": "That is inside over outside. For a positive ion that is high inside, the value must be negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       61.5,
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           5,
+           150
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "bch-transport-energetics-15",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why is there no standard free energy term in the equation for moving glucose across a membrane?",
+   "options": [
+    "The same molecule is on both sides, so equal amounts balance",
+    "Glucose is so stable that its free energy is close to zero",
+    "The membrane protein pays for that part with its own energy",
+    "Transport happens too fast for standard conditions to apply"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The equilibrium constant for moving is 1, and the log of 1 is 0.",
+    "options": [
+     "Right: at equal concentrations there is no reason to move either way.",
+     "Its own free energy is not zero. It is the same on both sides.",
+     "A protein that only lets glucose through pays for nothing.",
+     "Speed has no place in free energy."
+    ]
+   }
+  },
+  {
+   "id": "bch-transport-energetics-16",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell is negative inside. HCO<sub>3</sub><sup>−</sup> has the same concentration on both sides. Complete the statement.",
+   "why": {
+    "correct": "With no concentration difference, the voltage alone decides."
+   },
+   "specific": {
+    "frame": "The concentration part of the free energy is ___. The voltage part favors moving ___. So the free energy change for leaving the cell is ___.",
+    "slots": {
+     "a": {
+      "label": "Concentration part",
+      "options": [
+       "zero",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Equal concentrations give the log of 1, which is 0."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "out",
+       "in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A negative ion is pushed away from the negative inside."
+      }
+     },
+     "c": {
+      "label": "Sign",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A move that is favored has a negative free energy change."
+      }
+     }
+    },
+    "model": "The concentration part of the free energy is zero. The voltage part favors moving out. So the free energy change for leaving the cell is negative."
+   }
+  },
+  {
+   "id": "bch-transport-energetics-17",
+   "unit": "lipids-membranes",
+   "topic": "transport-energetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make it easier for a cell to take in Na<sup>+</sup>? Select all that apply.",
+   "options": [
+    "Raising the Na<sup>+</sup> inside",
+    "Making the inside more negative",
+    "Lowering the Na<sup>+</sup> outside",
+    "Adding more Na<sup>+</sup> channels at the same gradients"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Only the concentrations and the voltage set the free energy.",
+    "options": [
+     "Not this one: it shrinks the concentration push.",
+     "Right: the pull on a positive ion grows.",
+     "Not this one: it shrinks the concentration push.",
+     "Not in terms of free energy: more channels raise the speed, and the push stays the same."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "id": "frq-transport-energetics-iodide",
+ "type": "problem",
+ "points": 10,
+ "title": "Collecting iodide",
+ "units": [
+  "lipids-membranes"
+ ],
+ "topics": [
+  "transport-energetics",
+  "membrane-transport"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cell that gathers iodide",
+  "invented": true,
+  "text": "Thyroid cells need iodide, I<sup>−</sup>, to make their hormones. A symporter brings in 2 Na<sup>+</sup> with each I<sup>−</sup>. Use 310 K, where <i>RT</i> is 2.58 kJ/mol, and <i>F</i> = 96.5 kJ/(V·mol). The membrane potential is −60 mV, inside minus outside.",
+  "table": {
+   "caption": "Ions inside and outside a thyroid cell (invented data for practice)",
+   "cols": [
+    "Ion",
+    "Inside",
+    "Outside"
+   ],
+   "rows": [
+    [
+     "Na<sup>+</sup>",
+     "14 mM",
+     "140 mM"
+    ],
+    [
+     "I<sup>−</sup>",
+     "4.0 µM",
+     "0.10 µM"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the free energy change for Na<sup>+</sup> entering the cell. Show both parts.",
+   "rubric": [
+    {
+     "point": "Concentration part: 2.58 × ln(14/140) = −5.9 kJ/mol.",
+     "accept": [
+      "−5.9"
+     ]
+    },
+    {
+     "point": "Voltage part: 1 × 96.5 × (−0.060) = −5.8 kJ/mol, for a total of −11.7 kJ/mol.",
+     "accept": [
+      "−11.7",
+      "−11.8 from rounding"
+     ]
+    }
+   ],
+   "sample": "$2.58 \\ln\\frac{14}{140} = -5.9$ and $(1)(96.5)(-0.060) = -5.8$. The total is −11.7 kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "transportDG",
+      "args": [
+       14,
+       140,
+       1,
+       -0.06,
+       310
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "transportDG",
+        "args": [
+         14,
+         140,
+         0,
+         0,
+         310
+        ]
+       },
+       "why": "That is the concentration part alone. Add the voltage part."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the largest ratio of I<sup>−</sup> inside to outside that this symporter could reach.",
+   "rubric": [
+    {
+     "point": "Payment: 2 × (−11.7) = −23.4 kJ.",
+     "accept": [
+      "uses two Na<sup>+</sup>"
+     ]
+    },
+    {
+     "point": "The voltage part for I<sup>−</sup> going in is (−1)(96.5)(−0.060) = +5.8 kJ, a cost.",
+     "accept": [
+      "the negative inside pushes I<sup>−</sup> out"
+     ]
+    },
+    {
+     "point": "2.58 ln(ratio) = 23.4 − 5.8 = 17.6, so the ratio is about 900 to 950.",
+     "accept": [
+      "any value from 850 to 1000 with the right steps"
+     ]
+    }
+   ],
+   "sample": "Two Na<sup>+</sup> pay 23.4 kJ. I<sup>−</sup> is negative, so entry costs 5.8 kJ for the voltage. That leaves 17.6 kJ: $\\ln(ratio) = \\frac{17.6}{2.58} = 6.8$, and the ratio is about 940.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "keq",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         -1,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             -2,
+             {
+              "fn": "transportDG",
+              "args": [
+               14,
+               140,
+               1,
+               -0.06,
+               310
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             96.48533212,
+             0.06
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       310
+      ]
+     },
+     "prob": false,
+     "rel": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "keq",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           {
+            "fn": "transportDG",
+            "args": [
+             14,
+             140,
+             1,
+             -0.06,
+             310
+            ]
+           }
+          ]
+         },
+         310
+        ]
+       },
+       "why": "That leaves out the voltage. I− is negative, and the negative inside pushes it out."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Compare your answer with the ratio in the table. Give one reason for the difference.",
+   "rubric": [
+    {
+     "point": "The real ratio is 4.0 ÷ 0.10 = 40, far below the limit.",
+     "accept": [
+      "40 times"
+     ]
+    },
+    {
+     "point": "I<sup>−</sup> leaves the cell on the other side (or is used up), so the symporter never reaches equilibrium.",
+     "accept": [
+      "iodide leaks out",
+      "iodide moves on to where hormone is made"
+     ]
+    }
+   ],
+   "sample": "The real ratio is 40. The limit holds only if I<sup>−</sup> has no other way out. In the thyroid it moves on through the far side of the cell, so its level stays low."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A drug blocks the sodium-potassium pump. Predict what happens to I<sup>−</sup> uptake over the next hour, and explain.",
+   "rubric": [
+    {
+     "point": "Uptake falls.",
+     "accept": [
+      "slows and then stops"
+     ]
+    },
+    {
+     "point": "Na<sup>+</sup> builds up inside and the voltage fades, so Na<sup>+</sup> entry pays for less.",
+     "accept": [
+      "the Na<sup>+</sup> gradient runs down"
+     ]
+    }
+   ],
+   "sample": "Uptake falls step by step. Without the pump, Na<sup>+</sup> builds up inside and the membrane potential fades. The entry of Na<sup>+</sup> then gives less free energy to drive I<sup>−</sup> in."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Perchlorate, ClO<sub>4</sub><sup>−</sup>, has the same charge as I<sup>−</sup> and nearly the same size. Predict its effect on I<sup>−</sup> uptake.",
+   "rubric": [
+    {
+     "point": "It competes for the binding site and lowers I<sup>−</sup> uptake.",
+     "accept": [
+      "competitive inhibitor"
+     ]
+    }
+   ],
+   "sample": "It can sit in the site made for I<sup>−</sup>, so it competes with I<sup>−</sup> and lowers its uptake. Extra I<sup>−</sup> would partly overcome the effect."
+  }
+ ]
+}
