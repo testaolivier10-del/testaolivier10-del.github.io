@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "chromatin-states-s1": {
+   "kind": "quantitative",
+   "title": "One gene in five places",
+   "text": "Researchers inserted one copy of a gene for a green fluorescent protein into yeast chromosomes. The sequence was the same each time. Each cell either glowed brightly or did not glow at all. Protein H is a protein found on packed chromatin.",
+   "invented": true,
+   "table": {
+    "caption": "Cells that use the inserted gene (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Where the gene sits",
+     "Cells that glow (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Middle of a chromosome arm",
+      "99"
+     ],
+     [
+      "2",
+      "20,000 bp from the packed region at a centromere",
+      "84"
+     ],
+     [
+      "3",
+      "8,000 bp from it",
+      "33"
+     ],
+     [
+      "4",
+      "1,000 bp from it",
+      "4"
+     ],
+     [
+      "5",
+      "1,000 bp from it, in cells without protein H",
+      "96"
+     ]
+    ]
+   }
+  },
+  "chromatin-states-s2": {
+   "kind": "quantitative",
+   "title": "Which DNA is open?",
+   "text": "Nuclei from two mouse tissues were treated with a very small amount of nuclease, enough to cut only DNA that is easy to reach. Then the researchers measured what share of each region had been cut.",
+   "invented": true,
+   "table": {
+    "caption": "DNA cut by a small amount of nuclease (invented data for practice)",
+    "cols": [
+     "Region",
+     "Cut in milk gland cells (%)",
+     "Cut in liver cells (%)"
+    ],
+    "rows": [
+     [
+      "Gene for a milk protein",
+      "81",
+      "8"
+     ],
+     [
+      "Gene for a blood protein made by the liver",
+      "7",
+      "77"
+     ],
+     [
+      "Gene for an enzyme that all cells use",
+      "74",
+      "76"
+     ],
+     [
+      "Repeats at a centromere",
+      "4",
+      "5"
+     ]
+    ]
+   }
+  },
+  "chromatin-states-s3": {
+   "kind": "quantitative",
+   "title": "A machine that moves nucleosomes",
+   "text": "A short piece of DNA carries one nucleosome that covers a site for a cutting enzyme. Researchers added a purified chromatin remodeling complex and ATP, alone and together. AMP-PNP binds like ATP but cannot be broken down.",
+   "invented": true,
+   "table": {
+    "caption": "Uncovering a hidden site (invented data for practice)",
+    "cols": [
+     "Added",
+     "Site cut after 30 min (%)",
+     "Histones still on the DNA (%)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "3",
+      "98"
+     ],
+     [
+      "ATP",
+      "4",
+      "97"
+     ],
+     [
+      "Remodeling complex",
+      "5",
+      "98"
+     ],
+     [
+      "Remodeling complex and ATP",
+      "79",
+      "96"
+     ],
+     [
+      "Remodeling complex and AMP-PNP",
+      "5",
+      "97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-chromatin-states-1",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gene in strain 4 is silent in most cells. What is the best explanation?",
+   "stimulus": "chromatin-states-s1",
+   "options": [
+    "The gene was damaged as it went into the chromosome",
+    "Packing spreads from the centromere over the gene",
+    "Genes on chromosome arms work and other genes do not",
+    "Cells near a centromere have lost their copy of the gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same sequence, different place, different result: that is a position effect.",
+    "options": [
+     "Strain 5 has it in the same place, and there it works.",
+     "Right: the closer the gene, the more often it is caught, and removing protein H frees it.",
+     "A gene 8,000 bp from the packed region still works in a third of cells.",
+     "Lost genes would not come back in cells without protein H."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-2",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does strain 5 add that strains 1 to 4 cannot show?",
+   "stimulus": "chromatin-states-s1",
+   "options": [
+    "That the gene for the fluorescent protein has no mutation in strain 1",
+    "That protein H is needed for the gene to work",
+    "That packing depends on how far a gene is from the centromere",
+    "That a protein causes the silence, not the DNA next door by itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strains 1 to 4 link place and silence. Strain 5 removes a suspected cause, which is a stronger test.",
+    "options": [
+     "Strain 1 glows, so that is already clear.",
+     "Without protein H the gene works better.",
+     "Strains 1 to 4 show that.",
+     "Right: the DNA is the same as in strain 4, and only the protein is gone."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-3",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In strain 3, cells glow fully or not at all. A single dark cell gives a colony that is mostly dark. What does this suggest?",
+   "stimulus": "chromatin-states-s1",
+   "options": [
+    "Each cell sets one of two states, and its daughters tend to keep it",
+    "The gene makes a third of the usual amount of protein in each of the cells",
+    "Dark cells have a mutation in the gene, and glowing cells do not",
+    "The green protein spreads from glowing cells into dark ones next to them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "33% is a share of cells, not a level in each cell. The packed state is copied along with the chromosome much of the time.",
+    "options": [
+     "Right: the state is passed on, though the DNA sequence is the same in all of them.",
+     "Then all the cells would glow dimly.",
+     "Dark colonies sometimes give rise to glowing cells, and all of these cells came from one strain.",
+     "Then neighbors would look alike, whatever family they came from."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-4",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more cells use the gene 1,000 bp from the centromere when protein H is missing?",
+   "stimulus": "chromatin-states-s1",
+   "why": {
+    "correct": "$\\frac{96}{4} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      96,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 92,
+      "why": "That is the difference in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-5",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the first row show?",
+   "stimulus": "chromatin-states-s2",
+   "options": [
+    "Liver cells have lost the gene for the milk protein",
+    "The nuclease prefers the DNA sequence of the milk protein gene",
+    "The gene is open in the tissue that uses it and packed in the tissue that does not",
+    "Milk gland cells contain far more nuclease than liver cells do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All cells of a mouse carry nearly the same DNA. What differs is which parts are open.",
+    "options": [
+     "Both tissues have the same genes. The liver copy is there and hard to reach.",
+     "Then it would be cut equally in both tissues.",
+     "Right: same DNA, packed differently.",
+     "The same amount was added, and the third row is cut equally in both."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-6",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the third row important?",
+   "stimulus": "chromatin-states-s2",
+   "options": [
+    "It shows that enzymes are made in greater amounts than milk proteins",
+    "It shows that the nuclease worked equally well in both kinds of nuclei",
+    "It shows that widely used genes are cut in a small share of tissues",
+    "It shows how much of the DNA was already broken before the test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a control within the experiment: a region that should be open in both tissues.",
+    "options": [
+     "The table says nothing about amounts of protein.",
+     "Right: without it, a low value in liver could mean that the enzyme hardly worked there.",
+     "They are cut readily in both.",
+     "A sample without nuclease would show that."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-7",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which region fits heterochromatin that stays packed in all kinds of cells?",
+   "stimulus": "chromatin-states-s2",
+   "options": [
+    "The gene for the milk protein",
+    "The gene for the blood protein",
+    "The gene for the shared enzyme",
+    "The repeats at the centromere"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some heterochromatin is packed in every cell type. Other regions are packed in one cell type and open in another.",
+    "options": [
+     "It is open in milk gland cells.",
+     "It is open in liver cells.",
+     "It is open in both tissues.",
+     "Right: hard to reach in both tissues."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-8",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The nuclease dose is raised a hundredfold. What happens to the difference between the tissues in the first row?",
+   "stimulus": "chromatin-states-s2",
+   "options": [
+    "It shrinks, because packed DNA is cut in the end too",
+    "It grows, because the open gene is cut far more often",
+    "It stays the same, because packing sets a fixed ceiling",
+    "It reverses, because the enzyme wears out on open DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test works because the dose is low. A measure of speed is lost if everything has time to finish.",
+    "options": [
+     "Right: packed DNA is slow to cut, not out of reach.",
+     "The open gene is already near its limit, so it has little room to rise.",
+     "Packing sets how fast DNA is cut, not a final amount.",
+     "An enzyme is not used up by its reaction."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-9",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row with AMP-PNP show?",
+   "stimulus": "chromatin-states-s3",
+   "options": [
+    "The complex works without any help from ATP",
+    "AMP-PNP blocks the cutting enzyme",
+    "ATP must be broken down, not just bound",
+    "The complex holds the histones on the DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An ATP copy that resists being split separates \"needs ATP bound\" from \"needs energy from ATP\".",
+    "options": [
+     "It hardly worked without ATP.",
+     "Nothing suggests that. The cut is as rare as with nothing added.",
+     "Right: a copy that binds but cannot be split does not help.",
+     "Histones stay on in all rows, so that row is no different."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-10",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the complex uncover the site, judging by the last column?",
+   "stimulus": "chromatin-states-s3",
+   "options": [
+    "It digests the histones",
+    "It slides the nucleosome along the DNA",
+    "It cuts the DNA under the nucleosome",
+    "It removes the nucleosome and lets it drift off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remodeling can slide a nucleosome, remove it or swap its histones. Here the numbers fit sliding.",
+    "options": [
+     "Then the histones would be gone.",
+     "Right: the site is free although almost all the histones are still on the DNA.",
+     "The cutting enzyme does that, and only once the site is free.",
+     "96% of the histones are still on the DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-11",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does the complex raise cutting when ATP is present, compared with ATP alone?",
+   "stimulus": "chromatin-states-s3",
+   "why": {
+    "correct": "$79 - 4 = 75$ percentage points. The right baseline is the row that differs only in the complex."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      79,
+      4
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 74,
+      "why": "That compares with the complex alone. The question asks what adding the complex does when ATP is there."
+     },
+     {
+      "value": 76,
+      "why": "That compares with nothing added, so two things changed at once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-12",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does euchromatin differ from heterochromatin?",
+   "options": [
+    "It is packed more loosely, and more of its genes are in use",
+    "It has no histones, so its DNA lies bare in the nucleus",
+    "It is found in cells that divide, and heterochromatin in cells that rest",
+    "It is made of RNA, and heterochromatin is made of DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same parts, different packing.",
+    "options": [
+     "Right: open packing lets proteins reach the DNA.",
+     "Both kinds are built from nucleosomes.",
+     "One nucleus holds both at the same time.",
+     "Both are DNA with proteins."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-13",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In female mammals, one of the two X chromosomes in each cell is packed tightly early in development. Complete the statement about that chromosome.",
+   "why": {
+    "correct": "This is heterochromatin that forms in some cells or on some chromosomes and not on others."
+   },
+   "specific": {
+    "frame": "Its DNA is now mostly ___. The same sequence on the other X stays ___. So the packing of this chromosome depends on ___.",
+    "slots": {
+     "a": {
+      "label": "Packed X",
+      "options": [
+       "heterochromatin",
+       "euchromatin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Euchromatin is the loosely packed kind."
+      }
+     },
+     "b": {
+      "label": "Other X",
+      "options": [
+       "open and in use",
+       "packed and silent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the cell would have no working X genes."
+      }
+     },
+     "c": {
+      "label": "Depends on",
+      "options": [
+       "the state the cell set up, not the sequence",
+       "mutations in the packed X",
+       "having no histones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The packed X has working genes. They are silent, not broken.",
+       "2": "The packed X has plenty of nucleosomes."
+      }
+     }
+    },
+    "model": "Its DNA is now mostly heterochromatin. The same sequence on the other X stays open and in use. So the packing of this chromosome depends on the state the cell set up, not the sequence."
+   }
+  },
+  {
+   "id": "cel-chromatin-states-14",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human centromere can hold a run of 2.4 million bp made of a 171 bp unit repeated end to end. Write the setup for how many copies that is. Then give the number.",
+   "why": {
+    "correct": "$\\frac{2.4 \\times 10^6}{171} = 14{,}000$ copies."
+   },
+   "setup": {
+    "answer": "2400000 / 171",
+    "mistakes": [
+     {
+      "expr": "2400000 * 171",
+      "why": "Multiplying gives a length far larger than the run. Ask how many units fit into it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2400000.0,
+       171
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-chromatin-states-15",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell loses the ability to form heterochromatin. Which results would you expect? Select all that apply.",
+   "options": [
+    "Some genes near centromeres become active",
+    "Its DNA loses its nucleosomes and lies bare",
+    "Chromosomes are pulled apart less reliably",
+    "Its genes gain new sequences"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Heterochromatin silences genes and also does a structural job at centromeres.",
+    "options": [
+     "Right: they are no longer covered by packing that spreads.",
+     "Open chromatin has nucleosomes too.",
+     "Right: packed chromatin around centromeres helps hold and move chromosomes.",
+     "Packing changes use, not sequence."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-16",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female mouse has a green fluorescent gene on just one of her X chromosomes. Early on, each cell packs away one X, chosen at random, and its descendants keep that choice. In a sample of 240 cells taken from all over her skin, about how many should glow?",
+   "why": {
+    "correct": "Half of the cells pack away the X with the green gene, and half keep it open: $240 \\times \\frac{1}{2} = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That would need the X with the green gene to stay open in all of them. The choice is made at random in each early cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-17",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "As a red blood cell matures in a bird, its nucleus shrinks and nearly all of its chromatin becomes packed. What do you expect to happen in the cell at the same time?",
+   "options": [
+    "It copies its DNA faster to fill the space that has opened",
+    "It makes less and less new RNA from its genes",
+    "It loses its genes one after another as they are packed",
+    "It makes RNA from genes that had been silent before then"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Link the steps: tighter packing, less access, less RNA.",
+    "options": [
+     "Packed chromatin is harder to copy, and the nucleus has shrunk.",
+     "Right: proteins that read the genes can no longer reach most of them.",
+     "Packing hides genes. It does not remove them.",
+     "Packing makes genes harder to reach, not easier."
+    ]
+   }
+  },
+  {
+   "id": "cel-chromatin-states-18",
+   "unit": "chromosomes-chromatin",
+   "topic": "chromatin-states",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene moves next to a centromere when a chromosome breaks and rejoins. The gene itself is intact. What could happen to a cell with this change?",
+   "options": [
+    "Nothing, because its sequence has not changed",
+    "It makes an altered protein from the gene",
+    "It makes far more protein, because centromeres are open",
+    "It may stop using the gene, as if the gene were lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A position effect can harm a cell without a change in any gene.",
+    "options": [
+     "Place can matter as much as sequence.",
+     "The protein is the same if the coding sequence is the same.",
+     "Centromeres sit in packed chromatin.",
+     "Right: silencing can have the same result as a deletion."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "chromatin-states",
+ "hook": "Move a working gene to a new place on its chromosome, without changing one letter of it, and it may go silent. The sequence was never the whole story. The packing around it matters too.",
+ "prereq": [
+  {
+   "q": "What does a short treatment of nuclei with a nuclease cut first?",
+   "options": [
+    "The linker DNA between nucleosomes",
+    "The DNA wound around the histones",
+    "The histones"
+   ],
+   "correct": 0,
+   "why": "DNA on the core is shielded. Open DNA is cut first.",
+   "review": "nucleosomes"
+  },
+  {
+   "q": "What does a green fluorescent protein let you see in a living yeast cell?",
+   "options": [
+    "Whether and where the protein is made",
+    "The sequence of its gene",
+    "The number of its chromosomes"
+   ],
+   "correct": 0,
+   "why": "A cell glows only if it uses the gene for the protein.",
+   "review": "fluorescent-proteins"
+  }
+ ],
+ "figure": {
+  "figure": "chromatin-states-position",
+  "caption": "Packing spreads outward from the centromere and can cover a gene nearby."
+ },
+ "chain": [
+  {
+   "cause": "Some regions are packed tightly",
+   "effect": "proteins that read genes cannot get in"
+  },
+  {
+   "cause": "Packing can spread to its neighbors",
+   "effect": "a gene moved close to it may go silent"
+  },
+  {
+   "cause": "Remodeling complexes spend ATP to move nucleosomes",
+   "effect": "a hidden stretch of DNA is uncovered"
+  },
+  {
+   "cause": "Each cell type opens a different set of genes",
+   "effect": "the same genome gives a liver cell and a nerve cell"
+  }
+ ],
+ "ideas": [
+  "<b>Euchromatin</b> is loose, and most genes in use are there. <b>Heterochromatin</b> is packed and mostly silent.",
+  "Some heterochromatin is the same in all cells, such as the repeats around a <b>centromere</b>. Some forms only in certain cell types.",
+  "A <b>position effect</b> comes from where a gene sits, not from its sequence.",
+  "A low dose of nuclease cuts open chromatin first, so it measures how easy DNA is to reach.",
+  "<b>Chromatin remodeling complexes</b> break down ATP to slide, remove or swap nucleosomes."
+ ],
+ "misconception": {
+  "wrong": "Heterochromatin is DNA wrapped in histones, and euchromatin is bare DNA.",
+  "right": "Both are made of nucleosomes. They differ in how tightly those are packed and in which other proteins are there."
+ },
+ "check": [
+  "cel-chromatin-states-1",
+  "cel-chromatin-states-2",
+  "cel-chromatin-states-3",
+  "cel-chromatin-states-5",
+  "cel-chromatin-states-6",
+  "cel-chromatin-states-9",
+  "cel-chromatin-states-12",
+  "cel-chromatin-states-18"
+ ],
+ "summary": "Cells keep some chromatin open and some packed. Packing can spread, so a gene near a centromere may be silent although its sequence is intact. Remodeling complexes use ATP to move nucleosomes, and each cell type opens its own set of genes."
+}
