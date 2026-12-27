@@ -238,7 +238,7 @@
     }
     function lineSay(){
       if(!redOn()) return S.q ? '' : 'One line: it crosses at 1/Vmax and −1/Km';
-      var a = sh.a, ap = sh.ap; return ap < 1.005 ? 'Lines meet on the upright axis: same Vmax' : a < 1.005 ? 'Parallel lines: same slope, Km/Vmax' : Math.abs(a - ap) < 0.01 ? 'Lines meet on the flat axis: same Km' : 'Lines meet left of the upright axis: both move';
+      var a = sh.a, ap = sh.ap; return ap < 1.005 ? 'Lines meet on the upright axis: same Vmax' : a < 1.005 ? 'Parallel lines: same slope, Km/Vmax' : Math.abs(a - ap) < 0.01 ? 'Lines meet on the flat axis: same Km' : a > ap ? 'Lines meet left of the upright axis: both move' : 'Lines would meet below the flat axis: both move';
     }
     function setView(v){
       S.view = v; sView.value(v); tour.did('view');
@@ -248,7 +248,7 @@
 
     /* ================================================================ controls on the picture */
     // the rate at the point: a tag beside it, or on a phone (where a tag would cover the curves) a line over the graph
-    function readout(){ var r = redOn() && !S.q; return S.q ? 'v₀ ' + num(F.v) + ' at ' + num(sh.S) + ' μM' : r && sh.S > 0 ? 'v₀ ' + num(F.v) + ', ' + Math.round(100 * F.v / (L.V * sh.S / (L.Km + sh.S) || 1)) + '% of blue' : 'v₀ ' + num(F.v) + ' at ' + num(sh.S) + ' mM';  }
+    function readout(){ var r = redOn() && !S.q; if(S.view === 'line' && twoOrOne() && sh.S * lb().xr < 0.999) return 'v₀ ' + num(F.v) + (sh.S > 0 ? ' lies farther right' : ': no point here'); return S.q ? 'v₀ ' + num(F.v) + ' at ' + num(sh.S) + ' μM' : r && sh.S > 0 ? 'v₀ ' + num(F.v) + ', ' + Math.round(100 * F.v / (L.V * sh.S / (L.Km + sh.S) || 1)) + '% of blue' : 'v₀ ' + num(F.v) + ' at ' + num(sh.S) + ' mM';  }
     function snap(v){ v = Math.round(v / 0.05) * 0.05; return v; }
     function sSet(v){ if(S.q) S.q.S = v; else st.S = v; }
     function spotAt(){
@@ -418,7 +418,7 @@
       var t = null, S_ = sh.S, r = redOn();
       if(!r){ if(near(S_, F.Km, 0.02)) t = 'At Km half of the enzyme is working, so the rate is half of Vmax.'; else if(S_ >= 4) t = 'Nearly every enzyme is busy. More substrate adds little, so the curve levels off toward Vmax.'; else if(S_ > 0 && S_ <= 0.3) t = 'Most enzymes are empty, so a little more substrate raises the rate a lot.'; }
       else if(S_ >= 4){ var p = pct(S_), p0 = pct(0.3); t = near(sh.a, sh.ap) ? 'More substrate does not help: ' + p + '% of the rate is left at any [S].' : sh.a > sh.ap ? 'More substrate wins enzyme back: ' + p + '% of the rate is left here, ' + p0 + '% at 0.3 mM.' : 'More substrate makes more ES to hold: ' + p + '% of the rate is left here, ' + p0 + '% at 0.3 mM.'; }
-      if(t){ cause.take(t); cause.el.innerHTML = subs(cause.el.innerHTML); }
+      if(t){ cause.take(t); cause.el.innerHTML = '<span>' + subs(cause.el.innerHTML) + '</span>'; }
     }
     function said(){ setTimeout(function(){ if(!S.q) say(plain(cause.el.classList.contains('is-take') ? cause.el.textContent : cause.text())); }, K.reduced() ? 0 : 420); }
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 140); }
@@ -450,7 +450,7 @@
       if(S.q){ ref.innerHTML = h('<p><i>v0</i> = Vmax[S] / (αKm + α′[S])</p><p>α = 1 + [I]/K<sub>i</sub> is for free enzyme (E). α′ = 1 + [I]/K<sub>i</sub>′ is for ES. Both are 1 without inhibitor.</p><p>Apparent Vmax = Vmax/α′. Apparent Km = αKm/α′.</p>'); return; }
       o += '<p><button type="button" class="tk2-link" data-how>Show me how</button></p><h3 class="ls-title-l">One equation</h3><p>v0 = Vmax[S] / (αKm + α′[S])</p><p>α = 1 + [I]/K<sub>i</sub> is for free enzyme (E). α′ = 1 + [I]/K<sub>i</sub>′ is for ES. Without inhibitor both are 1.</p>';
       o += T.dataTable(['Kind', 'Binds', 'Apparent Vmax', 'Apparent Km', 'More substrate helps?'].map(h), [['Competitive', 'E', 'same', 'αKm, up', 'yes, fully'], ['Uncompetitive', 'ES', 'Vmax/α′, down', 'Km/α′, down', 'no, the effect grows'], ['Mixed', 'E and ES', 'Vmax/α′, down', 'αKm/α′, up or down', 'partly, if it prefers E'], ['Noncompetitive', 'E and ES equally', 'Vmax/α′, down', 'same', 'no change']].map(function(r){ return r.map(h); }), 'What each kind does');
-      o += '<h3 class="ls-title-l">The enzyme</h3><p>Alkaline phosphatase from chicken cartilage cuts phosphate off p-nitrophenyl phosphate. What is left turns the tube yellow. At pH 10.3 and 37 °C it has a Vmax of 220 μmol/min per mg and a Km of 0.7 mM. Phosphate is competitive (K<sub>i</sub> 1.88 mM) and levamisole is uncompetitive (K<sub>i</sub>′ 0.32 mM). Source: Cyboron and Wuthier, J Biol Chem 1981, 256, 7262.</p><p>The mixed inhibitor is invented. Its two constants are 1 and 4 mM, or 2 and 2 mM when it prefers neither.</p>';
+      o += '<h3 class="ls-title-l">The enzyme</h3><p>Alkaline phosphatase from chicken cartilage cuts phosphate off p-nitrophenyl phosphate. What is left turns the tube yellow. At pH 10.3 and 37 °C it has a Vmax of 220 μmol/min per mg and a Km of 0.7 mM. Phosphate is competitive (K<sub>i</sub> 1.88 mM) and levamisole is uncompetitive (K<sub>i</sub>′ 0.32 mM). Source: Cyboron and Wuthier, J Biol Chem 1981, 256, 7262.</p><p>The mixed inhibitor is invented. Its constant is 1 mM for the form it prefers and 4 mM for the other, or 2 mM for both when it prefers neither. The data in Test yourself are invented too.</p>';
       o += '<h3 class="ls-title-l">What is simplified</h3><p>Each enzyme you see is 5% of the enzyme in the tube, rounded. The real rate is thousands of times faster. Few of the free molecules are drawn, and the phosphate that comes off is not.</p><p>The shapes are a cartoon. What counts is which form an inhibitor binds, E or ES, not where on the surface it sits. The rates are initial rates, so no product has built up. Real tubes also scatter around the curve.</p>';
       ref.innerHTML = h(o);
     }
@@ -465,7 +465,7 @@
     }
     function openStep(i){ Z.run.i = i; var p = Z.run.list[i]; Z.cur = S.q = { p: p, seed: Z.run.seed, done: false, tries: 0, first: null, S: p.type === 'rate' ? p.d.S : p.d.X * 0.42, tube: false }; openQ(); }
     function openQ(){
-      var q = S.q, p = q.p, whole = !Z.type, TY = X.TYPES.filter(function(t){ return t.value === p.type; })[0], lab_ = subs(TY.label);
+      var q = S.q, p = q.p, whole = !Z.type, TY = X.TYPES.filter(function(t){ return t.value === p.type; })[0], lab_ = TY.label;
       if(S.view !== 'curve'){ S.view = 'curve'; sView.value('curve'); }
       tw = null; PR = []; sh = aim(); hand.el.classList.remove('is-quiet'); layout(true); hand.place(); aria(); run(); s.done(false, 'quiz');
       s.task({ kicker: whole ? 'Question ' + (Z.run.i + 1) + ' of 5' : lab_, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');

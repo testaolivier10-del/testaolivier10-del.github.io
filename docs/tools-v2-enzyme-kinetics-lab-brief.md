@@ -1,8 +1,7 @@
 # Tools v2: Biochemistry Enzyme Kinetics Lab (brief and build notes)
 
 Status file for `biochemistry/tools/enzyme-kinetics-lab.html` (Chapter 7, topic `reversible-inhibition`, free: the
-course's first tool). Standard: `docs/tools-v2-standard.md`; plan: `docs/college-bio-tools.md`. Built 2026-12-27. Waiting
-for the independent review. Not published (the course is hidden).
+course's first tool). Standard: `docs/tools-v2-standard.md`; plan: `docs/college-bio-tools.md`. Built 2026-12-27. Independent review 2026-12-27: PASS. Not published (the course is hidden).
 
 ## The one main idea
 **K<sub>m</sub> and V<sub>max</sub> are read from how the rate climbs with substrate, and each kind of inhibitor moves
@@ -52,6 +51,18 @@ of the curve. The cuvette is hidden until the answer, then shows where the inhib
   its side), 1024, 1440 and 1920 light, 1440 dark. Enzymes drawn, tally, tag and labels equal the model; no overlap or sideways scroll.
 - Test yourself, 144 states a run at 360, 768, 1024 and 1440 light and 390 dark, with wrong and right answers.
 - By eye 390, 768 and 1440; light everywhere, dark at 390 and 1440. Reduced motion: still picture at 768 and 1440.
+
+## Independent review (2026-12-27): PASS
+- **Science:** apparent K<sub>m</sub> and V<sub>max</sub> worked out by hand formula for all kinds and all three mixed preferences; the drawn curves match
+  within 0.25 units, and the drawn Lineweaver-Burk lines have slope ratio α, upright crossing ratio α′ and flat crossing ratio α′/α, all with the
+  right signs. Symbols are those of the Chapter 7 notes. The PubMed abstract confirms V<sub>max</sub> 220, pH 10.3, phosphate 1.88 mM
+  and levamisole 0.32 mM; **K<sub>m</sub> 0.7 mM and 37 °C are not in the abstract** and rest on the builder's reading of the paper.
+- **Fixed:** the takeaway sentence broke "Vmax" apart; the question head showed raw `<sub>` tags; a mixed inhibitor that prefers ES said that the
+  lines meet left of the axis, where nothing meets on the picture (they would meet below the flat axis); on the Lineweaver-Burk view a point
+  with little substrate sat at the edge with a rate that did not belong there (it now says "lies farther right"); a drag that missed the
+  point selected the labels; "?" now says which invented constant goes with which form, and that Test yourself's data are invented.
+- **Swept again after the fixes:** 324 Explore states (390, 1024, 1440) and 288 Test yourself states (390 dark, 1440 light), none bad.
+- **Left:** on a phone and in the cause line the red K<sub>m</sub> is not called "apparent" (no room).
 
 ## Open
 - **Not compared with the flagship's picture:** Water pollution is behind Premium in the preview, so the Genetics Chi-Square Lab was used.

@@ -8,7 +8,7 @@
 .ek-stage [hidden]{display:none !important;}
 .ek-tabs .tk2-tab-n{display:none;}
 @media (min-width:641px){ .ek-tabs.is-big{justify-content:flex-start;} .ek-tabs.is-big .tk2-tab{flex:0 0 auto;min-width:130px;justify-content:center;padding:0 22px;} }
-.ek-scene{position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;background:#EAF0EE;font-family:var(--font-ui);}
+.ek-scene{-webkit-user-select:none;user-select:none;position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;background:#EAF0EE;font-family:var(--font-ui);}
 :root[data-theme="dark"] .ek-scene{background:#24333A;}
 .ek-scene,.ek-svg,.ek-cv{transition:none !important;} .ek-svg,.ek-cv{position:absolute;left:0;top:0;display:block;} /* a new size never glides, also where the site shortens every transition */
 .ek-cv,.ek-front{pointer-events:none;}
