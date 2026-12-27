@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "urinary-reproductive-infections-s1": {
+   "kind": "quantitative",
+   "title": "Four urine samples",
+   "text": "A laboratory spreads 0.0010 mL of each urine sample on a plate and counts colonies the next day. This laboratory reports 1.0 × 10<sup>5</sup> CFU per mL or more of one species as significant.",
+   "invented": true,
+   "table": {
+    "caption": "Urine cultures (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Signs",
+     "Colonies on the plate",
+     "What grew"
+    ],
+    "rows": [
+     [
+      "1",
+      "Burning, frequent urge, no fever",
+      "240",
+      "Gram-negative rods; pink on MacConkey agar; indole positive"
+     ],
+     [
+      "2",
+      "None; a routine check",
+      "18",
+      "Four different species"
+     ],
+     [
+      "3",
+      "Fever, back pain, vomiting",
+      "310",
+      "Same as sample 1"
+     ],
+     [
+      "4",
+      "Burning, no fever",
+      "150",
+      "Gram-negative rods; urease positive; swarming over the plate"
+     ]
+    ]
+   }
+  },
+  "urinary-reproductive-infections-s2": {
+   "kind": "quantitative",
+   "title": "Following a syphilis treatment",
+   "text": "A person with early syphilis is treated with penicillin. The RPR test measures antibodies to lipids that are released during the infection. Its result is a titer: the highest dilution that still reacts. The treponemal test detects antibodies to the bacterium itself.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests over a year (invented data for practice)",
+    "cols": [
+     "Months after treatment",
+     "RPR titer",
+     "Treponemal test"
+    ],
+    "rows": [
+     [
+      "0",
+      "1:64",
+      "Positive"
+     ],
+     [
+      "3",
+      "1:32",
+      "Positive"
+     ],
+     [
+      "6",
+      "1:8",
+      "Positive"
+     ],
+     [
+      "12",
+      "1:2",
+      "Positive"
+     ]
+    ]
+   }
+  },
+  "urinary-reproductive-infections-s3": {
+   "kind": "quantitative",
+   "title": "A year of reported infections",
+   "text": "Cases that were reported to CDC in the United States in 2024.",
+   "source": "CDC, Sexually Transmitted Infections Surveillance 2024, provisional data",
+   "table": {
+    "caption": "Reported cases, 2024 (provisional)",
+    "cols": [
+     "Infection",
+     "Cases",
+     "Cases per 100,000 people"
+    ],
+    "rows": [
+     [
+      "Chlamydia",
+      "1,515,985",
+      "445.7"
+     ],
+     [
+      "Gonorrhea",
+      "543,409",
+      "159.8"
+     ],
+     [
+      "Syphilis, all stages",
+      "190,242",
+      "55.9"
+     ],
+     [
+      "Congenital syphilis (part of the row above)",
+      "3,941",
+      "109.6 per 100,000 live births"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-urinary-reproductive-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many CFU per mL were in sample 1? You may type it as 2.4e5.",
+   "stimulus": "urinary-reproductive-infections-s1",
+   "why": {
+    "correct": "$\\frac{240}{0.0010} = 2.4 \\times 10^5$ CFU per mL. That is above the cutoff."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cfu",
+     "args": [
+      240,
+      1,
+      0.001
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        0.001
+       ]
+      },
+      "why": "You multiplied by the volume. Divide: a whole mL holds 1,000 times as many as 0.0010 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best reading of sample 2?",
+   "stimulus": "urinary-reproductive-infections-s1",
+   "options": [
+    "An infection by four bacteria at the same time",
+    "An early infection that needs treatment today",
+    "Bacteria from the skin got into the cup",
+    "A virus that has let bacteria in from outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clean-catch sample, taken midstream, lowers this risk.",
+    "options": [
+     "A real infection is usually one species, in larger numbers, with signs.",
+     "The person has no signs, and the count is below the cutoff.",
+     "Right: a low count of several species and no signs suggest contamination.",
+     "Nothing in the sample points to a virus."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What sets the person with sample 3 apart from the person with sample 1?",
+   "stimulus": "urinary-reproductive-infections-s1",
+   "options": [
+    "The bacteria have reached a kidney",
+    "A different kind of microbe is present",
+    "The count is above the cutoff in sample 3 alone",
+    "The infection is sexually transmitted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A kidney infection can spill into the blood, so it is treated at once and for longer.",
+    "options": [
+     "Right: fever, back pain and vomiting point to pyelonephritis. The same <i>E. coli</i> is only higher up.",
+     "Both grew the same gram-negative rod.",
+     "Both counts are above 1.0 × 10<sup>5</sup> CFU per mL.",
+     "These are gut bacteria that climbed up the urinary tract."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sample 4 holds <i>Proteus mirabilis</i>. Why does this species favor kidney stones?",
+   "stimulus": "urinary-reproductive-infections-s1",
+   "options": [
+    "Its flagella pile up and turn hard",
+    "It eats calcium and stores it as rock",
+    "It makes the urine more acidic",
+    "Its urease makes the urine alkaline"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The urease test in the laboratory shows the same reaction as a pink color.",
+    "options": [
+     "Flagella are protein. They explain the swarming, not the stones.",
+     "It does not build stones as a food store.",
+     "Urease does the opposite.",
+     "Right: urease splits urea into ammonia and carbon dioxide. The pH rises, and salts drop out as stones."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many two-fold dilution steps did the RPR titer fall in the first 6 months?",
+   "stimulus": "urinary-reproductive-infections-s2",
+   "why": {
+    "correct": "64 → 32 → 16 → 8 is 3 steps. Each step halves the titer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      8,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the fold drop, 64/8. Ask how many halvings give it."
+     },
+     {
+      "value": 2,
+      "why": "Count the halvings, not the visits: 64, 32, 16, 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fall of two dilution steps or more (fourfold) counts as a good response. When was that first seen?",
+   "stimulus": "urinary-reproductive-infections-s2",
+   "options": [
+    "At 3 months",
+    "At 6 months",
+    "At 12 months",
+    "It has not been reached yet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One step up or down is within the error of the test. That is why two are asked for.",
+    "options": [
+     "From 64 to 32 is one step, and one step can be chance.",
+     "Right: from 64 to 8 is an eightfold fall, more than the fourfold that is needed.",
+     "The goal was reached earlier.",
+     "The titer fell 32 times in the year."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a year the treponemal test is still positive. What does that mean?",
+   "stimulus": "urinary-reproductive-infections-s2",
+   "options": [
+    "The penicillin failed to work",
+    "The person was infected a second time",
+    "Little: this test often stays positive for life",
+    "The bacterium has become resistant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick the test for the question. A treponemal test asks \"ever infected?\" The RPR titer asks \"is treatment working?\"",
+    "options": [
+     "The RPR titer fell 32 times, so it worked.",
+     "A new infection would push the RPR titer up again.",
+     "Right: these antibodies remain after a cure, so the test cannot show whether treatment worked.",
+     "<i>Treponema pallidum</i> with resistance to penicillin has not been found."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two years later the RPR titer is 1:32 again. What is the best explanation?",
+   "stimulus": "urinary-reproductive-infections-s2",
+   "options": [
+    "A new infection",
+    "Normal variation in the test",
+    "A late effect of the penicillin",
+    "Lasting immunity from the first time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Treating partners at the same time lowers the chance of being infected again.",
+    "options": [
+     "Right: a rise from 1:2 to 1:32 is 16-fold. Having had syphilis does not protect against catching it again.",
+     "Normal variation is one step. This is four.",
+     "Penicillin left the body long ago and does not raise antibodies to lipids.",
+     "Immunity would keep the bacterium out, and the titer low."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many reported cases of chlamydia were there for each case of gonorrhea?",
+   "stimulus": "urinary-reproductive-infections-s3",
+   "why": {
+    "correct": "$\\frac{1{,}515{,}985}{543{,}409} = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1515985,
+      543409
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        543409,
+        1515985
+       ]
+      },
+      "why": "That is upside down. Put chlamydia on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the reported syphilis cases were congenital?",
+   "stimulus": "urinary-reproductive-infections-s3",
+   "why": {
+    "correct": "$\\frac{3{,}941}{190{,}242} = 0.0207$, or 2.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3941,
+      190242
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3941,
+        190242
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the real number of chlamydia infections higher than the number reported?",
+   "stimulus": "urinary-reproductive-infections-s3",
+   "options": [
+    "The table counts births, not people",
+    "Laboratories report the cases twice",
+    "Chlamydia clears within a day",
+    "Most people with it have no signs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is also the reason for screening: it finds infections before they scar the fallopian tubes.",
+    "options": [
+     "Only the row on congenital syphilis is per live birth.",
+     "That would make the count too high.",
+     "It can last for months without treatment.",
+     "Right: people who feel well often do not get tested, so their infections are not counted."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step would prevent the most cases in the last row?",
+   "stimulus": "urinary-reproductive-infections-s3",
+   "options": [
+    "Antibiotics for newborn babies",
+    "Testing and treatment in pregnancy",
+    "Condoms during the last month",
+    "A vaccine for infants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>Treponema pallidum</i> crosses the placenta. Congenital syphilis can cause stillbirth or lifelong harm, and nearly all of it can be prevented.",
+    "options": [
+     "Damage often happens before birth.",
+     "Right: penicillin given in time cures the parent and protects the baby.",
+     "They help, but an infection from earlier would still pass to the baby.",
+     "No vaccine against syphilis exists."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has a discharge from the urethra. The Gram stain shows gram-negative cocci in pairs inside neutrophils. Which bacterium is it?",
+   "options": [
+    "<i>Neisseria gonorrhoeae</i>",
+    "<i>Chlamydia trachomatis</i>",
+    "<i>Treponema pallidum</i>",
+    "<i>Trichomonas vaginalis</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The laboratory also runs a NAAT, because gonorrhea and chlamydia often come together.",
+    "options": [
+     "Right: gram-negative cocci in pairs, often inside white blood cells.",
+     "It also causes urethritis, but it does not show on a Gram stain.",
+     "It is a thin spirochete, too thin for an ordinary light microscope.",
+     "It is a protozoan with flagella, much larger than a bacterium."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the reasoning about gonorrhea and reinfection.",
+   "why": {
+    "correct": "Antibodies fit one version of the surface, and the next version slips past."
+   },
+   "specific": {
+    "frame": "A person can catch gonorrhea many times, because the bacterium keeps changing its ___. That is also why there is no ___ made for it. In the United States the standard drug is ___.",
+    "slots": {
+     "a": {
+      "label": "What changes",
+      "options": [
+       "pili and surface proteins",
+       "ribosomes",
+       "peptidoglycan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ribosomes sit inside the cell, where antibodies do not reach.",
+       "2": "Peptidoglycan is much the same in many bacteria."
+      }
+     },
+     "b": {
+      "label": "What is missing",
+      "options": [
+       "licensed vaccine",
+       "laboratory test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "NAATs and cultures exist and work well."
+      }
+     },
+     "c": {
+      "label": "Drug",
+      "options": [
+       "ceftriaxone",
+       "penicillin",
+       "acyclovir"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Resistance made penicillin useless for gonorrhea decades ago.",
+       "2": "Acyclovir is an antiviral drug for herpes."
+      }
+     }
+    },
+    "model": "It changes its pili and surface proteins. There is no licensed vaccine made for it. The standard drug is ceftriaxone."
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these infections can antibiotics cure? Select all that apply.",
+   "options": [
+    "Genital herpes",
+    "Chlamydia",
+    "HPV infection",
+    "Early syphilis"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask first which type of microbe it is. Bacteria and protozoa can be cleared by drugs. Herpes and HPV cannot be removed by a drug today.",
+    "options": [
+     "Not right: it is a virus that stays in nerve cells. Antivirals make outbreaks shorter and fewer.",
+     "Right: doxycycline for 7 days is the usual choice.",
+     "Not right: it is a virus. Most infections clear by themselves within 2 years.",
+     "Right: one dose of long-acting penicillin G is the usual treatment."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hospital wants fewer urinary infections from catheters. Which step helps most? Select all that apply.",
+   "options": [
+    "Giving each patient with a catheter an antibiotic for as long as it stays",
+    "Changing the color of the urine bag",
+    "Taking catheters out as soon as they are not needed",
+    "Sending urine cultures from patients without signs"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A biofilm protects bacteria from drugs and white blood cells, so removing the surface works best.",
+    "options": [
+     "Not right: this selects resistant bacteria.",
+     "Not right: it has no effect on bacteria.",
+     "Right: bacteria form a biofilm on the tube, and the risk grows each day.",
+     "Not right: bacteria on a catheter are common and do not mean infection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-urinary-reproductive-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "urinary-reproductive-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the HPV vaccine given before most people have ever met the virus?",
+   "options": [
+    "It works as a drug that clears old infections",
+    "It contains live virus that is safer in the young",
+    "Its antibodies must be there before the virus enters",
+    "Its protection lasts for less than a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lasting infection with high-risk HPV types causes nearly all cervical cancer and several other cancers. The vaccine targets 9 types.",
+    "options": [
+     "It does not treat an infection that is already there.",
+     "It contains empty protein shells and no viral DNA.",
+     "Right: they stop the virus from entering cells. Afterwards it hides inside them.",
+     "Protection has stayed strong for more than 10 years."
+    ]
+   }
+  }
+ ]
+}
