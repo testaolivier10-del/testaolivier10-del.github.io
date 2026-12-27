@@ -44,6 +44,7 @@
     if(!on.length) return [{ t: 'every channel is closed', role: 'off' }, { t: 'no ion can cross', role: 'off' }, { t: 'the voltage stays at ' + mv(V), role: 'v' }];
     var g = mv(goldman(c)), a = on[0], b = on[1];
     if(on.length === 1) return [{ t: 'only ' + ION[a].t + ' can cross', role: a }, { t: 'it flows until it is balanced', role: a }, { t: 'settles at ' + g, role: 'v' }];
+    if(on.length === 3) return on.map(function(k, i){ return { t: ION[k].t + (i ? ' toward ' : c.n[a] >= 3 * c.n[b] ? ' pulls hardest, toward ' : ' pulls toward ') + E(k), role: k, join: i ? '+' : undefined }; }).concat({ t: 'settles in between, at ' + g, role: 'v' });
     if(c.n[a] >= 3 * c.n[b]) return [{ t: ION[a].t + ' crosses most easily', role: a }, { t: 'it pulls toward ' + E(a), role: a }, { t: (c.n[a] >= 10 * c.n[b] ? 'a little ' : '') + ION[b].t + ' pulls toward ' + E(b), role: b, join: '+' }, { t: 'settles at ' + g, role: 'v' }];
     return [{ t: ION[a].t + ' pulls toward ' + E(a), role: a }, { t: ION[b].t + ' pulls toward ' + E(b), role: b, join: '+' }, { t: 'settles in between, at ' + g, role: 'v' }];
   }

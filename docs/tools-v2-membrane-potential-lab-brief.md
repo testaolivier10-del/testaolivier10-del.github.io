@@ -2,7 +2,7 @@
 
 Status file for `cellbiology/tools/membrane-potential-lab.html` (Chapter 9, topic membrane-potential, free: first tool of the
 course). Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-genetics-lac-operon-brief.md`. Built 2026-12-27;
-waiting for the independent review.
+independent review PASS 2026-12-27 (below).
 
 ## The one main idea
 **The voltage sits near the equilibrium potential of whichever ion can cross.**
@@ -46,9 +46,20 @@ the picture plays it. Common slips are named (sign, z, natural log, 59, p turned
 - Frames: 17 ms at 1440, and with the CPU slowed 4 times 33 ms at 1440 and 17 at 390.
 
 ## Open
-- On a phone each channel knob has a short track (48 px for 16 stops), so a fine setting takes care.
-- At 1280 by 720 the ions have thin strips of fluid. On a phone on its side the picture is taller than the screen.
+- At 1280 by 720 the fluids are still thin strips (the ions no longer pile up). On a phone on its side the picture is taller than the screen.
 - No cover (`assets/covers/tools/cellbiology/` does not exist yet). No real phone, screen reader program or students.
+
+## Independent review (2026-12-27): PASS
+- **Science:** all 4,095 knob settings and 399 problems each of Driving force, Predict the change and Set the voltage recomputed with a
+  separate GHK current solver from R, T and F: no differences. Numbers match the Chapter 9 notes.
+- **Fixed:** with three ions open the cause line named two and said "in between" when the voltage was not between them (now all
+  three, and a test guards it); phone channel tracks stand up (86 px, was 48; all 16 stops reached); ions keep apart in thin fluids;
+  phone cue no longer covers the K⁺ knob; phone meter says "in minus out"; E on tab 2 shows the same decimal as the voltage; a
+  shorter cause line no longer moves the page during a drag.
+- **Driven:** drag to both ends and keys on all three channel knobs, keys on both amounts for all four ions, a touch drag, both tabs,
+  reduced motion, at 320, 390, 768, 1280 and 1440, light or dark; all six problem types blank, wrong, right at 390 (light, dark) and 1440 light.
+  No console errors, no sideways scroll.
+- **Not checked:** a real phone, a screen reader, Test yourself at 768 or in dark at 1440. Landscape was only looked at (first view).
 
 ## Files
 `cellbiology/assets/tools/membrane-potential-lab.js`, `.css`, `math/membrane-potential-lab.js` (`CelMath.membranePotentialLab`),

@@ -78,7 +78,7 @@
     /* ================================================================ layout */
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; }
-      var ph = vw < 600; if(S.q){ scene.style.height = (ph ? (knobsOn() ? 480 : 400) : 520) + 'px'; return; }
+      var ph = vw < 600; if(S.q){ scene.style.height = (ph ? (knobsOn() ? 540 : 400) : 520) + 'px'; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0); scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.36) - (ph ? 92 : 104)), ph ? 520 : 560, ph ? 580 : 760) + 'px';
     }
     function layout(force){
@@ -96,7 +96,7 @@
       g.surf = clamp(H * (short ? 0.1 : 0.115), 42, 78); g.rim = nar ? 17 : 21; g.face = clamp(H * 0.14, 56, 92);
       g.iL = H - (nar ? 14 : 19); g.iT = g.iL - (nar ? 19 : 25); g.iN = g.iT - (nar ? 18 : 23); g.iK = one ? H - (nar ? 26 : 30) : g.iN - 31; var iS = k ? g.iK - (one ? 62 : 26) : g.iN - 14; // from the bottom: amounts, title, how many are open, knob
       var room = iS - oE - g.surf - g.rim - g.face - (nar ? 20 : 24); g.oI = [oE, oE + room / 2]; g.yS = g.oI[1]; g.yT = g.yS + g.surf + g.rim; g.yB = g.yT + g.face; g.iI = [g.yB + (nar ? 20 : 24), iS];
-      if(one && k) g.iT = g.iK - 62;
+      if(one && k) g.iT = g.iK - 62; g.up = nar && k && !one ? g.yB + 38 : 0; if(g.up) g.iI[1] = g.iK + 8;
       g.r = nar ? 5.6 : 8; g.per = nar ? 20 : 5; g.x0 = nar ? 4 : 12; g.cols = one ? 1 : 3; g.cw = (g.fw - g.x0) / g.cols; g.cs = nar ? 0.62 : clamp(g.face / 84, 0.8, 1.1); 
       g.ax = g.mx + (nar ? 63 : g.mw - 65); g.sT = g.my + (nar ? 84 : 96); g.sB = g.my + g.mh - (nar ? 18 : 22);
       G = g; bg = pores = over = null; poreKey = ''; SPR = {}; slots(); place(); ionsTo(true); if(A.V == null) snap(); paint();
@@ -104,7 +104,7 @@
     function cX(i){ return G.x0 + G.cw * (i + 0.5); }
     function ionAt(i){ return G.one ? S.st.ion : IONS[i]; }
     function place(){
-      if(!G) return; IONS.forEach(function(k, i){ var w = Math.min(G.cw * 0.5 - (G.nar ? 20 : 34), 110); kn[k].place([cX(i) - w, G.iK, cX(i) + w, G.iK]); });
+      if(!G) return; IONS.forEach(function(k, i){ var w = Math.min(G.cw * 0.5 - (G.nar ? 20 : 34), 110); kn[k].place(G.up ? [cX(i), G.iK, cX(i), G.up] : [cX(i) - w, G.iK, cX(i) + w, G.iK]); }); // a phone's columns are narrow: there the tracks stand up
       var m = G.nar ? 62 : 190; if(ko.out) ko.out.place([G.x0 + m, G.oK, G.fw - m, G.oK]); if(ko.inn) ko.inn.place([G.x0 + m, G.iK, G.fw - m, G.iK]);
       [cue, cue2].forEach(function(c){ if(c.active()) c.place(); });
     }
@@ -156,7 +156,7 @@
     function amt(k, side){ var st = S.st; return st.kind === 'one' ? (k === st.ion ? side ? st.inn : st.out : 0) : k === 'Ca' ? 0 : st.cell[k][side]; }
     function flow(i){ var k = ionAt(i), n = nOf(i); if(!n || hideN()) return 0; var j = X.flux(k, A.V, amt(k, 0), amt(k, 1), n); return Math.abs(j) < 40 ? 0 : j; }
     function slots(){ // places for the ions in each fluid: a loose grid, dealt in one fixed order
-      SL = [G.oI, G.iI].map(function(b, side){ var w = G.fw - G.x0 - 6, h = Math.max(20, b[1] - b[0] - (side ? 0 : 8)), n = 84, cols = Math.max(6, Math.round(Math.sqrt(n * w / h))), rows = Math.ceil(n / cols), r = M.rng(side ? 8 : 3), out = []; for(var i = 0; i < cols * rows; i++) out.push([G.x0 + w * ((i % cols) + 0.5 + (r() - 0.5) * 0.5) / cols, b[0] + h * (Math.floor(i / cols) + 0.5 + (r() - 0.5) * 0.4) / rows]); return M.shuffle(r, out); });
+      SL = [G.oI, G.iI].map(function(b, side){ var w = G.fw - G.x0 - 6, h = Math.max(20, b[1] - b[0] - (side ? 0 : 8)), up = side && G.up, n = G.one ? 32 : 66, W = up ? w - 3 * 46 : w, cols = Math.max(6, Math.round(Math.sqrt(n * W / h))), rows = Math.ceil(n / cols), r = M.rng(side ? 8 : 3), out = [], jit = function(cell, most){ return clamp((cell - 2 * G.r - 3) / cell, 0, most); }, jx = jit(W / cols, 0.5), jy = jit(h / rows, 0.4), xAt = function(q){ if(!up) return G.x0 + q; for(var u = 0; u < 3; u++) if(q > cX(u) - 23 - G.x0) q += 46; return G.x0 + q; }; for(var i = 0; i < cols * rows; i++) out.push([xAt(W * ((i % cols) + 0.5 + (r() - 0.5) * jx) / cols), b[0] + h * (Math.floor(i / cols) + 0.5 + (r() - 0.5) * jy) / rows]); return M.shuffle(r, out); });
       A.ions.forEach(function(o){ o.p = null; });
     }
     function ionsTo(fast){ // one ion is drawn for every 5 mM
@@ -235,7 +235,7 @@
       // the two probes: one in each fluid
       [[G.oI[0] + (G.oI[1] - G.oI[0]) * 0.5, '#5B6B78'], [G.iI[0] + (G.iI[1] - G.iI[0]) * 0.5, P.v]].forEach(function(q){ var L = nar ? 13 : 30; c.beginPath(); c.moveTo(x + 2, q[0] - (nar ? 4 : 6)); c.lineTo(x - L, q[0] - 1); c.lineTo(x - L, q[0] + 1); c.lineTo(x + 2, q[0] + (nar ? 4 : 6)); c.closePath(); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = P.pS; c.stroke(); c.beginPath(); c.moveTo(x + 2, q[0]); c.lineTo(x - L * 0.75, q[0]); c.lineWidth = 2; c.strokeStyle = q[1]; c.stroke(); });
       c.save(); c.shadowColor = 'rgba(8,24,40,.3)'; c.shadowBlur = 12; c.shadowOffsetY = 3; rr(c, x, y, w, h, nar ? 13 : 18); c.fillStyle = P.panel; c.fill(); c.restore(); rr(c, x, y, w, h, nar ? 13 : 18); c.lineWidth = 2; c.strokeStyle = P.pS; c.stroke();
-      var mxx = x + w / 2; txt(c, mxx, y + (nar ? 15 : 19), 'Voltage', { s: nar ? 13 : 15, w: 900, halo: false, fg: P.pT }); txt(c, mxx, y + (nar ? 59 : 76), nar ? (G.one ? 'mV, inside' : 'inside') : 'inside minus outside', { s: nar ? 11 : 12.5, w: 700, halo: false, fg: P.pT });
+      var mxx = x + w / 2; txt(c, mxx, y + (nar ? 15 : 19), 'Voltage', { s: nar ? 13 : 15, w: 900, halo: false, fg: P.pT }); txt(c, mxx, y + (nar ? 59 : 76), nar ? (G.one ? 'mV, in minus out' : 'in minus out') : 'inside minus outside', { s: nar ? 11 : 12.5, w: 700, halo: false, fg: P.pT });
       // the scale
       c.lineCap = 'round'; c.lineWidth = nar ? 3 : 4; c.strokeStyle = P.tick; c.beginPath(); c.moveTo(G.ax, G.sT); c.lineTo(G.ax, G.sB); c.stroke(); c.lineWidth = 1.5;
       for(v = Math.ceil(R[0] / R[2]) * R[2]; v <= R[1]; v += R[2]){ c.beginPath(); c.moveTo(G.ax, Y(v)); c.lineTo(G.ax + 6, Y(v)); c.stroke(); txt(c, x + w - (nar ? 5 : 12), Y(v), X.num(v), { al: 'right', s: nar ? 11 : 13, w: v ? 700 : 900, halo: false, fg: P.pT }); }
@@ -245,7 +245,7 @@
       L.forEach(function(q){
         var I = CI[q.k], pw = nar ? 32 : 78, px = x + (nar ? 4 : 9), ph = nar ? 21 : 24, on = q.n > 0; c.globalAlpha = on ? 1 : 0.8;
         c.beginPath(); c.moveTo(px + pw, q.p); c.lineTo(px + pw + (nar ? 4 : 6), q.y); c.lineTo(G.ax, q.y); c.lineWidth = on ? 2 : 1.4; c.strokeStyle = I[1]; c.stroke(); c.beginPath(); c.arc(G.ax, q.y, nar ? 3.6 : 5, 0, 7); c.fillStyle = I[1]; c.fill();
-        rr(c, px, q.p - ph / 2, pw, ph, 8); c.fillStyle = on ? I[2] : P.panel; c.fill(); c.lineWidth = 1.6; c.strokeStyle = I[1]; c.stroke(); var fg = on ? '#fff' : tx[q.k], fz = nar ? 13 : 14.5; c.font = '900 ' + fz + 'px ' + font; txt(c, px + (nar ? 4 : 7), q.p, 'E', { al: 'left', s: fz, w: 900, halo: false, fg: fg }); txt(c, px + (nar ? 13 : 17), q.p + 4, ION[q.k].b, { al: 'left', s: fz * 0.74, w: 900, halo: false, fg: fg }); if(!nar) txt(c, px + pw - 6, q.p, X.num(q.E), { al: 'right', s: 14, w: 900, halo: false, fg: fg });
+        rr(c, px, q.p - ph / 2, pw, ph, 8); c.fillStyle = on ? I[2] : P.panel; c.fill(); c.lineWidth = 1.6; c.strokeStyle = I[1]; c.stroke(); var fg = on ? '#fff' : tx[q.k], fz = nar ? 13 : 14.5; c.font = '900 ' + fz + 'px ' + font; txt(c, px + (nar ? 4 : 7), q.p, 'E', { al: 'left', s: fz, w: 900, halo: false, fg: fg }); txt(c, px + (nar ? 13 : 17), q.p + 4, ION[q.k].b, { al: 'left', s: fz * 0.74, w: 900, halo: false, fg: fg }); if(!nar) txt(c, px + pw - 6, q.p, X.num(q.E, G.one ? 1 : 0), { al: 'right', s: G.one ? 13.5 : 14, w: 900, halo: false, fg: fg });
         c.globalAlpha = 1;
       });
     }
@@ -260,6 +260,7 @@
     /* ---- words */
     function words(){
       var st = S.st, t = '', q = S.q, V = A.to; if(!q) cause.set(st.kind === 'cell' ? X.chain(st.cell, V) : X.chainOne(st.ion, st.out, st.inn));
+      if(!q && narrow()) why.style.minHeight = Math.max(parseFloat(why.style.minHeight) || 0, why.offsetHeight) + 'px'; // a shorter line must not move the page under a finger
       if(st.kind === 'cell') IONS.forEach(function(k){ t += ION[k].name + ' ' + X.conc(st.cell[k][0]) + ' millimolar outside, ' + X.conc(st.cell[k][1]) + ' inside, ' + (hideN() ? 'channels not known' : st.cell.n[k] + ' of 100 channels open') + '. '; }); else t = ION[st.ion].name + ' ' + X.conc(st.out) + ' millimolar outside, ' + X.conc(st.inn) + ' inside, its channels open. ';
       cv.setAttribute('aria-label', 'A cell membrane with ion channels and a voltmeter. ' + t + (hideV() ? 'The voltage is hidden.' : 'Voltage ' + X.mv(V, st.kind === 'one' ? 1 : 0) + ', inside minus outside.')); if(!q) say(cause.text()); else if(q.show) say('Voltage ' + X.mv(V) + '.');
       refLater();
@@ -270,7 +271,7 @@
     /* ---- cues, tour, "?" */
     function knobEl(d){ return d && d.el.querySelector('.tk2-knob'); }
     function at(d){ var n = knobEl(d), r = n.getBoundingClientRect(), z = scene.getBoundingClientRect(), k = z.width / (G ? G.W : 1) || 1; return [(r.left + r.width / 2 - z.left) / k, (r.top - z.top) / k + 6]; }
-    var cue = K.cue(layer, { key: 'cel-mp-na', text: 'Open Na⁺ channels', side: 'above', at: function(){ return at(kn.Na); } });
+    var cue = K.cue(layer, { key: 'cel-mp-na', text: window.innerWidth < 600 ? 'Open Na⁺' : 'Open Na⁺ channels', side: 'above', at: function(){ return at(kn.Na); } });
     var cue2 = K.cue(layer, { key: 'cel-mp-conc', text: 'Drag the amount', side: 'below', at: function(){ var p = at(ko.out); return [p[0], p[1] + 32]; } });
     var tour = K.tour({ key: 'cel-mp', label: 'Show me how', steps: [
       { id: 'na', text: 'Drag to open Na⁺ channels. Na⁺ runs in, and the voltage climbs toward its value.', target: function(){ return knobEl(kn.Na); } },

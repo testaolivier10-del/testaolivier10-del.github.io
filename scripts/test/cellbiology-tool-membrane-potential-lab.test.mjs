@@ -20,7 +20,7 @@ test('the numbers of the notes: 61.5 mV per tenfold, −94, +125, −95, +67, �
 
 test('every setting of the three knobs (4,095) and every pair of concentrations agrees with the zero current solver', () => {
   let n = 0; for (const K of X.STOPS) for (const Na of X.STOPS) for (const Cl of X.STOPS) { const c = arr(X.rest()); c.n = { K, Na, Cl }; const V = X.goldman(c), e = volt(c); if (e == null) { assert.equal(V, null); continue; } near(V, e, 0.02, `${K} ${Na} ${Cl}`); n++;
-    const E = ['K', 'Na', 'Cl'].filter(k => c.n[k]).map(k => X.nernst(k, ...c[k])); assert.ok(V >= Math.min(...E) - 1e-6 && V <= Math.max(...E) + 1e-6); assert.match(X.chain(c, V).at(-1).t, new RegExp(X.mv(V).replace('+', '\\+'))); }
+    const E = ['K', 'Na', 'Cl'].filter(k => c.n[k]).map(k => X.nernst(k, ...c[k])); assert.ok(V >= Math.min(...E) - 1e-6 && V <= Math.max(...E) + 1e-6); const said = X.chain(c, V).slice(0, -1).map(q => /toward ([−+]?\d+)/.exec(q.t)).filter(Boolean).map(m => +m[1].replace('−', '-')); if (said.length > 1) assert.ok(V >= Math.min(...said) - 0.6 && V <= Math.max(...said) + 0.6, `the cause line leaves out an ion: ${K} ${Na} ${Cl}`); assert.match(X.chain(c, V).at(-1).t, new RegExp(X.mv(V).replace('+', '\\+'))); }
   assert.equal(n, 4095);
   for (const ion of ['K', 'Na', 'Cl', 'Ca']) for (const o of X.stops(ion, 0)) for (const i of X.stops(ion, 1)) { near(X.nernst(ion, o, i), eq(ion, o, i), 0.02, `${ion} ${o} ${i}`); assert.ok(Math.abs(X.nernst(ion, o, i)) <= 150); assert.ok(X.chainOne(ion, o, i).length >= 3); }
 });
