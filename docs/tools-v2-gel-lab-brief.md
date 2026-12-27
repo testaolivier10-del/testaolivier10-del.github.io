@@ -2,7 +2,7 @@
 
 Status file for `cellbiology/tools/gel-lab.html` (Chapter 8, topic gels-blots, Premium; also serves restriction-cloning in the same
 chapter). Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-27;
-waiting for the independent review.
+independent review 2026-12-27: PASS.
 
 ## The one main idea
 **Cut sites set the lengths of the pieces, and small pieces run farther.**
@@ -46,10 +46,17 @@ total that is off, an ordinary scale, pieces mixed up with cuts. `?seed=66&type=
 - By eye beside the Membrane Potential Lab. The Water pollution flagship opened only as its Premium card, so it was not compared.
 - Frames during a run, on a busy machine: median 17 ms at 1440 and 390; with the CPU slowed 4 times 17 at 390 and 117 at 1440.
 
+## Independent review (2026-12-27): PASS
+- **Recomputed separately:** 60,000 digests (circles, lines, shared sites, no cut) and the ladder distances agree. Map grading agrees on
+  73,582 placements for 250 seeds, turned and mirror-image maps included; pieces of equal length are counted and marked 2×.
+- **Fixed:** on a line with two sites of the first enzyme, a wrong order of its pieces was answered "Move" the second enzyme, which no
+  place could satisfy; it now says to move the first enzyme's sites. "3600,1100,300" was misread. In dark, the choice that was not chosen
+  looked chosen. At 768 the leader of "1.1 kb" ran under "0.3 kb" (site names now go when the DNA has little room). The total steps
+  aside for the first cue.
+- **Phone drag:** a touch drag on the opening plasmid reached every step, 5 to 8 px each; the map check accepts 0.1 kb either way.
+
 ## Open
-- The slowed 1440 figure was taken under heavy load from other work; measure it again on a quiet machine.
-- On a phone one step of a site is about 9 px, so a fine setting takes care (arrow keys step by 0.1 kb).
-- The first cue covers part of the "5.0 kb" in the ring until the first drag. On a phone on its side the picture is taller than the screen.
+- On the longest DNA an inner site's step is only about 4 px on a phone. On a phone on its side the picture is taller than the screen.
 - No cover. No real phone, screen reader program or students.
 
 ## Files

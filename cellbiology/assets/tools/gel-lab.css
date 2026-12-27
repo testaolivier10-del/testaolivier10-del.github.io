@@ -16,9 +16,14 @@
 .gl-pair{display:flex;} .gl-pair .gl-p{border-radius:0;box-shadow:none;} .gl-pair .gl-p:first-child{border-radius:999px 0 0 999px;border-right-width:1px;} .gl-pair .gl-p:last-child{border-radius:0 999px 999px 0;border-left-width:1px;}
 .gl-p[aria-pressed="true"]{background:#22323F;color:#fff;}
 .gl-b:focus-visible,.gl-p:focus-visible,.gl-h:focus-visible,.gl-sb:focus-visible,.gl-pill:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;z-index:4;}
+/* on the dark picture the chosen one is the light one */
+:root[data-theme="dark"] .gl-b:not(.is-run),:root[data-theme="dark"] .gl-p{background:#1B2E39;border-color:#8FA9B7;color:#F4F7F8;} :root[data-theme="dark"] .gl-b:not(.is-run):hover,:root[data-theme="dark"] .gl-p:hover{background:#2A4250;}
+:root[data-theme="dark"] .gl-p[aria-pressed="true"]{background:#A9D4F5;color:#0B1B33;}
 /* the lanes */
 .gl-h{position:absolute;min-width:0;padding:0 2px;border-width:2px;z-index:2;font-size:15px;} .gl-h.is-A{border-color:#B05A12;color:#83390A;} .gl-h.is-B{border-color:#7D57B8;color:#4A2B80;} .gl-h.is-AB{border-color:#2F4A5C;color:#1F3442;}
 .gl-h.is-A[aria-pressed="true"]{background:#93430A;color:#fff;} .gl-h.is-B[aria-pressed="true"]{background:#4A2B80;color:#fff;} .gl-h.is-AB[aria-pressed="true"]{background:#22323F;color:#fff;}
+:root[data-theme="dark"] .gl-h.is-A{background:#33200F;border-color:#E0924E;color:#FFD3A8;} :root[data-theme="dark"] .gl-h.is-B{background:#261B3A;border-color:#A98BDB;color:#DCCBF4;} :root[data-theme="dark"] .gl-h.is-AB{background:#1B2E39;border-color:#8FA9B7;color:#F4F7F8;}
+:root[data-theme="dark"] .gl-h.is-A[aria-pressed="true"]{background:#FFD3A8;color:#4A2003;} :root[data-theme="dark"] .gl-h.is-B[aria-pressed="true"]{background:#DCCBF4;color:#2E1857;} :root[data-theme="dark"] .gl-h.is-AB[aria-pressed="true"]{background:#A9D4F5;color:#0B1B33;}
 /* how many sites */
 .gl-step{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;box-sizing:border-box;padding:3px 4px 3px 14px;border:2px solid var(--e);border-radius:999px;background:#fff;color:var(--e);z-index:2;} .gl-step.is-A{--e:#93430A;} .gl-step.is-B{--e:#4A2B80;}
 .gl-sn{font:900 14.5px/1.1 var(--font-ui);} .gl-sr{display:flex;align-items:center;gap:5px;} .gl-sv{min-width:15px;text-align:center;font:900 18px/1 var(--font-ui);color:#0B1B33;}

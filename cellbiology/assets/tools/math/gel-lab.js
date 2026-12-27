@@ -73,7 +73,7 @@
     return o;
   }
   function readSizes(raw){ // "3.6, 1.1 and 0.3 kb", "3600 1100 300 bp"
-    var s = String(raw == null ? '' : raw).toLowerCase().replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/kilobases?|kbp?|base pairs?|bp|and|\+|;|&|\n/g, ' ').replace(/,/g, ' ').trim(); if(!s) return null;
+    var s = String(raw == null ? '' : raw).toLowerCase().replace(/(^|[^\d.])(\d),(\d{3})(?!\d)/g, '$1$2$3').replace(/kilobases?|kbp?|base pairs?|bp|and|\+|;|&|\n/g, ' ').replace(/,/g, ' ').replace(/\.(?=\s|$)/g, ' ').trim(); if(!s) return null;
     var t = s.split(/\s+/); if(t.some(function(x){ return !/^(\d+\.?\d*|\.\d+)$/.test(x); })) return NaN;
     return t.map(function(x){ return +x >= 100 ? +x / 100 : +x * 10; });
   }
@@ -207,6 +207,8 @@
       var good = function(k){ return !none(k) && same(got[k], p.goal[k], 1); };
       if(['A', 'B', 'AB'].every(good)) return { ok: true, why: [] };
       ['A', 'B'].forEach(function(k, i){ if(!good(k)) w.push(got[k].length !== p.goal[k].length || none(k) ? n[i] + ' should give ' + NUM[p.goal[k].length] + ' piece' + (p.goal[k].length > 1 ? 's' : '') + '. ' + RULE[p.st.shape] : 'With ' + n[i] + ' you get ' + plus(got[k]) + '. The gel shows ' + plus(p.goal[k]) + '.'); });
+      // on a line the first enzyme's pieces can be right but in an order that no place of the second one can fit
+      if(!w.length && !circle && !Array.from({ length: p.st.L }).some(function(x, u){ var t = clone(a); t.B = [u]; return u && a.A.indexOf(u) < 0 && ['A', 'B', 'AB'].every(function(k){ return same(lens(digest(t, k)), p.goal[k], 1); }); })) w.push('Each enzyme alone matches, but no place for ' + n[1] + ' gives the lane with both. The ' + n[0] + ' pieces must lie in another order along the line. Move the ' + n[0] + ' sites.');
       if(!w.length) w.push('Each enzyme alone matches. Together you get ' + plus(got.AB) + ', and the gel shows ' + plus(p.goal.AB) + '. Move ' + (a.B.length > 1 ? 'the ' + n[1] + ' sites' : n[1]) + (circle && a.B.length > 1 ? ' around the circle together.' : '.'));
       return { ok: false, why: w };
     }

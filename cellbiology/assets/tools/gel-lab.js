@@ -134,7 +134,7 @@
       g.flat = nar && !rd && S.st.shape === 'line';
       layer.el.classList.toggle('is-nar', nar); G = g; bg = null; dnaKey = ''; ['A', 'B'].forEach(function(e, i){ var x = step[e].el.style; if(!g.dna) return; if(g.flat){ x.width = (W / 2 - 9) + 'px'; x.left = (i ? W / 2 + 4 : 5) + 'px'; x.top = (g.dna[3] - 57) + 'px'; } else if(nar){ x.width = ''; x.left = (i ? W - 62 : 4) + 'px'; x.top = (g.c[1] - 68) + 'px'; } else { var wd = Math.min(196, g.dna[2] / 2 - 14); x.left = (i ? g.dna[2] - wd - 4 : 12) + 'px'; x.top = (H - 64) + 'px'; x.width = wd + 'px'; } step[e].el.classList.toggle('is-v', nar && !g.flat); });
       ['A', 'B', 'AB'].forEach(function(k, i){ var x = heads[k].style; x.left = (g.lx + g.cw * (i + 1) + 3) + 'px'; x.width = (g.cw - 6) + 'px'; x.top = g.hy + 'px'; });
-      if(A.t == null) snap(); bandsTo(force === 'new' || !A.bands.length); if(!read()) sync(); place(); labels(); paint(); requestAnimationFrame(place); // once more when the picture has its new size
+      if(A.t == null) snap(); A.dy = cueDy(); bandsTo(force === 'new' || !A.bands.length); if(!read()) sync(); place(); labels(); paint(); requestAnimationFrame(place); // once more when the picture has its new size
     }
     function laneX(i){ return G.lx + G.cw * (i + (G.cw < 92 && !G.rd ? 0.38 : 0.5)); } // 0 is the ladder
     function yMm(mm){ return G.y0 + mm * G.sc; }
@@ -147,11 +147,11 @@
     function pxLen(){ return mix(G.lw, 2 * PI * G.R, A.t); }
 
     /* ================================================================ what moves */
-    var A = { t: null, bands: [], own: [], gap: {}, run: null, log: 1, mm: 24, fade: 1 }, raf = 0, last = 0, now0 = 0;
+    var A = { dy: 0, t: null, bands: [], own: [], gap: {}, run: null, log: 1, mm: 24, fade: 1 }, raf = 0, last = 0, now0 = 0;
     function cutsNow(e){ return !!S.lane && S.lane.indexOf(e) >= 0; }
     function wantT(){ return S.st.shape === 'line' ? 0 : 1; }
     function gapWant(k){ var e = k[0], i = +k[1]; return i < S.st[e].length && cutsNow(e) ? 1 : 0; }
-    function snap(){ A.t = wantT(); A.log = S.st.log === false ? 0 : 1; A.mm = S.st.mm; ['A0', 'A1', 'A2', 'B0', 'B1', 'B2'].forEach(function(k){ A.gap[k] = read() ? 0 : gapWant(k); }); }
+    function snap(){ A.dy = cueDy(); A.t = wantT(); A.log = S.st.log === false ? 0 : 1; A.mm = S.st.mm; ['A0', 'A1', 'A2', 'B0', 'B1', 'B2'].forEach(function(k){ A.gap[k] = read() ? 0 : gapWant(k); }); }
     function bandsTo(fast){ // each lane's bands: a new one starts where the piece it came from was
       if(!G) return; var out = [];
       lanes().forEach(function(l, i){
@@ -175,7 +175,7 @@
       function to(v, w, rate, sm){ if(Math.abs(w - v) < 1e-4) return w; busy = true; if(sm){ var n = mix(v, w, 1 - Math.exp(-dt * sm)); return Math.abs(w - n) < rate ? w : n; } return v + clamp(w - v, -dt * rate, dt * rate); }
       if(!read()){ want = wantT(); var t0 = A.t; A.t = to(A.t, want, 1.4); if(A.t !== t0){ place(); labels(); } Object.keys(A.gap).forEach(function(k){ A.gap[k] = to(A.gap[k], gapWant(k), 4.5); }); }
       else { A.log = to(A.log, S.st.log ? 1 : 0, 1.7); A.mm = to(A.mm, S.st.mm, 0.05, 30); }
-      A.bands.forEach(function(b){ b.mm = to(b.mm, b.to, 0.02, 9); b.a = to(b.a, 1, 3); }); A.fade = to(A.fade, 1, 3);
+      A.bands.forEach(function(b){ b.mm = to(b.mm, b.to, 0.02, 9); b.a = to(b.a, 1, 3); }); A.fade = to(A.fade, 1, 3); A.dy = to(A.dy, cueDy(), 0.4, 12);
       if(A.run != null){ A.run += dt; busy = true; if(A.run >= LOAD + RUN + 0.15){ A.run = null; words(); } }
       paint(); if(busy && !document.hidden) raf = requestAnimationFrame(tick);
     }
@@ -187,7 +187,7 @@
       var st = S.st, q = S.q, nar = G.nar, list = [], avoid = [], mv = canMove(), type = q && q.p.type;
       function box(x, y, w, h){ return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; }
       ['A', 'B'].forEach(function(e, k){ st[e].forEach(function(u){ var p = pos(u, off(e)); if(mv) avoid.push(box(p[0], p[1], nar ? 36 : 42, nar ? 36 : 42)); else { p = pos(u, 0); avoid.push(box(p[0], p[1], 26, 26)); }
-        var tx = /pieces|lane/.test(type) ? st.names[k] + ' ' + X.kb(u) : nar && mv ? '' : st.names[k]; if(tx) list.push({ k: 's' + e + u, t: tx, u: u, cls: 'is-' + e, side: e === 'A' ? 1 : -1, far: mv ? G.ko + 21 : nar ? 18 : 30, site: true }); }); });
+        var tx = /pieces|lane/.test(type) ? st.names[k] + ' ' + X.kb(u) : mv && (nar || G.dna[2] < 400) ? '' : st.names[k]; if(tx) list.push({ k: 's' + e + u, t: tx, u: u, cls: 'is-' + e, side: e === 'A' ? 1 : -1, far: mv ? G.ko + 21 : nar ? 18 : 30, site: true }); }); });
       if(!q || type === 'map' || q.done && S.lane) if(!(st.shape === 'circle' && !X.cutsOf(st, S.lane).length)) X.digest(st, S.lane).forEach(function(p, i){ list.push({ k: 'p' + i, t: X.kb(p.len) + ' kb', u: p.from + p.len / 2, p: p, cls: 'is-p', far: 0, side: 1 }); });
       if(S.gene) list.push({ k: 'g', t: 'gene', u: S.gene.from + S.gene.len / 2, cls: 'is-g', side: 1, far: 0 });
       if(mv){ ['A', 'B'].forEach(function(e){ var r = step[e].el, x = parseFloat(r.style.left), y = parseFloat(r.style.top); avoid.push([x, y, x + (nar && !G.flat ? 58 : parseFloat(r.style.width)), y + (nar && !G.flat ? 136 : 56)]); }); }
@@ -265,7 +265,7 @@
       ['A', 'B'].forEach(function(e){ st[e].forEach(function(u, j){ var p = pos(u, 0), g = A.gap[e + j] || 0; c.save(); c.globalAlpha = !S.lane || cutsNow(e) ? 1 : 0.32; if(canMove()){ var k = pos(u, off(e)), q = pos(u, (e === 'A' ? 1 : -1) * amp); c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(k[0], k[1]); c.lineWidth = 3; c.strokeStyle = CE[e][1]; c.stroke(); } c.translate(p[0], p[1]); c.rotate(p[2]); enzyme(c, e, nar ? 0.68 : 1.05, g); c.restore(); }); });
       // a thin leader where a label had to stand away from its place
       pills.forEach(function(l){ var p = pos(l.u, 0); if(l.k[0] === 's' && canMove()) return; if(Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) > (nar ? 34 : 52)){ var d = Math.hypot(p[0] - l.at[0], p[1] - l.at[1]), f = (amp + 3) / d; c.beginPath(); c.moveTo(mix(p[0], l.at[0], f), mix(p[1], l.at[1], f)); c.lineTo(l.at[0], l.at[1]); c.lineWidth = 1.6; c.globalAlpha = 0.6; c.strokeStyle = P.lab; c.stroke(); c.globalAlpha = 1; } });
-      var cc = st.shape === 'circle', y0 = cc ? G.c[1] : G.c[1] + (nar ? G.lift ? 40 : 78 : 132), whole = cc && S.lane && !X.cutsOf(st, S.lane).length, B1 = st.B.length && canMove() && nar; if(cc && !B1){ txt(c, G.c[0], G.c[1] - (nar ? 0 : 10), X.kb(st.L) + ' kb', { s: nar ? 16 : 25, w: 900, halo: true }); if(!nar) txt(c, G.c[0], G.c[1] + 15, whole ? 'uncut circle' : type === 'count' && !S.q.done ? 'how many sites?' : 'in all', { s: 14.5, w: 800, halo: true }); } else if(cc) txt(c, G.c[0], G.c[1], X.kb(st.L) + ' kb', { s: 14, w: 900, halo: true }); else txt(c, G.c[0], y0, X.kb(st.L) + ' kb in all', { s: nar ? 14 : 18, w: 900, halo: true });
+      var cc = st.shape === 'circle', y0 = midY() + A.dy, whole = cc && S.lane && !X.cutsOf(st, S.lane).length, B1 = st.B.length && canMove() && nar; if(cc && !B1){ txt(c, G.c[0], y0 - (nar ? 0 : 10), X.kb(st.L) + ' kb', { s: nar ? 16 : 25, w: 900, halo: true }); if(!nar) txt(c, G.c[0], y0 + 15, whole ? 'uncut circle' : type === 'count' && !S.q.done ? 'how many sites?' : 'in all', { s: 14.5, w: 800, halo: true }); } else if(cc) txt(c, G.c[0], y0, X.kb(st.L) + ' kb', { s: 14, w: 900, halo: true }); else txt(c, G.c[0], y0, X.kb(st.L) + ' kb in all', { s: nar ? 14 : 18, w: 900, halo: true });
     }
     function gelLive(c){
       var f = runF(), nar = G.nar, run = A.run != null, load = run ? clamp(A.run / LOAD, 0, 1) : 1, hi = f >= 1 ? hiBands() : [], b = G.slab, i; c.save(); c.beginPath(); c.rect(b[0], b[1] - 1, b[2], b[3] + 1); c.clip();
@@ -306,11 +306,15 @@
       var y = yMm(A.mm), v = X.size(A.mm), vx = xBp(clamp(v, 100, 10000)); c.lineCap = 'round'; c.lineWidth = nar ? 2.5 : 3; c.setLineDash([]); c.strokeStyle = '#FF8A6B'; c.beginPath(); c.moveTo(G.lx, y); c.lineTo(G.tank[0] + G.tank[2] - 3, y); c.globalAlpha = 0.85; c.stroke(); c.globalAlpha = 1; c.strokeStyle = P.line; c.beginPath(); c.moveTo(G.paper[0], y); c.lineTo(vx, y); c.lineTo(vx, y1); c.stroke(); c.beginPath(); c.arc(vx, y, nar ? 5 : 7, 0, 7); c.fillStyle = P.line; c.fill(); c.lineWidth = 2; c.strokeStyle = P.paper; c.stroke();
       if(!hid){ var ld = ladder(), t = v > ld[0] * 1.03 || v < ld[ld.length - 1] * 0.97 ? 'off the ladder' : (on || S.q ? '≈ ' : '') + X.two(v) + ' bp', fs = nar ? 14 : 19; c.font = '900 ' + fs + 'px ' + font; var w = c.measureText(t).width + (nar ? 14 : 22), px = clamp(vx, G.ax[0] + w / 2 - 8, G.ax[1] - w / 2 + 12), py = y1 - (nar ? 18 : 26); if(py - y < 22) py = y - (nar ? 24 : 32); rr(c, px - w / 2, py - (nar ? 12 : 16), w, nar ? 24 : 32, 16); c.fillStyle = LINE; c.fill(); c.lineWidth = 2; c.strokeStyle = P.paper; c.stroke(); txt(c, px, py + 0.5, t, { s: fs, w: 900, fg: '#fff' }); }
     }
+    // the whole length stands in the middle of the ring; while the first cue lies there it stands under the cue
+    function midY(){ var cc = S.st.shape === 'circle'; return cc ? G.c[1] : G.c[1] + (G.nar ? G.lift ? 40 : 78 : 132); }
+    function cueDy(){ if(!G || read() || !cue.active()) return 0; var y = midY(), h = G.nar ? 11 : 24, p = pos(S.st.B.length ? S.st.B[0] : S.st.A[0] || 0, off(S.st.B.length ? 'B' : 'A')), t = p[1] + (G.nar ? 44 : 80), b = t + 47; /* the bubble, with its arrow */ if(y + h <= t || y - h >= b) return 0; return S.st.shape === 'circle' && b + 2 * h > G.c[1] + G.R - G.amp - 4 ? t - h - y : b + h - y; }
+    function cueOn(){ if(read()) cue2.show(); else { cue.show(); A.dy = cueDy(); paint(); } }
     function paint(){
       if(!G || A.t == null) return; if(!bg) bg = drawBg(); var c = cx; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       if(read()){ gelLive(c); graph(c); return; }
       // the DNA is drawn again only when it has changed, so a run moves nothing but the bands
-      var key = JSON.stringify([S.st, S.lane, S.hi, S.gene, A.t, A.gap, !!S.q && [S.q.p.type, S.q.done], pills.map(function(l){ return l.at; })]); if(key !== dnaKey || !dnaCv){ if(!dnaCv) dnaCv = document.createElement('canvas'); var w = Math.round(Math.min(G.W, G.dna[2] + 4) * dpr), h = Math.round(Math.min(G.H, G.dna[3] + 30) * dpr), dc; if(dnaCv.width !== w || dnaCv.height !== h){ dnaCv.width = w; dnaCv.height = h; } dc = dnaCv.getContext('2d'); dc.setTransform(1, 0, 0, 1, 0, 0); dc.clearRect(0, 0, w, h); dc.setTransform(dpr, 0, 0, dpr, 0, 0); drawDna(dc); dnaKey = key; }
+      var key = JSON.stringify([S.st, S.lane, S.hi, S.gene, A.t, A.gap, A.dy, !!S.q && [S.q.p.type, S.q.done], pills.map(function(l){ return l.at; })]); if(key !== dnaKey || !dnaCv){ if(!dnaCv) dnaCv = document.createElement('canvas'); var w = Math.round(Math.min(G.W, G.dna[2] + 4) * dpr), h = Math.round(Math.min(G.H, G.dna[3] + 30) * dpr), dc; if(dnaCv.width !== w || dnaCv.height !== h){ dnaCv.width = w; dnaCv.height = h; } dc = dnaCv.getContext('2d'); dc.setTransform(1, 0, 0, 1, 0, 0); dc.clearRect(0, 0, w, h); dc.setTransform(dpr, 0, 0, dpr, 0, 0); drawDna(dc); dnaKey = key; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dnaCv, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); gelLive(c);
     }
 
@@ -338,7 +342,7 @@
       { id: 'piece', text: 'Tap a piece to find its band in every lane.', target: function(){ var p = pills.filter(function(x){ return x.p; })[0]; return p ? p.el : heads.AB; } },
       { id: 'run', text: 'Run the gel again. Watch the short pieces pull ahead.', target: function(){ return bRun; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); cue2.hide(false); if(!S.q){ if(tab !== 'cut'){ tabs.value('cut'); setTab('cut'); cue.hide(false); } EX.cut = X.start(); S.lane = 'AB'; S.hi = null; show(EX.cut); } tour.start(true); }
-    function setTab(v){ tab = v; if(S.q) return; tour.stop && tour.stop(); cue.hide(false); cue2.hide(false); show(EX[v]); head.purpose(WHY[v]); (v === 'read' ? cue2 : cue).show(); refHtml(); T.event('cellbiology-tool-mode', { tool: SLUG, mode: v }); }
+    function setTab(v){ tab = v; if(S.q) return; tour.stop && tour.stop(); cue.hide(false); cue2.hide(false); show(EX[v]); head.purpose(WHY[v]); cueOn(); refHtml(); T.event('cellbiology-tool-mode', { tool: SLUG, mode: v }); }
     function show(st){ S.st = st; S.gene = S.q ? S.gene : null; A.bands = []; A.run = null; A.t = null; A.fade = 1; G = null; pills.forEach(function(p){ p.el.remove(); }); pills = []; layout('new'); sync(); if(G){ place(); labels(); paint(); } words(); }
     var ref = el('div', 'gl-ref'), refT = 0; function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 200); }
     function refHtml(){
@@ -402,7 +406,7 @@
       var quiz = m === 'quiz'; if(S.mode === m && !user) return; cue.hide(false); cue2.hide(false); tour.stop && tour.stop(); S.mode = m; if(s.mode() !== m) s.mode(m);
       s.root.classList.toggle('tk2-qs', quiz); [head.el, tabs.el, why].forEach(function(x){ x.hidden = quiz; }); below.hidden = !quiz;
       if(quiz){ S.was = S.lane || S.was; if(Z.cur && !Z.cur.done){ S.q = Z.cur; openQ(); } else newProblem(); }
-      else { S.q = null; S.hi = null; S.gene = null; S.lane = S.keep || S.was || 'AB'; S.keep = null; head.purpose(WHY[tab]); show(EX[tab]); (tab === 'read' ? cue2 : cue).show(); }
+      else { S.q = null; S.hi = null; S.gene = null; S.lane = S.keep || S.was || 'AB'; S.keep = null; head.purpose(WHY[tab]); show(EX[tab]); cueOn(); }
       refHtml(); if(user) T.event('cellbiology-tool-mode', { tool: SLUG, mode: m });
     }
 
@@ -414,7 +418,7 @@
     s.mode('explore'); if(/[?&]tab=read\b/.test(location.search)){ tab = 'read'; tabs.value('read'); head.purpose(WHY.read); } show(EX[tab]); refHtml();
     var sd = /[?&]seed=(\d+)/.exec(location.search), ty = /[?&]type=([a-z]+)/.exec(location.search);
     if(sd){ if(ty && X.TYPES.some(function(t){ return t.value === ty[1]; })){ Z.type = ty[1]; pick.value(ty[1]); } Z.cur = { p: X.generate(M.rng(+sd[1]), Z.type || undefined), seed: +sd[1], done: false, show: false, tries: 0, first: null }; go2('quiz', false); }
-    else if(/^#(quiz|practice)\b/.test(location.hash)) go2('quiz', false); else (tab === 'read' ? cue2 : cue).show();
+    else if(/^#(quiz|practice)\b/.test(location.hash)) go2('quiz', false); else cueOn();
     if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
     window.addEventListener('resize', function(){ setTimeout(function(){ if(S.q && S.q.place) S.q.place(); layout(); }, 60); });
     new MutationObserver(function(){ layout(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

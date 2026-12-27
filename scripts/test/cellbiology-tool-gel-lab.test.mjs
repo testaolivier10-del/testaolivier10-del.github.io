@@ -69,3 +69,15 @@ test('the page script parses, and the tool is registered on its topic', () => {
   const t = JSON.parse(readFileSync(join(ROOT, 'cellbiology', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'gel-lab');
   assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools');
 });
+
+test('lengths typed in bp with or without spaces; a line whose first enzyme lies in the wrong order gets advice that can work', () => {
+  for (const t of ['3600,1100,300', '3,600, 1,100, 300 bp', '3.6, 1.1, 0.3.']) assert.deepEqual(arr(X.readSizes(t)), [36, 11, 3], t);
+  let seen = 0; for (let i = 1; i < 120; i++) {
+    const p = X.generate(M.rng(seedOf(i)), 'map'), st = p.st, L = st.L; if (st.shape !== 'line' || st.A.length !== 2) continue;
+    const [a, b] = st.A, ok = m => ['A', 'B', 'AB'].every(k => dig(m, k).every((x, j) => Math.abs(x - p.goal[k][j]) <= 1));
+    for (const A of [[a, a + L - b], [b - a, b], [L - b, L - a], [b - a, L - a], [L - b, L - b + a]]) { // every order of the three pieces
+      const places = []; for (let u = 1; u < L; u++) if (!A.includes(u) && ok({ ...st, A, B: [u] })) places.push(u);
+      for (const u of [st.B[0], L - st.B[0]]) { if (A.includes(u)) continue; const g = X.check(p, { ...st, A, B: [u] }); if (g.ok) continue; assert.equal(/another order/.test(g.why[0]), !places.length, `seed ${seedOf(i)} ${A} ${u}`); seen++; }
+    }
+  } assert.ok(seen > 20);
+});
