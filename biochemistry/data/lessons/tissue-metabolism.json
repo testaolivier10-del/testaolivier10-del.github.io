@@ -1,0 +1,72 @@
+{
+ "topic": "tissue-metabolism",
+ "hook": "Your brain is about 2% of your weight and uses about 20% of your energy at rest. It keeps almost no fuel of its own. So your other organs spend much of the day making sure that its supply does not stop.",
+ "prereq": [
+  {
+   "q": "Which enzyme lets the liver release free glucose?",
+   "options": [
+    "Glucose 6-phosphatase",
+    "Glucokinase",
+    "Glycogen synthase"
+   ],
+   "correct": 0,
+   "why": "Muscle does not have it.",
+   "review": "gluconeogenesis"
+  },
+  {
+   "q": "Where are ketone bodies made?",
+   "options": [
+    "In liver mitochondria",
+    "In brain cytosol",
+    "In adipose tissue"
+   ],
+   "correct": 0,
+   "why": "They form when a lot of acetyl-CoA comes from fat.",
+   "review": "ketone-bodies"
+  }
+ ],
+ "figure": {
+  "figure": "tissue-metabolism-trade",
+  "caption": "Follow each fuel from the organ that gives it out to the organs that take it up."
+ },
+ "chain": [
+  {
+   "cause": "The brain and red blood cells need fuel all the time",
+   "effect": "the liver keeps glucose in the blood"
+  },
+  {
+   "cause": "Adipose tissue releases fatty acids",
+   "effect": "muscle, heart and liver burn them and leave glucose for others"
+  },
+  {
+   "cause": "Red blood cells and fast muscle release lactate",
+   "effect": "the liver turns it back into glucose"
+  },
+  {
+   "cause": "Fatty acids flood the liver",
+   "effect": "it makes ketone bodies, which the brain can use"
+  }
+ ],
+ "ideas": [
+  "<b>Liver:</b> makes glucose and ketone bodies for others. It burns fatty acids itself.",
+  "<b>Brain:</b> glucose, and ketone bodies in a long fast. Hardly any fatty acids.",
+  "<b>Muscle:</b> burns nearly anything. Its glycogen is for its own use.",
+  "<b>Red blood cells:</b> glucose to lactate, with no mitochondria.",
+  "<b>Tools:</b> arteriovenous difference × blood flow = uptake. RQ = CO<sub>2</sub>/O<sub>2</sub>: 1.0 for carbohydrate, 0.7 for fat."
+ ],
+ "misconception": {
+  "wrong": "Muscle glycogen can feed the brain in a fast.",
+  "right": "Muscle lacks glucose 6-phosphatase, so it does not release glucose. It can send out lactate and alanine, which the liver turns into glucose."
+ },
+ "check": [
+  "bch-tissue-metabolism-1",
+  "bch-tissue-metabolism-2",
+  "bch-tissue-metabolism-3",
+  "bch-tissue-metabolism-5",
+  "bch-tissue-metabolism-6",
+  "bch-tissue-metabolism-8",
+  "bch-tissue-metabolism-9",
+  "bch-tissue-metabolism-15"
+ ],
+ "summary": "Each organ has its own set of enzymes, and so its own fuels and its own duties. The liver supplies glucose and ketone bodies, adipose tissue supplies fatty acids, and the brain, red blood cells and working muscle are the customers. You can see what an organ does from the blood that enters and leaves it, and what the whole body burns from the gases it breathes."
+}

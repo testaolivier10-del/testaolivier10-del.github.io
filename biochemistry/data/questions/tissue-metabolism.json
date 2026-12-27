@@ -1,0 +1,817 @@
+{
+ "stimuli": {
+  "tissue-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "Who burns the energy at rest?",
+   "text": "The table gives typical organ masses for a 70 kg adult and the resting energy use of each kilogram of tissue.",
+   "source": "Rates from Elia (1992), as given in Wang and others (2010); masses are typical values for a 70 kg adult",
+   "table": {
+    "caption": "Resting energy use by tissue",
+    "cols": [
+     "Tissue",
+     "Mass (kg)",
+     "Energy use (kcal per kg per day)"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "1.8",
+      "200"
+     ],
+     [
+      "Brain",
+      "1.4",
+      "240"
+     ],
+     [
+      "Heart",
+      "0.33",
+      "440"
+     ],
+     [
+      "Kidneys",
+      "0.31",
+      "440"
+     ],
+     [
+      "Skeletal muscle",
+      "28",
+      "13"
+     ],
+     [
+      "Adipose tissue",
+      "15",
+      "4.5"
+     ],
+     [
+      "Everything else",
+      "23.2",
+      "12"
+     ]
+    ]
+   }
+  },
+  "tissue-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "What goes in and what comes out",
+   "text": "You measure blood entering and leaving three organs. Blood flow through organ 1 is 0.75 L per min.",
+   "invented": true,
+   "table": {
+    "caption": "Blood entering and leaving three organs (invented data for practice)",
+    "cols": [
+     "Organ",
+     "Glucose in → out (mM)",
+     "Lactate in → out (mM)",
+     "Free fatty acids in → out (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "5.0 → 4.5",
+      "1.0 → 1.0",
+      "0.60 → 0.60"
+     ],
+     [
+      "2",
+      "5.0 → 4.6",
+      "1.0 → 1.7",
+      "0.60 → 0.58"
+     ],
+     [
+      "3",
+      "5.0 → 5.9",
+      "1.0 → 0.6",
+      "0.60 → 0.45"
+     ]
+    ]
+   }
+  },
+  "tissue-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "Breath tells the fuel",
+   "text": "A volunteer breathes into an analyzer at rest and while running. Ignore protein. Carbohydrate gives a respiratory quotient of 1.00 and fat gives 0.70.",
+   "invented": true,
+   "table": {
+    "caption": "Gas exchange of one runner (invented data for practice)",
+    "cols": [
+     "State",
+     "O<sub>2</sub> used (L/min)",
+     "CO<sub>2</sub> made (L/min)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "0.250",
+      "0.200"
+     ],
+     [
+      "Easy run",
+      "2.00",
+      "1.70"
+     ],
+     [
+      "Fast run",
+      "3.20",
+      "3.04"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-tissue-metabolism-1",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which organ releases free glucose into the blood in large amounts?",
+   "options": [
+    "Skeletal muscle",
+    "The brain",
+    "The liver",
+    "Adipose tissue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The liver feeds the other organs. The kidneys help in a long fast.",
+    "options": [
+     "It lacks glucose 6-phosphatase, so its glycogen serves the muscle itself.",
+     "It takes up glucose and has almost no reserve.",
+     "Right: it has glucose 6-phosphatase, and it makes glucose for the others.",
+     "It releases free fatty acids and glycerol."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-2",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The whole body uses 1690 kcal per day at rest by this table. What percent of that does the brain use?",
+   "stimulus": "tissue-metabolism-s1",
+   "why": {
+    "correct": "$1.4 \\times 240 = 336$ kcal per day, and $\\frac{336}{1690} = 20\\%$. The brain is only 2% of the body mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.4,
+          240
+         ]
+        },
+        1690
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is its share of the mass. Multiply mass by energy use per kilogram first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-3",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more energy does a kilogram of heart use than a kilogram of resting muscle?",
+   "stimulus": "tissue-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{440}{13} = 34$ times. The heart does not rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      440,
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.33,
+          440
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          13
+         ]
+        }
+       ]
+      },
+      "why": "That compares the whole organs. The question asks about each kilogram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-4",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Resting muscle uses about 360 kcal per day in total, close to the liver. What happens to its share in hard exercise?",
+   "stimulus": "tissue-metabolism-s1",
+   "options": [
+    "It becomes by far the largest",
+    "It stays close to that of the liver",
+    "It falls, because muscle turns to fat",
+    "It falls, because the brain needs more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Muscle is large and has a huge range. That is why it decides what happens to fuel in exercise.",
+    "options": [
+     "Right: energy use per kilogram in working muscle can rise more than fiftyfold.",
+     "The liver changes much less than muscle does.",
+     "Burning another fuel does not lower the energy used.",
+     "The energy use of the brain hardly changes."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-5",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which organ is most likely the brain?",
+   "stimulus": "tissue-metabolism-s2",
+   "options": [
+    "Organ 2",
+    "Organ 3",
+    "Either organ 2 or organ 3",
+    "Organ 1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Free fatty acids travel bound to albumin and hardly get into the brain. In the fed state, glucose is its fuel.",
+    "options": [
+     "It turns most of its glucose into lactate, as a fast-working muscle does.",
+     "It gives out glucose and takes up lactate, as the liver does.",
+     "The brain does not release glucose, and at rest it burns it fully.",
+     "Right: it takes up glucose, makes no net lactate and leaves fatty acids alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-6",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many grams of glucose does organ 1 take up in a day? (Glucose is 180 g/mol, and a day has 1440 min.)",
+   "stimulus": "tissue-metabolism-s2",
+   "why": {
+    "correct": "Uptake is the difference times the flow: $0.50 \\times 0.75 = 0.375$ mmol per min. In a day: $0.375 \\times 1440 = 540$ mmol, and $0.540 \\times 180 = 97$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.75,
+        1440,
+        180
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          0.75,
+          1440,
+          180
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the glucose that arrives. The organ takes up only the difference of 0.50 mM."
+     },
+     {
+      "value": 0.375,
+      "why": "That is in mmol per minute. Turn it into grams per day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-7",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the glucose taken up by organ 2 leaves as lactate?",
+   "stimulus": "tissue-metabolism-s2",
+   "why": {
+    "correct": "One glucose can give two lactates. Uptake is 0.40 mM, enough for 0.80 mM lactate, and 0.70 mM came out: $\\frac{0.70}{0.80} = 88\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.7,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.7,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "More than 100% is a warning: each glucose gives two lactates."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.7,
+          1.7
+         ]
+        }
+       ]
+      },
+      "why": "Compare the lactate added with the glucose taken up, not with all the lactate that leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-8",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which path in organ 3 explains the change in both glucose and lactate?",
+   "stimulus": "tissue-metabolism-s2",
+   "options": [
+    "Glycolysis to lactate",
+    "Gluconeogenesis",
+    "Glycogen synthesis",
+    "Ketogenesis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Organs 2 and 3 together form the Cori cycle: the liver turns the lactate of other tissues back into glucose.",
+    "options": [
+     "That would use glucose and give out lactate.",
+     "Right: lactate goes in, and glucose comes out.",
+     "Glucose would be taken up, not released.",
+     "That uses fatty acids and does not make glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-9",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the respiratory quotient in the easy run?",
+   "stimulus": "tissue-metabolism-s3",
+   "why": {
+    "correct": "$RQ = \\frac{CO_2}{O_2} = \\frac{1.70}{2.00} = 0.85$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.7,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        1.7
+       ]
+      },
+      "why": "That is upside down. Carbon dioxide goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-10",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the fast run, what percent of the O<sub>2</sub> is used to burn carbohydrate?",
+   "stimulus": "tissue-metabolism-s3",
+   "why": {
+    "correct": "$RQ = \\frac{3.04}{3.20} = 0.95$. It lies between 0.70 and 1.00: $\\frac{0.95 - 0.70}{0.30} = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            3.04,
+            3.2
+           ]
+          },
+          0.7
+         ]
+        },
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "The quotient is not the share. Find how far it lies between 0.70 and 1.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-11",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the runner's body do as the speed goes up?",
+   "stimulus": "tissue-metabolism-s3",
+   "options": [
+    "It shifts from carbohydrate toward fat",
+    "It shifts from fat toward carbohydrate",
+    "It keeps the same mix and burns more of it",
+    "It stops using oxygen for its ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carbohydrate gives more ATP for each O<sub>2</sub> and can be used faster, but there is much less of it.",
+    "options": [
+     "Then the quotient would fall toward 0.70.",
+     "Right: the quotient goes from 0.80 to 0.85 to 0.95.",
+     "The quotient would not change.",
+     "Oxygen use goes up more than twelve times."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-12",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Palmitate burns as C<sub>16</sub>H<sub>32</sub>O<sub>2</sub> + 23 O<sub>2</sub> → 16 CO<sub>2</sub> + 16 H<sub>2</sub>O. What is its respiratory quotient?",
+   "why": {
+    "correct": "$\\frac{16}{23} = 0.70$. Fat has little oxygen of its own, so it needs more from the air for each carbon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        16
+       ]
+      },
+      "why": "Carbon dioxide goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-13",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small bird starts a flight over the sea with 9.0 g of fat. It uses 6.0 kJ per hour, and fat gives 37 kJ per gram. Write the setup for how many hours the fat lasts. Then give the number.",
+   "why": {
+    "correct": "$9.0 \\times 37 = 333$ kJ, and $\\frac{333}{6.0} = 56$ hours."
+   },
+   "setup": {
+    "answer": "9.0 * 37 / 6.0",
+    "mistakes": [
+     {
+      "expr": "9.0 * 6.0 / 37",
+      "why": "Grams times kJ per gram gives kJ. Then divide by kJ per hour."
+     },
+     {
+      "expr": "37 / (9.0 * 6.0)",
+      "why": "Multiply the fat by its energy per gram."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9,
+         37
+        ]
+       },
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-14",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the bird carried the same 333 kJ as glycogen, which gives 17 kJ per gram and holds 3 g of water for each gram. How many grams would it have to carry?",
+   "why": {
+    "correct": "$\\frac{333}{17} = 19.6$ g of glycogen, and with its water 4 times as much: 78 g. The 9.0 g of fat does the same job."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        333,
+        17
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        333,
+        17
+       ]
+      },
+      "why": "Add the 3 g of water that go with each gram."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          333,
+          17
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the water alone. Add the glycogen too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-15",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can burn ketone bodies? Select all that apply.",
+   "options": [
+    "Heart muscle",
+    "Red blood cells",
+    "Liver",
+    "The brain in a long fast"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Burning a ketone body takes mitochondria and ketoacyl-CoA transferase.",
+    "options": [
+     "Right: it has the mitochondria and the transferase.",
+     "Not right: they have no mitochondria.",
+     "Not right: it lacks ketoacyl-CoA transferase.",
+     "Right: it takes up more as their level in the blood rises."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-16",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do red blood cells depend on glucose even in a long fast?",
+   "options": [
+    "They have no glucose transporters",
+    "They store too much glycogen",
+    "They do not make lactate",
+    "They have no mitochondria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No mitochondria means that ATP comes from glycolysis alone, with lactate as the end product.",
+    "options": [
+     "They have many, and glucose is their only fuel.",
+     "They hold very little.",
+     "Lactate is what they make from glucose.",
+     "Right: without them there is no beta oxidation and no use of ketone bodies."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-17",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The liver makes ketone bodies but does not burn them. What is missing?",
+   "options": [
+    "The transferase that activates acetoacetate",
+    "The mitochondria that would oxidize them",
+    "The oxygen that is needed for the citric acid cycle",
+    "The transporter that lets them out of the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An organ that makes a fuel for others should not burn it itself.",
+    "options": [
+     "Right: ketoacyl-CoA transferase is absent in liver, so the fuel goes to other organs.",
+     "Liver cells have plenty, and ketone bodies are made there.",
+     "The liver has a good oxygen supply.",
+     "They do leave the cell. That is how they reach the brain and heart."
+    ]
+   }
+  },
+  {
+   "id": "bch-tissue-metabolism-18",
+   "unit": "metabolic-integration",
+   "topic": "tissue-metabolism",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these fit fast-twitch muscle fibers? Select all that apply.",
+   "options": [
+    "Few mitochondria and much glycogen",
+    "High power that fades within a minute or two",
+    "A deep red color from much myoglobin",
+    "Fat as the main fuel in a long, easy walk"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Compare a chicken's white breast, used for short flights, with its darker leg, used all day.",
+    "options": [
+     "Right: they rely on fast glycolysis.",
+     "Right: lactate and protons build up, and glycogen and phosphocreatine run down.",
+     "Not right: that fits slow-twitch fibers.",
+     "Not right: slow-twitch fibers do that work."
+    ]
+   }
+  }
+ ]
+}
