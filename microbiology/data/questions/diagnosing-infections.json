@@ -91,7 +91,7 @@
      [
       "K",
       "1:128",
-      "1:128"
+      "1:256"
      ],
      [
       "L",
@@ -352,30 +352,30 @@
    "type": "numeric",
    "practice": "4",
    "level": "apply",
-   "diff": 1,
-   "q": "By what factor did the titer against microbe J rise?",
+   "diff": 2,
+   "q": "Use the fourfold rule. What is the lowest titer on day 24 that would have been evidence of a recent infection with microbe K? Give the number after \"1:\".",
    "stimulus": "diagnosing-infections-s3",
    "why": {
-    "correct": "$\\frac{256}{16} = 16$. That is more than the fourfold rise that counts as evidence of a recent infection."
+    "correct": "$128 \\times 4 = 512$. K reached only 1:256, a twofold rise. J went from 1:16 to 1:256, a 16-fold rise, and passes the rule easily."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      256,
-      16
+      128,
+      4
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 4,
-      "why": "You counted doubling steps: 16, 32, 64, 128, 256. Each step doubles, so 4 steps are 16-fold."
+      "value": 256,
+      "why": "That is a twofold rise, one step. The rule asks for fourfold, which is two steps."
      },
      {
-      "value": 240,
-      "why": "You subtracted. Titers are compared by dividing."
+      "value": 132,
+      "why": "You added 4. Titers are compared by multiplying or dividing."
      }
     ]
    }
@@ -388,20 +388,20 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "K has the highest titer on day 3. Why is K not the likely cause?",
+   "q": "K has the highest titer on day 3 and matches J on day 24. Why is K not the likely cause?",
    "stimulus": "diagnosing-infections-s3",
    "options": [
     "A high titer means the test has failed",
-    "The titer stayed the same, so it is old",
+    "It rose by one step, which can be chance",
     "Antibodies to K protect against pneumonia",
     "The person made antibodies to J but not to K"
    ],
    "correct": 1,
    "why": {
-    "correct": "One sample cannot tell old from new. The change can.",
+    "correct": "One sample cannot tell old from new. A clear change can.",
     "options": [
      "High titers are common after vaccines and old infections.",
-     "Right: antibodies from an old infection or a vaccine are steady. A new infection makes them rise.",
+     "Right: a twofold change is within the error of the test, so this looks like antibody from an old infection or a vaccine. J rose 16-fold.",
      "They would protect against K, and the table does not test for that.",
      "The titer against K is 1:128, so there are antibodies."
     ]
@@ -445,7 +445,7 @@
    "q": "In the check-up clinic, how many positive results are expected in all?",
    "stimulus": "diagnosing-infections-s4",
    "why": {
-    "correct": "True positives: $0.90 \\times 20 = 18$. False positives: $0.05 \\times 980 = 49$. Together 67."
+    "correct": "True positives: $0.90 \\times 20 = 18$. False positives: $0.05 \\times 980 = 49$. Together 67, so only $\\frac{18}{67} = 27\\%$ of the positive results are right."
    },
    "numeric": {
     "from": {
@@ -485,29 +485,33 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Write the setup for the fraction of positive results that are right among the contacts with signs. Then give the number.",
+   "q": "A contact with signs tests negative. Write the setup for the fraction of negative results that are wrong among these contacts. Then give the number.",
    "stimulus": "diagnosing-infections-s4",
    "why": {
-    "correct": "360 true positives and 30 false positives: $\\frac{360}{390} = 0.92$. In the check-up clinic it was only $\\frac{18}{67} = 0.27$."
+    "correct": "The test misses 10% of 400 infected people: 40. It is rightly negative in 95% of 600: 570. So $\\frac{40}{610} = 0.066$. About 1 in 15 negative results is wrong. In the check-up clinic it is only $\\frac{2}{933} = 0.002$."
    },
    "setup": {
-    "answer": "0.90 * 400 / (0.90 * 400 + 0.05 * 600)",
+    "answer": "0.10 * 400 / (0.10 * 400 + 0.95 * 600)",
     "mistakes": [
      {
-      "expr": "0.90 * 400 / 1000",
-      "why": "You divided by everyone tested. Divide by all positive results, true and false."
+      "expr": "0.10 * 400 / 1000",
+      "why": "You divided by everyone tested. Divide by all negative results, wrong and right."
+     },
+     {
+      "expr": "0.10 * 400 / 400",
+      "why": "That is the share of infected people who are missed. The question is about negative results, so divide by all of them."
      }
     ],
     "then": {
      "from": {
       "fn": "div",
       "args": [
-       360,
-       390
+       40,
+       610
       ]
      },
      "prob": false,
-     "tol": 0.01
+     "tol": 0.002
     }
    }
   },

@@ -6,3 +6,6 @@
 - Microbiology, biochemical-tests: Proteus mirabilis Voges-Proskauer and citrate are given as "varies"; the tables the reviewer opened print negative and positive. No key depends on it.
 - Biochemistry, hormonal-control: glucokinase half point is 8.0 mM in the course; the two reviews opened give about 6 and 7 mM. Keep the round textbook value or change it?
 - Biochemistry 5.5 `hemoglobin-variants`: the fiber delay uses the 20th power of concentration, called a model. A review (PMC5437829) gives about the 30th. Change the set and the worked problem to 30?
+- Microbiology, `vaccines`, `skin-eye-infections`, `blood-lymph-infections`: measles, Ebola and polio figures are from December 2026 or earlier; refresh them before launch.
+- Microbiology, `urinary-reproductive-infections`: CDC still listed ceftriaxone alone on 2026-12-27; check for new gonorrhea guidance on gepotidacin and zoliflodacin before launch.
+- Microbiology, `digestive-infections`: CDC's clinical page on Shiga toxin E. coli did not open for the reviewer; confirm the row and the antibiotic advice there.
