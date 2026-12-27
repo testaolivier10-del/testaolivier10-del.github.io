@@ -132,7 +132,12 @@
       '<circle cx="39" cy="38" r="11" fill="#EBDDC2"/><circle cx="61" cy="38" r="11" fill="#EBDDC2"/><circle cx="39" cy="38" r="6" fill="#F2B531"/><circle cx="61" cy="38" r="6" fill="#F2B531"/><circle cx="39" cy="38" r="3.2" fill="#111"/><circle cx="61" cy="38" r="3.2" fill="#111"/>' +
       '<path d="M50 44 L46 50 L50 55 L54 50Z" fill="#C79A3A"/><path d="M42 92 l-3 4 m6 -4 v5 m6 -5 l3 4 M58 92 l3 4" stroke="#C79A3A" stroke-width="2" stroke-linecap="round"/>'
   };
-  function art(id, x, y, size){ var k = size / 100; return '<g class="ef-art" transform="translate(' + (x - size / 2).toFixed(1) + ' ' + (y - size / 2).toFixed(1) + ') scale(' + k.toFixed(4) + ')" aria-hidden="true">' + (ART[id] || '') + '</g>'; }
+  function art(id, x, y, size){ var k = size / 100; return '<g class="ef-art" transform="translate(' + (x - size / 2).toFixed(1) + ' ' + (y - size / 2).toFixed(1) + ') scale(' + k.toFixed(4) + ')" aria-hidden="true">' + life(id, x, ART[id] || '') + '</g>'; }
+  /* plants sway and animals shift where they stand (every third corn plant: a field moves without costing a frame) */
+  function life(id, x, g){
+    var i = Math.round(x) % 7, plant = id === 'grass' || id === 'corn'; if(id === 'corn' && Math.round(x) % 3) return g;
+    return '<g class="' + (plant ? 'fx-sway' : 'fx-bob') + '" style="--fx-d:' + (plant ? 3.6 + i * 0.4 : 2.4 + i * 0.35).toFixed(1) + 's;--fx-l:-' + (i * 0.6).toFixed(1) + 's;--fx-x:' + (plant ? 2 : 3) + 'px">' + g + '</g>';
+  }
 
   /* ------------------------------------------------------- numbers */
   var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
@@ -364,6 +369,7 @@
     '<path d="M22 44 l-4 -8 M14 46 l-8 -4" stroke="#E8DCC6" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="52" r="1.8" fill="#151515"/>';
   var SHIRT = ['#3D7EC2', '#C2553D', '#4F9A55', '#8A5FB4', '#D08A2A', '#2F8F8A', '#B8466E', '#5D6B7A'];
   function person(x, y, h, k){
+    if(window.LevlFx && window.LevlFx.art.person) return window.LevlFx.art.person(x, y, h * 1.08, k, { exact: 1 });
     var s = h / 100, c = SHIRT[k % SHIRT.length], skin = ['#E8B994', '#C68B62', '#8D5B3E', '#F0C8A8'][(k * 7) % 4];
     return '<g transform="translate(' + n1(x - 50 * s) + ' ' + n1(y - 100 * s) + ') scale(' + s.toFixed(4) + ')">' +
       '<rect x="38" y="66" width="10" height="32" rx="5" fill="#3B3F4A"/><rect x="52" y="66" width="10" height="32" rx="5" fill="#33363F"/>' +
@@ -384,6 +390,7 @@
     var sceneBox = document.createElement('div'); sceneBox.className = 'efa-scene'; sceneBox.id = nid + '-sc';
     sceneBox.innerHTML = '<svg class="efa-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="efa-static"></g></svg><svg class="efa-svg efa-top" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g class="efa-mid"></g><g class="efa-dyn"></g><g class="efa-dyn efa-labs"></g></svg><div class="efa-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
+    if(window.LevlFx) window.LevlFx.live(sceneBox);
     var svg = sceneBox.querySelector('svg'), svgTop = sceneBox.querySelector('.efa-top'), gStatic = svg.querySelector('.efa-static'), gMid = svgTop.querySelector('.efa-mid'), gDyn = svgTop.querySelector('.efa-dyn'), gLabs = svgTop.querySelector('.efa-labs'), fade = sceneBox.querySelector('.efa-fade');
     var layer = K.layer(sceneBox);
     tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', sceneBox.id); });
@@ -498,8 +505,10 @@
         '<linearGradient id="' + nid + '-so" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="efa-so0"/><stop offset="1" class="efa-so1"/></linearGradient>' +
         '<linearGradient id="' + nid + '-ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs>' +
         '<rect class="efa-skyr" width="' + W + '" height="' + n1(y + 2) + '" fill="url(#' + nid + '-sky)"/>' +
-        '<path class="efa-hill is-far" d="M0 ' + n1(y - H * 0.06) + ' C' + n1(W * 0.2) + ' ' + n1(y - H * 0.13) + ' ' + n1(W * 0.42) + ' ' + n1(y - H * 0.03) + ' ' + n1(W * 0.62) + ' ' + n1(y - H * 0.09) + ' S' + n1(W * 0.9) + ' ' + n1(y - H * 0.05) + ' ' + W + ' ' + n1(y - H * 0.1) + ' V' + n1(y + 2) + ' H0Z"/>' +
-        '<path class="efa-hill" d="M0 ' + n1(y - H * 0.02) + ' C' + n1(W * 0.25) + ' ' + n1(y - H * 0.06) + ' ' + n1(W * 0.55) + ' ' + n1(y) + ' ' + n1(W * 0.75) + ' ' + n1(y - H * 0.04) + ' S' + W + ' ' + n1(y - H * 0.02) + ' ' + W + ' ' + n1(y - H * 0.02) + ' V' + n1(y + 2) + ' H0Z"/>';
+        (function(){ var A = window.LevlFx.art, hz = y === H ? H * 0.8 : y, o = A.cloud(W * 0.3, hz * 0.32, Math.min(130, W * 0.2), { i: 1, op: 0.92 }) + A.cloud(W * 0.72, hz * 0.2, Math.min(100, W * 0.16), { i: 2, op: 0.85 }) + A.cloud(W * 0.9, hz * 0.46, Math.min(84, W * 0.14), { i: 0, op: 0.75 });
+          o += '<path class="efa-mtn" d="' + A.ridge(0, W, hz, hz * 0.2, 9, 3, y + 2) + '"/><path class="efa-hill is-far" d="' + A.ridge(0, W, hz + 4, hz * 0.09, 6, 8, y + 2, true) + '"/>';
+          for(var n = 0; n < Math.round(W / 46); n++) o += A.tree((n + 0.3 + (n * 37 % 10) / 20) * 46, hz + 3, 16 + (n * 13 % 5) * 3, n % 5 === 2 ? 'oak' : 'pine', 1, n);
+          return o + '<path class="efa-hill" d="' + A.ridge(0, W, hz + 14, hz * 0.05, 5, 15, y + 2, true) + '"/>'; })();
     }
 
     /* ================= chapter 1: the pyramid */
@@ -701,7 +710,7 @@
         out.push('<g class="efa-house"><rect class="efa-wall" x="' + n1(x - hw / 2) + '" y="' + n1(hy - hh) + '" width="' + n1(hw) + '" height="' + n1(hh) + '"/><path class="efa-roof" d="M' + n1(x - hw * 0.62) + ' ' + n1(hy - hh) + ' L' + n1(x) + ' ' + n1(hy - hh - hw * 0.5) + ' L' + n1(x + hw * 0.62) + ' ' + n1(hy - hh) + 'Z"/><rect class="efa-door" x="' + n1(x - hw * 0.12) + '" y="' + n1(hy - hh * 0.5) + '" width="' + n1(hw * 0.24) + '" height="' + n1(hh * 0.5) + '"/><rect class="efa-win" x="' + n1(x + hw * 0.2) + '" y="' + n1(hy - hh * 0.72) + '" width="' + n1(hw * 0.2) + '" height="' + n1(hw * 0.18) + '"/></g>'); });
       return out.join('');
     }
-    function band(d, w, cls, k){ return w > 0.3 ? '<path class="' + cls + '" data-k="' + k + '" style="stroke-width:' + w.toFixed(2) + 'px" d="' + d + '"/>' : ''; }
+    function band(d, w, cls, k){ return w > 0.3 ? '<path class="' + cls + '" data-k="' + k + '" style="stroke-width:' + w.toFixed(2) + 'px" d="' + d + '"/>' + (w > 3 ? '<path class="efa-bandf fx-flow" style="stroke-width:' + Math.min(9, w * 0.34).toFixed(1) + 'px;--fx-x:-44px;--fx-d:1.5s" d="' + d + '"/>' : '') : ''; }
     function dynEat(g){
       var out = [], f = S.fs, R = EF.field(f), B = g.B, fs = g.fs, wG = B * (1 - f), wC = B * f, wBeef = wC * 0.1, wHeat = wC * 0.9;
       if(cows.some(function(v){ return v > 0.05; })) wBeef = Math.max(wBeef, 0.6);   // a cow always passes some beef on (a drawn minimum)
