@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "pentose-phosphate-s1": {
+   "kind": "quantitative",
+   "title": "Which carbon leaves as CO<sub>2</sub>?",
+   "text": "Slices of three tissues are given glucose labeled at C1 or at C6, in separate dishes. The table gives labeled CO<sub>2</sub> after 30 minutes. In mitochondria, C1 and C6 of glucose have the same fate.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled CO<sub>2</sub> (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "From C1 label (units)",
+     "From C6 label (units)"
+    ],
+    "rows": [
+     [
+      "Red blood cells",
+      "8.4",
+      "0"
+     ],
+     [
+      "Resting muscle",
+      "5.2",
+      "5.1"
+     ],
+     [
+      "Mammary gland, making milk",
+      "62",
+      "11"
+     ]
+    ]
+   }
+  },
+  "pentose-phosphate-s2": {
+   "kind": "quantitative",
+   "title": "Three cells with different needs",
+   "text": "The table gives how much ribose 5-phosphate and NADPH each cell needs. Each cell sets the pathway to meet the need with nothing left over. Pentose that is not needed is turned back into glycolysis sugars.",
+   "invented": true,
+   "table": {
+    "caption": "Needs of three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Ribose 5-phosphate (nmol/min)",
+     "NADPH (nmol/min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "20"
+     ],
+     [
+      "2",
+      "12",
+      "0"
+     ],
+     [
+      "3",
+      "0",
+      "60"
+     ]
+    ]
+   }
+  },
+  "pentose-phosphate-s3": {
+   "kind": "quantitative",
+   "title": "Red cells and an oxidizing drug",
+   "text": "Red cells from three people are mixed with a drug that makes hydrogen peroxide. Glutathione (GSH) is measured before and after 2 hours. GSH destroys peroxide, and NADPH turns the used form, GSSG, back into GSH.",
+   "invented": true,
+   "table": {
+    "caption": "Glutathione in red cells (invented data for practice)",
+    "cols": [
+     "Person",
+     "GSH before (mM)",
+     "GSH after (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.2",
+      "2.0"
+     ],
+     [
+      "2",
+      "2.1",
+      "0.5"
+     ],
+     [
+      "3",
+      "2.2",
+      "0.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-pentose-phosphate-1",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the two main products that cells take from the pentose phosphate pathway?",
+   "options": [
+    "ATP, which is made in two steps, and pyruvate",
+    "NADPH and ribose 5-phosphate",
+    "NADH and acetyl-CoA",
+    "Glucose and phosphate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NADPH supplies electrons. Ribose 5-phosphate goes into RNA, DNA and coenzymes.",
+    "options": [
+     "Those come from glycolysis. This pathway makes no ATP.",
+     "Right: one for building and protection, one for nucleotides.",
+     "The carrier here is NADP<sup>+</sup>, and no acetyl-CoA forms.",
+     "The pathway uses glucose 6-phosphate and does not free glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-2",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does glucose labeled at C1 give labeled CO<sub>2</sub> in red blood cells, although they have no mitochondria?",
+   "stimulus": "pentose-phosphate-s1",
+   "options": [
+    "Glycolysis gives off C1 on the way to pyruvate",
+    "Lactate dehydrogenase takes C1 off pyruvate",
+    "6-Phosphogluconate dehydrogenase releases C1",
+    "Hexokinase puts the label on ATP and then on CO<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "C1 is oxidized to a carboxylate by the first enzymes and is then lost.",
+    "options": [
+     "Glycolysis keeps all six carbons.",
+     "That enzyme removes no carbon.",
+     "Right: the pentose phosphate pathway takes it off in the third step.",
+     "No carbon goes to ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-3",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the mammary gland, how many units of labeled CO<sub>2</sub> from C1 come from the pentose phosphate pathway? Use the C6 dish to correct for mitochondria.",
+   "stimulus": "pentose-phosphate-s1",
+   "why": {
+    "correct": "Mitochondria release C1 and C6 alike, so 11 of the 62 units came that way: $62 - 11 = 51$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "Part of that comes from mitochondria. The C6 dish shows how much."
+     },
+     {
+      "value": 73,
+      "why": "Take away the background. Do not add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-4",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would a gland that is making milk run this pathway so hard?",
+   "stimulus": "pentose-phosphate-s1",
+   "options": [
+    "It builds a lot of fat, which takes NADPH",
+    "It needs extra ATP to push milk out",
+    "It has to get rid of glucose it does not need",
+    "It has no mitochondria to burn glucose in"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for tissues that build fat or sterols: liver, fat tissue, mammary gland and adrenal gland.",
+    "options": [
+     "Right: making fatty acids uses NADPH at every round.",
+     "The pathway makes no ATP.",
+     "It uses glucose to make lactose and fat.",
+     "The C6 dish shows that mitochondria are at work."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-5",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table say about resting muscle?",
+   "stimulus": "pentose-phosphate-s1",
+   "options": [
+    "It gets most of its CO<sub>2</sub> from the pentose phosphate pathway",
+    "It fails to take up glucose labeled at C6",
+    "It makes almost no CO<sub>2</sub> from glucose",
+    "It hardly uses the pentose phosphate pathway"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pathway shows up as extra CO<sub>2</sub> from C1.",
+    "options": [
+     "Then C1 would give much more than C6.",
+     "It makes labeled CO<sub>2</sub> from that sugar.",
+     "It makes about 5 units from either label.",
+     "Right: C1 and C6 give the same amount, as in mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-6",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much glucose 6-phosphate must pass G6PD in cell 3?",
+   "stimulus": "pentose-phosphate-s2",
+   "why": {
+    "correct": "Each glucose 6-phosphate gives 2 NADPH in the oxidative phase: $\\frac{60}{2} = 30$ nmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "Two steps of the oxidative phase make NADPH, so each sugar gives two."
+     },
+     {
+      "value": 5,
+      "why": "That would need every sugar to go around six times. The question asks how much passes the enzyme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-7",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In cell 3, how much fructose 6-phosphate comes back from the pentose?",
+   "stimulus": "pentose-phosphate-s2",
+   "why": {
+    "correct": "30 pentose form. Every 3 pentose give 2 fructose 6-phosphate and 1 GAP: $30 \\times \\frac{2}{3} = 20$ nmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the pentose. Three of them give two fructose 6-phosphate."
+     },
+     {
+      "value": 10,
+      "why": "That is the GAP. Each 3 pentose give 1 GAP and 2 fructose 6-phosphate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-8",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does cell 2 make ribose 5-phosphate without making NADPH?",
+   "stimulus": "pentose-phosphate-s2",
+   "options": [
+    "It runs the oxidative phase and then turns NADPH into NADH",
+    "It runs the nonoxidative phase backward",
+    "It takes C6 off glucose 6-phosphate, not C1",
+    "It splits fructose 1,6-bisphosphate into two and five carbons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fructose 6-phosphate and GAP go in, and ribose 5-phosphate comes out. No carbon is lost.",
+    "options": [
+     "That would still make NADPH first.",
+     "Right: those steps are near equilibrium and make no NADPH.",
+     "Animals have no such route in this pathway.",
+     "A sugar with six carbons cannot give those two pieces."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-9",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person 2 has low activity of G6PD. How does that explain the fall in GSH?",
+   "stimulus": "pentose-phosphate-s3",
+   "options": [
+    "G6PD makes GSH from amino acids",
+    "Without G6PD the cells run out of ATP",
+    "G6PD breaks down hydrogen peroxide itself",
+    "Without NADPH, GSSG stays as it is"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No G6PD, little NADPH. No NADPH, no recycling of GSH. The oxidant then attacks hemoglobin and the membrane.",
+    "options": [
+     "GSH is made by other enzymes. It starts at a normal level here.",
+     "Glycolysis still makes ATP.",
+     "That is the job of GSH and its enzymes, and of catalase.",
+     "Right: red cells have no other good source of NADPH."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-10",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 3 has normal G6PD and plenty of NADPH. Which enzyme is a likely suspect?",
+   "stimulus": "pentose-phosphate-s3",
+   "options": [
+    "Glutathione reductase",
+    "Transketolase",
+    "Lactate dehydrogenase",
+    "Pyruvate kinase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If NADPH is there but GSH is not restored, the fault lies between them.",
+    "options": [
+     "Right: it uses NADPH to turn GSSG back into GSH.",
+     "It moves carbons and does not touch glutathione.",
+     "It works with NADH and pyruvate.",
+     "It makes ATP, and GSH started at a normal level."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-11",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the GSH did person 2 lose?",
+   "stimulus": "pentose-phosphate-s3",
+   "why": {
+    "correct": "$\\frac{2.1 - 0.5}{2.1} = 76\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.1,
+          0.5
+         ]
+        },
+        2.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.5,
+        2.1
+       ]
+      },
+      "why": "That is the part left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-12",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a liver cell the ratio of NADP<sup>+</sup> to NADPH is 0.010. With <i>E</i>′° = −0.324 V, what is the actual reduction potential at 37 °C (310 K)?",
+   "why": {
+    "correct": "$E = -0.324 + \\frac{RT}{2F}\\ln(0.010) = -0.324 - 0.0615 = -0.386$ V. NADPH gives electrons far more readily than the standard value suggests."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      -0.324,
+      2,
+      0.01,
+      1,
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        -0.324,
+        2,
+        1,
+        0.01,
+        310
+       ]
+      },
+      "why": "The ratio is oxidized over reduced, 0.010, so its log is negative."
+     },
+     {
+      "value": -0.324,
+      "why": "That is the value when the two forms are equal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-13",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glucose 6-phosphate labeled at C2 goes through the oxidative phase. Where is the label in ribose 5-phosphate?",
+   "options": [
+    "It is lost as CO<sub>2</sub>",
+    "At C2",
+    "At C1",
+    "At C5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take away C1 and renumber from the top.",
+    "options": [
+     "C1 is lost, not C2.",
+     "The numbering shifts, because the old C1 is gone.",
+     "Right: C2 to C6 of glucose become C1 to C5 of the pentose.",
+     "That was C6 of glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-14",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Transketolase needs thiamine pyrophosphate. In a patient's red cells its activity is 42 units, and 63 units when thiamine pyrophosphate is added to the tube. By what percent does the added coenzyme raise the activity?",
+   "why": {
+    "correct": "$\\frac{63 - 42}{42} = 50\\%$. A large rise shows that much of the enzyme lacked its coenzyme, a sign of too little thiamine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          63,
+          42
+         ]
+        },
+        42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            63,
+            42
+           ]
+          },
+          63
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting activity, 42."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-15",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Transketolase takes two carbons from fructose 6-phosphate and gives them to GAP. What are the products?",
+   "options": [
+    "A sugar with seven carbons and one with two",
+    "A sugar with four carbons and one with five",
+    "Two sugars with four carbons and CO<sub>2</sub>",
+    "A sugar with three carbons and one with six"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count carbons: 6 + 3 = 9 going in, so 9 must come out.",
+    "options": [
+     "The enzyme passes its two carbons on. It does not set them free.",
+     "Right: 6 − 2 = 4 and 3 + 2 = 5.",
+     "No carbon is lost in this phase.",
+     "That is what went in. A move of three carbons would do this."
+    ]
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-16",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Making one molecule of the fatty acid palmitate uses 14 NADPH. A fat cell gets 60% of that NADPH from the pentose phosphate pathway. Write the setup for the glucose 6-phosphate that must pass G6PD to make 5 palmitate. Then give the number.",
+   "why": {
+    "correct": "$\\frac{5 \\times 14 \\times 0.60}{2} = 21$."
+   },
+   "setup": {
+    "answer": "5 * 14 * 0.60 / 2",
+    "mistakes": [
+     {
+      "expr": "5 * 14 * 0.60 * 2",
+      "why": "Each glucose 6-phosphate gives 2 NADPH, so divide by 2."
+     },
+     {
+      "expr": "5 * 14 / 2",
+      "why": "That has the pathway supply all of the NADPH. It supplies 60%."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         14,
+         0.6
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-pentose-phosphate-17",
+   "unit": "glucose-metabolism",
+   "topic": "pentose-phosphate",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about control of the pentose phosphate pathway are right? Select all that apply.",
+   "options": [
+    "G6PD speeds up when NADPH builds up",
+    "The nonoxidative phase is one way, so it sets the pace",
+    "Using NADPH in the cell speeds up G6PD",
+    "A high level of ATP is needed to drive the first step"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The pathway follows demand. When NADPH is spent, NADP<sup>+</sup> rises and the first enzyme speeds up.",
+    "options": [
+     "Not right: NADPH slows it, since it competes with NADP<sup>+</sup>.",
+     "Not right: it runs both ways and follows the concentrations.",
+     "Right: more NADP<sup>+</sup> is then there to be reduced.",
+     "Not right: no step uses ATP."
+    ]
+   }
+  }
+ ]
+}
