@@ -1,0 +1,80 @@
+/* Enzyme Kinetics Lab (biochemistry/assets/tools/enzyme-kinetics-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: blue is the enzyme without inhibitor, red is the inhibitor and everything it moves, amber is
+   substrate, yellow is product. The same blue and red as the figures of the Chapter 7 notes. */
+:root{--ek-b:#1F6F8F;--ek-r:#B3352A;--ek-paper:#FFFEF9;--ek-grid:#D6E6EA;--ek-ax:#23323A;--ek-halo:#FFFEF9;--ek-pill:#fff;}
+:root[data-theme="dark"]{--ek-b:#7CC7E6;--ek-r:#FF9C8F;--ek-paper:#1D2A31;--ek-grid:#2F434C;--ek-ax:#E6EEF1;--ek-halo:#1D2A31;--ek-pill:#1D2A31;}
+.ek-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ek-stage{flex:1;}
+.ek-stage [hidden]{display:none !important;}
+.ek-tabs .tk2-tab-n{display:none;}
+@media (min-width:641px){ .ek-tabs.is-big{justify-content:flex-start;} .ek-tabs.is-big .tk2-tab{flex:0 0 auto;min-width:130px;justify-content:center;padding:0 22px;} }
+.ek-scene{position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;background:#EAF0EE;font-family:var(--font-ui);}
+:root[data-theme="dark"] .ek-scene{background:#24333A;}
+.ek-scene,.ek-svg,.ek-cv{transition:none !important;} .ek-svg,.ek-cv{position:absolute;left:0;top:0;display:block;} /* a new size never glides, also where the site shortens every transition */
+.ek-cv,.ek-front{pointer-events:none;}
+.ek-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
+/* the cuvette */
+.ek-glass{fill:none;stroke:#8FB6C2;stroke-width:3;} .ek-glass2{fill:none;stroke:#fff;stroke-width:1.5;opacity:.7;}
+:root[data-theme="dark"] .ek-glass{stroke:#9CC3CF;} :root[data-theme="dark"] .ek-glass2{opacity:.25;}
+.ek-key{font-weight:800;fill:var(--ek-ax);}
+.ek-pill{fill:var(--ek-pill);opacity:.94;}
+.ek-ty{font-weight:800;fill:var(--ek-ax);}
+.ek-sw{stroke-width:2;} .ek-sw.is-ES{fill:#FFE100;stroke:#A58C00;} .ek-sw.is-EI,.ek-sw.is-ESI{fill:#D9584B;stroke:#8E1F16;} .ek-sw.is-ESI{fill:#E9B44C;stroke:#B3352A;stroke-width:3;} .ek-sw.is-E{fill:#CFE7E2;stroke:#2F6B67;}
+/* the graph */
+.ek-paper{fill:var(--ek-paper);stroke:#C9BFA8;stroke-width:1;} :root[data-theme="dark"] .ek-paper{stroke:#40545D;}
+.ek-grid{stroke:var(--ek-grid);stroke-width:1;fill:none;}
+.ek-axis{stroke:var(--ek-ax);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ek-ax{font-weight:700;font-size:13px;fill:var(--ek-ax);} .ek-axn{font-weight:800;font-size:13.5px;fill:var(--ek-ax);}
+.ek-sub{font-size:.74em;}
+.ek-c{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;} .ek-c.is-thin{stroke-width:3;} .ek-c.is-ext{stroke-dasharray:7 7;stroke-width:3;stroke-linecap:butt;}
+.ek-c.is-b,.ek-pl.is-b,.ek-hf.is-b{stroke:var(--ek-b);} .ek-c.is-r,.ek-pl.is-r,.ek-hf.is-r{stroke:var(--ek-r);}
+.ek-pl{fill:none;stroke-width:2;stroke-dasharray:8 6;} .ek-hf{fill:none;stroke-width:1.8;stroke-dasharray:2 4;}
+.ek-hd{stroke:var(--ek-paper);stroke-width:1.5;} .ek-hd.is-b{fill:var(--ek-b);} .ek-hd.is-r{fill:var(--ek-r);} .ek-dot{fill:var(--ek-r);stroke:var(--ek-paper);stroke-width:2;}
+.ek-gap{stroke:var(--ek-ax);stroke-width:2;stroke-dasharray:3 3;fill:none;opacity:.7;}
+.ek-lb{font-weight:900;font-size:14px;paint-order:stroke;stroke:var(--ek-halo);stroke-width:5px;stroke-linejoin:round;} .ek-lb.is-b{fill:var(--ek-b);} .ek-lb.is-r{fill:var(--ek-r);} .ek-lb.is-k{fill:var(--ek-ax);}
+.ek-rd{fill:var(--cink);font-weight:900;}
+.ek-say{font-weight:800;font-size:15px;fill:var(--ek-ax);} .ek-say.is-2{font-weight:900;}
+/* controls */
+.ek-ctl{display:flex;} .ek-ctl.is-on{position:absolute;left:26px;top:14px;z-index:2;}
+.ek-seg{display:flex;align-items:center;gap:8px;font:800 14px var(--font-ui);color:var(--ink);}
+.ek-view{position:absolute;z-index:2;}
+.ek-ctl.is-on .ek-seg{height:44px;box-sizing:border-box;padding:0 4px 0 14px;border-radius:999px;background:#fff;color:#0B1B33;box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.ek-seg-b{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:#EFE6D9;}
+.ek-opt{min-height:36px;min-width:46px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#4A2D0B;font:900 14px var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;}
+.ek-opt:hover{background:#E3D5C0;} .ek-opt[aria-pressed="true"]{background:#6A3F0F;color:#fff;}
+.ek-again{position:absolute;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:2px solid #6A3F0F;border-radius:50%;background:#fff;color:#6A3F0F;cursor:pointer;touch-action:manipulation;} .ek-again .tk2-i{width:20px;height:20px;}
+.ek-again:hover{background:#F6EDDF;}
+.ek-opt:focus-visible,.ek-again:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* the cause line */
+.ek-stage .tk2-cause{flex:none;min-height:46px;box-sizing:border-box;font-variant-numeric:tabular-nums;}
+.ek-stage .tk2-cause sub{font-size:.74em;line-height:0;}
+.ek-stage .is-s{--cz:#FBEBC8;--cz-ink:#6E4600;} .ek-stage .is-i,.ek-stage .is-v,.ek-stage .is-k{--cz:#FBE3E0;--cz-ink:#A3221A;} .ek-stage .is-p{--cz:#FFF7A8;--cz-ink:#5A4B00;}
+:root[data-theme="dark"] .ek-stage .is-s{--cz:rgba(233,180,76,.16);--cz-ink:#F3CF87;} :root[data-theme="dark"] .ek-stage .is-i,:root[data-theme="dark"] .ek-stage .is-v,:root[data-theme="dark"] .ek-stage .is-k{--cz:rgba(255,140,125,.15);--cz-ink:#FFB0A6;} :root[data-theme="dark"] .ek-stage .is-p{--cz:rgba(255,225,0,.14);--cz-ink:#FFEE80;}
+/* Test yourself */
+.ek-q,.ek-form,.ek-msg,.ek-act{display:flex;flex-direction:column;gap:12px;}
+.ek-msg:empty,.ek-act:empty,.ek-sol:empty{display:none;}
+.ek-q sub,.ls-task sub{font-size:.74em;line-height:0;}
+.ek-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;} .ek-in.is-1{grid-template-columns:minmax(0,190px);}
+.ek-cell{display:flex;flex-direction:column;gap:5px;font:750 14px/1.3 var(--font-ui);color:var(--ink);}
+.ek-box{display:flex;align-items:center;gap:7px;} .ek-un{white-space:nowrap;color:var(--muted);font-weight:700;font-size:13px;}
+.ek-form input{flex:1;width:100%;min-width:0;min-height:46px;box-sizing:border-box;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ek-form input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.ek-form input.is-no{border-color:var(--bad);} .ek-form input.is-ok{border-color:var(--good);}
+.ek-check{align-self:flex-start;min-width:130px;} .ek-check[hidden]{display:none;}
+.ek-opts{display:flex;flex-direction:column;gap:8px;}
+.ek-ch{min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:750 15px/1.35 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.ek-ch:hover:not(:disabled){border-color:var(--cink);} .ek-ch:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ek-ch.is-no{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75;} .ek-ch.is-ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);} .ek-ch:disabled{cursor:default;} .ek-ch.is-out{opacity:.6;}
+.ek-done .ek-ch.is-out{display:none;}
+.ek-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .ek-msg .tk2-ok-t{margin:0;}
+.ek-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.5 var(--font-ui);color:var(--ink);}
+.ek-act .tk2-btn{align-self:stretch;} .ek-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;} .ek-links{margin:0;text-align:center;font:750 14px var(--font-ui);} .ek-links a{color:var(--cink);}
+.ek-ref p{margin:8px 0 10px;} .ek-ref h3{margin:16px 0 8px;} .ek-ref sub{font-size:.74em;line-height:0;}
+@media (min-width:1000px){ .ls-root .ek-scene{min-height:470px;} .tk2-qs .ek-scene{min-height:520px;} }
+@media (max-width:640px){
+  .ek-scene{border-radius:14px;} .ek-stage .tk2-cause{min-height:76px;} .ek-lb{font-size:13px;} .ek-ax{font-size:12px;} .ek-axn,.ek-say{font-size:13px;}
+  .ek-pref{flex:1;justify-content:space-between;} .ek-pref .ek-opt{min-height:40px;min-width:62px;} .ek-form input{padding:6px 8px;}
+}
+@media (min-width:1000px) and (max-height:820px){ .ls-root .ek-scene{min-height:436px;} .ek-stage{gap:5px;} }
+/* a phone held sideways: the frame's two columns become one, so the stage gets the full width */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

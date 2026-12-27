@@ -6,7 +6,7 @@ examples on this engine: `genetics/assets/tools/chi-square-lab.js` and `lac-oper
 
 | Course | Slug | Chapter and topic | The one idea | Status |
 | --- | --- | --- | --- | --- |
-| Biochemistry | `enzyme-kinetics-lab` | 7, inhibition | Km and Vmax are read from how rate climbs with substrate; each inhibitor type moves them its own way | |
+| Biochemistry | `enzyme-kinetics-lab` | 7, inhibition | Km and Vmax are read from how rate climbs with substrate; each inhibitor type moves them its own way | Built 2026-12-27, waiting for review |
 | Biochemistry | `buffer-lab` | 1, buffers and titration | A buffer holds pH while both forms are there, and gives way when one runs out | |
 | Biochemistry | `oxygen-binding-lab` | 5, hemoglobin | Cooperativity lets hemoglobin load in the lungs and unload in tissue; pH, CO2 and BPG shift the curve | |
 | Microbiology | `growth-curve-lab` | 6, growth | Doubling makes a straight line on a log scale; the curve bends when food runs out or a drug acts | Built and reviewed 2026-12-27: PASS |
@@ -28,6 +28,11 @@ Shared `<px>-tools.js`, `tool-kit2` and `course/*` stay as they are; if one has 
 - Screenshots at 390, 768 and 1440, light and dark, beside the flagship's. Drive it: drag to both ends, run every mode, reduced motion,
   keyboard, no console errors, nothing overflowing. The machine has two cores: one browser at a time, close it when done.
 - One line per decision made for the owner in `docs/tools-v2-owner-log.md`. Commit your paths only; do not push; start no other agents.
+- The Genetics adapter works unchanged in Biochemistry (checked 2026-12-27 with `enzyme-kinetics-lab`): `BchTools.mount`, `BchMath.<camelSlug>`,
+  `BchCalc` recipes (`pick` for an object result), page keys and records. Copy from the worked examples also: the CSS rule for a phone on its
+  side, and `transition: none` on the scene and its SVG (with reduced motion the site shortens every transition, so a new height lags a frame).
+  At 1024 the Test yourself stage is only about 550 px wide. The cover goes in `assets/covers/tools/<course>/` with its `index.json`; the home
+  page's tool line is `tools` in `scripts/lib/course-homes.json` (still empty for Biochemistry; left to the lead).
 - Reply in under 12 lines: what works, what is weak, what is not done.
 
 ## Reviewer
