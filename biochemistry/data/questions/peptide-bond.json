@@ -1,0 +1,803 @@
+{
+ "stimuli": {
+  "peptide-bond-s1": {
+   "kind": "quantitative",
+   "title": "How long is the C–N bond in a peptide?",
+   "text": "A shorter bond between the same two atoms means more electrons shared between them.",
+   "source": "Standard values from crystal structures, rounded",
+   "table": {
+    "caption": "Average bond lengths",
+    "cols": [
+     "Bond",
+     "Length (Å)"
+    ],
+    "rows": [
+     [
+      "C–N single bond (N to α-carbon)",
+      "1.46"
+     ],
+     [
+      "C=N double bond",
+      "1.28"
+     ],
+     [
+      "C–N in a peptide bond",
+      "1.33"
+     ],
+     [
+      "C=O in a simple ketone",
+      "1.21"
+     ],
+     [
+      "C=O in a peptide bond",
+      "1.23"
+     ]
+    ]
+   }
+  },
+  "peptide-bond-s2": {
+   "kind": "quantitative",
+   "title": "Building small peptides",
+   "text": "A tube holds enzymes that can join these amino acids. Water has a mass of 18.0 Da.",
+   "source": "Standard average masses, rounded",
+   "table": {
+    "caption": "Masses of free amino acids",
+    "cols": [
+     "Amino acid",
+     "Mass when free (Da)"
+    ],
+    "rows": [
+     [
+      "Glycine",
+      "75.1"
+     ],
+     [
+      "Alanine",
+      "89.1"
+     ],
+     [
+      "Serine",
+      "105.1"
+     ],
+     [
+      "Leucine",
+      "131.2"
+     ]
+    ]
+   }
+  },
+  "peptide-bond-s3": {
+   "kind": "quantitative",
+   "title": "Which way does the bond point?",
+   "text": "In short peptides, a chemist measures how often a peptide bond has both α-carbons on the same side (cis). The rest are trans.",
+   "invented": true,
+   "table": {
+    "caption": "Share of cis at one bond (invented data for practice)",
+    "cols": [
+     "Bond between",
+     "Cis (%)"
+    ],
+    "rows": [
+     [
+      "Alanine and glycine",
+      "0.2"
+     ],
+     [
+      "Serine and leucine",
+      "0.3"
+     ],
+     [
+      "Alanine and proline",
+      "12"
+     ],
+     [
+      "Tyrosine and proline",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-peptide-bond-1",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two groups react when two amino acids join?",
+   "options": [
+    "The side chains of both amino acids",
+    "The carboxyl group of one and the amino group of the next",
+    "The amino groups of both amino acids",
+    "The α-hydrogen of one and the carboxyl group of the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The new bond is an amide. In proteins it is called a peptide bond.",
+    "options": [
+     "Side chains stay free. They stick out from the chain.",
+     "Right: they form a peptide bond, and one water is lost.",
+     "Two amino groups cannot form an amide. One carboxyl group is needed.",
+     "The α-hydrogen stays where it is."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-2",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the length of 1.33 Å tell you about the C–N bond in a peptide?",
+   "stimulus": "peptide-bond-s1",
+   "options": [
+    "It is an ordinary single bond",
+    "It is a full double bond",
+    "It is between a single and a double bond",
+    "It is a hydrogen bond, because N is involved"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lone pair of the nitrogen is shared with the C=O group.",
+    "options": [
+     "A single C–N bond is 0.13 Å longer.",
+     "A full double bond is shorter, at 1.28 Å.",
+     "Right: 1.33 lies between 1.46 and 1.28.",
+     "Hydrogen bonds are far longer, near 2.9 Å between the heavy atoms."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-3",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far has the peptide C–N bond moved from single toward double? Give the change in length as a percent of the full difference between 1.46 and 1.28 Å.",
+   "stimulus": "peptide-bond-s1",
+   "why": {
+    "correct": "$\\frac{1.46 - 1.33}{1.46 - 1.28} = \\frac{0.13}{0.18} = 72\\%$ of the way in length. This does not mean 72% of a double bond, because length and strength do not change in step."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.46,
+          1.33
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1.46,
+          1.28
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.33,
+            1.28
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            1.46,
+            1.28
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the part of the way still to go, measured from the double bond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-4",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The C=O bond in a peptide is slightly longer than in a ketone. How does that fit the picture?",
+   "stimulus": "peptide-bond-s1",
+   "options": [
+    "Some of its electrons are pulled away as N shares its lone pair",
+    "The oxygen holds an extra proton at pH 7, which stretches the bond",
+    "The carbonyl carbon of the peptide has five bonds around it",
+    "Bonds in large molecules are stretched by the weight of the chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Electrons are shared over O, C and N. What one bond gains, the other loses.",
+    "options": [
+     "Right: C–N gains double-bond character, and C=O loses a little.",
+     "The oxygen of a peptide does not carry a proton at pH 7.",
+     "Carbon has four bonds. As C–N gains, C=O has to lose.",
+     "The size of a molecule does not stretch its bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-5",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of the peptide Gly–Ser–Leu, in Da?",
+   "stimulus": "peptide-bond-s2",
+   "why": {
+    "correct": "Three amino acids are joined by two peptide bonds, so two waters are lost: $75.1 + 105.1 + 131.2 - 2 \\times 18.0 = 275.4$ Da."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        75.1,
+        105.1,
+        131.2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        18.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Da",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        75.1,
+        105.1,
+        131.2
+       ]
+      },
+      "why": "That forgets the water lost with each peptide bond."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          75.1,
+          105.1,
+          131.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          18.0
+         ]
+        }
+       ]
+      },
+      "why": "Three residues have only two peptide bonds between them, so two waters are lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-6",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An enzyme joins four alanines into a closed ring, in which every residue is linked to the next by a peptide bond. What is its mass, in Da?",
+   "stimulus": "peptide-bond-s2",
+   "why": {
+    "correct": "A ring of four has four peptide bonds, so four waters are lost: $4 \\times 89.1 - 4 \\times 18.0 = 284.4$ Da."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        89.1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        18.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Da",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          89.1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          18.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the open chain with three peptide bonds. Closing the ring makes a fourth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-7",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Are Gly–Ser and Ser–Gly the same molecule?",
+   "stimulus": "peptide-bond-s2",
+   "options": [
+    "Yes, because they contain the same two amino acids",
+    "Yes, because you can read either of them starting from both ends",
+    "No, because one of the two has a larger mass than the other",
+    "No, because a different residue has the free amino group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chain has a direction, from the N-terminus to the C-terminus.",
+    "options": [
+     "They have the same atoms, but they are joined in a different order.",
+     "The ends differ. You always read from the free amino group.",
+     "The masses are the same: both lose one water.",
+     "Right: glycine has it in Gly–Ser, and serine has it in Ser–Gly."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-8",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the data show?",
+   "stimulus": "peptide-bond-s3",
+   "options": [
+    "Cis is more common than trans when proline is the second residue",
+    "Cis is far more common when the second residue is proline",
+    "Cis is common when the first residue has a ring",
+    "Cis is found just in peptides that contain alanine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for what the high values have in common.",
+    "options": [
+     "Even at 25%, three out of four are trans.",
+     "Right: 12% and 25%, against less than half a percent for the others.",
+     "Tyrosine has a ring, but alanine before proline gives 12% too. The proline is what they share.",
+     "Alanine with glycine gives 0.2%."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-9",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does proline make the cis form more common?",
+   "stimulus": "peptide-bond-s3",
+   "options": [
+    "Its N–H forms a hydrogen bond that pulls the chain into cis",
+    "It has no partial double bond, so the C–N bond turns freely",
+    "Its nitrogen carries two carbons, so both forms are about equally crowded",
+    "Its side chain is charged, and the charge attracts the α-carbon before it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Other residues have a small H on one side of the nitrogen. Proline has a carbon on both sides.",
+    "options": [
+     "Within a chain, the nitrogen of proline has no hydrogen.",
+     "The bond still has double-bond character, and it turns slowly.",
+     "Right: in other residues trans is far less crowded. With proline that advantage mostly goes.",
+     "The side chain of proline has no charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-10",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the bond between alanine and proline, how many molecules are trans for each one that is cis?",
+   "stimulus": "peptide-bond-s3",
+   "why": {
+    "correct": "100% − 12% = 88% are trans, and $\\frac{88}{12} = 7.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        12
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        12
+       ]
+      },
+      "why": "That compares cis with all molecules. Take away the 12% that are cis first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        88
+       ]
+      },
+      "why": "That is the number of cis for each trans."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-11",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells have enzymes that speed up the switch between cis and trans at proline. What would such an enzyme do to the 12% in the table, once the mixture has settled?",
+   "stimulus": "peptide-bond-s3",
+   "options": [
+    "Nothing: it gets there faster, and the final share is the same",
+    "It would raise it to 50%, because the enzyme mixes the two forms",
+    "It would lower it to 0%, because trans is the stable form",
+    "It would raise it to 100%, because enzymes push reactions to the end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Catalysts change rates, not equilibrium.",
+    "options": [
+     "Right: an enzyme speeds up both directions equally, so the balance point stays.",
+     "The balance depends on how stable the two forms are, and the enzyme does not change that.",
+     "Both forms stay in balance. Cis does not disappear.",
+     "Enzymes change the speed and not the end point."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-12",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein is a single chain of 214 residues. How many peptide bonds does it have?",
+   "why": {
+    "correct": "Each bond joins two neighbors, so there is one fewer than the number of residues: 213."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      214,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 214,
+      "why": "That would be right for a closed ring. An open chain has one fewer."
+     },
+     {
+      "value": 107,
+      "why": "Each residue in the middle is in two bonds, one on each side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-13",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of different sequences that a chain of 5 residues can have, with any of the 20 common amino acids at each place. Then give the number.",
+   "why": {
+    "correct": "Each place has 20 choices, and the choices are independent: $20^5 = 3200000$, or 3.2 million."
+   },
+   "setup": {
+    "answer": "20^5",
+    "mistakes": [
+     {
+      "expr": "20*5",
+      "why": "Adding a place multiplies the number of sequences by 20. It does not add 20."
+     },
+     {
+      "expr": "5^20",
+      "why": "Turned around: there are 5 places with 20 choices each."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       20,
+       5
+      ]
+     },
+     "prob": false,
+     "rel": 0.005
+    }
+   }
+  },
+  {
+   "id": "bch-peptide-bond-14",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the atoms of one peptide group.",
+   "why": {
+    "correct": "Shared electrons keep six atoms in one plane: both α-carbons, C, O, N and H."
+   },
+   "specific": {
+    "frame": "The peptide group is ___. Turning around its C–N bond is ___. The oxygen and the N–H hydrogen usually point in ___ directions.",
+    "slots": {
+     "a": {
+      "label": "Shape",
+      "options": [
+       "flat",
+       "twisted like a screw"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The electrons shared over O, C and N hold the group in one plane."
+      }
+     },
+     "b": {
+      "label": "Turning",
+      "options": [
+       "hindered",
+       "free"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The C–N bond has double-bond character, so turning it costs a lot of energy."
+      }
+     },
+     "c": {
+      "label": "Directions",
+      "options": [
+       "opposite",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the usual trans form they point away from each other."
+      }
+     }
+    },
+    "model": "The peptide group is flat. Turning around its C–N bond is hindered. The oxygen and the N–H hydrogen usually point in opposite directions."
+   }
+  },
+  {
+   "id": "bch-peptide-bond-15",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Breaking a peptide bond with water is favorable, yet a protein in sterile water at pH 7 and 25 °C lasts for years. Why?",
+   "options": [
+    "Water is kept away from the backbone of a protein in solution",
+    "The reaction needs ATP, which is missing from the water",
+    "The bond forms again as fast as it breaks",
+    "The reaction is very slow without a catalyst"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Favorable tells you where a reaction ends. It says nothing about how fast it gets there.",
+    "options": [
+     "Many peptide bonds on the surface are in full contact with water.",
+     "A favorable reaction does not need ATP. Breaking the bond releases free energy.",
+     "At equilibrium in water, broken bonds win by far.",
+     "Right: the shared electrons make the carbonyl carbon a poor target for water. Enzymes speed it up enormously."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-16",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which groups of the peptide backbone can form hydrogen bonds? Select all that apply.",
+   "options": [
+    "The C=O group, as an acceptor",
+    "The N–H group, as a donor",
+    "The H on the α-carbon, as a strong donor",
+    "The peptide nitrogen, as an acceptor"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Each residue except proline brings one donor and one acceptor. That matters a great deal in the next chapter.",
+    "options": [
+     "Right: the oxygen has lone pairs and is partly negative.",
+     "Right: the hydrogen is partly positive. Proline is the exception, with no N–H.",
+     "Not right: a hydrogen on carbon is a poor donor.",
+     "Not right: its lone pair is shared with the C=O group and is not available."
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-17",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A peptide has 12 residues. Two of them are proline, and neither proline is at the N-terminus. How many backbone N–H groups in peptide bonds does it have?",
+   "why": {
+    "correct": "Twelve residues have 11 peptide bonds. Each brings one N–H, except the 2 whose nitrogen belongs to proline: 11 − 2 = 9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Proline has no hydrogen on its nitrogen once it is in a chain. Take away 2."
+     },
+     {
+      "value": 10,
+      "why": "Start from the 11 peptide bonds, not from the 12 residues."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-peptide-bond-18",
+   "unit": "amino-acids-peptides",
+   "topic": "peptide-bond",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You break 5.0 µmol of a tripeptide fully into free amino acids. How many µmol of water does the reaction use?",
+   "why": {
+    "correct": "Each tripeptide has two peptide bonds, and each takes one water to break: $2 \\times 5.0 = 10$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Three residues are held by two peptide bonds, not three."
+     },
+     {
+      "value": 5,
+      "why": "Each molecule has two bonds to break."
+     }
+    ]
+   }
+  }
+ ]
+}

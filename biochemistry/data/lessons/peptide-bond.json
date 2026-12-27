@@ -1,0 +1,72 @@
+{
+ "topic": "peptide-bond",
+ "hook": "Hold a protein chain in your mind and try to twist it. Every third bond refuses to turn. That one stiff bond decides much of how proteins can fold.",
+ "prereq": [
+  {
+   "q": "What does the α-carbon carry besides hydrogen and the side chain?",
+   "options": [
+    "An amino group and a carboxyl group",
+    "Two carboxyl groups",
+    "A phosphate and an amino group"
+   ],
+   "correct": 0,
+   "why": "These two groups are the ones that react to link amino acids.",
+   "review": "amino-acid-structure"
+  },
+  {
+   "q": "Which pair can form a hydrogen bond?",
+   "options": [
+    "N–H and the O of C=O",
+    "C–H and C–H",
+    "Two C=O groups"
+   ],
+   "correct": 0,
+   "why": "A hydrogen on N is a donor, and an oxygen with lone pairs is an acceptor.",
+   "review": "noncovalent-interactions"
+  }
+ ],
+ "figure": {
+  "figure": "peptide-bond-plane",
+  "caption": "The peptide group: the C–N bond is short and stiff."
+ },
+ "chain": [
+  {
+   "cause": "A carboxyl group and an amino group join",
+   "effect": "one water is lost, and an amide forms"
+  },
+  {
+   "cause": "Nitrogen shares its lone pair with C=O",
+   "effect": "the C–N bond becomes a partial double bond"
+  },
+  {
+   "cause": "A partial double bond does not turn easily",
+   "effect": "six atoms stay in one plane"
+  },
+  {
+   "cause": "The two α-carbons avoid each other",
+   "effect": "almost all peptide bonds are trans"
+  }
+ ],
+ "ideas": [
+  "<b>One fewer:</b> <i>n</i> residues in an open chain have <i>n</i> − 1 peptide bonds and lose <i>n</i> − 1 waters.",
+  "<b>Direction:</b> read and write from the N-terminus to the C-terminus.",
+  "<b>Flat:</b> both α-carbons, C, O, N and H lie in one plane.",
+  "<b>Cis</b> is rare, except before proline.",
+  "<b>The backbone</b> has a hydrogen bond donor (N–H) and an acceptor (C=O) in each residue. Proline has no N–H."
+ ],
+ "misconception": {
+  "wrong": "All the bonds in a protein backbone can turn freely.",
+  "right": "Two of every three can. The C–N peptide bond has double-bond character and stays flat."
+ },
+ "check": [
+  "bch-peptide-bond-1",
+  "bch-peptide-bond-2",
+  "bch-peptide-bond-3",
+  "bch-peptide-bond-8",
+  "bch-peptide-bond-9",
+  "bch-peptide-bond-11",
+  "bch-peptide-bond-14",
+  "bch-peptide-bond-16"
+ ],
+ "summary": "Amino acids join through peptide bonds, with the loss of one water each. The C–N bond is a partial double bond, so each peptide group is flat and usually trans. The chain has a direction, from N-terminus to C-terminus."
+}
