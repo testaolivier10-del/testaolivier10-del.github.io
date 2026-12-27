@@ -1,0 +1,72 @@
+{
+ "topic": "actual-free-energy",
+ "hook": "One step in the breakdown of sugar is so uphill in the tables that it should run backward. In your muscles it runs forward all day. The tables are right, and so are your muscles.",
+ "prereq": [
+  {
+   "q": "A reaction has Δ<i>G</i>°′ = +5.7 kJ/mol at 25 °C. What is <i>K</i>′<sub>eq</sub>?",
+   "options": [
+    "0.1",
+    "10",
+    "5.7"
+   ],
+   "correct": 0,
+   "why": "Positive means below 1, and 5.7 kJ/mol is one factor of 10.",
+   "review": "free-energy"
+  },
+  {
+   "q": "What does a negative free energy change say about speed?",
+   "options": [
+    "Nothing",
+    "That the reaction is fast",
+    "That the reaction is slow"
+   ],
+   "correct": 0,
+   "why": "Speed depends on the activation energy.",
+   "review": "free-energy"
+  }
+ ],
+ "figure": {
+  "figure": "actual-free-energy-line",
+  "caption": "To the left of <i>Q</i> = <i>K</i>′<sub>eq</sub> a reaction goes forward. The further left, the stronger the drive."
+ },
+ "chain": [
+  {
+   "cause": "The cell keeps product low or reactant high",
+   "effect": "<i>Q</i> is smaller than <i>K</i>′<sub>eq</sub>"
+  },
+  {
+   "cause": "<i>Q</i> is smaller than <i>K</i>′<sub>eq</sub>",
+   "effect": "Δ<i>G</i> is negative and the reaction goes forward"
+  },
+  {
+   "cause": "A reaction has plenty of enzyme",
+   "effect": "it stays near equilibrium, and small changes turn it around"
+  },
+  {
+   "cause": "A reaction has too little active enzyme for the flow",
+   "effect": "it stays far from equilibrium, and the cell can control it there"
+  }
+ ],
+ "ideas": [
+  "$\\Delta G = \\Delta G^{\\circ\\prime} + RT \\ln Q$, with <i>Q</i> from the real concentrations, in M.",
+  "The same thing in another form: $\\Delta G = RT \\ln \\frac{Q}{K'_{eq}}$. Compare <i>Q</i> with <i>K</i>′<sub>eq</sub>.",
+  "<b>Δ<i>G</i>°′</b> is a constant. <b>Δ<i>G</i></b> changes with the concentrations and is zero at equilibrium.",
+  "A positive Δ<i>G</i>°′ can be overcome by keeping the product low.",
+  "<b>Near equilibrium:</b> reversible in the cell. <b>Far from it:</b> one way, and a place for control."
+ ],
+ "misconception": {
+  "wrong": "A reaction with a positive Δ<i>G</i>°′ is not possible in a cell.",
+  "right": "It is possible when the product is kept low or the reactant high enough. The sign of Δ<i>G</i> decides, not that of Δ<i>G</i>°′."
+ },
+ "check": [
+  "bch-actual-free-energy-1",
+  "bch-actual-free-energy-2",
+  "bch-actual-free-energy-3",
+  "bch-actual-free-energy-4",
+  "bch-actual-free-energy-6",
+  "bch-actual-free-energy-7",
+  "bch-actual-free-energy-8",
+  "bch-actual-free-energy-14"
+ ],
+ "summary": "The actual free energy change, Δ<i>G</i>, uses the concentrations that are really there: Δ<i>G</i> = Δ<i>G</i>°′ + <i>RT</i> ln <i>Q</i>. When <i>Q</i> is below <i>K</i>′<sub>eq</sub>, the reaction goes forward. Reactions close to equilibrium turn around easily. Reactions far from it run one way, and cells control their paths there."
+}

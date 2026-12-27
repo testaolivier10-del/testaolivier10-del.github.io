@@ -1,0 +1,58 @@
+<p>One step in the breakdown of sugar has a Δ<i>G</i>°′ of about +24 kJ/mol. Going by the sign, it should run backward. In a working muscle it runs forward, all day. Nothing is wrong with the table. The table describes a start with 1 M of each compound, and no cell looks like that.</p>
+
+<h2>From the table to the cell</h2>
+<p>To describe a cell, add a term for the concentrations that are really there:</p>
+<p>$$\Delta G = \Delta G^{\circ\prime} + RT \ln Q$$</p>
+<p><i>Q</i> is the <b>mass-action ratio</b>: products over reactants, right now. It has the same form as <i>K</i>′<sub>eq</sub>, but the reaction does not have to be at equilibrium. At 37 °C, <i>RT</i> is 2.58 kJ/mol. Tables give Δ<i>G</i>°′ at 25 °C, and using it at 37 °C is a small approximation that we make all through this course.</p>
+<table class="compare">
+<thead><tr><th></th><th>Δ<i>G</i>°′</th><th>Δ<i>G</i></th></tr></thead>
+<tbody>
+<tr><th>Describes</th><td>A start with 1 M of each solute at pH 7</td><td>The mix as it is now</td></tr>
+<tr><th>Changes with concentration?</th><td>No, it is a constant</td><td>Yes</td></tr>
+<tr><th>At equilibrium</th><td>Still the same constant</td><td>Zero</td></tr>
+<tr><th>Tells you</th><td><i>K</i>′<sub>eq</sub></td><td>The direction, and how far from equilibrium</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a step that looks impossible.</b> M → N has Δ<i>G</i>°′ = +9.0 kJ/mol. A cell at 37 °C holds 3.0 mM M and 0.015 mM N. Which way does it go?</p>
+<p><b>1. Find <i>Q</i>.</b> $\frac{0.015}{3.0} = 0.0050$. One reactant and one product, so mM cancels.</p>
+<p><b>2. Find the log term.</b> $2.58 \ln(0.0050) = -13.7$ kJ/mol.</p>
+<p><b>3. Add.</b> $\Delta G = 9.0 - 13.7 = -4.7$ kJ/mol. Forward.</p>
+<p><b>4. Check with <i>K</i>′<sub>eq</sub>.</b> $K'_{eq} = e^{-9.0/2.58} = 0.031$. <i>Q</i> is smaller than that, so the reaction has not yet gone as far as it can. Forward again.</p>
+</div>
+
+<h2>Compare Q with K</h2>
+<p>Put $\Delta G^{\circ\prime} = -RT \ln K'_{eq}$ into the equation, and it becomes shorter:</p>
+<p>$$\Delta G = RT \ln \frac{Q}{K'_{eq}}$$</p>
+<p>Now you can see the direction without a calculator. <i>Q</i> below <i>K</i>′<sub>eq</sub>: forward. <i>Q</i> above <i>K</i>′<sub>eq</sub>: reverse. Equal: equilibrium.</p>
+<figure id="fig-line" data-fig="actual-free-energy-line"><figcaption>Each factor of 10 between <i>Q</i> and <i>K</i>′<sub>eq</sub> is worth 5.9 kJ/mol at 37 °C. Cell 1 and cell 2 hold the same reaction, with Δ<i>G</i>°′ = +7.5 kJ/mol, at different concentrations.</figcaption></figure>
+
+<h2>When the number of molecules changes</h2>
+<p>If one molecule splits into two, the units in <i>Q</i> do not cancel. Then the concentrations must be in M, because the standard state is 1 M.</p>
+<div class="worked">
+<p><b>Worked problem: a molecule that splits.</b> R → S + T has Δ<i>G</i>°′ = +18.0 kJ/mol. In a cell at 37 °C, R is 200 µM, S is 50 µM and T is 20 µM.</p>
+<p><b>1. Convert to M.</b> $2.0 \times 10^{-4}$, $5.0 \times 10^{-5}$ and $2.0 \times 10^{-5}$.</p>
+<p><b>2. Find <i>Q</i>.</b> $\frac{(5.0 \times 10^{-5})(2.0 \times 10^{-5})}{2.0 \times 10^{-4}} = 5.0 \times 10^{-6}$.</p>
+<p><b>3. Put it in.</b> $18.0 + 2.58 \ln(5.0 \times 10^{-6}) = 18.0 - 31.5 = -13.5$ kJ/mol.</p>
+<p><b>4. See the trap.</b> In µM, the ratio would be 5.0, and the answer +22 kJ/mol. The sign would be wrong.</p>
+</div>
+<p>This also explains the step at the top of the page. It is a splitting reaction, and at the low concentrations in a cell, splitting is favored far more than at 1 M.</p>
+
+<h2>Steady state is not equilibrium</h2>
+<p>In a living cell most concentrations hardly change from minute to minute. That looks like equilibrium, and it is not. Material flows in at one end and out at the other, and the levels in between stay constant because each compound is made as fast as it is used.</p>
+<figure id="fig-tanks" data-fig="actual-free-energy-tanks"><figcaption>On the left the water keeps moving, so the first tank stays higher. Close the taps, and the levels become equal. For a cell, that is death.</figcaption></figure>
+
+<h2>Near and far from equilibrium</h2>
+<ul>
+<li><b>Near-equilibrium reactions</b> have much more enzyme activity than the flow needs. <i>Q</i> stays close to <i>K</i>′<sub>eq</sub> and Δ<i>G</i> is close to zero. A small change in concentration turns them around, so the same enzyme serves both directions.</li>
+<li><b>Far-from-equilibrium reactions</b> have a strongly negative Δ<i>G</i>. The enzyme is too slow to bring them near equilibrium, so its activity sets the flow. Cells place their controls there. To go the other way, the cell needs a different reaction.</li>
+</ul>
+<p>To tell them apart you need both numbers, <i>Q</i> and <i>K</i>′<sub>eq</sub>. A large <i>K</i>′<sub>eq</sub> alone does not show that a reaction is far from equilibrium in a cell.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using Δ<i>G</i>°′ to decide the direction in a cell.</b> Use Δ<i>G</i>.</li>
+<li><b>Leaving µM or mM in <i>Q</i> when the numbers of molecules differ.</b> Change to M.</li>
+<li><b>Saying that Δ<i>G</i>°′ is zero at equilibrium.</b> Δ<i>G</i> is zero. Δ<i>G</i>°′ stays what it was.</li>
+<li><b>Calling a constant concentration "equilibrium".</b> Ask whether anything flows through.</li>
+</ul>

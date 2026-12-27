@@ -1,0 +1,838 @@
+{
+ "stimuli": {
+  "actual-free-energy-s1": {
+   "kind": "quantitative",
+   "title": "One reaction in three cells",
+   "text": "The reaction A → B has Δ<i>G</i>°′ = +7.5 kJ/mol. The cells are at 37 °C, where <i>RT</i> = 2.58 kJ/mol.",
+   "invented": true,
+   "table": {
+    "caption": "Concentrations in three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "A (mM)",
+     "B (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.0",
+      "0.020"
+     ],
+     [
+      "2",
+      "0.50",
+      "0.50"
+     ],
+     [
+      "3",
+      "4.0",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "actual-free-energy-s2": {
+   "kind": "quantitative",
+   "title": "Three enzymes in one path",
+   "text": "You measure the mass-action ratio <i>Q</i> of three reactions in a tissue at 37 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Equilibrium constants and actual ratios (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "<i>K</i>′<sub>eq</sub>",
+     "<i>Q</i> in the tissue"
+    ],
+    "rows": [
+     [
+      "1",
+      "850",
+      "0.030"
+     ],
+     [
+      "2",
+      "0.40",
+      "0.35"
+     ],
+     [
+      "3",
+      "5.0",
+      "4.1"
+     ]
+    ]
+   }
+  },
+  "actual-free-energy-s3": {
+   "kind": "quantitative",
+   "title": "One molecule splits into two",
+   "text": "The reaction S → T + U has Δ<i>G</i>°′ = +23.0 kJ/mol. A student and a classmate work out Δ<i>G</i> at 37 °C from these values.",
+   "invented": true,
+   "table": {
+    "caption": "Concentrations in a cell (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Concentration (µM)"
+    ],
+    "rows": [
+     [
+      "S",
+      "30"
+     ],
+     [
+      "T",
+      "40"
+     ],
+     [
+      "U",
+      "8.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-actual-free-energy-1",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which quantity tells you the direction of a reaction in a living cell?",
+   "options": [
+    "Δ<i>G</i>°′",
+    "<i>K</i>′<sub>eq</sub>",
+    "Δ<i>G</i>",
+    "The activation energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction depends on the reaction and on the concentrations. Δ<i>G</i> includes both.",
+    "options": [
+     "It gives the direction only from the standard state, with 1 M of each solute.",
+     "It gives the ratio at equilibrium. You also need the ratio in the cell.",
+     "Right: it uses the concentrations that are really in the cell.",
+     "It affects the speed, not the direction."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-2",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i> in cell 1, in kJ/mol?",
+   "stimulus": "actual-free-energy-s1",
+   "why": {
+    "correct": "$Q = \\frac{0.020}{2.0} = 0.010$. $\\Delta G = 7.5 + 2.58 \\ln(0.010) = 7.5 - 11.9 = -4.4$ kJ/mol. The reaction goes forward although Δ<i>G</i>°′ is positive."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      7.5,
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        2
+       ]
+      },
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        7.5,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          0.02
+         ]
+        },
+        310.15
+       ]
+      },
+      "why": "The ratio is upside down. Product goes on top."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the standard value. Add RT ln Q for the cell."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        7.5,
+        {
+         "fn": "mul",
+         "args": [
+          2.5787,
+          {
+           "fn": "log10",
+           "args": [
+            0.01
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use the natural log, ln, with RT."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-3",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true in cell 2?",
+   "stimulus": "actual-free-energy-s1",
+   "options": [
+    "Δ<i>G</i> equals Δ<i>G</i>°′, and the net reaction runs from B to A",
+    "Δ<i>G</i> is zero, so the reaction is at equilibrium in this cell",
+    "Δ<i>G</i> equals Δ<i>G</i>°′, and the net reaction runs from A to B",
+    "Δ<i>G</i> is negative, because the two amounts are equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Q</i> = 1 makes Δ<i>G</i> and Δ<i>G</i>°′ the same number. That happens at equal amounts, not only at 1 M.",
+    "options": [
+     "Right: with <i>Q</i> = 1 the log term is zero, so Δ<i>G</i> is +7.5 kJ/mol.",
+     "Equal amounts are at equilibrium only if <i>K</i>′<sub>eq</sub> is 1. Here it is about 0.05.",
+     "A positive value means that the reverse is favored.",
+     "ln(1) is 0, so nothing is added to the positive standard value."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-4",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What ratio of B to A would put this reaction at equilibrium at 37 °C?",
+   "stimulus": "actual-free-energy-s1",
+   "why": {
+    "correct": "At equilibrium Δ<i>G</i> = 0, so $\\ln Q = \\frac{-7.5}{2.58} = -2.91$ and $Q = 0.055$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      7.5,
+      310.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        -7.5,
+        310.15
+       ]
+      },
+      "why": "That is A divided by B. The question asks for B divided by A."
+     },
+     {
+      "value": 1,
+      "why": "A ratio of 1 gives the standard value, +7.5, not zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-5",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cell 3 suddenly makes a little more B, and the ratio of B to A rises to 0.070. What happens?",
+   "stimulus": "actual-free-energy-s1",
+   "options": [
+    "The net reaction keeps going forward, a bit faster",
+    "Nothing, because the enzyme sets the direction",
+    "Δ<i>G</i>°′ changes from +7.5 kJ/mol to a negative value",
+    "The net reaction turns around and runs from B to A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With a ratio of 0.050, cell 3 has a Δ<i>G</i> of only about −0.2 kJ/mol. A small push turns such a reaction around.",
+    "options": [
+     "More product slows the forward direction.",
+     "The enzyme speeds up both ways. Concentrations set the direction.",
+     "Δ<i>G</i>°′ is a constant at a given temperature.",
+     "Right: the ratio was just below 0.055 and is now above it."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-6",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i> for enzyme 1, in kJ/mol? (Δ<i>G</i> = <i>RT</i> ln(<i>Q</i>/<i>K</i>′<sub>eq</sub>), <i>RT</i> = 2.58 kJ/mol.)",
+   "stimulus": "actual-free-energy-s2",
+   "why": {
+    "correct": "$\\frac{Q}{K'_{eq}} = \\frac{0.030}{850} = 3.5 \\times 10^{-5}$, and $2.58 \\ln(3.5 \\times 10^{-5}) = -26$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5787,
+      {
+       "fn": "mul",
+       "args": [
+        2.302585,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.03,
+            850
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -2.5787,
+        {
+         "fn": "mul",
+         "args": [
+          2.302585,
+          {
+           "fn": "log10",
+           "args": [
+            850
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the standard value. The actual one also uses Q."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-7",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme is the best place to control the flow through the path?",
+   "stimulus": "actual-free-energy-s2",
+   "options": [
+    "Enzyme 2, because its equilibrium constant is the smallest",
+    "Enzyme 1, because its reaction is far from equilibrium",
+    "Enzyme 3, because its mass-action ratio is the largest",
+    "Any of the three, because each one has a constant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare <i>Q</i> with <i>K</i>′<sub>eq</sub>, not with 1. The bigger the gap, the more it is held back by a lack of active enzyme.",
+    "options": [
+     "Its ratio is close to its constant, so it already runs both ways quickly.",
+     "Right: the reverse hardly happens, so the amount of active enzyme sets the flow.",
+     "What counts is <i>Q</i> compared with <i>K</i>′<sub>eq</sub>, and those two are close here.",
+     "There is plenty of spare activity at reactions close to equilibrium."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-8",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The product of enzyme 2 rises by 30%, and its reactant does not change. What is Δ<i>G</i> now, in kJ/mol?",
+   "stimulus": "actual-free-energy-s2",
+   "why": {
+    "correct": "$Q = 0.35 \\times 1.3 = 0.455$. $2.58 \\ln\\frac{0.455}{0.40} = +0.33$ kJ/mol. Before, it was −0.34. The direction has turned."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5787,
+      {
+       "fn": "mul",
+       "args": [
+        2.302585,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.35,
+              1.3
+             ]
+            },
+            0.4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5787,
+        {
+         "fn": "mul",
+         "args": [
+          2.302585,
+          {
+           "fn": "log10",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              0.35,
+              0.4
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the value before the change. Multiply Q by 1.3 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-9",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The tissue now needs the path to run in reverse. Which step needs a different enzyme or reaction?",
+   "stimulus": "actual-free-energy-s2",
+   "options": [
+    "Step 2",
+    "Step 1",
+    "Step 3",
+    "Steps 2 and 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Paths that run in opposite directions share the steps near equilibrium and differ at the steps far from it.",
+    "options": [
+     "Its Δ<i>G</i> is near zero, so the same enzyme can work in reverse.",
+     "Right: small changes in concentration will not overcome 26 kJ/mol.",
+     "Its ratio is 4.1 against a constant of 5.0, so it is easily turned around.",
+     "Both are close to equilibrium."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-10",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is <i>Q</i> for this reaction, in units of 10<sup>−6</sup>? (Put each concentration in M.)",
+   "stimulus": "actual-free-energy-s3",
+   "why": {
+    "correct": "$Q = \\frac{(40 \\times 10^{-6})(8.0 \\times 10^{-6})}{30 \\times 10^{-6}} = 10.7 \\times 10^{-6}$. With two products and one reactant, the units do not cancel, so the concentrations have to be in M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4e-05,
+          8e-06
+         ]
+        },
+        3e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "div",
+         "args": [
+          3e-05,
+          {
+           "fn": "mul",
+           "args": [
+            4e-05,
+            8e-06
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is reactant over products. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-11",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is Δ<i>G</i>, in kJ/mol?",
+   "stimulus": "actual-free-energy-s3",
+   "why": {
+    "correct": "$\\Delta G = 23.0 + 2.58 \\ln(1.07 \\times 10^{-5}) = 23.0 - 29.5 = -6.5$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      23,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4e-05,
+          8e-06
+         ]
+        },
+        3e-05
+       ]
+      },
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        23,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            40,
+            8
+           ]
+          },
+          30
+         ]
+        },
+        310.15
+       ]
+      },
+      "why": "That puts the concentrations in µM. The standard state is 1 M, so use M."
+     },
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        23,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.04,
+            0.008
+           ]
+          },
+          0.03
+         ]
+        },
+        310.15
+       ]
+      },
+      "why": "That puts the concentrations in mM. The standard state is 1 M, so use M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-12",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the three compounds were ten times more dilute. What happens to Δ<i>G</i>?",
+   "stimulus": "actual-free-energy-s3",
+   "options": [
+    "It stays the same, since the three fall by one factor",
+    "It becomes less negative by about 6 kJ/mol",
+    "It becomes more negative by about 12 kJ/mol",
+    "It becomes more negative by about 6 kJ/mol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dilution favors the side with more molecules. $2.58 \\ln(10) = 5.9$ kJ/mol.",
+    "options": [
+     "That holds when there are as many products as reactants.",
+     "A smaller <i>Q</i> makes the log term more negative.",
+     "That would be a hundredfold change in <i>Q</i>. One of the two factors cancels.",
+     "Right: <i>Q</i> falls tenfold, because two terms on top fall and one below."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-13",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reaction W → Z has Δ<i>G</i>°′ = −6.0 kJ/mol. A cell at 37 °C holds 0.10 mM W and 5.0 mM Z. Write the setup for Δ<i>G</i> with <i>RT</i> = 2.58 kJ/mol. Then give the number, in kJ/mol.",
+   "why": {
+    "correct": "$-6.0 + 2.58 \\ln(50) = -6.0 + 10.1 = +4.1$ kJ/mol. The reaction runs in reverse here, although Δ<i>G</i>°′ is negative."
+   },
+   "setup": {
+    "answer": "-6.0 + 2.58 * ln(5.0 / 0.10)",
+    "mistakes": [
+     {
+      "expr": "-6.0 + 2.58 * ln(0.10 / 5.0)",
+      "why": "Product goes on top: Z over W."
+     },
+     {
+      "expr": "-6.0 - 2.58 * ln(5.0 / 0.10)",
+      "why": "The log term is added. More product makes the value less negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "dG",
+      "args": [
+       -6,
+       50,
+       310.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.08
+    }
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-14",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reaction A → B with Δ<i>G</i>°′ = +7.5 kJ/mol has to run with Δ<i>G</i> = −10.0 kJ/mol. A is held at 2.0 mM at 37 °C. How low does B have to be, in µM?",
+   "why": {
+    "correct": "$\\ln Q = \\frac{-10.0 - 7.5}{2.58} = -6.79$, so $Q = 1.13 \\times 10^{-3}$. Then $B = 1.13 \\times 10^{-3} \\times 2000 = 2.3$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      {
+       "fn": "keq",
+       "args": [
+        17.5,
+        310.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        {
+         "fn": "keq",
+         "args": [
+          2.5,
+          310.15
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the standard value: −10.0 − 7.5 = −17.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-15",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A step with a positive Δ<i>G</i>°′ runs forward all day in the liver. What is the usual reason?",
+   "options": [
+    "The next step uses up its product",
+    "The enzyme makes Δ<i>G</i>°′ negative",
+    "The liver is warmer than a test tube",
+    "The product is more stable than the reactant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pulling away the product, or piling up the reactant, changes <i>Q</i> and with it Δ<i>G</i>.",
+    "options": [
+     "Right: that keeps <i>Q</i> small, so Δ<i>G</i> is negative.",
+     "An enzyme changes no free energy difference between reactant and product.",
+     "The change from 25 to 37 °C is far too small to matter here.",
+     "Then Δ<i>G</i>°′ would be negative."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-16",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these change when a cell makes more of the enzyme for a reaction that is near equilibrium? Select all that apply.",
+   "options": [
+    "Δ<i>G</i>°′",
+    "<i>K</i>′<sub>eq</sub>",
+    "The speed at which the reaction gets back to equilibrium",
+    "The ratio of product to reactant at equilibrium"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "More enzyme means faster, not further.",
+    "options": [
+     "Not right: it belongs to the reaction, not to the enzyme.",
+     "Not right: the equilibrium constant is fixed at a given temperature.",
+     "Right: a catalyst makes both directions faster.",
+     "Not right: that ratio is <i>K</i>′<sub>eq</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-actual-free-energy-17",
+   "unit": "bioenergetics",
+   "topic": "actual-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell dies and nothing goes in or out any more. What happens to Δ<i>G</i> for its reactions over time?",
+   "options": [
+    "It stays as it was, because Δ<i>G</i>°′ does not change",
+    "It becomes more negative for each reaction as food runs out",
+    "It goes to zero for each reaction whose enzyme still works",
+    "It becomes equal to Δ<i>G</i>°′ for each reaction in the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A living cell is in a steady state, not at equilibrium. Food comes in, waste goes out, and the concentrations stay about the same.",
+    "options": [
+     "Δ<i>G</i> depends on concentrations too, and these do change.",
+     "A reaction loses its drive as it nears equilibrium.",
+     "Right: with no flow, the reactions run down to equilibrium.",
+     "That would need <i>Q</i> = 1, which is not where reactions settle."
+    ]
+   }
+  }
+ ]
+}
