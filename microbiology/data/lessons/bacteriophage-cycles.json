@@ -1,0 +1,73 @@
+{
+ "topic": "bacteriophage-cycles",
+ "hook": "Add a drop of phage to a cloudy flask of bacteria and come back an hour later. The flask is clear. Every cell that was making the liquid cloudy has been opened from the inside, and each one released on the order of a hundred new particles.",
+ "prereq": [
+  {
+   "q": "What does a virion carry inside its capsid?",
+   "options": [
+    "Its genome",
+    "Ribosomes for making proteins",
+    "A supply of food for the journey"
+   ],
+   "correct": 0,
+   "why": "A virion is a genome in a protein shell. It has no machinery of its own.",
+   "review": "virus-structure"
+  },
+  {
+   "q": "What decides which cells a virus can infect?",
+   "options": [
+    "Whether the particle can bind a molecule on the cell surface",
+    "The size of the virus particle",
+    "Whether the cell is dividing quickly"
+   ],
+   "correct": 0,
+   "why": "Attachment comes first, and the fit at the surface sets the host range.",
+   "review": "virus-structure"
+  }
+ ],
+ "figure": {
+  "figure": "phage-cycles",
+  "caption": "The two paths open to a temperate phage after the genome is injected."
+ },
+ "chain": [
+  {
+   "cause": "A phage attaches to the cell surface and injects its genome",
+   "effect": "the empty particle stays outside and the genome is now in charge"
+  },
+  {
+   "cause": "On the lytic path the cell builds phage parts instead of its own",
+   "effect": "particles are assembled and the cell is broken open, releasing a burst"
+  },
+  {
+   "cause": "On the lysogenic path the genome is inserted into the host chromosome",
+   "effect": "it is copied at every cell division and no particles are made"
+  },
+  {
+   "cause": "Damage to the host DNA signals that the cell is in trouble",
+   "effect": "the prophage switches to the lytic path and leaves in new particles"
+  }
+ ],
+ "ideas": [
+  "A bacteriophage is a virus of bacteria; most inject the genome and leave the empty particle on the outside.",
+  "In the lytic cycle the cell is taken over, new particles are built, and the cell breaks open. Burst size is the average number released per cell.",
+  "A temperate phage can instead take the lysogenic cycle: its genome becomes a prophage in the host chromosome and is copied with it.",
+  "A cell carrying a prophage is a lysogen; it makes no particles until something, such as DNA damage, switches the phage to the lytic path.",
+  "A prophage carries its own genes, and some of them change what the host can do, including making a harmless strain dangerous.",
+  "Burst size comes from dividing the particles released by the number of cells that were infected."
+ ],
+ "misconception": {
+  "wrong": "A phage that has not killed its host has failed to infect it.",
+  "right": "A temperate phage that has gone quiet is a successful infection. Its genome is being copied by the host at every division, and it can switch to making particles later."
+ },
+ "check": [
+  "mbi-bacteriophage-cycles-1",
+  "mbi-bacteriophage-cycles-2",
+  "mbi-bacteriophage-cycles-4",
+  "mbi-bacteriophage-cycles-6",
+  "mbi-bacteriophage-cycles-8",
+  "mbi-bacteriophage-cycles-10",
+  "mbi-bacteriophage-cycles-13",
+  "mbi-bacteriophage-cycles-16"
+ ],
+ "summary": "A bacteriophage injects its genome into a bacterial cell and leaves the empty particle outside. On the lytic path the cell is taken over, new particles are assembled, and the cell breaks open to release a burst whose average size you get by dividing particles released by cells infected. A temperate phage can take a second path: its genome enters the host chromosome as a prophage and is copied at every cell division, making the cell a lysogen that releases nothing until a stress such as DNA damage switches the phage to the lytic path. Prophages carry their own genes, so lysogeny can change what the host cell is able to do."
+}

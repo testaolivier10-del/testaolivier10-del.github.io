@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "bacteriophage-cycles-s1": {
+   "kind": "quantitative",
+   "title": "One round of infection",
+   "text": "Phage is added to a culture so that most cells are infected at once. The laboratory counts infected cells at the start and free phage particles in the liquid at intervals.",
+   "invented": true,
+   "table": {
+    "caption": "Infected cells and free phage (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Infected cells per mL",
+     "Free phage per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0 × 10<sup>6</sup>",
+      "1.0 × 10<sup>4</sup>"
+     ],
+     [
+      "15",
+      "2.0 × 10<sup>6</sup>",
+      "1.0 × 10<sup>4</sup>"
+     ],
+     [
+      "25",
+      "1.9 × 10<sup>6</sup>",
+      "8.0 × 10<sup>6</sup>"
+     ],
+     [
+      "35",
+      "1.0 × 10<sup>5</sup>",
+      "3.8 × 10<sup>8</sup>"
+     ]
+    ]
+   }
+  },
+  "bacteriophage-cycles-s2": {
+   "kind": "quantitative",
+   "title": "A quiet culture that is stressed",
+   "text": "Cells of one strain grow well and release no phage. At hour 0 half the culture is given a brief dose of ultraviolet light, which damages DNA. The other half is left alone.",
+   "invented": true,
+   "table": {
+    "caption": "Phage released after a dose of ultraviolet light (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Free phage per mL, treated half",
+     "Free phage per mL, untreated half"
+    ],
+    "rows": [
+     [
+      "0",
+      "2 × 10<sup>2</sup>",
+      "2 × 10<sup>2</sup>"
+     ],
+     [
+      "1",
+      "4 × 10<sup>2</sup>",
+      "2 × 10<sup>2</sup>"
+     ],
+     [
+      "2",
+      "6 × 10<sup>6</sup>",
+      "3 × 10<sup>2</sup>"
+     ],
+     [
+      "4",
+      "9 × 10<sup>7</sup>",
+      "3 × 10<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "bacteriophage-cycles-s3": {
+   "kind": "quantitative",
+   "title": "Four pairings",
+   "text": "Four phage preparations are each dropped on a lawn of two bacterial strains. The table records what happened.",
+   "invented": true,
+   "table": {
+    "caption": "What each phage did (invented data for practice)",
+    "cols": [
+     "Phage",
+     "On strain 1",
+     "On strain 2"
+    ],
+    "rows": [
+     [
+      "A",
+      "the lawn clears",
+      "no change"
+     ],
+     [
+      "B",
+      "no change",
+      "no change"
+     ],
+     [
+      "C",
+      "the lawn clears",
+      "the lawn clears"
+     ],
+     [
+      "D",
+      "no change, and strain 1 now releases phage A-like particles after stress",
+      "no change"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacteriophage-cycles-1",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Using the figures at 35 minutes, what is the burst size of this phage?",
+   "stimulus": "bacteriophage-cycles-s1",
+   "why": {
+    "correct": "Almost all of the $2.0 \\times 10^6$ infected cells have broken open, releasing $3.8 \\times 10^8$ particles: $\\frac{3.8 \\times 10^8}{2.0 \\times 10^6} = 190$ particles per cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      380000000.0,
+      2000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "phage per cell",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        380000000.0,
+        100000.0
+       ]
+      },
+      "why": "That divides by the cells still unbroken at 35 minutes. Divide by the cells that were infected at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-2",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nothing changes in the first 15 minutes. What is happening inside the cells during that time?",
+   "stimulus": "bacteriophage-cycles-s1",
+   "options": [
+    "The phage particles are still searching for cells to attach to",
+    "The phage genome is being copied and new parts are being built, with no finished particles yet",
+    "The cells are repairing the holes the phage made in the wall",
+    "The phage genome is sitting quietly in the host chromosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The flat stretch at the start is a feature of every one-round phage experiment: particles come out all at once, not one at a time.",
+    "options": [
+     "Attachment happened at the start, which is why every cell was infected together.",
+     "Right: the work is going on inside, and nothing is released until the cell breaks open.",
+     "No repair would hold the count flat for 15 minutes and then release millions of particles.",
+     "That would give no burst at all, and this culture bursts at 25 minutes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-3",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If this phage keeps a burst size of 190 and each round takes 35 minutes, how many particles come from a single infected cell after three complete rounds, assuming every released particle infects a new cell?",
+   "stimulus": "bacteriophage-cycles-s1",
+   "why": {
+    "correct": "Each round multiplies the number by 190: $190^3 = 6.9 \\times 10^6$ particles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      190,
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        190,
+        3
+       ]
+      },
+      "why": "That adds a burst three times. Each round multiplies the count by the burst size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-4",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The culture was cloudy with bacteria at the start. What do you expect to see in the flask an hour later?",
+   "stimulus": "bacteriophage-cycles-s1",
+   "options": [
+    "The culture is cloudier, because the phage particles add to it",
+    "The culture looks the same, since the cells are replaced as fast as they break",
+    "The culture clears, because most of the cells have broken open",
+    "The culture turns into a gel as the cell walls stick together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clearing culture is the classic sign that a lytic phage has gone through a population.",
+    "options": [
+     "Phage particles are far too small to add noticeable cloudiness.",
+     "The cells are being broken far faster than they divide here.",
+     "Right: lysis removes the cells that made the liquid cloudy.",
+     "Broken cells do not form a gel."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-5",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this experiment show about the untreated cells before hour 0?",
+   "stimulus": "bacteriophage-cycles-s2",
+   "options": [
+    "They were carrying a phage genome quietly, as lysogens",
+    "They were free of phage, and the ultraviolet light created one",
+    "They were being killed slowly by a phage from the start of the culture",
+    "They had been infected minutes before the experiment began"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A prophage is invisible in a culture until something makes it switch.",
+    "options": [
+     "Right: no particles were being made, yet a stress released a flood of them.",
+     "Ultraviolet light damages DNA. It does not build a virus from nothing.",
+     "A culture losing cells to phage would show falling numbers and rising particles before hour 0.",
+     "An infection minutes earlier would have burst on its own within the hour in both halves."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-6",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the free phage count in the treated half rise between hour 0 and hour 4?",
+   "stimulus": "bacteriophage-cycles-s2",
+   "why": {
+    "correct": "$\\frac{9 \\times 10^7}{2 \\times 10^2} = 4.5 \\times 10^5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      90000000.0,
+      200.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90000000.0,
+        200.0
+       ]
+      },
+      "why": "That is the increase in the number of particles. A factor is a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-7",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does DNA damage push a prophage out of the quiet state?",
+   "stimulus": "bacteriophage-cycles-s2",
+   "options": [
+    "Ultraviolet light cuts the phage genome free from the chromosome directly",
+    "Damaged cells grow faster, and the phage copies itself along with them",
+    "The light heats the culture and melts the phage genome out",
+    "A damaged host is a poor long-term home, so leaving in new particles is the better bet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The phage is reading the state of the cell, and the quiet strategy only pays while the host is healthy.",
+    "options": [
+     "The switch is a response the cell and the phage make, not a cut made by the light itself.",
+     "Damaged cells grow more slowly, if at all.",
+     "A brief dose does not heat the culture in any meaningful way.",
+     "Right: the switch responds to signs that the cell is in trouble."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-8",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect in the treated half at hour 6 if the released particles can infect the remaining cells?",
+   "stimulus": "bacteriophage-cycles-s2",
+   "options": [
+    "The phage count stays at the hour 4 level and the cells recover",
+    "The phage count rises further and the culture grows clearer",
+    "The phage count falls to the starting level as the particles decay",
+    "The culture becomes cloudier as the surviving cells multiply"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Induction turns one quiet strain into a lytic outbreak within the same flask.",
+    "options": [
+     "Released particles go on infecting cells, so the count keeps changing.",
+     "Right: each new round of lysis adds particles and removes cells.",
+     "Decay is far too slow to undo a rise of this size within hours.",
+     "The surviving cells are outnumbered by the particles waiting to infect them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-9",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which phage behaved as a temperate phage on strain 1?",
+   "stimulus": "bacteriophage-cycles-s3",
+   "options": [
+    "Phage A",
+    "Phage B",
+    "Phage C",
+    "Phage D"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Temperate means the phage has a choice, and the quiet choice shows itself only later.",
+    "options": [
+     "It cleared the lawn, which is the lytic path.",
+     "It did nothing on either strain, so strain 1 is simply not its host.",
+     "It cleared both lawns, so it took the lytic path in each.",
+     "Right: no killing at first, and particles appear later after a stress, which is the lysogenic path."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-10",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the simplest explanation for phage A doing nothing to strain 2?",
+   "stimulus": "bacteriophage-cycles-s3",
+   "options": [
+    "Strain 2 grows too quickly for any phage to keep up",
+    "Phage A has lost its genome and is an empty shell",
+    "Strain 2 lacks the surface molecule phage A attaches to, so it is outside its host range",
+    "Phage A needs two cells at once to start an infection"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Host range is decided at the cell surface before anything else can happen.",
+    "options": [
+     "Growth rate is not what blocks attachment, and phage C cleared the same strain.",
+     "An empty shell would have done nothing to strain 1 either.",
+     "Right: no fit at the surface, no infection.",
+     "One particle infects one cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-11",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you conclude from the fact that strain 1 releases phage-like particles after stress in the phage D row? Select all that apply.",
+   "stimulus": "bacteriophage-cycles-s3",
+   "options": [
+    "Strain 1 is now a lysogen carrying a prophage",
+    "Strain 1 has become resistant to the other three phages as well",
+    "The genome of phage D is being copied along with the host chromosome",
+    "Phage D killed most of strain 1 on contact"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The experiment that reveals lysogeny is always the one that stresses the cells afterward.",
+    "options": [
+     "Right: quiet carriage plus release after stress is what a prophage does.",
+     "Phage C still clears strain 1, so resistance did not spread to it.",
+     "Right: that is how a prophage is kept while the cell divides.",
+     "The lawn showed no change, so the cells were not killed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-12",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a bacteriophage usually leave outside the cell it infects?",
+   "options": [
+    "The empty particle, after the genome has been injected",
+    "Its genome, which works from outside the wall",
+    "Nothing, since the whole particle is taken into the cell",
+    "A piece of host membrane it wrapped itself in"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is what an experiment on phage attachment can measure: a shell on the outside and a genome on the inside.",
+    "options": [
+     "Right: the shell stays on the surface once its genome has gone in.",
+     "The genome goes in. That is the point of the attachment.",
+     "Most phage particles do not enter whole.",
+     "Phages of this kind have no envelope to leave behind."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-13",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the lytic cycle a poor strategy for a phage in a population where host cells are scarce?",
+   "options": [
+    "The particles released are too weak to infect anything",
+    "It kills the host, and a released particle may find no new cell before it decays",
+    "The host cell repairs itself after lysis and resists the phage",
+    "Lysis destroys the phage genome along with the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the pressure that makes the lysogenic cycle worth having as an option.",
+    "options": [
+     "Released particles infect as well as any others.",
+     "Right: with few hosts around, keeping the one you have is worth more.",
+     "A cell that has burst does not repair itself.",
+     "The genome leaves inside the new particles."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-14",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strain of bacteria becomes able to cause a more serious illness after a prophage settles into its chromosome. How is that possible?",
+   "options": [
+    "The prophage makes the cell divide faster, so the infection grows quicker",
+    "The prophage builds a thicker wall around the host",
+    "The prophage brings its own genes, which the host now carries and uses",
+    "The prophage stops the host from dividing, which makes it harder to clear"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The genes behind cholera are carried this way, which is why one strain can be dangerous and a close relative harmless.",
+    "options": [
+     "Carrying a prophage does not speed a cell up.",
+     "A phage genome does not rebuild the host wall.",
+     "Right: a prophage is extra DNA in the chromosome, and some of its genes are read by the cell.",
+     "A lysogen divides normally."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-15",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A temperate phage infects a healthy, well fed cell. Complete the account.",
+   "why": {
+    "correct": "Name the quiet form, say how it is kept, then name the cycle the stress switches on."
+   },
+   "specific": {
+    "frame": "The genome is injected and, on the quiet path, becomes a ___ inserted in the host chromosome. It is copied ___. Later, damage to the host DNA can switch the phage to the ___ cycle.",
+    "slots": {
+     "a": {
+      "label": "Quiet form",
+      "options": [
+       "prophage",
+       "capsid",
+       "burst"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A capsid is a protein shell, not a genome in a chromosome.",
+       "2": "A burst is the release of particles."
+      }
+     },
+     "b": {
+      "label": "How it is copied",
+      "options": [
+       "every time the cell divides",
+       "once an hour, on its own schedule",
+       "only when new particles are needed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The prophage is copied with the chromosome, not on a clock of its own.",
+       "2": "It is copied with the host long before any particles are made."
+      }
+     },
+     "c": {
+      "label": "The switch",
+      "options": [
+       "lytic",
+       "lysogenic",
+       "attachment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cell is already on the lysogenic path.",
+       "2": "Attachment happened at the very start."
+      }
+     }
+    },
+    "model": "The genome becomes a prophage in the host chromosome, copied every time the cell divides, and damage to the host DNA can switch the phage to the lytic cycle."
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-16",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about burst size are supported by this topic? Select all that apply.",
+   "options": [
+    "It is an average over many cells, not a fixed number for each one",
+    "It can be measured from a single infected cell with no counting of the culture",
+    "It rises steadily through the lysogenic cycle",
+    "A larger burst size makes a culture clear faster, with everything else the same"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Burst size, the time per round and how many hosts are available together decide how fast a phage sweeps a culture.",
+    "options": [
+     "Right: cells differ, and the figure comes from dividing a total by a count.",
+     "A burst size comes from counts of particles and of infected cells.",
+     "No particles are made while the phage is quiet.",
+     "Right: more particles per round means more cells infected in the next round."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacteriophage-cycles-17",
+   "unit": "viruses",
+   "topic": "bacteriophage-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a lysogen?",
+   "options": [
+    "A phage particle that has lost the ability to burst a cell",
+    "A phage that infects dead cells rather than living ones",
+    "The enzyme that breaks the cell wall at the end of the lytic cycle",
+    "A bacterial cell carrying a phage genome quietly in its chromosome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lysogen looks like an ordinary cell until it is stressed or until the extra genes it carries are noticed.",
+    "options": [
+     "A lysogen is a cell, not a particle.",
+     "A phage needs a living cell, which supplies the machinery.",
+     "That enzyme has a job in lysis, but it is not what the word means.",
+     "Right: the cell is the lysogen and the genome it carries is the prophage."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+<p>Add a drop of phage to a cloudy flask of bacteria and come back an hour later. The flask is clear. Every cell that was making it cloudy has been opened from the inside, and each one released on the order of a hundred new particles. Now take a second flask, add a different phage, and nothing happens at all for days, until you give the cells a dose of ultraviolet light and the same flood of particles appears. Both flasks held the same kind of virus. The difference is which path the phage took.</p>
+
+<h2>Injection, not entry</h2>
+<p>A <b>bacteriophage</b> is a virus that infects bacteria. Most of the ones drawn in textbooks attach by their tail fibers to a molecule on the cell surface and inject the genome through the wall, leaving the empty particle outside. That detail is worth holding on to: after infection the shell is on the outside and the genome is inside, and a classic experiment on where genetic information sits turned on exactly that fact.</p>
+
+<h2>The lytic cycle</h2>
+<p>In the <b>lytic cycle</b> the phage takes over at once. Host genes are shut down, the phage genome is copied many times, capsid parts are built and filled, and an enzyme opens the wall so that the finished particles are released. The host dies. The average number of particles released by one cell is the <b>burst size</b>, commonly around a hundred to a few hundred.</p>
+<figure id="fig-cycles" data-fig="phage-cycles"><figcaption>After injection the phage has a choice, and a stress can change the choice later.</figcaption></figure>
+<p>The timing is distinctive, because all the infected cells were infected together and they break open together.</p>
+<figure id="fig-oneround" data-fig="phage-one-round"><figcaption>Nothing for twenty minutes, then almost everything at once.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: burst size, and what it means for a flask.</b> A culture holds 2.0 × 10<sup>6</sup> infected cells per mL and 1.0 × 10<sup>4</sup> free phage per mL at time zero. At 35 minutes almost all the cells have broken and there are 3.8 × 10<sup>8</sup> free phage per mL. What is the burst size, and how many particles could come from one cell after three rounds?</p>
+<p><b>1. Burst size:</b> $\frac{3.8 \times 10^8}{2.0 \times 10^6} = 190$ particles per cell. The 10<sup>4</sup> present at the start is too small to matter here.</p>
+<p><b>2. Three rounds:</b> each round multiplies by 190, so $190^3 = 6.9 \times 10^6$.</p>
+<p><b>3. Sense check:</b> three rounds take under two hours and could in principle infect more cells than a flask holds, which is why cultures clear so abruptly.</p>
+<p><b>4. Watch the trap:</b> divide by the cells that were infected, not by the few left unbroken at the end.</p>
+</div>
+
+<h2>The lysogenic cycle</h2>
+<p>A <b>temperate phage</b> has a second option. In the <b>lysogenic cycle</b> the injected genome is inserted into the host chromosome and sits there as a <b>prophage</b>. Phage genes for building particles are kept switched off, the cell grows and divides normally, and the prophage is copied along with the chromosome at every division. A cell carrying one is a lysogen, and nothing about it looks unusual.</p>
+<p>This is not a failed infection. It is a different bet. Lysis pays when hosts are plentiful; staying quiet pays when they are not, since a released particle that finds no cell is wasted. When the host runs into trouble, above all damage to its DNA, the switch flips and the phage leaves in a burst of new particles. In the laboratory a brief dose of ultraviolet light does this reliably, which is how a quiet lysogen is revealed.</p>
+<div class="worked">
+<p><b>Worked problem: was the culture carrying a prophage?</b> A culture releases 2 × 10<sup>2</sup> phage per mL. Half is given ultraviolet light; four hours later the treated half holds 9 × 10<sup>7</sup> per mL and the untreated half 3 × 10<sup>2</sup>. What do you conclude, and by what factor did the count rise?</p>
+<p><b>1. The factor:</b> $\frac{9 \times 10^7}{2 \times 10^2} = 4.5 \times 10^5$ times.</p>
+<p><b>2. The control:</b> the untreated half barely moved, so the rise followed the treatment rather than the passage of time.</p>
+<p><b>3. The conclusion:</b> the cells were lysogens. The phage genomes were present all along and the stress switched them to the lytic path.</p>
+</div>
+
+<h2>Why lysogeny matters outside the flask</h2>
+<p>A prophage is extra DNA in a bacterial chromosome, and some of its genes are read by the host. That can change what the host is able to do. Several bacteria that cause serious illness carry the genes behind that illness on a prophage, the cause of cholera among them, which is why one strain can be dangerous while a close relative with the same name is harmless. When you ask why two isolates of one species behave so differently, what they carry is often part of the answer.</p>
+<table class="compare">
+<thead><tr><th></th><th>Lytic cycle</th><th>Lysogenic cycle</th></tr></thead>
+<tbody>
+<tr><th>Host cell</th><td>Dies when it breaks open</td><td>Lives and divides normally</td></tr>
+<tr><th>Phage genome</th><td>Copied many times, packed into particles</td><td>Inserted in the chromosome, copied with it</td></tr>
+<tr><th>New particles</th><td>Released as a burst</td><td>None while it lasts</td></tr>
+<tr><th>What you see in a flask</th><td>The culture clears</td><td>Nothing, until the cells are stressed</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong count for a burst size.</b> Use the cells that were infected at the start.</li>
+<li><b>Adding burst sizes over rounds.</b> Each round multiplies.</li>
+<li><b>Calling lysogeny a failed infection.</b> The genome is being copied at every division.</li>
+<li><b>Expecting a lysogen to look unusual.</b> Only a stress reveals it.</li>
+<li><b>Forgetting the untreated half.</b> Without the control, a rise in particles proves nothing about what caused it.</li>
+</ul>
