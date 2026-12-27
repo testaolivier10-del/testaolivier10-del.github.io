@@ -1,0 +1,75 @@
+{
+ "topic": "eukaryotic-transcription",
+ "hook": "A death cap mushroom holds a toxin that a person may not feel for many hours. It does not burst cells. It stops one enzyme, RNA polymerase II, and the liver slowly runs out of mRNA.",
+ "prereq": [
+  {
+   "q": "What does sigma do for bacterial RNA polymerase?",
+   "options": [
+    "It recognizes the promoter",
+    "It joins the RNA nucleotides",
+    "It ends transcription"
+   ],
+   "correct": 0,
+   "why": "Sigma grips the −35 and −10 boxes. Eukaryotes use other proteins for this job.",
+   "review": "bacterial-transcription"
+  },
+  {
+   "q": "What does a protein kinase do?",
+   "options": [
+    "It adds a phosphate to a protein",
+    "It cuts a protein in two",
+    "It removes a phosphate from a protein"
+   ],
+   "correct": 0,
+   "why": "The charge of a phosphate can change what a protein binds.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "eukaryotic-transcription-pic",
+  "caption": "Some factors are left out so that the main parts can be seen."
+ },
+ "chain": [
+  {
+   "cause": "TFIID lands on the promoter",
+   "effect": "TBP bends the DNA and marks the place"
+  },
+  {
+   "cause": "TFIIB joins",
+   "effect": "RNA polymerase II, with TFIIF, can now stay"
+  },
+  {
+   "cause": "TFIIH arrives",
+   "effect": "it uses ATP to open the DNA at the start site"
+  },
+  {
+   "cause": "TFIIH puts phosphates on the tail",
+   "effect": "the polymerase lets go of the promoter"
+  },
+  {
+   "cause": "More phosphates are added farther on",
+   "effect": "proteins that finish the RNA ride along on the tail"
+  }
+ ],
+ "ideas": [
+  "Three enzymes in the nucleus: RNA polymerase I (large rRNAs), II (mRNA) and III (transfer RNA, 5S rRNA).",
+  "α-Amanitin blocks RNA polymerase II at about 1 µg/mL and RNA polymerase III at higher doses. RNA polymerase I resists it.",
+  "<b>Omission test:</b> leave out one factor at a time. If the RNA disappears, that factor is needed.",
+  "<b>Run-off test:</b> correct starts on cut DNA give RNA of one exact length."
+ ],
+ "misconception": {
+  "wrong": "RNA polymerase II recognizes the promoter by itself, like bacterial holoenzyme.",
+  "right": "It cannot stay on the promoter alone. TFIID reads the DNA first, and the other general factors bring in the polymerase."
+ },
+ "check": [
+  "cel-eukaryotic-transcription-1",
+  "cel-eukaryotic-transcription-2",
+  "cel-eukaryotic-transcription-5",
+  "cel-eukaryotic-transcription-6",
+  "cel-eukaryotic-transcription-7",
+  "cel-eukaryotic-transcription-9",
+  "cel-eukaryotic-transcription-12",
+  "cel-eukaryotic-transcription-16"
+ ],
+ "summary": "Eukaryotes split transcription among three nuclear enzymes, which α-amanitin can tell apart. RNA polymerase II makes mRNA, but it needs general transcription factors. TFIID marks the promoter, TFIIB brings in the polymerase, and TFIIH opens the DNA and adds phosphates to the tail. Those phosphates let the enzyme go."
+}

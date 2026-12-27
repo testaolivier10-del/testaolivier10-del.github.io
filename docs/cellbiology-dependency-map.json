@@ -2597,9 +2597,7 @@
   {
    "id": "trna",
    "term": "tRNA",
-   "aliases": [
-    "transfer RNA"
-   ],
+   "aliases": [],
    "taughtIn": "genetic-code-trna",
    "dependsOn": []
   },
@@ -4739,6 +4737,82 @@
    "dependsOn": [
     "trans-snare-complex"
    ]
+  },
+  {
+   "id": "cisterna",
+   "term": "cisterna",
+   "aliases": [
+    "cisternae",
+    "cisternal"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": []
+  },
+  {
+   "id": "cis-golgi",
+   "term": "cis-Golgi",
+   "aliases": [
+    "cis Golgi",
+    "cis face"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": [
+    "cisterna"
+   ]
+  },
+  {
+   "id": "trans-golgi-network",
+   "term": "trans-Golgi network",
+   "aliases": [
+    "TGN",
+    "trans face",
+    "trans Golgi"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": [
+    "cisterna"
+   ]
+  },
+  {
+   "id": "cisternal-maturation",
+   "term": "cisternal maturation",
+   "aliases": [
+    "maturation model"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": [
+    "cisterna"
+   ]
+  },
+  {
+   "id": "vesicular-transport-model",
+   "term": "vesicular transport model",
+   "aliases": [
+    "stable compartment model"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": [
+    "cisterna"
+   ]
+  },
+  {
+   "id": "endo-h",
+   "term": "Endo H",
+   "aliases": [
+    "Endo H resistant",
+    "Endo H sensitive"
+   ],
+   "taughtIn": "golgi",
+   "dependsOn": [
+    "cis-golgi"
+   ]
+  },
+  {
+   "id": "brefeldin-a",
+   "term": "brefeldin A",
+   "aliases": [],
+   "taughtIn": "golgi",
+   "dependsOn": []
   },
   {
    "id": "actin-filament",
