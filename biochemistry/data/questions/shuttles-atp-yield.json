@@ -1,0 +1,775 @@
+{
+ "stimuli": {
+  "shuttles-atp-yield-s1": {
+   "kind": "quantitative",
+   "title": "One glucose, all the way",
+   "text": "The table lists what one glucose makes on its way to CO<sub>2</sub>. Use 2.5 ATP for matrix NADH and 1.5 ATP for FADH<sub>2</sub> or QH<sub>2</sub>.",
+   "source": "Counted from the reactions of the three pathways",
+   "table": {
+    "caption": "Yield of one glucose, by stage",
+    "cols": [
+     "Stage",
+     "Direct ATP or GTP",
+     "NADH",
+     "FADH<sub>2</sub>"
+    ],
+    "rows": [
+     [
+      "Glycolysis (cytosol)",
+      "2",
+      "2",
+      "0"
+     ],
+     [
+      "Pyruvate to acetyl-CoA",
+      "0",
+      "2",
+      "0"
+     ],
+     [
+      "Citric acid cycle, two turns",
+      "2",
+      "6",
+      "2"
+     ]
+    ]
+   }
+  },
+  "shuttles-atp-yield-s2": {
+   "kind": "quantitative",
+   "title": "Cells without a shuttle",
+   "text": "Liver-like cells get glucose. Genes for the two shuttles are removed. Lactate release and O<sub>2</sub> use are given relative to the original cells.",
+   "invented": true,
+   "table": {
+    "caption": "Two shuttles, removed one at a time (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Lactate released",
+     "O<sub>2</sub> use",
+     "ATP per glucose burned to CO<sub>2</sub>"
+    ],
+    "rows": [
+     [
+      "Original",
+      "1.0",
+      "1.0",
+      "31.8"
+     ],
+     [
+      "No malate-aspartate shuttle",
+      "1.7",
+      "0.9",
+      "30.1"
+     ],
+     [
+      "No glycerol 3-phosphate shuttle",
+      "1.1",
+      "1.0",
+      "32.0"
+     ],
+     [
+      "Neither shuttle",
+      "7.4",
+      "0.4",
+      "not measured"
+     ]
+    ]
+   }
+  },
+  "shuttles-atp-yield-s3": {
+   "kind": "quantitative",
+   "title": "The yield under stress",
+   "text": "Use the malate-aspartate count of 32 ATP per glucose. In each case glucose is still being used.",
+   "invented": true,
+   "table": {
+    "caption": "Three changes to a cell (invented data for practice)",
+    "cols": [
+     "Case",
+     "What has been done"
+    ],
+    "rows": [
+     [
+      "1",
+      "Cyanide blocks Complex IV"
+     ],
+     [
+      "2",
+      "An uncoupler lets all protons return without making ATP"
+     ],
+     [
+      "3",
+      "A leak lets 25% of the pumped protons return without making ATP"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-shuttles-atp-yield-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are shuttles needed for the NADH made in glycolysis?",
+   "options": [
+    "NADH from glycolysis carries one electron instead of two",
+    "Glycolysis happens in the matrix, far from the chain",
+    "NADH cannot cross the inner mitochondrial membrane",
+    "NADH is broken down when it meets O<sub>2</sub> in the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The molecule stays outside. Its electrons go in.",
+    "options": [
+     "It is the same NADH, with two electrons.",
+     "Glycolysis happens in the cytosol.",
+     "Right: its electrons have to be carried in by other molecules.",
+     "It is stable enough. The problem is the membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP does one glucose give in a heart cell, which uses the malate-aspartate shuttle?",
+   "stimulus": "shuttles-atp-yield-s1",
+   "why": {
+    "correct": "Direct: 4. NADH: all 10 count 2.5, which is 25. FADH<sub>2</sub>: 2 × 1.5 = 3. Total 32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        2.5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is for the glycerol 3-phosphate shuttle, where cytosolic NADH is worth 1.5."
+     },
+     {
+      "value": 38,
+      "why": "That uses the older values, 3 per NADH and 2 per FADH2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And in a cell that uses the glycerol 3-phosphate shuttle?",
+   "stimulus": "shuttles-atp-yield-s1",
+   "why": {
+    "correct": "The 2 cytosolic NADH now count 1.5 each. 4 + 8 × 2.5 + 4 × 1.5 = 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        2.5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That gives the two cytosolic NADH their full 2.5."
+     },
+     {
+      "value": 36,
+      "why": "That uses the older values of 3 and 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the heart cell, what percent of the 32 ATP is made by ATP synthase and not directly in a reaction of a pathway?",
+   "stimulus": "shuttles-atp-yield-s1",
+   "why": {
+    "correct": "4 of the 32 are made directly, 2 in glycolysis and 2 in the cycle. 28/32 = 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      28,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        32
+       ]
+      },
+      "why": "Two GTP (or ATP) are made directly in the citric acid cycle as well."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        32
+       ]
+      },
+      "why": "That is the direct part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A red blood cell has no mitochondria. How does its yield compare with that of the heart cell?",
+   "stimulus": "shuttles-atp-yield-s1",
+   "options": [
+    "It makes 4 instead of 32, one eighth",
+    "It makes 2 instead of 32, one sixteenth",
+    "It makes 7 instead of 32, about one fifth",
+    "It makes 12 instead of 32, about one third"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without the chain, only direct ATP counts, and the citric acid cycle is missing too.",
+    "options": [
+     "Glycolysis makes 4 but spends 2 first, so the net is 2.",
+     "Right: only the net ATP of glycolysis is left.",
+     "That counts its NADH. The cell gives those electrons to pyruvate, making lactate.",
+     "That needs the pyruvate dehydrogenase complex, which sits in the matrix."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which shuttle do the original cells use most?",
+   "stimulus": "shuttles-atp-yield-s2",
+   "options": [
+    "The malate-aspartate shuttle",
+    "The glycerol 3-phosphate shuttle",
+    "Both, in equal amounts",
+    "Neither, since NADH crosses on its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "32 means that the cytosolic electrons arrive as NADH. 30 means that they arrive at Q.",
+    "options": [
+     "Right: 31.8 is close to 32, and losing this shuttle changes the most.",
+     "Then the yield would be near 30, and its loss would matter more.",
+     "Then the yield would be near 31.",
+     "Then removing both would change nothing."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do cells with neither shuttle release so much lactate?",
+   "stimulus": "shuttles-atp-yield-s2",
+   "options": [
+    "Pyruvate enters mitochondria on the two shuttles",
+    "Lactate is made from the malate that piles up",
+    "Glycolysis stops, so stored glycogen turns into lactate",
+    "The cytosol has to get its NAD<sup>+</sup> back in another way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glycolysis stops without NAD<sup>+</sup>. If the electrons cannot go in, they go onto pyruvate.",
+    "options": [
+     "Pyruvate has its own carrier, which was not touched.",
+     "Lactate is made from pyruvate.",
+     "Glycolysis has to run to make lactate.",
+     "Right: lactate dehydrogenase uses NADH and restores NAD<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a mixed cell, 65% of cytosolic NADH uses the malate-aspartate shuttle and 35% the other one. What is the yield per glucose?",
+   "stimulus": "shuttles-atp-yield-s2",
+   "why": {
+    "correct": "Everything except the 2 cytosolic NADH gives 27. They add 2 × (0.65 × 2.5 + 0.35 × 1.5) = 4.3. Total 31.3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      27,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.65,
+            2.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.35,
+            1.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        27,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.35,
+              2.5
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.65,
+              1.5
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The two shares are swapped. 65% of the NADH gets 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the yield in case 1, where glucose goes to lactate?",
+   "stimulus": "shuttles-atp-yield-s3",
+   "why": {
+    "correct": "The chain and the cycle stop. Glycolysis makes 4 and spends 2: a net of 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Two of those pay for the first half of glycolysis. The GTP of the cycle is lost, because the cycle stops as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the yield in case 2, if glucose is still burned all the way to CO<sub>2</sub>?",
+   "stimulus": "shuttles-atp-yield-s3",
+   "why": {
+    "correct": "Electrons still flow, so the cycle runs and makes its 2 GTP. With 2 from glycolysis that is 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is for a stopped cycle. An uncoupler speeds the chain up, so the cycle runs."
+     },
+     {
+      "value": 32,
+      "why": "With no protons passing through ATP synthase, the other 28 are not made."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the yield in case 3?",
+   "stimulus": "shuttles-atp-yield-s3",
+   "why": {
+    "correct": "The leak costs a quarter of the 28 made by ATP synthase: 28 × 0.75 = 21. Add the 4 made directly: 25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That takes 25% off all 32. The 4 direct ATP do not depend on protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecule carries the electrons through the inner membrane in the malate-aspartate shuttle?",
+   "options": [
+    "Oxaloacetate",
+    "Malate",
+    "Aspartate",
+    "Glycerol 3-phosphate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reduced form in, oxidized form (as aspartate) out.",
+    "options": [
+     "There is no useful carrier for it in this membrane. That is why aspartate is needed for the way back.",
+     "Right: it is made from oxaloacetate and NADH outside and turned back inside.",
+     "It brings the carbons back out, without the electrons.",
+     "That is the other shuttle, and it does not cross the inner membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The glycerol 3-phosphate shuttle gives 1 ATP less for each NADH. Why would a flight muscle use it?",
+   "options": [
+    "It needs no enzyme in the mitochondrion",
+    "It turns glycerol into extra glucose for flight",
+    "It is fast and works even when matrix NADH is high",
+    "It lets NADH itself reach Complex I"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lost ATP pays for speed and direction.",
+    "options": [
+     "It has one: a FAD enzyme on the outer face of the inner membrane.",
+     "No net glycerol is used or made.",
+     "Right: passing electrons to FAD is downhill, so the shuttle runs one way.",
+     "The electrons go to Q and skip Complex I."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Yeast ATP synthase has 10 c subunits and makes 3 ATP per turn. One more proton per ATP pays for transport. What P/O ratio do you expect for a carrier pair that moves 10 protons?",
+   "why": {
+    "correct": "Cost of one ATP: 10/3 + 1 = 4.33 protons. 10/4.33 = 2.3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          10,
+          3
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That leaves out the proton for transport: 10/3.33."
+     },
+     {
+      "value": 2.5,
+      "why": "That uses the rounded cost of 4 protons. Work it out for this ring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning glucose releases 2840 kJ/mol under standard conditions, and making ATP takes 30.5 kJ/mol. What percent of the energy is kept with a yield of 32?",
+   "why": {
+    "correct": "32 × 30.5 = 976 kJ. 976/2840 = 34%. With the real concentrations in a cell the share is higher, because ATP is then worth more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        32,
+        30.5
+       ]
+      },
+      2840
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          30.5
+         ]
+        },
+        2840
+       ]
+      },
+      "why": "That is for glycolysis alone."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          38,
+          30.5
+         ]
+        },
+        2840
+       ]
+      },
+      "why": "That uses the older yield of 38."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which choices explain why books give different totals for one glucose? Select all that apply.",
+   "options": [
+    "Whether glucose is burned in six steps or in eight",
+    "Which P/O ratios are used",
+    "Whether the two pyruvates are identical",
+    "Which shuttle carries the cytosolic electrons"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Two choices with two values each: 38 or 36 with the older ratios, 32 or 30 with the newer ones.",
+    "options": [
+     "Not right: the reactions are the same in each book.",
+     "Right: 3 and 2, or 2.5 and 1.5.",
+     "Not right: they are, and each gives the same yield.",
+     "Right: it changes the total by 2."
+    ]
+   }
+  },
+  {
+   "id": "bch-shuttles-atp-yield-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "shuttles-atp-yield",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell using the glycerol 3-phosphate shuttle burns one lactate all the way to CO<sub>2</sub>. How many ATP does it make?",
+   "why": {
+    "correct": "Lactate to pyruvate makes 1 cytosolic NADH, worth 1.5 here. Pyruvate to acetyl-CoA adds 2.5, and one turn of the cycle adds 10. Total 14."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.5,
+      2.5,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That gives the cytosolic NADH 2.5, as with the malate-aspartate shuttle."
+     },
+     {
+      "value": 12.5,
+      "why": "That starts from pyruvate. The step from lactate to pyruvate makes NADH too."
+     }
+    ]
+   }
+  }
+ ]
+}
