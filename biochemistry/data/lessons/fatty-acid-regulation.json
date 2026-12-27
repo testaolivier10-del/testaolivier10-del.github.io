@@ -1,0 +1,72 @@
+{
+ "topic": "fatty-acid-regulation",
+ "hook": "If your liver built fatty acids and burned them at the same time, it would lose 16 ATP for every palmitate that went around the loop. It hardly ever happens, and most of the credit goes to one small molecule.",
+ "prereq": [
+  {
+   "q": "What does acetyl-CoA carboxylase make?",
+   "options": [
+    "Malonyl-CoA",
+    "Acetoacetyl-CoA",
+    "Palmitoyl-CoA"
+   ],
+   "correct": 0,
+   "why": "It is the first compound that belongs only to building fat.",
+   "review": "fatty-acid-synthesis"
+  },
+  {
+   "q": "What does CPT1 do?",
+   "options": [
+    "Joins long chains to carnitine so that they can enter the matrix",
+    "Cuts long chains into acetyl-CoA",
+    "Frees fatty acids from fat droplets"
+   ],
+   "correct": 0,
+   "why": "It is the gate to beta oxidation.",
+   "review": "fat-mobilization"
+  }
+ ],
+ "figure": {
+  "figure": "fatty-acid-regulation-gate",
+  "caption": "Follow the purple dots. When malonyl-CoA is plentiful, the gate stays shut."
+ },
+ "chain": [
+  {
+   "cause": "A meal raises insulin",
+   "effect": "a phosphate is removed from acetyl-CoA carboxylase, and it turns on"
+  },
+  {
+   "cause": "Malonyl-CoA rises",
+   "effect": "fatty acids are built, and CPT1 is held back"
+  },
+  {
+   "cause": "In a fast or in hard work, the carboxylase is phosphorylated",
+   "effect": "malonyl-CoA falls"
+  },
+  {
+   "cause": "CPT1 is free to work",
+   "effect": "long chains enter the matrix and are burned"
+  }
+ ],
+ "ideas": [
+  "<b>Malonyl-CoA</b> is the raw material for building and the brake on burning.",
+  "<b>Carboxylase on:</b> citrate, and insulin (phosphate off).",
+  "<b>Carboxylase off:</b> palmitoyl-CoA, and glucagon, epinephrine or AMPK (phosphate on).",
+  "<b>ACC1</b> feeds synthesis. <b>ACC2</b> guards CPT1.",
+  "<b>Over days:</b> SREBP-1c raises enzymes for building, and PPARα raises enzymes for burning."
+ ],
+ "misconception": {
+  "wrong": "A phosphate turns enzymes on.",
+  "right": "It depends on the enzyme. A phosphate turns acetyl-CoA carboxylase off and turns hormone-sensitive lipase on. Both changes favor using fat, which is what a fast calls for."
+ },
+ "check": [
+  "bch-fatty-acid-regulation-1",
+  "bch-fatty-acid-regulation-2",
+  "bch-fatty-acid-regulation-4",
+  "bch-fatty-acid-regulation-5",
+  "bch-fatty-acid-regulation-6",
+  "bch-fatty-acid-regulation-8",
+  "bch-fatty-acid-regulation-11",
+  "bch-fatty-acid-regulation-13"
+ ],
+ "summary": "Building and burning fatty acids are kept apart by place and by control. After a meal, active acetyl-CoA carboxylase makes malonyl-CoA, which feeds the synthase and holds back CPT1. In a fast or during work, a phosphate turns the carboxylase off, malonyl-CoA falls, and long chains enter the matrix. Over days, the amounts of the enzymes change too."
+}

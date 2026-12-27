@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "fatty-acid-regulation-s1": {
+   "kind": "quantitative",
+   "title": "How tightly the gate is held",
+   "text": "Malonyl-CoA slows CPT1. Half-inhibition is the concentration that cuts the rate in half. Assume a simple curve: rate = 1/(1 + [malonyl-CoA]/half-inhibition), as a fraction of the full rate.",
+   "invented": true,
+   "table": {
+    "caption": "CPT1 and malonyl-CoA (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Half-inhibition (µM)",
+     "Malonyl-CoA after a meal (µM)",
+     "Malonyl-CoA after a day without food (µM)"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "2.0",
+      "4.0",
+      "0.40"
+     ],
+     [
+      "Muscle",
+      "0.05",
+      "1.0 (whole cell)",
+      "0.60 (whole cell)"
+     ]
+    ]
+   }
+  },
+  "fatty-acid-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Mice with changed carboxylases",
+   "text": "All mice eat the same food. In line 2, the gene for ACC2 is off. In line 3, the serine that AMPK phosphorylates is changed to alanine in both forms of the carboxylase.",
+   "invented": true,
+   "table": {
+    "caption": "Three lines of mice (invented data for practice)",
+    "cols": [
+     "Line",
+     "Muscle malonyl-CoA (nmol/g)",
+     "Fat burned by muscle (% of line 1)",
+     "Fat made by liver (% of line 1)"
+    ],
+    "rows": [
+     [
+      "1 (unchanged)",
+      "1.0",
+      "100",
+      "100"
+     ],
+     [
+      "2 (no ACC2)",
+      "0.3",
+      "130",
+      "98"
+     ],
+     [
+      "3 (Ser to Ala)",
+      "1.7",
+      "65",
+      "160"
+     ]
+    ]
+   }
+  },
+  "fatty-acid-regulation-s3": {
+   "kind": "quantitative",
+   "title": "The price of running both ways",
+   "text": "Suppose a cell made palmitate from 8 acetyl-CoA and at once broke it down to 8 acetyl-CoA again. Making it costs 42 ATP equivalents (7 ATP and 14 NADPH at 2.5 each).",
+   "source": "Standard textbook ATP values",
+   "table": {
+    "caption": "Values for breakdown",
+    "cols": [
+     "Step in breakdown",
+     "ATP equivalents"
+    ],
+    "rows": [
+     [
+      "Activation",
+      "−2"
+     ],
+     [
+      "Each NADH",
+      "+2.5"
+     ],
+     [
+      "Each FADH<sub>2</sub>",
+      "+1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fatty-acid-regulation-1",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its full rate does liver CPT1 have after a meal?",
+   "stimulus": "fatty-acid-regulation-s1",
+   "why": {
+    "correct": "$\\frac{1}{1 + 4.0/2.0} = \\frac{1}{3} = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "bound",
+         "args": [
+          4.0,
+          2.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          4.0,
+          2.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the part that is blocked. The part still working is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-2",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times faster can liver CPT1 work after a day without food than after a meal?",
+   "stimulus": "fatty-acid-regulation-s1",
+   "why": {
+    "correct": "Fasted: $\\frac{1}{1 + 0.40/2.0} = 0.833$. Fed: 0.333. $\\frac{0.833}{0.333} = 2.5$ times. More fatty acid also arrives, so the flow rises much more than this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "bound",
+           "args": [
+            0.4,
+            2.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "bound",
+           "args": [
+            4.0,
+            2.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Malonyl-CoA falls tenfold, but the rate depends on the whole curve. Work out both rates first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-3",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 1.0 µM of malonyl-CoA, muscle CPT1 should be almost fully blocked. Yet resting muscle burns fat well. What is the most likely reason?",
+   "stimulus": "fatty-acid-regulation-s1",
+   "options": [
+    "Muscle burns fat without using CPT1",
+    "Muscle CPT1 is less sensitive than liver CPT1",
+    "Most of its malonyl-CoA is not free",
+    "Malonyl-CoA turns CPT1 on when it is above 0.5 µM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A whole-cell concentration can be far from the free concentration at the enzyme.",
+    "options": [
+     "Long chains need CPT1 in muscle as well.",
+     "The table shows the reverse: it is blocked at much lower levels.",
+     "Right: whole-cell values count molecules that are bound or in other parts of the cell.",
+     "Malonyl-CoA inhibits it, in both tissues."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-4",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does line 2 still make a normal amount of fat in the liver?",
+   "stimulus": "fatty-acid-regulation-s2",
+   "options": [
+    "ACC2 makes fat, and the liver has plenty of it left",
+    "ACC1 still makes malonyl-CoA for the synthase",
+    "Fatty acid synthase can start from acetyl-CoA alone",
+    "Muscle sends its spare malonyl-CoA to the liver"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ACC1 feeds synthesis. ACC2 guards the gate to the mitochondrion.",
+    "options": [
+     "The gene for ACC2 is off in these mice.",
+     "Right: the two forms do different jobs in different places.",
+     "The synthase needs malonyl-CoA for each round.",
+     "CoA compounds do not leave cells."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-5",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the results of line 3?",
+   "stimulus": "fatty-acid-regulation-s2",
+   "options": [
+    "The carboxylase has lost its biotin, so it stays off",
+    "AMPK is missing, so CPT1 is lost from muscle",
+    "Alanine copies a phosphate, so the enzyme stays off",
+    "The carboxylase loses an off switch, so it stays active"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "AMPK has no serine to phosphorylate. Synthesis goes up and burning goes down.",
+    "options": [
+     "Malonyl-CoA is high, so the enzyme is working.",
+     "AMPK is present. What has changed is its target.",
+     "Alanine has no charge. It copies a serine without phosphate.",
+     "Right: more malonyl-CoA forms, which feeds synthesis and holds back CPT1."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-6",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug that activates AMPK is given to lines 1 and 3. What do you expect in muscle?",
+   "stimulus": "fatty-acid-regulation-s2",
+   "options": [
+    "More fat burned in line 1, with little change in line 3",
+    "More fat burned in line 3, with little change in line 1",
+    "Less fat burned in both lines",
+    "The same large rise in both lines"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A signal needs its target. Remove the target site, and the drug has little to act on.",
+    "options": [
+     "Right: the drug acts through the serine that line 3 lacks.",
+     "Line 1 has the serine, so it should respond.",
+     "Phosphorylation turns the carboxylase off, which frees CPT1.",
+     "In line 3 AMPK is active but cannot act on the carboxylase."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-7",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP equivalents come back when palmitate is broken down to 8 acetyl-CoA?",
+   "stimulus": "fatty-acid-regulation-s3",
+   "why": {
+    "correct": "7 cycles give 7 NADH and 7 FADH<sub>2</sub>: $7 \\times 4 = 28$. Take away 2 for activation: 26."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 106,
+      "why": "That includes burning the 8 acetyl-CoA. Here they are used again, so stop at acetyl-CoA."
+     },
+     {
+      "value": 28,
+      "why": "That leaves out activation. Take away 2 ATP equivalents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-8",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP equivalents are lost in each turn of this loop?",
+   "stimulus": "fatty-acid-regulation-s3",
+   "why": {
+    "correct": "$42 - 26 = 16$. Nothing is gained, so the energy leaves as heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      42,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          4
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "Making palmitate costs 42, and breaking it down gives 26 back. Subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-9",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which single compound does most to prevent this loop in the liver?",
+   "stimulus": "fatty-acid-regulation-s3",
+   "options": [
+    "Acetyl-CoA, which slows fatty acid synthase",
+    "Malonyl-CoA, which slows CPT1",
+    "Carnitine, which slows acetyl-CoA carboxylase",
+    "NADPH, which slows acyl-CoA dehydrogenase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first compound that belongs to synthesis is also the brake on burning.",
+    "options": [
+     "Acetyl-CoA is the raw material for the synthase.",
+     "Right: when synthesis runs, its first product keeps new chains out of the matrix.",
+     "Carnitine carries chains into the matrix. It does not control the carboxylase.",
+     "NADPH is used in synthesis and is not the main brake on burning."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-10",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of the liver one hour after a meal rich in starch.",
+   "why": {
+    "correct": "Insulin favors building. The same malonyl-CoA that feeds the synthase closes the gate for burning."
+   },
+   "specific": {
+    "frame": "Acetyl-CoA carboxylase is mostly ___. Malonyl-CoA is ___, so CPT1 is ___.",
+    "slots": {
+     "a": {
+      "label": "Carboxylase",
+      "options": [
+       "without phosphate and active",
+       "phosphorylated and inactive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin leads to removal of the phosphate, which turns the enzyme on."
+      }
+     },
+     "b": {
+      "label": "Malonyl-CoA",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An active carboxylase makes more malonyl-CoA."
+      }
+     },
+     "c": {
+      "label": "CPT1",
+      "options": [
+       "held back",
+       "fully open"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Malonyl-CoA inhibits CPT1, so few chains enter the matrix."
+      }
+     }
+    },
+    "model": "Acetyl-CoA carboxylase is mostly without phosphate and active. Malonyl-CoA is high, so CPT1 is held back."
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-11",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events in order as a liver goes from the fed to the fasted state.",
+   "options": [
+    "Insulin falls and glucagon rises",
+    "Acetyl-CoA carboxylase is phosphorylated",
+    "Malonyl-CoA falls",
+    "CPT1 is no longer held back",
+    "Long chains enter the matrix and are burned"
+   ],
+   "why": {
+    "correct": "One phosphate on one enzyme lowers malonyl-CoA. That slows synthesis and opens the gate to burning."
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-12",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which compound activates acetyl-CoA carboxylase?",
+   "options": [
+    "Palmitoyl-CoA",
+    "AMP",
+    "Citrate",
+    "Malonyl-CoA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Citrate is both the source of the acetyl units and the signal to use them.",
+    "options": [
+     "This end product inhibits it.",
+     "AMP switches on AMPK, which turns the carboxylase off.",
+     "Right: citrate in the cytosol is a sign that acetyl units are plentiful.",
+     "This is its product."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-13",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fat cells suddenly send many fatty acids to the liver, and palmitoyl-CoA rises there. What happens to fatty acid synthesis?",
+   "options": [
+    "It slows, because the carboxylase is inhibited",
+    "It speeds up, because there is more raw material",
+    "It does not change, because the chains come from outside",
+    "It speeds up, because palmitoyl-CoA replaces citrate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is no reason to build fatty acids when they are arriving from storage.",
+    "options": [
+     "Right: the end product shuts off the first step that belongs to the pathway.",
+     "The raw material is acetyl-CoA in the cytosol, not palmitoyl-CoA.",
+     "The enzyme responds to palmitoyl-CoA whatever its source.",
+     "The two have opposite effects on the carboxylase."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-14",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A muscle starts to work hard, and its AMP rises. Which changes follow? Select all that apply.",
+   "options": [
+    "Acetyl-CoA carboxylase loses its phosphate",
+    "AMPK becomes more active",
+    "More long chains enter the matrix",
+    "More palmitate is built for storage"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "AMPK turns off what costs ATP and turns on what makes it.",
+    "options": [
+     "Not right: AMPK adds a phosphate.",
+     "Right: AMP binds to it and turns it on.",
+     "Right: malonyl-CoA falls and CPT1 speeds up.",
+     "Not right: building costs ATP, which is short."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-15",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After two weeks of a diet very high in sugar, the liver holds much more fatty acid synthase protein. What best explains this?",
+   "options": [
+    "Citrate has bound to the synthase and activated it",
+    "A phosphate was removed from the synthase",
+    "PPARα turned on the genes of synthesis",
+    "SREBP-1c turned on the genes of synthesis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fast control changes the enzymes that are there. Slow control changes how many there are.",
+    "options": [
+     "Citrate acts on the carboxylase, and binding does not raise the amount of protein.",
+     "That would change activity within minutes, not the amount of protein.",
+     "PPARα turns on genes for burning fat, during a fast.",
+     "Right: insulin raises SREBP-1c, which raises these enzymes over hours and days."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-16",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks CPT1 in a fasting person. What is the main danger?",
+   "options": [
+    "Blood glucose rises too high",
+    "Blood glucose falls too low",
+    "Ketone bodies rise too high",
+    "Malonyl-CoA rises and blocks the synthase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a fast, fat is what keeps gluconeogenesis going.",
+    "options": [
+     "Tissues would burn more glucose, so it would fall.",
+     "Right: the liver loses the ATP and acetyl-CoA from fat, and other tissues use more glucose.",
+     "The liver needs acetyl-CoA from fat to make them, so they would fall.",
+     "Malonyl-CoA is used by the synthase. It does not block it."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-17",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the ATP equivalents lost when stearate (18 carbons) is built from acetyl-CoA in the cytosol and then broken down to acetyl-CoA. Building: 1 ATP for each malonyl-CoA and 2 NADPH (2.5 each) for each round. Then give the number.",
+   "why": {
+    "correct": "8 rounds: $8 + 16 \\times 2.5 = 48$. Breaking it down gives $8 \\times 4 - 2 = 30$. $48 - 30 = 18$."
+   },
+   "setup": {
+    "answer": "(8 + 16 * 2.5) - (8 * 4 - 2)",
+    "mistakes": [
+     {
+      "expr": "(9 + 18 * 2.5) - (9 * 4 - 2)",
+      "why": "18 carbons need 8 rounds, one fewer than the number of acetyl units."
+     },
+     {
+      "expr": "(8 + 16 * 2.5) - 8 * 4",
+      "why": "Breakdown starts with activation, which costs 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         8,
+         {
+          "fn": "mul",
+          "args": [
+           16,
+           2.5
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           8,
+           4
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-fatty-acid-regulation-18",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An hour after a meal, a person eats fat made only of 8-carbon chains. Can liver mitochondria burn it?",
+   "options": [
+    "No, because insulin has shut the matrix to fuels",
+    "No, because malonyl-CoA blocks the breakdown of 8-carbon chains",
+    "Yes, because these chains do not use CPT1",
+    "Yes, because 8-carbon chains turn off acetyl-CoA carboxylase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Control sits at CPT1. A fuel that does not pass CPT1 is not held back there.",
+    "options": [
+     "Pyruvate enters freely after a meal. The brake is on CPT1.",
+     "Malonyl-CoA acts on CPT1, not on the enzymes in the matrix.",
+     "Right: they cross without carnitine, so the malonyl-CoA brake does not reach them.",
+     "The brake is not lifted. These chains go around it."
+    ]
+   }
+  }
+ ]
+}

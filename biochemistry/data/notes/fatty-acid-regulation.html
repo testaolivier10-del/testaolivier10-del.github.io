@@ -1,0 +1,63 @@
+<p>Your liver can turn acetyl-CoA into palmitate, and palmitate into acetyl-CoA. Doing both at once would be a <b>futile cycle</b>: work with no product. Two things prevent it. The pathways run in different places, and one compound, malonyl-CoA, links their controls.</p>
+
+<h2>Two gates</h2>
+<ul>
+<li><b>The gate to building</b> is acetyl-CoA carboxylase, in the cytosol. It makes malonyl-CoA.</li>
+<li><b>The gate to burning</b> is CPT1, on the outer mitochondrial membrane. It puts long chains on carnitine.</li>
+</ul>
+<p>Malonyl-CoA is the product of the first gate and an inhibitor of the second. When one opens, the other closes.</p>
+<figure id="fig-gate" data-fig="fatty-acid-regulation-gate"><figcaption>Malonyl-CoA (purple) feeds synthesis and holds the CPT1 gate shut.</figcaption></figure>
+
+<h2>What controls the carboxylase</h2>
+<table class="compare">
+<thead><tr><th>Signal</th><th>Effect on acetyl-CoA carboxylase</th><th>What it tells the cell</th></tr></thead>
+<tbody>
+<tr><th>Citrate</th><td>Activates, and helps the enzyme join into long filaments</td><td>There are plenty of acetyl units</td></tr>
+<tr><th>Palmitoyl-CoA</th><td>Inhibits</td><td>There are enough fatty acids</td></tr>
+<tr><th>Insulin</th><td>Phosphate comes off, enzyme on</td><td>Food has arrived</td></tr>
+<tr><th>Glucagon, epinephrine</th><td>Phosphate goes on, enzyme off</td><td>Fuel is needed elsewhere</td></tr>
+<tr><th>AMP, through AMPK</th><td>Phosphate goes on, enzyme off</td><td>ATP is running low</td></tr>
+</tbody>
+</table>
+<p><b>AMP-activated protein kinase</b> (AMPK) acts as a fuel gauge. When a cell uses ATP quickly, ADP and then AMP rise. AMP turns the kinase on. It phosphorylates the carboxylase and other enzymes that use much ATP.</p>
+<p>Humans have two forms of the carboxylase. <b>ACC1</b> sits in the cytosol and supplies fatty acid synthase. <b>ACC2</b> sits on the outer mitochondrial membrane, next to CPT1. Muscle builds very little fat, but it has ACC2. Its malonyl-CoA is there mainly as a brake.</p>
+
+<h2>How strong is the brake?</h2>
+<figure id="fig-curve" data-fig="fatty-acid-regulation-curve"><figcaption>Rounded values. In lab measurements the liver form needs a few µM for half-inhibition, and the muscle form well under 0.1 µM.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: opening the gate.</b> Liver CPT1 is half inhibited at 2.0 µM malonyl-CoA. How fast is it at 6.0 µM and at 0.50 µM?</p>
+<p><b>1. Write the fraction that works.</b> It is $\frac{1}{1 + [\text{malonyl-CoA}]/2.0}$.</p>
+<p><b>2. At 6.0 µM.</b> $\frac{1}{1 + 3} = 25\%$.</p>
+<p><b>3. At 0.50 µM.</b> $\frac{1}{1 + 0.25} = 80\%$.</p>
+<p><b>4. Compare.</b> The gate is $\frac{80}{25} = 3.2$ times more open, although malonyl-CoA changed twelvefold.</p>
+</div>
+<p>The rate of burning also depends on how many fatty acids arrive. In a fast, both change in the same direction: fat cells release more, and the gate opens.</p>
+
+<h2>The price of a futile cycle</h2>
+<div class="worked">
+<p><b>Worked problem: once around for laurate (12 carbons).</b> Build it from 6 acetyl-CoA in the cytosol, then break it down to 6 acetyl-CoA. How much is lost? Count NADPH as 2.5 ATP.</p>
+<p><b>1. Build.</b> 5 ATP for malonyl-CoA and 10 NADPH: 5 + 25 = 30.</p>
+<p><b>2. Break down.</b> 5 cycles give 5 × 4 = 20. Activation takes 2. That leaves 18.</p>
+<p><b>3. Subtract.</b> 30 − 18 = <b>12 ATP equivalents</b> lost as heat.</p>
+</div>
+<p>The gap comes from three places: ATP spent on malonyl-CoA, ATP spent on activation, and electrons that go in as NADPH but partly come out as FADH<sub>2</sub>, which is worth less.</p>
+
+<h2>Slow control: how much enzyme</h2>
+<p>Phosphates and small molecules act in seconds to minutes. Over hours and days, the cell changes the amount of each enzyme:</p>
+<ul>
+<li><b>SREBP-1c</b> rises with insulin. It turns on the genes for ATP-citrate lyase, acetyl-CoA carboxylase and fatty acid synthase.</li>
+<li><b>PPARα</b> binds fatty acids. In a fast it turns on the liver's genes for CPT1, beta oxidation and ketone bodies.</li>
+</ul>
+<p>So the liver of someone who often eats much more sugar than they need becomes better at making fat. The liver of someone who is fasting becomes better at burning it.</p>
+
+<h2>Fat cells follow the same signals</h2>
+<p>Insulin lowers cAMP in fat cells, so lipolysis slows. At the same time it raises glucose uptake and lipoprotein lipase, so fat is stored. Glucagon and epinephrine push the other way. The result is that fat cells send fatty acids at the very time when the liver's CPT1 gate is open.</p>
+<p>This also explains a problem in people whose bodies respond poorly to insulin. Their fat cells keep releasing fatty acids after meals, while a high level of insulin still drives the liver to build more. Fat can then collect in the liver.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that a phosphate always means "on".</b> For the carboxylase it means "off".</li>
+<li><b>Placing the brake at the wrong step.</b> Malonyl-CoA acts on CPT1, not on CPT2 or thiolase.</li>
+<li><b>Expecting medium chains to be controlled.</b> They do not use CPT1, so malonyl-CoA does not stop them.</li>
+<li><b>Mixing up citrate's roles.</b> It slows phosphofructokinase-1 in glycolysis, but it activates acetyl-CoA carboxylase.</li>
+</ul>
