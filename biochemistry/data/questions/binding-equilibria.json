@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "binding-equilibria-s1": {
+   "kind": "quantitative",
+   "title": "A protein that glows when it binds",
+   "text": "A protein gives off light when its one site holds a sugar. The light was turned into the fraction of sites that are full. The sugar was in great excess over the protein, so nearly all of it stayed free.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of a sugar (invented data for practice)",
+    "cols": [
+     "Free sugar (µM)",
+     "Fraction bound"
+    ],
+    "rows": [
+     [
+      "0.50",
+      "0.11"
+     ],
+     [
+      "2.0",
+      "0.33"
+     ],
+     [
+      "4.0",
+      "0.50"
+     ],
+     [
+      "8.0",
+      "0.67"
+     ],
+     [
+      "36",
+      "0.90"
+     ]
+    ]
+   }
+  },
+  "binding-equilibria-s2": {
+   "kind": "quantitative",
+   "title": "Three drug candidates",
+   "text": "Each compound was tested against the protein it should hit, the target, and against a related protein that should be left alone.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of three compounds (invented data for practice)",
+    "cols": [
+     "Compound",
+     "<i>K</i><sub>d</sub> for the target (nM)",
+     "<i>K</i><sub>d</sub> for the related protein (nM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "2000"
+     ],
+     [
+      "2",
+      "50",
+      "60"
+     ],
+     [
+      "3",
+      "500",
+      "20"
+     ]
+    ]
+   }
+  },
+  "binding-equilibria-s3": {
+   "kind": "quantitative",
+   "title": "Meeting and letting go",
+   "text": "A machine measured how fast a hormone binds to a protein and how fast it comes off. The on rate constant is in M<sup>−1</sup> s<sup>−1</sup> and the off rate constant in s<sup>−1</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "Rate constants for binding (invented data for practice)",
+    "cols": [
+     "Protein",
+     "On rate constant",
+     "Off rate constant"
+    ],
+    "rows": [
+     [
+      "Original",
+      "1.0 × 10<sup>6</sup>",
+      "0.010"
+     ],
+     [
+      "Variant 1",
+      "1.0 × 10<sup>6</sup>",
+      "0.50"
+     ],
+     [
+      "Variant 2",
+      "1.0 × 10<sup>4</sup>",
+      "0.010"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-binding-equilibria-1",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the <i>K</i><sub>d</sub> for this sugar?",
+   "stimulus": "binding-equilibria-s1",
+   "options": [
+    "0.50 µM",
+    "2.0 µM",
+    "4.0 µM",
+    "36 µM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>K</i><sub>d</sub> is the free ligand concentration that fills half of the sites.",
+    "options": [
+     "At 0.50 µM only 11% of the sites are full.",
+     "At 2.0 µM a third of the sites are full.",
+     "Right: half of the sites are full at this concentration.",
+     "At 36 µM the sites are 90% full. That is 9 times the <i>K</i><sub>d</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-2",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the sites is full at 12 µM free sugar?",
+   "stimulus": "binding-equilibria-s1",
+   "why": {
+    "correct": "$\\theta = \\frac{[L]}{[L] + K_d} = \\frac{12}{12 + 4.0} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bound",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        16
+       ]
+      },
+      "why": "That is the fraction that is empty. The ligand concentration goes on top."
+     },
+     {
+      "value": 1.0,
+      "why": "Full sites are approached but not reached. At 3 times the Kd, a quarter are still empty."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-3",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What free sugar concentration fills 95% of the sites, in µM?",
+   "stimulus": "binding-equilibria-s1",
+   "why": {
+    "correct": "Solve $0.95 = \\frac{[L]}{[L] + 4.0}$. $[L] = 4.0 \\times \\frac{0.95}{0.05} = 76$ µM, which is 19 times the <i>K</i><sub>d</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        0.95,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "uM",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        0.95
+       ]
+      },
+      "why": "That treats the curve as a straight line. Solve the binding equation for [L]."
+     },
+     {
+      "value": 38,
+      "why": "That is half of the value. The ratio of full to empty sites is 0.95 to 0.05, which is 19."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-4",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A variant of the protein has a <i>K</i><sub>d</sub> of 40 µM. What percent of its sites are full at 4.0 µM sugar?",
+   "stimulus": "binding-equilibria-s1",
+   "why": {
+    "correct": "$\\frac{4.0}{4.0 + 40} = 9.1\\%$. The original protein is half full at this concentration."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        4,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "A tenfold weaker binding does not cut the fraction exactly tenfold. Put the numbers in the equation."
+     },
+     {
+      "value": 10,
+      "why": "That is 4.0/40. The ligand concentration also appears on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-5",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which compound is the most specific for the target?",
+   "stimulus": "binding-equilibria-s2",
+   "options": [
+    "Compound 1",
+    "Compound 2",
+    "Compound 3",
+    "Compounds 1 and 2 equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Specificity is a comparison. Divide the two <i>K</i><sub>d</sub> values.",
+    "options": [
+     "Right: it binds the target 1000 times more tightly than the related protein.",
+     "It binds the two proteins about equally well.",
+     "It prefers the wrong protein by a factor of 25.",
+     "Their ratios are 1000 and 1.2, which are far apart."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-6",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 20 nM free compound 1, what percent of the target is bound?",
+   "stimulus": "binding-equilibria-s2",
+   "why": {
+    "correct": "$\\frac{20}{20 + 2} = 91\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        20,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          20,
+          2000
+         ]
+        }
+       ]
+      },
+      "why": "That is the related protein. Use the Kd for the target."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-7",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the same 20 nM, what percent of the related protein is bound by compound 1?",
+   "stimulus": "binding-equilibria-s2",
+   "why": {
+    "correct": "$\\frac{20}{20 + 2000} = 1.0\\%$. Far below the <i>K</i><sub>d</sub>, almost all sites are empty."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        20,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          2000,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. The ligand concentration, 20 nM, goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-8",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happens to the preference of compound 1 for the target if the free compound is raised to 20,000 nM?",
+   "stimulus": "binding-equilibria-s2",
+   "options": [
+    "It rises, because more compound is there for the target",
+    "It stays the same, because <i>K</i><sub>d</sub> values do not change",
+    "It reverses, and the related protein is bound better",
+    "It is mostly lost, because both proteins are nearly full"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Specificity shows when the concentration lies between the two <i>K</i><sub>d</sub> values. Far above both, both sites fill.",
+    "options": [
+     "The target was already 91% full at 20 nM and can gain only 9 points.",
+     "The <i>K</i><sub>d</sub> values stay the same, but the fractions bound do not.",
+     "The target is still the fuller of the two at any concentration.",
+     "Right: 20,000 nM is 10 times the larger <i>K</i><sub>d</sub>, so the related protein is 91% bound."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-9",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the <i>K</i><sub>d</sub> of the original protein, in nM?",
+   "stimulus": "binding-equilibria-s3",
+   "why": {
+    "correct": "$K_d = \\frac{k_{off}}{k_{on}} = \\frac{0.010}{1.0 \\times 10^6} = 1.0 \\times 10^{-8}$ M, which is 10 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "div",
+       "args": [
+        0.01,
+        1000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Check the powers of ten: 0.010 is 10^(−2), and 10^(−2)/10^6 is 10^(−8) M. One nM is 10^(−9) M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-10",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change in the structure would fit variant 1?",
+   "stimulus": "binding-equilibria-s3",
+   "options": [
+    "The way into the site is narrower, so the hormone enters slowly",
+    "A hydrogen bond to the bound hormone is lost",
+    "An extra salt bridge now holds the bound hormone",
+    "The protein is made in smaller amounts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The off rate tells you how well the complex is held together once it has formed.",
+    "options": [
+     "That would lower the on rate constant, which has not changed.",
+     "Right: the hormone arrives as fast as before but is held less well, so it leaves 50 times faster.",
+     "That would make it leave more slowly.",
+     "Rate constants do not depend on how much protein there is."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-11",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the original protein, half of the complexes come apart in $\\frac{0.693}{k_{off}}$ seconds. How long is that?",
+   "stimulus": "binding-equilibria-s3",
+   "why": {
+    "correct": "$\\frac{0.693}{0.010} = 69$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.693,
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is 1/k. The time for half to come apart is 0.693/k."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.693,
+        0.5
+       ]
+      },
+      "why": "That is variant 1, which lets go much faster."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-12",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Variant 2 binds 100 times more weakly than the original. Which statement about it is right?",
+   "stimulus": "binding-equilibria-s3",
+   "options": [
+    "Its complex falls apart 100 times faster",
+    "It holds the hormone more tightly once bound",
+    "It catches the hormone 100 times more slowly",
+    "Its <i>K</i><sub>d</sub> is 100 times smaller"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same <i>K</i><sub>d</sub> can come from different pairs of rates, so <i>K</i><sub>d</sub> alone does not say how long a drug stays on its target.",
+    "options": [
+     "The off rate constant is the same, 0.010.",
+     "The off rate constant is the same, so it holds it equally long.",
+     "Right: the on rate constant fell from 10<sup>6</sup> to 10<sup>4</sup>, and the complex lasts as long as before.",
+     "A weaker binder has a larger <i>K</i><sub>d</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-13",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Protein 1 has a <i>K</i><sub>d</sub> of 3 nM for a ligand and protein 2 has 3 µM. Which binds it more tightly, and by how much?",
+   "options": [
+    "Protein 1, by a factor of 1000",
+    "Protein 2, by a factor of 1000",
+    "Protein 1, by a factor of 3",
+    "They bind equally tightly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Put both values in the same unit before you compare them.",
+    "options": [
+     "Right: a smaller <i>K</i><sub>d</sub> means tighter binding, and 3 µM is 3000 nM.",
+     "A larger <i>K</i><sub>d</sub> means that more ligand is needed to fill half of the sites.",
+     "The units differ. One µM is 1000 nM.",
+     "The numbers look alike, but the units differ by a factor of 1000."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-14",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tube holds 10.0 µM protein in total and 8.0 µM ligand in total. At equilibrium 6.0 µM of complex has formed, one ligand for each protein. Write the setup for the dissociation constant in µM. Then give the number.",
+   "why": {
+    "correct": "Free protein is 4.0 µM and free ligand is 2.0 µM: $K_d = \\frac{4.0 \\times 2.0}{6.0} = 1.3$ µM."
+   },
+   "setup": {
+    "answer": "(10.0 - 6.0) * (8.0 - 6.0) / 6.0",
+    "mistakes": [
+     {
+      "expr": "10.0 * 8.0 / 6.0",
+      "why": "Those are the totals. The equation needs the free concentrations, so take away the 6.0 µM in the complex."
+     },
+     {
+      "expr": "6.0 / ((10.0 - 6.0) * (8.0 - 6.0))",
+      "why": "That is the constant for forming the complex. Turn it over for dissociation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           10,
+           6
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           8,
+           6
+          ]
+         }
+        ]
+       },
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-15",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bag that keeps protein in but lets a small ligand through holds 10 µM protein with one site each. At equilibrium the solution outside has 3.0 µM ligand, and the bag has 8.0 µM in total. What is the <i>K</i><sub>d</sub> in µM?",
+   "why": {
+    "correct": "Free ligand is the same inside and outside, 3.0 µM. So 8.0 − 3.0 = 5.0 µM is bound, and 5.0 µM of the protein is free. $K_d = \\frac{5.0 \\times 3.0}{5.0} = 3.0$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          10,
+          {
+           "fn": "sub",
+           "args": [
+            8,
+            3
+           ]
+          }
+         ]
+        },
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "uM",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3
+         ]
+        },
+        8
+       ]
+      },
+      "why": "That counts all the ligand in the bag as bound. Of the 8.0 µM, 3.0 is free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-16",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a protein with one kind of independent site are right? Select all that apply.",
+   "options": [
+    "Doubling the ligand from the <i>K</i><sub>d</sub> fills the sites",
+    "Going from 10% to 90% full takes 81 times more ligand",
+    "At very low ligand, θ is close to [L]/<i>K</i><sub>d</sub>",
+    "Adding more protein lowers the <i>K</i><sub>d</sub>"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The curve is steep at first and very flat near the top.",
+    "options": [
+     "Not right: it takes θ from 1/2 to 2/3.",
+     "Right: from <i>K</i><sub>d</sub>/9 to 9 × <i>K</i><sub>d</sub>.",
+     "Right: [L] hardly matters on the bottom when it is much smaller than <i>K</i><sub>d</sub>.",
+     "Not right: <i>K</i><sub>d</sub> is a constant for the pair at a given temperature, pH and salt."
+    ]
+   }
+  },
+  {
+   "id": "bch-binding-equilibria-17",
+   "unit": "ligand-binding",
+   "topic": "binding-equilibria",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You mix 5 µM protein with 5 µM of a ligand whose <i>K</i><sub>d</sub> is 1 nM. A classmate puts [L] = 5 µM into the binding equation. What is wrong?",
+   "options": [
+    "The <i>K</i><sub>d</sub> has to be larger than the protein concentration",
+    "The equation works for enzymes but not for binding",
+    "Nothing is wrong, because the ligand was measured correctly",
+    "Most of the ligand is bound, so the free ligand is far below 5 µM"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In this tube only a small share of the ligand stays free, about 0.07 µM.",
+    "options": [
+     "It can have any value. The equation just needs the right [L].",
+     "It is the equation for simple binding.",
+     "5 µM is the total. Most of it is in the complex.",
+     "Right: the equation needs free ligand. The total is close to it only when ligand is in great excess."
+    ]
+   }
+  }
+ ]
+}

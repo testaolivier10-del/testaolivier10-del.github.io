@@ -1,0 +1,57 @@
+<p>Almost everything a protein does starts with holding on to something: an enzyme holds a sugar, an antibody holds a piece of a virus, hemoglobin holds oxygen. The molecule that is held, and can leave again unchanged, is called a <b>ligand</b>. Two questions matter. How tightly is it held? And how full are the sites under the conditions in a cell?</p>
+
+<h2>One number for how tightly</h2>
+<p>A ligand L and a protein P form a complex PL, and the complex falls apart again:</p>
+<p>PL ⇌ P + L</p>
+<p>$$K_d = \frac{[P][L]}{[PL]}$$</p>
+<p>The <b>dissociation constant</b>, <i>K</i><sub>d</sub>, is written for the complex coming apart. So a <i>small</i> <i>K</i><sub>d</sub> means that little comes apart: high <b>binding affinity</b>. It has units of concentration, which makes it easy to use.</p>
+<p>Some books use the constant for forming the complex, called the association constant. It is 1/<i>K</i><sub>d</sub>, in M<sup>−1</sup>, and larger means tighter.</p>
+
+<h2>How full are the sites?</h2>
+<p>The share of sites that are full is the <b>fractional saturation</b>, θ. Combine the definition of <i>K</i><sub>d</sub> with a count of the sites, and you get:</p>
+<p>$$\theta = \frac{[PL]}{[PL] + [P]} = \frac{[L]}{[L] + K_d}$$</p>
+<p>Put [L] = <i>K</i><sub>d</sub> into it. The answer is one half. That is what <i>K</i><sub>d</sub> means in practice: <b>the free ligand concentration that fills half of the sites</b>.</p>
+<figure id="fig-sites" data-fig="binding-equilibria-sites"><figcaption>Large orange dots are bound ligand and small ones are free. Ninefold below <i>K</i><sub>d</sub>, one site in ten is full. Ninefold above, nine in ten are.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Free ligand</th><th>Sites full</th></tr></thead>
+<tbody>
+<tr><th><i>K</i><sub>d</sub> / 9</th><td>10%</td></tr>
+<tr><th><i>K</i><sub>d</sub></th><td>50%</td></tr>
+<tr><th>3 × <i>K</i><sub>d</sub></th><td>75%</td></tr>
+<tr><th>9 × <i>K</i><sub>d</sub></th><td>90%</td></tr>
+<tr><th>99 × <i>K</i><sub>d</sub></th><td>99%</td></tr>
+</tbody>
+</table>
+<p>The first half of the sites fill easily. The last few take a great deal of ligand. On a graph this gives a hyperbola: steep at first, then nearly flat.</p>
+<figure id="fig-curves" data-fig="binding-equilibria-curves"><figcaption>Read across from one half to the curve, then down to the axis. That is the <i>K</i><sub>d</sub>.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: predict the binding.</b> A protein binds calcium ions with a <i>K</i><sub>d</sub> of 0.60 µM. Free calcium rises from 0.10 to 1.0 µM. How does the fraction bound change?</p>
+<p><b>1. Before:</b> $\frac{0.10}{0.10 + 0.60} = 0.14$.</p>
+<p><b>2. After:</b> $\frac{1.0}{1.0 + 0.60} = 0.63$.</p>
+<p><b>3. Read it.</b> The protein goes from mostly empty to mostly full. A sensor works best when its <i>K</i><sub>d</sub> lies inside the range over which the ligand changes.</p>
+</div>
+
+<h2>Free or total?</h2>
+<p>The [L] in the equation is <i>free</i> ligand. If you add far more ligand than protein, the total is close to the free amount and you can use it. If the two are similar, you must subtract what is bound.</p>
+<div class="worked">
+<p><b>Worked problem: find <i>K</i><sub>d</sub> from one tube.</b> You mix 2.0 µM protein with 5.0 µM ligand. At equilibrium 1.6 µM of complex is present. What is the <i>K</i><sub>d</sub>?</p>
+<p><b>1. Free protein:</b> 2.0 − 1.6 = 0.4 µM.</p>
+<p><b>2. Free ligand:</b> 5.0 − 1.6 = 3.4 µM.</p>
+<p><b>3. Put them in:</b> $K_d = \frac{0.4 \times 3.4}{1.6} = 0.85$ µM.</p>
+<p><b>4. Check with θ:</b> $\frac{3.4}{3.4 + 0.85} = 0.80$, and 1.6 of 2.0 is 0.80.</p>
+</div>
+
+<h2>Specific is not the same as tight</h2>
+<p><b>Binding specificity</b> means that a protein binds one ligand much better than others. You judge it by the ratio of two <i>K</i><sub>d</sub> values. A drug with 1 nM for its target and 1 µM for a related protein has a thousandfold window. In between those two values it fills one and not the other. Far above both, it fills both, which is one source of side effects at high doses.</p>
+
+<h2>Two rates behind one constant</h2>
+<p>At equilibrium, binding and leaving go on at the same speed. That gives $K_d = \frac{k_{off}}{k_{on}}$. The on rate constant says how fast the two find each other. The off rate constant says how fast the complex falls apart. Two drugs can have the same <i>K</i><sub>d</sub> while one stays for seconds and the other for hours.</p>
+<p>Real values cover a huge range. Many enzymes hold their small molecules with a <i>K</i><sub>d</sub> of µM to mM. Good antibodies reach nM and below. Avidin, a protein in egg white, holds a small vitamin with a <i>K</i><sub>d</sub> near 10<sup>−15</sup> M, one of the tightest noncovalent grips known.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a big <i>K</i><sub>d</sub> as strong binding.</b> It is the reverse, just as a big p<i>K</i><sub>a</sub> means a weak acid.</li>
+<li><b>Mixing units.</b> 0.5 µM is 500 nM.</li>
+<li><b>Using total ligand</b> when much of it is bound.</li>
+<li><b>Calling the sites full.</b> θ gets close to 1 and never quite reaches it.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "binding-equilibria",
+ "hook": "A drug at 10 nM in the blood can fill nearly every copy of its target and leave most other proteins alone. One number for each protein tells you why.",
+ "prereq": [
+  {
+   "q": "What holds a small molecule in a pocket on a protein, most of the time?",
+   "options": [
+    "Many weak noncovalent interactions",
+    "One peptide bond",
+    "A disulfide bond"
+   ],
+   "correct": 0,
+   "why": "Each one is weak, so the molecule can come and go.",
+   "review": "noncovalent-interactions"
+  },
+  {
+   "q": "For a weak acid, what is special about the pH that equals its p<i>K</i><sub>a</sub>?",
+   "options": [
+    "Half of the acid has lost its proton",
+    "All of the acid has lost its proton",
+    "The solution is neutral"
+   ],
+   "correct": 0,
+   "why": "Binding works the same way: the constant marks the point where half of the sites are full.",
+   "review": "acids-ph-pka"
+  }
+ ],
+ "figure": {
+  "figure": "binding-equilibria-sites",
+  "caption": "The constant marks the point where half of the sites are full."
+ },
+ "chain": [
+  {
+   "cause": "Ligand meets protein and binds",
+   "effect": "the complex PL forms"
+  },
+  {
+   "cause": "Complexes also fall apart",
+   "effect": "an equilibrium is reached"
+  },
+  {
+   "cause": "<i>K</i><sub>d</sub> describes the balance",
+   "effect": "it is the free ligand that fills half of the sites"
+  },
+  {
+   "cause": "Free ligand rises",
+   "effect": "more sites are full, but the last ones fill slowly"
+  }
+ ],
+ "ideas": [
+  "$K_d = \\frac{[P][L]}{[PL]}$, in units of concentration.",
+  "$\\theta = \\frac{[L]}{[L] + K_d}$, with <b>free</b> ligand.",
+  "Smaller <i>K</i><sub>d</sub>, tighter binding.",
+  "From 10% to 90% full takes 81 times more ligand.",
+  "Specificity compares <i>K</i><sub>d</sub> values. It is lost when the ligand is far above both."
+ ],
+ "misconception": {
+  "wrong": "A large <i>K</i><sub>d</sub> means strong binding.",
+  "right": "<i>K</i><sub>d</sub> is about coming apart. A large value means that the complex falls apart easily, so binding is weak."
+ },
+ "check": [
+  "bch-binding-equilibria-1",
+  "bch-binding-equilibria-2",
+  "bch-binding-equilibria-3",
+  "bch-binding-equilibria-5",
+  "bch-binding-equilibria-8",
+  "bch-binding-equilibria-10",
+  "bch-binding-equilibria-13",
+  "bch-binding-equilibria-14"
+ ],
+ "summary": "A ligand binds and leaves all the time. The dissociation constant is the free ligand concentration at which half of the sites are full. Put free ligand and <i>K</i><sub>d</sub> into one short equation and you can predict how full the sites are at any concentration."
+}
