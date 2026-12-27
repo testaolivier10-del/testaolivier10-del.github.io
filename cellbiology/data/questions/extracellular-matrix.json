@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "extracellular-matrix-s1": {
+   "kind": "quantitative",
+   "title": "What do these cells hold on to?",
+   "text": "Fibroblasts are placed in dishes for an hour and rinsed. RGD is a string of three amino acids found in fibronectin (arginine, glycine, aspartate). RGE differs by one CH<sub>2</sub> group.",
+   "invented": true,
+   "table": {
+    "caption": "Attachment after one hour (modeled on work from 1984) (invented data for practice)",
+    "cols": [
+     "Dish coated with",
+     "Added to the liquid",
+     "Cells still attached (%)"
+    ],
+    "rows": [
+     [
+      "Fibronectin",
+      "Nothing",
+      "86"
+     ],
+     [
+      "Fibronectin",
+      "RGD peptide",
+      "12"
+     ],
+     [
+      "Fibronectin",
+      "RGE peptide",
+      "83"
+     ],
+     [
+      "Fibronectin",
+      "Antibody that blocks an integrin",
+      "10"
+     ],
+     [
+      "Albumin",
+      "Nothing",
+      "4"
+     ]
+    ]
+   }
+  },
+  "extracellular-matrix-s2": {
+   "kind": "quantitative",
+   "title": "Collagen without vitamin C",
+   "text": "Collagen is wound together in the ER at body temperature. Enzymes there add OH groups to many of its prolines, and those enzymes need vitamin C. Fibroblasts are grown with and without it.",
+   "invented": true,
+   "table": {
+    "caption": "Collagen made by fibroblasts (invented data for practice)",
+    "cols": [
+     "",
+     "With vitamin C",
+     "Without vitamin C"
+    ],
+    "rows": [
+     [
+      "Prolines with OH (%)",
+      "44",
+      "6"
+     ],
+     [
+      "Temperature at which half the triple helix unwinds (°C)",
+      "40",
+      "25"
+     ],
+     [
+      "Collagen released from the cells (relative)",
+      "100",
+      "17"
+     ]
+    ]
+   }
+  },
+  "extracellular-matrix-s3": {
+   "kind": "quantitative",
+   "title": "Soft and stiff surfaces",
+   "text": "Cells are grown on gels coated with the same amount of collagen. The gels differ in stiffness. After a day the area that each cell covers is measured.",
+   "invented": true,
+   "table": {
+    "caption": "How far cells spread (invented data for practice)",
+    "cols": [
+     "Stiffness (kPa)",
+     "Drug",
+     "Area of a cell (µm²)"
+    ],
+    "rows": [
+     [
+      "1 (like fat or brain)",
+      "None",
+      "450"
+     ],
+     [
+      "10 (like muscle)",
+      "None",
+      "1,500"
+     ],
+     [
+      "40 (like young bone)",
+      "None",
+      "2,700"
+     ],
+     [
+      "40",
+      "Blebbistatin (blocks myosin II)",
+      "600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-extracellular-matrix-1",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of cartilage resists being squeezed?",
+   "options": [
+    "Collagen, whose fibers push back like springs",
+    "Proteoglycans, whose charged chains hold water",
+    "Fibronectin, which fills the space between cells",
+    "Integrins, which hold the cells apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ropes for pulling, a wet gel for squeezing. Cartilage has both.",
+    "options": [
+     "Collagen fibers are like ropes. They are strong when pulled and bend when pushed.",
+     "Right: the water cannot be pressed out easily.",
+     "Fibronectin is a linker. It makes up little of the volume.",
+     "Integrins sit in cell membranes and grip the matrix."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-2",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the free RGD peptide make cells let go?",
+   "stimulus": "extracellular-matrix-s1",
+   "options": [
+    "It dissolves the fibronectin that coats the dish",
+    "It kills the cells before they can attach",
+    "It glues neighboring cells to each other",
+    "It fills the binding sites of the integrins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A soluble copy of a binding site competes with the real one.",
+    "options": [
+     "A three-residue peptide has no enzyme activity.",
+     "The nearly identical RGE peptide does no harm, and nothing shows dead cells.",
+     "Then you would see clumps. The table is about attachment to the dish.",
+     "Right: the cell holds the loose peptide and has no hand free for the dish."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-3",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of the RGE peptide?",
+   "stimulus": "extracellular-matrix-s1",
+   "options": [
+    "To show that the exact sequence matters",
+    "To show how many cells attach without any coating",
+    "To compete with RGD for the same integrin on the cells",
+    "To make the fibronectin coat more stable"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best negative control is as close to the real thing as you can make it.",
+    "options": [
+     "Right: the same size and charge, one small change, and no effect.",
+     "The albumin dish does that.",
+     "It is used alone here, and it hardly binds.",
+     "It is there as a control, not to help the coat."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-4",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After subtracting the albumin background from each value, what percent of the attachment to fibronectin is blocked by RGD?",
+   "stimulus": "extracellular-matrix-s1",
+   "why": {
+    "correct": "Without peptide: $86 - 4 = 82$. With RGD: $12 - 4 = 8$. Blocked: $1 - \\frac{8}{82} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            12,
+            4
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            86,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        82
+       ]
+      },
+      "why": "That is what is left. The question asks how much is blocked."
+     },
+     {
+      "value": 74,
+      "why": "That is in percentage points. Divide by the starting value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-5",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dish is now coated with a lab-made plastic that carries RGD and no fibronectin. What do you predict?",
+   "stimulus": "extracellular-matrix-s1",
+   "options": [
+    "No cells attach, because fibronectin is missing",
+    "Cells attach, and the antibody no longer blocks them",
+    "Cells attach, and free RGD still blocks them",
+    "Cells attach once RGE is added to the liquid as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a small piece is enough, you can build surfaces that cells will grow on. That is done for implants.",
+    "options": [
+     "The cells grip the short sequence, and it is there.",
+     "They would still use the integrin, so the antibody should block.",
+     "Right: same grip, so the same competitor works.",
+     "RGE has no effect on this grip."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-6",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What state is the collagen without OH groups in at 37 °C?",
+   "stimulus": "extracellular-matrix-s2",
+   "options": [
+    "Wound up, because 37 °C is above 25 °C",
+    "Mostly unwound",
+    "Wound up, but shorter",
+    "Half of it is wound up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Body temperature is just under the melting point of good collagen. That leaves little room for a weaker helix.",
+    "options": [
+     "Above the halfway temperature the helix comes apart.",
+     "Right: 37 °C is far above 25 °C, the point where half is unwound.",
+     "OH groups do not change the length of a chain.",
+     "That is the state at 25 °C."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-7",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does so little of it leave the cell?",
+   "stimulus": "extracellular-matrix-s2",
+   "options": [
+    "The ER holds back chains that have not folded",
+    "The cell stops copying the collagen gene",
+    "Collagen without OH groups has lost its signal sequence",
+    "Fibroblasts without vitamin C have no Golgi"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met this in the ER: proteins that do not fold do not leave.",
+    "options": [
+     "Right: quality control keeps them, and many are destroyed.",
+     "The table measures protein that got out. Vitamin C is needed at a later step.",
+     "The signal sequence is a stretch of amino acids at the start. OH groups are added later, in the ER.",
+     "Vitamin C is a helper of certain enzymes. The Golgi does not depend on it."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-8",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "People who go without vitamin C for months can get scurvy, with bleeding gums and old wounds that open. Why do tissues that were fine before start to fail?",
+   "stimulus": "extracellular-matrix-s2",
+   "options": [
+    "Vitamin C is a building block of the collagen fiber itself",
+    "Old collagen melts as soon as vitamin C runs out",
+    "Blood vessels are made of vitamin C and proteoglycans",
+    "Matrix is replaced all the time, and the new part is weak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A matrix looks solid, but cells keep breaking it down and rebuilding it.",
+    "options": [
+     "It helps the enzyme and does not become part of the fiber.",
+     "Its OH groups are already in place and stay there.",
+     "Vessel walls hold collagen and other proteins.",
+     "Right: what is taken away is no longer made good."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-9",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why were all of the gels coated with the same amount of collagen?",
+   "stimulus": "extracellular-matrix-s3",
+   "options": [
+    "To make each of the gels equally stiff",
+    "To keep the cells from making their own matrix",
+    "So that a difference in area comes from stiffness",
+    "So that the cells could not use their integrins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing at a time.",
+    "options": [
+     "Stiffness was set by the gel, and it was meant to differ.",
+     "They still can. The coating does not stop them.",
+     "Right: with more collagen on one gel, you could not tell the two causes apart.",
+     "Integrins are how the cells hold the collagen."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-10",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row say about how a cell feels stiffness?",
+   "stimulus": "extracellular-matrix-s3",
+   "options": [
+    "It senses stiffness with a receptor for hard surfaces",
+    "It pulls on the surface, and needs myosin to do so",
+    "It breaks the surface down and measures the pieces",
+    "It waits until it has stopped spreading, then hardens"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You do the same when you press a mattress to see how firm it is.",
+    "options": [
+     "No such receptor is needed. Blocking a motor inside the cell removes the effect.",
+     "Right: on a stiff gel the pull is met by resistance. Without the pull stiff and soft feel alike.",
+     "The drug acts on myosin, not on matrix enzymes.",
+     "The last row is about a motor, not about timing."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-11",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the 40 kPa gel, what percent of the area is lost when myosin II is blocked?",
+   "stimulus": "extracellular-matrix-s3",
+   "why": {
+    "correct": "$\\frac{2700 - 600}{2700} = 78\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2700,
+          600
+         ]
+        },
+        2700
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        600,
+        2700
+       ]
+      },
+      "why": "That is the area that remains, as a percent."
+     },
+     {
+      "value": 2100,
+      "why": "That is the loss in µm². Divide by the starting area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-12",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the main part of a collagen chain each third residue is glycine, and each residue adds 0.29 nm to the length. How long is a stretch of 1,014 residues, in nm?",
+   "why": {
+    "correct": "$1014 \\times 0.29 = 294$ nm, or about 300 nm. That is very long for a protein: 200 times its width."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1014,
+      0.29
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        338,
+        0.29
+       ]
+      },
+      "why": "You counted the glycines alone. All of the residues add length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-13",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a brittle bone disease one glycine in the triple helix is changed to a larger residue. Why is that so harmful?",
+   "options": [
+    "Where the chains meet there is room for a hydrogen",
+    "Glycine is the residue that receives the OH group",
+    "Glycine carries the positive charge that binds integrins",
+    "The change creates a stop codon in the middle of the chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One bad chain can spoil a rope of three, so a single changed copy of the gene is often enough to cause disease.",
+    "options": [
+     "Right: a side chain there pushes the ropes apart and slows the winding.",
+     "That is proline.",
+     "Glycine has no charge.",
+     "A stop codon would end the chain. Here one residue replaces another."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-14",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some newborns lack a form of laminin that hemidesmosomes hold on to. Their skin blisters at a light touch. Where does the skin split?",
+   "options": [
+    "Between one skin cell and the next one beside it",
+    "Between the lowest skin cells and the tissue below",
+    "Through the middle of the lowest skin cells",
+    "Within the collagen fibers deep in the skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three blistering conditions, three weak points: cell to cell, inside the cell, and cell to matrix.",
+    "options": [
+     "Those are joined by desmosomes, which are not affected.",
+     "Right: the rivets are there, but there is nothing for them to grip.",
+     "That happens when keratin is faulty.",
+     "Their fibers are normal. The weak layer is the basal lamina."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-15",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow a pull from outside to inside.",
+   "why": {
+    "correct": "Signals run both ways: the matrix can switch on kinases inside, and the cell can switch its integrins on or off."
+   },
+   "specific": {
+    "frame": "A collagen fiber is bound by ___, which is gripped by an ___ in the membrane. Inside the cell that protein is linked to ___.",
+    "slots": {
+     "a": {
+      "label": "Linker outside",
+      "options": [
+       "fibronectin",
+       "albumin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a blood protein used here as a control. Cells do not grip it."
+      }
+     },
+     "b": {
+      "label": "In the membrane",
+      "options": [
+       "integrin",
+       "connexin",
+       "cadherin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Connexins form channels between cells.",
+       "2": "Cadherins hold other cells, not the matrix."
+      }
+     },
+     "c": {
+      "label": "Inside",
+      "options": [
+       "actin filaments",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The link is to the cytoskeleton."
+      }
+     }
+    },
+    "model": "A collagen fiber is bound by fibronectin, which is gripped by an integrin in the membrane. Inside the cell that protein is linked to actin filaments."
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-16",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the basal lamina are right? Select all that apply.",
+   "options": [
+    "It separates an epithelium from the tissue below",
+    "Its main parts are laminin and a net-forming collagen",
+    "It is a second lipid bilayer under the cell",
+    "It holds blood vessels that feed the epithelium"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In the kidney a thick basal lamina works as a filter for the blood.",
+    "options": [
+     "Right: it is made by the cells on both sides.",
+     "Right: laminin holds the cells, and the collagen makes the sheet strong.",
+     "Not right: it is a mat of protein, with no lipid bilayer.",
+     "Not right: vessels stay in the tissue below, and food diffuses across."
+    ]
+   }
+  },
+  {
+   "id": "cel-extracellular-matrix-17",
+   "unit": "cells-in-tissues",
+   "topic": "extracellular-matrix",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many epithelial cells die by apoptosis within a day when they are kept floating in liquid. What is the likely benefit to the body?",
+   "options": [
+    "Floating cells use less oxygen than attached cells do",
+    "Dead cells make new matrix for the cells that stay",
+    "Cells that come loose do not settle in the wrong place",
+    "Attached cells need the space to divide in the liquid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cancer cells that spread have found a way around this rule.",
+    "options": [
+     "They are dying, so saving oxygen is not the point.",
+     "Matrix is made by living cells.",
+     "Right: integrins that hold matrix send a survival signal, and cells that lose it die.",
+     "Attached cells do not divide in the liquid."
+    ]
+   }
+  }
+ ]
+}
