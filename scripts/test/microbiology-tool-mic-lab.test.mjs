@@ -23,7 +23,7 @@ test('the opening plate makes the point: the largest zone is not susceptible, th
 
 test('tubes: the MIC read back is the MIC set, off the row says so, and the MBC is never below the MIC', () => {
   for (const d of X.DRUGS) for (const m of X.STOPS) { const L = X.tubes(X.ROW, m, d), i = X.readMic(L), b = X.readMbc(L); assert.equal(L[0].clear, false);
-    if (m > 16) { assert.equal(i, 'high'); assert.equal(b, null); assert.equal(X.micWord(L), 'above 16'); } else if (m <= 0.25) assert.equal(X.micWord(L), '0.25 or less'); else assert.equal(L[i].c, m);
+    if (m > 16) { assert.equal(i, 'high'); assert.equal(b, null); assert.equal(X.micWord(L), 'above 16'); } else if (m <= 0.25) { assert.equal(X.micWord(L), '0.25 or less'); assert.ok(X.chainTubes(L, {}, null).some(x => x.t === 'MIC 0.25 mg/L or less')); } else assert.equal(L[i].c, m);
     if (typeof b === 'number') { assert.ok(b >= X.firstClear(L)); assert.ok(L[b].col <= 20 && (b === X.firstClear(L) || L[b - 1].col > 20)); }
     for (const done of [{}, { 7: true }, Object.fromEntries(L.map((_, k) => [k, true]))]) for (const k of [null, 7, 1]) assert.ok(X.chainTubes(L, done, k).every(x => x.t && !/NaN|undefined/.test(x.t))); }
   const at = id => { const d = X.DRUGS.find(x => x.id === id), L = X.tubes(X.ROW, d.mic, d), b = X.readMbc(L); return b === 'high' ? b : L[b].c / d.mic; };

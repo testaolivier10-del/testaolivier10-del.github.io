@@ -74,7 +74,7 @@
   function chainTubes(L, done, last, start){ // done: { index: true } plated; last: the tube plated last
     start = start || N0; var i = firstClear(L), m = readMbc(L, start), k = cutoff(start), out = [];
     if(i < 0){ out = [{ t: 'every tube is cloudy', role: 'grow' }, { t: 'MIC above ' + num(L[L.length - 1].c) + ' mg/L', role: 'mic' }]; if(last != null) out.push({ t: 'cloudy tubes cover their plates', role: 'grow' }); return out; }
-    var mw = micWord(L), head = { t: 'MIC ' + mw + ' mg/L', role: 'mic' }, all = found(L, done, start);
+    var mw = micWord(L), head = { t: 'MIC ' + (/ or less$/.test(mw) ? mw.replace(' or less', ' mg/L or less') : mw + ' mg/L'), role: 'mic' }, all = found(L, done, start);
     if(all && m === 'high'){ var top = L[L.length - 1].c / L[i].c; return [head, { t: 'even ' + num(L[L.length - 1].c) + ' mg/L leaves too many alive', role: 'grow' }, { t: 'MBC above ' + num(L[L.length - 1].c), role: 'mbc' }, i > 1 && top >= 4 ? { t: 'bacteriostatic: it mostly stops this strain', role: 'mbc' } : { t: 'stronger tubes are needed to say more', role: 'off' }]; }
     if(all){ if(i <= 1) return [head, { t: 'MBC ' + num(L[m].c) + ' mg/L', role: 'mbc' }, { t: 'weaker tubes are needed to compare them', role: 'off' }]; var q = L[m].c / L[i].c; return [head, { t: 'MBC ' + num(L[m].c) + ' mg/L', role: 'mbc' }, { t: q === 1 ? 'the same tube' : num(q) + ' times the MIC', role: 'mbc' }, { t: kills(q) ? 'bactericidal: it kills this strain' : 'bacteriostatic: it mostly stops this strain', role: 'mbc' }]; }
     if(last == null) return [{ t: num(L[i].c) + ' mg/L is the weakest clear tube', role: 'mic' }, head, { t: 'clear means growth stopped, not that cells are dead', role: 'grow' }];

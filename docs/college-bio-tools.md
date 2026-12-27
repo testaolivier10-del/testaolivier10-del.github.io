@@ -11,7 +11,7 @@ examples on this engine: `genetics/assets/tools/chi-square-lab.js` and `lac-oper
 | Biochemistry | `oxygen-binding-lab` | 5, hemoglobin | Cooperativity lets hemoglobin load in the lungs and unload in tissue; pH, CO2 and BPG shift the curve | |
 | Microbiology | `growth-curve-lab` | 6, growth | Doubling makes a straight line on a log scale; the curve bends when food runs out or a drug acts | Built and reviewed 2026-12-27: PASS |
 | Microbiology | `gram-stain-lab` | 1 and 2, staining and cell walls | Each step acts on the wall, so a skipped or mistimed step gives a wrong color | |
-| Microbiology | `mic-lab` | 8, susceptibility testing | A zone or a clear tube means growth stopped; size alone does not rank drugs | |
+| Microbiology | `mic-lab` | 8, susceptibility testing | A zone or a clear tube means growth stopped; size alone does not rank drugs | Built and reviewed 2026-12-27: PASS |
 | Cell Biology | `membrane-potential-lab` | 9, membrane potential | The voltage sits near the equilibrium potential of whichever ion can cross | Built and reviewed 2026-12-27: PASS |
 | Cell Biology | `gel-lab` | 8, restriction maps and gels | Cut sites set the fragment lengths, and small fragments run farther | |
 | Cell Biology | `cell-cycle-lab` | 15, checkpoints | Cyclin builds up until it throws a switch, and checkpoints can hold the switch | Built and reviewed 2026-12-27: PASS |
