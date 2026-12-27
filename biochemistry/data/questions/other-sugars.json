@@ -1,0 +1,635 @@
+{
+ "stimuli": {
+  "other-sugars-s1": {
+   "kind": "quantitative",
+   "title": "Four cell lines and one sugar each",
+   "text": "Each cell line lacks one enzyme. It is given the sugar shown, and the compound that piles up is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Cells missing one enzyme (invented data for practice)",
+    "cols": [
+     "Line",
+     "Sugar given",
+     "What piles up"
+    ],
+    "rows": [
+     [
+      "1",
+      "Galactose",
+      "Galactose and galactitol"
+     ],
+     [
+      "2",
+      "Galactose",
+      "Galactose 1-phosphate"
+     ],
+     [
+      "3",
+      "Fructose",
+      "Fructose 1-phosphate"
+     ],
+     [
+      "4",
+      "Galactose",
+      "UDP-galactose"
+     ]
+    ]
+   }
+  },
+  "other-sugars-s2": {
+   "kind": "quantitative",
+   "title": "Rate test in liver slices",
+   "text": "Liver slices without oxygen are given glucose or fructose, with or without a drug that blocks PFK-1. The rate of lactate made is in µmol per gram each hour.",
+   "invented": true,
+   "table": {
+    "caption": "Lactate made (invented data for practice)",
+    "cols": [
+     "Sugar",
+     "No drug",
+     "Drug that blocks PFK-1"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "8.0",
+      "0.4"
+     ],
+     [
+      "Fructose",
+      "30.0",
+      "29.1"
+     ]
+    ]
+   }
+  },
+  "other-sugars-s3": {
+   "kind": "quantitative",
+   "title": "Two bacteria on sucrose",
+   "text": "Both species turn sucrose into lactate without oxygen. Species K splits sucrose with water, giving glucose and fructose. Species L splits it with phosphate, giving glucose 1-phosphate and fructose. In both, hexokinase acts on free glucose and free fructose.",
+   "invented": true,
+   "table": {
+    "caption": "First step (invented data for practice)",
+    "cols": [
+     "Species",
+     "Products of the first step"
+    ],
+    "rows": [
+     [
+      "K",
+      "glucose + fructose"
+     ],
+     [
+      "L",
+      "glucose 1-phosphate + fructose"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-other-sugars-1",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does fructose from fruit mostly join glycolysis in the liver?",
+   "options": [
+    "As glucose 6-phosphate",
+    "As fructose 6-phosphate",
+    "As pyruvate",
+    "As DHAP and GAP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fructokinase, aldolase B and triose kinase bring fructose in below PFK-1.",
+    "options": [
+     "That is the entry point for galactose.",
+     "That is what muscle can do with hexokinase. The liver mostly uses fructokinase.",
+     "It joins well before the end.",
+     "Right: fructose 1-phosphate is split, and both halves join as three carbon sugars."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-2",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme does line 2 lack?",
+   "stimulus": "other-sugars-s1",
+   "options": [
+    "Galactokinase",
+    "Lactase",
+    "Galactose 1-phosphate uridylyltransferase",
+    "UDP-galactose 4-epimerase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The compound just before the block piles up.",
+    "options": [
+     "Then no galactose 1-phosphate could form.",
+     "Lactase splits lactose. These cells were given free galactose.",
+     "Right: its substrate piles up. This is the enzyme missing in classic galactosemia.",
+     "Then UDP-galactose would pile up, as in line 4."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-3",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Galactitol is an alcohol made from galactose when galactose is high. Which of lines 2 and 3 should make some of it?",
+   "stimulus": "other-sugars-s1",
+   "options": [
+    "Line 2, because galactose backs up there too",
+    "Line 3, because fructose is a sugar with six carbons",
+    "Neither line, because galactokinase works in both of them",
+    "Both lines, because each of them holds too much sugar phosphate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A block raises compounds further back too. In people, galactitol in the lens draws in water and leads to cataracts.",
+    "options": [
+     "Right: with the next step blocked, galactose itself also rises.",
+     "It was given no galactose.",
+     "It works in line 2, but its product piles up and galactose rises behind it.",
+     "Line 3 has no galactose to turn into galactitol."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-4",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In line 3, ATP falls soon after fructose is given. What is the best explanation?",
+   "stimulus": "other-sugars-s1",
+   "options": [
+    "Fructose 1-phosphate blocks the ATP site of the kinases in the cell",
+    "Phosphate is tied up, so less ATP can be remade",
+    "Fructose uses more ATP than glucose to reach pyruvate",
+    "Aldolase B is a source of ATP in liver cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each fructose takes a phosphate from ATP and then goes nowhere. Free phosphate runs low, and GAPDH and ATP synthesis both need it.",
+    "options": [
+     "Its main effect is simpler: it holds phosphate that the cell needs.",
+     "Right: fructokinase spends ATP fast, and the phosphate does not come back.",
+     "Both cost 2 ATP. The trouble comes from the block.",
+     "Aldolase splits sugars and makes no ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-5",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Line 1 is given glucose in place of galactose. What do you expect?",
+   "stimulus": "other-sugars-s1",
+   "options": [
+    "Glucose piles up in the same way as galactose did",
+    "Galactitol piles up, since glucose turns into galactose",
+    "Glucose 1-phosphate piles up and stops growth",
+    "Glucose is used as it is in healthy cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why taking a sugar out of the diet can treat an inherited lack of the enzyme that uses it.",
+    "options": [
+     "Glucose uses hexokinase, which line 1 still has.",
+     "Free galactose is not made from glucose in this way.",
+     "Nothing blocks phosphoglucomutase here.",
+     "Right: galactokinase plays no part in using glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-6",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the lactate made from glucose is lost when the drug is added?",
+   "stimulus": "other-sugars-s2",
+   "why": {
+    "correct": "$\\frac{8.0 - 0.4}{8.0} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "pct",
+       "args": [
+        0.4,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the part that remains. The question asks for the part lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-7",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the drug barely change the use of fructose?",
+   "stimulus": "other-sugars-s2",
+   "options": [
+    "Fructose is taken up by a different transporter",
+    "Fructose joins glycolysis after the PFK-1 step",
+    "Fructose binds PFK-1 and pushes the drug off",
+    "Fructose is turned into lactate without glycolysis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A path that skips an enzyme is not touched by blocking it.",
+    "options": [
+     "The drug acts on PFK-1, not on transport.",
+     "Right: fructose 1-phosphate is split into three carbon sugars directly.",
+     "Fructose does not need PFK-1 in the liver at all.",
+     "It still uses the payoff phase."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-8",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this say about how the liver handles a large drink of fructose, compared with glucose?",
+   "stimulus": "other-sugars-s2",
+   "options": [
+    "Fructose use stops as soon as the cell has enough ATP",
+    "Fructose is used more slowly, since it needs extra enzymes",
+    "Fructose flows in fast, even when ATP is high",
+    "Fructose and glucose are used at the same pace"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The extra three carbon units are often built into fat, which is one reason a lot of fructose can raise blood fats.",
+    "options": [
+     "That control works through PFK-1, which fructose skips.",
+     "The table shows the opposite.",
+     "Right: it skips the main control point of glycolysis.",
+     "30.0 against 8.0 is nearly four times as fast."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-9",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net ATP for each sucrose in species K?",
+   "stimulus": "other-sugars-s3",
+   "why": {
+    "correct": "Two hexoses, each with 2 ATP spent and 4 made: $2 \\times 2 = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the yield for one hexose. Sucrose holds two."
+     },
+     {
+      "value": 8,
+      "why": "That is the ATP made. Take away the 4 spent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-10",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the net ATP for each sucrose in species L?",
+   "stimulus": "other-sugars-s3",
+   "why": {
+    "correct": "The glucose half arrives with its phosphate, so hexokinase is not needed for it. One ATP is saved: 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That counts an ATP for hexokinase on both halves. The glucose half already has a phosphate."
+     },
+     {
+      "value": 6,
+      "why": "The fructose half still needs hexokinase, so one ATP is saved, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-11",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme must species L use on glucose 1-phosphate before glycolysis can take it?",
+   "stimulus": "other-sugars-s3",
+   "options": [
+    "Phosphoglucomutase",
+    "Hexokinase",
+    "Phosphoglucose isomerase",
+    "Glucose 1-phosphatase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glucose 1-phosphate becomes glucose 6-phosphate, with no ATP spent.",
+    "options": [
+     "Right: it moves the phosphate from C1 to C6.",
+     "The sugar already carries a phosphate.",
+     "It works on glucose 6-phosphate, one step later.",
+     "Taking the phosphate off would waste it."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-12",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fructose is labeled at C6 and used by the liver. Where is the label in pyruvate?",
+   "options": [
+    "On the carboxylate carbon",
+    "On the methyl carbon",
+    "On the keto carbon",
+    "Nowhere, because C6 leaves as CO<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Aldolase B cuts between C3 and C4, as in glycolysis. The trace comes out the same as for glucose.",
+    "options": [
+     "That comes from C3 or C4 of the sugar.",
+     "Right: C6 is the end of glyceraldehyde that triose kinase puts a phosphate on, and that end becomes CH<sub>3</sub>.",
+     "That comes from C2 or C5.",
+     "No carbon is lost on the way to pyruvate."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-13",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Milk sugar is lactose. A cell splits 6.0 µmol of lactose with water and turns both halves into lactate. How much ATP does it gain (net)?",
+   "why": {
+    "correct": "Each lactose gives one glucose and one galactose, and each of those nets 2 ATP: $6.0 \\times 4 = 24$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Lactose holds two hexoses, not one."
+     },
+     {
+      "value": 48,
+      "why": "That is the ATP made. Take away the 24 spent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-14",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One tissue uses 5.0 µmol of mannose and 3.0 µmol of galactose, and turns both fully into pyruvate. Write the setup for the pyruvate made. Then give the number.",
+   "why": {
+    "correct": "Each hexose gives 2 pyruvate: $8.0 \\times 2 = 16$ µmol."
+   },
+   "setup": {
+    "answer": "(5.0 + 3.0) * 2",
+    "mistakes": [
+     {
+      "expr": "5.0 + 3.0 * 2",
+      "why": "Both sugars give 2 pyruvate each. Put brackets around the sum."
+     },
+     {
+      "expr": "(5.0 - 3.0) * 2",
+      "why": "Add the two sugars together."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         5,
+         3
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "µmol",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-other-sugars-15",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A muscle cell and a liver cell each take up one fructose. Complete the statement.",
+   "why": {
+    "correct": "The first enzyme decides which carbon gets the phosphate, and that decides where the sugar joins."
+   },
+   "specific": {
+    "frame": "Muscle uses ___ to make ___. Liver uses fructokinase to make fructose 1-phosphate, which ___ the PFK-1 step.",
+    "slots": {
+     "a": {
+      "label": "Muscle enzyme",
+      "options": [
+       "hexokinase",
+       "galactokinase",
+       "aldolase B"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That enzyme works on galactose.",
+       "2": "Aldolase splits a sugar phosphate. It adds no phosphate."
+      }
+     },
+     "b": {
+      "label": "Muscle product",
+      "options": [
+       "fructose 6-phosphate",
+       "fructose 1-phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what fructokinase makes in the liver."
+      }
+     },
+     "c": {
+      "label": "Liver path",
+      "options": [
+       "skips",
+       "uses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its two halves join glycolysis below that step."
+      }
+     }
+    },
+    "model": "Muscle uses hexokinase to make fructose 6-phosphate. Liver uses fructokinase to make fructose 1-phosphate, which skips the PFK-1 step."
+   }
+  },
+  {
+   "id": "bch-other-sugars-16",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The route for galactose uses UDP-glucose but does not run out of it. Why?",
+   "options": [
+    "Glucose 1-phosphate is made into UDP-glucose each time the route runs",
+    "A tiny amount is used, because UDP-glucose is an enzyme",
+    "UTP is spent to replace each one that is used up",
+    "The epimerase turns UDP-galactose back into UDP-glucose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Galactose goes on as UDP-galactose, is flipped at C4, and is then a new UDP-glucose.",
+    "options": [
+     "That can happen in cells, but the route does not depend on it.",
+     "UDP-glucose is a sugar joined to a nucleotide.",
+     "No UTP is needed when the route runs in a steady way.",
+     "Right: what the transferase uses, the epimerase gives back."
+    ]
+   }
+  },
+  {
+   "id": "bch-other-sugars-17",
+   "unit": "glucose-metabolism",
+   "topic": "other-sugars",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has lactose intolerance: the gut makes too little lactase. Which statements are right? Select all that apply.",
+   "options": [
+    "Galactose 1-phosphate builds up in the blood and liver",
+    "Undigested lactose reaches the colon, where bacteria make gas from it",
+    "Free galactose in food would cause the same trouble",
+    "Newborns are screened for it because it is dangerous in the first week"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One is a problem of digestion in the gut. The other is a problem inside cells.",
+    "options": [
+     "Not right: that happens in classic galactosemia.",
+     "Right: that causes bloating and loose stools.",
+     "Not right: galactose needs no lactase, and the enzymes that use it are fine.",
+     "Not right: that is classic galactosemia. Too little lactase usually appears after early childhood."
+    ]
+   }
+  }
+ ]
+}

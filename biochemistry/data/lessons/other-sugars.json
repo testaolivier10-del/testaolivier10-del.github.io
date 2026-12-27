@@ -1,0 +1,72 @@
+{
+ "topic": "other-sugars",
+ "hook": "A baby drinks milk, and half of its sugar is galactose, a molecule that glycolysis cannot use as it stands. Flipping one OH group fixes that. When one enzyme on the way is missing, milk becomes dangerous within days.",
+ "prereq": [
+  {
+   "q": "Which step commits a sugar to glycolysis and is the main point of control?",
+   "options": [
+    "PFK-1",
+    "Aldolase",
+    "Triose phosphate isomerase"
+   ],
+   "correct": 0,
+   "why": "Sugars that join below it escape that control.",
+   "review": "glycolysis-preparatory"
+  },
+  {
+   "q": "Which two sugars make up lactose?",
+   "options": [
+    "Glucose and galactose",
+    "Glucose and fructose",
+    "Two glucose"
+   ],
+   "correct": 0,
+   "why": "Lactase splits the bond between them.",
+   "review": "disaccharides"
+  }
+ ],
+ "figure": {
+  "figure": "other-sugars-entry",
+  "caption": "Orange paths bring other sugars in. Liver fructose joins below PFK-1."
+ },
+ "chain": [
+  {
+   "cause": "Every sugar first gains a phosphate",
+   "effect": "it is trapped in the cell and ready to react"
+  },
+  {
+   "cause": "Mannose becomes fructose 6-phosphate, and galactose becomes glucose 6-phosphate",
+   "effect": "both then pass PFK-1"
+  },
+  {
+   "cause": "In the liver, fructose 1-phosphate is split at once",
+   "effect": "its halves join below PFK-1"
+  },
+  {
+   "cause": "If an enzyme on the way is missing",
+   "effect": "the compound before it piles up and does harm"
+  }
+ ],
+ "ideas": [
+  "<b>Galactose:</b> galactokinase, then galactose 1-phosphate uridylyltransferase, then phosphoglucomutase. The epimerase restores UDP-glucose.",
+  "<b>Fructose in liver:</b> fructokinase, aldolase B, triose kinase.",
+  "<b>Fructose in muscle:</b> hexokinase makes fructose 6-phosphate.",
+  "<b>Mannose:</b> hexokinase, then phosphomannose isomerase, gives fructose 6-phosphate.",
+  "<b>Yield:</b> each of these hexoses gives 2 net ATP, the same as glucose."
+ ],
+ "misconception": {
+  "wrong": "Lactose intolerance and galactosemia are the same problem.",
+  "right": "Lactose intolerance is too little lactase in the gut. Galactosemia is a missing enzyme inside cells, and the classic form is dangerous to a newborn."
+ },
+ "check": [
+  "bch-other-sugars-1",
+  "bch-other-sugars-2",
+  "bch-other-sugars-4",
+  "bch-other-sugars-6",
+  "bch-other-sugars-7",
+  "bch-other-sugars-9",
+  "bch-other-sugars-10",
+  "bch-other-sugars-12"
+ ],
+ "summary": "Other sugars become glycolytic compounds in a few steps. Galactose is flipped at C4 while joined to UDP and joins as glucose 6-phosphate. Mannose joins as fructose 6-phosphate. Liver fructose is split as fructose 1-phosphate and joins below PFK-1, out of reach of the main control."
+}

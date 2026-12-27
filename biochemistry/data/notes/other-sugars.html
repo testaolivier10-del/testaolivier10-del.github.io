@@ -1,0 +1,56 @@
+<p>A glass of milk and a ripe pear bring in as much galactose and fructose as glucose. There is no separate pathway for burning each sugar. Each one is changed in a few steps into something glycolysis already uses. So for each sugar, ask two things: which enzymes, and where does it join?</p>
+
+<h2>The map</h2>
+<figure id="fig-entry" data-fig="other-sugars-entry"><figcaption>All these sugars end as pyruvate. The question that matters is whether they pass PFK-1.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Sugar</th><th>Enzymes, in order</th><th>Joins as</th><th>Passes PFK-1?</th></tr></thead>
+<tbody>
+<tr><th>Mannose</th><td>Hexokinase, phosphomannose isomerase</td><td>Fructose 6-phosphate</td><td>Yes</td></tr>
+<tr><th>Galactose</th><td>Galactokinase, uridylyltransferase, phosphoglucomutase</td><td>Glucose 6-phosphate</td><td>Yes</td></tr>
+<tr><th>Fructose in muscle</th><td>Hexokinase</td><td>Fructose 6-phosphate</td><td>Yes</td></tr>
+<tr><th>Fructose in liver</th><td>Fructokinase, aldolase B, triose kinase</td><td>DHAP and GAP</td><td>No</td></tr>
+</tbody>
+</table>
+<p>Sugars that come in pairs are split first, by enzymes on the surface of the small intestine. Lactase splits lactose into glucose and galactose. Sucrase splits sucrose into glucose and fructose.</p>
+
+<h2>Fructose in the liver</h2>
+<p><b>Fructokinase</b> puts a phosphate on C1, not C6. <b>Aldolase B</b> then cuts fructose 1-phosphate between C3 and C4. One half is DHAP. The other is plain glyceraldehyde, and triose kinase spends a second ATP to make it GAP.</p>
+<p>These three enzymes are found together in the liver, the kidney and the lining of the small intestine. That is why these organs take most of the fructose from a meal before it reaches the rest of the body.</p>
+<p>The cost is 2 ATP, the same as for glucose. What differs is control. PFK-1 slows down when the cell has plenty of ATP. Fructose goes around it, so a large dose floods the liver with three carbon units, and much of the extra is built into fat.</p>
+<div class="worked">
+<p><b>Worked problem: count the ATP for fructose in the liver.</b></p>
+<p><b>1. Spent.</b> Fructokinase 1, triose kinase 1: total 2.</p>
+<p><b>2. Units that reach the payoff phase.</b> DHAP becomes GAP, and glyceraldehyde becomes GAP: 2.</p>
+<p><b>3. Made.</b> 2 units × 2 ATP = 4.</p>
+<p><b>4. Net.</b> 4 − 2 = 2 ATP, and 2 NADH, as for glucose.</p>
+</div>
+
+<h2>Galactose: flip one group</h2>
+<figure id="fig-galactose" data-fig="other-sugars-galactose"><figcaption>Galactose is an epimer of glucose. It takes four enzymes to turn one into the other.</figcaption></figure>
+<p>The cell flips C4 while the sugar is joined to a nucleotide. This is the <b>Leloir pathway</b>:</p>
+<ol>
+<li><b>Galactokinase</b>: galactose + ATP → galactose 1-phosphate + ADP.</li>
+<li><b>Galactose 1-phosphate uridylyltransferase</b>: galactose 1-phosphate + UDP-glucose → UDP-galactose + glucose 1-phosphate.</li>
+<li><b>UDP-galactose 4-epimerase</b>: UDP-galactose ⇌ UDP-glucose. It uses a bound NAD<sup>+</sup> to take the electrons from C4 and put them back on the other face.</li>
+<li><b>Phosphoglucomutase</b>: glucose 1-phosphate ⇌ glucose 6-phosphate.</li>
+</ol>
+<p><b>UDP-glucose</b> is glucose joined through C1 to UDP. Step 2 uses one and step 3 gives one back, so a small amount can serve many galactose molecules. Add the steps up and only this remains: galactose + ATP → glucose 6-phosphate + ADP.</p>
+<div class="worked">
+<p><b>Worked problem: find the block.</b> After milk, a newborn's red cells hold a lot of galactose 1-phosphate and very little UDP-galactose made from it. Which step is blocked, and what else should rise?</p>
+<p><b>1. What works?</b> Galactose 1-phosphate is there, so galactokinase works.</p>
+<p><b>2. What does not?</b> The step that uses it: the uridylyltransferase.</p>
+<p><b>3. What backs up?</b> Galactose itself, and galactitol made from it.</p>
+<p><b>4. What to do?</b> Take out the source: feed without lactose or galactose.</p>
+</div>
+
+<h2>When an enzyme is missing</h2>
+<p><b>Classic galactosemia</b> is a lack of the uridylyltransferase. It affects about 1 in 30,000 to 60,000 newborns. Milk feeding leads to vomiting, jaundice and liver damage within days, so many countries test newborns for it. Treatment starts at once with a feed free of galactose. It saves lives, though some people still have trouble with speech or learning later. A lack of galactokinase is milder and mainly causes cataracts.</p>
+<p><b>Hereditary fructose intolerance</b> is a lack of aldolase B. Trouble starts with the first fruit, juice or table sugar. Fructose 1-phosphate piles up, holds on to phosphate and slows the liver's ATP supply and its output of glucose, so blood glucose can fall sharply. People stay well by avoiding fructose, sucrose and sorbitol. A lack of fructokinase, one step earlier, is harmless: fructose is not trapped and simply leaves in the urine.</p>
+<p>The pattern is worth keeping. A block <i>after</i> the first phosphate is worse than a block before it, because the sugar is trapped and takes phosphate with it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up fructose 1-phosphate and fructose 6-phosphate.</b> The first is made by fructokinase and skips PFK-1. The second is made by hexokinase and does not.</li>
+<li><b>Calling lactose intolerance galactosemia.</b> One is in the gut, the other inside cells.</li>
+<li><b>Charging extra ATP for UDP-glucose.</b> It is remade, so it costs nothing here.</li>
+</ul>
