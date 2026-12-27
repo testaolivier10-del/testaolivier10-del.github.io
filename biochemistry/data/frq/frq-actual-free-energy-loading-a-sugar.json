@@ -52,68 +52,82 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Suppose the cell used P<sub>i</sub> and no ATP. What is the highest L-P it could reach at equilibrium with the L and P<sub>i</sub> in the table? Give the answer in nM.",
+   "prompt": "The cell also has a phosphatase, an enzyme that can catalyze L + P<sub>i</sub> ⇌ L-P without ATP. Find the actual Δ<i>G</i> of L + P<sub>i</sub> → L-P at the concentrations in the table. Which way would the phosphatase run it?",
    "rubric": [
     {
-     "point": "<i>K</i>′<sub>eq</sub> = e<sup>−16.0/2.58</sup> = 2.0 × 10<sup>−3</sup> per M.",
+     "point": "Uses M and puts both reactants below the line: <i>Q</i> = 2.0 × 10<sup>−3</sup>/[(5.0 × 10<sup>−4</sup>)(4.0 × 10<sup>−3</sup>)] = 1000 per M.",
      "accept": [
-      "0.0020"
+      "1.0 × 10^3"
      ]
     },
     {
-     "point": "Uses M: L-P = <i>K</i>′<sub>eq</sub> × [L][P<sub>i</sub>].",
+     "point": "Δ<i>G</i> = +16.0 + 2.58 ln(1000) = +33.8 kJ/mol.",
      "accept": [
-      "5.0 × 10−4 M times 4.0 × 10−3 M"
+      "about +34"
      ]
     },
     {
-     "point": "About 4 nM.",
+     "point": "The value is positive, so the phosphatase would run in reverse and split L-P into L and P<sub>i</sub>.",
      "accept": [
-      "4.0 × 10−9 M"
+      "it would hydrolyze L-P"
      ]
     }
    ],
-   "sample": "$K'_{eq} = e^{-16.0/2.58} = 2.0 \\times 10^{-3}$ per M. Then $[LP] = (2.0 \\times 10^{-3})(5.0 \\times 10^{-4})(4.0 \\times 10^{-3}) = 4.0 \\times 10^{-9}$ M, or 4 nM. The cell has 2.0 mM, so it cannot use this reaction.",
+   "sample": "$Q = \\frac{2.0 \\times 10^{-3}}{(5.0 \\times 10^{-4})(4.0 \\times 10^{-3})} = 1000$ per M. $\\Delta G = 16.0 + 2.58 \\ln(1000) = 16.0 + 17.8 = +33.8$ kJ/mol. That is far uphill, so the phosphatase would split L-P and could not make it.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "mul",
+      "fn": "dG",
       "args": [
-       1000000000.0,
+       16,
        {
-        "fn": "keq",
+        "fn": "div",
         "args": [
-         16,
-         310.15
+         0.002,
+         {
+          "fn": "mul",
+          "args": [
+           0.0005,
+           0.004
+          ]
+         }
         ]
        },
-       0.0005,
-       0.004
+       310.15
       ]
      },
      "prob": false,
-     "unit": "nM",
+     "unit": "kJ/mol",
      "askUnit": false,
-     "tol": 0.15,
+     "tol": 0.3,
      "mistakes": [
       {
+       "value": 16,
+       "why": "That is the standard value. Add RT ln Q."
+      },
+      {
        "from": {
-        "fn": "mul",
+        "fn": "dG",
         "args": [
-         1000000000.0,
+         16,
          {
-          "fn": "keq",
+          "fn": "div",
           "args": [
-           -16,
-           310.15
+           {
+            "fn": "mul",
+            "args": [
+             0.0005,
+             0.004
+            ]
+           },
+           0.002
           ]
          },
-         0.0005,
-         0.004
+         310.15
         ]
        },
-       "why": "The standard value is positive, so the constant is below 1."
+       "why": "The ratio is upside down. The product, L-P, goes on top."
       }
      ]
     }

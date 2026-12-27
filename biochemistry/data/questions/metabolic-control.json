@@ -68,7 +68,7 @@
   "metabolic-control-s3": {
    "kind": "quantitative",
    "title": "Two enzymes that work against each other",
-   "text": "One enzyme turns F into G. Another, by a different reaction, turns G back into F. Each round trip costs one ATP. A signal acts on both enzymes at once.",
+   "text": "One enzyme turns F into G. Another, by a different reaction, turns G back into F. Each round trip costs one ATP. Signals A and L each act on both enzymes at once.",
    "invented": true,
    "table": {
     "caption": "A pair of opposite reactions (invented data for practice)",
@@ -80,13 +80,18 @@
     "rows": [
      [
       "At rest",
-      "105",
-      "100"
+      "64",
+      "60"
      ],
      [
-      "With the signal",
-      "126",
-      "80"
+      "With signal A",
+      "72",
+      "44"
+     ],
+     [
+      "With signal L",
+      "50",
+      "74"
      ]
     ]
    }
@@ -364,10 +369,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor does the signal raise the net flow from F to G?",
+   "q": "By what factor does signal A raise the net flow from F to G?",
    "stimulus": "metabolic-control-s3",
    "why": {
-    "correct": "Net flow is the difference: $105 - 100 = 5$ at rest and $126 - 80 = 46$ with the signal. $\\frac{46}{5} = 9.2$ times, from changes of only 20% in each enzyme."
+    "correct": "Net flow is the difference: $64 - 60 = 4$ at rest and $72 - 44 = 28$ with signal A. $\\frac{28}{4} = 7$ times, although neither enzyme changes by more than about a quarter."
    },
    "numeric": {
     "from": {
@@ -376,15 +381,15 @@
       {
        "fn": "sub",
        "args": [
-        126,
-        80
+        72,
+        44
        ]
       },
       {
        "fn": "sub",
        "args": [
-        105,
-        100
+        64,
+        60
        ]
       }
      ]
@@ -393,12 +398,12 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 1.2,
+      "value": 1.125,
       "why": "That is the change in one enzyme. The net flow is the difference between the two."
      },
      {
-      "value": 46,
-      "why": "That is the net flow with the signal. Divide by the 5 at rest."
+      "value": 28,
+      "why": "That is the net flow with signal A. Divide by the 4 at rest."
      }
     ]
    }
@@ -411,28 +416,28 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many units of ATP per minute does the cycle cost at rest?",
+   "q": "With signal L, how many units of ATP per minute does the cycle cost?",
    "stimulus": "metabolic-control-s3",
    "why": {
-    "correct": "Each unit that goes back and forth costs one ATP. At rest 100 units per min make the full round trip."
+    "correct": "Each unit that goes back and forth costs one ATP. With signal L, 50 units per min go from F to G and come back. The other 24 units per min are net flow from G to F, so the signal has turned the direction around."
    },
    "numeric": {
     "from": {
      "fn": "min",
      "args": [
-      105,
-      100
+      50,
+      74
      ]
     },
     "prob": false,
     "tol": 1,
     "mistakes": [
      {
-      "value": 5,
-      "why": "That is the net flow. The cost comes from the material that goes around."
+      "value": 24,
+      "why": "That is the net flow, from G to F. The cost comes from the material that goes around."
      },
      {
-      "value": 205,
+      "value": 124,
       "why": "A round trip needs both reactions, so count it once."
      }
     ]
@@ -446,22 +451,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Suppose that the reverse enzyme did not exist, and the signal raised the forward enzyme by 20% from 5 units per min. What would the net flow be?",
+   "q": "Suppose that the reverse enzyme did not exist, and F → G ran at 4.0 units per min at rest. Signal A changes this enzyme by the same factor as in the table. What would the net flow be?",
    "stimulus": "metabolic-control-s3",
    "options": [
-    "6 units per min",
-    "46 units per min",
-    "26 units per min",
-    "1 unit per min"
+    "4.5 units per min",
+    "28 units per min",
+    "12 units per min",
+    "0.5 units per min"
    ],
    "correct": 0,
    "why": {
-    "correct": "The cycle buys sensitivity and pays for it with ATP.",
+    "correct": "The factor is $\\frac{72}{64} = 1.125$, and $4.0 \\times 1.125 = 4.5$. With the cycle, the same signal takes the net flow from 4 to 28. The cycle buys sensitivity and pays for it with ATP.",
     "options": [
-     "Right: with one enzyme, a 20% change in activity is a 20% change in flow.",
+     "Right: with one enzyme, a 12.5% change in activity is a 12.5% change in flow.",
      "That needs both enzymes and a large flow in each direction.",
-     "The 20% is taken of 5, not of 105.",
-     "That is the size of the increase. Add it to the 5."
+     "The rise of 8 belongs to a flow of 64. Here the flow is 4.0, so use the factor.",
+     "That is the size of the increase. Add it to the 4.0."
     ]
    }
   },

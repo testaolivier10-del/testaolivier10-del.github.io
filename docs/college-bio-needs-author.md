@@ -9,3 +9,4 @@
 - Microbiology, `vaccines`, `skin-eye-infections`, `blood-lymph-infections`: measles, Ebola and polio figures are from December 2026 or earlier; refresh them before launch.
 - Microbiology, `urinary-reproductive-infections`: CDC still listed ceftriaxone alone on 2026-12-27; check for new gonorrhea guidance on gepotidacin and zoliflodacin before launch.
 - Microbiology, `digestive-infections`: CDC's clinical page on Shiga toxin E. coli did not open for the reviewer; confirm the row and the antibiotic advice there.
+- Biochemistry, atp-coupling: PPi hydrolysis is −19.2 kJ/mol in the course. It goes with −45.6 for ATP to AMP (the pair used by one common textbook), but no page that opened prints it; other tables pair −32.2 with −32.6. Compare it with the assigned textbook.
