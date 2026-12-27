@@ -22,11 +22,11 @@ All 7 topics written, plus 2 written problems: `frq-vaccines-ferry-island` (10 p
 - MMR and autism: Hviid 2019, 657,461 children (PubMed abstract). mRNA influenza vaccine: approved August 2026 (Managed Healthcare Executive, Aug 6).
 - Vaccine kinds, maternal IgG: CDC Pink Book chapter 1. Antibody classes: Kaiser, LibreTexts.
 - Penicillin allergy 10% and under 1%: CDC fact sheet. HIV 41.0 million, 78% treated: WHO, July 2026. HIV test steps: CDC MMWR 62(24) and the 2014 update (title and date only).
-- Rh: UCSF protocol (28 weeks, after birth).
+- Rh: UCSF protocol (28 weeks, after birth). Measles and immune memory (11% to 73%): Harvard Gazette on Mina 2019. Panum: Hektoen International.
 
 ## Not opened; from general knowledge or search result titles
-Mina 2019 (11% to 73%), Panum 1846 (65 years), IgG half-life of 21 days, plasma cell output, CD4 below 200 for AIDS, epinephrine first,
-the mechanisms of the named autoimmune and immunodeficiency diseases, and smallpox 1980. All standard; a reviewer should confirm the first two.
+IgG half-life of 21 days, plasma cell output, CD4 below 200 for AIDS, epinephrine first,
+the mechanisms of the named autoimmune and immunodeficiency diseases, and smallpox 1980. All standard.
 
 ## Open points
 - Dated figures in `vaccines` (US cases, coverage, elimination status, mRNA influenza) need a yearly refresh.
