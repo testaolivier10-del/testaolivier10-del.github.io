@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "crispr-knockouts-s1": {
+   "kind": "quantitative",
+   "title": "Designing a cut",
+   "text": "Part of a gene is shown with its PAM sites underlined in the text below. The common Cas9 needs the sequence NGG right after the 20 nucleotides that the guide pairs with, and it cuts about 3 bp from the PAM.",
+   "invented": true,
+   "table": {
+    "caption": "Five guides tested on the same gene (invented data for practice)",
+    "cols": [
+     "Candidate guide",
+     "Sequence next to it on the 3′ side",
+     "Cuts in the test?"
+    ],
+    "rows": [
+     [
+      "g1",
+      "TGG",
+      "Yes"
+     ],
+     [
+      "g2",
+      "AGG",
+      "Yes"
+     ],
+     [
+      "g3",
+      "TGA",
+      "No"
+     ],
+     [
+      "g4",
+      "CGG, but 6 bp farther away",
+      "No"
+     ],
+     [
+      "g5",
+      "GGG, with 3 mismatches to the target",
+      "Weak"
+     ]
+    ]
+   }
+  },
+  "crispr-knockouts-s2": {
+   "kind": "quantitative",
+   "title": "Is the phenotype from this gene?",
+   "text": "A cell line was treated with CRISPR to destroy gene N. Several lines were then compared for how fast they move.",
+   "invented": true,
+   "table": {
+    "caption": "Protein and movement in six lines (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Protein N on a blot",
+     "Speed of movement (% of normal)"
+    ],
+    "rows": [
+     [
+      "Parent cells",
+      "Present",
+      "100"
+     ],
+     [
+      "Knockout 1",
+      "None",
+      "38"
+     ],
+     [
+      "Knockout 2",
+      "None",
+      "41"
+     ],
+     [
+      "Knockout 3",
+      "None",
+      "95"
+     ],
+     [
+      "Knockout 1 with gene N added back",
+      "Present",
+      "97"
+     ],
+     [
+      "Parent cells with gene N added",
+      "Present",
+      "103"
+     ]
+    ]
+   }
+  },
+  "crispr-knockouts-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to lower one protein",
+   "text": "A protein is lowered in three ways in the same cell type. Each was measured 3 days after the treatment.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to take a protein out of action (invented data for practice)",
+    "cols": [
+     "Method",
+     "Protein left (%)",
+     "Gene changed?",
+     "Cells still affected after 3 weeks?"
+    ],
+    "rows": [
+     [
+      "siRNA",
+      "12",
+      "No",
+      "No"
+     ],
+     [
+      "CRISPR knockout",
+      "0",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "A drug that blocks the protein",
+      "100",
+      "No",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-crispr-knockouts-1",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What leads Cas9 to its target?",
+   "options": [
+    "An antibody against the DNA sequence",
+    "A protein with a DNA-binding domain",
+    "A short RNA that pairs with the DNA",
+    "A methyl group on the target"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change the guide, and the same Cas9 goes somewhere else.",
+    "options": [
+     "Antibodies hold proteins, and they are not used here.",
+     "In this system the protein does not read the sequence.",
+     "Right: about 20 nucleotides of the guide RNA pair with one strand.",
+     "Methyl marks are not what Cas9 reads."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-2",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does g3 fail?",
+   "stimulus": "crispr-knockouts-s1",
+   "options": [
+    "Its guide is too short",
+    "Its neighbor sequence is not NGG",
+    "It pairs with the wrong strand",
+    "It has mismatches to the target"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No PAM, no cut, however well the guide pairs.",
+    "options": [
+     "All five guides pair with 20 nucleotides.",
+     "Right: TGA has no GG after the first base, so Cas9 does not stay.",
+     "A guide may pair with either strand, as long as a PAM follows.",
+     "That describes g5."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-3",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does g4 show?",
+   "stimulus": "crispr-knockouts-s1",
+   "options": [
+    "The PAM has to sit right next to the guide sequence",
+    "CGG is not a usable PAM",
+    "The guide must be longer when the PAM is far away",
+    "Cas9 cuts only in genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The PAM is the handle that Cas9 grips before it checks the pairing.",
+    "options": [
+     "Right: it must follow the 20 nucleotides at once. Six bases away is too far.",
+     "In NGG, the N can be any base, so CGG works when it is in the right place.",
+     "Length is not the problem here. Position is.",
+     "Cas9 cuts wherever a guide and a PAM fit, inside genes or not."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-4",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "g5 cuts weakly at its target and is reported to cut two other places in the genome. What is the best fix?",
+   "stimulus": "crispr-knockouts-s1",
+   "options": [
+    "Use more Cas9 and more guide",
+    "Use a longer version of g5",
+    "Cut with g5 and then repair the other places",
+    "Choose a guide with a perfect match and a unique sequence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fewer mismatches at the target usually means fewer places elsewhere that match well enough.",
+    "options": [
+     "More of both usually makes the unwanted cuts worse.",
+     "Guides longer than about 20 nucleotides do not help much, and the mismatches stay.",
+     "You would have to find them all first, which is the harder problem.",
+     "Right: mismatches are what let it act elsewhere, so start from a better guide."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-5",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A guide pairs with 20 nucleotides and needs NGG after them. Treating the genome as random, how many times would one such 22-base pattern appear by chance in 3.1 × 10<sup>9</sup> bp? Count one strand only.",
+   "stimulus": "crispr-knockouts-s1",
+   "why": {
+    "correct": "The 20 nucleotides give $4^{20}$ and the GG gives $4^2 = 16$, so the pattern comes once in $1.8 \\times 10^{13}$ bp: $\\frac{3.1 \\times 10^9}{1.8 \\times 10^{13}} = 1.8 \\times 10^{-4}$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3100000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          4,
+          20
+         ]
+        },
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3100000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          4,
+          22
+         ]
+        }
+       ]
+      },
+      "why": "The N of NGG can be any base, so only 22 of the positions are fixed. The N is free."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3100000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          4,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "The GG must match too, which divides by another 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-6",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two lines that were made the same way and move alike tell you?",
+   "stimulus": "crispr-knockouts-s2",
+   "options": [
+    "That gene N is on two chromosomes",
+    "That the cells were counted correctly",
+    "That the slow movement is not a one-line accident",
+    "That the guide cut no other place in the genome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several independent lines are the first check. The same guide was used, so the check is not complete.",
+    "options": [
+     "Both copies were destroyed in each line, which is why no protein is left.",
+     "The counting does not depend on these lines.",
+     "Right: independent lines that agree make an accidental extra change unlikely.",
+     "Two lines made with the same guide could share the same off-target cut."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-7",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Knockout 3 has no protein N and moves normally. What is the most useful next step?",
+   "stimulus": "crispr-knockouts-s2",
+   "options": [
+    "Discard it as a failed line",
+    "Look for other changes in its genome",
+    "Treat it with the same guide again",
+    "Conclude that gene N has no effect on movement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One line that disagrees is a clue, not a nuisance.",
+    "options": [
+     "It has no protein N, so it is a knockout. Something else about it differs.",
+     "Right: an extra change that makes up for the loss, or a different cut, would explain it.",
+     "Gene N is already destroyed in it.",
+     "Two other lines without protein N move at about 40%."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-8",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row is the strongest evidence that the loss of gene N caused the slow movement?",
+   "stimulus": "crispr-knockouts-s2",
+   "options": [
+    "Parent cells at 100%",
+    "Knockout 2 at 41%",
+    "Parent cells with gene N added, at 103%",
+    "Knockout 1 with gene N added back, at 97%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Remove, then restore. A rescue closes the circle.",
+    "options": [
+     "It is the reference, not the evidence.",
+     "It repeats the result and leaves the cause open.",
+     "A useful control: adding the gene by itself changes nothing.",
+     "Right: put the product back and the cells recover. That is the rescue."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-9",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much of the normal speed did knockout 1 recover in the rescue, in percentage points?",
+   "stimulus": "crispr-knockouts-s2",
+   "why": {
+    "correct": "From 38% to 97%: a gain of 59 percentage points, almost all of the 62 that were lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      97,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        97
+       ]
+      },
+      "why": "That is what is still missing. The question asks for the gain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-10",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the drug leave the protein at 100%?",
+   "stimulus": "crispr-knockouts-s3",
+   "options": [
+    "It blocks the protein and does not remove it",
+    "It works on the gene instead",
+    "A blocked protein is invisible on a blot",
+    "The drug raises the amount to balance the block"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Amount and activity are different measurements. Choose the one that fits your question.",
+    "options": [
+     "Right: the blot still finds it. Its activity is what changed.",
+     "Then the protein level would fall.",
+     "An antibody holds the protein whether or not a drug sits in it.",
+     "Nothing here shows a rise."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-11",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protein is needed for cells to survive. Which method is the best way to study what it does?",
+   "stimulus": "crispr-knockouts-s3",
+   "options": [
+    "A knockout made in the whole animal",
+    "A knockdown that leaves some protein",
+    "A drug given for three weeks",
+    "Nothing can be learned about such a protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A conditional knockout does the same thing in an animal: let it grow up, then remove the gene in one tissue.",
+    "options": [
+     "The cells die, and you learn little about the job of the protein.",
+     "Right: lowering it part way often shows the job without killing the cells.",
+     "It would act like a long knockout and kill the cells as well.",
+     "A conditional knockout or a knockdown both work here."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-12",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the effects of the siRNA fade in three weeks?",
+   "stimulus": "crispr-knockouts-s3",
+   "options": [
+    "The protein becomes resistant to it",
+    "The gene was destroyed and then repaired",
+    "The cells stop making the mRNA",
+    "The siRNA is diluted as the cells divide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A knockout lasts because the change is in the DNA that is copied at every division.",
+    "options": [
+     "The siRNA acts on mRNA, and the protein sequence plays no part.",
+     "The table says that the gene was not changed.",
+     "They keep making it. That is why the protein comes back.",
+     "Right: no new siRNA is made, so each division leaves less in each cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-13",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of what happens after Cas9 cuts.",
+   "why": {
+    "correct": "A shifted frame soon runs into a stop codon, and the protein ends early."
+   },
+   "specific": {
+    "frame": "Cas9 makes a ___ in the DNA. The cell often joins the ends back together and ___. Inside a coding region, that usually ___.",
+    "slots": {
+     "a": {
+      "label": "The damage",
+      "options": [
+       "break in both strands",
+       "break in one strand",
+       "gap of 20 nucleotides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cas9 has two cutting parts, one for each strand.",
+       "2": "The guide pairs with 20 nucleotides. The cut is a clean break."
+      }
+     },
+     "b": {
+      "label": "Repair",
+      "options": [
+       "loses or gains a few bases",
+       "restores the sequence exactly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The quick repair pathway is not exact. That is what makes the method work."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "shifts the reading frame",
+       "changes one amino acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A few bases added or lost shift everything after them."
+      }
+     }
+    },
+    "model": "Cas9 makes a break in both strands. The cell often joins the ends back together and loses or gains a few bases. Inside a coding region, that usually shifts the reading frame."
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-14",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Repair after a cut adds or removes a random number of bases. If any change that is not a multiple of 3 shifts the frame, what share of changes shift it? Assume that the numbers 1 through 9 are equally likely.",
+   "why": {
+    "correct": "Of 1 through 9, three are multiples of 3. The other six shift the frame: $\\frac{6}{9} = \\frac{2}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      9
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        9
+       ]
+      },
+      "why": "That is the share that keeps the frame."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-15",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A guide was used in cells, and a protein disappeared. Which results would strengthen the claim that the right gene was hit? Select all that apply.",
+   "options": [
+    "Sequencing the target site shows a few bases missing",
+    "The cells grow more slowly than the parent line",
+    "A second guide against the same gene gives the same result",
+    "A western blot with another antibody shows the same loss"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Check the DNA at the target, and repeat with a different guide.",
+    "options": [
+     "Right: it shows the change in the DNA where it was meant to be.",
+     "Not right: that is the result you want to explain, not evidence about the gene.",
+     "Right: two guides with different sequences are unlikely to share an off-target site.",
+     "Not right: that confirms the loss of the protein and not which cut caused it."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-16",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a mouse, a gene is needed before birth, so the usual knockout dies. How can you still find out what the gene does in the adult liver? Select all that apply.",
+   "options": [
+    "Give the adult mouse an siRNA against the gene once",
+    "Use a conditional knockout, switched on in the liver of an adult",
+    "Knock out the gene at the one-cell stage",
+    "Study a cell line instead and report it as a result in liver"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Conditional knockouts separate \"needed to build\" from \"needed to run\".",
+    "options": [
+     "Not right: one dose fades and never reaches every cell.",
+     "Right: the mouse grows up normally, and the gene is lost only there and then.",
+     "Not right: that is the knockout that dies.",
+     "Not right: a cell line is a different system, and the claim would be about the mouse."
+    ]
+   }
+  },
+  {
+   "id": "cel-crispr-knockouts-17",
+   "unit": "molecular-techniques",
+   "topic": "crispr-knockouts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the CRISPR system come from?",
+   "options": [
+    "A virus that infects bacteria",
+    "Bacteria, which use it against viruses",
+    "Yeast, where it repairs broken chromosomes",
+    "Human cells, where it protects the genome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nearly every tool in this chapter was borrowed from a microbe.",
+    "options": [
+     "Viruses are the target of the system, not its source.",
+     "Right: pieces of viral DNA are kept as a record and used as guides.",
+     "Yeast has repair pathways, and the system comes from bacteria.",
+     "Human cells have no such system."
+    ]
+   }
+  }
+ ]
+}

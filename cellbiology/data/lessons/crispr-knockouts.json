@@ -1,0 +1,72 @@
+{
+ "topic": "crispr-knockouts",
+ "hook": "In December 2023 the first medicine that edits a patient's own DNA with CRISPR was approved in the United States, for sickle cell disease. The tool behind it is a defense system that bacteria use against viruses.",
+ "prereq": [
+  {
+   "q": "What leads RISC to the mRNA it silences?",
+   "options": [
+    "A small RNA that pairs with it",
+    "An antibody",
+    "A methyl group"
+   ],
+   "correct": 0,
+   "why": "CRISPR uses the same trick on DNA, with a different protein.",
+   "review": "noncoding-rna"
+  },
+  {
+   "q": "Which repair pathway joins the two ends of a broken DNA molecule without a template?",
+   "options": [
+    "Nonhomologous end joining",
+    "Mismatch repair",
+    "Nucleotide excision repair"
+   ],
+   "correct": 0,
+   "why": "It is quick, and it often loses or gains a few bases.",
+   "review": "homologous-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "crispr-knockouts-cut",
+  "caption": "The guide chooses the place. The PAM lets Cas9 stay."
+ },
+ "chain": [
+  {
+   "cause": "A guide RNA pairs with 20 nucleotides next to a PAM",
+   "effect": "Cas9 cuts both strands there"
+  },
+  {
+   "cause": "The cell joins the ends back together",
+   "effect": "a few bases are often lost or gained"
+  },
+  {
+   "cause": "The reading frame shifts in a coding region",
+   "effect": "an early stop codon follows, and no working protein is made"
+  },
+  {
+   "cause": "The gene product is put back",
+   "effect": "the cells recover, if that loss was the cause"
+  }
+ ],
+ "ideas": [
+  "<b>CRISPR:</b> the guide RNA chooses the place; Cas9 cuts; the cell repairs it badly.",
+  "No <b>PAM</b> next to the target, no cut.",
+  "<b>Knockout:</b> the gene is changed, and the change lasts. <b>Knockdown:</b> less product for a while.",
+  "A <b>rescue</b> turns a correlation into a cause.",
+  "Several independent lines, two different guides, and a look at the DNA guard against <b>off-target effects</b>."
+ ],
+ "misconception": {
+  "wrong": "A protein that disappears after CRISPR proves which gene was cut.",
+  "right": "It shows that the protein is gone. Sequence the target, use a second guide, and put the gene back."
+ },
+ "check": [
+  "cel-crispr-knockouts-2",
+  "cel-crispr-knockouts-3",
+  "cel-crispr-knockouts-5",
+  "cel-crispr-knockouts-8",
+  "cel-crispr-knockouts-9",
+  "cel-crispr-knockouts-13",
+  "cel-crispr-knockouts-14",
+  "cel-crispr-knockouts-16"
+ ],
+ "summary": "CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it. The repair that follows usually shifts the reading frame, so the gene is knocked out for good. A knockdown lowers the product for a while instead. Whatever the method, the claim is only as strong as the controls: independent lines, a second guide, and a rescue."
+}

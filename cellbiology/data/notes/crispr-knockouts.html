@@ -1,0 +1,54 @@
+<p>You think a gene matters. The surest way to find out is to take it away and watch. Until recently that was slow and worked well in only a few species. Then biologists borrowed a defense system from bacteria.</p>
+
+<h2>A guide and a pair of scissors</h2>
+<p>Bacteria keep short pieces of viral DNA in their genomes as a record of past attacks. They copy these into small RNAs, and a protein uses each RNA to find and cut the matching viral DNA. That is <b>CRISPR</b>.</p>
+<p>In the lab you supply the record yourself. A <b>guide RNA</b> of about 20 nucleotides pairs with one strand of the target, and the protein Cas9 cuts both strands a few base pairs away. Cas9 first needs a short sequence called the <b>PAM</b> right next to the target. For the common Cas9, from <i>Streptococcus pyogenes</i>, the PAM is NGG, where N is any base.</p>
+<figure id="fig-cut" data-fig="crispr-knockouts-cut"><figcaption>Cas9 reads nothing itself. The guide RNA chooses the place, and the PAM has to be there.</figcaption></figure>
+<p>The cut is not the end. A broken chromosome is dangerous, so the cell joins the two ends back together at once. That quick repair is not exact and often loses or gains a few bases. Inside a coding region, any change that is not a multiple of three shifts the reading frame. A stop codon soon follows, and no working protein is made: a <b>gene knockout</b>.</p>
+<p>If you also supply a piece of DNA that matches both sides of the cut, the cell may use it as a template and copy your sequence in. That is how a single base can be changed on purpose.</p>
+
+<h2>Off or just turned down?</h2>
+<p>A <b>gene knockdown</b> lowers the product without changing the gene, for example with an siRNA. The two approaches answer different questions.</p>
+<figure id="fig-time" data-fig="crispr-knockouts-time"><figcaption>A knockdown fades. A knockout is copied to every daughter cell.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Knockout</th><th>Knockdown</th></tr></thead>
+<tbody>
+<tr><th>What changes</th><td>The DNA</td><td>The amount of mRNA or protein</td></tr>
+<tr><th>How complete</th><td>Usually no product at all</td><td>Often 10 to 30% left</td></tr>
+<tr><th>How long</th><td>Permanent, in all descendants</td><td>Days to weeks</td></tr>
+<tr><th>Best for</th><td>A clean answer about one gene</td><td>Genes a cell cannot live without</td></tr>
+</tbody>
+</table>
+<p>For a gene that an animal needs in order to develop, a full knockout dies before it can be studied. A <b>conditional knockout</b> solves this. The gene is left in place until a treatment, or a signal present only in one tissue, removes it. The animal grows up, and then the gene is lost in one place at one time.</p>
+
+<h2>Making the result mean something</h2>
+<p>Cas9 also cuts places that match the guide imperfectly. These <b>off-target effects</b> can produce a change that has nothing to do with your gene. Three habits guard against this.</p>
+<ul>
+<li><b>Several independent lines.</b> Two cell lines made in separate experiments are unlikely to share the same accident.</li>
+<li><b>A second guide.</b> Use a different sequence against the same gene. Two guides rarely cut the same wrong place.</li>
+<li><b>A rescue.</b> Put the gene product back. If the cells return to normal, the loss of that product caused what you saw.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: is the gene the cause?</b> A knockout line divides at 30% of the normal rate. A second line, made with a different guide, divides at 34%. Adding the gene back to the first line brings it to 95%. Adding the same gene to normal cells gives 101%. What can you say?</p>
+<p><b>1. Two guides agree.</b> A shared off-target cut is unlikely.</p>
+<p><b>2. The rescue works.</b> The product, and not some other change, was missing.</p>
+<p><b>3. The last control.</b> Extra gene in normal cells does nothing, so the rescue is not just a growth push.</p>
+<p><b>4. Conclusion.</b> This gene is needed for the cells to divide at a normal rate.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: will this guide work?</b> You want to cut inside exon 2. One candidate ends with the DNA reading ...GCTTACCAGTGAAGCTGATT CAG... Can Cas9 use it?</p>
+<p><b>1. Look right after the 20 nucleotides.</b> The next three bases are CAG.</p>
+<p><b>2. Test it against NGG.</b> The first base can be anything, so C is fine. The next two must be GG, and here they are AG.</p>
+<p><b>3. Answer.</b> No. Shift the guide along by a base or two and look for a real PAM, or use the other strand.</p>
+</div>
+
+<h2>From the bench to the clinic</h2>
+<p>The method moved fast. Jennifer Doudna and Emmanuelle Charpentier received the Nobel Prize in Chemistry in 2020. In December 2023 the United States approved the first CRISPR-based therapy, for sickle cell disease. In it, blood stem cells are taken from the patient, edited outside the body, and returned. Editing cells this way changes nothing in a patient's children. Changing an embryo would, and that is why it is banned in many countries.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking Cas9 recognizes the gene.</b> The guide RNA does. Cas9 is the same protein every time.</li>
+<li><b>Forgetting the PAM.</b> A perfect guide with no PAM beside it does nothing.</li>
+<li><b>Calling a knockdown a knockout.</b> With 15% of the protein left, a weak result may mean no effect, or not enough was removed.</li>
+<li><b>Stopping at the first line.</b> One cell line with one guide is a hypothesis, not a result.</li>
+</ul>
