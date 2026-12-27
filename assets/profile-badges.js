@@ -120,7 +120,7 @@
   /* Each course's two cover colors (assets/covers/<key>.svg): the dark ground and the light accent. */
   var COLORS = { nremt: ['#0D3B36', '#2EE6D6'], ochem: ['#241A63', '#A18FFF'], anp: ['#4A1A1F', '#FF8A6B'], apbio: ['#1B4422', '#7CCB6B'], apchem: ['#1A2C78', '#8FAEFF'],
     apphys: ['#2A1D06', '#FFB21E'], apcalc: ['#4A1230', '#FF5C9A'], apstat: ['#0E3A52', '#5CC8F0'], apenv: ['#22400F', '#A6DB5C'], appsych: ['#07608A', '#8CC8E8'],
-    apprecalc: ['#0B4A33', '#8AF0C0'], apcalcbc: ['#34104C', '#C88CFF'], apmacro: ['#2E4D0C', '#C8F07A'], apmicro: ['#3D0C35', '#FF9BDF'], aphug: ['#7A3310', '#FFB27A'], genetics: ['#463A52', '#FFD0A1'], cellbiology: ['#0F2F55', '#7FE0E8'], microbiology: ['#163B22', '#B8F06A'], biochemistry: ['#4A2C0A', '#FFC46B'] };
+    apprecalc: ['#0B4A33', '#8AF0C0'], apcalcbc: ['#34104C', '#C88CFF'], apmacro: ['#2E4D0C', '#C8F07A'], apmicro: ['#3D0C35', '#FF9BDF'], aphug: ['#7A3310', '#FFB27A'], genetics: ['#463A52', '#FFD0A1'], cellbiology: ['#0F2F55', '#7FE0E8'], microbiology: ['#07403A', '#B8F06A'], biochemistry: ['#4A2C0A', '#FFC46B'] };
   var LOCK = '<path d="M26 35v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/><rect x="23" y="35" width="18" height="14" rx="3.5" fill="#94A3B8"/>';
   function art(b, course, locked){
     var sh = SHAPE[b.shape] || SHAPE.circle, c = COLORS[course] || COLORS.nremt;

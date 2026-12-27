@@ -42,7 +42,7 @@ export const COURSE_ID = `${SITE}${BASE}#course`;
 export const IDENTITY = {
   headline: 'one microbe at a time.',
   // Provisional until Olivier has seen it.
-  accent: { ink: '#2B6A2F', tint: '#EAF5E6', darkInk: '#B5E3AE', darkTint: 'rgba(140,210,130,0.12)', soft: '#B5E3AE' },
+  accent: { ink: '#0A5549', tint: '#E2F4F0', darkInk: '#A3E2D5', darkTint: 'rgba(110,210,190,0.12)', soft: '#A3E2D5' },
   iconPaths: '<rect x="4" y="8" width="16" height="8" rx="4"/><path d="M4 10c-1.500-1-1.500-3-3-3M4 14c-1.500 1-1.500 3-3 3"/><circle cx="10" cy="12" r="1"/><circle cx="14.500" cy="12" r="1"/>',
   firstRank: 'Slide Smearer',
 };

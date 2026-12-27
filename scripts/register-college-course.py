@@ -22,7 +22,7 @@ COURSES = {
          'For a pathway, name the enzyme, the substrate and the product, and say where electrons, carbons and phosphate go. Say which steps are regulated and by what.',
          'Do not give medical, diet or drug advice about a real person; explain the concept and suggest a doctor or pharmacist.']),
  'microbiology': dict(name='Microbiology', px='mbi', G='Mbi', order=18, short='Micro', aliases=['microbio', 'mbi'],
-  ink='#2B6A2F', tint='#EAF5E6', dink='#B5E3AE', dtint='rgba(140,210,130,0.12)', bg='#163B22', ac='#B8F06A',
+  ink='#0A5549', tint='#E2F4F0', dink='#A3E2D5', dtint='rgba(110,210,190,0.12)', bg='#07403A', ac='#B8F06A',
   hand='meet the unseen majority', h1b='one microbe at a time.', first='What microbes are',
   ranks=['Slide Smearer', 'Stain Reader', 'Colony Counter', 'Culture Keeper', 'Microbe Hunter', 'Outbreak Tracer', 'Microbiology Legend'],
   lede='A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.',
