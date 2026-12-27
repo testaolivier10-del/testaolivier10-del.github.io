@@ -1,0 +1,71 @@
+{
+ "topic": "respiration-inhibitors",
+ "hook": "In the 1930s, about 100,000 people in the United States took a diet pill that really worked. It was called DNP. It let them burn fat without making ATP. Some overheated and died, and in 1938 it was taken off the market.",
+ "prereq": [
+  {
+   "q": "What happens to the proton-motive force when no protons can return to the matrix?",
+   "options": [
+    "It rises until pumping nearly stops",
+    "It falls to zero",
+    "It turns into ATP by itself"
+   ],
+   "correct": 0,
+   "why": "Moving more protons out costs more and more.",
+   "review": "proton-motive-force"
+  },
+  {
+   "q": "Where do electrons from succinate enter the chain?",
+   "options": [
+    "At Q, by way of Complex II",
+    "At Complex I",
+    "At cytochrome c"
+   ],
+   "correct": 0,
+   "why": "So they do not need Complex I.",
+   "review": "electron-transport-complexes"
+  }
+ ],
+ "figure": {
+  "figure": "respiration-inhibitors-trace",
+  "caption": "A steep line means fast O<sub>2</sub> use. Each arrow is something added to the chamber."
+ },
+ "chain": [
+  {
+   "cause": "ADP is added",
+   "effect": "protons flow in through ATP synthase"
+  },
+  {
+   "cause": "The force drops a little",
+   "effect": "the chain speeds up to restore it"
+  },
+  {
+   "cause": "ADP runs out",
+   "effect": "protons stop returning, and the chain slows"
+  },
+  {
+   "cause": "An uncoupler opens another way in",
+   "effect": "the chain runs at full speed without ADP"
+  }
+ ],
+ "ideas": [
+  "<b>ADP sets the speed.</b> This is respiratory control.",
+  "<b>Block in the chain</b> (rotenone, antimycin A, cyanide): O<sub>2</sub> use stops, and an uncoupler does not help.",
+  "<b>Block in ATP synthase</b> (oligomycin): O<sub>2</sub> use slows, and an uncoupler brings it back.",
+  "<b>Crossover:</b> carriers before a block are full of electrons, and those after it are empty."
+ ],
+ "misconception": {
+  "wrong": "If mitochondria use O<sub>2</sub> quickly, they must be making a lot of ATP.",
+  "right": "With an uncoupler, O<sub>2</sub> use is at its highest and ATP synthesis is close to zero."
+ },
+ "check": [
+  "bch-respiration-inhibitors-1",
+  "bch-respiration-inhibitors-2",
+  "bch-respiration-inhibitors-3",
+  "bch-respiration-inhibitors-5",
+  "bch-respiration-inhibitors-7",
+  "bch-respiration-inhibitors-9",
+  "bch-respiration-inhibitors-13",
+  "bch-respiration-inhibitors-14"
+ ],
+ "summary": "An oxygen electrode shows how fast electrons reach O<sub>2</sub>. ADP speeds them up, because it lets protons return through ATP synthase. A block in the chain stops O<sub>2</sub> use for good. A block in ATP synthase slows it until an uncoupler lets protons back another way."
+}

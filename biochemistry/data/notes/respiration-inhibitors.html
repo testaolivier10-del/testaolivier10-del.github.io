@@ -1,0 +1,57 @@
+<p>You find a stalled car. Is it out of gas, or is the brake on, or is the gearbox stuck? A mechanic changes one thing at a time and watches the wheels. Biochemists did the same with mitochondria. They added one poison at a time and watched the O<sub>2</sub>.</p>
+
+<h2>Reading an oxygen trace</h2>
+<p>An <b>oxygen electrode</b> measures the O<sub>2</sub> left in a small closed chamber. The line falls as mitochondria use it. The slope is the rate of electron flow.</p>
+<figure id="fig-trace" data-fig="respiration-inhibitors-trace"><figcaption>Mitochondria with fuel, and five additions. (Invented numbers.)</figcaption></figure>
+<ol>
+<li><b>Fuel but no ADP:</b> slow. The proton-motive force is high, and little can come back in.</li>
+<li><b>ADP:</b> fast. Protons flow in through ATP synthase, the force drops a little, and the chain catches up.</li>
+<li><b>ADP used up:</b> slow again.</li>
+<li><b>Oligomycin:</b> slow even with ADP, because the proton path of ATP synthase is blocked.</li>
+<li><b>DNP:</b> fastest. Protons have a new way in.</li>
+<li><b>Cyanide:</b> flat. Electrons cannot reach O<sub>2</sub>.</li>
+</ol>
+<p>The link between steps 1 to 3 is called <b>respiratory control</b>: ADP, the sign that ATP is being used, sets the speed. This is why you breathe harder when you run. Healthy mitochondria use O<sub>2</sub> several times faster with ADP than without it. If the two rates are close, the inner membrane is probably leaky.</p>
+<div class="worked">
+<p><b>Worked problem: get two numbers from a trace.</b> Mitochondria get 300 nmol of ADP. While it lasts they use 60 nmol of O<sub>2</sub> at 90 nmol/min. Then the rate falls to 15. Find the respiratory control ratio and the ATP made for each electron pair.</p>
+<p><b>1. Ratio.</b> 90/15 = 6.</p>
+<p><b>2. Turn O<sub>2</sub> into electron pairs.</b> One O<sub>2</sub> takes 4 electrons, or 2 pairs: 120 nmol.</p>
+<p><b>3. Divide.</b> 300/120 = 2.5 ATP per pair.</p>
+<p><b>4. Name the entrance.</b> 2.5 fits NADH. With succinate it would be close to 1.5.</p>
+</div>
+
+<h2>Where each poison acts</h2>
+<figure id="fig-sites" data-fig="respiration-inhibitors-sites"><figcaption>Red marks are blocks. The purple arrow is a leak.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Compound</th><th>Acts on</th><th>O<sub>2</sub> use</th><th>ATP synthesis</th><th>Does an uncoupler restore O<sub>2</sub> use?</th></tr></thead>
+<tbody>
+<tr><th>Rotenone</th><td>Complex I</td><td>Stops with NADH, goes on with succinate</td><td>Same pattern</td><td>No</td></tr>
+<tr><th>Antimycin A</th><td>Complex III</td><td>Stops</td><td>Stops</td><td>No</td></tr>
+<tr><th>Cyanide, azide, CO</th><td>Complex IV</td><td>Stops</td><td>Stops</td><td>No</td></tr>
+<tr><th>Oligomycin</th><td>ATP synthase</td><td>Slows</td><td>Stops</td><td>Yes</td></tr>
+<tr><th>Atractyloside</th><td>The ATP/ADP carrier</td><td>Slows</td><td>Stops</td><td>Yes</td></tr>
+<tr><th>DNP, FCCP</th><td>The membrane: a proton leak</td><td>Rises</td><td>Stops</td><td>It is one</td></tr>
+</tbody>
+</table>
+
+<h2>The crossover point</h2>
+<p>Another way to find a block is to ask which carriers hold electrons. Think of traffic. Cars pile up before a closed bridge, and the road beyond is empty. Carriers before the block become reduced, and carriers after it oxidized. The place where the pattern flips is the <b>crossover point</b>. It works for any poison, known or unknown.</p>
+<div class="worked">
+<p><b>Worked problem: name the target.</b> A new insect poison leaves NADH 97% reduced, Q 6% and cytochrome c 4%. Where does it act, and what fuel would keep an isolated mitochondrion going?</p>
+<p><b>1. Find the flip.</b> NADH is full, Q is empty.</p>
+<p><b>2. Name what lies between.</b> Complex I.</p>
+<p><b>3. Go around it.</b> Succinate enters at Q through Complex II, so it still works.</p>
+<p><b>4. Check.</b> O<sub>2</sub> use should come back with succinate, and still stop with cyanide.</p>
+</div>
+
+<h2>How an uncoupler works</h2>
+<p>An <b>uncoupler</b> such as DNP is a weak acid that is hydrophobic enough to cross the membrane with or without its proton. Outside, where there are more protons, it picks one up. In the matrix it lets it go and drifts back for another. The force runs down, the chain races, and the energy is given off as heat. ATP synthase has nothing left to work with. There is no gap between a dose that burns fat and one that kills which a person could rely on, and that is why DNP is banned as a diet aid and still causes deaths.</p>
+<p>The body has its own version. Brown fat is full of mitochondria with <b>UCP1</b>, an <b>uncoupling protein</b>. In the cold, nerve signals make fat cells release fatty acids, and these open it. Babies and hibernating animals have a lot of brown fat, and adults have some.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the height of the line.</b> The slope is the rate. The height is only how much O<sub>2</sub> is left.</li>
+<li><b>Calling an uncoupler an inhibitor of the chain.</b> It does the reverse: electrons flow faster.</li>
+<li><b>Forgetting the factor of 2.</b> One O<sub>2</sub> is two electron pairs.</li>
+<li><b>Assuming that every carrier fills up with any block.</b> Those beyond the block empty.</li>
+</ul>

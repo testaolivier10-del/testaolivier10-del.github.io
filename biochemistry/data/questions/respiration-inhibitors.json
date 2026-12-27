@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "respiration-inhibitors-s1": {
+   "kind": "quantitative",
+   "title": "Reading an oxygen trace",
+   "text": "Mitochondria with one fuel sit in a closed 1 mL chamber. The first dose of ADP is 240 nmol, and all of it becomes ATP. The O<sub>2</sub> used while that dose lasts is 80 nmol. The table gives the slope of each stretch.",
+   "invented": true,
+   "table": {
+    "caption": "Slopes of the trace (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "O<sub>2</sub> use (nmol/min)"
+    ],
+    "rows": [
+     [
+      "Fuel, no ADP",
+      "20"
+     ],
+     [
+      "First ADP",
+      "100"
+     ],
+     [
+      "After the ADP has run out",
+      "20"
+     ],
+     [
+      "Large second dose of ADP",
+      "100"
+     ],
+     [
+      "+ oligomycin",
+      "15"
+     ],
+     [
+      "+ dinitrophenol (DNP)",
+      "140"
+     ],
+     [
+      "+ cyanide",
+      "0"
+     ]
+    ]
+   },
+   "figure": "respiration-inhibitors-trace"
+  },
+  "respiration-inhibitors-s2": {
+   "kind": "quantitative",
+   "title": "Find the block",
+   "text": "The table shows how full each carrier is, as percent in its reduced form. Three inhibitors are tested one at a time, with NADH-linked fuel and plenty of O<sub>2</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Percent reduced (invented data for practice)",
+    "cols": [
+     "Inhibitor",
+     "NADH",
+     "Q",
+     "Cytochrome c",
+     "Heme of Complex IV"
+    ],
+    "rows": [
+     [
+      "None",
+      "45",
+      "30",
+      "20",
+      "15"
+     ],
+     [
+      "K",
+      "95",
+      "5",
+      "4",
+      "3"
+     ],
+     [
+      "L",
+      "95",
+      "92",
+      "3",
+      "2"
+     ],
+     [
+      "M",
+      "96",
+      "93",
+      "94",
+      "95"
+     ]
+    ]
+   }
+  },
+  "respiration-inhibitors-s3": {
+   "kind": "quantitative",
+   "title": "Staying warm",
+   "text": "Mice with and without UCP1 are moved from 24 °C to 4 °C. Both groups can still shiver.",
+   "invented": true,
+   "table": {
+    "caption": "O₂ use (relative) and temperature (invented data for practice)",
+    "cols": [
+     "Mice",
+     "O<sub>2</sub> use at 24 °C",
+     "O<sub>2</sub> use after 1 h at 4 °C",
+     "Body temperature after 3 h at 4 °C (°C)"
+    ],
+    "rows": [
+     [
+      "With UCP1",
+      "1.0",
+      "2.6",
+      "36.8"
+     ],
+     [
+      "Without UCP1",
+      "1.0",
+      "1.5",
+      "29.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-respiration-inhibitors-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an uncoupler do to mitochondria?",
+   "options": [
+    "O<sub>2</sub> use goes up and ATP synthesis goes down",
+    "O<sub>2</sub> use goes down and ATP synthesis goes up",
+    "Both O<sub>2</sub> use and ATP synthesis go down",
+    "Both O<sub>2</sub> use and ATP synthesis go up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The link between electron flow and ATP is cut, so the two move apart.",
+    "options": [
+     "Right: protons return without passing ATP synthase, so the chain runs freely.",
+     "Nothing makes more ATP from less electron flow.",
+     "That is what a block in the chain or in ATP synthase does.",
+     "That is what ADP does."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the respiratory control ratio of these mitochondria?",
+   "stimulus": "respiration-inhibitors-s1",
+   "why": {
+    "correct": "Rate with ADP over rate after it has run out: 100/20 = 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the difference. The ratio is 100/20."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        20
+       ]
+      },
+      "why": "Use the rate with ADP, not the rate with the uncoupler."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many ATP are made for each pair of electrons that reaches O<sub>2</sub>?",
+   "stimulus": "respiration-inhibitors-s1",
+   "why": {
+    "correct": "80 nmol of O<sub>2</sub> takes 160 nmol of electron pairs. 240 nmol of ATP / 160 = 1.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is ATP per O2. One O2 takes two pairs of electrons, so divide by 160."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        240
+       ]
+      },
+      "why": "That is upside down: it gives pairs per ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fuel fits that result?",
+   "stimulus": "respiration-inhibitors-s1",
+   "options": [
+    "Pyruvate, which gives NADH in the matrix",
+    "Malate, which gives NADH in the matrix",
+    "Succinate, which feeds Complex II",
+    "Glucose, which is split in the cytosol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "6 protons / 4 per ATP = 1.5.",
+    "options": [
+     "NADH in the matrix gives about 2.5 ATP per pair.",
+     "NADH in the matrix gives about 2.5 ATP per pair.",
+     "Right: these electrons skip Complex I and give about 1.5 ATP per pair.",
+     "Mitochondria cannot run glycolysis, so glucose is not a fuel for them."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oligomycin slows O<sub>2</sub> use, although it does not touch the respiratory chain. Why?",
+   "stimulus": "respiration-inhibitors-s1",
+   "options": [
+    "It uses up the O<sub>2</sub> that is left",
+    "Protons cannot return, and the force rises",
+    "It takes electrons away from Complex IV and passes them on",
+    "It stops ADP from being made in the matrix"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Electron flow and proton return are linked. Close the return, and the flow slows.",
+    "options": [
+     "It is not oxidized. The slope gets flatter, not steeper.",
+     "Right: the pumps have to work against a higher force, which holds the chain back.",
+     "Then DNP could not bring O<sub>2</sub> use back.",
+     "Plenty of ADP is there. What is missing is the way through for protons."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "DNP brings O<sub>2</sub> use back in the presence of oligomycin. What about ATP synthesis?",
+   "stimulus": "respiration-inhibitors-s1",
+   "options": [
+    "It comes back as well, because the chain runs again",
+    "It comes back in part, to about 15% of the full rate",
+    "It comes back when more ADP is added",
+    "It stays off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "O<sub>2</sub> use tells you about electron flow. It does not prove that ATP is made.",
+    "options": [
+     "The chain runs, but the protons go round ATP synthase.",
+     "The 15 in the table is O<sub>2</sub> use by leak, not ATP.",
+     "ADP cannot help an enzyme whose proton path is blocked.",
+     "Right: ATP synthase is still blocked, and DNP lets the force run down."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does inhibitor L act?",
+   "stimulus": "respiration-inhibitors-s2",
+   "options": [
+    "Complex I",
+    "Complex III",
+    "Complex IV",
+    "Complex II"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the crossover: full before the block, empty after it.",
+    "options": [
+     "Then Q would be empty. It is 92% reduced.",
+     "Right: Q is full and cytochrome c is empty, so the block lies between them.",
+     "Then cytochrome c would be full.",
+     "Electrons from NADH do not pass through it."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With which inhibitor would O<sub>2</sub> use return if succinate were added?",
+   "stimulus": "respiration-inhibitors-s2",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "K, L and M alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A second entrance helps when the block lies in the first one.",
+    "options": [
+     "Right: K blocks Complex I, and succinate enters after it.",
+     "Succinate gives its electrons to Q, which is still cut off from cytochrome c.",
+     "All electrons leave through Complex IV, which is blocked.",
+     "L and M block the stretch that succinate also needs."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which inhibitor acts like cyanide?",
+   "stimulus": "respiration-inhibitors-s2",
+   "options": [
+    "K",
+    "L",
+    "M",
+    "Not one of the three"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cyanide binds the heme iron and copper site where O<sub>2</sub> should bind.",
+    "options": [
+     "The end of the chain is empty with K, so Complex IV has nothing to block.",
+     "Cytochrome c is empty with L. Cyanide would fill it.",
+     "Right: each carrier is full, so the block is at the very end.",
+     "Look for the row in which each carrier is reduced."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does UCP1 do in brown fat?",
+   "stimulus": "respiration-inhibitors-s3",
+   "options": [
+    "It blocks Complex IV, so less fuel is burned",
+    "It speeds up ATP synthase, and ATP gives heat when it is split",
+    "It brings more O<sub>2</sub> into the matrix",
+    "It lets protons back into the matrix without making ATP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a controlled proton leak.",
+    "options": [
+     "O<sub>2</sub> use is higher with UCP1.",
+     "ATP synthase is bypassed when UCP1 is open.",
+     "O<sub>2</sub> diffuses across membranes and needs no carrier.",
+     "Right: the energy of the force becomes heat."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is O<sub>2</sub> use in the cold higher in mice with UCP1 than in mice without it?",
+   "stimulus": "respiration-inhibitors-s3",
+   "why": {
+    "correct": "(2.6 − 1.5)/1.5 = 73% higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.6,
+          1.5
+         ]
+        },
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 110,
+      "why": "That is the difference in relative units times 100. Divide it by the value of the mice without UCP1."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2.6,
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio in percent. \"Higher by\" means that you subtract 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks ATP synthase in brown fat cells that have active UCP1. What happens to O<sub>2</sub> use?",
+   "stimulus": "respiration-inhibitors-s3",
+   "options": [
+    "It stops, because protons have no way back",
+    "It hardly changes, because protons return through UCP1",
+    "It doubles, because more protons are pumped",
+    "It falls to the level seen with cyanide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask which return path the protons were using.",
+    "options": [
+     "They have one: UCP1.",
+     "Right: most of the flow did not go through ATP synthase in the first place.",
+     "Pumping follows the return flow, which is about the same.",
+     "Cyanide blocks the chain itself. This drug does not."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "DNP is a weak acid with a p<i>K</i><sub>a</sub> of 4.1. It crosses the membrane with its proton on and also with it off. What percent carries the proton in the matrix at pH 7.8?",
+   "why": {
+    "correct": "The pH is 3.7 units above the p<i>K</i><sub>a</sub>: 1 in 10<sup>3.7</sup>, or 0.020%. It comes in with a proton and lets it go."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionAcid",
+       "args": [
+        7.8,
+        4.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.05,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionBase",
+         "args": [
+          7.8,
+          4.1
+         ]
+        }
+       ]
+      },
+      "why": "That is the form without the proton. Far above the pKa the proton is mostly off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a high dose of DNP cause dangerous fever?",
+   "options": [
+    "It blocks the chain, and the unused fuel then heats the cell",
+    "It splits ATP directly, which gives off heat",
+    "Fuel is burned fast, and its energy becomes heat",
+    "It turns on brown fat through the nerves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The energy has to go somewhere. Without ATP it is heat.",
+    "options": [
+     "Blocked fuel gives off no heat. The chain runs faster with DNP.",
+     "DNP has no enzyme activity.",
+     "Right: the proton-motive force is let down without work.",
+     "DNP acts on the membranes of mitochondria in any tissue."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would stop O<sub>2</sub> use by mitochondria even when an uncoupler is present? Select all that apply.",
+   "options": [
+    "Oligomycin",
+    "Cyanide",
+    "Removing the ADP",
+    "A blocker of the ATP/ADP carrier"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "An uncoupler opens the way for protons. It cannot help when electrons are stuck.",
+    "options": [
+     "Not right: an uncoupler gets around a block of ATP synthase.",
+     "Right: with Complex IV blocked, no electrons reach O<sub>2</sub>.",
+     "Not right: with an uncoupler the chain no longer waits for ADP.",
+     "Not right: it stops the supply of ADP, which no longer matters."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cyanide binds heme iron that is Fe<sup>3+</sup>. One older treatment turns part of the blood's hemoglobin into the Fe<sup>3+</sup> form on purpose. How does this help?",
+   "options": [
+    "That hemoglobin draws cyanide off Complex IV",
+    "That hemoglobin carries more O<sub>2</sub> from the lungs to the tissues",
+    "That hemoglobin gives electrons straight to O<sub>2</sub>",
+    "That hemoglobin makes ATP in red blood cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A large decoy with the same binding site. Today a form of vitamin B<sub>12</sub> that binds cyanide is often preferred.",
+    "options": [
+     "Right: there is far more hemoglobin than Complex IV, so it acts as a sponge.",
+     "The Fe<sup>3+</sup> form does not carry O<sub>2</sub>, so the amount must stay limited.",
+     "Its job is to bind cyanide, not to replace the chain.",
+     "Hemoglobin does not make ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-respiration-inhibitors-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "respiration-inhibitors",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new compound is added to mitochondria that have fuel and ADP. O<sub>2</sub> use slows to a crawl. DNP then brings it back in full. Complete the conclusion.",
+   "why": {
+    "correct": "DNP tells the two kinds of block apart."
+   },
+   "specific": {
+    "frame": "The respiratory chain is ___. The compound blocks ___. With the compound alone, the proton-motive force is ___.",
+    "slots": {
+     "a": {
+      "label": "State of the chain",
+      "options": [
+       "intact",
+       "blocked",
+       "uncoupled"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A blocked chain would not start again with DNP.",
+       "2": "An uncoupler speeds O2 use up. This compound slowed it."
+      }
+     },
+     "b": {
+      "label": "Target",
+      "options": [
+       "ATP synthase or the carriers that supply it",
+       "Complex IV",
+       "Complex I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then DNP could not help, because no electrons would reach O2.",
+       "2": "Then DNP could not help with NADH-linked fuel."
+      }
+     },
+     "c": {
+      "label": "Proton-motive force",
+      "options": [
+       "high",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is zero with an uncoupler. Here protons cannot return, so it stays high."
+      }
+     }
+    },
+    "model": "The respiratory chain is intact. The compound blocks ATP synthase or the carriers that supply it. With the compound alone, the proton-motive force is high."
+   }
+  }
+ ]
+}
