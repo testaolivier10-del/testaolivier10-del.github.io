@@ -1,0 +1,75 @@
+{
+ "topic": "light-reactions",
+ "hook": "Every breath of O<sub>2</sub> you take was once part of water. Pulling electrons off water is so hard that no other enzyme known in nature does it. A leaf does it with nothing but red and blue light.",
+ "prereq": [
+  {
+   "q": "In mitochondria, what do electrons do between NADH and O<sub>2</sub>?",
+   "options": [
+    "They fall to a higher reduction potential",
+    "They rise to a lower reduction potential",
+    "They stay at one potential"
+   ],
+   "correct": 0,
+   "why": "Falling releases energy. A leaf has to push them the other way.",
+   "review": "electron-transport-complexes"
+  },
+  {
+   "q": "How many ATP does ATP synthase make in one full turn?",
+   "options": [
+    "3",
+    "1",
+    "As many as it has c subunits"
+   ],
+   "correct": 0,
+   "why": "The number of protons needed depends on the ring.",
+   "review": "atp-synthase"
+  }
+ ],
+ "figure": {
+  "figure": "light-reactions-z-scheme",
+  "caption": "Yellow arrows are light. Each one lifts an electron high enough to fall through the next stretch."
+ },
+ "chain": [
+  {
+   "cause": "Light excites P680 in photosystem II",
+   "effect": "it gives away an electron and becomes a strong acceptor"
+  },
+  {
+   "cause": "P680<sup>+</sup> takes electrons from water",
+   "effect": "O<sub>2</sub> and protons are released in the lumen"
+  },
+  {
+   "cause": "Electrons fall through cytochrome <i>b</i><sub>6</sub><i>f</i>",
+   "effect": "more protons are moved into the lumen"
+  },
+  {
+   "cause": "Light excites P700 in photosystem I",
+   "effect": "electrons reach ferredoxin and then NADP<sup>+</sup>"
+  },
+  {
+   "cause": "Protons flow back through ATP synthase",
+   "effect": "ATP is made in the stroma"
+  }
+ ],
+ "ideas": [
+  "<b>Path:</b> H<sub>2</sub>O → II → plastoquinone → <i>b</i><sub>6</sub><i>f</i> → plastocyanin → I → ferredoxin → NADP<sup>+</sup>.",
+  "<b>For one O<sub>2</sub>:</b> 8 photons, 12 protons, 2 NADPH, about 2.6 ATP.",
+  "<b>Cyclic flow</b> around photosystem I makes ATP and no NADPH.",
+  "<b>ATP and NADPH</b> are both made in the stroma, where the next stage needs them."
+ ],
+ "misconception": {
+  "wrong": "The O<sub>2</sub> a plant gives off comes from CO<sub>2</sub>.",
+  "right": "It comes from water. Heavy oxygen in water shows up in the O<sub>2</sub>."
+ },
+ "check": [
+  "bch-light-reactions-1",
+  "bch-light-reactions-2",
+  "bch-light-reactions-3",
+  "bch-light-reactions-5",
+  "bch-light-reactions-6",
+  "bch-light-reactions-8",
+  "bch-light-reactions-9",
+  "bch-light-reactions-15"
+ ],
+ "summary": "Two photosystems work in a row. Photosystem II takes electrons from water, and photosystem I lifts them high enough to make NADPH. In between they drive protons into the lumen. The protons return through ATP synthase. For one O<sub>2</sub> a leaf uses 8 photons and makes 2 NADPH and about 2.6 ATP."
+}

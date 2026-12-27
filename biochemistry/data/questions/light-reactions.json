@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "light-reactions-s1": {
+   "kind": "quantitative",
+   "title": "Two colors of light",
+   "text": "Algae get dim light of one or two colors. O<sub>2</sub> release is measured. The amount of each light is the same whenever it is on.",
+   "invented": true,
+   "table": {
+    "caption": "O₂ release with two colors (invented data for practice)",
+    "cols": [
+     "Light",
+     "O<sub>2</sub> released (relative)"
+    ],
+    "rows": [
+     [
+      "680 nm",
+      "44"
+     ],
+     [
+      "710 nm",
+      "8"
+     ],
+     [
+      "680 nm + 710 nm",
+      "79"
+     ]
+    ]
+   }
+  },
+  "light-reactions-s2": {
+   "kind": "quantitative",
+   "title": "A weedkiller and a detour",
+   "text": "Broken chloroplasts are lit with white light. Diuron is a weedkiller. The dye mix gives electrons straight to photosystem I. Values are percent of the untreated sample.",
+   "invented": true,
+   "table": {
+    "caption": "O₂ and NADPH with a weedkiller (invented data for practice)",
+    "cols": [
+     "Added",
+     "O<sub>2</sub> released",
+     "NADPH made"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "100",
+      "100"
+     ],
+     [
+      "Diuron",
+      "0",
+      "1"
+     ],
+     [
+      "Diuron + dye mix",
+      "0",
+      "85"
+     ],
+     [
+      "Diuron + dye mix, in the dark",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "light-reactions-s3": {
+   "kind": "quantitative",
+   "title": "The budget for one O<sub>2</sub>",
+   "text": "Follow four electrons from two water molecules to two NADP<sup>+</sup>.",
+   "source": "Consensus values used in current textbooks and reviews",
+   "table": {
+    "caption": "Counts for one O₂",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Photons used",
+      "8"
+     ],
+     [
+      "Protons released in the lumen by splitting water",
+      "4"
+     ],
+     [
+      "Protons moved into the lumen by cytochrome <i>b</i><sub>6</sub><i>f</i>",
+      "8"
+     ],
+     [
+      "NADPH made",
+      "2"
+     ],
+     [
+      "c subunits in the chloroplast ATP synthase",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-light-reactions-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the electrons that end up in NADPH come from?",
+   "options": [
+    "CO<sub>2</sub>",
+    "Water",
+    "Chlorophyll, which is used up",
+    "Glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water → photosystem II → cytochrome <i>b</i><sub>6</sub><i>f</i> → photosystem I → NADP<sup>+</sup>.",
+    "options": [
+     "CO<sub>2</sub> takes electrons up later. It does not supply them.",
+     "Right: photosystem II takes them from water, and O<sub>2</sub> is what is left.",
+     "Chlorophyll loses an electron and gets one back each time.",
+     "Glucose is made later, with electrons from NADPH."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much more O<sub>2</sub> is released with both lights together than the sum of the two alone?",
+   "stimulus": "light-reactions-s1",
+   "why": {
+    "correct": "44 + 8 = 52. 79 − 52 = 27 units more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      79,
+      {
+       "fn": "add",
+       "args": [
+        44,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That compares with 680 nm alone. Add the two single results first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this result point to?",
+   "stimulus": "light-reactions-s1",
+   "options": [
+    "Light of 710 nm carries more energy than light of 680 nm",
+    "Chlorophyll takes up each color with the same strength",
+    "One photosystem that is slow to recover between flashes",
+    "Two photosystems in a row, each with its own best color"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two machines in one line work only as fast as the slower one. Two colors feed both.",
+    "options": [
+     "A longer wavelength carries less energy.",
+     "Then 710 nm alone would do as well as 680 nm.",
+     "A second color would not help it recover.",
+     "Right: with one color, one of the two waits for the other."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 710 nm light alone, which part is short of light?",
+   "stimulus": "light-reactions-s1",
+   "options": [
+    "Photosystem II",
+    "Photosystem I",
+    "Cytochrome <i>b</i><sub>6</sub><i>f</i>",
+    "ATP synthase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "P680 belongs to photosystem II and P700 to photosystem I.",
+    "options": [
+     "Right: it works best at 680 nm and takes up little at 710 nm, so few electrons enter.",
+     "It works best near 700 nm and is well supplied.",
+     "It does not use light.",
+     "It uses protons, not light."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does diuron act?",
+   "stimulus": "light-reactions-s2",
+   "options": [
+    "On ferredoxin, after photosystem I",
+    "On the enzyme that makes NADPH",
+    "Between the two photosystems",
+    "On ATP synthase, by blocking the flow of protons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It takes the place of plastoquinone on photosystem II.",
+    "options": [
+     "Then the dye mix could not bring NADPH back.",
+     "Then the dye mix could not bring NADPH back.",
+     "Right: electrons put in at photosystem I reach NADP<sup>+</sup>, so the rest of the path is fine.",
+     "The electron flow itself is cut, and a detour restores it."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does no O<sub>2</sub> appear in the third row, although NADPH is made?",
+   "stimulus": "light-reactions-s2",
+   "options": [
+    "The O<sub>2</sub> is used to make NADPH",
+    "The electrons come from the dye mix",
+    "Photosystem I turns O<sub>2</sub> back into water",
+    "The dye mix blocks the splitting of water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "O<sub>2</sub> tells you about photosystem II. NADPH tells you about the end of the path.",
+    "options": [
+     "NADPH needs electrons and a proton, not O<sub>2</sub>.",
+     "Right: O<sub>2</sub> is released only when water is split, at photosystem II.",
+     "Not in amounts that would hide a full rate.",
+     "Diuron had already stopped it. Compare the second row."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "light-reactions-s2",
+   "options": [
+    "Photosystem I needs light for its own step",
+    "The dye mix gives its electrons straight to NADP<sup>+</sup>",
+    "Diuron works better in the dark",
+    "NADPH is broken down in the dark within seconds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The donor supplies electrons. Light supplies the lift.",
+    "options": [
+     "Right: the electrons still have to be lifted to a very low potential.",
+     "Then the reaction would run in the dark.",
+     "It blocked O<sub>2</sub> release in each of the treated samples.",
+     "Nothing in the table points to that."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP can be made from the protons of one O<sub>2</sub>?",
+   "stimulus": "light-reactions-s3",
+   "why": {
+    "correct": "4 + 8 = 12 protons. A full turn takes 14 and makes 3 ATP: 12/14 × 3 = 2.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That uses 4 protons per ATP. The ring in chloroplasts needs 14/3 = 4.7."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          14
+         ]
+        }
+       ]
+      },
+      "why": "The 4 protons from water count as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fixing CO<sub>2</sub> takes 3 ATP for each 2 NADPH. How many ATP are missing for each O<sub>2</sub>?",
+   "stimulus": "light-reactions-s3",
+   "why": {
+    "correct": "2 NADPH need 3 ATP, and 2.57 are made. 0.43 ATP are missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          {
+           "fn": "div",
+           "args": [
+            12,
+            14
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The need is 1.5 ATP for each NADPH, so 3 ATP for two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can a chloroplast make up for the missing ATP?",
+   "stimulus": "light-reactions-s3",
+   "options": [
+    "By splitting more water",
+    "By letting protons leak out of the lumen",
+    "By sending some electrons around photosystem I again",
+    "By turning NADPH into ATP in ATP synthase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cyclic electron flow adds ATP without adding NADPH.",
+    "options": [
+     "That makes more NADPH along with ATP, in the same ratio.",
+     "A leak wastes protons and lowers ATP.",
+     "Right: cyclic flow pumps protons but makes no NADPH.",
+     "That enzyme uses protons and has no site for NADPH."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The energy of a mole of photons is 1.196 × 10<sup>5</sup> kJ·nm/mol divided by the wavelength. What is it for red light of 680 nm, in kJ/mol?",
+   "why": {
+    "correct": "119,600/680 = 176 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      119600.0,
+      680
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        119600.0,
+        700
+       ]
+      },
+      "why": "That is for 700 nm. Divide by the wavelength in the question."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Moving four electrons from water (+0.816 V) to NADP<sup>+</sup> (−0.320 V) takes how much free energy, in kJ, under standard conditions?",
+   "why": {
+    "correct": "Δ<i>E</i>°′ = −0.320 − 0.816 = −1.136 V. $\\Delta G = -4 \\times 96.5 \\times (-1.136) = +438$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "redoxDG",
+     "args": [
+      4,
+      {
+       "fn": "sub",
+       "args": [
+        -0.32,
+        0.816
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        4,
+        1.136
+       ]
+      },
+      "why": "The electrons go uphill here, so the free energy change is positive."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        {
+         "fn": "sub",
+         "args": [
+          -0.32,
+          0.816
+         ]
+        }
+       ]
+      },
+      "why": "That is for two electrons. Four move for each O2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The excited reaction center of photosystem II is a strong electron donor. After it has given its electron away, what is it?",
+   "options": [
+    "A weak acid that gives protons to water",
+    "A strong donor that gives up a second electron",
+    "Unchanged, since light carries the charge",
+    "A very strong electron acceptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Its potential, near +1.2 V, is well above the +0.82 V of water and O<sub>2</sub>.",
+    "options": [
+     "The chemistry here is about electrons.",
+     "It has already lost one and holds the rest tightly.",
+     "Light has no charge. The center is now positive.",
+     "Right: P680<sup>+</sup> is strong enough to take electrons from water."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about chloroplasts and mitochondria are right? Select all that apply.",
+   "options": [
+    "Both have ATP synthase in a membrane that holds a proton difference",
+    "Both take electrons from water",
+    "In chloroplasts most of the force is a pH difference",
+    "In both, NADPH hands its electrons to O<sub>2</sub>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Same principle, opposite direction for the electrons.",
+    "options": [
+     "Right: the head of the enzyme points to the side where ATP is made.",
+     "Not right: mitochondria make water, and chloroplasts split it.",
+     "Right: other ions cross and cancel most of the voltage.",
+     "Not right: in chloroplasts NADPH is the product."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Algae get water with heavy oxygen, <sup>18</sup>O, and ordinary CO<sub>2</sub>. Where does the <sup>18</sup>O appear first?",
+   "options": [
+    "In the sugar that is made",
+    "In the O<sub>2</sub> that is released",
+    "In NADPH",
+    "In half of the O<sub>2</sub> and half of the sugar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup>.",
+    "options": [
+     "The oxygen of sugar comes from CO<sub>2</sub>.",
+     "Right: the O<sub>2</sub> comes from water.",
+     "NADPH gets electrons and hydrogen, not oxygen.",
+     "The O<sub>2</sub> comes from one source, not from a mixture."
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In bright light the stroma is at pH 7.9 and the lumen at pH 6.0, and the voltage adds 0.030 V. One pH unit is worth 5.7 kJ/mol and 1 V is worth 96.5 kJ/mol. How much energy, in kJ/mol, do the 14/3 protons for one ATP release?",
+   "why": {
+    "correct": "One proton: 1.9 × 5.7 + 0.030 × 96.5 = 10.8 + 2.9 = 13.7 kJ/mol. Times 4.67 gives 64 kJ/mol, enough for one ATP at about 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        14,
+        3
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.708,
+          1.9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          96.485,
+          0.03
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.708,
+          1.9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          96.485,
+          0.03
+         ]
+        }
+       ]
+      },
+      "why": "That is for one proton. An ATP takes 14/3 of them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14,
+          3
+         ]
+        },
+        5.708,
+        1.9
+       ]
+      },
+      "why": "Add the part that comes from the voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-light-reactions-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "light-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A leaf gets diuron, so photosystem II is off. In far-red light it still makes some ATP but no O<sub>2</sub>. Which process explains this?",
+   "options": [
+    "Water is split at photosystem I in place of photosystem II",
+    "ATP synthase makes ATP directly from far-red light",
+    "Electrons go around photosystem I and pump protons",
+    "Ferredoxin passes phosphate from NADPH to ADP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "ATP without O<sub>2</sub> and without NADPH is the sign of cyclic flow.",
+    "options": [
+     "Photosystem I cannot take electrons from water.",
+     "It has no pigment and uses protons.",
+     "Right: cyclic flow needs one photosystem and no water.",
+     "Ferredoxin carries electrons and no phosphate."
+    ]
+   }
+  }
+ ]
+}
