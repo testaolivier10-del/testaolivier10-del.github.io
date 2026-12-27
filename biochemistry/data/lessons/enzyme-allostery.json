@@ -1,0 +1,72 @@
+{
+ "topic": "enzyme-allostery",
+ "hook": "A bacterium that has enough CTP stops making it within moments. Nobody gives an order. The CTP itself binds to the first enzyme of its own pathway, far from the active site, and slows it down.",
+ "prereq": [
+  {
+   "q": "What does the T state of hemoglobin do?",
+   "options": [
+    "It binds oxygen weakly",
+    "It binds oxygen tightly",
+    "It cannot bind oxygen"
+   ],
+   "correct": 0,
+   "why": "Allosteric enzymes use the same idea: two shapes with different affinities.",
+   "review": "myoglobin-hemoglobin"
+  },
+  {
+   "q": "What does a Hill coefficient above 1 mean?",
+   "options": [
+    "Binding at one site helps the others",
+    "There is a single site",
+    "The sites ignore each other"
+   ],
+   "correct": 0,
+   "why": "It measures how strongly sites work together.",
+   "review": "cooperativity"
+  }
+ ],
+ "figure": {
+  "figure": "enzyme-allostery-curves",
+  "caption": "At 4 mM, the same enzyme runs at 20, 50 or 80% of its maximum."
+ },
+ "chain": [
+  {
+   "cause": "A signal binds at a regulatory site",
+   "effect": "the balance between the T and R states shifts"
+  },
+  {
+   "cause": "More enzyme is in the R state",
+   "effect": "the substrate binds better and <i>K</i><sub>0.5</sub> falls"
+  },
+  {
+   "cause": "The curve slides to the left",
+   "effect": "the rate goes up at the same substrate concentration"
+  },
+  {
+   "cause": "The signal leaves",
+   "effect": "the enzyme slides back"
+  }
+ ],
+ "ideas": [
+  "Allosteric enzymes usually have several subunits and an <b>S-shaped</b> curve.",
+  "Use <b><i>K</i><sub>0.5</sub></b> in place of <i>K</i><sub>m</sub>, since the Michaelis-Menten equation does not hold.",
+  "<b>K-type effectors</b> move the curve sideways. <b>V-type effectors</b> change its height.",
+  "A steep curve (high <i>n</i>) turns a small change of substrate into a large change of rate.",
+  "<b>ATCase:</b> CTP slows it, ATP speeds it up, both at a regulatory subunit."
+ ],
+ "misconception": {
+  "wrong": "An allosteric inhibitor blocks the active site.",
+  "right": "It binds somewhere else and changes the shape of the enzyme. That is why it need not look like the substrate."
+ },
+ "check": [
+  "bch-enzyme-allostery-1",
+  "bch-enzyme-allostery-2",
+  "bch-enzyme-allostery-4",
+  "bch-enzyme-allostery-6",
+  "bch-enzyme-allostery-7",
+  "bch-enzyme-allostery-11",
+  "bch-enzyme-allostery-13",
+  "bch-enzyme-allostery-17"
+ ],
+ "summary": "Allosteric enzymes switch between a less active and a more active shape. Substrate and activators favor the active shape, and inhibitors favor the other. Because the signals bind at their own sites, the product of a long pathway can control the enzyme at its start. The change is fast and easily reversed."
+}

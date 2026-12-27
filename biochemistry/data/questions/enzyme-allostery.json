@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "enzyme-allostery-s1": {
+   "kind": "quantitative",
+   "title": "One enzyme, three conditions",
+   "text": "An allosteric enzyme has a <i>V</i><sub>max</sub> of 100 units in all three conditions. Its rate follows <i>v</i><sub>0</sub> = <i>V</i><sub>max</sub>[S]<sup><i>n</i></sup>/(<i>K</i><sub>0.5</sub><sup><i>n</i></sup> + [S]<sup><i>n</i></sup>) with <i>n</i> = 2.0 throughout. In the cell, [S] is 4.0 mM.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of two molecules (invented data for practice)",
+    "cols": [
+     "Condition",
+     "<i>K</i><sub>0.5</sub> (mM)"
+    ],
+    "rows": [
+     [
+      "No effector",
+      "4.0"
+     ],
+     [
+      "With molecule 1",
+      "2.0"
+     ],
+     [
+      "With molecule 2",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "enzyme-allostery-s2": {
+   "kind": "quantitative",
+   "title": "Taking an enzyme apart",
+   "text": "A large enzyme is split gently into two kinds of subunit, which are then tested separately. The end product of the pathway is added to some tubes.",
+   "invented": true,
+   "table": {
+    "caption": "Activity in % of the whole enzyme (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Activity",
+     "Activity with end product",
+     "Hill coefficient"
+    ],
+    "rows": [
+     [
+      "Whole enzyme",
+      "100",
+      "30",
+      "1.9"
+     ],
+     [
+      "Subunit C alone",
+      "130",
+      "130",
+      "1.0"
+     ],
+     [
+      "Subunit R alone",
+      "0",
+      "0",
+      "no activity"
+     ],
+     [
+      "C and R mixed again",
+      "98",
+      "32",
+      "1.9"
+     ]
+    ]
+   }
+  },
+  "enzyme-allostery-s3": {
+   "kind": "quantitative",
+   "title": "How sharp is the switch?",
+   "text": "Three enzymes have the same <i>K</i><sub>0.5</sub> of 1.0 mM and different Hill coefficients. The table gives the substrate needed for 10% and 90% of <i>V</i><sub>max</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Substrate needed (computed) (invented data for practice)",
+    "cols": [
+     "Hill coefficient",
+     "[S] for 10% (mM)",
+     "[S] for 90% (mM)"
+    ],
+    "rows": [
+     [
+      "1.0",
+      "0.11",
+      "9.0"
+     ],
+     [
+      "2.0",
+      "0.33",
+      "3.0"
+     ],
+     [
+      "4.0",
+      "0.58",
+      "1.73"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-enzyme-allostery-1",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does the curve of rate against substrate look for a typical allosteric enzyme?",
+   "options": [
+    "A straight line through zero",
+    "The same bend as a Michaelis-Menten curve",
+    "An S shape",
+    "A bell shape"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first substrates make it easier for the next ones to bind.",
+    "options": [
+     "A straight line would never level off.",
+     "That is the shape for an enzyme whose sites do not influence each other.",
+     "Right: slow at first, then steep, then level.",
+     "Rate against pH often looks like that."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-2",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate in the cell with molecule 1, in units?",
+   "stimulus": "enzyme-allostery-s1",
+   "why": {
+    "correct": "$\\frac{100 \\times 4.0^2}{2.0^2 + 4.0^2} = \\frac{1600}{20} = 80$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        4,
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 66.7,
+      "why": "That leaves out the squares. Here n is 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-3",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate in the cell with molecule 2, in units?",
+   "stimulus": "enzyme-allostery-s1",
+   "why": {
+    "correct": "$\\frac{100 \\times 16}{64 + 16} = 20$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        4,
+        8,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 33.3,
+      "why": "That leaves out the squares. Here n is 2.0."
+     },
+     {
+      "value": 80,
+      "why": "That is the rate with molecule 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-4",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would you describe the two molecules?",
+   "stimulus": "enzyme-allostery-s1",
+   "options": [
+    "Molecule 1 is an activator and molecule 2 is an inhibitor",
+    "Molecule 1 is an inhibitor and molecule 2 is an activator",
+    "Both of them are activators, since <i>V</i><sub>max</sub> stays high",
+    "Both of them are inhibitors, since <i>K</i><sub>0.5</sub> changes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both are K-type effectors: they move the curve sideways.",
+    "options": [
+     "Right: one lowers <i>K</i><sub>0.5</sub> and the other raises it.",
+     "A lower <i>K</i><sub>0.5</sub> means more activity at the same substrate.",
+     "Molecule 2 cuts the rate in the cell from 50 to 20 units.",
+     "The direction of the change matters. Molecule 1 raises the rate from 50 to 80."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-5",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The substrate now rises to 80 mM. How much do the two molecules matter?",
+   "stimulus": "enzyme-allostery-s1",
+   "options": [
+    "More than before, since more substrate binds",
+    "Hardly at all: all three rates are close to 100",
+    "Just as much as before, since they are still bound",
+    "Molecule 2 still cuts the rate to about 20 units"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A shift of <i>K</i><sub>0.5</sub> controls the rate when [S] is near <i>K</i><sub>0.5</sub>, which is where cells usually keep it.",
+    "options": [
+     "At 80 mM the sites are nearly full in all three conditions.",
+     "Right: 80 mM is at least ten times each <i>K</i><sub>0.5</sub>, so the rates are 99 or more.",
+     "What they shift is <i>K</i><sub>0.5</sub>, and that matters only near it.",
+     "At 80 mM the rate with molecule 2 is 99 units."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-6",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the end product bind?",
+   "stimulus": "enzyme-allostery-s2",
+   "options": [
+    "To the active site on subunit C",
+    "To the substrate, before it reaches the enzyme",
+    "To the free C and R subunits equally",
+    "To a regulatory site on subunit R"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One kind of subunit works and the other listens.",
+    "options": [
+     "Then subunit C alone would be slowed too.",
+     "Then subunit C alone would be slowed as well.",
+     "C alone does not respond to it at all.",
+     "Right: the end product has no effect unless R is present."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-7",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the Hill coefficient of 1.0 say about subunit C alone?",
+   "stimulus": "enzyme-allostery-s2",
+   "options": [
+    "It has a single active site left and no longer folds properly",
+    "It has lost its affinity for the substrate",
+    "Its active sites no longer influence each other",
+    "It binds the end product at its active site"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A value of 1 means independent sites and a Michaelis-Menten curve.",
+    "options": [
+     "It is 130% active, so it is folded.",
+     "The Hill coefficient is about how sites influence each other, not how tightly they bind.",
+     "Right: the link between them depended on the whole enzyme.",
+     "The end product has no effect on it."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-8",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might subunit C alone be faster than the whole enzyme?",
+   "stimulus": "enzyme-allostery-s2",
+   "options": [
+    "It has more active sites once it is free",
+    "R holds C partly in a slow shape, even without the end product",
+    "R uses up some of the substrate in the whole enzyme",
+    "R turns the product back into substrate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The whole enzyme spends part of its time in the less active T state.",
+    "options": [
+     "The sites are the same ones as before.",
+     "Right: without R, that restraint is gone.",
+     "R has no activity.",
+     "A subunit with no activity cannot do that."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-9",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor must the substrate rise to take the enzyme with <i>n</i> = 2.0 from 10% to 90%?",
+   "stimulus": "enzyme-allostery-s3",
+   "why": {
+    "correct": "$\\frac{3.0}{0.33} = 9$ times. In general the factor is $81^{1/n}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      81,
+      0.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 81,
+      "why": "That is the factor for n = 1.0."
+     },
+     {
+      "value": 3,
+      "why": "Compare 90% with 10%, not with the half point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-10",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of <i>V</i><sub>max</sub> does the enzyme with <i>n</i> = 4.0 reach at 2.0 mM?",
+   "stimulus": "enzyme-allostery-s3",
+   "why": {
+    "correct": "$\\frac{2.0^4}{1.0^4 + 2.0^4} = \\frac{16}{17} = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        2,
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 66.7,
+      "why": "That is for n = 1.0. Raise both numbers to the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-11",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a cell the substrate moves between 0.6 and 1.7 mM. Which enzyme is switched most fully by this change?",
+   "stimulus": "enzyme-allostery-s3",
+   "options": [
+    "The one with <i>n</i> = 1.0",
+    "The one with <i>n</i> = 2.0",
+    "The three respond alike, since they share one <i>K</i><sub>0.5</sub>",
+    "The one with <i>n</i> = 4.0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cooperativity turns a small change of substrate into a large change of rate.",
+    "options": [
+     "It goes from 38% to 63%.",
+     "It goes from about 27% to 74%.",
+     "They share the half point and differ in how steep the curve is there.",
+     "Right: it goes from about 11% to 89%."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-12",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do cells often control the first enzyme that is special to a pathway?",
+   "options": [
+    "It avoids making intermediates nobody needs",
+    "The first enzyme is the one with the lowest <i>K</i><sub>m</sub>",
+    "The first enzyme is the one that can bind the end product",
+    "Later enzymes work without a catalyst"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you want to stop a production line, stop it at the start.",
+    "options": [
+     "Right: nothing is wasted and nothing piles up.",
+     "Control is about position in the pathway, not about a low <i>K</i><sub>m</sub>.",
+     "Evolution can place a regulatory site on any enzyme. Position is the reason.",
+     "Each step has its own enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-13",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "CTP slows aspartate transcarbamoylase and ATP speeds it up. Both bind at the same regulatory site. What does this achieve?",
+   "options": [
+    "The cell makes CTP at a fixed rate, whatever it needs",
+    "CTP is made when it runs low and energy is plentiful",
+    "ATP is turned into CTP by the enzyme",
+    "CTP is broken down when ATP is high"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It balances the building blocks of RNA and DNA against each other.",
+    "options": [
+     "The point of the two signals is that the rate can change.",
+     "Right: high CTP says \"enough\", and high ATP says \"there is energy to make RNA and DNA\".",
+     "Here ATP is a signal. The enzyme does not change it.",
+     "The enzyme starts the making of CTP. It does not break it down."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-14",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A little of a transition state analog is added to an allosteric enzyme at low substrate. The rate goes up. How can an inhibitor do that?",
+   "options": [
+    "It is turned into product by the enzyme",
+    "It lowers the <i>K</i><sub>m</sub> of the uncatalyzed reaction",
+    "It fills a few sites and shifts the enzyme to the R state",
+    "It bonds to the regulatory site and stays there for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This surprising result is strong evidence that the active sites influence each other.",
+    "options": [
+     "An analog of the transition state is stable. It does not react.",
+     "A reaction without an enzyme has no <i>K</i><sub>m</sub>.",
+     "Right: the empty sites on the same molecule then work better. At higher doses it blocks them all.",
+     "A transition state analog fits the active site."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-15",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allosteric enzyme has <i>K</i><sub>0.5</sub> = 3.0 mM and <i>n</i> = 2. Write the setup for the share of <i>V</i><sub>max</sub> reached at 6.0 mM. Then give the number.",
+   "why": {
+    "correct": "$\\frac{6.0^2}{3.0^2 + 6.0^2} = \\frac{36}{45} = 0.80$."
+   },
+   "setup": {
+    "answer": "6.0^2/(3.0^2 + 6.0^2)",
+    "mistakes": [
+     {
+      "expr": "6.0/(3.0 + 6.0)",
+      "why": "That is the Michaelis-Menten form. Raise each concentration to the power n."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hill",
+      "args": [
+       6,
+       3,
+       2
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-16",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare two kinds of effector.",
+   "why": {
+    "correct": "K for the half point, V for the height."
+   },
+   "specific": {
+    "frame": "A K-type effector moves the curve ___. A V-type effector changes its ___. To beat a K-type inhibitor, the cell can add more ___.",
+    "slots": {
+     "a": {
+      "label": "K-type",
+      "options": [
+       "sideways",
+       "up or down",
+       "to a straight line"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a change of <i>V</i><sub>max</sub>.",
+       "2": "The curve keeps its S shape in most cases."
+      }
+     },
+     "b": {
+      "label": "V-type",
+      "options": [
+       "height",
+       "half point",
+       "time scale"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a K-type effector shifts.",
+       "2": "These are initial rates. Time is not on the axis."
+      }
+     },
+     "c": {
+      "label": "Remedy",
+      "options": [
+       "substrate",
+       "enzyme with no regulatory site",
+       "end product"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cell cannot swap its enzyme at once. More substrate already helps.",
+       "2": "More end product would slow the enzyme further."
+      }
+     }
+    },
+    "model": "A K-type effector moves the curve sideways, a V-type effector changes its height, and more substrate overcomes a K-type inhibitor."
+   }
+  },
+  {
+   "id": "bch-enzyme-allostery-17",
+   "unit": "enzyme-kinetics",
+   "topic": "enzyme-allostery",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about allosteric enzymes is right? Select all that apply.",
+   "options": [
+    "Their effectors resemble the substrate",
+    "A Lineweaver-Burk plot of a cooperative enzyme is curved",
+    "Their effectors form covalent bonds with them",
+    "They are slower than other enzymes when full"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Effectors come and go as their concentrations change.",
+    "options": [
+     "Not right: allosteric means \"other shape\". CTP looks nothing like aspartate.",
+     "Right: the straight line comes from the Michaelis-Menten equation, which does not hold here.",
+     "Not right: effectors bind weakly and leave again, so the control is quick to reverse.",
+     "Not right: nothing about allostery sets the top speed."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+<p>Bacteria need CTP to make RNA. When they have enough, they stop making more within moments. The message travels without a messenger: CTP itself binds to the first enzyme of its own pathway and slows it down. CTP looks nothing like the substrates of that enzyme, and it does not touch the active site.</p>
+
+<h2>Hemoglobin logic, now for enzymes</h2>
+<p>You met this idea with hemoglobin. A protein with several subunits switches between a T state and an R state. A molecule that binds one state better pulls the whole population that way. An <b>allosteric enzyme</b> does the same, and what changes is its activity.</p>
+<ul>
+<li><b>Substrate</b> prefers the R state. The first molecules to bind make the other sites better, so the curve is S-shaped.</li>
+<li><b>Activators</b> bind to a <b>regulatory site</b> and favor the R state.</li>
+<li><b>Inhibitors</b> bind to a regulatory site and favor the T state.</li>
+</ul>
+<p>The Michaelis-Menten equation does not give an S shape. Use the Hill form instead:</p>
+<p>$$v_0 = \frac{V_{max}[S]^n}{K_{0.5}^n + [S]^n}$$</p>
+<p><b><i>K</i><sub>0.5</sub></b> is the substrate concentration at half of <i>V</i><sub>max</sub>. It is not called <i>K</i><sub>m</sub>, because <i>K</i><sub>m</sub> belongs to the other equation. The exponent <i>n</i> is the Hill coefficient.</p>
+<figure id="fig-curves" data-fig="enzyme-allostery-curves"><figcaption>Computed with <i>n</i> = 2. All three curves have the same top. At the substrate level of the cell, the rate changes four times between inhibitor and activator.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: how much does an activator do?</b> An enzyme has <i>n</i> = 3 and <i>K</i><sub>0.5</sub> = 2.0 mM. An activator lowers <i>K</i><sub>0.5</sub> to 1.0 mM. The cell has 1.0 mM of substrate. Compare the rates.</p>
+<p><b>1. Without activator.</b> $\frac{1.0^3}{2.0^3 + 1.0^3} = \frac{1}{9} = 11\%$ of <i>V</i><sub>max</sub>.</p>
+<p><b>2. With activator.</b> $\frac{1.0^3}{1.0^3 + 1.0^3} = 50\%$.</p>
+<p><b>3. Compare.</b> The rate rises 4.5 times.</p>
+<p><b>4. See what cooperativity adds.</b> With <i>n</i> = 1 the rates would be 33% and 50%, a rise of just 1.5 times.</p>
+</div>
+
+<h2>Sideways or up and down</h2>
+<table class="compare">
+<thead><tr><th></th><th>K-type effector</th><th>V-type effector</th></tr></thead>
+<tbody>
+<tr><th>Changes</th><td><i>K</i><sub>0.5</sub></td><td><i>V</i><sub>max</sub></td></tr>
+<tr><th>On the graph</th><td>The curve moves sideways</td><td>The curve gets taller or shorter</td></tr>
+<tr><th>Works best when</th><td>[S] is near <i>K</i><sub>0.5</sub></td><td>At any [S]</td></tr>
+<tr><th>Can more substrate undo it?</th><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+<p>K-type effectors are more common. Some effectors do both.</p>
+
+<h2>Aspartate transcarbamoylase, taken apart</h2>
+<p><b>Aspartate transcarbamoylase</b> (ATCase) of the bacterium <i>E. coli</i> starts the pathway that ends in CTP. It has twelve chains: six catalytic and six regulatory.</p>
+<figure id="fig-atcase" data-fig="enzyme-allostery-atcase"><figcaption>A simplified side view. Going from T to R, the two layers of catalytic subunits move apart and turn. CTP and ATP compete for the same regulatory site.</figcaption></figure>
+<p>In the 1960s John Gerhart and Howard Schachman separated the two kinds of subunit. The catalytic part alone was fully active, but its curve was no longer S-shaped and CTP had no effect on it. The regulatory part alone had no activity but bound CTP. Mixed again, they behaved like the original enzyme. So the job of working and the job of listening sit on different chains.</p>
+<p>Why does ATP speed the enzyme up? A lot of ATP means that the cell has energy for making RNA and DNA. It also means that one building block is plentiful and its partners should keep up.</p>
+
+<div class="worked">
+<p><b>Worked problem: read a dissection experiment.</b> A whole enzyme has a Hill coefficient of 2.4 and loses 80% of its activity with end product. After a mild treatment, the Hill coefficient is 1.0 and end product has no effect, but the activity is as high as before. What happened?</p>
+<p><b>1. Is the active site intact?</b> Yes, the activity is still there.</p>
+<p><b>2. Do the sites still influence each other?</b> No, the Hill coefficient is 1.0.</p>
+<p><b>3. Is the regulatory site still connected?</b> No, the end product does nothing.</p>
+<p><b>4. Conclusion.</b> The treatment cut the link between subunits. It may have separated them or damaged the regulatory site.</p>
+</div>
+
+<h2>Why control the first step?</h2>
+<p>Pathways are often controlled at the first step that leads to one product and no other. Slowing that step stops the flow without leaving half-made molecules behind. The end product is the natural signal: when there is plenty, it slows its own pathway, and when it runs low, the brake comes off. Allosteric control takes effect in well under a second, because nothing needs to be made or broken.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing <i>K</i><sub>m</sub> for an S-shaped curve.</b> Use <i>K</i><sub>0.5</sub>.</li>
+<li><b>Mixing up allosteric and noncompetitive.</b> One word says where a molecule binds and that shape carries the message. The other says how the rates change.</li>
+<li><b>Forgetting the exponent.</b> It belongs on [S] and on <i>K</i><sub>0.5</sub>.</li>
+<li><b>Thinking that each allosteric effector is an inhibitor.</b> Activators use the same idea in the other direction.</li>
+</ul>
