@@ -42,7 +42,7 @@ export const COURSE_ID = `${SITE}${BASE}#course`;
 export const IDENTITY = {
   headline: 'one reaction at a time.',
   // Deep amber brown, provisional until Olivier has seen it.
-  accent: { ink: '#7A4A12', tint: '#FBF1E2', darkInk: '#F0CD9B', darkTint: 'rgba(230,180,110,0.12)', soft: '#F0CD9B' },
+  accent: { ink: '#3D3F47', tint: '#EEEFF2', darkInk: '#D5DAE2', darkTint: 'rgba(200,208,220,0.12)', soft: '#D5DAE2' },
   // An erlenmeyer flask: 24-px stroke paths, as every course card.
   iconPaths: '<path d="M9 3h6"/><path d="M10 3v6L4.8 18a2 2 0 0 0 1.700 3h11a2 2 0 0 0 1.700-3L14 9V3"/><path d="M7.500 14.500h9" stroke-opacity=".55"/>',
   firstRank: 'Proton Counter',

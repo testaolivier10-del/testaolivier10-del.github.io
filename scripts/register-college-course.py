@@ -9,7 +9,7 @@ import json, re, sys, collections
 
 COURSES = {
  'biochemistry': dict(name='Biochemistry', px='bch', G='Bch', order=17, short='Biochem', aliases=['biochem', 'bch'],
-  ink='#7A4A12', tint='#FBF1E2', dink='#F0CD9B', dtint='rgba(230,180,110,0.12)', bg='#4A2C0A', ac='#FFC46B',
+  ink='#3D3F47', tint='#EEEFF2', dink='#D5DAE2', dtint='rgba(200,208,220,0.12)', bg='#33353D', ac='#D9FF4D',
   hand='follow every electron', h1b='one reaction at a time.', first='Water, pH and buffers',
   ranks=['Proton Counter', 'Buffer Maker', 'Protein Folder', 'Enzyme Timer', 'Pathway Tracer', 'Metabolism Mapper', 'Biochemistry Legend'],
   lede='A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.',

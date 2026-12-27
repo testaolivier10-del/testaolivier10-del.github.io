@@ -70,5 +70,5 @@ its letter; notes under 700 words; a one number `setup` mistake (such as `4 / 2`
 ## Open points
 
 - `bch-buffers` phosphate pKa: we teach 6.86 (typical lab buffers) and say that dilute tables give about 7.2.
-- Identity (brown and amber, enzyme cover, "follow every electron", rank names) is provisional.
+- Identity (graphite and electric lime since 2026-12-27, when Olivier asked for a look distinct from AP® Physics 1; enzyme cover, "follow every electron", rank names) is provisional.
 - The engine still carries the pedigree drawing code from Genetics; nothing in Biochemistry uses it.
