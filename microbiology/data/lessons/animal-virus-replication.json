@@ -1,0 +1,73 @@
+{
+ "topic": "animal-virus-replication",
+ "hook": "A cell in a dish is infected at nine in the morning. For hours nothing comes out of it. By evening it is releasing hundreds of particles, and it is still alive, still releasing, the next day. Nothing in that cell was built for this. The virus is using machinery the cell built for itself.",
+ "prereq": [
+  {
+   "q": "What has to happen before a virus can enter a cell?",
+   "options": [
+    "A protein on the particle has to bind a molecule on the cell surface",
+    "The cell has to start dividing",
+    "The particle has to lose its capsid"
+   ],
+   "correct": 0,
+   "why": "Attachment comes first, and the fit at the surface decides which cells can be infected.",
+   "review": "virus-structure"
+  },
+  {
+   "q": "What does a phage leave outside the cell it infects?",
+   "options": [
+    "The empty particle",
+    "Its genome",
+    "A piece of host membrane"
+   ],
+   "correct": 0,
+   "why": "A phage injects the genome and the shell stays outside. Animal viruses usually enter whole.",
+   "review": "bacteriophage-cycles"
+  }
+ ],
+ "figure": {
+  "figure": "animal-virus-cycle",
+  "caption": "Attach, enter, uncoat, build, assemble, leave."
+ },
+ "chain": [
+  {
+   "cause": "A protein on the particle binds a host receptor",
+   "effect": "the particle is taken into the cell"
+  },
+  {
+   "cause": "Uncoating frees the genome from the capsid",
+   "effect": "the genome can be copied and read by the cell"
+  },
+  {
+   "cause": "The cell makes viral genomes and viral proteins",
+   "effect": "assembly puts them together into new particles"
+  },
+  {
+   "cause": "Particles bud out through a membrane or the cell breaks open",
+   "effect": "new particles are released, and the damage to the host follows the route they took"
+  }
+ ],
+ "ideas": [
+  "An animal virus cycle runs: attachment to a host receptor, entry, uncoating, copying and protein making, assembly, release.",
+  "The host receptor is a molecule the cell has for its own purposes, and which cell types carry it sets which tissues a virus can infect.",
+  "Enveloped particles usually bud out and take a piece of host membrane with them; the cell often survives and keeps releasing.",
+  "Particles with no envelope usually come out when the cell breaks open, in one wave.",
+  "In latency the genome stays in the cell without making particles and can start again later.",
+  "Because the virus uses the machinery of the cell, there are few steps a compound can block without harming the patient."
+ ],
+ "misconception": {
+  "wrong": "A cell that is releasing virus must be about to die.",
+  "right": "A cell releasing particles by budding out can keep doing so for hours or days while it goes on working. The cell breaking open is the other route, not the only one."
+ },
+ "check": [
+  "mbi-animal-virus-replication-1",
+  "mbi-animal-virus-replication-2",
+  "mbi-animal-virus-replication-5",
+  "mbi-animal-virus-replication-6",
+  "mbi-animal-virus-replication-8",
+  "mbi-animal-virus-replication-11",
+  "mbi-animal-virus-replication-13",
+  "mbi-animal-virus-replication-16"
+ ],
+ "summary": "An animal virus runs one cycle: it attaches to a host receptor, enters the cell, uncoats so that the genome is free, has the cell copy the genome and make viral proteins, assembles new particles, and releases them. Which cells carry the receptor sets which tissues the virus can infect. Enveloped viruses usually bud out and take a piece of host membrane as their envelope, often leaving the cell alive and exporting for hours, while viruses with no envelope usually leave when the cell breaks open in a single wave. Some viruses can also go latent, keeping the genome in a cell without making particles, which is why episodes return without any new exposure."
+}

@@ -1,0 +1,52 @@
+<p>A cell in a dish is infected at nine in the morning. For hours, nothing comes out of it. Measure inside the cell, though, and viral protein is piling up. By evening the cell is releasing hundreds of particles into the liquid above it, and the next morning it is still alive and still releasing. Nothing in that cell was built for making viruses. Every step uses machinery the cell built for itself, which is the central fact about animal virus infection and the central problem in treating one.</p>
+
+<h2>The six steps</h2>
+<p>Attachment comes first. A protein on the surface of the particle binds a <b>host receptor</b>, a molecule the cell carries for its own purposes. Entry follows, either by the cell taking the particle in or, for many enveloped viruses, by the envelope fusing with a cell membrane. Then comes <b>uncoating</b>: the capsid comes apart and the genome is free. Only now can anything be copied or read.</p>
+<p>In the synthesis step the cell makes viral genomes and viral proteins. In <b>assembly</b> those parts come together into new particles. Finally the particles are released, and how they leave matters more than it sounds.</p>
+<figure id="fig-cycle" data-fig="animal-virus-cycle"><figcaption>One cycle, from a molecule on the surface to particles leaving.</figcaption></figure>
+
+<h2>Where the receptor leads</h2>
+<p>Which cells carry the receptor decides which cells a virus can enter, and that largely decides what the illness looks like. A virus whose receptor sits on cells lining the airway gives a respiratory illness; one whose receptor sits on certain white blood cells causes a disease of the immune system. The receptor is not there for the virus, and the cell cannot simply drop it, because it is doing a job the cell needs.</p>
+
+<h2>Two ways out</h2>
+<p>Particles with no envelope usually leave when the cell breaks open: everything built inside comes out in one wave and the cell is destroyed. Enveloped particles usually leave by <b>budding out</b>, pushing through a host membrane and taking a piece of it as the envelope. The cell often survives for hours or days and keeps exporting particles.</p>
+<figure id="fig-release" data-fig="virus-release"><figcaption>One wave from a broken cell, or a steady stream from a living one.</figcaption></figure>
+<p>You can tell the two apart from measurements without ever seeing the cells.</p>
+<div class="worked">
+<p><b>Worked problem: reading a single cycle.</b> A dish of 1.0 × 10<sup>6</sup> cells is infected at once. At 10 hours there are 4 × 10<sup>7</sup> particles in the liquid and the viral protein inside the cells reads 260 units; at 24 hours there are 2 × 10<sup>8</sup> particles and the protein reads 310 units. What is the yield per cell, and how is the virus leaving?</p>
+<p><b>1. Yield:</b> $\frac{2 \times 10^8}{1.0 \times 10^6} = 200$ particles per cell.</p>
+<p><b>2. Rise in the liquid:</b> $\frac{2 \times 10^8}{4 \times 10^7} = 5$ times.</p>
+<p><b>3. Inside the cells:</b> almost unchanged, so the cells are still there and still making protein.</p>
+<p><b>4. Conclusion:</b> steady release from living cells, which is budding out. Cells breaking open would have emptied the inside measurement as the outside one rose.</p>
+</div>
+
+<h2>Finding the blocked step</h2>
+<p>Because the cycle is a sequence, an experiment that measures several steps at once tells you where a compound acts: find the first measurement that is abnormal.</p>
+<div class="worked">
+<p><b>Worked problem: which step?</b> Untreated infected cells release 1.0 × 10<sup>8</sup> particles. With compound X, virus binds the surface normally, no genome copies appear inside, and nothing is released. With compound Y, binding and copying are normal and 1 × 10<sup>4</sup> particles are released. Where does each act, and how large is the effect of Y?</p>
+<p><b>1. Compound X:</b> attachment is fine, copying is not, so X blocks entry, uncoating or the copying step. The experiment cannot separate those three.</p>
+<p><b>2. Compound Y:</b> everything up to copying is normal, so Y acts at assembly or release.</p>
+<p><b>3. Size of the effect of Y:</b> $\frac{1.0 \times 10^8 - 1 \times 10^4}{1.0 \times 10^8} \times 100 = 99.99\%$.</p>
+<p><b>4. A caution:</b> a compound that lowers release from 1.0 × 10<sup>8</sup> to 9 × 10<sup>7</sup> has done nothing worth reporting. Decide what counts as a real effect before reading the table.</p>
+</div>
+
+<h2>Latency</h2>
+<p>Some viruses add a state with no equivalent in the list above. In <b>latency</b> the genome stays inside a cell, often for life, while no particles are made. Nothing shows on a test that looks for particles, and a test for the genome is positive the whole time. Stress, another illness or a weakened immune response can restart particle production, so an episode returns with no new exposure from outside. Latency is the main reason some viral infections are controlled rather than cured: a treatment that stops particles from being made leaves the quiet genome untouched.</p>
+<table class="compare">
+<thead><tr><th>Measurement</th><th>Active infection</th><th>Latency</th></tr></thead>
+<tbody>
+<tr><th>Particles in a swab or in blood</th><td>Present</td><td>None found</td></tr>
+<tr><th>Viral genome in the tissue</th><td>Present</td><td>Present</td></tr>
+<tr><th>Patient infectious</th><td>Usually</td><td>Not while it lasts</td></tr>
+<tr><th>What ends it</th><td>The immune response, or treatment</td><td>Nothing yet, in most cases</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating entry and uncoating as one step.</b> A particle can get in and fail to release its genome.</li>
+<li><b>Assuming release kills the cell.</b> Budding out often leaves it alive and exporting.</li>
+<li><b>Calling the first abnormal measurement the only blocked step.</b> Several steps may lie between two measurements.</li>
+<li><b>Reading a small fall as an effect.</b> Against counts that span several powers of ten, a 10% difference is noise.</li>
+<li><b>Thinking a negative particle test means the virus is gone.</b> In latency the genome is still there.</li>
+</ul>

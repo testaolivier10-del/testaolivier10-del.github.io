@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "animal-virus-replication-s1": {
+   "kind": "quantitative",
+   "title": "One cycle in a dish",
+   "text": "Cells growing in a dish are all infected at once with an enveloped virus. At each time point the laboratory measures viral protein inside the cells and infectious particles in the liquid above them. The dish holds 1.0 × 10<sup>6</sup> cells.",
+   "invented": true,
+   "table": {
+    "caption": "Protein inside the cells and particles released (invented data for practice)",
+    "cols": [
+     "Hours after infection",
+     "Viral protein inside cells (units)",
+     "Infectious particles in the liquid"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "2",
+      "0",
+      "0"
+     ],
+     [
+      "6",
+      "40",
+      "0"
+     ],
+     [
+      "10",
+      "260",
+      "4 × 10<sup>7</sup>"
+     ],
+     [
+      "24",
+      "310",
+      "2 × 10<sup>8</sup>"
+     ]
+    ]
+   }
+  },
+  "animal-virus-replication-s2": {
+   "kind": "quantitative",
+   "title": "Four experimental compounds",
+   "text": "Each compound is added to infected cells in a dish and the laboratory records what it finds 12 hours later. Untreated cells release 1.0 × 10<sup>8</sup> particles.",
+   "invented": true,
+   "table": {
+    "caption": "Where each compound stops the cycle (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Virus bound to the cell surface",
+     "Viral genome copies inside",
+     "Particles released"
+    ],
+    "rows": [
+     [
+      "W",
+      "none",
+      "none",
+      "0"
+     ],
+     [
+      "X",
+      "normal",
+      "none",
+      "0"
+     ],
+     [
+      "Y",
+      "normal",
+      "normal",
+      "1 × 10<sup>4</sup>"
+     ],
+     [
+      "Z",
+      "normal",
+      "normal",
+      "9 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  },
+  "animal-virus-replication-s3": {
+   "kind": "quantitative",
+   "title": "A virus that comes back",
+   "text": "A patient has a virus that stays for life in nerve cells after the first illness. Samples are taken from the skin at the site of the original rash.",
+   "invented": true,
+   "table": {
+    "caption": "Swabs and nerve samples over a year (invented data for practice)",
+    "cols": [
+     "Month",
+     "Particles in a skin swab",
+     "Viral genome in the nerve cells"
+    ],
+    "rows": [
+     [
+      "0, first illness",
+      "high",
+      "present"
+     ],
+     [
+      "3",
+      "none found",
+      "present"
+     ],
+     [
+      "9",
+      "none found",
+      "present"
+     ],
+     [
+      "11, after a bad week",
+      "high",
+      "present"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-animal-virus-replication-1",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 6 hours there is viral protein inside the cells and nothing in the liquid. What is the cell doing?",
+   "stimulus": "animal-virus-replication-s1",
+   "options": [
+    "Taking in more virus particles from the liquid",
+    "Reading the genome and building parts",
+    "Breaking the viral protein down as fast as it appears",
+    "Releasing particles that the test is too insensitive to find"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every virus has a stretch after entry when the particle has gone and no new one has appeared yet.",
+    "options": [
+     "All the particles were taken up at the start, which is why the infection is in step.",
+     "Right: the parts exist, and no finished particle has left yet.",
+     "The protein is rising, so it is not being removed as fast as it is made.",
+     "The test found 4 × 10<sup>7</sup> four hours later, so it is far from insensitive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-2",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many infectious particles does the average cell release by 24 hours?",
+   "stimulus": "animal-virus-replication-s1",
+   "why": {
+    "correct": "$\\frac{2 \\times 10^8}{1.0 \\times 10^6} = 200$ particles per cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200000000.0,
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "particles per cell",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000000.0,
+        1000000.0
+       ]
+      },
+      "why": "That is the yield at 10 hours. The question asks about 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-3",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does the number of particles in the liquid rise between 10 and 24 hours?",
+   "stimulus": "animal-virus-replication-s1",
+   "why": {
+    "correct": "$\\frac{2 \\times 10^8}{4 \\times 10^7} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200000000.0,
+      40000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        200000000.0,
+        40000000.0
+       ]
+      },
+      "why": "That is the increase in the number of particles. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-4",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The viral protein inside the cells barely changes between 10 and 24 hours, while particles in the liquid rise fivefold. What does that pattern suggest about how this virus leaves?",
+   "stimulus": "animal-virus-replication-s1",
+   "options": [
+    "Cells are releasing particles steadily and staying alive",
+    "The cells broke open at 10 hours and released what they held",
+    "The particles in the liquid are multiplying on their own",
+    "The protein measurement stopped working after 10 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare what is inside with what is outside. Their shapes tell you whether the cell burst or is still exporting.",
+    "options": [
+     "Right: a steady release with the cells still working fits budding out through the membrane.",
+     "Then the protein inside the cells would have fallen away after 10 hours.",
+     "No virus particle multiplies outside a cell.",
+     "The same test gave sensible readings before and after, so there is no sign of that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-5",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which compound blocks attachment?",
+   "stimulus": "animal-virus-replication-s2",
+   "options": [
+    "Compound W",
+    "Compound X",
+    "Compound Y",
+    "Compound Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the first column that looks wrong. The step it belongs to is the one that is blocked.",
+    "options": [
+     "Right: nothing is bound to the cell surface, so the step before everything else failed.",
+     "Virus bound normally with X, so attachment worked.",
+     "Y let the genome be copied, which is well past attachment.",
+     "Z barely changed anything at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-6",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compound X leaves attachment normal and gives no genome copies. Which steps could it be blocking?",
+   "stimulus": "animal-virus-replication-s2",
+   "options": [
+    "The release of finished particles, and nothing earlier",
+    "Attachment, acting a second time later in the cycle",
+    "Assembly of new particles from parts already made",
+    "Entry, uncoating, or the copying of the genome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good experiment narrows the possibilities. It does not always leave exactly one.",
+    "options": [
+     "Release happens long after genome copying, which did not happen here.",
+     "Attachment was normal in the first column.",
+     "Assembly comes after copying, and no copies were made.",
+     "Right: any of those three would leave bound virus and no copies, and this experiment cannot separate them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-7",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does compound Y reduce the release of particles compared with untreated cells?",
+   "stimulus": "animal-virus-replication-s2",
+   "why": {
+    "correct": "Release falls from $1.0 \\times 10^8$ to $1 \\times 10^4$, a drop of $\\frac{1.0 \\times 10^8 - 1 \\times 10^4}{1.0 \\times 10^8} \\times 100 = 99.99\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100000000.0,
+        10000.0
+       ]
+      },
+      100000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10000.0,
+        100000000.0
+       ]
+      },
+      "why": "That is the share still released. The question asks for the reduction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-8",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compound Z leaves release at 9 × 10<sup>7</sup> instead of 1.0 × 10<sup>8</sup>. What is the most useful thing to say about Z?",
+   "stimulus": "animal-virus-replication-s2",
+   "options": [
+    "Z blocks assembly, since the fall is real",
+    "Z blocks release, since fewer particles came out",
+    "Z has little or no effect on this virus at the dose used",
+    "Z speeds up the cycle, so particles were released before the measurement"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Decide what counts as a real effect before you read the table, or every small wobble becomes a finding.",
+    "options": [
+     "A 10% fall is the kind of difference that appears between dishes without any compound.",
+     "The same small difference would be expected from ordinary variation between dishes.",
+     "Right: a tenth of a log is not a meaningful fall against counts that span four logs elsewhere.",
+     "Speeding the cycle up would not lower the 12 hour count by much either."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-9",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is happening in months 3 and 9?",
+   "stimulus": "animal-virus-replication-s3",
+   "options": [
+    "The virus has been cleared, and month 11 is a new infection from outside",
+    "The genome is in the cells and no particles are being made",
+    "Particles are being made but the swab misses them",
+    "The genome is being copied into thousands of new particles slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Latency is defined by the two things together: genome present, particles absent.",
+    "options": [
+     "The genome stayed in the nerve cells all along, so nothing was cleared.",
+     "Right: that state, with the ability to start again, is latency.",
+     "The same swab found plenty at months 0 and 11.",
+     "Slow production would still put particles on the swab."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-10",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a test that looks for particles on the skin come back negative in month 3, while a test for the viral genome in nerve cells is positive?",
+   "stimulus": "animal-virus-replication-s3",
+   "options": [
+    "The two tests look for different things, and only one of them is present then",
+    "The genome test is more sensitive, so it finds the same particles",
+    "The skin test fails in cold weather",
+    "The nerve cells make loose genome copies that spill into the skin without becoming particles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When two tests disagree, ask what each one actually detects before you call one of them wrong.",
+    "options": [
+     "Right: a particle test asks whether the virus is being made, and a genome test asks whether it is there at all.",
+     "It is a different sample and a different target, not a more sensitive version of the same test.",
+     "Nothing in the table is about weather or sample handling.",
+     "Nothing spills into the skin during latency, which is why the swab is negative."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-11",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from a virus being able to stay latent for years? Select all that apply.",
+   "stimulus": "animal-virus-replication-s3",
+   "options": [
+    "Treatment that only stops new particles from being made will not clear the genome",
+    "The patient is infectious between the episodes as well",
+    "Episodes can return after stress or illness without a new exposure",
+    "The virus also needs a bacterial host to survive the quiet months"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Latency is the main reason some viral infections are controlled rather than cured.",
+    "options": [
+     "Right: the quiet genome is untouched by anything aimed at particle production.",
+     "The swab found no particles in months 3 and 9.",
+     "Right: the virus is already there, so nothing has to come from outside.",
+     "Nothing here involves bacteria."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-12",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does uncoating do?",
+   "options": [
+    "It removes the envelope while the particle is still outside the cell",
+    "It wraps the genome in host membrane before release",
+    "It frees the genome from the capsid inside the cell",
+    "It cuts the host chromosome so the viral genome can enter it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Entry and uncoating are two steps. A particle can get in and still fail to release its genome.",
+    "options": [
+     "Losing the envelope outside would stop the particle from entering at all.",
+     "That is part of leaving the cell, not of getting started.",
+     "Right: the genome cannot be copied or read while it is still packed.",
+     "Not every virus enters the host chromosome, and uncoating is not a cutting step."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-13",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a virus that enters through one kind of host receptor often infect only a few cell types in the body?",
+   "options": [
+    "Because other cells destroy the particle before it can attach",
+    "Because some cell types lack that molecule",
+    "Because the virus swims a short distance in the body and stops",
+    "Because the immune system shields the other cell types from it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pattern of a disease often follows the pattern of one molecule in the body.",
+    "options": [
+     "Most cells simply do not bind it in the first place.",
+     "Right: no binding partner, no entry, however suitable the inside of the cell might be.",
+     "No virus particle swims anywhere; it is carried.",
+     "That would not explain a pattern that holds in a dish as well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-14",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enveloped virus buds out of a cell. Where does the envelope come from?",
+   "options": [
+    "From viral proteins that form a membrane around the particle",
+    "From the capsid, which flattens into a membrane as the particle leaves",
+    "From fat the cell releases into the liquid around it",
+    "From a membrane of the host cell, with viral proteins already in it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the envelope of a virus is made of host material with virus spikes stuck through it.",
+    "options": [
+     "Viruses do not build membranes from protein.",
+     "A capsid is protein and stays a capsid.",
+     "Loose fat in the medium is not what wraps a particle.",
+     "Right: the particle pushes through and takes a piece with it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-15",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about how an animal virus leaves a cell are supported by this topic? Select all that apply.",
+   "options": [
+    "Budding out kills the host cell as the first particle leaves",
+    "A cell that breaks open releases its particles in one go",
+    "A virus with no envelope leaves by budding out",
+    "A cell that buds out particles can go on releasing them for hours"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "How a virus leaves shapes what the infection looks like: a sudden wave of damage, or a long steady release.",
+    "options": [
+     "A budding cell often keeps releasing particles for hours.",
+     "Right: everything built inside comes out together.",
+     "Budding out is what gives a particle its envelope.",
+     "Right: the cell survives for a while and keeps exporting."
+    ]
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-16",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put one cycle of an animal virus in order. Complete the account.",
+   "why": {
+    "correct": "Attach, enter, uncoat, build, assemble, leave."
+   },
+   "specific": {
+    "frame": "The particle attaches to a ___ on the cell surface and enters. Next comes ___, which frees the genome. The cell then makes viral parts, which come together in ___, and the particles leave.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "host receptor",
+       "capsid",
+       "prophage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The capsid belongs to the virus, not the cell surface.",
+       "2": "A prophage is a phage genome in a bacterial chromosome."
+      }
+     },
+     "b": {
+      "label": "Second step",
+      "options": [
+       "uncoating",
+       "budding out",
+       "assembly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Budding out is a way of leaving, at the end.",
+       "2": "Assembly comes after the parts are made."
+      }
+     },
+     "c": {
+      "label": "Later step",
+      "options": [
+       "assembly",
+       "attachment",
+       "uncoating"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Attachment was the first step.",
+       "2": "Uncoating has already happened."
+      }
+     }
+    },
+    "model": "The particle attaches to a host receptor and enters, uncoating frees the genome, the parts come together in assembly, and the particles leave."
+   }
+  },
+  {
+   "id": "mbi-animal-virus-replication-17",
+   "unit": "viruses",
+   "topic": "animal-virus-replication",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it harder to design a compound that harms an animal virus than one that harms a bacterium, without harming the patient?",
+   "options": [
+    "The virus uses the machinery of the patient's own cells",
+    "Viruses are larger, so more of them has to be blocked",
+    "Viruses stay outside cells, out of reach of a compound in the blood",
+    "Bacteria divide more slowly, so there is more time to act"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The steps that belong to the virus alone, such as uncoating or a copying step the cell has no use for, are the ones worth aiming at.",
+    "options": [
+     "Right: most of what the virus relies on belongs to the cell, so attacking it attacks the cell.",
+     "Viruses are far smaller than bacteria.",
+     "The part of the cycle that matters happens inside cells.",
+     "Bacteria generally divide faster than an infection cycle takes."
+    ]
+   }
+  }
+ ]
+}
