@@ -1,0 +1,741 @@
+{
+ "stimuli": {
+  "membrane-potential-s1": {
+   "kind": "quantitative",
+   "title": "Liposomes with one kind of channel",
+   "text": "Liposomes are filled with one salt solution and placed in another. Some get a channel that passes K<sup>+</sup> and nothing else. The temperature is 37 °C, and voltages are inside minus outside.",
+   "invented": true,
+   "table": {
+    "caption": "Voltage across liposomes at 37 °C (invented data for practice)",
+    "cols": [
+     "Sample",
+     "K<sup>+</sup> inside (mM)",
+     "K<sup>+</sup> outside (mM)",
+     "K<sup>+</sup> channel",
+     "Voltage (mV)"
+    ],
+    "rows": [
+     [
+      "1",
+      "150",
+      "15",
+      "yes",
+      "−61"
+     ],
+     [
+      "2",
+      "150",
+      "15",
+      "no",
+      "0"
+     ],
+     [
+      "3",
+      "150",
+      "150",
+      "yes",
+      "0"
+     ]
+    ]
+   }
+  },
+  "membrane-potential-s2": {
+   "kind": "quantitative",
+   "title": "Ions around a nerve cell",
+   "text": "A nerve cell at 37 °C has a resting potential of −72 mV (inside minus outside).",
+   "invented": true,
+   "table": {
+    "caption": "A nerve cell at 37 °C (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Outside (mM)",
+     "Inside (mM)"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "4",
+      "140"
+     ],
+     [
+      "Na<sup>+</sup>",
+      "145",
+      "12"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "110",
+      "8"
+     ]
+    ]
+   }
+  },
+  "membrane-potential-s3": {
+   "kind": "quantitative",
+   "title": "A patch with a mutant channel",
+   "text": "A patch clamp records the current through one channel at 37 °C. The solutions have 5 mM K<sup>+</sup> and 145 mM Na<sup>+</sup> outside, and 145 mM K<sup>+</sup> and 5 mM Na<sup>+</sup> inside. Voltage is inside minus outside. Positive current is positive charge leaving the cell.",
+   "invented": true,
+   "table": {
+    "caption": "Current through one open channel at 37 °C (invented data for practice)",
+    "cols": [
+     "Voltage (mV)",
+     "Channel before mutation (pA)",
+     "Mutant channel (pA)"
+    ],
+    "rows": [
+     [
+      "−90",
+      "0.0",
+      "−7.0"
+     ],
+     [
+      "−60",
+      "3.0",
+      "−4.0"
+     ],
+     [
+      "−30",
+      "6.0",
+      "−1.0"
+     ],
+     [
+      "0",
+      "9.0",
+      "2.0"
+     ],
+     [
+      "30",
+      "12.0",
+      "5.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-membrane-potential-1",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three samples show is needed for a voltage?",
+   "stimulus": "membrane-potential-s1",
+   "options": [
+    "A K<sup>+</sup> gradient, with or without a channel",
+    "A K<sup>+</sup> gradient together with a way for K<sup>+</sup> to cross",
+    "A K<sup>+</sup> channel, with or without a gradient",
+    "A pump that splits ATP while the voltage is measured"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Samples 2 and 3 each remove one thing. That is what makes them good controls.",
+    "options": [
+     "Sample 2 has the gradient and no voltage.",
+     "Right: take away either one and the voltage is 0.",
+     "Sample 3 has the channel and no voltage.",
+     "There is no pump and no ATP in any sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-2",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The K<sup>+</sup> outside sample 1 is lowered from 15 to 1.5 mM. What voltage do you expect at 37 °C, in mV?",
+   "stimulus": "membrane-potential-s1",
+   "why": {
+    "correct": "$61.5 \\log\\frac{1.5}{150} = 61.5 \\times (-2) = -123$ mV. Each tenfold step adds about 61.5 mV at 37 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      1.5,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 123,
+      "why": "Check the sign. Positive ions leave, so the inside becomes negative."
+     },
+     {
+      "value": -615,
+      "why": "Voltage goes with the log of the ratio. Ten times less K+ outside adds one step, not a factor of ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-3",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does K<sup>+</sup> stop leaving sample 1 while there is still ten times more K<sup>+</sup> inside?",
+   "stimulus": "membrane-potential-s1",
+   "options": [
+    "The channels close once K<sup>+</sup> has crossed",
+    "The K<sup>+</sup> outside has reached 150 mM",
+    "The negative inside pulls K<sup>+</sup> back as hard as the gradient pushes it out",
+    "The liposomes run out of K<sup>+</sup> ions inside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At balance there is no net flow, even though the concentrations are far from equal.",
+    "options": [
+     "These channels stay open. Ions still cross, equally in both directions.",
+     "The outside stays at 15 mM. Only a tiny number of ions had to leave.",
+     "Right: that balance is what the equilibrium potential means.",
+     "Almost all the K<sup>+</sup> is still there."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-4",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium potential of Na<sup>+</sup>, in mV? Include the sign.",
+   "stimulus": "membrane-potential-s2",
+   "why": {
+    "correct": "$E = 61.5 \\log\\frac{145}{12} = 61.5 \\times 1.08 = +67$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      145,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        12,
+        145
+       ]
+      },
+      "why": "That has inside over outside. For a positive ion, outside goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-5",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the equilibrium potential of Cl<sup>−</sup>, in mV? Include the sign.",
+   "stimulus": "membrane-potential-s2",
+   "why": {
+    "correct": "The charge is −1, so $E = -61.5 \\log\\frac{110}{8} = -61.5 \\times 1.14 = -70$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      -1,
+      110,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        110,
+        8
+       ]
+      },
+      "why": "The charge of Cl− is −1, which turns the sign around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-6",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the driving force on K<sup>+</sup> at rest, in mV (membrane potential minus equilibrium potential)?",
+   "stimulus": "membrane-potential-s2",
+   "why": {
+    "correct": "$E_K = 61.5 \\log\\frac{4}{140} = -95$ mV. $-72 - (-95) = +23$ mV. A positive value means that positive ions are pushed out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -72,
+      {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        4,
+        140
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "equilibriumMv",
+         "args": [
+          1,
+          4,
+          140
+         ]
+        },
+        -72
+       ]
+      },
+      "why": "That is the equilibrium potential minus the membrane potential. Take them in the other order."
+     },
+     {
+      "value": -167,
+      "why": "Subtracting −95 is the same as adding 95."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-7",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many extra Cl<sup>−</sup> channels open while the cell is at rest. What happens to the voltage?",
+   "stimulus": "membrane-potential-s2",
+   "options": [
+    "It hardly changes",
+    "It jumps to about +70 mV",
+    "It falls to about −95 mV",
+    "It goes to 0 mV, as with any open channel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The channels still matter: they hold the cell near −70 mV and make it harder for other channels to move it.",
+    "options": [
+     "Right: Cl<sup>−</sup> is balanced near −70 mV, and the cell is already at −72 mV.",
+     "That would be the result if Cl<sup>−</sup> had a positive charge.",
+     "That is where K<sup>+</sup> would take the cell.",
+     "A channel pulls the voltage toward the equilibrium potential of its ion. Zero is the result for a channel that passes Na<sup>+</sup> and K<sup>+</sup> about equally."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-8",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what voltage does the current through the mutant channel change direction, in mV?",
+   "stimulus": "membrane-potential-s3",
+   "why": {
+    "correct": "The current goes from −1.0 pA at −30 mV to +2.0 pA at 0 mV, a rise of 0.10 pA for each mV. It passes 0 after 10 mV more, at −20 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -30,
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": -90,
+      "why": "That is where the channel before mutation has no current."
+     },
+     {
+      "value": -15,
+      "why": "That is halfway between the two voltages. The current is 0 only one third of the way along."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-9",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The channel before mutation has no current at −90 mV. What does this say about it?",
+   "stimulus": "membrane-potential-s3",
+   "options": [
+    "It is closed below −90 mV and open above",
+    "It passes Na<sup>+</sup> and nothing else",
+    "It passes K<sup>+</sup> and Na<sup>+</sup> equally well",
+    "It passes K<sup>+</sup> almost alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The voltage of zero current shows which ions pass. Compare it with the value for each ion.",
+    "options": [
+     "The current is a straight line, which is what an open channel gives.",
+     "Then it would have no current near +90 mV.",
+     "Then it would have no current near 0 mV.",
+     "Right: $61.5 \\log\\frac{5}{145} = -90$ mV is the equilibrium potential of K<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-10",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What has the mutation done?",
+   "stimulus": "membrane-potential-s3",
+   "options": [
+    "It has closed the channel, since some currents are negative",
+    "It lets some Na<sup>+</sup> through as well",
+    "It has made the pore wider, so that more K<sup>+</sup> passes",
+    "It has turned the channel into a pump"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A change in slope means more or less flow. A shift along the voltage axis means different ions.",
+    "options": [
+     "A negative current is an inward one. A closed channel gives none.",
+     "Right: the point of zero current moved from −90 toward the +90 mV of Na<sup>+</sup>.",
+     "The slope is still 0.10 pA for each mV. The total flow did not grow.",
+     "The current is 0 at one voltage and follows the driving force, as in any channel."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-11",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The outside solution is changed so that it has the same 145 mM K<sup>+</sup> and 5 mM Na<sup>+</sup> as the inside. Where is the current now zero?",
+   "stimulus": "membrane-potential-s3",
+   "options": [
+    "At −90 mV for both channels",
+    "At −90 mV before the mutation and −20 mV after",
+    "At 0 mV for both channels",
+    "Nowhere, because no ions can cross"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a useful check on the equipment as well. If the line misses 0 mV here, the recorded voltages are shifted.",
+    "options": [
+     "That value came from 5 mM K<sup>+</sup> outside, which has changed.",
+     "Both values depended on the old solutions.",
+     "Right: with no gradient for either ion, nothing flows at 0 mV.",
+     "Ions cross freely at any other voltage."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-12",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a membrane potential of −70 mV mean?",
+   "options": [
+    "The inside is 70 mV more negative than the outside",
+    "The outside is 70 mV more negative than the inside",
+    "The cell holds more negative ions than positive ones throughout",
+    "K<sup>+</sup> has stopped crossing the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say the convention each time: inside minus outside.",
+    "options": [
+     "Right: the value is inside minus outside.",
+     "That would be +70 mV.",
+     "The extra charge is a very thin layer at the membrane. The cytosol as a whole is neutral.",
+     "Ions cross all the time at rest."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-13",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "At 37 °C a cell has 5 mM K<sup>+</sup> and 140 mM Na<sup>+</sup> outside, and 135 mM K<sup>+</sup> and 15 mM Na<sup>+</sup> inside. Na<sup>+</sup> crosses 0.05 times as easily as K<sup>+</sup>, and other ions can be ignored. What is the membrane potential, in mV? Use $61.5 \\log\\frac{[K]_{out} + 0.05[Na]_{out}}{[K]_{in} + 0.05[Na]_{in}}$.",
+   "why": {
+    "correct": "Top: $5 + 0.05 \\times 140 = 12$. Bottom: $135 + 0.05 \\times 15 = 135.75$. $61.5 \\log\\frac{12}{135.75} = -65$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        5,
+        7
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        135,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        5,
+        135
+       ]
+      },
+      "why": "That is for K+ alone. The small leak of Na+ matters, because there is so much of it outside."
+     },
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        145,
+        150
+       ]
+      },
+      "why": "That counts Na+ as if it crossed as easily as K+. Multiply by 0.05 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-14",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The K<sup>+</sup> outside a cell doubles from 4 to 8 mM. What happens to the resting potential?",
+   "options": [
+    "It becomes more negative",
+    "It becomes less negative",
+    "It does not change, because the pump holds it steady",
+    "It becomes +8 mV"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the level of K<sup>+</sup> in blood is watched so closely. Heart cells are sensitive to it.",
+    "options": [
+     "More K<sup>+</sup> outside means a weaker push outward, so less negative charge is left inside.",
+     "Right: $E_K$ moves from −95 to −76 mV (37 °C, 140 mM inside), and the cell follows part of the way.",
+     "The pump keeps the gradients. The resting voltage follows the K<sup>+</sup> gradient.",
+     "The voltage depends on a ratio, not on the concentration itself."
+    ]
+   }
+  },
+  {
+   "id": "cel-membrane-potential-15",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A channel lets 1.6 × 10<sup>−12</sup> coulombs through each second (1.6 pA). One ion carries 1.6 × 10<sup>−19</sup> coulombs. Write the setup for the number of ions in 2.0 milliseconds. Then give the number, in thousands.",
+   "why": {
+    "correct": "$\\frac{1.6 \\times 10^{-12}}{1.6 \\times 10^{-19}} = 1.0 \\times 10^7$ ions each second. In 0.0020 s that is 20,000, or 20 thousand."
+   },
+   "setup": {
+    "answer": "1.6 * 10^(-12) / (1.6 * 10^(-19)) * 0.002 / 1000",
+    "mistakes": [
+     {
+      "expr": "1.6 * 10^(-12) / (1.6 * 10^(-19)) * 2 / 1000",
+      "why": "2.0 milliseconds is 0.0020 seconds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1.6e-12,
+           1.6e-19
+          ]
+         },
+         0.002
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "cel-membrane-potential-16",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell rests at −70 mV (inside minus outside). Suddenly its Na<sup>+</sup> channels open. Complete the statement.",
+   "why": {
+    "correct": "Whichever ion crosses most easily pulls the voltage toward its own equilibrium potential."
+   },
+   "specific": {
+    "frame": "Na<sup>+</sup> flows ___, and the voltage becomes ___. It heads toward about ___ mV.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "in",
+       "out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both its gradient and the voltage push Na<sup>+</sup> inward."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "less negative",
+       "more negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive charge is entering, which reduces the negative charge inside."
+      }
+     },
+     "c": {
+      "label": "Goal",
+      "options": [
+       "+67",
+       "−95",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the value for K<sup>+</sup>.",
+       "2": "Zero is not special. The voltage heads for the equilibrium potential of the ion that crosses."
+      }
+     }
+    },
+    "model": "Na<sup>+</sup> flows in, and the voltage becomes less negative. It heads toward about +67 mV."
+   }
+  },
+  {
+   "id": "cel-membrane-potential-17",
+   "unit": "membranes",
+   "topic": "membrane-potential",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sodium-potassium pumps of a cell are stopped with ouabain. Which statements about the next few seconds and hours are right? Select all that apply.",
+   "options": [
+    "The resting potential goes to 0 mV within a millisecond",
+    "The resting potential becomes strongly more negative",
+    "The voltage fades over a long time, as the gradients run down",
+    "K<sup>+</sup> channels close when the pump stops"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The pump charges the battery. The channels turn the stored gradient into a voltage.",
+    "options": [
+     "The gradients last much longer than that, and they set the voltage.",
+     "The pump moves one net positive charge out, so stopping it makes the inside slightly less negative.",
+     "Right: channels let K<sup>+</sup> out and Na<sup>+</sup> in, and nothing puts them back.",
+     "The channels are separate proteins and stay as they were."
+    ]
+   }
+  }
+ ]
+}

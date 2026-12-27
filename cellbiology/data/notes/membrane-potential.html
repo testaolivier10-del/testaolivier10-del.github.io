@@ -1,0 +1,53 @@
+<p>Fill a liposome with 150 mM K<sup>+</sup> and put it in 15 mM K<sup>+</sup>. Nothing happens, and the voltage is 0. Now add a channel that passes K<sup>+</sup> and nothing else. Within an instant the inside is 61 mV more negative than the outside. No ATP was spent, and hardly any K<sup>+</sup> has left. A gradient and a selective path were enough.</p>
+<p>On this page every voltage is <b>inside minus outside</b>, and the temperature is 37 °C.</p>
+
+<h2>Where the voltage comes from</h2>
+<figure id="fig-balance" data-fig="membrane-potential-balance"><figcaption>K<sup>+</sup> leaves without a negative partner, so charge separates across the membrane. The extra charges stay close to it on both sides.</figcaption></figure>
+<p>K<sup>+</sup> runs out down its gradient. Each ion that leaves takes a positive charge with it, and the negative ions cannot follow. The inside becomes negative, and that pulls K<sup>+</sup> back. Soon the pull equals the push, and the net flow stops. The voltage at that point is the <b>equilibrium potential</b> of K<sup>+</sup>. The Nernst equation gives it for any ion of charge <i>z</i>:</p>
+<p>$$E = \frac{RT}{zF} \ln\frac{c_{out}}{c_{in}}$$</p>
+<p>At 37 °C, in mV and with an ordinary log, this is $E = \frac{61.5}{z} \log\frac{c_{out}}{c_{in}}$. At 25 °C the number is 59 instead.</p>
+<div class="worked">
+<p><b>Worked problem: two equilibrium potentials.</b> A cell at 37 °C has 4.5 mM K<sup>+</sup> outside and 150 mM inside, and 1.2 mM Ca<sup>2+</sup> outside and 0.00010 mM inside.</p>
+<p><b>1. K<sup>+</sup>, z = +1.</b> $E = 61.5 \log\frac{4.5}{150} = 61.5 \times (-1.52) = -94$ mV.</p>
+<p><b>2. Ca<sup>2+</sup>, z = +2.</b> $E = \frac{61.5}{2} \log\frac{1.2}{0.00010} = 30.8 \times 4.08 = +125$ mV.</p>
+<p><b>3. Check the signs.</b> K<sup>+</sup> is high inside, so a negative inside is needed to hold it. Ca<sup>2+</sup> is high outside, so a positive inside is needed to keep it out.</p>
+</div>
+
+<h2>How few ions it takes</h2>
+<p>A round cell 20 µm wide needs only about 5 million extra charges on its membrane to reach −70 mV. It holds about 350 billion K<sup>+</sup>. So roughly one K<sup>+</sup> in 60,000 has to leave. Voltages can change in a millisecond while the concentrations stay the same. This is why you may use fixed concentrations in the Nernst equation.</p>
+
+<h2>Several ions at once</h2>
+<p>Real membranes pass more than one ion. Each ion pulls the voltage toward its own equilibrium potential, and the one that crosses most easily pulls hardest. The <b>Goldman equation</b> puts this into numbers. With K<sup>+</sup> and Na<sup>+</sup> alone, and with <i>p</i> for how easily Na<sup>+</sup> crosses compared with K<sup>+</sup>:</p>
+<p>$$V = 61.5 \log\frac{[K]_{out} + p[Na]_{out}}{[K]_{in} + p[Na]_{in}}$$</p>
+<figure id="fig-scale" data-fig="membrane-potential-scale"><figcaption>A nerve cell with 4 and 140 mM K<sup>+</sup>, 145 and 12 mM Na<sup>+</sup>, and 110 and 8 mM Cl<sup>−</sup> (outside and inside).</figcaption></figure>
+<p>At rest, K<sup>+</sup> channels are open and few Na<sup>+</sup> channels are. The <b>resting potential</b> therefore lies close to the value for K<sup>+</sup>, but not on it, because a little Na<sup>+</sup> leaks in. If Na<sup>+</sup> channels open, <i>p</i> jumps, and the voltage rushes toward +67 mV. A move in that direction, less negative, is a <b>depolarization</b>.</p>
+<p>The sodium-potassium pump has two roles, and students often mix them up. Its main role is to build the gradients. It also moves one more charge out than in, which adds only a few mV. Stop the pump, and the voltage hardly changes at first. It then fades as the gradients run down.</p>
+
+<h2>Which way will an ion go?</h2>
+<p>Take the <b>driving force</b>: the membrane potential minus the equilibrium potential.</p>
+<table class="compare">
+<thead><tr><th>In a cell at −72 mV, 37 °C</th><th>Equilibrium potential</th><th>Driving force</th><th>Flow through an open channel</th></tr></thead>
+<tbody>
+<tr><th>K<sup>+</sup></th><td>−95 mV</td><td>+23 mV</td><td>Out, gently</td></tr>
+<tr><th>Na<sup>+</sup></th><td>+67 mV</td><td>−139 mV</td><td>In, strongly</td></tr>
+<tr><th>Cl<sup>−</sup></th><td>−70 mV</td><td>−2 mV</td><td>Almost none</td></tr>
+</tbody>
+</table>
+<p>For a positive ion, a positive driving force means out. For a negative ion it is the reverse.</p>
+
+<h2>Listening to one channel</h2>
+<p>A <b>patch clamp</b> presses a clean glass tube onto the cell so tightly that current can pass only through the patch under it. The equipment holds the voltage and records the current. One channel shows up as sudden steps of a few pA, each step a channel opening or closing.</p>
+<div class="worked">
+<p><b>Worked problem: which ion does this channel pass?</b> With 140 mM K<sup>+</sup> inside and 14 mM outside, and with Na<sup>+</sup> the other way round (14 mM inside, 140 mM outside), an open channel has no current at −61 mV (37 °C).</p>
+<p><b>1. Work out both candidates.</b> K<sup>+</sup>: $61.5 \log\frac{14}{140} = -61.5$ mV. Na<sup>+</sup>: $61.5 \log\frac{140}{14} = +61.5$ mV.</p>
+<p><b>2. Compare.</b> The current is zero where K<sup>+</sup> is balanced, so the channel passes K<sup>+</sup>.</p>
+<p><b>3. Test the idea.</b> Raise K<sup>+</sup> outside to 140 mM. If you are right, the point of zero current moves to 0 mV. Changing Na<sup>+</sup> alone should not move it.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> Outside goes on top. For a positive ion that is high inside, the answer must be negative.</li>
+<li><b>Forgetting the charge.</b> Divide by <i>z</i>, sign included.</li>
+<li><b>Thinking that balance means equal concentrations.</b> At equilibrium the concentrations are unequal, and the voltage holds them there.</li>
+<li><b>Leaving out the temperature.</b> 61.5 is for 37 °C.</li>
+</ul>
