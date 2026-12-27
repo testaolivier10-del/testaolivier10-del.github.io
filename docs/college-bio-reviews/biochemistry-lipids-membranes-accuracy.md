@@ -1,7 +1,7 @@
 # Biochemistry Chapter 9, Lipids and membranes: accuracy review (2026-12-27)
 
 Read: 6 topics, 102 questions, 14 figures, 2 written problems. All solved before the keys were opened. **Wrong keys: none.**
-Every transport energy, ratio and potential was worked by hand with its sign; all agree.
+All numbers were recomputed in plain Python with no course code, signs included; all agree.
 
 ## Structures
 Read again from the drawn coordinates with a new script (RDKit, not the author's), then compared with the ChEBI page opened:

@@ -4,12 +4,13 @@ Read: 5 topics, 86 questions, 11 figures, 2 written problems. All solved before 
 result and one key that did not follow from its data (both fixed).**
 
 ## Stereochemistry
-Every structure was read again from the drawn coordinates with a new script (RDKit, not the author's): 7 open chains, 18 rings.
+Every structure was read again from the drawn coordinates with a new script (RDKit, not the author's): 7 open chains, 20 rings. The two chairs were checked by hand.
 - All give the expected R and S labels and SMILES. The flipped rings (fructose in sucrose, the middle unit of cellulose) were also turned by hand.
 - Same as the ChEBI page opened: open-chain D-glucose (42758, SMILES and 2R,3S,4R,5R), α- and β-D-glucopyranose (17925, 15903),
   β-D-galactopyranose (27667), and both halves of sucrose (17992).
 - Mannose: Wikipedia opened, epimer at carbon 2. Galactose: Wikipedia opened, epimer at carbon 4. No page with a full mannose structure opened.
 - Lactose, maltose and the mystery sugar: units checked as above, bond read from the drawing (β1→4, α1→4, β1→4). Lactose bond: Wikipedia.
+- All numeric keys were recomputed in plain Python with no course code.
 - Bead counts in `polysaccharides-ends`: 106 and 106, 15 branch points, 16 ends. Right.
 
 ## Changes
