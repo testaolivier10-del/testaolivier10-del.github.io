@@ -1,0 +1,869 @@
+{
+ "stimuli": {
+  "transmission-s1": {
+   "kind": "quantitative",
+   "title": "A kitchen outbreak",
+   "text": "After a shared lunch, 90 of the 300 people in an office fall ill with the same diarrheal illness. Investigators interview everyone.",
+   "invented": true,
+   "table": {
+    "caption": "Illness by food eaten (invented data for practice)",
+    "cols": [
+     "Food eaten",
+     "People who ate it",
+     "Ill among them",
+     "People who did not eat it",
+     "Ill among them"
+    ],
+    "rows": [
+     [
+      "Chicken salad",
+      "150",
+      "78",
+      "150",
+      "12"
+     ],
+     [
+      "Bread rolls",
+      "240",
+      "74",
+      "60",
+      "16"
+     ],
+     [
+      "Fruit cup",
+      "120",
+      "36",
+      "180",
+      "54"
+     ],
+     [
+      "Coffee",
+      "210",
+      "63",
+      "90",
+      "27"
+     ]
+    ]
+   }
+  },
+  "transmission-s2": {
+   "kind": "quantitative",
+   "title": "How long a virus is found on surfaces",
+   "text": "A laboratory places an invented virus on four surfaces and tests at intervals. The table shows the percent of the starting amount that is still found.",
+   "invented": true,
+   "table": {
+    "caption": "Percent still found over time (invented data for practice)",
+    "cols": [
+     "Hours",
+     "Steel",
+     "Plastic",
+     "Cardboard",
+     "Copper"
+    ],
+    "rows": [
+     [
+      "1",
+      "80",
+      "85",
+      "40",
+      "12"
+     ],
+     [
+      "4",
+      "55",
+      "60",
+      "14",
+      "1"
+     ],
+     [
+      "24",
+      "18",
+      "22",
+      "1",
+      "0"
+     ],
+     [
+      "48",
+      "4",
+      "6",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "transmission-s3": {
+   "kind": "quantitative",
+   "title": "Where cases sat in a waiting room",
+   "text": "One patient with an airborne disease sat in a waiting room for 40 minutes. Other people there later became ill. Distances are from the chair where the patient sat.",
+   "invented": true,
+   "table": {
+    "caption": "Cases by distance and timing (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "People",
+     "Fell ill",
+     "In the room after the patient left"
+    ],
+    "rows": [
+     [
+      "Under 2",
+      "14",
+      "9",
+      "No"
+     ],
+     [
+      "2 to 5",
+      "26",
+      "11",
+      "No"
+     ],
+     [
+      "Over 5",
+      "40",
+      "12",
+      "No"
+     ],
+     [
+      "Over 5",
+      "20",
+      "5",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "transmission-s4": {
+   "kind": "quantitative",
+   "title": "Hand hygiene on a ward",
+   "text": "Over four months a hospital ward records how often staff clean their hands when they should, and how many patients pick up an infection during care, per 1,000 patient-days.",
+   "invented": true,
+   "table": {
+    "caption": "Hand hygiene and new infections (invented data for practice)",
+    "cols": [
+     "Month",
+     "Hand hygiene (%)",
+     "Infections per 1,000 patient-days"
+    ],
+    "rows": [
+     [
+      "1",
+      "42",
+      "9.6"
+     ],
+     [
+      "2",
+      "58",
+      "7.1"
+     ],
+     [
+      "3",
+      "76",
+      "4.8"
+     ],
+     [
+      "4",
+      "88",
+      "3.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-transmission-1",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a reservoir of a pathogen?",
+   "options": [
+    "The patient who was infected first in an outbreak",
+    "A container of disinfectant used to clean surfaces",
+    "Where the pathogen lives between cases",
+    "Any surface that a pathogen has been found on recently"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Control often starts by asking where the pathogen lives when nobody is ill.",
+    "options": [
+     "That is the first case. The pathogen was somewhere before that.",
+     "A reservoir is a living or environmental home, not a cleaning supply.",
+     "Right: people, animals or the environment, depending on the species.",
+     "A surface that carries it briefly is a fomite, not a home."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-2",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who ate the chicken salad fell ill?",
+   "stimulus": "transmission-s1",
+   "why": {
+    "correct": "$\\frac{78}{150} = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      78,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        78,
+        300
+       ]
+      },
+      "why": "Divide by the 150 who ate it, not by everyone in the office."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-3",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the people who did not eat the chicken salad fell ill?",
+   "stimulus": "transmission-s1",
+   "why": {
+    "correct": "$\\frac{12}{150} = 8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        90
+       ]
+      },
+      "why": "Divide by the 150 who did not eat it, not by the ill."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-4",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times higher the risk was among the people who ate the fruit cup than among those who did not. Then give the number.",
+   "stimulus": "transmission-s1",
+   "why": {
+    "correct": "Both risks are 30%, so the ratio is 1.0. The fruit cup makes no difference."
+   },
+   "setup": {
+    "answer": "(36/120) / (54/180)",
+    "mistakes": [
+     {
+      "expr": "(36/120) / (54/120)",
+      "why": "The people who did not eat it number 180, not 120."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         36,
+         120
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         54,
+         180
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-transmission-5",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which food is most likely to have carried the pathogen?",
+   "stimulus": "transmission-s1",
+   "options": [
+    "Bread rolls",
+    "Chicken salad",
+    "Fruit cup",
+    "Coffee"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare eaters with non-eaters for each item. The item with the widest gap is the suspect.",
+    "options": [
+     "About 31% of those who ate them and 27% of those who did not fell ill, which is close to the same.",
+     "Right: 52% against 8% is a wide gap.",
+     "The two groups are both at 30%.",
+     "Both groups are at 30%."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-6",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Twelve people who did not eat the chicken salad still fell ill. What is the best explanation?",
+   "stimulus": "transmission-s1",
+   "options": [
+    "Some caught it from an ill person or a surface later",
+    "They misremembered and did eat the salad",
+    "The chicken salad was not the source",
+    "They had a different disease with the same symptoms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A vehicle such as food can start an outbreak that then spreads by other routes.",
+    "options": [
+     "Right: a food-borne outbreak often gains a second wave of person-to-person spread.",
+     "That could explain one or two people, but a better explanation covers twelve.",
+     "The gap between 52% and 8% still points to it.",
+     "There is no evidence here of a second illness."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-7",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook who feels perfectly well passes a gut pathogen to dozens of customers over months. What is the cook?",
+   "options": [
+    "A vector of the disease",
+    "A fomite for the pathogen",
+    "An opportunistic pathogen",
+    "A carrier of the pathogen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the early 1900s a cook in New York, Mary Mallon, spread typhoid fever this way for years while feeling healthy.",
+    "options": [
+     "A vector is an animal, usually an insect or tick, that carries the pathogen.",
+     "A fomite is a lifeless object.",
+     "That is a microbe, not a person.",
+     "Right: holding and shedding it while feeling well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-8",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the virus is lost from steel in the first 4 hours?",
+   "stimulus": "transmission-s2",
+   "why": {
+    "correct": "After 4 hours 55% is left, so 45% is gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the percent left. The question asks about the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-9",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Treat the loss on plastic as steady in the sense of a fixed fraction each hour. The amount falls from 85% at 1 hour to 6% at 48 hours. What fraction is left after each hour, on average?",
+   "stimulus": "transmission-s2",
+   "why": {
+    "correct": "Over 47 hours the amount falls by a factor of $\\frac{6}{85} = 0.0706$. Each hour keeps $0.0706^{1/47} = 0.945$, so about 94.5% is left after each hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        85
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        47
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        85
+       ]
+      },
+      "why": "That is the whole drop over 47 hours. Take the 47th root for one hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-10",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which surface would you most expect to break a chain of spread by touch?",
+   "stimulus": "transmission-s2",
+   "options": [
+    "Steel",
+    "Plastic",
+    "Cardboard",
+    "Copper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Copper surfaces have been tried on hospital door handles and rails for this reason.",
+    "options": [
+     "Almost a fifth of the virus is still there after a day.",
+     "It holds the virus at least as long as steel.",
+     "Better than plastic, and still 14% of the starting amount after 4 hours.",
+     "Right: 12% is left after an hour, and none by a day."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-11",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this table on its own not tell you?",
+   "stimulus": "transmission-s2",
+   "options": [
+    "Whether what is left is enough to infect anyone",
+    "How fast the virus disappears from cardboard",
+    "Which of the four surfaces holds on to the virus for longest",
+    "Whether anything is left on copper after 24 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A positive test on a surface is a starting point, not proof that the surface spread the disease.",
+    "options": [
+     "Right: finding the virus is not the same as there being enough to cause disease.",
+     "The cardboard column shows that.",
+     "Plastic and steel hold it longest, and the table shows that.",
+     "The copper column reads 0 at 24 hours."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-12",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a measles patient need a room with its own air handling, while a patient with an illness spread by large droplets does not?",
+   "options": [
+    "Measles particles are too heavy to be carried by moving air",
+    "Measles particles stay in the air and cross a room",
+    "Large droplets pass through walls and doors more easily",
+    "Measles is spread mostly by touching surfaces"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two routes call for different precautions, which is why hospitals label them separately.",
+    "options": [
+     "Heavy particles would fall quickly, which is the opposite of the problem.",
+     "Right: they can remain in the air of a room for up to two hours after the patient has left.",
+     "Droplets fall to the ground within a short distance of the patient.",
+     "Its main route is through the air."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-13",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who sat within 2 m fell ill?",
+   "stimulus": "transmission-s3",
+   "why": {
+    "correct": "$\\frac{9}{14} = 64\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        100
+       ]
+      },
+      "why": "Divide by the 14 people who sat there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-14",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the people who were over 5 m away and in the room at the same time fell ill?",
+   "stimulus": "transmission-s3",
+   "why": {
+    "correct": "$\\frac{12}{40} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        60
+       ]
+      },
+      "why": "Use only the 40 people in that row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-15",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row is the strongest evidence that this disease is not spread by large droplets alone?",
+   "stimulus": "transmission-s3",
+   "options": [
+    "Under 2 m",
+    "2 to 5 m",
+    "Over 5 m, in the room at the same time",
+    "Over 5 m, in the room after the patient left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Illness in people who entered later points to particles that stayed in the air.",
+    "options": [
+     "Droplet spread would also give a high percent close by.",
+     "It is suggestive, but a few large droplets can carry a short way past 2 m.",
+     "It is good evidence, although these people may have passed close by at some point.",
+     "Right: these people were never in the room with the patient, so droplets from the mouth could not reach them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-16",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure would do most to protect the people in the last row?",
+   "stimulus": "transmission-s3",
+   "options": [
+    "Asking everyone to stay 2 m apart",
+    "Cleaning the chairs between patients",
+    "Changing the room air before it is used again",
+    "Giving everyone in the building a course of the same antibiotic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match the measure to the route the evidence points at.",
+    "options": [
+     "They were never in the room with the patient at all.",
+     "That helps against spread by surfaces, which is not what this row shows.",
+     "Right: clearing the air is what removes particles that linger after the patient has gone.",
+     "Nothing here says the cause is a bacterium, and it does not address the route."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-17",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mosquito takes up a parasite with a blood meal. The parasite develops in the mosquito for 10 days before the mosquito can pass it on. What does this make the mosquito?",
+   "options": [
+    "A biological vector",
+    "A mechanical vector",
+    "A fomite",
+    "A reservoir in the environment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Spraying for mosquitoes or using nets breaks the chain where the vector is, not where the patient is.",
+    "options": [
+     "Right: the pathogen develops inside it, so it is part of the life cycle.",
+     "A mechanical vector carries a pathogen on its body, with no development inside.",
+     "A fomite is a lifeless object.",
+     "A living animal host is not an environmental reservoir, and the question asks about its role in carrying the pathogen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-18",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which situations fit the description of a zoonosis? Select all that apply.",
+   "options": [
+    "A farmer catches an illness from handling infected sheep",
+    "A student catches a cold from a classmate who is sneezing",
+    "A camper develops a fever after a tick that fed on deer bites them",
+    "A patient picks up a resistant bacterium from a hospital surface"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask where the pathogen normally lives. If the usual home is an animal, the disease is a zoonosis.",
+    "options": [
+     "Right: the pathogen moved from animals to a person.",
+     "Both are people, so no animal is involved.",
+     "Right: the pathogen comes from an animal, carried by a vector.",
+     "This is a healthcare-associated infection with a lifeless object in the chain."
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-19",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the infection rate fall from month 1 to month 4?",
+   "stimulus": "transmission-s4",
+   "why": {
+    "correct": "$\\frac{9.6 - 3.2}{9.6} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.6,
+        3.2
+       ]
+      },
+      9.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.2,
+        9.6
+       ]
+      },
+      "why": "That is the share remaining. The question asks about the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-20",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ward has 1,250 patient-days in month 4. How many infections does the month 4 rate predict?",
+   "stimulus": "transmission-s4",
+   "why": {
+    "correct": "$3.2 \\times \\frac{1250}{1000} = 4$ infections."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.2,
+        1250
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.2,
+        1250
+       ]
+      },
+      "why": "The rate is per 1,000 patient-days, so divide the days by 1,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-transmission-21",
+   "unit": "infection-epidemiology",
+   "topic": "transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colleague says these numbers prove that hand hygiene caused the fall. What is the fairest reply?",
+   "stimulus": "transmission-s4",
+   "options": [
+    "The numbers prove nothing, since both could have changed by chance",
+    "They fit well, but other changes on the ward could share the credit",
+    "Causation is shown because the two moved together month by month",
+    "The rate should be compared with the number of patients, not patient-days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Watching one thing change alongside another is good evidence. It is not the same as an experiment.",
+    "options": [
+     "A fall of two thirds alongside a doubling of hand hygiene is unlikely to be chance alone.",
+     "Right: new cleaning routines or fewer tubes and lines could have changed at the same time.",
+     "Moving together is a good sign, not proof on its own.",
+     "Patient-days are the better measure, because longer stays carry more risk."
+    ]
+   }
+  }
+ ]
+}
