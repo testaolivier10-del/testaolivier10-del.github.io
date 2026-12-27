@@ -23,3 +23,10 @@ one line each in `docs/college-bio-needs-author.md`.
 
 Write `docs/college-bio-reviews/<course>-<chapter>-accuracy.md` (under 50 lines a chapter): each change and why, wrong keys, what could not be
 confirmed. Reply in under 12 lines: wrong keys, serious problems, what is still unchecked.
+
+## Closing pass (2026-12-27, evening)
+Work only from the "never searched" and "not confirmed" lists in your files. Web search is shared and limited: at most 70 searches each, one
+per data set or problem, with the setting and the numbers or the exact question in the query; open a page only when the result looks close.
+Order: written problems, then sets with a classic design, then the rest. Facts: health first, then any a key leans on, then the others. If
+the limit runs out, stop searching and say so. A match in both data and question is rewritten with new data, solved again in plain Python.
+In the report, replace the old "never searched" list with what is left, so the file shows the current state.
