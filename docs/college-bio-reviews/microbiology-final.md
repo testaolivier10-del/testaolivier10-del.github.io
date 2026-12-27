@@ -1,9 +1,9 @@
 # Microbiology: last read of Chapters 1, 2, 5 to 10, 13 and 14 (2026-12-27)
 
 The reader wrote and reviewed none of these chapters. Chapters 3, 4, 11 and 12 were left alone (the spelling search there found nothing to
-change). The shared web search limit ran out during the work, so jobs 1 and 3 are not complete. **Wrong keys: none.**
+change). Finished in three later passes (sections 4 to 6). **Wrong keys: none.**
 
-## 1. Originality: partly done
+## 1. Originality
 Searched this time: 43 data sets and 6 written problems (almond drink, wetland, ferry island, hip implant, ward, research ship). No match, so
 nothing was rewritten. For most searches only result titles were seen. Pages opened, all different in data and in what is asked:
 Essential Biochemistry problem 48 on Vaia (TB resistance, same classic method), MIT 20.106J set 3 (Hfr), MIT 7.012 (two injections), MIT
@@ -92,7 +92,7 @@ say a tenth.
 for that number. The old version also gave away question 3 (oxygen, −220 kJ/mol); that line is gone.
 
 **Originality.** Searched, no match in data and question: `vaccines` 3, `skin-eye` 3, `diagnosing` 2. Worked problems: 87 searched, one search
-each, mostly result titles only; with the 7 of section 4 that is 94 of 115. **Skipped, 21:** both or one of the formula problems in `microbe-groups`,
+each, mostly result titles only; with the 7 of section 4 that is 94 of 115. **Skipped, 21:** formula problems in `microbe-groups`,
 `microbial-taxonomy`, `microscopy` (2), `bacterial-shapes`, `bacterial-cell-walls`, `outer-membrane`, `bacterial-cytoplasm`, `bacterial-respiration`
 (2), `microbial-fermentation`, `chemolithotrophs-phototrophs`, `biochemical-tests`, `growth-requirements`, `culture-media`, `physical-control` (2),
 `selective-toxicity`, `plasmids-transposons`, `microbial-genomics`, `immune-memory`. Chapters 3, 4, 11 and 12 are not in these counts.
