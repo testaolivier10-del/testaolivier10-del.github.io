@@ -78,31 +78,35 @@
   },
   "transporters-channels-s3": {
    "kind": "quantitative",
-   "title": "Water and swelling eggs",
-   "text": "Frog eggs take up water slowly. RNA for a test protein is injected into some eggs, and two days later the eggs are moved to very dilute water. The time until each egg bursts is recorded.",
+   "title": "How fast does water leave?",
+   "text": "Sealed vesicles are made from pure lipid, with or without protein H. They are mixed with a solution that holds more of a solute that cannot cross the membrane, so water leaves and they shrink. The rate of shrinking is measured at two temperatures. In a separate test the leak of H<sup>+</sup> is measured.",
    "invented": true,
    "table": {
-    "caption": "Time for eggs to burst (invented data for practice)",
+    "caption": "Water and H<sup>+</sup> crossing the membrane of vesicles, in relative units (invented data for practice)",
     "cols": [
-     "Injected with",
-     "Time to burst (min)"
+     "Vesicles",
+     "Water, 10 °C",
+     "Water, 30 °C",
+     "H<sup>+</sup> leak, 30 °C"
     ],
     "rows": [
      [
-      "Water",
-      "over 60"
+      "Lipid alone",
+      "2",
+      "8",
+      "1.0"
      ],
      [
-      "RNA for protein H",
-      "4"
+      "Lipid with protein H",
+      "40",
+      "64",
+      "1.0"
      ],
      [
-      "RNA for protein H, then mercury added",
-      "55"
-     ],
-     [
-      "RNA for a K<sup>+</sup> channel",
-      "over 60"
+      "Lipid with protein H, heated first until it unfolds",
+      "2",
+      "9",
+      "1.1"
      ]
     ]
    }
@@ -391,19 +395,19 @@
    "q": "What is the best conclusion about protein H?",
    "stimulus": "transporters-channels-s3",
    "options": [
-    "It weakens the eggs so that they burst under any conditions",
-    "It pumps water into the egg with ATP",
+    "It opens wide holes that let small ions through as well",
+    "It pumps water out of the vesicles with ATP",
     "It is a water channel",
-    "It is a K<sup>+</sup> channel that also passes water"
+    "It carries H<sup>+</sup> out together with water"
    ],
    "correct": 2,
    "why": {
-    "correct": "The two controls rule out damage by the needle and an effect of making any foreign channel.",
+    "correct": "The heated sample is the control. It holds the same protein, so the effect needs the protein in its folded shape.",
     "options": [
-     "Mercury protects them, so the bursting depends on the protein working.",
-     "Water flows in by itself from the dilute bath. No pump is needed.",
-     "Right: eggs that make it take up water at least 15 times faster.",
-     "The known K<sup>+</sup> channel in the last row does not speed up swelling."
+     "Then H<sup>+</sup> would leak faster too, and it does not.",
+     "No ATP was added, and water leaves by itself toward the side with more solute.",
+     "Right: with the folded protein, water leaves 8 to 20 times faster.",
+     "The leak of H<sup>+</sup> is the same with and without it."
     ]
    }
   },
@@ -415,22 +419,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the row with the K<sup>+</sup> channel add?",
+   "q": "Warming from 10 to 30 °C speeds up water 4 times in lipid alone, and 1.6 times with protein H. What does this suggest?",
    "stimulus": "transporters-channels-s3",
    "options": [
-    "It shows that making just any foreign membrane protein does not cause swelling",
-    "It shows that K<sup>+</sup> is needed for water to enter",
-    "It shows that mercury blocks K<sup>+</sup> channels",
-    "It shows that the eggs were dead at the start"
+    "With H, water has an open path and need not wait for lipid tails to move apart",
+    "Protein H unfolds at 30 °C and stops working",
+    "Protein H is a pump that needs warmth to start",
+    "Water needs a protein to cross a membrane made of lipid"
    ],
    "correct": 0,
    "why": {
-    "correct": "Water-injected eggs control for the needle. This row controls for the load of making a channel.",
+    "correct": "Crossing lipid takes gaps between moving tails, and warmth makes many more of them. A pore is there all the time.",
     "options": [
-     "Right: the effect belongs to protein H.",
-     "Eggs without the channel hold K<sup>+</sup> as well. This row does not test for it.",
-     "Mercury was not added in that row.",
-     "Dead eggs could not make protein from RNA."
+     "Right: a ready-made pore depends much less on how the tails move.",
+     "Water still leaves 8 times faster with H than without it at 30 °C.",
+     "It already works well at 10 °C, and there is no energy source for a pump.",
+     "It does cross, at rates of 2 and 8. It is only slower."
     ]
    }
   },
@@ -442,7 +446,7 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "Protein H lets billions of water molecules through each second and yet keeps protons out. Why does this matter to a cell?",
+   "q": "One copy of protein H can let billions of water molecules through each second, and yet H<sup>+</sup> leaks no faster with it. Why does this matter to a cell?",
    "stimulus": "transporters-channels-s3",
    "options": [
     "Protons would turn the water in the cell into ice",

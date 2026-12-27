@@ -85,7 +85,7 @@
   "er-translocation-s3": {
    "kind": "quantitative",
    "title": "Counting sugars on a gel",
-   "text": "A protein has four Asn-X-Ser/Thr sites, at positions 60, 118, 205 and 260. Each block of sugars adds about 2.5 kDa. The protein and mutants are made with microsomes. An enzyme can then remove all the sugars.",
+   "text": "A protein has four Asn-X-Ser/Thr sites, at positions 47, 131, 188 and 274. Each block of sugars adds about 2.5 kDa. The protein and mutants are made with microsomes. An enzyme can then remove all the sugars.",
    "invented": true,
    "table": {
     "caption": "Sizes of a protein made with microsomes (invented data for practice)",
@@ -97,23 +97,23 @@
     "rows": [
      [
       "Natural",
-      "51.5",
-      "44.0"
+      "43.5",
+      "36.0"
      ],
      [
-      "Asn 60 changed to Gln",
-      "49.0",
-      "44.0"
+      "Asn 47 changed to Gln",
+      "41.0",
+      "36.0"
      ],
      [
-      "Asn 118 changed to Gln",
-      "49.0",
-      "44.0"
+      "Asn 131 changed to Gln",
+      "41.0",
+      "36.0"
      ],
      [
-      "Asn 205 changed to Gln",
-      "51.5",
-      "44.0"
+      "Asn 188 changed to Gln",
+      "43.5",
+      "36.0"
      ]
     ]
    }
@@ -235,7 +235,7 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "The pause keeps a protein that belongs in the ER from being finished in the cytosol. It is strong in this wheat germ type of mix and weaker in others.",
+    "correct": "The pause keeps a protein that belongs in the ER from being finished in the cytosol. It is strong in mixes made from wheat germ and weaker in some others.",
     "options": [
      "Production falls from 100 to 20.",
      "With microsomes the same mRNA is translated well.",
@@ -309,7 +309,7 @@
    "q": "How many blocks of sugar does the natural protein carry?",
    "stimulus": "er-translocation-s3",
    "why": {
-    "correct": "$\\frac{51.5 - 44.0}{2.5} = 3$ blocks."
+    "correct": "$\\frac{43.5 - 36.0}{2.5} = 3$ blocks."
    },
    "numeric": {
     "from": {
@@ -318,8 +318,8 @@
       {
        "fn": "sub",
        "args": [
-        51.5,
-        44
+        43.5,
+        36
        ]
       },
       2.5
@@ -346,10 +346,10 @@
    "q": "Which site carries no sugar in the natural protein?",
    "stimulus": "er-translocation-s3",
    "options": [
-    "Asn 60",
-    "Asn 118",
-    "Asn 205",
-    "Asn 260"
+    "Asn 47",
+    "Asn 131",
+    "Asn 188",
+    "Asn 274"
    ],
    "correct": 2,
    "why": {
@@ -358,7 +358,7 @@
      "Changing it makes the protein 2.5 kDa smaller, so it carries a block.",
      "Changing it takes one block away.",
      "Right: changing it does nothing to the size.",
-     "Three blocks are present and 205 has none, so 260 must have one."
+     "Three blocks are present and 188 has none, so 274 must have one."
     ]
    }
   },
@@ -370,16 +370,16 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What size do you expect, in kDa, for a protein with both Asn 60 and Asn 260 changed, before the sugars are removed?",
+   "q": "What size do you expect, in kDa, for a protein with both Asn 47 and Asn 274 changed, before the sugars are removed?",
    "stimulus": "er-translocation-s3",
    "why": {
-    "correct": "Both sites carry a block, so two blocks are lost: $51.5 - 2 \\times 2.5 = 46.5$ kDa."
+    "correct": "Both sites carry a block, so two blocks are lost: $43.5 - 2 \\times 2.5 = 38.5$ kDa."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      51.5,
+      43.5,
       5
      ]
     },
@@ -388,12 +388,12 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 49,
-      "why": "That is the loss of one block. Work out first whether Asn 260 carries one."
+      "value": 41,
+      "why": "That is the loss of one block. Work out first whether Asn 274 carries one."
      },
      {
-      "value": 44,
-      "why": "One block, on Asn 118, is still there."
+      "value": 36,
+      "why": "One block, on Asn 131, is still there."
      }
     ]
    }

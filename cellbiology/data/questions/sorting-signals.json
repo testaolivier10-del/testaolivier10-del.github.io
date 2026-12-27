@@ -37,41 +37,35 @@
   },
   "sorting-signals-s2": {
    "kind": "quantitative",
-   "title": "Staying in the ER",
-   "text": "Cells are pulsed with labeled amino acids. After 4 hours the share of each labeled protein that has left the cell is measured. Protein M normally stays in the ER and ends in KDEL.",
+   "title": "When the receptor for KDEL is scarce",
+   "text": "Protein M normally stays in the ER and ends in KDEL. Three kinds of cell get labeled amino acids for a short time. After 6 hours the share of labeled protein M that has left the cell is measured, and the share that carries a sugar change made only in the Golgi. A digestive enzyme without KDEL is followed as well.",
    "invented": true,
    "table": {
-    "caption": "Protein outside the cell after 4 hours (invented data for practice)",
+    "caption": "Protein M and a digestive enzyme after 6 hours (invented data for practice)",
     "cols": [
-     "Protein",
-     "Ends in",
-     "Found outside the cell (%)"
+     "Cells",
+     "Protein M outside the cell (%)",
+     "Protein M in the cell with the Golgi change (%)",
+     "Digestive enzyme outside the cell (%)"
     ],
     "rows": [
      [
-      "Protein M",
-      "KDEL",
-      "3"
+      "Natural",
+      "4",
+      "12",
+      "88"
      ],
      [
-      "Protein M, shortened",
-      "last four removed",
-      "58"
-     ],
-     [
-      "A digestive enzyme",
-      "its own end",
+      "One tenth of the usual KDEL receptor",
+      "46",
+      "31",
       "90"
      ],
      [
-      "The enzyme, extended",
-      "KDEL",
-      "8"
-     ],
-     [
-      "The enzyme, extended",
-      "KDAS",
-      "87"
+      "Natural, making 30 times more of another protein that ends in KDEL",
+      "39",
+      "28",
+      "86"
      ]
     ]
    }
@@ -97,12 +91,12 @@
      [
       "100,000",
       "60",
-      "71"
+      "45"
      ],
      [
       "500,000",
       "13",
-      "24"
+      "7"
      ]
     ]
    }
@@ -174,7 +168,7 @@
    "q": "What does construct 3 add?",
    "stimulus": "sorting-signals-s1",
    "options": [
-    "The receptor reads SKL only at the free end of the chain",
+    "The receptor reads SKL only at the very end of the chain",
     "GFP hides any signal placed next to it",
     "SKL at the start sends proteins into the nucleus",
     "SKL is cut off when it is made at the start of a chain"
@@ -225,22 +219,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the job of the KDAS row?",
+   "q": "What is the job of the last column?",
    "stimulus": "sorting-signals-s2",
    "options": [
-    "To show that the enzyme can be made in these cells",
-    "To show that adding just any four amino acids does not hold the enzyme back",
-    "To show that KDAS is a signal for leaving the cell",
-    "To show that protein M is found in the ER"
+    "To show that the digestive enzyme also ends in KDEL",
+    "To show that secretion as a whole has not changed",
+    "To show that the receptor is needed to make the enzyme",
+    "To show that protein M turns into the enzyme"
    ],
    "correct": 1,
    "why": {
-    "correct": "A good control has the same size and position and changes the part you think matters.",
+    "correct": "A good comparison protein takes the same path out and lacks the one part that you think matters.",
     "options": [
-     "The row with its own end already shows that.",
-     "Right: the length is the same and the effect is gone, so the exact sequence matters.",
-     "The enzyme leaves just as well without it, 90% against 87%.",
-     "No row here looks inside the cell."
+     "It has no KDEL, which is why it was chosen.",
+     "Right: it stays near 88%, so the change is special to proteins with KDEL.",
+     "It is made and secreted just as well with little receptor.",
+     "They are two different proteins, followed separately."
     ]
    }
   },
@@ -252,34 +246,34 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor does KDEL lower the share of the enzyme that leaves the cell, compared with KDAS?",
+   "q": "By what factor does the share of protein M outside the cell rise when the receptor is cut to one tenth?",
    "stimulus": "sorting-signals-s2",
    "why": {
-    "correct": "$\\frac{87}{8} = 10.9$ times. KDAS is the right comparison, since both proteins are four amino acids longer."
+    "correct": "$\\frac{46}{4} = 11.5$ times. Fewer receptors bring back fewer copies."
    },
    "numeric": {
     "from": {
      "fn": "fold",
      "args": [
-      87,
-      8
+      46,
+      4
      ]
     },
     "prob": false,
-    "tol": 0.15,
+    "tol": 0.2,
     "mistakes": [
      {
       "from": {
        "fn": "fold",
        "args": [
-        90,
-        8
+        39,
+        4
        ]
       },
-      "why": "That compares with the enzyme that has no extension. Use the one with the same length."
+      "why": "That uses the row with extra cargo. Use the row with one tenth of the receptor."
      },
      {
-      "value": 79,
+      "value": 42,
       "why": "That is the difference. A factor is a ratio."
      }
     ]
@@ -293,7 +287,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "Protein M with KDEL is sometimes found carrying sugar changes that are made only in the Golgi. How can a protein that \"stays in the ER\" have them?",
+   "q": "In natural cells, 12% of protein M carries a sugar change that is made only in the Golgi. How can a protein that \"stays in the ER\" have it?",
    "stimulus": "sorting-signals-s2",
    "options": [
     "KDEL proteins are made in the Golgi and sent to the ER",
@@ -303,10 +297,10 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "Staying put can mean going out and being returned each time.",
+    "correct": "Staying put can mean going out and being returned each time. That is why protein M escapes when the receptor is scarce or busy.",
     "options": [
      "They are made at the ER, like other proteins of this pathway.",
-     "Only 3% of the protein is outside the cell.",
+     "These copies were still in the cell when they were measured, and the change is made in the Golgi.",
      "Finished sugars do not hop from one protein to another in this way.",
      "Right: KDEL is a signal for return."
     ]
@@ -341,7 +335,7 @@
        "fn": "mul",
        "args": [
         500,
-        0.24
+        0.07
        ]
       },
       "why": "That uses the share of catalase. Use the column for the glowing protein."
@@ -384,7 +378,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does catalase leave peroxisomes as more glowing protein is made?",
+   "q": "Why does less of the catalase get into peroxisomes as more glowing protein is made?",
    "stimulus": "sorting-signals-s3",
    "options": [
     "The glowing protein breaks peroxisomes open",
